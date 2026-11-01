@@ -104,11 +104,32 @@ one in `global-prefix-exclusions.ts`, never `oauth/(.*)`, so the consent page's 
 **Shared accounts.** Connected apps are listed per account: every current owner/editor of an
 account sees every app connected to it, who connected it, and can disconnect it. When an editor
 connects an app, the grantor and every owner get the "app connected" e-mail (9 languages, by
-recipient's `user.language`).
+recipient's `user.language`), at most once per (app, account) per day
+(`CacheService.setIfAbsentStrict` on `oauth:mail:connected:<client>:<account>`, 24 h), so a
+connect → disconnect → connect loop is not an e-mail stream. A Redis outage on that key sends
+anyway: a lost security notice is worse than a duplicate.
+
+**Consent preview shows the developer's personal name by design** (`byDeveloper`: the app owner's
+`user.name`). There is no separate publisher field in v1; the person who registered the app is
+who the user is trusting.
 
 **Rate limits.** Per grant 120/min and per client 1,200/min by default (verified apps get
-overrides, AI Accounting 600 / 10,000), `POST /oauth/token` 30/min per client, all in Redis; plus a
-separate per-IP nginx zone `budget_public` for `/public/` and `/oauth/` (`docker/nginx/api-public.conf`).
+overrides, AI Accounting 600 / 10,000), `POST /oauth/token` 30/min per client (a public client only on credentialed requests, see Invariants), all in Redis; plus a
+separate nginx zone `budget_public` for `/public/` and `/oauth/` (`docker/nginx/api-public.conf`),
+keyed on `$budget_limit_key` so CORS preflights are exempt. Its 429 carries CORS headers only for
+our own origins: a browser client on a third-party origin cannot read it (documented in the guide).
+The changes feed pages at most 200 rows (`PUBLIC_CHANGES_MAX_LIMIT`, default 200).
+
+**App names.** A developer app's name and description refuse control characters and line breaks
+(`app_name_invalid_characters` / `app_description_invalid_characters`), and a name equal to or
+starting with "AI Budget", "AI Budżet", "AIBudget" or "MiCode" — compared case-, space-,
+punctuation- and diacritic-insensitively (`app-name.util.ts`) — is `app_name_reserved`. The
+consent screen shows an unverified app with a warning-coloured "Not verified by AI Budget" badge.
+The app's form folds the text to one line before sending and explains `app_name_reserved`.
+
+**Help is dark until launch** (Ruling 32): `user_docs/*/45-connected-apps.md` exist in all nine
+locales but are registered in none of the three help registries; registering and regenerating them
+is a step of the enable sequence in `docs/ops/public-api.md`.
 
 ## Invariants
 
@@ -141,6 +162,22 @@ route added later. The scope is the consent boundary the user saw.
 failure is a 503) and consumed with `takeOnce` (`GETDEL`, throws on a Redis error instead of
 reading as "no code"). The code is burned before any check, so a failed exchange cannot be retried.
 `redirect_uri` must match the registered string exactly; PKCE S256 is checked for every client.
+
+**A public client's token budget counts only credentialed requests.** A confidential client is
+counted right after its secret checks out; a public client has no secret, so its `client_id` is
+effectively public and counting every request would let anyone lock the real app out with junk
+(`slow_down` for everyone). It is counted only once it presents a code found in Redis and bound to
+it, or a refresh token whose hash is found and bound to it (`OAuthTokenService.exchangeCode` /
+`refresh`). Junk requests from public clients are left to the nginx zone.
+
+**Credentials never reach Sentry.** `instrument.ts` runs `scrubSentryEvent`
+(`common/sentry/sentry-scrub.ts`) as `beforeSend` and `beforeSendTransaction`: on `/oauth/`,
+`/public/` and `/api/v1/oauth/` it drops the request body, cookies and `Authorization`/`Cookie`
+headers; on every route it drops a query string carrying `code`, `token`, `access_token`,
+`refresh_token`, `id_token`, `client_secret` or `code_verifier` (also in breadcrumb URLs). The
+expected 503s (`unavailable`, `temporarily_unavailable`, raised on a Redis blip) are not reported
+at all (`isExpectedUnavailable`). Any other non-`PublicApiError` 5xx reaches the caller with a
+fixed message, never its own.
 
 **Refresh-token reuse revokes the whole grant** (`reuse_detected`). Rotation is a conditional
 `updateMany` on `rotatedAt: null`; a concurrent refresh that loses the race is treated as reuse too
@@ -187,7 +224,9 @@ since deleted is `409` too, not a resurrection.
 
 **`createdByOAuthClientId` is set by the server only**, as the fourth argument of
 `ExpensesService.create`, never a DTO field: the sync handler spreads client payloads into the DTO,
-so a field would let anyone forge "Added via <app>".
+so a field would let anyone forge "Added via <app>". It is the `OAuthClient` db id, so the app-facing
+`toExpenseResponse` strips the scalar as well as the relation and exposes only `createdByApp`
+(public `clientId` + name).
 
 **`GET /public/v1/categories` and the write path's `category_id` check share one predicate**
 (`publicCategoryWhere`: account-owned, expense type, not deleted). The internal resolver silently
@@ -227,7 +266,8 @@ web.
 - **Moving an expense to another account leaves no tombstone in the source feed**, and renaming a
   tag or project does not bump the expenses that carry it — the integrator keeps a ghost or a stale
   name until a full resync. Both need schema or broad bumps; deferred and documented in the guide.
-- **A fresh client receives every historical tombstone** as a delete entry on its first full sync.
+- **A fresh client receives every historical tombstone** as a delete entry on its first full sync
+  (documented in the guide; deleting an unknown id is a no-op for the integrator).
 - **Concurrent first requests with the same Idempotency-Key** can both pass the lookup; the
   service's upsert then makes the second an update. The guide says retries must be sequential.
 - **Native sign-up from a consent link**: a brand-new native user registering may be routed to
@@ -244,3 +284,5 @@ web.
 Public API phase 1 (ABA-TBD): the OAuth server, `/public/v1` expenses and categories, Swagger in
 English/Polish/Russian, the consent page, Developers and Connected apps settings, admin "API apps",
 "Added via <app>", the nginx snippet and the ops runbook. Shipped dark behind `PUBLIC_API_ENABLED`.
+Final review wave: public-client token counting, Sentry scrubbing, reserved/control-character app
+names, changes feed max 200, e-mail dedupe, help section kept dark until launch.
