@@ -473,6 +473,7 @@ export default {
     sourceOcr: 'Bonscan',
     sourceImport: 'Geïmporteerd',
     sourceNotification: 'Automatisch vastgelegd',
+    sourceApi: 'Via API',
     extractItems: 'Artikelen extraheren',
     extractingItems: 'Bon wordt gelezen…',
     extractItemsTitle: 'Artikelen vervangen',

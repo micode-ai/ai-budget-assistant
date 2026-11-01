@@ -476,6 +476,7 @@ export default {
     sourceOcr: 'Receipt Scan',
     sourceImport: 'Imported',
     sourceNotification: 'Auto-captured',
+    sourceApi: 'Via API',
     extractItems: 'Extract items',
     extractingItems: 'Reading receipt…',
     extractItemsTitle: 'Replace receipt items',

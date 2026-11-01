@@ -475,6 +475,7 @@ export default {
     sourceOcr: 'Сканування чеку',
     sourceImport: 'Імпортовано',
     sourceNotification: 'Автозахоплення',
+    sourceApi: 'Через API',
     extractItems: 'Витягти позиції',
     extractingItems: 'Читаємо чек…',
     extractItemsTitle: 'Замінити позиції',

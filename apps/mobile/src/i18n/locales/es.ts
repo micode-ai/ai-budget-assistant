@@ -473,6 +473,7 @@ export default {
     sourceOcr: 'Escaneo de recibo',
     sourceImport: 'Importado',
     sourceNotification: 'Captura automática',
+    sourceApi: 'Vía API',
     extractItems: 'Extraer artículos',
     extractingItems: 'Leyendo el recibo…',
     extractItemsTitle: 'Reemplazar artículos',

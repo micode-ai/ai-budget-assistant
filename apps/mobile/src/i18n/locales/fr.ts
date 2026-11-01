@@ -473,6 +473,7 @@ export default {
     sourceOcr: 'Scan de reçu',
     sourceImport: 'Importé',
     sourceNotification: 'Capture automatique',
+    sourceApi: 'Via API',
     extractItems: 'Extraire les articles',
     extractingItems: 'Lecture du reçu…',
     extractItemsTitle: 'Remplacer les articles',

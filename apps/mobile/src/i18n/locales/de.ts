@@ -473,6 +473,7 @@ export default {
     sourceOcr: 'Belegscan',
     sourceImport: 'Importiert',
     sourceNotification: 'Automatisch erfasst',
+    sourceApi: 'Über API',
     extractItems: 'Positionen extrahieren',
     extractingItems: 'Beleg wird gelesen…',
     extractItemsTitle: 'Positionen ersetzen',

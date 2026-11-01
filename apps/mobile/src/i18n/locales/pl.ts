@@ -475,6 +475,7 @@ export default {
     sourceOcr: 'Skan paragonu',
     sourceImport: 'Zaimportowano',
     sourceNotification: 'Autozapis',
+    sourceApi: 'Przez API',
     extractItems: 'Wyodrębnij pozycje',
     extractingItems: 'Odczytujemy paragon…',
     extractItemsTitle: 'Zamień pozycje',

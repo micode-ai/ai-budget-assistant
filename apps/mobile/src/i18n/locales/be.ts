@@ -473,6 +473,7 @@ export default {
     sourceOcr: 'Сканаванне чэка',
     sourceImport: 'Імпартавана',
     sourceNotification: 'Аўтазахват',
+    sourceApi: 'Праз API',
     extractItems: 'Выцягнуць пазіцыі',
     extractingItems: 'Чытаем чэк…',
     extractItemsTitle: 'Замяніць пазіцыі',
