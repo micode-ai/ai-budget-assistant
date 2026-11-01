@@ -188,6 +188,19 @@ describe('CacheService', () => {
     });
   });
 
+  describe('takeOnce', () => {
+    it('returns the parsed value, then null once consumed', async () => {
+      mockGetdel.mockResolvedValueOnce(JSON.stringify({ a: 1 })).mockResolvedValueOnce(null);
+      expect(await cache.takeOnce<{ a: number }>('k')).toEqual({ a: 1 });
+      expect(await cache.takeOnce('k')).toBeNull();
+    });
+
+    it('rejects (does not swallow) when redis errors', async () => {
+      mockGetdel.mockRejectedValueOnce(new Error('connection lost'));
+      await expect(cache.takeOnce('k')).rejects.toThrow('connection lost');
+    });
+  });
+
   describe('ping', () => {
     it('returns redis response', async () => {
       mockPing.mockResolvedValueOnce('PONG');

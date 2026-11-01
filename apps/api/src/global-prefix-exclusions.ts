@@ -43,4 +43,9 @@ export const GLOBAL_PREFIX_EXCLUDED_ROUTES: string[] = [
   // under it. Same wildcard reasoning: one controller, one entry. (/s/g/:groupToken is the
   // QR route of 's/(.*)' above, not this one.)
   'g/(.*)',
+  // Public API (/public/v1/*, /public/docs/*) and OAuth (/oauth/token, /oauth/revoke): URLs
+  // registered with third-party developers, so they carry their own versioning, not api/v1.
+  // Pinned by global-prefix-exclusions.spec.ts.
+  'public/(.*)',
+  'oauth/(.*)',
 ];

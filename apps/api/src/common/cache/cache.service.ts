@@ -94,6 +94,17 @@ export class CacheService implements OnModuleDestroy {
     }
   }
 
+  /**
+   * Atomically read-and-delete a JSON value (Redis GETDEL) so it can be consumed exactly once.
+   * Unlike `getAndDelete` it does NOT swallow Redis errors — like `incrementWindow`, a
+   * single-use credential (OAuth authorization code) must fail closed on an outage, and the
+   * caller must be able to tell "already used / never existed" (null) from "could not read" (throw).
+   */
+  async takeOnce<T>(key: string): Promise<T | null> {
+    const raw = await this.redis.getdel(key);
+    return raw ? (JSON.parse(raw) as T) : null;
+  }
+
   async delByPrefix(prefix: string): Promise<void> {
     try {
       const pattern = `${prefix}*`;

@@ -64,6 +64,11 @@ describe('GLOBAL_PREFIX_EXCLUDED_ROUTES', () => {
     expect(isExcluded('/s/g/:groupToken/:seq')).toBeTruthy();
   });
 
+  it('excludes the public API and OAuth routes', () => {
+    expect(isExcluded('/public/v1/expenses/:id')).toBeTruthy();
+    expect(isExcluded('/oauth/token')).toBeTruthy();
+  });
+
   it('does not exclude ordinary API routes', () => {
     for (const route of ['/expenses/:id', '/subscriptions', '/sync/push', '/shopping-list', '/users/me']) {
       expect(isExcluded(route)).toBeFalsy();
