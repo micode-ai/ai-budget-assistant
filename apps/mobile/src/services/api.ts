@@ -61,6 +61,12 @@ export const api = {
   ...inboundMailApi,
 };
 
+/**
+ * The OAuth consent calls stay namespaced (`oauthApi.preview`/`approve`) rather than spread into
+ * `api`: their method names are too generic to share one flat object with every other domain.
+ */
+export { oauthApi } from './oauth.api';
+
 export function getApiBaseUrl(): string {
   return httpClient.baseUrl;
 }

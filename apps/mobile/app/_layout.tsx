@@ -28,6 +28,7 @@ import { useTripInviteDeepLink } from '@/hooks/useTripInviteDeepLink';
 import { useGroupLinkDeepLink } from '@/hooks/useGroupLinkDeepLink';
 import { useShareIntake } from '@/hooks/useShareIntake';
 import { useGenericDeepLink } from '@/hooks/useGenericDeepLink';
+import { useOAuthConsentResume } from '@/hooks/useOAuthConsentResume';
 import { useFirstRunOnboarding } from '@/hooks/useFirstRunOnboarding';
 import { useTelemetryScreenViews } from '@/hooks/useTelemetryScreenViews';
 
@@ -60,6 +61,7 @@ function RootNavigator() {
   useNotificationDeepLink(coldStartGateReady);
   useTripInviteDeepLink(coldStartGateReady, t);
   useGroupLinkDeepLink(coldStartGateReady);
+  useOAuthConsentResume(coldStartGateReady);
   useShareIntake(coldStartGateReady);
   useFirstRunOnboarding(coldStartGateReady);
   useGenericDeepLink(isInitializing, isAuthenticated);
@@ -345,6 +347,13 @@ function RootNavigator() {
           options={{
             headerShown: false,
             gestureEnabled: false,
+          }}
+        />
+        <Stack.Screen
+          name="authorize"
+          options={{
+            headerShown: true,
+            title: t('oauthConsent.title'),
           }}
         />
         <Stack.Screen
