@@ -674,6 +674,7 @@ function makeItemsService(expense: { id: string; clientId: string }) {
         amount: 10,
         user: { name: 'Tester' },
       }),
+      updateMany: jest.fn().mockResolvedValue({ count: 1 }),
     },
     expenseItem: {
       findMany: jest.fn().mockResolvedValue([]),
@@ -770,6 +771,61 @@ describe('expense items CRUD resolves clientId to the server PK', () => {
 });
 
 // ---------------------------------------------------------------------------
+// Child-row edits bump the parent expense's updatedAt
+//
+// GET /public/v1/expenses/changes (and /sync/pull) find changed expenses by
+// expenses.updated_at. A line-item / split edit writes only the child table, so
+// without a bump the integrator's feed never re-delivers the expense.
+// ---------------------------------------------------------------------------
+
+describe('child-row edits touch the parent expense updatedAt', () => {
+  const expense = { id: 'server-pk-1', clientId: 'local-uuid-1' };
+  const touched = (prisma: any) =>
+    prisma.expense.updateMany.mock.calls.filter((c: any[]) => c[0]?.data?.updatedAt instanceof Date);
+
+  function withTouch() {
+    const made = makeItemsService(expense);
+    // removeSplits runs its two writes in one transaction; run it against the same mock.
+    made.prisma.$transaction = jest.fn(async (cb: any) => cb(made.prisma));
+    return made;
+  }
+
+  it.each([
+    ['createItem', (s: ExpensesService) => s.createItem('acc-1', 'local-uuid-1', { description: 'x', totalPrice: 1 } as any)],
+    ['updateItem', (s: ExpensesService) => s.updateItem('acc-1', 'local-uuid-1', 'item-1', { totalPrice: 2 } as any)],
+    ['removeItem', (s: ExpensesService) => s.removeItem('acc-1', 'local-uuid-1', 'item-1')],
+  ])('%s bumps the resolved server PK, scoped to the account', async (_name, run) => {
+    const { service, prisma } = withTouch();
+    await run(service);
+    const calls = touched(prisma);
+    expect(calls).toHaveLength(1);
+    expect(calls[0][0].where).toEqual({ id: 'server-pk-1', accountId: 'acc-1' });
+  });
+
+  it('setSplits bumps the expense inside its transaction', async () => {
+    const { service, prisma } = withTouch();
+    const tx: any = {
+      expense: { updateMany: jest.fn().mockResolvedValue({ count: 1 }), findUnique: jest.fn().mockResolvedValue(null) },
+      expenseCategorySplit: { updateMany: jest.fn().mockResolvedValue({}), createMany: jest.fn().mockResolvedValue({}) },
+    };
+    prisma.$transaction = jest.fn(async (cb: any) => cb(tx));
+    await service.setSplits('acc-1', 'server-pk-1', [{ categoryId: 'c1', amount: 10, percentage: 100 }]);
+    expect(tx.expense.updateMany).toHaveBeenCalledWith({
+      where: { id: 'server-pk-1', accountId: 'acc-1' },
+      data: { updatedAt: expect.any(Date) },
+    });
+  });
+
+  it('removeSplits bumps the expense', async () => {
+    const { service, prisma } = withTouch();
+    await service.removeSplits('acc-1', 'server-pk-1');
+    const calls = touched(prisma);
+    expect(calls).toHaveLength(1);
+    expect(calls[0][0].where).toEqual({ id: 'server-pk-1', accountId: 'acc-1' });
+  });
+});
+
+// ---------------------------------------------------------------------------
 // Split invariant defence — Σ splits === amount after an amount or item edit
 //
 // The receipt category auto-split rests on one invariant: the split amounts sum
@@ -860,6 +916,7 @@ function makeSplitDefenceService(opts: {
     expense: {
       findFirst: jest.fn().mockResolvedValue(expenseRow),
       update: jest.fn().mockResolvedValue({}),
+      updateMany: jest.fn().mockResolvedValue({ count: 1 }),
       // rebuildCategorySplits reads the receipt-level discount: the stored line
       // items are priced before it and the amount after it.
       findUnique: expenseFindUnique,

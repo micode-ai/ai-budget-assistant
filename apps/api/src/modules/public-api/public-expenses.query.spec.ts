@@ -1,7 +1,7 @@
 import type { PrismaService } from '../../database/prisma.service';
 import { decodeCursor, encodeCursor } from './cursor.util';
 import { PublicApiError } from './public-api-error';
-import { getPublicExpense, listPublicExpenses } from './public-expenses.query';
+import { getPublicExpense, getPublicReceipt, listPublicExpenseChanges, listPublicExpenses } from './public-expenses.query';
 
 /**
  * A tiny in-memory evaluator for the subset of Prisma `where` this query emits on scalar
@@ -25,6 +25,8 @@ function matches(r: Row, where: Record<string, any>): boolean {
       switch (op) {
         case 'lt':
           return cmp(v, arg) < 0;
+        case 'gt':
+          return cmp(v, arg) > 0;
         case 'gte':
           return cmp(v, arg) >= 0;
         case 'lte':
@@ -221,5 +223,173 @@ describe('getPublicExpense', () => {
   it('does not resolve by clientId', async () => {
     const { prisma } = fakePrisma([expense(1, '2026-10-01', { clientId: 'local-1' })]);
     await expect(getPublicExpense(prisma, 'acc-1', 'local-1')).rejects.toMatchObject({ code: 'not_found' });
+  });
+});
+
+describe('listPublicExpenseChanges', () => {
+  const at = (iso: string) => new Date(iso);
+  const T0 = '2026-10-01T10:00:00.123Z';
+  const changeId = (c: { type: 'upsert'; row: { id: string } } | { type: 'delete'; id: string }) =>
+    c.type === 'upsert' ? c.row.id : c.id;
+
+  it('returns 250 rows with an identical updatedAt exactly once across pages of 100 (Review Focus 5)', async () => {
+    const rows = Array.from({ length: 250 }, (_, i) => expense(i + 1, '2026-10-01', { updatedAt: at(T0) }));
+    const { prisma } = fakePrisma(rows);
+
+    const seen: string[] = [];
+    let cursor: string | undefined;
+    let pages = 0;
+    for (;;) {
+      const page = await listPublicExpenseChanges(prisma, 'acc-1', { limit: 100, cursor });
+      pages++;
+      seen.push(...page.changes.map(changeId));
+      expect(typeof page.nextCursor).toBe('string');
+      cursor = page.nextCursor;
+      if (!page.hasMore) break;
+    }
+    expect(pages).toBe(3);
+    expect(seen).toHaveLength(250);
+    expect(new Set(seen).size).toBe(250);
+    expect(seen).toEqual(rows.map((r) => r.id));
+  });
+
+  it('keeps the exact millisecond of updated_at in the cursor', async () => {
+    const { prisma } = fakePrisma([expense(1, '2026-10-01', { updatedAt: at(T0) })]);
+    const page = await listPublicExpenseChanges(prisma, 'acc-1', {});
+    expect(decodeCursor(page.nextCursor, 2)).toEqual([T0, id(1)]);
+  });
+
+  it('orders by (updatedAt, id) ascending and resumes strictly after the cursor tuple', async () => {
+    const { prisma, findMany } = fakePrisma([
+      expense(3, '2026-10-01', { updatedAt: at('2026-10-01T10:00:00.002Z') }),
+      expense(1, '2026-10-01', { updatedAt: at('2026-10-01T10:00:00.001Z') }),
+      expense(2, '2026-10-01', { updatedAt: at('2026-10-01T10:00:00.001Z') }),
+    ]);
+    const p1 = await listPublicExpenseChanges(prisma, 'acc-1', { limit: 2 });
+    expect(p1.changes.map(changeId)).toEqual([id(1), id(2)]);
+    expect(p1.hasMore).toBe(true);
+    expect(findMany.mock.calls[0][0].orderBy).toEqual([{ updatedAt: 'asc' }, { id: 'asc' }]);
+
+    const p2 = await listPublicExpenseChanges(prisma, 'acc-1', { limit: 2, cursor: p1.nextCursor });
+    expect(p2.changes.map(changeId)).toEqual([id(3)]);
+    expect(p2.hasMore).toBe(false);
+  });
+
+  it('emits a soft-deleted row as a delete with deleted_at = its updatedAt', async () => {
+    const { prisma } = fakePrisma([expense(1, '2026-10-01', { isDeleted: true, updatedAt: at(T0) })]);
+    const page = await listPublicExpenseChanges(prisma, 'acc-1', {});
+    expect(page.changes).toEqual([{ type: 'delete', id: id(1), deletedAt: at(T0) }]);
+  });
+
+  it('emits a planned row as a delete (an expense that became planned leaves the integrator view)', async () => {
+    const { prisma } = fakePrisma([expense(1, '2026-10-01', { isPlanned: true, updatedAt: at(T0) })]);
+    const page = await listPublicExpenseChanges(prisma, 'acc-1', {});
+    expect(page.changes).toEqual([{ type: 'delete', id: id(1), deletedAt: at(T0) }]);
+  });
+
+  it('upserts a live row with items selected and has_receipt attached, never selecting the bytes', async () => {
+    const { prisma, findMany } = fakePrisma([
+      expense(1, '2026-10-01', { updatedAt: at(T0), receiptImage: Buffer.from('x') }),
+    ]);
+    const page = await listPublicExpenseChanges(prisma, 'acc-1', {});
+    expect(page.changes).toHaveLength(1);
+    const [c] = page.changes;
+    expect(c.type).toBe('upsert');
+    if (c.type === 'upsert') expect(c.row.hasReceipt).toBe(true);
+    expect(findMany.mock.calls[0][0].select.items).toBeDefined();
+    for (const call of findMany.mock.calls) {
+      expect(JSON.stringify(call[0].select)).not.toContain('receiptImage');
+    }
+  });
+
+  it("never returns another account's rows", async () => {
+    const { prisma, findMany } = fakePrisma([expense(1, '2026-10-01', { accountId: 'acc-2', updatedAt: at(T0) })]);
+    const page = await listPublicExpenseChanges(prisma, 'acc-1', {});
+    expect(page.changes).toEqual([]);
+    expect(findMany.mock.calls[0][0].where.accountId).toBe('acc-1');
+  });
+
+  it('returns the input cursor unchanged on an empty page', async () => {
+    const { prisma } = fakePrisma([expense(1, '2026-10-01', { updatedAt: at(T0) })]);
+    const p1 = await listPublicExpenseChanges(prisma, 'acc-1', {});
+    const p2 = await listPublicExpenseChanges(prisma, 'acc-1', { cursor: p1.nextCursor });
+    expect(p2.changes).toEqual([]);
+    expect(p2.hasMore).toBe(false);
+    expect(p2.nextCursor).toBe(p1.nextCursor);
+  });
+
+  it('returns a usable start cursor on an empty first page, which later picks up new rows', async () => {
+    const rows: Row[] = [];
+    const { prisma } = fakePrisma(rows);
+    const p1 = await listPublicExpenseChanges(prisma, 'acc-1', {});
+    expect(p1.changes).toEqual([]);
+    expect(typeof p1.nextCursor).toBe('string');
+    rows.push(expense(1, '2026-10-01', { updatedAt: at(T0) }));
+    const p2 = await listPublicExpenseChanges(prisma, 'acc-1', { cursor: p1.nextCursor });
+    expect(p2.changes.map(changeId)).toEqual([id(1)]);
+  });
+
+  it('re-delivers an expense whose updatedAt was bumped after the client passed it', async () => {
+    const row = expense(1, '2026-10-01', { updatedAt: at(T0) });
+    const { prisma } = fakePrisma([row]);
+    const p1 = await listPublicExpenseChanges(prisma, 'acc-1', {});
+    expect(p1.changes).toHaveLength(1);
+    // What touchExpenses does after a line-item edit.
+    row.updatedAt = at('2026-10-01T10:00:01.000Z');
+    const p2 = await listPublicExpenseChanges(prisma, 'acc-1', { cursor: p1.nextCursor });
+    expect(p2.changes.map(changeId)).toEqual([id(1)]);
+  });
+
+  it('defaults to 200 and fetches one extra row', async () => {
+    const { prisma, findMany } = fakePrisma([]);
+    await listPublicExpenseChanges(prisma, 'acc-1', {});
+    expect(findMany.mock.calls[0][0].take).toBe(201);
+  });
+
+  it.each([
+    ['a date-only first part', encodeCursor(['2026-10-01', id(1)])],
+    ['a timestamp without milliseconds', encodeCursor(['2026-10-01T10:00:00Z', id(1)])],
+    ['a non-canonical timestamp', encodeCursor(['2026-10-01T10:00:00.000+00:00', id(1)])],
+    ['an impossible timestamp', encodeCursor(['2026-02-30T10:00:00.000Z', id(1)])],
+    ['a bad id', encodeCursor(['2026-10-01T10:00:00.000Z', "x' OR 1=1"])],
+    ['the wrong arity', encodeCursor(['2026-10-01T10:00:00.000Z'])],
+  ])('rejects a cursor with %s as invalid_cursor', async (_label, cursor) => {
+    const { prisma } = fakePrisma([]);
+    await expect(listPublicExpenseChanges(prisma, 'acc-1', { cursor })).rejects.toMatchObject({ code: 'invalid_cursor' });
+  });
+});
+
+describe('getPublicReceipt', () => {
+  const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x01]);
+
+  it('returns the bytes with the sniffed content type and extension, ignoring the stored mime', async () => {
+    const { prisma, findFirst } = fakePrisma([
+      expense(1, '2026-10-01', { receiptImage: PNG, receiptMimeType: 'text/html' }),
+    ]);
+    const r = await getPublicReceipt(prisma, 'acc-1', id(1));
+    expect(r.id).toBe(id(1));
+    expect(r.contentType).toBe('image/png');
+    expect(r.extension).toBe('png');
+    expect(Buffer.compare(r.bytes, PNG)).toBe(0);
+    expect(findFirst.mock.calls[0][0].where).toEqual({ id: id(1), accountId: 'acc-1', isDeleted: false, isPlanned: false });
+  });
+
+  it('serves unrecognised bytes as application/octet-stream rather than a guessed or stored type', async () => {
+    const { prisma } = fakePrisma([
+      expense(1, '2026-10-01', { receiptImage: Buffer.from('<html>'), receiptMimeType: 'text/html' }),
+    ]);
+    const r = await getPublicReceipt(prisma, 'acc-1', id(1));
+    expect(r.contentType).toBe('application/octet-stream');
+    expect(r.extension).toBe('bin');
+  });
+
+  it.each([
+    ['has no image', {}],
+    ['is planned', { isPlanned: true, receiptImage: PNG }],
+    ['is deleted', { isDeleted: true, receiptImage: PNG }],
+    ['is in another account', { accountId: 'acc-2', receiptImage: PNG }],
+  ])('404s when the expense %s', async (_label, extra) => {
+    const { prisma } = fakePrisma([expense(1, '2026-10-01', extra)]);
+    await expect(getPublicReceipt(prisma, 'acc-1', id(1))).rejects.toMatchObject({ code: 'not_found' });
   });
 });

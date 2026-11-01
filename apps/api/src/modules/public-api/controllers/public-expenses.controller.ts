@@ -11,6 +11,7 @@ import {
   Query,
   Req,
   Res,
+  StreamableFile,
   UseFilters,
   UseGuards,
 } from '@nestjs/common';
@@ -20,10 +21,12 @@ import { PublicApiEnabledGuard } from '../../oauth/guards/public-api-enabled.gua
 import { PublicWrite } from '../decorators/public-write.decorator';
 import { RequireScopes } from '../decorators/require-scopes.decorator';
 import {
+  ListPublicExpenseChangesQueryDto,
   ListPublicExpensesQueryDto,
   PublicExpenseCreateDto,
   PublicExpenseUpdateDto,
   type PublicExpense,
+  type PublicExpenseChanges,
   type PublicExpenseList,
 } from '../dto/public-expense.dto';
 import { PublicApiExceptionFilter } from '../filters/public-api-exception.filter';
@@ -32,10 +35,11 @@ import { toPublicExpense } from '../mappers/public-expense.mapper';
 import { PublicApiError } from '../public-api-error';
 import { PublicExpenseWriteAdapter, type PublicWriteContext } from '../public-expense-write.adapter';
 import type { PublicApiRequest } from '../public-api.types';
-import { getPublicExpense, listPublicExpenses } from '../public-expenses.query';
+import { getPublicExpense, getPublicReceipt, listPublicExpenseChanges, listPublicExpenses } from '../public-expenses.query';
 
 /**
- * `GET /public/v1/expenses`, `GET|PATCH|DELETE /public/v1/expenses/{id}`, `POST /public/v1/expenses`.
+ * `GET /public/v1/expenses`, `GET /public/v1/expenses/changes`, `GET|PATCH|DELETE /public/v1/expenses/{id}`,
+ * `GET /public/v1/expenses/{id}/receipt`, `POST /public/v1/expenses`.
  * Writes go through `PublicExpenseWriteAdapter` → `ExpensesService`, and every write route carries
  * `@PublicWrite()` (encrypted account, viewer, archived trip).
  *
@@ -73,6 +77,61 @@ export class PublicExpensesController {
       next_cursor: page.nextCursor,
       has_more: page.hasMore,
     };
+  }
+
+  /**
+   * Incremental sync: every change since `cursor`, ordered by `(updated_at, id)`. Deletions — and
+   * expenses that turned planned — arrive as `{type:'delete'}`. Upserts go through the same mapper
+   * as `GET /expenses/{id}`, so tier-1 nulling applies to them identically.
+   *
+   * Declared BEFORE `@Get(':id')`: Express matches in declaration order, and `:id` would capture
+   * the literal `changes`.
+   */
+  @Get('changes')
+  @RequireScopes('expenses:read')
+  async changes(@Req() req: PublicApiRequest, @Query() q: ListPublicExpenseChangesQueryDto): Promise<PublicExpenseChanges> {
+    const tier = req.oauth.encryptionTier;
+    const page = await listPublicExpenseChanges(this.prisma, req.accountId, q);
+    return {
+      changes: page.changes.map((c) =>
+        c.type === 'upsert'
+          ? { type: 'upsert' as const, expense: toPublicExpense(c.row, { encryptionTier: tier, includeItems: true }) }
+          : { type: 'delete' as const, id: c.id, deleted_at: c.deletedAt.toISOString() },
+      ),
+      next_cursor: page.nextCursor,
+      has_more: page.hasMore,
+    };
+  }
+
+  /**
+   * The original receipt bytes. `receiptImage` is a tier-1 encrypted field, so an encrypted
+   * account gets `403 account_encrypted` before any lookup (the answer does not depend on the id).
+   * Content type is sniffed from the bytes, never taken from the stored mime (see
+   * `getPublicReceipt`); `nosniff` stops a browser from second-guessing it, and `private, no-store`
+   * keeps a financial document out of shared and disk caches.
+   */
+  @Get(':id/receipt')
+  @RequireScopes('receipts:read')
+  async receipt(
+    @Req() req: PublicApiRequest,
+    @Param('id') id: string,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<StreamableFile> {
+    if (req.oauth.encryptionTier >= 1) {
+      throw new PublicApiError(
+        403,
+        'account_encrypted',
+        'This account is end-to-end encrypted: receipt files are not available through the API.',
+      );
+    }
+    const file = await getPublicReceipt(this.prisma, req.accountId, id);
+    res.setHeader('Cache-Control', 'private, no-store');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    return new StreamableFile(file.bytes, {
+      type: file.contentType,
+      disposition: `inline; filename="receipt-${file.id}.${file.extension}"`,
+      length: file.bytes.length,
+    });
   }
 
   @Get(':id')

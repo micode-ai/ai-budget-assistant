@@ -6,6 +6,7 @@ import { CommunityPriceService } from '../community-prices/community-price.servi
 import type { SyncChange } from '@budget/shared-types';
 import { SyncHandlerContext, SyncResult, ExpenseRecord, BudgetRecord, CategoryRecord } from './sync-types';
 import { SYNC_ENTITY_HANDLERS } from './handlers';
+import { touchExpenses } from '../expenses/expense-touch.util';
 
 export type { SyncResult, ExpenseRecord, BudgetRecord, CategoryRecord } from './sync-types';
 
@@ -97,12 +98,14 @@ export class SyncService {
         const { payload } = change;
         if (change.operation === 'delete') {
           await this.prisma.expenseTag.updateMany({ where: { id: change.entityId }, data: { isDeleted: true } });
+          await touchExpenses(this.prisma, accountId, { expenseTags: { some: { id: change.entityId } } });
         } else {
           await this.prisma.expenseTag.upsert({
             where: { expenseId_tagId: { expenseId: payload.expenseId, tagId: payload.tagId } },
             create: { expenseId: payload.expenseId, tagId: payload.tagId },
             update: { isDeleted: false },
           });
+          await touchExpenses(this.prisma, accountId, { id: payload.expenseId });
         }
       } else if (change.entityType === 'income_tag') {
         const { payload } = change;
@@ -119,12 +122,14 @@ export class SyncService {
         const { payload } = change;
         if (change.operation === 'delete') {
           await this.prisma.projectExpense.updateMany({ where: { id: change.entityId }, data: { isDeleted: true } });
+          await touchExpenses(this.prisma, accountId, { projectExpenses: { some: { id: change.entityId } } });
         } else {
           await this.prisma.projectExpense.upsert({
             where: { projectId_expenseId: { projectId: payload.projectId, expenseId: payload.expenseId } },
             create: { projectId: payload.projectId, expenseId: payload.expenseId },
             update: { isDeleted: false },
           });
+          await touchExpenses(this.prisma, accountId, { id: payload.expenseId });
         }
       } else if (change.entityType === 'project_income') {
         const { payload } = change;
@@ -141,6 +146,7 @@ export class SyncService {
         const { payload } = change;
         if (change.operation === 'delete') {
           await this.prisma.expenseCategorySplit.updateMany({ where: { id: change.entityId }, data: { isDeleted: true } });
+          await touchExpenses(this.prisma, accountId, { categorySplits: { some: { id: change.entityId } } });
         } else {
           await this.prisma.expenseCategorySplit.create({
             data: {
@@ -153,8 +159,12 @@ export class SyncService {
               encryptionKeyVersion: change.encryptionKeyVersion,
             },
           });
+          await touchExpenses(this.prisma, accountId, { id: payload.expenseId });
         }
       }
+      // Every expense-side branch above bumps the parent expense's updatedAt (touchExpenses): the
+      // junction write alone would leave it unchanged, and the public changes feed would never
+      // re-deliver the expense with its new tags / project / splits.
       return { entityId: change.entityId, status: 'success' };
     } catch (error) {
       return { entityId: change.entityId, status: 'error', error: String(error) };

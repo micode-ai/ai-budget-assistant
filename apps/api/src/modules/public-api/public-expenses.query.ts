@@ -1,7 +1,13 @@
 import type { Prisma } from '@prisma/client';
 import type { PrismaService } from '../../database/prisma.service';
+import { sniffReceiptContentType } from '../receipt-split/helpers/receipt-content-type';
 import { decodeCursor, encodeCursor, invalidCursor } from './cursor.util';
-import { isDateOnly, PUBLIC_EXPENSES_DEFAULT_LIMIT, type ListPublicExpensesQueryDto } from './dto/public-expense.dto';
+import {
+  isDateOnly,
+  PUBLIC_CHANGES_DEFAULT_LIMIT,
+  PUBLIC_EXPENSES_DEFAULT_LIMIT,
+  type ListPublicExpensesQueryDto,
+} from './dto/public-expense.dto';
 import type { PublicExpenseRow } from './mappers/public-expense.mapper';
 import { PublicApiError } from './public-api-error';
 
@@ -171,6 +177,149 @@ export async function getPublicExpense(prisma: PrismaService, accountId: string,
   if (!row) throw new PublicApiError(404, 'not_found', 'Expense not found.');
   const [withFlag] = await attachReceiptFlags(prisma, accountId, [row]);
   return withFlag;
+}
+
+// ── changes feed ────────────────────────────────────────────────────────────
+
+/** Exactly what `Date#toISOString()` produces: UTC, millisecond precision, `Z`. */
+const ISO_MS = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
+/** Ids in the feed cursor; empty is allowed — it is the "from the beginning" start cursor. */
+const FEED_CURSOR_ID = /^[0-9A-Za-z-]{0,64}$/;
+/**
+ * The cursor handed out on an empty first page (no input cursor, no rows yet). Every real row
+ * sorts after it — any `updatedAt` is later than the epoch, and at the epoch any id is greater
+ * than `''` — so it behaves exactly like "no cursor" and the client can store it.
+ */
+const START_CURSOR_PARTS = [new Date(0).toISOString(), ''];
+
+const PUBLIC_EXPENSE_CHANGES_SELECT = {
+  ...PUBLIC_EXPENSE_DETAIL_SELECT,
+  isDeleted: true,
+  isPlanned: true,
+} satisfies Prisma.ExpenseSelect;
+
+export type PublicExpenseChange =
+  | { type: 'upsert'; row: PublicExpenseRow }
+  | { type: 'delete'; id: string; deletedAt: Date };
+
+export interface PublicExpenseChangesPage {
+  changes: PublicExpenseChange[];
+  /** Always set — on an empty page it equals the input cursor, so the client can store it. */
+  nextCursor: string;
+  hasMore: boolean;
+}
+
+/**
+ * One page of the account's incremental change feed: every expense row (deleted and planned
+ * included) whose `(updatedAt, id)` is strictly greater than the cursor tuple, ascending.
+ *
+ * - A live, non-planned row is an `upsert` with its line items (the detail shape).
+ * - A soft-deleted row is a `delete` with `deleted_at` = its `updatedAt` (the soft delete bumps it).
+ * - A PLANNED row is also a `delete`: a planned expense is not spend and never visible publicly,
+ *   so an expense that turns planned must disappear from the integrator's copy. A row that was
+ *   planned from birth and never visible shows up as a delete of an id the client never saw —
+ *   accepted on purpose, since deleting an unknown id is a no-op for a client, and telling the
+ *   two cases apart would need history the table does not keep.
+ *
+ * Cursor = the last row's `(updatedAt as ISO-8601 with ms, id)`. `expenses.updated_at` is
+ * `timestamp(3)` and Prisma hands back a JS `Date` (also ms precision), so the ISO string IS the
+ * exact DB value and the strict `>` neither skips nor repeats rows that share an `updatedAt`
+ * across a page boundary — the `id` tie-break orders those. Served by
+ * `@@index([accountId, updatedAt, id])`.
+ *
+ * A row edited while a client pages gets a new `updatedAt` and so moves to the end of the feed:
+ * the client sees it again later with its latest state. That is the intended semantics; no
+ * snapshot transaction is needed.
+ *
+ * Edits that only write a child table (line items, tags, project link, splits) bump the parent's
+ * `updatedAt` through `touchExpenses` (modules/expenses/expense-touch.util.ts), which is what
+ * makes them surface here.
+ */
+export async function listPublicExpenseChanges(
+  prisma: PrismaService,
+  accountId: string,
+  q: { cursor?: string; limit?: number },
+): Promise<PublicExpenseChangesPage> {
+  const limit = q.limit ?? PUBLIC_CHANGES_DEFAULT_LIMIT;
+  const where: Prisma.ExpenseWhereInput = { accountId };
+
+  if (q.cursor !== undefined) {
+    const [cAt, cId] = decodeCursor(q.cursor, 2);
+    if (!ISO_MS.test(cAt) || !FEED_CURSOR_ID.test(cId)) throw invalidCursor();
+    const at = new Date(cAt);
+    // Round-trip check rejects impossible dates (`2026-02-30T…` normalises to March).
+    if (Number.isNaN(at.getTime()) || at.toISOString() !== cAt) throw invalidCursor();
+    where.OR = [{ updatedAt: { gt: at } }, { updatedAt: at, id: { gt: cId } }];
+  }
+
+  const fetched = await prisma.expense.findMany({
+    where,
+    select: PUBLIC_EXPENSE_CHANGES_SELECT,
+    orderBy: [{ updatedAt: 'asc' }, { id: 'asc' }],
+    take: limit + 1,
+  });
+
+  const hasMore = fetched.length > limit;
+  const page = hasMore ? fetched.slice(0, limit) : fetched;
+  const last = page[page.length - 1];
+  const nextCursor = last
+    ? encodeCursor([last.updatedAt.toISOString(), last.id])
+    : (q.cursor ?? encodeCursor(START_CURSOR_PARTS));
+
+  const live = page.filter((r) => !r.isDeleted && !r.isPlanned);
+  const flagged = new Map((await attachReceiptFlags(prisma, accountId, live)).map((r) => [r.id, r]));
+
+  const changes: PublicExpenseChange[] = page.map((r) => {
+    const row = flagged.get(r.id);
+    if (!row) return { type: 'delete', id: r.id, deletedAt: r.updatedAt };
+    // Drop the feed-only flags so the mapper sees exactly the detail row shape.
+    const { isDeleted: _d, isPlanned: _p, ...detail } = row;
+    return { type: 'upsert', row: detail };
+  });
+
+  return { changes, nextCursor, hasMore };
+}
+
+// ── receipt download ────────────────────────────────────────────────────────
+
+const RECEIPT_EXTENSIONS: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/gif': 'gif',
+  'image/webp': 'webp',
+  'image/heic': 'heic',
+  'image/heif': 'heif',
+  'application/pdf': 'pdf',
+};
+
+export interface PublicReceiptFile {
+  /** The row's server id, for the download filename — never the raw route param. */
+  id: string;
+  bytes: Buffer;
+  contentType: string;
+  extension: string;
+}
+
+/**
+ * The original receipt bytes of one live, non-planned expense of the account (server id only).
+ * Missing / deleted / planned / another account's / no image → `404 not_found`, indistinguishably.
+ *
+ * `Content-Type` is SNIFFED from the bytes (`sniffReceiptContentType`, shared with the guest split
+ * page), never taken from `receiptMimeType`: that column is a bare `@IsString()` any app user can
+ * set, and echoing it would let them pick how a browser renders a file served from our API origin.
+ * Bytes the sniffer cannot identify are served as `application/octet-stream` (a download, never
+ * rendered) rather than refused — this is the account's own data behind a scoped token, so
+ * withholding it would help no one.
+ */
+export async function getPublicReceipt(prisma: PrismaService, accountId: string, id: string): Promise<PublicReceiptFile> {
+  const row = await prisma.expense.findFirst({
+    where: { id, accountId, isDeleted: false, isPlanned: false },
+    select: { id: true, receiptImage: true },
+  });
+  if (!row?.receiptImage) throw new PublicApiError(404, 'not_found', 'Receipt not found.');
+  const bytes = Buffer.from(row.receiptImage);
+  const contentType = sniffReceiptContentType(bytes) ?? 'application/octet-stream';
+  return { id: row.id, bytes, contentType, extension: RECEIPT_EXTENSIONS[contentType] ?? 'bin' };
 }
 
 /** Adds `hasReceipt` from `receiptImage IS NOT NULL` in one query for the whole page; never loads the bytes. */

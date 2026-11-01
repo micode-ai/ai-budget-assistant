@@ -106,6 +106,26 @@ export class ListPublicExpensesQueryDto {
   cursor?: string;
 }
 
+export const PUBLIC_CHANGES_DEFAULT_LIMIT = 200;
+export const PUBLIC_CHANGES_MAX_LIMIT = 500;
+
+/** `GET /public/v1/expenses/changes` query. */
+export class ListPublicExpenseChangesQueryDto {
+  /** 1–500, default 200. */
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(PUBLIC_CHANGES_MAX_LIMIT)
+  limit?: number;
+
+  /** `next_cursor` of the previous page, unchanged; omitted = from the beginning. */
+  @IsOptional()
+  @IsString()
+  @MaxLength(1024)
+  cursor?: string;
+}
+
 // ── write bodies ────────────────────────────────────────────────────────────
 
 /**
@@ -414,6 +434,26 @@ export class PublicExpense {
 export class PublicExpenseList {
   data!: PublicExpense[];
   next_cursor!: string | null;
+  has_more!: boolean;
+}
+
+export class PublicExpenseUpsertChange {
+  type!: 'upsert';
+  /** The detail shape, with `items`. */
+  expense!: PublicExpense;
+}
+
+export class PublicExpenseDeleteChange {
+  type!: 'delete';
+  id!: string;
+  /** ISO-8601 UTC — when the expense was deleted or stopped being visible (became planned). */
+  deleted_at!: string;
+}
+
+export class PublicExpenseChanges {
+  changes!: Array<PublicExpenseUpsertChange | PublicExpenseDeleteChange>;
+  /** Always present — on an empty page it equals the cursor sent. Store it and send it next time. */
+  next_cursor!: string;
   has_more!: boolean;
 }
 

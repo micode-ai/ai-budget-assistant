@@ -17,6 +17,7 @@ import {
 import { ReceiptSplitService } from '../receipt-split/receipt-split.service';
 import { ExpenseCreatedHooksService, LearnableExpenseItem } from './expense-created-hooks.service';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
+import { touchExpenses } from './expense-touch.util';
 
 /**
  * CRUD orchestrator for expenses. `bulkUpdate` lives in ExpenseBulkService,
@@ -860,6 +861,8 @@ export class ExpensesService {
     // A new line moves Σitems, so it moves both the tolerance gate and the group
     // sums the split was derived from.
     await this.rebuildCategorySplits(this.prisma, expensePk, Number(amount));
+    // Only a child row changed; bump the parent so change feeds re-deliver it (expense-touch.util.ts).
+    await touchExpenses(this.prisma, accountId, { id: expensePk });
     return created;
   }
 
@@ -885,6 +888,7 @@ export class ExpensesService {
     // Editing a line price moves money out from under the split just as an
     // amount edit does — same rule, same re-derivation.
     await this.rebuildCategorySplits(this.prisma, expensePk, Number(amount));
+    await touchExpenses(this.prisma, accountId, { id: expensePk });
     return updated;
   }
 
@@ -900,6 +904,7 @@ export class ExpensesService {
       data: { isDeleted: true, syncVersion: { increment: 1 } },
     });
     await this.rebuildCategorySplits(this.prisma, expensePk, Number(amount));
+    await touchExpenses(this.prisma, accountId, { id: expensePk });
     return { success: true };
   }
 
@@ -985,6 +990,9 @@ export class ExpensesService {
         })),
       });
 
+      // Only child rows changed; bump the parent so change feeds re-deliver it (expense-touch.util.ts).
+      await touchExpenses(tx, accountId, { id: expense.id });
+
       const result = await tx.expense.findUnique({
         where: { id: expenseId },
         include: {
@@ -1006,9 +1014,12 @@ export class ExpensesService {
     });
     if (!expense) throw new NotFoundException('Expense not found');
 
-    await this.prisma.expenseCategorySplit.updateMany({
-      where: { expenseId, isDeleted: false },
-      data: { isDeleted: true },
+    await this.prisma.$transaction(async (tx: PrismaClient) => {
+      await tx.expenseCategorySplit.updateMany({
+        where: { expenseId, isDeleted: false },
+        data: { isDeleted: true },
+      });
+      await touchExpenses(tx, accountId, { id: expense.id });
     });
 
     return { success: true };

@@ -261,6 +261,131 @@ describe('public read controllers (HTTP)', () => {
     });
   });
 
+  describe('GET /public/v1/expenses/changes', () => {
+    it('is routed to the feed, not captured by :id', async () => {
+      expenses = [{ ...expenseRow(), isDeleted: false, isPlanned: false } as any];
+      const res = await get('/public/v1/expenses/changes');
+      expect(res.status).toBe(200);
+      expect(prisma.expense.findFirst).not.toHaveBeenCalled();
+      expect(res.body.has_more).toBe(false);
+      expect(typeof res.body.next_cursor).toBe('string');
+      expect(res.body.changes).toHaveLength(1);
+      expect(res.body.changes[0].type).toBe('upsert');
+      // The upsert carries the detail shape (with items) and no feed-internal flags.
+      expect(res.body.changes[0].expense).toMatchObject({ id: EXP_ID, items: [], amount: '12.50' });
+      expect(res.body.changes[0].expense).not.toHaveProperty('isDeleted');
+      expect(res.body.changes[0].expense).not.toHaveProperty('is_planned');
+    });
+
+    it('emits deleted and planned rows as delete with deleted_at = updated_at', async () => {
+      expenses = [
+        { ...expenseRow(), id: 'e-del', isDeleted: true, isPlanned: false, updatedAt: new Date('2026-10-31T12:00:00.001Z') },
+        { ...expenseRow(), id: 'e-plan', isDeleted: false, isPlanned: true, updatedAt: new Date('2026-10-31T12:00:00.002Z') },
+      ] as any;
+      const res = await get('/public/v1/expenses/changes');
+      expect(res.body.changes).toEqual([
+        { type: 'delete', id: 'e-del', deleted_at: '2026-10-31T12:00:00.001Z' },
+        { type: 'delete', id: 'e-plan', deleted_at: '2026-10-31T12:00:00.002Z' },
+      ]);
+    });
+
+    it('a tier 1 account gets upserts with text fields withheld', async () => {
+      token = tokenRow(['expenses:read'], 1);
+      expenses = [{ ...expenseRow(), isDeleted: false, isPlanned: false } as any];
+      const res = await get('/public/v1/expenses/changes');
+      expect(res.status).toBe(200);
+      expect(res.body.changes[0].expense).toMatchObject({ description: null, merchant: null });
+      expect(JSON.stringify(res.body)).not.toMatch(/Groceries|Biedronka/);
+    });
+
+    it('requires expenses:read', async () => {
+      token = tokenRow(['receipts:read']);
+      const res = await get('/public/v1/expenses/changes');
+      expect(res.status).toBe(403);
+      expect(res.body.error.code).toBe('insufficient_scope');
+    });
+
+    it.each([
+      ['limit above 500', 'limit=501'],
+      ['limit 0', 'limit=0'],
+      ['an unknown parameter', 'since=2026-10-01'],
+    ])('rejects %s with validation_failed', async (_label, qs) => {
+      const res = await get(`/public/v1/expenses/changes?${qs}`);
+      expect(res.status).toBe(400);
+      expect(res.body.error.code).toBe('validation_failed');
+    });
+
+    it('accepts limit=500', async () => {
+      expenses = [];
+      const res = await get('/public/v1/expenses/changes?limit=500');
+      expect(res.status).toBe(200);
+      expect(prisma.expense.findMany.mock.calls[0][0].take).toBe(501);
+    });
+
+    it('a malformed cursor is invalid_cursor', async () => {
+      const res = await get('/public/v1/expenses/changes?cursor=nope!');
+      expect(res.status).toBe(400);
+      expect(res.body.error.code).toBe('invalid_cursor');
+    });
+  });
+
+  describe('GET /public/v1/expenses/:id/receipt', () => {
+    const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46]);
+    const receiptToken = (tier = 0) => tokenRow(['receipts:read'], tier);
+
+    it('streams the original bytes with sniffed type, inline filename, no-store and nosniff', async () => {
+      token = receiptToken();
+      detail = { id: EXP_ID, receiptImage: JPEG, receiptMimeType: 'text/html' } as any;
+      const res = await get(`/public/v1/expenses/${EXP_ID}/receipt`).buffer(true).parse((r, cb) => {
+        const chunks: Buffer[] = [];
+        r.on('data', (c: Buffer) => chunks.push(c));
+        r.on('end', () => cb(null, Buffer.concat(chunks)));
+      });
+      expect(res.status).toBe(200);
+      expect(res.headers['content-type']).toBe('image/jpeg');
+      expect(res.headers['content-disposition']).toBe(`inline; filename="receipt-${EXP_ID}.jpg"`);
+      expect(res.headers['cache-control']).toBe('private, no-store');
+      expect(res.headers['x-content-type-options']).toBe('nosniff');
+      expect(Buffer.compare(res.body as Buffer, JPEG)).toBe(0);
+      expect(prisma.expense.findFirst).toHaveBeenCalledWith(
+        expect.objectContaining({ where: { id: EXP_ID, accountId: 'acc-1', isDeleted: false, isPlanned: false } }),
+      );
+    });
+
+    it('404s not_found when the expense has no image', async () => {
+      token = receiptToken();
+      detail = { id: EXP_ID, receiptImage: null } as any;
+      const res = await get(`/public/v1/expenses/${EXP_ID}/receipt`);
+      expect(res.status).toBe(404);
+      expect(res.body.error.code).toBe('not_found');
+    });
+
+    it('404s not_found when the expense is missing (deleted, planned, other account)', async () => {
+      token = receiptToken();
+      detail = null;
+      const res = await get(`/public/v1/expenses/${EXP_ID}/receipt`);
+      expect(res.status).toBe(404);
+      expect(res.body.error.code).toBe('not_found');
+    });
+
+    it('a tier 1 account is refused with account_encrypted before any lookup', async () => {
+      token = receiptToken(1);
+      detail = { id: EXP_ID, receiptImage: JPEG } as any;
+      const res = await get(`/public/v1/expenses/${EXP_ID}/receipt`);
+      expect(res.status).toBe(403);
+      expect(res.body.error.code).toBe('account_encrypted');
+      expect(prisma.expense.findFirst).not.toHaveBeenCalled();
+    });
+
+    it('requires receipts:read (expenses:read is not enough)', async () => {
+      token = tokenRow(['expenses:read']);
+      detail = { id: EXP_ID, receiptImage: JPEG } as any;
+      const res = await get(`/public/v1/expenses/${EXP_ID}/receipt`);
+      expect(res.status).toBe(403);
+      expect(res.body.error.code).toBe('insufficient_scope');
+    });
+  });
+
   describe('GET /public/v1/expenses/:id', () => {
     it('returns the expense with items', async () => {
       const res = await get(`/public/v1/expenses/${EXP_ID}`);
