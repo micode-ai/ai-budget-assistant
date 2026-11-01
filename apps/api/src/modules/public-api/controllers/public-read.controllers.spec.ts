@@ -93,6 +93,8 @@ describe('public read controllers (HTTP)', () => {
       findMany: jest.fn(async (args: any) => (args.select?.id && Object.keys(args.select).length === 1 ? [] : expenses)),
       findFirst: jest.fn(async () => detail),
     },
+    // DB clock for the changes feed's safety lag; well ahead of every fixture.
+    $queryRaw: jest.fn(async () => [{ now: new Date('2030-01-01T00:00:00.000Z') }]),
     // The query filters (publicCategoryWhere); the mock returns what such a query yields.
     category: {
       findMany: jest.fn(async () => [

@@ -192,6 +192,15 @@ const FEED_CURSOR_ID = /^[0-9A-Za-z-]{0,64}$/;
  */
 const START_CURSOR_PARTS = [new Date(0).toISOString(), ''];
 
+/**
+ * Safety lag of the changes feed (Ruling 21). `@updatedAt` is stamped when Prisma builds the
+ * statement, not when the transaction commits, so a slow transaction can commit a row whose
+ * `updatedAt` is already behind a cursor a client has paged past — and keyset paging would then
+ * skip it forever. Only rows at least this old (by the DATABASE clock) are served, which gives any
+ * in-flight transaction this long to commit before its rows can be paged past.
+ */
+export const PUBLIC_CHANGES_SAFETY_LAG_MS = 10_000;
+
 const PUBLIC_EXPENSE_CHANGES_SELECT = {
   ...PUBLIC_EXPENSE_DETAIL_SELECT,
   isDeleted: true,
@@ -241,16 +250,24 @@ export async function listPublicExpenseChanges(
   q: { cursor?: string; limit?: number },
 ): Promise<PublicExpenseChangesPage> {
   const limit = q.limit ?? PUBLIC_CHANGES_DEFAULT_LIMIT;
-  const where: Prisma.ExpenseWhereInput = { accountId };
-
+  let after: Prisma.ExpenseWhereInput | undefined;
   if (q.cursor !== undefined) {
     const [cAt, cId] = decodeCursor(q.cursor, 2);
     if (!ISO_MS.test(cAt) || !FEED_CURSOR_ID.test(cId)) throw invalidCursor();
     const at = new Date(cAt);
     // Round-trip check rejects impossible dates (`2026-02-30T…` normalises to March).
     if (Number.isNaN(at.getTime()) || at.toISOString() !== cAt) throw invalidCursor();
-    where.OR = [{ updatedAt: { gt: at } }, { updatedAt: at, id: { gt: cId } }];
+    after = { OR: [{ updatedAt: { gt: at } }, { updatedAt: at, id: { gt: cId } }] };
   }
+
+  // The lag is measured on the DB clock (one `SELECT now()` per request), never the app server's,
+  // so clock skew between API and Postgres cannot shrink it. Rows still inside the window are not
+  // fetched at all, so `next_cursor` — the last RETURNED row, or the input cursor on an empty page —
+  // can never move past them, and `has_more` does not count them.
+  const [{ now: dbNow }] = await prisma.$queryRaw<Array<{ now: Date }>>`SELECT now() AS now`;
+  const settledBefore = new Date(dbNow.getTime() - PUBLIC_CHANGES_SAFETY_LAG_MS);
+  const where: Prisma.ExpenseWhereInput = { accountId, updatedAt: { lte: settledBefore } };
+  if (after) where.AND = [after];
 
   const fetched = await prisma.expense.findMany({
     where,

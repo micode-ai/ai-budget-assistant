@@ -66,7 +66,16 @@ function fakePrisma(rows: Row[]) {
     return out;
   });
   const findFirst = jest.fn(async (args: any) => (await findMany({ ...args, take: 1 }))[0] ?? null);
-  return { prisma: { expense: { findMany, findFirst } } as unknown as PrismaService, findMany, findFirst };
+  // The DB clock for the changes feed's safety lag; far ahead of every fixture unless a test moves it.
+  const clock = { now: new Date('2030-01-01T00:00:00.000Z') };
+  const $queryRaw = jest.fn(async () => [{ now: clock.now }]);
+  return {
+    prisma: { expense: { findMany, findFirst }, $queryRaw } as unknown as PrismaService,
+    findMany,
+    findFirst,
+    clock,
+    $queryRaw,
+  };
 }
 
 const day = (d: string) => new Date(`${d}T00:00:00.000Z`);
@@ -338,6 +347,58 @@ describe('listPublicExpenseChanges', () => {
     row.updatedAt = at('2026-10-01T10:00:01.000Z');
     const p2 = await listPublicExpenseChanges(prisma, 'acc-1', { cursor: p1.nextCursor });
     expect(p2.changes.map(changeId)).toEqual([id(1)]);
+  });
+
+  describe('safety lag (Ruling 21)', () => {
+    const NOW = new Date('2026-10-01T12:00:00.000Z');
+    const ago = (s: number) => new Date(NOW.getTime() - s * 1000);
+
+    it('holds back a row updated 5 s ago (DB clock) and serves it once it is 11 s old', async () => {
+      const row = expense(1, '2026-10-01', { updatedAt: ago(5) });
+      const { prisma, clock, $queryRaw } = fakePrisma([row]);
+      clock.now = NOW;
+
+      const p1 = await listPublicExpenseChanges(prisma, 'acc-1', {});
+      expect(p1.changes).toEqual([]);
+      expect($queryRaw).toHaveBeenCalled();
+
+      row.updatedAt = ago(11);
+      const p2 = await listPublicExpenseChanges(prisma, 'acc-1', {});
+      expect(p2.changes.map(changeId)).toEqual([id(1)]);
+    });
+
+    it('an empty page with only in-window rows returns the input cursor and has_more=false', async () => {
+      const rows = [expense(1, '2026-10-01', { updatedAt: ago(30) })];
+      const { prisma, clock } = fakePrisma(rows);
+      clock.now = NOW;
+      const p1 = await listPublicExpenseChanges(prisma, 'acc-1', {});
+      expect(p1.changes.map(changeId)).toEqual([id(1)]);
+
+      rows.push(expense(2, '2026-10-01', { updatedAt: ago(5) }), expense(3, '2026-10-01', { updatedAt: ago(1) }));
+      const p2 = await listPublicExpenseChanges(prisma, 'acc-1', { cursor: p1.nextCursor, limit: 1 });
+      expect(p2.changes).toEqual([]);
+      expect(p2.hasMore).toBe(false);
+      expect(p2.nextCursor).toBe(p1.nextCursor);
+    });
+
+    it('next_cursor stops at the last settled row, before in-window rows', async () => {
+      const { prisma, clock } = fakePrisma([
+        expense(1, '2026-10-01', { updatedAt: ago(20) }),
+        expense(2, '2026-10-01', { updatedAt: ago(3) }),
+      ]);
+      clock.now = NOW;
+      const page = await listPublicExpenseChanges(prisma, 'acc-1', {});
+      expect(page.changes.map(changeId)).toEqual([id(1)]);
+      expect(page.hasMore).toBe(false);
+      expect(decodeCursor(page.nextCursor, 2)).toEqual([ago(20).toISOString(), id(1)]);
+    });
+
+    it('puts updatedAt <= dbNow - 10 s into the query itself', async () => {
+      const { prisma, clock, findMany } = fakePrisma([]);
+      clock.now = NOW;
+      await listPublicExpenseChanges(prisma, 'acc-1', {});
+      expect(findMany.mock.calls[0][0].where.updatedAt).toEqual({ lte: ago(10) });
+    });
   });
 
   it('defaults to 200 and fetches one extra row', async () => {
