@@ -16,8 +16,11 @@ Feature page: `docs/wiki/features/public-api.md`.
 ## Enable sequence
 
 1. **nginx** (window). Back up `/opt/shared-nginx/nginx.conf` and `conf.d/ai-budget.conf` with a timestamp suffix. Apply the three
-   parts of `docker/nginx/api-public.conf`: the `budget_public` zone at http level; `location /public/` and `location /oauth/` in the
-   `api.ai-budget.pl` server above `location /`; the `frame-ancestors`/`X-Frame-Options` headers in the `app.ai-budget.pl` server
+   parts of `docker/nginx/api-public.conf`: the `budget_public` zone at http level, keyed on the existing `$budget_limit_key` map
+   (so CORS preflights are exempt) and declared after it; `location /public/` and `location /oauth/` in the
+   `api.ai-budget.pl` server above `location /`. **Copy the proxy lines of the live `location /` exactly** into both new locations
+   (`proxy_pass` in the same form, the `resolver` line if `proxy_pass` uses a variable, every `proxy_set_header`, the timeouts,
+   `proxy_buffering`, `client_max_body_size`); the snippet's proxy lines are only an illustration. Third, the `frame-ancestors`/`X-Frame-Options` headers in the `app.ai-budget.pl` server
    (repeat them in any location that has its own `add_header`). Edit in place (`cat new > file`, never `sed -i`; see
    `docs/ops/api-rate-limit.md`). Then `docker exec shared-nginx nginx -t`; reload, and confirm the workers cycled (`docker exec
    shared-nginx ps` before and after) or fall back to `docker restart shared-nginx`. Re-check every site afterwards.
@@ -36,7 +39,19 @@ Feature page: `docs/wiki/features/public-api.md`.
 4. **Register AI Accounting's app** (as a developer, in the app: Settings, Developers). Exact `redirect_uri` strings, `https://` only.
 5. **Mark it verified** in admin, API apps: verified, limits **600 per connection / 10,000 per app**. Without this it runs at the
    default 120 / 1,200 per minute.
-6. Run the pilot checklist below with AI Accounting, then announce.
+6. Run the pilot checklist below with AI Accounting.
+7. **Publish the help section** (it stays dark until launch, Ruling 32). `user_docs/*/45-connected-apps.md` exist in all nine
+   locales but are registered nowhere. Register `45-connected-apps` in the three places: `scripts/generate-help-content.js`
+   (`SECTION_ORDER`), `apps/mobile/src/help/sections.ts` (with an icon and colour) and `docs/marketing/help/build_help.py`
+   (`SECTIONS`). Then:
+   ```bash
+   npm run generate:help                                    # apps/mobile/src/help/content.ts (in-app help, ships with the app)
+   LANDING_BASE= ROBOTS="index,follow,max-image-preview:large" python docs/marketing/help/build_help.py
+   LANDING_BASE= ROBOTS="index,follow,max-image-preview:large" python docs/marketing/landing/build_landing.py  # sitemaps, llms-full
+   git add -f docs/marketing/help/site docs/marketing/landing/site   # docs/marketing is gitignored: new pages 404 otherwise
+   ```
+   The env-less build emits a `noindex` preview over production, so never run it without those two variables.
+8. Announce.
 
 AI Accounting is on the same VPS, so all its calls reach nginx from one IP and share one `budget_public` bucket (50 r/s, burst 200).
 Watch `limiting requests ... zone "budget_public"` in the nginx error log during the pilot; raise the rate if it shows up.
@@ -58,4 +73,6 @@ they proxy to 404s, and the header and zone are harmless. Remove them only if th
 - [ ] Receipt download through `receipts:read` works.
 - [ ] The changes feed lags by about 10 s: confirm it is acceptable to the integration.
 - [ ] The consent page cannot be framed: `curl -I https://app.ai-budget.pl/authorize` shows `Content-Security-Policy: frame-ancestors 'none'` and `X-Frame-Options: DENY`; check an asset path (a location with its own `add_header`) too.
-- [ ] A 429 from `/public/` carries CORS headers and `Retry-After`, if it can be provoked.
+- [ ] A 429 from `/public/` carries `Retry-After`, if it can be provoked. Its CORS headers are present only for our own origins
+      (`$budget_cors_origin`); a browser client on a third-party origin sees an unreadable 429 (a CORS error), server-side
+      clients are unaffected.
