@@ -139,11 +139,11 @@ export class ListPublicExpensesQueryDto {
 }
 
 export const PUBLIC_CHANGES_DEFAULT_LIMIT = 200;
-export const PUBLIC_CHANGES_MAX_LIMIT = 500;
+export const PUBLIC_CHANGES_MAX_LIMIT = 200;
 
 /** `GET /public/v1/expenses/changes` query. */
 export class ListPublicExpenseChangesQueryDto {
-  /** 1–500, default 200. */
+  /** 1–200, default 200. */
   @ApiPropertyOptional({
     type: 'integer',
     minimum: 1,

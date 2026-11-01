@@ -27,7 +27,7 @@ export const TEXTS_EN: DocTexts = {
 
   // ── shared error responses ────────────────────────────────────────────────
   'error.public.400':
-    '`validation_failed` — the request is malformed (unknown parameter, wrong type or format, missing required field); `details.fields` lists the problems per field. `invalid_cursor` — the cursor was not taken unchanged from a previous response.',
+    '`validation_failed` — the request is malformed (unknown parameter, wrong type or format, missing required field); `details.fields` lists the problems per field. `invalid_cursor` — the cursor was not taken unchanged from a previous response. A well-formed request that refers to records outside the connected account, or to fields a shared group owns, is `422`, not `400`.',
   'error.public.401':
     '`invalid_token` — the access token is missing, invalid, expired or revoked. Refresh it once; if refreshing fails with `invalid_grant`, the user has to connect your app again.',
   'error.public.403':
@@ -41,7 +41,7 @@ export const TEXTS_EN: DocTexts = {
   'error.oauth.401':
     '`invalid_client` — unknown or blocked client, a wrong secret, or a secret sent by a public client.',
   'error.oauth.404': 'The public API is not enabled.',
-  'error.oauth.429': '`slow_down` — more than 30 token requests per minute for this client. Retry after 60 seconds.',
+  'error.oauth.429': '`slow_down` — more than 30 token requests per minute for this client (a public client is counted only on requests with its valid code or refresh token). Retry after 60 seconds.',
   'error.oauth.503': '`temporarily_unavailable` — retry shortly.',
 
   // ── OAuth ────────────────────────────────────────────────────────────────
@@ -97,7 +97,7 @@ export const TEXTS_EN: DocTexts = {
     '- A change appears in the feed about 10 seconds after it was made.\n' +
     '- Store `next_cursor` after processing each page (it is present even on an empty page) and continue from it; repeat while `has_more` is `true`.\n\n' +
     'Known limitations: an expense moved to another account is not reported as deleted in this one; renaming a tag or project does not re-emit the expenses that carry it. If names matter, do a full resync now and then.',
-  'op.listExpenseChanges.param.limit': 'Page size, 1–500 (default 200).',
+  'op.listExpenseChanges.param.limit': 'Page size, 1–200 (default 200).',
   'op.listExpenseChanges.param.cursor': '`next_cursor` from the previous page, unchanged. Omit it to start from the beginning.',
   'op.listExpenseChanges.response.200': 'One page of changes.',
 

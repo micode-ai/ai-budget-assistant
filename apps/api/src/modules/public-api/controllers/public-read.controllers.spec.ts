@@ -308,7 +308,7 @@ describe('public read controllers (HTTP)', () => {
     });
 
     it.each([
-      ['limit above 500', 'limit=501'],
+      ['limit above 200', 'limit=201'],
       ['limit 0', 'limit=0'],
       ['an unknown parameter', 'since=2026-10-01'],
     ])('rejects %s with validation_failed', async (_label, qs) => {
@@ -317,11 +317,11 @@ describe('public read controllers (HTTP)', () => {
       expect(res.body.error.code).toBe('validation_failed');
     });
 
-    it('accepts limit=500', async () => {
+    it('accepts limit=200 (the maximum)', async () => {
       expenses = [];
-      const res = await get('/public/v1/expenses/changes?limit=500');
+      const res = await get('/public/v1/expenses/changes?limit=200');
       expect(res.status).toBe(200);
-      expect(prisma.expense.findMany.mock.calls[0][0].take).toBe(501);
+      expect(prisma.expense.findMany.mock.calls[0][0].take).toBe(201);
     });
 
     it('a malformed cursor is invalid_cursor', async () => {

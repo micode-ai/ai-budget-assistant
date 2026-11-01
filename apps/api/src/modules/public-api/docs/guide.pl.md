@@ -4,7 +4,7 @@ AI Budget API pozwala Twojej aplikacji odczytywać i zapisywać wydatki użytkow
 
 - Adres bazowy API: `https://api.ai-budget.pl/public/v1`
 - Adres autoryzacji: `https://app.ai-budget.pl/authorize`
-- Adres tokenów: `https://api.ai-budget.pl/oauth/token`
+- Adres endpointu tokenów: `https://api.ai-budget.pl/oauth/token`
 - Pola JSON są w `snake_case`. Kwoty to **ciągi znaków** z liczbą dziesiętną (`"42.50"`), daty mają format `YYYY-MM-DD`, znaczniki czasu — ISO-8601 w UTC.
 
 ## 1. Zarejestruj aplikację
@@ -32,7 +32,7 @@ Każde żądanie autoryzacji używa PKCE z metodą `S256` (inne metody nie są a
 | `code_challenge` | SHA-256 z `code_verifier` w base64url (43 znaki) |
 | `code_challenge_method` | `S256` |
 
-JavaScript (przeglądarka lub Node.js 18+):
+JavaScript dla przeglądarki (przekierowuje i używa `sessionStorage`; sama część PKCE działa też w Node.js 20+):
 
 ```js
 function base64url(bytes) {
@@ -105,7 +105,7 @@ const res = await fetch('https://api.ai-budget.pl/oauth/token', {
     client_id: 'aba_ci_q7Lx2Vb9TmR4kWc8Zp1sYg',
   }),
 });
-const tokens = await res.json();
+let tokens = await res.json();
 ```
 
 Odpowiedź:
@@ -128,7 +128,7 @@ Odpowiedź:
 Wysyłaj token dostępu w nagłówku `Authorization`:
 
 ```bash
-curl https://api.ai-budget.pl/public/v1/expenses?limit=50 \
+curl "https://api.ai-budget.pl/public/v1/expenses?limit=50" \
   -H "Authorization: Bearer $ACCESS_TOKEN"
 ```
 
@@ -198,7 +198,7 @@ Aby odłączyć aplikację, wyślij dowolny z tokenów na `POST https://api.ai-b
 
 Aby utrzymywać własną kopię wydatków, czytaj strumień zmian `GET https://api.ai-budget.pl/public/v1/expenses/changes`, zamiast ponownie pobierać listę:
 
-- Bez `cursor` strumień zaczyna się od początku: wszystkie wydatki oraz dawne usunięcia.
+- Bez `cursor` strumień zaczyna się od początku: wszystkie wydatki oraz wszystkie usunięcia, jakie kiedykolwiek zapisano na koncie. Klient startujący bez kursora dostaje więc każde dawne usunięcie jako `delete`, przeważnie dla identyfikatorów, których nigdy nie widział.
 - Każdy wpis to albo `{"type": "upsert", "expense": {...}}` — wstaw lub zastąp swoją kopię — albo `{"type": "delete", "id": "..."}` — usuń ją. Usunięcie może wskazywać `id`, którego nigdy nie otrzymałeś: usunięcie nieznanego `id` nic nie zmienia.
 - Wydatek usunięty oraz wydatek zamieniony w planowany przychodzą jako `delete`.
 - Wydatek edytowany ponownie przychodzi jeszcze raz, w najnowszej wersji, na końcu strumienia.
@@ -227,7 +227,7 @@ async function sync(db) {
 
 Znane ograniczenia:
 
-- Wydatek przeniesiony na inne konto nie jest zgłaszany jako usunięty w koncie, z którego zniknął.
+- Wydatek przeniesiony na inne konto nie jest zgłaszany jako usunięty na koncie, z którego go przeniesiono.
 - Zmiana nazwy tagu lub projektu nie powoduje ponownego wysłania wydatków, które go mają. Jeśli nazwy są dla Ciebie ważne, co jakiś czas wykonaj pełną resynchronizację (ponowna synchronizacja bez kursora).
 
 ## 7. Dodawanie, edycja i usuwanie wydatków
@@ -293,9 +293,11 @@ Logikę opieraj na `code`; `message` jest dla ludzi i może się zmieniać. Mog�
 
 - **120 żądań na minutę na połączenie** (konto jednego użytkownika w Twojej aplikacji).
 - **1200 żądań na minutę na aplikację**, łącznie dla wszystkich jej połączeń.
-- `/oauth/token`: 30 żądań na minutę na aplikację.
+- `/oauth/token`: 30 żądań na minutę na aplikację. Klient publiczny jest liczony tylko przy żądaniach z ważnym kodem autoryzacji lub tokenem odświeżania tego klienta.
 
-Każda odpowiedź `/public/v1` zawiera `X-RateLimit-Limit` i `X-RateLimit-Remaining` (dla tego limitu, który jest bliżej wyczerpania); faktyczne limity Twojej aplikacji to te z nagłówków. Po przekroczeniu limitu dostajesz `429 rate_limited` z nagłówkiem `Retry-After` w sekundach — odczekaj tyle przed kolejnym żądaniem.
+Każda odpowiedź `/public/v1` na uwierzytelnione i autoryzowane żądanie zawiera `X-RateLimit-Limit` i `X-RateLimit-Remaining` (dla tego limitu, który jest bliżej wyczerpania); odpowiedź `401` lub `403` ich nie ma. Faktyczne limity Twojej aplikacji to te z nagłówków. Po przekroczeniu limitu dostajesz `429 rate_limited` z nagłówkiem `Retry-After` w sekundach — odczekaj tyle przed kolejnym żądaniem.
+
+Przed API działa też serwer pośredniczący, który ogranicza zalewy żądań. Jego `429` nie ma powyższego formatu JSON, a aplikacji przeglądarkowej z obcej domeny przychodzi bez nagłówków CORS, więc przeglądarka zgłasza go jako błąd sieci. Taki nieczytelny błąd traktuj jak `429`: odczekaj i ponów.
 
 ## 10. Konta szyfrowane end-to-end
 

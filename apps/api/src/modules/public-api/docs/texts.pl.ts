@@ -23,7 +23,7 @@ export const TEXTS_PL: DocTexts = {
 
   // ── shared error responses ────────────────────────────────────────────────
   'error.public.400':
-    '`validation_failed` — niepoprawne żądanie (nieznany parametr, zły typ lub format, brak wymaganego pola); `details.fields` zawiera błędy dla poszczególnych pól. `invalid_cursor` — kursor nie pochodzi w niezmienionej postaci z poprzedniej odpowiedzi.',
+    '`validation_failed` — niepoprawne żądanie (nieznany parametr, zły typ lub format, brak wymaganego pola); `details.fields` zawiera błędy dla poszczególnych pól. `invalid_cursor` — kursor nie pochodzi w niezmienionej postaci z poprzedniej odpowiedzi. Poprawne żądanie, które odwołuje się do rekordów spoza połączonego konta albo do pól należących do wspólnej grupy, dostaje `422`, nie `400`.',
   'error.public.401':
     '`invalid_token` — brak tokenu dostępu albo jest on niepoprawny, wygasł lub został unieważniony. Odśwież go raz; jeśli odświeżenie zwróci `invalid_grant`, użytkownik musi ponownie połączyć Twoją aplikację.',
   'error.public.403':
@@ -37,7 +37,7 @@ export const TEXTS_PL: DocTexts = {
   'error.oauth.401':
     '`invalid_client` — nieznany lub zablokowany klient, błędny sekret albo sekret wysłany przez klienta publicznego.',
   'error.oauth.404': 'Publiczne API nie jest włączone.',
-  'error.oauth.429': '`slow_down` — ponad 30 żądań tokenu na minutę dla tego klienta. Ponów po 60 sekundach.',
+  'error.oauth.429': '`slow_down` — ponad 30 żądań tokenu na minutę dla tego klienta (klient publiczny jest liczony tylko przy żądaniach z jego ważnym kodem lub tokenem odświeżania). Ponów po 60 sekundach.',
   'error.oauth.503': '`temporarily_unavailable` — ponów za chwilę.',
 
   // ── OAuth ────────────────────────────────────────────────────────────────
@@ -93,7 +93,7 @@ export const TEXTS_PL: DocTexts = {
     '- Zmiana pojawia się w strumieniu mniej więcej 10 sekund po jej wprowadzeniu.\n' +
     '- Po przetworzeniu każdej strony zapisz `next_cursor` (jest obecny także na pustej stronie) i kontynuuj od niego; powtarzaj, dopóki `has_more` to `true`.\n\n' +
     'Znane ograniczenia: wydatek przeniesiony na inne konto nie jest zgłaszany w tym koncie jako usunięty; zmiana nazwy tagu lub projektu nie powoduje ponownego wysłania wydatków, które go mają. Jeśli nazwy są dla Ciebie ważne, co jakiś czas wykonaj pełną resynchronizację.',
-  'op.listExpenseChanges.param.limit': 'Rozmiar strony, 1–500 (domyślnie 200).',
+  'op.listExpenseChanges.param.limit': 'Rozmiar strony, 1–200 (domyślnie 200).',
   'op.listExpenseChanges.param.cursor': '`next_cursor` z poprzedniej strony, bez zmian. Pomiń, aby zacząć od początku.',
   'op.listExpenseChanges.response.200': 'Jedna strona zmian.',
 

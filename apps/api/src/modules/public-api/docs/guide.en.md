@@ -32,7 +32,7 @@ Every authorization request uses PKCE with `S256` (no other method is accepted).
 | `code_challenge` | base64url SHA-256 of the `code_verifier` (43 characters) |
 | `code_challenge_method` | `S256` |
 
-JavaScript (browser or Node.js 18+):
+JavaScript for the browser (it redirects and uses `sessionStorage`; the PKCE part alone also runs in Node.js 20+):
 
 ```js
 function base64url(bytes) {
@@ -105,7 +105,7 @@ const res = await fetch('https://api.ai-budget.pl/oauth/token', {
     client_id: 'aba_ci_q7Lx2Vb9TmR4kWc8Zp1sYg',
   }),
 });
-const tokens = await res.json();
+let tokens = await res.json();
 ```
 
 Response:
@@ -128,7 +128,7 @@ The **access token** lives **1 hour**. The **refresh token** is valid for **90 d
 Send the access token in the `Authorization` header:
 
 ```bash
-curl https://api.ai-budget.pl/public/v1/expenses?limit=50 \
+curl "https://api.ai-budget.pl/public/v1/expenses?limit=50" \
   -H "Authorization: Bearer $ACCESS_TOKEN"
 ```
 
@@ -198,7 +198,7 @@ To disconnect, send either token to `POST https://api.ai-budget.pl/oauth/revoke`
 
 To keep your own copy of the expenses, read the changes feed `GET https://api.ai-budget.pl/public/v1/expenses/changes` instead of re-listing:
 
-- Without `cursor` the feed starts from the beginning: every expense, plus deletions from the past.
+- Without `cursor` the feed starts from the beginning: every expense, plus every deletion ever recorded in the account. A client starting without a cursor therefore receives each historical deletion as a `delete`, mostly for ids it never saw.
 - Each entry is either `{"type": "upsert", "expense": {...}}` — insert or replace your copy — or `{"type": "delete", "id": "..."}` — remove it. A delete can name an id you never received: deleting an unknown id is a no-op.
 - A deleted expense, and an expense turned into a planned one, both arrive as `delete`.
 - An expense edited again arrives again, with its latest state, at the end of the feed.
@@ -293,9 +293,11 @@ Branch on `code`; `message` is for people and may change. New codes may be added
 
 - **120 requests per minute per connection** (one user's account in your app).
 - **1,200 requests per minute per app**, across all its connections.
-- `/oauth/token`: 30 requests per minute per app.
+- `/oauth/token`: 30 requests per minute per app. A public client is counted only on requests that carry a valid authorization code or refresh token of that client.
 
-Every `/public/v1` response carries `X-RateLimit-Limit` and `X-RateLimit-Remaining` (for whichever limit is closer to running out); your app's actual limits are the ones in these headers. Over the limit you get `429 rate_limited` with a `Retry-After` header in seconds — wait that long before the next request.
+Every authenticated and authorised `/public/v1` response carries `X-RateLimit-Limit` and `X-RateLimit-Remaining` (for whichever limit is closer to running out); a `401` or `403` does not. Your app's actual limits are the ones in these headers. Over the limit you get `429 rate_limited` with a `Retry-After` header in seconds — wait that long before the next request.
+
+In front of the API an edge proxy also caps floods. Its `429` is not the JSON above and, for a browser app on a third-party origin, carries no CORS headers, so the browser reports it as a network error. Treat such an unreadable failure like a `429`: back off and retry.
 
 ## 10. End-to-end encrypted accounts
 
