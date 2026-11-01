@@ -20,7 +20,8 @@ export type PublicApiErrorCode =
   | 'method_not_allowed'
   | 'payload_too_large'
   | 'bad_request'
-  | 'internal_error';
+  | 'internal_error'
+  | 'invalid_cursor';
 
 export interface PublicApiErrorBody {
   error: { code: string; message: string; details?: Record<string, unknown> };
