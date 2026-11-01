@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import type { OAuthGrant, OAuthRevokedBy } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
@@ -55,6 +55,59 @@ export class OAuthGrantsService {
         data: { revokedAt: new Date(), revokedBy: by },
       }),
     ]);
+  }
+
+  /** Where-clause: the grant sits on an account where `userId` is CURRENTLY owner or editor. */
+  private writableBy(userId: string): Prisma.OAuthGrantWhereInput {
+    return { account: { members: { some: { userId, role: { in: ['owner', 'editor'] } } } } };
+  }
+
+  /**
+   * "Connected apps": active grants of non-deleted clients on every account where the caller is
+   * owner/editor (viewers get nothing for that account). A grant may have no tokens, and
+   * `lastUsedAt` may be null. Blocked clients stay listed so the UI can say so.
+   */
+  async listConnectedApps(userId: string) {
+    const rows = await this.prisma.oAuthGrant.findMany({
+      where: { revokedAt: null, client: { deletedAt: null }, ...this.writableBy(userId) },
+      orderBy: { createdAt: 'desc' },
+      select: {
+        id: true,
+        scopes: true,
+        createdAt: true,
+        lastUsedAt: true,
+        client: {
+          select: { name: true, logoUrl: true, homepageUrl: true, isVerified: true, status: true },
+        },
+        account: { select: { id: true, name: true } },
+        user: { select: { id: true, name: true } },
+      },
+    });
+    return rows.map((g) => ({
+      grantId: g.id,
+      app: {
+        name: g.client.name,
+        logoUrl: g.client.logoUrl,
+        homepageUrl: g.client.homepageUrl,
+        isVerified: g.client.isVerified,
+        status: g.client.status,
+      },
+      account: { id: g.account.id, name: g.account.name },
+      scopes: g.scopes,
+      connectedBy: { id: g.user.id, name: g.user.name },
+      connectedAt: g.createdAt,
+      lastUsedAt: g.lastUsedAt ?? null,
+    }));
+  }
+
+  /** Revokes as the user; 404 (no existence leak) unless the caller is owner/editor of the grant's account. */
+  async revokeAsMember(userId: string, grantId: string): Promise<void> {
+    const grant = await this.prisma.oAuthGrant.findFirst({
+      where: { id: grantId, revokedAt: null, ...this.writableBy(userId) },
+      select: { id: true },
+    });
+    if (!grant) throw new NotFoundException('Connected app not found');
+    await this.revoke(grant.id, 'user');
   }
 
   private replaceScopes(id: string, scopes: PublicScope[]): Promise<OAuthGrant> {
