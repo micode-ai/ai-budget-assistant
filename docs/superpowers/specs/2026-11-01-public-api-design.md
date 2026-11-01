@@ -107,7 +107,7 @@ on it. Later phases add domains to the same platform without redesigning it.
 |---|---|
 | Public REST API | `https://api.ai-budget.pl/public/v1/...` |
 | Token, revoke endpoints | `https://api.ai-budget.pl/oauth/token`, `/oauth/revoke` |
-| Authorize (user-facing consent page) | `https://app.ai-budget.pl/oauth/authorize?...` |
+| Authorize (user-facing consent page) | `https://app.ai-budget.pl/authorize?...` (`app/oauth.tsx` is already the Google sign-in relay) |
 | Swagger UI + OpenAPI JSON | `https://api.ai-budget.pl/public/docs`, `/public/docs/openapi.json` |
 
 `public/(.*)` and `oauth/(.*)` are added to `GLOBAL_PREFIX_EXCLUDED_ROUTES`. The version lives in
@@ -125,7 +125,7 @@ OAuth 2.1 practice). Two client kinds:
 - **Public** (SPA / mobile, no secret): PKCE only.
 
 Flow:
-1. Third party redirects the user to `app.ai-budget.pl/oauth/authorize?response_type=code&client_id=…&redirect_uri=…&scope=…&state=…&code_challenge=…&code_challenge_method=S256`.
+1. Third party redirects the user to `app.ai-budget.pl/authorize?response_type=code&client_id=…&redirect_uri=…&scope=…&state=…&code_challenge=…&code_challenge_method=S256`.
 2. The SPA route validates the request against the API (`GET /api/v1/oauth/authorize/preview` —
    returns app name, logo, homepage, the human-readable scopes, the user's eligible accounts, or an
    error). Invalid `client_id` or a `redirect_uri` not exactly registered → error page **without**
@@ -154,7 +154,7 @@ prefixed `aba_at_` / `aba_rt_` so leaked tokens are recognisable by secret scann
 as SHA-256 hashes. Opaque, not JWT, so revocation and blocking take effect on the next request.
 
 Clickjacking: the consent route must not be framable — `Content-Security-Policy: frame-ancestors
-'none'` for `/oauth/*` in the web nginx config.
+'none'` for `/authorize` in the web nginx config.
 
 ### 3. Scopes (phase 1)
 
