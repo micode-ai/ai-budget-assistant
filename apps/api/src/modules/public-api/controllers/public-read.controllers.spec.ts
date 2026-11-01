@@ -12,6 +12,7 @@ import { PublicApiEnabledGuard } from '../../oauth/guards/public-api-enabled.gua
 import { PublicApiExceptionFilter } from '../filters/public-api-exception.filter';
 import { PublicApiAuthGuard } from '../guards/public-api-auth.guard';
 import { PublicApiRateLimitService } from '../public-api-rate-limit.service';
+import { PublicExpenseWriteAdapter } from '../public-expense-write.adapter';
 import { PublicAccountController } from './public-account.controller';
 import { PublicCategoriesController } from './public-categories.controller';
 import { PublicExpensesController } from './public-expenses.controller';
@@ -111,6 +112,7 @@ describe('public read controllers (HTTP)', () => {
         PublicApiExceptionFilter,
         { provide: PrismaService, useValue: prisma },
         { provide: CategoriesService, useValue: categories },
+        { provide: PublicExpenseWriteAdapter, useValue: {} },
         { provide: CacheService, useValue: { setIfAbsent: jest.fn(async () => false) } },
         { provide: PublicApiRateLimitService, useValue: { check: jest.fn(async () => ({ limit: 120, remaining: 119 })) } },
         { provide: ConfigService, useValue: { get: () => 'true' } },

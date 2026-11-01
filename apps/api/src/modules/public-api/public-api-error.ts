@@ -21,7 +21,8 @@ export type PublicApiErrorCode =
   | 'payload_too_large'
   | 'bad_request'
   | 'internal_error'
-  | 'invalid_cursor';
+  | 'invalid_cursor'
+  | 'idempotency_key_conflict';
 
 export interface PublicApiErrorBody {
   error: { code: string; message: string; details?: Record<string, unknown> };

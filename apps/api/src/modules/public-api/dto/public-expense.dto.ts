@@ -1,14 +1,22 @@
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
+  ArrayMinSize,
+  ArrayUnique,
+  IsArray,
   IsInt,
+  IsNumber,
   IsOptional,
   IsString,
   IsUUID,
+  Matches,
   Max,
   MaxLength,
   Min,
   MinLength,
   Validate,
+  ValidateIf,
+  ValidateNested,
   ValidationArguments,
   ValidatorConstraint,
   ValidatorConstraintInterface,
@@ -96,6 +104,231 @@ export class ListPublicExpensesQueryDto {
   @IsString()
   @MaxLength(1024)
   cursor?: string;
+}
+
+// ── write bodies ────────────────────────────────────────────────────────────
+
+/**
+ * Money: a decimal string, at most two decimal places and ten integer digits — the
+ * `Decimal(12, 2)` columns the values land in. `> 0` is checked separately where it applies.
+ */
+const MONEY = /^(0|[1-9]\d{0,9})(\.\d{1,2})?$/;
+/** Quantity: `Decimal(10, 3)` — at most three decimal places and seven integer digits. */
+const QUANTITY = /^(0|[1-9]\d{0,6})(\.\d{1,3})?$/;
+const CURRENCY = /^[A-Z]{3}$/;
+const TIME_HH_MM = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+export const PUBLIC_DESCRIPTION_MAX = 500;
+export const PUBLIC_NOTES_MAX = 2000;
+/** Same cap as the app's own `CreateExpenseDto.merchant`. */
+export const PUBLIC_MERCHANT_MAX = 120;
+export const PUBLIC_LOCATION_NAME_MAX = 200;
+export const PUBLIC_TAGS_MAX = 50;
+export const PUBLIC_ITEMS_MAX = 500;
+
+/**
+ * Amounts are decimal STRINGS. The global pipe runs with `enableImplicitConversion`, which would
+ * quietly turn a JSON number into a string and accept it; this keeps the raw JSON value so a
+ * number fails `IsString` instead of being accepted after a float round-trip.
+ */
+const RawValue = () => Transform(({ obj, key }) => (obj as Record<string, unknown>)[key]);
+
+@ValidatorConstraint({ name: 'isPositiveDecimal', async: false })
+export class IsPositiveDecimalConstraint implements ValidatorConstraintInterface {
+  validate(value: unknown): boolean {
+    return typeof value === 'string' && Number(value) > 0;
+  }
+  defaultMessage(args?: ValidationArguments): string {
+    return `${args?.property ?? 'value'} must be greater than 0`;
+  }
+}
+
+/** `undefined` skips validation; `null` is validated (and refused) — for fields that cannot be cleared. */
+const NotNullIfPresent = () => ValidateIf((_o, v) => v !== undefined);
+
+export class PublicLocationInput {
+  @IsNumber({ allowNaN: false, allowInfinity: false })
+  @Min(-90)
+  @Max(90)
+  lat!: number;
+
+  @IsNumber({ allowNaN: false, allowInfinity: false })
+  @Min(-180)
+  @Max(180)
+  lng!: number;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(PUBLIC_LOCATION_NAME_MAX)
+  name?: string | null;
+}
+
+export class PublicExpenseItemInput {
+  @IsString()
+  @MinLength(1)
+  @MaxLength(PUBLIC_DESCRIPTION_MAX)
+  description!: string;
+
+  /** Decimal string, up to three places, > 0. Default `"1"`. */
+  @IsOptional()
+  @RawValue()
+  @IsString()
+  @Matches(QUANTITY, { message: 'quantity must be a decimal string with at most 3 decimal places' })
+  @Validate(IsPositiveDecimalConstraint)
+  quantity?: string;
+
+  /** Decimal string, up to two places, >= 0. Default `"0"`. */
+  @IsOptional()
+  @RawValue()
+  @IsString()
+  @Matches(MONEY, { message: 'unit_price must be a decimal string with at most 2 decimal places' })
+  unit_price?: string;
+
+  /** Decimal string, up to two places, >= 0. */
+  @RawValue()
+  @IsString()
+  @Matches(MONEY, { message: 'total_price must be a decimal string with at most 2 decimal places' })
+  total_price!: string;
+}
+
+/**
+ * `POST /public/v1/expenses`. Anything not listed — debt, recurring, category split, trip payer,
+ * receipt, source — is refused by the global pipe (`forbidNonWhitelisted` → `validation_failed`).
+ */
+export class PublicExpenseCreateDto {
+  /** Decimal string, > 0, at most two decimal places, e.g. `"12.50"`. */
+  @RawValue()
+  @IsString()
+  @Matches(MONEY, { message: 'amount must be a decimal string with at most 2 decimal places' })
+  @Validate(IsPositiveDecimalConstraint)
+  amount!: string;
+
+  /** ISO 4217, upper case. Default: the account's base currency. */
+  @IsOptional()
+  @IsString()
+  @Matches(CURRENCY, { message: 'currency must be a three-letter ISO 4217 code in upper case' })
+  currency?: string;
+
+  /** `YYYY-MM-DD` */
+  @Validate(IsDateOnlyConstraint)
+  date!: string;
+
+  /** `HH:mm` (24-hour). */
+  @IsOptional()
+  @IsString()
+  @Matches(TIME_HH_MM, { message: 'time must be HH:mm' })
+  time?: string;
+
+  /** One of the account's live expense categories (`GET /categories`). */
+  @IsOptional()
+  @IsUUID('all')
+  category_id?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(PUBLIC_DESCRIPTION_MAX)
+  description?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(PUBLIC_MERCHANT_MAX)
+  merchant?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(PUBLIC_NOTES_MAX)
+  notes?: string;
+
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => PublicLocationInput)
+  location?: PublicLocationInput;
+
+  /** The account's live tags. */
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(PUBLIC_TAGS_MAX)
+  @ArrayUnique()
+  @IsUUID('all', { each: true })
+  tag_ids?: string[];
+
+  /** One of the account's live projects. */
+  @IsOptional()
+  @IsUUID('all')
+  project_id?: string;
+
+  /** Receipt line items. Create only — a PATCH cannot carry them. */
+  @IsOptional()
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayMaxSize(PUBLIC_ITEMS_MAX)
+  @ValidateNested({ each: true })
+  @Type(() => PublicExpenseItemInput)
+  items?: PublicExpenseItemInput[];
+}
+
+/**
+ * `PATCH /public/v1/expenses/{id}` — every field optional; an absent field is left unchanged.
+ * `null` clears a clearable field (`time`, `category_id`, `description`, `merchant`, `notes`,
+ * `location`, `project_id`); `tag_ids: []` removes every tag. `amount`, `currency`, `date` and
+ * `tag_ids` cannot be `null`. `items`, `source` and the creator are not writable.
+ */
+export class PublicExpenseUpdateDto {
+  @NotNullIfPresent()
+  @RawValue()
+  @IsString()
+  @Matches(MONEY, { message: 'amount must be a decimal string with at most 2 decimal places' })
+  @Validate(IsPositiveDecimalConstraint)
+  amount?: string;
+
+  @NotNullIfPresent()
+  @IsString()
+  @Matches(CURRENCY, { message: 'currency must be a three-letter ISO 4217 code in upper case' })
+  currency?: string;
+
+  @NotNullIfPresent()
+  @Validate(IsDateOnlyConstraint)
+  date?: string;
+
+  @IsOptional()
+  @IsString()
+  @Matches(TIME_HH_MM, { message: 'time must be HH:mm' })
+  time?: string | null;
+
+  @IsOptional()
+  @IsUUID('all')
+  category_id?: string | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(PUBLIC_DESCRIPTION_MAX)
+  description?: string | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(PUBLIC_MERCHANT_MAX)
+  merchant?: string | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(PUBLIC_NOTES_MAX)
+  notes?: string | null;
+
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => PublicLocationInput)
+  location?: PublicLocationInput | null;
+
+  @NotNullIfPresent()
+  @IsArray()
+  @ArrayMaxSize(PUBLIC_TAGS_MAX)
+  @ArrayUnique()
+  @IsUUID('all', { each: true })
+  tag_ids?: string[];
+
+  @IsOptional()
+  @IsUUID('all')
+  project_id?: string | null;
 }
 
 // ── responses ───────────────────────────────────────────────────────────────

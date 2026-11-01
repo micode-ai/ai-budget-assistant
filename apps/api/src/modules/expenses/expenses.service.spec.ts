@@ -631,6 +631,25 @@ describe('create with categorized receipt items', () => {
     expect('receiptFingerprint' in bare.create).toBe(false);
     expect('receiptFingerprint' in bare.update).toBe(false);
   });
+
+  // Public API (phase 1): the OAuth app that wrote the row. Create branch ONLY — a repeat of the
+  // same localId must never re-attribute a row — and never read from the dto, which the sync
+  // handler fills by spreading a client payload (a client could otherwise forge the attribution).
+  it('stores createdByOAuthClientId on the create branch only, from the options argument', async () => {
+    const { service, prisma } = makeCategorizedItemsCreateService();
+    await service.create('a1', 'u1', { ...baseDto } as any, { createdByOAuthClientId: 'client-db-1' });
+    const args = prisma.expense.upsert.mock.calls[0][0];
+    expect(args.create.createdByOAuthClientId).toBe('client-db-1');
+    expect('createdByOAuthClientId' in args.update).toBe(false);
+  });
+
+  it('ignores a createdByOAuthClientId smuggled in the dto', async () => {
+    const { service, prisma } = makeCategorizedItemsCreateService();
+    await service.create('a1', 'u1', { ...baseDto, createdByOAuthClientId: 'forged' } as any);
+    const args = prisma.expense.upsert.mock.calls[0][0];
+    expect('createdByOAuthClientId' in args.create).toBe(false);
+    expect('createdByOAuthClientId' in args.update).toBe(false);
+  });
 });
 
 // ---------------------------------------------------------------------------

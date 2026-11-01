@@ -183,7 +183,18 @@ export class ExpensesService {
     }
   }
 
-  async create(accountId: string, userId: string, dto: CreateExpenseDto): Promise<{ expense: any; isNew: boolean }> {
+  /**
+   * @param options.createdByOAuthClientId the public API's OAuth app (`OAuthClient.id`) writing this
+   *   row — written on the upsert's create branch only, so a repeat of the same `localId` never
+   *   re-attributes a row. Deliberately an argument and NOT a dto field: the sync handler builds its
+   *   dto by spreading a client payload, so a dto field would let any client forge the attribution.
+   */
+  async create(
+    accountId: string,
+    userId: string,
+    dto: CreateExpenseDto,
+    options: { createdByOAuthClientId?: string } = {},
+  ): Promise<{ expense: any; isNew: boolean }> {
     // Populated inside the transaction below (one resolved id per dto.items
     // entry, same index) and read again afterwards by the post-create
     // fire-and-forget rule-learning block — see the comment there.
@@ -238,6 +249,7 @@ export class ExpensesService {
         ...(dto.encryptedPayload !== undefined && { encryptedPayload: dto.encryptedPayload }),
         ...(dto.encryptionKeyVersion !== undefined && { encryptionKeyVersion: dto.encryptionKeyVersion }),
         ...(dto.externalRef !== undefined && { externalRef: dto.externalRef }),
+        ...(options.createdByOAuthClientId && { createdByOAuthClientId: options.createdByOAuthClientId }),
       };
 
       const updateData = {
