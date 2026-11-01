@@ -64,8 +64,9 @@ export const useConnectedAppsStore = create<ConnectedAppsState>()((set) => ({
     try {
       await api.disconnectConnectedApp(grantId);
     } catch (e) {
-      // 404: already revoked elsewhere, or no longer ours to revoke — either way it is not listed.
-      if (!isPublicApiUnavailable(e)) {
+      // 404: this grant is gone (revoked elsewhere, or no longer ours to revoke) — drop it from the
+      // list. Never a feature-off signal: only `load()` (the list route) may decide that.
+      if ((e as { status?: number } | null)?.status !== 404) {
         console.warn(`[connectedAppsStore] disconnect failed: ${failureLabel(e)}`);
         throw e;
       }

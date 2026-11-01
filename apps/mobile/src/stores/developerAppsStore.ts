@@ -67,12 +67,21 @@ function failureLabel(e: unknown): string {
 }
 
 export const useDeveloperAppsStore = create<DeveloperAppsState>()((set, get) => {
-  function noteFailure(label: string, e: unknown) {
-    if (isPublicApiUnavailable(e)) {
-      set({ availability: 'unavailable', apps: [], revealedSecret: null });
-      return;
-    }
+  function warn(label: string, e: unknown) {
     console.warn(`[developerAppsStore] ${label} failed: ${failureLabel(e)}`);
+  }
+
+  /**
+   * A 404 on `/developer/apps/:id` means THIS app is gone (deleted from another device or tab —
+   * `getOwned` answers "App not found"), never that the feature is off: only the list route may
+   * decide that. Drop the stale app and let the caller show `errors.notFound`.
+   */
+  function dropIfGone(id: string, e: unknown) {
+    if ((e as { status?: number } | null)?.status !== 404) return;
+    set((s) => ({
+      apps: s.apps.filter((a) => a.id !== id),
+      revealedSecret: s.revealedSecret?.appId === id ? null : s.revealedSecret,
+    }));
   }
 
   return {
@@ -89,8 +98,13 @@ export const useDeveloperAppsStore = create<DeveloperAppsState>()((set, get) => 
         const { apps } = await api.listDeveloperApps();
         set({ apps, loaded: true, availability: 'available' });
       } catch (e) {
-        noteFailure('loadApps', e);
-        if (!isPublicApiUnavailable(e)) set({ error: failureLabel(e) });
+        // The list route is the only one whose 404 means PUBLIC_API_ENABLED is off.
+        if (isPublicApiUnavailable(e)) {
+          set({ availability: 'unavailable', apps: [], revealedSecret: null });
+        } else {
+          warn('loadApps', e);
+          set({ error: failureLabel(e) });
+        }
       } finally {
         set({ isLoading: false });
       }
@@ -107,7 +121,7 @@ export const useDeveloperAppsStore = create<DeveloperAppsState>()((set, get) => 
         }));
         return app;
       } catch (e) {
-        noteFailure('createApp', e);
+        warn('createApp', e);
         throw e;
       }
     },
@@ -119,7 +133,8 @@ export const useDeveloperAppsStore = create<DeveloperAppsState>()((set, get) => 
         set((s) => ({ apps: s.apps.map((a) => (a.id === id ? { ...a, ...app } : a)) }));
         return app;
       } catch (e) {
-        noteFailure('updateApp', e);
+        warn('updateApp', e);
+        dropIfGone(id, e);
         throw e;
       }
     },
@@ -137,7 +152,8 @@ export const useDeveloperAppsStore = create<DeveloperAppsState>()((set, get) => 
           },
         });
       } catch (e) {
-        noteFailure('rotateSecret', e);
+        warn('rotateSecret', e);
+        dropIfGone(id, e);
         throw e;
       }
     },
@@ -146,10 +162,10 @@ export const useDeveloperAppsStore = create<DeveloperAppsState>()((set, get) => 
       try {
         await api.deleteDeveloperApp(id);
       } catch (e) {
-        // Already gone counts as deleted — unless the whole feature is off.
+        // 404: already gone, which is what the user asked for. Never a feature-off signal here.
         const status = (e as { status?: number } | null)?.status;
         if (status !== 404) {
-          noteFailure('deleteApp', e);
+          warn('deleteApp', e);
           throw e;
         }
       }

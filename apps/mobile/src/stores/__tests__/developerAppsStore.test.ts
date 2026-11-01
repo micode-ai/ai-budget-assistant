@@ -18,6 +18,7 @@ jest.mock('@/services/secureStorage', () => ({
 import { api } from '@/services/api';
 import { secureStorage } from '@/services/secureStorage';
 import { useDeveloperAppsStore } from '../developerAppsStore';
+import { developerAppErrorKey } from '@/features/developers/developerApps';
 
 const mockApi = api as unknown as Record<string, jest.Mock>;
 const err = (status?: number, message = 'x') =>
@@ -189,5 +190,57 @@ describe('edits', () => {
     await expect(useDeveloperAppsStore.getState().createApp(input)).rejects.toThrow('app_limit_reached');
     expect(useDeveloperAppsStore.getState().apps.map((a) => a.id)).toEqual(['a']);
     expect(useDeveloperAppsStore.getState().revealedSecret).toBeNull();
+  });
+});
+
+describe('a 404 on one app is not the feature turning off', () => {
+  // Catches: editing or rotating an app deleted from another device flipping the whole feature
+  // to 'unavailable' for the session, hiding both settings rows (probe() never retries).
+  it.each([
+    ['updateApp', () => useDeveloperAppsStore.getState().updateApp('a', { name: 'X' }), 'updateDeveloperApp'],
+    ['rotateSecret', () => useDeveloperAppsStore.getState().rotateSecret('a'), 'rotateDeveloperAppSecret'],
+  ] as const)('%s: drops the stale app, stays available, surfaces notFound', async (_label, call, method) => {
+    useDeveloperAppsStore.setState({ availability: 'available', loaded: true, apps: [app('a'), app('b')] as never });
+    mockApi[method].mockRejectedValue(err(404, 'App not found'));
+    let thrown: unknown;
+    await call().catch((e: unknown) => {
+      thrown = e;
+    });
+    expect(developerAppErrorKey(thrown)).toBe('developerApps.errors.notFound');
+    const s = useDeveloperAppsStore.getState();
+    expect(s.availability).toBe('available');
+    expect(s.apps.map((a) => a.id)).toEqual(['b']);
+  });
+
+  it('deleteApp: a 404 counts as deleted and keeps the feature available', async () => {
+    useDeveloperAppsStore.setState({ availability: 'available', loaded: true, apps: [app('a'), app('b')] as never });
+    mockApi.deleteDeveloperApp.mockRejectedValue(err(404));
+    await useDeveloperAppsStore.getState().deleteApp('a');
+    const s = useDeveloperAppsStore.getState();
+    expect(s.availability).toBe('available');
+    expect(s.apps.map((a) => a.id)).toEqual(['b']);
+  });
+
+  it('createApp: a 404 does not turn the feature off either', async () => {
+    useDeveloperAppsStore.setState({ availability: 'available', loaded: true, apps: [app('a')] as never });
+    mockApi.createDeveloperApp.mockRejectedValue(err(404));
+    await expect(useDeveloperAppsStore.getState().createApp(input)).rejects.toThrow();
+    expect(useDeveloperAppsStore.getState().availability).toBe('available');
+    expect(useDeveloperAppsStore.getState().apps.map((a) => a.id)).toEqual(['a']);
+  });
+
+  it('a non-404 failure on one app leaves the list alone', async () => {
+    useDeveloperAppsStore.setState({ availability: 'available', apps: [app('a')] as never });
+    mockApi.updateDeveloperApp.mockRejectedValue(err(500));
+    await expect(useDeveloperAppsStore.getState().updateApp('a', { name: 'X' })).rejects.toThrow();
+    expect(useDeveloperAppsStore.getState().apps.map((a) => a.id)).toEqual(['a']);
+  });
+
+  it('loadApps: a 404 from the list route still turns the feature off', async () => {
+    useDeveloperAppsStore.setState({ availability: 'available', apps: [app('a')] as never });
+    mockApi.listDeveloperApps.mockRejectedValue(err(404));
+    await useDeveloperAppsStore.getState().loadApps();
+    expect(useDeveloperAppsStore.getState().availability).toBe('unavailable');
+    expect(useDeveloperAppsStore.getState().apps).toEqual([]);
   });
 });

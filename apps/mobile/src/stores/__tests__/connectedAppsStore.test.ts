@@ -93,8 +93,11 @@ it('keeps the grant and rethrows when the disconnect fails', async () => {
 it('treats a 404 on disconnect as already disconnected', async () => {
   useConnectedAppsStore.setState({ items: [grant('g1')] as never });
   mockApi.disconnectConnectedApp.mockRejectedValue(err(404));
+  useDeveloperAppsStore.setState({ availability: 'available' });
   await useConnectedAppsStore.getState().disconnect('g1');
   expect(useConnectedAppsStore.getState().items).toEqual([]);
+  // A per-grant 404 is "this grant is gone", never "the feature is off".
+  expect(useDeveloperAppsStore.getState().availability).toBe('available');
 });
 
 it('reset() clears everything', () => {
