@@ -22,7 +22,7 @@ import {
   setupPublicDocs,
 } from './openapi';
 import { buildTestStructure } from './openapi.test-utils';
-import { PublicDocsController } from './public-docs.controller';
+import { PublicDocsController, createRedirectHtmlResolver } from './public-docs.controller';
 
 const METHODS = ['get', 'post', 'put', 'patch', 'delete'] as const;
 
@@ -195,6 +195,8 @@ describe('public OpenAPI document', () => {
       const init = await request(server as never).get(`/public/docs/${lang}/swagger-ui-init.js`);
       expect(init.status).toBe(200);
       expect(init.text).toContain('usePkceWithAuthorizationCodeGrant');
+      // Explicit, so it never depends on the path Swagger UI derives from the page URL.
+      expect(init.text).toContain('"oauth2RedirectUrl": "https://api.ai-budget.pl/public/docs/oauth2-redirect.html"');
 
       const json = await request(server as never).get(`/public/docs/${lang}/openapi.json`);
       expect(json.status).toBe(200);
@@ -235,6 +237,26 @@ describe('PublicDocsController', () => {
     new PublicDocsController().redirect('ru-RU,ru;q=0.9', res as never);
     expect(res.redirect).toHaveBeenCalledWith(302, '/public/docs/ru');
     expect(headers.Vary).toBe('Accept-Language');
+  });
+
+  it('resolves the popup page lazily, once, and never at module load (I1)', () => {
+    const resolve = jest.fn(() => '/x/swagger-ui-dist/oauth2-redirect.html');
+    const lazy = createRedirectHtmlResolver(resolve);
+    expect(resolve).not.toHaveBeenCalled();
+    expect(lazy()).toBe('/x/swagger-ui-dist/oauth2-redirect.html');
+    expect(lazy()).toBe('/x/swagger-ui-dist/oauth2-redirect.html');
+    expect(resolve).toHaveBeenCalledTimes(1);
+  });
+
+  it('answers 404 instead of crashing when the popup page cannot be resolved', () => {
+    const lazy = createRedirectHtmlResolver(() => {
+      throw new Error('Cannot find module');
+    });
+    expect(lazy()).toBeNull();
+    const res = { sendFile: jest.fn(), status: jest.fn().mockReturnThis(), end: jest.fn() };
+    new PublicDocsController(lazy).oauth2Redirect(res as never);
+    expect(res.sendFile).not.toHaveBeenCalled();
+    expect(res.status).toHaveBeenCalledWith(404);
   });
 
   it('serves the Swagger UI OAuth2 popup page shared by every language', () => {

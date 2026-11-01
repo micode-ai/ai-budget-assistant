@@ -1,6 +1,6 @@
 import { ArgumentsHost, Catch, ExceptionFilter, HttpException, Optional } from '@nestjs/common';
 import type { Response } from 'express';
-import { reportServerError } from '../../../common/filters/sentry-exception.filter';
+import { isExpectedUnavailable, reportServerError } from '../../../common/filters/sentry-exception.filter';
 import { AdminGateway } from '../../admin/admin.gateway';
 import { PublicApiError, type PublicApiErrorBody, type PublicApiErrorCode } from '../public-api-error';
 
@@ -21,6 +21,7 @@ const CODE_BY_STATUS: Record<number, PublicApiErrorCode> = {
 };
 
 const GENERIC_500 = 'Internal server error';
+const GENERIC_503 = 'Temporarily unavailable';
 
 /**
  * Turns everything a `/public/v1` route throws into `{ error: { code, message, details? } }`.
@@ -28,7 +29,8 @@ const GENERIC_500 = 'Internal server error';
  * Applied with `@UseFilters(PublicApiExceptionFilter)` on public controllers ONLY — never globally,
  * the app's own routes keep Nest's shape. A controller-scoped filter replaces the global
  * `SentryExceptionFilter` for its routes, so 5xx are reported here through the same
- * `reportServerError` (Sentry + admin live feed). A 500's own message is never sent to the caller.
+ * `reportServerError` (Sentry + admin live feed), except the expected 503 `unavailable`. A 5xx's own
+ * message is never sent to the caller unless it is a PublicApiError.
  */
 @Catch()
 export class PublicApiExceptionFilter implements ExceptionFilter {
@@ -39,7 +41,7 @@ export class PublicApiExceptionFilter implements ExceptionFilter {
     const res = http.getResponse<Response>();
     const { status, body } = toPublicError(exception);
 
-    if (status >= 500) {
+    if (status >= 500 && !isExpectedUnavailable(exception)) {
       reportServerError(exception, status, http.getRequest(), this.adminGateway);
     }
 
@@ -73,11 +75,15 @@ export function toPublicError(exception: unknown): { status: number; body: Publi
   if (status === 403 && message === TRIP_ARCHIVED_MESSAGE) {
     return { status, body: errorBody('trip_archived', 'This trip is archived and can no longer be modified.') };
   }
-  if (status === 500) {
-    return { status, body: errorBody('internal_error', GENERIC_500) };
+  // Only a PublicApiError (returned above) chooses its own 5xx message; any other server error's
+  // message may carry hosts, SQL or library internals, so the caller gets a fixed text.
+  if (status >= 500) {
+    return status === 503
+      ? { status, body: errorBody('unavailable', GENERIC_503) }
+      : { status, body: errorBody('internal_error', GENERIC_500) };
   }
 
-  const code = CODE_BY_STATUS[status] ?? (status >= 500 ? 'internal_error' : 'bad_request');
+  const code = CODE_BY_STATUS[status] ?? 'bad_request';
   return { status, body: errorBody(code, message) };
 }
 

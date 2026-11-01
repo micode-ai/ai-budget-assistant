@@ -19,6 +19,9 @@ import type { AuthorizeApproveDto, AuthorizePreviewQueryDto } from './dto/author
 
 export const CONNECTED_APPS_URL = 'https://app.ai-budget.pl/settings/connected-apps';
 
+/** The "app connected" e-mail goes out at most once per (app, account) per this many seconds. */
+const CONNECTED_MAIL_DEDUPE_SEC = 86_400;
+
 /** An S256 challenge is base64url(SHA-256) without padding: exactly 43 characters. */
 const S256_CHALLENGE = /^[A-Za-z0-9_-]{43}$/;
 
@@ -155,6 +158,7 @@ export class OAuthAuthorizeService {
     // is stored, so the e-mail goes out here; a retry after a failed store re-uses the grant silently.
     if (isNew) {
       void this.notifyConnected({
+        clientDbId: req.client.id,
         appName: req.client.name,
         accountId: membership.account.id,
         accountName: membership.account.name,
@@ -231,8 +235,14 @@ export class OAuthAuthorizeService {
     return { client, redirectUri };
   }
 
-  /** E-mails the grantor; when the grantor is an editor, every owner of the account too (spec §9). */
+  /**
+   * E-mails the grantor; when the grantor is an editor, every owner of the account too (spec §9).
+   * At most once per (app, account) per day: connect → disconnect → connect must not turn into a
+   * stream of e-mails. A Redis outage on the dedupe key sends anyway — a lost security notice is
+   * worse than a duplicate.
+   */
   private async notifyConnected(p: {
+    clientDbId: string;
     appName: string;
     accountId: string;
     accountName: string;
@@ -240,6 +250,14 @@ export class OAuthAuthorizeService {
     grantorRole: AccountRole;
     grantor: { name: string; email: string; language: string };
   }): Promise<void> {
+    let first = true;
+    try {
+      first = await this.cache.setIfAbsentStrict(`oauth:mail:connected:${p.clientDbId}:${p.accountId}`, CONNECTED_MAIL_DEDUPE_SEC);
+    } catch (e) {
+      this.logger.warn(`connected-mail dedupe unavailable, sending anyway: ${(e as Error).message}`);
+    }
+    if (!first) return;
+
     const recipients: { email: string; language: string }[] = [p.grantor];
     if (p.grantorRole === 'editor') {
       const owners = await this.prisma.accountMember.findMany({

@@ -85,6 +85,11 @@ function build(members: Member[] = []) {
     setStrict: jest.fn(async (key: string, value: any, ttl: number) => {
       redis.set(key, { value, ttl });
     }),
+    setIfAbsentStrict: jest.fn(async (key: string, ttl: number) => {
+      if (redis.has(key)) return false;
+      redis.set(key, { value: '1', ttl });
+      return true;
+    }),
   };
   const mail: any = { sendAppConnectedEmail: jest.fn().mockResolvedValue(true) };
   const svc = new OAuthAuthorizeService(prisma, clients, grantsSvc, cache, mail);
@@ -372,6 +377,27 @@ describe('OAuthAuthorizeService connection e-mails', () => {
     await svc.approve('o1', approveBody);
     await flush();
     expect(mail.sendAppConnectedEmail).not.toHaveBeenCalled();
+  });
+
+  it('connect, disconnect, connect again the same day sends the e-mail once per (app, account)', async () => {
+    const { svc, mail, cache, grants } = build([member('o1', 'owner')]);
+    await svc.approve('o1', approveBody);
+    await flush();
+    grants.length = 0; // the user disconnected: the next approve creates a new grant
+    await svc.approve('o1', approveBody);
+    await flush();
+    expect(mail.sendAppConnectedEmail).toHaveBeenCalledTimes(1);
+    const key = cache.setIfAbsentStrict.mock.calls[0][0] as string;
+    expect(key).toMatch(/^oauth:mail:connected:.+:acc1$/);
+    expect(cache.setIfAbsentStrict.mock.calls[0][1]).toBe(86400);
+  });
+
+  it('a Redis outage on the dedupe key still sends the e-mail (never dropped silently)', async () => {
+    const { svc, mail, cache } = build([member('o1', 'owner')]);
+    cache.setIfAbsentStrict.mockRejectedValue(new Error('connection lost'));
+    await svc.approve('o1', approveBody);
+    await flush();
+    expect(mail.sendAppConnectedEmail).toHaveBeenCalledTimes(1);
   });
 
   it('a failing e-mail does not fail the approve', async () => {

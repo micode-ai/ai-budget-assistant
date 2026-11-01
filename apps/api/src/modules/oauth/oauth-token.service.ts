@@ -108,7 +108,11 @@ export class OAuthTokenService {
 
   async token(body: OAuthBody, authorization: string | undefined): Promise<TokenResponse> {
     const client = await this.authenticateClient(body, authorization);
-    await this.rateLimit(client);
+    // A confidential client is counted once its secret checked out. A public client has no secret,
+    // so anyone who knows its (public) client_id could burn its budget with junk requests and lock
+    // the real app out (H1): it is counted only once it presents a credential bound to it - see
+    // exchangeCode / refresh.
+    if (client.isConfidential) await this.rateLimit(client);
 
     const grantType = param(body, 'grant_type');
     if (!grantType) throw err.request('grant_type is required');
@@ -168,6 +172,7 @@ export class OAuthTokenService {
     // The code is consumed by now whatever happens next: a failed attempt burns it.
     if (!payload) throw err.grant('authorization code is invalid, expired or already used');
     if (payload.clientDbId !== client.id) throw err.grant('authorization code was issued to another client');
+    if (!client.isConfidential) await this.rateLimit(client);
     if (payload.redirectUri !== redirectUri) throw err.grant('redirect_uri does not match the authorization request');
     if (!verifyPkceS256(verifier, payload.codeChallenge)) throw err.grant('code_verifier does not match');
 
@@ -189,6 +194,7 @@ export class OAuthTokenService {
     if (!row || row.kind !== 'refresh') throw err.grant('refresh token is invalid');
     // A token of another client: refuse without touching the owner's grant.
     if (row.grant.clientId !== client.id) throw err.grant('refresh token is invalid');
+    if (!client.isConfidential) await this.rateLimit(client);
 
     if (row.rotatedAt) {
       await this.reuseDetected(row.grantId);

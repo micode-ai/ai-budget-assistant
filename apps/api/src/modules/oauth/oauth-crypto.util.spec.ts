@@ -1,4 +1,4 @@
-import { generateToken, generateClientId, sha256Hex, verifyPkceS256, safeEqualHex } from './oauth-crypto.util';
+import { generateToken, generateClientId, sha256Hex, verifyPkceS256, safeEqual } from './oauth-crypto.util';
 
 describe('oauth-crypto.util', () => {
   it('generateToken has prefix and 43 base64url chars', () => {
@@ -20,9 +20,9 @@ describe('oauth-crypto.util', () => {
     expect(verifyPkceS256(v.slice(0, 42), c)).toBe(false);
     expect(verifyPkceS256(v + '!', c)).toBe(false);
   });
-  it('safeEqualHex', () => {
-    expect(safeEqualHex('ab12', 'ab12')).toBe(true);
-    expect(safeEqualHex('ab12', 'ab13')).toBe(false);
-    expect(safeEqualHex('ab12', 'ab1')).toBe(false);
+  it('safeEqual', () => {
+    expect(safeEqual('ab12', 'ab12')).toBe(true);
+    expect(safeEqual('ab12', 'ab13')).toBe(false);
+    expect(safeEqual('ab12', 'ab1')).toBe(false);
   });
 });

@@ -443,6 +443,62 @@ describe('OAuthTokenService', () => {
       expect(t.cache.incrementWindow).toHaveBeenLastCalledWith(`oauth:tok:${confidential.clientId}`, 60000);
     });
 
+    it('junk refresh requests with a public client_id do not count, so they cannot block a valid exchange (H1)', async () => {
+      const t = build();
+      for (let i = 0; i < 31; i++) {
+        const e = await oauthErr(
+          t.svc.token({ grant_type: 'refresh_token', refresh_token: `aba_rt_junk${i}`, client_id: publicClient.clientId }, undefined),
+        );
+        expect(e.body.error).toBe('invalid_grant');
+      }
+      // junk codes (not found / burnt) do not count either
+      for (let i = 0; i < 31; i++) {
+        const e = await oauthErr(
+          t.svc.token(exchangeBody(`aba_ac_junk${i}`, { client_id: publicClient.clientId, client_secret: undefined }), undefined),
+        );
+        expect(e.body.error).toBe('invalid_grant');
+      }
+      expect(t.cache.incrementWindow).not.toHaveBeenCalled();
+
+      const ok = await t.svc.token(
+        exchangeBody(t.putCode({}, publicClient), { client_id: publicClient.clientId, client_secret: undefined }),
+        undefined,
+      );
+      expect(ok.access_token).toMatch(/^aba_at_/);
+      expect(t.cache.incrementWindow).toHaveBeenCalledWith(`oauth:tok:${publicClient.clientId}`, 60000);
+    });
+
+    it('a public client is still limited on requests that present a valid credential', async () => {
+      const t = build();
+      const pub = { client_id: publicClient.clientId, client_secret: undefined };
+      for (let i = 0; i < 30; i++) await t.svc.token(exchangeBody(t.putCode({}, publicClient), pub), undefined);
+      const e = await oauthErr(t.svc.token(exchangeBody(t.putCode({}, publicClient), pub), undefined));
+      expect(e.status).toBe(429);
+      expect(e.body.error).toBe('slow_down');
+    });
+
+    it('a public client presenting a valid refresh token is counted', async () => {
+      const t = build();
+      const pub = { client_id: publicClient.clientId, client_secret: undefined };
+      const first = await t.svc.token(exchangeBody(t.putCode({}, publicClient), pub), undefined);
+      t.cache.incrementWindow.mockClear();
+      await t.svc.token({ grant_type: 'refresh_token', refresh_token: first.refresh_token, client_id: publicClient.clientId }, undefined);
+      expect(t.cache.incrementWindow).toHaveBeenCalledTimes(1);
+    });
+
+    it('a confidential client is counted after the secret check, before the credential is examined', async () => {
+      const t = build();
+      await oauthErr(
+        t.svc.token({ grant_type: 'refresh_token', refresh_token: 'aba_rt_junk', client_id: confidential.clientId, client_secret: SECRET }, undefined),
+      );
+      expect(t.cache.incrementWindow).toHaveBeenCalledWith(`oauth:tok:${confidential.clientId}`, 60000);
+      t.cache.incrementWindow.mockClear();
+      await oauthErr(
+        t.svc.token({ grant_type: 'refresh_token', refresh_token: 'aba_rt_junk', client_id: confidential.clientId, client_secret: 'wrong' }, undefined),
+      );
+      expect(t.cache.incrementWindow).not.toHaveBeenCalled();
+    });
+
     it('a Redis outage on the counter fails closed with 503', async () => {
       const t = build();
       t.cache.incrementWindow.mockRejectedValueOnce(new Error('connection lost'));

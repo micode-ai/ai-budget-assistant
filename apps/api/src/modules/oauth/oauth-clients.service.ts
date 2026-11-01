@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import type { OAuthClient } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
-import { generateClientId, generateToken, safeEqualHex, sha256Hex } from './oauth-crypto.util';
+import { generateClientId, generateToken, safeEqual, sha256Hex } from './oauth-crypto.util';
 import { CreateDeveloperAppDto, UpdateDeveloperAppDto } from './dto/developer-app.dto';
 
 export const MAX_APPS_PER_DEVELOPER = 10;
@@ -57,7 +57,7 @@ export class OAuthClientsService {
   /** Constant-time comparison of sha256 hashes. Public clients have no secret and never verify. */
   verifySecret(client: OAuthClient, secret: string): boolean {
     if (!client.secretHash || typeof secret !== 'string' || secret.length === 0) return false;
-    return safeEqualHex(sha256Hex(secret), client.secretHash);
+    return safeEqual(sha256Hex(secret), client.secretHash);
   }
 
   async create(userId: string, dto: CreateDeveloperAppDto) {

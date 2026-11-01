@@ -234,6 +234,20 @@ describe('CacheService', () => {
     });
   });
 
+  describe('setIfAbsentStrict', () => {
+    it('true when the key was set (NX), false when it already existed', async () => {
+      mockSet.mockResolvedValueOnce('OK').mockResolvedValueOnce(null);
+      expect(await cache.setIfAbsentStrict('k', 60)).toBe(true);
+      expect(await cache.setIfAbsentStrict('k', 60)).toBe(false);
+      expect(mockSet).toHaveBeenCalledWith('k', '1', 'EX', 60, 'NX');
+    });
+
+    it('rejects (does not swallow) when redis errors, so the caller can tell an outage from "already set"', async () => {
+      mockSet.mockRejectedValueOnce(new Error('connection lost'));
+      await expect(cache.setIfAbsentStrict('k', 60)).rejects.toThrow('connection lost');
+    });
+  });
+
   describe('setStrict', () => {
     it('writes JSON with an EX ttl', async () => {
       mockSet.mockResolvedValueOnce('OK');

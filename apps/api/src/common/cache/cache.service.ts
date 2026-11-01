@@ -59,6 +59,16 @@ export class CacheService implements OnModuleDestroy {
     }
   }
 
+  /**
+   * `SET key 1 EX ttl NX`: true when this call set it, false when it already existed. Unlike
+   * `setIfAbsent` it does NOT swallow Redis errors, so a caller can tell an outage apart from
+   * "already set" and choose its own fallback (e.g. send the e-mail rather than drop it).
+   */
+  async setIfAbsentStrict(key: string, ttlSec: number): Promise<boolean> {
+    const res = await this.redis.set(key, '1', 'EX', ttlSec, 'NX');
+    return res === 'OK';
+  }
+
   async del(...keys: string[]): Promise<void> {
     if (keys.length === 0) return;
     try {

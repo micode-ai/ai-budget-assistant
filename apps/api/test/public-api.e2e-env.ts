@@ -5,7 +5,10 @@
  * `.env`.
  *
  * 1. The suite refuses to run without an explicit DATABASE_URL / REDIS_URL on the command line:
- *    the fallback would be `.env`, i.e. the developer's own database.
+ *    the fallback would be `.env`, i.e. the developer's own database. It also refuses a
+ *    DATABASE_URL whose database name and host both lack "test" (it writes and deletes rows),
+ *    unless PUBLIC_API_E2E_CONFIRM=1 says the target is disposable anyway.
+ *    JWT_SECRET falls back to a per-run value, so a checkout without `.env` can run it.
  * 2. Every outbound integration in `.env` is blanked, so booting the whole AppModule cannot reach
  *    a real third party: the assistant Telegram bot would otherwise start long-polling (or worse,
  *    call setWebhook) with the real bot token, the ops bot would post alerts, SMTP would send.
@@ -20,6 +23,26 @@ for (const name of ['DATABASE_URL', 'REDIS_URL']) {
     );
   }
 }
+
+/** Database name or host contains "test" (case-insensitive), or the run is explicitly confirmed. */
+export function isDisposableDatabaseUrl(url: string, confirm: string | undefined): boolean {
+  if (confirm === '1') return true;
+  try {
+    const u = new URL(url);
+    return /test/i.test(u.pathname.replace(/^\//, '')) || /test/i.test(u.hostname);
+  } catch {
+    return false;
+  }
+}
+
+if (!isDisposableDatabaseUrl(process.env.DATABASE_URL!, process.env.PUBLIC_API_E2E_CONFIRM)) {
+  throw new Error(
+    'public-api e2e: DATABASE_URL must name a test database (db name or host containing "test"), ' +
+      'or set PUBLIC_API_E2E_CONFIRM=1 if this database is disposable',
+  );
+}
+
+process.env.JWT_SECRET ||= `pa-e2e-jwt-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
 const BLANKED = [
   'TELEGRAM_BOT_TOKEN',

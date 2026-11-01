@@ -1396,4 +1396,13 @@ describe('ExpensesService — createdByApp attribution', () => {
     expect(result.createdByApp).toBeNull();
     expect(result).not.toHaveProperty('createdByOAuthClient');
   });
+
+  it('never returns the scalar createdByOAuthClientId (the OAuthClient db id) (I2)', async () => {
+    const { service } = makeService({ ...appRow, createdByOAuthClientId: 'db-uuid-1' });
+    const one: any = await service.findOne('acc-1', 'e-1');
+    expect(one).not.toHaveProperty('createdByOAuthClientId');
+    expect(JSON.stringify(one)).not.toContain('db-uuid-1');
+    const all = await service.findAll('acc-1', {} as any);
+    expect(all.data[0]).not.toHaveProperty('createdByOAuthClientId');
+  });
 });

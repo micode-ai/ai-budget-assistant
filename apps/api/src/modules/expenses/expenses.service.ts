@@ -45,7 +45,8 @@ export class ExpensesService {
   ) {}
 
   private toExpenseResponse(expense: any) {
-    const { user, createdByOAuthClient, ...rest } = expense;
+    // The scalar FK is the OAuthClient db id: it must not leave the API either (I2).
+    const { user, createdByOAuthClient, createdByOAuthClientId: _dbClientId, ...rest } = expense;
     // createdByApp.id is the app's PUBLIC client id (aba_ci_…), matching the
     // public API's `created_by_app.id`; the OAuthClient db id never leaves here.
     return {

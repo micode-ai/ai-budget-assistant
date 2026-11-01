@@ -15,12 +15,27 @@ export class SentryExceptionFilter extends BaseExceptionFilter {
         ? exception.getStatus()
         : HttpStatus.INTERNAL_SERVER_ERROR;
 
-    if (status >= 500) {
+    if (status >= 500 && !isExpectedUnavailable(exception)) {
       reportServerError(exception, status, host.switchToHttp().getRequest(), this.adminGateway);
     }
 
     super.catch(exception, host);
   }
+}
+
+/**
+ * A 503 the public API / OAuth server raise on purpose when Redis is briefly unreachable (rate-limit
+ * counter, authorization code read): `{error:{code:'unavailable'}}` on /public/v1 and the RFC 6749
+ * `{error:'temporarily_unavailable'}` on /oauth/token. The caller is told to retry; reporting each one
+ * would flood Sentry during a Redis blip that already shows up elsewhere. Duck-typed on the body so
+ * this common filter does not import feature modules.
+ */
+export function isExpectedUnavailable(exception: unknown): boolean {
+  if (!(exception instanceof HttpException) || exception.getStatus() !== HttpStatus.SERVICE_UNAVAILABLE) return false;
+  const body = exception.getResponse() as { error?: unknown } | string;
+  if (typeof body !== 'object' || body === null) return false;
+  if (body.error === 'temporarily_unavailable') return true;
+  return typeof body.error === 'object' && body.error !== null && (body.error as { code?: unknown }).code === 'unavailable';
 }
 
 type ReportedRequest = { method?: string; url?: string; user?: { id?: string } } | undefined;

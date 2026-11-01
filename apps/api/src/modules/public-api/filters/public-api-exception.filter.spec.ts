@@ -110,7 +110,20 @@ describe('PublicApiExceptionFilter', () => {
     expect(run(new ForbiddenException('nope')).body.error.code).toBe('forbidden');
     expect(run(new ConflictException('dup')).body.error.code).toBe('conflict');
     expect(run(new HttpException('slow', 429)).body.error.code).toBe('rate_limited');
-    expect(run(new HttpException('down', 503))).toEqual({ status: 503, body: { error: { code: 'unavailable', message: 'down' } } });
+  });
+
+  it('genericises the message of every non-PublicApiError 5xx (toPublicError)', () => {
+    expect(run(new HttpException('redis at 10.0.0.5 refused', 503))).toEqual({
+      status: 503,
+      body: { error: { code: 'unavailable', message: 'Temporarily unavailable' } },
+    });
+    expect(run(new HttpException('upstream db host x', 502))).toEqual({
+      status: 502,
+      body: { error: { code: 'internal_error', message: 'Internal server error' } },
+    });
+    expect(run(new HttpException({ message: 'pool exhausted' }, 504)).body.error.message).toBe('Internal server error');
+    // a PublicApiError keeps its own message
+    expect(run(new PublicApiError(503, 'unavailable', 'Try again shortly')).body.error.message).toBe('Try again shortly');
   });
 
   it('answers an unknown error with a generic 500 internal_error, never leaking its message, and reports it to Sentry', () => {
@@ -125,10 +138,18 @@ describe('PublicApiExceptionFilter', () => {
     expect(gw.emitError.mock.calls[0][0].message).not.toContain('cursor');
   });
 
-  it('reports a 5xx HttpException (e.g. 503 unavailable) to Sentry too', () => {
-    const err = new PublicApiError(503, 'unavailable', 'Temporarily unavailable');
+  it('reports an unexpected 5xx HttpException to Sentry too', () => {
+    const err = new HttpException('bad gateway', 502);
     run(err);
     expect(Sentry.captureException).toHaveBeenCalledWith(err);
+  });
+
+  it('does not report the expected 503 unavailable (a Redis blip) to Sentry or the admin feed', () => {
+    const gw = { emitError: jest.fn() };
+    const out = run(new PublicApiError(503, 'unavailable', 'Temporarily unavailable'), gw);
+    expect(out.status).toBe(503);
+    expect(Sentry.captureException).not.toHaveBeenCalled();
+    expect(gw.emitError).not.toHaveBeenCalled();
   });
 
   it('does not report 4xx to Sentry', () => {

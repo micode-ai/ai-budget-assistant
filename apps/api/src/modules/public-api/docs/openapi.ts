@@ -32,6 +32,8 @@ const LANG_NAMES: Record<DocLang, string> = { en: 'English', pl: 'Polski', ru: '
 export const PUBLIC_API_BASE_URL = 'https://api.ai-budget.pl';
 export const AUTHORIZE_URL = 'https://app.ai-budget.pl/authorize';
 export const TOKEN_URL = `${PUBLIC_API_BASE_URL}/oauth/token`;
+/** Swagger UI's "Authorize" popup returns here; set explicitly so it never depends on the page URL. */
+export const SWAGGER_OAUTH2_REDIRECT_URL = `${PUBLIC_API_BASE_URL}/public/docs/oauth2-redirect.html`;
 
 /** Tag order in the reference. Tag NAMES are structural (identical across languages). */
 export const DOC_TAGS = ['OAuth', 'Account', 'Categories', 'Expenses'] as const;
@@ -198,6 +200,7 @@ export function setupPublicDocs(app: INestApplication, warn: (message: string) =
       swaggerOptions: {
         // Lets "Authorize" run the real flow: S256 PKCE, all scopes pre-selected.
         initOAuth: { usePkceWithAuthorizationCodeGrant: true, scopes: [...PUBLIC_SCOPES] },
+        oauth2RedirectUrl: SWAGGER_OAUTH2_REDIRECT_URL,
         persistAuthorization: false,
         displayOperationId: true,
         docExpansion: 'list',
