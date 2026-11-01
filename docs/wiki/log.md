@@ -257,7 +257,7 @@ Newest last within each section.
 
 - 2026-10-26 · [ABA-696](https://github.com/micode-ai/ai-budget-assistant/issues/729) — category hierarchy: two-level tree, budget roll-up, equivalence check on automatic creation, classifier sees the tree; new page `features/category-hierarchy.md`.
 - 2026-10-26 · [ABA-697](https://github.com/micode-ai/ai-budget-assistant/issues/730) — a UI language switch minted a new deposit category per language: the finalizer matched the owner's current-language name only; it now reuses a deposit category in any language. Page: `features/receipt-category-split.md`.
-- 2026-11-01 · ABA-TBD — Public API phase 1: our own OAuth server (opaque hashed tokens, PKCE for every client, single-use fail-closed codes, refresh rotation with reuse detection) and `/public/v1` expenses + categories behind `PUBLIC_API_ENABLED`; the guard re-reads grant, client and the grantor's role on every request; tier-1 nulling derived from `ENCRYPTION_FIELDS` with a drift test; child edits now bump the parent expense's `updatedAt`. New page `features/public-api.md`; links in `api.md`, `auth.md`.
+- 2026-11-01 · [ABA-707](https://github.com/micode-ai/ai-budget-assistant/issues/740) — Public API phase 1: our own OAuth server (opaque hashed tokens, PKCE for every client, single-use fail-closed codes, refresh rotation with reuse detection) and `/public/v1` expenses + categories behind `PUBLIC_API_ENABLED`; the guard re-reads grant, client and the grantor's role on every request; tier-1 nulling derived from `ENCRYPTION_FIELDS` with a drift test; child edits now bump the parent expense's `updatedAt`. New page `features/public-api.md`; links in `api.md`, `auth.md`.
 
 ## Queries
 

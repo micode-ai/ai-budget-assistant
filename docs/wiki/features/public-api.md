@@ -281,7 +281,7 @@ web.
 
 ## History
 
-Public API phase 1 (ABA-TBD): the OAuth server, `/public/v1` expenses and categories, Swagger in
+Public API phase 1 ([ABA-707](https://github.com/micode-ai/ai-budget-assistant/issues/740)): the OAuth server, `/public/v1` expenses and categories, Swagger in
 English/Polish/Russian, the consent page, Developers and Connected apps settings, admin "API apps",
 "Added via <app>", the nginx snippet and the ops runbook. Shipped dark behind `PUBLIC_API_ENABLED`.
 Final review wave: public-client token counting, Sentry scrubbing, reserved/control-character app

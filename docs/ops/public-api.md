@@ -42,7 +42,7 @@ Feature page: `docs/wiki/features/public-api.md`.
 6. Run the pilot checklist below with AI Accounting.
 7. **Publish the help section** (it stays dark until launch, Ruling 32). `user_docs/*/45-connected-apps.md` exist in all nine
    locales but are registered nowhere. Register `45-connected-apps` in the three places: `scripts/generate-help-content.js`
-   (`SECTION_ORDER`), `apps/mobile/src/help/sections.ts` (with an icon and colour) and `docs/marketing/help/build_help.py`
+   (`SECTIONS`), `apps/mobile/src/help/sections.ts` (with an icon and colour) and `docs/marketing/help/build_help.py`
    (`SECTIONS`). Then:
    ```bash
    npm run generate:help                                    # apps/mobile/src/help/content.ts (in-app help, ships with the app)
