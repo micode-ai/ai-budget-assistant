@@ -138,6 +138,8 @@ import { usePriceHistoryStore } from '../priceHistoryStore';
 import { useMerchantRulesStore } from '../merchantRulesStore';
 import { useChatStore } from '../chatStore';
 import { useScenarioStore } from '../scenarioStore';
+import { useDeveloperAppsStore } from '../developerAppsStore';
+import { useConnectedAppsStore } from '../connectedAppsStore';
 import { secureStorage } from '../../services/secureStorage';
 import { api } from '../../services/api';
 import { unregisterPushNotifications } from '../../services/notifications';
@@ -315,5 +317,24 @@ describe('authStore.logout — restore credential cleanup (ABA-465)', () => {
     await useAuthStore.getState().logout();
 
     expect(useScenarioStore.getState().reset).toHaveBeenCalledTimes(1);
+  });
+
+  // Public API: a one-time client secret may still be held in memory (the user had not pressed
+  // "I've saved it"), and the developer apps / connected apps lists are per user. The next person
+  // to sign in on this device must see none of it.
+  it('clears the developer-app secret and the connected-apps list on sign-out', async () => {
+    mockGetItem.mockResolvedValue(null);
+    useDeveloperAppsStore.setState({
+      availability: 'available',
+      loaded: true,
+      revealedSecret: { appId: 'a', appName: 'A', clientId: 'aba_ci_a', clientSecret: 'aba_cs_SECRET' },
+    });
+    useConnectedAppsStore.setState({ loaded: true, items: [{ grantId: 'g' }] as never });
+
+    await useAuthStore.getState().logout();
+
+    expect(useDeveloperAppsStore.getState().revealedSecret).toBeNull();
+    expect(useDeveloperAppsStore.getState().availability).toBe('unknown');
+    expect(useConnectedAppsStore.getState().items).toEqual([]);
   });
 });

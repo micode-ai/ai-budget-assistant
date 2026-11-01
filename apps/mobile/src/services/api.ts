@@ -27,6 +27,7 @@ import { receiptSplitApi } from './receiptSplit.api';
 import { realSalaryApi } from './realSalary.api';
 import { groupsApi } from './groups.api';
 import { inboundMailApi } from './inboundMail.api';
+import { developerAppsApi } from './developerApps.api';
 
 export const api = {
   setAccountIdGetter: (getter: () => string | null) => httpClient.setAccountIdGetter(getter),
@@ -59,6 +60,7 @@ export const api = {
   ...receiptSplitApi,
   ...groupsApi,
   ...inboundMailApi,
+  ...developerAppsApi,
 };
 
 /**

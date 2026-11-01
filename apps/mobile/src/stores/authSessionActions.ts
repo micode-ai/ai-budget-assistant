@@ -27,6 +27,8 @@ import { useShoppingListTemplateStore } from './shoppingListTemplateStore';
 import { useGroupStore } from './groupStore';
 import { useGroupBudgetStore } from './groupBudgetStore';
 import { useInboundReceiptStore } from './inboundReceiptStore';
+import { useDeveloperAppsStore } from './developerAppsStore';
+import { useConnectedAppsStore } from './connectedAppsStore';
 import { useChatStore } from './chatStore';
 import { useScenarioStore } from './scenarioStore';
 import * as investmentRepo from '../db/investmentRepository';
@@ -671,6 +673,10 @@ export async function logoutAction(set: AuthStoreSet): Promise<void> {
     // E-mail receipts (ABA-644): the address, the pending items and the feature gate are
     // per user - the next person to sign in must not see another's inbox.
     useInboundReceiptStore.getState().reset();
+    // Public API: a one-time client secret may still be on screen, and the developer's apps and
+    // the connected-apps list are per user - neither may survive into the next session.
+    useDeveloperAppsStore.getState().reset();
+    useConnectedAppsStore.getState().reset();
     // `accountStore` also clears this on an account switch (ABA-513) — this
     // call is deliberately redundant with that, not a duplicate to prune. A
     // conversation can carry another person's name, amounts, anything the

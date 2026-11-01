@@ -470,6 +470,20 @@ function RootNavigator() {
           }}
         />
         <Stack.Screen
+          name="settings/developers"
+          options={{
+            headerShown: settingsHeaderShown('settings/developers'),
+            title: t('developerApps.title'),
+          }}
+        />
+        <Stack.Screen
+          name="settings/connected-apps"
+          options={{
+            headerShown: settingsHeaderShown('settings/connected-apps'),
+            title: t('connectedApps.title'),
+          }}
+        />
+        <Stack.Screen
           name="inbox/email-receipts"
           options={{
             headerShown: true,
