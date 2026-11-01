@@ -5,6 +5,7 @@ import { json, urlencoded } from 'express';
 import * as Sentry from '@sentry/node';
 import { AppModule } from './app.module';
 import { GLOBAL_PREFIX_EXCLUDED_ROUTES } from './global-prefix-exclusions';
+import { buildCorsDelegate } from './cors-options';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { bodyParser: false });
@@ -42,15 +43,19 @@ async function bootstrap() {
   // controllers it is supposed to cover — see global-prefix-exclusions.spec.ts.
   app.setGlobalPrefix('api/v1', { exclude: GLOBAL_PREFIX_EXCLUDED_ROUTES });
 
-  // CORS — allow only explicitly configured origins; fall back to localhost for local dev
+  // CORS — allow only explicitly configured origins; fall back to localhost for local dev.
+  // The third-party-facing routes (/oauth/token, /oauth/revoke, /public/*) instead answer `*`
+  // without credentials, preflight included — chosen per request in cors-options.ts.
   const corsOrigins = process.env.CORS_ORIGIN
     ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim())
     : ['http://localhost:8081', 'http://localhost:3001'];
-  app.enableCors({
-    origin: corsOrigins,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    credentials: true,
-  });
+  app.enableCors(
+    buildCorsDelegate({
+      origin: corsOrigins,
+      methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+      credentials: true,
+    }),
+  );
 
   // Global validation pipe
   app.useGlobalPipes(

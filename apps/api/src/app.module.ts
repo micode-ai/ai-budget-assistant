@@ -59,6 +59,7 @@ import { TelemetryModule } from './modules/telemetry/telemetry.module';
 import { VoiceDigestModule } from './modules/voice-digest/voice-digest.module';
 import { InboundMailModule } from './modules/inbound-mail/inbound-mail.module';
 import { OAuthModule } from './modules/oauth/oauth.module';
+import { OAuthPublicModule } from './modules/oauth/oauth-public.module';
 
 @Module({
   imports: [
@@ -150,6 +151,7 @@ import { OAuthModule } from './modules/oauth/oauth.module';
     TelemetryModule,
     GroupsModule,
     OAuthModule,
+    OAuthPublicModule,
   ],
   providers: [
     {
