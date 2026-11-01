@@ -21,6 +21,8 @@ export const PUBLIC_CORS_OPTIONS: CorsOptions = {
   origin: '*',
   credentials: false,
   methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+  // Without this a browser caller cannot read the limit headers the public guard sets.
+  exposedHeaders: ['X-RateLimit-Limit', 'X-RateLimit-Remaining', 'Retry-After'],
   maxAge: 600,
 };
 

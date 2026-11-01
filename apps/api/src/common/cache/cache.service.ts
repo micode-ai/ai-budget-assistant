@@ -157,6 +157,28 @@ export class CacheService implements OnModuleDestroy {
   }
 
   /**
+   * `incrementWindow` plus the window's remaining lifetime (`PTTL`) in the same pipeline, for
+   * callers that must tell the client when the window resets (`Retry-After`). Same fail-closed
+   * contract: Redis errors are thrown, never swallowed. `ttlMs` falls back to `windowMs` when
+   * Redis reports no expiry (-1/-2), so a caller never computes a zero or negative wait.
+   */
+  async incrementWindowWithTtl(key: string, windowMs: number): Promise<{ hits: number; ttlMs: number }> {
+    const results = (await this.redis
+      .pipeline()
+      .incr(key)
+      .pexpire(key, windowMs, 'NX')
+      .pttl(key)
+      .exec()) as [Error | null, unknown][];
+
+    const [incrErr, totalHits] = results[0];
+    if (incrErr) throw incrErr;
+    const [ttlErr, ttl] = results[2] ?? [null, -1];
+    if (ttlErr) throw ttlErr;
+    const ttlMs = typeof ttl === 'number' && ttl > 0 ? ttl : windowMs;
+    return { hits: totalHits as number, ttlMs };
+  }
+
+  /**
    * Current hit count of a window counter written by `incrementWindow`, WITHOUT
    * incrementing it (0 when the key is absent). Like `incrementWindow` it does
    * NOT swallow Redis errors — a security limit that reads "0" on an outage is

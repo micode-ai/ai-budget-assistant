@@ -32,4 +32,8 @@ describe('cors options', () => {
     expect(PUBLIC_CORS_OPTIONS).toMatchObject({ origin: '*', credentials: false });
     expect(pick('/api/v1/users/me')).toBe(app);
   });
+
+  it('exposes the rate-limit headers to browser callers of the public API', () => {
+    expect(PUBLIC_CORS_OPTIONS.exposedHeaders).toEqual(['X-RateLimit-Limit', 'X-RateLimit-Remaining', 'Retry-After']);
+  });
 });
