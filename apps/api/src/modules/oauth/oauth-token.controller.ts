@@ -1,5 +1,7 @@
 import { Body, Controller, Headers, HttpCode, Post, Res, UseGuards } from '@nestjs/common';
+import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
+import { ApiOAuthRevokeDocs, ApiOAuthTokenDocs } from './dto/oauth-token.doc';
 import { PublicApiEnabledGuard } from './guards/public-api-enabled.guard';
 import { OAuthTokenError, OAuthTokenService, type OAuthBody } from './oauth-token.service';
 
@@ -15,6 +17,7 @@ import { OAuthTokenError, OAuthTokenService, type OAuthBody } from './oauth-toke
  * answers in RFC 6749 §5.2 `{error, error_description}`. Both `application/x-www-form-urlencoded`
  * and JSON bodies arrive here (main.ts registers both parsers).
  */
+@ApiTags('OAuth')
 @Controller('oauth')
 @UseGuards(PublicApiEnabledGuard)
 export class OAuthTokenController {
@@ -22,6 +25,8 @@ export class OAuthTokenController {
 
   @Post('token')
   @HttpCode(200)
+  @ApiOperation({ operationId: 'issueToken' })
+  @ApiOAuthTokenDocs()
   async token(
     @Body() body: OAuthBody,
     @Headers('authorization') authorization: string | undefined,
@@ -38,6 +43,8 @@ export class OAuthTokenController {
 
   @Post('revoke')
   @HttpCode(200)
+  @ApiOperation({ operationId: 'revokeToken' })
+  @ApiOAuthRevokeDocs()
   async revoke(
     @Body() body: OAuthBody,
     @Headers('authorization') authorization: string | undefined,

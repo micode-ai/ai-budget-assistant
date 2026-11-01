@@ -61,6 +61,7 @@ import { InboundMailModule } from './modules/inbound-mail/inbound-mail.module';
 import { OAuthModule } from './modules/oauth/oauth.module';
 import { OAuthPublicModule } from './modules/oauth/oauth-public.module';
 import { PublicApiModule } from './modules/public-api/public-api.module';
+import { PublicDocsModule } from './modules/public-api/docs/public-docs.module';
 
 @Module({
   imports: [
@@ -154,6 +155,7 @@ import { PublicApiModule } from './modules/public-api/public-api.module';
     OAuthModule,
     OAuthPublicModule,
     PublicApiModule,
+    PublicDocsModule,
   ],
   providers: [
     {

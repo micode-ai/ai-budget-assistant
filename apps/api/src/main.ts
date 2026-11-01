@@ -1,11 +1,14 @@
 import './instrument';
 import { NestFactory } from '@nestjs/core';
 import { Logger, ValidationPipe } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { json, urlencoded } from 'express';
 import * as Sentry from '@sentry/node';
 import { AppModule } from './app.module';
 import { GLOBAL_PREFIX_EXCLUDED_ROUTES } from './global-prefix-exclusions';
 import { buildCorsDelegate } from './cors-options';
+import { isPublicApiEnabled } from './modules/oauth/oauth.config';
+import { setupPublicDocs } from './modules/public-api/docs/openapi';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { bodyParser: false });
@@ -68,6 +71,19 @@ async function bootstrap() {
       },
     }),
   );
+
+  // Public API reference (Swagger UI + OpenAPI JSON at /public/docs/{en,pl,ru}). Swagger's routes
+  // are plain Express handlers outside Nest's guards, so they are registered only while the flag is
+  // on — off, they do not exist (404) like every other public-API route. A docs failure must never
+  // stop the API from booting.
+  if (isPublicApiEnabled(app.get(ConfigService))) {
+    const docsLogger = new Logger('PublicDocs');
+    try {
+      setupPublicDocs(app, (message) => docsLogger.warn(message));
+    } catch (e) {
+      docsLogger.error(`public docs setup failed: ${(e as Error).message}`);
+    }
+  }
 
   if (process.env.SENTRY_DSN) {
     Sentry.setupExpressErrorHandler(app.getHttpAdapter().getInstance());

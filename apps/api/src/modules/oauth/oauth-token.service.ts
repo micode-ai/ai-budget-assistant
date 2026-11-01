@@ -13,14 +13,17 @@ export const REFRESH_TOKEN_TTL_MS = 90 * 24 * 60 * 60 * 1000;
 export const TOKEN_RATE_LIMIT_PER_MIN = 30;
 const TOKEN_RATE_WINDOW_MS = 60_000;
 
-export type OAuthTokenErrorCode =
-  | 'invalid_request'
-  | 'invalid_client'
-  | 'invalid_grant'
-  | 'unsupported_grant_type'
-  | 'invalid_scope'
-  | 'slow_down'
-  | 'temporarily_unavailable';
+/** RFC 6749 error codes of `/oauth/token` and `/oauth/revoke` (also the published OpenAPI enum). */
+export const OAUTH_TOKEN_ERROR_CODES = [
+  'invalid_request',
+  'invalid_client',
+  'invalid_grant',
+  'unsupported_grant_type',
+  'invalid_scope',
+  'slow_down',
+  'temporarily_unavailable',
+] as const;
+export type OAuthTokenErrorCode = (typeof OAUTH_TOKEN_ERROR_CODES)[number];
 
 /** RFC 6749 §5.2 error: body `{error, error_description}`. Descriptions never contain a token/secret. */
 export class OAuthTokenError extends HttpException {

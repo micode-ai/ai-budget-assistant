@@ -15,6 +15,16 @@ import {
   UseFilters,
   UseGuards,
 } from '@nestjs/common';
+import {
+  ApiCreatedResponse,
+  ApiHeader,
+  ApiNoContentResponse,
+  ApiOAuth2,
+  ApiOkResponse,
+  ApiOperation,
+  ApiParam,
+  ApiTags,
+} from '@nestjs/swagger';
 import type { Response } from 'express';
 import { PrismaService } from '../../../database/prisma.service';
 import { PublicApiEnabledGuard } from '../../oauth/guards/public-api-enabled.guard';
@@ -25,10 +35,12 @@ import {
   ListPublicExpensesQueryDto,
   PublicExpenseCreateDto,
   PublicExpenseUpdateDto,
-  type PublicExpense,
-  type PublicExpenseChanges,
-  type PublicExpenseList,
+  EX,
+  PublicExpense,
+  PublicExpenseChanges,
+  PublicExpenseList,
 } from '../dto/public-expense.dto';
+import { ApiPublicErrors } from '../docs/public-api-docs.decorators';
 import { PublicApiExceptionFilter } from '../filters/public-api-exception.filter';
 import { PublicApiAuthGuard } from '../guards/public-api-auth.guard';
 import { toPublicExpense } from '../mappers/public-expense.mapper';
@@ -36,6 +48,14 @@ import { PublicApiError } from '../public-api-error';
 import { PublicExpenseWriteAdapter, type PublicWriteContext } from '../public-expense-write.adapter';
 import type { PublicApiRequest } from '../public-api.types';
 import { getPublicExpense, getPublicReceipt, listPublicExpenseChanges, listPublicExpenses } from '../public-expenses.query';
+
+/** Content types a receipt can be served as (sniffed from the bytes; see `getPublicReceipt`). */
+const RECEIPT_CONTENT_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/heic', 'image/heif', 'application/pdf'];
+
+/** The `{id}` path parameter: the expense's id as returned by this API. */
+function ApiExpenseId(): MethodDecorator {
+  return ApiParam({ name: 'id', type: String, format: 'uuid', example: EX.expenseId });
+}
 
 /**
  * `GET /public/v1/expenses`, `GET /public/v1/expenses/changes`, `GET|PATCH|DELETE /public/v1/expenses/{id}`,
@@ -46,6 +66,7 @@ import { getPublicExpense, getPublicReceipt, listPublicExpenseChanges, listPubli
  * Route order matters for later tasks: a literal sub-path (`/expenses/changes`) must be declared
  * BEFORE `@Get(':id')` in this class, or `:id` captures it.
  */
+@ApiTags('Expenses')
 @Controller('public/v1/expenses')
 @UseGuards(PublicApiEnabledGuard, PublicApiAuthGuard)
 @UseFilters(PublicApiExceptionFilter)
@@ -57,6 +78,10 @@ export class PublicExpensesController {
 
   @Get()
   @RequireScopes('expenses:read')
+  @ApiOperation({ operationId: 'listExpenses' })
+  @ApiOAuth2(['expenses:read'], 'oauth2')
+  @ApiOkResponse({ type: PublicExpenseList, description: '' })
+  @ApiPublicErrors()
   async list(@Req() req: PublicApiRequest, @Query() q: ListPublicExpensesQueryDto): Promise<PublicExpenseList> {
     const tier = req.oauth.encryptionTier;
     // At tier 1 merchant/description/notes are withheld from every response; filtering on them would
@@ -89,6 +114,10 @@ export class PublicExpensesController {
    */
   @Get('changes')
   @RequireScopes('expenses:read')
+  @ApiOperation({ operationId: 'listExpenseChanges' })
+  @ApiOAuth2(['expenses:read'], 'oauth2')
+  @ApiOkResponse({ type: PublicExpenseChanges, description: '' })
+  @ApiPublicErrors()
   async changes(@Req() req: PublicApiRequest, @Query() q: ListPublicExpenseChangesQueryDto): Promise<PublicExpenseChanges> {
     const tier = req.oauth.encryptionTier;
     const page = await listPublicExpenseChanges(this.prisma, req.accountId, q);
@@ -112,6 +141,14 @@ export class PublicExpensesController {
    */
   @Get(':id/receipt')
   @RequireScopes('receipts:read')
+  @ApiOperation({ operationId: 'getExpenseReceipt' })
+  @ApiOAuth2(['receipts:read'], 'oauth2')
+  @ApiExpenseId()
+  @ApiOkResponse({
+    description: '',
+    content: Object.fromEntries(RECEIPT_CONTENT_TYPES.map((t) => [t, { schema: { type: 'string', format: 'binary' } }])),
+  })
+  @ApiPublicErrors()
   async receipt(
     @Req() req: PublicApiRequest,
     @Param('id') id: string,
@@ -136,6 +173,11 @@ export class PublicExpensesController {
 
   @Get(':id')
   @RequireScopes('expenses:read')
+  @ApiOperation({ operationId: 'getExpense' })
+  @ApiOAuth2(['expenses:read'], 'oauth2')
+  @ApiExpenseId()
+  @ApiOkResponse({ type: PublicExpense, description: '' })
+  @ApiPublicErrors()
   async get(@Req() req: PublicApiRequest, @Param('id') id: string): Promise<PublicExpense> {
     return this.detail(req, id);
   }
@@ -148,6 +190,16 @@ export class PublicExpensesController {
   @Post()
   @RequireScopes('expenses:write')
   @PublicWrite()
+  @ApiOperation({ operationId: 'createExpense' })
+  @ApiOAuth2(['expenses:write'], 'oauth2')
+  @ApiHeader({
+    name: 'Idempotency-Key',
+    required: true,
+    schema: { type: 'string', format: 'uuid', example: 'b7e3c1a9-4f2d-4e8b-9a6c-0d5f7e1b3a24' },
+  })
+  @ApiCreatedResponse({ type: PublicExpense, description: '' })
+  @ApiOkResponse({ type: PublicExpense, description: '' })
+  @ApiPublicErrors(409, 422)
   async create(
     @Req() req: PublicApiRequest,
     @Headers('idempotency-key') idempotencyKey: string | undefined,
@@ -161,6 +213,11 @@ export class PublicExpensesController {
   @Patch(':id')
   @RequireScopes('expenses:write')
   @PublicWrite()
+  @ApiOperation({ operationId: 'updateExpense' })
+  @ApiOAuth2(['expenses:write'], 'oauth2')
+  @ApiExpenseId()
+  @ApiOkResponse({ type: PublicExpense, description: '' })
+  @ApiPublicErrors(422)
   async update(@Req() req: PublicApiRequest, @Param('id') id: string, @Body() body: PublicExpenseUpdateDto): Promise<PublicExpense> {
     const { id: serverId } = await this.writer.update(writeContext(req), id, body);
     return this.detail(req, serverId);
@@ -171,6 +228,11 @@ export class PublicExpensesController {
   @HttpCode(204)
   @RequireScopes('expenses:write')
   @PublicWrite()
+  @ApiOperation({ operationId: 'deleteExpense' })
+  @ApiOAuth2(['expenses:write'], 'oauth2')
+  @ApiExpenseId()
+  @ApiNoContentResponse({ description: '' })
+  @ApiPublicErrors()
   async remove(@Req() req: PublicApiRequest, @Param('id') id: string): Promise<void> {
     await this.writer.remove(writeContext(req), id);
   }

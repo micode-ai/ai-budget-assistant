@@ -3,26 +3,29 @@ import { HttpException } from '@nestjs/common';
 /**
  * Stable machine codes of the `/public/v1` error body `{ error: { code, message, details? } }`.
  * Integrators branch on these, so a shipped code is permanent: add new ones, never rename.
+ * The array is also the `code` enum of the published OpenAPI error schema.
  */
-export type PublicApiErrorCode =
-  | 'invalid_token'
-  | 'grant_inactive'
-  | 'account_encrypted'
-  | 'insufficient_scope'
-  | 'rate_limited'
-  | 'unavailable'
-  | 'validation_failed'
-  | 'viewer_read_only'
-  | 'trip_archived'
-  | 'not_found'
-  | 'conflict'
-  | 'forbidden'
-  | 'method_not_allowed'
-  | 'payload_too_large'
-  | 'bad_request'
-  | 'internal_error'
-  | 'invalid_cursor'
-  | 'idempotency_key_conflict';
+export const PUBLIC_API_ERROR_CODES = [
+  'invalid_token',
+  'grant_inactive',
+  'account_encrypted',
+  'insufficient_scope',
+  'rate_limited',
+  'unavailable',
+  'validation_failed',
+  'viewer_read_only',
+  'trip_archived',
+  'not_found',
+  'conflict',
+  'forbidden',
+  'method_not_allowed',
+  'payload_too_large',
+  'bad_request',
+  'internal_error',
+  'invalid_cursor',
+  'idempotency_key_conflict',
+] as const;
+export type PublicApiErrorCode = (typeof PUBLIC_API_ERROR_CODES)[number];
 
 export interface PublicApiErrorBody {
   error: { code: string; message: string; details?: Record<string, unknown> };

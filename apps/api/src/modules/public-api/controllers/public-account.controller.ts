@@ -1,8 +1,10 @@
 import { Controller, Get, Req, UseFilters, UseGuards } from '@nestjs/common';
+import { ApiOAuth2, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { PrismaService } from '../../../database/prisma.service';
 import { PublicApiEnabledGuard } from '../../oauth/guards/public-api-enabled.guard';
 import { TokenOnly } from '../decorators/token-only.decorator';
-import type { PublicAccount } from '../dto/public-expense.dto';
+import { ApiPublicErrors } from '../docs/public-api-docs.decorators';
+import { PublicAccount } from '../dto/public-expense.dto';
 import { PublicApiExceptionFilter } from '../filters/public-api-exception.filter';
 import { PublicApiAuthGuard } from '../guards/public-api-auth.guard';
 import { PublicApiError } from '../public-api-error';
@@ -19,6 +21,7 @@ export function encryptionLabel(tier: number): PublicAccount['encryption'] {
  * (Ruling 13): any valid token may read it, so it says nothing beyond what the consent screen
  * already showed — no e-mail, no other accounts.
  */
+@ApiTags('Account')
 @Controller('public/v1/account')
 @UseGuards(PublicApiEnabledGuard, PublicApiAuthGuard)
 @UseFilters(PublicApiExceptionFilter)
@@ -27,6 +30,10 @@ export class PublicAccountController {
 
   @Get()
   @TokenOnly()
+  @ApiOperation({ operationId: 'getAccount' })
+  @ApiOAuth2([], 'oauth2')
+  @ApiOkResponse({ type: PublicAccount, description: '' })
+  @ApiPublicErrors()
   async get(@Req() req: PublicApiRequest): Promise<PublicAccount> {
     const account = await this.prisma.account.findUnique({
       where: { id: req.accountId },
