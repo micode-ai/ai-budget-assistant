@@ -1,5 +1,6 @@
 import type { Prisma } from '@prisma/client';
 import type { PublicExpense, PublicExpenseItem, PublicLocation } from '../dto/public-expense.dto';
+import { EXPENSE_TIER1_ENCRYPTED_FIELDS } from '../public-encryption-fields';
 
 type Decimal = Prisma.Decimal;
 
@@ -52,13 +53,11 @@ export interface PublicExpenseRow {
 }
 
 /**
- * Fields that are ciphertext at `encryptionTier = 1`, by their PUBLIC names. At tier 1 they are always
- * returned `null` and always listed in `encrypted_fields` — even when this particular row happens to
- * hold plaintext (a bot or import wrote it, the server cannot encrypt): the account promised its
- * owner these fields are end-to-end encrypted, so the API never serves them, row by row or otherwise.
- * `debt_contact_name` is in the same class but is not part of `PublicExpense` at all.
+ * `encrypted_fields` at `encryptionTier = 1`, by PUBLIC name — derived from `PUBLIC_TIER1_FIELDS`
+ * (an API-local copy of `ENCRYPTION_FIELDS` tier 1, Ruling 15). At tier 1 every one of them is
+ * `null` and all are listed, whether or not this row's column held a value.
  */
-export const TIER1_ENCRYPTED_FIELDS = ['description', 'notes', 'merchant', 'location.name'] as const;
+export const TIER1_ENCRYPTED_FIELDS = EXPENSE_TIER1_ENCRYPTED_FIELDS;
 
 export interface ToPublicExpenseOptions {
   /** `req.oauth.encryptionTier` (0 or 1; the guard refuses >= 2). */
@@ -92,8 +91,8 @@ export function toPublicExpense(row: PublicExpenseRow, opts: ToPublicExpenseOpti
     merchant: text(row.merchant),
     notes: text(row.notes),
     location: toLocation(row, encrypted),
-    tags: row.expenseTags.map(({ tag }) => ({ id: tag.id, name: tag.name })),
-    project: row.projectExpenses[0] ? { id: row.projectExpenses[0].project.id, name: row.projectExpenses[0].project.name } : null,
+    tags: row.expenseTags.map(({ tag }) => ({ id: tag.id, name: text(tag.name) })),
+    project: row.projectExpenses[0] ? { id: row.projectExpenses[0].project.id, name: text(row.projectExpenses[0].project.name) } : null,
     category_splits: row.categorySplits.map((s) => ({ category_id: s.categoryId, amount: money(s.amount) })),
     discount_amount: moneyOrNull(row.discountAmount),
     deposit_amount: moneyOrNull(row.depositAmount),
@@ -112,15 +111,15 @@ export function toPublicExpense(row: PublicExpenseRow, opts: ToPublicExpenseOpti
 
   if (opts.includeItems) {
     // Inserted before the flags so the JSON reads in the documented order.
-    return insertItems(out, (row.items ?? []).map(toPublicItem));
+    return insertItems(out, (row.items ?? []).map((i) => toPublicItem(i, encrypted)));
   }
   return out;
 }
 
-function toPublicItem(i: NonNullable<PublicExpenseRow['items']>[number]): PublicExpenseItem {
+function toPublicItem(i: NonNullable<PublicExpenseRow['items']>[number], encrypted: boolean): PublicExpenseItem {
   return {
     id: i.id,
-    description: i.description,
+    description: encrypted ? null : i.description,
     quantity: i.quantity.toFixed(3),
     unit_price: money(i.unitPrice),
     total_price: money(i.totalPrice),

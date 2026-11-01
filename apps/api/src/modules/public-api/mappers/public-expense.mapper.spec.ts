@@ -109,16 +109,47 @@ describe('toPublicExpense', () => {
     });
   });
 
-  it('tier 1: nulls the encrypted text fields and lists them, keeps amounts', () => {
-    const out = toPublicExpense(row(), { encryptionTier: 1, includeItems: false });
+  it('tier 1: nulls every tier-1 text field (expense, items, tags, project) and lists them, keeps amounts', () => {
+    const out = toPublicExpense(row(), { encryptionTier: 1, includeItems: true });
     expect(out.description).toBeNull();
     expect(out.merchant).toBeNull();
     expect(out.notes).toBeNull();
     expect(out.location).toEqual({ lat: 52.2296756, lng: 21.0122287, name: null });
-    expect(out.encrypted_fields).toEqual(['description', 'notes', 'merchant', 'location.name']);
+    expect(out.items).toEqual([
+      {
+        id: 'item-1',
+        description: null,
+        quantity: '2.000',
+        unit_price: '3.50',
+        total_price: '7.00',
+        line_discount: '0.00',
+        category_id: null,
+      },
+    ]);
+    expect(out.tags).toEqual([{ id: 'tag-1', name: null }]);
+    expect(out.project).toEqual({ id: 'proj-1', name: null });
+    expect(out.encrypted_fields).toEqual([
+      'description',
+      'notes',
+      'merchant',
+      'location.name',
+      'items.description',
+      'tags.name',
+      'project.name',
+    ]);
     expect(out.encrypted_fields).toEqual([...TIER1_ENCRYPTED_FIELDS]);
     expect(out.amount).toBe('12.50');
     expect(out.date).toBe('2026-10-31');
+    expect(out.category_splits).toEqual([
+      { category_id: 'cat-1', amount: '10.00' },
+      { category_id: 'cat-2', amount: '2.50' },
+    ]);
+  });
+
+  it('tier 1 list rows carry the same encrypted_fields (they describe the account, not the row)', () => {
+    const out = toPublicExpense(row(), { encryptionTier: 1, includeItems: false });
+    expect(out.encrypted_fields).toEqual([...TIER1_ENCRYPTED_FIELDS]);
+    expect(out.tags[0].name).toBeNull();
   });
 
   it('tier 0 has no encrypted fields', () => {

@@ -167,11 +167,21 @@ describe('public read controllers (HTTP)', () => {
       expect(res.status).toBe(200);
       expect(res.body).toEqual({
         data: [
-          { id: 'c-1', name: 'Food', parent_id: null, icon: 'food', color: '#f00', type: 'expense' },
-          { id: 'c-3', name: 'Snacks', parent_id: 'c-1', icon: null, color: null, type: 'expense' },
+          { id: 'c-1', name: 'Food', parent_id: null, icon: 'food', color: '#f00', type: 'expense', encrypted_fields: [] },
+          { id: 'c-3', name: 'Snacks', parent_id: 'c-1', icon: null, color: null, type: 'expense', encrypted_fields: [] },
         ],
       });
       expect(categories.findAll).toHaveBeenCalledWith('acc-1');
+    });
+
+    it('a tier 1 account withholds category names and lists them', async () => {
+      token = tokenRow(['categories:read'], 1);
+      const res = await get('/public/v1/categories');
+      expect(res.status).toBe(200);
+      expect(res.body.data).toEqual([
+        { id: 'c-1', name: null, parent_id: null, icon: 'food', color: '#f00', type: 'expense', encrypted_fields: ['name'] },
+        { id: 'c-3', name: null, parent_id: 'c-1', icon: null, color: null, type: 'expense', encrypted_fields: ['name'] },
+      ]);
     });
 
     it('requires categories:read', async () => {
@@ -225,7 +235,15 @@ describe('public read controllers (HTTP)', () => {
       token = tokenRow(['expenses:read'], 1);
       const res = await get('/public/v1/expenses');
       expect(res.body.data[0]).toMatchObject({ description: null, merchant: null, amount: '12.50' });
-      expect(res.body.data[0].encrypted_fields).toEqual(['description', 'notes', 'merchant', 'location.name']);
+      expect(res.body.data[0].encrypted_fields).toEqual([
+        'description',
+        'notes',
+        'merchant',
+        'location.name',
+        'items.description',
+        'tags.name',
+        'project.name',
+      ]);
     });
 
     it.each(['merchant=bied', 'search=groc'])('a tier 1 account refuses the %s filter (no oracle on withheld text)', async (qs) => {
@@ -243,6 +261,33 @@ describe('public read controllers (HTTP)', () => {
       expect(res.status).toBe(200);
       expect(res.body).toMatchObject({ id: EXP_ID, items: [] });
       expect(prisma.expense.findFirst.mock.calls[0]).toBeDefined();
+    });
+
+    it('a tier 1 account withholds line-item descriptions, tag and project names', async () => {
+      token = tokenRow(['expenses:read'], 1);
+      detail = {
+        ...expenseRow(),
+        expenseTags: [{ tag: { id: 'tag-1', name: 'work' } }],
+        projectExpenses: [{ project: { id: 'proj-1', name: 'Trip' } }],
+        items: [
+          {
+            id: 'item-1',
+            description: 'MLEKO 2% 1L',
+            quantity: new Prisma.Decimal('1'),
+            unitPrice: new Prisma.Decimal('3.5'),
+            totalPrice: new Prisma.Decimal('3.5'),
+            lineDiscount: new Prisma.Decimal('0'),
+            categoryId: null,
+          },
+        ],
+      } as any;
+      const res = await get(`/public/v1/expenses/${EXP_ID}`);
+      expect(res.status).toBe(200);
+      expect(res.body.items[0]).toMatchObject({ id: 'item-1', description: null, total_price: '3.50' });
+      expect(res.body.tags).toEqual([{ id: 'tag-1', name: null }]);
+      expect(res.body.project).toEqual({ id: 'proj-1', name: null });
+      expect(JSON.stringify(res.body)).not.toMatch(/MLEKO|"work"|"Trip"|Groceries|Biedronka/);
+      expect(res.body.encrypted_fields).toEqual(expect.arrayContaining(['items.description', 'tags.name', 'project.name']));
     });
 
     it('404s not_found when missing (deleted, planned, other account all look the same)', async () => {

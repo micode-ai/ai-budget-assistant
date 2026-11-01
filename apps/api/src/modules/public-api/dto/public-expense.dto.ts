@@ -107,9 +107,10 @@ export class PublicLocation {
   name!: string | null;
 }
 
+/** A tag or project. `name` is `null` at encryption tier 1 (listed in the expense's `encrypted_fields`). */
 export class PublicRef {
   id!: string;
-  name!: string;
+  name!: string | null;
 }
 
 export class PublicCategorySplit {
@@ -119,7 +120,8 @@ export class PublicCategorySplit {
 
 export class PublicExpenseItem {
   id!: string;
-  description!: string;
+  /** `null` at encryption tier 1 (`items.description` in the expense's `encrypted_fields`). */
+  description!: string | null;
   /** Decimal string with three places, e.g. `"1.000"`. */
   quantity!: string;
   unit_price!: string;
@@ -184,11 +186,13 @@ export class PublicExpenseList {
 
 export class PublicCategory {
   id!: string;
-  name!: string;
+  /** `null` at encryption tier 1 (then `encrypted_fields` is `["name"]`). */
+  name!: string | null;
   parent_id!: string | null;
   icon!: string | null;
   color!: string | null;
   type!: string;
+  encrypted_fields!: string[];
 }
 
 export class PublicCategoryList {

@@ -5,6 +5,7 @@ import { RequireScopes } from '../decorators/require-scopes.decorator';
 import type { PublicCategoryList } from '../dto/public-expense.dto';
 import { PublicApiExceptionFilter } from '../filters/public-api-exception.filter';
 import { PublicApiAuthGuard } from '../guards/public-api-auth.guard';
+import { CATEGORY_TIER1_ENCRYPTED_FIELDS } from '../public-encryption-fields';
 import type { PublicApiRequest } from '../public-api.types';
 
 /**
@@ -22,16 +23,19 @@ export class PublicCategoriesController {
   @RequireScopes('categories:read')
   async list(@Req() req: PublicApiRequest): Promise<PublicCategoryList> {
     const rows = await this.categories.findAll(req.accountId);
+    // Tier 1: category names are end-to-end encrypted in the app (Ruling 15).
+    const encrypted = req.oauth.encryptionTier >= 1;
     return {
       data: rows
         .filter((c) => c.type === 'expense' && !c.isDeleted)
         .map((c) => ({
           id: c.id,
-          name: c.name,
+          name: encrypted ? null : c.name,
           parent_id: c.parentId ?? null,
           icon: c.icon ?? null,
           color: c.color ?? null,
           type: c.type,
+          encrypted_fields: encrypted ? [...CATEGORY_TIER1_ENCRYPTED_FIELDS] : [],
         })),
     };
   }
