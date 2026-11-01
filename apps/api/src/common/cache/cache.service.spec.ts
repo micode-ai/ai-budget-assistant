@@ -201,6 +201,19 @@ describe('CacheService', () => {
     });
   });
 
+  describe('setStrict', () => {
+    it('writes JSON with an EX ttl', async () => {
+      mockSet.mockResolvedValueOnce('OK');
+      await cache.setStrict('k', { a: 1 }, 600);
+      expect(mockSet).toHaveBeenCalledWith('k', JSON.stringify({ a: 1 }), 'EX', 600);
+    });
+
+    it('rejects (does not swallow) when redis errors', async () => {
+      mockSet.mockRejectedValueOnce(new Error('connection lost'));
+      await expect(cache.setStrict('k', 1, 600)).rejects.toThrow('connection lost');
+    });
+  });
+
   describe('ping', () => {
     it('returns redis response', async () => {
       mockPing.mockResolvedValueOnce('PONG');

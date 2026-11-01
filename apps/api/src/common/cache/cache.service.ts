@@ -95,8 +95,17 @@ export class CacheService implements OnModuleDestroy {
   }
 
   /**
+   * `SET key value EX ttl` that does NOT swallow Redis errors. For a value the caller is about to
+   * hand to someone else (an OAuth authorization code): `set` would report success on an outage
+   * and the recipient would hold a credential that was never stored. Callers must fail closed.
+   */
+  async setStrict<T>(key: string, value: T, ttlSec: number): Promise<void> {
+    await this.redis.set(key, JSON.stringify(value), 'EX', ttlSec);
+  }
+
+  /**
    * Atomically read-and-delete a JSON value (Redis GETDEL) so it can be consumed exactly once.
-   * Unlike `getAndDelete` it does NOT swallow Redis errors — like `incrementWindow`, a
+   * Unlike `getAndDelete` it does NOT swallow Redis errors -- like `incrementWindow`, a
    * single-use credential (OAuth authorization code) must fail closed on an outage, and the
    * caller must be able to tell "already used / never existed" (null) from "could not read" (throw).
    */
