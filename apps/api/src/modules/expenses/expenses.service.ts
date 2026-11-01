@@ -45,8 +45,16 @@ export class ExpensesService {
   ) {}
 
   private toExpenseResponse(expense: any) {
-    const { user, ...rest } = expense;
-    return { ...rest, createdByUserName: user?.name ?? null };
+    const { user, createdByOAuthClient, ...rest } = expense;
+    // createdByApp.id is the app's PUBLIC client id (aba_ci_…), matching the
+    // public API's `created_by_app.id`; the OAuthClient db id never leaves here.
+    return {
+      ...rest,
+      createdByUserName: user?.name ?? null,
+      createdByApp: createdByOAuthClient
+        ? { id: createdByOAuthClient.clientId, name: createdByOAuthClient.name }
+        : null,
+    };
   }
 
   /**
@@ -409,6 +417,7 @@ export class ExpensesService {
           categorySplits: { where: { isDeleted: false }, include: { category: true } },
           projectExpenses: { where: { isDeleted: false }, include: { project: true } },
           user: { select: { name: true } },
+          createdByOAuthClient: { select: { clientId: true, name: true } },
         },
       });
 
@@ -556,6 +565,7 @@ export class ExpensesService {
             include: { project: true },
           },
           user: { select: { name: true } },
+          createdByOAuthClient: { select: { clientId: true, name: true } },
         },
         orderBy: { date: 'desc' },
         skip,
@@ -591,6 +601,7 @@ export class ExpensesService {
         categorySplits: { where: { isDeleted: false }, include: { category: true } },
         projectExpenses: { where: { isDeleted: false }, include: { project: true } },
         user: { select: { name: true } },
+        createdByOAuthClient: { select: { clientId: true, name: true } },
       },
     });
 
@@ -745,6 +756,7 @@ export class ExpensesService {
           categorySplits: { where: { isDeleted: false }, include: { category: true } },
           projectExpenses: { where: { isDeleted: false }, include: { project: true } },
           user: { select: { name: true } },
+          createdByOAuthClient: { select: { clientId: true, name: true } },
         },
       });
     }).then((updated) => {
@@ -1002,6 +1014,7 @@ export class ExpensesService {
           categorySplits: { where: { isDeleted: false }, include: { category: true } },
           projectExpenses: { where: { isDeleted: false }, include: { project: true } },
           user: { select: { name: true } },
+          createdByOAuthClient: { select: { clientId: true, name: true } },
         },
       });
       return result ? this.toExpenseResponse(result) : result;

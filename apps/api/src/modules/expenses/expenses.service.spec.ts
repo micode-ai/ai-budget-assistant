@@ -1333,3 +1333,67 @@ describe('update() — a budget-mirror share row', () => {
     expect(data).toEqual(expect.objectContaining({ amount: 60, currencyCode: 'EUR', date: new Date('2026-01-01') }));
   });
 });
+
+// ---------------------------------------------------------------------------
+// createdByApp — "Added via <app>" for expenses created through the public API
+// ---------------------------------------------------------------------------
+
+describe('ExpensesService — createdByApp attribution', () => {
+  function makeService(row: any) {
+    const prisma: any = {
+      expense: {
+        findMany: jest.fn().mockResolvedValue([row]),
+        count: jest.fn().mockResolvedValue(1),
+        findFirst: jest.fn().mockResolvedValue(row),
+      },
+    };
+    const service = new ExpensesService(
+      prisma,
+      {} as any,
+      { delByPrefix: jest.fn(), del: jest.fn() } as any,
+      {} as any,
+      {} as any,
+      makeReceiptSplitServiceStub(),
+      makeCreatedHooksStub(),
+    );
+    return { service, prisma };
+  }
+
+  const appRow = {
+    id: 'e-1',
+    amount: 10,
+    user: { name: 'Alice' },
+    createdByOAuthClient: { id: 'db-uuid-1', clientId: 'aba_ci_public', name: 'AI Accounting' },
+  };
+
+  it('findAll selects the creating app and maps it to {id: public clientId, name}', async () => {
+    const { service, prisma } = makeService(appRow);
+    const result = await service.findAll('acc-1', {} as any);
+
+    const select = prisma.expense.findMany.mock.calls[0][0].select;
+    expect(select.createdByOAuthClient).toEqual({ select: { clientId: true, name: true } });
+    expect(result.data[0]).toEqual(
+      expect.objectContaining({
+        createdByUserName: 'Alice',
+        createdByApp: { id: 'aba_ci_public', name: 'AI Accounting' },
+      }),
+    );
+    expect(result.data[0]).not.toHaveProperty('createdByOAuthClient');
+  });
+
+  it('findOne includes the creating app and maps it', async () => {
+    const { service, prisma } = makeService(appRow);
+    const result: any = await service.findOne('acc-1', 'e-1');
+
+    const include = prisma.expense.findFirst.mock.calls[0][0].include;
+    expect(include.createdByOAuthClient).toEqual({ select: { clientId: true, name: true } });
+    expect(result.createdByApp).toEqual({ id: 'aba_ci_public', name: 'AI Accounting' });
+  });
+
+  it('maps createdByApp to null for an expense created in the app', async () => {
+    const { service } = makeService({ id: 'e-2', user: { name: 'Bob' }, createdByOAuthClient: null });
+    const result: any = await service.findOne('acc-1', 'e-2');
+    expect(result.createdByApp).toBeNull();
+    expect(result).not.toHaveProperty('createdByOAuthClient');
+  });
+});
