@@ -9,6 +9,7 @@ import { CacheService } from '../../../common/cache/cache.service';
 import { PrismaService } from '../../../database/prisma.service';
 import { sha256Hex } from '../../oauth/oauth-crypto.util';
 import { RequireScopes } from '../decorators/require-scopes.decorator';
+import { TokenOnly } from '../decorators/token-only.decorator';
 import { PublicWrite } from '../decorators/public-write.decorator';
 import { PublicApiExceptionFilter } from '../filters/public-api-exception.filter';
 import { PublicApiError } from '../public-api-error';
@@ -52,6 +53,18 @@ class GuardTestController {
 
   @Get('open')
   open() {
+    return { ok: true };
+  }
+
+  @Get('empty-scopes')
+  @RequireScopes()
+  emptyScopes() {
+    return { ok: true };
+  }
+
+  @Get('token-only')
+  @TokenOnly()
+  tokenOnly() {
     return { ok: true };
   }
 }
@@ -284,8 +297,27 @@ describe('PublicApiAuthGuard (HTTP)', () => {
     expect(rateLimit.check).not.toHaveBeenCalled();
   });
 
-  it('a route with no @RequireScopes needs only a valid token', async () => {
-    expect((await get('/public/v1/__test/open')).status).toBe(200);
+  it('refuses a route with no @RequireScopes (deny by default) - 403 insufficient_scope', async () => {
+    row!.grant.scopes = ['expenses:read', 'expenses:write', 'receipts:read', 'categories:read'];
+    expectError(await get('/public/v1/__test/open'), 403, 'insufficient_scope');
+    expect(rateLimit.check).not.toHaveBeenCalled();
+  });
+
+  it('refuses a route whose @RequireScopes() list is empty', async () => {
+    expectError(await get('/public/v1/__test/empty-scopes'), 403, 'insufficient_scope');
+  });
+
+  it('@TokenOnly() routes need only a valid token, still behind every other check', async () => {
+    row!.grant.scopes = [];
+    const ok = await get('/public/v1/__test/token-only');
+    expect(ok.status).toBe(200);
+    expect(ok.headers['x-ratelimit-limit']).toBe('120');
+
+    row!.grant.revokedAt = new Date();
+    expectError(await get('/public/v1/__test/token-only'), 401, 'invalid_token');
+    row!.grant.revokedAt = null;
+    membership = { role: 'viewer' };
+    expectError(await get('/public/v1/__test/token-only'), 403, 'grant_inactive');
   });
 
   it('429 rate_limited with Retry-After and the limit headers', async () => {

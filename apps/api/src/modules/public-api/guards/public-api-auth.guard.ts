@@ -10,6 +10,7 @@ import { sha256Hex } from '../../oauth/oauth-crypto.util';
 import { isPublicApiEnabled } from '../../oauth/oauth.config';
 import { PUBLIC_SCOPES, type PublicScope } from '../../oauth/oauth-scopes';
 import { REQUIRE_SCOPES_KEY } from '../decorators/require-scopes.decorator';
+import { TOKEN_ONLY_KEY } from '../decorators/token-only.decorator';
 import { PublicApiError } from '../public-api-error';
 import { PublicApiRateLimitService } from '../public-api-rate-limit.service';
 import type { PublicApiRequest } from '../public-api.types';
@@ -104,7 +105,13 @@ export class PublicApiAuthGuard implements CanActivate {
     }
 
     const grantScopes = grant.scopes.filter((s): s is PublicScope => (PUBLIC_SCOPES as readonly string[]).includes(s));
+    // Deny by default (Ruling 13): a route must declare its scopes, or opt out with @TokenOnly().
+    // A missing or empty @RequireScopes is a refusal, never "any valid token".
+    const tokenOnly = this.reflector.getAllAndOverride<boolean>(TOKEN_ONLY_KEY, [context.getHandler(), context.getClass()]) === true;
     const required = this.reflector.getAllAndMerge<PublicScope[]>(REQUIRE_SCOPES_KEY, [context.getClass(), context.getHandler()]) ?? [];
+    if (!tokenOnly && required.length === 0) {
+      throw new PublicApiError(403, 'insufficient_scope', 'This request requires a scope the access token does not carry.');
+    }
     if (required.some((s) => !grantScopes.includes(s))) {
       throw new PublicApiError(403, 'insufficient_scope', 'The access token does not carry the scope this request needs.', {
         required: [...new Set(required)],
