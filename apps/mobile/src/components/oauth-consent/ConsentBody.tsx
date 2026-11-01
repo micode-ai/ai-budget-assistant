@@ -118,11 +118,17 @@ export function ConsentBody({ consent, desktop }: ConsentBodyProps) {
         <Text style={styles.title}>{app.name}</Text>
         <View style={[styles.badge, app.isVerified ? styles.badgeVerified : styles.badgeUnverified]}>
           <Ionicons
-            name={app.isVerified ? 'shield-checkmark' : 'shield-outline'}
-            size={14}
-            color={app.isVerified ? theme.colors.success : theme.colors.textSecondary}
+            name={app.isVerified ? 'shield-checkmark' : 'warning'}
+            size={app.isVerified ? 14 : 16}
+            color={app.isVerified ? theme.colors.success : theme.colors.warning}
           />
-          <Text style={[styles.badgeText, { color: app.isVerified ? theme.colors.success : theme.colors.textSecondary }]}>
+          {/* Unverified must stand out (M2): warning colour on the icon and border, primary text so it stays readable. */}
+          <Text
+            style={[
+              styles.badgeText,
+              app.isVerified ? { color: theme.colors.success } : styles.badgeTextUnverified,
+            ]}
+          >
             {app.isVerified ? t('oauthConsent.verified') : t('oauthConsent.notVerified')}
           </Text>
         </View>
@@ -277,10 +283,17 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.successLight,
   },
   badgeUnverified: {
-    backgroundColor: theme.colors.surfaceSecondary,
+    backgroundColor: theme.colors.warningLight,
+    borderWidth: 1.5,
+    borderColor: theme.colors.warning,
+    paddingVertical: theme.spacing[1.5],
   },
   badgeText: {
     ...theme.textStyles.bodySmMedium,
+  },
+  badgeTextUnverified: {
+    color: theme.colors.textPrimary,
+    fontWeight: '700' as const,
   },
   links: {
     flexDirection: 'row' as const,

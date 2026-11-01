@@ -19,6 +19,7 @@ import type { DeveloperApp } from '@/services/developerApps.api';
 import {
   developerAppErrorKey,
   isAllowedRedirectUri,
+  singleLine,
   isHttpsUrl,
   parseRedirectUris,
   MAX_APP_DESCRIPTION,
@@ -95,7 +96,7 @@ export function AppFormSheet({ visible, app, onClose }: Props) {
 
   const validate = (): FieldErrors => {
     const e: FieldErrors = {};
-    if (!form.name.trim()) e.name = t('developerApps.form.nameRequired');
+    if (!singleLine(form.name)) e.name = t('developerApps.form.nameRequired');
     if (!isHttpsUrl(form.homepageUrl)) e.homepageUrl = t('developerApps.form.httpsRequired');
     if (form.logoUrl.trim() && !isHttpsUrl(form.logoUrl)) e.logoUrl = t('developerApps.form.httpsRequired');
     if (form.privacyPolicyUrl.trim() && !isHttpsUrl(form.privacyPolicyUrl)) {
@@ -117,13 +118,14 @@ export function AppFormSheet({ visible, app, onClose }: Props) {
     setBusy(true);
     setSubmitError(null);
     const store = useDeveloperAppsStore.getState();
-    const description = form.description.trim();
+    const name = singleLine(form.name);
+    const description = singleLine(form.description);
     const logoUrl = form.logoUrl.trim();
     const privacyPolicyUrl = form.privacyPolicyUrl.trim();
     try {
       if (app) {
         await store.updateApp(app.id, {
-          name: form.name.trim(),
+          name,
           homepageUrl: form.homepageUrl.trim(),
           redirectUris: parseRedirectUris(form.redirectUris),
           // `null` clears an optional field; an empty string would fail the server's URL check.
@@ -133,7 +135,7 @@ export function AppFormSheet({ visible, app, onClose }: Props) {
         });
       } else {
         await store.createApp({
-          name: form.name.trim(),
+          name,
           homepageUrl: form.homepageUrl.trim(),
           redirectUris: parseRedirectUris(form.redirectUris),
           isConfidential: form.isConfidential,

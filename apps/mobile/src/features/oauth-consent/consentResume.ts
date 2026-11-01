@@ -17,6 +17,12 @@ export function consentResumeDecision(rootRouteName: string | undefined): 'wait'
   return 'navigate';
 }
 
+/**
+ * expo-router's internal root route (`INTERNAL_SLOT_NAME` in `expo-router/build/constants`). Not
+ * public API, so it is copied here and pinned by consentResume.test.ts against the installed version.
+ */
+export const EXPO_ROUTER_ROOT_ROUTE = '__root';
+
 interface NavStateLike {
   index?: number;
   routes?: { name: string; state?: unknown }[];
@@ -33,7 +39,7 @@ export function appStackRouteName(rootState: unknown): string | undefined {
   for (let depth = 0; depth < 3 && state; depth += 1) {
     const route = state.routes?.[state.index ?? 0];
     if (!route) return undefined;
-    if (route.name !== '__root') return route.name;
+    if (route.name !== EXPO_ROUTER_ROOT_ROUTE) return route.name;
     state = route.state as NavStateLike | undefined;
   }
   return undefined;

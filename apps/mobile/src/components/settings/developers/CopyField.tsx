@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { copyValue } from '@/features/developers/developerApps';
 
 interface Props {
   label: string;
@@ -12,22 +13,25 @@ interface Props {
   mono?: boolean;
 }
 
-/** A labelled, selectable value with a copy button that confirms for two seconds. */
+/**
+ * A labelled, selectable value with a copy button that confirms for two seconds. When the clipboard
+ * refuses, it says so and the value stays selectable for a manual copy - never a silent failure.
+ */
 export function CopyField({ label, value, mono = true }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const copied = status === 'copied';
 
   useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 2000);
+    if (status !== 'copied') return;
+    const timer = setTimeout(() => setStatus('idle'), 2000);
     return () => clearTimeout(timer);
-  }, [copied]);
+  }, [status]);
 
   const copy = async () => {
-    await Clipboard.setStringAsync(value);
-    setCopied(true);
+    setStatus(await copyValue(Clipboard.setStringAsync, value));
   };
 
   return (
@@ -47,6 +51,11 @@ export function CopyField({ label, value, mono = true }: Props) {
           <Text style={styles.copyText}>{copied ? t('developerApps.copied') : t('common.copy')}</Text>
         </TouchableOpacity>
       </View>
+      {status === 'failed' ? (
+        <Text style={styles.failed} accessibilityLiveRegion="polite">
+          {t('developerApps.copyFailed')}
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -73,4 +82,5 @@ const createStyles = (theme: Theme) => ({
     minHeight: 36,
   },
   copyText: { ...theme.textStyles.bodySmMedium, color: theme.colors.primary },
+  failed: { ...theme.textStyles.bodySm, color: theme.colors.danger },
 });

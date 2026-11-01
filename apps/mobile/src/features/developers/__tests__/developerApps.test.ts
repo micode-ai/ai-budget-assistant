@@ -6,6 +6,8 @@ import {
   isPublicApiUnavailable,
   isAllowedRedirectUri,
   isHttpsUrl,
+  singleLine,
+  copyValue,
 } from '../developerApps';
 
 describe('docsLanguage', () => {
@@ -48,6 +50,9 @@ describe('developerAppErrorKey', () => {
     expect(developerAppErrorKey(err('public_client_has_no_secret', 400))).toBe('developerApps.errors.publicClient');
     expect(developerAppErrorKey(err('each redirect URI must be https://', 400))).toBe('developerApps.errors.invalid');
     expect(developerAppErrorKey(err('App not found', 404))).toBe('developerApps.errors.notFound');
+    expect(developerAppErrorKey(err('app_name_reserved: name must not be or start with "AI Budget"', 400))).toBe(
+      'developerApps.errors.nameReserved',
+    );
     expect(developerAppErrorKey(new Error('Network request failed'))).toBe('developerApps.errors.generic');
     expect(developerAppErrorKey(null)).toBe('developerApps.errors.generic');
   });
@@ -82,6 +87,48 @@ describe('isAllowedRedirectUri', () => {
     expect(isAllowedRedirectUri('https://example.com/cb#x')).toBe(false);
     expect(isAllowedRedirectUri('https://user@example.com/cb')).toBe(false);
     expect(isAllowedRedirectUri('myapp://cb')).toBe(false);
+  });
+
+  // The server parses with URL; the old regex refused these, which the server accepts.
+  it('agrees with the server on URL-parsed edge cases', () => {
+    expect(isAllowedRedirectUri('http://localhost?x=1')).toBe(true);
+    expect(isAllowedRedirectUri('http://localhost')).toBe(true);
+    expect(isAllowedRedirectUri('HTTP://LOCALHOST:3000/cb')).toBe(true);
+    expect(isAllowedRedirectUri('https://example.com?x=1')).toBe(true);
+    expect(isAllowedRedirectUri('http://localhost.evil.com/cb')).toBe(false);
+    expect(isAllowedRedirectUri('https://:pw@example.com/cb')).toBe(false);
+    expect(isAllowedRedirectUri('https://')).toBe(false);
+    expect(isAllowedRedirectUri('not a url')).toBe(false);
+    expect(isAllowedRedirectUri('')).toBe(false);
+    expect(isAllowedRedirectUri(`https://e.com/${'a'.repeat(2048)}`)).toBe(false);
+  });
+});
+
+describe('copyValue', () => {
+  // Catches: a clipboard rejection (web without permission, an insecure origin) bubbling up as an
+  // unhandled promise and leaving the user with no feedback at all, on a secret shown only once.
+  it("reports 'copied' when the clipboard write succeeds", async () => {
+    const write = jest.fn().mockResolvedValue(true);
+    await expect(copyValue(write, 'aba_cs_x')).resolves.toBe('copied');
+    expect(write).toHaveBeenCalledWith('aba_cs_x');
+  });
+
+  it("reports 'failed' instead of throwing when the clipboard rejects or refuses", async () => {
+    await expect(copyValue(jest.fn().mockRejectedValue(new Error('NotAllowedError')), 'v')).resolves.toBe('failed');
+    await expect(copyValue(jest.fn().mockResolvedValue(false), 'v')).resolves.toBe('failed');
+    await expect(
+      copyValue(() => {
+        throw new Error('sync');
+      }, 'v'),
+    ).resolves.toBe('failed');
+  });
+});
+
+describe('singleLine', () => {
+  // The server refuses line breaks and control characters in an app's name and description.
+  it('folds line breaks, tabs and control characters into single spaces', () => {
+    expect(singleLine('  Syncs\nexpenses\r\n\tdaily\u2028ok\u0000 ')).toBe('Syncs expenses daily ok');
+    expect(singleLine('Plain')).toBe('Plain');
   });
 });
 

@@ -38,6 +38,7 @@ export function developerAppErrorKey(error: unknown): string {
   const message = typeof e?.message === 'string' ? e.message : '';
   if (message.includes('app_limit_reached')) return 'developerApps.errors.limit';
   if (message.includes('public_client_has_no_secret')) return 'developerApps.errors.publicClient';
+  if (message.includes('app_name_reserved')) return 'developerApps.errors.nameReserved';
   if (e?.status === 404) return 'developerApps.errors.notFound';
   if (e?.status === 400) return 'developerApps.errors.invalid';
   return 'developerApps.errors.generic';
@@ -53,13 +54,55 @@ export function parseRedirectUris(text: string): string[] {
   return out;
 }
 
-/** Redirect URIs a registration accepts: `https://`, or `http://localhost` / `http://127.0.0.1` with an optional port. */
+/**
+ * Redirect URIs a registration accepts: `https://`, or `http://localhost` / `http://127.0.0.1` with an
+ * optional port. URL-parsed, the same way as the server (apps/api/src/modules/oauth/redirect-uri.util.ts),
+ * so the form never refuses what the server would accept (`http://localhost?x=1`) or the reverse.
+ */
 export function isAllowedRedirectUri(uri: string): boolean {
-  if (uri.length > 2048 || uri.includes('#')) return false;
-  // No userinfo (`https://user@host`), which the server refuses too.
-  if (/^[a-z][a-z0-9+.-]*:\/\/[^/?#]*@/i.test(uri)) return false;
-  if (/^https:\/\/[^/?#\s]+/i.test(uri)) return true;
-  return /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?(\/[^\s]*)?$/i.test(uri);
+  if (typeof uri !== 'string' || uri.length === 0 || uri.length > 2048) return false;
+  if (uri.includes('#')) return false;
+  let url: URL;
+  try {
+    url = new URL(uri);
+  } catch {
+    return false;
+  }
+  if (url.username || url.password) return false;
+  // Lower-cased here because React Native's URL polyfill does not normalise case the way Node does.
+  const protocol = url.protocol.toLowerCase();
+  const host = url.hostname.toLowerCase();
+  if (protocol === 'https:') return host.length > 0;
+  if (protocol === 'http:') return host === 'localhost' || host === '127.0.0.1';
+  return false;
+}
+
+/**
+ * Line breaks, tabs and control/format characters (C0/C1, zero-width, bidi, line/paragraph separators) folded into single
+ * spaces: the server refuses them in a name or description. Explicit ranges rather than `\p{…}`, which
+ * older Hermes builds do not support.
+ */
+export function singleLine(text: string): string {
+  return text
+    .replace(/[\u0000-\u001F\u007F-\u009F\u00AD\u200B-\u200F\u2028-\u202E\u2060-\u206F\uFEFF]+/g, ' ')
+    .replace(/ {2,}/g, ' ')
+    .trim();
+}
+
+/**
+ * Copies through `write` (expo-clipboard's `setStringAsync`) and never throws: a refused clipboard
+ * (web without permission, insecure origin) is `'failed'`, so the UI can say so and leave the value
+ * selectable. `setStringAsync` resolves `false` on some platforms instead of rejecting.
+ */
+export async function copyValue(
+  write: (value: string) => Promise<boolean | void> | boolean | void,
+  value: string,
+): Promise<'copied' | 'failed'> {
+  try {
+    return (await write(value)) === false ? 'failed' : 'copied';
+  } catch {
+    return 'failed';
+  }
 }
 
 /** `https://…` with a host — the server's rule for homepage, logo and privacy-policy URLs. */

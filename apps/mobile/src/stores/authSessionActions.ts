@@ -5,6 +5,7 @@
  * circular import, mirroring walletBalanceActions.ts.
  */
 import { Platform } from 'react-native';
+import { PENDING_CONSENT_KEY } from '@/features/oauth-consent/consentParams';
 import { secureStorage } from '../services/secureStorage';
 import { api } from '../services/api';
 import type { User, Currency, AuthResponse } from '@budget/shared-types';
@@ -635,6 +636,11 @@ export async function logoutAction(set: AuthStoreSet): Promise<void> {
         hasSavedSession: false,
       });
     }
+
+    // A consent request stashed while signed out belongs to whoever started it; it must not be
+    // resumed into the next session on this device (public API final review). Unconditional, like
+    // the store resets below: biometric re-login keeps the tokens, not this.
+    await secureStorage.removeItem(PENDING_CONSENT_KEY);
 
     // Reset stores
     useAccountStore.getState().reset();

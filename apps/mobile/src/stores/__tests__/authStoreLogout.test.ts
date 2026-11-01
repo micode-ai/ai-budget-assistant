@@ -337,4 +337,18 @@ describe('authStore.logout — restore credential cleanup (ABA-465)', () => {
     expect(useDeveloperAppsStore.getState().availability).toBe('unknown');
     expect(useConnectedAppsStore.getState().items).toEqual([]);
   });
+
+  // A consent request stashed while signed out must not be resumed into the NEXT person's session
+  // on this device: sign-out clears it, with or without biometric re-login kept.
+  it.each([
+    ['plain sign-out', null],
+    ['biometric re-login kept', 'true'],
+  ])('clears the stashed OAuth consent request on sign-out (%s)', async (_label, biometric) => {
+    mockGetItem.mockImplementation(async (key: string) => (key === 'biometricEnabled' ? biometric : null));
+    (secureStorage.removeItem as jest.Mock).mockClear();
+
+    await useAuthStore.getState().logout();
+
+    expect(secureStorage.removeItem).toHaveBeenCalledWith('pendingOAuthConsent');
+  });
 });
