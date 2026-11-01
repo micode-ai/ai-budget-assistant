@@ -267,6 +267,21 @@ describe('public expense write routes (HTTP)', () => {
       expect(Object.keys(res.body.error.details.fields).sort()).toEqual(['amount', 'items']);
     });
 
+    it('a shared-group share row refuses amount/currency/date with 422, accepts notes', async () => {
+      detail = { ...detailRow(), source: 'group' };
+      const refused = await patch({ amount: '1.00', notes: 'x' });
+      expect(refused.status).toBe(422);
+      expect(refused.body.error).toMatchObject({
+        code: 'validation_failed',
+        details: { fields: { amount: ['set by the shared group'] } },
+      });
+      expect(expenses.update).not.toHaveBeenCalled();
+
+      const ok = await patch({ notes: 'x' });
+      expect(ok.status).toBe(200);
+      expect(expenses.update).toHaveBeenCalledWith('acc-1', EXP_ID, { notes: 'x' });
+    });
+
     it('404 for an expense not in the account', async () => {
       detail = null;
       const res = await patch({ amount: '1.00' });
@@ -288,6 +303,12 @@ describe('public expense write routes (HTTP)', () => {
       const res = await del();
       expect(res.status).toBe(204);
       expect(res.text).toBe('');
+      expect(expenses.remove).toHaveBeenCalledWith('acc-1', EXP_ID);
+    });
+
+    it('a shared-group share row is deletable, as in the app', async () => {
+      detail = { ...detailRow(), source: 'group' };
+      expect((await del()).status).toBe(204);
       expect(expenses.remove).toHaveBeenCalledWith('acc-1', EXP_ID);
     });
 

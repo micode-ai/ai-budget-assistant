@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { AdminModule } from '../admin/admin.module';
 import { BudgetsModule } from '../budgets/budgets.module';
-import { CategoriesModule } from '../categories/categories.module';
 import { ExpensesModule } from '../expenses/expenses.module';
 import { PublicAccountController } from './controllers/public-account.controller';
 import { PublicCategoriesController } from './controllers/public-categories.controller';
@@ -24,7 +23,7 @@ import { PublicExpenseWriteAdapter } from './public-expense-write.adapter';
  * expense controller runs (SharedActivityService comes from the global NotificationsModule).
  */
 @Module({
-  imports: [AdminModule, CategoriesModule, ExpensesModule, BudgetsModule],
+  imports: [AdminModule, ExpensesModule, BudgetsModule],
   controllers: [PublicAccountController, PublicCategoriesController, PublicExpensesController],
   providers: [PublicApiAuthGuard, PublicApiRateLimitService, PublicApiExceptionFilter, PublicWriteGuard, PublicExpenseWriteAdapter],
   exports: [PublicApiAuthGuard, PublicApiRateLimitService, PublicApiExceptionFilter, PublicWriteGuard],

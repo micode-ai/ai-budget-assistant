@@ -7,7 +7,6 @@ import * as request from 'supertest';
 import { CacheService } from '../../../common/cache/cache.service';
 import { PrismaService } from '../../../database/prisma.service';
 import { GLOBAL_PREFIX_EXCLUDED_ROUTES } from '../../../global-prefix-exclusions';
-import { CategoriesService } from '../../categories/categories.service';
 import { PublicApiEnabledGuard } from '../../oauth/guards/public-api-enabled.guard';
 import { PublicApiExceptionFilter } from '../filters/public-api-exception.filter';
 import { PublicApiAuthGuard } from '../guards/public-api-auth.guard';
@@ -94,13 +93,13 @@ describe('public read controllers (HTTP)', () => {
       findMany: jest.fn(async (args: any) => (args.select?.id && Object.keys(args.select).length === 1 ? [] : expenses)),
       findFirst: jest.fn(async () => detail),
     },
-  };
-  const categories = {
-    findAll: jest.fn(async () => [
-      { id: 'c-1', name: 'Food', parentId: null, icon: 'food', color: '#f00', type: 'expense', isDeleted: false, embedding: [1] },
-      { id: 'c-2', name: 'Salary', parentId: null, icon: null, color: null, type: 'income', isDeleted: false },
-      { id: 'c-3', name: 'Snacks', parentId: 'c-1', icon: null, color: null, type: 'expense', isDeleted: false },
-    ]),
+    // The query filters (publicCategoryWhere); the mock returns what such a query yields.
+    category: {
+      findMany: jest.fn(async () => [
+        { id: 'c-1', name: 'Food', parentId: null, icon: 'food', color: '#f00', type: 'expense' },
+        { id: 'c-3', name: 'Snacks', parentId: 'c-1', icon: null, color: null, type: 'expense' },
+      ]),
+    },
   };
 
   beforeAll(async () => {
@@ -111,7 +110,6 @@ describe('public read controllers (HTTP)', () => {
         PublicApiEnabledGuard,
         PublicApiExceptionFilter,
         { provide: PrismaService, useValue: prisma },
-        { provide: CategoriesService, useValue: categories },
         { provide: PublicExpenseWriteAdapter, useValue: {} },
         { provide: CacheService, useValue: { setIfAbsent: jest.fn(async () => false) } },
         { provide: PublicApiRateLimitService, useValue: { check: jest.fn(async () => ({ limit: 120, remaining: 119 })) } },
@@ -164,7 +162,7 @@ describe('public read controllers (HTTP)', () => {
   });
 
   describe('GET /public/v1/categories', () => {
-    it('returns live expense categories only, snake_case', async () => {
+    it('lists exactly what an expense write accepts: account-owned, live, expense type; snake_case', async () => {
       const res = await get('/public/v1/categories');
       expect(res.status).toBe(200);
       expect(res.body).toEqual({
@@ -173,7 +171,13 @@ describe('public read controllers (HTTP)', () => {
           { id: 'c-3', name: 'Snacks', parent_id: 'c-1', icon: null, color: null, type: 'expense', encrypted_fields: [] },
         ],
       });
-      expect(categories.findAll).toHaveBeenCalledWith('acc-1');
+      expect(prisma.category.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          // No `isSystem` branch: a global system row cannot be stored by the write path (Ruling 19).
+          where: { accountId: 'acc-1', type: 'expense', isDeleted: false },
+          select: { id: true, name: true, parentId: true, icon: true, color: true, type: true },
+        }),
+      );
     });
 
     it('a tier 1 account withholds category names and lists them', async () => {

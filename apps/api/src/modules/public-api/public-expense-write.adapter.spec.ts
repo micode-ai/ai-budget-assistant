@@ -300,6 +300,46 @@ describe('PublicExpenseWriteAdapter.update / remove', () => {
     expect(expenses.remove).not.toHaveBeenCalled();
   });
 
+  describe('a shared-group share row (source: group)', () => {
+    const mirror = { id: 'exp-1', source: 'group' };
+
+    it('refuses amount, currency and date with 422 "set by the shared group", writing nothing', async () => {
+      const prisma = makePrisma();
+      prisma.expense.findFirst.mockResolvedValue(mirror as any);
+      const { adapter, expenses } = makeAdapter(prisma);
+      const err = await rejection(
+        adapter.update(CTX, 'exp-1', { amount: '5.00', currency: 'EUR', date: '2026-10-01', notes: 'ok' }),
+      );
+      expect(err.getStatus()).toBe(422);
+      expect(err.code).toBe('validation_failed');
+      expect(err.details).toEqual({
+        fields: {
+          amount: ['set by the shared group'],
+          currency: ['set by the shared group'],
+          date: ['set by the shared group'],
+        },
+      });
+      expect(expenses.update).not.toHaveBeenCalled();
+    });
+
+    it('still accepts the fields the user owns (category, notes, ...)', async () => {
+      const prisma = makePrisma();
+      prisma.expense.findFirst.mockResolvedValue(mirror as any);
+      const { adapter, expenses } = makeAdapter(prisma);
+      await adapter.update(CTX, 'exp-1', { category_id: CAT, notes: 'mine' });
+      expect(expenses.update).toHaveBeenCalledWith('acc-1', 'exp-1', { categoryId: CAT, notes: 'mine' });
+    });
+
+    // The app allows it and the mirror never recreates a row the user deleted (shared-groups.md).
+    it('can be deleted, as in the app', async () => {
+      const prisma = makePrisma();
+      prisma.expense.findFirst.mockResolvedValue(mirror as any);
+      const { adapter, expenses } = makeAdapter(prisma);
+      await adapter.remove(CTX, 'exp-1');
+      expect(expenses.remove).toHaveBeenCalledWith('acc-1', 'exp-1');
+    });
+  });
+
   it('delete soft-deletes through ExpensesService.remove with the server id', async () => {
     const prisma = makePrisma();
     prisma.expense.findFirst.mockResolvedValue(live as any);

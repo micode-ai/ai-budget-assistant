@@ -7,6 +7,7 @@ import { ExpensesService } from '../expenses/expenses.service';
 import { SharedActivityService } from '../notifications/shared-activity.service';
 import type { PublicExpenseCreateDto, PublicExpenseUpdateDto } from './dto/public-expense.dto';
 import { PublicApiError } from './public-api-error';
+import { isPublicCategory } from './public-categories.query';
 import { getPublicExpense } from './public-expenses.query';
 
 /**
@@ -110,13 +111,9 @@ export async function assertReferencesBelongToAccount(
   refs: { category_id?: string | null; tag_ids?: string[]; project_id?: string | null },
 ): Promise<void> {
   const tagIds = refs.tag_ids ?? [];
-  const [category, tags, project] = await Promise.all([
-    refs.category_id
-      ? prisma.category.findFirst({
-          where: { id: refs.category_id, accountId, type: 'expense', isDeleted: false },
-          select: { id: true },
-        })
-      : null,
+  const [categoryOk, tags, project] = await Promise.all([
+    // The same predicate GET /categories lists by (Ruling 19).
+    refs.category_id ? isPublicCategory(prisma, accountId, refs.category_id) : true,
     tagIds.length > 0
       ? prisma.tag.findMany({ where: { id: { in: tagIds }, accountId, isDeleted: false }, select: { id: true } })
       : [],
@@ -126,7 +123,7 @@ export async function assertReferencesBelongToAccount(
   ]);
 
   const fields: Record<string, string[]> = {};
-  if (refs.category_id && !category) {
+  if (!categoryOk) {
     fields.category_id = ['category_id must be one of this account\'s expense categories'];
   }
   const found = new Set(tags.map((t) => t.id));
@@ -139,6 +136,26 @@ export async function assertReferencesBelongToAccount(
   }
   if (Object.keys(fields).length > 0) {
     throw new PublicApiError(422, 'validation_failed', 'The request references records that are not in this account.', {
+      fields,
+    });
+  }
+}
+
+/**
+ * Amount, currency and date of a shared-group share row (`source: 'group'`) belong to the group's
+ * budget mirror: `ExpensesService.update` ignores them there (ABA-660). A write API must not answer
+ * 200 for an edit it dropped, so they are refused up front; every other field stays writable.
+ */
+const MIRROR_OWNED_FIELDS = ['amount', 'currency', 'date'] as const;
+
+export function assertNotMirrorOwned(source: string, body: PublicExpenseUpdateDto): void {
+  if (source !== 'group') return;
+  const fields: Record<string, string[]> = {};
+  for (const f of MIRROR_OWNED_FIELDS) {
+    if (body[f] !== undefined) fields[f] = ['set by the shared group'];
+  }
+  if (Object.keys(fields).length > 0) {
+    throw new PublicApiError(422, 'validation_failed', 'This expense is a share of a shared group expense; its amount, currency and date follow the group.', {
       fields,
     });
   }
@@ -193,6 +210,7 @@ export class PublicExpenseWriteAdapter {
 
   async update(ctx: PublicWriteContext, id: string, body: PublicExpenseUpdateDto) {
     const row = await getPublicExpense(this.prisma, ctx.accountId, id);
+    assertNotMirrorOwned(row.source, body);
     await assertReferencesBelongToAccount(this.prisma, ctx.accountId, body);
     const dto = toInternalUpdateDto(body);
     const updated = await this.expenses.update(ctx.accountId, row.id, dto);
@@ -206,6 +224,11 @@ export class PublicExpenseWriteAdapter {
     return { id: row.id };
   }
 
+  /**
+   * A shared-group share row (`source: 'group'`) is deletable, exactly as in the app: the mirror
+   * respects a user's delete and never recreates or touches that row (docs/wiki/features/shared-groups.md,
+   * "Deleting is respected"); the app's `remove()` has no group check either.
+   */
   async remove(ctx: PublicWriteContext, id: string): Promise<void> {
     const row = await getPublicExpense(this.prisma, ctx.accountId, id);
     await this.expenses.remove(ctx.accountId, row.id);
