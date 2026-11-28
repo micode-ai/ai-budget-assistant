@@ -167,4 +167,4 @@ Przeciagnij w dol w dowolnym miejscu na Pulpicie, aby odswiezyc wszystkie dane i
 
 ## Ukrywanie kwot
 
-Dotknij ikony oka u góry ekranu głównego, aby zastąpić wszystkie kwoty znakami ••••. Dotknij ponownie, aby je pokazać. Wybór jest zapamiętywany na tym urządzeniu.
+Dotknij ikony oka u góry ekranu głównego, aby zastąpić wszystkie kwoty znakami ••••. Dotknij ponownie, aby je pokazać. Wybór jest zapamiętywany na tym urządzeniu. W aplikacji webowej na komputerze ten sam przycisk oka znajduje się na górnym pasku obok dzwonka alertów; klawisz **H** robi to samo (o ile nie wpisujesz tekstu w polu).

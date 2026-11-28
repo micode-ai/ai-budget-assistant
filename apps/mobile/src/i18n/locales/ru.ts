@@ -3958,6 +3958,7 @@ export default {
     toggleRow: 'Выбрать / снять выбор строки',
     closeDialog: 'Закрыть окно',
     newGroup: 'Новая группа',
+    togglePrivacy: 'Скрыть / показать суммы',
   },
   emailReceipts: {
     title: 'Чеки из почты',

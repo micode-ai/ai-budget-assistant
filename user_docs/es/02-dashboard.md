@@ -167,4 +167,4 @@ Desliza hacia abajo en cualquier parte del Panel para actualizar todos los datos
 
 ## Ocultar importes
 
-Toca el icono del ojo en la parte superior de la pantalla de inicio para sustituir todos los importes por ••••. Vuelve a tocarlo para mostrarlos. La elección se recuerda en este dispositivo.
+Toca el icono del ojo en la parte superior de la pantalla de inicio para sustituir todos los importes por ••••. Vuelve a tocarlo para mostrarlos. La elección se recuerda en este dispositivo. En la aplicación web de escritorio, el mismo botón del ojo está en la barra superior junto a la campana de alertas; pulsar **H** hace lo mismo (salvo que estés escribiendo en un campo).

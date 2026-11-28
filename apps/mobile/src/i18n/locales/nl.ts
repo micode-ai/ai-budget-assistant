@@ -3940,6 +3940,7 @@ export default {
     toggleRow: 'Rij selecteren/deselecteren',
     closeDialog: 'Dialoogvenster sluiten',
     newGroup: 'Nieuwe groep',
+    togglePrivacy: 'Bedragen verbergen / tonen',
   },
   emailReceipts: {
     title: 'Bonnetjes per e-mail',

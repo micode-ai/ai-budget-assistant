@@ -167,4 +167,4 @@ Tirez vers le bas n'importe ou sur le Tableau de bord pour actualiser toutes les
 
 ## Masquer les montants
 
-Touchez l'icône en forme d'œil en haut de l'écran d'accueil pour remplacer tous les montants par ••••. Touchez-la de nouveau pour les réafficher. Le choix est conservé sur cet appareil.
+Touchez l'icône en forme d'œil en haut de l'écran d'accueil pour remplacer tous les montants par ••••. Touchez-la de nouveau pour les réafficher. Le choix est conservé sur cet appareil. Dans l'application web de bureau, le même bouton en forme d'œil se trouve dans la barre supérieure, à côté de la cloche d'alertes ; la touche **H** fait la même chose (sauf pendant la saisie dans un champ).

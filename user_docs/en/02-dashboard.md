@@ -167,4 +167,4 @@ Pull down anywhere on the Dashboard to refresh all data and sync with the server
 
 ## Hide amounts
 
-Tap the eye icon at the top of the home screen to replace every amount with ••••. Tap it again to show them. The choice is remembered on this device.
+Tap the eye icon at the top of the home screen to replace every amount with ••••. Tap it again to show them. The choice is remembered on this device. On the desktop web app the same eye button sits in the top bar next to the alerts bell; pressing **H** does the same (unless you are typing in a field).

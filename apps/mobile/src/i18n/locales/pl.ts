@@ -3958,6 +3958,7 @@ export default {
     toggleRow: 'Zaznacz / odznacz wiersz',
     closeDialog: 'Zamknij okno',
     newGroup: 'Nowa grupa',
+    togglePrivacy: 'Ukryj / pokaż kwoty',
   },
   emailReceipts: {
     title: 'Paragony z e-maila',

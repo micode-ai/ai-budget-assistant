@@ -16,6 +16,7 @@ plus a `?` cheat sheet that lists whatever is live.
 | `Enter` | open the cursor row |
 | `Space` | toggle the cursor row's checkbox (expenses only, `canEdit`-gated) |
 | `?` | cheat sheet |
+| `h` | hide / show amounts (privacy mode; registered by `WebTopBar`, so global on every desktop screen — ABA-862) |
 
 ## Entry points
 

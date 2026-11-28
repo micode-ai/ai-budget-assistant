@@ -3941,6 +3941,7 @@ export default {
     toggleRow: 'Seleccionar / deseleccionar fila',
     closeDialog: 'Cerrar el diálogo',
     newGroup: 'Nuevo grupo',
+    togglePrivacy: 'Ocultar / mostrar importes',
   },
   emailReceipts: {
     title: 'Recibos por e-mail',

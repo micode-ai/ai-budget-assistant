@@ -4,6 +4,9 @@ import { usePathname, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme';
+import { usePrivacyStore } from '@/stores/privacyStore';
+import { useDesktopShortcut } from '@/hooks/useDesktopShortcuts';
+import { privacyToggleView, PRIVACY_SHORTCUT_COMBO } from '@/features/privacy/privacyToggle';
 import { useAlertStore } from '@/stores/alertStore';
 import { useInvitationStore } from '@/stores/invitationStore';
 import { AlertsPanel } from '@/components/alerts/desktop/AlertsPanel';
@@ -110,6 +113,15 @@ export function WebTopBar() {
   // The bell opens an inbox where its badge is, rather than navigating to a
   // page that at 1920 is two half-viewport tabs over 350px of empty scroll.
   const [alertsOpen, setAlertsOpen] = useState(false);
+  // Privacy mode. The bar sits OUTSIDE the tab content, so a flip never
+  // remounts it (each tab's own `PrivacyBoundary` does the repaint).
+  const privacyMode = usePrivacyStore((s) => s.privacyMode);
+  const togglePrivacy = usePrivacyStore((s) => s.toggle);
+  const privacyView = privacyToggleView(privacyMode);
+  const privacyLabel = t(privacyView.labelKey);
+  useDesktopShortcut(PRIVACY_SHORTCUT_COMBO, () => togglePrivacy(), {
+    description: t('shortcuts.togglePrivacy'),
+  });
   const atSettingsRoot = isSettingsRootPath(pathname);
   // Two predicates on purpose: the gear reads as active across the whole
   // settings area, but only no-ops at its root — from a pane it is still a
@@ -213,6 +225,28 @@ export function WebTopBar() {
               <Text style={badgeText}>{unreadAlertCount > 9 ? '9+' : unreadAlertCount}</Text>
             </View>
           )}
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={togglePrivacy}
+          // `title` is the browser tooltip (react-native-web forwards it).
+          // Pressed state: a stronger wash plus a 1px ring, both
+          // `textInverse`-derived so it reads on light and dark accents.
+          // @ts-expect-error web-only prop, absent from RN's typings
+          title={privacyLabel}
+          style={[
+            btn,
+            privacyView.pressed && {
+              backgroundColor: 'rgba(255,255,255,0.34)',
+              borderWidth: 1,
+              borderColor: theme.colors.textInverse,
+            },
+          ]}
+          accessibilityRole="button"
+          accessibilityLabel={privacyLabel}
+          accessibilityState={{ selected: privacyView.pressed }}
+          aria-pressed={privacyView.pressed}
+        >
+          <Ionicons name={privacyView.icon} size={20} color={theme.colors.textInverse} />
         </TouchableOpacity>
         <TouchableOpacity
           // Dead only where it points. Pushing `/settings` while already there

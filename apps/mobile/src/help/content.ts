@@ -354,7 +354,7 @@ Pull down anywhere on the Dashboard to refresh all data and sync with the server
 
 ## Hide amounts
 
-Tap the eye icon at the top of the home screen to replace every amount with ••••. Tap it again to show them. The choice is remembered on this device.
+Tap the eye icon at the top of the home screen to replace every amount with ••••. Tap it again to show them. The choice is remembered on this device. On the desktop web app the same eye button sits in the top bar next to the alerts bell; pressing **H** does the same (unless you are typing in a field).
 `,
     },
     {
@@ -6008,7 +6008,7 @@ iOS, Android, Web
 
 ## Скрытие сумм
 
-Нажмите на значок глаза вверху главного экрана, чтобы заменить все суммы на ••••. Нажмите ещё раз, чтобы показать их. Выбор запоминается на этом устройстве.
+Нажмите на значок глаза вверху главного экрана, чтобы заменить все суммы на ••••. Нажмите ещё раз, чтобы показать их. Выбор запоминается на этом устройстве. В веб-версии для компьютера та же кнопка с глазом находится в верхней панели рядом с колокольчиком уведомлений; клавиша **H** делает то же самое (если вы не вводите текст в поле).
 `,
     },
     {
@@ -11639,7 +11639,7 @@ iOS, Android, Web
 
 ## Приховування сум
 
-Натисніть значок ока вгорі головного екрана, щоб замінити всі суми на ••••. Натисніть ще раз, щоб показати їх. Вибір запам'ятовується на цьому пристрої.
+Натисніть значок ока вгорі головного екрана, щоб замінити всі суми на ••••. Натисніть ще раз, щоб показати їх. Вибір запам'ятовується на цьому пристрої. У веб-версії для комп'ютера та сама кнопка з оком розташована у верхній панелі поруч із дзвіночком сповіщень; клавіша **H** робить те саме (якщо ви не вводите текст у полі).
 `,
     },
     {
@@ -17218,7 +17218,7 @@ Przeciagnij w dol w dowolnym miejscu na Pulpicie, aby odswiezyc wszystkie dane i
 
 ## Ukrywanie kwot
 
-Dotknij ikony oka u góry ekranu głównego, aby zastąpić wszystkie kwoty znakami ••••. Dotknij ponownie, aby je pokazać. Wybór jest zapamiętywany na tym urządzeniu.
+Dotknij ikony oka u góry ekranu głównego, aby zastąpić wszystkie kwoty znakami ••••. Dotknij ponownie, aby je pokazać. Wybór jest zapamiętywany na tym urządzeniu. W aplikacji webowej na komputerze ten sam przycisk oka znajduje się na górnym pasku obok dzwonka alertów; klawisz **H** robi to samo (o ile nie wpisujesz tekstu w polu).
 `,
     },
     {
@@ -22793,7 +22793,7 @@ Ziehe auf der Ubersicht nach unten, um alle Daten zu aktualisieren und mit dem S
 
 ## Beträge ausblenden
 
-Tippe oben auf dem Startbildschirm auf das Augen-Symbol, um alle Beträge durch •••• zu ersetzen. Tippe erneut, um sie wieder anzuzeigen. Die Einstellung bleibt auf diesem Gerät gespeichert.
+Tippe oben auf dem Startbildschirm auf das Augen-Symbol, um alle Beträge durch •••• zu ersetzen. Tippe erneut, um sie wieder anzuzeigen. Die Einstellung bleibt auf diesem Gerät gespeichert. In der Desktop-Web-App befindet sich derselbe Augen-Button in der oberen Leiste neben der Benachrichtigungsglocke; die Taste **H** macht dasselbe (außer beim Tippen in ein Feld).
 `,
     },
     {
@@ -28343,7 +28343,7 @@ Desliza hacia abajo en cualquier parte del Panel para actualizar todos los datos
 
 ## Ocultar importes
 
-Toca el icono del ojo en la parte superior de la pantalla de inicio para sustituir todos los importes por ••••. Vuelve a tocarlo para mostrarlos. La elección se recuerda en este dispositivo.
+Toca el icono del ojo en la parte superior de la pantalla de inicio para sustituir todos los importes por ••••. Vuelve a tocarlo para mostrarlos. La elección se recuerda en este dispositivo. En la aplicación web de escritorio, el mismo botón del ojo está en la barra superior junto a la campana de alertas; pulsar **H** hace lo mismo (salvo que estés escribiendo en un campo).
 `,
     },
     {
@@ -33882,7 +33882,7 @@ Tirez vers le bas n'importe ou sur le Tableau de bord pour actualiser toutes les
 
 ## Masquer les montants
 
-Touchez l'icône en forme d'œil en haut de l'écran d'accueil pour remplacer tous les montants par ••••. Touchez-la de nouveau pour les réafficher. Le choix est conservé sur cet appareil.
+Touchez l'icône en forme d'œil en haut de l'écran d'accueil pour remplacer tous les montants par ••••. Touchez-la de nouveau pour les réafficher. Le choix est conservé sur cet appareil. Dans l'application web de bureau, le même bouton en forme d'œil se trouve dans la barre supérieure, à côté de la cloche d'alertes ; la touche **H** fait la même chose (sauf pendant la saisie dans un champ).
 `,
     },
     {
@@ -39419,7 +39419,7 @@ iOS, Android, Web
 
 ## Схаванне сум
 
-Націсніце на значок вока ўверсе галоўнага экрана, каб замяніць усе сумы на ••••. Націсніце яшчэ раз, каб паказаць іх. Выбар запамінаецца на гэтай прыладзе.
+Націсніце на значок вока ўверсе галоўнага экрана, каб замяніць усе сумы на ••••. Націсніце яшчэ раз, каб паказаць іх. Выбар запамінаецца на гэтай прыладзе. У вэб-версіі для кампутара тая ж кнопка з вокам знаходзіцца ў верхняй панэлі побач з званочкам апавяшчэнняў; клавіша **H** робіць тое ж самае (калі вы не ўводзіце тэкст у полі).
 `,
     },
     {
@@ -44920,7 +44920,7 @@ Trek ergens op het Dashboard omlaag om alle gegevens te vernieuwen en met de ser
 
 ## Bedragen verbergen
 
-Tik bovenaan het startscherm op het oogpictogram om alle bedragen te vervangen door ••••. Tik nogmaals om ze weer te tonen. De keuze wordt op dit apparaat onthouden.
+Tik bovenaan het startscherm op het oogpictogram om alle bedragen te vervangen door ••••. Tik nogmaals om ze weer te tonen. De keuze wordt op dit apparaat onthouden. In de desktop-webapp staat dezelfde oogknop in de bovenbalk naast de meldingenbel; de toets **H** doet hetzelfde (tenzij je in een veld typt).
 `,
     },
     {
@@ -50547,7 +50547,7 @@ Puxe para baixo em qualquer ponto do Painel para atualizar todos os dados e sinc
 
 ## Ocultar valores
 
-Toque no ícone do olho no topo do ecrã inicial para substituir todos os valores por ••••. Toque novamente para os mostrar. A escolha fica guardada neste dispositivo.
+Toque no ícone do olho no topo do ecrã inicial para substituir todos os valores por ••••. Toque novamente para os mostrar. A escolha fica guardada neste dispositivo. Na aplicação web para computador, o mesmo botão do olho fica na barra superior, junto ao sino de alertas; premir **H** faz o mesmo (a menos que esteja a escrever num campo).
 `,
     },
     {
@@ -56201,7 +56201,7 @@ Puxe para baixo em qualquer ponto do Painel para atualizar todos os dados e sinc
 
 ## Ocultar valores
 
-Toque no ícone do olho no topo da tela inicial para substituir todos os valores por ••••. Toque novamente para mostrá-los. A escolha fica salva neste dispositivo.
+Toque no ícone do olho no topo da tela inicial para substituir todos os valores por ••••. Toque novamente para mostrá-los. A escolha fica salva neste dispositivo. No aplicativo web para computador, o mesmo botão do olho fica na barra superior, ao lado do sino de alertas; pressionar **H** faz o mesmo (a menos que você esteja digitando em um campo).
 `,
     },
     {

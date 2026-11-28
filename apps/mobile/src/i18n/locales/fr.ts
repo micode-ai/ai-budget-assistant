@@ -3941,6 +3941,7 @@ export default {
     toggleRow: 'Sélectionner / désélectionner la ligne',
     closeDialog: 'Fermer la boîte de dialogue',
     newGroup: 'Nouveau groupe',
+    togglePrivacy: 'Masquer / afficher les montants',
   },
   emailReceipts: {
     title: 'Reçus par e-mail',

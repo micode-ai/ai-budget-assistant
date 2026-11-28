@@ -167,4 +167,4 @@ Puxe para baixo em qualquer ponto do Painel para atualizar todos os dados e sinc
 
 ## Ocultar valores
 
-Toque no ícone do olho no topo do ecrã inicial para substituir todos os valores por ••••. Toque novamente para os mostrar. A escolha fica guardada neste dispositivo.
+Toque no ícone do olho no topo do ecrã inicial para substituir todos os valores por ••••. Toque novamente para os mostrar. A escolha fica guardada neste dispositivo. Na aplicação web para computador, o mesmo botão do olho fica na barra superior, junto ao sino de alertas; premir **H** faz o mesmo (a menos que esteja a escrever num campo).

@@ -167,4 +167,4 @@ Trek ergens op het Dashboard omlaag om alle gegevens te vernieuwen en met de ser
 
 ## Bedragen verbergen
 
-Tik bovenaan het startscherm op het oogpictogram om alle bedragen te vervangen door ••••. Tik nogmaals om ze weer te tonen. De keuze wordt op dit apparaat onthouden.
+Tik bovenaan het startscherm op het oogpictogram om alle bedragen te vervangen door ••••. Tik nogmaals om ze weer te tonen. De keuze wordt op dit apparaat onthouden. In de desktop-webapp staat dezelfde oogknop in de bovenbalk naast de meldingenbel; de toets **H** doet hetzelfde (tenzij je in een veld typt).

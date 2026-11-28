@@ -3940,6 +3940,7 @@ export default {
     toggleRow: 'Zeile aus-/abwählen',
     closeDialog: 'Dialog schließen',
     newGroup: 'Neue Gruppe',
+    togglePrivacy: 'Beträge ausblenden / anzeigen',
   },
   emailReceipts: {
     title: 'E-Mail-Belege',

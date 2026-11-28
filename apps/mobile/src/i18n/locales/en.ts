@@ -3947,6 +3947,7 @@ export default {
     toggleRow: 'Select / deselect row',
     closeDialog: 'Close dialog',
     newGroup: 'New group',
+    togglePrivacy: 'Hide / show amounts',
   },
   emailReceipts: {
     title: 'E-mail receipts',

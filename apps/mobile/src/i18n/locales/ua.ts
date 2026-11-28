@@ -3958,6 +3958,7 @@ export default {
     toggleRow: 'Вибрати / зняти вибір рядка',
     closeDialog: 'Закрити вікно',
     newGroup: 'Нова група',
+    togglePrivacy: 'Сховати / показати суми',
   },
   emailReceipts: {
     title: 'Чеки з пошти',

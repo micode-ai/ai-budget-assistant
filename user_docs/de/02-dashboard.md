@@ -167,4 +167,4 @@ Ziehe auf der Ubersicht nach unten, um alle Daten zu aktualisieren und mit dem S
 
 ## Beträge ausblenden
 
-Tippe oben auf dem Startbildschirm auf das Augen-Symbol, um alle Beträge durch •••• zu ersetzen. Tippe erneut, um sie wieder anzuzeigen. Die Einstellung bleibt auf diesem Gerät gespeichert.
+Tippe oben auf dem Startbildschirm auf das Augen-Symbol, um alle Beträge durch •••• zu ersetzen. Tippe erneut, um sie wieder anzuzeigen. Die Einstellung bleibt auf diesem Gerät gespeichert. In der Desktop-Web-App befindet sich derselbe Augen-Button in der oberen Leiste neben der Benachrichtigungsglocke; die Taste **H** macht dasselbe (außer beim Tippen in ein Feld).

@@ -3935,6 +3935,7 @@ export default {
     toggleRow: 'Selecionar / desmarcar linha',
     closeDialog: 'Fechar janela',
     newGroup: 'Novo grupo',
+    togglePrivacy: 'Ocultar / mostrar valores',
   },
   emailReceipts: {
     title: 'Recibos por e-mail',

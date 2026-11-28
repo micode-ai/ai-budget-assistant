@@ -3926,6 +3926,7 @@ export default {
     toggleRow: 'Выбраць / зняць выбар радка',
     closeDialog: 'Закрыць акно',
     newGroup: 'Новая група',
+    togglePrivacy: 'Схаваць / паказаць сумы',
   },
   emailReceipts: {
     title: 'Чэкі з пошты',
