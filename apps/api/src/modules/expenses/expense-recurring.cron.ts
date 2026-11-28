@@ -121,20 +121,19 @@ export class ExpenseRecurringCron {
 
         // Send push notification
         const amountStr = Number(template.amount).toFixed(2);
-        const periodLabel = period;
         await this.notificationsService.sendToUser(
           template.userId,
           (lang) => ni18n.recurringExpenseTitle(lang, {
             description: template.description || '',
             amount: amountStr,
             currencyCode: template.currencyCode,
-            period: periodLabel,
+            period,
           }),
           (lang) => ni18n.recurringExpenseBody(lang, {
             description: template.description || '',
             amount: amountStr,
             currencyCode: template.currencyCode,
-            period: periodLabel,
+            period,
           }),
           { expenseRecurringId: template.recurringId },
           'recurring_expense',

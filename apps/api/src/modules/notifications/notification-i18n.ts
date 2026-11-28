@@ -81,12 +81,29 @@ interface DebtOverdueParams {
   type: 'lent' | 'borrowed';
 }
 
+export type RecurringPeriod = 'weekly' | 'monthly' | 'yearly';
+
 interface RecurringExpenseParams {
   description: string;
   amount: string;
   currencyCode: string;
-  period: string;
+  period: RecurringPeriod;
 }
+
+// Lowercase, sentence-internal labels for the recurring-expense push body.
+const RECURRING_PERIOD_LABELS: Record<string, Record<RecurringPeriod, string>> = {
+  en: { weekly: 'weekly', monthly: 'monthly', yearly: 'yearly' },
+  ru: { weekly: 'еженедельно', monthly: 'ежемесячно', yearly: 'ежегодно' },
+  ua: { weekly: 'щотижня', monthly: 'щомісяця', yearly: 'щороку' },
+  pl: { weekly: 'co tydzień', monthly: 'co miesiąc', yearly: 'co rok' },
+  es: { weekly: 'semanal', monthly: 'mensual', yearly: 'anual' },
+  fr: { weekly: 'hebdomadaire', monthly: 'mensuel', yearly: 'annuel' },
+  de: { weekly: 'wöchentlich', monthly: 'monatlich', yearly: 'jährlich' },
+  be: { weekly: 'штотыдзень', monthly: 'штомесяц', yearly: 'штогод' },
+  nl: { weekly: 'wekelijks', monthly: 'maandelijks', yearly: 'jaarlijks' },
+  pt: { weekly: 'semanal', monthly: 'mensal', yearly: 'anual' },
+  br: { weekly: 'semanal', monthly: 'mensal', yearly: 'anual' },
+};
 
 interface ChatMentionParams {
   senderName: string;
@@ -333,7 +350,7 @@ const translations: Record<string, {
         : `${currencyCode} ${amount} you borrowed is now overdue`,
     recurringExpenseTitle: ({ description }) => `Recurring expense logged: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
-      `${currencyCode} ${amount} auto-logged (${period})`,
+      `${currencyCode} ${amount} auto-logged (${RECURRING_PERIOD_LABELS.en[period]})`,
     chatMentionTitle: ({ senderName }) => `${senderName} mentioned you`,
     chatMentionBody: ({ preview }) => preview,
     priceIncreaseTitle: ({ merchant }) => `${merchant} got more expensive`,
@@ -449,7 +466,7 @@ const translations: Record<string, {
         : `${amount} ${currencyCode}, которые вы заняли, просрочены`,
     recurringExpenseTitle: ({ description }) => `Регулярный расход записан: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
-      `${amount} ${currencyCode} автоматически добавлено (${period})`,
+      `${amount} ${currencyCode} автоматически добавлено (${RECURRING_PERIOD_LABELS.ru[period]})`,
     chatMentionTitle: ({ senderName }) => `${senderName} упомянул вас`,
     chatMentionBody: ({ preview }) => preview,
     priceIncreaseTitle: ({ merchant }) => `${merchant} подорожал`,
@@ -565,7 +582,7 @@ const translations: Record<string, {
         : `${amount} ${currencyCode}, які ви взяли, прострочені`,
     recurringExpenseTitle: ({ description }) => `Регулярний витрат записано: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
-      `${amount} ${currencyCode} автоматично додано (${period})`,
+      `${amount} ${currencyCode} автоматично додано (${RECURRING_PERIOD_LABELS.ua[period]})`,
     chatMentionTitle: ({ senderName }) => `${senderName} згадав вас`,
     chatMentionBody: ({ preview }) => preview,
     priceIncreaseTitle: ({ merchant }) => `${merchant} подорожчав`,
@@ -681,7 +698,7 @@ const translations: Record<string, {
         : `Minął termin oddania ${amount} ${currencyCode}`,
     recurringExpenseTitle: ({ description }) => `Cykliczny wydatek zarejestrowany: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
-      `${amount} ${currencyCode} automatycznie dodane (${period})`,
+      `${amount} ${currencyCode} automatycznie dodane (${RECURRING_PERIOD_LABELS.pl[period]})`,
     chatMentionTitle: ({ senderName }) => `${senderName} wspomniał o tobie`,
     chatMentionBody: ({ preview }) => preview,
     priceIncreaseTitle: ({ merchant }) => `${merchant} podrożał`,
@@ -797,7 +814,7 @@ const translations: Record<string, {
         : `${currencyCode} ${amount} que tomaste prestado está vencido`,
     recurringExpenseTitle: ({ description }) => `Gasto recurrente registrado: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
-      `${currencyCode} ${amount} registrado automáticamente (${period})`,
+      `${currencyCode} ${amount} registrado automáticamente (${RECURRING_PERIOD_LABELS.es[period]})`,
     chatMentionTitle: ({ senderName }) => `${senderName} te mencionó`,
     chatMentionBody: ({ preview }) => preview,
     priceIncreaseTitle: ({ merchant }) => `${merchant} ha subido de precio`,
@@ -913,7 +930,7 @@ const translations: Record<string, {
         : `${amount} ${currencyCode} que vous avez emprunté est en retard`,
     recurringExpenseTitle: ({ description }) => `Dépense récurrente enregistrée : ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
-      `${amount} ${currencyCode} enregistré automatiquement (${period})`,
+      `${amount} ${currencyCode} enregistré automatiquement (${RECURRING_PERIOD_LABELS.fr[period]})`,
     chatMentionTitle: ({ senderName }) => `${senderName} vous a mentionné`,
     chatMentionBody: ({ preview }) => preview,
     priceIncreaseTitle: ({ merchant }) => `${merchant} a augmenté`,
@@ -1029,7 +1046,7 @@ const translations: Record<string, {
         : `${amount} ${currencyCode}, die du geliehen bekommen hast, sind überfällig`,
     recurringExpenseTitle: ({ description }) => `Wiederkehrende Ausgabe gebucht: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
-      `${amount} ${currencyCode} automatisch hinzugefügt (${period})`,
+      `${amount} ${currencyCode} automatisch hinzugefügt (${RECURRING_PERIOD_LABELS.de[period]})`,
     chatMentionTitle: ({ senderName }) => `${senderName} hat dich erwähnt`,
     chatMentionBody: ({ preview }) => preview,
     priceIncreaseTitle: ({ merchant }) => `${merchant} ist teurer geworden`,
@@ -1145,7 +1162,7 @@ const translations: Record<string, {
         : `${amount} ${currencyCode}, якія вы ўзялі, прасрочаны`,
     recurringExpenseTitle: ({ description }) => `Рэгулярны расход запісаны: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
-      `${amount} ${currencyCode} аўтаматычна дадана (${period})`,
+      `${amount} ${currencyCode} аўтаматычна дадана (${RECURRING_PERIOD_LABELS.be[period]})`,
     chatMentionTitle: ({ senderName }) => `${senderName} згадаў вас`,
     chatMentionBody: ({ preview }) => preview,
     priceIncreaseTitle: ({ merchant }) => `${merchant} падаражэў`,
@@ -1261,7 +1278,7 @@ const translations: Record<string, {
         : `${currencyCode} ${amount} die je hebt geleend is achterstallig`,
     recurringExpenseTitle: ({ description }) => `Terugkerende uitgave geregistreerd: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
-      `${currencyCode} ${amount} automatisch geregistreerd (${period})`,
+      `${currencyCode} ${amount} automatisch geregistreerd (${RECURRING_PERIOD_LABELS.nl[period]})`,
     chatMentionTitle: ({ senderName }) => `${senderName} heeft je genoemd`,
     chatMentionBody: ({ preview }) => preview,
     priceIncreaseTitle: ({ merchant }) => `${merchant} is duurder geworden`,
@@ -1377,7 +1394,7 @@ const translations: Record<string, {
         : `Os ${currencyCode} ${amount} que pediu emprestado estão agora em atraso`,
     recurringExpenseTitle: ({ description }) => `Despesa recorrente registada: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
-      `${currencyCode} ${amount} registado automaticamente (${period})`,
+      `${currencyCode} ${amount} registado automaticamente (${RECURRING_PERIOD_LABELS.pt[period]})`,
     chatMentionTitle: ({ senderName }) => `${senderName} fez-lhe uma menção`,
     chatMentionBody: ({ preview }) => preview,
     priceIncreaseTitle: ({ merchant }) => `${merchant} ficou mais caro`,
@@ -1493,7 +1510,7 @@ const translations: Record<string, {
         : `Os ${currencyCode} ${amount} que você pegou emprestado estão atrasados`,
     recurringExpenseTitle: ({ description }) => `Despesa recorrente registrada: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
-      `${currencyCode} ${amount} registrado automaticamente (${period})`,
+      `${currencyCode} ${amount} registrado automaticamente (${RECURRING_PERIOD_LABELS.br[period]})`,
     chatMentionTitle: ({ senderName }) => `${senderName} mencionou você`,
     chatMentionBody: ({ preview }) => preview,
     priceIncreaseTitle: ({ merchant }) => `${merchant} ficou mais caro`,

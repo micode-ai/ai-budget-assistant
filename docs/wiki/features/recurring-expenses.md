@@ -39,7 +39,8 @@ same `recurringId`.
 `paginateById`, keeps the **latest-dated row per `recurringId`** as the series template, computes
 `nextDue = lastDate + period`, and when `nextDue <= today` creates a clone dated today (new
 `clientId`, `source: 'manual'`) and sends a `recurring_expense` push via
-`NotificationsService.sendToUser`.
+`NotificationsService.sendToUser`. The cron passes the period as the enum value; each language's
+body localises it through `RECURRING_PERIOD_LABELS` in `notification-i18n.ts`.
 
 **Stopping.** `stopRecurring` resolves the expense by `id` or `clientId`, sets `isRecurring: false`
 and bumps `syncVersion`. History is preserved; nothing is deleted.
@@ -65,6 +66,10 @@ row sharing the `recurringId` in the account, not only the row it was pressed on
 its template among rows still recurring, so stopping just the newest instance handed it an older,
 already-due copy and the series kept cloning (fixed in ABA-626, pinned by a cron-level test).
 
+**The push never shows the raw period.** Pass `recurringPeriod` as the `RecurringPeriod` union and
+let `notification-i18n.ts` label it; a pre-label alias once sent the English word to every language
+(ABA-861, pinned by `notification-i18n.spec.ts`).
+
 ## Known gaps
 
 - The clone copies amount, currency, description, notes and category only — not `merchant`, tags,
@@ -75,4 +80,4 @@ already-due copy and the series kept cloning (fixed in ABA-626, pinned by a cron
 
 ABA-457 (paginated, latest-date-wins dedup) ·
 ABA-477 (the create-screen sub-form split) · ABA-532 (mark-as-recurring from the alert) ·
-ABA-615 (start a series from the edit card).
+ABA-615 (start a series from the edit card) · ABA-861 (localised period in the push).

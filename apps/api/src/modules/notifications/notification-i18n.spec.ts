@@ -130,3 +130,23 @@ describe('leaflet promo push copy', () => {
     expect(text).not.toMatch(/buy now|don't miss|hurry|last chance/i);
   });
 });
+
+describe('recurring expense push body', () => {
+  const params = { description: 'Rent', amount: '2400.00', currencyCode: 'PLN', period: 'monthly' as const };
+
+  it('localises the period in pl', () => {
+    expect(ni18n.recurringExpenseBody('pl', params)).toBe('2400.00 PLN automatycznie dodane (co miesiąc)');
+  });
+
+  it('keeps the English words in en', () => {
+    expect(ni18n.recurringExpenseBody('en', params)).toBe('PLN 2400.00 auto-logged (monthly)');
+  });
+
+  it('never leaks a raw period word outside English', () => {
+    for (const lang of LANGS.filter((l) => l !== 'en')) {
+      for (const period of ['weekly', 'monthly', 'yearly'] as const) {
+        expect(ni18n.recurringExpenseBody(lang, { ...params, period })).not.toMatch(/weekly|monthly|yearly/i);
+      }
+    }
+  });
+});
