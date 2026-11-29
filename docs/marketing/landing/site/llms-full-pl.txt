@@ -4402,7 +4402,7 @@ Przeciagnij w dol w dowolnym miejscu na Pulpicie, aby odswiezyc wszystkie dane i
 
 ## Ukrywanie kwot
 
-Dotknij ikony oka u góry ekranu głównego, aby zastąpić wszystkie kwoty znakami ••••. Dotknij ponownie, aby je pokazać. Wybór jest zapamiętywany na tym urządzeniu.
+Dotknij ikony oka u góry ekranu głównego, aby zastąpić wszystkie kwoty znakami ••••. Dotknij ponownie, aby je pokazać. Wybór jest zapamiętywany na tym urządzeniu. W aplikacji webowej na komputerze ten sam przycisk oka znajduje się na górnym pasku obok dzwonka alertów; klawisz **H** robi to samo (o ile nie wpisujesz tekstu w polu).
 
 ## Wydatki i przychody
 URL: https://ai-budget.pl/help/pl/expenses-and-income/
@@ -6160,9 +6160,9 @@ Przelaczniki dla preferencji powiadomien:
 | **Alerty anomalii** | Powiadomienie o nietypowych wydatkach: duplikaty, wzrosty cen lub skoki kategorii |
 | **Przypomnienie o śledzeniu** | Powiadomienie, gdy nie rejestrowałeś wydatków przez 3+ dni, oraz jedno przypomnienie dzień po rejestracji, jeśli jeszcze niczego nie dodałeś |
 
-### Bot Telegram
-
 **Godziny ciszy:** włącz, aby wstrzymać niepilne powiadomienia na noc (domyślnie 22:00–08:00, w Twojej strefie czasowej). Dotrą po zakończeniu okna; alerty bezpieczeństwa zawsze przychodzą od razu.
+
+### Bot Telegram
 
 Polacz swoje konto Telegram, aby otrzymywac powiadomienia i zarzadzac wydatkami za pomoca bota Telegram. Zobacz [Bot Telegram](./22-telegram-bot.md), aby uzyskac szczegoly.
 

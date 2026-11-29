@@ -153,9 +153,9 @@ Schakelaars voor meldingsvoorkeuren:
 | **Anomaliemeldingen** | Melding bij ongewone uitgaven: dubbele kosten, prijsstijgingen of categoriepieken |
 | **Trackingherinnering** | Melding als je 3+ dagen geen uitgaven hebt geregistreerd, plus één herinnering de dag na je aanmelding als je nog niets hebt toegevoegd |
 
-### Telegram-bot
-
 **Stille uren:** schakel in om niet-urgente meldingen 's nachts vast te houden (standaard 22:00–08:00, in jouw tijdzone). Ze komen binnen na afloop van het venster; beveiligingsmeldingen komen altijd direct.
+
+### Telegram-bot
 
 Koppel je Telegram-account om meldingen te ontvangen en uitgaven te beheren via de Telegram-bot. Zie [Telegram-bot](./22-telegram-bot.md) voor details.
 

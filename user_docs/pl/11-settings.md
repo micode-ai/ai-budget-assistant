@@ -140,9 +140,9 @@ Przelaczniki dla preferencji powiadomien:
 | **Alerty anomalii** | Powiadomienie o nietypowych wydatkach: duplikaty, wzrosty cen lub skoki kategorii |
 | **Przypomnienie o śledzeniu** | Powiadomienie, gdy nie rejestrowałeś wydatków przez 3+ dni, oraz jedno przypomnienie dzień po rejestracji, jeśli jeszcze niczego nie dodałeś |
 
-### Bot Telegram
-
 **Godziny ciszy:** włącz, aby wstrzymać niepilne powiadomienia na noc (domyślnie 22:00–08:00, w Twojej strefie czasowej). Dotrą po zakończeniu okna; alerty bezpieczeństwa zawsze przychodzą od razu.
+
+### Bot Telegram
 
 Polacz swoje konto Telegram, aby otrzymywac powiadomienia i zarzadzac wydatkami za pomoca bota Telegram. Zobacz [Bot Telegram](./22-telegram-bot.md), aby uzyskac szczegoly.
 

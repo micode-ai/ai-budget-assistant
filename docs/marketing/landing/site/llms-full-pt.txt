@@ -943,7 +943,7 @@ Puxe para baixo em qualquer ponto do Painel para atualizar todos os dados e sinc
 
 ## Ocultar valores
 
-Toque no ícone do olho no topo do ecrã inicial para substituir todos os valores por ••••. Toque novamente para os mostrar. A escolha fica guardada neste dispositivo.
+Toque no ícone do olho no topo do ecrã inicial para substituir todos os valores por ••••. Toque novamente para os mostrar. A escolha fica guardada neste dispositivo. Na aplicação web para computador, o mesmo botão do olho fica na barra superior, junto ao sino de alertas; premir **H** faz o mesmo (a menos que esteja a escrever num campo).
 
 ## Despesas e receitas
 URL: https://ai-budget.pl/help/pt/expenses-and-income/
@@ -2726,9 +2726,9 @@ Interruptores para as preferências de notificação:
 | **Alertas de anomalias** | Receba avisos sobre gastos invulgares: cobranças duplicadas, aumentos de preço ou picos numa categoria |
 | **Lembrete de registo** | Receba um lembrete se não registar despesas há 3 ou mais dias, e ainda um lembrete no dia seguinte a registar-se na aplicação, se ainda não tiver adicionado nada |
 
-### Bot do Telegram
-
 **Horas de silêncio:** ative para reter as notificações não urgentes durante a noite (por defeito 22:00–08:00, no seu fuso horário). Chegam quando a janela termina; os alertas de segurança chegam sempre de imediato.
+
+### Bot do Telegram
 
 Associe a sua conta do Telegram para receber notificações e gerir despesas através do bot do Telegram. Consulte [Bot do Telegram](./22-telegram-bot.md) para mais detalhes.
 

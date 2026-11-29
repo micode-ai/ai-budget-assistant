@@ -3730,7 +3730,7 @@ Desliza hacia abajo en cualquier parte del Panel para actualizar todos los datos
 
 ## Ocultar importes
 
-Toca el icono del ojo en la parte superior de la pantalla de inicio para sustituir todos los importes por ••••. Vuelve a tocarlo para mostrarlos. La elección se recuerda en este dispositivo.
+Toca el icono del ojo en la parte superior de la pantalla de inicio para sustituir todos los importes por ••••. Vuelve a tocarlo para mostrarlos. La elección se recuerda en este dispositivo. En la aplicación web de escritorio, el mismo botón del ojo está en la barra superior junto a la campana de alertas; pulsar **H** hace lo mismo (salvo que estés escribiendo en un campo).
 
 ## Gastos e Ingresos
 URL: https://ai-budget.pl/help/es/expenses-and-income/
@@ -5486,9 +5486,9 @@ Interruptores para las preferencias de notificaciones:
 | **Alertas de anomalías** | Notificación por gastos inusuales: cargos duplicados, aumentos de precio o picos de categoría |
 | **Recordatorio de seguimiento** | Aviso si no has registrado gastos en 3+ días, y un recordatorio el día después de registrarte si aún no has añadido nada |
 
-### Bot de Telegram
-
 **Horas de silencio:** actívalas para retener las notificaciones no urgentes por la noche (por defecto 22:00–08:00, en tu zona horaria). Llegan al terminar la franja; las alertas de seguridad siempre llegan al instante.
+
+### Bot de Telegram
 
 Vincula tu cuenta de Telegram para recibir notificaciones y gestionar gastos a traves del bot de Telegram. Consulta [Bot de Telegram](./22-telegram-bot.md) para mas detalles.
 

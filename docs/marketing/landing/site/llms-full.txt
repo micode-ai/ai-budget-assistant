@@ -3715,7 +3715,7 @@ Pull down anywhere on the Dashboard to refresh all data and sync with the server
 
 ## Hide amounts
 
-Tap the eye icon at the top of the home screen to replace every amount with ••••. Tap it again to show them. The choice is remembered on this device.
+Tap the eye icon at the top of the home screen to replace every amount with ••••. Tap it again to show them. The choice is remembered on this device. On the desktop web app the same eye button sits in the top bar next to the alerts bell; pressing **H** does the same (unless you are typing in a field).
 
 ## Expenses & Income
 URL: https://ai-budget.pl/help/en/expenses-and-income/
@@ -5498,9 +5498,9 @@ Toggle switches for notification preferences:
 | **Anomaly Alerts** | Get notified about unusual spending: duplicate charges, price increases, or category spikes |
 | **Tracking Reminder** | Get a nudge if you haven't logged any expenses for 3+ days, plus one reminder the day after you sign up if you haven't added anything yet |
 
-### Telegram Bot
-
 **Quiet hours:** switch on to hold non-urgent notifications overnight (default 22:00–08:00, in your time zone). They arrive when the window ends; security alerts always arrive immediately.
+
+### Telegram Bot
 
 Link your Telegram account to receive notifications and manage expenses via the Telegram bot. See [Telegram Bot](./22-telegram-bot.md) for details.
 

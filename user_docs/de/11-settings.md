@@ -140,9 +140,9 @@ Umschaltflachen fur Benachrichtigungspraferenzen:
 | **Anomalie-Warnungen** | Benachrichtigung bei ungewöhnlichen Ausgaben: Duplikate, Preiserhöhungen oder Kategorie-Spitzen |
 | **Tracking-Erinnerung** | Hinweis, wenn du seit 3+ Tagen keine Ausgaben erfasst hast, sowie eine Erinnerung am Tag nach der Registrierung, falls du noch nichts eingetragen hast |
 
-### Telegram-Bot
-
 **Ruhezeiten:** Aktiviere sie, um nicht dringende Benachrichtigungen über Nacht zurückzuhalten (Standard 22:00–08:00, in deiner Zeitzone). Sie kommen nach Ende des Zeitfensters; Sicherheitswarnungen immer sofort.
+
+### Telegram-Bot
 
 Verknupfe dein Telegram-Konto, um Benachrichtigungen zu erhalten und Ausgaben uber den Telegram-Bot zu verwalten. Siehe [Telegram-Bot](./22-telegram-bot.md) fur Details.
 

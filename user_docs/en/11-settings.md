@@ -153,9 +153,9 @@ Toggle switches for notification preferences:
 | **Anomaly Alerts** | Get notified about unusual spending: duplicate charges, price increases, or category spikes |
 | **Tracking Reminder** | Get a nudge if you haven't logged any expenses for 3+ days, plus one reminder the day after you sign up if you haven't added anything yet |
 
-### Telegram Bot
-
 **Quiet hours:** switch on to hold non-urgent notifications overnight (default 22:00–08:00, in your time zone). They arrive when the window ends; security alerts always arrive immediately.
+
+### Telegram Bot
 
 Link your Telegram account to receive notifications and manage expenses via the Telegram bot. See [Telegram Bot](./22-telegram-bot.md) for details.
 

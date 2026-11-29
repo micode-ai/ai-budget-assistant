@@ -153,9 +153,9 @@ Chaves para as preferências de notificação:
 | **Alertas de anomalias** | Seja avisado sobre gastos fora do comum: cobranças duplicadas, aumentos de preço ou picos em uma categoria |
 | **Lembrete de registro** | Receba um lembrete se você não registrar despesas há 3 dias ou mais, além de um lembrete no dia seguinte ao cadastro, caso ainda não tenha adicionado nada |
 
-### Bot do Telegram
-
 **Horário silencioso:** ative para reter as notificações não urgentes durante a noite (padrão 22:00–08:00, no seu fuso horário). Elas chegam quando a janela termina; os alertas de segurança sempre chegam na hora.
+
+### Bot do Telegram
 
 Vincule sua conta do Telegram para receber notificações e gerenciar despesas pelo bot do Telegram. Veja [Bot do Telegram](./22-telegram-bot.md) para mais detalhes.
 

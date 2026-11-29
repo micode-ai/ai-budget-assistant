@@ -3725,7 +3725,7 @@ Trek ergens op het Dashboard omlaag om alle gegevens te vernieuwen en met de ser
 
 ## Bedragen verbergen
 
-Tik bovenaan het startscherm op het oogpictogram om alle bedragen te vervangen door ••••. Tik nogmaals om ze weer te tonen. De keuze wordt op dit apparaat onthouden.
+Tik bovenaan het startscherm op het oogpictogram om alle bedragen te vervangen door ••••. Tik nogmaals om ze weer te tonen. De keuze wordt op dit apparaat onthouden. In de desktop-webapp staat dezelfde oogknop in de bovenbalk naast de meldingenbel; de toets **H** doet hetzelfde (tenzij je in een veld typt).
 
 ## Uitgaven & Inkomsten
 URL: https://ai-budget.pl/help/nl/expenses-and-income/
@@ -5492,9 +5492,9 @@ Schakelaars voor meldingsvoorkeuren:
 | **Anomaliemeldingen** | Melding bij ongewone uitgaven: dubbele kosten, prijsstijgingen of categoriepieken |
 | **Trackingherinnering** | Melding als je 3+ dagen geen uitgaven hebt geregistreerd, plus één herinnering de dag na je aanmelding als je nog niets hebt toegevoegd |
 
-### Telegram-bot
-
 **Stille uren:** schakel in om niet-urgente meldingen 's nachts vast te houden (standaard 22:00–08:00, in jouw tijdzone). Ze komen binnen na afloop van het venster; beveiligingsmeldingen komen altijd direct.
+
+### Telegram-bot
 
 Koppel je Telegram-account om meldingen te ontvangen en uitgaven te beheren via de Telegram-bot. Zie [Telegram-bot](./22-telegram-bot.md) voor details.
 

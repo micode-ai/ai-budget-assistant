@@ -3710,7 +3710,7 @@ Tirez vers le bas n'importe ou sur le Tableau de bord pour actualiser toutes les
 
 ## Masquer les montants
 
-Touchez l'icône en forme d'œil en haut de l'écran d'accueil pour remplacer tous les montants par ••••. Touchez-la de nouveau pour les réafficher. Le choix est conservé sur cet appareil.
+Touchez l'icône en forme d'œil en haut de l'écran d'accueil pour remplacer tous les montants par ••••. Touchez-la de nouveau pour les réafficher. Le choix est conservé sur cet appareil. Dans l'application web de bureau, le même bouton en forme d'œil se trouve dans la barre supérieure, à côté de la cloche d'alertes ; la touche **H** fait la même chose (sauf pendant la saisie dans un champ).
 
 ## Depenses et revenus
 URL: https://ai-budget.pl/help/fr/expenses-and-income/
@@ -5464,9 +5464,9 @@ Interrupteurs a bascule pour les preferences de notifications :
 | **Alertes d'anomalies** | Notification pour les dépenses inhabituelles : doublons, hausses de prix ou pics de catégorie |
 | **Rappel de suivi** | Notification si vous n'avez pas enregistré de dépenses depuis 3+ jours, plus un rappel le lendemain de votre inscription si vous n'avez encore rien ajouté |
 
-### Bot Telegram
-
 **Heures calmes :** activez-les pour retenir les notifications non urgentes la nuit (par défaut 22:00–08:00, dans votre fuseau horaire). Elles arrivent à la fin de la plage ; les alertes de sécurité arrivent toujours immédiatement.
+
+### Bot Telegram
 
 Liez votre compte Telegram pour recevoir des notifications et gerer vos depenses via le bot Telegram. Voir [Bot Telegram](./22-telegram-bot.md) pour plus de details.
 

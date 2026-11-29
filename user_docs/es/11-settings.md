@@ -140,9 +140,9 @@ Interruptores para las preferencias de notificaciones:
 | **Alertas de anomalías** | Notificación por gastos inusuales: cargos duplicados, aumentos de precio o picos de categoría |
 | **Recordatorio de seguimiento** | Aviso si no has registrado gastos en 3+ días, y un recordatorio el día después de registrarte si aún no has añadido nada |
 
-### Bot de Telegram
-
 **Horas de silencio:** actívalas para retener las notificaciones no urgentes por la noche (por defecto 22:00–08:00, en tu zona horaria). Llegan al terminar la franja; las alertas de seguridad siempre llegan al instante.
+
+### Bot de Telegram
 
 Vincula tu cuenta de Telegram para recibir notificaciones y gestionar gastos a traves del bot de Telegram. Consulta [Bot de Telegram](./22-telegram-bot.md) para mas detalles.
 

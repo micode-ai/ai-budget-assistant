@@ -167,6 +167,7 @@ the section you came for — it states what must not break and why. A missing se
   asks a user to invite a friend
 - [store-rating-prompt](features/store-rating-prompt.md) — the Play rating request, its two
   throttles, and why it is marked before it fires
+- [notification-quiet-hours](features/notification-quiet-hours.md) — hold non-urgent pushes overnight
 - [debt-reminders](features/debt-reminders.md) — the daily due-soon / overdue push for lent and borrowed money
 - [gamification](features/gamification.md) — achievements, the tracking streak, the every-third-day lapse reminder
 
@@ -208,7 +209,6 @@ the section you came for — it states what must not break and why. A missing se
 - [supported-currencies](features/supported-currencies.md) — the currency list and every place that copies it
 
 ### Capturing expenses automatically
-- [notification-quiet-hours](features/notification-quiet-hours.md) — hold non-urgent pushes overnight
 - [bank-notification-capture](features/bank-notification-capture.md) — Android bank pushes parsed on
   the device, the spend gate, and reconciliation with receipts and imports
 - [income-voice-and-receipt-capture](features/income-voice-and-receipt-capture.md) — voice and receipt capture for incomes, `POST /ai/parse-income`, `Income.source`
