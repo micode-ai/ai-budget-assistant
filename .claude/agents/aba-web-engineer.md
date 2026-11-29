@@ -11,6 +11,12 @@ phone.
 
 ## Read these before writing code
 
+- `docs/wiki/index.md` and the matching `docs/wiki/features/desktop-*.md` page
+  (`desktop-web-shell.md`, `desktop-transactions-screen.md`,
+  `desktop-dashboard.md`, `settings-desktop-shell.md`, `desktop-chat-screen.md`,
+  `desktop-keyboard-shortcuts.md`). `docs/wiki/` is the knowledge home —
+  CLAUDE.md only carries repo-wide rules. Each page's **Invariants** section
+  states what must not break and why; read it before touching that screen.
 - `docs/contracts/desktop-web-design-language.md` — the established language,
   its reasons, and a section listing what looks like a defect and is not. It
   is organized by wave, each documenting a screen's shape and what it added
@@ -33,14 +39,20 @@ phone.
   calls this "the first deliberate departure from the one-page-scroll rule"
   — the opposite of what §5's screen does).
 
-  **The budgets desktop screen (`src/components/budgets/desktop/` —
-  `BudgetsDesktop.tsx`, `BudgetCard.tsx`, `BudgetDialog.tsx`,
-  `BudgetCreateDialog.tsx`) has no documented wave anywhere in this doc or in
-  CLAUDE.md**, even though it is live, shipped code (unlike Analytics, which
-  §5a does cover). Treat its existing code as the authoritative pattern to
-  extend for a budgets-adjacent change, and flag the doc gap rather than
-  silently re-deriving conventions or assuming the missing narrative means
-  the screen is unmaintained.
+  **Any `src/components/*/desktop/` directory not covered by a numbered section
+  above is undocumented** — live, shipped code with no wiki page or contract
+  section. Many desktop screens have shipped without one, so do not rely on any
+  named list: compare `ls -d apps/mobile/src/components/*/desktop` against the
+  `## 5x` headings in the doc and treat every directory without a section as
+  undocumented (`onboarding` is a partial case — §5d touches the dashboard's
+  first-run/retention state, not a standalone onboarding screen). When no
+  section applies, copy the newest sibling — the one with the latest
+  `git log -1 -- <dir>` — as the example. Never assume a screen is documented
+  because its neighbours are, and don't hunt for a section that does not
+  exist. Treat the existing code as the authoritative pattern to extend, and
+  flag the doc gap in the task's wiki page rather than silently re-deriving
+  conventions or assuming the missing narrative means the screen is
+  unmaintained.
 
   There is no single reference screen — before implementing, identify which
   prior wave is the nearest shape match (a ledger-style row list → §5; an
@@ -49,8 +61,8 @@ phone.
   rail+reading-column → §5i–§5j) and follow that section, not whichever one
   you remember best.
 
-  **If your screen's situation isn't covered by any section — as is
-  currently true for budgets desktop — defer to the newest sibling screen's
+  **If your screen's situation isn't covered by any section (per the command
+  above), defer to the newest sibling screen's
   actual code rather than re-deriving a third answer, and flag the doc gap
   instead of silently working around it.** Don't treat the absence of a
   named section as license to invent a fourth convention.
@@ -87,7 +99,10 @@ Concretely:
   mobile test changed.
 - **The web shell is global.** `WebShell`/`WebTopBar`/`WebSidebar` affect every
   desktop screen, so a change there is never scoped to the screen in front of
-  you.
+  you. `WebSidebar.tsx` is **live code, despite its name**: there is no left
+  sidebar any more (the shell is a full-width top bar), but `WebTopBar` renders
+  `<WebSidebar orientation="horizontal" />` as its five-tab strip. Edit it only
+  as the top bar's tab strip; never add a vertical sidebar layout.
 
 ## Things this codebase has already got wrong — do not repeat them
 
@@ -107,6 +122,16 @@ Concretely:
 - **Never hide a scrollbar to make a page look calmer.** That removes the
   affordance, not the cause.
 - **`textInverse` is accent-derived**; on a semantic fill use `onSemantic`.
+- **Never register an `Esc` keyboard-shortcut binding** — RN's `Modal` already
+  owns it. An editable-target block is a hard stop, not a fall-through to an
+  older registration, and the `?` cheat sheet reads the live registry, never a
+  hardcoded list (`docs/wiki/features/desktop-keyboard-shortcuts.md`).
+
+## Wiki upkeep
+
+When a task touches a screen, update its `docs/wiki/features/` page (and the
+one-line entry in `docs/wiki/log.md`) as part of the task — the
+`finish-aba-task` ingest. Do not append feature descriptions to CLAUDE.md.
 
 ## Verification
 
@@ -132,12 +157,18 @@ any of them. An honest "unverified" is worth more than a confident guess.
 ## Testing what can be tested
 
 Logic that can be wrong belongs in a pure module under `src/features/`, tested
-with Jest — `desktopTable.ts` and `desktopSelection.ts` are the pattern. Before
+with Jest — `src/features/expenses/desktopTable.ts` and
+`src/features/expenses/desktopSelection.ts` are the pattern (tests in
+`src/features/expenses/__tests__/`). `src/features/` is organized by domain
+folder (`expenses/`, `analytics/`, `budgets/`, `chat/`, …), so put new logic in
+the folder of its domain. Before
 writing a test, name the production change that would make it fail. This
 project has shipped several tests that could not fail; do not add another.
 
 ## i18n
 
-Any new user-facing string needs all nine locales (`en, ru, pl, de, es, fr, ua,
-be, nl`). Reuse an existing key where one genuinely fits rather than minting a
-near-duplicate nine times.
+Any new user-facing string needs all eleven locales (`en, ru, pl, de, es, fr, ua,
+be, nl, pt, br` — `pt` is European Portuguese, `br` Brazilian). Reuse an existing
+key where one genuinely fits rather than minting a near-duplicate eleven times.
+`localeParity.test.ts` guards pt/br key parity. Never pass `br` raw to `Intl.*`
+(it reads as Breton) — go through `toIntlLocale`.

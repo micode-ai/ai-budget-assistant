@@ -20,7 +20,7 @@ You do NOT modify production source files. You produce designs that the role age
 ### 1. Understand the request
 
 - Read the feature request and any linked issue / PR / spec.
-- Skim `CLAUDE.md` (project root and any module-level) for context.
+- Read `docs/wiki/index.md`, then the hub and feature pages (`docs/wiki/features/*.md`) touching the area, and respect their `Invariants` sections — they record decisions and "carried here" rules that must not be relitigated. `CLAUDE.md` (project root) holds only repo-wide rules and conventions.
 - Identify which apps and packages are affected: API only? Mobile only? Cross-cutting?
 
 ### 2. Map the data model
@@ -59,7 +59,7 @@ Output a step-by-step build order. Use the canonical order from CLAUDE.md:
 
 1. `packages/shared-types` — entity interfaces and DTOs (for synced entities: add the payload type and union arm to `src/dto/sync.ts`; do NOT define a local `SyncChange` inside the API module).
 2. `packages/shared-utils` — Zod schemas (if needed).
-3. `apps/api/prisma/schema.prisma` — Prisma schema + migration.
+3. `apps/api/prisma/schema.prisma` — Prisma schema + migration. **The migration lands in the same commit as the schema change, never as a later step** (ABA-558: a field without its migration passes lint/typecheck/tests/deploy and breaks production at the first query).
 4. `apps/api/src/modules/*` — services, controllers, guards.
 4b. `apps/admin/src/` — admin pages, hooks, and API client methods (if the feature surfaces in the dashboard; see "Admin impact" section of the design doc).
 5. `apps/mobile/src/db/schema/index.ts` — SQLite schema.
@@ -67,7 +67,7 @@ Output a step-by-step build order. Use the canonical order from CLAUDE.md:
 7. `apps/mobile/src/stores/*` — Zustand stores.
 8. `apps/mobile/src/services/api.ts` — API client methods.
 9. `apps/mobile/app/*` — screens.
-10. `apps/mobile/src/i18n/locales/*` — translations (all 9 locales: en/de/es/fr/pl/ru/ua/be/nl).
+10. `apps/mobile/src/i18n/locales/*` — translations (all locales in `apps/mobile/src/i18n/locales/` — 11 today, including `pt` and `br`; see the `i18n-add-strings` skill).
 
 Mobile SQLite (5-7) is independent from API Prisma (3-4) and can parallelize.
 
@@ -79,13 +79,20 @@ Always enumerate:
 - Multi-account interactions (does this leak across accounts?).
 - Sync conflicts (concurrent edits between server and mobile).
 - Migration safety (additive vs breaking, 2-step required?).
-- i18n string explosion (how many new keys × 9 locales).
+- i18n string explosion (how many new keys × every locale in `apps/mobile/src/i18n/locales/`, 11 today; `pt`/`br` key parity is test-guarded).
 - Subscription/paywall implications (is this a Pro feature?).
 - Performance (large lists, expensive queries — does this need caching?).
 - **Bot channel parity** — if this touches `modules/telegram/`, `modules/whatsapp/`, or `modules/slack/`, all peer modules must receive equivalent handlers. Flag any intentional asymmetry (e.g., WhatsApp interactive-list limit = 10 rows; Slack Block Kit button cap = 5 actions; Slack file downloads from `files.slack.com` require SSRF hardening) as a known constraint.
 - **Viewer role write-access** — confirm every new POST/PATCH/PUT/DELETE endpoint in the spec explicitly lists its guard stack, including `ViewerBlockGuard`.
 - Infrastructure implications (new persistent Redis state, large binary data in-DB, new cron jobs, container memory changes) → tag `aba-devops-engineer` in the spec.
 - Sync DTO locality — if the entity syncs to mobile, verify the spec explicitly places the sync payload in `packages/shared-types/src/dto/sync.ts`.
+- **Schema change without its migration in the same commit** — ABA-558 broke the whole transactions list; nothing in the pipeline catches it. The spec's build order must pair them.
+- **Runtime import of `@budget/shared-utils` / `@budget/shared-types` values in `apps/api`** — the API has no build step for workspace packages; this broke prod (ABA-252/253). `import type` only; copy runtime values into an API-local util.
+- **Deploy guards on `apps/api`** — no relative imports from `apps/api/src` into `packages/` or `apps/` (specs included; ABA-751), and no API runtime dependency nested under `apps/api/node_modules` (ABA-810). Both fail the deploy; a spec must never plan either, since they crash-loop production.
+- **A duplicated API/shared-utils pair touched on one side only** (e.g. `financial-month`, `budget-projection`, `category-attribution`, `computeSafeToSpend`, `buildCategorySplits`, `resolveWalletCurrencies`) — name both files in the spec and change them together.
+- **Rollout flag** — decide whether the feature ships behind an env flag (default OFF, exact `true` match, like `PUBLIC_API_ENABLED`, `MCP_ENABLED`, `INBOUND_MAIL_ENABLED`); document it in `.env.example` and the CLAUDE.md env section, and state the activation path.
+- **E2EE** — for any new user-text field on an encrypted entity, state its `ENCRYPTION_FIELDS` tier and that every push path runs `maybeEncrypt` (as for `merchant`); AI features must respect `encryptionTier >= 2`.
+- **Desktop web parity** — every new screen ships phone and desktop-web (≥1024px) layouts in the same task, never "phase 2"; fill the `## Desktop web` section.
 - **Data portability** — device-local MMKV data is lost on app uninstall/device change; document this as a known limitation in the design doc if applicable.
 
 ### 7. Out of scope
@@ -139,16 +146,22 @@ mobile-only UI or pure-algorithm features>
 <screens, stores, offline behavior, navigation>
 - Storage: `SQLite (offline-first + sync)` | `MMKV (device-local only)` | `in-memory` — pick one and justify.
 
+## Desktop web
+<optional section — MUST be filled for any new screen; omit for API-only or non-UI work>
+<the ≥1024px layout on app.ai-budget.pl: hand to `aba-web-designer` first, then `aba-web-engineer`. State that the split is component-level (thin route → `.web.tsx` component that decides on width; phone JSX defined once), never route-level.>
+
 ## Admin impact
 <any admin app changes — omit if "None", don't leave a placeholder line>
 
 ## Build order
 <include when more than one role agent is involved — numbered steps mapping
-to the role agents. Omit for a single-agent, single-file change.>
+to the role agents. The Prisma migration is part of the schema step (same commit), not a later step. Omit for a single-agent, single-file change.>
 
 ## Edge cases
 <bulleted list of concrete failure/boundary scenarios — the "risks and edge
 cases" checklist in step 6 above feeds this section>
+- **Id resolution:** every incoming entity id resolves as `OR:[{id},{clientId}]` and the resolved server PK (not the raw param) goes into the write
+- **Viewer guard:** `ViewerBlockGuard` on every mutation
 - **Infra:** <any Redis / Docker / cron / disk impact — omit if none>
 
 ## Testing
@@ -158,7 +171,7 @@ manual verification steps that can't be automated>
 ## Required pre-merge reviews
 <name the required review explicitly if the feature touches auth, webhooks,
 file uploads, encryption, the AI tool-call surface, a new native permission,
-a foreground service, or any other trigger `aba-security`/`aba-devops-engineer`
+a foreground service, a new feature flag (`aba-devops-engineer`: env var and the `--force-recreate` step), or any other trigger `aba-security`/`aba-devops-engineer`
 care about (see "Your scope" above). Write "Not required" only after you've
 actually checked it doesn't apply.>
 - `aba-security` audit — <reason, or 'Not required'>
@@ -168,6 +181,10 @@ actually checked it doesn't apply.>
 <deferred work, explicitly out of scope for this iteration but worth tracking
 — distinct from "Out of scope" below: these are things you'd do NEXT, not
 things you're declining to do>
+
+## Wiki page to create/update on finish
+<the `docs/wiki/features/<page>.md` (or hub) that the `finish-aba-task` ingest
+step will write or update, so the role agents know where to document the result>
 
 ## Out of scope
 <bulleted list — things this iteration deliberately does not attempt>

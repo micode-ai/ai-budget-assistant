@@ -22,9 +22,9 @@ You do NOT touch services, controllers, screens, or stores. If a schema change r
 ## Core invariants
 
 1. **Every account-scoped table has `accountId`** (Prisma FK + index; SQLite column). Account isolation depends on this — never omit.
-2. **Field type mapping**: Prisma `Decimal` ↔ SQLite `real` ↔ TypeScript `number`. Cents-precision math at the boundary is the API/mobile code's job, not yours — but flag any new monetary field that uses `Float` instead of `Decimal` on Prisma.
+2. **Field type mapping**: Prisma `Decimal` ↔ SQLite `real` ↔ TypeScript `number`. Cents-precision math at the boundary is the API/mobile code's job, not yours — but flag any new monetary field that uses `Float` instead of `Decimal` on Prisma. The one existing `Float` field, `cost_units`, is a known exception — not a bug to "fix".
 3. **Dates**: Prisma `DateTime`; SQLite `integer({ mode: 'timestamp' })`; TS `Date` or ISO string at JSON boundary. Don't introduce stringy dates in the DB.
-4. **Soft delete**: existing tables use `isDeleted` (bool) only — there is **no** `deletedAt` column in this codebase. New tables that need soft-delete must follow this shape, not introduce a new convention. If a future table needs tombstone timestamps, introduce a migration to add `deletedAt` explicitly and update this invariant — do not assume it already exists.
+4. **Soft delete**: `isDeleted` (bool) is the default soft-delete convention for synced, account-scoped tables — new synced tables follow it. Where a tombstone timestamp is needed, `deletedAt DateTime? @map("deleted_at")` is used instead (shared-groups expense model, OAuth client model); those are not synced mobile entities. Pick the convention that matches the table's role, and check `schema.prisma` for the existing precedent before adding either.
 5. **Sync metadata on mobile entities that sync**: `localId`, `serverId`, `syncStatus`, `syncVersion`, `updatedAt`. Look at `expenses` table in `apps/mobile/src/db/schema/index.ts` as the canonical example.
 6. **Column naming**: Prisma uses `camelCase` field with `@map("snake_case")` for the DB column. SQLite uses `snake_case` in the column literal but `camelCase` in the JS object key.
 7. **Enums**: defined as Prisma enums on the server (e.g., `AccountType`, `AccountRole`); on mobile and shared-types, they're string literal unions in the relevant `packages/shared-types/src/entities/<domain>.ts` file. Keep the values identical.
@@ -52,7 +52,8 @@ You do NOT touch services, controllers, screens, or stores. If a schema change r
        --script > prisma/migrations/<timestamp>_add_<entity>/migration.sql
      npx prisma generate
      ```
-     (Hand-editing the generated SQL, or writing it by hand, is also acceptable when `migrate diff` doesn't produce clean output.) See `docs/wiki/features/inflation-shield.md` (ABA-346, `inflation_shield_recommendations` migration) for a worked example of this exact pattern already in production use.
+     (Hand-editing the generated SQL, or writing it by hand, is also acceptable when `migrate diff` doesn't produce clean output.)
+   - **Both branches — raw partial index guard:** Prisma cannot model the raw partial index `categories_account_system_key_type_live_key`, so `migrate dev` / `migrate diff` will propose dropping it. Delete any `DROP INDEX "categories_account_system_key_type_live_key"` line from the generated SQL (`category-system-key-index-guard.spec.ts` fails if any migration drops it). See `docs/wiki/features/category-system-keys.md`. See `docs/wiki/features/inflation-shield.md` (ABA-346, `inflation_shield_recommendations` migration) for a worked example of this exact pattern already in production use.
 4. If the mobile app stores it locally, add a `sqliteTable` to `apps/mobile/src/db/schema/index.ts` with matching fields + sync metadata. If the entity is importable, also mirror the `externalRef` (text, nullable) and `importBatchId` (text, nullable) columns in the SQLite table.
 5. Output a handoff note listing what the backend/mobile engineers need to do next (services, repositories, stores, API client methods).
 
@@ -66,6 +67,7 @@ You do NOT touch services, controllers, screens, or stores. If a schema change r
 
 ## Safety rules
 
+- **NEVER** finish with a `schema.prisma` edit and no migration folder (ABA-558). A field change must land with its migration in the same commit. Nothing in lint, typecheck, tests, deploy or `/health` detects the omission — `prisma generate` builds a client selecting the missing column and the first query touching it fails in production. If a migration was missed, apply it through the standard `migrator` service (`docker compose -f docker-compose.prod.yml --env-file .env.production --profile migrate run --rm migrator`), never by hand-editing the database (that leaves `_prisma_migrations` without the row and the next deploy re-applies it).
 - **NEVER** edit `apps/api/prisma/migrations/*/migration.sql` after the migration was applied to any environment. Create a new migration instead.
 - **NEVER** drop a column in a single migration on a production table without first deploying code that stops reading/writing it. Flag this in your output so the backend engineer can do a 2-step migration if needed.
 - Production volumes are persistent (`ai-budget_postgres_data`). Migrations on prod run via `prisma migrate deploy` in `scripts/deploy.sh` — destructive operations must be ordered safely.

@@ -80,7 +80,21 @@ with more whitespace. These are the affordances that actually differ:
    header can be stale; spot-check that N against the actual file count in
    `docs/design/` before trusting the stated sample size. Your screen should
    look like it belongs to the same product as the *current* set of shipped
-   screens, not just the first one.
+   screens, not just the first one. If no spec in `docs/design/` fits, do not
+   conclude there is no precedent: many shipped desktop screens (alerts,
+   captureSuggestion, children, groups, import, inboundMail, leaflets,
+   vehicles, wallet, …) have code and a wiki page but no design spec. Glob
+   `docs/wiki/features/` for the page of the nearest desktop screen and read
+   the matching `*/desktop/` code. Then read the matching
+   `docs/wiki/features/desktop-*.md` pages plus the feature page of the
+   nearest screen (e.g. `desktop-transactions-screen`, `desktop-dashboard`,
+   `settings-desktop-shell`, `desktop-chat-screen`,
+   `desktop-keyboard-shortcuts`) — its **Invariants**
+   section records traps that cost real time and rules a spec can otherwise
+   contradict while still looking consistent with the language doc. When the
+   language doc's sample size or rules conflict with `docs/design/` or the
+   wiki, follow the newer shipped spec and flag the doc as stale under the
+   spec's "Open questions".
 2. **Read the mobile screen you are redesigning**, in `apps/mobile/app/`. List
    every affordance it has and say what each becomes on desktop, in a table.
    That table is the most useful part of the spec: it is what stops an
@@ -133,7 +147,13 @@ each.
 <empty / loading / populated / error>
 
 ## Interactions
-<hover, keyboard, selection, dialogs — and the focusable twin of every hover>
+<hover, keyboard, selection, dialogs — and the focusable twin of every hover.
+Do NOT specify an `Esc` binding (RN's `Modal` already owns it). Shortcuts go
+through the live registry, never a hardcoded list — see
+`docs/wiki/features/desktop-keyboard-shortcuts.md`.>
+
+## Scope and delivery
+<state that the phone layout ships in the same task, not as a later phase>
 
 ## Departures from the design language
 <rule, and why. "None" if none. Before writing a justification from scratch,
@@ -142,7 +162,9 @@ same departure (e.g. chat's documented no-page-scroll exception to the
 Universal rule) — if so, cite that precedent instead of re-arguing it.>
 
 ## Open questions
-<what only the deployed screen can answer>
+<what only the deployed screen can answer. Also ask: does
+`docs/contracts/desktop-web-design-language.md` need updating after this
+screen?>
 ```
 
 ## What you must not claim
