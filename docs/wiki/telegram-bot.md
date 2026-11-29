@@ -44,3 +44,6 @@ Bot message handling → `apps/api/src/modules/telegram/` handler files. Localis
 
 ## History
 ABA-319 (ops bot split) · ABA-462 (shared bot i18n) · ABA-482 (receipt line-item editing) · tech-debt `telegram-handlers-in-memory-state` (Redis-backed state).
+
+## Charts
+`/stats` opens a type then period picker and sends a PNG chart; see [bot-charts](features/bot-charts.md).

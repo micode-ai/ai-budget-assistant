@@ -325,6 +325,24 @@ export const AI_TOOL_DEFINITIONS: OpenAI.Chat.Completions.ChatCompletionTool[] =
       },
     },
   },
+  {
+    type: 'function',
+    function: {
+      name: 'show_chart',
+      description:
+        'Show the user a chart IMAGE of their spending (sent in Telegram/WhatsApp/Slack right after your reply). Use when they ask to see/draw/show a chart, graph, diagram or visual ("show me a chart of my spending", "pokaz wykres", "pokazhi grafik po kategoriyam"). Pick `type`: spending_period (spend over time), month_vs_month (this month vs last, Pro), by_category (split by category), budgets (budget progress, Pro), safe_to_spend (how much is safe to spend, Pro). Pick `period`: this_week, this_month, last_month, last_3_months, or custom (needs startDate and endDate, Pro; month_vs_month and safe_to_spend ignore the period). Read-only. The tool result has NO numbers: after calling it just say in one short sentence that the chart is below - NEVER state any figure that is not in the returned summary.',
+      parameters: {
+        type: 'object',
+        properties: {
+          type: { type: 'string', enum: ['spending_period', 'month_vs_month', 'by_category', 'budgets', 'safe_to_spend'] },
+          period: { type: 'string', enum: ['this_week', 'this_month', 'last_month', 'last_3_months', 'custom'] },
+          startDate: { type: 'string', description: 'YYYY-MM-DD, only for period=custom.' },
+          endDate: { type: 'string', description: 'YYYY-MM-DD, only for period=custom.' },
+        },
+        required: ['type', 'period'],
+      },
+    },
+  },
 ];
 
 /**

@@ -75,6 +75,15 @@ describe('WhatsAppClientService — Graph error parsing (ABA voice-digest Task 8
     );
   });
 
+  it('sendImage posts an image message with id and caption', async () => {
+    fetchMock.mockResolvedValue(fakeResponse(true, 200, '', { messages: [{ id: 'wamid.img' }] }));
+    const client = new WhatsAppClientService(makeConfig());
+
+    await expect(client.sendImage('+1234567890', 'media-9', 'cap')).resolves.toBe('wamid.img');
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body).toMatchObject({ type: 'image', image: { id: 'media-9', caption: 'cap' } });
+  });
+
   it('uploadMedia posts multipart form data and returns the media id', async () => {
     fetchMock.mockResolvedValue(fakeResponse(true, 200, '', { id: 'media-abc' }));
     const client = new WhatsAppClientService(makeConfig());

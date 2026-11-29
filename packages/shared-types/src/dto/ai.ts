@@ -51,7 +51,8 @@ export type ChatActionType =
   | 'get_deposit_total'
   | 'get_discount_total'
   | 'undo_last_action'
-  | 'search_help';
+  | 'search_help'
+  | 'show_chart';
 
 export interface CreateExpenseActionData {
   amount: number;
@@ -198,11 +199,26 @@ export interface ChatActionResult {
   errorMessage?: string;
 }
 
+/** Mirror of apps/api charts/chart-types.ts ChartRequest (the API keeps its own copy). */
+export interface ChartRequest {
+  type: 'spending_period' | 'month_vs_month' | 'by_category' | 'budgets' | 'safe_to_spend';
+  period: 'this_week' | 'this_month' | 'last_month' | 'last_3_months' | 'custom';
+  startDate?: string;
+  endDate?: string;
+}
+
+/** A chart a chat reply asks the bot handler to render and send after the text. */
+export interface ChatChartAttachment {
+  kind: 'chart';
+  request: ChartRequest;
+}
+
 export interface ChatResponse {
   message: string;
   conversationId: string;
   pendingAction?: ChatPendingAction;
   actionResult?: ChatActionResult;
+  attachment?: ChatChartAttachment;
   suggestedActions?: Array<{
     type: 'set_budget' | 'view_chart' | 'add_expense';
     data: Record<string, unknown>;

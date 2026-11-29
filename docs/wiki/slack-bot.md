@@ -171,3 +171,6 @@ Verify env names inside container without exposing values: `docker exec budget-a
 
 ## Where to look first
 Webhook handler → `slack-bot.controller.ts`, dispatch → `slack-bot.service.ts`. Outbound message construction → `SlackClientService`. Localised replies → `helpers/i18n.ts`. Signature verification → `helpers/verify-signature.ts`. Mobile linking UX → `apps/mobile/app/settings/bots.tsx`.
+
+## Charts
+`stats` in a DM (channel id starting with `D`) shows buttons and uploads a PNG chart; see [bot-charts](features/bot-charts.md).

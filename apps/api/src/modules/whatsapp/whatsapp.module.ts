@@ -15,6 +15,9 @@ import { PhotoHandler } from './handlers/photo.handler';
 import { PurchaseRequestHandler } from './handlers/purchase-request.handler';
 import { CategorizeHandler } from './handlers/categorize.handler';
 import { GroupHandler } from './handlers/group.handler';
+import { StatsHandler } from './handlers/stats.handler';
+import { WhatsAppChartSender } from './charts/whatsapp-chart.sender';
+import { ChartsModule } from '../charts/charts.module';
 import { WhatsAppDigestSender } from './digest/whatsapp-digest.sender';
 import { AiModule } from '../ai/ai.module';
 import { ExpensesModule } from '../expenses/expenses.module';
@@ -39,6 +42,7 @@ import { WA_REDIS } from './types';
     PurchaseRequestsModule,
     ShoppingListModule,
     GroupsModule, // GroupBotService: the `group` command (ABA-658)
+    ChartsModule, // `stats` charts
     VehiclesModule, // "Add to fuel log" after a fuel receipt (ABA-830)
   ],
   controllers: [WhatsAppBotController],
@@ -56,6 +60,8 @@ import { WA_REDIS } from './types';
     PurchaseRequestHandler,
     CategorizeHandler,
     GroupHandler,
+    StatsHandler,
+    WhatsAppChartSender,
     WhatsAppDigestSender,
     BotReceiptFuelService,
     {

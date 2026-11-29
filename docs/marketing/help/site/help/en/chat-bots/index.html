@@ -22,7 +22,7 @@
 <link rel="alternate" hreflang="pt-PT" href="https://ai-budget.pl/help/pt/chat-bots/">
 <link rel="alternate" hreflang="pt-BR" href="https://ai-budget.pl/help/br/chat-bots/">
 <link rel="alternate" hreflang="x-default" href="https://ai-budget.pl/help/en/chat-bots/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://ai-budget.pl/#organization", "name": "MiCode Sp. z o.o.", "alternateName": ["MICODE sp. z o.o.", "MiCode"], "taxID": "5833510147", "founder": {"@id": "https://ai-budget.pl/#author"}, "url": "https://mi-code.pl/", "sameAs": ["https://mi-code.pl/", "https://github.com/micode-ai", "https://www.instagram.com/micode.development/", "https://www.wikidata.org/wiki/Q141551004"], "logo": {"@type": "ImageObject", "url": "https://ai-budget.pl/assets/mi_code_logo.svg", "width": 512, "height": 512}}, {"@type": "TechArticle", "headline": "Chat Bots — Telegram, WhatsApp & Slack | AI Budget Assistant", "description": "Manage your finances directly from Telegram, WhatsApp, or Slack.", "inLanguage": "en", "datePublished": "2026-06-19", "dateModified": "2026-11-19", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ai-budget.pl/help/en/chat-bots/"}, "author": {"@type": "Organization", "name": "AI Budget Assistant", "url": "https://ai-budget.pl/en/about/"}, "publisher": {"@id": "https://ai-budget.pl/#organization"}, "image": "https://ai-budget.pl/help/en/assets/og-default.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ai-budget.pl/"}, {"@type": "ListItem", "position": 2, "name": "Help", "item": "https://ai-budget.pl/help/en/"}, {"@type": "ListItem", "position": 3, "name": "Chat Bots — Telegram, WhatsApp & Slack | AI Budget Assistant", "item": "https://ai-budget.pl/help/en/chat-bots/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Q: Can I connect Telegram, WhatsApp, and Slack?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — they are independent links and all work simultaneously."}}, {"@type": "Question", "name": "Q: What language does the bot use?", "acceptedAnswer": {"@type": "Answer", "text": "The language from Settings → Appearance."}}, {"@type": "Question", "name": "Q: Do I need a subscription to use the bots?", "acceptedAnswer": {"@type": "Answer", "text": "The bots use AI requests from your plan's monthly allowance. Free plan users have a smaller monthly limit."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://ai-budget.pl/#organization", "name": "MiCode Sp. z o.o.", "alternateName": ["MICODE sp. z o.o.", "MiCode"], "taxID": "5833510147", "founder": {"@id": "https://ai-budget.pl/#author"}, "url": "https://mi-code.pl/", "sameAs": ["https://mi-code.pl/", "https://github.com/micode-ai", "https://www.instagram.com/micode.development/", "https://www.wikidata.org/wiki/Q141551004"], "logo": {"@type": "ImageObject", "url": "https://ai-budget.pl/assets/mi_code_logo.svg", "width": 512, "height": 512}}, {"@type": "TechArticle", "headline": "Chat Bots — Telegram, WhatsApp & Slack | AI Budget Assistant", "description": "Manage your finances directly from Telegram, WhatsApp, or Slack.", "inLanguage": "en", "datePublished": "2026-06-19", "dateModified": "2026-11-29", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ai-budget.pl/help/en/chat-bots/"}, "author": {"@type": "Organization", "name": "AI Budget Assistant", "url": "https://ai-budget.pl/en/about/"}, "publisher": {"@id": "https://ai-budget.pl/#organization"}, "image": "https://ai-budget.pl/help/en/assets/og-default.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ai-budget.pl/"}, {"@type": "ListItem", "position": 2, "name": "Help", "item": "https://ai-budget.pl/help/en/"}, {"@type": "ListItem", "position": 3, "name": "Chat Bots — Telegram, WhatsApp & Slack | AI Budget Assistant", "item": "https://ai-budget.pl/help/en/chat-bots/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Q: Can I connect Telegram, WhatsApp, and Slack?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — they are independent links and all work simultaneously."}}, {"@type": "Question", "name": "Q: What language does the bot use?", "acceptedAnswer": {"@type": "Answer", "text": "The language from Settings → Appearance."}}, {"@type": "Question", "name": "Q: Do I need a subscription to use the bots?", "acceptedAnswer": {"@type": "Answer", "text": "The bots use AI requests from your plan's monthly allowance. Free plan users have a smaller monthly limit."}}]}]}</script>
 <style>
 :root{--o:#B45309;--ink:#1a1a1d;--mut:#5b5b66;--line:#ececf0;--bg:#fff}
 *{box-sizing:border-box}
@@ -262,6 +262,42 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <h2>Currency Support</h2>
 <p>The bot recognizes currency symbols: ₴ (UAH), $ (USD), € (EUR), zł (PLN), £ (GBP), ₽ (RUB).</p>
 <p><strong>Examples:</strong> <code>/expense 50$ lunch</code> · <code>50 zł lunch</code> · <code>expense 100₴ groceries</code></p>
+<h2>Charts</h2>
+<p>Ask the bot for a picture of your spending. Send <code>/stats</code> in Telegram (or <code>stats</code> in WhatsApp and in a Slack direct message), pick a chart, then a period.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Chart</th>
+<th>Plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spending over a period</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>By category</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>Month vs month</td>
+<td>Pro</td>
+</tr>
+<tr>
+<td>Budgets</td>
+<td>Pro</td>
+</tr>
+<tr>
+<td>Safe to spend</td>
+<td>Pro</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Periods:</strong> this week, this month, last month, last 3 months. A custom date range is a Pro feature: ask for it in chat, e.g. &ldquo;show my spending from 1 to 20 October&rdquo;.</p>
+<p><strong>Ask in chat:</strong> you can also write &ldquo;show me where my money went this month&rdquo; — the bot answers and sends the chart after its reply.</p>
+<p><strong>Encryption:</strong> with the strongest encryption level no charts are available, and with the middle level the by-category and budgets charts are not (category and budget names are encrypted).</p>
+<p>The numbers come from your own data, never from the AI. If there is no data for the period the bot says so instead of drawing an empty chart. In Slack, charts work in direct messages only. You can request up to 10 charts every 10 minutes.</p>
 <h2>FAQ</h2>
 <p><strong>Q: Can I connect Telegram, WhatsApp, and Slack?</strong>
 Yes — they are independent links and all work simultaneously.</p>

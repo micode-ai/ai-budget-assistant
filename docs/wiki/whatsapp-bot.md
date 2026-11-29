@@ -96,3 +96,6 @@ Verify env names inside container without exposing values: `docker exec budget-a
 
 ## Where to look first
 Webhook handler → `whatsapp-bot.controller.ts`, dispatch → `whatsapp-bot.service.ts`. Outbound message construction → `WhatsAppClientService`. Localised replies → `helpers/i18n.ts`. Mobile linking UX → `apps/mobile/app/settings/bots.tsx`.
+
+## Charts
+`stats` opens two lists (type, period) and sends a PNG chart; see [bot-charts](features/bot-charts.md).

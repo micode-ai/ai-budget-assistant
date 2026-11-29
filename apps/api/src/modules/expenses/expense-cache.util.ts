@@ -24,6 +24,8 @@ export async function invalidateExpenseChatCache(cacheService: CacheService, acc
     // the internal `shield:` bust (post-create block) isn't enough on the chat
     // surface — bust the chat-layer shield cache on every expense mutation too.
     cacheService.delByPrefix(`chat:get_inflation_shield:${accountId}:`),
+    // Cached analytics chart PNGs (bots / AI chart tool) read the same expense rows.
+    cacheService.delByPrefix(`chart:${accountId}:`),
     cacheService.del(ucKey(accountId)),
   ]);
 }

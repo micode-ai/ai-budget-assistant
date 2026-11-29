@@ -65,12 +65,13 @@ function buildService(overrides: {
     aiShoppingTools as any,
     aiUndoTools as any,
     { executeSearchHelp: jest.fn() } as any,
+    { executeShowChart: jest.fn().mockResolvedValue({ actionType: 'show_chart', success: true, data: { summary: 's', attachment: { kind: 'chart', request: { type: 'budgets', period: 'this_month' } } } }) } as any,
   );
   return { svc, aiExpenseTools, aiBudgetTools, aiDebtGoalTools, aiShoppingTools, aiUndoTools, cacheService };
 }
 
 describe('AiToolsService.getToolDefinitions', () => {
-  it('exposes all 19 tool schemas', () => {
+  it('exposes all 21 tool schemas', () => {
     const { svc } = buildService();
     const names = svc.getToolDefinitions().map((t) => t.function.name);
     expect(names).toEqual([
@@ -94,6 +95,7 @@ describe('AiToolsService.getToolDefinitions', () => {
       'get_discount_total',
       'undo_last_action',
       'search_help',
+      'show_chart',
     ]);
   });
 });
@@ -254,5 +256,23 @@ describe('AiToolsService.executeWithCache', () => {
     expect(cacheService.get).not.toHaveBeenCalled();
     expect(cacheService.set).not.toHaveBeenCalled();
     expect(aiExpenseTools.executeGetExpenses).toHaveBeenCalled();
+  });
+});
+
+describe('AiToolsService show_chart', () => {
+  it('executeAction routes to the chart provider and returns the attachment', async () => {
+    const { svc } = buildService();
+    const r = await svc.executeAction('show_chart', { type: 'budgets', period: 'this_month' }, 'a1', 'u1');
+    expect(r.success).toBe(true);
+    expect((r.data as any).attachment.kind).toBe('chart');
+    expect(svc.isWriteAction('show_chart')).toBe(false);
+  });
+
+  it('executeWithCache bypasses the 10-minute chat read cache', async () => {
+    const { svc, cacheService } = buildService({ cacheService: { get: jest.fn().mockResolvedValue({ actionType: 'show_chart', success: true }) } });
+    const r = await svc.executeWithCache('show_chart', { type: 'budgets', period: 'this_month' }, 'a1', 'u1');
+    expect(cacheService.get).not.toHaveBeenCalled();
+    expect(cacheService.set).not.toHaveBeenCalled();
+    expect((r.data as any).attachment).toBeDefined();
   });
 });

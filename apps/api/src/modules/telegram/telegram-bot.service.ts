@@ -16,6 +16,8 @@ import { CategoryHandler } from './handlers/category.handler';
 import { PurchaseRequestHandler } from './handlers/purchase-request.handler';
 import { CategorizeHandler } from './handlers/categorize.handler';
 import { GroupHandler } from './handlers/group.handler';
+import { escapeHtml } from './helpers/format-telegram';
+import { StatsHandler } from './handlers/stats.handler';
 import { BotContext } from './types';
 
 @Injectable()
@@ -39,6 +41,7 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
     private readonly purchaseRequestHandler: PurchaseRequestHandler,
     private readonly categorizeHandler: CategorizeHandler,
     private readonly groupHandler: GroupHandler,
+    private readonly statsHandler: StatsHandler,
   ) {}
 
   async onModuleInit(): Promise<void> {
@@ -127,6 +130,29 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
     await this.bot.telegram.sendMessage(chatId, text);
   }
 
+  /**
+   * Sends a chart image with its picker keyboard. Used by `TelegramChartSender`
+   * (the bot service owns the live `Telegraf` instance). Send failures propagate.
+   */
+  async sendChartPhoto(
+    chatId: string,
+    png: Buffer,
+    caption: string,
+    replyMarkup: { inline_keyboard: { text: string; callback_data: string }[][] },
+  ): Promise<void> {
+    if (!this.bot) {
+      throw new Error('Telegram bot is not configured');
+    }
+    await this.bot.telegram.sendPhoto(chatId, { source: png }, { caption: escapeHtml(caption), parse_mode: 'HTML', reply_markup: replyMarkup });
+  }
+
+  async sendChartText(chatId: string, text: string): Promise<void> {
+    if (!this.bot) {
+      throw new Error('Telegram bot is not configured');
+    }
+    await this.bot.telegram.sendMessage(chatId, text, { parse_mode: 'HTML' });
+  }
+
   verifyWebhookSecret(token: string | undefined): boolean {
     // No secret means long-polling mode: Telegram sends nothing to the webhook,
     // so anything that arrives there is not from Telegram.
@@ -189,6 +215,7 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
     this.bot.command('categorize', (ctx) => this.categorizeHandler.handle(ctx));
     this.bot.command('digest', (ctx) => this.commandHandler.handleDigest(ctx));
     this.bot.command('group', (ctx) => this.groupHandler.handle(ctx));
+    this.bot.command('stats', (ctx) => this.statsHandler.handle(ctx));
 
     // Callback queries (inline keyboard buttons)
     this.bot.on('callback_query', async (ctx) => {
@@ -207,6 +234,12 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
       }
       if (data.startsWith('gx:')) {
         await this.groupHandler.handleCancel(ctx, data.slice('gx:'.length));
+        return;
+      }
+
+      // Chart picker (/stats): st:<typeIdx>:<periodIdx>
+      if (data.startsWith('st:')) {
+        await this.statsHandler.handleCallback(ctx, data.slice('st:'.length));
         return;
       }
 

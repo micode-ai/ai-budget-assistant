@@ -94,6 +94,26 @@ Si le reçu scanné vient d'une station-service et que les litres et le prix au 
 | Message vocal | 2 |
 | Photo de reçu | 2 |
 
+## Graphiques
+
+Demandez au bot une image de vos dépenses. Envoyez `/stats` dans Telegram (ou `stats` dans WhatsApp et dans un message privé Slack), choisissez un graphique, puis une période.
+
+| Graphique | Offre |
+|---|---|
+| Dépenses sur une période | Gratuit |
+| Par catégorie | Gratuit |
+| Mois contre mois | Pro |
+| Budgets | Pro |
+| Reste à dépenser | Pro |
+
+**Périodes :** cette semaine, ce mois-ci, le mois dernier, les 3 derniers mois. Une plage de dates personnalisée est une fonction Pro : demandez-la dans le chat, par ex. « montre mes dépenses du 1er au 20 octobre ».
+
+**Demandez dans le chat :** vous pouvez aussi écrire « montre-moi où est passé mon argent ce mois-ci » — le bot répond puis envoie le graphique.
+
+**Chiffrement :** avec le niveau de chiffrement le plus élevé, aucun graphique n'est disponible ; avec le niveau intermédiaire, les graphiques par catégorie et budgets ne le sont pas (les noms sont chiffrés).
+
+Les chiffres viennent de vos propres données, jamais de l'IA. S'il n'y a pas de données pour la période, le bot l'indique au lieu de dessiner un graphique vide. Dans Slack, les graphiques ne fonctionnent qu'en message privé. Vous pouvez demander jusqu'à 10 graphiques toutes les 10 minutes.
+
 ## FAQ
 
 **Q : Puis-je connecter Telegram, WhatsApp et Slack ?**

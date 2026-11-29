@@ -1,0 +1,37 @@
+import { sharedMessages, refusalMessage } from './shared-messages';
+import type { ChartRefusal } from '../../modules/charts/chart-types';
+
+const LANGS = ['en', 'ru', 'ua', 'de', 'es', 'fr', 'pl', 'be', 'nl', 'pt', 'br'];
+const KEYS = [
+  'chartsTitle', 'chartTypeSpending', 'chartTypeMonth', 'chartTypeCategory', 'chartTypeBudgets', 'chartTypeSafe',
+  'chartPeriodWeek', 'chartPeriodMonth', 'chartPeriodLastMonth', 'chartPeriod3Months',
+  'chartRefusalNoData', 'chartRefusalTier', 'chartRefusalEncryptedFull', 'chartRefusalEncryptedNames',
+  'chartRefusalBalanceUnset', 'chartRefusalRateLimited', 'chartRefusalInvalidPeriod', 'chartRenderFailed', 'chartPickType', 'chartPickPeriod',
+];
+
+describe('chart bot copy', () => {
+  it.each(KEYS)('%s exists in all 11 locales', (key) => {
+    for (const lang of LANGS) expect(sharedMessages[key]?.[lang]?.trim()).toBeTruthy();
+  });
+
+  it('the WhatsApp picker labels fit the 20-character list button limit', () => {
+    for (const key of ['chartPickType', 'chartPickPeriod']) {
+      for (const lang of LANGS) expect(Array.from(sharedMessages[key][lang]).length).toBeLessThanOrEqual(20);
+    }
+  });
+
+  it('the tier refusal carries the upgrade link', () => {
+    for (const lang of LANGS) expect(sharedMessages.chartRefusalTier[lang]).toContain('https://ai-budget.pl');
+  });
+
+  it('refusalMessage covers every refusal in every locale', () => {
+    const all: ChartRefusal[] = ['no_data', 'tier_required', 'encrypted_full', 'encrypted_names', 'balance_unset', 'rate_limited', 'invalid_period'];
+    for (const r of all) {
+      for (const lang of LANGS) {
+        const m = refusalMessage(r, lang);
+        expect(m).toBeTruthy();
+        expect(m).not.toMatch(/^chartRefusal/);
+      }
+    }
+  });
+});

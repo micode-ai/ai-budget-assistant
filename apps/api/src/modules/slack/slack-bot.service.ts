@@ -11,6 +11,7 @@ import { VoiceHandler } from './handlers/voice.handler';
 import { PhotoHandler } from './handlers/photo.handler';
 import { CategorizeHandler } from './handlers/categorize.handler';
 import { GroupHandler } from './handlers/group.handler';
+import { StatsHandler } from './handlers/stats.handler';
 import { parseCommand } from './helpers/parse-command';
 import { t } from './helpers/i18n';
 import {
@@ -38,6 +39,7 @@ export class SlackBotService {
     private readonly categorizeHandler: CategorizeHandler,
     @Inject(SLACK_REDIS) private readonly redis: Redis,
     private readonly groupHandler: GroupHandler,
+    private readonly statsHandler: StatsHandler,
   ) {}
 
   /** Events API callback (DM messages). */
@@ -201,6 +203,7 @@ export class SlackBotService {
         case 'categories': return this.categoryHandler.handleList(userState);
         case 'categorize': return this.categorizeHandler.handle(userState);
         case 'digest': return this.commandHandler.handleDigest(parsed.args, userState);
+        case 'stats': return this.statsHandler.handle(userState);
         case 'group': return this.groupHandler.handle(parsed.args, event.ts, userState);
       }
     }
@@ -209,6 +212,8 @@ export class SlackBotService {
   }
 
   private async routeCallback(actionId: string, userState: SlackUserState): Promise<void> {
+    // Chart picker ids are `st_<typeIdx>_<periodIdx>` (no ':' separator).
+    if (/^st_\d+_\d+$/.test(actionId)) return this.statsHandler.handleCallback(actionId.slice(3), userState);
     const sepIdx = actionId.indexOf(':');
     if (sepIdx < 0) {
       this.logger.warn(`Callback id missing ':' separator: ${actionId}`);

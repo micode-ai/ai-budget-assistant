@@ -41,6 +41,7 @@ import { InvestmentsModule } from './modules/investments/investments.module';
 import { EncryptionModule } from './modules/encryption/encryption.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { ReportsModule } from './modules/reports/reports.module';
+import { ChartsModule } from './modules/charts/charts.module';
 import { BackupsModule } from './modules/backups/backups.module';
 import { DebtsModule } from './modules/debts/debts.module';
 import { CardCyclesModule } from './modules/card-cycles/card-cycles.module';
@@ -147,6 +148,7 @@ import { McpModule } from './modules/mcp/mcp.module';
     InvestmentsModule,
     EncryptionModule,
     ReportsModule,
+    ChartsModule,
     BackupsModule,
     DebtsModule,
     CardCyclesModule,

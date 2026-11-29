@@ -109,6 +109,26 @@ The bot recognizes currency symbols: ₴ (UAH), $ (USD), € (EUR), zł (PLN), �
 
 **Examples:** `/expense 50$ lunch` · `50 zł lunch` · `expense 100₴ groceries`
 
+## Charts
+
+Ask the bot for a picture of your spending. Send `/stats` in Telegram (or `stats` in WhatsApp and in a Slack direct message), pick a chart, then a period.
+
+| Chart | Plan |
+|---|---|
+| Spending over a period | Free |
+| By category | Free |
+| Month vs month | Pro |
+| Budgets | Pro |
+| Safe to spend | Pro |
+
+**Periods:** this week, this month, last month, last 3 months. A custom date range is a Pro feature: ask for it in chat, e.g. "show my spending from 1 to 20 October".
+
+**Ask in chat:** you can also write "show me where my money went this month" — the bot answers and sends the chart after its reply.
+
+**Encryption:** with the strongest encryption level no charts are available, and with the middle level the by-category and budgets charts are not (category and budget names are encrypted).
+
+The numbers come from your own data, never from the AI. If there is no data for the period the bot says so instead of drawing an empty chart. In Slack, charts work in direct messages only. You can request up to 10 charts every 10 minutes.
+
 ## FAQ
 
 **Q: Can I connect Telegram, WhatsApp, and Slack?**

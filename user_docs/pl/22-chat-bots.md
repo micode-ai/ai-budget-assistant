@@ -106,6 +106,26 @@ Po przekroczeniu limitu bot powiadomi Cię zamiast przetwarzać zapytanie. Użyj
 
 Bot rozpoznaje symbole: ₴ (UAH), $ (USD), € (EUR), zł (PLN), £ (GBP), ₽ (RUB).
 
+## Wykresy
+
+Poproś bota o obrazek ze swoimi wydatkami. Wyślij `/stats` w Telegramie (albo `stats` w WhatsAppie i w wiadomości prywatnej na Slacku), wybierz wykres, a potem okres.
+
+| Wykres | Plan |
+|---|---|
+| Wydatki w okresie | Bezpłatny |
+| Według kategorii | Bezpłatny |
+| Miesiąc do miesiąca | Pro |
+| Budżety | Pro |
+| Bezpieczna kwota do wydania | Pro |
+
+**Okresy:** ten tydzień, ten miesiąc, poprzedni miesiąc, ostatnie 3 miesiące. Własny zakres dat to funkcja Pro: poproś o niego na czacie, np. „pokaż moje wydatki od 1 do 20 października”.
+
+**Zapytaj na czacie:** możesz też napisać „pokaż, na co poszły moje pieniądze w tym miesiącu” — bot odpowie i wyśle wykres po swojej odpowiedzi.
+
+**Szyfrowanie:** przy najwyższym poziomie szyfrowania wykresy nie są dostępne, a przy średnim brak wykresów według kategorii i budżetów (nazwy są zaszyfrowane).
+
+Liczby pochodzą z Twoich danych, nigdy od AI. Jeśli za dany okres nie ma danych, bot to powie zamiast rysować pusty wykres. Na Slacku wykresy działają tylko w wiadomościach prywatnych. Możesz poprosić o maksymalnie 10 wykresów na 10 minut.
+
 ## FAQ
 
 **P: Czy można połączyć Telegrama, WhatsApp i Slacka?**

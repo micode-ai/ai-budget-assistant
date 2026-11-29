@@ -152,6 +152,18 @@ describe('ChatService', () => {
       );
     });
 
+    it('offers show_chart to the model only when the channel supports chart attachments', async () => {
+      deps.prisma.chatConversation.findFirst.mockResolvedValue({ id: 'conv-1', userId: 'owner-1', accountId: 'acc-1', isShared: false, messages: [] });
+      deps.prisma.accountMember.findMany.mockResolvedValue([{ userId: 'owner-1', user: { name: 'Alice' } }]);
+      (deps.aiTools as any).getToolDefinitions = () => [{ type: 'function', function: { name: 'get_expenses' } }, { type: 'function', function: { name: 'show_chart' } }];
+      mockChatCreate.mockResolvedValue({ choices: [{ message: { content: 'ok' } }], usage: { total_tokens: 1 } });
+      const names = (call: number) => mockChatCreate.mock.calls[call][0].tools.map((t: any) => t.function.name);
+      await service.chat('owner-1', 'hi', 'conv-1', 'acc-1', 'Family', 'owner', 'Alice', []);
+      expect(names(0)).toEqual(['get_expenses']);
+      await service.chat('owner-1', 'hi', 'conv-1', 'acc-1', 'Family', 'owner', 'Alice', [], false, { supportsChartAttachments: true });
+      expect(names(1)).toEqual(['get_expenses', 'show_chart']);
+    });
+
     it('uses the per-tier output budget from AI_MAX_TOKENS_MAP for the main turn', async () => {
       deps.prisma.chatConversation.findFirst.mockResolvedValue({ id: 'conv-1', userId: 'owner-1', accountId: 'acc-1', isShared: false, messages: [] });
       deps.prisma.accountMember.findMany.mockResolvedValue([{ userId: 'owner-1', user: { name: 'Alice' } }]);

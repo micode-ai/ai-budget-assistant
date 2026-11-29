@@ -9,6 +9,8 @@ import { WhatsAppClientService } from '../whatsapp-client.service';
 import { markdownToWhatsApp } from '../helpers/format-whatsapp';
 import { accountFooter, resolveAccountFromMessage, AccountInfo } from '../../../common/utils/bot-account';
 import { t } from '../helpers/i18n';
+import { ChartDeliveryService } from '../../charts/chart-delivery.service';
+import type { ChatChartAttachment } from '@budget/shared-types';
 import { WhatsAppUserState, WA_REDIS } from '../types';
 
 @Injectable()
@@ -22,6 +24,7 @@ export class ChatHandler {
     private readonly subscriptionsService: UsageTrackingService,
     private readonly whatsAppClient: WhatsAppClientService,
     @Inject(WA_REDIS) private readonly redis: Redis,
+    private readonly chartDelivery: ChartDeliveryService,
   ) {}
 
   async handleText(text: string, userState: WhatsAppUserState): Promise<void> {
@@ -71,11 +74,17 @@ export class ChatHandler {
         conversationId || undefined,
         effectiveAccountId,
         effectiveAccountName,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        { supportsChartAttachments: true },
       )) as {
         message: string;
         conversationId: string;
         pendingAction?: { id: string; displaySummary: string };
         actionResult?: unknown;
+        attachment?: ChatChartAttachment;
       };
 
       // Persist conversation ID for continuity
@@ -110,6 +119,10 @@ export class ChatHandler {
 
       // Plain text or read action result
       await this.whatsAppClient.sendText(waPhoneNumber, markdownToWhatsApp(response.message));
+
+      if (response.attachment?.kind === 'chart') {
+        await this.chartDelivery.deliver('whatsapp', waPhoneNumber, userId, effectiveAccountId, response.attachment.request, language);
+      }
     } catch (error) {
       this.logger.error(`Error in ChatHandler.handleText: ${error}`);
       await this.whatsAppClient.sendText(

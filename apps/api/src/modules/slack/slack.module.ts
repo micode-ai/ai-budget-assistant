@@ -17,6 +17,8 @@ import { VoiceHandler } from './handlers/voice.handler';
 import { PhotoHandler } from './handlers/photo.handler';
 import { CategorizeHandler } from './handlers/categorize.handler';
 import { GroupHandler } from './handlers/group.handler';
+import { StatsHandler } from './handlers/stats.handler';
+import { SlackChartSender } from './charts/slack-chart.sender';
 import { SlackDigestSender } from './digest/slack-digest.sender';
 import { AiModule } from '../ai/ai.module';
 import { ExpensesModule } from '../expenses/expenses.module';
@@ -25,6 +27,7 @@ import { CategoriesModule } from '../categories/categories.module';
 import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
 import { ShoppingListModule } from '../shopping-list/shopping-list.module';
 import { GroupsModule } from '../groups/groups.module';
+import { ChartsModule } from '../charts/charts.module';
 import { VehiclesModule } from '../vehicles/vehicles.module';
 import { BotReceiptFuelService } from '../../common/bot-receipt-fuel';
 import { SLACK_REDIS } from './types';
@@ -39,6 +42,7 @@ import { SLACK_REDIS } from './types';
     SubscriptionsModule,
     ShoppingListModule,
     GroupsModule, // GroupBotService: the `group` command (ABA-658)
+    ChartsModule, // `stats` charts
     VehiclesModule, // "Add to fuel log" after a fuel receipt (ABA-830)
   ],
   controllers: [SlackBotController, SlackOAuthController],
@@ -57,6 +61,8 @@ import { SLACK_REDIS } from './types';
     PhotoHandler,
     CategorizeHandler,
     GroupHandler,
+    StatsHandler,
+    SlackChartSender,
     SlackDigestSender,
     BotReceiptFuelService,
     {

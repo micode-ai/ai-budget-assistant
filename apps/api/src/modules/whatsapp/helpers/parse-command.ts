@@ -12,6 +12,7 @@ const COMMANDS = [
   'categorize',
   'link',
   'digest',
+  'stats',
 ];
 
 const NUMBER_RE = /^\d+([.,]\d+)?/;
@@ -46,6 +47,11 @@ export function parseCommand(text: string): ParsedCommand | null {
   if (lowerFirst === 'digest') {
     const match = DIGEST_RE.exec(stripped);
     return match ? { command: 'digest', args: match[1].toLowerCase() } : null;
+  }
+
+  // `stats` is a command ONLY as the whole message: "stats for last week" is chat.
+  if (lowerFirst === 'stats') {
+    return stripped.trim().toLowerCase() === 'stats' ? { command: 'stats', args: '' } : null;
   }
 
   if (COMMANDS.includes(lowerFirst)) {

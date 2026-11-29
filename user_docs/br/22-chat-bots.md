@@ -109,6 +109,26 @@ O bot reconhece os símbolos de moeda: ₴ (UAH), $ (USD), € (EUR), zł (PLN),
 
 **Exemplos:** `/expense 50$ almoço` · `50 zł almoço` · `expense 100₴ mercado`
 
+## Gráficos
+
+Peça ao bot uma imagem dos seus gastos. Envie `/stats` no Telegram (ou `stats` no WhatsApp e em uma mensagem direta do Slack), escolha um gráfico e depois um período.
+
+| Gráfico | Plano |
+|---|---|
+| Gastos em um período | Grátis |
+| Por categoria | Grátis |
+| Mês contra mês | Pro |
+| Orçamentos | Pro |
+| Seguro para gastar | Pro |
+
+**Períodos:** esta semana, este mês, o mês passado, os últimos 3 meses. Um intervalo de datas personalizado é um recurso Pro: peça no chat, por exemplo «mostre meus gastos de 1 a 20 de outubro».
+
+**Pergunte no chat:** você também pode escrever "me mostre para onde foi meu dinheiro este mês" — o bot responde e envia o gráfico depois da resposta.
+
+**Criptografia:** com o nível de criptografia mais alto não há gráficos, e com o nível intermediário não há os gráficos por categoria e de orçamentos (os nomes são criptografados).
+
+Os números vêm dos seus próprios dados, nunca da IA. Se não houver dados no período, o bot avisa em vez de desenhar um gráfico vazio. No Slack, os gráficos só funcionam em mensagens diretas. Você pode pedir até 10 gráficos a cada 10 minutos.
+
 ## Perguntas frequentes
 
 **P: Posso conectar o Telegram, o WhatsApp e o Slack?**

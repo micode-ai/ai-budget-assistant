@@ -9,6 +9,8 @@ import { SlackClientService } from '../slack-client.service';
 import { markdownToSlack } from '../helpers/format-slack';
 import { accountFooter, resolveAccountFromMessage, AccountInfo } from '../../../common/utils/bot-account';
 import { t } from '../helpers/i18n';
+import { ChartDeliveryService } from '../../charts/chart-delivery.service';
+import type { ChatChartAttachment } from '@budget/shared-types';
 import { SlackUserState, SLACK_REDIS } from '../types';
 
 @Injectable()
@@ -22,6 +24,7 @@ export class ChatHandler {
     private readonly subscriptionsService: UsageTrackingService,
     private readonly slackClient: SlackClientService,
     @Inject(SLACK_REDIS) private readonly redis: Redis,
+    private readonly chartDelivery: ChartDeliveryService,
   ) {}
 
   async handleText(text: string, userState: SlackUserState, placeholderTs?: string): Promise<void> {
@@ -78,11 +81,17 @@ export class ChatHandler {
         conversationId || undefined,
         effectiveAccountId,
         effectiveAccountName,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        { supportsChartAttachments: true },
       )) as {
         message: string;
         conversationId: string;
         pendingAction?: { id: string; displaySummary: string };
         actionResult?: unknown;
+        attachment?: ChatChartAttachment;
       };
 
       // Persist conversation ID for continuity
@@ -111,6 +120,10 @@ export class ChatHandler {
 
       // Plain text or read action result
       await this.slackClient.replyText(teamId, channel, ts, markdownToSlack(response.message));
+
+      if (response.attachment?.kind === 'chart') {
+        await this.chartDelivery.deliver('slack', `${teamId}:${channel}`, userId, effectiveAccountId, response.attachment.request, language);
+      }
     } catch (error) {
       this.logger.error(`Error in ChatHandler.handleText: ${error}`);
       await this.slackClient.replyText(

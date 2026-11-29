@@ -22,7 +22,7 @@
 <link rel="alternate" hreflang="pt-PT" href="https://ai-budget.pl/help/pt/chat-bots/">
 <link rel="alternate" hreflang="pt-BR" href="https://ai-budget.pl/help/br/chat-bots/">
 <link rel="alternate" hreflang="x-default" href="https://ai-budget.pl/help/en/chat-bots/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://ai-budget.pl/#organization", "name": "MiCode Sp. z o.o.", "alternateName": ["MICODE sp. z o.o.", "MiCode"], "taxID": "5833510147", "founder": {"@id": "https://ai-budget.pl/#author"}, "url": "https://mi-code.pl/", "sameAs": ["https://mi-code.pl/", "https://github.com/micode-ai", "https://www.instagram.com/micode.development/", "https://www.wikidata.org/wiki/Q141551004"], "logo": {"@type": "ImageObject", "url": "https://ai-budget.pl/assets/mi_code_logo.svg", "width": 512, "height": 512}}, {"@type": "TechArticle", "headline": "Czat-boty — Telegram, WhatsApp i Slack | AI Budget Assistant", "description": "Zarządzaj finansami bezpośrednio z Telegrama, WhatsAppa lub Slacka.", "inLanguage": "pl", "datePublished": "2026-06-19", "dateModified": "2026-11-19", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ai-budget.pl/help/pl/chat-bots/"}, "author": {"@type": "Organization", "name": "AI Budget Assistant", "url": "https://ai-budget.pl/about/"}, "publisher": {"@id": "https://ai-budget.pl/#organization"}, "image": "https://ai-budget.pl/help/pl/assets/og-default.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://ai-budget.pl/"}, {"@type": "ListItem", "position": 2, "name": "Pomoc", "item": "https://ai-budget.pl/help/pl/"}, {"@type": "ListItem", "position": 3, "name": "Czat-boty — Telegram, WhatsApp i Slack | AI Budget Assistant", "item": "https://ai-budget.pl/help/pl/chat-bots/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "P: Czy można połączyć Telegrama, WhatsApp i Slacka?", "acceptedAnswer": {"@type": "Answer", "text": "Tak — są to niezależne połączenia i wszystkie działają jednocześnie."}}, {"@type": "Question", "name": "P: W jakim języku odpowiada bot?", "acceptedAnswer": {"@type": "Answer", "text": "W języku ustawionym w Ustawienia → Wygląd."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://ai-budget.pl/#organization", "name": "MiCode Sp. z o.o.", "alternateName": ["MICODE sp. z o.o.", "MiCode"], "taxID": "5833510147", "founder": {"@id": "https://ai-budget.pl/#author"}, "url": "https://mi-code.pl/", "sameAs": ["https://mi-code.pl/", "https://github.com/micode-ai", "https://www.instagram.com/micode.development/", "https://www.wikidata.org/wiki/Q141551004"], "logo": {"@type": "ImageObject", "url": "https://ai-budget.pl/assets/mi_code_logo.svg", "width": 512, "height": 512}}, {"@type": "TechArticle", "headline": "Czat-boty — Telegram, WhatsApp i Slack | AI Budget Assistant", "description": "Zarządzaj finansami bezpośrednio z Telegrama, WhatsAppa lub Slacka.", "inLanguage": "pl", "datePublished": "2026-06-19", "dateModified": "2026-11-29", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ai-budget.pl/help/pl/chat-bots/"}, "author": {"@type": "Organization", "name": "AI Budget Assistant", "url": "https://ai-budget.pl/about/"}, "publisher": {"@id": "https://ai-budget.pl/#organization"}, "image": "https://ai-budget.pl/help/pl/assets/og-default.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://ai-budget.pl/"}, {"@type": "ListItem", "position": 2, "name": "Pomoc", "item": "https://ai-budget.pl/help/pl/"}, {"@type": "ListItem", "position": 3, "name": "Czat-boty — Telegram, WhatsApp i Slack | AI Budget Assistant", "item": "https://ai-budget.pl/help/pl/chat-bots/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "P: Czy można połączyć Telegrama, WhatsApp i Slacka?", "acceptedAnswer": {"@type": "Answer", "text": "Tak — są to niezależne połączenia i wszystkie działają jednocześnie."}}, {"@type": "Question", "name": "P: W jakim języku odpowiada bot?", "acceptedAnswer": {"@type": "Answer", "text": "W języku ustawionym w Ustawienia → Wygląd."}}]}]}</script>
 <style>
 :root{--o:#B45309;--ink:#1a1a1d;--mut:#5b5b66;--line:#ececf0;--bg:#fff}
 *{box-sizing:border-box}
@@ -262,6 +262,42 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p>Po przekroczeniu limitu bot powiadomi Cię zamiast przetwarzać zapytanie. Użyj <code>/usage</code> aby sprawdzić pozostały limit.</p>
 <h2>Obsługa walut</h2>
 <p>Bot rozpoznaje symbole: ₴ (UAH), $ (USD), € (EUR), zł (PLN), £ (GBP), ₽ (RUB).</p>
+<h2>Wykresy</h2>
+<p>Poproś bota o obrazek ze swoimi wydatkami. Wyślij <code>/stats</code> w Telegramie (albo <code>stats</code> w WhatsAppie i w wiadomości prywatnej na Slacku), wybierz wykres, a potem okres.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Wykres</th>
+<th>Plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wydatki w okresie</td>
+<td>Bezpłatny</td>
+</tr>
+<tr>
+<td>Według kategorii</td>
+<td>Bezpłatny</td>
+</tr>
+<tr>
+<td>Miesiąc do miesiąca</td>
+<td>Pro</td>
+</tr>
+<tr>
+<td>Budżety</td>
+<td>Pro</td>
+</tr>
+<tr>
+<td>Bezpieczna kwota do wydania</td>
+<td>Pro</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Okresy:</strong> ten tydzień, ten miesiąc, poprzedni miesiąc, ostatnie 3 miesiące. Własny zakres dat to funkcja Pro: poproś o niego na czacie, np. „pokaż moje wydatki od 1 do 20 października”.</p>
+<p><strong>Zapytaj na czacie:</strong> możesz też napisać „pokaż, na co poszły moje pieniądze w tym miesiącu” — bot odpowie i wyśle wykres po swojej odpowiedzi.</p>
+<p><strong>Szyfrowanie:</strong> przy najwyższym poziomie szyfrowania wykresy nie są dostępne, a przy średnim brak wykresów według kategorii i budżetów (nazwy są zaszyfrowane).</p>
+<p>Liczby pochodzą z Twoich danych, nigdy od AI. Jeśli za dany okres nie ma danych, bot to powie zamiast rysować pusty wykres. Na Slacku wykresy działają tylko w wiadomościach prywatnych. Możesz poprosić o maksymalnie 10 wykresów na 10 minut.</p>
 <h2>FAQ</h2>
 <p><strong>P: Czy można połączyć Telegrama, WhatsApp i Slacka?</strong>
 Tak — są to niezależne połączenia i wszystkie działają jednocześnie.</p>

@@ -20,7 +20,7 @@ import {
   type FilterExpense,
 } from '../utils/semantic-filter';
 import { logCacheUsage } from '../utils/log-cache-usage';
-import type { ChatActionType } from '@budget/shared-types';
+import type { ChatActionType, ChatChartAttachment } from '@budget/shared-types';
 import { withFinancialMonthDefault } from '../utils/financial-month-args';
 
 interface ChatMessageRecord {
@@ -80,6 +80,7 @@ export class ChatService {
     userName?: string | null,
     mentions?: Array<{ userId: string }>,
     initialIsShared?: boolean,
+    opts?: { supportsChartAttachments?: boolean },
   ) {
     const encryptionTier = await this.getEncryptionTier(accountId);
     if (encryptionTier >= 2) {
@@ -179,7 +180,8 @@ export class ChatService {
         ...history,
         { role: 'user', content: currentUserContent },
       ],
-      tools: this.aiToolsService.getToolDefinitions(),
+      // show_chart only where the channel delivers attachments (the bots); the app and web would promise an image that never arrives.
+      tools: this.aiToolsService.getToolDefinitions().filter((tool) => opts?.supportsChartAttachments || tool.function.name !== 'show_chart'),
       tool_choice: 'auto',
       // Only the first tool call is handled below; without this a second call
       // ("add expense 20 and income 50") would be dropped silently.
@@ -491,7 +493,16 @@ ${lines}`;
       };
     }
 
-    const toolResultJson = JSON.stringify(result.data || {});
+    // show_chart: the model narrates only the figure-free summary; the attachment rides on the response.
+    const attachment =
+      actionType === 'show_chart' && result.success
+        ? (result.data as { attachment?: ChatChartAttachment } | undefined)?.attachment
+        : undefined;
+    const toolResultJson = JSON.stringify(
+      actionType === 'show_chart'
+        ? { summary: (result.data as { summary?: string } | undefined)?.summary ?? result.errorMessage ?? '' }
+        : result.data || {},
+    );
     const followUpResponse = await this.openai.chat.completions.create({
       // Read-action follow-up just narrates structured data into prose — use the cheap model.
       model: resolveCheapModel(),
@@ -537,6 +548,7 @@ ${lines}`;
       message: summaryText,
       conversationId: conversation.id,
       actionResult: result,
+      ...(attachment ? { attachment } : {}),
       assistantMessageId: assistantMsg.id,
       assistantCreatedAt: assistantMsg.createdAt.toISOString(),
     };

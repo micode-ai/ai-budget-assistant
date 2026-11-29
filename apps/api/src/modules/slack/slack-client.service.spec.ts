@@ -4,12 +4,13 @@ import { SlackInstallationService } from './slack-installation.service';
 
 const conversationsOpen = jest.fn();
 const filesUploadV2 = jest.fn();
+const postMessage = jest.fn();
 
 jest.mock('@slack/web-api', () => ({
   WebClient: jest.fn().mockImplementation(() => ({
     conversations: { open: conversationsOpen },
     files: { uploadV2: filesUploadV2 },
-    chat: { postMessage: jest.fn(), update: jest.fn() },
+    chat: { postMessage, update: jest.fn() },
     auth: { test: jest.fn() },
   })),
 }));
@@ -67,5 +68,30 @@ describe('SlackClientService — digest methods (ABA voice-digest Task 8)', () =
       filename: 'digest.ogg',
       initial_comment: 'Weekly digest',
     });
+  });
+
+  it('uploadFile calls files.uploadV2 with the given filename and text as initial_comment', async () => {
+    filesUploadV2.mockResolvedValue({ ok: true });
+    const client = new SlackClientService(makeConfig(), makeInstallations());
+    const png = Buffer.from('png');
+
+    await client.uploadFile('T1', 'D123', png, 'chart.png', 'caption');
+
+    expect(filesUploadV2).toHaveBeenCalledWith({
+      channel_id: 'D123',
+      file: png,
+      filename: 'chart.png',
+      initial_comment: 'caption',
+    });
+  });
+
+  it('sendButtons accepts rows and builds one actions block per row', async () => {
+    postMessage.mockResolvedValue({ ts: '1' });
+    const client = new SlackClientService(makeConfig(), makeInstallations());
+
+    await client.sendButtons('T1', 'D1', 'body', [[{ id: 'a', title: 'A' }], [{ id: 'b', title: 'B' }]]);
+
+    const blocks = postMessage.mock.calls[0][0].blocks;
+    expect(blocks.map((b: any) => b.type)).toEqual(['section', 'actions', 'actions']);
   });
 });

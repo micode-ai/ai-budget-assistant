@@ -1,0 +1,87 @@
+# Bot charts
+
+## What this is
+Branded chart images (PNG) delivered inside Telegram, WhatsApp and Slack: spending over a period,
+month vs month, by category, budgets and safe-to-spend. The user asks with `/stats` (`stats` on
+WhatsApp and Slack) or in chat ("show me where my money went this month"). Two charts are free
+(spending over a period, by category); the rest are Pro.
+
+## Entry points
+- `apps/api/src/modules/charts/charts.service.ts` — `getChart`: gates, cache, data, render.
+- `apps/api/src/modules/charts/chart-data.service.ts` and `chart-aggregation.util.ts` — numbers.
+- `apps/api/src/modules/charts/templates/` — SVG builders (style B), `buildChartSvg` in `index.ts`.
+- `apps/api/src/modules/charts/chart-render.service.ts` — resvg rasteriser, one render at a time.
+- `apps/api/src/modules/charts/chart-delivery.service.ts` — the single getChart -> refusal -> tier -> send flow.
+- `apps/api/src/modules/charts/chart-sender.registry.ts` — per-bot `ChartSender` (Telegram, WhatsApp, Slack).
+- Triggers: each bot's `stats` handler under `modules/{telegram,whatsapp,slack}/`, and the `show_chart`
+  tool in `modules/ai/ai-tool-schemas.ts`.
+
+## Key concepts
+Aggregation reads the account's data and produces a plain data object; a template turns it into SVG;
+resvg rasterises it to a 1080 px PNG with the bundled Inter fonts; the PNG is cached in Redis;
+`ChartDeliveryService` hands it to the bot's `ChartSender`. The pickers (type, then period) are
+buttons on Telegram and Slack and two lists on WhatsApp.
+
+`show_chart` is offered to the model only when `chat()` is called with `supportsChartAttachments`
+(the bot chat handlers). Its handler does not render: it returns a localised summary plus an
+attachment, and the bot handler renders after the text reply. The in-app chat never sees the tool.
+
+Cache key: `chart:{accountId}:{currency}:{lang}:{timezone}:{type}:{period}[:{start}:{end}]`,
+deleted by `invalidateExpenseChatCache`. Periods are `this_week`, `this_month`, `last_month`,
+`last_3_months` and `custom` (valid ISO dates, start <= end, at most 731 days, else the
+`invalid_period` refusal).
+
+## Invariants
+- **Numbers never come from the model.** The model picks a chart type and period; it is never asked
+  for or shown an amount, and the summary text is built from the computed data.
+- **The tier is checked on the asking user before the cache**, so a cached Pro chart is never served
+  to a free member of the same account.
+- **App spend rules apply**: exclusions, split attribution (`attributeToCategories`), parent
+  roll-up, FX through `common/utils/fx.ts` with `fxApproximate` flagged. Refunds ARE netted (only
+  the total is clamped, not each bucket). The app's on-device Analytics does not net refunds, so
+  once refund linking has a UI the bot's category and day figures will differ from the app by the
+  linked refunds. The parity test uses refund-free fixtures on purpose.
+- **Only elapsed days are drawn**; absent data is never drawn as zero. Empty data means a refusal
+  text (`no_data`), never a zero chart. An all-zero month-vs-month and a by-category total <= 0 are
+  refused too.
+- **Encryption**: `encryptionTier >= 2` gets no chart; tier 1 gets no `by_category` or `budgets`
+  (names are encrypted) and a refusal text instead.
+- **Budgets are capped at 6 rows** (data service AND template) — the template collides with the
+  footer beyond that; by-category templates cap at 7. The budgets headline is "<on track> / <total>"
+  (a row is on track when its projection, else its spend, is within the limit), never a summed money
+  figure: budgets overlap (an "All" budget plus a category one), so a sum double counts.
+- **Bars sit on the slots of the FULL window** (`slotCount` / `slotLabels` on the spending data):
+  early in a period the bars keep their normal width and future slots stay empty — only elapsed
+  buckets are drawn. Buckets are days (<= 45 days), weeks (<= 180 days) or months (longer, localised
+  month names); a custom title carries the year when the range is not entirely in the current year.
+- **Safe-to-spend obligations match `computeSafeToSpend`** (subscriptions + recurring + goals, no
+  buffer), so wallet - obligations + income = spendable. The days-left line uses CLDR plural forms
+  (`chartDaysLeft`), never "1 days".
+- **Slack is DM-only**: the channel id must start with `D`; anything else fails closed.
+- **Rate limit**: 10 renders per 10 minutes per user, failing closed (`rate_limited`) when Redis
+  errors, as `CacheService.incrementWindow` requires.
+- **Fonts and emoji**: resvg ignores `font-feature-settings`/`font-variant-numeric`, so digits are
+  proportional Inter, not tabular. Inter has no emoji, so emoji are stripped from category and
+  budget labels before drawing.
+- **Bot handlers catch `getChart` throws** and reply with a generic "could not draw the chart" text.
+- **A stats handler never imports from a chart sender file.** `telegram-bot.service.ts` imports the
+  stats handler, and the sender imports `TelegramBotService`; a helper living in the sender file
+  closed that loop, left the constructor param `undefined` at decoration time, and Nest refused to
+  boot (`TelegramChartSender (ChartSenderRegistry, ?)`). Shared pure helpers live in leaf files
+  (`telegram/charts/telegram-keyboard.ts`). Only specs that boot `AppModule` (e.g.
+  `public-api/docs`) catch this — the module's own unit specs mock the graph and pass.
+
+## Known gaps
+- Safe-to-spend labels are truncated at 20 characters ("Oczekiwane wpły…").
+- The month axis is fixed at 30 days, so a 31-day month ends at "30".
+- Budget, income and wallet writes do not bust the chart cache; a chart can be up to 10 minutes
+  stale, including after an account moves to `encryptionTier >= 2`.
+- In a Telegram group, another linked user tapping the picker replaces the shared message with
+  their own chart (their own data only).
+- Typed synonyms other than the fixed words ("stats?", localised variants) fall through to AI chat.
+
+## History
+Design: `docs/superpowers/specs/2026-11-29-bot-charts-design.md` (with an "Amendments during
+implementation" section). Related: [chat-architecture](chat-architecture.md),
+[telegram-bot](../telegram-bot.md), [whatsapp-bot](../whatsapp-bot.md), [slack-bot](../slack-bot.md),
+[safe-to-spend](safe-to-spend.md). [ABA-863](https://github.com/micode-ai/ai-budget-assistant/issues/901).

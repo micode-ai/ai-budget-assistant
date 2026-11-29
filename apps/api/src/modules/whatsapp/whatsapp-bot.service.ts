@@ -12,6 +12,7 @@ import { PhotoHandler } from './handlers/photo.handler';
 import { PurchaseRequestHandler } from './handlers/purchase-request.handler';
 import { CategorizeHandler } from './handlers/categorize.handler';
 import { GroupHandler } from './handlers/group.handler';
+import { StatsHandler } from './handlers/stats.handler';
 import { WhatsAppDigestSender } from './digest/whatsapp-digest.sender';
 import { VoiceDigestService } from '../voice-digest/voice-digest.service';
 import { parseCommand } from './helpers/parse-command';
@@ -44,6 +45,7 @@ export class WhatsAppBotService {
     @Inject(WA_REDIS) private readonly redis: Redis,
     private readonly voiceDigestService: VoiceDigestService,
     private readonly groupHandler: GroupHandler,
+    private readonly statsHandler: StatsHandler,
   ) {}
 
   async handleUpdate(body: WaWebhookBody): Promise<void> {
@@ -262,6 +264,8 @@ export class WhatsAppBotService {
             return this.categorizeHandler.handle(userState);
           case 'digest':
             return this.commandHandler.handleDigest(parsed.args, userState);
+          case 'stats':
+            return this.statsHandler.handle(userState);
           case 'group':
             return this.groupHandler.handle(parsed.args, msg.id, userState);
         }
@@ -343,6 +347,8 @@ export class WhatsAppBotService {
         return this.groupHandler.handleConfirm(payload, userState);
       case 'gx':
         return this.groupHandler.handleCancel(payload, userState);
+      case 'st':
+        return this.statsHandler.handleCallback(payload, userState);
       case 'vd':
         return this.handleDigestCallback(payload, userState);
       default:

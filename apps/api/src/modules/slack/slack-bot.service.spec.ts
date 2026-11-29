@@ -50,6 +50,7 @@ function makeService() {
     noop, // categorizeHandler
     redis as never,
     groupHandler as never,
+    noop, // statsHandler
   );
   return { service, photoHandler, voiceHandler, chatHandler, client, linkService, groupHandler };
 }

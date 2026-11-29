@@ -96,6 +96,7 @@ function makeService(overrides: {
     redis as never,
     voiceDigestService as never,
     groupHandler as never,
+    unused as never, // statsHandler
   );
 
   return { service, linkService, client, commandHandler, digestSender, redis, voiceDigestService, groupHandler, photoHandler };

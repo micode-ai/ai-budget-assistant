@@ -1,0 +1,86 @@
+import { Injectable, Logger } from '@nestjs/common';
+import { ChartsService } from './charts.service';
+import {
+  ChartChannel,
+  ChartPickerButton,
+  ChartSenderRegistry,
+  pickerButtons,
+} from './chart-sender.registry';
+import type { ChartRequest } from './chart-types';
+import { resolvePickerTier } from './picker-tier';
+import { SubscriptionsService } from '../subscriptions/subscriptions.service';
+import { createBotT, refusalMessage, sharedMessages } from '../../common/bot-i18n/shared-messages';
+
+const t = createBotT(sharedMessages, { markup: 'html' });
+
+/**
+ * Delivers the chart a chat reply asked for (`ChatResponse.attachment`) through
+ * the channel's ChartSender, after the text. Never throws: a render/send failure
+ * becomes the localised `chartRenderFailed` text, so the three bot chat handlers
+ * share one implementation and a chart can never turn a good reply into an error.
+ */
+@Injectable()
+export class ChartDeliveryService {
+  private readonly logger = new Logger(ChartDeliveryService.name);
+
+  constructor(
+    private readonly charts: ChartsService,
+    private readonly registry: ChartSenderRegistry,
+    private readonly subscriptions: SubscriptionsService
+  ) {}
+
+  /**
+   * The one getChart -> refusal -> tier -> picker-buttons flow. Throws on a render
+   * failure; the callers (`deliver`, the Telegram /stats edit path) own the
+   * `chartRenderFailed` reply.
+   */
+  async prepare(
+    userId: string,
+    accountId: string,
+    req: ChartRequest,
+    language: string
+  ): Promise<
+    | { ok: true; png: Buffer; caption: string; buttons: ChartPickerButton[][] }
+    | { ok: false; text: string }
+  > {
+    const outcome = await this.charts.getChart(userId, accountId, req);
+    if (!outcome.ok) return { ok: false, text: refusalMessage(outcome.refusal, language) };
+    const tier = await resolvePickerTier(this.subscriptions, userId, this.logger);
+    return {
+      ok: true,
+      png: outcome.png,
+      caption: outcome.caption,
+      buttons: pickerButtons(language, req, tier),
+    };
+  }
+
+  async deliver(
+    channel: ChartChannel,
+    target: string,
+    userId: string,
+    accountId: string,
+    req: ChartRequest,
+    language: string
+  ): Promise<void> {
+    const sender = this.registry.get(channel);
+    if (!sender) {
+      this.logger.warn(`no chart sender registered for ${channel}`);
+      return;
+    }
+    try {
+      const prepared = await this.prepare(userId, accountId, req, language);
+      if (!prepared.ok) {
+        await sender.sendText(target, prepared.text);
+        return;
+      }
+      await sender.sendChart(target, prepared.png, prepared.caption, prepared.buttons, language);
+    } catch (err) {
+      this.logger.warn(`chat chart failed: ${err instanceof Error ? err.message : err}`);
+      try {
+        await sender.sendText(target, t('chartRenderFailed', language));
+      } catch (e) {
+        this.logger.warn(`chart failure notice failed: ${e instanceof Error ? e.message : e}`);
+      }
+    }
+  }
+}

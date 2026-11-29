@@ -21,7 +21,7 @@ function setup(memberships: { id: string; name: string }[]) {
     get: jest.fn(async (k: string) => store.get(k)),
     del: jest.fn(),
   };
-  const handler = new ChatHandler(chatService, linkService, prisma, subs, cache);
+  const handler = new ChatHandler(chatService, linkService, prisma, subs, cache, { deliver: jest.fn() } as any);
   const ctx: any = {
     userState: {
       userId: 'u1',
@@ -52,7 +52,7 @@ describe('Telegram chat — which account a write goes to (ABA-812)', () => {
   it('confirms in the account the proposal was made in, even if the message named another one', async () => {
     const { handler, ctx, chatService, store, subs } = setup([{ id: 'a', name: 'Home' }, { id: 'b', name: 'Trip' }]);
     await handler.processMessage(ctx, 'dinner 40 Trip');
-    expect(chatService.chat).toHaveBeenCalledWith('u1', 'dinner 40 Trip', 'conv-a', 'b', 'Trip');
+    expect(chatService.chat).toHaveBeenCalledWith('u1', 'dinner 40 Trip', 'conv-a', 'b', 'Trip', undefined, undefined, undefined, undefined, { supportsChartAttachments: true });
     expect(ctx.reply.mock.calls[0][0]).toContain('Trip');
     const shortId = [...store.keys()][0].split(':').pop()!;
 

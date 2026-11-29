@@ -163,6 +163,17 @@ export class WhatsAppClientService {
     });
   }
 
+  /** Sends a previously-uploaded media file (see `uploadMedia`) as an image with a caption. */
+  async sendImage(to: string, mediaId: string, caption: string): Promise<string | undefined> {
+    if (!this.isConfigured()) return undefined;
+    return this.post({
+      messaging_product: 'whatsapp',
+      to: this.normalize(to),
+      type: 'image',
+      image: { id: mediaId, caption: caption.slice(0, 1024) },
+    });
+  }
+
   /**
    * Sends an approved template message with a single quick-reply button —
    * the only message type Meta allows once the 24h customer-service window

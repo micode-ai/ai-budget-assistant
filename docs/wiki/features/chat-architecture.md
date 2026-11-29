@@ -284,3 +284,6 @@ A READ tool answering "how do I / where is" questions about the app from the hel
   because its only callers are confirm and reject.
 - 2026-10 — Belarusian/Ukrainian detection fixed (`ў` first, `і` alone no longer means Ukrainian);
   confirmations use the UI-locale tier.
+
+## Charts from chat
+The `show_chart` tool is offered only when `chat()` is called with `supportsChartAttachments` (bot handlers); it returns a summary plus an attachment and does not render. See [bot-charts](bot-charts.md).

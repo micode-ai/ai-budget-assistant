@@ -10,6 +10,8 @@ import { BotContext } from '../types';
 import { escapeHtml, markdownToTelegramHtml } from '../helpers/format-telegram';
 import { accountFooter, resolveAccountFromMessage, AccountInfo } from '../../../common/utils/bot-account';
 import { t } from '../helpers/i18n';
+import { ChartDeliveryService } from '../../charts/chart-delivery.service';
+import type { ChatChartAttachment } from '@budget/shared-types';
 
 interface PendingActionData {
   conversationId: string;
@@ -40,6 +42,7 @@ export class ChatHandler {
     private readonly prisma: PrismaService,
     private readonly subscriptionsService: UsageTrackingService,
     private readonly cache: CacheService,
+    private readonly chartDelivery: ChartDeliveryService,
   ) {}
 
   async handleText(ctx: BotContext): Promise<void> {
@@ -111,7 +114,12 @@ export class ChatHandler {
       conversationId || undefined,
       effectiveAccountId,
       effectiveAccountName,
-    ) as { message: string; conversationId: string; pendingAction?: { id: string; displaySummary: string }; actionResult?: unknown };
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      { supportsChartAttachments: true },
+    ) as { message: string; conversationId: string; pendingAction?: { id: string; displaySummary: string }; actionResult?: unknown; attachment?: ChatChartAttachment };
 
     // Persist conversation ID for continuity
     if (response.conversationId && response.conversationId !== conversationId) {
@@ -151,6 +159,18 @@ export class ChatHandler {
     // Handle action result (read action executed immediately) or plain text
     const messageHtml = markdownToTelegramHtml(response.message);
     await ctx.reply(messageHtml, { parse_mode: 'HTML' });
+
+    // A show_chart reply: the image follows the text (never alongside a confirmation card).
+    if (response.attachment?.kind === 'chart') {
+      await this.chartDelivery.deliver(
+        'telegram',
+        String(ctx.chat?.id ?? telegramUserId),
+        userId,
+        effectiveAccountId,
+        response.attachment.request,
+        ctx.userState!.language,
+      );
+    }
   }
 
   async handleConfirmCallback(ctx: BotContext, shortId: string): Promise<void> {

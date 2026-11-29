@@ -13,6 +13,9 @@ import { CategoryHandler } from './handlers/category.handler';
 import { PurchaseRequestHandler } from './handlers/purchase-request.handler';
 import { CategorizeHandler } from './handlers/categorize.handler';
 import { GroupHandler } from './handlers/group.handler';
+import { StatsHandler } from './handlers/stats.handler';
+import { TelegramChartSender } from './charts/telegram-chart.sender';
+import { ChartsModule } from '../charts/charts.module';
 import { TelegramDigestSender } from './digest/telegram-digest.sender';
 import { AiModule } from '../ai/ai.module';
 import { ExpensesModule } from '../expenses/expenses.module';
@@ -37,6 +40,7 @@ import { BotReceiptFuelService } from '../../common/bot-receipt-fuel';
     ShoppingListModule,
     GroupsModule, // GroupBotService: the /group command (ABA-658)
     VehiclesModule, // "Add to fuel log" after a fuel receipt (ABA-830)
+    ChartsModule, // /stats chart picker + the ChartSender registry
   ],
   controllers: [TelegramBotController],
   providers: [
@@ -53,7 +57,9 @@ import { BotReceiptFuelService } from '../../common/bot-receipt-fuel';
     PurchaseRequestHandler,
     CategorizeHandler,
     GroupHandler,
+    StatsHandler,
     TelegramDigestSender,
+    TelegramChartSender,
     BotReceiptFuelService,
   ],
   exports: [TelegramService, TelegramLinkService, TelegramBotService],

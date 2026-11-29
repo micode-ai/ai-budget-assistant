@@ -1,0 +1,222 @@
+import {
+  bucketByDay,
+  ChartExpenseRow,
+  ChartRefundRow,
+  convertRows,
+  dayKeyOf,
+  topWithOther,
+  totalsByParentCategory,
+} from './chart-aggregation.util';
+
+// Shared literal fixture: keep identical to apps/mobile chartAggregationParity.test.ts.
+const PARENTS: Record<string, string> = { C: 'P' };
+const parentOf = (id: string) => PARENTS[id] ?? null;
+const d = (s: string) => new Date(`${s}T00:00:00.000Z`);
+const row = (o: Partial<ChartExpenseRow> & { id: string; amount: number }): ChartExpenseRow => ({
+  currencyCode: 'USD',
+  date: d('2026-11-02'),
+  categoryId: null,
+  categorySplits: [],
+  ...o,
+});
+const FIXTURE: ChartExpenseRow[] = [
+  row({
+    id: 'e1',
+    amount: 100,
+    categoryId: 'Q',
+    categorySplits: [
+      { categoryId: 'C', amount: 60 },
+      { categoryId: 'Q', amount: 40 },
+    ],
+  }),
+  row({ id: 'e2', amount: 50, categoryId: 'P' }),
+  row({ id: 'e3', amount: 30, categoryId: null }),
+];
+const EXPECTED: [string | null, number][] = [
+  ['P', 110],
+  ['Q', 40],
+  [null, 30],
+];
+
+describe('chart-aggregation', () => {
+  it('split expense attributes by splits', () => {
+    const t = totalsByParentCategory([FIXTURE[0]], [], () => null);
+    expect([...t.entries()].sort()).toEqual([
+      ['C', 60],
+      ['Q', 40],
+    ]);
+  });
+
+  it('subcategory rolls into its parent (parity fixture)', () => {
+    const t = totalsByParentCategory(FIXTURE, [], parentOf);
+    expect([...t.entries()].sort((a, b) => b[1] - a[1])).toEqual(EXPECTED);
+  });
+
+  it("refund nets in the refund's day and category", () => {
+    const refund: ChartRefundRow = {
+      amount: 20,
+      currencyCode: 'USD',
+      date: d('2026-11-03'),
+      refundOfExpense: FIXTURE[1],
+    };
+    expect(totalsByParentCategory(FIXTURE, [refund], parentOf).get('P')).toBe(90);
+    const days = bucketByDay([FIXTURE[1]], [refund], '2026-11-02', '2026-11-03');
+    expect(days.get('2026-11-02')).toBe(50);
+    expect(days.get('2026-11-03')).toBe(-20);
+    const later = bucketByDay(
+      [FIXTURE[1], row({ id: 'z', amount: 70, date: d('2026-11-03') })],
+      [refund],
+      '2026-11-02',
+      '2026-11-03'
+    );
+    expect(later.get('2026-11-03')).toBe(50);
+  });
+
+  it('unknown-rate row is excluded and flags fxApproximate', () => {
+    const eur = row({
+      id: 'x',
+      amount: 10,
+      currencyCode: 'EUR',
+      categorySplits: [{ categoryId: 'Q', amount: 10 }],
+    });
+    const res = convertRows([FIXTURE[1], eur], 'USD', { PLN: 4 });
+    expect(res.fxApproximate).toBe(true);
+    expect(res.rows.map((r) => r.id)).toEqual(['e2']);
+  });
+
+  it('converts amounts and splits with a known rate, no flag', () => {
+    const pln = row({
+      id: 'p',
+      amount: 40,
+      currencyCode: 'PLN',
+      categorySplits: [{ categoryId: 'Q', amount: 40 }],
+    });
+    const res = convertRows([pln], 'USD', { PLN: 4 });
+    expect(res.fxApproximate).toBe(false);
+    expect(res.rows[0].amount).toBe(10);
+    expect(res.rows[0].currencyCode).toBe('USD');
+    expect(res.rows[0].categorySplits?.[0].amount).toBe(10);
+  });
+
+  it('bucketByDay fills empty days with 0', () => {
+    const days = bucketByDay([FIXTURE[1]], [], '2026-11-01', '2026-11-04');
+    expect([...days.entries()]).toEqual([
+      ['2026-11-01', 0],
+      ['2026-11-02', 50],
+      ['2026-11-03', 0],
+      ['2026-11-04', 0],
+    ]);
+  });
+
+  it('dayKeyOf is the UTC date', () => {
+    expect(dayKeyOf(d('2026-11-02'))).toBe('2026-11-02');
+  });
+
+  it('topWithOther keeps 6 + Other summing to the total, pct integers summing to 100', () => {
+    const totals = new Map<string | null, number>([
+      ['a', 100],
+      ['b', 90],
+      ['c', 80],
+      ['d', 70],
+      ['e', 60],
+      ['f', 50],
+      ['g', 25],
+      ['h', 10],
+    ]);
+    const out = topWithOther(totals, (id) => String(id), 'Other');
+    expect(out).toHaveLength(7);
+    expect(out[6]).toMatchObject({ name: 'Other', amount: 35 });
+    expect(out.reduce((s, x) => s + x.amount, 0)).toBe(485);
+    expect(out.every((x) => Number.isInteger(x.pct))).toBe(true);
+    expect(out.reduce((s, x) => s + x.pct, 0)).toBe(100);
+  });
+
+  it('topWithOther has no Other at or under max', () => {
+    const out = topWithOther(
+      new Map<string | null, number>([
+        ['a', 1],
+        ['b', 1],
+        ['c', 1],
+      ]),
+      (id) => String(id),
+      'Other'
+    );
+    expect(out.map((x) => x.name)).toEqual(['a', 'b', 'c']);
+    expect(out.reduce((s, x) => s + x.pct, 0)).toBe(100);
+  });
+
+  it('a refund exceeding its day is not clamped per bucket', () => {
+    const refund: ChartRefundRow = {
+      amount: 80,
+      currencyCode: 'USD',
+      date: d('2026-11-03'),
+      refundOfExpense: FIXTURE[1],
+    };
+    const days = bucketByDay([FIXTURE[1]], [refund], '2026-11-02', '2026-11-03');
+    expect(days.get('2026-11-03')).toBe(-80);
+  });
+
+  it('keeps negative category entries; topWithOther rows reconcile with the netted total', () => {
+    const refund: ChartRefundRow = {
+      amount: 70,
+      currencyCode: 'USD',
+      date: d('2026-11-03'),
+      refundOfExpense: FIXTURE[2],
+    };
+    const t = totalsByParentCategory(FIXTURE, [refund], parentOf);
+    expect(t.get(null)).toBe(-40);
+    const rows = topWithOther(t, (id) => String(id), 'Other');
+    expect(rows.map((r) => r.name)).toEqual(['P', 'Q']);
+    const excludedNegatives = [...t.values()].filter((v) => v <= 0).reduce((a, b) => a + b, 0);
+    const net = [...t.values()].reduce((a, b) => a + b, 0);
+    expect(rows.reduce((s, r) => s + r.amount, 0) + excludedNegatives).toBe(net);
+    expect(Math.max(0, net)).toBe(110);
+  });
+
+  it('a refund in another currency than its original only uses proportions', () => {
+    const original = row({
+      id: 'o',
+      amount: 100,
+      currencyCode: 'PLN',
+      categorySplits: [
+        { categoryId: 'Q', amount: 75 },
+        { categoryId: 'P', amount: 25 },
+      ],
+    });
+    const refund: ChartRefundRow = {
+      amount: 8,
+      currencyCode: 'USD',
+      date: d('2026-11-03'),
+      refundOfExpense: original,
+    };
+    const t = totalsByParentCategory([], [refund], parentOf);
+    expect(t.get('Q')).toBe(-6);
+    expect(t.get('P')).toBe(-2);
+  });
+
+  it('resolves parents defensively (self-parent, 3-level chain)', () => {
+    const map: Record<string, string> = { S: 'S', B: 'A', C: 'B' };
+    const rows = [
+      row({ id: '1', amount: 10, categoryId: 'S' }),
+      row({ id: '2', amount: 20, categoryId: 'C' }),
+      row({ id: '3', amount: 5, categoryId: 'B' }),
+    ];
+    const t = totalsByParentCategory(rows, [], (id) => map[id] ?? null);
+    expect(t.get('S')).toBe(10);
+    expect(t.get('C')).toBe(20); // parent B is not top-level, stays top
+    expect(t.get('A')).toBe(5);
+  });
+
+  it('daily totals match the mobile parity literal (no refunds)', () => {
+    const rows = [
+      row({ id: 'a', amount: 50, date: d('2026-11-02') }),
+      row({ id: 'b', amount: 30, date: d('2026-11-02') }),
+      row({ id: 'c', amount: 20, date: d('2026-11-04') }),
+    ];
+    expect([...bucketByDay(rows, [], '2026-11-02', '2026-11-04').entries()]).toEqual([
+      ['2026-11-02', 80],
+      ['2026-11-03', 0],
+      ['2026-11-04', 20],
+    ]);
+  });
+});

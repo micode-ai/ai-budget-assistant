@@ -32,6 +32,8 @@ describe('invalidateExpenseChatCache', () => {
         'chat:get_deposit_total:a1:',
         // Same reasoning, reads `Expense.discountAmount`.
         'chat:get_discount_total:a1:',
+        // Bot/AI chart PNGs are cached 10 min and derive from the same rows.
+        'chart:a1:',
       ]),
     );
   });

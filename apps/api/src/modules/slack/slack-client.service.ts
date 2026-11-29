@@ -83,8 +83,16 @@ export class SlackClientService {
     await c.chat.postMessage({ channel, text, mrkdwn: true });
   }
 
-  /** Posts a message with buttons; resolves to its ts (undefined when the bot is not configured). */
-  async sendButtons(teamId: string, channel: string, bodyText: string, buttons: SlackButton[]): Promise<string | undefined> {
+  /**
+   * Posts a message with buttons; resolves to its ts (undefined when the bot is not configured).
+   * `buttons` may be rows (`SlackButton[][]`): one `actions` block per row (the chart picker).
+   */
+  async sendButtons(
+    teamId: string,
+    channel: string,
+    bodyText: string,
+    buttons: SlackButton[] | SlackButton[][],
+  ): Promise<string | undefined> {
     const c = await this.clientFor(teamId);
     if (!c) return undefined;
     const res = await c.chat.postMessage({ channel, text: bodyText, blocks: this.buildButtonBlocks(bodyText, buttons) });
@@ -198,30 +206,36 @@ export class SlackClientService {
     return channelId;
   }
 
-  /** Uploads an audio file to a channel/DM with `text` as the message's initial comment. */
-  async uploadAudio(teamId: string, channelId: string, audio: Buffer, text: string): Promise<void> {
+  /** Uploads a file to a channel/DM with `text` as the message's initial comment. */
+  async uploadFile(teamId: string, channelId: string, file: Buffer, filename: string, text: string): Promise<void> {
     const c = await this.clientFor(teamId);
     if (!c) return;
     await c.files.uploadV2({
       channel_id: channelId,
-      file: audio,
-      filename: 'digest.ogg',
+      file,
+      filename,
       initial_comment: text,
     });
   }
 
-  private buildButtonBlocks(bodyText: string, buttons: SlackButton[]) {
+  /** Uploads an audio file to a channel/DM with `text` as the message's initial comment. */
+  async uploadAudio(teamId: string, channelId: string, audio: Buffer, text: string): Promise<void> {
+    return this.uploadFile(teamId, channelId, audio, 'digest.ogg', text);
+  }
+
+  private buildButtonBlocks(bodyText: string, buttons: SlackButton[] | SlackButton[][]) {
+    const rows: SlackButton[][] = Array.isArray(buttons[0]) ? (buttons as SlackButton[][]) : [buttons as SlackButton[]];
     return [
       { type: 'section', text: { type: 'mrkdwn', text: bodyText } },
-      {
+      ...rows.map((row) => ({
         type: 'actions',
-        elements: buttons.map((b) => ({
+        elements: row.map((b) => ({
           type: 'button',
           action_id: b.id,
           value: b.id,
           text: { type: 'plain_text', text: b.title.slice(0, 75) },
         })),
-      },
+      })),
     ];
   }
 }

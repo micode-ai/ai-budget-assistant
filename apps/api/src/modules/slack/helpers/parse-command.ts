@@ -43,6 +43,11 @@ export function parseCommand(text: string): ParsedCommand | null {
     return match ? { command: 'group', args: (match[1] ?? '').trim() } : null;
   }
 
+  // `stats` is a command ONLY as the whole message — "stats for last week" is chat.
+  if (lowerFirst === 'stats') {
+    return /^stats$/i.test(stripped) ? { command: 'stats', args: '' } : null;
+  }
+
   if (lowerFirst === 'digest') {
     const match = DIGEST_RE.exec(stripped);
     return match ? { command: 'digest', args: match[1].toLowerCase() } : null;

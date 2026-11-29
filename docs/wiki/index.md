@@ -121,6 +121,8 @@ the section you came for — it states what must not break and why. A missing se
 - [goals](features/goals.md) — savings goals, the `update_goal_balance` tool, the contribution log
 
 ### Bots
+- [bot-charts](features/bot-charts.md) — `/stats` and the `show_chart` chat tool: five branded PNG charts
+  delivered by all three bots, tier gating before the cache, encryption refusals
 - [bot-receipt-editing](features/bot-receipt-editing.md) — typed line-item and total corrections to a
   scanned receipt, on all three bots
 - [voice-digest](features/voice-digest.md) — the opt-in weekly voice note, deterministic facts
