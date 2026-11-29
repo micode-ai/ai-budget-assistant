@@ -119,6 +119,15 @@ Poproś bota o obrazek ze swoimi wydatkami. Wyślij `/stats` w Telegramie (albo 
 | Bezpieczna kwota do wydania | Pro |
 | Przychody i wydatki (6 miesięcy) | Pro |
 | Top sklepy | Pro |
+| Kalendarz wydatków (miesiąc po dniach) | Pro |
+| Trendy kategorii (6 miesięcy) | Pro |
+| Nadchodzące opłaty (30 dni) | Pro |
+| Wg osób (konta wspólne) | Pro |
+| Cele i długi | Pro |
+
+Wybór wykresu jest pogrupowany: **Wydatki**, **Budżet i pieniądze** oraz **Rodzina i cele**. Pod wykresem widać wykresy jego grupy i trzy przyciski grup; dotknij grupy, aby przełączyć — wykres zostaje na ekranie, a okres pozostaje zaznaczony.
+
+Uwagi: kalendarz wydatków pokazuje miesiąc (bieżący lub poprzedni), przyszłe dni zostają puste. Trendy kategorii, nadchodzące opłaty oraz cele i długi pomijają okres. „Wg osób” działa tylko na kontach wspólnych, firmowych i podróżnych z co najmniej dwiema osobami. Przy średnim poziomie szyfrowania trendy kategorii, nadchodzące opłaty oraz cele i długi również są niedostępne.
 
 **Okresy:** ten tydzień, ten miesiąc, poprzedni miesiąc, ostatnie 3 miesiące. Własny zakres dat to funkcja Pro: poproś o niego na czacie, np. „pokaż moje wydatki od 1 do 20 października”.
 

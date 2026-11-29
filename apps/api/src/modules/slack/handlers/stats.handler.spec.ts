@@ -37,11 +37,13 @@ describe('Slack StatsHandler', () => {
     expect(order).toEqual(['upload', 'picker']);
     const rows = client.sendButtons.mock.calls[0][3];
     expect(rows).toHaveLength(3);
-    expect(rows[0]).toHaveLength(4);
+    expect(rows[0]).toHaveLength(5);
     expect(rows[1]).toHaveLength(3);
     expect(rows[2]).toHaveLength(4);
-    expect(rows[0][2].id).toBe('st_2_1');
-    expect(rows[1][2].id).toBe('st_6_1');
+    for (const r of rows) expect(r.length).toBeLessThanOrEqual(5);
+    expect(rows[0][1].id).toBe('st_2_1');
+    expect(rows[0][4].id).toBe('st_8_1');
+    expect(rows[1].map((b: any) => b.id)).toEqual(['sg_0_0_1', 'sg_1_0_1', 'sg_2_0_1']);
     expect(rows[2][3].id).toBe('st_0_3');
   });
 
@@ -104,5 +106,29 @@ describe('Slack StatsHandler', () => {
     await handler.handle(state);
     expect(client.uploadFile).toHaveBeenCalled();
     expect(client.sendText).not.toHaveBeenCalled();
+  });
+
+  it('old st_ ids still map to the same chart', async () => {
+    const { handler, charts } = make();
+    await handler.handleCallback('6_3', state);
+    expect(charts.getChart).toHaveBeenLastCalledWith('u1', 'a1', { type: 'top_merchants', period: 'last_3_months' });
+  });
+
+  it('a group button posts a new picker for that group, keeping chart and period, without drawing', async () => {
+    const { handler, charts, client } = make();
+    await handler.handleGroupCallback('2_4_1', state);
+    expect(charts.getChart).not.toHaveBeenCalled();
+    expect(client.uploadFile).not.toHaveBeenCalled();
+    const rows = client.sendButtons.mock.calls[0][3];
+    expect(rows[0].map((b: any) => b.id)).toEqual(['st_10_1', 'st_11_1']);
+    expect(rows[1].map((b: any) => b.id)).toEqual(['sg_0_4_1', 'sg_1_4_1', 'sg_2_4_1']);
+    expect(rows[2]).toHaveLength(4);
+  });
+
+  it('a malformed group payload is ignored; channels are refused', async () => {
+    const { handler, client } = make();
+    await handler.handleGroupCallback('9_0_0', state);
+    await handler.handleGroupCallback('2_4_1', { ...state, channel: 'C9' });
+    expect(client.sendButtons).not.toHaveBeenCalled();
   });
 });

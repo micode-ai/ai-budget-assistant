@@ -2,6 +2,8 @@ import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { BudgetsService } from '../budgets/budgets.service';
 import { SafeToSpendService } from '../insights/safe-to-spend.service';
+import { loadUpcomingObligations } from '../../common/utils/upcoming-obligations';
+import { DebtsService } from '../debts/debts.service';
 import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
 import { getRatesSafe, unitRate, applyUnitRate } from '../../common/utils/fx';
 import { EXCLUDE_REFUND_INCOME, loadRefundsInRange } from '../../common/utils/refund-netting';
@@ -9,13 +11,20 @@ import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
 import { toIntlLocale } from '../../common/utils/app-locale';
 import {
+  recurringOccurrences,
+  subscriptionOccurrences,
+  type BillingCycle,
+} from '../../common/utils/cash-flow-dates';
+import {
   bucketByDay,
   ChartExpenseRow,
   ChartRefundRow,
   convertRows,
+  dayKeyOf,
   groupMerchantTotals,
   monthlyIncomeExpense,
   topWithOther,
+  totalsByMember,
   totalsByParentCategory,
 } from './chart-aggregation.util';
 import { chartLabel } from './chart-labels';
@@ -27,7 +36,14 @@ import {
   resolveWindow,
   todayKey,
 } from './chart-period.util';
-import type { ChartData, ChartRefusal, ChartRequest } from './chart-types';
+import type {
+  ChartData,
+  ChartRefusal,
+  ChartRequest,
+  GoalsDebtsData,
+  SpendingCalendarCell,
+  UpcomingChargeRow,
+} from './chart-types';
 
 export interface ChartLoadInput {
   accountId: string;
@@ -45,6 +61,11 @@ export type ChartLoadResult =
 
 /** The budgets template collides with its footer after ~6 rows. */
 const MAX_BUDGET_ROWS = 6;
+const DAY_MS = 86_400_000;
+const UPCOMING_DAYS = 30;
+const MAX_UPCOMING_ROWS = 7;
+const MAX_GOALS = 4;
+const SHARED_ACCOUNT_TYPES = new Set(['shared', 'business', 'trip']);
 const round2 = (n: number): number => Math.round(n * 100) / 100;
 const utcDate = (key: string): Date => new Date(`${key}T00:00:00.000Z`);
 
@@ -64,7 +85,7 @@ type BudgetRow = {
   elapsedFraction: number;
 };
 
-function sumMap(m: Map<string, number>): number {
+function sumMap(m: Map<string | null, number>): number {
   let s = 0;
   for (const v of m.values()) s += v;
   return s;
@@ -78,7 +99,8 @@ export class ChartDataService {
     private readonly prisma: PrismaService,
     private readonly budgets: BudgetsService,
     private readonly safeToSpend: SafeToSpendService,
-    private readonly exchangeRates: ExchangeRateService
+    private readonly exchangeRates: ExchangeRateService,
+    private readonly debts: DebtsService
   ) {}
 
   async load(input: ChartLoadInput): Promise<ChartLoadResult> {
@@ -86,7 +108,13 @@ export class ChartDataService {
     if (encryptionTier >= 2) return { refusal: 'encrypted_full' };
     if (
       encryptionTier === 1 &&
-      (req.type === 'by_category' || req.type === 'budgets' || req.type === 'top_merchants')
+      (req.type === 'by_category' ||
+        req.type === 'budgets' ||
+        req.type === 'top_merchants' ||
+        req.type === 'category_trends' ||
+        // Recurring-series names are expense descriptions and debt contacts are `debtContactName`: both tier-1 ciphertext.
+        req.type === 'upcoming_charges' ||
+        req.type === 'goals_debts')
     ) {
       return { refusal: 'encrypted_names' };
     }
@@ -105,6 +133,16 @@ export class ChartDataService {
         return this.incomeVsExpense(input);
       case 'top_merchants':
         return this.topMerchants(input);
+      case 'spending_calendar':
+        return this.spendingCalendar(input);
+      case 'category_trends':
+        return this.categoryTrends(input);
+      case 'upcoming_charges':
+        return this.upcomingCharges(input);
+      case 'member_split':
+        return this.memberSplit(input);
+      case 'goals_debts':
+        return this.goalsDebts(input);
       default:
         return { refusal: 'no_data' };
     }
@@ -116,7 +154,8 @@ export class ChartDataService {
     currency: string,
     from: string,
     to: string,
-    withMerchant = false
+    withMerchant = false,
+    withUser = false
   ): Promise<Loaded> {
     const range = { gte: utcDate(from), lte: utcDate(to) };
     const [rawRows, rawRefunds] = await Promise.all([
@@ -135,6 +174,7 @@ export class ChartDataService {
           date: true,
           categoryId: true,
           ...(withMerchant ? { merchant: true } : {}),
+          ...(withUser ? { userId: true, paidByUserId: true } : {}),
           categorySplits: {
             where: { isDeleted: false },
             select: { categoryId: true, amount: true },
@@ -151,6 +191,7 @@ export class ChartDataService {
       date: r.date,
       categoryId: r.categoryId ?? null,
       ...(withMerchant ? { merchant: r.merchant ?? null } : {}),
+      ...(withUser ? { userId: r.paidByUserId ?? r.userId ?? null } : {}),
       categorySplits: (r.categorySplits ?? []).map((s: any) => ({
         categoryId: s.categoryId,
         amount: Number(s.amount),
@@ -167,6 +208,9 @@ export class ChartDataService {
             currencyCode: f.currencyCode,
             date: f.date,
             categoryId: f.refundOfExpense.categoryId ?? null,
+            ...(withUser
+              ? { userId: f.refundOfExpense.paidByUserId ?? f.refundOfExpense.userId ?? null }
+              : {}),
             categorySplits: (f.refundOfExpense.categorySplits ?? []).map((s: any) => ({
               categoryId: s.categoryId,
               amount: Number(s.amount),
@@ -187,6 +231,29 @@ export class ChartDataService {
       fxApproximate: cr.fxApproximate || cf.fxApproximate,
       empty,
     };
+  }
+
+  /** The account's categories by id (name + parent), shared by the category-based charts. */
+  private async loadCategoryIndex(
+    accountId: string
+  ): Promise<Map<string, { name: string; parentId: string | null }>> {
+    const cats = await this.prisma.category.findMany({
+      where: { accountId },
+      select: { id: true, name: true, parentId: true },
+    });
+    return new Map(
+      (cats as any[]).map((c) => [c.id, { name: c.name, parentId: c.parentId ?? null }])
+    );
+  }
+
+  private categoryName(
+    lang: string,
+    byId: Map<string, { name: string; parentId: string | null }>,
+    id: string | null
+  ): string {
+    return id === null
+      ? chartLabel(lang, 'unnamed')
+      : (byId.get(id)?.name ?? chartLabel(lang, 'unnamed'));
   }
 
   private shortDate(lang: string, key: string, withYear = false): string {
@@ -378,13 +445,7 @@ export class ChartDataService {
     const cur = await this.loadRange(i.accountId, i.currency, w.from, w.to);
     if (cur.empty) return { refusal: 'no_data' };
 
-    const cats = await this.prisma.category.findMany({
-      where: { accountId: i.accountId },
-      select: { id: true, name: true, parentId: true },
-    });
-    const byId = new Map<string, { name: string; parentId: string | null }>(
-      (cats as any[]).map((c) => [c.id, { name: c.name, parentId: c.parentId ?? null }])
-    );
+    const byId = await this.loadCategoryIndex(i.accountId);
     const totals = totalsByParentCategory(
       cur.rows,
       cur.refunds,
@@ -394,10 +455,7 @@ export class ChartDataService {
     if (total <= 0) return { refusal: 'no_data' };
     const rows = topWithOther(
       totals,
-      (id) =>
-        id === null
-          ? chartLabel(i.lang, 'unnamed')
-          : (byId.get(id)?.name ?? chartLabel(i.lang, 'unnamed')),
+      (id) => this.categoryName(i.lang, byId, id),
       chartLabel(i.lang, 'other'),
       6
     );
@@ -549,6 +607,399 @@ export class ChartDataService {
         noMerchantAmount,
       },
       fxApproximate: cur.fxApproximate,
+    };
+  }
+
+  /**
+   * Day grid of one financial month (this or last; every other period maps to this month). Only elapsed
+   * days are read and given an amount: a day after today is `amount: null`, never 0.
+   */
+  private async spendingCalendar(i: ChartLoadInput): Promise<ChartLoadResult> {
+    const anchor = await this.budgets.getAccountAnchorDay(i.accountId);
+    const now = new Date();
+    const today = todayKey(now, i.timezone);
+    const req: ChartRequest = {
+      type: 'spending_calendar',
+      period: i.req.period === 'last_month' ? 'last_month' : 'this_month',
+    };
+    const w = resolveWindow(req, now, i.timezone, anchor);
+    const elapsedEnd = today < w.to ? today : w.to;
+    if (elapsedEnd < w.from) return { refusal: 'no_data' };
+
+    const cur = await this.loadRange(i.accountId, i.currency, w.from, elapsedEnd);
+    if (cur.empty) return { refusal: 'no_data' };
+    const daily = bucketByDay(cur.rows, cur.refunds, w.from, elapsedEnd);
+    const total = Math.max(0, round2(sumMap(daily)));
+    if (total <= 0) return { refusal: 'no_data' };
+
+    const perWeekday = new Array<number>(7).fill(0);
+    const occurrences = new Array<number>(7).fill(0);
+    let topDayAmount = 0;
+    for (const [k, v] of daily) {
+      const spend = Math.max(0, v);
+      const wd = (new Date(utcDate(k)).getUTCDay() + 6) % 7;
+      perWeekday[wd] += spend;
+      occurrences[wd] += 1;
+      topDayAmount = Math.max(topDayAmount, spend);
+    }
+    // Priciest weekday = highest average per occurrence within the elapsed days (not the sum, which
+    // favours a weekday that simply occurred more often).
+    const avgOf = (d: number) => (occurrences[d] > 0 ? perWeekday[d] / occurrences[d] : 0);
+    let topWeekday = 0;
+    for (let d = 1; d < 7; d++) if (avgOf(d) > avgOf(topWeekday)) topWeekday = d;
+
+    const weeks: (SpendingCalendarCell | null)[][] = [];
+    for (let m = mondayOf(w.from); m <= w.to; m = addDays(m, 7)) {
+      const week: (SpendingCalendarCell | null)[] = [];
+      for (let d = 0; d < 7; d++) {
+        const k = addDays(m, d);
+        week.push(
+          k < w.from || k > w.to
+            ? null
+            : {
+                day: Number(k.slice(8, 10)),
+                amount: k <= elapsedEnd ? Math.max(0, daily.get(k) ?? 0) : null,
+              }
+        );
+      }
+      weeks.push(week);
+    }
+
+    const locale = toIntlLocale(i.lang);
+    // 2024-01-01 is a Monday.
+    const weekdayOf = (style: 'short' | 'long', d: number) =>
+      new Intl.DateTimeFormat(locale, { weekday: style, timeZone: 'UTC' }).format(
+        utcDate(addDays('2024-01-01', d))
+      );
+    return {
+      data: {
+        kind: 'spending_calendar',
+        title: this.periodTitle(i.lang, req, w.from, w.to, today),
+        total,
+        weekdayLabels: [0, 1, 2, 3, 4, 5, 6].map((d) => weekdayOf('short', d)),
+        topWeekday,
+        topWeekdayName: weekdayOf('long', topWeekday),
+        topDayAmount: round2(topDayAmount),
+        weeks,
+      },
+      fxApproximate: cur.fxApproximate,
+    };
+  }
+
+  /**
+   * Top parent categories over the last 6 financial months ending with the current one (the period is
+   * ignored): a sparkline each, the latest month and its change vs the earlier drawn months' average.
+   * Same spend rules as by_category; months before the account's first transaction are not drawn.
+   */
+  private async categoryTrends(i: ChartLoadInput): Promise<ChartLoadResult> {
+    const anchor = await this.budgets.getAccountAnchorDay(i.accountId);
+    const now = new Date();
+    const today = todayKey(now, i.timezone);
+    const wins = [-5, -4, -3, -2, -1, 0].map((d) => monthWindowFor(now, i.timezone, anchor, d));
+    const to = wins[5].to < today ? wins[5].to : today;
+
+    const all = await this.loadRange(i.accountId, i.currency, wins[0].from, to);
+    if (all.empty) return { refusal: 'no_data' };
+    const firstDay = [...all.rows, ...all.refunds].map((r) => dayKeyOf(r.date)).sort()[0];
+    if (!firstDay) return { refusal: 'no_data' };
+    const drawn = wins.filter((w) => w.to >= firstDay);
+    if (drawn.length < 2) return { refusal: 'no_data' };
+
+    const byId = await this.loadCategoryIndex(i.accountId);
+    const within = (d: Date, w: { from: string; to: string }): boolean => {
+      const k = dayKeyOf(d);
+      return k >= w.from && k <= w.to;
+    };
+    const perMonth = drawn.map((w) =>
+      totalsByParentCategory(
+        all.rows.filter((r) => within(r.date, w)),
+        all.refunds.filter((r) => within(r.date, w)),
+        (id) => byId.get(id)?.parentId ?? null
+      )
+    );
+    // The running month is partial: compare it with the earlier months' first N days (N = days elapsed
+    // in the current one), so a steady spender reads ~0% and not a false drop.
+    const elapsedDays = daysBetween(wins[5].from, to) + 1;
+    const parentOf = (id: string) => byId.get(id)?.parentId ?? null;
+    const earlierToDate = drawn.slice(0, -1).map((w) => {
+      const cut = addDays(w.from, elapsedDays - 1);
+      const end = cut < w.to ? cut : w.to;
+      return totalsByParentCategory(
+        all.rows.filter((r) => dayKeyOf(r.date) >= w.from && dayKeyOf(r.date) <= end),
+        all.refunds.filter((r) => dayKeyOf(r.date) >= w.from && dayKeyOf(r.date) <= end),
+        parentOf
+      );
+    });
+    const sums = new Map<string | null, number>();
+    for (const m of perMonth) for (const [k, v] of m) sums.set(k, (sums.get(k) ?? 0) + v);
+    const ranked = [...sums.entries()]
+      .filter(([, v]) => v > 0)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6);
+    if (ranked.length === 0) return { refusal: 'no_data' };
+
+    const rows = ranked.map(([id]) => {
+      const points = perMonth.map((m) => round2(m.get(id) ?? 0));
+      const latest = Math.max(0, points[points.length - 1]);
+      const avg =
+        earlierToDate.reduce((s, m) => s + Math.max(0, m.get(id) ?? 0), 0) / earlierToDate.length;
+      return {
+        name: this.categoryName(i.lang, byId, id),
+        points,
+        latest,
+        changePct: avg > 0 ? Math.round(((latest - avg) / avg) * 100) : null,
+      };
+    });
+    const total = Math.max(0, round2(sumMap(perMonth[perMonth.length - 1])));
+    const locale = toIntlLocale(i.lang);
+    const short = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' });
+    const long = new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' });
+    return {
+      data: {
+        kind: 'category_trends',
+        total,
+        monthLabel: long.format(utcDate(this.midpoint(drawn[drawn.length - 1]))),
+        monthLabels: drawn.map((w) => short.format(utcDate(this.midpoint(w)))),
+        rows,
+      },
+      fxApproximate: all.fxApproximate,
+    };
+  }
+
+  /**
+   * Exactly the next 30 days (today .. today + 29) of tracked subscriptions and recurring-expense series, expanded with the same
+   * `subscriptionOccurrences` / `recurringOccurrences` and selected the same way as `SafeToSpendService`
+   * (active subscriptions; the latest live instance per `recurringId`). A weekly charge appears once per
+   * renewal. Ignores the period.
+   */
+  private async upcomingCharges(i: ChartLoadInput): Promise<ChartLoadResult> {
+    const [y, m, d] = todayKey(new Date(), i.timezone).split('-').map(Number);
+    // Subscription / recurring dates are `@db.Date` values (UTC midnight), so the window is UTC midnight too.
+    const today = new Date(Date.UTC(y, m - 1, d));
+    const horizon = new Date(Date.UTC(y, m - 1, d + UPCOMING_DAYS - 1));
+
+    const { subscriptions: subs, recurring } = await loadUpcomingObligations(this.prisma, i.accountId);
+    const foreign =
+      (subs as any[]).some((s) => s.currencyCode !== i.currency) ||
+      recurring.some((e) => e.currencyCode !== i.currency);
+    const rates = foreign ? await getRatesSafe(this.exchangeRates, i.currency) : null;
+
+    let fxApproximate = false;
+    const all: UpcomingChargeRow[] = [];
+    const push = (
+      source: 'subscription' | 'recurring',
+      name: string | null,
+      amount: unknown,
+      currencyCode: string,
+      dates: Date[]
+    ) => {
+      if (dates.length === 0) return;
+      const rate = currencyCode === i.currency ? 1 : unitRate(currencyCode, i.currency, rates);
+      if (rate === null) {
+        fxApproximate = true;
+        return;
+      }
+      const converted = round2(rate === 1 ? Number(amount) : applyUnitRate(Number(amount), rate));
+      for (const date of dates) {
+        // Round to the nearest UTC day: the local-time `addCycle` may drift an hour across a DST change.
+        const key = new Date(Math.round(date.getTime() / DAY_MS) * DAY_MS).toISOString().slice(0, 10);
+        all.push({
+          date: key,
+          dateLabel: this.shortDate(i.lang, key),
+          name: name ?? '',
+          amount: converted,
+          source,
+        });
+      }
+    };
+    for (const s of subs as any[]) {
+      push(
+        'subscription',
+        s.name,
+        s.amount,
+        s.currencyCode,
+        subscriptionOccurrences(
+          new Date(s.nextRenewalDate),
+          s.billingCycle as BillingCycle,
+          today,
+          horizon
+        )
+      );
+    }
+    for (const e of recurring) {
+      push(
+        'recurring',
+        e.description,
+        e.amount,
+        e.currencyCode,
+        recurringOccurrences(new Date(e.date), e.recurringPeriod as string, today, horizon)
+      );
+    }
+    if (all.length === 0) return { refusal: 'no_data' };
+    all.sort((a, b) => a.date.localeCompare(b.date) || b.amount - a.amount);
+    return {
+      data: {
+        kind: 'upcoming_charges',
+        total: round2(all.reduce((s, r) => s + r.amount, 0)),
+        rows: all.slice(0, MAX_UPCOMING_ROWS),
+        moreCount: Math.max(0, all.length - MAX_UPCOMING_ROWS),
+      },
+      fxApproximate,
+    };
+  }
+
+  /**
+   * Spend per member for the chosen period. Only shared / business / trip accounts with at least two
+   * members; anything else is `not_shared` (a one-bar chart says nothing). The payer is `paidByUserId ?? userId`; a refund nets against its original expense's payer.
+   */
+  private async memberSplit(i: ChartLoadInput): Promise<ChartLoadResult> {
+    const [account, members] = await Promise.all([
+      this.prisma.account.findUnique({ where: { id: i.accountId }, select: { type: true } }),
+      this.prisma.accountMember.findMany({
+        where: { accountId: i.accountId },
+        select: { userId: true, user: { select: { name: true } } },
+      }),
+    ]);
+    const type = (account as any)?.type as string | undefined;
+    if (!type || !SHARED_ACCOUNT_TYPES.has(type) || (members as any[]).length < 2) {
+      return { refusal: 'not_shared' };
+    }
+
+    const anchor = await this.budgets.getAccountAnchorDay(i.accountId);
+    const now = new Date();
+    const w = resolveWindow(i.req, now, i.timezone, anchor);
+    const today = todayKey(now, i.timezone);
+    const end = today >= w.from && today < w.to ? today : w.to;
+    const cur = await this.loadRange(i.accountId, i.currency, w.from, end, false, true);
+    if (cur.empty) return { refusal: 'no_data' };
+
+    // Departed members and rows with no payer share ONE "Former member" bar; a current member with a
+    // blank name gets a neutral fallback, never the former-member label.
+    const memberIds = new Set((members as any[]).map((mb) => mb.userId as string));
+    const names = new Map(
+      (members as any[]).map((mb) => [
+        mb.userId as string,
+        String(mb.user?.name ?? '').trim() || chartLabel(i.lang, 'unnamedDebt'),
+      ])
+    );
+    const totals = new Map<string | null, number>();
+    for (const [id, v] of totalsByMember(cur.rows, cur.refunds)) {
+      const key = id !== null && memberIds.has(id) ? id : null;
+      totals.set(key, round2((totals.get(key) ?? 0) + v));
+    }
+    const rows = topWithOther(
+      totals,
+      (id) => (id !== null ? names.get(id) : undefined) ?? chartLabel(i.lang, 'unnamedMember'),
+      chartLabel(i.lang, 'other'),
+      6
+    );
+    // Netted sum of ALL members, clamped once at 0 (topWithOther's contract), not the drawn rows' sum.
+    let netTotal = 0;
+    for (const v of totals.values()) netTotal += v;
+    const total = Math.max(0, round2(netTotal));
+    if (rows.length === 0 || total <= 0) return { refusal: 'no_data' };
+    return {
+      data: {
+        kind: 'member_split',
+        title: this.periodTitle(i.lang, i.req, w.from, w.to, today),
+        total,
+        rows,
+      },
+      fxApproximate: cur.fxApproximate,
+    };
+  }
+
+  /**
+   * Active goals (percent capped at 100) and open debts, in the user's currency. Debts come from
+   * `DebtsService.getDebtSummary` (remaining = amount - repayments): a fully repaid debt has
+   * `remainingAmount` 0 and is dropped. Ignores the period.
+   */
+  private async goalsDebts(i: ChartLoadInput): Promise<ChartLoadResult> {
+    const [goalRows, summary] = await Promise.all([
+      this.prisma.savingsGoal.findMany({
+        where: { accountId: i.accountId, status: 'active' },
+        select: {
+          name: true,
+          targetAmount: true,
+          currentAmount: true,
+          currencyCode: true,
+          deadline: true,
+        },
+        orderBy: { deadline: 'asc' },
+      }),
+      this.debts.getDebtSummary(i.accountId),
+    ]);
+
+    const foreign =
+      (goalRows as any[]).some((g) => g.currencyCode !== i.currency) ||
+      [...summary.lent, ...summary.borrowed].some((d: any) => d.currencyCode !== i.currency);
+    const rates = foreign ? await getRatesSafe(this.exchangeRates, i.currency) : null;
+    let fxApproximate = false;
+    const rateOf = (code: string): number | null => {
+      const r = code === i.currency ? 1 : unitRate(code, i.currency, rates);
+      if (r === null) fxApproximate = true;
+      return r;
+    };
+    const conv = (n: unknown, r: number) =>
+      round2(r === 1 ? Number(n) : applyUnitRate(Number(n), r));
+
+    const goals: GoalsDebtsData['goals'] = [];
+    for (const g of goalRows as any[]) {
+      const target = Number(g.targetAmount);
+      const current = Number(g.currentAmount);
+      const r = rateOf(g.currencyCode);
+      if (r === null || !(target > 0)) continue;
+      goals.push({
+        name: g.name,
+        current: conv(current, r),
+        target: conv(target, r),
+        pct: Math.min(100, Math.max(0, Math.round((current / target) * 100))),
+      });
+    }
+
+    let lentRemaining = 0;
+    let borrowedRemaining = 0;
+    const byContact = new Map<
+      string,
+      { name: string; remaining: number; direction: 'lent' | 'borrowed' }
+    >();
+    const open = (list: any[], direction: 'lent' | 'borrowed') => {
+      for (const d of list) {
+        if (!(Number(d.remainingAmount) > 0)) continue;
+        const r = rateOf(d.currencyCode);
+        if (r === null) continue;
+        const remaining = conv(d.remainingAmount, r);
+        if (direction === 'lent') lentRemaining += remaining;
+        else borrowedRemaining += remaining;
+        // getDebtSummary falls back to the literal 'Unknown' for a missing contact name.
+        const name = !d.contactName || d.contactName === 'Unknown' ? '' : String(d.contactName);
+        const key = `${direction}:${name.trim().toLowerCase()}`;
+        const prev = byContact.get(key);
+        if (prev) prev.remaining = round2(prev.remaining + remaining);
+        else
+          byContact.set(key, {
+            name: name || chartLabel(i.lang, 'unnamedDebt'),
+            remaining,
+            direction,
+          });
+      }
+    };
+    open(summary.lent as any[], 'lent');
+    open(summary.borrowed as any[], 'borrowed');
+
+    const top = [...byContact.values()].sort((a, b) => b.remaining - a.remaining).slice(0, 3);
+    const debts =
+      top.length > 0
+        ? {
+            lentRemaining: round2(lentRemaining),
+            borrowedRemaining: round2(borrowedRemaining),
+            top,
+          }
+        : null;
+    if (goals.length === 0 && !debts) return { refusal: 'no_data' };
+    return {
+      data: { kind: 'goals_debts', goals: goals.slice(0, MAX_GOALS), debts },
+      fxApproximate,
     };
   }
 

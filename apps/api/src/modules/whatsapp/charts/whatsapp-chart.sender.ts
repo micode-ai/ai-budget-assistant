@@ -9,12 +9,14 @@ import { WhatsAppClientService } from '../whatsapp-client.service';
 import { t } from '../helpers/i18n';
 
 /**
- * Picker button ids are `<typeIdx>:<periodIdx>`; WhatsApp uses `--` as its
- * separator (UUIDs contain `-`), so the type rows become `st--t--<ti>--<pi>`
- * and the last row (periods) `st--p--<ti>--<pi>`.
+ * Picker button ids are `<typeIdx>:<periodIdx>` (or `g<groupIdx>:<typeIdx>:<periodIdx>`);
+ * WhatsApp uses `--` as its separator (UUIDs contain `-`), so type rows become
+ * `st--t--<ti>--<pi>`, the period list `st--p--<ti>--<pi>` and an "other group"
+ * row `sg--<gi>--<ti>--<pi>`.
  */
-export function waPickerId(kind: 't' | 'p', buttonId: string): string {
-  return `st--${kind}--${buttonId.replace(':', '--')}`;
+export function waPickerId(kind: 't' | 'p' | 'g', buttonId: string): string {
+  if (kind === 'g') return `sg--${buttonId.slice(1).replace(/:/g, '--')}`;
+  return `st--${kind}--${buttonId.replace(/:/g, '--')}`;
 }
 
 /**
@@ -47,19 +49,33 @@ export class WhatsAppChartSender implements ChartSender, OnModuleInit {
   ): Promise<void> {
     const mediaId = await this.client.uploadMedia(png, 'image/png', 'chart.png');
     await this.client.sendImage(target, mediaId, caption);
-    // Type buttons span every row but the last (Telegram/Slack show them 4 + 3); the last row is the periods.
-    const periods = buttons.length > 0 ? buttons[buttons.length - 1] : [];
-    const types = buttons.slice(0, -1).flat();
+    await this.sendPicker(target, buttons, lang);
+  }
+
+  /**
+   * The two list messages: the current group's charts followed by one "-> <group>"
+   * row per OTHER group (a list holds at most 10 rows; this is at most 5 + 2), then
+   * the periods. Failures are swallowed so a failed picker after the image reads
+   * as a picker problem, not a failed chart.
+   */
+  async sendPicker(
+    target: string,
+    buttons: ChartPickerButton[][],
+    lang?: string,
+    opts: { typesOnly?: boolean } = {}
+  ): Promise<void> {
+    const flat = buttons.flat();
+    const types = flat.filter((b) => b.kind === 'type');
+    const otherGroups = flat.filter((b) => b.kind === 'group' && !b.selected);
+    const periods = flat.filter((b) => b.kind === 'period');
     const pickType = t('chartPickType', lang);
     const pickPeriod = t('chartPickPeriod', lang);
-    // The image is already delivered: a failed picker must not read as a failed chart.
     try {
-      await this.client.sendList(
-        target,
-        pickType,
-        pickType,
-        types.map((b) => ({ id: waPickerId('t', b.id), title: b.label }))
-      );
+      await this.client.sendList(target, pickType, pickType, [
+        ...types.map((b) => ({ id: waPickerId('t', b.id), title: b.label })),
+        ...otherGroups.map((b) => ({ id: waPickerId('g', b.id), title: `→ ${b.label}` })),
+      ]);
+      if (opts.typesOnly) return;
       await this.client.sendList(
         target,
         pickPeriod,

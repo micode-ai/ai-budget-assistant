@@ -122,6 +122,15 @@ Vraag de bot om een plaatje van je uitgaven. Stuur `/stats` in Telegram (of `sta
 | Veilig te besteden | Pro |
 | Inkomsten en uitgaven (6 maanden) | Pro |
 | Top winkels | Pro |
+| Uitgavenkalender (een maand per dag) | Pro |
+| Categorietrends (laatste 6 maanden) | Pro |
+| Aankomende afschrijvingen (30 dagen) | Pro |
+| Per lid (gedeelde rekeningen) | Pro |
+| Doelen en schulden | Pro |
+
+De grafiekkeuze is gegroepeerd: **Uitgaven**, **Budget & geld** en **Gezin & doelen**. Onder een grafiek zie je de grafieken van de groep en drie groepsknoppen; tik op een groep om te wisselen — de grafiek blijft op het scherm en de periode blijft geselecteerd.
+
+Opmerkingen: de uitgavenkalender toont een maand (deze of de vorige), toekomstige dagen blijven leeg. Categorietrends, aankomende afschrijvingen en doelen en schulden negeren de periode. “Per lid” werkt alleen op gedeelde, zakelijke en reisrekeningen met minstens twee leden. Bij het middelste versleutelingsniveau zijn categorietrends, aankomende afschrijvingen en doelen en schulden ook niet beschikbaar.
 
 **Periodes:** deze week, deze maand, vorige maand, laatste 3 maanden. Een eigen datumbereik is een Pro-functie: vraag erom in de chat, bijv. "toon mijn uitgaven van 1 tot 20 oktober".
 

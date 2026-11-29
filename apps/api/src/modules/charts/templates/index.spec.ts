@@ -49,6 +49,40 @@ const fixtures: ChartData[] = [
     rows: [{ name: 'a', amount: 1, pct: 100 }],
     noMerchantAmount: 0,
   },
+  {
+    kind: 'spending_calendar',
+    title: 'Nov',
+    total: 5,
+    weekdayLabels: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+    topWeekday: 0,
+    topWeekdayName: 'Monday',
+    topDayAmount: 5,
+    weeks: [[{ day: 1, amount: 5 }, { day: 2, amount: null }, null, null, null, null, null]],
+  },
+  {
+    kind: 'category_trends',
+    total: 5,
+    monthLabel: 'November',
+    monthLabels: ['Oct', 'Nov'],
+    rows: [{ name: 'a', points: [1, 5], latest: 5, changePct: 400 }],
+  },
+  {
+    kind: 'upcoming_charges',
+    total: 5,
+    rows: [{ date: '2026-12-01', dateLabel: '1 Dec', name: 'a', amount: 5, source: 'subscription' }],
+    moreCount: 0,
+  },
+  {
+    kind: 'member_split',
+    title: 'Nov',
+    total: 5,
+    rows: [{ name: 'a', amount: 5, pct: 100 }],
+  },
+  {
+    kind: 'goals_debts',
+    goals: [{ name: 'g', current: 1, target: 2, pct: 50 }],
+    debts: null,
+  },
 ];
 
 describe('buildChartSvg', () => {

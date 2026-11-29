@@ -4,13 +4,19 @@ import {
   ChartPickerButton,
   ChartSender,
   ChartSenderRegistry,
+  isGroupButtonId,
 } from '../../charts/chart-sender.registry';
 import { SlackClientService } from '../slack-client.service';
 import { t } from '../helpers/i18n';
+import { slackChartTarget } from './slack-target';
 
-/** Picker button ids are `<typeIdx>:<periodIdx>`; Slack action ids use `st_<typeIdx>_<periodIdx>`. */
+/**
+ * Picker button ids are `<typeIdx>:<periodIdx>` (or `g<groupIdx>:<typeIdx>:<periodIdx>`);
+ * Slack action ids use `st_<typeIdx>_<periodIdx>` / `sg_<groupIdx>_<typeIdx>_<periodIdx>`.
+ */
 export function slackPickerId(buttonId: string): string {
-  return `st_${buttonId.replace(':', '_')}`;
+  if (isGroupButtonId(buttonId)) return `sg_${buttonId.slice(1).replace(/:/g, '_')}`;
+  return `st_${buttonId.replace(/:/g, '_')}`;
 }
 
 /**
@@ -46,17 +52,32 @@ export class SlackChartSender implements ChartSender, OnModuleInit {
     await this.client.uploadFile(teamId, channelId, png, 'chart.png', caption);
     // The image is already delivered: a failed picker must not read as a failed chart.
     try {
-      await this.client.sendButtons(
-        teamId,
-        channelId,
-        t('chartsTitle', lang),
-        buttons.map((row) => row.map((b) => ({ id: slackPickerId(b.id), title: b.label })))
-      );
+      await this.postPicker(teamId, channelId, buttons, lang);
     } catch (err) {
       this.logger.warn(
         `stats picker failed after the image was sent: ${err instanceof Error ? err.message : err}`
       );
     }
+  }
+
+  /** A group switch posts a new picker message (Slack cannot re-draw an uploaded chart's buttons). */
+  async sendPicker(target: string, buttons: ChartPickerButton[][], lang?: string): Promise<void> {
+    const { teamId, channelId } = SlackChartSender.parseTarget(target);
+    await this.postPicker(teamId, channelId, buttons, lang);
+  }
+
+  private async postPicker(
+    teamId: string,
+    channelId: string,
+    buttons: ChartPickerButton[][],
+    lang?: string
+  ): Promise<void> {
+    await this.client.sendButtons(
+      teamId,
+      channelId,
+      t('chartsTitle', lang),
+      buttons.map((row) => row.map((b) => ({ id: slackPickerId(b.id), title: b.label })))
+    );
   }
 
   async sendText(target: string, text: string): Promise<void> {
@@ -65,7 +86,7 @@ export class SlackChartSender implements ChartSender, OnModuleInit {
   }
 
   static target(teamId: string, channelId: string): string {
-    return `${teamId}:${channelId}`;
+    return slackChartTarget(teamId, channelId);
   }
 
   private static parseTarget(target: string): { teamId: string; channelId: string } {

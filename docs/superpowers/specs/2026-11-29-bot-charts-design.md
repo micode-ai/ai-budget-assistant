@@ -231,3 +231,47 @@ New label keys in `chart-labels.ts` (11 locales): `incomeWord`, `expenseWord`, `
 ### Addendum fixes (review round 1)
 - `income_vs_expense`: the month's expense is not clamped before the net (a refund larger than the month's spend keeps its excess in the month net and the 6-month headline); only the drawn bar is `max(0, expense)`. The sub line is count-aware ("saved over N months" / "overspent over N months", `chartNetPeriod`, `Intl.PluralRules` forms in all 11 locales; the keys `savedOver`/`overspentOver` were replaced by the plural tables). Debt incomes count (the income `where` has no `isDebt`).
 - `top_merchants` and `by_category` share `rankedRows` (templates/theme.ts); with the "no merchant" sub line the rows start 10 px-units lower with a tighter pitch so 7 rows still clear the footer.
+
+## Addendum: charts 8–9 (Bot charts 3)
+
+Two more **Pro** chart kinds, appended to `ChartType` / `ChartData` / `CHART_TIER` (indexes 7 and 8; never reordered, so old `st:<ti>:<pi>` callbacks keep drawing the same chart).
+
+### 8. `spending_calendar`
+- One financial month as a day grid: weeks are rows, Monday first, 2–6 rows (a financial month can start mid-week, days outside the window are not drawn). `last_month` draws the previous month; every other period (including `custom`, `this_week`, `last_3_months`) maps to `this_month`.
+- Same spend rules as `spending_period`: `loadRange` (not deleted, not planned, not split receivable), refunds netted per day, FX with `fxApproximate` (a row with no rate is dropped, never summed unconverted). Split attribution is irrelevant (day totals).
+- **Only elapsed days**: the range query ends at today, a day after today has `amount: null` and is drawn as an empty outline (`fill="none"`, dashed-looking stroke), never as a zero-spend cell. A past day with no spend (or a net-negative day) is a dim cell (`data-level="0"`); a spend day is the style B gradient blended by `amount / maxDay`, with opacity `.35 + .65 * sqrt(t)`.
+- Headline = the long, localised name of the weekday with the largest summed spend (ties: earlier weekday), capitalised in the template; the sub line is `calendarSub` ("priciest weekday · top day {{amount}}"). The title is the localised month. The weekday is a nominative name rather than a "you spend most on Saturdays" sentence, to avoid per-locale plural/locative forms. `total` stays net (as in `spending_period`); only cells are clamped at 0. No spend in the month -> `no_data`.
+- Works at `encryptionTier` 1 (no names are read); tier >= 2 -> `encrypted_full`.
+- Data: `SpendingCalendarData { title, total, weekdayLabels, topWeekday, topWeekdayName, topDayAmount, weeks }`.
+
+### 9. `category_trends`
+- Ignores the period: the last 6 financial months ending with the running one (elapsed days only). Up to 6 parent categories ranked by their net spend over the drawn months (parent roll-up, split attribution and refund netting through `totalsByParentCategory`, as in `by_category`; non-positive totals are not ranked).
+- Months that ended before the account's first spend row are not drawn; fewer than 2 drawn months -> `no_data`.
+- Per row: a sparkline of the drawn months (scaled from the row's own minimum with a 20 % floor on the range, so a near-flat series stays flat), the latest month's amount and the change vs the average of the EARLIER drawn months (whole percent, `+18%`, `−5%` with U+2212; `null` — nothing drawn — when that average is 0). Headline = the latest month's total over all categories; the sub line `trendsSub` says the month is in progress ("listopad do dziś · vs wcześniejsza średnia"), because the latest month is partial.
+- Category names are encrypted at tier 1 -> `encrypted_names`; names go through `truncateLabel` in the template.
+- Data: `CategoryTrendsData { total, monthLabel, monthLabels, rows: { name, points, latest, changePct }[] }`.
+
+New label keys (11 locales): `calendarSub`, `trendsTitle`, `trendsSub`. Task 3 wires the pickers, the AI `show_chart` enum/description, the shared-types `ChartRequest` union and the bots.
+
+## Addendum: charts 10–12 (Bot charts 3)
+
+Three more **Pro** chart kinds, appended after `category_trends` (indexes 9, 10, 11; never reordered). A new refusal `not_shared` joins `ChartRefusal` (copy `chartRefusalNotShared` in all 11 locales, mapped in `refusalMessage`).
+
+### 10. `upcoming_charges`
+- Ignores the period: the next 30 days (exactly 30 days: today through today + 29, in the user's timezone) of tracked subscriptions and recurring-expense series. Selection is the ONE shared loader `loadUpcomingObligations` (common/utils/upcoming-obligations.ts, also used by `SafeToSpendService`); date maths are the same helpers: active `UserSubscription` rows expanded with `subscriptionOccurrences`; the latest live instance per `recurringId` (not split receivable) expanded with `recurringOccurrences`. A weekly subscription therefore appears once per renewal. The window is built at UTC midnight (the dates are `@db.Date` values) and each occurrence is rounded to its nearest UTC day, so a server in a non-UTC timezone neither drops the last day nor shifts a date by DST drift. `SafeToSpendService` itself is unchanged.
+- Rows: date, name, amount in the user's currency, soonest first (ties: larger first), at most 7 drawn, then "+N more" (`moreRows`). The headline total covers EVERY charge, drawn or not. An amount with no exchange rate is dropped and flags `fxApproximate`. Nothing upcoming -> `no_data`.
+- Encryption: recurring names are expense `description`s (tier-1 encrypted), so `encryptionTier == 1` -> `encrypted_names` for the whole chart (subscription names alone are not encrypted, but a half-drawn timeline would be misleading).
+- Data: `UpcomingChargesData { total, rows: { date, dateLabel, name, amount, source }[], moreCount }`.
+
+### 11. `member_split`
+- Spend per member for the chosen period (same window and spend rules as `by_category`; `loadRange` takes `withUser`, which adds `userId` to the select and to the refund's original expense). A refund nets against the payer of its original expense (`totalsByMember`; `loadRefundsInRange` now also selects `refundOfExpense.userId`).
+- Only `shared` / `business` / `trip` accounts with at least 2 members; anything else (including a personal account, checked BEFORE any expense read) is `not_shared`, never a one-bar chart. Viewers, editors and owners all count. Departed members and payer-less rows merge into ONE "Former member" bar (`unnamedMember`); a current member with a blank name falls back to "Unnamed". The headline is the netted sum of all members clamped once at 0. Up to 6 members plus "Other"; percentages are the largest-remainder integers of `topWithOther`. No spend -> `no_data`.
+- Member names are user names, not encrypted: draws at tier 1 (tier >= 2 -> `encrypted_full`).
+- Data: `MemberSplitData { title, total, rows: { name, amount, pct }[] }`.
+
+### 12. `goals_debts`
+- Ignores the period. Two blocks on one image, each omitted when empty. Goals: active `SavingsGoal` rows by deadline, at most 4, name, current / target in the user's currency, a % bar whose percent AND width are capped at 100 (a goal at 120% draws a full bar and "100%"). Debts: `DebtsService.getDebtSummary` (remaining = amount - repayments, exactly as the debt summary), so a fully repaid debt (remaining 0) is neither listed nor counted; totals of lent vs borrowed remaining and the top 3 counterparties by remaining (same name + direction merged). FX per row with `fxApproximate`. Neither block -> `no_data`.
+- Encryption: `debtContactName` is tier-1 encrypted, so `encryptionTier == 1` -> `encrypted_names` for the whole chart (chosen for consistency with `upcoming_charges` rather than drawing debts without names; goal names are not encrypted but a goals-only image on an account that has debts would silently under-report).
+- Data: `GoalsDebtsData { goals: { name, current, target, pct }[], debts: { lentRemaining, borrowedRemaining, top: { name, remaining, direction }[] } | null }`.
+
+Both blocks of the image use whole currency units. New label keys (11 locales): `unnamedDebt`, `upcomingTitle`, `upcomingSub`, `moreRows`, `memberTitle`, `unnamedMember`, `goalsDebtsTitle`, `goalsBlock`, `debtsBlock`, `lentLabel`, `borrowedLabel`. `ChartsModule` now imports `DebtsModule`.

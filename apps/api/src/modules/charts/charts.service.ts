@@ -11,6 +11,22 @@ import { signedAmount } from './templates/income-vs-expense.svg';
 import type { ChartData, ChartRefusal, ChartRequest, ChartType } from './chart-types';
 
 /** Minimum tier needed per chart. `business` counts as `pro`. */
+const PERIOD_IGNORED: readonly string[] = [
+  'month_vs_month',
+  'safe_to_spend',
+  'income_vs_expense',
+  'category_trends',
+  'upcoming_charges',
+  'goals_debts',
+];
+
+/** Period part of the cache key: charts that ignore the period share one entry; the calendar maps other periods to this_month. */
+export function cachePeriod(req: ChartRequest): string {
+  if (PERIOD_IGNORED.includes(req.type)) return 'any';
+  if (req.type === 'spending_calendar') return req.period === 'last_month' ? 'last_month' : 'this_month';
+  return req.period;
+}
+
 export const CHART_TIER: Record<ChartType, 'free' | 'pro'> = {
   spending_period: 'free',
   month_vs_month: 'pro',
@@ -19,6 +35,11 @@ export const CHART_TIER: Record<ChartType, 'free' | 'pro'> = {
   safe_to_spend: 'pro',
   income_vs_expense: 'pro',
   top_merchants: 'pro',
+  spending_calendar: 'pro',
+  category_trends: 'pro',
+  upcoming_charges: 'pro',
+  member_split: 'pro',
+  goals_debts: 'pro',
 };
 
 export type ChartOutcome =
@@ -64,6 +85,8 @@ function captionFor(data: ChartData, currency: string, lang: string): string {
     case 'spending_period':
     case 'by_category':
     case 'top_merchants':
+    case 'spending_calendar':
+    case 'member_split':
       return `${data.title} · ${m(data.total)}`;
     case 'month_vs_month':
       return `${data.currentLabel} · ${m(data.currentTotal)}`;
@@ -71,6 +94,12 @@ function captionFor(data: ChartData, currency: string, lang: string): string {
       return chartLabel(lang, 'budgetsTitle');
     case 'income_vs_expense':
       return `${chartLabel(lang, 'incomeVsExpenseTitle')} · ${signedAmount(data.net, m)} · ${chartNetPeriod(lang, data.net >= 0, data.months.length)}`;
+    case 'category_trends':
+      return `${chartLabel(lang, 'trendsTitle')} · ${m(data.total)}`;
+    case 'upcoming_charges':
+      return `${chartLabel(lang, 'upcomingTitle')} · ${m(data.total)}`;
+    case 'goals_debts':
+      return chartLabel(lang, 'goalsDebtsTitle');
     case 'safe_to_spend':
       return `${chartLabel(lang, 'safeTitle')} · ${m(data.spendable)}`;
   }
@@ -118,9 +147,10 @@ export class ChartsService {
     const lang = user.language;
     // Timezone is in the key: relative periods depend on it and shared-account members may differ.
     const tz = user.timezone.replace(/:/g, '_');
+    const keyPeriod = cachePeriod(req);
     const key =
-      `chart:${accountId}:${currency}:${lang}:${tz}:${req.type}:${req.period}` +
-      (req.period === 'custom' ? `:${req.startDate}:${req.endDate}` : '');
+      `chart:${accountId}:${currency}:${lang}:${tz}:${req.type}:${keyPeriod}` +
+      (keyPeriod === 'custom' ? `:${req.startDate}:${req.endDate}` : '');
 
     const hit = await this.cache.get<string>(key);
     if (hit) {

@@ -112,6 +112,15 @@ Bitte den Bot um ein Bild deiner Ausgaben. Sende `/stats` in Telegram (oder `sta
 | Sicher ausgebbar | Pro |
 | Einnahmen und Ausgaben (6 Monate) | Pro |
 | Top-Händler | Pro |
+| Ausgabenkalender (ein Monat als Tagesraster) | Pro |
+| Kategorietrends (letzte 6 Monate) | Pro |
+| Anstehende Zahlungen (nächste 30 Tage) | Pro |
+| Nach Mitglied (gemeinsame Konten) | Pro |
+| Ziele und Schulden | Pro |
+
+Die Diagrammauswahl ist gruppiert: **Ausgaben**, **Budget & Geld** und **Familie & Ziele**. Unter einem Diagramm siehst du die Diagramme seiner Gruppe und drei Gruppentasten; tippe auf eine Gruppe, um zu wechseln — das Diagramm bleibt auf dem Bildschirm und der Zeitraum bleibt ausgewählt.
+
+Hinweise: Der Ausgabenkalender zeigt einen Monat (diesen oder den letzten), zukünftige Tage bleiben leer. Kategorietrends, anstehende Zahlungen sowie Ziele und Schulden ignorieren den Zeitraum. „Nach Mitglied“ funktioniert nur bei gemeinsamen, Business- und Reisekonten mit mindestens zwei Mitgliedern. Bei der mittleren Verschlüsselungsstufe sind Kategorietrends, anstehende Zahlungen sowie Ziele und Schulden ebenfalls nicht verfügbar.
 
 **Zeiträume:** diese Woche, dieser Monat, letzter Monat, letzte 3 Monate. Ein eigener Datumsbereich ist eine Pro-Funktion: Frage im Chat danach, z. B. „zeig meine Ausgaben vom 1. bis 20. Oktober“.
 

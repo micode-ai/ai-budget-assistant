@@ -39,7 +39,9 @@ describe('StatsHandler', () => {
     expect(extra.parse_mode).toBe('HTML');
     expect(extra.reply_markup.inline_keyboard).toHaveLength(3);
     expect(extra.reply_markup.inline_keyboard[0][0].callback_data).toBe('st:0:1');
-    expect(extra.reply_markup.inline_keyboard[0][1].text).toContain('🔒');
+    expect(extra.reply_markup.inline_keyboard[1].map((b: any) => b.callback_data)).toEqual(['sg:0:0:1', 'sg:1:0:1', 'sg:2:0:1']);
+    for (const b of extra.reply_markup.inline_keyboard.flat()) expect(Buffer.byteLength(b.callback_data)).toBeLessThanOrEqual(64);
+    expect(extra.reply_markup.inline_keyboard[0][2].text).toContain('🔒');
   });
 
   it('a failed tier lookup still sends the chart, drawing locks as free', async () => {
@@ -49,7 +51,7 @@ describe('StatsHandler', () => {
     await handler.handle(ctx as never);
     expect(ctx.replyWithPhoto).toHaveBeenCalledTimes(1);
     expect(ctx.reply).not.toHaveBeenCalled();
-    expect(ctx.replyWithPhoto.mock.calls[0][1].reply_markup.inline_keyboard[0][1].text).toContain('🔒');
+    expect(ctx.replyWithPhoto.mock.calls[0][1].reply_markup.inline_keyboard[0][2].text).toContain('🔒');
   });
 
   it('sends the caption HTML-escaped (photo and edit)', async () => {
@@ -130,5 +132,61 @@ describe('StatsHandler', () => {
     await handler.handleCallback(ctx as never, '9:9');
     expect(charts.getChart).not.toHaveBeenCalled();
     expect(ctx.answerCbQuery).toHaveBeenCalled();
+  });
+
+  it('an old st: callback maps to the same chart as before the grouping', async () => {
+    const { handler, charts } = make();
+    for (const [ti, type] of [[3, 'budgets'], [4, 'safe_to_spend'], [5, 'income_vs_expense'], [6, 'top_merchants'], [7, 'spending_calendar']] as const) {
+      const ctx = makeCtx({ data: `st:${ti}:1` });
+      await handler.handleCallback(ctx as never, `${ti}:1`);
+      expect(charts.getChart).toHaveBeenLastCalledWith('u1', 'a1', { type, period: 'this_month' });
+    }
+  });
+
+  it('a group tap re-renders only the keyboard for that group, keeping chart and period', async () => {
+    const { handler, charts } = make();
+    const ctx = makeCtx({ data: 'sg:2:2:3' }) as any;
+    ctx.editMessageReplyMarkup = jest.fn().mockResolvedValue(undefined);
+    await handler.handleGroupCallback(ctx, '2:2:3');
+    expect(charts.getChart).not.toHaveBeenCalled();
+    const markup = ctx.editMessageReplyMarkup.mock.calls[0][0];
+    expect(markup.inline_keyboard[0].map((b: any) => b.callback_data)).toEqual(['st:10:3', 'st:11:3']);
+    expect(markup.inline_keyboard[1][2].text.startsWith('✓')).toBe(true);
+    expect(markup.inline_keyboard[2][3].text.startsWith('✓')).toBe(true);
+    expect(ctx.replyWithPhoto).not.toHaveBeenCalled();
+    expect(ctx.answerCbQuery).toHaveBeenCalled();
+  });
+
+  it('a group tap whose edit fails sends a fresh picker message, not an error', async () => {
+    const { handler, charts } = make();
+    const ctx = makeCtx({ data: 'sg:1:2:1' }) as any;
+    ctx.editMessageReplyMarkup = jest.fn().mockRejectedValue(new Error('message to edit not found'));
+    await handler.handleGroupCallback(ctx, '1:2:1');
+    expect(charts.getChart).toHaveBeenCalledWith('u1', 'a1', { type: 'by_category', period: 'this_month' });
+    expect(ctx.replyWithPhoto).toHaveBeenCalledTimes(1);
+    const markup = ctx.replyWithPhoto.mock.calls[0][1].reply_markup;
+    expect(markup.inline_keyboard[0].map((b: any) => b.callback_data)).toEqual(['st:1:1', 'st:5:1', 'st:3:1', 'st:4:1', 'st:9:1']);
+    expect(ctx.reply).not.toHaveBeenCalled();
+  });
+
+  it('tapping the already-shown group (message is not modified) is a no-op, no new photo, no render', async () => {
+    const { handler, charts } = make();
+    const ctx = makeCtx({ data: 'sg:0:0:1' }) as any;
+    ctx.editMessageReplyMarkup = jest
+      .fn()
+      .mockRejectedValue(new Error('400: Bad Request: message is not modified: specified new message content and reply markup are exactly the same'));
+    await handler.handleGroupCallback(ctx, '0:0:1');
+    expect(ctx.replyWithPhoto).not.toHaveBeenCalled();
+    expect(charts.getChart).not.toHaveBeenCalled();
+    expect(ctx.reply).not.toHaveBeenCalled();
+  });
+
+  it('ignores a malformed group payload', async () => {
+    const { handler, charts } = make();
+    const ctx = makeCtx({ data: 'sg:9:0:0' }) as any;
+    ctx.editMessageReplyMarkup = jest.fn();
+    await handler.handleGroupCallback(ctx, '9:0:0');
+    expect(ctx.editMessageReplyMarkup).not.toHaveBeenCalled();
+    expect(charts.getChart).not.toHaveBeenCalled();
   });
 });

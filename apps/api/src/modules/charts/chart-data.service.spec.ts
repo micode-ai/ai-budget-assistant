@@ -12,9 +12,16 @@ function make(
     sts?: any;
     budgets?: any[];
     progress?: any;
+    subscriptions?: any[];
+    recurring?: any[];
+    accountType?: string;
+    members?: any[];
+    goals?: any[];
+    debtSummary?: any;
   } = {}
 ) {
   const expenseFindMany = jest.fn(async (args: any) => {
+    if (args.where.isRecurring) return opts.recurring ?? [];
     const { gte, lte } = args.where.date;
     return (opts.expenses ?? []).filter((e) => e.date >= gte && e.date <= lte);
   });
@@ -39,6 +46,13 @@ function make(
       }),
     },
     category: { findMany: jest.fn(async () => opts.categories ?? []) },
+    userSubscription: { findMany: jest.fn(async () => opts.subscriptions ?? []) },
+    account: { findUnique: jest.fn(async () => ({ type: opts.accountType ?? 'personal' })) },
+    accountMember: { findMany: jest.fn(async () => opts.members ?? []) },
+    savingsGoal: { findMany: jest.fn(async () => opts.goals ?? []) },
+  };
+  const debts: any = {
+    getDebtSummary: jest.fn(async () => opts.debtSummary ?? { lent: [], borrowed: [] }),
   };
   const budgets: any = {
     getAccountAnchorDay: jest.fn(async () => null),
@@ -48,7 +62,7 @@ function make(
   const sts: any = { compute: jest.fn(async () => opts.sts) };
   const fx: any = { getRates: jest.fn(async () => ({ rates: { PLN: 1, EUR: 0.25 } })) };
   return {
-    svc: new ChartDataService(prisma, budgets, sts, fx),
+    svc: new ChartDataService(prisma, budgets, sts, fx, debts),
     prisma,
     budgets,
     sts,
@@ -97,6 +111,11 @@ describe('ChartDataService', () => {
     'safe_to_spend',
     'income_vs_expense',
     'top_merchants',
+    'spending_calendar',
+    'category_trends',
+    'upcoming_charges',
+    'member_split',
+    'goals_debts',
   ] as const)('encryptionTier 2 refuses %s with encrypted_full', async (type) => {
     const { svc, prisma } = make();
     await expect(svc.load({ ...base, encryptionTier: 2, req: req(type) })).resolves.toEqual({
@@ -722,5 +741,657 @@ describe('ChartDataService top_merchants', () => {
     const { svc } = make({ expenses: [mexp('e1', '2026-11-02', 10, '🍕 Pizza')] });
     const r: any = await svc.load({ ...base, req: req('top_merchants') });
     expect(r.data.rows[0].name).toBe('🍕 Pizza');
+  });
+});
+
+describe('ChartDataService spending_calendar', () => {
+  beforeEach(() => {
+    jest.useFakeTimers().setSystemTime(NOW); // Sunday 2026-11-15
+  });
+  afterEach(() => jest.useRealTimers());
+
+  const cells = (r: any) =>
+    r.data.weeks.flat().filter(Boolean) as { day: number; amount: number | null }[];
+
+  it('lays the month out as Monday-first weeks; days outside the month are null', async () => {
+    const { svc } = make({ expenses: [exp('e1', '2026-11-01', 10), exp('e2', '2026-11-02', 20)] });
+    const r: any = await svc.load({ ...base, req: req('spending_calendar') });
+    expect(r.data.kind).toBe('spending_calendar');
+    // 1 Nov 2026 is a Sunday: week 1 holds only that day, in the last column.
+    expect(r.data.weeks[0].slice(0, 6)).toEqual([null, null, null, null, null, null]);
+    expect(r.data.weeks[0][6]).toMatchObject({ day: 1, amount: 10 });
+    expect(r.data.weeks[1][0]).toMatchObject({ day: 2, amount: 20 });
+    expect(r.data.weeks).toHaveLength(6); // Sun 1st .. Mon 30th
+    expect(r.data.total).toBe(30);
+    expect(r.data.title).toMatch(/November 2026/);
+  });
+
+  it('never gives a future day an amount: days after today are null, not 0', async () => {
+    const { svc } = make({ expenses: [exp('e1', '2026-11-03', 10)] });
+    const r: any = await svc.load({ ...base, req: req('spending_calendar') });
+    const list = cells(r);
+    expect(list).toHaveLength(30);
+    for (const c of list) {
+      if (c.day <= 15) expect(typeof c.amount).toBe('number');
+      else expect(c.amount).toBeNull();
+    }
+    expect(list.find((c) => c.day === 15)!.amount).toBe(0);
+  });
+
+  it('does not read or count a row dated after today', async () => {
+    const { svc, expenseFindMany } = make({
+      expenses: [exp('e1', '2026-11-03', 10), exp('e2', '2026-11-20', 500)],
+    });
+    const r: any = await svc.load({ ...base, req: req('spending_calendar') });
+    expect(r.data.total).toBe(10);
+    expect(expenseFindMany.mock.calls[0][0].where.date.lte).toEqual(
+      new Date('2026-11-15T00:00:00Z')
+    );
+  });
+
+  it('last_month is fully elapsed (no null cells); other periods map to this_month', async () => {
+    const { svc } = make({ expenses: [exp('e1', '2026-10-31', 10), exp('e2', '2026-11-03', 5)] });
+    const last: any = await svc.load({ ...base, req: req('spending_calendar', 'last_month') });
+    expect(cells(last)).toHaveLength(31);
+    expect(cells(last).every((c) => c.amount !== null)).toBe(true);
+    expect(last.data.total).toBe(10);
+    const three: any = await svc.load({ ...base, req: req('spending_calendar', 'last_3_months') });
+    expect(three.data.total).toBe(5);
+    expect(cells(three)).toHaveLength(30);
+  });
+
+  it('picks the weekday with the most spend and the single top day', async () => {
+    // 2026-11-07 and 2026-11-14 are Saturdays, 2026-11-09 a Monday.
+    const { svc } = make({
+      expenses: [
+        exp('e1', '2026-11-07', 40),
+        exp('e2', '2026-11-14', 30),
+        exp('e3', '2026-11-09', 60),
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('spending_calendar') });
+    expect(r.data.topWeekday).toBe(5); // Monday = 0
+    expect(r.data.topWeekdayName).toBe('Saturday');
+    expect(r.data.topDayAmount).toBe(60);
+    expect(r.data.weekdayLabels).toHaveLength(7);
+    expect(r.data.weekdayLabels[0]).toMatch(/^Mon/);
+  });
+
+  it('ranks the weekday by average per occurrence, not by sum', async () => {
+    // Elapsed Sundays: 1, 8, 15 (3x); Mondays: 2, 9 (2x). Sunday sum 90 (avg 30) beats Monday sum 70 (avg 35) only by sum.
+    const { svc } = make({ expenses: [exp('e1', '2026-11-08', 90), exp('e2', '2026-11-09', 70)] });
+    const r: any = await svc.load({ ...base, req: req('spending_calendar') });
+    expect(r.data.topWeekday).toBe(0);
+    expect(r.data.topWeekdayName).toBe('Monday');
+  });
+
+  it('nets refunds per day and a net-negative day is not drawn as spend', async () => {
+    const { svc } = make({
+      expenses: [exp('e1', '2026-11-02', 100), exp('e2', '2026-11-03', 10)],
+      refunds: [
+        {
+          amount: 30,
+          currencyCode: 'PLN',
+          date: new Date('2026-11-02T00:00:00Z'),
+          refundOfExpense: null,
+        },
+        {
+          amount: 25,
+          currencyCode: 'PLN',
+          date: new Date('2026-11-03T00:00:00Z'),
+          refundOfExpense: null,
+        },
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('spending_calendar') });
+    const byDay = new Map(cells(r).map((c) => [c.day, c.amount]));
+    expect(byDay.get(2)).toBe(70);
+    expect(byDay.get(3)).toBe(0);
+    expect(r.data.total).toBe(55); // the total stays net (as in spending_period); only the cell is clamped
+  });
+
+  it('no spend in the month -> no_data (also when the only rows lack an exchange rate)', async () => {
+    await expect(make().svc.load({ ...base, req: req('spending_calendar') })).resolves.toEqual({
+      refusal: 'no_data',
+    });
+    const { svc } = make({ expenses: [exp('e1', '2026-11-02', 50, null, 'GBP')] });
+    await expect(svc.load({ ...base, req: req('spending_calendar') })).resolves.toEqual({
+      refusal: 'no_data',
+    });
+  });
+
+  it('flags fxApproximate and converts a known currency', async () => {
+    const { svc } = make({
+      expenses: [exp('e1', '2026-11-02', 10, null, 'EUR'), exp('e2', '2026-11-03', 5, null, 'GBP')],
+    });
+    const r: any = await svc.load({ ...base, req: req('spending_calendar') });
+    expect(r.fxApproximate).toBe(true);
+    expect(r.data.total).toBe(40); // 10 EUR at 0.25 -> rate PLN->EUR 0.25 means 1 EUR = 4 PLN
+  });
+
+  it('works at encryptionTier 1 (no names are drawn), is refused at tier 2', async () => {
+    const { svc } = make({ expenses: [exp('e1', '2026-11-02', 10)] });
+    const ok: any = await svc.load({ ...base, encryptionTier: 1, req: req('spending_calendar') });
+    expect(ok.data.kind).toBe('spending_calendar');
+    await expect(
+      svc.load({ ...base, encryptionTier: 2, req: req('spending_calendar') })
+    ).resolves.toEqual({ refusal: 'encrypted_full' });
+  });
+});
+
+describe('ChartDataService category_trends', () => {
+  beforeEach(() => {
+    jest.useFakeTimers().setSystemTime(NOW);
+  });
+  afterEach(() => jest.useRealTimers());
+
+  const cats = [
+    { id: 'food', name: 'Food', parentId: null },
+    { id: 'shop', name: 'Groceries', parentId: 'food' },
+    { id: 'car', name: 'Car', parentId: null },
+    { id: 'fun', name: 'Fun', parentId: null },
+  ];
+
+  it('is refused at encryptionTier 1 with encrypted_names, before any query', async () => {
+    const { svc, expenseFindMany } = make({
+      expenses: [exp('e1', '2026-11-05', 40, 'food')],
+      categories: cats,
+    });
+    await expect(
+      svc.load({ ...base, encryptionTier: 1, req: req('category_trends') })
+    ).resolves.toEqual({ refusal: 'encrypted_names' });
+    expect(expenseFindMany).not.toHaveBeenCalled();
+  });
+
+  it('draws 6 points per category, latest amount and change vs the earlier average', async () => {
+    const { svc } = make({
+      categories: cats,
+      expenses: [
+        exp('a1', '2026-06-10', 50, 'car'),
+        exp('a2', '2026-07-10', 100, 'food'),
+        exp('a3', '2026-08-10', 100, 'food'),
+        exp('a4', '2026-09-10', 100, 'food'),
+        exp('a5', '2026-10-10', 100, 'food'),
+        exp('a6', '2026-11-10', 118, 'shop'), // child rolls into Food
+        exp('a7', '2026-11-11', 20, 'car'),
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('category_trends') });
+    expect(r.data.kind).toBe('category_trends');
+    expect(r.data.monthLabels).toEqual(['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']);
+    const food = r.data.rows.find((x: any) => x.name === 'Food');
+    expect(food.points).toEqual([0, 100, 100, 100, 100, 118]);
+    expect(food.latest).toBe(118);
+    // earlier months Jun..Oct average 80 -> +48%
+    expect(food.changePct).toBe(48);
+    const car = r.data.rows.find((x: any) => x.name === 'Car');
+    expect(car.points).toEqual([50, 0, 0, 0, 0, 20]);
+    expect(car.changePct).toBe(100); // avg 10 -> 20
+    expect(r.data.rows[0].name).toBe('Food'); // ranked by total over the window
+    expect(r.data.total).toBe(138);
+  });
+
+  it('a steady spender mid-month reads ~0%: the running month is compared with the earlier months same elapsed days', async () => {
+    // Today is the 15th. Every month: 50 on the 5th and 50 on the 25th. November so far: only the 5th.
+    const e: any[] = [];
+    for (const m of ['06', '07', '08', '09', '10', '11']) {
+      e.push(exp(`a${m}`, `2026-${m}-05`, 50, 'food'));
+      if (m !== '11') e.push(exp(`b${m}`, `2026-${m}-25`, 50, 'food'));
+    }
+    const { svc } = make({ categories: cats, expenses: e });
+    const r: any = await svc.load({ ...base, req: req('category_trends') });
+    const food = r.data.rows[0];
+    expect(food.points).toEqual([100, 100, 100, 100, 100, 50]); // earlier points stay full months
+    expect(food.latest).toBe(50);
+    expect(food.changePct).toBe(0);
+  });
+
+  it('keeps at most 6 categories', async () => {
+    const many = Array.from({ length: 8 }, (_, i) => ({
+      id: `c${i}`,
+      name: `Cat ${i}`,
+      parentId: null,
+    }));
+    const { svc } = make({
+      categories: many,
+      expenses: [
+        ...many.map((c, i) => exp(`o${i}`, '2026-10-05', 10 + i, c.id)),
+        ...many.map((c, i) => exp(`n${i}`, '2026-11-05', 10 + i, c.id)),
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('category_trends') });
+    expect(r.data.rows).toHaveLength(6);
+    expect(r.data.rows[0].name).toBe('Cat 7');
+  });
+
+  it('only one month of history -> no_data', async () => {
+    const { svc } = make({ categories: cats, expenses: [exp('e1', '2026-11-05', 40, 'food')] });
+    await expect(svc.load({ ...base, req: req('category_trends') })).resolves.toEqual({
+      refusal: 'no_data',
+    });
+  });
+
+  it('a category with no earlier spend has a null change, not a division by zero', async () => {
+    const { svc } = make({
+      categories: cats,
+      expenses: [exp('e1', '2026-10-05', 40, 'food'), exp('e2', '2026-11-05', 30, 'fun')],
+    });
+    const r: any = await svc.load({ ...base, req: req('category_trends') });
+    expect(r.data.rows.find((x: any) => x.name === 'Fun').changePct).toBeNull();
+    expect(r.data.rows.find((x: any) => x.name === 'Food').changePct).toBe(-100);
+  });
+
+  it('ignores the period, nets refunds, and flags an unconvertible currency', async () => {
+    const { svc } = make({
+      categories: cats,
+      expenses: [
+        exp('e1', '2026-10-05', 40, 'food'),
+        exp('e2', '2026-11-05', 100, 'food'),
+        exp('e3', '2026-11-06', 900, 'food', 'GBP'),
+      ],
+      refunds: [
+        {
+          amount: 10,
+          currencyCode: 'PLN',
+          date: new Date('2026-11-07T00:00:00Z'),
+          refundOfExpense: {
+            id: 'e2',
+            amount: 100,
+            currencyCode: 'PLN',
+            categoryId: 'food',
+            categorySplits: [],
+          },
+        },
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('category_trends', 'last_3_months') });
+    expect(r.fxApproximate).toBe(true);
+    expect(r.data.rows[0].latest).toBe(90);
+  });
+
+  it('does not read anything dated after today', async () => {
+    const { svc, expenseFindMany } = make({
+      categories: cats,
+      expenses: [
+        exp('e1', '2026-10-05', 40, 'food'),
+        exp('e2', '2026-11-05', 30, 'food'),
+        exp('e3', '2026-11-25', 999, 'food'),
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('category_trends') });
+    expect(r.data.rows[0].latest).toBe(30);
+    expect(expenseFindMany.mock.calls[0][0].where.date.lte).toEqual(
+      new Date('2026-11-15T00:00:00Z')
+    );
+  });
+});
+
+describe('upcoming_charges', () => {
+  beforeEach(() => jest.useFakeTimers().setSystemTime(NOW));
+  afterEach(() => jest.useRealTimers());
+  const sub = (o: any = {}) => ({
+    name: 'Netflix',
+    amount: 50,
+    currencyCode: 'PLN',
+    billingCycle: 'monthly',
+    nextRenewalDate: new Date('2026-11-20T00:00:00Z'),
+    ...o,
+  });
+
+  it('lists a weekly subscription once per renewal with the right dates, total over all of them', async () => {
+    const { svc } = make({
+      subscriptions: [
+        sub({
+          name: 'Gym',
+          amount: 10,
+          billingCycle: 'weekly',
+          nextRenewalDate: new Date('2026-11-17T00:00:00Z'),
+        }),
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('upcoming_charges') });
+    // 17, 24 Nov, 1, 8 Dec: the window is exactly 30 days (15 Nov .. 14 Dec), so 15 Dec is out
+    expect(r.data.kind).toBe('upcoming_charges');
+    expect(r.data.rows.map((x: any) => x.date)).toEqual([
+      '2026-11-17',
+      '2026-11-24',
+      '2026-12-01',
+      '2026-12-08',
+    ]);
+    expect(r.data.total).toBe(40);
+    expect(
+      r.data.rows.every((x: any) => x.name === 'Gym' && x.source === 'subscription')
+    ).toBe(true);
+  });
+
+  it('adds recurring series from the latest instance (name = description), sorted by date', async () => {
+    const { svc } = make({
+      subscriptions: [sub()],
+      recurring: [
+        {
+          recurringId: 'r1',
+          recurringPeriod: 'monthly',
+          date: new Date('2026-11-01T00:00:00Z'),
+          amount: 2000,
+          currencyCode: 'PLN',
+          description: 'Rent',
+        },
+        {
+          recurringId: 'r1',
+          recurringPeriod: 'monthly',
+          date: new Date('2026-10-01T00:00:00Z'),
+          amount: 1900,
+          currencyCode: 'PLN',
+          description: 'Rent',
+        },
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('upcoming_charges') });
+    expect(r.data.rows.map((x: any) => [x.date, x.name, x.source])).toEqual([
+      ['2026-11-20', 'Netflix', 'subscription'],
+      ['2026-12-01', 'Rent', 'recurring'],
+    ]);
+    expect(r.data.total).toBe(2050);
+  });
+
+  it('shows at most 7 rows and counts the rest in moreCount; the total covers all of them', async () => {
+    const weekly = (name: string) =>
+      sub({
+        name,
+        amount: 1,
+        billingCycle: 'weekly',
+        nextRenewalDate: new Date('2026-11-16T00:00:00Z'),
+      });
+    const { svc } = make({ subscriptions: [weekly('A'), weekly('B')] });
+    const r: any = await svc.load({ ...base, req: req('upcoming_charges') });
+    // 16, 23, 30 Nov, 7, 14 Dec = 5 each -> 10
+    expect(r.data.rows).toHaveLength(7);
+    expect(r.data.moreCount).toBe(3);
+    expect(r.data.total).toBe(10);
+  });
+
+  it('the window is 30 days, not 31: a charge on day 31 is left out, day 30 is in', async () => {
+    const { svc } = make({
+      subscriptions: [
+        sub({ name: 'In', nextRenewalDate: new Date('2026-12-14T00:00:00Z') }),
+        sub({ name: 'Out', nextRenewalDate: new Date('2026-12-15T00:00:00Z') }),
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('upcoming_charges') });
+    expect(r.data.rows.map((x: any) => x.name)).toEqual(['In']);
+  });
+
+  it('converts foreign currency, flags and drops an unknown rate, ignores the period', async () => {
+    const { svc } = make({
+      subscriptions: [
+        sub({ amount: 10, currencyCode: 'EUR' }),
+        sub({ name: 'X', currencyCode: 'XYZ' }),
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('upcoming_charges', 'last_3_months') });
+    expect(r.fxApproximate).toBe(true);
+    expect(r.data.rows).toHaveLength(1);
+    expect(r.data.total).toBe(40);
+  });
+
+  it('nothing upcoming -> no_data', async () => {
+    const { svc } = make();
+    await expect(svc.load({ ...base, req: req('upcoming_charges') })).resolves.toEqual({
+      refusal: 'no_data',
+    });
+  });
+
+  it('refuses encrypted_names at tier 1 (recurring descriptions are tier-1 encrypted)', async () => {
+    const { svc } = make({ subscriptions: [sub()] });
+    await expect(
+      svc.load({ ...base, encryptionTier: 1, req: req('upcoming_charges') })
+    ).resolves.toEqual({ refusal: 'encrypted_names' });
+  });
+});
+
+describe('member_split', () => {
+  beforeEach(() => jest.useFakeTimers().setSystemTime(NOW));
+  afterEach(() => jest.useRealTimers());
+  const members = [
+    { userId: 'a', user: { name: 'Michał' } },
+    { userId: 'b', user: { name: 'Anna' } },
+  ];
+  const e = (id: string, date: string, amount: number, userId: string | null) => ({
+    ...exp(id, date, amount),
+    userId,
+  });
+
+  it('a personal account gets not_shared (no one-bar chart), before any expense read', async () => {
+    const { svc, prisma } = make({
+      accountType: 'personal',
+      members: [members[0]],
+      expenses: [e('e1', '2026-11-05', 10, 'a')],
+    });
+    await expect(svc.load({ ...base, req: req('member_split') })).resolves.toEqual({
+      refusal: 'not_shared',
+    });
+    expect(prisma.expense.findMany).not.toHaveBeenCalled();
+  });
+
+  it('a shared account with a single member also gets not_shared', async () => {
+    const { svc } = make({ accountType: 'shared', members: [members[0]] });
+    await expect(svc.load({ ...base, req: req('member_split') })).resolves.toEqual({
+      refusal: 'not_shared',
+    });
+  });
+
+  it.each(['shared', 'business', 'trip'])(
+    '%s account with 2 members draws per-member spend',
+    async (accountType) => {
+      const { svc } = make({
+        accountType,
+        members,
+        expenses: [
+          e('e1', '2026-11-05', 60, 'a'),
+          e('e2', '2026-11-06', 30, 'b'),
+          e('e3', '2026-11-07', 10, 'b'),
+        ],
+      });
+      const r: any = await svc.load({ ...base, req: req('member_split') });
+      expect(r.data.kind).toBe('member_split');
+      expect(r.data.total).toBe(100);
+      expect(r.data.rows).toEqual([
+        { name: 'Michał', amount: 60, pct: 60 },
+        { name: 'Anna', amount: 40, pct: 40 },
+      ]);
+    }
+  );
+
+  it('a payer who left the account is drawn under the former-member label', async () => {
+    const { svc } = make({
+      accountType: 'shared',
+      members,
+      expenses: [e('e1', '2026-11-05', 60, 'a'), e('e2', '2026-11-06', 30, 'gone')],
+    });
+    const r: any = await svc.load({ ...base, req: req('member_split') });
+    expect(r.data.rows.map((x: any) => x.name)).toEqual(['Michał', 'Former member']);
+  });
+
+  it('no spend in the period -> no_data', async () => {
+    const { svc } = make({ accountType: 'shared', members });
+    await expect(svc.load({ ...base, req: req('member_split') })).resolves.toEqual({
+      refusal: 'no_data',
+    });
+  });
+
+  it('on a trip the payer is paidByUserId, not the member who logged the expense (refunds too)', async () => {
+    const { svc } = make({
+      accountType: 'trip',
+      members,
+      expenses: [
+        { ...e('e1', '2026-11-05', 80, 'a'), paidByUserId: 'b' },
+        { ...e('e2', '2026-11-06', 20, 'a'), paidByUserId: null },
+      ],
+      refunds: [
+        {
+          amount: 30,
+          currencyCode: 'PLN',
+          date: new Date('2026-11-07T00:00:00Z'),
+          refundOfExpense: {
+            id: 'e1',
+            amount: 80,
+            currencyCode: 'PLN',
+            categoryId: null,
+            userId: 'a',
+            paidByUserId: 'b',
+            categorySplits: [],
+          },
+        },
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('member_split') });
+    expect(r.data.rows).toEqual([
+      { name: 'Anna', amount: 50, pct: 71 },
+      { name: 'Michał', amount: 20, pct: 29 },
+    ]);
+  });
+
+  it('merges departed and payer-less rows into ONE former-member bar; a blank active name is not "Former member"', async () => {
+    const { svc } = make({
+      accountType: 'shared',
+      members: [members[0], { userId: 'b', user: { name: '  ' } }],
+      expenses: [
+        e('e1', '2026-11-05', 50, 'a'),
+        e('e2', '2026-11-06', 10, 'gone'),
+        e('e3', '2026-11-07', 15, null),
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('member_split') });
+    expect(r.data.rows.map((x: any) => [x.name, x.amount])).toEqual([
+      ['Michał', 50],
+      ['Former member', 25],
+    ]);
+    const blank = make({
+      accountType: 'shared',
+      members: [members[0], { userId: 'b', user: { name: '  ' } }],
+      expenses: [e('e1', '2026-11-05', 5, 'a'), e('e2', '2026-11-06', 9, 'b')],
+    });
+    const r2: any = await blank.svc.load({ ...base, req: req('member_split') });
+    expect(r2.data.rows[0].name).toBe('Unnamed');
+  });
+
+  it('the headline total is the netted sum of all members, not just the drawn rows', async () => {
+    const many = Array.from({ length: 9 }, (_, k) => ({ userId: `u${k}`, user: { name: `M${k}` } }));
+    const { svc } = make({
+      accountType: 'shared',
+      members: many,
+      expenses: many.map((m, k) => e(`x${k}`, '2026-11-05', 100 - k, m.userId)),
+    });
+    const r: any = await svc.load({ ...base, req: req('member_split') });
+    expect(r.data.total).toBe(864);
+    expect(r.data.rows.reduce((s: number, x: any) => s + x.amount, 0)).toBe(864);
+  });
+
+  it('draws at tier 1 (member names are not encrypted)', async () => {
+    const { svc } = make({
+      accountType: 'shared',
+      members,
+      expenses: [e('e1', '2026-11-05', 60, 'a')],
+    });
+    const r: any = await svc.load({ ...base, encryptionTier: 1, req: req('member_split') });
+    expect(r.data.kind).toBe('member_split');
+  });
+});
+
+describe('goals_debts', () => {
+  beforeEach(() => jest.useFakeTimers().setSystemTime(NOW));
+  afterEach(() => jest.useRealTimers());
+  const goal = (name: string, current: number, target: number, o: any = {}) => ({
+    name,
+    currentAmount: current,
+    targetAmount: target,
+    currencyCode: 'PLN',
+    deadline: new Date('2027-06-01T00:00:00Z'),
+    ...o,
+  });
+  const debt = (
+    type: 'lent' | 'borrowed',
+    contactName: string,
+    original: number,
+    remaining: number,
+    currencyCode = 'PLN'
+  ) => ({
+    type,
+    contactName,
+    originalAmount: original,
+    remainingAmount: remaining,
+    currencyCode,
+    status: remaining <= 0 ? 'paid' : 'active',
+  });
+
+  it('draws goals with the percent capped at 100 (a goal at 120%)', async () => {
+    const { svc } = make({ goals: [goal('Wakacje', 1200, 1000), goal('Auto', 500, 2000)] });
+    const r: any = await svc.load({ ...base, req: req('goals_debts') });
+    expect(r.data.kind).toBe('goals_debts');
+    expect(r.data.debts).toBeNull();
+    const pcts = Object.fromEntries(r.data.goals.map((g: any) => [g.name, g.pct]));
+    expect(pcts).toEqual({ Wakacje: 100, Auto: 25 });
+  });
+
+  it('caps goals at 4', async () => {
+    const { svc } = make({ goals: Array.from({ length: 7 }, (_, i) => goal(`G${i}`, 1, 10)) });
+    const r: any = await svc.load({ ...base, req: req('goals_debts') });
+    expect(r.data.goals).toHaveLength(4);
+  });
+
+  it('lists only open debts (a repaid one is neither listed nor counted), top 3, totals by direction', async () => {
+    const { svc } = make({
+      debtSummary: {
+        lent: [
+          debt('lent', 'Kuba', 1000, 700),
+          debt('lent', 'Paid', 500, 0),
+          debt('lent', 'Ewa', 200, 200),
+        ],
+        borrowed: [debt('borrowed', 'Ola', 400, 400), debt('borrowed', 'Tom', 90, 90)],
+      },
+    });
+    const r: any = await svc.load({ ...base, req: req('goals_debts') });
+    expect(r.data.goals).toEqual([]);
+    expect(r.data.debts.lentRemaining).toBe(900);
+    expect(r.data.debts.borrowedRemaining).toBe(490);
+    expect(r.data.debts.top).toEqual([
+      { name: 'Kuba', remaining: 700, direction: 'lent' },
+      { name: 'Ola', remaining: 400, direction: 'borrowed' },
+      { name: 'Ewa', remaining: 200, direction: 'lent' },
+    ]);
+    expect(JSON.stringify(r.data)).not.toContain('Paid');
+  });
+
+  it('only fully repaid debts and no goals -> no_data', async () => {
+    const { svc } = make({ debtSummary: { lent: [debt('lent', 'Paid', 500, 0)], borrowed: [] } });
+    await expect(svc.load({ ...base, req: req('goals_debts') })).resolves.toEqual({
+      refusal: 'no_data',
+    });
+  });
+
+  it('neither goals nor debts -> no_data', async () => {
+    const { svc } = make();
+    await expect(svc.load({ ...base, req: req('goals_debts') })).resolves.toEqual({
+      refusal: 'no_data',
+    });
+  });
+
+  it('converts to the user currency and flags a dropped rate', async () => {
+    const { svc } = make({
+      goals: [goal('EUR goal', 100, 200, { currencyCode: 'EUR' })],
+      debtSummary: { lent: [debt('lent', 'Z', 10, 10, 'XYZ')], borrowed: [] },
+    });
+    const r: any = await svc.load({ ...base, req: req('goals_debts') });
+    expect(r.fxApproximate).toBe(true);
+    expect(r.data.goals[0].current).toBe(400);
+    expect(r.data.goals[0].target).toBe(800);
+    expect(r.data.debts).toBeNull();
+  });
+
+  it('refuses encrypted_names at tier 1 (debt contact names are tier-1 encrypted)', async () => {
+    const { svc } = make({ goals: [goal('G', 1, 2)] });
+    await expect(
+      svc.load({ ...base, encryptionTier: 1, req: req('goals_debts') })
+    ).resolves.toEqual({ refusal: 'encrypted_names' });
   });
 });

@@ -5,6 +5,7 @@ import { ExchangeRateService } from '../currency-exchange/exchange-rate.service'
 import { CacheService } from '../../common/cache/cache.service';
 import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
 import { getRatesSafe, convertAmount } from '../../common/utils/fx';
+import { loadUpcomingObligations } from '../../common/utils/upcoming-obligations';
 import { computeSafeToSpend } from './safe-to-spend.util';
 import { financialMonth } from '../../common/utils/financial-month';
 import {
@@ -146,10 +147,7 @@ export class SafeToSpendService {
   ): Promise<{ total: number; fxApproximate: boolean }> {
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-    const subs = await this.prisma.userSubscription.findMany({
-      where: { accountId, isActive: true },
-      select: { amount: true, currencyCode: true, billingCycle: true, nextRenewalDate: true },
-    });
+    const { subscriptions: subs } = await loadUpcomingObligations(this.prisma, accountId, { recurring: false });
 
     let total = 0;
     let fxApproximate = false;
@@ -191,39 +189,12 @@ export class SafeToSpendService {
   ): Promise<{ total: number; fxApproximate: boolean }> {
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-    const allRecurring = await this.prisma.expense.findMany({
-      where: {
-        accountId,
-        isRecurring: true,
-        isDeleted: false,
-        // see common/utils/expense-filters.ts for the full rationale
-        ...EXCLUDE_SPLIT_RECEIVABLE,
-        recurringId: { not: null },
-        recurringPeriod: { not: null },
-      },
-      select: {
-        recurringId: true,
-        recurringPeriod: true,
-        date: true,
-        amount: true,
-        currencyCode: true,
-      },
-      orderBy: { date: 'desc' },
-    });
-
-    // Group by recurringId: keep only the latest per series
-    const latestByRecurringId = new Map<string, typeof allRecurring[number]>();
-    for (const exp of allRecurring) {
-      if (!exp.recurringId) continue;
-      if (!latestByRecurringId.has(exp.recurringId)) {
-        latestByRecurringId.set(exp.recurringId, exp);
-      }
-    }
+    const { recurring } = await loadUpcomingObligations(this.prisma, accountId, { subscriptions: false });
 
     let total = 0;
     let fxApproximate = false;
 
-    for (const [, template] of latestByRecurringId) {
+    for (const template of recurring) {
       const period = template.recurringPeriod as string;
       const amount = Number(template.amount);
 

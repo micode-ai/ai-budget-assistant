@@ -349,6 +349,8 @@ export class WhatsAppBotService {
         return this.groupHandler.handleCancel(payload, userState);
       case 'st':
         return this.statsHandler.handleCallback(payload, userState);
+      case 'sg':
+        return this.statsHandler.handleGroupCallback(payload, userState);
       case 'vd':
         return this.handleDigestCallback(payload, userState);
       default:

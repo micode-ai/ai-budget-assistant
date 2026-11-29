@@ -1,10 +1,14 @@
 # Bot charts
 
 ## What this is
-Branded chart images (PNG) delivered inside Telegram, WhatsApp and Slack: spending over a period,
-month vs month, by category, budgets, safe-to-spend, income vs expense and top merchants. The user asks with `/stats` (`stats` on
-WhatsApp and Slack) or in chat ("show me where my money went this month"). Two charts are free
-(spending over a period, by category); the rest are Pro (picker order is index order, new types are appended: the five originals, then `income_vs_expense`, `top_merchants`).
+Branded chart images (PNG) delivered inside Telegram, WhatsApp and Slack. Twelve charts in three
+picker groups: **Spending** (spending over a period, by category, top merchants, spending calendar,
+category trends), **Budget & money** (month vs month, income vs expense, budgets, safe-to-spend,
+upcoming charges) and **Family & goals** (member split, goals & debts). The user asks with `/stats`
+(`stats` on WhatsApp and Slack) or in chat ("show me where my money went this month"). Two charts
+are free (spending over a period, by category); the other ten are Pro. Picker type indexes are
+append-only: the five originals, then `income_vs_expense`, `top_merchants`, `spending_calendar`,
+`category_trends`, `upcoming_charges`, `member_split`, `goals_debts` (indexes 5-11).
 
 ## Entry points
 - `apps/api/src/modules/charts/charts.service.ts` — `getChart`: gates, cache, data, render.
@@ -14,13 +18,31 @@ WhatsApp and Slack) or in chat ("show me where my money went this month"). Two c
 - `apps/api/src/modules/charts/chart-delivery.service.ts` — the single getChart -> refusal -> tier -> send flow.
 - `apps/api/src/modules/charts/chart-sender.registry.ts` — per-bot `ChartSender` (Telegram, WhatsApp, Slack).
 - Triggers: each bot's `stats` handler under `modules/{telegram,whatsapp,slack}/`, and the `show_chart`
-  tool in `modules/ai/ai-tool-schemas.ts`.
+  tool in `modules/ai/services/ai-tool-schemas.ts`.
 
 ## Key concepts
 Aggregation reads the account's data and produces a plain data object; a template turns it into SVG;
 resvg rasterises it to a 1080 px PNG with the bundled Inter fonts; the PNG is cached in Redis;
-`ChartDeliveryService` hands it to the bot's `ChartSender`. The pickers (type, then period) are
-buttons on Telegram and Slack and two lists on WhatsApp.
+`ChartDeliveryService` hands it to the bot's `ChartSender`. The picker is grouped (below): buttons
+on Telegram and Slack, two lists on WhatsApp.
+
+### Grouped picker
+`PICKER_TYPES` (callback index order, never reorder) and `PICKER_GROUPS` / `PICKER_TYPE_GROUP`
+(type index -> group) live in `chart-sender.registry.ts`. `pickerButtons(lang, current, tier,
+groupIdx?)` returns three rows: the shown group's types (<= 5; the current chart's group unless
+`groupIdx` overrides), the three group buttons, the four periods. Buttons carry `kind`
+(`type`/`group`/`period`) and `selected` (group).
+
+| | type / period tap (unchanged) | group tap (new) |
+|---|---|---|
+| Telegram | `st:<ti>:<pi>` | `sg:<gi>:<ti>:<pi>` (<= 64 bytes) — edits only the reply markup in place; if the edit fails (old message) a fresh chart message with the picker is sent, never an error |
+| WhatsApp | `st--t--<ti>--<pi>` / `st--p--...` | `sg--<gi>--<ti>--<pi>` — re-sends only the type list (no image, no period list); the type list is the group's charts + one "-> <group>" row per OTHER group, <= 7 of the 10-row limit, titles <= 24 chars |
+| Slack | `st_<ti>_<pi>` | `sg_<gi>_<ti>_<pi>` — posts a new picker message (rows <= 5 buttons) |
+
+A group tap keeps the current chart and period in its callback, so the picker needs no server
+state. `ChartSender.sendPicker` (optional; WhatsApp and Slack) re-sends only the picker through
+`ChartDeliveryService.deliverPicker`; Telegram uses `pickerFor`. Old `st:` callbacks keep drawing
+the same chart because the indexes only ever grew.
 
 `show_chart` is offered to the model only when `chat()` is called with `supportsChartAttachments`
 (the bot chat handlers). Its handler does not render: it returns a localised summary plus an
@@ -44,8 +66,9 @@ deleted by `invalidateExpenseChatCache`. Periods are `this_week`, `this_month`, 
 - **Only elapsed days are drawn**; absent data is never drawn as zero. Empty data means a refusal
   text (`no_data`), never a zero chart. An all-zero month-vs-month and a by-category total <= 0 are
   refused too.
-- **Encryption**: `encryptionTier >= 2` gets no chart; tier 1 gets no `by_category`, `budgets` or
-  `top_merchants` (names are encrypted; `income_vs_expense` works at tier 1) and a refusal text instead.
+- **Encryption**: `encryptionTier >= 2` gets no chart; tier 1 gets no `by_category`, `budgets`,
+  `top_merchants`, `category_trends`, `upcoming_charges` or `goals_debts` (`encrypted_names`: the names are encrypted;
+  `income_vs_expense`, `spending_calendar`, `member_split` work at tier 1) and a refusal text instead.
 - **Budgets are capped at 6 rows** (data service AND template) — the template collides with the
   footer beyond that; by-category templates cap at 7. The budgets headline is "<on track> / <total>"
   (a row is on track when its projection, else its spend, is within the limit), never a summed money
@@ -71,6 +94,25 @@ deleted by `invalidateExpenseChatCache`. Periods are `this_week`, `this_month`, 
   `truncateLabel`. Merchant-less spend is excluded from the ranking and shown as one footnote
   ("no merchant: X"); only-merchantless data is `no_data`. Refunds are not netted (as in the app).
   `merchant` is encrypted at tier 1, hence the `encrypted_names` refusal.
+- **Spending calendar** (Pro): one month as a Mon-Sun week grid, `this_month`/`last_month` (any other
+  period maps to this month). Future days of the running month are outline cells, never a colour and
+  never zero spend; rows after today are never read. Headline = the most expensive weekday.
+- **Category trends** (Pro, period ignored): up to 6 top parent categories over the last 6 financial
+  months, sparkline + latest-month amount + change vs the previous months. **The change compares
+  same elapsed days** (the running month against the same number of days of the earlier months), not a
+  partial month against full ones. Fewer than 2 drawn months -> `no_data`.
+- **Upcoming charges** (Pro, period ignored): the next 30 days of subscriptions and recurring series,
+  from the SAME obligations loader as `SafeToSpendService` (same which-rows-count rules), over a
+  30-day **UTC** window; a weekly subscription appears once per occurrence; <= 7 rows then "+N more";
+  headline = 30-day total with `fxApproximate`.
+- **Member split** (Pro, period-aware): spend per member, **payer = `paidByUserId ?? userId`** (a trip
+  expense is attributed to who paid, not who typed it). Only for shared/business/trip accounts with
+  >= 2 members; a personal account gets the `not_shared` refusal BEFORE any expense read — never a
+  one-bar chart.
+- **Goals & debts** (Pro, period ignored): active goals (<= 4, bar capped at 100% so a goal at 120%
+  draws full) and open debts (lent vs borrowed totals, top 3 counterparties by remaining amount;
+  remaining = amount - repayments, a fully repaid debt is not listed). A block with no rows is omitted;
+  neither -> `no_data`.
 - **Slack is DM-only**: the channel id must start with `D`; anything else fails closed.
 - **Rate limit**: 10 renders per 10 minutes per user, failing closed (`rate_limited`) when Redis
   errors, as `CacheService.incrementWindow` requires.
@@ -78,14 +120,20 @@ deleted by `invalidateExpenseChatCache`. Periods are `this_week`, `this_month`, 
   proportional Inter, not tabular. Inter has no emoji, so emoji are stripped from category and
   budget labels before drawing.
 - **Bot handlers catch `getChart` throws** and reply with a generic "could not draw the chart" text.
-- **A stats handler never imports from a chart sender file.** `telegram-bot.service.ts` imports the
-  stats handler, and the sender imports `TelegramBotService`; a helper living in the sender file
-  closed that loop, left the constructor param `undefined` at decoration time, and Nest refused to
-  boot (`TelegramChartSender (ChartSenderRegistry, ?)`). Shared pure helpers live in leaf files
-  (`telegram/charts/telegram-keyboard.ts`). Only specs that boot `AppModule` (e.g.
-  `public-api/docs`) catch this — the module's own unit specs mock the graph and pass.
+- **A stats handler never imports a chart sender file that imports the bot service.**
+  `telegram-bot.service.ts` imports the stats handler, and `TelegramChartSender` imports
+  `TelegramBotService`; a helper living in the sender file closed that loop, left the constructor
+  param `undefined` at decoration time, and Nest refused to boot
+  (`TelegramChartSender (ChartSenderRegistry, ?)`). Shared pure helpers live in leaf files
+  (`telegram/charts/telegram-keyboard.ts`, `slack/charts/slack-target.ts`). Only specs that boot
+  `AppModule` (e.g. `public-api/docs`) catch this — the module's own unit specs mock the graph and pass.
+- **The cache key normalises the period** for charts that ignore it (`any`) and maps the calendar's
+  non-month periods to `this_month` (`cachePeriod` in `charts.service.ts`), so equivalent requests share one entry.
+- **A group tap on Telegram that is already shown** answers Telegram's "message is not modified" with
+  nothing (no new photo, no render).
 
 ## Known gaps
+- The `category_trends` layout is tight (six sparkline rows with amount and change); long names are truncated.
 - Safe-to-spend labels are truncated at 20 characters ("Oczekiwane wpły…").
 - The month axis is fixed at 30 days, so a 31-day month ends at "30".
 - Budget and wallet writes do not bust the chart cache, nor do bulk income updates
@@ -102,4 +150,4 @@ deleted by `invalidateExpenseChatCache`. Periods are `this_week`, `this_month`, 
 Design: `docs/superpowers/specs/2026-11-29-bot-charts-design.md` (with an "Amendments during
 implementation" section). Related: [chat-architecture](chat-architecture.md),
 [telegram-bot](../telegram-bot.md), [whatsapp-bot](../whatsapp-bot.md), [slack-bot](../slack-bot.md),
-[safe-to-spend](safe-to-spend.md). [ABA-863](https://github.com/micode-ai/ai-budget-assistant/issues/901). Charts 6–7 (income vs expense, top merchants): [ABA-864](https://github.com/micode-ai/ai-budget-assistant/issues/902).
+[safe-to-spend](safe-to-spend.md). [ABA-863](https://github.com/micode-ai/ai-budget-assistant/issues/901). Charts 6–7 (income vs expense, top merchants): [ABA-864](https://github.com/micode-ai/ai-budget-assistant/issues/902). Charts 8–12 and the grouped picker: [ABA-865](https://github.com/micode-ai/ai-budget-assistant/issues/903).

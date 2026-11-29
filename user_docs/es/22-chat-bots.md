@@ -107,6 +107,15 @@ Pídele al bot una imagen de tus gastos. Envía `/stats` en Telegram (o `stats` 
 | Seguro para gastar | Pro |
 | Ingresos y gastos (6 meses) | Pro |
 | Top comercios | Pro |
+| Calendario de gastos (un mes por días) | Pro |
+| Tendencias por categoría (6 meses) | Pro |
+| Próximos cargos (30 días) | Pro |
+| Por miembro (cuentas compartidas) | Pro |
+| Metas y deudas | Pro |
+
+El selector de gráficos está agrupado: **Gastos**, **Presupuesto** y **Familia y metas**. Bajo un gráfico ves los gráficos de su grupo y tres botones de grupo; toca un grupo para cambiar — el gráfico sigue en pantalla y el período sigue seleccionado.
+
+Notas: el calendario de gastos muestra un mes (este o el pasado), los días futuros quedan vacíos. Las tendencias por categoría, los próximos cargos y las metas y deudas ignoran el período. «Por miembro» solo funciona en cuentas compartidas, de empresa y de viaje con al menos dos miembros. Con el nivel de cifrado medio, las tendencias por categoría, los próximos cargos y las metas y deudas tampoco están disponibles.
 
 **Periodos:** esta semana, este mes, el mes pasado, los últimos 3 meses. Un rango de fechas personalizado es una función Pro: pídelo en el chat, p. ej. «muéstrame mis gastos del 1 al 20 de octubre».
 

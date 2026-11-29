@@ -8,9 +8,10 @@ import { BudgetsModule } from '../budgets/budgets.module';
 import { InsightsModule } from '../insights/insights.module';
 import { CurrencyExchangeModule } from '../currency-exchange/currency-exchange.module';
 import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
+import { DebtsModule } from '../debts/debts.module';
 
 @Module({
-  imports: [BudgetsModule, InsightsModule, CurrencyExchangeModule, SubscriptionsModule],
+  imports: [BudgetsModule, InsightsModule, CurrencyExchangeModule, SubscriptionsModule, DebtsModule],
   providers: [
     ChartRenderService,
     ChartDataService,

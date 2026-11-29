@@ -5,9 +5,11 @@ const LANGS = ['en', 'ru', 'ua', 'de', 'es', 'fr', 'pl', 'be', 'nl', 'pt', 'br']
 const KEYS = [
   'chartsTitle', 'chartTypeSpending', 'chartTypeMonth', 'chartTypeCategory', 'chartTypeBudgets', 'chartTypeSafe',
   'chartTypeIncomeExpense', 'chartTypeMerchants',
+  'chartTypeCalendar', 'chartTypeTrends', 'chartTypeUpcoming', 'chartTypeMembers', 'chartTypeGoalsDebts',
+  'chartGroupSpending', 'chartGroupBudget', 'chartGroupFamily',
   'chartPeriodWeek', 'chartPeriodMonth', 'chartPeriodLastMonth', 'chartPeriod3Months',
   'chartRefusalNoData', 'chartRefusalTier', 'chartRefusalEncryptedFull', 'chartRefusalEncryptedNames',
-  'chartRefusalBalanceUnset', 'chartRefusalRateLimited', 'chartRefusalInvalidPeriod', 'chartRenderFailed', 'chartPickType', 'chartPickPeriod',
+  'chartRefusalBalanceUnset', 'chartRefusalRateLimited', 'chartRefusalInvalidPeriod', 'chartRefusalNotShared', 'chartRenderFailed', 'chartPickType', 'chartPickPeriod',
 ];
 
 describe('chart bot copy', () => {
@@ -26,7 +28,7 @@ describe('chart bot copy', () => {
   });
 
   it('refusalMessage covers every refusal in every locale', () => {
-    const all: ChartRefusal[] = ['no_data', 'tier_required', 'encrypted_full', 'encrypted_names', 'balance_unset', 'rate_limited', 'invalid_period'];
+    const all: ChartRefusal[] = ['no_data', 'tier_required', 'encrypted_full', 'encrypted_names', 'balance_unset', 'rate_limited', 'invalid_period', 'not_shared'];
     for (const r of all) {
       for (const lang of LANGS) {
         const m = refusalMessage(r, lang);

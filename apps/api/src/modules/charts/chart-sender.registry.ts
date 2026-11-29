@@ -6,8 +6,21 @@ export type ChartChannel = 'telegram' | 'whatsapp' | 'slack';
 
 /** `id` is `<typeIdx>:<periodIdx>`; a channel wraps it in its own callback syntax (Telegram `st:`, WhatsApp `--`). */
 export interface ChartPickerButton {
+  /**
+   * A type or period button is `<typeIdx>:<periodIdx>`; a group button is
+   * `g<groupIdx>:<typeIdx>:<periodIdx>` (the current chart rides along so a group
+   * switch keeps it). Each channel wraps the id in its own callback syntax.
+   */
   id: string;
   label: string;
+  kind?: 'type' | 'group' | 'period';
+  /** Group buttons only: this is the group currently shown. */
+  selected?: boolean;
+}
+
+/** True for a group button id (`g<gi>:<ti>:<pi>`); type/period ids start with a digit. */
+export function isGroupButtonId(id: string): boolean {
+  return id.startsWith('g');
 }
 
 export interface ChartSender {
@@ -20,6 +33,13 @@ export interface ChartSender {
     lang?: string
   ): Promise<void>;
   sendText(target: string, text: string): Promise<void>;
+  /** Re-sends only the picker (group switch); channels that can edit in place do not implement it. */
+  sendPicker?(
+    target: string,
+    buttons: ChartPickerButton[][],
+    lang?: string,
+    opts?: { typesOnly?: boolean }
+  ): Promise<void>;
 }
 
 /**
@@ -49,7 +69,30 @@ export const PICKER_TYPES = [
   { type: 'safe_to_spend', key: 'chartTypeSafe', pro: true },
   { type: 'income_vs_expense', key: 'chartTypeIncomeExpense', pro: true },
   { type: 'top_merchants', key: 'chartTypeMerchants', pro: true },
+  { type: 'spending_calendar', key: 'chartTypeCalendar', pro: true },
+  { type: 'category_trends', key: 'chartTypeTrends', pro: true },
+  { type: 'upcoming_charges', key: 'chartTypeUpcoming', pro: true },
+  { type: 'member_split', key: 'chartTypeMembers', pro: true },
+  { type: 'goals_debts', key: 'chartTypeGoalsDebts', pro: true },
 ] as const;
+
+/** Picker groups; a group's order is its display order (not the callback index order of PICKER_TYPES). Append-only too: `sg:<gi>` is in old messages. */
+export const PICKER_GROUPS = [
+  {
+    key: 'chartGroupSpending',
+    types: ['spending_period', 'by_category', 'top_merchants', 'spending_calendar', 'category_trends'],
+  },
+  {
+    key: 'chartGroupBudget',
+    types: ['month_vs_month', 'income_vs_expense', 'budgets', 'safe_to_spend', 'upcoming_charges'],
+  },
+  { key: 'chartGroupFamily', types: ['member_split', 'goals_debts'] },
+] as const;
+
+/** Type index (PICKER_TYPES) -> group index (PICKER_GROUPS). */
+export const PICKER_TYPE_GROUP: readonly number[] = PICKER_TYPES.map((x) =>
+  PICKER_GROUPS.findIndex((g) => (g.types as readonly string[]).includes(x.type))
+);
 
 export const PICKER_PERIODS = [
   { period: 'this_week', key: 'chartPeriodWeek' },
@@ -61,15 +104,18 @@ export const PICKER_PERIODS = [
 const t = createBotT(sharedMessages, { markup: 'html' });
 
 /**
- * Rows 1-2: the seven chart types, 4 + 3 (Pro ones get a lock for free users — a tap still
- * reaches `ChartsService`, which owns enforcement). Row 3: the four preset
- * periods. The current selection is prefixed with a check mark. Each button
- * carries the full target state, so the picker needs no server-side state.
+ * Row 1: the chart types of one group (the current chart's group, or `groupIdx`
+ * when a group tap asks for another), at most 5. Row 2: the three group buttons.
+ * Row 3: the four preset periods. Pro types get a lock for free users (a tap still
+ * reaches `ChartsService`, which owns enforcement); the current selection is
+ * prefixed with a check mark. Each button carries the full target state, so the
+ * picker needs no server-side state.
  */
 export function pickerButtons(
   lang: string,
   current: ChartRequest,
-  tier: 'free' | 'pro' | 'business'
+  tier: 'free' | 'pro' | 'business',
+  groupIdx?: number
 ): ChartPickerButton[][] {
   const periodIdx = Math.max(
     0,
@@ -79,14 +125,24 @@ export function pickerButtons(
     0,
     PICKER_TYPES.findIndex((x) => x.type === current.type)
   );
-  const typeButtons = PICKER_TYPES.map((x, i) => {
-    const locked = x.pro && tier === 'free';
-    const label = `${i === typeIdx ? '✓ ' : ''}${locked ? '🔒 ' : ''}${t(x.key, lang)}`;
-    return { id: `${i}:${periodIdx}`, label };
+  const shown =
+    groupIdx !== undefined && PICKER_GROUPS[groupIdx] ? groupIdx : PICKER_TYPE_GROUP[typeIdx];
+  const typeButtons: ChartPickerButton[] = PICKER_GROUPS[shown].types.map((type) => {
+    const i = PICKER_TYPES.findIndex((x) => x.type === type);
+    const locked = PICKER_TYPES[i].pro && tier === 'free';
+    const label = `${i === typeIdx ? '✓ ' : ''}${locked ? '🔒 ' : ''}${t(PICKER_TYPES[i].key, lang)}`;
+    return { id: `${i}:${periodIdx}`, label, kind: 'type' };
   });
-  const row2 = PICKER_PERIODS.map((p, i) => ({
+  const groupButtons: ChartPickerButton[] = PICKER_GROUPS.map((g, gi) => ({
+    id: `g${gi}:${typeIdx}:${periodIdx}`,
+    label: `${gi === shown ? '✓ ' : ''}${t(g.key, lang)}`,
+    kind: 'group',
+    selected: gi === shown,
+  }));
+  const periodButtons: ChartPickerButton[] = PICKER_PERIODS.map((p, i) => ({
     id: `${typeIdx}:${i}`,
     label: `${p.period === current.period ? '✓ ' : ''}${t(p.key, lang)}`,
+    kind: 'period',
   }));
-  return [typeButtons.slice(0, 4), typeButtons.slice(4), row2];
+  return [typeButtons, groupButtons, periodButtons];
 }

@@ -38,7 +38,8 @@ export class ChartDeliveryService {
     userId: string,
     accountId: string,
     req: ChartRequest,
-    language: string
+    language: string,
+    groupIdx?: number
   ): Promise<
     | { ok: true; png: Buffer; caption: string; buttons: ChartPickerButton[][] }
     | { ok: false; text: string }
@@ -50,8 +51,45 @@ export class ChartDeliveryService {
       ok: true,
       png: outcome.png,
       caption: outcome.caption,
-      buttons: pickerButtons(language, req, tier),
+      buttons: pickerButtons(language, req, tier, groupIdx),
     };
+  }
+
+  /** Picker rows for `req` showing group `groupIdx`, with no render (a group tap keeps the chart). */
+  async pickerFor(
+    userId: string,
+    req: ChartRequest,
+    language: string,
+    groupIdx: number
+  ): Promise<ChartPickerButton[][]> {
+    const tier = await resolvePickerTier(this.subscriptions, userId, this.logger);
+    return pickerButtons(language, req, tier, groupIdx);
+  }
+
+  /** Re-sends only the picker through channels that cannot edit in place (WhatsApp, Slack). Never throws. */
+  async deliverPicker(
+    channel: ChartChannel,
+    target: string,
+    userId: string,
+    req: ChartRequest,
+    language: string,
+    groupIdx: number
+  ): Promise<void> {
+    const sender = this.registry.get(channel);
+    if (!sender?.sendPicker) {
+      this.logger.warn(`no picker sender registered for ${channel}`);
+      return;
+    }
+    try {
+      await sender.sendPicker(
+        target,
+        await this.pickerFor(userId, req, language, groupIdx),
+        language,
+        { typesOnly: true }
+      );
+    } catch (err) {
+      this.logger.warn(`chart picker failed: ${err instanceof Error ? err.message : err}`);
+    }
   }
 
   async deliver(

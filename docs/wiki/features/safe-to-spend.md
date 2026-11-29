@@ -147,6 +147,12 @@ hero row — `renderHomeWidget` returns `null` for it, so it is never a card of 
 - The server cache is not invalidated on writes; a new expense moves the number within 5 minutes.
 - No buffer: v1 lets the figure fall to zero exactly at the horizon.
 - The offline fallback omits subscriptions, so offline it reads higher than online.
+- **Latent timezone bug in the obligation window**: `sumUpcomingSubscriptions` / `sumUpcomingRecurring`
+  build `today` as LOCAL midnight (`new Date(y, m, d)`) but compare it with `@db.Date` values, which are
+  UTC midnight. On a server east of UTC the last day of the window drops; west of UTC a renewal due
+  today rolls to the next cycle. Prod runs in UTC, so it is latent. The bot upcoming-charges chart
+  (`ChartDataService.upcomingCharges`) builds a UTC-midnight window instead; both share the selection
+  in `common/utils/upcoming-obligations.ts`, only the window differs.
 
 ## History
 

@@ -122,6 +122,15 @@ Peça ao bot uma imagem das suas despesas. Envie `/stats` no Telegram (ou `stats
 | Seguro para gastar | Pro |
 | Receitas e despesas (6 meses) | Pro |
 | Top lojas | Pro |
+| Calendário de despesas (um mês por dias) | Pro |
+| Tendências por categoria (6 meses) | Pro |
+| Cobranças a vencer (30 dias) | Pro |
+| Por membro (contas partilhadas) | Pro |
+| Metas e dívidas | Pro |
+
+O seletor de gráficos está agrupado: **Despesas**, **Orçamento** e **Família e metas**. Sob um gráfico vê os gráficos do seu grupo e três botões de grupo; toque num grupo para mudar — o gráfico continua no ecrã e o período continua selecionado.
+
+Notas: o calendário de despesas mostra um mês (este ou o anterior), os dias futuros ficam vazios. As tendências por categoria, as cobranças a vencer e as metas e dívidas ignoram o período. «Por membro» só funciona em contas partilhadas, empresariais e de viagem com pelo menos dois membros. Com o nível de encriptação intermédio, as tendências por categoria, as cobranças a vencer e as metas e dívidas também não estão disponíveis.
 
 **Períodos:** esta semana, este mês, o mês passado, os últimos 3 meses. Um intervalo de datas personalizado é uma função Pro: peça-o no chat, por exemplo «mostra as minhas despesas de 1 a 20 de outubro».
 

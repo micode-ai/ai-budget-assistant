@@ -3741,6 +3741,15 @@ Ask the bot for a picture of your spending. Send \`/stats\` in Telegram (or \`st
 | Safe to spend | Pro |
 | Income vs expense (last 6 months) | Pro |
 | Top merchants | Pro |
+| Spending calendar (a month as a day grid) | Pro |
+| Category trends (last 6 months) | Pro |
+| Upcoming charges (next 30 days) | Pro |
+| By member (shared accounts) | Pro |
+| Goals and debts | Pro |
+
+The chart picker is grouped: **Spending**, **Budget & money** and **Family & goals**. Under a chart you see the charts of its group and three group buttons; tap a group to switch it — the chart stays on screen and the period stays selected.
+
+Notes: the spending calendar shows a month (this or last), future days stay empty. Category trends, upcoming charges and goals and debts ignore the period. "By member" works only on shared, business and trip accounts with at least two members. With the middle encryption level, category trends, upcoming charges and goals and debts are not available either.
 
 **Periods:** this week, this month, last month, last 3 months. A custom date range is a Pro feature: ask for it in chat, e.g. "show my spending from 1 to 20 October".
 
@@ -9402,6 +9411,15 @@ OCR иногда неверно читает цену, выдумывает ст
 | Безопасно потратить | Pro |
 | Доходы и расходы (6 месяцев) | Pro |
 | Топ магазинов | Pro |
+| Календарь трат (месяц по дням) | Pro |
+| Тренды по категориям (6 месяцев) | Pro |
+| Предстоящие платежи (30 дней) | Pro |
+| По участникам (общие счета) | Pro |
+| Цели и долги | Pro |
+
+Выбор графика сгруппирован: **Траты**, **Бюджет и деньги** и **Семья и цели**. Под графиком видны графики его группы и три кнопки групп; нажмите группу, чтобы переключиться — график остаётся на экране, а период остаётся выбранным.
+
+Примечания: календарь трат показывает месяц (этот или прошлый), будущие дни остаются пустыми. Тренды по категориям, предстоящие платежи и цели с долгами не зависят от периода. «По участникам» работает только на общих, бизнес- и поездочных счетах минимум с двумя участниками. При среднем уровне шифрования тренды по категориям, предстоящие платежи и цели с долгами тоже недоступны.
 
 **Периоды:** эта неделя, этот месяц, прошлый месяц, последние 3 месяца. Произвольный диапазон дат — функция Pro: попросите о нём в чате, например «покажи мои расходы с 1 по 20 октября».
 
@@ -15027,6 +15045,15 @@ OCR іноді неправильно читає ціну, вигадує ряд
 | Безпечно витратити | Pro |
 | Доходи і витрати (6 місяців) | Pro |
 | Топ магазинів | Pro |
+| Календар витрат (місяць по днях) | Pro |
+| Тренди за категоріями (6 місяців) | Pro |
+| Майбутні платежі (30 днів) | Pro |
+| За учасниками (спільні рахунки) | Pro |
+| Цілі та борги | Pro |
+
+Вибір графіка згрупований: **Витрати**, **Бюджет і гроші** та **Сім’я та цілі**. Під графіком видно графіки його групи та три кнопки груп; натисніть групу, щоб перемкнутися — графік залишається на екрані, а період лишається обраним.
+
+Примітки: календар витрат показує місяць (цей або минулий), майбутні дні залишаються порожніми. Тренди за категоріями, майбутні платежі та цілі з боргами не залежать від періоду. «За учасниками» працює лише на спільних, бізнес- і поїздкових рахунках щонайменше з двома учасниками. На середньому рівні шифрування тренди за категоріями, майбутні платежі та цілі з боргами також недоступні.
 
 **Періоди:** цей тиждень, цей місяць, минулий місяць, останні 3 місяці. Довільний діапазон дат — функція Pro: попросіть про нього в чаті, наприклад «покажи мої витрати з 1 по 20 жовтня».
 
@@ -20621,6 +20648,15 @@ Poproś bota o obrazek ze swoimi wydatkami. Wyślij \`/stats\` w Telegramie (alb
 | Bezpieczna kwota do wydania | Pro |
 | Przychody i wydatki (6 miesięcy) | Pro |
 | Top sklepy | Pro |
+| Kalendarz wydatków (miesiąc po dniach) | Pro |
+| Trendy kategorii (6 miesięcy) | Pro |
+| Nadchodzące opłaty (30 dni) | Pro |
+| Wg osób (konta wspólne) | Pro |
+| Cele i długi | Pro |
+
+Wybór wykresu jest pogrupowany: **Wydatki**, **Budżet i pieniądze** oraz **Rodzina i cele**. Pod wykresem widać wykresy jego grupy i trzy przyciski grup; dotknij grupy, aby przełączyć — wykres zostaje na ekranie, a okres pozostaje zaznaczony.
+
+Uwagi: kalendarz wydatków pokazuje miesiąc (bieżący lub poprzedni), przyszłe dni zostają puste. Trendy kategorii, nadchodzące opłaty oraz cele i długi pomijają okres. „Wg osób” działa tylko na kontach wspólnych, firmowych i podróżnych z co najmniej dwiema osobami. Przy średnim poziomie szyfrowania trendy kategorii, nadchodzące opłaty oraz cele i długi również są niedostępne.
 
 **Okresy:** ten tydzień, ten miesiąc, poprzedni miesiąc, ostatnie 3 miesiące. Własny zakres dat to funkcja Pro: poproś o niego na czacie, np. „pokaż moje wydatki od 1 do 20 października”.
 
@@ -26209,6 +26245,15 @@ Bitte den Bot um ein Bild deiner Ausgaben. Sende \`/stats\` in Telegram (oder \`
 | Sicher ausgebbar | Pro |
 | Einnahmen und Ausgaben (6 Monate) | Pro |
 | Top-Händler | Pro |
+| Ausgabenkalender (ein Monat als Tagesraster) | Pro |
+| Kategorietrends (letzte 6 Monate) | Pro |
+| Anstehende Zahlungen (nächste 30 Tage) | Pro |
+| Nach Mitglied (gemeinsame Konten) | Pro |
+| Ziele und Schulden | Pro |
+
+Die Diagrammauswahl ist gruppiert: **Ausgaben**, **Budget & Geld** und **Familie & Ziele**. Unter einem Diagramm siehst du die Diagramme seiner Gruppe und drei Gruppentasten; tippe auf eine Gruppe, um zu wechseln — das Diagramm bleibt auf dem Bildschirm und der Zeitraum bleibt ausgewählt.
+
+Hinweise: Der Ausgabenkalender zeigt einen Monat (diesen oder den letzten), zukünftige Tage bleiben leer. Kategorietrends, anstehende Zahlungen sowie Ziele und Schulden ignorieren den Zeitraum. „Nach Mitglied“ funktioniert nur bei gemeinsamen, Business- und Reisekonten mit mindestens zwei Mitgliedern. Bei der mittleren Verschlüsselungsstufe sind Kategorietrends, anstehende Zahlungen sowie Ziele und Schulden ebenfalls nicht verfügbar.
 
 **Zeiträume:** diese Woche, dieser Monat, letzter Monat, letzte 3 Monate. Ein eigener Datumsbereich ist eine Pro-Funktion: Frage im Chat danach, z. B. „zeig meine Ausgaben vom 1. bis 20. Oktober“.
 
@@ -31776,6 +31821,15 @@ Pídele al bot una imagen de tus gastos. Envía \`/stats\` en Telegram (o \`stat
 | Seguro para gastar | Pro |
 | Ingresos y gastos (6 meses) | Pro |
 | Top comercios | Pro |
+| Calendario de gastos (un mes por días) | Pro |
+| Tendencias por categoría (6 meses) | Pro |
+| Próximos cargos (30 días) | Pro |
+| Por miembro (cuentas compartidas) | Pro |
+| Metas y deudas | Pro |
+
+El selector de gráficos está agrupado: **Gastos**, **Presupuesto** y **Familia y metas**. Bajo un gráfico ves los gráficos de su grupo y tres botones de grupo; toca un grupo para cambiar — el gráfico sigue en pantalla y el período sigue seleccionado.
+
+Notas: el calendario de gastos muestra un mes (este o el pasado), los días futuros quedan vacíos. Las tendencias por categoría, los próximos cargos y las metas y deudas ignoran el período. «Por miembro» solo funciona en cuentas compartidas, de empresa y de viaje con al menos dos miembros. Con el nivel de cifrado medio, las tendencias por categoría, los próximos cargos y las metas y deudas tampoco están disponibles.
 
 **Periodos:** esta semana, este mes, el mes pasado, los últimos 3 meses. Un rango de fechas personalizado es una función Pro: pídelo en el chat, p. ej. «muéstrame mis gastos del 1 al 20 de octubre».
 
@@ -37335,6 +37389,15 @@ Demandez au bot une image de vos dépenses. Envoyez \`/stats\` dans Telegram (ou
 | Reste à dépenser | Pro |
 | Revenus et dépenses (6 mois) | Pro |
 | Top commerçants | Pro |
+| Calendrier des dépenses (un mois par jours) | Pro |
+| Tendances par catégorie (6 mois) | Pro |
+| Prélèvements à venir (30 jours) | Pro |
+| Par membre (comptes partagés) | Pro |
+| Objectifs et dettes | Pro |
+
+Le sélecteur de graphiques est regroupé : **Dépenses**, **Budget & argent** et **Famille/objectifs**. Sous un graphique, vous voyez les graphiques de son groupe et trois boutons de groupe ; touchez un groupe pour changer — le graphique reste à l’écran et la période reste sélectionnée.
+
+Remarques : le calendrier des dépenses montre un mois (celui-ci ou le précédent), les jours futurs restent vides. Les tendances par catégorie, les prélèvements à venir et les objectifs et dettes ignorent la période. « Par membre » ne fonctionne que sur les comptes partagés, professionnels et de voyage avec au moins deux membres. Avec le niveau de chiffrement intermédiaire, les tendances par catégorie, les prélèvements à venir et les objectifs et dettes ne sont pas disponibles non plus.
 
 **Périodes :** cette semaine, ce mois-ci, le mois dernier, les 3 derniers mois. Une plage de dates personnalisée est une fonction Pro : demandez-la dans le chat, par ex. « montre mes dépenses du 1er au 20 octobre ».
 
@@ -42889,6 +42952,15 @@ OCR часам няправільна чытае цану, выдумляе ра
 | Бяспечна патраціць | Pro |
 | Даходы і выдаткі (6 месяцаў) | Pro |
 | Топ крам | Pro |
+| Каляндар выдаткаў (месяц па днях) | Pro |
+| Трэнды па катэгорыях (6 месяцаў) | Pro |
+| Бліжэйшыя плацяжы (30 дзён) | Pro |
+| Па ўдзельніках (агульныя рахункі) | Pro |
+| Мэты і даўгі | Pro |
+
+Выбар графіка згрупаваны: **Выдаткі**, **Бюджэт і грошы** і **Сям’я і мэты**. Пад графікам бачныя графікі яго групы і тры кнопкі груп; націсніце групу, каб пераключыцца — графік застаецца на экране, а перыяд застаецца абраным.
+
+Заўвагі: каляндар выдаткаў паказвае месяц (гэты або мінулы), будучыя дні застаюцца пустымі. Трэнды па катэгорыях, бліжэйшыя плацяжы і мэты з даўгамі не залежаць ад перыяду. «Па ўдзельніках» працуе толькі на агульных, бізнес- і паездачных рахунках мінімум з двума ўдзельнікамі. На сярэднім узроўні шыфравання трэнды па катэгорыях, бліжэйшыя плацяжы і мэты з даўгамі таксама недаступныя.
 
 **Перыяды:** гэты тыдзень, гэты месяц, мінулы месяц, апошнія 3 месяцы. Адвольны дыяпазон дат — функцыя Pro: папрасіце пра яго ў чаце, напрыклад «пакажы мае выдаткі з 1 па 20 кастрычніка».
 
@@ -48463,6 +48535,15 @@ Vraag de bot om een plaatje van je uitgaven. Stuur \`/stats\` in Telegram (of \`
 | Veilig te besteden | Pro |
 | Inkomsten en uitgaven (6 maanden) | Pro |
 | Top winkels | Pro |
+| Uitgavenkalender (een maand per dag) | Pro |
+| Categorietrends (laatste 6 maanden) | Pro |
+| Aankomende afschrijvingen (30 dagen) | Pro |
+| Per lid (gedeelde rekeningen) | Pro |
+| Doelen en schulden | Pro |
+
+De grafiekkeuze is gegroepeerd: **Uitgaven**, **Budget & geld** en **Gezin & doelen**. Onder een grafiek zie je de grafieken van de groep en drie groepsknoppen; tik op een groep om te wisselen — de grafiek blijft op het scherm en de periode blijft geselecteerd.
+
+Opmerkingen: de uitgavenkalender toont een maand (deze of de vorige), toekomstige dagen blijven leeg. Categorietrends, aankomende afschrijvingen en doelen en schulden negeren de periode. “Per lid” werkt alleen op gedeelde, zakelijke en reisrekeningen met minstens twee leden. Bij het middelste versleutelingsniveau zijn categorietrends, aankomende afschrijvingen en doelen en schulden ook niet beschikbaar.
 
 **Periodes:** deze week, deze maand, vorige maand, laatste 3 maanden. Een eigen datumbereik is een Pro-functie: vraag erom in de chat, bijv. "toon mijn uitgaven van 1 tot 20 oktober".
 
@@ -54132,6 +54213,15 @@ Peça ao bot uma imagem das suas despesas. Envie \`/stats\` no Telegram (ou \`st
 | Seguro para gastar | Pro |
 | Receitas e despesas (6 meses) | Pro |
 | Top lojas | Pro |
+| Calendário de despesas (um mês por dias) | Pro |
+| Tendências por categoria (6 meses) | Pro |
+| Cobranças a vencer (30 dias) | Pro |
+| Por membro (contas partilhadas) | Pro |
+| Metas e dívidas | Pro |
+
+O seletor de gráficos está agrupado: **Despesas**, **Orçamento** e **Família e metas**. Sob um gráfico vê os gráficos do seu grupo e três botões de grupo; toque num grupo para mudar — o gráfico continua no ecrã e o período continua selecionado.
+
+Notas: o calendário de despesas mostra um mês (este ou o anterior), os dias futuros ficam vazios. As tendências por categoria, as cobranças a vencer e as metas e dívidas ignoram o período. «Por membro» só funciona em contas partilhadas, empresariais e de viagem com pelo menos dois membros. Com o nível de encriptação intermédio, as tendências por categoria, as cobranças a vencer e as metas e dívidas também não estão disponíveis.
 
 **Períodos:** esta semana, este mês, o mês passado, os últimos 3 meses. Um intervalo de datas personalizado é uma função Pro: peça-o no chat, por exemplo «mostra as minhas despesas de 1 a 20 de outubro».
 
@@ -59808,6 +59898,15 @@ Peça ao bot uma imagem dos seus gastos. Envie \`/stats\` no Telegram (ou \`stat
 | Seguro para gastar | Pro |
 | Receitas e despesas (6 meses) | Pro |
 | Top lojas | Pro |
+| Calendário de despesas (um mês por dias) | Pro |
+| Tendências por categoria (6 meses) | Pro |
+| Cobranças a vencer (30 dias) | Pro |
+| Por membro (contas compartilhadas) | Pro |
+| Metas e dívidas | Pro |
+
+O seletor de gráficos é agrupado: **Despesas**, **Orçamento** e **Família e metas**. Abaixo de um gráfico você vê os gráficos do grupo e três botões de grupo; toque em um grupo para alternar — o gráfico continua na tela e o período continua selecionado.
+
+Observações: o calendário de despesas mostra um mês (este ou o anterior), os dias futuros ficam vazios. As tendências por categoria, as cobranças a vencer e as metas e dívidas ignoram o período. “Por membro” só funciona em contas compartilhadas, empresariais e de viagem com pelo menos dois membros. Com o nível de criptografia intermediário, as tendências por categoria, as cobranças a vencer e as metas e dívidas também não estão disponíveis.
 
 **Períodos:** esta semana, este mês, o mês passado, os últimos 3 meses. Um intervalo de datas personalizado é um recurso Pro: peça no chat, por exemplo «mostre meus gastos de 1 a 20 de outubro».
 

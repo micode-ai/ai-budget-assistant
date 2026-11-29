@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ChartDeliveryService } from '../../charts/chart-delivery.service';
-import { PICKER_PERIODS, PICKER_TYPES } from '../../charts/chart-sender.registry';
+import { PICKER_GROUPS, PICKER_PERIODS, PICKER_TYPES } from '../../charts/chart-sender.registry';
 import type { ChartRequest } from '../../charts/chart-types';
 import { WhatsAppClientService } from '../whatsapp-client.service';
 import { WhatsAppUserState } from '../types';
@@ -33,6 +33,19 @@ export class StatsHandler {
       return;
     }
     await this.render(userState, { type, period });
+  }
+
+  /** `payload` is `<groupIdx>--<typeIdx>--<periodIdx>` (the part after `sg--`): re-sends the lists for that group. */
+  async handleGroupCallback(payload: string, userState: WhatsAppUserState): Promise<void> {
+    const [gi, ti, pi] = payload.split('--').map((x) => Number(x));
+    const type = PICKER_TYPES[ti]?.type;
+    const period = PICKER_PERIODS[pi]?.period;
+    if (!PICKER_GROUPS[gi] || !type || !period) {
+      this.logger.warn(`Unknown sg callback payload: ${payload}`);
+      return;
+    }
+    const { userId, language, waPhoneNumber } = userState;
+    await this.delivery.deliverPicker('whatsapp', waPhoneNumber, userId, { type, period }, language, gi);
   }
 
   private async render(userState: WhatsAppUserState, req: ChartRequest): Promise<void> {

@@ -214,6 +214,7 @@ export class SlackBotService {
   private async routeCallback(actionId: string, userState: SlackUserState): Promise<void> {
     // Chart picker ids are `st_<typeIdx>_<periodIdx>` (no ':' separator).
     if (/^st_\d+_\d+$/.test(actionId)) return this.statsHandler.handleCallback(actionId.slice(3), userState);
+    if (/^sg_\d+_\d+_\d+$/.test(actionId)) return this.statsHandler.handleGroupCallback(actionId.slice(3), userState);
     const sepIdx = actionId.indexOf(':');
     if (sepIdx < 0) {
       this.logger.warn(`Callback id missing ':' separator: ${actionId}`);

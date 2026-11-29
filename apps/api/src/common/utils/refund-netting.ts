@@ -102,6 +102,8 @@ export async function loadRefundsInRange(
       refundOfExpense: {
         select: {
           amount: true,
+          userId: true,
+          paidByUserId: true,
           categoryId: true,
           category: { select: { id: true, name: true } },
           categorySplits: {

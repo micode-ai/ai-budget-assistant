@@ -9,6 +9,11 @@ export const CHART_TYPES = [
   'safe_to_spend',
   'income_vs_expense',
   'top_merchants',
+  'spending_calendar',
+  'category_trends',
+  'upcoming_charges',
+  'member_split',
+  'goals_debts',
 ] as const;
 export const CHART_PERIODS = [
   'this_week',

@@ -7,6 +7,7 @@ import {
   groupMerchantTotals,
   monthlyIncomeExpense,
   topWithOther,
+  totalsByMember,
   totalsByParentCategory,
 } from './chart-aggregation.util';
 
@@ -285,5 +286,32 @@ describe('groupMerchantTotals', () => {
     ]);
     expect(g.groups).toEqual([{ key: 'shell', merchant: 'Shell', amount: 6 }]);
     expect(g.noMerchantAmount).toBe(16.5);
+  });
+});
+
+describe('totalsByMember', () => {
+  const r = (id: string, amount: number, userId: string | null, cur = 'USD'): ChartExpenseRow => ({
+    id,
+    amount,
+    currencyCode: cur,
+    date: d('2026-11-02'),
+    categoryId: null,
+    userId,
+  });
+
+  it('sums spend per payer and nets a refund against the ORIGINAL expense payer', () => {
+    const refund: ChartRefundRow = {
+      amount: 20,
+      currencyCode: 'USD',
+      date: d('2026-11-03'),
+      refundOfExpense: r('e1', 100, 'a'),
+    };
+    const m = totalsByMember([r('e1', 100, 'a'), r('e2', 50, 'b'), r('e3', 25, 'a')], [refund]);
+    expect(m.get('a')).toBe(105);
+    expect(m.get('b')).toBe(50);
+  });
+
+  it('keeps rows without a payer under the null key', () => {
+    expect(totalsByMember([r('e1', 10, null)], []).get(null)).toBe(10);
   });
 });

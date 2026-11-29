@@ -107,6 +107,15 @@ Demandez au bot une image de vos dépenses. Envoyez `/stats` dans Telegram (ou `
 | Reste à dépenser | Pro |
 | Revenus et dépenses (6 mois) | Pro |
 | Top commerçants | Pro |
+| Calendrier des dépenses (un mois par jours) | Pro |
+| Tendances par catégorie (6 mois) | Pro |
+| Prélèvements à venir (30 jours) | Pro |
+| Par membre (comptes partagés) | Pro |
+| Objectifs et dettes | Pro |
+
+Le sélecteur de graphiques est regroupé : **Dépenses**, **Budget & argent** et **Famille/objectifs**. Sous un graphique, vous voyez les graphiques de son groupe et trois boutons de groupe ; touchez un groupe pour changer — le graphique reste à l’écran et la période reste sélectionnée.
+
+Remarques : le calendrier des dépenses montre un mois (celui-ci ou le précédent), les jours futurs restent vides. Les tendances par catégorie, les prélèvements à venir et les objectifs et dettes ignorent la période. « Par membre » ne fonctionne que sur les comptes partagés, professionnels et de voyage avec au moins deux membres. Avec le niveau de chiffrement intermédiaire, les tendances par catégorie, les prélèvements à venir et les objectifs et dettes ne sont pas disponibles non plus.
 
 **Périodes :** cette semaine, ce mois-ci, le mois dernier, les 3 derniers mois. Une plage de dates personnalisée est une fonction Pro : demandez-la dans le chat, par ex. « montre mes dépenses du 1er au 20 octobre ».
 

@@ -191,6 +191,9 @@ describe('SafeToSpendService.compute', () => {
 
   it('negative projectedAvailable clamps safeToSpendToday to 0', async () => {
     // Wallet has 100 USD, subscriptions cost 500 USD this month
+    // Pin the clock mid-month so "+3 days" never crosses into the next financial month.
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'setTimeout', 'setInterval'] });
+    jest.setSystemTime(new Date('2026-06-10T10:00:00Z'));
     const today = new Date();
     const nextWeek = new Date(today);
     nextWeek.setDate(nextWeek.getDate() + 3); // subscription due in 3 days, within month
@@ -208,9 +211,13 @@ describe('SafeToSpendService.compute', () => {
       ],
       rates: null,
     });
-    const result = await service.compute('acc-1', 'user-1', 'USD');
-    expect(result.safeToSpendToday).toBe(0);
-    expect(result.projectedAvailable).toBeLessThan(0);
+    try {
+      const result = await service.compute('acc-1', 'user-1', 'USD');
+      expect(result.safeToSpendToday).toBe(0);
+      expect(result.projectedAvailable).toBeLessThan(0);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('safeToSpendCacheKey returns correct key format', () => {

@@ -1,9 +1,9 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ChartDeliveryService } from '../../charts/chart-delivery.service';
-import { PICKER_PERIODS, PICKER_TYPES } from '../../charts/chart-sender.registry';
+import { PICKER_GROUPS, PICKER_PERIODS, PICKER_TYPES } from '../../charts/chart-sender.registry';
 import type { ChartRequest } from '../../charts/chart-types';
 import { logFireAndForget } from '../../../common/utils/fire-and-forget';
-import { SlackChartSender } from '../charts/slack-chart.sender';
+import { slackChartTarget } from '../charts/slack-target';
 import { SlackClientService } from '../slack-client.service';
 import { t } from '../helpers/i18n';
 import { SlackUserState } from '../types';
@@ -39,6 +39,27 @@ export class StatsHandler {
     await this.render(userState, { type, period });
   }
 
+  /** `payload` is `<groupIdx>_<typeIdx>_<periodIdx>` (after `sg_`): posts a new picker for that group. */
+  async handleGroupCallback(payload: string, userState: SlackUserState): Promise<void> {
+    const [gi, ti, pi] = payload.split('_').map((x) => Number(x));
+    const type = PICKER_TYPES[ti]?.type;
+    const period = PICKER_PERIODS[pi]?.period;
+    if (!PICKER_GROUPS[gi] || !type || !period) {
+      this.logger.warn(`Unknown sg callback payload: ${payload}`);
+      return;
+    }
+    const { userId, language, slackTeamId, channel } = userState;
+    if (!channel.startsWith('D')) return;
+    await this.delivery.deliverPicker(
+      'slack',
+      slackChartTarget(slackTeamId, channel),
+      userId,
+      { type, period },
+      language,
+      gi
+    );
+  }
+
   private async render(userState: SlackUserState, req: ChartRequest): Promise<void> {
     const { userId, accountId, language, slackTeamId, channel } = userState;
     if (!channel.startsWith('D')) {
@@ -49,7 +70,7 @@ export class StatsHandler {
     }
     await this.delivery.deliver(
       'slack',
-      SlackChartSender.target(slackTeamId, channel),
+      slackChartTarget(slackTeamId, channel),
       userId,
       accountId,
       req,

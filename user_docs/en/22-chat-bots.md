@@ -122,6 +122,15 @@ Ask the bot for a picture of your spending. Send `/stats` in Telegram (or `stats
 | Safe to spend | Pro |
 | Income vs expense (last 6 months) | Pro |
 | Top merchants | Pro |
+| Spending calendar (a month as a day grid) | Pro |
+| Category trends (last 6 months) | Pro |
+| Upcoming charges (next 30 days) | Pro |
+| By member (shared accounts) | Pro |
+| Goals and debts | Pro |
+
+The chart picker is grouped: **Spending**, **Budget & money** and **Family & goals**. Under a chart you see the charts of its group and three group buttons; tap a group to switch it — the chart stays on screen and the period stays selected.
+
+Notes: the spending calendar shows a month (this or last), future days stay empty. Category trends, upcoming charges and goals and debts ignore the period. "By member" works only on shared, business and trip accounts with at least two members. With the middle encryption level, category trends, upcoming charges and goals and debts are not available either.
 
 **Periods:** this week, this month, last month, last 3 months. A custom date range is a Pro feature: ask for it in chat, e.g. "show my spending from 1 to 20 October".
 

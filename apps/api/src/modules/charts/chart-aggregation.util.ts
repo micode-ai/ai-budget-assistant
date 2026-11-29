@@ -19,6 +19,8 @@ export interface ChartExpenseRow {
   splits?: AttributableSplit[] | null;
   /** Only loaded for the merchants chart. */
   merchant?: string | null;
+  /** Only loaded for the member chart: who PAID (`paidByUserId`, else the user who logged it). */
+  userId?: string | null;
 }
 
 export interface ChartRefundRow {
@@ -132,6 +134,26 @@ export function totalsByParentCategory(
   };
   for (const r of rows) for (const p of attributeToCategories(r)) add(p.categoryId, p.amount);
   for (const f of refunds) for (const p of attributeRefund(f)) add(p.categoryId, -p.amount);
+  const out = new Map<string | null, number>();
+  for (const [k, v] of totals) out.set(k, round2(v));
+  return out;
+}
+
+/**
+ * Net spend per payer (`userId` here is the payer: `paidByUserId ?? userId`; key null = unknown). A refund
+ * nets against the payer of its ORIGINAL expense. Zero and negative entries are kept; callers filter.
+ */
+export function totalsByMember(
+  rows: ChartExpenseRow[],
+  refunds: ChartRefundRow[]
+): Map<string | null, number> {
+  const totals = new Map<string | null, number>();
+  const add = (id: string | null | undefined, amount: number) => {
+    const key = id ?? null;
+    totals.set(key, (totals.get(key) ?? 0) + amount);
+  };
+  for (const r of rows) add(r.userId, Number(r.amount) || 0);
+  for (const f of refunds) add(f.refundOfExpense?.userId, -(Number(f.amount) || 0));
   const out = new Map<string | null, number>();
   for (const [k, v] of totals) out.set(k, round2(v));
   return out;

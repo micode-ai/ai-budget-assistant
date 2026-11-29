@@ -242,6 +242,11 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
         await this.statsHandler.handleCallback(ctx, data.slice('st:'.length));
         return;
       }
+      // Chart picker group switch: sg:<groupIdx>:<typeIdx>:<periodIdx>
+      if (data.startsWith('sg:')) {
+        await this.statsHandler.handleGroupCallback(ctx, data.slice('sg:'.length));
+        return;
+      }
 
       // Account switch callback
       if (data.startsWith('account:')) {

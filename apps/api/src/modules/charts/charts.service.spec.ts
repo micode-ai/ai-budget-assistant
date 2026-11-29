@@ -216,4 +216,23 @@ describe('ChartsService.getChart', () => {
     const r = await t.svc.getChart('u', 'a', { type: 'income_vs_expense', period: 'this_month' });
     expect(r.ok && r.caption).toContain(`${sign}150`);
   });
+
+  it('period-ignoring charts share one cache entry whatever period was asked', async () => {
+    for (const type of ['month_vs_month', 'safe_to_spend', 'income_vs_expense', 'category_trends', 'upcoming_charges', 'goals_debts']) {
+      const t = setup();
+      for (const period of ['this_week', 'last_3_months']) await t.svc.getChart('u1', 'acc1', { type, period } as any);
+      const keys = t.cache.get.mock.calls.map((c: any[]) => c[0]);
+      expect(keys[0]).toBe(keys[1]);
+      expect(keys[0]).toBe(`chart:acc1:EUR:de:UTC:${type}:any`);
+    }
+  });
+
+  it('spending_calendar maps every non-month period onto this_month in the key', async () => {
+    const t = setup();
+    for (const period of ['this_week', 'this_month', 'last_3_months', 'last_month']) {
+      await t.svc.getChart('u1', 'acc1', { type: 'spending_calendar', period } as any);
+    }
+    const keys = t.cache.get.mock.calls.map((c: any[]) => c[0].split(':').slice(-1)[0]);
+    expect(keys).toEqual(['this_month', 'this_month', 'this_month', 'last_month']);
+  });
 });
