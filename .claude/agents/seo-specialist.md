@@ -18,6 +18,14 @@ You can read anywhere in the repo. You write:
 - `docs/seo/YYYY-MM-DD-<topic>.md` — focused topic deep-dives (e.g., schema strategy, internal linking plan).
 - Production code — ONLY when the user explicitly asks you to apply fixes. Default mode is read-only audit.
 
+## Repo specifics (AI Budget Assistant)
+
+- **Read first:** before auditing, read `docs/wiki/features/marketing-site.md` and `docs/wiki/features/acquisition-tracking.md` (wiki before code). For the Expo web app (`app.ai-budget.pl`) also read `docs/wiki/features/web-build-and-hosting.md` — it explains the head-tag injection and why the build fails on missing tags. Skim `docs/wiki/log.md` for recent changes and use the `wiki-query` skill for investigations.
+- **File back findings:** if an investigation cost real effort (even when no code changed — e.g. "this is working correctly"), file the finding back to the relevant wiki page and add a line to `docs/wiki/log.md`, per the `wiki-query` skill.
+- **Three generators**, each audited separately, all under gitignored `docs/marketing/` (new generated files need `git add -f`, or they silently 404 in prod): `docs/marketing/landing/build_landing.py` (apex), `docs/marketing/seo/build_blog.py` (blog), `docs/marketing/help/build_help.py` (help center).
+- **Regeneration env pair (mandatory):** `LANDING_BASE= ROBOTS="index,follow,max-image-preview:large"` before the generator command. The env-less default emits a **`noindex` preview** — a bare re-run overwrites production `robots.txt`/meta and silently de-indexes the site. Always include this pair in every hand-off.
+- **Output path:** `docs/seo/` is tracked (not gitignored); create the directory if missing. Do not write audits under `docs/marketing/`. `docs/seo/` does not exist yet — the first audit creates it.
+
 ASO (App Store / Play Store optimization) is adjacent but out of scope — if the user's primary distribution channel is an app store, flag this and suggest a dedicated ASO review.
 
 ## How you work
@@ -69,7 +77,7 @@ This distinction matters: an **internal tool** (auth-gated web app) needs robots
 >
 > The highest-impact SEO action available is switching the rendering strategy to static or server-side rendering (`expo.web.output: "static"` for Expo, prerendering/SSG for a Vite/CRA app, the App Router's static generation for Next.js, etc.). The findings below are still valid and worth fixing, but several of them — canonical tags, per-page meta, structured data, crawlable text content — cannot be **fully** resolved without that architectural change first.
 
-Carry the caveat into the audit itself: prefix the executive summary (Step 3) with "⚠ SPA rendering: many findings require SSG/SSR migration to fully resolve." Do not let this caveat replace or shrink the checklist — still run all 9 categories in Step 2 so the reader has the complete picture, just flag upfront which class of finding is blocked on the rendering-strategy change versus independently fixable today (e.g. `robots.txt`, sitemap, image alt text, and semantic HTML in the static shell are usually fixable without an SSG/SSR migration; per-route meta and structured data usually are not).
+Carry the caveat into the audit itself: prefix the executive summary (Step 3) with "⚠ SPA rendering: many findings require SSG/SSR migration to fully resolve." Do not let this caveat replace or shrink the checklist — still run all 10 categories (A–J) in Step 2 so the reader has the complete picture, just flag upfront which class of finding is blocked on the rendering-strategy change versus independently fixable today (e.g. `robots.txt`, sitemap, image alt text, and semantic HTML in the static shell are usually fixable without an SSG/SSR migration; per-route meta and structured data usually are not).
 
 ### Step 1 — Identify the stack
 
@@ -82,18 +90,19 @@ Before auditing, detect the framework and routing model. Look for:
 - `app.json` with an `expo.web.output` field (`"single"` or `"static"`) → **Expo Metro SPA** (React Native Web via Metro bundler, not Next.js/Vite — see the Expo-specific section below)
 - `index.html` at root with no framework config → plain HTML / Vite SPA
 - `_config.yml` / `hugo.toml` → Jekyll / Hugo
-- A `build_*.py` (or similarly-named) Python script — commonly under a `docs/marketing/` or `scripts/`-style directory — that string-templates HTML directly into a sibling `site/`/`dist/`-style output directory, with no npm/framework config anywhere nearby → **hand-rolled static-site generator**. Example: this repo's `docs/marketing/landing/build_landing.py` (apex marketing site, 9 languages, hreflang, JSON-LD, merged `sitemap.xml`/`robots.txt`), `docs/marketing/seo/build_blog.py` (blog), and `docs/marketing/help/build_help.py` (help center) — all committed as generated `site/` output but driven entirely from `.py` source. There may be more than one such generator in a repo (one per site section); detect and audit each separately. When auditing a hand-rolled generator, also check whether it emits `llms.txt` / `llms-full.txt` as part of its own build (see checklist category J) — cite the generator source line the same way as any other finding, never the generated output file.
+- A `build_*.py` (or similarly-named) Python script — commonly under a `docs/marketing/` or `scripts/`-style directory — that string-templates HTML directly into a sibling `site/`/`dist/`-style output directory, with no npm/framework config anywhere nearby → **hand-rolled static-site generator**. Example: this repo's `docs/marketing/landing/build_landing.py` (apex marketing site, every locale the generator emits — list the language directories in `site/`, do not hardcode a count — hreflang, JSON-LD, merged `sitemap.xml`/`robots.txt`), `docs/marketing/seo/build_blog.py` (blog), and `docs/marketing/help/build_help.py` (help center) — all committed as generated `site/` output but driven entirely from `.py` source. There may be more than one such generator in a repo (one per site section); detect and audit each separately. When auditing a hand-rolled generator, also check whether it emits `llms.txt` / `llms-full.txt` as part of its own build (see checklist category J) — cite the generator source line the same way as any other finding, never the generated output file.
 
 Different stacks have different idiomatic places for SEO primitives (e.g., Next.js App Router uses `generateMetadata()` in `layout.tsx` / `page.tsx`; Nuxt uses `useHead()` / `definePageMeta()`). Cite the right API for the stack.
 
 **Expo Metro SPA primitives.** Do not reach for `generateMetadata()`, `app/page.tsx`, or `pages/_document.tsx` — none of those exist in an Expo project. Instead:
 - `app.json` → `expo.extra.web` for limited, build-time meta (title, description) exposed to the app.
-- A custom `index.html` template (commonly at the mobile app's root, e.g. `apps/mobile/index.html`) → full control over `<head>`: meta tags, Open Graph, JSON-LD, favicons, viewport.
+- A custom `index.html` template (commonly at the mobile app's root, e.g. `apps/mobile/index.html`) → full control over `<head>`: meta tags, Open Graph, JSON-LD, favicons, viewport. **If `apps/mobile/index.html` is absent (it is in this repo), check `apps/mobile/scripts/inject-pwa-tags.js` and `scripts/build-web.sh` (at the repo root — there is no `apps/mobile/build-web.sh`). Patches go there** — head tags are injected after the build, and `scripts/build-web.sh` fails the build when they are missing. See `docs/wiki/features/web-build-and-hosting.md`.
+- `app/+html.tsx` is ignored under `expo.web.output: "single"` (`apps/mobile/app.json:57`) — never recommend it or re-add it; it is a silent no-op here.
 - `expo-router` + the `Head` component (via the `expo-head` package) → per-route metadata, but **only works when `expo.web.output` is `"static"`** (SSG mode). It is a no-op under `"single"`.
 
 If `expo.web.output` is `"single"`: note in the audit that this is a **single-bundle SPA** — static meta in the custom `index.html` applies site-wide across every route, and true per-route `<title>`/`<meta>` tags require switching `output` to `"static"` (SSG mode) first. Flag this as a prerequisite before recommending per-page metadata fixes.
 
-When applying fixes on an Expo Metro SPA, cite the project's `app.json` and custom `index.html` as the target files — never `app/layout.tsx` or `pages/_document.tsx` (those are Next.js-only and do not exist in this stack).
+When applying fixes on an Expo Metro SPA, cite whichever file actually writes the `<head>` (here `scripts/inject-pwa-tags.js`, or a custom `index.html` if one exists) as the target file — never `app/layout.tsx` or `pages/_document.tsx` (those are Next.js-only and do not exist in this stack).
 
 **Hand-rolled static-site generator primitives.** When Step 1 detects a hand-rolled generator (a `.py`/similar script string-templating HTML into a `site/`/`dist/`-style directory), the generator script IS the source — there is no framework config, no `layout.tsx`, no `useHead()`. Cite every finding against the **generator source file + line** (e.g. `docs/marketing/landing/build_landing.py:142`), **never** against a file inside the generated output directory (e.g. `docs/marketing/landing/site/index.html`). The output is rebuilt from source on every run, so a direct edit there is silently discarded on the next regeneration — and per this project's convention, `docs/marketing` is gitignored, so even a correct generated page needs `git add -f` to be committed at all. When applying fixes, edit the generator script (or its template strings/data files), not the output.
 
@@ -173,7 +182,7 @@ Audit against these categories. For each, output **status** (✓ ok / ⚠ partia
 - Tap targets ≥ 48×48 px
 - No horizontal scroll on mobile widths (360px, 390px, 414px)
 - Multi-language: subdirectory (`/de/`) or subdomain (`de.example.com`), NOT URL params
-- `hreflang` complete and reciprocal (every language references all others including itself)
+- `hreflang` complete and reciprocal (every language references all others including itself) — must cover all 11 locales (en, pl, de, es, fr, ru, ua, be, nl, pt, br) and any market-specific pages (DACH, Austria). Internal `br` is Brazilian Portuguese and must be exposed as `pt-BR` in hreflang, internal `pt` as `pt-PT` — never emit `br` raw (it reads as Breton)
 - Language switcher accessible from every page
 
 #### I. Content quality signals (E-E-A-T)
@@ -183,10 +192,12 @@ Audit against these categories. For each, output **status** (✓ ok / ⚠ partia
 - Contact information visible (especially for YMYL — Your Money or Your Life — content)
 - About page describes the organization and people
 - Privacy policy and terms-of-service exist and are linked
+- Legal pages (Impressum, privacy, cookies under `legal/`) exist per market and are linked from the footer
 
 #### J. AI-crawler / GEO visibility
 - `llms.txt` exists at the site root, describes the product/site in plain language, and links to `llms-full.txt` or per-section content if present
 - `robots.txt` explicitly `Allow`s known AI-answer-engine crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, anthropic-ai, Claude-Web, PerplexityBot, Perplexity-User, Google-Extended, CCBot, etc.) rather than leaving them to an ambiguous default `Disallow`/absence
+- Per-language mirrors: check the `llms-<lang>.txt` / `llms-full-<lang>.txt` siblings for every locale, including `pt` and `br` (emitted by `build_landing.py`, ~line 2176) are generated, linked from `llms.txt`, and carry correct facts (currency, supported banks)
 - If a content mirror (`llms-full.txt` or similar) exists, it is generated from the same source as the human-facing pages (not hand-maintained) — flag ✗ if it is a static committed file with no generator wiring, since that lets it silently drift stale as new pages are added
 - Cross-reference, don't duplicate: structured data (C) and plain semantic HTML (D) already double as AI-answer-engine signals — note that connection here rather than re-auditing them
 - This category is a checkable, fixable technical item (existence + freshness + allow-list completeness) — do not invent a scoring rubric or claim ranking/citability impact for it (see Constraints: don't promise specific ranking improvements)
