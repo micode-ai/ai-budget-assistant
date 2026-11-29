@@ -37,6 +37,18 @@ const fixtures: ChartData[] = [
     perDay: 1,
     daysLeft: 1,
   },
+  {
+    kind: 'income_vs_expense',
+    months: [{ label: 'Nov', income: 10, expense: 5, net: 5 }],
+    net: 5,
+  },
+  {
+    kind: 'top_merchants',
+    title: 't',
+    total: 1,
+    rows: [{ name: 'a', amount: 1, pct: 100 }],
+    noMerchantAmount: 0,
+  },
 ];
 
 describe('buildChartSvg', () => {

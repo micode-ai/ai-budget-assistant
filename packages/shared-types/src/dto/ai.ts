@@ -201,7 +201,14 @@ export interface ChatActionResult {
 
 /** Mirror of apps/api charts/chart-types.ts ChartRequest (the API keeps its own copy). */
 export interface ChartRequest {
-  type: 'spending_period' | 'month_vs_month' | 'by_category' | 'budgets' | 'safe_to_spend';
+  type:
+    | 'spending_period'
+    | 'month_vs_month'
+    | 'by_category'
+    | 'budgets'
+    | 'safe_to_spend'
+    | 'income_vs_expense'
+    | 'top_merchants';
   period: 'this_week' | 'this_month' | 'last_month' | 'last_3_months' | 'custom';
   startDate?: string;
   endDate?: string;

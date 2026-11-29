@@ -46,7 +46,10 @@ function makeService(overrides: {
     $transaction: jest.fn(async (cb: any) => cb(txBase)),
   };
 
-  const cache: any = { del: jest.fn().mockResolvedValue(undefined) };
+  const cache: any = {
+    del: jest.fn().mockResolvedValue(undefined),
+    delByPrefix: jest.fn().mockResolvedValue(undefined),
+  };
   const gamificationService: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
   const familyFeed: any = { recordEvent: jest.fn().mockResolvedValue(undefined) };
 
@@ -233,6 +236,7 @@ describe('IncomesService.create', () => {
 
     expect(gamificationService.checkAchievements).toHaveBeenCalledWith('acc-1', 'user-1');
     expect(cache.del).toHaveBeenCalledWith('uc:acc-1');
+    expect(cache.delByPrefix).toHaveBeenCalledWith('chart:acc-1:');
   });
 
   it('records a family-feed INCOME_ADDED event fire-and-forget', async () => {
@@ -441,7 +445,10 @@ describe('IncomesService.create wallet currency registration', () => {
         }),
       ),
     };
-    const cache: any = { del: jest.fn().mockResolvedValue(undefined) };
+    const cache: any = {
+    del: jest.fn().mockResolvedValue(undefined),
+    delByPrefix: jest.fn().mockResolvedValue(undefined),
+  };
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
     const ensureCurrencies = jest.fn().mockResolvedValue(undefined);
     const service = new IncomesService(

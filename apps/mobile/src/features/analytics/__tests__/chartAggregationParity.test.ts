@@ -3,6 +3,7 @@ import { buildParentOf } from '../buildParentOf';
 import { groupExpensesByCategory } from '../categoryGrouping';
 import { rollUpCategoryTotals } from '../categoryRollup';
 import { localDayKey } from '../localDayKey';
+import { groupMerchants } from '../merchantGrouping';
 
 // Shared literal fixture: keep identical to apps/api chart-aggregation.util.spec.ts
 // (no cross-import: ABA-751).
@@ -75,5 +76,27 @@ describe('chart aggregation parity with the Analytics screen', () => {
     const date = new Date('2026-11-02T00:00:00.000Z');
     expect(localDayKey(date)).toBe('2026-11-02');
     expect(date.toISOString().slice(0, 10)).toBe('2026-11-02');
+  });
+
+  it('groups merchants like the chart (trim + lowercase key, most common spelling, largest first)', () => {
+    // Literal fixture: keep identical to apps/api chart-aggregation.util.spec.ts (groupMerchantTotals).
+    const ROWS = [
+      { amount: 10, merchant: 'LIDL' },
+      { amount: 20, merchant: 'Lidl' },
+      { amount: 5, merchant: 'lidl ' },
+      { amount: 1, merchant: ' Lidl' },
+      { amount: 7, merchant: 'Zabka' },
+      { amount: 3, merchant: 'ŻABKA' },
+      { amount: 99, merchant: null },
+    ];
+    const groups = groupMerchants(
+      ROWS.map((r) => ({ ...r, currencyCode: 'USD' })),
+      (r) => r.amount,
+    );
+    expect(groups.map((g) => [g.merchant, g.amount])).toEqual([
+      ['Lidl', 36],
+      ['Zabka', 7],
+      ['ŻABKA', 3],
+    ]);
   });
 });

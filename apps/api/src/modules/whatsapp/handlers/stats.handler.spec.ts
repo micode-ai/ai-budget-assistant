@@ -37,7 +37,7 @@ describe('WhatsApp StatsHandler', () => {
     expect(order).toEqual(['upload', 'image', 'list', 'list']);
     const types = client.sendList.mock.calls[0][3];
     const periods = client.sendList.mock.calls[1][3];
-    expect(types).toHaveLength(5);
+    expect(types).toHaveLength(7);
     expect(periods).toHaveLength(4);
     expect(types[2].id).toBe('st--t--2--1');
     expect(periods[3].id).toBe('st--p--0--3');

@@ -203,3 +203,31 @@ These rulings override the text above; the current behaviour is on `docs/wiki/fe
   WhatsApp and Slack `stats` commands and by Telegram's first send.
 - **Tabular figures** are not available: resvg ignores `font-feature-settings`; proportional Inter
   digits are accepted.
+
+## Addendum: charts 6-7 (Bot charts 2)
+
+Two more chart kinds, both **Pro** (`CHART_TIER`). Built in `modules/charts/` on the same pipeline (tier -> cache -> rate limit -> data -> render).
+
+### 6. `income_vs_expense`
+- Always the last 6 financial months ending with the current one (anchor day honoured); the period is ignored, like `month_vs_month`.
+- Per month an income bar (green) and an expense bar (the brand gradient), plus a signed net label under the month (`+` / U+2212, negative in the danger colour `COLORS.negative`). Headline = the 6-month net, signed; the sub line says "saved over 6 months" or "overspent over 6 months" (localised, danger colour when negative).
+- Rules mirror the app's `monthlyCashFlow`: a row counts in the month holding its day. Expenses: not deleted, not planned, not `isSplitReceivable`, split-aware not needed (totals only). Incomes: not deleted, not `isSplitReceivable` and `EXCLUDE_REFUND_INCOME` (a linked refund is never income). Linked refunds net the expense of the refund's own month (`loadRefundsInRange`); a month's expense is clamped at 0.
+- As in the app (`filterIncomeConsumption` only drops split receivables), a debt income and a transfer income the user opted into (`countAsIncome`) DO count as income. A plain transfer creates no `Income` row, so it never appears.
+- FX: everything converted to `user.currencyCode`; a row with no rate is dropped and flags `fxApproximate`, never summed unconverted.
+- Elapsed data only: range queries end at today, so the running month holds only elapsed days. A month is drawn (as zero if empty) only when it is in the past and ends on or after the account's first transaction (`findFirst` ordered by date on both tables); earlier months are not drawn, so the chart may have fewer than 6 groups. All drawn months zero (or nothing at all) -> `no_data`.
+- Works at `encryptionTier` 1 (no names are read); tier >= 2 -> `encrypted_full`.
+- Data: `IncomeVsExpenseData { months: { label, income, expense, net }[]; net }`.
+
+### 7. `top_merchants`
+- Period-aware like `by_category` (this_week, this_month, last_month, last_3_months, custom; custom is Pro anyway). Title = the period title.
+- Grouping mirrors `groupMerchants`: key `trim().toLowerCase()`, label = the most common spelling (first seen wins a tie), gross spend per merchant (the app does not net refunds there either). Top 6 + "Other" (<= 7 rows, percentages sum to 100). Rows without a merchant are not ranked; their sum (`noMerchantAmount`) is shown as the sub line "no merchant: X" when > 0. Headline = the merchant-attributed total.
+- All spend without merchants -> `no_data`, never an empty chart with only a footnote.
+- Names go through the one `truncateLabel` sanitiser in the template (escape, emoji strip, 22 chars, fallback `unnamedMerchant`); the data service passes them through untouched.
+- `merchant` is in `ENCRYPTION_FIELDS.expense.tier1`: at `encryptionTier == 1` the chart is refused with `encrypted_names`.
+- Data: `TopMerchantsData { title, total, rows, noMerchantAmount }`.
+
+New label keys in `chart-labels.ts` (11 locales): `incomeWord`, `expenseWord`, `incomeVsExpenseTitle`, `savedOver`, `overspentOver`, `noMerchant`, `unnamedMerchant`. Parity: `chartAggregationParity.test.ts` pins `groupMerchants` against the same literal fixture as `groupMerchantTotals`.
+
+### Addendum fixes (review round 1)
+- `income_vs_expense`: the month's expense is not clamped before the net (a refund larger than the month's spend keeps its excess in the month net and the 6-month headline); only the drawn bar is `max(0, expense)`. The sub line is count-aware ("saved over N months" / "overspent over N months", `chartNetPeriod`, `Intl.PluralRules` forms in all 11 locales; the keys `savedOver`/`overspentOver` were replaced by the plural tables). Debt incomes count (the income `where` has no `isDebt`).
+- `top_merchants` and `by_category` share `rankedRows` (templates/theme.ts); with the "no merchant" sub line the rows start 10 px-units lower with a tighter pitch so 7 rows still clear the footer.

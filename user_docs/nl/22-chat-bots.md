@@ -120,12 +120,14 @@ Vraag de bot om een plaatje van je uitgaven. Stuur `/stats` in Telegram (of `sta
 | Maand versus maand | Pro |
 | Budgetten | Pro |
 | Veilig te besteden | Pro |
+| Inkomsten en uitgaven (6 maanden) | Pro |
+| Top winkels | Pro |
 
 **Periodes:** deze week, deze maand, vorige maand, laatste 3 maanden. Een eigen datumbereik is een Pro-functie: vraag erom in de chat, bijv. "toon mijn uitgaven van 1 tot 20 oktober".
 
 **Vraag het in de chat:** je kunt ook schrijven „laat zien waar mijn geld deze maand naartoe ging” — de bot antwoordt en stuurt de grafiek na zijn antwoord.
 
-**Versleuteling:** bij het hoogste versleutelingsniveau zijn er geen grafieken, en bij het middelste niveau ontbreken de grafieken per categorie en budgetten (de namen zijn versleuteld).
+**Versleuteling:** bij het hoogste versleutelingsniveau zijn er geen grafieken, en bij het middelste niveau ontbreken de grafieken per categorie, budgetten en top winkels (de namen zijn versleuteld).
 
 De cijfers komen uit je eigen gegevens, nooit van de AI. Zijn er geen gegevens voor de periode, dan zegt de bot dat in plaats van een lege grafiek te tekenen. In Slack werken grafieken alleen in privéberichten. Je kunt maximaal 10 grafieken per 10 minuten opvragen.
 

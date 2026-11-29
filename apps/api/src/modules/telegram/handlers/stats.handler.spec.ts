@@ -37,7 +37,7 @@ describe('StatsHandler', () => {
     expect(media).toEqual({ source: png });
     expect(extra.caption).toBe('cap');
     expect(extra.parse_mode).toBe('HTML');
-    expect(extra.reply_markup.inline_keyboard).toHaveLength(2);
+    expect(extra.reply_markup.inline_keyboard).toHaveLength(3);
     expect(extra.reply_markup.inline_keyboard[0][0].callback_data).toBe('st:0:1');
     expect(extra.reply_markup.inline_keyboard[0][1].text).toContain('🔒');
   });
@@ -102,7 +102,7 @@ describe('StatsHandler', () => {
     expect(charts.getChart).toHaveBeenCalledWith('u1', 'a1', { type: 'by_category', period: 'last_3_months' });
     const [media, extra] = ctx.editMessageMedia.mock.calls[0];
     expect(media).toEqual({ type: 'photo', media: { source: png }, caption: 'cap', parse_mode: 'HTML' });
-    expect(extra.reply_markup.inline_keyboard).toHaveLength(2);
+    expect(extra.reply_markup.inline_keyboard).toHaveLength(3);
     expect(ctx.replyWithPhoto).not.toHaveBeenCalled();
     expect(ctx.answerCbQuery).toHaveBeenCalled();
   });

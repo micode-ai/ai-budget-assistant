@@ -17,6 +17,8 @@ export interface ChartExpenseRow {
   categoryId: string | null;
   categorySplits?: AttributableSplit[] | null;
   splits?: AttributableSplit[] | null;
+  /** Only loaded for the merchants chart. */
+  merchant?: string | null;
 }
 
 export interface ChartRefundRow {
@@ -173,4 +175,86 @@ export function topWithOther(
       }
     });
   return slices.map((s, i) => ({ ...s, pct: pct[i] }));
+}
+
+export interface ChartIncomeRow {
+  amount: number;
+  /** `@db.Date` value: its day is the UTC date. */
+  date: Date;
+}
+
+/**
+ * Income and expense per window (`from`/`to` inclusive day keys, oldest first). Mirrors the app's
+ * `monthlyCashFlow`: a row counts in the window holding its day. Expenses are net of refunds dated in
+ * the same window (the refund's own month). The expense is NOT clamped: a refund larger than the month's spend yields a negative expense so the net keeps it (callers draw max(0, expense)).
+ * Callers pass income rows with linked refunds already excluded.
+ */
+export function monthlyIncomeExpense(
+  expenses: ChartExpenseRow[],
+  refunds: ChartRefundRow[],
+  incomes: ChartIncomeRow[],
+  windows: { from: string; to: string }[]
+): { income: number; expense: number }[] {
+  const within = (d: Date, w: { from: string; to: string }): boolean => {
+    const k = dayKeyOf(d);
+    return k >= w.from && k <= w.to;
+  };
+  return windows.map((w) => {
+    const spent = expenses.filter((e) => within(e.date, w)).reduce((s, e) => s + (Number(e.amount) || 0), 0);
+    const refunded = refunds.filter((f) => within(f.date, w)).reduce((s, f) => s + (Number(f.amount) || 0), 0);
+    const income = incomes.filter((i) => within(i.date, w)).reduce((s, i) => s + (Number(i.amount) || 0), 0);
+    return { income: round2(income), expense: round2(spent - refunded) };
+  });
+}
+
+export interface ChartMerchantRow {
+  amount: number;
+  merchant?: string | null;
+}
+
+export interface MerchantTotal {
+  /** `trim().toLowerCase()` of the spelling. */
+  key: string;
+  /** The most common spelling in the group (first seen wins a tie). */
+  merchant: string;
+  amount: number;
+}
+
+/**
+ * Mirrors the app's `groupMerchants` (merchantGrouping.ts): one group per `trim().toLowerCase()`,
+ * labelled with its most common spelling, largest amount first. Rows without a merchant are not ranked;
+ * their sum is returned as `noMerchantAmount`.
+ */
+export function groupMerchantTotals(rows: ChartMerchantRow[]): {
+  groups: MerchantTotal[];
+  noMerchantAmount: number;
+} {
+  const groups = new Map<string, { amount: number; spellings: Map<string, number> }>();
+  let noMerchant = 0;
+  for (const r of rows) {
+    const amount = Number(r.amount) || 0;
+    const raw = r.merchant?.trim();
+    if (!raw) {
+      noMerchant += amount;
+      continue;
+    }
+    const key = raw.toLowerCase();
+    const g = groups.get(key) ?? { amount: 0, spellings: new Map<string, number>() };
+    g.amount += amount;
+    g.spellings.set(raw, (g.spellings.get(raw) ?? 0) + 1);
+    groups.set(key, g);
+  }
+  const out: MerchantTotal[] = [...groups.entries()].map(([key, g]) => {
+    let best = '';
+    let bestCount = 0;
+    for (const [spelling, count] of g.spellings) {
+      if (count > bestCount) {
+        best = spelling;
+        bestCount = count;
+      }
+    }
+    return { key, merchant: best, amount: round2(g.amount) };
+  });
+  out.sort((a, b) => b.amount - a.amount);
+  return { groups: out, noMerchantAmount: round2(noMerchant) };
 }

@@ -117,12 +117,14 @@ Poproś bota o obrazek ze swoimi wydatkami. Wyślij `/stats` w Telegramie (albo 
 | Miesiąc do miesiąca | Pro |
 | Budżety | Pro |
 | Bezpieczna kwota do wydania | Pro |
+| Przychody i wydatki (6 miesięcy) | Pro |
+| Top sklepy | Pro |
 
 **Okresy:** ten tydzień, ten miesiąc, poprzedni miesiąc, ostatnie 3 miesiące. Własny zakres dat to funkcja Pro: poproś o niego na czacie, np. „pokaż moje wydatki od 1 do 20 października”.
 
 **Zapytaj na czacie:** możesz też napisać „pokaż, na co poszły moje pieniądze w tym miesiącu” — bot odpowie i wyśle wykres po swojej odpowiedzi.
 
-**Szyfrowanie:** przy najwyższym poziomie szyfrowania wykresy nie są dostępne, a przy średnim brak wykresów według kategorii i budżetów (nazwy są zaszyfrowane).
+**Szyfrowanie:** przy najwyższym poziomie szyfrowania wykresy nie są dostępne, a przy średnim brak wykresów według kategorii, budżetów i top sklepów (nazwy są zaszyfrowane).
 
 Liczby pochodzą z Twoich danych, nigdy od AI. Jeśli za dany okres nie ma danych, bot to powie zamiast rysować pusty wykres. Na Slacku wykresy działają tylko w wiadomościach prywatnych. Możesz poprosić o maksymalnie 10 wykresów na 10 minut.
 

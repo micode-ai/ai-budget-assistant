@@ -4,7 +4,7 @@ import { BudgetsService } from '../budgets/budgets.service';
 import { SafeToSpendService } from '../insights/safe-to-spend.service';
 import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
 import { getRatesSafe, unitRate, applyUnitRate } from '../../common/utils/fx';
-import { loadRefundsInRange } from '../../common/utils/refund-netting';
+import { EXCLUDE_REFUND_INCOME, loadRefundsInRange } from '../../common/utils/refund-netting';
 import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
 import { toIntlLocale } from '../../common/utils/app-locale';
@@ -13,6 +13,8 @@ import {
   ChartExpenseRow,
   ChartRefundRow,
   convertRows,
+  groupMerchantTotals,
+  monthlyIncomeExpense,
   topWithOther,
   totalsByParentCategory,
 } from './chart-aggregation.util';
@@ -82,7 +84,10 @@ export class ChartDataService {
   async load(input: ChartLoadInput): Promise<ChartLoadResult> {
     const { req, encryptionTier } = input;
     if (encryptionTier >= 2) return { refusal: 'encrypted_full' };
-    if (encryptionTier === 1 && (req.type === 'by_category' || req.type === 'budgets')) {
+    if (
+      encryptionTier === 1 &&
+      (req.type === 'by_category' || req.type === 'budgets' || req.type === 'top_merchants')
+    ) {
       return { refusal: 'encrypted_names' };
     }
     switch (req.type) {
@@ -96,6 +101,10 @@ export class ChartDataService {
         return this.budgetsChart(input);
       case 'safe_to_spend':
         return this.safeToSpendChart(input);
+      case 'income_vs_expense':
+        return this.incomeVsExpense(input);
+      case 'top_merchants':
+        return this.topMerchants(input);
       default:
         return { refusal: 'no_data' };
     }
@@ -106,7 +115,8 @@ export class ChartDataService {
     accountId: string,
     currency: string,
     from: string,
-    to: string
+    to: string,
+    withMerchant = false
   ): Promise<Loaded> {
     const range = { gte: utcDate(from), lte: utcDate(to) };
     const [rawRows, rawRefunds] = await Promise.all([
@@ -124,6 +134,7 @@ export class ChartDataService {
           currencyCode: true,
           date: true,
           categoryId: true,
+          ...(withMerchant ? { merchant: true } : {}),
           categorySplits: {
             where: { isDeleted: false },
             select: { categoryId: true, amount: true },
@@ -139,6 +150,7 @@ export class ChartDataService {
       currencyCode: r.currencyCode,
       date: r.date,
       categoryId: r.categoryId ?? null,
+      ...(withMerchant ? { merchant: r.merchant ?? null } : {}),
       categorySplits: (r.categorySplits ?? []).map((s: any) => ({
         categoryId: s.categoryId,
         amount: Number(s.amount),
@@ -397,6 +409,144 @@ export class ChartDataService {
         title: this.periodTitle(i.lang, i.req, w.from, w.to, todayKey(new Date(), i.timezone)),
         total,
         rows,
+      },
+      fxApproximate: cur.fxApproximate,
+    };
+  }
+
+  /**
+   * Incomes dated in [from, to], converted to `currency`. Same rules as the Analytics income total:
+   * not deleted, not a split receivable, and linked refunds are not income (they net spend instead).
+   * Debts and transfer-opt-in incomes count, exactly as in the app's cash flow.
+   */
+  private async loadIncomes(
+    accountId: string,
+    currency: string,
+    from: string,
+    to: string
+  ): Promise<{
+    rows: { amount: number; currencyCode: string; date: Date }[];
+    fxApproximate: boolean;
+    empty: boolean;
+  }> {
+    const raw: any[] = await this.prisma.income.findMany({
+      where: {
+        accountId,
+        isDeleted: false,
+        ...EXCLUDE_SPLIT_RECEIVABLE,
+        ...EXCLUDE_REFUND_INCOME,
+        date: { gte: utcDate(from), lte: utcDate(to) },
+      },
+      select: { amount: true, currencyCode: true, date: true },
+    });
+    const rows = raw.map((r) => ({
+      amount: Number(r.amount),
+      currencyCode: r.currencyCode as string,
+      date: r.date as Date,
+    }));
+    if (rows.length === 0) return { rows, fxApproximate: false, empty: true };
+    const rates = rows.some((r) => r.currencyCode !== currency)
+      ? await getRatesSafe(this.exchangeRates, currency)
+      : null;
+    const c = convertRows(rows, currency, rates);
+    return { rows: c.rows, fxApproximate: c.fxApproximate, empty: false };
+  }
+
+  /** The last 6 financial months ending with the current one; the period is ignored. */
+  private async incomeVsExpense(i: ChartLoadInput): Promise<ChartLoadResult> {
+    const anchor = await this.budgets.getAccountAnchorDay(i.accountId);
+    const now = new Date();
+    const today = todayKey(now, i.timezone);
+    const wins = [-5, -4, -3, -2, -1, 0].map((d) => monthWindowFor(now, i.timezone, anchor, d));
+    // Only elapsed days of the running month: nothing dated after today is read.
+    const to = wins[5].to < today ? wins[5].to : today;
+
+    const [exp, incomes, firstExpense, firstIncome] = await Promise.all([
+      this.loadRange(i.accountId, i.currency, wins[0].from, to),
+      this.loadIncomes(i.accountId, i.currency, wins[0].from, to),
+      this.prisma.expense.findFirst({
+        where: {
+          accountId: i.accountId,
+          isDeleted: false,
+          isPlanned: false,
+          ...EXCLUDE_SPLIT_RECEIVABLE,
+        },
+        orderBy: { date: 'asc' },
+        select: { date: true },
+      }),
+      this.prisma.income.findFirst({
+        where: {
+          accountId: i.accountId,
+          isDeleted: false,
+          ...EXCLUDE_SPLIT_RECEIVABLE,
+          ...EXCLUDE_REFUND_INCOME,
+        },
+        orderBy: { date: 'asc' },
+        select: { date: true },
+      }),
+    ]);
+    if (exp.empty && incomes.empty) return { refusal: 'no_data' };
+
+    const firstDates = [firstExpense?.date, firstIncome?.date]
+      .filter((d): d is Date => !!d)
+      .map((d) => d.toISOString().slice(0, 10))
+      .sort();
+    const history = firstDates[0] ?? wins[0].from;
+    const totals = monthlyIncomeExpense(exp.rows, exp.refunds, incomes.rows, wins);
+
+    const fmt = new Intl.DateTimeFormat(toIntlLocale(i.lang), { month: 'short', timeZone: 'UTC' });
+    const months = wins
+      .map((w, idx) => ({
+        label: fmt.format(utcDate(this.midpoint(w))),
+        income: totals[idx].income,
+        // The bar never goes below 0, but the net keeps an excess refund.
+        expense: Math.max(0, totals[idx].expense),
+        net: round2(totals[idx].income - totals[idx].expense),
+        end: w.to,
+      }))
+      // A month that ended before the account's first transaction is outside its history.
+      .filter((m) => m.end >= history)
+      .map(({ end: _end, ...m }) => m);
+    // Every row may have been dropped for lack of a rate: never draw a chart of zeros.
+    if (months.every((m) => m.income === 0 && m.expense === 0 && m.net === 0)) return { refusal: 'no_data' };
+
+    return {
+      data: {
+        kind: 'income_vs_expense',
+        months,
+        net: round2(months.reduce((s, m) => s + m.net, 0)),
+      },
+      fxApproximate: exp.fxApproximate || incomes.fxApproximate,
+    };
+  }
+
+  private async topMerchants(i: ChartLoadInput): Promise<ChartLoadResult> {
+    const anchor = await this.budgets.getAccountAnchorDay(i.accountId);
+    const now = new Date();
+    const w = resolveWindow(i.req, now, i.timezone, anchor);
+    const cur = await this.loadRange(i.accountId, i.currency, w.from, w.to, true);
+    if (cur.empty) return { refusal: 'no_data' };
+
+    // Like the app's by-merchant donut: gross spend per merchant, no refund netting.
+    const { groups, noMerchantAmount } = groupMerchantTotals(cur.rows);
+    const totals = new Map<string | null, number>(groups.map((g) => [g.key, g.amount]));
+    const label = new Map(groups.map((g) => [g.key, g.merchant]));
+    const rows = topWithOther(
+      totals,
+      (key) => label.get(key as string) ?? chartLabel(i.lang, 'unnamed'),
+      chartLabel(i.lang, 'other'),
+      6
+    );
+    const total = round2(rows.reduce((s, r) => s + r.amount, 0));
+    if (rows.length === 0 || total <= 0) return { refusal: 'no_data' };
+
+    return {
+      data: {
+        kind: 'top_merchants',
+        title: this.periodTitle(i.lang, i.req, w.from, w.to, todayKey(now, i.timezone)),
+        total,
+        rows,
+        noMerchantAmount,
       },
       fxApproximate: cur.fxApproximate,
     };

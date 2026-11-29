@@ -110,12 +110,14 @@ Bitte den Bot um ein Bild deiner Ausgaben. Sende `/stats` in Telegram (oder `sta
 | Monat im Vergleich | Pro |
 | Budgets | Pro |
 | Sicher ausgebbar | Pro |
+| Einnahmen und Ausgaben (6 Monate) | Pro |
+| Top-Händler | Pro |
 
 **Zeiträume:** diese Woche, dieser Monat, letzter Monat, letzte 3 Monate. Ein eigener Datumsbereich ist eine Pro-Funktion: Frage im Chat danach, z. B. „zeig meine Ausgaben vom 1. bis 20. Oktober“.
 
 **Im Chat fragen:** Du kannst auch schreiben „zeig mir, wohin mein Geld diesen Monat geflossen ist“ — der Bot antwortet und sendet das Diagramm nach seiner Antwort.
 
-**Verschlüsselung:** Bei der höchsten Verschlüsselungsstufe sind keine Diagramme verfügbar, bei der mittleren Stufe fehlen die Diagramme nach Kategorie und Budgets (Kategorie- und Budgetnamen sind verschlüsselt).
+**Verschlüsselung:** Bei der höchsten Verschlüsselungsstufe sind keine Diagramme verfügbar, bei der mittleren Stufe fehlen die Diagramme nach Kategorie, Budgets und Top-Händler (Kategorie-, Budget- und Händlernamen sind verschlüsselt).
 
 Die Zahlen stammen aus deinen eigenen Daten, nie von der KI. Gibt es für den Zeitraum keine Daten, sagt der Bot das, statt ein leeres Diagramm zu zeichnen. In Slack funktionieren Diagramme nur in Direktnachrichten. Du kannst bis zu 10 Diagramme alle 10 Minuten anfordern.
 

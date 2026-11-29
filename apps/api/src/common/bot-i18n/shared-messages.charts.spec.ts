@@ -4,6 +4,7 @@ import type { ChartRefusal } from '../../modules/charts/chart-types';
 const LANGS = ['en', 'ru', 'ua', 'de', 'es', 'fr', 'pl', 'be', 'nl', 'pt', 'br'];
 const KEYS = [
   'chartsTitle', 'chartTypeSpending', 'chartTypeMonth', 'chartTypeCategory', 'chartTypeBudgets', 'chartTypeSafe',
+  'chartTypeIncomeExpense', 'chartTypeMerchants',
   'chartPeriodWeek', 'chartPeriodMonth', 'chartPeriodLastMonth', 'chartPeriod3Months',
   'chartRefusalNoData', 'chartRefusalTier', 'chartRefusalEncryptedFull', 'chartRefusalEncryptedNames',
   'chartRefusalBalanceUnset', 'chartRefusalRateLimited', 'chartRefusalInvalidPeriod', 'chartRenderFailed', 'chartPickType', 'chartPickPeriod',

@@ -2,9 +2,9 @@
 
 ## What this is
 Branded chart images (PNG) delivered inside Telegram, WhatsApp and Slack: spending over a period,
-month vs month, by category, budgets and safe-to-spend. The user asks with `/stats` (`stats` on
+month vs month, by category, budgets, safe-to-spend, income vs expense and top merchants. The user asks with `/stats` (`stats` on
 WhatsApp and Slack) or in chat ("show me where my money went this month"). Two charts are free
-(spending over a period, by category); the rest are Pro.
+(spending over a period, by category); the rest are Pro (picker order is index order, new types are appended: the five originals, then `income_vs_expense`, `top_merchants`).
 
 ## Entry points
 - `apps/api/src/modules/charts/charts.service.ts` — `getChart`: gates, cache, data, render.
@@ -44,8 +44,8 @@ deleted by `invalidateExpenseChatCache`. Periods are `this_week`, `this_month`, 
 - **Only elapsed days are drawn**; absent data is never drawn as zero. Empty data means a refusal
   text (`no_data`), never a zero chart. An all-zero month-vs-month and a by-category total <= 0 are
   refused too.
-- **Encryption**: `encryptionTier >= 2` gets no chart; tier 1 gets no `by_category` or `budgets`
-  (names are encrypted) and a refusal text instead.
+- **Encryption**: `encryptionTier >= 2` gets no chart; tier 1 gets no `by_category`, `budgets` or
+  `top_merchants` (names are encrypted; `income_vs_expense` works at tier 1) and a refusal text instead.
 - **Budgets are capped at 6 rows** (data service AND template) — the template collides with the
   footer beyond that; by-category templates cap at 7. The budgets headline is "<on track> / <total>"
   (a row is on track when its projection, else its spend, is within the limit), never a summed money
@@ -57,6 +57,20 @@ deleted by `invalidateExpenseChatCache`. Periods are `this_week`, `this_month`, 
 - **Safe-to-spend obligations match `computeSafeToSpend`** (subscriptions + recurring + goals, no
   buffer), so wallet - obligations + income = spendable. The days-left line uses CLDR plural forms
   (`chartDaysLeft`), never "1 days".
+- **Income vs expense** (Pro): always the last 6 financial months ending with the current one (the
+  period is ignored); income bar + expense bar + a net label per month, headline = 6-month net.
+  Rules mirror the app's `monthlyCashFlow`: expenses drop deleted/planned/split-receivable; incomes
+  drop deleted/split-receivable only. **Debt incomes DO count** (the app counts them; excluding by
+  `isDebt` is forbidden by the expense-filters rule), so the chart agrees with Analytics. Linked
+  refund incomes are excluded from income and netted from expenses in the refund's month (raw
+  expense can go negative: the bar is drawn at 0 but net and headline use the raw value). A plain
+  account transfer never creates an `Income`; an opted-in `countAsIncome` transfer leg counts. Months
+  before the account's first transaction are not drawn; all six empty -> `no_data`.
+- **Top merchants** (Pro, period-aware): grouping mirrors the app's `groupMerchants` (key
+  `trim().toLowerCase()`, label = most common spelling), top 6 + "Other", labels through
+  `truncateLabel`. Merchant-less spend is excluded from the ranking and shown as one footnote
+  ("no merchant: X"); only-merchantless data is `no_data`. Refunds are not netted (as in the app).
+  `merchant` is encrypted at tier 1, hence the `encrypted_names` refusal.
 - **Slack is DM-only**: the channel id must start with `D`; anything else fails closed.
 - **Rate limit**: 10 renders per 10 minutes per user, failing closed (`rate_limited`) when Redis
   errors, as `CacheService.incrementWindow` requires.
@@ -74,8 +88,12 @@ deleted by `invalidateExpenseChatCache`. Periods are `this_week`, `this_month`, 
 ## Known gaps
 - Safe-to-spend labels are truncated at 20 characters ("Oczekiwane wpły…").
 - The month axis is fixed at 30 days, so a 31-day month ends at "30".
-- Budget, income and wallet writes do not bust the chart cache; a chart can be up to 10 minutes
-  stale, including after an account moves to `encryptionTier >= 2`.
+- Budget and wallet writes do not bust the chart cache, nor do bulk income updates
+  (`income-bulk.service.ts`) or linking/unlinking a refund (`income-refund.service.ts`); single
+  expense and income writes do. A chart can be up to 10 minutes stale, including after an account
+  moves to `encryptionTier >= 2`.
+- `income_vs_expense` bars differ from the app's earned-vs-spent chart once linked refunds exist
+  (the bot nets refunds out of income and expense; the app does not), but the net is identical.
 - In a Telegram group, another linked user tapping the picker replaces the shared message with
   their own chart (their own data only).
 - Typed synonyms other than the fixed words ("stats?", localised variants) fall through to AI chat.
@@ -84,4 +102,4 @@ deleted by `invalidateExpenseChatCache`. Periods are `this_week`, `this_month`, 
 Design: `docs/superpowers/specs/2026-11-29-bot-charts-design.md` (with an "Amendments during
 implementation" section). Related: [chat-architecture](chat-architecture.md),
 [telegram-bot](../telegram-bot.md), [whatsapp-bot](../whatsapp-bot.md), [slack-bot](../slack-bot.md),
-[safe-to-spend](safe-to-spend.md). [ABA-863](https://github.com/micode-ai/ai-budget-assistant/issues/901).
+[safe-to-spend](safe-to-spend.md). [ABA-863](https://github.com/micode-ai/ai-budget-assistant/issues/901). Charts 6–7 (income vs expense, top merchants): [ABA-864](https://github.com/micode-ai/ai-budget-assistant/issues/902).

@@ -10,8 +10,8 @@ import { t } from '../helpers/i18n';
 
 /**
  * Picker button ids are `<typeIdx>:<periodIdx>`; WhatsApp uses `--` as its
- * separator (UUIDs contain `-`), so row 0 (types) becomes `st--t--<ti>--<pi>`
- * and row 1 (periods) `st--p--<ti>--<pi>`.
+ * separator (UUIDs contain `-`), so the type rows become `st--t--<ti>--<pi>`
+ * and the last row (periods) `st--p--<ti>--<pi>`.
  */
 export function waPickerId(kind: 't' | 'p', buttonId: string): string {
   return `st--${kind}--${buttonId.replace(':', '--')}`;
@@ -47,7 +47,9 @@ export class WhatsAppChartSender implements ChartSender, OnModuleInit {
   ): Promise<void> {
     const mediaId = await this.client.uploadMedia(png, 'image/png', 'chart.png');
     await this.client.sendImage(target, mediaId, caption);
-    const [types = [], periods = []] = buttons;
+    // Type buttons span every row but the last (Telegram/Slack show them 4 + 3); the last row is the periods.
+    const periods = buttons.length > 0 ? buttons[buttons.length - 1] : [];
+    const types = buttons.slice(0, -1).flat();
     const pickType = t('chartPickType', lang);
     const pickPeriod = t('chartPickPeriod', lang);
     // The image is already delivered: a failed picker must not read as a failed chart.

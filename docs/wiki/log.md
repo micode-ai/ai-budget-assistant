@@ -431,6 +431,7 @@ Newest last within each section.
 - 2026-11-29 · [ABA-844](https://github.com/micode-ai/ai-budget-assistant/issues/882) — fix: the help-index chunker split on `'\n'` only, so on CRLF `user_docs` no heading ever matched and all 484 sections were a single intro chunk; it now splits on `/\r?\n/` (6515 chunks) and a spec pins it. Recorded on `features/help-content-pipeline.md`.
 - 2026-11-29 · [ABA-845](https://github.com/micode-ai/ai-budget-assistant/issues/883) — restore now busts the chat tool caches and UserContext; the contract's purge section (never built, deliberately) replaced by the no-purge reasoning. `features/recently-deleted.md`.
 - 2026-11-29 · [ABA-863](https://github.com/micode-ai/ai-budget-assistant/issues/901) — bot charts: `/stats` and the `show_chart` chat tool deliver five PNG charts through all three bots; tier is checked before the cache, refunds are netted (diverges from the app's Analytics once refund linking has a UI), `show_chart` is offered only on attachment channels. Pages touched: `features/bot-charts.md`, the three bot pages, `chat-architecture.md`.
+- 2026-11-29 · [ABA-864](https://github.com/micode-ai/ai-budget-assistant/issues/902) — bot charts: income_vs_expense (6 months, mirrors the app's monthlyCashFlow — debt incomes count, refunds netted, net unclamped) and top_merchants (groupMerchants parity, tier-1 refusal) added as Pro; picker callbacks are positional, so new types are only appended. `features/bot-charts.md`.
 
 ## Queries
 

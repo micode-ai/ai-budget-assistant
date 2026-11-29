@@ -40,13 +40,15 @@ export class ChartSenderRegistry {
   }
 }
 
-/** Picker order is the callback index order — never reorder (old picker messages carry the indexes). */
+/** Picker order is the callback index order — never reorder, only append (old picker messages carry the indexes). */
 export const PICKER_TYPES = [
   { type: 'spending_period', key: 'chartTypeSpending', pro: false },
   { type: 'month_vs_month', key: 'chartTypeMonth', pro: true },
   { type: 'by_category', key: 'chartTypeCategory', pro: false },
   { type: 'budgets', key: 'chartTypeBudgets', pro: true },
   { type: 'safe_to_spend', key: 'chartTypeSafe', pro: true },
+  { type: 'income_vs_expense', key: 'chartTypeIncomeExpense', pro: true },
+  { type: 'top_merchants', key: 'chartTypeMerchants', pro: true },
 ] as const;
 
 export const PICKER_PERIODS = [
@@ -59,8 +61,8 @@ export const PICKER_PERIODS = [
 const t = createBotT(sharedMessages, { markup: 'html' });
 
 /**
- * Row 1: the five chart types (Pro ones get a lock for free users — a tap still
- * reaches `ChartsService`, which owns enforcement). Row 2: the four preset
+ * Rows 1-2: the seven chart types, 4 + 3 (Pro ones get a lock for free users — a tap still
+ * reaches `ChartsService`, which owns enforcement). Row 3: the four preset
  * periods. The current selection is prefixed with a check mark. Each button
  * carries the full target state, so the picker needs no server-side state.
  */
@@ -77,7 +79,7 @@ export function pickerButtons(
     0,
     PICKER_TYPES.findIndex((x) => x.type === current.type)
   );
-  const row1 = PICKER_TYPES.map((x, i) => {
+  const typeButtons = PICKER_TYPES.map((x, i) => {
     const locked = x.pro && tier === 'free';
     const label = `${i === typeIdx ? '✓ ' : ''}${locked ? '🔒 ' : ''}${t(x.key, lang)}`;
     return { id: `${i}:${periodIdx}`, label };
@@ -86,5 +88,5 @@ export function pickerButtons(
     id: `${typeIdx}:${i}`,
     label: `${p.period === current.period ? '✓ ' : ''}${t(p.key, lang)}`,
   }));
-  return [row1, row2];
+  return [typeButtons.slice(0, 4), typeButtons.slice(4), row2];
 }

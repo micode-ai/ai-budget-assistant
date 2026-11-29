@@ -3739,12 +3739,14 @@ Ask the bot for a picture of your spending. Send \`/stats\` in Telegram (or \`st
 | Month vs month | Pro |
 | Budgets | Pro |
 | Safe to spend | Pro |
+| Income vs expense (last 6 months) | Pro |
+| Top merchants | Pro |
 
 **Periods:** this week, this month, last month, last 3 months. A custom date range is a Pro feature: ask for it in chat, e.g. "show my spending from 1 to 20 October".
 
 **Ask in chat:** you can also write "show me where my money went this month" — the bot answers and sends the chart after its reply.
 
-**Encryption:** with the strongest encryption level no charts are available, and with the middle level the by-category and budgets charts are not (category and budget names are encrypted).
+**Encryption:** with the strongest encryption level no charts are available, and with the middle level the by-category, budgets and top merchants charts are not (category, budget and merchant names are encrypted).
 
 The numbers come from your own data, never from the AI. If there is no data for the period the bot says so instead of drawing an empty chart. In Slack, charts work in direct messages only. You can request up to 10 charts every 10 minutes.
 
@@ -9398,12 +9400,14 @@ OCR иногда неверно читает цену, выдумывает ст
 | Месяц к месяцу | Pro |
 | Бюджеты | Pro |
 | Безопасно потратить | Pro |
+| Доходы и расходы (6 месяцев) | Pro |
+| Топ магазинов | Pro |
 
 **Периоды:** эта неделя, этот месяц, прошлый месяц, последние 3 месяца. Произвольный диапазон дат — функция Pro: попросите о нём в чате, например «покажи мои расходы с 1 по 20 октября».
 
 **Спросите в чате:** можно написать и «покажи, куда ушли мои деньги в этом месяце» — бот ответит и пришлёт график после ответа.
 
-**Шифрование:** при самом высоком уровне шифрования графики недоступны, а при среднем недоступны графики по категориям и бюджетам (названия зашифрованы).
+**Шифрование:** при самом высоком уровне шифрования графики недоступны, а при среднем недоступны графики по категориям, бюджетам и топ магазинов (названия зашифрованы).
 
 Цифры берутся из ваших данных, а не от ИИ. Если за период нет данных, бот скажет об этом, а не нарисует пустой график. В Slack графики работают только в личных сообщениях. Можно запросить до 10 графиков за 10 минут.
 
@@ -15021,12 +15025,14 @@ OCR іноді неправильно читає ціну, вигадує ряд
 | Місяць до місяця | Pro |
 | Бюджети | Pro |
 | Безпечно витратити | Pro |
+| Доходи і витрати (6 місяців) | Pro |
+| Топ магазинів | Pro |
 
 **Періоди:** цей тиждень, цей місяць, минулий місяць, останні 3 місяці. Довільний діапазон дат — функція Pro: попросіть про нього в чаті, наприклад «покажи мої витрати з 1 по 20 жовтня».
 
 **Запитайте в чаті:** можна написати й «покажи, куди пішли мої гроші цього місяця» — бот відповість і надішле графік після відповіді.
 
-**Шифрування:** на найвищому рівні шифрування графіки недоступні, а на середньому недоступні графіки за категоріями та бюджетами (назви зашифровані).
+**Шифрування:** на найвищому рівні шифрування графіки недоступні, а на середньому недоступні графіки за категоріями, бюджетами та топ магазинів (назви зашифровані).
 
 Цифри беруться з ваших даних, а не від ШІ. Якщо за період немає даних, бот скаже про це, а не намалює порожній графік. У Slack графіки працюють лише в особистих повідомленнях. Можна запитати до 10 графіків за 10 хвилин.
 
@@ -20613,12 +20619,14 @@ Poproś bota o obrazek ze swoimi wydatkami. Wyślij \`/stats\` w Telegramie (alb
 | Miesiąc do miesiąca | Pro |
 | Budżety | Pro |
 | Bezpieczna kwota do wydania | Pro |
+| Przychody i wydatki (6 miesięcy) | Pro |
+| Top sklepy | Pro |
 
 **Okresy:** ten tydzień, ten miesiąc, poprzedni miesiąc, ostatnie 3 miesiące. Własny zakres dat to funkcja Pro: poproś o niego na czacie, np. „pokaż moje wydatki od 1 do 20 października”.
 
 **Zapytaj na czacie:** możesz też napisać „pokaż, na co poszły moje pieniądze w tym miesiącu” — bot odpowie i wyśle wykres po swojej odpowiedzi.
 
-**Szyfrowanie:** przy najwyższym poziomie szyfrowania wykresy nie są dostępne, a przy średnim brak wykresów według kategorii i budżetów (nazwy są zaszyfrowane).
+**Szyfrowanie:** przy najwyższym poziomie szyfrowania wykresy nie są dostępne, a przy średnim brak wykresów według kategorii, budżetów i top sklepów (nazwy są zaszyfrowane).
 
 Liczby pochodzą z Twoich danych, nigdy od AI. Jeśli za dany okres nie ma danych, bot to powie zamiast rysować pusty wykres. Na Slacku wykresy działają tylko w wiadomościach prywatnych. Możesz poprosić o maksymalnie 10 wykresów na 10 minut.
 
@@ -26199,12 +26207,14 @@ Bitte den Bot um ein Bild deiner Ausgaben. Sende \`/stats\` in Telegram (oder \`
 | Monat im Vergleich | Pro |
 | Budgets | Pro |
 | Sicher ausgebbar | Pro |
+| Einnahmen und Ausgaben (6 Monate) | Pro |
+| Top-Händler | Pro |
 
 **Zeiträume:** diese Woche, dieser Monat, letzter Monat, letzte 3 Monate. Ein eigener Datumsbereich ist eine Pro-Funktion: Frage im Chat danach, z. B. „zeig meine Ausgaben vom 1. bis 20. Oktober“.
 
 **Im Chat fragen:** Du kannst auch schreiben „zeig mir, wohin mein Geld diesen Monat geflossen ist“ — der Bot antwortet und sendet das Diagramm nach seiner Antwort.
 
-**Verschlüsselung:** Bei der höchsten Verschlüsselungsstufe sind keine Diagramme verfügbar, bei der mittleren Stufe fehlen die Diagramme nach Kategorie und Budgets (Kategorie- und Budgetnamen sind verschlüsselt).
+**Verschlüsselung:** Bei der höchsten Verschlüsselungsstufe sind keine Diagramme verfügbar, bei der mittleren Stufe fehlen die Diagramme nach Kategorie, Budgets und Top-Händler (Kategorie-, Budget- und Händlernamen sind verschlüsselt).
 
 Die Zahlen stammen aus deinen eigenen Daten, nie von der KI. Gibt es für den Zeitraum keine Daten, sagt der Bot das, statt ein leeres Diagramm zu zeichnen. In Slack funktionieren Diagramme nur in Direktnachrichten. Du kannst bis zu 10 Diagramme alle 10 Minuten anfordern.
 
@@ -31764,12 +31774,14 @@ Pídele al bot una imagen de tus gastos. Envía \`/stats\` en Telegram (o \`stat
 | Mes frente a mes | Pro |
 | Presupuestos | Pro |
 | Seguro para gastar | Pro |
+| Ingresos y gastos (6 meses) | Pro |
+| Top comercios | Pro |
 
 **Periodos:** esta semana, este mes, el mes pasado, los últimos 3 meses. Un rango de fechas personalizado es una función Pro: pídelo en el chat, p. ej. «muéstrame mis gastos del 1 al 20 de octubre».
 
 **Pídelo en el chat:** también puedes escribir «muéstrame en qué se fue mi dinero este mes»: el bot responde y envía el gráfico después de su respuesta.
 
-**Cifrado:** con el nivel de cifrado más alto no hay gráficos, y con el nivel intermedio no están los de categorías ni presupuestos (los nombres están cifrados).
+**Cifrado:** con el nivel de cifrado más alto no hay gráficos, y con el nivel intermedio no están los de categorías, presupuestos ni top comercios (los nombres están cifrados).
 
 Las cifras salen de tus propios datos, nunca de la IA. Si no hay datos para el periodo, el bot lo dice en lugar de dibujar un gráfico vacío. En Slack los gráficos solo funcionan en mensajes directos. Puedes pedir hasta 10 gráficos cada 10 minutos.
 
@@ -37321,12 +37333,14 @@ Demandez au bot une image de vos dépenses. Envoyez \`/stats\` dans Telegram (ou
 | Mois contre mois | Pro |
 | Budgets | Pro |
 | Reste à dépenser | Pro |
+| Revenus et dépenses (6 mois) | Pro |
+| Top commerçants | Pro |
 
 **Périodes :** cette semaine, ce mois-ci, le mois dernier, les 3 derniers mois. Une plage de dates personnalisée est une fonction Pro : demandez-la dans le chat, par ex. « montre mes dépenses du 1er au 20 octobre ».
 
 **Demandez dans le chat :** vous pouvez aussi écrire « montre-moi où est passé mon argent ce mois-ci » — le bot répond puis envoie le graphique.
 
-**Chiffrement :** avec le niveau de chiffrement le plus élevé, aucun graphique n'est disponible ; avec le niveau intermédiaire, les graphiques par catégorie et budgets ne le sont pas (les noms sont chiffrés).
+**Chiffrement :** avec le niveau de chiffrement le plus élevé, aucun graphique n'est disponible ; avec le niveau intermédiaire, les graphiques par catégorie, budgets et top commerçants ne le sont pas (les noms sont chiffrés).
 
 Les chiffres viennent de vos propres données, jamais de l'IA. S'il n'y a pas de données pour la période, le bot l'indique au lieu de dessiner un graphique vide. Dans Slack, les graphiques ne fonctionnent qu'en message privé. Vous pouvez demander jusqu'à 10 graphiques toutes les 10 minutes.
 
@@ -42873,12 +42887,14 @@ OCR часам няправільна чытае цану, выдумляе ра
 | Месяц да месяца | Pro |
 | Бюджэты | Pro |
 | Бяспечна патраціць | Pro |
+| Даходы і выдаткі (6 месяцаў) | Pro |
+| Топ крам | Pro |
 
 **Перыяды:** гэты тыдзень, гэты месяц, мінулы месяц, апошнія 3 месяцы. Адвольны дыяпазон дат — функцыя Pro: папрасіце пра яго ў чаце, напрыклад «пакажы мае выдаткі з 1 па 20 кастрычніка».
 
 **Спытайце ў чаце:** можна напісаць і «пакажы, куды пайшлі мае грошы ў гэтым месяцы» — бот адкажа і даашле графік пасля адказу.
 
-**Шыфраванне:** на самым высокім узроўні шыфравання графікі недаступныя, а на сярэднім недаступныя графікі па катэгорыях і бюджэтах (назвы зашыфраваныя).
+**Шыфраванне:** на самым высокім узроўні шыфравання графікі недаступныя, а на сярэднім недаступныя графікі па катэгорыях, бюджэтах і топ крам (назвы зашыфраваныя).
 
 Лічбы бяруцца з вашых даных, а не ад ШІ. Калі за перыяд няма даных, бот скажа пра гэта, а не намалюе пусты графік. У Slack графікі працуюць толькі ў асабістых паведамленнях. Можна запытаць да 10 графікаў за 10 хвілін.
 
@@ -48445,12 +48461,14 @@ Vraag de bot om een plaatje van je uitgaven. Stuur \`/stats\` in Telegram (of \`
 | Maand versus maand | Pro |
 | Budgetten | Pro |
 | Veilig te besteden | Pro |
+| Inkomsten en uitgaven (6 maanden) | Pro |
+| Top winkels | Pro |
 
 **Periodes:** deze week, deze maand, vorige maand, laatste 3 maanden. Een eigen datumbereik is een Pro-functie: vraag erom in de chat, bijv. "toon mijn uitgaven van 1 tot 20 oktober".
 
 **Vraag het in de chat:** je kunt ook schrijven „laat zien waar mijn geld deze maand naartoe ging” — de bot antwoordt en stuurt de grafiek na zijn antwoord.
 
-**Versleuteling:** bij het hoogste versleutelingsniveau zijn er geen grafieken, en bij het middelste niveau ontbreken de grafieken per categorie en budgetten (de namen zijn versleuteld).
+**Versleuteling:** bij het hoogste versleutelingsniveau zijn er geen grafieken, en bij het middelste niveau ontbreken de grafieken per categorie, budgetten en top winkels (de namen zijn versleuteld).
 
 De cijfers komen uit je eigen gegevens, nooit van de AI. Zijn er geen gegevens voor de periode, dan zegt de bot dat in plaats van een lege grafiek te tekenen. In Slack werken grafieken alleen in privéberichten. Je kunt maximaal 10 grafieken per 10 minuten opvragen.
 
@@ -54112,12 +54130,14 @@ Peça ao bot uma imagem das suas despesas. Envie \`/stats\` no Telegram (ou \`st
 | Mês contra mês | Pro |
 | Orçamentos | Pro |
 | Seguro para gastar | Pro |
+| Receitas e despesas (6 meses) | Pro |
+| Top lojas | Pro |
 
 **Períodos:** esta semana, este mês, o mês passado, os últimos 3 meses. Um intervalo de datas personalizado é uma função Pro: peça-o no chat, por exemplo «mostra as minhas despesas de 1 a 20 de outubro».
 
 **Pergunte no chat:** também pode escrever «mostra-me para onde foi o meu dinheiro este mês» — o bot responde e envia o gráfico depois da resposta.
 
-**Encriptação:** com o nível de encriptação mais alto não há gráficos, e com o nível intermédio não há os gráficos por categoria e de orçamentos (os nomes estão encriptados).
+**Encriptação:** com o nível de encriptação mais alto não há gráficos, e com o nível intermédio não há os gráficos por categoria, de orçamentos e de top lojas (os nomes estão encriptados).
 
 Os números vêm dos seus próprios dados, nunca da IA. Se não houver dados para o período, o bot di-lo em vez de desenhar um gráfico vazio. No Slack, os gráficos só funcionam em mensagens diretas. Pode pedir até 10 gráficos de 10 em 10 minutos.
 
@@ -59786,12 +59806,14 @@ Peça ao bot uma imagem dos seus gastos. Envie \`/stats\` no Telegram (ou \`stat
 | Mês contra mês | Pro |
 | Orçamentos | Pro |
 | Seguro para gastar | Pro |
+| Receitas e despesas (6 meses) | Pro |
+| Top lojas | Pro |
 
 **Períodos:** esta semana, este mês, o mês passado, os últimos 3 meses. Um intervalo de datas personalizado é um recurso Pro: peça no chat, por exemplo «mostre meus gastos de 1 a 20 de outubro».
 
 **Pergunte no chat:** você também pode escrever "me mostre para onde foi meu dinheiro este mês" — o bot responde e envia o gráfico depois da resposta.
 
-**Criptografia:** com o nível de criptografia mais alto não há gráficos, e com o nível intermediário não há os gráficos por categoria e de orçamentos (os nomes são criptografados).
+**Criptografia:** com o nível de criptografia mais alto não há gráficos, e com o nível intermediário não há os gráficos por categoria, de orçamentos e de top lojas (os nomes são criptografados).
 
 Os números vêm dos seus próprios dados, nunca da IA. Se não houver dados no período, o bot avisa em vez de desenhar um gráfico vazio. No Slack, os gráficos só funcionam em mensagens diretas. Você pode pedir até 10 gráficos a cada 10 minutos.
 

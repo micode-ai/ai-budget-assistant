@@ -6,7 +6,8 @@ import { SubscriptionsService } from '../subscriptions/subscriptions.service';
 import { ChartDataService } from './chart-data.service';
 import { ChartRenderService } from './chart-render.service';
 import { buildChartSvg } from './templates';
-import { chartLabel } from './chart-labels';
+import { chartLabel, chartNetPeriod } from './chart-labels';
+import { signedAmount } from './templates/income-vs-expense.svg';
 import type { ChartData, ChartRefusal, ChartRequest, ChartType } from './chart-types';
 
 /** Minimum tier needed per chart. `business` counts as `pro`. */
@@ -16,6 +17,8 @@ export const CHART_TIER: Record<ChartType, 'free' | 'pro'> = {
   by_category: 'free',
   budgets: 'pro',
   safe_to_spend: 'pro',
+  income_vs_expense: 'pro',
+  top_merchants: 'pro',
 };
 
 export type ChartOutcome =
@@ -60,11 +63,14 @@ function captionFor(data: ChartData, currency: string, lang: string): string {
   switch (data.kind) {
     case 'spending_period':
     case 'by_category':
+    case 'top_merchants':
       return `${data.title} · ${m(data.total)}`;
     case 'month_vs_month':
       return `${data.currentLabel} · ${m(data.currentTotal)}`;
     case 'budgets':
       return chartLabel(lang, 'budgetsTitle');
+    case 'income_vs_expense':
+      return `${chartLabel(lang, 'incomeVsExpenseTitle')} · ${signedAmount(data.net, m)} · ${chartNetPeriod(lang, data.net >= 0, data.months.length)}`;
     case 'safe_to_spend':
       return `${chartLabel(lang, 'safeTitle')} · ${m(data.spendable)}`;
   }

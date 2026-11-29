@@ -207,6 +207,9 @@ export class IncomesService {
       .checkAchievements(accountId, userId)
       .catch(logFireAndForget(this.logger, 'IncomesService.checkAchievements'));
     this.cache.del(ucKey(accountId)).catch(logFireAndForget(this.logger, 'IncomesService.invalidateUserContextCache'));
+    this.cache
+      .delByPrefix(`chart:${accountId}:`)
+      .catch(logFireAndForget(this.logger, 'IncomesService.invalidateChartCache'));
 
     // fire-and-forget: record in family feed (non-personal accounts only)
     if (result) {
@@ -412,6 +415,9 @@ export class IncomesService {
       return updated ? this.toIncomeResponse(updated) : updated;
     });
     this.cache.del(ucKey(accountId)).catch(logFireAndForget(this.logger, 'IncomesService.invalidateUserContextCache'));
+    this.cache
+      .delByPrefix(`chart:${accountId}:`)
+      .catch(logFireAndForget(this.logger, 'IncomesService.invalidateChartCache'));
     return result;
   }
 
@@ -427,6 +433,9 @@ export class IncomesService {
     });
 
     this.cache.del(ucKey(accountId)).catch(logFireAndForget(this.logger, 'IncomesService.invalidateUserContextCache'));
+    this.cache
+      .delByPrefix(`chart:${accountId}:`)
+      .catch(logFireAndForget(this.logger, 'IncomesService.invalidateChartCache'));
     return { success: true };
   }
 

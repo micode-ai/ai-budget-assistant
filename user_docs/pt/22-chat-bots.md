@@ -120,12 +120,14 @@ Peça ao bot uma imagem das suas despesas. Envie `/stats` no Telegram (ou `stats
 | Mês contra mês | Pro |
 | Orçamentos | Pro |
 | Seguro para gastar | Pro |
+| Receitas e despesas (6 meses) | Pro |
+| Top lojas | Pro |
 
 **Períodos:** esta semana, este mês, o mês passado, os últimos 3 meses. Um intervalo de datas personalizado é uma função Pro: peça-o no chat, por exemplo «mostra as minhas despesas de 1 a 20 de outubro».
 
 **Pergunte no chat:** também pode escrever «mostra-me para onde foi o meu dinheiro este mês» — o bot responde e envia o gráfico depois da resposta.
 
-**Encriptação:** com o nível de encriptação mais alto não há gráficos, e com o nível intermédio não há os gráficos por categoria e de orçamentos (os nomes estão encriptados).
+**Encriptação:** com o nível de encriptação mais alto não há gráficos, e com o nível intermédio não há os gráficos por categoria, de orçamentos e de top lojas (os nomes estão encriptados).
 
 Os números vêm dos seus próprios dados, nunca da IA. Se não houver dados para o período, o bot di-lo em vez de desenhar um gráfico vazio. No Slack, os gráficos só funcionam em mensagens diretas. Pode pedir até 10 gráficos de 10 em 10 minutos.
 

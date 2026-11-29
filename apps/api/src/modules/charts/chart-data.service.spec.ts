@@ -7,6 +7,7 @@ function make(
   opts: {
     expenses?: any[];
     refunds?: any[];
+    incomes?: any[];
     categories?: any[];
     sts?: any;
     budgets?: any[];
@@ -18,11 +19,23 @@ function make(
     return (opts.expenses ?? []).filter((e) => e.date >= gte && e.date <= lte);
   });
   const prisma: any = {
-    expense: { findMany: expenseFindMany },
+    expense: {
+      findMany: expenseFindMany,
+      findFirst: jest.fn(async () => {
+        const ds = (opts.expenses ?? []).map((e) => e.date.getTime());
+        return ds.length ? { date: new Date(Math.min(...ds)) } : null;
+      }),
+    },
     income: {
       findMany: jest.fn(async (args: any) => {
         const { gte, lte } = args.where.date;
-        return (opts.refunds ?? []).filter((e) => e.date >= gte && e.date <= lte);
+        // Refund queries carry `refundOfExpenseId`; plain income queries do not.
+        const src = args.where.refundOfExpenseId ? (opts.refunds ?? []) : (opts.incomes ?? []);
+        return src.filter((e) => e.date >= gte && e.date <= lte);
+      }),
+      findFirst: jest.fn(async () => {
+        const ds = (opts.incomes ?? []).map((e) => e.date.getTime());
+        return ds.length ? { date: new Date(Math.min(...ds)) } : null;
       }),
     },
     category: { findMany: jest.fn(async () => opts.categories ?? []) },
@@ -82,6 +95,8 @@ describe('ChartDataService', () => {
     'by_category',
     'budgets',
     'safe_to_spend',
+    'income_vs_expense',
+    'top_merchants',
   ] as const)('encryptionTier 2 refuses %s with encrypted_full', async (type) => {
     const { svc, prisma } = make();
     await expect(svc.load({ ...base, encryptionTier: 2, req: req(type) })).resolves.toEqual({
@@ -440,5 +455,272 @@ describe('ChartDataService', () => {
     const b: any = await across.svc.load({ ...base, req: { type: 'spending_period', period: 'custom', startDate: '2025-12-20', endDate: '2026-01-05' } });
     expect(b.data.title).toContain('2025');
     expect(b.data.title).toContain('2026');
+  });
+});
+
+const inc = (id: string, date: string, amount: number, currencyCode = 'PLN') => ({
+  id,
+  amount,
+  currencyCode,
+  date: new Date(`${date}T00:00:00Z`),
+});
+const mexp = (
+  id: string,
+  date: string,
+  amount: number,
+  merchant: string | null,
+  currencyCode = 'PLN'
+) => ({ ...exp(id, date, amount, null, currencyCode), merchant });
+
+describe('ChartDataService income_vs_expense', () => {
+  beforeEach(() => {
+    jest.useFakeTimers().setSystemTime(NOW);
+  });
+  afterEach(() => jest.useRealTimers());
+
+  it('works at encryptionTier 1 (no names involved)', async () => {
+    const { svc } = make({ incomes: [inc('i1', '2026-11-02', 100)] });
+    const r: any = await svc.load({ ...base, encryptionTier: 1, req: req('income_vs_expense') });
+    expect(r.data.kind).toBe('income_vs_expense');
+  });
+
+  it('draws six months oldest first with net per month and the 6-month net', async () => {
+    const { svc } = make({
+      expenses: [
+        exp('e0', '2026-06-10', 300),
+        exp('e1', '2026-10-10', 500),
+        exp('e2', '2026-11-05', 200),
+      ],
+      incomes: [
+        inc('i0', '2026-06-01', 1000),
+        inc('i1', '2026-10-01', 400),
+        inc('i2', '2026-11-01', 900),
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('income_vs_expense', 'last_month') });
+    expect(r.fxApproximate).toBe(false);
+    expect(r.data.months).toHaveLength(6);
+    expect(r.data.months.map((m: any) => m.label)).toEqual([
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+    ]);
+    expect(r.data.months[0]).toMatchObject({ income: 1000, expense: 300, net: 700 });
+    // In the past and inside the history: drawn as zero.
+    expect(r.data.months[1]).toMatchObject({ income: 0, expense: 0, net: 0 });
+    expect(r.data.months[4]).toMatchObject({ income: 400, expense: 500, net: -100 });
+    expect(r.data.months[5]).toMatchObject({ income: 900, expense: 200, net: 700 });
+    expect(r.data.net).toBe(1300);
+  });
+
+  it('ignores the period (same result for any period)', async () => {
+    const { svc } = make({ incomes: [inc('i2', '2026-11-01', 900)] });
+    const a = await svc.load({ ...base, req: req('income_vs_expense', 'this_week') });
+    const b = await svc.load({ ...base, req: req('income_vs_expense', 'last_3_months') });
+    expect(a).toEqual(b);
+  });
+
+  it('does not draw months before the first transaction; the current month has elapsed days only', async () => {
+    const { svc, expenseFindMany, prisma } = make({
+      expenses: [exp('e1', '2026-10-10', 50), exp('e2', '2026-11-05', 20)],
+      incomes: [inc('i1', '2026-11-01', 5)],
+    });
+    const r: any = await svc.load({ ...base, req: req('income_vs_expense') });
+    expect(r.data.months.map((m: any) => m.label)).toEqual(['Oct', 'Nov']);
+    // The upper bound of every range query is today, so future-dated rows are never read.
+    const upper = expenseFindMany.mock.calls[0][0].where.date.lte as Date;
+    expect(upper.toISOString().slice(0, 10)).toBe('2026-11-15');
+    for (const c of prisma.income.findMany.mock.calls) {
+      expect((c[0].where.date.lte as Date).toISOString().slice(0, 10)).toBe('2026-11-15');
+    }
+    expect(r.data.months[0].expense).toBe(50);
+    expect(r.data.months[1]).toMatchObject({ income: 5, expense: 20 });
+  });
+
+  it('all six months empty -> no_data', async () => {
+    const { svc } = make();
+    await expect(svc.load({ ...base, req: req('income_vs_expense') })).resolves.toEqual({
+      refusal: 'no_data',
+    });
+  });
+
+  it('income query excludes deleted, split receivables and linked refunds (a refund is never income)', async () => {
+    const { svc, prisma } = make({ incomes: [inc('i1', '2026-11-02', 10)] });
+    await svc.load({ ...base, req: req('income_vs_expense') });
+    const incomeWhere = prisma.income.findMany.mock.calls
+      .map((c: any) => c[0].where)
+      .find((w: any) => !w.refundOfExpenseId);
+    expect(incomeWhere).toMatchObject({
+      accountId: 'acc1',
+      isDeleted: false,
+      isSplitReceivable: false,
+      AND: [{ OR: [{ refundOfExpenseId: null }, { refundOfExpense: { isDeleted: true } }] }],
+    });
+    // Debt incomes count as income, like the app's cash flow: never filter on isDebt.
+    expect(incomeWhere).not.toHaveProperty('isDebt');
+  });
+
+  it('a refund larger than the month spend keeps its excess in the net (bar drawn at 0, not below)', async () => {
+    const { svc } = make({
+      expenses: [exp('e1', '2026-11-02', 10)],
+      refunds: [
+        { amount: 40, currencyCode: 'PLN', date: new Date('2026-11-04T00:00:00Z'), refundOfExpense: null },
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('income_vs_expense') });
+    const nov = r.data.months[r.data.months.length - 1];
+    expect(nov).toMatchObject({ income: 0, expense: 0, net: 30 });
+    expect(r.data.net).toBe(30);
+  });
+
+  it('a linked refund nets the expense in its own month instead of counting as income', async () => {
+    const { svc } = make({
+      expenses: [exp('e1', '2026-11-02', 100)],
+      refunds: [
+        {
+          amount: 30,
+          currencyCode: 'PLN',
+          date: new Date('2026-11-04T00:00:00Z'),
+          refundOfExpense: null,
+        },
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('income_vs_expense') });
+    expect(r.data.months[r.data.months.length - 1]).toMatchObject({ income: 0, expense: 70 });
+  });
+
+  it('income in one currency and expense in another with no rate: excluded and flagged, never summed unconverted', async () => {
+    const { svc } = make({
+      expenses: [exp('e1', '2026-11-02', 500, null, 'GBP'), exp('e2', '2026-11-03', 40)],
+      incomes: [inc('i1', '2026-11-01', 1000)],
+    });
+    const r: any = await svc.load({ ...base, req: req('income_vs_expense') });
+    expect(r.fxApproximate).toBe(true);
+    expect(r.data.months[r.data.months.length - 1]).toMatchObject({ income: 1000, expense: 40 });
+  });
+
+  it('an income with no rate is excluded and flagged; every row dropped -> no_data', async () => {
+    const { svc } = make({ incomes: [inc('i1', '2026-11-01', 1000, 'GBP')] });
+    await expect(svc.load({ ...base, req: req('income_vs_expense') })).resolves.toEqual({
+      refusal: 'no_data',
+    });
+    const mixed = make({
+      incomes: [inc('i1', '2026-11-01', 1000, 'GBP'), inc('i2', '2026-11-02', 50)],
+    });
+    const r: any = await mixed.svc.load({ ...base, req: req('income_vs_expense') });
+    expect(r.fxApproximate).toBe(true);
+    expect(r.data.months[r.data.months.length - 1].income).toBe(50);
+  });
+});
+
+describe('ChartDataService top_merchants', () => {
+  beforeEach(() => {
+    jest.useFakeTimers().setSystemTime(NOW);
+  });
+  afterEach(() => jest.useRealTimers());
+
+  it('is refused at encryptionTier 1 with encrypted_names', async () => {
+    const { svc, expenseFindMany } = make({ expenses: [mexp('e1', '2026-11-05', 40, 'Lidl')] });
+    await expect(
+      svc.load({ ...base, encryptionTier: 1, req: req('top_merchants') })
+    ).resolves.toEqual({ refusal: 'encrypted_names' });
+    expect(expenseFindMany).not.toHaveBeenCalled();
+  });
+
+  it('Lidl / LIDL / "lidl " is one row labelled with the most common spelling', async () => {
+    const { svc } = make({
+      expenses: [
+        mexp('e1', '2026-11-02', 10, 'LIDL'),
+        mexp('e2', '2026-11-03', 20, 'Lidl'),
+        mexp('e3', '2026-11-04', 30, 'Lidl'),
+        mexp('e4', '2026-11-05', 5, 'lidl '),
+        mexp('e5', '2026-11-06', 15, 'Shell'),
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('top_merchants') });
+    expect(r.data.kind).toBe('top_merchants');
+    expect(r.data.rows.map((x: any) => [x.name, x.amount])).toEqual([
+      ['Lidl', 65],
+      ['Shell', 15],
+    ]);
+    expect(r.data.total).toBe(80);
+    expect(r.data.noMerchantAmount).toBe(0);
+  });
+
+  it('keeps no-merchant spend out of the ranking and the headline, reported as noMerchantAmount', async () => {
+    const { svc } = make({
+      expenses: [
+        mexp('e1', '2026-11-02', 40, 'Lidl'),
+        mexp('e2', '2026-11-03', 25, null),
+        mexp('e3', '2026-11-04', 5, '  '),
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('top_merchants') });
+    expect(r.data.total).toBe(40);
+    expect(r.data.noMerchantAmount).toBe(30);
+    expect(r.data.rows).toHaveLength(1);
+  });
+
+  it('all spend without merchants -> no_data (not a chart with only a footnote)', async () => {
+    const { svc } = make({
+      expenses: [mexp('e1', '2026-11-02', 40, null), mexp('e2', '2026-11-03', 25, '')],
+    });
+    await expect(svc.load({ ...base, req: req('top_merchants') })).resolves.toEqual({
+      refusal: 'no_data',
+    });
+  });
+
+  it('no rows at all -> no_data', async () => {
+    const { svc } = make();
+    await expect(svc.load({ ...base, req: req('top_merchants') })).resolves.toEqual({
+      refusal: 'no_data',
+    });
+  });
+
+  it('caps at 6 + Other (7 rows), percentages sum to 100', async () => {
+    const names = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+    const { svc } = make({
+      expenses: names.map((n, i) => mexp(`e${i}`, '2026-11-02', 100 - i * 5, n)),
+    });
+    const r: any = await svc.load({ ...base, req: req('top_merchants') });
+    expect(r.data.rows).toHaveLength(7);
+    expect(r.data.rows[6].name).toBe('Other');
+    expect(r.data.rows.reduce((s: number, x: any) => s + x.pct, 0)).toBe(100);
+  });
+
+  it('honours the period (last_month) and the expense exclusions in the where', async () => {
+    const { svc, expenseFindMany } = make({
+      expenses: [mexp('o', '2026-10-10', 70, 'Biedronka'), mexp('n', '2026-11-10', 30, 'Lidl')],
+    });
+    const r: any = await svc.load({ ...base, req: req('top_merchants', 'last_month') });
+    expect(r.data.rows.map((x: any) => x.name)).toEqual(['Biedronka']);
+    expect(expenseFindMany.mock.calls[0][0].where).toMatchObject({
+      accountId: 'acc1',
+      isDeleted: false,
+      isPlanned: false,
+      isSplitReceivable: false,
+    });
+    expect(expenseFindMany.mock.calls[0][0].select.merchant).toBe(true);
+  });
+
+  it('converts foreign rows; a row with no rate is excluded and flagged', async () => {
+    const { svc } = make({
+      expenses: [
+        mexp('e1', '2026-11-02', 25, 'Lidl', 'EUR'),
+        mexp('e2', '2026-11-03', 999, 'Lidl', 'GBP'),
+      ],
+    });
+    const r: any = await svc.load({ ...base, req: req('top_merchants') });
+    expect(r.fxApproximate).toBe(true);
+    expect(r.data.rows).toEqual([{ name: 'Lidl', amount: 100, pct: 100 }]);
+  });
+
+  it('leaves name sanitising to the template (names pass through untouched)', async () => {
+    const { svc } = make({ expenses: [mexp('e1', '2026-11-02', 10, '🍕 Pizza')] });
+    const r: any = await svc.load({ ...base, req: req('top_merchants') });
+    expect(r.data.rows[0].name).toBe('🍕 Pizza');
   });
 });

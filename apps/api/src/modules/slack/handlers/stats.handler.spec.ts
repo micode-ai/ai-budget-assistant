@@ -36,11 +36,13 @@ describe('Slack StatsHandler', () => {
     expect(client.uploadFile).toHaveBeenCalledWith('T1', 'D123', png, 'chart.png', 'cap');
     expect(order).toEqual(['upload', 'picker']);
     const rows = client.sendButtons.mock.calls[0][3];
-    expect(rows).toHaveLength(2);
-    expect(rows[0]).toHaveLength(5);
-    expect(rows[1]).toHaveLength(4);
+    expect(rows).toHaveLength(3);
+    expect(rows[0]).toHaveLength(4);
+    expect(rows[1]).toHaveLength(3);
+    expect(rows[2]).toHaveLength(4);
     expect(rows[0][2].id).toBe('st_2_1');
-    expect(rows[1][3].id).toBe('st_0_3');
+    expect(rows[1][2].id).toBe('st_6_1');
+    expect(rows[2][3].id).toBe('st_0_3');
   });
 
   it('button st_0_2 renders spending_period / last_month', async () => {

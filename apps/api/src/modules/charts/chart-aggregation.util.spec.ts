@@ -4,6 +4,8 @@ import {
   ChartRefundRow,
   convertRows,
   dayKeyOf,
+  groupMerchantTotals,
+  monthlyIncomeExpense,
   topWithOther,
   totalsByParentCategory,
 } from './chart-aggregation.util';
@@ -218,5 +220,70 @@ describe('chart-aggregation', () => {
       ['2026-11-03', 0],
       ['2026-11-04', 20],
     ]);
+  });
+});
+
+describe('monthlyIncomeExpense', () => {
+  const wins = [
+    { from: '2026-10-01', to: '2026-10-31' },
+    { from: '2026-11-01', to: '2026-11-30' },
+  ];
+  it('sums income and expense per window and nets refunds from expenses in the refund month', () => {
+    const out = monthlyIncomeExpense(
+      [row({ id: 'a', amount: 100, date: d('2026-10-05') }), row({ id: 'b', amount: 50, date: d('2026-11-02') })],
+      [{ amount: 30, currencyCode: 'USD', date: d('2026-11-03'), refundOfExpense: null }],
+      [
+        { amount: 1000, date: d('2026-10-01') },
+        { amount: 400, date: d('2026-11-30') },
+      ],
+      wins
+    );
+    expect(out).toEqual([
+      { income: 1000, expense: 100 },
+      { income: 400, expense: 20 },
+    ]);
+  });
+  it('does not clamp a refund larger than the month spend (negative expense) and ignores rows outside every window', () => {
+    const out = monthlyIncomeExpense(
+      [row({ id: 'a', amount: 10, date: d('2026-11-02') }), row({ id: 'z', amount: 99, date: d('2026-09-30') })],
+      [{ amount: 40, currencyCode: 'USD', date: d('2026-11-03'), refundOfExpense: null }],
+      [{ amount: 5, date: d('2026-12-01') }],
+      wins
+    );
+    expect(out).toEqual([
+      { income: 0, expense: 0 },
+      { income: 0, expense: -30 },
+    ]);
+  });
+});
+
+// Literal fixture: keep identical to apps/mobile chartAggregationParity.test.ts (groupMerchants).
+describe('groupMerchantTotals', () => {
+  it('groups by trim+lowercase, labels with the most common spelling, first seen wins a tie', () => {
+    const g = groupMerchantTotals([
+      { amount: 10, merchant: 'LIDL' },
+      { amount: 20, merchant: 'Lidl' },
+      { amount: 5, merchant: 'lidl ' },
+      { amount: 1, merchant: ' Lidl' },
+      { amount: 7, merchant: 'Zabka' },
+      { amount: 3, merchant: 'ŻABKA' },
+      { amount: 99, merchant: null },
+    ]);
+    expect(g.groups).toEqual([
+      { key: 'lidl', merchant: 'Lidl', amount: 36 },
+      { key: 'zabka', merchant: 'Zabka', amount: 7 },
+      { key: 'żabka', merchant: 'ŻABKA', amount: 3 },
+    ]);
+    expect(g.noMerchantAmount).toBe(99);
+  });
+  it('rows with no or blank merchant go to noMerchantAmount', () => {
+    const g = groupMerchantTotals([
+      { amount: 10, merchant: null },
+      { amount: 2.5, merchant: '   ' },
+      { amount: 4 },
+      { amount: 6, merchant: 'Shell' },
+    ]);
+    expect(g.groups).toEqual([{ key: 'shell', merchant: 'Shell', amount: 6 }]);
+    expect(g.noMerchantAmount).toBe(16.5);
   });
 });

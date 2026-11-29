@@ -18,7 +18,12 @@ export type ChartLabelKey =
   | 'unnamed'
   | 'budgetsOnTrack'
   | 'vs'
-  | 'other';
+  | 'other'
+  | 'incomeWord'
+  | 'expenseWord'
+  | 'incomeVsExpenseTitle'
+  | 'noMerchant'
+  | 'unnamedMerchant';
 
 type Labels = Record<ChartLabelKey, string>;
 
@@ -42,6 +47,11 @@ const LABELS: Record<string, Labels> = {
     budgetsOnTrack: 'budgets on track',
     vs: 'vs',
     other: 'Other',
+    incomeWord: 'Income',
+    expenseWord: 'Expenses',
+    incomeVsExpenseTitle: 'Income vs expenses',
+    noMerchant: 'no merchant: {{amount}}',
+    unnamedMerchant: 'Unnamed',
   },
   de: {
     avgPerDay: 'Ø {{amount}}/Tag',
@@ -62,6 +72,11 @@ const LABELS: Record<string, Labels> = {
     budgetsOnTrack: 'Budgets im Plan',
     vs: 'vs',
     other: 'Sonstige',
+    incomeWord: 'Einnahmen',
+    expenseWord: 'Ausgaben',
+    incomeVsExpenseTitle: 'Einnahmen vs. Ausgaben',
+    noMerchant: 'ohne Händler: {{amount}}',
+    unnamedMerchant: 'Ohne Namen',
   },
   es: {
     avgPerDay: 'prom. {{amount}}/día',
@@ -82,6 +97,11 @@ const LABELS: Record<string, Labels> = {
     budgetsOnTrack: 'presupuestos en orden',
     vs: 'vs',
     other: 'Otros',
+    incomeWord: 'Ingresos',
+    expenseWord: 'Gastos',
+    incomeVsExpenseTitle: 'Ingresos vs gastos',
+    noMerchant: 'sin comercio: {{amount}}',
+    unnamedMerchant: 'Sin nombre',
   },
   fr: {
     avgPerDay: 'moy. {{amount}}/jour',
@@ -102,6 +122,11 @@ const LABELS: Record<string, Labels> = {
     budgetsOnTrack: 'budgets dans les clous',
     vs: 'vs',
     other: 'Autres',
+    incomeWord: 'Revenus',
+    expenseWord: 'Dépenses',
+    incomeVsExpenseTitle: 'Revenus vs dépenses',
+    noMerchant: 'sans commerçant : {{amount}}',
+    unnamedMerchant: 'Sans nom',
   },
   pl: {
     avgPerDay: 'śr. {{amount}}/dzień',
@@ -122,6 +147,11 @@ const LABELS: Record<string, Labels> = {
     budgetsOnTrack: 'budżety w normie',
     vs: 'vs',
     other: 'Inne',
+    incomeWord: 'Przychody',
+    expenseWord: 'Wydatki',
+    incomeVsExpenseTitle: 'Przychody vs wydatki',
+    noMerchant: 'bez sprzedawcy: {{amount}}',
+    unnamedMerchant: 'Bez nazwy',
   },
   ru: {
     avgPerDay: 'ср. {{amount}}/день',
@@ -142,6 +172,11 @@ const LABELS: Record<string, Labels> = {
     budgetsOnTrack: 'бюджетов в норме',
     vs: 'vs',
     other: 'Прочее',
+    incomeWord: 'Доходы',
+    expenseWord: 'Расходы',
+    incomeVsExpenseTitle: 'Доходы и расходы',
+    noMerchant: 'без продавца: {{amount}}',
+    unnamedMerchant: 'Без названия',
   },
   ua: {
     avgPerDay: 'сер. {{amount}}/день',
@@ -162,6 +197,11 @@ const LABELS: Record<string, Labels> = {
     budgetsOnTrack: 'бюджетів у нормі',
     vs: 'vs',
     other: 'Інше',
+    incomeWord: 'Доходи',
+    expenseWord: 'Витрати',
+    incomeVsExpenseTitle: 'Доходи та витрати',
+    noMerchant: 'без продавця: {{amount}}',
+    unnamedMerchant: 'Без назви',
   },
   be: {
     avgPerDay: 'сяр. {{amount}}/дзень',
@@ -182,6 +222,11 @@ const LABELS: Record<string, Labels> = {
     budgetsOnTrack: 'бюджэтаў у норме',
     vs: 'vs',
     other: 'Іншае',
+    incomeWord: 'Даходы',
+    expenseWord: 'Выдаткі',
+    incomeVsExpenseTitle: 'Даходы і выдаткі',
+    noMerchant: 'без прадаўца: {{amount}}',
+    unnamedMerchant: 'Без назвы',
   },
   nl: {
     avgPerDay: 'gem. {{amount}}/dag',
@@ -202,6 +247,11 @@ const LABELS: Record<string, Labels> = {
     budgetsOnTrack: 'budgetten op koers',
     vs: 'vs',
     other: 'Overig',
+    incomeWord: 'Inkomsten',
+    expenseWord: 'Uitgaven',
+    incomeVsExpenseTitle: 'Inkomsten vs uitgaven',
+    noMerchant: 'zonder winkel: {{amount}}',
+    unnamedMerchant: 'Zonder naam',
   },
   pt: {
     avgPerDay: 'méd. {{amount}}/dia',
@@ -222,6 +272,11 @@ const LABELS: Record<string, Labels> = {
     budgetsOnTrack: 'orçamentos dentro do previsto',
     vs: 'vs',
     other: 'Outros',
+    incomeWord: 'Receitas',
+    expenseWord: 'Despesas',
+    incomeVsExpenseTitle: 'Receitas vs despesas',
+    noMerchant: 'sem comerciante: {{amount}}',
+    unnamedMerchant: 'Sem nome',
   },
   br: {
     avgPerDay: 'méd. {{amount}}/dia',
@@ -242,6 +297,11 @@ const LABELS: Record<string, Labels> = {
     budgetsOnTrack: 'orçamentos dentro do previsto',
     vs: 'vs',
     other: 'Outros',
+    incomeWord: 'Receitas',
+    expenseWord: 'Despesas',
+    incomeVsExpenseTitle: 'Receitas vs despesas',
+    noMerchant: 'sem estabelecimento: {{amount}}',
+    unnamedMerchant: 'Sem nome',
   },
 };
 
@@ -315,4 +375,92 @@ export function chartDaysLeft(lang: string, days: number): string {
 /** Exposed for the locale-parity test. */
 export function daysLeftTable(): typeof DAYS_LEFT {
   return DAYS_LEFT;
+}
+
+const SAVED_OVER: Record<string, Partial<Record<PluralCategory, string>> & { other: string }> = {
+  en: { one: 'saved over {{n}} month', other: 'saved over {{n}} months' },
+  de: { one: 'gespart in {{n}} Monat', other: 'gespart in {{n}} Monaten' },
+  es: { one: 'ahorrado en {{n}} mes', other: 'ahorrado en {{n}} meses' },
+  fr: { one: 'épargné en {{n}} mois', other: 'épargné en {{n}} mois' },
+  pl: {
+    one: 'zaoszczędzono przez {{n}} miesiąc',
+    few: 'zaoszczędzono przez {{n}} miesiące',
+    many: 'zaoszczędzono przez {{n}} miesięcy',
+    other: 'zaoszczędzono przez {{n}} miesiąca',
+  },
+  ru: {
+    one: 'сэкономлено за {{n}} месяц',
+    few: 'сэкономлено за {{n}} месяца',
+    many: 'сэкономлено за {{n}} месяцев',
+    other: 'сэкономлено за {{n}} месяца',
+  },
+  ua: {
+    one: 'заощаджено за {{n}} місяць',
+    few: 'заощаджено за {{n}} місяці',
+    many: 'заощаджено за {{n}} місяців',
+    other: 'заощаджено за {{n}} місяця',
+  },
+  be: {
+    one: 'зэканомлена за {{n}} месяц',
+    few: 'зэканомлена за {{n}} месяцы',
+    many: 'зэканомлена за {{n}} месяцаў',
+    other: 'зэканомлена за {{n}} месяца',
+  },
+  nl: { one: 'bespaard in {{n}} maand', other: 'bespaard in {{n}} maanden' },
+  pt: { one: 'poupado em {{n}} mês', other: 'poupado em {{n}} meses' },
+  br: { one: 'economizado em {{n}} mês', other: 'economizado em {{n}} meses' },
+};
+
+const OVERSPENT_OVER: Record<string, Partial<Record<PluralCategory, string>> & { other: string }> = {
+  en: { one: 'overspent over {{n}} month', other: 'overspent over {{n}} months' },
+  de: { one: 'zu viel ausgegeben in {{n}} Monat', other: 'zu viel ausgegeben in {{n}} Monaten' },
+  es: { one: 'gastado de más en {{n}} mes', other: 'gastado de más en {{n}} meses' },
+  fr: { one: 'dépassement sur {{n}} mois', other: 'dépassement sur {{n}} mois' },
+  pl: {
+    one: 'wydano więcej przez {{n}} miesiąc',
+    few: 'wydano więcej przez {{n}} miesiące',
+    many: 'wydano więcej przez {{n}} miesięcy',
+    other: 'wydano więcej przez {{n}} miesiąca',
+  },
+  ru: {
+    one: 'перерасход за {{n}} месяц',
+    few: 'перерасход за {{n}} месяца',
+    many: 'перерасход за {{n}} месяцев',
+    other: 'перерасход за {{n}} месяца',
+  },
+  ua: {
+    one: 'перевитрата за {{n}} місяць',
+    few: 'перевитрата за {{n}} місяці',
+    many: 'перевитрата за {{n}} місяців',
+    other: 'перевитрата за {{n}} місяця',
+  },
+  be: {
+    one: 'перавыдатак за {{n}} месяц',
+    few: 'перавыдатак за {{n}} месяцы',
+    many: 'перавыдатак за {{n}} месяцаў',
+    other: 'перавыдатак за {{n}} месяца',
+  },
+  nl: { one: 'te veel uitgegeven in {{n}} maand', other: 'te veel uitgegeven in {{n}} maanden' },
+  pt: { one: 'gasto a mais em {{n}} mês', other: 'gasto a mais em {{n}} meses' },
+  br: { one: 'gasto a mais em {{n}} mês', other: 'gasto a mais em {{n}} meses' },
+};
+
+/** "saved over N months" / "overspent over N months", plural-aware per locale. */
+export function chartNetPeriod(lang: string, saved: boolean, months: number): string {
+  const table = saved ? SAVED_OVER : OVERSPENT_OVER;
+  const forms = table[lang] ?? table.en;
+  let category: PluralCategory = 'other';
+  try {
+    category = new Intl.PluralRules(toIntlLocale(table[lang] ? lang : 'en')).select(
+      months
+    ) as PluralCategory;
+  } catch {
+    /* unknown locale: `other` */
+  }
+  return (forms[category] ?? forms.other).replace(/\{\{n\}\}/g, String(months));
+}
+
+/** Exposed for the locale-parity test. */
+export function netPeriodTables() {
+  return { saved: SAVED_OVER, overspent: OVERSPENT_OVER };
 }

@@ -27,7 +27,7 @@ describe('ChartDeliveryService.deliver', () => {
     expect(sender.sendChart).toHaveBeenCalledTimes(1);
     const args = sender.sendChart.mock.calls[0];
     expect(args.slice(0, 3)).toEqual(['42', png, 'cap']);
-    expect(args[3]).toHaveLength(2);
+    expect(args[3]).toHaveLength(3);
     expect(sender.sendText).not.toHaveBeenCalled();
   });
 

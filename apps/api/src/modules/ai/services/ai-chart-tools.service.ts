@@ -7,6 +7,8 @@ export const CHART_TYPES = [
   'by_category',
   'budgets',
   'safe_to_spend',
+  'income_vs_expense',
+  'top_merchants',
 ] as const;
 export const CHART_PERIODS = [
   'this_week',

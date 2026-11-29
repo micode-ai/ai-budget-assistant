@@ -48,6 +48,17 @@ describe('ChartsService.getChart', () => {
     expect(t.cache.get).not.toHaveBeenCalled();
   });
 
+  it.each(['income_vs_expense', 'top_merchants'] as const)(
+    'free user asking %s -> tier_required before any cache read or data load',
+    async (type) => {
+      const t = setup({ tier: 'free' });
+      const r = await t.svc.getChart('u', 'a', { type, period: 'this_month' });
+      expect(r).toEqual({ ok: false, refusal: 'tier_required' });
+      expect(t.cache.get).not.toHaveBeenCalled();
+      expect(t.data.load).not.toHaveBeenCalled();
+    }
+  );
+
   it('free user asking custom period -> tier_required', async () => {
     const t = setup({ tier: 'free' });
     const r = await t.svc.getChart('u', 'a', {
@@ -190,5 +201,19 @@ describe('ChartsService.getChart', () => {
     const r = await t.svc.getChart('u', 'a', CAT);
     expect(r.ok && r.caption.length).toBeGreaterThan(0);
     expect(r.ok && r.caption.length).toBeLessThanOrEqual(200);
+  });
+
+  it.each([
+    [{ net: 150, sign: '+' }],
+    [{ net: -150, sign: '−' }],
+  ])('income_vs_expense caption carries the signed net %j', async ({ net, sign }) => {
+    const data = {
+      kind: 'income_vs_expense',
+      months: [{ label: 'x', income: 0, expense: 0, net }],
+      net,
+    };
+    const t = setup({ load: { data, fxApproximate: false } });
+    const r = await t.svc.getChart('u', 'a', { type: 'income_vs_expense', period: 'this_month' });
+    expect(r.ok && r.caption).toContain(`${sign}150`);
   });
 });

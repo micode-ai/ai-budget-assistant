@@ -17,6 +17,10 @@ export const COLORS = {
   headline: '#FFFFFF',
   previous: '#4A4F66',
   brandDot: '#E37F2B',
+  /** Danger: a negative net. */
+  negative: '#FF6B6B',
+  /** Money coming in. */
+  income: '#4FD1A5',
 };
 
 export function escapeXml(s: string): string {
@@ -87,5 +91,37 @@ export function footer(lang: string, fxApproximate: boolean): string {
     `<circle cx="${MARGIN + 6 * S}" cy="${H - 20 * S}" r="${6 * S}" fill="${COLORS.brandDot}"/>` +
     `<text x="${MARGIN + 17 * S}" y="${y}" font-size="${9.5 * S}" font-weight="700" fill="${COLORS.axis}">${escapeXml(chartLabel(lang, 'appName'))}</text>` +
     `<text x="${W - MARGIN}" y="${y}" text-anchor="end" font-size="${9 * S}" fill="${COLORS.axis}">ai-budget.pl</text>`;
+  return out;
+}
+
+/**
+ * The ranked-bars body shared by by_category and top_merchants: label + amount + pct over a bar, at most 7 rows.
+ * `top` / `pitch` let a template with a sub line push the rows down while still clearing the footer.
+ */
+export function rankedRows(
+  rows: { name: string; amount: number; pct: number }[],
+  ctx: { lang: string; currency: string; locale: string },
+  unnamedLabel: string,
+  opts: { top?: number; pitch?: number } = {}
+): string {
+  const fmt = (n: number) => formatAmount(n, ctx.currency, ctx.locale);
+  const x0 = MARGIN;
+  const w = W - 2 * MARGIN;
+  const top = opts.top ?? 112 * S;
+  const pitch = opts.pitch ?? 33 * S;
+  const barH = 7 * S;
+  const list = rows.slice(0, 7);
+  const max = Math.max(1, ...list.map((r) => r.amount));
+  let out = '';
+  list.forEach((r, i) => {
+    const y = top + i * pitch;
+    const bw = Math.max(0, Math.min(r.amount, max) / max) * w;
+    out +=
+      `<text x="${x0}" y="${y}" font-size="${11 * S}" font-weight="500" fill="${COLORS.headline}">${escapeXml(truncateLabel(r.name, 22, unnamedLabel))}</text>` +
+      `<text x="${x0 + w}" y="${y}" text-anchor="end" font-size="${10.5 * S}" fill="${COLORS.secondary}">` +
+      `${escapeXml(fmt(r.amount))}  <tspan font-weight="700" fill="${COLORS.chip}">${Math.round(r.pct)}%</tspan></text>` +
+      `<rect x="${x0}" y="${(y + 6 * S).toFixed(1)}" width="${w}" height="${barH}" rx="${barH / 2}" fill="${COLORS.previous}" fill-opacity=".35"/>` +
+      `<rect data-bar="${i}" x="${x0}" y="${(y + 6 * S).toFixed(1)}" width="${bw.toFixed(1)}" height="${barH}" rx="${barH / 2}" fill="url(#lB)"/>`;
+  });
   return out;
 }

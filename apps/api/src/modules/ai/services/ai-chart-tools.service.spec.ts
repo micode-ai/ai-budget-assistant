@@ -1,3 +1,5 @@
+import type { ChartRequest as SharedChartRequest } from '@budget/shared-types';
+import type { ChartType } from '../../charts/chart-types';
 import { CHART_TIER } from '../../charts/charts.service';
 import { PICKER_PERIODS, PICKER_TYPES } from '../../charts/chart-sender.registry';
 import { AiChartToolsService, CHART_PERIODS, CHART_TYPES } from './ai-chart-tools.service';
@@ -26,6 +28,20 @@ describe('AiChartToolsService.executeShowChart', () => {
     });
     expect(data.summary).not.toMatch(/by_category|last_month|_/);
     expect(data.summary).not.toMatch(/\d{2,}/);
+  });
+
+  it('accepts the two newer chart types', async () => {
+    for (const type of ['income_vs_expense', 'top_merchants']) {
+      const r = await svc.executeShowChart({ type, period: 'this_month' });
+      expect(r.success).toBe(true);
+      expect((r.data as any).attachment.request).toEqual({ type, period: 'this_month' });
+    }
+  });
+
+  it('the schema description names both newer charts', () => {
+    const d = AI_TOOL_DEFINITIONS.find((t) => t.function.name === 'show_chart')!.function.description!;
+    expect(d).toContain('income_vs_expense');
+    expect(d).toContain('top_merchants');
   });
 
   it('passes dates through only for custom', async () => {
@@ -57,6 +73,10 @@ describe('AiChartToolsService.executeShowChart', () => {
   });
 });
 
+// Compile-time: the shared-types union and the API ChartType must be mutually assignable.
+type Mutual<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+const chartTypeParity: Mutual<SharedChartRequest['type'], ChartType> = true;
+
 describe('show_chart enums stay in step across the AI schema, the validator and the charts module', () => {
   const schema = AI_TOOL_DEFINITIONS.find((t) => t.function.name === 'show_chart')!.function
     .parameters as {
@@ -65,6 +85,7 @@ describe('show_chart enums stay in step across the AI schema, the validator and 
   const sorted = (a: readonly string[]) => [...a].sort();
 
   it('chart types', () => {
+    expect(chartTypeParity).toBe(true);
     expect(sorted(schema.properties.type.enum)).toEqual(sorted(CHART_TYPES));
     expect(sorted(Object.keys(CHART_TIER))).toEqual(sorted(CHART_TYPES));
     expect(sorted(PICKER_TYPES.map((x) => x.type))).toEqual(sorted(CHART_TYPES));
