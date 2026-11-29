@@ -1,5 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
+import { CacheService } from '../../common/cache/cache.service';
+import { invalidateExpenseChatCache } from '../expenses/expense-cache.util';
 import { RECENTLY_DELETED_RETENTION_DAYS, retentionCutoff } from './recently-deleted.constants';
 import { RestoreItemDto } from './dto';
 
@@ -17,7 +19,10 @@ export interface RestoreResult {
  */
 @Injectable()
 export class RecentlyDeletedService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly cache: CacheService,
+  ) {}
 
   async list(accountId: string, limit = 100) {
     const since = retentionCutoff();
@@ -62,6 +67,9 @@ export class RecentlyDeletedService {
       if (reason) result.skipped.push({ entityType: item.entityType, id: item.id, reason });
       else result.restored.push({ entityType: item.entityType, id: item.id });
     }
+    // A restored row changes chat answers exactly as a create does: bust the chat
+    // tool caches and UserContext (income totals live in UserContext too).
+    if (result.restored.length > 0) await invalidateExpenseChatCache(this.cache, accountId);
     return result;
   }
 

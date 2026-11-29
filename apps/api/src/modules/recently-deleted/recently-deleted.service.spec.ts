@@ -8,7 +8,8 @@ function build() {
     income: { findFirst: jest.fn(), update: jest.fn(), findMany: jest.fn() },
     accountTransfer: { findFirst: jest.fn() },
   };
-  return { prisma, service: new RecentlyDeletedService(prisma) };
+  const cache: any = { del: jest.fn().mockResolvedValue(undefined), delByPrefix: jest.fn().mockResolvedValue(undefined) };
+  return { prisma, cache, service: new RecentlyDeletedService(prisma, cache) };
 }
 
 describe('RecentlyDeletedService', () => {
@@ -72,5 +73,22 @@ describe('RecentlyDeletedService', () => {
     const r = await service.restore('acc', [{ entityType: 'income', id: 'i1' }]);
     expect(r.restored).toHaveLength(1);
     expect(prisma.income.update).toHaveBeenCalled();
+  });
+
+  // A restored row changes chat answers and UserContext, like a create does.
+  it('busts the chat and UserContext caches when something was restored', async () => {
+    const { prisma, cache, service } = build();
+    prisma.expense.findFirst.mockResolvedValue({ id: 'pk1', updatedAt: new Date(), relatedDebtIncomeId: null });
+    await service.restore('acc', [{ entityType: 'expense', id: 'pk1' }]);
+    expect(cache.delByPrefix).toHaveBeenCalledWith('chat:get_expenses:acc:');
+    expect(cache.del).toHaveBeenCalledWith('uc:acc');
+  });
+
+  it('leaves the caches alone when nothing was restored', async () => {
+    const { prisma, cache, service } = build();
+    prisma.expense.findFirst.mockResolvedValue(null);
+    await service.restore('acc', [{ entityType: 'expense', id: 'gone' }]);
+    expect(cache.delByPrefix).not.toHaveBeenCalled();
+    expect(cache.del).not.toHaveBeenCalled();
   });
 });

@@ -16,6 +16,7 @@ A 30-day window in which a soft-deleted expense or income can be listed and rest
 - A debt repayment is not restored while its debt is still deleted (`debt_deleted`), or it would count against a debt that no longer exists.
 - An income is not restored while the `AccountTransfer` linked to it is deleted (`transfer_deleted`), nor while the expense it repays is deleted (`debt_deleted`). Expenses have no transfer link.
 - Restore bumps `syncVersion` so other devices pull the row back.
+- A restore that brought anything back busts the chat tool caches and UserContext through `invalidateExpenseChatCache`, as every expense write does; without it chat answered from a pre-restore cache for up to 10 minutes.
 
 ## Known gaps
 - A restored split receivable does not revive its guest links (`expireForExpense` ran at delete).
