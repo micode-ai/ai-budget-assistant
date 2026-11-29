@@ -428,6 +428,7 @@ Newest last within each section.
 - 2026-11-28 · [ABA-860](https://github.com/micode-ai/ai-budget-assistant/issues/898) — docs/en|ru caught up with the code (support chat, public API/OAuth/MCP, groups, household costs, card cycles, merchant caps, leaflets, e-mail receipts, ~20 env vars); the MCP help section from `docs/ops/mcp.md` step 5 had never been pasted at launch. Wiki corrected against the code: `features/utility-bill-readings.md` (an in-app reading form exists), `features/vehicle-fuel-log.md`, `features/child-costs.md`, `features/public-api.md`, `features/recently-deleted.md`, `features/transaction-edit-history.md`.
 - 2026-11-28 · [ABA-861](https://github.com/micode-ai/ai-budget-assistant/issues/899) — the recurring-expense push body showed the raw English period in every language; now labelled per locale via `RECURRING_PERIOD_LABELS`. Page `features/recurring-expenses.md`.
 - 2026-11-28 · [ABA-862](https://github.com/micode-ai/ai-budget-assistant/issues/900) — privacy mode on desktop web: eye button in `WebTopBar` plus the `h` shortcut; the repaint is per-tab `PrivacyBoundary`, not a root remount.
+- 2026-11-29 · [ABA-844](https://github.com/micode-ai/ai-budget-assistant/issues/882) — fix: the help-index chunker split on `'\n'` only, so on CRLF `user_docs` no heading ever matched and all 484 sections were a single intro chunk; it now splits on `/\r?\n/` (6515 chunks) and a spec pins it. Recorded on `features/help-content-pipeline.md`.
 
 ## Queries
 

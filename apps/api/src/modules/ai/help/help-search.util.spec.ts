@@ -41,6 +41,28 @@ describe('help-search.util', () => {
     expect(searchHelp(index, 'zzqqxxyy wwvvuu', 'en')).toEqual([]);
   });
 
+  // ABA-844 regression: the generator split on '\n' only, so on CRLF sources every
+  // section came out as one heading-less chunk and the model saw only the intro.
+  it('splits every language into heading chunks, with no stray carriage returns', () => {
+    for (const lang of Object.keys(index)) {
+      const settings = index[lang].find((s) => s.id === '11-settings');
+      expect(settings).toBeDefined();
+      expect(settings!.chunks.length).toBeGreaterThan(5);
+      expect(settings!.chunks.some((c) => c.heading.length > 0)).toBe(true);
+      for (const c of settings!.chunks) {
+        expect(c.heading).not.toMatch(/[\r#]/);
+        expect(c.text).not.toMatch(/\r/);
+      }
+    }
+  });
+
+  it('returns the matching heading chunk, not the article intro', () => {
+    const r = searchHelp(index, 'change email address', 'en', 5);
+    const settings = r.find((m) => m.sectionId === '11-settings');
+    expect(settings).toBeDefined();
+    expect(settings!.heading).toBe('Change email address');
+  });
+
   it('respects the limit and never repeats a section', () => {
     const r = searchHelp(index, 'budget expense category', 'en', 3);
     expect(r.length).toBeLessThanOrEqual(3);

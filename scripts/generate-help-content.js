@@ -202,7 +202,9 @@ function chunkSection(markdown) {
     if (text.length > 0) chunks.push({ heading, text });
     buf = [];
   };
-  for (const line of markdown.split('\n')) {
+  // user_docs are checked out with CRLF on Windows: split on \r?\n, or `.*$`
+  // never matches a heading and the whole section collapses into one chunk.
+  for (const line of markdown.split(/\r?\n/)) {
     const m = /^(#{2,3})\s+(.*)$/.exec(line);
     if (m) {
       flush();
