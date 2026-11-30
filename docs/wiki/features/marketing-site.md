@@ -65,8 +65,8 @@ Android bank push becoming an expense — there is no web screen to capture); th
 screenshots `08-`..`12-` in `feature_graphics/by-language/<lang>/`, copied by `copy_assets()` like the
 lightbox ones. The truth rules for each slide's copy are in the `deck_copy.py` docstring.
 
-**Google Play screenshots and the promo video are generated too (ABA-869).** `scripts/build_play_screens.py`
-renders the listing's phone screenshots and `scripts/build_play_video.py` a silent 1920×1080 promo video, per
+**Google Play screenshots and the promo video are generated too (ABA-869).** `docs/marketing/scripts/build_play_screens.py`
+renders the listing's phone screenshots and `docs/marketing/scripts/build_play_video.py` a silent 1920×1080 promo video, per
 language, in the deck's order and from the deck's copy, so the store, the video and the site cannot drift
 apart. Both read the `by-language/<lang>/` source shots (08–14 from the web build on seeded data; the Android
 auto-capture shot `00-autocapture.jpg` only from a real device). Uploading is manual —
