@@ -7629,6 +7629,37 @@ Po przekroczeniu limitu bot powiadomi Cię zamiast przetwarzać zapytanie. Użyj
 
 Bot rozpoznaje symbole: ₴ (UAH), $ (USD), € (EUR), zł (PLN), £ (GBP), ₽ (RUB).
 
+## Wykresy
+
+Poproś bota o obrazek ze swoimi wydatkami. Wyślij `/stats` w Telegramie (albo `stats` w WhatsAppie i w wiadomości prywatnej na Slacku), wybierz wykres, a potem okres.
+
+| Wykres | Plan |
+|---|---|
+| Wydatki w okresie | Bezpłatny |
+| Według kategorii | Bezpłatny |
+| Miesiąc do miesiąca | Pro |
+| Budżety | Pro |
+| Bezpieczna kwota do wydania | Pro |
+| Przychody i wydatki (6 miesięcy) | Pro |
+| Top sklepy | Pro |
+| Kalendarz wydatków (miesiąc po dniach) | Pro |
+| Trendy kategorii (6 miesięcy) | Pro |
+| Nadchodzące opłaty (30 dni) | Pro |
+| Wg osób (konta wspólne) | Pro |
+| Cele i długi | Pro |
+
+Wybór wykresu jest pogrupowany: **Wydatki**, **Budżet i pieniądze** oraz **Rodzina i cele**. Pod wykresem widać wykresy jego grupy i trzy przyciski grup; dotknij grupy, aby przełączyć — wykres zostaje na ekranie, a okres pozostaje zaznaczony.
+
+Uwagi: kalendarz wydatków pokazuje miesiąc (bieżący lub poprzedni), przyszłe dni zostają puste. Trendy kategorii, nadchodzące opłaty oraz cele i długi pomijają okres. „Wg osób” działa tylko na kontach wspólnych, firmowych i podróżnych z co najmniej dwiema osobami. Przy średnim poziomie szyfrowania trendy kategorii, nadchodzące opłaty oraz cele i długi również są niedostępne.
+
+**Okresy:** ten tydzień, ten miesiąc, poprzedni miesiąc, ostatnie 3 miesiące. Własny zakres dat to funkcja Pro: poproś o niego na czacie, np. „pokaż moje wydatki od 1 do 20 października”.
+
+**Zapytaj na czacie:** możesz też napisać „pokaż, na co poszły moje pieniądze w tym miesiącu” — bot odpowie i wyśle wykres po swojej odpowiedzi.
+
+**Szyfrowanie:** przy najwyższym poziomie szyfrowania wykresy nie są dostępne, a przy średnim brak wykresów według kategorii, budżetów i top sklepów (nazwy są zaszyfrowane).
+
+Liczby pochodzą z Twoich danych, nigdy od AI. Jeśli za dany okres nie ma danych, bot to powie zamiast rysować pusty wykres. Na Slacku wykresy działają tylko w wiadomościach prywatnych. Możesz poprosić o maksymalnie 10 wykresów na 10 minut.
+
 ## FAQ
 
 **P: Czy można połączyć Telegrama, WhatsApp i Slacka?**

@@ -4220,6 +4220,37 @@ O bot reconhece os símbolos de moeda: ₴ (UAH), $ (USD), € (EUR), zł (PLN),
 
 **Exemplos:** `/expense 50$ almoço` · `50 zł almoço` · `expense 100₴ mercado`
 
+## Gráficos
+
+Peça ao bot uma imagem dos seus gastos. Envie `/stats` no Telegram (ou `stats` no WhatsApp e em uma mensagem direta do Slack), escolha um gráfico e depois um período.
+
+| Gráfico | Plano |
+|---|---|
+| Gastos em um período | Grátis |
+| Por categoria | Grátis |
+| Mês contra mês | Pro |
+| Orçamentos | Pro |
+| Seguro para gastar | Pro |
+| Receitas e despesas (6 meses) | Pro |
+| Top lojas | Pro |
+| Calendário de despesas (um mês por dias) | Pro |
+| Tendências por categoria (6 meses) | Pro |
+| Cobranças a vencer (30 dias) | Pro |
+| Por membro (contas compartilhadas) | Pro |
+| Metas e dívidas | Pro |
+
+O seletor de gráficos é agrupado: **Despesas**, **Orçamento** e **Família e metas**. Abaixo de um gráfico você vê os gráficos do grupo e três botões de grupo; toque em um grupo para alternar — o gráfico continua na tela e o período continua selecionado.
+
+Observações: o calendário de despesas mostra um mês (este ou o anterior), os dias futuros ficam vazios. As tendências por categoria, as cobranças a vencer e as metas e dívidas ignoram o período. “Por membro” só funciona em contas compartilhadas, empresariais e de viagem com pelo menos dois membros. Com o nível de criptografia intermediário, as tendências por categoria, as cobranças a vencer e as metas e dívidas também não estão disponíveis.
+
+**Períodos:** esta semana, este mês, o mês passado, os últimos 3 meses. Um intervalo de datas personalizado é um recurso Pro: peça no chat, por exemplo «mostre meus gastos de 1 a 20 de outubro».
+
+**Pergunte no chat:** você também pode escrever "me mostre para onde foi meu dinheiro este mês" — o bot responde e envia o gráfico depois da resposta.
+
+**Criptografia:** com o nível de criptografia mais alto não há gráficos, e com o nível intermediário não há os gráficos por categoria, de orçamentos e de top lojas (os nomes são criptografados).
+
+Os números vêm dos seus próprios dados, nunca da IA. Se não houver dados no período, o bot avisa em vez de desenhar um gráfico vazio. No Slack, os gráficos só funcionam em mensagens diretas. Você pode pedir até 10 gráficos a cada 10 minutos.
+
 ## Perguntas frequentes
 
 **P: Posso conectar o Telegram, o WhatsApp e o Slack?**
