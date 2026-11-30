@@ -53,6 +53,18 @@ registration at `app.ai-budget.pl/settings/developers` and the mi-code.pl build 
 page carries an "API for developers" footer link (the blog footer, which help imports), and `llms*.txt`
 list the API. Keep it to what the API actually does; new capabilities land here when they ship.
 
+**The homepage has a feature deck under the hero (2026-11).** A horizontal scroll-snap `<ol>` of eight
+slides, one distinctive feature each, built by `deck_html()` from `deck_copy.py` (copy for all eleven
+languages, the slide order `SLIDE_KEYS`, a visual per slide in `SLIDE_VISUALS`, a blog "more" link in
+`SLIDE_MORE`). All text is in the HTML, so it is crawlable and works without JavaScript; `DECK_JS`
+(inline, about 1.5 KB, no library) only adds the arrows, the dots and arrow-key paging, never autoplay,
+and honours `prefers-reduced-motion`. `DECK_CSS` is passed to `head()` only by the homepage, so the
+other landing pages do not change when it does. `check_deck()` stops the build when a language's
+slides differ from `SLIDE_KEYS` or lack a string. The first slide's visual is drawn in HTML/CSS (an
+Android bank push becoming an expense — there is no web screen to capture); the others are phone
+screenshots `08-`..`12-` in `feature_graphics/by-language/<lang>/`, copied by `copy_assets()` like the
+lightbox ones. The truth rules for each slide's copy are in the `deck_copy.py` docstring.
+
 ## Invariants
 
 **Regenerate the landing with its production environment**, or the committed production site is
@@ -100,7 +112,9 @@ hand-written copies. Since ABA-674 there is one English list, `FEATURES_EN` in `
 translation's length differs — so a new feature goes in at the same index in every language's list. The
 check keeps the lists in step; it cannot see a translation that says something else. Check a
 claim against the wiki before adding it, and never list a feature that is flag-gated off in
-production (receipt price-check alerts, Community Price Map). Do not name the AI model; it goes
+production (receipt price-check alerts). The Community Price Map is live (since 2026-10-10, see
+[community-prices](community-prices.md)) but its data is still sparse: mention it only as anonymous
+prices that grow with every scan, never as coverage of every store. Do not name the AI model; it goes
 stale.
 
 **The company is "MiCode Sp. z o.o." everywhere we generate (ABA-674)** — `COMPANY` in both the

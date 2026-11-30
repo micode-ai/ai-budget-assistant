@@ -29,6 +29,8 @@ sys.path.insert(0, os.path.join(ROOT, "..", "help"))
 sys.path.insert(0, os.path.join(ROOT, "..", "seo"))
 import build_blog as bb  # noqa: E402  (importing does not run build(); guarded by __main__)
 import build_help as bh  # noqa: E402
+sys.path.insert(0, ROOT)
+from deck_copy import DECK, SLIDE_KEYS, SLIDE_VISUALS, SLIDE_MORE  # noqa: E402  homepage feature deck
 bcp47 = bb.bcp47
 git_date = bb.git_date
 FEAT = os.path.join(ROOT, "..", "feature_graphics", "by-language")  # clean raw screenshots (no headline plaque)
@@ -2050,7 +2052,7 @@ def jsonld(lang, langs):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]},
     ]}
 
-def head(lang, langs):
+def head(lang, langs, extra_css=""):
     t = C[lang]; url = SITE + lp(lang)
     alts = "".join(f'<link rel="alternate" hreflang="{bcp47(l)}" href="{SITE+lp(l)}">' for l in langs)
     alts += f'<link rel="alternate" hreflang="x-default" href="{SITE + (lp("en") if "en" in langs else lp(lang))}">'
@@ -2067,7 +2069,7 @@ def head(lang, langs):
 <meta name="twitter:description" content="{html.escape(t['desc'])}"><meta name="twitter:image" content="{og}">
 {alts}
 <script type="application/ld+json">{json.dumps(jsonld(lang, langs), ensure_ascii=False)}</script>
-<style>{CSS}</style></head><body>"""
+<style>{CSS}{extra_css}</style></head><body>"""
 
 def screens_lang(lang):
     """Whose screenshots a language's page shows. A language with no captured screenshots of its
@@ -2093,6 +2095,103 @@ def shot_dims(lang, shot):
             _SHOT_DIMS[key] = (540, 1170)
     return _SHOT_DIMS[key]
 
+DECK_CSS = """
+.deck{padding:56px 0 48px;background:linear-gradient(180deg,#fff,#fffaf4 45%,#fff)}
+.deck h2{text-align:center;font-size:30px;margin:0 0 8px}.deck .hint{margin-bottom:26px}
+.deck-track{list-style:none;margin:0;padding:6px max(22px,calc((100% - 996px)/2)) 18px;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(22px,calc((100% - 996px)/2));position:relative;overscroll-behavior-x:contain}
+.deck.js .deck-track{scrollbar-width:none}.deck.js .deck-track::-webkit-scrollbar{display:none}
+.deck-track:focus-visible{outline:3px solid #F58320;outline-offset:2px}
+.slide{flex:0 0 min(996px,calc(100% - 64px));scroll-snap-align:start;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:28px;padding:34px 40px;border:1px solid #f0e4d6;border-radius:24px;background:#fff;box-shadow:0 10px 30px rgba(180,83,9,.07);min-height:460px}
+.slide:nth-child(4n+2){background:linear-gradient(135deg,#fff,#fff6ec)}.slide:nth-child(4n+3){background:linear-gradient(135deg,#fff,#f4f7ff)}.slide:nth-child(4n){background:linear-gradient(135deg,#fff,#f2fbf5)}
+.s-n{display:block;color:#8a8a94;font-size:13px;font-weight:700;letter-spacing:.5px;margin-bottom:10px}
+.s-k{display:inline-block;background:#fff3e6;color:#B45309;font-size:13px;font-weight:800;padding:4px 11px;border-radius:999px;margin-bottom:14px}
+.slide h3{font-size:30px;line-height:1.2;margin:0 0 14px;letter-spacing:-.3px}.slide p{margin:0 0 16px;color:#3a3a42;font-size:17px}
+.s-more{color:#B45309;font-weight:700;font-size:15px}
+.s-vis{display:flex;justify-content:center}
+.s-vis img{display:block;width:240px;height:auto;border-radius:26px;border:6px solid #1a1a1d;box-shadow:0 18px 40px rgba(0,0,0,.18);background:#1a1a1d}
+.push-demo{width:100%;max-width:330px;display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.pd-n{background:rgba(30,30,34,.92);color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 14px 30px rgba(0,0,0,.2);font-size:14px;line-height:1.4}
+.pd-n b{display:block;font-size:12px;color:#c9c9d1;font-weight:700;margin-bottom:3px}
+.pd-a{align-self:center;color:#B45309;font-size:26px;line-height:1}
+.pd-e{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #ececf0;border-radius:16px;padding:14px 16px;box-shadow:0 10px 24px rgba(0,0,0,.07)}
+.pd-i{flex:0 0 40px;height:40px;border-radius:12px;background:#fff3e6;display:flex;align-items:center;justify-content:center;font-size:20px}
+.pd-t{flex:1;min-width:0;font-size:14px;line-height:1.35}.pd-t b{display:block;font-size:15px;color:#1a1a1d}.pd-t span{color:#6b6b73}
+.pd-t em{display:inline-block;font-style:normal;font-size:11px;font-weight:800;color:#1f9d55;background:#e9f8ef;border-radius:999px;padding:2px 8px;margin-top:4px}
+.pd-m{font-weight:800;color:#1a1a1d;white-space:nowrap}
+.deck-nav{display:none;align-items:center;justify-content:center;gap:14px;margin-top:8px}.deck.js .deck-nav{display:flex}
+.deck-nav>button{width:44px;height:44px;border-radius:50%;border:1px solid #e3e3e8;background:#fff;font-size:20px;font-weight:700;color:#1a1a1d;cursor:pointer}
+.deck-nav>button:disabled{opacity:.35;cursor:default}.deck-nav>button:focus-visible,.deck-dots button:focus-visible{outline:3px solid #F58320;outline-offset:2px}
+.deck-dots{display:flex;gap:4px}.deck-dots button{width:24px;height:24px;border:0;padding:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.deck-dots button:after{content:"";width:8px;height:8px;border-radius:999px;background:#d8d8de;transition:width .2s}
+.deck-dots button[aria-current=true]:after{width:22px;background:#B45309}
+@media(max-width:760px){.slide{grid-template-columns:1fr;align-content:start;padding:24px 20px;gap:18px;min-height:0;flex-basis:calc(100% - 40px)}.slide h3{font-size:23px}.slide p{font-size:16px}.deck h2{font-size:25px}.s-vis img{width:210px}.deck-track{gap:12px;padding-left:16px;padding-right:16px;scroll-padding:0 16px}}
+@media(prefers-reduced-motion:reduce){.deck-dots button:after{transition:none}}
+"""  # homepage only (head(..., extra_css=DECK_CSS)), so other landing pages do not change
+
+DECK_JS = ("(function(){var d=document.querySelector('.deck');if(!d)return;var t=d.querySelector('.deck-track'),s=t.children,"
+  "n=d.querySelector('.deck-dots'),p=d.querySelector('.deck-prev'),x=d.querySelector('.deck-next');d.classList.add('js');"
+  "function cur(){var l=t.getBoundingClientRect().left+parseFloat(getComputedStyle(t).paddingLeft),c=0,m=1e9;"
+  "for(var i=0;i<s.length;i++){var v=Math.abs(s[i].getBoundingClientRect().left-l);if(v<m){m=v;c=i}}return c}"
+  "function go(i){i=Math.max(0,Math.min(s.length-1,i));t.scrollTo({left:s[i].offsetLeft-s[0].offsetLeft,"
+  "behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}"
+  "for(var i=0;i<s.length;i++){var b=document.createElement('button');b.type='button';"
+  "b.setAttribute('aria-label',s[i].getAttribute('aria-label'));b.onclick=(function(k){return function(){go(k)}})(i);n.appendChild(b)}"
+  "function upd(){var c=cur();for(var i=0;i<n.children.length;i++)n.children[i].setAttribute('aria-current',i==c?'true':'false');"
+  "p.disabled=c==0;x.disabled=c==s.length-1}"
+  "p.onclick=function(){go(cur()-1)};x.onclick=function(){go(cur()+1)};"
+  "t.addEventListener('keydown',function(e){if(e.key=='ArrowRight'){e.preventDefault();go(cur()+1)}"
+  "else if(e.key=='ArrowLeft'){e.preventDefault();go(cur()-1)}});"
+  "var r;t.addEventListener('scroll',function(){cancelAnimationFrame(r);r=requestAnimationFrame(upd)},{passive:true});upd()})();")
+
+def check_deck():
+    """Fail the build when a language's deck differs from SLIDE_KEYS (count or order), or misses copy."""
+    bad = {}
+    for lang, d in DECK.items():
+        keys = [sl[0] for sl in d["slides"]]
+        if keys != SLIDE_KEYS:
+            bad[lang] = keys
+        for k in ("title", "sub", "label", "prev", "next", "more", "push"):
+            if not d.get(k):
+                bad[lang] = f"missing {k}"
+    missing = [l for l in C if l not in DECK]
+    if bad or missing:
+        raise SystemExit(f"Homepage deck out of step with SLIDE_KEYS: {bad} missing languages: {missing}")
+
+def deck_shots():
+    """The screenshot files the deck shows (the 'push' slide is drawn in HTML/CSS)."""
+    return {v for v in SLIDE_VISUALS.values() if v != "push"}
+
+def deck_html(lang):
+    """The homepage feature deck: a horizontal scroll-snap <ol> of slides. All copy is in the HTML
+    (crawlable, works without JS); DECK_JS only adds the arrows, dots and arrow-key paging."""
+    d = DECK[lang]; total = len(d["slides"]); items = ""
+    for i, (key, kicker, title, body) in enumerate(d["slides"]):
+        vis = SLIDE_VISUALS[key]
+        if vis == "push":
+            nt, nb, merch, cat, amt, badge = d["push"]
+            visual = (f'<div class="push-demo" aria-hidden="true"><div class="pd-n"><b>{html.escape(nt)}</b>{html.escape(nb)}</div>'
+                      f'<div class="pd-a">&darr;</div><div class="pd-e"><div class="pd-i">&#9749;</div>'
+                      f'<div class="pd-t"><b>{html.escape(merch)}</b><span>{html.escape(cat)}</span><br><em>{html.escape(badge)}</em></div>'
+                      f'<div class="pd-m">{html.escape(amt)}</div></div></div>')
+        else:
+            sl = screens_lang(lang); base = os.path.splitext(vis)[0]; iw, ih = shot_dims(lang, vis)
+            visual = (f'<picture><source type="image/webp" srcset="{BASE}/assets/screens/{sl}/{base}.webp">'
+                      f'<img loading="lazy" decoding="async" width="{iw}" height="{ih}" src="{BASE}/assets/screens/{sl}/{vis}" '
+                      f'alt="{html.escape(title)} - AI Budget Assistant"></picture>')
+        pair = SLIDE_MORE.get(key)
+        more = (f'<a class="s-more" href="/blog/{lang}/{BLOG_IDX[(lang, pair)][0]}/">{html.escape(d["more"])} &rarr;</a>'
+                if pair and (lang, pair) in BLOG_IDX else "")
+        items += (f'<li class="slide" id="f-{key}" aria-roledescription="slide" aria-label="{i+1} / {total}">'
+                  f'<div class="s-txt"><span class="s-n">{i+1} / {total}</span><span class="s-k">{html.escape(kicker)}</span>'
+                  f'<h3>{html.escape(title)}</h3><p>{html.escape(body)}</p>{more}</div>'
+                  f'<div class="s-vis">{visual}</div></li>')
+    return (f'<section class="deck" aria-roledescription="carousel" aria-labelledby="deck-h"><div class="wrap">'
+            f'<h2 id="deck-h">{html.escape(d["title"])}</h2><p class="hint">{html.escape(d["sub"])}</p></div>'
+            f'<ol class="deck-track" tabindex="0" aria-label="{html.escape(d["label"])}">{items}</ol>'
+            f'<div class="deck-nav"><button type="button" class="deck-prev" aria-label="{html.escape(d["prev"])}">&larr;</button>'
+            f'<div class="deck-dots"></div><button type="button" class="deck-next" aria-label="{html.escape(d["next"])}">&rarr;</button></div>'
+            f'</section><script>{DECK_JS}</script>')
+
 def page(lang, langs):
     t = C[lang]
     blog = bb.blog_url(lang)
@@ -2115,13 +2214,14 @@ def page(lang, langs):
         for pr in FROM_BLOG_PAIRS if (lang, pr) in BLOG_IDX)
     fromblog_sec = (f'<section class="sec"><div class="wrap"><h2>{html.escape(FROM_BLOG_TITLE.get(lang, FROM_BLOG_TITLE["en"]))}</h2>'
                     f'<ul class="fromblog">{fb}</ul></div></section>') if fb else ""
-    return (head(lang, langs)
+    return (head(lang, langs, DECK_CSS)
         + f'<header><div class="wrap"><a class="brand" href="{lp(lang)}">AI <span>Budget</span> Assistant</a>'
           f'<nav class="nav">{langmenu}<a href="{blog}">{t["nav_blog"]}</a>'
           f'<a class="btn p" href="{app_url("nav", lang)}">{t["nav_login"]}</a></nav></div></header><main>'
         + f'<section class="hero"><div class="wrap"><h1>{html.escape(t["hero_h1"])}</h1>'
           f'<p>{html.escape(t["hero_sub"])}</p><a class="btn p" href="{app_url('hero', lang)}">{t["cta_primary"]}</a>'
           f'<a class="btn s" href="{play_url("hero", lang)}">{t["cta_secondary"]}</a></div></section>'
+        + deck_html(lang)
         + f'<section class="sec intro"><div class="wrap"><h2>{html.escape(t["intro_title"])}</h2>'
           f'<p>{html.escape(t["intro"])}</p></div></section>'
         + f'<section class="sec"><div class="wrap"><h2>{html.escape(t["features_title"])}</h2>'
@@ -2139,7 +2239,7 @@ def copy_assets(langs):
     for lang in sorted({screens_lang(l) for l in langs}):
         dst = os.path.join(OUT, "assets", "screens", lang)
         os.makedirs(dst, exist_ok=True)
-        for shot in {s for _, _, s in C[lang]["features"]}:
+        for shot in {s for _, _, s in C[lang]["features"]} | deck_shots():
             base = os.path.splitext(shot)[0]
             src = next((os.path.join(FEAT, L, base + ".jpg") for L in (lang, "en", "pl")
                         if os.path.exists(os.path.join(FEAT, L, base + ".jpg"))), None)
@@ -2779,6 +2879,7 @@ def check_feature_lists():
         raise SystemExit(f"LLMS_TXT_I18N features out of step with FEATURES_EN ({len(FEATURES_EN)}): {bad}")
 
 check_feature_lists()
+check_deck()
 
 def write_llms_txt_localized(lang):
     """llms-<lang>.txt: a localized sibling of the canonical (English) llms.txt written
