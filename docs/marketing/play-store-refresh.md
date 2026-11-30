@@ -49,6 +49,38 @@ The cloud session that built these has no access to Play Console or YouTube.
 
 ## YouTube links
 
-| Listing | URL |
-|---|---|
-| (none yet) | |
+Uploaded 2026-11-30 to the MiCode channel, unlisted, "not made for kids", titled
+`AI Budget Assistant — <deck title>`. Set as each listing's *Video* and sent for review together
+with the new screenshots the same day (18 changes: 9 listings × video + phone screenshots).
+
+| Listing | File | URL |
+|---|---|---|
+| en-US (default) | promo-en.mp4 | https://www.youtube.com/watch?v=lzA4AXdBxDY |
+| pl-PL | promo-pl.mp4 | https://www.youtube.com/watch?v=wko0zl0Y6tk |
+| de-DE | promo-de.mp4 | https://www.youtube.com/watch?v=n_t6GQdI7Qo |
+| es-ES | promo-es.mp4 | https://www.youtube.com/watch?v=pDFm2HC66I0 |
+| fr-FR | promo-fr.mp4 | https://www.youtube.com/watch?v=y_0VLC_tTXY |
+| ru-RU | promo-ru.mp4 | https://www.youtube.com/watch?v=Vfv1DGqjDkg |
+| uk | promo-ua.mp4 | https://www.youtube.com/watch?v=NmG-8-xfb9o |
+| be | promo-be.mp4 | https://www.youtube.com/watch?v=wJ89nofGZ6w |
+| nl-NL | promo-nl.mp4 | https://www.youtube.com/watch?v=bO_ny_byKqQ |
+| pt-PT | promo-pt.mp4 | https://www.youtube.com/watch?v=1yXDRirrEhY — uploaded, but Play has no pt-PT listing yet |
+| pt-BR | promo-br.mp4 | not uploaded: YouTube's daily limit (10 videos for an unverified channel) |
+
+Things learned doing it, for the next refresh:
+
+- **Play has no pt-PT or pt-BR translation.** The listing languages are en-US, be, nl-NL, fr-FR,
+  de-DE, pl-PL, ru-RU, es-ES, uk. Adding Portuguese means adding the translation (texts) first.
+- **Before this refresh, translations had no screenshots of their own** — they inherited the
+  en-US set (shown greyed out in the editor). Each now has its own localized set.
+- **Upload screenshots one file at a time, and wait until each appears in the listing.** A
+  multi-file upload lands in completion order, not file-name order; and a file sent while the
+  previous one is still processing can be silently dropped.
+- **The asset library is shared by every language** and the files have the same names in each,
+  so never pick screenshots from the library by name — upload them from the language's folder.
+- Each translation also has a *Spatial XR video* field with the same placeholder as *Video*;
+  a URL in the XR field fails validation ("Video must be 360°, 180° or 3D").
+- The review step asks for an *AI asset declaration*; answered "Don't label assets" (real app
+  screenshots composed by scripts, no generated imagery).
+- The custom store listings (several exist under *Store listings*) were not touched in this
+  refresh; check what they show before the next one.
