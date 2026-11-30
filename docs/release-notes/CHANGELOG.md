@@ -8,6 +8,43 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.48.0 - 2026-11-30
+
+**Receipts**
+
+- A new "Receipts" screen lists every saved receipt photo or PDF. Open it from the receipt icon at
+  the top of the Transactions tab (on a computer, the "Receipts" button above the table), or add it
+  to the home screen quick actions. Search by store or description and filter by period (this month,
+  last month, 3 months, this year, or your own dates from a calendar), by store, by category or by
+  amount; tap a receipt to open its expense (ABA-871, ABA-872, ABA-873).
+- PDF receipts now show their pages like a photo: in the Receipts list, on the expense screen and
+  in chat. On a computer a PDF opens right in the preview pane (ABA-873, ABA-874).
+- Ask the assistant "show me the receipt from Lidl yesterday": in the app it answers with a card
+  showing the receipt, and Telegram, WhatsApp and Slack send the receipt photos themselves
+  (ABA-870).
+
+**Bots**
+
+- Telegram, WhatsApp and Slack can send your analytics as chart images: spending by category,
+  budgets, trends, income vs expense, top merchants, a spending calendar and more, picked from a
+  grouped menu (ABA-863, ABA-864, ABA-865).
+
+**Web**
+
+- Privacy mode can be switched from the eye button in the desktop top bar (ABA-862).
+
+**Fixes**
+
+- The recurring-expense notification names the period in your language instead of in English
+  (ABA-861).
+- The assistant finds answers in the help center more reliably (ABA-844); restored transactions
+  show up in chat answers right away (ABA-845); the quiet-hours help moved under Notifications
+  (ABA-846).
+- New feature overview on the ai-budget.pl homepage and refreshed Google Play screenshots with a
+  promo video (ABA-866, ABA-869).
+
+---
+
 ## 1.47.0 - 2026-11-28
 
 **Help and support**
