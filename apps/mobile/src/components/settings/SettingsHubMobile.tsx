@@ -165,6 +165,12 @@ export function SettingsHubMobile() {
       route: '/settings/reference',
     },
     {
+      icon: 'receipt-outline',
+      label: t('receiptVault.title'),
+      description: t('receiptVault.settingsSubtitle'),
+      route: '/receipts',
+    },
+    {
       icon: 'repeat-outline',
       label: t('subscriptionManager.title'),
       description: t('subscriptionManager.settingsSubtitle'),

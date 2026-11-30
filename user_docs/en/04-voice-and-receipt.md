@@ -288,3 +288,7 @@ Review the details, tap ✓ to save or the pencil icon to open the full Add Inco
 ## Fuel receipts
 
 If the receipt is from a petrol station and prints the litres and the price per litre, the confirm screen offers **Add to fuel log** for your vehicle. Enter the odometer reading and the fill-up is logged with the expense; leave it empty to save the expense only. If the numbers on the receipt do not add up, nothing is prefilled.
+
+## Finding a saved receipt
+
+Open **Settings → Receipts** to see every saved receipt photo. Search by store or description, narrow by date range (YYYY-MM-DD) or amount, and tap a receipt to open its expense. On a computer the list is a table with a preview beside it. Receipts in an encrypted account show only the date.

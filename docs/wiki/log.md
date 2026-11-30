@@ -436,6 +436,7 @@ Newest last within each section.
 - 2026-11-30 · [ABA-866](https://github.com/micode-ai/ai-budget-assistant/issues/904) — homepage feature deck: 8 scroll-snap slides under the hero, copy for 11 languages in `deck_copy.py` with per-slide truth rules, `check_deck()` parity guard, homepage-only CSS, slide 1 drawn in HTML, screenshots 08–12 shot from the web build on seeded data; the Community Price Map may now be mentioned (live, sparse). `features/marketing-site.md`.
 - 2026-11-30 · [ABA-869](https://github.com/micode-ai/ai-budget-assistant/issues/908) — Google Play screenshots and a promo video generated per language from the deck's copy (`build_play_screens.py`, `build_play_video.py`), light-theme chat/import source shots 13–14; uploading stays manual (`docs/marketing/play-store-refresh.md`). `features/marketing-site.md`.
 - 2026-11-30 · [ABA-870](https://github.com/micode-ai/ai-budget-assistant/issues/910) — `show_receipt`: the chat shows a saved receipt (bot photos, app card); `ChatAttachment` union beside charts; encrypted accounts refused; the app thumbnail must not go through `loadReceiptImage` (writes back to SQLite by id). Pages touched: `features/chat-show-receipt.md` (new), `chat-architecture.md`, `index.md`.
+- 2026-11-30 · [ABA-871](https://github.com/micode-ai/ai-budget-assistant/issues/911) — receipt vault: `GET /expenses/receipts` metadata list, on-demand thumbnails (no stored cache), encrypted rows date-only, hook above the width switch; PDF bundle deferred. Pages touched: `features/receipt-vault.md` (new), `index.md`.
 
 ## Queries
 

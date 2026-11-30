@@ -59,6 +59,7 @@ the section you came for — it states what must not break and why. A missing se
 - [account-backups](features/account-backups.md) — the user's JSON export/restore: serialized once, fresh ids, atomic restore
 
 ### Receipts
+- [receipt-vault](features/receipt-vault.md) — browse and find saved receipts by merchant, date, amount; phone grid and desktop table
 - [receipt-duplicate-warning](features/receipt-duplicate-warning.md) — warning before the same receipt
   is recorded twice (same file before OCR, same receipt after)
 - [receipt-confirm-items](features/receipt-confirm-items.md) — the editable line-item list on the receipt confirm card, with quantity

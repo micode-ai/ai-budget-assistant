@@ -287,3 +287,7 @@ Przejrzyj szczegóły, dotknij ✓, aby zapisać, lub ikonę ołówka, aby otwor
 ## Paragony ze stacji paliw
 
 Jeśli paragon pochodzi ze stacji paliw i podaje litry oraz cenę za litr, ekran potwierdzenia proponuje **Dodaj do dziennika paliwa** dla Twojego pojazdu. Wpisz przebieg, a tankowanie zapisze się razem z wydatkiem; zostaw puste, aby zapisać tylko wydatek. Jeśli liczby na paragonie się nie zgadzają, nic nie zostanie uzupełnione.
+
+## Wyszukiwanie zapisanego paragonu
+
+Otwórz **Ustawienia → Paragony**, aby zobaczyć wszystkie zapisane zdjęcia paragonów. Szukaj po sklepie lub opisie, zawęź według zakresu dat (RRRR-MM-DD) albo kwoty i dotknij paragonu, aby otworzyć wydatek. Na komputerze lista to tabela z podglądem obok. Paragony na koncie szyfrowanym pokazują tylko datę.

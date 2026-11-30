@@ -287,3 +287,7 @@ Controleer de details, tik op ✓ om op te slaan of op het potloodpictogram om h
 ## Tankbonnen
 
 Komt de bon van een tankstation en staan liters en prijs per liter erop, dan biedt het bevestigingsscherm **Toevoegen aan tanklogboek** voor je voertuig. Voer de kilometerstand in en de tankbeurt wordt met de uitgave gelogd; laat leeg om alleen de uitgave op te slaan. Kloppen de cijfers op de bon niet, dan wordt niets vooraf ingevuld.
+
+## Een bewaard bonnetje vinden
+
+Open **Instellingen → Bonnetjes** om alle bewaarde bonfoto's te zien. Zoek op winkel of omschrijving, beperk op datum (JJJJ-MM-DD) of bedrag en tik op een bonnetje om de uitgave te openen. Op een computer is de lijst een tabel met een voorbeeld ernaast. Bonnetjes in een versleuteld account tonen alleen de datum.

@@ -288,3 +288,7 @@ Revise os dados, toque em ✓ para salvar ou no ícone de lápis para abrir o fo
 ## Recibos de posto de gasolina
 
 Se o recibo for de um posto de combustível e informar os litros e o preço por litro, a tela de confirmação oferece **Adicionar ao registro de combustível** para o seu veículo. Informe o odômetro e o abastecimento é registrado com a despesa; deixe vazio para salvar só a despesa. Se os números do recibo não batem, nada é preenchido.
+
+## Encontrar um recibo salvo
+
+Abra **Configurações → Recibos** para ver todas as fotos de recibos salvas. Pesquise por estabelecimento ou descrição, filtre por datas (AAAA-MM-DD) ou valor e toque em um recibo para abrir a despesa. No computador a lista é uma tabela com visualização ao lado. Os recibos de uma conta criptografada mostram só a data.

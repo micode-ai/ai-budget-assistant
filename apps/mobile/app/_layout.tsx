@@ -932,6 +932,13 @@ function RootNavigator() {
           }}
         />
         <Stack.Screen
+          name="receipts/index"
+          options={{
+            headerShown: true,
+            title: t('receiptVault.title'),
+          }}
+        />
+        <Stack.Screen
           name="subscriptions/index"
           options={{
             headerShown: true,

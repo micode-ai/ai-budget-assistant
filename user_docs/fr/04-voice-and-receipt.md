@@ -287,3 +287,7 @@ Vérifiez les détails, appuyez sur ✓ pour sauvegarder ou sur l'icône crayon 
 ## Tickets de station-service
 
 Si le ticket vient d'une station-service et indique les litres et le prix au litre, l'écran de confirmation propose **Ajouter au carnet de carburant** pour votre véhicule. Saisissez le kilométrage et le plein est enregistré avec la dépense ; laissez vide pour n'enregistrer que la dépense. Si les chiffres du ticket ne concordent pas, rien n'est prérempli.
+
+## Retrouver un reçu enregistré
+
+Ouvrez **Réglages → Reçus** pour voir toutes les photos de reçus enregistrées. Cherchez par commerçant ou description, filtrez par dates (AAAA-MM-JJ) ou montant, puis touchez un reçu pour ouvrir sa dépense. Sur ordinateur, la liste est un tableau avec un aperçu à côté. Les reçus d'un compte chiffré n'affichent que la date.

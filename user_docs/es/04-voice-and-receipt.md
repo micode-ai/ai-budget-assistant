@@ -287,3 +287,7 @@ Revisa los detalles, toca ✓ para guardar o el icono del lápiz para abrir el f
 ## Recibos de gasolinera
 
 Si el recibo es de una gasolinera e indica los litros y el precio por litro, la pantalla de confirmación ofrece **Añadir al registro de combustible** para tu vehículo. Introduce el cuentakilómetros y el repostaje se registra con el gasto; déjalo vacío para guardar solo el gasto. Si las cifras del recibo no cuadran, no se rellena nada.
+
+## Encontrar un recibo guardado
+
+Abre **Ajustes → Recibos** para ver todas las fotos de recibos guardadas. Busca por comercio o descripción, acota por fechas (AAAA-MM-DD) o importe y toca un recibo para abrir su gasto. En el ordenador la lista es una tabla con vista previa al lado. Los recibos de una cuenta cifrada solo muestran la fecha.

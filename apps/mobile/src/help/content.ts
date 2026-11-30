@@ -888,6 +888,10 @@ Review the details, tap ✓ to save or the pencil icon to open the full Add Inco
 ## Fuel receipts
 
 If the receipt is from a petrol station and prints the litres and the price per litre, the confirm screen offers **Add to fuel log** for your vehicle. Enter the odometer reading and the fill-up is logged with the expense; leave it empty to save the expense only. If the numbers on the receipt do not add up, nothing is prefilled.
+
+## Finding a saved receipt
+
+Open **Settings → Receipts** to see every saved receipt photo. Search by store or description, narrow by date range (YYYY-MM-DD) or amount, and tap a receipt to open its expense. On a computer the list is a table with a preview beside it. Receipts in an encrypted account show only the date.
 `,
     },
     {
@@ -6584,6 +6588,10 @@ iOS, Android, Web
 ## Чеки с АЗС
 
 Если чек с АЗС и на нём указаны литры и цена за литр, экран подтверждения предложит **Добавить в журнал заправок** для вашего автомобиля. Введите пробег — заправка запишется вместе с расходом; оставьте пустым, чтобы сохранить только расход. Если числа на чеке не сходятся, ничего не заполняется.
+
+## Поиск сохранённого чека
+
+Откройте **Настройки → Чеки**, чтобы увидеть все сохранённые фото чеков. Ищите по магазину или описанию, сужайте по датам (ГГГГ-ММ-ДД) или сумме и нажмите на чек, чтобы открыть расход. На компьютере список — таблица с предпросмотром рядом. У чеков в зашифрованном аккаунте видна только дата.
 `,
     },
     {
@@ -12258,6 +12266,10 @@ iOS, Android, Web
 ## Чеки з АЗС
 
 Якщо чек з АЗС і на ньому вказано літри та ціну за літр, екран підтвердження запропонує **Додати до журналу заправок** для вашого авто. Введіть пробіг — заправку буде записано разом із витратою; залиште порожнім, щоб зберегти лише витрату. Якщо числа на чеку не сходяться, нічого не заповнюється.
+
+## Пошук збереженого чека
+
+Відкрийте **Налаштування → Чеки**, щоб побачити всі збережені фото чеків. Шукайте за магазином або описом, звужуйте за датами (РРРР-ММ-ДД) чи сумою й натисніть чек, щоб відкрити витрату. На комп'ютері список — таблиця з попереднім переглядом поруч. У чеків у зашифрованому акаунті видно лише дату.
 `,
     },
     {
@@ -17880,6 +17892,10 @@ Przejrzyj szczegóły, dotknij ✓, aby zapisać, lub ikonę ołówka, aby otwor
 ## Paragony ze stacji paliw
 
 Jeśli paragon pochodzi ze stacji paliw i podaje litry oraz cenę za litr, ekran potwierdzenia proponuje **Dodaj do dziennika paliwa** dla Twojego pojazdu. Wpisz przebieg, a tankowanie zapisze się razem z wydatkiem; zostaw puste, aby zapisać tylko wydatek. Jeśli liczby na paragonie się nie zgadzają, nic nie zostanie uzupełnione.
+
+## Wyszukiwanie zapisanego paragonu
+
+Otwórz **Ustawienia → Paragony**, aby zobaczyć wszystkie zapisane zdjęcia paragonów. Szukaj po sklepie lub opisie, zawęź według zakresu dat (RRRR-MM-DD) albo kwoty i dotknij paragonu, aby otworzyć wydatek. Na komputerze lista to tabela z podglądem obok. Paragony na koncie szyfrowanym pokazują tylko datę.
 `,
     },
     {
@@ -23498,6 +23514,10 @@ Fotografiere oder lade eine Rechnung oder ein Zahlungsdokument hoch, um Einnahme
 ## Tankbelege
 
 Stammt der Beleg von einer Tankstelle und zeigt Liter und Preis pro Liter, bietet der Bestätigungsbildschirm **Zum Tankbuch hinzufügen** für dein Fahrzeug an. Gib den Kilometerstand ein, dann wird die Tankfüllung mit der Ausgabe erfasst; leer lassen, um nur die Ausgabe zu speichern. Passen die Zahlen auf dem Beleg nicht zusammen, wird nichts vorausgefüllt.
+
+## Einen gespeicherten Beleg finden
+
+Öffne **Einstellungen → Belege**, um alle gespeicherten Belegfotos zu sehen. Suche nach Händler oder Beschreibung, grenze nach Datum (JJJJ-MM-TT) oder Betrag ein und tippe auf einen Beleg, um die Ausgabe zu öffnen. Am Computer ist die Liste eine Tabelle mit Vorschau daneben. Belege in einem verschlüsselten Konto zeigen nur das Datum.
 `,
     },
     {
@@ -29091,6 +29111,10 @@ Revisa los detalles, toca ✓ para guardar o el icono del lápiz para abrir el f
 ## Recibos de gasolinera
 
 Si el recibo es de una gasolinera e indica los litros y el precio por litro, la pantalla de confirmación ofrece **Añadir al registro de combustible** para tu vehículo. Introduce el cuentakilómetros y el repostaje se registra con el gasto; déjalo vacío para guardar solo el gasto. Si las cifras del recibo no cuadran, no se rellena nada.
+
+## Encontrar un recibo guardado
+
+Abre **Ajustes → Recibos** para ver todas las fotos de recibos guardadas. Busca por comercio o descripción, acota por fechas (AAAA-MM-DD) o importe y toca un recibo para abrir su gasto. En el ordenador la lista es una tabla con vista previa al lado. Los recibos de una cuenta cifrada solo muestran la fecha.
 `,
     },
     {
@@ -34673,6 +34697,10 @@ Vérifiez les détails, appuyez sur ✓ pour sauvegarder ou sur l'icône crayon 
 ## Tickets de station-service
 
 Si le ticket vient d'une station-service et indique les litres et le prix au litre, l'écran de confirmation propose **Ajouter au carnet de carburant** pour votre véhicule. Saisissez le kilométrage et le plein est enregistré avec la dépense ; laissez vide pour n'enregistrer que la dépense. Si les chiffres du ticket ne concordent pas, rien n'est prérempli.
+
+## Retrouver un reçu enregistré
+
+Ouvrez **Réglages → Reçus** pour voir toutes les photos de reçus enregistrées. Cherchez par commerçant ou description, filtrez par dates (AAAA-MM-JJ) ou montant, puis touchez un reçu pour ouvrir sa dépense. Sur ordinateur, la liste est un tableau avec un aperçu à côté. Les reçus d'un compte chiffré n'affichent que la date.
 `,
     },
     {
@@ -40253,6 +40281,10 @@ iOS, Android, Web
 ## Чэкі з АЗС
 
 Калі чэк з АЗС і на ім пазначаны літры і кошт за літр, экран пацвярджэння прапануе **Дадаць у журнал запраўак** для вашага аўто. Увядзіце прабег — запраўка запішацца разам з расходам; пакіньце пустым, каб захаваць толькі расход. Калі лічбы на чэку не сыходзяцца, нічога не запаўняецца.
+
+## Пошук захаванага чэка
+
+Адкрыйце **Налады → Чэкі**, каб убачыць усе захаваныя фота чэкаў. Шукайце па краме або апісанні, звужайце па датах (ГГГГ-ММ-ДД) ці суме і націсніце чэк, каб адкрыць расход. На кампутары спіс — табліца з папярэднім праглядам побач. У чэкаў у зашыфраваным акаўнце відаць толькі дату.
 `,
     },
     {
@@ -45797,6 +45829,10 @@ Controleer de details, tik op ✓ om op te slaan of op het potloodpictogram om h
 ## Tankbonnen
 
 Komt de bon van een tankstation en staan liters en prijs per liter erop, dan biedt het bevestigingsscherm **Toevoegen aan tanklogboek** voor je voertuig. Voer de kilometerstand in en de tankbeurt wordt met de uitgave gelogd; laat leeg om alleen de uitgave op te slaan. Kloppen de cijfers op de bon niet, dan wordt niets vooraf ingevuld.
+
+## Een bewaard bonnetje vinden
+
+Open **Instellingen → Bonnetjes** om alle bewaarde bonfoto's te zien. Zoek op winkel of omschrijving, beperk op datum (JJJJ-MM-DD) of bedrag en tik op een bonnetje om de uitgave te openen. Op een computer is de lijst een tabel met een voorbeeld ernaast. Bonnetjes in een versleuteld account tonen alleen de datum.
 `,
     },
     {
@@ -51468,6 +51504,10 @@ Reveja os dados, toque em ✓ para guardar ou no ícone do lápis para abrir o f
 ## Talões de bomba de gasolina
 
 Se o talão for de um posto de combustível e indicar os litros e o preço por litro, o ecrã de confirmação oferece **Adicionar ao registo de combustível** para o seu veículo. Introduza o conta-quilómetros e o abastecimento fica registado com a despesa; deixe vazio para guardar só a despesa. Se os números do talão não batem certo, nada é preenchido.
+
+## Encontrar um recibo guardado
+
+Abra **Definições → Recibos** para ver todas as fotos de recibos guardadas. Pesquise por comerciante ou descrição, filtre por datas (AAAA-MM-DD) ou valor e toque num recibo para abrir a despesa. No computador a lista é uma tabela com pré-visualização ao lado. Os recibos de uma conta cifrada mostram apenas a data.
 `,
     },
     {
@@ -57165,6 +57205,10 @@ Revise os dados, toque em ✓ para salvar ou no ícone de lápis para abrir o fo
 ## Recibos de posto de gasolina
 
 Se o recibo for de um posto de combustível e informar os litros e o preço por litro, a tela de confirmação oferece **Adicionar ao registro de combustível** para o seu veículo. Informe o odômetro e o abastecimento é registrado com a despesa; deixe vazio para salvar só a despesa. Se os números do recibo não batem, nada é preenchido.
+
+## Encontrar um recibo salvo
+
+Abra **Configurações → Recibos** para ver todas as fotos de recibos salvas. Pesquise por estabelecimento ou descrição, filtre por datas (AAAA-MM-DD) ou valor e toque em um recibo para abrir a despesa. No computador a lista é uma tabela com visualização ao lado. Os recibos de uma conta criptografada mostram só a data.
 `,
     },
     {

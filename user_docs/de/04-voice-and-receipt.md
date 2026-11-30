@@ -287,3 +287,7 @@ Fotografiere oder lade eine Rechnung oder ein Zahlungsdokument hoch, um Einnahme
 ## Tankbelege
 
 Stammt der Beleg von einer Tankstelle und zeigt Liter und Preis pro Liter, bietet der Bestätigungsbildschirm **Zum Tankbuch hinzufügen** für dein Fahrzeug an. Gib den Kilometerstand ein, dann wird die Tankfüllung mit der Ausgabe erfasst; leer lassen, um nur die Ausgabe zu speichern. Passen die Zahlen auf dem Beleg nicht zusammen, wird nichts vorausgefüllt.
+
+## Einen gespeicherten Beleg finden
+
+Öffne **Einstellungen → Belege**, um alle gespeicherten Belegfotos zu sehen. Suche nach Händler oder Beschreibung, grenze nach Datum (JJJJ-MM-TT) oder Betrag ein und tippe auf einen Beleg, um die Ausgabe zu öffnen. Am Computer ist die Liste eine Tabelle mit Vorschau daneben. Belege in einem verschlüsselten Konto zeigen nur das Datum.

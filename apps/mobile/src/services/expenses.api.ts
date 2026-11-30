@@ -75,6 +75,13 @@ export const expensesApi = {
     });
   },
 
+  /** Receipt vault: metadata of every expense with a stored receipt image (no image bytes). */
+  listReceipts(query: string) {
+    return httpClient.request<import('@/features/receipt/receiptVault').ReceiptVaultPage>(
+      `/expenses/receipts${query ? `?${query}` : ''}`,
+    );
+  },
+
   getReceiptImage(expenseId: string) {
     return httpClient.request<{ imageBase64: string; mimeType?: string }>(
       `/expenses/${expenseId}/receipt-image`,

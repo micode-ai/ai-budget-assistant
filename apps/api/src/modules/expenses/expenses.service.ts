@@ -2,7 +2,7 @@ import { TransactionRevisionsService } from '../transaction-revisions/transactio
 import { BadRequestException, Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
-import { CreateExpenseDto, UpdateExpenseDto, ExpenseFiltersDto, CreateExpenseItemDto, UpdateExpenseItemDto } from './dto';
+import { CreateExpenseDto, UpdateExpenseDto, ExpenseFiltersDto, ReceiptVaultFiltersDto, CreateExpenseItemDto, UpdateExpenseItemDto } from './dto';
 import { GamificationService } from '../gamification/gamification.service';
 import { CacheService } from '../../common/cache/cache.service';
 import { AnomalyService } from '../anomaly/anomaly.service';
@@ -1007,6 +1007,80 @@ export class ExpensesService {
     await this.rebuildCategorySplits(this.prisma, expensePk, Number(amount));
     await touchExpenses(this.prisma, accountId, { id: expensePk });
     return { success: true };
+  }
+
+  // ---- Receipt vault ----
+
+  /**
+   * Light metadata for every expense that has a stored receipt image. Never selects the
+   * image bytes (the client fetches a thumbnail on demand). E2EE rows carry no readable
+   * merchant/amount, so any text or amount filter excludes them.
+   */
+  async listReceipts(accountId: string, filters: ReceiptVaultFiltersDto) {
+    const page = filters.page ?? 1;
+    const limit = filters.limit ?? 30;
+    const where: any = { accountId, isDeleted: false, receiptImage: { not: null } };
+
+    if (filters.startDate || filters.endDate) {
+      const range: { gte?: Date; lte?: Date } = {};
+      if (filters.startDate) range.gte = new Date(filters.startDate);
+      if (filters.endDate) range.lte = new Date(filters.endDate);
+      where.date = range;
+    }
+    const search = filters.search?.trim();
+    const amountFilter: { gte?: number; lte?: number } = {};
+    if (filters.minAmount !== undefined) amountFilter.gte = filters.minAmount;
+    if (filters.maxAmount !== undefined) amountFilter.lte = filters.maxAmount;
+    const hasAmount = Object.keys(amountFilter).length > 0;
+    if (hasAmount) where.amount = amountFilter;
+    if (search) {
+      where.OR = [
+        { merchant: { contains: search, mode: 'insensitive' } },
+        { description: { contains: search, mode: 'insensitive' } },
+      ];
+    }
+    if (search || hasAmount) where.encryptedPayload = null;
+
+    const [rows, total] = await Promise.all([
+      this.prisma.expense.findMany({
+        where,
+        select: {
+          id: true,
+          clientId: true,
+          merchant: true,
+          description: true,
+          amount: true,
+          currencyCode: true,
+          date: true,
+          encryptedPayload: true,
+        },
+        orderBy: [{ date: 'desc' }, { id: 'desc' }],
+        skip: (page - 1) * limit,
+        take: limit,
+      }),
+      this.prisma.expense.count({ where }),
+    ]);
+
+    return {
+      data: rows.map((r) => ({
+        id: r.id,
+        clientId: r.clientId,
+        merchant: r.merchant,
+        description: r.description,
+        amount: Number(r.amount),
+        currencyCode: r.currencyCode,
+        date: r.date,
+        encrypted: !!r.encryptedPayload,
+      })),
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+        hasNext: page * limit < total,
+        hasPrev: page > 1,
+      },
+    };
   }
 
   // ---- Receipt Image ----

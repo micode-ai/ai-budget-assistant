@@ -22,7 +22,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 import { ViewerBlockGuard } from '../accounts/guards/account-role.guard';
 import { TripArchivedGuard } from '../accounts/guards/trip-archived.guard';
-import { CreateExpenseDto, UpdateExpenseDto, ExpenseFiltersDto, CreateExpenseItemDto, UpdateExpenseItemDto, SaveReceiptImageDto, SaveReceiptPartsDto, BulkUpdateExpensesDto, MergeExpensesDto, MoveExpenseDto } from './dto';
+import { CreateExpenseDto, UpdateExpenseDto, ExpenseFiltersDto, ReceiptVaultFiltersDto, CreateExpenseItemDto, UpdateExpenseItemDto, SaveReceiptImageDto, SaveReceiptPartsDto, BulkUpdateExpensesDto, MergeExpensesDto, MoveExpenseDto } from './dto';
 import { AuthenticatedRequest } from '../../common/types';
 
 @Controller('expenses')
@@ -61,6 +61,12 @@ export class ExpensesController {
   @Get()
   async findAll(@Req() req: AuthenticatedRequest, @Query() filters: ExpenseFiltersDto) {
     return this.expensesService.findAll(req.accountId, filters);
+  }
+
+  // Declared BEFORE `@Get(':id')`, or `receipts` is captured as an id.
+  @Get('receipts')
+  async listReceipts(@Req() req: AuthenticatedRequest, @Query() filters: ReceiptVaultFiltersDto) {
+    return this.expensesService.listReceipts(req.accountId, filters);
   }
 
   @Get(':id/revisions')
