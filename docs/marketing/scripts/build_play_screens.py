@@ -88,7 +88,7 @@ COPY = {
   "12-receipt-items": ("Un ticket, plusieurs catégories", "L'IA lit chaque ligne et répartit le total"),
   "08-safe-to-spend": ("Combien dépenser aujourd'hui ?", "Un chiffre : votre solde moins factures et objectifs"),
   "09-inflation": ("Votre propre inflation", "Calculée avec les prix de vos tickets"),
-  "02-ai-chat": ("Écrivez « café 2,50 », c'est fait", "Enregistré après confirmation, annulé d'un mot"),
+  "02-ai-chat": ("Écrivez « café 2,50 », c'est fait", "Enregistré après confirmation, annulé d'un mot"),
   "10-group-split": ("Qui doit combien à qui, sans gêne", "Vos amis règlent depuis un lien, sans appli"),
   "11-family-feed": ("Un gros achat ? La famille vote", "Compte partagé et fil familial en direct"),
   "06-bank-import": ("Votre relevé bancaire en une minute", "Wise, Revolut et banques européennes - CSV ou PDF, l'IA lit le reste"),
@@ -157,6 +157,18 @@ COPY = {
 
 W, H, M = sa.W, sa.H, sa.MARGIN
 
+def wrap(d, text, font, maxw):
+    """Like sa.wrap, but breaks only at ordinary spaces, so a no-break space (French « … ») holds."""
+    words, lines, cur = text.split(" "), [], ""
+    for w in words:
+        t = (cur + " " + w).strip(" ")
+        if d.textlength(t, font=font) <= maxw: cur = t
+        else:
+            if cur: lines.append(cur)
+            cur = w
+    if cur: lines.append(cur)
+    return lines
+
 def build(src, headline, subtitle, out):
     canvas = sa.vgradient((44, 28, 15), (11, 11, 14))
     canvas = sa.glow(canvas, (540, 690), (560, 520), sa.ORANGE, 165, 200)
@@ -166,14 +178,14 @@ def build(src, headline, subtitle, out):
     # headline: at most two lines -- shrink until it fits, so long languages never hit the device
     for size in (76, 70, 64, 58, 54):
         hf = _font(HEAD_FONTS, size)
-        lines = sa.wrap(d, headline, hf, W - 2 * M)
+        lines = wrap(d, headline, hf, W - 2 * M)
         if len(lines) <= 2:
             break
     y = 156
     for ln in lines:
         d.text((M, y), ln, font=hf, fill=sa.WHITE); y += round(size * 1.18)
     sf = _font(SUB_FONTS, 34); y += 6
-    for ln in sa.wrap(d, subtitle, sf, W - 2 * M - 40)[:2]:
+    for ln in wrap(d, subtitle, sf, W - 2 * M - 40)[:2]:
         d.text((M, y), ln, font=sf, fill=sa.GREY); y += 46
     if y > sa.DEV_TOP - 16:
         raise SystemExit(f"text overflows the device on {out}")

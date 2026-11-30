@@ -82,9 +82,9 @@ def background():
     return bg
 
 def wrap(d, text, font, maxw):
-    words, lines, cur = text.split(), [], ""
+    words, lines, cur = text.split(" "), [], ""
     for w in words:
-        t = (cur + " " + w).strip()
+        t = (cur + " " + w).strip(" ")
         if d.textlength(t, font=font) <= maxw: cur = t
         else:
             if cur: lines.append(cur)
