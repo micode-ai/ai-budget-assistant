@@ -486,6 +486,7 @@ export default {
     receiptPartsCount: "Foto's: {{count}}",
     receiptPdf: 'Bonnetje als pdf',
     openReceiptExpense: 'Uitgave openen',
+    allReceipts: 'Alle bonnetjes',
     andMore: '+{{count}} meer',
     confirmTitle: 'Actie bevestigen',
     resultSuccess: 'Succesvol afgerond',
@@ -3264,7 +3265,6 @@ export default {
   },
   receiptVault: {
     title: 'Bonnetjes',
-    settingsSubtitle: 'Een bewaard bonnetje vinden',
     searchPlaceholder: 'Winkel of omschrijving',
     dateFrom: 'Van (JJJJ-MM-DD)',
     dateTo: 'Tot (JJJJ-MM-DD)',

@@ -290,4 +290,4 @@ Stammt der Beleg von einer Tankstelle und zeigt Liter und Preis pro Liter, biete
 
 ## Einen gespeicherten Beleg finden
 
-Öffne **Einstellungen → Belege**, um alle gespeicherten Belegfotos zu sehen. Suche nach Händler oder Beschreibung, grenze nach Datum (JJJJ-MM-TT) oder Betrag ein und tippe auf einen Beleg, um die Ausgabe zu öffnen. Am Computer ist die Liste eine Tabelle mit Vorschau daneben. Belege in einem verschlüsselten Konto zeigen nur das Datum.
+Tippe auf dem Tab **Transaktionen** oben auf das Belegsymbol (am Computer auf die Schaltfläche **Belege** über der Tabelle), um alle gespeicherten Belegfotos zu sehen. Du kannst **Belege** auch unter **Einstellungen → Widgets** zu den Schnellaktionen auf dem Startbildschirm hinzufügen oder im Chat unter einem vom Assistenten gezeigten Beleg auf **Alle Belege** tippen. Suche nach Händler oder Beschreibung, grenze nach Datum (JJJJ-MM-TT) oder Betrag ein und tippe auf einen Beleg, um die Ausgabe zu öffnen. Am Computer ist die Liste eine Tabelle mit Vorschau daneben. Belege in einem verschlüsselten Konto zeigen nur das Datum.

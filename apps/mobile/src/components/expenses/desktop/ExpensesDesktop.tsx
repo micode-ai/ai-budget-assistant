@@ -492,6 +492,20 @@ export function ExpensesDesktop() {
             </View>
           )}
 
+          {/* The receipt vault (ABA-871): browsing saved receipts is a way of
+              finding a transaction, so it lives beside the transactions, not
+              in settings. Not behind canEdit — a viewer may read receipts. */}
+          <View style={styles.viewToggle}>
+            <Pressable
+              onPress={() => router.push('/receipts' as any)}
+              accessibilityRole="button"
+              style={styles.viewToggleButton}
+            >
+              <Ionicons name="receipt-outline" size={16} color={theme.colors.textSecondary} />
+              <Text style={styles.viewToggleText}>{t('receiptVault.title')}</Text>
+            </Pressable>
+          </View>
+
           {canEdit && (
             <>
               {/* Income needs its own entry point here: this table shows both

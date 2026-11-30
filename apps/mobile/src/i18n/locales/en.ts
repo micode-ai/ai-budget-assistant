@@ -486,6 +486,7 @@ export default {
     receiptPartsCount: 'Photos: {{count}}',
     receiptPdf: 'PDF receipt',
     openReceiptExpense: 'Open expense',
+    allReceipts: 'All receipts',
     // ABA-513: was hardcoded English "+{n} more" in ActionResultCard.tsx
     // (four call sites) in all nine locales; copied verbatim from the
     // already-identical `expensesDesktop.showMore`/`priceHistory.showMore`.
@@ -3271,7 +3272,6 @@ export default {
   },
   receiptVault: {
     title: 'Receipts',
-    settingsSubtitle: 'Find a saved receipt',
     searchPlaceholder: 'Merchant or description',
     dateFrom: 'From (YYYY-MM-DD)',
     dateTo: 'To (YYYY-MM-DD)',

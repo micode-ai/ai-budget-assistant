@@ -171,6 +171,25 @@ describe('resolveRailQuickLinks', () => {
     }
   });
 
+  // Catches: the receipts key (ABA-872) having no rail entry, so desktop drops
+  // it silently the way `groups` once was. It ships hidden, so only an enabled
+  // one shows, and it is a read-only screen a viewer may open.
+  it('offers receipts once the user turns it on, to a viewer too', () => {
+    const links = resolveRailQuickLinks({
+      order: [...QUICK_ACTION_KEYS],
+      visibility: { ...DEFAULT_VISIBILITY, receipts: true },
+      accountType: 'personal',
+      canEdit: false,
+    });
+    expect(links.find((l) => l.id === 'receipts')?.route).toBe('/receipts');
+    expect(resolveRailQuickLinks({
+      order: [...QUICK_ACTION_KEYS],
+      visibility: DEFAULT_VISIBILITY,
+      accountType: 'personal',
+      canEdit: true,
+    }).map((l) => l.id)).not.toContain('receipts');
+  });
+
   it('drops groups when the user turned the groups action off', () => {
     const links = resolveRailQuickLinks({
       order: [...QUICK_ACTION_KEYS],

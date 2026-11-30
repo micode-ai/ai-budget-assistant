@@ -488,6 +488,7 @@ export default {
     receiptPartsCount: 'Фота: {{count}}',
     receiptPdf: 'Чэк у PDF',
     openReceiptExpense: 'Адкрыць выдатак',
+    allReceipts: 'Усе чэкі',
     andMore: '+{{count}} яшчэ',
     confirmTitle: 'Пацвердзіце дзеянне',
     resultSuccess: 'Паспяхова выканана',
@@ -3244,7 +3245,6 @@ export default {
   },
   receiptVault: {
     title: 'Чэкі',
-    settingsSubtitle: 'Знайсці захаваны чэк',
     searchPlaceholder: 'Крама або апісанне',
     dateFrom: 'Ад (ГГГГ-ММ-ДД)',
     dateTo: 'Да (ГГГГ-ММ-ДД)',

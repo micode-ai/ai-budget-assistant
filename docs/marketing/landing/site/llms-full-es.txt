@@ -4252,6 +4252,10 @@ Revisa los detalles, toca ✓ para guardar o el icono del lápiz para abrir el f
 
 Si el recibo es de una gasolinera e indica los litros y el precio por litro, la pantalla de confirmación ofrece **Añadir al registro de combustible** para tu vehículo. Introduce el cuentakilómetros y el repostaje se registra con el gasto; déjalo vacío para guardar solo el gasto. Si las cifras del recibo no cuadran, no se rellena nada.
 
+## Encontrar un recibo guardado
+
+En la pestaña **Transacciones**, toca el icono de recibo de arriba (en el ordenador, el botón **Recibos** encima de la tabla) para ver todas las fotos de recibos guardadas. También puedes añadir **Recibos** a las acciones rápidas de la pantalla de inicio en **Ajustes → Widgets**, o tocar **Todos los recibos** bajo un recibo que el asistente te muestre en el chat. Busca por comercio o descripción, acota por fechas (AAAA-MM-DD) o importe y toca un recibo para abrir su gasto. En el ordenador la lista es una tabla con vista previa al lado. Los recibos de una cuenta cifrada solo muestran la fecha.
+
 ## Presupuestos
 URL: https://ai-budget.pl/help/es/budgets/
 

@@ -199,6 +199,16 @@ export function ExpensesMobile() {
           </View>
           {activeTab === 'expenses' && (
             <TouchableOpacity
+              onPress={() => router.push('/receipts' as any)}
+              style={styles.searchToggleButton}
+              accessibilityRole="button"
+              accessibilityLabel={t('receiptVault.title')}
+            >
+              <Ionicons name="receipt-outline" size={20} color={theme.colors.textSecondary} />
+            </TouchableOpacity>
+          )}
+          {activeTab === 'expenses' && (
+            <TouchableOpacity
               onPress={() => setViewMode(viewMode === 'map' ? 'list' : 'map')}
               style={styles.searchToggleButton}
               accessibilityLabel={viewMode === 'map' ? t('map.listView') : t('map.mapView')}

@@ -290,4 +290,4 @@ Si le ticket vient d'une station-service et indique les litres et le prix au lit
 
 ## Retrouver un reçu enregistré
 
-Ouvrez **Réglages → Reçus** pour voir toutes les photos de reçus enregistrées. Cherchez par commerçant ou description, filtrez par dates (AAAA-MM-JJ) ou montant, puis touchez un reçu pour ouvrir sa dépense. Sur ordinateur, la liste est un tableau avec un aperçu à côté. Les reçus d'un compte chiffré n'affichent que la date.
+Dans l'onglet **Transactions**, touchez l'icône de reçu en haut (sur ordinateur, le bouton **Reçus** au-dessus du tableau) pour voir toutes les photos de reçus enregistrées. Vous pouvez aussi ajouter **Reçus** aux actions rapides de l'écran d'accueil dans **Réglages → Widgets**, ou toucher **Tous les tickets** sous un reçu que l'assistant affiche dans le chat. Cherchez par commerçant ou description, filtrez par dates (AAAA-MM-JJ) ou montant, puis touchez un reçu pour ouvrir sa dépense. Sur ordinateur, la liste est un tableau avec un aperçu à côté. Les reçus d'un compte chiffré n'affichent que la date.

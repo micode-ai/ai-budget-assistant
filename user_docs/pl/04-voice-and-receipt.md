@@ -290,4 +290,4 @@ Jeśli paragon pochodzi ze stacji paliw i podaje litry oraz cenę za litr, ekran
 
 ## Wyszukiwanie zapisanego paragonu
 
-Otwórz **Ustawienia → Paragony**, aby zobaczyć wszystkie zapisane zdjęcia paragonów. Szukaj po sklepie lub opisie, zawęź według zakresu dat (RRRR-MM-DD) albo kwoty i dotknij paragonu, aby otworzyć wydatek. Na komputerze lista to tabela z podglądem obok. Paragony na koncie szyfrowanym pokazują tylko datę.
+Na karcie **Transakcje** dotknij ikony paragonu u góry (na komputerze przycisku **Paragony** nad tabelą), aby zobaczyć wszystkie zapisane zdjęcia paragonów. Możesz też dodać **Paragony** do szybkich akcji na ekranie głównym w **Ustawienia → Widżety** albo dotknąć **Wszystkie paragony** pod paragonem, który asystent pokaże w czacie. Szukaj po sklepie lub opisie, zawęź według zakresu dat (RRRR-MM-DD) albo kwoty i dotknij paragonu, aby otworzyć wydatek. Na komputerze lista to tabela z podglądem obok. Paragony na koncie szyfrowanym pokazują tylko datę.

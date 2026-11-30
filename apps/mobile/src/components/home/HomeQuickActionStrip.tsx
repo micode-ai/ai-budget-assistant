@@ -22,6 +22,7 @@ const quickActionRoutes: Record<QuickActionKey, string> = {
   subscriptions: '/subscriptions',
   shopping_hub: '',
   groups: '/groups',
+  receipts: '/receipts',
 };
 
 const quickActionLabelKey: Record<QuickActionKey, string> = {
@@ -36,6 +37,7 @@ const quickActionLabelKey: Record<QuickActionKey, string> = {
   subscriptions: 'subscriptionManager.title',
   shopping_hub: 'dashboard.shoppingList',
   groups: 'groups.title',
+  receipts: 'receiptVault.title',
 };
 
 // The two actions merged behind the `shopping_hub` button.

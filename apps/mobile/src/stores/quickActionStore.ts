@@ -12,6 +12,7 @@ export const QUICK_ACTION_KEYS = [
   'subscriptions',
   'shopping_hub',
   'groups',
+  'receipts',
 ] as const;
 
 export type QuickActionKey = (typeof QUICK_ACTION_KEYS)[number];
@@ -29,6 +30,9 @@ export const DEFAULT_VISIBILITY: Record<QuickActionKey, boolean> = {
   subscriptions: true,
   shopping_hub: true,
   groups: true,
+  // The receipt vault (ABA-871) — reachable from the Transactions header; the
+  // home shortcut is opt-in so the strip does not grow for everyone.
+  receipts: false,
 };
 
 const { useStore, resolveVisibility, resolveOrder } = createOrderedVisibilityStore(QUICK_ACTION_KEYS, {

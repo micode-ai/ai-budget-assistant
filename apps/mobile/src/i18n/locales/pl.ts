@@ -490,6 +490,7 @@ export default {
     receiptPartsCount: 'Zdjęcia: {{count}}',
     receiptPdf: 'Paragon w PDF',
     openReceiptExpense: 'Otwórz wydatek',
+    allReceipts: 'Wszystkie paragony',
     andMore: '+{{count}} więcej',
     confirmTitle: 'Potwierdź akcję',
     resultSuccess: 'Zakończono pomyślnie',
@@ -3276,7 +3277,6 @@ export default {
   },
   receiptVault: {
     title: 'Paragony',
-    settingsSubtitle: 'Znajdź zapisany paragon',
     searchPlaceholder: 'Sprzedawca lub opis',
     dateFrom: 'Od (RRRR-MM-DD)',
     dateTo: 'Do (RRRR-MM-DD)',

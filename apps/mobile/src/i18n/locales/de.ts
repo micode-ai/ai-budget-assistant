@@ -486,6 +486,7 @@ export default {
     receiptPartsCount: 'Fotos: {{count}}',
     receiptPdf: 'Beleg als PDF',
     openReceiptExpense: 'Ausgabe öffnen',
+    allReceipts: 'Alle Belege',
     andMore: '+{{count}} mehr',
     confirmTitle: 'Aktion bestätigen',
     resultSuccess: 'Erfolgreich abgeschlossen',
@@ -3264,7 +3265,6 @@ export default {
   },
   receiptVault: {
     title: 'Belege',
-    settingsSubtitle: 'Gespeicherten Beleg finden',
     searchPlaceholder: 'Händler oder Beschreibung',
     dateFrom: 'Von (JJJJ-MM-TT)',
     dateTo: 'Bis (JJJJ-MM-TT)',

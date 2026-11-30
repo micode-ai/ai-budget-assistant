@@ -486,6 +486,7 @@ export default {
     receiptPartsCount: 'Fotos: {{count}}',
     receiptPdf: 'Recibo en PDF',
     openReceiptExpense: 'Abrir gasto',
+    allReceipts: 'Todos los recibos',
     andMore: '+{{count}} más',
     confirmTitle: 'Confirmar acción',
     resultSuccess: 'Completado con éxito',
@@ -3264,7 +3265,6 @@ export default {
   },
   receiptVault: {
     title: 'Recibos',
-    settingsSubtitle: 'Buscar un recibo guardado',
     searchPlaceholder: 'Comercio o descripción',
     dateFrom: 'Desde (AAAA-MM-DD)',
     dateTo: 'Hasta (AAAA-MM-DD)',

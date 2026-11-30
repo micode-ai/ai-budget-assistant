@@ -291,4 +291,4 @@ If the receipt is from a petrol station and prints the litres and the price per 
 
 ## Finding a saved receipt
 
-Open **Settings → Receipts** to see every saved receipt photo. Search by store or description, narrow by date range (YYYY-MM-DD) or amount, and tap a receipt to open its expense. On a computer the list is a table with a preview beside it. Receipts in an encrypted account show only the date.
+On the **Transactions** tab, tap the receipt icon at the top (on a computer, the **Receipts** button above the table) to see every saved receipt photo. You can also add **Receipts** to the home screen quick actions in **Settings → Widgets**, or tap **All receipts** under a receipt the assistant shows in chat. Search by store or description, narrow by date range (YYYY-MM-DD) or amount, and tap a receipt to open its expense. On a computer the list is a table with a preview beside it. Receipts in an encrypted account show only the date.

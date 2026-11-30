@@ -108,10 +108,16 @@ export function ReceiptResult({ data, desktop }: { data: Record<string, unknown>
           </Text>
         ) : null}
       </View>
-      <TouchableOpacity style={local.openRow} onPress={open}>
-        <Text style={[styles.headerText, { color: theme.colors.primary }]}>{t('chat.openReceiptExpense')}</Text>
-        <Ionicons name="chevron-forward" size={16} color={theme.colors.primary} />
-      </TouchableOpacity>
+      <View style={local.linksRow}>
+        <TouchableOpacity style={local.link} onPress={() => router.push('/receipts' as any)} accessibilityRole="button">
+          <Ionicons name="albums-outline" size={16} color={theme.colors.textSecondary} />
+          <Text style={[styles.headerText, { color: theme.colors.textSecondary }]}>{t('chat.allReceipts')}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={local.link} onPress={open} accessibilityRole="button">
+          <Text style={[styles.headerText, { color: theme.colors.primary }]}>{t('chat.openReceiptExpense')}</Text>
+          <Ionicons name="chevron-forward" size={16} color={theme.colors.primary} />
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
@@ -122,5 +128,6 @@ const local = StyleSheet.create({
   placeholder: { alignItems: 'center', justifyContent: 'center', gap: 4 },
   metaRow: { marginTop: 8 },
   metaText: { flex: 1, minWidth: 0 },
-  openRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 4, marginTop: 8 },
+  linksRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8 },
+  link: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 4 },
 });

@@ -94,6 +94,12 @@ const GROUPS = `<svg viewBox="2 4 44 40" fill="none" xmlns="http://www.w3.org/20
 <path d="M31 27.5C38 27 43 31 43 38" stroke="${ICON_COLOR}" stroke-width="1.8" stroke-linecap="round"/>
 </svg>`;
 
+// Receipts — a paper receipt with a torn bottom edge and three lines (receipt vault, ABA-871)
+const RECEIPTS = `<svg viewBox="6 2 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 4H38V42L33 39L28.5 42L24 39L19.5 42L15 39L10 42V4Z" stroke="${ICON_COLOR}" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M16 13H32M16 20H32M16 27H26" stroke="${ICON_COLOR}" stroke-width="1.8" stroke-linecap="round"/>
+</svg>`;
+
 // Each icon carries its symbol's viewBox aspect (w/h) so we can render the SVG
 // at exactly that shape — no internal letterboxing — and let the flex container
 // center it. Square boxes would otherwise push a wide symbol (transfers) off-center.
@@ -111,6 +117,7 @@ const ICONS: Record<string, { xml: string; w: number; h: number }> = {
   shopping: { xml: CART, w: 44, h: 40 },
   shopping_hub: { xml: CART, w: 44, h: 40 },
   groups: { xml: GROUPS, w: 44, h: 40 },
+  receipts: { xml: RECEIPTS, w: 36, h: 44 },
 };
 
 const BOX = 46;

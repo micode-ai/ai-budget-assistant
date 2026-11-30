@@ -70,6 +70,7 @@ export function WidgetsSettings() {
     subscriptions: t('subscriptionManager.title'),
     shopping_hub: t('dashboard.shoppingList'),
     groups: t('groups.title'),
+    receipts: t('receiptVault.title'),
   };
 
   const widgetLabels: Record<WidgetKey, string> = {

@@ -290,4 +290,4 @@ Si el recibo es de una gasolinera e indica los litros y el precio por litro, la 
 
 ## Encontrar un recibo guardado
 
-Abre **Ajustes → Recibos** para ver todas las fotos de recibos guardadas. Busca por comercio o descripción, acota por fechas (AAAA-MM-DD) o importe y toca un recibo para abrir su gasto. En el ordenador la lista es una tabla con vista previa al lado. Los recibos de una cuenta cifrada solo muestran la fecha.
+En la pestaña **Transacciones**, toca el icono de recibo de arriba (en el ordenador, el botón **Recibos** encima de la tabla) para ver todas las fotos de recibos guardadas. También puedes añadir **Recibos** a las acciones rápidas de la pantalla de inicio en **Ajustes → Widgets**, o tocar **Todos los recibos** bajo un recibo que el asistente te muestre en el chat. Busca por comercio o descripción, acota por fechas (AAAA-MM-DD) o importe y toca un recibo para abrir su gasto. En el ordenador la lista es una tabla con vista previa al lado. Los recibos de una cuenta cifrada solo muestran la fecha.

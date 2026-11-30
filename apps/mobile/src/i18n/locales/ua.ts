@@ -490,6 +490,7 @@ export default {
     receiptPartsCount: 'Фото: {{count}}',
     receiptPdf: 'Чек у PDF',
     openReceiptExpense: 'Відкрити витрату',
+    allReceipts: 'Усі чеки',
     andMore: '+{{count}} більше',
     confirmTitle: 'Підтвердіть дію',
     resultSuccess: 'Успішно виконано',
@@ -3276,7 +3277,6 @@ export default {
   },
   receiptVault: {
     title: 'Чеки',
-    settingsSubtitle: 'Знайти збережений чек',
     searchPlaceholder: 'Магазин або опис',
     dateFrom: 'Від (РРРР-ММ-ДД)',
     dateTo: 'До (РРРР-ММ-ДД)',

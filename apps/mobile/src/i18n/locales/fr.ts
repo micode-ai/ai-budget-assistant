@@ -486,6 +486,7 @@ export default {
     receiptPartsCount: 'Photos : {{count}}',
     receiptPdf: 'Ticket en PDF',
     openReceiptExpense: 'Ouvrir la dépense',
+    allReceipts: 'Tous les tickets',
     andMore: '+{{count}} de plus',
     confirmTitle: 'Confirmer l\'action',
     resultSuccess: 'Terminé avec succès',
@@ -3264,7 +3265,6 @@ export default {
   },
   receiptVault: {
     title: 'Reçus',
-    settingsSubtitle: 'Retrouver un reçu enregistré',
     searchPlaceholder: 'Commerçant ou description',
     dateFrom: 'Du (AAAA-MM-JJ)',
     dateTo: 'Au (AAAA-MM-JJ)',

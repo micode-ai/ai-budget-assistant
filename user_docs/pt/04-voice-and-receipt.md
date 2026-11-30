@@ -291,4 +291,4 @@ Se o talão for de um posto de combustível e indicar os litros e o preço por l
 
 ## Encontrar um recibo guardado
 
-Abra **Definições → Recibos** para ver todas as fotos de recibos guardadas. Pesquise por comerciante ou descrição, filtre por datas (AAAA-MM-DD) ou valor e toque num recibo para abrir a despesa. No computador a lista é uma tabela com pré-visualização ao lado. Os recibos de uma conta cifrada mostram apenas a data.
+No separador **Transações**, toque no ícone de recibo no topo (no computador, no botão **Recibos** por cima da tabela) para ver todas as fotos de recibos guardadas. Também pode adicionar **Recibos** às ações rápidas do ecrã inicial em **Definições → Widgets**, ou tocar em **Todos os recibos** por baixo de um recibo que o assistente mostre no chat. Pesquise por comerciante ou descrição, filtre por datas (AAAA-MM-DD) ou valor e toque num recibo para abrir a despesa. No computador a lista é uma tabela com pré-visualização ao lado. Os recibos de uma conta cifrada mostram apenas a data.

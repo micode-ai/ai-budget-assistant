@@ -4238,6 +4238,10 @@ Review the details, tap ✓ to save or the pencil icon to open the full Add Inco
 
 If the receipt is from a petrol station and prints the litres and the price per litre, the confirm screen offers **Add to fuel log** for your vehicle. Enter the odometer reading and the fill-up is logged with the expense; leave it empty to save the expense only. If the numbers on the receipt do not add up, nothing is prefilled.
 
+## Finding a saved receipt
+
+On the **Transactions** tab, tap the receipt icon at the top (on a computer, the **Receipts** button above the table) to see every saved receipt photo. You can also add **Receipts** to the home screen quick actions in **Settings → Widgets**, or tap **All receipts** under a receipt the assistant shows in chat. Search by store or description, narrow by date range (YYYY-MM-DD) or amount, and tap a receipt to open its expense. On a computer the list is a table with a preview beside it. Receipts in an encrypted account show only the date.
+
 ## Budgets
 URL: https://ai-budget.pl/help/en/budgets/
 

@@ -891,7 +891,7 @@ If the receipt is from a petrol station and prints the litres and the price per 
 
 ## Finding a saved receipt
 
-Open **Settings → Receipts** to see every saved receipt photo. Search by store or description, narrow by date range (YYYY-MM-DD) or amount, and tap a receipt to open its expense. On a computer the list is a table with a preview beside it. Receipts in an encrypted account show only the date.
+On the **Transactions** tab, tap the receipt icon at the top (on a computer, the **Receipts** button above the table) to see every saved receipt photo. You can also add **Receipts** to the home screen quick actions in **Settings → Widgets**, or tap **All receipts** under a receipt the assistant shows in chat. Search by store or description, narrow by date range (YYYY-MM-DD) or amount, and tap a receipt to open its expense. On a computer the list is a table with a preview beside it. Receipts in an encrypted account show only the date.
 `,
     },
     {
@@ -6591,7 +6591,7 @@ iOS, Android, Web
 
 ## Поиск сохранённого чека
 
-Откройте **Настройки → Чеки**, чтобы увидеть все сохранённые фото чеков. Ищите по магазину или описанию, сужайте по датам (ГГГГ-ММ-ДД) или сумме и нажмите на чек, чтобы открыть расход. На компьютере список — таблица с предпросмотром рядом. У чеков в зашифрованном аккаунте видна только дата.
+На вкладке **Транзакции** нажмите значок чека вверху (на компьютере — кнопку **Чеки** над таблицей), чтобы увидеть все сохранённые фото чеков. «Чеки» можно также добавить в быстрые действия на главном экране в **Настройки → Виджеты** или нажать **Все чеки** под чеком, который ассистент показал в чате. Ищите по магазину или описанию, сужайте по датам (ГГГГ-ММ-ДД) или сумме и нажмите на чек, чтобы открыть расход. На компьютере список — таблица с предпросмотром рядом. У чеков в зашифрованном аккаунте видна только дата.
 `,
     },
     {
@@ -12269,7 +12269,7 @@ iOS, Android, Web
 
 ## Пошук збереженого чека
 
-Відкрийте **Налаштування → Чеки**, щоб побачити всі збережені фото чеків. Шукайте за магазином або описом, звужуйте за датами (РРРР-ММ-ДД) чи сумою й натисніть чек, щоб відкрити витрату. На комп'ютері список — таблиця з попереднім переглядом поруч. У чеків у зашифрованому акаунті видно лише дату.
+На вкладці **Транзакції** натисніть значок чека вгорі (на комп'ютері — кнопку **Чеки** над таблицею), щоб побачити всі збережені фото чеків. «Чеки» можна також додати до швидких дій на головному екрані в **Налаштування → Віджети** або натиснути **Усі чеки** під чеком, який асистент показав у чаті. Шукайте за магазином або описом, звужуйте за датами (РРРР-ММ-ДД) чи сумою й натисніть чек, щоб відкрити витрату. На комп'ютері список — таблиця з попереднім переглядом поруч. У чеків у зашифрованому акаунті видно лише дату.
 `,
     },
     {
@@ -17895,7 +17895,7 @@ Jeśli paragon pochodzi ze stacji paliw i podaje litry oraz cenę za litr, ekran
 
 ## Wyszukiwanie zapisanego paragonu
 
-Otwórz **Ustawienia → Paragony**, aby zobaczyć wszystkie zapisane zdjęcia paragonów. Szukaj po sklepie lub opisie, zawęź według zakresu dat (RRRR-MM-DD) albo kwoty i dotknij paragonu, aby otworzyć wydatek. Na komputerze lista to tabela z podglądem obok. Paragony na koncie szyfrowanym pokazują tylko datę.
+Na karcie **Transakcje** dotknij ikony paragonu u góry (na komputerze przycisku **Paragony** nad tabelą), aby zobaczyć wszystkie zapisane zdjęcia paragonów. Możesz też dodać **Paragony** do szybkich akcji na ekranie głównym w **Ustawienia → Widżety** albo dotknąć **Wszystkie paragony** pod paragonem, który asystent pokaże w czacie. Szukaj po sklepie lub opisie, zawęź według zakresu dat (RRRR-MM-DD) albo kwoty i dotknij paragonu, aby otworzyć wydatek. Na komputerze lista to tabela z podglądem obok. Paragony na koncie szyfrowanym pokazują tylko datę.
 `,
     },
     {
@@ -23517,7 +23517,7 @@ Stammt der Beleg von einer Tankstelle und zeigt Liter und Preis pro Liter, biete
 
 ## Einen gespeicherten Beleg finden
 
-Öffne **Einstellungen → Belege**, um alle gespeicherten Belegfotos zu sehen. Suche nach Händler oder Beschreibung, grenze nach Datum (JJJJ-MM-TT) oder Betrag ein und tippe auf einen Beleg, um die Ausgabe zu öffnen. Am Computer ist die Liste eine Tabelle mit Vorschau daneben. Belege in einem verschlüsselten Konto zeigen nur das Datum.
+Tippe auf dem Tab **Transaktionen** oben auf das Belegsymbol (am Computer auf die Schaltfläche **Belege** über der Tabelle), um alle gespeicherten Belegfotos zu sehen. Du kannst **Belege** auch unter **Einstellungen → Widgets** zu den Schnellaktionen auf dem Startbildschirm hinzufügen oder im Chat unter einem vom Assistenten gezeigten Beleg auf **Alle Belege** tippen. Suche nach Händler oder Beschreibung, grenze nach Datum (JJJJ-MM-TT) oder Betrag ein und tippe auf einen Beleg, um die Ausgabe zu öffnen. Am Computer ist die Liste eine Tabelle mit Vorschau daneben. Belege in einem verschlüsselten Konto zeigen nur das Datum.
 `,
     },
     {
@@ -29114,7 +29114,7 @@ Si el recibo es de una gasolinera e indica los litros y el precio por litro, la 
 
 ## Encontrar un recibo guardado
 
-Abre **Ajustes → Recibos** para ver todas las fotos de recibos guardadas. Busca por comercio o descripción, acota por fechas (AAAA-MM-DD) o importe y toca un recibo para abrir su gasto. En el ordenador la lista es una tabla con vista previa al lado. Los recibos de una cuenta cifrada solo muestran la fecha.
+En la pestaña **Transacciones**, toca el icono de recibo de arriba (en el ordenador, el botón **Recibos** encima de la tabla) para ver todas las fotos de recibos guardadas. También puedes añadir **Recibos** a las acciones rápidas de la pantalla de inicio en **Ajustes → Widgets**, o tocar **Todos los recibos** bajo un recibo que el asistente te muestre en el chat. Busca por comercio o descripción, acota por fechas (AAAA-MM-DD) o importe y toca un recibo para abrir su gasto. En el ordenador la lista es una tabla con vista previa al lado. Los recibos de una cuenta cifrada solo muestran la fecha.
 `,
     },
     {
@@ -34700,7 +34700,7 @@ Si le ticket vient d'une station-service et indique les litres et le prix au lit
 
 ## Retrouver un reçu enregistré
 
-Ouvrez **Réglages → Reçus** pour voir toutes les photos de reçus enregistrées. Cherchez par commerçant ou description, filtrez par dates (AAAA-MM-JJ) ou montant, puis touchez un reçu pour ouvrir sa dépense. Sur ordinateur, la liste est un tableau avec un aperçu à côté. Les reçus d'un compte chiffré n'affichent que la date.
+Dans l'onglet **Transactions**, touchez l'icône de reçu en haut (sur ordinateur, le bouton **Reçus** au-dessus du tableau) pour voir toutes les photos de reçus enregistrées. Vous pouvez aussi ajouter **Reçus** aux actions rapides de l'écran d'accueil dans **Réglages → Widgets**, ou toucher **Tous les tickets** sous un reçu que l'assistant affiche dans le chat. Cherchez par commerçant ou description, filtrez par dates (AAAA-MM-JJ) ou montant, puis touchez un reçu pour ouvrir sa dépense. Sur ordinateur, la liste est un tableau avec un aperçu à côté. Les reçus d'un compte chiffré n'affichent que la date.
 `,
     },
     {
@@ -40284,7 +40284,7 @@ iOS, Android, Web
 
 ## Пошук захаванага чэка
 
-Адкрыйце **Налады → Чэкі**, каб убачыць усе захаваныя фота чэкаў. Шукайце па краме або апісанні, звужайце па датах (ГГГГ-ММ-ДД) ці суме і націсніце чэк, каб адкрыць расход. На кампутары спіс — табліца з папярэднім праглядам побач. У чэкаў у зашыфраваным акаўнце відаць толькі дату.
+На ўкладцы **Транзакцыі** націсніце значок чэка ўверсе (на кампутары — кнопку **Чэкі** над табліцай), каб убачыць усе захаваныя фота чэкаў. «Чэкі» можна таксама дадаць у хуткія дзеянні на галоўным экране ў **Налады → Віджэты** або націснуць **Усе чэкі** пад чэкам, які асістэнт паказаў у чаце. Шукайце па краме або апісанні, звужайце па датах (ГГГГ-ММ-ДД) ці суме і націсніце чэк, каб адкрыць расход. На кампутары спіс — табліца з папярэднім праглядам побач. У чэкаў у зашыфраваным акаўнце відаць толькі дату.
 `,
     },
     {
@@ -45832,7 +45832,7 @@ Komt de bon van een tankstation en staan liters en prijs per liter erop, dan bie
 
 ## Een bewaard bonnetje vinden
 
-Open **Instellingen → Bonnetjes** om alle bewaarde bonfoto's te zien. Zoek op winkel of omschrijving, beperk op datum (JJJJ-MM-DD) of bedrag en tik op een bonnetje om de uitgave te openen. Op een computer is de lijst een tabel met een voorbeeld ernaast. Bonnetjes in een versleuteld account tonen alleen de datum.
+Tik op het tabblad **Transacties** bovenaan op het bonnetjespictogram (op een computer op de knop **Bonnetjes** boven de tabel) om alle bewaarde bonfoto's te zien. Je kunt **Bonnetjes** ook toevoegen aan de snelle acties op het startscherm via **Instellingen → Widgets**, of in de chat op **Alle bonnetjes** tikken onder een bonnetje dat de assistent laat zien. Zoek op winkel of omschrijving, beperk op datum (JJJJ-MM-DD) of bedrag en tik op een bonnetje om de uitgave te openen. Op een computer is de lijst een tabel met een voorbeeld ernaast. Bonnetjes in een versleuteld account tonen alleen de datum.
 `,
     },
     {
@@ -51507,7 +51507,7 @@ Se o talão for de um posto de combustível e indicar os litros e o preço por l
 
 ## Encontrar um recibo guardado
 
-Abra **Definições → Recibos** para ver todas as fotos de recibos guardadas. Pesquise por comerciante ou descrição, filtre por datas (AAAA-MM-DD) ou valor e toque num recibo para abrir a despesa. No computador a lista é uma tabela com pré-visualização ao lado. Os recibos de uma conta cifrada mostram apenas a data.
+No separador **Transações**, toque no ícone de recibo no topo (no computador, no botão **Recibos** por cima da tabela) para ver todas as fotos de recibos guardadas. Também pode adicionar **Recibos** às ações rápidas do ecrã inicial em **Definições → Widgets**, ou tocar em **Todos os recibos** por baixo de um recibo que o assistente mostre no chat. Pesquise por comerciante ou descrição, filtre por datas (AAAA-MM-DD) ou valor e toque num recibo para abrir a despesa. No computador a lista é uma tabela com pré-visualização ao lado. Os recibos de uma conta cifrada mostram apenas a data.
 `,
     },
     {
@@ -57208,7 +57208,7 @@ Se o recibo for de um posto de combustível e informar os litros e o preço por 
 
 ## Encontrar um recibo salvo
 
-Abra **Configurações → Recibos** para ver todas as fotos de recibos salvas. Pesquise por estabelecimento ou descrição, filtre por datas (AAAA-MM-DD) ou valor e toque em um recibo para abrir a despesa. No computador a lista é uma tabela com visualização ao lado. Os recibos de uma conta criptografada mostram só a data.
+Na aba **Transações**, toque no ícone de recibo no topo (no computador, no botão **Recibos** acima da tabela) para ver todas as fotos de recibos salvas. Você também pode adicionar **Recibos** às ações rápidas da tela inicial em **Configurações → Widgets**, ou tocar em **Todos os recibos** abaixo de um recibo que o assistente mostrar no chat. Pesquise por estabelecimento ou descrição, filtre por datas (AAAA-MM-DD) ou valor e toque em um recibo para abrir a despesa. No computador a lista é uma tabela com visualização ao lado. Os recibos de uma conta criptografada mostram só a data.
 `,
     },
     {

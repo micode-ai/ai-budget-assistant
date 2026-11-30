@@ -49,7 +49,8 @@ export type RailQuickLinkId =
   | 'subscriptions'
   | 'shoppingList'
   | 'purchaseRequests'
-  | 'groups';
+  | 'groups'
+  | 'receipts';
 
 export interface RailQuickLink {
   id: RailQuickLinkId;
@@ -76,7 +77,8 @@ export interface RailQuickLink {
     | 'repeat-outline'
     | 'basket-outline'
     | 'cart-outline'
-    | 'people-outline';
+    | 'people-outline'
+    | 'receipt-outline';
 }
 
 interface LinkDefinition extends RailQuickLink {
@@ -213,6 +215,20 @@ const LINKS_BY_KEY: ReadonlyMap<QuickActionKey, readonly LinkDefinition[]> = new
         route: '/groups',
         labelKey: 'groups.title',
         icon: 'people-outline',
+        requiresEdit: false,
+        requiresOtherMembers: false,
+      },
+    ],
+  ],
+  [
+    // The receipt vault (ABA-871). Reading only, so a viewer gets it too.
+    'receipts',
+    [
+      {
+        id: 'receipts',
+        route: '/receipts',
+        labelKey: 'receiptVault.title',
+        icon: 'receipt-outline',
         requiresEdit: false,
         requiresOtherMembers: false,
       },
