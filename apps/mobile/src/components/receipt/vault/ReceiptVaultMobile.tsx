@@ -12,7 +12,7 @@ import { ReceiptVaultStates } from './ReceiptVaultStates';
 export function ReceiptVaultMobile({ vault }: { vault: ReturnType<typeof useReceiptVault> }) {
   const { t } = useTranslation();
   const styles = useStyles(createStyles);
-  const { filters, setFilters, items, total, loading, error, loaded, refresh, loadMore } = vault;
+  const { filters, setFilters, items, total, loading, error, loaded, refresh, loadMore, merchants } = vault;
   return (
     <FlatList
       data={items}
@@ -25,7 +25,7 @@ export function ReceiptVaultMobile({ vault }: { vault: ReturnType<typeof useRece
       refreshControl={<RefreshControl refreshing={loading && loaded} onRefresh={refresh} />}
       ListHeaderComponent={
         <View>
-          <ReceiptVaultFilters filters={filters} onChange={setFilters} compact />
+          <ReceiptVaultFilters filters={filters} onChange={setFilters} merchants={merchants} compact />
           {loaded && items.length > 0 && <Text style={styles.count}>{t('receiptVault.count', { count: total })}</Text>}
         </View>
       }
@@ -47,7 +47,7 @@ export function ReceiptVaultMobile({ vault }: { vault: ReturnType<typeof useRece
           accessibilityRole="button"
           accessibilityLabel={`${receiptTitle(item)} ${item.date.slice(0, 10)}`}
         >
-          <ReceiptThumb expenseId={item.id} encrypted={item.encrypted} style={styles.thumb} />
+          <ReceiptThumb expenseId={item.id} encrypted={item.encrypted} isPdf={item.isPdf} style={styles.thumb} />
           <View style={styles.meta}>
             <Text style={styles.title} numberOfLines={1}>
               {item.encrypted ? t('receiptVault.encrypted') : receiptTitle(item) || t('receiptVault.untitled')}

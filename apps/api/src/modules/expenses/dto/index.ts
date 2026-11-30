@@ -557,6 +557,21 @@ export class ReceiptVaultFiltersDto {
   @IsString()
   search?: string;
 
+  /** Exact merchant, case-insensitive — picked from `GET /expenses/receipts/merchants`. */
+  @IsOptional()
+  @IsString()
+  merchant?: string;
+
+  /** The server PK or the device's own id (`Category.clientId`) — both resolve. */
+  @IsOptional()
+  @IsString()
+  categoryId?: string;
+
+  /** For a seeded `default-*` category the device has no server id for: matched by name. */
+  @IsOptional()
+  @IsString()
+  categoryName?: string;
+
   @IsOptional()
   @IsDateString()
   startDate?: string;

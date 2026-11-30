@@ -10,6 +10,23 @@ export interface ReceiptVaultItem {
   date: string;
   /** E2EE row: merchant/amount are not readable, only the date is. */
   encrypted: boolean;
+  /** The stored receipt is a PDF, which `<Image>` cannot draw. Absent from an older API. */
+  isPdf?: boolean;
+}
+
+export interface ReceiptVaultMerchant {
+  name: string;
+  count: number;
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** The filter patch for picking a category (or clearing it with `null`). */
+export function categoryFilter(category: { id: string; name: string } | null): Pick<ReceiptVaultFilters, 'categoryId' | 'categoryName'> {
+  if (!category) return { categoryId: '', categoryName: '' };
+  return UUID_RE.test(category.id)
+    ? { categoryId: category.id, categoryName: category.name }
+    : { categoryId: '', categoryName: category.name };
 }
 
 export interface ReceiptVaultPage {
@@ -17,22 +34,68 @@ export interface ReceiptVaultPage {
   pagination: { page: number; limit: number; total: number; totalPages: number; hasNext: boolean; hasPrev: boolean };
 }
 
-/** Text fields are raw user input; dates are `YYYY-MM-DD` strings. */
+/** A preset date range, or `custom` for the two picked days. */
+export type VaultPeriod = 'all' | 'thisMonth' | 'lastMonth' | 'last3Months' | 'thisYear' | 'custom';
+
+export const VAULT_PERIODS: VaultPeriod[] = ['all', 'thisMonth', 'lastMonth', 'last3Months', 'thisYear', 'custom'];
+
+/**
+ * Text and amount fields are raw user input; `startDate`/`endDate` are `YYYY-MM-DD` and only
+ * read when `period` is `custom`. `categoryId` is the device's id for the category; a seeded
+ * `default-*` one is not a UUID, so it travels as `categoryName` instead.
+ */
 export interface ReceiptVaultFilters {
   search: string;
+  period: VaultPeriod;
   startDate: string;
   endDate: string;
+  merchant: string;
+  categoryId: string;
+  categoryName: string;
   minAmount: string;
   maxAmount: string;
 }
 
 export const EMPTY_VAULT_FILTERS: ReceiptVaultFilters = {
   search: '',
+  period: 'all',
   startDate: '',
   endDate: '',
+  merchant: '',
+  categoryId: '',
+  categoryName: '',
   minAmount: '',
   maxAmount: '',
 };
+
+/** A local calendar day as `YYYY-MM-DD` — never through `toISOString()`, which is UTC. */
+function day(d: Date): string {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+/** The `YYYY-MM-DD` bounds a period stands for, on the device's calendar. */
+export function periodRange(filters: ReceiptVaultFilters, now: Date = new Date()): { start?: string; end?: string } {
+  const y = now.getFullYear();
+  const m = now.getMonth();
+  switch (filters.period) {
+    case 'thisMonth':
+      return { start: day(new Date(y, m, 1)), end: day(now) };
+    case 'lastMonth':
+      return { start: day(new Date(y, m - 1, 1)), end: day(new Date(y, m, 0)) };
+    case 'last3Months':
+      return { start: day(new Date(y, m - 3, now.getDate())), end: day(now) };
+    case 'thisYear':
+      return { start: day(new Date(y, 0, 1)), end: day(now) };
+    case 'custom':
+      return {
+        start: DATE_RE.test(filters.startDate) ? filters.startDate : undefined,
+        end: DATE_RE.test(filters.endDate) ? filters.endDate : undefined,
+      };
+    default:
+      return {};
+  }
+}
 
 export const RECEIPT_VAULT_PAGE_SIZE = 30;
 
@@ -44,14 +107,18 @@ export function parseAmountInput(raw: string): number | null {
   return raw.trim() !== '' && Number.isFinite(n) && n >= 0 ? n : null;
 }
 
-export function buildVaultQuery(filters: ReceiptVaultFilters, page: number): string {
+export function buildVaultQuery(filters: ReceiptVaultFilters, page: number, now: Date = new Date()): string {
   const p = new URLSearchParams();
   p.append('page', String(page));
   p.append('limit', String(RECEIPT_VAULT_PAGE_SIZE));
   const search = filters.search.trim();
   if (search) p.append('search', search);
-  if (DATE_RE.test(filters.startDate)) p.append('startDate', filters.startDate);
-  if (DATE_RE.test(filters.endDate)) p.append('endDate', filters.endDate);
+  const { start, end } = periodRange(filters, now);
+  if (start) p.append('startDate', start);
+  if (end) p.append('endDate', end);
+  if (filters.merchant.trim()) p.append('merchant', filters.merchant.trim());
+  if (filters.categoryId) p.append('categoryId', filters.categoryId);
+  else if (filters.categoryName) p.append('categoryName', filters.categoryName);
   const min = parseAmountInput(filters.minAmount);
   const max = parseAmountInput(filters.maxAmount);
   if (min !== null) p.append('minAmount', String(min));
@@ -60,7 +127,7 @@ export function buildVaultQuery(filters: ReceiptVaultFilters, page: number): str
 }
 
 export function hasActiveFilters(filters: ReceiptVaultFilters): boolean {
-  return buildVaultQuery(filters, 1) !== buildVaultQuery(EMPTY_VAULT_FILTERS, 1);
+  return filters.period !== 'all' || buildVaultQuery(filters, 1) !== buildVaultQuery(EMPTY_VAULT_FILTERS, 1);
 }
 
 /** Appends a page, dropping ids already present (a receipt added mid-scroll shifts pages). */

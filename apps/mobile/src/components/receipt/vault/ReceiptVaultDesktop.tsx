@@ -7,6 +7,7 @@ import { useStyles, type Theme } from '@/theme';
 import { hasActiveFilters, receiptTitle } from '@/features/receipt/receiptVault';
 import type { useReceiptVault } from '@/hooks/useReceiptVault';
 import { ReceiptThumb } from './ReceiptThumb';
+import { ReceiptPdfPreview } from './ReceiptPdfPreview';
 import { ReceiptVaultFilters } from './ReceiptVaultFilters';
 import { ReceiptVaultStates } from './ReceiptVaultStates';
 
@@ -14,14 +15,14 @@ import { ReceiptVaultStates } from './ReceiptVaultStates';
 export function ReceiptVaultDesktop({ vault }: { vault: ReturnType<typeof useReceiptVault> }) {
   const { t } = useTranslation();
   const styles = useStyles(createStyles);
-  const { filters, setFilters, items, total, loading, error, loaded, refresh, loadMore } = vault;
+  const { filters, setFilters, items, total, loading, error, loaded, refresh, loadMore, merchants } = vault;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = items.find((r) => r.id === selectedId) ?? items[0] ?? null;
 
   return (
     <View style={styles.root}>
       <View style={styles.main}>
-        <ReceiptVaultFilters filters={filters} onChange={setFilters} />
+        <ReceiptVaultFilters filters={filters} onChange={setFilters} merchants={merchants} />
         <View style={styles.headRow}>
           <Text style={[styles.th, styles.cDate]}>{t('receiptVault.colDate')}</Text>
           <Text style={[styles.th, styles.cName]}>{t('receiptVault.colMerchant')}</Text>
@@ -53,6 +54,7 @@ export function ReceiptVaultDesktop({ vault }: { vault: ReturnType<typeof useRec
             >
               <Text style={[styles.td, styles.cDate]}>{item.date.slice(0, 10)}</Text>
               <Text style={[styles.td, styles.cName]} numberOfLines={1}>
+                {item.isPdf ? '📄 ' : ''}
                 {item.encrypted ? t('receiptVault.encrypted') : receiptTitle(item) || t('receiptVault.untitled')}
               </Text>
               <Text style={[styles.td, styles.cAmount]}>
@@ -65,7 +67,11 @@ export function ReceiptVaultDesktop({ vault }: { vault: ReturnType<typeof useRec
       <View style={styles.preview}>
         {selected ? (
           <>
-            <ReceiptThumb key={selected.id} expenseId={selected.id} encrypted={selected.encrypted} style={styles.previewImg} />
+            {selected.isPdf ? (
+              <ReceiptPdfPreview key={selected.id} expenseId={selected.id} style={styles.previewImg} />
+            ) : (
+              <ReceiptThumb key={selected.id} expenseId={selected.id} encrypted={selected.encrypted} style={styles.previewImg} />
+            )}
             <TouchableOpacity style={styles.open} onPress={() => router.push(`/expense/${selected.id}`)} accessibilityRole="button">
               <Text style={styles.openText}>{t('receiptVault.openExpense')}</Text>
             </TouchableOpacity>

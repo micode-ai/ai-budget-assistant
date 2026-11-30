@@ -438,6 +438,7 @@ Newest last within each section.
 - 2026-11-30 · [ABA-870](https://github.com/micode-ai/ai-budget-assistant/issues/910) — `show_receipt`: the chat shows a saved receipt (bot photos, app card); `ChatAttachment` union beside charts; encrypted accounts refused; the app thumbnail must not go through `loadReceiptImage` (writes back to SQLite by id). Pages touched: `features/chat-show-receipt.md` (new), `chat-architecture.md`, `index.md`.
 - 2026-11-30 · [ABA-871](https://github.com/micode-ai/ai-budget-assistant/issues/911) — receipt vault: `GET /expenses/receipts` metadata list, on-demand thumbnails (no stored cache), encrypted rows date-only, hook above the width switch; PDF bundle deferred. Pages touched: `features/receipt-vault.md` (new), `index.md`.
 - 2026-11-30 · [ABA-872](https://github.com/micode-ai/ai-budget-assistant/issues/912) — receipt vault entry moved from Settings to Transactions (phone icon, desktop toolbar button), plus an opt-in quick action and an All receipts link on the chat card; `features/receipt-vault.md`.
+- 2026-11-30 · [ABA-873](https://github.com/micode-ai/ai-budget-assistant/issues/913) — receipt vault filters are picked, not typed (period chips + calendar, merchants endpoint, category by id/clientId/name); `endDate` made inclusive; PDF receipts get a tile and an embedded desktop preview; `features/receipt-vault.md`.
 
 ## Queries
 

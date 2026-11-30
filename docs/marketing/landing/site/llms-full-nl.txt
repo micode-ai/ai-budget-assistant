@@ -4249,7 +4249,7 @@ Komt de bon van een tankstation en staan liters en prijs per liter erop, dan bie
 
 ## Een bewaard bonnetje vinden
 
-Tik op het tabblad **Transacties** bovenaan op het bonnetjespictogram (op een computer op de knop **Bonnetjes** boven de tabel) om alle bewaarde bonfoto's te zien. Je kunt **Bonnetjes** ook toevoegen aan de snelle acties op het startscherm via **Instellingen → Widgets**, of in de chat op **Alle bonnetjes** tikken onder een bonnetje dat de assistent laat zien. Zoek op winkel of omschrijving, beperk op datum (JJJJ-MM-DD) of bedrag en tik op een bonnetje om de uitgave te openen. Op een computer is de lijst een tabel met een voorbeeld ernaast. Bonnetjes in een versleuteld account tonen alleen de datum.
+Tik op het tabblad **Transacties** bovenaan op het bonnetjespictogram (op een computer op de knop **Bonnetjes** boven de tabel) om alle bewaarde bonfoto's te zien. Je kunt **Bonnetjes** ook toevoegen aan de snelle acties op het startscherm via **Instellingen → Widgets**, of in de chat op **Alle bonnetjes** tikken onder een bonnetje dat de assistent laat zien. Zoek op winkel of omschrijving, kies een periode (deze maand, vorige maand, 3 maanden, dit jaar of je eigen data in een kalender), een winkel uit de winkels waarvan je bonnetjes hebt, een categorie of een bedragbereik en tik op een bonnetje om de uitgave te openen. Op een computer is de lijst een tabel met een voorbeeld ernaast, en een pdf-bonnetje opent direct in het voorbeeld. Bonnetjes in een versleuteld account tonen alleen de datum.
 
 ## Budgetten
 URL: https://ai-budget.pl/help/nl/budgets/

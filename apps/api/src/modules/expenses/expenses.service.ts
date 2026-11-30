@@ -1024,9 +1024,20 @@ export class ExpensesService {
     if (filters.startDate || filters.endDate) {
       const range: { gte?: Date; lte?: Date } = {};
       if (filters.startDate) range.gte = new Date(filters.startDate);
-      if (filters.endDate) range.lte = new Date(filters.endDate);
+      // `endDate` is a calendar day and INCLUSIVE: `lte` midnight would drop
+      // every receipt dated that day after 00:00.
+      if (filters.endDate) range.lte = endOfDayUtc(filters.endDate);
       where.date = range;
     }
+    // A device holds either the server PK or its own id (the category's `clientId`), and a
+    // seeded `default-*` category only by name — see category-id-resolution.
+    if (filters.categoryId) {
+      where.category = { is: { OR: [{ id: filters.categoryId }, { clientId: filters.categoryId }] } };
+    } else if (filters.categoryName?.trim()) {
+      where.category = { is: { name: { equals: filters.categoryName.trim(), mode: 'insensitive' }, isDeleted: false } };
+    }
+    const merchant = filters.merchant?.trim();
+    if (merchant) where.merchant = { equals: merchant, mode: 'insensitive' };
     const search = filters.search?.trim();
     const amountFilter: { gte?: number; lte?: number } = {};
     if (filters.minAmount !== undefined) amountFilter.gte = filters.minAmount;
@@ -1039,7 +1050,7 @@ export class ExpensesService {
         { description: { contains: search, mode: 'insensitive' } },
       ];
     }
-    if (search || hasAmount) where.encryptedPayload = null;
+    if (search || hasAmount || merchant) where.encryptedPayload = null;
 
     const [rows, total] = await Promise.all([
       this.prisma.expense.findMany({
@@ -1053,6 +1064,7 @@ export class ExpensesService {
           currencyCode: true,
           date: true,
           encryptedPayload: true,
+          receiptMimeType: true,
         },
         orderBy: [{ date: 'desc' }, { id: 'desc' }],
         skip: (page - 1) * limit,
@@ -1071,6 +1083,7 @@ export class ExpensesService {
         currencyCode: r.currencyCode,
         date: r.date,
         encrypted: !!r.encryptedPayload,
+        isPdf: r.receiptMimeType === 'application/pdf',
       })),
       pagination: {
         page,
@@ -1081,6 +1094,36 @@ export class ExpensesService {
         hasPrev: page > 1,
       },
     };
+  }
+
+  /**
+   * The merchants the receipt vault can be filtered by: every readable merchant on an expense
+   * with a stored receipt, most receipts first. Spellings that differ only in case are one
+   * entry (the commonest spelling wins), matching the vault's case-insensitive filter.
+   */
+  async listReceiptMerchants(accountId: string): Promise<Array<{ name: string; count: number }>> {
+    const groups = await this.prisma.expense.groupBy({
+      by: ['merchant'],
+      where: { accountId, isDeleted: false, receiptImage: { not: null }, encryptedPayload: null, merchant: { not: null } },
+      _count: { _all: true },
+    });
+    const byKey = new Map<string, { name: string; count: number; best: number }>();
+    for (const g of groups) {
+      const name = (g.merchant ?? '').trim();
+      if (!name) continue;
+      const n = g._count._all;
+      const key = name.toLowerCase();
+      const cur = byKey.get(key);
+      if (!cur) byKey.set(key, { name, count: n, best: n });
+      else {
+        cur.count += n;
+        if (n > cur.best) { cur.name = name; cur.best = n; }
+      }
+    }
+    return [...byKey.values()]
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+      .slice(0, 300)
+      .map(({ name, count }) => ({ name, count }));
   }
 
   // ---- Receipt Image ----
@@ -1315,4 +1358,9 @@ export class ExpensesService {
 
     return { success: true };
   }
+}
+
+/** `YYYY-MM-DD` → the last millisecond of that day in UTC; anything else is parsed as given. */
+function endOfDayUtc(day: string): Date {
+  return /^\d{4}-\d{2}-\d{2}$/.test(day) ? new Date(`${day}T23:59:59.999Z`) : new Date(day);
 }

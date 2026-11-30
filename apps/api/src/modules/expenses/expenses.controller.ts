@@ -64,6 +64,11 @@ export class ExpensesController {
   }
 
   // Declared BEFORE `@Get(':id')`, or `receipts` is captured as an id.
+  @Get('receipts/merchants')
+  async listReceiptMerchants(@Req() req: AuthenticatedRequest) {
+    return this.expensesService.listReceiptMerchants(req.accountId);
+  }
+
   @Get('receipts')
   async listReceipts(@Req() req: AuthenticatedRequest, @Query() filters: ReceiptVaultFiltersDto) {
     return this.expensesService.listReceipts(req.accountId, filters);

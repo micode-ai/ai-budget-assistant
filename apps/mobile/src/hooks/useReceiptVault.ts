@@ -7,6 +7,7 @@ import {
   mergeVaultPages,
   type ReceiptVaultFilters,
   type ReceiptVaultItem,
+  type ReceiptVaultMerchant,
 } from '@/features/receipt/receiptVault';
 
 /**
@@ -22,6 +23,7 @@ export function useReceiptVault() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [merchants, setMerchants] = useState<ReceiptVaultMerchant[]>([]);
   const pageRef = useRef(1);
   const seq = useRef(0);
 
@@ -57,10 +59,25 @@ export function useReceiptVault() {
     return () => clearTimeout(t);
   }, [filters, accountId, load]);
 
+  // The merchant choices: per account, and a failure only leaves the picker empty.
+  useEffect(() => {
+    let cancelled = false;
+    setMerchants([]);
+    api
+      .listReceiptMerchants()
+      .then((list) => {
+        if (!cancelled) setMerchants(Array.isArray(list) ? list : []);
+      })
+      .catch((e) => console.warn('[receiptVault] merchants unavailable:', e instanceof Error ? e.message : String(e)));
+    return () => {
+      cancelled = true;
+    };
+  }, [accountId]);
+
   const refresh = useCallback(() => load(1, filters), [load, filters]);
   const loadMore = useCallback(() => {
     if (hasNext && !loading) void load(pageRef.current + 1, filters);
   }, [hasNext, loading, load, filters]);
 
-  return { filters, setFilters, items, total, loading, error, loaded, refresh, loadMore };
+  return { filters, setFilters, items, total, loading, error, loaded, refresh, loadMore, merchants };
 }

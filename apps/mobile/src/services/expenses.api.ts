@@ -82,6 +82,13 @@ export const expensesApi = {
     );
   },
 
+  /** Merchants that have at least one stored receipt, most receipts first. */
+  listReceiptMerchants() {
+    return httpClient.request<import('@/features/receipt/receiptVault').ReceiptVaultMerchant[]>(
+      '/expenses/receipts/merchants',
+    );
+  },
+
   getReceiptImage(expenseId: string) {
     return httpClient.request<{ imageBase64: string; mimeType?: string }>(
       `/expenses/${expenseId}/receipt-image`,
