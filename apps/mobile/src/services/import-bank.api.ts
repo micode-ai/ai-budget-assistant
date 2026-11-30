@@ -1,5 +1,6 @@
 import { httpClient } from './http-client';
 import { ImportRequestError } from './importErrors';
+import { appendFileToForm } from './multipartFile';
 import type {
   BankImportPreviewResponse,
   BankImportCommitDto,
@@ -25,7 +26,7 @@ export const importBankApi = {
     } = {},
   ): Promise<BankImportPreviewResponse> {
     const form = new FormData();
-    form.append('file', { uri: file.uri, name: file.name, type: file.type } as any);
+    await appendFileToForm(form, 'file', file);
     if (opts.mapping) form.append('mapping', opts.mapping);
     if (opts.delimiter) form.append('delimiter', opts.delimiter);
     if (opts.amountFormat) form.append('amountFormat', opts.amountFormat);
@@ -106,11 +107,7 @@ export const importBankApi = {
     form.append('bankName', payload.bankName);
     if (payload.notes) form.append('notes', payload.notes);
     if (payload.file) {
-      form.append('file', {
-        uri: payload.file.uri,
-        name: payload.file.name,
-        type: payload.file.type,
-      } as any);
+      await appendFileToForm(form, 'file', payload.file);
     }
 
     const token = await httpClient.getAuthToken();

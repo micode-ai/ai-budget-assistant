@@ -85,6 +85,13 @@ settings, or — when `importStore.origin === 'onboarding'` — the end of onboa
 
 ## Invariants
 
+**The upload goes through `appendFileToForm`, and a preview with no file is a 400 ([ABA-868](https://github.com/micode-ai/ai-budget-assistant/issues/907)).** The
+web build once sent `file=[object Object]` for the bank and Wise previews and for request-a-bank (see
+[web-build-and-hosting](web-build-and-hosting.md)). Both preview controllers then threw on
+`file.buffer` and returned a 500. They now reject a missing file with `No file was uploaded`
+before any service runs. Request-a-bank keeps its file optional, so there a lost file still looks
+like a successful request.
+
 **Pending rows are never imported from a German bank (ABA-843).** Sparkasse `Umsatz vorgemerkt`,
 DKB `Vorgemerkt` and comdirect `offen` rows are skipped. The booked row that replaces a pending one
 often carries a different purpose text, so it hashes to a different `externalRef` and both would
@@ -190,4 +197,4 @@ rendered in CI; it is unverified until someone looks at the deployed build.
 
 Wise import · ABA-126 (Polish banks) · ABA-116 (Revolut) · ABA-130 (batch history) · ABA-254
 (merchant normalization) · ABA-313 (commit dedup crash) · the service split · ABA-637 (chunked
-commit, repeated rows in one file) · ABA-643 (the post-import report) · [ABA-843](https://github.com/micode-ai/ai-budget-assistant/issues/881) (German banks).
+commit, repeated rows in one file) · ABA-643 (the post-import report) · [ABA-843](https://github.com/micode-ai/ai-budget-assistant/issues/881) (German banks) · [ABA-868](https://github.com/micode-ai/ai-budget-assistant/issues/907) (web uploads carried no file).

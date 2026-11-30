@@ -1,6 +1,6 @@
 import {
   Controller, Post, Get, Delete, Param, Body, UseGuards, Req,
-  UseInterceptors, UploadedFile, Query, HttpCode,
+  UseInterceptors, UploadedFile, Query, HttpCode, BadRequestException,
 } from '@nestjs/common';
 import { ThrottlerGuard, Throttle } from '@nestjs/throttler';
 import { FileInterceptor } from '@nestjs/platform-express';
@@ -29,7 +29,7 @@ export class ImportBankController {
   @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024 } }))
   preview(
     @Req() req: AuthenticatedRequest,
-    @UploadedFile() file: Express.Multer.File,
+    @UploadedFile() file: Express.Multer.File | undefined,
     @Body() body: {
       mapping?: string;
       delimiter?: string;
@@ -40,6 +40,9 @@ export class ImportBankController {
     @Query('mappingId') mappingId?: string,
     @Query('encoding') encoding?: 'auto' | 'utf-8' | 'windows-1250',
   ) {
+    // A request with no file part used to crash on `file.buffer` as a 500 — exactly
+    // what the web build sent before ABA-868 (an RN-style file object, stringified).
+    if (!file) throw new BadRequestException('No file was uploaded');
     let inlineMapping: import('@budget/shared-types').ColumnMapping | undefined;
     if (body.mapping) {
       try { inlineMapping = JSON.parse(body.mapping); } catch { /* ignore malformed JSON */ }

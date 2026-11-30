@@ -13,6 +13,7 @@ import type {
   SyncPullResponse,
 } from '@budget/shared-types';
 import { httpClient } from './http-client';
+import { appendFileToForm } from './multipartFile';
 
 export const subscriptionsApi = {
   getPlans() {
@@ -99,7 +100,7 @@ export const subscriptionsApi = {
     file: { uri: string; name: string; type: string },
   ): Promise<WiseImportPreviewResponse> {
     const form = new FormData();
-    form.append('file', { uri: file.uri, name: file.name, type: file.type } as any);
+    await appendFileToForm(form, 'file', file);
 
     const token = await httpClient.getAuthToken();
     const accountId = httpClient.accountIdGetter?.();

@@ -15,7 +15,8 @@ marketing site.
 - `.github/workflows/web-deploy.yml` — builds on the runner, rsyncs to the VPS
 - `apps/mobile/scripts/inject-pwa-tags.js` — PWA tags, called from `build-web.sh`
 - `apps/mobile/public/manifest.webmanifest` — copied verbatim into `dist/`
-- Platform variants: `secureStorage.web.ts`, `db/client.web.ts`, `useBiometric.web.ts`
+- Platform variants: `secureStorage.web.ts`, `db/client.web.ts`, `useBiometric.web.ts`,
+  `services/multipartFile.web.ts`
 
 Runbook: `docs/ops/web-deploy.md`.
 
@@ -38,6 +39,18 @@ assembled apex tree (landing + `/blog` + `/help` + sitemap/robots) to the web co
 **copies the committed `site/` trees and never runs the generators**.
 
 ## Invariants
+
+**A multipart file upload goes through `appendFileToForm` (`src/services/multipartFile.ts` /
+`.web.ts`), never an inline `form.append('file', { uri, name, type })` ([ABA-868](https://github.com/micode-ai/ai-budget-assistant/issues/907)).** React Native
+streams that object from disk; a browser's `FormData` takes only a `Blob`/`File` and stringifies
+anything else. The request then carries the text `[object Object]` and no file. The bank, Wise and
+request-a-bank uploads all shipped like that, and nothing failed on Android. The web file fetches
+the picker's `blob:` URL (`expo-document-picker` makes it with `URL.createObjectURL` and never
+revokes it, so a stored asset can be re-sent) and appends a real `Blob` under the picked name.
+`multipartGuard.test.ts` scans `src/` and `app/` for the inline shape. Base64-in-JSON uploads
+(receipt scan, receipt image, voice) use `utils/fileBase64.ts` instead, which already reads a
+`blob:` URL on web. When you capture a request in Playwright, a Blob-backed multipart body shows
+up as empty `postData`, so check what the receiver got.
 
 **`shared-nginx` has no `default_server`.** Any new `*.ai-budget.pl` host needs its own server
 block or it silently lands on an unrelated site on the same box.
@@ -133,4 +146,4 @@ so both the session-restore and the logout paths must gate token retention on
 in) · ABA-269 (SPA moved to `app.ai-budget.pl`, apex became the marketing landing) · ABA-271 (real
 404s, SPA noindex) · ABA-488 (PWA manifest and icons) · ABA-522 (the API rate limit that made cold
 starts fail invisibly on web) · ABA-645 (iOS add-to-home-screen card and landing redirect; phase 2,
-a native iOS app or not, is still open).
+a native iOS app or not, is still open) · [ABA-868](https://github.com/micode-ai/ai-budget-assistant/issues/907) (multipart uploads sent `[object Object]` from the web).

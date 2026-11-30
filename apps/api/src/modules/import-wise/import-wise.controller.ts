@@ -6,6 +6,7 @@ import {
   Req,
   UseInterceptors,
   UploadedFile,
+  BadRequestException,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ImportWiseService } from './import-wise.service';
@@ -28,8 +29,10 @@ export class ImportWiseController {
   )
   preview(
     @Req() req: AuthenticatedRequest,
-    @UploadedFile() file: Express.Multer.File,
+    @UploadedFile() file: Express.Multer.File | undefined,
   ) {
+    // No file part → 400, not a `file.buffer` TypeError surfacing as a 500 (ABA-868).
+    if (!file) throw new BadRequestException('No file was uploaded');
     return this.service.parsePreview(req.accountId, req.user.id, file.buffer);
   }
 

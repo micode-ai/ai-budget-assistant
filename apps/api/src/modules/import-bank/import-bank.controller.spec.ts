@@ -1,3 +1,4 @@
+import { BadRequestException } from '@nestjs/common';
 import { ImportBankController } from './import-bank.controller';
 
 describe('ImportBankController', () => {
@@ -21,6 +22,14 @@ describe('ImportBankController', () => {
     await controller.preview(req, file, {} as any);
     const opts = service.parsePreview.mock.calls[0][3];
     expect(opts).not.toHaveProperty('useAi');
+  });
+
+  // The web build once sent the file as a stringified RN `{ uri, name, type }`
+  // object, so multer saw no file and `file.buffer` threw — a 500 and a Sentry
+  // event for what is a malformed request. It must be a 400 that reaches no service.
+  it('rejects a preview with no file part as a 400', () => {
+    expect(() => controller.preview(req, undefined, {} as any)).toThrow(BadRequestException);
+    expect(service.parsePreview).not.toHaveBeenCalled();
   });
 
   it('records consent on the dedicated endpoint', async () => {
