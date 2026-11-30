@@ -110,6 +110,8 @@ the section you came for — it states what must not break and why. A missing se
 - [chat-undo-last-action](features/chat-undo-last-action.md) — revert the most recent confirmed
 - [recently-deleted](features/recently-deleted.md) — list and restore soft-deleted transactions for 30 days
   chat or bot write
+- [worth-it-rating](features/worth-it-rating.md) — one-tap "worth it?" rating on a purchase and
+  the regret-share-by-category/merchant summary
 - [deposit-and-discount-totals](features/deposit-and-discount-totals.md) — deposit and discount
   answers from the columns, in chat and on the Analytics tab
 - [amount-expression-input](features/amount-expression-input.md) — type a sum like 12.50+3.20*2 into the amount field

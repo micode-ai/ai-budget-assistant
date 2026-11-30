@@ -22,7 +22,8 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 import { ViewerBlockGuard } from '../accounts/guards/account-role.guard';
 import { TripArchivedGuard } from '../accounts/guards/trip-archived.guard';
-import { CreateExpenseDto, UpdateExpenseDto, ExpenseFiltersDto, ReceiptVaultFiltersDto, CreateExpenseItemDto, UpdateExpenseItemDto, SaveReceiptImageDto, SaveReceiptPartsDto, BulkUpdateExpensesDto, MergeExpensesDto, MoveExpenseDto } from './dto';
+import { CreateExpenseDto, UpdateExpenseDto, ExpenseFiltersDto, ReceiptVaultFiltersDto, CreateExpenseItemDto, UpdateExpenseItemDto, SaveReceiptImageDto, SaveReceiptPartsDto, BulkUpdateExpensesDto, MergeExpensesDto, MoveExpenseDto, WorthItSummaryQueryDto, WorthItCheckInQueryDto } from './dto';
+import { ExpenseWorthItService } from './expense-worth-it.service';
 import { AuthenticatedRequest } from '../../common/types';
 
 @Controller('expenses')
@@ -37,6 +38,7 @@ export class ExpensesController {
     private readonly budgetAlertService: BudgetAlertService,
     private readonly sharedActivityService: SharedActivityService,
     private readonly revisionsService: TransactionRevisionsService,
+    private readonly worthItService: ExpenseWorthItService,
   ) {}
 
   @Post()
@@ -67,6 +69,17 @@ export class ExpensesController {
   @Get('receipts/merchants')
   async listReceiptMerchants(@Req() req: AuthenticatedRequest) {
     return this.expensesService.listReceiptMerchants(req.accountId);
+  }
+
+  // "Worth it?" reads — declared BEFORE `@Get(':id')` for the same reason.
+  @Get('worth-it/summary')
+  async worthItSummary(@Req() req: AuthenticatedRequest, @Query() q: WorthItSummaryQueryDto) {
+    return this.worthItService.getSummary(req.accountId, q.from, q.to);
+  }
+
+  @Get('worth-it/check-in')
+  async worthItCheckIn(@Req() req: AuthenticatedRequest, @Query() q: WorthItCheckInQueryDto) {
+    return this.worthItService.getCheckIn(req.accountId, q.minAmount, q.limit);
   }
 
   @Get('receipts')

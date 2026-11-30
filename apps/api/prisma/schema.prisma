@@ -606,6 +606,7 @@ model Expense {
   amount              Decimal   @db.Decimal(12, 2)
   discountAmount      Decimal?  @map("discount_amount") @db.Decimal(12, 2)
   depositAmount       Decimal?  @map("deposit_amount") @db.Decimal(12, 2)
+  worthIt             Boolean?  @map("worth_it")
   currencyCode        String    @default("USD") @map("currency_code")
   description         String?
   notes               String?

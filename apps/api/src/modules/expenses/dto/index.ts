@@ -173,6 +173,11 @@ export class CreateExpenseDto {
   @Min(0)
   depositAmount?: number;
 
+  /** "Worth it?" rating; `null` on update clears it. */
+  @IsOptional()
+  @IsBoolean()
+  worthIt?: boolean | null;
+
   @IsString()
   currencyCode: string;
 
@@ -346,6 +351,11 @@ export class UpdateExpenseDto {
   @IsNumber()
   @Min(0)
   depositAmount?: number;
+
+  /** "Worth it?" rating; `null` on update clears it. */
+  @IsOptional()
+  @IsBoolean()
+  worthIt?: boolean | null;
 
   @IsOptional()
   @IsString()
@@ -603,5 +613,30 @@ export class ReceiptVaultFiltersDto {
   @IsNumber()
   @Min(1)
   @Max(60)
+  limit?: number;
+}
+
+export class WorthItSummaryQueryDto {
+  @IsOptional()
+  @IsDateString()
+  from?: string;
+
+  @IsOptional()
+  @IsDateString()
+  to?: string;
+}
+
+export class WorthItCheckInQueryDto {
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  minAmount?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(1)
+  @Max(10)
   limit?: number;
 }

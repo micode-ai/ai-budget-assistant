@@ -5,6 +5,7 @@ import { ExpensesService } from './expenses.service';
 import { ExpenseBulkService } from './expense-bulk.service';
 import { ExpenseCrossAccountService } from './expense-cross-account.service';
 import { ExpenseCreatedHooksService } from './expense-created-hooks.service';
+import { ExpenseWorthItService } from './expense-worth-it.service';
 import { ExpenseRecurringCron } from './expense-recurring.cron';
 import { BudgetsModule } from '../budgets/budgets.module';
 import { GamificationModule } from '../gamification/gamification.module';
@@ -27,7 +28,7 @@ import { TransactionRevisionsModule } from '../transaction-revisions/transaction
 @Module({
   imports: [TransactionRevisionsModule, WalletCurrencyModule, BudgetsModule, GamificationModule, AnomalyModule, MerchantRulesModule, FamilyFeedModule, CommunityPriceModule, InflationShieldTrackingModule, ReceiptSplitModule, GroupBudgetMirrorModule],
   controllers: [ExpensesController],
-  providers: [ReceiptDuplicateService, ExpensesService, ExpenseBulkService, ExpenseCrossAccountService, ExpenseCreatedHooksService, ExpenseRecurringCron],
+  providers: [ReceiptDuplicateService, ExpensesService, ExpenseBulkService, ExpenseCrossAccountService, ExpenseCreatedHooksService, ExpenseWorthItService, ExpenseRecurringCron],
   exports: [ExpensesService, ExpenseBulkService, ExpenseCrossAccountService, ReceiptDuplicateService],
 })
 export class ExpensesModule {}

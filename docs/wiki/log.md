@@ -440,6 +440,7 @@ Newest last within each section.
 - 2026-11-30 · [ABA-872](https://github.com/micode-ai/ai-budget-assistant/issues/912) — receipt vault entry moved from Settings to Transactions (phone icon, desktop toolbar button), plus an opt-in quick action and an All receipts link on the chat card; `features/receipt-vault.md`.
 - 2026-11-30 · [ABA-873](https://github.com/micode-ai/ai-budget-assistant/issues/913) — receipt vault filters are picked, not typed (period chips + calendar, merchants endpoint, category by id/clientId/name); `endDate` made inclusive; PDF receipts get a tile and an embedded desktop preview; `features/receipt-vault.md`.
 - 2026-11-30 · [ABA-874](https://github.com/micode-ai/ai-budget-assistant/issues/914) — PDF receipts render as page images (pdf.js in a hidden WebView on native, in-page on web) in the vault, the expense screen and the chat card; `features/receipt-vault.md`.
+- 2026-12-01 · [ABA-875](https://github.com/micode-ai/ai-budget-assistant/issues/915) — `Expense.worthIt` rating plus `/expenses/worth-it/summary` and `/check-in` (API, shared types, mobile SQLite + client); UI cards and chat tool still open. Page: `features/worth-it-rating.md`.
 
 ## Queries
 

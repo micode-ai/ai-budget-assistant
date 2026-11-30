@@ -70,6 +70,7 @@ export const expenses = sqliteTable('expenses', {
   syncVersion: integer('sync_version').default(0),
   isPlanned: integer('is_planned', { mode: 'boolean' }).default(false),
   userSubscriptionId: text('user_subscription_id'),
+  worthIt: integer('worth_it'),
   paidByUserId: text('paid_by_user_id'),
 });
 

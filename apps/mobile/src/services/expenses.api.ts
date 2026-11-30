@@ -1,6 +1,6 @@
 import type { Expense, ExpenseItem, ExpenseCategorySplit, ReceiptImagePart } from '@budget/shared-types';
 import type { CreateExpenseDto, UpdateExpenseDto, MergeExpensesDto, MergeExpensesResponse, MoveExpenseResponse } from '@budget/shared-types';
-import type { PaginatedResponse } from '@budget/shared-types';
+import type { PaginatedResponse, WorthItSummary, WorthItCheckInItem } from '@budget/shared-types';
 import { httpClient } from './http-client';
 
 /** Accepts UpdateExpenseDto with date as string or Date (JSON.stringify normalises both). */
@@ -80,6 +80,24 @@ export const expensesApi = {
     return httpClient.request<import('@/features/receipt/receiptVault').ReceiptVaultPage>(
       `/expenses/receipts${query ? `?${query}` : ''}`,
     );
+  },
+
+  /** "Worth it?" regret share per category and merchant (rated purchases only). */
+  getWorthItSummary(range?: { from?: string; to?: string }) {
+    const params = new URLSearchParams();
+    if (range?.from) params.append('from', range.from);
+    if (range?.to) params.append('to', range.to);
+    const q = params.toString();
+    return httpClient.request<WorthItSummary>(`/expenses/worth-it/summary${q ? `?${q}` : ''}`);
+  },
+
+  /** Up to `limit` unrated purchases above `minAmount` from the last 14 days. */
+  getWorthItCheckIn(opts?: { minAmount?: number; limit?: number }) {
+    const params = new URLSearchParams();
+    if (opts?.minAmount !== undefined) params.append('minAmount', String(opts.minAmount));
+    if (opts?.limit !== undefined) params.append('limit', String(opts.limit));
+    const q = params.toString();
+    return httpClient.request<WorthItCheckInItem[]>(`/expenses/worth-it/check-in${q ? `?${q}` : ''}`);
   },
 
   /** Merchants that have at least one stored receipt, most receipts first. */

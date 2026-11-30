@@ -38,6 +38,7 @@ interface ExpenseRow {
   created_by_app_name: string | null;
   paid_by_user_id: string | null;
   user_subscription_id?: string | null;
+  worth_it?: number | null;
   created_at: number;
   updated_at: number;
   is_deleted: number;
@@ -90,6 +91,7 @@ function rowToExpense(row: ExpenseRow): Expense {
         : null,
     paidByUserId: row.paid_by_user_id ?? null,
     userSubscriptionId: row.user_subscription_id ?? null,
+    worthIt: row.worth_it == null ? null : row.worth_it === 1,
     createdAt: new Date(row.created_at),
     updatedAt: new Date(row.updated_at),
     isDeleted: row.is_deleted === 1,
@@ -141,6 +143,7 @@ function expenseToParams(expense: Expense): (string | number | null)[] {
     expense.createdByApp?.id ?? null,
     expense.createdByApp?.name ?? null,
     expense.userSubscriptionId ?? null,
+    expense.worthIt == null ? null : expense.worthIt ? 1 : 0,
   ];
 }
 
@@ -169,8 +172,8 @@ export async function insertExpense(expense: Expense): Promise<void> {
       created_by_user_name,
       created_at, updated_at,
       is_deleted, sync_status, sync_version, is_planned, paid_by_user_id, is_split_receivable,
-      created_by_app_id, created_by_app_name, user_subscription_id
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      created_by_app_id, created_by_app_name, user_subscription_id, worth_it
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     expenseToParams(expense),
   );
 }
@@ -191,6 +194,10 @@ export async function updateExpenseInDb(
   if (updates.discountAmount !== undefined) {
     setClauses.push('discount_amount = ?');
     params.push(updates.discountAmount ?? null);
+  }
+  if (updates.worthIt !== undefined) {
+    setClauses.push('worth_it = ?');
+    params.push(updates.worthIt == null ? null : updates.worthIt ? 1 : 0);
   }
   if (updates.depositAmount !== undefined) {
     setClauses.push('deposit_amount = ?');
@@ -402,8 +409,8 @@ export async function upsertExpense(expense: Expense): Promise<void> {
       created_by_user_name,
       created_at, updated_at,
       is_deleted, sync_status, sync_version, is_planned, paid_by_user_id, is_split_receivable,
-      created_by_app_id, created_by_app_name, user_subscription_id
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      created_by_app_id, created_by_app_name, user_subscription_id, worth_it
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(id) DO UPDATE SET
       local_id = excluded.local_id,
       server_id = excluded.server_id,
@@ -444,7 +451,8 @@ export async function upsertExpense(expense: Expense): Promise<void> {
       sync_status = excluded.sync_status,
       sync_version = excluded.sync_version,
       is_split_receivable = excluded.is_split_receivable,
-      user_subscription_id = COALESCE(excluded.user_subscription_id, user_subscription_id)`,
+      user_subscription_id = COALESCE(excluded.user_subscription_id, user_subscription_id),
+      worth_it = excluded.worth_it`,
     expenseToParams(expense),
   );
 }

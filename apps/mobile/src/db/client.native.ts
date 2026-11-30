@@ -595,6 +595,13 @@ export async function initializeDatabase(): Promise<void> {
       // Column already exists, ignore
     }
 
+    // Add worth_it column to expenses ("Worth it?" rating, 0/1/NULL)
+    try {
+      expoDb.execSync(`ALTER TABLE expenses ADD COLUMN worth_it INTEGER`);
+    } catch {
+      // Column already exists, ignore
+    }
+
     // Add session_user_id to accounts (multi-user device isolation)
     try {
       expoDb.execSync(`ALTER TABLE accounts ADD COLUMN session_user_id TEXT NOT NULL DEFAULT ''`);

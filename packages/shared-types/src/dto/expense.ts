@@ -27,6 +27,8 @@ export interface CreateExpenseDto {
   amount: number;
   discountAmount?: number;
   depositAmount?: number;
+  /** "Worth it?" rating; `null` on update clears it. */
+  worthIt?: boolean | null;
   currencyCode: Currency;
   description?: string;
   notes?: string;
@@ -75,6 +77,8 @@ export interface UpdateExpenseDto {
   amount?: number;
   discountAmount?: number;
   depositAmount?: number;
+  /** "Worth it?" rating; `null` on update clears it. */
+  worthIt?: boolean | null;
   currencyCode?: Currency;
   description?: string;
   notes?: string;

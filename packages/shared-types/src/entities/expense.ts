@@ -63,6 +63,8 @@ export interface Expense {
   discountAmount?: number;
   /** Returnable-packaging deposit included in `amount` (kaucja / Pfand). */
   depositAmount?: number;
+  /** "Worth it?" rating: true = worth it, false = not worth it, undefined = unrated. Plaintext even on E2EE rows. */
+  worthIt?: boolean | null;
   currencyCode: Currency;
   description?: string;
   notes?: string;
@@ -194,4 +196,31 @@ export interface Expense {
   isDeleted: boolean;
   syncStatus: SyncStatus;
   syncVersion: number;
+}
+
+export interface WorthItBucket {
+  key: string;
+  label: string;
+  currencyCode: string;
+  ratedSpend: number;
+  notWorthSpend: number;
+  /** notWorthSpend / ratedSpend, 0..1. */
+  regretShare: number;
+  ratedCount: number;
+}
+
+export interface WorthItSummary {
+  byCategory: WorthItBucket[];
+  byMerchant: WorthItBucket[];
+}
+
+export interface WorthItCheckInItem {
+  id: string;
+  clientId: string | null;
+  amount: number;
+  currencyCode: string;
+  merchant: string | null;
+  description: string | null;
+  date: string;
+  categoryId: string | null;
 }

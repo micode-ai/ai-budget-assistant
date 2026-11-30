@@ -1,3 +1,4 @@
+import { ExpenseWorthItService } from './expense-worth-it.service';
 import { TransactionRevisionsService } from '../transaction-revisions/transaction-revisions.service';
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication, ValidationPipe, CanActivate, ExecutionContext } from '@nestjs/common';
@@ -59,6 +60,7 @@ describe('ExpensesController routing', () => {
         { provide: BudgetAlertService, useValue: budgetAlertService },
         { provide: SharedActivityService, useValue: sharedActivityService },
         { provide: TransactionRevisionsService, useValue: { list: jest.fn() } },
+        { provide: ExpenseWorthItService, useValue: { getSummary: jest.fn(), getCheckIn: jest.fn() } },
       ],
     })
       .overrideGuard(JwtAuthGuard)
