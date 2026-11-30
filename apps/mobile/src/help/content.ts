@@ -891,7 +891,7 @@ If the receipt is from a petrol station and prints the litres and the price per 
 
 ## Finding a saved receipt
 
-On the **Transactions** tab, tap the receipt icon at the top (on a computer, the **Receipts** button above the table) to see every saved receipt photo. You can also add **Receipts** to the home screen quick actions in **Settings → Widgets**, or tap **All receipts** under a receipt the assistant shows in chat. Search by store or description, pick a period (this month, last month, 3 months, this year, or your own dates from a calendar), a store from the stores you have receipts from, a category, or an amount range, and tap a receipt to open its expense. On a computer the list is a table with a preview beside it, and a PDF receipt opens right in the preview. Receipts in an encrypted account show only the date.
+On the **Transactions** tab, tap the receipt icon at the top (on a computer, the **Receipts** button above the table) to see every saved receipt photo. You can also add **Receipts** to the home screen quick actions in **Settings → Widgets**, or tap **All receipts** under a receipt the assistant shows in chat. Search by store or description, pick a period (this month, last month, 3 months, this year, or your own dates from a calendar), a store from the stores you have receipts from, a category, or an amount range, and tap a receipt to open its expense. On a computer the list is a table with a preview beside it, and a PDF receipt opens right in the preview. On the phone a PDF receipt shows its pages like a photo, both here and on the expense screen. Receipts in an encrypted account show only the date.
 `,
     },
     {
@@ -6591,7 +6591,7 @@ iOS, Android, Web
 
 ## Поиск сохранённого чека
 
-На вкладке **Транзакции** нажмите значок чека вверху (на компьютере — кнопку **Чеки** над таблицей), чтобы увидеть все сохранённые фото чеков. «Чеки» можно также добавить в быстрые действия на главном экране в **Настройки → Виджеты** или нажать **Все чеки** под чеком, который ассистент показал в чате. Ищите по магазину или описанию, выбирайте период (этот месяц, прошлый месяц, 3 месяца, этот год или свои даты в календаре), магазин из тех, где у вас есть чеки, категорию или диапазон сумм и нажмите на чек, чтобы открыть расход. На компьютере список — таблица с предпросмотром рядом, а чек в PDF открывается прямо в предпросмотре. У чеков в зашифрованном аккаунте видна только дата.
+На вкладке **Транзакции** нажмите значок чека вверху (на компьютере — кнопку **Чеки** над таблицей), чтобы увидеть все сохранённые фото чеков. «Чеки» можно также добавить в быстрые действия на главном экране в **Настройки → Виджеты** или нажать **Все чеки** под чеком, который ассистент показал в чате. Ищите по магазину или описанию, выбирайте период (этот месяц, прошлый месяц, 3 месяца, этот год или свои даты в календаре), магазин из тех, где у вас есть чеки, категорию или диапазон сумм и нажмите на чек, чтобы открыть расход. На компьютере список — таблица с предпросмотром рядом, а чек в PDF открывается прямо в предпросмотре. На телефоне чек в PDF показывает свои страницы как фото — и здесь, и на странице расхода. У чеков в зашифрованном аккаунте видна только дата.
 `,
     },
     {
@@ -12269,7 +12269,7 @@ iOS, Android, Web
 
 ## Пошук збереженого чека
 
-На вкладці **Транзакції** натисніть значок чека вгорі (на комп'ютері — кнопку **Чеки** над таблицею), щоб побачити всі збережені фото чеків. «Чеки» можна також додати до швидких дій на головному екрані в **Налаштування → Віджети** або натиснути **Усі чеки** під чеком, який асистент показав у чаті. Шукайте за магазином або описом, вибирайте період (цей місяць, минулий місяць, 3 місяці, цей рік або свої дати в календарі), магазин із тих, де у вас є чеки, категорію чи діапазон сум і натисніть чек, щоб відкрити витрату. На комп'ютері список — таблиця з попереднім переглядом поруч, а чек у PDF відкривається просто в попередньому перегляді. У чеків у зашифрованому акаунті видно лише дату.
+На вкладці **Транзакції** натисніть значок чека вгорі (на комп'ютері — кнопку **Чеки** над таблицею), щоб побачити всі збережені фото чеків. «Чеки» можна також додати до швидких дій на головному екрані в **Налаштування → Віджети** або натиснути **Усі чеки** під чеком, який асистент показав у чаті. Шукайте за магазином або описом, вибирайте період (цей місяць, минулий місяць, 3 місяці, цей рік або свої дати в календарі), магазин із тих, де у вас є чеки, категорію чи діапазон сум і натисніть чек, щоб відкрити витрату. На комп'ютері список — таблиця з попереднім переглядом поруч, а чек у PDF відкривається просто в попередньому перегляді. На телефоні чек у PDF показує свої сторінки як фото — і тут, і на сторінці витрати. У чеків у зашифрованому акаунті видно лише дату.
 `,
     },
     {
@@ -17895,7 +17895,7 @@ Jeśli paragon pochodzi ze stacji paliw i podaje litry oraz cenę za litr, ekran
 
 ## Wyszukiwanie zapisanego paragonu
 
-Na karcie **Transakcje** dotknij ikony paragonu u góry (na komputerze przycisku **Paragony** nad tabelą), aby zobaczyć wszystkie zapisane zdjęcia paragonów. Możesz też dodać **Paragony** do szybkich akcji na ekranie głównym w **Ustawienia → Widżety** albo dotknąć **Wszystkie paragony** pod paragonem, który asystent pokaże w czacie. Szukaj po sklepie lub opisie, wybierz okres (ten miesiąc, poprzedni miesiąc, 3 miesiące, ten rok albo własne daty z kalendarza), sklep spośród tych, z których masz paragony, kategorię lub zakres kwot i dotknij paragonu, aby otworzyć wydatek. Na komputerze lista to tabela z podglądem obok, a paragon w PDF otwiera się od razu w podglądzie. Paragony na koncie szyfrowanym pokazują tylko datę.
+Na karcie **Transakcje** dotknij ikony paragonu u góry (na komputerze przycisku **Paragony** nad tabelą), aby zobaczyć wszystkie zapisane zdjęcia paragonów. Możesz też dodać **Paragony** do szybkich akcji na ekranie głównym w **Ustawienia → Widżety** albo dotknąć **Wszystkie paragony** pod paragonem, który asystent pokaże w czacie. Szukaj po sklepie lub opisie, wybierz okres (ten miesiąc, poprzedni miesiąc, 3 miesiące, ten rok albo własne daty z kalendarza), sklep spośród tych, z których masz paragony, kategorię lub zakres kwot i dotknij paragonu, aby otworzyć wydatek. Na komputerze lista to tabela z podglądem obok, a paragon w PDF otwiera się od razu w podglądzie. Na telefonie paragon w PDF pokazuje swoje strony jak zdjęcie, tutaj i na ekranie wydatku. Paragony na koncie szyfrowanym pokazują tylko datę.
 `,
     },
     {
@@ -23517,7 +23517,7 @@ Stammt der Beleg von einer Tankstelle und zeigt Liter und Preis pro Liter, biete
 
 ## Einen gespeicherten Beleg finden
 
-Tippe auf dem Tab **Transaktionen** oben auf das Belegsymbol (am Computer auf die Schaltfläche **Belege** über der Tabelle), um alle gespeicherten Belegfotos zu sehen. Du kannst **Belege** auch unter **Einstellungen → Widgets** zu den Schnellaktionen auf dem Startbildschirm hinzufügen oder im Chat unter einem vom Assistenten gezeigten Beleg auf **Alle Belege** tippen. Suche nach Händler oder Beschreibung, wähle einen Zeitraum (dieser Monat, letzter Monat, 3 Monate, dieses Jahr oder eigene Daten im Kalender), ein Geschäft aus den Geschäften, von denen du Belege hast, eine Kategorie oder einen Betragsbereich und tippe auf einen Beleg, um die Ausgabe zu öffnen. Am Computer ist die Liste eine Tabelle mit Vorschau daneben, und ein PDF-Beleg öffnet sich direkt in der Vorschau. Belege in einem verschlüsselten Konto zeigen nur das Datum.
+Tippe auf dem Tab **Transaktionen** oben auf das Belegsymbol (am Computer auf die Schaltfläche **Belege** über der Tabelle), um alle gespeicherten Belegfotos zu sehen. Du kannst **Belege** auch unter **Einstellungen → Widgets** zu den Schnellaktionen auf dem Startbildschirm hinzufügen oder im Chat unter einem vom Assistenten gezeigten Beleg auf **Alle Belege** tippen. Suche nach Händler oder Beschreibung, wähle einen Zeitraum (dieser Monat, letzter Monat, 3 Monate, dieses Jahr oder eigene Daten im Kalender), ein Geschäft aus den Geschäften, von denen du Belege hast, eine Kategorie oder einen Betragsbereich und tippe auf einen Beleg, um die Ausgabe zu öffnen. Am Computer ist die Liste eine Tabelle mit Vorschau daneben, und ein PDF-Beleg öffnet sich direkt in der Vorschau. Auf dem Smartphone zeigt ein PDF-Beleg seine Seiten wie ein Foto, hier und auf dem Ausgabenbildschirm. Belege in einem verschlüsselten Konto zeigen nur das Datum.
 `,
     },
     {
@@ -29114,7 +29114,7 @@ Si el recibo es de una gasolinera e indica los litros y el precio por litro, la 
 
 ## Encontrar un recibo guardado
 
-En la pestaña **Transacciones**, toca el icono de recibo de arriba (en el ordenador, el botón **Recibos** encima de la tabla) para ver todas las fotos de recibos guardadas. También puedes añadir **Recibos** a las acciones rápidas de la pantalla de inicio en **Ajustes → Widgets**, o tocar **Todos los recibos** bajo un recibo que el asistente te muestre en el chat. Busca por comercio o descripción, elige un periodo (este mes, el mes pasado, 3 meses, este año o tus propias fechas en un calendario), una tienda de entre las que tienes recibos, una categoría o un rango de importes, y toca un recibo para abrir su gasto. En el ordenador la lista es una tabla con vista previa al lado, y un recibo en PDF se abre directamente en la vista previa. Los recibos de una cuenta cifrada solo muestran la fecha.
+En la pestaña **Transacciones**, toca el icono de recibo de arriba (en el ordenador, el botón **Recibos** encima de la tabla) para ver todas las fotos de recibos guardadas. También puedes añadir **Recibos** a las acciones rápidas de la pantalla de inicio en **Ajustes → Widgets**, o tocar **Todos los recibos** bajo un recibo que el asistente te muestre en el chat. Busca por comercio o descripción, elige un periodo (este mes, el mes pasado, 3 meses, este año o tus propias fechas en un calendario), una tienda de entre las que tienes recibos, una categoría o un rango de importes, y toca un recibo para abrir su gasto. En el ordenador la lista es una tabla con vista previa al lado, y un recibo en PDF se abre directamente en la vista previa. En el móvil, un recibo en PDF muestra sus páginas como una foto, aquí y en la pantalla del gasto. Los recibos de una cuenta cifrada solo muestran la fecha.
 `,
     },
     {
@@ -34700,7 +34700,7 @@ Si le ticket vient d'une station-service et indique les litres et le prix au lit
 
 ## Retrouver un reçu enregistré
 
-Dans l'onglet **Transactions**, touchez l'icône de reçu en haut (sur ordinateur, le bouton **Reçus** au-dessus du tableau) pour voir toutes les photos de reçus enregistrées. Vous pouvez aussi ajouter **Reçus** aux actions rapides de l'écran d'accueil dans **Réglages → Widgets**, ou toucher **Tous les tickets** sous un reçu que l'assistant affiche dans le chat. Cherchez par commerçant ou description, choisissez une période (ce mois-ci, le mois dernier, 3 mois, cette année ou vos propres dates dans un calendrier), un magasin parmi ceux dont vous avez des reçus, une catégorie ou une fourchette de montants, puis touchez un reçu pour ouvrir sa dépense. Sur ordinateur, la liste est un tableau avec un aperçu à côté, et un reçu PDF s'ouvre directement dans l'aperçu. Les reçus d'un compte chiffré n'affichent que la date.
+Dans l'onglet **Transactions**, touchez l'icône de reçu en haut (sur ordinateur, le bouton **Reçus** au-dessus du tableau) pour voir toutes les photos de reçus enregistrées. Vous pouvez aussi ajouter **Reçus** aux actions rapides de l'écran d'accueil dans **Réglages → Widgets**, ou toucher **Tous les tickets** sous un reçu que l'assistant affiche dans le chat. Cherchez par commerçant ou description, choisissez une période (ce mois-ci, le mois dernier, 3 mois, cette année ou vos propres dates dans un calendrier), un magasin parmi ceux dont vous avez des reçus, une catégorie ou une fourchette de montants, puis touchez un reçu pour ouvrir sa dépense. Sur ordinateur, la liste est un tableau avec un aperçu à côté, et un reçu PDF s'ouvre directement dans l'aperçu. Sur le téléphone, un reçu PDF affiche ses pages comme une photo, ici et sur l'écran de la dépense. Les reçus d'un compte chiffré n'affichent que la date.
 `,
     },
     {
@@ -40284,7 +40284,7 @@ iOS, Android, Web
 
 ## Пошук захаванага чэка
 
-На ўкладцы **Транзакцыі** націсніце значок чэка ўверсе (на кампутары — кнопку **Чэкі** над табліцай), каб убачыць усе захаваныя фота чэкаў. «Чэкі» можна таксама дадаць у хуткія дзеянні на галоўным экране ў **Налады → Віджэты** або націснуць **Усе чэкі** пад чэкам, які асістэнт паказаў у чаце. Шукайце па краме або апісанні, выбірайце перыяд (гэты месяц, мінулы месяц, 3 месяцы, гэты год або свае даты ў календары), краму з тых, дзе ў вас ёсць чэкі, катэгорыю ці дыяпазон сум і націсніце чэк, каб адкрыць расход. На кампутары спіс — табліца з папярэднім праглядам побач, а чэк у PDF адкрываецца проста ў папярэднім праглядзе. У чэкаў у зашыфраваным акаўнце відаць толькі дату.
+На ўкладцы **Транзакцыі** націсніце значок чэка ўверсе (на кампутары — кнопку **Чэкі** над табліцай), каб убачыць усе захаваныя фота чэкаў. «Чэкі» можна таксама дадаць у хуткія дзеянні на галоўным экране ў **Налады → Віджэты** або націснуць **Усе чэкі** пад чэкам, які асістэнт паказаў у чаце. Шукайце па краме або апісанні, выбірайце перыяд (гэты месяц, мінулы месяц, 3 месяцы, гэты год або свае даты ў календары), краму з тых, дзе ў вас ёсць чэкі, катэгорыю ці дыяпазон сум і націсніце чэк, каб адкрыць расход. На кампутары спіс — табліца з папярэднім праглядам побач, а чэк у PDF адкрываецца проста ў папярэднім праглядзе. На тэлефоне чэк у PDF паказвае свае старонкі як фота — і тут, і на старонцы выдатку. У чэкаў у зашыфраваным акаўнце відаць толькі дату.
 `,
     },
     {
@@ -45832,7 +45832,7 @@ Komt de bon van een tankstation en staan liters en prijs per liter erop, dan bie
 
 ## Een bewaard bonnetje vinden
 
-Tik op het tabblad **Transacties** bovenaan op het bonnetjespictogram (op een computer op de knop **Bonnetjes** boven de tabel) om alle bewaarde bonfoto's te zien. Je kunt **Bonnetjes** ook toevoegen aan de snelle acties op het startscherm via **Instellingen → Widgets**, of in de chat op **Alle bonnetjes** tikken onder een bonnetje dat de assistent laat zien. Zoek op winkel of omschrijving, kies een periode (deze maand, vorige maand, 3 maanden, dit jaar of je eigen data in een kalender), een winkel uit de winkels waarvan je bonnetjes hebt, een categorie of een bedragbereik en tik op een bonnetje om de uitgave te openen. Op een computer is de lijst een tabel met een voorbeeld ernaast, en een pdf-bonnetje opent direct in het voorbeeld. Bonnetjes in een versleuteld account tonen alleen de datum.
+Tik op het tabblad **Transacties** bovenaan op het bonnetjespictogram (op een computer op de knop **Bonnetjes** boven de tabel) om alle bewaarde bonfoto's te zien. Je kunt **Bonnetjes** ook toevoegen aan de snelle acties op het startscherm via **Instellingen → Widgets**, of in de chat op **Alle bonnetjes** tikken onder een bonnetje dat de assistent laat zien. Zoek op winkel of omschrijving, kies een periode (deze maand, vorige maand, 3 maanden, dit jaar of je eigen data in een kalender), een winkel uit de winkels waarvan je bonnetjes hebt, een categorie of een bedragbereik en tik op een bonnetje om de uitgave te openen. Op een computer is de lijst een tabel met een voorbeeld ernaast, en een pdf-bonnetje opent direct in het voorbeeld. Op de telefoon toont een pdf-bonnetje zijn pagina's als een foto, hier en op het uitgavenscherm. Bonnetjes in een versleuteld account tonen alleen de datum.
 `,
     },
     {
@@ -51507,7 +51507,7 @@ Se o talão for de um posto de combustível e indicar os litros e o preço por l
 
 ## Encontrar um recibo guardado
 
-No separador **Transações**, toque no ícone de recibo no topo (no computador, no botão **Recibos** por cima da tabela) para ver todas as fotos de recibos guardadas. Também pode adicionar **Recibos** às ações rápidas do ecrã inicial em **Definições → Widgets**, ou tocar em **Todos os recibos** por baixo de um recibo que o assistente mostre no chat. Pesquise por comerciante ou descrição, escolha um período (este mês, o mês passado, 3 meses, este ano ou as suas próprias datas num calendário), uma loja entre aquelas de que tem recibos, uma categoria ou um intervalo de valores e toque num recibo para abrir a despesa. No computador a lista é uma tabela com pré-visualização ao lado, e um recibo em PDF abre diretamente na pré-visualização. Os recibos de uma conta cifrada mostram apenas a data.
+No separador **Transações**, toque no ícone de recibo no topo (no computador, no botão **Recibos** por cima da tabela) para ver todas as fotos de recibos guardadas. Também pode adicionar **Recibos** às ações rápidas do ecrã inicial em **Definições → Widgets**, ou tocar em **Todos os recibos** por baixo de um recibo que o assistente mostre no chat. Pesquise por comerciante ou descrição, escolha um período (este mês, o mês passado, 3 meses, este ano ou as suas próprias datas num calendário), uma loja entre aquelas de que tem recibos, uma categoria ou um intervalo de valores e toque num recibo para abrir a despesa. No computador a lista é uma tabela com pré-visualização ao lado, e um recibo em PDF abre diretamente na pré-visualização. No telemóvel, um recibo em PDF mostra as suas páginas como uma fotografia, aqui e no ecrã da despesa. Os recibos de uma conta cifrada mostram apenas a data.
 `,
     },
     {
@@ -57208,7 +57208,7 @@ Se o recibo for de um posto de combustível e informar os litros e o preço por 
 
 ## Encontrar um recibo salvo
 
-Na aba **Transações**, toque no ícone de recibo no topo (no computador, no botão **Recibos** acima da tabela) para ver todas as fotos de recibos salvas. Você também pode adicionar **Recibos** às ações rápidas da tela inicial em **Configurações → Widgets**, ou tocar em **Todos os recibos** abaixo de um recibo que o assistente mostrar no chat. Pesquise por estabelecimento ou descrição, escolha um período (este mês, o mês passado, 3 meses, este ano ou suas próprias datas em um calendário), uma loja entre as que têm recibos, uma categoria ou uma faixa de valores e toque em um recibo para abrir a despesa. No computador a lista é uma tabela com visualização ao lado, e um recibo em PDF abre direto na visualização. Os recibos de uma conta criptografada mostram só a data.
+Na aba **Transações**, toque no ícone de recibo no topo (no computador, no botão **Recibos** acima da tabela) para ver todas as fotos de recibos salvas. Você também pode adicionar **Recibos** às ações rápidas da tela inicial em **Configurações → Widgets**, ou tocar em **Todos os recibos** abaixo de um recibo que o assistente mostrar no chat. Pesquise por estabelecimento ou descrição, escolha um período (este mês, o mês passado, 3 meses, este ano ou suas próprias datas em um calendário), uma loja entre as que têm recibos, uma categoria ou uma faixa de valores e toque em um recibo para abrir a despesa. No computador a lista é uma tabela com visualização ao lado, e um recibo em PDF abre direto na visualização. No celular, um recibo em PDF mostra suas páginas como uma foto, aqui e na tela da despesa. Os recibos de uma conta criptografada mostram só a data.
 `,
     },
     {

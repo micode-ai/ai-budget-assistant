@@ -20,6 +20,7 @@ import type { IndexedReceiptPart } from '@/features/receipt/receiptPartsView';
 import { compressAndEncodeImage } from '@/features/receipt/receiptImage';
 import { materializeReceipt, releaseReceipt } from '@/features/receipt/receiptImageCache';
 import { ReceiptImageViewer } from '@/components/receipt/ReceiptImageViewer';
+import { usePdfPages } from '@/components/receipt/pdf/usePdfPages';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { api } from '@/services/api';
 import { applyCarriedAttribution, resolveLineIdBySortOrder } from '@/features/children/useChildAttribution';
@@ -68,6 +69,16 @@ export function ReceiptSection({
   const receiptUriRef = useRef<string | null>(null);
 
   const isPdf = receiptMimeType === 'application/pdf';
+
+  // A PDF receipt shown as its pages (pdf.js → images), like a long photo receipt. The base64
+  // is read from the ref once per render, never put in state.
+  const pdfPages = usePdfPages({
+    key: receiptUri ?? 'none',
+    enabled: isPdf && !!receiptUri,
+    load: async () => receiptBase64Ref.current,
+    maxPages: 5,
+    width: 1000,
+  });
 
   const showReceipt = useCallback(
     async (base64: string | null, mimeType: string) => {
@@ -326,7 +337,27 @@ ${t('children.carryLost', { count: lost })}` : done);
           <ActivityIndicator size="small" color={theme.colors.primary} style={{ marginVertical: 16 }} />
         ) : receiptUri ? (
           <>
-            {isPdf ? (
+            {isPdf && pdfPages.state === 'ready' ? (
+              pdfPages.uris.map((uri, i, all) => (
+                <TouchableOpacity
+                  key={uri}
+                  onPress={() => {
+                    setViewerUri(uri);
+                    setImageViewVisible(true);
+                  }}
+                  accessibilityLabel={
+                    all.length > 1 ? t('expenseDetail.receiptPartOf', { n: i + 1, total: all.length }) : undefined
+                  }
+                >
+                  <Image source={{ uri }} style={styles.receiptThumbnail} resizeMode="cover" />
+                </TouchableOpacity>
+              ))
+            ) : isPdf && pdfPages.state === 'rendering' ? (
+              <View style={styles.pdfPreview}>
+                {pdfPages.renderer}
+                <ActivityIndicator size="small" color={theme.colors.primary} />
+              </View>
+            ) : isPdf ? (
               <TouchableOpacity style={styles.pdfPreview} onPress={handleShareImage}>
                 <Ionicons name="document-text-outline" size={48} color={theme.colors.primary} />
                 <Text style={styles.pdfPreviewText}>PDF</Text>
@@ -349,9 +380,9 @@ ${t('children.carryLost', { count: lost })}` : done);
               ))
             )}
             <View style={styles.imageActions}>
-              {!isPdf && (
+              {(!isPdf || pdfPages.uris.length > 0) && (
                 <TouchableOpacity style={styles.imageActionBtn} onPress={() => {
-                  setViewerUri(receiptUri);
+                  setViewerUri(isPdf ? pdfPages.uris[0] : receiptUri);
                   setImageViewVisible(true);
                 }}>
                   <Ionicons name="eye-outline" size={18} color={theme.colors.primary} />
@@ -405,7 +436,7 @@ ${t('children.carryLost', { count: lost })}` : done);
       </View>
 
       <ReceiptImageViewer
-        visible={imageViewVisible && !isPdf}
+        visible={imageViewVisible && (!isPdf || !!viewerUri)}
         uri={viewerUri ?? receiptUri}
         onClose={() => {
           setImageViewVisible(false);

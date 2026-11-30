@@ -8,6 +8,7 @@ import { api } from '@/services/api';
 import { getIntlLocale } from '@/i18n';
 import { materializeReceipt, releaseReceipt } from '@/features/receipt/receiptImageCache';
 import { createSharedResultStyles } from './sharedResultStyles';
+import { usePdfPages } from '@/components/receipt/pdf/usePdfPages';
 
 const THUMB_HEIGHT = 180;
 
@@ -65,6 +66,16 @@ export function ReceiptResult({ data, desktop }: { data: Record<string, unknown>
     };
   }, [found, expenseId, isPdf]);
 
+  // A PDF receipt: its first page, rendered by pdf.js (`usePdfPages`).
+  const pdf = usePdfPages({
+    key: `chat-${expenseId}`,
+    enabled: found && !!expenseId && isPdf,
+    load: async () => (await api.getReceiptImage(expenseId))?.imageBase64 ?? null,
+    maxPages: 1,
+    width: 700,
+  });
+  const shownUri = isPdf ? pdf.uris[0] ?? null : uri;
+
   // Not found / encrypted: the assistant's text already says why.
   if (!found || !expenseId) return null;
 
@@ -82,16 +93,17 @@ export function ReceiptResult({ data, desktop }: { data: Record<string, unknown>
         <Text style={styles.headerText}>{t('chat.actionShowReceipt')}</Text>
       </View>
       <TouchableOpacity onPress={open} activeOpacity={0.8} accessibilityRole="button" accessibilityLabel={t('chat.openReceiptExpense')}>
-        {uri ? (
+        {pdf.renderer}
+        {shownUri ? (
           <Image
-            source={{ uri }}
+            source={{ uri: shownUri }}
             style={[local.thumb, { borderRadius: theme.borderRadius.md, backgroundColor: theme.colors.surfaceSecondary }]}
             resizeMode="contain"
           />
         ) : (
           <View style={[local.thumb, local.placeholder, { borderRadius: theme.borderRadius.md, backgroundColor: theme.colors.background }]}>
             <Ionicons name={isPdf ? 'document-text-outline' : 'image-outline'} size={36} color={theme.colors.textTertiary} />
-            {isPdf ? <Text style={styles.errorText}>{t('chat.receiptPdf')}</Text> : null}
+            {isPdf && pdf.state === 'rendering' ? null : isPdf ? <Text style={styles.errorText}>{t('chat.receiptPdf')}</Text> : null}
           </View>
         )}
       </TouchableOpacity>

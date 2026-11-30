@@ -18,7 +18,7 @@ Reached from, in order of prominence: the receipt icon in the phone Transactions
 
 **Filters.** Only the search and the amounts are typed. The period is a preset (`periodRange` turns it into local `YYYY-MM-DD` bounds) or two days from the shared `DatePicker`; the merchant comes from `GET /expenses/receipts/merchants` (case variants folded, so it matches the case-insensitive `merchant` filter); the category is sent as `categoryId` when the device id is a UUID (the server matches `id` OR `clientId`) and as `categoryName` for a seeded `default-*` one.
 
-**PDF receipts.** Rows carry `isPdf`; the thumbnail is a document tile. On desktop web the preview pane embeds the file through a `blob:` URL (`ReceiptPdfPreview.web.tsx`) — Chromium will not render a `data:` PDF in a frame.
+**PDF receipts.** Rows carry `isPdf`. `<Image>` cannot draw a PDF and Android's WebView has no PDF viewer, so `usePdfPages` (`components/receipt/pdf/`) renders pages to JPEGs with pdf.js (`features/receipt/pdfRaster.ts`, pinned cdnjs version; a hidden short-lived WebView on native, in-page on web) and stores them through `materializeReceipt` like photos. Used by the vault thumbnail, the expense screen's `ReceiptSection` and the chat receipt card; each falls back to a document tile on failure. The desktop preview pane instead embeds the file through a `blob:` URL (`ReceiptPdfPreview.web.tsx`) — Chromium will not render a `data:` PDF in a frame.
 
 **Encrypted accounts.** Rows with `encryptedPayload` come back with `encrypted: true`; the screen shows the date and a lock label only, and any text or amount filter excludes them.
 
@@ -29,12 +29,12 @@ Reached from, in order of prominence: the receipt icon in the phone Transactions
 - A failed load sets `error` and is never rendered as "no receipts".
 - `endDate` is inclusive: the server compares against the end of that day, never `lte` midnight, which dropped the last day's receipts.
 - `receipts/merchants` is declared before `@Get(':id')` too.
-- Thumbnails never keep base64 in component state ([receipt-image-memory](receipt-image-memory.md)).
+- Thumbnails never keep base64 in component state ([receipt-image-memory](receipt-image-memory.md)); PDF page images are clamped in width and count and go through `materializeReceipt`, and the rasterizer WebView unmounts once it has delivered.
 
 ## Known gaps
 - Multi-select share as one PDF is not built (no PDF library; expo-sharing takes one file).
 - Saved-filter views are not reused; filters are local to the screen.
-- On native a PDF receipt is a tile only; it opens from the expense screen.
+- PDF pages render only with network (pdf.js comes from cdnjs); offline a PDF stays a tile. At most five pages are rendered.
 
 ## History
-[ABA-871](https://github.com/micode-ai/ai-budget-assistant/issues/911) built it, with the entry in the Settings hub. [ABA-872](https://github.com/micode-ai/ai-budget-assistant/issues/912) moved the entry to Transactions (phone and desktop), added the quick action and the chat link, and dropped the Settings row. [ABA-873](https://github.com/micode-ai/ai-budget-assistant/issues/913) replaced typed filters with picked ones (period chips, calendar, merchant and category pickers), made `endDate` inclusive and added PDF previews.
+[ABA-871](https://github.com/micode-ai/ai-budget-assistant/issues/911) built it, with the entry in the Settings hub. [ABA-872](https://github.com/micode-ai/ai-budget-assistant/issues/912) moved the entry to Transactions (phone and desktop), added the quick action and the chat link, and dropped the Settings row. [ABA-873](https://github.com/micode-ai/ai-budget-assistant/issues/913) replaced typed filters with picked ones (period chips, calendar, merchant and category pickers), made `endDate` inclusive and added PDF previews. [ABA-874](https://github.com/micode-ai/ai-budget-assistant/issues/914) rendered PDF receipts as page images on the phone (vault, expense screen, chat).
