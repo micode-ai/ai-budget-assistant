@@ -52,6 +52,8 @@ The cloud session that built these has no access to Play Console or YouTube.
 Uploaded 2026-11-30 to the MiCode channel, unlisted, "not made for kids", titled
 `AI Budget Assistant — <deck title>`. Set as each listing's *Video* and sent for review together
 with the new screenshots the same day (18 changes: 9 listings × video + phone screenshots).
+Managed publishing is on, so after approval the owner published them by hand in *Publishing
+overview* — they do not go live on their own.
 
 | Listing | File | URL |
 |---|---|---|
