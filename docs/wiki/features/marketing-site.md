@@ -53,7 +53,7 @@ registration at `app.ai-budget.pl/settings/developers` and the mi-code.pl build 
 page carries an "API for developers" footer link (the blog footer, which help imports), and `llms*.txt`
 list the API. Keep it to what the API actually does; new capabilities land here when they ship.
 
-**The homepage has a feature deck under the hero (2026-11).** A horizontal scroll-snap `<ol>` of eight
+**The homepage has a feature deck under the hero (ABA-866).** A horizontal scroll-snap `<ol>` of eight
 slides, one distinctive feature each, built by `deck_html()` from `deck_copy.py` (copy for all eleven
 languages, the slide order `SLIDE_KEYS`, a visual per slide in `SLIDE_VISUALS`, a blog "more" link in
 `SLIDE_MORE`). All text is in the HTML, so it is crawlable and works without JavaScript; `DECK_JS`
@@ -360,6 +360,7 @@ and per-bank pages — content-plan Wave 12) · ABA-645 (iOS visitors sent to th
 ABA-672 (lightbox screenshots as WebP, shared groups added to `llms*.txt` and `featureList`) ·
 ABA-673 (snippet rewrite of twelve top-10, zero-click pages; CTR baseline in the issue) ·
 ABA-674 (one `FEATURES_EN` list with a translation-length check; one company spelling) ·
+ABA-866 (homepage feature deck under the hero, screenshots 08–12 in all eleven languages) ·
 ABA-675 (Polish push: article 47 on living on 2000 zł, answer-first rework of 29 and 14) ·
 ABA-676 (help snippets fitted to length; site-wide on-page and GSC indexing audit clean) ·
 ABA-685 (the ABA-584 re-measure: no snippet rewrite moved CTR; EN blog drop not recovered) ·
