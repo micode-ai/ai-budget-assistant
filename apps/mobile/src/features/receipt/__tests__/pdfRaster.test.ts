@@ -26,6 +26,12 @@ describe('pdfRaster', () => {
     expect(html).toContain("type: 'ready'");
   });
 
+  // Catches: a 'display' render, which pdf.js paces on requestAnimationFrame — never fired
+  // for the hidden WebView on Android, so the preview hung (ABA-876).
+  it('renders with the print intent, which does not wait for animation frames', () => {
+    expect(buildPdfRasterHtml()).toContain("intent: 'print'");
+  });
+
   it('parses renderer messages and ignores junk', () => {
     expect(parseRasterMessage('{"type":"page","index":0,"data":"x"}')).toEqual({ type: 'page', index: 0, data: 'x' });
     expect(parseRasterMessage('not json')).toBeNull();

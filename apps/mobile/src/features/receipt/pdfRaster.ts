@@ -50,7 +50,9 @@ async function __renderPdf(pdfjsLib, bytes, maxPages, width, emit) {
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    await page.render({ canvasContext: ctx, viewport }).promise;
+    // intent 'print': pdf.js paces a 'display' render on requestAnimationFrame, and Android
+    // never fires it for the hidden, off-screen WebView — the render hung forever (ABA-876).
+    await page.render({ canvasContext: ctx, viewport, intent: 'print' }).promise;
     const data = canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
     emit({ type: 'page', index: i - 1, data });
     canvas.width = 0;

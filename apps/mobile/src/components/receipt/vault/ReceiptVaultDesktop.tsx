@@ -54,7 +54,7 @@ export function ReceiptVaultDesktop({ vault }: { vault: ReturnType<typeof useRec
             >
               <Text style={[styles.td, styles.cDate]}>{item.date.slice(0, 10)}</Text>
               <Text style={[styles.td, styles.cName]} numberOfLines={1}>
-                {item.isPdf ? '📄 ' : ''}
+                {item.isPdf ? 'PDF · ' : ''}
                 {item.encrypted ? t('receiptVault.encrypted') : receiptTitle(item) || t('receiptVault.untitled')}
               </Text>
               <Text style={[styles.td, styles.cAmount]}>

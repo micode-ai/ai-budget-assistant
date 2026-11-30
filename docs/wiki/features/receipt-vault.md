@@ -30,6 +30,7 @@ Reached from, in order of prominence: the receipt icon in the phone Transactions
 - `endDate` is inclusive: the server compares against the end of that day, never `lte` midnight, which dropped the last day's receipts.
 - `receipts/merchants` is declared before `@Get(':id')` too.
 - Thumbnails never keep base64 in component state ([receipt-image-memory](receipt-image-memory.md)); PDF page images are clamped in width and count and go through `materializeReceipt`, and the rasterizer WebView unmounts once it has delivered.
+- The pdf.js render uses `intent: 'print'`. A `display` render waits on `requestAnimationFrame`, which Android never fires for the hidden off-screen WebView — the preview hung with no error. Headless Chrome fires it, so a desktop check cannot catch this; stub `requestAnimationFrame` when testing.
 
 ## Known gaps
 - Multi-select share as one PDF is not built (no PDF library; expo-sharing takes one file).
@@ -37,4 +38,4 @@ Reached from, in order of prominence: the receipt icon in the phone Transactions
 - PDF pages render only with network (pdf.js comes from cdnjs); offline a PDF stays a tile. At most five pages are rendered.
 
 ## History
-[ABA-871](https://github.com/micode-ai/ai-budget-assistant/issues/911) built it, with the entry in the Settings hub. [ABA-872](https://github.com/micode-ai/ai-budget-assistant/issues/912) moved the entry to Transactions (phone and desktop), added the quick action and the chat link, and dropped the Settings row. [ABA-873](https://github.com/micode-ai/ai-budget-assistant/issues/913) replaced typed filters with picked ones (period chips, calendar, merchant and category pickers), made `endDate` inclusive and added PDF previews. [ABA-874](https://github.com/micode-ai/ai-budget-assistant/issues/914) rendered PDF receipts as page images on the phone (vault, expense screen, chat).
+[ABA-871](https://github.com/micode-ai/ai-budget-assistant/issues/911) built it, with the entry in the Settings hub. [ABA-872](https://github.com/micode-ai/ai-budget-assistant/issues/912) moved the entry to Transactions (phone and desktop), added the quick action and the chat link, and dropped the Settings row. [ABA-873](https://github.com/micode-ai/ai-budget-assistant/issues/913) replaced typed filters with picked ones (period chips, calendar, merchant and category pickers), made `endDate` inclusive and added PDF previews. [ABA-874](https://github.com/micode-ai/ai-budget-assistant/issues/914) rendered PDF receipts as page images on the phone (vault, expense screen, chat). [ABA-876](https://github.com/micode-ai/ai-budget-assistant/issues/916) fixed the Android hang (print intent).
