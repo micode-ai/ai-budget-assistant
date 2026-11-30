@@ -52,6 +52,49 @@ describe('PromptBuilder language detection', () => {
       expect(pb.detectUserLanguage('Сколько я потратил?', [], 'fr')).toBe('Russian');
     });
 
+    describe('Cyrillic with only letters ru/ua/be share falls through to the UI locale', () => {
+      it.each([
+        ['кава 60', 'ua', 'Ukrainian'],
+        ['кава 60', 'be', 'Belarusian'],
+        ['кава 60', 'ru', 'Russian'],
+        ['кава 6', 'ua', 'Ukrainian'],
+        ['кава 6', 'be', 'Belarusian'],
+        ['кофе 60', 'ua', 'Ukrainian'],
+        ['хлеб 5', 'be', 'Belarusian'],
+        ['хлеб 5', 'ru', 'Russian'],
+      ])('%s with UI %s → %s', (msg, ui, expected) => {
+        expect(pb.detectUserLanguage(msg, [], ui)).toBe(expected);
+      });
+
+      it('keeps Russian as the preference when the UI locale is not one of the candidates', () => {
+        expect(pb.detectUserLanguage('кава 60', [], 'fr')).toBe('Russian');
+        expect(pb.detectUserLanguage('кава 60', [], undefined)).toBe('Russian');
+        expect(pb.detectUserLanguage('кава 60', [], 'en')).toBe('Russian');
+      });
+
+      it('a letter only some of them write narrows the candidates before the UI locale decides', () => {
+        // "и"/"щ": Russian or Ukrainian — a Belarusian UI cannot pull it to Belarusian.
+        expect(pb.detectUserLanguage('пиво 10', [], 'be')).toBe('Russian');
+        expect(pb.detectUserLanguage('пиво 10', [], 'ua')).toBe('Ukrainian');
+        // "ы"/"э"/"ё": Russian or Belarusian.
+        expect(pb.detectUserLanguage('сыр 10', [], 'ua')).toBe('Russian');
+        expect(pb.detectUserLanguage('сыр 10', [], 'be')).toBe('Belarusian');
+        // "і" or an in-word apostrophe: Ukrainian or Belarusian, never Russian.
+        expect(pb.detectUserLanguage('кава в кавʼярні 60', [], 'ua')).toBe('Ukrainian');
+        expect(pb.detectUserLanguage('кава в кавʼярні 60', [], 'ru')).toBe('Ukrainian');
+        expect(pb.detectUserLanguage('кавʼярня 60', [], 'be')).toBe('Belarusian');
+        expect(pb.detectUserLanguage('кавʼярня 60', [], 'ru')).toBe('Ukrainian');
+      });
+
+      it('a single-language letter still overrides the UI locale', () => {
+        expect(pb.detectUserLanguage('Колькі я патраціў?', [], 'ru')).toBe('Belarusian');
+        expect(pb.detectUserLanguage('Додай витрату на їжу', [], 'be')).toBe('Ukrainian');
+        expect(pb.detectUserLanguage('подъезд 5', [], 'ua')).toBe('Russian');
+        expect(pb.detectUserLanguage('Сколько я потратил в этом месяце?', [], 'ua')).toBe('Russian');
+        expect(pb.detectUserLanguage('Скільки я витратив цього місяця?', [], 'be')).toBe('Ukrainian');
+      });
+    });
+
     it('disambiguates the shared "é" via the UI locale, both directions', () => {
       expect(pb.detectUserLanguage('un café', [], 'fr')).toBe('French');
       expect(pb.detectUserLanguage('un café', [], 'es')).toBe('Spanish');

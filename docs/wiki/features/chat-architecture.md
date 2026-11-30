@@ -90,7 +90,10 @@ in `model-resolver.ts`.
 A write never executes on the turn that proposed it. `handleWriteActionRequest` stores a
 **`ChatMessage` with `role: 'pending_action'`** whose JSON content is the `ChatPendingAction`
 (`id`, `actionType`, `data` = the model's arguments, `displaySummary`) plus the `accountId`, with
-`senderUserId` = the proposer. The client renders `ActionConfirmationCard`; bots render the summary
+`senderUserId` = the proposer. `displaySummary` is built **in the reply language**
+(`detectUserLanguage`, detected once per proposal) and the confirm prompt reuses that same string —
+it is the text the card and the bots display, and building it without `lang` once left every card
+in English under a localized reply (ABA-867). The client renders `ActionConfirmationCard`; bots render the summary
 with generic confirm/cancel buttons.
 
 `POST /ai/chat/confirm {conversationId, actionId}` (`ChatActionLifecycleService.confirmAction`):
@@ -157,8 +160,13 @@ three tiers:
 
 `detectLanguage` decides on letters unique to a language:
 
-- **Cyrillic** (ratio above 0.3): `ў` → Belarusian first; then `ї/є/ґ` → Ukrainian; then `і` →
-  Belarusian if `ы`/`э` also appear (Ukrainian lacks them), else Ukrainian; otherwise Russian.
+- **Cyrillic** (ratio above 0.3) is a candidate set {ru, ua, be} that each letter narrows
+  (`cyrillicCandidates`): `ў` → be; `ї/є/ґ` → ua; `ъ` → ru; `і` or an in-word apostrophe → ua/be;
+  `ы/э/ё` → ru/be; `и/щ` → ru/ua; contradictory letters stop the narrowing. `detectUserLanguage`
+  takes the **UI locale when it is among the candidates**, else the preferred one (ua before be
+  when `і` is present, otherwise ru); `detectLanguage` alone returns the preferred one. A message
+  of shared letters only (an item name and an amount) therefore follows a ua/be UI rather than
+  defaulting to Russian ([ABA-867](https://github.com/micode-ai/ai-budget-assistant/issues/906)).
 - `äöüß` → German; Polish diacritics → Polish.
 - **Portuguese** runs before French/Spanish, because it shares `á/é/ç/à/ê/ô` with them: `ã/õ` →
   Portuguese; otherwise a short word list (`gastei`, `hoje`, `não`, `conta`, …), vetoed by letters
@@ -240,6 +248,10 @@ show how to log the first expense by just writing it. The flag is optional and o
   never inline in `chat()`. Both splits below happened because it regrew.
 - **Language detection decides on letters unique to a language.** A letter two languages share
   (`é`, Cyrillic `і`) must not decide between them on its own.
+  Cyrillic made only of letters ru/ua/be all write is ambiguous and must reach the UI-locale
+  tier — it is not "Russian by default".
+- **Everything a user reads about a pending action is localized**, `displaySummary` included —
+  never call `buildActionSummary` without the turn's `lang` on a user-facing path.
 
 - **History is the conversation's tail.** `chat()` reads the last 20 messages newest-first and
   reverses them; `getConversationMessages` returns the last 50 (or, with `since`, the next 50 after
@@ -282,6 +294,8 @@ A READ tool answering "how do I / where is" questions about the app from the hel
   `ChatConversationService` and `ChatActionLifecycleService` (tech-debt
   `chat-service-regrowth-after-split`). `detectConversationLanguage` went to the lifecycle service
   because its only callers are confirm and reject.
+- [ABA-867](https://github.com/micode-ai/ai-budget-assistant/issues/906) — confirm-card
+  `displaySummary` localized; shared-letter Cyrillic narrows to candidates and the UI locale decides.
 - 2026-10 — Belarusian/Ukrainian detection fixed (`ў` first, `і` alone no longer means Ukrainian);
   confirmations use the UI-locale tier.
 

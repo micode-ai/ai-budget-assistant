@@ -185,6 +185,13 @@ rendered in CI; it is unverified until someone looks at the deployed build.
   react-native-web, are unverified in a browser.
 - `AnomalyService.checkExpenseBatch` runs its detectors over every imported expense one by one; on
   a multi-year history that is a very long fire-and-forget pass and may raise alerts about old data.
+- **Preview category chips are English for every UI language** ([ABA-867](https://github.com/micode-ai/ai-budget-assistant/issues/906)
+  follow-up). `suggestedCategoryName` from `merchants-pl.ts`/`merchants-de.ts` is an English
+  *matching key* — `preloadCategories` → `matchExistingCategory` maps it onto the account's keyed
+  category at commit — so it must stay English on the server. `app/settings/import/preview.tsx` and
+  `app/settings/wise-import.tsx` render it raw; the fix is client-side, through the category catalog
+  (`catalogKeyForName` + `catalogName`), leaving a competitor-app name that matches no catalog key
+  as is.
 
 ## History
 

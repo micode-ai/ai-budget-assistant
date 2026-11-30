@@ -198,6 +198,37 @@ describe('ChatActionLifecycleService', () => {
     });
   });
 
+  describe('handleWriteActionRequest — card summary language (real PromptBuilder)', () => {
+    it.each([
+      ['pl', 'dodaj wydatek 5', 'wydatek'],
+      ['ua', 'кава 60', 'витрата'],
+      ['be', 'кава 60', 'выдатак'],
+      ['de', 'kaffee 5', 'Ausgabe'],
+    ])('UI %s: the stored pendingAction.displaySummary is localized, not English', async (ui, msg, word) => {
+      const moduleRef = await Test.createTestingModule({
+        providers: [
+          ChatActionLifecycleService,
+          PromptBuilder,
+          { provide: ConfigService, useValue: { get: () => 'sk-test' } },
+          { provide: PrismaService, useValue: deps.prisma },
+          { provide: AiToolsService, useValue: deps.aiTools },
+        ],
+      }).compile();
+      const real = moduleRef.get(ChatActionLifecycleService);
+      const res = await real.handleWriteActionRequest(
+        { id: 'conv-1' }, 'create_expense', { amount: 5, currencyCode: 'PLN', description: 'x' },
+        'SYS', [], msg, 'gpt-4o', 'acc-1', 'owner-1', ui,
+      );
+      expect(res.pendingAction.displaySummary).toContain(word);
+      expect(res.pendingAction.displaySummary).not.toMatch(/^expense /);
+      const stored = deps.prisma.chatMessage.create.mock.calls
+        .map((c: any[]) => c[0].data)
+        .find((d: any) => d.role === 'pending_action');
+      expect(JSON.parse(stored.content).displaySummary).toBe(res.pendingAction.displaySummary);
+      expect(res.message).toContain(res.pendingAction.displaySummary);
+    });
+  });
+
   describe('confirmAction — undo_last_action', () => {
     it('uses the undo confirm text and stamps undoneAt on the source action_executed message', async () => {
       const pendingContent = JSON.stringify({

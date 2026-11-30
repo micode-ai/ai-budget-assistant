@@ -43,17 +43,43 @@ const PORTUGUESE_VARIANTS = new Set(['European Portuguese', 'Brazilian Portugues
 
 @Injectable()
 export class PromptBuilder {
-  detectLanguage(text: string): string {
+  /**
+   * The Cyrillic languages a text may be written in, preferred one first, or null when
+   * the text is not Cyrillic. Each letter narrows the set to the languages that write it:
+   * `ў` Belarusian only; `ї/є/ґ` Ukrainian only; `ъ` Russian only; `і` and an in-word
+   * apostrophe Ukrainian or Belarusian; `ы/э/ё` Russian or Belarusian; `и/щ` Russian or
+   * Ukrainian. A text of shared letters only ("кава 60") keeps all three — the caller
+   * decides it by the UI locale, never by defaulting to Russian (ABA-867).
+   */
+  private cyrillicCandidates(text: string): string[] | null {
     const cyrillicRatio = (text.match(/[а-яА-ЯёЁіІїЇєЄґҐўЎ]/g) || []).length / Math.max(text.length, 1);
-    if (cyrillicRatio > 0.3) {
-      // Belarusian writes "і" too, so "і" alone cannot mean Ukrainian: "ў" is
-      // Belarusian-only, "ї/є/ґ" Ukrainian-only, and "і" beside "ы"/"э" (letters
-      // Ukrainian lacks) is Belarusian.
-      if (/[ўЎ]/.test(text)) return 'Belarusian';
-      if (/[їЇєЄґҐ]/.test(text)) return 'Ukrainian';
-      if (/[іІ]/.test(text)) return /[ыЫэЭ]/.test(text) ? 'Belarusian' : 'Ukrainian';
-      return 'Russian';
+    if (cyrillicRatio <= 0.3) return null;
+    const RU = 'Russian', UK = 'Ukrainian', BE = 'Belarusian';
+    const markers: Array<[RegExp, string[]]> = [
+      [/[ўЎ]/, [BE]],
+      [/[їЇєЄґҐ]/, [UK]],
+      [/[ъЪ]/, [RU]],
+      [/[іІ]|[а-яёіїєґў]['’ʼ][а-яёіїєґў]/i, [UK, BE]],
+      [/[ыЫэЭёЁ]/, [RU, BE]],
+      [/[иИщЩ]/, [RU, UK]],
+    ];
+    // Preference order among what remains: Ukrainian over Belarusian when "і" is
+    // present (the historical default for "і" alone), else Russian first.
+    let candidates = /[іІ]/.test(text) ? [UK, BE, RU] : [RU, UK, BE];
+    for (const [re, langs] of markers) {
+      if (!re.test(text)) continue;
+      const narrowed = candidates.filter(c => langs.includes(c));
+      // Contradictory letters (a typo, a mixed message): stop narrowing and keep what
+      // the earlier, more specific markers decided.
+      if (narrowed.length === 0) break;
+      candidates = narrowed;
     }
+    return candidates;
+  }
+
+  detectLanguage(text: string): string {
+    const cyrillic = this.cyrillicCandidates(text);
+    if (cyrillic) return cyrillic[0];
     if (/[äöüßÄÖÜ]/.test(text)) return 'German';
     if (/[ąćęłńśźżĄĆĘŁŃŚŹŻ]/.test(text)) return 'Polish';
 
@@ -120,6 +146,13 @@ export class PromptBuilder {
   ): string {
     // 1. Strongest signal: the language detected from the current message's
     //    script/unique characters (Cyrillic, German, Polish, clear FR/ES, …).
+    //    Cyrillic made only of letters several of ru/ua/be write is ambiguous: the UI
+    //    locale decides among those candidates, the preferred candidate only otherwise.
+    const cyrillic = this.cyrillicCandidates(userMessage);
+    if (cyrillic) {
+      const fromUiLang = this.localeToLanguageName(uiLanguage);
+      return fromUiLang && cyrillic.includes(fromUiLang) ? fromUiLang : cyrillic[0];
+    }
     const fromMessage = this.detectLanguage(userMessage);
     if (fromMessage !== 'English') return this.resolveVariant(fromMessage, uiLanguage);
 
