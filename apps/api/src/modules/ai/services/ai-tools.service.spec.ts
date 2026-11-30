@@ -51,6 +51,9 @@ function buildService(overrides: {
     executeUndoLastAction: jest.fn(),
     ...overrides.aiUndoTools,
   };
+  const aiReceiptTools = {
+    executeShowReceipt: jest.fn().mockResolvedValue({ actionType: 'show_receipt', success: true, data: { found: true } }),
+  };
   const cacheService = {
     get: jest.fn().mockResolvedValue(null),
     set: jest.fn().mockResolvedValue(undefined),
@@ -66,8 +69,9 @@ function buildService(overrides: {
     aiUndoTools as any,
     { executeSearchHelp: jest.fn() } as any,
     { executeShowChart: jest.fn().mockResolvedValue({ actionType: 'show_chart', success: true, data: { summary: 's', attachment: { kind: 'chart', request: { type: 'budgets', period: 'this_month' } } } }) } as any,
+    aiReceiptTools as any,
   );
-  return { svc, aiExpenseTools, aiBudgetTools, aiDebtGoalTools, aiShoppingTools, aiUndoTools, cacheService };
+  return { svc, aiReceiptTools, aiExpenseTools, aiBudgetTools, aiDebtGoalTools, aiShoppingTools, aiUndoTools, cacheService };
 }
 
 describe('AiToolsService.getToolDefinitions', () => {
@@ -96,6 +100,7 @@ describe('AiToolsService.getToolDefinitions', () => {
       'undo_last_action',
       'search_help',
       'show_chart',
+      'show_receipt',
     ]);
   });
 });
@@ -274,5 +279,17 @@ describe('AiToolsService show_chart', () => {
     expect(cacheService.get).not.toHaveBeenCalled();
     expect(cacheService.set).not.toHaveBeenCalled();
     expect((r.data as any).attachment).toBeDefined();
+  });
+});
+
+describe('AiToolsService show_receipt', () => {
+  it('routes to the receipt provider with the account, is a read, and bypasses the chat cache', async () => {
+    const { svc, aiReceiptTools, cacheService } = buildService();
+    const r = await svc.executeWithCache('show_receipt', { keyword: 'Lidl' }, 'a1', 'u1');
+    expect(aiReceiptTools.executeShowReceipt).toHaveBeenCalledWith({ keyword: 'Lidl' }, 'a1');
+    expect(r.success).toBe(true);
+    expect(svc.isWriteAction('show_receipt')).toBe(false);
+    expect(cacheService.get).not.toHaveBeenCalled();
+    expect(cacheService.set).not.toHaveBeenCalled();
   });
 });

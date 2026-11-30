@@ -119,6 +119,7 @@ the section you came for — it states what must not break and why. A missing se
   every server-side total and narration, `common/utils/fx.ts`, currency-aware caches
 - [chat-architecture](features/chat-architecture.md) — one chat turn end to end: service boundaries, the confirmation flow, the read cache, `UserContext`, language detection, endpoints
 - [goals](features/goals.md) — savings goals, the `update_goal_balance` tool, the contribution log
+- [chat-show-receipt](features/chat-show-receipt.md) — the `show_receipt` tool: a saved receipt as photos in the bots and a card in the app; encrypted accounts refused
 
 ### Bots
 - [bot-charts](features/bot-charts.md) — `/stats` and the `show_chart` chat tool: five branded PNG charts

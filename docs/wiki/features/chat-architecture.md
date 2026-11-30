@@ -287,3 +287,6 @@ A READ tool answering "how do I / where is" questions about the app from the hel
 
 ## Charts from chat
 The `show_chart` tool is offered only when `chat()` is called with `supportsChartAttachments` (bot handlers); it returns a summary plus an attachment and does not render. See [bot-charts](bot-charts.md).
+
+## Receipts from chat
+The `show_receipt` tool is offered on every channel; its result carries a `{ kind: 'receipt' }` attachment the bots send as photos, and the app renders a receipt card from `actionResult`. See [chat-show-receipt](chat-show-receipt.md).

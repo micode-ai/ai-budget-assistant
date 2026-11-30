@@ -5244,6 +5244,18 @@ Der Assistent nennt die Summe, aus wie vielen Belegen sie stammt und in welchen 
 
 Der Betrag stammt aus dem Rabatt auf Ihren **gescannten Belegen**, daher zählen auch Belege mit, die die App nicht in Kategorien aufteilen konnte. Manuell eingegebene Ausgaben und Bank-/Wise-Importe enthalten keinen Rabatt, und in einem vollständig verschlüsselten Konto kann der Assistent die Beträge überhaupt nicht lesen.
 
+## Einen Beleg anzeigen
+
+Bitten Sie den Assistenten, Ihnen einen früher gespeicherten Beleg zu zeigen:
+
+- „Zeig mir den Beleg“
+- „Zeig den Beleg von Lidl von gestern“
+- „Zeig den Beleg über 54,20“
+
+In der App erscheint der Beleg als Karte mit dem Foto, dem Geschäft, dem Datum und dem Betrag. Tippen Sie darauf, um die Ausgabe zu öffnen und jedes Foto im Vollbild zu sehen. In Telegram, WhatsApp und Slack sendet der Bot die Belegfotos selbst (ein langer Beleg kommt als mehrere Fotos, ein PDF als Datei).
+
+Ohne Angaben zeigt er Ihren neuesten Beleg. Nennen Sie das Geschäft, das Datum oder den Betrag, um einen anderen zu erhalten. Angezeigt werden können nur Ausgaben mit einem gescannten oder angehängten Belegfoto oder PDF. Bei einem verschlüsselten Konto kann der Assistent keine Belege lesen; öffnen Sie die Ausgabe dann in der App.
+
 ## Gesprächsverlauf
 
 Du kannst frühere KI-Gespräche jederzeit aufrufen:

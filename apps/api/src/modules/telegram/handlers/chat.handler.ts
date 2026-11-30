@@ -11,7 +11,8 @@ import { escapeHtml, markdownToTelegramHtml } from '../helpers/format-telegram';
 import { accountFooter, resolveAccountFromMessage, AccountInfo } from '../../../common/utils/bot-account';
 import { t } from '../helpers/i18n';
 import { ChartDeliveryService } from '../../charts/chart-delivery.service';
-import type { ChatChartAttachment } from '@budget/shared-types';
+import type { ChatAttachment } from '@budget/shared-types';
+import { ReceiptAttachmentService } from '../../ai/services/receipt-attachment.service';
 
 interface PendingActionData {
   conversationId: string;
@@ -43,6 +44,7 @@ export class ChatHandler {
     private readonly subscriptionsService: UsageTrackingService,
     private readonly cache: CacheService,
     private readonly chartDelivery: ChartDeliveryService,
+    private readonly receiptAttachments: ReceiptAttachmentService,
   ) {}
 
   async handleText(ctx: BotContext): Promise<void> {
@@ -119,7 +121,7 @@ export class ChatHandler {
       undefined,
       undefined,
       { supportsChartAttachments: true },
-    ) as { message: string; conversationId: string; pendingAction?: { id: string; displaySummary: string }; actionResult?: unknown; attachment?: ChatChartAttachment };
+    ) as { message: string; conversationId: string; pendingAction?: { id: string; displaySummary: string }; actionResult?: unknown; attachment?: ChatAttachment };
 
     // Persist conversation ID for continuity
     if (response.conversationId && response.conversationId !== conversationId) {
@@ -170,6 +172,34 @@ export class ChatHandler {
         response.attachment.request,
         ctx.userState!.language,
       );
+    } else if (response.attachment?.kind === 'receipt') {
+      await this.sendReceipt(ctx, effectiveAccountId, response.attachment.expenseId);
+    }
+  }
+
+  /** show_receipt: photos as one album (a single photo on its own), PDF/webp parts as documents. */
+  private async sendReceipt(ctx: BotContext, accountId: string, expenseId: string): Promise<void> {
+    const lang = ctx.userState?.language;
+    try {
+      const files = await this.receiptAttachments.loadFiles(accountId, expenseId);
+      if (files.length === 0) {
+        await ctx.reply(t('receiptNotAvailable', lang));
+        return;
+      }
+      const photos = files.filter((f) => f.isPhoto);
+      if (photos.length === 1) {
+        await ctx.replyWithPhoto({ source: photos[0].buffer, filename: photos[0].filename });
+      } else if (photos.length > 1) {
+        await ctx.replyWithMediaGroup(
+          photos.map((p) => ({ type: 'photo' as const, media: { source: p.buffer, filename: p.filename } })),
+        );
+      }
+      for (const doc of files.filter((f) => !f.isPhoto)) {
+        await ctx.replyWithDocument({ source: doc.buffer, filename: doc.filename });
+      }
+    } catch (error) {
+      this.logger.warn(`ChatHandler.sendReceipt failed: ${error instanceof Error ? error.message : error}`);
+      await ctx.reply(t('receiptNotAvailable', lang));
     }
   }
 

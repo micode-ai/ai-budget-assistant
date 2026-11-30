@@ -8,14 +8,15 @@ import { AiShoppingToolsService } from './ai-shopping-tools.service';
 import { AiUndoToolsService } from './ai-undo-tools.service';
 import { AiHelpToolsService } from './ai-help-tools.service';
 import { AiChartToolsService } from './ai-chart-tools.service';
+import { AiReceiptToolsService } from './ai-receipt-tools.service';
 import { AI_TOOL_DEFINITIONS, AI_WRITE_ACTION_TYPES } from './ai-tool-schemas';
 import type { ChatActionType, ChatActionResult } from '@budget/shared-types';
 
 /**
  * Thin dispatcher over the AI function-calling tools. The schemas live in
- * ai-tool-schemas.ts and the per-tool logic lives in seven domain provider services
+ * ai-tool-schemas.ts and the per-tool logic lives in eight domain provider services
  * (ai-expense-tools, ai-budget-tools, ai-debt-goal-tools, ai-shopping-tools,
- * ai-undo-tools, ai-help-tools, ai-chart-tools) — see tech-debt ai-tools-service-god-file for why this was split.
+ * ai-undo-tools, ai-help-tools, ai-chart-tools, ai-receipt-tools) — see tech-debt ai-tools-service-god-file for why this was split.
  * This class's public API (getToolDefinitions/isWriteAction/executeAction/
  * executeWithCache) is unchanged, so chat.service.ts needed no changes.
  */
@@ -32,6 +33,7 @@ export class AiToolsService {
     private readonly aiUndoTools: AiUndoToolsService,
     private readonly aiHelpTools: AiHelpToolsService,
     private readonly aiChartTools: AiChartToolsService,
+    private readonly aiReceiptTools: AiReceiptToolsService,
   ) {}
 
   getToolDefinitions(): OpenAI.Chat.Completions.ChatCompletionTool[] {
@@ -110,6 +112,8 @@ export class AiToolsService {
           return await this.aiHelpTools.executeSearchHelp(data);
         case 'show_chart':
           return await this.aiChartTools.executeShowChart(data);
+        case 'show_receipt':
+          return await this.aiReceiptTools.executeShowReceipt(data, accountId);
         default:
           return { actionType, success: false, errorMessage: 'Unknown action type' };
       }
@@ -130,7 +134,8 @@ export class AiToolsService {
     baseCurrency?: string,
   ): Promise<ChatActionResult> {
     // show_chart only validates a request (the render is cached by ChartsService), so the chat read cache is bypassed.
-    if (actionType === 'show_chart') {
+    // show_receipt is not cached either: a receipt attached a minute ago must show at once.
+    if (actionType === 'show_chart' || actionType === 'show_receipt') {
       return this.executeAction(actionType, args, accountId, userId, baseCurrency);
     }
     const cacheKey = accountId ? this.buildToolCacheKey(actionType, accountId, args, baseCurrency) : null;

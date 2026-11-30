@@ -52,7 +52,8 @@ export type ChatActionType =
   | 'get_discount_total'
   | 'undo_last_action'
   | 'search_help'
-  | 'show_chart';
+  | 'show_chart'
+  | 'show_receipt';
 
 export interface CreateExpenseActionData {
   amount: number;
@@ -225,12 +226,24 @@ export interface ChatChartAttachment {
   request: ChartRequest;
 }
 
+/**
+ * A stored receipt a chat reply asks the bot handler to send after the text
+ * (`show_receipt`). `expenseId` is the server PK; the bot loads part 1 and
+ * parts 2..N itself, scoped to the account the chat ran in.
+ */
+export interface ChatReceiptAttachment {
+  kind: 'receipt';
+  expenseId: string;
+}
+
+export type ChatAttachment = ChatChartAttachment | ChatReceiptAttachment;
+
 export interface ChatResponse {
   message: string;
   conversationId: string;
   pendingAction?: ChatPendingAction;
   actionResult?: ChatActionResult;
-  attachment?: ChatChartAttachment;
+  attachment?: ChatAttachment;
   suggestedActions?: Array<{
     type: 'set_budget' | 'view_chart' | 'add_expense';
     data: Record<string, unknown>;

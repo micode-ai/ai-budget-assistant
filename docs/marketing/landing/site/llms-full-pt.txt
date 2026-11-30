@@ -1898,6 +1898,18 @@ O assistente responde com o total, o número de talões de onde vem e as lojas q
 
 O valor vem do desconto impresso nos **talões digitalizados**, por isso também conta talões que a aplicação não conseguiu dividir por categorias. As despesas introduzidas manualmente e as importações do banco/Wise não têm valor de desconto e, numa conta totalmente encriptada, o assistente não consegue ler os montantes.
 
+## Mostrar um recibo
+
+Peça ao assistente para lhe mostrar um recibo que guardou antes:
+
+- «Mostra-me o recibo»
+- «Mostra o recibo do Lidl de ontem»
+- «Mostra o recibo de 54,20»
+
+Na aplicação, o recibo aparece como um cartão com a fotografia, a loja, a data e o valor. Toque nele para abrir a despesa e ver cada fotografia em ecrã inteiro. No Telegram, WhatsApp e Slack, o bot envia as próprias fotografias do recibo (um recibo comprido chega em várias fotografias e um PDF como ficheiro).
+
+Sem detalhes, mostra o seu recibo mais recente. Indique a loja, a data ou o valor para obter outro. Só é possível mostrar despesas com uma fotografia ou um PDF do recibo digitalizado ou anexado. Numa conta encriptada, o assistente não consegue ler recibos; abra a despesa na aplicação.
+
 ## Histórico de conversas
 
 Pode consultar e reabrir conversas anteriores com a IA a qualquer momento:

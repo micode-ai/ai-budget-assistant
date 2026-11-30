@@ -4679,6 +4679,18 @@ De assistent noemt het totaal, uit hoeveel bonnen het komt en in welke winkels j
 
 Het bedrag komt van de korting op je **gescande bonnen**, dus ook bonnen die de app niet in categorieën kon opsplitsen tellen mee. Handmatig ingevoerde uitgaven en bank-/Wise-imports hebben geen kortingsbedrag, en op een volledig versleutelde account kan de assistent de bedragen helemaal niet lezen.
 
+## Een bonnetje tonen
+
+Vraag de assistent om een bonnetje te tonen dat je eerder hebt opgeslagen:
+
+- "Laat me het bonnetje zien"
+- "Laat het bonnetje van de Lidl van gisteren zien"
+- "Laat het bonnetje van 54,20 zien"
+
+In de app verschijnt het bonnetje als kaart met de foto, de winkel, de datum en het bedrag. Tik erop om de uitgave te openen en elke foto schermvullend te bekijken. In Telegram, WhatsApp en Slack stuurt de bot de foto's van het bonnetje zelf (een lang bonnetje komt als meerdere foto's, een pdf als bestand).
+
+Zonder details toont hij je nieuwste bonnetje. Noem de winkel, de datum of het bedrag om een ander te krijgen. Alleen uitgaven met een gescande of bijgevoegde foto of pdf van het bonnetje kunnen worden getoond. Bij een versleuteld account kan de assistent geen bonnetjes lezen; open de uitgave dan in de app.
+
 ## Gespreksgeschiedenis
 
 Je kunt eerdere AI-gesprekken op elk moment doorbladeren en heropenen:

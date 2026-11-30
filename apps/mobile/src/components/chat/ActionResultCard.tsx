@@ -18,6 +18,7 @@ import { BudgetStatusResult } from './results/BudgetStatusResult';
 import { CategoryBreakdownResult } from './results/CategoryBreakdownResult';
 import { AffordabilityResult } from './results/AffordabilityResult';
 import { CreateSuccessResult } from './results/CreateSuccessResult';
+import { ReceiptResult } from './results/ReceiptResult';
 
 interface ActionResultCardProps {
   actionResult: ChatActionResult;
@@ -84,6 +85,8 @@ export function ActionResultCard({ actionResult, desktop = false }: ActionResult
       return <HelpSourcesResult data={data} />;
     case 'undo_last_action':
       return <UndoResult data={data} />;
+    case 'show_receipt':
+      return <ReceiptResult data={data} desktop={desktop} />;
     default:
       return null;
   }

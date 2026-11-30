@@ -90,6 +90,18 @@ O assistente responde com o total, de quantos recibos ele veio e as lojas que de
 
 O valor vem do desconto impresso nos seus **recibos escaneados**, então também conta recibos que o app não conseguiu dividir em categorias. Despesas digitadas manualmente e importações do banco/Wise não têm valor de desconto e, em uma conta totalmente criptografada, o assistente não consegue ler os valores.
 
+## Mostrar um recibo
+
+Peça ao assistente para mostrar um recibo que você salvou antes:
+
+- "Me mostra o recibo"
+- "Mostra o recibo do Lidl de ontem"
+- "Mostra o recibo de 54,20"
+
+No app, o recibo aparece como um card com a foto, a loja, a data e o valor. Toque nele para abrir a despesa e ver cada foto em tela cheia. No Telegram, WhatsApp e Slack, o bot envia as próprias fotos do recibo (um recibo comprido chega em várias fotos e um PDF como arquivo).
+
+Sem detalhes, ele mostra seu recibo mais recente. Informe a loja, a data ou o valor para ver outro. Só é possível mostrar despesas com uma foto ou um PDF do recibo escaneado ou anexado. Em uma conta criptografada, o assistente não consegue ler recibos; abra a despesa no app.
+
 ## Histórico de conversas
 
 Você pode navegar pelas conversas anteriores com a IA e reabri-las a qualquer momento:

@@ -174,6 +174,17 @@ export class WhatsAppClientService {
     });
   }
 
+  /** Sends a previously-uploaded media file (see `uploadMedia`) as a document (PDF, webp receipt). */
+  async sendDocument(to: string, mediaId: string, filename: string, caption = ''): Promise<string | undefined> {
+    if (!this.isConfigured()) return undefined;
+    return this.post({
+      messaging_product: 'whatsapp',
+      to: this.normalize(to),
+      type: 'document',
+      document: { id: mediaId, filename, ...(caption ? { caption: caption.slice(0, 1024) } : {}) },
+    });
+  }
+
   /**
    * Sends an approved template message with a single quick-reply button —
    * the only message type Meta allows once the 24h customer-service window

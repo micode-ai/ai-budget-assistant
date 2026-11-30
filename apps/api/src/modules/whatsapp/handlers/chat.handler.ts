@@ -10,7 +10,8 @@ import { markdownToWhatsApp } from '../helpers/format-whatsapp';
 import { accountFooter, resolveAccountFromMessage, AccountInfo } from '../../../common/utils/bot-account';
 import { t } from '../helpers/i18n';
 import { ChartDeliveryService } from '../../charts/chart-delivery.service';
-import type { ChatChartAttachment } from '@budget/shared-types';
+import type { ChatAttachment } from '@budget/shared-types';
+import { ReceiptAttachmentService } from '../../ai/services/receipt-attachment.service';
 import { WhatsAppUserState, WA_REDIS } from '../types';
 
 @Injectable()
@@ -25,6 +26,7 @@ export class ChatHandler {
     private readonly whatsAppClient: WhatsAppClientService,
     @Inject(WA_REDIS) private readonly redis: Redis,
     private readonly chartDelivery: ChartDeliveryService,
+    private readonly receiptAttachments: ReceiptAttachmentService,
   ) {}
 
   async handleText(text: string, userState: WhatsAppUserState): Promise<void> {
@@ -84,7 +86,7 @@ export class ChatHandler {
         conversationId: string;
         pendingAction?: { id: string; displaySummary: string };
         actionResult?: unknown;
-        attachment?: ChatChartAttachment;
+        attachment?: ChatAttachment;
       };
 
       // Persist conversation ID for continuity
@@ -122,6 +124,8 @@ export class ChatHandler {
 
       if (response.attachment?.kind === 'chart') {
         await this.chartDelivery.deliver('whatsapp', waPhoneNumber, userId, effectiveAccountId, response.attachment.request, language);
+      } else if (response.attachment?.kind === 'receipt') {
+        await this.sendReceipt(waPhoneNumber, effectiveAccountId, response.attachment.expenseId, language);
       }
     } catch (error) {
       this.logger.error(`Error in ChatHandler.handleText: ${error}`);
@@ -224,6 +228,25 @@ export class ChatHandler {
         userState.waPhoneNumber,
         t('somethingWrong', userState.language),
       );
+    }
+  }
+
+  /** show_receipt: each part as its own image (WhatsApp has no albums), PDF/webp as a document. */
+  private async sendReceipt(to: string, accountId: string, expenseId: string, language: string): Promise<void> {
+    try {
+      const files = await this.receiptAttachments.loadFiles(accountId, expenseId);
+      if (files.length === 0) {
+        await this.whatsAppClient.sendText(to, t('receiptNotAvailable', language));
+        return;
+      }
+      for (const f of files) {
+        const mediaId = await this.whatsAppClient.uploadMedia(f.buffer, f.mimeType, f.filename);
+        if (f.isPhoto) await this.whatsAppClient.sendImage(to, mediaId, '');
+        else await this.whatsAppClient.sendDocument(to, mediaId, f.filename);
+      }
+    } catch (error) {
+      this.logger.warn(`ChatHandler.sendReceipt failed: ${error instanceof Error ? error.message : error}`);
+      await this.whatsAppClient.sendText(to, t('receiptNotAvailable', language));
     }
   }
 }

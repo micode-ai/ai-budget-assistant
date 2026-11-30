@@ -1336,6 +1336,18 @@ The assistant answers with the total, how many receipts it came from, and the sh
 
 The figure comes from the discount printed on your **scanned receipts**, so it also counts receipts the app could not split into categories. Manually typed expenses and bank/Wise imports carry no discount figure, and on a fully encrypted account the assistant cannot read the amounts at all.
 
+## Showing a Receipt
+
+Ask the assistant to show you a receipt you saved earlier:
+
+- "Show me the receipt"
+- "Show the receipt from Lidl yesterday"
+- "Show the receipt for 54.20"
+
+In the app the receipt appears as a card with the photo, the shop, the date and the amount. Tap it to open the expense and see every photo full-screen. In Telegram, WhatsApp and Slack the bot sends the receipt photos themselves (a long receipt comes as several photos, a PDF as a file).
+
+Without details it shows your newest receipt. Name the shop, the date or the amount to get a different one. Only expenses with a scanned or attached receipt photo or PDF can be shown. On an encrypted account the assistant cannot read receipts; open the expense in the app instead.
+
 ## Conversation History
 
 You can browse and reopen previous AI conversations at any time:
@@ -7020,6 +7032,18 @@ iOS, Android, Web
 
 Сумма берётся из скидки, напечатанной на **отсканированных чеках**, поэтому учитываются и те чеки, которые приложение не смогло разбить по категориям. У расходов, введённых вручную, и у импортов из банка или Wise суммы скидки нет, а на полностью зашифрованном аккаунте ассистент вообще не может прочитать суммы.
 
+## Показать чек
+
+Попросите ассистента показать чек, который вы сохранили раньше:
+
+- «Покажи чек»
+- «Покажи чек из Lidl за вчера»
+- «Покажи чек на 54,20»
+
+В приложении чек появляется карточкой с фото, магазином, датой и суммой. Нажмите на неё, чтобы открыть расход и посмотреть каждое фото на весь экран. В Telegram, WhatsApp и Slack бот присылает сами фото чека (длинный чек приходит несколькими фото, PDF — файлом).
+
+Без уточнений показывается самый свежий чек. Назовите магазин, дату или сумму, чтобы получить другой. Показать можно только расходы с отсканированным или прикреплённым фото или PDF чека. На зашифрованном счёте ассистент не может читать чеки — откройте расход в приложении.
+
 ## История разговоров
 
 Вы можете просматривать и возвращаться к предыдущим разговорам с ИИ в любое время:
@@ -12682,6 +12706,18 @@ iOS, Android, Web
 
 Сума береться зі знижки, надрукованої на **відсканованих чеках**, тому враховуються й ті чеки, які застосунок не зміг розбити за категоріями. У витратах, введених уручну, і в імпортах з банку чи Wise суми знижки немає, а на повністю зашифрованому акаунті асистент узагалі не може прочитати суми.
 
+## Показати чек
+
+Попросіть асистента показати чек, який ви зберегли раніше:
+
+- «Покажи чек»
+- «Покажи чек з Lidl за вчора»
+- «Покажи чек на 54,20»
+
+У застосунку чек з'являється карткою з фото, магазином, датою та сумою. Натисніть на неї, щоб відкрити витрату й переглянути кожне фото на весь екран. У Telegram, WhatsApp і Slack бот надсилає самі фото чека (довгий чек надходить кількома фото, PDF — файлом).
+
+Без уточнень показується найновіший чек. Назвіть магазин, дату чи суму, щоб отримати інший. Показати можна лише витрати з відсканованим або прикріпленим фото чи PDF чека. На зашифрованому рахунку асистент не може читати чеки — відкрийте витрату в застосунку.
+
 ## Історія розмов
 
 Ви можете переглядати та повертатися до попередніх розмов з ШІ у будь-який час:
@@ -18292,6 +18328,18 @@ Asystent podaje sumę, z ilu paragonów pochodzi i w których sklepach zaoszczę
 
 Kwota pochodzi z rabatu wydrukowanego na **zeskanowanych paragonach**, więc liczy też paragony, których aplikacja nie podzieliła na kategorie. Ręcznie wpisane wydatki oraz importy bankowe czy z Wise nie mają kwoty rabatu, a na koncie w pełni zaszyfrowanym asystent w ogóle nie odczyta kwot.
 
+## Pokazanie paragonu
+
+Poproś asystenta, aby pokazał paragon zapisany wcześniej:
+
+- „Pokaż paragon”
+- „Pokaż paragon z Lidla z wczoraj”
+- „Pokaż paragon na 54,20”
+
+W aplikacji paragon pojawia się jako karta ze zdjęciem, sklepem, datą i kwotą. Dotknij jej, aby otworzyć wydatek i zobaczyć każde zdjęcie na pełnym ekranie. W Telegramie, WhatsAppie i Slacku bot wysyła same zdjęcia paragonu (długi paragon przychodzi jako kilka zdjęć, PDF jako plik).
+
+Bez szczegółów pokazuje najnowszy paragon. Podaj sklep, datę lub kwotę, aby zobaczyć inny. Można pokazać tylko wydatki ze zeskanowanym lub dołączonym zdjęciem albo PDF-em paragonu. Na zaszyfrowanym koncie asystent nie może czytać paragonów — otwórz wtedy wydatek w aplikacji.
+
 ## Historia rozmów
 
 Możesz przeglądać i wznawiać poprzednie rozmowy z AI w dowolnym momencie:
@@ -23898,6 +23946,18 @@ Der Assistent nennt die Summe, aus wie vielen Belegen sie stammt und in welchen 
 
 Der Betrag stammt aus dem Rabatt auf Ihren **gescannten Belegen**, daher zählen auch Belege mit, die die App nicht in Kategorien aufteilen konnte. Manuell eingegebene Ausgaben und Bank-/Wise-Importe enthalten keinen Rabatt, und in einem vollständig verschlüsselten Konto kann der Assistent die Beträge überhaupt nicht lesen.
 
+## Einen Beleg anzeigen
+
+Bitten Sie den Assistenten, Ihnen einen früher gespeicherten Beleg zu zeigen:
+
+- „Zeig mir den Beleg“
+- „Zeig den Beleg von Lidl von gestern“
+- „Zeig den Beleg über 54,20“
+
+In der App erscheint der Beleg als Karte mit dem Foto, dem Geschäft, dem Datum und dem Betrag. Tippen Sie darauf, um die Ausgabe zu öffnen und jedes Foto im Vollbild zu sehen. In Telegram, WhatsApp und Slack sendet der Bot die Belegfotos selbst (ein langer Beleg kommt als mehrere Fotos, ein PDF als Datei).
+
+Ohne Angaben zeigt er Ihren neuesten Beleg. Nennen Sie das Geschäft, das Datum oder den Betrag, um einen anderen zu erhalten. Angezeigt werden können nur Ausgaben mit einem gescannten oder angehängten Belegfoto oder PDF. Bei einem verschlüsselten Konto kann der Assistent keine Belege lesen; öffnen Sie die Ausgabe dann in der App.
+
 ## Gesprächsverlauf
 
 Du kannst frühere KI-Gespräche jederzeit aufrufen:
@@ -29479,6 +29539,18 @@ El asistente indica el total, de cuántos recibos procede y en qué tiendas has 
 
 La cifra proviene del descuento impreso en tus **recibos escaneados**, así que también cuenta los recibos que la aplicación no pudo dividir en categorías. Los gastos escritos a mano y las importaciones bancarias o de Wise no llevan cifra de descuento, y en una cuenta totalmente cifrada el asistente no puede leer los importes.
 
+## Mostrar un recibo
+
+Pide al asistente que te muestre un recibo que guardaste antes:
+
+- «Muéstrame el recibo»
+- «Muestra el recibo de Lidl de ayer»
+- «Muestra el recibo de 54,20»
+
+En la app el recibo aparece como una tarjeta con la foto, la tienda, la fecha y el importe. Tócala para abrir el gasto y ver cada foto a pantalla completa. En Telegram, WhatsApp y Slack el bot envía las propias fotos del recibo (un recibo largo llega en varias fotos y un PDF como archivo).
+
+Sin detalles muestra tu recibo más reciente. Indica la tienda, la fecha o el importe para ver otro. Solo se pueden mostrar gastos con una foto o un PDF del recibo escaneado o adjunto. En una cuenta cifrada el asistente no puede leer los recibos; abre el gasto en la app.
+
 ## Historial de conversaciones
 
 Puedes explorar y reabrir conversaciones anteriores en cualquier momento:
@@ -35049,6 +35121,18 @@ L'assistant donne le total, le nombre de tickets concernés et les magasins où 
 
 Le montant provient de la réduction imprimée sur vos **tickets scannés**, donc les tickets que l'application n'a pas pu répartir en catégories comptent aussi. Les dépenses saisies à la main et les imports bancaires ou Wise ne comportent pas de réduction, et sur un compte entièrement chiffré, l'assistant ne peut pas lire les montants.
 
+## Afficher un ticket
+
+Demandez à l'assistant de vous montrer un ticket enregistré auparavant :
+
+- « Montre-moi le ticket »
+- « Montre le ticket de Lidl d'hier »
+- « Montre le ticket de 54,20 »
+
+Dans l'application, le ticket apparaît sous forme de carte avec la photo, le magasin, la date et le montant. Touchez-la pour ouvrir la dépense et voir chaque photo en plein écran. Dans Telegram, WhatsApp et Slack, le bot envoie les photos du ticket elles-mêmes (un long ticket arrive en plusieurs photos, un PDF en fichier).
+
+Sans précision, il affiche votre ticket le plus récent. Indiquez le magasin, la date ou le montant pour en obtenir un autre. Seules les dépenses avec une photo ou un PDF de ticket scanné ou joint peuvent être affichées. Sur un compte chiffré, l'assistant ne peut pas lire les tickets ; ouvrez alors la dépense dans l'application.
+
 ## Historique des conversations
 
 Vous pouvez parcourir et rouvrir des conversations précédentes à tout moment :
@@ -40617,6 +40701,18 @@ iOS, Android, Web
 
 Сума бярэцца са зніжкі, надрукаванай на **адсканаваных чэках**, таму ўлічваюцца і тыя чэкі, якія дадатак не змог разбіць па катэгорыях. У выдаткаў, уведзеных уручную, і ў імпартах з банка ці Wise сумы зніжкі няма, а на цалкам зашыфраваным акаўнце асістэнт зусім не можа прачытаць сумы.
 
+## Паказаць чэк
+
+Папрасіце асістэнта паказаць чэк, які вы захавалі раней:
+
+- «Пакажы чэк»
+- «Пакажы чэк з Lidl за ўчора»
+- «Пакажы чэк на 54,20»
+
+У праграме чэк з'яўляецца карткай з фота, крамай, датай і сумай. Націсніце на яе, каб адкрыць выдатак і паглядзець кожнае фота на ўвесь экран. У Telegram, WhatsApp і Slack бот дасылае самі фота чэка (доўгі чэк прыходзіць некалькімі фота, PDF — файлам).
+
+Без удакладненняў паказваецца самы свежы чэк. Назавіце краму, дату ці суму, каб атрымаць іншы. Паказаць можна толькі выдаткі з адсканаваным або прымацаваным фота ці PDF чэка. На зашыфраваным рахунку асістэнт не можа чытаць чэкі — адкрыйце выдатак у праграме.
+
 ## Гісторыя размоў
 
 Вы можаце праглядаць і вяртацца да папярэдніх размоў з ШІ у любы момант:
@@ -46148,6 +46244,18 @@ Veel winkels trekken korting direct van het bonnetje af. Je kunt de assistent vr
 De assistent noemt het totaal, uit hoeveel bonnen het komt en in welke winkels je het meest hebt bespaard. Vraag het in je eigen woorden — de plaatselijke term werkt in elke taal die de app ondersteunt (korting, rabat, Rabatt, réduction, discount). Noem je geen periode, dan wordt je hele geschiedenis meegenomen.
 
 Het bedrag komt van de korting op je **gescande bonnen**, dus ook bonnen die de app niet in categorieën kon opsplitsen tellen mee. Handmatig ingevoerde uitgaven en bank-/Wise-imports hebben geen kortingsbedrag, en op een volledig versleutelde account kan de assistent de bedragen helemaal niet lezen.
+
+## Een bonnetje tonen
+
+Vraag de assistent om een bonnetje te tonen dat je eerder hebt opgeslagen:
+
+- "Laat me het bonnetje zien"
+- "Laat het bonnetje van de Lidl van gisteren zien"
+- "Laat het bonnetje van 54,20 zien"
+
+In de app verschijnt het bonnetje als kaart met de foto, de winkel, de datum en het bedrag. Tik erop om de uitgave te openen en elke foto schermvullend te bekijken. In Telegram, WhatsApp en Slack stuurt de bot de foto's van het bonnetje zelf (een lang bonnetje komt als meerdere foto's, een pdf als bestand).
+
+Zonder details toont hij je nieuwste bonnetje. Noem de winkel, de datum of het bedrag om een ander te krijgen. Alleen uitgaven met een gescande of bijgevoegde foto of pdf van het bonnetje kunnen worden getoond. Bij een versleuteld account kan de assistent geen bonnetjes lezen; open de uitgave dan in de app.
 
 ## Gespreksgeschiedenis
 
@@ -51807,6 +51915,18 @@ Pode perguntar ao assistente quanto recebeu em descontos nas suas compras:
 O assistente responde com o total, o número de talões de onde vem e as lojas que lhe deram os maiores descontos. Pergunte por palavras suas — o termo local funciona em todos os idiomas suportados pela aplicação (rabat, Rabatt, korting, réduction, descuento, discount). Se não indicar um período, a resposta abrange todo o histórico.
 
 O valor vem do desconto impresso nos **talões digitalizados**, por isso também conta talões que a aplicação não conseguiu dividir por categorias. As despesas introduzidas manualmente e as importações do banco/Wise não têm valor de desconto e, numa conta totalmente encriptada, o assistente não consegue ler os montantes.
+
+## Mostrar um recibo
+
+Peça ao assistente para lhe mostrar um recibo que guardou antes:
+
+- «Mostra-me o recibo»
+- «Mostra o recibo do Lidl de ontem»
+- «Mostra o recibo de 54,20»
+
+Na aplicação, o recibo aparece como um cartão com a fotografia, a loja, a data e o valor. Toque nele para abrir a despesa e ver cada fotografia em ecrã inteiro. No Telegram, WhatsApp e Slack, o bot envia as próprias fotografias do recibo (um recibo comprido chega em várias fotografias e um PDF como ficheiro).
+
+Sem detalhes, mostra o seu recibo mais recente. Indique a loja, a data ou o valor para obter outro. Só é possível mostrar despesas com uma fotografia ou um PDF do recibo digitalizado ou anexado. Numa conta encriptada, o assistente não consegue ler recibos; abra a despesa na aplicação.
 
 ## Histórico de conversas
 
@@ -57492,6 +57612,18 @@ Você pode perguntar ao assistente quanto recebeu de desconto nas suas compras:
 O assistente responde com o total, de quantos recibos ele veio e as lojas que deram os maiores descontos. Pergunte do seu jeito — o termo local funciona em todos os idiomas que o app suporta (rabat, Rabatt, korting, réduction, descuento, discount). Se você não mencionar um período, a resposta cobre todo o seu histórico.
 
 O valor vem do desconto impresso nos seus **recibos escaneados**, então também conta recibos que o app não conseguiu dividir em categorias. Despesas digitadas manualmente e importações do banco/Wise não têm valor de desconto e, em uma conta totalmente criptografada, o assistente não consegue ler os valores.
+
+## Mostrar um recibo
+
+Peça ao assistente para mostrar um recibo que você salvou antes:
+
+- "Me mostra o recibo"
+- "Mostra o recibo do Lidl de ontem"
+- "Mostra o recibo de 54,20"
+
+No app, o recibo aparece como um card com a foto, a loja, a data e o valor. Toque nele para abrir a despesa e ver cada foto em tela cheia. No Telegram, WhatsApp e Slack, o bot envia as próprias fotos do recibo (um recibo comprido chega em várias fotos e um PDF como arquivo).
+
+Sem detalhes, ele mostra seu recibo mais recente. Informe a loja, a data ou o valor para ver outro. Só é possível mostrar despesas com uma foto ou um PDF do recibo escaneado ou anexado. Em uma conta criptografada, o assistente não consegue ler recibos; abra a despesa no app.
 
 ## Histórico de conversas
 

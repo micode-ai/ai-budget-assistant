@@ -21,7 +21,7 @@ function setup(memberships: { id: string; name: string }[]) {
     get: jest.fn(async (k: string) => store.get(k)),
     del: jest.fn(),
   };
-  const handler = new ChatHandler(chatService, linkService, prisma, subs, cache, { deliver: jest.fn() } as any);
+  const handler = new ChatHandler(chatService, linkService, prisma, subs, cache, { deliver: jest.fn() } as any, { loadFiles: jest.fn() } as any);
   const ctx: any = {
     userState: {
       userId: 'u1',

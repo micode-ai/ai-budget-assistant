@@ -12,7 +12,7 @@ describe('WhatsApp chat handler — chart attachment', () => {
     const client: any = { sendText: jest.fn(async () => { order.push('text'); }), sendButtons: jest.fn() };
     const redis: any = { set: jest.fn() };
     const delivery: any = { deliver: jest.fn(async () => { order.push('chart'); }) };
-    const handler = new ChatHandler(chatService, link, prisma, subs, client, redis, delivery);
+    const handler = new ChatHandler(chatService, link, prisma, subs, client, redis, delivery, { loadFiles: jest.fn() } as any);
     const state: any = { userId: 'u1', accountId: 'a', conversationId: 'c', waPhoneNumber: '4850', language: 'pl', accountName: 'Home' };
     return { handler, state, delivery, order, chatService };
   }

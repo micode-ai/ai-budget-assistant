@@ -90,6 +90,18 @@ El asistente indica el total, de cuántos recibos procede y en qué tiendas has 
 
 La cifra proviene del descuento impreso en tus **recibos escaneados**, así que también cuenta los recibos que la aplicación no pudo dividir en categorías. Los gastos escritos a mano y las importaciones bancarias o de Wise no llevan cifra de descuento, y en una cuenta totalmente cifrada el asistente no puede leer los importes.
 
+## Mostrar un recibo
+
+Pide al asistente que te muestre un recibo que guardaste antes:
+
+- «Muéstrame el recibo»
+- «Muestra el recibo de Lidl de ayer»
+- «Muestra el recibo de 54,20»
+
+En la app el recibo aparece como una tarjeta con la foto, la tienda, la fecha y el importe. Tócala para abrir el gasto y ver cada foto a pantalla completa. En Telegram, WhatsApp y Slack el bot envía las propias fotos del recibo (un recibo largo llega en varias fotos y un PDF como archivo).
+
+Sin detalles muestra tu recibo más reciente. Indica la tienda, la fecha o el importe para ver otro. Solo se pueden mostrar gastos con una foto o un PDF del recibo escaneado o adjunto. En una cuenta cifrada el asistente no puede leer los recibos; abre el gasto en la app.
+
 ## Historial de conversaciones
 
 Puedes explorar y reabrir conversaciones anteriores en cualquier momento:

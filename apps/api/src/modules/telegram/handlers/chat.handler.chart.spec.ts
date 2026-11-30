@@ -15,7 +15,7 @@ function setup(response: any) {
     chat: { id: 555 },
     reply: jest.fn(async () => { order.push('text'); }),
   };
-  const handler = new ChatHandler(chatService, linkService, prisma, subs, cache, delivery);
+  const handler = new ChatHandler(chatService, linkService, prisma, subs, cache, delivery, { loadFiles: jest.fn() } as any);
   return { handler, ctx, delivery, order, chatService };
 }
 

@@ -90,6 +90,18 @@ Asystent podaje sumę, z ilu paragonów pochodzi i w których sklepach zaoszczę
 
 Kwota pochodzi z rabatu wydrukowanego na **zeskanowanych paragonach**, więc liczy też paragony, których aplikacja nie podzieliła na kategorie. Ręcznie wpisane wydatki oraz importy bankowe czy z Wise nie mają kwoty rabatu, a na koncie w pełni zaszyfrowanym asystent w ogóle nie odczyta kwot.
 
+## Pokazanie paragonu
+
+Poproś asystenta, aby pokazał paragon zapisany wcześniej:
+
+- „Pokaż paragon”
+- „Pokaż paragon z Lidla z wczoraj”
+- „Pokaż paragon na 54,20”
+
+W aplikacji paragon pojawia się jako karta ze zdjęciem, sklepem, datą i kwotą. Dotknij jej, aby otworzyć wydatek i zobaczyć każde zdjęcie na pełnym ekranie. W Telegramie, WhatsAppie i Slacku bot wysyła same zdjęcia paragonu (długi paragon przychodzi jako kilka zdjęć, PDF jako plik).
+
+Bez szczegółów pokazuje najnowszy paragon. Podaj sklep, datę lub kwotę, aby zobaczyć inny. Można pokazać tylko wydatki ze zeskanowanym lub dołączonym zdjęciem albo PDF-em paragonu. Na zaszyfrowanym koncie asystent nie może czytać paragonów — otwórz wtedy wydatek w aplikacji.
+
 ## Historia rozmów
 
 Możesz przeglądać i wznawiać poprzednie rozmowy z AI w dowolnym momencie:

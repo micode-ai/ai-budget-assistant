@@ -90,6 +90,18 @@ L'assistant donne le total, le nombre de tickets concernés et les magasins où 
 
 Le montant provient de la réduction imprimée sur vos **tickets scannés**, donc les tickets que l'application n'a pas pu répartir en catégories comptent aussi. Les dépenses saisies à la main et les imports bancaires ou Wise ne comportent pas de réduction, et sur un compte entièrement chiffré, l'assistant ne peut pas lire les montants.
 
+## Afficher un ticket
+
+Demandez à l'assistant de vous montrer un ticket enregistré auparavant :
+
+- « Montre-moi le ticket »
+- « Montre le ticket de Lidl d'hier »
+- « Montre le ticket de 54,20 »
+
+Dans l'application, le ticket apparaît sous forme de carte avec la photo, le magasin, la date et le montant. Touchez-la pour ouvrir la dépense et voir chaque photo en plein écran. Dans Telegram, WhatsApp et Slack, le bot envoie les photos du ticket elles-mêmes (un long ticket arrive en plusieurs photos, un PDF en fichier).
+
+Sans précision, il affiche votre ticket le plus récent. Indiquez le magasin, la date ou le montant pour en obtenir un autre. Seules les dépenses avec une photo ou un PDF de ticket scanné ou joint peuvent être affichées. Sur un compte chiffré, l'assistant ne peut pas lire les tickets ; ouvrez alors la dépense dans l'application.
+
 ## Historique des conversations
 
 Vous pouvez parcourir et rouvrir des conversations précédentes à tout moment :

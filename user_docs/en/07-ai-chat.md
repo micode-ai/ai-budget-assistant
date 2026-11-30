@@ -90,6 +90,18 @@ The assistant answers with the total, how many receipts it came from, and the sh
 
 The figure comes from the discount printed on your **scanned receipts**, so it also counts receipts the app could not split into categories. Manually typed expenses and bank/Wise imports carry no discount figure, and on a fully encrypted account the assistant cannot read the amounts at all.
 
+## Showing a Receipt
+
+Ask the assistant to show you a receipt you saved earlier:
+
+- "Show me the receipt"
+- "Show the receipt from Lidl yesterday"
+- "Show the receipt for 54.20"
+
+In the app the receipt appears as a card with the photo, the shop, the date and the amount. Tap it to open the expense and see every photo full-screen. In Telegram, WhatsApp and Slack the bot sends the receipt photos themselves (a long receipt comes as several photos, a PDF as a file).
+
+Without details it shows your newest receipt. Name the shop, the date or the amount to get a different one. Only expenses with a scanned or attached receipt photo or PDF can be shown. On an encrypted account the assistant cannot read receipts; open the expense in the app instead.
+
 ## Conversation History
 
 You can browse and reopen previous AI conversations at any time:

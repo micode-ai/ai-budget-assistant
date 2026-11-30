@@ -343,6 +343,25 @@ export const AI_TOOL_DEFINITIONS: OpenAI.Chat.Completions.ChatCompletionTool[] =
       },
     },
   },
+  {
+    type: 'function',
+    function: {
+      name: 'show_receipt',
+      description:
+        'Show the user the PHOTO (or PDF) of a saved receipt. You CAN show receipts: the file is sent right after your reply (a photo in Telegram/WhatsApp/Slack, a receipt card in the app). Use whenever the user asks to see/show/open/send a receipt or its photo ("покажи чек", "покажи чек из Бедронки за вчера", "pokaż paragon z Lidla", "show me the receipt for 54.20"). With no arguments it shows the newest saved receipt. Narrow with `keyword` (store, merchant or a product on the receipt), `date` (one day) or `startDate`/`endDate`, and `amount`. Pass the store name the way it is printed on receipts in Latin script (Бедронка -> "Biedronka", Лидл -> "Lidl", Жабка -> "Zabka"), and a product as the user wrote it. Read-only. Describe the receipt only with the merchant, date and amount from the result; if `found` is false, relay `summary`.',
+      parameters: {
+        type: 'object',
+        properties: {
+          keyword: { type: 'string', description: 'Store/merchant name (Latin spelling as printed) or a product on the receipt.' },
+          date: { type: 'string', description: 'YYYY-MM-DD — the receipt day ("yesterday" -> resolve to a date).' },
+          startDate: { type: 'string', description: 'YYYY-MM-DD — start of a range, when the user names a period instead of a day.' },
+          endDate: { type: 'string', description: 'YYYY-MM-DD — end of that range.' },
+          amount: { type: 'number', description: 'The receipt total, when the user names it.' },
+        },
+        required: [],
+      },
+    },
+  },
 ];
 
 /**

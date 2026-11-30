@@ -27,6 +27,8 @@ import { AiDebtGoalToolsService } from './services/ai-debt-goal-tools.service';
 import { AiShoppingToolsService } from './services/ai-shopping-tools.service';
 import { AiHelpToolsService } from './services/ai-help-tools.service';
 import { AiChartToolsService } from './services/ai-chart-tools.service';
+import { AiReceiptToolsService } from './services/ai-receipt-tools.service';
+import { ReceiptAttachmentService } from './services/receipt-attachment.service';
 import { AiUndoToolsService } from './services/ai-undo-tools.service';
 import { PromptBuilder } from './services/prompt-builder.service';
 import { EmbeddingModule } from './embedding.module';
@@ -76,6 +78,8 @@ import { ReceiptRescanAdminController } from './receipt-rescan.admin.controller'
     AiShoppingToolsService,
     AiHelpToolsService,
     AiChartToolsService,
+    AiReceiptToolsService,
+    ReceiptAttachmentService,
     AiUndoToolsService,
     PromptBuilder,
     ReceiptRescanService,
@@ -92,6 +96,7 @@ import { ReceiptRescanAdminController } from './receipt-rescan.admin.controller'
     GoalPlannerService,
     CategorizeBotService,
     ChatActionRecorderService,
+    ReceiptAttachmentService,
   ],
 })
 export class AiModule {}

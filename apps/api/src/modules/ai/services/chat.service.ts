@@ -20,7 +20,7 @@ import {
   type FilterExpense,
 } from '../utils/semantic-filter';
 import { logCacheUsage } from '../utils/log-cache-usage';
-import type { ChatActionType, ChatChartAttachment } from '@budget/shared-types';
+import type { ChatActionType, ChatAttachment } from '@budget/shared-types';
 import { withFinancialMonthDefault } from '../utils/financial-month-args';
 
 interface ChatMessageRecord {
@@ -493,15 +493,19 @@ ${lines}`;
       };
     }
 
-    // show_chart: the model narrates only the figure-free summary; the attachment rides on the response.
+    // show_chart / show_receipt: the attachment rides on the response and is sent by the bot
+    // after the text (the app renders show_receipt from actionResult). show_chart narrates
+    // only its figure-free summary; show_receipt narrates its row fields minus the attachment.
     const attachment =
-      actionType === 'show_chart' && result.success
-        ? (result.data as { attachment?: ChatChartAttachment } | undefined)?.attachment
+      (actionType === 'show_chart' || actionType === 'show_receipt') && result.success
+        ? (result.data as { attachment?: ChatAttachment } | undefined)?.attachment
         : undefined;
     const toolResultJson = JSON.stringify(
       actionType === 'show_chart'
         ? { summary: (result.data as { summary?: string } | undefined)?.summary ?? result.errorMessage ?? '' }
-        : result.data || {},
+        : actionType === 'show_receipt'
+          ? (({ attachment: _a, expenseId: _e, ...rest }) => rest)((result.data || {}) as Record<string, unknown>)
+          : result.data || {},
     );
     const followUpResponse = await this.openai.chat.completions.create({
       // Read-action follow-up just narrates structured data into prose — use the cheap model.

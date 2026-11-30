@@ -482,6 +482,10 @@ export default {
     actionInflationShield: 'Inflation Shield',
     actionDepositTotal: 'Deposits paid',
     actionDiscountTotal: 'Discounts saved',
+    actionShowReceipt: 'Receipt',
+    receiptPartsCount: 'Photos: {{count}}',
+    receiptPdf: 'PDF receipt',
+    openReceiptExpense: 'Open expense',
     // ABA-513: was hardcoded English "+{n} more" in ActionResultCard.tsx
     // (four call sites) in all nine locales; copied verbatim from the
     // already-identical `expensesDesktop.showMore`/`priceHistory.showMore`.

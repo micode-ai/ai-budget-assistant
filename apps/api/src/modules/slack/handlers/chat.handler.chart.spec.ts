@@ -12,7 +12,7 @@ describe('Slack chat handler — chart attachment', () => {
     const client: any = { replyText: jest.fn(async () => { order.push('text'); }), replyButtons: jest.fn(), postPlaceholder: jest.fn() };
     const redis: any = { set: jest.fn() };
     const delivery: any = { deliver: jest.fn(async () => { order.push('chart'); }) };
-    const handler = new ChatHandler(chatService, link, prisma, subs, client, redis, delivery);
+    const handler = new ChatHandler(chatService, link, prisma, subs, client, redis, delivery, { loadFiles: jest.fn() } as any);
     const state: any = { userId: 'u1', accountId: 'a', conversationId: 'c', slackTeamId: 'T1', channel: 'D9', slackUserId: 'U1', language: 'en', accountName: 'Home' };
     return { handler, state, delivery, order, chatService };
   }

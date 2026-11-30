@@ -10,7 +10,8 @@ import { markdownToSlack } from '../helpers/format-slack';
 import { accountFooter, resolveAccountFromMessage, AccountInfo } from '../../../common/utils/bot-account';
 import { t } from '../helpers/i18n';
 import { ChartDeliveryService } from '../../charts/chart-delivery.service';
-import type { ChatChartAttachment } from '@budget/shared-types';
+import type { ChatAttachment } from '@budget/shared-types';
+import { ReceiptAttachmentService } from '../../ai/services/receipt-attachment.service';
 import { SlackUserState, SLACK_REDIS } from '../types';
 
 @Injectable()
@@ -25,6 +26,7 @@ export class ChatHandler {
     private readonly slackClient: SlackClientService,
     @Inject(SLACK_REDIS) private readonly redis: Redis,
     private readonly chartDelivery: ChartDeliveryService,
+    private readonly receiptAttachments: ReceiptAttachmentService,
   ) {}
 
   async handleText(text: string, userState: SlackUserState, placeholderTs?: string): Promise<void> {
@@ -91,7 +93,7 @@ export class ChatHandler {
         conversationId: string;
         pendingAction?: { id: string; displaySummary: string };
         actionResult?: unknown;
-        attachment?: ChatChartAttachment;
+        attachment?: ChatAttachment;
       };
 
       // Persist conversation ID for continuity
@@ -123,6 +125,8 @@ export class ChatHandler {
 
       if (response.attachment?.kind === 'chart') {
         await this.chartDelivery.deliver('slack', `${teamId}:${channel}`, userId, effectiveAccountId, response.attachment.request, language);
+      } else if (response.attachment?.kind === 'receipt') {
+        await this.sendReceipt(teamId, channel, ts, effectiveAccountId, response.attachment.expenseId, language);
       }
     } catch (error) {
       this.logger.error(`Error in ChatHandler.handleText: ${error}`);
@@ -234,6 +238,30 @@ export class ChatHandler {
         userState.channel,
         t('somethingWrong', userState.language),
       );
+    }
+  }
+
+  /** show_receipt: every part uploaded as a file into the DM (Slack previews images inline). */
+  private async sendReceipt(
+    teamId: string,
+    channel: string,
+    ts: string | undefined,
+    accountId: string,
+    expenseId: string,
+    language: string,
+  ): Promise<void> {
+    try {
+      const files = await this.receiptAttachments.loadFiles(accountId, expenseId);
+      if (files.length === 0) {
+        await this.slackClient.replyText(teamId, channel, ts, t('receiptNotAvailable', language));
+        return;
+      }
+      for (const f of files) {
+        await this.slackClient.uploadFile(teamId, channel, f.buffer, f.filename, '');
+      }
+    } catch (error) {
+      this.logger.warn(`ChatHandler.sendReceipt failed: ${error instanceof Error ? error.message : error}`);
+      await this.slackClient.replyText(teamId, channel, ts, t('receiptNotAvailable', language));
     }
   }
 }
