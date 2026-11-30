@@ -65,6 +65,13 @@ Android bank push becoming an expense — there is no web screen to capture); th
 screenshots `08-`..`12-` in `feature_graphics/by-language/<lang>/`, copied by `copy_assets()` like the
 lightbox ones. The truth rules for each slide's copy are in the `deck_copy.py` docstring.
 
+**Google Play screenshots and the promo video are generated too (ABA-869).** `scripts/build_play_screens.py`
+renders the listing's phone screenshots and `scripts/build_play_video.py` a silent 1920×1080 promo video, per
+language, in the deck's order and from the deck's copy, so the store, the video and the site cannot drift
+apart. Both read the `by-language/<lang>/` source shots (08–14 from the web build on seeded data; the Android
+auto-capture shot `00-autocapture.jpg` only from a real device). Uploading is manual —
+`docs/marketing/play-store-refresh.md`.
+
 ## Invariants
 
 **Regenerate the landing with its production environment**, or the committed production site is
@@ -361,6 +368,7 @@ ABA-672 (lightbox screenshots as WebP, shared groups added to `llms*.txt` and `f
 ABA-673 (snippet rewrite of twelve top-10, zero-click pages; CTR baseline in the issue) ·
 ABA-674 (one `FEATURES_EN` list with a translation-length check; one company spelling) ·
 ABA-866 (homepage feature deck under the hero, screenshots 08–12 in all eleven languages) ·
+ABA-869 (Play screenshot set and promo video generators, light-theme chat/import shots 13–14) ·
 ABA-675 (Polish push: article 47 on living on 2000 zł, answer-first rework of 29 and 14) ·
 ABA-676 (help snippets fitted to length; site-wide on-page and GSC indexing audit clean) ·
 ABA-685 (the ABA-584 re-measure: no snippet rewrite moved CTR; EN blog drop not recovered) ·
