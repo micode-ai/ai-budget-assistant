@@ -38,13 +38,28 @@ this_month, last_month, last_3_months, this_year, all_time, custom.
 ### Subject resolution
 The subject is the user's own words, never translated or corrected. Normalised name
 (`normalizeName`: lowercase, emoji and symbols stripped), exact match first, then substring.
-Precedence with `subjectKind: auto`: **project > category > tag > merchant**, then **text**.
+Precedence with `subjectKind: auto`: **project > category > tag > merchant**, then **semantic
+category**, then **text**.
 - One match on the highest non-empty level: draw it; lower levels that also matched come back as
   `alternatives`, which the model offers in one sentence.
 - Several matches on one level: no chart, `needsClarification` + names; the model only asks.
 - Merchant level: every substring match is one store under different spellings
   ("Biedronka 1234", "BIEDRONKA WARSZAWA") and is unioned, never ambiguous.
-- No match: **text** — the semantic search over descriptions and receipt line items
+- No literal match on any level (auto only): **semantic category** — the topic word is often in
+  another language than the category names ("ремонт" vs the Polish "Zakupy budowlane", a production
+  bug where the chart showed ~5k of the ~39k the text answer gave). `SemanticNameMatcherService`
+  (in `SemanticFilterModule`) asks the cheap model which of the account's categories of the measure
+  (income categories for income) the subject means — a numbered list, integer indices back. Every
+  matched category (plus its direct children) is **unioned** into one `category` subject named
+  "A + B", never a clarification; a picked child whose parent is picked too is dropped (it is inside
+  the parent's union). Categories only: projects, tags and merchants are proper names and stay
+  literal. A model error (not cached), no match, or a union covering every category of an account
+  with >= 3 categories falls through to text. Categories are read once per resolve. The mapping (category ids, `[]` for no match) is cached 10 minutes under
+  `chart-subj:{accountId}:{measure}:{normalizeName(subject)}`; a hit rebuilds the subject from the
+  current category list, dropping deleted ids. An explicit `subjectKind` (including `text`) skips it.
+  A semantic-cache miss takes the request's one `chart-rl:{userId}` hit right before the model call
+  (`resolve(..., { beforeModelCall })`), failing closed into `rate_limited` without calling the model.
+- Still no match: **text** — the semantic search over descriptions and receipt line items
   (`buildSearchUnits` + the model returning integer indices, degrading to substring on error).
   It is immediate (no "shall I search?") and counts against the AI limit. Capped at 1 500 units; the
   plain loaders at 5 000 rows ("based on the latest N" in the caption). The loader reports which cap
@@ -105,6 +120,14 @@ code) to a localized `chat.chartResult.refusal.*` line; a failed `draw_chart` ne
   is cheap): the bot path calls `getSeries` (one hit) and then `getPng`, which must neither pay a
   second hit nor refuse after the reply promised an image. A fully uncached `getPng` is exactly one
   hit; a cached PNG is none.
+- **The semantic-category model call is metered when it happens, and a request pays at most one
+  hit.** It runs during resolution, before the series cache and before the tier check on the resolved
+  kind, and `POST /charts/adhoc/image` has no other throttle — so a semantic-cache miss takes the
+  `chart-rl:{userId}` hit right before the model call (fail closed: Redis error or over the limit ->
+  `rate_limited`, the model is not called), and the request's computation then takes no second hit.
+  A semantic-cache hit costs nothing extra; its computation pays as usual. Only that model call
+  breaks "refusals before the cache count none": a request refused afterwards (e.g. `tier_required`)
+  still paid for the call it made.
 - **The tier is checked on the asking user before the cache**, and again after the subject resolves
   (the resolved kind decides free vs Pro), so a cached Pro series is never served to a free member.
 - **The one-slice regroup** (expense category/subcategory -> merchant) happens only when the
@@ -114,6 +137,11 @@ code) to a localized `chat.chartResult.refusal.*` line; a failed `draw_chart` ne
   the original expense to be among the loaded rows; project and tag subjects require the original to be
   loaded. A merchant subject is gross (as in top merchants); a text subject nets no refunds.
 - **Merchant subjects union every spelling** — never "ambiguous".
+- **The semantic category step runs only for `subjectKind: auto` after every literal level found
+  nothing, and only over categories.** Several matched categories are one unioned subject, never a
+  clarification; a model error, an empty answer or a union covering every category (>= 3) is no
+  match, never "everything". Its mapping is cached (ids, not the series), so a repeated chart does not call the
+  model; a cached id that no longer exists is dropped, and none left means text.
 - **The pie always keeps its top slice**, even under the 2% fold, so there is never a lone "Other".
 - **Pie total is the full net sum clamped at 0**; a total <= 0 or no rows is `no_data`, never a zero
   chart.
@@ -143,7 +171,7 @@ code) to a localized `chat.chartResult.refusal.*` line; a failed `draw_chart` ne
   the Share once.
 
 ## History
-Design: `docs/superpowers/specs/2026-12-01-adhoc-chat-charts-design.md`; issue [ABA-882](https://github.com/micode-ai/ai-budget-assistant/issues/922).
+Design: `docs/superpowers/specs/2026-12-01-adhoc-chat-charts-design.md`; issue [ABA-882](https://github.com/micode-ai/ai-budget-assistant/issues/922). Topic words mapped to categories semantically: [ABA-883](https://github.com/micode-ai/ai-budget-assistant/issues/923).
 Related: [bot-charts](bot-charts.md), [chat-architecture](chat-architecture.md),
 [chat-spending-questions](chat-spending-questions.md),
 [display-currency-conversion](display-currency-conversion.md).

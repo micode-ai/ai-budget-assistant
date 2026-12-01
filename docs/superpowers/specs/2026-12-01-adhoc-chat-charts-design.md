@@ -67,7 +67,16 @@ Normalised name (`trim().toLowerCase()`), exact match first, then substring. Pre
    `attributeToCategories`, never in SQL (as in [chat-spending-questions](../../wiki/features/chat-spending-questions.md));
 3. **tag** (`ExpenseTag`);
 4. **merchant** (same key as `groupMerchantTotals`);
-5. **text** — no name matched: go straight to the semantic search over descriptions and receipt line
+5. **semantic category** (auto only, added after a production bug) — no name matched literally, so a
+   cheap model (`SemanticNameMatcherService`) maps the subject to the account's categories of the
+   measure, across languages ("ремонт" → "Zakupy budowlane" + "Plytka"): numbered list, integer indices
+   back. All matched categories (with children) are unioned into one category subject named "A + B";
+   projects, tags and merchants stay literal. Error, no match or a union covering every category
+   (>= 3) → text. The id mapping is cached 600 s under `chart-subj:{accountId}:{measure}:{normalizedSubject}`
+   and rebuilt from the current category list on a hit. A cache miss takes the request's one
+   `chart-rl:{userId}` hit right before the model call (fail closed → `rate_limited`, no model call);
+   the computation then takes no second hit;
+6. **text** — nothing matched: go straight to the semantic search over descriptions and receipt line
    items (`buildSearchUnits` + `semanticFilterExpenses`, model returns integer indices, degrades to
    substring on error). Owner chose *search immediately*, not ask first; it counts against the AI limit.
 

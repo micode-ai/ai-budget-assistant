@@ -86,6 +86,18 @@ export type ResolvedSubject =
   | { kind: 'text'; text: string; name: string }
   | { kind: 'ambiguous'; names: string[] };
 
+/** What `ChartSubjectResolver.resolve` returns: a subject, or "the model call was not allowed". */
+export type ResolveOutcome = ResolvedSubject | { kind: 'rate_limited' };
+
+export interface ResolveOptions {
+  /**
+   * Called right before the semantic-category model call (a semantic-cache miss only). It meters
+   * that call; `false` means "not allowed", and resolve returns `{ kind: 'rate_limited' }` without
+   * calling the model.
+   */
+  beforeModelCall?: () => Promise<boolean>;
+}
+
 /**
  * One counted piece of money behind an ad-hoc chart: an expense (or income), or a single matched
  * receipt line for a text subject. Amounts are already converted to the display currency.

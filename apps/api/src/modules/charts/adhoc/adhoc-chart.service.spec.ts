@@ -52,6 +52,8 @@ function setup(
     hits?: number;
     incrErr?: boolean;
     load?: AdhocLoaded;
+    /** Simulate a semantic-cache miss: the resolver calls beforeModelCall, then the matcher. */
+    semanticMiss?: boolean;
   } = {}
 ) {
   const prisma = {
@@ -85,7 +87,26 @@ function setup(
   };
   const budgets = { getAccountAnchorDay: jest.fn().mockResolvedValue(null) };
   const render = { renderPng: jest.fn().mockResolvedValue(PNG) };
-  const resolver = { resolve: jest.fn().mockResolvedValue(over.resolved ?? { kind: 'none' }) };
+  const matcher = jest.fn();
+  const resolver = {
+    resolve: jest.fn(
+      async (
+        _a: string,
+        _m: string,
+        _s: string | undefined,
+        _k: string,
+        opts?: { beforeModelCall?: () => Promise<boolean> }
+      ) => {
+        if (over.semanticMiss) {
+          if (opts?.beforeModelCall && !(await opts.beforeModelCall())) {
+            return { kind: 'rate_limited' };
+          }
+          matcher();
+        }
+        return over.resolved ?? { kind: 'none' };
+      }
+    ),
+  };
   const loader = { load: jest.fn().mockResolvedValue(over.load ?? loaded()) };
   const svc = new AdhocChartService(
     prisma as any,
@@ -96,7 +117,7 @@ function setup(
     resolver as any,
     loader as any
   );
-  return { svc, prisma, subs, cache, budgets, render, resolver, loader, store };
+  return { svc, prisma, subs, cache, budgets, render, resolver, loader, store, matcher };
 }
 
 const spec = (over: Partial<AdhocChartSpec> = {}): AdhocChartSpec => ({
@@ -503,5 +524,61 @@ describe('AdhocChartService.getPng', () => {
     expect(await t.svc.getPng('u', 'a', spec())).toEqual({ ok: false, refusal: 'rate_limited' });
     expect(t.loader.load).not.toHaveBeenCalled();
     expect(t.render.renderPng).not.toHaveBeenCalled();
+  });
+});
+
+describe('AdhocChartService — semantic subject metering', () => {
+  it('a semantic-cache miss takes one hit, and the computation does not take a second', async () => {
+    const t = setup({ resolved: CATEGORY, semanticMiss: true });
+    const r = await t.svc.getSeries('u', 'a', spec({ subject: 'ремонт' }));
+    expect(r.ok).toBe(true);
+    expect(t.matcher).toHaveBeenCalledTimes(1);
+    expect(t.cache.incrementWindow).toHaveBeenCalledTimes(1);
+    expect(t.cache.incrementWindow).toHaveBeenCalledWith('chart-rl:u', 600_000);
+  });
+
+  it('getPng with a semantic-cache miss also takes exactly one hit', async () => {
+    const t = setup({ resolved: CATEGORY, semanticMiss: true });
+    const r = await t.svc.getPng('u', 'a', spec({ subject: 'ремонт' }));
+    expect(r.ok).toBe(true);
+    expect(t.cache.incrementWindow).toHaveBeenCalledTimes(1);
+  });
+
+  it('a semantic-cache hit plus a computation takes one hit', async () => {
+    const t = setup({ resolved: CATEGORY });
+    expect((await t.svc.getSeries('u', 'a', spec({ subject: 'ремонт' }))).ok).toBe(true);
+    expect(t.cache.incrementWindow).toHaveBeenCalledTimes(1);
+  });
+
+  it('limiter exhausted -> rate_limited, matcher not called, nothing loaded', async () => {
+    const t = setup({ resolved: CATEGORY, semanticMiss: true, hits: 11 });
+    expect(await t.svc.getSeries('u', 'a', spec({ subject: 'ремонт' }))).toEqual({
+      ok: false,
+      refusal: 'rate_limited',
+    });
+    expect(t.matcher).not.toHaveBeenCalled();
+    expect(t.cache.incrementWindow).toHaveBeenCalledTimes(1);
+    expect(t.loader.load).not.toHaveBeenCalled();
+  });
+
+  it('limiter Redis error -> rate_limited, matcher not called', async () => {
+    const t = setup({ resolved: CATEGORY, semanticMiss: true, incrErr: true });
+    expect(await t.svc.getSeries('u', 'a', spec({ subject: 'ремонт' }))).toEqual({
+      ok: false,
+      refusal: 'rate_limited',
+    });
+    expect(t.matcher).not.toHaveBeenCalled();
+  });
+
+  it('a semantic-cache miss whose series is already cached pays only the model hit', async () => {
+    const t = setup({ resolved: CATEGORY, semanticMiss: true });
+    await t.svc.getSeries('u', 'a', spec({ subject: 'ремонт' }));
+    const t2 = setup({
+      resolved: CATEGORY,
+      semanticMiss: true,
+      cached: Object.fromEntries(t.store),
+    });
+    expect((await t2.svc.getSeries('u', 'a', spec({ subject: 'ремонт' }))).ok).toBe(true);
+    expect(t2.cache.incrementWindow).toHaveBeenCalledTimes(1);
   });
 });

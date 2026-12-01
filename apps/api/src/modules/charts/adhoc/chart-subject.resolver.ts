@@ -1,15 +1,21 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../../database/prisma.service';
+import { CacheService } from '../../../common/cache/cache.service';
+import { SemanticNameMatcherService } from '../../ai/semantic-filter/semantic-name-matcher.service';
 import type {
   AdhocMeasure,
   AdhocSubjectKind,
   Alt,
   ResolvedKind,
   ResolvedSubject,
+  ResolveOptions,
+  ResolveOutcome,
 } from './adhoc-chart.types';
 
 type NameLevel = Exclude<ResolvedKind, 'text'>;
 const PRECEDENCE: NameLevel[] = ['project', 'category', 'tag', 'merchant'];
+/** How long a topic → categories mapping is reused before the model is asked again. */
+const SEMANTIC_CACHE_TTL_SEC = 600;
 
 interface Named {
   id: string;
@@ -46,14 +52,21 @@ function pickMatches<T>(rows: T[], nameOf: (r: T) => string, needle: string): T[
 
 @Injectable()
 export class ChartSubjectResolver {
-  constructor(private readonly prisma: PrismaService) {}
+  private readonly logger = new Logger(ChartSubjectResolver.name);
+
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly cache: CacheService,
+    private readonly matcher: SemanticNameMatcherService,
+  ) {}
 
   async resolve(
     accountId: string,
     measure: AdhocMeasure,
     subject: string | undefined,
     kind: AdhocSubjectKind,
-  ): Promise<ResolvedSubject> {
+    opts: ResolveOptions = {},
+  ): Promise<ResolveOutcome> {
     const needle = normalizeName(subject ?? '');
     if (!needle) return { kind: 'none' };
 
@@ -62,11 +75,14 @@ export class ChartSubjectResolver {
 
     const levels: NameLevel[] =
       kind === 'auto' ? PRECEDENCE : PRECEDENCE.filter((l) => l === kind);
+    // One category read per resolve, shared by the literal level and the semantic step.
+    let categoryRows: Promise<CategoryRow[]> | undefined;
+    const categories = () => (categoryRows ??= this.loadCategories(accountId, measure));
     const matches: Partial<Record<NameLevel, LevelMatch>> = {};
     for (const level of levels) {
       // A merchant is an expense-only notion.
       if (level === 'merchant' && measure === 'income') continue;
-      matches[level] = await this.matchLevel(level, accountId, measure, needle);
+      matches[level] = await this.matchLevel(level, accountId, needle, categories);
     }
 
     for (let i = 0; i < levels.length; i++) {
@@ -84,14 +100,99 @@ export class ChartSubjectResolver {
       }
       return { ...m.resolved, alternatives };
     }
+    if (kind === 'auto') {
+      const semantic = await this.matchCategoriesSemantically(
+        accountId,
+        measure,
+        needle,
+        await categories(),
+        opts,
+      );
+      if (semantic) return semantic;
+    }
     return text;
+  }
+
+  /**
+   * Last step before `text`: a topic word in another language than the category names
+   * ("ремонт" vs "Zakupy budowlane") never matches literally, so a cheap model maps it to
+   * the account's categories. Categories only — projects, tags and merchants are proper
+   * names. Every matched category is unioned into one subject. The mapping (ids, `[]` for
+   * "no match") is cached; the subject is always rebuilt from the current category list.
+   */
+  private async matchCategoriesSemantically(
+    accountId: string,
+    measure: AdhocMeasure,
+    needle: string,
+    rows: CategoryRow[],
+    opts: ResolveOptions,
+  ): Promise<ResolveOutcome | null> {
+    if (!rows.length) return null;
+
+    const key = `chart-subj:${accountId}:${measure}:${needle}`;
+    let ids = await this.cache.get<string[]>(key);
+    if (!Array.isArray(ids)) {
+      // Only a real model call is metered; a cache hit or a literal match costs nothing here.
+      if (opts.beforeModelCall && !(await opts.beforeModelCall())) return { kind: 'rate_limited' };
+      let indices: number[] | null;
+      try {
+        indices = await this.matcher.match(
+          rows.map((r) => r.name),
+          needle,
+        );
+      } catch (err) {
+        this.logger.warn(`semantic category match failed, falling back to text: ${err}`);
+        return null;
+      }
+      // A failed call is not "no match": fall through to text for this request only.
+      if (indices === null) return null;
+      const pickedIds = new Set(
+        indices.filter((i) => i >= 0 && i < rows.length).map((i) => rows[i].id),
+      );
+      // A picked child whose parent is picked too is already inside the parent's union.
+      const picked = rows.filter(
+        (r) => pickedIds.has(r.id) && !(r.parentId && pickedIds.has(r.parentId)),
+      );
+      // "Everything" is never an answer to a topic question: the union covering every
+      // category (e.g. all top-level ones picked) of an account with >= 3 counts as no match.
+      const all = rows.length >= 3 && this.unionIds(picked, rows).length === rows.length;
+      ids = all ? [] : picked.map((r) => r.id);
+      await this.cache.set(key, ids, SEMANTIC_CACHE_TTL_SEC);
+    }
+
+    const wanted = new Set(ids);
+    const matched = rows.filter((r) => wanted.has(r.id));
+    if (!matched.length) return null;
+    return {
+      kind: 'category',
+      ids: this.unionIds(matched, rows),
+      name: matched.map((m) => m.name).join(' + '),
+      alternatives: [],
+    };
+  }
+
+  /** Each matched category followed by its direct children, deduplicated. */
+  private unionIds(matched: CategoryRow[], rows: CategoryRow[]): string[] {
+    const union = new Set<string>();
+    for (const m of matched) {
+      union.add(m.id);
+      for (const child of rows) if (child.parentId === m.id) union.add(child.id);
+    }
+    return [...union];
+  }
+
+  private loadCategories(accountId: string, measure: AdhocMeasure): Promise<CategoryRow[]> {
+    return this.prisma.category.findMany({
+      where: { accountId, isDeleted: false, type: measure },
+      select: { id: true, name: true, parentId: true },
+    });
   }
 
   private async matchLevel(
     level: NameLevel,
     accountId: string,
-    measure: AdhocMeasure,
     needle: string,
+    categories: () => Promise<CategoryRow[]>,
   ): Promise<LevelMatch> {
     switch (level) {
       case 'project': {
@@ -109,10 +210,7 @@ export class ChartSubjectResolver {
         return this.single('tag', rows, needle);
       }
       case 'category': {
-        const rows: CategoryRow[] = await this.prisma.category.findMany({
-          where: { accountId, isDeleted: false, type: measure },
-          select: { id: true, name: true, parentId: true },
-        });
+        const rows = await categories();
         const hits = pickMatches(rows, (r) => r.name, needle);
         if (!hits.length) return { status: 'none' };
         if (hits.length > 1) return { status: 'ambiguous', names: hits.map((h) => h.name) };

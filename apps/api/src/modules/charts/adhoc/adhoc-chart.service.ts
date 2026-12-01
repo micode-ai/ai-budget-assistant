@@ -52,6 +52,8 @@ interface Prepared {
   lang: string;
   timezone: string;
   resolved: Exclude<ResolvedSubject, { kind: 'ambiguous' }>;
+  /** The request already paid its one rate-limit hit (for the semantic-subject model call). */
+  hitTaken: boolean;
 }
 
 const refuse = (refusal: ChartRefusal): { ok: false; refusal: ChartRefusal } => ({
@@ -106,6 +108,8 @@ function subjectIdentity(resolved: Exclude<ResolvedSubject, { kind: 'ambiguous' 
  * `chart-rl:{userId}` window, failing closed when Redis cannot count. Clarifications and refusals
  * decided before the cache never touch the limiter; a result that needed a computation counts one hit even when it comes
  * out empty (`no_data`), because the load (and, for a text subject, a model call) was paid for.
+ * The one exception to "before the cache is free": a semantic-subject model call in resolve takes
+ * the request's one hit when it happens, and the computation then takes no second hit.
  * Membership is enforced by the callers; every query here is scoped to `accountId`.
  */
 @Injectable()
@@ -129,7 +133,7 @@ export class AdhocChartService {
     const cached = await this.readSeries(prep.key);
     if (cached) return { ok: true, series: cached };
 
-    if (!(await this.takeRateHit(userId))) return refuse('rate_limited');
+    if (!prep.hitTaken && !(await this.takeRateHit(userId))) return refuse('rate_limited');
     return this.compute(accountId, spec, prep);
   }
 
@@ -153,7 +157,7 @@ export class AdhocChartService {
     // promised an image. Only a computation takes the one hit.
     let series = await this.readSeries(prep.key);
     if (!series) {
-      if (!(await this.takeRateHit(userId))) return refuse('rate_limited');
+      if (!prep.hitTaken && !(await this.takeRateHit(userId))) return refuse('rate_limited');
       const computed = await this.compute(accountId, spec, prep);
       if (!computed.ok) return computed;
       series = computed.series;
@@ -200,12 +204,22 @@ export class AdhocChartService {
       return refuse('encrypted_names');
     }
 
+    // The semantic-subject model call (a semantic-cache miss only) is metered when it happens: it
+    // takes the request's one hit, and the computation below does not take a second.
+    let hitTaken = false;
     const resolved = await this.resolver.resolve(
       accountId,
       spec.measure,
       spec.subject,
-      spec.subjectKind
+      spec.subjectKind,
+      {
+        beforeModelCall: async () => {
+          hitTaken = true;
+          return this.takeRateHit(userId);
+        },
+      }
     );
+    if (resolved.kind === 'rate_limited') return refuse('rate_limited');
     if (resolved.kind === 'ambiguous') {
       return { ok: false, needsClarification: true, names: resolved.names };
     }
@@ -230,6 +244,7 @@ export class AdhocChartService {
       lang: user.language,
       timezone: user.timezone,
       resolved,
+      hitTaken,
     };
   }
 

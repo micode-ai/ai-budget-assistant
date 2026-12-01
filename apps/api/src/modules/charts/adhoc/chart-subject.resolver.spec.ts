@@ -1,3 +1,4 @@
+import { Logger } from '@nestjs/common';
 import { ChartSubjectResolver, normalizeName } from './chart-subject.resolver';
 
 const named = (id: string, name: string) => ({ id, name });
@@ -8,6 +9,7 @@ function setup(
     categories?: { id: string; name: string; parentId?: string | null }[];
     tags?: { id: string; name: string }[];
     merchants?: { merchant: string; count: number }[];
+    matched?: number[] | null | Error;
   } = {},
 ) {
   const prisma = {
@@ -26,7 +28,25 @@ function setup(
         ),
     },
   };
-  return { prisma, resolver: new ChartSubjectResolver(prisma as never) };
+  const store = new Map<string, unknown>();
+  const cache = {
+    get: jest.fn(async (k: string) => (store.has(k) ? store.get(k) : null)),
+    set: jest.fn(async (k: string, v: unknown, _ttl: number) => {
+      store.set(k, v);
+    }),
+  };
+  const matcher = {
+    match: jest.fn(async () => {
+      if (data.matched instanceof Error) throw data.matched;
+      return data.matched === undefined ? [] : data.matched;
+    }),
+  };
+  return {
+    prisma,
+    cache,
+    matcher,
+    resolver: new ChartSubjectResolver(prisma as never, cache as never, matcher as never),
+  };
 }
 
 describe('normalizeName', () => {
@@ -225,5 +245,221 @@ describe('ChartSubjectResolver', () => {
     expect(prisma.category.findMany).toHaveBeenCalledWith(
       expect.objectContaining({ where: expect.objectContaining({ type: 'expense' }) }),
     );
+  });
+
+  describe('semantic category step', () => {
+    const remont = [
+      named('c1', 'Zakupy budowlane'),
+      named('c2', 'Plytka'),
+      named('c3', 'Jedzenie'),
+      { id: 'c4', name: 'Farby', parentId: 'c1' },
+    ];
+    const textRemont = { kind: 'text', text: 'ремонт', name: 'ремонт' };
+
+    it('unions the categories the model maps a foreign-language topic to, with children', async () => {
+      const { resolver, matcher, cache } = setup({ categories: remont, matched: [0, 1] });
+      expect(await resolver.resolve('a1', 'expense', 'ремонт', 'auto')).toEqual({
+        kind: 'category',
+        ids: ['c1', 'c4', 'c2'],
+        name: 'Zakupy budowlane + Plytka',
+        alternatives: [],
+      });
+      expect(matcher.match).toHaveBeenCalledWith(
+        ['Zakupy budowlane', 'Plytka', 'Jedzenie', 'Farby'],
+        'ремонт',
+      );
+      expect(cache.set).toHaveBeenCalledWith('chart-subj:a1:expense:ремонт', ['c1', 'c2'], 600);
+    });
+
+    it('falls through to text when the matcher throws', async () => {
+      const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+      const { resolver, cache } = setup({ categories: remont, matched: new Error('boom') });
+      expect(await resolver.resolve('a1', 'expense', 'ремонт', 'auto')).toEqual(textRemont);
+      expect(warn).toHaveBeenCalled();
+      expect(cache.set).not.toHaveBeenCalled();
+      warn.mockRestore();
+    });
+
+    it('falls through to text and caches nothing when the matcher reports a failure (null)', async () => {
+      const { resolver, matcher, cache } = setup({ categories: remont, matched: null });
+      expect(await resolver.resolve('a1', 'expense', 'ремонт', 'auto')).toEqual(textRemont);
+      expect(cache.set).not.toHaveBeenCalled();
+      await resolver.resolve('a1', 'expense', 'ремонт', 'auto');
+      expect(matcher.match).toHaveBeenCalledTimes(2);
+    });
+
+    it('falls through to text when the matcher finds nothing', async () => {
+      const { resolver, cache } = setup({ categories: remont, matched: [] });
+      expect(await resolver.resolve('a1', 'expense', 'ремонт', 'auto')).toEqual(textRemont);
+      expect(cache.set).toHaveBeenCalledWith('chart-subj:a1:expense:ремонт', [], 600);
+    });
+
+    it('treats "every category" of a 3+ category account as no match', async () => {
+      const { resolver } = setup({
+        categories: [named('c1', 'A'), named('c2', 'B'), named('c3', 'C')],
+        matched: [0, 1, 2],
+      });
+      expect(await resolver.resolve('a1', 'expense', 'ремонт', 'auto')).toEqual(textRemont);
+    });
+
+    it('never calls the matcher when a literal level matched', async () => {
+      const { resolver, matcher } = setup({
+        projects: [named('p1', 'Ремонт')],
+        categories: remont,
+        matched: [0],
+      });
+      expect(await resolver.resolve('a1', 'expense', 'ремонт', 'auto')).toMatchObject({
+        kind: 'project',
+        id: 'p1',
+      });
+      expect(matcher.match).not.toHaveBeenCalled();
+    });
+
+    it('never calls the matcher for an explicit subject kind', async () => {
+      const { resolver, matcher } = setup({ categories: remont, matched: [0] });
+      expect(await resolver.resolve('a1', 'expense', 'ремонт', 'text')).toEqual(textRemont);
+      expect(await resolver.resolve('a1', 'expense', 'ремонт', 'category')).toEqual(textRemont);
+      expect(matcher.match).not.toHaveBeenCalled();
+    });
+
+    it('income passes income categories to the matcher and keys the cache by measure', async () => {
+      const { resolver, prisma, cache } = setup({
+        categories: [named('i1', 'Wynagrodzenie')],
+        matched: [0],
+      });
+      expect(await resolver.resolve('a1', 'income', 'зарплата', 'auto')).toMatchObject({
+        kind: 'category',
+        ids: ['i1'],
+        name: 'Wynagrodzenie',
+      });
+      for (const call of prisma.category.findMany.mock.calls) {
+        expect(call[0].where).toEqual({ accountId: 'a1', isDeleted: false, type: 'income' });
+      }
+      expect(cache.set).toHaveBeenCalledWith('chart-subj:a1:income:зарплата', ['i1'], 600);
+    });
+
+    it('a second resolve hits the cache and does not call the matcher', async () => {
+      const { resolver, matcher } = setup({ categories: remont, matched: [0, 1] });
+      const first = await resolver.resolve('a1', 'expense', 'ремонт', 'auto');
+      const second = await resolver.resolve('a1', 'expense', 'Ремонт 🔨', 'auto');
+      expect(second).toEqual(first);
+      expect(matcher.match).toHaveBeenCalledTimes(1);
+    });
+
+    it('a cached "no match" is honoured without a model call', async () => {
+      const { resolver, matcher, cache } = setup({ categories: remont, matched: [0] });
+      await cache.set('chart-subj:a1:expense:ремонт', [], 600);
+      expect(await resolver.resolve('a1', 'expense', 'ремонт', 'auto')).toEqual(textRemont);
+      expect(matcher.match).not.toHaveBeenCalled();
+    });
+
+    it('drops cached ids that no longer exist, rebuilding from the current list', async () => {
+      const { resolver, matcher, cache } = setup({ categories: remont, matched: [0] });
+      await cache.set('chart-subj:a1:expense:ремонт', ['gone', 'c2'], 600);
+      expect(await resolver.resolve('a1', 'expense', 'ремонт', 'auto')).toEqual({
+        kind: 'category',
+        ids: ['c2'],
+        name: 'Plytka',
+        alternatives: [],
+      });
+      expect(matcher.match).not.toHaveBeenCalled();
+    });
+
+    it('is text when none of the cached ids exist any more', async () => {
+      const { resolver, matcher, cache } = setup({ categories: remont, matched: [0] });
+      await cache.set('chart-subj:a1:expense:ремонт', ['gone'], 600);
+      expect(await resolver.resolve('a1', 'expense', 'ремонт', 'auto')).toEqual(textRemont);
+      expect(matcher.match).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('semantic step metering (beforeModelCall)', () => {
+    const cats = [named('c1', 'Zakupy budowlane'), named('c2', 'Plytka'), named('c3', 'Jedzenie')];
+
+    it('calls beforeModelCall once, before the matcher, on a semantic-cache miss', async () => {
+      const { resolver, matcher } = setup({ categories: cats, matched: [0] });
+      const before = jest.fn().mockResolvedValue(true);
+      expect(
+        await resolver.resolve('a1', 'expense', 'ремонт', 'auto', { beforeModelCall: before }),
+      ).toMatchObject({ kind: 'category', ids: ['c1'] });
+      expect(before).toHaveBeenCalledTimes(1);
+      expect(before.mock.invocationCallOrder[0]).toBeLessThan(
+        matcher.match.mock.invocationCallOrder[0],
+      );
+    });
+
+    it('returns rate_limited and never calls the matcher when beforeModelCall says no', async () => {
+      const { resolver, matcher, cache } = setup({ categories: cats, matched: [0] });
+      const before = jest.fn().mockResolvedValue(false);
+      expect(
+        await resolver.resolve('a1', 'expense', 'ремонт', 'auto', { beforeModelCall: before }),
+      ).toEqual({ kind: 'rate_limited' });
+      expect(matcher.match).not.toHaveBeenCalled();
+      expect(cache.set).not.toHaveBeenCalled();
+    });
+
+    it('does not call beforeModelCall on a semantic-cache hit or a literal match', async () => {
+      const { resolver, cache } = setup({
+        projects: [named('p1', 'Dom')],
+        categories: cats,
+        matched: [0],
+      });
+      await cache.set('chart-subj:a1:expense:ремонт', ['c2'], 600);
+      const before = jest.fn().mockResolvedValue(true);
+      expect(
+        await resolver.resolve('a1', 'expense', 'ремонт', 'auto', { beforeModelCall: before }),
+      ).toMatchObject({ kind: 'category', ids: ['c2'] });
+      expect(
+        await resolver.resolve('a1', 'expense', 'dom', 'auto', { beforeModelCall: before }),
+      ).toMatchObject({ kind: 'project' });
+      expect(before).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('semantic step shape', () => {
+    it('treats every top-level category picked (children not listed) as "everything"', async () => {
+      const { resolver } = setup({
+        categories: [
+          named('c1', 'A'),
+          named('c2', 'B'),
+          named('c3', 'C'),
+          { id: 'c4', name: 'A1', parentId: 'c1' },
+        ],
+        matched: [0, 1, 2],
+      });
+      expect(await resolver.resolve('a1', 'expense', 'ремонт', 'auto')).toEqual({
+        kind: 'text',
+        text: 'ремонт',
+        name: 'ремонт',
+      });
+    });
+
+    it('drops a picked child whose parent is also picked', async () => {
+      const { resolver, cache } = setup({
+        categories: [
+          named('c1', 'Dom'),
+          { id: 'c2', name: 'Farby', parentId: 'c1' },
+          named('c3', 'Jedzenie'),
+          named('c4', 'Auto'),
+        ],
+        matched: [0, 1],
+      });
+      expect(await resolver.resolve('a1', 'expense', 'ремонт', 'auto')).toEqual({
+        kind: 'category',
+        ids: ['c1', 'c2'],
+        name: 'Dom',
+        alternatives: [],
+      });
+      expect(cache.set).toHaveBeenCalledWith('chart-subj:a1:expense:ремонт', ['c1'], 600);
+    });
+
+    it('loads categories once on the semantic fall-through path', async () => {
+      const { resolver, prisma } = setup({
+        categories: [named('c1', 'Zakupy budowlane'), named('c2', 'Jedzenie')],
+        matched: [0],
+      });
+      await resolver.resolve('a1', 'expense', 'ремонт', 'auto');
+      expect(prisma.category.findMany).toHaveBeenCalledTimes(1);
+    });
   });
 });
