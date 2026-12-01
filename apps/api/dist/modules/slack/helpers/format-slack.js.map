@@ -1,0 +1,1 @@
+{"version":3,"file":"format-slack.js","sourceRoot":"","sources":["../../../../src/modules/slack/helpers/format-slack.ts"],"names":[],"mappings":";;AAMA,0CAIC;AAJD,SAAgB,eAAe,CAAC,IAAY;IAC1C,OAAO,IAAI;SACR,OAAO,CAAC,gBAAgB,EAAE,MAAM,CAAC;SACjC,OAAO,CAAC,qCAAqC,EAAE,SAAS,CAAC,CAAC;AAC/D,CAAC"}

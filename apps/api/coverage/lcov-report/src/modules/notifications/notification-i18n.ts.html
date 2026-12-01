@@ -1,0 +1,1306 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for src/modules/notifications/notification-i18n.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../../prettify.css" />
+    <link rel="stylesheet" href="../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/modules/notifications</a> notification-i18n.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>0/242</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/2</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/217</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>0/242</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line low'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a>
+<a name='L113'></a><a href='#L113'>113</a>
+<a name='L114'></a><a href='#L114'>114</a>
+<a name='L115'></a><a href='#L115'>115</a>
+<a name='L116'></a><a href='#L116'>116</a>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a>
+<a name='L149'></a><a href='#L149'>149</a>
+<a name='L150'></a><a href='#L150'>150</a>
+<a name='L151'></a><a href='#L151'>151</a>
+<a name='L152'></a><a href='#L152'>152</a>
+<a name='L153'></a><a href='#L153'>153</a>
+<a name='L154'></a><a href='#L154'>154</a>
+<a name='L155'></a><a href='#L155'>155</a>
+<a name='L156'></a><a href='#L156'>156</a>
+<a name='L157'></a><a href='#L157'>157</a>
+<a name='L158'></a><a href='#L158'>158</a>
+<a name='L159'></a><a href='#L159'>159</a>
+<a name='L160'></a><a href='#L160'>160</a>
+<a name='L161'></a><a href='#L161'>161</a>
+<a name='L162'></a><a href='#L162'>162</a>
+<a name='L163'></a><a href='#L163'>163</a>
+<a name='L164'></a><a href='#L164'>164</a>
+<a name='L165'></a><a href='#L165'>165</a>
+<a name='L166'></a><a href='#L166'>166</a>
+<a name='L167'></a><a href='#L167'>167</a>
+<a name='L168'></a><a href='#L168'>168</a>
+<a name='L169'></a><a href='#L169'>169</a>
+<a name='L170'></a><a href='#L170'>170</a>
+<a name='L171'></a><a href='#L171'>171</a>
+<a name='L172'></a><a href='#L172'>172</a>
+<a name='L173'></a><a href='#L173'>173</a>
+<a name='L174'></a><a href='#L174'>174</a>
+<a name='L175'></a><a href='#L175'>175</a>
+<a name='L176'></a><a href='#L176'>176</a>
+<a name='L177'></a><a href='#L177'>177</a>
+<a name='L178'></a><a href='#L178'>178</a>
+<a name='L179'></a><a href='#L179'>179</a>
+<a name='L180'></a><a href='#L180'>180</a>
+<a name='L181'></a><a href='#L181'>181</a>
+<a name='L182'></a><a href='#L182'>182</a>
+<a name='L183'></a><a href='#L183'>183</a>
+<a name='L184'></a><a href='#L184'>184</a>
+<a name='L185'></a><a href='#L185'>185</a>
+<a name='L186'></a><a href='#L186'>186</a>
+<a name='L187'></a><a href='#L187'>187</a>
+<a name='L188'></a><a href='#L188'>188</a>
+<a name='L189'></a><a href='#L189'>189</a>
+<a name='L190'></a><a href='#L190'>190</a>
+<a name='L191'></a><a href='#L191'>191</a>
+<a name='L192'></a><a href='#L192'>192</a>
+<a name='L193'></a><a href='#L193'>193</a>
+<a name='L194'></a><a href='#L194'>194</a>
+<a name='L195'></a><a href='#L195'>195</a>
+<a name='L196'></a><a href='#L196'>196</a>
+<a name='L197'></a><a href='#L197'>197</a>
+<a name='L198'></a><a href='#L198'>198</a>
+<a name='L199'></a><a href='#L199'>199</a>
+<a name='L200'></a><a href='#L200'>200</a>
+<a name='L201'></a><a href='#L201'>201</a>
+<a name='L202'></a><a href='#L202'>202</a>
+<a name='L203'></a><a href='#L203'>203</a>
+<a name='L204'></a><a href='#L204'>204</a>
+<a name='L205'></a><a href='#L205'>205</a>
+<a name='L206'></a><a href='#L206'>206</a>
+<a name='L207'></a><a href='#L207'>207</a>
+<a name='L208'></a><a href='#L208'>208</a>
+<a name='L209'></a><a href='#L209'>209</a>
+<a name='L210'></a><a href='#L210'>210</a>
+<a name='L211'></a><a href='#L211'>211</a>
+<a name='L212'></a><a href='#L212'>212</a>
+<a name='L213'></a><a href='#L213'>213</a>
+<a name='L214'></a><a href='#L214'>214</a>
+<a name='L215'></a><a href='#L215'>215</a>
+<a name='L216'></a><a href='#L216'>216</a>
+<a name='L217'></a><a href='#L217'>217</a>
+<a name='L218'></a><a href='#L218'>218</a>
+<a name='L219'></a><a href='#L219'>219</a>
+<a name='L220'></a><a href='#L220'>220</a>
+<a name='L221'></a><a href='#L221'>221</a>
+<a name='L222'></a><a href='#L222'>222</a>
+<a name='L223'></a><a href='#L223'>223</a>
+<a name='L224'></a><a href='#L224'>224</a>
+<a name='L225'></a><a href='#L225'>225</a>
+<a name='L226'></a><a href='#L226'>226</a>
+<a name='L227'></a><a href='#L227'>227</a>
+<a name='L228'></a><a href='#L228'>228</a>
+<a name='L229'></a><a href='#L229'>229</a>
+<a name='L230'></a><a href='#L230'>230</a>
+<a name='L231'></a><a href='#L231'>231</a>
+<a name='L232'></a><a href='#L232'>232</a>
+<a name='L233'></a><a href='#L233'>233</a>
+<a name='L234'></a><a href='#L234'>234</a>
+<a name='L235'></a><a href='#L235'>235</a>
+<a name='L236'></a><a href='#L236'>236</a>
+<a name='L237'></a><a href='#L237'>237</a>
+<a name='L238'></a><a href='#L238'>238</a>
+<a name='L239'></a><a href='#L239'>239</a>
+<a name='L240'></a><a href='#L240'>240</a>
+<a name='L241'></a><a href='#L241'>241</a>
+<a name='L242'></a><a href='#L242'>242</a>
+<a name='L243'></a><a href='#L243'>243</a>
+<a name='L244'></a><a href='#L244'>244</a>
+<a name='L245'></a><a href='#L245'>245</a>
+<a name='L246'></a><a href='#L246'>246</a>
+<a name='L247'></a><a href='#L247'>247</a>
+<a name='L248'></a><a href='#L248'>248</a>
+<a name='L249'></a><a href='#L249'>249</a>
+<a name='L250'></a><a href='#L250'>250</a>
+<a name='L251'></a><a href='#L251'>251</a>
+<a name='L252'></a><a href='#L252'>252</a>
+<a name='L253'></a><a href='#L253'>253</a>
+<a name='L254'></a><a href='#L254'>254</a>
+<a name='L255'></a><a href='#L255'>255</a>
+<a name='L256'></a><a href='#L256'>256</a>
+<a name='L257'></a><a href='#L257'>257</a>
+<a name='L258'></a><a href='#L258'>258</a>
+<a name='L259'></a><a href='#L259'>259</a>
+<a name='L260'></a><a href='#L260'>260</a>
+<a name='L261'></a><a href='#L261'>261</a>
+<a name='L262'></a><a href='#L262'>262</a>
+<a name='L263'></a><a href='#L263'>263</a>
+<a name='L264'></a><a href='#L264'>264</a>
+<a name='L265'></a><a href='#L265'>265</a>
+<a name='L266'></a><a href='#L266'>266</a>
+<a name='L267'></a><a href='#L267'>267</a>
+<a name='L268'></a><a href='#L268'>268</a>
+<a name='L269'></a><a href='#L269'>269</a>
+<a name='L270'></a><a href='#L270'>270</a>
+<a name='L271'></a><a href='#L271'>271</a>
+<a name='L272'></a><a href='#L272'>272</a>
+<a name='L273'></a><a href='#L273'>273</a>
+<a name='L274'></a><a href='#L274'>274</a>
+<a name='L275'></a><a href='#L275'>275</a>
+<a name='L276'></a><a href='#L276'>276</a>
+<a name='L277'></a><a href='#L277'>277</a>
+<a name='L278'></a><a href='#L278'>278</a>
+<a name='L279'></a><a href='#L279'>279</a>
+<a name='L280'></a><a href='#L280'>280</a>
+<a name='L281'></a><a href='#L281'>281</a>
+<a name='L282'></a><a href='#L282'>282</a>
+<a name='L283'></a><a href='#L283'>283</a>
+<a name='L284'></a><a href='#L284'>284</a>
+<a name='L285'></a><a href='#L285'>285</a>
+<a name='L286'></a><a href='#L286'>286</a>
+<a name='L287'></a><a href='#L287'>287</a>
+<a name='L288'></a><a href='#L288'>288</a>
+<a name='L289'></a><a href='#L289'>289</a>
+<a name='L290'></a><a href='#L290'>290</a>
+<a name='L291'></a><a href='#L291'>291</a>
+<a name='L292'></a><a href='#L292'>292</a>
+<a name='L293'></a><a href='#L293'>293</a>
+<a name='L294'></a><a href='#L294'>294</a>
+<a name='L295'></a><a href='#L295'>295</a>
+<a name='L296'></a><a href='#L296'>296</a>
+<a name='L297'></a><a href='#L297'>297</a>
+<a name='L298'></a><a href='#L298'>298</a>
+<a name='L299'></a><a href='#L299'>299</a>
+<a name='L300'></a><a href='#L300'>300</a>
+<a name='L301'></a><a href='#L301'>301</a>
+<a name='L302'></a><a href='#L302'>302</a>
+<a name='L303'></a><a href='#L303'>303</a>
+<a name='L304'></a><a href='#L304'>304</a>
+<a name='L305'></a><a href='#L305'>305</a>
+<a name='L306'></a><a href='#L306'>306</a>
+<a name='L307'></a><a href='#L307'>307</a>
+<a name='L308'></a><a href='#L308'>308</a>
+<a name='L309'></a><a href='#L309'>309</a>
+<a name='L310'></a><a href='#L310'>310</a>
+<a name='L311'></a><a href='#L311'>311</a>
+<a name='L312'></a><a href='#L312'>312</a>
+<a name='L313'></a><a href='#L313'>313</a>
+<a name='L314'></a><a href='#L314'>314</a>
+<a name='L315'></a><a href='#L315'>315</a>
+<a name='L316'></a><a href='#L316'>316</a>
+<a name='L317'></a><a href='#L317'>317</a>
+<a name='L318'></a><a href='#L318'>318</a>
+<a name='L319'></a><a href='#L319'>319</a>
+<a name='L320'></a><a href='#L320'>320</a>
+<a name='L321'></a><a href='#L321'>321</a>
+<a name='L322'></a><a href='#L322'>322</a>
+<a name='L323'></a><a href='#L323'>323</a>
+<a name='L324'></a><a href='#L324'>324</a>
+<a name='L325'></a><a href='#L325'>325</a>
+<a name='L326'></a><a href='#L326'>326</a>
+<a name='L327'></a><a href='#L327'>327</a>
+<a name='L328'></a><a href='#L328'>328</a>
+<a name='L329'></a><a href='#L329'>329</a>
+<a name='L330'></a><a href='#L330'>330</a>
+<a name='L331'></a><a href='#L331'>331</a>
+<a name='L332'></a><a href='#L332'>332</a>
+<a name='L333'></a><a href='#L333'>333</a>
+<a name='L334'></a><a href='#L334'>334</a>
+<a name='L335'></a><a href='#L335'>335</a>
+<a name='L336'></a><a href='#L336'>336</a>
+<a name='L337'></a><a href='#L337'>337</a>
+<a name='L338'></a><a href='#L338'>338</a>
+<a name='L339'></a><a href='#L339'>339</a>
+<a name='L340'></a><a href='#L340'>340</a>
+<a name='L341'></a><a href='#L341'>341</a>
+<a name='L342'></a><a href='#L342'>342</a>
+<a name='L343'></a><a href='#L343'>343</a>
+<a name='L344'></a><a href='#L344'>344</a>
+<a name='L345'></a><a href='#L345'>345</a>
+<a name='L346'></a><a href='#L346'>346</a>
+<a name='L347'></a><a href='#L347'>347</a>
+<a name='L348'></a><a href='#L348'>348</a>
+<a name='L349'></a><a href='#L349'>349</a>
+<a name='L350'></a><a href='#L350'>350</a>
+<a name='L351'></a><a href='#L351'>351</a>
+<a name='L352'></a><a href='#L352'>352</a>
+<a name='L353'></a><a href='#L353'>353</a>
+<a name='L354'></a><a href='#L354'>354</a>
+<a name='L355'></a><a href='#L355'>355</a>
+<a name='L356'></a><a href='#L356'>356</a>
+<a name='L357'></a><a href='#L357'>357</a>
+<a name='L358'></a><a href='#L358'>358</a>
+<a name='L359'></a><a href='#L359'>359</a>
+<a name='L360'></a><a href='#L360'>360</a>
+<a name='L361'></a><a href='#L361'>361</a>
+<a name='L362'></a><a href='#L362'>362</a>
+<a name='L363'></a><a href='#L363'>363</a>
+<a name='L364'></a><a href='#L364'>364</a>
+<a name='L365'></a><a href='#L365'>365</a>
+<a name='L366'></a><a href='#L366'>366</a>
+<a name='L367'></a><a href='#L367'>367</a>
+<a name='L368'></a><a href='#L368'>368</a>
+<a name='L369'></a><a href='#L369'>369</a>
+<a name='L370'></a><a href='#L370'>370</a>
+<a name='L371'></a><a href='#L371'>371</a>
+<a name='L372'></a><a href='#L372'>372</a>
+<a name='L373'></a><a href='#L373'>373</a>
+<a name='L374'></a><a href='#L374'>374</a>
+<a name='L375'></a><a href='#L375'>375</a>
+<a name='L376'></a><a href='#L376'>376</a>
+<a name='L377'></a><a href='#L377'>377</a>
+<a name='L378'></a><a href='#L378'>378</a>
+<a name='L379'></a><a href='#L379'>379</a>
+<a name='L380'></a><a href='#L380'>380</a>
+<a name='L381'></a><a href='#L381'>381</a>
+<a name='L382'></a><a href='#L382'>382</a>
+<a name='L383'></a><a href='#L383'>383</a>
+<a name='L384'></a><a href='#L384'>384</a>
+<a name='L385'></a><a href='#L385'>385</a>
+<a name='L386'></a><a href='#L386'>386</a>
+<a name='L387'></a><a href='#L387'>387</a>
+<a name='L388'></a><a href='#L388'>388</a>
+<a name='L389'></a><a href='#L389'>389</a>
+<a name='L390'></a><a href='#L390'>390</a>
+<a name='L391'></a><a href='#L391'>391</a>
+<a name='L392'></a><a href='#L392'>392</a>
+<a name='L393'></a><a href='#L393'>393</a>
+<a name='L394'></a><a href='#L394'>394</a>
+<a name='L395'></a><a href='#L395'>395</a>
+<a name='L396'></a><a href='#L396'>396</a>
+<a name='L397'></a><a href='#L397'>397</a>
+<a name='L398'></a><a href='#L398'>398</a>
+<a name='L399'></a><a href='#L399'>399</a>
+<a name='L400'></a><a href='#L400'>400</a>
+<a name='L401'></a><a href='#L401'>401</a>
+<a name='L402'></a><a href='#L402'>402</a>
+<a name='L403'></a><a href='#L403'>403</a>
+<a name='L404'></a><a href='#L404'>404</a>
+<a name='L405'></a><a href='#L405'>405</a>
+<a name='L406'></a><a href='#L406'>406</a>
+<a name='L407'></a><a href='#L407'>407</a>
+<a name='L408'></a><a href='#L408'>408</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">type Lang = string;
+&nbsp;
+interface SharedExpenseParams {
+  accountName: string;
+  creatorName: string;
+  currencyCode: string;
+  amount: string;
+  description: string;
+}
+&nbsp;
+interface BudgetThresholdParams {
+  budgetName: string;
+  threshold: number;
+  currencyCode: string;
+  spent: string;
+  total: string;
+}
+&nbsp;
+interface SpendingAnomalyParams {
+  categoryName: string;
+  percent: number;
+}
+&nbsp;
+interface SubscriptionActivatedParams {
+  tier: string;
+}
+&nbsp;
+interface PaymentSuccessParams {
+  amount: string;
+  currency: string;
+  tier: string;
+}
+&nbsp;
+interface TrialReminderParams {
+  tier: string;
+}
+&nbsp;
+interface ReferralNameParams {
+  name: string;
+}
+&nbsp;
+interface ReferralQualifiedParams {
+  name: string;
+  bonus: number;
+}
+&nbsp;
+const translations: Record&lt;string, {
+  sharedExpenseTitle: (p: SharedExpenseParams) =&gt; string;
+  sharedExpenseBody: (p: SharedExpenseParams) =&gt; string;
+  budgetThresholdTitle: (p: BudgetThresholdParams) =&gt; string;
+  budgetThresholdBody: (p: BudgetThresholdParams) =&gt; string;
+  budgetExceededTitle: (p: BudgetThresholdParams) =&gt; string;
+  budgetExceededBody: (p: BudgetThresholdParams) =&gt; string;
+  anomalyTitle: (p: SpendingAnomalyParams) =&gt; string;
+  anomalyBody: (p: SpendingAnomalyParams) =&gt; string;
+  subscriptionActivatedTitle: () =&gt; string;
+  subscriptionActivatedBody: (p: SubscriptionActivatedParams) =&gt; string;
+  paymentSuccessTitle: () =&gt; string;
+  paymentSuccessBody: (p: PaymentSuccessParams) =&gt; string;
+  paymentFailedTitle: () =&gt; string;
+  paymentFailedBody: () =&gt; string;
+  trialReminderTitle: () =&gt; string;
+  trialReminderBody: (p: TrialReminderParams) =&gt; string;
+  trialReminderEmailSubject: () =&gt; string;
+  trialReminderEmailHtml: (name: string, p: TrialReminderParams) =&gt; string;
+  newReferralTitle: () =&gt; string;
+  newReferralBody: (p: ReferralNameParams) =&gt; string;
+  referralQualifiedTitle: () =&gt; string;
+  referralQualifiedBody: (p: ReferralQualifiedParams) =&gt; string;
+  referralMilestone5Title: () =&gt; string;
+  referralMilestone5Body: () =&gt; string;
+}&gt; = <span class="cstat-no" title="statement not covered" >{</span>
+  en: {
+    sharedExpenseTitle: <span class="fstat-no" title="function not covered" >({</span> accountName }) =&gt; <span class="cstat-no" title="statement not covered" >`New expense in "${accountName}"`,</span>
+    sharedExpenseBody: <span class="fstat-no" title="function not covered" >({</span> creatorName, currencyCode, amount, description }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `${creatorName} added ${currencyCode} ${amount} for ${description}`,</span>
+    budgetThresholdTitle: <span class="fstat-no" title="function not covered" >({</span> budgetName, threshold }) =&gt; <span class="cstat-no" title="statement not covered" >`Budget "${budgetName}" at ${threshold}%`,</span>
+    budgetThresholdBody: <span class="fstat-no" title="function not covered" >({</span> currencyCode, spent, total }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `${currencyCode} ${spent} of ${currencyCode} ${total} used.`,</span>
+    budgetExceededTitle: <span class="fstat-no" title="function not covered" >({</span> budgetName }) =&gt; <span class="cstat-no" title="statement not covered" >`Budget "${budgetName}" exceeded!`,</span>
+    budgetExceededBody: <span class="fstat-no" title="function not covered" >({</span> currencyCode, spent, total }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `You've spent ${currencyCode} ${spent} of your ${currencyCode} ${total} budget.`,</span>
+    anomalyTitle: <span class="fstat-no" title="function not covered" >({</span> categoryName }) =&gt; <span class="cstat-no" title="statement not covered" >`Unusual spending on ${categoryName}`,</span>
+    anomalyBody: <span class="fstat-no" title="function not covered" >({</span> categoryName, percent }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `You've spent ${percent}% more than usual on ${categoryName} this month.`,</span>
+    subscriptionActivatedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Subscription Activated!',</span>
+    subscriptionActivatedBody: <span class="fstat-no" title="function not covered" >({</span> tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Your trial has ended. ${tier} subscription is now active.`,</span>
+    paymentSuccessTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Payment Successful',</span>
+    paymentSuccessBody: <span class="fstat-no" title="function not covered" >({</span> amount, currency, tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Payment of ${amount} ${currency} for ${tier} subscription was successful.`,</span>
+    paymentFailedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Payment Failed',</span>
+    paymentFailedBody: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Subscription payment failed. Please update your payment method to keep your access.',</span>
+    trialReminderTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Trial Ends Tomorrow',</span>
+    trialReminderBody: <span class="fstat-no" title="function not covered" >({</span> tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Your ${tier} trial ends tomorrow. Payment will be charged after that.`,</span>
+    trialReminderEmailSubject: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Your trial ends tomorrow',</span>
+    trialReminderEmailHtml: <span class="fstat-no" title="function not covered" >(n</span>ame, { tier }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `&lt;h2&gt;Hi ${name}!&lt;/h2&gt;&lt;p&gt;Your &lt;strong&gt;${tier}&lt;/strong&gt; trial ends tomorrow.&lt;/p&gt;&lt;p&gt;After the trial period, your card will be automatically charged for the subscription.&lt;/p&gt;&lt;p&gt;If you don't want to continue, cancel your subscription in the app's Subscription section.&lt;/p&gt;`,</span>
+    newReferralTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'New Referral!',</span>
+    newReferralBody: <span class="fstat-no" title="function not covered" >({</span> name }) =&gt; <span class="cstat-no" title="statement not covered" >`Your friend ${name} joined using your referral code!`,</span>
+    referralQualifiedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Referral Qualified!',</span>
+    referralQualifiedBody: <span class="fstat-no" title="function not covered" >({</span> name, bonus }) =&gt; <span class="cstat-no" title="statement not covered" >`Your referral ${name} is now active! You earned +${bonus} AI requests.`,</span>
+    referralMilestone5Title: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'5 Referrals!',</span>
+    referralMilestone5Body: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'You earned a free month of Pro! Check your email.',</span>
+  },
+  ru: {
+    sharedExpenseTitle: <span class="fstat-no" title="function not covered" >({</span> accountName }) =&gt; <span class="cstat-no" title="statement not covered" >`Новый расход в "${accountName}"`,</span>
+    sharedExpenseBody: <span class="fstat-no" title="function not covered" >({</span> creatorName, currencyCode, amount, description }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `${creatorName} добавил ${amount} ${currencyCode} за ${description}`,</span>
+    budgetThresholdTitle: <span class="fstat-no" title="function not covered" >({</span> budgetName, threshold }) =&gt; <span class="cstat-no" title="statement not covered" >`Бюджет "${budgetName}" использован на ${threshold}%`,</span>
+    budgetThresholdBody: <span class="fstat-no" title="function not covered" >({</span> currencyCode, spent, total }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `Потрачено ${spent} ${currencyCode} из ${total} ${currencyCode}.`,</span>
+    budgetExceededTitle: <span class="fstat-no" title="function not covered" >({</span> budgetName }) =&gt; <span class="cstat-no" title="statement not covered" >`Бюджет "${budgetName}" превышен!`,</span>
+    budgetExceededBody: <span class="fstat-no" title="function not covered" >({</span> currencyCode, spent, total }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `Потрачено ${spent} ${currencyCode} из запланированных ${total} ${currencyCode}.`,</span>
+    anomalyTitle: <span class="fstat-no" title="function not covered" >({</span> categoryName }) =&gt; <span class="cstat-no" title="statement not covered" >`Необычные траты: ${categoryName}`,</span>
+    anomalyBody: <span class="fstat-no" title="function not covered" >({</span> categoryName, percent }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `В этом месяце вы потратили на ${percent}% больше обычного на ${categoryName}.`,</span>
+    subscriptionActivatedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Подписка активирована!',</span>
+    subscriptionActivatedBody: <span class="fstat-no" title="function not covered" >({</span> tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Ваш пробный период завершён. Подписка ${tier} теперь активна.`,</span>
+    paymentSuccessTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Оплата прошла успешно',</span>
+    paymentSuccessBody: <span class="fstat-no" title="function not covered" >({</span> amount, currency, tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Оплата ${amount} ${currency} за подписку ${tier} прошла успешно.`,</span>
+    paymentFailedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Ошибка оплаты',</span>
+    paymentFailedBody: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Не удалось списать оплату за подписку. Обновите платёжные данные, чтобы сохранить доступ.',</span>
+    trialReminderTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Пробный период заканчивается завтра',</span>
+    trialReminderBody: <span class="fstat-no" title="function not covered" >({</span> tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Ваш пробный период ${tier} заканчивается завтра. После этого будет списана оплата.`,</span>
+    trialReminderEmailSubject: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Ваш пробный период заканчивается завтра',</span>
+    trialReminderEmailHtml: <span class="fstat-no" title="function not covered" >(n</span>ame, { tier }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `&lt;h2&gt;Привет, ${name}!&lt;/h2&gt;&lt;p&gt;Ваш пробный период &lt;strong&gt;${tier}&lt;/strong&gt; заканчивается завтра.&lt;/p&gt;&lt;p&gt;После окончания пробного периода с вашей карты будет автоматически списана оплата за подписку.&lt;/p&gt;&lt;p&gt;Если вы не хотите продолжать, отмените подписку через раздел «Подписка» в приложении.&lt;/p&gt;`,</span>
+    newReferralTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Новый реферал!',</span>
+    newReferralBody: <span class="fstat-no" title="function not covered" >({</span> name }) =&gt; <span class="cstat-no" title="statement not covered" >`Ваш друг ${name} присоединился по вашему коду!`,</span>
+    referralQualifiedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Реферал подтверждён!',</span>
+    referralQualifiedBody: <span class="fstat-no" title="function not covered" >({</span> name, bonus }) =&gt; <span class="cstat-no" title="statement not covered" >`Ваш реферал ${name} активен! Вы получили +${bonus} AI запросов.`,</span>
+    referralMilestone5Title: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'5 рефералов!',</span>
+    referralMilestone5Body: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Вы заработали бесплатный месяц Pro! Проверьте email.',</span>
+  },
+  ua: {
+    sharedExpenseTitle: <span class="fstat-no" title="function not covered" >({</span> accountName }) =&gt; <span class="cstat-no" title="statement not covered" >`Новий витрат у "${accountName}"`,</span>
+    sharedExpenseBody: <span class="fstat-no" title="function not covered" >({</span> creatorName, currencyCode, amount, description }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `${creatorName} додав ${amount} ${currencyCode} за ${description}`,</span>
+    budgetThresholdTitle: <span class="fstat-no" title="function not covered" >({</span> budgetName, threshold }) =&gt; <span class="cstat-no" title="statement not covered" >`Бюджет "${budgetName}" використано на ${threshold}%`,</span>
+    budgetThresholdBody: <span class="fstat-no" title="function not covered" >({</span> currencyCode, spent, total }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `Витрачено ${spent} ${currencyCode} з ${total} ${currencyCode}.`,</span>
+    budgetExceededTitle: <span class="fstat-no" title="function not covered" >({</span> budgetName }) =&gt; <span class="cstat-no" title="statement not covered" >`Бюджет "${budgetName}" перевищено!`,</span>
+    budgetExceededBody: <span class="fstat-no" title="function not covered" >({</span> currencyCode, spent, total }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `Витрачено ${spent} ${currencyCode} із запланованих ${total} ${currencyCode}.`,</span>
+    anomalyTitle: <span class="fstat-no" title="function not covered" >({</span> categoryName }) =&gt; <span class="cstat-no" title="statement not covered" >`Незвичайні витрати: ${categoryName}`,</span>
+    anomalyBody: <span class="fstat-no" title="function not covered" >({</span> categoryName, percent }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `Цього місяця ви витратили на ${percent}% більше за звичайне на ${categoryName}.`,</span>
+    subscriptionActivatedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Підписку активовано!',</span>
+    subscriptionActivatedBody: <span class="fstat-no" title="function not covered" >({</span> tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Ваш пробний період завершено. Підписка ${tier} тепер активна.`,</span>
+    paymentSuccessTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Оплата пройшла успішно',</span>
+    paymentSuccessBody: <span class="fstat-no" title="function not covered" >({</span> amount, currency, tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Оплата ${amount} ${currency} за підписку ${tier} пройшла успішно.`,</span>
+    paymentFailedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Помилка оплати',</span>
+    paymentFailedBody: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Не вдалося списати оплату за підписку. Оновіть платіжні дані, щоб зберегти доступ.',</span>
+    trialReminderTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Пробний період закінчується завтра',</span>
+    trialReminderBody: <span class="fstat-no" title="function not covered" >({</span> tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Ваш пробний період ${tier} закінчується завтра. Після цього буде списано оплату.`,</span>
+    trialReminderEmailSubject: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Ваш пробний період закінчується завтра',</span>
+    trialReminderEmailHtml: <span class="fstat-no" title="function not covered" >(n</span>ame, { tier }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `&lt;h2&gt;Привіт, ${name}!&lt;/h2&gt;&lt;p&gt;Ваш пробний період &lt;strong&gt;${tier}&lt;/strong&gt; закінчується завтра.&lt;/p&gt;&lt;p&gt;Після закінчення пробного періоду з вашої картки буде автоматично списано оплату за підписку.&lt;/p&gt;&lt;p&gt;Якщо ви не хочете продовжувати, скасуйте підписку в розділі «Підписка» в додатку.&lt;/p&gt;`,</span>
+    newReferralTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Новий реферал!',</span>
+    newReferralBody: <span class="fstat-no" title="function not covered" >({</span> name }) =&gt; <span class="cstat-no" title="statement not covered" >`Ваш друг ${name} приєднався за вашим кодом!`,</span>
+    referralQualifiedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Реферал підтверджено!',</span>
+    referralQualifiedBody: <span class="fstat-no" title="function not covered" >({</span> name, bonus }) =&gt; <span class="cstat-no" title="statement not covered" >`Ваш реферал ${name} активний! Ви отримали +${bonus} AI запитів.`,</span>
+    referralMilestone5Title: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'5 рефералів!',</span>
+    referralMilestone5Body: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Ви заробили безкоштовний місяць Pro! Перевірте email.',</span>
+  },
+  pl: {
+    sharedExpenseTitle: <span class="fstat-no" title="function not covered" >({</span> accountName }) =&gt; <span class="cstat-no" title="statement not covered" >`Nowy wydatek w "${accountName}"`,</span>
+    sharedExpenseBody: <span class="fstat-no" title="function not covered" >({</span> creatorName, currencyCode, amount, description }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `${creatorName} dodał ${amount} ${currencyCode} za ${description}`,</span>
+    budgetThresholdTitle: <span class="fstat-no" title="function not covered" >({</span> budgetName, threshold }) =&gt; <span class="cstat-no" title="statement not covered" >`Budżet "${budgetName}" wykorzystany w ${threshold}%`,</span>
+    budgetThresholdBody: <span class="fstat-no" title="function not covered" >({</span> currencyCode, spent, total }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `Wydano ${spent} ${currencyCode} z ${total} ${currencyCode}.`,</span>
+    budgetExceededTitle: <span class="fstat-no" title="function not covered" >({</span> budgetName }) =&gt; <span class="cstat-no" title="statement not covered" >`Budżet "${budgetName}" przekroczony!`,</span>
+    budgetExceededBody: <span class="fstat-no" title="function not covered" >({</span> currencyCode, spent, total }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `Wydano ${spent} ${currencyCode} z planowanych ${total} ${currencyCode}.`,</span>
+    anomalyTitle: <span class="fstat-no" title="function not covered" >({</span> categoryName }) =&gt; <span class="cstat-no" title="statement not covered" >`Nietypowe wydatki: ${categoryName}`,</span>
+    anomalyBody: <span class="fstat-no" title="function not covered" >({</span> categoryName, percent }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `W tym miesiącu wydałeś ${percent}% więcej niż zwykle na ${categoryName}.`,</span>
+    subscriptionActivatedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Subskrypcja aktywowana!',</span>
+    subscriptionActivatedBody: <span class="fstat-no" title="function not covered" >({</span> tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Twój okres próbny się zakończył. Subskrypcja ${tier} jest teraz aktywna.`,</span>
+    paymentSuccessTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Płatność zakończona sukcesem',</span>
+    paymentSuccessBody: <span class="fstat-no" title="function not covered" >({</span> amount, currency, tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Płatność ${amount} ${currency} za subskrypcję ${tier} zakończona sukcesem.`,</span>
+    paymentFailedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Błąd płatności',</span>
+    paymentFailedBody: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Nie udało się pobrać opłaty za subskrypcję. Zaktualizuj dane płatnicze, aby zachować dostęp.',</span>
+    trialReminderTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Okres próbny kończy się jutro',</span>
+    trialReminderBody: <span class="fstat-no" title="function not covered" >({</span> tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Twój okres próbny ${tier} kończy się jutro. Po tym zostanie pobrana opłata.`,</span>
+    trialReminderEmailSubject: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Twój okres próbny kończy się jutro',</span>
+    trialReminderEmailHtml: <span class="fstat-no" title="function not covered" >(n</span>ame, { tier }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `&lt;h2&gt;Cześć ${name}!&lt;/h2&gt;&lt;p&gt;Twój okres próbny &lt;strong&gt;${tier}&lt;/strong&gt; kończy się jutro.&lt;/p&gt;&lt;p&gt;Po zakończeniu okresu próbnego z Twojej karty zostanie automatycznie pobrana opłata za subskrypcję.&lt;/p&gt;&lt;p&gt;Jeśli nie chcesz kontynuować, anuluj subskrypcję w sekcji „Subskrypcja" w aplikacji.&lt;/p&gt;`,</span>
+    newReferralTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Nowe polecenie!',</span>
+    newReferralBody: <span class="fstat-no" title="function not covered" >({</span> name }) =&gt; <span class="cstat-no" title="statement not covered" >`Twój znajomy ${name} dołączył z twoim kodem!`,</span>
+    referralQualifiedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Polecenie potwierdzone!',</span>
+    referralQualifiedBody: <span class="fstat-no" title="function not covered" >({</span> name, bonus }) =&gt; <span class="cstat-no" title="statement not covered" >`Twoje polecenie ${name} jest aktywne! Otrzymałeś +${bonus} zapytań AI.`,</span>
+    referralMilestone5Title: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'5 poleceń!',</span>
+    referralMilestone5Body: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Zdobyłeś darmowy miesiąc Pro! Sprawdź email.',</span>
+  },
+  es: {
+    sharedExpenseTitle: <span class="fstat-no" title="function not covered" >({</span> accountName }) =&gt; <span class="cstat-no" title="statement not covered" >`Nuevo gasto en "${accountName}"`,</span>
+    sharedExpenseBody: <span class="fstat-no" title="function not covered" >({</span> creatorName, currencyCode, amount, description }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `${creatorName} agregó ${amount} ${currencyCode} por ${description}`,</span>
+    budgetThresholdTitle: <span class="fstat-no" title="function not covered" >({</span> budgetName, threshold }) =&gt; <span class="cstat-no" title="statement not covered" >`Presupuesto "${budgetName}" al ${threshold}%`,</span>
+    budgetThresholdBody: <span class="fstat-no" title="function not covered" >({</span> currencyCode, spent, total }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `Gastado ${spent} ${currencyCode} de ${total} ${currencyCode}.`,</span>
+    budgetExceededTitle: <span class="fstat-no" title="function not covered" >({</span> budgetName }) =&gt; <span class="cstat-no" title="statement not covered" >`¡Presupuesto "${budgetName}" superado!`,</span>
+    budgetExceededBody: <span class="fstat-no" title="function not covered" >({</span> currencyCode, spent, total }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `Has gastado ${spent} ${currencyCode} de tu presupuesto de ${total} ${currencyCode}.`,</span>
+    anomalyTitle: <span class="fstat-no" title="function not covered" >({</span> categoryName }) =&gt; <span class="cstat-no" title="statement not covered" >`Gasto inusual en ${categoryName}`,</span>
+    anomalyBody: <span class="fstat-no" title="function not covered" >({</span> categoryName, percent }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `Has gastado ${percent}% más de lo habitual en ${categoryName} este mes.`,</span>
+    subscriptionActivatedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'¡Suscripción activada!',</span>
+    subscriptionActivatedBody: <span class="fstat-no" title="function not covered" >({</span> tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Tu periodo de prueba ha terminado. La suscripción ${tier} está activa.`,</span>
+    paymentSuccessTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Pago exitoso',</span>
+    paymentSuccessBody: <span class="fstat-no" title="function not covered" >({</span> amount, currency, tier }) =&gt; <span class="cstat-no" title="statement not covered" >`El pago de ${amount} ${currency} por la suscripción ${tier} fue exitoso.`,</span>
+    paymentFailedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Error de pago',</span>
+    paymentFailedBody: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'No se pudo cobrar la suscripción. Actualiza tu método de pago para mantener el acceso.',</span>
+    trialReminderTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'La prueba termina mañana',</span>
+    trialReminderBody: <span class="fstat-no" title="function not covered" >({</span> tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Tu periodo de prueba ${tier} termina mañana. Después se cobrará el pago.`,</span>
+    trialReminderEmailSubject: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Tu periodo de prueba termina mañana',</span>
+    trialReminderEmailHtml: <span class="fstat-no" title="function not covered" >(n</span>ame, { tier }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `&lt;h2&gt;¡Hola ${name}!&lt;/h2&gt;&lt;p&gt;Tu periodo de prueba &lt;strong&gt;${tier}&lt;/strong&gt; termina mañana.&lt;/p&gt;&lt;p&gt;Después del periodo de prueba, se cobrará automáticamente a tu tarjeta la suscripción.&lt;/p&gt;&lt;p&gt;Si no deseas continuar, cancela tu suscripción en la sección "Suscripción" de la app.&lt;/p&gt;`,</span>
+    newReferralTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'¡Nuevo referido!',</span>
+    newReferralBody: <span class="fstat-no" title="function not covered" >({</span> name }) =&gt; <span class="cstat-no" title="statement not covered" >`¡Tu amigo ${name} se unió con tu código!`,</span>
+    referralQualifiedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'¡Referido confirmado!',</span>
+    referralQualifiedBody: <span class="fstat-no" title="function not covered" >({</span> name, bonus }) =&gt; <span class="cstat-no" title="statement not covered" >`¡Tu referido ${name} está activo! Ganaste +${bonus} solicitudes AI.`,</span>
+    referralMilestone5Title: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'¡5 referidos!',</span>
+    referralMilestone5Body: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'¡Ganaste un mes gratis de Pro! Revisa tu email.',</span>
+  },
+  fr: {
+    sharedExpenseTitle: <span class="fstat-no" title="function not covered" >({</span> accountName }) =&gt; <span class="cstat-no" title="statement not covered" >`Nouvelle dépense dans "${accountName}"`,</span>
+    sharedExpenseBody: <span class="fstat-no" title="function not covered" >({</span> creatorName, currencyCode, amount, description }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `${creatorName} a ajouté ${amount} ${currencyCode} pour ${description}`,</span>
+    budgetThresholdTitle: <span class="fstat-no" title="function not covered" >({</span> budgetName, threshold }) =&gt; <span class="cstat-no" title="statement not covered" >`Budget "${budgetName}" à ${threshold}%`,</span>
+    budgetThresholdBody: <span class="fstat-no" title="function not covered" >({</span> currencyCode, spent, total }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `${spent} ${currencyCode} dépensés sur ${total} ${currencyCode}.`,</span>
+    budgetExceededTitle: <span class="fstat-no" title="function not covered" >({</span> budgetName }) =&gt; <span class="cstat-no" title="statement not covered" >`Budget "${budgetName}" dépassé !`,</span>
+    budgetExceededBody: <span class="fstat-no" title="function not covered" >({</span> currencyCode, spent, total }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `Vous avez dépensé ${spent} ${currencyCode} sur votre budget de ${total} ${currencyCode}.`,</span>
+    anomalyTitle: <span class="fstat-no" title="function not covered" >({</span> categoryName }) =&gt; <span class="cstat-no" title="statement not covered" >`Dépense inhabituellement élevée : ${categoryName}`,</span>
+    anomalyBody: <span class="fstat-no" title="function not covered" >({</span> categoryName, percent }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `Vous avez dépensé ${percent}% de plus que d'habitude pour ${categoryName} ce mois-ci.`,</span>
+    subscriptionActivatedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Abonnement activé !',</span>
+    subscriptionActivatedBody: <span class="fstat-no" title="function not covered" >({</span> tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Votre essai est terminé. L'abonnement ${tier} est maintenant actif.`,</span>
+    paymentSuccessTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Paiement réussi',</span>
+    paymentSuccessBody: <span class="fstat-no" title="function not covered" >({</span> amount, currency, tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Le paiement de ${amount} ${currency} pour l'abonnement ${tier} a réussi.`,</span>
+    paymentFailedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Échec du paiement',</span>
+    paymentFailedBody: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Le paiement de l\'abonnement a échoué. Veuillez mettre à jour votre moyen de paiement.',</span>
+    trialReminderTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'L\'essai se termine demain',</span>
+    trialReminderBody: <span class="fstat-no" title="function not covered" >({</span> tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Votre essai ${tier} se termine demain. Le paiement sera prélevé après.`,</span>
+    trialReminderEmailSubject: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Votre essai se termine demain',</span>
+    trialReminderEmailHtml: <span class="fstat-no" title="function not covered" >(n</span>ame, { tier }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `&lt;h2&gt;Bonjour ${name} !&lt;/h2&gt;&lt;p&gt;Votre essai &lt;strong&gt;${tier}&lt;/strong&gt; se termine demain.&lt;/p&gt;&lt;p&gt;Après la période d'essai, votre carte sera automatiquement débitée pour l'abonnement.&lt;/p&gt;&lt;p&gt;Si vous ne souhaitez pas continuer, annulez votre abonnement dans la section « Abonnement » de l'application.&lt;/p&gt;`,</span>
+    newReferralTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Nouveau parrainage !',</span>
+    newReferralBody: <span class="fstat-no" title="function not covered" >({</span> name }) =&gt; <span class="cstat-no" title="statement not covered" >`Votre ami ${name} a rejoint avec votre code !`,</span>
+    referralQualifiedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Parrainage confirmé !',</span>
+    referralQualifiedBody: <span class="fstat-no" title="function not covered" >({</span> name, bonus }) =&gt; <span class="cstat-no" title="statement not covered" >`Votre filleul ${name} est actif ! Vous avez gagné +${bonus} requêtes AI.`,</span>
+    referralMilestone5Title: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'5 parrainages !',</span>
+    referralMilestone5Body: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Vous avez gagné un mois Pro gratuit ! Vérifiez votre email.',</span>
+  },
+  de: {
+    sharedExpenseTitle: <span class="fstat-no" title="function not covered" >({</span> accountName }) =&gt; <span class="cstat-no" title="statement not covered" >`Neue Ausgabe in "${accountName}"`,</span>
+    sharedExpenseBody: <span class="fstat-no" title="function not covered" >({</span> creatorName, currencyCode, amount, description }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `${creatorName} hat ${amount} ${currencyCode} für ${description} hinzugefügt`,</span>
+    budgetThresholdTitle: <span class="fstat-no" title="function not covered" >({</span> budgetName, threshold }) =&gt; <span class="cstat-no" title="statement not covered" >`Budget "${budgetName}" zu ${threshold}% genutzt`,</span>
+    budgetThresholdBody: <span class="fstat-no" title="function not covered" >({</span> currencyCode, spent, total }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `${spent} ${currencyCode} von ${total} ${currencyCode} ausgegeben.`,</span>
+    budgetExceededTitle: <span class="fstat-no" title="function not covered" >({</span> budgetName }) =&gt; <span class="cstat-no" title="statement not covered" >`Budget "${budgetName}" überschritten!`,</span>
+    budgetExceededBody: <span class="fstat-no" title="function not covered" >({</span> currencyCode, spent, total }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `Du hast ${spent} ${currencyCode} von deinem Budget von ${total} ${currencyCode} ausgegeben.`,</span>
+    anomalyTitle: <span class="fstat-no" title="function not covered" >({</span> categoryName }) =&gt; <span class="cstat-no" title="statement not covered" >`Ungewöhnliche Ausgaben: ${categoryName}`,</span>
+    anomalyBody: <span class="fstat-no" title="function not covered" >({</span> categoryName, percent }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `Du hast diesen Monat ${percent}% mehr als üblich für ${categoryName} ausgegeben.`,</span>
+    subscriptionActivatedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Abonnement aktiviert!',</span>
+    subscriptionActivatedBody: <span class="fstat-no" title="function not covered" >({</span> tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Deine Testphase ist beendet. Das ${tier}-Abonnement ist jetzt aktiv.`,</span>
+    paymentSuccessTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Zahlung erfolgreich',</span>
+    paymentSuccessBody: <span class="fstat-no" title="function not covered" >({</span> amount, currency, tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Zahlung von ${amount} ${currency} für das ${tier}-Abonnement war erfolgreich.`,</span>
+    paymentFailedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Zahlungsfehler',</span>
+    paymentFailedBody: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Die Abbuchung für das Abonnement ist fehlgeschlagen. Bitte aktualisiere deine Zahlungsdaten.',</span>
+    trialReminderTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Testphase endet morgen',</span>
+    trialReminderBody: <span class="fstat-no" title="function not covered" >({</span> tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Deine ${tier}-Testphase endet morgen. Danach wird die Zahlung abgebucht.`,</span>
+    trialReminderEmailSubject: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Deine Testphase endet morgen',</span>
+    trialReminderEmailHtml: <span class="fstat-no" title="function not covered" >(n</span>ame, { tier }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `&lt;h2&gt;Hallo ${name}!&lt;/h2&gt;&lt;p&gt;Deine &lt;strong&gt;${tier}&lt;/strong&gt;-Testphase endet morgen.&lt;/p&gt;&lt;p&gt;Nach der Testphase wird deine Karte automatisch für das Abonnement belastet.&lt;/p&gt;&lt;p&gt;Wenn du nicht fortfahren möchtest, kündige dein Abonnement im Abschnitt „Abonnement" der App.&lt;/p&gt;`,</span>
+    newReferralTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Neue Empfehlung!',</span>
+    newReferralBody: <span class="fstat-no" title="function not covered" >({</span> name }) =&gt; <span class="cstat-no" title="statement not covered" >`Dein Freund ${name} ist mit deinem Code beigetreten!`,</span>
+    referralQualifiedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Empfehlung bestätigt!',</span>
+    referralQualifiedBody: <span class="fstat-no" title="function not covered" >({</span> name, bonus }) =&gt; <span class="cstat-no" title="statement not covered" >`Deine Empfehlung ${name} ist aktiv! Du hast +${bonus} AI-Anfragen verdient.`,</span>
+    referralMilestone5Title: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'5 Empfehlungen!',</span>
+    referralMilestone5Body: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Du hast einen kostenlosen Monat Pro verdient! Prüfe deine E-Mail.',</span>
+  },
+  be: {
+    sharedExpenseTitle: <span class="fstat-no" title="function not covered" >({</span> accountName }) =&gt; <span class="cstat-no" title="statement not covered" >`Новы расход у "${accountName}"`,</span>
+    sharedExpenseBody: <span class="fstat-no" title="function not covered" >({</span> creatorName, currencyCode, amount, description }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `${creatorName} дадаў ${amount} ${currencyCode} за ${description}`,</span>
+    budgetThresholdTitle: <span class="fstat-no" title="function not covered" >({</span> budgetName, threshold }) =&gt; <span class="cstat-no" title="statement not covered" >`Бюджэт "${budgetName}" выкарыстаны на ${threshold}%`,</span>
+    budgetThresholdBody: <span class="fstat-no" title="function not covered" >({</span> currencyCode, spent, total }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `Патрачана ${spent} ${currencyCode} з ${total} ${currencyCode}.`,</span>
+    budgetExceededTitle: <span class="fstat-no" title="function not covered" >({</span> budgetName }) =&gt; <span class="cstat-no" title="statement not covered" >`Бюджэт "${budgetName}" перавышаны!`,</span>
+    budgetExceededBody: <span class="fstat-no" title="function not covered" >({</span> currencyCode, spent, total }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `Патрачана ${spent} ${currencyCode} з запланаваных ${total} ${currencyCode}.`,</span>
+    anomalyTitle: <span class="fstat-no" title="function not covered" >({</span> categoryName }) =&gt; <span class="cstat-no" title="statement not covered" >`Незвычайныя выдаткі: ${categoryName}`,</span>
+    anomalyBody: <span class="fstat-no" title="function not covered" >({</span> categoryName, percent }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `У гэтым месяцы вы патрацілі на ${percent}% больш за звычайнае на ${categoryName}.`,</span>
+    subscriptionActivatedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Падпіска актывавана!',</span>
+    subscriptionActivatedBody: <span class="fstat-no" title="function not covered" >({</span> tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Ваш пробны перыяд скончыўся. Падпіска ${tier} цяпер актыўная.`,</span>
+    paymentSuccessTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Аплата прайшла паспяхова',</span>
+    paymentSuccessBody: <span class="fstat-no" title="function not covered" >({</span> amount, currency, tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Аплата ${amount} ${currency} за падпіску ${tier} прайшла паспяхова.`,</span>
+    paymentFailedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Памылка аплаты',</span>
+    paymentFailedBody: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Не атрымалася спісаць аплату за падпіску. Абнавіце плацёжныя дадзеныя, каб захаваць доступ.',</span>
+    trialReminderTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Пробны перыяд заканчваецца заўтра',</span>
+    trialReminderBody: <span class="fstat-no" title="function not covered" >({</span> tier }) =&gt; <span class="cstat-no" title="statement not covered" >`Ваш пробны перыяд ${tier} заканчваецца заўтра. Пасля гэтага будзе спісана аплата.`,</span>
+    trialReminderEmailSubject: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Ваш пробны перыяд заканчваецца заўтра',</span>
+    trialReminderEmailHtml: <span class="fstat-no" title="function not covered" >(n</span>ame, { tier }) =&gt;
+<span class="cstat-no" title="statement not covered" >      `&lt;h2&gt;Прывітанне, ${name}!&lt;/h2&gt;&lt;p&gt;Ваш пробны перыяд &lt;strong&gt;${tier}&lt;/strong&gt; заканчваецца заўтра.&lt;/p&gt;&lt;p&gt;Пасля заканчэння пробнага перыяду з вашай карткі будзе аўтаматычна спісана аплата за падпіску.&lt;/p&gt;&lt;p&gt;Калі вы не жадаеце працягваць, скасуйце падпіску ў раздзеле «Падпіска» ў дадатку.&lt;/p&gt;`,</span>
+    newReferralTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Новы рэферал!',</span>
+    newReferralBody: <span class="fstat-no" title="function not covered" >({</span> name }) =&gt; <span class="cstat-no" title="statement not covered" >`Ваш сябар ${name} далучыўся па вашаму коду!`,</span>
+    referralQualifiedTitle: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Рэферал пацверджаны!',</span>
+    referralQualifiedBody: <span class="fstat-no" title="function not covered" >({</span> name, bonus }) =&gt; <span class="cstat-no" title="statement not covered" >`Ваш рэферал ${name} актыўны! Вы атрымалі +${bonus} AI запытаў.`,</span>
+    referralMilestone5Title: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'5 рэфералаў!',</span>
+    referralMilestone5Body: <span class="fstat-no" title="function not covered" >() =</span>&gt; <span class="cstat-no" title="statement not covered" >'Вы заработалі бясплатны месяц Pro! Праверце email.',</span>
+  },
+};
+&nbsp;
+function <span class="fstat-no" title="function not covered" >t(</span>lang: Lang) {
+<span class="cstat-no" title="statement not covered" >  return translations[lang] || translations['en'];</span>
+}
+&nbsp;
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >s</span>haredExpenseTitle(</span>lang: Lang, params: SharedExpenseParams): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).sharedExpenseTitle(params);</span>
+}
+&nbsp;
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >s</span>haredExpenseBody(</span>lang: Lang, params: SharedExpenseParams): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).sharedExpenseBody(params);</span>
+}
+&nbsp;
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >b</span>udgetThresholdTitle(</span>lang: Lang, params: BudgetThresholdParams): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).budgetThresholdTitle(params);</span>
+}
+&nbsp;
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >b</span>udgetThresholdBody(</span>lang: Lang, params: BudgetThresholdParams): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).budgetThresholdBody(params);</span>
+}
+&nbsp;
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >b</span>udgetExceededTitle(</span>lang: Lang, params: BudgetThresholdParams): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).budgetExceededTitle(params);</span>
+}
+&nbsp;
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >b</span>udgetExceededBody(</span>lang: Lang, params: BudgetThresholdParams): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).budgetExceededBody(params);</span>
+}
+&nbsp;
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >a</span>nomalyTitle(</span>lang: Lang, params: SpendingAnomalyParams): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).anomalyTitle(params);</span>
+}
+&nbsp;
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >a</span>nomalyBody(</span>lang: Lang, params: SpendingAnomalyParams): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).anomalyBody(params);</span>
+}
+&nbsp;
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >s</span>ubscriptionActivatedTitle(</span>lang: Lang): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).subscriptionActivatedTitle();</span>
+}
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >s</span>ubscriptionActivatedBody(</span>lang: Lang, params: SubscriptionActivatedParams): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).subscriptionActivatedBody(params);</span>
+}
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >p</span>aymentSuccessTitle(</span>lang: Lang): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).paymentSuccessTitle();</span>
+}
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >p</span>aymentSuccessBody(</span>lang: Lang, params: PaymentSuccessParams): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).paymentSuccessBody(params);</span>
+}
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >p</span>aymentFailedTitle(</span>lang: Lang): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).paymentFailedTitle();</span>
+}
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >p</span>aymentFailedBody(</span>lang: Lang): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).paymentFailedBody();</span>
+}
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >t</span>rialReminderTitle(</span>lang: Lang): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).trialReminderTitle();</span>
+}
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >t</span>rialReminderBody(</span>lang: Lang, params: TrialReminderParams): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).trialReminderBody(params);</span>
+}
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >t</span>rialReminderEmailSubject(</span>lang: Lang): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).trialReminderEmailSubject();</span>
+}
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >t</span>rialReminderEmailHtml(</span>lang: Lang, name: string, params: TrialReminderParams): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).trialReminderEmailHtml(name, params);</span>
+}
+&nbsp;
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >n</span>ewReferralTitle(</span>lang: Lang): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).newReferralTitle();</span>
+}
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >n</span>ewReferralBody(</span>lang: Lang, params: ReferralNameParams): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).newReferralBody(params);</span>
+}
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >r</span>eferralQualifiedTitle(</span>lang: Lang): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).referralQualifiedTitle();</span>
+}
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >r</span>eferralQualifiedBody(</span>lang: Lang, params: ReferralQualifiedParams): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).referralQualifiedBody(params);</span>
+}
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >r</span>eferralMilestone5Title(</span>lang: Lang): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).referralMilestone5Title();</span>
+}
+<span class="cstat-no" title="statement not covered" >export function <span class="fstat-no" title="function not covered" >r</span>eferralMilestone5Body(</span>lang: Lang): string {
+<span class="cstat-no" title="statement not covered" >  return t(lang).referralMilestone5Body();</span>
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-05-08T14:31:17.306Z
+            </div>
+        <script src="../../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../../sorter.js"></script>
+        <script src="../../../block-navigation.js"></script>
+    </body>
+</html>
+    

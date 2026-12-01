@@ -1,0 +1,10 @@
+import { type CompedSubRow } from '../admin/admin-comped.util';
+export declare const COMMUNITY_MIN_ACCOUNT_AGE_DAYS = 7;
+export declare const COMMUNITY_MIN_CONTRIBUTOR_EXPENSES = 15;
+export declare const COMMUNITY_TRUSTED_TENURE_DAYS = 60;
+export declare function mondayOfWeek(date: Date): Date;
+export declare function regionBucket(lat: number, lng: number, city?: string | null): string;
+export declare function computeContributorKey(salt: string, userId: string): string;
+export declare function normalizeCommunityMerchant(merchant: string | null | undefined): string | null;
+export declare function isEligibleContributor(accountAgeDays: number, expenseCount: number, minAgeDays: number, minExpenses: number): boolean;
+export declare function isTrustedContributor(accountAgeDays: number, sub: CompedSubRow | null | undefined, trustedTenureDays: number): boolean;

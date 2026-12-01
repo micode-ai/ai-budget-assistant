@@ -67,6 +67,7 @@ import { ReceiptSplitModule } from './modules/receipt-split/receipt-split.module
 import { RestoreCredentialsModule } from './modules/restore-credentials/restore-credentials.module';
 import { RecentlyDeletedModule } from './modules/recently-deleted/recently-deleted.module';
 import { TelemetryModule } from './modules/telemetry/telemetry.module';
+import { ChartDigestModule } from './modules/chart-digest/chart-digest.module';
 import { VoiceDigestModule } from './modules/voice-digest/voice-digest.module';
 import { InboundMailModule } from './modules/inbound-mail/inbound-mail.module';
 import { OAuthModule } from './modules/oauth/oauth.module';
@@ -106,6 +107,7 @@ import { McpModule } from './modules/mcp/mcp.module';
     // senders register themselves into it, so it must be in the graph
     // before (or alongside) those bot modules.
     VoiceDigestModule,
+    ChartDigestModule,
     InboundMailModule,
 
     // Infrastructure

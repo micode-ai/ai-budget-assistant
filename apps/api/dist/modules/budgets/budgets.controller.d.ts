@@ -1,0 +1,311 @@
+import { BudgetsService } from './budgets.service';
+import { AuthenticatedRequest } from '../../common/types';
+import { CreateBudgetDto, UpdateBudgetDto, BudgetFiltersDto } from './dto';
+export declare class BudgetsController {
+    private readonly budgetsService;
+    constructor(budgetsService: BudgetsService);
+    create(req: AuthenticatedRequest, dto: CreateBudgetDto): Promise<({
+        categoryAllocations: ({
+            category: {
+                type: string;
+                id: string;
+                name: string;
+                createdAt: Date;
+                updatedAt: Date;
+                userId: string | null;
+                isDeleted: boolean;
+                accountId: string | null;
+                icon: string | null;
+                clientId: string | null;
+                syncVersion: number;
+                encryptedPayload: string | null;
+                encryptionKeyVersion: number | null;
+                color: string | null;
+                coicopDivision: string | null;
+                coicopSource: string | null;
+                systemKey: string | null;
+                nameCustomized: boolean;
+                isSystem: boolean;
+                parentId: string | null;
+                embedding: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            amount: import("@prisma/client/runtime/library").Decimal;
+            categoryId: string;
+            isDeleted: boolean;
+            syncVersion: number;
+            budgetId: string;
+        })[];
+    } & {
+        id: string;
+        name: string;
+        currencyCode: string;
+        createdAt: Date;
+        updatedAt: Date;
+        amount: import("@prisma/client/runtime/library").Decimal;
+        startDate: Date;
+        endDate: Date | null;
+        isActive: boolean;
+        period: string;
+        userId: string;
+        isDeleted: boolean;
+        accountId: string;
+        clientId: string;
+        syncVersion: number;
+        encryptedPayload: string | null;
+        encryptionKeyVersion: number | null;
+        createdByOAuthClientId: string | null;
+        alertThreshold: number;
+    }) | null>;
+    findAll(req: AuthenticatedRequest, filters: BudgetFiltersDto): Promise<({
+        categoryAllocations: ({
+            category: {
+                type: string;
+                id: string;
+                name: string;
+                createdAt: Date;
+                updatedAt: Date;
+                userId: string | null;
+                isDeleted: boolean;
+                accountId: string | null;
+                icon: string | null;
+                clientId: string | null;
+                syncVersion: number;
+                encryptedPayload: string | null;
+                encryptionKeyVersion: number | null;
+                color: string | null;
+                coicopDivision: string | null;
+                coicopSource: string | null;
+                systemKey: string | null;
+                nameCustomized: boolean;
+                isSystem: boolean;
+                parentId: string | null;
+                embedding: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            amount: import("@prisma/client/runtime/library").Decimal;
+            categoryId: string;
+            isDeleted: boolean;
+            syncVersion: number;
+            budgetId: string;
+        })[];
+    } & {
+        id: string;
+        name: string;
+        currencyCode: string;
+        createdAt: Date;
+        updatedAt: Date;
+        amount: import("@prisma/client/runtime/library").Decimal;
+        startDate: Date;
+        endDate: Date | null;
+        isActive: boolean;
+        period: string;
+        userId: string;
+        isDeleted: boolean;
+        accountId: string;
+        clientId: string;
+        syncVersion: number;
+        encryptedPayload: string | null;
+        encryptionKeyVersion: number | null;
+        createdByOAuthClientId: string | null;
+        alertThreshold: number;
+    })[]>;
+    findOne(req: AuthenticatedRequest, id: string): Promise<{
+        categoryAllocations: ({
+            category: {
+                type: string;
+                id: string;
+                name: string;
+                createdAt: Date;
+                updatedAt: Date;
+                userId: string | null;
+                isDeleted: boolean;
+                accountId: string | null;
+                icon: string | null;
+                clientId: string | null;
+                syncVersion: number;
+                encryptedPayload: string | null;
+                encryptionKeyVersion: number | null;
+                color: string | null;
+                coicopDivision: string | null;
+                coicopSource: string | null;
+                systemKey: string | null;
+                nameCustomized: boolean;
+                isSystem: boolean;
+                parentId: string | null;
+                embedding: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            amount: import("@prisma/client/runtime/library").Decimal;
+            categoryId: string;
+            isDeleted: boolean;
+            syncVersion: number;
+            budgetId: string;
+        })[];
+    } & {
+        id: string;
+        name: string;
+        currencyCode: string;
+        createdAt: Date;
+        updatedAt: Date;
+        amount: import("@prisma/client/runtime/library").Decimal;
+        startDate: Date;
+        endDate: Date | null;
+        isActive: boolean;
+        period: string;
+        userId: string;
+        isDeleted: boolean;
+        accountId: string;
+        clientId: string;
+        syncVersion: number;
+        encryptedPayload: string | null;
+        encryptionKeyVersion: number | null;
+        createdByOAuthClientId: string | null;
+        alertThreshold: number;
+    }>;
+    getHistory(req: AuthenticatedRequest, id: string, periods?: string): Promise<{
+        periodStart: string;
+        periodEnd: string;
+        limit: number;
+        actual: number;
+        isOverBudget: boolean;
+    }[]>;
+    getProgress(req: AuthenticatedRequest, id: string): Promise<{
+        budget: {
+            categoryAllocations: ({
+                category: {
+                    type: string;
+                    id: string;
+                    name: string;
+                    createdAt: Date;
+                    updatedAt: Date;
+                    userId: string | null;
+                    isDeleted: boolean;
+                    accountId: string | null;
+                    icon: string | null;
+                    clientId: string | null;
+                    syncVersion: number;
+                    encryptedPayload: string | null;
+                    encryptionKeyVersion: number | null;
+                    color: string | null;
+                    coicopDivision: string | null;
+                    coicopSource: string | null;
+                    systemKey: string | null;
+                    nameCustomized: boolean;
+                    isSystem: boolean;
+                    parentId: string | null;
+                    embedding: import("@prisma/client/runtime/library").JsonValue | null;
+                };
+            } & {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                amount: import("@prisma/client/runtime/library").Decimal;
+                categoryId: string;
+                isDeleted: boolean;
+                syncVersion: number;
+                budgetId: string;
+            })[];
+        } & {
+            id: string;
+            name: string;
+            currencyCode: string;
+            createdAt: Date;
+            updatedAt: Date;
+            amount: import("@prisma/client/runtime/library").Decimal;
+            startDate: Date;
+            endDate: Date | null;
+            isActive: boolean;
+            period: string;
+            userId: string;
+            isDeleted: boolean;
+            accountId: string;
+            clientId: string;
+            syncVersion: number;
+            encryptedPayload: string | null;
+            encryptionKeyVersion: number | null;
+            createdByOAuthClientId: string | null;
+            alertThreshold: number;
+        };
+        periodStart: Date;
+        periodEnd: Date;
+        spent: number;
+        remaining: number;
+        overBy: number;
+        percentageUsed: number;
+        isOverBudget: boolean;
+        daysRemaining: number;
+        projectedTotal: number;
+        dailyBurnRate: number;
+        estimatedExhaustionDate: string | undefined;
+        categoryBreakdown: any[] | undefined;
+    }>;
+    update(req: AuthenticatedRequest, id: string, dto: UpdateBudgetDto): Promise<({
+        categoryAllocations: ({
+            category: {
+                type: string;
+                id: string;
+                name: string;
+                createdAt: Date;
+                updatedAt: Date;
+                userId: string | null;
+                isDeleted: boolean;
+                accountId: string | null;
+                icon: string | null;
+                clientId: string | null;
+                syncVersion: number;
+                encryptedPayload: string | null;
+                encryptionKeyVersion: number | null;
+                color: string | null;
+                coicopDivision: string | null;
+                coicopSource: string | null;
+                systemKey: string | null;
+                nameCustomized: boolean;
+                isSystem: boolean;
+                parentId: string | null;
+                embedding: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            amount: import("@prisma/client/runtime/library").Decimal;
+            categoryId: string;
+            isDeleted: boolean;
+            syncVersion: number;
+            budgetId: string;
+        })[];
+    } & {
+        id: string;
+        name: string;
+        currencyCode: string;
+        createdAt: Date;
+        updatedAt: Date;
+        amount: import("@prisma/client/runtime/library").Decimal;
+        startDate: Date;
+        endDate: Date | null;
+        isActive: boolean;
+        period: string;
+        userId: string;
+        isDeleted: boolean;
+        accountId: string;
+        clientId: string;
+        syncVersion: number;
+        encryptedPayload: string | null;
+        encryptionKeyVersion: number | null;
+        createdByOAuthClientId: string | null;
+        alertThreshold: number;
+    }) | null>;
+    remove(req: AuthenticatedRequest, id: string): Promise<{
+        success: boolean;
+    }>;
+}

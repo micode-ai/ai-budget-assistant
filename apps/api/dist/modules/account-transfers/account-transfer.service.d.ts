@@ -1,0 +1,73 @@
+import { PrismaService } from '../../database/prisma.service';
+import { CreateAccountTransferDto, UpdateAccountTransferDto } from './dto';
+export declare class AccountTransferService {
+    private readonly prisma;
+    constructor(prisma: PrismaService);
+    create(accountId: string, userId: string, dto: CreateAccountTransferDto): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        userId: string;
+        fromCurrency: string;
+        toCurrency: string;
+        isDeleted: boolean;
+        date: Date;
+        clientId: string;
+        notes: string | null;
+        syncVersion: number;
+        fromAmount: import("@prisma/client/runtime/library").Decimal;
+        toAmount: import("@prisma/client/runtime/library").Decimal;
+        exchangeRate: import("@prisma/client/runtime/library").Decimal;
+        fromAccountId: string;
+        toAccountId: string;
+        countAsIncome: boolean;
+        linkedIncomeId: string | null;
+    }>;
+    private createRow;
+    findAll(accountId: string, _userId: string): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        userId: string;
+        fromCurrency: string;
+        toCurrency: string;
+        isDeleted: boolean;
+        date: Date;
+        clientId: string;
+        notes: string | null;
+        syncVersion: number;
+        fromAmount: import("@prisma/client/runtime/library").Decimal;
+        toAmount: import("@prisma/client/runtime/library").Decimal;
+        exchangeRate: import("@prisma/client/runtime/library").Decimal;
+        fromAccountId: string;
+        toAccountId: string;
+        countAsIncome: boolean;
+        linkedIncomeId: string | null;
+    }[]>;
+    update(accountId: string, userId: string, id: string, dto: UpdateAccountTransferDto): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        userId: string;
+        fromCurrency: string;
+        toCurrency: string;
+        isDeleted: boolean;
+        date: Date;
+        clientId: string;
+        notes: string | null;
+        syncVersion: number;
+        fromAmount: import("@prisma/client/runtime/library").Decimal;
+        toAmount: import("@prisma/client/runtime/library").Decimal;
+        exchangeRate: import("@prisma/client/runtime/library").Decimal;
+        fromAccountId: string;
+        toAccountId: string;
+        countAsIncome: boolean;
+        linkedIncomeId: string | null;
+    }>;
+    private findOwnedTransfer;
+    private assertCanTransferBetween;
+    private buildUpdateData;
+    remove(accountId: string, userId: string, id: string): Promise<{
+        success: boolean;
+    }>;
+}

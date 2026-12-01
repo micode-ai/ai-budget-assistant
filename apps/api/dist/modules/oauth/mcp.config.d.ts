@@ -1,0 +1,12 @@
+import type { ConfigService } from '@nestjs/config';
+import type { PublicScope } from './oauth-scopes';
+export declare const DEFAULT_MCP_RESOURCE_URL = "https://api.ai-budget.pl/mcp";
+export declare const DEFAULT_OAUTH_ISSUER = "https://api.ai-budget.pl";
+export declare const DEFAULT_OAUTH_AUTHORIZE_URL = "https://app.ai-budget.pl/authorize";
+export declare const MCP_DEFAULT_SCOPES: readonly ["expenses:read", "categories:read", "incomes:read", "budgets:read", "analytics:read"];
+export declare const DCR_ALLOWED_SCOPES: readonly PublicScope[];
+export declare function isMcpEnabled(config: ConfigService): boolean;
+export declare function normalizeResourceUrl(raw: string): string | null;
+export declare function mcpResourceUrl(config: ConfigService): string;
+export declare function oauthIssuer(config: ConfigService): string;
+export declare function oauthAuthorizeUrl(config: ConfigService): string;

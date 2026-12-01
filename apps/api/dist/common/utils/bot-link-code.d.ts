@@ -1,0 +1,12 @@
+import type { CacheService } from '../cache/cache.service';
+export declare const LINK_CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+export declare const LINK_CODE_LENGTH = 8;
+export declare const LINK_ATTEMPTS_PER_IDENTITY = 5;
+export declare const LINK_ATTEMPTS_PER_PLATFORM = 300;
+export declare const LINK_ATTEMPT_WINDOW_MS: number;
+export declare const LINK_TOO_MANY_ATTEMPTS = "Too many attempts. Please wait 15 minutes and try again.";
+export declare const LINK_INVALID_CODE = "Invalid or expired code. Please generate a new one in the app.";
+export type BotPlatform = 'telegram' | 'whatsapp' | 'slack';
+export declare function generateLinkCode(): string;
+export declare function normalizeLinkCode(raw: string): string;
+export declare function linkAttemptAllowed(cache: CacheService, platform: BotPlatform, identity: string): Promise<boolean>;

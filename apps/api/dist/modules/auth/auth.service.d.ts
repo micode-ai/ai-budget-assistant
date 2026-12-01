@@ -1,0 +1,242 @@
+import { JwtService } from '@nestjs/jwt';
+import { ConfigService } from '@nestjs/config';
+import type { User } from '@prisma/client';
+import { MailService } from '../mail/mail.service';
+import { UsersService } from '../users/users.service';
+import { AccountsService } from '../accounts/accounts.service';
+import { TelegramService } from '../telegram/telegram.service';
+import { AdminGateway } from '../admin/admin.gateway';
+import { ReferralsService } from '../referrals/referrals.service';
+import { RegisterDto, LoginDto, ChangeEmailRequestDto, ChangeEmailConfirmDto, GoogleAuthDto } from './dto';
+import { GoogleTokenVerifier } from './google-token-verifier';
+import { CacheService } from '../../common/cache/cache.service';
+export declare const LOGIN_ATTEMPTS_PER_EMAIL = 10;
+export declare const LOGIN_ATTEMPTS_PER_IP = 50;
+export declare class AuthService {
+    private readonly usersService;
+    private readonly accountsService;
+    private readonly telegramService;
+    private readonly mailService;
+    private readonly jwtService;
+    private readonly configService;
+    private readonly adminGateway;
+    private readonly referralsService;
+    private readonly googleVerifier;
+    private readonly cache;
+    private readonly logger;
+    constructor(usersService: UsersService, accountsService: AccountsService, telegramService: TelegramService, mailService: MailService, jwtService: JwtService, configService: ConfigService, adminGateway: AdminGateway, referralsService: ReferralsService, googleVerifier: GoogleTokenVerifier, cache: CacheService);
+    private checkRateLimit;
+    register(dto: RegisterDto): Promise<{
+        accessToken: string;
+        refreshToken: string;
+        user: {
+            id: string;
+            email: string;
+            name: string;
+            currencyCode: string;
+            defaultAccountId: string;
+            isVerified: boolean;
+            themeMode: string;
+            accentColor: string | null;
+            paymentMethod: import(".prisma/client").$Enums.SettleMethod | null;
+            paymentHandle: string | null;
+        };
+        accounts: {
+            myRole: import(".prisma/client").$Enums.AccountRole;
+            type: import(".prisma/client").$Enums.AccountType;
+            id: string;
+            name: string;
+            currencyCode: string;
+            createdAt: Date;
+            updatedAt: Date;
+            isActive: boolean;
+            ownerId: string;
+            icon: string | null;
+            encryptionEnabled: boolean;
+            encryptionTier: number;
+            keyRotationNeeded: boolean;
+            purchaseApprovalRule: import(".prisma/client").$Enums.ApprovalRule;
+            monthAnchorDay: number | null;
+            fixedCategoryIds: string[];
+            aiImportConsentAt: Date | null;
+            tripStartDate: Date | null;
+            tripEndDate: Date | null;
+            tripStatus: import(".prisma/client").$Enums.TripStatus | null;
+        }[];
+    }>;
+    login(dto: LoginDto, ip?: string): Promise<{
+        accessToken: string;
+        refreshToken: string;
+        user: {
+            id: string;
+            email: string;
+            name: string;
+            currencyCode: string;
+            defaultAccountId: string | null;
+            isVerified: boolean;
+            themeMode: string;
+            accentColor: string | null;
+            paymentMethod: import(".prisma/client").$Enums.SettleMethod | null;
+            paymentHandle: string | null;
+        };
+        accounts: {
+            myRole: import(".prisma/client").$Enums.AccountRole;
+            type: import(".prisma/client").$Enums.AccountType;
+            id: string;
+            name: string;
+            currencyCode: string;
+            createdAt: Date;
+            updatedAt: Date;
+            isActive: boolean;
+            ownerId: string;
+            icon: string | null;
+            encryptionEnabled: boolean;
+            encryptionTier: number;
+            keyRotationNeeded: boolean;
+            purchaseApprovalRule: import(".prisma/client").$Enums.ApprovalRule;
+            monthAnchorDay: number | null;
+            fixedCategoryIds: string[];
+            aiImportConsentAt: Date | null;
+            tripStartDate: Date | null;
+            tripEndDate: Date | null;
+            tripStatus: import(".prisma/client").$Enums.TripStatus | null;
+        }[];
+    }>;
+    googleLogin(dto: GoogleAuthDto): Promise<{
+        accessToken: string;
+        refreshToken: string;
+        user: {
+            id: string;
+            email: string;
+            name: string;
+            currencyCode: string;
+            defaultAccountId: string | undefined;
+            isVerified: boolean;
+            themeMode: string;
+            accentColor: string | null;
+            paymentMethod: import(".prisma/client").$Enums.SettleMethod | null;
+            paymentHandle: string | null;
+        };
+        accounts: {
+            myRole: import(".prisma/client").$Enums.AccountRole;
+            type: import(".prisma/client").$Enums.AccountType;
+            id: string;
+            name: string;
+            currencyCode: string;
+            createdAt: Date;
+            updatedAt: Date;
+            isActive: boolean;
+            ownerId: string;
+            icon: string | null;
+            encryptionEnabled: boolean;
+            encryptionTier: number;
+            keyRotationNeeded: boolean;
+            purchaseApprovalRule: import(".prisma/client").$Enums.ApprovalRule;
+            monthAnchorDay: number | null;
+            fixedCategoryIds: string[];
+            aiImportConsentAt: Date | null;
+            tripStartDate: Date | null;
+            tripEndDate: Date | null;
+            tripStatus: import(".prisma/client").$Enums.TripStatus | null;
+        }[];
+    }>;
+    buildAuthResponse(user: User, overrideDefaultAccountId?: string): Promise<{
+        accessToken: string;
+        refreshToken: string;
+        user: {
+            id: string;
+            email: string;
+            name: string;
+            currencyCode: string;
+            defaultAccountId: string | undefined;
+            isVerified: boolean;
+            themeMode: string;
+            accentColor: string | null;
+            paymentMethod: import(".prisma/client").$Enums.SettleMethod | null;
+            paymentHandle: string | null;
+        };
+        accounts: {
+            myRole: import(".prisma/client").$Enums.AccountRole;
+            type: import(".prisma/client").$Enums.AccountType;
+            id: string;
+            name: string;
+            currencyCode: string;
+            createdAt: Date;
+            updatedAt: Date;
+            isActive: boolean;
+            ownerId: string;
+            icon: string | null;
+            encryptionEnabled: boolean;
+            encryptionTier: number;
+            keyRotationNeeded: boolean;
+            purchaseApprovalRule: import(".prisma/client").$Enums.ApprovalRule;
+            monthAnchorDay: number | null;
+            fixedCategoryIds: string[];
+            aiImportConsentAt: Date | null;
+            tripStartDate: Date | null;
+            tripEndDate: Date | null;
+            tripStatus: import(".prisma/client").$Enums.TripStatus | null;
+        }[];
+    }>;
+    refreshToken(refreshToken: string): Promise<{
+        accessToken: string;
+        refreshToken: string;
+    }>;
+    forgotPassword(email: string): Promise<{
+        message: string;
+    }>;
+    resetPassword(email: string, code: string, newPassword: string): Promise<{
+        message: string;
+    }>;
+    verifyEmail(email: string, code: string): Promise<{
+        message: string;
+        accessToken: string;
+        refreshToken: string;
+        user: {
+            id: string;
+            email: string;
+            name: string;
+            currencyCode: string;
+            defaultAccountId: string | null;
+            isVerified: boolean;
+            themeMode: string;
+            accentColor: string | null;
+            paymentMethod: import(".prisma/client").$Enums.SettleMethod | null;
+            paymentHandle: string | null;
+        };
+        accounts: {
+            myRole: import(".prisma/client").$Enums.AccountRole;
+            type: import(".prisma/client").$Enums.AccountType;
+            id: string;
+            name: string;
+            currencyCode: string;
+            createdAt: Date;
+            updatedAt: Date;
+            isActive: boolean;
+            ownerId: string;
+            icon: string | null;
+            encryptionEnabled: boolean;
+            encryptionTier: number;
+            keyRotationNeeded: boolean;
+            purchaseApprovalRule: import(".prisma/client").$Enums.ApprovalRule;
+            monthAnchorDay: number | null;
+            fixedCategoryIds: string[];
+            aiImportConsentAt: Date | null;
+            tripStartDate: Date | null;
+            tripEndDate: Date | null;
+            tripStatus: import(".prisma/client").$Enums.TripStatus | null;
+        }[];
+    }>;
+    resendVerificationEmail(email: string): Promise<{
+        message: string;
+    }>;
+    changeEmailRequest(userId: string, dto: ChangeEmailRequestDto): Promise<{
+        message: string;
+    }>;
+    changeEmailConfirm(userId: string, dto: ChangeEmailConfirmDto): Promise<{
+        message: string;
+        accessToken: string;
+        refreshToken: string;
+    }>;
+    private generateTokens;
+}

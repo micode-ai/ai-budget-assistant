@@ -1,0 +1,1 @@
+{"version":3,"file":"oauth.config.js","sourceRoot":"","sources":["../../../src/modules/oauth/oauth.config.ts"],"names":[],"mappings":";;AAGA,gDAEC;AAFD,SAAgB,kBAAkB,CAAC,MAAqB;IACtD,OAAO,GAAG,MAAM,CAAC,GAAG,CAAS,oBAAoB,CAAC,IAAI,EAAE,EAAE,CAAC,IAAI,EAAE,CAAC,WAAW,EAAE,KAAK,MAAM,CAAC;AAC7F,CAAC"}

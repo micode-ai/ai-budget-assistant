@@ -1,0 +1,522 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const photo_handler_1 = require("./photo.handler");
+const i18n_1 = require("../helpers/i18n");
+function makeFakeRedis() {
+    const store = new Map();
+    return {
+        store,
+        get: jest.fn(async (k) => store.get(k) ?? null),
+        set: jest.fn(async (k, v) => {
+            store.set(k, v);
+            return 'OK';
+        }),
+        del: jest.fn(async (k) => (store.delete(k) ? 1 : 0)),
+    };
+}
+function cacheOver(redis) {
+    const { store } = redis;
+    return {
+        get: jest.fn(async (k) => (store.has(k) ? JSON.parse(store.get(k)) : null)),
+        set: jest.fn(async (k, v) => {
+            store.set(k, JSON.stringify(v));
+        }),
+        del: jest.fn(async (...keys) => {
+            for (const k of keys)
+                store.delete(k);
+        }),
+        setIfAbsent: jest.fn(async (k) => {
+            if (store.has(k))
+                return false;
+            store.set(k, '1');
+            return true;
+        }),
+    };
+}
+function makeShoppingList() {
+    return { reconcileWithReceipt: jest.fn().mockResolvedValue({ checkedLabels: [] }) };
+}
+function makeChatActionRecorder(impl) {
+    return {
+        recordExternalWrite: jest.fn(impl ?? ((params) => Promise.resolve(params.conversationId ?? 'conv-new'))),
+    };
+}
+function makeLinkService() {
+    return { updateConversationId: jest.fn().mockResolvedValue(undefined) };
+}
+const RECEIPT_LOCATION = { lat: 52.2297, lng: 21.0122, name: 'Sucha 31, Sucha' };
+function baseReceipt(location) {
+    return {
+        amount: 42.5,
+        discountAmount: null,
+        currencyCode: 'PLN',
+        description: 'Biedronka',
+        categoryId: null,
+        categorySuggestion: 'Groceries',
+        merchant: 'Biedronka',
+        date: '2026-07-07',
+        confidence: 0.9,
+        receiptItems: [],
+        location,
+    };
+}
+const userState = {
+    userId: 'user-1',
+    accountId: 'acc-1',
+    accountRole: 'editor',
+    conversationId: null,
+    currencyCode: 'PLN',
+    language: 'pl',
+    waPhoneNumber: '48123456789',
+};
+function pdfMessage() {
+    return {
+        from: '48123456789',
+        id: 'msg-1',
+        timestamp: '0',
+        type: 'document',
+        document: { id: 'media-1', mime_type: 'application/pdf' },
+    };
+}
+describe('WhatsApp PhotoHandler — geocoded location wiring (ABA-310 bot photo geocode flag)', () => {
+    function setup(location) {
+        const redis = makeFakeRedis();
+        const ocr = {
+            parseReceipt: jest.fn(),
+            parseReceiptPdf: jest.fn().mockResolvedValue(baseReceipt(location)),
+        };
+        const expenses = { create: jest.fn().mockResolvedValue({ id: 'exp-1' }) };
+        const subs = { trackAiUsage: jest.fn().mockResolvedValue(undefined) };
+        const categories = { create: jest.fn() };
+        const client = {
+            downloadMedia: jest.fn().mockResolvedValue({ buffer: Buffer.from('pdf'), mimeType: 'application/pdf' }),
+            sendText: jest.fn().mockResolvedValue(undefined),
+            sendButtons: jest.fn().mockResolvedValue(undefined),
+        };
+        const handler = new photo_handler_1.PhotoHandler(ocr, expenses, subs, categories, makeShoppingList(), client, makeChatActionRecorder(), makeLinkService(), redis, cacheOver(redis));
+        return { handler, redis, expenses };
+    }
+    function shortIdFrom(redis) {
+        const key = [...redis.store.keys()].find((k) => k.startsWith('wa:receipt:'));
+        expect(key).toBeDefined();
+        return key.slice('wa:receipt:'.length);
+    }
+    it('carries the geocoded location from OCR through to expensesService.create', async () => {
+        const { handler, redis, expenses } = setup(RECEIPT_LOCATION);
+        await handler.handleDocument(pdfMessage(), userState);
+        const shortId = shortIdFrom(redis);
+        await handler.handleReceiptAddCallback(shortId, userState);
+        expect(expenses.create).toHaveBeenCalledTimes(1);
+        const dto = expenses.create.mock.calls[0][2];
+        expect(dto.location).toEqual(RECEIPT_LOCATION);
+    });
+    it('omits location when the receipt had no geocodable address', async () => {
+        const { handler, redis, expenses } = setup(null);
+        await handler.handleDocument(pdfMessage(), userState);
+        const shortId = shortIdFrom(redis);
+        await handler.handleReceiptAddCallback(shortId, userState);
+        expect(expenses.create).toHaveBeenCalledTimes(1);
+        const dto = expenses.create.mock.calls[0][2];
+        expect(dto.location).toBeUndefined();
+    });
+});
+describe('WhatsApp buildCategorySplitLine (receipt category autosplit — bots report the split)', () => {
+    it('returns an empty string for an empty splits array', () => {
+        expect((0, i18n_1.buildCategorySplitLine)([], 'PLN', 'en')).toBe('');
+    });
+    it('lists each category name with its amount', () => {
+        const line = (0, i18n_1.buildCategorySplitLine)([
+            { categoryName: 'Groceries', amount: 180 },
+            { categoryName: 'Alcohol', amount: 25 },
+        ], 'PLN', 'en');
+        expect(line).toContain('Groceries 180');
+        expect(line).toContain('Alcohol 25');
+    });
+});
+describe('WhatsApp PhotoHandler — receipt category splits reported to the bot (bots report the split)', () => {
+    const SPLITS = [
+        { categoryId: 'cat-groceries', categoryName: 'Groceries', amount: 180, percentage: 87.8, itemIndexes: [0, 1] },
+        { categoryId: 'cat-alcohol', categoryName: 'Alcohol', amount: 25, percentage: 12.2, itemIndexes: [2] },
+    ];
+    function receiptWithSplits(categorySplits) {
+        return { ...baseReceipt(null), categorySplits };
+    }
+    function setup(categorySplits) {
+        const redis = makeFakeRedis();
+        const ocr = {
+            parseReceipt: jest.fn(),
+            parseReceiptPdf: jest.fn().mockResolvedValue(categorySplits === undefined ? baseReceipt(null) : receiptWithSplits(categorySplits)),
+        };
+        const expenses = { create: jest.fn().mockResolvedValue({ id: 'exp-1' }) };
+        const subs = { trackAiUsage: jest.fn().mockResolvedValue(undefined) };
+        const categories = { create: jest.fn() };
+        const client = {
+            downloadMedia: jest.fn().mockResolvedValue({ buffer: Buffer.from('pdf'), mimeType: 'application/pdf' }),
+            sendText: jest.fn().mockResolvedValue(undefined),
+            sendButtons: jest.fn().mockResolvedValue(undefined),
+        };
+        const handler = new photo_handler_1.PhotoHandler(ocr, expenses, subs, categories, makeShoppingList(), client, makeChatActionRecorder(), makeLinkService(), redis, cacheOver(redis));
+        return { handler, redis, expenses, client };
+    }
+    function shortIdFrom(redis) {
+        const key = [...redis.store.keys()].find((k) => k.startsWith('wa:receipt:'));
+        expect(key).toBeDefined();
+        return key.slice('wa:receipt:'.length);
+    }
+    it('passes the receipt category splits into the created expense', async () => {
+        const { handler, redis, expenses } = setup(SPLITS);
+        await handler.handleDocument(pdfMessage(), userState);
+        const shortId = shortIdFrom(redis);
+        await handler.handleReceiptAddCallback(shortId, userState);
+        expect(expenses.create).toHaveBeenCalledTimes(1);
+        const dto = expenses.create.mock.calls[0][2];
+        expect(dto.splits).toEqual(SPLITS);
+    });
+    it('appends a split line to the reply', async () => {
+        const { handler, client } = setup(SPLITS);
+        await handler.handleDocument(pdfMessage(), userState);
+        const summary = client.sendButtons.mock.calls[0][1];
+        expect(summary).toContain('Groceries 180');
+        expect(summary).toContain('Alcohol 25');
+    });
+    it('replies exactly as before when there is no split', async () => {
+        const { handler: legacyHandler, client: legacyClient } = setup(undefined);
+        const { handler: emptySplitHandler, client: emptyClient } = setup([]);
+        await legacyHandler.handleDocument(pdfMessage(), userState);
+        await emptySplitHandler.handleDocument(pdfMessage(), userState);
+        expect(emptyClient.sendButtons.mock.calls[0][1]).toEqual(legacyClient.sendButtons.mock.calls[0][1]);
+        const { handler: withSplitsHandler, client: withSplitsClient } = setup(SPLITS);
+        await withSplitsHandler.handleDocument(pdfMessage(), userState);
+        expect(withSplitsClient.sendButtons.mock.calls[0][1]).not.toEqual(legacyClient.sendButtons.mock.calls[0][1]);
+        const { handler: cbHandler, redis: cbRedis, expenses: cbExpenses } = setup([]);
+        await cbHandler.handleDocument(pdfMessage(), userState);
+        const shortId = shortIdFrom(cbRedis);
+        await cbHandler.handleReceiptAddCallback(shortId, userState);
+        const dto = cbExpenses.create.mock.calls[0][2];
+        expect(dto.splits).toBeUndefined();
+    });
+    it('creates a category for a proposed group and passes the full resolved split set', async () => {
+        const MIXED_SPLITS = [
+            { categoryId: 'cat-groceries', categoryName: 'Groceries', amount: 20, percentage: 66.67, itemIndexes: [0] },
+            { categoryId: null, categoryName: 'Chemia', amount: 10, percentage: 33.33, itemIndexes: [1] },
+        ];
+        const redis = makeFakeRedis();
+        const ocr = {
+            parseReceipt: jest.fn(),
+            parseReceiptPdf: jest.fn().mockResolvedValue({ ...baseReceipt(null), amount: 30, categorySplits: MIXED_SPLITS }),
+        };
+        const expenses = { create: jest.fn().mockResolvedValue({ id: 'exp-1' }) };
+        const subs = { trackAiUsage: jest.fn().mockResolvedValue(undefined) };
+        const categories = { create: jest.fn().mockResolvedValue({ id: 'cat-chemia' }) };
+        const client = {
+            downloadMedia: jest.fn().mockResolvedValue({ buffer: Buffer.from('pdf'), mimeType: 'application/pdf' }),
+            sendText: jest.fn().mockResolvedValue(undefined),
+            sendButtons: jest.fn().mockResolvedValue(undefined),
+        };
+        const handler = new photo_handler_1.PhotoHandler(ocr, expenses, subs, categories, makeShoppingList(), client, makeChatActionRecorder(), makeLinkService(), redis, cacheOver(redis));
+        await handler.handleDocument(pdfMessage(), userState);
+        const shortId = shortIdFrom(redis);
+        await handler.handleReceiptAddCallback(shortId, userState);
+        expect(categories.create).toHaveBeenCalledTimes(1);
+        expect(categories.create).toHaveBeenCalledWith('acc-1', 'user-1', { name: 'Chemia', type: 'expense', icon: '🏷️' });
+        expect(expenses.create).toHaveBeenCalledTimes(1);
+        const dto = expenses.create.mock.calls[0][2];
+        expect(dto.amount).toBe(30);
+        expect(dto.splits).toEqual([
+            { categoryId: 'cat-groceries', categoryName: 'Groceries', amount: 20, percentage: 66.67, itemIndexes: [0] },
+            { categoryId: 'cat-chemia', categoryName: 'Chemia', amount: 10, percentage: 33.33, itemIndexes: [1] },
+        ]);
+    });
+});
+describe('WhatsApp PhotoHandler — line-item editing (ABA-482)', () => {
+    const ITEMS = [
+        { description: 'Bread', quantity: 1, unitPrice: 5.99, totalPrice: 5.99, categoryId: 'cat-food' },
+        { description: 'Beer', quantity: 2, unitPrice: 3.0, totalPrice: 6.0, categoryId: 'cat-beer' },
+    ];
+    function setup() {
+        const redis = makeFakeRedis();
+        const ocr = {
+            parseReceipt: jest.fn(),
+            parseReceiptPdf: jest.fn().mockResolvedValue({
+                ...baseReceipt(null),
+                amount: 11.99,
+                receiptItems: ITEMS,
+                categorySplits: [],
+            }),
+        };
+        const expenses = { create: jest.fn().mockResolvedValue({ id: 'exp-1' }) };
+        const subs = { trackAiUsage: jest.fn().mockResolvedValue(undefined) };
+        const categories = { create: jest.fn() };
+        const client = {
+            downloadMedia: jest
+                .fn()
+                .mockResolvedValue({ buffer: Buffer.from('pdf'), mimeType: 'application/pdf' }),
+            sendText: jest.fn().mockResolvedValue(undefined),
+            sendButtons: jest.fn().mockResolvedValue(undefined),
+            sendList: jest.fn().mockResolvedValue(undefined),
+        };
+        const handler = new photo_handler_1.PhotoHandler(ocr, expenses, subs, categories, makeShoppingList(), client, makeChatActionRecorder(), makeLinkService(), redis, cacheOver(redis));
+        return { handler, redis, expenses, client };
+    }
+    const shortIdFrom = (redis) => {
+        const key = [...redis.store.keys()].find((k) => k.startsWith('wa:receipt:'));
+        return key.slice('wa:receipt:'.length);
+    };
+    it('ignores text when the user is not editing items', async () => {
+        const { handler } = setup();
+        await expect(handler.handleItemEditInput('2 = 14,69', userState)).resolves.toBe(false);
+    });
+    it('offers items and date as a list, since a fourth button is impossible here', async () => {
+        const { handler, redis, client } = setup();
+        await handler.handleDocument(pdfMessage(), userState);
+        const shortId = shortIdFrom(redis);
+        await handler.handleEditMenuCallback(shortId, userState);
+        const rows = client.sendList.mock.calls[0][3];
+        expect(rows.map((r) => r.id)).toEqual([
+            `receipt_items--${shortId}`,
+            `receipt_date--${shortId}`,
+        ]);
+    });
+    it('carries a corrected line price through to the created expense', async () => {
+        const { handler, redis, expenses } = setup();
+        await handler.handleDocument(pdfMessage(), userState);
+        const shortId = shortIdFrom(redis);
+        await handler.handleItemsCallback(shortId, userState);
+        await expect(handler.handleItemEditInput('2 = 14,69', userState)).resolves.toBe(true);
+        await handler.handleReceiptAddCallback(shortId, userState);
+        const dto = expenses.create.mock.calls[0][2];
+        expect(dto.items[1].totalPrice).toBe(14.69);
+        expect(dto.items[1].unitPrice).toBe(7.35);
+    });
+    it('carries a corrected receipt total through to the created expense', async () => {
+        const { handler, redis, expenses } = setup();
+        await handler.handleDocument(pdfMessage(), userState);
+        const shortId = shortIdFrom(redis);
+        await handler.handleItemsCallback(shortId, userState);
+        await handler.handleItemEditInput('= 233,98', userState);
+        await handler.handleReceiptAddCallback(shortId, userState);
+        expect(expenses.create.mock.calls[0][2].amount).toBe(233.98);
+    });
+    it('leaves edit mode once the expense is confirmed', async () => {
+        const { handler, redis } = setup();
+        await handler.handleDocument(pdfMessage(), userState);
+        const shortId = shortIdFrom(redis);
+        await handler.handleItemsCallback(shortId, userState);
+        await handler.handleReceiptAddCallback(shortId, userState);
+        await expect(handler.handleItemEditInput('1 -', userState)).resolves.toBe(false);
+    });
+});
+describe('WhatsApp PhotoHandler — records the write for chat undo (ABA-599)', () => {
+    const CREATED_EXPENSE = {
+        id: 'exp-99',
+        amount: 42.5,
+        currencyCode: 'PLN',
+        description: 'Biedronka',
+        category: { name: 'Groceries' },
+        date: '2026-07-07',
+    };
+    function setup(recorderImpl) {
+        const redis = makeFakeRedis();
+        const ocr = {
+            parseReceipt: jest.fn(),
+            parseReceiptPdf: jest.fn().mockResolvedValue(baseReceipt(null)),
+        };
+        const expenses = { create: jest.fn().mockResolvedValue({ expense: CREATED_EXPENSE, isNew: true }) };
+        const subs = { trackAiUsage: jest.fn().mockResolvedValue(undefined) };
+        const categories = { create: jest.fn() };
+        const client = {
+            downloadMedia: jest.fn().mockResolvedValue({ buffer: Buffer.from('pdf'), mimeType: 'application/pdf' }),
+            sendText: jest.fn().mockResolvedValue(undefined),
+            sendButtons: jest.fn().mockResolvedValue(undefined),
+        };
+        const chatActionRecorder = makeChatActionRecorder(recorderImpl);
+        const linkService = makeLinkService();
+        const handler = new photo_handler_1.PhotoHandler(ocr, expenses, subs, categories, makeShoppingList(), client, chatActionRecorder, linkService, redis, cacheOver(redis));
+        return { handler, redis, client, chatActionRecorder, linkService };
+    }
+    function shortIdFrom(redis) {
+        const key = [...redis.store.keys()].find((k) => k.startsWith('wa:receipt:'));
+        return key.slice('wa:receipt:'.length);
+    }
+    const flush = () => new Promise((resolve) => setImmediate(resolve));
+    it('records the created expense as undoable, using the created row id', async () => {
+        const { handler, redis, chatActionRecorder } = setup();
+        await handler.handleDocument(pdfMessage(), userState);
+        const shortId = shortIdFrom(redis);
+        await handler.handleReceiptAddCallback(shortId, userState);
+        expect(chatActionRecorder.recordExternalWrite).toHaveBeenCalledWith(expect.objectContaining({
+            userId: 'user-1',
+            accountId: 'acc-1',
+            actionType: 'create_expense',
+            resultData: expect.objectContaining({
+                id: 'exp-99',
+                amount: 42.5,
+                currencyCode: 'PLN',
+                category: 'Groceries',
+            }),
+        }));
+    });
+    it('never affects the success reply, even when recording rejects', async () => {
+        const { handler, redis, client } = setup(() => Promise.reject(new Error('boom')));
+        await handler.handleDocument(pdfMessage(), userState);
+        const shortId = shortIdFrom(redis);
+        await handler.handleReceiptAddCallback(shortId, userState);
+        await flush();
+        const lastCall = client.sendText.mock.calls[client.sendText.mock.calls.length - 1];
+        expect(lastCall[1]).toContain('42.5 PLN');
+        expect(lastCall[1]).toContain('Biedronka');
+    });
+    it('persists the new conversation id back onto the link when the recorder created one', async () => {
+        const { handler, redis, linkService } = setup(() => Promise.resolve('conv-brand-new'));
+        await handler.handleDocument(pdfMessage(), userState);
+        const shortId = shortIdFrom(redis);
+        await handler.handleReceiptAddCallback(shortId, userState);
+        await flush();
+        expect(linkService.updateConversationId).toHaveBeenCalledWith('48123456789', 'conv-brand-new');
+    });
+});
+describe('WhatsApp PhotoHandler — same-file duplicate warning (ABA-603)', () => {
+    const DUPLICATE_MATCH = {
+        kind: 'exact',
+        expenseId: 'exp-old',
+        clientId: 'client-old',
+        merchant: 'Biedronka',
+        description: null,
+        amount: 42.5,
+        currencyCode: 'PLN',
+        date: '2026-07-01T00:00:00.000Z',
+    };
+    const STAGE2_MATCH = {
+        kind: 'likely',
+        expenseId: 'exp-older',
+        clientId: 'client-older',
+        merchant: 'Duplicate Shop',
+        description: null,
+        amount: 42.5,
+        currencyCode: 'PLN',
+        date: '2026-07-06T00:00:00.000Z',
+    };
+    function scanIdFromButtons(client, callIndex = 0) {
+        const buttons = client.sendButtons.mock.calls[callIndex][2];
+        return buttons[0].id.split('--')[1];
+    }
+    function setup(duplicate, receiptOverrides = {}) {
+        const redis = makeFakeRedis();
+        const ocr = {
+            parseReceipt: jest.fn(),
+            parseReceiptPdf: jest.fn().mockResolvedValue({ ...baseReceipt(null), ...receiptOverrides }),
+        };
+        const expenses = { create: jest.fn().mockResolvedValue({ id: 'exp-1' }) };
+        const subs = { trackAiUsage: jest.fn().mockResolvedValue(undefined) };
+        const categories = { create: jest.fn() };
+        const client = {
+            downloadMedia: jest.fn().mockResolvedValue({ buffer: Buffer.from('pdf'), mimeType: 'application/pdf' }),
+            sendText: jest.fn().mockResolvedValue(undefined),
+            sendButtons: jest.fn().mockResolvedValue(undefined),
+        };
+        const receiptDuplicates = { findByFingerprint: jest.fn().mockResolvedValue(duplicate) };
+        const handler = new photo_handler_1.PhotoHandler(ocr, expenses, subs, categories, makeShoppingList(), client, makeChatActionRecorder(), makeLinkService(), redis, cacheOver(redis), receiptDuplicates);
+        return { handler, redis, ocr, expenses, subs, client, receiptDuplicates };
+    }
+    it('warns instead of scanning when the fingerprint already matches a saved expense', async () => {
+        const { handler, ocr, subs, client, redis } = setup(DUPLICATE_MATCH);
+        await handler.handleDocument(pdfMessage(), userState);
+        expect(subs.trackAiUsage).not.toHaveBeenCalled();
+        expect(ocr.parseReceiptPdf).not.toHaveBeenCalled();
+        expect(client.sendButtons).toHaveBeenCalledTimes(1);
+        const [, text] = client.sendButtons.mock.calls[0];
+        expect(text).toContain('Biedronka');
+        expect([...redis.store.keys()].some((k) => k.startsWith('wa:dupscan:'))).toBe(true);
+    });
+    it('runs the scan normally when there is no fingerprint match', async () => {
+        const { handler, ocr, subs } = setup(null);
+        await handler.handleDocument(pdfMessage(), userState);
+        expect(subs.trackAiUsage).toHaveBeenCalledTimes(1);
+        expect(ocr.parseReceiptPdf).toHaveBeenCalledTimes(1);
+    });
+    it('"Scan anyway" runs OCR on the parked scan', async () => {
+        const { handler, ocr, subs, client } = setup(DUPLICATE_MATCH);
+        await handler.handleDocument(pdfMessage(), userState);
+        const scanId = scanIdFromButtons(client);
+        await handler.handleRescanCallback(scanId, userState);
+        expect(subs.trackAiUsage).toHaveBeenCalledTimes(1);
+        expect(ocr.parseReceiptPdf).toHaveBeenCalledTimes(1);
+        expect(client.sendButtons).toHaveBeenCalledTimes(2);
+    });
+    it('reports the request expired when "Scan anyway" is tapped after the parked scan is gone', async () => {
+        const { handler, client } = setup(DUPLICATE_MATCH);
+        await handler.handleRescanCallback('not-a-real-scan-id', userState);
+        expect(client.sendText).toHaveBeenCalledWith(userState.waPhoneNumber, (0, i18n_1.t)('scanRequestExpired', userState.language));
+    });
+    it('cancelling the duplicate warning discards the parked scan', async () => {
+        const { handler, ocr, client, redis } = setup(DUPLICATE_MATCH);
+        await handler.handleDocument(pdfMessage(), userState);
+        const scanId = scanIdFromButtons(client);
+        await handler.handleRescanCancelCallback(scanId, userState);
+        expect(redis.store.has(`wa:dupscan:${scanId}`)).toBe(false);
+        await handler.handleRescanCallback(scanId, userState);
+        expect(ocr.parseReceiptPdf).not.toHaveBeenCalled();
+    });
+    it('adds the stage-2 warning line to the preview when OCR itself reports a possible duplicate', async () => {
+        const { handler, client } = setup(null, { possibleDuplicate: STAGE2_MATCH });
+        await handler.handleDocument(pdfMessage(), userState);
+        const summary = client.sendButtons.mock.calls[0][1];
+        expect(summary).toContain('Duplicate Shop');
+    });
+    it('replies exactly as before when OCR reports no possible duplicate', async () => {
+        const { handler, client } = setup(null, { possibleDuplicate: null });
+        await handler.handleDocument(pdfMessage(), userState);
+        const summary = client.sendButtons.mock.calls[0][1];
+        expect(summary).not.toContain('Duplicate Shop');
+    });
+});
+const DUP_MATCH = { kind: 'likely', expenseId: 'manual-srv', clientId: 'manual-cli', merchant: null, description: 'Netto', amount: 42.5, currencyCode: 'PLN', date: '2026-07-07T12:00:00.000Z', source: 'manual' };
+describe('WhatsApp PhotoHandler — merge into a matching expense (ABA-744)', () => {
+    function setup(possibleDuplicate) {
+        const redis = makeFakeRedis();
+        const ocr = {
+            parseReceipt: jest.fn(),
+            parseReceiptPdf: jest.fn().mockResolvedValue({ ...baseReceipt(null), possibleDuplicate }),
+        };
+        const expenses = { create: jest.fn().mockResolvedValue({ expense: { id: 'exp-1' } }) };
+        const client = {
+            postPlaceholder: jest.fn().mockResolvedValue('1700000000.000100'),
+            downloadMedia: jest.fn().mockResolvedValue({ buffer: Buffer.from('pdf'), mimeType: 'application/pdf' }),
+            downloadFile: jest.fn().mockResolvedValue({ buffer: Buffer.from('pdf'), mimeType: 'application/pdf' }),
+            replyText: jest.fn().mockResolvedValue(undefined),
+            replyButtons: jest.fn().mockResolvedValue(undefined),
+            sendText: jest.fn().mockResolvedValue(undefined),
+            sendButtons: jest.fn().mockResolvedValue(undefined),
+        };
+        const handler = new photo_handler_1.PhotoHandler(ocr, expenses, { trackAiUsage: jest.fn().mockResolvedValue(undefined) }, { create: jest.fn() }, makeShoppingList(), client, makeChatActionRecorder(), makeLinkService(), redis, cacheOver(redis));
+        const shortId = () => [...redis.store.keys()].find((k) => k.startsWith('wa:receipt:')).slice('wa:receipt:'.length);
+        return { handler, expenses, client, shortId };
+    }
+    it('asks before saving, then passes the matching id only when the user merges', async () => {
+        const { handler, expenses, client, shortId } = setup(DUP_MATCH);
+        await handler.handleDocument(pdfMessage(), userState);
+        const id = shortId();
+        await handler.handleReceiptAddCallback(id, userState);
+        expect(expenses.create).not.toHaveBeenCalled();
+        const buttons = client.sendButtons.mock.calls.at(-1).at(-1);
+        expect(buttons.map((b) => b.id)).toEqual([`receipt_merge--${id}`, `receipt_keep--${id}`, `receipt_cancel--${id}`]);
+        for (const b of buttons)
+            expect(b.title.length).toBeLessThanOrEqual(20);
+        await handler.handleReceiptAddCallback(id, userState, 'merge');
+        expect(expenses.create.mock.calls[0][2].mergeWithExpenseId).toBe('manual-srv');
+    });
+    it('keeps both when asked to', async () => {
+        const { handler, expenses, shortId } = setup(DUP_MATCH);
+        await handler.handleDocument(pdfMessage(), userState);
+        await handler.handleReceiptAddCallback(shortId(), userState, 'keep');
+        expect(expenses.create.mock.calls[0][2].mergeWithExpenseId).toBeUndefined();
+    });
+    it('saves straight away when there is nothing to merge', async () => {
+        const { handler, expenses, shortId } = setup({ ...DUP_MATCH, source: 'ocr' });
+        await handler.handleDocument(pdfMessage(), userState);
+        await handler.handleReceiptAddCallback(shortId(), userState);
+        expect(expenses.create).toHaveBeenCalledTimes(1);
+        expect(expenses.create.mock.calls[0][2].mergeWithExpenseId).toBeUndefined();
+    });
+});
+//# sourceMappingURL=photo.handler.spec.js.map

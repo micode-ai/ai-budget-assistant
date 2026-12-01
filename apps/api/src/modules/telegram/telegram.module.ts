@@ -14,6 +14,7 @@ import { PurchaseRequestHandler } from './handlers/purchase-request.handler';
 import { CategorizeHandler } from './handlers/categorize.handler';
 import { GroupHandler } from './handlers/group.handler';
 import { StatsHandler } from './handlers/stats.handler';
+import { ChartDigestHandler } from './handlers/chart-digest.handler';
 import { TelegramChartSender } from './charts/telegram-chart.sender';
 import { ChartsModule } from '../charts/charts.module';
 import { TelegramDigestSender } from './digest/telegram-digest.sender';
@@ -58,6 +59,7 @@ import { BotReceiptFuelService } from '../../common/bot-receipt-fuel';
     CategorizeHandler,
     GroupHandler,
     StatsHandler,
+    ChartDigestHandler,
     TelegramDigestSender,
     TelegramChartSender,
     BotReceiptFuelService,

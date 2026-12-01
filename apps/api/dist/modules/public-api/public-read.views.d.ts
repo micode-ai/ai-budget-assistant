@@ -1,0 +1,16 @@
+import type { PrismaService } from '../../database/prisma.service';
+import type { BudgetsService } from '../budgets/budgets.service';
+import type { PublicBudget, PublicBudgetList } from './dto/public-budget.dto';
+import type { PublicCategoryList, PublicConnectedAccountList, PublicExpense, PublicExpenseList } from './dto/public-expense.dto';
+import type { PublicIncome, PublicIncomeList } from './dto/public-income.dto';
+import { type PublicCategoryType } from './public-categories.query';
+import { type PublicExpenseListQuery } from './public-expenses.query';
+import { listPublicIncomes } from './public-incomes.query';
+export declare function listConnectedAccounts(prisma: PrismaService, grantId: string, userId: string, scopes: readonly string[]): Promise<PublicConnectedAccountList>;
+export declare function readPublicExpenseList(prisma: PrismaService, accountId: string, tier: number, q: PublicExpenseListQuery): Promise<PublicExpenseList>;
+export declare function readPublicExpense(prisma: PrismaService, accountId: string, tier: number, id: string): Promise<PublicExpense>;
+export declare function readPublicIncomeList(prisma: PrismaService, accountId: string, tier: number, q: Parameters<typeof listPublicIncomes>[2]): Promise<PublicIncomeList>;
+export declare function readPublicIncome(prisma: PrismaService, accountId: string, tier: number, id: string): Promise<PublicIncome>;
+export declare function readPublicCategoryList(prisma: PrismaService, accountId: string, tier: number, type: PublicCategoryType | undefined): Promise<PublicCategoryList>;
+export declare function readPublicBudgetList(budgets: BudgetsService, accountId: string, tier: number): Promise<PublicBudgetList>;
+export declare function readPublicBudget(prisma: PrismaService, budgets: BudgetsService, accountId: string, tier: number, id: string): Promise<PublicBudget>;

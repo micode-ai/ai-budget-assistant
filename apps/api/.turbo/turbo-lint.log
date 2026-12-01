@@ -1,0 +1,4 @@
+
+> @budget/api@0.1.0 lint
+> eslint "{src,apps,libs,test}/**/*.ts" --fix
+

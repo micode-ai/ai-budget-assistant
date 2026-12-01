@@ -1,0 +1,87 @@
+import { PrismaService } from '../../database/prisma.service';
+export declare function scoreRefundCandidate(income: {
+    amount: number;
+    description?: string | null;
+}, expense: {
+    amount: number;
+    merchant?: string | null;
+    description?: string | null;
+}): number;
+export declare class IncomeRefundService {
+    private readonly prisma;
+    constructor(prisma: PrismaService);
+    private findIncome;
+    private refundedSums;
+    candidates(accountId: string, incomeId: string): Promise<{
+        id: string;
+        description: string | null;
+        merchant: string | null;
+        amount: number;
+        currencyCode: string;
+        date: string;
+        categoryId: string | null;
+        refundedAmount: number;
+        refundableAmount: number;
+        score: number;
+    }[]>;
+    link(accountId: string, incomeId: string, expenseId: string): Promise<{
+        id: string;
+        currencyCode: string;
+        createdAt: Date;
+        updatedAt: Date;
+        amount: import("@prisma/client/runtime/library").Decimal;
+        categoryId: string | null;
+        source: string;
+        userId: string;
+        description: string | null;
+        isDeleted: boolean;
+        accountId: string;
+        date: Date;
+        clientId: string;
+        notes: string | null;
+        externalRef: string | null;
+        importBatchId: string | null;
+        isDebt: boolean;
+        isDebtRepayment: boolean;
+        debtContactName: string | null;
+        debtDueDate: Date | null;
+        isSplitReceivable: boolean;
+        syncVersion: number;
+        encryptedPayload: string | null;
+        encryptionKeyVersion: number | null;
+        createdByOAuthClientId: string | null;
+        relatedDebtExpenseId: string | null;
+        childBenefitChildId: string | null;
+        refundOfExpenseId: string | null;
+    }>;
+    unlink(accountId: string, incomeId: string): Promise<{
+        id: string;
+        currencyCode: string;
+        createdAt: Date;
+        updatedAt: Date;
+        amount: import("@prisma/client/runtime/library").Decimal;
+        categoryId: string | null;
+        source: string;
+        userId: string;
+        description: string | null;
+        isDeleted: boolean;
+        accountId: string;
+        date: Date;
+        clientId: string;
+        notes: string | null;
+        externalRef: string | null;
+        importBatchId: string | null;
+        isDebt: boolean;
+        isDebtRepayment: boolean;
+        debtContactName: string | null;
+        debtDueDate: Date | null;
+        isSplitReceivable: boolean;
+        syncVersion: number;
+        encryptedPayload: string | null;
+        encryptionKeyVersion: number | null;
+        createdByOAuthClientId: string | null;
+        relatedDebtExpenseId: string | null;
+        childBenefitChildId: string | null;
+        refundOfExpenseId: string | null;
+    }>;
+}

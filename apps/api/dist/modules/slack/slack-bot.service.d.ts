@@ -1,0 +1,36 @@
+import Redis from 'ioredis';
+import { SlackLinkService } from './slack-link.service';
+import { SlackClientService } from './slack-client.service';
+import { CommandHandler } from './handlers/command.handler';
+import { ChatHandler } from './handlers/chat.handler';
+import { ExpenseHandler } from './handlers/expense.handler';
+import { IncomeHandler } from './handlers/income.handler';
+import { CategoryHandler } from './handlers/category.handler';
+import { VoiceHandler } from './handlers/voice.handler';
+import { PhotoHandler } from './handlers/photo.handler';
+import { CategorizeHandler } from './handlers/categorize.handler';
+import { GroupHandler } from './handlers/group.handler';
+import { StatsHandler } from './handlers/stats.handler';
+import { SlackEventCallback, SlackBlockActionsPayload } from './types';
+export declare class SlackBotService {
+    private readonly linkService;
+    private readonly client;
+    private readonly commandHandler;
+    private readonly chatHandler;
+    private readonly expenseHandler;
+    private readonly incomeHandler;
+    private readonly categoryHandler;
+    private readonly voiceHandler;
+    private readonly photoHandler;
+    private readonly categorizeHandler;
+    private readonly redis;
+    private readonly groupHandler;
+    private readonly statsHandler;
+    private readonly logger;
+    constructor(linkService: SlackLinkService, client: SlackClientService, commandHandler: CommandHandler, chatHandler: ChatHandler, expenseHandler: ExpenseHandler, incomeHandler: IncomeHandler, categoryHandler: CategoryHandler, voiceHandler: VoiceHandler, photoHandler: PhotoHandler, categorizeHandler: CategorizeHandler, redis: Redis, groupHandler: GroupHandler, statsHandler: StatsHandler);
+    handleEvent(body: SlackEventCallback): Promise<void>;
+    handleInteractivity(payload: SlackBlockActionsPayload): Promise<void>;
+    private resolveUserState;
+    private dispatchMessage;
+    private routeCallback;
+}

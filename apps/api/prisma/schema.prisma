@@ -148,6 +148,7 @@ enum FeedEventType {
 
 model User {
   supportThread              SupportThread?
+  scheduledChartDigests      ScheduledChartDigest[]
   transactionRevisions       TransactionRevision[]
   accountGroups              AccountGroup[]
   id                         String                @id @default(uuid())
@@ -3496,4 +3497,26 @@ model SupportMessage {
 
   @@index([threadId, createdAt])
   @@map("support_messages")
+}
+
+/// A chart a user asked a bot to send on a schedule (weekly/monthly). One per (user, chartType).
+model ScheduledChartDigest {
+  id         String    @id @default(uuid())
+  userId     String    @map("user_id")
+  accountId  String    @map("account_id")
+  channel    String
+  target     String
+  chartType  String    @map("chart_type")
+  period     String
+  cadence    String
+  day        Int
+  hour       Int
+  lastSentAt DateTime? @map("last_sent_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, chartType])
+  @@index([userId])
+  @@map("scheduled_chart_digests")
 }

@@ -1,0 +1,33 @@
+import { PrismaService } from '../../database/prisma.service';
+import { CacheService } from '../../common/cache/cache.service';
+import { NotificationsService } from '../notifications/notifications.service';
+import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
+import { type Eligibility } from './group-budget-mirror.shared';
+import type { CreateGroupCashLinkDto, GroupBudgetLinksView, GroupBudgetMirrorView, SetGroupBudgetMirrorDto } from '@budget/shared-types';
+export declare class GroupBudgetMirrorService {
+    private readonly prisma;
+    private readonly rates;
+    private readonly cache;
+    private readonly logger;
+    private readonly support;
+    private readonly teardownSvc;
+    private readonly links;
+    constructor(prisma: PrismaService, rates: ExchangeRateService, cache: CacheService, notifications?: NotificationsService);
+    afterLedgerWrite(groupId: string): void;
+    afterPersonalWrite(accountId: string, userId: string): void;
+    reconcileGroup(groupId: string): Promise<void>;
+    reconcileForAccount(accountId: string, userId: string): Promise<void>;
+    getMirror(groupId: string, memberId: string, userId: string): Promise<GroupBudgetMirrorView>;
+    enable(groupId: string, memberId: string, userId: string, dto: SetGroupBudgetMirrorDto): Promise<GroupBudgetMirrorView>;
+    disable(groupId: string, memberId: string, userId: string): Promise<void>;
+    teardownGroup(tx: any, groupId: string): Promise<void>;
+    teardownMember(tx: any, memberId: string): Promise<void>;
+    checkAccount(userId: string, accountId: string): Promise<Eligibility>;
+    getLinks(groupId: string, memberId: string, userId: string): Promise<GroupBudgetLinksView>;
+    createLink(groupId: string, memberId: string, userId: string, dto: CreateGroupCashLinkDto): Promise<GroupBudgetLinksView>;
+    acceptSuggestion(groupId: string, memberId: string, userId: string, suggestionId: string): Promise<GroupBudgetLinksView>;
+    rejectSuggestion(groupId: string, memberId: string, userId: string, suggestionId: string): Promise<GroupBudgetLinksView>;
+    unlink(groupId: string, memberId: string, userId: string, linkId: string): Promise<GroupBudgetLinksView>;
+    reconcileMember(memberId: string): Promise<'off' | 'paused' | 'active'>;
+    private syncShareRows;
+}

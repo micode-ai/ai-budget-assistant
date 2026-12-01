@@ -1,0 +1,44 @@
+import type { AuthenticatedRequest } from '../../common/types';
+import { GroupsService } from './groups.service';
+import { GroupOwnershipService } from './group-ownership.service';
+import { GroupItemsService } from './group-items.service';
+import { GroupMergeService } from './group-merge.service';
+import { type GroupRequest } from './guards';
+import { AddGroupMemberDto, ArchiveGroupDto, CloseGroupClaimsDto, CreateGroupDto, CreateGroupExpenseDto, CreateGroupSettlementDto, GroupActivityQueryDto, GroupFxPreviewQueryDto, JoinGroupDto, LinkGuestDto, MergeGroupMemberDto, SetGroupClaimsDto, SetMyGroupClaimsDto, TransferGroupOwnerDto, UpdateGroupDto, UpdateGroupExpenseDto, UpdateGroupMemberDto } from './dto';
+export declare class GroupsController {
+    private readonly service;
+    private readonly ownership;
+    private readonly items;
+    private readonly merger;
+    constructor(service: GroupsService, ownership: GroupOwnershipService, items: GroupItemsService, merger: GroupMergeService);
+    list(req: AuthenticatedRequest): Promise<import("@budget/shared-types").GroupSummary[]>;
+    create(req: AuthenticatedRequest, dto: CreateGroupDto): Promise<import("@budget/shared-types").GroupDetail>;
+    preview(req: AuthenticatedRequest, guestToken: string): Promise<import("@budget/shared-types").GroupJoinPreview>;
+    join(req: AuthenticatedRequest, dto: JoinGroupDto): Promise<import("@budget/shared-types").GroupDetail>;
+    linkGuest(req: AuthenticatedRequest, dto: LinkGuestDto): Promise<import("@budget/shared-types").GroupDetail>;
+    detail(req: GroupRequest): Promise<import("@budget/shared-types").GroupDetail>;
+    activity(req: GroupRequest, q: GroupActivityQueryDto): Promise<import("@budget/shared-types").GroupActivityPage>;
+    fxPreview(req: GroupRequest, q: GroupFxPreviewQueryDto): Promise<import("@budget/shared-types").GroupFxPreview>;
+    update(req: GroupRequest, dto: UpdateGroupDto): Promise<import("@budget/shared-types").GroupDetail>;
+    rotateLink(req: GroupRequest): Promise<{
+        guestUrl: string;
+    }>;
+    transferOwner(req: GroupRequest, dto: TransferGroupOwnerDto): Promise<import("@budget/shared-types").GroupDetail>;
+    adopt(req: GroupRequest): Promise<import("@budget/shared-types").GroupDetail>;
+    archive(req: GroupRequest, dto: ArchiveGroupDto): Promise<import("@budget/shared-types").GroupDetail>;
+    remove(req: GroupRequest): Promise<void>;
+    addMember(req: GroupRequest, dto: AddGroupMemberDto): Promise<import("@budget/shared-types").GroupMember>;
+    updateMember(req: GroupRequest, memberId: string, dto: UpdateGroupMemberDto): Promise<import("@budget/shared-types").GroupMember>;
+    removeMember(req: GroupRequest, memberId: string): Promise<void>;
+    resetClaim(req: GroupRequest, memberId: string): Promise<import("@budget/shared-types").GroupMember>;
+    mergeMember(req: GroupRequest, memberId: string, dto: MergeGroupMemberDto): Promise<import("@budget/shared-types").GroupDetail>;
+    createExpense(req: GroupRequest, dto: CreateGroupExpenseDto): Promise<import("@budget/shared-types").GroupDetail>;
+    updateExpense(req: GroupRequest, expenseId: string, dto: UpdateGroupExpenseDto): Promise<import("@budget/shared-types").GroupDetail>;
+    deleteExpense(req: GroupRequest, expenseId: string): Promise<import("@budget/shared-types").GroupDetail>;
+    expenseItems(req: GroupRequest, expenseId: string): Promise<import("@budget/shared-types").GroupExpenseItemsView>;
+    setMyClaims(req: GroupRequest, expenseId: string, dto: SetMyGroupClaimsDto): Promise<import("@budget/shared-types").GroupExpenseItemsView>;
+    setClaims(req: GroupRequest, expenseId: string, dto: SetGroupClaimsDto): Promise<import("@budget/shared-types").GroupExpenseItemsView>;
+    closeClaims(req: GroupRequest, expenseId: string, dto: CloseGroupClaimsDto): Promise<import("@budget/shared-types").GroupExpenseItemsView>;
+    createSettlement(req: GroupRequest, dto: CreateGroupSettlementDto): Promise<import("@budget/shared-types").GroupDetail>;
+    voidSettlement(req: GroupRequest, settlementId: string): Promise<import("@budget/shared-types").GroupDetail>;
+}

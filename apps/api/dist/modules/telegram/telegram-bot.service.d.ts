@@ -1,0 +1,51 @@
+import { OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { PrismaService } from '../../database/prisma.service';
+import { TelegramLinkService } from './telegram-link.service';
+import { CommandHandler } from './handlers/command.handler';
+import { ExpenseHandler } from './handlers/expense.handler';
+import { IncomeHandler } from './handlers/income.handler';
+import { ChatHandler } from './handlers/chat.handler';
+import { VoiceHandler } from './handlers/voice.handler';
+import { PhotoHandler } from './handlers/photo.handler';
+import { CategoryHandler } from './handlers/category.handler';
+import { PurchaseRequestHandler } from './handlers/purchase-request.handler';
+import { CategorizeHandler } from './handlers/categorize.handler';
+import { GroupHandler } from './handlers/group.handler';
+import { StatsHandler } from './handlers/stats.handler';
+export declare class TelegramBotService implements OnModuleInit, OnModuleDestroy {
+    private readonly config;
+    private readonly prisma;
+    private readonly linkService;
+    private readonly commandHandler;
+    private readonly expenseHandler;
+    private readonly incomeHandler;
+    private readonly chatHandler;
+    private readonly voiceHandler;
+    private readonly photoHandler;
+    private readonly categoryHandler;
+    private readonly purchaseRequestHandler;
+    private readonly categorizeHandler;
+    private readonly groupHandler;
+    private readonly statsHandler;
+    private readonly logger;
+    private bot;
+    private botUsername;
+    private webhookSecret;
+    constructor(config: ConfigService, prisma: PrismaService, linkService: TelegramLinkService, commandHandler: CommandHandler, expenseHandler: ExpenseHandler, incomeHandler: IncomeHandler, chatHandler: ChatHandler, voiceHandler: VoiceHandler, photoHandler: PhotoHandler, categoryHandler: CategoryHandler, purchaseRequestHandler: PurchaseRequestHandler, categorizeHandler: CategorizeHandler, groupHandler: GroupHandler, statsHandler: StatsHandler);
+    onModuleInit(): Promise<void>;
+    onModuleDestroy(): Promise<void>;
+    getBotUsername(): string;
+    sendDigest(chatId: string, audio: Buffer | null, text: string): Promise<void>;
+    sendChartPhoto(chatId: string, png: Buffer, caption: string, replyMarkup: {
+        inline_keyboard: {
+            text: string;
+            callback_data: string;
+        }[][];
+    }): Promise<void>;
+    sendChartText(chatId: string, text: string): Promise<void>;
+    verifyWebhookSecret(token: string | undefined): boolean;
+    handleUpdate(body: unknown): Promise<void>;
+    private registerMiddleware;
+    private registerHandlers;
+}

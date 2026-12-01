@@ -18,6 +18,7 @@ import { CategorizeHandler } from './handlers/categorize.handler';
 import { GroupHandler } from './handlers/group.handler';
 import { escapeHtml } from './helpers/format-telegram';
 import { StatsHandler } from './handlers/stats.handler';
+import { ChartDigestHandler } from './handlers/chart-digest.handler';
 import { BotContext } from './types';
 
 @Injectable()
@@ -42,6 +43,7 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
     private readonly categorizeHandler: CategorizeHandler,
     private readonly groupHandler: GroupHandler,
     private readonly statsHandler: StatsHandler,
+    private readonly chartDigestHandler: ChartDigestHandler,
   ) {}
 
   async onModuleInit(): Promise<void> {
@@ -216,6 +218,7 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
     this.bot.command('digest', (ctx) => this.commandHandler.handleDigest(ctx));
     this.bot.command('group', (ctx) => this.groupHandler.handle(ctx));
     this.bot.command('stats', (ctx) => this.statsHandler.handle(ctx));
+    this.bot.command('chartdigest', (ctx) => this.chartDigestHandler.handle(ctx));
 
     // Callback queries (inline keyboard buttons)
     this.bot.on('callback_query', async (ctx) => {
