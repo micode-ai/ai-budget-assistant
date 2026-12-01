@@ -8,6 +8,36 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.49.0 - 2026-12-01
+
+**Charts from a question**
+
+- Ask the assistant for any chart in your own words, for example "pie chart of what I spent on the
+  renovation", "my Biedronka spending by month" or "coffee by week as a line". The app shows an
+  interactive chart card with a Share button; Telegram, WhatsApp and Slack send the chart as an
+  image. A topic word finds your categories even when they are named in another language
+  (ABA-882, ABA-883).
+- Charts can also be broken down by receipt item ("what did the renovation money go on"), by
+  weekday and by member of a shared account. When a word matches both a project and a category,
+  the bots offer a button to redraw it the other way (ABA-884).
+- Ask Telegram to send a favourite chart every week or month with `/chartdigest` (ABA-879).
+
+**Chat**
+
+- An empty chat suggests questions you can tap, based on your own budgets, debts and goals
+  (ABA-877).
+
+**Expenses and planning**
+
+- "Repeat today" on an expense creates the same purchase dated today, ready to edit (ABA-878).
+- Emergency fund runway: a home widget and a Goals header show how many months your savings would
+  last, with one-tap 3- and 6-month goals (ABA-880).
+- Month-end close-out: a checklist of uncategorized transactions, possible duplicates and missing
+  monthly bills, with a reminder two days before the month ends (can be turned off in
+  notification settings) (ABA-881).
+
+---
+
 ## 1.48.1 - 2026-12-01
 
 **Fixes**
