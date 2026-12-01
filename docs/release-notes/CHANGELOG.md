@@ -8,6 +8,16 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.48.1 - 2026-12-01
+
+**Fixes**
+
+- PDF receipts now show their pages on Android — in the Receipts list, on the expense screen and
+  in chat. In 1.48.0 the preview never finished and only the document icon appeared (ABA-876).
+- Groundwork for rating purchases as worth it or not; nothing changes in the app yet (ABA-875).
+
+---
+
 ## 1.48.0 - 2026-11-30
 
 **Receipts**
