@@ -273,6 +273,8 @@ const translations: Record<string, {
   inflationShieldBody: (product: string, monthlyChangePct: number) => string;
   monthlyWrappedTitle: () => string;
   monthlyWrappedBody: () => string;
+  monthEndCloseoutTitle: () => string;
+  monthEndCloseoutBody: () => string;
   groupActivityTitle: (groupName: string) => string;
   groupActivityBody: () => string;
   groupOwnerTitle: (groupName: string) => string;
@@ -387,6 +389,8 @@ const translations: Record<string, {
       `${product} prices are rising ~${monthlyChangePct}%/month — now's a good time to stock up.`,
     monthlyWrappedTitle: () => 'Your month in review is ready',
     monthlyWrappedBody: () => 'Top category, biggest purchase and how it compares with last month — swipe through it.',
+    monthEndCloseoutTitle: () => 'Two days left in the month',
+    monthEndCloseoutBody: () => "A few things to fix before it's locked into your history — it takes a minute.",
     groupActivityTitle: (groupName) => `New activity in "${groupName}"`,
     groupActivityBody: () => 'Someone added an expense or a payment. Open the group to see the balances.',
     groupOwnerTitle: (groupName) => `You are now the owner of "${groupName}"`,
@@ -503,6 +507,8 @@ const translations: Record<string, {
       `Цены на ${product} растут примерно на ${monthlyChangePct}% в месяц — сейчас хорошее время запастись.`,
     monthlyWrappedTitle: () => 'Итоги месяца готовы',
     monthlyWrappedBody: () => 'Главная категория, самая крупная покупка и сравнение с прошлым месяцем — листайте карточки.',
+    monthEndCloseoutTitle: () => 'Осталось два дня месяца',
+    monthEndCloseoutBody: () => 'Несколько мелочей стоит поправить, пока месяц не ушёл в историю — это займёт минуту.',
     groupActivityTitle: (groupName) => `Новая активность в «${groupName}»`,
     groupActivityBody: () => 'Кто-то добавил расход или платёж. Откройте группу, чтобы увидеть балансы.',
     groupOwnerTitle: (groupName) => `Теперь вы владелец группы «${groupName}»`,
@@ -619,6 +625,8 @@ const translations: Record<string, {
       `Ціни на ${product} зростають приблизно на ${monthlyChangePct}% на місяць — зараз гарний час запастися.`,
     monthlyWrappedTitle: () => 'Підсумки місяця готові',
     monthlyWrappedBody: () => 'Головна категорія, найбільша покупка й порівняння з минулим місяцем — гортайте картки.',
+    monthEndCloseoutTitle: () => 'Залишилось два дні місяця',
+    monthEndCloseoutBody: () => 'Кілька дрібниць варто виправити, поки місяць не пішов в історію — це займе хвилину.',
     groupActivityTitle: (groupName) => `Нова активність у «${groupName}»`,
     groupActivityBody: () => 'Хтось додав витрату або платіж. Відкрийте групу, щоб побачити баланси.',
     groupOwnerTitle: (groupName) => `Тепер ви власник групи «${groupName}»`,
@@ -735,6 +743,8 @@ const translations: Record<string, {
       `Ceny "${product}" rosną o ok. ${monthlyChangePct}%/miesiąc — to dobry moment, żeby zrobić zapas.`,
     monthlyWrappedTitle: () => 'Podsumowanie miesiąca gotowe',
     monthlyWrappedBody: () => 'Główna kategoria, największy zakup i porównanie z poprzednim miesiącem — przesuń karty.',
+    monthEndCloseoutTitle: () => 'Zostały dwa dni miesiąca',
+    monthEndCloseoutBody: () => 'Kilka rzeczy warto poprawić, zanim miesiąc trafi do historii — to zajmie minutę.',
     groupActivityTitle: (groupName) => `Nowa aktywność w „${groupName}”`,
     groupActivityBody: () => 'Ktoś dodał wydatek lub płatność. Otwórz grupę, aby zobaczyć salda.',
     groupOwnerTitle: (groupName) => `Jesteś teraz właścicielem grupy „${groupName}”`,
@@ -851,6 +861,8 @@ const translations: Record<string, {
       `Los precios de ${product} suben ~${monthlyChangePct}%/mes — es un buen momento para abastecerte.`,
     monthlyWrappedTitle: () => 'Tu resumen del mes está listo',
     monthlyWrappedBody: () => 'Categoría principal, la compra más grande y la comparación con el mes pasado: desliza las tarjetas.',
+    monthEndCloseoutTitle: () => 'Quedan dos días del mes',
+    monthEndCloseoutBody: () => 'Conviene corregir unas cosas antes de que el mes pase al historial: lleva un minuto.',
     groupActivityTitle: (groupName) => `Nueva actividad en «${groupName}»`,
     groupActivityBody: () => 'Alguien añadió un gasto o un pago. Abre el grupo para ver los saldos.',
     groupOwnerTitle: (groupName) => `Ahora eres el propietario de «${groupName}»`,
@@ -967,6 +979,8 @@ const translations: Record<string, {
       `Le prix de ${product} augmente d'environ ${monthlyChangePct}%/mois — c'est le bon moment pour faire des stocks.`,
     monthlyWrappedTitle: () => 'Le bilan de votre mois est prêt',
     monthlyWrappedBody: () => 'Catégorie principale, plus gros achat et comparaison avec le mois dernier : faites défiler les cartes.',
+    monthEndCloseoutTitle: () => 'Il reste deux jours dans le mois',
+    monthEndCloseoutBody: () => "Quelques points à corriger avant que le mois n'entre dans l'historique — une minute suffit.",
     groupActivityTitle: (groupName) => `Nouvelle activité dans « ${groupName} »`,
     groupActivityBody: () => "Quelqu'un a ajouté une dépense ou un paiement. Ouvrez le groupe pour voir les soldes.",
     groupOwnerTitle: (groupName) => `Vous êtes maintenant propriétaire de « ${groupName} »`,
@@ -1083,6 +1097,8 @@ const translations: Record<string, {
       `Die Preise für ${product} steigen um etwa ${monthlyChangePct}%/Monat — jetzt ist ein guter Zeitpunkt zum Bevorraten.`,
     monthlyWrappedTitle: () => 'Dein Monatsrückblick ist fertig',
     monthlyWrappedBody: () => 'Top-Kategorie, größter Einkauf und der Vergleich zum Vormonat — wisch durch die Karten.',
+    monthEndCloseoutTitle: () => 'Noch zwei Tage im Monat',
+    monthEndCloseoutBody: () => 'Ein paar Dinge solltest du klären, bevor der Monat in den Verlauf wandert — das dauert eine Minute.',
     groupActivityTitle: (groupName) => `Neue Aktivität in „${groupName}“`,
     groupActivityBody: () => 'Jemand hat eine Ausgabe oder eine Zahlung hinzugefügt. Öffne die Gruppe, um die Salden zu sehen.',
     groupOwnerTitle: (groupName) => `Du bist jetzt Inhaber von „${groupName}“`,
@@ -1199,6 +1215,8 @@ const translations: Record<string, {
       `Цэны на ${product} растуць прыблізна на ${monthlyChangePct}% у месяц — зараз добры час запасціся.`,
     monthlyWrappedTitle: () => 'Вынікі месяца гатовыя',
     monthlyWrappedBody: () => 'Галоўная катэгорыя, найбуйнейшая пакупка і параўнанне з мінулым месяцам — гартайце карткі.',
+    monthEndCloseoutTitle: () => 'Засталося два дні месяца',
+    monthEndCloseoutBody: () => 'Некалькі дробязей варта выправіць, пакуль месяц не пайшоў у гісторыю — гэта зойме хвіліну.',
     groupActivityTitle: (groupName) => `Новая актыўнасць у «${groupName}»`,
     groupActivityBody: () => 'Хтосьці дадаў расход або плацёж. Адкрыйце групу, каб убачыць балансы.',
     groupOwnerTitle: (groupName) => `Цяпер вы ўладальнік групы «${groupName}»`,
@@ -1315,6 +1333,8 @@ const translations: Record<string, {
       `De prijzen van ${product} stijgen ~${monthlyChangePct}%/maand — nu is een goed moment om voorraad in te slaan.`,
     monthlyWrappedTitle: () => 'Je maandoverzicht staat klaar',
     monthlyWrappedBody: () => 'Topcategorie, grootste aankoop en de vergelijking met vorige maand — swipe door de kaarten.',
+    monthEndCloseoutTitle: () => 'Nog twee dagen in de maand',
+    monthEndCloseoutBody: () => 'Een paar dingen om te fixen voordat de maand in je geschiedenis verdwijnt — het kost een minuut.',
     groupActivityTitle: (groupName) => `Nieuwe activiteit in "${groupName}"`,
     groupActivityBody: () => 'Iemand heeft een uitgave of betaling toegevoegd. Open de groep om de saldi te zien.',
     groupOwnerTitle: (groupName) => `Je bent nu de eigenaar van "${groupName}"`,
@@ -1431,6 +1451,8 @@ const translations: Record<string, {
       `Os preços de ${product} estão a subir ~${monthlyChangePct}%/mês — agora é uma boa altura para fazer stock.`,
     monthlyWrappedTitle: () => 'O resumo do seu mês está pronto',
     monthlyWrappedBody: () => 'A categoria principal, a maior compra e a comparação com o mês passado — deslize para ver.',
+    monthEndCloseoutTitle: () => 'Faltam dois dias para o fim do mês',
+    monthEndCloseoutBody: () => 'Algumas coisas merecem ajuste antes de o mês ir para o histórico — leva um minuto.',
     groupActivityTitle: (groupName) => `Nova atividade em «${groupName}»`,
     groupActivityBody: () => 'Alguém adicionou uma despesa ou um pagamento. Abra o grupo para ver os saldos.',
     groupOwnerTitle: (groupName) => `Passou a ser o proprietário de «${groupName}»`,
@@ -1547,6 +1569,8 @@ const translations: Record<string, {
       `Os preços de ${product} estão subindo ~${monthlyChangePct}%/mês — agora é uma boa hora para estocar.`,
     monthlyWrappedTitle: () => 'O resumo do seu mês está pronto',
     monthlyWrappedBody: () => 'A categoria principal, a maior compra e a comparação com o mês passado — deslize para ver.',
+    monthEndCloseoutTitle: () => 'Faltam dois dias para o fim do mês',
+    monthEndCloseoutBody: () => 'Algumas coisas merecem ajuste antes de o mês ir para o histórico — leva um minuto.',
     groupActivityTitle: (groupName) => `Nova atividade em “${groupName}”`,
     groupActivityBody: () => 'Alguém adicionou uma despesa ou um pagamento. Abra o grupo para ver os saldos.',
     groupOwnerTitle: (groupName) => `Agora você é o proprietário de “${groupName}”`,
@@ -1784,6 +1808,14 @@ export function monthlyWrappedTitle(lang: Lang): string {
 
 export function monthlyWrappedBody(lang: Lang): string {
   return t(lang).monthlyWrappedBody();
+}
+
+export function monthEndCloseoutTitle(lang: Lang): string {
+  return t(lang).monthEndCloseoutTitle();
+}
+
+export function monthEndCloseoutBody(lang: Lang): string {
+  return t(lang).monthEndCloseoutBody();
 }
 
 export function groupActivityTitle(lang: Lang, groupName: string): string {

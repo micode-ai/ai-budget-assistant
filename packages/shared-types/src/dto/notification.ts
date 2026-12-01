@@ -16,6 +16,7 @@ export interface UpdateNotificationPreferencesDto {
   shoppingDeals?: boolean;
   inflationShield?: boolean;
   monthlyWrapped?: boolean;
+  monthEndCloseout?: boolean;
   groupActivity?: boolean;
   groupReminders?: boolean;
   /** Gazetka match community promo push. */
@@ -40,6 +41,7 @@ export interface NotificationPreferencesResponse {
   shoppingDeals: boolean;
   inflationShield: boolean;
   monthlyWrapped: boolean;
+  monthEndCloseout: boolean;
   groupActivity: boolean;
   groupReminders: boolean;
   leafletPromos: boolean;

@@ -136,3 +136,7 @@ Al elegir una categoría al crear un presupuesto, puedes escoger **10 / 20 / 30 
 ---
 
 *Ver también: [Panel](./02-dashboard.md) | [Análisis](./06-analytics.md)*
+
+## Cierre del mes
+
+Dos días antes de que acabe el mes (o tu mes financiero), la app envía una lista corta: transacciones sin categoría, posibles duplicados y pagos recurrentes aún sin registrar. Toca una fila para corregirla en la pantalla habitual; los pasos hechos se marcan solos. Si todo está en orden, no se envía nada. Se desactiva en Ajustes → Notificaciones → Lista de fin de mes.

@@ -178,6 +178,9 @@ export function handleNotificationResponse(
       }
       break;
     }
+    case 'month_end_closeout':
+      router.push('/close-out' as any);
+      break;
     case 'monthly_wrapped':
       router.push({
         pathname: '/wrapped',

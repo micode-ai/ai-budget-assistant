@@ -62,6 +62,7 @@ export function NotificationsSettings() {
   const [notifInflationShield, setNotifInflationShield] = useState(true);
   const [notifLeafletPromos, setNotifLeafletPromos] = useState(true);
   const [notifMonthlyWrapped, setNotifMonthlyWrapped] = useState(true);
+  const [notifMonthEndCloseout, setNotifMonthEndCloseout] = useState(true);
   const [notifGroupActivity, setNotifGroupActivity] = useState(true);
   const [notifGroupReminders, setNotifGroupReminders] = useState(true);
   const [quietEnabled, setQuietEnabled] = useState(false);
@@ -86,6 +87,7 @@ export function NotificationsSettings() {
       setNotifInflationShield(prefs.inflationShield ?? true);
       setNotifLeafletPromos(prefs.leafletPromos ?? true);
       setNotifMonthlyWrapped(prefs.monthlyWrapped ?? true);
+      setNotifMonthEndCloseout(prefs.monthEndCloseout ?? true);
       setNotifGroupActivity(prefs.groupActivity ?? true);
       setNotifGroupReminders(prefs.groupReminders ?? true);
       setQuietEnabled(prefs.quietHoursEnabled ?? false);
@@ -257,6 +259,16 @@ export function NotificationsSettings() {
     }
   };
 
+  const handleToggleMonthEndCloseout = async (value: boolean) => {
+    setNotifMonthEndCloseout(value);
+    try {
+      await api.updateNotificationPreferences({ monthEndCloseout: value });
+    } catch (e) {
+      setNotifMonthEndCloseout(!value);
+      showAlert(t('common.error'), e instanceof Error ? e.message : t('errors.unknown'));
+    }
+  };
+
   const handleToggleMonthlyWrapped = async (value: boolean) => {
     setNotifMonthlyWrapped(value);
     try {
@@ -302,10 +314,11 @@ export function NotificationsSettings() {
     setNotifInflationShield(value);
     setNotifLeafletPromos(value);
     setNotifMonthlyWrapped(value);
+    setNotifMonthEndCloseout(value);
     setNotifGroupActivity(value);
     setNotifGroupReminders(value);
     try {
-      await api.updateNotificationPreferences({ budgetAlerts: value, sharedAccountActivity: value, debtReminders: value, recurringExpenses: value, subscriptionRenewals: value, anomalyAlerts: value, trackingGap: value, purchaseRequests: value, tripSettleUp: value, shoppingReminders: value, shoppingDeals: value, inflationShield: value, leafletPromos: value, monthlyWrapped: value, groupActivity: value, groupReminders: value });
+      await api.updateNotificationPreferences({ budgetAlerts: value, sharedAccountActivity: value, debtReminders: value, recurringExpenses: value, subscriptionRenewals: value, anomalyAlerts: value, trackingGap: value, purchaseRequests: value, tripSettleUp: value, shoppingReminders: value, shoppingDeals: value, inflationShield: value, leafletPromos: value, monthlyWrapped: value, monthEndCloseout: value, groupActivity: value, groupReminders: value });
     } catch (e) {
       setNotifBudgetAlerts(!value);
       setNotifSharedActivity(!value);
@@ -321,6 +334,7 @@ export function NotificationsSettings() {
       setNotifInflationShield(!value);
       setNotifLeafletPromos(!value);
       setNotifMonthlyWrapped(!value);
+      setNotifMonthEndCloseout(!value);
       setNotifGroupActivity(!value);
       setNotifGroupReminders(!value);
       showAlert(t('common.error'), e instanceof Error ? e.message : t('errors.unknown'));
@@ -339,7 +353,7 @@ export function NotificationsSettings() {
               <Text style={styles.fieldDesc}>{t('notifications.pushNotificationsDesc')}</Text>
             </View>
             <Switch
-              value={notifBudgetAlerts || notifSharedActivity || notifDebtReminders || notifRecurringExpenses || notifSubscriptionRenewals || notifAnomalyAlerts || notifTrackingGap || notifPurchaseRequests || notifTripSettleUp || notifShoppingReminders || notifShoppingDeals || notifInflationShield || notifLeafletPromos || notifMonthlyWrapped || notifGroupActivity || notifGroupReminders}
+              value={notifBudgetAlerts || notifSharedActivity || notifDebtReminders || notifRecurringExpenses || notifSubscriptionRenewals || notifAnomalyAlerts || notifTrackingGap || notifPurchaseRequests || notifTripSettleUp || notifShoppingReminders || notifShoppingDeals || notifInflationShield || notifLeafletPromos || notifMonthlyWrapped || notifMonthEndCloseout || notifGroupActivity || notifGroupReminders}
               onValueChange={handleToggleAllNotifications}
               trackColor={{ false: theme.colors.border, true: theme.colors.primary }}
               disabled={notifLoading}
@@ -569,6 +583,21 @@ export function NotificationsSettings() {
             <Switch
               value={notifLeafletPromos}
               onValueChange={handleToggleLeafletPromos}
+              trackColor={{ false: theme.colors.border, true: theme.colors.primary }}
+              disabled={notifLoading}
+            />
+          </View>
+
+          <View style={styles.divider} />
+
+          <View style={styles.fieldRow}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.fieldLabel}>{t('notifications.monthEndCloseout')}</Text>
+              <Text style={styles.fieldDesc}>{t('notifications.monthEndCloseoutDesc')}</Text>
+            </View>
+            <Switch
+              value={notifMonthEndCloseout}
+              onValueChange={handleToggleMonthEndCloseout}
               trackColor={{ false: theme.colors.border, true: theme.colors.primary }}
               disabled={notifLoading}
             />

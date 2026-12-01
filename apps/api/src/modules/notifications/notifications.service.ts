@@ -26,6 +26,7 @@ const NOTIFY_FLAGS: Record<string, string> = {
   shopping_deal: 'notifyShoppingDeals',
   inflation_shield: 'notifyInflationShield',
   monthly_wrapped: 'notifyMonthlyWrapped',
+  month_end_closeout: 'notifyMonthEndCloseout',
   group_activity: 'notifyGroupActivity',
   group_reminder: 'notifyGroupReminders',
   leaflet_promo: 'notifyLeafletPromos',
@@ -79,6 +80,7 @@ export class NotificationsService {
         notifyShoppingDeals: true,
         notifyInflationShield: true,
         notifyMonthlyWrapped: true,
+        notifyMonthEndCloseout: true,
         notifyGroupActivity: true,
         notifyGroupReminders: true,
         notifyLeafletPromos: true,
@@ -110,6 +112,7 @@ export class NotificationsService {
     if (notificationType === 'shopping_deal' && !user.notifyShoppingDeals) return false;
     if (notificationType === 'inflation_shield' && !user.notifyInflationShield) return false;
     if (notificationType === 'monthly_wrapped' && !user.notifyMonthlyWrapped) return false;
+    if (notificationType === 'month_end_closeout' && !user.notifyMonthEndCloseout) return false;
     if (notificationType === 'group_activity' && !user.notifyGroupActivity) return false;
     if (notificationType === 'group_reminder' && !user.notifyGroupReminders) return false;
     if (notificationType === 'leaflet_promo' && !user.notifyLeafletPromos) return false;
@@ -294,6 +297,7 @@ export class NotificationsService {
             notifyPurchaseRequests: true,
             notifyInflationShield: true,
             notifyMonthlyWrapped: true,
+            notifyMonthEndCloseout: true,
             notifyGroupActivity: true,
             notifyGroupReminders: true,
             notifyLeafletPromos: true,

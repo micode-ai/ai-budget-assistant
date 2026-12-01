@@ -1,7 +1,11 @@
 import { httpClient } from './http-client';
-import type { AnomalyAlertListResponse, AnomalySuppression, PriceCheckSummary } from '@budget/shared-types';
+import type { CloseOutChecklist, AnomalyAlertListResponse, AnomalySuppression, PriceCheckSummary } from '@budget/shared-types';
 
 export const alertsApi = {
+  getCloseOutChecklist() {
+    return httpClient.request<CloseOutChecklist>('/close-out');
+  },
+
   listAlerts() {
     return httpClient.request<AnomalyAlertListResponse>('/alerts');
   },

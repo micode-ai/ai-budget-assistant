@@ -136,3 +136,7 @@ Wählst du beim Erstellen eines Budgets eine Kategorie, kannst du **10 / 20 / 30
 ---
 
 *Siehe auch: [Übersicht](./02-dashboard.md) | [Analysen](./06-analytics.md)*
+
+## Monatsabschluss
+
+Zwei Tage vor dem Ende des Monats (oder deines Finanzmonats) schickt die App eine kurze Checkliste: Buchungen ohne Kategorie, mögliche Duplikate und wiederkehrende Zahlungen, die noch nicht erfasst sind. Tippe auf eine Zeile, um es auf dem gewohnten Bildschirm zu korrigieren; erledigte Punkte werden automatisch abgehakt. Ist alles sauber, kommt nichts. Abschalten unter Einstellungen → Benachrichtigungen → Checkliste zum Monatsende.

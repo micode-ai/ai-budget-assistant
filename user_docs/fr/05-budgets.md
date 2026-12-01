@@ -136,3 +136,7 @@ Quand vous choisissez une catégorie en créant un budget, choisissez **10 / 20 
 ---
 
 *Voir aussi : [Tableau de bord](./02-dashboard.md) | [Analyses](./06-analytics.md)*
+
+## Clôture du mois
+
+Deux jours avant la fin du mois (ou de votre mois financier), l'app envoie une courte liste : transactions sans catégorie, doublons possibles et paiements récurrents pas encore saisis. Touchez une ligne pour corriger sur l'écran habituel ; les points faits se cochent seuls. Rien n'est envoyé si tout est en ordre. Désactivez-le dans Réglages → Notifications → Liste de fin de mois.

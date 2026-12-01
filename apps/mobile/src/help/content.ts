@@ -1040,6 +1040,10 @@ When you pick one category while creating a budget, choose **10 / 20 / 30% less*
 ---
 
 *See also: Dashboard | Analytics*
+
+## Month-end close-out
+
+Two days before the month (or your financial month) ends, the app sends a short checklist: uncategorized transactions, possible duplicates and recurring bills not logged yet. Tap a row to fix it on the usual screen; rows tick off as you go. Nothing is sent when everything is tidy. Turn it off in Settings → Notifications → Month-end checklist.
 `,
     },
     {
@@ -6754,6 +6758,10 @@ iOS, Android, Web
 ---
 
 *См. также: Главная | Аналитика*
+
+## Закрытие месяца
+
+За два дня до конца месяца (или финансового месяца) приложение присылает короткий чек-лист: транзакции без категории, возможные дубликаты и регулярные платежи, которые ещё не внесены. Нажмите на строку, чтобы исправить на привычном экране; выполненные пункты отмечаются сами. Если всё в порядке, уведомление не приходит. Отключить можно в Настройки → Уведомления → Чек-лист конца месяца.
 `,
     },
     {
@@ -12446,6 +12454,10 @@ iOS, Android, Web
 ---
 
 *Див. також: Головна | Аналітика*
+
+## Закриття місяця
+
+За два дні до кінця місяця (або фінансового місяця) застосунок надсилає короткий чек-лист: транзакції без категорії, можливі дублікати та регулярні платежі, які ще не внесені. Натисніть рядок, щоб виправити на звичному екрані; виконані пункти відмічаються самі. Якщо все гаразд, сповіщення не надходить. Вимкнути можна в Налаштування → Сповіщення → Чек-лист кінця місяця.
 `,
     },
     {
@@ -18086,6 +18098,10 @@ Gdy przy tworzeniu budżetu wybierzesz jedną kategorię, możesz wybrać **o 10
 ---
 
 *Zobacz także: Pulpit | Analityka*
+
+## Zamknięcie miesiąca
+
+Dwa dni przed końcem miesiąca (lub miesiąca finansowego) aplikacja wysyła krótką listę: transakcje bez kategorii, możliwe duplikaty i płatności cykliczne jeszcze niewprowadzone. Dotknij wiersza, aby poprawić go na zwykłym ekranie; zrobione pozycje odhaczają się same. Gdy wszystko jest w porządku, nic nie przychodzi. Wyłączysz to w Ustawienia → Powiadomienia → Lista na koniec miesiąca.
 `,
     },
     {
@@ -23722,6 +23738,10 @@ Wählst du beim Erstellen eines Budgets eine Kategorie, kannst du **10 / 20 / 30
 ---
 
 *Siehe auch: Übersicht | Analysen*
+
+## Monatsabschluss
+
+Zwei Tage vor dem Ende des Monats (oder deines Finanzmonats) schickt die App eine kurze Checkliste: Buchungen ohne Kategorie, mögliche Duplikate und wiederkehrende Zahlungen, die noch nicht erfasst sind. Tippe auf eine Zeile, um es auf dem gewohnten Bildschirm zu korrigieren; erledigte Punkte werden automatisch abgehakt. Ist alles sauber, kommt nichts. Abschalten unter Einstellungen → Benachrichtigungen → Checkliste zum Monatsende.
 `,
     },
     {
@@ -29333,6 +29353,10 @@ Al elegir una categoría al crear un presupuesto, puedes escoger **10 / 20 / 30 
 ---
 
 *Ver también: Panel | Análisis*
+
+## Cierre del mes
+
+Dos días antes de que acabe el mes (o tu mes financiero), la app envía una lista corta: transacciones sin categoría, posibles duplicados y pagos recurrentes aún sin registrar. Toca una fila para corregirla en la pantalla habitual; los pasos hechos se marcan solos. Si todo está en orden, no se envía nada. Se desactiva en Ajustes → Notificaciones → Lista de fin de mes.
 `,
     },
     {
@@ -34933,6 +34957,10 @@ Quand vous choisissez une catégorie en créant un budget, choisissez **10 / 20 
 ---
 
 *Voir aussi : Tableau de bord | Analyses*
+
+## Clôture du mois
+
+Deux jours avant la fin du mois (ou de votre mois financier), l'app envoie une courte liste : transactions sans catégorie, doublons possibles et paiements récurrents pas encore saisis. Touchez une ligne pour corriger sur l'écran habituel ; les points faits se cochent seuls. Rien n'est envoyé si tout est en ordre. Désactivez-le dans Réglages → Notifications → Liste de fin de mois.
 `,
     },
     {
@@ -40531,6 +40559,10 @@ iOS, Android, Web
 ---
 
 *Гл. таксама: Галоўная | Аналітыка*
+
+## Закрыццё месяца
+
+За два дні да канца месяца (або фінансавага месяца) праграма дасылае кароткі чэк-ліст: транзакцыі без катэгорыі, магчымыя дублікаты і рэгулярныя плацяжы, якія яшчэ не ўнесеныя. Націсніце радок, каб выправіць на звыклым экране; выкананыя пункты адзначаюцца самі. Калі ўсё добра, апавяшчэнне не прыходзіць. Выключыць можна ў Налады → Апавяшчэнні → Чэк-ліст канца месяца.
 `,
     },
     {
@@ -46093,6 +46125,10 @@ Kies je bij het maken van een budget één categorie, dan kun je **10 / 20 / 30%
 ---
 
 *Zie ook: Dashboard | Analyse*
+
+## Maandafsluiting
+
+Twee dagen voor het einde van de maand (of je financiële maand) stuurt de app een korte checklist: transacties zonder categorie, mogelijke dubbelen en terugkerende betalingen die nog niet zijn vastgelegd. Tik op een regel om het op het gebruikelijke scherm te corrigeren; afgeronde punten worden vanzelf afgevinkt. Is alles netjes, dan komt er niets. Uitzetten kan via Instellingen → Meldingen → Checklist einde maand.
 `,
     },
     {
@@ -51782,6 +51818,10 @@ Ao escolher uma categoria ao criar um orçamento, pode escolher **menos 10 / 20 
 ---
 
 *Ver também: Painel | Análise*
+
+## Fecho do mês
+
+Dois dias antes do fim do mês (ou do seu mês financeiro), a app envia uma lista curta: transações sem categoria, possíveis duplicados e pagamentos recorrentes ainda não registados. Toque numa linha para corrigir no ecrã habitual; os passos concluídos são marcados sozinhos. Se estiver tudo em ordem, não é enviado nada. Desative em Definições → Notificações → Lista de fim de mês.
 `,
     },
     {
@@ -57497,6 +57537,10 @@ Ao escolher uma categoria ao criar um orçamento, você pode escolher **10 / 20 
 ---
 
 *Veja também: Painel | Análises*
+
+## Fechamento do mês
+
+Dois dias antes do fim do mês (ou do seu mês financeiro), o app envia uma lista curta: transações sem categoria, possíveis duplicatas e pagamentos recorrentes ainda não registrados. Toque em uma linha para corrigir na tela de sempre; os passos concluídos são marcados sozinhos. Se estiver tudo em ordem, nada é enviado. Desative em Configurações → Notificações → Lista de fim de mês.
 `,
     },
     {

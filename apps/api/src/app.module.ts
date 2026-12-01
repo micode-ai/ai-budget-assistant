@@ -53,6 +53,7 @@ import { ImportBankModule } from './modules/import-bank/import-bank.module';
 import { ImportBatchesModule } from './modules/import-batches/import-batches.module';
 import { UserSubscriptionsModule } from './modules/user-subscriptions/user-subscriptions.module';
 import { AnomalyModule } from './modules/anomaly/anomaly.module';
+import { CloseOutModule } from './modules/close-out/close-out.module';
 import { MerchantRulesModule } from './modules/merchant-rules/merchant-rules.module';
 import { CacheModule } from './common/cache/cache.module';
 import { PurchaseRequestsModule } from './modules/purchase-requests/purchase-requests.module';
@@ -138,6 +139,7 @@ import { McpModule } from './modules/mcp/mcp.module';
     AdminModule,
     SupportModule,
     AnomalyModule,
+    CloseOutModule,
     MerchantRulesModule,
     TagsModule,
     ChildrenModule,

@@ -136,3 +136,7 @@ Kies je bij het maken van een budget één categorie, dan kun je **10 / 20 / 30%
 ---
 
 *Zie ook: [Dashboard](./02-dashboard.md) | [Analyse](./06-analytics.md)*
+
+## Maandafsluiting
+
+Twee dagen voor het einde van de maand (of je financiële maand) stuurt de app een korte checklist: transacties zonder categorie, mogelijke dubbelen en terugkerende betalingen die nog niet zijn vastgelegd. Tik op een regel om het op het gebruikelijke scherm te corrigeren; afgeronde punten worden vanzelf afgevinkt. Is alles netjes, dan komt er niets. Uitzetten kan via Instellingen → Meldingen → Checklist einde maand.

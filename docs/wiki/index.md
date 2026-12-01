@@ -255,6 +255,7 @@ the section you came for — it states what must not break and why. A missing se
 - [safe-to-spend](features/safe-to-spend.md) — the deterministic home hero number and the chat affordability check
 - [emergency-fund-runway](features/emergency-fund-runway.md) — months of spending the account's money would cover
 - [financial-wrapped](features/financial-wrapped.md) — the year-in-review card deck, its cards and its share image
+- [month-end-close-out](features/month-end-close-out.md) — the checklist and push two days before a (financial) month ends
 
 ### Budgets
 - [budgets](features/budgets.md) — periods, the financial month, split-aware progress, the

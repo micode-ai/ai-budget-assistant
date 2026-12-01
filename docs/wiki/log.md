@@ -446,6 +446,7 @@ Newest last within each section.
 - 2026-12-01 · [ABA-878](https://github.com/micode-ai/ai-budget-assistant/issues/918) — Repeat today action on expense detail: copies habit fields only, plain addExpense so offline/encryption unchanged; page expense-detail-editing.
 - 2026-12-01 · [ABA-879](https://github.com/micode-ai/ai-budget-assistant/issues/919) — scheduled bot chart digest: own table + hourly cron reusing ChartsService, WhatsApp only inside 23h window; Telegram command first — `features/scheduled-chart-digest.md`
 - 2026-12-01 · [ABA-880](https://github.com/micode-ai/ai-budget-assistant/issues/920) — emergency fund runway: device-side `computeEmergencyRunway` (balance ÷ avg of last ≤3 full months), home widget + Goals header card, 3/6-month goal creation; no API twin by decision. Page `features/emergency-fund-runway.md`.
+- 2026-12-01 · [ABA-881](https://github.com/micode-ai/ai-budget-assistant/issues/921) — month-end close-out checklist: `GET /close-out` live counts (uncategorized, duplicates, missing monthly recurring), a push two days before the period ends only when a step has work, own `notifyMonthEndCloseout` switch; wallet-mismatch and unsplit-receipt steps deferred (no server definition). Page `features/month-end-close-out.md`.
 
 ## Queries
 

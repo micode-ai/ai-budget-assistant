@@ -136,3 +136,7 @@ When you pick one category while creating a budget, choose **10 / 20 / 30% less*
 ---
 
 *See also: [Dashboard](./02-dashboard.md) | [Analytics](./06-analytics.md)*
+
+## Month-end close-out
+
+Two days before the month (or your financial month) ends, the app sends a short checklist: uncategorized transactions, possible duplicates and recurring bills not logged yet. Tap a row to fix it on the usual screen; rows tick off as you go. Nothing is sent when everything is tidy. Turn it off in Settings → Notifications → Month-end checklist.

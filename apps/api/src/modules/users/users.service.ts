@@ -207,6 +207,7 @@ export class UsersService {
         notifyShoppingDeals: true,
         notifyInflationShield: true,
         notifyMonthlyWrapped: true,
+        notifyMonthEndCloseout: true,
         notifyGroupActivity: true,
         notifyGroupReminders: true,
         notifyLeafletPromos: true,
@@ -229,6 +230,7 @@ export class UsersService {
       shoppingDeals: user?.notifyShoppingDeals ?? true,
       inflationShield: user?.notifyInflationShield ?? true,
       monthlyWrapped: user?.notifyMonthlyWrapped ?? true,
+      monthEndCloseout: user?.notifyMonthEndCloseout ?? true,
       groupActivity: user?.notifyGroupActivity ?? true,
       groupReminders: user?.notifyGroupReminders ?? true,
       leafletPromos: user?.notifyLeafletPromos ?? true,
@@ -240,7 +242,7 @@ export class UsersService {
 
   async updateNotificationPreferences(
     userId: string,
-    prefs: { budgetAlerts?: boolean; sharedAccountActivity?: boolean; debtReminders?: boolean; recurringExpenses?: boolean; subscriptionRenewals?: boolean; anomalyAlerts?: boolean; trackingGap?: boolean; purchaseRequests?: boolean; tripSettleUp?: boolean; shoppingReminders?: boolean; shoppingDeals?: boolean; inflationShield?: boolean; monthlyWrapped?: boolean; groupActivity?: boolean; groupReminders?: boolean; leafletPromos?: boolean; quietHoursEnabled?: boolean; quietHoursStart?: number; quietHoursEnd?: number },
+    prefs: { budgetAlerts?: boolean; sharedAccountActivity?: boolean; debtReminders?: boolean; recurringExpenses?: boolean; subscriptionRenewals?: boolean; anomalyAlerts?: boolean; trackingGap?: boolean; purchaseRequests?: boolean; tripSettleUp?: boolean; shoppingReminders?: boolean; shoppingDeals?: boolean; inflationShield?: boolean; monthlyWrapped?: boolean; monthEndCloseout?: boolean; groupActivity?: boolean; groupReminders?: boolean; leafletPromos?: boolean; quietHoursEnabled?: boolean; quietHoursStart?: number; quietHoursEnd?: number },
   ) {
     const data: Record<string, boolean | number> = {};
     for (const k of ['quietHoursStart', 'quietHoursEnd'] as const) {
@@ -264,6 +266,7 @@ export class UsersService {
     if (prefs.shoppingDeals !== undefined) data.notifyShoppingDeals = prefs.shoppingDeals;
     if (prefs.inflationShield !== undefined) data.notifyInflationShield = prefs.inflationShield;
     if (prefs.monthlyWrapped !== undefined) data.notifyMonthlyWrapped = prefs.monthlyWrapped;
+    if (prefs.monthEndCloseout !== undefined) data.notifyMonthEndCloseout = prefs.monthEndCloseout;
     if (prefs.groupActivity !== undefined) data.notifyGroupActivity = prefs.groupActivity;
     if (prefs.groupReminders !== undefined) data.notifyGroupReminders = prefs.groupReminders;
     if (prefs.leafletPromos !== undefined) data.notifyLeafletPromos = prefs.leafletPromos;

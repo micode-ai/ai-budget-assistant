@@ -854,6 +854,13 @@ function RootNavigator() {
           }}
         />
         <Stack.Screen
+          name="close-out/index"
+          options={{
+            headerShown: true,
+            title: t('closeOut.title'),
+          }}
+        />
+        <Stack.Screen
           name="inflation-shield/index"
           options={{
             headerShown: true,

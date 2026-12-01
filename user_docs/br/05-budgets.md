@@ -136,3 +136,7 @@ Ao escolher uma categoria ao criar um orçamento, você pode escolher **10 / 20 
 ---
 
 *Veja também: [Painel](./02-dashboard.md) | [Análises](./06-analytics.md)*
+
+## Fechamento do mês
+
+Dois dias antes do fim do mês (ou do seu mês financeiro), o app envia uma lista curta: transações sem categoria, possíveis duplicatas e pagamentos recorrentes ainda não registrados. Toque em uma linha para corrigir na tela de sempre; os passos concluídos são marcados sozinhos. Se estiver tudo em ordem, nada é enviado. Desative em Configurações → Notificações → Lista de fim de mês.
