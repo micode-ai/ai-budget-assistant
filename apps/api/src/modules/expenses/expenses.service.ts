@@ -929,17 +929,47 @@ export class ExpensesService {
    * Also returns `amount`, which every item write needs afterwards as the total
    * to re-derive the category split against (see `rebuildCategorySplits`).
    */
-  private async resolveExpenseRow(accountId: string, id: string): Promise<{ id: string; amount: unknown }> {
+  private async resolveExpenseRow(
+    accountId: string,
+    id: string,
+  ): Promise<{ id: string; amount: unknown; source: string | null }> {
     const expense = await this.prisma.expense.findFirst({
       where: {
         accountId,
         isDeleted: false,
         OR: [{ id }, { clientId: id }],
       },
-      select: { id: true, amount: true },
+      select: { id: true, amount: true, source: true },
     });
     if (!expense) throw new NotFoundException('Expense not found');
     return expense;
+  }
+
+  /**
+   * ABA-886: a hand-edited receipt line may carry the expense's new total. Writes it
+   * (skipping a budget-mirror row, whose amount follows its group, as `update()` does)
+   * and returns the total the split must be rebuilt against.
+   */
+  private async applyItemEditAmount(
+    tx: PrismaClient,
+    row: { id: string; amount: unknown; source: string | null },
+    expenseAmount: number | undefined,
+  ): Promise<{ total: number; changed: boolean }> {
+    const current = Number(row.amount);
+    if (expenseAmount === undefined || row.source === 'group' || expenseAmount === current) {
+      return { total: current, changed: false };
+    }
+    await tx.expense.update({
+      where: { id: row.id },
+      data: { amount: expenseAmount, syncVersion: { increment: 1 } },
+    });
+    return { total: expenseAmount, changed: true };
+  }
+
+  /** The amount moved with a line: same follow-ups as an amount edit through `update()`. */
+  private afterItemAmountChange(accountId: string, changed: boolean): void {
+    if (!changed) return;
+    this.invalidateChatCache(accountId).catch(logFireAndForget(this.logger, 'ExpensesService.invalidateChatCache'));
   }
 
   async getItems(accountId: string, expenseId: string) {
@@ -951,65 +981,83 @@ export class ExpensesService {
   }
 
   async createItem(accountId: string, expenseId: string, dto: CreateExpenseItemDto) {
-    const { id: expensePk, amount } = await this.resolveExpenseRow(accountId, expenseId);
-    const created = await this.prisma.expenseItem.create({
-      data: {
-        expenseId: expensePk,
-        description: dto.description,
-        quantity: dto.quantity ?? 1,
-        unitPrice: dto.unitPrice ?? 0,
-        totalPrice: dto.totalPrice,
-        lineDiscount: dto.lineDiscount ?? 0,
-        sortOrder: dto.sortOrder ?? 0,
-      },
+    const row = await this.resolveExpenseRow(accountId, expenseId);
+    const expensePk = row.id;
+    const { created, changed } = await this.prisma.$transaction(async (tx: PrismaClient) => {
+      const created = await tx.expenseItem.create({
+        data: {
+          expenseId: expensePk,
+          description: dto.description,
+          quantity: dto.quantity ?? 1,
+          unitPrice: dto.unitPrice ?? 0,
+          totalPrice: dto.totalPrice,
+          lineDiscount: dto.lineDiscount ?? 0,
+          sortOrder: dto.sortOrder ?? 0,
+        },
+      });
+      const { total, changed } = await this.applyItemEditAmount(tx, row, dto.expenseAmount);
+      // A new line moves Σitems, so it moves both the tolerance gate and the group
+      // sums the split was derived from.
+      await this.rebuildCategorySplits(tx, expensePk, total);
+      return { created, changed };
     });
-    // A new line moves Σitems, so it moves both the tolerance gate and the group
-    // sums the split was derived from.
-    await this.rebuildCategorySplits(this.prisma, expensePk, Number(amount));
     // Only a child row changed; bump the parent so change feeds re-deliver it (expense-touch.util.ts).
     await touchExpenses(this.prisma, accountId, { id: expensePk });
+    this.afterItemAmountChange(accountId, changed);
     return created;
   }
 
   async updateItem(accountId: string, expenseId: string, itemId: string, dto: UpdateExpenseItemDto) {
-    const { id: expensePk, amount } = await this.resolveExpenseRow(accountId, expenseId);
+    const row = await this.resolveExpenseRow(accountId, expenseId);
+    const expensePk = row.id;
     const item = await this.prisma.expenseItem.findFirst({
       where: { id: itemId, expenseId: expensePk, isDeleted: false },
     });
     if (!item) throw new NotFoundException('Expense item not found');
 
-    const updated = await this.prisma.expenseItem.update({
-      where: { id: itemId },
-      data: {
-        description: dto.description,
-        quantity: dto.quantity,
-        unitPrice: dto.unitPrice,
-        totalPrice: dto.totalPrice,
-        lineDiscount: dto.lineDiscount,
-        sortOrder: dto.sortOrder,
-        syncVersion: { increment: 1 },
-      },
+    const { updated, changed } = await this.prisma.$transaction(async (tx: PrismaClient) => {
+      const updated = await tx.expenseItem.update({
+        where: { id: itemId },
+        data: {
+          description: dto.description,
+          quantity: dto.quantity,
+          unitPrice: dto.unitPrice,
+          totalPrice: dto.totalPrice,
+          lineDiscount: dto.lineDiscount,
+          sortOrder: dto.sortOrder,
+          syncVersion: { increment: 1 },
+        },
+      });
+      const { total, changed } = await this.applyItemEditAmount(tx, row, dto.expenseAmount);
+      // Editing a line price moves money out from under the split just as an
+      // amount edit does — same rule, same re-derivation.
+      await this.rebuildCategorySplits(tx, expensePk, total);
+      return { updated, changed };
     });
-    // Editing a line price moves money out from under the split just as an
-    // amount edit does — same rule, same re-derivation.
-    await this.rebuildCategorySplits(this.prisma, expensePk, Number(amount));
     await touchExpenses(this.prisma, accountId, { id: expensePk });
+    this.afterItemAmountChange(accountId, changed);
     return updated;
   }
 
-  async removeItem(accountId: string, expenseId: string, itemId: string) {
-    const { id: expensePk, amount } = await this.resolveExpenseRow(accountId, expenseId);
+  async removeItem(accountId: string, expenseId: string, itemId: string, expenseAmount?: number) {
+    const row = await this.resolveExpenseRow(accountId, expenseId);
+    const expensePk = row.id;
     const item = await this.prisma.expenseItem.findFirst({
       where: { id: itemId, expenseId: expensePk, isDeleted: false },
     });
     if (!item) throw new NotFoundException('Expense item not found');
 
-    await this.prisma.expenseItem.update({
-      where: { id: itemId },
-      data: { isDeleted: true, syncVersion: { increment: 1 } },
+    const changed = await this.prisma.$transaction(async (tx: PrismaClient) => {
+      await tx.expenseItem.update({
+        where: { id: itemId },
+        data: { isDeleted: true, syncVersion: { increment: 1 } },
+      });
+      const { total, changed } = await this.applyItemEditAmount(tx, row, expenseAmount);
+      await this.rebuildCategorySplits(tx, expensePk, total);
+      return changed;
     });
-    await this.rebuildCategorySplits(this.prisma, expensePk, Number(amount));
     await touchExpenses(this.prisma, accountId, { id: expensePk });
+    this.afterItemAmountChange(accountId, changed);
     return { success: true };
   }
 

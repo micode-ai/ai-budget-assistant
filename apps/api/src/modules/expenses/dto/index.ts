@@ -75,6 +75,17 @@ export class CreateExpenseItemDto {
   @IsOptional()
   @IsString()
   categoryId?: string;
+
+  /**
+   * The expense's new total after this line change (ABA-886). Applied in the
+   * SAME transaction as the line, so the category split is rebuilt once against
+   * the final pair instead of against a half-applied one. Absolute, not a
+   * delta: a retried request cannot add the line's price twice.
+   */
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  expenseAmount?: number;
 }
 
 export class UpdateExpenseItemDto {
@@ -105,6 +116,17 @@ export class UpdateExpenseItemDto {
   @IsOptional()
   @IsNumber()
   sortOrder?: number;
+
+  /**
+   * The expense's new total after this line change (ABA-886). Applied in the
+   * SAME transaction as the line, so the category split is rebuilt once against
+   * the final pair instead of against a half-applied one. Absolute, not a
+   * delta: a retried request cannot add the line's price twice.
+   */
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  expenseAmount?: number;
 }
 
 export class SaveReceiptImageDto {

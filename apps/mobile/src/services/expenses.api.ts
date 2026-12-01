@@ -55,22 +55,23 @@ export const expensesApi = {
     return httpClient.request<ExpenseItem[]>(`/expenses/${expenseId}/items`);
   },
 
-  createExpenseItem(expenseId: string, data: { description: string; quantity: number; unitPrice: number; sortOrder?: number }) {
+  createExpenseItem(expenseId: string, data: { description: string; quantity: number; unitPrice: number; totalPrice: number; sortOrder?: number; expenseAmount?: number }) {
     return httpClient.request<ExpenseItem>(`/expenses/${expenseId}/items`, {
       method: 'POST',
       body: JSON.stringify(data),
     });
   },
 
-  updateExpenseItem(expenseId: string, itemId: string, data: { description?: string; quantity?: number; unitPrice?: number; sortOrder?: number }) {
+  updateExpenseItem(expenseId: string, itemId: string, data: { description?: string; quantity?: number; unitPrice?: number; totalPrice?: number; sortOrder?: number; expenseAmount?: number }) {
     return httpClient.request<ExpenseItem>(`/expenses/${expenseId}/items/${itemId}`, {
       method: 'PATCH',
       body: JSON.stringify(data),
     });
   },
 
-  deleteExpenseItem(expenseId: string, itemId: string) {
-    return httpClient.request<void>(`/expenses/${expenseId}/items/${itemId}`, {
+  deleteExpenseItem(expenseId: string, itemId: string, expenseAmount?: number) {
+    const query = expenseAmount === undefined ? '' : `?expenseAmount=${encodeURIComponent(String(expenseAmount))}`;
+    return httpClient.request<void>(`/expenses/${expenseId}/items/${itemId}${query}`, {
       method: 'DELETE',
     });
   },

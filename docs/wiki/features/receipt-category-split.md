@@ -244,6 +244,8 @@ confidently wrong two times out of three.
   subcategory exists) or a synonym ("beer" beside "alcohol") is stopped by the prompt alone; the validator catches only
   equal names and translations.
 
+**A hand-edited line carries the new total** ([ABA-886](https://github.com/micode-ai/ai-budget-assistant/issues/926)): the item routes write line, amount and split rebuild in one transaction, so a large added line no longer fails the tolerance gate against the old total — see [expense-detail-editing](expense-detail-editing.md).
+
 **Line attribution to a child** reuses this page's discount folding and the `normalizeProductName` key (`ProductChildRule`); the statement PDF splits whole-attributed expenses across these category splits — see [child-costs](child-costs.md).
 
 ## History

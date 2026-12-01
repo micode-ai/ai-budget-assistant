@@ -148,8 +148,30 @@ not be corrected, only thrown away.
 - The icons are not gated on `canEdit`; `POST`/`DELETE /expenses/:id/splits` are behind
   `ViewerBlockGuard`.
 
+## Hand-edited receipt lines move the total (ABA-886)
+
+Adding, editing or deleting a line in `ExpenseItemsSection` moves the expense total by that line's
+delta (`features/expenses/itemAmountDelta.ts`), and the item request carries the new total as
+`expenseAmount`. The server writes the line, the amount and the split rebuild in one transaction.
+
+- **Delta, never Σ lines.** A receipt total is net of a basket discount and includes a deposit that is
+  not a line; re-summing the lines would silently drop or add exactly those amounts.
+- **One transaction, not two requests.** An amount request and an item request land in either order,
+  and the in-between state (lines ≠ amount) can fail `rebuildCategorySplits`' 5% tolerance gate and
+  delete a receipt's category split permanently. `expenseAmount` is absolute, so a retry cannot
+  double-count, and absent means the old behaviour, for older app versions.
+- **Opt-in per call site** (`{ adjustAmount: true }` on the store's item actions). **Extract items**
+  (`ReceiptSection`) re-reads the same receipt and must not move the total; it does not pass it.
+- A budget-mirror row (`source = 'group'`) never moves, on either side, as in `update()`.
+- **`totalPrice` is required by `CreateExpenseItemDto`.** Until ABA-886 the app never sent it, so every
+  hand-added and every re-extracted line was rejected with a 400 and lived only in the phone's SQLite.
+  Any new caller of `POST /expenses/:id/items` must send it.
+- Known gaps: item writes are not queued offline (only the total is: a failed line push marks the
+  expense pending); the card keeps showing local split rows after the server rebuilt them; tier-2
+  amounts travel unencrypted here, as they do through `updateExpense`.
+
 ## History
 
 ABA-379 (expense currency editable; income followed under tech-debt `income-currency-not-editable`)
 · ABA-568 (receipt item regeneration, the merge suggestion, origin badges) · ABA-625 (the
-suggestion's pairing rules rewritten) · receipt zoom viewer ([ABA-700](https://github.com/micode-ai/ai-budget-assistant/issues/733)). · [ABA-885](https://github.com/micode-ai/ai-budget-assistant/issues/925) (edit a saved category split, not only delete it).
+suggestion's pairing rules rewritten) · receipt zoom viewer ([ABA-700](https://github.com/micode-ai/ai-budget-assistant/issues/733)). · [ABA-885](https://github.com/micode-ai/ai-budget-assistant/issues/925) (edit a saved category split, not only delete it). · [ABA-886](https://github.com/micode-ai/ai-budget-assistant/issues/926) (a hand-edited line moves the total, in one transaction with the line; `totalPrice` finally sent).

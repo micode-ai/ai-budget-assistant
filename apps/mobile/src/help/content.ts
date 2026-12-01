@@ -549,7 +549,7 @@ Tap any expense to view its full details:
 - **Added by** — shown in shared accounts; displays the name of the account member who created this entry
 - **Sync Status** — pending, synced, conflict, or error
 - **Source** — Manual Entry, Voice Input, Receipt Scan, Imported, or Auto-captured (bank push or bank import rows are marked so you can tell them apart) · **Shared group** marks your share of a group expense (see Shared groups), and **Linked to group** a payment that is left out of totals because your share is counted instead
-- **Receipt Items** — individual items (for scanned receipts, or extracted later via **Extract items**)
+- **Receipt Items** — individual items (for scanned receipts, or extracted later via **Extract items**) Adding, editing or deleting an item here changes the expense total by that item's price, so a fee you add is counted; **Extract items** never changes the total.
 - **Receipt Image** — view, share, save to gallery, replace, or delete the receipt photo. PDF receipts show a document preview with tap-to-open. If no receipt is attached yet, tap **Attach Receipt** to add one — choose **Take Photo**, **Choose from Gallery**, or **Choose PDF**. Works for any expense, including ones added manually. If the receipt was attached after the expense was created, tap **Extract items** in the receipt card to re-run AI reading and pull its line items into the expense (with confirmation if items already exist; each run uses one AI request)
 
 ### Actions on expense details:
@@ -6290,7 +6290,7 @@ iOS, Android, Web
 - **Добавил(а)** — отображается в общих счетах; имя участника счёта, создавшего эту запись
 - **Статус синхронизации** — ожидает, синхронизировано, конфликт или ошибка
 - **Источник** — Ручной ввод, Голосовой ввод, Сканирование чека, Импортировано или Автозахват (записи из банковского пуша или импорта помечены, чтобы их было видно) · **Общая группа** — ваша доля расхода группы (см. «Общие группы»), а **Связано с группой** — платёж, который не входит в итоги, потому что вместо него учитывается ваша доля
-- **Позиции чека** — отдельные позиции (для отсканированных чеков или извлечённые позже через **Извлечь позиции**)
+- **Позиции чека** — отдельные позиции (для отсканированных чеков или извлечённые позже через **Извлечь позиции**) Если добавить, изменить или удалить позицию здесь, сумма расхода изменится на её цену — дописанный сбор будет учтён; **Извлечь позиции** сумму никогда не меняет.
 - **Фото чека** — просмотр, пересылка, сохранение в галерею, замена или удаление фото чека. PDF-чеки показываются как документ с возможностью открытия. Если чек ещё не прикреплён, нажмите **Прикрепить чек** — выберите **Сфотографировать**, **Из галереи** или **Выбрать PDF**. Работает для любого расхода, в том числе добавленного вручную. Если чек был прикреплён после создания расхода, нажмите **Извлечь позиции** в карточке чека, чтобы повторно прочитать его ИИ и подтянуть позиции в расход (с подтверждением, если позиции уже есть; каждый запуск тратит один ИИ-запрос)
 
 ### Действия с деталями расхода:
@@ -12008,7 +12008,7 @@ iOS, Android, Web
 - **Додав(ла)** — відображається у спільних рахунках; ім'я учасника рахунку, який створив цей запис
 - **Статус синхронізації** — очікує, синхронізовано, конфлікт або помилка
 - **Джерело** — Ручне введення, Голосовий ввід, Сканування чеку, Імпортовано або Автозахоплення (записи з банківського пуша або імпорту позначені, щоб їх було видно) · **Спільна група** — ваша частка витрати групи (див. «Спільні групи»), а **Пов'язано з групою** — платіж, що не входить до підсумків, бо замість нього враховується ваша частка
-- **Позиції чеку** — окремі позиції (для сканованих чеків або витягнуті пізніше через **Витягти позиції**)
+- **Позиції чеку** — окремі позиції (для сканованих чеків або витягнуті пізніше через **Витягти позиції**) Якщо додати, змінити чи видалити позицію тут, сума витрати зміниться на її ціну — дописаний збір буде враховано; **Витягти позиції** суму ніколи не змінює.
 - **Фото чеку** — перегляд, пересилання, збереження в галерею, заміна або видалення фото чека. PDF-чеки показуються як документ з можливістю відкриття. Якщо чек ще не додано, натисніть **Додати чек** — оберіть **Сфотографувати**, **З галереї** або **Обрати PDF**. Працює для будь-якої витрати, у тому числі доданої вручну. Якщо чек було прикріплено після створення витрати, натисніть **Витягти позиції** в картці чека, щоб повторно прочитати його ШІ та підтягнути позиції у витрату (з підтвердженням, якщо позиції вже є; кожен запуск витрачає один ШІ-запит)
 
 ### Дії з деталями витрати:
@@ -17674,7 +17674,7 @@ Dotknij dowolny wydatek, aby zobaczyc jego pelne szczegoly:
 - **Dodane przez** — w udostępnionych kontach; wyświetla nazwę członka konta, który utworzył ten wpis
 - **Status synchronizacji** — oczekujacy, zsynchronizowany, konflikt lub blad
 - **Źródło** — Ręczne wprowadzanie, Głosowo, Skan paragonu, Zaimportowano lub Autozapis (transakcje z powiadomienia bankowego lub importu są oznaczone, by było widać, skąd pochodzą) · **Grupa wspólna** oznacza Twój udział w wydatku grupy (zob. Grupy wspólne), a **Powiązane z grupą** płatność pominiętą w sumach, bo zamiast niej liczy się Twój udział
-- **Pozycje paragonu** — poszczególne pozycje (dla zeskanowanych paragonów lub wyodrębnione później przez **Wyodrębnij pozycje**)
+- **Pozycje paragonu** — poszczególne pozycje (dla zeskanowanych paragonów lub wyodrębnione później przez **Wyodrębnij pozycje**) Dodanie, edycja lub usunięcie pozycji tutaj zmienia kwotę wydatku o cenę tej pozycji, więc dopisana opłata jest wliczana; **Wyodrębnij pozycje** nigdy nie zmienia kwoty.
 - **Zdjęcie paragonu** — przeglądanie, udostępnianie, zapisywanie do galerii, podmiana lub usunięcie zdjęcia paragonu. Paragony PDF są pokazywane jako dokument z możliwością otwarcia. Jeśli paragon nie jest jeszcze dołączony, kliknij **Dołącz paragon**, by go dodać — wybierz **Zrób zdjęcie**, **Z galerii** lub **Wybierz PDF**. Działa dla każdego wydatku, w tym dodanego ręcznie. Jeśli paragon został dołączony po utworzeniu wydatku, kliknij **Wyodrębnij pozycje** w karcie paragonu, aby ponownie odczytać go AI i pobrać pozycje do wydatku (z potwierdzeniem, gdy pozycje już istnieją; każde uruchomienie zużywa jedno zapytanie AI)
 
 ### Dostepne akcje w szczegolach wydatku:
@@ -23336,7 +23336,7 @@ Tippe auf eine beliebige Ausgabe, um die vollstandigen Details anzuzeigen:
 - **Hinzugefügt von** — in geteilten Konten; zeigt den Namen des Kontomitglieds, das diesen Eintrag erstellt hat
 - **Synchronisierungsstatus** — Ausstehend, Synchronisiert, Konflikt oder Fehler
 - **Quelle** — Manuelle Eingabe, Spracheingabe, Belegscan, Importiert oder Automatisch erfasst (Buchungen aus Bank-Push oder Bank-Import sind markiert, damit man sie erkennt) · **Gemeinsame Gruppe** markiert deinen Anteil an einer Gruppenausgabe (siehe Gemeinsame Gruppen), **Mit Gruppe verknüpft** eine Zahlung, die nicht in die Summen eingeht, weil stattdessen dein Anteil zählt
-- **Belegpositionen** — einzelne Artikel (für gescannte Belege oder später über **Positionen extrahieren** gezogen)
+- **Belegpositionen** — einzelne Artikel (für gescannte Belege oder später über **Positionen extrahieren** gezogen) Wenn du hier eine Position hinzufügst, änderst oder löschst, ändert sich die Summe der Ausgabe um deren Preis – eine nachgetragene Gebühr wird also mitgezählt; **Positionen extrahieren** ändert die Summe nie.
 - **Kassenbon-Bild** — Anzeigen, Teilen, in Galerie speichern, Ersetzen oder Löschen des Belegfotos. PDF-Belege zeigen eine Dokumentvorschau zum Öffnen. Wenn noch kein Beleg angehängt ist, tippe auf **Beleg anhängen** — wähle **Foto aufnehmen**, **Aus Galerie** oder **PDF auswählen**. Funktioniert für jede Ausgabe, auch für manuell hinzugefügte. Wurde der Beleg erst nach dem Anlegen der Ausgabe angehängt, tippe in der Belegkarte auf **Positionen extrahieren**, um den Beleg erneut von der KI lesen zu lassen und die Positionen in die Ausgabe zu ziehen (mit Bestätigung, falls bereits Positionen vorhanden sind; jeder Lauf verbraucht eine KI-Anfrage)
 
 ### Aktionen bei Ausgabendetails:
@@ -28973,7 +28973,7 @@ Toca cualquier gasto para ver sus detalles completos:
 - **Agregado por** — en cuentas compartidas; muestra el nombre del miembro de la cuenta que creó esta entrada
 - **Estado de sincronizacion** — pendiente, sincronizado, conflicto o error
 - **Fuente** — Entrada manual, Entrada de voz, Escaneo de recibo, Importado o Captura automática (los registros de una notificación bancaria o de una importación están marcados para que se distingan) · **Grupo compartido** marca tu parte de un gasto del grupo (ver Grupos compartidos), y **Vinculado al grupo** un pago que queda fuera de los totales porque en su lugar se cuenta tu parte
-- **Articulos del recibo** — articulos individuales (para recibos escaneados, o extraídos después mediante **Extraer artículos**)
+- **Articulos del recibo** — articulos individuales (para recibos escaneados, o extraídos después mediante **Extraer artículos**) Al añadir, editar o eliminar un artículo aquí, el total del gasto cambia en el precio de ese artículo, así que una comisión que añadas se cuenta; **Extraer artículos** nunca cambia el total.
 - **Imagen del recibo** — ver, compartir, guardar en galería, reemplazar o eliminar la foto del recibo. Los recibos PDF muestran una vista previa del documento para abrir. Si aun no hay recibo adjunto, toca **Adjuntar recibo** — elige **Tomar foto**, **Desde la galería** o **Elegir PDF**. Funciona para cualquier gasto, incluidos los agregados manualmente. Si el recibo se adjuntó después de crear el gasto, toca **Extraer artículos** en la tarjeta del recibo para que la IA lo vuelva a leer y añada sus líneas al gasto (con confirmación si ya hay artículos; cada ejecución consume una petición de IA)
 
 ### Acciones en los detalles del gasto:
@@ -34599,7 +34599,7 @@ Appuyez sur une depense pour afficher ses details complets :
 - **Ajouté par** — dans les comptes partagés; affiche le nom du membre du compte qui a créé cette entrée
 - **Statut de synchronisation** — en attente, synchronise, conflit ou erreur
 - **Source** — Saisie manuelle, Saisie vocale, Scan de reçu, Importé ou Capture automatique (les écritures issues d'une notification bancaire ou d'un import sont marquées pour qu'on les distingue) · **Groupe partagé** marque votre part d'une dépense du groupe (voir Groupes partagés), et **Lié au groupe** un paiement exclu des totaux car votre part est comptée à la place
-- **Articles du reçu** — articles individuels (pour les reçus scannés, ou extraits plus tard via **Extraire les articles**)
+- **Articles du reçu** — articles individuels (pour les reçus scannés, ou extraits plus tard via **Extraire les articles**) Ajouter, modifier ou supprimer un article ici change le total de la dépense du prix de cet article : des frais ajoutés sont donc comptés ; **Extraire les articles** ne change jamais le total.
 - **Photo du reçu** — afficher, partager, enregistrer dans la galerie, remplacer ou supprimer la photo du reçu. Les reçus PDF affichent un aperçu de document qui s'ouvre au toucher. Si aucun reçu n'est encore joint, touchez **Joindre un reçu** pour en ajouter un — choisissez **Prendre une photo**, **Depuis la galerie** ou **Choisir un PDF**. Fonctionne pour toute dépense, y compris celles créées à la main. Si le reçu a été joint après la création de la dépense, touchez **Extraire les articles** dans la carte du reçu pour le relire par l'IA et en intégrer les lignes à la dépense (avec confirmation si des articles existent déjà ; chaque lecture consomme une requête IA)
 
 ### Actions sur les details de la depense :
@@ -40223,7 +40223,7 @@ iOS, Android, Web
 - **Дадаў(ла)** — адлюстроўваецца ў агульных рахунках; імя ўдзельніка рахунку, які стварыў гэты запіс
 - **Статус сінхранізацыі** — чакае, сінхранізавана, канфлікт або памылка
 - **Крыніца** — Ручны ўвод, Галасавы ўвод, Сканаванне чэка, Імпартавана або Аўтазахват (запісы з банкаўскага пуша або імпарту пазначаныя, каб іх было відаць) · **Агульная група** — ваша доля выдатку групы (гл. «Агульныя групы»), а **Звязана з групай** — плацёж, які не ўваходзіць у вынікі, бо замест яго ўлічваецца ваша доля
-- **Пазіцыі чэка** — асобныя пазіцыі (для адсканаваных чэкаў або выцягнутыя пазней праз **Выцягнуць пазіцыі**)
+- **Пазіцыі чэка** — асобныя пазіцыі (для адсканаваных чэкаў або выцягнутыя пазней праз **Выцягнуць пазіцыі**) Калі дадаць, змяніць ці выдаліць пазіцыю тут, сума выдатку зменіцца на яе кошт — дапісаны збор будзе ўлічаны; **Выцягнуць пазіцыі** суму ніколі не мяняе.
 - **Фота чэка** — прагляд, перасылка, захаванне ў галерэю, замена або выдаленне фота чэка. PDF-чэкі паказваюцца як дакумент з магчымасцю адкрыцця. Калі чэк яшчэ не дададзены, націсніце **Дадаць чэк** — выберыце **Сфатаграфаваць**, **З галерэі** або **Выбраць PDF**. Працуе для любога выдатку, у тым ліку дададзенага ўручную. Калі чэк быў прымацаваны пасля стварэння выдатку, націсніце **Выцягнуць пазіцыі** ў картцы чэка, каб паўторна прачытаць яго ШІ і падцягнуць пазіцыі ў выдатак (з пацвярджэннем, калі пазіцыі ўжо ёсць; кожны запуск выдаткоўвае адзін ШІ-запыт)
 
 ### Дзеянні з дэталямі выдатку:
@@ -45811,7 +45811,7 @@ Tik op een uitgave om de volledige details te bekijken:
 - **Toegevoegd door** — wordt getoond in gedeelde accounts; toont de naam van het accountlid dat deze post heeft aangemaakt
 - **Synchronisatiestatus** — in behandeling, gesynchroniseerd, conflict of fout
 - **Bron** — Handmatige invoer, Spraakinvoer, Bon scannen, Geïmporteerd of Automatisch vastgelegd (boekingen uit een bankmelding of import zijn gemarkeerd, zodat je ze herkent) · **Gedeelde groep** markeert je deel van een groepsuitgave (zie Gedeelde groepen), en **Gekoppeld aan groep** een betaling die buiten de totalen valt omdat in plaats daarvan je deel telt
-- **Bonitems** — afzonderlijke items (voor gescande bonnen, of later geëxtraheerd via **Artikelen extraheren**)
+- **Bonitems** — afzonderlijke items (voor gescande bonnen, of later geëxtraheerd via **Artikelen extraheren**) Een item hier toevoegen, wijzigen of verwijderen verandert het totaal van de uitgave met de prijs van dat item, dus een toegevoegde toeslag telt mee; **Artikelen extraheren** verandert het totaal nooit.
 - **Bonafbeelding** — bekijk, deel, sla op in galerij, vervang of verwijder de bonfoto. Pdf-bonnen tonen een documentvoorbeeld dat je kunt aantikken om te openen. Als er nog geen bon is gekoppeld, tik dan op **Bon toevoegen** om er een toe te voegen — kies **Foto maken**, **Kies uit galerij** of **Kies pdf**. Werkt voor elke uitgave, ook voor handmatig toegevoegde. Is de bon pas na het aanmaken van de uitgave gekoppeld, tik dan op **Artikelen extraheren** in de bonkaart om de bon opnieuw door AI te laten lezen en de regels in de uitgave te zetten (met bevestiging als er al items zijn; elke lezing verbruikt één AI-verzoek)
 
 ### Acties op uitgavedetails:
@@ -51525,7 +51525,7 @@ Toque em qualquer despesa para ver todos os detalhes:
 - **Adicionado por** — aparece nas contas partilhadas; mostra o nome do membro da conta que criou este registo
 - **Estado da sincronização** — pendente, sincronizado, conflito ou erro
 - **Origem** — Introdução manual, Entrada por voz, Leitura de talão, Importado ou Captado automaticamente (as linhas vindas de notificações ou de importações do banco ficam assinaladas, para as distinguir) · **Grupo partilhado** assinala a sua parte de uma despesa de grupo (ver Grupos partilhados), e **Associado ao grupo** um pagamento que fica fora dos totais porque é contada a sua parte
-- **Artigos do talão** — os artigos individuais (nos talões digitalizados, ou extraídos mais tarde com **Extrair artigos**)
+- **Artigos do talão** — os artigos individuais (nos talões digitalizados, ou extraídos mais tarde com **Extrair artigos**) Adicionar, editar ou apagar um artigo aqui altera o total da despesa no preço desse artigo, por isso uma taxa que acrescente é contada; **Extrair artigos** nunca altera o total.
 - **Imagem do talão** — ver, partilhar, guardar na galeria, substituir ou eliminar a fotografia do talão. Os talões em PDF mostram uma pré-visualização do documento que se abre com um toque. Se ainda não houver talão anexado, toque em **Anexar talão** para adicionar um — escolha **Tirar fotografia**, **Escolher da galeria** ou **Escolher PDF**. Funciona em qualquer despesa, incluindo as adicionadas manualmente. Se o talão foi anexado depois de a despesa ser criada, toque em **Extrair artigos** no cartão do talão para voltar a ler o talão com IA e trazer os artigos para a despesa (com confirmação se já houver artigos; cada execução usa um pedido de IA)
 
 ### Ações nos detalhes da despesa:
@@ -57266,7 +57266,7 @@ Toque em qualquer despesa para ver todos os detalhes:
 - **Adicionado por** — aparece em contas compartilhadas; mostra o nome do membro da conta que criou esse lançamento
 - **Status da sincronização** — pendente, sincronizado, conflito ou erro
 - **Origem** — Entrada manual, Entrada por voz, Leitura de recibo, Importado ou Capturado automaticamente (as linhas vindas de notificações ou de importações do banco ficam marcadas, para você diferenciá-las) · **Grupo compartilhado** marca a sua parte de uma despesa de grupo (veja Grupos compartilhados), e **Vinculado ao grupo** um pagamento que fica fora dos totais porque a sua parte já é contada
-- **Itens do recibo** — os itens individuais (nos recibos escaneados, ou extraídos depois com **Extrair itens**)
+- **Itens do recibo** — os itens individuais (nos recibos escaneados, ou extraídos depois com **Extrair itens**) Adicionar, editar ou excluir um item aqui altera o total da despesa no preço desse item, então uma taxa que você acrescentar é contada; **Extrair itens** nunca altera o total.
 - **Imagem do recibo** — ver, compartilhar, salvar na galeria, substituir ou excluir a foto do recibo. Recibos em PDF mostram uma prévia do documento que abre com um toque. Se ainda não houver recibo anexado, toque em **Anexar recibo** para adicionar um — escolha **Tirar foto**, **Escolher da galeria** ou **Escolher PDF**. Funciona em qualquer despesa, inclusive as adicionadas manualmente. Se o recibo foi anexado depois que a despesa foi criada, toque em **Extrair itens** no cartão do recibo para ler o recibo de novo com IA e trazer os itens para a despesa (com confirmação se já houver itens; cada execução usa uma solicitação de IA)
 
 ### Ações nos detalhes da despesa:

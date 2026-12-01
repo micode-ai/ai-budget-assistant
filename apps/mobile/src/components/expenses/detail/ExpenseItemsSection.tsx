@@ -78,21 +78,32 @@ export function ExpenseItemsSection({ expenseId, currencyCode }: ExpenseItemsSec
       return;
     }
 
+    // A hand edit of a line moves the expense total by that line's delta (ABA-886) —
+    // adding a forgotten fee must not leave the total short of the receipt.
     if (editingItem) {
-      updateExpenseItem(expenseId, editingItem.id, {
-        description: itemDescription.trim(),
-        quantity: parseAmount(itemQuantity) || 1,
-        unitPrice: parseAmount(itemUnitPrice) || 0,
-        totalPrice: total,
-      });
+      updateExpenseItem(
+        expenseId,
+        editingItem.id,
+        {
+          description: itemDescription.trim(),
+          quantity: parseAmount(itemQuantity) || 1,
+          unitPrice: parseAmount(itemUnitPrice) || 0,
+          totalPrice: total,
+        },
+        { adjustAmount: true },
+      );
     } else {
-      addExpenseItem(expenseId, {
-        description: itemDescription.trim(),
-        quantity: parseAmount(itemQuantity) || 1,
-        unitPrice: parseAmount(itemUnitPrice) || 0,
-        totalPrice: total,
-        sortOrder: items.length,
-      });
+      addExpenseItem(
+        expenseId,
+        {
+          description: itemDescription.trim(),
+          quantity: parseAmount(itemQuantity) || 1,
+          unitPrice: parseAmount(itemUnitPrice) || 0,
+          totalPrice: total,
+          sortOrder: items.length,
+        },
+        { adjustAmount: true },
+      );
     }
     setItemModalVisible(false);
   };
@@ -103,7 +114,7 @@ export function ExpenseItemsSection({ expenseId, currencyCode }: ExpenseItemsSec
       {
         text: t('common.delete'),
         style: 'destructive',
-        onPress: () => deleteExpenseItem(expenseId, item.id),
+        onPress: () => deleteExpenseItem(expenseId, item.id, { adjustAmount: true }),
       },
     ]);
   };

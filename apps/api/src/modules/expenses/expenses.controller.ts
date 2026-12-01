@@ -12,6 +12,7 @@ import {
   UseGuards,
   Req,
   Logger,
+  BadRequestException,
 } from '@nestjs/common';
 import { ExpensesService } from './expenses.service';
 import { ExpenseBulkService } from './expense-bulk.service';
@@ -166,7 +167,9 @@ export class ExpensesController {
     @Param('id') id: string,
     @Body() dto: CreateExpenseItemDto,
   ) {
-    return this.expensesService.createItem(req.accountId, id, dto);
+    const created = await this.expensesService.createItem(req.accountId, id, dto);
+    this.recheckBudgetsAfterItemEdit(req.accountId, id, dto.expenseAmount);
+    return created;
   }
 
   @Patch(':id/items/:itemId')
@@ -177,7 +180,9 @@ export class ExpensesController {
     @Param('itemId') itemId: string,
     @Body() dto: UpdateExpenseItemDto,
   ) {
-    return this.expensesService.updateItem(req.accountId, id, itemId, dto);
+    const updated = await this.expensesService.updateItem(req.accountId, id, itemId, dto);
+    this.recheckBudgetsAfterItemEdit(req.accountId, id, dto.expenseAmount);
+    return updated;
   }
 
   @Delete(':id/items/:itemId')
@@ -186,8 +191,29 @@ export class ExpensesController {
     @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
     @Param('itemId') itemId: string,
+    // ABA-886: the expense's new total, as on create/update. A query param because
+    // a DELETE carries no body. Absent = the amount is left alone (older apps).
+    @Query('expenseAmount') expenseAmountRaw?: string,
   ) {
-    return this.expensesService.removeItem(req.accountId, id, itemId);
+    let expenseAmount: number | undefined;
+    if (expenseAmountRaw !== undefined && expenseAmountRaw !== '') {
+      expenseAmount = Number(expenseAmountRaw);
+      if (!Number.isFinite(expenseAmount) || expenseAmount < 0) {
+        throw new BadRequestException('expenseAmount must be a non-negative number');
+      }
+    }
+    const result = await this.expensesService.removeItem(req.accountId, id, itemId, expenseAmount);
+    this.recheckBudgetsAfterItemEdit(req.accountId, id, expenseAmount);
+    return result;
+  }
+
+  /** A line edit that moved the total gets the same budget re-check as an amount edit. */
+  private recheckBudgetsAfterItemEdit(accountId: string, id: string, expenseAmount: number | undefined): void {
+    if (expenseAmount === undefined) return;
+    this.expensesService
+      .findOne(accountId, id)
+      .then((expense) => this.budgetAlertService.checkBudgetsForAccount(accountId, expense.currencyCode))
+      .catch((e) => this.logger.warn('Budget alert check after item edit failed', e));
   }
 
   // ---- Receipt Image ----

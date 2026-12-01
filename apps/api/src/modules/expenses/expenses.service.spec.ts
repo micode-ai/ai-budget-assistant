@@ -702,6 +702,7 @@ function makeItemsService(expense: { id: string; clientId: string }) {
         user: { name: 'Tester' },
       }),
       updateMany: jest.fn().mockResolvedValue({ count: 1 }),
+      update: jest.fn().mockResolvedValue({}),
     },
     expenseItem: {
       findMany: jest.fn().mockResolvedValue([]),
@@ -717,6 +718,8 @@ function makeItemsService(expense: { id: string; clientId: string }) {
       createMany: jest.fn().mockResolvedValue({}),
     },
   };
+  // Item writes run in one transaction (ABA-886); the mock runs it against itself.
+  prisma.$transaction = jest.fn(async (cb: any) => cb(prisma));
   const cacheService: any = { delByPrefix: jest.fn(), del: jest.fn() };
   const service = new ExpensesService(
     prisma,
@@ -729,6 +732,59 @@ function makeItemsService(expense: { id: string; clientId: string }) {
   );
   return { service, prisma };
 }
+
+// ---------------------------------------------------------------------------
+// ABA-886: a hand-edited line can move the expense total in the same transaction
+//
+// Adding a 1.50 line to a 141.89 bill left the total at 141.89. The app now sends
+// the new total with the line; the server writes both together and rebuilds the
+// split ONCE against the final amount. Two separate requests could land in either
+// order, and the in-between state (lines ≠ amount) can fail the split's tolerance
+// gate and delete a receipt's category split for good.
+// ---------------------------------------------------------------------------
+
+describe('item edits carry the new expense total (ABA-886)', () => {
+  const expense = { id: 'server-pk-1', clientId: 'local-uuid-1' };
+  const amountWrites = (prisma: any) =>
+    prisma.expense.update.mock.calls.filter((c: any[]) => c[0]?.data?.amount !== undefined);
+
+  it.each([
+    ['createItem', (s: ExpensesService) => s.createItem('acc-1', 'local-uuid-1', { description: 'x', totalPrice: 1.5, expenseAmount: 11.5 } as any)],
+    ['updateItem', (s: ExpensesService) => s.updateItem('acc-1', 'local-uuid-1', 'item-1', { totalPrice: 3, expenseAmount: 11.5 } as any)],
+    ['removeItem', (s: ExpensesService) => s.removeItem('acc-1', 'local-uuid-1', 'item-1', 11.5)],
+  ])('%s writes the amount and rebuilds the split against it, in one transaction', async (_name, run) => {
+    const { service, prisma } = makeItemsService(expense);
+    const rebuild = jest.spyOn(service as any, 'rebuildCategorySplits');
+
+    await run(service);
+
+    expect(prisma.$transaction).toHaveBeenCalledTimes(1);
+    expect(amountWrites(prisma)).toEqual([
+      [{ where: { id: 'server-pk-1' }, data: { amount: 11.5, syncVersion: { increment: 1 } } }],
+    ]);
+    expect(rebuild).toHaveBeenCalledTimes(1);
+    expect(rebuild.mock.calls[0][2]).toBe(11.5);
+  });
+
+  it('leaves the amount alone when no new total is sent (older apps)', async () => {
+    const { service, prisma } = makeItemsService(expense);
+    const rebuild = jest.spyOn(service as any, 'rebuildCategorySplits');
+
+    await service.createItem('acc-1', 'local-uuid-1', { description: 'x', totalPrice: 1.5 } as any);
+
+    expect(amountWrites(prisma)).toHaveLength(0);
+    expect(rebuild.mock.calls[0][2]).toBe(10);
+  });
+
+  it('never moves the amount of a budget-mirror row, which follows its group', async () => {
+    const { service, prisma } = makeItemsService(expense);
+    prisma.expense.findFirst.mockResolvedValue({ ...expense, amount: 10, source: 'group' });
+
+    await service.createItem('acc-1', 'local-uuid-1', { description: 'x', totalPrice: 1.5, expenseAmount: 11.5 } as any);
+
+    expect(amountWrites(prisma)).toHaveLength(0);
+  });
+});
 
 describe('expense items CRUD resolves clientId to the server PK', () => {
   const expense = { id: 'server-pk-1', clientId: 'local-uuid-1' };
@@ -930,7 +986,12 @@ function makeSplitDefenceService(opts: {
       update: jest.fn().mockResolvedValue({}),
       findUnique: jest.fn().mockResolvedValue(expenseRow),
     },
-    expenseItem: { findMany: itemFindMany },
+    // Item writes run inside the transaction since ABA-886 (line + amount + split together).
+    expenseItem: {
+      findMany: itemFindMany,
+      create: jest.fn().mockImplementation(({ data }: any) => Promise.resolve({ id: 'item-new', ...data })),
+      update: jest.fn().mockResolvedValue({ id: 'item-1' }),
+    },
     expenseCategorySplit: {
       findMany: splitFindMany,
       updateMany: splitUpdateMany,
@@ -1229,6 +1290,25 @@ describe('split invariant is defended after creation', () => {
 
       expect(splitCreateMany).toHaveBeenCalledTimes(1);
       expect(createdSplitTotal(splitCreateMany)).toBe(240);
+    });
+
+    it('keeps the split when a large added line arrives with the new total (ABA-886)', async () => {
+      // A 30 line on a 240 receipt: against the OLD total the lines are 12.5% over and
+      // the split would be refused and deleted. Sent together, they reconcile exactly.
+      const { service, splitCreateMany, itemFindMany } = makeSplitDefenceService({ amount: 240 });
+      itemFindMany.mockResolvedValue([
+        ...SPLIT_ITEMS,
+        { totalPrice: 30, categoryId: 'c-home', category: { name: 'Household' } },
+      ]);
+
+      await service.createItem('acc-1', 'local-split-1', {
+        description: 'Mop',
+        totalPrice: 30,
+        expenseAmount: 270,
+      } as any);
+
+      expect(splitCreateMany).toHaveBeenCalledTimes(1);
+      expect(createdSplitTotal(splitCreateMany)).toBe(270);
     });
 
     it('leaves an expense with no splits untouched on every item path', async () => {

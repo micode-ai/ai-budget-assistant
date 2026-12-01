@@ -58,6 +58,8 @@ import { useGamificationStore } from './gamificationStore';
  * impossible as a real category id (not a UUID / not the `default-*` shape).
  */
 import { UNCATEGORIZED_CATEGORY_FILTER, countsAsUncategorized } from './categoryFilter';
+import { isMirrorOwnedRow } from '@/features/groups/groupBudgetMirror';
+import { nextExpenseAmount } from '@/features/expenses/itemAmountDelta';
 // Re-exported so existing importers (the filter bar, tests) keep working.
 export { UNCATEGORIZED_CATEGORY_FILTER };
 
@@ -114,9 +116,14 @@ interface ExpenseState {
 
   // Expense Items actions
   loadExpenseItems: (expenseId: string) => Promise<ExpenseItem[]>;
-  addExpenseItem: (expenseId: string, itemData: { description: string; quantity: number; unitPrice: number; totalPrice: number; sortOrder: number }) => ExpenseItem;
-  updateExpenseItem: (expenseId: string, itemId: string, updates: Partial<ExpenseItem>) => void;
-  deleteExpenseItem: (expenseId: string, itemId: string) => void;
+  /**
+   * `adjustAmount` (ABA-886): a HAND edit of a line moves the expense total by the
+   * line's delta, sent with the line so the server writes both in one transaction.
+   * Off for "Extract items", which re-reads the same receipt and must not move it.
+   */
+  addExpenseItem: (expenseId: string, itemData: { description: string; quantity: number; unitPrice: number; totalPrice: number; sortOrder: number }, opts?: { adjustAmount?: boolean }) => ExpenseItem;
+  updateExpenseItem: (expenseId: string, itemId: string, updates: Partial<ExpenseItem>, opts?: { adjustAmount?: boolean }) => void;
+  deleteExpenseItem: (expenseId: string, itemId: string, opts?: { adjustAmount?: boolean }) => void;
 
   // Receipt Image actions
   loadReceiptImage: (expenseId: string) => Promise<{ base64: string; mimeType: string } | null>;
@@ -892,9 +899,12 @@ export const useExpenseStore = create<ExpenseState>()(
       }
     },
 
-    addExpenseItem: (expenseId: string, itemData) => {
+    addExpenseItem: (expenseId: string, itemData, opts) => {
       const id = generateUUID();
       const now = new Date();
+      const expenseAmount = opts?.adjustAmount
+        ? moveExpenseTotalForLine(expenseId, 0, itemData.totalPrice)
+        : undefined;
 
       const newItem: ExpenseItem = {
         ...itemData,
@@ -929,7 +939,9 @@ export const useExpenseStore = create<ExpenseState>()(
           description: itemData.description,
           quantity: itemData.quantity,
           unitPrice: itemData.unitPrice,
+          totalPrice: itemData.totalPrice,
           sortOrder: itemData.sortOrder,
+          expenseAmount,
         })
         .then(async (created: any) => {
           const serverId = created?.id;
@@ -948,13 +960,21 @@ export const useExpenseStore = create<ExpenseState>()(
             },
           }));
         })
-        .catch((e) => console.warn('New expense item not pushed:', e));
+        .catch((e) => {
+          console.warn('New expense item not pushed:', e);
+          if (expenseAmount !== undefined) queueExpenseTotalPush(expenseId);
+        });
 
       return newItem;
     },
 
-    updateExpenseItem: (expenseId: string, itemId: string, updates: Partial<ExpenseItem>) => {
+    updateExpenseItem: (expenseId: string, itemId: string, updates: Partial<ExpenseItem>, opts) => {
       const now = new Date();
+      const before = (get().expenseItems[expenseId] ?? []).find((item) => item.id === itemId);
+      const expenseAmount =
+        opts?.adjustAmount && before && updates.totalPrice !== undefined
+          ? moveExpenseTotalForLine(expenseId, Number(before.totalPrice), updates.totalPrice)
+          : undefined;
       set((state) => {
         const currentItems = state.expenseItems[expenseId] || [];
         return {
@@ -975,16 +995,24 @@ export const useExpenseStore = create<ExpenseState>()(
       // next load. api.updateExpenseItem and PATCH /expenses/:id/items/:itemId
       // both already existed; nothing called them.
       api
-        .updateExpenseItem(expenseId, itemId, updates as any)
-        .catch((e) => console.warn('Expense item edit not pushed:', e));
+        .updateExpenseItem(expenseId, itemId, { ...(updates as any), expenseAmount })
+        .catch((e) => {
+          console.warn('Expense item edit not pushed:', e);
+          if (expenseAmount !== undefined) queueExpenseTotalPush(expenseId);
+        });
 
       updateExpenseItemInDb(itemId, updates, now, 'pending').catch((e) =>
         console.error('Failed to update expense item:', e),
       );
     },
 
-    deleteExpenseItem: (expenseId: string, itemId: string) => {
+    deleteExpenseItem: (expenseId: string, itemId: string, opts) => {
       const now = new Date();
+      const before = (get().expenseItems[expenseId] ?? []).find((item) => item.id === itemId);
+      const expenseAmount =
+        opts?.adjustAmount && before
+          ? moveExpenseTotalForLine(expenseId, Number(before.totalPrice), 0)
+          : undefined;
       set((state) => {
         const currentItems = state.expenseItems[expenseId] || [];
         return {
@@ -999,9 +1027,10 @@ export const useExpenseStore = create<ExpenseState>()(
         console.error('Failed to delete expense item:', e),
       );
 
-      api.deleteExpenseItem(expenseId, itemId).catch((e) =>
-        console.warn('Expense item delete sync deferred (offline?):', e),
-      );
+      api.deleteExpenseItem(expenseId, itemId, expenseAmount).catch((e) => {
+        console.warn('Expense item delete sync deferred (offline?):', e);
+        if (expenseAmount !== undefined) queueExpenseTotalPush(expenseId);
+      });
     },
 
     // ── Receipt Image ──────────────────────────────────────────────────────────
@@ -1353,3 +1382,48 @@ useExpenseStore.subscribe(
     }, 1000);
   },
 );
+
+// ── ABA-886: a hand-edited receipt line moves the expense total ─────────────────
+
+function findExpenseRow(expenseId: string): Expense | undefined {
+  // Same id matching as the detail route: items are keyed by whichever id it was opened with.
+  return useExpenseStore
+    .getState()
+    .expenses.find(
+      (e) => e.id === expenseId || e.serverId === expenseId || e.clientId === expenseId || e.localId === expenseId,
+    );
+}
+
+/**
+ * Applies the line's delta to the local total and returns the new total for the
+ * item request, or `undefined` when it does not move (a budget-mirror row's
+ * amount follows its group; the server skips it too). The expense keeps its sync
+ * status: the server writes the amount itself, together with the line.
+ */
+function moveExpenseTotalForLine(expenseId: string, oldLinePrice: number, newLinePrice: number): number | undefined {
+  const row = findExpenseRow(expenseId);
+  if (!row || isMirrorOwnedRow(row)) return undefined;
+  const current = Number(row.amount);
+  const amount = nextExpenseAmount(current, oldLinePrice, newLinePrice);
+  if (amount === current) return undefined;
+  const updatedAt = new Date();
+  useExpenseStore.setState((state) => ({
+    expenses: state.expenses.map((e) => (e.id === row.id ? { ...e, amount, updatedAt } : e)),
+  }));
+  updateExpenseInDb(row.id, { amount }, updatedAt, row.syncStatus).catch((e) =>
+    console.warn('Failed to save the moved expense total in SQLite:', e),
+  );
+  return amount;
+}
+
+/** The line did not reach the server: let the regular expense sync carry the new total. */
+function queueExpenseTotalPush(expenseId: string): void {
+  const row = findExpenseRow(expenseId);
+  if (!row || row.syncStatus === 'pending') return;
+  useExpenseStore.setState((state) => ({
+    expenses: state.expenses.map((e) => (e.id === row.id ? { ...e, syncStatus: 'pending' as SyncStatus } : e)),
+  }));
+  updateExpenseInDb(row.id, {}, row.updatedAt, 'pending').catch((e) =>
+    console.warn('Failed to queue the expense total for sync:', e),
+  );
+}

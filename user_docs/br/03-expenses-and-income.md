@@ -186,7 +186,7 @@ Toque em qualquer despesa para ver todos os detalhes:
 - **Adicionado por** — aparece em contas compartilhadas; mostra o nome do membro da conta que criou esse lançamento
 - **Status da sincronização** — pendente, sincronizado, conflito ou erro
 - **Origem** — Entrada manual, Entrada por voz, Leitura de recibo, Importado ou Capturado automaticamente (as linhas vindas de notificações ou de importações do banco ficam marcadas, para você diferenciá-las) · **Grupo compartilhado** marca a sua parte de uma despesa de grupo (veja Grupos compartilhados), e **Vinculado ao grupo** um pagamento que fica fora dos totais porque a sua parte já é contada
-- **Itens do recibo** — os itens individuais (nos recibos escaneados, ou extraídos depois com **Extrair itens**)
+- **Itens do recibo** — os itens individuais (nos recibos escaneados, ou extraídos depois com **Extrair itens**) Adicionar, editar ou excluir um item aqui altera o total da despesa no preço desse item, então uma taxa que você acrescentar é contada; **Extrair itens** nunca altera o total.
 - **Imagem do recibo** — ver, compartilhar, salvar na galeria, substituir ou excluir a foto do recibo. Recibos em PDF mostram uma prévia do documento que abre com um toque. Se ainda não houver recibo anexado, toque em **Anexar recibo** para adicionar um — escolha **Tirar foto**, **Escolher da galeria** ou **Escolher PDF**. Funciona em qualquer despesa, inclusive as adicionadas manualmente. Se o recibo foi anexado depois que a despesa foi criada, toque em **Extrair itens** no cartão do recibo para ler o recibo de novo com IA e trazer os itens para a despesa (com confirmação se já houver itens; cada execução usa uma solicitação de IA)
 
 ### Ações nos detalhes da despesa:

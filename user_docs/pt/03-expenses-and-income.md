@@ -186,7 +186,7 @@ Toque em qualquer despesa para ver todos os detalhes:
 - **Adicionado por** — aparece nas contas partilhadas; mostra o nome do membro da conta que criou este registo
 - **Estado da sincronização** — pendente, sincronizado, conflito ou erro
 - **Origem** — Introdução manual, Entrada por voz, Leitura de talão, Importado ou Captado automaticamente (as linhas vindas de notificações ou de importações do banco ficam assinaladas, para as distinguir) · **Grupo partilhado** assinala a sua parte de uma despesa de grupo (ver Grupos partilhados), e **Associado ao grupo** um pagamento que fica fora dos totais porque é contada a sua parte
-- **Artigos do talão** — os artigos individuais (nos talões digitalizados, ou extraídos mais tarde com **Extrair artigos**)
+- **Artigos do talão** — os artigos individuais (nos talões digitalizados, ou extraídos mais tarde com **Extrair artigos**) Adicionar, editar ou apagar um artigo aqui altera o total da despesa no preço desse artigo, por isso uma taxa que acrescente é contada; **Extrair artigos** nunca altera o total.
 - **Imagem do talão** — ver, partilhar, guardar na galeria, substituir ou eliminar a fotografia do talão. Os talões em PDF mostram uma pré-visualização do documento que se abre com um toque. Se ainda não houver talão anexado, toque em **Anexar talão** para adicionar um — escolha **Tirar fotografia**, **Escolher da galeria** ou **Escolher PDF**. Funciona em qualquer despesa, incluindo as adicionadas manualmente. Se o talão foi anexado depois de a despesa ser criada, toque em **Extrair artigos** no cartão do talão para voltar a ler o talão com IA e trazer os artigos para a despesa (com confirmação se já houver artigos; cada execução usa um pedido de IA)
 
 ### Ações nos detalhes da despesa:
