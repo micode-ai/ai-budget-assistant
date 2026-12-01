@@ -3,7 +3,7 @@ import { ChartContext, SpendingPeriodData } from '../chart-types';
 import { COLORS, MARGIN, S, W, escapeXml, footer, formatAmount, header, svgOpen } from './theme';
 
 /** Evenly spread 4-5 tick indices (always including first and last). */
-function tickIndices(n: number): number[] {
+export function tickIndices(n: number): number[] {
   if (n <= 5) return Array.from({ length: n }, (_, i) => i);
   const count = n >= 20 ? 5 : 4;
   const set = new Set<number>();

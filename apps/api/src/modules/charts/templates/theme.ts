@@ -21,6 +21,8 @@ export const COLORS = {
   negative: '#FF6B6B',
   /** Money coming in. */
   income: '#4FD1A5',
+  /** Slice colours of the ad-hoc donut, in order. */
+  series: ['#FFB36B', '#E5486B', '#7C83FF', '#4FD1A5', '#F2C94C', '#56CCF2', '#BB6BD9'],
 };
 
 export function escapeXml(s: string): string {

@@ -12,16 +12,15 @@ import { PromptBuilder } from './prompt-builder.service';
 import { ChatConversationService } from './chat-conversation.service';
 import { ChatActionLifecycleService } from './chat-action-lifecycle.service';
 import {
-  buildCandidateLines,
-  parseMatchedIndices,
-  deterministicMatchIndices,
   computeTotalsByCurrency,
   computeCategoryTotals,
   type FilterExpense,
 } from '../utils/semantic-filter';
+import { SemanticExpenseFilterService } from '../semantic-filter/semantic-expense-filter.service';
 import { logCacheUsage } from '../utils/log-cache-usage';
 import type { ChatActionType, ChatAttachment } from '@budget/shared-types';
 import { withFinancialMonthDefault } from '../utils/financial-month-args';
+import { drawChartNarration } from './ai-chart-tools.service';
 
 interface ChatMessageRecord {
   role: string;
@@ -43,6 +42,7 @@ export class ChatService {
     private readonly promptBuilder: PromptBuilder,
     private readonly chatConversationService: ChatConversationService,
     private readonly chatActionLifecycle: ChatActionLifecycleService,
+    private readonly semanticExpenseFilter: SemanticExpenseFilterService,
   ) {
     this.openai = new OpenAI({
       apiKey: this.configService.get<string>('OPENAI_API_KEY'),
@@ -264,7 +264,7 @@ export class ChatService {
       const readArgs = functionName === 'search_help'
         ? { query: functionArgs.query, language: user?.language ?? undefined }
         : withFinancialMonthDefault(functionName, functionArgs, context.monthStart);
-      const r = await this.handleReadAction(conversation, functionName, readArgs, toolCall, systemPrompt, history, message, accountId, userId, user?.currencyCode);
+      const r = await this.handleReadAction(conversation, functionName, readArgs, toolCall, systemPrompt, history, message, accountId, userId, user?.currencyCode, !!opts?.supportsChartAttachments);
       return { ...r, aiResponded: true, userMessageId: userMsg.id, userMessageCreatedAt: userMsg.createdAt.toISOString() };
     }
 
@@ -319,75 +319,6 @@ export class ChatService {
 
   async pollMessages(userId: string, conversationId: string, accountId: string | undefined, since?: string) {
     return this.chatConversationService.pollMessages(userId, conversationId, accountId, since);
-  }
-
-  /**
-   * Semantic expense filter: given a list of expenses and a user's natural-language
-   * keyword (in any language), return the set of expense IDs that are semantically
-   * related to the keyword.
-   *
-   * The cheap model is asked to return matching INDICES (small integers) rather than
-   * UUIDs — small models cannot reliably echo 36-char UUIDs and truncate long output,
-   * which silently dropped nearly every match. A deterministic substring pass is
-   * unioned in so exact / same-language matches never depend on the model, and is the
-   * safe fallback if the model call fails (we NEVER fall back to "return everything").
-   *
-   * This handles multilingual product names, brand variants, typos, and new products
-   * without any stored mappings.
-   */
-  private async semanticFilterExpenses(expenses: FilterExpense[], keyword: string): Promise<Set<string>> {
-    if (expenses.length === 0) return new Set();
-
-    // Deterministic substring matches — always correct, zero model dependency.
-    const deterministic = deterministicMatchIndices(expenses, keyword);
-
-    const lines = buildCandidateLines(expenses);
-    const prompt = `You are a semantic expense classifier. The user is looking for expenses related to: "${keyword}".
-
-The search term may be written in ANY language and may contain typos, slang, abbreviations, or
-grammatical variants (declensions, plural/singular, cases). Interpret it forgivingly — figure out the
-intended product/category first, then match.
-
-Below is a numbered list of expense entries, one per line, in the format "N. description [merchant] (category)".
-The descriptions can be in a DIFFERENT language than the search term (e.g. Polish receipts).
-Return a JSON object with a single key "indices" containing an array of the LINE NUMBERS (integers) of entries semantically related to the intended term.
-Consider: synonyms, brand names and sub-brands, product variants, related items, misspellings, and
-translations/equivalents in ANY language. Examples: "пиво"/"пивка"/"beeer"/"cerveza"/"biere" all mean beer,
-which matches "Piwo Żywiec", "Heineken", "Tyskie", "Lech".
-Be inclusive — if in doubt, include the entry. If none match, return {"indices": []}.
-Return ONLY valid JSON, e.g. {"indices": [1, 4, 7]}.
-
-Expenses:
-${lines}`;
-
-    let llmIndices = new Set<number>();
-    try {
-      const response = await this.openai.chat.completions.create({
-        model: resolveCheapModel(),
-        messages: [{ role: 'user', content: prompt }],
-        temperature: 0,
-        max_tokens: 4096,
-        response_format: { type: 'json_object' },
-      });
-      logCacheUsage(this.logger, 'chat-semantic-filter', response.usage);
-      const raw = response.choices[0]?.message?.content || '{}';
-      llmIndices = parseMatchedIndices(raw, expenses.length);
-    } catch (err) {
-      // Degrade to deterministic-only matches (worst case: "none found"), never "all".
-      this.logger.warn(`[ai/semantic-filter] LLM failed, using substring matches only: ${err}`);
-    }
-
-    // Union the two passes and map 1-based indices back to expense IDs.
-    const matchedIds = new Set<string>();
-    for (const idx of new Set([...deterministic, ...llmIndices])) {
-      const e = expenses[idx - 1];
-      if (e) matchedIds.add(e.id);
-    }
-
-    this.logger.log(
-      `[ai/semantic-filter] keyword="${keyword}" total=${expenses.length} llm=${llmIndices.size} substring=${deterministic.size} matched=${matchedIds.size}`,
-    );
-    return matchedIds;
   }
 
   private async handleShoppingListAdd(
@@ -459,6 +390,7 @@ ${lines}`;
     accountId?: string,
     userId?: string,
     baseCurrency?: string | null,
+    supportsChartAttachments = false,
   ) {
     const result = await this.aiToolsService.executeWithCache(actionType, args, accountId || '', userId || '', baseCurrency || undefined);
 
@@ -475,7 +407,7 @@ ${lines}`;
       const data = JSON.parse(JSON.stringify(result.data)) as Record<string, any>;
       const allExpenses: FilterExpense[] = data.matchedExpenses;
 
-      const matchedIds = await this.semanticFilterExpenses(allExpenses, keyword);
+      const matchedIds = await this.semanticExpenseFilter.filter(allExpenses, keyword);
       const semanticMatched = allExpenses.filter((e) => matchedIds.has(e.id));
       const totalsByCurrency = computeTotalsByCurrency(semanticMatched);
 
@@ -493,19 +425,27 @@ ${lines}`;
       };
     }
 
-    // show_chart / show_receipt: the attachment rides on the response and is sent by the bot
-    // after the text (the app renders show_receipt from actionResult). show_chart narrates
-    // only its figure-free summary; show_receipt narrates its row fields minus the attachment.
+    // show_chart / show_receipt / draw_chart: the attachment rides on the response and is sent by
+    // the bot after the text (the app renders show_receipt and draw_chart from actionResult, so
+    // draw_chart attaches only on a channel that delivers attachments). show_chart narrates only
+    // its figure-free summary; draw_chart narrates drawChartNarration's channel-specific view;
+    // show_receipt narrates its row fields minus the attachment.
+    const attaches =
+      actionType === 'show_chart' ||
+      actionType === 'show_receipt' ||
+      (actionType === 'draw_chart' && supportsChartAttachments);
     const attachment =
-      (actionType === 'show_chart' || actionType === 'show_receipt') && result.success
+      attaches && result.success
         ? (result.data as { attachment?: ChatAttachment } | undefined)?.attachment
         : undefined;
     const toolResultJson = JSON.stringify(
       actionType === 'show_chart'
         ? { summary: (result.data as { summary?: string } | undefined)?.summary ?? result.errorMessage ?? '' }
-        : actionType === 'show_receipt'
-          ? (({ attachment: _a, expenseId: _e, ...rest }) => rest)((result.data || {}) as Record<string, unknown>)
-          : result.data || {},
+        : actionType === 'draw_chart'
+          ? drawChartNarration(result, supportsChartAttachments)
+          : actionType === 'show_receipt'
+            ? (({ attachment: _a, expenseId: _e, ...rest }) => rest)((result.data || {}) as Record<string, unknown>)
+            : result.data || {},
     );
     const followUpResponse = await this.openai.chat.completions.create({
       // Read-action follow-up just narrates structured data into prose — use the cheap model.

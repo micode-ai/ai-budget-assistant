@@ -59,14 +59,15 @@ function parseDay(s: string | undefined): number | null {
   return new Date(t).toISOString().slice(0, 10) === s ? t : null; // rejects 2026-02-30
 }
 
-function validCustom(req: ChartRequest): boolean {
+export function validCustom(req: Pick<ChartRequest, 'startDate' | 'endDate'>): boolean {
   const a = parseDay(req.startDate);
   const b = parseDay(req.endDate);
   if (a === null || b === null || a > b) return false;
   return (b - a) / 86_400_000 + 1 <= MAX_CUSTOM_DAYS;
 }
 
-function money(amount: number, currency: string, lang: string): string {
+/** Whole-unit currency amount for captions. */
+export function money(amount: number, currency: string, lang: string): string {
   try {
     return new Intl.NumberFormat(toIntlLocale(lang), {
       style: 'currency',

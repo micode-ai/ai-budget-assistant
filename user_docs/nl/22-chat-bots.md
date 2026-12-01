@@ -136,6 +136,8 @@ Opmerkingen: de uitgavenkalender toont een maand (deze of de vorige), toekomstig
 
 **Vraag het in de chat:** je kunt ook schrijven „laat zien waar mijn geld deze maand naartoe ging” — de bot antwoordt en stuurt de grafiek na zijn antwoord.
 
+**Elke grafiek op vraag:** vraag om een grafiek van een project, categorie, winkel of woord („koffie per week als lijn") of van je inkomsten, en de bot stuurt hem als afbeelding. Alleen uitgaven per categorie voor deze week of maand zijn gratis; de rest is Pro.
+
 **Versleuteling:** bij het hoogste versleutelingsniveau zijn er geen grafieken, en bij het middelste niveau ontbreken de grafieken per categorie, budgetten en top winkels (de namen zijn versleuteld).
 
 De cijfers komen uit je eigen gegevens, nooit van de AI. Zijn er geen gegevens voor de periode, dan zegt de bot dat in plaats van een lege grafiek te tekenen. In Slack werken grafieken alleen in privéberichten. Je kunt maximaal 10 grafieken per 10 minuten opvragen.

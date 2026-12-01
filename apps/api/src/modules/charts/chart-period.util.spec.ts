@@ -1,4 +1,4 @@
-import { resolveWindow } from './chart-period.util';
+import { periodTitle, resolveWindow, slotsOf } from './chart-period.util';
 
 describe('resolveWindow', () => {
   it('this_week in Warsaw on Sunday 23:30 local includes that Sunday', () => {
@@ -89,5 +89,25 @@ describe('resolveWindow', () => {
     expect(long.bucket).toBe('month');
     const mid = resolveWindow({ type: 'spending_period', period: 'custom', startDate: '2026-06-01', endDate: '2026-11-04' }, now, 'UTC', null);
     expect(mid.bucket).toBe('week');
+  });
+});
+
+describe('periodTitle', () => {
+  it('month periods read as the month name', () => {
+    expect(periodTitle('en', 'this_month', '2026-11-01', '2026-11-30', '2026-11-20')).toBe('November 2026');
+  });
+  it('this_year is a range without the year when inside the current year', () => {
+    expect(periodTitle('en', 'this_year', '2026-01-01', '2026-12-31', '2026-12-01')).toBe('Jan 1 – Dec 31');
+  });
+  it('all_time spanning years shows the year', () => {
+    expect(periodTitle('en', 'all_time', '2025-03-04', '2026-12-01', '2026-12-01')).toBe('Mar 4, 2025 – Dec 1, 2026');
+  });
+});
+
+describe('slotsOf', () => {
+  it('week slots start on the Monday of the first week', () => {
+    const s = slotsOf('en', { from: '2026-11-01', to: '2026-11-30', bucket: 'week' });
+    expect(s.map((x) => x.start)).toEqual(['2026-10-26', '2026-11-02', '2026-11-09', '2026-11-16', '2026-11-23', '2026-11-30']);
+    expect(s[0].label).toBe('Nov 1');
   });
 });

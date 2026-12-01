@@ -121,6 +121,8 @@ Notas: el calendario de gastos muestra un mes (este o el pasado), los días futu
 
 **Pídelo en el chat:** también puedes escribir «muéstrame en qué se fue mi dinero este mes»: el bot responde y envía el gráfico después de su respuesta.
 
+**Cualquier gráfico por pregunta:** pide un gráfico de un proyecto, una categoría, una tienda o una palabra («café por semanas como línea») o de tus ingresos, y el bot lo envía como imagen. Solo son gratis los gastos por categoría de esta semana o este mes; el resto es Pro.
+
 **Cifrado:** con el nivel de cifrado más alto no hay gráficos, y con el nivel intermedio no están los de categorías, presupuestos ni top comercios (los nombres están cifrados).
 
 Las cifras salen de tus propios datos, nunca de la IA. Si no hay datos para el periodo, el bot lo dice en lugar de dibujar un gráfico vacío. En Slack los gráficos solo funcionan en mensajes directos. Puedes pedir hasta 10 gráficos cada 10 minutos.

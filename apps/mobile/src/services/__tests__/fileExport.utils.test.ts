@@ -17,6 +17,12 @@ describe('mimeTypeForFileName', () => {
     expect(mimeTypeForFileName('backup_2026-08-17.json')).toBe('application/json');
   });
 
+  it('resolves a shared chart image as an image, not octet-stream', () => {
+    expect(mimeTypeForFileName('chart.png')).toBe('image/png');
+    expect(mimeTypeForFileName('receipt.jpg')).toBe('image/jpeg');
+    expect(mimeTypeForFileName('receipt.jpeg')).toBe('image/jpeg');
+  });
+
   it('is case-insensitive about the extension', () => {
     expect(mimeTypeForFileName('REPORT.PDF')).toBe('application/pdf');
   });

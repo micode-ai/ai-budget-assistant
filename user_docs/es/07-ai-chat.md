@@ -255,3 +255,17 @@ Deshacer solo alcanza la **unica accion mas reciente** que confirmaste en esa co
 ## Preguntas sugeridas
 
 En una conversación nueva y vacía, el asistente muestra algunas preguntas tocables basadas en tus propios datos, como una categoría pasada de presupuesto, una deuda próxima a vencer o una meta activa. Toca una para enviarla como cualquier mensaje. Cambian cada día y se ocultan en cuentas con cifrado de extremo a extremo.
+
+## Gráficos a partir de una pregunta
+
+Pide al asistente que dibuje un gráfico y lo construye con tus propios datos. Los números siempre los calcula la app, nunca la IA. Por ejemplo:
+
+- «Dibuja un gráfico circular de lo que gasté en el proyecto Reforma»
+- «Gráfico circular de mis gastos por categoría este mes»
+- «¿Cuánto gasté en Biedronka, por meses?»
+- «Muestra mis gastos en café por semanas como línea»
+- «Gráfico circular de mis ingresos por categoría este año»
+
+En la app el gráfico aparece bajo la respuesta con un botón **Compartir** que lo envía como imagen. En Telegram, WhatsApp y Slack el bot envía el gráfico como imagen después de su respuesta. Si varias cosas coinciden con tus palabras (por ejemplo dos proyectos), el asistente pregunta cuál quieres. Si la palabra no es un proyecto, categoría, etiqueta o tienda, la app busca en tus descripciones y líneas de recibos (cuenta para tus solicitudes de IA).
+
+**Free y Pro:** Free cubre los gastos por categoría (o una categoría) de esta semana o este mes. Todo lo demás - proyectos, etiquetas, tiendas, palabras, ingresos, otros periodos, desglose por tienda o en el tiempo - es Pro. Puedes pedir hasta 10 gráficos cada 10 minutos.

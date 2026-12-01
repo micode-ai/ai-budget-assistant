@@ -17,7 +17,8 @@ which searches receipt line items).
   `executeGetCategoryBreakdown`
 - `apps/api/src/modules/ai/utils/semantic-filter.ts` — `buildSearchUnits`, `parseMatchedIndices`,
   `deterministicMatchIndices`
-- `apps/api/src/modules/ai/services/chat.service.ts` — `semanticFilterExpenses`
+- `apps/api/src/modules/ai/semantic-filter/semantic-expense-filter.service.ts` — the semantic filter
+  (moved out of `ChatService` into `SemanticFilterModule`; also used by [adhoc-charts](adhoc-charts.md))
 - Mobile: `apps/mobile/src/components/chat/ActionResultCard.tsx` — `ExpensesResult` (tap-through)
 
 ## Key concepts

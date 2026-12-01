@@ -4635,6 +4635,10 @@ Gdy dodajesz wydatek za granicą, a dostęp do lokalizacji jest już włączony,
 
 *Zobacz takze: [Wprowadzanie glosowe i skanowanie paragonow](./04-voice-and-receipt.md) | [Budzety](./05-budgets.md)*
 
+### Powtórz wydatek
+
+Otwórz wydatek i dotknij ikony **Powtórz**, aby utworzyć kopię z dzisiejszą datą (kwota, kategoria, sprzedawca, tagi). Otworzy się do szybkiej edycji. Paragony, pozycje i podziały nie są kopiowane.
+
 ## Wprowadzanie glosowe i skanowanie paragonow
 URL: https://ai-budget.pl/help/pl/voice-and-receipt/
 
@@ -5066,6 +5070,10 @@ Gdy przy tworzeniu budżetu wybierzesz jedną kategorię, możesz wybrać **o 10
 ---
 
 *Zobacz także: [Pulpit](./02-dashboard.md) | [Analityka](./06-analytics.md)*
+
+## Zamknięcie miesiąca
+
+Dwa dni przed końcem miesiąca (lub miesiąca finansowego) aplikacja wysyła krótką listę: transakcje bez kategorii, możliwe duplikaty i płatności cykliczne jeszcze niewprowadzone. Dotknij wiersza, aby poprawić go na zwykłym ekranie; zrobione pozycje odhaczają się same. Gdy wszystko jest w porządku, nic nie przychodzi. Wyłączysz to w Ustawienia → Powiadomienia → Lista na koniec miesiąca.
 
 ## Analityka
 URL: https://ai-budget.pl/help/pl/analytics/
@@ -5521,6 +5529,24 @@ Cofniecie siega tylko do **jednej, najnowszej** akcji, ktora potwierdziles w tej
 ---
 
 *Zobacz takze: [Historia wydatkow](./08-spending-story.md) | [Analityka](./06-analytics.md)*
+
+## Proponowane pytania
+
+W nowej, pustej rozmowie asystent pokazuje kilka pytań do stuknięcia, opartych na Twoich danych, np. przekroczoną kategorię, zbliżający się termin długu lub aktywny cel. Stuknij jedno, aby wysłać je jak zwykłą wiadomość. Zmieniają się z dnia na dzień i są ukryte na kontach z szyfrowaniem end-to-end.
+
+## Wykresy na podstawie pytania
+
+Poproś asystenta o wykres, a zbuduje go z Twoich danych. Liczby zawsze oblicza aplikacja, nigdy AI. Na przykład:
+
+- „Narysuj wykres kołowy tego, ile wydałem na projekt remont"
+- „Wykres kołowy moich wydatków według kategorii w tym miesiącu"
+- „Ile wydałem w Biedronce, miesiąc po miesiącu?"
+- „Pokaż wydatki na kawę tydzień po tygodniu jako wykres liniowy"
+- „Wykres kołowy moich przychodów według kategorii w tym roku"
+
+W aplikacji wykres pojawia się pod odpowiedzią z przyciskiem **Udostępnij**, który wysyła go jako obraz. W Telegramie, WhatsAppie i Slacku bot wysyła wykres jako obraz po swojej odpowiedzi. Jeśli do Twoich słów pasuje kilka rzeczy (np. dwa projekty), asystent zapyta, o którą chodzi. Jeśli słowo nie jest projektem, kategorią, tagiem ani sklepem, aplikacja przeszuka opisy i pozycje z paragonów (liczy się to do limitu zapytań AI).
+
+**Free i Pro:** w planie Free są wydatki według kategorii (lub jednej kategorii) za ten tydzień lub ten miesiąc. Reszta - projekty, tagi, sklepy, słowa, przychody, inne okresy, podział na sklepy lub w czasie - to Pro. Możesz poprosić o maksymalnie 10 wykresów na 10 minut.
 
 ## Historia wydatkow
 URL: https://ai-budget.pl/help/pl/spending-story/
@@ -7243,6 +7269,12 @@ Historia zaczyna się od pierwszego użycia „Dodaj kwotę". Wcześniejsze ręc
 
 *Zobacz takze: [Czat AI](./07-ai-chat.md) | [Budzety](./05-budgets.md) | [Tropiciel wydatkow](./19-fat-finder.md)*
 
+---
+
+## Zasięg funduszu awaryjnego
+
+Ekran Cele i ekran główny pokazują **zasięg funduszu awaryjnego**: Twoje saldo podzielone przez typowe miesięczne wydatki z ostatnich pełnych miesięcy. To przybliżone oszacowanie. Dotknij karty, aby zobaczyć szczegóły i jednym kliknięciem utworzyć cel na 3 lub 6 miesięcy.
+
 ## Tropiciel wydatkow (Audyt wydatkow)
 URL: https://ai-budget.pl/help/pl/fat-finder/
 
@@ -7671,6 +7703,8 @@ Uwagi: kalendarz wydatków pokazuje miesiąc (bieżący lub poprzedni), przyszł
 **Okresy:** ten tydzień, ten miesiąc, poprzedni miesiąc, ostatnie 3 miesiące. Własny zakres dat to funkcja Pro: poproś o niego na czacie, np. „pokaż moje wydatki od 1 do 20 października”.
 
 **Zapytaj na czacie:** możesz też napisać „pokaż, na co poszły moje pieniądze w tym miesiącu” — bot odpowie i wyśle wykres po swojej odpowiedzi.
+
+**Dowolny wykres na pytanie:** poproś o wykres projektu, kategorii, sklepu lub słowa („kawa tydzień po tygodniu jako linia") albo swoich przychodów, a bot wyśle go jako obraz. Bezpłatne są tylko wydatki według kategorii za ten tydzień lub miesiąc, reszta to Pro.
 
 **Szyfrowanie:** przy najwyższym poziomie szyfrowania wykresy nie są dostępne, a przy średnim brak wykresów według kategorii, budżetów i top sklepów (nazwy są zaszyfrowane).
 

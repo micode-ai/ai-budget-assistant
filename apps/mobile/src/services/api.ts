@@ -37,6 +37,7 @@ import { clientErrorsApi } from './clientErrors.api';
 import { allAccountsApi } from './allAccounts.api';
 import { cardCyclesApi } from './cardCycles.api';
 import { merchantCapsApi } from './merchantCaps.api';
+import { chartsApi } from './charts.api';
 
 export const api = {
   setAccountIdGetter: (getter: () => string | null) => httpClient.setAccountIdGetter(getter),
@@ -79,6 +80,7 @@ export const api = {
   ...allAccountsApi,
   ...cardCyclesApi,
   ...merchantCapsApi,
+  ...chartsApi,
 };
 
 /**

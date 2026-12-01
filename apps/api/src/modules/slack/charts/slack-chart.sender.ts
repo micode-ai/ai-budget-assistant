@@ -51,6 +51,8 @@ export class SlackChartSender implements ChartSender, OnModuleInit {
     const { teamId, channelId } = SlackChartSender.parseTarget(target);
     await this.client.uploadFile(teamId, channelId, png, 'chart.png', caption);
     // The image is already delivered: a failed picker must not read as a failed chart.
+    // An ad-hoc chart has no picker: skip the (empty) buttons block.
+    if (buttons.length === 0) return;
     try {
       await this.postPicker(teamId, channelId, buttons, lang);
     } catch (err) {

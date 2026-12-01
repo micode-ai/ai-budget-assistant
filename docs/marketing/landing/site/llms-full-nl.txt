@@ -3958,6 +3958,10 @@ Voeg je een uitgave toe in het buitenland en is locatietoegang al toegestaan, da
 
 *Zie ook: [Spraakinvoer & Bonnen scannen](./04-voice-and-receipt.md) | [Budgetten](./05-budgets.md)*
 
+### Een uitgave herhalen
+
+Open een uitgave en tik op het pictogram **Herhalen** om een kopie met de datum van vandaag te maken (bedrag, categorie, winkel, tags). Deze opent voor snel bewerken. Bonnen, items en splitsingen worden niet gekopieerd.
+
 ## Spraakinvoer & Bonnen scannen
 URL: https://ai-budget.pl/help/nl/voice-and-receipt/
 
@@ -4389,6 +4393,10 @@ Kies je bij het maken van een budget één categorie, dan kun je **10 / 20 / 30%
 ---
 
 *Zie ook: [Dashboard](./02-dashboard.md) | [Analyse](./06-analytics.md)*
+
+## Maandafsluiting
+
+Twee dagen voor het einde van de maand (of je financiële maand) stuurt de app een korte checklist: transacties zonder categorie, mogelijke dubbelen en terugkerende betalingen die nog niet zijn vastgelegd. Tik op een regel om het op het gebruikelijke scherm te corrigeren; afgeronde punten worden vanzelf afgevinkt. Is alles netjes, dan komt er niets. Uitzetten kan via Instellingen → Meldingen → Checklist einde maand.
 
 ## Analyse
 URL: https://ai-budget.pl/help/nl/analytics/
@@ -4844,6 +4852,24 @@ Ongedaan maken reikt alleen terug tot de **enige, meest recente** actie die je i
 ---
 
 *Zie ook: [Uitgavenverhaal](./08-spending-story.md) | [Analyse](./06-analytics.md)*
+
+## Voorgestelde vragen
+
+In een nieuw, leeg gesprek toont de assistent een paar aantikbare vragen op basis van je eigen gegevens, zoals een categorie boven budget, een binnenkort verschuldigde schuld of een actief doel. Tik er een aan om hem als gewoon bericht te versturen. Ze wisselen per dag en zijn verborgen bij end-to-end versleutelde accounts.
+
+## Grafieken op basis van een vraag
+
+Vraag de assistent een grafiek te tekenen en hij bouwt die uit je eigen gegevens. De cijfers berekent altijd de app, nooit de AI. Bijvoorbeeld:
+
+- „Teken een cirkeldiagram van wat ik aan het project Verbouwing heb uitgegeven"
+- „Cirkeldiagram van mijn uitgaven per categorie deze maand"
+- „Hoeveel heb ik bij Biedronka uitgegeven, per maand?"
+- „Laat mijn koffie-uitgaven per week zien als lijn"
+- „Cirkeldiagram van mijn inkomsten per categorie dit jaar"
+
+In de app verschijnt de grafiek onder het antwoord met een knop **Delen** die hem als afbeelding verstuurt. In Telegram, WhatsApp en Slack stuurt de bot de grafiek na zijn antwoord als afbeelding. Passen er meerdere dingen bij je woorden (bijvoorbeeld twee projecten), dan vraagt de assistent welke je bedoelt. Is je woord geen project, categorie, tag of winkel, dan doorzoekt de app je omschrijvingen en bonregels (dit telt mee voor je AI-verzoeken).
+
+**Free en Pro:** Free dekt uitgaven per categorie (of één categorie) voor deze week of deze maand. Al het andere - projecten, tags, winkels, woorden, inkomsten, andere periodes, verdeling per winkel of in de tijd - is Pro. Je kunt tot 10 grafieken per 10 minuten aanvragen.
 
 ## Uitgavenverhaal
 URL: https://ai-budget.pl/help/nl/spending-story/
@@ -6572,6 +6598,12 @@ De geschiedenis begint vanaf de eerste keer dat je "Bedrag toevoegen" gebruikt. 
 
 *Zie ook: [AI-chat](./07-ai-chat.md) | [Budgetten](./05-budgets.md) | [Fat Finder](./19-fat-finder.md)*
 
+---
+
+## Looptijd noodfonds
+
+Het scherm Doelen en het startscherm tonen de **looptijd van je noodfonds**: je saldo gedeeld door je typische maandelijkse uitgaven over de laatste volledige maanden. Dit is een ruwe schatting. Tik op de kaart voor de uitsplitsing en maak met één tik een doel van 3 of 6 maanden.
+
 ## Fat Finder (Uitgavencontrole)
 URL: https://ai-budget.pl/help/nl/fat-finder/
 
@@ -7023,6 +7055,8 @@ Opmerkingen: de uitgavenkalender toont een maand (deze of de vorige), toekomstig
 **Periodes:** deze week, deze maand, vorige maand, laatste 3 maanden. Een eigen datumbereik is een Pro-functie: vraag erom in de chat, bijv. "toon mijn uitgaven van 1 tot 20 oktober".
 
 **Vraag het in de chat:** je kunt ook schrijven „laat zien waar mijn geld deze maand naartoe ging” — de bot antwoordt en stuurt de grafiek na zijn antwoord.
+
+**Elke grafiek op vraag:** vraag om een grafiek van een project, categorie, winkel of woord („koffie per week als lijn") of van je inkomsten, en de bot stuurt hem als afbeelding. Alleen uitgaven per categorie voor deze week of maand zijn gratis; de rest is Pro.
 
 **Versleuteling:** bij het hoogste versleutelingsniveau zijn er geen grafieken, en bij het middelste niveau ontbreken de grafieken per categorie, budgetten en top winkels (de namen zijn versleuteld).
 

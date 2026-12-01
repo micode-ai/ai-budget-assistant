@@ -3948,6 +3948,10 @@ When you add an expense abroad and location access is already allowed, a small c
 
 *See also: [Voice Input & Receipt Scanning](./04-voice-and-receipt.md) | [Budgets](./05-budgets.md)*
 
+### Repeat a past expense
+
+Open an expense and tap the **Repeat** icon to create a copy dated today (amount, category, merchant, tags). It opens for a quick edit. Receipts, items and splits are not copied.
+
 ## Voice Input & Receipt Scanning
 URL: https://ai-budget.pl/help/en/voice-and-receipt/
 
@@ -4380,6 +4384,10 @@ When you pick one category while creating a budget, choose **10 / 20 / 30% less*
 ---
 
 *See also: [Dashboard](./02-dashboard.md) | [Analytics](./06-analytics.md)*
+
+## Month-end close-out
+
+Two days before the month (or your financial month) ends, the app sends a short checklist: uncategorized transactions, possible duplicates and recurring bills not logged yet. Tap a row to fix it on the usual screen; rows tick off as you go. Nothing is sent when everything is tidy. Turn it off in Settings → Notifications → Month-end checklist.
 
 ## Analytics
 URL: https://ai-budget.pl/help/en/analytics/
@@ -4850,6 +4858,24 @@ Undo only reaches back to the **single most recent** action you confirmed in tha
 ---
 
 *See also: [Spending Story](./08-spending-story.md) | [Analytics](./06-analytics.md)*
+
+## Suggested questions
+
+On a new, empty conversation the assistant shows a few tappable questions based on your own data, such as an over-budget category, a debt that is due soon or an active goal. Tap one to send it like any message. They change from day to day, and are hidden on accounts with end-to-end encryption.
+
+## Charts from a Question
+
+Ask the assistant to draw a chart and it builds one from your own data. The numbers are always calculated by the app, never by the AI. For example:
+
+- "Draw a pie chart of what I spent on the renovation project"
+- "Pie chart of my spending by category this month"
+- "How much did I spend at Biedronka, by month?"
+- "Show my coffee spending by week as a line chart"
+- "Pie chart of my income by category this year"
+
+In the app the chart appears under the answer with a **Share** button that sends it as an image. In Telegram, WhatsApp and Slack the bot sends the chart as an image after its reply. If several things match your words (for example two projects), the assistant asks which one you mean. If your word is not a project, category, tag or store, the app searches your descriptions and receipt lines (this counts toward your AI requests).
+
+**Free and Pro:** Free covers spending by category (or one category) for this week or this month. Everything else - projects, tags, stores, words, income, other periods, store or over-time breakdowns - is Pro. You can request up to 10 charts every 10 minutes.
 
 ## Spending Story
 URL: https://ai-budget.pl/help/en/spending-story/
@@ -6582,6 +6608,12 @@ History starts from when you first use "Add Funds" — earlier manual edits to t
 
 *See also: [AI Chat](./07-ai-chat.md) | [Budgets](./05-budgets.md) | [Fat Finder](./19-fat-finder.md)*
 
+---
+
+## Emergency fund runway
+
+The Goals screen and the home screen show an **emergency fund runway**: your balance divided by your typical monthly spending over the last full months. It is a rough estimate. Tap the card to see the breakdown and create a 3- or 6-month emergency fund goal in one tap.
+
 ## Fat Finder (Expense Audit)
 URL: https://ai-budget.pl/help/en/fat-finder/
 
@@ -7033,6 +7065,8 @@ Notes: the spending calendar shows a month (this or last), future days stay empt
 **Periods:** this week, this month, last month, last 3 months. A custom date range is a Pro feature: ask for it in chat, e.g. "show my spending from 1 to 20 October".
 
 **Ask in chat:** you can also write "show me where my money went this month" — the bot answers and sends the chart after its reply.
+
+**Any chart by question:** ask for a chart of a project, a category, a store or a word ("coffee by week as a line"), or of your income, and the bot sends it as an image. Only spending by category for this week or month is free; the rest is Pro.
 
 **Encryption:** with the strongest encryption level no charts are available, and with the middle level the by-category, budgets and top merchants charts are not (category, budget and merchant names are encrypted).
 

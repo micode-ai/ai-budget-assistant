@@ -126,6 +126,8 @@ Hinweise: Der Ausgabenkalender zeigt einen Monat (diesen oder den letzten), zuk�
 
 **Im Chat fragen:** Du kannst auch schreiben „zeig mir, wohin mein Geld diesen Monat geflossen ist“ — der Bot antwortet und sendet das Diagramm nach seiner Antwort.
 
+**Jedes Diagramm auf Zuruf:** Frag nach einem Diagramm zu einem Projekt, einer Kategorie, einem Geschäft oder einem Wort („Kaffee nach Wochen als Linie") oder zu deinen Einnahmen, und der Bot schickt es als Bild. Kostenlos sind nur Ausgaben nach Kategorie für diese Woche oder diesen Monat, der Rest ist Pro.
+
 **Verschlüsselung:** Bei der höchsten Verschlüsselungsstufe sind keine Diagramme verfügbar, bei der mittleren Stufe fehlen die Diagramme nach Kategorie, Budgets und Top-Händler (Kategorie-, Budget- und Händlernamen sind verschlüsselt).
 
 Die Zahlen stammen aus deinen eigenen Daten, nie von der KI. Gibt es für den Zeitraum keine Daten, sagt der Bot das, statt ein leeres Diagramm zu zeichnen. In Slack funktionieren Diagramme nur in Direktnachrichten. Du kannst bis zu 10 Diagramme alle 10 Minuten anfordern.

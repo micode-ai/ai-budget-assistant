@@ -12,6 +12,9 @@ const MIME_BY_EXTENSION: Record<string, string> = {
   xls: 'application/vnd.ms-excel',
   json: 'application/json',
   txt: 'text/plain',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
 };
 
 export const FALLBACK_MIME_TYPE = 'application/octet-stream';

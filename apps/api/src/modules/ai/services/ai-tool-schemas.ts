@@ -330,7 +330,7 @@ export const AI_TOOL_DEFINITIONS: OpenAI.Chat.Completions.ChatCompletionTool[] =
     function: {
       name: 'show_chart',
       description:
-        'Show the user a chart IMAGE of their spending (sent in Telegram/WhatsApp/Slack right after your reply). Use when they ask to see/draw/show a chart, graph, diagram or visual ("show me a chart of my spending", "pokaz wykres", "pokazhi grafik po kategoriyam"). Pick `type`: spending_period (spend over time), month_vs_month (this month vs last, Pro), by_category (split by category), budgets (budget progress, Pro), safe_to_spend (how much is safe to spend, Pro), income_vs_expense (income vs expenses per month over the last 6 months with the net, Pro), top_merchants (top merchants by spend, Pro; unavailable on encrypted accounts), spending_calendar (one month as a day grid showing which days and weekdays cost most, Pro; this_month or last_month), category_trends (top categories over the last 6 months with a sparkline and change, Pro; unavailable on encrypted accounts), upcoming_charges (subscriptions and recurring expenses due in the next 30 days, Pro), member_split (spend per member of a shared/business/trip account, Pro; refused on a personal account), goals_debts (savings goals progress and open debts, Pro). Pick `period`: this_week, this_month, last_month, last_3_months, or custom (needs startDate and endDate, Pro; month_vs_month, safe_to_spend, income_vs_expense, category_trends, upcoming_charges and goals_debts ignore the period). Read-only. The tool result has NO numbers: after calling it just say in one short sentence that the chart is below - NEVER state any figure that is not in the returned summary.',
+        'Show the user a chart IMAGE of their spending (sent in Telegram/WhatsApp/Slack right after your reply). Use when they ask to see/draw/show a chart, graph, diagram or visual ("show me a chart of my spending", "pokaz wykres", "pokazhi grafik po kategoriyam"). Pick `type`: spending_period (spend over time), month_vs_month (this month vs last, Pro), by_category (split by category), budgets (budget progress, Pro), safe_to_spend (how much is safe to spend, Pro), income_vs_expense (income vs expenses per month over the last 6 months with the net, Pro), top_merchants (top merchants by spend, Pro; unavailable on encrypted accounts), spending_calendar (one month as a day grid showing which days and weekdays cost most, Pro; this_month or last_month), category_trends (top categories over the last 6 months with a sparkline and change, Pro; unavailable on encrypted accounts), upcoming_charges (subscriptions and recurring expenses due in the next 30 days, Pro), member_split (spend per member of a shared/business/trip account, Pro; refused on a personal account), goals_debts (savings goals progress and open debts, Pro). Pick `period`: this_week, this_month, last_month, last_3_months, or custom (needs startDate and endDate, Pro; month_vs_month, safe_to_spend, income_vs_expense, category_trends, upcoming_charges and goals_debts ignore the period). Read-only. The tool result has NO numbers: after calling it just say in one short sentence that the chart is below - NEVER state any figure that is not in the returned summary. For a specific subject or for income use draw_chart.',
       parameters: {
         type: 'object',
         properties: {
@@ -340,6 +340,28 @@ export const AI_TOOL_DEFINITIONS: OpenAI.Chat.Completions.ChatCompletionTool[] =
           endDate: { type: 'string', description: 'YYYY-MM-DD, only for period=custom.' },
         },
         required: ['type', 'period'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'draw_chart',
+      description:
+        'Draw a chart for a question the fixed show_chart types cannot express. Use for any chart about a SUBJECT - a project, a category, a tag, a store, or anything named in expense descriptions or receipt lines ("chart of my car project by month", "wykres wydatkow na kawe", "покажи график трат на пиво") - for any chart of INCOME, or with a grouping or form show_chart cannot do. Pass `subject` EXACTLY as the user wrote it (no translation, no correction); leave it out for all spending/income. `subjectKind` is auto unless the user said what it is. `groupBy`: category, subcategory or merchant (pie or bar) or day, week, month (bar or line). `period`: this_week, this_month, last_month, last_3_months, this_year, all_time, or custom (needs startDate and endDate). Read-only. NEVER state a figure that is not in the tool result. If the result has `needsClarification`, ask the user to choose among `names` and draw nothing. Name the period only from the returned startDate/endDate. If `alternatives` are returned, offer them in one sentence. If the chart was not drawn, say why in one short sentence.',
+      parameters: {
+        type: 'object',
+        properties: {
+          measure: { type: 'string', enum: ['expense', 'income'] },
+          subject: { type: 'string', description: 'The subject exactly as the user wrote it; omit for all spending/income.' },
+          subjectKind: { type: 'string', enum: ['auto', 'project', 'category', 'tag', 'merchant', 'text'] },
+          groupBy: { type: 'string', enum: ['category', 'subcategory', 'merchant', 'day', 'week', 'month'] },
+          form: { type: 'string', enum: ['pie', 'bar', 'line'] },
+          period: { type: 'string', enum: ['this_week', 'this_month', 'last_month', 'last_3_months', 'this_year', 'all_time', 'custom'] },
+          startDate: { type: 'string', description: 'YYYY-MM-DD, only for period=custom.' },
+          endDate: { type: 'string', description: 'YYYY-MM-DD, only for period=custom.' },
+        },
+        required: ['measure', 'groupBy', 'period'],
       },
     },
   },

@@ -3943,6 +3943,10 @@ Lorsque vous ajoutez une dépense à l'étranger et que la localisation est déj
 
 *Voir aussi : [Saisie vocale et scan de recus](./04-voice-and-receipt.md) | [Budgets](./05-budgets.md)*
 
+### Répéter une dépense
+
+Ouvrez une dépense et touchez l’icône **Répéter** pour créer une copie datée d’aujourd’hui (montant, catégorie, commerçant, tags). Elle s’ouvre pour une modification rapide. Les reçus, articles et répartitions ne sont pas copiés.
+
 ## Saisie vocale et scan de recus
 URL: https://ai-budget.pl/help/fr/voice-and-receipt/
 
@@ -4374,6 +4378,10 @@ Quand vous choisissez une catégorie en créant un budget, choisissez **10 / 20 
 ---
 
 *Voir aussi : [Tableau de bord](./02-dashboard.md) | [Analyses](./06-analytics.md)*
+
+## Clôture du mois
+
+Deux jours avant la fin du mois (ou de votre mois financier), l'app envoie une courte liste : transactions sans catégorie, doublons possibles et paiements récurrents pas encore saisis. Touchez une ligne pour corriger sur l'écran habituel ; les points faits se cochent seuls. Rien n'est envoyé si tout est en ordre. Désactivez-le dans Réglages → Notifications → Liste de fin de mois.
 
 ## Analyses
 URL: https://ai-budget.pl/help/fr/analytics/
@@ -4829,6 +4837,24 @@ L'annulation ne remonte qu'a la **seule action la plus recente** que vous avez c
 ---
 
 *Voir aussi : [Histoire des depenses](./08-spending-story.md) | [Analyses](./06-analytics.md)*
+
+## Questions suggérées
+
+Dans une nouvelle conversation vide, l’assistant affiche quelques questions à toucher, basées sur vos propres données, comme une catégorie en dépassement, une dette bientôt échue ou un objectif actif. Touchez-en une pour l’envoyer comme un message normal. Elles changent chaque jour et sont masquées sur les comptes chiffrés de bout en bout.
+
+## Graphiques à partir d'une question
+
+Demandez à l'assistant de dessiner un graphique et il le construit à partir de vos propres données. Les chiffres sont toujours calculés par l'app, jamais par l'IA. Par exemple :
+
+- « Dessine un camembert de ce que j'ai dépensé pour le projet Rénovation »
+- « Camembert de mes dépenses par catégorie ce mois-ci »
+- « Combien ai-je dépensé chez Biedronka, par mois ? »
+- « Montre mes dépenses de café par semaine en courbe »
+- « Camembert de mes revenus par catégorie cette année »
+
+Dans l'app, le graphique apparaît sous la réponse avec un bouton **Partager** qui l'envoie sous forme d'image. Dans Telegram, WhatsApp et Slack, le bot envoie le graphique en image après sa réponse. Si plusieurs éléments correspondent à vos mots (par exemple deux projets), l'assistant demande lequel vous voulez. Si votre mot n'est ni un projet, ni une catégorie, ni une étiquette, ni un magasin, l'app cherche dans vos descriptions et lignes de reçus (cela compte dans vos requêtes IA).
+
+**Free et Pro :** Free couvre les dépenses par catégorie (ou une catégorie) pour cette semaine ou ce mois. Tout le reste - projets, étiquettes, magasins, mots, revenus, autres périodes, répartition par magasin ou dans le temps - est Pro. Vous pouvez demander jusqu'à 10 graphiques toutes les 10 minutes.
 
 ## Histoire des depenses
 URL: https://ai-budget.pl/help/fr/spending-story/
@@ -6547,6 +6573,12 @@ L'historique commence à partir de la première utilisation de « Ajouter des fo
 
 *Voir aussi : [Chat IA](./07-ai-chat.md) | [Budgets](./05-budgets.md) | [Fat Finder](./19-fat-finder.md)*
 
+---
+
+## Autonomie du fonds d'urgence
+
+L'écran Objectifs et l'accueil affichent l'**autonomie du fonds d'urgence** : votre solde divisé par vos dépenses mensuelles habituelles sur les derniers mois complets. C'est une estimation approximative. Touchez la carte pour voir le détail et créer en un geste un objectif de 3 ou 6 mois.
+
 ## Fat Finder (Audit des depenses)
 URL: https://ai-budget.pl/help/fr/fat-finder/
 
@@ -6963,6 +6995,8 @@ Remarques : le calendrier des dépenses montre un mois (celui-ci ou le précéde
 **Périodes :** cette semaine, ce mois-ci, le mois dernier, les 3 derniers mois. Une plage de dates personnalisée est une fonction Pro : demandez-la dans le chat, par ex. « montre mes dépenses du 1er au 20 octobre ».
 
 **Demandez dans le chat :** vous pouvez aussi écrire « montre-moi où est passé mon argent ce mois-ci » — le bot répond puis envoie le graphique.
+
+**Tout graphique sur question :** demandez un graphique d'un projet, d'une catégorie, d'un magasin ou d'un mot (« café par semaine en courbe ») ou de vos revenus, et le bot l'envoie en image. Seules les dépenses par catégorie de cette semaine ou ce mois sont gratuites ; le reste est Pro.
 
 **Chiffrement :** avec le niveau de chiffrement le plus élevé, aucun graphique n'est disponible ; avec le niveau intermédiaire, les graphiques par catégorie, budgets et top commerçants ne le sont pas (les noms sont chiffrés).
 

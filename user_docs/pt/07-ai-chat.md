@@ -270,3 +270,17 @@ A anulação só chega à **última** ação que confirmou nessa conversa, e ape
 ## Perguntas sugeridas
 
 Numa conversa nova e vazia, o assistente mostra algumas perguntas tocáveis com base nos teus próprios dados, como uma categoria acima do orçamento, uma dívida a vencer em breve ou um objetivo ativo. Toca numa para a enviar como qualquer mensagem. Mudam todos os dias e ficam ocultas em contas com encriptação de ponta a ponta.
+
+## Gráficos a partir de uma pergunta
+
+Peça ao assistente que desenhe um gráfico e ele constrói-o com os seus próprios dados. Os números são sempre calculados pela app, nunca pela IA. Por exemplo:
+
+- «Desenha um gráfico circular do que gastei no projeto Obras»
+- «Gráfico circular das minhas despesas por categoria este mês»
+- «Quanto gastei no Biedronka, por mês?»
+- «Mostra as despesas com café por semana em linha»
+- «Gráfico circular dos meus rendimentos por categoria este ano»
+
+Na app o gráfico aparece por baixo da resposta com um botão **Partilhar** que o envia como imagem. No Telegram, WhatsApp e Slack o bot envia o gráfico como imagem depois da resposta. Se várias coisas coincidirem com as suas palavras (por exemplo dois projetos), o assistente pergunta qual quer. Se a palavra não for um projeto, categoria, etiqueta ou loja, a app pesquisa nas descrições e nas linhas dos recibos (conta para os seus pedidos de IA).
+
+**Free e Pro:** o Free cobre despesas por categoria (ou uma categoria) desta semana ou deste mês. Tudo o resto - projetos, etiquetas, lojas, palavras, rendimentos, outros períodos, divisão por loja ou ao longo do tempo - é Pro. Pode pedir até 10 gráficos a cada 10 minutos.

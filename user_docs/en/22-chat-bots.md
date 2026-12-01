@@ -136,6 +136,8 @@ Notes: the spending calendar shows a month (this or last), future days stay empt
 
 **Ask in chat:** you can also write "show me where my money went this month" — the bot answers and sends the chart after its reply.
 
+**Any chart by question:** ask for a chart of a project, a category, a store or a word ("coffee by week as a line"), or of your income, and the bot sends it as an image. Only spending by category for this week or month is free; the rest is Pro.
+
 **Encryption:** with the strongest encryption level no charts are available, and with the middle level the by-category, budgets and top merchants charts are not (category, budget and merchant names are encrypted).
 
 The numbers come from your own data, never from the AI. If there is no data for the period the bot says so instead of drawing an empty chart. In Slack, charts work in direct messages only. You can request up to 10 charts every 10 minutes.

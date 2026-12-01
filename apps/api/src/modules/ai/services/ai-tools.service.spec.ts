@@ -54,6 +54,10 @@ function buildService(overrides: {
   const aiReceiptTools = {
     executeShowReceipt: jest.fn().mockResolvedValue({ actionType: 'show_receipt', success: true, data: { found: true } }),
   };
+  const aiChartTools = {
+    executeShowChart: jest.fn().mockResolvedValue({ actionType: 'show_chart', success: true, data: { summary: 's', attachment: { kind: 'chart', request: { type: 'budgets', period: 'this_month' } } } }),
+    executeDrawChart: jest.fn().mockResolvedValue({ actionType: 'draw_chart', success: true, data: { needsClarification: true, names: ['A', 'B'] } }),
+  };
   const cacheService = {
     get: jest.fn().mockResolvedValue(null),
     set: jest.fn().mockResolvedValue(undefined),
@@ -68,14 +72,14 @@ function buildService(overrides: {
     aiShoppingTools as any,
     aiUndoTools as any,
     { executeSearchHelp: jest.fn() } as any,
-    { executeShowChart: jest.fn().mockResolvedValue({ actionType: 'show_chart', success: true, data: { summary: 's', attachment: { kind: 'chart', request: { type: 'budgets', period: 'this_month' } } } }) } as any,
+    aiChartTools as any,
     aiReceiptTools as any,
   );
-  return { svc, aiReceiptTools, aiExpenseTools, aiBudgetTools, aiDebtGoalTools, aiShoppingTools, aiUndoTools, cacheService };
+  return { svc, aiChartTools, aiReceiptTools, aiExpenseTools, aiBudgetTools, aiDebtGoalTools, aiShoppingTools, aiUndoTools, cacheService };
 }
 
 describe('AiToolsService.getToolDefinitions', () => {
-  it('exposes all 21 tool schemas', () => {
+  it('exposes every tool schema in order', () => {
     const { svc } = buildService();
     const names = svc.getToolDefinitions().map((t) => t.function.name);
     expect(names).toEqual([
@@ -100,6 +104,7 @@ describe('AiToolsService.getToolDefinitions', () => {
       'undo_last_action',
       'search_help',
       'show_chart',
+      'draw_chart',
       'show_receipt',
     ]);
   });
@@ -279,6 +284,18 @@ describe('AiToolsService show_chart', () => {
     expect(cacheService.get).not.toHaveBeenCalled();
     expect(cacheService.set).not.toHaveBeenCalled();
     expect((r.data as any).attachment).toBeDefined();
+  });
+});
+
+describe('AiToolsService draw_chart', () => {
+  it('routes to the chart provider with the chat account and user, is a read, and bypasses the chat cache', async () => {
+    const { svc, aiChartTools, cacheService } = buildService();
+    const r = await svc.executeWithCache('draw_chart', { groupBy: 'month' }, 'a1', 'u1', 'PLN');
+    expect(aiChartTools.executeDrawChart).toHaveBeenCalledWith({ groupBy: 'month' }, 'a1', 'u1');
+    expect(r.success).toBe(true);
+    expect(svc.isWriteAction('draw_chart')).toBe(false);
+    expect(cacheService.get).not.toHaveBeenCalled();
+    expect(cacheService.set).not.toHaveBeenCalled();
   });
 });
 

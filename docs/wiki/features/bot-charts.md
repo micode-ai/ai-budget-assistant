@@ -44,6 +44,8 @@ state. `ChartSender.sendPicker` (optional; WhatsApp and Slack) re-sends only the
 `ChartDeliveryService.deliverPicker`; Telegram uses `pickerFor`. Old `st:` callbacks keep drawing
 the same chart because the indexes only ever grew.
 
+For a specific subject, income or a grouping these charts cannot do, the model uses `draw_chart` ([adhoc-charts](adhoc-charts.md)).
+
 `show_chart` is offered to the model only when `chat()` is called with `supportsChartAttachments`
 (the bot chat handlers). Its handler does not render: it returns a localised summary plus an
 attachment, and the bot handler renders after the text reply. The in-app chat never sees the tool.

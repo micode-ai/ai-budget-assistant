@@ -1177,6 +1177,10 @@ Quando você registra uma despesa no exterior e o acesso à localização já es
 
 *Veja também: [Entrada por voz e escaneamento de recibos](./04-voice-and-receipt.md) | [Orçamentos](./05-budgets.md)*
 
+### Repetir uma despesa
+
+Abra uma despesa e toque no ícone **Repetir** para criar uma cópia com a data de hoje (valor, categoria, estabelecimento, tags). Ela abre para edição rápida. Recibos, itens e divisões não são copiados.
+
 ## Entrada por voz e escaneamento de recibos
 URL: https://ai-budget.pl/help/br/voice-and-receipt/
 
@@ -1609,6 +1613,10 @@ Ao escolher uma categoria ao criar um orçamento, você pode escolher **10 / 20 
 ---
 
 *Veja também: [Painel](./02-dashboard.md) | [Análises](./06-analytics.md)*
+
+## Fechamento do mês
+
+Dois dias antes do fim do mês (ou do seu mês financeiro), o app envia uma lista curta: transações sem categoria, possíveis duplicatas e pagamentos recorrentes ainda não registrados. Toque em uma linha para corrigir na tela de sempre; os passos concluídos são marcados sozinhos. Se estiver tudo em ordem, nada é enviado. Desative em Configurações → Notificações → Lista de fim de mês.
 
 ## Análises
 URL: https://ai-budget.pl/help/br/analytics/
@@ -2079,6 +2087,24 @@ Desfazer só alcança a **última** ação que você confirmou naquela conversa,
 ---
 
 *Veja também: [História dos gastos](./08-spending-story.md) | [Análises](./06-analytics.md)*
+
+## Perguntas sugeridas
+
+Em uma conversa nova e vazia, o assistente mostra algumas perguntas tocáveis com base nos seus próprios dados, como uma categoria acima do orçamento, uma dívida vencendo em breve ou uma meta ativa. Toque em uma para enviá-la como qualquer mensagem. Elas mudam todos os dias e ficam ocultas em contas com criptografia de ponta a ponta.
+
+## Gráficos a partir de uma pergunta
+
+Peça ao assistente para desenhar um gráfico e ele monta com os seus próprios dados. Os números são sempre calculados pelo app, nunca pela IA. Por exemplo:
+
+- "Desenhe um gráfico de pizza do que gastei no projeto Reforma"
+- "Gráfico de pizza dos meus gastos por categoria neste mês"
+- "Quanto gastei no Biedronka, por mês?"
+- "Mostre meus gastos com café por semana em linha"
+- "Gráfico de pizza das minhas receitas por categoria neste ano"
+
+No app o gráfico aparece abaixo da resposta com um botão **Compartilhar** que o envia como imagem. No Telegram, WhatsApp e Slack o bot envia o gráfico como imagem depois da resposta. Se várias coisas combinarem com as suas palavras (por exemplo dois projetos), o assistente pergunta qual você quer. Se a palavra não for um projeto, categoria, tag ou loja, o app procura nas descrições e nas linhas dos recibos (isso conta nas suas solicitações de IA).
+
+**Free e Pro:** o Free cobre gastos por categoria (ou uma categoria) desta semana ou deste mês. Todo o resto - projetos, tags, lojas, palavras, receitas, outros períodos, divisão por loja ou ao longo do tempo - é Pro. Você pode pedir até 10 gráficos a cada 10 minutos.
 
 ## História dos gastos
 URL: https://ai-budget.pl/help/br/spending-story/
@@ -3811,6 +3837,12 @@ O histórico começa a partir da primeira vez que você usa “Adicionar valor�
 
 *Veja também: [Chat de IA](./07-ai-chat.md) | [Orçamentos](./05-budgets.md) | [Auditoria de despesas](./19-fat-finder.md)*
 
+---
+
+## Autonomia da reserva de emergência
+
+A tela de metas e a tela inicial mostram a **autonomia da reserva de emergência**: seu saldo dividido pelo seu gasto mensal típico dos últimos meses completos. É uma estimativa aproximada. Toque no cartão para ver o detalhamento e criar com um toque uma meta de 3 ou 6 meses.
+
 ## Auditoria de despesas
 URL: https://ai-budget.pl/help/br/fat-finder/
 
@@ -4262,6 +4294,8 @@ Observações: o calendário de despesas mostra um mês (este ou o anterior), os
 **Períodos:** esta semana, este mês, o mês passado, os últimos 3 meses. Um intervalo de datas personalizado é um recurso Pro: peça no chat, por exemplo «mostre meus gastos de 1 a 20 de outubro».
 
 **Pergunte no chat:** você também pode escrever "me mostre para onde foi meu dinheiro este mês" — o bot responde e envia o gráfico depois da resposta.
+
+**Qualquer gráfico por pergunta:** peça um gráfico de um projeto, de uma categoria, de uma loja ou de uma palavra ("café por semana em linha") ou das suas receitas, e o bot envia como imagem. Só os gastos por categoria desta semana ou deste mês são gratuitos; o resto é Pro.
 
 **Criptografia:** com o nível de criptografia mais alto não há gráficos, e com o nível intermediário não há os gráficos por categoria, de orçamentos e de top lojas (os nomes são criptografados).
 

@@ -124,6 +124,8 @@ export class ChatHandler {
 
       if (response.attachment?.kind === 'chart') {
         await this.chartDelivery.deliver('whatsapp', waPhoneNumber, userId, effectiveAccountId, response.attachment.request, language);
+      } else if (response.attachment?.kind === 'adhoc_chart') {
+        await this.chartDelivery.deliverAdhoc('whatsapp', waPhoneNumber, userId, effectiveAccountId, response.attachment.spec, language);
       } else if (response.attachment?.kind === 'receipt') {
         await this.sendReceipt(waPhoneNumber, effectiveAccountId, response.attachment.expenseId, language);
       }

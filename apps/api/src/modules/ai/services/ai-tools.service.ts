@@ -112,6 +112,8 @@ export class AiToolsService {
           return await this.aiHelpTools.executeSearchHelp(data);
         case 'show_chart':
           return await this.aiChartTools.executeShowChart(data);
+        case 'draw_chart':
+          return await this.aiChartTools.executeDrawChart(data, accountId, userId);
         case 'show_receipt':
           return await this.aiReceiptTools.executeShowReceipt(data, accountId);
         default:
@@ -134,8 +136,9 @@ export class AiToolsService {
     baseCurrency?: string,
   ): Promise<ChatActionResult> {
     // show_chart only validates a request (the render is cached by ChartsService), so the chat read cache is bypassed.
+    // draw_chart has its own cache (AdhocChartService, keyed on the resolved subject, tier checked first).
     // show_receipt is not cached either: a receipt attached a minute ago must show at once.
-    if (actionType === 'show_chart' || actionType === 'show_receipt') {
+    if (actionType === 'show_chart' || actionType === 'draw_chart' || actionType === 'show_receipt') {
       return this.executeAction(actionType, args, accountId, userId, baseCurrency);
     }
     const cacheKey = accountId ? this.buildToolCacheKey(actionType, accountId, args, baseCurrency) : null;

@@ -31,9 +31,13 @@ import { chartLabel } from './chart-labels';
 import {
   addDays,
   daysBetween,
+  midpoint,
   mondayOf,
   monthWindowFor,
+  periodTitle,
   resolveWindow,
+  shortDate,
+  slotsOf,
   todayKey,
 } from './chart-period.util';
 import type {
@@ -256,81 +260,6 @@ export class ChartDataService {
       : (byId.get(id)?.name ?? chartLabel(lang, 'unnamed'));
   }
 
-  private shortDate(lang: string, key: string, withYear = false): string {
-    return new Intl.DateTimeFormat(toIntlLocale(lang), {
-      day: 'numeric',
-      month: 'short',
-      ...(withYear ? { year: 'numeric' as const } : {}),
-      timeZone: 'UTC',
-    }).format(utcDate(key));
-  }
-
-  private midpoint(w: { from: string; to: string }): string {
-    return addDays(w.from, Math.floor(daysBetween(w.from, w.to) / 2));
-  }
-
-  /** The year is shown when the range is not entirely inside the current year (`today`'s). */
-  private periodTitle(
-    lang: string,
-    req: ChartRequest,
-    from: string,
-    to: string,
-    today: string
-  ): string {
-    if (req.period === 'this_month' || req.period === 'last_month') {
-      return new Intl.DateTimeFormat(toIntlLocale(lang), {
-        month: 'long',
-        year: 'numeric',
-        timeZone: 'UTC',
-      }).format(utcDate(this.midpoint({ from, to })));
-    }
-    const year = today.slice(0, 4);
-    const withYear = from.slice(0, 4) !== year || to.slice(0, 4) !== year;
-    return `${this.shortDate(lang, from, withYear)} – ${this.shortDate(lang, to, withYear)}`;
-  }
-
-  /**
-   * Every slot of the FULL window: its start day key (day / Monday / first of month) and axis label.
-   * Bars sit on these slots so an early-in-period chart keeps normal-width bars.
-   */
-  private slotsOf(
-    lang: string,
-    w: { from: string; to: string; bucket: 'day' | 'week' | 'month' }
-  ): { start: string; label: string }[] {
-    const slots: { start: string; label: string }[] = [];
-    const locale = toIntlLocale(lang);
-    if (w.bucket === 'day') {
-      const weekdays = daysBetween(w.from, w.to) + 1 <= 7;
-      for (let k = w.from; k <= w.to; k = addDays(k, 1)) {
-        slots.push({
-          start: k,
-          label: weekdays
-            ? new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' }).format(
-                utcDate(k)
-              )
-            : String(Number(k.slice(8, 10))),
-        });
-      }
-    } else if (w.bucket === 'week') {
-      for (let m = mondayOf(w.from); m <= w.to; m = addDays(m, 7)) {
-        slots.push({ start: m, label: this.shortDate(lang, m < w.from ? w.from : m) });
-      }
-    } else {
-      const multiYear = w.from.slice(0, 4) !== w.to.slice(0, 4);
-      const fmt = new Intl.DateTimeFormat(locale, {
-        month: 'short',
-        ...(multiYear ? { year: '2-digit' as const } : {}),
-        timeZone: 'UTC',
-      });
-      for (let k = `${w.from.slice(0, 7)}-01`; k <= w.to; ) {
-        slots.push({ start: k, label: fmt.format(utcDate(k)) });
-        const [y, m] = k.split('-').map(Number);
-        k = m === 12 ? `${y + 1}-01-01` : `${y}-${String(m + 1).padStart(2, '0')}-01`;
-      }
-    }
-    return slots;
-  }
-
   private async spendingPeriod(i: ChartLoadInput): Promise<ChartLoadResult> {
     const anchor = await this.budgets.getAccountAnchorDay(i.accountId);
     const now = new Date();
@@ -360,7 +289,7 @@ export class ChartDataService {
       prevTotal > 0 ? Math.round(((curToDate - prevTotal) / prevTotal) * 100) : null;
 
     // Slots cover the whole window; buckets (the drawn bars) only the elapsed ones.
-    const slots = this.slotsOf(i.lang, w);
+    const slots = slotsOf(i.lang, w);
     const slotKey = (k: string): string =>
       w.bucket === 'day' ? k : w.bucket === 'week' ? mondayOf(k) : `${k.slice(0, 7)}-01`;
     const sums = new Map<string, number>();
@@ -380,7 +309,7 @@ export class ChartDataService {
     return {
       data: {
         kind: 'spending_period',
-        title: this.periodTitle(i.lang, i.req, w.from, w.to, today),
+        title: periodTitle(i.lang, i.req.period, w.from, w.to, today),
         total,
         changePct,
         buckets,
@@ -421,7 +350,7 @@ export class ChartDataService {
     }
     const monthLabel = (w: { from: string; to: string }) =>
       new Intl.DateTimeFormat(toIntlLocale(i.lang), { month: 'long', timeZone: 'UTC' }).format(
-        utcDate(this.midpoint(w))
+        utcDate(midpoint(w))
       );
 
     return {
@@ -464,7 +393,7 @@ export class ChartDataService {
     return {
       data: {
         kind: 'by_category',
-        title: this.periodTitle(i.lang, i.req, w.from, w.to, todayKey(new Date(), i.timezone)),
+        title: periodTitle(i.lang, i.req.period, w.from, w.to, todayKey(new Date(), i.timezone)),
         total,
         rows,
       },
@@ -555,7 +484,7 @@ export class ChartDataService {
     const fmt = new Intl.DateTimeFormat(toIntlLocale(i.lang), { month: 'short', timeZone: 'UTC' });
     const months = wins
       .map((w, idx) => ({
-        label: fmt.format(utcDate(this.midpoint(w))),
+        label: fmt.format(utcDate(midpoint(w))),
         income: totals[idx].income,
         // The bar never goes below 0, but the net keeps an excess refund.
         expense: Math.max(0, totals[idx].expense),
@@ -601,7 +530,7 @@ export class ChartDataService {
     return {
       data: {
         kind: 'top_merchants',
-        title: this.periodTitle(i.lang, i.req, w.from, w.to, todayKey(now, i.timezone)),
+        title: periodTitle(i.lang, i.req.period, w.from, w.to, todayKey(now, i.timezone)),
         total,
         rows,
         noMerchantAmount,
@@ -674,7 +603,7 @@ export class ChartDataService {
     return {
       data: {
         kind: 'spending_calendar',
-        title: this.periodTitle(i.lang, req, w.from, w.to, today),
+        title: periodTitle(i.lang, req.period, w.from, w.to, today),
         total,
         weekdayLabels: [0, 1, 2, 3, 4, 5, 6].map((d) => weekdayOf('short', d)),
         topWeekday,
@@ -758,8 +687,8 @@ export class ChartDataService {
       data: {
         kind: 'category_trends',
         total,
-        monthLabel: long.format(utcDate(this.midpoint(drawn[drawn.length - 1]))),
-        monthLabels: drawn.map((w) => short.format(utcDate(this.midpoint(w)))),
+        monthLabel: long.format(utcDate(midpoint(drawn[drawn.length - 1]))),
+        monthLabels: drawn.map((w) => short.format(utcDate(midpoint(w)))),
         rows,
       },
       fxApproximate: all.fxApproximate,
@@ -805,7 +734,7 @@ export class ChartDataService {
         const key = new Date(Math.round(date.getTime() / DAY_MS) * DAY_MS).toISOString().slice(0, 10);
         all.push({
           date: key,
-          dateLabel: this.shortDate(i.lang, key),
+          dateLabel: shortDate(i.lang, key),
           name: name ?? '',
           amount: converted,
           source,
@@ -901,7 +830,7 @@ export class ChartDataService {
     return {
       data: {
         kind: 'member_split',
-        title: this.periodTitle(i.lang, i.req, w.from, w.to, today),
+        title: periodTitle(i.lang, i.req.period, w.from, w.to, today),
         total,
         rows,
       },

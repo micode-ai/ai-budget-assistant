@@ -9,6 +9,7 @@ import { AiToolsService } from './ai-tools.service';
 import { PromptBuilder } from './prompt-builder.service';
 import { ChatConversationService } from './chat-conversation.service';
 import { ChatActionLifecycleService } from './chat-action-lifecycle.service';
+import { SemanticExpenseFilterService } from '../semantic-filter/semantic-expense-filter.service';
 
 const mockChatCreate = jest.fn();
 jest.mock('openai', () => ({
@@ -54,6 +55,7 @@ describe('ChatService', () => {
         { provide: AiToolsService, useValue: deps.aiTools },
         { provide: ChatConversationService, useValue: deps.chatConversationService },
         { provide: ChatActionLifecycleService, useValue: deps.chatActionLifecycle },
+        { provide: SemanticExpenseFilterService, useValue: { filter: jest.fn().mockResolvedValue(new Set()) } },
         { provide: PromptBuilder, useValue: {
           buildSystemPrompt: () => 'SYS',
           detectLanguage: () => 'English',
@@ -190,6 +192,63 @@ describe('ChatService', () => {
     });
   });
 
+  describe('draw_chart (read action, ad-hoc chart)', () => {
+    const series = {
+      measure: 'expense', form: 'bar', appliedForm: 'bar', appliedGroupBy: 'month', title: 'Car',
+      subjectLabel: 'Car', subjectKind: 'project', total: 980, currency: 'PLN',
+      rows: [{ label: 'Nov', amount: 980, pct: 100 }], fxApproximate: false, truncated: false,
+      noMerchantAmount: 0, matchedCount: null, startDate: '2026-01-01', endDate: '2026-11-30', alternatives: [],
+    };
+    const spec = { measure: 'expense', subject: 'Car', subjectKind: 'auto', groupBy: 'month', form: 'bar', period: 'this_year' };
+    const result = { actionType: 'draw_chart', success: true, data: { series, attachment: { kind: 'adhoc_chart', spec } } };
+
+    function setup() {
+      deps.prisma.chatConversation.findFirst.mockResolvedValue({ id: 'conv-1', userId: 'owner-1', accountId: 'acc-1', isShared: false, messages: [] });
+      deps.prisma.accountMember.findMany.mockResolvedValue([{ userId: 'owner-1', user: { name: 'Alice' } }]);
+      deps.prisma.user.findUnique.mockResolvedValue({ aiResponseMode: 'balanced', aiModel: null, name: 'Alice', currencyCode: 'PLN' });
+      deps.aiTools.executeWithCache = jest.fn().mockResolvedValue(result);
+      mockChatCreate
+        .mockResolvedValueOnce({ choices: [{ message: { tool_calls: [{ id: 'tc1', function: { name: 'draw_chart', arguments: JSON.stringify({ groupBy: 'month', subject: 'Car', period: 'this_year' }) } }] } }], usage: { total_tokens: 10 } })
+        .mockResolvedValueOnce({ choices: [{ message: { content: 'Here is your car chart.' } }], usage: { total_tokens: 5 } });
+    }
+    const narrated = () => {
+      const content: string = mockChatCreate.mock.calls[1][0].messages.at(-1).content;
+      return JSON.parse(content.slice(content.indexOf('\n\n{') + 2));
+    };
+
+    it('is offered to the model with and without chart attachments', async () => {
+      deps.prisma.chatConversation.findFirst.mockResolvedValue({ id: 'conv-1', userId: 'owner-1', accountId: 'acc-1', isShared: false, messages: [] });
+      deps.prisma.accountMember.findMany.mockResolvedValue([{ userId: 'owner-1', user: { name: 'Alice' } }]);
+      (deps.aiTools as any).getToolDefinitions = () => [{ type: 'function', function: { name: 'show_chart' } }, { type: 'function', function: { name: 'draw_chart' } }];
+      mockChatCreate.mockResolvedValue({ choices: [{ message: { content: 'ok' } }], usage: { total_tokens: 1 } });
+      const names = (call: number) => mockChatCreate.mock.calls[call][0].tools.map((t: any) => t.function.name);
+      await service.chat('owner-1', 'hi', 'conv-1', 'acc-1', 'Family', 'owner', 'Alice', []);
+      expect(names(0)).toEqual(['draw_chart']);
+      await service.chat('owner-1', 'hi', 'conv-1', 'acc-1', 'Family', 'owner', 'Alice', [], false, { supportsChartAttachments: true });
+      expect(names(1)).toEqual(['show_chart', 'draw_chart']);
+    });
+
+    it('bot path: attachment on the response, figure-free narration', async () => {
+      setup();
+      const res: any = await service.chat('owner-1', 'chart my car project', 'conv-1', 'acc-1', 'Mine', 'owner', 'Alice', [], false, { supportsChartAttachments: true });
+      expect(deps.aiTools.executeWithCache).toHaveBeenCalledWith('draw_chart', expect.any(Object), 'acc-1', 'owner-1', 'PLN');
+      expect(res.attachment).toEqual({ kind: 'adhoc_chart', spec });
+      const n = narrated();
+      expect(n).toMatchObject({ subjectLabel: 'Car', appliedGroupBy: 'month', alternatives: [], matchedCount: null, startDate: '2026-01-01', endDate: '2026-11-30' });
+      for (const k of ['total', 'amount', 'rows']) expect(n).not.toHaveProperty(k);
+    });
+
+    it('app path: no response attachment, total + currency narrated, rows only in actionResult', async () => {
+      setup();
+      const res: any = await service.chat('owner-1', 'chart my car project', 'conv-1', 'acc-1', 'Mine', 'owner', 'Alice', []);
+      expect(res.attachment).toBeUndefined();
+      expect(res.actionResult.data.series.rows).toEqual(series.rows);
+      const n = narrated();
+      expect(n).toMatchObject({ total: 980, currency: 'PLN' });
+      expect(n).not.toHaveProperty('rows');
+    });
+  });
+
   describe('check_affordability (read action, no confirmation)', () => {
     it('executes check_affordability immediately and returns the verdict in actionResult', async () => {
       deps.prisma.chatConversation.findFirst.mockResolvedValue({ id: 'conv-1', userId: 'owner-1', accountId: 'acc-1', isShared: false, messages: [] });
@@ -310,45 +369,6 @@ describe('ChatService', () => {
       mockChatCreate.mockResolvedValue({ choices: [{ message: { content: 'Hi' } }], usage: { total_tokens: 1 } });
       await service.chat('bob-1', 'hello', undefined, 'acc-1', 'Family', 'editor', 'Bob', [], true);
       expect(deps.prisma.chatConversation.create).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ isShared: true }) }));
-    });
-  });
-
-  describe('semanticFilterExpenses (index-based matching)', () => {
-    // Mirrors the real prod failure: keyword "пиво" over a list where the only match is
-    // the English "Beer" row. The model returns the line NUMBER, not a UUID.
-    const list = [
-      { id: 'e1', description: 'Milk', merchant: null, category: 'Groceries', amount: 3, currencyCode: 'PLN' },
-      { id: 'e2', description: 'Beer', merchant: null, category: 'Groceries', amount: 8, currencyCode: 'PLN' },
-      { id: 'e3', description: 'Bread', merchant: null, category: 'Groceries', amount: 5, currencyCode: 'PLN' },
-    ];
-
-    it('maps model line-indices back to the correct expense IDs (cross-language)', async () => {
-      mockChatCreate.mockResolvedValueOnce({ choices: [{ message: { content: '{"indices":[2]}' } }] });
-      const ids = await (service as any).semanticFilterExpenses(list, 'пиво');
-      expect([...ids]).toEqual(['e2']);
-    });
-
-    it('unions deterministic substring matches even when the model returns none', async () => {
-      const withNetflix = [
-        { id: 'a', description: 'lunch', merchant: 'Netflix', category: null, amount: 40, currencyCode: 'PLN' },
-        { id: 'b', description: 'coffee', merchant: null, category: null, amount: 12, currencyCode: 'PLN' },
-      ];
-      mockChatCreate.mockResolvedValueOnce({ choices: [{ message: { content: '{"indices":[]}' } }] });
-      const ids = await (service as any).semanticFilterExpenses(withNetflix, 'netflix');
-      expect([...ids]).toEqual(['a']);
-    });
-
-    it('degrades to deterministic-only on model failure — never returns everything', async () => {
-      mockChatCreate.mockRejectedValueOnce(new Error('boom'));
-      // "пиво" has no substring match in the English list → empty, NOT all three ids.
-      const ids = await (service as any).semanticFilterExpenses(list, 'пиво');
-      expect(ids.size).toBe(0);
-    });
-
-    it('ignores hallucinated out-of-range indices', async () => {
-      mockChatCreate.mockResolvedValueOnce({ choices: [{ message: { content: '{"indices":[2,99,0]}' } }] });
-      const ids = await (service as any).semanticFilterExpenses(list, 'beer');
-      expect([...ids]).toEqual(['e2']); // 99 and 0 discarded; 2 → e2 (also a substring hit)
     });
   });
 });

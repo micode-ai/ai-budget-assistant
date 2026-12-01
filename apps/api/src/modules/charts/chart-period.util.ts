@@ -1,4 +1,5 @@
 import { calendarPartsInTimezone } from '../../common/utils/timezone';
+import { toIntlLocale } from '../../common/utils/app-locale';
 import { financialMonth, shiftFinancialMonth } from '../../common/utils/financial-month';
 import type { ChartRequest } from './chart-types';
 
@@ -129,4 +130,85 @@ export function resolveWindow(
     prevTo: prev.to,
     bucket: len > 180 ? 'month' : len > 45 ? 'week' : 'day',
   };
+}
+
+const utcDay = (key: string): Date => new Date(`${key}T00:00:00.000Z`);
+
+/** Short localized date ("5 Mar", optionally with the year) of a calendar day key. */
+export function shortDate(lang: string, key: string, withYear = false): string {
+  return new Intl.DateTimeFormat(toIntlLocale(lang), {
+    day: 'numeric',
+    month: 'short',
+    ...(withYear ? { year: 'numeric' as const } : {}),
+    timeZone: 'UTC',
+  }).format(utcDay(key));
+}
+
+/** The middle calendar day of a window. */
+export function midpoint(w: { from: string; to: string }): string {
+  return addDays(w.from, Math.floor(daysBetween(w.from, w.to) / 2));
+}
+
+/**
+ * Chart title for a period. A (financial) month period is "March 2026"; every other period, including
+ * `this_year` and `all_time`, is a range "d MMM – d MMM". The year is shown when the range is not
+ * entirely inside the current year (`today`'s).
+ */
+export function periodTitle(
+  lang: string,
+  period: string | undefined,
+  from: string,
+  to: string,
+  today: string
+): string {
+  if (period === 'this_month' || period === 'last_month') {
+    return new Intl.DateTimeFormat(toIntlLocale(lang), {
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(utcDay(midpoint({ from, to })));
+  }
+  const year = today.slice(0, 4);
+  const withYear = from.slice(0, 4) !== year || to.slice(0, 4) !== year;
+  return `${shortDate(lang, from, withYear)} – ${shortDate(lang, to, withYear)}`;
+}
+
+/**
+ * Every slot of the FULL window: its start day key (day / Monday / first of month) and axis label.
+ * Bars sit on these slots so an early-in-period chart keeps normal-width bars.
+ */
+export function slotsOf(
+  lang: string,
+  w: { from: string; to: string; bucket: 'day' | 'week' | 'month' }
+): { start: string; label: string }[] {
+  const slots: { start: string; label: string }[] = [];
+  const locale = toIntlLocale(lang);
+  if (w.bucket === 'day') {
+    const weekdays = daysBetween(w.from, w.to) + 1 <= 7;
+    for (let k = w.from; k <= w.to; k = addDays(k, 1)) {
+      slots.push({
+        start: k,
+        label: weekdays
+          ? new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' }).format(utcDay(k))
+          : String(Number(k.slice(8, 10))),
+      });
+    }
+  } else if (w.bucket === 'week') {
+    for (let m = mondayOf(w.from); m <= w.to; m = addDays(m, 7)) {
+      slots.push({ start: m, label: shortDate(lang, m < w.from ? w.from : m) });
+    }
+  } else {
+    const multiYear = w.from.slice(0, 4) !== w.to.slice(0, 4);
+    const fmt = new Intl.DateTimeFormat(locale, {
+      month: 'short',
+      ...(multiYear ? { year: '2-digit' as const } : {}),
+      timeZone: 'UTC',
+    });
+    for (let k = `${w.from.slice(0, 7)}-01`; k <= w.to; ) {
+      slots.push({ start: k, label: fmt.format(utcDay(k)) });
+      const [y, m] = k.split('-').map(Number);
+      k = m === 12 ? `${y + 1}-01-01` : `${y}-${String(m + 1).padStart(2, '0')}-01`;
+    }
+  }
+  return slots;
 }

@@ -270,3 +270,17 @@ Undo only reaches back to the **single most recent** action you confirmed in tha
 ## Suggested questions
 
 On a new, empty conversation the assistant shows a few tappable questions based on your own data, such as an over-budget category, a debt that is due soon or an active goal. Tap one to send it like any message. They change from day to day, and are hidden on accounts with end-to-end encryption.
+
+## Charts from a Question
+
+Ask the assistant to draw a chart and it builds one from your own data. The numbers are always calculated by the app, never by the AI. For example:
+
+- "Draw a pie chart of what I spent on the renovation project"
+- "Pie chart of my spending by category this month"
+- "How much did I spend at Biedronka, by month?"
+- "Show my coffee spending by week as a line chart"
+- "Pie chart of my income by category this year"
+
+In the app the chart appears under the answer with a **Share** button that sends it as an image. In Telegram, WhatsApp and Slack the bot sends the chart as an image after its reply. If several things match your words (for example two projects), the assistant asks which one you mean. If your word is not a project, category, tag or store, the app searches your descriptions and receipt lines (this counts toward your AI requests).
+
+**Free and Pro:** Free covers spending by category (or one category) for this week or this month. Everything else - projects, tags, stores, words, income, other periods, store or over-time breakdowns - is Pro. You can request up to 10 charts every 10 minutes.

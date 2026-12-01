@@ -255,3 +255,17 @@ Ongedaan maken reikt alleen terug tot de **enige, meest recente** actie die je i
 ## Voorgestelde vragen
 
 In een nieuw, leeg gesprek toont de assistent een paar aantikbare vragen op basis van je eigen gegevens, zoals een categorie boven budget, een binnenkort verschuldigde schuld of een actief doel. Tik er een aan om hem als gewoon bericht te versturen. Ze wisselen per dag en zijn verborgen bij end-to-end versleutelde accounts.
+
+## Grafieken op basis van een vraag
+
+Vraag de assistent een grafiek te tekenen en hij bouwt die uit je eigen gegevens. De cijfers berekent altijd de app, nooit de AI. Bijvoorbeeld:
+
+- „Teken een cirkeldiagram van wat ik aan het project Verbouwing heb uitgegeven"
+- „Cirkeldiagram van mijn uitgaven per categorie deze maand"
+- „Hoeveel heb ik bij Biedronka uitgegeven, per maand?"
+- „Laat mijn koffie-uitgaven per week zien als lijn"
+- „Cirkeldiagram van mijn inkomsten per categorie dit jaar"
+
+In de app verschijnt de grafiek onder het antwoord met een knop **Delen** die hem als afbeelding verstuurt. In Telegram, WhatsApp en Slack stuurt de bot de grafiek na zijn antwoord als afbeelding. Passen er meerdere dingen bij je woorden (bijvoorbeeld twee projecten), dan vraagt de assistent welke je bedoelt. Is je woord geen project, categorie, tag of winkel, dan doorzoekt de app je omschrijvingen en bonregels (dit telt mee voor je AI-verzoeken).
+
+**Free en Pro:** Free dekt uitgaven per categorie (of één categorie) voor deze week of deze maand. Al het andere - projecten, tags, winkels, woorden, inkomsten, andere periodes, verdeling per winkel of in de tijd - is Pro. Je kunt tot 10 grafieken per 10 minuten aanvragen.

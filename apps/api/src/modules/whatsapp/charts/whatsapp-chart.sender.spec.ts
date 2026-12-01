@@ -22,4 +22,16 @@ describe('WhatsAppChartSender picker lists', () => {
     expect(typeRows[5].id).toBe('sg--1--0--1');
     for (const r of typeRows) expect(Array.from(r.title).length).toBeLessThanOrEqual(24);
   });
+
+  it('an ad-hoc chart (empty buttons) sends the image and no picker list', async () => {
+    const client = {
+      uploadMedia: jest.fn().mockResolvedValue('m1'),
+      sendImage: jest.fn().mockResolvedValue(undefined),
+      sendList: jest.fn().mockResolvedValue(undefined),
+    };
+    const sender = new WhatsAppChartSender({ register: jest.fn() } as any, client as any);
+    await sender.sendChart('t', Buffer.from('x'), 'cap', [], 'en');
+    expect(client.sendImage).toHaveBeenCalledWith('t', 'm1', 'cap');
+    expect(client.sendList).not.toHaveBeenCalled();
+  });
 });

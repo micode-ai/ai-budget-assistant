@@ -121,6 +121,8 @@ Remarques : le calendrier des dépenses montre un mois (celui-ci ou le précéde
 
 **Demandez dans le chat :** vous pouvez aussi écrire « montre-moi où est passé mon argent ce mois-ci » — le bot répond puis envoie le graphique.
 
+**Tout graphique sur question :** demandez un graphique d'un projet, d'une catégorie, d'un magasin ou d'un mot (« café par semaine en courbe ») ou de vos revenus, et le bot l'envoie en image. Seules les dépenses par catégorie de cette semaine ou ce mois sont gratuites ; le reste est Pro.
+
 **Chiffrement :** avec le niveau de chiffrement le plus élevé, aucun graphique n'est disponible ; avec le niveau intermédiaire, les graphiques par catégorie, budgets et top commerçants ne le sont pas (les noms sont chiffrés).
 
 Les chiffres viennent de vos propres données, jamais de l'IA. S'il n'y a pas de données pour la période, le bot l'indique au lieu de dessiner un graphique vide. Dans Slack, les graphiques ne fonctionnent qu'en message privé. Vous pouvez demander jusqu'à 10 graphiques toutes les 10 minutes.

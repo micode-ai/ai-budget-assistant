@@ -133,6 +133,8 @@ Uwagi: kalendarz wydatków pokazuje miesiąc (bieżący lub poprzedni), przyszł
 
 **Zapytaj na czacie:** możesz też napisać „pokaż, na co poszły moje pieniądze w tym miesiącu” — bot odpowie i wyśle wykres po swojej odpowiedzi.
 
+**Dowolny wykres na pytanie:** poproś o wykres projektu, kategorii, sklepu lub słowa („kawa tydzień po tygodniu jako linia") albo swoich przychodów, a bot wyśle go jako obraz. Bezpłatne są tylko wydatki według kategorii za ten tydzień lub miesiąc, reszta to Pro.
+
 **Szyfrowanie:** przy najwyższym poziomie szyfrowania wykresy nie są dostępne, a przy średnim brak wykresów według kategorii, budżetów i top sklepów (nazwy są zaszyfrowane).
 
 Liczby pochodzą z Twoich danych, nigdy od AI. Jeśli za dany okres nie ma danych, bot to powie zamiast rysować pusty wykres. Na Slacku wykresy działają tylko w wiadomościach prywatnych. Możesz poprosić o maksymalnie 10 wykresów na 10 minut.

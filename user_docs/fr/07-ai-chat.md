@@ -255,3 +255,17 @@ L'annulation ne remonte qu'a la **seule action la plus recente** que vous avez c
 ## Questions suggérées
 
 Dans une nouvelle conversation vide, l’assistant affiche quelques questions à toucher, basées sur vos propres données, comme une catégorie en dépassement, une dette bientôt échue ou un objectif actif. Touchez-en une pour l’envoyer comme un message normal. Elles changent chaque jour et sont masquées sur les comptes chiffrés de bout en bout.
+
+## Graphiques à partir d'une question
+
+Demandez à l'assistant de dessiner un graphique et il le construit à partir de vos propres données. Les chiffres sont toujours calculés par l'app, jamais par l'IA. Par exemple :
+
+- « Dessine un camembert de ce que j'ai dépensé pour le projet Rénovation »
+- « Camembert de mes dépenses par catégorie ce mois-ci »
+- « Combien ai-je dépensé chez Biedronka, par mois ? »
+- « Montre mes dépenses de café par semaine en courbe »
+- « Camembert de mes revenus par catégorie cette année »
+
+Dans l'app, le graphique apparaît sous la réponse avec un bouton **Partager** qui l'envoie sous forme d'image. Dans Telegram, WhatsApp et Slack, le bot envoie le graphique en image après sa réponse. Si plusieurs éléments correspondent à vos mots (par exemple deux projets), l'assistant demande lequel vous voulez. Si votre mot n'est ni un projet, ni une catégorie, ni une étiquette, ni un magasin, l'app cherche dans vos descriptions et lignes de reçus (cela compte dans vos requêtes IA).
+
+**Free et Pro :** Free couvre les dépenses par catégorie (ou une catégorie) pour cette semaine ou ce mois. Tout le reste - projets, étiquettes, magasins, mots, revenus, autres périodes, répartition par magasin ou dans le temps - est Pro. Vous pouvez demander jusqu'à 10 graphiques toutes les 10 minutes.

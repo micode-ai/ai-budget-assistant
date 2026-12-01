@@ -49,7 +49,8 @@ export class WhatsAppChartSender implements ChartSender, OnModuleInit {
   ): Promise<void> {
     const mediaId = await this.client.uploadMedia(png, 'image/png', 'chart.png');
     await this.client.sendImage(target, mediaId, caption);
-    await this.sendPicker(target, buttons, lang);
+    // An ad-hoc chart has no picker: an empty list message would be rejected by Meta.
+    if (buttons.length > 0) await this.sendPicker(target, buttons, lang);
   }
 
   /**

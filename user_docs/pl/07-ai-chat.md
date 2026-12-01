@@ -255,3 +255,17 @@ Cofniecie siega tylko do **jednej, najnowszej** akcji, ktora potwierdziles w tej
 ## Proponowane pytania
 
 W nowej, pustej rozmowie asystent pokazuje kilka pytań do stuknięcia, opartych na Twoich danych, np. przekroczoną kategorię, zbliżający się termin długu lub aktywny cel. Stuknij jedno, aby wysłać je jak zwykłą wiadomość. Zmieniają się z dnia na dzień i są ukryte na kontach z szyfrowaniem end-to-end.
+
+## Wykresy na podstawie pytania
+
+Poproś asystenta o wykres, a zbuduje go z Twoich danych. Liczby zawsze oblicza aplikacja, nigdy AI. Na przykład:
+
+- „Narysuj wykres kołowy tego, ile wydałem na projekt remont"
+- „Wykres kołowy moich wydatków według kategorii w tym miesiącu"
+- „Ile wydałem w Biedronce, miesiąc po miesiącu?"
+- „Pokaż wydatki na kawę tydzień po tygodniu jako wykres liniowy"
+- „Wykres kołowy moich przychodów według kategorii w tym roku"
+
+W aplikacji wykres pojawia się pod odpowiedzią z przyciskiem **Udostępnij**, który wysyła go jako obraz. W Telegramie, WhatsAppie i Slacku bot wysyła wykres jako obraz po swojej odpowiedzi. Jeśli do Twoich słów pasuje kilka rzeczy (np. dwa projekty), asystent zapyta, o którą chodzi. Jeśli słowo nie jest projektem, kategorią, tagiem ani sklepem, aplikacja przeszuka opisy i pozycje z paragonów (liczy się to do limitu zapytań AI).
+
+**Free i Pro:** w planie Free są wydatki według kategorii (lub jednej kategorii) za ten tydzień lub ten miesiąc. Reszta - projekty, tagi, sklepy, słowa, przychody, inne okresy, podział na sklepy lub w czasie - to Pro. Możesz poprosić o maksymalnie 10 wykresów na 10 minut.

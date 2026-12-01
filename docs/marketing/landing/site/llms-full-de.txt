@@ -4523,6 +4523,10 @@ Wenn du im Ausland eine Ausgabe erfasst und der Standortzugriff bereits erlaubt 
 
 *Siehe auch: [Spracheingabe & Beleg scannen](./04-voice-and-receipt.md) | [Budgets](./05-budgets.md)*
 
+### Ausgabe wiederholen
+
+Öffne eine Ausgabe und tippe auf das Symbol **Wiederholen**, um eine Kopie mit heutigem Datum zu erstellen (Betrag, Kategorie, Händler, Tags). Sie öffnet sich zur schnellen Bearbeitung. Belege, Positionen und Aufteilungen werden nicht kopiert.
+
 ## Spracheingabe & Beleg scannen
 URL: https://ai-budget.pl/help/de/voice-and-receipt/
 
@@ -4954,6 +4958,10 @@ Wählst du beim Erstellen eines Budgets eine Kategorie, kannst du **10 / 20 / 30
 ---
 
 *Siehe auch: [Übersicht](./02-dashboard.md) | [Analysen](./06-analytics.md)*
+
+## Monatsabschluss
+
+Zwei Tage vor dem Ende des Monats (oder deines Finanzmonats) schickt die App eine kurze Checkliste: Buchungen ohne Kategorie, mögliche Duplikate und wiederkehrende Zahlungen, die noch nicht erfasst sind. Tippe auf eine Zeile, um es auf dem gewohnten Bildschirm zu korrigieren; erledigte Punkte werden automatisch abgehakt. Ist alles sauber, kommt nichts. Abschalten unter Einstellungen → Benachrichtigungen → Checkliste zum Monatsende.
 
 ## Analysen
 URL: https://ai-budget.pl/help/de/analytics/
@@ -5409,6 +5417,24 @@ Rückgängig machen erreicht nur die **letzte** Aktion, die du in dieser Unterha
 ---
 
 *Siehe auch: [Ausgabengeschichte](./08-spending-story.md) | [Analysen](./06-analytics.md)*
+
+## Vorgeschlagene Fragen
+
+In einer neuen, leeren Unterhaltung zeigt der Assistent einige antippbare Fragen auf Basis deiner eigenen Daten, etwa eine überschrittene Kategorie, eine bald fällige Schuld oder ein aktives Ziel. Tippe eine an, um sie wie jede Nachricht zu senden. Sie wechseln täglich und sind bei Ende-zu-Ende-verschlüsselten Konten ausgeblendet.
+
+## Diagramme auf Zuruf
+
+Bitte den Assistenten, ein Diagramm zu zeichnen, und er baut es aus deinen eigenen Daten. Die Zahlen berechnet immer die App, nie die KI. Zum Beispiel:
+
+- „Zeichne ein Kreisdiagramm, wie viel ich für das Projekt Renovierung ausgegeben habe"
+- „Kreisdiagramm meiner Ausgaben nach Kategorie in diesem Monat"
+- „Wie viel habe ich bei Biedronka ausgegeben, nach Monaten?"
+- „Zeig meine Kaffee-Ausgaben nach Wochen als Liniendiagramm"
+- „Kreisdiagramm meiner Einnahmen nach Kategorie in diesem Jahr"
+
+In der App erscheint das Diagramm unter der Antwort mit einer Schaltfläche **Teilen**, die es als Bild sendet. In Telegram, WhatsApp und Slack schickt der Bot das Diagramm nach seiner Antwort als Bild. Passen mehrere Dinge zu deinen Worten (etwa zwei Projekte), fragt der Assistent, welches du meinst. Ist dein Wort weder Projekt, Kategorie, Tag noch Geschäft, durchsucht die App deine Beschreibungen und Belegzeilen (das zählt zu deinen KI-Anfragen).
+
+**Free und Pro:** Free umfasst Ausgaben nach Kategorie (oder eine Kategorie) für diese Woche oder diesen Monat. Alles andere - Projekte, Tags, Geschäfte, Wörter, Einnahmen, andere Zeiträume, Aufteilung nach Geschäft oder über die Zeit - ist Pro. Du kannst bis zu 10 Diagramme pro 10 Minuten anfordern.
 
 ## Ausgabengeschichte
 URL: https://ai-budget.pl/help/de/spending-story/
@@ -7129,6 +7155,12 @@ Der Verlauf beginnt ab der ersten Nutzung von „Betrag hinzufügen". Ältere ma
 
 *Siehe auch: [KI-Chat](./07-ai-chat.md) | [Budgets](./05-budgets.md) | [Fat Finder](./19-fat-finder.md)*
 
+---
+
+## Notgroschen-Reichweite
+
+Der Ziele-Bildschirm und die Startseite zeigen die **Notgroschen-Reichweite**: dein Guthaben geteilt durch deine typischen Monatsausgaben der letzten vollen Monate. Das ist eine grobe Schätzung. Tippe auf die Karte für die Aufschlüsselung und erstelle mit einem Tipp ein 3- oder 6-Monats-Notfallziel.
+
 ## Fat Finder (Ausgabenprufung)
 URL: https://ai-budget.pl/help/de/fat-finder/
 
@@ -7550,6 +7582,8 @@ Hinweise: Der Ausgabenkalender zeigt einen Monat (diesen oder den letzten), zuk�
 **Zeiträume:** diese Woche, dieser Monat, letzter Monat, letzte 3 Monate. Ein eigener Datumsbereich ist eine Pro-Funktion: Frage im Chat danach, z. B. „zeig meine Ausgaben vom 1. bis 20. Oktober“.
 
 **Im Chat fragen:** Du kannst auch schreiben „zeig mir, wohin mein Geld diesen Monat geflossen ist“ — der Bot antwortet und sendet das Diagramm nach seiner Antwort.
+
+**Jedes Diagramm auf Zuruf:** Frag nach einem Diagramm zu einem Projekt, einer Kategorie, einem Geschäft oder einem Wort („Kaffee nach Wochen als Linie") oder zu deinen Einnahmen, und der Bot schickt es als Bild. Kostenlos sind nur Ausgaben nach Kategorie für diese Woche oder diesen Monat, der Rest ist Pro.
 
 **Verschlüsselung:** Bei der höchsten Verschlüsselungsstufe sind keine Diagramme verfügbar, bei der mittleren Stufe fehlen die Diagramme nach Kategorie, Budgets und Top-Händler (Kategorie-, Budget- und Händlernamen sind verschlüsselt).
 

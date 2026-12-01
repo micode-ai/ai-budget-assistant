@@ -21,7 +21,7 @@ function make(outcome: any = { ok: true, png, caption: 'cap' }, tier = 'free') {
   };
   const registry = new ChartSenderRegistry();
   registry.register(new SlackChartSender(registry, client as never));
-  const handler = new StatsHandler(new ChartDeliveryService(charts as never, registry, subs as never), client as never);
+  const handler = new StatsHandler(new ChartDeliveryService(charts as never, registry, subs as never, {} as never), client as never);
   return { handler, charts, subs, client };
 }
 

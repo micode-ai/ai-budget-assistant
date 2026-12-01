@@ -1,12 +1,20 @@
+import { Logger } from '@nestjs/common';
 import type { ChartRequest as SharedChartRequest } from '@budget/shared-types';
 import type { ChartType } from '../../charts/chart-types';
 import { CHART_TIER } from '../../charts/charts.service';
 import { PICKER_PERIODS, PICKER_TYPES } from '../../charts/chart-sender.registry';
-import { AiChartToolsService, CHART_PERIODS, CHART_TYPES } from './ai-chart-tools.service';
+import type { AdhocChartService } from '../../charts/adhoc/adhoc-chart.service';
+import type { AdhocSeries } from '../../charts/adhoc/adhoc-chart.types';
+import {
+  AiChartToolsService,
+  CHART_PERIODS,
+  CHART_TYPES,
+  drawChartNarration,
+} from './ai-chart-tools.service';
 import { AI_TOOL_DEFINITIONS, AI_WRITE_ACTION_TYPES } from './ai-tool-schemas';
 
 describe('AiChartToolsService.executeShowChart', () => {
-  const svc = new AiChartToolsService();
+  const svc = new AiChartToolsService({} as AdhocChartService);
 
   it('is a read tool (viewers may use it), not a write action', () => {
     expect((AI_WRITE_ACTION_TYPES as readonly string[]).includes('show_chart')).toBe(false);
@@ -96,5 +104,219 @@ describe('show_chart enums stay in step across the AI schema, the validator and 
     expect(sorted([...PICKER_PERIODS.map((p) => p.period), 'custom'])).toEqual(
       sorted(CHART_PERIODS)
     );
+  });
+});
+
+const SERIES: AdhocSeries = {
+  measure: 'expense',
+  form: 'pie',
+  appliedForm: 'pie',
+  appliedGroupBy: 'merchant',
+  title: 'Car',
+  subjectLabel: 'Car',
+  subjectKind: 'project',
+  total: 1234.5,
+  currency: 'PLN',
+  rows: [{ label: 'Orlen', amount: 1234.5, pct: 100 }],
+  fxApproximate: false,
+  truncated: false,
+  truncatedLimit: null,
+  noMerchantAmount: 0,
+  matchedCount: null,
+  startDate: '2026-11-01',
+  endDate: '2026-11-30',
+  alternatives: [{ kind: 'tag', name: 'car' }],
+};
+
+describe('AiChartToolsService.executeDrawChart', () => {
+  const getSeries = jest.fn();
+  const svc = new AiChartToolsService({ getSeries } as unknown as AdhocChartService);
+  beforeEach(() => getSeries.mockReset());
+
+  it('is a read tool, not a write action', () => {
+    expect((AI_WRITE_ACTION_TYPES as readonly string[]).includes('draw_chart')).toBe(false);
+    expect(AI_TOOL_DEFINITIONS.some((t) => t.function.name === 'draw_chart')).toBe(true);
+  });
+
+  it('rejects args normalizeSpec cannot accept without touching the service', async () => {
+    const r = await svc.executeDrawChart({ groupBy: 'weekday' }, 'acc-1', 'u-1');
+    expect(r).toEqual({
+      actionType: 'draw_chart',
+      success: false,
+      errorMessage: 'invalid_request',
+      data: { refusal: 'invalid_request' },
+    });
+    expect(getSeries).not.toHaveBeenCalled();
+  });
+
+  it('a throwing getSeries becomes the fixed chart_failed code, logged as a warning, error text never returned', async () => {
+    const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+    getSeries.mockRejectedValue(new Error('connect ECONNREFUSED 10.0.0.5:5432 secret-host'));
+    const r = await svc.executeDrawChart({ groupBy: 'month' }, 'acc-1', 'u-1');
+    expect(r).toEqual({
+      actionType: 'draw_chart',
+      success: false,
+      errorMessage: 'chart_failed',
+      data: { refusal: 'chart_failed' },
+    });
+    expect(warn).toHaveBeenCalled();
+    const n = drawChartNarration(r, true);
+    expect(JSON.stringify(n)).not.toMatch(/ECONNREFUSED|secret-host/);
+    expect(n.chartDrawn).toBe(false);
+    warn.mockRestore();
+  });
+
+  it('passes the chat account/user (never tool args) and returns the series with the attachment', async () => {
+    getSeries.mockResolvedValue({ ok: true, series: SERIES });
+    const r = await svc.executeDrawChart(
+      { groupBy: 'merchant', subject: ' Car ', period: 'this_month', accountId: 'evil', userId: 'evil' },
+      'acc-1',
+      'u-1'
+    );
+    const spec = { measure: 'expense', subject: 'Car', subjectKind: 'auto', groupBy: 'merchant', form: 'pie', period: 'this_month' };
+    expect(getSeries).toHaveBeenCalledWith('u-1', 'acc-1', spec);
+    expect(r).toEqual({
+      actionType: 'draw_chart',
+      success: true,
+      data: { series: SERIES, attachment: { kind: 'adhoc_chart', spec } },
+    });
+  });
+
+  it('a clarification carries the names and no attachment', async () => {
+    getSeries.mockResolvedValue({ ok: false, needsClarification: true, names: ['Car', 'Car loan'] });
+    const r = await svc.executeDrawChart({ groupBy: 'month', subject: 'car' }, 'acc-1', 'u-1');
+    expect(r.success).toBe(true);
+    expect(r.data).toEqual({ needsClarification: true, names: ['Car', 'Car loan'] });
+  });
+
+  it('a refusal is an error result carrying the refusal code', async () => {
+    getSeries.mockResolvedValue({ ok: false, refusal: 'tier_required' });
+    const r = await svc.executeDrawChart({ groupBy: 'month', measure: 'income' }, 'acc-1', 'u-1');
+    expect(r).toEqual({
+      actionType: 'draw_chart',
+      success: false,
+      errorMessage: 'tier_required',
+      data: { refusal: 'tier_required' },
+    });
+  });
+});
+
+describe('draw_chart schema', () => {
+  const fn = AI_TOOL_DEFINITIONS.find((t) => t.function.name === 'draw_chart')!.function;
+  const props = (fn.parameters as { properties: Record<string, { enum?: string[] }> }).properties;
+
+  it('lists exactly the MVP enums and accepts no amount, id, colour or count', () => {
+    expect(props.measure.enum).toEqual(['expense', 'income']);
+    expect(props.subjectKind.enum).toEqual(['auto', 'project', 'category', 'tag', 'merchant', 'text']);
+    expect(props.groupBy.enum).toEqual(['category', 'subcategory', 'merchant', 'day', 'week', 'month']);
+    expect(props.form.enum).toEqual(['pie', 'bar', 'line']);
+    expect(props.period.enum).toEqual([
+      'this_week',
+      'this_month',
+      'last_month',
+      'last_3_months',
+      'this_year',
+      'all_time',
+      'custom',
+    ]);
+    expect(Object.keys(props).sort()).toEqual(
+      ['endDate', 'form', 'groupBy', 'measure', 'period', 'startDate', 'subject', 'subjectKind'].sort()
+    );
+  });
+
+  it('show_chart points subject and income questions at draw_chart', () => {
+    const d = AI_TOOL_DEFINITIONS.find((t) => t.function.name === 'show_chart')!.function.description!;
+    expect(d).toMatch(/for a specific subject or for income use draw_chart/i);
+  });
+});
+
+describe('drawChartNarration', () => {
+  const ok = { actionType: 'draw_chart' as const, success: true, data: { series: SERIES, attachment: {} } };
+
+  it('bots: the labels, grouping, alternatives, match count and dates, but no figure', () => {
+    const n = drawChartNarration(ok, true);
+    expect(n).toMatchObject({
+      subjectLabel: 'Car',
+      appliedGroupBy: 'merchant',
+      alternatives: [{ kind: 'tag', name: 'car' }],
+      matchedCount: null,
+      startDate: '2026-11-01',
+      endDate: '2026-11-30',
+    });
+    expect('matchedCount' in n).toBe(true);
+    for (const k of ['total', 'amount', 'rows', 'currency']) expect(n).not.toHaveProperty(k);
+    expect(JSON.stringify(n)).not.toContain('1234');
+  });
+
+  it('app: adds the total and its currency, never the rows', () => {
+    const n = drawChartNarration(ok, false);
+    expect(n).toMatchObject({ total: 1234.5, currency: 'PLN', subjectLabel: 'Car', appliedGroupBy: 'merchant' });
+    expect(n).not.toHaveProperty('rows');
+    expect(JSON.stringify(n)).not.toContain('Orlen');
+  });
+
+  it('clarification: the names to choose from', () => {
+    const n = drawChartNarration(
+      { actionType: 'draw_chart', success: true, data: { needsClarification: true, names: ['A', 'B'] } },
+      true
+    );
+    expect(n).toMatchObject({ needsClarification: true, names: ['A', 'B'] });
+  });
+
+  it('an unknown failure never forwards errorMessage: one fixed generic sentence', () => {
+    const n = drawChartNarration(
+      { actionType: 'draw_chart', success: false, errorMessage: 'TypeError: cannot read x of undefined' },
+      false
+    );
+    expect(n.chartDrawn).toBe(false);
+    expect(JSON.stringify(n)).not.toMatch(/TypeError|undefined/);
+    expect(n.reason).toBe(
+      drawChartNarration({ actionType: 'draw_chart', success: false, data: { refusal: 'chart_failed' } }, false).reason
+    );
+  });
+
+  it('invalid_request and chart_failed have their own fixed reasons', () => {
+    const r = (refusal: string) =>
+      String(
+        drawChartNarration({ actionType: 'draw_chart', success: false, errorMessage: refusal, data: { refusal } }, true)
+          .reason
+      );
+    expect(r('invalid_request')).toMatch(/could not be understood/);
+    expect(r('chart_failed')).toMatch(/went wrong/);
+  });
+
+  it('app: merchantless spend is passed with an instruction to mention it; bots get no figure', () => {
+    const withGap = { ...ok, data: { series: { ...SERIES, noMerchantAmount: 87.5 }, attachment: {} } };
+    const app = drawChartNarration(withGap, false);
+    expect(app.noMerchantAmount).toBe(87.5);
+    expect(String(app.instruction)).toMatch(/noMerchantAmount/);
+    const bot = drawChartNarration(withGap, true);
+    expect(bot).not.toHaveProperty('noMerchantAmount');
+    expect(JSON.stringify(bot)).not.toContain('87.5');
+    expect(drawChartNarration(ok, false)).not.toHaveProperty('noMerchantAmount');
+  });
+
+  it('endDate is narrated clamped to today; the series keeps its own window', () => {
+    const year = { ...SERIES, startDate: '2026-01-01', endDate: '2026-12-31' };
+    const res = { ...ok, data: { series: year, attachment: {} } };
+    expect(drawChartNarration(res, true, '2026-12-01').endDate).toBe('2026-12-01');
+    expect(drawChartNarration(res, false, '2026-12-01')).toMatchObject({
+      startDate: '2026-01-01',
+      endDate: '2026-12-01',
+    });
+    expect(year.endDate).toBe('2026-12-31');
+    // A past window is untouched; a UTC "today" behind the user's start never inverts the range.
+    expect(drawChartNarration(ok, true, '2027-03-01').endDate).toBe('2026-11-30');
+    expect(drawChartNarration(ok, true, '2026-10-31').endDate).toBe('2026-11-01');
+  });
+
+  it('refusal: one reason sentence derived from the code, no figures', () => {
+    const n = drawChartNarration(
+      { actionType: 'draw_chart', success: false, errorMessage: 'tier_required', data: { refusal: 'tier_required' } },
+      true
+    );
+    expect(n.chartDrawn).toBe(false);
+    expect(String(n.reason)).toMatch(/Pro/);
+    expect(n).not.toHaveProperty('total');
   });
 });

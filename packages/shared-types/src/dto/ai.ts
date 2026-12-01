@@ -53,6 +53,7 @@ export type ChatActionType =
   | 'undo_last_action'
   | 'search_help'
   | 'show_chart'
+  | 'draw_chart'
   | 'show_receipt';
 
 export interface CreateExpenseActionData {
@@ -236,7 +237,90 @@ export interface ChatReceiptAttachment {
   expenseId: string;
 }
 
-export type ChatAttachment = ChatChartAttachment | ChatReceiptAttachment;
+/** Mirrors of apps/api charts/adhoc/adhoc-chart.types.ts (the API keeps its own copy). */
+export type AdhocMeasure = 'expense' | 'income';
+export type AdhocSubjectKind = 'auto' | 'project' | 'category' | 'tag' | 'merchant' | 'text';
+export type AdhocGroupBy = 'category' | 'subcategory' | 'merchant' | 'day' | 'week' | 'month';
+export type AdhocForm = 'pie' | 'bar' | 'line';
+export type AdhocPeriod =
+  | 'this_week'
+  | 'this_month'
+  | 'last_month'
+  | 'last_3_months'
+  | 'this_year'
+  | 'all_time'
+  | 'custom';
+
+export interface AdhocChartSpec {
+  measure: AdhocMeasure;
+  subject?: string;
+  subjectKind: AdhocSubjectKind;
+  groupBy: AdhocGroupBy;
+  form: AdhocForm;
+  period: AdhocPeriod;
+  startDate?: string;
+  endDate?: string;
+}
+
+export interface AdhocSlice {
+  label: string;
+  amount: number;
+  pct: number;
+}
+
+export type AdhocResolvedKind = 'project' | 'category' | 'tag' | 'merchant' | 'text';
+
+/** Mirror of apps/api charts/chart-types.ts ChartRefusal (the API keeps its own copy). */
+export type ChartRefusal =
+  | 'no_data'
+  | 'tier_required'
+  | 'encrypted_full'
+  | 'encrypted_names'
+  | 'balance_unset'
+  | 'rate_limited'
+  | 'invalid_period'
+  | 'not_shared';
+
+export interface AdhocSeries {
+  measure: AdhocMeasure;
+  form: AdhocForm;
+  appliedForm: AdhocForm;
+  appliedGroupBy: AdhocGroupBy;
+  title: string;
+  subjectLabel: string | null;
+  subjectKind: AdhocResolvedKind | null;
+  total: number;
+  currency: string;
+  /** Time groupings: chronological, elapsed slots only. */
+  rows: AdhocSlice[];
+  fxApproximate: boolean;
+  truncated: boolean;
+  /** The cap that was hit (5 000 rows or 1 500 search units) — "based on the latest N" — or null. */
+  truncatedLimit: number | null;
+  /** Merchant grouping only: spend with no merchant, left out of the rows and the total (else 0). */
+  noMerchantAmount: number;
+  /** Text subject only. */
+  matchedCount: number | null;
+  startDate: string;
+  endDate: string;
+  alternatives: { kind: AdhocResolvedKind; name: string }[];
+}
+
+export type AdhocOutcome =
+  | { ok: true; series: AdhocSeries }
+  | { ok: false; refusal: ChartRefusal }
+  | { ok: false; needsClarification: true; names: string[] };
+
+/** An ad-hoc chart (`draw_chart`) a chat reply asks the bot handler to render and send. */
+export interface ChatAdhocChartAttachment {
+  kind: 'adhoc_chart';
+  spec: AdhocChartSpec;
+}
+
+export type ChatAttachment =
+  | ChatChartAttachment
+  | ChatReceiptAttachment
+  | ChatAdhocChartAttachment;
 
 export interface ChatResponse {
   message: string;

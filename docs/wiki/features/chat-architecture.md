@@ -286,7 +286,7 @@ A READ tool answering "how do I / where is" questions about the app from the hel
   confirmations use the UI-locale tier.
 
 ## Charts from chat
-The `show_chart` tool is offered only when `chat()` is called with `supportsChartAttachments` (bot handlers); it returns a summary plus an attachment and does not render. See [bot-charts](bot-charts.md).
+The `show_chart` tool is offered only when `chat()` is called with `supportsChartAttachments` (bot handlers); it returns a summary plus an attachment and does not render. See [bot-charts](bot-charts.md). `draw_chart` is the exception: it is offered on every channel and the app draws its card natively — see [adhoc-charts](adhoc-charts.md).
 
 ## Receipts from chat
 The `show_receipt` tool is offered on every channel; its result carries a `{ kind: 'receipt' }` attachment the bots send as photos, and the app renders a receipt card from `actionResult`. See [chat-show-receipt](chat-show-receipt.md).

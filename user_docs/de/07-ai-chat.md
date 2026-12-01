@@ -255,3 +255,17 @@ Rückgängig machen erreicht nur die **letzte** Aktion, die du in dieser Unterha
 ## Vorgeschlagene Fragen
 
 In einer neuen, leeren Unterhaltung zeigt der Assistent einige antippbare Fragen auf Basis deiner eigenen Daten, etwa eine überschrittene Kategorie, eine bald fällige Schuld oder ein aktives Ziel. Tippe eine an, um sie wie jede Nachricht zu senden. Sie wechseln täglich und sind bei Ende-zu-Ende-verschlüsselten Konten ausgeblendet.
+
+## Diagramme auf Zuruf
+
+Bitte den Assistenten, ein Diagramm zu zeichnen, und er baut es aus deinen eigenen Daten. Die Zahlen berechnet immer die App, nie die KI. Zum Beispiel:
+
+- „Zeichne ein Kreisdiagramm, wie viel ich für das Projekt Renovierung ausgegeben habe"
+- „Kreisdiagramm meiner Ausgaben nach Kategorie in diesem Monat"
+- „Wie viel habe ich bei Biedronka ausgegeben, nach Monaten?"
+- „Zeig meine Kaffee-Ausgaben nach Wochen als Liniendiagramm"
+- „Kreisdiagramm meiner Einnahmen nach Kategorie in diesem Jahr"
+
+In der App erscheint das Diagramm unter der Antwort mit einer Schaltfläche **Teilen**, die es als Bild sendet. In Telegram, WhatsApp und Slack schickt der Bot das Diagramm nach seiner Antwort als Bild. Passen mehrere Dinge zu deinen Worten (etwa zwei Projekte), fragt der Assistent, welches du meinst. Ist dein Wort weder Projekt, Kategorie, Tag noch Geschäft, durchsucht die App deine Beschreibungen und Belegzeilen (das zählt zu deinen KI-Anfragen).
+
+**Free und Pro:** Free umfasst Ausgaben nach Kategorie (oder eine Kategorie) für diese Woche oder diesen Monat. Alles andere - Projekte, Tags, Geschäfte, Wörter, Einnahmen, andere Zeiträume, Aufteilung nach Geschäft oder über die Zeit - ist Pro. Du kannst bis zu 10 Diagramme pro 10 Minuten anfordern.

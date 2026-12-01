@@ -1,5 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ChartsService } from './charts.service';
+import { AdhocChartService } from './adhoc/adhoc-chart.service';
+import type { AdhocChartSpec } from './adhoc/adhoc-chart.types';
 import {
   ChartChannel,
   ChartPickerButton,
@@ -26,7 +28,8 @@ export class ChartDeliveryService {
   constructor(
     private readonly charts: ChartsService,
     private readonly registry: ChartSenderRegistry,
-    private readonly subscriptions: SubscriptionsService
+    private readonly subscriptions: SubscriptionsService,
+    private readonly adhoc: AdhocChartService
   ) {}
 
   /**
@@ -114,6 +117,41 @@ export class ChartDeliveryService {
       await sender.sendChart(target, prepared.png, prepared.caption, prepared.buttons, language);
     } catch (err) {
       this.logger.warn(`chat chart failed: ${err instanceof Error ? err.message : err}`);
+      try {
+        await sender.sendText(target, t('chartRenderFailed', language));
+      } catch (e) {
+        this.logger.warn(`chart failure notice failed: ${e instanceof Error ? e.message : e}`);
+      }
+    }
+  }
+
+  /**
+   * Delivers a `draw_chart` image: no picker (an ad-hoc chart has no preset to switch),
+   * so `sendChart` gets no buttons. A clarification outcome sends nothing - the chat
+   * text already asked the question. Never throws.
+   */
+  async deliverAdhoc(
+    channel: ChartChannel,
+    target: string,
+    userId: string,
+    accountId: string,
+    spec: AdhocChartSpec,
+    language: string
+  ): Promise<void> {
+    const sender = this.registry.get(channel);
+    if (!sender) {
+      this.logger.warn(`no chart sender registered for ${channel}`);
+      return;
+    }
+    try {
+      const outcome = await this.adhoc.getPng(userId, accountId, spec);
+      if (outcome.ok) {
+        await sender.sendChart(target, outcome.png, outcome.caption, [], language);
+      } else if ('refusal' in outcome) {
+        await sender.sendText(target, refusalMessage(outcome.refusal, language));
+      }
+    } catch (err) {
+      this.logger.warn(`adhoc chart failed: ${err instanceof Error ? err.message : err}`);
       try {
         await sender.sendText(target, t('chartRenderFailed', language));
       } catch (e) {

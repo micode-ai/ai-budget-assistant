@@ -24,7 +24,7 @@ function makeCtx(over: { userState?: any; data?: string } = {}) {
 function make(outcome: any = { ok: true, png, caption: 'cap' }, tier = 'free') {
   const charts = { getChart: jest.fn().mockResolvedValue(outcome) };
   const subs = { getOrCreateSubscription: jest.fn().mockResolvedValue({ tier }) };
-  return { handler: new StatsHandler(new ChartDeliveryService(charts as never, new ChartSenderRegistry(), subs as never)), charts, subs };
+  return { handler: new StatsHandler(new ChartDeliveryService(charts as never, new ChartSenderRegistry(), subs as never, {} as never)), charts, subs };
 }
 
 describe('StatsHandler', () => {

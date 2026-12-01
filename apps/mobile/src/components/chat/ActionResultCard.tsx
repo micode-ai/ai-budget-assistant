@@ -19,6 +19,8 @@ import { CategoryBreakdownResult } from './results/CategoryBreakdownResult';
 import { AffordabilityResult } from './results/AffordabilityResult';
 import { CreateSuccessResult } from './results/CreateSuccessResult';
 import { ReceiptResult } from './results/ReceiptResult';
+import { ChartResult, ChartRefusalCard } from './results/ChartResult';
+import { drawChartFailureCode } from './results/chartResultModel';
 
 interface ActionResultCardProps {
   actionResult: ChatActionResult;
@@ -32,6 +34,12 @@ export function ActionResultCard({ actionResult, desktop = false }: ActionResult
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createSharedResultStyles);
+
+  // draw_chart never reaches the generic error card: its errorMessage is a code, or (from an older
+  // server) raw error text — an unrecognised one shows the localized chart_failed line instead.
+  if (!actionResult.success && actionResult.actionType === 'draw_chart') {
+    return <ChartRefusalCard code={drawChartFailureCode(actionResult.errorMessage, actionResult.data)} />;
+  }
 
   if (!actionResult.success) {
     return (
@@ -87,6 +95,8 @@ export function ActionResultCard({ actionResult, desktop = false }: ActionResult
       return <UndoResult data={data} />;
     case 'show_receipt':
       return <ReceiptResult data={data} desktop={desktop} />;
+    case 'draw_chart':
+      return <ChartResult data={data} desktop={desktop} />;
     default:
       return null;
   }

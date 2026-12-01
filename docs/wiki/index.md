@@ -127,6 +127,8 @@ the section you came for — it states what must not break and why. A missing se
 
 ### Bots
 - [bot-charts](features/bot-charts.md) — `/stats` and the `show_chart` chat tool: five branded PNG charts
+- [adhoc-charts](features/adhoc-charts.md) — the `draw_chart` tool: a chart of a project, category, tag, store or
+  word, or of income, in the app (with Share) and the bots
 - [scheduled-chart-digest](features/scheduled-chart-digest.md) — a favourite bot chart delivered weekly/monthly (Telegram `/chartdigest`)
   delivered by all three bots, tier gating before the cache, encryption refusals
 - [bot-receipt-editing](features/bot-receipt-editing.md) — typed line-item and total corrections to a

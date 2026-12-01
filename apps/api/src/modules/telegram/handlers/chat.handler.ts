@@ -172,6 +172,15 @@ export class ChatHandler {
         response.attachment.request,
         ctx.userState!.language,
       );
+    } else if (response.attachment?.kind === 'adhoc_chart') {
+      await this.chartDelivery.deliverAdhoc(
+        'telegram',
+        String(ctx.chat?.id ?? telegramUserId),
+        userId,
+        effectiveAccountId,
+        response.attachment.spec,
+        ctx.userState!.language,
+      );
     } else if (response.attachment?.kind === 'receipt') {
       await this.sendReceipt(ctx, effectiveAccountId, response.attachment.expenseId);
     }

@@ -1528,6 +1528,20 @@ Undo only reaches back to the **single most recent** action you confirmed in tha
 ## Suggested questions
 
 On a new, empty conversation the assistant shows a few tappable questions based on your own data, such as an over-budget category, a debt that is due soon or an active goal. Tap one to send it like any message. They change from day to day, and are hidden on accounts with end-to-end encryption.
+
+## Charts from a Question
+
+Ask the assistant to draw a chart and it builds one from your own data. The numbers are always calculated by the app, never by the AI. For example:
+
+- "Draw a pie chart of what I spent on the renovation project"
+- "Pie chart of my spending by category this month"
+- "How much did I spend at Biedronka, by month?"
+- "Show my coffee spending by week as a line chart"
+- "Pie chart of my income by category this year"
+
+In the app the chart appears under the answer with a **Share** button that sends it as an image. In Telegram, WhatsApp and Slack the bot sends the chart as an image after its reply. If several things match your words (for example two projects), the assistant asks which one you mean. If your word is not a project, category, tag or store, the app searches your descriptions and receipt lines (this counts toward your AI requests).
+
+**Free and Pro:** Free covers spending by category (or one category) for this week or this month. Everything else - projects, tags, stores, words, income, other periods, store or over-time breakdowns - is Pro. You can request up to 10 charts every 10 minutes.
 `,
     },
     {
@@ -3788,6 +3802,8 @@ Notes: the spending calendar shows a month (this or last), future days stay empt
 **Periods:** this week, this month, last month, last 3 months. A custom date range is a Pro feature: ask for it in chat, e.g. "show my spending from 1 to 20 October".
 
 **Ask in chat:** you can also write "show me where my money went this month" — the bot answers and sends the chart after its reply.
+
+**Any chart by question:** ask for a chart of a project, a category, a store or a word ("coffee by week as a line"), or of your income, and the bot sends it as an image. Only spending by category for this week or month is free; the rest is Pro.
 
 **Encryption:** with the strongest encryption level no charts are available, and with the middle level the by-category, budgets and top merchants charts are not (category, budget and merchant names are encrypted).
 
@@ -7231,6 +7247,20 @@ iOS, Android, Web
 ## Подсказки-вопросы
 
 В новом пустом диалоге ассистент показывает несколько вопросов, которые можно нажать, на основе ваших данных: категория с превышением бюджета, скорый срок долга или активная цель. Нажмите на вопрос, чтобы отправить его как обычное сообщение. Они меняются изо дня в день и скрыты на аккаунтах со сквозным шифрованием.
+
+## Графики по вопросу
+
+Попросите ассистента нарисовать график, и он построит его по вашим данным. Числа всегда считает приложение, а не ИИ. Например:
+
+- «Нарисуй круговую диаграмму, сколько я потратил на проект "Ремонт"»
+- «Круговая диаграмма моих расходов по категориям за этот месяц»
+- «Сколько я потратил в Biedronka по месяцам?»
+- «Покажи траты на кофе по неделям линией»
+- «Круговая диаграмма моих доходов по категориям за этот год»
+
+В приложении график появляется под ответом с кнопкой **Поделиться**, которая отправляет его картинкой. В Telegram, WhatsApp и Slack бот присылает график картинкой после ответа. Если под ваши слова подходит несколько вариантов (например, два проекта), ассистент спросит, какой из них вы имеете в виду. Если слово не похоже на проект, категорию, тег или магазин, приложение поищет по описаниям и строкам чеков (это идёт в счёт лимита запросов ИИ).
+
+**Free и Pro:** в бесплатном плане есть расходы по категориям (или одной категории) за эту неделю или этот месяц. Всё остальное - проекты, теги, магазины, слова, доходы, другие периоды, разбивка по магазинам или по времени - в Pro. Можно запрашивать до 10 графиков за 10 минут.
 `,
     },
     {
@@ -9492,6 +9522,8 @@ OCR иногда неверно читает цену, выдумывает ст
 **Периоды:** эта неделя, этот месяц, прошлый месяц, последние 3 месяца. Произвольный диапазон дат — функция Pro: попросите о нём в чате, например «покажи мои расходы с 1 по 20 октября».
 
 **Спросите в чате:** можно написать и «покажи, куда ушли мои деньги в этом месяце» — бот ответит и пришлёт график после ответа.
+
+**Любой график по вопросу:** попросите график по проекту, категории, магазину или слову («кофе по неделям линией») или по вашим доходам, и бот пришлёт его картинкой. Бесплатны только расходы по категориям за эту неделю или месяц, остальное в Pro.
 
 **Шифрование:** при самом высоком уровне шифрования графики недоступны, а при среднем недоступны графики по категориям, бюджетам и топ магазинов (названия зашифрованы).
 
@@ -12927,6 +12959,20 @@ iOS, Android, Web
 ## Підказки-запитання
 
 У новій порожній розмові асистент показує кілька запитань, які можна натиснути, на основі ваших даних: категорія з перевищенням бюджету, близький термін боргу або активна ціль. Натисніть на запитання, щоб надіслати його як звичайне повідомлення. Вони змінюються щодня і приховані на акаунтах зі наскрізним шифруванням.
+
+## Графіки за запитанням
+
+Попросіть асистента намалювати графік, і він побудує його за вашими даними. Числа завжди рахує застосунок, а не ШІ. Наприклад:
+
+- «Намалюй кругову діаграму, скільки я витратив на проєкт "Ремонт"»
+- «Кругова діаграма моїх витрат за категоріями цього місяця»
+- «Скільки я витратив у Biedronka по місяцях?»
+- «Покажи витрати на каву по тижнях лінією»
+- «Кругова діаграма моїх доходів за категоріями цього року»
+
+У застосунку графік з'являється під відповіддю з кнопкою **Поділитися**, яка надсилає його картинкою. У Telegram, WhatsApp і Slack бот надсилає графік картинкою після відповіді. Якщо під ваші слова підходить кілька варіантів (наприклад, два проєкти), асистент запитає, який саме. Якщо слово не схоже на проєкт, категорію, тег чи магазин, застосунок пошукає в описах і рядках чеків (це зараховується до ліміту запитів ШІ).
+
+**Free і Pro:** у безкоштовному плані є витрати за категоріями (або однією категорією) за цей тиждень чи місяць. Решта - проєкти, теги, магазини, слова, доходи, інші періоди, розбивка за магазинами чи за часом - у Pro. Можна запитувати до 10 графіків за 10 хвилин.
 `,
     },
     {
@@ -15160,6 +15206,8 @@ OCR іноді неправильно читає ціну, вигадує ряд
 **Періоди:** цей тиждень, цей місяць, минулий місяць, останні 3 місяці. Довільний діапазон дат — функція Pro: попросіть про нього в чаті, наприклад «покажи мої витрати з 1 по 20 жовтня».
 
 **Запитайте в чаті:** можна написати й «покажи, куди пішли мої гроші цього місяця» — бот відповість і надішле графік після відповіді.
+
+**Будь-який графік за запитанням:** попросіть графік за проєктом, категорією, магазином чи словом («кава по тижнях лінією») або за вашими доходами, і бот надішле його картинкою. Безкоштовні лише витрати за категоріями за цей тиждень чи місяць, решта в Pro.
 
 **Шифрування:** на найвищому рівні шифрування графіки недоступні, а на середньому недоступні графіки за категоріями, бюджетами та топ магазинів (назви зашифровані).
 
@@ -18571,6 +18619,20 @@ Cofniecie siega tylko do **jednej, najnowszej** akcji, ktora potwierdziles w tej
 ## Proponowane pytania
 
 W nowej, pustej rozmowie asystent pokazuje kilka pytań do stuknięcia, opartych na Twoich danych, np. przekroczoną kategorię, zbliżający się termin długu lub aktywny cel. Stuknij jedno, aby wysłać je jak zwykłą wiadomość. Zmieniają się z dnia na dzień i są ukryte na kontach z szyfrowaniem end-to-end.
+
+## Wykresy na podstawie pytania
+
+Poproś asystenta o wykres, a zbuduje go z Twoich danych. Liczby zawsze oblicza aplikacja, nigdy AI. Na przykład:
+
+- „Narysuj wykres kołowy tego, ile wydałem na projekt remont"
+- „Wykres kołowy moich wydatków według kategorii w tym miesiącu"
+- „Ile wydałem w Biedronce, miesiąc po miesiącu?"
+- „Pokaż wydatki na kawę tydzień po tygodniu jako wykres liniowy"
+- „Wykres kołowy moich przychodów według kategorii w tym roku"
+
+W aplikacji wykres pojawia się pod odpowiedzią z przyciskiem **Udostępnij**, który wysyła go jako obraz. W Telegramie, WhatsAppie i Slacku bot wysyła wykres jako obraz po swojej odpowiedzi. Jeśli do Twoich słów pasuje kilka rzeczy (np. dwa projekty), asystent zapyta, o którą chodzi. Jeśli słowo nie jest projektem, kategorią, tagiem ani sklepem, aplikacja przeszuka opisy i pozycje z paragonów (liczy się to do limitu zapytań AI).
+
+**Free i Pro:** w planie Free są wydatki według kategorii (lub jednej kategorii) za ten tydzień lub ten miesiąc. Reszta - projekty, tagi, sklepy, słowa, przychody, inne okresy, podział na sklepy lub w czasie - to Pro. Możesz poprosić o maksymalnie 10 wykresów na 10 minut.
 `,
     },
     {
@@ -20797,6 +20859,8 @@ Uwagi: kalendarz wydatków pokazuje miesiąc (bieżący lub poprzedni), przyszł
 **Okresy:** ten tydzień, ten miesiąc, poprzedni miesiąc, ostatnie 3 miesiące. Własny zakres dat to funkcja Pro: poproś o niego na czacie, np. „pokaż moje wydatki od 1 do 20 października”.
 
 **Zapytaj na czacie:** możesz też napisać „pokaż, na co poszły moje pieniądze w tym miesiącu” — bot odpowie i wyśle wykres po swojej odpowiedzi.
+
+**Dowolny wykres na pytanie:** poproś o wykres projektu, kategorii, sklepu lub słowa („kawa tydzień po tygodniu jako linia") albo swoich przychodów, a bot wyśle go jako obraz. Bezpłatne są tylko wydatki według kategorii za ten tydzień lub miesiąc, reszta to Pro.
 
 **Szyfrowanie:** przy najwyższym poziomie szyfrowania wykresy nie są dostępne, a przy średnim brak wykresów według kategorii, budżetów i top sklepów (nazwy są zaszyfrowane).
 
@@ -24211,6 +24275,20 @@ Rückgängig machen erreicht nur die **letzte** Aktion, die du in dieser Unterha
 ## Vorgeschlagene Fragen
 
 In einer neuen, leeren Unterhaltung zeigt der Assistent einige antippbare Fragen auf Basis deiner eigenen Daten, etwa eine überschrittene Kategorie, eine bald fällige Schuld oder ein aktives Ziel. Tippe eine an, um sie wie jede Nachricht zu senden. Sie wechseln täglich und sind bei Ende-zu-Ende-verschlüsselten Konten ausgeblendet.
+
+## Diagramme auf Zuruf
+
+Bitte den Assistenten, ein Diagramm zu zeichnen, und er baut es aus deinen eigenen Daten. Die Zahlen berechnet immer die App, nie die KI. Zum Beispiel:
+
+- „Zeichne ein Kreisdiagramm, wie viel ich für das Projekt Renovierung ausgegeben habe"
+- „Kreisdiagramm meiner Ausgaben nach Kategorie in diesem Monat"
+- „Wie viel habe ich bei Biedronka ausgegeben, nach Monaten?"
+- „Zeig meine Kaffee-Ausgaben nach Wochen als Liniendiagramm"
+- „Kreisdiagramm meiner Einnahmen nach Kategorie in diesem Jahr"
+
+In der App erscheint das Diagramm unter der Antwort mit einer Schaltfläche **Teilen**, die es als Bild sendet. In Telegram, WhatsApp und Slack schickt der Bot das Diagramm nach seiner Antwort als Bild. Passen mehrere Dinge zu deinen Worten (etwa zwei Projekte), fragt der Assistent, welches du meinst. Ist dein Wort weder Projekt, Kategorie, Tag noch Geschäft, durchsucht die App deine Beschreibungen und Belegzeilen (das zählt zu deinen KI-Anfragen).
+
+**Free und Pro:** Free umfasst Ausgaben nach Kategorie (oder eine Kategorie) für diese Woche oder diesen Monat. Alles andere - Projekte, Tags, Geschäfte, Wörter, Einnahmen, andere Zeiträume, Aufteilung nach Geschäft oder über die Zeit - ist Pro. Du kannst bis zu 10 Diagramme pro 10 Minuten anfordern.
 `,
     },
     {
@@ -26428,6 +26506,8 @@ Hinweise: Der Ausgabenkalender zeigt einen Monat (diesen oder den letzten), zuk�
 **Zeiträume:** diese Woche, dieser Monat, letzter Monat, letzte 3 Monate. Ein eigener Datumsbereich ist eine Pro-Funktion: Frage im Chat danach, z. B. „zeig meine Ausgaben vom 1. bis 20. Oktober“.
 
 **Im Chat fragen:** Du kannst auch schreiben „zeig mir, wohin mein Geld diesen Monat geflossen ist“ — der Bot antwortet und sendet das Diagramm nach seiner Antwort.
+
+**Jedes Diagramm auf Zuruf:** Frag nach einem Diagramm zu einem Projekt, einer Kategorie, einem Geschäft oder einem Wort („Kaffee nach Wochen als Linie") oder zu deinen Einnahmen, und der Bot schickt es als Bild. Kostenlos sind nur Ausgaben nach Kategorie für diese Woche oder diesen Monat, der Rest ist Pro.
 
 **Verschlüsselung:** Bei der höchsten Verschlüsselungsstufe sind keine Diagramme verfügbar, bei der mittleren Stufe fehlen die Diagramme nach Kategorie, Budgets und Top-Händler (Kategorie-, Budget- und Händlernamen sind verschlüsselt).
 
@@ -29826,6 +29906,20 @@ Deshacer solo alcanza la **unica accion mas reciente** que confirmaste en esa co
 ## Preguntas sugeridas
 
 En una conversación nueva y vacía, el asistente muestra algunas preguntas tocables basadas en tus propios datos, como una categoría pasada de presupuesto, una deuda próxima a vencer o una meta activa. Toca una para enviarla como cualquier mensaje. Cambian cada día y se ocultan en cuentas con cifrado de extremo a extremo.
+
+## Gráficos a partir de una pregunta
+
+Pide al asistente que dibuje un gráfico y lo construye con tus propios datos. Los números siempre los calcula la app, nunca la IA. Por ejemplo:
+
+- «Dibuja un gráfico circular de lo que gasté en el proyecto Reforma»
+- «Gráfico circular de mis gastos por categoría este mes»
+- «¿Cuánto gasté en Biedronka, por meses?»
+- «Muestra mis gastos en café por semanas como línea»
+- «Gráfico circular de mis ingresos por categoría este año»
+
+En la app el gráfico aparece bajo la respuesta con un botón **Compartir** que lo envía como imagen. En Telegram, WhatsApp y Slack el bot envía el gráfico como imagen después de su respuesta. Si varias cosas coinciden con tus palabras (por ejemplo dos proyectos), el asistente pregunta cuál quieres. Si la palabra no es un proyecto, categoría, etiqueta o tienda, la app busca en tus descripciones y líneas de recibos (cuenta para tus solicitudes de IA).
+
+**Free y Pro:** Free cubre los gastos por categoría (o una categoría) de esta semana o este mes. Todo lo demás - proyectos, etiquetas, tiendas, palabras, ingresos, otros periodos, desglose por tienda o en el tiempo - es Pro. Puedes pedir hasta 10 gráficos cada 10 minutos.
 `,
     },
     {
@@ -32038,6 +32132,8 @@ Notas: el calendario de gastos muestra un mes (este o el pasado), los días futu
 **Periodos:** esta semana, este mes, el mes pasado, los últimos 3 meses. Un rango de fechas personalizado es una función Pro: pídelo en el chat, p. ej. «muéstrame mis gastos del 1 al 20 de octubre».
 
 **Pídelo en el chat:** también puedes escribir «muéstrame en qué se fue mi dinero este mes»: el bot responde y envía el gráfico después de su respuesta.
+
+**Cualquier gráfico por pregunta:** pide un gráfico de un proyecto, una categoría, una tienda o una palabra («café por semanas como línea») o de tus ingresos, y el bot lo envía como imagen. Solo son gratis los gastos por categoría de esta semana o este mes; el resto es Pro.
 
 **Cifrado:** con el nivel de cifrado más alto no hay gráficos, y con el nivel intermedio no están los de categorías, presupuestos ni top comercios (los nombres están cifrados).
 
@@ -35430,6 +35526,20 @@ L'annulation ne remonte qu'a la **seule action la plus recente** que vous avez c
 ## Questions suggérées
 
 Dans une nouvelle conversation vide, l’assistant affiche quelques questions à toucher, basées sur vos propres données, comme une catégorie en dépassement, une dette bientôt échue ou un objectif actif. Touchez-en une pour l’envoyer comme un message normal. Elles changent chaque jour et sont masquées sur les comptes chiffrés de bout en bout.
+
+## Graphiques à partir d'une question
+
+Demandez à l'assistant de dessiner un graphique et il le construit à partir de vos propres données. Les chiffres sont toujours calculés par l'app, jamais par l'IA. Par exemple :
+
+- « Dessine un camembert de ce que j'ai dépensé pour le projet Rénovation »
+- « Camembert de mes dépenses par catégorie ce mois-ci »
+- « Combien ai-je dépensé chez Biedronka, par mois ? »
+- « Montre mes dépenses de café par semaine en courbe »
+- « Camembert de mes revenus par catégorie cette année »
+
+Dans l'app, le graphique apparaît sous la réponse avec un bouton **Partager** qui l'envoie sous forme d'image. Dans Telegram, WhatsApp et Slack, le bot envoie le graphique en image après sa réponse. Si plusieurs éléments correspondent à vos mots (par exemple deux projets), l'assistant demande lequel vous voulez. Si votre mot n'est ni un projet, ni une catégorie, ni une étiquette, ni un magasin, l'app cherche dans vos descriptions et lignes de reçus (cela compte dans vos requêtes IA).
+
+**Free et Pro :** Free couvre les dépenses par catégorie (ou une catégorie) pour cette semaine ou ce mois. Tout le reste - projets, étiquettes, magasins, mots, revenus, autres périodes, répartition par magasin ou dans le temps - est Pro. Vous pouvez demander jusqu'à 10 graphiques toutes les 10 minutes.
 `,
     },
     {
@@ -37640,6 +37750,8 @@ Remarques : le calendrier des dépenses montre un mois (celui-ci ou le précéde
 **Périodes :** cette semaine, ce mois-ci, le mois dernier, les 3 derniers mois. Une plage de dates personnalisée est une fonction Pro : demandez-la dans le chat, par ex. « montre mes dépenses du 1er au 20 octobre ».
 
 **Demandez dans le chat :** vous pouvez aussi écrire « montre-moi où est passé mon argent ce mois-ci » — le bot répond puis envoie le graphique.
+
+**Tout graphique sur question :** demandez un graphique d'un projet, d'une catégorie, d'un magasin ou d'un mot (« café par semaine en courbe ») ou de vos revenus, et le bot l'envoie en image. Seules les dépenses par catégorie de cette semaine ou ce mois sont gratuites ; le reste est Pro.
 
 **Chiffrement :** avec le niveau de chiffrement le plus élevé, aucun graphique n'est disponible ; avec le niveau intermédiaire, les graphiques par catégorie, budgets et top commerçants ne le sont pas (les noms sont chiffrés).
 
@@ -41032,6 +41144,20 @@ iOS, Android, Web
 ## Падказкі-пытанні
 
 У новай пустой размове асістэнт паказвае некалькі пытанняў, якія можна націснуць, на аснове вашых даных: катэгорыя з перавышэннем бюджэту, блізкі тэрмін доўгу або актыўная мэта. Націсніце на пытанне, каб адправіць яго як звычайнае паведамленне. Яны змяняюцца штодня і схаваныя на акаўнтах са скразным шыфраваннем.
+
+## Графікі па пытанні
+
+Папрасіце асістэнта намаляваць графік, і ён пабудуе яго па вашых даных. Лічбы заўсёды лічыць праграма, а не ШІ. Напрыклад:
+
+- «Намалюй круглую дыяграму, колькі я патраціў на праект "Рамонт"»
+- «Круглая дыяграма маіх выдаткаў па катэгорыях за гэты месяц»
+- «Колькі я патраціў у Biedronka па месяцах?»
+- «Пакажы выдаткі на каву па тыднях лініяй»
+- «Круглая дыяграма маіх даходаў па катэгорыях за гэты год»
+
+У праграме графік з'яўляецца пад адказам з кнопкай **Падзяліцца**, якая адпраўляе яго малюнкам. У Telegram, WhatsApp і Slack бот дасылае графік малюнкам пасля адказу. Калі пад вашы словы падыходзіць некалькі варыянтаў (напрыклад, два праекты), асістэнт спытае, які менавіта. Калі слова не падобна на праект, катэгорыю, тэг або краму, праграма пашукае ў апісаннях і радках чэкаў (гэта ідзе ў ліміт запытаў ШІ).
+
+**Free і Pro:** у бясплатным плане ёсць выдаткі па катэгорыях (або адной катэгорыі) за гэты тыдзень ці месяц. Астатняе - праекты, тэгі, крамы, словы, даходы, іншыя перыяды, разбіўка па крамах ці па часе - у Pro. Можна запытваць да 10 графікаў за 10 хвілін.
 `,
     },
     {
@@ -43237,6 +43363,8 @@ OCR часам няправільна чытае цану, выдумляе ра
 **Перыяды:** гэты тыдзень, гэты месяц, мінулы месяц, апошнія 3 месяцы. Адвольны дыяпазон дат — функцыя Pro: папрасіце пра яго ў чаце, напрыклад «пакажы мае выдаткі з 1 па 20 кастрычніка».
 
 **Спытайце ў чаце:** можна напісаць і «пакажы, куды пайшлі мае грошы ў гэтым месяцы» — бот адкажа і даашле графік пасля адказу.
+
+**Любы графік па пытанні:** папрасіце графік па праекце, катэгорыі, краме ці слове («кава па тыднях лініяй») або па вашых даходах, і бот дашле яго малюнкам. Бясплатныя толькі выдаткі па катэгорыях за гэты тыдзень ці месяц, астатняе ў Pro.
 
 **Шыфраванне:** на самым высокім узроўні шыфравання графікі недаступныя, а на сярэднім недаступныя графікі па катэгорыях, бюджэтах і топ крам (назвы зашыфраваныя).
 
@@ -46598,6 +46726,20 @@ Ongedaan maken reikt alleen terug tot de **enige, meest recente** actie die je i
 ## Voorgestelde vragen
 
 In een nieuw, leeg gesprek toont de assistent een paar aantikbare vragen op basis van je eigen gegevens, zoals een categorie boven budget, een binnenkort verschuldigde schuld of een actief doel. Tik er een aan om hem als gewoon bericht te versturen. Ze wisselen per dag en zijn verborgen bij end-to-end versleutelde accounts.
+
+## Grafieken op basis van een vraag
+
+Vraag de assistent een grafiek te tekenen en hij bouwt die uit je eigen gegevens. De cijfers berekent altijd de app, nooit de AI. Bijvoorbeeld:
+
+- „Teken een cirkeldiagram van wat ik aan het project Verbouwing heb uitgegeven"
+- „Cirkeldiagram van mijn uitgaven per categorie deze maand"
+- „Hoeveel heb ik bij Biedronka uitgegeven, per maand?"
+- „Laat mijn koffie-uitgaven per week zien als lijn"
+- „Cirkeldiagram van mijn inkomsten per categorie dit jaar"
+
+In de app verschijnt de grafiek onder het antwoord met een knop **Delen** die hem als afbeelding verstuurt. In Telegram, WhatsApp en Slack stuurt de bot de grafiek na zijn antwoord als afbeelding. Passen er meerdere dingen bij je woorden (bijvoorbeeld twee projecten), dan vraagt de assistent welke je bedoelt. Is je woord geen project, categorie, tag of winkel, dan doorzoekt de app je omschrijvingen en bonregels (dit telt mee voor je AI-verzoeken).
+
+**Free en Pro:** Free dekt uitgaven per categorie (of één categorie) voor deze week of deze maand. Al het andere - projecten, tags, winkels, woorden, inkomsten, andere periodes, verdeling per winkel of in de tijd - is Pro. Je kunt tot 10 grafieken per 10 minuten aanvragen.
 `,
     },
     {
@@ -48854,6 +48996,8 @@ Opmerkingen: de uitgavenkalender toont een maand (deze of de vorige), toekomstig
 **Periodes:** deze week, deze maand, vorige maand, laatste 3 maanden. Een eigen datumbereik is een Pro-functie: vraag erom in de chat, bijv. "toon mijn uitgaven van 1 tot 20 oktober".
 
 **Vraag het in de chat:** je kunt ook schrijven „laat zien waar mijn geld deze maand naartoe ging” — de bot antwoordt en stuurt de grafiek na zijn antwoord.
+
+**Elke grafiek op vraag:** vraag om een grafiek van een project, categorie, winkel of woord („koffie per week als lijn") of van je inkomsten, en de bot stuurt hem als afbeelding. Alleen uitgaven per categorie voor deze week of maand zijn gratis; de rest is Pro.
 
 **Versleuteling:** bij het hoogste versleutelingsniveau zijn er geen grafieken, en bij het middelste niveau ontbreken de grafieken per categorie, budgetten en top winkels (de namen zijn versleuteld).
 
@@ -52306,6 +52450,20 @@ A anulação só chega à **última** ação que confirmou nessa conversa, e ape
 ## Perguntas sugeridas
 
 Numa conversa nova e vazia, o assistente mostra algumas perguntas tocáveis com base nos teus próprios dados, como uma categoria acima do orçamento, uma dívida a vencer em breve ou um objetivo ativo. Toca numa para a enviar como qualquer mensagem. Mudam todos os dias e ficam ocultas em contas com encriptação de ponta a ponta.
+
+## Gráficos a partir de uma pergunta
+
+Peça ao assistente que desenhe um gráfico e ele constrói-o com os seus próprios dados. Os números são sempre calculados pela app, nunca pela IA. Por exemplo:
+
+- «Desenha um gráfico circular do que gastei no projeto Obras»
+- «Gráfico circular das minhas despesas por categoria este mês»
+- «Quanto gastei no Biedronka, por mês?»
+- «Mostra as despesas com café por semana em linha»
+- «Gráfico circular dos meus rendimentos por categoria este ano»
+
+Na app o gráfico aparece por baixo da resposta com um botão **Partilhar** que o envia como imagem. No Telegram, WhatsApp e Slack o bot envia o gráfico como imagem depois da resposta. Se várias coisas coincidirem com as suas palavras (por exemplo dois projetos), o assistente pergunta qual quer. Se a palavra não for um projeto, categoria, etiqueta ou loja, a app pesquisa nas descrições e nas linhas dos recibos (conta para os seus pedidos de IA).
+
+**Free e Pro:** o Free cobre despesas por categoria (ou uma categoria) desta semana ou deste mês. Tudo o resto - projetos, etiquetas, lojas, palavras, rendimentos, outros períodos, divisão por loja ou ao longo do tempo - é Pro. Pode pedir até 10 gráficos a cada 10 minutos.
 `,
     },
     {
@@ -54566,6 +54724,8 @@ Notas: o calendário de despesas mostra um mês (este ou o anterior), os dias fu
 **Períodos:** esta semana, este mês, o mês passado, os últimos 3 meses. Um intervalo de datas personalizado é uma função Pro: peça-o no chat, por exemplo «mostra as minhas despesas de 1 a 20 de outubro».
 
 **Pergunte no chat:** também pode escrever «mostra-me para onde foi o meu dinheiro este mês» — o bot responde e envia o gráfico depois da resposta.
+
+**Qualquer gráfico por pergunta:** peça um gráfico de um projeto, de uma categoria, de uma loja ou de uma palavra («café por semana em linha») ou dos seus rendimentos, e o bot envia-o como imagem. Só as despesas por categoria desta semana ou deste mês são gratuitas; o resto é Pro.
 
 **Encriptação:** com o nível de encriptação mais alto não há gráficos, e com o nível intermédio não há os gráficos por categoria, de orçamentos e de top lojas (os nomes estão encriptados).
 
@@ -58025,6 +58185,20 @@ Desfazer só alcança a **última** ação que você confirmou naquela conversa,
 ## Perguntas sugeridas
 
 Em uma conversa nova e vazia, o assistente mostra algumas perguntas tocáveis com base nos seus próprios dados, como uma categoria acima do orçamento, uma dívida vencendo em breve ou uma meta ativa. Toque em uma para enviá-la como qualquer mensagem. Elas mudam todos os dias e ficam ocultas em contas com criptografia de ponta a ponta.
+
+## Gráficos a partir de uma pergunta
+
+Peça ao assistente para desenhar um gráfico e ele monta com os seus próprios dados. Os números são sempre calculados pelo app, nunca pela IA. Por exemplo:
+
+- "Desenhe um gráfico de pizza do que gastei no projeto Reforma"
+- "Gráfico de pizza dos meus gastos por categoria neste mês"
+- "Quanto gastei no Biedronka, por mês?"
+- "Mostre meus gastos com café por semana em linha"
+- "Gráfico de pizza das minhas receitas por categoria neste ano"
+
+No app o gráfico aparece abaixo da resposta com um botão **Compartilhar** que o envia como imagem. No Telegram, WhatsApp e Slack o bot envia o gráfico como imagem depois da resposta. Se várias coisas combinarem com as suas palavras (por exemplo dois projetos), o assistente pergunta qual você quer. Se a palavra não for um projeto, categoria, tag ou loja, o app procura nas descrições e nas linhas dos recibos (isso conta nas suas solicitações de IA).
+
+**Free e Pro:** o Free cobre gastos por categoria (ou uma categoria) desta semana ou deste mês. Todo o resto - projetos, tags, lojas, palavras, receitas, outros períodos, divisão por loja ou ao longo do tempo - é Pro. Você pode pedir até 10 gráficos a cada 10 minutos.
 `,
     },
     {
@@ -60285,6 +60459,8 @@ Observações: o calendário de despesas mostra um mês (este ou o anterior), os
 **Períodos:** esta semana, este mês, o mês passado, os últimos 3 meses. Um intervalo de datas personalizado é um recurso Pro: peça no chat, por exemplo «mostre meus gastos de 1 a 20 de outubro».
 
 **Pergunte no chat:** você também pode escrever "me mostre para onde foi meu dinheiro este mês" — o bot responde e envia o gráfico depois da resposta.
+
+**Qualquer gráfico por pergunta:** peça um gráfico de um projeto, de uma categoria, de uma loja ou de uma palavra ("café por semana em linha") ou das suas receitas, e o bot envia como imagem. Só os gastos por categoria desta semana ou deste mês são gratuitos; o resto é Pro.
 
 **Criptografia:** com o nível de criptografia mais alto não há gráficos, e com o nível intermediário não há os gráficos por categoria, de orçamentos e de top lojas (os nomes são criptografados).
 

@@ -1,5 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import type { ChatActionResult, ChartRequest } from '@budget/shared-types';
+import { AdhocChartService } from '../../charts/adhoc/adhoc-chart.service';
+import { normalizeSpec } from '../../charts/adhoc/adhoc-spec.util';
+import type { AdhocSeries } from '../../charts/adhoc/adhoc-chart.types';
+import type { ChartRefusal } from '../../charts/chart-types';
 
 export const CHART_TYPES = [
   'spending_period',
@@ -33,6 +37,10 @@ export const CHART_PERIODS = [
  */
 @Injectable()
 export class AiChartToolsService {
+  private readonly logger = new Logger(AiChartToolsService.name);
+
+  constructor(private readonly adhocCharts: AdhocChartService) {}
+
   async executeShowChart(data: Record<string, unknown>): Promise<ChatActionResult> {
     const type = (CHART_TYPES as readonly unknown[]).includes(data.type)
       ? (data.type as ChartRequest['type'])
@@ -62,4 +70,154 @@ export class AiChartToolsService {
       },
     };
   }
+
+  /**
+   * `draw_chart` — a READ tool for an ad-hoc chart about a subject. The model only fills the narrow
+   * spec (enums + the subject as typed); every number comes from `AdhocChartService`. The account
+   * and user are the ones the chat already runs under, never anything from the tool args.
+   */
+  async executeDrawChart(
+    data: Record<string, unknown>,
+    accountId: string,
+    userId: string
+  ): Promise<ChatActionResult> {
+    const spec = normalizeSpec(data);
+    if (!spec) {
+      return {
+        actionType: 'draw_chart',
+        success: false,
+        errorMessage: 'invalid_request',
+        data: { refusal: 'invalid_request' },
+      };
+    }
+    let outcome: Awaited<ReturnType<AdhocChartService['getSeries']>>;
+    try {
+      outcome = await this.adhocCharts.getSeries(userId, accountId, spec);
+    } catch (e) {
+      // Never let the raw error text reach the narration or the app card: a fixed code only.
+      this.logger.warn(`draw_chart failed for account ${accountId}: ${(e as Error)?.message ?? e}`);
+      return {
+        actionType: 'draw_chart',
+        success: false,
+        errorMessage: 'chart_failed',
+        data: { refusal: 'chart_failed' },
+      };
+    }
+    if (outcome.ok) {
+      return {
+        actionType: 'draw_chart',
+        success: true,
+        data: { series: outcome.series, attachment: { kind: 'adhoc_chart', spec } },
+      };
+    }
+    if ('needsClarification' in outcome) {
+      return {
+        actionType: 'draw_chart',
+        success: true,
+        data: { needsClarification: true, names: outcome.names },
+      };
+    }
+    return {
+      actionType: 'draw_chart',
+      success: false,
+      errorMessage: outcome.refusal,
+      data: { refusal: outcome.refusal },
+    };
+  }
+}
+
+/** `draw_chart`-only failure codes, beside the shared chart refusals. */
+export type DrawChartFailure = 'chart_failed' | 'invalid_request';
+
+/** One English sentence per refusal; the narration model says it in the user's language. */
+const DRAW_CHART_REFUSAL_REASONS: Record<ChartRefusal | DrawChartFailure, string> = {
+  no_data: 'there is no matching data for that subject and period',
+  tier_required:
+    'this chart needs a Pro subscription (the free plan covers spending by category for this week or this month)',
+  encrypted_full: 'the account is fully end-to-end encrypted, so it cannot be charted on the server',
+  encrypted_names:
+    'the account is end-to-end encrypted, so names cannot be read on the server (only a spending-over-time chart without a subject works)',
+  balance_unset: 'this chart is not available here',
+  rate_limited: 'too many charts were requested in the last few minutes; try again shortly',
+  invalid_period: 'the custom date range is invalid',
+  not_shared: 'this chart is not available here',
+  chart_failed: 'something went wrong while preparing the chart; try again later',
+  invalid_request: 'the chart request could not be understood',
+};
+/** Said for any failure without a known code. The raw `errorMessage` is never forwarded. */
+const DRAW_CHART_GENERIC_REASON = DRAW_CHART_REFUSAL_REASONS.chart_failed;
+
+/** The user's "today" for narration when the caller has no timezone: UTC. */
+const utcToday = (): string => new Date().toISOString().slice(0, 10);
+
+/**
+ * The tool-result JSON the narration turn sees for `draw_chart`. Bots get the image after the
+ * text, so they see NO figure at all (no total, amounts or rows) — the caption on the image carries
+ * them. The app draws the chart from `actionResult.data.series` itself, so its narration may name
+ * the total (and the merchantless spend a merchant grouping leaves out) in its currency, but never
+ * the per-row amounts. A failure is narrated only from a fixed sentence, never from `errorMessage`.
+ * `endDate` is narrated clamped to `today` (never before `startDate`), so `this_year` is not named
+ * as running to Dec 31; the series keeps its own window.
+ */
+export function drawChartNarration(
+  result: ChatActionResult,
+  supportsChartAttachments: boolean,
+  today: string = utcToday()
+): Record<string, unknown> {
+  const data = (result.data ?? {}) as {
+    series?: AdhocSeries;
+    needsClarification?: boolean;
+    names?: string[];
+    refusal?: string;
+  };
+  if (data.needsClarification) {
+    return {
+      needsClarification: true,
+      names: data.names ?? [],
+      instruction: 'Ask the user which one they mean, listing these names. Draw nothing yet.',
+    };
+  }
+  if (!result.success || !data.series) {
+    const known = data.refusal && Object.prototype.hasOwnProperty.call(DRAW_CHART_REFUSAL_REASONS, data.refusal);
+    return {
+      chartDrawn: false,
+      reason: known
+        ? DRAW_CHART_REFUSAL_REASONS[data.refusal as ChartRefusal | DrawChartFailure]
+        : DRAW_CHART_GENERIC_REASON,
+      instruction: 'Say in one short sentence that the chart could not be drawn and why. State no figures.',
+    };
+  }
+  const s = data.series;
+  const clampedEnd = s.endDate > today ? (today < s.startDate ? s.startDate : today) : s.endDate;
+  const base = {
+    chartDrawn: true,
+    subjectLabel: s.subjectLabel,
+    appliedGroupBy: s.appliedGroupBy,
+    appliedForm: s.appliedForm,
+    alternatives: s.alternatives,
+    matchedCount: s.matchedCount,
+    startDate: s.startDate,
+    endDate: clampedEnd,
+    fxApproximate: s.fxApproximate,
+    truncated: s.truncated,
+  };
+  if (supportsChartAttachments) {
+    return {
+      ...base,
+      instruction:
+        'The chart is sent as an image right after this message. State no figures; name the period only from startDate/endDate; if alternatives are listed, offer them in one sentence.',
+    };
+  }
+  const noMerchant = s.noMerchantAmount > 0;
+  return {
+    ...base,
+    total: s.total,
+    currency: s.currency,
+    ...(noMerchant ? { noMerchantAmount: s.noMerchantAmount } : {}),
+    instruction:
+      'The chart is shown in the app under this message. Do not list per-item amounts; name the period only from startDate/endDate; if alternatives are listed, offer them in one sentence.' +
+      (noMerchant
+        ? ' Mention that noMerchantAmount of spending has no store and is not in the total.'
+        : ''),
+  };
 }
