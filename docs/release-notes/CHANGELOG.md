@@ -8,6 +8,20 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.49.1 - 2026-12-02
+
+**Receipts and expenses**
+
+- A receipt's automatic split across categories can now be edited on the expense screen, not only
+  deleted: tap the pencil next to the split. Leave a single category and save to remove the split
+  and move the whole expense into that category (ABA-885).
+- Fixed: adding, changing or deleting a receipt item on the expense screen now moves the expense
+  total by that item's price; **Extract items** still never changes the total. Items added by hand
+  or re-extracted from a receipt are now saved to your account too, instead of only on the phone
+  that added them (ABA-886).
+
+---
+
 ## 1.49.0 - 2026-12-01
 
 **Charts from a question**
