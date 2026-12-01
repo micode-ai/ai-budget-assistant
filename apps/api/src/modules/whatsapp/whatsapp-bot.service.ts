@@ -351,6 +351,9 @@ export class WhatsAppBotService {
         return this.statsHandler.handleCallback(payload, userState);
       case 'sg':
         return this.statsHandler.handleGroupCallback(payload, userState);
+      // Ad-hoc chart alternative ("Show as category «X»"); `ca` is the AI chat confirm.
+      case 'cha':
+        return this.statsHandler.handleAltCallback(payload, userState);
       case 'vd':
         return this.handleDigestCallback(payload, userState);
       default:

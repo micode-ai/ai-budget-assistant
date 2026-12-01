@@ -144,6 +144,13 @@ export function shortDate(lang: string, key: string, withYear = false): string {
   }).format(utcDay(key));
 }
 
+/** Seven localized short weekday names, Monday first. */
+export function weekdayLabels(lang: string): string[] {
+  const fmt = new Intl.DateTimeFormat(toIntlLocale(lang), { weekday: 'short', timeZone: 'UTC' });
+  // 2026-11-30 is a Monday.
+  return Array.from({ length: 7 }, (_, i) => fmt.format(utcDay(addDays('2026-11-30', i))));
+}
+
 /** The middle calendar day of a window. */
 export function midpoint(w: { from: string; to: string }): string {
   return addDays(w.from, Math.floor(daysBetween(w.from, w.to) / 2));

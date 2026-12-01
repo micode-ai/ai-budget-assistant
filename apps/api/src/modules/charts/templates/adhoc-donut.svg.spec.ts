@@ -24,6 +24,7 @@ const series: AdhocSeries = {
   truncated: false,
   truncatedLimit: null,
   noMerchantAmount: 0,
+  refundsNotNetted: false,
   matchedCount: null,
   startDate: '2026-11-01',
   endDate: '2026-11-30',
@@ -34,6 +35,30 @@ const kickerOf = (svg: string): string =>
   svg.match(/letter-spacing="[\d.]+">([^<]*)<\/text><text/)![1];
 
 describe('buildAdhocDonutSvg', () => {
+  it('lists item and member names in the legend, with the unnamed fallback and the refunds note', () => {
+    const item: AdhocSeries = {
+      ...series,
+      appliedGroupBy: 'item',
+      refundsNotNetted: true,
+      rows: [
+        { label: 'Milk', amount: 600, pct: 60 },
+        { label: '', amount: 400, pct: 40 },
+      ],
+    };
+    const svg = buildAdhocSvg(item, ctx);
+    expect(svg).toContain('BY ITEM');
+    expect(svg).toContain('Milk');
+    expect(svg).toContain('Unnamed item');
+    expect(svg).toContain('Refunds are not subtracted per item');
+    const member = buildAdhocSvg(
+      { ...series, appliedGroupBy: 'member', rows: [{ label: 'Anna', amount: 700, pct: 70 }, { label: '', amount: 300, pct: 30 }] },
+      ctx
+    );
+    expect(member).toContain('BY MEMBER');
+    expect(member).toContain('Anna');
+    expect(member).toContain('Former member');
+  });
+
   it('draws one slice and one legend row with its pct per row', () => {
     const svg = buildAdhocDonutSvg(series, ctx);
     expect(svg.match(/<path data-slice="\d+"/g)).toHaveLength(3);

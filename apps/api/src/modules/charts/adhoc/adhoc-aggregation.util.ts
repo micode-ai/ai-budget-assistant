@@ -1,6 +1,12 @@
 import { attributeRefund } from '../../../common/utils/refund-netting';
-import { dayKeyOf, groupMerchantTotals } from '../chart-aggregation.util';
-import { mondayOf } from '../chart-period.util';
+import {
+  type ChartExpenseRow,
+  dayKeyOf,
+  groupMerchantTotals,
+  topWithOther,
+  totalsByMember,
+} from '../chart-aggregation.util';
+import { addDays, mondayOf } from '../chart-period.util';
 import type { AdhocGroupBy, AdhocLoaded, AdhocSlice } from './adhoc-chart.types';
 
 export interface AdhocAggregateInput {
@@ -12,6 +18,21 @@ export interface AdhocAggregateInput {
   monthSlots: { start: string; label: string }[];
   /** The user's calendar today: later slots are never drawn. */
   today: string;
+  /** Window bounds (`YYYY-MM-DD`, inclusive): `weekday` decides which weekdays have an elapsed day. */
+  from: string;
+  to: string;
+  /** `weekday` only: seven localized short names, Monday first. */
+  weekdayLabels: string[];
+  /**
+   * `member` only: display name of a CURRENT member (the caller supplies the blank-name fallback);
+   * `undefined` means "not a current member" — departed members and unknown payers (`null`) share
+   * ONE row labelled `formerMemberLabel`.
+   */
+  memberName: (id: string | null) => string | undefined;
+  /** `member` only: label of the departed / unknown payers' row. */
+  formerMemberLabel: string;
+  /** `item` only: label of a line or expense with no name. */
+  unnamedLabel: string;
   parentOf: (id: string) => string | null;
   categoryName: (id: string | null) => string;
   otherLabel: string;
@@ -23,6 +44,8 @@ export interface AdhocAggregate {
   appliedGroupBy: AdhocGroupBy;
   /** Merchant grouping only: spend with no merchant, left out of the rows and the total (else 0). */
   noMerchantAmount: number;
+  /** `item` only: refunds exist in the window and were not netted (a refund cannot be traced to a line). */
+  refundsNotNetted: boolean;
 }
 
 type NameRows = { rows: AdhocSlice[]; total: number; noMerchantAmount: number };
@@ -35,6 +58,7 @@ const EMPTY = (groupBy: AdhocGroupBy): AdhocAggregate => ({
   total: 0,
   appliedGroupBy: groupBy,
   noMerchantAmount: 0,
+  refundsNotNetted: false,
 });
 
 /** Integer percentages of the positive amounts summing to exactly 100 (largest remainder); others 0. */
@@ -159,6 +183,107 @@ function timeRows(
   return { rows: drawn.map((r, i) => ({ ...r, pct: pct[i] })), total };
 }
 
+/**
+ * Gross spend per item: every line keyed on `trim().toLowerCase()` of its label, shown under its most
+ * frequent (trimmed) spelling, ties to the first seen. A null or blank label is the unnamed row.
+ * Refunds are not netted (they cannot be traced to a line).
+ */
+function itemRows(input: AdhocAggregateInput): { rows: AdhocSlice[]; total: number } {
+  const totals = new Map<string | null, number>();
+  const spellings = new Map<string, Map<string, number>>();
+  for (const u of input.loaded.units) {
+    // A unit without lines still counts: one unnamed line of its whole amount.
+    for (const line of u.lines ?? [{ label: null, amount: u.amount }]) {
+      const label = line.label?.trim() || null;
+      const key = label ? label.toLowerCase() : null;
+      totals.set(key, (totals.get(key) ?? 0) + line.amount);
+      if (key !== null && label) {
+        const counts = spellings.get(key) ?? new Map<string, number>();
+        counts.set(label, (counts.get(label) ?? 0) + 1);
+        spellings.set(key, counts);
+      }
+    }
+  }
+  const display = (key: string | null): string => {
+    const counts = key === null ? undefined : spellings.get(key);
+    if (!counts) return input.unnamedLabel;
+    let best = input.unnamedLabel;
+    let bestCount = 0;
+    // Map iteration is insertion order, so a strict `>` keeps the first seen on a tie.
+    for (const [spelling, n] of counts) {
+      if (n > bestCount) {
+        best = spelling;
+        bestCount = n;
+      }
+    }
+    return best;
+  };
+  return pieRows(totals, display, input.otherLabel);
+}
+
+/** Monday-first index (0 = Monday … 6 = Sunday) of a calendar day key. */
+const weekdayIndex = (key: string): number =>
+  (new Date(`${key}T00:00:00.000Z`).getUTCDay() + 6) % 7;
+
+/**
+ * Net spend per weekday over the ELAPSED days of the window (`[from, min(to, today)]`); later days
+ * are never read. Always seven rows, Monday first: a weekday with no elapsed day yet is
+ * `future: true` with amount 0 (drawn as an outline), one with elapsed days but no spend is a real 0.
+ */
+function weekdayRows(input: AdhocAggregateInput): { rows: AdhocSlice[]; total: number } {
+  const { from, today } = input;
+  const end = input.to < today ? input.to : today;
+  const elapsed = new Set<number>();
+  for (let k = from; k <= end && elapsed.size < 7; k = addDays(k, 1)) elapsed.add(weekdayIndex(k));
+
+  const sums = new Array<number>(7).fill(0);
+  const add = (date: Date, amount: number) => {
+    const k = dayKeyOf(date);
+    if (k < from || k > end) return;
+    sums[weekdayIndex(k)] += amount;
+  };
+  for (const u of input.loaded.units) add(u.date, u.amount);
+  for (const f of input.loaded.refunds) add(f.date, -(Number(f.amount) || 0));
+
+  const drawn = sums.map((v, i) => ({
+    label: input.weekdayLabels[i] ?? '',
+    amount: elapsed.has(i) ? round2(v) : 0,
+    future: !elapsed.has(i),
+  }));
+  const total = Math.max(0, round2(drawn.reduce((s, r) => s + r.amount, 0)));
+  if (total <= 0) return { rows: [], total: 0 };
+  const pct = percentages(drawn.map((r) => r.amount));
+  return { rows: drawn.map((r, i) => ({ ...r, pct: pct[i] })), total };
+}
+
+/**
+ * Net spend per payer, `ChartDataService.memberSplit`'s rules: `totalsByMember` (a refund nets against
+ * its original's payer), every payer that is not a current member (departed, unknown) folded into ONE
+ * "Former member" row, ranked by `topWithOther` (top 6 + Other, no small-share fold). The total is the
+ * net sum of all payers clamped once at 0.
+ */
+function memberRows(input: AdhocAggregateInput): { rows: AdhocSlice[]; total: number } {
+  const rows: ChartExpenseRow[] = input.loaded.units.map((u) => ({
+    id: u.expenseId,
+    amount: u.amount,
+    currencyCode: '',
+    date: u.date,
+    categoryId: u.categoryId,
+    userId: u.payerId ?? null,
+  }));
+  const totals = new Map<string | null, number>();
+  for (const [id, v] of totalsByMember(rows, input.loaded.refunds)) {
+    const key = id !== null && input.memberName(id) !== undefined ? id : null;
+    totals.set(key, round2((totals.get(key) ?? 0) + v));
+  }
+  const name = (id: string | null): string =>
+    (id !== null ? input.memberName(id) : undefined) ?? input.formerMemberLabel;
+  const slices = topWithOther(totals, name, input.otherLabel, MAX_SLICES);
+  const total = Math.max(0, round2([...totals.values()].reduce((s, v) => s + v, 0)));
+  if (slices.length === 0 || total <= 0) return { rows: [], total: 0 };
+  return { rows: slices.map((s) => ({ label: s.name, amount: s.amount, pct: s.pct })), total };
+}
+
 const TIME: AdhocGroupBy[] = ['day', 'week', 'month'];
 
 /**
@@ -169,12 +294,32 @@ const TIME: AdhocGroupBy[] = ['day', 'week', 'month'];
  */
 export function aggregateAdhoc(input: AdhocAggregateInput): AdhocAggregate {
   const income = input.loaded.measure === 'income';
-  // Income has no merchant.
-  const groupBy: AdhocGroupBy = income && input.groupBy === 'merchant' ? 'category' : input.groupBy;
+  // Income has no merchant and no receipt lines.
+  const groupBy: AdhocGroupBy =
+    income && (input.groupBy === 'merchant' || input.groupBy === 'item')
+      ? 'category'
+      : input.groupBy;
+  const plain = { noMerchantAmount: 0, refundsNotNetted: false };
 
   if (TIME.includes(groupBy)) {
     const r = timeRows(input.loaded, groupBy as 'day' | 'week' | 'month', input.slots, input.today);
-    return r.rows.length ? { ...r, appliedGroupBy: groupBy, noMerchantAmount: 0 } : EMPTY(groupBy);
+    return r.rows.length ? { ...r, ...plain, appliedGroupBy: groupBy } : EMPTY(groupBy);
+  }
+  // No one-slice regroup for these three: a one-row item/member pie is drawn as bars by the template.
+  if (groupBy === 'item' || groupBy === 'weekday' || groupBy === 'member') {
+    const r =
+      groupBy === 'item'
+        ? itemRows(input)
+        : groupBy === 'weekday'
+          ? weekdayRows(input)
+          : memberRows(input);
+    if (r.rows.length === 0 || r.total <= 0) return EMPTY(groupBy);
+    return {
+      ...r,
+      ...plain,
+      appliedGroupBy: groupBy,
+      refundsNotNetted: groupBy === 'item' && input.loaded.refunds.length > 0,
+    };
   }
 
   const r = nameRows(input, groupBy);
@@ -182,15 +327,15 @@ export function aggregateAdhoc(input: AdhocAggregateInput): AdhocAggregate {
   if (r.rows.length === 1) {
     if (income) {
       const m = timeRows(input.loaded, 'month', input.monthSlots, input.today);
-      if (m.rows.length) return { ...m, appliedGroupBy: 'month', noMerchantAmount: 0 };
+      if (m.rows.length) return { ...m, ...plain, appliedGroupBy: 'month' };
     } else if (groupBy !== 'merchant') {
       // Only when the merchant pie tells the same story: ≥ 2 slices and the same total (no
       // merchantless spend, no refunds — merchant grouping is gross). Otherwise keep the one slice.
       const m = nameRows(input, 'merchant');
       if (m.rows.length >= 2 && Math.abs(m.total - r.total) < 0.01) {
-        return { ...m, appliedGroupBy: 'merchant' };
+        return { ...m, appliedGroupBy: 'merchant', refundsNotNetted: false };
       }
     }
   }
-  return { ...r, appliedGroupBy: groupBy };
+  return { ...r, appliedGroupBy: groupBy, refundsNotNetted: false };
 }

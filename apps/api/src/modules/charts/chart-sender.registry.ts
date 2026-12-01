@@ -13,9 +13,26 @@ export interface ChartPickerButton {
    */
   id: string;
   label: string;
-  kind?: 'type' | 'group' | 'period';
+  /**
+   * `alt`: an ad-hoc chart's "Show as category «X»" button; `id` is the short id of the stored
+   * redraw (`AdhocAlternativesService`), wrapped as `cha:` / `cha--` / `cha_` per channel.
+   */
+  kind?: 'type' | 'group' | 'period' | 'alt';
   /** Group buttons only: this is the group currently shown. */
   selected?: boolean;
+  /** Alt buttons only: the parts of a short title (`«name» (kind)`) for channels with tight limits. */
+  short?: { name: string; kind: string };
+}
+
+/** True for an ad-hoc alternative button (its id is a stored-redraw id, not a picker index). */
+export function isAltButton(b: ChartPickerButton): boolean {
+  return b.kind === 'alt';
+}
+
+/** Shortens a button label to `max` characters, ending in "…" when cut. */
+export function fitButtonLabel(label: string, max: number): string {
+  const chars = Array.from(label);
+  return chars.length <= max ? label : `${chars.slice(0, max - 1).join('')}…`;
 }
 
 /** True for a group button id (`g<gi>:<ti>:<pi>`); type/period ids start with a digit. */

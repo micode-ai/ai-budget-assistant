@@ -8,7 +8,7 @@ export const ADHOC_UNIT_CAP = 1500;
 
 export type AdhocMeasure = 'expense' | 'income';
 export type AdhocSubjectKind = 'auto' | 'project' | 'category' | 'tag' | 'merchant' | 'text';
-export type AdhocGroupBy = 'category' | 'subcategory' | 'merchant' | 'day' | 'week' | 'month';
+export type AdhocGroupBy = 'category' | 'subcategory' | 'merchant' | 'item' | 'weekday' | 'member' | 'day' | 'week' | 'month';
 export type AdhocForm = 'pie' | 'bar' | 'line';
 export type AdhocPeriod =
   | 'this_week'
@@ -34,6 +34,11 @@ export interface AdhocSlice {
   label: string;
   amount: number;
   pct: number;
+  /**
+   * Time groupings: the slot has not started yet (drawn empty, not zero spend); weekday grouping:
+   * this weekday has no elapsed day in the window yet.
+   */
+  future?: boolean;
 }
 
 export type ResolvedKind = 'project' | 'category' | 'tag' | 'merchant' | 'text';
@@ -56,6 +61,8 @@ export interface AdhocSeries {
   truncatedLimit: number | null;
   /** Merchant grouping only: spend with no merchant, left out of the rows and the total (else 0). */
   noMerchantAmount: number;
+  /** Refunds exist in the window but were not netted against the amounts shown. */
+  refundsNotNetted: boolean;
   /** Text subject only. */
   matchedCount: number | null;
   startDate: string;
@@ -113,6 +120,16 @@ export interface AdhocUnit {
   merchant: string | null;
   /** Split-attributed amounts, filtered to the subject (a category subject keeps only its ids). */
   parts: { categoryId: string | null; amount: number }[];
+  /**
+   * `item` grouping only (expenses): the receipt lines behind `amount`, converted. Label is the
+   * line's `canonicalName` (trimmed) else its `description`; an expense without lines is one line
+   * labelled by its description, else merchant, else null (the aggregator localizes "Unnamed").
+   * A category subject scales every line by `inSubjectShare / expenseAmount`; other subjects keep
+   * line amounts as they are (they may not sum to the expense amount — discounts, deposits).
+   */
+  lines?: { label: string | null; amount: number }[];
+  /** `member` grouping only: who paid — `paidByUserId ?? userId` for an expense, `userId` for an income. */
+  payerId?: string | null;
 }
 
 export interface AdhocLoaded {

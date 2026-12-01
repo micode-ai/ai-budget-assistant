@@ -519,6 +519,7 @@ export default {
       matched_other: '{{count}} transactions correspondantes.',
       shareFailed: 'Impossible de partager le graphique. Réessayez.',
       noMerchant: 'Dépenses sans magasin : {{amount}}',
+      refundsNotNetted: 'Les remboursements ne sont pas déduits par article.',
       refusal: {
         no_data: 'Aucune transaction correspondante sur cette période.',
         tier_required: 'Les graphiques depuis le chat sont une fonction Pro.',

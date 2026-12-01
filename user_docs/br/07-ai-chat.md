@@ -280,7 +280,12 @@ Peça ao assistente para desenhar um gráfico e ele monta com os seus próprios 
 - "Quanto gastei no Biedronka, por mês?"
 - "Mostre meus gastos com café por semana em linha"
 - "Gráfico de pizza das minhas receitas por categoria neste ano"
+- "Em que gastei o dinheiro da reforma?" (por item)
+- "Mostre meus gastos por dia da semana"
+- "Quem pagou quanto na nossa conta compartilhada neste mês?" (contas compartilhadas)
 
 No app o gráfico aparece abaixo da resposta com um botão **Compartilhar** que o envia como imagem. No Telegram, WhatsApp e Slack o bot envia o gráfico como imagem depois da resposta. Se várias coisas combinarem com as suas palavras (por exemplo dois projetos), o assistente pergunta qual você quer. Se a palavra não for um projeto, categoria, tag ou loja, o app procura nas descrições e nas linhas dos recibos (isso conta nas suas solicitações de IA).
+
+No Telegram, WhatsApp e Slack, quando as suas palavras servem para várias coisas (por exemplo uma categoria e uma loja), o bot desenha a primeira, e um botão abaixo do gráfico oferece redesenhá-lo para a outra, por exemplo para a categoria com o mesmo nome. O botão só funciona para você e por 24 horas. As três divisões são Pro; por item, os reembolsos não são subtraídos de cada item e o gráfico avisa.
 
 **Free e Pro:** o Free cobre gastos por categoria (ou uma categoria) desta semana ou deste mês. Todo o resto - projetos, tags, lojas, palavras, receitas, outros períodos, divisão por loja ou ao longo do tempo - é Pro. Você pode pedir até 10 gráficos a cada 10 minutos.

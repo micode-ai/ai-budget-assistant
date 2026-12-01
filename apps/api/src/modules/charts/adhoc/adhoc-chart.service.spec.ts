@@ -40,6 +40,10 @@ function loaded(over: Partial<AdhocLoaded> = {}): AdhocLoaded {
   };
 }
 
+const TWO = [
+  { userId: 'u1', user: { name: 'Anna' } },
+  { userId: 'u2', user: { name: 'Bob' } },
+];
 const PROJECT: ResolvedSubject = { kind: 'project', id: 'p1', name: 'Ремонт', alternatives: [] };
 const CATEGORY: ResolvedSubject = { kind: 'category', ids: ['c1'], name: 'Food', alternatives: [] };
 
@@ -47,6 +51,8 @@ function setup(
   over: {
     tier?: string;
     encryptionTier?: number;
+    accountType?: string;
+    members?: { userId: string; user: { name: string | null } }[];
     resolved?: ResolvedSubject;
     cached?: Record<string, unknown>;
     hits?: number;
@@ -63,8 +69,12 @@ function setup(
         .mockResolvedValue({ currencyCode: 'EUR', language: 'en', timezone: 'UTC' }),
     },
     account: {
-      findFirst: jest.fn().mockResolvedValue({ encryptionTier: over.encryptionTier ?? 0 }),
+      findFirst: jest.fn().mockResolvedValue({
+        encryptionTier: over.encryptionTier ?? 0,
+        type: over.accountType ?? 'personal',
+      }),
     },
+    accountMember: { findMany: jest.fn().mockResolvedValue(over.members ?? []) },
     category: {
       findMany: jest.fn().mockResolvedValue([
         { id: 'c1', name: 'Food', parentId: null },
@@ -138,6 +148,11 @@ describe('isFreeSpec', () => {
     expect(isFreeSpec(spec({ measure: 'income' }), { kind: 'none' })).toBe(false);
     expect(isFreeSpec(spec({ groupBy: 'day', form: 'bar' }), { kind: 'none' })).toBe(false);
     expect(isFreeSpec(spec(), { kind: 'text', text: 'x', name: 'x' })).toBe(false);
+  });
+  it('item, weekday and member groupings are never free', () => {
+    for (const groupBy of ['item', 'weekday', 'member'] as const) {
+      expect(isFreeSpec(spec({ groupBy }), { kind: 'none' })).toBe(false);
+    }
   });
 });
 
@@ -234,6 +249,114 @@ describe('AdhocChartService.getSeries — gates', () => {
       expect(r.ok).toBe(true);
     }
   );
+
+  it('encryption tier 1 + item -> encrypted_names', async () => {
+    const t = setup({ encryptionTier: 1 });
+    expect(await t.svc.getSeries('u', 'a', spec({ groupBy: 'item', form: 'bar' }))).toEqual({
+      ok: false,
+      refusal: 'encrypted_names',
+    });
+  });
+
+  it('encryption tier 1 + no subject + weekday -> allowed', async () => {
+    const t = setup({ encryptionTier: 1 });
+    expect((await t.svc.getSeries('u', 'a', spec({ groupBy: 'weekday', form: 'bar' }))).ok).toBe(
+      true
+    );
+  });
+
+  it('encryption tier 1 + subject + weekday -> encrypted_names', async () => {
+    const t = setup({ encryptionTier: 1 });
+    const r = await t.svc.getSeries(
+      'u',
+      'a',
+      spec({ groupBy: 'weekday', form: 'bar', subject: 'x', subjectKind: 'merchant' })
+    );
+    expect(r).toEqual({ ok: false, refusal: 'encrypted_names' });
+  });
+
+  it('encryption tier 1 + no subject + member on a shared account -> allowed', async () => {
+    const t = setup({ encryptionTier: 1, accountType: 'shared', members: TWO });
+    expect((await t.svc.getSeries('u', 'a', spec({ groupBy: 'member', form: 'bar' }))).ok).toBe(
+      true
+    );
+  });
+
+  it.each(['item', 'weekday', 'member'] as const)(
+    'free + %s -> tier_required before the account, the cache and the limiter',
+    async (groupBy) => {
+      const t = setup({ tier: 'free' });
+      expect(await t.svc.getSeries('u', 'a', spec({ groupBy, form: 'bar' }))).toEqual({
+        ok: false,
+        refusal: 'tier_required',
+      });
+      expect(t.prisma.account.findFirst).not.toHaveBeenCalled();
+      expect(t.cache.get).not.toHaveBeenCalled();
+      expect(t.cache.incrementWindow).not.toHaveBeenCalled();
+    }
+  );
+
+  it('member on a personal account -> not_shared before resolve, cache, limiter and loader', async () => {
+    const t = setup({ accountType: 'personal', members: TWO });
+    expect(await t.svc.getSeries('u', 'a', spec({ groupBy: 'member', form: 'bar' }))).toEqual({
+      ok: false,
+      refusal: 'not_shared',
+    });
+    expect(t.resolver.resolve).not.toHaveBeenCalled();
+    expect(t.cache.get).not.toHaveBeenCalled();
+    expect(t.cache.incrementWindow).not.toHaveBeenCalled();
+    expect(t.loader.load).not.toHaveBeenCalled();
+  });
+
+  it('member on a shared account with one member -> not_shared', async () => {
+    const t = setup({ accountType: 'shared', members: [TWO[0]] });
+    expect(await t.svc.getSeries('u', 'a', spec({ groupBy: 'member', form: 'bar' }))).toEqual({
+      ok: false,
+      refusal: 'not_shared',
+    });
+    expect(t.loader.load).not.toHaveBeenCalled();
+  });
+
+  it('member names come from the account members; blank -> Unnamed; non-member -> Former member', async () => {
+    const day = new Date(`${today}T00:00:00.000Z`);
+    const unit = (id: string, payer: string | null, amount: number) => ({
+      expenseId: id,
+      amount,
+      date: day,
+      categoryId: 'c1',
+      merchant: null,
+      parts: [{ categoryId: 'c1', amount }],
+      payerId: payer,
+    });
+    const t = setup({
+      accountType: 'shared',
+      members: [
+        { userId: 'u1', user: { name: '  Anna ' } },
+        { userId: 'u2', user: { name: '  ' } },
+      ],
+      load: loaded({
+        units: [unit('e1', 'u1', 50), unit('e2', 'u2', 30), unit('e3', 'gone', 20)] as any,
+      }),
+    });
+    const r = await t.svc.getSeries('u', 'a', spec({ groupBy: 'member', form: 'bar' }));
+    expect(t.prisma.accountMember.findMany).toHaveBeenCalledWith({
+      where: { accountId: 'a' },
+      select: { userId: true, user: { select: { name: true } } },
+    });
+    if (!r.ok) throw new Error(JSON.stringify(r));
+    expect(r.series.rows.map((x) => x.label).sort()).toEqual(['Anna', 'Former member', 'Unnamed']);
+  });
+
+  it('carries refundsNotNetted from the aggregation to the series', async () => {
+    const t = setup({
+      load: loaded({
+        refunds: [{ expenseId: 'e1', amount: 5, date: new Date(`${today}T00:00:00.000Z`) }] as any,
+      }),
+    });
+    const r = await t.svc.getSeries('u', 'a', spec({ groupBy: 'item', form: 'bar' }));
+    if (!r.ok) throw new Error(JSON.stringify(r));
+    expect(r.series.refundsNotNetted).toBe(true);
+  });
 
   it('income + merchant subject -> no_data before the cache and the limiter', async () => {
     const t = setup({
@@ -395,7 +518,11 @@ describe('AdhocChartService.getSeries — data and cache', () => {
 describe('AdhocChartService — time grouping coarsening', () => {
   it('this_year + day -> appliedGroupBy week, at most 53 slots', async () => {
     const t = setup();
-    const r = await t.svc.getSeries('u', 'a', spec({ groupBy: 'day', form: 'bar', period: 'this_year' }));
+    const r = await t.svc.getSeries(
+      'u',
+      'a',
+      spec({ groupBy: 'day', form: 'bar', period: 'this_year' })
+    );
     if (!r.ok || !('series' in r)) throw new Error('expected series');
     expect(r.series.appliedGroupBy).toBe('week');
     expect(r.series.rows.length).toBeLessThanOrEqual(53);
@@ -405,7 +532,11 @@ describe('AdhocChartService — time grouping coarsening', () => {
   it('all_time over six years + week -> appliedGroupBy month', async () => {
     const earliest = `${Number(today.slice(0, 4)) - 6}-01-15`;
     const t = setup({ load: loaded({ earliest }) });
-    const r = await t.svc.getSeries('u', 'a', spec({ groupBy: 'week', form: 'bar', period: 'all_time' }));
+    const r = await t.svc.getSeries(
+      'u',
+      'a',
+      spec({ groupBy: 'week', form: 'bar', period: 'all_time' })
+    );
     if (!r.ok || !('series' in r)) throw new Error('expected series');
     expect(r.series.appliedGroupBy).toBe('month');
     expect(r.series.rows.length).toBeGreaterThan(60);
@@ -447,6 +578,34 @@ describe('AdhocChartService.getPng', () => {
     expect(t.render.renderPng).not.toHaveBeenCalled();
   });
 
+  it('returns the series alternatives, fresh and from the cached PNG entry', async () => {
+    const alternatives = [{ kind: 'category' as const, name: 'Ремонт' }];
+    const resolved = { kind: 'project' as const, id: 'p1', name: 'Ремонт', alternatives };
+    const first = setup({ resolved });
+    const r1 = await first.svc.getPng('u', 'a', spec({ subject: 'ремонт' }));
+    if (!r1.ok || !('png' in r1)) throw new Error('expected png');
+    expect(r1.alternatives).toEqual(alternatives);
+    const pngEntry = first.cache.set.mock.calls.find(([k]) => String(k).endsWith(':png'))!;
+    const t = setup({ resolved, cached: { [pngEntry[0] as string]: pngEntry[1] } });
+    const r2 = await t.svc.getPng('u', 'a', spec({ subject: 'ремонт' }));
+    if (!r2.ok || !('png' in r2)) throw new Error('expected png');
+    expect(r2.alternatives).toEqual(alternatives);
+    expect(t.render.renderPng).not.toHaveBeenCalled();
+  });
+
+  it('a PNG entry cached before alternatives falls back to the cached series', async () => {
+    const alternatives = [{ kind: 'category' as const, name: 'Ремонт' }];
+    const resolved = { kind: 'project' as const, id: 'p1', name: 'Ремонт', alternatives };
+    const first = setup({ resolved });
+    await first.svc.getSeries('u', 'a', spec({ subject: 'ремонт' }));
+    const [key, value] = first.cache.set.mock.calls[0];
+    const legacyPng = JSON.stringify({ png: PNG.toString('base64'), caption: 'c' });
+    const t = setup({ resolved, cached: { [key as string]: value, [`${key}:png`]: legacyPng } });
+    const r = await t.svc.getPng('u', 'a', spec({ subject: 'ремонт' }));
+    if (!r.ok || !('png' in r)) throw new Error('expected png');
+    expect(r.alternatives).toEqual(alternatives);
+  });
+
   it('uncached -> computes and renders on one rate-limit hit', async () => {
     const t = setup();
     const r = await t.svc.getPng('u', 'a', spec());
@@ -464,6 +623,21 @@ describe('AdhocChartService.getPng', () => {
     if (!r.ok || !('png' in r)) throw new Error('expected png');
     expect(r.caption).toContain('12 purchases');
     expect(r.caption).toContain('Based on the latest 1500');
+  });
+
+  it('caption carries the refunds-not-netted note on an item chart with refunds', async () => {
+    const t = setup({
+      load: loaded({
+        refunds: [{ expenseId: 'e1', amount: 5, date: new Date(`${today}T00:00:00.000Z`) }] as any,
+      }),
+    });
+    const r = await t.svc.getPng('u', 'a', spec({ groupBy: 'item', form: 'bar' }));
+    if (!r.ok || !('png' in r)) throw new Error('expected png');
+    expect(r.caption).toContain('Refunds are not subtracted per item');
+    expect(Array.from(r.caption).length).toBeLessThanOrEqual(200);
+    const plain = await setup().svc.getPng('u', 'a', spec({ groupBy: 'item', form: 'bar' }));
+    if (!plain.ok || !('png' in plain)) throw new Error('expected png');
+    expect(plain.caption).not.toContain('Refunds are not subtracted');
   });
 
   it('caption names the cap that actually hit: the row cap on a text subject', async () => {

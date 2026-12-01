@@ -75,6 +75,26 @@ export class StatsHandler {
     await this.render(ctx, req, false, gi);
   }
 
+  /**
+   * `id` is the part after `cha:`: an ad-hoc chart's alternative button. The tapping user comes
+   * from the bot link; the account only from the stored redraw (checked against that user).
+   */
+  async handleAltCallback(ctx: BotContext, id: string): Promise<void> {
+    await ctx.answerCbQuery().catch(() => undefined);
+    if (!ctx.userState) {
+      await ctx.reply(t('linkFirst', ctx.from?.language_code), HTML);
+      return;
+    }
+    const { userId, language, telegramUserId } = ctx.userState;
+    await this.delivery.deliverAlternative(
+      'telegram',
+      String(ctx.chat?.id ?? telegramUserId),
+      id,
+      userId,
+      language
+    );
+  }
+
   private async render(ctx: BotContext, req: ChartRequest, edit: boolean, groupIdx?: number): Promise<void> {
     const { userId, accountId, language } = ctx.userState!;
     try {

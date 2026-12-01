@@ -25,6 +25,7 @@ const series: AdhocSeries = {
   truncated: false,
   truncatedLimit: null,
   noMerchantAmount: 0,
+  refundsNotNetted: false,
   matchedCount: 4,
   startDate: '2026-11-01',
   endDate: '2026-11-30',

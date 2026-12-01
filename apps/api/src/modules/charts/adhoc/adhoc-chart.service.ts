@@ -7,7 +7,7 @@ import { BudgetsService } from '../../budgets/budgets.service';
 import { ChartRenderService } from '../chart-render.service';
 import { money, validCustom } from '../charts.service';
 import { chartLabel, ChartLabelKey } from '../chart-labels';
-import { periodTitle, slotsOf, todayKey } from '../chart-period.util';
+import { periodTitle, slotsOf, todayKey, weekdayLabels } from '../chart-period.util';
 import { buildAdhocSvg } from '../templates/adhoc';
 import type { ChartRefusal } from '../chart-types';
 import { ChartSubjectResolver } from './chart-subject.resolver';
@@ -20,6 +20,7 @@ import {
   AdhocForm,
   AdhocOutcome,
   AdhocSeries,
+  Alt,
   ResolvedSubject,
 } from './adhoc-chart.types';
 
@@ -33,6 +34,11 @@ const ALL_TIME_FROM = '2000-01-01';
 const FREE_GROUPINGS: AdhocChartSpec['groupBy'][] = ['category', 'subcategory'];
 const FREE_PERIODS: AdhocChartSpec['period'][] = ['this_week', 'this_month'];
 const TIME_GROUPINGS: AdhocChartSpec['groupBy'][] = ['day', 'week', 'month'];
+/** Groupings that name no encrypted field, so a tier-1 account may chart them (without a subject). */
+const PLAIN_GROUPINGS: AdhocChartSpec['groupBy'][] = [...TIME_GROUPINGS, 'weekday', 'member'];
+const SHARED_ACCOUNT_TYPES = new Set(['shared', 'business', 'trip']);
+
+type MemberRow = { userId: string; user?: { name?: string | null } | null };
 
 const SUBJECT_KEY = {
   project: 'adhocSubjectProject',
@@ -44,7 +50,8 @@ const SUBJECT_KEY = {
 
 type Refused = Exclude<AdhocOutcome, { ok: true }>;
 type Named = Exclude<ResolvedSubject, { kind: 'none' | 'ambiguous' }>;
-type PngOutcome = { ok: true; png: Buffer; caption: string } | Refused;
+/** `alternatives` are the series' other readings of the subject (bot buttons redraw under them). */
+type PngOutcome = { ok: true; png: Buffer; caption: string; alternatives: Alt[] } | Refused;
 
 interface Prepared {
   key: string;
@@ -54,6 +61,8 @@ interface Prepared {
   resolved: Exclude<ResolvedSubject, { kind: 'ambiguous' }>;
   /** The request already paid its one rate-limit hit (for the semantic-subject model call). */
   hitTaken: boolean;
+  /** The account's members; loaded only for a `member` grouping. */
+  members: MemberRow[];
 }
 
 const refuse = (refusal: ChartRefusal): { ok: false; refusal: ChartRefusal } => ({
@@ -145,8 +154,16 @@ export class AdhocChartService {
     const hitPng = await this.cache.get<string>(pngKey);
     if (hitPng) {
       try {
-        const parsed = JSON.parse(hitPng) as { png: string; caption: string };
-        return { ok: true, png: Buffer.from(parsed.png, 'base64'), caption: parsed.caption };
+        const parsed = JSON.parse(hitPng) as { png: string; caption: string; alternatives?: Alt[] };
+        // An entry written before alternatives were cached falls back to the cached series.
+        const alternatives =
+          parsed.alternatives ?? (await this.readSeries(prep.key))?.alternatives ?? [];
+        return {
+          ok: true,
+          png: Buffer.from(parsed.png, 'base64'),
+          caption: parsed.caption,
+          alternatives,
+        };
       } catch {
         this.logger.warn(`Discarding unreadable adhoc chart PNG cache entry ${pngKey}`);
       }
@@ -173,10 +190,10 @@ export class AdhocChartService {
     const caption = this.captionFor(series, prep.lang);
     await this.cache.set(
       pngKey,
-      JSON.stringify({ png: png.toString('base64'), caption }),
+      JSON.stringify({ png: png.toString('base64'), caption, alternatives: series.alternatives }),
       CACHE_TTL_SEC
     );
-    return { ok: true, png, caption };
+    return { ok: true, png, caption, alternatives: series.alternatives };
   }
 
   /** Every gate that runs before the cache, plus the cache key. Returns a refusal/clarification or the context. */
@@ -195,13 +212,31 @@ export class AdhocChartService {
         where: { id: userId },
         select: { currencyCode: true, language: true, timezone: true },
       }),
-      this.prisma.account.findFirst({ where: { id: accountId }, select: { encryptionTier: true } }),
+      this.prisma.account.findFirst({
+        where: { id: accountId },
+        select: { encryptionTier: true, type: true },
+      }),
     ]);
     if (!user || !account) return refuse('no_data');
 
     if (account.encryptionTier >= 2) return refuse('encrypted_full');
-    if (account.encryptionTier === 1 && !(!spec.subject && TIME_GROUPINGS.includes(spec.groupBy))) {
+    if (
+      account.encryptionTier === 1 &&
+      !(!spec.subject && PLAIN_GROUPINGS.includes(spec.groupBy))
+    ) {
       return refuse('encrypted_names');
+    }
+
+    // A one-bar member chart says nothing: refuse before the resolver, the cache and the limiter.
+    let members: MemberRow[] = [];
+    if (spec.groupBy === 'member') {
+      members = await this.prisma.accountMember.findMany({
+        where: { accountId },
+        select: { userId: true, user: { select: { name: true } } },
+      });
+      if (!SHARED_ACCOUNT_TYPES.has(account.type) || members.length < 2) {
+        return refuse('not_shared');
+      }
     }
 
     // The semantic-subject model call (a semantic-cache miss only) is metered when it happens: it
@@ -245,6 +280,7 @@ export class AdhocChartService {
       timezone: user.timezone,
       resolved,
       hitTaken,
+      members,
     };
   }
 
@@ -275,11 +311,17 @@ export class AdhocChartService {
     spec: AdhocChartSpec,
     prep: Prepared
   ): Promise<Exclude<AdhocOutcome, { needsClarification: true }>> {
-    const { currency, lang, timezone, resolved } = prep;
+    const { currency, lang, timezone, resolved, members } = prep;
     const now = new Date();
     const today = todayKey(now, timezone);
     const anchor = await this.budgets.getAccountAnchorDay(accountId);
-    const base = { accountId, currency, measure: spec.measure, subject: resolved };
+    const base = {
+      accountId,
+      currency,
+      measure: spec.measure,
+      subject: resolved,
+      groupBy: spec.groupBy,
+    };
 
     let window: ReturnType<typeof adhocWindow>;
     let loaded;
@@ -295,6 +337,14 @@ export class AdhocChartService {
 
     const categories = await this.loadCategoryIndex(accountId);
     const unnamed = chartLabel(lang, 'unnamed');
+    // Same rule as ChartDataService.memberSplit: a current member with a blank name gets a neutral
+    // fallback; a non-member or missing payer is undefined (-> the one "Former member" row).
+    const memberNames = new Map(
+      members.map((m) => [
+        m.userId,
+        String(m.user?.name ?? '').trim() || chartLabel(lang, 'unnamedDebt'),
+      ])
+    );
     const agg = aggregateAdhoc({
       loaded,
       // A time grouping uses the window's bucket: adhocWindow coarsens one with too many slots.
@@ -302,6 +352,12 @@ export class AdhocChartService {
       slots: slotsOf(lang, window),
       monthSlots: slotsOf(lang, { from: window.from, to: window.to, bucket: 'month' }),
       today,
+      from: window.from,
+      to: window.to,
+      weekdayLabels: weekdayLabels(lang),
+      memberName: (id) => (id === null ? undefined : memberNames.get(id)),
+      formerMemberLabel: chartLabel(lang, 'unnamedMember'),
+      unnamedLabel: spec.groupBy === 'item' ? chartLabel(lang, 'unnamedItem') : unnamed,
       parentOf: (id) => categories.get(id)?.parentId ?? null,
       categoryName: (id) => (id === null ? unnamed : (categories.get(id)?.name ?? unnamed)),
       otherLabel: chartLabel(lang, 'other'),
@@ -338,6 +394,7 @@ export class AdhocChartService {
       truncated: loaded.truncated,
       truncatedLimit: loaded.truncatedLimit,
       noMerchantAmount: agg.noMerchantAmount,
+      refundsNotNetted: agg.refundsNotNetted,
       matchedCount: loaded.matchedCount,
       startDate: window.from,
       endDate: window.to,
@@ -358,6 +415,7 @@ export class AdhocChartService {
       const n = series.truncatedLimit ?? ADHOC_ROW_CAP;
       parts.push(chartLabel(lang, 'adhocTruncated', { n: String(n) }));
     }
+    if (series.refundsNotNetted) parts.push(chartLabel(lang, 'adhocRefundsNotNetted'));
     // Cut by code points so an emoji at the boundary is never split into a lone surrogate.
     return Array.from(parts.join(' · ')).slice(0, CAPTION_MAX).join('');
   }

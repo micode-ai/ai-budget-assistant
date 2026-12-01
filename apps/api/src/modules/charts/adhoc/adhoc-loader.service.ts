@@ -15,7 +15,13 @@ import {
   loadRefundsInRange,
 } from '../../../common/utils/refund-netting';
 import { ChartExpenseRow, ChartRefundRow, convertRows, dayKeyOf } from '../chart-aggregation.util';
-import type { AdhocLoaded, AdhocMeasure, AdhocUnit, ResolvedSubject } from './adhoc-chart.types';
+import type {
+  AdhocGroupBy,
+  AdhocLoaded,
+  AdhocMeasure,
+  AdhocUnit,
+  ResolvedSubject,
+} from './adhoc-chart.types';
 import { ADHOC_ROW_CAP, ADHOC_UNIT_CAP } from './adhoc-chart.types';
 
 export interface AdhocLoadInput {
@@ -23,6 +29,8 @@ export interface AdhocLoadInput {
   currency: string;
   measure: AdhocMeasure;
   subject: ResolvedSubject;
+  /** Decides the extra columns read: receipt lines for `item`, payers for `member`, nothing else. */
+  groupBy: AdhocGroupBy;
   /** Calendar day keys, inclusive. */
   from: string;
   to: string;
@@ -32,6 +40,28 @@ const utcDate = (key: string): Date => new Date(`${key}T00:00:00.000Z`);
 const round2 = (n: number): number => Math.round(n * 100) / 100;
 
 type Part = AdhocUnit['parts'][number];
+type Line = NonNullable<AdhocUnit['lines']>[number];
+
+const ITEMS_SELECT = {
+  where: { isDeleted: false },
+  select: { description: true, canonicalName: true, totalPrice: true, categoryId: true },
+} as const;
+const PAYER_SELECT = { userId: true, paidByUserId: true } as const;
+
+const nonBlank = (v: unknown): string | null =>
+  typeof v === 'string' && v.trim() !== '' ? v.trim() : null;
+
+/** A receipt line's label: `canonicalName` (trimmed, non-empty), else its `description`. */
+const lineLabel = (it: { canonicalName?: unknown; description?: unknown }): string | null =>
+  nonBlank(it.canonicalName) ?? nonBlank(it.description);
+
+/** The one line of an expense without receipt lines: description, else merchant, else null. */
+const expenseLabel = (e: { description?: unknown; merchant?: unknown }): string | null =>
+  nonBlank(e.description) ?? nonBlank(e.merchant);
+
+/** Who paid an expense: `paidByUserId ?? userId` (as `ChartDataService.loadRange(withUser)`). */
+const expensePayer = (e: { paidByUserId?: string | null; userId?: string | null }) =>
+  e.paidByUserId ?? e.userId ?? null;
 
 function earliestOf(units: AdhocUnit[]): string | null {
   let min: string | null = null;
@@ -129,6 +159,8 @@ export class AdhocLoaderService {
               : {};
     // Merchant subjects are gross (the by-merchant rule); none/project/tag/category net refunds.
     const netsRefunds = subject.kind !== 'merchant';
+    const withLines = input.groupBy === 'item';
+    const withPayer = input.groupBy === 'member';
 
     const [raw, rawRefunds] = await Promise.all([
       this.prisma.expense.findMany({
@@ -144,6 +176,8 @@ export class AdhocLoaderService {
             where: { isDeleted: false },
             select: { categoryId: true, amount: true },
           },
+          ...(withLines ? { description: true, items: ITEMS_SELECT } : {}),
+          ...(withPayer ? PAYER_SELECT : {}),
         },
         orderBy: { date: 'desc' },
         take: ADHOC_ROW_CAP + 1,
@@ -166,6 +200,7 @@ export class AdhocLoaderService {
         amount: Number(s.amount),
       })),
     }));
+    const rawById = new Map<string, any>(kept.map((r) => [r.id as string, r]));
     const loadedIds = new Set(rows.map((r) => r.id));
     // Every refund in the window nets, as in the bot charts (a category subject scopes it to its own
     // categories below, whatever month the original is in). A project/tag link cannot be read off a
@@ -187,6 +222,8 @@ export class AdhocLoaderService {
             categoryId: s.categoryId,
             amount: Number(s.amount),
           })),
+          // The member chart's payer on a refund original (`ChartExpenseRow.userId`, as loadRange).
+          ...(withPayer ? { userId: expensePayer(f.refundOfExpense) } : {}),
         },
       }));
 
@@ -204,13 +241,27 @@ export class AdhocLoaderService {
         .filter(keepPart)
         .map((p) => ({ categoryId: p.categoryId ?? null, amount: p.amount }));
       if (parts.length === 0) continue;
+      const share = parts.reduce((s, p) => s + p.amount, 0);
+      const src = rawById.get(r.id);
       units.push({
         expenseId: r.id,
-        amount: round2(parts.reduce((s, p) => s + p.amount, 0)),
+        amount: round2(share),
         date: r.date,
         categoryId: r.categoryId,
         merchant: r.merchant ?? null,
         parts,
+        ...(withLines
+          ? {
+              lines: this.expenseLines(src, {
+                // Rows without a rate were dropped by convertRows, so this is always known.
+                rate: unitRate(src.currencyCode, input.currency, rates) ?? 1,
+                inSubject,
+                share,
+                expenseAmount: r.amount,
+              }),
+            }
+          : {}),
+        ...(withPayer ? { payerId: expensePayer(src) } : {}),
       });
     }
 
@@ -253,11 +304,55 @@ export class AdhocLoaderService {
   }
 
   /**
+   * The receipt lines behind one expense unit, each converted with the expense's own rate. Not
+   * rounded here (the aggregator rounds its sums). No lines -> one line of `share`, labelled by the
+   * expense.
+   *
+   * The lines are scaled so an expense's lines add up to what it counts for elsewhere in the chart
+   * (lines rarely sum to the paid amount: discounts, deposits, OCR misses):
+   * - without a category subject (none / project / tag / merchant): to what was paid, every line
+   *   scaled by `paid / Σlines`;
+   * - with one, never more than the in-subject share: when every line has its own `categoryId`
+   *   (the receipt auto-split, ABA-398) only the lines in the subject's categories, scaled so they
+   *   sum to the share — a food line on a renovation receipt is never drawn as a renovation
+   *   purchase; otherwise (or when those lines sum to 0 or less) every line, scaled by
+   *   `share / Σlines`.
+   * When the lines sum to 0 or less there is nothing to scale against: without a subject they are
+   * kept as they are, with one they are scaled by `share / expenseAmount`.
+   */
+  private expenseLines(
+    e: { items?: any[] | null; description?: unknown; merchant?: unknown },
+    o: { rate: number; inSubject: Set<string> | null; share: number; expenseAmount: number }
+  ): Line[] {
+    const items = (e.items ?? []).filter((it) => it != null);
+    if (items.length === 0) return [{ label: expenseLabel(e), amount: o.share }];
+    const all = items.map((it) => ({
+      label: lineLabel(it),
+      amount: applyUnitRate(Number(it.totalPrice) || 0, o.rate),
+      categoryId: (it.categoryId ?? null) as string | null,
+    }));
+    const scaled = (list: typeof all, scale: number): Line[] =>
+      list.map((l) => ({ label: l.label, amount: l.amount * scale }));
+    const allSum = all.reduce((s, l) => s + l.amount, 0);
+    if (!o.inSubject) return scaled(all, allSum > 0 ? o.expenseAmount / allSum : 1);
+    const subjectIds = o.inSubject;
+    if (all.every((l) => l.categoryId !== null)) {
+      const kept = all.filter((l) => subjectIds.has(l.categoryId as string));
+      const keptSum = kept.reduce((s, l) => s + l.amount, 0);
+      if (keptSum > 0) return scaled(kept, o.share / keptSum);
+    }
+    if (allSum > 0) return scaled(all, o.share / allSum);
+    return scaled(all, o.expenseAmount !== 0 ? o.share / o.expenseAmount : 0);
+  }
+
+  /**
    * Text subject: every expense in the window flattened into search units (an itemised receipt
    * becomes one unit per line), searched semantically. A matched line counts only its own price and
    * takes its expense's category. No refunds: a refund cannot be traced to a line.
    */
   private async loadExpenseText(input: AdhocLoadInput, text: string): Promise<AdhocLoaded> {
+    const withLines = input.groupBy === 'item';
+    const withPayer = input.groupBy === 'member';
     const raw: any[] = await this.prisma.expense.findMany({
       where: this.expenseBaseWhere(input),
       select: {
@@ -277,6 +372,7 @@ export class AdhocLoaderService {
           where: { isDeleted: false },
           select: { id: true, description: true, canonicalName: true, totalPrice: true },
         },
+        ...(withPayer ? PAYER_SELECT : {}),
       },
       orderBy: { date: 'desc' },
       take: ADHOC_ROW_CAP + 1,
@@ -296,6 +392,9 @@ export class AdhocLoaderService {
       return true;
     });
     const byId = new Map(priced.map((r) => [r.id as string, r]));
+    const itemById = new Map<string, any>(
+      priced.flatMap((r) => (r.items ?? []).map((it: any) => [it.id as string, it] as const))
+    );
 
     const units = buildSearchUnits(
       priced.map((r) => ({
@@ -349,6 +448,18 @@ export class AdhocLoaderService {
         categoryId,
         merchant: e.merchant ?? null,
         parts,
+        // A unit here is already one line (a matched receipt line, or an expense without lines).
+        ...(withLines
+          ? {
+              lines: [
+                {
+                  label: u.isItem ? lineLabel(itemById.get(u.id) ?? {}) : expenseLabel(e),
+                  amount: u.amount,
+                },
+              ],
+            }
+          : {}),
+        ...(withPayer ? { payerId: expensePayer(e) } : {}),
       });
     }
 
@@ -384,6 +495,7 @@ export class AdhocLoaderService {
         date: true,
         categoryId: true,
         description: true,
+        ...(input.groupBy === 'member' ? { userId: true } : {}),
       },
       orderBy: { date: 'desc' },
       take: ADHOC_ROW_CAP + 1,
@@ -396,6 +508,7 @@ export class AdhocLoaderService {
       date: r.date as Date,
       categoryId: (r.categoryId ?? null) as string | null,
       description: (r.description ?? null) as string | null,
+      ...(input.groupBy === 'member' ? { payerId: (r.userId ?? null) as string | null } : {}),
     }));
     const rates = await this.rates(input.currency, mapped);
     const c = convertRows(mapped, input.currency, rates);
@@ -407,6 +520,7 @@ export class AdhocLoaderService {
     amount: number;
     date: Date;
     categoryId: string | null;
+    payerId?: string | null;
   }): AdhocUnit {
     return {
       expenseId: r.id,
@@ -415,6 +529,8 @@ export class AdhocLoaderService {
       categoryId: r.categoryId,
       merchant: null,
       parts: [{ categoryId: r.categoryId, amount: r.amount }],
+      // Read only for `member`: an income's payer is the user who logged it.
+      ...('payerId' in r ? { payerId: r.payerId ?? null } : {}),
     };
   }
 

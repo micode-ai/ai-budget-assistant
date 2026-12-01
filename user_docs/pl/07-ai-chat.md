@@ -265,7 +265,12 @@ Poproś asystenta o wykres, a zbuduje go z Twoich danych. Liczby zawsze oblicza 
 - „Ile wydałem w Biedronce, miesiąc po miesiącu?"
 - „Pokaż wydatki na kawę tydzień po tygodniu jako wykres liniowy"
 - „Wykres kołowy moich przychodów według kategorii w tym roku"
+- „Na co poszły pieniądze na remont?” (według pozycji)
+- „Pokaż wydatki według dni tygodnia”
+- „Kto ile zapłacił na naszym wspólnym koncie w tym miesiącu?” (konta wspólne)
 
 W aplikacji wykres pojawia się pod odpowiedzią z przyciskiem **Udostępnij**, który wysyła go jako obraz. W Telegramie, WhatsAppie i Slacku bot wysyła wykres jako obraz po swojej odpowiedzi. Jeśli do Twoich słów pasuje kilka rzeczy (np. dwa projekty), asystent zapyta, o którą chodzi. Jeśli słowo nie jest projektem, kategorią, tagiem ani sklepem, aplikacja przeszuka opisy i pozycje z paragonów (liczy się to do limitu zapytań AI).
+
+W Telegramie, WhatsAppie i Slacku, gdy Twoje słowa pasują do kilku rzeczy naraz (np. kategorii i sklepu), bot rysuje pierwszą, a przycisk pod wykresem proponuje narysować go dla drugiej, np. dla kategorii o tej samej nazwie. Przycisk działa tylko dla Ciebie i przez 24 godziny. Wszystkie trzy podziały to Pro; przy podziale na pozycje zwroty nie są odejmowane od pojedynczych pozycji, a wykres o tym informuje.
 
 **Free i Pro:** w planie Free są wydatki według kategorii (lub jednej kategorii) za ten tydzień lub ten miesiąc. Reszta - projekty, tagi, sklepy, słowa, przychody, inne okresy, podział na sklepy lub w czasie - to Pro. Możesz poprosić o maksymalnie 10 wykresów na 10 minut.

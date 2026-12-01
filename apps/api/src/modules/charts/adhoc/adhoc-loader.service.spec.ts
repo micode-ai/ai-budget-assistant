@@ -37,7 +37,13 @@ function setup(
   return { prisma, filter, svc };
 }
 
-const base = { accountId: 'acc1', currency: 'PLN', from: '2026-11-01', to: '2026-11-30' };
+const base = {
+  accountId: 'acc1',
+  currency: 'PLN',
+  from: '2026-11-01',
+  to: '2026-11-30',
+  groupBy: 'category' as const,
+};
 const project: ResolvedSubject = { kind: 'project', id: 'p1', name: 'Ремонт', alternatives: [] };
 
 describe('AdhocLoaderService', () => {
@@ -341,5 +347,522 @@ describe('AdhocLoaderService', () => {
     ]);
     expect(r.units.map((u) => u.expenseId)).toEqual(['in1']);
     expect(r.matchedCount).toBe(1);
+  });
+
+  describe('groupBy item: receipt lines', () => {
+    const remont: ResolvedSubject = {
+      kind: 'category',
+      ids: ['remont'],
+      name: 'Ремонт',
+      alternatives: [],
+    };
+    const splitReceipt = (over: Record<string, unknown> = {}) =>
+      expense('e1', {
+        amount: 800,
+        categoryId: 'home',
+        description: 'Castorama',
+        categorySplits: [
+          { categoryId: 'remont', amount: 300 },
+          { categoryId: 'food', amount: 500 },
+        ],
+        items: [
+          { id: 'i1', description: 'FARBA BIALA 10L', canonicalName: ' Farba ', totalPrice: 600 },
+          { id: 'i2', description: 'Pędzel', canonicalName: '  ', totalPrice: 200 },
+        ],
+        ...over,
+      });
+
+    it('category subject: an 800 receipt with 300 in the subject -> lines scaled by 300/800 summing to 300', async () => {
+      const { prisma, svc } = setup({ expenses: [splitReceipt()] });
+      const r = await svc.load({ ...base, groupBy: 'item', measure: 'expense', subject: remont });
+      expect(prisma.expense.findMany.mock.calls[0][0].select.items).toEqual({
+        where: { isDeleted: false },
+        select: { description: true, canonicalName: true, totalPrice: true, categoryId: true },
+      });
+      expect(r.units).toHaveLength(1);
+      expect(r.units[0].amount).toBe(300);
+      expect(r.units[0].lines).toEqual([
+        { label: 'Farba', amount: 225 },
+        { label: 'Pędzel', amount: 75 },
+      ]);
+      const sum = r.units[0].lines!.reduce((s, l) => s + l.amount, 0);
+      expect(sum).toBe(300);
+    });
+
+    it('lines with their own categories: only the in-subject lines, scaled to the share', async () => {
+      const { svc } = setup({
+        expenses: [
+          splitReceipt({
+            amount: 350,
+            categorySplits: [
+              { categoryId: 'remont', amount: 300 },
+              { categoryId: 'food', amount: 50 },
+            ],
+            items: [
+              {
+                id: 'i1',
+                description: 'Farba',
+                canonicalName: null,
+                totalPrice: 300,
+                categoryId: 'remont',
+              },
+              {
+                id: 'i2',
+                description: 'Mleko',
+                canonicalName: null,
+                totalPrice: 50,
+                categoryId: 'food',
+              },
+            ],
+          }),
+        ],
+      });
+      const r = await svc.load({ ...base, groupBy: 'item', measure: 'expense', subject: remont });
+      expect(r.units[0].amount).toBe(300);
+      expect(r.units[0].lines).toEqual([{ label: 'Farba', amount: 300 }]);
+    });
+
+    it('a line without a category -> proportional scaling of every line', async () => {
+      const { svc } = setup({
+        expenses: [
+          splitReceipt({
+            items: [
+              {
+                id: 'i1',
+                description: 'Farba',
+                canonicalName: null,
+                totalPrice: 600,
+                categoryId: 'remont',
+              },
+              {
+                id: 'i2',
+                description: 'Pędzel',
+                canonicalName: null,
+                totalPrice: 200,
+                categoryId: null,
+              },
+            ],
+          }),
+        ],
+      });
+      const r = await svc.load({ ...base, groupBy: 'item', measure: 'expense', subject: remont });
+      expect(r.units[0].lines).toEqual([
+        { label: 'Farba', amount: 225 },
+        { label: 'Pędzel', amount: 75 },
+      ]);
+    });
+
+    it('categorised lines with nothing in the subject (sum 0) -> proportional fallback', async () => {
+      const { svc } = setup({
+        expenses: [
+          splitReceipt({
+            items: [
+              {
+                id: 'i1',
+                description: 'Farba',
+                canonicalName: null,
+                totalPrice: 600,
+                categoryId: 'food',
+              },
+              {
+                id: 'i2',
+                description: 'Pędzel',
+                canonicalName: null,
+                totalPrice: 200,
+                categoryId: 'food',
+              },
+            ],
+          }),
+        ],
+      });
+      const r = await svc.load({ ...base, groupBy: 'item', measure: 'expense', subject: remont });
+      expect(r.units[0].lines).toEqual([
+        { label: 'Farba', amount: 225 },
+        { label: 'Pędzel', amount: 75 },
+      ]);
+    });
+
+    it('a zero-amount expense scales its lines to 0 (no division by zero)', async () => {
+      const { svc } = setup({
+        expenses: [
+          expense('e1', {
+            amount: 0,
+            categoryId: 'remont',
+            items: [
+              {
+                id: 'i1',
+                description: 'Gratis',
+                canonicalName: null,
+                totalPrice: 10,
+                categoryId: null,
+              },
+            ],
+          }),
+        ],
+      });
+      const r = await svc.load({ ...base, groupBy: 'item', measure: 'expense', subject: remont });
+      expect(r.units[0].lines).toEqual([{ label: 'Gratis', amount: 0 }]);
+    });
+
+    it('lines are converted with the expense rate, then scaled', async () => {
+      const { svc } = setup({
+        expenses: [
+          splitReceipt({
+            currencyCode: 'EUR',
+            amount: 200,
+            categorySplits: [
+              { categoryId: 'remont', amount: 75 },
+              { categoryId: 'food', amount: 125 },
+            ],
+            items: [
+              { id: 'i1', description: 'Farba', canonicalName: null, totalPrice: 150 },
+              { id: 'i2', description: 'Pędzel', canonicalName: null, totalPrice: 50 },
+            ],
+          }),
+        ],
+      });
+      const r = await svc.load({ ...base, groupBy: 'item', measure: 'expense', subject: remont });
+      // EUR rate 0.25 -> 4 PLN per EUR: 200 EUR = 800 PLN, 75 EUR = 300 PLN in the subject.
+      expect(r.units[0].amount).toBe(300);
+      expect(r.units[0].lines).toEqual([
+        { label: 'Farba', amount: 225 },
+        { label: 'Pędzel', amount: 75 },
+      ]);
+    });
+
+    it('project subject: lines scaled so they add up to what was paid (90 receipt, lines 100)', async () => {
+      const { svc } = setup({
+        expenses: [
+          expense('e1', {
+            amount: 90,
+            items: [
+              { id: 'i1', description: 'Mleko', canonicalName: null, totalPrice: 60 },
+              { id: 'i2', description: 'Ser', canonicalName: null, totalPrice: 40 },
+            ],
+          }),
+        ],
+      });
+      const r = await svc.load({ ...base, groupBy: 'item', measure: 'expense', subject: project });
+      expect(r.units[0].lines).toEqual([
+        { label: 'Mleko', amount: 54 },
+        { label: 'Ser', amount: 36 },
+      ]);
+    });
+
+    const overReceipt = (over: Record<string, unknown> = {}) =>
+      splitReceipt({
+        items: [
+          { id: 'i1', description: 'Farba', canonicalName: null, totalPrice: 600 },
+          { id: 'i2', description: 'Pędzel', canonicalName: null, totalPrice: 250 },
+        ],
+        ...over,
+      });
+    const sumOf = (lines: { amount: number }[] | undefined) =>
+      Math.round(lines!.reduce((s, l) => s + l.amount, 0) * 100) / 100;
+
+    it('category subject: an 800 receipt whose lines sum to 850, share 300 -> lines sum to 300', async () => {
+      const { svc } = setup({ expenses: [overReceipt()] });
+      const r = await svc.load({ ...base, groupBy: 'item', measure: 'expense', subject: remont });
+      expect(r.units[0].amount).toBe(300);
+      expect(sumOf(r.units[0].lines)).toBe(300);
+    });
+
+    it('no subject: an 800 receipt whose lines sum to 850 -> lines sum to 800 (what was paid)', async () => {
+      const { svc } = setup({ expenses: [overReceipt()] });
+      const r = await svc.load({
+        ...base,
+        groupBy: 'item',
+        measure: 'expense',
+        subject: { kind: 'none' },
+      });
+      expect(r.units[0].amount).toBe(800);
+      expect(sumOf(r.units[0].lines)).toBe(800);
+    });
+
+    it('no subject, lines summing to 0 or less -> lines kept as they are', async () => {
+      const { svc } = setup({
+        expenses: [
+          expense('e1', {
+            amount: 50,
+            items: [
+              { id: 'i1', description: 'Zwrot', canonicalName: null, totalPrice: -10 },
+              { id: 'i2', description: 'Kaucja', canonicalName: null, totalPrice: 5 },
+            ],
+          }),
+        ],
+      });
+      const r = await svc.load({
+        ...base,
+        groupBy: 'item',
+        measure: 'expense',
+        subject: { kind: 'none' },
+      });
+      expect(r.units[0].lines).toEqual([
+        { label: 'Zwrot', amount: -10 },
+        { label: 'Kaucja', amount: 5 },
+      ]);
+    });
+
+    it('categorised lines whose in-subject lines sum negative -> proportional fallback', async () => {
+      const { svc } = setup({
+        expenses: [
+          splitReceipt({
+            items: [
+              {
+                id: 'i1',
+                description: 'Rabat',
+                canonicalName: null,
+                totalPrice: -40,
+                categoryId: 'remont',
+              },
+              {
+                id: 'i2',
+                description: 'Farba',
+                canonicalName: null,
+                totalPrice: 600,
+                categoryId: 'food',
+              },
+              {
+                id: 'i3',
+                description: 'Pędzel',
+                canonicalName: null,
+                totalPrice: 240,
+                categoryId: 'food',
+              },
+            ],
+          }),
+        ],
+      });
+      const r = await svc.load({ ...base, groupBy: 'item', measure: 'expense', subject: remont });
+      // Kept lines sum -40 -> not drawn as the share; every line scaled by 300/800.
+      expect(r.units[0].lines).toEqual([
+        { label: 'Rabat', amount: -15 },
+        { label: 'Farba', amount: 225 },
+        { label: 'Pędzel', amount: 90 },
+      ]);
+      expect(sumOf(r.units[0].lines)).toBe(300);
+    });
+
+    it('an expense without lines -> one line labelled by description, else merchant, else null', async () => {
+      const { svc } = setup({
+        expenses: [
+          expense('e1', { description: 'Taxi', merchant: 'Bolt' }),
+          expense('e2', { description: '  ', merchant: 'Bolt' }),
+          expense('e3', { description: null, merchant: null }),
+        ],
+      });
+      const r = await svc.load({ ...base, groupBy: 'item', measure: 'expense', subject: project });
+      expect(r.units.map((u) => u.lines)).toEqual([
+        [{ label: 'Taxi', amount: 100 }],
+        [{ label: 'Bolt', amount: 100 }],
+        [{ label: null, amount: 100 }],
+      ]);
+    });
+
+    it('category subject without lines: the one line is the in-subject share', async () => {
+      const { svc } = setup({ expenses: [splitReceipt({ items: [] })] });
+      const r = await svc.load({ ...base, groupBy: 'item', measure: 'expense', subject: remont });
+      expect(r.units[0].lines).toEqual([{ label: 'Castorama', amount: 300 }]);
+    });
+
+    it('text subject: a matched line is its own single line', async () => {
+      const receipt = expense('r1', {
+        amount: 150,
+        description: 'Zakupy',
+        items: [
+          { id: 'i1', description: 'Piwo Żywiec', canonicalName: 'Piwo', totalPrice: 49.9 },
+          { id: 'i2', description: 'Chleb', canonicalName: null, totalPrice: 100.1 },
+        ],
+      });
+      const { svc } = setup({
+        expenses: [receipt, expense('e2', { description: 'Piwo w barze' })],
+        matched: ['i1', 'e2'],
+      });
+      const r = await svc.load({
+        ...base,
+        groupBy: 'item',
+        measure: 'expense',
+        subject: { kind: 'text', text: 'пиво', name: 'пиво' },
+      });
+      expect(r.units.map((u) => u.lines)).toEqual([
+        [{ label: 'Piwo', amount: 49.9 }],
+        [{ label: 'Piwo w barze', amount: 100 }],
+      ]);
+    });
+  });
+
+  describe('groupBy member: payers', () => {
+    it('expense payerId = paidByUserId ?? userId; refund original likewise', async () => {
+      const { prisma, svc } = setup({
+        expenses: [
+          expense('e1', { userId: 'u1', paidByUserId: 'u2' }),
+          expense('e2', { userId: 'u1', paidByUserId: null }),
+        ],
+        refunds: [
+          {
+            amount: 30,
+            currencyCode: 'PLN',
+            date: d('2026-11-12'),
+            refundOfExpense: {
+              id: 'old',
+              amount: 100,
+              userId: 'u3',
+              paidByUserId: 'u4',
+              categoryId: 'food',
+              categorySplits: [],
+            },
+          },
+          {
+            amount: 20,
+            currencyCode: 'PLN',
+            date: d('2026-11-13'),
+            refundOfExpense: {
+              id: 'old2',
+              amount: 100,
+              userId: 'u3',
+              paidByUserId: null,
+              categoryId: 'food',
+              categorySplits: [],
+            },
+          },
+        ],
+      });
+      const r = await svc.load({
+        ...base,
+        groupBy: 'member',
+        measure: 'expense',
+        subject: { kind: 'none' },
+      });
+      const select = prisma.expense.findMany.mock.calls[0][0].select;
+      expect(select).toMatchObject({ userId: true, paidByUserId: true });
+      expect(select.items).toBeUndefined();
+      expect(r.units.map((u) => u.payerId)).toEqual(['u2', 'u1']);
+      expect(r.refunds.map((f) => f.refundOfExpense?.userId)).toEqual(['u4', 'u3']);
+    });
+
+    it('a category subject keeps the refund original payer through the share rewrite', async () => {
+      const { svc } = setup({
+        refunds: [
+          {
+            amount: 30,
+            currencyCode: 'PLN',
+            date: d('2026-11-12'),
+            refundOfExpense: {
+              id: 'old',
+              amount: 100,
+              userId: 'u3',
+              paidByUserId: 'u4',
+              categoryId: 'remont',
+              categorySplits: [],
+            },
+          },
+        ],
+      });
+      const r = await svc.load({
+        ...base,
+        groupBy: 'member',
+        measure: 'expense',
+        subject: { kind: 'category', ids: ['remont'], name: 'Ремонт', alternatives: [] },
+      });
+      expect(r.refunds[0].refundOfExpense?.userId).toBe('u4');
+    });
+
+    it('text subject carries the payer', async () => {
+      const { prisma, svc } = setup({
+        expenses: [expense('e1', { userId: 'u1', paidByUserId: 'u2' })],
+        matched: ['e1'],
+      });
+      const r = await svc.load({
+        ...base,
+        groupBy: 'member',
+        measure: 'expense',
+        subject: { kind: 'text', text: 'x', name: 'x' },
+      });
+      expect(prisma.expense.findMany.mock.calls[0][0].select).toMatchObject({
+        userId: true,
+        paidByUserId: true,
+      });
+      expect(r.units[0].payerId).toBe('u2');
+    });
+
+    it('income payerId = userId (plain and text subject)', async () => {
+      const incomes = [
+        {
+          id: 'in1',
+          amount: 1000,
+          currencyCode: 'PLN',
+          date: d('2026-11-05'),
+          categoryId: 'salary',
+          description: 'Salary',
+          userId: 'u7',
+        },
+      ];
+      const a = setup({ incomes });
+      const r = await a.svc.load({
+        ...base,
+        groupBy: 'member',
+        measure: 'income',
+        subject: { kind: 'none' },
+      });
+      expect(a.prisma.income.findMany.mock.calls[0][0].select.userId).toBe(true);
+      expect(r.units[0].payerId).toBe('u7');
+
+      const b = setup({ incomes, matched: ['in1'] });
+      const t = await b.svc.load({
+        ...base,
+        groupBy: 'member',
+        measure: 'income',
+        subject: { kind: 'text', text: 'x', name: 'x' },
+      });
+      expect(t.units[0].payerId).toBe('u7');
+    });
+  });
+
+  it.each(['category', 'subcategory', 'merchant', 'weekday', 'day', 'week', 'month'] as const)(
+    'groupBy %s selects no items or payer columns and carries no lines/payerId',
+    async (groupBy) => {
+      const { prisma, svc } = setup({
+        expenses: [
+          expense('e1', {
+            userId: 'u1',
+            items: [{ id: 'i1', description: 'x', canonicalName: null, totalPrice: 100 }],
+          }),
+        ],
+        incomes: [
+          {
+            id: 'in1',
+            amount: 10,
+            currencyCode: 'PLN',
+            date: d('2026-11-05'),
+            categoryId: null,
+            userId: 'u1',
+          },
+        ],
+      });
+      const e = await svc.load({ ...base, groupBy, measure: 'expense', subject: project });
+      const select = prisma.expense.findMany.mock.calls[0][0].select;
+      expect(select.items).toBeUndefined();
+      expect(select.userId).toBeUndefined();
+      expect(select.paidByUserId).toBeUndefined();
+      expect(e.units[0]).not.toHaveProperty('lines');
+      expect(e.units[0]).not.toHaveProperty('payerId');
+
+      const i = await svc.load({ ...base, groupBy, measure: 'income', subject: project });
+      const incomeSelect = prisma.income.findMany.mock.calls.at(-1)![0].select;
+      expect(incomeSelect.userId).toBeUndefined();
+      expect(i.units[0]).not.toHaveProperty('payerId');
+    }
+  );
+
+  it('text subject with a non-member grouping selects no payer columns', async () => {
+    const { prisma, svc } = setup();
+    await svc.load({
+      ...base,
+      measure: 'expense',
+      subject: { kind: 'text', text: 'x', name: 'x' },
+    });
+    const select = prisma.expense.findMany.mock.calls[0][0].select;
+    expect(select.userId).toBeUndefined();
+    expect(select.paidByUserId).toBeUndefined();
   });
 });

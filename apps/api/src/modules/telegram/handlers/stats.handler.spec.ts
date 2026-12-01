@@ -1,6 +1,8 @@
 import { ChartDeliveryService } from '../../charts/chart-delivery.service';
 import { ChartSenderRegistry } from '../../charts/chart-sender.registry';
 import { StatsHandler } from './stats.handler';
+import { AdhocAlternativesService } from '../../charts/adhoc/adhoc-alternatives.service';
+import { toTelegramKeyboard } from '../charts/telegram-keyboard';
 import { t } from '../helpers/i18n';
 import { refusalMessage } from '../../../common/bot-i18n/shared-messages';
 
@@ -24,7 +26,7 @@ function makeCtx(over: { userState?: any; data?: string } = {}) {
 function make(outcome: any = { ok: true, png, caption: 'cap' }, tier = 'free') {
   const charts = { getChart: jest.fn().mockResolvedValue(outcome) };
   const subs = { getOrCreateSubscription: jest.fn().mockResolvedValue({ tier }) };
-  return { handler: new StatsHandler(new ChartDeliveryService(charts as never, new ChartSenderRegistry(), subs as never, {} as never)), charts, subs };
+  return { handler: new StatsHandler(new ChartDeliveryService(charts as never, new ChartSenderRegistry(), subs as never, {} as never, {} as never)), charts, subs };
 }
 
 describe('StatsHandler', () => {
@@ -188,5 +190,106 @@ describe('StatsHandler', () => {
     await handler.handleGroupCallback(ctx, '9:0:0');
     expect(ctx.editMessageReplyMarkup).not.toHaveBeenCalled();
     expect(charts.getChart).not.toHaveBeenCalled();
+  });
+});
+
+describe('StatsHandler ad-hoc alternative buttons (cha:)', () => {
+  const spec: any = { measure: 'expense', subject: 'ремонт', subjectKind: 'auto', groupBy: 'category', form: 'pie', period: 'this_month' };
+
+  function makeAlt(member = true) {
+    const store = new Map<string, unknown>();
+    const cache = {
+      setIfAbsent: jest.fn(async (k: string) => (store.has(k) ? false : (store.set(k, 1), true))),
+      set: jest.fn(async (k: string, v: unknown) => void store.set(k, JSON.parse(JSON.stringify(v)))),
+      get: jest.fn(async (k: string) => store.get(k) ?? null),
+    };
+    const prisma = { accountMember: { findUnique: jest.fn().mockResolvedValue(member ? { id: 'm' } : null) } };
+    const alternatives = new AdhocAlternativesService(cache as never, prisma as never);
+    const adhoc = {
+      getPng: jest.fn().mockResolvedValue({
+        ok: true,
+        png,
+        caption: 'cap',
+        alternatives: [{ kind: 'category', name: 'Ремонт' }],
+      }),
+    };
+    // Mirrors TelegramChartSender: the keyboard the photo would carry.
+    const sent: { target: string; keyboard?: ReturnType<typeof toTelegramKeyboard>; text?: string }[] = [];
+    const registry = new ChartSenderRegistry();
+    registry.register({
+      channel: 'telegram',
+      sendChart: async (target: string, _png: Buffer, _c: string, buttons: any) =>
+        void sent.push({ target, keyboard: toTelegramKeyboard(buttons) }),
+      sendText: async (target: string, text: string) => void sent.push({ target, text }),
+    });
+    const delivery = new ChartDeliveryService({} as never, registry, {} as never, adhoc as never, alternatives);
+    return { handler: new StatsHandler(delivery), delivery, adhoc, sent };
+  }
+
+  it('a chart with alternatives carries a cha:<id> button within 64 bytes', async () => {
+    const { delivery, sent } = makeAlt();
+    await delivery.deliverAdhoc('telegram', '777', 'u1', 'a1', spec, 'en');
+    const [button] = sent[0].keyboard!.inline_keyboard.flat();
+    expect(button.text).toBe('Show as category «Ремонт»');
+    expect(button.callback_data).toMatch(/^cha:[0-9a-f]{16}$/);
+    expect(Buffer.byteLength(button.callback_data)).toBeLessThanOrEqual(64);
+  });
+
+  it('no alternatives -> no buttons', async () => {
+    const { delivery, adhoc, sent } = makeAlt();
+    adhoc.getPng.mockResolvedValueOnce({ ok: true, png, caption: 'cap', alternatives: [] });
+    await delivery.deliverAdhoc('telegram', '777', 'u1', 'a1', spec, 'en');
+    expect(sent[0].keyboard!.inline_keyboard).toEqual([]);
+  });
+
+  it("a tap redraws the user's own word with subjectKind forced to the alternative, on the stored account", async () => {
+    const { handler, delivery, adhoc, sent } = makeAlt();
+    await delivery.deliverAdhoc('telegram', '777', 'u1', 'a1', spec, 'en');
+    const data = sent[0].keyboard!.inline_keyboard[0][0].callback_data;
+    const ctx: any = { ...makeCtx(), chat: { id: 777 } };
+    await handler.handleAltCallback(ctx, data.slice('cha:'.length));
+    expect(ctx.answerCbQuery).toHaveBeenCalled();
+    expect(adhoc.getPng).toHaveBeenLastCalledWith('u1', 'a1', {
+      ...spec,
+      subjectKind: 'category',
+    });
+    expect(sent).toHaveLength(2);
+    expect(sent[1].target).toBe('777');
+  });
+
+  it("another user's tap answers with the expired text and never calls getPng", async () => {
+    const { handler, delivery, adhoc, sent } = makeAlt();
+    await delivery.deliverAdhoc('telegram', '777', 'u1', 'a1', spec, 'en');
+    const data = sent[0].keyboard!.inline_keyboard[0][0].callback_data;
+    adhoc.getPng.mockClear();
+    const ctx: any = {
+      ...makeCtx({ userState: { userId: 'u2', accountId: 'a1', language: 'en', telegramUserId: 'tg2' } }),
+      chat: { id: 777 },
+    };
+    await handler.handleAltCallback(ctx, data.slice('cha:'.length));
+    expect(adhoc.getPng).not.toHaveBeenCalled();
+    expect(sent[1]).toEqual({ target: '777', text: expect.stringContaining('expired') });
+  });
+
+  it('an expired id answers with the expired text', async () => {
+    const { handler, adhoc, sent } = makeAlt();
+    const ctx: any = { ...makeCtx(), chat: { id: 777 } };
+    await handler.handleAltCallback(ctx, 'abcd1234abcd1234');
+    expect(adhoc.getPng).not.toHaveBeenCalled();
+    expect(sent).toEqual([{ target: '777', text: expect.stringContaining('expired') }]);
+  });
+
+  it('an unlinked tap asks to link first', async () => {
+    const { handler, adhoc } = makeAlt();
+    const ctx: any = makeCtx({ userState: undefined });
+    await handler.handleAltCallback(ctx, 'abcd1234abcd1234');
+    expect(ctx.reply).toHaveBeenCalledWith(t('linkFirst', 'en'), expect.anything());
+    expect(adhoc.getPng).not.toHaveBeenCalled();
+  });
+
+  it('the keyboard shortens a long alternative label', () => {
+    const kb = toTelegramKeyboard([[{ id: 'abcd1234', label: 'x'.repeat(100), kind: 'alt' }]]);
+    expect(Array.from(kb.inline_keyboard[0][0].text)).toHaveLength(64);
+    expect(kb.inline_keyboard[0][0].text.endsWith('…')).toBe(true);
   });
 });

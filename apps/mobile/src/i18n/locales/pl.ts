@@ -527,6 +527,7 @@ export default {
       matched_other: 'Dopasowano {{count}} transakcji.',
       shareFailed: 'Nie udało się udostępnić wykresu. Spróbuj ponownie.',
       noMerchant: 'Wydatki bez sklepu: {{amount}}',
+      refundsNotNetted: 'Zwroty nie są odejmowane od pozycji.',
       refusal: {
         no_data: 'Brak pasujących transakcji w tym okresie.',
         tier_required: 'Wykresy z czatu to funkcja Pro.',

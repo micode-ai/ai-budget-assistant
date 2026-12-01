@@ -51,8 +51,13 @@ export type ChartLabelKey =
   | 'adhocBy_day'
   | 'adhocBy_week'
   | 'adhocBy_month'
+  | 'adhocBy_item'
+  | 'adhocBy_weekday'
+  | 'adhocBy_member'
   | 'adhocTruncated'
-  | 'adhocMatched';
+  | 'adhocMatched'
+  | 'adhocRefundsNotNetted'
+  | 'unnamedItem';
 
 type Labels = Record<ChartLabelKey, string>;
 
@@ -108,8 +113,13 @@ const LABELS: Record<string, Labels> = {
     adhocBy_day: 'by day',
     adhocBy_week: 'by week',
     adhocBy_month: 'by month',
+    adhocBy_item: 'by item',
+    adhocBy_weekday: 'by weekday',
+    adhocBy_member: 'by member',
     adhocTruncated: 'Based on the latest {{n}}',
     adhocMatched: '{{n}} purchases',
+    adhocRefundsNotNetted: 'Refunds are not subtracted per item',
+    unnamedItem: 'Unnamed item',
   },
   de: {
     avgPerDay: 'Ø {{amount}}/Tag',
@@ -162,8 +172,13 @@ const LABELS: Record<string, Labels> = {
     adhocBy_day: 'nach Tag',
     adhocBy_week: 'nach Woche',
     adhocBy_month: 'nach Monat',
+    adhocBy_item: 'nach Artikel',
+    adhocBy_weekday: 'nach Wochentag',
+    adhocBy_member: 'nach Mitglied',
     adhocTruncated: 'Basierend auf den letzten {{n}}',
     adhocMatched: '{{n}} Einkäufe',
+    adhocRefundsNotNetted: 'Erstattungen werden nicht je Artikel abgezogen',
+    unnamedItem: 'Artikel ohne Namen',
   },
   es: {
     avgPerDay: 'prom. {{amount}}/día',
@@ -216,8 +231,13 @@ const LABELS: Record<string, Labels> = {
     adhocBy_day: 'por día',
     adhocBy_week: 'por semana',
     adhocBy_month: 'por mes',
+    adhocBy_item: 'por artículo',
+    adhocBy_weekday: 'por día de la semana',
+    adhocBy_member: 'por miembro',
     adhocTruncated: 'Según los últimos {{n}}',
     adhocMatched: '{{n}} compras',
+    adhocRefundsNotNetted: 'Los reembolsos no se restan por artículo',
+    unnamedItem: 'Artículo sin nombre',
   },
   fr: {
     avgPerDay: 'moy. {{amount}}/jour',
@@ -270,8 +290,13 @@ const LABELS: Record<string, Labels> = {
     adhocBy_day: 'par jour',
     adhocBy_week: 'par semaine',
     adhocBy_month: 'par mois',
+    adhocBy_item: 'par article',
+    adhocBy_weekday: 'par jour de la semaine',
+    adhocBy_member: 'par membre',
     adhocTruncated: 'D’après les {{n}} derniers',
     adhocMatched: '{{n}} achats',
+    adhocRefundsNotNetted: 'Les remboursements ne sont pas déduits par article',
+    unnamedItem: 'Article sans nom',
   },
   pl: {
     avgPerDay: 'śr. {{amount}}/dzień',
@@ -324,8 +349,13 @@ const LABELS: Record<string, Labels> = {
     adhocBy_day: 'wg dni',
     adhocBy_week: 'wg tygodni',
     adhocBy_month: 'wg miesięcy',
+    adhocBy_item: 'wg pozycji',
+    adhocBy_weekday: 'wg dni tygodnia',
+    adhocBy_member: 'wg członków',
     adhocTruncated: 'Na podstawie ostatnich {{n}}',
     adhocMatched: 'Zakupów: {{n}}',
+    adhocRefundsNotNetted: 'Zwroty nie są odejmowane od pozycji',
+    unnamedItem: 'Pozycja bez nazwy',
   },
   ru: {
     avgPerDay: 'ср. {{amount}}/день',
@@ -378,8 +408,13 @@ const LABELS: Record<string, Labels> = {
     adhocBy_day: 'по дням',
     adhocBy_week: 'по неделям',
     adhocBy_month: 'по месяцам',
+    adhocBy_item: 'по позициям',
+    adhocBy_weekday: 'по дням недели',
+    adhocBy_member: 'по участникам',
     adhocTruncated: 'По последним {{n}}',
     adhocMatched: 'Покупок: {{n}}',
+    adhocRefundsNotNetted: 'Возвраты не вычитаются по позициям',
+    unnamedItem: 'Позиция без названия',
   },
   ua: {
     avgPerDay: 'сер. {{amount}}/день',
@@ -432,8 +467,13 @@ const LABELS: Record<string, Labels> = {
     adhocBy_day: 'за днями',
     adhocBy_week: 'за тижнями',
     adhocBy_month: 'за місяцями',
+    adhocBy_item: 'за позиціями',
+    adhocBy_weekday: 'за днями тижня',
+    adhocBy_member: 'за учасниками',
     adhocTruncated: 'За останніми {{n}}',
     adhocMatched: 'Покупок: {{n}}',
+    adhocRefundsNotNetted: 'Повернення не віднімаються за позиціями',
+    unnamedItem: 'Позиція без назви',
   },
   be: {
     avgPerDay: 'сяр. {{amount}}/дзень',
@@ -486,8 +526,13 @@ const LABELS: Record<string, Labels> = {
     adhocBy_day: 'па днях',
     adhocBy_week: 'па тыднях',
     adhocBy_month: 'па месяцах',
+    adhocBy_item: 'па пазіцыях',
+    adhocBy_weekday: 'па днях тыдня',
+    adhocBy_member: 'па ўдзельніках',
     adhocTruncated: 'Па апошніх {{n}}',
     adhocMatched: 'Пакупак: {{n}}',
+    adhocRefundsNotNetted: 'Вяртанні не адымаюцца па пазіцыях',
+    unnamedItem: 'Пазіцыя без назвы',
   },
   nl: {
     avgPerDay: 'gem. {{amount}}/dag',
@@ -540,8 +585,13 @@ const LABELS: Record<string, Labels> = {
     adhocBy_day: 'per dag',
     adhocBy_week: 'per week',
     adhocBy_month: 'per maand',
+    adhocBy_item: 'per artikel',
+    adhocBy_weekday: 'per weekdag',
+    adhocBy_member: 'per lid',
     adhocTruncated: 'Op basis van de laatste {{n}}',
     adhocMatched: '{{n}} aankopen',
+    adhocRefundsNotNetted: 'Terugbetalingen worden niet per artikel afgetrokken',
+    unnamedItem: 'Artikel zonder naam',
   },
   pt: {
     avgPerDay: 'méd. {{amount}}/dia',
@@ -594,8 +644,13 @@ const LABELS: Record<string, Labels> = {
     adhocBy_day: 'por dia',
     adhocBy_week: 'por semana',
     adhocBy_month: 'por mês',
+    adhocBy_item: 'por artigo',
+    adhocBy_weekday: 'por dia da semana',
+    adhocBy_member: 'por membro',
     adhocTruncated: 'Com base nos últimos {{n}}',
     adhocMatched: '{{n}} compras',
+    adhocRefundsNotNetted: 'Os reembolsos não são subtraídos por artigo',
+    unnamedItem: 'Artigo sem nome',
   },
   br: {
     avgPerDay: 'méd. {{amount}}/dia',
@@ -648,8 +703,13 @@ const LABELS: Record<string, Labels> = {
     adhocBy_day: 'por dia',
     adhocBy_week: 'por semana',
     adhocBy_month: 'por mês',
+    adhocBy_item: 'por item',
+    adhocBy_weekday: 'por dia da semana',
+    adhocBy_member: 'por membro',
     adhocTruncated: 'Com base nos últimos {{n}}',
     adhocMatched: '{{n}} compras',
+    adhocRefundsNotNetted: 'Os reembolsos não são subtraídos por item',
+    unnamedItem: 'Item sem nome',
   },
 };
 

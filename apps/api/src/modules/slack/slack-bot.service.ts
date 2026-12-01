@@ -215,6 +215,8 @@ export class SlackBotService {
     // Chart picker ids are `st_<typeIdx>_<periodIdx>` (no ':' separator).
     if (/^st_\d+_\d+$/.test(actionId)) return this.statsHandler.handleCallback(actionId.slice(3), userState);
     if (/^sg_\d+_\d+_\d+$/.test(actionId)) return this.statsHandler.handleGroupCallback(actionId.slice(3), userState);
+    // Ad-hoc chart alternative: `cha_<id>` (`ca:` is the AI chat confirm).
+    if (/^cha_[0-9a-f]{16}$/.test(actionId)) return this.statsHandler.handleAltCallback(actionId.slice(4), userState);
     const sepIdx = actionId.indexOf(':');
     if (sepIdx < 0) {
       this.logger.warn(`Callback id missing ':' separator: ${actionId}`);

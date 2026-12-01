@@ -18,7 +18,7 @@ describe('stats command parsing and help', () => {
 import { WhatsAppBotService } from './whatsapp-bot.service';
 
 function build() {
-  const statsHandler = { handle: jest.fn().mockResolvedValue(undefined), handleCallback: jest.fn().mockResolvedValue(undefined) };
+  const statsHandler = { handle: jest.fn().mockResolvedValue(undefined), handleCallback: jest.fn().mockResolvedValue(undefined), handleAltCallback: jest.fn().mockResolvedValue(undefined) };
   const link = {
     userId: 'u', defaultAccountId: 'a', accountRole: 'editor', conversationId: null,
     user: { currencyCode: 'USD', language: 'en' },
@@ -33,7 +33,9 @@ function build() {
     { set: jest.fn().mockResolvedValue('OK') } as never, unused as never, unused as never,
     statsHandler as never,
   );
-  return { service, statsHandler };
+  const chatHandler = { handleConfirmCallback: jest.fn() };
+  (service as unknown as { chatHandler: unknown }).chatHandler = chatHandler;
+  return { service, statsHandler, chatHandler };
 }
 
 function body(msg: any) {
@@ -51,5 +53,12 @@ describe('stats routing', () => {
     const { service, statsHandler } = build();
     await service.handleUpdate(body({ type: 'interactive', interactive: { type: 'list_reply', list_reply: { id: 'st--t--2--1', title: 'x' } } }));
     expect(statsHandler.handleCallback).toHaveBeenCalledWith('t--2--1', expect.objectContaining({ userId: 'u' }));
+  });
+
+  it('button reply cha--<id> reaches handleAltCallback, not the AI confirm', async () => {
+    const { service, statsHandler, chatHandler } = build();
+    await service.handleUpdate(body({ type: 'interactive', interactive: { type: 'button_reply', button_reply: { id: 'cha--abcd1234abcd1234', title: 'x' } } }));
+    expect(statsHandler.handleAltCallback).toHaveBeenCalledWith('abcd1234abcd1234', expect.objectContaining({ userId: 'u' }));
+    expect(chatHandler.handleConfirmCallback).not.toHaveBeenCalled();
   });
 });

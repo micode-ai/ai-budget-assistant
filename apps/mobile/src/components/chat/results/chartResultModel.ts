@@ -42,8 +42,13 @@ export function drawChartFailureCode(
 
 /** One point per server row, in the server's order. The amounts are the server's, never recomputed. */
 export function chartPoints(series: AdhocSeries): ChartDataPoint[] {
-  return series.rows.map((r) => ({ label: r.label, value: r.amount }));
+  // A weekday with no elapsed day yet is value 0 in a muted colour: not data, never a "no spending" bar.
+  return series.rows.map((r) =>
+    r.future ? { label: r.label, value: r.amount, color: FUTURE_BAR_COLOR } : { label: r.label, value: r.amount },
+  );
 }
+
+const FUTURE_BAR_COLOR = 'rgba(148, 163, 184, 0.3)';
 
 /** Same plain format `CategoryBreakdownResult` uses for amounts. */
 export function formatChartAmount(value: number, currency: string): string {
@@ -57,6 +62,8 @@ export interface ChartNotes {
   matched: number | null;
   /** Merchant grouping: spend with no store, left out of the rows and the total; null when none. */
   noMerchant: number | null;
+  /** Item grouping: refunds exist in the window and are not subtracted per item. */
+  refundsNotNetted: boolean;
 }
 
 export function chartNotes(series: AdhocSeries): ChartNotes {
@@ -65,6 +72,7 @@ export function chartNotes(series: AdhocSeries): ChartNotes {
     truncated: series.truncated ? (series.truncatedLimit ?? null) : null,
     matched: series.matchedCount != null && series.matchedCount > 0 ? series.matchedCount : null,
     noMerchant: series.noMerchantAmount > 0 ? series.noMerchantAmount : null,
+    refundsNotNetted: series.refundsNotNetted === true,
   };
 }
 

@@ -240,7 +240,7 @@ export interface ChatReceiptAttachment {
 /** Mirrors of apps/api charts/adhoc/adhoc-chart.types.ts (the API keeps its own copy). */
 export type AdhocMeasure = 'expense' | 'income';
 export type AdhocSubjectKind = 'auto' | 'project' | 'category' | 'tag' | 'merchant' | 'text';
-export type AdhocGroupBy = 'category' | 'subcategory' | 'merchant' | 'day' | 'week' | 'month';
+export type AdhocGroupBy = 'category' | 'subcategory' | 'merchant' | 'item' | 'weekday' | 'member' | 'day' | 'week' | 'month';
 export type AdhocForm = 'pie' | 'bar' | 'line';
 export type AdhocPeriod =
   | 'this_week'
@@ -266,6 +266,11 @@ export interface AdhocSlice {
   label: string;
   amount: number;
   pct: number;
+  /**
+   * Time groupings: the slot has not started yet (drawn empty, not zero spend); weekday grouping:
+   * this weekday has no elapsed day in the window yet.
+   */
+  future?: boolean;
 }
 
 export type AdhocResolvedKind = 'project' | 'category' | 'tag' | 'merchant' | 'text';
@@ -299,6 +304,8 @@ export interface AdhocSeries {
   truncatedLimit: number | null;
   /** Merchant grouping only: spend with no merchant, left out of the rows and the total (else 0). */
   noMerchantAmount: number;
+  /** `item` grouping with refunds in the window: a refund cannot be traced to a line, so none is netted per item. */
+  refundsNotNetted?: boolean;
   /** Text subject only. */
   matchedCount: number | null;
   startDate: string;

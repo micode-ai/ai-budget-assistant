@@ -1,4 +1,4 @@
-import { periodTitle, resolveWindow, slotsOf } from './chart-period.util';
+import { periodTitle, resolveWindow, slotsOf, weekdayLabels } from './chart-period.util';
 
 describe('resolveWindow', () => {
   it('this_week in Warsaw on Sunday 23:30 local includes that Sunday', () => {
@@ -109,5 +109,12 @@ describe('slotsOf', () => {
     const s = slotsOf('en', { from: '2026-11-01', to: '2026-11-30', bucket: 'week' });
     expect(s.map((x) => x.start)).toEqual(['2026-10-26', '2026-11-02', '2026-11-09', '2026-11-16', '2026-11-23', '2026-11-30']);
     expect(s[0].label).toBe('Nov 1');
+  });
+});
+
+describe('weekdayLabels', () => {
+  it('seven short names, Monday first, localized', () => {
+    expect(weekdayLabels('en')).toEqual(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
+    expect(weekdayLabels('pl')[0]).toBe('pon.');
   });
 });

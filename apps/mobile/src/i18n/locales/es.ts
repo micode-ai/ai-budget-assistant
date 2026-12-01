@@ -519,6 +519,7 @@ export default {
       matched_other: '{{count}} transacciones coincidentes.',
       shareFailed: 'No se pudo compartir el gráfico. Inténtalo de nuevo.',
       noMerchant: 'Gastos sin tienda: {{amount}}',
+      refundsNotNetted: 'Los reembolsos no se restan por artículo.',
       refusal: {
         no_data: 'No hay transacciones que coincidan en ese periodo.',
         tier_required: 'Los gráficos desde el chat son una función Pro.',

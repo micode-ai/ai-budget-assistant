@@ -16,7 +16,7 @@ const spec = (over: Partial<AdhocChartSpec> = {}): AdhocChartSpec => ({
 
 describe('normalizeSpec', () => {
   it('rejects an unknown or missing groupBy', () => {
-    expect(normalizeSpec({ groupBy: 'weekday' })).toBeNull();
+    expect(normalizeSpec({ groupBy: 'bogus' })).toBeNull();
     expect(normalizeSpec({})).toBeNull();
   });
   it('defaults measure to expense', () => {
@@ -34,6 +34,17 @@ describe('normalizeSpec', () => {
     expect(normalizeSpec({ groupBy: 'category', form: 'line' })?.form).toBe('pie');
     expect(normalizeSpec({ groupBy: 'day', form: 'line' })?.form).toBe('line');
     expect(normalizeSpec({ groupBy: 'category', form: 'bar' })?.form).toBe('bar');
+  });
+  it('phase-2 groupings: item/weekday/member forms', () => {
+    expect(normalizeSpec({ groupBy: 'item', form: 'line' })?.form).toBe('pie');
+    expect(normalizeSpec({ groupBy: 'item', form: 'bar' })?.form).toBe('bar');
+    expect(normalizeSpec({ groupBy: 'weekday', form: 'pie' })?.form).toBe('bar');
+    expect(normalizeSpec({ groupBy: 'weekday' })?.form).toBe('bar');
+    expect(normalizeSpec({ groupBy: 'member' })?.form).toBe('pie');
+    expect(normalizeSpec({ groupBy: 'member' })?.groupBy).toBe('member');
+  });
+  it('coerces income item grouping to category', () => {
+    expect(normalizeSpec({ measure: 'income', groupBy: 'item' })?.groupBy).toBe('category');
   });
   it('coerces income merchant grouping to category', () => {
     expect(normalizeSpec({ measure: 'income', groupBy: 'merchant' })?.groupBy).toBe('category');

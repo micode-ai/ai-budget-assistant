@@ -1,6 +1,6 @@
 import type { ChartContext } from '../chart-types';
 import type { AdhocSeries } from '../adhoc/adhoc-chart.types';
-import { adhocHeader, isTimeGrouping, unnamedFor } from './adhoc-header';
+import { adhocHeader, isVerticalGrouping, unnamedFor } from './adhoc-header';
 import { tickIndices } from './spending-period.svg';
 import { COLORS, MARGIN, S, W, escapeXml, footer, rankedRows, toIntlLocale } from './theme';
 
@@ -19,7 +19,7 @@ export function buildAdhocBarsSvg(series: AdhocSeries, ctx: ChartContext): strin
   const { svg, bodyTop } = adhocHeader(series, ctx);
   let out = svg;
 
-  if (!isTimeGrouping(series.appliedGroupBy)) {
+  if (!isVerticalGrouping(series.appliedGroupBy)) {
     out += rankedRows(
       series.rows.map((r) => ({ name: r.label, amount: r.amount, pct: r.pct })),
       { lang: ctx.lang, currency: series.currency, locale: ctx.locale },
@@ -41,17 +41,24 @@ export function buildAdhocBarsSvg(series: AdhocSeries, ctx: ChartContext): strin
   // The scale follows the positive amounts; a negative slot (refunds beat spend) is clamped to the axis.
   const max = Math.max(1, ...rows.map((r) => r.amount)) * 1.08;
   const labelled = rows.length <= 12;
+  const weekday = series.appliedGroupBy === 'weekday';
 
   out += `<line x1="${x0}" x2="${x0 + w}" y1="${y0 + h}" y2="${y0 + h}" stroke="${COLORS.previous}" stroke-width="${S}"/>`;
   rows.forEach((r, i) => {
     const bh = Math.max(0, (r.amount / max) * h);
     const x = x0 + i * (bw + gap);
+    if (r.future) {
+      // A weekday with no elapsed day yet: a dashed outline stub, never a filled bar or a value label.
+      const oh = 8 * S;
+      out += `<rect data-bar-future="${i}" x="${x.toFixed(1)}" y="${(y0 + h - oh).toFixed(1)}" width="${bw.toFixed(1)}" height="${oh.toFixed(1)}" rx="${Math.min(3 * S, bw / 2)}" fill="none" stroke="${COLORS.axis}" stroke-width="${S}" stroke-dasharray="${3 * S} ${2 * S}"/>`;
+      return;
+    }
     out += `<rect data-bar="${i}" x="${x.toFixed(1)}" y="${(y0 + h - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${Math.min(3 * S, bw / 2)}" fill="url(#gB)"/>`;
     if (labelled) {
       out += `<text data-bar-label="${i}" x="${(x + bw / 2).toFixed(1)}" y="${(y0 + h - bh - 4 * S).toFixed(1)}" text-anchor="middle" font-size="${8.5 * S}" fill="${COLORS.secondary}">${escapeXml(compactAmount(r.amount, ctx.locale))}</text>`;
     }
   });
-  for (const i of tickIndices(rows.length)) {
+  for (const i of weekday ? rows.map((_, k) => k) : tickIndices(rows.length)) {
     const x = x0 + i * (bw + gap) + bw / 2;
     out += `<text x="${x.toFixed(1)}" y="${y0 + h + 12 * S}" text-anchor="middle" font-size="${8.5 * S}" fill="${COLORS.axis}">${escapeXml(rows[i].label)}</text>`;
   }

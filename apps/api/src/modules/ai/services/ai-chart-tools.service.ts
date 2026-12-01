@@ -200,12 +200,16 @@ export function drawChartNarration(
     endDate: clampedEnd,
     fxApproximate: s.fxApproximate,
     truncated: s.truncated,
+    ...(s.refundsNotNetted ? { refundsNotNetted: true } : {}),
   };
+  const refundNote = s.refundsNotNetted
+    ? ' Mention briefly that refunds are not subtracted per item (refundsNotNetted).'
+    : '';
   if (supportsChartAttachments) {
     return {
       ...base,
       instruction:
-        'The chart is sent as an image right after this message. State no figures; name the period only from startDate/endDate; if alternatives are listed, offer them in one sentence.',
+        'The chart is sent as an image right after this message. State no figures; name the period only from startDate/endDate; if alternatives are listed, offer them in one sentence.' + refundNote,
     };
   }
   const noMerchant = s.noMerchantAmount > 0;
@@ -218,6 +222,7 @@ export function drawChartNarration(
       'The chart is shown in the app under this message. Do not list per-item amounts; name the period only from startDate/endDate; if alternatives are listed, offer them in one sentence.' +
       (noMerchant
         ? ' Mention that noMerchantAmount of spending has no store and is not in the total.'
-        : ''),
+        : '') +
+      refundNote,
   };
 }

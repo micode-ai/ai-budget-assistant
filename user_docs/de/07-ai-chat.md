@@ -265,7 +265,12 @@ Bitte den Assistenten, ein Diagramm zu zeichnen, und er baut es aus deinen eigen
 - „Wie viel habe ich bei Biedronka ausgegeben, nach Monaten?"
 - „Zeig meine Kaffee-Ausgaben nach Wochen als Liniendiagramm"
 - „Kreisdiagramm meiner Einnahmen nach Kategorie in diesem Jahr"
+- „Wofür habe ich das Renovierungsgeld ausgegeben?“ (nach Artikel)
+- „Zeig meine Ausgaben nach Wochentag“
+- „Wer hat diesen Monat wie viel auf unserem gemeinsamen Konto bezahlt?“ (gemeinsame Konten)
 
 In der App erscheint das Diagramm unter der Antwort mit einer Schaltfläche **Teilen**, die es als Bild sendet. In Telegram, WhatsApp und Slack schickt der Bot das Diagramm nach seiner Antwort als Bild. Passen mehrere Dinge zu deinen Worten (etwa zwei Projekte), fragt der Assistent, welches du meinst. Ist dein Wort weder Projekt, Kategorie, Tag noch Geschäft, durchsucht die App deine Beschreibungen und Belegzeilen (das zählt zu deinen KI-Anfragen).
+
+Passen deine Worte in Telegram, WhatsApp und Slack zu mehreren Dingen (etwa einer Kategorie und einem Geschäft), zeichnet der Bot das erste, und eine Schaltfläche unter dem Diagramm bietet an, es für das andere neu zu zeichnen, etwa für die gleichnamige Kategorie. Die Schaltfläche gilt nur für dich und 24 Stunden. Alle drei Aufteilungen sind Pro; nach Artikel werden Erstattungen nicht von einzelnen Artikeln abgezogen, und das Diagramm weist darauf hin.
 
 **Free und Pro:** Free umfasst Ausgaben nach Kategorie (oder eine Kategorie) für diese Woche oder diesen Monat. Alles andere - Projekte, Tags, Geschäfte, Wörter, Einnahmen, andere Zeiträume, Aufteilung nach Geschäft oder über die Zeit - ist Pro. Du kannst bis zu 10 Diagramme pro 10 Minuten anfordern.

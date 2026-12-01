@@ -525,6 +525,7 @@ export default {
       matched_other: 'Знойдзена {{count}} транзакцыі.',
       shareFailed: 'Не ўдалося падзяліцца графікам. Паспрабуйце яшчэ раз.',
       noMerchant: 'Выдаткі без крамы: {{amount}}',
+      refundsNotNetted: 'Вяртанні не адымаюцца па пазіцыях.',
       refusal: {
         no_data: 'Няма адпаведных транзакцый за гэты перыяд.',
         tier_required: 'Графікі з чата даступныя ў Pro.',

@@ -60,6 +60,28 @@ export class StatsHandler {
     );
   }
 
+  /**
+   * `id` is the part after `cha_`: an ad-hoc chart's alternative button. The tapping user comes
+   * from the Slack link; the account only from the stored redraw (checked against that user).
+   * DMs only, like every chart.
+   */
+  async handleAltCallback(id: string, userState: SlackUserState): Promise<void> {
+    const { userId, language, slackTeamId, channel } = userState;
+    if (!channel.startsWith('D')) {
+      await this.client
+        .sendText(slackTeamId, channel, t('statsDmOnly', language))
+        .catch(logFireAndForget(this.logger, 'StatsHandler.sendAltDmOnly'));
+      return;
+    }
+    await this.delivery.deliverAlternative(
+      'slack',
+      slackChartTarget(slackTeamId, channel),
+      id,
+      userId,
+      language
+    );
+  }
+
   private async render(userState: SlackUserState, req: ChartRequest): Promise<void> {
     const { userId, accountId, language, slackTeamId, channel } = userState;
     if (!channel.startsWith('D')) {

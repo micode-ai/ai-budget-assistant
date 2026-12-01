@@ -86,10 +86,23 @@ export function adhocHeader(
   if (series.noMerchantAmount > 0) {
     extra.push(chartLabel(ctx.lang, 'noMerchant', { amount: fmt(series.noMerchantAmount) }));
   }
+  if (series.refundsNotNetted) extra.push(chartLabel(ctx.lang, 'adhocRefundsNotNetted'));
   if (extra.length) svg += sub(108 * S, extra.join(' · '));
   return { svg, bodyTop: (extra.length ? 120 : 108) * S };
 }
 
+/** Vertical bars: the time slots, and the seven weekdays. */
+export function isVerticalGrouping(g: AdhocSeries['appliedGroupBy']): boolean {
+  return isTimeGrouping(g) || g === 'weekday';
+}
+
+const UNNAMED_KEY = {
+  merchant: 'unnamedMerchant',
+  item: 'unnamedItem',
+  member: 'unnamedMember',
+} as const;
+
 export function unnamedFor(series: AdhocSeries, lang: string): string {
-  return chartLabel(lang, series.appliedGroupBy === 'merchant' ? 'unnamedMerchant' : 'unnamed');
+  const g = series.appliedGroupBy;
+  return chartLabel(lang, g in UNNAMED_KEY ? UNNAMED_KEY[g as keyof typeof UNNAMED_KEY] : 'unnamed');
 }

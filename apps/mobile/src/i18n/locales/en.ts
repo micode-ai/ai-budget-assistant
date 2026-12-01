@@ -522,6 +522,7 @@ export default {
       matched_other: 'Matched {{count}} transactions.',
       shareFailed: 'Could not share the chart. Try again.',
       noMerchant: 'Spending without a store: {{amount}}',
+      refundsNotNetted: 'Refunds are not subtracted per item.',
       refusal: {
         no_data: 'No matching transactions for that period.',
         tier_required: 'Charts from chat are a Pro feature.',

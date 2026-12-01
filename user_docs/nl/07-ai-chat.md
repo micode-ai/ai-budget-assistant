@@ -265,7 +265,12 @@ Vraag de assistent een grafiek te tekenen en hij bouwt die uit je eigen gegevens
 - „Hoeveel heb ik bij Biedronka uitgegeven, per maand?"
 - „Laat mijn koffie-uitgaven per week zien als lijn"
 - „Cirkeldiagram van mijn inkomsten per categorie dit jaar"
+- „Waaraan heb ik het verbouwingsgeld uitgegeven?” (per artikel)
+- „Laat mijn uitgaven per dag van de week zien”
+- „Wie heeft deze maand hoeveel betaald op onze gedeelde rekening?” (gedeelde rekeningen)
 
 In de app verschijnt de grafiek onder het antwoord met een knop **Delen** die hem als afbeelding verstuurt. In Telegram, WhatsApp en Slack stuurt de bot de grafiek na zijn antwoord als afbeelding. Passen er meerdere dingen bij je woorden (bijvoorbeeld twee projecten), dan vraagt de assistent welke je bedoelt. Is je woord geen project, categorie, tag of winkel, dan doorzoekt de app je omschrijvingen en bonregels (dit telt mee voor je AI-verzoeken).
+
+Passen je woorden in Telegram, WhatsApp en Slack bij meerdere dingen (bijvoorbeeld een categorie en een winkel), dan tekent de bot de eerste, en een knop onder de grafiek biedt aan hem voor de ander opnieuw te tekenen, bijvoorbeeld voor de categorie met dezelfde naam. De knop werkt alleen voor jou en 24 uur lang. Alle drie de verdelingen zijn Pro; per artikel worden terugbetalingen niet van losse artikelen afgetrokken, en de grafiek meldt dat.
 
 **Free en Pro:** Free dekt uitgaven per categorie (of één categorie) voor deze week of deze maand. Al het andere - projecten, tags, winkels, woorden, inkomsten, andere periodes, verdeling per winkel of in de tijd - is Pro. Je kunt tot 10 grafieken per 10 minuten aanvragen.

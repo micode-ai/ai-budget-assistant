@@ -519,6 +519,7 @@ export default {
       matched_other: '{{count}} Buchungen gefunden.',
       shareFailed: 'Das Diagramm konnte nicht geteilt werden. Versuche es erneut.',
       noMerchant: 'Ausgaben ohne Geschäft: {{amount}}',
+      refundsNotNetted: 'Erstattungen werden nicht je Artikel abgezogen.',
       refusal: {
         no_data: 'Keine passenden Buchungen in diesem Zeitraum.',
         tier_required: 'Diagramme aus dem Chat sind eine Pro-Funktion.',

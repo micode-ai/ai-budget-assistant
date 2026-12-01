@@ -24,6 +24,7 @@ const months: AdhocSeries = {
   truncated: false,
   truncatedLimit: null,
   noMerchantAmount: 0,
+  refundsNotNetted: false,
   matchedCount: null,
   startDate: '2026-09-01',
   endDate: '2026-11-30',
@@ -94,6 +95,43 @@ describe('buildAdhocBarsSvg', () => {
       ctx
     );
     expect(svg).not.toContain('<script>');
+  });
+
+  it('draws seven weekday bars on the axis, a future row as a dashed outline with no value label', () => {
+    const labels = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
+    const rows = labels.map((label, i) => ({
+      label,
+      amount: i < 5 ? 100 + i : 0,
+      pct: i < 5 ? 20 : 0,
+      ...(i >= 5 ? { future: true } : {}),
+    }));
+    const svg = buildAdhocSvg(
+      { ...months, appliedGroupBy: 'weekday', appliedForm: 'bar', rows },
+      ctx
+    );
+    expect(svg).toContain('BY WEEKDAY');
+    for (const l of labels) expect(svg).toContain(`>${l}<`);
+    expect(svg.match(/data-bar="\d+"/g)).toHaveLength(5);
+    expect(svg.match(/data-bar-future="\d+"/g)).toHaveLength(2);
+    const outline = svg.match(/<rect data-bar-future="5"[^>]*>/)![0];
+    expect(outline).toContain('fill="none"');
+    expect(svg).not.toContain('data-bar-label="5"');
+    expect(svg).not.toContain('data-bar-label="6"');
+  });
+
+  it('draws a real zero weekday as a labelled bar, not an outline', () => {
+    const rows = ['Mo', 'Tu'].map((label, i) => ({ label, amount: i ? 0 : 50, pct: i ? 0 : 100 }));
+    const svg = buildAdhocBarsSvg({ ...months, appliedGroupBy: 'weekday', rows }, ctx);
+    expect(svg).toContain('data-bar="1"');
+    expect(svg).toContain('data-bar-label="1"');
+    expect(svg).not.toContain('data-bar-future');
+  });
+
+  it('prints the refunds note when refundsNotNetted', () => {
+    const on = buildAdhocBarsSvg({ ...merchants, appliedGroupBy: 'item', refundsNotNetted: true }, ctx);
+    expect(on).toContain('Refunds are not subtracted per item');
+    expect(on).toContain('BY ITEM');
+    expect(buildAdhocBarsSvg(merchants, ctx)).not.toContain('Refunds are not');
   });
 
   it('is accepted by resvg (time and name forms, negative slot)', async () => {

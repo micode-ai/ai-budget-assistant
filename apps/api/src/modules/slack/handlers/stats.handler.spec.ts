@@ -21,7 +21,7 @@ function make(outcome: any = { ok: true, png, caption: 'cap' }, tier = 'free') {
   };
   const registry = new ChartSenderRegistry();
   registry.register(new SlackChartSender(registry, client as never));
-  const handler = new StatsHandler(new ChartDeliveryService(charts as never, registry, subs as never, {} as never), client as never);
+  const handler = new StatsHandler(new ChartDeliveryService(charts as never, registry, subs as never, {} as never, {} as never), client as never);
   return { handler, charts, subs, client };
 }
 
@@ -130,5 +130,12 @@ describe('Slack StatsHandler', () => {
     await handler.handleGroupCallback('9_0_0', state);
     await handler.handleGroupCallback('2_4_1', { ...state, channel: 'C9' });
     expect(client.sendButtons).not.toHaveBeenCalled();
+  });
+
+  it('an alternative tap in a channel replies DM-only and loads nothing', async () => {
+    const { handler, client } = make();
+    await handler.handleAltCallback('abcd1234abcd1234', { ...state, channel: 'C999' });
+    expect(client.uploadFile).not.toHaveBeenCalled();
+    expect(client.sendText).toHaveBeenCalledWith('T1', 'C999', t('statsDmOnly', 'en'));
   });
 });

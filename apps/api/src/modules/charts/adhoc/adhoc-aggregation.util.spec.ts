@@ -11,6 +11,8 @@ const unit = (over: Partial<AdhocUnit> & { amount: number }): AdhocUnit => ({
   merchant: over.merchant ?? null,
   parts: over.parts ?? [{ categoryId: over.categoryId ?? null, amount: over.amount }],
   amount: over.amount,
+  ...(over.lines !== undefined ? { lines: over.lines } : {}),
+  ...(over.payerId !== undefined ? { payerId: over.payerId } : {}),
 });
 
 const loaded = (units: AdhocUnit[], over: Partial<AdhocLoaded> = {}): AdhocLoaded => ({
@@ -39,6 +41,10 @@ const NAMES: Record<string, string> = {
   food: 'Еда',
 };
 
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+// Current members only: a departed payer ('gone') and an unknown one (null) map to "Former member".
+const MEMBERS: Record<string, string> = { anna: 'Anna', piotr: 'Piotr' };
+
 const input = (l: AdhocLoaded, over: Partial<AdhocAggregateInput> = {}): AdhocAggregateInput => ({
   loaded: l,
   groupBy: 'category',
@@ -52,6 +58,12 @@ const input = (l: AdhocLoaded, over: Partial<AdhocAggregateInput> = {}): AdhocAg
   parentOf: (id) => PARENT[id] ?? null,
   categoryName: (id) => (id ? (NAMES[id] ?? id) : 'Unnamed'),
   otherLabel: 'Other',
+  from: '2026-11-01',
+  to: '2026-11-30',
+  weekdayLabels: WEEKDAYS,
+  memberName: (id) => (id !== null ? MEMBERS[id] : undefined),
+  formerMemberLabel: 'Former member',
+  unnamedLabel: 'Unnamed',
   ...over,
 });
 
@@ -232,6 +244,7 @@ describe('aggregateAdhoc', () => {
       total: 0,
       appliedGroupBy: 'category',
       noMerchantAmount: 0,
+      refundsNotNetted: false,
     });
     const slots = [{ start: '2026-11-01', label: 'Nov' }];
     expect(aggregateAdhoc(input(l, { groupBy: 'month', slots })).rows).toEqual([]);
@@ -340,5 +353,371 @@ describe('aggregateAdhoc', () => {
     expect(r.rows[0]).toMatchObject({ label: 'c0', amount: 10 });
     expect(r.rows[1]).toMatchObject({ label: 'Other', amount: 590 });
     expect(r.total).toBe(600);
+  });
+
+  describe('item', () => {
+    it('merges spellings on trim().toLowerCase(), labelled by the most frequent spelling', () => {
+      const l = loaded([
+        unit({ amount: 30, lines: [{ label: 'farba biała ', amount: 30 }] }),
+        unit({ amount: 50, lines: [{ label: 'Farba biała', amount: 50 }] }),
+        unit({
+          amount: 60,
+          lines: [
+            { label: 'Farba biała', amount: 40 },
+            { label: 'Wałek', amount: 20 },
+          ],
+        }),
+      ]);
+      const r = aggregateAdhoc(input(l, { groupBy: 'item' }));
+      expect(r.appliedGroupBy).toBe('item');
+      expect(r.rows.map((x) => [x.label, x.amount])).toEqual([
+        ['Farba biała', 120],
+        ['Wałek', 20],
+      ]);
+      expect(r.total).toBe(140);
+    });
+
+    it('a spelling tie keeps the first seen', () => {
+      const l = loaded([
+        unit({ amount: 10, lines: [{ label: 'mleko', amount: 10 }] }),
+        unit({ amount: 10, lines: [{ label: 'Mleko', amount: 10 }] }),
+        unit({ amount: 5, lines: [{ label: 'Chleb', amount: 5 }] }),
+      ]);
+      expect(aggregateAdhoc(input(l, { groupBy: 'item' })).rows[0].label).toBe('mleko');
+    });
+
+    it('a null or blank label is the localized unnamed row', () => {
+      const l = loaded([
+        unit({ amount: 10, lines: [{ label: null, amount: 10 }] }),
+        unit({ amount: 5, lines: [{ label: '  ', amount: 5 }] }),
+        unit({ amount: 8, lines: [{ label: 'Chleb', amount: 8 }] }),
+      ]);
+      const r = aggregateAdhoc(input(l, { groupBy: 'item', unnamedLabel: 'Bez nazwy' }));
+      expect(r.rows.map((x) => [x.label, x.amount])).toEqual([
+        ['Bez nazwy', 15],
+        ['Chleb', 8],
+      ]);
+    });
+
+    it('9 items -> 6 + Other', () => {
+      const l = loaded(
+        Array.from({ length: 9 }, (_, i) =>
+          unit({ amount: 100 - i * 5, lines: [{ label: `item${i}`, amount: 100 - i * 5 }] })
+        )
+      );
+      const r = aggregateAdhoc(input(l, { groupBy: 'item' }));
+      expect(r.rows).toHaveLength(7);
+      expect(r.rows[6]).toEqual({ label: 'Other', amount: 70 + 65 + 60, pct: expect.any(Number) });
+      expect(r.rows.reduce((s, x) => s + x.pct, 0)).toBe(100);
+    });
+
+    it('a split receipt contributes its in-subject 300, line sums rounded to cents', () => {
+      // Lines already scaled by the loader (800 receipt, 300 in the subject): 225 + 75.
+      const l = loaded([
+        unit({
+          amount: 300,
+          lines: [
+            { label: 'Farba', amount: 112.5 },
+            { label: 'Farba', amount: 112.500000001 },
+            { label: 'Wałek', amount: 75 },
+          ],
+        }),
+      ]);
+      const r = aggregateAdhoc(input(l, { groupBy: 'item' }));
+      expect(r.rows.map((x) => [x.label, x.amount])).toEqual([
+        ['Farba', 225],
+        ['Wałek', 75],
+      ]);
+      expect(r.total).toBe(300);
+    });
+
+    it('refunds are not netted and the result says so; no one-slice regroup', () => {
+      const refund: ChartRefundRow = {
+        amount: 50,
+        currencyCode: 'PLN',
+        date: d('2026-11-12'),
+        refundOfExpense: null,
+      };
+      const l = loaded(
+        [
+          unit({ amount: 300, merchant: 'OBI', lines: [{ label: 'Farba', amount: 300 }] }),
+          unit({ amount: 100, merchant: 'Castorama', lines: [{ label: 'farba', amount: 100 }] }),
+        ],
+        { refunds: [refund] }
+      );
+      const r = aggregateAdhoc(input(l, { groupBy: 'item' }));
+      expect(r.appliedGroupBy).toBe('item');
+      expect(r.rows).toEqual([{ label: 'Farba', amount: 400, pct: 100 }]);
+      expect(r.total).toBe(400);
+      expect(r.refundsNotNetted).toBe(true);
+      expect(aggregateAdhoc(input(loaded(l.units), { groupBy: 'item' })).refundsNotNetted).toBe(
+        false
+      );
+    });
+
+    it('other groupings never report refundsNotNetted', () => {
+      const l = loaded([unit({ amount: 10, categoryId: 'food', merchant: 'A' })], {
+        refunds: [{ amount: 1, currencyCode: 'PLN', date: d('2026-11-12'), refundOfExpense: null }],
+      });
+      for (const groupBy of ['category', 'merchant', 'day', 'weekday'] as const) {
+        expect(aggregateAdhoc(input(l, { groupBy, slots: [] })).refundsNotNetted).toBe(false);
+      }
+    });
+
+    it('a unit without lines counts its whole amount as one unnamed line', () => {
+      const l = loaded([
+        unit({ amount: 40 }),
+        unit({ amount: 60, lines: [{ label: 'Chleb', amount: 60 }] }),
+      ]);
+      const r = aggregateAdhoc(input(l, { groupBy: 'item' }));
+      expect(r.rows.map((x) => [x.label, x.amount])).toEqual([
+        ['Chleb', 60],
+        ['Unnamed', 40],
+      ]);
+      expect(r.total).toBe(100);
+    });
+
+    it('income + item -> category', () => {
+      const l = loaded(
+        [
+          unit({ amount: 1000, categoryId: 'salary', date: d('2026-11-10') }),
+          unit({ amount: 200, categoryId: 'food', date: d('2026-11-10') }),
+        ],
+        { measure: 'income' }
+      );
+      expect(aggregateAdhoc(input(l, { groupBy: 'item' })).appliedGroupBy).toBe('category');
+    });
+  });
+
+  describe('weekday', () => {
+    // 2026-12-01 is a Tuesday; on 2026-12-03 (Thursday) this_month has elapsed Tue, Wed, Thu only.
+    const dec = { from: '2026-12-01', to: '2026-12-31', today: '2026-12-03' };
+
+    it('seven rows Mon->Sun: elapsed weekdays carry their spend, the rest are future', () => {
+      const l = loaded([
+        unit({ amount: 40, date: d('2026-12-01') }),
+        unit({ amount: 60, date: d('2026-12-03') }),
+        unit({ amount: 25, date: d('2026-12-03') }),
+      ]);
+      const r = aggregateAdhoc(input(l, { groupBy: 'weekday', ...dec }));
+      expect(r.appliedGroupBy).toBe('weekday');
+      expect(r.rows.map((x) => [x.label, x.amount, x.future])).toEqual([
+        ['Mon', 0, true],
+        ['Tue', 40, false],
+        ['Wed', 0, false], // elapsed, nothing spent: a real 0
+        ['Thu', 85, false],
+        ['Fri', 0, true],
+        ['Sat', 0, true],
+        ['Sun', 0, true],
+      ]);
+      expect(r.total).toBe(125);
+      expect(r.rows.reduce((s, x) => s + x.pct, 0)).toBe(100);
+      expect(r.rows[2].pct).toBe(0);
+    });
+
+    it('future-dated spend is never read', () => {
+      const l = loaded([
+        unit({ amount: 40, date: d('2026-12-01') }),
+        unit({ amount: 999, date: d('2026-12-05') }),
+      ]);
+      const r = aggregateAdhoc(input(l, { groupBy: 'weekday', ...dec }));
+      expect(r.rows[5]).toMatchObject({ label: 'Sat', amount: 0, future: true });
+      expect(r.total).toBe(40);
+    });
+
+    it('sums every elapsed occurrence and nets refunds on their own weekday', () => {
+      const refund: ChartRefundRow = {
+        amount: 30,
+        currencyCode: 'PLN',
+        date: d('2026-11-09'), // Monday
+        refundOfExpense: null,
+      };
+      const l = loaded(
+        [
+          unit({ amount: 100, date: d('2026-11-02') }), // Monday
+          unit({ amount: 50, date: d('2026-11-09') }), // Monday
+          unit({ amount: 20, date: d('2026-11-04') }), // Wednesday
+        ],
+        { refunds: [refund] }
+      );
+      const r = aggregateAdhoc(input(l, { groupBy: 'weekday' }));
+      expect(r.rows).toHaveLength(7);
+      expect(r.rows[0]).toMatchObject({ label: 'Mon', amount: 120, future: false });
+      expect(r.rows[2]).toMatchObject({ label: 'Wed', amount: 20, future: false });
+      expect(r.rows.every((x) => x.future === false)).toBe(true);
+      expect(r.total).toBe(140);
+    });
+
+    it('a past window: only its own weekdays are elapsed, later spend is not read', () => {
+      // 2026-11-01 is a Sunday: Sun, Mon, Tue elapsed; 2026-11-04 (Wed) is outside the window.
+      const l = loaded([
+        unit({ amount: 10, date: d('2026-11-01') }),
+        unit({ amount: 20, date: d('2026-11-03') }),
+        unit({ amount: 500, date: d('2026-11-04') }),
+      ]);
+      const r = aggregateAdhoc(
+        input(l, { groupBy: 'weekday', from: '2026-11-01', to: '2026-11-03', today: '2026-11-20' })
+      );
+      expect(r.rows.map((x) => [x.label, x.amount, x.future])).toEqual([
+        ['Mon', 0, false],
+        ['Tue', 20, false],
+        ['Wed', 0, true],
+        ['Thu', 0, true],
+        ['Fri', 0, true],
+        ['Sat', 0, true],
+        ['Sun', 10, false],
+      ]);
+      expect(r.total).toBe(30);
+    });
+
+    it('a weekday netted below zero keeps its negative amount; pct over the positive total', () => {
+      const l = loaded([unit({ amount: 100, date: d('2026-11-02') })], {
+        refunds: [
+          { amount: 30, currencyCode: 'PLN', date: d('2026-11-03'), refundOfExpense: null },
+        ],
+      });
+      const r = aggregateAdhoc(input(l, { groupBy: 'weekday' }));
+      expect(r.rows[1]).toMatchObject({ label: 'Tue', amount: -30, pct: 0 });
+      expect(r.rows[0].pct).toBe(100);
+      expect(r.total).toBe(70);
+    });
+
+    it('a net total at or below 0 -> rows []', () => {
+      const l = loaded([unit({ amount: 10, date: d('2026-11-02') })], {
+        refunds: [
+          { amount: 10, currencyCode: 'PLN', date: d('2026-11-03'), refundOfExpense: null },
+        ],
+      });
+      const r = aggregateAdhoc(input(l, { groupBy: 'weekday' }));
+      expect(r.rows).toEqual([]);
+      expect(r.total).toBe(0);
+    });
+  });
+
+  describe('member', () => {
+    const original = (userId: string | null) => ({
+      id: 'orig',
+      amount: 100,
+      currencyCode: 'PLN',
+      date: d('2026-11-05'),
+      categoryId: null,
+      userId,
+    });
+
+    it('ranks payers; a refund nets against the original payer', () => {
+      const l = loaded(
+        [
+          unit({ amount: 300, payerId: 'anna' }),
+          unit({ amount: 200, payerId: 'piotr' }),
+          unit({ amount: 100, payerId: 'anna' }),
+        ],
+        {
+          refunds: [
+            {
+              amount: 150,
+              currencyCode: 'PLN',
+              date: d('2026-11-12'),
+              refundOfExpense: original('anna'),
+            },
+          ],
+        }
+      );
+      const r = aggregateAdhoc(input(l, { groupBy: 'member' }));
+      expect(r.appliedGroupBy).toBe('member');
+      expect(r.rows.map((x) => [x.label, x.amount])).toEqual([
+        ['Anna', 250],
+        ['Piotr', 200],
+      ]);
+      expect(r.total).toBe(450);
+      expect(r.refundsNotNetted).toBe(false);
+    });
+
+    it('departed and unknown payers share one "Former member" row', () => {
+      const l = loaded([
+        unit({ amount: 300, payerId: 'anna' }),
+        unit({ amount: 80, payerId: 'gone' }),
+        unit({ amount: 40, payerId: 'left-too' }),
+        unit({ amount: 30, payerId: null }),
+      ]);
+      const r = aggregateAdhoc(input(l, { groupBy: 'member' }));
+      expect(r.rows.map((x) => [x.label, x.amount])).toEqual([
+        ['Anna', 300],
+        ['Former member', 150],
+      ]);
+    });
+
+    it('a current member literally named like the former label stays a separate row', () => {
+      const l = loaded([
+        unit({ amount: 300, payerId: 'anna' }),
+        unit({ amount: 200, payerId: 'gone' }),
+      ]);
+      const r = aggregateAdhoc(
+        input(l, {
+          groupBy: 'member',
+          memberName: (id) => (id === 'anna' ? 'Former member' : undefined),
+        })
+      );
+      expect(r.rows.map((x) => [x.label, x.amount])).toEqual([
+        ['Former member', 300],
+        ['Former member', 200],
+      ]);
+    });
+
+    it('refunds with no original and with a departed payer net into the Former row', () => {
+      const l = loaded(
+        [unit({ amount: 300, payerId: 'anna' }), unit({ amount: 200, payerId: 'gone' })],
+        {
+          refunds: [
+            { amount: 30, currencyCode: 'PLN', date: d('2026-11-12'), refundOfExpense: null },
+            {
+              amount: 50,
+              currencyCode: 'PLN',
+              date: d('2026-11-13'),
+              refundOfExpense: original('gone'),
+            },
+          ],
+        }
+      );
+      const r = aggregateAdhoc(input(l, { groupBy: 'member' }));
+      expect(r.rows.map((x) => [x.label, x.amount])).toEqual([
+        ['Anna', 300],
+        ['Former member', 120],
+      ]);
+      expect(r.total).toBe(420);
+    });
+
+    it('two members: one under 2% keeps its own row (no small-share fold)', () => {
+      const l = loaded([
+        unit({ amount: 985, payerId: 'anna' }),
+        unit({ amount: 15, payerId: 'piotr' }),
+      ]);
+      const r = aggregateAdhoc(input(l, { groupBy: 'member' }));
+      expect(r.rows.map((x) => [x.label, x.amount])).toEqual([
+        ['Anna', 985],
+        ['Piotr', 15],
+      ]);
+      expect(r.rows.reduce((s, x) => s + x.pct, 0)).toBe(100);
+    });
+
+    it('eight payers -> 6 + Other', () => {
+      const ids = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'];
+      const l = loaded(ids.map((id, i) => unit({ amount: 100 - i * 10, payerId: id })));
+      const r = aggregateAdhoc(
+        input(l, { groupBy: 'member', memberName: (id) => id ?? undefined })
+      );
+      expect(r.rows).toHaveLength(7);
+      expect(r.rows[6]).toMatchObject({ label: 'Other', amount: 30 + 40 });
+      expect(r.total).toBe(100 + 90 + 80 + 70 + 60 + 50 + 40 + 30);
+    });
+
+    it('one payer stays one row (no regroup)', () => {
+      const l = loaded([
+        unit({ amount: 300, payerId: 'anna', merchant: 'OBI', categoryId: 'food' }),
+        unit({ amount: 100, payerId: 'anna', merchant: 'Castorama', categoryId: 'food' }),
+      ]);
+      const r = aggregateAdhoc(input(l, { groupBy: 'member' }));
+      expect(r.appliedGroupBy).toBe('member');
+      expect(r.rows).toEqual([{ label: 'Anna', amount: 400, pct: 100 }]);
+    });
   });
 });

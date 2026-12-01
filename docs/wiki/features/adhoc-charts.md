@@ -9,8 +9,8 @@ server resolves the subject, computes every number with the app's spend rules an
 shows a native card with a **Share** button (a PNG of the same resolved spec); the bots send the PNG
 after their text reply. `show_chart` is unchanged and stays bot-only.
 
-Built groupings: `category`, `subcategory`, `merchant`, `day`, `week`, `month`. Forms: pie (a real
-donut), bar, line (time groupings only). Measures: expense and income. Periods: this_week,
+Built groupings: `category`, `subcategory`, `merchant`, `item`, `member`, `weekday`, `day`, `week`,
+`month`. Forms: pie (a real donut), bar, line (time groupings only). Measures: expense and income. Periods: this_week,
 this_month, last_month, last_3_months, this_year, all_time, custom.
 
 ## Entry points
@@ -69,8 +69,8 @@ category**, then **text**.
   merchant subject or grouping (`merchant` is coerced to `category`).
 
 ### Pipeline
-`prepare` (tier pre-check, custom-period validation, encryption, resolve, tier on the resolved kind,
-cache key) -> cache read -> rate-limit hit (only when it must compute) -> `compute` (load, aggregate, build `AdhocSeries`) ->
+`prepare` (tier pre-check, custom-period validation, encryption, for `member` the member read and
+the `not_shared` gate, resolve, tier on the resolved kind, cache key) -> cache read -> rate-limit hit (only when it must compute) -> `compute` (load, aggregate, build `AdhocSeries`) ->
 for a PNG: template -> resvg -> cache. The series is cached 10 minutes, the PNG separately under
 `<key>:png`, so Share within 10 minutes draws exactly what the card showed.
 Cache key: `chart:{accountId}:{currency}:{lang}:{tz}:adhoc:{sha1(canonical RESOLVED spec)}` — it keys
@@ -101,14 +101,52 @@ code) to a localized `chat.chartResult.refusal.*` line; a failed `draw_chart` ne
 `chat.resultFailed` card with raw error text. The app card also shows "Spending without a store"
 (`chat.chartResult.noMerchant`) when `noMerchantAmount > 0`.
 
+### Phase 2 groupings
+- **`item`** (expense only): one row per product. A line's label is its `canonicalName`, else its
+  description; an expense without lines counts as one line (description, else merchant, else
+  "Unnamed item"). Rows are grouped on the trimmed lowercase label and shown under the most frequent
+  spelling; a pie keeps the top 6 + Other with the 2% fold. Lines rarely sum to what was paid
+  (discounts, deposits, OCR misses), so they are **scaled to what the expense counts for**
+  (`expenseLines` in the loader). With a **category subject**: if EVERY line of a receipt carries its
+  own category (ABA-398) and the in-subject lines sum to more than 0, only those lines count, scaled to
+  the in-subject share; otherwise every line is scaled by `share / Σlines` (by `share / amount` when the
+  lines sum to 0 or less). Without one (no subject, project, tag, merchant): every line is scaled by
+  `paid / Σlines`, paid being the converted expense amount; lines summing to 0 or less are kept as they
+  are. A **text subject** is a line search: a matched line keeps its own price. Refunds are **not
+  netted per item**: the series flags `refundsNotNetted` only when the window has refunds, and the
+  image header, the bot caption, the app card and the narration all say so. Encryption tier 1 refuses
+  it (`encrypted_names`).
+- **`weekday`**: Mon to Sun, always seven rows, net over the elapsed days of the window. A weekday
+  with no elapsed day is `future` (dashed outline, no value). Bar only.
+- **`member`** (shared/business/trip accounts with >= 2 members, else `not_shared` before any read or
+  rate-limit hit): payer = `paidByUserId ?? userId`; a refund nets to the original payer. Departed
+  members and unknown payers share one "Former member" row, decided by membership, not by name. Rows go
+  through `topWithOther(..., 6)` as in the bot member chart (no 2% fold). With encryption tier 1 and no
+  subject it is allowed.
+- **Tier:** all three are Pro. Encryption tier 1: only `item` is refused; `weekday`/`member` without a
+  subject are allowed.
+
+### Alternative buttons in the bots
+`AdhocAlternativesService` (`modules/charts/adhoc/adhoc-alternatives.service.ts`), delivered through
+`chart-delivery.service.ts`. When a chart draws one subject and lower levels also matched, the bot
+offers the other interpretations as buttons. The stored redraw keeps the user's own subject word and
+forces only `subjectKind` to the alternative's kind (a merchant's display name is not one of its
+stored spellings); the button label shows the alternative's name. Callback prefix `cha:` (Telegram) / `cha--` (WhatsApp) /
+`cha_` (Slack) — **not** `ca`, which is the chat-action confirm in every bot. Each button holds a
+16-hex id; the spec is stored in Redis `chart-alt:{id}` for 24 h via `setIfAbsent` (one retry, else the
+button is dropped). A tap is honoured only for the same user who is still a member of the stored
+account, else "expired". A redraw that is itself ambiguous answers `adhocAltAmbiguous`. WhatsApp shows
+at most 3 buttons, titles `«name» (kind)` <= 20 chars with the full labels in the body; Slack posts them
+as a separate message, DM only. The app ignores `alternatives` (the model's sentence is its only offer).
+
 ### Tier, encryption, limits
 - Free: an expense chart of the whole account or one category, by `category`/`subcategory`, for
   `this_week`/`this_month`. Everything else (project, tag, merchant, text, income, other periods,
-  time groupings, merchant grouping) is Pro, refused as `tier_required` (the share endpoint turns
+  time groupings, merchant grouping, and the `item`/`weekday`/`member` groupings) is Pro, refused as `tier_required` (the share endpoint turns
   it into the standard `TIER_REQUIRED` 403 so the app opens `UpgradeGate`).
 - Encryption: tier >= 2 -> `encrypted_full`; tier 1 -> `encrypted_names` for anything except a
-  subject-less time grouping (a category subject is refused too, so the app copy offers only charts
-  of all spending over time by day, week or month).
+  subject-less `day`/`week`/`month`, `weekday` or `member` chart (`PLAIN_GROUPINGS`; a category
+  subject is refused too, and so is `item`, which names receipt lines).
 - Rate limit: shared `chart-rl:{userId}` window with the bot charts, 10 per 10 minutes, fail closed.
 
 ## Invariants
@@ -155,13 +193,18 @@ code) to a localized `chat.chartResult.refusal.*` line; a failed `draw_chart` ne
   excluded, `isDebt` never a filter, FX via `common/utils/fx.ts` with `fxApproximate` flagged.
 - **No raw error text reaches a user.** `executeDrawChart` catches and returns a fixed code,
   `drawChartNarration` never forwards `errorMessage`, and the app card falls back to `chart_failed`.
+- **An expense's item lines add up to what it counts for** — the in-subject share with a category
+  subject, the paid amount otherwise — so the item total matches every other grouping of the same
+  spend; only a text-subject line keeps its own price (it is a line search). Refunds are never netted
+  per item, and the `refundsNotNetted` note must reach every surface: the image header, the bot
+  caption, the app card and the narration.
+- **A bot alternative button is bound to its user and account** (`cha` id in Redis, 24 h); never
+  trust the callback payload for anything but the id.
 - **`draw_chart` is a READ tool**: no confirmation card; in bots the narration carries no figure.
 - Never import a runtime value from `@budget/shared-types` into the API (deploy guard).
 
 ## Known gaps
-- `item`, `weekday` and `member` groupings (and the `tag` / `project` groupBy) are designed but not
-  built; `normalizeSpec` rejects any other `groupBy`.
-- Alternative buttons in the bots are not built: bots only get the model's one-sentence offer.
+- The `tag` / `project` groupBy is designed but not built; `normalizeSpec` rejects any other `groupBy`.
 - Comparisons (two subjects or two periods in one chart) are out of scope — a separate task.
 - The chart card is not persisted in chat history; after a reload only the text remains.
 - A free user may be asked to clarify between two projects and then be refused (the free tier has
@@ -171,7 +214,8 @@ code) to a localized `chat.chartResult.refusal.*` line; a failed `draw_chart` ne
   the Share once.
 
 ## History
-Design: `docs/superpowers/specs/2026-12-01-adhoc-chat-charts-design.md`; issue [ABA-882](https://github.com/micode-ai/ai-budget-assistant/issues/922). Topic words mapped to categories semantically: [ABA-883](https://github.com/micode-ai/ai-budget-assistant/issues/923).
+Design: `docs/superpowers/specs/2026-12-01-adhoc-chat-charts-design.md`; issue [ABA-882](https://github.com/micode-ai/ai-budget-assistant/issues/922). Topic words mapped to categories semantically: [ABA-883](https://github.com/micode-ai/ai-budget-assistant/issues/923). Phase 2 (item / weekday / member groupings, bot alternative buttons): [ABA-884](https://github.com/micode-ai/ai-budget-assistant/issues/924).
+Phase 2 (item, weekday, member, bot alternatives): see the spec's Phases section.
 Related: [bot-charts](bot-charts.md), [chat-architecture](chat-architecture.md),
 [chat-spending-questions](chat-spending-questions.md),
 [display-currency-conversion](display-currency-conversion.md).

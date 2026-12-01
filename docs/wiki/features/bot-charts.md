@@ -131,6 +131,8 @@ deleted by `invalidateExpenseChatCache`. Periods are `this_week`, `this_month`, 
   `AppModule` (e.g. `public-api/docs`) catch this — the module's own unit specs mock the graph and pass.
 - **The cache key normalises the period** for charts that ignore it (`any`) and maps the calendar's
   non-month periods to `this_month` (`cachePeriod` in `charts.service.ts`), so equivalent requests share one entry.
+- **`cha:` / `cha--` / `cha_` callbacks** belong to the ad-hoc chart alternatives (not `ca`, the chat-action
+  confirm); see [adhoc-charts](adhoc-charts.md).
 - **A group tap on Telegram that is already shown** answers Telegram's "message is not modified" with
   nothing (no new photo, no render).
 

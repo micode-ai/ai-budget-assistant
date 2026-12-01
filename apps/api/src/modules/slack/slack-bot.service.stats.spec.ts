@@ -3,7 +3,7 @@ import { parseCommand } from './helpers/parse-command';
 import { t } from './helpers/i18n';
 
 function build() {
-  const statsHandler = { handle: jest.fn().mockResolvedValue(undefined), handleCallback: jest.fn().mockResolvedValue(undefined) };
+  const statsHandler = { handle: jest.fn().mockResolvedValue(undefined), handleCallback: jest.fn().mockResolvedValue(undefined), handleAltCallback: jest.fn().mockResolvedValue(undefined) };
   const link = {
     userId: 'u', defaultAccountId: 'a', accountRole: 'editor', conversationId: null,
     user: { currencyCode: 'USD', language: 'en' },
@@ -40,6 +40,15 @@ describe('stats routing', () => {
       actions: [{ action_id: 'st_2_1' }],
     } as never);
     expect(statsHandler.handleCallback).toHaveBeenCalledWith('2_1', expect.objectContaining({ userId: 'u' }));
+  });
+
+  it('button cha_<id> reaches handleAltCallback with the id', async () => {
+    const { service, statsHandler } = build();
+    await service.handleInteractivity({
+      type: 'block_actions', user: { id: 'U1', team_id: 'T1' }, channel: { id: 'D1' },
+      actions: [{ action_id: 'cha_abcd1234abcd1234' }],
+    } as never);
+    expect(statsHandler.handleAltCallback).toHaveBeenCalledWith('abcd1234abcd1234', expect.objectContaining({ userId: 'u' }));
   });
 });
 

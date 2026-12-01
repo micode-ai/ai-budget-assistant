@@ -31,6 +31,7 @@ const series = (over: Partial<AdhocSeries> = {}): AdhocSeries =>
     truncated: false,
     truncatedLimit: null,
     noMerchantAmount: 0,
+    refundsNotNetted: false,
     matchedCount: null,
     startDate: '2026-01-01',
     endDate: '2026-01-31',
@@ -46,15 +47,36 @@ describe('chart result model', () => {
     ]);
   });
 
+  it('maps a weekday series in row order, a future row as a muted zero', () => {
+    const s = series({
+      appliedGroupBy: 'weekday',
+      appliedForm: 'bar',
+      rows: [
+        { label: 'Mon', amount: 5, pct: 100 },
+        { label: 'Tue', amount: 0, pct: 0, future: true },
+      ],
+    });
+    const pts = chartPoints(s);
+    expect(pts.map((p) => p.label)).toEqual(['Mon', 'Tue']);
+    expect(pts[0].color).toBeUndefined();
+    expect(pts[1]).toMatchObject({ value: 0 });
+    expect(pts[1].color).toBeDefined();
+  });
+
+  it('flags the refunds note only when the server says so', () => {
+    expect(chartNotes(series({ appliedGroupBy: 'item', refundsNotNetted: true })).refundsNotNetted).toBe(true);
+    expect(chartNotes(series()).refundsNotNetted).toBe(false);
+  });
+
   it('formats amounts like the category breakdown card', () => {
     expect(formatChartAmount(20, 'EUR')).toBe('20.00 EUR');
   });
 
   it('derives notes from fxApproximate, truncatedLimit, matchedCount and noMerchantAmount', () => {
-    expect(chartNotes(series())).toEqual({ approx: false, truncated: null, matched: null, noMerchant: null });
+    expect(chartNotes(series())).toEqual({ approx: false, truncated: null, matched: null, noMerchant: null, refundsNotNetted: false });
     expect(
       chartNotes(series({ fxApproximate: true, truncated: true, truncatedLimit: 1500, matchedCount: 7, noMerchantAmount: 12.5 })),
-    ).toEqual({ approx: true, truncated: 1500, matched: 7, noMerchant: 12.5 });
+    ).toEqual({ approx: true, truncated: 1500, matched: 7, noMerchant: 12.5, refundsNotNetted: false });
     // The cap comes from the server, not from whether the subject was a text search.
     expect(chartNotes(series({ truncated: true, truncatedLimit: 5000, matchedCount: 7 })).truncated).toBe(5000);
     expect(chartNotes(series({ truncated: true, truncatedLimit: 5000 })).truncated).toBe(5000);

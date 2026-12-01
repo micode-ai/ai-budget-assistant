@@ -17,7 +17,17 @@ const SUBJECT_KINDS: AdhocSubjectKind[] = [
   'merchant',
   'text',
 ];
-const GROUP_BYS: AdhocGroupBy[] = ['category', 'subcategory', 'merchant', 'day', 'week', 'month'];
+const GROUP_BYS: AdhocGroupBy[] = [
+  'category',
+  'subcategory',
+  'merchant',
+  'item',
+  'weekday',
+  'member',
+  'day',
+  'week',
+  'month',
+];
 const FORMS: AdhocForm[] = ['pie', 'bar', 'line'];
 const PERIODS: AdhocPeriod[] = [
   'this_week',
@@ -49,7 +59,7 @@ const pick = <T extends string>(v: unknown, allowed: T[]): T | undefined =>
 
 /**
  * Turns the model's raw tool arguments into a valid spec. An unknown `groupBy` rejects the whole
- * spec (null). Invalid form/groupBy pairs are coerced (name groupings -> pie, time groupings -> bar).
+ * spec (null). Invalid form/groupBy pairs are coerced (name groupings -> pie, time groupings and weekday -> bar).
  */
 export function normalizeSpec(raw: Record<string, unknown>): AdhocChartSpec | null {
   const groupByRaw = pick(raw.groupBy, GROUP_BYS);
@@ -59,13 +69,17 @@ export function normalizeSpec(raw: Record<string, unknown>): AdhocChartSpec | nu
   const subjectKind = pick(raw.subjectKind, SUBJECT_KINDS) ?? 'auto';
   const period = pick(raw.period, PERIODS) ?? 'this_month';
 
-  // Income has no merchant.
+  // Income has no merchant and no receipt line items.
   const groupBy: AdhocGroupBy =
-    measure === 'income' && groupByRaw === 'merchant' ? 'category' : groupByRaw;
+    measure === 'income' && (groupByRaw === 'merchant' || groupByRaw === 'item')
+      ? 'category'
+      : groupByRaw;
 
   const requested = pick(raw.form, FORMS);
   let form: AdhocForm;
-  if (TIME_GROUPINGS.includes(groupBy)) {
+  if (groupBy === 'weekday') {
+    form = 'bar';
+  } else if (TIME_GROUPINGS.includes(groupBy)) {
     form = requested === 'bar' || requested === 'line' ? requested : 'bar';
   } else {
     form = requested === 'pie' || requested === 'bar' ? requested : 'pie';

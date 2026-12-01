@@ -152,6 +152,11 @@ export function ChartResult({
           {t('chat.chartResult.noMerchant', { amount: format(notes.noMerchant) })}
         </Text>
       )}
+      {notes.refundsNotNetted && (
+        <Text style={[local.note, { color: theme.colors.textSecondary }]}>
+          {t('chat.chartResult.refundsNotNetted')}
+        </Text>
+      )}
       {notes.matched != null && (
         <Text style={[local.note, { color: theme.colors.textSecondary }]}>
           {t('chat.chartResult.matched', { count: notes.matched })}

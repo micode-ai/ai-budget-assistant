@@ -164,7 +164,25 @@ Model: `{subject:"ремонт", subjectKind:"auto", groupBy:"subcategory", form
    groupBy category / subcategory / merchant / **day** / **week** / month; pie + bar + **line**;
    measure expense + **income**; donut and line templates; app card (phone + desktop) with Share;
    tier, encryption, rate limit, cache; 11 locales; wiki page + user docs.
-2. **(S–M)**: `item` / `weekday` / `member` groupings, alternative buttons in bots.
+2. **(S–M) — DONE**: `item` / `weekday` / `member` groupings, alternative buttons in bots.
+   Decisions as built:
+   - `item`: label = canonicalName else description; no lines = one line (description, merchant,
+     "Unnamed item"); trimmed-lowercase grouping, most frequent spelling; top 6 + Other, 2% fold.
+     Category subject: if every line has its own category only in-subject lines count, scaled to the
+     in-subject share, else all lines scaled by share / amount. Refunds not netted per item;
+     `refundsNotNetted` is flagged only when the window has refunds and shown on image, card, narration.
+   - `weekday`: Mon-Sun, seven rows, net over elapsed days; no elapsed day = `future` (dashed, no
+     value); bar only.
+   - `member`: payer = `paidByUserId ?? userId`; refunds net to the original payer; departed/unknown
+     payers = one "Former member" row decided by membership; `topWithOther(..., 6)`, no 2% fold;
+     shared/business/trip with >= 2 members, else `not_shared` before any read or rate-limit hit.
+   - Tier: all Pro. Encryption tier 1 refuses `item` (`encrypted_names`); `weekday`/`member` without a
+     subject allowed.
+   - Bot alternatives: prefix `cha:`/`cha--`/`cha_` (not `ca`); 16-hex id in Redis `chart-alt:{id}` 24 h
+     via `setIfAbsent` (one retry, else button dropped); tap honoured for the same user still a member
+     of the stored account, else "expired"; ambiguous redraw answers `adhocAltAmbiguous`; WhatsApp <= 3
+     buttons titled `«name» (kind)` <= 20 chars, full labels in body; Slack separate message, DM only;
+     the app ignores alternatives.
 
 MVP rules the widening adds:
 - **Merchant subject**: substring matches on the merchant level are one store under different

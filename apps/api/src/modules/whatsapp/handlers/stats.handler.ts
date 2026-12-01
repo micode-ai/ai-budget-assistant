@@ -48,6 +48,15 @@ export class StatsHandler {
     await this.delivery.deliverPicker('whatsapp', waPhoneNumber, userId, { type, period }, language, gi);
   }
 
+  /**
+   * `id` is the part after `cha--`: an ad-hoc chart's alternative button. The tapping user comes
+   * from the WhatsApp link; the account only from the stored redraw (checked against that user).
+   */
+  async handleAltCallback(id: string, userState: WhatsAppUserState): Promise<void> {
+    const { userId, language, waPhoneNumber } = userState;
+    await this.delivery.deliverAlternative('whatsapp', waPhoneNumber, id, userId, language);
+  }
+
   private async render(userState: WhatsAppUserState, req: ChartRequest): Promise<void> {
     const { userId, accountId, language, waPhoneNumber } = userState;
     await this.delivery.deliver('whatsapp', waPhoneNumber, userId, accountId, req, language);

@@ -13,6 +13,7 @@ import { DebtsModule } from '../debts/debts.module';
 import { SemanticFilterModule } from '../ai/semantic-filter/semantic-filter.module';
 import { AdhocLoaderService } from './adhoc/adhoc-loader.service';
 import { AdhocChartService } from './adhoc/adhoc-chart.service';
+import { AdhocAlternativesService } from './adhoc/adhoc-alternatives.service';
 import { ChartsController } from './charts.controller';
 
 @Module({
@@ -34,6 +35,7 @@ import { ChartsController } from './charts.controller';
     ChartSubjectResolver,
     AdhocLoaderService,
     AdhocChartService,
+    AdhocAlternativesService,
   ],
   exports: [
     ChartRenderService,

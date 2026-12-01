@@ -519,6 +519,7 @@ export default {
       matched_other: '{{count}} overeenkomende transacties.',
       shareFailed: 'De grafiek kon niet worden gedeeld. Probeer het opnieuw.',
       noMerchant: 'Uitgaven zonder winkel: {{amount}}',
+      refundsNotNetted: 'Terugbetalingen worden niet per artikel afgetrokken.',
       refusal: {
         no_data: 'Geen overeenkomende transacties in die periode.',
         tier_required: 'Grafieken vanuit de chat zijn een Pro-functie.',

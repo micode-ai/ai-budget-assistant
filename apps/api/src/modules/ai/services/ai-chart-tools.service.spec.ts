@@ -122,6 +122,7 @@ const SERIES: AdhocSeries = {
   truncated: false,
   truncatedLimit: null,
   noMerchantAmount: 0,
+  refundsNotNetted: false,
   matchedCount: null,
   startDate: '2026-11-01',
   endDate: '2026-11-30',
@@ -139,7 +140,7 @@ describe('AiChartToolsService.executeDrawChart', () => {
   });
 
   it('rejects args normalizeSpec cannot accept without touching the service', async () => {
-    const r = await svc.executeDrawChart({ groupBy: 'weekday' }, 'acc-1', 'u-1');
+    const r = await svc.executeDrawChart({ groupBy: 'bogus' }, 'acc-1', 'u-1');
     expect(r).toEqual({
       actionType: 'draw_chart',
       success: false,
@@ -208,7 +209,7 @@ describe('draw_chart schema', () => {
   it('lists exactly the MVP enums and accepts no amount, id, colour or count', () => {
     expect(props.measure.enum).toEqual(['expense', 'income']);
     expect(props.subjectKind.enum).toEqual(['auto', 'project', 'category', 'tag', 'merchant', 'text']);
-    expect(props.groupBy.enum).toEqual(['category', 'subcategory', 'merchant', 'day', 'week', 'month']);
+    expect(props.groupBy.enum).toEqual(['category', 'subcategory', 'merchant', 'item', 'weekday', 'member', 'day', 'week', 'month']);
     expect(props.form.enum).toEqual(['pie', 'bar', 'line']);
     expect(props.period.enum).toEqual([
       'this_week',
@@ -294,6 +295,16 @@ describe('drawChartNarration', () => {
     expect(bot).not.toHaveProperty('noMerchantAmount');
     expect(JSON.stringify(bot)).not.toContain('87.5');
     expect(drawChartNarration(ok, false)).not.toHaveProperty('noMerchantAmount');
+  });
+
+  it('passes refundsNotNetted to bots and the app, with an instruction to mention it', () => {
+    const r = { ...ok, data: { series: { ...SERIES, refundsNotNetted: true }, attachment: {} } };
+    for (const bots of [true, false]) {
+      const n = drawChartNarration(r, bots);
+      expect(n.refundsNotNetted).toBe(true);
+      expect(String(n.instruction)).toMatch(/refundsNotNetted/);
+    }
+    expect(drawChartNarration(ok, false)).not.toHaveProperty('refundsNotNetted');
   });
 
   it('endDate is narrated clamped to today; the series keeps its own window', () => {

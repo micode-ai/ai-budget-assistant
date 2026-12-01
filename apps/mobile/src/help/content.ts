@@ -1538,8 +1538,13 @@ Ask the assistant to draw a chart and it builds one from your own data. The numb
 - "How much did I spend at Biedronka, by month?"
 - "Show my coffee spending by week as a line chart"
 - "Pie chart of my income by category this year"
+- "What did I spend the renovation money on?" (by item)
+- "Show my spending by day of the week"
+- "Who paid how much in our shared account this month?" (shared accounts)
 
 In the app the chart appears under the answer with a **Share** button that sends it as an image. In Telegram, WhatsApp and Slack the bot sends the chart as an image after its reply. If several things match your words (for example two projects), the assistant asks which one you mean. If your word is not a project, category, tag or store, the app searches your descriptions and receipt lines (this counts toward your AI requests).
+
+In Telegram, WhatsApp and Slack, when your words fit more than one thing (say a category and a store), the bot draws the first, and a button under the chart offers to redraw it as the other match, such as the category of the same name. The button works for you only and for 24 hours. All three groupings are Pro; by item, refunds are not subtracted from single items, and the chart says so.
 
 **Free and Pro:** Free covers spending by category (or one category) for this week or this month. Everything else - projects, tags, stores, words, income, other periods, store or over-time breakdowns - is Pro. You can request up to 10 charts every 10 minutes.
 `,
@@ -7257,8 +7262,13 @@ iOS, Android, Web
 - «Сколько я потратил в Biedronka по месяцам?»
 - «Покажи траты на кофе по неделям линией»
 - «Круговая диаграмма моих доходов по категориям за этот год»
+- «На что потрачено на ремонт?» (по позициям)
+- «Покажи траты по дням недели»
+- «Кто сколько заплатил в нашем общем счёте в этом месяце?» (общие счета)
 
 В приложении график появляется под ответом с кнопкой **Поделиться**, которая отправляет его картинкой. В Telegram, WhatsApp и Slack бот присылает график картинкой после ответа. Если под ваши слова подходит несколько вариантов (например, два проекта), ассистент спросит, какой из них вы имеете в виду. Если слово не похоже на проект, категорию, тег или магазин, приложение поищет по описаниям и строкам чеков (это идёт в счёт лимита запросов ИИ).
+
+В Telegram, WhatsApp и Slack, если ваши слова подходят сразу к нескольким вариантам (например, категории и магазину), бот рисует первый, а кнопка под графиком предлагает перерисовать его для другого варианта, например для категории с тем же названием. Кнопка работает только для вас и 24 часа. Все три разбивки - в Pro; по позициям возвраты не вычитаются из отдельных позиций, и график об этом сообщает.
 
 **Free и Pro:** в бесплатном плане есть расходы по категориям (или одной категории) за эту неделю или этот месяц. Всё остальное - проекты, теги, магазины, слова, доходы, другие периоды, разбивка по магазинам или по времени - в Pro. Можно запрашивать до 10 графиков за 10 минут.
 `,
@@ -12969,8 +12979,13 @@ iOS, Android, Web
 - «Скільки я витратив у Biedronka по місяцях?»
 - «Покажи витрати на каву по тижнях лінією»
 - «Кругова діаграма моїх доходів за категоріями цього року»
+- «На що витрачено на ремонт?» (за товарами)
+- «Покажи витрати за днями тижня»
+- «Хто скільки заплатив у нашому спільному рахунку цього місяця?» (спільні рахунки)
 
 У застосунку графік з'являється під відповіддю з кнопкою **Поділитися**, яка надсилає його картинкою. У Telegram, WhatsApp і Slack бот надсилає графік картинкою після відповіді. Якщо під ваші слова підходить кілька варіантів (наприклад, два проєкти), асистент запитає, який саме. Якщо слово не схоже на проєкт, категорію, тег чи магазин, застосунок пошукає в описах і рядках чеків (це зараховується до ліміту запитів ШІ).
+
+У Telegram, WhatsApp і Slack, якщо ваші слова підходять одразу до кількох варіантів (наприклад, категорії та магазину), бот малює перший, а кнопка під графіком пропонує перемалювати його для іншого варіанта, наприклад для категорії з такою самою назвою. Кнопка працює лише для вас і 24 години. Усі три розбивки - в Pro; за товарами повернення не віднімаються від окремих позицій, і графік про це повідомляє.
 
 **Free і Pro:** у безкоштовному плані є витрати за категоріями (або однією категорією) за цей тиждень чи місяць. Решта - проєкти, теги, магазини, слова, доходи, інші періоди, розбивка за магазинами чи за часом - у Pro. Можна запитувати до 10 графіків за 10 хвилин.
 `,
@@ -18629,8 +18644,13 @@ Poproś asystenta o wykres, a zbuduje go z Twoich danych. Liczby zawsze oblicza 
 - „Ile wydałem w Biedronce, miesiąc po miesiącu?"
 - „Pokaż wydatki na kawę tydzień po tygodniu jako wykres liniowy"
 - „Wykres kołowy moich przychodów według kategorii w tym roku"
+- „Na co poszły pieniądze na remont?” (według pozycji)
+- „Pokaż wydatki według dni tygodnia”
+- „Kto ile zapłacił na naszym wspólnym koncie w tym miesiącu?” (konta wspólne)
 
 W aplikacji wykres pojawia się pod odpowiedzią z przyciskiem **Udostępnij**, który wysyła go jako obraz. W Telegramie, WhatsAppie i Slacku bot wysyła wykres jako obraz po swojej odpowiedzi. Jeśli do Twoich słów pasuje kilka rzeczy (np. dwa projekty), asystent zapyta, o którą chodzi. Jeśli słowo nie jest projektem, kategorią, tagiem ani sklepem, aplikacja przeszuka opisy i pozycje z paragonów (liczy się to do limitu zapytań AI).
+
+W Telegramie, WhatsAppie i Slacku, gdy Twoje słowa pasują do kilku rzeczy naraz (np. kategorii i sklepu), bot rysuje pierwszą, a przycisk pod wykresem proponuje narysować go dla drugiej, np. dla kategorii o tej samej nazwie. Przycisk działa tylko dla Ciebie i przez 24 godziny. Wszystkie trzy podziały to Pro; przy podziale na pozycje zwroty nie są odejmowane od pojedynczych pozycji, a wykres o tym informuje.
 
 **Free i Pro:** w planie Free są wydatki według kategorii (lub jednej kategorii) za ten tydzień lub ten miesiąc. Reszta - projekty, tagi, sklepy, słowa, przychody, inne okresy, podział na sklepy lub w czasie - to Pro. Możesz poprosić o maksymalnie 10 wykresów na 10 minut.
 `,
@@ -24285,8 +24305,13 @@ Bitte den Assistenten, ein Diagramm zu zeichnen, und er baut es aus deinen eigen
 - „Wie viel habe ich bei Biedronka ausgegeben, nach Monaten?"
 - „Zeig meine Kaffee-Ausgaben nach Wochen als Liniendiagramm"
 - „Kreisdiagramm meiner Einnahmen nach Kategorie in diesem Jahr"
+- „Wofür habe ich das Renovierungsgeld ausgegeben?“ (nach Artikel)
+- „Zeig meine Ausgaben nach Wochentag“
+- „Wer hat diesen Monat wie viel auf unserem gemeinsamen Konto bezahlt?“ (gemeinsame Konten)
 
 In der App erscheint das Diagramm unter der Antwort mit einer Schaltfläche **Teilen**, die es als Bild sendet. In Telegram, WhatsApp und Slack schickt der Bot das Diagramm nach seiner Antwort als Bild. Passen mehrere Dinge zu deinen Worten (etwa zwei Projekte), fragt der Assistent, welches du meinst. Ist dein Wort weder Projekt, Kategorie, Tag noch Geschäft, durchsucht die App deine Beschreibungen und Belegzeilen (das zählt zu deinen KI-Anfragen).
+
+Passen deine Worte in Telegram, WhatsApp und Slack zu mehreren Dingen (etwa einer Kategorie und einem Geschäft), zeichnet der Bot das erste, und eine Schaltfläche unter dem Diagramm bietet an, es für das andere neu zu zeichnen, etwa für die gleichnamige Kategorie. Die Schaltfläche gilt nur für dich und 24 Stunden. Alle drei Aufteilungen sind Pro; nach Artikel werden Erstattungen nicht von einzelnen Artikeln abgezogen, und das Diagramm weist darauf hin.
 
 **Free und Pro:** Free umfasst Ausgaben nach Kategorie (oder eine Kategorie) für diese Woche oder diesen Monat. Alles andere - Projekte, Tags, Geschäfte, Wörter, Einnahmen, andere Zeiträume, Aufteilung nach Geschäft oder über die Zeit - ist Pro. Du kannst bis zu 10 Diagramme pro 10 Minuten anfordern.
 `,
@@ -29916,8 +29941,13 @@ Pide al asistente que dibuje un gráfico y lo construye con tus propios datos. L
 - «¿Cuánto gasté en Biedronka, por meses?»
 - «Muestra mis gastos en café por semanas como línea»
 - «Gráfico circular de mis ingresos por categoría este año»
+- «¿En qué gasté el dinero de la reforma?» (por artículo)
+- «Muestra mis gastos por día de la semana»
+- «¿Quién pagó cuánto en nuestra cuenta compartida este mes?» (cuentas compartidas)
 
 En la app el gráfico aparece bajo la respuesta con un botón **Compartir** que lo envía como imagen. En Telegram, WhatsApp y Slack el bot envía el gráfico como imagen después de su respuesta. Si varias cosas coinciden con tus palabras (por ejemplo dos proyectos), el asistente pregunta cuál quieres. Si la palabra no es un proyecto, categoría, etiqueta o tienda, la app busca en tus descripciones y líneas de recibos (cuenta para tus solicitudes de IA).
+
+En Telegram, WhatsApp y Slack, si tus palabras encajan con varias cosas (por ejemplo una categoría y una tienda), el bot dibuja la primera, y un botón bajo el gráfico ofrece redibujarlo para la otra, por ejemplo para la categoría del mismo nombre. El botón funciona solo para ti y durante 24 horas. Los tres desgloses son Pro; por artículo los reembolsos no se restan de cada artículo y el gráfico lo indica.
 
 **Free y Pro:** Free cubre los gastos por categoría (o una categoría) de esta semana o este mes. Todo lo demás - proyectos, etiquetas, tiendas, palabras, ingresos, otros periodos, desglose por tienda o en el tiempo - es Pro. Puedes pedir hasta 10 gráficos cada 10 minutos.
 `,
@@ -35536,8 +35566,13 @@ Demandez à l'assistant de dessiner un graphique et il le construit à partir de
 - « Combien ai-je dépensé chez Biedronka, par mois ? »
 - « Montre mes dépenses de café par semaine en courbe »
 - « Camembert de mes revenus par catégorie cette année »
+- « Pour quoi ai-je dépensé l'argent de la rénovation ? » (par article)
+- « Montre mes dépenses par jour de la semaine »
+- « Qui a payé combien sur notre compte partagé ce mois-ci ? » (comptes partagés)
 
 Dans l'app, le graphique apparaît sous la réponse avec un bouton **Partager** qui l'envoie sous forme d'image. Dans Telegram, WhatsApp et Slack, le bot envoie le graphique en image après sa réponse. Si plusieurs éléments correspondent à vos mots (par exemple deux projets), l'assistant demande lequel vous voulez. Si votre mot n'est ni un projet, ni une catégorie, ni une étiquette, ni un magasin, l'app cherche dans vos descriptions et lignes de reçus (cela compte dans vos requêtes IA).
+
+Dans Telegram, WhatsApp et Slack, quand vos mots correspondent à plusieurs choses (par exemple une catégorie et un magasin), le bot dessine la première, et un bouton sous le graphique propose de le redessiner pour l'autre, par exemple pour la catégorie du même nom. Le bouton ne fonctionne que pour vous et pendant 24 heures. Les trois répartitions sont Pro ; par article, les remboursements ne sont pas déduits des articles individuels, et le graphique l'indique.
 
 **Free et Pro :** Free couvre les dépenses par catégorie (ou une catégorie) pour cette semaine ou ce mois. Tout le reste - projets, étiquettes, magasins, mots, revenus, autres périodes, répartition par magasin ou dans le temps - est Pro. Vous pouvez demander jusqu'à 10 graphiques toutes les 10 minutes.
 `,
@@ -41154,8 +41189,13 @@ iOS, Android, Web
 - «Колькі я патраціў у Biedronka па месяцах?»
 - «Пакажы выдаткі на каву па тыднях лініяй»
 - «Круглая дыяграма маіх даходаў па катэгорыях за гэты год»
+- «На што патрачана на рамонт?» (па таварах)
+- «Пакажы выдаткі па днях тыдня»
+- «Хто колькі заплаціў у нашым агульным рахунку ў гэтым месяцы?» (агульныя рахункі)
 
 У праграме графік з'яўляецца пад адказам з кнопкай **Падзяліцца**, якая адпраўляе яго малюнкам. У Telegram, WhatsApp і Slack бот дасылае графік малюнкам пасля адказу. Калі пад вашы словы падыходзіць некалькі варыянтаў (напрыклад, два праекты), асістэнт спытае, які менавіта. Калі слова не падобна на праект, катэгорыю, тэг або краму, праграма пашукае ў апісаннях і радках чэкаў (гэта ідзе ў ліміт запытаў ШІ).
+
+У Telegram, WhatsApp і Slack, калі вашы словы падыходзяць адразу да некалькіх варыянтаў (напрыклад, катэгорыі і крамы), бот малюе першы, а кнопка пад графікам прапануе перамаляваць яго для іншага варыянта, напрыклад для катэгорыі з такой самай назвай. Кнопка працуе толькі для вас і 24 гадзіны. Усе тры разбіўкі - у Pro; па таварах вяртанні не адымаюцца ад асобных пазіцый, і графік пра гэта паведамляе.
 
 **Free і Pro:** у бясплатным плане ёсць выдаткі па катэгорыях (або адной катэгорыі) за гэты тыдзень ці месяц. Астатняе - праекты, тэгі, крамы, словы, даходы, іншыя перыяды, разбіўка па крамах ці па часе - у Pro. Можна запытваць да 10 графікаў за 10 хвілін.
 `,
@@ -46736,8 +46776,13 @@ Vraag de assistent een grafiek te tekenen en hij bouwt die uit je eigen gegevens
 - „Hoeveel heb ik bij Biedronka uitgegeven, per maand?"
 - „Laat mijn koffie-uitgaven per week zien als lijn"
 - „Cirkeldiagram van mijn inkomsten per categorie dit jaar"
+- „Waaraan heb ik het verbouwingsgeld uitgegeven?” (per artikel)
+- „Laat mijn uitgaven per dag van de week zien”
+- „Wie heeft deze maand hoeveel betaald op onze gedeelde rekening?” (gedeelde rekeningen)
 
 In de app verschijnt de grafiek onder het antwoord met een knop **Delen** die hem als afbeelding verstuurt. In Telegram, WhatsApp en Slack stuurt de bot de grafiek na zijn antwoord als afbeelding. Passen er meerdere dingen bij je woorden (bijvoorbeeld twee projecten), dan vraagt de assistent welke je bedoelt. Is je woord geen project, categorie, tag of winkel, dan doorzoekt de app je omschrijvingen en bonregels (dit telt mee voor je AI-verzoeken).
+
+Passen je woorden in Telegram, WhatsApp en Slack bij meerdere dingen (bijvoorbeeld een categorie en een winkel), dan tekent de bot de eerste, en een knop onder de grafiek biedt aan hem voor de ander opnieuw te tekenen, bijvoorbeeld voor de categorie met dezelfde naam. De knop werkt alleen voor jou en 24 uur lang. Alle drie de verdelingen zijn Pro; per artikel worden terugbetalingen niet van losse artikelen afgetrokken, en de grafiek meldt dat.
 
 **Free en Pro:** Free dekt uitgaven per categorie (of één categorie) voor deze week of deze maand. Al het andere - projecten, tags, winkels, woorden, inkomsten, andere periodes, verdeling per winkel of in de tijd - is Pro. Je kunt tot 10 grafieken per 10 minuten aanvragen.
 `,
@@ -52460,8 +52505,13 @@ Peça ao assistente que desenhe um gráfico e ele constrói-o com os seus própr
 - «Quanto gastei no Biedronka, por mês?»
 - «Mostra as despesas com café por semana em linha»
 - «Gráfico circular dos meus rendimentos por categoria este ano»
+- «Em que gastei o dinheiro das obras?» (por artigo)
+- «Mostra as despesas por dia da semana»
+- «Quem pagou quanto na nossa conta partilhada este mês?» (contas partilhadas)
 
 Na app o gráfico aparece por baixo da resposta com um botão **Partilhar** que o envia como imagem. No Telegram, WhatsApp e Slack o bot envia o gráfico como imagem depois da resposta. Se várias coisas coincidirem com as suas palavras (por exemplo dois projetos), o assistente pergunta qual quer. Se a palavra não for um projeto, categoria, etiqueta ou loja, a app pesquisa nas descrições e nas linhas dos recibos (conta para os seus pedidos de IA).
+
+No Telegram, WhatsApp e Slack, quando as suas palavras servem a várias coisas (por exemplo uma categoria e uma loja), o bot desenha a primeira, e um botão por baixo do gráfico propõe redesenhá-lo para a outra, por exemplo para a categoria com o mesmo nome. O botão só funciona para si e durante 24 horas. As três divisões são Pro; por artigo, os reembolsos não são subtraídos de cada artigo e o gráfico avisa.
 
 **Free e Pro:** o Free cobre despesas por categoria (ou uma categoria) desta semana ou deste mês. Tudo o resto - projetos, etiquetas, lojas, palavras, rendimentos, outros períodos, divisão por loja ou ao longo do tempo - é Pro. Pode pedir até 10 gráficos a cada 10 minutos.
 `,
@@ -58195,8 +58245,13 @@ Peça ao assistente para desenhar um gráfico e ele monta com os seus próprios 
 - "Quanto gastei no Biedronka, por mês?"
 - "Mostre meus gastos com café por semana em linha"
 - "Gráfico de pizza das minhas receitas por categoria neste ano"
+- "Em que gastei o dinheiro da reforma?" (por item)
+- "Mostre meus gastos por dia da semana"
+- "Quem pagou quanto na nossa conta compartilhada neste mês?" (contas compartilhadas)
 
 No app o gráfico aparece abaixo da resposta com um botão **Compartilhar** que o envia como imagem. No Telegram, WhatsApp e Slack o bot envia o gráfico como imagem depois da resposta. Se várias coisas combinarem com as suas palavras (por exemplo dois projetos), o assistente pergunta qual você quer. Se a palavra não for um projeto, categoria, tag ou loja, o app procura nas descrições e nas linhas dos recibos (isso conta nas suas solicitações de IA).
+
+No Telegram, WhatsApp e Slack, quando as suas palavras servem para várias coisas (por exemplo uma categoria e uma loja), o bot desenha a primeira, e um botão abaixo do gráfico oferece redesenhá-lo para a outra, por exemplo para a categoria com o mesmo nome. O botão só funciona para você e por 24 horas. As três divisões são Pro; por item, os reembolsos não são subtraídos de cada item e o gráfico avisa.
 
 **Free e Pro:** o Free cobre gastos por categoria (ou uma categoria) desta semana ou deste mês. Todo o resto - projetos, tags, lojas, palavras, receitas, outros períodos, divisão por loja ou ao longo do tempo - é Pro. Você pode pedir até 10 gráficos a cada 10 minutos.
 `,

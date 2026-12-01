@@ -4,11 +4,16 @@ import {
   ChartPickerButton,
   ChartSender,
   ChartSenderRegistry,
+  fitButtonLabel,
+  isAltButton,
   isGroupButtonId,
 } from '../../charts/chart-sender.registry';
 import { SlackClientService } from '../slack-client.service';
 import { t } from '../helpers/i18n';
 import { slackChartTarget } from './slack-target';
+
+/** Slack caps a button's text at 75 characters. */
+const SLACK_BUTTON_TEXT_MAX = 75;
 
 /**
  * Picker button ids are `<typeIdx>:<periodIdx>` (or `g<groupIdx>:<typeIdx>:<periodIdx>`);
@@ -17,6 +22,11 @@ import { slackChartTarget } from './slack-target';
 export function slackPickerId(buttonId: string): string {
   if (isGroupButtonId(buttonId)) return `sg_${buttonId.slice(1).replace(/:/g, '_')}`;
   return `st_${buttonId.replace(/:/g, '_')}`;
+}
+
+/** A button's Slack action id: the picker ids above, or `cha_<id>` for an ad-hoc chart's alternative. */
+export function slackButtonId(b: ChartPickerButton): string {
+  return isAltButton(b) ? `cha_${b.id}` : slackPickerId(b.id);
 }
 
 /**
@@ -50,15 +60,37 @@ export class SlackChartSender implements ChartSender, OnModuleInit {
   ): Promise<void> {
     const { teamId, channelId } = SlackChartSender.parseTarget(target);
     await this.client.uploadFile(teamId, channelId, png, 'chart.png', caption);
+    // Alternative buttons only in a DM (a channel id starting with `D`): in a shared channel the
+    // button would be offered to every member, not only the user who asked.
+    const alts = channelId.startsWith('D') ? buttons.flat().filter(isAltButton) : [];
+    const picker = buttons
+      .map((row) => row.filter((b) => !isAltButton(b)))
+      .filter((row) => row.length > 0);
     // The image is already delivered: a failed picker must not read as a failed chart.
     // An ad-hoc chart has no picker: skip the (empty) buttons block.
-    if (buttons.length === 0) return;
-    try {
-      await this.postPicker(teamId, channelId, buttons, lang);
-    } catch (err) {
-      this.logger.warn(
-        `stats picker failed after the image was sent: ${err instanceof Error ? err.message : err}`
-      );
+    if (picker.length > 0) {
+      try {
+        await this.postPicker(teamId, channelId, picker, lang);
+      } catch (err) {
+        this.logger.warn(
+          `stats picker failed after the image was sent: ${err instanceof Error ? err.message : err}`
+        );
+      }
+    }
+    if (alts.length > 0) {
+      try {
+        // No "Charts" heading: the full labels are the body, one button row each.
+        await this.client.sendButtons(
+          teamId,
+          channelId,
+          alts.map((b) => b.label).join('\n'),
+          alts.map((b) => [{ id: slackButtonId(b), title: fitButtonLabel(b.label, SLACK_BUTTON_TEXT_MAX) }])
+        );
+      } catch (err) {
+        this.logger.warn(
+          `adhoc alternative buttons failed after the image was sent: ${err instanceof Error ? err.message : err}`
+        );
+      }
     }
   }
 
@@ -78,7 +110,9 @@ export class SlackChartSender implements ChartSender, OnModuleInit {
       teamId,
       channelId,
       t('chartsTitle', lang),
-      buttons.map((row) => row.map((b) => ({ id: slackPickerId(b.id), title: b.label })))
+      buttons.map((row) =>
+        row.map((b) => ({ id: slackButtonId(b), title: fitButtonLabel(b.label, SLACK_BUTTON_TEXT_MAX) }))
+      )
     );
   }
 

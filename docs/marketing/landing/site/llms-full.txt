@@ -4872,8 +4872,13 @@ Ask the assistant to draw a chart and it builds one from your own data. The numb
 - "How much did I spend at Biedronka, by month?"
 - "Show my coffee spending by week as a line chart"
 - "Pie chart of my income by category this year"
+- "What did I spend the renovation money on?" (by item)
+- "Show my spending by day of the week"
+- "Who paid how much in our shared account this month?" (shared accounts)
 
 In the app the chart appears under the answer with a **Share** button that sends it as an image. In Telegram, WhatsApp and Slack the bot sends the chart as an image after its reply. If several things match your words (for example two projects), the assistant asks which one you mean. If your word is not a project, category, tag or store, the app searches your descriptions and receipt lines (this counts toward your AI requests).
+
+In Telegram, WhatsApp and Slack, when your words fit more than one thing (say a category and a store), the bot draws the first, and a button under the chart offers to redraw it as the other match, such as the category of the same name. The button works for you only and for 24 hours. All three groupings are Pro; by item, refunds are not subtracted from single items, and the chart says so.
 
 **Free and Pro:** Free covers spending by category (or one category) for this week or this month. Everything else - projects, tags, stores, words, income, other periods, store or over-time breakdowns - is Pro. You can request up to 10 charts every 10 minutes.
 
