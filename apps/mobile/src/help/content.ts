@@ -706,6 +706,7 @@ Grocery-store receipts often mix several kinds of items in one trip — food, ho
 - This also counts toward your category budgets — a budget on a category that only ever shows up inside a receipt split, like Alcohol or a deposit budget, finally tracks correctly, and a Groceries budget no longer counts the household items or the deposit from the same receipt.
 - Sometimes none of your existing categories fit a group of items. When that happens, the app suggests a brand-new category, shown as a chip marked with a **+** (for example, "+ Household chemicals 10"). Nothing is created yet — tap **Change categories** to reassign its items to one of your existing categories instead, or leave it as suggested. The new category is only actually created once you save the receipt.
 - The app no longer invents a category that duplicates one you already have — a translation, a synonym or a part of an existing category (for example "Bread" next to "Groceries"). Such items go to your existing category or its subcategory; a new category is suggested only for a genuinely new kind of spending, and the app never creates subcategories for you.
+- Already saved the receipt and the split is wrong? Open the expense: next to **Split Categories** tap the pencil icon to change the categories and amounts, or the bin icon to remove the split. The amounts must still add up to the expense total.
 
 Works the same way whether you scan through the app or through the Telegram, WhatsApp, or Slack bots.
 
@@ -6446,6 +6447,7 @@ iOS, Android, Web
 - Это также учитывается в ваших бюджетах по категориям — бюджет на категорию, которая встречается только внутри разделения чека, например Алкоголь или залог, наконец-то учитывается правильно, а бюджет Продукты больше не включает хозтовары или залог с того же чека.
 - Иногда ни одна из ваших существующих категорий не подходит для группы товаров. В этом случае приложение предлагает совершенно новую категорию — она показывается как чип, отмеченный значком **+** (например, «+ Бытовая химия 10»). Пока она не создаётся — нажмите **Изменить категории**, чтобы перенести её позиции в существующую категорию или оставить как предложено. Новая категория действительно создаётся только после сохранения чека.
 - Приложение больше не придумывает категории, дублирующие уже существующие: перевод, синоним или часть существующей категории (например, «Хлеб» рядом с «Продукты»). Такие позиции попадают в вашу существующую категорию или её подкатегорию; новая категория предлагается только для действительно нового вида трат, а подкатегории приложение само никогда не создаёт.
+- Чек уже сохранён, а разбивка неверная? Откройте расход: рядом с **Разделение категорий** нажмите на карандаш, чтобы поменять категории и суммы, или на корзину, чтобы убрать разбивку. Суммы по-прежнему должны складываться в сумму расхода.
 
 Работает одинаково — как при сканировании в приложении, так и через ботов в Telegram, WhatsApp или Slack.
 
@@ -12163,6 +12165,7 @@ iOS, Android, Web
 - Це також враховується у ваших бюджетах за категоріями — бюджет на категорію, яка з'являється лише всередині розподілу чека, наприклад Алкоголь або застава, нарешті враховується правильно, а бюджет Продукти більше не включає побутові товари чи заставу з того самого чека.
 - Іноді жодна з ваших наявних категорій не підходить для групи товарів. У такому разі додаток пропонує зовсім нову категорію — вона показується як чип, позначений значком **+** (наприклад, «+ Побутова хімія 10»). Поки що вона не створюється — натисніть **Змінити категорії**, щоб перенести її позиції до наявної категорії або залишити як запропоновано. Нова категорія справді створюється лише після збереження чека.
 - Застосунок більше не вигадує категорії, що дублюють наявні: переклад, синонім або частину наявної категорії (наприклад, «Хліб» поряд із «Продукти»). Такі позиції потрапляють до вашої наявної категорії або її підкатегорії; нова категорія пропонується лише для справді нового виду витрат, а підкатегорії застосунок сам ніколи не створює.
+- Чек уже збережено, а розподіл неправильний? Відкрийте витрату: поруч із **Розподіл категорій** натисніть олівець, щоб змінити категорії та суми, або кошик, щоб прибрати розподіл. Суми й далі мають складатися в суму витрати.
 
 Працює однаково незалежно від того, скануєте ви в додатку чи через ботів Telegram, WhatsApp або Slack.
 
@@ -17828,6 +17831,7 @@ Paragony z sklepów spożywczych często łączą różne rodzaje zakupów w jed
 - To liczy się też do Twoich budżetów kategorii — budżet na kategorię, która pojawia się wyłącznie w podziałach paragonów, na przykład Alkohol albo kaucja, w końcu jest liczony poprawnie, a budżet Spożywcze przestaje uwzględniać artykuły gospodarstwa domowego czy kaucję z tego samego paragonu.
 - Czasem żadna z Twoich istniejących kategorii nie pasuje do grupy pozycji. W takim przypadku aplikacja proponuje zupełnie nową kategorię, pokazaną jako chip oznaczony znakiem **+** (na przykład „+ Chemia gospodarcza 10"). Nie jest ona jeszcze utworzona — dotknij **Zmień kategorie**, aby przypisać jej pozycje do istniejącej kategorii albo zostawić ją tak, jak zaproponowano. Nowa kategoria zostaje faktycznie utworzona dopiero po zapisaniu paragonu.
 - Aplikacja nie tworzy już kategorii, które dublują istniejące — tłumaczenia, synonimu ani części istniejącej kategorii (np. „Pieczywo” obok „Jedzenia”). Takie pozycje trafiają do istniejącej kategorii lub jej podkategorii; nowa kategoria jest proponowana tylko dla naprawdę nowego rodzaju wydatków, a podkategorii aplikacja nigdy nie tworzy sama.
+- Paragon jest już zapisany, a podział się nie zgadza? Otwórz wydatek: obok **Podział kategorii** stuknij ikonę ołówka, aby zmienić kategorie i kwoty, albo kosz, aby usunąć podział. Kwoty nadal muszą sumować się do kwoty wydatku.
 
 Działa tak samo niezależnie od tego, czy skanujesz w aplikacji, czy przez bota Telegram, WhatsApp lub Slack.
 
@@ -23489,6 +23493,7 @@ Kassenbons vom Supermarkt enthalten oft mehrere Arten von Artikeln in einem Eink
 - Das zählt jetzt auch für deine Kategorie-Budgets — ein Budget für eine Kategorie, die nur innerhalb einer Beleg-Aufteilung vorkommt, etwa Alkohol oder Pfand, wird endlich korrekt erfasst, und ein Lebensmittel-Budget zählt die Haushaltsartikel oder das Pfand vom selben Beleg nicht mehr mit.
 - Manchmal passt keine deiner bestehenden Kategorien zu einer Gruppe von Artikeln. In diesem Fall schlägt die App eine brandneue Kategorie vor, angezeigt als Chip mit einem **+**-Zeichen (zum Beispiel „+ Haushaltschemie 10"). Sie wird noch nicht angelegt — tippe auf **Kategorien ändern**, um ihre Artikel stattdessen einer bestehenden Kategorie zuzuweisen oder sie wie vorgeschlagen zu belassen. Die neue Kategorie wird erst angelegt, wenn du den Beleg speicherst.
 - Die App erfindet keine Kategorie mehr, die eine vorhandene doppelt — eine Übersetzung, ein Synonym oder einen Teil einer bestehenden Kategorie (z. B. „Brot“ neben „Lebensmittel“). Solche Artikel landen in deiner bestehenden Kategorie oder deren Unterkategorie; eine neue Kategorie wird nur für eine wirklich neue Art von Ausgaben vorgeschlagen, und Unterkategorien legt die App nie selbst an.
+- Beleg schon gespeichert und die Aufteilung stimmt nicht? Öffne die Ausgabe: Neben **Kategorien aufteilen** tippst du auf das Stift-Symbol, um Kategorien und Beträge zu ändern, oder auf den Papierkorb, um die Aufteilung zu entfernen. Die Beträge müssen weiterhin die Summe der Ausgabe ergeben.
 
 Funktioniert genauso, egal ob du über die App oder über die Telegram-, WhatsApp- oder Slack-Bots scannst.
 
@@ -29125,6 +29130,7 @@ Los recibos del supermercado a menudo mezclan varios tipos de artículos en una 
 - Esto también cuenta ahora para tus presupuestos por categoría — un presupuesto de una categoría que solo aparece dentro de una división de recibo, como Alcohol o el depósito, por fin se contabiliza correctamente, y un presupuesto de Alimentación deja de contar los artículos del hogar o el depósito del mismo recibo.
 - A veces ninguna de tus categorías existentes encaja con un grupo de artículos. En ese caso, la aplicación sugiere una categoría totalmente nueva, mostrada como un chip marcado con un **+** (por ejemplo, "+ Productos de limpieza 10"). Todavía no se crea — toca **Cambiar categorías** para reasignar sus artículos a una categoría existente, o dejarla tal como se sugirió. La nueva categoría solo se crea de verdad cuando guardas el recibo.
 - La app ya no inventa una categoría que duplique una que ya tienes: una traducción, un sinónimo o una parte de una categoría existente (por ejemplo «Pan» junto a «Alimentación»). Esos artículos van a tu categoría existente o a su subcategoría; solo se sugiere una categoría nueva para un tipo de gasto realmente nuevo, y la app nunca crea subcategorías por ti.
+- ¿Ya guardaste el recibo y la división no es correcta? Abre el gasto: junto a **Dividir categorías**, toca el icono del lápiz para cambiar las categorías y los importes, o la papelera para quitar la división. Los importes deben seguir sumando el total del gasto.
 
 Funciona igual tanto si escaneas desde la aplicación como desde los bots de Telegram, WhatsApp o Slack.
 
@@ -34750,6 +34756,7 @@ Les tickets de supermarché mélangent souvent plusieurs types d'articles en un 
 - Cela compte désormais aussi dans vos budgets par catégorie — un budget sur une catégorie qui n'apparaît que dans une répartition de reçu, comme Alcool ou la consigne, est enfin comptabilisé correctement, et un budget Alimentation ne compte plus les produits ménagers ni la consigne du même reçu.
 - Parfois, aucune de vos catégories existantes ne correspond à un groupe d'articles. Dans ce cas, l'application suggère une toute nouvelle catégorie, affichée sous forme de puce marquée d'un **+** (par exemple, « + Produits d'entretien 10 »). Elle n'est pas encore créée — appuyez sur **Modifier les catégories** pour réattribuer ses articles à une catégorie existante, ou la laisser telle quelle. La nouvelle catégorie n'est réellement créée que lorsque vous enregistrez le reçu.
 - L'application n'invente plus de catégorie qui double une catégorie existante : traduction, synonyme ou partie d'une catégorie existante (par exemple « Pain » à côté de « Alimentation »). Ces articles vont dans votre catégorie existante ou sa sous-catégorie ; une nouvelle catégorie n'est proposée que pour un type de dépense réellement nouveau, et l'application ne crée jamais de sous-catégories à votre place.
+- Le reçu est déjà enregistré et la répartition est fausse ? Ouvrez la dépense : à côté de **Diviser les catégories**, touchez l'icône crayon pour modifier les catégories et les montants, ou la corbeille pour supprimer la répartition. Les montants doivent toujours correspondre au total de la dépense.
 
 Fonctionne de la même façon que vous scanniez depuis l'application ou depuis les bots Telegram, WhatsApp ou Slack.
 
@@ -40373,6 +40380,7 @@ iOS, Android, Web
 - Гэта таксама ўлічваецца ў вашых бюджэтах па катэгорыях — бюджэт на катэгорыю, якая сустракаецца толькі ўнутры падзелу чэка, напрыклад Алкаголь ці закладзь, нарэшце ўлічваецца правільна, а бюджэт Прадукты больш не ўключае гаспадарчыя тавары ці закладзь з таго ж чэка.
 - Часам ніводная з вашых наяўных катэгорый не падыходзіць для групы тавараў. У такім выпадку праграма прапануе зусім новую катэгорыю — яна паказваецца як чып, пазначаны значком **+** (напрыклад, «+ Бытавая хімія 10»). Пакуль яна не ствараецца — націсніце **Змяніць катэгорыі**, каб перанесці яе пазіцыі ў наяўную катэгорыю або пакінуць як прапанавана. Новая катэгорыя сапраўды ствараецца толькі пасля захавання чэка.
 - Праграма больш не прыдумвае катэгорыі, што дубліруюць наяўныя: пераклад, сінонім або частку наяўнай катэгорыі (напрыклад, «Хлеб» побач з «Прадукты»). Такія пазіцыі трапляюць у вашу наяўную катэгорыю або яе падкатэгорыю; новая катэгорыя прапануецца толькі для сапраўды новага віду трат, а падкатэгорыі праграма сама ніколі не стварае.
+- Чэк ужо захаваны, а падзел няправільны? Адкрыйце выдатак: побач з **Раздзяленне катэгорый** націсніце аловак, каб змяніць катэгорыі і сумы, або сметніцу, каб прыбраць падзел. Сумы па-ранейшаму павінны складацца ў суму выдатку.
 
 Працуе аднолькава незалежна ад таго, ці скануеце вы ў праграме, ці праз ботаў Telegram, WhatsApp або Slack.
 
@@ -45960,6 +45968,7 @@ Kassabonnen van de supermarkt combineren vaak meerdere soorten aankopen in één
 - Dit telt nu ook mee voor je categoriebudgetten — een budget op een categorie die alleen binnen een bonverdeling voorkomt, zoals Alcohol of statiegeld, wordt eindelijk correct bijgehouden, en een Boodschappen-budget telt de huishoudelijke producten of het statiegeld van dezelfde bon niet meer mee.
 - Soms past geen van je bestaande categorieën bij een groep items. In dat geval stelt de app een gloednieuwe categorie voor, weergegeven als een chip met een **+**-teken (bijvoorbeeld "+ Schoonmaakmiddelen 10"). Die wordt nog niet aangemaakt — tik op **Categorieën wijzigen** om de items ervan aan een bestaande categorie toe te wijzen, of hem te laten zoals voorgesteld. De nieuwe categorie wordt pas echt aangemaakt zodra je de bon opslaat.
 - De app verzint geen categorie meer die een bestaande dubbel doet: een vertaling, een synoniem of een deel van een bestaande categorie (bijvoorbeeld "Brood" naast "Boodschappen"). Zulke items gaan naar je bestaande categorie of de subcategorie ervan; een nieuwe categorie wordt alleen voorgesteld voor een echt nieuw soort uitgave, en subcategorieën maakt de app nooit zelf aan.
+- Bon al opgeslagen en klopt de verdeling niet? Open de uitgave: tik naast **Categorieën splitsen** op het potloodpictogram om categorieën en bedragen te wijzigen, of op de prullenbak om de verdeling te verwijderen. De bedragen moeten nog steeds optellen tot het totaal van de uitgave.
 
 Werkt hetzelfde of je nu scant via de app of via de Telegram-, WhatsApp- of Slack-bots.
 
@@ -51673,6 +51682,7 @@ Os talões de supermercado misturam muitas vezes vários tipos de artigos na mes
 - Isto conta também para os orçamentos por categoria — um orçamento numa categoria que só aparece dentro de uma divisão de talão, como Álcool ou um orçamento de depósitos, passa finalmente a acompanhar os gastos corretamente, e um orçamento de Supermercado deixa de contar os produtos para a casa ou o depósito do mesmo talão.
 - Por vezes nenhuma das suas categorias existentes serve para um grupo de artigos. Nesse caso, a aplicação sugere uma categoria nova, mostrada como um botão marcado com **+** (por exemplo, «+ Produtos de limpeza 10»). Nada é criado ainda — toque em **Alterar categorias** para passar esses artigos para uma das suas categorias existentes, ou deixe como sugerido. A nova categoria só é efetivamente criada quando guardar o talão.
 - A aplicação já não inventa uma categoria que duplique uma que já tem — uma tradução, um sinónimo ou uma parte de uma categoria existente (por exemplo «Pão» ao lado de «Supermercado»). Esses artigos vão para a sua categoria existente ou para uma subcategoria dela; só é sugerida uma categoria nova para um tipo de gasto realmente novo, e a aplicação nunca cria subcategorias por si.
+- Já guardou o talão e a divisão está errada? Abra a despesa: ao lado de **Dividir por categorias**, toque no ícone do lápis para alterar as categorias e os valores, ou no caixote do lixo para remover a divisão. Os valores continuam a ter de somar o total da despesa.
 
 Funciona da mesma forma quer digitalize na aplicação, quer através dos bots de Telegram, WhatsApp ou Slack.
 
@@ -57413,6 +57423,7 @@ Recibos de supermercado costumam misturar vários tipos de itens na mesma compra
 - Isso também conta para os seus orçamentos por categoria — um orçamento em uma categoria que só aparece dentro de uma divisão de recibo, como Bebidas alcoólicas ou um orçamento de vasilhame, finalmente acompanha os gastos corretamente, e um orçamento de Mercado deixa de contar os produtos de casa ou o vasilhame do mesmo recibo.
 - Às vezes nenhuma das suas categorias existentes serve para um grupo de itens. Quando isso acontece, o app sugere uma categoria nova, mostrada como um chip marcado com **+** (por exemplo, “+ Produtos de limpeza 10”). Nada é criado ainda — toque em **Alterar categorias** para passar esses itens para uma das suas categorias existentes, ou deixe como sugerido. A nova categoria só é criada de fato quando você salva o recibo.
 - O app não inventa mais uma categoria que duplique uma que você já tem — uma tradução, um sinônimo ou uma parte de uma categoria existente (por exemplo “Pão” ao lado de “Mercado”). Esses itens vão para a sua categoria existente ou para uma subcategoria dela; uma categoria nova só é sugerida para um tipo de gasto realmente novo, e o app nunca cria subcategorias por você.
+- Já salvou o recibo e a divisão está errada? Abra a despesa: ao lado de **Dividir por categorias**, toque no ícone de lápis para alterar as categorias e os valores, ou na lixeira para remover a divisão. Os valores ainda precisam somar o total da despesa.
 
 Funciona do mesmo jeito se você escanear pelo app ou pelos bots do Telegram, WhatsApp ou Slack.
 

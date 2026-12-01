@@ -102,6 +102,7 @@ Recibos de supermercado costumam misturar vários tipos de itens na mesma compra
 - Isso também conta para os seus orçamentos por categoria — um orçamento em uma categoria que só aparece dentro de uma divisão de recibo, como Bebidas alcoólicas ou um orçamento de vasilhame, finalmente acompanha os gastos corretamente, e um orçamento de Mercado deixa de contar os produtos de casa ou o vasilhame do mesmo recibo.
 - Às vezes nenhuma das suas categorias existentes serve para um grupo de itens. Quando isso acontece, o app sugere uma categoria nova, mostrada como um chip marcado com **+** (por exemplo, “+ Produtos de limpeza 10”). Nada é criado ainda — toque em **Alterar categorias** para passar esses itens para uma das suas categorias existentes, ou deixe como sugerido. A nova categoria só é criada de fato quando você salva o recibo.
 - O app não inventa mais uma categoria que duplique uma que você já tem — uma tradução, um sinônimo ou uma parte de uma categoria existente (por exemplo “Pão” ao lado de “Mercado”). Esses itens vão para a sua categoria existente ou para uma subcategoria dela; uma categoria nova só é sugerida para um tipo de gasto realmente novo, e o app nunca cria subcategorias por você.
+- Já salvou o recibo e a divisão está errada? Abra a despesa: ao lado de **Dividir por categorias**, toque no ícone de lápis para alterar as categorias e os valores, ou na lixeira para remover a divisão. Os valores ainda precisam somar o total da despesa.
 
 Funciona do mesmo jeito se você escanear pelo app ou pelos bots do Telegram, WhatsApp ou Slack.
 

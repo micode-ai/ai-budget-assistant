@@ -229,6 +229,11 @@ confidently wrong two times out of three.
   plaintext bounds the bottle count. Closing it means adding the field to `tier2` **and** to both
   `maybeEncrypt` call sites, in one change — the tier list alone would zero the plaintext with
   nothing encrypting it.
+- **Correcting a split after save does not teach the classifier.** The expense screen's split editor
+  ([ABA-885](https://github.com/micode-ai/ai-budget-assistant/issues/925), see
+  [expense-detail-editing](expense-detail-editing.md)) rewrites only the split rows; the line items'
+  `categoryId` and the learned `product_category_rules` stay as saved, so the same products are
+  split the same way on the next scan. Only **Change categories** on the confirm screen teaches.
 - A user can still hand-assign a line to the deposit category in `ItemCategorySheet`, producing a
   second group with the same `categoryId`.
 - No backfill of already-scanned receipts; no splits for bank/Wise imports or manual entry (neither

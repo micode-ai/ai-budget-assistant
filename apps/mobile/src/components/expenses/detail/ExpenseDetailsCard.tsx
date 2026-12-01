@@ -520,9 +520,27 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
           <View style={styles.detailRow}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
               <Text style={styles.detailLabel}>{t('splits.title')}</Text>
-              <TouchableOpacity onPress={handleRemoveSplits}>
-                <Ionicons name="trash-outline" size={16} color={theme.colors.danger} />
-              </TouchableOpacity>
+              {/* Edit reopens SplitEditor seeded with the current splits;
+                  persistSplits replaces them, so a receipt's auto-split can
+                  be corrected without deleting it first. */}
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+                <TouchableOpacity
+                  onPress={() => setShowSplitEditor(true)}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('common.edit')}
+                  hitSlop={8}
+                >
+                  <Ionicons name="create-outline" size={16} color={theme.colors.primary} />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={handleRemoveSplits}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('splits.removeSplit')}
+                  hitSlop={8}
+                >
+                  <Ionicons name="trash-outline" size={16} color={theme.colors.danger} />
+                </TouchableOpacity>
+              </View>
             </View>
             {splits.map((split) => {
               const cat = getCategoryById(split.categoryId);

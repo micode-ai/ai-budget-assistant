@@ -128,8 +128,24 @@ Logic is the pure `features/expenses/repeatExpense.ts`; contract `docs/contracts
 - It is an ordinary local create with a fresh id, so the offline queue and `maybeEncrypt` on push apply unchanged.
 - Not built yet: desktop shortcut, swipe action, "Frequent" strip.
 
+## Category splits on a saved expense (ABA-885)
+
+The detail card (`src/components/expenses/detail/ExpenseDetailsCard.tsx`, shared by the phone screen
+and the desktop expense dialog) shows an existing split with a **pencil** (reopens `SplitEditor`
+seeded with the current splits) and a **bin** (deletes them). Before ABA-885 only the bin existed:
+the "Split Expense" button is shown only while there are no splits, so a receipt's auto-split could
+not be corrected, only thrown away.
+
+- Saving goes through `persistSplits`, which deletes and rewrites the local rows and calls
+  `api.setExpenseSplits` — replace semantics, so edit and create share one path.
+- Editing a split here changes only `ExpenseCategorySplit` rows. It does **not** touch the receipt's
+  per-line `ExpenseItem.categoryId` and does **not** unlearn the product rules learned at save time,
+  so the next scan repeats the assignment — see [receipt-category-split](receipt-category-split.md).
+- The icons are not gated on `canEdit`; `POST`/`DELETE /expenses/:id/splits` are behind
+  `ViewerBlockGuard`.
+
 ## History
 
 ABA-379 (expense currency editable; income followed under tech-debt `income-currency-not-editable`)
 · ABA-568 (receipt item regeneration, the merge suggestion, origin badges) · ABA-625 (the
-suggestion's pairing rules rewritten) · receipt zoom viewer ([ABA-700](https://github.com/micode-ai/ai-budget-assistant/issues/733)).
+suggestion's pairing rules rewritten) · receipt zoom viewer ([ABA-700](https://github.com/micode-ai/ai-budget-assistant/issues/733)). · [ABA-885](https://github.com/micode-ai/ai-budget-assistant/issues/925) (edit a saved category split, not only delete it).
