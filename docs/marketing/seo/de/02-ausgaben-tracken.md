@@ -153,7 +153,7 @@ Tracking beantwortet, wie viel du bereits wofür ausgegeben hast. Ein Haushaltsb
 ## Verwandte Ratgeber
 
 - [Kontoauszug importieren statt alles abzutippen](/blog/de/kontoauszug-importieren/)
-- [Beste Haushaltsbuch App 2026: Ein ehrlicher Vergleich](/blog/de/beste-haushaltsbuch-app/)
+- [Beste Haushaltsbuch App: YNAB, Wallet, Finanzguru im Vergleich](/blog/de/beste-haushaltsbuch-app/)
 - [Ausgaben-Karte: Sieh, wohin dein Geld wirklich geht](/blog/de/ausgaben-karte/)
 - [Ausgaben automatisch erfassen statt alles selbst eintippen](/blog/de/ausgaben-automatisch-erfassen/)
 - [Kassenbons scannen: warum die Posten zählen, nicht die Summe](/blog/de/kassenbons-scannen/)

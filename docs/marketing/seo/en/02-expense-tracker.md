@@ -153,7 +153,7 @@ Tracking answers how much you have already spent and on what. A budget is a plan
 ## Related guides
 
 - [How to Import a Bank Statement Into a Budget App](/blog/en/import-bank-statement/)
-- [Best Budgeting Apps in 2026: An Honest Buyer's Guide](/blog/en/best-budgeting-apps/)
+- [Best Budgeting Apps Compared: YNAB, Wallet, Monefy & More](/blog/en/best-budgeting-apps/)
 - [Expense Map: See Every Purchase Pinned on a Map](/blog/en/expense-map/)
 - [Automatic Expense Tracking: Stop Typing Every Purchase](/blog/en/automatic-expense-tracking/)
 - [Receipt Scanner App That Reads Every Item, Not Just Totals](/blog/en/receipt-scanner-app/)

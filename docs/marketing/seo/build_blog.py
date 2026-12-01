@@ -1057,6 +1057,14 @@ def build():
         if term:
             ld["@graph"].append({"@type": "DefinedTerm", "name": m["term"], "description": term,
                                  "inLanguage": m["lang"], "url": url})
+        # A "best apps" roundup names its apps in frontmatter `itemlist:` ("A | B | C", article
+        # order), emitted as an ItemList so search and answer engines read the list as a list.
+        # Names only: a ListItem url would claim each entry has its own page on this site.
+        items = [n.strip() for n in m.get("itemlist", "").split("|") if n.strip()]
+        if items:
+            ld["@graph"].append({"@type": "ItemList", "name": title, "numberOfItems": len(items),
+                                 "itemListElement": [{"@type": "ListItem", "position": i, "name": n}
+                                                     for i, n in enumerate(items, 1)]})
         body_html = to_html(a["body"], lang)
         # Lead with the publication date and add "Updated" only when the file really changed
         # later. git_date() is the last-commit date, so a repo-wide frontmatter edit would

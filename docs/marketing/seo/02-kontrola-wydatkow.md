@@ -155,7 +155,7 @@ Kontrola wydatków odpowiada na pytanie, ile i na co już wydałeś. Budżet to 
 ## Powiązane przewodniki
 
 - [Jak zaimportować wyciąg bankowy do budżetu](/blog/pl/jak-zaimportowac-wyciag-bankowy/)
-- [Najlepsze aplikacje do budżetu w 2026 roku](/blog/pl/najlepsze-aplikacje-do-budzetu/)
+- [Najlepsze aplikacje do budżetu: YNAB, Wallet, Monefy i inne](/blog/pl/najlepsze-aplikacje-do-budzetu/)
 - [Mapa wydatków: zobacz na mapie, gdzie wydajesz pieniądze](/blog/pl/mapa-wydatkow/)
 - [Automatyczne zapisywanie wydatków bez wysiłku](/blog/pl/automatyczne-zapisywanie-wydatkow/)
 - [Skanowanie paragonów: liczą się pozycje, nie suma](/blog/pl/skanowanie-paragonow/)

@@ -582,7 +582,7 @@ Tracking beantwortet, wie viel du bereits wofür ausgegeben hast. Ein Haushaltsb
 ## Verwandte Ratgeber
 
 - [Kontoauszug importieren statt alles abzutippen](/blog/de/kontoauszug-importieren/)
-- [Beste Haushaltsbuch App 2026: Ein ehrlicher Vergleich](/blog/de/beste-haushaltsbuch-app/)
+- [Beste Haushaltsbuch App: YNAB, Wallet, Finanzguru im Vergleich](/blog/de/beste-haushaltsbuch-app/)
 - [Ausgaben-Karte: Sieh, wohin dein Geld wirklich geht](/blog/de/ausgaben-karte/)
 - [Ausgaben automatisch erfassen statt alles selbst eintippen](/blog/de/ausgaben-automatisch-erfassen/)
 - [Kassenbons scannen: warum die Posten zählen, nicht die Summe](/blog/de/kassenbons-scannen/)
@@ -760,99 +760,93 @@ Achte auf eine, bei der das Erfassen mühelos ist, sonst hörst du nach einer Wo
 
 *Verwandte Artikel: [Geld sparen mit einem konkreten Plan](/blog/de/geld-sparen/) | [Ausgaben tracken, ohne aufzugeben](/blog/de/ausgaben-tracken/)*
 
-## Beste Haushaltsbuch App 2026: Ein ehrlicher Vergleich
+## Beste Haushaltsbuch App: YNAB, Wallet, Finanzguru im Vergleich
 URL: https://ai-budget.pl/blog/de/beste-haushaltsbuch-app/
 
-Such nach der besten Haushaltsbuch App, und du findest hundert Ranglisten, die meisten recyceln dieselben Namen. Das Problem ist, dass die "beste" App keine feste Größe ist. Es hängt davon ab, ob du mit Karte oder bar zahlst, ob du allein oder mit einem Partner budgetierst, wie viel dir Datenschutz bedeutet und ob du überhaupt manuelles Eintippen erträgst.
+**Stand: Dezember 2026.** Willst du Bankanbindung, wähle Finanzguru, Outbank, Wallet by BudgetBakers oder YNAB. Willst du ein Budget nach Methode, wähle YNAB. Willst du das simpelste Ausgabenbuch, wähle Monefy. Und wenn Erfassen per Sprache, Kassenbon-Foto und Chat sowie ein geteiltes Budget mit Rollen wichtiger sind als eine Live-Bankverbindung, wähle AI Budget Assistant (unsere eigene App, lies den Vergleich also mit diesem Wissen).
 
-Dieser Artikel überspringt die Bestenliste und schaut darauf, was tatsächlich darüber entscheidet, ob eine Haushaltsbuch App hängen bleibt: Aufwand, Teilen, Import, KI, Datenschutz, Währung und Preis. Danach geht er die wichtigsten App-Typen mit ehrlichen Kompromissen durch und wo AI Budget Assistant hineinpasst.
+Unten findest du eine Tabelle und dann zu jeder App einen ehrlichen Abschnitt: für wen sie passt und wo sie verliert. Die Angaben zur Konkurrenz stammen von deren offiziellen Seiten und aus unseren eigenen Einzelvergleichen, geprüft im Oktober beziehungsweise Dezember 2026. Keine Sterne-Bewertungen, keine erfundenen Zahlen. Preise und Tarife ändern sich, bestätige sie also vor dem Kauf.
 
-## Was bei der Wahl einer Haushaltsbuch App wirklich zählt
+## Haushaltsbuch Apps im Vergleich (Stand: Dezember 2026)
 
-Bevor du Produkte vergleichst, werde dir über die Kriterien klar. Die meisten Menschen wählen nach Funktionen, die sie nie nutzen, und übersehen die eine, die alles entscheidet.
+| App | Plattformen | Preis | Bankanbindung | Teilen zu zweit | Beleg, Sprache, KI |
+|---|---|---|---|---|---|
+| **AI Budget Assistant** | Android, Web (auf dem iPhone über Safari und Startbildschirm); keine native iOS-App | Kostenloser Tarif; Pro 4,49 €/Monat oder 26,99 €/Jahr, 7 Tage Testphase | Keine; CSV/PDF-Kontoauszug-Import, unter Android Erfassung von Bank-Benachrichtigungen | Ja, Rollen Inhaber/Bearbeiter/Betrachter; mehr als 1 Mitglied braucht Pro | Kassenbon-Scan mit Posten, Spracheingabe, KI-Chat |
+| **YNAB** | iOS, Android, Web | 34 Tage Testphase, danach 14,99 USD/Monat oder 109 USD/Jahr | Ja, automatisch | Ein Abo für bis zu sechs Personen | KI auf den geprüften Seiten nicht beschrieben |
+| **Wallet by BudgetBakers** | Web, iOS, Android | Kostenloser Start; Premium mit Testphase | Ja, automatisch | Auch für Familienfinanzen positioniert | Kategorien lernen aus synchronisierten Banktransaktionen |
+| **Monefy** | Android, iOS | Kostenlose Basis; optional Premium | Nein | Nein, nur Sync deiner eigenen Geräte | Keine KI, auf Einfachheit gebaut |
+| **Money Manager** (Realbyte) | Android, iOS | Kostenlos mit In-App-Käufen; im US-App-Store 2,49 USD/Monat oder 19,99 USD/Jahr | Nicht beschrieben | Nicht beschrieben | Speichert Belegfotos bei Buchungen; KI nicht beschrieben |
+| **Finanzguru** | Auf den geprüften Seiten nicht genannt | Kostenlose Version; Plus laut Website 0,99 € pro Woche | Ja, über 4.000 Banken und Anbieter | Auf der Seite nicht erwähnt | Verträge werden automatisch erkannt; Beleg-Scan und Sprache nicht erwähnt |
+| **Outbank** | iPhone, iPad, Mac, Android | 14 Tage kostenlose Testversion, danach Abo (Preis auf der Startseite nicht genannt) | Ja, über 4.500 Banken und Bezahlservices | Auf der Seite nicht erwähnt | Budgets und Fixkosten; Beleg-Scan und KI nicht erwähnt |
+| **Excel-Haushaltsbuch** | Computer, Handy je nach Programm | Je nach Programm | Nein | Datei von Hand teilen | Nein |
 
-**Wie wenig Arbeit eine Ausgabe kostet.** Das ist der einzelne beste Anhaltspunkt dafür, ob du eine App über Woche zwei hinaus weiternutzt. Wenn das Hinzufügen eines Kaffees dreißig Sekunden Tippen und Antippen kostet, hörst du auf. Wenn es drei Sekunden per Sprache oder ein Foto des Belegs braucht, hörst du nicht auf. Alles andere ist zweitrangig.
+Zwei Hinweise. Datenschutz und Offline-Nutzung unterscheiden sich: Unsere Android-App speichert zuerst lokal und synchronisiert später, die Web-Version braucht Internet; Monefy sagt auf seiner Seite, dass Daten auf deinem Gerät oder in deinem eigenen Google Drive oder Dropbox bleiben. Und Sprachen: AI Budget Assistant hat neun Oberflächensprachen, Wallet nennt 50 und Monefy über 25; bei den anderen schau in die Store-Beschreibung, ob Deutsch dabei ist.
 
-**Ob sie ein geteiltes oder Familienbudget unterstützt.** Wer Geld mit einem Partner verwaltet, dem ist eine App, die nur eine Person trackt, nur ein halbes Werkzeug. Du brauchst beide Personen, die vom eigenen Handy aus in eine Echtzeit-Ansicht eintragen, idealerweise mit Rollen, sodass ein nur-betrachtender Angehöriger sehen kann, ohne zu bearbeiten.
+## AI Budget Assistant: am besten, wenn das Erfassen das Problem ist
 
-**Bankauszug-Import.** Wer mit Karte zahlt, füllt mit dem Import eines CSV- oder PDF-Auszugs Wochen an Historie in Minuten nach. Eine App, die dich zwingt, jede Transaktion von Hand zu tippen, kämpft gegen dich.
+**Am besten für:** Menschen, die ein Haushaltsbuch nach zwei Wochen aufgeben, weil jeder Eintrag Arbeit ist. Du erfasst eine Ausgabe per Sprache („zwölf für Kaffee"), per Kassenbon-Foto oder per Chat-Befehl in normaler Sprache, und die App fragt nach deiner Bestätigung, bevor sie etwas speichert. Dazu kommen geteilte Konten mit Rollen, Kontoauszug-Import (zum Beispiel [Sparkasse-CSV](/blog/de/sparkasse-kontoauszug-csv/), Revolut und Wise), ein Abo-Manager, mehrere Währungen und 9 Sprachen.
 
-**Ob sie KI nutzt, und wofür.** KI ist nützlich, wenn sie Arbeit abnimmt: einen gesprochenen Satz in eine kategorisierte Ausgabe verwandeln, einen Beleg lesen oder "Wie viel haben wir diesen Monat für Lebensmittel ausgegeben?" beantworten, ohne dass du einen Bericht baust. Sie ist Lärm, wenn sie nur ein angeschraubter Chatbot ist.
+**Ehrliche Schwäche:** Es gibt keine native iOS-App (auf dem iPhone nutzt du die Web-Version in Safari, zum Startbildschirm hinzugefügt, und sie braucht Internet) und keine Live-Anbindung an dein Girokonto. Du tippst, sprichst, fotografierst, importierst Auszüge oder erfasst unter Android Bank-Benachrichtigungen. Der kostenlose Tarif hat 3 Konten und 50 KI-Anfragen pro Monat, und die App ist jünger als die etablierten Anbieter hier.
 
-**Datenschutz und Offline-Nutzung.** Bleiben deine Daten verschlüsselt? Funktioniert die App im Flugzeug oder im Keller ohne Signal? Offline-first-Apps speichern zuerst lokal und synchronisieren später, sodass deine Daten nicht ständig dein Gerät verlassen.
+Starte auf [ai-budget.pl](https://ai-budget.pl) (ohne Karte) oder bei [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant). So sieht das im Alltag aus: [Ausgaben tracken](/blog/de/ausgaben-tracken/).
 
-**Mehrwährung und Preis.** Wer reist oder im Ausland lebt, dem erspart automatische Währungsumrechnung echten Ärger. Und ein echter kostenloser Tarif lässt dich die Gewohnheit testen, bevor du zahlst. Vorsicht bei Apps, die für eine "kostenlose" Testphase eine Karte verlangen.
+## YNAB: am besten, wenn du eine Methode willst
 
-## Die wichtigsten Typen von Haushaltsbuch Apps
+**Am besten für:** Menschen, die festlegen wollen, wofür jeder eingegangene Euro gedacht ist, bevor sie ihn ausgeben. Das ist YNABs echte Stärke, und die App ist darum herum gebaut. Sie verknüpft deine Konten, hat Apps für iOS, Android und Web und bietet Werkzeuge für Schulden und Nettovermögen.
 
-Im Überblick vergleichen sich die wichtigsten Kategorien so:
+**Ehrliche Schwäche:** der Preis, 14,99 USD im Monat oder 109 USD im Jahr nach 34 Tagen Testphase, deutlich mehr als unser Pro. Und die Zero-Based-Disziplin kann schwer wirken, wenn du lieber locker „tracken und durchsehen" willst. Wir erzwingen diese Methode nicht. Der ganze Vergleich: [YNAB oder AI Budget Assistant](/blog/de/ynab-alternative-vergleich/).
 
-| App-Typ | Am besten für | Hauptnachteil | Preis |
-|---|---|---|---|
-| Bank-eigen | Einen schnellen Blick auf ein Konto | Sieht nur diese Bank: kein Bargeld, kein Teilen, keine kontoübergreifenden Budgets | Kostenlos |
-| Tabelle | Wer volle manuelle Kontrolle mag | Jeder Eintrag manuell; kein Scannen, keine Sprache, kein einfaches Teilen in Echtzeit | Kostenlos |
-| Umschlagstil | Vielausgeber, die jeden Euro planen wollen | Verlangt Zero-Based-Disziplin; wirkt schwer beim lockeren Tracken | Kostenlos–kostenpflichtig |
-| KI-first / Alles-in-einem | Alle, die nach zwei Wochen aufhören zu erfassen | Neuer, mit kürzerer Erfolgsbilanz; auf Funktionsüberladung achten | Kostenlos–kostenpflichtig |
+## Wallet by BudgetBakers: am besten für die Live-Bankanbindung
 
-### Bank-eigene Apps
+**Am besten für:** Menschen, die Transaktionen automatisch von der Bank wollen und Apps für Web, iOS und Android brauchen. Laut eigener Seite bietet Wallet 50 Sprachen und ist ISO-27001-zertifiziert.
 
-Die meisten Banken liefern heute einen eingebauten Ausgaben-Tracker. Er ist kostenlos, schon verbunden und kategorisiert deine Kartentransaktionen automatisch.
+**Ehrliche Schwäche:** Der Datenexport ist bei Wallet eine kostenpflichtige Funktion, exportiere also deine Historie, bevor du Premium kündigst. Der Preis hängt von der Region ab. Details samt Vergleich beim Teilen: [Wallet by BudgetBakers oder AI Budget Assistant](/blog/de/wallet-budgetbakers-vergleich-ai-budget-assistant/).
 
-Der Haken: Er sieht nur dieses eine Konto. Barzahlungen sind unsichtbar, andere Banken sind unsichtbar, und meist kannst du nicht kontenübergreifend budgetieren oder mit einem Partner teilen. Die Kategorisierung ist außerdem generisch und oft auf eine Weise falsch, die du nicht korrigieren kannst. Gut für einen groben Blick, schwach für ein echtes Budget.
+## Monefy: am besten für das simpelste Ausgabenbuch
 
-### Tabellen
+**Am besten für:** Menschen, die nur einen Betrag eintragen, eine Kategorie wählen und weitermachen wollen. Die Website beschreibt das Erfassen eines Kaufs in zwei Fingertipps. Es gibt Apps für Android und iOS, die Daten bleiben auf deinem Gerät oder in deinem Google Drive oder Dropbox.
 
-Eine Tabelle ist das flexibelste Werkzeug auf dieser Liste. Du kontrollierst jede Formel, nichts ist verborgen, und sie kostet nichts. Für Menschen, die das Pflegen ehrlich genießen, ist sie schwer zu schlagen.
+**Ehrliche Schwäche:** Alles ist manuell, ohne Bankanbindung, ohne KI und ohne echtes Budget für mehrere Personen (die Synchronisierung betrifft nur deine eigenen Geräte). Vergleich: [Monefy oder AI Budget Assistant](/blog/de/monefy-vergleich-ai-budget-assistant/). Beim Umstieg behält der [Wechsel von Monefy, Wallet oder Money Manager](/blog/de/wechsel-von-monefy-wallet-moneymanager/) deine Kategorien.
 
-Der Nachteil ist Aufwand und Disziplin. Jede Transaktion ist manuell, es gibt keinen Belegscan und keine Spracheingabe, und das Teilen in Echtzeit über zwei Handys ist umständlich. Die meisten Menschen starten eine Budget-Tabelle mit Begeisterung und geben sie innerhalb eines Monats auf. Wer das schon zweimal getan hat, für den ist die Tabelle nicht die Antwort.
+## Money Manager: am besten für ein detailliertes Kassenbuch
 
-### Apps im Umschlagstil
+**Am besten für:** Menschen, die Buchführung mögen: viele Kontotypen, Kategorien mit Unterkategorien, Kalenderansicht und Doppelbuchung für Darlehen oder Ersparnisse. Das Abo ist günstiger als unser Pro. Gemeint ist Money Manager Expense & Budget von Realbyte; eine nicht verwandte App trägt denselben Namen.
 
-Diese digitalisieren die alte Bargeld-Umschlagmethode: Du weist jeden Euro im Voraus einer Kategorie zu, und Ausgaben ziehen diesen Umschlag herunter. Der Ansatz ist hervorragend für Menschen, die zu viel ausgeben, weil er Absicht erzwingt, bevor Geld fließt.
+**Ehrliche Schwäche:** Es ist ein manuelles Kassenbuch. Gemeinsame Budgets und KI werden auf den geprüften Seiten nicht beschrieben, das Eintippen bleibt also an dir hängen. Vergleich: [Money Manager oder AI Budget Assistant](/blog/de/money-manager-vergleich-ai-budget-assistant/).
 
-Der Kompromiss ist, dass er eine bestimmte Denkweise verlangt. Zero-Based-Budgetieren, bei dem jeder Euro zugewiesen wird, funktioniert für manche wunderbar und fühlt sich für andere wie ein Teilzeitjob an. Wer einen leichteren "tracken und durchsehen"-Ansatz statt "plane jeden Euro" will, dem können Umschlag-Apps schwer vorkommen.
+## Finanzguru: am besten für Verträge und Abos mit Bankkonto
 
-### KI-first- und Alles-in-einem-Apps
+**Am besten für:** Menschen, die ihre Konten verbinden und Verträge sowie Abos automatisch erkennen lassen wollen. Laut Website gibt es eine kostenlose Version mit Kontoverknüpfung, Einnahmen-und-Ausgaben-Ansicht und Vertragsübersicht; Plus kostet laut Seite 0,99 € pro Woche.
 
-Eine neuere Kategorie, gebaut darum, manuelle Arbeit zu entfernen. Du fügst Ausgaben hinzu, indem du sprichst, Belege fotografierst oder Befehle in normaler Sprache tippst, und du stellst Fragen, statt Berichte zu bauen. Der ehrliche Vorbehalt: KI-first-Apps sind jünger als die etablierten, manche haben also kürzere Erfolgsbilanzen. Die guten lösen aber das Aufwandsproblem, das die meisten Budgets tötet. Wenn "Ich höre nach zwei Wochen auf zu erfassen" dein Muster ist, ist diese Kategorie auf dich gemünzt.
+**Ehrliche Schwäche:** Auf den geprüften Seiten ist weder Teilen mit einem Partner noch Beleg-Scan oder manuelle Erfassung beschrieben, und die Plattformen konnten wir dort nicht bestätigen. Bargeld taucht in der Beschreibung nicht auf. Prüfe das vor der Entscheidung.
 
-Alles-in-einem-Apps gehen weiter und verbinden Tracking, Budgets, Ziele, Abonnements und Berichte, sodass du keine Werkzeuge zusammenflicken musst. Das Risiko ist Überladung. Die guten halten das Erfassen schnell und legen den Rest einen Fingertipp entfernt.
+## Outbank: am besten zum Bündeln vieler Konten
 
-### Konkrete Namen, die in Deutschland auftauchen
+**Am besten für:** Menschen mit mehreren Banken, PayPal und Depots, die alles an einem Ort sehen wollen. Laut Website verbindet Outbank über 4.500 Banken und Bezahlservices, zeigt Fixkosten, erlaubt Budgets und läuft auf iPhone, iPad, Mac und Android.
 
-Die Typen oben sind abstrakt — hier ein paar Namen, die in deutschsprachigen Vergleichen und Foren häufig genannt werden: **Finanzguru** (Verträge und Abos automatisch erkennen, sobald ein Konto verbunden ist), **Outbank** (mehrere Banken in einer App zusammenführen) und **Numbrs**, ein weiterer bekannter Name im Multibanking-Bereich. Alle drei sind solide für das, wofür sie gebaut sind. Prüfe sie an den Kriterien weiter oben — Teilen zu zweit mit Rollen, Sprach- oder Belegerfassung, Offline-Nutzung — statt dich allein auf den Namen zu verlassen.
+**Ehrliche Schwäche:** Auf der Seite ist kein Teilen mit anderen Personen erwähnt (sie betont, dass die Daten privat bei dir bleiben), und Preise nennt die Startseite nicht, nur eine 14-tägige Testversion. Für ein gemeinsames Familienbudget solltest du vorher nachfragen.
 
-## Wo AI Budget Assistant hineinpasst
+## Excel-Haushaltsbuch: am besten, wenn du Kontrolle liebst
 
-AI Budget Assistant sitzt an der Überschneidung der KI-first- und Alles-in-einem-Kategorien. Der Kerngedanke ist, dass das Erfassen nahezu mühelos sein soll und der Rest da, wenn du ihn brauchst.
+**Am besten für:** Menschen, die ihr eigenes Layout und jede Formel mögen. Nichts ist verborgen, und meist kostet es nichts.
 
-Ein paar Dinge, die sie konkret kann:
+**Ehrliche Schwäche:** Jede Buchung ist manuell, es gibt keinen Belegscan und keine Sprache, und das Teilen in Echtzeit über zwei Handys ist umständlich. Viele geben eine Budget-Tabelle binnen eines Monats auf. Aufbau und Grenzen: [Excel Haushaltsbuch Vorlage](/blog/de/excel-haushaltsbuch-vorlage/).
 
-- **KI-Erfassung auf drei Wegen.** Füge eine Ausgabe per Sprache hinzu ("zwölf für Kaffee"), per Foto eines Belegs (OCR zieht Betrag, Datum und Händler heraus) oder per Chat-Befehl in normaler Sprache. Das ist die Aufwandslösung, die die Gewohnheit am Leben hält. Im Artikel zum [Ausgaben tracken](/blog/de/ausgaben-tracken/) steht, warum Erfassungstempo am meisten zählt.
-- **Geteilte Familienkonten.** Jedes Mitglied trägt vom eigenen Handy aus in eine geteilte Echtzeit-Ansicht ein, mit Rollen (Inhaber, Bearbeiter, Betrachter). Frag den Assistenten "Wie nah sind wir am Urlaubsziel?", und er antwortet über die Buchungen aller hinweg.
-- **Bankauszug-Import.** Polnische Banken plus Wise und Revolut, per CSV oder PDF. Sie kategorisiert automatisch und markiert wahrscheinliche Duplikate.
-- **Ein Abonnement-Manager mit Verlängerungskalender,** damit vergessene wiederkehrende Abbuchungen aufhören, dich still zu schröpfen. Mehr dazu unter [Abos verwalten](/blog/de/abos-verwalten/).
-- **Mehrwährung mit automatischer Umrechnung,** Budgets nach Kategorie, Sparziele, Offline-first-Speicherung und 9 Sprachen.
+## So wählst du
 
-Sie ist kostenlos zu starten, läuft im Browser unter [ai-budget.pl](https://ai-budget.pl) ohne Kartenpflicht und ist für Android über [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) erhältlich.
+**Das Erfassen ist dein Problem.** Wähle die App, bei der eine Ausgabe nur Sekunden dauert: AI Budget Assistant (Sprache, Beleg) oder Monefy (zwei Fingertipps), wenn Manuelles reicht.
 
-Die ehrlichen Vorbehalte: Sie ist jünger als die großen etablierten Anbieter, und die native App ist Android-first. iPhone-Nutzer können sie heute über die Browser-App verwenden, die das Kernerlebnis abdeckt, aber eine native iOS-App gibt es noch nicht. Wenn eine lange Erfolgsbilanz oder eine ausgefeilte native iOS-App für dich nicht verhandelbar ist, wäge das ab.
+**Du willst Methode und Schuldenwerkzeuge.** YNAB.
 
-## Wie du für deine Situation wählst
+**Die Bank soll Umsätze liefern.** Finanzguru, Outbank, Wallet oder YNAB. Bei uns importierst du Auszüge, siehe [Kontoauszug importieren](/blog/de/kontoauszug-importieren/).
 
-**Allein budgetieren.** Aufwand ist alles. Wähl die App, die das Erfassen am schnellsten macht, ob das nun Bank-eigen ist (wenn Karten den Großteil der Ausgaben abdecken) oder eine KI-first-App für Sprach- und Belegerfassung.
+**Als Paar budgetieren.** Du brauchst ein gemeinsames Konto mit Rollen; siehe [gemeinsames Haushaltsbuch](/blog/de/gemeinsames-haushaltsbuch/) und [Haushaltsbuch führen](/blog/de/haushaltsbuch-fuehren/).
 
-**Als Paar oder Familie budgetieren.** Teilen ist die entscheidende Funktion. Du brauchst ein Konto, in das beide Personen in Echtzeit schreiben, mit Rollen. Das schließt die meisten Bank-eigenen Apps und einfachen Tabellen aus. Der Begleiterartikel zum [Haushaltsbuch führen](/blog/de/haushaltsbuch-fuehren/) zeigt, wie man darauf ein gemeinsames Budget baut.
+**Du hast ein iPhone und willst eine Store-App.** YNAB, Wallet, Monefy, Money Manager oder Outbank. Unsere läuft auf dem iPhone nur im Browser.
 
-**Überwiegend bar.** Bankimport hilft dir nicht viel, also priorisiere schnelle manuelle oder belegbasierte Eingabe. Belegscan und eine Umschlagstruktur passen beide gut zu Barzahlern.
+**Meist bar.** Bankimport hilft kaum; schnelles Erfassen und Belegscan zählen.
 
-**Überwiegend Karte.** Bankauszug-Import ist deine Abkürzung. Wähl eine App, die deine konkreten Banken sauber importiert und beim Einlesen kategorisiert.
-
-**Datenschutzbewusst.** Bevorzuge Offline-first-Apps, die Daten verschlüsseln und keine ständige Cloud-Verbindung verlangen. Lies die Datenschutzerklärung und prüfe, ob die App ohne Signal funktioniert.
-
-**Mehrwährungs-Expats und Reisende.** Automatische Währungsumrechnung ist unverzichtbar. Eine App, die eine einzige Währung voraussetzt, frustriert dich im Ausland innerhalb einer Woche.
-
-Es gibt keine einzelne beste Haushaltsbuch App. Es gibt die beste für die Art, wie du tatsächlich ausgibst, und mit wem. Bring die App damit in Einklang, starte kostenlos und beurteile sie nach einem vollen Monat echter Nutzung.
+**Kosten.** Am günstigsten: Excel, Monefys Basis, der kostenlose Tarif von AI Budget Assistant. Lies vor dem Zahlen [Kostenlose Haushaltsbuch App: Was „kostenlos" bedeutet](/blog/de/kostenlose-haushaltsbuch-app/) und teste deine Wahl einen vollen Monat.
 
 ---
 
@@ -860,19 +854,23 @@ Es gibt keine einzelne beste Haushaltsbuch App. Es gibt die beste für die Art, 
 
 **Was ist die beste kostenlose Haushaltsbuch App?**
 
-Die beste kostenlose App ist die, deren Gratistarif abdeckt, was du brauchst, und die du weiternutzt. Wer KI-Erfassung, Bankimport und geteilte Konten kostenlos möchte, findet das im Gratistarif von AI Budget Assistant. Wer nur eine einfache Liste braucht, kommt mit einer Tabelle aus, die kostenlos und in Ordnung ist. Teste eine einen Monat, bevor du dich entscheidest.
+Die beste kostenlose App ist die, deren Gratis-Umfang deinen Bedarf deckt. Monefy hat eine kostenlose Basis fürs manuelle Erfassen, Finanzguru laut Website eine kostenlose Version mit Kontoverknüpfung. AI Budget Assistant hat einen kostenlosen Tarif mit 3 Konten und 50 KI-Anfragen pro Monat samt Spracheingabe und Kassenbon-Scan; weitere Mitglieder in einem geteilten Konto brauchen Pro. YNAB ist nach 34 Tagen Testphase kostenpflichtig.
 
-**Brauche ich eine App, oder reicht eine Tabelle?**
+**Welche Haushaltsbuch App verbindet sich mit meiner Bank?**
 
-Eine Tabelle reicht, wenn du sie ehrlich gern pflegst und deine Finanzen einfach sind. In dem Moment, in dem du Belegscan, Spracheingabe, Echtzeit-Teilen mit einem Partner oder Bankimport willst, spart eine App echte Zeit. Die meisten, die Tabellen aufgeben, tun das wegen des manuellen Aufwands, den eine App entfernt.
+Laut ihren Seiten tun das YNAB, Wallet by BudgetBakers, Finanzguru und Outbank. AI Budget Assistant und Monefy haben keine Live-Bankanbindung; bei uns importierst du CSV- oder PDF-Auszüge, und unter Android kann die App Bank-Benachrichtigungen erfassen.
 
-**Sind Haushaltsbuch Apps sicher in der Nutzung?**
+**Gibt es eine Haushaltsbuch App fürs iPhone?**
 
-Seriöse schon, aber prüfe drei Dinge: Sind deine Daten verschlüsselt, gibt es eine klare Datenschutzerklärung, und funktioniert die App offline, sodass Daten nicht ständig dein Gerät verlassen? Offline-first-Apps, die Transaktionsdaten verschlüsseln, wie AI Budget Assistant, reduzieren, wie viel in der Cloud sitzt.
+Ja: YNAB, Wallet, Monefy und Money Manager haben iOS-Apps, Outbank läuft laut Website auf iPhone und iPad. AI Budget Assistant hat keine native iOS-App, funktioniert aber in Safari und lässt sich zum Startbildschirm hinzufügen; es braucht Internet.
 
 **Welche Haushaltsbuch App ist am besten für Paare?**
 
-Achte auf echte geteilte Konten, bei denen beide vom eigenen Handy aus in eine Echtzeit-Ansicht eintragen, idealerweise mit Rollen. Zwei getrennte Apps von Hand abzugleichen ist mehr Arbeit, als von Anfang an ein geteiltes System zu nutzen. AI Budget Assistant ist genau dafür um geteilte Familienkonten herum gebaut.
+Achte auf ein gemeinsames Konto, in das beide vom eigenen Handy aus eintragen. AI Budget Assistant hat Konten mit Rollen Inhaber, Bearbeiter und Betrachter; bei YNAB lässt sich ein Abo mit bis zu sechs Personen teilen. Monefy synchronisiert nur deine eigenen Geräte.
+
+**Reicht eine Excel-Tabelle statt einer App?**
+
+Ja, wenn du sie gern pflegst und deine Finanzen einfach sind. Sobald du Belegscan, Spracheingabe, Echtzeit-Teilen oder Bankimport willst, spart eine App echte Zeit.
 
 ---
 
