@@ -542,6 +542,7 @@ export default {
     saveExpense: 'Ausgabe speichern',
   },
   expenseDetail: {
+    repeat: 'Heute wiederholen',
     moveTitle: 'In Konto verschieben',
     moveSubtitle: 'Wähle ein Konto, in das diese Ausgabe verschoben werden soll. Tags, Projekt und Kategorie werden nicht übernommen.',
     moveSuccessTitle: 'Ausgabe verschoben',

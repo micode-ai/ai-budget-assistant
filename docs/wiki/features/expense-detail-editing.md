@@ -117,6 +117,17 @@ silently dropped the link for a project created on the device (ABA-626). An unkn
 leaves the existing link alone rather than failing the edit — the project may simply not have
 synced yet; an explicit `null` clears it.
 
+## Repeat today (ABA-878)
+
+A button on the detail screen (editors only, hidden for planned, debt and split-receivable rows)
+creates a new expense dated today through `expenseStore.addExpense` and opens it in edit mode.
+Logic is the pure `features/expenses/repeatExpense.ts`; contract `docs/contracts/repeat-expense.md`.
+
+- Copies amount, currency, description, merchant, category, project and tags. Never copies receipt,
+  items, splits, debt links, recurring series, location, discount/deposit or the worth-it rating.
+- It is an ordinary local create with a fresh id, so the offline queue and `maybeEncrypt` on push apply unchanged.
+- Not built yet: desktop shortcut, swipe action, "Frequent" strip.
+
 ## History
 
 ABA-379 (expense currency editable; income followed under tech-debt `income-currency-not-editable`)

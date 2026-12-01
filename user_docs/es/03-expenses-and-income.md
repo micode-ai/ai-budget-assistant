@@ -229,3 +229,7 @@ Si registras un gasto en el extranjero y ya permitiste la ubicación, un chip of
 ---
 
 *Ver tambien: [Entrada de voz y Escaneo de recibos](./04-voice-and-receipt.md) | [Presupuestos](./05-budgets.md)*
+
+### Repetir un gasto
+
+Abre un gasto y toca el icono **Repetir** para crear una copia con la fecha de hoy (importe, categoría, comercio, etiquetas). Se abre para editarla rápido. No se copian recibos, artículos ni divisiones.

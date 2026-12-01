@@ -229,3 +229,7 @@ Quando regista uma despesa no estrangeiro e o acesso à localização já está 
 ---
 
 *Ver também: [Entrada por voz e digitalização de talões](./04-voice-and-receipt.md) | [Orçamentos](./05-budgets.md)*
+
+### Repetir uma despesa
+
+Abra uma despesa e toque no ícone **Repetir** para criar uma cópia com a data de hoje (valor, categoria, comerciante, etiquetas). Abre para edição rápida. Recibos, itens e divisões não são copiados.

@@ -229,3 +229,7 @@ Lorsque vous ajoutez une dépense à l'étranger et que la localisation est déj
 ---
 
 *Voir aussi : [Saisie vocale et scan de recus](./04-voice-and-receipt.md) | [Budgets](./05-budgets.md)*
+
+### Répéter une dépense
+
+Ouvrez une dépense et touchez l’icône **Répéter** pour créer une copie datée d’aujourd’hui (montant, catégorie, commerçant, tags). Elle s’ouvre pour une modification rapide. Les reçus, articles et répartitions ne sont pas copiés.

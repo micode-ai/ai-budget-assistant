@@ -229,3 +229,7 @@ Quando você registra uma despesa no exterior e o acesso à localização já es
 ---
 
 *Veja também: [Entrada por voz e escaneamento de recibos](./04-voice-and-receipt.md) | [Orçamentos](./05-budgets.md)*
+
+### Repetir uma despesa
+
+Abra uma despesa e toque no ícone **Repetir** para criar uma cópia com a data de hoje (valor, categoria, estabelecimento, tags). Ela abre para edição rápida. Recibos, itens e divisões não são copiados.

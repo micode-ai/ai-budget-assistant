@@ -546,6 +546,7 @@ export default {
     saveExpense: 'Сохранить расход',
   },
   expenseDetail: {
+    repeat: 'Повторить сегодня',
     moveTitle: 'Перенести на счёт',
     moveSubtitle: 'Выберите счёт, на который перенести этот расход. Теги, проект и категория не перенесутся.',
     moveSuccessTitle: 'Расход перенесён',

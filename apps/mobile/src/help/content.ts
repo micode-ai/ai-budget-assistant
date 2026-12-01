@@ -592,6 +592,10 @@ When you add an expense abroad and location access is already allowed, a small c
 ---
 
 *See also: Voice Input & Receipt Scanning | Budgets*
+
+### Repeat a past expense
+
+Open an expense and tap the **Repeat** icon to create a copy dated today (amount, category, merchant, tags). It opens for a quick edit. Receipts, items and splits are not copied.
 `,
     },
     {
@@ -6297,6 +6301,10 @@ iOS, Android, Web
 ---
 
 *См. также: Голосовой ввод и сканирование чеков | Бюджеты*
+
+### Повтор расхода
+
+Откройте расход и нажмите значок **Повторить**, чтобы создать копию с сегодняшней датой (сумма, категория, продавец, теги). Она откроется для быстрого редактирования. Чеки, позиции и разбивки не копируются.
 `,
     },
     {
@@ -11979,6 +11987,10 @@ iOS, Android, Web
 ---
 
 *Див. також: Голосовий ввід та сканування чеків | Бюджети*
+
+### Повтор витрати
+
+Відкрийте витрату і натисніть значок **Повторити**, щоб створити копію з сьогоднішньою датою (сума, категорія, продавець, теги). Вона відкриється для швидкого редагування. Чеки, позиції та розбивки не копіюються.
 `,
     },
     {
@@ -17609,6 +17621,10 @@ Gdy dodajesz wydatek za granicą, a dostęp do lokalizacji jest już włączony,
 ---
 
 *Zobacz takze: Wprowadzanie glosowe i skanowanie paragonow | Budzety*
+
+### Powtórz wydatek
+
+Otwórz wydatek i dotknij ikony **Powtórz**, aby utworzyć kopię z dzisiejszą datą (kwota, kategoria, sprzedawca, tagi). Otworzy się do szybkiej edycji. Paragony, pozycje i podziały nie są kopiowane.
 `,
     },
     {
@@ -23235,6 +23251,10 @@ Wenn du im Ausland eine Ausgabe erfasst und der Standortzugriff bereits erlaubt 
 ---
 
 *Siehe auch: Spracheingabe & Beleg scannen | Budgets*
+
+### Ausgabe wiederholen
+
+Öffne eine Ausgabe und tippe auf das Symbol **Wiederholen**, um eine Kopie mit heutigem Datum zu erstellen (Betrag, Kategorie, Händler, Tags). Sie öffnet sich zur schnellen Bearbeitung. Belege, Positionen und Aufteilungen werden nicht kopiert.
 `,
     },
     {
@@ -28836,6 +28856,10 @@ Si registras un gasto en el extranjero y ya permitiste la ubicación, un chip of
 ---
 
 *Ver tambien: Entrada de voz y Escaneo de recibos | Presupuestos*
+
+### Repetir un gasto
+
+Abre un gasto y toca el icono **Repetir** para crear una copia con la fecha de hoy (importe, categoría, comercio, etiquetas). Se abre para editarla rápido. No se copian recibos, artículos ni divisiones.
 `,
     },
     {
@@ -34426,6 +34450,10 @@ Lorsque vous ajoutez une dépense à l'étranger et que la localisation est déj
 ---
 
 *Voir aussi : Saisie vocale et scan de recus | Budgets*
+
+### Répéter une dépense
+
+Ouvrez une dépense et touchez l’icône **Répéter** pour créer une copie datée d’aujourd’hui (montant, catégorie, commerçant, tags). Elle s’ouvre pour une modification rapide. Les reçus, articles et répartitions ne sont pas copiés.
 `,
     },
     {
@@ -40014,6 +40042,10 @@ iOS, Android, Web
 ---
 
 *Гл. таксама: Галасавы ўвод і сканаванне чэкаў | Бюджэты*
+
+### Паўтор расходу
+
+Адкрыйце расход і націсніце значок **Паўтарыць**, каб стварыць копію з сённяшняй датай (сума, катэгорыя, прадавец, тэгі). Яна адкрыецца для хуткага рэдагавання. Чэкі, пазіцыі і разбіўкі не капіруюцца.
 `,
     },
     {
@@ -45566,6 +45598,10 @@ Voeg je een uitgave toe in het buitenland en is locatietoegang al toegestaan, da
 ---
 
 *Zie ook: Spraakinvoer & Bonnen scannen | Budgetten*
+
+### Een uitgave herhalen
+
+Open een uitgave en tik op het pictogram **Herhalen** om een kopie met de datum van vandaag te maken (bedrag, categorie, winkel, tags). Deze opent voor snel bewerken. Bonnen, items en splitsingen worden niet gekopieerd.
 `,
     },
     {
@@ -51244,6 +51280,10 @@ Quando regista uma despesa no estrangeiro e o acesso à localização já está 
 ---
 
 *Ver também: Entrada por voz e digitalização de talões | Orçamentos*
+
+### Repetir uma despesa
+
+Abra uma despesa e toque no ícone **Repetir** para criar uma cópia com a data de hoje (valor, categoria, comerciante, etiquetas). Abre para edição rápida. Recibos, itens e divisões não são copiados.
 `,
     },
     {
@@ -56949,6 +56989,10 @@ Quando você registra uma despesa no exterior e o acesso à localização já es
 ---
 
 *Veja também: Entrada por voz e escaneamento de recibos | Orçamentos*
+
+### Repetir uma despesa
+
+Abra uma despesa e toque no ícone **Repetir** para criar uma cópia com a data de hoje (valor, categoria, estabelecimento, tags). Ela abre para edição rápida. Recibos, itens e divisões não são copiados.
 `,
     },
     {

@@ -229,3 +229,7 @@ Voeg je een uitgave toe in het buitenland en is locatietoegang al toegestaan, da
 ---
 
 *Zie ook: [Spraakinvoer & Bonnen scannen](./04-voice-and-receipt.md) | [Budgetten](./05-budgets.md)*
+
+### Een uitgave herhalen
+
+Open een uitgave en tik op het pictogram **Herhalen** om een kopie met de datum van vandaag te maken (bedrag, categorie, winkel, tags). Deze opent voor snel bewerken. Bonnen, items en splitsingen worden niet gekopieerd.

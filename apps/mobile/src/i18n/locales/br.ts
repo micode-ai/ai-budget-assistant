@@ -542,6 +542,7 @@ export default {
     saveExpense: 'Salvar despesa',
   },
   expenseDetail: {
+    repeat: 'Repetir hoje',
     moveTitle: 'Mover para conta',
     moveSubtitle: 'Escolha a conta para onde mover esta despesa. Tags, projeto e categoria não serão levados junto.',
     moveSuccessTitle: 'Despesa movida',

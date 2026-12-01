@@ -229,3 +229,7 @@ When you add an expense abroad and location access is already allowed, a small c
 ---
 
 *See also: [Voice Input & Receipt Scanning](./04-voice-and-receipt.md) | [Budgets](./05-budgets.md)*
+
+### Repeat a past expense
+
+Open an expense and tap the **Repeat** icon to create a copy dated today (amount, category, merchant, tags). It opens for a quick edit. Receipts, items and splits are not copied.

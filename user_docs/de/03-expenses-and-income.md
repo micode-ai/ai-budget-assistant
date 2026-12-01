@@ -229,3 +229,7 @@ Wenn du im Ausland eine Ausgabe erfasst und der Standortzugriff bereits erlaubt 
 ---
 
 *Siehe auch: [Spracheingabe & Beleg scannen](./04-voice-and-receipt.md) | [Budgets](./05-budgets.md)*
+
+### Ausgabe wiederholen
+
+Öffne eine Ausgabe und tippe auf das Symbol **Wiederholen**, um eine Kopie mit heutigem Datum zu erstellen (Betrag, Kategorie, Händler, Tags). Sie öffnet sich zur schnellen Bearbeitung. Belege, Positionen und Aufteilungen werden nicht kopiert.

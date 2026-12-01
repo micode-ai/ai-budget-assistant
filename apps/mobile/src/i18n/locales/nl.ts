@@ -542,6 +542,7 @@ export default {
     saveExpense: 'Uitgave opslaan',
   },
   expenseDetail: {
+    repeat: 'Vandaag herhalen',
     moveTitle: 'Naar account verplaatsen',
     moveSubtitle: 'Kies het account waarnaar je deze uitgave wilt verplaatsen. Tags, project en categorie gaan niet mee.',
     moveSuccessTitle: 'Uitgave verplaatst',

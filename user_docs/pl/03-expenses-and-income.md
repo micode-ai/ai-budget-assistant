@@ -229,3 +229,7 @@ Gdy dodajesz wydatek za granicą, a dostęp do lokalizacji jest już włączony,
 ---
 
 *Zobacz takze: [Wprowadzanie glosowe i skanowanie paragonow](./04-voice-and-receipt.md) | [Budzety](./05-budgets.md)*
+
+### Powtórz wydatek
+
+Otwórz wydatek i dotknij ikony **Powtórz**, aby utworzyć kopię z dzisiejszą datą (kwota, kategoria, sprzedawca, tagi). Otworzy się do szybkiej edycji. Paragony, pozycje i podziały nie są kopiowane.

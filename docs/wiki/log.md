@@ -443,6 +443,7 @@ Newest last within each section.
 - 2026-12-01 · [ABA-875](https://github.com/micode-ai/ai-budget-assistant/issues/915) — `Expense.worthIt` rating plus `/expenses/worth-it/summary` and `/check-in` (API, shared types, mobile SQLite + client); UI cards and chat tool still open. Page: `features/worth-it-rating.md`.
 - 2026-12-01 · [ABA-876](https://github.com/micode-ai/ai-budget-assistant/issues/916) — PDF previews hung on Android: pdf.js `display` renders wait on requestAnimationFrame, never fired for a hidden WebView; render with `intent: 'print'`; `features/receipt-vault.md`.
 - 2026-12-01 · [ABA-877](https://github.com/micode-ai/ai-budget-assistant/issues/917) — empty chat state shows up to 4 deterministic tappable questions (over-budget, debt due, goal, discovery); hidden at encryption tier 2+, Pro-only chip hidden on free. Page `features/chat-suggested-questions.md`.
+- 2026-12-01 · [ABA-878](https://github.com/micode-ai/ai-budget-assistant/issues/918) — Repeat today action on expense detail: copies habit fields only, plain addExpense so offline/encryption unchanged; page expense-detail-editing.
 
 ## Queries
 

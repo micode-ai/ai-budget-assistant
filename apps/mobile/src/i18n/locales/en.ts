@@ -545,6 +545,7 @@ export default {
     saveExpense: 'Save Expense',
   },
   expenseDetail: {
+    repeat: 'Repeat today',
     moveTitle: 'Move to account',
     moveSubtitle: 'Choose an account to move this expense to. Tags, project and category won\'t carry over.',
     moveSuccessTitle: 'Expense moved',

@@ -7,6 +7,8 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useExpenseStore } from '@/stores/expenseStore';
+import { getTagsForExpense } from '@/db/tagRepository';
+import { buildRepeatExpenseData, canRepeatExpense } from '@/features/expenses/repeatExpense';
 import { useAccountStore } from '@/stores/accountStore';
 import { useProjectStore } from '@/stores/projectStore';
 import { useCategoryStore } from '@/stores/categoryStore';
@@ -36,7 +38,7 @@ export default function ExpenseDetailScreen() {
   const accounts = useAccountStore((s) => s.accounts);
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
   const { id, edit } = useLocalSearchParams<{ id: string; edit?: string }>();
-  const { expenses, deleteExpense, stopRecurringExpense, updateExpense, moveExpense } = useExpenseStore();
+  const { expenses, addExpense, deleteExpense, stopRecurringExpense, updateExpense, moveExpense } = useExpenseStore();
   const { loadProjects } = useProjectStore();
   const { loadCategories, isInitialized: categoriesInitialized } = useCategoryStore();
   // Match local id, the server PK (`serverId`), or the clientId — anomaly-alert
@@ -142,6 +144,18 @@ export default function ExpenseDetailScreen() {
         merchant: expense.merchant || '',
       },
     });
+  };
+
+  const handleRepeat = async () => {
+    try {
+      const tags = await getTagsForExpense(expense.id);
+      const created = await addExpense(
+        buildRepeatExpenseData(expense, tags.map((tg) => tg.id)) as Parameters<typeof addExpense>[0],
+      );
+      router.replace({ pathname: '/expense/[id]', params: { id: created.id, edit: 'true' } });
+    } catch {
+      showAlert(t('common.error'), t('errors.saveFailed'));
+    }
   };
 
   const handleDelete = () => {
@@ -352,6 +366,15 @@ export default function ExpenseDetailScreen() {
               {canEdit && (
                 <TouchableOpacity style={styles.editButton} onPress={() => setIsEditing(true)}>
                   <Ionicons name="pencil" size={22} color={theme.colors.primary} />
+                </TouchableOpacity>
+              )}
+              {canEdit && canRepeatExpense(expense) && (
+                <TouchableOpacity
+                  style={styles.copyButton}
+                  onPress={handleRepeat}
+                  accessibilityLabel={t('expenseDetail.repeat')}
+                >
+                  <Ionicons name="repeat" size={22} color={theme.colors.primary} />
                 </TouchableOpacity>
               )}
               <TouchableOpacity style={styles.copyButton} onPress={handleCopy}>
