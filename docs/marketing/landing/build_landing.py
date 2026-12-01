@@ -1440,7 +1440,7 @@ def cookies_page(lang):
     return (f'<!DOCTYPE html><html lang="{bcp47(lang)}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{html.escape(title)}</title><meta name="description" content="{html.escape(meta)}">'
-            f'<link rel="canonical" href="{url}"><meta name="robots" content="{ROBOTS}">{alt_tags}'
+            f'<link rel="canonical" href="{url}"><meta name="robots" content="{ROBOTS}">{alt_tags}{bb.ICON_LINKS}'
             f'<style>{CSS}</style></head><body>'
             f'<header><div class="wrap"><a class="brand" href="{lp(lang)}">AI <span>Budget</span> Assistant</a>'
             f'<nav class="nav"><a href="{cookies_url(lang)}">{LEGAL_LABELS[lang][2]}</a>'
@@ -1465,7 +1465,7 @@ def about_page(lang):
     return (f'<!DOCTYPE html><html lang="{bcp47(lang)}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{html.escape(title)}</title><meta name="description" content="{html.escape(meta)}">'
-            f'<link rel="canonical" href="{url}"><meta name="robots" content="{ROBOTS}">{alt_tags}'
+            f'<link rel="canonical" href="{url}"><meta name="robots" content="{ROBOTS}">{alt_tags}{bb.ICON_LINKS}'
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
             f'<style>{CSS}</style></head><body>'
             f'<header><div class="wrap"><a class="brand" href="{lp(lang)}">AI <span>Budget</span> Assistant</a>'
@@ -1933,7 +1933,7 @@ def developers_page(lang):
     return (f'<!DOCTYPE html><html lang="{bcp47(lang)}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{html.escape(t["title"])}</title><meta name="description" content="{html.escape(t["meta"])}">'
-            f'<link rel="canonical" href="{url}"><meta name="robots" content="{ROBOTS}">{alt_tags}'
+            f'<link rel="canonical" href="{url}"><meta name="robots" content="{ROBOTS}">{alt_tags}{bb.ICON_LINKS}'
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
             f'<style>{CSS}</style></head><body>'
             f'<header><div class="wrap"><a class="brand" href="{lp(lang)}">AI <span>Budget</span> Assistant</a>'
@@ -2001,7 +2001,7 @@ def pricing_page(lang):
     return (f'<!DOCTYPE html><html lang="{bcp47(lang)}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{html.escape(t["title"])}</title><meta name="description" content="{html.escape(t["meta"])}">'
-            f'<link rel="canonical" href="{url}"><meta name="robots" content="{ROBOTS}">{alt_tags}'
+            f'<link rel="canonical" href="{url}"><meta name="robots" content="{ROBOTS}">{alt_tags}{bb.ICON_LINKS}'
             f'<meta property="og:type" content="website"><meta property="og:title" content="{html.escape(t["title"])}">'
             f'<meta property="og:description" content="{html.escape(t["meta"])}"><meta property="og:url" content="{url}">'
             f'<meta property="og:image" content="{og}">'
@@ -2061,7 +2061,7 @@ def head(lang, langs, extra_css=""):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(t['title'])}</title>
 <meta name="description" content="{html.escape(t['desc'])}">
-<link rel="canonical" href="{url}"><meta name="robots" content="{ROBOTS}">
+<link rel="canonical" href="{url}"><meta name="robots" content="{ROBOTS}">{bb.ICON_LINKS}
 <meta property="og:type" content="website"><meta property="og:site_name" content="AI Budget Assistant">
 <meta property="og:locale" content="{LOCALE[lang]}"><meta property="og:title" content="{html.escape(t['title'])}">
 <meta property="og:description" content="{html.escape(t['desc'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{og}">
@@ -2234,8 +2234,24 @@ def page(lang, langs):
         + footer_html(lang)
         + lbs + consent_html(lang) + '</body></html>')
 
+# Favicons. The apex had none: /favicon.ico 404'd and no page declared an icon, so Google showed a
+# grey globe beside every result. Generated from the app's own launcher icon, so the search result,
+# the Play listing and the installed app all show the same mark. Google wants a square icon whose
+# side is a multiple of 48px; /favicon.ico sits at the root because browsers and crawlers request it
+# there without reading any <link>. The <link> tags are bb.ICON_LINKS (one definition, all 3 sites).
+APP_ICON_SRC = os.path.join(ROOT, "..", "..", "..", "apps", "mobile", "assets", "icon.png")
+
+def write_favicons():
+    icon = Image.open(APP_ICON_SRC).convert("RGB")
+    icon.save(os.path.join(OUT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
+    icon.resize((180, 180), Image.LANCZOS).save(os.path.join(OUT, "apple-touch-icon.png"), optimize=True)
+    for side in (48, 192):
+        icon.resize((side, side), Image.LANCZOS).save(
+            os.path.join(OUT, "assets", f"icon-{side}.png"), optimize=True)
+
 def copy_assets(langs):
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"), dirs_exist_ok=True)
+    write_favicons()
     for lang in sorted({screens_lang(l) for l in langs}):
         dst = os.path.join(OUT, "assets", "screens", lang)
         os.makedirs(dst, exist_ok=True)
@@ -2266,7 +2282,7 @@ def legal_page(lang, kind):
     return (f'<!DOCTYPE html><html lang="{bcp47(lang)}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{html.escape(title)}</title><meta name="description" content="{html.escape(meta)}">'
-            f'<link rel="canonical" href="{url}"><meta name="robots" content="{ROBOTS}">{alt_tags}'
+            f'<link rel="canonical" href="{url}"><meta name="robots" content="{ROBOTS}">{alt_tags}{bb.ICON_LINKS}'
             f'<style>{CSS}</style></head><body>'
             f'<header><div class="wrap"><a class="brand" href="{lp(lang)}">AI <span>Budget</span> Assistant</a>'
             f'<nav class="nav"><a class="btn p" href="{app_url("nav", lang)}">{C[lang]["nav_login"]}</a></nav></div></header>'
@@ -2881,6 +2897,53 @@ def check_feature_lists():
 check_feature_lists()
 check_deck()
 
+# llms.txt pricing and limitations. An answer engine asked "how much does it cost" or "is there an
+# iPhone app" otherwise has nothing on our own pages to quote and borrows a figure from elsewhere.
+# Prices come from pricing-data.json via tier_price_display, never hand-typed.
+def llms_pricing_line(lang, unit_lang=None):
+    """Prices in `lang`'s market currency, with /month and /year worded in `unit_lang`
+    (default `lang`) -- the English llms.txt quotes the PLN and EUR prices in English."""
+    pm, py = PRICING[unit_lang or lang]["per_month"], PRICING[unit_lang or lang]["per_year"]
+    pro_m, pro_y = tier_price_display(lang, "pro")
+    biz_m, biz_y = tier_price_display(lang, "business")
+    return f"Pro {pro_m}{pm} / {pro_y}{py}; Business {biz_m}{pm} / {biz_y}{py}"
+
+LLMS_LIMITS = {
+    "en": ("Limitations", "No native iOS app: on an iPhone the web app runs in Safari and can be added to the Home Screen. "
+           "No direct bank-account connection (open banking): transactions come from manual entry, voice, receipt photos, "
+           "bank statement imports (CSV/PDF) and, on Android, bank push notifications."),
+    "pl": ("Ograniczenia", "Brak natywnej aplikacji na iOS: na iPhonie aplikacja webowa działa w Safari i można ją dodać do ekranu początkowego. "
+           "Brak bezpośredniego połączenia z kontem bankowym (open banking): transakcje pochodzą z ręcznego wpisu, głosu, zdjęć paragonów, "
+           "importu wyciągów (CSV/PDF) oraz, na Androidzie, z powiadomień push banku."),
+    "de": ("Einschränkungen", "Keine native iOS-App: Auf dem iPhone läuft die Web-App in Safari und lässt sich zum Home-Bildschirm hinzufügen. "
+           "Keine direkte Bankkonto-Anbindung (Open Banking): Buchungen kommen aus manueller Eingabe, Sprache, Kassenbon-Fotos, "
+           "Kontoauszug-Importen (CSV/PDF) und auf Android aus Bank-Push-Benachrichtigungen."),
+    "es": ("Limitaciones", "No hay app nativa para iOS: en el iPhone la app web funciona en Safari y se puede añadir a la pantalla de inicio. "
+           "No hay conexión directa con la cuenta bancaria (open banking): las transacciones vienen de la entrada manual, la voz, fotos de tickets, "
+           "la importación de extractos (CSV/PDF) y, en Android, las notificaciones push del banco."),
+    "fr": ("Limites", "Pas d’application iOS native : sur iPhone, l’application web fonctionne dans Safari et peut être ajoutée à l’écran d’accueil. "
+           "Pas de connexion directe au compte bancaire (open banking) : les opérations viennent de la saisie manuelle, de la voix, des photos de tickets, "
+           "de l’import de relevés (CSV/PDF) et, sur Android, des notifications push de la banque."),
+    "ru": ("Ограничения", "Нативного приложения для iOS нет: на iPhone веб-приложение работает в Safari и добавляется на экран «Домой». "
+           "Прямого подключения к банковскому счёту (open banking) нет: операции поступают из ручного ввода, голоса, фото чеков, "
+           "импорта выписок (CSV/PDF) и, на Android, из push-уведомлений банка."),
+    "ua": ("Обмеження", "Нативного застосунку для iOS немає: на iPhone вебзастосунок працює в Safari і додається на початковий екран. "
+           "Прямого підключення до банківського рахунку (open banking) немає: операції надходять із ручного введення, голосу, фото чеків, "
+           "імпорту виписок (CSV/PDF) і, на Android, із push-сповіщень банку."),
+    "be": ("Абмежаванні", "Натыўнай праграмы для iOS няма: на iPhone вэб-праграма працуе ў Safari і дадаецца на экран «Дадому». "
+           "Прамога падключэння да банкаўскага рахунку (open banking) няма: аперацыі паступаюць з ручнога ўводу, голасу, фота чэкаў, "
+           "імпарту выпісак (CSV/PDF) і, на Android, з push-апавяшчэнняў банка."),
+    "nl": ("Beperkingen", "Geen native iOS-app: op een iPhone draait de webapp in Safari en kun je hem op het beginscherm zetten. "
+           "Geen directe bankkoppeling (open banking): transacties komen uit handmatige invoer, spraak, bonfoto’s, "
+           "import van afschriften (CSV/PDF) en, op Android, pushmeldingen van de bank."),
+    "pt": ("Limitações", "Não há app nativa para iOS: no iPhone a app web funciona no Safari e pode ser adicionada ao ecrã principal. "
+           "Não há ligação direta à conta bancária (open banking): as transações vêm da introdução manual, da voz, de fotos de talões, "
+           "da importação de extratos (CSV/PDF) e, no Android, das notificações push do banco."),
+    "br": ("Limitações", "Não há app nativo para iOS: no iPhone o app web funciona no Safari e pode ser adicionado à Tela de Início. "
+           "Não há conexão direta com a conta bancária (open banking): as transações vêm de lançamento manual, voz, fotos de notas fiscais, "
+           "importação de extratos (CSV/PDF) e, no Android, das notificações push do banco."),
+}
+
 def write_llms_txt_localized(lang):
     """llms-<lang>.txt: a localized sibling of the canonical (English) llms.txt written
     inline in build(). Purely additive -- does not touch llms.txt itself, so this can only
@@ -2893,10 +2956,11 @@ def write_llms_txt_localized(lang):
         f"## Product\n\n"
         f"- {t['name_label']}: AI Budget Assistant\n"
         f"- {t['launched_label']}: 2026-04\n"
-        f"- {t['pricing_label']}: {t['pricing_value']}\n"
+        f"- {t['pricing_label']}: {t['pricing_value']} ({llms_pricing_line(lang)})\n"
         f"- {t['platforms_label']}: Android, Web\n"
         f"- {t['languages_label']}: {langs_line}\n"
-        f"- {t['currencies_label']}: USD, EUR, PLN, GBP, CHF, CZK, HUF, RON, SEK, NOK, DKK, UAH, BYN, RUB, BRL\n\n"
+        f"- {t['currencies_label']}: USD, EUR, PLN, GBP, CHF, CZK, HUF, RON, SEK, NOK, DKK, UAH, BYN, RUB, BRL\n"
+        f"- {LLMS_LIMITS[lang][0]}: {LLMS_LIMITS[lang][1]}\n\n"
         f"## Key Features\n\n"
         + "".join(f"- {feat}\n" for feat in t["features"])
         + "\n"
@@ -3114,10 +3178,11 @@ def build():
             f"## Product\n\n"
             f"- Name: AI Budget Assistant\n"
             f"- Launched: April 2026\n"
-            f"- Pricing: Free core; Pro and Business subscription tiers\n"
+            f"- Pricing: Free core; {llms_pricing_line('en')}. Local prices: Poland {llms_pricing_line('pl', 'en')}; eurozone {llms_pricing_line('de', 'en')}\n"
             f"- Platforms: Android, Web\n"
             f"- Languages: English, Polish, German, Spanish, French, Russian, Ukrainian, Belarusian, Dutch, Portuguese (Portugal), Portuguese (Brazil)\n"
-            f"- Currencies: USD, EUR, PLN, GBP, CHF, CZK, HUF, RON, SEK, NOK, DKK, UAH, BYN, RUB, BRL\n\n"
+            f"- Currencies: USD, EUR, PLN, GBP, CHF, CZK, HUF, RON, SEK, NOK, DKK, UAH, BYN, RUB, BRL\n"
+            f"- {LLMS_LIMITS['en'][0]}: {LLMS_LIMITS['en'][1]}\n\n"
             f"## Key Features\n\n"
             + "".join(f"- {feat}\n" for feat in FEATURES_EN)
             + "\n"

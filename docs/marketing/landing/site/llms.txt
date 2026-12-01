@@ -6,10 +6,11 @@
 
 - Name: AI Budget Assistant
 - Launched: April 2026
-- Pricing: Free core; Pro and Business subscription tiers
+- Pricing: Free core; Pro $4.99/month / $29.99/year; Business $19.99/month / $191.88/year. Local prices: Poland Pro 14,99 zł/month / 89,99 zł/year; Business 59,99 zł/month / 575,88 zł/year; eurozone Pro 4,49 €/month / 26,99 €/year; Business 17,99 €/month / 172,68 €/year
 - Platforms: Android, Web
 - Languages: English, Polish, German, Spanish, French, Russian, Ukrainian, Belarusian, Dutch, Portuguese (Portugal), Portuguese (Brazil)
 - Currencies: USD, EUR, PLN, GBP, CHF, CZK, HUF, RON, SEK, NOK, DKK, UAH, BYN, RUB, BRL
+- Limitations: No native iOS app: on an iPhone the web app runs in Safari and can be added to the Home Screen. No direct bank-account connection (open banking): transactions come from manual entry, voice, receipt photos, bank statement imports (CSV/PDF) and, on Android, bank push notifications.
 
 ## Key Features
 

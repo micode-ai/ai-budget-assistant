@@ -6,10 +6,11 @@
 
 - Назва: AI Budget Assistant
 - Запуск: 2026-04
-- Цана: бясплатнае ядро; тарыфы Pro і Business
+- Цана: бясплатнае ядро; тарыфы Pro і Business (Pro $4.99/мес. / $29.99/год; Business $19.99/мес. / $191.88/год)
 - Платформы: Android, Web
 - Мовы: Polski, English, Deutsch, Español, Français, Русский, Українська, Беларуская, Nederlands, Português (Portugal), Português (Brasil)
 - Валюты: USD, EUR, PLN, GBP, CHF, CZK, HUF, RON, SEK, NOK, DKK, UAH, BYN, RUB, BRL
+- Абмежаванні: Натыўнай праграмы для iOS няма: на iPhone вэб-праграма працуе ў Safari і дадаецца на экран «Дадому». Прамога падключэння да банкаўскага рахунку (open banking) няма: аперацыі паступаюць з ручнога ўводу, голасу, фота чэкаў, імпарту выпісак (CSV/PDF) і, на Android, з push-апавяшчэнняў банка.
 
 ## Key Features
 

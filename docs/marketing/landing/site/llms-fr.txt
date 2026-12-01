@@ -6,10 +6,11 @@
 
 - Nom: AI Budget Assistant
 - Lancement: 2026-04
-- Tarifs: Cœur gratuit ; formules Pro et Business
+- Tarifs: Cœur gratuit ; formules Pro et Business (Pro 4,49 €/mois / 26,99 €/an; Business 17,99 €/mois / 172,68 €/an)
 - Plateformes: Android, Web
 - Langues: Polski, English, Deutsch, Español, Français, Русский, Українська, Беларуская, Nederlands, Português (Portugal), Português (Brasil)
 - Devises: USD, EUR, PLN, GBP, CHF, CZK, HUF, RON, SEK, NOK, DKK, UAH, BYN, RUB, BRL
+- Limites: Pas d’application iOS native : sur iPhone, l’application web fonctionne dans Safari et peut être ajoutée à l’écran d’accueil. Pas de connexion directe au compte bancaire (open banking) : les opérations viennent de la saisie manuelle, de la voix, des photos de tickets, de l’import de relevés (CSV/PDF) et, sur Android, des notifications push de la banque.
 
 ## Key Features
 
