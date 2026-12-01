@@ -1944,6 +1944,8 @@ export default {
     aiSuggestion: 'KI-Vorschlag',
     confirmSplit: 'Aufteilung bestätigen',
     removeSplit: 'Aufteilung entfernen',
+    collapseToOneHint: 'Mit nur einer Kategorie wird die Aufteilung entfernt und die ganze Ausgabe dieser Kategorie zugeordnet.',
+    collapseToNoneHint: 'Ohne Kategorien wird die Aufteilung entfernt.',
   },
   // ABA-661: "Count my share in my budget" for shared groups.
   groupBudget: {

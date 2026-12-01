@@ -1959,6 +1959,8 @@ export default {
     aiSuggestion: 'Пропозиція ШІ',
     confirmSplit: 'Підтвердити розподіл',
     removeSplit: 'Видалити розподіл',
+    collapseToOneHint: 'Якщо зберегти з однією категорією, розподіл зникне, і вся витрата потрапить до цієї категорії.',
+    collapseToNoneHint: 'Якщо зберегти без категорій, розподіл зникне.',
   },
   // ABA-661: "Count my share in my budget" for shared groups.
   groupBudget: {

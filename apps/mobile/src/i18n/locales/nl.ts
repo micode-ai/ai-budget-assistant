@@ -1944,6 +1944,8 @@ export default {
     aiSuggestion: 'AI-suggestie',
     confirmSplit: 'Splitsing bevestigen',
     removeSplit: 'Splitsing verwijderen',
+    collapseToOneHint: 'Opslaan met één categorie verwijdert de verdeling en zet de hele uitgave in die categorie.',
+    collapseToNoneHint: 'Opslaan zonder categorieën verwijdert de verdeling.',
   },
   // ABA-661: "Count my share in my budget" for shared groups.
   groupBudget: {

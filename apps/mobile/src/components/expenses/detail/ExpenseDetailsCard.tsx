@@ -241,6 +241,17 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
         notes?: string;
       }[]
     ) => {
+      if (editorSplits.length < 2) {
+        // ABA-885: one category left means the split is gone and the whole
+        // expense belongs to that category; none left means just "no split".
+        await clearSplits();
+        const only = editorSplits[0];
+        if (only && only.categoryId !== expense.categoryId) {
+          updateExpense(expense.id, { categoryId: only.categoryId });
+        }
+        setShowSplitEditor(false);
+        return;
+      }
       await persistSplits(
         editorSplits.map((s) => ({
           categoryId: s.categoryId,
@@ -252,19 +263,21 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
       setShowSplitEditor(false);
     };
 
+    const clearSplits = async () => {
+      await deleteAllSplitsForExpense(expense.id);
+      setSplits([]);
+      api
+        .removeExpenseSplits(expense.id)
+        .catch((e) => console.warn('Failed to remove splits on server:', e));
+    };
+
     const handleRemoveSplits = async () => {
       showAlert(t('splits.removeSplit'), '', [
         { text: t('common.cancel'), style: 'cancel' },
         {
           text: t('common.delete'),
           style: 'destructive',
-          onPress: async () => {
-            await deleteAllSplitsForExpense(expense.id);
-            setSplits([]);
-            api
-              .removeExpenseSplits(expense.id)
-              .catch((e) => console.error('Failed to remove splits on server:', e));
-          },
+          onPress: clearSplits,
         },
       ]);
     };
@@ -578,6 +591,7 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
               })}
               onSplitsChange={handleSaveSplits}
               onCancel={() => setShowSplitEditor(false)}
+              allowCollapse={splits.length > 0}
             />
           </View>
         )}

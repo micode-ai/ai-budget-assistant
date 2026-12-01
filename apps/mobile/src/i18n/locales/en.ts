@@ -1948,6 +1948,8 @@ export default {
     aiSuggestion: 'AI Suggestion',
     confirmSplit: 'Confirm Split',
     removeSplit: 'Remove Split',
+    collapseToOneHint: 'Saving with one category removes the split and puts the whole expense in that category.',
+    collapseToNoneHint: 'Saving with no categories removes the split.',
   },
   // Placeholder keys for TripExpenseSplitPicker (ABA group-trip-wallet, Task 24),
   // the create-trip screen (Task 25), and the settle-up screen (Task 26).

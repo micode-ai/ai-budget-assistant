@@ -1959,6 +1959,8 @@ export default {
     aiSuggestion: 'Sugestia AI',
     confirmSplit: 'Potwierdź podział',
     removeSplit: 'Usuń podział',
+    collapseToOneHint: 'Zapisanie z jedną kategorią usunie podział, a cały wydatek trafi do tej kategorii.',
+    collapseToNoneHint: 'Zapisanie bez kategorii usunie podział.',
   },
   // ABA-661: "Count my share in my budget" for shared groups.
   groupBudget: {

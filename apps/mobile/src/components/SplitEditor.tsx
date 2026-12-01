@@ -33,6 +33,13 @@ interface SplitEditorProps {
   initialSplits?: Split[];
   onSplitsChange: (splits: Split[]) => void;
   onCancel: () => void;
+  /**
+   * Editing an EXISTING split (ABA-885): fewer than two rows is a valid answer,
+   * not an error. One row is handed back covering the whole total (the parent
+   * collapses the split into that category); zero rows means "no split".
+   * Off for the create form, where a split must have two categories.
+   */
+  allowCollapse?: boolean;
 }
 
 export const SplitEditor: React.FC<SplitEditorProps> = ({
@@ -41,6 +48,7 @@ export const SplitEditor: React.FC<SplitEditorProps> = ({
   initialSplits,
   onSplitsChange,
   onCancel,
+  allowCollapse = false,
 }) => {
   const { t } = useTranslation();
   const { getExpenseCategories } = useCategoryStore();
@@ -101,6 +109,18 @@ export const SplitEditor: React.FC<SplitEditorProps> = ({
   }, [pickerIndex, splits, categories, t]);
 
   const handleConfirm = useCallback(() => {
+    if (allowCollapse && splits.length < 2) {
+      // One category left = the whole expense in it; the amount the user typed
+      // on a lone row is irrelevant, so no total check.
+      onSplitsChange(
+        splits.map(({ amountText: _amountText, ...rest }) => ({
+          ...rest,
+          amount: totalAmount,
+          percentage: 100,
+        })),
+      );
+      return;
+    }
     const total = splits.reduce((sum, s) => sum + s.amount, 0);
     if (Math.abs(total - totalAmount) > 0.01) {
       showAlert(
@@ -115,7 +135,7 @@ export const SplitEditor: React.FC<SplitEditorProps> = ({
     }
     // Strip the internal display-only field before handing splits to the parent.
     onSplitsChange(splits.map(({ amountText: _amountText, ...rest }) => rest));
-  }, [splits, totalAmount, onSplitsChange, t]);
+  }, [splits, totalAmount, onSplitsChange, allowCollapse, t]);
 
   // Categories available in the picker = all except those used by OTHER splits
   // (the currently-edited split may keep its own category).
@@ -158,6 +178,12 @@ export const SplitEditor: React.FC<SplitEditorProps> = ({
           </TouchableOpacity>
         </View>
       ))}
+
+      {allowCollapse && splits.length < 2 && (
+        <Text style={styles.subtitle}>
+          {splits.length === 1 ? t('splits.collapseToOneHint') : t('splits.collapseToNoneHint')}
+        </Text>
+      )}
 
       {splits.length < 10 && (
         <TouchableOpacity onPress={addSplit} style={styles.addBtn}>

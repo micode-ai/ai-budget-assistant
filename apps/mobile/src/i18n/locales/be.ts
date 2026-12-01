@@ -1943,6 +1943,8 @@ export default {
     aiSuggestion: 'Прапанова ІІ',
     confirmSplit: 'Пацвердзіць раздзяленне',
     removeSplit: 'Выдаліць раздзяленне',
+    collapseToOneHint: 'Калі захаваць з адной катэгорыяй, падзел знікне, і ўвесь выдатак трапіць у гэтую катэгорыю.',
+    collapseToNoneHint: 'Калі захаваць без катэгорый, падзел знікне.',
   },
   // ABA-661: "Count my share in my budget" for shared groups.
   groupBudget: {

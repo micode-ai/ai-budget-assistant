@@ -141,6 +141,10 @@ not be corrected, only thrown away.
 - Editing a split here changes only `ExpenseCategorySplit` rows. It does **not** touch the receipt's
   per-line `ExpenseItem.categoryId` and does **not** unlearn the product rules learned at save time,
   so the next scan repeats the assignment — see [receipt-category-split](receipt-category-split.md).
+- **Fewer than two rows collapses the split** (`SplitEditor`'s `allowCollapse`, set only here, never on
+  the create form): one row removes the split and moves the whole expense into that category through
+  `updateExpense`; zero rows just removes it. Before this the editor demanded two categories, so a
+  wrong two-way auto-split could not be reduced to the one correct category.
 - The icons are not gated on `canEdit`; `POST`/`DELETE /expenses/:id/splits` are behind
   `ViewerBlockGuard`.
 

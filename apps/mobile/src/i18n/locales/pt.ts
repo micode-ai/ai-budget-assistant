@@ -1942,6 +1942,8 @@ export default {
     aiSuggestion: 'Sugestão da IA',
     confirmSplit: 'Confirmar divisão',
     removeSplit: 'Remover divisão',
+    collapseToOneHint: 'Ao guardar com uma só categoria, a divisão é removida e toda a despesa fica nessa categoria.',
+    collapseToNoneHint: 'Ao guardar sem categorias, a divisão é removida.',
   },
   groupBudget: {
     title: 'Contar a minha parte no orçamento',

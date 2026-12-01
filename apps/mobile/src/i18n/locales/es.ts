@@ -1944,6 +1944,8 @@ export default {
     aiSuggestion: 'Sugerencia de IA',
     confirmSplit: 'Confirmar división',
     removeSplit: 'Eliminar división',
+    collapseToOneHint: 'Si guardas con una sola categoría, se quita la división y todo el gasto pasa a esa categoría.',
+    collapseToNoneHint: 'Si guardas sin categorías, se quita la división.',
   },
   // ABA-661: "Count my share in my budget" for shared groups.
   groupBudget: {
