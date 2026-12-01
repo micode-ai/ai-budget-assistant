@@ -266,3 +266,7 @@ Desfazer só alcança a **última** ação que você confirmou naquela conversa,
 ---
 
 *Veja também: [História dos gastos](./08-spending-story.md) | [Análises](./06-analytics.md)*
+
+## Perguntas sugeridas
+
+Em uma conversa nova e vazia, o assistente mostra algumas perguntas tocáveis com base nos seus próprios dados, como uma categoria acima do orçamento, uma dívida vencendo em breve ou uma meta ativa. Toque em uma para enviá-la como qualquer mensagem. Elas mudam todos os dias e ficam ocultas em contas com criptografia de ponta a ponta.

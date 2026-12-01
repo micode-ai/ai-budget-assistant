@@ -251,3 +251,7 @@ Ongedaan maken reikt alleen terug tot de **enige, meest recente** actie die je i
 ---
 
 *Zie ook: [Uitgavenverhaal](./08-spending-story.md) | [Analyse](./06-analytics.md)*
+
+## Voorgestelde vragen
+
+In een nieuw, leeg gesprek toont de assistent een paar aantikbare vragen op basis van je eigen gegevens, zoals een categorie boven budget, een binnenkort verschuldigde schuld of een actief doel. Tik er een aan om hem als gewoon bericht te versturen. Ze wisselen per dag en zijn verborgen bij end-to-end versleutelde accounts.

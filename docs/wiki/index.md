@@ -103,6 +103,7 @@ the section you came for — it states what must not break and why. A missing se
   in-app help screen and the public help center, and the three places a new section is registered
 
 ### AI chat
+- [chat-suggested-questions](features/chat-suggested-questions.md) — tappable starter questions from the user's own data
 - [chat-conversation-management](features/chat-conversation-management.md) — rename, delete, pin,
   and the sharing control
 - [chat-spending-questions](features/chat-spending-questions.md) — split-aware category answers and

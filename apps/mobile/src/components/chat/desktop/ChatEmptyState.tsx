@@ -1,10 +1,13 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import { ChatSuggestionChips } from '../ChatSuggestionChips';
+import type { ChatSuggestion } from '@/features/chat/chatSuggestions';
 import { useTheme, useStyles, type Theme } from '@/theme';
 
 interface ChatEmptyStateProps {
   onSendMessage: (text: string) => void;
+  suggestions?: ChatSuggestion[];
 }
 
 /**
@@ -43,7 +46,7 @@ const LEGEND_ITEMS: ReadonlyArray<{ icon: keyof typeof Ionicons.glyphMap; labelK
  * the one screen where a wider pitch reads worse, not better (a legend meant
  * to be read in five seconds, not a dashboard of figures).
  */
-export function ChatEmptyState({ onSendMessage }: ChatEmptyStateProps) {
+export function ChatEmptyState({ onSendMessage, suggestions = [] }: ChatEmptyStateProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
@@ -76,6 +79,7 @@ export function ChatEmptyState({ onSendMessage }: ChatEmptyStateProps) {
           <Text style={styles.quickActionText}>{t('chat.savingTips')}</Text>
         </TouchableOpacity>
       </View>
+      <ChatSuggestionChips suggestions={suggestions} onSelect={onSendMessage} />
 
       {/* The capability legend: static, non-interactive — a legend, not a
           control surface. A quiet top border (the `ConversationRail`

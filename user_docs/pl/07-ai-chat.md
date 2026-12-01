@@ -251,3 +251,7 @@ Cofniecie siega tylko do **jednej, najnowszej** akcji, ktora potwierdziles w tej
 ---
 
 *Zobacz takze: [Historia wydatkow](./08-spending-story.md) | [Analityka](./06-analytics.md)*
+
+## Proponowane pytania
+
+W nowej, pustej rozmowie asystent pokazuje kilka pytań do stuknięcia, opartych na Twoich danych, np. przekroczoną kategorię, zbliżający się termin długu lub aktywny cel. Stuknij jedno, aby wysłać je jak zwykłą wiadomość. Zmieniają się z dnia na dzień i są ukryte na kontach z szyfrowaniem end-to-end.

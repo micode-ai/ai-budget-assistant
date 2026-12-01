@@ -266,3 +266,7 @@ Undo only reaches back to the **single most recent** action you confirmed in tha
 ---
 
 *See also: [Spending Story](./08-spending-story.md) | [Analytics](./06-analytics.md)*
+
+## Suggested questions
+
+On a new, empty conversation the assistant shows a few tappable questions based on your own data, such as an over-budget category, a debt that is due soon or an active goal. Tap one to send it like any message. They change from day to day, and are hidden on accounts with end-to-end encryption.

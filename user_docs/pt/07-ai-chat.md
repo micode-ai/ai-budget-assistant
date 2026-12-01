@@ -266,3 +266,7 @@ A anulação só chega à **última** ação que confirmou nessa conversa, e ape
 ---
 
 *Ver também: [História dos gastos](./08-spending-story.md) | [Análise](./06-analytics.md)*
+
+## Perguntas sugeridas
+
+Numa conversa nova e vazia, o assistente mostra algumas perguntas tocáveis com base nos teus próprios dados, como uma categoria acima do orçamento, uma dívida a vencer em breve ou um objetivo ativo. Toca numa para a enviar como qualquer mensagem. Mudam todos os dias e ficam ocultas em contas com encriptação de ponta a ponta.

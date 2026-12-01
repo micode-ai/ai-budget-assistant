@@ -251,3 +251,7 @@ Rückgängig machen erreicht nur die **letzte** Aktion, die du in dieser Unterha
 ---
 
 *Siehe auch: [Ausgabengeschichte](./08-spending-story.md) | [Analysen](./06-analytics.md)*
+
+## Vorgeschlagene Fragen
+
+In einer neuen, leeren Unterhaltung zeigt der Assistent einige antippbare Fragen auf Basis deiner eigenen Daten, etwa eine überschrittene Kategorie, eine bald fällige Schuld oder ein aktives Ziel. Tippe eine an, um sie wie jede Nachricht zu senden. Sie wechseln täglich und sind bei Ende-zu-Ende-verschlüsselten Konten ausgeblendet.

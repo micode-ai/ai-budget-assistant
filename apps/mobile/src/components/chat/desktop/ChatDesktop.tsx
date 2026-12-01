@@ -222,7 +222,7 @@ export function ChatDesktop({ chat }: ChatDesktopProps) {
             { width: columnWidth },
             chat.messages.length === 0 && styles.emptyList,
           ]}
-          ListEmptyComponent={<ChatEmptyState onSendMessage={chat.sendMessage} />}
+          ListEmptyComponent={<ChatEmptyState onSendMessage={chat.sendMessage} suggestions={chat.suggestions} />}
           onContentSizeChange={() => chat.flatListRef.current?.scrollToEnd({ animated: false })}
         />
 

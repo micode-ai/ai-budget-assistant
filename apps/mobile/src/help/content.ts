@@ -1516,6 +1516,10 @@ Undo only reaches back to the **single most recent** action you confirmed in tha
 ---
 
 *See also: Spending Story | Analytics*
+
+## Suggested questions
+
+On a new, empty conversation the assistant shows a few tappable questions based on your own data, such as an over-budget category, a debt that is due soon or an active goal. Tap one to send it like any message. They change from day to day, and are hidden on accounts with end-to-end encryption.
 `,
     },
     {
@@ -7201,6 +7205,10 @@ iOS, Android, Web
 ---
 
 *См. также: История расходов | Аналитика*
+
+## Подсказки-вопросы
+
+В новом пустом диалоге ассистент показывает несколько вопросов, которые можно нажать, на основе ваших данных: категория с превышением бюджета, скорый срок долга или активная цель. Нажмите на вопрос, чтобы отправить его как обычное сообщение. Они меняются изо дня в день и скрыты на аккаунтах со сквозным шифрованием.
 `,
     },
     {
@@ -12879,6 +12887,10 @@ iOS, Android, Web
 ---
 
 *Див. також: Історія витрат | Аналітика*
+
+## Підказки-запитання
+
+У новій порожній розмові асистент показує кілька запитань, які можна натиснути, на основі ваших даних: категорія з перевищенням бюджету, близький термін боргу або активна ціль. Натисніть на запитання, щоб надіслати його як звичайне повідомлення. Вони змінюються щодня і приховані на акаунтах зі наскрізним шифруванням.
 `,
     },
     {
@@ -18505,6 +18517,10 @@ Cofniecie siega tylko do **jednej, najnowszej** akcji, ktora potwierdziles w tej
 ---
 
 *Zobacz takze: Historia wydatkow | Analityka*
+
+## Proponowane pytania
+
+W nowej, pustej rozmowie asystent pokazuje kilka pytań do stuknięcia, opartych na Twoich danych, np. przekroczoną kategorię, zbliżający się termin długu lub aktywny cel. Stuknij jedno, aby wysłać je jak zwykłą wiadomość. Zmieniają się z dnia na dzień i są ukryte na kontach z szyfrowaniem end-to-end.
 `,
     },
     {
@@ -24127,6 +24143,10 @@ Rückgängig machen erreicht nur die **letzte** Aktion, die du in dieser Unterha
 ---
 
 *Siehe auch: Ausgabengeschichte | Analysen*
+
+## Vorgeschlagene Fragen
+
+In einer neuen, leeren Unterhaltung zeigt der Assistent einige antippbare Fragen auf Basis deiner eigenen Daten, etwa eine überschrittene Kategorie, eine bald fällige Schuld oder ein aktives Ziel. Tippe eine an, um sie wie jede Nachricht zu senden. Sie wechseln täglich und sind bei Ende-zu-Ende-verschlüsselten Konten ausgeblendet.
 `,
     },
     {
@@ -29724,6 +29744,10 @@ Deshacer solo alcanza la **unica accion mas reciente** que confirmaste en esa co
 ---
 
 *Ver tambien: Historia de gastos | Analisis*
+
+## Preguntas sugeridas
+
+En una conversación nueva y vacía, el asistente muestra algunas preguntas tocables basadas en tus propios datos, como una categoría pasada de presupuesto, una deuda próxima a vencer o una meta activa. Toca una para enviarla como cualquier mensaje. Cambian cada día y se ocultan en cuentas con cifrado de extremo a extremo.
 `,
     },
     {
@@ -35310,6 +35334,10 @@ L'annulation ne remonte qu'a la **seule action la plus recente** que vous avez c
 ---
 
 *Voir aussi : Histoire des depenses | Analyses*
+
+## Questions suggérées
+
+Dans une nouvelle conversation vide, l’assistant affiche quelques questions à toucher, basées sur vos propres données, comme une catégorie en dépassement, une dette bientôt échue ou un objectif actif. Touchez-en une pour l’envoyer comme un message normal. Elles changent chaque jour et sont masquées sur les comptes chiffrés de bout en bout.
 `,
     },
     {
@@ -40894,6 +40922,10 @@ iOS, Android, Web
 ---
 
 *Гл. таксама: Гісторыя выдаткаў | Аналітыка*
+
+## Падказкі-пытанні
+
+У новай пустой размове асістэнт паказвае некалькі пытанняў, якія можна націснуць, на аснове вашых даных: катэгорыя з перавышэннем бюджэту, блізкі тэрмін доўгу або актыўная мэта. Націсніце на пытанне, каб адправіць яго як звычайнае паведамленне. Яны змяняюцца штодня і схаваныя на акаўнтах са скразным шыфраваннем.
 `,
     },
     {
@@ -46442,6 +46474,10 @@ Ongedaan maken reikt alleen terug tot de **enige, meest recente** actie die je i
 ---
 
 *Zie ook: Uitgavenverhaal | Analyse*
+
+## Voorgestelde vragen
+
+In een nieuw, leeg gesprek toont de assistent een paar aantikbare vragen op basis van je eigen gegevens, zoals een categorie boven budget, een binnenkort verschuldigde schuld of een actief doel. Tik er een aan om hem als gewoon bericht te versturen. Ze wisselen per dag en zijn verborgen bij end-to-end versleutelde accounts.
 `,
     },
     {
@@ -52132,6 +52168,10 @@ A anulação só chega à **última** ação que confirmou nessa conversa, e ape
 ---
 
 *Ver também: História dos gastos | Análise*
+
+## Perguntas sugeridas
+
+Numa conversa nova e vazia, o assistente mostra algumas perguntas tocáveis com base nos teus próprios dados, como uma categoria acima do orçamento, uma dívida a vencer em breve ou um objetivo ativo. Toca numa para a enviar como qualquer mensagem. Mudam todos os dias e ficam ocultas em contas com encriptação de ponta a ponta.
 `,
     },
     {
@@ -57833,6 +57873,10 @@ Desfazer só alcança a **última** ação que você confirmou naquela conversa,
 ---
 
 *Veja também: História dos gastos | Análises*
+
+## Perguntas sugeridas
+
+Em uma conversa nova e vazia, o assistente mostra algumas perguntas tocáveis com base nos seus próprios dados, como uma categoria acima do orçamento, uma dívida vencendo em breve ou uma meta ativa. Toque em uma para enviá-la como qualquer mensagem. Elas mudam todos os dias e ficam ocultas em contas com criptografia de ponta a ponta.
 `,
     },
     {

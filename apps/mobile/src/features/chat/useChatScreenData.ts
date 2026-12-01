@@ -10,6 +10,7 @@ import { useVoiceInput } from '@/features/voice/useVoiceInput';
 import { useChatPolling } from '@/hooks/useChatPolling';
 import { useMentionBar } from '@/hooks/useMentionBar';
 import { trackAction } from '@/services/telemetry';
+import { useChatSuggestions } from './useChatSuggestions';
 
 /**
  * Owns all Zustand store subscriptions, derived data, effects and handlers
@@ -32,6 +33,7 @@ import { trackAction } from '@/services/telemetry';
  * no desktop existence under the design this hook was extracted for.
  */
 export function useChatScreenData() {
+  const suggestions = useChatSuggestions();
   useEffect(() => {
     trackAction('chat_message', 'started');
   }, []);
@@ -166,6 +168,7 @@ export function useChatScreenData() {
   };
 
   return {
+    suggestions,
     inputText,
     setInputText,
     flatListRef,

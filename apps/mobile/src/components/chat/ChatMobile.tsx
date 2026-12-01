@@ -17,6 +17,7 @@ import { KeyboardAvoidingScreen as KeyboardAvoidingView } from '@/components/Key
 import type { ChatMessage } from '@/stores/chatStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { ChatMessageItem, ChatHistorySheet } from '@/components/chat';
+import { ChatSuggestionChips } from './ChatSuggestionChips';
 import { AiUsageBadge } from '@/components/AiUsageBadge';
 import type { UseChatScreenDataReturn } from '@/features/chat/useChatScreenData';
 // `RenameConversationDialog` lives under `chat/desktop/` because that is
@@ -109,6 +110,7 @@ export function ChatMobile({ chat }: ChatMobileProps) {
       <Text style={styles.emptyTitle}>{t('chat.title')}</Text>
       <Text style={styles.emptySubtitle}>{t('chat.subtitle')}</Text>
       <QuickActions />
+      <ChatSuggestionChips suggestions={chat.suggestions} onSelect={chat.sendMessage} />
     </View>
   );
 

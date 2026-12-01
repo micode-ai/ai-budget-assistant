@@ -251,3 +251,7 @@ Deshacer solo alcanza la **unica accion mas reciente** que confirmaste en esa co
 ---
 
 *Ver tambien: [Historia de gastos](./08-spending-story.md) | [Analisis](./06-analytics.md)*
+
+## Preguntas sugeridas
+
+En una conversación nueva y vacía, el asistente muestra algunas preguntas tocables basadas en tus propios datos, como una categoría pasada de presupuesto, una deuda próxima a vencer o una meta activa. Toca una para enviarla como cualquier mensaje. Cambian cada día y se ocultan en cuentas con cifrado de extremo a extremo.

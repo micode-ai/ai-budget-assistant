@@ -251,3 +251,7 @@ L'annulation ne remonte qu'a la **seule action la plus recente** que vous avez c
 ---
 
 *Voir aussi : [Histoire des depenses](./08-spending-story.md) | [Analyses](./06-analytics.md)*
+
+## Questions suggérées
+
+Dans une nouvelle conversation vide, l’assistant affiche quelques questions à toucher, basées sur vos propres données, comme une catégorie en dépassement, une dette bientôt échue ou un objectif actif. Touchez-en une pour l’envoyer comme un message normal. Elles changent chaque jour et sont masquées sur les comptes chiffrés de bout en bout.
