@@ -122,3 +122,9 @@ O histórico começa a partir da primeira vez que você usa “Adicionar valor�
 ---
 
 *Veja também: [Chat de IA](./07-ai-chat.md) | [Orçamentos](./05-budgets.md) | [Auditoria de despesas](./19-fat-finder.md)*
+
+---
+
+## Autonomia da reserva de emergência
+
+A tela de metas e a tela inicial mostram a **autonomia da reserva de emergência**: seu saldo dividido pelo seu gasto mensal típico dos últimos meses completos. É uma estimativa aproximada. Toque no cartão para ver o detalhamento e criar com um toque uma meta de 3 ou 6 meses.

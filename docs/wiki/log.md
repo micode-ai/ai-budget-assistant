@@ -445,6 +445,7 @@ Newest last within each section.
 - 2026-12-01 · [ABA-877](https://github.com/micode-ai/ai-budget-assistant/issues/917) — empty chat state shows up to 4 deterministic tappable questions (over-budget, debt due, goal, discovery); hidden at encryption tier 2+, Pro-only chip hidden on free. Page `features/chat-suggested-questions.md`.
 - 2026-12-01 · [ABA-878](https://github.com/micode-ai/ai-budget-assistant/issues/918) — Repeat today action on expense detail: copies habit fields only, plain addExpense so offline/encryption unchanged; page expense-detail-editing.
 - 2026-12-01 · [ABA-879](https://github.com/micode-ai/ai-budget-assistant/issues/919) — scheduled bot chart digest: own table + hourly cron reusing ChartsService, WhatsApp only inside 23h window; Telegram command first — `features/scheduled-chart-digest.md`
+- 2026-12-01 · [ABA-880](https://github.com/micode-ai/ai-budget-assistant/issues/920) — emergency fund runway: device-side `computeEmergencyRunway` (balance ÷ avg of last ≤3 full months), home widget + Goals header card, 3/6-month goal creation; no API twin by decision. Page `features/emergency-fund-runway.md`.
 
 ## Queries
 

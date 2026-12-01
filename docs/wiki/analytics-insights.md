@@ -21,6 +21,7 @@ The spending analysis layer: server-side aggregations (`modules/analytics/`, `mo
 - [analytics-cash-flow](features/analytics-cash-flow.md) — income vs spending with the savings rate, and fixed vs flexible spending
 - [analytics-period-comparisons](features/analytics-period-comparisons.md) — "vs last period", "vs 3-month average", avg per day, category chips and the anomaly list: same-days windows while a period is in progress
 - [safe-to-spend](features/safe-to-spend.md) — the deterministic "safe to spend today" number and the chat affordability check
+- [emergency-fund-runway](features/emergency-fund-runway.md) — months of spending the account's money would cover
 - [financial-wrapped](features/financial-wrapped.md) — the year-in-review card deck and its share image
 - [child-costs](features/child-costs.md) — per-child spending, 800+ benefit coverage, share card and the Pro statement PDF
 - [gazetka-match](features/gazetka-match.md) — promo leaflets matched to what the user buys, community promos and their daily push

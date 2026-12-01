@@ -1,10 +1,11 @@
 ---
 id: emergency-fund-runway-widget
 title: 'Emergency fund runway: how many months your savings cover'
-status: idea
+status: building
 priority: P2
 created_at: 2026-11-30
 jira_ticket:
+orchestration_run: 4bed1cee-65b9-4d79-aca6-668fae17e031
 ---
 
 # Emergency fund runway: how many months your savings cover

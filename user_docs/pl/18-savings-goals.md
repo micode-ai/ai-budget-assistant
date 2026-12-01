@@ -122,3 +122,9 @@ Historia zaczyna się od pierwszego użycia „Dodaj kwotę". Wcześniejsze ręc
 ---
 
 *Zobacz takze: [Czat AI](./07-ai-chat.md) | [Budzety](./05-budgets.md) | [Tropiciel wydatkow](./19-fat-finder.md)*
+
+---
+
+## Zasięg funduszu awaryjnego
+
+Ekran Cele i ekran główny pokazują **zasięg funduszu awaryjnego**: Twoje saldo podzielone przez typowe miesięczne wydatki z ostatnich pełnych miesięcy. To przybliżone oszacowanie. Dotknij karty, aby zobaczyć szczegóły i jednym kliknięciem utworzyć cel na 3 lub 6 miesięcy.

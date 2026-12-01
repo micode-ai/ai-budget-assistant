@@ -123,3 +123,9 @@ Der Verlauf beginnt ab der ersten Nutzung von „Betrag hinzufügen". Ältere ma
 ---
 
 *Siehe auch: [KI-Chat](./07-ai-chat.md) | [Budgets](./05-budgets.md) | [Fat Finder](./19-fat-finder.md)*
+
+---
+
+## Notgroschen-Reichweite
+
+Der Ziele-Bildschirm und die Startseite zeigen die **Notgroschen-Reichweite**: dein Guthaben geteilt durch deine typischen Monatsausgaben der letzten vollen Monate. Das ist eine grobe Schätzung. Tippe auf die Karte für die Aufschlüsselung und erstelle mit einem Tipp ein 3- oder 6-Monats-Notfallziel.

@@ -77,6 +77,7 @@ export function WidgetsSettings() {
     safeToSpend: t('safeToSpend.widgetLabel'),
     familyFeed: t('familyFeed.title'),
     inflationShield: t('inflationShield.title'),
+    emergencyRunway: t('emergencyRunway.title'),
     financialHealth: t('settings.widget.financialHealth'),
     gamification: t('settings.widget.gamification'),
     monthlyBudget: t('settings.widget.monthlyBudget'),

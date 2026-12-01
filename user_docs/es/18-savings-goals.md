@@ -123,3 +123,9 @@ El historial comienza desde la primera vez que usas «Agregar fondos». Las edic
 ---
 
 *Ver tambien: [Chat con IA](./07-ai-chat.md) | [Presupuestos](./05-budgets.md) | [Fat Finder](./19-fat-finder.md)*
+
+---
+
+## Autonomía del fondo de emergencia
+
+La pantalla de metas y la de inicio muestran la **autonomía del fondo de emergencia**: tu saldo dividido entre tu gasto mensual típico de los últimos meses completos. Es una estimación aproximada. Toca la tarjeta para ver el desglose y crear con un toque una meta de 3 o 6 meses.

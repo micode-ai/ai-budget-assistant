@@ -3309,6 +3309,12 @@ History starts from when you first use "Add Funds" — earlier manual edits to t
 ---
 
 *See also: AI Chat | Budgets | Fat Finder*
+
+---
+
+## Emergency fund runway
+
+The Goals screen and the home screen show an **emergency fund runway**: your balance divided by your typical monthly spending over the last full months. It is a rough estimate. Tap the card to see the breakdown and create a 3- or 6-month emergency fund goal in one tap.
 `,
     },
     {
@@ -9004,6 +9010,12 @@ AI Budget Assistant предлагает три уровня подписки. �
 ---
 
 *См. также: ИИ-чат | Бюджеты | Поиск лишних трат*
+
+---
+
+## Подушка безопасности
+
+Экран целей и главный экран показывают **запас подушки безопасности**: ваш баланс, делённый на типичные месячные расходы за последние полные месяцы. Это грубая оценка. Нажмите на карточку, чтобы увидеть расчёт и одним касанием создать цель на 3 или 6 месяцев.
 `,
     },
     {
@@ -14683,6 +14695,12 @@ AI Budget Assistant пропонує три рівні підписки. Кож�
 ---
 
 *Див. також: ШІ-чат | Бюджети | Пошук зайвих витрат*
+
+---
+
+## Подушка безпеки
+
+Екран цілей і головний екран показують **запас подушки безпеки**: ваш баланс, поділений на типові місячні витрати за останні повні місяці. Це груба оцінка. Торкніться картки, щоб побачити розрахунок і одним дотиком створити ціль на 3 або 6 місяців.
 `,
     },
     {
@@ -20312,6 +20330,12 @@ Historia zaczyna się od pierwszego użycia „Dodaj kwotę". Wcześniejsze ręc
 ---
 
 *Zobacz takze: Czat AI | Budzety | Tropiciel wydatkow*
+
+---
+
+## Zasięg funduszu awaryjnego
+
+Ekran Cele i ekran główny pokazują **zasięg funduszu awaryjnego**: Twoje saldo podzielone przez typowe miesięczne wydatki z ostatnich pełnych miesięcy. To przybliżone oszacowanie. Dotknij karty, aby zobaczyć szczegóły i jednym kliknięciem utworzyć cel na 3 lub 6 miesięcy.
 `,
     },
     {
@@ -25940,6 +25964,12 @@ Der Verlauf beginnt ab der ersten Nutzung von „Betrag hinzufügen". Ältere ma
 ---
 
 *Siehe auch: KI-Chat | Budgets | Fat Finder*
+
+---
+
+## Notgroschen-Reichweite
+
+Der Ziele-Bildschirm und die Startseite zeigen die **Notgroschen-Reichweite**: dein Guthaben geteilt durch deine typischen Monatsausgaben der letzten vollen Monate. Das ist eine grobe Schätzung. Tippe auf die Karte für die Aufschlüsselung und erstelle mit einem Tipp ein 3- oder 6-Monats-Notfallziel.
 `,
     },
     {
@@ -31545,6 +31575,12 @@ El historial comienza desde la primera vez que usas «Agregar fondos». Las edic
 ---
 
 *Ver tambien: Chat con IA | Presupuestos | Fat Finder*
+
+---
+
+## Autonomía del fondo de emergencia
+
+La pantalla de metas y la de inicio muestran la **autonomía del fondo de emergencia**: tu saldo dividido entre tu gasto mensual típico de los últimos meses completos. Es una estimación aproximada. Toca la tarjeta para ver el desglose y crear con un toque una meta de 3 o 6 meses.
 `,
     },
     {
@@ -37137,6 +37173,12 @@ L'historique commence à partir de la première utilisation de « Ajouter des fo
 ---
 
 *Voir aussi : Chat IA | Budgets | Fat Finder*
+
+---
+
+## Autonomie du fonds d'urgence
+
+L'écran Objectifs et l'accueil affichent l'**autonomie du fonds d'urgence** : votre solde divisé par vos dépenses mensuelles habituelles sur les derniers mois complets. C'est une estimation approximative. Touchez la carte pour voir le détail et créer en un geste un objectif de 3 ou 6 mois.
 `,
     },
     {
@@ -42733,6 +42775,12 @@ AI Budget Assistant прапануе тры ўзроўні падпіскі. К�
 ---
 
 *Гл. таксама: ШІ-чат | Бюджэты | Пошук лішніх выдаткаў*
+
+---
+
+## Падушка бяспекі
+
+Экран мэт і галоўны экран паказваюць **запас падушкі бяспекі**: ваш баланс, падзелены на тыповыя месячныя выдаткі за апошнія поўныя месяцы. Гэта груба ацэнка. Націсніце на картку, каб убачыць разлік і адным націскам стварыць мэту на 3 або 6 месяцаў.
 `,
     },
     {
@@ -48295,6 +48343,12 @@ De geschiedenis begint vanaf de eerste keer dat je "Bedrag toevoegen" gebruikt. 
 ---
 
 *Zie ook: AI-chat | Budgetten | Fat Finder*
+
+---
+
+## Looptijd noodfonds
+
+Het scherm Doelen en het startscherm tonen de **looptijd van je noodfonds**: je saldo gedeeld door je typische maandelijkse uitgaven over de laatste volledige maanden. Dit is een ruwe schatting. Tik op de kaart voor de uitsplitsing en maak met één tik een doel van 3 of 6 maanden.
 `,
     },
     {
@@ -53997,6 +54051,12 @@ O histórico começa a partir da primeira vez que usa «Adicionar fundos» — a
 ---
 
 *Ver também: Chat de IA | Orçamentos | Auditoria de despesas*
+
+---
+
+## Autonomia do fundo de emergência
+
+O ecrã de metas e o ecrã inicial mostram a **autonomia do fundo de emergência**: o teu saldo dividido pela tua despesa mensal típica dos últimos meses completos. É uma estimativa aproximada. Toca no cartão para ver o detalhe e criar com um toque uma meta de 3 ou 6 meses.
 `,
     },
     {
@@ -59706,6 +59766,12 @@ O histórico começa a partir da primeira vez que você usa “Adicionar valor�
 ---
 
 *Veja também: Chat de IA | Orçamentos | Auditoria de despesas*
+
+---
+
+## Autonomia da reserva de emergência
+
+A tela de metas e a tela inicial mostram a **autonomia da reserva de emergência**: seu saldo dividido pelo seu gasto mensal típico dos últimos meses completos. É uma estimativa aproximada. Toque no cartão para ver o detalhamento e criar com um toque uma meta de 3 ou 6 meses.
 `,
     },
     {

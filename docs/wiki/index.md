@@ -253,6 +253,7 @@ the section you came for — it states what must not break and why. A missing se
 - [financial-health-score](features/financial-health-score.md) — the four-component 0–100 score, and why it lies while loading
 - [scenario-simulator](features/scenario-simulator.md) — what-if projections and device-local saved scenarios
 - [safe-to-spend](features/safe-to-spend.md) — the deterministic home hero number and the chat affordability check
+- [emergency-fund-runway](features/emergency-fund-runway.md) — months of spending the account's money would cover
 - [financial-wrapped](features/financial-wrapped.md) — the year-in-review card deck, its cards and its share image
 
 ### Budgets

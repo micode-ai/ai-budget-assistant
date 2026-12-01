@@ -12,6 +12,7 @@ import { Stack, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { getIntlLocale } from '@/i18n';
+import { EmergencyRunwayCard } from '@/components/widgets/EmergencyRunwayCard';
 import { useGoalStore } from '@/stores/goalStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { SavingsGoal, GoalStatus } from '@budget/shared-types';
@@ -289,6 +290,7 @@ export default function GoalsScreen() {
               tintColor={theme.colors.primary}
             />
           }
+          ListHeaderComponent={<EmergencyRunwayCard />}
           ListEmptyComponent={ListEmptyComponent}
           ItemSeparatorComponent={() => <View style={styles.separator} />}
         />

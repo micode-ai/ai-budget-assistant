@@ -1,5 +1,5 @@
 import type { WidgetKey } from '@/stores/widgetVisibilityStore';
-import { NetProfitWidget, NetCapitalWidget, CalendarWidget, FinancialHealthWidget, FamilyFeedWidget, InflationShieldWidget } from '@/components/widgets';
+import { NetProfitWidget, NetCapitalWidget, CalendarWidget, FinancialHealthWidget, FamilyFeedWidget, InflationShieldWidget, EmergencyRunwayCard } from '@/components/widgets';
 import { FatFinderCard } from '@/components/insights/FatFinderCard';
 import { GoalsCard } from '@/components/goals/GoalsCard';
 import { InvestmentCard } from './widgets/InvestmentCard';
@@ -45,6 +45,9 @@ export function renderHomeWidget(key: WidgetKey, ctx: HomeWidgetContext) {
 
     case 'inflationShield':
       return widgetVisibility.inflationShield ? <InflationShieldWidget key="inflationShield" /> : null;
+
+    case 'emergencyRunway':
+      return widgetVisibility.emergencyRunway ? <EmergencyRunwayCard key="emergencyRunway" /> : null;
 
     case 'financialHealth':
       return widgetVisibility.financialHealth

@@ -5,6 +5,7 @@ export const WIDGET_KEYS = [
   'safeToSpend',
   'inflationShield',
   'financialHealth',
+  'emergencyRunway',
   'gamification',
   'monthlyBudget',
   'incomeExpenses',

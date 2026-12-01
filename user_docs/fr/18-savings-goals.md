@@ -123,3 +123,9 @@ L'historique commence à partir de la première utilisation de « Ajouter des fo
 ---
 
 *Voir aussi : [Chat IA](./07-ai-chat.md) | [Budgets](./05-budgets.md) | [Fat Finder](./19-fat-finder.md)*
+
+---
+
+## Autonomie du fonds d'urgence
+
+L'écran Objectifs et l'accueil affichent l'**autonomie du fonds d'urgence** : votre solde divisé par vos dépenses mensuelles habituelles sur les derniers mois complets. C'est une estimation approximative. Touchez la carte pour voir le détail et créer en un geste un objectif de 3 ou 6 mois.

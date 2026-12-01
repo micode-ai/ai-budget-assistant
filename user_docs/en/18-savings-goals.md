@@ -122,3 +122,9 @@ History starts from when you first use "Add Funds" — earlier manual edits to t
 ---
 
 *See also: [AI Chat](./07-ai-chat.md) | [Budgets](./05-budgets.md) | [Fat Finder](./19-fat-finder.md)*
+
+---
+
+## Emergency fund runway
+
+The Goals screen and the home screen show an **emergency fund runway**: your balance divided by your typical monthly spending over the last full months. It is a rough estimate. Tap the card to see the breakdown and create a 3- or 6-month emergency fund goal in one tap.

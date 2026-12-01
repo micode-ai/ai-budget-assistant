@@ -122,3 +122,9 @@ O histórico começa a partir da primeira vez que usa «Adicionar fundos» — a
 ---
 
 *Ver também: [Chat de IA](./07-ai-chat.md) | [Orçamentos](./05-budgets.md) | [Auditoria de despesas](./19-fat-finder.md)*
+
+---
+
+## Autonomia do fundo de emergência
+
+O ecrã de metas e o ecrã inicial mostram a **autonomia do fundo de emergência**: o teu saldo dividido pela tua despesa mensal típica dos últimos meses completos. É uma estimativa aproximada. Toca no cartão para ver o detalhe e criar com um toque uma meta de 3 ou 6 meses.

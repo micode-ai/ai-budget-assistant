@@ -122,3 +122,9 @@ De geschiedenis begint vanaf de eerste keer dat je "Bedrag toevoegen" gebruikt. 
 ---
 
 *Zie ook: [AI-chat](./07-ai-chat.md) | [Budgetten](./05-budgets.md) | [Fat Finder](./19-fat-finder.md)*
+
+---
+
+## Looptijd noodfonds
+
+Het scherm Doelen en het startscherm tonen de **looptijd van je noodfonds**: je saldo gedeeld door je typische maandelijkse uitgaven over de laatste volledige maanden. Dit is een ruwe schatting. Tik op de kaart voor de uitsplitsing en maak met één tik een doel van 3 of 6 maanden.
