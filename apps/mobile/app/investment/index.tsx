@@ -12,6 +12,7 @@ import { InteractiveLineChart } from '@/components/interactive-charts';
 import { formatCurrency, formatPercentageChange } from '@budget/shared-utils';
 import { useTheme, useStyles, fontSizes, type Theme } from '@/theme';
 import type { Currency, ChartDataPoint } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 const ALLOCATION_COLORS = [
   '#4F46E5', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6',
@@ -355,7 +356,7 @@ const createStyles = (theme: Theme) => ({
   periodButtonText: {
     ...theme.textStyles.caption,
     color: theme.colors.textSecondary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   periodButtonTextActive: {
     color: theme.colors.textInverse,
@@ -445,7 +446,7 @@ const createStyles = (theme: Theme) => ({
   },
   holdingLogoText: {
     ...theme.textStyles.bodyMedium,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
   holdingCenter: {
     flex: 1,
@@ -466,11 +467,11 @@ const createStyles = (theme: Theme) => ({
   holdingValue: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textPrimary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   holdingPnlPercent: {
     ...theme.textStyles.caption,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     marginTop: theme.spacing[0.5],
   },
   separator: {

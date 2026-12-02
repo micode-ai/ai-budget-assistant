@@ -3,6 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { PortfolioAnalyticsResponse } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 type GainerItem = PortfolioAnalyticsResponse['topGainers'][number];
 
@@ -102,6 +103,6 @@ const createStyles = (theme: Theme) => ({
   },
   percent: {
     ...theme.textStyles.bodyMedium,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
 });

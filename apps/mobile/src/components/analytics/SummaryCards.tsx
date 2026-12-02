@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { AnalyticsSummary, PeriodComparison, TimeRange } from '@/features/analytics/useAnalytics';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   summary: AnalyticsSummary;
@@ -152,6 +153,6 @@ const createStyles = (theme: Theme) => ({
   },
   trendText: {
     ...theme.textStyles.caption,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
 });

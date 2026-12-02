@@ -101,7 +101,7 @@ const createStyles = (theme: Theme) => ({
     textAlign: 'center' as const,
   },
   periodChipTextSelected: {
-    color: '#fff',
+    color: theme.colors.textInverse,
     fontWeight: '600' as const,
   },
 });

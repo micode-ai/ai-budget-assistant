@@ -259,7 +259,7 @@ const createStyles = (theme: Theme) => ({
     color: theme.colors.textSecondary,
   },
   directionChipTextActive: {
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
   },
   saveButton: {
     backgroundColor: theme.colors.primary,
@@ -272,6 +272,6 @@ const createStyles = (theme: Theme) => ({
   },
   saveButtonText: {
     ...theme.textStyles.bodyMedium,
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
   },
 });

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import { useStyles, type Theme } from '@/theme';
 import type { ItemBreakdown } from '@/features/analytics/useAnalytics';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   itemBreakdown: ItemBreakdown[];
@@ -64,7 +65,7 @@ const createStyles = (theme: Theme) => ({
   },
   topItemRankText: {
     ...theme.textStyles.bodySmMedium,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textInverse,
   },
   topItemInfo: {
@@ -73,7 +74,7 @@ const createStyles = (theme: Theme) => ({
   },
   topItemName: {
     ...theme.textStyles.body,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     color: theme.colors.textPrimary,
     textTransform: 'capitalize' as const,
   },
@@ -84,7 +85,7 @@ const createStyles = (theme: Theme) => ({
   },
   topItemAmount: {
     ...theme.textStyles.body,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
 });

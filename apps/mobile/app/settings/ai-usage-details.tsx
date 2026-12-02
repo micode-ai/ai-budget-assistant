@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { api } from '@/services/api';
 import { getIntlLocale } from '@/i18n';
+import { fontFamilies } from '@/theme/typography';
 
 const FEATURE_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
   chat: 'chatbubble-outline',
@@ -219,7 +220,7 @@ const createStyles = (theme: Theme) => ({
   totalValue: {
     ...theme.textStyles.h1,
     color: theme.colors.primary,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
   totalSub: {
     ...theme.textStyles.caption,
@@ -258,7 +259,7 @@ const createStyles = (theme: Theme) => ({
   summaryCost: {
     ...theme.textStyles.bodySmMedium,
     color: theme.colors.primary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     minWidth: 35,
     textAlign: 'right' as const,
   },
@@ -280,7 +281,7 @@ const createStyles = (theme: Theme) => ({
   logCost: {
     ...theme.textStyles.caption,
     color: theme.colors.danger,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     minWidth: 30,
     textAlign: 'right' as const,
   },

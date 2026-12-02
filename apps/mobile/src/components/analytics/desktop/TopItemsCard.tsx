@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import { useStyles, type Theme } from '@/theme';
 import type { useAnalyticsScreenData } from '@/features/analytics/useAnalyticsScreenData';
+import { fontFamilies } from '@/theme/typography';
 
 /**
  * Own wide card, the same 10 ranked rows `TopReceiptItems` shows on mobile
@@ -96,7 +97,7 @@ const createStyles = (theme: Theme) => ({
   },
   topItemRankText: {
     ...theme.textStyles.caption,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textInverse,
   },
   topItemInfo: {
@@ -106,7 +107,7 @@ const createStyles = (theme: Theme) => ({
   },
   topItemName: {
     ...theme.textStyles.bodySm,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     color: theme.colors.textPrimary,
   },
   topItemMeta: {

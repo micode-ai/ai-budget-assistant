@@ -229,7 +229,7 @@ const createStyles = (theme: Theme) => ({
   },
   scenarioBadgeText: {
     ...theme.textStyles.caption,
-    color: '#fff',
+    color: theme.colors.textInverse,
     fontSize: 11,
   },
   modalOverlay: {
@@ -286,7 +286,7 @@ const createStyles = (theme: Theme) => ({
   },
   modalSaveText: {
     ...theme.textStyles.bodyMedium,
-    color: '#fff',
+    color: theme.colors.textInverse,
   },
   loadSheet: {
     backgroundColor: theme.colors.surface,

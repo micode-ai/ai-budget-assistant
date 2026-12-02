@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import type { SafeToSpendResponse } from '@budget/shared-types';
-import { useStyles, type Theme } from '@/theme';
+import { useStyles, useTheme, type Theme } from '@/theme';
 import { usePrivacyStore } from '@/stores/privacyStore';
 import { AccountSwitcher, CurrencyPill } from '@/components/AccountSwitcher';
 import { fontFamilies } from '@/theme/typography';
@@ -28,6 +28,7 @@ export function HomeHeroHeader({
 }: HomeHeroHeaderProps) {
   const { t } = useTranslation();
   const styles = useStyles(createStyles);
+  const theme = useTheme();
   const privacyMode = usePrivacyStore((s) => s.privacyMode);
   const togglePrivacy = usePrivacyStore((s) => s.toggle);
 
@@ -43,13 +44,13 @@ export function HomeHeroHeader({
           accessibilityRole="button"
           accessibilityLabel={t(privacyMode ? 'privacy.show' : 'privacy.hide')}
         >
-          <Ionicons name={privacyMode ? 'eye-off-outline' : 'eye-outline'} size={22} color="#FFFFFF" />
+          <Ionicons name={privacyMode ? 'eye-off-outline' : 'eye-outline'} size={22} color={theme.colors.textInverse} />
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => router.push('/alerts' as any)}
           style={[styles.settingsButton, styles.bellButton]}
         >
-          <Ionicons name="notifications-outline" size={22} color="#FFFFFF" />
+          <Ionicons name="notifications-outline" size={22} color={theme.colors.textInverse} />
           {unreadAlertCount > 0 && (
             <View style={styles.alertBadge}>
               <Text style={styles.alertBadgeText}>{unreadAlertCount > 9 ? '9+' : unreadAlertCount}</Text>
@@ -60,7 +61,7 @@ export function HomeHeroHeader({
           onPress={() => router.push('/settings')}
           style={styles.settingsButton}
         >
-          <Ionicons name="settings-outline" size={22} color="#FFFFFF" />
+          <Ionicons name="settings-outline" size={22} color={theme.colors.textInverse} />
         </TouchableOpacity>
       </View>
       <View style={styles.heroDivider} />
@@ -79,18 +80,21 @@ export function HomeHeroHeader({
             {/* ABA-784: the figure counts from a zero balance — say so where it is read, not only in the sheet. */}
             {safeToSpendData.walletBalanceUnset && (
               <View style={styles.heroStsUnsetRow}>
-                <Ionicons name="alert-circle-outline" size={12} color="rgba(255,255,255,0.85)" />
+                <Ionicons name="alert-circle-outline" size={12} color={`${theme.colors.textInverse}D9`} />
                 <Text style={styles.heroStsUnset}>{t('safeToSpend.balanceUnsetShort')}</Text>
               </View>
             )}
           </View>
-          <Ionicons name="chevron-forward" size={16} color="rgba(255,255,255,0.7)" />
+          <Ionicons name="chevron-forward" size={16} color={`${theme.colors.textInverse}B3`} />
         </TouchableOpacity>
       )}
     </View>
   );
 }
 
+// Everything on the primary hero takes its ink from textInverse (dark in the
+// dark theme, see ABA-893); the translucent variants keep their old alphas as
+// hex suffixes (D9=0.85, BF=0.75, B3=0.7, 8C=0.55, 26=0.15).
 const createStyles = (theme: Theme) => ({
   // Orange Hero Header — paddingBottom leaves room for the first quick-action
   // row to overlap up into the orange (the grid uses a matching negative margin).
@@ -114,7 +118,7 @@ const createStyles = (theme: Theme) => ({
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
     flexShrink: 0,
-    backgroundColor: 'rgba(255,255,255,0.15)',
+    backgroundColor: `${theme.colors.textInverse}26`,
     borderRadius: 18,
   },
   bellButton: {
@@ -133,7 +137,7 @@ const createStyles = (theme: Theme) => ({
     paddingHorizontal: 3,
   },
   alertBadgeText: {
-    color: '#FFFFFF',
+    color: theme.colors.onSemantic,
     fontSize: 10,
     fontFamily: fontFamilies.bold,
   },
@@ -146,7 +150,7 @@ const createStyles = (theme: Theme) => ({
     width: '95%' as const,
     height: 1.5,
     borderRadius: 1,
-    backgroundColor: 'rgba(255,255,255,0.55)',
+    backgroundColor: `${theme.colors.textInverse}8C`,
     marginBottom: theme.spacing[2],
   },
   // Safe-to-spend hero number
@@ -159,7 +163,7 @@ const createStyles = (theme: Theme) => ({
   },
   heroStsLabel: {
     ...theme.textStyles.caption,
-    color: 'rgba(255,255,255,0.75)',
+    color: `${theme.colors.textInverse}BF`,
     marginBottom: 2,
   },
   heroStsUnsetRow: {
@@ -170,12 +174,12 @@ const createStyles = (theme: Theme) => ({
   },
   heroStsUnset: {
     ...theme.textStyles.caption,
-    color: 'rgba(255,255,255,0.85)',
+    color: `${theme.colors.textInverse}D9`,
   },
   heroStsAmount: {
     fontSize: 22,
     fontFamily: theme.fonts.bold,
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
     fontWeight: '900' as const,
   },
 });

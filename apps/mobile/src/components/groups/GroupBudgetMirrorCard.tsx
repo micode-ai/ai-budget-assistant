@@ -18,6 +18,7 @@ import {
 } from '@/features/groups/groupBudgetMirror';
 import { GroupButton } from './GroupButton';
 import { categoryLabel } from '@/utils/entityLabel';
+import { fontFamilies } from '@/theme/typography';
 
 /**
  * "Count my share in my budget" (ABA-661), in the members screen's "my settings" (so the desktop
@@ -365,7 +366,7 @@ const createStyles = (theme: Theme) => ({
   },
   pillText: {
     ...theme.textStyles.caption,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   body: {
     ...theme.textStyles.bodySm,

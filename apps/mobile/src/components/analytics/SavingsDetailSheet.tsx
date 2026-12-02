@@ -6,6 +6,7 @@ import { formatCurrency } from '@budget/shared-utils';
 import type { SavingsKind, SavingsSummaryResponse } from '@budget/shared-types';
 import { SheetDialog } from '@/components/SheetDialog';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 interface SavingsDetailSheetProps {
   visible: boolean;
@@ -186,7 +187,7 @@ const createStyles = (theme: Theme) => ({
   totalValue: {
     ...theme.textStyles.bodyLargeSemiBold,
     color: theme.colors.success,
-    fontWeight: '900' as const,
+    fontFamily: fontFamilies.bold,
     fontSize: 28,
   },
   totalSub: {
@@ -249,7 +250,7 @@ const createStyles = (theme: Theme) => ({
   },
   closeText: {
     ...theme.textStyles.bodyMedium,
-    color: '#FFFFFF',
-    fontWeight: '600' as const,
+    color: theme.colors.textInverse,
+    fontFamily: fontFamilies.semiBold,
   },
 });

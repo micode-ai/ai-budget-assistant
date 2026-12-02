@@ -19,6 +19,7 @@ import { SUPPORTED_LANGUAGES, changeLanguage } from '@/i18n';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getLegalUrls } from '@/constants/legal';
 import { getReferralCode } from '@/services/attribution';
+import { fontFamilies } from '@/theme/typography';
 
 const API_ERROR_MAP: Record<string, string> = {
   'User with this email already exists': 'errors.emailAlreadyExists',
@@ -486,7 +487,7 @@ const createStyles = (theme: Theme) => ({
   },
   linkText: {
     ...theme.textStyles.bodySm,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.primary,
   },
   termsRow: {

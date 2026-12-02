@@ -7,6 +7,7 @@ import type { Currency } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { isProposedKey } from '@/features/receipt/proposedCategory';
 import { storedCategoryLabel } from '@/features/categories/storedCategoryLabel';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   splits: ReceiptCategorySplit[];
@@ -89,7 +90,7 @@ const createStyles = (theme: Theme) => ({
   title: {
     ...theme.textStyles.bodySmMedium,
     color: theme.colors.textSecondary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   editButton: {
     flexDirection: 'row' as const,
@@ -99,7 +100,7 @@ const createStyles = (theme: Theme) => ({
   editText: {
     ...theme.textStyles.caption,
     color: theme.colors.primary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   chipRow: {
     flexDirection: 'row' as const,
@@ -117,7 +118,7 @@ const createStyles = (theme: Theme) => ({
   chipText: {
     ...theme.textStyles.caption,
     color: theme.colors.primary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   chipProposed: {
     borderWidth: 1,

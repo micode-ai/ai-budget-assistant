@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, Modal } from 'react-native';
 import { useStyles, type Theme } from '@/theme';
+import { readableOn } from '@/theme/deriveAccent';
 import { useTranslation } from 'react-i18next';
 import { useGamificationStore } from '@/stores/gamificationStore';
 import { ACHIEVEMENT_DEFINITIONS } from './achievementData';
@@ -107,7 +108,7 @@ const createStyles = (theme: Theme) => {
     xpText: {
       ...theme.textStyles.bodyMedium,
       color: GOLD_ACCENT,
-      fontWeight: '700' as const,
+      fontFamily: fontFamilies.bold,
       marginBottom: theme.spacing[4],
     },
     button: {
@@ -118,8 +119,8 @@ const createStyles = (theme: Theme) => {
     },
     buttonText: {
       ...theme.textStyles.bodyMedium,
-      color: '#FFFFFF',
-      fontWeight: '600' as const,
+      color: readableOn(GOLD_ACCENT),
+      fontFamily: fontFamilies.semiBold,
     },
     shimmerTopLeft: {
       position: 'absolute' as const,

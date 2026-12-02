@@ -237,7 +237,7 @@ function CardCycleSheet({ current, currencyCode, onSave, onRemove, onClose }: Sh
             onPress={submit}
             disabled={!valid || busy}
           >
-            {busy ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.primaryText}>{t('common.save')}</Text>}
+            {busy ? <ActivityIndicator color={theme.colors.textInverse} /> : <Text style={styles.primaryText}>{t('common.save')}</Text>}
           </TouchableOpacity>
         </View>
         {current && (
@@ -321,7 +321,7 @@ const createStyles = (theme: Theme) => ({
     paddingVertical: theme.spacing[3],
     alignItems: 'center' as const,
   },
-  primaryText: { ...theme.textStyles.bodyLargeSemiBold, color: '#FFFFFF' },
+  primaryText: { ...theme.textStyles.bodyLargeSemiBold, color: theme.colors.textInverse },
   secondary: {
     borderRadius: theme.borderRadius.lg,
     paddingVertical: theme.spacing[3],

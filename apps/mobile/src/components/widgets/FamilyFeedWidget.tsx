@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { readableOn } from '@/theme/deriveAccent';
 import { formatCurrency } from '@budget/shared-utils';
 import { useFamilyFeedStore } from '@/stores/familyFeedStore';
 import { useAccountStore } from '@/stores/accountStore';
@@ -83,7 +84,7 @@ function StoryBubble({ group }: { group: FeedGroup }) {
         </View>
         {/* Type badge — small circle with icon at bottom-right */}
         <View style={[s.badge, { backgroundColor: color }]}>
-          <Ionicons name={icon} size={9} color="#fff" />
+          <Ionicons name={icon} size={9} color={readableOn(color)} />
         </View>
       </View>
 

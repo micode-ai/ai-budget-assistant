@@ -462,7 +462,7 @@ const createStyles = (theme: Theme) => ({
     color: theme.colors.textSecondary,
   },
   horizonChipTextActive: {
-    color: '#fff',
+    color: theme.colors.textInverse,
   },
   card: {
     backgroundColor: theme.colors.surface,

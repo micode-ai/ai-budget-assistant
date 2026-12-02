@@ -7,6 +7,7 @@ import QRCode from 'react-native-qrcode-svg';
 import * as Clipboard from 'expo-clipboard';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { showAlert } from '@/utils/alert';
+import { fontFamilies } from '@/theme/typography';
 
 interface GroupQrModalProps {
   visible: boolean;
@@ -166,7 +167,7 @@ const createStyles = (theme: Theme) => ({
   },
   closeText: {
     ...theme.textStyles.bodyMedium,
-    color: '#FFFFFF',
-    fontWeight: '600' as const,
+    color: theme.colors.textInverse,
+    fontFamily: fontFamilies.semiBold,
   },
 });

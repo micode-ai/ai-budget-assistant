@@ -315,7 +315,7 @@ const createStyles = (theme: Theme) => ({
     color: theme.colors.textSecondary,
   },
   currencyChipTextActive: {
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
   },
   amountInput: {
     ...theme.textStyles.h2,
@@ -368,6 +368,6 @@ const createStyles = (theme: Theme) => ({
   },
   submitButtonText: {
     ...theme.textStyles.bodyLargeSemiBold,
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
   },
 });

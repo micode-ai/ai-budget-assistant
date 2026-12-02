@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { HomeWidgetContext } from '../HomeWidgetContext';
+import { fontFamilies } from '@/theme/typography';
 
 export function WalletsSection({ ctx }: { ctx: HomeWidgetContext }) {
   const { t } = useTranslation();
@@ -102,8 +103,8 @@ const createStyles = (theme: Theme) => ({
   },
   emptyStateButtonText: {
     ...theme.textStyles.bodyMedium,
-    color: '#FFFFFF',
-    fontWeight: '600' as const,
+    color: theme.colors.textInverse,
+    fontFamily: fontFamilies.semiBold,
   },
   walletGridScroll: {
     marginHorizontal: -theme.spacing[4],

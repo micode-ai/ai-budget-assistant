@@ -12,6 +12,7 @@ import { useExpenseStore } from '@/stores/expenseStore';
 import { filterConsumption } from '@/utils/consumption';
 import { PendingValue } from '../PendingValue';
 import type { HomeWidgetContext } from '../HomeWidgetContext';
+import { fontFamilies } from '@/theme/typography';
 
 interface IncomeExpensesCardProps {
   ctx: HomeWidgetContext;
@@ -129,7 +130,7 @@ const createStyles = (theme: Theme) => ({
   incomeExpenseLabel: {
     ...theme.textStyles.bodyLargeSemiBold,
     color: theme.colors.textPrimary,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.xl,
     paddingVertical: theme.spacing[1.5],

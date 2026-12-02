@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { AccountRole, AccountMember, AccountInvitation } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 interface MembersSectionProps {
   accountId: string;
@@ -172,7 +173,7 @@ const createStyles = (theme: Theme) => ({
   },
   roleText: {
     ...theme.textStyles.caption,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   memberActions: {
     flexDirection: 'row' as const,

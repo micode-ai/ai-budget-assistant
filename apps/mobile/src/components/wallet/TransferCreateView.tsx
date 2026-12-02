@@ -154,7 +154,7 @@ export function TransferCreateView({ onSaved }: TransferCreateViewProps) {
             activeOpacity={0.7}
           >
             <View style={[styles.checkbox, form.countAsIncome && styles.checkboxActive]}>
-              {form.countAsIncome && <Ionicons name="checkmark" size={16} color="#FFFFFF" />}
+              {form.countAsIncome && <Ionicons name="checkmark" size={16} color={theme.colors.textInverse} />}
             </View>
             <View style={styles.checkboxTextContainer}>
               <Text style={styles.checkboxLabel}>{t('transfer.countAsIncome')}</Text>
@@ -284,6 +284,6 @@ const createStyles = (theme: Theme) => ({
   },
   submitButtonText: {
     ...theme.textStyles.bodyLargeSemiBold,
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
   },
 });

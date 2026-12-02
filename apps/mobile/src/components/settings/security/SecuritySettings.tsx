@@ -201,7 +201,7 @@ export function SecuritySettings() {
                     onPress={handleSetupE2EE}
                     disabled={e2eeLoading}
                   >
-                    {e2eeLoading && <ActivityIndicator size="small" color="#FFFFFF" />}
+                    {e2eeLoading && <ActivityIndicator size="small" color={theme.colors.textInverse} />}
                     <Text style={styles.primaryButtonText}>
                       {e2eeLoading ? t('encryption.settingUp') : t('encryption.setup')}
                     </Text>
@@ -262,7 +262,7 @@ export function SecuritySettings() {
                     onPress={handleUnlockE2EE}
                     disabled={e2eeLoading}
                   >
-                    {e2eeLoading && <ActivityIndicator size="small" color="#FFFFFF" />}
+                    {e2eeLoading && <ActivityIndicator size="small" color={theme.colors.textInverse} />}
                     <Text style={styles.primaryButtonText}>
                       {e2eeLoading ? t('encryption.unlocking') : t('encryption.unlockButton')}
                     </Text>
@@ -408,7 +408,7 @@ const createStyles = (theme: Theme) => ({
     gap: 8,
   },
   primaryButtonText: {
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
     fontFamily: fontFamilies.semiBold,
     fontSize: 16,
   },

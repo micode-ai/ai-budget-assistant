@@ -130,7 +130,7 @@ export default function DebtsScreen() {
         activeOpacity={0.85}
         onPress={() => setShowAddSheet(true)}
       >
-        <Ionicons name="add" size={28} color="#fff" />
+        <Ionicons name="add" size={28} color={theme.colors.textInverse} />
       </TouchableOpacity>
 
       <AddDebtSheet visible={showAddSheet} onClose={() => setShowAddSheet(false)} />

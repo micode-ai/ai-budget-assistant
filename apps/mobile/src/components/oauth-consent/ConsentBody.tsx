@@ -7,6 +7,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import type { ConsentState } from '@/features/oauth-consent/useConsent';
 import { consentAppDisplay, scopeIcon, scopeLabelKey } from '@/features/oauth-consent/consentDisplay';
 import type { OAuthConsentAccount } from '@/services/oauth.api';
+import { fontFamilies } from '@/theme/typography';
 
 interface ConsentBodyProps {
   consent: ConsentState;
@@ -336,7 +337,7 @@ const createStyles = (theme: Theme) => ({
   redirectText: {
     ...theme.textStyles.body,
     color: theme.colors.textPrimary,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     flexShrink: 1,
   },
   links: {

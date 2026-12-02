@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { QuickActionIcon } from '@/components/QuickActionIcon';
 import type { QuickActionKey } from '@/stores/quickActionStore';
+import { fontFamilies } from '@/theme/typography';
 
 // Static maps — no render-time dependency, hoisted to module scope.
 // `shopping_hub` has no direct route: it opens a bottom-sheet menu instead.
@@ -204,7 +205,7 @@ const createStyles = (theme: Theme) => ({
   sheetRowText: {
     ...theme.textStyles.body,
     color: theme.colors.textPrimary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     flex: 1,
   },
 });

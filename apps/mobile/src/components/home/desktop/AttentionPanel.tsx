@@ -32,6 +32,7 @@ import {
 } from '@/features/dashboard/attentionItems';
 import { alertAction, buildMarkRecurringUpdate } from '@/features/dashboard/attentionActions';
 import { resolveAttentionEnrichment } from '@/features/dashboard/attentionEnrichment';
+import { fontFamilies } from '@/theme/typography';
 
 /**
  * Below this MEASURED panel width a row's action buttons drop under its text
@@ -638,6 +639,6 @@ const createStyles = (theme: Theme) => ({
   moreText: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textLink,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
 });

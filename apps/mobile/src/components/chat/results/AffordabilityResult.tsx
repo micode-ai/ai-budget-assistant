@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { createSharedResultStyles } from './sharedResultStyles';
+import { fontFamilies } from '@/theme/typography';
 
 export function AffordabilityResult({ data }: { data: Record<string, unknown> }) {
   const { t } = useTranslation();
@@ -86,7 +87,7 @@ const createStyles = (theme: Theme) => ({
   },
   affordabilityVerdict: {
     ...theme.textStyles.bodyMedium,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     fontSize: 16,
   },
   affordabilityReason: {

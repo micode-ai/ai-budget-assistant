@@ -9,6 +9,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { formatCurrency } from '@budget/shared-utils';
 import { useCalendarData, type TransactionItem } from '@/hooks/useCalendarData';
 import { getIntlLocale } from '@/i18n';
+import { fontFamilies } from '@/theme/typography';
 
 export default function CalendarScreen() {
   const { t } = useTranslation();
@@ -236,7 +237,7 @@ const createStyles = (theme: Theme) => ({
   weekDayLabel: {
     ...theme.textStyles.caption,
     color: theme.colors.textTertiary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     marginBottom: 4,
   },
   dayNumber: {
@@ -261,7 +262,7 @@ const createStyles = (theme: Theme) => ({
     color: theme.colors.textDisabled,
   },
   todayText: {
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
     fontWeight: '700' as const,
   },
   selectedText: {

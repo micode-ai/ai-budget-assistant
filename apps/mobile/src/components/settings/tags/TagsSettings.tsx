@@ -13,6 +13,7 @@ import { useTagStore } from '@/stores/tagStore';
 import { useAccountStore } from '@/stores/accountStore';
 import type { Tag } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { readableOn } from '@/theme/deriveAccent';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
 import { fontFamilies } from '@/theme/typography';
 
@@ -241,7 +242,7 @@ export function TagsSettings() {
               onPress={() => setSelectedColor(color)}
             >
               {selectedColor === color && (
-                <Ionicons name="checkmark" size={16} color="#fff" />
+                <Ionicons name="checkmark" size={16} color={readableOn(selectedColor)} />
               )}
             </TouchableOpacity>
           ))}

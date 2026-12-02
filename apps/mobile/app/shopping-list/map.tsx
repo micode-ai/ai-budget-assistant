@@ -235,7 +235,7 @@ const createStyles = (theme: Theme) => ({
     alignItems: 'center' as const,
     gap: 4,
   },
-  findNearbyText: { ...theme.textStyles.bodySm, color: theme.colors.primary, fontWeight: '600' as const },
+  findNearbyText: { ...theme.textStyles.bodySm, color: theme.colors.primary, fontFamily: fontFamilies.semiBold },
 
   list: { flex: 1 },
   listContent: {
@@ -265,7 +265,7 @@ const createStyles = (theme: Theme) => ({
   storeName: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textPrimary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     flex: 1,
     marginRight: theme.spacing[2],
   },
@@ -292,7 +292,7 @@ const createStyles = (theme: Theme) => ({
   storeTotal: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textPrimary,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
   distanceBadge: {
     flexDirection: 'row' as const,

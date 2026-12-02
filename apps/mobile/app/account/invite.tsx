@@ -357,7 +357,7 @@ const createStyles = (theme: Theme) => ({
   modeText: {
     ...theme.textStyles.bodySm,
     color: theme.colors.textTertiary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   modeTextActive: {
     color: theme.colors.primary,

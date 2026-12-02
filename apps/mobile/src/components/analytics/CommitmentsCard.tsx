@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { CommitmentsSummary } from '@/features/analytics/cashFlow';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   commitments: CommitmentsSummary;
@@ -114,7 +115,7 @@ const createStyles = (theme: Theme) => ({
   },
   headline: {
     ...theme.textStyles.bodyMedium,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[2],
   },
@@ -157,7 +158,7 @@ const createStyles = (theme: Theme) => ({
   },
   statValue: {
     ...theme.textStyles.bodyMedium,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     fontVariant: ['tabular-nums' as const],
   },

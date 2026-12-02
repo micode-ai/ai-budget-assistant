@@ -3,6 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { BenchmarkPoint } from '@/hooks/usePortfolioAnalytics';
+import { fontFamilies } from '@/theme/typography';
 
 export const BENCHMARKS = [
   { symbol: 'SPY', name: 'S&P 500' },
@@ -122,7 +123,7 @@ const createStyles = (theme: Theme) => ({
   pillText: {
     ...theme.textStyles.caption,
     color: theme.colors.textSecondary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   pillTextActive: {
     color: theme.colors.textInverse,

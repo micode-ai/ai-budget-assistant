@@ -5,6 +5,7 @@ import { GroupedBarChart } from '@/components/charts';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import type { CashFlowSummary, MonthlyCashFlow } from '@/features/analytics/cashFlow';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   cashFlow: CashFlowSummary;
@@ -124,7 +125,7 @@ const createStyles = (theme: Theme) => ({
   },
   statValue: {
     ...theme.textStyles.bodyMedium,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     fontVariant: ['tabular-nums' as const],
   },

@@ -2,6 +2,7 @@ import React from 'react';
 import { Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { fontFamilies } from '@/theme/typography';
+import { readableOn } from '@/theme/deriveAccent';
 
 interface TagChipProps {
   name: string;
@@ -37,14 +38,14 @@ export const TagChip: React.FC<TagChipProps> = ({
         style={[
           styles.text,
           isSmall && styles.textSmall,
-          selected ? styles.textSelected : { color },
+          selected ? { color: readableOn(color) } : { color },
         ]}
       >
         #{name}
       </Text>
       {onRemove && (
         <TouchableOpacity onPress={onRemove} style={styles.removeBtn}>
-          <Ionicons name="close-circle" size={isSmall ? 14 : 16} color={selected ? '#fff' : color} />
+          <Ionicons name="close-circle" size={isSmall ? 14 : 16} color={selected ? readableOn(color) : color} />
         </TouchableOpacity>
       )}
     </TouchableOpacity>
@@ -76,9 +77,6 @@ const styles = StyleSheet.create({
   },
   textSmall: {
     fontSize: 12,
-  },
-  textSelected: {
-    color: '#fff',
   },
   removeBtn: {
     marginLeft: 4,

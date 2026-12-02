@@ -120,6 +120,25 @@ function analyse(file, text) {
   const visit = (node) => {
     if (ts.isObjectLiteralExpression(node)) {
       const props = node.properties;
+      // Rule 2: `...theme.textStyles.x, fontWeight: '600'` - the spread brings a
+      // single-weight family and the weight is synthesized on top of it (faux
+      // bold on web). Swap the weight for the matching family, but only when
+      // the weight comes AFTER the spread, so the swap still wins over it.
+      const spreads = props.filter((p) => ts.isSpreadAssignment(p));
+      const weightProp = props.find((p) => ts.isPropertyAssignment(p) && propName(p) === 'fontWeight');
+      const familyProp = props.some((p) => (ts.isPropertyAssignment(p) || ts.isShorthandPropertyAssignment(p)) && propName(p) === 'fontFamily');
+      if (spreads.length && weightProp && !familyProp && spreads.every((p) => /textStyles/.test(p.expression.getText(sf)))) {
+        const line = sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
+        const where = `${path.relative(ROOT, file).replace(/\\/g, '/')}:${line}`;
+        const fam = literalWeight(weightProp.initializer);
+        if (fam && props.indexOf(weightProp) > props.indexOf(spreads[spreads.length - 1])) {
+          edits.push({ start: weightProp.getStart(sf), end: weightProp.getEnd(), text: `fontFamily: fontFamilies.${fam}`, where });
+        } else {
+          skipped.push({ where, reason: fam ? 'fontWeight before textStyles spread' : 'non-literal fontWeight on textStyles spread' });
+        }
+        ts.forEachChild(node, visit);
+        return;
+      }
       const fontSize = props.find((p) => ts.isPropertyAssignment(p) && propName(p) === 'fontSize');
       const hasFamily = props.some((p) => (ts.isPropertyAssignment(p) || ts.isShorthandPropertyAssignment(p)) && propName(p) === 'fontFamily');
       if (fontSize && !hasFamily) {

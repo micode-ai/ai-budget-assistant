@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import type { AllAccountsMoney } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 export function TotalsTiles({ totals, currency }: { totals: AllAccountsMoney; currency: string }) {
   const { t } = useTranslation();
@@ -43,7 +44,7 @@ const createStyles = (theme: Theme) => ({
   label: { ...theme.textStyles.caption, color: theme.colors.textTertiary },
   value: {
     ...theme.textStyles.bodyMedium,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     fontVariant: ['tabular-nums' as const],
   },
 });

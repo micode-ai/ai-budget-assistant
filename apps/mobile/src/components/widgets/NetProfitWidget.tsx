@@ -24,6 +24,7 @@ import {
 } from '@/features/dashboard/netProfitSeries';
 import { filterConsumption, filterIncomeConsumption } from '@/utils/consumption';
 import type { SafeToSpendResponse } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 /** 3M/6M/12M window for the trend chart — desktop's range control (see
  *  `showRangeChips` below); mobile never renders the control, so `range`
@@ -402,7 +403,7 @@ const createStyles = (theme: Theme) => ({
   },
   mainAmount: {
     ...theme.textStyles.h2,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     textAlign: 'center' as const,
     marginBottom: theme.spacing[3],
   },
@@ -438,7 +439,7 @@ const createStyles = (theme: Theme) => ({
   },
   stsEyebrowAmount: {
     ...theme.textStyles.bodySmMedium,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
   },
   // Compact hero row (design follow-up correction) — Safe-to-Spend as the
@@ -492,7 +493,7 @@ const createStyles = (theme: Theme) => ({
   },
   heroSecondaryAmount: {
     ...theme.textStyles.bodyLargeSemiBold,
-    fontWeight: '800' as const,
+    fontFamily: fontFamilies.bold,
   },
   // Compact-only: replaces the chart when there is not enough history to
   // draw a trend. Sized to sit in roughly the space the 110px chart occupied
@@ -541,6 +542,6 @@ const createStyles = (theme: Theme) => ({
     color: theme.colors.textSecondary,
   },
   rangeChipTextActive: {
-    color: '#fff',
+    color: theme.colors.textInverse,
   },
 });

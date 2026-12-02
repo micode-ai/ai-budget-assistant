@@ -8,6 +8,7 @@ import { changeSince, isEmptyHistory } from '@/features/net-worth/netWorthDispla
 import { getIntlLocale } from '@/i18n';
 import { useAccountStore } from '@/stores/accountStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 const CHART_HEIGHT = 120;
 
@@ -202,7 +203,7 @@ const createStyles = (theme: Theme) => ({
   heroLabel: { ...theme.textStyles.bodyMedium, color: theme.colors.textSecondary },
   heroValue: {
     ...theme.textStyles.h1,
-    fontWeight: '800' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     fontVariant: ['tabular-nums' as const],
     marginVertical: theme.spacing[1],
@@ -212,7 +213,7 @@ const createStyles = (theme: Theme) => ({
   inlineSpinner: { marginTop: theme.spacing[2], alignSelf: 'flex-start' as const },
   changeRow: { flexDirection: 'row' as const, justifyContent: 'space-between' as const, marginTop: theme.spacing[2] },
   changeLabel: { ...theme.textStyles.bodySm, color: theme.colors.textSecondary },
-  changeValue: { ...theme.textStyles.bodySm, fontWeight: '600' as const, fontVariant: ['tabular-nums' as const] },
+  changeValue: { ...theme.textStyles.bodySm, fontFamily: fontFamilies.semiBold, fontVariant: ['tabular-nums' as const] },
   partsGrid: { flexDirection: 'row' as const, flexWrap: 'wrap' as const, gap: theme.spacing[3] },
   partCard: {
     flexGrow: 1,
@@ -225,7 +226,7 @@ const createStyles = (theme: Theme) => ({
   partLabel: { ...theme.textStyles.caption, color: theme.colors.textTertiary },
   partValue: {
     ...theme.textStyles.bodyMedium,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     fontVariant: ['tabular-nums' as const],
   },

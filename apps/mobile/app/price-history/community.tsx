@@ -19,6 +19,7 @@ import { useCommunityPriceStore } from '@/stores/communityPriceStore';
 import { ExpenseMapView } from '@/components/map/ExpenseMapView';
 import { buildCommunityMapPoints } from '@/components/map/buildCommunityMapPoints';
 import type { CommunityPricePeriod, CommunityProductSearchItem, CommunityPriceStore } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 const PERIODS: CommunityPricePeriod[] = ['1w', '4w'];
 const PERIOD_KEYS: Record<CommunityPricePeriod, string> = {
@@ -346,7 +347,7 @@ const createStyles = (theme: Theme) => ({
   ctaTitle: {
     ...theme.textStyles.bodySmMedium,
     color: theme.colors.textPrimary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   ctaBody: {
     ...theme.textStyles.caption,
@@ -480,7 +481,7 @@ const createStyles = (theme: Theme) => ({
     color: theme.colors.textSecondary,
   },
   periodChipTextActive: {
-    color: '#fff',
+    color: theme.colors.textInverse,
   },
   weekLabel: {
     ...theme.textStyles.caption,

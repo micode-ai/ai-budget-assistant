@@ -705,7 +705,7 @@ const createStyles = (theme: Theme) => ({
   switcherPillText: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textPrimary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     flexShrink: 1,
   },
 
@@ -726,7 +726,7 @@ const createStyles = (theme: Theme) => ({
     paddingVertical: theme.spacing[2],
     maxWidth: 180,
   },
-  restockChipText: { ...theme.textStyles.bodySm, color: theme.colors.primary, fontWeight: '500' as const },
+  restockChipText: { ...theme.textStyles.bodySm, color: theme.colors.primary, fontFamily: fontFamilies.medium },
 
   dealsSection: { marginBottom: theme.spacing[3] },
   dealsTitle: {
@@ -751,7 +751,7 @@ const createStyles = (theme: Theme) => ({
   dealChipName: {
     ...theme.textStyles.bodySm,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     flexShrink: 1,
   },
   dealChipBottom: {
@@ -759,7 +759,7 @@ const createStyles = (theme: Theme) => ({
     alignItems: 'center' as const,
     gap: theme.spacing[1.5],
   },
-  dealChipPct: { ...theme.textStyles.bodySm, color: theme.colors.success, fontWeight: '700' as const },
+  dealChipPct: { ...theme.textStyles.bodySm, color: theme.colors.success, fontFamily: fontFamilies.bold },
   dealChipMerchant: {
     ...theme.textStyles.bodySm,
     color: theme.colors.textTertiary,

@@ -438,7 +438,7 @@ const createStyles = (theme: Theme) => ({
     color: theme.colors.textSecondary,
   },
   periodChipTextActive: {
-    color: '#fff',
+    color: theme.colors.textInverse,
   },
   card: {
     backgroundColor: theme.colors.surface,
@@ -588,7 +588,7 @@ const createStyles = (theme: Theme) => ({
   },
   ctaText: {
     ...theme.textStyles.bodyMedium,
-    color: '#fff',
+    color: theme.colors.textInverse,
   },
   overlay: {
     flex: 1,

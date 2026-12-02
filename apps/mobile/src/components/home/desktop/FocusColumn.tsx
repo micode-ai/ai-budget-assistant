@@ -16,6 +16,7 @@ import { resolveMonthlyBudgetProjection } from '@/features/dashboard/monthlyBudg
 import { shouldShowSafeToSpendRow } from '@/features/dashboard/safeToSpendRow';
 import type { HomeWidgetContext } from '@/components/home/HomeWidgetContext';
 import { AttentionPanel } from './AttentionPanel';
+import { fontFamilies } from '@/theme/typography';
 
 interface FocusColumnProps {
   ctx: HomeWidgetContext;
@@ -225,7 +226,7 @@ const createStyles = (theme: Theme) => ({
   emptyLink: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textLink,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     marginTop: theme.spacing[2],
   },
 });

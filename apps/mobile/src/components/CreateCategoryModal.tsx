@@ -13,6 +13,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useCategoryStore } from '../stores/categoryStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { readableOn } from '@/theme/deriveAccent';
 import { fontFamilies } from '@/theme/typography';
 
 const PRESET_COLORS = [
@@ -106,7 +107,7 @@ export const CreateCategoryModal: React.FC<CreateCategoryModalProps> = ({
                 onPress={() => setSelectedColor(color)}
               >
                 {selectedColor === color && (
-                  <Ionicons name="checkmark" size={16} color="#fff" />
+                  <Ionicons name="checkmark" size={16} color={readableOn(selectedColor)} />
                 )}
               </TouchableOpacity>
             ))}

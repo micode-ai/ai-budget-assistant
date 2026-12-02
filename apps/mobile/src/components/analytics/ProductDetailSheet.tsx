@@ -294,6 +294,6 @@ const createStyles = (theme: Theme) => ({
   },
   ctaText: {
     ...theme.textStyles.bodyMedium,
-    color: '#fff',
+    color: theme.colors.textInverse,
   },
 });

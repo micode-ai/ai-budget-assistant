@@ -6,6 +6,7 @@ import type { Currency, FatFinderReport } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { formatFatFinderDate } from '@/features/fat-finder/fatFinderDisplay';
 import { MonthPicker } from './MonthPicker';
+import { fontFamilies } from '@/theme/typography';
 
 interface FatFinderHeaderProps {
   report: FatFinderReport;
@@ -87,7 +88,7 @@ const createStyles = (theme: Theme) => ({
   summaryAmount: {
     ...theme.textStyles.h1,
     color: theme.colors.primary,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
   summaryPerMonth: {
     ...theme.textStyles.bodySm,

@@ -24,6 +24,14 @@ on web a `fontWeight` on top of a single-weight face is synthesized into a faux 
 can make the platform fall back to the system face. The codemod maps 100–400/normal to regular, 500 to
 medium, 600 to semiBold, 700–900/bold to bold, and removes the weight.
 
+**A `fontWeight` after a `textStyles` spread is a family too** (codemod rule 2, ABA-895): the spread
+brings one weight's face and the extra weight was synthesized on top, so it is swapped for the matching
+family. It must come after the spread, or the spread's family would win.
+
+**Web: `<body>` carries Montserrat.** React Native's `<Text>` sets its own family, but raw DOM text does
+not — above all the SVG `<text>` chart libraries draw, which inherited the browser's default serif.
+`ThemeContext` sets the body font once on web; SVG text inherits it through CSS.
+
 **Prefer `textStyles`.** A new style spreads a `theme.textStyles.*` entry (family and size from the
 scale) and overrides only what differs. A literal `fontSize` is allowed, but then a family must sit
 beside it.
@@ -49,12 +57,14 @@ hand.
 
 - Montserrat is wider than Roboto. The switch kept every size, but long labels in fixed-width
   controls (German, Polish) may now wrap or truncate; no visual pass has been made yet.
+- On Android, chart labels drawn as react-native-svg text (gifted-charts point labels) stay in
+  Roboto: the library takes no font prop. Web is fixed (see *Key concepts*).
 - Off-scale literal sizes are still in use; snapping them to `fontSizes` changes layout and is its own
   task.
-- A style that spreads `textStyles` and also sets `fontWeight` still gets a synthesized weight on web;
-  the guard does not look at it.
 
 ## History
 
+[ABA-895](https://github.com/micode-ai/ai-budget-assistant/issues/935) — weight after a spread, and the
+web body font for chart labels, both found on the live build.
 [ABA-894](https://github.com/micode-ai/ai-budget-assistant/issues/934) — the codemod and the guard,
 after the ABA-893 design review found the mixed fonts.

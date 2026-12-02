@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/stores/authStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 const API_ERROR_MAP: Record<string, string> = {
   'Too many attempts. Please try again later.': 'errors.tooManyResetAttempts',
@@ -172,7 +173,7 @@ const createStyles = (theme: Theme) => ({
   },
   linkText: {
     ...theme.textStyles.bodySm,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.primary,
   },
 });

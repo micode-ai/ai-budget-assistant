@@ -460,7 +460,7 @@ const createStyles = (theme: Theme) => ({
   triggerCurrency: {
     ...theme.textStyles.bodySmMedium,
     color: theme.colors.textInverse,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     flexShrink: 0,
   },
   triggerCurrencyCompact: {

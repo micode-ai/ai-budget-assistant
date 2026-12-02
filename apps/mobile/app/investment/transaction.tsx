@@ -12,6 +12,7 @@ import { useAccountStore } from '@/stores/accountStore';
 import { formatCurrency, SUPPORTED_CURRENCIES } from '@budget/shared-utils';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { Currency } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 type TransactionType = 'buy' | 'sell';
 
@@ -287,10 +288,10 @@ const createStyles = (theme: Theme) => ({
   typeButtonText: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textSecondary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   typeButtonTextActive: {
-    color: '#FFFFFF',
+    color: theme.colors.onSemantic,
   },
   currencyScrollView: {
     marginBottom: theme.spacing[4],

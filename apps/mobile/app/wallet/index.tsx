@@ -388,12 +388,12 @@ const createStyles = (theme: Theme) => ({
   },
   totalBalanceLabel: {
     ...theme.textStyles.bodySmMedium,
-    color: 'rgba(255,255,255,0.8)',
+    color: `${theme.colors.textInverse}CC`,
     marginBottom: theme.spacing[1],
   },
   totalBalanceAmount: {
     ...theme.textStyles.h1,
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
   },
   currencyRow: {
     flexDirection: 'row' as const,
@@ -418,7 +418,7 @@ const createStyles = (theme: Theme) => ({
     color: theme.colors.textSecondary,
   },
   currencyChipTextActive: {
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
   },
   emptyState: {
     alignItems: 'center' as const,
@@ -450,7 +450,7 @@ const createStyles = (theme: Theme) => ({
   },
   primaryButtonText: {
     ...theme.textStyles.bodyLargeSemiBold,
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
   },
   balanceCard: {
     backgroundColor: theme.colors.surface,

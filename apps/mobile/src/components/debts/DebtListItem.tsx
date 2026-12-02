@@ -6,6 +6,7 @@ import { formatCurrency } from '@budget/shared-utils';
 import type { DebtSummary } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getStatusColor, getStatusBackgroundColor, formatDueDate } from '@/features/debts/debtDisplay';
+import { fontFamilies } from '@/theme/typography';
 
 interface DebtListItemProps {
   item: DebtSummary;
@@ -151,7 +152,7 @@ const createStyles = (theme: Theme) => ({
   },
   statusText: {
     ...theme.textStyles.caption,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   amountRow: {
     flexDirection: 'row' as const,

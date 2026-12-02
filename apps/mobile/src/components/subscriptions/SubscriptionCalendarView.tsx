@@ -234,7 +234,7 @@ const createStyles = (theme: Theme) => ({
   weekDayLabel: {
     ...theme.textStyles.caption,
     color: theme.colors.textTertiary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     marginBottom: 4,
   },
   dayNumber: {
@@ -253,13 +253,13 @@ const createStyles = (theme: Theme) => ({
   dayText: {
     ...theme.textStyles.bodySm,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   dayTextMuted: {
     color: theme.colors.textDisabled,
   },
   todayText: {
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
     fontWeight: '700' as const,
   },
   selectedText: {
@@ -326,7 +326,7 @@ const createStyles = (theme: Theme) => ({
   drillDownTitle: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textPrimary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   drillItem: {
     flexDirection: 'row' as const,
@@ -359,7 +359,7 @@ const createStyles = (theme: Theme) => ({
   drillAmount: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textPrimary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   drillInactiveText: {
     color: theme.colors.textTertiary,

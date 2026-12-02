@@ -1,5 +1,6 @@
 import { View, Text } from 'react-native';
 import { useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 interface PieChartData {
   label: string;
@@ -155,7 +156,7 @@ const createStyles = (theme: Theme) => ({
   },
   totalValue: {
     ...theme.textStyles.bodySm,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
   },
   legend: {
@@ -187,7 +188,7 @@ const createStyles = (theme: Theme) => ({
   legendValue: {
     ...theme.textStyles.caption,
     fontSize: 12,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
     marginLeft: theme.spacing[2],
   },

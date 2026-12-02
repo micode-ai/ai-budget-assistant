@@ -183,6 +183,6 @@ const createStyles = (theme: Theme) => ({
     color: theme.colors.textSecondary,
   },
   currencyChipTextActive: {
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
   },
 });

@@ -5,6 +5,7 @@ import { formatCurrency } from '@budget/shared-utils';
 import type { SafeToSpendResponse } from '@budget/shared-types';
 import { SheetDialog } from '@/components/SheetDialog';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 interface SafeToSpendSheetProps {
   visible: boolean;
@@ -202,13 +203,13 @@ const createStyles = (theme: Theme) => ({
   stsTotalLabel: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textPrimary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     flex: 1,
   },
   stsTotalValue: {
     ...theme.textStyles.bodyLargeSemiBold,
     color: theme.colors.primary,
-    fontWeight: '900' as const,
+    fontFamily: fontFamilies.bold,
     flexShrink: 0,
     textAlign: 'right' as const,
   },
@@ -243,7 +244,7 @@ const createStyles = (theme: Theme) => ({
   },
   stsCloseText: {
     ...theme.textStyles.bodyMedium,
-    color: '#FFFFFF',
-    fontWeight: '600' as const,
+    color: theme.colors.textInverse,
+    fontFamily: fontFamilies.semiBold,
   },
 });

@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { ExpenseChildSelection } from '@/hooks/useExpenseChildSelection';
 import { ChildChips } from './ChildChips';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   selection: ExpenseChildSelection;
@@ -75,6 +76,6 @@ const createStyles = (theme: Theme) => ({
   retry: {
     ...theme.textStyles.bodySm,
     color: theme.colors.primary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
 });

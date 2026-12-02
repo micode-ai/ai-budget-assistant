@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { useAccountStore } from '@/stores/accountStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { readableOn } from '@/theme/deriveAccent';
 import type { Category } from '@budget/shared-types';
 import { sortCategoriesAsTree } from '@budget/shared-utils';
 import { eligibleParents, hasLiveChildren } from '@/features/categories/parentCandidates';
@@ -474,7 +475,7 @@ export function CategoriesSettings() {
               onPress={() => setSelectedColor(color)}
             >
               {selectedColor === color && (
-                <Ionicons name="checkmark" size={16} color="#fff" />
+                <Ionicons name="checkmark" size={16} color={readableOn(selectedColor)} />
               )}
             </TouchableOpacity>
           ))}

@@ -13,6 +13,7 @@ import {
   getSeverityBgColor,
   formatFatFinderDate,
 } from '@/features/fat-finder/fatFinderDisplay';
+import { fontFamilies } from '@/theme/typography';
 
 interface FindingCardProps {
   finding: FatFinderFinding;
@@ -247,7 +248,7 @@ const createStyles = (theme: Theme) => ({
   },
   comparisonValue: {
     ...theme.textStyles.bodyLargeSemiBold,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
 
   // Savings highlight
@@ -266,7 +267,7 @@ const createStyles = (theme: Theme) => ({
   },
   savingsHighlightAmount: {
     ...theme.textStyles.bodyLargeSemiBold,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
 
   // Action

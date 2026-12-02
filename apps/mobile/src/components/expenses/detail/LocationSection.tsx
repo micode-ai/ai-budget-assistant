@@ -103,5 +103,5 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[1.5],
     marginTop: theme.spacing[2],
   },
-  actionText: { ...theme.textStyles.bodySm, color: theme.colors.primary, fontWeight: '600' as const },
+  actionText: { ...theme.textStyles.bodySm, color: theme.colors.primary, fontFamily: fontFamilies.semiBold },
 });

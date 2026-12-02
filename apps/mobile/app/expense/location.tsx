@@ -11,6 +11,7 @@ import { ExpenseMapView } from '@/components/map/ExpenseMapView';
 import { captureCurrentLocation, requestLocationPermission } from '@/services/locationCapture';
 import { api } from '@/services/api';
 import { showAlert } from '@/utils/alert';
+import { fontFamilies } from '@/theme/typography';
 
 type SearchResult = { lat: number; lng: number; name: string };
 
@@ -305,7 +306,7 @@ const createStyles = (theme: Theme) => ({
     borderWidth: 1,
     borderColor: theme.colors.primary,
   },
-  secondaryButtonText: { ...theme.textStyles.body, color: theme.colors.primary, fontWeight: '600' as const },
+  secondaryButtonText: { ...theme.textStyles.body, color: theme.colors.primary, fontFamily: fontFamilies.semiBold },
   primaryButton: {
     flex: 1,
     alignItems: 'center' as const,
@@ -314,5 +315,5 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.primary,
   },
   primaryButtonDisabled: { opacity: 0.5 },
-  primaryButtonText: { ...theme.textStyles.body, color: theme.colors.textInverse, fontWeight: '600' as const },
+  primaryButtonText: { ...theme.textStyles.body, color: theme.colors.textInverse, fontFamily: fontFamilies.semiBold },
 });

@@ -8,6 +8,7 @@ import { formatBudgetPeriodRange } from '@/features/budgets/periodNav';
 import { DEFAULT_ALERT_THRESHOLD, type ClassifiedBudget } from '@/features/budgets/budgetGrouping';
 import { SubcategoryBreakdownRows } from '@/components/budgets/SubcategoryBreakdownRows';
 import { SegmentedProgressBar } from '@/components/shared/SegmentedProgressBar';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   classified: ClassifiedBudget;
@@ -205,7 +206,7 @@ const createStyles = (theme: Theme) => ({
   },
   badgeOverText: {
     ...theme.textStyles.caption,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.danger,
   },
   badgeNearing: {
@@ -216,7 +217,7 @@ const createStyles = (theme: Theme) => ({
   },
   badgeNearingText: {
     ...theme.textStyles.caption,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.warning,
   },
   inactiveBadge: {
@@ -227,7 +228,7 @@ const createStyles = (theme: Theme) => ({
   },
   inactiveBadgeText: {
     ...theme.textStyles.caption,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textTertiary,
   },
   periodLabel: {
@@ -282,7 +283,7 @@ const createStyles = (theme: Theme) => ({
     ...theme.textStyles.bodySm,
     color: theme.colors.danger,
     marginTop: theme.spacing[2],
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   projectedText: {
     ...theme.textStyles.bodySm,

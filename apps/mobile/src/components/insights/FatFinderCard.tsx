@@ -9,6 +9,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { formatCurrency } from '@budget/shared-utils';
 import { getIntlLocale } from '@/i18n';
 import type { Currency } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 const SEVERITY_COLORS = (theme: Theme) => ({
   low: theme.colors.info,
@@ -176,7 +177,7 @@ const createStyles = (theme: Theme) => ({
   savingsAmount: {
     ...theme.textStyles.h2,
     color: theme.colors.primary,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
   savingsPerMonth: {
     ...theme.textStyles.caption,
@@ -205,7 +206,7 @@ const createStyles = (theme: Theme) => ({
   },
   findingSavings: {
     ...theme.textStyles.bodySmMedium,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
 
   // Loading
@@ -267,6 +268,6 @@ const createStyles = (theme: Theme) => ({
   upgradeButtonText: {
     ...theme.textStyles.bodySmMedium,
     color: theme.colors.textInverse,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
 });

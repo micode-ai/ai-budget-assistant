@@ -149,7 +149,7 @@ const createStyles = (theme: Theme) => ({
     fontSize: 10,
   },
   accountChipTextActive: {
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
   },
   currencyPicker: {
     flexDirection: 'row' as const,
@@ -173,7 +173,7 @@ const createStyles = (theme: Theme) => ({
     color: theme.colors.textSecondary,
   },
   currencyChipTextActive: {
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
   },
   amountInput: {
     ...theme.textStyles.h2,

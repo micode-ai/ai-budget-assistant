@@ -4,6 +4,7 @@ import { formatCurrency } from '@budget/shared-utils';
 import type { AllAccountsAccountRow } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { accountColor, changeRatio } from '@/features/all-accounts/allAccountsDisplay';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   accounts: AllAccountsAccountRow[];
@@ -108,7 +109,7 @@ const createStyles = (theme: Theme) => ({
   name: { flex: 1, ...theme.textStyles.body, color: theme.colors.textPrimary },
   amount: {
     ...theme.textStyles.bodyMedium,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     fontVariant: ['tabular-nums' as const],
   },

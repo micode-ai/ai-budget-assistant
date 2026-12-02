@@ -16,6 +16,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { useBiometric } from '@/features/auth/useBiometric';
 import { useGoogleAuth } from '@/features/auth/useGoogleAuth';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 const API_ERROR_MAP: Record<string, string> = {
   'Invalid credentials': 'errors.invalidCredentials',
@@ -403,7 +404,7 @@ const createStyles = (theme: Theme) => ({
   },
   linkText: {
     ...theme.textStyles.bodySm,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.primary,
   },
   loadingOverlay: {

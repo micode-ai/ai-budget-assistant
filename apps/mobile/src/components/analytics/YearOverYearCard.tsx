@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { YearOverYearAnalytics } from '@/features/analytics/useYearOverYear';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   data: YearOverYearAnalytics;
@@ -95,11 +96,11 @@ const createStyles = (theme: Theme) => ({
   totalLabel: { ...theme.textStyles.caption, color: theme.colors.textTertiary },
   totalValue: {
     ...theme.textStyles.bodyMedium,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     fontVariant: ['tabular-nums' as const],
   },
-  totalChange: { ...theme.textStyles.bodyMedium, fontWeight: '700' as const, minWidth: 56, textAlign: 'right' as const },
+  totalChange: { ...theme.textStyles.bodyMedium, fontFamily: fontFamilies.bold, minWidth: 56, textAlign: 'right' as const },
   row: {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
@@ -115,5 +116,5 @@ const createStyles = (theme: Theme) => ({
     color: theme.colors.textPrimary,
     fontVariant: ['tabular-nums' as const],
   },
-  change: { ...theme.textStyles.bodySm, fontWeight: '600' as const, minWidth: 56, textAlign: 'right' as const },
+  change: { ...theme.textStyles.bodySm, fontFamily: fontFamilies.semiBold, minWidth: 56, textAlign: 'right' as const },
 });

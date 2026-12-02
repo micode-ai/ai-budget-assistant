@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { useStyles, type Theme } from '@/theme';
+import { readableOn } from '@/theme/deriveAccent';
 import { useTranslation } from 'react-i18next';
 import { fontFamilies } from '@/theme/typography';
 
@@ -55,7 +56,7 @@ export function AchievementBadge({
       </Text>
       {isCompleted ? (
         <View style={[styles.badge, { backgroundColor: RARITY_COLORS[rarity] || GOLD_ACCENT }]}>
-          <Text style={styles.badgeText}>{t('gamification.badges.xpEarned', { xp: xpReward })}</Text>
+          <Text style={[styles.badgeText, { color: readableOn(RARITY_COLORS[rarity] || GOLD_ACCENT) }]}>{t('gamification.badges.xpEarned', { xp: xpReward })}</Text>
         </View>
       ) : (
         <View style={styles.progressContainer}>
@@ -120,7 +121,7 @@ const createStyles = (theme: Theme) => {
     badgeText: {
       ...theme.textStyles.caption,
       color: '#FFFFFF',
-      fontWeight: '600' as const,
+      fontFamily: fontFamilies.semiBold,
     },
     progressContainer: {
       width: '100%' as const,

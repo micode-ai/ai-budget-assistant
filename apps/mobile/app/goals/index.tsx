@@ -344,7 +344,7 @@ const createStyles = (theme: Theme) => ({
   },
   statusText: {
     ...theme.textStyles.caption,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
 
   // Amount
@@ -414,7 +414,7 @@ const createStyles = (theme: Theme) => ({
   },
   feasibilityText: {
     ...theme.textStyles.caption,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
 
   // Empty state
@@ -449,6 +449,6 @@ const createStyles = (theme: Theme) => ({
   emptyButtonText: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textInverse,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
 });

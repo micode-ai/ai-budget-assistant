@@ -74,7 +74,7 @@ const createStyles = (theme: Theme) => ({
     justifyContent: 'center' as const,
   },
   levelBadgeLargeText: {
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
     fontSize: 18,
     fontFamily: fontFamilies.bold,
   },
@@ -116,7 +116,7 @@ const createStyles = (theme: Theme) => ({
     justifyContent: 'center' as const,
   },
   levelBadgeText: {
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
     fontSize: 12,
     fontFamily: fontFamilies.bold,
   },

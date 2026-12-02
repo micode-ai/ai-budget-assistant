@@ -337,7 +337,7 @@ const createStyles = (theme: Theme) => ({
   checkpointAmount: {
     ...theme.textStyles.caption,
     color: theme.colors.textSecondary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   categoryLimitsSection: {
     marginTop: theme.spacing[2],

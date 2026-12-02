@@ -15,6 +15,7 @@ import { useProjectStore } from '@/stores/projectStore';
 import { useAccountStore } from '@/stores/accountStore';
 import type { Project } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { readableOn } from '@/theme/deriveAccent';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
 import { fontFamilies } from '@/theme/typography';
 
@@ -260,7 +261,7 @@ export function ProjectsSettings() {
               onPress={() => setSelectedColor(color)}
             >
               {selectedColor === color && (
-                <Ionicons name="checkmark" size={16} color="#fff" />
+                <Ionicons name="checkmark" size={16} color={readableOn(selectedColor)} />
               )}
             </TouchableOpacity>
           ))}
@@ -309,7 +310,7 @@ const createStyles = (theme: Theme) => ({
   },
   colorDot: { width: 12, height: 12, borderRadius: 6 },
   nameContainer: { flex: 1, marginLeft: theme.spacing[3], marginRight: theme.spacing[2] },
-  name: { ...theme.textStyles.body, fontWeight: '500' as const, color: theme.colors.textPrimary },
+  name: { ...theme.textStyles.body, fontFamily: fontFamilies.medium, color: theme.colors.textPrimary },
   sub: { ...theme.textStyles.bodySm, color: theme.colors.textSecondary, marginTop: 2 },
   budgetText: { ...theme.textStyles.bodySm, color: theme.colors.primary, marginTop: 2 },
   separator: { width: theme.spacing[3] },

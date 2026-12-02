@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { ChatPendingAction } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 const ACTION_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
   create_expense: 'receipt-outline',
@@ -129,7 +130,7 @@ const createStyles = (theme: Theme) => ({
   title: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textPrimary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   summary: {
     ...theme.textStyles.bodySm,

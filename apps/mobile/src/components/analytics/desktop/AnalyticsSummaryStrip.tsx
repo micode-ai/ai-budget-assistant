@@ -6,6 +6,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import type { useAnalyticsScreenData } from '@/features/analytics/useAnalyticsScreenData';
 import type { CategorySpending, TimeRange } from '@/features/analytics/useAnalytics';
 import { SummaryTile } from './SummaryTile';
+import { fontFamilies } from '@/theme/typography';
 
 export interface AnalyticsSummaryStripProps {
   summary: ReturnType<typeof useAnalyticsScreenData>['summary'];
@@ -148,7 +149,7 @@ const createStyles = (theme: Theme) => ({
   },
   summaryTrendText: {
     ...theme.textStyles.caption,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   summaryCategoryRow: {
     flexDirection: 'row' as const,

@@ -202,7 +202,7 @@ const createStyles = (theme: Theme) =>
     senderLabel: {
       ...theme.textStyles.bodySm,
       color: theme.colors.primary,
-      fontWeight: '600',
+      fontFamily: fontFamilies.semiBold,
       marginBottom: theme.spacing[1],
     },
   });

@@ -13,6 +13,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import type { AccountType, AccountRole, Account } from '@budget/shared-types';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
 import { useSettingsPane } from '../SettingsPaneContext';
+import { fontFamilies } from '@/theme/typography';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -321,7 +322,7 @@ const createStyles = (theme: Theme) => ({
   },
   roleText: {
     ...theme.textStyles.caption,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   archivedBadge: {
     paddingHorizontal: theme.spacing[2],
@@ -331,7 +332,7 @@ const createStyles = (theme: Theme) => ({
   },
   archivedBadgeText: {
     ...theme.textStyles.caption,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textTertiary,
   },
   actions: {

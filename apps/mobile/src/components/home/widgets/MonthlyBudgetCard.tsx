@@ -11,6 +11,7 @@ import type { MonthlyBudgetSegments } from '@/features/dashboard/monthlyBudgetSe
 import type { MonthlyBudgetProjection } from '@/features/dashboard/monthlyBudgetProjection';
 import { PendingValue } from '../PendingValue';
 import type { HomeWidgetContext } from '../HomeWidgetContext';
+import { fontFamilies } from '@/theme/typography';
 
 interface MonthlyBudgetCardProps {
   ctx: HomeWidgetContext;
@@ -247,7 +248,7 @@ const createStyles = (theme: Theme) => ({
   projectionExceeded: {
     ...theme.textStyles.bodySm,
     color: theme.colors.danger,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     textAlign: 'center' as const,
   },
 });

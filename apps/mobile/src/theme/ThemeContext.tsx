@@ -70,6 +70,17 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
   }, [isDark]);
 
+  // Web only: the page's base font. React Native's <Text> sets its own family,
+  // but raw DOM text does not - above all the SVG <text> that chart libraries
+  // draw (gifted-charts' point labels take no font prop), which otherwise
+  // inherits the browser default serif (ABA-894 follow-up, seen on the live
+  // build). SVG text inherits font-family through CSS, so setting it on <body>
+  // reaches every chart at once. The family is the expo-font registered name.
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    document.body.style.fontFamily = `${fontFamilies.regular}, system-ui, sans-serif`;
+  }, []);
+
   return (
     <ThemeContext.Provider value={theme}>
       {children}

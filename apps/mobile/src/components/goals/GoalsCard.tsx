@@ -7,6 +7,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { formatCurrency } from '@budget/shared-utils';
 import { useAuthStore } from '@/stores/authStore';
 import { useEffect } from 'react';
+import { fontFamilies } from '@/theme/typography';
 
 export function GoalsCard() {
   const { t } = useTranslation();
@@ -144,7 +145,7 @@ const createStyles = (theme: Theme) => ({
   currentAmount: {
     ...theme.textStyles.h3,
     color: theme.colors.primary,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
   targetAmount: {
     ...theme.textStyles.bodyLarge,

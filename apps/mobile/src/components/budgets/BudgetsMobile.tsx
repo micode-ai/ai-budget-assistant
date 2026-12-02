@@ -8,6 +8,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import type { Budget } from '@budget/shared-types';
 import { useBudgetsScreenData } from '@/features/budgets/useBudgetsScreenData';
+import { fontFamilies } from '@/theme/typography';
 
 export function BudgetsMobile() {
   const { t } = useTranslation();
@@ -198,7 +199,7 @@ const createStyles = (theme: Theme) => ({
   },
   statusText: {
     ...theme.textStyles.caption,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.primary,
   },
   statusTextOver: {

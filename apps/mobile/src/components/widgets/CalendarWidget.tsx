@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { formatCurrency } from '@budget/shared-utils';
 import { useCalendarData } from '@/hooks/useCalendarData';
+import { fontFamilies } from '@/theme/typography';
 
 interface CalendarWidgetProps {
   /**
@@ -215,7 +216,7 @@ const createStyles = (theme: Theme) => ({
   weekDayLabel: {
     ...theme.textStyles.caption,
     color: theme.colors.textTertiary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     marginBottom: 4,
   },
   dayNumber: {
@@ -236,7 +237,7 @@ const createStyles = (theme: Theme) => ({
     color: theme.colors.textDisabled,
   },
   todayText: {
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
     fontWeight: '700' as const,
   },
   dotsRow: {

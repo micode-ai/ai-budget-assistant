@@ -203,7 +203,7 @@ export default function PurchaseRequestDetailScreen() {
           onPress={handleConvert}
           disabled={isActing}
         >
-          <Text style={styles.actionBtnText}>{t('purchaseRequests.addToPlan')}</Text>
+          <Text style={[styles.actionBtnText, { color: theme.colors.textInverse }]}>{t('purchaseRequests.addToPlan')}</Text>
         </TouchableOpacity>
       ) : null}
 

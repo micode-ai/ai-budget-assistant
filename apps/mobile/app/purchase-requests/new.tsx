@@ -134,7 +134,7 @@ export default function NewPurchaseRequestScreen() {
         onPress={handleSave}
         disabled={!canSave || isSaving}
       >
-        <Text style={styles.saveBtnText}>
+        <Text style={[styles.saveBtnText, { color: theme.colors.textInverse }]}>
           {isSaving ? '...' : t('common.save')}
         </Text>
       </TouchableOpacity>

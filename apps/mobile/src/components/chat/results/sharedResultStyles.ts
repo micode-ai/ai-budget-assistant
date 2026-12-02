@@ -1,4 +1,5 @@
 import type { Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 /**
  * The style slice shared by most `ActionResultCard` result renderers (card
@@ -101,7 +102,7 @@ export const createSharedResultStyles = (theme: Theme) => ({
   totalValue: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textPrimary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   totalValueDesktop: {
     fontVariant: ['tabular-nums' as const],

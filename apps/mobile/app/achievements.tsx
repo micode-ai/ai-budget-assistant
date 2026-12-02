@@ -101,7 +101,7 @@ export default function AchievementsScreen() {
               <Text
                 style={[
                   styles.filterChipText,
-                  selectedCategory === cat && { color: '#FFFFFF' },
+                  selectedCategory === cat && { color: theme.colors.textInverse },
                 ]}
               >
                 {t(`gamification.categories.${cat}` as any)}
@@ -308,7 +308,7 @@ const createStyles = (theme: Theme) => ({
   },
   rarityText: {
     ...theme.textStyles.caption,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     textTransform: 'uppercase' as const,
   },
   modalDescription: {
@@ -320,7 +320,7 @@ const createStyles = (theme: Theme) => ({
   },
   modalXp: {
     ...theme.textStyles.bodySmMedium,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     marginBottom: theme.spacing[2],
   },
   modalEarned: {
@@ -356,7 +356,7 @@ const createStyles = (theme: Theme) => ({
   },
   modalCloseText: {
     ...theme.textStyles.bodySmMedium,
-    color: '#FFFFFF',
-    fontWeight: '600' as const,
+    color: theme.colors.textInverse,
+    fontFamily: fontFamilies.semiBold,
   },
 });

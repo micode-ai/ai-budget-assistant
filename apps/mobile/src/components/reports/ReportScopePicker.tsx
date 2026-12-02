@@ -104,5 +104,5 @@ const createStyles = (theme: Theme) => ({
   },
   chipActive: { backgroundColor: theme.colors.primary, borderColor: theme.colors.primary },
   chipText: { ...theme.textStyles.bodySmMedium, color: theme.colors.textSecondary },
-  chipTextActive: { color: '#FFFFFF' },
+  chipTextActive: { color: theme.colors.textInverse },
 });

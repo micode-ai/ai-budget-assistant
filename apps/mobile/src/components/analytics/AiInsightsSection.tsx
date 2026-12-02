@@ -136,7 +136,7 @@ const createStyles = (theme: Theme) => ({
   proGatedTitle: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textPrimary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   proGatedSubtitle: {
     ...theme.textStyles.bodySm,

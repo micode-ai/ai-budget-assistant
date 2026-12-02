@@ -413,9 +413,9 @@ export default function ReportsScreen() {
             disabled={isGenerating || !resolvedRange || groupMissing}
           >
             {isGenerating ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={theme.colors.textInverse} />
             ) : (
-              <Ionicons name="download-outline" size={20} color="#FFFFFF" />
+              <Ionicons name="download-outline" size={20} color={theme.colors.textInverse} />
             )}
             <Text style={styles.generateButtonText}>
               {isGenerating ? t('reports.generating') : t('reports.generate')}
@@ -615,7 +615,7 @@ const createStyles = (theme: Theme) => ({
   tierBadgeText: {
     fontSize: 9,
     fontFamily: fontFamilies.bold,
-    color: '#FFFFFF',
+    color: theme.colors.onSemantic,
   },
 
   // Date range
@@ -642,7 +642,7 @@ const createStyles = (theme: Theme) => ({
     color: theme.colors.textSecondary,
   },
   rangeChipTextActive: {
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
   },
 
   // Specific month / custom range detail
@@ -706,7 +706,7 @@ const createStyles = (theme: Theme) => ({
   },
   generateButtonText: {
     ...theme.textStyles.bodyLargeSemiBold,
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
   },
 
   // Digest card
@@ -748,7 +748,7 @@ const createStyles = (theme: Theme) => ({
   },
   digestMetricValue: {
     ...theme.textStyles.h3,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
   digestSavings: {
     flexDirection: 'row' as const,
@@ -763,7 +763,7 @@ const createStyles = (theme: Theme) => ({
   },
   digestSavingsValue: {
     ...theme.textStyles.h3,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
   digestCategories: {
     borderTopWidth: 1,
@@ -816,7 +816,7 @@ const createStyles = (theme: Theme) => ({
   reportName: {
     ...theme.textStyles.body,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   reportMeta: {
     ...theme.textStyles.caption,

@@ -232,7 +232,7 @@ const createStyles = (theme: Theme) => ({
     paddingVertical: theme.spacing[2],
     maxWidth: 160,
   },
-  chipText: { ...theme.textStyles.bodySm, color: theme.colors.primary, fontWeight: '500' as const },
+  chipText: { ...theme.textStyles.bodySm, color: theme.colors.primary, fontFamily: fontFamilies.medium },
 
   freeTextRow: {
     flexDirection: 'row' as const,

@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useThemeStore } from '@/stores/themeStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { readableOn } from '@/theme/deriveAccent';
 import { SUPPORTED_LANGUAGES, changeLanguage } from '@/i18n';
 import { DEFAULT_ACCENT, PRESET_ACCENTS } from '@/theme/presetAccents';
 import { ColorPicker } from '@/components/ColorPicker';
@@ -109,7 +110,7 @@ export function AppearanceSettings() {
           onPress={() => setAccent(null)}
           accessibilityLabel={t('settings.accentDefault')}
         >
-          {accent === null && <Ionicons name="checkmark" size={16} color="#FFFFFF" />}
+          {accent === null && <Ionicons name="checkmark" size={16} color={readableOn(DEFAULT_ACCENT)} />}
         </TouchableOpacity>
 
         {/* Preset swatches */}
@@ -119,7 +120,7 @@ export function AppearanceSettings() {
             style={[styles.swatch, { backgroundColor: hex }, accent === hex && styles.swatchActive]}
             onPress={() => setAccent(hex)}
           >
-            {accent === hex && <Ionicons name="checkmark" size={16} color="#FFFFFF" />}
+            {accent === hex && <Ionicons name="checkmark" size={16} color={readableOn(hex)} />}
           </TouchableOpacity>
         ))}
 

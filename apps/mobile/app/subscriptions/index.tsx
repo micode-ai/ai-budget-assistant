@@ -19,6 +19,7 @@ import { useAccountStore } from '@/stores/accountStore';
 import { formatCurrency } from '@budget/shared-utils';
 import type { UserSubscription } from '@budget/shared-types';
 import { SubscriptionCalendarView } from '@/components/subscriptions/SubscriptionCalendarView';
+import { fontFamilies } from '@/theme/typography';
 
 const CYCLE_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
   monthly: 'calendar-outline',
@@ -322,7 +323,7 @@ const createStyles = (theme: Theme) => ({
   totalAmount: {
     ...theme.textStyles.h1,
     color: theme.colors.textInverse,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
   totalSub: {
     ...theme.textStyles.bodySm,
@@ -353,7 +354,7 @@ const createStyles = (theme: Theme) => ({
   toggleLabel: {
     ...theme.textStyles.bodySm,
     color: theme.colors.textTertiary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   toggleLabelActive: {
     color: theme.colors.primary,
@@ -407,7 +408,7 @@ const createStyles = (theme: Theme) => ({
   amount: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textPrimary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   renewalLabel: {
     ...theme.textStyles.caption,

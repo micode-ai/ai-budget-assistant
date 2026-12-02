@@ -15,6 +15,7 @@ import { getCategoryDisplayName } from '@/utils/categoryDisplayName';
 import { hydrateTransactions } from '@/stores/hydrateTransactions';
 import { api } from '@/services/api';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { readableOn } from '@/theme/deriveAccent';
 import { fontFamilies } from '@/theme/typography';
 
 /** Stable accessible-name id for the sheet's title (only one instance is ever mounted). */
@@ -382,7 +383,7 @@ export function ChildrenSettings() {
               accessibilityRole="radio"
               accessibilityState={{ selected: selectedColor === color }}
             >
-              {selectedColor === color && <Ionicons name="checkmark" size={16} color="#fff" />}
+              {selectedColor === color && <Ionicons name="checkmark" size={16} color={readableOn(selectedColor)} />}
             </TouchableOpacity>
           ))}
         </View>

@@ -3,6 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { AllocationSlice } from '@/hooks/usePortfolioAnalytics';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   allocation: AllocationSlice[];
@@ -101,7 +102,7 @@ const createStyles = (theme: Theme) => ({
   percent: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textSecondary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     minWidth: 50,
     textAlign: 'right' as const,
   },

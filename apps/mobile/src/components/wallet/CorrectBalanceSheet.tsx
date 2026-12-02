@@ -127,7 +127,7 @@ export function CorrectBalanceSheet({ currencyCode, currentBalance, onClose }: P
                 disabled={!valid || saving}
               >
                 {saving ? (
-                  <ActivityIndicator color="#FFFFFF" />
+                  <ActivityIndicator color={theme.colors.textInverse} />
                 ) : (
                   <Text style={styles.primaryText}>{t('wallet.correctBalance.save')}</Text>
                 )}
@@ -172,7 +172,7 @@ const createStyles = (theme: Theme) => ({
     alignItems: 'center' as const,
     marginTop: theme.spacing[2],
   },
-  primaryText: { ...theme.textStyles.bodyLargeSemiBold, color: '#FFFFFF' },
+  primaryText: { ...theme.textStyles.bodyLargeSemiBold, color: theme.colors.textInverse },
   secondary: {
     borderRadius: theme.borderRadius.lg,
     paddingVertical: theme.spacing[3],

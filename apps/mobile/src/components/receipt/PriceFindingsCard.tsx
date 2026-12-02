@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { formatCurrency } from '@budget/shared-utils';
 import type { Currency, ReceiptCheckFinding } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 export function summarizeFindings(
   findings: ReceiptCheckFinding[],
@@ -130,7 +131,7 @@ const createStyles = (theme: Theme) => ({
   title: {
     ...theme.textStyles.bodySmMedium,
     color: theme.colors.textPrimary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   subtitle: {
     ...theme.textStyles.caption,
@@ -151,7 +152,7 @@ const createStyles = (theme: Theme) => ({
   productQuantity: {
     ...theme.textStyles.bodySmMedium,
     color: theme.colors.textSecondary,
-    fontWeight: '400' as const,
+    fontFamily: fontFamilies.regular,
   },
   prices: {
     flexDirection: 'row' as const,
@@ -165,7 +166,7 @@ const createStyles = (theme: Theme) => ({
   diff: {
     ...theme.textStyles.caption,
     color: theme.colors.warning,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   lowConfidence: {
     ...theme.textStyles.caption,

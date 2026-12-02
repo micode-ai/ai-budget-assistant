@@ -210,7 +210,7 @@ const createStyles = (theme: Theme) => ({
   storeName: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textPrimary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     flex: 1,
     marginRight: theme.spacing[2],
   },

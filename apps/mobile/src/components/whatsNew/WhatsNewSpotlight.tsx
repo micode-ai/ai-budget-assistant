@@ -151,7 +151,7 @@ const createStyles = (theme: Theme) => ({
   },
   primaryButtonText: {
     ...theme.textStyles.bodyMedium,
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
     fontFamily: theme.fonts.semiBold,
   },
 });

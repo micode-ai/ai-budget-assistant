@@ -72,7 +72,7 @@ export function WalletBalanceCard({ displayCurrency }: Props) {
               onPress={() => handleWindowChange(m)}
               activeOpacity={0.7}
             >
-              <Text style={[styles.periodChipText, selectedMonths === m && { color: '#fff' }]}>
+              <Text style={[styles.periodChipText, selectedMonths === m && { color: theme.colors.textInverse }]}>
                 {t('wallet.monthsWindow', { count: m })}
               </Text>
             </TouchableOpacity>

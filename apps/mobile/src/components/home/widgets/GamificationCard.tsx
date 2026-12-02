@@ -102,7 +102,7 @@ const createStyles = (theme: Theme) => ({
     justifyContent: 'center' as const,
   },
   levelBadgeText: {
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
     fontSize: 14,
     fontFamily: fontFamilies.bold,
   },
@@ -135,7 +135,7 @@ const createStyles = (theme: Theme) => ({
   },
   gamificationLink: {
     ...theme.textStyles.bodySmMedium,
-    color: '#FFFFFF',
+    color: theme.colors.textInverse,
     textAlign: 'center' as const,
     marginTop: theme.spacing[3],
     backgroundColor: theme.colors.primary,

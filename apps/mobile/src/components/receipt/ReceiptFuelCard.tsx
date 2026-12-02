@@ -3,6 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { ScannedFuel } from '@/features/vehicles/receiptFuel';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   fuel: ScannedFuel;
@@ -55,7 +56,7 @@ const createStyles = (theme: Theme) => ({
   },
   header: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: theme.spacing[3] },
   headerText: { flex: 1 },
-  title: { ...theme.textStyles.bodySmMedium, color: theme.colors.textPrimary, fontWeight: '600' as const },
+  title: { ...theme.textStyles.bodySmMedium, color: theme.colors.textPrimary, fontFamily: fontFamilies.semiBold },
   body: { ...theme.textStyles.caption, color: theme.colors.textSecondary, marginTop: theme.spacing[0.5] },
   input: {
     ...theme.textStyles.body,

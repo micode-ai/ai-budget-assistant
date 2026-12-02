@@ -110,7 +110,7 @@ export default function PurchaseRequestsScreen() {
         style={[styles.fab, { backgroundColor: theme.colors.primary, bottom: 24 + insets.bottom }]}
         onPress={() => router.push('/purchase-requests/new')}
       >
-        <Ionicons name="add" size={28} color="#fff" />
+        <Ionicons name="add" size={28} color={theme.colors.textInverse} />
       </TouchableOpacity>
     </View>
   );

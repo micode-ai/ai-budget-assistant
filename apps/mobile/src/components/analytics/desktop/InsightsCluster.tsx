@@ -10,6 +10,7 @@ import { useUpgradeStore } from '@/stores/upgradeStore';
 import { AiUsageBadge } from '@/components/AiUsageBadge';
 import type { useAnalyticsScreenData } from '@/features/analytics/useAnalyticsScreenData';
 import type { TimeRange, BudgetPredictionItem } from '@/features/analytics/useAnalytics';
+import { fontFamilies } from '@/theme/typography';
 
 export interface InsightsClusterProps {
   summary: ReturnType<typeof useAnalyticsScreenData>['summary'];
@@ -283,7 +284,7 @@ const createStyles = (theme: Theme) => ({
   },
   gatedChipText: {
     ...theme.textStyles.caption,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textInverse,
   },
   insightTileHeader: {

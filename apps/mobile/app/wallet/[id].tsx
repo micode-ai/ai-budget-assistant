@@ -175,7 +175,7 @@ function TransferDetailBody({ transfer }: { transfer: AccountTransfer }) {
                 activeOpacity={0.7}
               >
                 <View style={[styles.checkbox, form.countAsIncome && styles.checkboxActive]}>
-                  {form.countAsIncome && <Ionicons name="checkmark" size={16} color="#FFFFFF" />}
+                  {form.countAsIncome && <Ionicons name="checkmark" size={16} color={theme.colors.textInverse} />}
                 </View>
                 <Text style={styles.checkboxLabel}>{t('transfer.countAsIncomeHint')}</Text>
               </TouchableOpacity>

@@ -319,7 +319,7 @@ const createStyles = (theme: Theme) => ({
     paddingVertical: theme.spacing[2],
     marginBottom: theme.spacing[3],
   },
-  hintText: { ...theme.textStyles.bodySm, color: theme.colors.primary, fontWeight: '500' as const },
+  hintText: { ...theme.textStyles.bodySm, color: theme.colors.primary, fontFamily: fontFamilies.medium },
   actions: {
     flexDirection: 'row' as const,
     gap: theme.spacing[3],

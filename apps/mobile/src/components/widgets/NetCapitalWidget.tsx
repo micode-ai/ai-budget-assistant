@@ -9,6 +9,7 @@ import { useWalletStore } from '@/stores/walletStore';
 import { useExchangeRateStore, convertAmount } from '@/stores/exchangeRateStore';
 import { formatCurrency } from '@budget/shared-utils';
 import type { Currency } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 export function NetCapitalWidget() {
   const { t } = useTranslation();
@@ -107,7 +108,7 @@ const createStyles = (theme: Theme) => ({
   },
   mainAmount: {
     ...theme.textStyles.h2,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     textAlign: 'center' as const,
     marginBottom: theme.spacing[4],
   },

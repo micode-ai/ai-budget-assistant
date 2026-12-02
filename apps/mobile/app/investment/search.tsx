@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useInvestmentStore } from '@/stores/investmentStore';
 import { api } from '@/services/api';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 interface SearchResult {
   symbol: string;
@@ -255,7 +256,7 @@ const createStyles = (theme: Theme) => ({
   recommendedText: {
     ...theme.textStyles.caption,
     color: theme.colors.success,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   resultName: {
     ...theme.textStyles.body,
@@ -272,7 +273,7 @@ const createStyles = (theme: Theme) => ({
   },
   typeBadgeText: {
     ...theme.textStyles.caption,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   resultExchange: {
     ...theme.textStyles.caption,

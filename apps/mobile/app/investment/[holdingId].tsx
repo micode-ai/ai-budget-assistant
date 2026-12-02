@@ -11,6 +11,7 @@ import { InteractiveLineChart } from '@/components/interactive-charts';
 import { formatCurrency, formatPercentageChange } from '@budget/shared-utils';
 import { useTheme, useStyles, fontSizes, type Theme } from '@/theme';
 import type { Currency, ChartDataPoint } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 const ALLOCATION_COLORS = [
   '#4F46E5', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6',
@@ -362,7 +363,7 @@ const createStyles = (theme: Theme) => ({
   },
   assetLogoText: {
     ...theme.textStyles.h3,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
   assetInfo: {
     flex: 1,
@@ -433,7 +434,7 @@ const createStyles = (theme: Theme) => ({
   periodButtonText: {
     ...theme.textStyles.caption,
     color: theme.colors.textSecondary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   periodButtonTextActive: {
     color: theme.colors.textInverse,
@@ -474,7 +475,7 @@ const createStyles = (theme: Theme) => ({
   statValue: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textPrimary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
 
   // Transactions
@@ -523,7 +524,7 @@ const createStyles = (theme: Theme) => ({
   },
   typeBadgeText: {
     ...theme.textStyles.caption,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
   transactionDate: {
     ...theme.textStyles.caption,

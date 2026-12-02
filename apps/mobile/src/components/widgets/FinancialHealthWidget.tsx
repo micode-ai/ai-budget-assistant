@@ -285,7 +285,7 @@ const createStyles = (theme: Theme) => ({
   },
   scoreLabel: {
     ...theme.textStyles.bodyMedium,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     fontSize: 15,
   },
   subtitle: {
@@ -347,7 +347,7 @@ const createStyles = (theme: Theme) => ({
   },
   sheetScoreLabel: {
     ...theme.textStyles.bodyMedium,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   sheetScroll: {
     // NOT flex:1 — the sheet is sized by content (maxHeight only), so flex:1

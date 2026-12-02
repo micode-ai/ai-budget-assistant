@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/stores/authStore';
 import { useFirstRunStore } from '@/stores/firstRunStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 const API_ERROR_MAP: Record<string, string> = {
   'Invalid or expired verification code': 'errors.invalidVerificationCode',
@@ -240,7 +241,7 @@ const createStyles = (theme: Theme) => ({
   },
   linkText: {
     ...theme.textStyles.bodySm,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.primary,
   },
 });

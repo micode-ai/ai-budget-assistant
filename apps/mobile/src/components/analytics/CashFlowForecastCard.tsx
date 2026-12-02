@@ -8,6 +8,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import type { CashFlowForecastResponse } from '@budget/shared-types';
 import { forecastWithIrregularIncome, forecastWithOwed, owedTotal } from '@/features/analytics/forecastOptIns';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   forecast: CashFlowForecastResponse;
@@ -246,7 +247,7 @@ const createStyles = (theme: Theme) => ({
   },
   headline: {
     ...theme.textStyles.bodyMedium,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
     flex: 1,
   },
@@ -266,7 +267,7 @@ const createStyles = (theme: Theme) => ({
   },
   statValue: {
     ...theme.textStyles.bodyMedium,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     fontVariant: ['tabular-nums' as const],
   },

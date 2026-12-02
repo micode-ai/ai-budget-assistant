@@ -78,6 +78,13 @@ for the default theme and every preset in both modes. Before ABA-893 the most co
 2.0–2.9:1 (white on the orange, `textTertiary`, amounts in `success`/`danger`). Change a colour in
 `colors.ts` or the derivation and let the test say whether it still passes; never relax the floor.
 
+**Never hardcode white ink (ABA-895).** On `primary` the ink is `textInverse` (dark in the dark theme),
+on fixed semantic fills `onSemantic`, on a user-chosen colour `readableOn(color)`; translucent ink on
+`primary` is `textInverse` plus a hex alpha suffix. `hardcodedWhiteTextGuard.test.ts` keeps a per-file
+allowlist of the grounds that are genuinely unthemed (Wrapped story cards, receipt photo overlay, bot
+brand buttons) and fails on any new white literal — the live build had dozens of them stay white next to
+dark-ink neighbours after ABA-893.
+
 **Quick-action icons default to `theme.colors.primary`** — the orange baked into their inlined SVG
 is a placeholder replaced at render time.
 
@@ -98,3 +105,5 @@ is a placeholder replaced at render time.
 ABA-372. [ABA-893](https://github.com/micode-ai/ai-budget-assistant/issues/933) — WCAG AA contrast
 for the default tokens and every accent, chosen from a Fable design review and a Claude Design canvas
 ("variant A": deepen the fill, keep white text, in light mode).
+[ABA-895](https://github.com/micode-ai/ai-budget-assistant/issues/935) — hardcoded white ink replaced and
+guarded.

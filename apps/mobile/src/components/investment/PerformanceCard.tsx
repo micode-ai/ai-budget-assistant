@@ -3,6 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { PerformancePoint } from '@/hooks/usePortfolioAnalytics';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   performanceHistory: PerformancePoint[];
@@ -99,7 +100,7 @@ const createStyles = (theme: Theme) => ({
   },
   returnText: {
     ...theme.textStyles.bodyMedium,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   timeline: {
     flexDirection: 'row' as const,
@@ -119,7 +120,7 @@ const createStyles = (theme: Theme) => ({
   timelineValue: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   placeholder: {
     alignItems: 'center' as const,

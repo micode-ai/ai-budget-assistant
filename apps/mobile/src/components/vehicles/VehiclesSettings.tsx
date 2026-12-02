@@ -527,7 +527,7 @@ const createStyles = (theme: Theme) => ({
   stat: { flex: 1, minWidth: 0 },
   statValue: {
     ...theme.textStyles.bodyMedium,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     fontVariant: ['tabular-nums' as const],
   },

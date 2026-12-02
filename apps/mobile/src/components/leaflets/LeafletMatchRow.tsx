@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { LeafletMatch } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { formatLeafletPrice } from '@/features/leaflets/leafletDisplay';
+import { fontFamilies } from '@/theme/typography';
 
 /** Column widths shared with the desktop table header. */
 export const LEAFLET_DESKTOP_COLUMNS = { promo: 110, usually: 190, condition: 150, action: 120 } as const;
@@ -147,7 +148,7 @@ const createStyles = (theme: Theme) => ({
   },
   promo: {
     ...theme.textStyles.bodyMedium,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     fontVariant: ['tabular-nums' as const],
   },
