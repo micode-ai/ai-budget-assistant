@@ -1208,7 +1208,7 @@ Erste Bank Polska to dawny Santander Bank Polska, więc ten poradnik dotyczy te�
 
 ## Jak pobrać wyciąg z Erste Bank?
 
-Według pomocy banku (stan na listopad 2026) eWyciąg pobierzesz tak:
+Według [pomocy banku](https://www.erste.pl/klient-indywidualny/bankowosc-internetowa/erste-internet/ewyciag) (stan na grudzień 2026) eWyciąg pobierzesz tak:
 
 - **W bankowości internetowej:** w górnym menu **Poczta** → zakładka **eWyciągi**. Albo **Twoje produkty** → **Więcej** przy rachunku → **eWyciąg**. Wybierz wyciąg, format **PDF** i kliknij **Pobierz**.
 - **W aplikacji mobilnej:** w dolnym menu **Kontakt** → **Poczta** → zakładka **eWyciągi**. W aplikacji wyciąg jest tylko w PDF.
@@ -1350,7 +1350,7 @@ mBank to jeden z banków, dla których czytnik został napisany i sprawdzony na 
 
 ## Jak wyeksportować historię z mBanku?
 
-Zaloguj się do bankowości internetowej mBanku na komputerze, otwórz historię operacji wybranego rachunku, ustaw zakres dat i poszukaj opcji eksportu do pliku CSV. Dokładna nazwa przycisku zależy od wersji serwisu, więc jeśli widzisz kilka formatów, wybierz CSV, a nie PDF.
+Według [pomocy mBanku](https://www.mbank.pl/indywidualny/aplikacja-i-serwis/pytania-i-odpowiedzi-serwis/historia-w-serwisie-transakcyjnym/) (stan na grudzień 2026) w serwisie transakcyjnym wejdź w **Finanse → Historia → Zestawienie operacji**, wybierz rachunek i zakres dat, a jako format wskaż **CSV** (dostępne są też PDF i HTML). Zestawienie pokazuje operacje według daty księgowania, podobnie jak wyciąg, i na takim pliku sprawdzaliśmy import. Szybsza droga to **Finanse → Historia → Lista operacji** i przycisk **eksportuj listę** w formacie CSV.
 
 Pobierz od razu dłuższy okres, na przykład trzy miesiące. Nakładające się zakresy nie szkodzą, bo duplikaty są wykrywane.
 
@@ -1418,7 +1418,7 @@ Czytnik Millennium jest w aplikacji, ale nie został jeszcze sprawdzony na prawd
 
 ## Jak wyeksportować historię z Millennium?
 
-Zaloguj się do bankowości internetowej Millennium na komputerze, otwórz historię rachunku, wybierz zakres dat i poszukaj opcji pobrania historii do pliku CSV. Nie weryfikowaliśmy dokładnej nazwy przycisku na stronach banku, więc jeśli oferowanych jest kilka formatów, wybierz CSV.
+Zaloguj się do bankowości internetowej Millennium na komputerze, otwórz historię rachunku, wybierz zakres dat i poszukaj opcji pobrania historii do pliku CSV. Na [stronie Millenetu dla klientów biznesowych](https://www.bankmillennium.pl/biznes/bankowosc-elektroniczna/bankowosc-internetowa/millenet-dla-klientow-indywidualnych-biznes/mozliwosci) bank opisuje pobranie historii transakcji w formatach PDF, XLS, HTML i CSV, za bieżący i poprzedni rok (stan na grudzień 2026); w Millenecie dla klientów indywidualnych układ może się różnić. Nie weryfikowaliśmy dokładnej nazwy przycisku na stronach banku, więc jeśli oferowanych jest kilka formatów, wybierz CSV.
 
 ## Jak zaimportować plik z Millennium krok po kroku?
 
@@ -1602,19 +1602,19 @@ Tak, w historii importów na dole ekranu importu, przez 30 dni od importu. Po co
 ## Jak pobrać wyciąg z Revolut (CSV) i dodać go do budżetu
 URL: https://ai-budget.pl/blog/pl/import-wyciagu-revolut/
 
-Aby zaimportować wyciąg z Revolut, wygeneruj w aplikacji Revolut wyciąg konta w formacie CSV, a w AI Budget Assistant wybierz Ustawienia → Importuj transakcje → Revolut i wskaż plik. Zobaczysz podgląd z kategoriami, odznaczone duplikaty i przewalutowania połączone w jedną wymianę. Całość trwa kilka minut.
+Aby zaimportować wyciąg z Revolut, wygeneruj w aplikacji Revolut wyciąg konta jako arkusz (typ dokumentu **Excel**, nie PDF), a w AI Budget Assistant wybierz Ustawienia → Importuj transakcje → Revolut i wskaż plik. Zobaczysz podgląd z kategoriami, odznaczone duplikaty i przewalutowania połączone w jedną wymianę. Całość trwa kilka minut.
 
 Revolut jest o tyle wdzięczny w imporcie, że jego CSV ma stały układ kolumn i zawiera walutę każdej operacji. Poniżej znajdziesz, co dokładnie aplikacja z tego pliku czyta i na co uważać.
 
 ## Jak wyeksportować wyciąg z Revolut?
 
-W aplikacji Revolut otwórz wyciągi swojego konta (w interfejsie po angielsku to sekcja Statements), wybierz zakres dat i format CSV, a potem pobierz plik na telefon lub komputer. Dokładne nazwy przycisków Revolut zmienia od czasu do czasu, więc jeśli coś wygląda inaczej, szukaj opcji generowania wyciągu i wyboru formatu CSV.
+Według [pomocy Revolut](https://help.revolut.com/pl-PL/help/profile-and-plan/managing-my-account/account-statement-per-chosen-currency/) (stan na grudzień 2026) w aplikacji: **Start** w dolnym menu → **Konta** pod saldem → wybierz walutę → **Więcej (...)** → **Wyciąg**. Wybierz przedział czasowy i typ dokumentu **Excel** (drugą opcją jest PDF), a potem stuknij **Wygeneruj**. Aplikacja przyjmuje i plik Excel, i CSV; jeśli układu arkusza nie rozpozna jako Revolut, zaproponuje dopasowanie kolumn. Wyciąg generujesz osobno dla każdej waluty.
 
 Dobra praktyka: za pierwszym razem pobierz dłuższy okres, na przykład trzy do sześciu miesięcy. Ponowny import nakładających się zakresów jest bezpieczny, bo aplikacja wykrywa transakcje, które już ma.
 
 ## Jak zaimportować plik krok po kroku?
 
-1. **Pobierz CSV z Revolut** na urządzenie, na którym działa aplikacja.
+1. **Pobierz wyciąg w formacie Excel z Revolut** na urządzenie, na którym działa aplikacja.
 2. W AI Budget Assistant wejdź w **Ustawienia → Importuj transakcje**.
 3. Wybierz **Revolut** z listy (albo **Rozpoznaj automatycznie (dowolny bank)** — układ pliku Revolut zostanie rozpoznany po nagłówkach).
 4. Wskaż pobrany plik. Aplikacja pokaże podgląd: każdy wiersz jako wydatek, dochód lub wymiana walut, z podpowiedzianą kategorią.
@@ -1626,7 +1626,7 @@ Gdy plik jest już w podglądzie, u góry zobaczysz licznik „Wybrano” oraz �
 
 | Element | Jak jest traktowany |
 |---|---|
-| Format | CSV rozdzielany przecinkami, nagłówki w pierwszym wierszu |
+| Format | Excel (XLSX) albo CSV, nagłówki w pierwszym wierszu |
 | Kolumny | Type, Product, Started Date, Completed Date, Description, Amount, Fee, Currency, State, Balance |
 | Data | Z kolumny Started Date (sama data, bez godziny) |
 | Kwota | Ze znakiem: ujemna to wydatek, dodatnia to dochód |
@@ -1657,7 +1657,7 @@ Nie podajesz loginu ani hasła do Revolut. Importujesz statyczny plik, który sa
 
 **Jaki format wyciągu z Revolut jest potrzebny?**
 
-CSV. To plik z kolumnami Type, Started Date, Description, Amount, Currency, State i Balance, który Revolut generuje w sekcji wyciągów konta. Pliki PDF też da się przeczytać, ale tylko przez odczyt AI, który jest funkcją planu Pro, więc do regularnego importu wybieraj CSV.
+Arkusz: w aplikacji Revolut wybierz typ dokumentu Excel; czytnik Revolut rozpoznaje kolumny Type, Started Date, Description, Amount, Currency, State i Balance, a gdy układ jest inny, import zaproponuje dopasowanie kolumn. Pliki PDF da się przeczytać tylko przez odczyt AI, który jest funkcją planu Pro, więc do regularnego importu wybieraj Excel.
 
 **Czy transakcje odrzucone lub oczekujące też się zaimportują?**
 
@@ -1678,20 +1678,20 @@ Tak. W historii importów na dole ekranu importu dotknij strzałki cofania przy 
 ## Historia rachunku VeloBank (też ex-Citi): pobierz i importuj
 URL: https://ai-budget.pl/blog/pl/import-wyciagu-velobank/
 
-Historię rachunku z VeloBanku pobierzesz w bankowości internetowej lub w aplikacji: otwórz zakładkę **Historia**, ustaw okres i wybierz **Drukuj historię**. Dostaniesz plik PDF. W AI Budget Assistant wgrasz go przez **Ustawienia → Importuj transakcje → Rozpoznaj automatycznie (dowolny bank)**. VeloBank nie ma w aplikacji osobnego czytnika, więc PDF odczytuje AI, a to funkcja planu Pro.
+Historię rachunku z VeloBanku pobierzesz w bankowości internetowej: otwórz zakładkę **Historia**, ustaw okres i wybierz **Drukuj historię**. Dostaniesz plik PDF. W AI Budget Assistant wgrasz go przez **Ustawienia → Importuj transakcje → Rozpoznaj automatycznie (dowolny bank)**. VeloBank nie ma w aplikacji osobnego czytnika, więc PDF odczytuje AI, a to funkcja planu Pro.
 
 Ten poradnik dotyczy też byłych klientów Citi Handlowy: bankowość detaliczna Citi przeszła do VeloBanku, który zakończył integrację w czerwcu 2026 roku.
 
 ## Jak pobrać historię rachunku z VeloBanku?
 
-Według pomocy VeloBanku (stan na listopad 2026):
+Według [pomocy VeloBanku](https://www.velobank.pl/klienci-indywidualni/pomoc/konta/jak-moge-uzyskac-historie-rachunku.html) (stan na grudzień 2026):
 
-1. Zaloguj się do bankowości internetowej albo aplikacji mobilnej.
+1. Zaloguj się do bankowości internetowej (pomoc banku opisuje ten przycisk tylko tam).
 2. Otwórz zakładkę **Historia** albo przycisk **Historia** w oknie rachunku.
 3. Zmień okres, jeśli potrzebujesz. Domyślnie to ostatni miesiąc.
 4. Kliknij **Drukuj historię** w prawym dolnym rogu i zapisz plik PDF.
 
-Jeśli przycisku **Drukuj historię** nie widać, zaznacz w filtrze tylko jeden rachunek. Historię w PDF albo na papierze może też przysłać konsultant infolinii.
+Jeśli przycisku **Drukuj historię** nie widać, zaznacz po lewej stronie tylko jeden rachunek (z zieloną kropką). Historię w PDF albo na papierze może też przysłać konsultant infolinii.
 
 W pomocy VeloBanku dla klientów indywidualnych nie znaleźliśmy eksportu historii do CSV ani XLS. Formaty MT940 i XML są opisane tylko dla klientów firmowych.
 
@@ -4478,7 +4478,7 @@ W AI Budget Assistant cel oszczędnościowy ma nazwę, kwotę docelową i termin
 
 ## Kiedy wpływa zwrot z PIT?
 
-Roczne zeznanie PIT składa się od 15 lutego do 30 kwietnia ([art. 45 ustawy o PIT](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19910800350)), a według [podatki.gov.pl](http://www.podatki.gov.pl/twoj-e-pit) zwrot nadpłaty jest wypłacany w ciągu 45 dni od złożenia zeznania. Rozliczysz się w usłudze Twój e-PIT w e-Urzędzie Skarbowym, a im wcześniej złożysz poprawne zeznanie, tym wcześniej dostaniesz pieniądze. Aktualne terminy zawsze sprawdzaj na stronie urzędu.
+Roczne zeznanie PIT składa się od 15 lutego do 30 kwietnia ([art. 45 ustawy o PIT](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19910800350)), a zwrot nadpłaty urząd wypłaca w ciągu 45 dni od złożenia zeznania przez internet albo 3 miesięcy, jeśli złożysz je na papierze ([art. 77 § 1 pkt 5 i 5a Ordynacji podatkowej](https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf), stan na grudzień 2026). Rozliczysz się w usłudze Twój e-PIT w e-Urzędzie Skarbowym, a im wcześniej złożysz poprawne zeznanie, tym wcześniej dostaniesz pieniądze. Aktualne terminy zawsze sprawdzaj na stronie urzędu.
 
 ## Jak nie zepsuć miesięcznego budżetu zwrotem?
 
@@ -8318,7 +8318,7 @@ URL: https://ai-budget.pl/help/pl/bank-import/
 - **PKO BP** — eksport CSV
 - **Erste Bank** — wyciąg PDF
 - **Alior Bank** — wyciąg PDF
-- **Revolut** — eksport CSV
+- **Revolut** — eksport Excel (lub CSV)
 - **Wise** — eksport CSV (wielowalutowy, konwersje wykrywane automatycznie)
 - **Banki niemieckie** — eksport CSV z Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Te banki pojawiają się na liście, gdy aplikacja jest po niemiecku; **Rozpoznaj automatycznie** rozpoznaje pliki w każdym języku. Transakcje oczekujące (jeszcze niezaksięgowane) są pomijane, żeby po zaksięgowaniu nie zaimportowały się dwa razy
 - **Inny** — dowolny bank, przez uniwersalny mapper kolumn (CSV)
@@ -8340,7 +8340,7 @@ Aplikacja pomija wiersze, które już istnieją w koncie, dopasowując po dacie,
 - **PKO BP**: iPKO → Historia operacji → Eksportuj → CSV
 - **Erste Bank**: bankowość internetowa → Wyciągi → pobierz wyciąg (PDF)
 - **Alior Bank**: Alior Online → Wyciągi → pobierz wyciąg (PDF)
-- **Revolut**: aplikacja Revolut → Statements → wybierz zakres dat → CSV → Pobierz
+- **Revolut**: aplikacja Revolut → Start → Konta → wybierz walutę → Więcej (...) → Wyciąg → wybierz okres i typ dokumentu **Excel** → Wygeneruj
 - **Wise**: wise.com → Transactions → Statements and Reports → wybierz zakres dat → CSV → wybierz walutę → Pobierz
 
 > **Wskazówka dla Wise:** Wise generuje jeden CSV na każde saldo walutowe. Importuj każdą walutę osobno. Do 469 dni na eksport.

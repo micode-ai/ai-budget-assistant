@@ -8,7 +8,7 @@
 - **PKO BP** — экспорт CSV
 - **Erste Bank** — PDF-выписка
 - **Alior Bank** — PDF-выписка
-- **Revolut** — экспорт CSV
+- **Revolut** — экспорт Excel (или CSV)
 - **Wise** — экспорт CSV (мультивалютный, конвертации определяются автоматически)
 - **Немецкие банки** — экспорт CSV из Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Они видны в списке, когда приложение на немецком; **Определить автоматически** распознаёт файлы на любом языке. Операции в обработке (ещё не проведённые) пропускаются, чтобы после проведения они не импортировались дважды
 - **Другой** — любой банк, через универсальный маппер колонок (CSV)
@@ -30,7 +30,7 @@
 - **PKO BP**: iPKO → Historia operacji → Eksportuj → CSV
 - **Erste Bank**: bankowość internetowa → Wyciągi → pobierz wyciąg (PDF)
 - **Alior Bank**: Alior Online → Wyciągi → pobierz wyciąg (PDF)
-- **Revolut**: приложение Revolut → Statements → выберите диапазон дат → CSV → Download
+- **Revolut**: приложение Revolut → Главная → Счета → выберите валюту → Ещё (...) → Выписка → выберите период и тип документа **Excel** → Сформировать
 - **Wise**: wise.com → Transactions → Statements and Reports → выберите диапазон дат → CSV → выберите валюту → Download
 
 > **Совет для Wise:** Wise создаёт один CSV на каждый валютный баланс. Импортируйте каждую валюту отдельно. До 469 дней за один экспорт.

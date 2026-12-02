@@ -8,7 +8,7 @@
 - **PKO BP** — CSV-export
 - **Erste Bank** — PDF-afschrift
 - **Alior Bank** — PDF-afschrift
-- **Revolut** — CSV-export
+- **Revolut** — Excel-export (of CSV)
 - **Wise** — CSV-export (meerdere valuta's, FX-conversies automatisch gedetecteerd)
 - **Duitse banken** — CSV-export van Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Ze staan in de lijst als de app in het Duits staat; **Automatisch herkennen** herkent de bestanden in elke taal. Openstaande (nog niet geboekte) transacties worden overgeslagen, zodat ze na de boeking niet dubbel worden geïmporteerd
 - **Overig** — elke bank, via de universele kolomtoewijzer (CSV)
@@ -32,7 +32,7 @@ De app slaat rijen over die al in je account bestaan door te matchen op datum, b
 - **PKO BP**: iPKO → Historia operacji → Eksportuj → CSV
 - **Erste Bank**: bankowość internetowa → Wyciągi → pobierz wyciąg (PDF)
 - **Alior Bank**: Alior Online → Wyciągi → pobierz wyciąg (PDF)
-- **Revolut**: Revolut-app → Statements → kies datumbereik → CSV → Download
+- **Revolut**: Revolut-app → Start → Rekeningen → kies de valuta → Meer (...) → Afschrift → kies de periode en het documenttype **Excel** → Genereren
 - **Wise**: wise.com → Transactions → Statements and Reports → kies datumbereik → CSV → kies valuta/saldo → Download
 
 > **Wise-tip:** Wise genereert één CSV per valutasaldo. Importeer elke valuta apart. Maximaal 469 dagen per export.

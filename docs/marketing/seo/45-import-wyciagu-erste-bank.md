@@ -16,7 +16,7 @@ Erste Bank Polska to dawny Santander Bank Polska, więc ten poradnik dotyczy te�
 
 ## Jak pobrać wyciąg z Erste Bank?
 
-Według pomocy banku (stan na listopad 2026) eWyciąg pobierzesz tak:
+Według [pomocy banku](https://www.erste.pl/klient-indywidualny/bankowosc-internetowa/erste-internet/ewyciag) (stan na grudzień 2026) eWyciąg pobierzesz tak:
 
 - **W bankowości internetowej:** w górnym menu **Poczta** → zakładka **eWyciągi**. Albo **Twoje produkty** → **Więcej** przy rachunku → **eWyciąg**. Wybierz wyciąg, format **PDF** i kliknij **Pobierz**.
 - **W aplikacji mobilnej:** w dolnym menu **Kontakt** → **Poczta** → zakładka **eWyciągi**. W aplikacji wyciąg jest tylko w PDF.

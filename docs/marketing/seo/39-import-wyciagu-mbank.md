@@ -16,7 +16,7 @@ mBank to jeden z banków, dla których czytnik został napisany i sprawdzony na 
 
 ## Jak wyeksportować historię z mBanku?
 
-Zaloguj się do bankowości internetowej mBanku na komputerze, otwórz historię operacji wybranego rachunku, ustaw zakres dat i poszukaj opcji eksportu do pliku CSV. Dokładna nazwa przycisku zależy od wersji serwisu, więc jeśli widzisz kilka formatów, wybierz CSV, a nie PDF.
+Według [pomocy mBanku](https://www.mbank.pl/indywidualny/aplikacja-i-serwis/pytania-i-odpowiedzi-serwis/historia-w-serwisie-transakcyjnym/) (stan na grudzień 2026) w serwisie transakcyjnym wejdź w **Finanse → Historia → Zestawienie operacji**, wybierz rachunek i zakres dat, a jako format wskaż **CSV** (dostępne są też PDF i HTML). Zestawienie pokazuje operacje według daty księgowania, podobnie jak wyciąg, i na takim pliku sprawdzaliśmy import. Szybsza droga to **Finanse → Historia → Lista operacji** i przycisk **eksportuj listę** w formacie CSV.
 
 Pobierz od razu dłuższy okres, na przykład trzy miesiące. Nakładające się zakresy nie szkodzą, bo duplikaty są wykrywane.
 

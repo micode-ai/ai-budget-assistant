@@ -16,7 +16,7 @@ Czytnik Millennium jest w aplikacji, ale nie został jeszcze sprawdzony na prawd
 
 ## Jak wyeksportować historię z Millennium?
 
-Zaloguj się do bankowości internetowej Millennium na komputerze, otwórz historię rachunku, wybierz zakres dat i poszukaj opcji pobrania historii do pliku CSV. Nie weryfikowaliśmy dokładnej nazwy przycisku na stronach banku, więc jeśli oferowanych jest kilka formatów, wybierz CSV.
+Zaloguj się do bankowości internetowej Millennium na komputerze, otwórz historię rachunku, wybierz zakres dat i poszukaj opcji pobrania historii do pliku CSV. Na [stronie Millenetu dla klientów biznesowych](https://www.bankmillennium.pl/biznes/bankowosc-elektroniczna/bankowosc-internetowa/millenet-dla-klientow-indywidualnych-biznes/mozliwosci) bank opisuje pobranie historii transakcji w formatach PDF, XLS, HTML i CSV, za bieżący i poprzedni rok (stan na grudzień 2026); w Millenecie dla klientów indywidualnych układ może się różnić. Nie weryfikowaliśmy dokładnej nazwy przycisku na stronach banku, więc jeśli oferowanych jest kilka formatów, wybierz CSV.
 
 ## Jak zaimportować plik z Millennium krok po kroku?
 

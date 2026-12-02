@@ -4537,7 +4537,7 @@ URL: https://ai-budget.pl/help/br/bank-import/
 - **PKO BP** — exportação CSV
 - **Erste Bank** — extrato em PDF
 - **Alior Bank** — extrato em PDF
-- **Revolut** — exportação CSV
+- **Revolut** — exportação Excel (ou CSV)
 - **Wise** — exportação CSV (várias moedas; as conversões de moeda são detectadas automaticamente)
 - **Bancos alemães** — exportação CSV de Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Eles aparecem na lista quando o app está em alemão; **Detectar automaticamente** reconhece os arquivos em qualquer idioma. Lançamentos pendentes (ainda não compensados) são ignorados, para não serem importados duas vezes depois de compensados
 - **Outro** — qualquer banco, pelo mapeador universal de colunas (CSV)
@@ -4561,7 +4561,7 @@ O app ignora as linhas que já existem na sua conta, comparando data, valor e mo
 - **PKO BP**: iPKO → Historia operacji → Eksportuj → CSV
 - **Erste Bank**: bankowość internetowa → Wyciągi → pobierz wyciąg (PDF)
 - **Alior Bank**: Alior Online → Wyciągi → pobierz wyciąg (PDF)
-- **Revolut**: app Revolut → Statements → escolha o período → CSV → Download
+- **Revolut**: app Revolut → Início → Contas → escolha a moeda → Mais (...) → Extrato → escolha o período e o tipo de documento **Excel** → Gerar
 - **Wise**: wise.com → Transactions → Statements and Reports → escolha o período → CSV → escolha a moeda/o saldo → Download
 
 > **Dica para o Wise:** O Wise gera um CSV por saldo em cada moeda. Importe cada moeda separadamente. Até 469 dias por exportação.

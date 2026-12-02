@@ -10,19 +10,19 @@ date: "2026-10-07"
 
 # Jak pobrać wyciąg z Revolut (CSV) i dodać go do budżetu
 
-Aby zaimportować wyciąg z Revolut, wygeneruj w aplikacji Revolut wyciąg konta w formacie CSV, a w AI Budget Assistant wybierz Ustawienia → Importuj transakcje → Revolut i wskaż plik. Zobaczysz podgląd z kategoriami, odznaczone duplikaty i przewalutowania połączone w jedną wymianę. Całość trwa kilka minut.
+Aby zaimportować wyciąg z Revolut, wygeneruj w aplikacji Revolut wyciąg konta jako arkusz (typ dokumentu **Excel**, nie PDF), a w AI Budget Assistant wybierz Ustawienia → Importuj transakcje → Revolut i wskaż plik. Zobaczysz podgląd z kategoriami, odznaczone duplikaty i przewalutowania połączone w jedną wymianę. Całość trwa kilka minut.
 
 Revolut jest o tyle wdzięczny w imporcie, że jego CSV ma stały układ kolumn i zawiera walutę każdej operacji. Poniżej znajdziesz, co dokładnie aplikacja z tego pliku czyta i na co uważać.
 
 ## Jak wyeksportować wyciąg z Revolut?
 
-W aplikacji Revolut otwórz wyciągi swojego konta (w interfejsie po angielsku to sekcja Statements), wybierz zakres dat i format CSV, a potem pobierz plik na telefon lub komputer. Dokładne nazwy przycisków Revolut zmienia od czasu do czasu, więc jeśli coś wygląda inaczej, szukaj opcji generowania wyciągu i wyboru formatu CSV.
+Według [pomocy Revolut](https://help.revolut.com/pl-PL/help/profile-and-plan/managing-my-account/account-statement-per-chosen-currency/) (stan na grudzień 2026) w aplikacji: **Start** w dolnym menu → **Konta** pod saldem → wybierz walutę → **Więcej (...)** → **Wyciąg**. Wybierz przedział czasowy i typ dokumentu **Excel** (drugą opcją jest PDF), a potem stuknij **Wygeneruj**. Aplikacja przyjmuje i plik Excel, i CSV; jeśli układu arkusza nie rozpozna jako Revolut, zaproponuje dopasowanie kolumn. Wyciąg generujesz osobno dla każdej waluty.
 
 Dobra praktyka: za pierwszym razem pobierz dłuższy okres, na przykład trzy do sześciu miesięcy. Ponowny import nakładających się zakresów jest bezpieczny, bo aplikacja wykrywa transakcje, które już ma.
 
 ## Jak zaimportować plik krok po kroku?
 
-1. **Pobierz CSV z Revolut** na urządzenie, na którym działa aplikacja.
+1. **Pobierz wyciąg w formacie Excel z Revolut** na urządzenie, na którym działa aplikacja.
 2. W AI Budget Assistant wejdź w **Ustawienia → Importuj transakcje**.
 3. Wybierz **Revolut** z listy (albo **Rozpoznaj automatycznie (dowolny bank)** — układ pliku Revolut zostanie rozpoznany po nagłówkach).
 4. Wskaż pobrany plik. Aplikacja pokaże podgląd: każdy wiersz jako wydatek, dochód lub wymiana walut, z podpowiedzianą kategorią.
@@ -34,7 +34,7 @@ Gdy plik jest już w podglądzie, u góry zobaczysz licznik „Wybrano” oraz �
 
 | Element | Jak jest traktowany |
 |---|---|
-| Format | CSV rozdzielany przecinkami, nagłówki w pierwszym wierszu |
+| Format | Excel (XLSX) albo CSV, nagłówki w pierwszym wierszu |
 | Kolumny | Type, Product, Started Date, Completed Date, Description, Amount, Fee, Currency, State, Balance |
 | Data | Z kolumny Started Date (sama data, bez godziny) |
 | Kwota | Ze znakiem: ujemna to wydatek, dodatnia to dochód |
@@ -65,7 +65,7 @@ Nie podajesz loginu ani hasła do Revolut. Importujesz statyczny plik, który sa
 
 **Jaki format wyciągu z Revolut jest potrzebny?**
 
-CSV. To plik z kolumnami Type, Started Date, Description, Amount, Currency, State i Balance, który Revolut generuje w sekcji wyciągów konta. Pliki PDF też da się przeczytać, ale tylko przez odczyt AI, który jest funkcją planu Pro, więc do regularnego importu wybieraj CSV.
+Arkusz: w aplikacji Revolut wybierz typ dokumentu Excel; czytnik Revolut rozpoznaje kolumny Type, Started Date, Description, Amount, Currency, State i Balance, a gdy układ jest inny, import zaproponuje dopasowanie kolumn. Pliki PDF da się przeczytać tylko przez odczyt AI, który jest funkcją planu Pro, więc do regularnego importu wybieraj Excel.
 
 **Czy transakcje odrzucone lub oczekujące też się zaimportują?**
 

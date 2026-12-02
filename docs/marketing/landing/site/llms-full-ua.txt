@@ -7273,7 +7273,7 @@ URL: https://ai-budget.pl/help/ua/bank-import/
 - **PKO BP** — експорт CSV
 - **Erste Bank** — PDF-виписка
 - **Alior Bank** — PDF-виписка
-- **Revolut** — експорт CSV
+- **Revolut** — експорт Excel (або CSV)
 - **Wise** — експорт CSV (мультивалютний, конвертації визначаються автоматично)
 - **Німецькі банки** — експорт CSV із Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Вони є у списку, коли застосунок німецькою; **Визначити автоматично** розпізнає файли будь-якою мовою. Операції в обробці (ще не проведені) пропускаються, щоб після проведення вони не імпортувалися двічі
 - **Інший** — будь-який банк, через універсальний маппер колонок (CSV)
@@ -7293,7 +7293,7 @@ URL: https://ai-budget.pl/help/ua/bank-import/
 - **PKO BP**: iPKO → Historia operacji → Eksportuj → CSV
 - **Erste Bank**: bankowość internetowa → Wyciągi → pobierz wyciąg (PDF)
 - **Alior Bank**: Alior Online → Wyciągi → pobierz wyciąg (PDF)
-- **Revolut**: застосунок Revolut → Statements → виберіть діапазон дат → CSV → Download
+- **Revolut**: застосунок Revolut → Головна → Рахунки → виберіть валюту → Більше (...) → Виписка → виберіть період і тип документа **Excel** → Згенерувати
 - **Wise**: wise.com → Transactions → Statements and Reports → виберіть діапазон дат → CSV → виберіть валюту → Download
 
 > **Порада для Wise:** Wise створює один CSV на кожен валютний баланс. Імпортуйте кожну валюту окремо. До 469 днів за один експорт.

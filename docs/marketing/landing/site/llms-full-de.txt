@@ -7808,7 +7808,7 @@ URL: https://ai-budget.pl/help/de/bank-import/
 - **PKO BP** — CSV-Export
 - **Erste Bank** — PDF-Kontoauszug
 - **Alior Bank** — PDF-Kontoauszug
-- **Revolut** — CSV-Export
+- **Revolut** — Excel-Export (oder CSV)
 - **Wise** — CSV-Export (mehrsprachig, FX-Konversionen werden automatisch erkannt)
 - **Deutsche Banken** — CSV-Export von Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Die Banken stehen in der Liste, wenn die App auf Deutsch eingestellt ist; **Automatisch erkennen** erkennt die Dateien in jeder Sprache. Vorgemerkte (noch nicht gebuchte) Umsätze werden übersprungen, damit sie nach der Buchung nicht doppelt importiert werden
 - **Andere** — beliebige Bank, über den universellen Spalten-Mapper (CSV)
@@ -7826,7 +7826,7 @@ Die App überspringt Zeilen, die bereits im Konto vorhanden sind, durch Abgleich
 
 ## Wo du den Export in deiner Bank findest
 
-- **Revolut**: Revolut-App → Statements → Datumsbereich wählen → CSV → Herunterladen
+- **Revolut**: Revolut-App → Start → Konten → Währung wählen → Mehr (...) → Kontoauszug → Zeitraum und Dokumenttyp **Excel** wählen → Generieren
 - **Wise**: wise.com → Transactions → Statements and Reports → Datumsbereich wählen → CSV → Währung/Saldo wählen → Herunterladen
 
 > **Wise-Tipp:** Wise erstellt eine CSV pro Währungsguthaben. Importiere jede Währung separat. Bis zu 469 Tage pro Export.

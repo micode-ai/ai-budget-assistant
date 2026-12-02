@@ -8,7 +8,7 @@
 - **PKO BP** — exportación CSV
 - **Erste Bank** — extracto PDF
 - **Alior Bank** — extracto PDF
-- **Revolut** — exportación CSV
+- **Revolut** — exportación Excel (o CSV)
 - **Wise** — exportación CSV (multidivisa, conversiones FX detectadas automáticamente)
 - **Bancos alemanes** — exportación CSV de Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Aparecen en la lista cuando la app está en alemán; **Detectar automáticamente** reconoce los archivos en cualquier idioma. Los movimientos pendientes (aún no contabilizados) se omiten para que no se importen dos veces una vez contabilizados
 - **Otro** — cualquier banco, mediante el mapeador universal de columnas (CSV)
@@ -26,7 +26,7 @@ La app omite filas que ya existen en la cuenta, comparando por fecha, importe y 
 
 ## Dónde encontrar el export en tu banco
 
-- **Revolut**: app de Revolut → Statements → elige rango de fechas → CSV → Descargar
+- **Revolut**: app de Revolut → Inicio → Cuentas → elige la divisa → Más (...) → Extracto → elige el periodo y el tipo de documento **Excel** → Generar
 - **Wise**: wise.com → Transactions → Statements and Reports → elige rango de fechas → CSV → elige divisa/saldo → Descargar
 
 > **Consejo Wise:** Wise genera un CSV por saldo de divisa. Importa cada divisa por separado. Hasta 469 días por exportación.

@@ -101,7 +101,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <li><strong>PKO BP</strong> — экспарт CSV</li>
 <li><strong>Erste Bank</strong> — PDF-выпіска</li>
 <li><strong>Alior Bank</strong> — PDF-выпіска</li>
-<li><strong>Revolut</strong> — экспарт CSV</li>
+<li><strong>Revolut</strong> — экспарт Excel (або CSV)</li>
 <li><strong>Wise</strong> — экспарт CSV (мультывалютны, канвертацыі вызначаюцца аўтаматычна)</li>
 <li><strong>Нямецкія банкі</strong> — экспарт CSV з Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Яны ёсць у спісе, калі дадатак на нямецкай; <strong>Вызначыць аўтаматычна</strong> распазнае файлы на любой мове. Аперацыі ў апрацоўцы (яшчэ не праведзеныя) прапускаюцца, каб пасля праводкі яны не імпартаваліся двойчы</li>
 <li><strong>Іншы</strong> — любы банк, праз маппер калонак (CSV)</li>
@@ -118,7 +118,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <h2>Wise — канвертацыі і камісіі</h2>
 <p>Пры канвертацыі валют у Wise (напр. 100 USD → EUR) ствараюцца два радкі. Прыкладанне вызначае гэтыя пары аўтаматычна і стварае адзін запіс <strong>Абмен валюты</strong> (Кашалёк → Абмены). Камісіі Wise ўключаюцца ў суму выдатку.</p>
 <p><strong>Акуратныя назвы крам.</strong> Вядомыя гандлёвыя сеткі распазнаюцца аўтаматычна: радок выпіскі накшталт <code>BIEDRONKA 1234 WARSZAWA</code> захоўваецца проста як <strong>Biedronka</strong>. Дзякуючы гэтаму адна крама адлюстроўваецца ў аналітыцы як адзіны прадавец, а не ў выглядзе дзясяткаў асобных запісаў.</p>
-<p><strong>Revolut</strong>: прыкладанне Revolut → Statements → выберыце дыяпазон дат → CSV → Download</p>
+<p><strong>Revolut</strong>: прыкладанне Revolut → Галоўная → Рахункі → выберыце валюту → Яшчэ (&hellip;) → Выпіска → выберыце перыяд і тып дакумента <strong>Excel</strong> → Згенераваць</p>
 <p><strong>Wise</strong>: wise.com → Transactions → Statements and Reports → выберыце дыяпазон дат → CSV → выберыце валюту → Download</p>
 <h2>Калі нічога не распазнае вашу выпіску</h2>
 <p>Калі ніводны з банкаў вышэй не падыходзіць, а файл не мае простай структуры калонак, праграма можа папрасіць AI-мадэль вызначыць калонкі за вас — якая з іх дата, якая сума і гэтак далей.</p>

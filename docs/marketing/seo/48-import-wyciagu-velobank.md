@@ -10,20 +10,20 @@ date: "2026-11-18"
 
 # Jak pobrać historię rachunku z VeloBanku i dodać ją do budżetu
 
-Historię rachunku z VeloBanku pobierzesz w bankowości internetowej lub w aplikacji: otwórz zakładkę **Historia**, ustaw okres i wybierz **Drukuj historię**. Dostaniesz plik PDF. W AI Budget Assistant wgrasz go przez **Ustawienia → Importuj transakcje → Rozpoznaj automatycznie (dowolny bank)**. VeloBank nie ma w aplikacji osobnego czytnika, więc PDF odczytuje AI, a to funkcja planu Pro.
+Historię rachunku z VeloBanku pobierzesz w bankowości internetowej: otwórz zakładkę **Historia**, ustaw okres i wybierz **Drukuj historię**. Dostaniesz plik PDF. W AI Budget Assistant wgrasz go przez **Ustawienia → Importuj transakcje → Rozpoznaj automatycznie (dowolny bank)**. VeloBank nie ma w aplikacji osobnego czytnika, więc PDF odczytuje AI, a to funkcja planu Pro.
 
 Ten poradnik dotyczy też byłych klientów Citi Handlowy: bankowość detaliczna Citi przeszła do VeloBanku, który zakończył integrację w czerwcu 2026 roku.
 
 ## Jak pobrać historię rachunku z VeloBanku?
 
-Według pomocy VeloBanku (stan na listopad 2026):
+Według [pomocy VeloBanku](https://www.velobank.pl/klienci-indywidualni/pomoc/konta/jak-moge-uzyskac-historie-rachunku.html) (stan na grudzień 2026):
 
-1. Zaloguj się do bankowości internetowej albo aplikacji mobilnej.
+1. Zaloguj się do bankowości internetowej (pomoc banku opisuje ten przycisk tylko tam).
 2. Otwórz zakładkę **Historia** albo przycisk **Historia** w oknie rachunku.
 3. Zmień okres, jeśli potrzebujesz. Domyślnie to ostatni miesiąc.
 4. Kliknij **Drukuj historię** w prawym dolnym rogu i zapisz plik PDF.
 
-Jeśli przycisku **Drukuj historię** nie widać, zaznacz w filtrze tylko jeden rachunek. Historię w PDF albo na papierze może też przysłać konsultant infolinii.
+Jeśli przycisku **Drukuj historię** nie widać, zaznacz po lewej stronie tylko jeden rachunek (z zieloną kropką). Historię w PDF albo na papierze może też przysłać konsultant infolinii.
 
 W pomocy VeloBanku dla klientów indywidualnych nie znaleźliśmy eksportu historii do CSV ani XLS. Formaty MT940 i XML są opisane tylko dla klientów firmowych.
 
