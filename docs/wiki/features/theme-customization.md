@@ -66,8 +66,9 @@ the **only** source; falling through to local would undo an explicit reset to de
 
 **`textInverse` means two things, and only one follows the accent.** It is the foreground on
 `primary` surfaces (accent-derived) and was also the foreground on fixed `success`/`danger` buttons,
-which must stay white whatever the accent. Those buttons use the always-white `onSemantic` token; an
-audit found `income/*` and `goals/*` were the only sites.
+which must not follow the accent. Those buttons use `onSemantic`: white in the light theme, dark ink in
+the dark theme (ABA-896), where the semantic colours stay bright to read as text on the dark surfaces and
+white on them is only 2.0–2.8:1.
 
 **Seed a pre-feature local mode to the server once** (`seedLegacyThemeFromLocal`, flag
 `themeSeededV1`, from `useAuthenticatedBootstrap`). Biometric login overwrites `user.themeMode` from
@@ -94,8 +95,6 @@ is a placeholder replaced at render time.
 
 ## Known gaps
 
-- Dark-theme semantic fills (`success`/`danger` under white `onSemantic`) still fail AA; they must
-  also read as text on dark, so the fix is a fill/text token split, not a new value.
 - Dark `textInverse` is dark ink. It is defined as the on-`primary` foreground, but any of its uses
   that sits on another dark ground would now be dark-on-dark (light custom accents already did
   this before ABA-893). A visual pass in dark mode is still due.
@@ -111,3 +110,4 @@ for the default tokens and every accent, chosen from a Fable design review and a
 ("variant A": deepen the fill, keep white text, in light mode).
 [ABA-895](https://github.com/micode-ai/ai-budget-assistant/issues/935) — hardcoded white ink replaced and
 guarded.
+[ABA-896](https://github.com/micode-ai/ai-budget-assistant/issues/936) — dark ink on semantic fills in the dark theme.

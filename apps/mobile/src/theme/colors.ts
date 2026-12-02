@@ -140,7 +140,10 @@ export const darkColors: ThemeColors = {
   // as text on the dark surfaces; no single orange carries both white text
   // and >= 4.5:1 on #1A1A1A, so the ink on it is dark (5.9:1) instead.
   textInverse: '#1A1D26',
-  onSemantic: '#FFFFFF',
+  // The dark theme's semantic colours stay bright so they read as text on the
+  // dark surfaces (>= 5.5:1); white on them is only 2.0-2.8:1, so the ink on a
+  // success/danger/warning/info FILL is dark here (6.1-8.3:1). ABA-896.
+  onSemantic: '#1A1D26',
   textLink: '#E37F2B',
   textDisabled: '#4A4A4A',
 

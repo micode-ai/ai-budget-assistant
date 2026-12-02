@@ -9,8 +9,8 @@
  *
  * The allowlist below is grounds that are genuinely not themed: the Wrapped
  * story cards' own dark gradient, controls over a receipt photo, bot brand
- * buttons (WhatsApp green, Slack purple), a hardcoded-red delete button and
- * static fallbacks that an inline themed colour overrides. A file may not grow
+ * buttons (WhatsApp green, Slack purple) and a static fallback that an inline
+ * themed colour overrides. A file may not grow
  * its count; a new file may not appear.
  */
 import * as fs from 'fs';
@@ -21,8 +21,6 @@ const WHITE = /color: *'#(fff|FFF|ffffff|FFFFFF)'|color="#(fff|FFF|ffffff|FFFFFF
 
 const ALLOWED: Record<string, number> = {
   'app/wrapped/index.tsx': 8,
-  'app/purchase-requests/[id].tsx': 1,
-  'app/purchase-requests/new.tsx': 1,
   'src/components/gamification/AchievementBadge.tsx': 1,
   'src/components/receipt/ReceiptImageViewer.tsx': 1,
   'src/components/receipt/ReceiptImageViewer.web.tsx': 2,

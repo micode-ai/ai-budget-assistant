@@ -81,6 +81,15 @@ describe('theme contrast (WCAG AA, 4.5:1)', () => {
     expectPass('info on surface', c.info, c.surface);
   });
 
+  it('dark semantic colours read as text on the dark surfaces and carry onSemantic ink', () => {
+    const c = darkColors;
+    for (const [name, color] of [['success', c.success], ['danger', c.danger], ['warning', c.warning], ['info', c.info]] as const) {
+      expectPass(`${name} on surface`, color, c.surface);
+      expectPass(`${name} on surfaceElevated`, color, c.surfaceElevated);
+      expectPass(`onSemantic on ${name}`, c.onSemantic, color);
+    }
+  });
+
   it('light primary also reads as text on its own tint (selected chips)', () => {
     expectPass('primary on primaryLight', lightColors.primary, lightColors.primaryLight);
     expectPass('primary on surfaceSecondary', lightColors.primary, lightColors.surfaceSecondary);

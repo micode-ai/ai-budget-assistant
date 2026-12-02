@@ -152,5 +152,5 @@ const styles = StyleSheet.create({
   multiline: { minHeight: 80, textAlignVertical: 'top' },
   row: { flexDirection: 'row', gap: 8 },
   saveBtn: { borderRadius: 12, padding: 16, alignItems: 'center' },
-  saveBtnText: { color: '#fff', fontSize: 16, fontFamily: fontFamilies.semiBold },
+  saveBtnText: { fontSize: 16, fontFamily: fontFamilies.semiBold },
 });

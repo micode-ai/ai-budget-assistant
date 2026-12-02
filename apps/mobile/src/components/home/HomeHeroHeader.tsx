@@ -131,7 +131,7 @@ const createStyles = (theme: Theme) => ({
     minWidth: 16,
     height: 16,
     borderRadius: 8,
-    backgroundColor: '#E53935',
+    backgroundColor: theme.colors.danger,
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
     paddingHorizontal: 3,

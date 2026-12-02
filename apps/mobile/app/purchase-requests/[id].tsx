@@ -220,10 +220,10 @@ export default function PurchaseRequestDetailScreen() {
 
       {canDelete ? (
         <TouchableOpacity
-          style={[styles.actionBtn, { backgroundColor: '#EF4444' }]}
+          style={[styles.actionBtn, { backgroundColor: theme.colors.danger }]}
           onPress={handleDelete}
         >
-          <Text style={styles.actionBtnText}>{t('purchaseRequests.deleteRequest')}</Text>
+          <Text style={[styles.actionBtnText, { color: theme.colors.onSemantic }]}>{t('purchaseRequests.deleteRequest')}</Text>
         </TouchableOpacity>
       ) : null}
     </ScrollView>
@@ -245,5 +245,5 @@ const styles = StyleSheet.create({
   voteBtn: { flex: 1, alignItems: 'center', padding: 10, borderRadius: 8, borderWidth: 1, gap: 4 },
   voteBtnLabel: { fontSize: 12, fontFamily: fontFamilies.medium },
   actionBtn: { borderRadius: 12, padding: 16, alignItems: 'center' },
-  actionBtnText: { color: '#fff', fontSize: 16, fontFamily: fontFamilies.semiBold },
+  actionBtnText: { fontSize: 16, fontFamily: fontFamilies.semiBold },
 });
