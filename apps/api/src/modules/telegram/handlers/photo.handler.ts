@@ -38,16 +38,14 @@ import {
 import type { ReceiptFuel } from '../../ai/utils/receipt-fuel';
 import { logFireAndForget } from '../../../common/utils/fire-and-forget';
 import type { ReceiptImagePart } from '@budget/shared-types';
-import {
-  MAX_BOT_PARTS,
+import { MAX_BOT_PARTS,
   MAX_BOT_PART_BYTES,
   OCR_COST_PER_PART,
   canBePart,
   continueReceiptWithPart,
   partRefusalMessage,
   pendingPointerKey,
-  withReceiptLock,
-} from '../../../common/bot-receipt-parts';
+  withReceiptLock, receiptFields, livePendingReceiptId } from '../../../common/bot-receipt-parts';
 
 // `ctx.answerCbQuery` throws if Telegram considers the callback query expired
 // (15s window). When called from a `catch` block, an unhandled rethrow would
@@ -202,7 +200,7 @@ export class PhotoHandler {
       // A receipt confirmation with room for another part is pending for this
       // user in this chat: the photo may be its next part, so ask instead of
       // scanning (no timers). Only a size within the part cap can be parked.
-      const pendingId = await this.livePendingReceiptId(ctx, ctx.userState.userId);
+      const pendingId = await livePendingReceiptId(this.cache, this.pointerKey(ctx), pendingReceiptKey, ctx.userState.userId);
       const partSize = pendingId ? pickPartPhotoSize(sizes) : null;
       // Otherwise the highest resolution, exactly as a single photo always scanned.
       const photo = partSize ?? sizes[sizes.length - 1];
@@ -359,7 +357,7 @@ export class PhotoHandler {
       accountId: scan.accountId,
       accountName: scan.accountName,
       multiAccount: scan.multiAccount,
-      ...this.receiptFields(receipt),
+      ...receiptFields(receipt),
       receiptMimeType: scan.mimeType,
       parts: [{ imageBase64: scan.base64, mimeType: scan.mimeType }],
       caption: scan.caption,
@@ -381,27 +379,6 @@ export class PhotoHandler {
     if (canBePart(scan.base64, scan.mimeType)) {
       await this.cache.set(this.pointerKey(ctx), receiptId, PENDING_RECEIPT_TTL_SEC);
     }
-  }
-
-  /** The scan result as stored on the pending receipt (replaced wholesale by a continuation). */
-  private receiptFields(receipt: ReceiptExpense) {
-    return {
-      amount: receipt.amount,
-      currencyCode: receipt.currencyCode,
-      description: receipt.description,
-      merchant: receipt.merchant ?? undefined,
-      location: receipt.location,
-      categorySplits: receipt.categorySplits ?? [],
-      categoryId: receipt.categoryId,
-      date: receipt.date,
-      discountAmount: receipt.discountAmount,
-      depositAmount: receipt.depositAmount,
-      items: receipt.receiptItems || [],
-      receiptFingerprint: receipt.fingerprint,
-      scanAttestation: receipt.scanAttestation,
-      mergeCandidate: receiptMergeCandidate(receipt.possibleDuplicate),
-      fuel: receipt.fuel ?? null,
-    };
   }
 
   /** Which account the receipt goes to, under the card and the saved message (ABA-812). */
@@ -477,17 +454,6 @@ export class PhotoHandler {
   private pointerKey(ctx: BotContext): string {
     const fromId = String(ctx.from!.id);
     return pendingPointerKey('telegram', String(ctx.chat?.id ?? fromId), fromId);
-  }
-
-  /** The receipt this user's next photo in this chat may continue, if it is still pending. */
-  private async livePendingReceiptId(ctx: BotContext, userId: string): Promise<string | null> {
-    const receiptId = await this.cache.get<string>(this.pointerKey(ctx));
-    if (!receiptId) return null;
-    const data = await this.cache.get<PendingReceiptData>(pendingReceiptKey(receiptId));
-    if (!data || data.userId !== userId) return null;
-    // Already at the part limit: the photo can only be a new receipt.
-    if ((data.parts?.length ?? 0) >= MAX_BOT_PARTS) return null;
-    return receiptId;
   }
 
   /**
@@ -603,7 +569,7 @@ export class PhotoHandler {
           await this.cache.set(this.pointerKey(ctx), receiptId, PENDING_RECEIPT_TTL_SEC);
           await ctx.sendChatAction('typing');
         },
-        apply: (current, receipt) => ({ ...current, ...this.receiptFields(receipt) }),
+        apply: (current, receipt) => ({ ...current, ...receiptFields(receipt) }),
       },
     );
 

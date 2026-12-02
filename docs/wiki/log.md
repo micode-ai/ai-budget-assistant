@@ -466,6 +466,7 @@ Newest last within each section.
 - 2026-12-02 · [ABA-897](https://github.com/micode-ai/ai-budget-assistant/issues/937) — literal font sizes had drifted to 24 values; rather than rewrite ~230 uses of 10/12/14, those became legitimate steps (`FONT_SIZE_STEPS`) and only one-off sizes were snapped, with a guard test. Pages: `features/typography.md`.
 - 2026-12-02 · [ABA-898](https://github.com/micode-ai/ai-budget-assistant/issues/938) — gifted-charts point labels are SVG text with no font prop, so native drew them in Roboto; they are now a themed Text inside our own `customDataPoint` (the library places it exactly on the line, unlike `dataPointLabelComponent`), web unchanged. Pages: `features/typography.md`.
 - 2026-12-02 · [ABA-899](https://github.com/micode-ai/ai-budget-assistant/issues/939) — the app had no shared primitives (101 button styles, 190 empty states, 212 bare spinners); added Button (colours in a pure, AA-tested map), EmptyState and Skeleton, adopted in three save buttons and the wallet empty state, no mass migration. Pages: `features/shared-ui-primitives.md` (new).
+- 2026-12-02 · [ABA-900](https://github.com/micode-ai/ai-budget-assistant/issues/940) — bot photo handlers: `receiptFields` and `livePendingReceiptId` now live in `common/bot-receipt-parts.ts` (first slice of the triplicated-receipt-flow tech-debt; the rest of the flow is still copied per platform). Pages touched: `features/long-receipt.md`.
 
 ## Queries
 

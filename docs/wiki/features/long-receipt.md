@@ -121,3 +121,6 @@ and restore ignores them.
 
 [ABA-751](https://github.com/micode-ai/ai-budget-assistant/issues/789) — long receipt in several photos: parts table, multi-image scan, app parts capture, bot
 continuation flow, synthetic fixtures. Rulings R1–R6 are recorded above.
+
+## Shared helpers (ABA-900)
+`receiptFields` (the scan result stored on a pending receipt) and `livePendingReceiptId` (pointer → still-appendable pending receipt) are single definitions in `apps/api/src/common/bot-receipt-parts.ts`, called by the Telegram, Slack and WhatsApp photo handlers. Change them there, never per platform. The card summary, `saveReceipt`, fuel offer and date input are still per-platform copies.

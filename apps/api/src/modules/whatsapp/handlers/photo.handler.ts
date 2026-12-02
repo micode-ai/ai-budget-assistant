@@ -38,14 +38,12 @@ import type { ReceiptFuel } from '../../ai/utils/receipt-fuel';
 import { logFireAndForget } from '../../../common/utils/fire-and-forget';
 import { CacheService } from '../../../common/cache/cache.service';
 import type { ReceiptImagePart } from '@budget/shared-types';
-import {
-  MAX_BOT_PARTS,
+import { MAX_BOT_PARTS,
   canBePart,
   continueReceiptWithPart,
   partRefusalMessage,
   pendingPointerKey,
-  withReceiptLock,
-} from '../../../common/bot-receipt-parts';
+  withReceiptLock, receiptFields, livePendingReceiptId } from '../../../common/bot-receipt-parts';
 
 // Pending receipts live 30 min (`wa:receipt:*`); a long receipt's parts, the
 // "continuation?" pointer and the photo parked by that question share the TTL.
@@ -89,7 +87,7 @@ interface PendingReceiptData {
   date: string | null;
   discountAmount: number | null;
   depositAmount: number | null;
-  merchant: string | null;
+  merchant: string | null | undefined;
   location?: { lat: number; lng: number; name?: string } | null;
   categorySplits?: ReceiptExpense['categorySplits'];
   items: Array<{
@@ -172,7 +170,7 @@ export class PhotoHandler {
       // A receipt confirmation with room for another part is pending for this
       // user: the photo may be its next part, so ask instead of scanning (no
       // timers).
-      const pendingId = await this.livePendingReceiptId(userState);
+      const pendingId = await livePendingReceiptId(this.cache, this.pointerKey(userState.waPhoneNumber), pendingReceiptKey, userState.userId);
       if (pendingId) {
         if (canBePart(scan.base64, scan.mimeType)) {
           await this.askContinuation(pendingId, scan);
@@ -381,17 +379,6 @@ export class PhotoHandler {
     return pendingPointerKey('wa', waPhoneNumber, waPhoneNumber);
   }
 
-  /** The receipt this user's next photo may continue, if it is still pending and has room. */
-  private async livePendingReceiptId(userState: WhatsAppUserState): Promise<string | null> {
-    const shortId = await this.cache.get<string>(this.pointerKey(userState.waPhoneNumber));
-    if (!shortId) return null;
-    const data = await this.cache.get<PendingReceiptData>(pendingReceiptKey(shortId));
-    if (!data || data.userId !== userState.userId) return null;
-    // Already at the part limit: the photo can only be a new receipt.
-    if ((data.parts?.length ?? 0) >= MAX_BOT_PARTS) return null;
-    return shortId;
-  }
-
   /**
    * Parks the photo and asks "continuation or new receipt?". A photo arriving
    * while an earlier question is unanswered gets its own question and parked
@@ -476,7 +463,7 @@ export class PhotoHandler {
         onCharged: () => this.cache.del(questionScanKey(tmpId)),
         // The window for the next part runs from this part on.
         onAppended: () => this.cache.set(this.pointerKey(waPhoneNumber), shortId, PENDING_RECEIPT_TTL_SEC),
-        apply: (current, receipt) => ({ ...current, ...this.receiptFields(receipt) }),
+        apply: (current, receipt) => ({ ...current, ...receiptFields(receipt) }),
       },
     );
 
@@ -497,27 +484,6 @@ export class PhotoHandler {
     // armed date prompt must not apply to the new ones.
     await this.cache.del(`wa:awaiting_item_edit:${waPhoneNumber}`, `wa:awaiting_date:${waPhoneNumber}`);
     await this.sendCard(waPhoneNumber, shortId, this.buildCardSummary(result.receipt, language) + this.accountLine(result.data), language);
-  }
-
-  /** The scan result as stored on the pending receipt (replaced wholesale by a continuation). */
-  private receiptFields(receipt: ReceiptExpense) {
-    return {
-      amount: receipt.amount,
-      currencyCode: receipt.currencyCode,
-      description: receipt.description,
-      categoryId: receipt.categoryId,
-      date: receipt.date,
-      discountAmount: receipt.discountAmount,
-      depositAmount: receipt.depositAmount,
-      merchant: receipt.merchant,
-      location: receipt.location,
-      categorySplits: receipt.categorySplits ?? [],
-      items: receipt.receiptItems || [],
-      receiptFingerprint: receipt.fingerprint,
-      scanAttestation: receipt.scanAttestation,
-      mergeCandidate: receiptMergeCandidate(receipt.possibleDuplicate),
-      fuel: receipt.fuel ?? null,
-    };
   }
 
   /** Ends the "continuation?" window when this receipt is saved or cancelled. */

@@ -38,14 +38,12 @@ import type { ReceiptFuel } from '../../ai/utils/receipt-fuel';
 import { logFireAndForget } from '../../../common/utils/fire-and-forget';
 import { CacheService } from '../../../common/cache/cache.service';
 import type { ReceiptImagePart } from '@budget/shared-types';
-import {
-  MAX_BOT_PARTS,
+import { MAX_BOT_PARTS,
   canBePart,
   continueReceiptWithPart,
   partRefusalMessage,
   pendingPointerKey,
-  withReceiptLock,
-} from '../../../common/bot-receipt-parts';
+  withReceiptLock, receiptFields, livePendingReceiptId } from '../../../common/bot-receipt-parts';
 
 // Pending receipts live 30 min (`slack:receipt:*`); a long receipt's parts, the
 // "continuation?" pointer and the photo parked by that question share the TTL.
@@ -107,7 +105,7 @@ interface PendingReceiptData {
   date: string | null;
   discountAmount: number | null;
   depositAmount: number | null;
-  merchant: string | null;
+  merchant: string | null | undefined;
   location?: { lat: number; lng: number; name?: string } | null;
   categorySplits?: ReceiptExpense['categorySplits'];
   items: Array<{
@@ -217,7 +215,7 @@ export class PhotoHandler {
       // A receipt confirmation with room for another part is pending for this
       // user in this channel: the image may be its next part, so ask instead of
       // scanning (no timers).
-      const pendingId = await this.livePendingReceiptId(userState);
+      const pendingId = await livePendingReceiptId(this.cache, this.pointerKey(userState.channel, userState.slackUserId), pendingReceiptKey, userState.userId);
       // Always fetched for an over-cap image, even a lone one with nothing pending:
       // it becomes part 1, so a second photo sent in a SEPARATE message can continue it.
       if (!fitsAsPart) {
@@ -469,17 +467,6 @@ export class PhotoHandler {
     return pendingPointerKey('slack', channel, slackUserId);
   }
 
-  /** The receipt this user's next image in this channel may continue, if still pending with room. */
-  private async livePendingReceiptId(userState: SlackUserState): Promise<string | null> {
-    const shortId = await this.cache.get<string>(this.pointerKey(userState.channel, userState.slackUserId));
-    if (!shortId) return null;
-    const data = await this.cache.get<PendingReceiptData>(pendingReceiptKey(shortId));
-    if (!data || data.userId !== userState.userId) return null;
-    // Already at the part limit: the image can only be a new receipt.
-    if ((data.parts?.length ?? 0) >= MAX_BOT_PARTS) return null;
-    return shortId;
-  }
-
   /**
    * Parks the image and asks "continuation or new receipt?". An image arriving
    * while an earlier question is unanswered gets its own question and parked
@@ -579,7 +566,7 @@ export class PhotoHandler {
         },
         // The window for the next part runs from this part on.
         onAppended: () => this.cache.set(this.pointerKey(channel, slackUserId), shortId, PENDING_RECEIPT_TTL_SEC),
-        apply: (current, receipt) => ({ ...current, ...this.receiptFields(receipt) }),
+        apply: (current, receipt) => ({ ...current, ...receiptFields(receipt) }),
       },
     );
 
@@ -650,27 +637,6 @@ export class PhotoHandler {
       }
     }
     return null;
-  }
-
-  /** The scan result as stored on the pending receipt (replaced wholesale by a continuation). */
-  private receiptFields(receipt: ReceiptExpense) {
-    return {
-      amount: receipt.amount,
-      currencyCode: receipt.currencyCode,
-      description: receipt.description,
-      categoryId: receipt.categoryId,
-      date: receipt.date,
-      discountAmount: receipt.discountAmount,
-      depositAmount: receipt.depositAmount,
-      merchant: receipt.merchant,
-      location: receipt.location,
-      categorySplits: receipt.categorySplits ?? [],
-      items: receipt.receiptItems || [],
-      receiptFingerprint: receipt.fingerprint,
-      scanAttestation: receipt.scanAttestation,
-      mergeCandidate: receiptMergeCandidate(receipt.possibleDuplicate),
-      fuel: receipt.fuel ?? null,
-    };
   }
 
   /** Ends the "continuation?" window when this receipt is saved or cancelled. */

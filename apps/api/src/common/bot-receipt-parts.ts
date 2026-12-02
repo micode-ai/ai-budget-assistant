@@ -2,6 +2,7 @@ import { BadRequestException, ForbiddenException } from '@nestjs/common';
 import type { ReceiptImagePart } from '@budget/shared-types';
 import type { CacheService } from './cache/cache.service';
 import type { OcrService, ReceiptExpense } from '../modules/ai/services/ocr.service';
+import { receiptMergeCandidate } from '../modules/expenses/receipt-duplicate.service';
 import type { UsageTrackingService } from '../modules/subscriptions/usage-tracking.service';
 import { RECEIPT_PART_MIME_TYPES } from '../modules/ai/utils/sanitize';
 
@@ -214,4 +215,48 @@ export function partRefusalMessage(reason: PartRefusal): { key: string; params?:
     default:
       return { key: 'scanRequestExpired' };
   }
+}
+
+/**
+ * The scan result as stored on a bot's pending receipt (replaced wholesale by a
+ * continuation). One definition for Telegram, WhatsApp and Slack — the three
+ * handlers used to carry byte-identical copies.
+ */
+export function receiptFields(receipt: ReceiptExpense) {
+  return {
+    amount: receipt.amount,
+    currencyCode: receipt.currencyCode,
+    description: receipt.description,
+    merchant: receipt.merchant ?? undefined,
+    location: receipt.location,
+    categorySplits: receipt.categorySplits ?? [],
+    categoryId: receipt.categoryId,
+    date: receipt.date,
+    discountAmount: receipt.discountAmount,
+    depositAmount: receipt.depositAmount,
+    items: receipt.receiptItems || [],
+    receiptFingerprint: receipt.fingerprint,
+    scanAttestation: receipt.scanAttestation,
+    mergeCandidate: receiptMergeCandidate(receipt.possibleDuplicate),
+    fuel: receipt.fuel ?? null,
+  };
+}
+
+/**
+ * The id of this user's pending receipt a new photo can still be appended to, or
+ * null (no pointer, expired, someone else's, or already at the part limit — then
+ * the photo can only be a new receipt).
+ */
+export async function livePendingReceiptId(
+  cache: CacheService,
+  pointerKey: string,
+  receiptKey: (receiptId: string) => string,
+  userId: string,
+): Promise<string | null> {
+  const receiptId = await cache.get<string>(pointerKey);
+  if (!receiptId) return null;
+  const data = await cache.get<PartsPendingReceipt>(receiptKey(receiptId));
+  if (!data || data.userId !== userId) return null;
+  if ((data.parts?.length ?? 0) >= MAX_BOT_PARTS) return null;
+  return receiptId;
 }
