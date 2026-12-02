@@ -137,6 +137,16 @@ comparison; frontmatter `itemlist: "A | B | C"` (article order) makes `build_blo
 own page — unverifiable means "not described", never a guess — and our own row states the iOS and
 open-banking limitations.
 
+**Numbers in an article link their primary source, or are labelled illustrative (ABA-889).** For a
+money topic an unsourced figure is an E-E-A-T and answer-engine liability: link the official source
+inline (Monitor Polski, Dz.U./ISAP, gov.pl, GUS, the vendor's own page) with an "as of" date, prefer
+it over an aggregator that quotes it, and mark anything unverifiable "przykładowo". Bank help centres
+are JS-heavy and do not open in a plain fetch — check them in a browser. New topics take the next NN
+after the highest in ANY language folder, so a prefix is never shared.
+
+**The homepage FAQ quotes the Pro price through `tier_price_display` (ABA-889)**, like `llms*.txt`,
+and claims neither EU hosting (unconfirmed) nor end-to-end encryption by default (it is opt-in).
+
 **The site icon is generated, never hand-placed (ABA-887).** `write_favicons()` in `build_landing.py`
 derives `/favicon.ico`, `/apple-touch-icon.png` and `/assets/icon-{48,192}.png` from the app's
 launcher icon `apps/mobile/assets/icon.png`; the `<link>` tags are `build_blog.ICON_LINKS`, the one
@@ -396,4 +406,4 @@ ABA-686 (diagnosis of the decline: site-wide ranking loss from 2026-09-15, follo
 ABA-688 (weekly Search Console API snapshot per section with a drop alert) ·
 ABA-689 (per-section sitemaps submitted separately) · ABA-690 (site changes listed next to the weekly series). ·
 ABA-710 (developers page, footer link and llms entry for the public API) ·
-ABA-716 (six shipped features added to `FEATURES_EN`; Organization `founder` and Instagram `sameAs`). · [ABA-739](https://github.com/micode-ai/ai-budget-assistant/issues/777) (search-intent titles, Play short descriptions) · [ABA-740](https://github.com/micode-ai/ai-budget-assistant/issues/778) (blog bank-claims check) · [ABA-814](https://github.com/micode-ai/ai-budget-assistant/issues/852) (all 15 currencies in `llms.txt`, verified Erste and VeloBank pages, `DefinedTerm` definitions, Wave 14 language-scope rule) · [ABA-815](https://github.com/micode-ai/ai-budget-assistant/issues/853) (German site on "ohne Bankverbindung", DACH bank coverage, Austria sections, Impressum) · [ABA-842](https://github.com/micode-ai/ai-budget-assistant/issues/880) (top-pages query table in the weekly report; RU holiday article retitled to its query). · [ABA-843](https://github.com/micode-ai/ai-budget-assistant/issues/881) (German bank-export pages, de-DE Play copy). · [ABA-887](https://github.com/micode-ai/ai-budget-assistant/issues/927) (site favicon from the app icon; prices and limitations in `llms*.txt`). · [ABA-888](https://github.com/micode-ai/ai-budget-assistant/issues/928) (topic 07 as a named comparison in pl/en/de; `itemlist:` → ItemList).
+ABA-716 (six shipped features added to `FEATURES_EN`; Organization `founder` and Instagram `sameAs`). · [ABA-739](https://github.com/micode-ai/ai-budget-assistant/issues/777) (search-intent titles, Play short descriptions) · [ABA-740](https://github.com/micode-ai/ai-budget-assistant/issues/778) (blog bank-claims check) · [ABA-814](https://github.com/micode-ai/ai-budget-assistant/issues/852) (all 15 currencies in `llms.txt`, verified Erste and VeloBank pages, `DefinedTerm` definitions, Wave 14 language-scope rule) · [ABA-815](https://github.com/micode-ai/ai-budget-assistant/issues/853) (German site on "ohne Bankverbindung", DACH bank coverage, Austria sections, Impressum) · [ABA-842](https://github.com/micode-ai/ai-budget-assistant/issues/880) (top-pages query table in the weekly report; RU holiday article retitled to its query). · [ABA-843](https://github.com/micode-ai/ai-budget-assistant/issues/881) (German bank-export pages, de-DE Play copy). · [ABA-887](https://github.com/micode-ai/ai-budget-assistant/issues/927) (site favicon from the app icon; prices and limitations in `llms*.txt`). · [ABA-888](https://github.com/micode-ai/ai-budget-assistant/issues/928) (topic 07 as a named comparison in pl/en/de; `itemlist:` → ItemList). · [ABA-889](https://github.com/micode-ai/ai-budget-assistant/issues/929) (PL life-situation articles 57–60, source links, nine-question homepage FAQ).

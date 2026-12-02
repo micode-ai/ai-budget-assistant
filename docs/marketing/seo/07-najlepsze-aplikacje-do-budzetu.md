@@ -27,7 +27,7 @@ Poniżej tabela, potem uczciwy opis każdej aplikacji: dla kogo jest i gdzie prz
 | **Arkusz kalkulacyjny** (np. Excel) | Komputer, telefon zależnie od programu | Zależy od programu | Nie | Ręczne współdzielenie pliku | Nie |
 | **Aplikacja banku** (np. PKO IKO) | IKO: Android, iOS, Huawei AppGallery | Zazwyczaj bez dodatkowej opłaty | Widzi tylko własne konto | Nie | Asystent głosowy IKO potrafi według strony banku przeanalizować wydatki |
 
-Kilka uwag do tabeli. Obsługa języka polskiego: AI Budget Assistant ma pełny interfejs po polsku; w pozostałych aplikacjach sprawdź ją w opisie sklepu, bo nie weryfikowaliśmy każdej osobno. Prywatność i tryb offline różnią się: u nas aplikacja na Androida zapisuje najpierw lokalnie i synchronizuje później, a wersja webowa wymaga internetu; Monefy według swojej strony trzyma dane na urządzeniu lub w Twoim Google Drive czy Dropbox.
+Kilka uwag do tabeli. Obsługa języka polskiego: AI Budget Assistant ma pełny interfejs po polsku; w pozostałych aplikacjach sprawdź ją w opisie sklepu, bo nie weryfikowaliśmy każdej osobno. Prywatność i tryb offline różnią się: u nas aplikacja na Androida zapisuje najpierw lokalnie i synchronizuje później, a wersja webowa wymaga internetu; Monefy [według swojej strony](https://monefy.com/) trzyma dane na urządzeniu lub w Twoim Google Drive czy Dropbox.
 
 ## AI Budget Assistant: najlepszy, gdy problemem jest samo zapisywanie
 

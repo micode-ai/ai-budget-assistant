@@ -254,9 +254,9 @@ Black Friday nie rujnuje budżetów dlatego, że wszystko jest drogie. Rujnuje j
 
 ## Jak sprawdzić, czy promocja jest prawdziwa
 
-**1. Poznaj regułę najniższej ceny z 30 dni.** Od 2023 roku w Polsce obowiązują przepisy wprowadzone unijną dyrektywą Omnibus. Gdy sklep ogłasza obniżkę ceny, musi pokazać najniższą cenę, jaka obowiązywała w ciągu 30 dni przed wprowadzeniem obniżki. Procent obniżki ma się odnosić właśnie do tej ceny, a nie do dowolnej „ceny wyjściowej”. Dla towarów, które są w sprzedaży krócej niż 30 dni, przepisy przewidują krótszy okres, a przy kolejnych obniżkach z rzędu szczegóły zależą od przepisów krajowych, więc czytaj drobny druk przy cenie.
+**1. Poznaj regułę najniższej ceny z 30 dni.** Od 2023 roku w Polsce obowiązują przepisy wprowadzone unijną dyrektywą Omnibus (reguła jest zapisana w [ustawie o informowaniu o cenach towarów i usług](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20140000915)). Gdy sklep ogłasza obniżkę ceny, musi pokazać najniższą cenę, jaka obowiązywała w ciągu 30 dni przed wprowadzeniem obniżki. Procent obniżki ma się odnosić właśnie do tej ceny, a nie do dowolnej „ceny wyjściowej”. Dla towarów, które są w sprzedaży krócej niż 30 dni, przepisy przewidują krótszy okres, a przy kolejnych obniżkach z rzędu szczegóły zależą od przepisów krajowych, więc czytaj drobny druk przy cenie.
 
-Dwa zastrzeżenia. Po pierwsze, reguła nie zabrania podnosić cen przed wyprzedażą: wymusza tylko, żeby porównanie było uczciwe. Jeśli cena tydzień wcześniej była wyższa niż zwykle, najniższa z 30 dni nadal pokaże prawdziwy punkt odniesienia. Po drugie, „cena rekomendowana przez producenta” albo „cena regularna” to nie to samo co informacja o obniżce, więc taka przekreślona kwota niczego nie dowodzi. Jeśli podejrzewasz, że sklep łamie przepisy, możesz zgłosić to do UOKiK.
+Dwa zastrzeżenia. Po pierwsze, reguła nie zabrania podnosić cen przed wyprzedażą: wymusza tylko, żeby porównanie było uczciwe. Jeśli cena tydzień wcześniej była wyższa niż zwykle, najniższa z 30 dni nadal pokaże prawdziwy punkt odniesienia. Po drugie, „cena rekomendowana przez producenta” albo „cena regularna” to nie to samo co informacja o obniżce, więc taka przekreślona kwota niczego nie dowodzi. Jeśli podejrzewasz, że sklep łamie przepisy, możesz zgłosić to do [UOKiK](https://uokik.gov.pl/).
 
 **2. Sprawdź własną historię cen.** Jeśli kupowałeś już dany produkt i skanowałeś paragon, w AI Budget Assistant możesz zobaczyć, ile i w którym sklepie za niego płaciłeś. To działa dla rzeczy, które kupujesz i skanujesz sam, a nie dla cen w internetowych sklepach, bo aplikacja zna wyłącznie twoje paragony. Dla pralki, której nigdy nie kupowałeś, historii nie ma, i wtedy zostaje reguła z punktu 1 oraz własne notatki.
 
@@ -846,6 +846,294 @@ Po. Pokazanie cennika, zanim ktoś zobaczył, jak aplikacja radzi sobie z jego w
 ---
 
 *Powiązane artykuły: [Kontrola wydatków bez ręcznego wpisywania wszystkiego](/blog/pl/kontrola-wydatkow-aplikacja/) | [Najlepsze aplikacje do budżetu w 2026 roku](/blog/pl/najlepsze-aplikacje-do-budzetu/) | [Jak AI pomaga w zarządzaniu finansami](/blog/pl/ai-w-zarzadzaniu-finansami/)*
+
+## Ile kosztuje utrzymanie psa i kota? Koszty miesięczne i roczne
+URL: https://ai-budget.pl/blog/pl/ile-kosztuje-utrzymanie-psa-i-kota/
+
+Przykładowo pies średniej wielkości kosztuje około 250–550 zł miesięcznie (3000–6500 zł rocznie), a kot około 150–350 zł miesięcznie (1800–4200 zł rocznie), licząc karmę, weterynarza, pielęgnację i drobiazgi. To nasze orientacyjne widełki, nie dane z badania: największą rolę grają wielkość zwierzęcia, jakość karmy i to, czy w danym roku zdarzy się choroba.
+
+## Ile kosztuje utrzymanie psa i kota w ciągu roku?
+
+Rzetelnych, ogólnopolskich statystyk kosztów utrzymania zwierząt domowych nie udało nam się zweryfikować w źródle, które moglibyśmy podlinkować, dlatego wszystkie kwoty w tabeli są przykładowymi widełkami opartymi na typowych założeniach. Zastąp je własnymi rachunkami: cennik swojej lecznicy i ceny karmy w sklepie, w którym kupujesz, ważą więcej niż jakakolwiek średnia. Stan na: grudzień 2026.
+
+| Pozycja | Pies (średni) rocznie | Kot rocznie | Uwagi |
+|---|---|---|---|
+| Karma | 1500–3600 zł | 900–2400 zł | Sucha, mokra, specjalistyczna; największa i najbardziej regularna pozycja |
+| Weterynarz: profilaktyka | 400–900 zł | 300–700 zł | Szczepienia, badanie kontrolne, odrobaczanie |
+| Pchły i kleszcze | 200–500 zł | 100–300 zł | Preparaty na sezon |
+| Pielęgnacja | 0–1200 zł | 0–400 zł | Własna szczotka kontra regularny groomer |
+| Akcesoria, zabawki, legowisko | 200–600 zł | 150–400 zł | Wymiana zużytych rzeczy |
+| Żwirek | nie dotyczy | 400–900 zł | Zależnie od rodzaju i liczby kuwet |
+| Ubezpieczenie (opcjonalnie) | 0–700 zł | 0–500 zł | Przykładowo, zależnie od zakresu i wieku |
+| **Razem bez nieprzewidzianych** | **ok. 2300–7500 zł** | **ok. 1850–5600 zł** | |
+
+Do tego dochodzi zapas na choroby i zabiegi, który w tabeli pominęliśmy celowo. Jedna poważna wizyta, operacja albo leczenie przewlekłe potrafi kosztować tyle, ile cała reszta roku, i nie da się jej przewidzieć.
+
+## Które szczepienia są obowiązkowe?
+
+Obowiązkowe jest szczepienie psów przeciwko wściekliźnie: według Głównego Inspektoratu Weterynarii podlegają mu psy powyżej 3. miesiąca życia ([GIW, wścieklizna](https://www.wetgiw.gov.pl/nadzor-weterynaryjny/wscieklizna), stan na grudzień 2026). Pozostałe szczepienia (na choroby zakaźne psów i kotów) są zalecane i ustalasz je z lekarzem weterynarii. Wiek zwierzęcia, tryb życia i to, czy podróżujesz z nim za granicę, zmieniają plan szczepień, więc ustal go na pierwszej wizycie. Cenę każdej szczepionki podaje lecznica, dlatego pytaj o cennik z góry. Takie szczepienia i badanie kontrolne wpisujesz w budżecie raz do roku jako stałą pozycję, a nie niespodziankę.
+
+## Jakie koszty jednorazowe czekają na początku?
+
+W pierwszym roku wydasz więcej niż w kolejnych. Typowa lista jednorazowych wydatków, przykładowo:
+
+- **Zakup lub adopcja.** Adopcja ze schroniska bywa tania lub symboliczna, zakup z hodowli to zwykle kilka tysięcy złotych. Obie ścieżki mają swoje plusy, ale warto je uwzględnić w planie.
+- **Wyprawka.** Miski, smycz, szelki lub transporter, legowisko, kuweta, drapak: przykładowo 300–1000 zł.
+- **Pierwsza wizyta, chip, szczepienia podstawowe.** Przykładowo 200–600 zł.
+- **Sterylizacja lub kastracja.** Przykładowo kilkaset złotych, zależnie od płci, wagi i lecznicy.
+- **Szkoła dla psów lub behawiorysta.** Opcjonalnie, ale przy młodym psie często się przydaje.
+
+Jeśli planujesz zwierzę, odłóż taką kwotę wcześniej: [poduszka finansowa](/blog/pl/poduszka-finansowa/) jest naturalnym miejscem na nagłą wizytę u weterynarza.
+
+## Czy warto kupić ubezpieczenie dla zwierzaka?
+
+To zależy od tego, czy w razie dużego rachunku bez problemu poradzisz sobie z wydatkiem z oszczędności. Ubezpieczenie ma sens, gdy nie masz takiego zapasu albo zwierzę należy do rasy z predyspozycjami do kosztownych chorób. Przed zakupem porównaj zakres (choroby, wypadki, zabiegi), limit, wyłączenia i okres karencji. Ceny różnią się wiekiem i rasą, dlatego zbierz kilka wycen dla swojego zwierzęcia, zamiast opierać się na średniej. Jeśli ubezpieczasz zwierzę, zapisuj składkę jako osobny koszt, żeby widzieć realną cenę opieki.
+
+## Od czego zależy, czy zapłacisz mniej, czy więcej?
+
+Dwa psy o tym samym wieku mogą kosztować zupełnie co innego. Najwięcej zmieniają:
+
+- **Wielkość i rasa.** Duży pies zjada kilka razy więcej karmy niż mały, a dawki leków i preparatów na pchły dobiera się do wagi. Niektóre rasy mają też predyspozycje do chorób stawów, skóry czy oczu, które generują stałe koszty leczenia.
+- **Wiek.** Szczenię i kociak potrzebują serii szczepień i częstych wizyt, a starsze zwierzę częstszych badań kontrolnych, diety i leków przewlekłych. Koszty zwykle rosną na początku i pod koniec życia.
+- **Jakość i rodzaj karmy.** Różnica między tanią a wysokiej jakości lub specjalistyczną karmą (np. dla alergików) potrafi podwoić tę pozycję. Warto policzyć koszt dzienny porcji, a nie cenę worka.
+- **Miejsce zamieszkania.** Ceny wizyt, hoteli dla zwierząt i groomerów są wyższe w dużych miastach.
+- **Tryb życia.** Podróże z psem, pensjonat na czas wakacji czy opiekun na spacery to koszty, o których łatwo zapomnieć, a które bywają porównywalne z karmą.
+
+Dlatego najlepszą metodą jest nie szukanie średniej, tylko kilkumiesięczna historia własnych wydatków na zwierzaka.
+
+## Jak obniżyć koszty bez ryzyka dla zdrowia zwierzęcia?
+
+Nie warto oszczędzać na profilaktyce, bo zaniedbanie wychodzi drożej niż regularna wizyta. Zamiast tego:
+
+1. **Porównaj ceny karmy w kilku sklepach i kupuj większe opakowania**, jeśli zwierzę jeść będzie je w rozsądnym czasie.
+2. **Pielęgnuj w domu to, co możesz**: szczotkowanie, skracanie pazurów czy mycie łap robisz sam, a do groomera chodzisz tylko po to, czego sam nie zrobisz.
+3. **Zapytaj o plan profilaktyczny w lecznicy.** Niektóre placówki oferują pakiety lub rabaty na szczepienia i odrobaczanie, o czym warto zapytać przy rejestracji.
+4. **Odkładaj regularnie na wizyty nagłe**, zamiast płacić kartą kredytową przy kasie lecznicy. Dług za leczenie zwierzaka kosztuje podwójnie.
+
+## Jak zmieścić zwierzę w budżecie domowym?
+
+Zwierzę to koszt, który trwa 10–15 lat, więc najlepiej go zaplanować, a nie śledzić od faktury do faktury. Co zwykle działa:
+
+1. **Osobna kategoria lub podział na rodzaje kosztów**: karma, weterynarz, pielęgnacja, akcesoria, ubezpieczenie. Gdy wszystko ląduje w „Dom", nie wiesz, co naprawdę kosztuje.
+2. **Stała miesięczna kwota na nieprzewidziane wizyty.** Przykładowo 50–100 zł odkładane co miesiąc na osobny cel buduje fundusz weterynaryjny.
+3. **Zakupy karmy z góry w promocji**, jeśli pies lub kot jedzie ciągle tym samym. Podpowiedzi znajdziesz w poradniku [jak oszczędzać na jedzeniu](/blog/pl/jak-oszczedzac-na-jedzeniu/) i [jak oszczędzać pieniądze](/blog/pl/jak-oszczedzac-pieniadze/).
+4. **Cykliczne wydatki w jednym miejscu**, np. comiesięczna karma z subskrypcji. Zobacz [jak zarządzać subskrypcjami](/blog/pl/jak-zarzadzac-subskrypcjami/).
+
+## Jak AI Budżet liczy koszty zwierzaka?
+
+W AI Budget Assistant dodajesz zwierzę w **Ustawienia → Słowniki → Zwierzęta**: imię, gatunek (pies, kot lub inne) i opcjonalnie datę urodzenia. Wydatki oznaczasz jako koszt zwierzęcia i wybierasz rodzaj: karma, weterynarz, pielęgnacja, akcesoria, ubezpieczenie lub inne.
+
+- **Szybkie przypisywanie.** Na ekranie Transakcje zaznaczasz kilka wydatków naraz i przypisujesz je do zwierzęcia. Możesz też wskazać kategorie zwierzęcia, a wydatki z nich będą się do niego liczyć automatycznie.
+- **Ile kosztuje zwierzę.** Ekran zwierzęcia pokazuje koszty według miesięcy i rodzajów, średnią miesięczną i sumę za rok, w Twojej walucie wyświetlania.
+- **Przypomnienia.** Ustawiasz datę następnego szczepienia i następnego zabezpieczenia przed pchłami i kleszczami. Powiadomienie przychodzi 14 i 2 dni wcześniej. Po wizycie ustawiasz kolejną datę samodzielnie.
+
+Wszystko to opisujemy też w [pomocy: koszty zwierząt](/help/pl/pet-costs/). Funkcja zwierząt wymaga połączenia z internetem. Wypróbujesz ją w przeglądarce na [ai-budget.pl](https://ai-budget.pl) albo w aplikacji z [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant). Po kilku miesiącach zobaczysz własną średnią, która jest lepsza niż każda tabela z internetu. Artykuł ma charakter ogólny i nie zastępuje porady lekarza weterynarii. Ogólne zasady planowania znajdziesz w poradniku [jak prowadzić budżet domowy](/blog/pl/jak-prowadzic-budzet-domowy/).
+
+## FAQ: koszty utrzymania psa i kota
+
+**Ile kosztuje utrzymanie psa miesięcznie?**
+Przykładowo około 250–550 zł dla psa średniej wielkości, licząc karmę, profilaktykę weterynaryjną, pielęgnację i akcesoria. Duże rasy jedzą więcej i bywają droższe w leczeniu, małe zwykle kosztują mniej.
+
+**Ile kosztuje utrzymanie kota miesięcznie?**
+Przykładowo około 150–350 zł, wliczając karmę, żwirek, profilaktykę i drobiazgi. To zwykle mniej niż pies, głównie przez niższe koszty karmy i pielęgnacji.
+
+**Czy szczepienie psa jest obowiązkowe?**
+Tak, przeciwko wściekliźnie podlegają mu psy powyżej 3. miesiąca życia (według Głównego Inspektoratu Weterynarii). Pozostałe szczepienia są zalecane i ustalasz je z lekarzem.
+
+**Ile odkładać na nieprzewidziane wizyty u weterynarza?**
+Rozsądnie jest odkładać stałą kwotę co miesiąc, przykładowo 50–100 zł, na osobny cel albo fundusz weterynaryjny. Docelowo przydaje się zapas, który pokryje jeden większy zabieg, bo to właśnie takie wydatki rozwalają budżet.
+
+**Czy warto ubezpieczyć psa lub kota?**
+Gdy nie masz oszczędności na duży rachunek weterynaryjny albo wybrałeś rasę z predyspozycjami do kosztownych chorób, tak. Sprawdź zakres, limity, wyłączenia i karencję oraz porównaj kilka ofert.
+
+**Jak sprawdzić, ile naprawdę wydaję na zwierzaka?**
+Oznaczaj wydatki jako koszty zwierzęcia i patrz na średnią miesięczną z kilku miesięcy. W AI Budget Assistant ekran zwierzęcia sam pokazuje sumy według miesięcy i rodzajów kosztów.
+
+## Ile kosztuje utrzymanie samochodu? Realny koszt miesięczny i roczny
+URL: https://ai-budget.pl/blog/pl/ile-kosztuje-utrzymanie-samochodu/
+
+Utrzymanie zwykłego samochodu osobowego, który przejeżdża około 12 000 km rocznie, to w Polsce najczęściej 650–1400 zł miesięcznie, czyli mniej więcej 7500–17 000 zł rocznie. Największe pozycje to paliwo, utrata wartości auta i ubezpieczenie. Widełki zależą od wieku auta, silnika, miasta i tego, czy masz AC.
+
+## Ile kosztuje utrzymanie samochodu w ciągu roku?
+
+Poniższa tabela zbiera wszystkie stałe i zmienne koszty auta. Pozycje oznaczone jako „źródło" opieramy na danych z linkiem, a oznaczone jako „przykładowo" to nasze założenia, które warto zastąpić własnymi rachunkami. Założenia: auto benzynowe z silnikiem 1.4–1.6, spalanie 6,5 l/100 km, 12 000 km rocznie (przy 10 000–15 000 km paliwo wyniesie odpowiednio mniej lub więcej). Stan na: grudzień 2026.
+
+| Pozycja | Rocznie | Miesięcznie | Skąd liczba |
+|---|---|---|---|
+| Paliwo | 3800–5700 zł | 320–475 zł | wyliczenie z ceny maksymalnej Pb95, patrz niżej |
+| OC | 315–1700 zł | 26–140 zł | przykładowe wyceny kalkulatora Rankomat, sierpień 2026 |
+| AC (opcjonalnie, razem z OC) | średnio ok. 1540 zł | ok. 128 zł | średnia Rankomat, I–III 2026 |
+| Badanie techniczne | 98 zł (+63 zł przy LPG) | ok. 8 zł | rozporządzenie, Dz.U. 2023 poz. 1070 |
+| Serwis i naprawy | 1000–2500 zł | 85–210 zł | przykładowo |
+| Opony (komplet co 4–5 lat, rozłożony na rok) | 300–600 zł | 25–50 zł | przykładowo |
+| Parking, opłaty, myjnia | 0–2400 zł | 0–200 zł | przykładowo |
+| Utrata wartości auta | 2000–4000 zł | 165–335 zł | przykładowo |
+| **Razem (z samym OC)** | **ok. 7500–17 000 zł** | **ok. 650–1400 zł** | suma środków powyżej |
+
+Zwróć uwagę, że w tej sumie AC nie występuje. Jeśli je dokupisz, dolicz zwykle kilkaset do ponad tysiąca złotych rocznie, zależnie od wartości auta.
+
+## Ile kosztuje samo paliwo?
+
+Paliwo jest największą pozycją, którą widzisz co tydzień. Ceny maksymalne na dzień 2 grudnia 2026 według obwieszczenia w Monitorze Polskim to 5,86 zł za litr Pb95 i 7,22 zł za litr oleju napędowego ([obwieszczenie Ministra Energii, M.P. 2026 poz. 1194](https://monitorpolski.gov.pl/M2026000119401.pdf), stan na 2 grudnia 2026; to ceny maksymalne, na stacjach bywa taniej).
+
+Przykładowe wyliczenie dla auta benzynowego:
+
+- spalanie 6,5 l/100 km, przebieg 12 000 km rocznie = 780 litrów,
+- 780 l × 5,86 zł = około 4570 zł rocznie, czyli około 380 zł miesięcznie.
+
+Dla diesla ze spalaniem 5,5 l/100 km: 660 litrów × 7,22 zł to około 4770 zł. Przy obecnej różnicy cen diesel traci więc przewagę, którą miał kiedyś dzięki niższemu spalaniu. Ceny paliw zmieniają się codziennie, dlatego traktuj te kwoty jako punkt wyjścia i przelicz je dla swojego przebiegu.
+
+## Ile kosztuje OC i AC?
+
+OC jest obowiązkowe dla każdego zarejestrowanego auta, a jego cena potrafi różnić się kilkukrotnie. W przykładowych wycenach kalkulatora Rankomat z sierpnia 2026 doświadczony kierowca ze starszym autem dostawał oferty od 315 do około 500 zł rocznie, a młody kierowca z większym silnikiem od około 600 do prawie 1700 zł ([przykładowe wyceny OC, Rankomat](https://rankomat.pl/ubezpieczenie-oc), sierpień 2026). To nie są średnie krajowe, tylko konkretne wyceny dla konkretnych profili, ale dobrze pokazują rozpiętość.
+
+Polisa OC razem z AC kosztowała w serwisie Rankomat średnio 1536 zł w okresie styczeń–marzec 2026 ([Rankomat, AC](https://rankomat.pl/ubezpieczenie-ac), stan na I kwartał 2026). Na cenę wpływa wiek i doświadczenie kierowcy, miejsce zamieszkania, marka i pojemność silnika, a ta sama osoba może dostać oferty różniące się o kilkaset złotych między ubezpieczycielami. Co roku przed odnowieniem porównaj kilka ofert, bo to jedna z niewielu pozycji, na które masz realny wpływ.
+
+## Ile kosztuje przegląd techniczny?
+
+Opłata za okresowe badanie techniczne samochodu osobowego wynosi 98 zł według tabeli opłat w tekście jednolitym rozporządzenia Ministra Infrastruktury z 2023 r. Pojazd przystosowany do zasilania gazem płaci za badanie specjalistyczne dodatkowo 63 zł ([Dz.U. 2023 poz. 1070](https://api.sejm.gov.pl/eli/acts/DU/2023/1070/text.pdf), tekst jednolity z 2023 r.). Ponowne sprawdzenie niektórych elementów po stwierdzeniu usterek to drobne dopłaty. Przepisy mogły się zmienić po 2023 roku, więc przed wizytą sprawdź cennik swojej stacji kontroli pojazdów. Przegląd to jednak najmniejsza z dużych pozycji: około 8 zł miesięcznie.
+
+## Co z serwisem, oponami i utratą wartości?
+
+Tu nie mamy jednego wiarygodnego źródła, dlatego podajemy przykładowe widełki i wyjaśniamy, jak je zastąpić swoimi liczbami.
+
+- **Serwis i naprawy.** Przykładowo 1000–2500 zł rocznie: wymiana oleju i filtrów raz do roku plus zapas na klocki, żarówki czy wymianę akumulatora. Starsze auto potrafi jednym rachunkiem przekroczyć cały ten budżet, dlatego warto odkładać stałą kwotę co miesiąc.
+- **Opony.** Przykładowo komplet za 1200–2400 zł na 4–5 lat to 300–600 zł rocznie, plus ewentualna sezonowa wymiana lub przechowanie.
+- **Utrata wartości.** To koszt, którego nie widać na koncie. Przykładowo auto kupione za 40 000 zł i sprzedane po pięciu latach za 25 000 zł traci 15 000 zł, czyli 3000 zł rocznie. Policz to dla swojego auta, bo przy nowszych samochodach bywa największą pozycją.
+- **Parking, opłaty, myjnia.** Od zera (miejsce przy domu) po około 200 zł miesięcznie w centrum dużego miasta.
+
+## Jak policzyć koszt swojego auta dokładniej?
+
+Średnie są punktem wyjścia, ale prawdziwy koszt zależy od Twojego auta i przebiegu. Najprościej policzyć go tak:
+
+1. Zbierz z ostatnich 12 miesięcy wszystkie wydatki związane z autem: paliwo, polisy, przegląd, serwis, parking.
+2. Dodaj roczną utratę wartości (cena zakupu minus szacowana cena sprzedaży, podzielone przez lata użytkowania).
+3. Podziel sumę przez 12 oraz przez przejechane kilometry, żeby dostać koszt na miesiąc i na kilometr.
+
+Koszt kilometra pozwala uczciwie porównać auto z komunikacją miejską czy wynajmem na krótkie trasy. Szersze spojrzenie na miesięczne wydatki znajdziesz w poradniku [jak prowadzić budżet domowy](/blog/pl/jak-prowadzic-budzet-domowy/), a jeśli auto to jedna z kilku dużych pozycji, pomoże [lista kategorii wydatków](/blog/pl/kategorie-wydatkow/).
+
+## Jak AI Budżet liczy koszt auta?
+
+W AI Budget Assistant możesz dodać pojazd w **Ustawienia → Słowniki → Pojazdy** (nazwa i rodzaj paliwa: benzyna, diesel, LPG, elektryczny, hybryda lub inne). Potem robisz to, co i tak robisz:
+
+- **Tankowania.** Przy wydatku na paliwo zaznaczasz **Oznacz jako tankowanie** i podajesz litry oraz stan licznika. Aplikacja liczy spalanie na 100 km, koszt paliwa na 100 km i za kilometr w Twojej walucie. Jeśli [zeskanujesz paragon](/blog/pl/skanowanie-paragonow/) ze stacji, który podaje litry i cenę za litr, ekran potwierdzenia proponuje dodanie wpisu do dziennika paliwa i prosi tylko o przebieg.
+- **Pozostałe koszty.** Dowolny wydatek możesz oznaczyć jako serwis, ubezpieczenie, parkowanie, podatki i opłaty albo inny koszt auta. Można też przypisać do pojazdu całe kategorie, żeby nowe wydatki trafiały do niego automatycznie.
+- **Podsumowanie.** Ekran pojazdu pokazuje sumę z wybranego okresu, średnią miesięczną, koszt na kilometr i podział według rodzaju kosztu. Karta **Pojazdy** w Analityce pokazuje ostatnie 12 miesięcy i dwa największe rodzaje kosztów.
+- **Terminy.** W karcie pojazdu ustawisz datę odnowienia ubezpieczenia, następnego przeglądu i serwisu. Przypomnienie przychodzi 14 i 2 dni przed terminem.
+
+Kwoty są liczone w walucie wyświetlania, a funkcja pojazdów wymaga połączenia z internetem. Możesz ją wypróbować w przeglądarce na [ai-budget.pl](https://ai-budget.pl) albo w aplikacji z [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant). Po kilku miesiącach zobaczysz własną liczbę zamiast średnich z tabeli, a to ona decyduje, czy auto się Tobie opłaca. Artykuł ma charakter ogólny i nie stanowi porady finansowej ani ubezpieczeniowej.
+
+## FAQ: koszt utrzymania samochodu
+
+**Ile kosztuje utrzymanie samochodu miesięcznie?**
+Przy rocznym przebiegu około 12 000 km zwykle 650–1400 zł miesięcznie, wliczając paliwo, OC, przegląd, serwis, opony, parking i utratę wartości. Poniżej tej kwoty zejdziesz tylko z tanim, starym autem i darmowym parkingiem.
+
+**Ile kosztuje samo paliwo na rok?**
+Przy spalaniu 6,5 l/100 km i 12 000 km rocznie to około 780 litrów, czyli przy cenie 5,86 zł za litr Pb95 około 4570 zł. Przelicz to dla swojego spalania i swojego przebiegu.
+
+**Czy AC się opłaca?**
+To zależy od wartości auta i Twojego budżetu na naprawę. Przy nowszym aucie AC chroni przed dużym jednorazowym wydatkiem, przy starym często kosztuje więcej, niż mógłbyś realnie odzyskać. Porównaj oferty i sprawdź franszyzę oraz zakres ochrony.
+
+**Ile kosztuje przegląd techniczny samochodu osobowego?**
+Według tabeli opłat z tekstu jednolitego rozporządzenia z 2023 r. 98 zł, a przy instalacji gazowej dodatkowe 63 zł za badanie specjalistyczne. Sprawdź cennik swojej stacji, bo przepisy mogły się zmienić.
+
+**Czy samochód się opłaca w porównaniu z komunikacją miejską?**
+Policz własny koszt na kilometr i porównaj go z biletami oraz wynajmem na rzadkie dłuższe trasy. Przy małym przebiegu auto bywa droższe, bo stałe koszty (ubezpieczenie, przegląd, utrata wartości) płacisz niezależnie od jazdy.
+
+**Jak policzyć, ile naprawdę wydaję na auto?**
+Zbierz wydatki z 12 miesięcy w jednym miejscu: paliwo, polisy, serwis, parking. W aplikacji możesz oznaczać je jako koszty pojazdu, a ekran pojazdu sam pokaże średnią miesięczną i koszt na kilometr.
+
+## Ile kosztuje wychowanie dziecka? Koszty miesięczne według wieku
+URL: https://ai-budget.pl/blog/pl/ile-kosztuje-wychowanie-dziecka/
+
+Przykładowo wychowanie jednego dziecka kosztuje od około 1000 do 2500 zł miesięcznie, zależnie od wieku, miasta i tego, czy płacisz za żłobek lub przedszkole. Świadczenie 800+ wynosi 800 zł miesięcznie na dziecko, więc przy tych założeniach pokrywa mniej więcej 30–80% kosztów. To widełki orientacyjne, nie oficjalna statystyka. Stan na: grudzień 2026.
+
+## Ile kosztuje dziecko miesięcznie w zależności od wieku?
+
+Rzetelnych, ogólnopolskich danych o koszcie utrzymania jednego dziecka nie udało nam się zweryfikować w źródle, które moglibyśmy tu podlinkować, dlatego kwoty poniżej to przykładowe widełki oparte na typowych założeniach (jedno dziecko, duże lub średnie miasto, bez dodatkowych zajęć prywatnych poza podanymi). Weź je jako szkic do własnych rachunków, nie jako średnią krajową.
+
+| Wiek | Przykładowo miesięcznie | Największe pozycje |
+|---|---|---|
+| 0–1 rok | 800–1500 zł | pieluchy, mleko lub dodatki do karmienia, ubranka, lekarz, wyposażenie |
+| 1–3 lata | 1200–3000 zł | żłobek lub opiekunka, jedzenie, pieluchy, ubrania, zabawki |
+| 3–6 lat | 1000–2500 zł | przedszkole (opłaty godzin dodatkowych, wyżywienie), jedzenie, ubrania, zajęcia |
+| 7–12 lat | 1000–2200 zł | jedzenie, szkoła i wyprawka, zajęcia pozalekcyjne, kieszonkowe, ubrania |
+| 13–18 lat | 1200–2800 zł | jedzenie, telefon i sprzęt, ubrania, korepetycje, hobby, transport |
+
+Różnice między wartościami w tym samym wierszu wynikają głównie z miasta i z tego, które pozycje wybierasz: prywatny żłobek lub opiekunka mogą kosztować kilkakrotnie więcej niż miejsce w publicznej placówce. Niezależnie od wieku rośnie najszybciej to, co robi dziecko poza domem.
+
+## Ile pokrywa świadczenie 800+?
+
+800+ to 800 zł miesięcznie na każde dziecko do ukończenia 18 lat, niezależnie od dochodu rodziny. Przy współdzielonej opiece nad dzieckiem na podstawie postanowienia sądu każdy z rodziców może otrzymać po 400 zł. Wniosek składa się w ZUS co roku na okres świadczeniowy od 1 czerwca do 31 maja, wyłącznie online, a nabór na nowy okres trwa od 1 lutego do 30 czerwca ([gov.pl, Rodzina 800+](https://www.gov.pl/web/gov/skorzystaj-z-programu-rodzina-500), stan na grudzień 2026).
+
+Prosty rachunek na przykładzie: jeśli dziecko kosztuje 1500 zł miesięcznie, świadczenie pokrywa 800 / 1500 = około 53% tej kwoty. Przy 1000 zł to 80%, a przy 2500 zł około 32%. Dlatego w jednych okresach 800+ pokrywa większość kosztów, a w innych tylko ich część, na przykład gdy dochodzi żłobek. W aplikacji możesz sprawdzić to wprost, o czym niżej.
+
+## Ile kosztuje wyprawka dla noworodka i wyprawka szkolna?
+
+Wyprawka to dwie duże, jednorazowe pozycje, które warto rozłożyć w czasie.
+
+- **Wyprawka dla niemowlęcia.** Wózek, fotelik, łóżeczko, ubranka, kosmetyki: przykładowo 3000–8000 zł, zależnie od tego, ile rzeczy kupisz nowych, a ile dostaniesz lub kupisz używanych. Duże rzeczy kupuj stopniowo, bo część z nich zmienia się po kilku miesiącach.
+- **Wyprawka szkolna.** Przybory, plecak, strój na WF, podręczniki i ćwiczenia w zależności od klasy. Szczegółowy plan znajdziesz w artykule [wyprawka szkolna: ile kosztuje i jak ją rozplanować](/blog/pl/wyprawka-szkolna-ile-kosztuje/).
+
+Wrzesień nie musi być finansowym urwiskiem: jeśli co miesiąc odkładasz stałą kwotę na cel, takie wydatki nie uderzają w bieżący budżet.
+
+## Ile kosztuje żłobek i przedszkole?
+
+Tu rozpiętość jest największa, bo opłaty ustalają gminy lub prywatne placówki. Miejsce w publicznym żłobku lub przedszkolu bywa wyraźnie tańsze niż w placówce prywatnej, a do opłaty za pobyt dochodzi wyżywienie i ewentualne zajęcia dodatkowe. Przykładowo żłobek publiczny to kilkaset złotych, prywatny nawet powyżej 1500–2500 zł miesięcznie. Zasady i stawki sprawdź w uchwale swojej gminy oraz w cenniku wybranej placówki. Zanim się zdecydujesz, zapytaj o godziny, wyżywienie, opłatę wpisową i terminy wakacyjne, bo każde z nich zmienia miesięczny rachunek.
+
+## Jak obniżyć koszty wychowania dziecka?
+
+Nie chodzi o to, żeby oszczędzać na potrzebach dziecka, tylko o to, żeby nie przepłacać tam, gdzie to się da:
+
+- **Ubrania i sprzęt z drugiej ręki.** Niemowlęta i małe dzieci szybko z nich wyrastają, więc używane ubranka, wózek czy łóżeczko w dobrym stanie to jedna z największych oszczędności. Kupuj nowe tylko to, co ma bezpośredni wpływ na bezpieczeństwo, np. fotelik, i sprawdzaj jego stan.
+- **Jedzenie w domu.** Zakupy z listą i gotowanie większych porcji obniżają koszt, który rośnie wraz z wiekiem. Praktyczne metody opisujemy w poradniku [jak oszczędzać na jedzeniu](/blog/pl/jak-oszczedzac-na-jedzeniu/).
+- **Zajęcia dodatkowe z umiarem.** Kilka regularnych zajęć w tygodniu to w skali roku duża kwota, więc wybierz te, z których dziecko naprawdę korzysta, i sprawdź, czy szkoła lub gmina nie oferuje tańszych odpowiedników.
+- **Cykliczne opłaty pod kontrolą.** Karnety, aplikacje, abonamenty na gry czy telefon dla nastolatka łatwo przeoczyć. Pomoże [przegląd subskrypcji](/blog/pl/jak-zarzadzac-subskrypcjami/).
+- **Kieszonkowe jako lekcja.** Stała kwota zamiast doraźnych próśb o pieniądze uczy planowania i ułatwia zapis wydatków.
+
+Przy ścisłym budżecie, na przykład przy niskich dochodach, zerknij także na artykuł [jak przeżyć za 2000 zł miesięcznie](/blog/pl/jak-przezyc-za-2000-zl-miesiecznie/), który pokazuje, co obciąć w pierwszej kolejności.
+
+## Jak rozłożyć koszty dziecka w budżecie domowym?
+
+Koszty dziecka są w dużej części przewidywalne, więc łatwo je zaplanować:
+
+1. **Wydziel kategorie dziecka**: jedzenie, ubrania, zdrowie, edukacja i zajęcia, rozrywka. Gdy wszystko trafia do „Dom", nie widzisz, ile to naprawdę kosztuje. Pomoże [lista kategorii wydatków](/blog/pl/kategorie-wydatkow/).
+2. **Odłóż na wydatki nieregularne**: wyprawka, dentysta, obozy, prezenty. Dwie-trzy stałe kwoty miesięcznie na osobne cele zmniejszają stres.
+3. **Zbuduj zapas**, żeby choroba lub utrata dochodu nie rozwaliły rodzinnego budżetu: [poduszka finansowa](/blog/pl/poduszka-finansowa/).
+4. **Patrz na całość**, nie na pojedynczy zakup. Pełny przykład budżetu rodziny z dziećmi znajdziesz w artykule [budżet domowy z dziećmi](/blog/pl/budzet-domowy-z-dziecmi/), a podstawy w poradniku [jak prowadzić budżet domowy](/blog/pl/jak-prowadzic-budzet-domowy/).
+
+## Jak AI Budżet liczy koszty dziecka?
+
+W AI Budget Assistant dodajesz dziecko w **Ustawienia → Słowniki → Dzieci** (zapisujemy tylko imię i kolor). Potem przypisujesz mu wydatki:
+
+- **Cały wydatek** albo kilkoro dzieci naraz: przy kilku dzieciach kwota dzieli się po równo, chyba że zmienisz udziały.
+- **Pozycje z paragonu.** Po [zeskanowaniu paragonu](/blog/pl/skanowanie-paragonow/) przypisujesz pojedyncze pozycje (pieluchy, przybory szkolne) do dziecka. Aplikacja zapamiętuje wybór i podpowiada go przy następnym paragonie, ale nigdy nie stosuje go bez Ciebie.
+- **Kategorie dziecka.** Możesz wskazać kategorie (np. „Szkoła"), a wydatki z nich trafią do dziecka automatycznie.
+- **Sumy.** Ekran dziecka i karta w Analityce pokazują ten miesiąc, ten rok i podział na kategorie w Twojej walucie wyświetlania.
+- **800+ i pokrycie.** Jeśli przychód wygląda na świadczenie 800+ (np. „800+" w opisie), aplikacja proponuje oznaczyć go dla dziecka, a pokrycie to otrzymane świadczenie podzielone przez koszt dziecka w tym samym okresie.
+- **Zestawienie PDF** (Pro, dla edytorów): zestawienie kosztów dziecka za okres do 24 miesięcy, które możesz pokazać drugiemu rodzicowi. To podsumowanie Twoich własnych zapisów, a nie dokument prawny.
+
+Kwoty z wydatków planowanych i należności z podziału rachunku nie są liczone. Możesz to wypróbować w przeglądarce na [ai-budget.pl](https://ai-budget.pl) lub w aplikacji z [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant). Dzięki temu po kilku miesiącach zamiast widełek z internetu zobaczysz własną liczbę. Artykuł ma charakter ogólny i nie stanowi porady finansowej.
+
+## FAQ: koszt wychowania dziecka
+
+**Ile kosztuje wychowanie dziecka miesięcznie?**
+Przykładowo 1000–2500 zł, zależnie od wieku, miasta i tego, czy płacisz za żłobek lub przedszkole. To widełki orientacyjne, a nie statystyka. Najdokładniejszą odpowiedź da Twój własny budżet z kilku miesięcy.
+
+**Ile wynosi 800+ i do kiedy jest wypłacane?**
+800 zł miesięcznie na dziecko, do ukończenia przez nie 18 lat, niezależnie od dochodu rodziny. Wniosek składa się online w ZUS, a okres świadczeniowy trwa od 1 czerwca do 31 maja.
+
+**Czy 800+ pokrywa koszty dziecka?**
+Zwykle część. Przy kosztach 1000–2500 zł miesięcznie świadczenie pokrywa około 30–80%, a przy płatnym żłobku lub prywatnych zajęciach mniej. Wartość zależy od wieku dziecka i miejsca zamieszkania.
+
+**Ile kosztuje wyprawka dla noworodka?**
+Przykładowo 3000–8000 zł. Najwięcej kosztują wózek, fotelik i łóżeczko, a część rzeczy możesz kupić używane lub dostać. Planuj zakupy stopniowo, a nie wszystko naraz.
+
+**Jak sprawdzić, ile kosztuje moje dziecko?**
+Przypisuj wydatki dziecku i patrz na sumy za miesiąc i za rok. W AI Budget Assistant możesz przypisać cały wydatek albo pojedyncze pozycje z paragonu, a ekran dziecka pokazuje sumy i podział na kategorie.
+
+**Czy mogę pokazać koszty dziecka drugiemu rodzicowi?**
+Tak, aplikacja generuje zestawienie PDF w wersji Pro oraz kartę do udostępnienia z sumami, w której imię dziecka jest domyślnie ukryte. To podsumowanie Twoich zapisów, nie dokument prawny.
 
 ## Jak pobrać wyciąg z Alior Banku (PDF) i dodać go do budżetu
 URL: https://ai-budget.pl/blog/pl/import-wyciagu-alior-bank/
@@ -2977,7 +3265,7 @@ Poniżej tabela, potem uczciwy opis każdej aplikacji: dla kogo jest i gdzie prz
 | **Arkusz kalkulacyjny** (np. Excel) | Komputer, telefon zależnie od programu | Zależy od programu | Nie | Ręczne współdzielenie pliku | Nie |
 | **Aplikacja banku** (np. PKO IKO) | IKO: Android, iOS, Huawei AppGallery | Zazwyczaj bez dodatkowej opłaty | Widzi tylko własne konto | Nie | Asystent głosowy IKO potrafi według strony banku przeanalizować wydatki |
 
-Kilka uwag do tabeli. Obsługa języka polskiego: AI Budget Assistant ma pełny interfejs po polsku; w pozostałych aplikacjach sprawdź ją w opisie sklepu, bo nie weryfikowaliśmy każdej osobno. Prywatność i tryb offline różnią się: u nas aplikacja na Androida zapisuje najpierw lokalnie i synchronizuje później, a wersja webowa wymaga internetu; Monefy według swojej strony trzyma dane na urządzeniu lub w Twoim Google Drive czy Dropbox.
+Kilka uwag do tabeli. Obsługa języka polskiego: AI Budget Assistant ma pełny interfejs po polsku; w pozostałych aplikacjach sprawdź ją w opisie sklepu, bo nie weryfikowaliśmy każdej osobno. Prywatność i tryb offline różnią się: u nas aplikacja na Androida zapisuje najpierw lokalnie i synchronizuje później, a wersja webowa wymaga internetu; Monefy [według swojej strony](https://monefy.com/) trzyma dane na urządzeniu lub w Twoim Google Drive czy Dropbox.
 
 ## AI Budget Assistant: najlepszy, gdy problemem jest samo zapisywanie
 
@@ -3076,7 +3364,7 @@ Twoja osobista inflacja to ta, która naprawdę liczy się dla domowego budżetu
 
 ## Czym jest osobista inflacja?
 
-Osobista inflacja to tempo, w jakim rosną ceny rzeczy, które kupujesz ty, a nie przeciętne gospodarstwo domowe. Liczy się ją na twoim własnym koszyku: tych samych produktach, z tych samych sklepów, porównanych rok do roku. Może być wyższa albo niższa od oficjalnego wskaźnika GUS, bo twoje wydatki mają inne wagi.
+Osobista inflacja to tempo, w jakim rosną ceny rzeczy, które kupujesz ty, a nie przeciętne gospodarstwo domowe. Liczy się ją na twoim własnym koszyku: tych samych produktach, z tych samych sklepów, porównanych rok do roku. Może być wyższa albo niższa od oficjalnego [wskaźnika GUS](https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/), bo twoje wydatki mają inne wagi.
 
 ## Dlaczego twoja inflacja różni się od tej oficjalnej
 
@@ -3429,6 +3717,107 @@ Tak. Zdjęcie paragonu wysłane na Telegrama, WhatsAppa albo do bota na Slacku j
 
 *Powiązane artykuły: [Kontrola wydatków](/blog/pl/kontrola-wydatkow-aplikacja/) | [Twoja osobista inflacja](/blog/pl/osobista-inflacja/) | [Jak oszczędzać na jedzeniu](/blog/pl/jak-oszczedzac-na-jedzeniu/)*
 
+## System kaucyjny w Polsce: ile wynosi kaucja i jak ją odzyskać
+URL: https://ai-budget.pl/blog/pl/system-kaucyjny-w-polsce-jak-dziala/
+
+W Polsce kaucja wynosi 50 groszy za plastikową butelkę do 3 litrów i metalową puszkę do 1 litra oraz 1 zł za szklaną butelkę wielokrotnego użytku do 1,5 litra. Płacisz ją przy kasie razem z napojem, a po oddaniu pustego opakowania w punkcie zbiórki dostajesz zwrot. Paragon do zwrotu nie jest potrzebny. Stan na: grudzień 2026.
+
+## Ile wynosi kaucja za poszczególne opakowania?
+
+System kaucyjny działa w Polsce od października 2025 r. i obejmuje wyłącznie trzy rodzaje opakowań oznaczone znakiem systemu ([Ministerstwo Klimatu i Środowiska, system kaucyjny](https://www.gov.pl/web/klimat/system-kaucyjny), stan na grudzień 2026):
+
+| Opakowanie | Kaucja | Przykładowy koszt 6 sztuk |
+|---|---|---|
+| Butelka plastikowa do 3 l | 0,50 zł | 3,00 zł |
+| Puszka metalowa do 1 l | 0,50 zł | 3,00 zł |
+| Butelka szklana wielokrotnego użytku do 1,5 l | 1,00 zł | 6,00 zł |
+
+Kolumna z kosztem sześciu sztuk to prosty przelicznik, żeby zobaczyć skalę. Opakowania po napojach nieobjętych systemem wyrzucasz do zwykłych pojemników na odpadach, a nie do punktu zbiórki. Szkło jednorazowe nie jest na liście, więc kaucji za nie nie płacisz i nie odzyskasz.
+
+## Jak działa kaucja krok po kroku?
+
+1. **Kupujesz napój w opakowaniu objętym systemem.** Kaucję pobiera każdy sklep sprzedający takie napoje i, jak wyjaśnia ministerstwo, doliczana jest do ceny napojów dopiero przy kasie ([zasady systemu kaucyjnego](https://www.gov.pl/web/klimat/system-kaucyjny-zasady)).
+2. **Opróżniasz opakowanie** i zostawiasz je całe. Zwracane opakowanie powinno być puste i bez oznak uszkodzenia, a przed oddaniem nie należy go zgniatać. Musi mieć znak systemu i oznaczenie wysokości kaucji. Bez logo zwrotu kaucji nie dostaniesz ([pytania i odpowiedzi](https://www.gov.pl/web/klimat/system-kaucyjny-pytania-i-odpowiedzi)).
+3. **Oddajesz opakowanie w dowolnym punkcie zbiórki** i dostajesz kaucję z powrotem.
+
+Nie potrzebujesz paragonu: według ministerstwa do zwrotu kaucji za opakowania ze znakiem systemu nie jest wymagane okazanie paragonu.
+
+## Gdzie można oddać opakowania?
+
+Punktami zbiórki są:
+
+- wszystkie sklepy powyżej 200 m², które sprzedają napoje w opakowaniach objętych systemem (mają obowiązek je przyjmować),
+- mniejsze sklepy poniżej 200 m², które dobrowolnie przystąpiły do systemu,
+- automaty kaucyjne, także poza sklepami,
+- inne punkty zbiórki. Według ministerstwa w każdej gminie musi działać co najmniej jeden stacjonarny punkt.
+
+Opakowanie możesz oddać w dowolnym miejscu, niekoniecznie w tym sklepie, w którym je kupiłeś. Sklep nie może uzależniać wypłaty kaucji od zrobienia zakupów.
+
+## Czy zwrot to pieniądze, czy bon?
+
+Zwykle dostajesz pieniądze lub zwrot na kartę, ale automat, który nie może wypłacić gotówki, może wydać bon. Ministerstwo zaznacza jednak, że wydanie bonu nie znosi obowiązku umożliwienia wypłaty kaucji w gotówce, a sklep musi pozwolić odebrać ją w kasie. Zdaniem resortu bon powinien być ważny co najmniej miesiąc ([pytania i odpowiedzi](https://www.gov.pl/web/klimat/system-kaucyjny-pytania-i-odpowiedzi)).
+
+## Jak kaucja wygląda na paragonie?
+
+Skoro kaucja jest doliczana przy kasie, to na paragonie zwykle zobaczysz ją jako osobną pozycję obok napoju, choć nazwa i układ zależą od sklepu. Dlatego warto sprawdzić, czy w sumie rachunku kaucja jest doliczona i czy zgadza się z liczbą opakowań w koszyku. Jeden zestaw sześciu puszek to 3 zł kaucji, więc przy większych zakupach napojów pozycja szybko rośnie. Taki paragon [zeskanujesz w aplikacji](/blog/pl/skanowanie-paragonow/), która rozpozna linię kaucji, o czym piszemy niżej.
+
+Przykład skali, wyłącznie ilustracyjny: jeśli kupujesz tygodniowo 15 opakowań po 0,50 zł, płacisz 7,50 zł kaucji na tydzień, czyli około 390 zł rocznie. Każda butelka wraca do Ciebie dopiero wtedy, gdy ją oddasz, więc im łatwiej wracasz z pustymi opakowaniami do sklepu, tym mniej pieniędzy zamrażasz w szufladzie i w piwnicy.
+
+## Jak rozpoznać opakowanie objęte systemem?
+
+Wystarczy sprawdzić etykietę. Opakowanie objęte kaucją ma znak systemu kaucyjnego oraz oznaczenie wysokości kaucji, a ministerstwo zaznacza, że opakowania bez logotypu nie można zwrócić za kaucję. Dlatego przed zakupem zerknij na butelkę lub puszkę, a przy napojach z zagranicy, które nie mają znaku, nie licz na zwrot.
+
+Co jeszcze warto wiedzieć w praktyce:
+
+- **Pełna lista opakowań to trzy rodzaje:** plastikowe butelki do 3 l, metalowe puszki do 1 l i szklane butelki wielokrotnego użytku do 1,5 l. Wszystko inne (kartony po sokach, szkło jednorazowe, słoiki) zostaje poza systemem.
+- **Zbieraj opakowania osobno.** Wspólny worek na odpady bywa początkiem gniecenia i zgubionych znaków. Pudełko lub torba w przedpokoju wystarczą.
+- **Nie czekaj zbyt długo z oddaniem.** Im dłużej opakowania leżą, tym większa suma zamrożona w szafie i tym trudniej zapamiętać, ile właściwie czeka na zwrot.
+
+## Co system kaucyjny zmienia w domowym budżecie?
+
+Sama kaucja jest zwrotna, więc nie powinna obciążać budżetu na stałe, ale zmienia sposób, w jaki liczysz rachunek za zakupy. Przy dużych zakupach napojów kasa pokazuje wyższą kwotę niż wcześniej, bo zawiera kaucję, więc łatwo pomyśleć, że ceny wzrosły, choć część tej kwoty wróci. Dlatego dobrze rozdzielić w głowie dwie liczby: koszt samego napoju i kaucję. Jeśli planujesz tygodniowe zakupy i trzymasz limity na jedzenie, pamiętaj, że kaucja wchodzi do sumy paragonu, więc w tygodniu, gdy oddajesz opakowania, wydasz o tyle mniej netto.
+
+Nawyk oddawania opakowań wraz z cotygodniowymi zakupami sprawia, że kwota „w obiegu" pozostaje niewielka. Rodziny, które kupują dużo napojów w puszkach i plastikowych butelkach, mogą mieć w szafie kilkadziesiąt złotych, co przy kilku zbiórkach sięga kwoty zwykłego obiadu.
+
+## Jak śledzić zapłacone kaucje w budżecie?
+
+Kaucja wygląda jak drobna kwota, ale trzy rzeczy ją komplikują: wraca po czasie, bywa doliczona do jednego paragonu z innymi zakupami i łatwo ją pomylić z wydatkiem na jedzenie. Prosty sposób, który działa:
+
+1. **Traktuj kaucję jak pożyczkę dla sklepu**, a nie koszt. Wydatek na napój to koszt, a kaucja jest kwotą, którą odzyskasz, jeśli oddasz opakowanie.
+2. **Trzymaj opakowania w jednym miejscu** i oddawaj je raz na tydzień lub dwa razem z zakupami.
+3. **Nie księguj zwrotu jako dochodu.** To Twoje pieniądze wracające z kasy sklepu, więc nie powinny poprawiać wyniku miesiąca. Wystarczy, że wiesz, ile kaucji masz „w obiegu".
+
+Jeśli koszty żywności pochłaniają Twój budżet, zajrzyj do poradnika [jak oszczędzać na jedzeniu](/blog/pl/jak-oszczedzac-na-jedzeniu/), a ogólne zasady planowania opisujemy w poradniku [jak prowadzić budżet domowy](/blog/pl/jak-prowadzic-budzet-domowy/).
+
+## Jak AI Budżet pokazuje zapłacone kaucje?
+
+W AI Budget Assistant, gdy [zeskanujesz paragon](/blog/pl/skanowanie-paragonow/), rozpoznawana jest kaucja z paragonu, a gdy aplikacja podzieli paragon na kategorie, pokazuje ją jako osobną kategorię, dzięki czemu widzisz, jaka część wydatków to kaucje. Na tej podstawie:
+
+- **Analityka.** Pozycja **Zapłacona kaucja** pokazuje łączną kwotę kaucji z zeskanowanych paragonów. Stuknij ją, aby zobaczyć podział według sklepu i paragonu.
+- **Czat.** Możesz zapytać wprost: „Ile zapłaciłem kaucji?" albo „Ile kaucji w tym miesiącu?". Asystent odpowiada sumą, liczbą paragonów i sklepami, w których zapłaciłeś najwięcej. Bez podania okresu liczy całą historię.
+
+Ważne zastrzeżenie: to jest kwota **już zapłacona** przy kasie, a nie zwrot, który możesz jeszcze odebrać. Aplikacja nie śledzi, które opakowania oddałeś, więc suma obejmuje też kaucję za butelki, które dawno wróciły do sklepu. Kwoty pochodzą wyłącznie z zeskanowanych paragonów (ręcznie wpisane wydatki nie mają kaucji), a na koncie w pełni zaszyfrowanym aplikacja nie odczyta kwot. Możesz wypróbować to w przeglądarce na [ai-budget.pl](https://ai-budget.pl) lub w aplikacji z [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant). Więcej o ogólnej kontroli wydatków w poradniku [kontrola wydatków](/blog/pl/kontrola-wydatkow-aplikacja/). Artykuł ma charakter informacyjny, a aktualne zasady systemu znajdziesz na stronach ministerstwa.
+
+## FAQ: system kaucyjny
+
+**Ile wynosi kaucja za butelkę i puszkę?**
+50 groszy za plastikową butelkę do 3 litrów i metalową puszkę do 1 litra oraz 1 zł za szklaną butelkę wielokrotnego użytku do 1,5 litra.
+
+**Czy do zwrotu kaucji potrzebny jest paragon?**
+Nie. Według Ministerstwa Klimatu i Środowiska do zwrotu kaucji za opakowania ze znakiem systemu kaucyjnego nie jest wymagane okazanie paragonu.
+
+**Gdzie mogę oddać butelki i puszki?**
+W sklepach powyżej 200 m², w mniejszych sklepach, które przystąpiły do systemu, w automatach kaucyjnych i w innych punktach zbiórki. Możesz oddać opakowanie w dowolnym punkcie, niekoniecznie w sklepie, w którym je kupiłeś.
+
+**Czy mogę zgnieść puszkę lub butelkę przed oddaniem?**
+Nie powinieneś. Opakowanie ma być puste i bez oznak uszkodzenia, z widocznym znakiem systemu i oznaczeniem kaucji, inaczej punkt zbiórki może go nie przyjąć.
+
+**Co z opakowaniami po napojach nieobjętych systemem?**
+Wyrzucasz je do zwykłych pojemników na odpady. Kaucja dotyczy tylko plastikowych butelek do 3 l, metalowych puszek do 1 l i szklanych butelek wielokrotnego użytku do 1,5 l ze znakiem systemu.
+
+**Czy aplikacja pokaże, ile kaucji mogę odzyskać?**
+Nie. AI Budget Assistant pokazuje, ile kaucji już zapłaciłeś według zeskanowanych paragonów, ale nie śledzi zwróconych opakowań, więc nie podaje kwoty do odebrania.
+
 ## Zapasy przed podwyżką: tarcza antyinflacyjna w budżecie
 URL: https://ai-budget.pl/blog/pl/tarcza-antyinflacyjna/
 
@@ -3517,7 +3906,7 @@ Wallet by BudgetBakers i AI Budget Assistant rozwiązują ten sam problem na ró
 | Import | Synchronizacja z bankiem | Polskie banki, Revolut, Wise oraz eksporty z Monefy, Wallet i Money Manager |
 | Raporty i eksport | Eksport danych jest płatną funkcją Wallet | Raporty CSV, PDF i Excel, bezpłatnie w każdym planie |
 | Języki | 50 | 9 (angielski, polski, niemiecki, hiszpański, francuski, rosyjski, ukraiński, białoruski, niderlandzki) |
-| Bezpieczeństwo (deklaracje) | Certyfikat ISO 27001 i zgodność z RODO, według jego strony | Opcjonalne szyfrowanie end-to-end włączane w Ustawieniach |
+| Bezpieczeństwo (deklaracje) | Certyfikat ISO 27001 i zgodność z RODO, [według jego strony](https://www.budgetbakers.com/security/) | Opcjonalne szyfrowanie end-to-end włączane w Ustawieniach |
 
 ## Która aplikacja łączy się bezpośrednio z moim bankiem?
 
@@ -3803,7 +4192,7 @@ Najuczciwiej zapytać, co psuje ci miesiąc dziś. Jeśli „nigdy nie ustalam, 
 
 ## Jak wyglądają ceny?
 
-YNAB to wyłącznie subskrypcja po 34 dniach za darmo; w cenniku podano 14,99 USD miesięcznie lub 109 USD rocznie oraz darmowy 365-dniowy okres dla studentów. AI Budget Assistant ma plan darmowy i Pro za 4,99 USD miesięcznie lub 29,99 USD rocznie, z 7-dniowym okresem próbnym. Plan darmowy ogranicza AI do 50 zapytań miesięcznie, a wspólne konto do jednej osoby.
+YNAB to wyłącznie subskrypcja po 34 dniach za darmo; w [cenniku](https://www.ynab.com/pricing) podano 14,99 USD miesięcznie lub 109 USD rocznie oraz darmowy 365-dniowy okres dla studentów. AI Budget Assistant ma plan darmowy i Pro za 4,99 USD miesięcznie lub 29,99 USD rocznie, z 7-dniowym okresem próbnym. Plan darmowy ogranicza AI do 50 zapytań miesięcznie, a wspólne konto do jednej osoby.
 
 Cena to nie jakość. W YNAB płacisz za dopracowaną metodę i automatyczne łączenie z bankiem. W naszym przypadku niższa cena daje zapisywanie z AI i wspólne konta, bez bezpośredniego połączenia z bankiem. Porównuj to, z czego naprawdę skorzystasz. Więcej o tym, co znaczy „darmowa" w aplikacji budżetowej, znajdziesz w [poradniku o darmowych aplikacjach do budżetu](/blog/pl/darmowa-aplikacja-do-budzetu-domowego/).
 
@@ -4089,7 +4478,7 @@ W AI Budget Assistant cel oszczędnościowy ma nazwę, kwotę docelową i termin
 
 ## Kiedy wpływa zwrot z PIT?
 
-Roczne zeznanie PIT składa się od 15 lutego do 30 kwietnia, a według [podatki.gov.pl](http://www.podatki.gov.pl/twoj-e-pit) zwrot nadpłaty jest wypłacany w ciągu 45 dni od złożenia zeznania. Rozliczysz się w usłudze Twój e-PIT w e-Urzędzie Skarbowym, a im wcześniej złożysz poprawne zeznanie, tym wcześniej dostaniesz pieniądze. Aktualne terminy zawsze sprawdzaj na stronie urzędu.
+Roczne zeznanie PIT składa się od 15 lutego do 30 kwietnia ([art. 45 ustawy o PIT](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19910800350)), a według [podatki.gov.pl](http://www.podatki.gov.pl/twoj-e-pit) zwrot nadpłaty jest wypłacany w ciągu 45 dni od złożenia zeznania. Rozliczysz się w usłudze Twój e-PIT w e-Urzędzie Skarbowym, a im wcześniej złożysz poprawne zeznanie, tym wcześniej dostaniesz pieniądze. Aktualne terminy zawsze sprawdzaj na stronie urzędu.
 
 ## Jak nie zepsuć miesięcznego budżetu zwrotem?
 

@@ -37,7 +37,7 @@ Najuczciwiej zapytać, co psuje ci miesiąc dziś. Jeśli „nigdy nie ustalam, 
 
 ## Jak wyglądają ceny?
 
-YNAB to wyłącznie subskrypcja po 34 dniach za darmo; w cenniku podano 14,99 USD miesięcznie lub 109 USD rocznie oraz darmowy 365-dniowy okres dla studentów. AI Budget Assistant ma plan darmowy i Pro za 4,99 USD miesięcznie lub 29,99 USD rocznie, z 7-dniowym okresem próbnym. Plan darmowy ogranicza AI do 50 zapytań miesięcznie, a wspólne konto do jednej osoby.
+YNAB to wyłącznie subskrypcja po 34 dniach za darmo; w [cenniku](https://www.ynab.com/pricing) podano 14,99 USD miesięcznie lub 109 USD rocznie oraz darmowy 365-dniowy okres dla studentów. AI Budget Assistant ma plan darmowy i Pro za 4,99 USD miesięcznie lub 29,99 USD rocznie, z 7-dniowym okresem próbnym. Plan darmowy ogranicza AI do 50 zapytań miesięcznie, a wspólne konto do jednej osoby.
 
 Cena to nie jakość. W YNAB płacisz za dopracowaną metodę i automatyczne łączenie z bankiem. W naszym przypadku niższa cena daje zapisywanie z AI i wspólne konta, bez bezpośredniego połączenia z bankiem. Porównuj to, z czego naprawdę skorzystasz. Więcej o tym, co znaczy „darmowa" w aplikacji budżetowej, znajdziesz w [poradniku o darmowych aplikacjach do budżetu](/blog/pl/darmowa-aplikacja-do-budzetu-domowego/).
 

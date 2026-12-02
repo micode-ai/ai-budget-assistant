@@ -17,7 +17,7 @@ Twoja osobista inflacja to ta, która naprawdę liczy się dla domowego budżetu
 
 ## Czym jest osobista inflacja?
 
-Osobista inflacja to tempo, w jakim rosną ceny rzeczy, które kupujesz ty, a nie przeciętne gospodarstwo domowe. Liczy się ją na twoim własnym koszyku: tych samych produktach, z tych samych sklepów, porównanych rok do roku. Może być wyższa albo niższa od oficjalnego wskaźnika GUS, bo twoje wydatki mają inne wagi.
+Osobista inflacja to tempo, w jakim rosną ceny rzeczy, które kupujesz ty, a nie przeciętne gospodarstwo domowe. Liczy się ją na twoim własnym koszyku: tych samych produktach, z tych samych sklepów, porównanych rok do roku. Może być wyższa albo niższa od oficjalnego [wskaźnika GUS](https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/), bo twoje wydatki mają inne wagi.
 
 ## Dlaczego twoja inflacja różni się od tej oficjalnej
 

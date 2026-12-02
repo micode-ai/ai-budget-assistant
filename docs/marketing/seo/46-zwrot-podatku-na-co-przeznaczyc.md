@@ -47,7 +47,7 @@ W AI Budget Assistant cel oszczędnościowy ma nazwę, kwotę docelową i termin
 
 ## Kiedy wpływa zwrot z PIT?
 
-Roczne zeznanie PIT składa się od 15 lutego do 30 kwietnia, a według [podatki.gov.pl](http://www.podatki.gov.pl/twoj-e-pit) zwrot nadpłaty jest wypłacany w ciągu 45 dni od złożenia zeznania. Rozliczysz się w usłudze Twój e-PIT w e-Urzędzie Skarbowym, a im wcześniej złożysz poprawne zeznanie, tym wcześniej dostaniesz pieniądze. Aktualne terminy zawsze sprawdzaj na stronie urzędu.
+Roczne zeznanie PIT składa się od 15 lutego do 30 kwietnia ([art. 45 ustawy o PIT](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19910800350)), a według [podatki.gov.pl](http://www.podatki.gov.pl/twoj-e-pit) zwrot nadpłaty jest wypłacany w ciągu 45 dni od złożenia zeznania. Rozliczysz się w usłudze Twój e-PIT w e-Urzędzie Skarbowym, a im wcześniej złożysz poprawne zeznanie, tym wcześniej dostaniesz pieniądze. Aktualne terminy zawsze sprawdzaj na stronie urzędu.
 
 ## Jak nie zepsuć miesięcznego budżetu zwrotem?
 

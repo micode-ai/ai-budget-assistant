@@ -24,7 +24,7 @@ Wallet by BudgetBakers i AI Budget Assistant rozwiązują ten sam problem na ró
 | Import | Synchronizacja z bankiem | Polskie banki, Revolut, Wise oraz eksporty z Monefy, Wallet i Money Manager |
 | Raporty i eksport | Eksport danych jest płatną funkcją Wallet | Raporty CSV, PDF i Excel, bezpłatnie w każdym planie |
 | Języki | 50 | 9 (angielski, polski, niemiecki, hiszpański, francuski, rosyjski, ukraiński, białoruski, niderlandzki) |
-| Bezpieczeństwo (deklaracje) | Certyfikat ISO 27001 i zgodność z RODO, według jego strony | Opcjonalne szyfrowanie end-to-end włączane w Ustawieniach |
+| Bezpieczeństwo (deklaracje) | Certyfikat ISO 27001 i zgodność z RODO, [według jego strony](https://www.budgetbakers.com/security/) | Opcjonalne szyfrowanie end-to-end włączane w Ustawieniach |
 
 ## Która aplikacja łączy się bezpośrednio z moim bankiem?
 

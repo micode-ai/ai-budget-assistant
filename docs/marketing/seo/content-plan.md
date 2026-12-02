@@ -227,6 +227,12 @@ Wave 12 notes:
 |---|---|---|---|
 | 45 | `import-erste` (rewritten) | pl only | Erste is the former Santander Bank Polska: verified eWyciąg paths (web and app) and the CSV history export from the bank's own help, replacing the "menu not confirmed" paragraph; title and FAQ name the old brand |
 | 48 | `import-velobank` | pl only | VeloBank history PDF ("Drukuj historię"), also for former Citi Handlowy retail clients; no parser, so it goes through auto-detect and the Pro AI PDF reading, stated plainly |
+| 57 | `car-costs` | pl only (intentional) | "Ile kosztuje utrzymanie samochodu": answer-first range, cost table; fuel (Monitor Polski max prices 2026-12-02), OC/AC (Rankomat quotes), przegląd 98 zł (Dz.U. 2023 poz. 1070) sourced, the rest labelled "przykładowo"; ties to the vehicle fuel log / ownership costs |
+| 58 | `pet-costs` | pl only (intentional) | "Ile kosztuje utrzymanie psa i kota": only the rabies-vaccination rule (GIW) is sourced, every price is a labelled illustrative range; ties to pet costs (`/help/pl/pet-costs/`) |
+| 59 | `deposit-system` | pl only (intentional) | "System kaucyjny w Polsce": amounts, packaging, return points, voucher rule from gov.pl (Ministerstwo Klimatu i Środowiska); app copy says deposits ALREADY PAID, never refundable |
+| 60 | `child-costs` | pl only (intentional) | "Ile kosztuje wychowanie dziecka": 800+ amount from gov.pl, all other figures labelled illustrative; ties to child costs and the 800+ coverage figure |
+
+Wave 14 life-situation notes (2026-12-02, topics 57-60): life-situation pages are the only page type with CTR 2.5-3.2% (model: 47). Numbered 57-60, after the highest NN in any language (de/56), so no prefix is shared. No calculator (`calc_html` has only `503020` and `emergency`). These four are not counted in the multi-locale article total; track them with the other pl-only topics. All four are in `FROM_BLOG_PAIRS` (ABA-889).
 
 Wave 14 rules:
 - **New topics go out in PL (and EN when the topic travels), not in nine languages at once.** Translate further only when Search Console shows demand in that market: `blog/be` and `blog/ua` drew 1 and 16 impressions a week, "Discovered – not indexed" doubled while waves landed, and the EN/FR drops coincided with spam updates.
