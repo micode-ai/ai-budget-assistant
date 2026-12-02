@@ -83,7 +83,8 @@ for the default theme and every preset in both modes. Before ABA-893 the most co
 on fixed semantic fills `onSemantic`, on a user-chosen colour `readableOn(color)`; translucent ink on
 `primary` is `textInverse` plus a hex alpha suffix. `hardcodedWhiteTextGuard.test.ts` keeps a per-file
 allowlist of the grounds that are genuinely unthemed (Wrapped story cards, receipt photo overlay, bot
-brand buttons) and fails on any new white literal — the live build had dozens of them stay white next to
+brand buttons) and fails on any new white literal, including one inside an expression
+(`color={on ? '#FFFFFF' : x}`) — the live build had dozens of them stay white next to
 dark-ink neighbours after ABA-893.
 
 No semantic colour on a `primary` fill either: the wallet total card once painted a negative balance

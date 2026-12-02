@@ -17,7 +17,9 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 const ROOT = path.resolve(__dirname, '../..');
-const WHITE = /color: *'#(fff|FFF|ffffff|FFFFFF)'|color="#(fff|FFF|ffffff|FFFFFF)"|color=\{'#(fff|FFF|ffffff|FFFFFF)'\}/g;
+// Also inside an expression (`color={on ? '#FFFFFF' : x}`), which the first
+// version of this guard missed and the live build showed (ABA-896 check).
+const WHITE = /color: *'#(fff|FFF|ffffff|FFFFFF)'|color="#(fff|FFF|ffffff|FFFFFF)"|color=\{[^}\n]*'#(fff|FFF|ffffff|FFFFFF)'|color: [^,}\n]*[?:] *'#(fff|FFF|ffffff|FFFFFF)'/g;
 
 const ALLOWED: Record<string, number> = {
   'app/wrapped/index.tsx': 8,

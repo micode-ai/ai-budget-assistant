@@ -138,7 +138,7 @@ export function AppearanceSettings() {
           <Ionicons
             name={isCustom ? 'checkmark' : 'add'}
             size={16}
-            color={customAccent ? '#FFFFFF' : theme.colors.textSecondary}
+            color={customAccent ? readableOn(customAccent) : theme.colors.textSecondary}
           />
         </TouchableOpacity>
       </View>

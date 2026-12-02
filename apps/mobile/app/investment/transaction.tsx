@@ -89,7 +89,7 @@ export default function AddTransactionScreen() {
             <Ionicons
               name="arrow-down-circle-outline"
               size={22}
-              color={type === 'buy' ? '#FFFFFF' : theme.colors.success}
+              color={type === 'buy' ? theme.colors.onSemantic : theme.colors.success}
             />
             <Text
               style={[
@@ -110,7 +110,7 @@ export default function AddTransactionScreen() {
             <Ionicons
               name="arrow-up-circle-outline"
               size={22}
-              color={type === 'sell' ? '#FFFFFF' : theme.colors.danger}
+              color={type === 'sell' ? theme.colors.onSemantic : theme.colors.danger}
             />
             <Text
               style={[
