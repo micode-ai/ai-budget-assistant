@@ -1313,7 +1313,7 @@ def og_default(lang):
     return f"{SITE}/{sec}/{lang}/assets/og-default.png"
 
 BLOG_SRC = os.path.join(ROOT, "..", "seo")
-FROM_BLOG_PAIRS = ["black-friday", "christmas", "tax-refund", "live-on-2000", "car-costs", "pet-costs", "deposit-system", "child-costs", "budget", "split-bill", "auto-capture", "receipts", "ai-budget", "inflation", "expense-map", "family", "shared-budget", "bank-import", "import-revolut", "import-mbank", "import-pko", "import-ing", "import-millennium", "import-pekao", "import-alior", "import-erste", "import-velobank", "import-n26", "import-sparkasse", "import-volksbank", "import-dkb", "import-ing-de", "import-comdirect", "import-commerzbank", "no-bank-link", "ai-bank-import", "best-apps", "vs-monefy", "vs-wallet", "vs-ynab", "vs-moneymanager", "saving"]  # curated homepage -> article internal links (every list item renders; no truncation). USP + high-intent topics first. The seasonal `christmas` and `black-friday` are included, at the front, on the owner's explicit request (every blog article should appear here); `school` stays absent for now.
+FROM_BLOG_PAIRS = ["black-friday", "christmas", "tax-refund", "live-on-2000", "car-costs", "pet-costs", "deposit-system", "child-costs", "budget", "split-bill", "auto-capture", "receipts", "ai-budget", "ai-assistant-mcp", "inflation", "expense-map", "family", "shared-budget", "bank-import", "import-revolut", "import-mbank", "import-pko", "import-ing", "import-millennium", "import-pekao", "import-alior", "import-erste", "import-velobank", "import-n26", "import-sparkasse", "import-volksbank", "import-dkb", "import-ing-de", "import-comdirect", "import-commerzbank", "no-bank-link", "ai-bank-import", "best-apps", "vs-monefy", "vs-wallet", "vs-ynab", "vs-moneymanager", "saving"]  # curated homepage -> article internal links (every list item renders; no truncation). USP + high-intent topics first. The seasonal `christmas` and `black-friday` are included, at the front, on the owner's explicit request (every blog article should appear here); `school` stays absent for now.
 
 def _blog_front(path):
     raw = open(path, encoding="utf-8").read()
@@ -1958,6 +1958,20 @@ DEVELOPERS = {
  },
 }
 
+MCP_SECTION = {
+ 'en': {'h': 'Connect an AI assistant (MCP)', 'lead': 'AI Budget has a read-only MCP connector, so an AI assistant that supports custom MCP connectors (for example Claude, or ChatGPT in developer mode) can read your budget and answer questions such as “what did I spend on groceries last month?”. The connector address is <code>https://api.ai-budget.pl/mcp</code>.', 'steps': ['<strong>Add a custom connector</strong> in your assistant (in Claude: <strong>Settings → Connectors → Add custom connector</strong>) and enter the address above.', '<strong>Approve on our consent page.</strong> The assistant opens an AI Budget page where you sign in and tick the accounts it may use.', '<strong>Ask your question</strong> in the assistant.'], 'note': 'The access is <strong>read-only</strong>: the assistant can read expenses, incomes, categories, budgets and spending totals, but cannot add, change or delete anything and cannot download receipt photos. Fully encrypted accounts cannot be connected. You can disconnect the assistant at any time in <strong>Settings → Connected apps</strong> (<a href="__HELP__">how it works</a>).'},
+ 'pl': {'h': 'Połącz asystenta AI (MCP)', 'lead': 'AI Budget ma konektor MCP tylko do odczytu, dzięki któremu asystent AI obsługujący własne konektory MCP (np. Claude albo ChatGPT w trybie dewelopera) może odczytać Twój budżet i odpowiadać na pytania w stylu „ile wydałem na zakupy spożywcze w zeszłym miesiącu?”. Adres konektora to <code>https://api.ai-budget.pl/mcp</code>.', 'steps': ['<strong>Dodaj własny konektor</strong> w asystencie (w Claude: <strong>Settings → Connectors → Add custom connector</strong>) i wpisz powyższy adres.', '<strong>Zatwierdź na naszej stronie zgody.</strong> Asystent otworzy stronę AI Budget, na której się logujesz i zaznaczasz konta, z których może korzystać.', '<strong>Zadaj pytanie</strong> w asystencie.'], 'note': 'Dostęp jest <strong>tylko do odczytu</strong>: asystent może czytać wydatki, przychody, kategorie, budżety i sumy wydatków, ale niczego nie doda, nie zmieni ani nie usunie i nie pobierze zdjęć paragonów. Kont z pełnym szyfrowaniem nie można połączyć. Asystenta możesz odłączyć w każdej chwili w <strong>Ustawienia → Połączone aplikacje</strong> (<a href="__HELP__">jak to działa</a>).'},
+ 'de': {'h': 'KI-Assistenten verbinden (MCP)', 'lead': 'AI Budget hat einen schreibgeschützten MCP-Connector. Ein KI-Assistent, der eigene MCP-Connectors unterstützt (z. B. Claude oder ChatGPT im Entwicklermodus), kann damit dein Budget lesen und Fragen beantworten wie „Was habe ich letzten Monat für Lebensmittel ausgegeben?“. Die Adresse des Connectors lautet <code>https://api.ai-budget.pl/mcp</code>.', 'steps': ['<strong>Eigenen Connector hinzufügen</strong> im Assistenten (in Claude: <strong>Settings → Connectors → Add custom connector</strong>) und die obige Adresse eingeben.', '<strong>Auf unserer Einwilligungsseite bestätigen.</strong> Der Assistent öffnet eine AI-Budget-Seite, auf der du dich anmeldest und die Konten auswählst, die er nutzen darf.', '<strong>Frage stellen</strong> im Assistenten.'], 'note': 'Der Zugriff ist <strong>nur lesend</strong>: Der Assistent kann Ausgaben, Einnahmen, Kategorien, Budgets und Ausgabensummen lesen, aber nichts hinzufügen, ändern oder löschen und keine Kassenbon-Fotos herunterladen. Vollständig verschlüsselte Konten lassen sich nicht verbinden. Du kannst den Assistenten jederzeit unter <strong>Einstellungen → Verbundene Apps</strong> trennen (<a href="__HELP__">so funktioniert es</a>).'},
+ 'es': {'h': 'Conectar un asistente de IA (MCP)', 'lead': 'AI Budget tiene un conector MCP de solo lectura: un asistente de IA que admita conectores MCP personalizados (por ejemplo Claude, o ChatGPT en modo desarrollador) puede leer tu presupuesto y responder preguntas como «¿cuánto gasté en comida el mes pasado?». La dirección del conector es <code>https://api.ai-budget.pl/mcp</code>.', 'steps': ['<strong>Añade un conector personalizado</strong> en tu asistente (en Claude: <strong>Settings → Connectors → Add custom connector</strong>) e introduce la dirección anterior.', '<strong>Aprueba en nuestra página de consentimiento.</strong> El asistente abre una página de AI Budget donde inicias sesión y marcas las cuentas que puede usar.', '<strong>Haz tu pregunta</strong> en el asistente.'], 'note': 'El acceso es <strong>de solo lectura</strong>: el asistente puede leer gastos, ingresos, categorías, presupuestos y totales de gasto, pero no puede añadir, cambiar ni borrar nada ni descargar fotos de tickets. Las cuentas con cifrado completo no se pueden conectar. Puedes desconectar el asistente en cualquier momento en <strong>Ajustes → Aplicaciones conectadas</strong> (<a href="__HELP__">cómo funciona</a>).'},
+ 'fr': {'h': 'Connecter un assistant IA (MCP)', 'lead': 'AI Budget propose un connecteur MCP en lecture seule : un assistant IA qui prend en charge les connecteurs MCP personnalisés (par exemple Claude, ou ChatGPT en mode développeur) peut lire votre budget et répondre à des questions comme « combien ai-je dépensé en courses le mois dernier ? ». L’adresse du connecteur est <code>https://api.ai-budget.pl/mcp</code>.', 'steps': ['<strong>Ajoutez un connecteur personnalisé</strong> dans votre assistant (dans Claude : <strong>Settings → Connectors → Add custom connector</strong>) et saisissez l’adresse ci-dessus.', '<strong>Validez sur notre page de consentement.</strong> L’assistant ouvre une page AI Budget où vous vous connectez et cochez les comptes qu’il peut utiliser.', '<strong>Posez votre question</strong> dans l’assistant.'], 'note': 'L’accès est <strong>en lecture seule</strong> : l’assistant peut lire les dépenses, les revenus, les catégories, les budgets et les totaux de dépenses, mais ne peut rien ajouter, modifier ni supprimer, ni télécharger de photos de tickets. Les comptes entièrement chiffrés ne peuvent pas être connectés. Vous pouvez déconnecter l’assistant à tout moment dans <strong>Paramètres → Applications connectées</strong> (<a href="__HELP__">comment ça marche</a>).'},
+ 'ru': {'h': 'Подключить ИИ-ассистента (MCP)', 'lead': 'У AI Budget есть MCP-коннектор только для чтения: ИИ-ассистент, поддерживающий собственные MCP-коннекторы (например, Claude или ChatGPT в режиме разработчика), может прочитать ваш бюджет и отвечать на вопросы вроде «сколько я потратил на продукты в прошлом месяце?». Адрес коннектора: <code>https://api.ai-budget.pl/mcp</code>.', 'steps': ['<strong>Добавьте собственный коннектор</strong> в ассистенте (в Claude: <strong>Settings → Connectors → Add custom connector</strong>) и введите адрес выше.', '<strong>Подтвердите доступ на нашей странице согласия.</strong> Ассистент откроет страницу AI Budget, где вы входите в аккаунт и отмечаете счета, которыми он может пользоваться.', '<strong>Задайте вопрос</strong> в ассистенте.'], 'note': 'Доступ <strong>только для чтения</strong>: ассистент может читать расходы, доходы, категории, бюджеты и суммы трат, но ничего не добавит, не изменит и не удалит и не скачает фото чеков. Полностью зашифрованные счета подключить нельзя. Отключить ассистента можно в любой момент в <strong>Настройки → Подключённые приложения</strong> (<a href="__HELP__">как это работает</a>).'},
+ 'ua': {'h': 'Підключити ШІ-асистента (MCP)', 'lead': 'AI Budget має MCP-конектор лише для читання: ШІ-асистент, що підтримує власні MCP-конектори (наприклад, Claude або ChatGPT у режимі розробника), може прочитати ваш бюджет і відповідати на запитання на кшталт «скільки я витратив на продукти минулого місяця?». Адреса конектора: <code>https://api.ai-budget.pl/mcp</code>.', 'steps': ['<strong>Додайте власний конектор</strong> в асистенті (у Claude: <strong>Settings → Connectors → Add custom connector</strong>) і введіть адресу вище.', '<strong>Підтвердьте доступ на нашій сторінці згоди.</strong> Асистент відкриє сторінку AI Budget, де ви входите в акаунт і позначаєте рахунки, якими він може користуватися.', '<strong>Поставте запитання</strong> в асистенті.'], 'note': 'Доступ <strong>лише для читання</strong>: асистент може читати витрати, доходи, категорії, бюджети та суми витрат, але нічого не додасть, не змінить і не видалить та не завантажить фото чеків. Повністю зашифровані рахунки підключити не можна. Відключити асистента можна будь-коли в <strong>Налаштування → Підключені застосунки</strong> (<a href="__HELP__">як це працює</a>).'},
+ 'be': {'h': 'Падключыць ШІ-асістэнта (MCP)', 'lead': 'У AI Budget ёсць MCP-канектар толькі для чытання: ШІ-асістэнт, які падтрымлівае ўласныя MCP-канектары (напрыклад, Claude або ChatGPT у рэжыме распрацоўшчыка), можа прачытаць ваш бюджэт і адказваць на пытанні кшталту «колькі я патраціў на прадукты ў мінулым месяцы?». Адрас канектара: <code>https://api.ai-budget.pl/mcp</code>.', 'steps': ['<strong>Дадайце ўласны канектар</strong> у асістэнце (у Claude: <strong>Settings → Connectors → Add custom connector</strong>) і ўвядзіце адрас вышэй.', '<strong>Пацвердзіце доступ на нашай старонцы згоды.</strong> Асістэнт адкрые старонку AI Budget, дзе вы ўваходзіце ў акаўнт і адзначаеце рахункі, якімі ён можа карыстацца.', '<strong>Задайце пытанне</strong> ў асістэнце.'], 'note': 'Доступ <strong>толькі для чытання</strong>: асістэнт можа чытаць выдаткі, даходы, катэгорыі, бюджэты і сумы трат, але нічога не дадасць, не зменіць і не выдаліць і не спампуе фота чэкаў. Цалкам зашыфраваныя рахункі падключыць нельга. Адключыць асістэнта можна ў любы момант у <strong>Налады → Падключаныя праграмы</strong> (<a href="__HELP__">як гэта працуе</a>).'},
+ 'nl': {'h': 'Een AI-assistent koppelen (MCP)', 'lead': 'AI Budget heeft een MCP-connector met alleen leestoegang. Een AI-assistent die eigen MCP-connectors ondersteunt (bijvoorbeeld Claude, of ChatGPT in ontwikkelaarsmodus) kan je budget lezen en vragen beantwoorden zoals “hoeveel heb ik vorige maand aan boodschappen uitgegeven?”. Het adres van de connector is <code>https://api.ai-budget.pl/mcp</code>.', 'steps': ['<strong>Voeg een eigen connector toe</strong> in je assistent (in Claude: <strong>Settings → Connectors → Add custom connector</strong>) en voer bovenstaand adres in.', '<strong>Keur goed op onze toestemmingspagina.</strong> De assistent opent een AI Budget-pagina waar je inlogt en de rekeningen aanvinkt die hij mag gebruiken.', '<strong>Stel je vraag</strong> in de assistent.'], 'note': 'De toegang is <strong>alleen-lezen</strong>: de assistent kan uitgaven, inkomsten, categorieën, budgetten en uitgavetotalen lezen, maar niets toevoegen, wijzigen of verwijderen en geen bonnetjesfoto’s downloaden. Volledig versleutelde rekeningen kunnen niet worden gekoppeld. Je kunt de assistent op elk moment ontkoppelen via <strong>Instellingen → Gekoppelde apps</strong> (<a href="__HELP__">zo werkt het</a>).'},
+ 'pt': {'h': 'Ligar um assistente de IA (MCP)', 'lead': 'O AI Budget tem um conector MCP só de leitura: um assistente de IA que suporte conectores MCP personalizados (por exemplo o Claude, ou o ChatGPT em modo de programador) pode ler o seu orçamento e responder a perguntas como «quanto gastei em compras de supermercado no mês passado?». O endereço do conector é <code>https://api.ai-budget.pl/mcp</code>.', 'steps': ['<strong>Adicione um conector personalizado</strong> no seu assistente (no Claude: <strong>Settings → Connectors → Add custom connector</strong>) e introduza o endereço acima.', '<strong>Aprove na nossa página de consentimento.</strong> O assistente abre uma página do AI Budget onde inicia sessão e assinala as contas que ele pode usar.', '<strong>Faça a sua pergunta</strong> no assistente.'], 'note': 'O acesso é <strong>só de leitura</strong>: o assistente pode ler despesas, receitas, categorias, orçamentos e totais de despesas, mas não pode adicionar, alterar nem apagar nada, nem descarregar fotografias de talões. As contas totalmente encriptadas não podem ser ligadas. Pode desligar o assistente a qualquer momento em <strong>Definições → Aplicações ligadas</strong> (<a href="__HELP__">como funciona</a>).'},
+ 'br': {'h': 'Conectar um assistente de IA (MCP)', 'lead': 'O AI Budget tem um conector MCP somente leitura: um assistente de IA que aceite conectores MCP personalizados (por exemplo o Claude, ou o ChatGPT no modo desenvolvedor) pode ler o seu orçamento e responder a perguntas como “quanto gastei com mercado no mês passado?”. O endereço do conector é <code>https://api.ai-budget.pl/mcp</code>.', 'steps': ['<strong>Adicione um conector personalizado</strong> no seu assistente (no Claude: <strong>Settings → Connectors → Add custom connector</strong>) e informe o endereço acima.', '<strong>Aprove na nossa página de consentimento.</strong> O assistente abre uma página do AI Budget onde você entra na sua conta e marca as contas que ele pode usar.', '<strong>Faça a sua pergunta</strong> no assistente.'], 'note': 'O acesso é <strong>somente leitura</strong>: o assistente pode ler despesas, receitas, categorias, orçamentos e totais de gastos, mas não pode adicionar, alterar nem excluir nada, nem baixar fotos de recibos. Contas totalmente criptografadas não podem ser conectadas. Você pode desconectar o assistente a qualquer momento em <strong>Configurações → Apps conectados</strong> (<a href="__HELP__">como funciona</a>).'},
+}
+
 def developers_page(lang):
     t = DEVELOPERS[lang]
     url = SITE + dev_url(lang)
@@ -1975,6 +1989,8 @@ def developers_page(lang):
             f'<a class="btn s" href="{API_REGISTER}">{t["btn_register"]}</a>'
             f'<a class="btn s" href="{api_blog_url(lang)}">{t["btn_blog"]}</a></p>')
     priv = t["priv"].replace("__HELP__", f"/help/{lang}/connected-apps/")
+    m = MCP_SECTION[lang]
+    mcp_note = m["note"].replace("__HELP__", f"/help/{lang}/connected-apps/")
     other = " · ".join(f'<a href="{API_DOCS}/{c}" hreflang="{c}">{n}</a>' for c, n in API_DOCS_LANGS)
     body = (f'<p>{t["lead"]}</p>{btns}'
             f'<h2>{t["h_can"]}</h2><ul>' + "".join(f"<li>{x}</li>" for x in t["can"]) + f'</ul><p>{t["later"]}</p>'
@@ -1983,6 +1999,7 @@ def developers_page(lang):
             f'<h2>{t["h_start"]}</h2><ol>' + "".join(f"<li>{x}</li>" for x in t["steps"]) + '</ol>'
             f'<pre><code>{API_SNIPPET}</code></pre>'
             f'<h2>{t["h_example"]}</h2><p>{t["example"]}</p>'
+            f'<h2>{m["h"]}</h2><p>{m["lead"]}</p><ol>' + "".join(f"<li>{x}</li>" for x in m["steps"]) + f'</ol><p>{mcp_note}</p>'
             f'<h2>{t["h_docs"]}</h2><p>{t["docs"]}</p>{btns}'
             f'<p>{other} · <a href="{API_OPENAPI}">{t["openapi"]}</a></p>')
     return (f'<!DOCTYPE html><html lang="{bcp47(lang)}"><head><meta charset="utf-8">'
@@ -2425,6 +2442,7 @@ FEATURES_EN = [
     "Real Salary: whether your pay keeps up with your own personal inflation",
     "Weekly voice digest of your spending from the Telegram, WhatsApp or Slack bot (opt-in)",
     "Totals of bottle deposits paid and discounts received, from scanned receipts",
+    "MCP connector for AI assistants: read-only access to your expenses, incomes, categories, budgets and spending totals after your consent, for assistants that support custom MCP connectors (https://api.ai-budget.pl/mcp)",
 ]
 
 # Localized llms-<lang>.txt manifests (product summary, mirrors the canonical English
@@ -2475,6 +2493,7 @@ LLMS_TXT_I18N = {
             "Realgehalt: ob dein Gehalt mit deiner persönlichen Inflation Schritt hält",
             "Wöchentliche Sprachzusammenfassung deiner Ausgaben über den Telegram-, WhatsApp- oder Slack-Bot (optional)",
             "Summen gezahlter Flaschenpfänder und erhaltener Rabatte aus gescannten Kassenbons",
+            "MCP-Connector für KI-Assistenten: nur lesender Zugriff auf deine Ausgaben, Einnahmen, Kategorien, Budgets und Ausgabensummen nach deiner Zustimmung, für Assistenten mit Unterstützung für eigene MCP-Connectors (https://api.ai-budget.pl/mcp)",
         ],
         "blog_desc": "Anleitungen zu Haushaltsbuch, Ausgaben-Tracking und Sparen in 9 Sprachen",
         "help_desc": "so nutzt du jede Funktion der App",
@@ -2524,6 +2543,7 @@ LLMS_TXT_I18N = {
             "Echt salaris: of je loon je persoonlijke inflatie bijhoudt",
             "Wekelijkse gesproken samenvatting van je uitgaven via de Telegram-, WhatsApp- of Slack-bot (optioneel)",
             "Totalen van betaald statiegeld en ontvangen kortingen uit gescande bonnen",
+            "MCP-connector voor AI-assistenten: alleen-lezen toegang tot je uitgaven, inkomsten, categorieën, budgetten en uitgavetotalen na jouw toestemming, voor assistenten die eigen MCP-connectors ondersteunen (https://api.ai-budget.pl/mcp)",
         ],
         "blog_desc": "gidsen over budgetteren, uitgaven bijhouden en sparen in 9 talen",
         "help_desc": "hoe je elke functie van de app gebruikt",
@@ -2573,6 +2593,7 @@ LLMS_TXT_I18N = {
             "Realna pensja: czy twoja pensja nadąża za twoją osobistą inflacją",
             "Cotygodniowe podsumowanie głosowe wydatków od bota w Telegramie, WhatsAppie lub Slacku (opcjonalne)",
             "Sumy zapłaconych kaucji za butelki i otrzymanych rabatów z zeskanowanych paragonów",
+            "Konektor MCP dla asystentów AI: dostęp tylko do odczytu do Twoich wydatków, przychodów, kategorii, budżetów i sum wydatków po Twojej zgodzie, dla asystentów obsługujących własne konektory MCP (https://api.ai-budget.pl/mcp)",
         ],
         "blog_desc": "poradniki o budżetowaniu, kontroli wydatków i oszczędzaniu w 9 językach",
         "help_desc": "jak korzystać z każdej funkcji aplikacji",
@@ -2620,6 +2641,7 @@ LLMS_TXT_I18N = {
             "Реальная зарплата: успевает ли ваша зарплата за вашей личной инфляцией",
             "Еженедельная голосовая сводка расходов от бота в Telegram, WhatsApp или Slack (по желанию)",
             "Суммы уплаченных залогов за бутылки и полученных скидок из отсканированных чеков",
+            "MCP-коннектор для ИИ-ассистентов: доступ только для чтения к вашим расходам, доходам, категориям, бюджетам и суммам трат после вашего согласия, для ассистентов с поддержкой собственных MCP-коннекторов (https://api.ai-budget.pl/mcp)",
         ],
         "blog_desc": "статьи о бюджете, учёте расходов и накоплениях на 9 языках",
         "help_desc": "как пользоваться каждой функцией приложения",
@@ -2669,6 +2691,7 @@ LLMS_TXT_I18N = {
             "Salario real: si tu sueldo sigue el ritmo de tu inflación personal",
             "Resumen semanal de tus gastos por voz desde el bot de Telegram, WhatsApp o Slack (opcional)",
             "Totales de depósitos de envases pagados y descuentos obtenidos, a partir de tickets escaneados",
+            "Conector MCP para asistentes de IA: acceso de solo lectura a tus gastos, ingresos, categorías, presupuestos y totales de gasto tras tu consentimiento, para asistentes que admiten conectores MCP personalizados (https://api.ai-budget.pl/mcp)",
         ],
         "blog_desc": "guías sobre presupuesto, control de gastos y ahorro en 9 idiomas",
         "help_desc": "cómo usar cada función de la app",
@@ -2719,6 +2742,7 @@ LLMS_TXT_I18N = {
             "Salaire réel : votre salaire suit-il votre inflation personnelle",
             "Résumé vocal hebdomadaire de vos dépenses par le bot Telegram, WhatsApp ou Slack (sur demande)",
             "Totaux des consignes payées et des remises obtenues, à partir des tickets scannés",
+            "Connecteur MCP pour assistants IA : accès en lecture seule à vos dépenses, revenus, catégories, budgets et totaux de dépenses, avec votre accord, pour les assistants qui prennent en charge les connecteurs MCP personnalisés (https://api.ai-budget.pl/mcp)",
         ],
         "blog_desc": "guides sur le budget, le suivi des dépenses et l'épargne en 9 langues",
         "help_desc": "comment utiliser chaque fonctionnalité de l'appli",
@@ -2768,6 +2792,7 @@ LLMS_TXT_I18N = {
             "Реальна зарплата: чи встигає ваша зарплата за вашою особистою інфляцією",
             "Щотижневий голосовий підсумок витрат від бота в Telegram, WhatsApp або Slack (за бажанням)",
             "Суми сплачених застав за пляшки й отриманих знижок зі сканованих чеків",
+            "MCP-конектор для ШІ-асистентів: доступ лише для читання до ваших витрат, доходів, категорій, бюджетів і сум витрат після вашої згоди, для асистентів із підтримкою власних MCP-конекторів (https://api.ai-budget.pl/mcp)",
         ],
         "blog_desc": "статті про бюджет, облік витрат і накопичення на 9 мовах",
         "help_desc": "як користуватися кожною функцією застосунку",
@@ -2818,6 +2843,7 @@ LLMS_TXT_I18N = {
             "Рэальны заробак: ці паспявае ваш заробак за вашай асабістай інфляцыяй",
             "Штотыднёвая галасавая зводка выдаткаў ад бота ў Telegram, WhatsApp або Slack (па жаданні)",
             "Сумы заплачаных залогаў за бутэлькі і атрыманых зніжак са сканаваных чэкаў",
+            "MCP-канектар для ШІ-асістэнтаў: доступ толькі для чытання да вашых выдаткаў, даходаў, катэгорый, бюджэтаў і сум трат пасля вашай згоды, для асістэнтаў з падтрымкай уласных MCP-канектараў (https://api.ai-budget.pl/mcp)",
         ],
         "blog_desc": "артыкулы пра бюджэт, улік выдаткаў і назапашванне на 9 мовах",
         "help_desc": "як карыстацца кожнай функцыяй дадатку",
@@ -2867,6 +2893,7 @@ LLMS_TXT_I18N = {
             "Salário real: se o seu salário acompanha a sua inflação pessoal",
             "Resumo semanal por voz das suas despesas no bot de Telegram, WhatsApp ou Slack (opcional)",
             "Totais de depósitos de embalagens pagos e de descontos recebidos, a partir dos talões digitalizados",
+            "Conector MCP para assistentes de IA: acesso só de leitura às suas despesas, receitas, categorias, orçamentos e totais de despesas, após o seu consentimento, para assistentes que suportem conectores MCP personalizados (https://api.ai-budget.pl/mcp)",
         ],
         "blog_desc": "guias sobre orçamento, controlo de despesas e poupança",
         "help_desc": "como usar cada funcionalidade da aplicação",
@@ -2916,6 +2943,7 @@ LLMS_TXT_I18N = {
             "Salário real: se o seu salário acompanha a sua inflação pessoal",
             "Resumo semanal por voz dos seus gastos pelo bot do Telegram, WhatsApp ou Slack (opcional)",
             "Totais de vasilhame pago e de descontos recebidos, a partir dos recibos escaneados",
+            "Conector MCP para assistentes de IA: acesso somente leitura às suas despesas, receitas, categorias, orçamentos e totais de gastos, após o seu consentimento, para assistentes que aceitem conectores MCP personalizados (https://api.ai-budget.pl/mcp)",
         ],
         "blog_desc": "guias sobre orçamento, controle de gastos e economia",
         "help_desc": "como usar cada recurso do app",
@@ -2931,16 +2959,16 @@ LLMS_TXT_I18N = {
 
 # The API line of each llms-<lang>.txt (ABA-710).
 LLMS_API_DESC = {
-    "de": "kostenlose REST-API mit OAuth 2.0 (PKCE) für Ausgaben, Kassenbons und Kategorien",
-    "nl": "gratis REST API met OAuth 2.0 (PKCE) voor uitgaven, bonnetjes en categorieën",
-    "pl": "bezpłatne REST API z OAuth 2.0 (PKCE) do wydatków, paragonów i kategorii",
-    "ru": "бесплатное REST API с OAuth 2.0 (PKCE) для расходов, чеков и категорий",
-    "es": "API REST gratuita con OAuth 2.0 (PKCE) para gastos, tickets y categorías",
-    "fr": "API REST gratuite avec OAuth 2.0 (PKCE) pour les dépenses, les tickets et les catégories",
-    "ua": "безкоштовне REST API з OAuth 2.0 (PKCE) для витрат, чеків і категорій",
-    "be": "бясплатнае REST API з OAuth 2.0 (PKCE) для выдаткаў, чэкаў і катэгорый",
-    "pt": "API REST gratuita com OAuth 2.0 (PKCE) para despesas, talões e categorias",
-    "br": "API REST gratuita com OAuth 2.0 (PKCE) para despesas, recibos e categorias",
+    "de": "kostenlose REST-API mit OAuth 2.0 (PKCE) für Ausgaben, Kassenbons und Kategorien; MCP-Connector für KI-Assistenten: https://api.ai-budget.pl/mcp",
+    "nl": "gratis REST API met OAuth 2.0 (PKCE) voor uitgaven, bonnetjes en categorieën; MCP-connector voor AI-assistenten: https://api.ai-budget.pl/mcp",
+    "pl": "bezpłatne REST API z OAuth 2.0 (PKCE) do wydatków, paragonów i kategorii; konektor MCP dla asystentów AI: https://api.ai-budget.pl/mcp",
+    "ru": "бесплатное REST API с OAuth 2.0 (PKCE) для расходов, чеков и категорий; MCP-коннектор для ИИ-ассистентов: https://api.ai-budget.pl/mcp",
+    "es": "API REST gratuita con OAuth 2.0 (PKCE) para gastos, tickets y categorías; conector MCP para asistentes de IA: https://api.ai-budget.pl/mcp",
+    "fr": "API REST gratuite avec OAuth 2.0 (PKCE) pour les dépenses, les tickets et les catégories ; connecteur MCP pour assistants IA : https://api.ai-budget.pl/mcp",
+    "ua": "безкоштовне REST API з OAuth 2.0 (PKCE) для витрат, чеків і категорій; MCP-конектор для ШІ-асистентів: https://api.ai-budget.pl/mcp",
+    "be": "бясплатнае REST API з OAuth 2.0 (PKCE) для выдаткаў, чэкаў і катэгорый; MCP-канектар для ШІ-асістэнтаў: https://api.ai-budget.pl/mcp",
+    "pt": "API REST gratuita com OAuth 2.0 (PKCE) para despesas, talões e categorias; conector MCP para assistentes de IA: https://api.ai-budget.pl/mcp",
+    "br": "API REST gratuita com OAuth 2.0 (PKCE) para despesas, recibos e categorias; conector MCP para assistentes de IA: https://api.ai-budget.pl/mcp",
 }
 
 def check_feature_lists():
@@ -3246,7 +3274,8 @@ def build():
             f"- [Help center]({SITE}/help/en/): how to use every feature of the app\n"
             f"- [Pricing]({SITE}/pricing/): Free, Pro and Business plans\n"
             f"- [Public API for developers]({SITE}{dev_url('en')}): free REST API with OAuth 2.0 (PKCE) for expenses, "
-            f"receipts and categories; [API reference]({API_DOCS}/en), [OpenAPI schema]({API_OPENAPI})\n"
+            f"receipts and categories; [API reference]({API_DOCS}/en), [OpenAPI schema]({API_OPENAPI}); "
+            f"MCP connector for AI assistants (read-only, OAuth consent): https://api.ai-budget.pl/mcp\n"
             f"- [Full content for LLMs]({SITE}/llms-full.txt): English markdown mirror of the blog and help center\n"
             f"- Full content mirrors in other languages: "
             + ", ".join(f"[{LLMS_FULL_INTRO[l][0]}]({SITE}/llms-full-{l}.txt)"

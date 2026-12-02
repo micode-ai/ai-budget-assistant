@@ -43,13 +43,14 @@
 - Salário real: se o seu salário acompanha a sua inflação pessoal
 - Resumo semanal por voz das suas despesas no bot de Telegram, WhatsApp ou Slack (opcional)
 - Totais de depósitos de embalagens pagos e de descontos recebidos, a partir dos talões digitalizados
+- Conector MCP para assistentes de IA: acesso só de leitura às suas despesas, receitas, categorias, orçamentos e totais de despesas, após o seu consentimento, para assistentes que suportem conectores MCP personalizados (https://api.ai-budget.pl/mcp)
 
 ## Documentation
 
 - [Blog](https://ai-budget.pl/blog/pt/): guias sobre orçamento, controlo de despesas e poupança
 - [Ajuda](https://ai-budget.pl/help/pt/): como usar cada funcionalidade da aplicação
 - [Preços](https://ai-budget.pl/pt/pricing/): planos Free, Pro e Business
-- [API para programadores](https://ai-budget.pl/pt/developers/): API REST gratuita com OAuth 2.0 (PKCE) para despesas, talões e categorias; [API](https://api.ai-budget.pl/public/docs/en), [OpenAPI](https://api.ai-budget.pl/public/docs/en/openapi.json)
+- [API para programadores](https://ai-budget.pl/pt/developers/): API REST gratuita com OAuth 2.0 (PKCE) para despesas, talões e categorias; conector MCP para assistentes de IA: https://api.ai-budget.pl/mcp; [API](https://api.ai-budget.pl/public/docs/en), [OpenAPI](https://api.ai-budget.pl/public/docs/en/openapi.json)
 - [llms-full-pt.txt](https://ai-budget.pl/llms-full-pt.txt): espelho em markdown do blogue e do centro de ajuda em português (Portugal)
 - [llms.txt](https://ai-budget.pl/llms.txt): versão em inglês
 

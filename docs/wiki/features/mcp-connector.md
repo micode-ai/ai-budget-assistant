@@ -166,6 +166,10 @@ message.
 
 ## Known gaps
 
+- **claude.ai checked end to end on 2026-12-02 (after ABA-891):** DCR as a confidential client from Anthropic's
+  egress, consent, token, tool calls all succeeded; the launch gate is settled for Claude and the connector is
+  announced on the site (ABA-892). **ChatGPT is still unchecked.**
+
 - **First real client run (2026-11-13, Claude Code):** discovery, DCR, consent with `resource`, token
   and `initialize`/`tools/list` all succeeded; the registration came from the user's own IP (a local
   client, so the per-IP limit does not bite). claude.ai and ChatGPT are still unchecked: on a claude.ai

@@ -43,13 +43,14 @@
 - Salaire réel : votre salaire suit-il votre inflation personnelle
 - Résumé vocal hebdomadaire de vos dépenses par le bot Telegram, WhatsApp ou Slack (sur demande)
 - Totaux des consignes payées et des remises obtenues, à partir des tickets scannés
+- Connecteur MCP pour assistants IA : accès en lecture seule à vos dépenses, revenus, catégories, budgets et totaux de dépenses, avec votre accord, pour les assistants qui prennent en charge les connecteurs MCP personnalisés (https://api.ai-budget.pl/mcp)
 
 ## Documentation
 
 - [Blog](https://ai-budget.pl/blog/fr/): guides sur le budget, le suivi des dépenses et l'épargne en 9 langues
 - [Aide](https://ai-budget.pl/help/fr/): comment utiliser chaque fonctionnalité de l'appli
 - [Tarifs](https://ai-budget.pl/fr/pricing/): Gratuit, Pro et Business
-- [API pour développeurs](https://ai-budget.pl/fr/developers/): API REST gratuite avec OAuth 2.0 (PKCE) pour les dépenses, les tickets et les catégories; [API](https://api.ai-budget.pl/public/docs/en), [OpenAPI](https://api.ai-budget.pl/public/docs/en/openapi.json)
+- [API pour développeurs](https://ai-budget.pl/fr/developers/): API REST gratuite avec OAuth 2.0 (PKCE) pour les dépenses, les tickets et les catégories ; connecteur MCP pour assistants IA : https://api.ai-budget.pl/mcp; [API](https://api.ai-budget.pl/public/docs/en), [OpenAPI](https://api.ai-budget.pl/public/docs/en/openapi.json)
 - [llms-full-fr.txt](https://ai-budget.pl/llms-full-fr.txt): miroir markdown du blog et du centre d'aide en français
 - [llms.txt](https://ai-budget.pl/llms.txt): version anglaise
 

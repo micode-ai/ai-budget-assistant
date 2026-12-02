@@ -43,13 +43,14 @@
 - Realna pensja: czy twoja pensja nadąża za twoją osobistą inflacją
 - Cotygodniowe podsumowanie głosowe wydatków od bota w Telegramie, WhatsAppie lub Slacku (opcjonalne)
 - Sumy zapłaconych kaucji za butelki i otrzymanych rabatów z zeskanowanych paragonów
+- Konektor MCP dla asystentów AI: dostęp tylko do odczytu do Twoich wydatków, przychodów, kategorii, budżetów i sum wydatków po Twojej zgodzie, dla asystentów obsługujących własne konektory MCP (https://api.ai-budget.pl/mcp)
 
 ## Documentation
 
 - [Blog](https://ai-budget.pl/blog/pl/): poradniki o budżetowaniu, kontroli wydatków i oszczędzaniu w 9 językach
 - [Pomoc](https://ai-budget.pl/help/pl/): jak korzystać z każdej funkcji aplikacji
 - [Cennik](https://ai-budget.pl/pricing/): Darmowy, Pro i Business
-- [API dla deweloperów](https://ai-budget.pl/developers/): bezpłatne REST API z OAuth 2.0 (PKCE) do wydatków, paragonów i kategorii; [API](https://api.ai-budget.pl/public/docs/pl), [OpenAPI](https://api.ai-budget.pl/public/docs/en/openapi.json)
+- [API dla deweloperów](https://ai-budget.pl/developers/): bezpłatne REST API z OAuth 2.0 (PKCE) do wydatków, paragonów i kategorii; konektor MCP dla asystentów AI: https://api.ai-budget.pl/mcp; [API](https://api.ai-budget.pl/public/docs/pl), [OpenAPI](https://api.ai-budget.pl/public/docs/en/openapi.json)
 - [llms-full-pl.txt](https://ai-budget.pl/llms-full-pl.txt): polskojęzyczne lustro bloga i centrum pomocy
 - [llms.txt](https://ai-budget.pl/llms.txt): wersja angielska
 

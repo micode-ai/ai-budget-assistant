@@ -231,8 +231,10 @@ Wave 12 notes:
 | 58 | `pet-costs` | pl only (intentional) | "Ile kosztuje utrzymanie psa i kota": only the rabies-vaccination rule (GIW) is sourced, every price is a labelled illustrative range; ties to pet costs (`/help/pl/pet-costs/`) |
 | 59 | `deposit-system` | pl only (intentional) | "System kaucyjny w Polsce": amounts, packaging, return points, voucher rule from gov.pl (Ministerstwo Klimatu i Środowiska); app copy says deposits ALREADY PAID, never refundable |
 | 60 | `child-costs` | pl only (intentional) | "Ile kosztuje wychowanie dziecka": 800+ amount from gov.pl, all other figures labelled illustrative; ties to child costs and the 800+ coverage figure |
+| 61 | `ai-assistant-mcp` | pl + en only | "Connect your budget to Claude or ChatGPT via MCP": read-only connector `https://api.ai-budget.pl/mcp`, nine read tools, consent page + Connected apps disconnect, tier-2 encrypted accounts not connectable; help link `/help/<lang>/connected-apps/`. Dated 2026-12-02. Not counted in the multi-locale article total (2 languages, per Wave 14 rule; other locales only on Search Console demand). Needs adding to `FROM_BLOG_PAIRS` (done by another agent) and a pair-wide hreflang is pl<->en only |
 
 Wave 14 life-situation notes (2026-12-02, topics 57-60): life-situation pages are the only page type with CTR 2.5-3.2% (model: 47). Numbered 57-60, after the highest NN in any language (de/56), so no prefix is shared. No calculator (`calc_html` has only `503020` and `emergency`). These four are not counted in the multi-locale article total; track them with the other pl-only topics. All four are in `FROM_BLOG_PAIRS` (ABA-889).
+
 
 Wave 14 rules:
 - **New topics go out in PL (and EN when the topic travels), not in nine languages at once.** Translate further only when Search Console shows demand in that market: `blog/be` and `blog/ua` drew 1 and 16 impressions a week, "Discovered – not indexed" doubled while waves landed, and the EN/FR drops coincided with spam updates.

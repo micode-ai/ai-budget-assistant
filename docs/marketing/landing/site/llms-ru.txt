@@ -43,13 +43,14 @@
 - Реальная зарплата: успевает ли ваша зарплата за вашей личной инфляцией
 - Еженедельная голосовая сводка расходов от бота в Telegram, WhatsApp или Slack (по желанию)
 - Суммы уплаченных залогов за бутылки и полученных скидок из отсканированных чеков
+- MCP-коннектор для ИИ-ассистентов: доступ только для чтения к вашим расходам, доходам, категориям, бюджетам и суммам трат после вашего согласия, для ассистентов с поддержкой собственных MCP-коннекторов (https://api.ai-budget.pl/mcp)
 
 ## Documentation
 
 - [Blog](https://ai-budget.pl/blog/ru/): статьи о бюджете, учёте расходов и накоплениях на 9 языках
 - [Помощь](https://ai-budget.pl/help/ru/): как пользоваться каждой функцией приложения
 - [Тарифы](https://ai-budget.pl/ru/pricing/): бесплатный, Pro и Business
-- [API для разработчиков](https://ai-budget.pl/ru/developers/): бесплатное REST API с OAuth 2.0 (PKCE) для расходов, чеков и категорий; [API](https://api.ai-budget.pl/public/docs/ru), [OpenAPI](https://api.ai-budget.pl/public/docs/en/openapi.json)
+- [API для разработчиков](https://ai-budget.pl/ru/developers/): бесплатное REST API с OAuth 2.0 (PKCE) для расходов, чеков и категорий; MCP-коннектор для ИИ-ассистентов: https://api.ai-budget.pl/mcp; [API](https://api.ai-budget.pl/public/docs/ru), [OpenAPI](https://api.ai-budget.pl/public/docs/en/openapi.json)
 - [llms-full-ru.txt](https://ai-budget.pl/llms-full-ru.txt): зеркало блога и центра помощи на русском языке
 - [llms.txt](https://ai-budget.pl/llms.txt): английская версия
 
