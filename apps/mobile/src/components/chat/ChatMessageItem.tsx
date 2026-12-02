@@ -8,6 +8,7 @@ import { ActionConfirmationCard } from './ActionConfirmationCard';
 import { ActionResultCard } from './ActionResultCard';
 import type { ChatMessage } from '@/stores/chatStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 interface ChatMessageItemProps {
   item: ChatMessage;
@@ -36,19 +37,20 @@ export function ChatMessageItem({
   const markdownStyles = {
     body: {
       color: theme.colors.messageBubbleAIText,
+      fontFamily: fontFamilies.regular,
       fontSize: 15,
       lineHeight: 22,
     },
     heading2: {
       color: theme.colors.messageBubbleAIText,
-      fontWeight: '600' as const,
+      fontFamily: fontFamilies.semiBold,
       fontSize: 17,
       marginTop: 8,
       marginBottom: 4,
     },
     heading3: {
       color: theme.colors.messageBubbleAIText,
-      fontWeight: '600' as const,
+      fontFamily: fontFamilies.semiBold,
       fontSize: 15,
       marginTop: 6,
       marginBottom: 3,
@@ -76,6 +78,7 @@ export function ChatMessageItem({
     code_inline: {
       backgroundColor: theme.colors.surfaceSecondary,
       color: theme.colors.primary,
+      fontFamily: fontFamilies.regular,
       fontSize: 13,
       paddingHorizontal: 4,
       paddingVertical: 1,

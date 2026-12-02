@@ -23,6 +23,7 @@ import { useUpgradeStore } from '@/stores/upgradeStore';
 import { trackAction } from '@/services/telemetry';
 import { MIN_REPORT_EXPENSES } from '@/features/import/importReport';
 import { exitImportFlow } from '@/features/import/importExit';
+import { fontFamilies } from '@/theme/typography';
 
 /** Every non-`alreadyImported` row checked — the initial/re-seeded default. */
 function seedSelected(rowsForSeed: ImportRow[]): Set<number> {
@@ -734,11 +735,12 @@ const createStyles = (theme: Theme) => ({
   },
   currencySymbol: {
     fontSize: 18,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
     width: 30,
   },
   currencyLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     flex: 1,

@@ -25,6 +25,7 @@ import { useExpenseStore } from '@/stores/expenseStore';
 import { api } from '@/services/api';
 import { applyCarriedAttribution, resolveLineIdBySortOrder } from '@/features/children/useChildAttribution';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 interface ReceiptSectionProps {
   expenseId: string;
@@ -457,7 +458,7 @@ const createStyles = (theme: Theme) => ({
   },
   imageSectionTitle: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[3],
   },
@@ -503,7 +504,7 @@ const createStyles = (theme: Theme) => ({
   imageActionText: {
     fontSize: 13,
     color: theme.colors.primary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   addImageBtn: {
     alignItems: 'center' as const,
@@ -514,6 +515,7 @@ const createStyles = (theme: Theme) => ({
     borderStyle: 'dashed' as const,
   },
   addImageText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textTertiary,
     marginTop: theme.spacing[2],

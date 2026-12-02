@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import type { Child } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 export interface ChildLinePickerProps {
   /** Pickable (active) children. */
@@ -168,16 +169,18 @@ const createStyles = (theme: Theme) => ({
   },
   pillTextSet: {
     fontSize: 12,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
     flexShrink: 1,
   },
   pillTextSuggested: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.primary,
     flexShrink: 1,
   },
   pillTextEmpty: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textTertiary,
   },
@@ -209,6 +212,7 @@ const createStyles = (theme: Theme) => ({
   },
   dot: { width: 8, height: 8, borderRadius: 4 },
   chipText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
   },

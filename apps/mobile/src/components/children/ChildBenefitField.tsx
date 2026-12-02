@@ -8,6 +8,7 @@ import { useAccountStore } from '@/stores/accountStore';
 import { useIncomeStore } from '@/stores/incomeStore';
 import { useAccountChildren } from '@/hooks/useAccountChildren';
 import { ChildLinePicker } from './ChildLinePicker';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   income: Income;
@@ -101,6 +102,7 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[1],
   },
   suggestionLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.primary,
   },
@@ -124,6 +126,7 @@ const createStyles = (theme: Theme) => ({
   },
   dot: { width: 8, height: 8, borderRadius: 4 },
   chipText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textPrimary,
   },

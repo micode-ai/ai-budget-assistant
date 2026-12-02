@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text } from 'react-native';
 import { useStyles, useTheme, type Theme } from '@/theme';
 import { useTranslation } from 'react-i18next';
+import { fontFamilies } from '@/theme/typography';
 
 interface LevelProgressProps {
   level: number;
@@ -75,7 +76,7 @@ const createStyles = (theme: Theme) => ({
   levelBadgeLargeText: {
     color: '#FFFFFF',
     fontSize: 18,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
   xpInfo: {
     flex: 1,
@@ -117,6 +118,6 @@ const createStyles = (theme: Theme) => ({
   levelBadgeText: {
     color: '#FFFFFF',
     fontSize: 12,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
 });

@@ -8,6 +8,7 @@ import type { CategorySpending } from '@/features/analytics/useAnalytics';
 import { drillView } from '@/features/analytics/categoryDrillView';
 import { useDrillParent } from '@/features/analytics/useDrillParent';
 import { CategoryDrillBreadcrumb } from './CategoryDrillBreadcrumb';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   categorySpending: CategorySpending[];
@@ -197,7 +198,7 @@ const createStyles = (theme: Theme) => ({
   },
   vsAvgChipText: {
     fontSize: 11,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     lineHeight: 14,
   },
 });

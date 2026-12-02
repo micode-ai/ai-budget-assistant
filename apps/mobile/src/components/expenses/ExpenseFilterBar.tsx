@@ -13,6 +13,7 @@ import { formatCurrency } from '@budget/shared-utils';
 import { useTheme } from '@/theme';
 import { UNCATEGORIZED_CATEGORY_FILTER } from '@/stores/expenseStore';
 import { categoryLabel } from '@/utils/entityLabel';
+import { fontFamilies } from '@/theme/typography';
 
 type DateRange = 'week' | 'month' | 'year' | 'all' | 'custom';
 
@@ -429,7 +430,7 @@ const styles = StyleSheet.create({
   },
   periodChipText: {
     fontSize: 13,
-    fontWeight: '500',
+    fontFamily: fontFamilies.medium,
   },
   filterRow: {
     flexDirection: 'row',
@@ -452,14 +453,14 @@ const styles = StyleSheet.create({
   },
   pillText: {
     fontSize: 13,
-    fontWeight: '500',
+    fontFamily: fontFamilies.medium,
     flexShrink: 1,
   },
   filterTotal: {
     marginLeft: 'auto',
     paddingLeft: 8,
     fontSize: 15,
-    fontWeight: '700',
+    fontFamily: fontFamilies.bold,
     flexShrink: 0,
   },
   categoryDropdownWrapper: {
@@ -485,6 +486,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   categoryRowText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
   },
   monthNav: {
@@ -501,7 +503,7 @@ const styles = StyleSheet.create({
   },
   monthNavLabel: {
     fontSize: 15,
-    fontWeight: '500',
+    fontFamily: fontFamilies.medium,
     minWidth: 120,
     textAlign: 'center',
   },
@@ -524,11 +526,11 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 16,
-    fontWeight: '600',
+    fontFamily: fontFamilies.semiBold,
   },
   modalAction: {
     fontSize: 16,
-    fontWeight: '600',
+    fontFamily: fontFamilies.semiBold,
   },
   modalScroll: {
     maxHeight: 360,
@@ -541,11 +543,13 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   modalRowText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 15,
     flex: 1,
     marginRight: 8,
   },
   modalEmpty: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     textAlign: 'center',
     paddingVertical: 16,

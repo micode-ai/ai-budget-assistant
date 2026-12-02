@@ -43,6 +43,7 @@ import {
 import type { WrappedCard } from '@budget/shared-types';
 import { playLinkFor } from '@/features/share/shareApp';
 import { storedCategoryLabel } from '@/features/categories/storedCategoryLabel';
+import { fontFamilies } from '@/theme/typography';
 
 const AnimatedGradient = Animated.createAnimatedComponent(LinearGradient);
 
@@ -669,8 +670,8 @@ const createStyles = (theme: Theme) => ({
     gap: 12,
   },
   closeAbsolute: { position: 'absolute' as const, top: 48, left: 20 },
-  emptyTitle: { fontSize: 20, fontWeight: '700' as const, color: theme.colors.textPrimary, textAlign: 'center' as const },
-  emptyText: { fontSize: 15, color: theme.colors.textSecondary, textAlign: 'center' as const },
+  emptyTitle: { fontSize: 20, fontFamily: fontFamilies.bold, color: theme.colors.textPrimary, textAlign: 'center' as const },
+  emptyText: { fontFamily: fontFamilies.regular, fontSize: 15, color: theme.colors.textSecondary, textAlign: 'center' as const },
   strip: { flexDirection: 'row' as const, height: '100%' as const },
   cardSafe: { flex: 1 },
   cardBody: {
@@ -680,22 +681,22 @@ const createStyles = (theme: Theme) => ({
     paddingHorizontal: 32,
     gap: 12,
   },
-  emoji: { fontSize: 64, marginBottom: 8 },
-  bigTitle: { fontSize: 34, fontWeight: '800' as const, color: '#fff', textAlign: 'center' as const },
-  hero: { fontSize: 40, fontWeight: '800' as const, color: '#fff', textAlign: 'center' as const },
-  label: { fontSize: 15, fontWeight: '600' as const, color: '#ffffffcc', textTransform: 'uppercase' as const, letterSpacing: 1 },
-  sub: { fontSize: 20, fontWeight: '600' as const, color: '#fff', textAlign: 'center' as const },
-  subSmall: { fontSize: 15, color: '#ffffffcc', textAlign: 'center' as const },
-  swipeHint: { fontSize: 13, color: '#ffffffaa', marginTop: 24 },
+  emoji: { fontFamily: fontFamilies.regular, fontSize: 64, marginBottom: 8 },
+  bigTitle: { fontSize: 34, fontFamily: fontFamilies.bold, color: '#fff', textAlign: 'center' as const },
+  hero: { fontSize: 40, fontFamily: fontFamilies.bold, color: '#fff', textAlign: 'center' as const },
+  label: { fontSize: 15, fontFamily: fontFamilies.semiBold, color: '#ffffffcc', textTransform: 'uppercase' as const, letterSpacing: 1 },
+  sub: { fontSize: 20, fontFamily: fontFamilies.semiBold, color: '#fff', textAlign: 'center' as const },
+  subSmall: { fontFamily: fontFamilies.regular, fontSize: 15, color: '#ffffffcc', textAlign: 'center' as const },
+  swipeHint: { fontFamily: fontFamilies.regular, fontSize: 13, color: '#ffffffaa', marginTop: 24 },
   statRow: { flexDirection: 'row' as const, gap: 32, marginTop: 20 },
   stat: { alignItems: 'center' as const },
-  statValue: { fontSize: 22, fontWeight: '700' as const, color: '#fff' },
-  statLabel: { fontSize: 13, color: '#ffffffcc', marginTop: 2 },
+  statValue: { fontSize: 22, fontFamily: fontFamilies.bold, color: '#fff' },
+  statLabel: { fontFamily: fontFamilies.regular, fontSize: 13, color: '#ffffffcc', marginTop: 2 },
   mixList: { width: '100%' as const, gap: 12, marginTop: 12 },
   mixRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 10 },
   mixDot: { width: 12, height: 12, borderRadius: 6 },
-  mixName: { flex: 1, fontSize: 16, fontWeight: '600' as const, color: '#fff' },
-  mixPct: { fontSize: 16, fontWeight: '700' as const, color: '#fff' },
+  mixName: { flex: 1, fontSize: 16, fontFamily: fontFamilies.semiBold, color: '#fff' },
+  mixPct: { fontSize: 16, fontFamily: fontFamilies.bold, color: '#fff' },
   overlay: { position: 'absolute' as const, top: 0, left: 0, right: 0 },
   topBar: {
     flexDirection: 'row' as const,
@@ -706,7 +707,7 @@ const createStyles = (theme: Theme) => ({
   },
   dots: { flexDirection: 'row' as const, gap: 6, flex: 1, justifyContent: 'center' as const, alignItems: 'center' as const, flexWrap: 'wrap' as const },
   hideRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 12, marginTop: 16 },
-  hideLabel: { fontSize: 15, color: '#fff', fontWeight: '600' as const },
+  hideLabel: { fontSize: 15, color: '#fff', fontFamily: fontFamilies.semiBold },
   shareBtn: {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
@@ -717,5 +718,5 @@ const createStyles = (theme: Theme) => ({
     borderRadius: 30,
     marginTop: 12,
   },
-  shareBtnText: { fontSize: 16, fontWeight: '700' as const, color: '#111' },
+  shareBtnText: { fontSize: 16, fontFamily: fontFamilies.bold, color: '#111' },
 });

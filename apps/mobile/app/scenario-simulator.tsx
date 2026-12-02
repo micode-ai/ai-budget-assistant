@@ -26,6 +26,7 @@ import { useScenarioChartData } from '@/features/scenario/useScenarioChartData';
 import { ScenarioManager } from '@/components/scenario/ScenarioManager';
 import { type SavedScenario } from '@/stores/scenarioStore';
 import { generateUUID } from '@budget/shared-utils';
+import { fontFamilies } from '@/theme/typography';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -212,8 +213,8 @@ export default function ScenarioSimulatorScreen() {
                 endOpacity2={0}
                 xAxisColor={theme.colors.border}
                 yAxisColor={theme.colors.border}
-                yAxisTextStyle={{ color: theme.colors.textSecondary, fontSize: 10 }}
-                xAxisLabelTextStyle={{ color: theme.colors.textSecondary, fontSize: 10 }}
+                yAxisTextStyle={{ color: theme.colors.textSecondary, fontFamily: fontFamilies.regular, fontSize: 10 }}
+                xAxisLabelTextStyle={{ color: theme.colors.textSecondary, fontFamily: fontFamilies.regular, fontSize: 10 }}
                 noOfSections={4}
                 spacing={chartWidth / Math.max(chartData.length, 1) - 4}
                 initialSpacing={8}

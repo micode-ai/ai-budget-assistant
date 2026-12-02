@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useSubscriptionStore } from '@/stores/subscriptionStore';
 import { useStyles, type Theme } from '@/theme';
 import { getLegalUrls } from '@/constants/legal';
+import { fontFamilies } from '@/theme/typography';
 
 interface PaywallProps {
   feature: string;
@@ -124,11 +125,12 @@ const createStyles = (theme: Theme) => ({
   },
   title: {
     fontSize: 22,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     marginBottom: 8,
   },
   message: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
     textAlign: 'center' as const,
@@ -164,19 +166,21 @@ const createStyles = (theme: Theme) => ({
   },
   badgeText: {
     fontSize: 11,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textInverse,
   },
   planPrice: {
     fontSize: 20,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
   },
   planPeriod: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
   },
   planSubtext: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textTertiary,
     marginTop: 4,
@@ -194,17 +198,19 @@ const createStyles = (theme: Theme) => ({
   },
   trialBadgeText: {
     fontSize: 14,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.primary,
   },
   dismissButton: {
     paddingVertical: 8,
   },
   dismissText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
   },
   legalText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 11,
     color: theme.colors.textTertiary,
     textAlign: 'center' as const,

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { MerchantPickerSheet } from '@/components/MerchantPickerSheet';
+import { fontFamilies } from '@/theme/typography';
 
 interface MerchantInputProps {
   value: string;
@@ -78,6 +79,7 @@ export const MerchantInput: React.FC<MerchantInputProps> = ({ value, onChangeTex
 const createStyles = (theme: Theme) => ({
   container: { marginVertical: theme.spacing[2] },
   label: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textTertiary,
     marginBottom: theme.spacing[1.5],
@@ -101,6 +103,7 @@ const createStyles = (theme: Theme) => ({
     borderRadius: theme.borderRadius.md + 2,
     paddingHorizontal: theme.spacing[3.5],
     paddingVertical: theme.spacing[2.5],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },
@@ -114,5 +117,5 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     maxWidth: 160,
   },
-  chipText: { fontSize: 13, color: theme.colors.textSecondary },
+  chipText: { fontFamily: fontFamilies.regular, fontSize: 13, color: theme.colors.textSecondary },
 });

@@ -22,6 +22,7 @@ import { useAccountStore } from '@/stores/accountStore';
 import type { Project } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { categoryLabel } from '@/utils/entityLabel';
+import { fontFamilies } from '@/theme/typography';
 
 const PROJECT_COLORS = [
   '#6366F1', '#EF4444', '#F59E0B', '#10B981', '#3B82F6',
@@ -278,7 +279,7 @@ const createStyles = (theme: Theme) => ({
   content: { padding: theme.spacing[4], paddingBottom: theme.spacing[10] },
   notFound: {
     textAlign: 'center' as const, marginTop: 48,
-    color: theme.colors.textTertiary, fontSize: 16,
+    color: theme.colors.textTertiary, fontFamily: fontFamilies.regular, fontSize: 16,
   },
   infoCard: {
     backgroundColor: theme.colors.surface,
@@ -292,7 +293,7 @@ const createStyles = (theme: Theme) => ({
   statsRow: { flexDirection: 'row' as const, gap: theme.spacing[4] },
   stat: { flex: 1, alignItems: 'center' as const },
   statLabel: { ...theme.textStyles.bodySm, color: theme.colors.textTertiary, marginBottom: 4 },
-  statValue: { fontSize: 18, fontWeight: '700' as const, color: theme.colors.textPrimary },
+  statValue: { fontSize: 18, fontFamily: fontFamilies.bold, color: theme.colors.textPrimary },
   sectionHeader: {
     flexDirection: 'row' as const,
     justifyContent: 'space-between' as const,
@@ -315,7 +316,7 @@ const createStyles = (theme: Theme) => ({
   expenseInfo: { flex: 1, marginLeft: theme.spacing[3] },
   expenseName: { ...theme.textStyles.body, color: theme.colors.textPrimary },
   expenseDate: { ...theme.textStyles.bodySm, color: theme.colors.textTertiary, marginTop: 2 },
-  expenseAmount: { fontSize: 14, fontWeight: '600' as const },
+  expenseAmount: { fontSize: 14, fontFamily: fontFamilies.semiBold },
   divider: { height: 1, backgroundColor: theme.colors.divider, marginVertical: theme.spacing[2] },
   empty: {
     ...theme.textStyles.body, color: theme.colors.textTertiary,
@@ -339,6 +340,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[4],
+    fontFamily: fontFamilies.regular,
     fontSize: 16, color: theme.colors.textPrimary, marginBottom: theme.spacing[3],
   },
   colorGrid: {
@@ -360,12 +362,12 @@ const createStyles = (theme: Theme) => ({
     paddingVertical: theme.spacing[3.5], borderRadius: theme.borderRadius.lg,
     borderWidth: 1, borderColor: theme.colors.border,
   },
-  cancelText: { fontSize: 16, fontWeight: '500' as const, color: theme.colors.textSecondary },
+  cancelText: { fontSize: 16, fontFamily: fontFamilies.medium, color: theme.colors.textSecondary },
   saveButton: {
     flex: 1, alignItems: 'center' as const, justifyContent: 'center' as const,
     paddingVertical: theme.spacing[3.5], borderRadius: theme.borderRadius.lg,
     backgroundColor: theme.colors.primary,
   },
   saveButtonDisabled: { opacity: 0.6 },
-  saveText: { fontSize: 16, fontWeight: '600' as const, color: theme.colors.textInverse },
+  saveText: { fontSize: 16, fontFamily: fontFamilies.semiBold, color: theme.colors.textInverse },
 });

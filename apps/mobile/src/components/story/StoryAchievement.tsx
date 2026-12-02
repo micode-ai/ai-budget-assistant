@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text } from 'react-native';
 import { useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 interface StoryAchievementProps {
   title?: string;
@@ -55,6 +56,7 @@ const createStyles = (theme: Theme) => {
       borderColor: GOLD_ACCENT,
     },
     icon: {
+      fontFamily: fontFamilies.regular,
       fontSize: 32,
       lineHeight: 40,
     },

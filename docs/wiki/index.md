@@ -184,6 +184,8 @@ the section you came for — it states what must not break and why. A missing se
 ### Appearance
 - [theme-customization](features/theme-customization.md) — mode and accent colour, derived brand
   tokens, and the precedence rule between server and device
+- [typography](features/typography.md) — every text style in Montserrat: a weight is a family, never
+  a `fontWeight`, and the guard that fails on a size without a family
 
 ### Working in the mobile app
 - [date-pickers](features/date-pickers.md) — the one date component (the native library renders

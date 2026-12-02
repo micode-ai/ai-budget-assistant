@@ -34,6 +34,7 @@ import { UncategorizedBanner } from '@/components/categorize/UncategorizedBanner
 import { InboundReceiptsBanner } from '@/components/inboundMail/InboundReceiptsBanner';
 import { useExpensesScreenData } from '@/features/expenses/useExpensesScreenData';
 import { categoryLabel } from '@/utils/entityLabel';
+import { fontFamilies } from '@/theme/typography';
 
 export function ExpensesMobile() {
   const { t } = useTranslation();
@@ -938,12 +939,13 @@ const createStyles = (theme: Theme) => ({
     minWidth: 60,
   },
   multiSelectCancelText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 15,
     color: theme.colors.primary,
   },
   multiSelectCount: {
     fontSize: 15,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   multiSelectSelectAll: {
@@ -951,6 +953,7 @@ const createStyles = (theme: Theme) => ({
     alignItems: 'flex-end' as const,
   },
   multiSelectSelectAllText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 15,
     color: theme.colors.primary,
   },
@@ -970,6 +973,7 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[1],
   },
   bulkActionText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textSecondary,
     textAlign: 'center' as const,
@@ -996,12 +1000,12 @@ const createStyles = (theme: Theme) => ({
   },
   modalTitle: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   modalAction: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.primary,
   },
   modalRow: {
@@ -1012,12 +1016,14 @@ const createStyles = (theme: Theme) => ({
     borderBottomWidth: 1,
   },
   modalRowText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 15,
     color: theme.colors.textPrimary,
     flex: 1,
     marginRight: theme.spacing[2],
   },
   modalEmpty: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textTertiary,
     textAlign: 'center' as const,

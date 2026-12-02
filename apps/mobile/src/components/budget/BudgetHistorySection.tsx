@@ -7,6 +7,7 @@ import { getIntlLocale } from '@/i18n';
 import type { Budget } from '@budget/shared-types';
 import { GroupedBarChart } from '@/components/charts/GroupedBarChart';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 interface BudgetHistorySectionProps {
   budget: Budget;
@@ -109,16 +110,18 @@ const createStyles = (theme: Theme) => ({
   },
   title: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[2],
   },
   summary: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
     marginBottom: theme.spacing[1],
   },
   subSummary: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.danger,
     marginBottom: theme.spacing[4],

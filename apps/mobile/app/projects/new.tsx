@@ -15,6 +15,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useProjectStore } from '@/stores/projectStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 const PROJECT_COLORS = [
   '#6366F1', '#EF4444', '#F59E0B', '#10B981', '#3B82F6',
@@ -169,6 +170,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[4],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },

@@ -21,6 +21,7 @@ import { GroupErrorState } from './GroupErrorState';
 import { GroupMemberSheet } from './GroupMemberSheet';
 import { GroupOwnerControls } from './GroupOwnerControls';
 import { GroupPaymentInfoCard } from './GroupPaymentInfoCard';
+import { fontFamilies } from '@/theme/typography';
 
 /**
  * Members: add a placeholder name, rename, my payment details, remove, make owner (ABA-650), reset a
@@ -442,6 +443,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[3.5],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },

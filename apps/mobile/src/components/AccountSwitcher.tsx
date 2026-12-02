@@ -20,6 +20,7 @@ import type { AccountType, Currency } from '@budget/shared-types';
 import { SUPPORTED_CURRENCIES, getCurrencySymbol } from '@budget/shared-utils';
 import { useAuthStore } from '@/stores/authStore';
 import { TOP_BAR_HEIGHT, WEB_TOP_BAR_PADDING_X } from '@/components/webLayout.constants';
+import { fontFamilies } from '@/theme/typography';
 
 
 const ACCOUNT_TYPE_ICONS: Record<AccountType, keyof typeof Ionicons.glyphMap> = {
@@ -549,6 +550,7 @@ const createStyles = (theme: Theme) => ({
     marginRight: theme.spacing[1],
   },
   tripBadge: {
+    fontFamily: fontFamilies.regular,
     fontSize: 11,
     color: theme.colors.textSecondary,
     marginTop: theme.spacing[0.5],

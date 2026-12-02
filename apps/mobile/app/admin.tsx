@@ -7,6 +7,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { api } from '@/services/api';
 import { getIntlLocale } from '@/i18n';
 import type { AdminDashboardResponse, AdminUserUsageItem, SubscriptionTier } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -312,12 +313,12 @@ const createStyles = (theme: Theme) => ({
   scrollView: { flex: 1 },
   content: { padding: 16, paddingBottom: 40 },
   centered: { flex: 1, alignItems: 'center' as const, justifyContent: 'center' as const, padding: 32 },
-  errorText: { fontSize: 16, color: theme.colors.danger, marginTop: 12, textAlign: 'center' as const },
+  errorText: { fontFamily: fontFamilies.regular, fontSize: 16, color: theme.colors.danger, marginTop: 12, textAlign: 'center' as const },
 
   section: { marginBottom: 24 },
   sectionTitle: {
     fontSize: 15,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textSecondary,
     marginBottom: 8,
     textTransform: 'uppercase' as const,
@@ -352,10 +353,11 @@ const createStyles = (theme: Theme) => ({
   },
   statValue: {
     fontSize: 20,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
   },
   statLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 11,
     color: theme.colors.textSecondary,
     marginTop: 2,
@@ -381,7 +383,7 @@ const createStyles = (theme: Theme) => ({
   tierBadgeText: {
     fontSize: 14,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
 
   // AI Usage summary
@@ -394,20 +396,22 @@ const createStyles = (theme: Theme) => ({
   },
   usageStatValueLarge: {
     fontSize: 28,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.success,
   },
   usageStatValue: {
     fontSize: 20,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
   },
   usageStatLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textSecondary,
     marginTop: 2,
   },
   noUsageText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textTertiary,
     textAlign: 'center' as const,
@@ -430,7 +434,7 @@ const createStyles = (theme: Theme) => ({
   },
   userAvatarText: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.primary,
   },
   userInfo: {
@@ -438,10 +442,11 @@ const createStyles = (theme: Theme) => ({
   },
   userName: {
     fontSize: 15,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   userEmail: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textSecondary,
   },
@@ -455,7 +460,7 @@ const createStyles = (theme: Theme) => ({
   },
   userTierText: {
     fontSize: 10,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
 
   // Usage bar
@@ -478,7 +483,7 @@ const createStyles = (theme: Theme) => ({
   },
   userCostUsd: {
     fontSize: 13,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.success,
     minWidth: 60,
     textAlign: 'right' as const,
@@ -497,6 +502,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
   },
   featureChipText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 11,
     color: theme.colors.textSecondary,
   },

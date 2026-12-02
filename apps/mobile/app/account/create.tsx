@@ -17,6 +17,7 @@ import type { AccountType, Currency } from '@budget/shared-types';
 import { SUPPORTED_CURRENCIES } from '@budget/shared-utils';
 import { KeyboardAwareScreen } from '@/components/KeyboardAwareScreen';
 import { PaneChildWidth } from '@/components/PaneChildWidth';
+import { fontFamilies } from '@/theme/typography';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -166,6 +167,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surface,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[3.5],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     borderWidth: 1,
@@ -194,7 +196,7 @@ const createStyles = (theme: Theme) => ({
   },
   typeLabel: {
     fontSize: 12,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     color: theme.colors.textTertiary,
   },
   typeLabelActive: {

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { RecurringPeriod } from '@budget/shared-types';
 import { useStyles, useTheme, type Theme } from '@/theme';
 import type { RecurringExpenseFieldsState } from '@/hooks/useRecurringExpenseFields';
+import { fontFamilies } from '@/theme/typography';
 
 const PERIODS: RecurringPeriod[] = ['weekly', 'monthly', 'yearly'];
 
@@ -69,6 +70,7 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[2],
   },
   toggleLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },
@@ -93,6 +95,7 @@ const createStyles = (theme: Theme) => ({
     borderColor: theme.colors.primary,
   },
   periodChipText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
     textAlign: 'center' as const,

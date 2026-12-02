@@ -10,6 +10,7 @@ import { lineTotal, parsePriceInput } from '@/features/shopping-list/listTotals'
 import { priceTagToFields } from '@/features/shopping-list/priceTag';
 import { usePriceTagScan, type PriceTagSource } from '@/features/shopping-list/usePriceTagScan';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 /** Which sheet is open: a new item, or an existing one. null hides it. */
 export type ItemEditState =
@@ -332,7 +333,7 @@ const createStyles = (theme: Theme) => ({
     borderRadius: theme.borderRadius.lg,
     backgroundColor: theme.colors.surfaceSecondary,
   },
-  cancelText: { fontSize: 16, fontWeight: '600' as const, color: theme.colors.textPrimary },
+  cancelText: { fontSize: 16, fontFamily: fontFamilies.semiBold, color: theme.colors.textPrimary },
   saveBtn: {
     flex: 1,
     alignItems: 'center' as const,
@@ -342,5 +343,5 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.primary,
   },
   saveBtnDisabled: { opacity: 0.5 },
-  saveText: { fontSize: 16, fontWeight: '600' as const, color: theme.colors.textInverse },
+  saveText: { fontSize: 16, fontFamily: fontFamilies.semiBold, color: theme.colors.textInverse },
 });

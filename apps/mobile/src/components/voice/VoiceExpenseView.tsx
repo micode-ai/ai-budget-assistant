@@ -27,6 +27,7 @@ import { getCategoryDisplayName } from '@/utils/categoryDisplayName';
 import { CreateCategoryModal } from '@/components/CreateCategoryModal';
 import { captureCurrentLocation, type CapturedLocation } from '@/services/locationCapture';
 import { trackAction } from '@/services/telemetry';
+import { fontFamilies } from '@/theme/typography';
 
 interface VoiceExpenseViewProps {
   /**
@@ -465,9 +466,10 @@ const createStyles = (theme: Theme) => ({
   instructionText: {
     fontSize: 18,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   exampleText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textTertiary,
     marginTop: theme.spacing[2],
@@ -490,6 +492,7 @@ const createStyles = (theme: Theme) => ({
     padding: theme.spacing[3],
   },
   cancelButtonText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textSecondary,
   },
@@ -498,6 +501,7 @@ const createStyles = (theme: Theme) => ({
     padding: theme.spacing[6],
   },
   processingText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textSecondary,
     marginTop: theme.spacing[4],
@@ -510,11 +514,13 @@ const createStyles = (theme: Theme) => ({
     width: '100%' as const,
   },
   transcriptionLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textTertiary,
     marginBottom: theme.spacing[1],
   },
   transcriptionText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     fontStyle: 'italic' as const,
@@ -525,7 +531,7 @@ const createStyles = (theme: Theme) => ({
   },
   confirmTitle: {
     fontSize: 24,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[6],
     textAlign: 'center' as const,
@@ -561,13 +567,13 @@ const createStyles = (theme: Theme) => ({
   },
   currencyText: {
     fontSize: 24,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   amountInput: {
     flex: 1,
     fontSize: 32,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     backgroundColor: theme.colors.surface,
     borderRadius: theme.borderRadius.lg,
@@ -592,11 +598,12 @@ const createStyles = (theme: Theme) => ({
   },
   pickerSymbol: {
     fontSize: 18,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
     width: 30,
   },
   pickerLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     flex: 1,
@@ -605,6 +612,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surface,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[3],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },
@@ -625,6 +633,7 @@ const createStyles = (theme: Theme) => ({
     justifyContent: 'center' as const,
   },
   categoryChipText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
     textAlign: 'center' as const,
@@ -647,6 +656,7 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[1.5],
   },
   confidenceText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textSecondary,
   },
@@ -675,6 +685,7 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[1.5],
   },
   retryButtonText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textSecondary,
   },

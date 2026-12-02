@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import type { Expense } from '@budget/shared-types';
 import { useTheme } from '@/theme';
 import { groupTransactionMark } from '@/features/groups/groupBudgetMirror';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   item: Expense;
@@ -146,17 +147,20 @@ const styles = StyleSheet.create({
   },
   description: {
     fontSize: 15,
-    fontWeight: '500',
+    fontFamily: fontFamilies.medium,
     marginBottom: 2,
   },
   merchant: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     marginTop: 1,
   },
   date: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
   },
   sourceBadge: {
+    fontFamily: fontFamilies.regular,
     fontSize: 11,
     marginTop: 1,
     textTransform: 'uppercase',
@@ -169,11 +173,11 @@ const styles = StyleSheet.create({
   },
   receivableBadge: {
     fontSize: 11,
-    fontWeight: '600',
+    fontFamily: fontFamilies.semiBold,
     textTransform: 'uppercase',
   },
   amount: {
     fontSize: 15,
-    fontWeight: '600',
+    fontFamily: fontFamilies.semiBold,
   },
 });

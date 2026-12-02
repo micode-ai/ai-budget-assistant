@@ -8,6 +8,7 @@ import { formatCurrency } from '@budget/shared-utils';
 import { useFamilyFeedStore } from '@/stores/familyFeedStore';
 import { useAccountStore } from '@/stores/accountStore';
 import type { FeedGroup } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 // Color + icon per event type — makes each bubble self-explanatory at a glance
 const TYPE_META: Record<string, { color: string; icon: React.ComponentProps<typeof Ionicons>['name'] }> = {
@@ -172,7 +173,7 @@ const s = StyleSheet.create({
   },
   initial: {
     fontSize: 19,
-    fontWeight: '700',
+    fontFamily: fontFamilies.bold,
   },
   badge: {
     position: 'absolute',
@@ -189,21 +190,21 @@ const s = StyleSheet.create({
   },
   name: {
     fontSize: 11,
-    fontWeight: '600',
+    fontFamily: fontFamilies.semiBold,
     marginTop: 6,
     textAlign: 'center',
     width: 70,
   },
   amount: {
     fontSize: 10,
-    fontWeight: '700',
+    fontFamily: fontFamilies.bold,
     marginTop: 2,
     textAlign: 'center',
     width: 70,
   },
   typeLabel: {
     fontSize: 9,
-    fontWeight: '500',
+    fontFamily: fontFamilies.medium,
     marginTop: 1,
     textAlign: 'center',
     width: 70,
@@ -229,15 +230,17 @@ const createStyles = (theme: Theme) =>
     },
     title: {
       fontSize: 16,
-      fontWeight: '700',
+      fontFamily: fontFamilies.bold,
     },
     showAll: {
+      fontFamily: fontFamilies.regular,
       fontSize: 14,
     },
     scroll: {
       paddingRight: 4,
     },
     empty: {
+      fontFamily: fontFamilies.regular,
       fontSize: 14,
       textAlign: 'center',
       paddingVertical: 8,

@@ -12,6 +12,7 @@ import type { SavingsGoal, GoalStatus, GoalContribution } from '@budget/shared-t
 import { GoalAddFundsModal } from '@/components/goals/GoalAddFundsModal';
 import { GoalAIPlan } from '@/components/goals/GoalAIPlan';
 import { GoalProgressSection } from '@/components/goals/GoalProgressSection';
+import { fontFamilies } from '@/theme/typography';
 
 interface ProgressData {
   goal: SavingsGoal;
@@ -284,6 +285,7 @@ const createStyles = (theme: Theme) => ({
     padding: theme.spacing[6],
   },
   notFoundText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 18,
     color: theme.colors.textTertiary,
     marginTop: theme.spacing[4],
@@ -298,7 +300,7 @@ const createStyles = (theme: Theme) => ({
   backButtonText: {
     color: theme.colors.textInverse,
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   scrollContent: {
     padding: theme.spacing[4],
@@ -319,7 +321,7 @@ const createStyles = (theme: Theme) => ({
   },
   goalName: {
     fontSize: 22,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     flex: 1,
     marginRight: theme.spacing[3],
@@ -331,7 +333,7 @@ const createStyles = (theme: Theme) => ({
   },
   statusText: {
     fontSize: 12,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   headerAmounts: {
     flexDirection: 'row' as const,
@@ -340,10 +342,11 @@ const createStyles = (theme: Theme) => ({
   },
   headerCurrentAmount: {
     fontSize: 28,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
   },
   headerTargetAmount: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textTertiary,
   },
@@ -372,7 +375,7 @@ const createStyles = (theme: Theme) => ({
   },
   deleteButtonText: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.danger,
   },
   contributionsCard: {
@@ -390,7 +393,7 @@ const createStyles = (theme: Theme) => ({
   },
   contributionTitle: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   contributionEmpty: {
@@ -411,7 +414,7 @@ const createStyles = (theme: Theme) => ({
   },
   contributionAmount: {
     fontSize: 15,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.success,
   },
   contributionNote: {

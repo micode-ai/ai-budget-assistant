@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { getIntlLocale } from '@/i18n';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { SavingsGoal, GoalCheckpoint, GoalCategoryLimit } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 interface GoalAIPlanProps {
   goal: SavingsGoal;
@@ -231,13 +232,13 @@ const createStyles = (theme: Theme) => ({
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[4],
   },
   subsectionTitle: {
     fontSize: 15,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textSecondary,
     marginBottom: theme.spacing[3],
     marginTop: theme.spacing[4],
@@ -249,7 +250,7 @@ const createStyles = (theme: Theme) => ({
   },
   feasibilityText: {
     fontSize: 12,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   contributionRow: {
     flexDirection: 'row' as const,
@@ -270,7 +271,7 @@ const createStyles = (theme: Theme) => ({
   },
   contributionAmount: {
     fontSize: 20,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
   },
   contributionCurrency: {
@@ -284,6 +285,7 @@ const createStyles = (theme: Theme) => ({
     padding: theme.spacing[4],
   },
   summaryText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     lineHeight: 20,
     color: theme.colors.textSecondary,
@@ -319,7 +321,7 @@ const createStyles = (theme: Theme) => ({
   },
   checkpointLabel: {
     fontSize: 14,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[1],
   },
@@ -349,7 +351,7 @@ const createStyles = (theme: Theme) => ({
   tableHeaderText: {
     fontSize: 11,
     color: theme.colors.textTertiary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   tableRow: {
     flexDirection: 'row' as const,
@@ -369,6 +371,7 @@ const createStyles = (theme: Theme) => ({
     textAlign: 'right' as const,
   },
   tableCellText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textPrimary,
   },
@@ -388,7 +391,7 @@ const createStyles = (theme: Theme) => ({
   },
   regenerateButtonText: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.primary,
   },
 });

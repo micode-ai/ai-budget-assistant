@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme';
 import type { MyInvitation } from '@/services/accounts.api';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   invitation: MyInvitation;
@@ -42,8 +43,8 @@ export function InvitationCard({ invitation, onAccept, onDecline }: Props) {
 
 const styles = StyleSheet.create({
   card: { borderRadius: 12, borderWidth: 1, padding: 16, marginBottom: 12 },
-  title: { fontSize: 15, fontWeight: '600', marginBottom: 4 },
-  subtitle: { fontSize: 13, marginBottom: 12 },
+  title: { fontSize: 15, fontFamily: fontFamilies.semiBold, marginBottom: 4 },
+  subtitle: { fontFamily: fontFamilies.regular, fontSize: 13, marginBottom: 12 },
   actions: { flexDirection: 'row', gap: 10 },
   button: { flex: 1, paddingVertical: 10, borderRadius: 8, alignItems: 'center' },
   declineButton: { borderWidth: 1 },

@@ -13,6 +13,7 @@ import { BudgetHistorySection } from '@/components/budget/BudgetHistorySection';
 import { useFinancialMonth } from '@/hooks/useFinancialMonth';
 import { isCurrentBudgetPeriod, stepBudgetPeriod } from '@/features/budgets/periodNav';
 import type { Budget } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 export interface BudgetDetailViewProps {
   /** Resolved and guaranteed non-null by the route before this renders. */
@@ -364,7 +365,7 @@ const createStyles = (theme: Theme) => ({
   },
   budgetName: {
     fontSize: 22,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     flex: 1,
   },
@@ -379,7 +380,7 @@ const createStyles = (theme: Theme) => ({
   },
   statusText: {
     fontSize: 12,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.primary,
   },
   statusTextOver: {
@@ -400,10 +401,11 @@ const createStyles = (theme: Theme) => ({
   },
   spentAmount: {
     fontSize: 28,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
   },
   totalAmount: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textTertiary,
   },
@@ -425,7 +427,7 @@ const createStyles = (theme: Theme) => ({
   },
   percentText: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textSecondary,
     width: 45,
     textAlign: 'right' as const,
@@ -434,7 +436,7 @@ const createStyles = (theme: Theme) => ({
     fontSize: 15,
     color: theme.colors.primary,
     marginTop: theme.spacing[3],
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   breakdownCard: {
     backgroundColor: theme.colors.surface,
@@ -445,7 +447,7 @@ const createStyles = (theme: Theme) => ({
   },
   breakdownTitle: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[4],
   },
@@ -474,10 +476,11 @@ const createStyles = (theme: Theme) => ({
   breakdownCatName: {
     flex: 1,
     fontSize: 14,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     color: theme.colors.textPrimary,
   },
   breakdownCatAmount: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
   },
@@ -507,13 +510,14 @@ const createStyles = (theme: Theme) => ({
     borderBottomColor: theme.colors.divider,
   },
   detailLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textTertiary,
   },
   detailValue: {
     fontSize: 16,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   actionsContainer: {
     marginTop: theme.spacing[2],

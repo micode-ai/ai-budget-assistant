@@ -15,6 +15,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useReferralStore } from '@/stores/referralStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { ReferralListItemDto } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 export default function ReferralScreen() {
   const { t } = useTranslation();
@@ -261,7 +262,7 @@ const createStyles = (theme: Theme) => ({
   },
   codeLabel: {
     fontSize: 13,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textSecondary,
     textTransform: 'uppercase' as const,
     letterSpacing: 0.5,
@@ -269,7 +270,7 @@ const createStyles = (theme: Theme) => ({
   },
   codeValue: {
     fontSize: 28,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     letterSpacing: 4,
     marginBottom: 16,
@@ -290,7 +291,7 @@ const createStyles = (theme: Theme) => ({
   },
   copyButtonText: {
     fontSize: 14,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.primary,
   },
   shareButton: {
@@ -304,7 +305,7 @@ const createStyles = (theme: Theme) => ({
   },
   shareButtonText: {
     fontSize: 14,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textInverse,
   },
 
@@ -322,11 +323,12 @@ const createStyles = (theme: Theme) => ({
   },
   statValue: {
     fontSize: 22,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     marginBottom: 2,
   },
   statLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textSecondary,
     textAlign: 'center' as const,
@@ -360,13 +362,14 @@ const createStyles = (theme: Theme) => ({
     flex: 1,
   },
   bonusTitle: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
     marginBottom: 2,
   },
   bonusValue: {
     fontSize: 18,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.primary,
   },
 
@@ -385,13 +388,13 @@ const createStyles = (theme: Theme) => ({
   },
   milestoneTitle: {
     fontSize: 14,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   milestoneReward: {
     fontSize: 13,
     color: theme.colors.primary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   milestoneProgress: {
     flexDirection: 'row' as const,
@@ -399,6 +402,7 @@ const createStyles = (theme: Theme) => ({
     marginBottom: 6,
   },
   milestoneCount: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textSecondary,
   },
@@ -428,7 +432,7 @@ const createStyles = (theme: Theme) => ({
   },
   howItWorksTitle: {
     fontSize: 15,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   howItWorksStep: {
@@ -444,12 +448,13 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.primary + '20',
     color: theme.colors.primary,
     fontSize: 12,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     textAlign: 'center' as const,
     lineHeight: 22,
   },
   howItWorksText: {
     flex: 1,
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
     lineHeight: 18,
@@ -458,7 +463,7 @@ const createStyles = (theme: Theme) => ({
   // Section title
   sectionTitle: {
     fontSize: 15,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textSecondary,
     textTransform: 'uppercase' as const,
     letterSpacing: 0.5,
@@ -493,11 +498,12 @@ const createStyles = (theme: Theme) => ({
   },
   referralName: {
     fontSize: 15,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     color: theme.colors.textPrimary,
     marginBottom: 2,
   },
   referralDate: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textSecondary,
   },
@@ -508,7 +514,7 @@ const createStyles = (theme: Theme) => ({
   },
   statusText: {
     fontSize: 12,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
 
   // Empty state
@@ -519,10 +525,11 @@ const createStyles = (theme: Theme) => ({
   },
   emptyTitle: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   emptySubtitle: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
     textAlign: 'center' as const,

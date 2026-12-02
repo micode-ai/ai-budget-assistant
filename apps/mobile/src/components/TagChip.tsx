@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { fontFamilies } from '@/theme/typography';
 
 interface TagChipProps {
   name: string;
@@ -71,7 +72,7 @@ const styles = StyleSheet.create({
   },
   text: {
     fontSize: 14,
-    fontWeight: '500',
+    fontFamily: fontFamilies.medium,
   },
   textSmall: {
     fontSize: 12,

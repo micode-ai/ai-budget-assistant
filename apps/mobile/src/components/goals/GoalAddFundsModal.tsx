@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAvoidingScreen as KeyboardAvoidingView } from '@/components/KeyboardAvoidingScreen';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 interface GoalAddFundsModalProps {
   visible: boolean;
@@ -145,18 +146,19 @@ const createStyles = (theme: Theme) => ({
   },
   title: {
     fontSize: 20,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[1],
   },
   subtitle: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textTertiary,
     marginBottom: theme.spacing[5],
   },
   amountInput: {
     fontSize: 32,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     textAlign: 'center' as const,
     paddingVertical: theme.spacing[4],
@@ -166,6 +168,7 @@ const createStyles = (theme: Theme) => ({
     marginBottom: theme.spacing[3],
   },
   currentInfo: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textTertiary,
     textAlign: 'center' as const,
@@ -185,7 +188,7 @@ const createStyles = (theme: Theme) => ({
   },
   cancelText: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textSecondary,
   },
   confirmButton: {
@@ -200,7 +203,7 @@ const createStyles = (theme: Theme) => ({
   },
   confirmText: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.onSemantic,
   },
 });

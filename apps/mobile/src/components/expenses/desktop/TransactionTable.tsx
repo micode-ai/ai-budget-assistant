@@ -12,6 +12,7 @@ import { computeHeaderCheckState } from '@/features/expenses/desktopSelection';
 import { resolveNextFocusedRow } from '@/features/expenses/rowKeyboardNav';
 import { useDesktopShortcut } from '@/hooks/useDesktopShortcuts';
 import { categoryLabel } from '@/utils/entityLabel';
+import { fontFamilies } from '@/theme/typography';
 
 const TABLE_MIN_WIDTH = 940;
 
@@ -618,7 +619,7 @@ function SortButton({
         margin: 0,
         padding: '2px 4px',
         font: 'inherit',
-        fontWeight: 600,
+        fontFamily: fontFamilies.semiBold,
         fontSize: 12,
         textTransform: 'uppercase',
         letterSpacing: 0.4,
@@ -630,7 +631,7 @@ function SortButton({
       }}
     >
       <span>{label}</span>
-      {active ? <span aria-hidden="true" style={{ fontSize: 10 }}>{direction === 'asc' ? '▲' : '▼'}</span> : null}
+      {active ? <span aria-hidden="true" style={{ fontFamily: fontFamilies.regular, fontSize: 10 }}>{direction === 'asc' ? '▲' : '▼'}</span> : null}
     </button>
   );
 }

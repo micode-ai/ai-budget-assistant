@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text } from 'react-native';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 interface StoryCalloutProps {
   title?: string;
@@ -71,6 +72,7 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[3],
   },
   icon: {
+    fontFamily: fontFamilies.regular,
     fontSize: 28,
     lineHeight: 34,
   },

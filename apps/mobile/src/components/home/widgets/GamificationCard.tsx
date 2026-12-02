@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import type { HomeWidgetContext } from '../HomeWidgetContext';
+import { fontFamilies } from '@/theme/typography';
 
 export function GamificationCard({ ctx }: { ctx: HomeWidgetContext }) {
   const { t } = useTranslation();
@@ -103,7 +104,7 @@ const createStyles = (theme: Theme) => ({
   levelBadgeText: {
     color: '#FFFFFF',
     fontSize: 14,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
   gamificationItemTitle: {
     ...theme.textStyles.bodySmMedium,
@@ -129,6 +130,7 @@ const createStyles = (theme: Theme) => ({
     borderRadius: 1.5,
   },
   streakEmoji: {
+    fontFamily: fontFamilies.regular,
     fontSize: 24,
   },
   gamificationLink: {

@@ -13,6 +13,7 @@ import { api } from '@/services/api';
 import { showAlert } from '@/utils/alert';
 import { useAccountStore } from '@/stores/accountStore';
 import { storedCategoryLabel } from '@/features/categories/storedCategoryLabel';
+import { fontFamilies } from '@/theme/typography';
 
 /** Same bound the API enforces (`manualPreviousMonthly` > 0 and <= 10,000,000). */
 const MAX_MANUAL_PREVIOUS = 10_000_000;
@@ -295,6 +296,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surface,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[3.5],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     borderWidth: 1,

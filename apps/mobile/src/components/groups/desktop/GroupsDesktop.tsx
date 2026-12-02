@@ -16,6 +16,7 @@ import { useConnectivity } from '@/hooks/useConnectivity';
 import { GroupErrorState } from '../GroupErrorState';
 import { GroupsDesktopDialogs, type GroupsDialog } from './GroupsDesktopDialogs';
 import type { GroupSummary } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   /** Set by the `/groups/new` and `/groups/join` routes: open that dialog over the list. */
@@ -534,6 +535,7 @@ const createStyles = (theme: Theme) => ({
     justifyContent: 'center' as const,
   },
   emoji: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
   },
   name: {

@@ -14,6 +14,7 @@ import { PaneChildWidth } from '@/components/PaneChildWidth';
 import { FinancialMonthSheet } from '@/components/account/FinancialMonthSheet';
 import { MembersSection } from '@/components/account/MembersSection';
 import { TripActionsCard, TripArchiveButton } from '@/components/account/TripSection';
+import { fontFamilies } from '@/theme/typography';
 
 const MEMBER_VISIBLE_TYPES: string[] = ['shared', 'business', 'investment', 'trip'];
 
@@ -385,6 +386,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.md,
     padding: theme.spacing[2.5],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },

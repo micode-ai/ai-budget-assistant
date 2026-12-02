@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { Vehicle, VehicleCostKind } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 const KINDS: VehicleCostKind[] = ['fuel', 'service', 'insurance', 'parking', 'tax', 'other'];
 
@@ -110,5 +111,5 @@ const createStyles = (theme: Theme) => ({
     marginTop: theme.spacing[2],
   },
   confirmDisabled: { opacity: 0.6 },
-  confirmText: { fontSize: 16, fontWeight: '600' as const, color: theme.colors.textInverse },
+  confirmText: { fontSize: 16, fontFamily: fontFamilies.semiBold, color: theme.colors.textInverse },
 });

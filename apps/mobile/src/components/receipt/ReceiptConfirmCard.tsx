@@ -13,6 +13,7 @@ import CategorySplitChips from '@/components/receipt/CategorySplitChips';
 import ReceiptItemsEditor, { type ReceiptLineChildren } from '@/components/receipt/ReceiptItemsEditor';
 import { ReceiptImageViewer } from '@/components/receipt/ReceiptImageViewer';
 import type { ReceiptItem, ScannedReceipt } from '@/features/receipt/useReceiptScanner';
+import { fontFamilies } from '@/theme/typography';
 
 type EditableItemFields = Pick<ReceiptItem, 'description' | 'quantity' | 'unitPrice' | 'totalPrice'>;
 
@@ -285,7 +286,7 @@ const createStyles = (theme: Theme) => ({
   },
   confirmTitle: {
     fontSize: 24,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[4],
   },
@@ -313,22 +314,24 @@ const createStyles = (theme: Theme) => ({
     borderBottomColor: theme.colors.border,
   },
   expenseLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
   },
   expenseAmount: {
     fontSize: 24,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
   },
   expenseValue: {
     fontSize: 16,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     maxWidth: '60%' as const,
     textAlign: 'right' as const,
   },
   splitDroppedNote: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textTertiary,
     fontStyle: 'italic' as const,
@@ -344,6 +347,7 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[1.5],
   },
   confidenceText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textSecondary,
   },
@@ -355,6 +359,7 @@ const createStyles = (theme: Theme) => ({
     paddingHorizontal: theme.spacing[2],
   },
   saveImageText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },
@@ -402,6 +407,7 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[1.5],
   },
   retryButtonText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
   },
@@ -419,6 +425,7 @@ const createStyles = (theme: Theme) => ({
   },
   partsWarningText: {
     flex: 1,
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textPrimary,
   },

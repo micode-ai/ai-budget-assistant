@@ -26,6 +26,7 @@ import type {
   DealSuggestion,
 } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 export default function ShoppingListScreen() {
   const { t } = useTranslation();
@@ -932,7 +933,7 @@ const createStyles = (theme: Theme) => ({
   compareBtnDisabled: { opacity: 0.45 },
   compareBtnText: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textInverse,
     flexShrink: 1,
   },

@@ -8,6 +8,7 @@ import type { Income } from '@budget/shared-types';
 import { useTheme } from '@/theme';
 import { useTranslation } from 'react-i18next';
 import { groupTransactionMark } from '@/features/groups/groupBudgetMirror';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   item: Income;
@@ -68,21 +69,22 @@ const styles = StyleSheet.create({
   },
   description: {
     fontSize: 15,
-    fontWeight: '500',
+    fontFamily: fontFamilies.medium,
     marginBottom: 2,
   },
   date: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
   },
   badge: {
     fontSize: 11,
-    fontWeight: '600',
+    fontFamily: fontFamilies.semiBold,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     marginTop: 2,
   },
   amount: {
     fontSize: 15,
-    fontWeight: '600',
+    fontFamily: fontFamilies.semiBold,
   },
 });

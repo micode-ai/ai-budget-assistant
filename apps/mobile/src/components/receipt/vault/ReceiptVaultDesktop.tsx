@@ -10,6 +10,7 @@ import { ReceiptThumb } from './ReceiptThumb';
 import { ReceiptPdfPreview } from './ReceiptPdfPreview';
 import { ReceiptVaultFilters } from './ReceiptVaultFilters';
 import { ReceiptVaultStates } from './ReceiptVaultStates';
+import { fontFamilies } from '@/theme/typography';
 
 /** Desktop web (>=1024): dense table on the left, preview pane on the right. */
 export function ReceiptVaultDesktop({ vault }: { vault: ReturnType<typeof useReceiptVault> }) {
@@ -102,12 +103,12 @@ const createStyles = (theme: Theme) => ({
     borderBottomColor: theme.colors.borderLight,
   },
   rowSelected: { backgroundColor: theme.colors.primaryLight },
-  th: { color: theme.colors.textTertiary, fontSize: 12, fontWeight: '600' as const },
-  td: { color: theme.colors.textPrimary, fontSize: 14 },
+  th: { color: theme.colors.textTertiary, fontSize: 12, fontFamily: fontFamilies.semiBold },
+  td: { color: theme.colors.textPrimary, fontFamily: fontFamilies.regular, fontSize: 14 },
   cDate: { width: 110 },
   cName: { flex: 1 },
   cAmount: { width: 120, textAlign: 'right' as const },
-  count: { color: theme.colors.textTertiary, fontSize: 12, padding: theme.spacing[3] },
+  count: { color: theme.colors.textTertiary, fontFamily: fontFamilies.regular, fontSize: 12, padding: theme.spacing[3] },
   preview: { width: 360, gap: theme.spacing[3] },
   previewImg: { width: '100%' as const, height: 480, borderRadius: 12, borderWidth: 1, borderColor: theme.colors.borderLight },
   open: { backgroundColor: theme.colors.primary, borderRadius: 8, paddingVertical: theme.spacing[3], alignItems: 'center' as const },

@@ -16,6 +16,7 @@ import { EmergencyRunwayCard } from '@/components/widgets/EmergencyRunwayCard';
 import { useGoalStore } from '@/stores/goalStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { SavingsGoal, GoalStatus } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 export default function GoalsScreen() {
   const { t } = useTranslation();
@@ -354,10 +355,11 @@ const createStyles = (theme: Theme) => ({
   },
   currentAmount: {
     fontSize: 20,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
   },
   targetAmount: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textTertiary,
   },

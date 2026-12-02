@@ -2,6 +2,7 @@ import React, { Component, type ErrorInfo, type ReactNode } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { reportClientError } from '@/services/clientErrors';
 import { shortErrorMessage } from '@/services/clientErrorReport';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   children: ReactNode;
@@ -65,17 +66,19 @@ const styles = StyleSheet.create({
     padding: 32,
   },
   emoji: {
+    fontFamily: fontFamilies.regular,
     fontSize: 48,
     marginBottom: 16,
     color: '#F39237',
   },
   title: {
     fontSize: 22,
-    fontWeight: '700',
+    fontFamily: fontFamilies.bold,
     color: '#F8FAFC',
     marginBottom: 8,
   },
   subtitle: {
+    fontFamily: fontFamilies.regular,
     fontSize: 15,
     color: '#94A3B8',
     textAlign: 'center',
@@ -85,6 +88,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   detail: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: '#7C8BA1',
     textAlign: 'center',
@@ -98,7 +102,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     fontSize: 16,
-    fontWeight: '600',
+    fontFamily: fontFamilies.semiBold,
     color: '#0F172A',
   },
 });

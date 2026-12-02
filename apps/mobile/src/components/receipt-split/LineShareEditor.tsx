@@ -13,6 +13,7 @@ import {
   payerBpFrom,
   type ItemShares,
 } from '@/components/split/itemShares';
+import { fontFamilies } from '@/theme/typography';
 
 export interface LineShareClaimant {
   id: string;
@@ -177,8 +178,8 @@ const createStyles = (theme: Theme) => ({
     borderColor: theme.colors.border,
   },
   header: { flexDirection: 'row' as const, alignItems: 'center' as const, marginBottom: 10 },
-  title: { flex: 1, fontSize: 14, fontWeight: '600' as const, color: theme.colors.textPrimary },
-  price: { fontSize: 14, color: theme.colors.textSecondary, marginLeft: 8 },
+  title: { flex: 1, fontSize: 14, fontFamily: fontFamilies.semiBold, color: theme.colors.textPrimary },
+  price: { fontFamily: fontFamilies.regular, fontSize: 14, color: theme.colors.textSecondary, marginLeft: 8 },
   toggleRow: {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
@@ -192,17 +193,17 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.background,
   },
   toggleActive: { backgroundColor: theme.colors.primary },
-  toggleText: { fontSize: 13, color: theme.colors.textSecondary },
+  toggleText: { fontFamily: fontFamilies.regular, fontSize: 13, color: theme.colors.textSecondary },
   toggleTextActive: { color: theme.colors.textInverse, fontWeight: '600' as const },
   resetBtn: { marginLeft: 'auto' as const, paddingHorizontal: 10, paddingVertical: 6 },
-  resetText: { fontSize: 13, color: theme.colors.textLink },
+  resetText: { fontFamily: fontFamilies.regular, fontSize: 13, color: theme.colors.textLink },
   row: {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
     paddingVertical: 6,
     gap: 8,
   },
-  name: { flex: 1, fontSize: 14, color: theme.colors.textPrimary },
+  name: { flex: 1, fontFamily: fontFamilies.regular, fontSize: 14, color: theme.colors.textPrimary },
   input: {
     width: 78,
     paddingHorizontal: 10,
@@ -212,11 +213,13 @@ const createStyles = (theme: Theme) => ({
     borderColor: theme.colors.border,
     color: theme.colors.textPrimary,
     textAlign: 'right' as const,
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
   },
   counterpart: {
     width: 82,
     textAlign: 'right' as const,
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
   },
@@ -227,6 +230,6 @@ const createStyles = (theme: Theme) => ({
     paddingTop: 10,
   },
   payerName: { fontWeight: '600' as const },
-  payerValue: { width: 78, textAlign: 'right' as const, fontSize: 14, color: theme.colors.textPrimary },
-  error: { marginTop: 8, fontSize: 13, color: theme.colors.danger },
+  payerValue: { width: 78, textAlign: 'right' as const, fontFamily: fontFamilies.regular, fontSize: 14, color: theme.colors.textPrimary },
+  error: { marginTop: 8, fontFamily: fontFamilies.regular, fontSize: 13, color: theme.colors.danger },
 });

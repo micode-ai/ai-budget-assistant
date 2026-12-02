@@ -6,6 +6,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { MAX_MEMBER_NAME_LENGTH } from '@/features/groups/groupSplit';
 import type { GroupMember } from '@budget/shared-types';
 import { GroupButton } from './GroupButton';
+import { fontFamilies } from '@/theme/typography';
 
 /** Only one instance is ever mounted (`GroupMembersView` renders a single sheet). */
 const TITLE_ID = 'group-member-sheet-title';
@@ -208,6 +209,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[3.5],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },

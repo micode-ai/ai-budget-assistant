@@ -6,6 +6,7 @@ import { formatCurrency } from '@budget/shared-utils';
 import { InteractiveDonutChart } from '@/components/interactive-charts';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { CategoryDrillBreadcrumb } from '../CategoryDrillBreadcrumb';
+import { fontFamilies } from '@/theme/typography';
 
 /**
  * One normalised row for the generic desktop breakdown card. `CategoryBreakdown`,
@@ -389,7 +390,7 @@ const createStyles = (theme: Theme) => ({
   },
   deltaChipText: {
     fontSize: 11,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     lineHeight: 14,
   },
   budgetBar: {

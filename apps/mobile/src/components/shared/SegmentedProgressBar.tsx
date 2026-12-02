@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import type { BudgetCategoryProgress, Currency } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   /** Per-category breakdown. A budget with 0 or 1 allocation renders as the
@@ -102,6 +103,7 @@ export function SegmentedProgressBar({
                         whiteSpace: 'nowrap',
                         backgroundColor: theme.colors.textPrimary,
                         color: theme.colors.background,
+                        fontFamily: fontFamilies.regular,
                         fontSize: 12,
                         zIndex: 10,
                         pointerEvents: 'none',

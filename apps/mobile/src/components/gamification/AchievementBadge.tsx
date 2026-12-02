@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { useStyles, type Theme } from '@/theme';
 import { useTranslation } from 'react-i18next';
+import { fontFamilies } from '@/theme/typography';
 
 const GOLD_ACCENT = '#F5A623';
 
@@ -94,6 +95,7 @@ const createStyles = (theme: Theme) => {
       borderWidth: 1.5,
     },
     icon: {
+      fontFamily: fontFamilies.regular,
       fontSize: 24,
       lineHeight: 30,
     },

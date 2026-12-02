@@ -23,6 +23,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { useSubscriptionStore } from '@/stores/subscriptionStore';
 import { AiUsageBadge } from '@/components/AiUsageBadge';
 import { getIntlLocale } from '@/i18n';
+import { fontFamilies } from '@/theme/typography';
 
 export default function ReceiptIncomeScreen() {
   const { t } = useTranslation();
@@ -302,10 +303,11 @@ const createStyles = (theme: Theme) => ({
     fontSize: 18,
     color: theme.colors.textPrimary,
     marginTop: theme.spacing[6],
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     textAlign: 'center' as const,
   },
   exampleText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textTertiary,
     marginTop: theme.spacing[2],
@@ -318,6 +320,7 @@ const createStyles = (theme: Theme) => ({
     borderWidth: 1,
     borderColor: theme.colors.border,
     padding: theme.spacing[4],
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[6],
@@ -374,6 +377,7 @@ const createStyles = (theme: Theme) => ({
     marginBottom: theme.spacing[4],
   },
   processingText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textSecondary,
   },
@@ -383,7 +387,7 @@ const createStyles = (theme: Theme) => ({
   },
   confirmTitle: {
     fontSize: 24,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[4],
   },
@@ -411,18 +415,19 @@ const createStyles = (theme: Theme) => ({
     borderBottomColor: theme.colors.border,
   },
   incomeLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
   },
   incomeAmount: {
     fontSize: 24,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.success,
   },
   incomeValue: {
     fontSize: 16,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     maxWidth: '60%' as const,
     textAlign: 'right' as const,
   },
@@ -434,6 +439,7 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[1.5],
   },
   confidenceText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textSecondary,
   },
@@ -473,6 +479,7 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[1.5],
   },
   retryButtonText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
   },

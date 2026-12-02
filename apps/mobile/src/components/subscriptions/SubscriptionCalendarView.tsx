@@ -6,6 +6,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { formatCurrency } from '@budget/shared-utils';
 import type { UserSubscription } from '@budget/shared-types';
 import { useSubscriptionCalendar } from '@/hooks/useSubscriptionCalendar';
+import { fontFamilies } from '@/theme/typography';
 
 const CYCLE_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
   monthly: 'calendar-outline',
@@ -293,6 +294,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.textDisabled,
   },
   subName: {
+    fontFamily: fontFamilies.regular,
     fontSize: 9,
     color: theme.colors.textTertiary,
     textAlign: 'center' as const,

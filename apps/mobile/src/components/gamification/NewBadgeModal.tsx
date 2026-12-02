@@ -4,6 +4,7 @@ import { useStyles, type Theme } from '@/theme';
 import { useTranslation } from 'react-i18next';
 import { useGamificationStore } from '@/stores/gamificationStore';
 import { ACHIEVEMENT_DEFINITIONS } from './achievementData';
+import { fontFamilies } from '@/theme/typography';
 
 const GOLD_ACCENT = '#F5A623';
 const GOLD_BG_LIGHT = '#FFF9EE';
@@ -81,6 +82,7 @@ const createStyles = (theme: Theme) => {
       borderColor: GOLD_ACCENT,
     },
     icon: {
+      fontFamily: fontFamilies.regular,
       fontSize: 40,
       lineHeight: 48,
     },

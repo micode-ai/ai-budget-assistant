@@ -8,6 +8,7 @@ import type { useReceiptVault } from '@/hooks/useReceiptVault';
 import { ReceiptThumb } from './ReceiptThumb';
 import { ReceiptVaultFilters } from './ReceiptVaultFilters';
 import { ReceiptVaultStates } from './ReceiptVaultStates';
+import { fontFamilies } from '@/theme/typography';
 
 export function ReceiptVaultMobile({ vault }: { vault: ReturnType<typeof useReceiptVault> }) {
   const { t } = useTranslation();
@@ -66,7 +67,7 @@ export function ReceiptVaultMobile({ vault }: { vault: ReturnType<typeof useRece
 const createStyles = (theme: Theme) => ({
   content: { paddingBottom: theme.spacing[6] },
   col: { gap: theme.spacing[3], paddingHorizontal: theme.spacing[4], marginBottom: theme.spacing[3] },
-  count: { color: theme.colors.textTertiary, fontSize: 12, paddingHorizontal: theme.spacing[4], marginBottom: theme.spacing[2] },
+  count: { color: theme.colors.textTertiary, fontFamily: fontFamilies.regular, fontSize: 12, paddingHorizontal: theme.spacing[4], marginBottom: theme.spacing[2] },
   card: {
     flex: 1,
     backgroundColor: theme.colors.surface,
@@ -77,6 +78,6 @@ const createStyles = (theme: Theme) => ({
   },
   thumb: { height: 160, width: '100%' as const },
   meta: { padding: theme.spacing[3], gap: 2 },
-  title: { color: theme.colors.textPrimary, fontWeight: '600' as const, fontSize: 14 },
-  sub: { color: theme.colors.textTertiary, fontSize: 12 },
+  title: { color: theme.colors.textPrimary, fontFamily: fontFamilies.semiBold, fontSize: 14 },
+  sub: { color: theme.colors.textTertiary, fontFamily: fontFamilies.regular, fontSize: 12 },
 });

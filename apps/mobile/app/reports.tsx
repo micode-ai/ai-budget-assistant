@@ -35,6 +35,7 @@ import { useAccountGroups } from '@/features/all-accounts/useAccountGroups';
 import { resolveExcludedAccounts } from '@/features/all-accounts/useAllAccounts';
 import { useAccountStore } from '@/stores/accountStore';
 import { categoryLabel } from '@/utils/entityLabel';
+import { fontFamilies } from '@/theme/typography';
 
 type ReportFormat = 'csv' | 'pdf' | 'excel';
 
@@ -613,7 +614,7 @@ const createStyles = (theme: Theme) => ({
   },
   tierBadgeText: {
     fontSize: 9,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: '#FFFFFF',
   },
 

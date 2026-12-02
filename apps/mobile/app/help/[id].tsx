@@ -7,6 +7,7 @@ import Markdown from 'react-native-markdown-display';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { helpContent, type HelpLanguage } from '@/help/content';
 import helpImages from '@/help/images';
+import { fontFamilies } from '@/theme/typography';
 
 function HelpImage({ src, alt }: { src: string; alt?: string }) {
   const { width: screenWidth } = useWindowDimensions();
@@ -52,26 +53,27 @@ export default function HelpArticleScreen() {
     () => ({
       body: {
         color: theme.colors.textPrimary,
+        fontFamily: fontFamilies.regular,
         fontSize: 15,
         lineHeight: 24,
       },
       heading1: {
         color: theme.colors.textPrimary,
-        fontWeight: 'bold' as const,
+        fontFamily: fontFamilies.bold,
         fontSize: 26,
         marginTop: 24,
         marginBottom: 12,
       },
       heading2: {
         color: theme.colors.textPrimary,
-        fontWeight: '600' as const,
+        fontFamily: fontFamilies.semiBold,
         fontSize: 21,
         marginTop: 20,
         marginBottom: 10,
       },
       heading3: {
         color: theme.colors.textPrimary,
-        fontWeight: '600' as const,
+        fontFamily: fontFamilies.semiBold,
         fontSize: 17,
         marginTop: 16,
         marginBottom: 8,
@@ -91,6 +93,7 @@ export default function HelpArticleScreen() {
       code_inline: {
         backgroundColor: theme.colors.surfaceSecondary,
         color: theme.colors.primary,
+        fontFamily: fontFamilies.regular,
         fontSize: 13,
         paddingHorizontal: 4,
         paddingVertical: 2,

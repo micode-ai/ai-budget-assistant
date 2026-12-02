@@ -16,6 +16,7 @@ import { useAccountStore } from '@/stores/accountStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { SheetDialog } from '@/components/SheetDialog';
 import { UsageStatisticsCard } from './UsageStatisticsCard';
+import { fontFamilies } from '@/theme/typography';
 
 /**
  * Stable accessible-name id for the recovery-key sheet's title, wired to the
@@ -392,6 +393,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.md,
     padding: theme.spacing[2],
+    fontFamily: fontFamilies.regular,
     fontSize: 15,
     color: theme.colors.textPrimary,
   },
@@ -407,7 +409,7 @@ const createStyles = (theme: Theme) => ({
   },
   primaryButtonText: {
     color: '#FFFFFF',
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     fontSize: 16,
   },
   chip: {

@@ -12,6 +12,7 @@ import {
   type SplitIssue,
 } from '@/features/groups/groupSplit';
 import type { GroupMember, ShareType } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 interface GroupSplitEditorProps {
   members: GroupMember[];
@@ -187,6 +188,7 @@ const createStyles = (theme: Theme) => ({
     borderColor: theme.colors.border,
     paddingHorizontal: theme.spacing[3],
     paddingVertical: theme.spacing[2],
+    fontFamily: fontFamilies.regular,
     fontSize: 15,
     color: theme.colors.textPrimary,
     textAlign: 'right' as const,

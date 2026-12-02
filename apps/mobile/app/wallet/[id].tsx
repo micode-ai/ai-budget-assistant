@@ -13,6 +13,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import { useTransferEditForm } from '@/hooks/useTransferEditForm';
 import { TransferAccountCard } from '@/components/wallet/TransferAccountCard';
+import { fontFamilies } from '@/theme/typography';
 
 /** No balance chip in edit mode — the detail screen has never shown one; a
  * balance figure here would also have to account for the transfer's own
@@ -233,6 +234,7 @@ const createStyles = (theme: Theme) => ({
     padding: theme.spacing[6],
   },
   notFoundText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 18,
     color: theme.colors.textTertiary,
     marginTop: theme.spacing[4],
@@ -247,7 +249,7 @@ const createStyles = (theme: Theme) => ({
   backButtonText: {
     color: theme.colors.textInverse,
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   scrollContent: {
     padding: theme.spacing[4],
@@ -286,12 +288,12 @@ const createStyles = (theme: Theme) => ({
   },
   amountFrom: {
     fontSize: 24,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.danger,
   },
   amountTo: {
     fontSize: 24,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.success,
   },
   detailsCard: {
@@ -307,6 +309,7 @@ const createStyles = (theme: Theme) => ({
     borderBottomColor: theme.colors.divider,
   },
   detailLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textTertiary,
     marginBottom: theme.spacing[1],
@@ -314,12 +317,12 @@ const createStyles = (theme: Theme) => ({
   detailValue: {
     fontSize: 16,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   detailEditInput: {
     fontSize: 16,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     borderBottomWidth: 1,
     borderBottomColor: theme.colors.primary,
     paddingVertical: theme.spacing[1],
@@ -336,7 +339,7 @@ const createStyles = (theme: Theme) => ({
   rateEditInput: {
     fontSize: 16,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     borderBottomWidth: 1,
     borderBottomColor: theme.colors.primary,
     paddingVertical: theme.spacing[1],

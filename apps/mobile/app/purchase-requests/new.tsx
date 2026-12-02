@@ -8,6 +8,7 @@ import { usePurchaseRequestStore } from '@/stores/purchaseRequestStore';
 import { useTheme } from '@/theme';
 import { useAuthStore } from '@/stores/authStore';
 import { KeyboardAwareScreen } from '@/components/KeyboardAwareScreen';
+import { fontFamilies } from '@/theme/typography';
 
 export default function NewPurchaseRequestScreen() {
   const { t } = useTranslation();
@@ -144,12 +145,12 @@ export default function NewPurchaseRequestScreen() {
 const styles = StyleSheet.create({
   container: { padding: 16, gap: 16 },
   card: { borderRadius: 12, padding: 16, gap: 12 },
-  label: { fontSize: 13, fontWeight: '500', marginBottom: -4 },
-  input: { borderWidth: 1, borderRadius: 8, padding: 12, fontSize: 16 },
+  label: { fontSize: 13, fontFamily: fontFamilies.medium, marginBottom: -4 },
+  input: { borderWidth: 1, borderRadius: 8, padding: 12, fontFamily: fontFamilies.regular, fontSize: 16 },
   amountInput: { flex: 2 },
   currencyInput: { flex: 1, textAlign: 'center' },
   multiline: { minHeight: 80, textAlignVertical: 'top' },
   row: { flexDirection: 'row', gap: 8 },
   saveBtn: { borderRadius: 12, padding: 16, alignItems: 'center' },
-  saveBtnText: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  saveBtnText: { color: '#fff', fontSize: 16, fontFamily: fontFamilies.semiBold },
 });

@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-nati
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   tags: { id: string; name: string; isDeleted?: boolean }[];
@@ -95,11 +96,11 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 16,
-    fontWeight: '600',
+    fontFamily: fontFamilies.semiBold,
   },
   cancel: {
     fontSize: 16,
-    fontWeight: '600',
+    fontFamily: fontFamilies.semiBold,
   },
   list: {
     maxHeight: 360,
@@ -114,11 +115,13 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   rowText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 15,
     flex: 1,
     marginRight: 8,
   },
   empty: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     textAlign: 'center',
     paddingVertical: 16,
@@ -131,6 +134,6 @@ const styles = StyleSheet.create({
   },
   confirmText: {
     fontSize: 16,
-    fontWeight: '600',
+    fontFamily: fontFamilies.semiBold,
   },
 });

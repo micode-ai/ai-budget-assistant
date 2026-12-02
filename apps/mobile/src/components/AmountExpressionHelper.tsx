@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { evaluateAmountExpression } from '@budget/shared-utils';
 import { useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 const OPERATORS = ['+', '-', '*', '/', '(', ')'] as const;
 const LABELS: Record<string, string> = { '*': '×', '/': '÷', '-': '−' };
@@ -64,7 +65,7 @@ const createStyles = (theme: Theme) => ({
     borderRadius: theme.borderRadius.md,
     backgroundColor: theme.colors.surfaceSecondary,
   },
-  keyText: { fontSize: 18, fontWeight: '600' as const, color: theme.colors.textPrimary },
-  preview: { fontSize: 16, color: theme.colors.textSecondary },
-  hint: { fontSize: 14, color: theme.colors.danger },
+  keyText: { fontSize: 18, fontFamily: fontFamilies.semiBold, color: theme.colors.textPrimary },
+  preview: { fontFamily: fontFamilies.regular, fontSize: 16, color: theme.colors.textSecondary },
+  hint: { fontFamily: fontFamilies.regular, fontSize: 14, color: theme.colors.danger },
 });

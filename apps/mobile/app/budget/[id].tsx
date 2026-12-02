@@ -8,6 +8,7 @@ import { useBudgetStore } from '@/stores/budgetStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { BudgetEditForm } from '@/components/budget/BudgetEditForm';
 import { BudgetDetailView } from '@/components/budgets/BudgetDetailView';
+import { fontFamilies } from '@/theme/typography';
 
 export default function BudgetDetailScreen() {
   const { t } = useTranslation();
@@ -97,6 +98,7 @@ const createStyles = (theme: Theme) => ({
     padding: theme.spacing[6],
   },
   notFoundText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 18,
     color: theme.colors.textTertiary,
     marginTop: theme.spacing[4],
@@ -111,6 +113,6 @@ const createStyles = (theme: Theme) => ({
   backButtonText: {
     color: theme.colors.textInverse,
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
 });

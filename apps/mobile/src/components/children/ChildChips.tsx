@@ -2,6 +2,7 @@ import { View, Text, Pressable } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { Child } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 export interface ChildChipsProps {
   /** Pickable children. A selected child missing from this list (archived) is still drawn. */
@@ -107,6 +108,7 @@ const createStyles = (theme: Theme) => ({
   },
   dot: { width: 10, height: 10, borderRadius: 5 },
   chipText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
   },

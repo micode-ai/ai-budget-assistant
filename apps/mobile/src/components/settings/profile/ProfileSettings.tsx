@@ -29,6 +29,7 @@ import {
   seedPaymentMethodRows,
   type PaymentMethodRow,
 } from '@/utils/paymentInfo';
+import { fontFamilies } from '@/theme/typography';
 
 const CURRENCIES: Currency[] = SUPPORTED_CURRENCIES.map((c) => c.code);
 
@@ -569,6 +570,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.md,
     padding: theme.spacing[2],
+    fontFamily: fontFamilies.regular,
     fontSize: 15,
     color: theme.colors.textPrimary,
   },
@@ -643,6 +645,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.md,
     padding: theme.spacing[3],
+    fontFamily: fontFamilies.regular,
     fontSize: 15,
     color: theme.colors.textPrimary,
     marginTop: theme.spacing[2],
@@ -701,6 +704,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.md,
     padding: theme.spacing[3],
+    fontFamily: fontFamilies.regular,
     fontSize: 15,
     color: theme.colors.textPrimary,
   },

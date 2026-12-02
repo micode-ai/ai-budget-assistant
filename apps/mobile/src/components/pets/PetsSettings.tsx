@@ -30,6 +30,7 @@ import {
 import { getIntlLocale } from '@/i18n';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { PetEncryptionNote } from './PetDetailParts';
+import { fontFamilies } from '@/theme/typography';
 
 const SHEET_TITLE_ID = 'pet-sheet-title';
 const NAME_MAX = 60;
@@ -538,6 +539,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[4],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[4],
@@ -589,7 +591,7 @@ const createStyles = (theme: Theme) => ({
     borderWidth: 1,
     borderColor: theme.colors.border,
   },
-  cancelText: { fontSize: 16, fontWeight: '500' as const, color: theme.colors.textSecondary },
+  cancelText: { fontSize: 16, fontFamily: fontFamilies.medium, color: theme.colors.textSecondary },
   saveButton: {
     flex: 1,
     alignItems: 'center' as const,
@@ -599,7 +601,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.primary,
   },
   saveButtonDisabled: { opacity: 0.6 },
-  saveText: { fontSize: 16, fontWeight: '600' as const, color: theme.colors.textInverse },
+  saveText: { fontSize: 16, fontFamily: fontFamilies.semiBold, color: theme.colors.textInverse },
   deleteRow: {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,

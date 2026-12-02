@@ -7,6 +7,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { useIsDesktopWeb } from '@/components/webLayout.constants';
 import { REAL_SALARY_COUNTRIES, countryName } from '@/features/insights/realSalary';
 import { getIntlLocale } from '@/i18n';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   visible: boolean;
@@ -145,6 +146,7 @@ const createStyles = (theme: Theme) => ({
     borderBottomColor: theme.colors.divider,
   },
   rowText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 15,
     color: theme.colors.textPrimary,
     flex: 1,

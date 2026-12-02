@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, TextInput, StyleSheet } from 'react-nativ
 import { useTranslation } from 'react-i18next';
 import type { ShareType } from '@budget/shared-types';
 import { useTheme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 interface Member {
   userId: string;
@@ -156,7 +157,7 @@ export function TripExpenseSplitPicker({
               <Text
                 style={{
                   color: selected ? theme.colors.primary : theme.colors.textSecondary,
-                  fontWeight: selected ? '600' : '400',
+                  fontFamily: selected ? fontFamilies.semiBold : fontFamilies.regular,
                   fontSize: 13,
                 }}
               >
@@ -183,7 +184,7 @@ export function TripExpenseSplitPicker({
               <Text
                 style={{
                   color: active ? theme.colors.textInverse : theme.colors.textSecondary,
-                  fontWeight: '500',
+                  fontFamily: fontFamilies.medium,
                   fontSize: 13,
                 }}
               >
@@ -246,7 +247,7 @@ export function TripExpenseSplitPicker({
 
 const styles = StyleSheet.create({
   container: { marginTop: 12 },
-  label: { fontSize: 14, fontWeight: '600', marginBottom: 8 },
+  label: { fontSize: 14, fontFamily: fontFamilies.semiBold, marginBottom: 8 },
   memberRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
   memberChip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16, borderWidth: 1 },
   splitTypeRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
@@ -260,5 +261,5 @@ const styles = StyleSheet.create({
     width: 80,
     textAlign: 'right',
   },
-  hint: { fontSize: 12, marginTop: 4 },
+  hint: { fontFamily: fontFamilies.regular, fontSize: 12, marginTop: 4 },
 });

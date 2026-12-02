@@ -9,6 +9,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { useAccountStore } from '@/stores/accountStore';
 import { useTheme } from '@/theme';
 import type { VoteChoice } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 const VOTE_ICONS: Record<VoteChoice, string> = {
   APPROVE: '✅',
@@ -142,7 +143,7 @@ export default function PurchaseRequestDetailScreen() {
         </Text>
         {pr.votes?.map(v => (
           <View key={v.id} style={styles.voteRow}>
-            <Text style={{ fontSize: 16 }}>{VOTE_ICONS[v.vote as VoteChoice]}</Text>
+            <Text style={{ fontFamily: fontFamilies.regular, fontSize: 16 }}>{VOTE_ICONS[v.vote as VoteChoice]}</Text>
             <View style={{ flex: 1 }}>
               <Text style={[styles.voterName, { color: theme.colors.textPrimary }]}>{v.userName}</Text>
               {v.comment ? (
@@ -178,7 +179,7 @@ export default function PurchaseRequestDetailScreen() {
                 onPress={() => handleVote(v)}
                 disabled={isActing}
               >
-                <Text style={{ fontSize: 20 }}>{VOTE_ICONS[v]}</Text>
+                <Text style={{ fontFamily: fontFamilies.regular, fontSize: 20 }}>{VOTE_ICONS[v]}</Text>
                 <Text style={[styles.voteBtnLabel, { color: theme.colors.textPrimary }]}>
                   {t(`purchaseRequests.${v.toLowerCase()}`)}
                 </Text>
@@ -232,17 +233,17 @@ export default function PurchaseRequestDetailScreen() {
 const styles = StyleSheet.create({
   card: { borderRadius: 12, padding: 16, gap: 8 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
-  title: { fontSize: 20, fontWeight: '700', flex: 1, marginRight: 8 },
-  statusBadge: { fontSize: 12, fontWeight: '600' },
-  amount: { fontSize: 28, fontWeight: '800' },
-  meta: { fontSize: 13 },
-  sectionTitle: { fontSize: 15, fontWeight: '600' },
+  title: { fontSize: 20, fontFamily: fontFamilies.bold, flex: 1, marginRight: 8 },
+  statusBadge: { fontSize: 12, fontFamily: fontFamilies.semiBold },
+  amount: { fontSize: 28, fontFamily: fontFamilies.bold },
+  meta: { fontFamily: fontFamilies.regular, fontSize: 13 },
+  sectionTitle: { fontSize: 15, fontFamily: fontFamilies.semiBold },
   voteRow: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', paddingVertical: 4 },
-  voterName: { fontSize: 14, fontWeight: '500' },
-  commentInput: { borderWidth: 1, borderRadius: 8, padding: 10, fontSize: 14, marginBottom: 8 },
+  voterName: { fontSize: 14, fontFamily: fontFamilies.medium },
+  commentInput: { borderWidth: 1, borderRadius: 8, padding: 10, fontFamily: fontFamilies.regular, fontSize: 14, marginBottom: 8 },
   voteButtons: { flexDirection: 'row', gap: 8 },
   voteBtn: { flex: 1, alignItems: 'center', padding: 10, borderRadius: 8, borderWidth: 1, gap: 4 },
-  voteBtnLabel: { fontSize: 12, fontWeight: '500' },
+  voteBtnLabel: { fontSize: 12, fontFamily: fontFamilies.medium },
   actionBtn: { borderRadius: 12, padding: 16, alignItems: 'center' },
-  actionBtnText: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  actionBtnText: { color: '#fff', fontSize: 16, fontFamily: fontFamilies.semiBold },
 });

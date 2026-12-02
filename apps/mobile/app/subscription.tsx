@@ -10,6 +10,7 @@ import { useSubscriptionStore } from '@/stores/subscriptionStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import type { SubscriptionTier } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -297,7 +298,7 @@ const createStyles = (theme: Theme) => ({
   section: { marginBottom: 24 },
   sectionTitle: {
     fontSize: 15,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textSecondary,
     marginBottom: 8,
     textTransform: 'uppercase' as const,
@@ -321,11 +322,12 @@ const createStyles = (theme: Theme) => ({
   },
   tierName: {
     fontSize: 22,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     marginBottom: 4,
   },
   statusText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
     marginBottom: 4,
@@ -333,7 +335,7 @@ const createStyles = (theme: Theme) => ({
   trialEndDate: {
     fontSize: 13,
     color: theme.colors.primary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     marginBottom: 16,
   },
   manageButton: {
@@ -345,7 +347,7 @@ const createStyles = (theme: Theme) => ({
   },
   manageButtonText: {
     fontSize: 14,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.primary,
   },
 
@@ -361,12 +363,13 @@ const createStyles = (theme: Theme) => ({
     marginBottom: 8,
   },
   usageLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
   },
   usageValue: {
     fontSize: 14,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   progressTrack: {
@@ -380,6 +383,7 @@ const createStyles = (theme: Theme) => ({
     borderRadius: 3,
   },
   trialLimitNote: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.warning,
     marginTop: 8,
@@ -396,7 +400,7 @@ const createStyles = (theme: Theme) => ({
   },
   usageDetailsText: {
     fontSize: 14,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     color: theme.colors.primary,
   },
 
@@ -417,7 +421,7 @@ const createStyles = (theme: Theme) => ({
   },
   planName: {
     fontSize: 20,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
   },
   planPricing: {
@@ -427,10 +431,11 @@ const createStyles = (theme: Theme) => ({
   },
   planPriceMain: {
     fontSize: 28,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
   },
   planPricePeriod: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
     marginLeft: 2,
@@ -438,7 +443,7 @@ const createStyles = (theme: Theme) => ({
   includesText: {
     fontSize: 13,
     color: theme.colors.primary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     marginBottom: 8,
   },
   featureRow: {
@@ -448,6 +453,7 @@ const createStyles = (theme: Theme) => ({
     marginBottom: 8,
   },
   featureText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textPrimary,
     flex: 1,
@@ -471,13 +477,14 @@ const createStyles = (theme: Theme) => ({
   },
   planButtonText: {
     fontSize: 13,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   planButtonTextPrimary: {
     color: theme.colors.textInverse,
   },
   trialText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textTertiary,
     textAlign: 'center' as const,

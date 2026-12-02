@@ -20,6 +20,7 @@ import { useGoalStore } from '@/stores/goalStore';
 import { useAccountStore } from '@/stores/accountStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { Currency } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 const CURRENCIES: { code: Currency; label: string }[] = [
   { code: 'USD', label: 'USD' },
@@ -272,6 +273,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[4],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },
@@ -280,7 +282,7 @@ const createStyles = (theme: Theme) => ({
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[4],
     fontSize: 24,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
 
@@ -305,7 +307,7 @@ const createStyles = (theme: Theme) => ({
   currencyChipText: {
     fontSize: 14,
     color: theme.colors.textSecondary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   currencyChipTextSelected: {
     color: theme.colors.textInverse,
@@ -322,6 +324,7 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[3],
   },
   dateButtonText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },

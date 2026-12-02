@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useIsDesktopWeb } from '@/components/webLayout.constants';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   visible: boolean;
@@ -162,6 +163,7 @@ const createStyles = (theme: Theme) => ({
   },
   searchInput: {
     flex: 1,
+    fontFamily: fontFamilies.regular,
     fontSize: 15,
     color: theme.colors.textPrimary,
   },
@@ -172,6 +174,7 @@ const createStyles = (theme: Theme) => ({
     borderBottomColor: theme.colors.divider,
   },
   rowText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 15,
     color: theme.colors.textPrimary,
   },

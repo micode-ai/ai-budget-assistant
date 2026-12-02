@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { DatePicker } from '@/components/DatePicker';
 import { useStyles, useTheme, type Theme } from '@/theme';
 import type { DebtExpenseFieldsState } from '@/hooks/useDebtExpenseFields';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props extends DebtExpenseFieldsState {
   /** True when this expense is a repayment of an existing debt (routed in
@@ -114,6 +115,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[4],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },
@@ -128,10 +130,11 @@ const createStyles = (theme: Theme) => ({
   },
   debtBannerText: {
     fontSize: 14,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.warning,
   },
   debtBannerContact: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
     marginLeft: 'auto' as const,
@@ -147,6 +150,7 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[2],
   },
   debtToggleLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },
@@ -165,6 +169,7 @@ const createStyles = (theme: Theme) => ({
   },
   debtDateText: {
     flex: 1,
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.primary,
   },

@@ -7,6 +7,7 @@ import type { SafeToSpendResponse } from '@budget/shared-types';
 import { useStyles, type Theme } from '@/theme';
 import { usePrivacyStore } from '@/stores/privacyStore';
 import { AccountSwitcher, CurrencyPill } from '@/components/AccountSwitcher';
+import { fontFamilies } from '@/theme/typography';
 
 interface HomeHeroHeaderProps {
   showQuickActions: boolean;
@@ -134,7 +135,7 @@ const createStyles = (theme: Theme) => ({
   alertBadgeText: {
     color: '#FFFFFF',
     fontSize: 10,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
   heroTopSpacer: {
     flex: 1,

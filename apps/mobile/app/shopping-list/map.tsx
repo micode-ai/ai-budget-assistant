@@ -11,6 +11,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { ExpenseMapView } from '@/components/map/ExpenseMapView';
 import { buildStoreMapPoints } from '@/components/map/buildStoreMapPoints';
 import { captureCurrentLocation, requestLocationPermission } from '@/services/locationCapture';
+import { fontFamilies } from '@/theme/typography';
 
 type SortMode = 'cheapest' | 'nearby';
 
@@ -279,7 +280,7 @@ const createStyles = (theme: Theme) => ({
   },
   cheapestBadgeText: {
     fontSize: 11,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.onSemantic,
   },
   storeMetaRow: {

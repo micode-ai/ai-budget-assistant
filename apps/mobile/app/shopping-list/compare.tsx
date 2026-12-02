@@ -8,6 +8,7 @@ import { formatCurrency } from '@budget/shared-utils';
 import type { BasketStoreResult, BasketPerItemCheapest } from '@budget/shared-types';
 import { useShoppingListStore } from '@/stores/shoppingListStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 export default function CompareBasketScreen() {
   const { t } = useTranslation();
@@ -173,7 +174,7 @@ const createStyles = (theme: Theme) => ({
     borderRadius: theme.borderRadius.lg,
     marginTop: theme.spacing[2],
   },
-  scanButtonText: { fontSize: 15, fontWeight: '600' as const, color: theme.colors.textInverse },
+  scanButtonText: { fontSize: 15, fontFamily: fontFamilies.semiBold, color: theme.colors.textInverse },
 
   mapButton: {
     flexDirection: 'row' as const,
@@ -185,7 +186,7 @@ const createStyles = (theme: Theme) => ({
     borderRadius: theme.borderRadius.lg,
     marginBottom: theme.spacing[4],
   },
-  mapButtonText: { fontSize: 15, fontWeight: '600' as const, color: theme.colors.textInverse },
+  mapButtonText: { fontSize: 15, fontFamily: fontFamilies.semiBold, color: theme.colors.textInverse },
 
   storesSection: { gap: theme.spacing[3] },
   storeCard: {
@@ -224,7 +225,7 @@ const createStyles = (theme: Theme) => ({
   },
   cheapestBadgeText: {
     fontSize: 11,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.onSemantic,
   },
   storeTotal: {

@@ -5,6 +5,7 @@ import type { ReceiptDuplicateMatch } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import { describeDuplicateMatch, mergeableSource } from '@/features/receipt/receiptDuplicate';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   match: ReceiptDuplicateMatch | null | undefined;
@@ -115,22 +116,23 @@ const createStyles = (theme: Theme) => ({
   },
   mergeLabel: {
     fontSize: 14,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   caution: {
     fontSize: 13,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     color: theme.colors.textPrimary,
     marginTop: 4,
   },
   body: { flex: 1 },
   title: {
     fontSize: 14,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   detail: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
     marginTop: 2,
@@ -141,7 +143,7 @@ const createStyles = (theme: Theme) => ({
   },
   actionText: {
     fontSize: 14,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.primary,
   },
 });

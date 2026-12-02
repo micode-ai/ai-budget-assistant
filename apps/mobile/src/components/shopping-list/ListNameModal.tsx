@@ -2,6 +2,7 @@ import { View, Text, TouchableOpacity, Modal, TextInput } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingScreen as KeyboardAvoidingView } from '@/components/KeyboardAvoidingScreen';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 export interface NameModalState {
   mode: 'create' | 'rename' | 'saveTemplate' | 'renameTemplate';
@@ -120,7 +121,7 @@ const createStyles = (theme: Theme) => ({
     borderRadius: theme.borderRadius.lg,
     backgroundColor: theme.colors.surfaceSecondary,
   },
-  cancelText: { fontSize: 16, fontWeight: '600' as const, color: theme.colors.textPrimary },
+  cancelText: { fontSize: 16, fontFamily: fontFamilies.semiBold, color: theme.colors.textPrimary },
   saveBtn: {
     flex: 1,
     alignItems: 'center' as const,
@@ -130,5 +131,5 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.primary,
   },
   saveBtnDisabled: { opacity: 0.5 },
-  saveText: { fontSize: 16, fontWeight: '600' as const, color: theme.colors.textInverse },
+  saveText: { fontSize: 16, fontFamily: fontFamilies.semiBold, color: theme.colors.textInverse },
 });

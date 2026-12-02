@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 // 1..31 — every possible financial-month anchor day. "Calendar month" (null)
 // is rendered as its own row above this list, not as a 0th entry here.
@@ -159,7 +160,7 @@ const createStyles = (theme: Theme) => ({
   },
   anchorCancelText: {
     fontSize: 16,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     color: theme.colors.textSecondary,
   },
   anchorSaveButton: {
@@ -175,7 +176,7 @@ const createStyles = (theme: Theme) => ({
   },
   anchorSaveText: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textInverse,
   },
 });

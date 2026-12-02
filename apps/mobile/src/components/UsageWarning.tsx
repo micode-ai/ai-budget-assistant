@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSubscriptionStore } from '@/stores/subscriptionStore';
 import { useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 export function UsageWarning() {
   const { t } = useTranslation();
@@ -57,14 +58,14 @@ const createStyles = (theme: Theme) => ({
     flex: 1,
     fontSize: 13,
     color: theme.colors.warning,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   textError: {
     color: theme.colors.danger,
   },
   link: {
     fontSize: 13,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.primary,
   },
 });

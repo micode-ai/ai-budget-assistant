@@ -19,6 +19,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { KeyboardAwareScreen } from '@/components/KeyboardAwareScreen';
 import { SUPPORTED_CURRENCIES } from '@budget/shared-utils';
 import type { Currency } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 const DEFAULT_END_DATE = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
 
@@ -164,6 +165,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surface,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[3.5],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     borderWidth: 1,
@@ -178,6 +180,7 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[3],
   },
   dateButtonText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },

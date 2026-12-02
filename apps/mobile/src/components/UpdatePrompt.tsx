@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme';
 import { useAppVersionCheck } from '@/hooks/useAppVersionCheck';
 import { secureStorage } from '@/services/secureStorage';
+import { fontFamilies } from '@/theme/typography';
 
 const SKIPPED_KEY = 'skippedUpdateVersion';
 
@@ -129,10 +130,10 @@ function pickReleaseNotes(notes: Record<string, string> | null, locale: string):
 const styles = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', padding: 24 },
   card: { borderRadius: 16, padding: 20 },
-  title: { fontSize: 20, fontWeight: '700', marginBottom: 8 },
-  body: { fontSize: 15, marginBottom: 12 },
+  title: { fontSize: 20, fontFamily: fontFamilies.bold, marginBottom: 8 },
+  body: { fontFamily: fontFamilies.regular, fontSize: 15, marginBottom: 12 },
   notes: { marginBottom: 16 },
-  notesLabel: { fontSize: 14, fontWeight: '600', marginBottom: 6 },
+  notesLabel: { fontSize: 14, fontFamily: fontFamilies.semiBold, marginBottom: 6 },
   notesScroll: { maxHeight: 160 },
   actions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 12 },
   secondary: { paddingVertical: 10, paddingHorizontal: 16 },

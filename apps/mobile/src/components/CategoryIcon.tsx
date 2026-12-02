@@ -2,6 +2,7 @@ import React from 'react';
 import { Text, type StyleProp, type TextStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { isGlyphName } from '@/features/categories/categoryIcon';
+import { fontFamilies } from '@/theme/typography';
 
 type GlyphName = keyof typeof Ionicons.glyphMap;
 
@@ -41,7 +42,7 @@ export function CategoryIcon({ icon, size, color, fallback = 'ellipse', style }:
   if (icon) {
     return (
       <Text
-        style={[{ fontSize: size * 0.9, lineHeight: size * 1.15 }, style]}
+        style={[{ fontFamily: fontFamilies.regular, fontSize: size * 0.9, lineHeight: size * 1.15 }, style]}
         // The emoji IS the label here, so it must not be read out as one:
         // every call site puts the category's name next to it.
         accessibilityElementsHidden

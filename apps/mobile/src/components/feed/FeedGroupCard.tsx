@@ -9,6 +9,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { useFamilyFeedStore } from '@/stores/familyFeedStore';
 import { EmojiReactionBar } from './EmojiReactionBar';
 import type { FeedGroup } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 // Per-type accent color (matches widget colors exactly)
 const TYPE_COLOR: Record<string, string> = {
@@ -255,16 +256,17 @@ const styles = StyleSheet.create({
   },
   avatarLetter: {
     fontSize: 14,
-    fontWeight: '700',
+    fontFamily: fontFamilies.bold,
   },
   headerMeta: {
     flex: 1,
   },
   userName: {
     fontSize: 14,
-    fontWeight: '600',
+    fontFamily: fontFamilies.semiBold,
   },
   dateText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     marginTop: 1,
   },
@@ -278,7 +280,7 @@ const styles = StyleSheet.create({
   },
   typePillText: {
     fontSize: 11,
-    fontWeight: '600',
+    fontFamily: fontFamilies.semiBold,
   },
 
   // Body (shared)
@@ -289,7 +291,7 @@ const styles = StyleSheet.create({
   // Expense/income: amount
   amount: {
     fontSize: 18,
-    fontWeight: '700',
+    fontFamily: fontFamilies.bold,
     letterSpacing: -0.2,
     marginBottom: 4,
   },
@@ -307,6 +309,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   singleLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     flex: 1,
   },
@@ -318,6 +321,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   expandCount: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     flex: 1,
   },
@@ -336,11 +340,12 @@ const styles = StyleSheet.create({
   },
   expandedNum: {
     fontSize: 13,
-    fontWeight: '700',
+    fontFamily: fontFamilies.bold,
     width: 18,
     textAlign: 'center',
   },
   expandedLinkText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     flex: 1,
   },
@@ -354,12 +359,12 @@ const styles = StyleSheet.create({
   },
   prTitle: {
     fontSize: 14,
-    fontWeight: '600',
+    fontFamily: fontFamilies.semiBold,
     flex: 1,
     lineHeight: 18,
   },
   prAmount: {
     fontSize: 16,
-    fontWeight: '700',
+    fontFamily: fontFamilies.bold,
   },
 });

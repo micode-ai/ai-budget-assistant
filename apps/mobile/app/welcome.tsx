@@ -7,6 +7,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSubscriptionStore } from '@/stores/subscriptionStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -214,7 +215,7 @@ const createStyles = (theme: Theme) => ({
   freeSection: { marginBottom: 24 },
   sectionTitle: {
     fontSize: 15,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textSecondary,
     marginBottom: 10,
     textTransform: 'uppercase' as const,
@@ -232,6 +233,7 @@ const createStyles = (theme: Theme) => ({
     gap: 10,
   },
   featureText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 15,
     color: theme.colors.textPrimary,
     flex: 1,
@@ -255,7 +257,7 @@ const createStyles = (theme: Theme) => ({
   },
   planName: {
     fontSize: 20,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
   },
   planPricing: {
@@ -265,10 +267,11 @@ const createStyles = (theme: Theme) => ({
   },
   planPriceMain: {
     fontSize: 26,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
   },
   planPricePeriod: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
     marginLeft: 2,
@@ -280,6 +283,7 @@ const createStyles = (theme: Theme) => ({
     marginBottom: 6,
   },
   planFeatureText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textPrimary,
     flex: 1,
@@ -303,13 +307,14 @@ const createStyles = (theme: Theme) => ({
   },
   planButtonText: {
     fontSize: 13,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   planButtonTextPrimary: {
     color: theme.colors.textInverse,
   },
   trialText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textTertiary,
     textAlign: 'center' as const,
@@ -326,7 +331,7 @@ const createStyles = (theme: Theme) => ({
   },
   continueButtonText: {
     fontSize: 16,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textInverse,
   },
 });

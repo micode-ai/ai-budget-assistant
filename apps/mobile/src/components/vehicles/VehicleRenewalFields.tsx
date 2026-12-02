@@ -8,6 +8,7 @@ import { parseDay } from '@/features/vehicles/vehicleDisplay';
 import { getIntlLocale } from '@/i18n';
 import { toDateInputValue } from '@/utils/dateInput';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 const LABEL_KEY: Record<RenewalField, string> = {
   nextInsuranceDate: 'vehicles.nextInsurance',
@@ -127,6 +128,7 @@ const createStyles = (theme: Theme) => ({
     borderRadius: theme.borderRadius.lg,
     paddingHorizontal: theme.spacing[3],
     paddingVertical: theme.spacing[2.5],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     borderWidth: 1,

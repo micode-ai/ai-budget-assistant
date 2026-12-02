@@ -7,6 +7,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { ExpenseMapView } from '@/components/map/ExpenseMapView';
 import type { Expense } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   expense: Expense;
@@ -85,7 +86,7 @@ const createStyles = (theme: Theme) => ({
   },
   title: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   miniMap: { height: 160, borderRadius: theme.borderRadius.lg },

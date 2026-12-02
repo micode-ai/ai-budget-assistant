@@ -18,6 +18,7 @@ import { GroupOfflineBanner } from './GroupOfflineBanner';
 import { GroupItemsEditor } from './GroupItemsEditor';
 import { GroupSplitEditor } from './GroupSplitEditor';
 import type { GroupFormHandle, GroupFormState } from './groupFormHandle';
+import { fontFamilies } from '@/theme/typography';
 
 const ITEM_ISSUES: string[] = [
   'itemsEmpty',
@@ -323,6 +324,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surface,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[3.5],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     borderWidth: 1,
@@ -407,6 +409,7 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[3],
   },
   dateText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { MAX_RECEIPT_PARTS, canScan, remainingParts, type ScanPart } from '@/features/receipt/receiptParts';
 import ReceiptPartsDropZone from '@/components/receipt/ReceiptPartsDropZone';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   parts: ScanPart[];
@@ -128,10 +129,11 @@ const createStyles = (theme: Theme) => ({
   hint: {
     fontSize: 15,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     textAlign: 'center' as const,
   },
   progress: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
     textAlign: 'center' as const,
@@ -172,7 +174,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.primary,
     color: theme.colors.textInverse,
     fontSize: 12,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     textAlign: 'center' as const,
   },
   thumbRemove: {
@@ -235,6 +237,7 @@ const createStyles = (theme: Theme) => ({
     padding: theme.spacing[3],
   },
   exitButtonText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
     textDecorationLine: 'underline' as const,

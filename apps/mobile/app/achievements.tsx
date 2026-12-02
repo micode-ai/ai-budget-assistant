@@ -10,6 +10,7 @@ import { AchievementBadge } from '@/components/gamification/AchievementBadge';
 import { StreakWidget } from '@/components/gamification/StreakWidget';
 import { LevelProgress } from '@/components/gamification/LevelProgress';
 import { ACHIEVEMENT_DEFINITIONS } from '@/components/gamification/achievementData';
+import { fontFamilies } from '@/theme/typography';
 
 const RARITY_COLORS: Record<string, string> = {
   common: '#A0A0A0',
@@ -289,6 +290,7 @@ const createStyles = (theme: Theme) => ({
     marginBottom: theme.spacing[3],
   },
   modalIcon: {
+    fontFamily: fontFamilies.regular,
     fontSize: 36,
     lineHeight: 44,
   },

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, Modal, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 const EMOJIS = ['👍', '❤️', '😮', '😂', '🔥', '😬'] as const;
 
@@ -100,17 +101,17 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6, marginTop: 8 },
   emptyRow: { marginTop: 8 },
   emptyBtn: { flexDirection: 'row', alignItems: 'center', gap: 2 },
-  emptyPlus: { fontSize: 12, fontWeight: '700', lineHeight: 16 },
+  emptyPlus: { fontSize: 12, fontFamily: fontFamilies.bold, lineHeight: 16 },
   chip: {
     flexDirection: 'row', alignItems: 'center', gap: 3,
     paddingHorizontal: 7, paddingVertical: 3,
     borderRadius: 10, borderWidth: 1,
   },
-  emojiText: { fontSize: 13 },
-  countText: { fontSize: 11 },
-  addText: { fontSize: 16, lineHeight: 20 },
+  emojiText: { fontFamily: fontFamilies.regular, fontSize: 13 },
+  countText: { fontFamily: fontFamilies.regular, fontSize: 11 },
+  addText: { fontFamily: fontFamilies.regular, fontSize: 16, lineHeight: 20 },
   backdrop: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.4)' },
   picker: { flexDirection: 'row', padding: 12, borderRadius: 16, gap: 8 },
   pickerEmoji: { padding: 8 },
-  pickerEmojiText: { fontSize: 24 },
+  pickerEmojiText: { fontFamily: fontFamilies.regular, fontSize: 24 },
 });

@@ -22,6 +22,7 @@ import {
 import { useGroupJoinPreview } from '@/features/groups/useGroupJoinPreview';
 import { GroupButton } from './GroupButton';
 import { GroupOfflineBanner } from './GroupOfflineBanner';
+import { fontFamilies } from '@/theme/typography';
 
 /**
  * Join a group from a pasted `/g/<token>` link (or a `?t=` link the router passes in as
@@ -225,6 +226,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surface,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[3.5],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     borderWidth: 1,
@@ -261,6 +263,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.primaryLight,
   },
   optionText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },

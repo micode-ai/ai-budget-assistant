@@ -26,6 +26,7 @@ import {
   MAX_APP_NAME,
   MAX_REDIRECT_URIS,
 } from '@/features/developers/developerApps';
+import { fontFamilies } from '@/theme/typography';
 
 const TITLE_ID = 'developer-app-form-title';
 
@@ -294,6 +295,7 @@ const createStyles = (theme: Theme) => ({
     borderRadius: theme.borderRadius.lg,
     paddingHorizontal: theme.spacing[4],
     paddingVertical: theme.spacing[3],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     borderWidth: 1,

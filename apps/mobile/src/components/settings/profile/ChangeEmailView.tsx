@@ -19,6 +19,7 @@ import {
   PENDING_EMAIL_CHANGE_KEY as PENDING_KEY,
   resolvePendingEmailChange,
 } from '@/features/settings/pendingEmailChange';
+import { fontFamilies } from '@/theme/typography';
 
 export interface ChangeEmailViewProps {
   /**
@@ -281,6 +282,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surface,
     borderRadius: theme.borderRadius.md,
     padding: theme.spacing[4],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[4],

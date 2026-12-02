@@ -19,6 +19,7 @@ import {
   shareChart,
   type ChartRefusalCode,
 } from './chartResultModel';
+import { fontFamilies } from '@/theme/typography';
 
 /**
  * A refused or failed `draw_chart`: tier_required offers the upgrade sheet, every other code one
@@ -180,10 +181,10 @@ export function ChartResult({
 }
 
 const local = StyleSheet.create({
-  subject: { fontSize: 13, marginTop: 2, marginBottom: 4 },
-  note: { fontSize: 12, marginTop: 6 },
+  subject: { fontFamily: fontFamilies.regular, fontSize: 13, marginTop: 2, marginBottom: 4 },
+  note: { fontFamily: fontFamilies.regular, fontSize: 12, marginTop: 6 },
   desktopRow: { flexDirection: 'row', alignItems: 'center', gap: 24 },
   legend: { flex: 1 },
   shareRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 10, paddingVertical: 6 },
-  shareText: { fontSize: 14, fontWeight: '600' },
+  shareText: { fontSize: 14, fontFamily: fontFamilies.semiBold },
 });

@@ -26,6 +26,7 @@ import { FuelSection } from '@/components/expenses/detail/FuelSection';
 import { UtilityReadingSection } from '@/components/utilities/UtilityReadingSection';
 import { PetSection } from '@/components/expenses/detail/PetSection';
 import { canMoveExpenseRow, isMirrorOwnedRow } from '@/features/groups/groupBudgetMirror';
+import { fontFamilies } from '@/theme/typography';
 
 export default function ExpenseDetailScreen() {
   const { t } = useTranslation();
@@ -464,6 +465,7 @@ const createStyles = (theme: Theme) => ({
     padding: theme.spacing[6],
   },
   notFoundText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 18,
     color: theme.colors.textTertiary,
     marginTop: theme.spacing[4],
@@ -478,7 +480,7 @@ const createStyles = (theme: Theme) => ({
   backButtonText: {
     color: theme.colors.textInverse,
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   scrollContent: {
     padding: theme.spacing[4],
@@ -493,13 +495,13 @@ const createStyles = (theme: Theme) => ({
   },
   amountText: {
     fontSize: 36,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.danger,
   },
   discountText: {
     fontSize: 16,
     color: theme.colors.success,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     marginTop: theme.spacing[2],
   },
   sourceBadge: {
@@ -513,6 +515,7 @@ const createStyles = (theme: Theme) => ({
     borderRadius: theme.borderRadius.lg,
   },
   sourceText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
   },
@@ -637,7 +640,7 @@ const createStyles = (theme: Theme) => ({
   },
   cancelEditText: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textSecondary,
   },
   saveEditButton: {
@@ -652,7 +655,7 @@ const createStyles = (theme: Theme) => ({
   },
   saveEditText: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textInverse,
   },
   debtRepaymentBanner: {
@@ -666,7 +669,7 @@ const createStyles = (theme: Theme) => ({
   },
   debtRepaymentText: {
     fontSize: 14,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     color: theme.colors.warning,
   },
   recurringBanner: {
@@ -686,10 +689,11 @@ const createStyles = (theme: Theme) => ({
   },
   recurringBannerText: {
     fontSize: 14,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     color: theme.colors.primary,
   },
   recurringBannerPeriod: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textSecondary,
     marginTop: 2,
@@ -704,7 +708,7 @@ const createStyles = (theme: Theme) => ({
   },
   recurringStopText: {
     fontSize: 13,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.danger,
   },
   plannedBanner: {
@@ -719,6 +723,6 @@ const createStyles = (theme: Theme) => ({
   },
   plannedBannerText: {
     fontSize: 14,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
 });

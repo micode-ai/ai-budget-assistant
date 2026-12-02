@@ -19,6 +19,7 @@ import * as Clipboard from 'expo-clipboard';
 import { KeyboardAwareScreen } from '@/components/KeyboardAwareScreen';
 import { useUpgradeStore } from '@/stores/upgradeStore';
 import { api } from '@/services/api';
+import { fontFamilies } from '@/theme/typography';
 
 const ROLES: { role: AccountRole; icon: keyof typeof Ionicons.glyphMap }[] = [
   { role: 'editor', icon: 'pencil-outline' },
@@ -372,6 +373,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surface,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[3.5],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     borderWidth: 1,
@@ -490,7 +492,7 @@ const createStyles = (theme: Theme) => ({
   },
   codeText: {
     fontSize: 28,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     letterSpacing: 4,
   },

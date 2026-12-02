@@ -8,6 +8,7 @@ import { MAX_PAYMENT_HANDLE_LENGTH } from '@/features/groups/groupSplit';
 import { SETTLE_METHODS } from '@/features/groups/groupPay';
 import type { GroupMember, SettleMethod } from '@budget/shared-types';
 import { GroupButton } from './GroupButton';
+import { fontFamilies } from '@/theme/typography';
 
 /**
  * My payment method and handle for THIS group. Set by the member themself only (never copied from
@@ -160,6 +161,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[3.5],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },

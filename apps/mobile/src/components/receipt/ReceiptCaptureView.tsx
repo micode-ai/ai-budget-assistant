@@ -3,6 +3,7 @@ import { View, Text, TextInput, TouchableOpacity, ActivityIndicator, Image } fro
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   isProcessing: boolean;
@@ -161,7 +162,7 @@ const createStyles = (theme: Theme) => ({
   },
   sessionPillText: {
     fontSize: 13,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textSecondary,
   },
   instructionContainer: {
@@ -173,10 +174,11 @@ const createStyles = (theme: Theme) => ({
     fontSize: 18,
     color: theme.colors.textPrimary,
     marginTop: theme.spacing[6],
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     textAlign: 'center' as const,
   },
   exampleText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textTertiary,
     marginTop: theme.spacing[2],
@@ -189,6 +191,7 @@ const createStyles = (theme: Theme) => ({
     borderWidth: 1,
     borderColor: theme.colors.border,
     padding: theme.spacing[4],
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[6],
@@ -239,7 +242,7 @@ const createStyles = (theme: Theme) => ({
   },
   partsEntryText: {
     fontSize: 15,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.primary,
   },
   processingContainer: {
@@ -257,6 +260,7 @@ const createStyles = (theme: Theme) => ({
     marginBottom: theme.spacing[4],
   },
   processingText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textSecondary,
   },

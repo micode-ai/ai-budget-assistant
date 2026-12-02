@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { SheetDialog } from '@/components/SheetDialog';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useFinancialHealthScore, type HealthScoreComponent, type HealthColorKey } from '@/features/analytics/useFinancialHealthScore';
+import { fontFamilies } from '@/theme/typography';
 
 const GAUGE_SIZE = 88;
 const STROKE = 8;
@@ -61,7 +62,7 @@ function CircularGauge({ score, colorKey }: { score: number; colorKey: HealthCol
           }}
         />
       )}
-      <Text style={{ fontSize: 22, fontWeight: '800', color: fill }}>{score}</Text>
+      <Text style={{ fontSize: 22, fontFamily: fontFamilies.bold, color: fill }}>{score}</Text>
     </View>
   );
 }
@@ -106,7 +107,7 @@ function ComponentRow({ component }: { component: HealthScoreComponent }) {
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
         <Ionicons name={icon} size={16} color={fillColor} />
-        <Text style={{ fontSize: 13, fontWeight: '700', color: fillColor }}>
+        <Text style={{ fontSize: 13, fontFamily: fontFamilies.bold, color: fillColor }}>
           {component.included ? `${component.points}/25` : '—'}
         </Text>
       </View>
@@ -341,7 +342,7 @@ const createStyles = (theme: Theme) => ({
   },
   sheetScoreNumber: {
     fontSize: 36,
-    fontWeight: '900' as const,
+    fontFamily: fontFamilies.bold,
     lineHeight: 40,
   },
   sheetScoreLabel: {

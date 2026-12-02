@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useIsDesktopWeb } from '@/components/webLayout.constants';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   disabled: boolean;
@@ -93,6 +94,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
   },
   text: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
   },

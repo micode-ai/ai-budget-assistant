@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { MAX_GROUP_ITEMS, MAX_ITEM_NAME_LENGTH, type ItemLineDraft, type ItemsIssue } from '@/features/groups/groupItems';
+import { fontFamilies } from '@/theme/typography';
 
 interface GroupItemsEditorProps {
   lines: ItemLineDraft[];
@@ -162,6 +163,7 @@ const createStyles = (theme: Theme) => ({
     borderRadius: theme.borderRadius.md,
     paddingHorizontal: theme.spacing[3],
     paddingVertical: theme.spacing[2.5],
+    fontFamily: fontFamilies.regular,
     fontSize: 15,
     color: theme.colors.textPrimary,
     borderWidth: 1,

@@ -8,6 +8,7 @@ import {
   computeReductionBaseline,
   type ReductionBaseline,
 } from '@/features/budgets/reductionTarget';
+import { fontFamilies } from '@/theme/typography';
 
 const PERCENTS = [10, 20, 30];
 const BASELINES: ReductionBaseline[] = ['lastMonth', 'avg3Months', 'lastYearSameMonth'];
@@ -90,7 +91,7 @@ export function ReductionTargetPicker({ categoryId, currencyCode, onApply }: Pro
 
 const createStyles = (theme: Theme) => ({
   box: { marginTop: theme.spacing[3], gap: theme.spacing[2] },
-  title: { fontSize: 14, fontWeight: '600' as const, color: theme.colors.textPrimary },
+  title: { fontSize: 14, fontFamily: fontFamilies.semiBold, color: theme.colors.textPrimary },
   row: { flexDirection: 'row' as const, flexWrap: 'wrap' as const, gap: theme.spacing[2] },
   chip: {
     paddingHorizontal: theme.spacing[3],
@@ -100,7 +101,7 @@ const createStyles = (theme: Theme) => ({
     borderColor: theme.colors.border,
   },
   chipActive: { backgroundColor: theme.colors.primary, borderColor: theme.colors.primary },
-  chipText: { fontSize: 13, color: theme.colors.textPrimary },
+  chipText: { fontFamily: fontFamilies.regular, fontSize: 13, color: theme.colors.textPrimary },
   chipTextActive: { color: theme.colors.textInverse, fontWeight: '600' as const },
-  hint: { fontSize: 12, color: theme.colors.textSecondary },
+  hint: { fontFamily: fontFamilies.regular, fontSize: 12, color: theme.colors.textSecondary },
 });

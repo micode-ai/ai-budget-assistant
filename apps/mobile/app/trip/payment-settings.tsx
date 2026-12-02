@@ -9,6 +9,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { KeyboardAwareScreen } from '@/components/KeyboardAwareScreen';
 import type { SettleMethod } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 const METHODS: SettleMethod[] = ['revolut', 'paypal', 'blik', 'cash', 'other'];
 
@@ -189,6 +190,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surface,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[3.5],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     borderWidth: 1,

@@ -27,6 +27,7 @@ import { BudgetCategoryEditor, type BudgetAllocationRow } from '@/components/Bud
 import { trackAction, trackFailure } from '@/services/telemetry';
 import { ReductionTargetPicker } from '@/components/budgets/ReductionTargetPicker';
 import { resolveBudgetName } from '@/features/budgets/defaultBudgetName';
+import { fontFamilies } from '@/theme/typography';
 
 type BudgetMode = 'overall' | 'byCategory';
 
@@ -432,6 +433,7 @@ const createStyles = (theme: Theme) => ({
     marginBottom: theme.spacing[2],
   },
   fieldHint: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textTertiary,
     marginBottom: theme.spacing[2],
@@ -440,6 +442,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[4],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },
@@ -460,7 +463,7 @@ const createStyles = (theme: Theme) => ({
   },
   currencyText: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   amountInput: {
@@ -469,7 +472,7 @@ const createStyles = (theme: Theme) => ({
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[4],
     fontSize: 20,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   pickerContainer: {
@@ -490,11 +493,12 @@ const createStyles = (theme: Theme) => ({
   },
   pickerSymbol: {
     fontSize: 18,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
     width: 30,
   },
   pickerLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     flex: 1,
@@ -516,7 +520,7 @@ const createStyles = (theme: Theme) => ({
   },
   modeButtonText: {
     fontSize: 14,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     color: theme.colors.textSecondary,
   },
   modeButtonTextActive: {
@@ -543,7 +547,7 @@ const createStyles = (theme: Theme) => ({
   periodChipText: {
     fontSize: 14,
     color: theme.colors.textSecondary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   periodChipTextSelected: {
     color: theme.colors.textInverse,
@@ -572,6 +576,7 @@ const createStyles = (theme: Theme) => ({
     justifyContent: 'center' as const,
   },
   categoryChipText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
     textAlign: 'center' as const,
@@ -600,7 +605,7 @@ const createStyles = (theme: Theme) => ({
   thresholdChipText: {
     fontSize: 14,
     color: theme.colors.textSecondary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   thresholdChipTextSelected: {
     color: theme.colors.textPrimary,

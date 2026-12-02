@@ -10,6 +10,7 @@ import { formatItemQuantityLine } from '@/features/receipt/itemEditing';
 import type { ReceiptItem } from '@/features/receipt/useReceiptScanner';
 import type { Child } from '@budget/shared-types';
 import { ChildLinePicker } from '@/components/children/ChildLinePicker';
+import { fontFamilies } from '@/theme/typography';
 
 /** Child costs: the confirm card's per-line "For" pickers (state owned by `useReceiptCategorySplit`). */
 export interface ReceiptLineChildren {
@@ -257,7 +258,7 @@ const createStyles = (theme: Theme) => ({
   },
   itemsTitle: {
     fontSize: 14,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textSecondary,
     marginBottom: theme.spacing[3],
   },
@@ -278,10 +279,12 @@ const createStyles = (theme: Theme) => ({
     marginRight: theme.spacing[3],
   },
   itemDescription: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textPrimary,
   },
   itemMeta: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textSecondary,
     marginTop: 2,
@@ -289,7 +292,7 @@ const createStyles = (theme: Theme) => ({
   itemPrice: {
     fontSize: 14,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   deleteButton: {
     padding: theme.spacing[1],
@@ -307,6 +310,7 @@ const createStyles = (theme: Theme) => ({
     borderRadius: theme.borderRadius.sm,
     paddingHorizontal: theme.spacing[3],
     paddingVertical: theme.spacing[2],
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textPrimary,
   },
@@ -318,6 +322,7 @@ const createStyles = (theme: Theme) => ({
     flex: 1,
   },
   errorText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.danger,
   },
@@ -336,12 +341,13 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.primary,
   },
   editActionCancelText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
   },
   editActionSaveText: {
     fontSize: 14,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textInverse,
   },
   addItemRow: {
@@ -353,7 +359,7 @@ const createStyles = (theme: Theme) => ({
   },
   addItemText: {
     fontSize: 14,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.primary,
   },
 });

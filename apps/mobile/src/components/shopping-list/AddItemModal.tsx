@@ -6,6 +6,7 @@ import { KeyboardAvoidingScreen as KeyboardAvoidingView } from '@/components/Key
 import { useProductSearch } from '@/hooks/useProductSearch';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { ProductListItem } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 interface AddItemModalProps {
   visible: boolean;
@@ -282,5 +283,5 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     marginTop: theme.spacing[3],
   },
-  doneButtonText: { fontSize: 16, fontWeight: '600' as const, color: theme.colors.textPrimary },
+  doneButtonText: { fontSize: 16, fontFamily: fontFamilies.semiBold, color: theme.colors.textPrimary },
 });

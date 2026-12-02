@@ -15,6 +15,7 @@ import { isSettingsRootPath } from '@/features/settings/settingsRegistry';
 import { AccountSwitcher } from '@/components/AccountSwitcher';
 import { WebSidebar } from '@/components/WebSidebar';
 import { TOP_BAR_HEIGHT, WEB_TOP_BAR_PADDING_X } from '@/components/webLayout.constants';
+import { fontFamilies } from '@/theme/typography';
 
 /*
  * **There is deliberately no section title beside the brand, and the dead
@@ -180,7 +181,7 @@ export function WebTopBar() {
   const badgeText = {
     color: theme.colors.onSemantic,
     fontSize: 9,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   };
 
   return (
@@ -290,7 +291,7 @@ const styles = StyleSheet.create({
   // the nav still reads as content inside the bar rather than starting a new
   // edge. It lives on the brand, never on `WebSidebar`, which is the same
   // component the vertical sidebar renders.
-  brand: { fontSize: 18, marginRight: 16 },
+  brand: { fontFamily: fontFamilies.regular, fontSize: 18, marginRight: 16 },
   spacer: { flex: 1 },
   controls: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   // 1px hairline at low opacity - the colour is applied inline from

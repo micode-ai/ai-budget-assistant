@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import type { Child } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   /** Active children of the current account. */
@@ -77,8 +78,8 @@ const createStyles = (theme: Theme) => ({
     alignItems: 'center' as const,
     marginBottom: theme.spacing[2],
   },
-  title: { fontSize: 16, fontWeight: '600' as const, color: theme.colors.textPrimary },
-  cancel: { fontSize: 16, fontWeight: '600' as const, color: theme.colors.primary },
+  title: { fontSize: 16, fontFamily: fontFamilies.semiBold, color: theme.colors.textPrimary },
+  cancel: { fontSize: 16, fontFamily: fontFamilies.semiBold, color: theme.colors.primary },
   note: { ...theme.textStyles.bodySm, color: theme.colors.textTertiary, marginBottom: theme.spacing[2] },
   list: { maxHeight: 360 },
   row: {
@@ -90,9 +91,10 @@ const createStyles = (theme: Theme) => ({
     borderBottomColor: theme.colors.divider,
   },
   dot: { width: 12, height: 12, borderRadius: 6 },
-  rowText: { fontSize: 15, flex: 1, color: theme.colors.textPrimary },
+  rowText: { fontFamily: fontFamilies.regular, fontSize: 15, flex: 1, color: theme.colors.textPrimary },
   rowTextPicked: { color: theme.colors.primary, fontWeight: '600' as const },
   empty: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     textAlign: 'center' as const,
     paddingVertical: theme.spacing[4],
@@ -106,5 +108,5 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.primary,
   },
   confirmDisabled: { opacity: 0.4 },
-  confirmText: { fontSize: 16, fontWeight: '600' as const, color: theme.colors.textInverse },
+  confirmText: { fontSize: 16, fontFamily: fontFamilies.semiBold, color: theme.colors.textInverse },
 });

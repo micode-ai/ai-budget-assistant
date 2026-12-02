@@ -53,6 +53,7 @@ import { maybeAskForReview } from '@/features/review/maybeAskForReview';
 import { MIN_TRANSACTIONS_AFTER_MANUAL_SAVE } from '@/features/review/shouldAskForReview';
 import { useCaptureSuggestionStore } from '@/stores/captureSuggestionStore';
 import { hasUsedFasterCapture } from '@/features/captureSuggestion/captureSuggestion';
+import { fontFamilies } from '@/theme/typography';
 
 function countryDisplayName(code: string): string {
   try {
@@ -623,7 +624,7 @@ const createStyles = (theme: Theme) => ({
     borderColor: theme.colors.primary,
   },
   travelChipMain: { flex: 1, flexDirection: 'row' as const, alignItems: 'center' as const, gap: 8 },
-  travelChipText: { flex: 1, fontSize: 14, color: theme.colors.textPrimary },
+  travelChipText: { flex: 1, fontFamily: fontFamilies.regular, fontSize: 14, color: theme.colors.textPrimary },
   currencyButton: {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
@@ -636,12 +637,12 @@ const createStyles = (theme: Theme) => ({
   },
   currencyText: {
     fontSize: 24,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   amountInput: {
     fontSize: 48,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
     minWidth: 120,
     textAlign: 'center' as const,
@@ -664,11 +665,12 @@ const createStyles = (theme: Theme) => ({
   },
   pickerSymbol: {
     fontSize: 18,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
     width: 30,
   },
   pickerLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     flex: 1,
@@ -685,6 +687,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[4],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },
@@ -712,6 +715,7 @@ const createStyles = (theme: Theme) => ({
     justifyContent: 'center' as const,
   },
   categoryChipText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
     textAlign: 'center' as const,
@@ -749,6 +753,6 @@ const createStyles = (theme: Theme) => ({
   dateButtonText: {
     fontSize: 16,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
 });

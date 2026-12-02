@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text } from 'react-native';
 import { useStyles, useTheme, type Theme } from '@/theme';
 import { useTranslation } from 'react-i18next';
+import { fontFamilies } from '@/theme/typography';
 
 interface StreakWidgetProps {
   currentStreak: number;
@@ -63,11 +64,12 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[2],
   },
   fireIcon: {
+    fontFamily: fontFamilies.regular,
     fontSize: 28,
   },
   streakNumber: {
     fontSize: 36,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     lineHeight: 42,
   },
   streakLabel: {
@@ -91,10 +93,11 @@ const createStyles = (theme: Theme) => ({
     gap: 4,
   },
   compactIcon: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
   },
   compactNumber: {
     fontSize: 16,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
   },
 });

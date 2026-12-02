@@ -5,6 +5,7 @@ import { api } from '@/services/api';
 import { materializeReceipt, releaseReceipt } from '@/features/receipt/receiptImageCache';
 import { useTheme } from '@/theme';
 import { usePdfPages } from '@/components/receipt/pdf/usePdfPages';
+import { fontFamilies } from '@/theme/typography';
 
 /**
  * A receipt thumbnail fetched on demand. Nothing is stored for it: the image is written to a
@@ -83,7 +84,7 @@ export function ReceiptThumb({
         <>
           <Image source={{ uri: pdf.uris[0] }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
           <View style={{ position: 'absolute', top: 6, right: 6, backgroundColor: theme.colors.primary, borderRadius: 4, paddingHorizontal: 5, paddingVertical: 1 }}>
-            <Text style={{ color: theme.colors.textInverse, fontWeight: '700', fontSize: 10 }}>PDF</Text>
+            <Text style={{ color: theme.colors.textInverse, fontFamily: fontFamilies.bold, fontSize: 10 }}>PDF</Text>
           </View>
         </>
       ) : state === 'pdf' && pdf.state === 'rendering' ? (
@@ -91,7 +92,7 @@ export function ReceiptThumb({
       ) : state === 'pdf' ? (
         <View style={{ alignItems: 'center', gap: 4 }}>
           <Ionicons name="document-text-outline" size={36} color={theme.colors.primary} />
-          <Text style={{ color: theme.colors.primary, fontWeight: '700', fontSize: 13 }}>PDF</Text>
+          <Text style={{ color: theme.colors.primary, fontFamily: fontFamilies.bold, fontSize: 13 }}>PDF</Text>
         </View>
       ) : state === 'loading' ? (
         <ActivityIndicator color={theme.colors.textTertiary} />

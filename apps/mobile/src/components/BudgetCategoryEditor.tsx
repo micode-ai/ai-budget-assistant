@@ -13,6 +13,7 @@ import { getCategoryDisplayName } from '../utils/categoryDisplayName';
 import { useTheme, useStyles, type Theme } from '../theme';
 import { formatCurrency, sortCategoriesAsTree } from '@budget/shared-utils';
 import { CreateCategoryModal } from './CreateCategoryModal';
+import { fontFamilies } from '@/theme/typography';
 
 export interface BudgetAllocationRow {
   categoryId: string;
@@ -156,6 +157,7 @@ export const BudgetCategoryEditor: React.FC<BudgetCategoryEditorProps> = ({
 
 const createStyles = (theme: Theme) => ({
   hint: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textTertiary,
     marginBottom: theme.spacing[3],
@@ -175,7 +177,7 @@ const createStyles = (theme: Theme) => ({
     flex: 1,
     fontSize: 14,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   amountInput: {
     width: 100,
@@ -185,7 +187,7 @@ const createStyles = (theme: Theme) => ({
     paddingHorizontal: theme.spacing[3],
     paddingVertical: theme.spacing[2],
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     textAlign: 'right' as const,
     color: theme.colors.textPrimary,
     backgroundColor: theme.colors.surfaceSecondary,
@@ -203,7 +205,7 @@ const createStyles = (theme: Theme) => ({
   addText: {
     fontSize: 14,
     color: theme.colors.primary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   pickerContainer: {
     backgroundColor: theme.colors.surfaceSecondary,
@@ -239,6 +241,7 @@ const createStyles = (theme: Theme) => ({
     borderRadius: 4,
   },
   chipText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
   },
@@ -247,6 +250,7 @@ const createStyles = (theme: Theme) => ({
     paddingTop: theme.spacing[2],
   },
   closePickerText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textTertiary,
   },
@@ -261,12 +265,12 @@ const createStyles = (theme: Theme) => ({
   },
   totalLabel: {
     fontSize: 15,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textSecondary,
   },
   totalAmount: {
     fontSize: 20,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textPrimary,
   },
 });

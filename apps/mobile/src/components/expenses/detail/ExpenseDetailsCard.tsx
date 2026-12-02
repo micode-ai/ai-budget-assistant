@@ -39,6 +39,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { GroupTransactionBanner } from '@/components/groups/GroupTransactionBanner';
 import { isMirrorOwnedRow, stripMirrorOwnedFields } from '@/features/groups/groupBudgetMirror';
 import type { Currency, Expense, ExpenseCategorySplit, Tag } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 export interface ExpenseDetailsCardHandle {
   triggerSave: () => Promise<void>;
@@ -679,6 +680,7 @@ const createStyles = (theme: Theme) => ({
     borderBottomColor: theme.colors.divider,
   },
   detailLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textTertiary,
     marginBottom: theme.spacing[1],
@@ -686,12 +688,12 @@ const createStyles = (theme: Theme) => ({
   detailValue: {
     fontSize: 16,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   detailEditInput: {
     fontSize: 16,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     borderBottomWidth: 1,
     borderBottomColor: theme.colors.primary,
     paddingVertical: theme.spacing[1],
@@ -715,7 +717,7 @@ const createStyles = (theme: Theme) => ({
   },
   currencyChipText: {
     fontSize: 14,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   pickerContainer: {
@@ -736,11 +738,12 @@ const createStyles = (theme: Theme) => ({
   },
   pickerSymbol: {
     fontSize: 18,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
     width: 30,
   },
   pickerLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     flex: 1,
@@ -758,7 +761,7 @@ const createStyles = (theme: Theme) => ({
   datePickerText: {
     fontSize: 16,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   categoryGrid: {
     flexDirection: 'row' as const,
@@ -779,6 +782,7 @@ const createStyles = (theme: Theme) => ({
     justifyContent: 'center' as const,
   },
   categoryChipText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
     textAlign: 'center' as const,
@@ -802,14 +806,15 @@ const createStyles = (theme: Theme) => ({
     flex: 1,
     fontSize: 14,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   splitAmount: {
     fontSize: 14,
     color: theme.colors.textPrimary,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
   },
   splitPercent: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textTertiary,
     width: 36,
@@ -830,7 +835,7 @@ const createStyles = (theme: Theme) => ({
   splitButtonText: {
     fontSize: 14,
     color: theme.colors.primary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   debtSection: {
     marginTop: theme.spacing[4],
@@ -846,7 +851,7 @@ const createStyles = (theme: Theme) => ({
   },
   debtHeaderText: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.primary,
   },
   debtRow: {
@@ -855,12 +860,13 @@ const createStyles = (theme: Theme) => ({
     alignItems: 'center' as const,
   },
   debtRowLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
   },
   debtRowValue: {
     fontSize: 14,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     color: theme.colors.textPrimary,
   },
   recordRepaymentButton: {
@@ -875,7 +881,7 @@ const createStyles = (theme: Theme) => ({
   },
   recordRepaymentText: {
     fontSize: 14,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.success,
   },
 });

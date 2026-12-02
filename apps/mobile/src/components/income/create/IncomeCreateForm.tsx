@@ -28,6 +28,7 @@ import { getCategoryDisplayName } from '@/utils/categoryDisplayName';
 import { CreateCategoryModal } from '@/components/CreateCategoryModal';
 import { DatePicker } from '@/components/DatePicker';
 import { trackAction } from '@/services/telemetry';
+import { fontFamilies } from '@/theme/typography';
 
 /**
  * Prefill fields the various "hand off to the create form" flows pass today —
@@ -431,12 +432,12 @@ const createStyles = (theme: Theme) => ({
   },
   currencyText: {
     fontSize: 24,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   amountInput: {
     fontSize: 48,
-    fontWeight: 'bold' as const,
+    fontFamily: fontFamilies.bold,
     minWidth: 120,
     textAlign: 'center' as const,
   },
@@ -458,11 +459,12 @@ const createStyles = (theme: Theme) => ({
   },
   pickerSymbol: {
     fontSize: 18,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
     width: 30,
   },
   pickerLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     flex: 1,
@@ -487,12 +489,13 @@ const createStyles = (theme: Theme) => ({
   dateButtonText: {
     fontSize: 16,
     color: theme.colors.textPrimary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   textInput: {
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[4],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },
@@ -520,6 +523,7 @@ const createStyles = (theme: Theme) => ({
     justifyContent: 'center' as const,
   },
   categoryChipText: {
+    fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
     textAlign: 'center' as const,
@@ -577,10 +581,11 @@ const createStyles = (theme: Theme) => ({
   },
   debtBannerText: {
     fontSize: 14,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.warning,
   },
   debtBannerContact: {
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textSecondary,
     marginLeft: 'auto' as const,
@@ -596,6 +601,7 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[2],
   },
   debtToggleLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
   },
@@ -614,6 +620,7 @@ const createStyles = (theme: Theme) => ({
   },
   debtDateText: {
     flex: 1,
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textPrimary,
   },

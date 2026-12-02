@@ -23,6 +23,7 @@ import { ProductDetailModal } from '@/components/settings/ProductDetailModal';
 import { SettingsScreenList } from '../SettingsScreenList';
 import { useSettingsPane } from '../SettingsPaneContext';
 import type { ProductListItem } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 /**
  * Rows the pane renders before withholding the rest behind "+N more".
@@ -621,7 +622,7 @@ const createStyles = (theme: Theme) => ({
     paddingVertical: theme.spacing[3],
     paddingHorizontal: theme.spacing[4],
   },
-  aiButtonText: { fontSize: 14, fontWeight: '600' as const, color: theme.colors.textInverse },
+  aiButtonText: { fontSize: 14, fontFamily: fontFamilies.semiBold, color: theme.colors.textInverse },
   mergeButton: {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
@@ -633,7 +634,7 @@ const createStyles = (theme: Theme) => ({
     paddingVertical: theme.spacing[3],
     paddingHorizontal: theme.spacing[4],
   },
-  mergeButtonText: { fontSize: 14, fontWeight: '600' as const, color: theme.colors.primary },
+  mergeButtonText: { fontSize: 14, fontFamily: fontFamilies.semiBold, color: theme.colors.primary },
 
   sectionHeader: {
     flexDirection: 'row' as const,
@@ -764,5 +765,5 @@ const createStyles = (theme: Theme) => ({
     borderRadius: theme.borderRadius.lg,
   },
   mergeBtnDisabled: { opacity: 0.45 },
-  mergeBtnText: { fontSize: 16, fontWeight: '600' as const, color: theme.colors.textInverse },
+  mergeBtnText: { fontSize: 16, fontFamily: fontFamilies.semiBold, color: theme.colors.textInverse },
 });

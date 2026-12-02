@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { AiUsageBadge } from '@/components/AiUsageBadge';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useUpgradeStore } from '@/stores/upgradeStore';
+import { fontFamilies } from '@/theme/typography';
 
 interface AiInsight {
   id: string;
@@ -151,7 +152,7 @@ const createStyles = (theme: Theme) => ({
   },
   proGatedChipText: {
     fontSize: 13,
-    fontWeight: '700' as const,
+    fontFamily: fontFamilies.bold,
     color: theme.colors.textInverse,
   },
   section: {

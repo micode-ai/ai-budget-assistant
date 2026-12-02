@@ -12,6 +12,7 @@ import {
   isStandalone,
   shouldShowIosPrompt,
 } from '@/features/install/iosInstall';
+import { fontFamilies } from '@/theme/typography';
 
 function readDismissedAt(): number | null {
   try {
@@ -127,9 +128,9 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
   },
   headerText: { flex: 1 },
-  title: { fontSize: 16, fontWeight: '700' as const, color: theme.colors.textPrimary },
-  body: { marginTop: 4, fontSize: 14, color: theme.colors.textSecondary },
+  title: { fontSize: 16, fontFamily: fontFamilies.bold, color: theme.colors.textPrimary },
+  body: { marginTop: 4, fontFamily: fontFamilies.regular, fontSize: 14, color: theme.colors.textSecondary },
   step: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 10, marginTop: 12, paddingLeft: 4 },
-  stepNum: { width: 18, fontSize: 14, fontWeight: '700' as const, color: theme.colors.textTertiary },
-  stepText: { flex: 1, fontSize: 14, color: theme.colors.textPrimary },
+  stepNum: { width: 18, fontSize: 14, fontFamily: fontFamilies.bold, color: theme.colors.textTertiary },
+  stepText: { flex: 1, fontFamily: fontFamilies.regular, fontSize: 14, color: theme.colors.textPrimary },
 });

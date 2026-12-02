@@ -18,6 +18,7 @@ import {
   type ReceiptVaultMerchant,
   type VaultPeriod,
 } from '@/features/receipt/receiptVault';
+import { fontFamilies } from '@/theme/typography';
 
 const PERIOD_LABEL: Record<VaultPeriod, string> = {
   all: 'receiptVault.periodAll',
@@ -262,7 +263,7 @@ const createStyles = (theme: Theme) => ({
     borderRadius: 8,
     paddingHorizontal: theme.spacing[3],
   },
-  searchInput: { flex: 1, paddingVertical: theme.spacing[2], color: theme.colors.textPrimary, fontSize: 14 },
+  searchInput: { flex: 1, paddingVertical: theme.spacing[2], color: theme.colors.textPrimary, fontFamily: fontFamilies.regular, fontSize: 14 },
   chipRow: { gap: theme.spacing[2] },
   chip: {
     flexDirection: 'row' as const,
@@ -275,7 +276,7 @@ const createStyles = (theme: Theme) => ({
     borderColor: theme.colors.borderLight,
   },
   chipActive: { backgroundColor: theme.colors.primaryLight, borderColor: theme.colors.primary },
-  chipText: { fontSize: 13, fontWeight: '500' as const, color: theme.colors.textTertiary },
+  chipText: { fontSize: 13, fontFamily: fontFamilies.medium, color: theme.colors.textTertiary },
   chipTextActive: { color: theme.colors.primary },
   pill: { gap: 6, flexShrink: 1, minWidth: 0 },
   pillText: { flexShrink: 1 },
@@ -288,11 +289,12 @@ const createStyles = (theme: Theme) => ({
     paddingHorizontal: theme.spacing[3],
     paddingVertical: theme.spacing[2],
     color: theme.colors.textPrimary,
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
   },
   amountInput: { flex: 1, minWidth: 80 },
   dayButton: { flex: 1, flexDirection: 'row' as const, alignItems: 'center' as const, gap: theme.spacing[2] },
-  dayText: { color: theme.colors.textPrimary, fontSize: 14, flexShrink: 1 },
-  dayPlaceholder: { color: theme.colors.textTertiary, fontSize: 14, flexShrink: 1 },
-  clear: { color: theme.colors.primary, fontSize: 13, fontWeight: '600' as const },
+  dayText: { color: theme.colors.textPrimary, fontFamily: theme.fonts.regular, fontSize: 14, flexShrink: 1 },
+  dayPlaceholder: { color: theme.colors.textTertiary, fontFamily: theme.fonts.regular, fontSize: 14, flexShrink: 1 },
+  clear: { color: theme.colors.primary, fontSize: 13, fontFamily: fontFamilies.semiBold },
 });

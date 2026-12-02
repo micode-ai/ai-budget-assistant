@@ -5,6 +5,7 @@ import { SplitEditor } from '@/components/SplitEditor';
 import { useStyles, useTheme, type Theme } from '@/theme';
 import type { Currency } from '@budget/shared-types';
 import type { CategorySplitEditorState } from '@/hooks/useCategorySplitEditor';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props extends CategorySplitEditorState {
   totalAmount: number;
@@ -105,7 +106,7 @@ const createStyles = (theme: Theme) => ({
   splitButtonText: {
     fontSize: 14,
     color: theme.colors.primary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
   splitHeader: {
     flexDirection: 'row' as const,
@@ -121,15 +122,17 @@ const createStyles = (theme: Theme) => ({
   },
   splitName: {
     flex: 1,
+    fontFamily: fontFamilies.regular,
     fontSize: 14,
     color: theme.colors.textPrimary,
   },
   splitAmount: {
     fontSize: 14,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textPrimary,
   },
   splitPercent: {
+    fontFamily: fontFamilies.regular,
     fontSize: 12,
     color: theme.colors.textTertiary,
     width: 36,
@@ -143,6 +146,6 @@ const createStyles = (theme: Theme) => ({
   splitEditText: {
     fontSize: 13,
     color: theme.colors.primary,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
   },
 });

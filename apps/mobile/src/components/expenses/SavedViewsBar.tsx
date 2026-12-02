@@ -9,6 +9,7 @@ import { useSubscriptionStore } from '@/stores/subscriptionStore';
 import { useSavedViewStore } from '@/stores/savedViewStore';
 import { showAlert } from '@/utils/alert';
 import { viewMatches, isEmptyView, type SavedView, type SavedViewSnapshot, type ScreenFilterState } from '@/features/expenses/savedViews';
+import { fontFamilies } from '@/theme/typography';
 
 interface Props {
   /** Live filter state of the host screen (phone or desktop). */
@@ -123,8 +124,8 @@ const styles = StyleSheet.create({
   wrap: { paddingVertical: 4 },
   row: { paddingHorizontal: 16, gap: 8, alignItems: 'center' },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16, borderWidth: 1, maxWidth: 200 },
-  chipText: { fontSize: 13, fontWeight: '500' },
+  chipText: { fontSize: 13, fontFamily: fontFamilies.medium },
   editRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 6, gap: 4 },
-  input: { flex: 1, borderWidth: 1, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6, fontSize: 14 },
+  input: { flex: 1, borderWidth: 1, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6, fontFamily: fontFamilies.regular, fontSize: 14 },
   iconBtn: { padding: 6 },
 });

@@ -6,6 +6,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { api } from '@/services/api';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
+import { fontFamilies } from '@/theme/typography';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -118,7 +119,7 @@ export function AiSettings() {
             <Text style={[styles.themeChipText, aiModel === item.key && styles.themeChipTextActive]} numberOfLines={1}>
               {item.label}
             </Text>
-            <Text style={{ fontSize: 10, color: aiModel === item.key ? theme.colors.primary : theme.colors.textTertiary, marginTop: 2 }}>
+            <Text style={{ fontFamily: fontFamilies.regular, fontSize: 10, color: aiModel === item.key ? theme.colors.primary : theme.colors.textTertiary, marginTop: 2 }}>
               {item.cost} {t('settings.aiModelCost')}
             </Text>
           </TouchableOpacity>

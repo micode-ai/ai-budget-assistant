@@ -27,6 +27,7 @@ import {
   type CategoryRowTouch,
   type CategoryTreeItem,
 } from './CategoryDragList';
+import { fontFamilies } from '@/theme/typography';
 
 
 /**
@@ -615,6 +616,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[4],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[4],
@@ -639,6 +641,7 @@ const createStyles = (theme: Theme) => ({
     justifyContent: 'center' as const,
   },
   iconEmoji: {
+    fontFamily: fontFamilies.regular,
     fontSize: 22,
   },
   sectionLabel: {
@@ -676,7 +679,7 @@ const createStyles = (theme: Theme) => ({
   },
   cancelText: {
     fontSize: 16,
-    fontWeight: '500' as const,
+    fontFamily: fontFamilies.medium,
     color: theme.colors.textSecondary,
   },
   saveButton: {
@@ -692,7 +695,7 @@ const createStyles = (theme: Theme) => ({
   },
   saveText: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontFamily: fontFamilies.semiBold,
     color: theme.colors.textInverse,
   },
 });

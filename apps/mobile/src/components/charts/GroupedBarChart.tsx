@@ -1,5 +1,6 @@
 import { View, Text } from 'react-native';
 import { useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 
 interface GroupedBarValue {
   value: number;
@@ -162,6 +163,7 @@ const createStyles = (theme: Theme) => ({
     textAlign: 'center' as const,
   },
   valueLabel: {
+    fontFamily: fontFamilies.regular,
     fontSize: 8,
     color: theme.colors.textSecondary,
     marginBottom: theme.spacing[0.5],

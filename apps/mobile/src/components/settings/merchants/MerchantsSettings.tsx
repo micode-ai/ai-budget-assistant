@@ -21,6 +21,7 @@ import { RenameMerchantModal } from './RenameMerchantModal';
 import { MergeMerchantsModal } from './MergeMerchantsModal';
 import { ReapplyMerchantRuleModal } from './ReapplyMerchantRuleModal';
 import { MerchantCapsCard } from './MerchantCapsCard';
+import { fontFamilies } from '@/theme/typography';
 
 /**
  * The merchants screen's body: the merchant list with its rename / merge /
@@ -488,5 +489,5 @@ const createStyles = (theme: Theme) => ({
     paddingVertical: theme.spacing[3.5], borderRadius: theme.borderRadius.lg,
   },
   mergeButtonDisabled: { opacity: 0.5 },
-  mergeButtonText: { fontSize: 16, fontWeight: '600' as const, color: theme.colors.textInverse },
+  mergeButtonText: { fontSize: 16, fontFamily: fontFamilies.semiBold, color: theme.colors.textInverse },
 });

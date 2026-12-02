@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { GroupSummary } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 interface GroupListRowProps {
   group: GroupSummary;
@@ -71,6 +72,7 @@ const createStyles = (theme: Theme) => ({
     justifyContent: 'center' as const,
   },
   emoji: {
+    fontFamily: fontFamilies.regular,
     fontSize: 22,
   },
   info: {

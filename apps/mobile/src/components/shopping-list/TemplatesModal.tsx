@@ -3,6 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { ShoppingListTemplate } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 interface TemplatesModalProps {
   visible: boolean;
@@ -182,5 +183,5 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     marginTop: theme.spacing[3],
   },
-  doneButtonText: { fontSize: 16, fontWeight: '600' as const, color: theme.colors.textPrimary },
+  doneButtonText: { fontSize: 16, fontFamily: fontFamilies.semiBold, color: theme.colors.textPrimary },
 });

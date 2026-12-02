@@ -6,6 +6,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { useFamilyFeedStore } from '@/stores/familyFeedStore';
 import { FeedGroupCard } from '@/components/feed/FeedGroupCard';
 import type { FeedGroup } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 export default function FamilyFeedScreen() {
   const { t } = useTranslation();
@@ -55,6 +56,6 @@ const createStyles = (theme: Theme) =>
     list: { padding: 16, paddingBottom: 40 },
     emptyContainer: { flex: 1 },
     empty: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 8, paddingHorizontal: 32 },
-    emptyTitle: { fontSize: 17, fontWeight: '600', textAlign: 'center' },
-    emptyDesc: { fontSize: 14, textAlign: 'center', lineHeight: 20 },
+    emptyTitle: { fontSize: 17, fontFamily: fontFamilies.semiBold, textAlign: 'center' },
+    emptyDesc: { fontFamily: fontFamilies.regular, fontSize: 14, textAlign: 'center', lineHeight: 20 },
   });

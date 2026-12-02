@@ -15,6 +15,7 @@ import { MAX_GROUP_NAME_LENGTH, MAX_MEMBER_NAME_LENGTH } from '@/features/groups
 import { GroupButton } from './GroupButton';
 import { GroupOfflineBanner } from './GroupOfflineBanner';
 import type { GroupFormHandle, GroupFormState } from './groupFormHandle';
+import { fontFamilies } from '@/theme/typography';
 
 interface GroupCreateFormProps {
   /**
@@ -197,6 +198,7 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surface,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[3.5],
+    fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
     borderWidth: 1,

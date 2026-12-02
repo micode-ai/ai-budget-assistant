@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { usePurchaseRequestStore } from '@/stores/purchaseRequestStore';
 import { useTheme } from '@/theme';
 import type { PurchaseRequest } from '@budget/shared-types';
+import { fontFamilies } from '@/theme/typography';
 
 type Tab = 'PENDING' | 'APPROVED' | 'all';
 
@@ -119,17 +120,17 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   tabs: { flexDirection: 'row', borderBottomWidth: 1 },
   tab: { flex: 1, alignItems: 'center', paddingVertical: 12 },
-  tabText: { fontSize: 14, fontWeight: '500' },
+  tabText: { fontSize: 14, fontFamily: fontFamilies.medium },
   tabIndicator: { position: 'absolute', bottom: 0, height: 2, width: '60%' },
   card: { borderRadius: 12, padding: 16, borderWidth: 1, gap: 4 },
   cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  cardTitle: { fontSize: 16, fontWeight: '600', flex: 1, marginRight: 8 },
-  statusBadge: { fontSize: 12, fontWeight: '600' },
-  amount: { fontSize: 20, fontWeight: '700' },
-  meta: { fontSize: 13 },
+  cardTitle: { fontSize: 16, fontFamily: fontFamilies.semiBold, flex: 1, marginRight: 8 },
+  statusBadge: { fontSize: 12, fontFamily: fontFamilies.semiBold },
+  amount: { fontSize: 20, fontFamily: fontFamilies.bold },
+  meta: { fontFamily: fontFamilies.regular, fontSize: 13 },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, padding: 32 },
-  emptyText: { fontSize: 16, fontWeight: '600', textAlign: 'center' },
-  emptySubtext: { fontSize: 14, textAlign: 'center' },
+  emptyText: { fontSize: 16, fontFamily: fontFamilies.semiBold, textAlign: 'center' },
+  emptySubtext: { fontFamily: fontFamilies.regular, fontSize: 14, textAlign: 'center' },
   fab: {
     position: 'absolute', bottom: 24, right: 24, width: 56, height: 56,
     borderRadius: 28, alignItems: 'center', justifyContent: 'center',
