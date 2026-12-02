@@ -84,5 +84,11 @@ Things learned doing it, for the next refresh:
   a URL in the XR field fails validation ("Video must be 360°, 180° or 3D").
 - The review step asks for an *AI asset declaration*; answered "Don't label assets" (real app
   screenshots composed by scripts, no generated imagery).
-- The custom store listings (several exist under *Store listings*) were not touched in this
-  refresh; check what they show before the next one.
+- **Custom store listings override the main listing by COUNTRY, whatever the device language.**
+  Eight exist (RU ×5 countries, PL, UA, SP, FR ×5, DE ×3, BY, NL). They were missed on
+  2026-11-30, so anyone in Poland kept seeing the June screenshots and no video. Updated
+  2026-12-02 (16 language versions × screenshots + video, 32 changes sent for review). RU_Listing
+  has only an en-US slot holding Russian text, so it carries the `ru` set; the others carry `en`
+  in en-US plus their own language. A refresh must update the main listing, its translations AND
+  every custom listing. Check from outside with
+  `play.google.com/store/apps/details?id=com.budget.assistant&hl=<lang>&gl=<country>`.
