@@ -22,6 +22,7 @@ const tabIcons = {
 
 function TabHeader({ title }: { title: string }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const unreadAlertCount = useAlertStore((s) => s.unreadCount) + useInvitationStore((s) => s.invitations.length);
 
@@ -42,30 +43,47 @@ function TabHeader({ title }: { title: string }) {
         <CurrencyPill compact />
         <View style={{ flex: 1 }} />
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          <TouchableOpacity onPress={() => router.push('/alerts')} style={btn}>
+          <TouchableOpacity
+            onPress={() => router.push('/alerts')}
+            style={btn}
+            accessibilityRole="button"
+            accessibilityLabel={t('alerts.title')}
+          >
             <Ionicons name="notifications-outline" size={20} color={theme.colors.textInverse} />
             {unreadAlertCount > 0 && (
+              // Same badge as WebTopBar (see the reasoning there): `danger`, not a
+              // hardcoded red, plus a 2px ring in the header's own `primary` so the
+              // disc separates from an accent ground of nearly equal luminance
+              // (contrast 1.00-1.61 across the accents). The box grew 15 -> 19px
+              // because an RN border is drawn inside it; top/right shift by 2.
               <View
                 style={{
                   position: 'absolute',
-                  top: -1,
-                  right: -1,
-                  minWidth: 15,
-                  height: 15,
-                  borderRadius: 7.5,
-                  backgroundColor: '#E53935',
+                  top: -3,
+                  right: -3,
+                  minWidth: 19,
+                  height: 19,
+                  borderRadius: 9.5,
+                  backgroundColor: theme.colors.danger,
+                  borderWidth: 2,
+                  borderColor: theme.colors.primary,
                   alignItems: 'center',
                   justifyContent: 'center',
                   paddingHorizontal: 3,
                 }}
               >
-                <Text style={{ color: '#FFFFFF', fontSize: 9, fontWeight: '700' }}>
+                <Text style={{ color: theme.colors.onSemantic, fontSize: 9, fontFamily: theme.fonts.bold }}>
                   {unreadAlertCount > 9 ? '9+' : unreadAlertCount}
                 </Text>
               </View>
             )}
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => router.push('/settings')} style={btn}>
+          <TouchableOpacity
+            onPress={() => router.push('/settings')}
+            style={btn}
+            accessibilityRole="button"
+            accessibilityLabel={t('nav.settings')}
+          >
             <Ionicons name="settings-outline" size={20} color={theme.colors.textInverse} />
           </TouchableOpacity>
         </View>

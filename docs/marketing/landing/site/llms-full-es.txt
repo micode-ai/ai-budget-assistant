@@ -5463,7 +5463,7 @@ Elige tu tema:
 - **Claro** — siempre usa el tema claro
 - **Oscuro** — siempre usa el tema oscuro
 
-**Color de acento** — elige el color de resalte de la app, usado en botones, enlaces y la pestaña activa. Toca una muestra predefinida, o toca **Personalizado** para abrir el selector de color y elegir cualquier color. Tu color de acento funciona tanto en modo claro como oscuro y se guarda en tu cuenta, por lo que te acompaña en todos tus dispositivos. Toca la muestra predeterminada para volver al color original.
+**Color de acento** — elige el color de resalte de la app, usado en botones, enlaces y la pestaña activa. Toca una muestra predefinida, o toca **Personalizado** para abrir el selector de color y elegir cualquier color. Tu color de acento funciona tanto en modo claro como oscuro y se guarda en tu cuenta, por lo que te acompaña en todos tus dispositivos. Toca la muestra predeterminada para volver al color original. Para que el texto de botones y enlaces siempre se lea bien, la app puede mostrar tu color un poco más oscuro o más claro, o poner texto oscuro en lugar de blanco sobre él; la vista previa del selector muestra exactamente cómo se verá.
 
 ## Preferencias de IA
 

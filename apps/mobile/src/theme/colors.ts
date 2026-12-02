@@ -53,20 +53,25 @@ export interface ThemeColors {
 
 export const lightColors: ThemeColors = {
   // Brand
-  primary: '#E37F2B',
+  // Deepened from the brand #E37F2B so white text on it passes WCAG AA
+  // (2.86:1 -> 5.29:1) and it still reads >= 4.5:1 as text on every light
+  // surface, primaryLight included. Pinned by __tests__/contrast.test.ts.
+  primary: '#A8550F',
   primaryLight: '#FDF0E4',
-  primaryDark: '#C46A1A',
+  primaryDark: '#8A4409',
   secondary: '#F5A623',
   accent: '#FFBA60',
 
   // Semantic
-  success: '#4CAF50',
+  // Semantic colours double as TEXT (amounts, statuses): each passes 4.5:1
+  // on surface and on its own *Light tint, and onSemantic white passes on it.
+  success: '#2E7D32',
   successLight: '#E8F5E9',
-  warning: '#F5A623',
+  warning: '#B45309',
   warningLight: '#FFF3DC',
-  danger: '#FF6B6B',
+  danger: '#C62828',
   dangerLight: '#FFE5E5',
-  info: '#45B7D1',
+  info: '#0E7490',
 
   // Surfaces
   background: '#F8FAFB',
@@ -77,10 +82,10 @@ export const lightColors: ThemeColors = {
   // Text
   textPrimary: '#1A1D26',
   textSecondary: '#5E6272',
-  textTertiary: '#9CA3B4',
+  textTertiary: '#656C7A',
   textInverse: '#FFFFFF',
   onSemantic: '#FFFFFF',
-  textLink: '#E37F2B',
+  textLink: '#A8550F',
   textDisabled: '#C5C9D6',
 
   // Borders
@@ -94,11 +99,11 @@ export const lightColors: ThemeColors = {
 
   // Status / Progress
   progressTrack: '#E2E5EB',
-  tabBarActive: '#E37F2B',
-  tabBarInactive: '#9CA3B4',
+  tabBarActive: '#A8550F',
+  tabBarInactive: '#656C7A',
 
   // Chat
-  messageBubbleUser: '#E37F2B',
+  messageBubbleUser: '#A8550F',
   messageBubbleAI: '#FFFFFF',
   messageBubbleUserText: '#FFFFFF',
   messageBubbleAIText: '#1A1D26',
@@ -130,8 +135,11 @@ export const darkColors: ThemeColors = {
   // Text
   textPrimary: '#FFFFFF',
   textSecondary: '#A0A0A0',
-  textTertiary: '#7F7F7C',
-  textInverse: '#FFFFFF',
+  textTertiary: '#8E8E8A',
+  // The dark theme keeps the bright brand orange, because it must also read
+  // as text on the dark surfaces; no single orange carries both white text
+  // and >= 4.5:1 on #1A1A1A, so the ink on it is dark (5.9:1) instead.
+  textInverse: '#1A1D26',
   onSemantic: '#FFFFFF',
   textLink: '#E37F2B',
   textDisabled: '#4A4A4A',
@@ -148,11 +156,11 @@ export const darkColors: ThemeColors = {
   // Status / Progress
   progressTrack: '#333333',
   tabBarActive: '#E37F2B',
-  tabBarInactive: '#7F7F7C',
+  tabBarInactive: '#8E8E8A',
 
   // Chat
   messageBubbleUser: '#E37F2B',
   messageBubbleAI: '#1A1A1A',
-  messageBubbleUserText: '#FFFFFF',
+  messageBubbleUserText: '#1A1D26',
   messageBubbleAIText: '#FFFFFF',
 };

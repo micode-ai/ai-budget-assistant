@@ -81,7 +81,7 @@ Escolha o tema:
 - **Claro** — usa sempre o tema claro
 - **Escuro** — usa sempre o tema escuro
 
-**Cor de destaque** — escolha a cor de realce da aplicação, usada nos botões, nos links e no separador ativo. Toque numa das amostras predefinidas ou em **Personalizada** para abrir o seletor de cores e escolher qualquer cor. A cor de destaque funciona no modo claro e no escuro e fica guardada na sua conta, pelo que está disponível em todos os seus dispositivos. Toque na amostra predefinida para voltar à cor original.
+**Cor de destaque** — escolha a cor de realce da aplicação, usada nos botões, nos links e no separador ativo. Toque numa das amostras predefinidas ou em **Personalizada** para abrir o seletor de cores e escolher qualquer cor. A cor de destaque funciona no modo claro e no escuro e fica guardada na sua conta, pelo que está disponível em todos os seus dispositivos. Toque na amostra predefinida para voltar à cor original. Para que o texto nos botões e nas ligações seja sempre fácil de ler, a aplicação pode mostrar a sua cor um pouco mais escura ou mais clara, ou usar texto escuro em vez de branco sobre ela — a pré-visualização no seletor mostra exatamente como vai ficar.
 
 ## Preferências de IA
 

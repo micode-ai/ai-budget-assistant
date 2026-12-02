@@ -5,7 +5,6 @@ import {
   TextInput,
   TouchableOpacity,
   ActivityIndicator,
-  StyleSheet,
 } from 'react-native';
 import { showAlert } from '@/utils/alert';
 import { Ionicons } from '@expo/vector-icons';
@@ -13,6 +12,8 @@ import { useTranslation } from 'react-i18next';
 import { TagChip } from './TagChip';
 import { useTagStore } from '../stores/tagStore';
 import { api } from '../services/api';
+import { useTheme, type Theme } from '../theme/ThemeContext';
+import { useStyles } from '../theme/useStyles';
 
 interface TagPickerProps {
   selectedTagIds: string[];
@@ -26,6 +27,8 @@ export const TagPicker: React.FC<TagPickerProps> = ({
   description,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useStyles(createStyles);
   const { tags, createTag, searchTags, getMostUsedTags } = useTagStore();
   const [searchQuery, setSearchQuery] = useState('');
   const [suggestedTags, setSuggestedTags] = useState<{ name: string; confidence: number; existingTagId?: string }[]>([]);
@@ -106,9 +109,9 @@ export const TagPicker: React.FC<TagPickerProps> = ({
           disabled={isLoadingSuggestions}
         >
           {isLoadingSuggestions ? (
-            <ActivityIndicator size="small" color="#8B5CF6" />
+            <ActivityIndicator size="small" color={colors.primary} />
           ) : (
-            <Ionicons name="sparkles" size={14} color={(!description || description.length < 3) ? '#C4B5FD' : '#8B5CF6'} />
+            <Ionicons name="sparkles" size={14} color={(!description || description.length < 3) ? colors.textTertiary : colors.primary} />
           )}
           <Text style={[styles.suggestBtnText, (!description || description.length < 3) && styles.suggestBtnTextDisabled]}>
             {t('tags.suggestTags') || 'Suggest tags'}
@@ -131,7 +134,7 @@ export const TagPicker: React.FC<TagPickerProps> = ({
               <TagChip
                 key={`ai-${idx}`}
                 name={suggestion.name}
-                color="#8B5CF6"
+                color={colors.primary}
                 size="small"
                 onPress={() => handleSuggestionPress(suggestion)}
               />
@@ -142,17 +145,23 @@ export const TagPicker: React.FC<TagPickerProps> = ({
 
       {/* Search */}
       <View style={styles.searchRow}>
-        <Ionicons name="search" size={18} color="#9CA3AF" />
+        <Ionicons name="search" size={18} color={colors.textTertiary} />
         <TextInput
           style={styles.searchInput}
           placeholder={t('tags.tagName') || 'Search or create tag...'}
           value={searchQuery}
           onChangeText={setSearchQuery}
+          placeholderTextColor={colors.textTertiary}
           autoCapitalize="none"
         />
         {searchQuery.length > 0 && !tags.find(t => t.name.toLowerCase() === searchQuery.toLowerCase()) && (
-          <TouchableOpacity onPress={() => handleCreateAndAdd(searchQuery)} style={styles.createBtn}>
-            <Ionicons name="add-circle" size={24} color="#6366F1" />
+          <TouchableOpacity
+            onPress={() => handleCreateAndAdd(searchQuery)}
+            style={styles.createBtn}
+            accessibilityRole="button"
+            accessibilityLabel={searchQuery}
+          >
+            <Ionicons name="add-circle" size={24} color={colors.primary} />
           </TouchableOpacity>
         )}
       </View>
@@ -172,68 +181,67 @@ export const TagPicker: React.FC<TagPickerProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) => ({
   container: {
     marginVertical: 8,
   },
   selectedRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: 'row' as const,
+    flexWrap: 'wrap' as const,
     marginBottom: 8,
   },
   section: {
     marginBottom: 8,
   },
   sectionTitle: {
-    fontSize: 12,
-    color: '#6B7280',
+    ...theme.textStyles.caption,
+    fontFamily: theme.fonts.semiBold,
+    color: theme.colors.textSecondary,
     marginBottom: 4,
-    fontWeight: '600',
   },
   tagRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: 'row' as const,
+    flexWrap: 'wrap' as const,
   },
   searchRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#F3F4F6',
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: 8,
     paddingHorizontal: 12,
     marginBottom: 8,
   },
   searchInput: {
+    ...theme.textStyles.body,
     flex: 1,
     paddingVertical: 8,
     paddingHorizontal: 8,
-    fontSize: 14,
-    color: '#111827',
+    color: theme.colors.textPrimary,
   },
   createBtn: {
     padding: 4,
   },
   suggestBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    alignSelf: 'flex-start' as const,
     gap: 6,
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#8B5CF6',
+    borderColor: theme.colors.primary,
     marginBottom: 8,
   },
   suggestBtnText: {
-    fontSize: 12,
-    color: '#8B5CF6',
-    fontWeight: '500',
+    ...theme.textStyles.caption,
+    fontFamily: theme.fonts.medium,
+    color: theme.colors.textLink,
   },
   suggestBtnDisabled: {
-    borderColor: '#C4B5FD',
-    opacity: 0.6,
+    borderColor: theme.colors.border,
   },
   suggestBtnTextDisabled: {
-    color: '#C4B5FD',
+    color: theme.colors.textTertiary,
   },
 });

@@ -3,7 +3,7 @@ import { View, Text, TextInput, TouchableOpacity, PanResponder, LayoutChangeEven
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
-import { hexToHsl, hslToHex, readableOn } from '@/theme/deriveAccent';
+import { hexToHsl, hslToHex, accentFill } from '@/theme/deriveAccent';
 
 interface Props {
   initialColor: string;
@@ -31,6 +31,9 @@ export function ColorPicker({ initialColor, onApply, onReset, onClose }: Props) 
   const [sqH, setSqH] = useState(1);
 
   const current = hslToHex({ h, s, l });
+  // Preview what will actually be painted: the theme adjusts a picked accent
+  // so its button/bubble text passes AA (see accentFill), so show that pair.
+  const painted = accentFill(current, theme.isDark);
 
   const syncFromHsl = (nh: number, ns: number, nl: number) => {
     setHexText(hslToHex({ h: nh, s: ns, l: nl }));
@@ -144,12 +147,12 @@ export function ColorPicker({ initialColor, onApply, onReset, onClose }: Props) 
           placeholderTextColor={theme.colors.textTertiary}
         />
         <View style={styles.previewRow}>
-          <View style={[styles.previewBtn, { backgroundColor: current }]}>
-            <Text style={{ color: readableOn(current), fontSize: 12, fontWeight: '600' }}>Aa</Text>
+          <View style={[styles.previewBtn, { backgroundColor: painted.fill }]}>
+            <Text style={{ color: painted.ink, fontSize: 12, fontFamily: theme.fonts.semiBold }}>Aa</Text>
           </View>
           <View style={[styles.previewDot, { backgroundColor: current }]} />
-          <View style={[styles.previewBubble, { backgroundColor: current }]}>
-            <Text style={[styles.previewBubbleText, { color: readableOn(current) }]} numberOfLines={1}>Aa</Text>
+          <View style={[styles.previewBubble, { backgroundColor: painted.fill }]}>
+            <Text style={[styles.previewBubbleText, { color: painted.ink }]} numberOfLines={1}>Aa</Text>
           </View>
         </View>
       </View>
@@ -161,11 +164,11 @@ export function ColorPicker({ initialColor, onApply, onReset, onClose }: Props) 
           <Text style={styles.secondaryText}>{t('settings.resetAccent')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
-          style={[styles.primaryBtn, { backgroundColor: current }, !hexValid && styles.disabledBtn]}
+          style={[styles.primaryBtn, { backgroundColor: painted.fill }, !hexValid && styles.disabledBtn]}
           disabled={!hexValid}
           onPress={() => { onApply(current); onClose(); }}
         >
-          <Text style={[styles.primaryText, { color: readableOn(current) }]}>{t('settings.applyColor')}</Text>
+          <Text style={[styles.primaryText, { color: painted.ink }]}>{t('settings.applyColor')}</Text>
         </TouchableOpacity>
       </View>
     </View>

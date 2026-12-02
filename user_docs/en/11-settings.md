@@ -81,7 +81,7 @@ Choose your theme:
 - **Light** — always use light theme
 - **Dark** — always use dark theme
 
-**Accent color** — pick the app's highlight color, used for buttons, links, and the active tab. Tap a preset swatch, or tap **Custom** to open the color picker and choose any color. Your accent works in both light and dark mode and is saved to your account, so it follows you across devices. Tap the default swatch to go back to the original color.
+**Accent color** — pick the app's highlight color, used for buttons, links, and the active tab. Tap a preset swatch, or tap **Custom** to open the color picker and choose any color. Your accent works in both light and dark mode and is saved to your account, so it follows you across devices. Tap the default swatch to go back to the original color. So that text on buttons and links always stays easy to read, the app may paint your color a little darker or lighter, or put dark text on it instead of white — the preview in the picker shows exactly how it will look.
 
 ## AI Preferences
 

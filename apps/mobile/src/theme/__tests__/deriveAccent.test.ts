@@ -26,19 +26,24 @@ describe('readableOn', () => {
     expect(readableOn('#FFFFFF')).toBe('#1A1D26');
     expect(readableOn('#FFD54A')).toBe('#1A1D26');
   });
+  it('picks dark ink on mid-tone accents where white fails (brand orange 2.86 vs 5.88)', () => {
+    expect(readableOn('#E37F2B')).toBe('#1A1D26');
+    expect(readableOn('#22C55E')).toBe('#1A1D26');
+  });
   it('returns white text on dark backgrounds', () => {
     expect(readableOn('#000000')).toBe('#FFFFFF');
-    expect(readableOn('#E37F2B')).toBe('#FFFFFF'); // current orange keeps white text
-    expect(readableOn('#3B82F6')).toBe('#FFFFFF');
   });
 });
 
 describe('deriveAccentColors', () => {
-  it('sets primary to the accent and picks a readable on-accent foreground', () => {
+  it('deepens a mid-tone accent in light mode so white text passes on it', () => {
     const out = deriveAccentColors(lightColors, '#3B82F6', false);
-    expect(out.primary).toBe('#3B82F6');
-    expect(out.tabBarActive).toBe('#3B82F6');
-    expect(out.messageBubbleUser).toBe('#3B82F6');
+    // Same hue, darker: blue #3B82F6 carries white at only 3.68:1 as picked.
+    expect(hexToHsl(out.primary!).l).toBeLessThan(hexToHsl('#3B82F6').l);
+    expect(Math.abs(hexToHsl(out.primary!).h - hexToHsl('#3B82F6').h)).toBeLessThan(3);
+    // The active tab is text, so it takes the contrast-safe link variant.
+    expect(out.tabBarActive).toBe(out.textLink);
+    expect(out.messageBubbleUser).toBe(out.primary);
     expect(out.textInverse).toBe('#FFFFFF');
     expect(out.messageBubbleUserText).toBe('#FFFFFF');
   });
@@ -50,11 +55,10 @@ describe('deriveAccentColors', () => {
 
   it('darkens primaryDark in light mode and lightens it in dark mode', () => {
     const accent = '#3B82F6';
-    const accentL = hexToHsl(accent).l;
     const light = deriveAccentColors(lightColors, accent, false);
     const dark = deriveAccentColors(darkColors, accent, true);
-    expect(hexToHsl(light.primaryDark!).l).toBeLessThan(accentL);
-    expect(hexToHsl(dark.primaryDark!).l).toBeGreaterThan(accentL);
+    expect(hexToHsl(light.primaryDark!).l).toBeLessThan(hexToHsl(light.primary!).l);
+    expect(hexToHsl(dark.primaryDark!).l).toBeGreaterThan(hexToHsl(dark.primary!).l);
   });
 
   it('only returns brand tokens (no surfaces/borders)', () => {

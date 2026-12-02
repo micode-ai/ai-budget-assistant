@@ -1,4 +1,8 @@
-/** Built-in default accent (matches lightColors/darkColors.primary). null selects this. */
+/**
+ * Built-in default accent: the brand orange. null selects it. The dark theme
+ * renders it as is; the light theme deepens it to lightColors.primary so white
+ * text on it passes WCAG AA (see colors.ts).
+ */
 export const DEFAULT_ACCENT = '#E37F2B';
 
 /** Curated preset accents shown as swatches (excludes the default, which has its own swatch). */

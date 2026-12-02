@@ -2163,7 +2163,7 @@ Choose your theme:
 - **Light** — always use light theme
 - **Dark** — always use dark theme
 
-**Accent color** — pick the app's highlight color, used for buttons, links, and the active tab. Tap a preset swatch, or tap **Custom** to open the color picker and choose any color. Your accent works in both light and dark mode and is saved to your account, so it follows you across devices. Tap the default swatch to go back to the original color.
+**Accent color** — pick the app's highlight color, used for buttons, links, and the active tab. Tap a preset swatch, or tap **Custom** to open the color picker and choose any color. Your accent works in both light and dark mode and is saved to your account, so it follows you across devices. Tap the default swatch to go back to the original color. So that text on buttons and links always stays easy to read, the app may paint your color a little darker or lighter, or put dark text on it instead of white — the preview in the picker shows exactly how it will look.
 
 ## AI Preferences
 
@@ -7890,7 +7890,7 @@ Email обновляется мгновенно, выдаются новые т�
 - **Светлая** — всегда использовать светлую тему
 - **Тёмная** — всегда использовать тёмную тему
 
-**Акцентный цвет** — выберите цвет выделения приложения, который используется для кнопок, ссылок и активной вкладки. Нажмите на один из готовых образцов или нажмите **Свой цвет**, чтобы открыть палитру и выбрать любой цвет. Ваш акцентный цвет работает как в светлой, так и в тёмной теме и сохраняется в вашем аккаунте, поэтому он остаётся с вами на всех устройствах. Нажмите на образец по умолчанию, чтобы вернуться к исходному цвету.
+**Акцентный цвет** — выберите цвет выделения приложения, который используется для кнопок, ссылок и активной вкладки. Нажмите на один из готовых образцов или нажмите **Свой цвет**, чтобы открыть палитру и выбрать любой цвет. Ваш акцентный цвет работает как в светлой, так и в тёмной теме и сохраняется в вашем аккаунте, поэтому он остаётся с вами на всех устройствах. Нажмите на образец по умолчанию, чтобы вернуться к исходному цвету. Чтобы текст на кнопках и ссылках всегда легко читался, приложение может показать ваш цвет чуть темнее или светлее или написать на нём тёмным текстом вместо белого. Превью в палитре показывает, как именно это будет выглядеть.
 
 ## Настройки ИИ
 
@@ -13603,7 +13603,7 @@ iOS, Android, Web
 - **Світла** — завжди використовувати світлу тему
 - **Темна** — завжди використовувати темну тему
 
-**Акцентний колір** — виберіть колір виділення застосунку, який використовується для кнопок, посилань і активної вкладки. Торкніться одного з готових зразків або торкніться **Власний**, щоб відкрити палітру кольорів і вибрати будь-який колір. Ваш акцентний колір працює як у світлій, так і в темній темі та зберігається у вашому обліковому записі, тож він супроводжує вас на всіх пристроях. Торкніться зразка за замовчуванням, щоб повернутися до початкового кольору.
+**Акцентний колір** — виберіть колір виділення застосунку, який використовується для кнопок, посилань і активної вкладки. Торкніться одного з готових зразків або торкніться **Власний**, щоб відкрити палітру кольорів і вибрати будь-який колір. Ваш акцентний колір працює як у світлій, так і в темній темі та зберігається у вашому обліковому записі, тож він супроводжує вас на всіх пристроях. Торкніться зразка за замовчуванням, щоб повернутися до початкового кольору. Щоб текст на кнопках і посиланнях завжди легко читався, застосунок може показати ваш колір трохи темнішим або світлішим чи написати на ньому темним текстом замість білого. Попередній перегляд у палітрі показує, як саме це виглядатиме.
 
 ## Налаштування ШІ
 
@@ -19263,7 +19263,7 @@ Wybierz motyw:
 - **Jasny** — zawsze uzywa jasnego motywu
 - **Ciemny** — zawsze uzywa ciemnego motywu
 
-**Kolor akcentu** — wybierz kolor wyroznienia aplikacji, uzywany dla przyciskow, linkow i aktywnej zakladki. Dotknij gotowego koloru albo dotknij **Niestandardowy**, aby otworzyc wybor kolorow i wybrac dowolny kolor. Twoj akcent dziala zarowno w jasnym, jak i ciemnym motywie i jest zapisywany na Twoim koncie, dzieki czemu towarzyszy Ci na wszystkich urzadzeniach. Dotknij domyslnego koloru, aby wrocic do pierwotnego koloru.
+**Kolor akcentu** — wybierz kolor wyroznienia aplikacji, uzywany dla przyciskow, linkow i aktywnej zakladki. Dotknij gotowego koloru albo dotknij **Niestandardowy**, aby otworzyc wybor kolorow i wybrac dowolny kolor. Twoj akcent dziala zarowno w jasnym, jak i ciemnym motywie i jest zapisywany na Twoim koncie, dzieki czemu towarzyszy Ci na wszystkich urzadzeniach. Dotknij domyslnego koloru, aby wrocic do pierwotnego koloru. Aby tekst na przyciskach i linkach był zawsze czytelny, aplikacja może wyświetlić Twój kolor nieco ciemniej lub jaśniej albo użyć na nim ciemnego tekstu zamiast białego — podgląd w wyborze kolorów pokazuje dokładnie, jak to będzie wyglądać.
 
 ## Preferencje AI
 
@@ -24922,7 +24922,7 @@ Wahle dein Design:
 - **Hell** — immer helles Design verwenden
 - **Dunkel** — immer dunkles Design verwenden
 
-**Akzentfarbe** — Wähle die Hervorhebungsfarbe der App, die für Schaltflächen, Links und den aktiven Tab verwendet wird. Tippe auf eine vorgegebene Farbe oder auf **Benutzerdefiniert**, um den Farbwähler zu öffnen und eine beliebige Farbe auszuwählen. Deine Akzentfarbe funktioniert sowohl im hellen als auch im dunklen Design und wird in deinem Konto gespeichert, sodass sie dich auf allen Geräten begleitet. Tippe auf die Standardfarbe, um zur ursprünglichen Farbe zurückzukehren.
+**Akzentfarbe** — Wähle die Hervorhebungsfarbe der App, die für Schaltflächen, Links und den aktiven Tab verwendet wird. Tippe auf eine vorgegebene Farbe oder auf **Benutzerdefiniert**, um den Farbwähler zu öffnen und eine beliebige Farbe auszuwählen. Deine Akzentfarbe funktioniert sowohl im hellen als auch im dunklen Design und wird in deinem Konto gespeichert, sodass sie dich auf allen Geräten begleitet. Tippe auf die Standardfarbe, um zur ursprünglichen Farbe zurückzukehren. Damit Text auf Schaltflächen und Links immer gut lesbar bleibt, kann die App deine Farbe etwas dunkler oder heller darstellen oder dunklen statt weißen Text darauf setzen — die Vorschau im Farbwähler zeigt genau, wie es aussehen wird.
 
 ## KI-Einstellungen
 
@@ -30560,7 +30560,7 @@ Elige tu tema:
 - **Claro** — siempre usa el tema claro
 - **Oscuro** — siempre usa el tema oscuro
 
-**Color de acento** — elige el color de resalte de la app, usado en botones, enlaces y la pestaña activa. Toca una muestra predefinida, o toca **Personalizado** para abrir el selector de color y elegir cualquier color. Tu color de acento funciona tanto en modo claro como oscuro y se guarda en tu cuenta, por lo que te acompaña en todos tus dispositivos. Toca la muestra predeterminada para volver al color original.
+**Color de acento** — elige el color de resalte de la app, usado en botones, enlaces y la pestaña activa. Toca una muestra predefinida, o toca **Personalizado** para abrir el selector de color y elegir cualquier color. Tu color de acento funciona tanto en modo claro como oscuro y se guarda en tu cuenta, por lo que te acompaña en todos tus dispositivos. Toca la muestra predeterminada para volver al color original. Para que el texto de botones y enlaces siempre se lea bien, la app puede mostrar tu color un poco más oscuro o más claro, o poner texto oscuro en lugar de blanco sobre él; la vista previa del selector muestra exactamente cómo se verá.
 
 ## Preferencias de IA
 
@@ -36184,7 +36184,7 @@ Choisissez votre theme :
 - **Clair** — toujours utiliser le theme clair
 - **Sombre** — toujours utiliser le theme sombre
 
-**Couleur d'accent** — choisissez la couleur de mise en valeur de l'application, utilisee pour les boutons, les liens et l'onglet actif. Appuyez sur une couleur predefinie, ou sur **Personnalise** pour ouvrir le selecteur de couleurs et choisir n'importe quelle couleur. Votre couleur d'accent fonctionne a la fois en mode clair et sombre et est enregistree sur votre compte, elle vous suit donc sur tous vos appareils. Appuyez sur la couleur par defaut pour revenir a la couleur d'origine.
+**Couleur d'accent** — choisissez la couleur de mise en valeur de l'application, utilisee pour les boutons, les liens et l'onglet actif. Appuyez sur une couleur predefinie, ou sur **Personnalise** pour ouvrir le selecteur de couleurs et choisir n'importe quelle couleur. Votre couleur d'accent fonctionne a la fois en mode clair et sombre et est enregistree sur votre compte, elle vous suit donc sur tous vos appareils. Appuyez sur la couleur par defaut pour revenir a la couleur d'origine. Pour que le texte des boutons et des liens reste toujours lisible, l'application peut afficher votre couleur un peu plus foncée ou plus claire, ou y mettre du texte sombre au lieu de blanc ; l'aperçu du sélecteur montre exactement le rendu.
 
 ## Preferences IA
 
@@ -41810,7 +41810,7 @@ iOS, Android, Web
 - **Светлая** — заўсёды выкарыстоўваць светлую тэму
 - **Цёмная** — заўсёды выкарыстоўваць цёмную тэму
 
-**Акцэнтны колер** — выберыце колер вылучэння праграмы, які выкарыстоўваецца для кнопак, спасылак і актыўнай укладкі. Дакраніцеся да аднаго з гатовых узораў або дакраніцеся да **Уласны**, каб адкрыць палітру колераў і выбраць любы колер. Ваш акцэнтны колер працуе як у светлай, так і ў цёмнай тэме і захоўваецца ў вашым акаунце, таму суправаджае вас на ўсіх прыладах. Дакраніцеся да стандартнага ўзору, каб вярнуцца да пачатковага колеру.
+**Акцэнтны колер** — выберыце колер вылучэння праграмы, які выкарыстоўваецца для кнопак, спасылак і актыўнай укладкі. Дакраніцеся да аднаго з гатовых узораў або дакраніцеся да **Уласны**, каб адкрыць палітру колераў і выбраць любы колер. Ваш акцэнтны колер працуе як у светлай, так і ў цёмнай тэме і захоўваецца ў вашым акаунце, таму суправаджае вас на ўсіх прыладах. Дакраніцеся да стандартнага ўзору, каб вярнуцца да пачатковага колеру. Каб тэкст на кнопках і спасылках заўсёды лёгка чытаўся, праграма можа паказаць ваш колер крыху цямнейшым або святлейшым ці напісаць на ім цёмным тэкстам замест белага. Папярэдні прагляд у палітры паказвае, як менавіта гэта будзе выглядаць.
 
 ## Пераважнасці ШІ
 
@@ -47409,7 +47409,7 @@ Kies je thema:
 - **Licht** — gebruik altijd het lichte thema
 - **Donker** — gebruik altijd het donkere thema
 
-**Accentkleur** — kies de accentkleur van de app, gebruikt voor knoppen, links en het actieve tabblad. Tik op een voorinstelling, of tik op **Aangepast** om de kleurkiezer te openen en elke kleur te kiezen. Je accentkleur werkt zowel in het lichte als het donkere thema en wordt opgeslagen in je account, zodat hij je volgt op al je apparaten. Tik op de standaardkleur om terug te gaan naar de oorspronkelijke kleur.
+**Accentkleur** — kies de accentkleur van de app, gebruikt voor knoppen, links en het actieve tabblad. Tik op een voorinstelling, of tik op **Aangepast** om de kleurkiezer te openen en elke kleur te kiezen. Je accentkleur werkt zowel in het lichte als het donkere thema en wordt opgeslagen in je account, zodat hij je volgt op al je apparaten. Tik op de standaardkleur om terug te gaan naar de oorspronkelijke kleur. Zodat tekst op knoppen en links altijd goed leesbaar blijft, kan de app je kleur iets donkerder of lichter weergeven, of er donkere tekst op zetten in plaats van witte — het voorbeeld in de kleurkiezer laat precies zien hoe het eruitziet.
 
 ## AI-voorkeuren
 
@@ -53139,7 +53139,7 @@ Escolha o tema:
 - **Claro** — usa sempre o tema claro
 - **Escuro** — usa sempre o tema escuro
 
-**Cor de destaque** — escolha a cor de realce da aplicação, usada nos botões, nos links e no separador ativo. Toque numa das amostras predefinidas ou em **Personalizada** para abrir o seletor de cores e escolher qualquer cor. A cor de destaque funciona no modo claro e no escuro e fica guardada na sua conta, pelo que está disponível em todos os seus dispositivos. Toque na amostra predefinida para voltar à cor original.
+**Cor de destaque** — escolha a cor de realce da aplicação, usada nos botões, nos links e no separador ativo. Toque numa das amostras predefinidas ou em **Personalizada** para abrir o seletor de cores e escolher qualquer cor. A cor de destaque funciona no modo claro e no escuro e fica guardada na sua conta, pelo que está disponível em todos os seus dispositivos. Toque na amostra predefinida para voltar à cor original. Para que o texto nos botões e nas ligações seja sempre fácil de ler, a aplicação pode mostrar a sua cor um pouco mais escura ou mais clara, ou usar texto escuro em vez de branco sobre ela — a pré-visualização no seletor mostra exatamente como vai ficar.
 
 ## Preferências de IA
 
@@ -58880,7 +58880,7 @@ Escolha o tema:
 - **Claro** — usa sempre o tema claro
 - **Escuro** — usa sempre o tema escuro
 
-**Cor de destaque** — escolha a cor de realce do app, usada nos botões, nos links e na aba ativa. Toque em uma das amostras prontas ou em **Personalizada** para abrir o seletor de cores e escolher qualquer cor. A cor de destaque funciona nos modos claro e escuro e fica salva na sua conta, então acompanha você em todos os aparelhos. Toque na amostra padrão para voltar à cor original.
+**Cor de destaque** — escolha a cor de realce do app, usada nos botões, nos links e na aba ativa. Toque em uma das amostras prontas ou em **Personalizada** para abrir o seletor de cores e escolher qualquer cor. A cor de destaque funciona nos modos claro e escuro e fica salva na sua conta, então acompanha você em todos os aparelhos. Toque na amostra padrão para voltar à cor original. Para que o texto nos botões e nos links fique sempre fácil de ler, o app pode mostrar sua cor um pouco mais escura ou mais clara, ou usar texto escuro em vez de branco sobre ela — a prévia no seletor mostra exatamente como vai ficar.
 
 ## Preferências de IA
 

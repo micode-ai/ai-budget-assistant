@@ -4,7 +4,6 @@ import {
   Text,
   TouchableOpacity,
   TextInput,
-  StyleSheet,
   Modal,
   Pressable,
   ScrollView,
@@ -14,6 +13,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useCategoryStore } from '../stores/categoryStore';
 import { getCategoryDisplayName } from '../utils/categoryDisplayName';
+import { useTheme, type Theme } from '../theme/ThemeContext';
+import { useStyles } from '../theme/useStyles';
 
 interface Split {
   categoryId: string;
@@ -51,6 +52,8 @@ export const SplitEditor: React.FC<SplitEditorProps> = ({
   allowCollapse = false,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useStyles(createStyles);
   const { getExpenseCategories } = useCategoryStore();
   const categories = getExpenseCategories();
   const [splits, setSplits] = useState<Split[]>(
@@ -155,9 +158,9 @@ export const SplitEditor: React.FC<SplitEditorProps> = ({
       {splits.map((split, index) => (
         <View key={index} style={styles.splitRow}>
           <TouchableOpacity style={styles.categorySelector} onPress={() => setPickerIndex(index)}>
-            <View style={[styles.colorDot, { backgroundColor: categories.find(c => c.id === split.categoryId)?.color || '#6B7280' }]} />
+            <View style={[styles.colorDot, { backgroundColor: categories.find(c => c.id === split.categoryId)?.color || colors.textTertiary }]} />
             <Text style={styles.categoryName} numberOfLines={1}>{split.categoryName}</Text>
-            <Ionicons name="chevron-down" size={14} color="#9CA3AF" />
+            <Ionicons name="chevron-down" size={14} color={colors.textTertiary} />
           </TouchableOpacity>
 
           <TextInput
@@ -166,15 +169,21 @@ export const SplitEditor: React.FC<SplitEditorProps> = ({
             onChangeText={(text) => updateSplitAmount(index, text)}
             keyboardType="decimal-pad"
             placeholder="0.00"
-            placeholderTextColor="#9CA3AF"
+            placeholderTextColor={colors.textTertiary}
           />
 
           <Text style={styles.percentage}>
             {split.percentage.toFixed(0)}%
           </Text>
 
-          <TouchableOpacity onPress={() => removeSplit(index)} style={styles.removeBtn}>
-            <Ionicons name="trash-outline" size={18} color="#EF4444" />
+          <TouchableOpacity
+            onPress={() => removeSplit(index)}
+            style={styles.removeBtn}
+            accessibilityRole="button"
+            accessibilityLabel={t('common.delete')}
+            hitSlop={8}
+          >
+            <Ionicons name="trash-outline" size={18} color={colors.danger} />
           </TouchableOpacity>
         </View>
       ))}
@@ -187,7 +196,7 @@ export const SplitEditor: React.FC<SplitEditorProps> = ({
 
       {splits.length < 10 && (
         <TouchableOpacity onPress={addSplit} style={styles.addBtn}>
-          <Ionicons name="add-circle-outline" size={20} color="#6366F1" />
+          <Ionicons name="add-circle-outline" size={20} color={colors.primary} />
           <Text style={styles.addText}>{t('splits.addCategory') || 'Add Category'}</Text>
         </TouchableOpacity>
       )}
@@ -213,7 +222,7 @@ export const SplitEditor: React.FC<SplitEditorProps> = ({
             <ScrollView style={styles.modalList}>
               {pickerCategories.map((cat) => (
                 <TouchableOpacity key={cat.id} style={styles.categoryOption} onPress={() => selectCategory(cat.id)}>
-                  <View style={[styles.colorDot, { backgroundColor: cat.color || '#6B7280' }]} />
+                  <View style={[styles.colorDot, { backgroundColor: cat.color || colors.textTertiary }]} />
                   <Text style={styles.categoryOptionText}>{getCategoryDisplayName(cat, t)}</Text>
                 </TouchableOpacity>
               ))}
@@ -225,35 +234,34 @@ export const SplitEditor: React.FC<SplitEditorProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) => ({
   container: {
     padding: 16,
-    backgroundColor: '#fff',
+    backgroundColor: theme.colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: theme.colors.border,
   },
   title: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#111827',
+    ...theme.textStyles.bodyLargeSemiBold,
+    color: theme.colors.textPrimary,
     marginBottom: 4,
   },
   subtitle: {
-    fontSize: 13,
-    color: '#6B7280',
+    ...theme.textStyles.bodySm,
+    color: theme.colors.textSecondary,
     marginBottom: 16,
   },
   splitRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
     marginBottom: 12,
     gap: 8,
   },
   categorySelector: {
     flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
     gap: 6,
   },
   colorDot: {
@@ -262,45 +270,44 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   categoryName: {
-    fontSize: 14,
-    color: '#374151',
+    ...theme.textStyles.body,
+    color: theme.colors.textPrimary,
     flex: 1,
   },
   amountInput: {
+    ...theme.textStyles.body,
     width: 80,
     borderWidth: 1,
-    borderColor: '#D1D5DB',
+    borderColor: theme.colors.border,
     borderRadius: 6,
     paddingHorizontal: 8,
     paddingVertical: 4,
-    fontSize: 14,
-    textAlign: 'right',
-    color: '#111827',
+    textAlign: 'right' as const,
+    color: theme.colors.textPrimary,
   },
   percentage: {
+    ...theme.textStyles.caption,
     width: 40,
-    fontSize: 12,
-    color: '#9CA3AF',
-    textAlign: 'right',
+    color: theme.colors.textTertiary,
+    textAlign: 'right' as const,
   },
   removeBtn: {
     padding: 4,
   },
   addBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
     gap: 6,
     paddingVertical: 8,
     marginBottom: 16,
   },
   addText: {
-    fontSize: 14,
-    color: '#6366F1',
-    fontWeight: '500',
+    ...theme.textStyles.bodyMedium,
+    color: theme.colors.textLink,
   },
   actions: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
+    flexDirection: 'row' as const,
+    justifyContent: 'flex-end' as const,
     gap: 12,
   },
   cancelBtn: {
@@ -308,36 +315,36 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   cancelText: {
-    fontSize: 14,
-    color: '#6B7280',
+    ...theme.textStyles.body,
+    color: theme.colors.textSecondary,
   },
   confirmBtn: {
-    backgroundColor: '#6366F1',
+    backgroundColor: theme.colors.primary,
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 8,
   },
   confirmText: {
-    fontSize: 14,
-    color: '#fff',
-    fontWeight: '600',
+    ...theme.textStyles.bodyMedium,
+    fontFamily: theme.fonts.semiBold,
+    color: theme.colors.textInverse,
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
-    justifyContent: 'center',
+    backgroundColor: theme.colors.overlay,
+    justifyContent: 'center' as const,
     padding: 32,
   },
   modalCard: {
-    backgroundColor: '#fff',
+    backgroundColor: theme.colors.surfaceElevated,
     borderRadius: 12,
     paddingVertical: 12,
-    maxHeight: '70%',
+    maxHeight: '70%' as const,
   },
   modalTitle: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#111827',
+    ...theme.textStyles.bodyMedium,
+    fontFamily: theme.fonts.semiBold,
+    color: theme.colors.textPrimary,
     paddingHorizontal: 16,
     paddingVertical: 8,
   },
@@ -345,14 +352,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   categoryOption: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
     gap: 10,
     paddingHorizontal: 12,
     paddingVertical: 12,
   },
   categoryOptionText: {
-    fontSize: 15,
-    color: '#374151',
+    ...theme.textStyles.body,
+    color: theme.colors.textPrimary,
   },
 });

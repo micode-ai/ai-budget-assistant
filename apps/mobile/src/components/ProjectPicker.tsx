@@ -1,10 +1,13 @@
 import React, { useMemo } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { showAlert } from '@/utils/alert';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { router } from 'expo-router';
 import { useProjectStore } from '../stores/projectStore';
+import { useTheme, type Theme } from '../theme/ThemeContext';
+import { useStyles } from '../theme/useStyles';
+import { readableOn } from '../theme/deriveAccent';
 
 interface ProjectPickerProps {
   selectedProjectId?: string | null;
@@ -16,6 +19,8 @@ export const ProjectPicker: React.FC<ProjectPickerProps> = ({
   onProjectChange,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useStyles(createStyles);
   const { projects, deleteProject } = useProjectStore();
   const activeProjects = useMemo(
     () => projects.filter(p => !p.isArchived && !p.isDeleted),
@@ -50,7 +55,7 @@ export const ProjectPicker: React.FC<ProjectPickerProps> = ({
           style={styles.createBtn}
           onPress={() => router.push('/projects/new')}
         >
-          <Ionicons name="add-circle-outline" size={18} color="#6366F1" />
+          <Ionicons name="add-circle-outline" size={18} color={colors.primary} />
           <Text style={styles.createBtnText}>{t('projects.createProject') || 'Create Project'}</Text>
         </TouchableOpacity>
       ) : (
@@ -60,7 +65,7 @@ export const ProjectPicker: React.FC<ProjectPickerProps> = ({
               style={styles.clearBtn}
               onPress={() => onProjectChange(null)}
             >
-              <Ionicons name="close-circle" size={16} color="#9CA3AF" />
+              <Ionicons name="close-circle" size={16} color={colors.textTertiary} />
               <Text style={styles.clearText}>{t('common.clear') || 'Clear'}</Text>
             </TouchableOpacity>
           )}
@@ -70,8 +75,8 @@ export const ProjectPicker: React.FC<ProjectPickerProps> = ({
               style={[
                 styles.projectChip,
                 selectedProjectId === project.id && {
-                  backgroundColor: project.color || '#6366F1',
-                  borderColor: project.color || '#6366F1',
+                  backgroundColor: project.color || colors.primary,
+                  borderColor: project.color || colors.primary,
                 },
               ]}
               onPress={() =>
@@ -83,15 +88,19 @@ export const ProjectPicker: React.FC<ProjectPickerProps> = ({
                 <Ionicons
                   name={(project.icon as any) || 'folder-outline'}
                   size={14}
-                  color={selectedProjectId === project.id ? '#fff' : project.color || '#6366F1'}
+                  color={
+                    selectedProjectId === project.id
+                      ? readableOn(project.color || colors.primary)
+                      : project.color || colors.textLink
+                  }
                 />
               )}
               <Text
                 style={[
                   styles.projectText,
                   selectedProjectId === project.id
-                    ? styles.projectTextSelected
-                    : { color: project.color || '#6366F1' },
+                    ? { color: readableOn(project.color || colors.primary) }
+                    : { color: project.color || colors.textLink },
                 ]}
               >
                 {project.name}
@@ -101,8 +110,11 @@ export const ProjectPicker: React.FC<ProjectPickerProps> = ({
           <TouchableOpacity
             style={styles.addBtn}
             onPress={() => router.push('/projects/new')}
+            accessibilityRole="button"
+            accessibilityLabel={t('projects.createProject') || 'Create Project'}
+            hitSlop={5}
           >
-            <Ionicons name="add" size={16} color="#6366F1" />
+            <Ionicons name="add" size={16} color={colors.primary} />
           </TouchableOpacity>
         </View>
       )}
@@ -110,42 +122,38 @@ export const ProjectPicker: React.FC<ProjectPickerProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) => ({
   container: {
     marginVertical: 8,
   },
   label: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#374151',
+    ...theme.textStyles.bodyMedium,
+    fontFamily: theme.fonts.semiBold,
+    color: theme.colors.textSecondary,
     marginBottom: 8,
   },
   projectList: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: 'row' as const,
+    flexWrap: 'wrap' as const,
   },
   projectChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 8,
     borderWidth: 1.5,
-    borderColor: '#D1D5DB',
+    borderColor: theme.colors.border,
     marginRight: 8,
     marginBottom: 8,
     gap: 4,
   },
   projectText: {
-    fontSize: 13,
-    fontWeight: '500',
-  },
-  projectTextSelected: {
-    color: '#fff',
+    ...theme.textStyles.bodySmMedium,
   },
   clearBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
     paddingHorizontal: 8,
     paddingVertical: 8,
     marginRight: 8,
@@ -153,34 +161,33 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   clearText: {
-    fontSize: 12,
-    color: '#9CA3AF',
+    ...theme.textStyles.caption,
+    color: theme.colors.textTertiary,
   },
   createBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: 8,
     borderWidth: 1.5,
-    borderColor: '#6366F1',
-    borderStyle: 'dashed',
+    borderColor: theme.colors.primary,
+    borderStyle: 'dashed' as const,
     gap: 6,
-    alignSelf: 'flex-start',
+    alignSelf: 'flex-start' as const,
   },
   createBtnText: {
-    fontSize: 13,
-    fontWeight: '500',
-    color: '#6366F1',
+    ...theme.textStyles.bodySmMedium,
+    color: theme.colors.textLink,
   },
   addBtn: {
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
     width: 34,
     height: 34,
     borderRadius: 8,
     borderWidth: 1.5,
-    borderColor: '#D1D5DB',
+    borderColor: theme.colors.border,
     marginBottom: 8,
   },
 });
