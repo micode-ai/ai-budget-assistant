@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View, Text, TouchableOpacity, Modal, Pressable, TextInput, ActivityIndicator } from 'react-native';
+import { View, Text, TouchableOpacity, Modal, Pressable, TextInput } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +12,7 @@ import { utilisationBar, dayOfMonth, parseDay } from '@/features/wallet/cardCycl
 import { useKeyboardHeight } from '@/hooks/useKeyboardHeight';
 import { parseAmount } from '@/utils/amount';
 import { showAlert } from '@/utils/alert';
+import { Button } from '@/components/shared/Button';
 
 /**
  * Credit-card statement cycle on the wallet screen (one component for phone and desktop web: the
@@ -232,13 +233,13 @@ function CardCycleSheet({ current, currencyCode, onSave, onRemove, onClose }: Sh
           <TouchableOpacity style={styles.secondary} onPress={onClose} disabled={busy}>
             <Text style={styles.secondaryText}>{t('common.cancel')}</Text>
           </TouchableOpacity>
-          <TouchableOpacity
-            style={[styles.primary, (!valid || busy) && styles.disabled]}
+          <Button
+            label={t('common.save')}
             onPress={submit}
-            disabled={!valid || busy}
-          >
-            {busy ? <ActivityIndicator color={theme.colors.textInverse} /> : <Text style={styles.primaryText}>{t('common.save')}</Text>}
-          </TouchableOpacity>
+            disabled={!valid}
+            loading={busy}
+            style={styles.flex1}
+          />
         </View>
         {current && (
           <TouchableOpacity style={styles.removeButton} onPress={doRemove} disabled={busy}>
@@ -314,14 +315,7 @@ const createStyles = (theme: Theme) => ({
     padding: theme.spacing[3],
   },
   buttons: { flexDirection: 'row' as const, gap: theme.spacing[3], marginTop: theme.spacing[4] },
-  primary: {
-    flex: 1,
-    backgroundColor: theme.colors.primary,
-    borderRadius: theme.borderRadius.lg,
-    paddingVertical: theme.spacing[3],
-    alignItems: 'center' as const,
-  },
-  primaryText: { ...theme.textStyles.bodyLargeSemiBold, color: theme.colors.textInverse },
+  flex1: { flex: 1 },
   secondary: {
     borderRadius: theme.borderRadius.lg,
     paddingVertical: theme.spacing[3],
@@ -330,5 +324,4 @@ const createStyles = (theme: Theme) => ({
   },
   secondaryText: { ...theme.textStyles.bodyLargeSemiBold, color: theme.colors.textSecondary },
   removeButton: { alignItems: 'center' as const, paddingVertical: theme.spacing[3], marginTop: theme.spacing[1] },
-  disabled: { opacity: 0.5 },
 });

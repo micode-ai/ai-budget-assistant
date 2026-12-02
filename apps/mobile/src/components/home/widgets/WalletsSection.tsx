@@ -1,11 +1,10 @@
 import { View, Text, TouchableOpacity, Platform, ScrollView } from 'react-native';
 import { router } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { HomeWidgetContext } from '../HomeWidgetContext';
-import { fontFamilies } from '@/theme/typography';
+import { EmptyState } from '@/components/shared/EmptyState';
 
 export function WalletsSection({ ctx }: { ctx: HomeWidgetContext }) {
   const { t } = useTranslation();
@@ -24,16 +23,13 @@ export function WalletsSection({ ctx }: { ctx: HomeWidgetContext }) {
         )}
       </View>
       {walletSummary.length === 0 ? (
-        <View style={styles.emptyState}>
-          <Ionicons name="wallet-outline" size={48} color={theme.colors.textTertiary} />
-          <Text style={styles.emptyStateText}>{t('wallet.noBalances')}</Text>
-          <Text style={styles.emptyStateSubtext}>{t('wallet.noBalancesHint')}</Text>
-          {canEdit && (
-            <TouchableOpacity style={styles.emptyStateButton} onPress={() => router.push('/wallet/set-balance')}>
-              <Text style={styles.emptyStateButtonText}>{t('wallet.addBalance')}</Text>
-            </TouchableOpacity>
-          )}
-        </View>
+        <EmptyState
+          icon="wallet-outline"
+          title={t('wallet.noBalances')}
+          body={t('wallet.noBalancesHint')}
+          action={canEdit ? { label: t('wallet.addBalance'), onPress: () => router.push('/wallet/set-balance') } : undefined}
+          style={styles.emptyState}
+        />
       ) : (
         <ScrollView
           horizontal
@@ -83,28 +79,6 @@ const createStyles = (theme: Theme) => ({
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[8],
     alignItems: 'center' as const,
-  },
-  emptyStateText: {
-    ...theme.textStyles.bodyLargeMedium,
-    color: theme.colors.textSecondary,
-    marginTop: theme.spacing[3],
-  },
-  emptyStateSubtext: {
-    ...theme.textStyles.bodySm,
-    color: theme.colors.textTertiary,
-    marginTop: theme.spacing[1],
-  },
-  emptyStateButton: {
-    backgroundColor: theme.colors.primary,
-    borderRadius: theme.borderRadius.lg,
-    paddingVertical: theme.spacing[2.5],
-    paddingHorizontal: theme.spacing[5],
-    marginTop: theme.spacing[4],
-  },
-  emptyStateButtonText: {
-    ...theme.textStyles.bodyMedium,
-    color: theme.colors.textInverse,
-    fontFamily: fontFamilies.semiBold,
   },
   walletGridScroll: {
     marginHorizontal: -theme.spacing[4],

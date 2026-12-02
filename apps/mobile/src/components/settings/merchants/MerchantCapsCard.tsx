@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View, Text, TouchableOpacity, Modal, Pressable, TextInput, ActivityIndicator } from 'react-native';
+import { View, Text, TouchableOpacity, Modal, Pressable, TextInput } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +11,7 @@ import { capBar } from '@/features/merchants/merchantCapDisplay';
 import { useKeyboardHeight } from '@/hooks/useKeyboardHeight';
 import { parseAmount } from '@/utils/amount';
 import { showAlert } from '@/utils/alert';
+import { Button } from '@/components/shared/Button';
 
 interface Props {
   /** Merchant names to offer as one-tap suggestions (most frequent first). */
@@ -182,13 +183,13 @@ function CapSheet({ currencyCode, suggestions, onSave, onClose }: SheetProps) {
           <TouchableOpacity style={styles.secondary} onPress={onClose} disabled={busy}>
             <Text style={styles.secondaryText}>{t('common.cancel')}</Text>
           </TouchableOpacity>
-          <TouchableOpacity
-            style={[styles.primary, (!valid || busy) && styles.disabled]}
+          <Button
+            label={t('common.save')}
             onPress={submit}
-            disabled={!valid || busy}
-          >
-            {busy ? <ActivityIndicator color={theme.colors.textInverse} /> : <Text style={styles.primaryText}>{t('common.save')}</Text>}
-          </TouchableOpacity>
+            disabled={!valid}
+            loading={busy}
+            style={styles.flex1}
+          />
         </View>
       </View>
     </Modal>
@@ -258,14 +259,7 @@ const createStyles = (theme: Theme) => ({
   },
   chipText: { ...theme.textStyles.caption, color: theme.colors.textPrimary },
   buttons: { flexDirection: 'row' as const, gap: theme.spacing[3], marginTop: theme.spacing[4] },
-  primary: {
-    flex: 1,
-    backgroundColor: theme.colors.primary,
-    borderRadius: theme.borderRadius.lg,
-    paddingVertical: theme.spacing[3],
-    alignItems: 'center' as const,
-  },
-  primaryText: { ...theme.textStyles.bodyLargeSemiBold, color: theme.colors.textInverse },
+  flex1: { flex: 1 },
   secondary: {
     borderRadius: theme.borderRadius.lg,
     paddingVertical: theme.spacing[3],
@@ -273,5 +267,4 @@ const createStyles = (theme: Theme) => ({
     alignItems: 'center' as const,
   },
   secondaryText: { ...theme.textStyles.bodyLargeSemiBold, color: theme.colors.textSecondary },
-  disabled: { opacity: 0.5 },
 });

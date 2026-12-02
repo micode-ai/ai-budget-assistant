@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Modal, View, Text, TextInput, TouchableOpacity, Pressable, ActivityIndicator } from 'react-native';
+import { Modal, View, Text, TextInput, TouchableOpacity, Pressable } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -9,6 +9,7 @@ import { useWalletStore } from '@/stores/walletStore';
 import { useKeyboardHeight } from '@/hooks/useKeyboardHeight';
 import { parseAmount } from '@/utils/amount';
 import { showAlert } from '@/utils/alert';
+import { Button } from '@/components/shared/Button';
 
 interface Props {
   currencyCode: string;
@@ -80,9 +81,7 @@ export function CorrectBalanceSheet({ currencyCode, currentBalance, onClose }: P
             >
               <Text style={styles.linkText}>{t('wallet.correctBalance.reminderLink')}</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.primary} onPress={onClose}>
-              <Text style={styles.primaryText}>{t('common.done')}</Text>
-            </TouchableOpacity>
+            <Button label={t('common.done')} onPress={onClose} style={styles.doneButton} />
           </>
         ) : (
           <>
@@ -121,17 +120,13 @@ export function CorrectBalanceSheet({ currencyCode, currentBalance, onClose }: P
               <TouchableOpacity style={styles.secondary} onPress={onClose}>
                 <Text style={styles.secondaryText}>{t('common.cancel')}</Text>
               </TouchableOpacity>
-              <TouchableOpacity
-                style={[styles.primary, styles.flex, (!valid || saving) && styles.disabled]}
+              <Button
+                label={t('wallet.correctBalance.save')}
                 onPress={save}
-                disabled={!valid || saving}
-              >
-                {saving ? (
-                  <ActivityIndicator color={theme.colors.textInverse} />
-                ) : (
-                  <Text style={styles.primaryText}>{t('wallet.correctBalance.save')}</Text>
-                )}
-              </TouchableOpacity>
+                disabled={!valid}
+                loading={saving}
+                style={styles.flex}
+              />
             </View>
           </>
         )}
@@ -165,14 +160,7 @@ const createStyles = (theme: Theme) => ({
   note: { ...theme.textStyles.caption, color: theme.colors.textTertiary, marginTop: theme.spacing[3] },
   row: { flexDirection: 'row' as const, gap: theme.spacing[3], marginTop: theme.spacing[4] },
   flex: { flex: 1 },
-  primary: {
-    backgroundColor: theme.colors.primary,
-    borderRadius: theme.borderRadius.lg,
-    paddingVertical: theme.spacing[3],
-    alignItems: 'center' as const,
-    marginTop: theme.spacing[2],
-  },
-  primaryText: { ...theme.textStyles.bodyLargeSemiBold, color: theme.colors.textInverse },
+  doneButton: { marginTop: theme.spacing[2] },
   secondary: {
     borderRadius: theme.borderRadius.lg,
     paddingVertical: theme.spacing[3],
@@ -181,7 +169,6 @@ const createStyles = (theme: Theme) => ({
     marginTop: theme.spacing[2],
   },
   secondaryText: { ...theme.textStyles.bodyLargeSemiBold, color: theme.colors.textSecondary },
-  disabled: { opacity: 0.5 },
   link: { paddingVertical: theme.spacing[2] },
   linkText: { ...theme.textStyles.body, color: theme.colors.primary },
 });

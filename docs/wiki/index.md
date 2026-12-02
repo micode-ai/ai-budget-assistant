@@ -184,6 +184,8 @@ the section you came for — it states what must not break and why. A missing se
 ### Appearance
 - [theme-customization](features/theme-customization.md) — mode and accent colour, derived brand
   tokens, and the precedence rule between server and device
+- [shared-ui-primitives](features/shared-ui-primitives.md) — the shared Button, EmptyState and Skeleton,
+  contrast-tested; adopt them where a task touches a screen
 - [typography](features/typography.md) — every text style in Montserrat: a weight is a family, never
   a `fontWeight`, and the guard that fails on a size without a family
 
