@@ -1,10 +1,12 @@
 import React, { useState, useCallback } from 'react';
-import { View, Text, TouchableOpacity, LayoutChangeEvent } from 'react-native';
+import { View, Text, TouchableOpacity, LayoutChangeEvent, Platform } from 'react-native';
 import { LineChart } from 'react-native-gifted-charts';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import type { ChartDataPoint } from '@budget/shared-types';
+
+const IS_WEB = Platform.OS === 'web';
 
 // Compact per-point label (design round 3, designer correction): a short
 // signed integer with a locale thousands separator, no currency symbol and
@@ -121,6 +123,8 @@ export function InteractiveLineChart({
   const yAxisLabelWidth = compact ? 0 : 50;
   const chartWidth = containerWidth > 0 ? containerWidth - yAxisLabelWidth : 0;
 
+  const pointLabel = (value: number) => (compact ? formatCompactPointLabel(value) : formatValue(value));
+
   const lineData = data.map((point, index) => ({
     value: point.value,
     label: point.label,
@@ -131,13 +135,28 @@ export function InteractiveLineChart({
     // correction - see `formatCompactPointLabel` above) plus a smaller,
     // more muted colour (`textFontSize`/`textColor` below), since six full
     // currency strings inside a much shorter plot read as a wall.
-    dataPointText: compact ? formatCompactPointLabel(point.value) : formatValue(point.value),
+    // Web: gifted-charts draws this as SVG <text>, which inherits Montserrat
+    // from <body> (ABA-895). Native: react-native-svg text takes no family from
+    // the library and falls back to Roboto, so the label is drawn below as a
+    // themed <Text> inside our own data point instead (ABA-898) - the library
+    // positions customDataPoint exactly on the line, which its own
+    // dataPointLabelComponent does not do once overflowTop or negatives apply.
+    dataPointText: IS_WEB ? pointLabel(point.value) : undefined,
     customDataPoint: () => (
       <TouchableOpacity
         onPress={() => handlePointPress(point, index)}
         hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
         activeOpacity={0.7}
       >
+        {!IS_WEB && (
+          <Text
+            pointerEvents="none"
+            numberOfLines={1}
+            style={[styles.pointLabel, compact && styles.pointLabelCompact]}
+          >
+            {pointLabel(point.value)}
+          </Text>
+        )}
         <View
           style={[
             styles.dataPoint,
@@ -380,6 +399,22 @@ const createStyles = (theme: Theme) => ({
     ...theme.textStyles.bodySmMedium,
     color: theme.colors.textPrimary,
     marginTop: theme.spacing[0.5],
+  },
+  // Absolutely placed over its 8px dot: a fixed-width box centred on the dot
+  // (left = (8 - 80) / 2), its bottom 4px above the dot's top.
+  pointLabel: {
+    position: 'absolute' as const,
+    width: 80,
+    left: -36,
+    bottom: 12,
+    textAlign: 'center' as const,
+    fontFamily: theme.fonts.regular,
+    fontSize: 10,
+    color: theme.colors.textSecondary,
+  },
+  pointLabelCompact: {
+    fontSize: 9,
+    color: theme.colors.textTertiary,
   },
   dataPoint: {
     width: 8,

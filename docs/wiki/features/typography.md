@@ -63,12 +63,15 @@ hand.
 
 - Montserrat is wider than Roboto. The switch kept every size, but long labels in fixed-width
   controls (German, Polish) may now wrap or truncate; no visual pass has been made yet.
-- On Android, chart labels drawn as react-native-svg text (gifted-charts point labels) stay in
-  Roboto: the library takes no font prop. Web is fixed (see *Key concepts*).
+- `InteractiveLineChart` draws its native point labels itself (ABA-898) — any OTHER gifted-charts
+  chart that turns on `dataPointText` will render it in Roboto on Android. Draw the label inside
+  `customDataPoint` the same way; do not use `dataPointLabelComponent`, whose y formula ignores
+  `overflowTop` and the negative-region step. The native labels have not yet been seen on a device.
 
 ## History
 
 [ABA-897](https://github.com/micode-ai/ai-budget-assistant/issues/937) — the size steps and their guard.
+[ABA-898](https://github.com/micode-ai/ai-budget-assistant/issues/938) — native line-chart labels as themed Text.
 [ABA-895](https://github.com/micode-ai/ai-budget-assistant/issues/935) — weight after a spread, and the
 web body font for chart labels, both found on the live build.
 [ABA-894](https://github.com/micode-ai/ai-budget-assistant/issues/934) — the codemod and the guard,
