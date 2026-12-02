@@ -85,6 +85,10 @@ allowlist of the grounds that are genuinely unthemed (Wrapped story cards, recei
 brand buttons) and fails on any new white literal — the live build had dozens of them stay white next to
 dark-ink neighbours after ABA-893.
 
+No semantic colour on a `primary` fill either: the wallet total card once painted a negative balance
+red on the orange (~1.1:1). On a `primary` card the ink is `textInverse`; a sign or an icon carries the
+meaning that colour cannot.
+
 **Quick-action icons default to `theme.colors.primary`** — the orange baked into their inlined SVG
 is a placeholder replaced at render time.
 

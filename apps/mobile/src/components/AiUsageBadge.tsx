@@ -48,7 +48,7 @@ export function AiUsageBadge({ onNavigate }: AiUsageBadgeProps = {}) {
       <Ionicons
         name="sparkles"
         size={12}
-        color={isExhausted ? '#FF6B6B' : isLow ? '#F5A623' : theme.colors.primary}
+        color={isExhausted ? theme.colors.danger : isLow ? theme.colors.warning : theme.colors.primary}
       />
       <Text
         style={[styles.text, isLow && styles.textWarning, isExhausted && styles.textError]}

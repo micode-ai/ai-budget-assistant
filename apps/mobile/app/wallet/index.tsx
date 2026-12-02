@@ -116,7 +116,10 @@ export default function WalletScreen() {
                   <Text style={styles.totalBalanceLabel}>
                     {t('wallet.totalBalance', { currency: displayCurrency })}
                   </Text>
-                  <Text style={[styles.totalBalanceAmount, totalInDisplayCurrency < 0 && { color: '#FF6B6B' }]}>
+                  {/* No red for a negative total: the card IS the primary fill, and
+                      red on the orange was ~1.1:1 (seen on the live build). The
+                      minus sign carries the meaning; the ink stays textInverse. */}
+                  <Text style={styles.totalBalanceAmount}>
                     {formatCurrency(totalInDisplayCurrency, displayCurrency)}
                   </Text>
                 </View>
