@@ -21,6 +21,20 @@ export const fontSizes = {
   display: 48,
 } as const;
 
+/**
+ * Every font size a literal `fontSize` may use (ABA-897). The named scale above
+ * plus the in-between steps the app established in practice - 10, 12 and 14
+ * carry chart labels, captions and dense rows hundreds of times, 9 the badge
+ * counters, 22 the Wrapped/stat figures - so they are legitimate, while one-off
+ * sizes (8, 17, 19, 21, 26, 34, 40, 64) were snapped to the nearest step.
+ * Pinned by src/__tests__/fontSizeScaleGuard.test.ts.
+ */
+export const FONT_SIZE_STEPS: readonly number[] = [
+  9, 10, fontSizes.xs, 12, fontSizes.sm, 14, fontSizes.base, fontSizes.md, fontSizes.lg,
+  fontSizes.xl, 22, fontSizes['2xl'], fontSizes['3xl'], fontSizes['4xl'], fontSizes['5xl'],
+  fontSizes.display,
+];
+
 export const lineHeights = {
   tight: 1.2,
   normal: 1.4,

@@ -84,7 +84,7 @@ const createStyles = (theme: Theme) => {
     },
     icon: {
       fontFamily: fontFamilies.regular,
-      fontSize: 40,
+      fontSize: 36,
       lineHeight: 48,
     },
     title: {

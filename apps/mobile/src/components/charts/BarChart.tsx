@@ -104,7 +104,7 @@ const createStyles = (theme: Theme) => ({
   },
   valueLabel: {
     fontFamily: fontFamilies.regular,
-    fontSize: 8,
+    fontSize: 9,
     color: theme.colors.textSecondary,
     marginBottom: theme.spacing[0.5],
   },

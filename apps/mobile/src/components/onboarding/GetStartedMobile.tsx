@@ -247,7 +247,7 @@ const createStyles = (theme: Theme) => ({
     marginBottom: 16,
   },
   heading: {
-    fontSize: 26,
+    fontSize: 24,
     fontFamily: theme.fonts.bold,
     color: theme.colors.textPrimary,
     marginBottom: 6,

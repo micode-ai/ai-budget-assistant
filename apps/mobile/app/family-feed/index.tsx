@@ -56,6 +56,6 @@ const createStyles = (theme: Theme) =>
     list: { padding: 16, paddingBottom: 40 },
     emptyContainer: { flex: 1 },
     empty: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 8, paddingHorizontal: 32 },
-    emptyTitle: { fontSize: 17, fontFamily: fontFamilies.semiBold, textAlign: 'center' },
+    emptyTitle: { fontSize: 16, fontFamily: fontFamilies.semiBold, textAlign: 'center' },
     emptyDesc: { fontFamily: fontFamilies.regular, fontSize: 14, textAlign: 'center', lineHeight: 20 },
   });

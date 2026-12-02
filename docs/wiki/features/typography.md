@@ -15,6 +15,7 @@ every text style on Montserrat, and the guard that enforces it.
 - `apps/mobile/src/hooks/useAppBootstrap.ts` — loads the four Montserrat weights with expo-font
 - `apps/mobile/scripts/font-family-codemod.js` — the rule, as a TypeScript-AST pass (`--write` fixes)
 - `apps/mobile/src/__tests__/fontFamilyGuard.test.ts` — runs the same pass and fails on a violation
+- `apps/mobile/src/__tests__/fontSizeScaleGuard.test.ts` — literal sizes must be in `FONT_SIZE_STEPS`
 
 ## Key concepts
 
@@ -31,6 +32,11 @@ family. It must come after the spread, or the spread's family would win.
 **Web: `<body>` carries Montserrat.** React Native's `<Text>` sets its own family, but raw DOM text does
 not — above all the SVG `<text>` chart libraries draw, which inherited the browser's default serif.
 `ThemeContext` sets the body font once on web; SVG text inherits it through CSS.
+
+**Sizes come from `FONT_SIZE_STEPS` (ABA-897).** The named `fontSizes` scale plus the in-between steps
+the app uses at volume (9, 10, 12, 14, 22). A literal `fontSize` outside the set fails
+`fontSizeScaleGuard.test.ts`; one-off sizes were snapped rather than added. Add a step only when a size is
+genuinely needed in many places, never for one screen.
 
 **Prefer `textStyles`.** A new style spreads a `theme.textStyles.*` entry (family and size from the
 scale) and overrides only what differs. A literal `fontSize` is allowed, but then a family must sit
@@ -59,11 +65,10 @@ hand.
   controls (German, Polish) may now wrap or truncate; no visual pass has been made yet.
 - On Android, chart labels drawn as react-native-svg text (gifted-charts point labels) stay in
   Roboto: the library takes no font prop. Web is fixed (see *Key concepts*).
-- Off-scale literal sizes are still in use; snapping them to `fontSizes` changes layout and is its own
-  task.
 
 ## History
 
+[ABA-897](https://github.com/micode-ai/ai-budget-assistant/issues/937) — the size steps and their guard.
 [ABA-895](https://github.com/micode-ai/ai-budget-assistant/issues/935) — weight after a spread, and the
 web body font for chart labels, both found on the live build.
 [ABA-894](https://github.com/micode-ai/ai-budget-assistant/issues/934) — the codemod and the guard,

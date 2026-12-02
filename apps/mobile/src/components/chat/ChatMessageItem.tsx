@@ -44,7 +44,7 @@ export function ChatMessageItem({
     heading2: {
       color: theme.colors.messageBubbleAIText,
       fontFamily: fontFamilies.semiBold,
-      fontSize: 17,
+      fontSize: 16,
       marginTop: 8,
       marginBottom: 4,
     },

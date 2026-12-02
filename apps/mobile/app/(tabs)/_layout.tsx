@@ -110,7 +110,7 @@ function TabHeader({ title }: { title: string }) {
           textAlign: 'center',
           color: theme.colors.textInverse,
           fontFamily: theme.fonts.regular,
-          fontSize: 17,
+          fontSize: 16,
           paddingTop: 8,
           paddingBottom: 10,
           paddingHorizontal: 16,

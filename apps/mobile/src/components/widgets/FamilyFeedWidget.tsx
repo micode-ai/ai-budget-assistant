@@ -173,7 +173,7 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   initial: {
-    fontSize: 19,
+    fontSize: 20,
     fontFamily: fontFamilies.bold,
   },
   badge: {
