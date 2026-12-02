@@ -51,8 +51,8 @@ Ops: `docker/nginx/api-public.conf`, `docs/ops/mcp.md`, `scripts/mcp-smoke.mjs`.
 
 **Flow.** An assistant calls `/mcp` with no token → `401` with `WWW-Authenticate: Bearer
 resource_metadata="<issuer>/.well-known/oauth-protected-resource/mcp"` → it reads the metadata, then
-`/.well-known/oauth-authorization-server` → `POST /oauth/register` (a public client, `source = mcp_dcr`,
-no owner) → the browser goes to `OAUTH_AUTHORIZE_URL` (the consent page) with `resource` → code (PKCE
+`/.well-known/oauth-authorization-server` → `POST /oauth/register` (`source = mcp_dcr`,
+no owner; public by default, confidential with a hashed secret when it asks for `client_secret_basic`/`_post` — claude.ai does) → the browser goes to `OAUTH_AUTHORIZE_URL` (the consent page) with `resource` → code (PKCE
 S256) → `POST /oauth/token` → `/mcp` with the bearer. Refresh keeps the original token's resource.
 
 **Resource binding.** A token carries the `resource` it was issued for. `null` = `/public/v1` only;
@@ -94,6 +94,12 @@ never a tappable link. An admin blocks the client under "API apps" (paged, 50 pe
 assistant-registered clients with a "Self-registered (MCP)" marker).
 
 ## Invariants
+
+**DCR accepts every auth method the metadata advertises (ABA-891).** `/.well-known/oauth-authorization-server`
+lists `none`, `client_secret_basic`, `client_secret_post`; `parseAuthMethod` in `dto/register.dto.ts` must accept
+the same set. claude.ai registers asking for a secret method, and refusing it ("must be none") locked out every
+claude.ai user while Claude Code, a public loopback client, worked — so the gap went unseen for three weeks.
+claude.ai registers from Anthropic's server egress (160.79.104.0/21, rotating addresses), not the browser.
 
 **One authorization core.** `PublicApiAuthorizer.authorize(token, {requiredScopes, tokenOnly,
 connectionLevel, accountId, resource, consumeRateLimit?})` is the only thing that decides whether a
@@ -191,6 +197,8 @@ whose latest `revokedAt` is over 30 days old. Manual clients and clients with an
 touched.
 
 ## History
+
+[ABA-891](https://github.com/micode-ai/ai-budget-assistant/issues/931): claude.ai could not register (400 on DCR, secret auth method refused); confidential DCR clients added.
 
 MCP connector ([ABA-750](https://github.com/micode-ai/ai-budget-assistant/issues/788), spec `docs/superpowers/specs/2026-11-12-mcp-connector-design.md`): authorizer
 extraction, resource binding, DCR, `/mcp` with nine read tools, consent-page and admin changes, nginx and

@@ -18,6 +18,15 @@ export const DCR_GRANT_TYPES = ['authorization_code', 'refresh_token'] as const;
 export type DcrGrantType = (typeof DCR_GRANT_TYPES)[number];
 
 /**
+ * Client authentication methods a registering assistant may ask for — exactly the set
+ * `/.well-known/oauth-authorization-server` advertises. claude.ai asks for a confidential client
+ * (a secret method) and was refused with "must be none" while the metadata advertised both secret
+ * methods, so no claude.ai user could connect (ABA-891). `none` stays the default.
+ */
+export const DCR_AUTH_METHODS = ['none', 'client_secret_basic', 'client_secret_post'] as const;
+export type DcrAuthMethod = (typeof DCR_AUTH_METHODS)[number];
+
+/**
  * Names a registered client may not contain, normalized (see `normaliseAppName`: lower-case, no
  * diacritics, letters/digits only): ours in Polish/English/Russian, and the publisher's
  * (`micode`, already reserved for developer apps in app-name.util.ts).
@@ -57,6 +66,7 @@ export interface RegistrationRequest {
   logoUri: string | null;
   grantTypes: DcrGrantType[];
   scopes: PublicScope[];
+  authMethod: DcrAuthMethod;
 }
 
 export interface RegistrationResponse {
@@ -68,7 +78,10 @@ export interface RegistrationResponse {
   redirect_uris: string[];
   grant_types: DcrGrantType[];
   response_types: ['code'];
-  token_endpoint_auth_method: 'none';
+  token_endpoint_auth_method: DcrAuthMethod;
+  /** Only for a confidential client: returned once, stored as a hash, never expires (`0`). */
+  client_secret?: string;
+  client_secret_expires_at?: 0;
   scope: string;
 }
 
@@ -156,9 +169,12 @@ function parseResponseTypes(value: unknown): void {
   }
 }
 
-function parseAuthMethod(value: unknown): void {
-  if (value === undefined || value === null) return;
-  if (value !== 'none') throw meta('token_endpoint_auth_method must be none (public client)');
+function parseAuthMethod(value: unknown): DcrAuthMethod {
+  if (value === undefined || value === null) return 'none';
+  if (typeof value !== 'string' || !(DCR_AUTH_METHODS as readonly string[]).includes(value)) {
+    throw meta('token_endpoint_auth_method must be none, client_secret_basic or client_secret_post');
+  }
+  return value as DcrAuthMethod;
 }
 
 /** Requested ∩ DCR_ALLOWED_SCOPES, in request order; nothing requested (or nothing allowed) → the five read scopes. */
@@ -173,7 +189,7 @@ function parseScopes(value: unknown): PublicScope[] {
 export function parseRegistrationRequest(body: unknown): RegistrationRequest {
   if (!body || typeof body !== 'object' || Array.isArray(body)) throw meta('the request body must be a JSON object');
   const b = body as Record<string, unknown>;
-  parseAuthMethod(b.token_endpoint_auth_method);
+  const authMethod = parseAuthMethod(b.token_endpoint_auth_method);
   parseResponseTypes(b.response_types);
   return {
     clientName: parseName(b.client_name),
@@ -182,5 +198,6 @@ export function parseRegistrationRequest(body: unknown): RegistrationRequest {
     logoUri: httpsUri(b.logo_uri, 'logo_uri'),
     grantTypes: parseGrantTypes(b.grant_types),
     scopes: parseScopes(b.scope),
+    authMethod,
   };
 }

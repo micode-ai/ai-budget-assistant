@@ -1,7 +1,7 @@
 import { HttpException, HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { CacheService } from '../../common/cache/cache.service';
-import { generateClientId } from './oauth-crypto.util';
+import { generateClientId, generateToken, sha256Hex } from './oauth-crypto.util';
 import { ipBucket } from './ip-bucket.util';
 import { parseRegistrationRequest, type RegistrationResponse } from './dto/register.dto';
 
@@ -25,8 +25,10 @@ function tooMany(): HttpException {
 /**
  * RFC 7591 dynamic client registration for MCP assistants (`POST /oauth/register`).
  *
- * Every registered client is PUBLIC (no secret; PKCE S256 is already required of every client at
- * authorize), owner-less, `source = 'mcp_dcr'` and never verified — its name, URI and logo are
+ * A registered client is PUBLIC unless it asks for `client_secret_basic`/`client_secret_post`
+ * (claude.ai does, ABA-891): then it gets a secret, returned once and stored as a hash, exactly like
+ * a confidential developer app. PKCE S256 is required of every client at authorize either way.
+ * Owner-less, `source = 'mcp_dcr'` and never verified — its name, URI and logo are
  * untrusted text the consent page shows as such. What it may do afterwards is fixed elsewhere:
  * read scopes only (oauth-scope-policy.ts) and only for the MCP resource (ruling R4).
  */
@@ -47,11 +49,13 @@ export class OAuthRegisterService {
     // source's junk cannot use up everyone's budget.
     await this.countWindow(DCR_GLOBAL_KEY, DCR_REGISTRATIONS_GLOBAL_PER_HOUR);
 
+    const isConfidential = req.authMethod !== 'none';
+    const clientSecret = isConfidential ? generateToken('aba_cs_') : undefined;
     const client = await this.prisma.oAuthClient.create({
       data: {
         clientId: generateClientId(),
-        secretHash: null,
-        isConfidential: false,
+        secretHash: clientSecret ? sha256Hex(clientSecret) : null,
+        isConfidential,
         ownerUserId: null,
         source: 'mcp_dcr',
         isVerified: false,
@@ -75,7 +79,8 @@ export class OAuthRegisterService {
       redirect_uris: req.redirectUris,
       grant_types: req.grantTypes,
       response_types: ['code'],
-      token_endpoint_auth_method: 'none',
+      token_endpoint_auth_method: req.authMethod,
+      ...(clientSecret ? { client_secret: clientSecret, client_secret_expires_at: 0 as const } : {}),
       scope: req.scopes.join(' '),
     };
   }

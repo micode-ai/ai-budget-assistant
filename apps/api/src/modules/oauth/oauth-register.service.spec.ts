@@ -80,6 +80,30 @@ describe('OAuthRegisterService', () => {
     expect(r).not.toHaveProperty('client_secret');
   });
 
+  // ABA-891: claude.ai registers asking for a secret method; refusing it locked every claude.ai user out.
+  it.each(['client_secret_post', 'client_secret_basic'])(
+    'a client asking for %s becomes confidential: secret returned once, stored only as its hash',
+    async (method) => {
+      const { svc, created } = build();
+      const r = await svc.register({ ...valid, token_endpoint_auth_method: method }, '160.79.106.229');
+      expect(created[0]).toMatchObject({ isConfidential: true, source: 'mcp_dcr', ownerUserId: null });
+      expect(r.token_endpoint_auth_method).toBe(method);
+      expect(r.client_secret).toMatch(/^aba_cs_/);
+      expect(r.client_secret_expires_at).toBe(0);
+      expect(created[0].secretHash).toMatch(/^[0-9a-f]{64}$/);
+      expect(created[0].secretHash).not.toBe(r.client_secret);
+      expect(JSON.stringify(created[0])).not.toContain(r.client_secret!);
+    },
+  );
+
+  it('no auth method means a public client, as before', async () => {
+    const { svc, created } = build();
+    const r = await svc.register(valid, '1.1.1.1');
+    expect(created[0]).toMatchObject({ isConfidential: false, secretHash: null });
+    expect(r.token_endpoint_auth_method).toBe('none');
+    expect(r).not.toHaveProperty('client_secret');
+  });
+
   it('omits client_uri / logo_uri when not sent, and stores null', async () => {
     const { svc, created } = build();
     const r = await svc.register(valid, '1.1.1.1');
@@ -203,8 +227,9 @@ describe('OAuthRegisterService', () => {
     { client_uri: ' https://x.pl' },
     { logo_uri: 'https://x.pl/l\r\n.png' },
     { logo_uri: 'https://x.pl/l\u0000.png' },
-    { token_endpoint_auth_method: 'client_secret_basic' },
     { token_endpoint_auth_method: 'private_key_jwt' },
+    { token_endpoint_auth_method: 'client_secret_jwt' },
+    { token_endpoint_auth_method: 7 },
     { grant_types: ['client_credentials'] },
     { grant_types: ['authorization_code', 'implicit'] },
     { grant_types: ['refresh_token'] },
