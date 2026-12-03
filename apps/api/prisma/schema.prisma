@@ -328,6 +328,7 @@ model User {
   @@index([voiceDigestEnabled])
   @@map("users")
   installmentPlans InstallmentPlan[]
+  transactionComments TransactionComment[]
 }
 
 // Lets a payer offer several payment methods (e.g. BLIK + Revolut + PayPal) on the
@@ -469,6 +470,7 @@ model Account {
   importBatches                  ImportBatch[]
   userSubscriptions              UserSubscription[]
   installmentPlans               InstallmentPlan[]
+  transactionComments            TransactionComment[]
   anomalyAlerts                  AnomalyAlert[]
   anomalySuppressions            AnomalySuppression[]
   merchantCategoryRules          MerchantCategoryRule[]
@@ -3626,4 +3628,22 @@ model InstallmentPayment {
   @@unique([planId, seq])
   @@index([accountId, status, dueDate])
   @@map("installment_payments")
+}
+
+// ---- Transaction comment threads (shared accounts) ----
+
+model TransactionComment {
+  id           String   @id @default(uuid())
+  accountId    String   @map("account_id")
+  entityType   String   @map("entity_type") // 'expense' | 'income'
+  entityId     String   @map("entity_id") // server PK of the expense/income
+  authorUserId String   @map("author_user_id")
+  body         String
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  author  User    @relation(fields: [authorUserId], references: [id], onDelete: Cascade)
+
+  @@index([accountId, entityType, entityId, createdAt], map: "transaction_comments_thread_idx")
+  @@map("transaction_comments")
 }

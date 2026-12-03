@@ -283,6 +283,7 @@ the section you came for — it states what must not break and why. A missing se
 
 ### Shared accounts
 - [purchase-requests](features/purchase-requests.md) — proposing a purchase, approval rules, voting
+- [transaction-comments](features/transaction-comments.md) — comment thread on a shared-account transaction
 - [wishlist-cooling-off](features/wishlist-cooling-off.md) — personal wishlist with a wait timer, affordability verdict, ready push
   from the app and the bots, planned expenses
 - [family-feed](features/family-feed.md) — the activity feed, grouping, live request status,

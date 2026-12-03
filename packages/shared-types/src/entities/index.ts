@@ -13,6 +13,7 @@ export * from './chat';
 export * from './wallet';
 export * from './card-cycle';
 export * from './installment';
+export * from './transaction-comment';
 export * from './subscription';
 export * from './chart';
 export * from './gamification';
