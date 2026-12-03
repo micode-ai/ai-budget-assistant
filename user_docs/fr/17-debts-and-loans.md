@@ -124,6 +124,19 @@ Chaque dette affiche :
 
 Appuyez sur une carte de dette pour voir les details complets de la depense ou du revenu et enregistrer des remboursements.
 
+## Paiements échelonnés (BNPL)
+
+Un achat payé en plusieurs fois — Klarna, PayPo, un crédit à 0 % — peut être suivi comme **paiement échelonné**. La carte **Paiements échelonnés** se trouve sur l’écran Dettes et Prêts, sous les cartes de synthèse.
+
+1. Touchez **Ajouter un plan** sur la carte (ou **+** → **Paiement échelonné**)
+2. Saisissez le marchand ou un nom, le montant total, la devise et le nombre d’échéances
+3. Choisissez la fréquence (tous les N mois ou semaines) et la date de la première échéance
+4. Choisissez éventuellement une catégorie, puis touchez **Créer le plan**
+
+Rien n’est enregistré à la création. Chaque ligne indique combien d’échéances sont payées, le montant et la date de la suivante et ce qui reste ; l’en-tête de la carte indique ce qui est dû dans les 30 prochains jours.
+
+Ouvrez un plan pour voir tout l’échéancier. **Payer la prochaine échéance** la marque payée et l’enregistre comme dépense à la date du jour, dans la catégorie du plan. **Annuler le plan** ignore les échéances non payées ; les dépenses déjà enregistrées restent. Les lecteurs d’un compte partagé voient les plans sans pouvoir les modifier. Les échéances reçoivent les mêmes rappels que les dettes — 3 jours avant et le lendemain de la date — et toucher le rappel ouvre le plan. Sur ordinateur, le plan et le formulaire s’ouvrent dans une fenêtre au-dessus de l’écran des dettes.
+
 ## Notifications push
 
 Si une dette a une date d'échéance, l'application envoie des notifications push automatiques :

@@ -1,0 +1,150 @@
+import type { InstallmentIntervalUnit, InstallmentPayment, InstallmentPlan } from '@budget/shared-types';
+import { fromDateInputValue, toDateInputValue } from '@/utils/dateInput';
+import type { CreateInstallmentPlanInput } from '@/services/installments.api';
+
+/**
+ * Pure display and form logic for instalment plans (ABA-914). Nothing here
+ * touches React or the network, so both layouts and the tests share it.
+ *
+ * Every date on the wire is a `YYYY-MM-DD` calendar day. They are parsed and
+ * compared as local calendar days (`fromDateInputValue`), never through
+ * `new Date(string)`, which reads them as UTC midnight and shows the previous
+ * day anywhere west of Greenwich.
+ */
+
+export const INSTALLMENT_MIN_PAYMENTS = 2;
+export const INSTALLMENT_MAX_PAYMENTS = 120;
+export const INSTALLMENT_MAX_INTERVAL = 12;
+export const INSTALLMENT_NAME_MAX = 120;
+/** The "committed" figure on the card covers this many days from today. */
+export const COMMITTED_WINDOW_DAYS = 30;
+
+export function paidCount(plan: Pick<InstallmentPlan, 'payments'>): number {
+  return plan.payments.filter((p) => p.status === 'paid').length;
+}
+
+/** The lowest-numbered pending payment — the one "Pay next instalment" pays — or null. */
+export function nextPendingPayment(plan: Pick<InstallmentPlan, 'payments'>): InstallmentPayment | null {
+  let next: InstallmentPayment | null = null;
+  for (const p of plan.payments) {
+    if (p.status !== 'pending') continue;
+    if (!next || p.seq < next.seq) next = p;
+  }
+  return next;
+}
+
+/** Share of payments already paid, 0..1. Skipped payments count as not paid. */
+export function paidRatio(plan: Pick<InstallmentPlan, 'payments' | 'paymentCount'>): number {
+  if (plan.paymentCount <= 0) return 0;
+  return Math.min(1, paidCount(plan) / plan.paymentCount);
+}
+
+/** A pending payment whose due day is before `today` (`YYYY-MM-DD`). String order is date order. */
+export function isPaymentOverdue(payment: Pick<InstallmentPayment, 'status' | 'dueDate'>, today: string): boolean {
+  return payment.status === 'pending' && payment.dueDate < today;
+}
+
+/**
+ * Active plans first, soonest next payment on top; then finished plans
+ * (completed, then cancelled). Never mutates the input.
+ */
+export function sortPlans(plans: readonly InstallmentPlan[]): InstallmentPlan[] {
+  const rank = (p: InstallmentPlan) => (p.status === 'active' ? 0 : p.status === 'completed' ? 1 : 2);
+  return [...plans].sort((a, b) => {
+    const r = rank(a) - rank(b);
+    if (r !== 0) return r;
+    const da = a.nextDueDate ?? '9999-12-31';
+    const db = b.nextDueDate ?? '9999-12-31';
+    if (da !== db) return da < db ? -1 : 1;
+    return a.name.localeCompare(b.name);
+  });
+}
+
+export function splitActive(plans: readonly InstallmentPlan[]): {
+  active: InstallmentPlan[];
+  finished: InstallmentPlan[];
+} {
+  const sorted = sortPlans(plans);
+  return {
+    active: sorted.filter((p) => p.status === 'active'),
+    finished: sorted.filter((p) => p.status !== 'active'),
+  };
+}
+
+/** `YYYY-MM-DD` -> a short local date ("5 Dec 2026"); the raw string if it does not parse. */
+export function formatPlanDate(value: string | null, locale: string): string {
+  if (!value) return '';
+  const date = fromDateInputValue(value, new Date(2000, 0, 1, 12));
+  if (!date) return value;
+  return date.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+/** `[from, to]` as `YYYY-MM-DD`, from today through `days` days ahead. */
+export function committedRange(now: Date, days: number = COMMITTED_WINDOW_DAYS): { from: string; to: string } {
+  const to = new Date(now.getFullYear(), now.getMonth(), now.getDate() + days, 12);
+  return { from: toDateInputValue(now), to: toDateInputValue(to) };
+}
+
+/**
+ * The per-payment amount the server will schedule: the total split in cents,
+ * the last payment taking the remainder — the same rule as the API's
+ * `buildSchedule`, shown in the form as a preview only.
+ */
+export function previewPayments(totalAmount: number, count: number): { regular: number; last: number } | null {
+  if (!Number.isFinite(totalAmount) || !Number.isInteger(count) || count < 1) return null;
+  const totalCents = Math.round(totalAmount * 100);
+  const base = Math.floor(totalCents / count);
+  if (base <= 0) return null;
+  return { regular: base / 100, last: (totalCents - base * (count - 1)) / 100 };
+}
+
+export interface InstallmentFormValues {
+  name: string;
+  /** Already parsed by the caller (comma or dot decimal). NaN when the field does not parse. */
+  totalAmount: number;
+  currencyCode: string;
+  paymentCount: string;
+  intervalUnit: InstallmentIntervalUnit;
+  intervalCount: string;
+  firstDueDate: Date;
+  categoryId: string | null;
+}
+
+export type InstallmentFormError =
+  | 'nameRequired'
+  | 'amountInvalid'
+  | 'countInvalid'
+  | 'intervalInvalid'
+  | 'amountTooSmall';
+
+/** Validates the create form and builds the request body. Error codes map to `installments.errors.*`. */
+export function buildCreateInput(
+  v: InstallmentFormValues,
+): { ok: true; input: CreateInstallmentPlanInput } | { ok: false; error: InstallmentFormError } {
+  const name = v.name.trim();
+  if (!name) return { ok: false, error: 'nameRequired' };
+  if (!Number.isFinite(v.totalAmount) || v.totalAmount <= 0) return { ok: false, error: 'amountInvalid' };
+  const count = Number(v.paymentCount.trim());
+  if (!Number.isInteger(count) || count < INSTALLMENT_MIN_PAYMENTS || count > INSTALLMENT_MAX_PAYMENTS) {
+    return { ok: false, error: 'countInvalid' };
+  }
+  const every = Number(v.intervalCount.trim() || '1');
+  if (!Number.isInteger(every) || every < 1 || every > INSTALLMENT_MAX_INTERVAL) {
+    return { ok: false, error: 'intervalInvalid' };
+  }
+  const totalAmount = Math.round(v.totalAmount * 100) / 100;
+  if (!previewPayments(totalAmount, count)) return { ok: false, error: 'amountTooSmall' };
+  return {
+    ok: true,
+    input: {
+      name: name.slice(0, INSTALLMENT_NAME_MAX),
+      totalAmount,
+      currencyCode: v.currencyCode,
+      paymentCount: count,
+      intervalUnit: v.intervalUnit,
+      intervalCount: every,
+      firstDueDate: toDateInputValue(v.firstDueDate),
+      ...(v.categoryId ? { categoryId: v.categoryId } : {}),
+    },
+  };
+}

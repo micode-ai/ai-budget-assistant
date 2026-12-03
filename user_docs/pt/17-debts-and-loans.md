@@ -124,6 +124,19 @@ Cada dívida mostra:
 
 Toque num cartão de dívida para ver todos os detalhes da despesa ou receita, onde pode registar reembolsos.
 
+## Pagamentos a prestações (BNPL)
+
+Uma compra paga em partes — Klarna, PayPo, um crédito a 0% — pode ser acompanhada como **plano a prestações**. O cartão **Pagamentos a prestações** está no ecrã Dívidas e empréstimos, por baixo dos cartões de resumo.
+
+1. Toque em **Adicionar plano** no cartão (ou **+** → **Plano a prestações**)
+2. Indique a loja ou nome, o montante total, a moeda e o número de prestações
+3. Escolha a frequência (a cada N meses ou semanas) e a data da primeira prestação
+4. Se quiser, escolha uma categoria e toque em **Criar plano**
+
+Ao criar o plano nada é registado. Cada linha mostra quantas prestações estão pagas, o valor e a data da próxima e quanto falta; o topo do cartão mostra o que vence nos próximos 30 dias.
+
+Abra um plano para ver o calendário completo. **Pagar a próxima prestação** marca-a como paga e regista-a como despesa com a data de hoje, na categoria do plano. **Cancelar plano** ignora as prestações por pagar; as despesas já registadas mantêm-se. Os leitores de uma conta partilhada veem os planos mas não os podem alterar. As prestações recebem os mesmos lembretes que as dívidas — 3 dias antes e no dia a seguir ao vencimento — e tocar no lembrete abre o plano. No computador, o plano e o formulário abrem numa janela sobre o ecrã de dívidas.
+
 ## Lembretes por notificação
 
 Quando uma dívida tem prazo, a aplicação envia notificações automáticas para não perder o controlo:

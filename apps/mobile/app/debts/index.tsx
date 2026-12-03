@@ -17,6 +17,7 @@ import { DebtListItem } from '@/components/debts/DebtListItem';
 import { AddDebtSheet } from '@/components/debts/AddDebtSheet';
 import { DebtsEmptyState } from '@/components/debts/DebtsEmptyState';
 import { DebtsBottomNav } from '@/components/debts/DebtsBottomNav';
+import { InstallmentPlansSection } from '@/components/installments/InstallmentPlansSection';
 
 export default function DebtsScreen() {
   const { t } = useTranslation();
@@ -92,13 +93,18 @@ export default function DebtsScreen() {
     setActiveFilter('all');
   };
 
-  const ListHeaderComponent = () => (
+  // An ELEMENT, not an inline component: a function defined here is a new component type on
+  // every render, so FlatList remounted the whole header — and the instalment section's data
+  // hook and open dialog with it — each time this screen re-rendered.
+  const listHeader = (
     <View>
       <DebtSummaryCards
         totalLent={totalLent}
         totalBorrowed={totalBorrowed}
         currencyCode={userCurrency}
       />
+      {/* Instalment / BNPL plans (ABA-914): money owed on a schedule, beside the debts. */}
+      <InstallmentPlansSection />
       <DebtSegmentedTabs activeTab={activeTab} onChange={handleChangeTab} />
       <DebtFilterChips activeFilter={activeFilter} onChange={setActiveFilter} />
     </View>
@@ -121,7 +127,7 @@ export default function DebtsScreen() {
         refreshControl={
           <RefreshControl refreshing={refreshing || isLoading} onRefresh={onRefresh} />
         }
-        ListHeaderComponent={ListHeaderComponent}
+        ListHeaderComponent={listHeader}
         ListEmptyComponent={DebtsEmptyState}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
       />

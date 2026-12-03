@@ -124,6 +124,19 @@ Each debt shows:
 
 Tap a debt card to view the full expense or income details, where you can record repayments.
 
+## Instalment Plans (BNPL)
+
+A purchase you pay in parts — Klarna, PayPo, a store 0% plan — can be tracked as an **instalment plan**. The **Instalment plans** card sits on the Debts & Loans screen, under the summary cards.
+
+1. Tap **Add plan** on the card (or **+** → **Instalment plan**)
+2. Enter the merchant or name, the total amount, the currency and the number of payments
+3. Choose how often you pay (every N months or weeks) and the date of the first payment
+4. Optionally pick a category, then tap **Create plan**
+
+Nothing is recorded when you create the plan. Each card row shows how many payments are paid, the next payment's amount and date, and what is left; the card header shows what falls due in the next 30 days.
+
+Open a plan to see its full schedule. **Pay next instalment** marks the next payment paid and records it as an expense dated today, in the plan's category. **Cancel plan** skips the unpaid payments; expenses already recorded stay. Viewers of a shared account can see plans but not change them. Instalment payments get the same reminders as debts — 3 days before and the day after a due date — and tapping one opens the plan. On a computer, plans and the create form open in a dialog over the Debts screen.
+
 ## Push Reminders
 
 When a debt has a due date, the app sends automatic push notifications to keep you on track:

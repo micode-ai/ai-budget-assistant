@@ -124,6 +124,19 @@ Jede Schuld zeigt:
 
 Tippe auf eine Schulden-Karte, um die vollstandigen Ausgaben- oder Einnahmedetails zu sehen und Ruckzahlungen zu erfassen.
 
+## Ratenpläne (BNPL)
+
+Einen Kauf, den du in Raten bezahlst — Klarna, PayPo, eine 0-%-Finanzierung —, kannst du als **Ratenplan** erfassen. Die Karte **Ratenpläne** steht auf dem Bildschirm Schulden & Darlehen unter den Übersichtskarten.
+
+1. Tippe auf der Karte auf **Plan hinzufügen** (oder **+** → **Ratenplan**)
+2. Gib Händler oder Namen, Gesamtbetrag, Währung und Anzahl der Raten ein
+3. Wähle, wie oft du zahlst (alle N Monate oder Wochen), und das Datum der ersten Rate
+4. Wähle optional eine Kategorie und tippe auf **Plan erstellen**
+
+Beim Erstellen wird nichts gebucht. Jede Zeile zeigt, wie viele Raten bezahlt sind, Betrag und Datum der nächsten Rate und den offenen Rest; oben auf der Karte steht, was in den nächsten 30 Tagen fällig wird.
+
+Öffne einen Plan, um den ganzen Zahlungsplan zu sehen. **Nächste Rate bezahlen** markiert die nächste Rate als bezahlt und erfasst sie als Ausgabe mit heutigem Datum in der Kategorie des Plans. **Plan beenden** überspringt die offenen Raten; bereits erfasste Ausgaben bleiben. Betrachter eines geteilten Kontos sehen Pläne, können sie aber nicht ändern. Raten bekommen dieselben Erinnerungen wie Schulden — 3 Tage vorher und am Tag nach der Fälligkeit —, ein Tipp darauf öffnet den Plan. Am Computer öffnen sich Plan und Formular in einem Dialog über dem Schulden-Bildschirm.
+
 ## Push-Benachrichtigungen
 
 Wenn eine Schuld ein Fälligkeitsdatum hat, sendet die App automatische Push-Benachrichtigungen:

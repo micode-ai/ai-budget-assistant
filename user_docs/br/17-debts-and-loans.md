@@ -124,6 +124,19 @@ Cada dívida mostra:
 
 Toque em um cartão de dívida para ver todos os detalhes da despesa ou receita, onde você pode registrar pagamentos.
 
+## Parcelamentos (BNPL)
+
+Uma compra paga em parcelas — Klarna, PayPo, parcelamento sem juros na loja — pode ser acompanhada como **parcelamento**. O cartão **Parcelamentos** fica na tela Dívidas e empréstimos, abaixo dos cartões de resumo.
+
+1. Toque em **Adicionar parcelamento** no cartão (ou **+** → **Parcelamento**)
+2. Informe a loja ou nome, o valor total, a moeda e o número de parcelas
+3. Escolha a frequência (a cada N meses ou semanas) e a data da primeira parcela
+4. Se quiser, escolha uma categoria e toque em **Criar parcelamento**
+
+Ao criar, nada é registrado. Cada linha mostra quantas parcelas foram pagas, o valor e a data da próxima e quanto falta; o topo do cartão mostra o que vence nos próximos 30 dias.
+
+Abra um parcelamento para ver todas as parcelas. **Pagar a próxima parcela** marca a próxima como paga e a registra como despesa com a data de hoje, na categoria do parcelamento. **Cancelar parcelamento** ignora as parcelas não pagas; as despesas já registradas continuam. Leitores de uma conta compartilhada veem os parcelamentos, mas não podem alterá-los. As parcelas recebem os mesmos lembretes das dívidas — 3 dias antes e no dia seguinte ao vencimento — e tocar no lembrete abre o parcelamento. No computador, o parcelamento e o formulário abrem em uma janela sobre a tela de dívidas.
+
 ## Lembretes por notificação
 
 Quando uma dívida tem vencimento, o app envia notificações automáticas para você não perder o controle:

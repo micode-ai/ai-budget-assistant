@@ -820,6 +820,20 @@ function RootNavigator() {
           }}
         />
         <Stack.Screen
+          name="installments/new"
+          options={{
+            headerShown: true,
+            title: t('installments.newTitle'),
+          }}
+        />
+        <Stack.Screen
+          name="installments/[id]"
+          options={{
+            headerShown: true,
+            title: t('installments.detailTitle'),
+          }}
+        />
+        <Stack.Screen
           name="goals/index"
           options={{
             headerShown: true,

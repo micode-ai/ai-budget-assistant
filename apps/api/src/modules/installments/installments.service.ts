@@ -1,15 +1,26 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { randomUUID } from 'crypto';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
 import { CreateInstallmentPlanDto, PayInstallmentDto } from './dto';
+import { CacheService } from '../../common/cache/cache.service';
+import { logFireAndForget } from '../../common/utils/fire-and-forget';
+import { resolveExpenseCategoryId } from '../expenses/expense-category-resolver.util';
+import { invalidateExpenseChatCache } from '../expenses/expense-cache.util';
+import { ExpenseCreatedHooksService } from '../expenses/expense-created-hooks.service';
 import { buildSchedule, formatDateOnly, parseDateOnly } from './installment-schedule.util';
 
 type PlanWithPayments = Prisma.InstallmentPlanGetPayload<{ include: { payments: true } }>;
 
 @Injectable()
 export class InstallmentsService {
-  constructor(private readonly prisma: PrismaService) {}
+  private readonly logger = new Logger(InstallmentsService.name);
+
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly cacheService: CacheService,
+    private readonly createdHooks: ExpenseCreatedHooksService,
+  ) {}
 
   toResponse(plan: PlanWithPayments) {
     const payments = [...plan.payments].sort((a, b) => a.seq - b.seq);
@@ -54,13 +65,13 @@ export class InstallmentsService {
     if (schedule.some((p) => p.amount <= 0)) {
       throw new BadRequestException('Total is too small for this number of payments');
     }
-    if (dto.categoryId) {
-      const cat = await this.prisma.category.findFirst({
-        where: { id: dto.categoryId, accountId },
-        select: { id: true },
-      });
-      if (!cat) throw new BadRequestException('Unknown category');
-    }
+    // The app addresses a category by its LOCAL id (a device UUID or a seeded `default-exp-*`)
+    // until a pull overwrites it, so a bare `id` lookup refused most picks made on a phone.
+    // Resolve it the way every expense write does, and store the resolved server PK.
+    const categoryId = dto.categoryId
+      ? await resolveExpenseCategoryId(this.prisma, dto.categoryId, accountId, 'expense')
+      : null;
+    if (dto.categoryId && !categoryId) throw new BadRequestException('Unknown category');
     const plan = await this.prisma.installmentPlan.create({
       data: {
         accountId,
@@ -72,7 +83,7 @@ export class InstallmentsService {
         intervalUnit: dto.intervalUnit,
         intervalCount,
         firstDueDate: parseDateOnly(dto.firstDueDate),
-        categoryId: dto.categoryId ?? null,
+        categoryId,
         payments: {
           create: schedule.map((p) => ({
             accountId,
@@ -141,6 +152,8 @@ export class InstallmentsService {
     if (plan.status !== 'active' || payment.status !== 'pending') {
       throw new BadRequestException('Payment is not pending');
     }
+    // The client sends its own calendar day; the UTC day is only a fallback for an older client,
+    // since it is the previous or next day for a user far from UTC around midnight.
     const date = dto.date ? parseDateOnly(dto.date) : parseDateOnly(formatDateOnly(new Date()));
     const expenseId = randomUUID();
 
@@ -171,6 +184,20 @@ export class InstallmentsService {
         await tx.installmentPlan.update({ where: { id: planId }, data: { status: 'completed' } });
       }
     });
+    // The booked expense is a new expense like any other: the same post-create path as
+    // ExpensesService.create — chat/user-context caches busted, then the created hooks
+    // (anomaly check, family feed, ...). Both fire-and-forget, after the commit.
+    invalidateExpenseChatCache(this.cacheService, accountId).catch(
+      logFireAndForget(this.logger, 'InstallmentsService.invalidateExpenseChatCache'),
+    );
+    void this.createdHooks
+      .onExpenseCreated(
+        accountId,
+        userId,
+        { id: expenseId, amount: payment.amount, currencyCode: plan.currencyCode, source: 'manual' },
+        [],
+      )
+      .catch(logFireAndForget(this.logger, 'InstallmentsService.onExpenseCreated'));
     return this.findOne(accountId, planId);
   }
 

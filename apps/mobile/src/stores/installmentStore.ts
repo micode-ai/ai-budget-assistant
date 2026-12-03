@@ -1,0 +1,141 @@
+import { create } from 'zustand';
+import type { InstallmentPlan } from '@budget/shared-types';
+import { api } from '@/services/api';
+import type { CreateInstallmentPlanInput, InstallmentCommitted } from '@/services/installments.api';
+import { toDateInputValue } from '@/utils/dateInput';
+import { committedRange } from '@/features/installments/installmentDisplay';
+import { useAccountStore } from './accountStore';
+
+/**
+ * Instalment / BNPL plans (ABA-914). Online REST, no SQLite mirror: a plan is
+ * booked server-side (paying one creates the expense there), so the server is
+ * the only source of truth.
+ *
+ * `status` keeps a failed load apart from a successful empty one — `'error'`
+ * shows a retry, never the "no plans yet" empty state (the web-data-loading
+ * rule). Writes throw to the caller, which reports them.
+ */
+export type InstallmentLoadStatus = 'idle' | 'loading' | 'ready' | 'error';
+
+interface InstallmentState {
+  plans: InstallmentPlan[];
+  /** Pending payments due in the next 30 days, per currency. Null until loaded (or when that call failed). */
+  committed: InstallmentCommitted[] | null;
+  status: InstallmentLoadStatus;
+  /** The account the current `plans` belong to. */
+  loadedAccountId: string | null;
+  loadPlans: () => Promise<void>;
+  /** One plan, fetched fresh (detail screen) and merged into the list. */
+  fetchPlan: (id: string) => Promise<InstallmentPlan>;
+  createPlan: (input: CreateInstallmentPlanInput) => Promise<InstallmentPlan>;
+  /** Pays the lowest pending payment of the plan, dated today on the device's calendar. */
+  payPayment: (planId: string, paymentId: string) => Promise<InstallmentPlan>;
+  cancelPlan: (planId: string) => Promise<void>;
+  /** Cleared by `accountStore` on every account switch and on sign-out. */
+  reset: () => void;
+}
+
+const currentAccountId = () => useAccountStore.getState().currentAccountId;
+
+function upsert(plans: InstallmentPlan[], plan: InstallmentPlan): InstallmentPlan[] {
+  const i = plans.findIndex((p) => p.id === plan.id);
+  if (i === -1) return [plan, ...plans];
+  const next = plans.slice();
+  next[i] = plan;
+  return next;
+}
+
+export const useInstallmentStore = create<InstallmentState>((set, get) => {
+  /** Refreshes the committed figure; a failure leaves it null (the card just hides the line). */
+  const loadCommitted = async (accountId: string | null) => {
+    const { from, to } = committedRange(new Date());
+    try {
+      const committed = await api.getInstallmentsCommitted(from, to);
+      if (currentAccountId() === accountId) set({ committed });
+    } catch (e) {
+      console.warn('[installments] committed load failed', e);
+    }
+  };
+
+  return {
+    plans: [],
+    committed: null,
+    status: 'idle',
+    loadedAccountId: null,
+
+    loadPlans: async () => {
+      const accountId = currentAccountId();
+      if (!accountId) return;
+      // A reload of the same account keeps the list on screen; another account's list never shows.
+      set((s) => (s.loadedAccountId === accountId ? { status: s.status === 'ready' ? 'ready' : 'loading' } : {
+        plans: [],
+        committed: null,
+        status: 'loading',
+        loadedAccountId: accountId,
+      }));
+      try {
+        const plans = await api.getInstallmentPlans();
+        // The account switched while this was in flight: drop the stale answer.
+        if (currentAccountId() !== accountId) return;
+        set({ plans, status: 'ready', loadedAccountId: accountId });
+      } catch (e) {
+        console.warn('[installments] load failed', e);
+        if (currentAccountId() !== accountId) return;
+        // Keep a list already shown for this account; only a first load reads as an error.
+        set((s) => (s.status === 'ready' && s.loadedAccountId === accountId ? {} : { status: 'error' }));
+      }
+      void loadCommitted(accountId);
+    },
+
+    fetchPlan: async (id) => {
+      const accountId = currentAccountId();
+      const plan = await api.getInstallmentPlan(id);
+      if (currentAccountId() === accountId && get().loadedAccountId === accountId) {
+        set((s) => ({ plans: upsert(s.plans, plan) }));
+      }
+      return plan;
+    },
+
+    createPlan: async (input) => {
+      const accountId = currentAccountId();
+      const plan = await api.createInstallmentPlan(input);
+      if (currentAccountId() === accountId) {
+        set((s) => ({
+          plans: s.loadedAccountId === accountId ? upsert(s.plans, plan) : [plan],
+          loadedAccountId: accountId,
+          status: 'ready',
+        }));
+        void loadCommitted(accountId);
+      }
+      return plan;
+    },
+
+    payPayment: async (planId, paymentId) => {
+      const accountId = currentAccountId();
+      // The device's calendar day, not the server's UTC one (a late-evening payment in UTC-5).
+      const plan = await api.payInstallment(planId, paymentId, toDateInputValue(new Date()));
+      if (currentAccountId() === accountId) {
+        set((s) => ({ plans: upsert(s.plans, plan) }));
+        void loadCommitted(accountId);
+      }
+      return plan;
+    },
+
+    cancelPlan: async (planId) => {
+      const accountId = currentAccountId();
+      await api.cancelInstallmentPlan(planId);
+      if (currentAccountId() !== accountId) return;
+      // DELETE returns no body: re-read the plan so the skipped payments show.
+      try {
+        await get().fetchPlan(planId);
+      } catch {
+        set((s) => ({
+          plans: s.plans.map((p) => (p.id === planId ? { ...p, status: 'cancelled' as const, nextDueDate: null } : p)),
+        }));
+      }
+      void loadCommitted(accountId);
+    },
+
+    reset: () => set({ plans: [], committed: null, status: 'idle', loadedAccountId: null }),
+  };
+});

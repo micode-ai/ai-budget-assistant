@@ -105,6 +105,15 @@ export function handleNotificationResponse(
     case 'shared_expense':
       router.push('/(tabs)/expenses');
       break;
+    case 'debt_reminder':
+      // An instalment reminder (ABA-914) reuses this type and carries its plan id; a debt
+      // reminder carries no route of its own and opens the Debts screen.
+      if (data.installmentPlanId) {
+        router.push({ pathname: '/installments/[id]', params: { id: String(data.installmentPlanId) } } as any);
+      } else {
+        router.push('/debts' as any);
+      }
+      break;
     case 'chat_mention': {
       const conversationId = data.conversationId ? String(data.conversationId) : undefined;
       const accountId = data.accountId ? String(data.accountId) : undefined;

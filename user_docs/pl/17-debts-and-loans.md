@@ -124,6 +124,19 @@ Każdy dług pokazuje:
 
 Dotknij karty długu, aby zobaczyć pełne szczegóły wydatku lub przychodu i zapisać spłaty.
 
+## Raty (BNPL)
+
+Zakup płacony w częściach — Klarna, PayPo, raty 0% w sklepie — możesz śledzić jako **zakup na raty**. Karta **Raty** jest na ekranie Długi i Pożyczki, pod kartami podsumowania.
+
+1. Dotknij **Dodaj raty** na karcie (albo **+** → **Zakup na raty**)
+2. Podaj sklep lub nazwę, kwotę całkowitą, walutę i liczbę rat
+3. Wybierz, jak często płacisz (co N miesięcy lub tygodni), i datę pierwszej raty
+4. Opcjonalnie wybierz kategorię i dotknij **Utwórz plan**
+
+Przy tworzeniu nic nie jest zapisywane. Każdy wiersz pokazuje, ile rat spłacono, kwotę i termin następnej oraz ile zostało; nagłówek karty pokazuje, co przypada do zapłaty w ciągu 30 dni.
+
+Otwórz plan, aby zobaczyć cały harmonogram. **Zapłać kolejną ratę** oznacza następną ratę jako zapłaconą i zapisuje ją jako wydatek z dzisiejszą datą, w kategorii planu. **Anuluj plan** pomija niezapłacone raty; zapisane już wydatki zostają. Osoby z rolą „przeglądający” na wspólnym koncie widzą plany, ale nie mogą ich zmieniać. Raty dostają te same przypomnienia co długi — 3 dni przed terminem i dzień po nim — a dotknięcie przypomnienia otwiera plan. Na komputerze plan i formularz otwierają się w oknie nad ekranem długów.
+
 ## Powiadomienia push
 
 Jeśli dług ma ustawioną datę spłaty, aplikacja wysyła automatyczne powiadomienia push:

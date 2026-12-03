@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { useAccountStore } from '@/stores/accountStore';
 
 interface AddDebtSheetProps {
   visible: boolean;
@@ -15,6 +16,7 @@ export function AddDebtSheet({ visible, onClose }: AddDebtSheetProps) {
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const insets = useSafeAreaInsets();
+  const canEdit = useAccountStore((s) => s.canEdit());
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
@@ -52,6 +54,23 @@ export function AddDebtSheet({ visible, onClose }: AddDebtSheetProps) {
               <Text style={styles.sheetOptionSubtitle}>{t('debt.borrowMoneyHint')}</Text>
             </View>
           </TouchableOpacity>
+          {canEdit ? (
+            <TouchableOpacity
+              style={styles.sheetOption}
+              onPress={() => {
+                onClose();
+                router.push('/installments/new' as never);
+              }}
+            >
+              <View style={[styles.sheetIconCircle, { backgroundColor: theme.colors.surfaceSecondary }]}>
+                <Ionicons name="card-outline" size={24} color={theme.colors.primary} />
+              </View>
+              <View style={styles.sheetOptionText}>
+                <Text style={styles.sheetOptionTitle}>{t('installments.addFromSheet')}</Text>
+                <Text style={styles.sheetOptionSubtitle}>{t('installments.addFromSheetHint')}</Text>
+              </View>
+            </TouchableOpacity>
+          ) : null}
         </View>
       </Pressable>
     </Modal>

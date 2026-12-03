@@ -32,6 +32,7 @@ import { useTagStore } from './tagStore';
 import { useProjectStore } from './projectStore';
 import { useChatStore } from './chatStore';
 import { useChildStore } from './childStore';
+import { useInstallmentStore } from './installmentStore';
 import { useShoppingListTemplateStore } from './shoppingListTemplateStore';
 // Circular by design, like the stores above it: nothing here is
 // dereferenced at module scope, only inside `clearAccountScopedCaches`.
@@ -158,6 +159,8 @@ function clearAccountScopedCaches() {
   useShoppingListTemplateStore.getState().reset();
   // Child costs: children belong to an account (also reset in `logoutAction`).
   useChildStore.getState().reset();
+  // Instalment plans belong to an account (ABA-914).
+  useInstallmentStore.getState().reset();
 }
 
 /**

@@ -124,6 +124,19 @@ Cada deuda muestra:
 
 Toca una tarjeta de deuda para ver los detalles completos del gasto o ingreso y registrar reembolsos.
 
+## Planes a plazos (BNPL)
+
+Una compra que pagas en partes — Klarna, PayPo, una financiación al 0 % — se puede registrar como **plan a plazos**. La tarjeta **Planes a plazos** está en la pantalla Deudas y Préstamos, debajo de las tarjetas de resumen.
+
+1. Toca **Añadir plan** en la tarjeta (o **+** → **Plan a plazos**)
+2. Introduce el comercio o nombre, el importe total, la moneda y el número de pagos
+3. Elige cada cuánto pagas (cada N meses o semanas) y la fecha del primer pago
+4. Si quieres, elige una categoría y toca **Crear plan**
+
+Al crear el plan no se registra nada. Cada fila muestra cuántos pagos están hechos, el importe y la fecha del siguiente y lo que queda; la cabecera de la tarjeta muestra lo que vence en los próximos 30 días.
+
+Abre un plan para ver su calendario completo. **Pagar el siguiente plazo** marca el siguiente pago como pagado y lo registra como gasto con fecha de hoy, en la categoría del plan. **Cancelar plan** omite los pagos pendientes; los gastos ya registrados se mantienen. Los lectores de una cuenta compartida ven los planes pero no pueden cambiarlos. Los plazos reciben los mismos recordatorios que las deudas — 3 días antes y el día después del vencimiento — y al tocar uno se abre el plan. En el ordenador, el plan y el formulario se abren en un diálogo sobre la pantalla de deudas.
+
 ## Notificaciones push
 
 Si una deuda tiene una fecha de vencimiento, la app envía notificaciones push automáticas:

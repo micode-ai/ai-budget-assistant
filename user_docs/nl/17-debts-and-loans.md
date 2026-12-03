@@ -124,6 +124,19 @@ Elke schuld toont:
 
 Tik op een schuldkaart om de volledige uitgaven- of inkomstendetails te bekijken, waar je terugbetalingen kunt vastleggen.
 
+## Betalingen in termijnen (BNPL)
+
+Een aankoop die je in delen betaalt — Klarna, PayPo, 0%-financiering — kun je bijhouden als **termijnplan**. De kaart **Betalingen in termijnen** staat op het scherm Schulden & Leningen, onder de overzichtskaarten.
+
+1. Tik op **Plan toevoegen** op de kaart (of **+** → **Termijnplan**)
+2. Vul de winkel of naam, het totaalbedrag, de valuta en het aantal termijnen in
+3. Kies hoe vaak je betaalt (elke N maanden of weken) en de datum van de eerste termijn
+4. Kies eventueel een categorie en tik op **Plan aanmaken**
+
+Bij het aanmaken wordt niets vastgelegd. Elke regel toont hoeveel termijnen betaald zijn, bedrag en datum van de volgende en wat er nog openstaat; bovenaan de kaart staat wat de komende 30 dagen vervalt.
+
+Open een plan om het hele schema te zien. **Volgende termijn betalen** markeert de volgende termijn als betaald en legt hem vast als uitgave met de datum van vandaag, in de categorie van het plan. **Plan stopzetten** slaat de onbetaalde termijnen over; al vastgelegde uitgaven blijven staan. Kijkers van een gedeeld account zien plannen maar kunnen ze niet wijzigen. Termijnen krijgen dezelfde herinneringen als schulden — 3 dagen vooraf en de dag na de vervaldatum — en een tik erop opent het plan. Op een computer openen het plan en het formulier in een venster boven het schuldenscherm.
+
 ## Pushherinneringen
 
 Wanneer een schuld een vervaldatum heeft, stuurt de app automatisch pushmeldingen om je op koers te houden:

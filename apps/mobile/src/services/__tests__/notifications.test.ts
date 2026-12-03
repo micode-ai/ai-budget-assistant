@@ -164,3 +164,21 @@ describe('handleNotificationResponse — leaflet_promo (Gazetka match)', () => {
     warn.mockRestore();
   });
 });
+
+describe('handleNotificationResponse — debt_reminder (ABA-914)', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('an instalment reminder opens its plan', () => {
+    handleNotificationResponse(
+      notificationResponse({ type: 'debt_reminder', installmentPlanId: 'plan-7', installmentPaymentId: 'pay-1' }),
+    );
+    expect(push).toHaveBeenCalledWith({ pathname: '/installments/[id]', params: { id: 'plan-7' } });
+  });
+
+  it('a plain debt reminder opens the Debts screen', () => {
+    handleNotificationResponse(notificationResponse({ type: 'debt_reminder' }));
+    expect(push).toHaveBeenCalledWith('/debts');
+  });
+});
