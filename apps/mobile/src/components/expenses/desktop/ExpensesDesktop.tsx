@@ -26,6 +26,7 @@ import { RowContextMenu } from './RowContextMenu';
 import { ExpensesDesktopDialogs } from './ExpensesDesktopDialogs';
 import { useVehicles } from '@/features/vehicles/useVehicles';
 import { usePets } from '@/features/pets/usePets';
+import { useCommentCounts } from '@/features/transactionComments/useTransactionComments';
 
 /** The Map toggle only ever applied to the expenses stream (income carries no
  *  location) — mirrors the exact conditional `ExpensesMobile` uses, so a
@@ -120,6 +121,10 @@ export function ExpensesDesktop() {
     categories,
     allTags,
   } = useExpensesScreenData();
+
+  // Comment badges in the table (ABA-917): one batched count call per kind.
+  useCommentCounts('expense', expenses);
+  useCommentCounts('income', incomes);
 
   // Trip Expense Splitting (Group Trip Wallet): only relevant for `trip`
   // accounts — a complete no-op (no member fetch, no extra props) for every

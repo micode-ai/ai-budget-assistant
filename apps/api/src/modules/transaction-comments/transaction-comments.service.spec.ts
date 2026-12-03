@@ -4,8 +4,11 @@ import { TransactionCommentsService } from './transaction-comments.service';
 function build(account: Record<string, unknown> | null = { type: 'shared', encryptionEnabled: false, encryptionTier: 0 }) {
   const prisma: any = {
     account: { findUnique: jest.fn().mockResolvedValue(account) },
-    expense: { findFirst: jest.fn().mockResolvedValue({ id: 'e1', userId: 'creator' }) },
-    income: { findFirst: jest.fn() },
+    expense: {
+      findFirst: jest.fn().mockResolvedValue({ id: 'e1', userId: 'creator' }),
+      findMany: jest.fn().mockResolvedValue([]),
+    },
+    income: { findFirst: jest.fn(), findMany: jest.fn().mockResolvedValue([]) },
     transactionComment: {
       create: jest.fn().mockImplementation(({ data }) =>
         Promise.resolve({ ...data, id: 'c1', createdAt: new Date(), author: { name: 'Ann' } }),
@@ -61,5 +64,44 @@ describe('TransactionCommentsService', () => {
   it('counts returns {} on a personal account', async () => {
     const { svc } = build({ type: 'personal', encryptionEnabled: false, encryptionTier: 0 });
     await expect(svc.counts('a1', 'expense', ['e1'])).resolves.toEqual({});
+  });
+
+  it('counts resolves clientIds to server PKs and answers by the incoming id', async () => {
+    const { svc, prisma } = build();
+    prisma.expense.findMany.mockResolvedValue([
+      { id: 'e1', clientId: 'local-1' },
+      { id: 'e2', clientId: null },
+    ]);
+    prisma.transactionComment.groupBy.mockResolvedValue([
+      { entityId: 'e1', _count: { _all: 2 } },
+      { entityId: 'e2', _count: { _all: 1 } },
+    ]);
+    await expect(svc.counts('a1', 'expense', ['local-1', 'e2', 'unknown'])).resolves.toEqual({
+      'local-1': 2,
+      e2: 1,
+    });
+    expect(prisma.expense.findMany.mock.calls[0][0].where).toEqual({
+      accountId: 'a1',
+      OR: [{ id: { in: ['local-1', 'e2', 'unknown'] } }, { clientId: { in: ['local-1', 'e2', 'unknown'] } }],
+    });
+    expect(prisma.transactionComment.groupBy.mock.calls[0][0].where.entityId).toEqual({ in: ['e1', 'e2'] });
+  });
+
+  it('counts reads incomes for entityType income', async () => {
+    const { svc, prisma } = build();
+    prisma.income.findMany.mockResolvedValue([{ id: 'i1', clientId: 'c-i1' }]);
+    prisma.transactionComment.groupBy.mockResolvedValue([{ entityId: 'i1', _count: { _all: 3 } }]);
+    await expect(svc.counts('a1', 'income', ['c-i1'])).resolves.toEqual({ 'c-i1': 3 });
+    expect(prisma.expense.findMany).not.toHaveBeenCalled();
+  });
+
+  it('puts the accountId on the comment push', async () => {
+    const { svc, notifications } = build();
+    await svc.create('a1', 'me', dto);
+    expect(notifications.sendToUser.mock.calls[0][3]).toEqual({
+      transactionCommentEntityType: 'expense',
+      transactionCommentEntityId: 'e1',
+      accountId: 'a1',
+    });
   });
 });

@@ -38,6 +38,16 @@ Wszyscy członkowie (w tym obserwatorzy) mogą reagować.
 - **Karta zgrupowana (kilka tego samego dnia)** — stuknij **Pokaż szczegóły**, aby rozwinąć listę, a następnie stuknij pojedynczy wiersz.
 - **Karta prośby o zakup** — otwiera szczegóły prośby o zakup.
 
+## Komentarze do transakcji
+
+Zapytaj „co to było?” bezpośrednio przy transakcji, zamiast na innym czacie. Otwórz wydatek lub przychód na koncie wspólnym albo wyjazdowym i stuknij **Komentarze**, aby przeczytać wątek i odpowiedzieć. Na komputerze wątek jest na dole okna transakcji.
+
+- Komentować może każdy członek, także z rolą przeglądającego. Usunąć możesz tylko własne komentarze.
+- Transakcja z komentarzami ma na liście dymek z ich liczbą.
+- Gdy ktoś skomentuje dodaną przez Ciebie transakcję, dostaniesz powiadomienie (*Aktywność Wspólnego Konta* w ustawieniach powiadomień); stuknięcie otwiera transakcję z wątkiem.
+- Komentarze nie są dostępne na kontach osobistych ani na kontach z szyfrowaniem end-to-end: serwer nie może zaszyfrować komentarza.
+- Transakcję dodaną offline można skomentować po jej synchronizacji.
+
 ## Prywatność
 
 Tablica pokazuje aktywność wszystkich członków konta wspólnego. Nazwy sprzedawców i opisy są celowo pominięte (mogą być zaszyfrowane na urządzeniu). Karty pokazują tylko kwotę i walutę.

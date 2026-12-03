@@ -1103,6 +1103,14 @@ function RootNavigator() {
           }}
         />
         <Stack.Screen
+          name="transaction-comments"
+          options={{
+            headerShown: true,
+            title: t('transactionComments.title'),
+            headerBackTitle: '',
+          }}
+        />
+        <Stack.Screen
           name="family-feed/index"
           options={{
             headerShown: true,

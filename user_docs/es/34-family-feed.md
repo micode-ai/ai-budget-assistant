@@ -38,6 +38,16 @@ Todos los miembros (incluidos los observadores) pueden reaccionar.
 - **Tarjeta agrupada (varios el mismo día)** — toca **Mostrar detalles** para expandir la lista, luego toca una fila individual.
 - **Tarjeta de solicitud de compra** — abre el detalle de la solicitud de compra.
 
+## Comentarios en una transacción
+
+Pregunta «¿qué fue esto?» en la propia transacción en lugar de en otro chat. Abre un gasto o ingreso de una cuenta compartida o de viaje y toca **Comentarios** para leer la conversación y responder. En el ordenador, la conversación aparece al final de la ventana de la transacción.
+
+- Todos los miembros pueden comentar, también los lectores. Solo puedes eliminar tus propios comentarios.
+- Una transacción con comentarios muestra un bocadillo con el número en la lista.
+- Cuando alguien comenta una transacción que añadiste, recibes una notificación (en *Actividad de Cuenta Compartida* en los ajustes de notificaciones); al tocarla se abre la transacción con la conversación.
+- Los comentarios no están disponibles en cuentas personales ni en cuentas con cifrado de extremo a extremo: el servidor no puede cifrar un comentario.
+- Una transacción añadida sin conexión se puede comentar cuando se haya sincronizado.
+
 ## Privacidad
 
 El feed muestra la actividad de todos los miembros de la cuenta compartida. Los nombres de comerciantes y descripciones se omiten intencionalmente (pueden estar cifrados en el dispositivo). Las tarjetas muestran solo el importe y la moneda.

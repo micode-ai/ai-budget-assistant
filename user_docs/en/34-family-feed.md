@@ -38,6 +38,16 @@ All members (including viewers) can react.
 - **Grouped card (multiple on same day)** — tap **Show details** to expand the list, then tap an individual row to open it.
 - **Purchase request card** — tap to open the purchase request detail screen.
 
+## Comments on a transaction
+
+Ask "what was this?" right on the transaction instead of in another chat. Open an expense or income in a shared or trip account and tap **Comments** to read the thread and write a reply. On a computer the thread sits at the bottom of the transaction window.
+
+- Every member can comment, viewers included. You can delete only your own comments.
+- A transaction with comments shows a speech-bubble count in the transactions list.
+- When someone comments on a transaction you added, you get a notification (under *Shared Account Activity* in notification settings); tapping it opens the transaction with the thread.
+- Comments are not available on personal accounts or on accounts with end-to-end encryption: the server cannot encrypt a comment.
+- A transaction added offline can be commented on once it has synced.
+
 ## Privacy
 
 The feed shows activity from all members of the shared account. There is no option to hide individual transactions from the feed in v1.

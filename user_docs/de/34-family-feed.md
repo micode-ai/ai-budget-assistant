@@ -38,6 +38,16 @@ Alle Mitglieder (einschließlich Beobachter) können reagieren.
 - **Gruppierte Karte (mehrere am selben Tag)** — tippe auf **Details anzeigen**, um die Liste zu erweitern, dann auf eine einzelne Zeile.
 - **Kaufanfragen-Karte** — öffnet die Detailansicht der Kaufanfrage.
 
+## Kommentare zu einer Buchung
+
+Frag „Was war das?“ direkt an der Buchung statt in einem anderen Chat. Öffne eine Ausgabe oder Einnahme in einem gemeinsamen oder Reisekonto und tippe auf **Kommentare**, um den Verlauf zu lesen und zu antworten. Am Computer steht der Verlauf unten im Buchungsfenster.
+
+- Alle Mitglieder können kommentieren, auch Betrachter. Löschen kannst du nur deine eigenen Kommentare.
+- Eine Buchung mit Kommentaren zeigt in der Liste eine Sprechblase mit der Anzahl.
+- Kommentiert jemand eine Buchung, die du angelegt hast, bekommst du eine Benachrichtigung (unter *Gemeinsame Kontoaktivität* in den Benachrichtigungseinstellungen); ein Tipp darauf öffnet die Buchung mit dem Verlauf.
+- In persönlichen Konten und in Konten mit Ende-zu-Ende-Verschlüsselung gibt es keine Kommentare: Der Server kann einen Kommentar nicht verschlüsseln.
+- Eine offline erfasste Buchung kann kommentiert werden, sobald sie synchronisiert ist.
+
 ## Datenschutz
 
 Der Feed zeigt Aktivitäten aller Mitglieder des gemeinsamen Kontos. Händlernamen und Beschreibungen werden absichtlich weggelassen (sie können auf dem Gerät verschlüsselt sein). Karten zeigen nur Betrag und Währung.

@@ -13,6 +13,7 @@ import { resolveNextFocusedRow } from '@/features/expenses/rowKeyboardNav';
 import { useDesktopShortcut } from '@/hooks/useDesktopShortcuts';
 import { categoryLabel } from '@/utils/entityLabel';
 import { fontFamilies } from '@/theme/typography';
+import { CommentCountBadge } from '@/components/transactionComments/CommentCountBadge';
 
 const TABLE_MIN_WIDTH = 940;
 
@@ -491,6 +492,10 @@ export function TransactionTable({
                               {merchant}
                             </Text>
                           ) : null}
+                          <CommentCountBadge
+                            entityType={row.kind}
+                            item={row.kind === 'income' ? row.income : row.expense}
+                          />
                         </View>
                         <View style={styles.cellCategory}>
                           {category ? (

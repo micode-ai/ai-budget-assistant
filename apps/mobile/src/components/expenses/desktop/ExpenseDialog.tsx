@@ -21,6 +21,7 @@ import { FuelSection } from '@/components/expenses/detail/FuelSection';
 import { UtilityReadingSection } from '@/components/utilities/UtilityReadingSection';
 import { PetSection } from '@/components/expenses/detail/PetSection';
 import type { LedgerRow } from '@/features/expenses/desktopTable';
+import { TransactionCommentThreadSection } from '@/components/transactionComments/TransactionCommentThreadSection';
 
 /** Only one instance of this dialog is ever mounted at a time (`ExpensesDesktop`
  *  conditionally renders it, and the table beneath it is unreachable while it's
@@ -310,6 +311,12 @@ export function ExpenseDialog({
                 <PetSection expense={row.expense} canEdit={canEdit} />
               </>
             )}
+            {/* Comment thread (ABA-917): the same list and composer as the phone
+                screen, inline. Renders nothing on a personal/encrypted account. */}
+            <TransactionCommentThreadSection
+              entityType={isIncome ? 'income' : 'expense'}
+              item={isIncome ? row.income : row.expense}
+            />
           </ScrollView>
 
           {isEditing && (

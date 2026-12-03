@@ -35,6 +35,9 @@ import { InboundReceiptsBanner } from '@/components/inboundMail/InboundReceiptsB
 import { useExpensesScreenData } from '@/features/expenses/useExpensesScreenData';
 import { categoryLabel } from '@/utils/entityLabel';
 import { fontFamilies } from '@/theme/typography';
+import { useCommentCounts } from '@/features/transactionComments/useTransactionComments';
+
+const NO_ROWS: { id: string }[] = [];
 
 export function ExpensesMobile() {
   const { t } = useTranslation();
@@ -97,6 +100,11 @@ export function ExpensesMobile() {
     expensesLoading,
     incomesLoading,
   } = useExpensesScreenData();
+
+  // Comment badges (ABA-917): one batched count call for the list on screen,
+  // only on an account that has comments at all.
+  useCommentCounts('expense', activeTab === 'expenses' ? expenses : NO_ROWS);
+  useCommentCounts('income', activeTab === 'expenses' ? NO_ROWS : incomes);
 
   const renderExpenseItem = useCallback(
     ({ item }: { item: Expense }) => (

@@ -28,6 +28,7 @@ import { useShoppingListTemplateStore } from './shoppingListTemplateStore';
 import { useGroupStore } from './groupStore';
 import { useGroupBudgetStore } from './groupBudgetStore';
 import { useInboundReceiptStore } from './inboundReceiptStore';
+import { useTransactionCommentStore } from './transactionCommentStore';
 import { useDeveloperAppsStore } from './developerAppsStore';
 import { useConnectedAppsStore } from './connectedAppsStore';
 import { useSupportStore } from './supportStore';
@@ -693,6 +694,8 @@ export async function logoutAction(set: AuthStoreSet): Promise<void> {
     // E-mail receipts (ABA-644): the address, the pending items and the feature gate are
     // per user - the next person to sign in must not see another's inbox.
     useInboundReceiptStore.getState().reset();
+    // Transaction comment threads (ABA-917) hold other members' names and words.
+    useTransactionCommentStore.getState().reset();
     // Public API: a one-time client secret may still be on screen, and the developer's apps and
     // the connected-apps list are per user - neither may survive into the next session.
     useDeveloperAppsStore.getState().reset();

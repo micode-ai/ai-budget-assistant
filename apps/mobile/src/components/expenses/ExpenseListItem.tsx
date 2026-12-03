@@ -9,6 +9,7 @@ import type { Expense } from '@budget/shared-types';
 import { useTheme } from '@/theme';
 import { groupTransactionMark } from '@/features/groups/groupBudgetMirror';
 import { fontFamilies } from '@/theme/typography';
+import { CommentCountBadge } from '@/components/transactionComments/CommentCountBadge';
 
 interface Props {
   item: Expense;
@@ -98,6 +99,7 @@ export function ExpenseListItem({ item, isMultiSelect, isSelected, onToggleSelec
                 : t('expenseDetail.sourceNotification')}
           </Text>
         )}
+        <CommentCountBadge entityType="expense" item={item} />
       </View>
       <View style={styles.amountContainer}>
         {item.isSplitReceivable && groupMark !== 'linked' && (

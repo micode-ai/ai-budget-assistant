@@ -9,6 +9,7 @@ import { useTheme } from '@/theme';
 import { useTranslation } from 'react-i18next';
 import { groupTransactionMark } from '@/features/groups/groupBudgetMirror';
 import { fontFamilies } from '@/theme/typography';
+import { CommentCountBadge } from '@/components/transactionComments/CommentCountBadge';
 
 interface Props {
   item: Income;
@@ -41,6 +42,7 @@ export function IncomeListItem({ item, onLongPress }: Props) {
         {linked && (
           <Text style={[styles.badge, { color: theme.colors.textTertiary }]}>{t('groupBudget.badgeLinked')}</Text>
         )}
+        <CommentCountBadge entityType="income" item={item} />
       </View>
       <Text style={[styles.amount, { color: theme.colors.success }]}>
         +{formatCurrency(item.amount, item.currencyCode)}

@@ -38,6 +38,16 @@ Tous les membres (y compris les observateurs) peuvent réagir.
 - **Carte groupée (plusieurs le même jour)** — appuyez sur **Afficher les détails** pour développer la liste, puis appuyez sur une ligne individuelle.
 - **Carte de demande d'achat** — ouvre le détail de la demande d'achat.
 
+## Commentaires sur une transaction
+
+Demandez « c'était quoi ? » directement sur la transaction plutôt que dans une autre discussion. Ouvrez une dépense ou un revenu d'un compte partagé ou de voyage et touchez **Commentaires** pour lire le fil et répondre. Sur ordinateur, le fil se trouve en bas de la fenêtre de la transaction.
+
+- Tous les membres peuvent commenter, lecteurs compris. Vous ne pouvez supprimer que vos propres commentaires.
+- Une transaction commentée affiche une bulle avec le nombre de commentaires dans la liste.
+- Quand quelqu'un commente une transaction que vous avez ajoutée, vous recevez une notification (sous *Activité Compte Partagé* dans les réglages des notifications) ; la toucher ouvre la transaction avec le fil.
+- Les commentaires ne sont pas disponibles sur les comptes personnels ni sur les comptes chiffrés de bout en bout : le serveur ne peut pas chiffrer un commentaire.
+- Une transaction ajoutée hors ligne peut être commentée une fois synchronisée.
+
 ## Confidentialité
 
 Le fil affiche l'activité de tous les membres du compte partagé. Les noms de marchands et les descriptions sont intentionnellement omis (ils peuvent être chiffrés sur l'appareil). Les cartes n'affichent que le montant et la devise.

@@ -27,6 +27,7 @@ import { UtilityReadingSection } from '@/components/utilities/UtilityReadingSect
 import { PetSection } from '@/components/expenses/detail/PetSection';
 import { canMoveExpenseRow, isMirrorOwnedRow } from '@/features/groups/groupBudgetMirror';
 import { fontFamilies } from '@/theme/typography';
+import { TransactionCommentsRow } from '@/components/transactionComments/TransactionCommentsRow';
 
 export default function ExpenseDetailScreen() {
   const { t } = useTranslation();
@@ -38,7 +39,7 @@ export default function ExpenseDetailScreen() {
   const loadMembers = useAccountStore((s) => s.loadMembers);
   const accounts = useAccountStore((s) => s.accounts);
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
-  const { id, edit } = useLocalSearchParams<{ id: string; edit?: string }>();
+  const { id, edit, openComments } = useLocalSearchParams<{ id: string; edit?: string; openComments?: string }>();
   const { expenses, addExpense, deleteExpense, stopRecurringExpense, updateExpense, moveExpense } = useExpenseStore();
   const { loadProjects } = useProjectStore();
   const { loadCategories, isInitialized: categoriesInitialized } = useCategoryStore();
@@ -322,6 +323,9 @@ export default function ExpenseDetailScreen() {
           isTripAccount={isTripAccount}
           tripMembers={tripMembers}
         />
+
+        {/* Comment thread (shared/trip accounts that are not encrypted, ABA-917) */}
+        <TransactionCommentsRow entityType="expense" item={expense} autoOpen={openComments === '1'} />
 
         {/* Receipt Items — OCR expenses carry them from the scan; any expense
             can gain them by attaching a receipt and running "Extract items". */}

@@ -8,6 +8,7 @@ import { useAccountStore } from '@/stores/accountStore';
 import { resolveExpenseIdForParticipant } from '@/stores/receiptSplitParticipantIndex';
 import { inboundPushRoute } from '@/features/inboundMail/inboundMail';
 import { groupPushRoute } from '@/features/groups/groupPush';
+import { commentPushRoute } from '@/features/transactionComments/transactionComments';
 
 // Configure foreground notification display (native only — expo-notifications
 // throws "not available on web" for the handler API).
@@ -102,9 +103,28 @@ export function handleNotificationResponse(
         router.push(`/budget/${data.budgetId}`);
       }
       break;
-    case 'shared_expense':
-      router.push('/(tabs)/expenses');
+    case 'shared_expense': {
+      // A comment on my transaction (ABA-917) opens that transaction with its
+      // thread; any other shared-activity push keeps opening the list.
+      const commentRoute = commentPushRoute(data);
+      if (!commentRoute) {
+        router.push('/(tabs)/expenses');
+        break;
+      }
+      // The thread belongs to a shared account, rarely the current one: switch
+      // first so the detail screen finds the row and the API call is scoped.
+      if (commentRoute.accountId) {
+        const accountStore = useAccountStore.getState();
+        if (
+          accountStore.currentAccountId !== commentRoute.accountId &&
+          accountStore.accounts.some((a) => a.id === commentRoute.accountId)
+        ) {
+          void accountStore.switchAccount(commentRoute.accountId);
+        }
+      }
+      router.push({ pathname: commentRoute.pathname, params: commentRoute.params } as never);
       break;
+    }
     case 'debt_reminder':
       // An instalment reminder (ABA-914) reuses this type and carries its plan id; a debt
       // reminder carries no route of its own and opens the Debts screen.

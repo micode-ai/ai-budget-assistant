@@ -14,16 +14,21 @@ import {
   IncomeDetailsCard,
   type IncomeDetailsCardHandle,
 } from '@/components/income/detail/IncomeDetailsCard';
+import { TransactionCommentsRow } from '@/components/transactionComments/TransactionCommentsRow';
 
 export default function IncomeDetailScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const canEdit = useAccountStore((s) => s.canEdit());
-  const { id, edit } = useLocalSearchParams<{ id: string; edit?: string }>();
+  const { id, edit, openComments } = useLocalSearchParams<{ id: string; edit?: string; openComments?: string }>();
   const { incomes, deleteIncome } = useIncomeStore();
   const { loadCategories, isInitialized: categoriesInitialized } = useCategoryStore();
-  const income = incomes.find((i) => i.id === id);
+  // Match the server PK and clientId too: a comment push (ABA-917) carries the
+  // server id, which on a device is `serverId` (the local row id is the clientId).
+  const income = incomes.find(
+    (i) => i.id === id || i.serverId === id || i.clientId === id || i.localId === id,
+  );
 
   const [isEditing, setIsEditing] = useState(false);
   const detailsCardRef = useRef<IncomeDetailsCardHandle>(null);
@@ -75,6 +80,9 @@ export default function IncomeDetailScreen() {
           isEditing={isEditing}
           onSaved={() => setIsEditing(false)}
         />
+
+        {/* Comment thread (shared/trip accounts that are not encrypted, ABA-917) */}
+        <TransactionCommentsRow entityType="income" item={income} autoOpen={openComments === '1'} />
 
         {/* Action Buttons */}
         <View style={styles.actionsRow}>

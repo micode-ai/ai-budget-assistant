@@ -38,6 +38,16 @@ Todos os membros (incluindo os leitores) podem reagir.
 - **Cartão agrupado (várias no mesmo dia)** — toque em **Mostrar detalhes** para expandir a lista e depois toque numa linha para a abrir.
 - **Cartão de pedido de compra** — toque para abrir o ecrã de detalhe do pedido de compra.
 
+## Comentários numa transação
+
+Pergunte «o que foi isto?» na própria transação em vez de noutra conversa. Abra uma despesa ou receita de uma conta partilhada ou de viagem e toque em **Comentários** para ler a conversa e responder. No computador, a conversa fica no fundo da janela da transação.
+
+- Todos os membros podem comentar, incluindo os leitores. Só pode eliminar os seus próprios comentários.
+- Uma transação com comentários mostra um balão com o número na lista.
+- Quando alguém comenta uma transação que adicionou, recebe uma notificação (em *Atividade em contas partilhadas* nas definições de notificações); tocar nela abre a transação com a conversa.
+- Os comentários não estão disponíveis em contas pessoais nem em contas com encriptação ponto a ponto: o servidor não consegue encriptar um comentário.
+- Uma transação adicionada sem ligação pode ser comentada depois de sincronizada.
+
 ## Privacidade
 
 O feed mostra a atividade de todos os membros da conta partilhada. Na v1, não há opção para ocultar transações individuais do feed.

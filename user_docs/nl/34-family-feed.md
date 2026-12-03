@@ -38,6 +38,16 @@ Alle leden (inclusief kijkers) kunnen reageren.
 - **Gegroepeerde kaart (meerdere op dezelfde dag)** — tik op **Details tonen** om de lijst uit te vouwen, tik dan op een afzonderlijke rij.
 - **Kaart voor aankoopverzoek** — opent het detail van het aankoopverzoek.
 
+## Reacties op een transactie
+
+Vraag „wat was dit?” direct bij de transactie in plaats van in een andere chat. Open een uitgave of inkomst in een gedeelde of reisrekening en tik op **Reacties** om het gesprek te lezen en te antwoorden. Op de computer staat het gesprek onderaan het transactievenster.
+
+- Alle leden kunnen reageren, ook kijkers. Je kunt alleen je eigen reacties verwijderen.
+- Een transactie met reacties toont in de lijst een tekstballon met het aantal.
+- Reageert iemand op een transactie die jij hebt toegevoegd, dan krijg je een melding (onder *Gedeelde accountactiviteit* in de meldingsinstellingen); tikken opent de transactie met het gesprek.
+- Op persoonlijke rekeningen en op rekeningen met end-to-end-versleuteling zijn reacties niet beschikbaar: de server kan een reactie niet versleutelen.
+- Op een offline toegevoegde transactie kun je reageren zodra die is gesynchroniseerd.
+
 ## Privacy
 
 De feed toont de activiteit van alle leden van de gedeelde rekening. Namen van handelaars en beschrijvingen worden bewust weggelaten (ze kunnen versleuteld zijn op het apparaat). Kaarten tonen alleen bedrag en valuta.

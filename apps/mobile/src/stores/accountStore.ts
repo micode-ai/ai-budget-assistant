@@ -35,6 +35,7 @@ import { useChildStore } from './childStore';
 import { useInstallmentStore } from './installmentStore';
 import { useWishlistStore } from './wishlistStore';
 import { useShoppingListTemplateStore } from './shoppingListTemplateStore';
+import { useTransactionCommentStore } from './transactionCommentStore';
 // Circular by design, like the stores above it: nothing here is
 // dereferenced at module scope, only inside `clearAccountScopedCaches`.
 import { useCategoryStore } from './categoryStore';
@@ -164,6 +165,8 @@ function clearAccountScopedCaches() {
   useInstallmentStore.getState().reset();
   // Wishlist (ABA-903): a personal list, but stored per account.
   useWishlistStore.getState().reset();
+  // Comment threads (ABA-917): keys carry the accountId, so this only frees memory.
+  useTransactionCommentStore.getState().reset();
 }
 
 /**

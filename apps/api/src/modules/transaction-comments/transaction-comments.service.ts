@@ -115,7 +115,12 @@ export class TransactionCommentsService {
           entity.userId,
           (lang) => commentPushCopy(lang).title(authorName),
           () => preview,
-          { transactionCommentEntityType: dto.entityType, transactionCommentEntityId: entity.id },
+          {
+            transactionCommentEntityType: dto.entityType,
+            transactionCommentEntityId: entity.id,
+            // The tap switches to this account first: a shared account is rarely the current one.
+            accountId,
+          },
           'shared_expense',
         )
         .catch(logFireAndForget(this.logger, 'TransactionCommentsService.pushCreator'));
@@ -137,25 +142,53 @@ export class TransactionCommentsService {
     return { deleted: true };
   }
 
-  /** Comment counts per entity server id, for list-row badges. {} where disabled. */
+  /**
+   * Comment counts for list badges, keyed by the ids the CALLER sent. A device
+   * addresses an unsynced-then-synced row by its clientId, while comments are
+   * stored against the server PK, so each incoming id is resolved (id OR
+   * clientId, inside the account) before counting and mapped back after.
+   * {} where comments are disabled.
+   */
   async counts(
     accountId: string,
     entityType: string,
     ids: string[],
   ): Promise<Record<string, number>> {
     this.assertType(entityType);
-    if (ids.length === 0) return {};
+    const wanted = Array.from(new Set(ids)).slice(0, 200);
+    if (wanted.length === 0) return {};
     try {
       await this.assertEnabled(accountId);
     } catch {
       return {};
     }
+    const where = {
+      accountId,
+      OR: [{ id: { in: wanted } }, { clientId: { in: wanted } }],
+    };
+    const select = { id: true, clientId: true } as const;
+    const rows: { id: string; clientId: string | null }[] =
+      entityType === 'expense'
+        ? await this.prisma.expense.findMany({ where, select })
+        : await this.prisma.income.findMany({ where, select });
+    const wantedSet = new Set(wanted);
+    // server PK -> the incoming ids that named it (an id and its clientId may both be sent).
+    const askedBy = new Map<string, string[]>();
+    for (const r of rows) {
+      const names = [r.id, r.clientId].filter((v): v is string => !!v && wantedSet.has(v));
+      if (names.length) askedBy.set(r.id, names);
+    }
+    if (askedBy.size === 0) return {};
     const grouped = await this.prisma.transactionComment.groupBy({
       by: ['entityId'],
-      where: { accountId, entityType, entityId: { in: ids.slice(0, 200) } },
+      where: { accountId, entityType, entityId: { in: Array.from(askedBy.keys()) } },
       _count: { _all: true },
     });
-    return Object.fromEntries(grouped.map((g) => [g.entityId, g._count._all]));
+    const out: Record<string, number> = {};
+    for (const g of grouped) {
+      for (const name of askedBy.get(g.entityId) ?? []) out[name] = g._count._all;
+    }
+    return out;
   }
 
   private toResponse(r: {
