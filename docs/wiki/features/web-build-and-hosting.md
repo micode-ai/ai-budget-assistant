@@ -45,6 +45,12 @@ neither did: the 19.2 MB bundle went out raw (now 4.1 MB on the wire), and the `
 rule was silently beaten by the extension regex, so the bundle was cached 30 days instead of
 immutably. The text of both blocks is in `docs/ops/web-deploy.md`.
 
+**What the main bundle carries.** Help text and the ten non-English locales are loaded on demand
+(`src/help/useHelpContent.ts`, `src/i18n/localeLoaders.web.ts`) and Metro emits each as its own
+chunk; the main bundle went from 19.2 MB to 7.6 MB raw (ABA-906). A static import of a
+`help/content/<lang>.ts` or `i18n/locales/<lang>.ts` module from web code silently undoes it — the
+export's file list (`npx expo export --platform web`) shows the chunks if it is intact.
+
 ## Invariants
 
 **Hashed-asset locations use `^~`.** nginx checks regex locations after a plain prefix match and

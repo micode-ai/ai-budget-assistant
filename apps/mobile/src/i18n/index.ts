@@ -6,17 +6,7 @@ import { secureStorage } from '@/services/secureStorage';
 import { api } from '@/services/api';
 import { resolveAppLocale } from '@budget/shared-utils';
 
-import en from './locales/en';
-import ru from './locales/ru';
-import ua from './locales/ua';
-import pl from './locales/pl';
-import es from './locales/es';
-import fr from './locales/fr';
-import de from './locales/de';
-import be from './locales/be';
-import nl from './locales/nl';
-import pt from './locales/pt';
-import br from './locales/br';
+import { staticLocales, loadLocale } from './localeLoaders';
 import { applyDocumentLang } from './documentLang';
 
 export const SUPPORTED_LANGUAGES = [
@@ -51,25 +41,30 @@ export function getIntlLocale(): string {
   return intlLocaleMap[i18n.language] || 'en-US';
 }
 
-const resources = {
-  en: { translation: en },
-  ru: { translation: ru },
-  ua: { translation: ua },
-  pl: { translation: pl },
-  es: { translation: es },
-  fr: { translation: fr },
-  de: { translation: de },
-  be: { translation: be },
-  nl: { translation: nl },
-  pt: { translation: pt },
-  br: { translation: br },
-};
+// Every supported code, whether or not its strings are loaded yet (web loads them on demand).
+const LANGUAGE_CODES: string[] = SUPPORTED_LANGUAGES.map((l) => l.code);
+
+const resources = Object.fromEntries(
+  Object.entries(staticLocales).map(([code, translation]) => [code, { translation }]),
+);
+
+/** Registers `lang`'s strings if they are not yet loaded (web only; a no-op on native). */
+async function ensureLanguage(lang: string): Promise<void> {
+  if (i18n.hasResourceBundle(lang, 'translation')) return;
+  try {
+    const translation = await loadLocale(lang);
+    if (translation) i18n.addResourceBundle(lang, 'translation', translation, true, true);
+  } catch (e) {
+    // Offline or a failed chunk: the UI stays on the `en` fallback rather than failing.
+    console.warn('[i18n] could not load locale', lang, e);
+  }
+}
 
 function getDeviceLanguage(): string {
   const first = getLocales()[0];
   // An external tag: `uk` -> `ua`, `pt-BR`/bare `pt` -> `br`, other `pt-*` -> `pt`.
   const tag = first?.languageTag || [first?.languageCode, first?.regionCode].filter(Boolean).join('-');
-  return resolveAppLocale(tag, Object.keys(resources)) ?? 'en';
+  return resolveAppLocale(tag, LANGUAGE_CODES) ?? 'en';
 }
 
 i18n.use(initReactI18next).init({
@@ -114,12 +109,19 @@ pluralResolver.getRule = (code, options) => {
 
 export async function loadSavedLanguage() {
   const saved = await secureStorage.getItem('appLanguage');
-  if (saved && Object.keys(resources).includes(saved)) {
-    await i18n.changeLanguage(saved);
+  const target = saved && LANGUAGE_CODES.includes(saved) ? saved : i18n.language;
+  // Awaited before the cold-start gate opens: on web the device or saved language's
+  // strings arrive here, and changeLanguage re-renders with them.
+  await ensureLanguage(target);
+  // Also re-apply a language whose strings were only just loaded (web), so the UI
+  // re-renders with them instead of the `en` fallback it initialised with.
+  if (target !== i18n.language || !staticLocales[target]) {
+    await i18n.changeLanguage(target);
   }
 }
 
 export async function changeLanguage(lang: string) {
+  await ensureLanguage(lang);
   await i18n.changeLanguage(lang);
   await secureStorage.setItem('appLanguage', lang);
   api.updateProfile({ language: lang }).catch(() => {/* non-critical, ignore */});

@@ -1,11 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, TextInput } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, TextInput, ActivityIndicator } from 'react-native';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
-import { helpContent, type HelpLanguage } from '@/help/content';
+import { useHelpContent } from '@/help/useHelpContent';
 import { sectionsMeta } from '@/help/sections';
 import { searchHelpSections } from '@/help/helpSearch';
 import { openSupport } from '@/features/support/openSupport';
@@ -16,13 +16,12 @@ export default function HelpIndexScreen() {
   const styles = useStyles(createStyles);
   const [query, setQuery] = useState('');
 
-  const lang = (Object.keys(helpContent).includes(i18n.language)
-    ? i18n.language
-    : 'en') as HelpLanguage;
-
-  const sections = helpContent[lang];
-  const indexSection = sections.find((s) => s.id === '00-index');
-  const articleSections = sections.filter((s) => s.id !== '00-index');
+  const { sections } = useHelpContent(i18n.language);
+  const indexSection = sections?.find((s) => s.id === '00-index');
+  const articleSections = useMemo(
+    () => (sections ?? []).filter((s) => s.id !== '00-index'),
+    [sections]
+  );
 
   const results = useMemo(
     () => searchHelpSections(articleSections, query),
@@ -84,6 +83,8 @@ export default function HelpIndexScreen() {
               <Text style={styles.askButtonText}>{t('help.askAssistant')}</Text>
             </TouchableOpacity>
           </View>
+        ) : !sections ? (
+          <ActivityIndicator color={theme.colors.primary} style={{ marginTop: 24 }} />
         ) : (
           results.map(({ section, tier, snippet }) => {
             const meta = sectionsMeta.find((m) => m.id === section.id);

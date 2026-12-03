@@ -1,6 +1,6 @@
 ---
 name: add-help-section
-description: Use when adding or editing a section in the help system — the in-app help (mobile Settings → Help) and the public help center are both generated from user_docs markdown. Covers the 11 locales, the three registrations a NEW section needs (scripts/generate-help-content.js, src/help/sections.ts, docs/marketing/help/build_help.py), and regenerating content.ts and the public site. NEVER edit apps/mobile/src/help/content.ts manually.
+description: Use when adding or editing a section in the help system — the in-app help (mobile Settings → Help) and the public help center are both generated from user_docs markdown. Covers the 11 locales, the three registrations a NEW section needs (scripts/generate-help-content.js, src/help/sections.ts, docs/marketing/help/build_help.py), and regenerating content.ts (+ content/<lang>.ts) and the public site. NEVER edit apps/mobile/src/help/content.ts or content/*.ts manually.
 ---
 
 # Adding or Editing a Help Section
@@ -53,7 +53,7 @@ python docs/marketing/help/build_help.py
 LANDING_BASE= ROBOTS="index,follow,max-image-preview:large" python docs/marketing/landing/build_landing.py
 ```
 
-The first writes `apps/mobile/src/help/content.ts`; the other two rebuild the public help pages and the landing's `llms-full*.txt`. Run the landing build with exactly those variables — the env-less default emits a `noindex` preview that would replace production. Commit the regenerated files; `docs/marketing/` is gitignored, so new generated pages need `git add -f`.
+The first writes `apps/mobile/src/help/content.ts` and one `content/<lang>.ts` per language; the other two rebuild the public help pages and the landing's `llms-full*.txt`. Run the landing build with exactly those variables — the env-less default emits a `noindex` preview that would replace production. Commit the regenerated files; `docs/marketing/` is gitignored, so new generated pages need `git add -f`.
 
 ### 5. Verify
 

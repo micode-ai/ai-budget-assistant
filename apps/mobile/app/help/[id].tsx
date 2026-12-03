@@ -1,11 +1,11 @@
 import React, { useMemo } from 'react';
-import { View, Text, ScrollView, Image, useWindowDimensions } from 'react-native';
+import { View, Text, ScrollView, Image, useWindowDimensions, ActivityIndicator } from 'react-native';
 import { useLocalSearchParams, Stack } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import Markdown from 'react-native-markdown-display';
 import { useTheme, useStyles, type Theme } from '@/theme';
-import { helpContent, type HelpLanguage } from '@/help/content';
+import { useHelpContent } from '@/help/useHelpContent';
 import helpImages from '@/help/images';
 import { fontFamilies } from '@/theme/typography';
 
@@ -43,11 +43,8 @@ export default function HelpArticleScreen() {
   const theme = useTheme();
   const styles = useStyles(createStyles);
 
-  const lang = (Object.keys(helpContent).includes(i18n.language)
-    ? i18n.language
-    : 'en') as HelpLanguage;
-
-  const section = helpContent[lang]?.find((s) => s.id === id);
+  const { sections } = useHelpContent(i18n.language);
+  const section = sections?.find((s) => s.id === id);
 
   const markdownStyles = useMemo(
     () => ({
@@ -153,6 +150,16 @@ export default function HelpArticleScreen() {
     }),
     []
   );
+
+  if (!sections) {
+    return (
+      <SafeAreaView style={styles.container} edges={[]}>
+        <View style={styles.emptyContainer}>
+          <ActivityIndicator color={theme.colors.primary} />
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   if (!section) {
     return (

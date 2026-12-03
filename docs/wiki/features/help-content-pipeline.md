@@ -13,7 +13,7 @@ generated, and the generated artifacts are committed.
 - `user_docs/<lang>/NN-slug.md` — the source, eleven languages
 - `scripts/generate-help-content.js` — builds the in-app bundle; its `SECTIONS` array
 - `apps/mobile/src/help/sections.ts` — the in-app section registry
-- `apps/mobile/src/help/content.ts` — **generated**; never edit
+- `apps/mobile/src/help/content.ts` and `apps/mobile/src/help/content/<lang>.ts` — **generated**; never edit. `content.ts` holds only the types and `loadHelpContent(lang)`; each language's sections are their own module, read through `src/help/useHelpContent.ts`
 - `apps/mobile/src/help/helpSearch.ts` — pure in-app search ranking (ABA-606)
 - `apps/mobile/app/help/index.tsx`, `app/help/[id].tsx` — the in-app screens
 - `docs/marketing/help/build_help.py` — builds the public site; its own `SECTIONS` list
@@ -48,6 +48,8 @@ renders an empty state with a button into the AI chat tab, since the app can usu
 same question conversationally.
 
 ## Invariants
+
+**Help text is loaded per language, on demand.** One `content.ts` holding all eleven languages was ~8 MB of the web bundle, parsed on every cold start (perf audit, ABA-906). The loader's `import()` calls are what Metro splits into per-language web chunks — never import a `content/<lang>.ts` module statically from app code, or that language is back in the main bundle.
 
 **Never edit `apps/mobile/src/help/content.ts` by hand.** It is overwritten on every
 `npm run generate:help`.
