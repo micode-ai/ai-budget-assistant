@@ -1,4 +1,4 @@
-import { IsString, IsNotEmpty, MaxLength } from 'class-validator';
+import { IsString, IsNotEmpty, Matches, MaxLength } from 'class-validator';
 
 // Same gap `SettleUpPayDto` (modules/trip-settle-up/dto/index.ts) documents:
 // a bare shared-types interface carries no class-validator decorators, so
@@ -15,6 +15,8 @@ export class UpdateConversationTitleDto {
 export class PinChatQuestionDto {
   @IsString()
   @IsNotEmpty()
+  // The service trims before storing, so whitespace-only text would become an empty pin.
+  @Matches(/\S/, { message: 'text must not be blank' })
   @MaxLength(500)
   text: string;
 }
