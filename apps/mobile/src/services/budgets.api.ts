@@ -7,9 +7,11 @@ export const budgetsApi = {
     return httpClient.request<Budget[]>('/budgets');
   },
 
-  createBudget(data: CreateBudgetDto) {
+  /** `accountId` names a target account other than the current one (e.g. a just-created trip). */
+  createBudget(data: CreateBudgetDto, accountId?: string) {
     return httpClient.request<Budget>('/budgets', {
       method: 'POST',
+      ...(accountId ? { headers: { 'X-Account-Id': accountId } } : {}),
       body: JSON.stringify(data),
     });
   },

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -17,8 +17,9 @@ import { useAccountStore } from '@/stores/accountStore';
 import { useAuthStore } from '@/stores/authStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { KeyboardAwareScreen } from '@/components/KeyboardAwareScreen';
-import { SUPPORTED_CURRENCIES } from '@budget/shared-utils';
-import type { Currency } from '@budget/shared-types';
+import { SUPPORTED_CURRENCIES, formatCurrency, generateUUID } from '@budget/shared-utils';
+import type { Currency, TripBudgetEstimate } from '@budget/shared-types';
+import { api } from '@/services/api';
 import { fontFamilies } from '@/theme/typography';
 
 const DEFAULT_END_DATE = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
@@ -34,6 +35,24 @@ export default function NewTripScreen() {
   const [currencyCode, setCurrencyCode] = useState<Currency>(user?.currencyCode || 'USD');
   const [tripEndDate, setTripEndDate] = useState<Date>(DEFAULT_END_DATE);
   const [showDatePicker, setShowDatePicker] = useState(false);
+  const [travellers, setTravellers] = useState('2');
+  const [estimate, setEstimate] = useState<TripBudgetEstimate | null>(null);
+  const [useEstimate, setUseEstimate] = useState(true);
+
+  const travellerCount = Math.min(50, Math.max(1, parseInt(travellers, 10) || 1));
+  const days = Math.max(1, Math.min(365, Math.ceil((tripEndDate.getTime() - Date.now()) / 86_400_000) + 1));
+
+  // Best-effort: any failure (offline, no past trips) just hides the card.
+  useEffect(() => {
+    let cancelled = false;
+    api
+      .getBudgetEstimate(days, travellerCount)
+      .then((r) => !cancelled && setEstimate(r))
+      .catch(() => !cancelled && setEstimate(null));
+    return () => {
+      cancelled = true;
+    };
+  }, [days, travellerCount]);
 
   const onDateChange = (selected?: Date) => {
     // `!== 'ios'` (not `=== 'android'`) so web closes too; iOS keeps the
@@ -58,6 +77,23 @@ export default function NewTripScreen() {
         tripEndDate.toISOString().slice(0, 10),
         currencyCode,
       );
+      if (estimate?.available && useEstimate) {
+        // Best-effort and editable later; a failure must not block the trip itself.
+        api
+          .createBudget(
+            {
+              localId: generateUUID(),
+              name: name.trim(),
+              amount: estimate.total,
+              currencyCode: estimate.currencyCode,
+              period: 'custom',
+              startDate: new Date().toISOString().slice(0, 10),
+              endDate: tripEndDate.toISOString().slice(0, 10),
+            } as any,
+            account.id,
+          )
+          .catch((e: unknown) => console.warn('trip budget create failed', e));
+      }
       // This screen is a modal pushed on top of another modal
       // (account/create). Replacing a modal-presented screen with a
       // non-modal one in place is unreliable on native-stack — dismiss
@@ -108,6 +144,54 @@ export default function NewTripScreen() {
         {Platform.OS === 'ios' && showDatePicker && (
           <TouchableOpacity style={styles.dateConfirmButton} onPress={() => setShowDatePicker(false)}>
             <Text style={styles.dateConfirmText}>{t('common.done')}</Text>
+          </TouchableOpacity>
+        )}
+
+        {/* Travellers */}
+        <Text style={styles.label}>{t('trip.travellers')}</Text>
+        <TextInput
+          style={styles.input}
+          value={travellers}
+          onChangeText={(v) => setTravellers(v.replace(/[^0-9]/g, '').slice(0, 2))}
+          keyboardType="number-pad"
+          placeholderTextColor={theme.colors.textTertiary}
+        />
+
+        {/* Budget estimate from past trips */}
+        {estimate?.available && (
+          <TouchableOpacity
+            style={styles.estimateCard}
+            onPress={() => setUseEstimate((v) => !v)}
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: useEstimate }}
+          >
+            <Ionicons
+              name={useEstimate ? 'checkbox' : 'square-outline'}
+              size={22}
+              color={theme.colors.primary}
+            />
+            <View style={styles.estimateText}>
+              <Text style={styles.estimateTitle}>
+                {t('trip.budgetEstimateTitle', {
+                  total: formatCurrency(estimate.total, estimate.currencyCode),
+                })}
+              </Text>
+              <Text style={styles.estimateBody}>
+                {t('trip.budgetEstimateBody', {
+                  days: estimate.days,
+                  count: estimate.travellers,
+                  trips: estimate.basedOnTrips,
+                })}
+              </Text>
+              {estimate.categories.length > 0 && (
+                <Text style={styles.estimateBody}>
+                  {estimate.categories.map((c) => `${c.name} ${c.percent}%`).join(' · ')}
+                </Text>
+              )}
+              {estimate.confidence === 'low' && (
+                <Text style={styles.estimateBody}>{t('trip.budgetEstimateLow')}</Text>
+              )}
+            </View>
           </TouchableOpacity>
         )}
 
@@ -221,6 +305,17 @@ const createStyles = (theme: Theme) => ({
     color: theme.colors.primary,
     fontWeight: '600' as const,
   },
+  estimateCard: {
+    flexDirection: 'row' as const,
+    gap: theme.spacing[3],
+    marginTop: theme.spacing[4],
+    padding: theme.spacing[4],
+    borderRadius: theme.borderRadius.lg,
+    backgroundColor: theme.colors.primaryLight,
+  },
+  estimateText: { flex: 1, gap: theme.spacing[1] },
+  estimateTitle: { ...theme.textStyles.bodyMedium, color: theme.colors.textPrimary },
+  estimateBody: { ...theme.textStyles.bodySmMedium, color: theme.colors.textSecondary },
   submitButton: {
     backgroundColor: theme.colors.primary,
     borderRadius: theme.borderRadius.lg,

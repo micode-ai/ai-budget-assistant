@@ -6,6 +6,8 @@
 
 Przejdź do **Dodaj konto** i wybierz **Podróż**. Nadaj jej nazwę, wybierz datę zakończenia i walutę, w której będziecie głównie wydawać. Zaproś towarzyszy podróży tak samo jak przy każdym koncie wspólnym — udostępnij link lub kod zaproszenia.
 
+Jeśli masz za sobą zakończone podróże, karta pod liczbą podróżujących proponuje budżet nowej: mediana dziennego kosztu na osobę z poprzednich podróży razy długość wyjazdu i liczba osób, z podziałem na kategorie. To szacunek, nie obietnica. Zostaw zaznaczone, a podróż powstanie z takim budżetem, który możesz w każdej chwili zmienić.
+
 ## Dzielenie wydatku
 
 Podczas dodawania wydatku na koncie podróży pod kwotą pojawia się sekcja **Podziel między**. Wybierz, kogo dotyczy wydatek, a następnie sposób podziału:

@@ -6,6 +6,8 @@
 
 Toque em **Criar conta** e escolha **Viagem**. Dê um nome, escolha uma data de término e a moeda em que você vai gastar mais. Convide seus companheiros de viagem do mesmo jeito que convidaria qualquer pessoa para uma conta compartilhada — compartilhe o link ou o código de convite.
 
+Se você já tem viagens concluídas, um cartão abaixo do número de viajantes sugere um orçamento para a nova: a mediana do custo diário por pessoa das suas viagens anteriores, vezes a duração e o número de pessoas, com divisão por categorias. É uma estimativa, não uma promessa. Deixe marcado e a viagem é criada com esse orçamento, que você pode editar a qualquer momento.
+
 ## Dividindo uma despesa
 
 Quando você adiciona uma despesa dentro de uma conta de viagem, aparece uma seção **Dividir entre** abaixo do valor. Escolha a quem a despesa se refere e depois como dividi-la:

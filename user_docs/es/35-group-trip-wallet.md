@@ -6,6 +6,8 @@
 
 Ve a **Añadir cuenta** y elige **Viaje**. Dale un nombre, elige una fecha de fin y la moneda en la que gastaréis principalmente. Invita a tus compañeros de viaje igual que en cualquier cuenta compartida — comparte el enlace o código de invitación.
 
+Si ya has terminado viajes anteriores, una tarjeta bajo el número de viajeros sugiere un presupuesto para el nuevo: la mediana del coste diario por persona de tus viajes pasados, por la duración y el número de personas, con reparto por categorías. Es una estimación, no una promesa. Si la dejas marcada, el viaje se crea con ese presupuesto, que puedes editar cuando quieras.
+
 ## Dividir un gasto
 
 Al añadir un gasto en una cuenta de viaje, aparece la sección **Dividir entre** debajo del importe. Elige a quién afecta el gasto y luego cómo dividirlo:

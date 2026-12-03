@@ -2,6 +2,7 @@ import type {
   Account,
   SettleUpResponse,
   TripRecap,
+  TripBudgetEstimate,
   SettleUpPayDto,
   SettleUpPayResponse,
   SettleUpTransaction,
@@ -10,6 +11,14 @@ import type {
 import { httpClient } from './http-client';
 
 export const tripApi = {
+  /** User-scoped: no X-Account-Id. An estimate for a NEW trip from the caller's past trips. */
+  getBudgetEstimate(days: number, travellers: number) {
+    return httpClient.request<TripBudgetEstimate>(
+      `/trip-budget-estimate?days=${days}&travellers=${travellers}`,
+      { skipAccountScope: true },
+    );
+  },
+
   getSettleUp(accountId: string) {
     return httpClient.request<SettleUpResponse>(`/accounts/${accountId}/settle-up`);
   },

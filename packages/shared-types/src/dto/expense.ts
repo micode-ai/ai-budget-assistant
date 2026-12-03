@@ -218,6 +218,21 @@ export interface TripRecap {
   expenseCount: number;
 }
 
+export type TripBudgetEstimate =
+  | { available: false }
+  | {
+      available: true;
+      currencyCode: Currency;
+      basedOnTrips: number;
+      confidence: 'low' | 'ok';
+      perPersonPerDay: number;
+      total: number;
+      days: number;
+      travellers: number;
+      fxApproximate: boolean;
+      categories: { name: string; amount: number; percent: number }[];
+    };
+
 export interface SettleUpPayDto {
   fromUserId: string;
   toUserId: string;

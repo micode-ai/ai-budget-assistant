@@ -4574,6 +4574,8 @@ Le fil affiche l'activité de tous les membres du compte partagé. Les noms de m
 
 Allez dans **Ajouter un compte** et choisissez **Voyage**. Donnez-lui un nom, choisissez une date de fin et la devise que vous utiliserez principalement. Invitez vos compagnons de voyage comme pour tout compte partagé — partagez le lien ou le code d'invitation.
 
+Si vous avez déjà des voyages terminés, une carte sous le nombre de voyageurs propose un budget pour le nouveau : la médiane du coût quotidien par personne de vos voyages passés, multipliée par la durée et le nombre de personnes, avec une répartition par catégorie. C'est une estimation, pas une promesse. Laissez la case cochée et le voyage est créé avec ce budget, modifiable à tout moment.
+
 ## Partager une dépense
 
 Lors de l'ajout d'une dépense dans un compte voyage, la section **Répartir entre** apparaît sous le montant. Choisissez qui est concerné par la dépense, puis la méthode de répartition :

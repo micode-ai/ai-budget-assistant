@@ -4691,6 +4691,8 @@ Merchants and descriptions are intentionally omitted from feed cards (they may b
 
 Go to **Add account** and choose **Trip**. Give it a name, pick an end date, and choose the currency you'll mostly be spending in. Invite your travel companions the same way you'd invite anyone to a shared account — share the invite link or code.
 
+If you have finished trips before, a card under the traveller count suggests a budget for the new one: the median daily cost per person on your past trips, times the trip length and number of travellers, with a category split. It is an estimate, not a promise. Leave it ticked and the trip is created with a budget of that size, which you can edit any time.
+
 ## Splitting an expense
 
 When you add an expense inside a trip account, a **Split between** section appears below the amount. Pick who the expense applies to, then choose how to split it:

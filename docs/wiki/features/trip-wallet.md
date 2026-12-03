@@ -31,7 +31,19 @@ to produce the **minimum** set of transfers, not every pairwise debt.
 `encodeURIComponent`'d; BLIK gets "pay manually" instructions, because it has no cross-bank deep-link
 API.
 
+**Budget suggestion (ABA-912).** `GET /trip-budget-estimate?days&travellers` (user-scoped,
+`trip-budget-estimate.controller.ts`) takes the caller's `settling`/`archived` trips, builds each trip's
+per-person-per-day rate with `buildTripRecap`, and `estimateTripBudget` (pure,
+`trip-budget-estimate.util.ts`) returns the median rate x days x travellers plus mean category shares,
+in the caller's display currency. One trip yields `confidence: 'low'`. The new-trip screen shows it as
+an estimate card; ticked, a custom-period `Budget` with the total is created on the new account.
+Contract: user-scoped, `days` 1..365, `travellers` 1..50, optional `accountIds`.
+
 ## Invariants
+
+**The budget suggestion is an estimate, never a promise**, in copy and in code (median, not mean, so
+one expensive trip does not dominate; currency from the caller, never from a row).
+
 
 **Writes are strictly additive for non-trip expenses**, and shares are always fully delete+recreated
 on edit, never partially patched.
@@ -83,6 +95,7 @@ manual split rather than letting it fail server-side.
 
 ## Known gaps
 
+- The suggested budget carries the total only; per-category allocations and a picker for which past trips to use (the API already takes `accountIds`) are follow-ups.
 - `syncPendingExpenses`'s offline-retry payload drops `shares` / `splitType` / `paidByUserId` on
   resend — a pre-existing pattern shared with `items`, `splits` and `isRecurring`.
 - `archiveTrip` and `updatePaymentInfo` patch in-memory state only, relying on the next full server
@@ -93,4 +106,4 @@ manual split rather than letting it fail server-side.
 ## History
 
 ABA-305 (the feature) · ABA-375 (the four `archiveTrip*` keys backfilled to the eight locales they
-had shipped without) · ABA-414 (account-detail screen decomposition).
+had shipped without) · ABA-414 (account-detail screen decomposition) · ABA-912 (budget suggestion from past trips).

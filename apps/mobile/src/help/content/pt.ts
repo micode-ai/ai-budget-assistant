@@ -4691,6 +4691,8 @@ Os comerciantes e as descrições são omitidos de propósito nos cartões do fe
 
 Toque em **Criar conta** e escolha **Viagem**. Dê-lhe um nome, escolha uma data de fim e a moeda em que vai gastar mais. Convide os seus companheiros de viagem da mesma forma que convidaria qualquer pessoa para uma conta partilhada — partilhe o link ou o código de convite.
 
+Se já tem viagens concluídas, um cartão por baixo do número de viajantes sugere um orçamento para a nova: a mediana do custo diário por pessoa das suas viagens anteriores, vezes a duração e o número de pessoas, com divisão por categorias. É uma estimativa, não uma promessa. Deixe marcado e a viagem é criada com esse orçamento, que pode editar a qualquer momento.
+
 ## Dividir uma despesa
 
 Quando adiciona uma despesa numa conta de viagem, aparece uma secção **Dividir entre** por baixo do valor. Escolha a quem a despesa diz respeito e depois como a dividir:

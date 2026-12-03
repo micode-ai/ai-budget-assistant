@@ -4587,6 +4587,8 @@ Der Feed zeigt Aktivitäten aller Mitglieder des gemeinsamen Kontos. Händlernam
 
 Gehe zu **Konto hinzufügen** und wähle **Reise**. Gib ihr einen Namen, wähle ein Enddatum und die Währung, in der ihr hauptsächlich ausgeben werdet. Lade deine Reisebegleiter genauso ein wie bei jedem gemeinsamen Konto — teile den Einladungslink oder -code.
 
+Wenn du schon beendete Reisen hast, schlägt eine Karte unter der Reisendenzahl ein Budget für die neue vor: der Median der Tageskosten pro Person deiner früheren Reisen, mal Reisedauer und Personenzahl, mit Kategorienaufteilung. Es ist eine Schätzung, kein Versprechen. Bleibt der Haken gesetzt, wird die Reise mit diesem Budget angelegt, das du jederzeit ändern kannst.
+
 ## Ausgabe aufteilen
 
 Beim Hinzufügen einer Ausgabe in einem Reisekonto erscheint unter dem Betrag der Bereich **Aufteilen zwischen**. Wähle, wen die Ausgabe betrifft, und dann die Aufteilungsmethode:

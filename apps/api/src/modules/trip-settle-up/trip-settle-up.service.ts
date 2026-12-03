@@ -9,7 +9,8 @@ import { ExchangeRateService } from '../currency-exchange/exchange-rate.service'
 import { computeBalances, simplifyDebts, round2, ShareInput } from './settle-up-calculator';
 import { getRatesSafe, convertAmount } from '../../common/utils/fx';
 import { buildTripRecap } from './trip-recap.util';
-import type { TripRecap, SettleUpResponse, Currency, SettleUpPayResponse } from '@budget/shared-types';
+import { estimateTripBudget } from './trip-budget-estimate.util';
+import type { TripBudgetEstimate, TripRecap, SettleUpResponse, Currency, SettleUpPayResponse } from '@budget/shared-types';
 import type { SettleUpPayDto } from './dto';
 import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 
@@ -143,6 +144,58 @@ export class TripSettleUpService {
       tripStartDate: account.tripStartDate,
       tripEndDate: account.tripEndDate,
     });
+  }
+
+  /** User-scoped estimate for a NEW trip from the caller's ended trips, in their display currency. */
+  async getBudgetEstimate(
+    userId: string,
+    days: number,
+    travellers: number,
+    accountIds?: string[],
+  ): Promise<TripBudgetEstimate> {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { currencyCode: true },
+    });
+    const currencyCode = (user?.currencyCode ?? 'USD') as Currency;
+    const trips = await this.prisma.account.findMany({
+      where: {
+        type: 'trip',
+        tripStatus: { in: ['settling', 'archived'] },
+        members: { some: { userId } },
+        ...(accountIds?.length ? { id: { in: accountIds } } : {}),
+      },
+      select: {
+        id: true,
+        tripStartDate: true,
+        tripEndDate: true,
+        _count: { select: { members: true } },
+      },
+      take: 50,
+    });
+    if (trips.length === 0) return { available: false };
+
+    const rates = await getRatesSafe(this.exchangeRateService, currencyCode);
+    let fxApproximate = false;
+    const inputs = [];
+    for (const trip of trips) {
+      const expenses = await this.prisma.expense.findMany({
+        where: { accountId: trip.id, isDeleted: false, isPlanned: false },
+        select: { date: true, amount: true, currencyCode: true, category: { select: { name: true } } },
+      });
+      inputs.push({
+        memberCount: trip._count.members,
+        tripStartDate: trip.tripStartDate,
+        tripEndDate: trip.tripEndDate,
+        rows: expenses.map((e: any) => {
+          const amount = convertAmount(Number(e.amount), e.currencyCode, currencyCode, rates);
+          if (amount === null) fxApproximate = true;
+          return { date: e.date, amount, categoryName: e.category?.name ?? null };
+        }),
+      });
+    }
+    const result = estimateTripBudget({ trips: inputs, days, travellers, currencyCode });
+    return result.available ? { ...result, fxApproximate } : result;
   }
 
   async createPayment(

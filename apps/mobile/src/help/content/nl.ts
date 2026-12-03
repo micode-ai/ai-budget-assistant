@@ -4664,6 +4664,8 @@ De feed toont de activiteit van alle leden van de gedeelde rekening. Namen van h
 
 Ga naar **Account toevoegen** en kies **Reis**. Geef de reis een naam, kies een einddatum en de valuta waarin jullie vooral zullen uitgeven. Nodig je reisgenoten uit zoals bij elke gedeelde account — deel de uitnodigingslink of -code.
 
+Heb je al afgeronde reizen, dan stelt een kaart onder het aantal reizigers een budget voor de nieuwe voor: de mediaan van de dagelijkse kosten per persoon van je eerdere reizen, maal de reisduur en het aantal personen, met een verdeling per categorie. Het is een schatting, geen belofte. Laat het vinkje staan en de reis wordt met dat budget aangemaakt, dat je altijd kunt aanpassen.
+
 ## Een uitgave splitsen
 
 Bij het toevoegen van een uitgave in een reisaccount verschijnt onder het bedrag de sectie **Verdelen tussen**. Kies wie de uitgave betreft en kies daarna de verdeelmethode:
