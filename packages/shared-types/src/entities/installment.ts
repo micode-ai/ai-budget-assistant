@@ -1,0 +1,34 @@
+export type InstallmentIntervalUnit = 'week' | 'month';
+export type InstallmentPlanStatus = 'active' | 'completed' | 'cancelled';
+export type InstallmentPaymentStatus = 'pending' | 'paid' | 'skipped';
+
+/** One scheduled payment of an instalment plan. Dates are `YYYY-MM-DD`. */
+export interface InstallmentPayment {
+  id: string;
+  planId: string;
+  seq: number;
+  dueDate: string;
+  amount: number;
+  status: InstallmentPaymentStatus;
+  paidAt: string | null;
+  expenseId: string | null;
+}
+
+/** An instalment / buy-now-pay-later plan (GET /installments). */
+export interface InstallmentPlan {
+  id: string;
+  accountId: string;
+  name: string;
+  totalAmount: number;
+  currencyCode: string;
+  paymentCount: number;
+  intervalUnit: InstallmentIntervalUnit;
+  intervalCount: number;
+  firstDueDate: string;
+  categoryId: string | null;
+  status: InstallmentPlanStatus;
+  /** Sum of the pending payments. */
+  remainingAmount: number;
+  nextDueDate: string | null;
+  payments: InstallmentPayment[];
+}

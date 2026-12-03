@@ -480,6 +480,7 @@ Newest last within each section.
 - 2026-12-03 · [ABA-911](https://github.com/micode-ai/ai-budget-assistant/issues/951) — receipt vault gained a streamed ZIP export of the current filters (STORE-mode in-repo writer, shared `buildReceiptVaultWhere`, E2EE rows skipped, free tier); page `features/receipt-vault.md`.
 - 2026-12-03 · [ABA-912](https://github.com/micode-ai/ai-budget-assistant/issues/952) — new-trip screen suggests a budget from past trips (median per-person-per-day x days x travellers, user-scoped `GET /trip-budget-estimate`, pure `estimateTripBudget`); page `features/trip-wallet.md`.
 - 2026-12-03 · [ABA-913](https://github.com/micode-ai/ai-budget-assistant/issues/953) — weekday chart now plots per-occurrence averages and the peak day's share (pure `weekdayPattern.ts`, existing `DayOfWeekSection` upgraded rather than duplicated); tap-to-filter deferred — `features/analytics-tab-breakdowns.md`.
+- 2026-12-03 · [ABA-914](https://github.com/micode-ai/ai-budget-assistant/issues/914) — instalment / BNPL plan tracker, API core: `InstallmentPlan` + `InstallmentPayment` (migration `20261203170000_add_installment_plans`), `/installments` CRUD, pay books one expense per payment under a CAS, daily reminder cron reusing the debt-reminder copy, `GET /installments/committed` hook. Page: `features/installment-plans.md`. App screens, safe-to-spend and chat tool are follow-ups.
 
 ## Queries
 

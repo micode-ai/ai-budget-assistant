@@ -45,6 +45,7 @@ import { ChartsModule } from './modules/charts/charts.module';
 import { BackupsModule } from './modules/backups/backups.module';
 import { DebtsModule } from './modules/debts/debts.module';
 import { CardCyclesModule } from './modules/card-cycles/card-cycles.module';
+import { InstallmentsModule } from './modules/installments/installments.module';
 import { MerchantCapsModule } from './modules/merchant-caps/merchant-caps.module';
 import { ReferralsModule } from './modules/referrals/referrals.module';
 import { HealthModule } from './modules/health/health.module';
@@ -157,6 +158,7 @@ import { McpModule } from './modules/mcp/mcp.module';
     BackupsModule,
     DebtsModule,
     CardCyclesModule,
+    InstallmentsModule,
     MerchantCapsModule,
     ReferralsModule,
     HealthModule,

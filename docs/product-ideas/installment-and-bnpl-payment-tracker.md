@@ -1,10 +1,11 @@
 ---
 id: installment-and-bnpl-payment-tracker
 title: 'Installment and buy-now-pay-later payment tracker'
-status: idea
+status: building
 priority: P2
 created_at: 2026-11-30
 jira_ticket:
+orchestration_run: 503a7423-9d31-4275-a1f7-604c4a470731
 ---
 
 # Installment and buy-now-pay-later payment tracker

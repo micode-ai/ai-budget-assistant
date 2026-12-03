@@ -180,6 +180,7 @@ the section you came for — it states what must not break and why. A missing se
   throttles, and why it is marked before it fires
 - [notification-quiet-hours](features/notification-quiet-hours.md) — hold non-urgent pushes overnight
 - [debt-reminders](features/debt-reminders.md) — the daily due-soon / overdue push for lent and borrowed money
+- [installment-plans](features/installment-plans.md) — instalment / BNPL schedules, paid-per-payment expense booking, reminders
 - [gamification](features/gamification.md) — achievements, the tracking streak, the every-third-day lapse reminder
 
 ### Appearance
