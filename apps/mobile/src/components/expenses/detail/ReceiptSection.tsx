@@ -350,7 +350,9 @@ ${t('children.carryLost', { count: lost })}` : done);
                     all.length > 1 ? t('expenseDetail.receiptPartOf', { n: i + 1, total: all.length }) : undefined
                   }
                 >
-                  <Image source={{ uri }} style={styles.receiptThumbnail} resizeMode="cover" />
+                  {/* A page is portrait A4: `cover` in the 200pt-high photo strip showed only a
+                      band of its blank middle on a wide screen (desktop read as "no receipt"). */}
+                  <Image source={{ uri }} style={styles.pdfPageThumbnail} resizeMode="contain" />
                 </TouchableOpacity>
               ))
             ) : isPdf && pdfPages.state === 'rendering' ? (
@@ -467,6 +469,13 @@ const createStyles = (theme: Theme) => ({
     height: 200,
     borderRadius: theme.borderRadius.lg,
     marginBottom: theme.spacing[3],
+  },
+  pdfPageThumbnail: {
+    width: '100%' as const,
+    height: 420,
+    borderRadius: theme.borderRadius.lg,
+    marginBottom: theme.spacing[3],
+    backgroundColor: theme.colors.surfaceSecondary,
   },
   pdfPreview: {
     width: '100%' as const,

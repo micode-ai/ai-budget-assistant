@@ -471,6 +471,7 @@ Newest last within each section.
 - 2026-12-03 · [ABA-902](https://github.com/micode-ai/ai-budget-assistant/issues/942) — bank import suggests pairing a previewed row with an already-saved imported row in another own account (same amount/currency, ±3 days) and commits an accepted pair as one `AccountTransfer`; the counterpart keeps its `externalRef` while soft-deleted, rollback restores it via `importBatchId`/`supersededRows`; mobile UI still to do. Page: `features/bank-statement-import.md`.
 - 2026-12-03 · [ABA-903](https://github.com/micode-ai/ai-budget-assistant/issues/943) — wishlist with a cooling-off timer, backend only: new table rather than `isPlanned` expenses, personal scope, hourly CAS cron + push, saved-by-waiting is a per-currency estimate; page `features/wishlist-cooling-off.md`.
 - 2026-12-03 · [ABA-904](https://github.com/micode-ai/ai-budget-assistant/issues/944) — the SPA bundle (19.2 MB) and API JSON went out uncompressed and `/_expo/` lost to the extension regex; gzip + `^~` immutable rules added on the VPS — `features/web-build-and-hosting.md`, `docs/ops/web-deploy.md`.
+- 2026-12-03 · [ABA-905](https://github.com/micode-ai/ai-budget-assistant/issues/945) — a PDF receipt looked absent on the expense screen: its rendered page was drawn in the photo `cover` strip, a blank band on desktop; now `contain` at page height — `features/receipt-vault.md`.
 
 ## Queries
 
