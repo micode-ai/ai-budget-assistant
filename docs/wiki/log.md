@@ -14,6 +14,7 @@ Newest last within each section.
 ---
 
 ## Ingests
+- 2026-12-03 · [ABA-915](https://github.com/micode-ai/ai-budget-assistant/issues/955) — `POST /categories/:id/merge` (API core): one transaction repoints expenses, incomes, splits, items, rules; allocations summed; children re-parented. Page `features/category-merge.md`. Mobile/desktop UI still open.
 
 - 2026-09-22 · [ABA-575](https://github.com/micode-ai/ai-budget-assistant/issues/598) — the
   without-category filter found nothing on a device whose category ids had diverged from the

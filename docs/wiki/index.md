@@ -268,6 +268,7 @@ the section you came for — it states what must not break and why. A missing se
 ### Budgets
 - [budgets](features/budgets.md) — periods, the financial month, split-aware progress, the
   projection, threshold pushes
+- [category-merge](features/category-merge.md) — merge a category into another and delete it (API core)
 - [category-hierarchy](features/category-hierarchy.md) — the two-level category tree, budget roll-up,
   the equivalence check that stops automatic duplicates
 - [category-system-keys](features/category-system-keys.md) — language-independent keys for standard

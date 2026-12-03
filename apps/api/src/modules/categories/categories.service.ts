@@ -366,4 +366,115 @@ export class CategoriesService {
     this.invalidateChatCache(accountId);
     return removed;
   }
+
+  /**
+   * Merge `id` into `targetId` and soft-delete `id`, in one `$transaction`.
+   * Both ids may be a server PK or a mobile clientId; the RESOLVED PKs are what
+   * get written. Decisions (category-delete-with-reassign):
+   *  - budget allocations: SUM when the target already has a live one in the
+   *    same budget (the combined category must keep the combined limit);
+   *  - children are re-parented under the target — or flattened to roots when
+   *    the target is itself a child (the hierarchy is two levels);
+   *  - E2EE rows are refused (the sealed payload carries the old category id);
+   *  - no undo in v1.
+   * A system category (accountId null) is global, so it can never be a merge
+   * source — repointing would touch other accounts' rows.
+   */
+  async merge(accountId: string, id: string, targetId: string) {
+    const source = await this.resolveCategory(accountId, id);
+    if (!source || source.isDeleted) throw new NotFoundException('Category not found');
+    if (source.accountId !== accountId) {
+      throw new BadRequestException('A system category cannot be merged');
+    }
+    const target = await this.resolveCategory(accountId, targetId);
+    if (!target || target.isDeleted) throw new NotFoundException('Target category not found');
+    if (target.id === source.id) throw new BadRequestException('Cannot merge a category into itself');
+    if (target.type !== source.type) throw new BadRequestException('Target category must have the same type');
+    if (source.encryptedPayload != null || target.encryptedPayload != null) {
+      throw new BadRequestException('Encrypted categories cannot be merged');
+    }
+
+    const sourceId = source.id;
+    const counts = await this.prisma.$transaction(async (tx) => {
+      const [encExpenses, encIncomes, encSplits] = await Promise.all([
+        tx.expense.count({ where: { accountId, categoryId: sourceId, isDeleted: false, encryptedPayload: { not: null } } }),
+        tx.income.count({ where: { accountId, categoryId: sourceId, isDeleted: false, encryptedPayload: { not: null } } }),
+        tx.expenseCategorySplit.count({
+          where: { categoryId: sourceId, isDeleted: false, encryptedPayload: { not: null }, expense: { accountId } },
+        }),
+      ]);
+      if (encExpenses + encIncomes + encSplits > 0) {
+        throw new BadRequestException('Encrypted transactions cannot be moved to another category');
+      }
+
+      // Include soft-deleted rows: a deleted transaction restored later must
+      // not point at a deleted category.
+      const expenses = await tx.expense.updateMany({ where: { accountId, categoryId: sourceId }, data: { categoryId: target.id } });
+      const incomes = await tx.income.updateMany({ where: { accountId, categoryId: sourceId }, data: { categoryId: target.id } });
+      const splits = await tx.expenseCategorySplit.updateMany({
+        where: { categoryId: sourceId, expense: { accountId } },
+        data: { categoryId: target.id },
+      });
+      await tx.expenseItem.updateMany({
+        where: { categoryId: sourceId, expense: { accountId } },
+        data: { categoryId: target.id },
+      });
+      await tx.merchantCategoryRule.updateMany({ where: { accountId, categoryId: sourceId }, data: { categoryId: target.id } });
+      await tx.productCategoryRule.updateMany({ where: { accountId, categoryId: sourceId }, data: { categoryId: target.id } });
+
+      // Budget allocations: `@@unique([budgetId, categoryId])` covers deleted
+      // rows too, so look at every row of the target, not only live ones.
+      const sourceAllocations = await tx.budgetCategory.findMany({
+        where: { categoryId: sourceId, budget: { accountId } },
+      });
+      let budgetCategories = 0;
+      for (const alloc of sourceAllocations) {
+        const existing = await tx.budgetCategory.findFirst({
+          where: { budgetId: alloc.budgetId, categoryId: target.id },
+        });
+        if (alloc.isDeleted) {
+          // Nothing live to carry over; drop the row only if it would clash.
+          if (existing) await tx.budgetCategory.delete({ where: { id: alloc.id } });
+          else await tx.budgetCategory.update({ where: { id: alloc.id }, data: { categoryId: target.id } });
+          continue;
+        }
+        budgetCategories++;
+        if (!existing) {
+          await tx.budgetCategory.update({ where: { id: alloc.id }, data: { categoryId: target.id } });
+        } else if (existing.isDeleted) {
+          await tx.budgetCategory.update({ where: { id: existing.id }, data: { isDeleted: false, amount: alloc.amount } });
+          await tx.budgetCategory.update({ where: { id: alloc.id }, data: { isDeleted: true } });
+        } else {
+          await tx.budgetCategory.update({
+            where: { id: existing.id },
+            data: { amount: existing.amount.add(alloc.amount) },
+          });
+          await tx.budgetCategory.update({ where: { id: alloc.id }, data: { isDeleted: true } });
+        }
+      }
+
+      // Children: under the target, or roots when the target is a child itself.
+      const childParent = target.parentId == null ? target.id : null;
+      const children = await tx.category.updateMany({
+        where: { parentId: sourceId, isDeleted: false },
+        data: { parentId: childParent },
+      });
+      // Target was a child of the source: it becomes a root.
+      if (target.parentId === sourceId) {
+        await tx.category.update({ where: { id: target.id }, data: { parentId: null } });
+      }
+
+      await tx.category.update({ where: { id: sourceId }, data: { isDeleted: true } });
+      return {
+        expenses: expenses.count,
+        incomes: incomes.count,
+        splits: splits.count,
+        budgetCategories,
+        children: children.count,
+      };
+    });
+
+    this.invalidateChatCache(accountId);
+    return { merged: true, sourceId, targetId: target.id, moved: counts };
+  }
 }

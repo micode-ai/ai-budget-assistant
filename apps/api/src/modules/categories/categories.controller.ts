@@ -5,7 +5,7 @@ import { AccountContextGuard } from '../../common/middleware/account-context.mid
 import { AuthenticatedRequest } from '../../common/types';
 import { AccountRoleGuard, RequireRole } from '../accounts/guards/account-role.guard';
 import { CacheService } from '../../common/cache/cache.service';
-import { CreateCategoryDto, UpdateCategoryDto } from './dto';
+import { CreateCategoryDto, UpdateCategoryDto, MergeCategoryDto } from './dto';
 
 @Controller('categories')
 @UseGuards(JwtAuthGuard, AccountContextGuard)
@@ -37,6 +37,13 @@ export class CategoriesController {
       await this.cache.delByPrefix(`rs:${req.accountId}:`);
     }
     return result;
+  }
+
+  @Post(':id/merge')
+  @UseGuards(AccountRoleGuard)
+  @RequireRole('editor')
+  async merge(@Req() req: AuthenticatedRequest, @Param('id') id: string, @Body() dto: MergeCategoryDto) {
+    return this.categoriesService.merge(req.accountId, id, dto.targetId);
   }
 
   @Delete(':id')
