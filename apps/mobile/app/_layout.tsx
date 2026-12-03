@@ -47,7 +47,9 @@ const queryClient = new QueryClient({
 });
 
 function RootNavigator() {
-  const { isAuthenticated } = useAuthStore();
+  // A selector, not the whole store: any auth write (isLoading, a user patch) would
+  // otherwise re-render every <Stack.Screen> below, like usePathname() did.
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const { t } = useTranslation();
   const theme = useTheme();
 

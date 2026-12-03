@@ -115,6 +115,8 @@ user's account list. Namespacing by user is what lets both rules hold at once. T
 logout; an account id alone grants nothing. When the user id is unresolvable, `switchAccount` does
 not remember, rather than write a key another user could pick up.
 
+**`loadWallet` is one request set per account at a time.** It is called from the session bootstrap, the dashboard and its focus retry; concurrent calls for the same account share one in-flight promise (`_loadWalletOnce` is the body), cleared in `reset()` (ABA-909). On web `hydrateTransactions` loads expenses and incomes in parallel — the sequential rule is a native SQLite-connection rule.
+
 ## The invisible `Failed to fetch` (ABA-522)
 
 The startup failures behind the three bugs above were investigated three times and written up as

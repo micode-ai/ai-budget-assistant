@@ -114,6 +114,8 @@ interface WalletState {
   /** Online-only: the server computes the difference from its own balance. */
   addAdjustment: (currencyCode: string, actualBalance: number) => Promise<CreateWalletAdjustmentResult>;
   loadWallet: () => Promise<void>;
+  /** The body of `loadWallet`, without the in-flight dedupe. Call `loadWallet`. */
+  _loadWalletOnce: () => Promise<void>;
   loadAccountSummaries: () => Promise<void>;
   loadMonthlyHistory: (months: 6 | 12) => Promise<void>;
   setInitialBalance: (currencyCode: Currency, amount: number) => WalletBalance;
@@ -176,6 +178,10 @@ interface WalletState {
 // amounts until its own load landed, and indefinitely when that load failed
 // (the web summary's failure path keeps "the current figures" on purpose).
 let _walletAccountId: string | null = null;
+// One loadWallet per account at a time. It is called from the session bootstrap, the
+// dashboard and its focus retry; on web each call is five requests, and concurrent
+// duplicates fed the cold-start burst behind the proxy rate limit (ABA-522).
+let _walletLoadInflight: { accountId: string; promise: Promise<void> } | null = null;
 
 /**
  * The account the in-memory wallet was last loaded for (null before any load
@@ -232,7 +238,21 @@ export const useWalletStore = create<WalletState>()(
       }
     },
 
-    loadWallet: async () => {
+    loadWallet: () => {
+      const inflightFor = useAccountStore.getState().currentAccountId;
+      if (inflightFor && _walletLoadInflight?.accountId === inflightFor) return _walletLoadInflight.promise;
+      const promise = get()._loadWalletOnce();
+      if (!inflightFor) return promise;
+      const entry = { accountId: inflightFor, promise };
+      _walletLoadInflight = entry;
+      const clear = () => {
+        if (_walletLoadInflight === entry) _walletLoadInflight = null;
+      };
+      promise.then(clear, clear);
+      return promise;
+    },
+
+    _loadWalletOnce: async () => {
       set({ isLoading: true, error: null });
       try {
         const accountId = useAccountStore.getState().currentAccountId;
@@ -447,6 +467,7 @@ export const useWalletStore = create<WalletState>()(
       // next user must not see the previous one's figures.
       accountSummariesStorage.delete(ACCOUNT_SUMMARIES_KEY);
       _walletAccountId = null;
+      _walletLoadInflight = null;
       set({ walletBalances: [], exchanges: [], transfers: [], walletSummary: [], accountSummaries: {}, monthlyHistory: [], monthlyHistoryRates: {}, selectedMonths: 6, isHistoryLoading: false, isLoading: false, error: null, lastPullAt: null, adjustmentTotals: {} });
     },
   })),

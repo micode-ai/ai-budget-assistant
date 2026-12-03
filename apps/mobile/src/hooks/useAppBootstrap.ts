@@ -26,7 +26,8 @@ export interface AppBootstrapState {
  * deep-link hooks, via `useColdStartGate`) gate on.
  */
 export function useAppBootstrap(): AppBootstrapState {
-  const { isInitializing, initialize } = useAuthStore();
+  const isInitializing = useAuthStore((s) => s.isInitializing);
+  const initialize = useAuthStore((s) => s.initialize);
 
   const [fontsLoaded] = useFonts({
     Montserrat_400Regular,

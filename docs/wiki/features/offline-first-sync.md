@@ -106,6 +106,8 @@ arrives meanwhile. Handing back the in-flight promise dropped the force, so pull
   answers `Entity not found` like a missing one and is never returned as conflict `serverData`
   (ABA-708).
 
+**`initializeDatabase` runs once per process** (memoised in `client.native.ts`, cleared on failure); both `useAppBootstrap` and `DatabaseProvider` call it on a cold start. Expenses carry `idx_expenses_account_date` for the list read (ABA-909).
+
 ## Pending-sync status chip (ABA-722)
 
 `PendingSyncChip` (settings hub and Settings → Data, phone and desktop pane) shows "Waiting to sync: N"

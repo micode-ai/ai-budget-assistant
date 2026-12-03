@@ -123,7 +123,7 @@ function TabHeader({ title }: { title: string }) {
 }
 
 export default function TabLayout() {
-  const { isAuthenticated } = useAuthStore();
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const theme = useTheme();

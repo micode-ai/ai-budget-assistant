@@ -84,8 +84,17 @@ function runCycle(accountId: string | null, opts?: { force?: boolean }): Promise
   return _inflight(accountId, async () => {
     useHydrationStore.setState({ isHydrating: true });
     try {
-      await useExpenseStore.getState().loadExpenses(opts);
-      await useIncomeStore.getState().loadIncomes(opts);
+      if (Platform.OS === 'web') {
+        // No SQLite on web, so the native reason for running these one after the
+        // other (one connection) does not apply; in parallel they halve the wait.
+        await Promise.all([
+          useExpenseStore.getState().loadExpenses(opts),
+          useIncomeStore.getState().loadIncomes(opts),
+        ]);
+      } else {
+        await useExpenseStore.getState().loadExpenses(opts);
+        await useIncomeStore.getState().loadIncomes(opts);
+      }
       // Web: refresh the wallet figure now that transactions have changed.
       //
       // This block was originally a patch for a race — `walletSummary` used to

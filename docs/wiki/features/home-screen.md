@@ -74,6 +74,8 @@ drag order loops.
 **A third reorderable-visibility surface calls `createOrderedVisibilityStore`**, rather than copying
 either store.
 
+**`useHomeScreenData` reads stores through selectors** (`useShallow` for multi-field picks), never `useXStore()` whole: every `isLoading` flip in any of them re-rendered the dashboard and all widgets (ABA-909). The budget store is the deliberate exception — `getMonthlyBudgetSummary()` runs in render and reads its state, so a selector on the function alone would freeze the figure.
+
 ## Known gaps
 
 - `DashboardMobile` still carries a two-column branch gated on `useIsDesktopWeb()`. It is

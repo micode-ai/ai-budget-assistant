@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useMemo } from 'react';
 import { useFocusEffect } from 'expo-router';
+import { useShallow } from 'zustand/react/shallow';
 import { hydrateTransactions } from '@/stores/hydrateTransactions';
 import { useBudgetStore } from '@/stores/budgetStore';
 import { useCategoryStore } from '@/stores/categoryStore';
@@ -28,17 +29,36 @@ export function useHomeScreenData() {
   const [refreshing, setRefreshing] = useState(false);
   const [widgetRefreshKey, setWidgetRefreshKey] = useState(0);
 
-  const { user } = useAuthStore();
+  // Selectors, not whole stores: every isLoading flip in any of these re-rendered the
+  // dashboard and all its widgets. The budget store stays whole on purpose —
+  // getMonthlyBudgetSummary() is called in render and reads its state.
+  const user = useAuthStore((s) => s.user);
   const { getMonthlyBudgetSummary } = useBudgetStore();
   const canEdit = useAccountStore((s) => s.canEdit());
-  const { walletSummary, loadWallet } = useWalletStore();
-  const { convertedIncomeTotal, convertedExpenseTotal, loadRates, rates } = useExchangeRateStore();
-  const { level, levelProgress, currentStreak, loadProfile } = useGamificationStore();
-  const { summary: investmentSummary, loadSummary: loadInvestmentSummary } = useInvestmentStore();
-  const { lentDebts, borrowedDebts, loadDebts } = useDebtStore();
+  const { walletSummary, loadWallet } = useWalletStore(
+    useShallow((s) => ({ walletSummary: s.walletSummary, loadWallet: s.loadWallet })),
+  );
+  const { convertedIncomeTotal, convertedExpenseTotal, loadRates, rates } = useExchangeRateStore(
+    useShallow((s) => ({
+      convertedIncomeTotal: s.convertedIncomeTotal,
+      convertedExpenseTotal: s.convertedExpenseTotal,
+      loadRates: s.loadRates,
+      rates: s.rates,
+    })),
+  );
+  const { level, levelProgress, currentStreak, loadProfile } = useGamificationStore(
+    useShallow((s) => ({ level: s.level, levelProgress: s.levelProgress, currentStreak: s.currentStreak, loadProfile: s.loadProfile })),
+  );
+  const investmentSummary = useInvestmentStore((s) => s.summary);
+  const loadInvestmentSummary = useInvestmentStore((s) => s.loadSummary);
+  const { lentDebts, borrowedDebts, loadDebts } = useDebtStore(
+    useShallow((s) => ({ lentDebts: s.lentDebts, borrowedDebts: s.borrowedDebts, loadDebts: s.loadDebts })),
+  );
   const currentAccountType = useAccountStore((s) => s.accounts.find((a) => a.id === s.currentAccountId)?.type);
-  const { visibility: widgetVisibility, order: widgetOrder } = useWidgetVisibilityStore();
-  const { visibility: quickActionVisibility, order: quickActionOrder } = useQuickActionStore();
+  const widgetVisibility = useWidgetVisibilityStore((s) => s.visibility);
+  const widgetOrder = useWidgetVisibilityStore((s) => s.order);
+  const quickActionVisibility = useQuickActionStore((s) => s.visibility);
+  const quickActionOrder = useQuickActionStore((s) => s.order);
   const unreadAlertCount = useAlertStore((s) => s.unreadCount) + useInvitationStore((s) => s.invitations.length);
   const loadAlerts = useAlertStore((s) => s.loadAlerts);
   const { data: safeToSpendData, hasEnoughData: hasSafeToSpend } = useSafeToSpend();

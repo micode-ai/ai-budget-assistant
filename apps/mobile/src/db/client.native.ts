@@ -30,8 +30,24 @@ export function withTransaction(task: () => Promise<void>): Promise<void> {
   return expoDb.withTransactionAsync(task);
 }
 
-// Database initialization
-export async function initializeDatabase(): Promise<void> {
+// Database initialization.
+//
+// Called by both `useAppBootstrap` and `DatabaseProvider` on a cold start. The body is
+// ~80 synchronous statements (dozens of ALTERs that throw once the column exists) on the
+// JS thread before the splash hides, so it runs once per process; a failure clears the
+// memo so a later call can retry.
+let initializeDatabaseOnce: Promise<void> | null = null;
+export function initializeDatabase(): Promise<void> {
+  if (!initializeDatabaseOnce) {
+    initializeDatabaseOnce = runInitializeDatabase().catch((error) => {
+      initializeDatabaseOnce = null;
+      throw error;
+    });
+  }
+  return initializeDatabaseOnce;
+}
+
+async function runInitializeDatabase(): Promise<void> {
   try {
     // Run migrations using the new expo-sqlite API
     expoDb.execSync(`
@@ -814,6 +830,8 @@ export async function initializeDatabase(): Promise<void> {
       'CREATE INDEX IF NOT EXISTS idx_chat_messages_conversation ON chat_messages(conversation_id)',
       'CREATE INDEX IF NOT EXISTS idx_expense_items_expense ON expense_items(expense_id)',
       'CREATE INDEX IF NOT EXISTS idx_expenses_account ON expenses(account_id)',
+      // The list read filters by account and sorts by date (incomes already had this).
+      'CREATE INDEX IF NOT EXISTS idx_expenses_account_date ON expenses(account_id, date DESC)',
       'CREATE INDEX IF NOT EXISTS idx_budgets_account ON budgets(account_id)',
       'CREATE INDEX IF NOT EXISTS idx_accounts_owner ON accounts(owner_id)',
       'CREATE INDEX IF NOT EXISTS idx_account_members_account ON account_members(account_id)',
