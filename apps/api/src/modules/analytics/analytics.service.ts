@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 import { PrismaService } from '../../database/prisma.service';
 import { CacheService } from '../../common/cache/cache.service';
 import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
@@ -209,7 +210,8 @@ export class AnalyticsService {
         isDeleted: false,
         ...EXCLUDE_SPLIT_RECEIVABLE,
       },
-      include: {
+      select: {
+        ...EXPENSE_NO_BLOB,
         category: true,
         categorySplits: { where: { isDeleted: false }, include: { category: true } },
       },
@@ -356,7 +358,7 @@ export class AnalyticsService {
         ...EXCLUDE_SPLIT_RECEIVABLE,
         source: 'ocr',
       },
-      include: {
+      select: {
         items: { where: { isDeleted: false } },
       },
     });
@@ -399,6 +401,7 @@ export class AnalyticsService {
         isDeleted: false,
         ...EXCLUDE_SPLIT_RECEIVABLE,
       },
+      select: { date: true, amount: true },
       orderBy: { date: 'asc' },
     });
 
@@ -451,6 +454,7 @@ export class AnalyticsService {
           date: { gte: startDate, lte: endDate },
           ...currencyFilter,
         },
+        select: { date: true, amount: true },
         orderBy: { date: 'asc' },
       });
 
@@ -488,6 +492,7 @@ export class AnalyticsService {
           date: { gte: startDate, lte: endDate },
           ...currencyFilter,
         },
+        select: { date: true, amount: true },
         orderBy: { date: 'asc' },
       });
 
@@ -533,6 +538,7 @@ export class AnalyticsService {
           date: { gte: startDate, lte: endDate },
           ...currencyFilter,
         },
+        select: { date: true, amount: true },
         orderBy: { date: 'asc' },
       });
 
@@ -576,7 +582,14 @@ export class AnalyticsService {
           date: { gte: startDate, lte: endDate },
           ...currencyFilter,
         },
-        include: { category: true },
+        select: {
+          id: true,
+          amount: true,
+          description: true,
+          date: true,
+          currencyCode: true,
+          category: true,
+        },
         orderBy: { amount: 'desc' },
       });
 

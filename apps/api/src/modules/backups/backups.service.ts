@@ -1,3 +1,4 @@
+import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 import { Injectable, NotFoundException, BadRequestException, Logger } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
@@ -50,7 +51,10 @@ export class BackupsService {
     const [expenses, incomes, budgets, categories, tags, projects, walletBalances, currencyExchanges, children] = await Promise.all([
       this.prisma.expense.findMany({
         where: { accountId, isDeleted: false },
-        include: {
+        // Everything but the receipt blob: it is selected away rather than loaded and
+        // nulled, so 1.5 MB per receipt never reaches the heap.
+        select: {
+          ...EXPENSE_NO_BLOB,
           items: { where: { isDeleted: false } },
           expenseTags: { where: { isDeleted: false } },
           expenseChildren: { where: { isDeleted: false } },
@@ -75,7 +79,7 @@ export class BackupsService {
       this.prisma.child.findMany({ where: { accountId, isDeleted: false } }),
     ]);
 
-    // Drop the binary receipt images. They are stored as DB blobs and dominate
+    // The binary receipt images are not queried (see `EXPENSE_NO_BLOB` above). They are stored as DB blobs and dominate
     // backup size — a Bytes field serializes to a per-byte integer array (~4-6x
     // its size), which is what pushed backups past the 50 MB limit — and restore
     // never reads them back. Setting to undefined frees the buffers for GC and
@@ -84,7 +88,6 @@ export class BackupsService {
     // policy: never included in the query above, and stripped here should a
     // future include ever pull them in. Restore never writes parts either.
     for (const exp of expenses) {
-      (exp as { receiptImage?: Buffer | null }).receiptImage = undefined;
       (exp as { receiptParts?: unknown }).receiptParts = undefined;
     }
 
@@ -474,7 +477,7 @@ export class BackupsService {
     const errs: string[] = [];
     for (const exp of expenses) {
       try {
-        const existing = await tx.expense.findFirst({ where: { accountId, clientId: exp.clientId } });
+        const existing = await tx.expense.findFirst({ where: { accountId, clientId: exp.clientId }, select: { id: true } });
         if (existing && !overwrite) { skipped++; continue; }
 
         const data = {
@@ -503,7 +506,7 @@ export class BackupsService {
 
         let expenseId: string;
         if (existing && overwrite) {
-          await tx.expense.update({ where: { id: existing.id }, data });
+          await tx.expense.update({ where: { id: existing.id }, data, select: { id: true } });
           expenseId = existing.id;
         } else {
           // No `id` — let the DB generate one (reusing the global backup id collides).
@@ -595,7 +598,7 @@ export class BackupsService {
   private async freeExternalRef(tx: Prisma.TransactionClient, kind: 'expense' | 'income', accountId: string, externalRef: string | null | undefined, clientId: string) {
     if (!externalRef) return null;
     const where = { accountId, externalRef, NOT: { clientId } };
-    const taken = kind === 'expense' ? await tx.expense.findFirst({ where }) : await tx.income.findFirst({ where });
+    const taken = kind === 'expense' ? await tx.expense.findFirst({ where, select: { id: true } }) : await tx.income.findFirst({ where, select: { id: true } });
     return taken ? null : externalRef;
   }
 

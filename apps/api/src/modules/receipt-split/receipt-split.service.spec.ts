@@ -966,10 +966,12 @@ describe('ReceiptSplitService.reassignItem (ABA-546, in-place line reassignment)
     });
     expect(tx.expense.update).toHaveBeenCalledWith({
       where: { id: 'debt-1' },
+      select: { id: true },
       data: { amount: 10, syncVersion: { increment: 1 } },
     });
     expect(tx.expense.update).toHaveBeenCalledWith({
       where: { id: 'debt-2' },
+      select: { id: true },
       data: { amount: 60, syncVersion: { increment: 1 } },
     });
 

@@ -319,6 +319,7 @@ export class PurchaseRequestsService {
     await this.prisma.$transaction([
       this.prisma.expense.update({
         where: { id: pr.plannedExpenseId },
+        select: { id: true },
         data: { isPlanned: false },
       }),
       this.prisma.purchaseRequest.update({

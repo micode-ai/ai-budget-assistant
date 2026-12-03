@@ -20,6 +20,7 @@ describe('RecentlyDeletedService', () => {
     expect(r.restored).toHaveLength(1);
     expect(prisma.expense.update).toHaveBeenCalledWith({
       where: { id: 'pk1' },
+      select: { id: true },
       data: { isDeleted: false, syncVersion: { increment: 1 } },
     });
     expect(prisma.expense.findFirst.mock.calls[0][0].where.accountId).toBe('acc');

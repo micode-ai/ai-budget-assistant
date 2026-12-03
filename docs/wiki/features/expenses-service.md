@@ -66,6 +66,8 @@ returns a row without `createdByUserName`, and shared-account screens show it as
 `Prisma.IncomeWhereInput['date']` can be a bare `Date`, so spreading `where.date` into
 `{ ...where.date, gte }` stops typechecking once `where` is properly typed.
 
+**Never load `Expense.receiptImage` outside the receipt paths.** It is a 0.1-1.5 MB `Bytes` blob and prod runs a 768 MB heap, so a query with no top-level `select` pulls every blob it matches. Use `select: { ...EXPENSE_NO_BLOB, <relations> }` (`common/utils/expense-select.ts`, derived from the generated scalar enum) or a narrow select; `create`/`findOne`/`update`/`setSplits`/`getByClientId` and the sync pull therefore carry no `receiptImage` (`receiptMimeType` stays as the has-receipt signal). Only the receipt methods (`getReceiptImage`, parts, rescan, chat attachment, guest image, merge) select it. `expense-receipt-select-guard.spec.ts` fails on a new select-less `expense.find*`/`update`/`upsert` or `expense: true`; its allow-list holds `expense-cross-account.service.ts` (merge carries the receipt). Prisma 5.22 has no stable `omit` (ABA-907).
+
 ## Known gaps
 
 - `toExpenseResponse(expense: any)` is still untyped (tech-debt

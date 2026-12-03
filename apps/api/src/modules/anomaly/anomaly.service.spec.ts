@@ -70,9 +70,11 @@ describe('checkExpense', () => {
     });
     const { service, prisma, detectors } = makeService({ expenseFindFirst: jest.fn().mockResolvedValue(row) });
     await service.checkExpense('acc-1', 'user-1', 'e-new');
-    expect(prisma.expense.findFirst.mock.calls[0][0].include).toEqual({
-      categorySplits: { where: { isDeleted: false }, select: { categoryId: true, amount: true } },
-    });
+    const select = prisma.expense.findFirst.mock.calls[0][0].select;
+    expect(select.categorySplits).toEqual({ where: { isDeleted: false }, select: { categoryId: true, amount: true } });
+    // Runs on every create: the receipt blob must never be loaded.
+    expect(select).not.toHaveProperty('receiptImage');
+    expect(select.id).toBe(true);
     expect(detectors.detectCategorySpike.mock.calls.map((c: unknown[]) => c[2])).toEqual(['cat-food', 'cat-beer']);
   });
 

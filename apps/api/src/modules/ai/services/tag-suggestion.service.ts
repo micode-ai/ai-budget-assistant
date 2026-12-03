@@ -6,6 +6,7 @@ import { resolveCheapModel } from './model-resolver';
 import { sanitizeForPrompt } from '../utils/sanitize';
 import { EmbeddingService } from './embedding.service';
 import { logCacheUsage } from '../utils/log-cache-usage';
+import { EXPENSE_NO_BLOB } from '../../../common/utils/expense-select';
 
 const TAG_SUGGESTION_FORMAT = {
   type: 'json_schema' as const,
@@ -119,7 +120,8 @@ export class TagSuggestionService {
         isDeleted: false,
         expenseTags: { some: { isDeleted: false } },
       },
-      include: {
+      select: {
+        ...EXPENSE_NO_BLOB,
         expenseTags: {
           where: { isDeleted: false },
           include: { tag: true },

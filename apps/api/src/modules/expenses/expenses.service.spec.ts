@@ -760,7 +760,7 @@ describe('item edits carry the new expense total (ABA-886)', () => {
 
     expect(prisma.$transaction).toHaveBeenCalledTimes(1);
     expect(amountWrites(prisma)).toEqual([
-      [{ where: { id: 'server-pk-1' }, data: { amount: 11.5, syncVersion: { increment: 1 } } }],
+      [{ where: { id: 'server-pk-1' }, select: { id: true }, data: { amount: 11.5, syncVersion: { increment: 1 } } }],
     ]);
     expect(rebuild).toHaveBeenCalledTimes(1);
     expect(rebuild.mock.calls[0][2]).toBe(11.5);
@@ -1522,8 +1522,9 @@ describe('ExpensesService — createdByApp attribution', () => {
     const { service, prisma } = makeService(appRow);
     const result: any = await service.findOne('acc-1', 'e-1');
 
-    const include = prisma.expense.findFirst.mock.calls[0][0].include;
-    expect(include.createdByOAuthClient).toEqual({ select: { clientId: true, name: true } });
+    const select = prisma.expense.findFirst.mock.calls[0][0].select;
+    expect(select.createdByOAuthClient).toEqual({ select: { clientId: true, name: true } });
+    expect(select).not.toHaveProperty('receiptImage');
     expect(result.createdByApp).toEqual({ id: 'aba_ci_public', name: 'AI Accounting' });
   });
 

@@ -15,7 +15,13 @@ jest.mock('../client', () => ({
   executeSql: (...args: unknown[]) => mockExecuteSql(...args),
 }));
 
-import { updateExpenseInDb, moveExpenseAccountInDb, loadAllExpenses, upsertExpense } from '../expenseRepository';
+import {
+  updateExpenseInDb,
+  moveExpenseAccountInDb,
+  loadAllExpenses,
+  upsertExpense,
+  resetExpenseListColumnsCache,
+} from '../expenseRepository';
 import type { Expense } from '@budget/shared-types';
 
 beforeEach(() => {
@@ -89,7 +95,35 @@ describe('createdByApp — "Added via <app>" (public API)', () => {
     created_at: 0, updated_at: 0, is_deleted: 0, sync_status: 'synced', sync_version: 1,
   };
 
+  // loadAllExpenses first reads the column list (PRAGMA), then the rows.
+  const tableInfo = [{ name: 'id' }, { name: 'amount' }, { name: 'receipt_image' }, { name: 'receipt_image_mime' }];
+  beforeEach(() => resetExpenseListColumnsCache());
+
+  it('never selects the receipt blob, and caches the column list', async () => {
+    mockExecuteSql.mockReset();
+    mockExecuteSql.mockResolvedValueOnce(tableInfo).mockResolvedValue([]);
+    await loadAllExpenses('acc-1');
+    await loadAllExpenses();
+    const sqls = mockExecuteSql.mock.calls.map((c) => String(c[0]));
+    expect(sqls.filter((q) => q.startsWith('PRAGMA'))).toHaveLength(1);
+    const selects = sqls.filter((q) => q.startsWith('SELECT'));
+    expect(selects).toHaveLength(2);
+    for (const q of selects) {
+      expect(q).not.toMatch(/SELECT \*/);
+      expect(q).not.toMatch(/"receipt_image"/);
+      expect(q).toMatch(/"receipt_image_mime"/);
+    }
+  });
+
+  it('falls back to * when the table info is empty (web mock)', async () => {
+    mockExecuteSql.mockReset();
+    mockExecuteSql.mockResolvedValueOnce([]).mockResolvedValue([]);
+    await loadAllExpenses('acc-1');
+    expect(String(mockExecuteSql.mock.calls[1][0])).toMatch(/^SELECT \* FROM expenses/);
+  });
+
   it('maps the two columns to createdByApp', async () => {
+    mockExecuteSql.mockResolvedValueOnce(tableInfo);
     mockExecuteSql.mockResolvedValueOnce([
       { ...baseRow, created_by_app_id: 'aba_ci_x', created_by_app_name: 'AI Accounting' },
     ]);
@@ -98,6 +132,7 @@ describe('createdByApp — "Added via <app>" (public API)', () => {
   });
 
   it('maps absent columns to null', async () => {
+    mockExecuteSql.mockResolvedValueOnce(tableInfo);
     mockExecuteSql.mockResolvedValueOnce([{ ...baseRow, created_by_app_id: null, created_by_app_name: null }]);
     const [e] = await loadAllExpenses('acc-1');
     expect(e.createdByApp).toBeNull();

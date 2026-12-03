@@ -147,16 +147,43 @@ function expenseToParams(expense: Expense): (string | number | null)[] {
   ];
 }
 
+/**
+ * Every `expenses` column except `receipt_image`, for the list reads.
+ *
+ * `SELECT *` marshalled every stored receipt's base64 across JSI on each
+ * hydrate (twice per pull), synchronously on the JS thread, only for
+ * `rowToExpense` to drop it — tens of MB on a receipt-heavy account. The
+ * receipt is read on its own by `getReceiptImageFromDb`. The list comes from
+ * the live table, so a column added by a later ALTER is never silently
+ * missing; an empty answer (the web mock) falls back to `*`.
+ */
+let expenseListColumns: string | null = null;
+export async function getExpenseListColumns(): Promise<string> {
+  if (expenseListColumns) return expenseListColumns;
+  const cols = await executeSql<{ name: string }>('PRAGMA table_info(expenses)');
+  const names = cols.map((c) => c.name).filter((n) => n && n !== 'receipt_image');
+  if (names.length === 0) return '*';
+  expenseListColumns = names.map((n) => `"${n}"`).join(', ');
+  return expenseListColumns;
+}
+
+/** Test hook: forget the cached column list. */
+export function resetExpenseListColumnsCache(): void {
+  expenseListColumns = null;
+}
+
 export async function loadAllExpenses(accountId?: string): Promise<Expense[]> {
   if (accountId) {
+    const cols = await getExpenseListColumns();
     const rows = await executeSql<ExpenseRow>(
-      'SELECT * FROM expenses WHERE is_deleted = 0 AND (is_planned IS NULL OR is_planned = 0) AND account_id = ? ORDER BY date DESC',
+      `SELECT ${cols} FROM expenses WHERE is_deleted = 0 AND (is_planned IS NULL OR is_planned = 0) AND account_id = ? ORDER BY date DESC`,
       [accountId],
     );
     return rows.map(rowToExpense);
   }
+  const cols = await getExpenseListColumns();
   const rows = await executeSql<ExpenseRow>(
-    'SELECT * FROM expenses WHERE is_deleted = 0 AND (is_planned IS NULL OR is_planned = 0) ORDER BY date DESC',
+    `SELECT ${cols} FROM expenses WHERE is_deleted = 0 AND (is_planned IS NULL OR is_planned = 0) ORDER BY date DESC`,
   );
   return rows.map(rowToExpense);
 }
@@ -499,16 +526,18 @@ export async function clearAllExpenses(): Promise<void> {
 }
 
 export async function loadDebtExpenses(accountId: string): Promise<Expense[]> {
+  const cols = await getExpenseListColumns();
   const rows = await executeSql<ExpenseRow>(
-    'SELECT * FROM expenses WHERE is_deleted = 0 AND account_id = ? AND is_debt = 1 ORDER BY date DESC',
+    `SELECT ${cols} FROM expenses WHERE is_deleted = 0 AND account_id = ? AND is_debt = 1 ORDER BY date DESC`,
     [accountId],
   );
   return rows.map(rowToExpense);
 }
 
 export async function loadRepaymentExpensesForIncome(incomeId: string): Promise<Expense[]> {
+  const cols = await getExpenseListColumns();
   const rows = await executeSql<ExpenseRow>(
-    'SELECT * FROM expenses WHERE is_deleted = 0 AND is_debt_repayment = 1 AND related_debt_income_id = ? ORDER BY date ASC',
+    `SELECT ${cols} FROM expenses WHERE is_deleted = 0 AND is_debt_repayment = 1 AND related_debt_income_id = ? ORDER BY date ASC`,
     [incomeId],
   );
   return rows.map(rowToExpense);

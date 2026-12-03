@@ -473,6 +473,7 @@ Newest last within each section.
 - 2026-12-03 · [ABA-904](https://github.com/micode-ai/ai-budget-assistant/issues/944) — the SPA bundle (19.2 MB) and API JSON went out uncompressed and `/_expo/` lost to the extension regex; gzip + `^~` immutable rules added on the VPS — `features/web-build-and-hosting.md`, `docs/ops/web-deploy.md`.
 - 2026-12-03 · [ABA-905](https://github.com/micode-ai/ai-budget-assistant/issues/945) — a PDF receipt looked absent on the expense screen: its rendered page was drawn in the photo `cover` strip, a blank band on desktop; now `contain` at page height — `features/receipt-vault.md`.
 - 2026-12-03 · [ABA-906](https://github.com/micode-ai/ai-budget-assistant/issues/946) — help text and non-`en` locales were ~12 MB of the web main bundle; now one module per language loaded on demand (`useHelpContent`, `localeLoaders.web.ts`), bundle 19.2 → 7.6 MB — `features/help-content-pipeline.md`, `features/web-build-and-hosting.md`.
+- 2026-12-03 · [ABA-907](https://github.com/micode-ai/ai-budget-assistant/issues/947) — ~40 API expense reads and the app's `SELECT *` list reads pulled every receipt blob; `EXPENSE_NO_BLOB` + a guard spec, PRAGMA-derived column list on the device; receipt endpoints unchanged — `features/expenses-service.md`, `features/receipt-image-memory.md`.
 
 ## Queries
 

@@ -97,6 +97,7 @@ export class IncomeRefundService {
     }
     const expense = await this.prisma.expense.findFirst({
       where: { accountId, isDeleted: false, OR: [{ id: expenseId }, { clientId: expenseId }] },
+      select: { id: true, isPlanned: true, isSplitReceivable: true, encryptedPayload: true, currencyCode: true, amount: true },
     });
     if (!expense) throw new NotFoundException('Expense not found');
     if (expense.isPlanned || expense.isSplitReceivable || expense.encryptedPayload) {

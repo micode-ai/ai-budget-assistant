@@ -14,6 +14,7 @@ import { toIntlLocale } from '../../common/utils/app-locale';
 import { getRatesSafe, convertAmount } from '../../common/utils/fx';
 import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
 import { financialMonth, shiftFinancialMonth } from '../../common/utils/financial-month';
+import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 
 /** Mirrors SpendingStoryResponse in @budget/shared-types (not importable at runtime). */
 export interface SpendingStoryResult {
@@ -235,12 +236,12 @@ export class StoryService {
     ] = await Promise.all([
       this.prisma.expense.findMany({
         where: { accountId, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: periodStart, lte: periodEnd } },
-        include: { category: true },
+        select: { ...EXPENSE_NO_BLOB, category: true },
         orderBy: { amount: 'desc' },
       }),
       this.prisma.expense.findMany({
         where: { accountId, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: previousPeriodStart, lt: periodStart } },
-        include: { category: true },
+        select: { ...EXPENSE_NO_BLOB, category: true },
       }),
       this.prisma.income.findMany({
         where: { accountId, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: periodStart, lte: periodEnd } },

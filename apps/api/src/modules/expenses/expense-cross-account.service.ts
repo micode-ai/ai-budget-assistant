@@ -136,12 +136,14 @@ export class ExpenseCrossAccountService {
       // Soft-delete the secondary row and bump its syncVersion.
       await tx.expense.update({
         where: { id: mergeRow.id },
+        select: { id: true },
         data: { isDeleted: true, syncVersion: { increment: 1 } },
       });
 
       // Enrich the survivor with any carried fields and bump its syncVersion.
       await tx.expense.update({
         where: { id: keepRow.id },
+        select: { id: true },
         data: { ...carriedFields, syncVersion: { increment: 1 }, updatedAt: now },
       });
 
@@ -287,7 +289,7 @@ export class ExpenseCrossAccountService {
       };
       if (!keepClientId) moveData.clientId = randomUUID();
 
-      await tx.expense.update({ where: { id: expense.id }, data: moveData });
+      await tx.expense.update({ where: { id: expense.id }, data: moveData, select: { id: true } });
     });
 
     // Both accounts' cached chat/tool results and UserContext are now stale.

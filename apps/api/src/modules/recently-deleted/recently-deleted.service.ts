@@ -94,6 +94,7 @@ export class RecentlyDeletedService {
       // Use the RESOLVED server PK, never the raw id.
       await this.prisma.expense.update({
         where: { id: row.id },
+        select: { id: true },
         data: { isDeleted: false, syncVersion: { increment: 1 } },
       });
       return null;

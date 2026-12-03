@@ -149,6 +149,7 @@ export class ExpenseCreatedHooksService {
 
     await this.prisma.expense.update({
       where: { id: stub.id },
+      select: { id: true },
       data: { isDeleted: true, syncVersion: { increment: 1 } },
     });
 

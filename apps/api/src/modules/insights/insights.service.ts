@@ -5,6 +5,7 @@ import { ExchangeRateService } from '../currency-exchange/exchange-rate.service'
 import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
 import { attributeToCategories } from '../../common/utils/category-attribution';
 import { convertAmount, getRatesSafe } from '../../common/utils/fx';
+import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 
 @Injectable()
 export class InsightsService {
@@ -80,7 +81,8 @@ export class InsightsService {
       isPlanned: false,
       ...EXCLUDE_SPLIT_RECEIVABLE,
     };
-    const include = {
+    const select = {
+      ...EXPENSE_NO_BLOB,
       category: true,
       categorySplits: { where: { isDeleted: false }, include: { category: true } },
     };
@@ -88,11 +90,11 @@ export class InsightsService {
     const [currentExpenses, previousExpenses, rates] = await Promise.all([
       this.prisma.expense.findMany({
         where: { ...spendWhere, date: { gte: currentMonthStart, lte: endOfToday } },
-        include,
+        select,
       }),
       this.prisma.expense.findMany({
         where: { ...spendWhere, date: { gte: windows[TRAILING_MONTHS - 1].start, lt: currentMonthStart } },
-        include,
+        select,
       }),
       getRatesSafe(this.exchangeRateService, baseCurrency),
     ]);

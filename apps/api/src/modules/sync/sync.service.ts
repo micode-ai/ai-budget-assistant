@@ -13,6 +13,7 @@ import { touchIncomes } from '../incomes/income-touch.util';
 import { applyChildCategoryRules } from '../children/child-category-rules.util';
 import { applyVehicleCategoryRules } from '../vehicles/vehicle-cost-rules.util';
 import { applyPetCategoryRules } from '../pets/pet-cost-rules.util';
+import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 
 export type { SyncResult, ExpenseRecord, BudgetRecord, CategoryRecord } from './sync-types';
 
@@ -243,6 +244,9 @@ export class SyncService {
           accountId,
           updatedAt: { gt: since },
         },
+        // The receipt blob never travels in a sync payload: it is read through the
+        // dedicated receipt endpoints (GET /expenses/:id/receipt).
+        select: EXPENSE_NO_BLOB,
       }),
       this.prisma.expenseItem.findMany({
         where: {

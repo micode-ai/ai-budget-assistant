@@ -7,6 +7,7 @@ import { CreateProjectDto, UpdateProjectDto } from './dto';
 import { EmbeddingService } from '../ai/services/embedding.service';
 import { touchExpenses } from '../expenses/expense-touch.util';
 import { touchIncomes } from '../incomes/income-touch.util';
+import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 
 @Injectable()
 export class ProjectsService {
@@ -82,7 +83,7 @@ export class ProjectsService {
             isDeleted: false,
           },
           include: {
-            expense: true,
+            expense: { select: EXPENSE_NO_BLOB },
           },
         },
         projectIncomes: {
@@ -351,7 +352,8 @@ export class ProjectsService {
           },
           include: {
             expense: {
-              include: {
+              select: {
+                ...EXPENSE_NO_BLOB,
                 category: true,
               },
             },

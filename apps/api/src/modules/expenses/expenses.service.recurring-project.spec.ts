@@ -64,6 +64,7 @@ describe('stopRecurring stops the whole series', () => {
     expect(updateMany).not.toHaveBeenCalled();
     expect(update).toHaveBeenCalledWith({
       where: { id: 'e-1' },
+      select: { id: true },
       data: { isRecurring: false, syncVersion: { increment: 1 } },
     });
   });

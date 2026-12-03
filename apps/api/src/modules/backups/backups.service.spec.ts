@@ -151,14 +151,12 @@ describe('BackupsService — exportBackup', () => {
     expect(Object.keys(JSON.parse(jsonStr).data)).not.toEqual(expect.arrayContaining(['inboundReceipts']));
   });
 
-  it('strips receiptImage from every expense so it is absent from the JSON output', async () => {
-    const receiptBuffer = Buffer.from([1, 2, 3]);
+  it('never loads receiptImage: it is selected away, so it is absent from the JSON output', async () => {
     const prisma = makePrisma({
       expense: {
         findMany: jest.fn().mockResolvedValue([
           {
             id: 'exp-1',
-            receiptImage: receiptBuffer,
             items: [],
             expenseTags: [],
             categorySplits: [],
@@ -172,7 +170,12 @@ describe('BackupsService — exportBackup', () => {
     const { jsonStr } = await service.exportBackup('acc-1', 'u1');
     const parsed = JSON.parse(jsonStr);
 
-    // The receiptImage key must not appear (stripped to undefined → omitted by JSON.stringify)
+    // The blob is never loaded: the query selects every column EXCEPT receiptImage (so the
+    // 1.5 MB buffers never reach the heap), and the key is absent from the JSON.
+    const select = (prisma.expense.findMany as jest.Mock).mock.calls[0][0].select;
+    expect(select).not.toHaveProperty('receiptImage');
+    expect(select.receiptMimeType).toBe(true);
+    expect(select.id).toBe(true);
     expect(parsed.data.expenses[0]).not.toHaveProperty('receiptImage');
   });
 
@@ -192,7 +195,8 @@ describe('BackupsService — exportBackup', () => {
     ]);
     const service = new BackupsService(makePrisma({ expense: { findMany } }) as any);
     const { jsonStr } = await service.exportBackup('acc-1', 'u1');
-    expect(findMany.mock.calls[0][0].include).not.toHaveProperty('receiptParts');
+    expect(findMany.mock.calls[0][0].select).not.toHaveProperty('receiptParts');
+    expect(findMany.mock.calls[0][0].select).not.toHaveProperty('receiptImage');
     expect(JSON.parse(jsonStr).data.expenses[0]).not.toHaveProperty('receiptParts');
   });
 
@@ -457,7 +461,7 @@ describe('BackupsService — children (child costs)', () => {
     prisma.expense.findMany.mockResolvedValue([{ id: 'src-exp', clientId: 'exp-c', expenseChildren: [{ childId: 'src-child', share: 1 }] }]);
     const { jsonStr } = await new BackupsService(prisma).exportBackup('acc-src', 'u1');
     expect(prisma.child.findMany).toHaveBeenCalledWith({ where: { accountId: 'acc-src', isDeleted: false } });
-    expect(prisma.expense.findMany.mock.calls[0][0].include.expenseChildren).toEqual({ where: { isDeleted: false } });
+    expect(prisma.expense.findMany.mock.calls[0][0].select.expenseChildren).toEqual({ where: { isDeleted: false } });
     const exported = JSON.parse(jsonStr);
     expect(exported.data.children).toHaveLength(1);
     expect(exported.entityCounts.children).toBe(1);

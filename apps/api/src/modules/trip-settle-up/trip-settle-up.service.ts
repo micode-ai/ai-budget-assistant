@@ -11,6 +11,7 @@ import { getRatesSafe, convertAmount } from '../../common/utils/fx';
 import { buildTripRecap } from './trip-recap.util';
 import type { TripRecap, SettleUpResponse, Currency, SettleUpPayResponse } from '@budget/shared-types';
 import type { SettleUpPayDto } from './dto';
+import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 
 @Injectable()
 export class TripSettleUpService {
@@ -27,7 +28,7 @@ export class TripSettleUpService {
 
     const expenses = await this.prisma.expense.findMany({
       where: { accountId, isDeleted: false, paidByUserId: { not: null } },
-      include: { shares: true },
+      select: { ...EXPENSE_NO_BLOB, shares: true },
     });
 
     const shareInputs: ShareInput[] = expenses

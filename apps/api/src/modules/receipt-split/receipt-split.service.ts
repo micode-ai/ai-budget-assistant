@@ -748,6 +748,7 @@ export class ReceiptSplitService {
         if (p.debtExpenseId) {
           await tx.expense.update({
             where: { id: p.debtExpenseId },
+            select: { id: true },
             data: { amount: newAmount, syncVersion: { increment: 1 } },
           });
         }

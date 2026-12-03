@@ -8,6 +8,7 @@ import { getAiCostMultiplier, resolveAiModel } from '../ai/services/model-resolv
 import { logCacheUsage } from '../ai/utils/log-cache-usage';
 import { buildInsightsResponseSchema } from './insight-schema.util';
 import { stripNulls } from './story-blocks.util';
+import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 
 @Injectable()
 export class AiInsightsService {
@@ -106,11 +107,11 @@ export class AiInsightsService {
     const [currentExpenses, previousExpenses, budgets] = await Promise.all([
       this.prisma.expense.findMany({
         where: { accountId, isDeleted: false, date: { gte: periodStart, lte: periodEnd } },
-        include: { category: true },
+        select: { ...EXPENSE_NO_BLOB, category: true },
       }),
       this.prisma.expense.findMany({
         where: { accountId, isDeleted: false, date: { gte: threeMonthsAgo, lt: periodStart } },
-        include: { category: true },
+        select: { ...EXPENSE_NO_BLOB, category: true },
       }),
       this.prisma.budget.findMany({
         where: { accountId, isActive: true, isDeleted: false },

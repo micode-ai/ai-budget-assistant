@@ -1,6 +1,17 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 
+/** The lent-debt columns `getDebtSummary` reads — never the receipt blob. */
+const DEBT_ROW_SELECT = {
+  id: true,
+  amount: true,
+  currencyCode: true,
+  debtContactName: true,
+  debtDueDate: true,
+  date: true,
+  description: true,
+} as const;
+
 @Injectable()
 export class DebtsService {
   constructor(private readonly prisma: PrismaService) {}
@@ -9,6 +20,7 @@ export class DebtsService {
     // 1. Find all expenses where isDebt=true (money I lent)
     const lentDebts = await this.prisma.expense.findMany({
       where: { accountId, isDebt: true, isDeleted: false },
+      select: DEBT_ROW_SELECT,
       orderBy: { date: 'desc' },
     });
 
@@ -59,6 +71,7 @@ export class DebtsService {
       borrowedDebts.map(async (debt) => {
         const repayments = await this.prisma.expense.findMany({
           where: { accountId, isDebtRepayment: true, relatedDebtIncomeId: debt.id, isDeleted: false },
+          select: { id: true, amount: true, date: true, description: true },
           orderBy: { date: 'asc' },
         });
         const totalRepaid = repayments.reduce((sum, r) => sum + Number(r.amount), 0);
@@ -124,6 +137,7 @@ export class DebtsService {
         isDeleted: false,
         OR: [{ id: debtId }, { clientId: debtId }],
       },
+      select: { id: true, currencyCode: true, debtContactName: true },
     });
     if (lentDebt) {
       const income = await this.prisma.income.create({

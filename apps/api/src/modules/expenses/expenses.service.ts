@@ -29,6 +29,7 @@ import {
 import { applyChildCategoryRules } from '../children/child-category-rules.util';
 import { applyVehicleCategoryRules } from '../vehicles/vehicle-cost-rules.util';
 import { applyPetCategoryRules } from '../pets/pet-cost-rules.util';
+import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 
 /**
  * CRUD orchestrator for expenses. `bulkUpdate` lives in ExpenseBulkService,
@@ -328,7 +329,8 @@ export class ExpensesService {
         where: { accountId_clientId: { accountId, clientId: dto.localId } },
         create: expenseData,
         update: updateData,
-        include: { category: true },
+        // Never hand the receipt blob back: it is only ever written here, read by the receipt paths.
+        select: { ...EXPENSE_NO_BLOB, category: true },
       });
 
       // A receipt image on this push is a (new) part 1, so whatever parts 2..N the
@@ -457,7 +459,8 @@ export class ExpensesService {
 
       const full = await tx.expense.findUnique({
         where: { id: expense.id },
-        include: {
+        select: {
+          ...EXPENSE_NO_BLOB,
           category: true,
           items: { where: { isDeleted: false }, orderBy: { sortOrder: 'asc' } },
           expenseTags: { where: { isDeleted: false }, include: { tag: true } },
@@ -658,7 +661,8 @@ export class ExpensesService {
         isDeleted: false,
         OR: [{ id }, { clientId: id }],
       },
-      include: {
+      select: {
+        ...EXPENSE_NO_BLOB,
         category: true,
         items: { where: { isDeleted: false }, orderBy: { sortOrder: 'asc' } },
         expenseTags: { where: { isDeleted: false }, include: { tag: true } },
@@ -722,6 +726,7 @@ export class ExpensesService {
 
       await tx.expense.update({
         where: { id: expense.id },
+        select: { id: true },
         data: expenseUpdateData,
       });
 
@@ -821,7 +826,8 @@ export class ExpensesService {
 
       const refreshed = await tx.expense.findUnique({
         where: { id: expense.id },
-        include: {
+        select: {
+          ...EXPENSE_NO_BLOB,
           category: true,
           items: { where: { isDeleted: false }, orderBy: { sortOrder: 'asc' } },
           expenseTags: { where: { isDeleted: false }, include: { tag: true } },
@@ -869,6 +875,7 @@ export class ExpensesService {
 
     await this.prisma.expense.update({
       where: { id: expense.id },
+      select: { id: true },
       data: {
         isDeleted: true,
         syncVersion: { increment: 1 },
@@ -904,7 +911,7 @@ export class ExpensesService {
         data,
       });
     } else {
-      await this.prisma.expense.update({ where: { id: expense.id }, data });
+      await this.prisma.expense.update({ where: { id: expense.id }, data, select: { id: true } });
     }
     this.invalidateChatCache(accountId).catch(logFireAndForget(this.logger, 'ExpensesService.invalidateChatCache'));
     return { id: expense.id, isRecurring: false };
@@ -913,6 +920,7 @@ export class ExpensesService {
   async getByClientId(accountId: string, clientId: string) {
     return this.prisma.expense.findUnique({
       where: { accountId_clientId: { accountId, clientId } },
+      select: EXPENSE_NO_BLOB,
     });
   }
 
@@ -961,6 +969,7 @@ export class ExpensesService {
     }
     await tx.expense.update({
       where: { id: row.id },
+      select: { id: true },
       data: { amount: expenseAmount, syncVersion: { increment: 1 } },
     });
     return { total: expenseAmount, changed: true };
@@ -1214,6 +1223,7 @@ export class ExpensesService {
     await this.prisma.$transaction(async (tx: PrismaClient) => {
       await tx.expense.update({
         where: { id: expensePk },
+        select: { id: true },
         data: {
           receiptImage: imageBuffer,
           receiptMimeType: mimeType ?? 'image/jpeg',
@@ -1231,6 +1241,7 @@ export class ExpensesService {
     await this.prisma.$transaction(async (tx: PrismaClient) => {
       await tx.expense.update({
         where: { id: expensePk },
+        select: { id: true },
         data: {
           receiptImage: null,
           receiptMimeType: null,
@@ -1312,6 +1323,7 @@ export class ExpensesService {
     await this.prisma.$transaction(async (tx: PrismaClient) => {
       await tx.expense.update({
         where: { id: expensePk },
+        select: { id: true },
         data: { receiptImage: first.image, receiptMimeType: first.mimeType, syncVersion: { increment: 1 } },
       });
       await this.writeReceiptParts(tx, expensePk, rest, true);
@@ -1344,6 +1356,7 @@ export class ExpensesService {
   ) {
     const expense = await this.prisma.expense.findFirst({
       where: { id: expenseId, accountId, isDeleted: false },
+      select: { id: true },
     });
     if (!expense) throw new NotFoundException('Expense not found');
 
@@ -1380,7 +1393,8 @@ export class ExpensesService {
 
       const result = await tx.expense.findUnique({
         where: { id: expenseId },
-        include: {
+        select: {
+          ...EXPENSE_NO_BLOB,
           category: true,
           items: { where: { isDeleted: false } },
           expenseTags: { where: { isDeleted: false }, include: { tag: true } },
@@ -1397,6 +1411,7 @@ export class ExpensesService {
   async removeSplits(accountId: string, expenseId: string) {
     const expense = await this.prisma.expense.findFirst({
       where: { id: expenseId, accountId, isDeleted: false },
+      select: { id: true },
     });
     if (!expense) throw new NotFoundException('Expense not found');
 

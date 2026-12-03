@@ -11,6 +11,7 @@ export async function processTripExpenseShareChange(
     // Verify the expense belongs to this account before touching any share of it
     const expense = await ctx.prisma.expense.findFirst({
       where: { id: change.payload.expenseId, accountId },
+      select: { id: true },
     });
     if (!expense) {
       return { entityId: change.entityId, status: 'error', error: 'Expense not found' };

@@ -4,6 +4,7 @@ import { CacheService } from '../../../common/cache/cache.service';
 import { CategoriesService } from '../../categories/categories.service';
 import { DebtsService } from '../../debts/debts.service';
 import { financialMonth, shiftFinancialMonth } from '../../../common/utils/financial-month';
+import { EXPENSE_NO_BLOB } from '../../../common/utils/expense-select';
 
 const UC_TTL_SEC = 60;
 export const ucKey = (accountId: string) => `uc:${accountId}`;
@@ -83,7 +84,8 @@ export class UserContextBuilder {
 
     const expenses = await this.prisma.expense.findMany({
       where: expenseWhere,
-      include: {
+      select: {
+        ...EXPENSE_NO_BLOB,
         category: true,
         categorySplits: { where: { isDeleted: false }, include: { category: true } },
         items: { where: { isDeleted: false } },

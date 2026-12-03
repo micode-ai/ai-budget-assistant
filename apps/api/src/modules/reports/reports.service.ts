@@ -12,6 +12,7 @@ import {
   needsConversion,
 } from './report-currency.util';
 import type { Response } from 'express';
+import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 
 @Injectable()
 export class ReportsService {
@@ -63,7 +64,8 @@ export class ReportsService {
 
     const expenses = dto.includeExpenses !== false ? await this.prisma.expense.findMany({
       where: expenseWhere,
-      include: {
+      select: {
+        ...EXPENSE_NO_BLOB,
         category: { select: { name: true } },
         expenseTags: { where: { isDeleted: false }, include: { tag: { select: { name: true } } } },
         projectExpenses: { where: { isDeleted: false }, include: { project: { select: { name: true } } } },

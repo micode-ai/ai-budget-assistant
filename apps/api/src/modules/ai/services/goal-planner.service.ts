@@ -9,6 +9,7 @@ import { sanitizeForPrompt } from '../utils/sanitize';
 import { logCacheUsage } from '../utils/log-cache-usage';
 import { computeGoalPlan, mergeGoalPlan, GoalPlanNarrative } from './goal-plan.util';
 import { EXCLUDE_SPLIT_RECEIVABLE } from '../../../common/utils/expense-filters';
+import { EXPENSE_NO_BLOB } from '../../../common/utils/expense-select';
 
 @Injectable()
 export class GoalPlannerService {
@@ -72,7 +73,7 @@ export class GoalPlannerService {
     const [expenses, incomes] = await Promise.all([
       this.prisma.expense.findMany({
         where: { accountId, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: threeMonthsAgo } },
-        include: { category: true },
+        select: { ...EXPENSE_NO_BLOB, category: true },
       }),
       this.prisma.income.findMany({
         where: { accountId, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: threeMonthsAgo } },

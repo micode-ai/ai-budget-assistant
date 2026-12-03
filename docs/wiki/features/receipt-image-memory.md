@@ -61,6 +61,8 @@ coverage bar. Only two narrow keep rules exist.
 2–4 parts are each downscaled and encoded one at a time, never decoded together, and the bots cap a
 cached part at 1.5 MB.
 
+**List reads never select `receipt_image`.** `loadAllExpenses` and the debt reads build their column list from `PRAGMA table_info(expenses)` minus the blob (`getExpenseListColumns`); `SELECT *` marshalled every stored receipt across JSI on each hydrate (ABA-907). The receipt is read only by `getReceiptImageFromDb`. The API side of the same rule is on [expenses-service](expenses-service.md).
+
 ## Known gaps
 
 - The real numbers against the thresholds are unmeasured. Read them from Play Console's Android

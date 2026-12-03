@@ -1,3 +1,4 @@
+import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import type { PriceCheckSummary } from '@budget/shared-types';
@@ -6,8 +7,9 @@ import type { DetectorExpense } from './anomaly.types';
 import { suppressionSubject } from './anomaly-helpers.util';
 import { attributeToCategories, type AttributableExpense } from '../../common/utils/category-attribution';
 
-/** Live splits ride along so the spike check sees split-only categories (ABA-400 §3). */
-const SPLITS_INCLUDE = {
+/** Live splits ride along (and never the receipt blob — this runs on every create) so the spike check sees split-only categories (ABA-400 §3). */
+const SPLITS_SELECT = {
+  ...EXPENSE_NO_BLOB,
   categorySplits: { where: { isDeleted: false }, select: { categoryId: true, amount: true } },
 } as const;
 
@@ -38,7 +40,7 @@ export class AnomalyService {
     try {
       const expense = await this.prisma.expense.findFirst({
         where: { id: expenseId, accountId, isDeleted: false },
-        include: SPLITS_INCLUDE,
+        select: SPLITS_SELECT,
       });
       if (!expense) return;
       // duplicate first — highest priority for the daily push cap
@@ -63,7 +65,7 @@ export class AnomalyService {
       if (expenseIds.length === 0) return;
       const expenses = await this.prisma.expense.findMany({
         where: { id: { in: expenseIds }, accountId, isDeleted: false },
-        include: SPLITS_INCLUDE,
+        select: SPLITS_SELECT,
       });
       for (const expense of expenses) {
         await this.detectors.detectPriceIncrease(accountId, userId, expense as DetectorExpense);
@@ -85,7 +87,7 @@ export class AnomalyService {
       if (expenseIds.length === 0) return;
       const expenses = await this.prisma.expense.findMany({
         where: { id: { in: expenseIds }, accountId, isDeleted: false },
-        include: SPLITS_INCLUDE,
+        select: SPLITS_SELECT,
       });
       await this.runCategorySpikes(accountId, userId, expenses);
     } catch (error) {

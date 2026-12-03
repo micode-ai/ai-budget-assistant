@@ -16,6 +16,7 @@ export async function processExpenseItemChange(
   if (payload.expenseId) {
     const parentExpense = await ctx.prisma.expense.findFirst({
       where: { id: payload.expenseId, accountId },
+      select: { id: true },
     });
     if (!parentExpense) {
       return { entityId, status: 'error', error: 'Parent expense not found' };
