@@ -9,6 +9,7 @@ import { ImportBankService } from './import-bank.service';
 import { ImportBankAiPreviewService } from './ai-preview.service';
 import { ImportBankAiPdfService } from './ai-pdf.service';
 import { ImportBankDedupService } from './import-bank-dedup.service';
+import { OwnTransferPairingService } from './own-transfer-pairing.service';
 import { MappingService } from './mapping/mapping.service';
 import { SignatureService } from './ai/signature.service';
 import { StatementAiService } from './ai/statement-ai.service';
@@ -21,6 +22,7 @@ import { StatementAiService } from './ai/statement-ai.service';
     ImportBankAiPreviewService,
     ImportBankAiPdfService,
     ImportBankDedupService,
+    OwnTransferPairingService,
     MappingService,
     SignatureService,
     StatementAiService,

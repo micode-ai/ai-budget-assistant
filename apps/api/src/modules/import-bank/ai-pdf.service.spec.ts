@@ -69,6 +69,7 @@ function buildService(
     aiPreview,
     aiPdf,
     dedup,
+    { findSuggestions: jest.fn().mockResolvedValue([]) } as any, // ownTransfers
   );
   return { service, ai, subscriptions };
 }

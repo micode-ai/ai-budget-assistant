@@ -154,6 +154,38 @@ charges a day apart are usually two real purchases; the report cannot tell.
 charges, not three): a three-month statement holds only two or three charges of a monthly
 subscription, and the user confirms each one before anything is tracked.
 
+## Own-account transfer pairing (ABA-902)
+
+Money moved between two of the user's own accounts imports as an expense in one and an income in
+the other. The preview now suggests pairing them.
+
+- `import-bank/own-transfer-matcher.util.ts` (pure) and `own-transfer-pairing.service.ts`.
+- A previewed row is compared with already-saved **imported** rows in the user's *other* non-viewer
+  accounts: opposite sign, same currency, same amount to the cent, within 3 days, not a debt or a
+  split receivable. A pair is never inside one file, because a statement imports into one account;
+  that is also how a later import pairs with an earlier one. Pairing is one-to-one, closest date
+  first. Keywords such as "przelew własny" only raise `confidence`.
+- `parsePreview` attaches `transferSuggestions` once for every path (CSV, PDF, AI). A matcher failure is
+  logged and never fails the preview.
+- Commit takes `transferPairs` (`rowIdx` + `counterpartId`). Nothing pairs without it.
+
+## Invariants (transfer pairing)
+
+**Every accepted pair is re-validated at commit** with the same `isCounterpart` the preview used;
+an invalid pair is skipped (`skippedTransferPairs`) and its row imports normally.
+
+**A pair becomes one `AccountTransfer`, never an Expense plus an Income.** The saved counterpart is
+soft-deleted and the incoming row is not inserted; leaving either would count the money twice.
+
+**The superseded counterpart keeps its `externalRef`.** The unique `(accountId, externalRef)` covers
+soft-deleted rows and the dedup layer must keep seeing it, or re-importing that statement resurrects it.
+
+**Rollback undoes the pairing.** `AccountTransfer.importBatchId` + `supersededRows` let
+`ImportBatchesService.rollback` soft-delete the transfer and restore the rows, but only those whose
+own batch is still `committed`.
+
+**Same currency only.** A cross-currency pair needs a rate source and tolerance.
+
 ## Desktop (the post-import report)
 
 At ≥1024 px web, **ABA-646** gives the report (`/settings/import/report`) its own page. Nothing here is
@@ -186,8 +218,10 @@ rendered in CI; it is unverified until someone looks at the deployed build.
 - `AnomalyService.checkExpenseBatch` runs its detectors over every imported expense one by one; on
   a multi-year history that is a very long fire-and-forget pass and may raise alerts about old data.
 
+- No mobile UI for the transfer suggestions yet (API only, ABA-902); cross-currency pairs are not offered.
+
 ## History
 
 Wise import · ABA-126 (Polish banks) · ABA-116 (Revolut) · ABA-130 (batch history) · ABA-254
 (merchant normalization) · ABA-313 (commit dedup crash) · the service split · ABA-637 (chunked
-commit, repeated rows in one file) · ABA-643 (the post-import report) · [ABA-843](https://github.com/micode-ai/ai-budget-assistant/issues/881) (German banks).
+commit, repeated rows in one file) · ABA-643 (the post-import report) · [ABA-843](https://github.com/micode-ai/ai-budget-assistant/issues/881) (German banks) · [ABA-902](https://github.com/micode-ai/ai-budget-assistant/issues/942) (own-account transfer pairing).

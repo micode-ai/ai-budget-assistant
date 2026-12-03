@@ -43,7 +43,20 @@ export class ImportBatchesService {
     }
 
     // Soft-delete all transactions and NULL out externalRef so re-import works cleanly
-    const [expenses, incomes, exchanges] = await this.prisma.$transaction([
+    // Own-account transfers paired during this import roll back with it: the
+    // transfer is soft-deleted and the rows it superseded are restored.
+    const transfers = await this.prisma.accountTransfer.findMany({
+      where: { importBatchId: batchId, isDeleted: false },
+      select: { id: true, supersededRows: true },
+    });
+    const restore = { expense: [] as string[], income: [] as string[] };
+    for (const t of transfers) {
+      for (const r of (t.supersededRows as Array<{ kind: 'expense' | 'income'; id: string }> | null) ?? []) {
+        if (r.kind === 'expense' || r.kind === 'income') restore[r.kind].push(r.id);
+      }
+    }
+
+    const [expenses, incomes, exchanges, transferRows] = await this.prisma.$transaction([
       this.prisma.expense.updateMany({
         where: { importBatchId: batchId, accountId },
         data: { isDeleted: true, externalRef: null },
@@ -56,6 +69,18 @@ export class ImportBatchesService {
         where: { importBatchId: batchId, accountId },
         data: { isDeleted: true, externalRef: null },
       }),
+      this.prisma.accountTransfer.updateMany({
+        where: { importBatchId: batchId, isDeleted: false },
+        data: { isDeleted: true, syncVersion: { increment: 1 } },
+      }),
+      this.prisma.expense.updateMany({
+        where: { id: { in: restore.expense }, importBatch: { status: 'committed' } },
+        data: { isDeleted: false, syncVersion: { increment: 1 } },
+      }),
+      this.prisma.income.updateMany({
+        where: { id: { in: restore.income }, importBatch: { status: 'committed' } },
+        data: { isDeleted: false, syncVersion: { increment: 1 } },
+      }),
     ]);
 
     await this.prisma.importBatch.update({
@@ -63,7 +88,7 @@ export class ImportBatchesService {
       data: { status: 'rolled_back' },
     });
 
-    return { rolledBack: expenses.count + incomes.count + exchanges.count };
+    return { rolledBack: expenses.count + incomes.count + exchanges.count + transferRows.count };
   }
 
   async createBatch(

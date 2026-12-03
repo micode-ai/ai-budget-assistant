@@ -18,6 +18,7 @@ import { SignatureService } from './ai/signature.service';
 import { ImportBankAiPreviewService } from './ai-preview.service';
 import { ImportBankAiPdfService } from './ai-pdf.service';
 import { ImportBankDedupService } from './import-bank-dedup.service';
+import { OwnTransferPairingService } from './own-transfer-pairing.service';
 import { resolveCategoryId, preloadCategories } from './import-bank-category.util';
 import { getParserById, detectParser, detectPdfParser } from './parsers/registry';
 import type { BankParser } from './parsers/parser.interface';
@@ -69,6 +70,7 @@ export class ImportBankService {
     private readonly aiPreview: ImportBankAiPreviewService,
     private readonly aiPdf: ImportBankAiPdfService,
     private readonly dedup: ImportBankDedupService,
+    private readonly ownTransfers: OwnTransferPairingService,
     // ABA-660: imports bypass ExpenseCreatedHooksService, so the budget mirror's matcher runs here.
     @Optional() private readonly groupMirror?: GroupBudgetMirrorService,
   ) {}
@@ -106,7 +108,29 @@ export class ImportBankService {
     return { ok: sent };
   }
 
+  /**
+   * Every preview path (CSV, PDF, AI) funnels through here, so the own-account
+   * transfer suggestions are attached once. A failure in the matcher must never
+   * fail the preview — it is an optional extra.
+   */
   async parsePreview(
+    accountId: string,
+    userId: string,
+    fileBuffer: Buffer,
+    opts: PreviewOptions,
+  ): Promise<BankImportPreviewResponse> {
+    const preview = await this.parsePreviewRows(accountId, userId, fileBuffer, opts);
+    if (preview.status !== 'parsed' || !preview.rows?.length) return preview;
+    try {
+      const suggestions = await this.ownTransfers.findSuggestions(accountId, userId, preview.rows);
+      if (suggestions.length > 0) preview.transferSuggestions = suggestions;
+    } catch (e) {
+      this.logger.warn(`Own-transfer matching failed: ${(e as Error).message}`);
+    }
+    return preview;
+  }
+
+  private async parsePreviewRows(
     accountId: string,
     userId: string,
     fileBuffer: Buffer,
@@ -280,6 +304,8 @@ export class ImportBankService {
     let createdExpenses = 0;
     let createdIncomes = 0;
     let createdExchanges = 0;
+    let createdTransfers = 0;
+    let skippedTransferPairs = 0;
     let skippedDuplicates = 0;
     let batchId!: string;
     const createdExpenseIds: string[] = [];
@@ -306,6 +332,12 @@ export class ImportBankService {
     // `(account_id, name, type)` constraint mid-import.
     await preloadCategories(this.prisma, accountId, rowsToInsert, categoryCache);
 
+    // Counterpart rows for accepted own-account transfer pairs, loaded outside
+    // the transaction like everything else here.
+    const pairCandidates = await this.ownTransfers.loadForCommit(
+      accountId, userId, rowsToInsert, dto.transferPairs,
+    );
+
     // Rows go in through batched createMany, not one `create` each: a ten-year
     // Monefy history is ~12k rows, and per-row INSERTs inside an interactive
     // transaction overran Prisma's 5 s default timeout, rolling the whole
@@ -318,7 +350,16 @@ export class ImportBankService {
       const incomes: Record<string, unknown>[] = [];
       const exchanges: Record<string, unknown>[] = [];
 
+      // Accepted pairs become ONE AccountTransfer each and their row is not
+      // inserted as an expense/income (it would double-count the money).
+      const paired = await this.ownTransfers.applyPairs(
+        tx as any, { accountId, userId, batchId }, rowsToInsert, dto.transferPairs, pairCandidates,
+      );
+      createdTransfers = paired.created;
+      skippedTransferPairs = paired.skipped;
+
       for (const row of rowsToInsert) {
+        if (paired.consumedRowIdx.has(row.idx)) continue;
         if (row.kind === 'expense') {
           // Apply user's learned merchant rule (higher priority than parser-suggested category)
           const normalizedMerchant = row.merchant?.trim().toLowerCase();
@@ -397,14 +438,14 @@ export class ImportBankService {
       createdIncomes = await insertInChunks((data) => (tx as any).income.createMany({ data }), incomes);
       createdExchanges = await insertInChunks((data) => (tx as any).currencyExchange.createMany({ data }), exchanges);
 
-      await this.importBatches.finalizeBatch(tx as any, batchId, createdExpenses + createdIncomes + createdExchanges);
+      await this.importBatches.finalizeBatch(tx as any, batchId, createdExpenses + createdIncomes + createdExchanges + createdTransfers);
     }, { timeout: COMMIT_TX_TIMEOUT_MS, maxWait: 10_000 });
 
     // Fire-and-forget anomaly detection on the committed expenses.
     this.anomaly
       .checkExpenseBatch(accountId, userId, createdExpenseIds)
       .catch(logFireAndForget(this.logger, 'ImportBankService.checkExpenseBatch'));
-    if (createdExpenses + createdIncomes > 0) this.groupMirror?.afterPersonalWrite(accountId, userId);
+    if (createdExpenses + createdIncomes + createdTransfers > 0) this.groupMirror?.afterPersonalWrite(accountId, userId);
 
     let savedMappingId: string | undefined;
     if (dto.saveMapping && dto.mapping && dto.headerFingerprint) {
@@ -456,6 +497,8 @@ export class ImportBankService {
       createdExpenses,
       createdIncomes,
       createdExchanges,
+      createdTransfers,
+      skippedTransferPairs,
       skippedDuplicates,
       parseErrors: 0,
       savedMappingId,

@@ -68,6 +68,14 @@ export class ImportRowDto {
   fxRate?: number;
 }
 
+export class OwnTransferPairBodyDto {
+  @IsNumber()
+  rowIdx: number;
+
+  @IsString()
+  counterpartId: string;
+}
+
 export class SaveMappingDto {
   @IsString()
   name: string;
@@ -78,6 +86,13 @@ export class BankImportCommitBodyDto {
   @ValidateNested({ each: true })
   @Type(() => ImportRowDto)
   rows: ImportRowDto[];
+
+  // Own-account transfer pairs the user accepted; re-validated server-side.
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => OwnTransferPairBodyDto)
+  transferPairs?: OwnTransferPairBodyDto[];
 
   @IsOptional()
   @ValidateNested()

@@ -64,6 +64,37 @@ export type BankImportPreviewStatus = 'parsed' | 'needs_mapping' | 'needs_picker
 
 export type ExtractionWarning = 'balance_mismatch' | 'no_balance' | 'pages_truncated';
 
+/**
+ * A previewed row that looks like one half of a transfer between two of the
+ * user's own accounts, paired with an already-saved imported row in the other
+ * account. A suggestion only: nothing is merged until the client sends it back
+ * in `BankImportCommitDto.transferPairs`.
+ */
+export interface OwnTransferSuggestion {
+  /** `ImportRow.idx` of the previewed row. */
+  rowIdx: number;
+  counterpart: {
+    id: string;
+    kind: 'expense' | 'income';
+    accountId: string;
+    accountName: string;
+    date: string;
+    description: string | null;
+  };
+  amount: number;
+  currencyCode: string;
+  /** `out`: the previewed row is the money leaving; `in`: it is the money arriving. */
+  direction: 'out' | 'in';
+  confidence: 'high' | 'medium';
+  /** A phrase such as "przelew własny" / "own account" was found. Raises confidence only. */
+  keywordMatch: boolean;
+}
+
+export interface OwnTransferPairDto {
+  rowIdx: number;
+  counterpartId: string;
+}
+
 export interface BankImportPreviewResponse {
   status: BankImportPreviewStatus;
   detectedBankId?: BankParserDescriptor['id'];
@@ -72,6 +103,8 @@ export interface BankImportPreviewResponse {
   skipped?: number;
   parseErrors?: number;
   rows?: ImportRow[];
+  /** Own-account transfer candidates against already-saved rows; absent when there are none. */
+  transferSuggestions?: OwnTransferSuggestion[];
   headers?: string[];
   sampleRows?: string[][];
   headerFingerprint?: string;
@@ -107,6 +140,8 @@ export interface BankImportPreviewResponse {
 
 export interface BankImportCommitDto {
   rows: ImportRow[];
+  /** Pairs the user accepted. Re-validated server-side; an invalid one imports as a normal row. */
+  transferPairs?: OwnTransferPairDto[];
   saveMapping?: { name: string };
   bankId?: BankParserDescriptor['id'];
   headerFingerprint?: string;
@@ -121,6 +156,10 @@ export interface BankImportCommitResponse {
   createdExpenses: number;
   createdIncomes: number;
   createdExchanges: number;
+  /** Own-account transfers created from accepted pairs (instead of an expense plus an income). */
+  createdTransfers?: number;
+  /** Accepted pairs the server refused; their rows were imported as usual. */
+  skippedTransferPairs?: number;
   skippedDuplicates: number;
   parseErrors: number;
   savedMappingId?: string;

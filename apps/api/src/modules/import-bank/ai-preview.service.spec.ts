@@ -68,6 +68,7 @@ function buildService(overrides: {
     aiPreview,
     aiPdf,
     dedup,
+    { findSuggestions: jest.fn().mockResolvedValue([]) } as any, // ownTransfers
   );
   return { service, prisma, signatures, ai, cache, aiPreview };
 }

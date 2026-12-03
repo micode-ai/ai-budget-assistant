@@ -1451,21 +1451,27 @@ model AccountTransfer {
   notes          String?
   countAsIncome  Boolean  @default(false) @map("count_as_income")
   linkedIncomeId String?  @unique @map("linked_income_id")
+  // Set when the transfer was created by pairing two imported statement rows.
+  // Rolling the batch back soft-deletes the transfer and restores `supersededRows`.
+  importBatchId  String?  @map("import_batch_id")
+  supersededRows Json?    @map("superseded_rows")
   isDeleted      Boolean  @default(false) @map("is_deleted")
   syncVersion    Int      @default(0) @map("sync_version")
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
 
   // Relations
-  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  fromAccount  Account @relation("TransfersOut", fields: [fromAccountId], references: [id], onDelete: Cascade)
-  toAccount    Account @relation("TransfersIn", fields: [toAccountId], references: [id], onDelete: Cascade)
-  linkedIncome Income? @relation("TransferLinkedIncome", fields: [linkedIncomeId], references: [id])
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fromAccount  Account      @relation("TransfersOut", fields: [fromAccountId], references: [id], onDelete: Cascade)
+  toAccount    Account      @relation("TransfersIn", fields: [toAccountId], references: [id], onDelete: Cascade)
+  linkedIncome Income?      @relation("TransferLinkedIncome", fields: [linkedIncomeId], references: [id])
+  importBatch  ImportBatch? @relation(fields: [importBatchId], references: [id], onDelete: SetNull)
 
   @@unique([userId, clientId])
   @@index([userId, date(sort: Desc)])
   @@index([fromAccountId])
   @@index([toAccountId])
+  @@index([importBatchId])
   @@map("account_transfers")
 }
 
@@ -2321,6 +2327,7 @@ model ImportBatch {
   expenses          Expense[]
   incomes           Income[]
   currencyExchanges CurrencyExchange[]
+  accountTransfers  AccountTransfer[]
 
   @@index([accountId, importedAt(sort: Desc)])
   @@map("import_batches")
