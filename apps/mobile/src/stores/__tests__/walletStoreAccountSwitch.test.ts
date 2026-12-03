@@ -147,4 +147,25 @@ describe('walletStore across an account switch', () => {
     useWalletStore.getState().reset();
     expect(walletLoadedFor()).toBeNull();
   });
+  // A load started after a write (a transfer, a currency change) while an older load was in flight
+  // must not settle with the older, pre-write figures; a burst still costs at most two loads.
+  it('runs one follow-up load for calls made while a load is in flight', async () => {
+    const loadOnce = jest.spyOn(useWalletStore.getState(), '_loadWalletOnce');
+    let answerFirst!: (v: unknown) => void;
+    getWalletSummary.mockImplementationOnce(() => new Promise((r) => { answerFirst = r; }));
+    const first = useWalletStore.getState().loadWallet();
+    await new Promise((r) => setTimeout(r, 0));
+
+    getWalletSummary.mockResolvedValue({ balances: pln(700) });
+    const second = useWalletStore.getState().loadWallet();
+    const third = useWalletStore.getState().loadWallet();
+    expect(third).toBe(second);
+
+    answerFirst({ balances: pln(500) });
+    await first;
+    await second;
+    expect(useWalletStore.getState().walletSummary).toEqual(pln(700));
+    expect(loadOnce).toHaveBeenCalledTimes(2);
+    loadOnce.mockRestore();
+  });
 });

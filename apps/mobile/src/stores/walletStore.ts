@@ -181,7 +181,7 @@ let _walletAccountId: string | null = null;
 // One loadWallet per account at a time. It is called from the session bootstrap, the
 // dashboard and its focus retry; on web each call is five requests, and concurrent
 // duplicates fed the cold-start burst behind the proxy rate limit (ABA-522).
-let _walletLoadInflight: { accountId: string; promise: Promise<void> } | null = null;
+let _walletLoadInflight: { accountId: string; promise: Promise<void>; followUp?: Promise<void> } | null = null;
 
 /**
  * The account the in-memory wallet was last loaded for (null before any load
@@ -240,10 +240,22 @@ export const useWalletStore = create<WalletState>()(
 
     loadWallet: () => {
       const inflightFor = useAccountStore.getState().currentAccountId;
-      if (inflightFor && _walletLoadInflight?.accountId === inflightFor) return _walletLoadInflight.promise;
+      // A call that arrives while a load is in flight may follow a write (a transfer, a currency change)
+      // that the running load has already read past, so returning that promise could leave pre-write
+      // figures on screen. Coalesce every such call into ONE follow-up load that starts after the
+      // running one settles: a cold-start burst still costs at most two loads, and every caller
+      // gets data read after its call.
+      if (inflightFor && _walletLoadInflight?.accountId === inflightFor) {
+        const running = _walletLoadInflight;
+        running.followUp ??= running.promise.then(
+          () => get().loadWallet(),
+          () => get().loadWallet(),
+        );
+        return running.followUp;
+      }
       const promise = get()._loadWalletOnce();
       if (!inflightFor) return promise;
-      const entry = { accountId: inflightFor, promise };
+      const entry: NonNullable<typeof _walletLoadInflight> = { accountId: inflightFor, promise };
       _walletLoadInflight = entry;
       const clear = () => {
         if (_walletLoadInflight === entry) _walletLoadInflight = null;
