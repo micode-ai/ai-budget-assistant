@@ -42,3 +42,7 @@ Seul le propriétaire du voyage peut l'archiver, depuis l'écran du compte voyag
 ## Notifications
 
 Vous recevrez un rappel lorsqu'un voyage se termine et qu'il est temps de régler les comptes. Vous pouvez désactiver cela dans **Paramètres → Notifications**.
+
+## Récap du voyage
+
+Quand un voyage est terminé, ouvrez **Régler les comptes** et touchez **Partager le récap du voyage**. Vous obtenez une image avec le total dépensé, le coût par personne et par jour, le jour le plus cher et les principales catégories. Elle n'affiche que les totaux du groupe, jamais les dépenses d'une personne.

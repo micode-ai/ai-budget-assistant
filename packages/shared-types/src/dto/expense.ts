@@ -204,6 +204,20 @@ export interface SettleUpResponse {
   pendingTransactions: SettleUpTransaction[];
 }
 
+/** Group-level recap of a finished trip (ended = settling or archived). No per-member data by design. */
+export interface TripRecap {
+  currencyCode: Currency;
+  fxApproximate: boolean;
+  total: number;
+  memberCount: number;
+  dayCount: number;
+  perPerson: number;
+  perPersonPerDay: number;
+  biggestDay: { date: string; amount: number } | null;
+  topCategories: { name: string; amount: number; percent: number }[];
+  expenseCount: number;
+}
+
 export interface SettleUpPayDto {
   fromUserId: string;
   toUserId: string;

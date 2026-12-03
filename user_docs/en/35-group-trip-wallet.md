@@ -42,3 +42,7 @@ Only the trip owner can archive it, from the trip account screen.
 ## Notifications
 
 You'll get a reminder when a trip ends and it's time to settle up. You can turn this off in **Settings → Notifications**.
+
+## Trip recap
+
+Once a trip has ended, open **Settle Up** and tap **Share trip recap**. You get an image with the total spent, the cost per person and per day, the biggest day and the top categories. It shows group totals only, never what any one person spent.

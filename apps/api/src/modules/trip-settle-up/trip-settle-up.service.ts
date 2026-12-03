@@ -8,7 +8,8 @@ import { PrismaService } from '../../database/prisma.service';
 import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
 import { computeBalances, simplifyDebts, round2, ShareInput } from './settle-up-calculator';
 import { getRatesSafe, convertAmount } from '../../common/utils/fx';
-import type { SettleUpResponse, Currency, SettleUpPayResponse } from '@budget/shared-types';
+import { buildTripRecap } from './trip-recap.util';
+import type { TripRecap, SettleUpResponse, Currency, SettleUpPayResponse } from '@budget/shared-types';
 import type { SettleUpPayDto } from './dto';
 
 @Injectable()
@@ -102,6 +103,45 @@ export class TripSettleUpService {
         createdAt: t.createdAt.toISOString(),
       })),
     };
+  }
+
+  /** Group-level recap of an ended (settling/archived) trip, in the trip currency. */
+  async getRecap(accountId: string): Promise<TripRecap> {
+    const account = await this.prisma.account.findUnique({ where: { id: accountId } });
+    if (!account || account.type !== 'trip') {
+      throw new NotFoundException('Trip not found');
+    }
+    if (account.tripStatus !== 'settling' && account.tripStatus !== 'archived') {
+      throw new BadRequestException('The trip recap is available once the trip has ended');
+    }
+    const currencyCode = (account.currencyCode ?? 'USD') as Currency;
+    const rates = await getRatesSafe(this.exchangeRateService, currencyCode);
+
+    const [expenses, memberCount] = await Promise.all([
+      this.prisma.expense.findMany({
+        where: { accountId, isDeleted: false, isPlanned: false },
+        select: {
+          date: true,
+          amount: true,
+          currencyCode: true,
+          category: { select: { name: true } },
+        },
+      }),
+      this.prisma.accountMember.count({ where: { accountId } }),
+    ]);
+
+    return buildTripRecap({
+      rows: expenses.map((e: any) => ({
+        date: e.date,
+        amount: convertAmount(Number(e.amount), e.currencyCode, currencyCode, rates),
+        categoryName: e.category?.name ?? null,
+      })),
+      memberCount,
+      currencyCode,
+      fxApproximate: false,
+      tripStartDate: account.tripStartDate,
+      tripEndDate: account.tripEndDate,
+    });
   }
 
   async createPayment(

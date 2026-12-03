@@ -17,6 +17,7 @@ import { useTripStore } from '@/stores/tripStore';
 import { useAuthStore } from '@/stores/authStore';
 import { useAccountStore } from '@/stores/accountStore';
 import { useExchangeRateStore, convertAmount } from '@/stores/exchangeRateStore';
+import { TripRecapEntry } from '@/components/trip/TripRecapEntry';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { formatCurrency } from '@budget/shared-utils';
 import type { SuggestedTransfer, SettleUpTransaction } from '@budget/shared-types';
@@ -186,13 +187,16 @@ export default function SettleUpScreen() {
           <Ionicons name="checkmark-circle-outline" size={64} color={theme.colors.success} />
           <Text style={styles.emptyTitle}>{t('trip.allSettled')}</Text>
           <Text style={styles.emptySubtitle}>{t('trip.allSettledHint')}</Text>
+          <TripRecapEntry accountId={accountId!} />
         </View>
       </SafeAreaView>
     );
   }
 
-  const ListHeaderComponent = () =>
-    balances.length > 0 ? (
+  const ListHeaderComponent = () => (
+    <>
+      <TripRecapEntry accountId={accountId!} />
+      {balances.length > 0 ? (
       <View style={styles.balancesCard}>
         <Text style={styles.sectionTitle}>{t('trip.balances')}</Text>
         {balances.map((b) => {
@@ -219,7 +223,9 @@ export default function SettleUpScreen() {
           {t('trip.suggestedTransfers')}
         </Text>
       </View>
-    ) : null;
+      ) : null}
+    </>
+  );
 
   const renderItem = ({ item }: { item: SuggestedTransfer }) => {
     const key = transferKey(item);

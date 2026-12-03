@@ -21,6 +21,12 @@ export class TripSettleUpController {
     return this.tripSettleUpService.getBalances(req.accountId);
   }
 
+  // Group-level recap (no per-member amounts). accountId from the guard, never the :id param.
+  @Get('recap')
+  async getRecap(@Req() req: AuthenticatedRequest) {
+    return this.tripSettleUpService.getRecap(req.accountId);
+  }
+
   // Same convention as getBalances above: accountId always comes from
   // req.accountId (guard-validated), never from the untrusted :id URL param —
   // see Task 10's IDOR fix note at the top of this file.

@@ -42,3 +42,7 @@ Só o proprietário da viagem pode arquivá-la, na tela da conta de viagem.
 ## Notificações
 
 Você recebe um lembrete quando uma viagem termina e chega a hora de acertar as contas. Você pode desativá-lo em **Configurações → Notificações**.
+
+## Resumo da viagem
+
+Quando uma viagem termina, abra **Acertar contas** e toque em **Compartilhar resumo da viagem**. Você recebe uma imagem com o total gasto, o custo por pessoa e por dia, o dia mais caro e as principais categorias. Mostra apenas totais do grupo, nunca o que cada pessoa gastou.

@@ -4727,6 +4727,10 @@ Only the trip owner can archive it, from the trip account screen.
 ## Notifications
 
 You'll get a reminder when a trip ends and it's time to settle up. You can turn this off in **Settings → Notifications**.
+
+## Trip recap
+
+Once a trip has ended, open **Settle Up** and tap **Share trip recap**. You get an image with the total spent, the cost per person and per day, the biggest day and the top categories. It shows group totals only, never what any one person spent.
 `,
     },
     {
@@ -10434,6 +10438,10 @@ OCR иногда неверно читает цену, выдумывает ст
 ## Уведомления
 
 Вы получите напоминание, когда поездка закончится и придёт время рассчитаться. Это можно отключить в **Настройки → Уведомления**.
+
+## Итоги поездки
+
+Когда поездка завершена, откройте **Рассчитаться** и нажмите **Поделиться итогами поездки**. Вы получите картинку с общей суммой, расходами на человека и на день, самым дорогим днём и главными категориями. Показаны только итоги по группе, никогда траты отдельного человека.
 `,
     },
     {
@@ -16111,6 +16119,10 @@ OCR іноді неправильно читає ціну, вигадує ряд
 ## Сповіщення
 
 Ви отримаєте нагадування, коли подорож завершиться і настане час розрахуватися. Це можна вимкнути в **Налаштування → Сповіщення**.
+
+## Підсумки поїздки
+
+Коли поїздку завершено, відкрийте **Розрахуватися** і натисніть **Поділитися підсумками поїздки**. Ви отримаєте картинку із загальною сумою, витратами на людину і на день, найдорожчим днем та головними категоріями. Показано лише підсумки по групі, ніколи витрати окремої людини.
 `,
     },
     {
@@ -21773,6 +21785,10 @@ Tylko właściciel podróży może ją zarchiwizować — z ekranu konta podró�
 ## Powiadomienia
 
 Otrzymasz przypomnienie, gdy podróż się zakończy i czas będzie się rozliczyć. Możesz je wyłączyć w **Ustawienia → Powiadomienia**.
+
+## Podsumowanie wyjazdu
+
+Gdy wyjazd się zakończy, otwórz **Rozliczenie** i dotknij **Udostępnij podsumowanie wyjazdu**. Dostaniesz obraz z łączną kwotą, kosztem na osobę i na dzień, najdroższym dniem i głównymi kategoriami. Pokazuje tylko sumy grupy, nigdy wydatków pojedynczej osoby.
 `,
     },
     {
@@ -27410,6 +27426,10 @@ Nur der Reisebesitzer kann sie archivieren — über den Reisekonto-Bildschirm.
 ## Benachrichtigungen
 
 Du erhältst eine Erinnerung, wenn eine Reise endet und es Zeit zum Abrechnen ist. Du kannst dies unter **Einstellungen → Benachrichtigungen** deaktivieren.
+
+## Reise-Rückblick
+
+Sobald eine Reise beendet ist, öffne **Abrechnen** und tippe auf **Reise-Rückblick teilen**. Du erhältst ein Bild mit Gesamtausgaben, Kosten pro Person und Tag, dem teuersten Tag und den wichtigsten Kategorien. Es zeigt nur Gruppensummen, nie die Ausgaben einzelner Personen.
 `,
     },
     {
@@ -33036,6 +33056,10 @@ Solo el propietario del viaje puede archivarlo, desde la pantalla de la cuenta d
 ## Notificaciones
 
 Recibirás un recordatorio cuando un viaje termine y sea hora de liquidar cuentas. Puedes desactivarlo en **Ajustes → Notificaciones**.
+
+## Resumen del viaje
+
+Cuando un viaje termina, abre **Liquidar** y toca **Compartir resumen del viaje**. Obtienes una imagen con el gasto total, el coste por persona y por día, el día más caro y las categorías principales. Muestra solo totales del grupo, nunca lo que gastó cada persona.
 `,
     },
     {
@@ -38660,6 +38684,10 @@ Seul le propriétaire du voyage peut l'archiver, depuis l'écran du compte voyag
 ## Notifications
 
 Vous recevrez un rappel lorsqu'un voyage se termine et qu'il est temps de régler les comptes. Vous pouvez désactiver cela dans **Paramètres → Notifications**.
+
+## Récap du voyage
+
+Quand un voyage est terminé, ouvrez **Régler les comptes** et touchez **Partager le récap du voyage**. Vous obtenez une image avec le total dépensé, le coût par personne et par jour, le jour le plus cher et les principales catégories. Elle n'affiche que les totaux du groupe, jamais les dépenses d'une personne.
 `,
     },
     {
@@ -44248,6 +44276,10 @@ OCR часам няправільна чытае цану, выдумляе ра
 ## Апавяшчэнні
 
 Вы атрымаеце напамінак, калі паездка завершыцца і настане час разлічыцца. Гэта можна выключыць у **Налады → Апавяшчэнні**.
+
+## Вынікі паездкі
+
+Калі паездка завершана, адкрыйце **Разлічыцца** і націсніце **Падзяліцца вынікамі паездкі**. Вы атрымаеце малюнак з агульнай сумай, выдаткамі на чалавека і на дзень, самым дарагім днём і галоўнымі катэгорыямі. Паказаны толькі вынікі па групе, ніколі выдаткі асобнага чалавека.
 `,
     },
     {
@@ -49962,6 +49994,10 @@ Alleen de eigenaar van de reis kan deze archiveren, vanaf het reisaccountscherm.
 ## Meldingen
 
 Je krijgt een herinnering wanneer een reis eindigt en het tijd is om af te rekenen. Je kunt dit uitschakelen bij **Instellingen → Meldingen**.
+
+## Reisoverzicht
+
+Is een reis afgelopen, open dan **Afrekenen** en tik op **Reisoverzicht delen**. Je krijgt een afbeelding met het totaal, de kosten per persoon en per dag, de duurste dag en de belangrijkste categorieën. Alleen groepstotalen, nooit wat één persoon uitgaf.
 `,
     },
     {
@@ -55703,6 +55739,10 @@ Só o proprietário da viagem pode arquivá-la, a partir do ecrã da conta de vi
 ## Notificações
 
 Recebe um lembrete quando uma viagem termina e chega a hora de acertar contas. Pode desativá-lo em **Definições → Notificações**.
+
+## Resumo da viagem
+
+Quando uma viagem termina, abra **Acertar as contas** e toque em **Partilhar resumo da viagem**. Obtém uma imagem com o total gasto, o custo por pessoa e por dia, o dia mais caro e as principais categorias. Mostra apenas totais do grupo, nunca o que cada pessoa gastou.
 `,
     },
     {
@@ -61444,6 +61484,10 @@ Só o proprietário da viagem pode arquivá-la, na tela da conta de viagem.
 ## Notificações
 
 Você recebe um lembrete quando uma viagem termina e chega a hora de acertar as contas. Você pode desativá-lo em **Configurações → Notificações**.
+
+## Resumo da viagem
+
+Quando uma viagem termina, abra **Acertar contas** e toque em **Compartilhar resumo da viagem**. Você recebe uma imagem com o total gasto, o custo por pessoa e por dia, o dia mais caro e as principais categorias. Mostra apenas totais do grupo, nunca o que cada pessoa gastou.
 `,
     },
     {

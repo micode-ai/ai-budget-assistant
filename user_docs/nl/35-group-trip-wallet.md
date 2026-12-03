@@ -42,3 +42,7 @@ Alleen de eigenaar van de reis kan deze archiveren, vanaf het reisaccountscherm.
 ## Meldingen
 
 Je krijgt een herinnering wanneer een reis eindigt en het tijd is om af te rekenen. Je kunt dit uitschakelen bij **Instellingen → Meldingen**.
+
+## Reisoverzicht
+
+Is een reis afgelopen, open dan **Afrekenen** en tik op **Reisoverzicht delen**. Je krijgt een afbeelding met het totaal, de kosten per persoon en per dag, de duurste dag en de belangrijkste categorieën. Alleen groepstotalen, nooit wat één persoon uitgaf.

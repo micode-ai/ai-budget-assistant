@@ -42,3 +42,7 @@ Tylko właściciel podróży może ją zarchiwizować — z ekranu konta podró�
 ## Powiadomienia
 
 Otrzymasz przypomnienie, gdy podróż się zakończy i czas będzie się rozliczyć. Możesz je wyłączyć w **Ustawienia → Powiadomienia**.
+
+## Podsumowanie wyjazdu
+
+Gdy wyjazd się zakończy, otwórz **Rozliczenie** i dotknij **Udostępnij podsumowanie wyjazdu**. Dostaniesz obraz z łączną kwotą, kosztem na osobę i na dzień, najdroższym dniem i głównymi kategoriami. Pokazuje tylko sumy grupy, nigdy wydatków pojedynczej osoby.

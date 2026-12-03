@@ -42,3 +42,7 @@ Nur der Reisebesitzer kann sie archivieren — über den Reisekonto-Bildschirm.
 ## Benachrichtigungen
 
 Du erhältst eine Erinnerung, wenn eine Reise endet und es Zeit zum Abrechnen ist. Du kannst dies unter **Einstellungen → Benachrichtigungen** deaktivieren.
+
+## Reise-Rückblick
+
+Sobald eine Reise beendet ist, öffne **Abrechnen** und tippe auf **Reise-Rückblick teilen**. Du erhältst ein Bild mit Gesamtausgaben, Kosten pro Person und Tag, dem teuersten Tag und den wichtigsten Kategorien. Es zeigt nur Gruppensummen, nie die Ausgaben einzelner Personen.

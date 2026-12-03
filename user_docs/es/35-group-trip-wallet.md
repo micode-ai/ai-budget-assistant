@@ -42,3 +42,7 @@ Solo el propietario del viaje puede archivarlo, desde la pantalla de la cuenta d
 ## Notificaciones
 
 Recibirás un recordatorio cuando un viaje termine y sea hora de liquidar cuentas. Puedes desactivarlo en **Ajustes → Notificaciones**.
+
+## Resumen del viaje
+
+Cuando un viaje termina, abre **Liquidar** y toca **Compartir resumen del viaje**. Obtienes una imagen con el gasto total, el coste por persona y por día, el día más caro y las categorías principales. Muestra solo totales del grupo, nunca lo que gastó cada persona.

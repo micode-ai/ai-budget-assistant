@@ -1,6 +1,7 @@
 import type {
   Account,
   SettleUpResponse,
+  TripRecap,
   SettleUpPayDto,
   SettleUpPayResponse,
   SettleUpTransaction,
@@ -11,6 +12,10 @@ import { httpClient } from './http-client';
 export const tripApi = {
   getSettleUp(accountId: string) {
     return httpClient.request<SettleUpResponse>(`/accounts/${accountId}/settle-up`);
+  },
+
+  getRecap(accountId: string) {
+    return httpClient.request<TripRecap>(`/accounts/${accountId}/settle-up/recap`);
   },
 
   payDebt(accountId: string, dto: SettleUpPayDto) {

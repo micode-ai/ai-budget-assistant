@@ -293,6 +293,7 @@ the section you came for — it states what must not break and why. A missing se
 
 ### Trips
 - [trip-wallet](features/trip-wallet.md) — the trip account type, multi-way splitting, settle-up
+- [trip-recap](features/trip-recap.md) — the shareable recap image of an ended trip wallet
 
 ### Instrumentation
 - [web-telemetry](features/web-telemetry.md) — first-party product analytics for the web build and the native app, with a "Share usage statistics" opt-out
