@@ -8,6 +8,60 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.50.0 - 2026-12-03
+
+**Plan before you spend**
+
+- Wishlist with a waiting period: add something you want with its price, pick a wait (24 hours,
+  7 days, 30 days or your own), and decide again when the wait ends — buy it or drop it. Each wish
+  shows whether it fits today's safe-to-spend amount, and dropped wishes add up under "Saved by
+  waiting". Open it from Analytics → Wishlist (ABA-903).
+- Instalment plans (Klarna, PayPo, 0% store plans): add a plan on Debts & Loans, see what is left
+  and what is due in the next 30 days, and pay the next instalment with one tap — it is booked as
+  an expense. A reminder arrives before each payment (ABA-914).
+
+**Shared accounts and trips**
+
+- Comments on transactions: in a shared or trip account, open a transaction and ask "what was
+  this?" in its comment thread. The person who added it gets a notification, and the list shows a
+  comment count (ABA-917).
+- An ended trip gets a shareable recap card with what the trip cost (ABA-901), and a new trip can
+  start from a budget suggested by your past trips (ABA-912).
+
+**Imports, categories, subscriptions**
+
+- Bank statement import spots transfers between your own accounts and saves them as one transfer
+  instead of an expense plus an income (ABA-902).
+- Merge a category into another: its transactions, budget limits and rules move over and the
+  duplicate is deleted. Deleting a category that still has transactions now offers this instead of
+  a dead end (ABA-915).
+- "Cancel or manage" on a tracked subscription opens the service's own cancel page for 36 popular
+  services, and asks afterwards whether you cancelled (ABA-916).
+
+**Analytics, receipts, chat**
+
+- Weekday spending shows the average per day and the heaviest day's share, and a new Habits card
+  shows what repeated small purchases add up to in a year (ABA-913, ABA-918).
+- Export the receipts you filtered in the Receipts section as one ZIP with an index (ABA-911); a
+  PDF receipt now shows its whole page on the expense screen (ABA-905).
+- Pin questions you ask the assistant often and re-ask them with one tap (ABA-908).
+
+**Look and speed**
+
+- Text is easier to read: every theme and accent colour now meets the WCAG AA contrast level, the
+  dark theme uses dark ink on bright buttons, and all text is drawn in the app's Montserrat font
+  (ABA-893–ABA-899).
+- Faster start and lighter screens: the app does less work on launch and redraws the dashboard
+  less often; the web version loads a much smaller bundle (ABA-904, ABA-906, ABA-907, ABA-909,
+  ABA-910).
+
+**Under the hood**
+
+- claude.ai can now connect to your data through the read-only connector (ABA-891); website
+  articles and help updates (ABA-887–ABA-890, ABA-892); shared bot receipt code (ABA-900).
+
+---
+
 ## 1.49.1 - 2026-12-02
 
 **Receipts and expenses**
