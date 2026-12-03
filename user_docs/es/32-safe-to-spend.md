@@ -46,6 +46,19 @@ Respuestas posibles:
 - **Sí, pero retrasa un objetivo** — asequible, pero tu objetivo de ahorro "X" se retrasa aproximadamente N días.
 - **Espera hasta el día de cobro** — asequible después de que llegue tu próximo ingreso esperado (se muestra la fecha sugerida).
 
+## Lista de deseos con tiempo de espera
+
+¿Quieres algo pero no estás seguro? Ponlo en la **Lista de deseos** y date tiempo antes de comprar. Se abre en la pestaña **Análisis**, en la fila de herramientas junto al Simulador de escenarios.
+
+1. Toca **Añadir deseo** e introduce qué quieres, su precio y la moneda.
+2. Elige una espera: **24 horas**, **7 días**, **30 días** o **Personalizada** (1–365 días) y toca **Empezar la espera**.
+3. Mientras espera, el elemento muestra el tiempo restante y una nota neutral del motor de Gasto seguro, por ejemplo «Cabe en lo que puedes gastar hoy con seguridad» o «Es más de lo que queda este mes». La nota solo informa; la decisión es tuya.
+4. Cuando termina la espera recibes una notificación y el elemento pasa a **Listo para decidir**. Toca **Comprar** para abrir el formulario de gasto habitual ya rellenado (no se registra nada hasta que lo guardes), o **Descartar** si ya no lo quieres.
+
+**Ahorrado por esperar** suma los precios de lo que descartaste, por separado para cada moneda. Es una estimación —quizá nunca lo habrías comprado—, no dinero que se haya movido a ningún sitio. **Eliminar** quita un deseo sin contarlo.
+
+La lista de deseos es personal: en una cuenta compartida los demás miembros no ven tus deseos. Los lectores no pueden añadir ni cambiar deseos.
+
 ## Captura automática Android
 
 En Android, la app puede crear automáticamente un gasto a partir de las notificaciones push de tu banco — para que no te pierdas ninguna transacción aunque no estés en la app.

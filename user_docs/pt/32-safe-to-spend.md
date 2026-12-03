@@ -46,6 +46,19 @@ Respostas possíveis:
 - **Sim, mas atrasa um objetivo** — é comportável, mas o seu objetivo de poupança «X» atrasa cerca de N dias.
 - **Espere pelo dia de pagamento** — passa a ser comportável depois de chegar a próxima receita esperada (é mostrada a data sugerida).
 
+## Lista de desejos com tempo de espera
+
+Quer alguma coisa mas não tem a certeza? Ponha-a na **Lista de desejos** e dê-se tempo antes de comprar. Abre-se no separador **Análise**, na fila de ferramentas ao lado do Simulador de cenários.
+
+1. Toque em **Adicionar desejo** e introduza o que quer, o preço e a moeda.
+2. Escolha uma espera: **24 horas**, **7 dias**, **30 dias** ou **Personalizada** (1–365 dias) e toque em **Começar a espera**.
+3. Durante a espera, o item mostra o tempo que falta e uma nota neutra do cálculo Disponível para gastar — por exemplo «Cabe no que pode gastar hoje com segurança» ou «É mais do que resta este mês». A nota apenas informa; a decisão é sua.
+4. Quando a espera termina, recebe uma notificação e o item passa para **Pronto para decidir**. Toque em **Comprar** para abrir o formulário de despesa habitual já preenchido (nada é registado até o guardar), ou em **Desistir** se já não o quiser.
+
+**Poupado por esperar** soma os preços das coisas de que desistiu, separadamente para cada moeda. É uma estimativa — talvez nunca as comprasse — e não dinheiro que tenha sido realmente movido. **Eliminar** remove um desejo sem o contar.
+
+A lista de desejos é pessoal: numa conta partilhada os outros membros não veem os seus desejos. Os leitores não podem adicionar nem alterar desejos.
+
 ## Captura automática no Android
 
 No Android, a aplicação pode criar automaticamente uma despesa a partir das notificações push do seu banco — para nunca perder uma transação, mesmo quando não está a usar a aplicação.

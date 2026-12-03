@@ -46,6 +46,19 @@ Możliwe odpowiedzi:
 - **Tak, ale opóźnia cel** — dostępne, ale cel oszczędnościowy „X" przesuwa się o około N dni.
 - **Poczekaj do wypłaty** — dostępne po nadejściu następnego oczekiwanego przychodu (sugerowana data jest wyświetlana).
 
+## Lista życzeń z czasem oczekiwania
+
+Chcesz coś kupić, ale nie masz pewności? Dodaj to do **Listy życzeń** i daj sobie czas przed zakupem. Otworzysz ją na karcie **Analityka**, w rzędzie narzędzi obok Symulatora scenariuszy.
+
+1. Stuknij **Dodaj życzenie**, wpisz, czego chcesz, cenę i walutę.
+2. Wybierz czas oczekiwania: **24 godziny**, **7 dni**, **30 dni** albo **Własny** (1–365 dni), a potem stuknij **Zacznij czekać**.
+3. W trakcie oczekiwania pozycja pokazuje, ile czasu zostało, oraz neutralną uwagę z mechanizmu Bezpiecznych wydatków — na przykład „Mieści się w dzisiejszej bezpiecznej kwocie” albo „Więcej niż zostało w tym miesiącu”. Uwaga tylko informuje; decyzja należy do Ciebie.
+4. Gdy czas minie, dostaniesz powiadomienie, a pozycja trafi do sekcji **Do decyzji**. Stuknij **Kup**, aby otworzyć zwykły formularz wydatku z wypełnionymi polami (nic nie zostanie zapisane, dopóki go nie zapiszesz), albo **Zrezygnuj**, jeśli już tego nie chcesz.
+
+**Zaoszczędzone dzięki czekaniu** sumuje ceny rzeczy, z których zrezygnowano, osobno dla każdej waluty. To szacunek — być może i tak byś ich nie kupił — a nie pieniądze, które gdzieś faktycznie przeniesiono. **Usuń** kasuje życzenie bez liczenia go.
+
+Lista życzeń jest osobista: na wspólnym koncie inni członkowie nie widzą Twoich życzeń. Obserwatorzy nie mogą dodawać ani zmieniać życzeń.
+
 ## Automatyczne przechwytywanie Android
 
 Na Androidzie aplikacja może automatycznie tworzyć wydatek z powiadomień push Twojego banku — dzięki temu nie przegapisz żadnej transakcji, nawet gdy nie jesteś w aplikacji.

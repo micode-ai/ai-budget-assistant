@@ -46,6 +46,19 @@ Mögliche Antworten:
 - **Ja, aber verzögert ein Ziel** — leistbar, aber dein Sparziel „X" verschiebt sich um ca. N Tage.
 - **Warte bis zum Zahltag** — leistbar nach dem nächsten erwarteten Einkommenseingang (das vorgeschlagene Datum wird angezeigt).
 
+## Wunschliste mit Wartezeit
+
+Du willst etwas, bist dir aber nicht sicher? Setz es auf die **Wunschliste** und gib dir Zeit vor dem Kauf. Du öffnest sie im Tab **Analysen**, in der Reihe der Werkzeuge neben dem Szenario-Simulator.
+
+1. Tippe auf **Wunsch hinzufügen** und gib ein, was du willst, den Preis und die Währung.
+2. Wähle eine Wartezeit: **24 Stunden**, **7 Tage**, **30 Tage** oder **Eigene** (1–365 Tage), dann tippe auf **Wartezeit starten**.
+3. Während der Wartezeit zeigt der Eintrag die verbleibende Zeit und einen neutralen Hinweis aus der Sicher-ausgeben-Berechnung — zum Beispiel „Passt in den heute sicher verfügbaren Betrag“ oder „Mehr, als für diesen Monat übrig ist“. Der Hinweis informiert nur; die Entscheidung bleibt bei dir.
+4. Ist die Wartezeit vorbei, bekommst du eine Benachrichtigung und der Eintrag wandert zu **Bereit zur Entscheidung**. Tippe auf **Kaufen**, um das übliche Ausgabenformular vorausgefüllt zu öffnen (gespeichert wird erst, wenn du es speicherst), oder auf **Streichen**, wenn du es nicht mehr willst.
+
+**Durch Warten gespart** addiert die Preise der gestrichenen Dinge, getrennt nach Währung. Das ist eine Schätzung — vielleicht hättest du sie ohnehin nicht gekauft — und kein Geld, das tatsächlich irgendwohin bewegt wurde. **Löschen** entfernt einen Wunsch, ohne ihn zu zählen.
+
+Die Wunschliste ist persönlich: In einem gemeinsamen Konto sehen die anderen Mitglieder deine Wünsche nicht. Betrachter können keine Wünsche hinzufügen oder ändern.
+
 ## Android-Auto-Erfassung
 
 Auf Android kann die App automatisch eine Ausgabe aus den Push-Benachrichtigungen deiner Bank erstellen — damit du keine Transaktion verpasst, auch wenn du gerade nicht in der App bist.

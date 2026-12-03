@@ -46,6 +46,19 @@ Réponses possibles :
 - **Oui, mais retarde un objectif** — abordable, mais votre objectif d'épargne « X » est décalé d'environ N jours.
 - **Attendez le jour de paie** — abordable après l'arrivée de vos prochains revenus attendus (la date suggérée est affichée).
 
+## Liste d’envies avec délai d’attente
+
+Vous avez envie de quelque chose sans en être sûr ? Mettez-le dans la **Liste d’envies** et laissez-vous du temps avant d’acheter. Elle s’ouvre depuis l’onglet **Analyses**, dans la rangée d’outils à côté du Simulateur de scénarios.
+
+1. Touchez **Ajouter une envie**, saisissez ce que vous voulez, son prix et la devise.
+2. Choisissez un délai : **24 heures**, **7 jours**, **30 jours** ou **Personnalisée** (1 à 365 jours), puis touchez **Lancer l’attente**.
+3. Pendant l’attente, l’élément affiche le temps restant et une remarque neutre issue du calcul Dépense sûre — par exemple « Tient dans ce que vous pouvez dépenser aujourd’hui sans risque » ou « Plus que ce qui reste ce mois-ci ». La remarque informe ; la décision vous appartient.
+4. À la fin de l’attente, vous recevez une notification et l’élément passe dans **Prêt à décider**. Touchez **Acheter** pour ouvrir le formulaire de dépense habituel prérempli (rien n’est enregistré tant que vous ne l’avez pas enregistré), ou **Renoncer** si vous n’en voulez plus.
+
+**Économisé en attendant** additionne les prix des choses auxquelles vous avez renoncé, séparément pour chaque devise. C’est une estimation — vous ne les auriez peut-être jamais achetées — et non de l’argent réellement déplacé. **Supprimer** retire une envie sans la compter.
+
+La liste d’envies est personnelle : dans un compte partagé, les autres membres ne voient pas vos envies. Les lecteurs ne peuvent pas ajouter ni modifier d’envies.
+
 ## Capture automatique Android
 
 Sur Android, l'application peut créer automatiquement une dépense à partir des notifications push de votre banque — pour ne manquer aucune transaction même lorsque vous n'êtes pas dans l'application.

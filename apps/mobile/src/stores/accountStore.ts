@@ -33,6 +33,7 @@ import { useProjectStore } from './projectStore';
 import { useChatStore } from './chatStore';
 import { useChildStore } from './childStore';
 import { useInstallmentStore } from './installmentStore';
+import { useWishlistStore } from './wishlistStore';
 import { useShoppingListTemplateStore } from './shoppingListTemplateStore';
 // Circular by design, like the stores above it: nothing here is
 // dereferenced at module scope, only inside `clearAccountScopedCaches`.
@@ -161,6 +162,8 @@ function clearAccountScopedCaches() {
   useChildStore.getState().reset();
   // Instalment plans belong to an account (ABA-914).
   useInstallmentStore.getState().reset();
+  // Wishlist (ABA-903): a personal list, but stored per account.
+  useWishlistStore.getState().reset();
 }
 
 /**

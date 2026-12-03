@@ -46,6 +46,19 @@ Possible answers:
 - **Yes, but delays a goal** — affordable, but your savings goal "X" slips by approximately N days.
 - **Wait until payday** — affordable after your next expected income arrives (the suggested date is shown).
 
+## Wishlist with a waiting period
+
+Want something but not sure? Put it on the **Wishlist** and give yourself time before buying. Open it from the **Analytics** tab, in the row of tools next to the Scenario Simulator.
+
+1. Tap **Add a wish**, enter what you want, its price and currency.
+2. Choose a wait: **24 hours**, **7 days**, **30 days**, or **Custom** (1–365 days), then tap **Start the wait**.
+3. While it waits, the item shows the time left and a neutral note from the Safe to Spend engine — for example "Fits within today's safe-to-spend amount" or "More than what is left this month". The note informs; the decision stays yours.
+4. When the wait is over you get a notification, and the item moves to **Ready to decide**. Tap **Buy** to open the usual expense form already filled in (nothing is recorded until you save it), or **Drop** if you no longer want it.
+
+**Saved by waiting** adds up the prices of the things you dropped, separately for each currency. It is an estimate — you might never have bought them — not money that was actually moved anywhere. **Delete** removes a wish without counting it.
+
+The wishlist is personal: in a shared account the other members do not see your wishes. Viewers cannot add or change wishes.
+
 ## Android auto-capture
 
 On Android, the app can automatically create an expense from your bank's push notifications — so you never miss a transaction even when you're away from the app.

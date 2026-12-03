@@ -15,7 +15,7 @@ export interface DiscoveryItem {
 
 /**
  * The Analytics tab's "discover" entries — Spending Story, Scenario Simulator,
- * yearly and monthly Wrapped, Real Salary — as ONE list. The desktop
+ * yearly and monthly Wrapped, Net worth, Wishlist, Real Salary — as ONE list. The desktop
  * `DiscoveryRow` lays them out as a card row, the phone `DiscoveryStrip` as a
  * horizontal strip; neither hardcodes its own copy, so an entry added here
  * reaches both layouts.
@@ -57,6 +57,14 @@ export function discoveryItems(selectedYear: number, onOpenStory: () => void, ac
       titleKey: 'netWorth.title',
       subtitleKey: 'netWorth.entrySub',
       onPress: () => router.push('/net-worth'),
+    },
+    {
+      // Wishlist with a cooling-off timer (ABA-903): a planning tool beside the simulator.
+      key: 'wishlist',
+      icon: 'hourglass-outline',
+      titleKey: 'wishlist.title',
+      subtitleKey: 'wishlist.entrySub',
+      onPress: () => router.push('/wishlist'),
     },
     {
       key: 'real-salary',

@@ -75,5 +75,11 @@ describe('WishlistService', () => {
     expect(n).toBe(1);
     expect(notifications.sendToUser).toHaveBeenCalledTimes(1);
     expect(notifications.sendToUser.mock.calls[0][0]).toBe('u1');
+    // The list is per account: the push carries the item's account so the tap can switch to it.
+    expect(notifications.sendToUser.mock.calls[0][3]).toEqual({
+      type: 'wishlist_ready',
+      wishlistItemId: 'w1',
+      accountId: 'a1',
+    });
   });
 });

@@ -174,6 +174,20 @@ export function handleNotificationResponse(
     case 'inflation_shield':
       router.push('/inflation-shield' as any);
       break;
+    case 'wishlist_ready': {
+      // ABA-903: a cooling-off wait ended. The list is stored per account, so switch to the
+      // item's account first (as chat_mention does) — otherwise the ready item is not on the
+      // list that opens. Pushes sent before `accountId` was added open the current account's list.
+      const accountId = data.accountId ? String(data.accountId) : undefined;
+      if (accountId) {
+        const accountStore = useAccountStore.getState();
+        if (accountStore.currentAccountId !== accountId && accountStore.accounts.some((a) => a.id === accountId)) {
+          accountStore.switchAccount(accountId);
+        }
+      }
+      router.push('/wishlist' as any);
+      break;
+    }
     case 'leaflet_promo': {
       // Gazetka match community push: opens the leaflet screen on its idle state (the account's
       // active leaflets), never the photo gallery: `from=push`, R14. The open is reported with the

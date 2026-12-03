@@ -46,6 +46,19 @@ Respostas possíveis:
 - **Sim, mas atrasa uma meta** — dá para pagar, mas sua meta de economia “X” atrasa cerca de N dias.
 - **Espere o dia do pagamento** — dá para pagar depois que a próxima receita esperada entrar (a data sugerida é exibida).
 
+## Lista de desejos com tempo de espera
+
+Quer alguma coisa mas não tem certeza? Coloque na **Lista de desejos** e dê um tempo antes de comprar. Ela abre na aba **Análises**, na fileira de ferramentas ao lado do Simulador de cenários.
+
+1. Toque em **Adicionar desejo** e digite o que você quer, o preço e a moeda.
+2. Escolha uma espera: **24 horas**, **7 dias**, **30 dias** ou **Personalizada** (1–365 dias) e toque em **Começar a espera**.
+3. Enquanto espera, o item mostra o tempo que falta e uma observação neutra do cálculo Livre para gastar — por exemplo "Cabe no que você pode gastar hoje com segurança" ou "É mais do que sobra neste mês". A observação só informa; a decisão é sua.
+4. Quando a espera acaba, você recebe uma notificação e o item vai para **Pronto para decidir**. Toque em **Comprar** para abrir o formulário de despesa de sempre já preenchido (nada é registrado até você salvar), ou em **Desistir** se não quiser mais.
+
+**Economizado esperando** soma os preços das coisas de que você desistiu, separado por moeda. É uma estimativa — talvez você nunca as comprasse — e não dinheiro que foi realmente movido. **Excluir** remove um desejo sem contar.
+
+A lista de desejos é pessoal: numa conta compartilhada os outros membros não veem seus desejos. Leitores não podem adicionar nem alterar desejos.
+
 ## Captura automática no Android
 
 No Android, o app pode criar automaticamente uma despesa a partir das notificações push do seu banco — assim você nunca perde uma transação, mesmo quando não está usando o app.

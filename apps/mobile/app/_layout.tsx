@@ -1089,6 +1089,13 @@ function RootNavigator() {
           }}
         />
         <Stack.Screen
+          name="wishlist"
+          options={{
+            headerShown: true,
+            title: t('wishlist.title'),
+          }}
+        />
+        <Stack.Screen
           name="scenario-simulator"
           options={{
             headerShown: true,

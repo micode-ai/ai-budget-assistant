@@ -163,7 +163,7 @@ export class WishlistService {
             row.userId,
             (lang) => wishlistTitle(lang),
             (lang) => wishlistBody(lang, row.name, price),
-            { type: 'wishlist_ready', wishlistItemId: row.id },
+            { type: 'wishlist_ready', wishlistItemId: row.id, accountId: row.accountId },
           )
           .catch(logFireAndForget(this.logger, 'WishlistService.pushReady'));
         notified++;

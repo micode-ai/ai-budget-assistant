@@ -32,6 +32,7 @@ import { router } from 'expo-router';
 import { handleNotificationResponse } from '../notifications';
 import { resolveExpenseIdForParticipant } from '@/stores/receiptSplitParticipantIndex';
 import { api } from '../api';
+import { useAccountStore } from '@/stores/accountStore';
 
 const push = router.push as jest.Mock;
 const resolveExpenseId = resolveExpenseIdForParticipant as jest.Mock;
@@ -131,6 +132,31 @@ describe('handleNotificationResponse — activation_nudge (ABA-737)', () => {
   it('opens the receipt scanner, the entry new users are steered to', () => {
     handleNotificationResponse(notificationResponse({ type: 'activation_nudge' }));
     expect(push).toHaveBeenCalledWith('/expense/receipt');
+  });
+});
+
+describe('handleNotificationResponse — wishlist_ready (ABA-903)', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('opens the wishlist, where the item waits under "Ready to decide"', () => {
+    handleNotificationResponse(notificationResponse({ type: 'wishlist_ready', wishlistItemId: 'w1' }));
+    expect(push).toHaveBeenCalledWith('/wishlist');
+  });
+
+  it("switches to the item's account first when it is another of the user's accounts", () => {
+    const switchAccount = jest.fn();
+    (useAccountStore.getState as jest.Mock).mockReturnValueOnce({
+      currentAccountId: 'acc-1',
+      accounts: [{ id: 'acc-1' }, { id: 'acc-2' }],
+      switchAccount,
+    });
+    handleNotificationResponse(
+      notificationResponse({ type: 'wishlist_ready', wishlistItemId: 'w1', accountId: 'acc-2' }),
+    );
+    expect(switchAccount).toHaveBeenCalledWith('acc-2');
+    expect(push).toHaveBeenCalledWith('/wishlist');
   });
 });
 
