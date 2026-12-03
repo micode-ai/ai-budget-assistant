@@ -121,6 +121,54 @@ On the VPS:
    verify with `curl -sI https://ai-budget.pl/ | grep -i cache-control`. The restart is a ~1 s
    blip of the apex only.
 
+   **The SPA container's own file, `/opt/ai-budget-app/default.conf`, as of 2026-12-03** (perf
+   audit — gzip and immutable caching were missing; backup of the previous version at
+   `/opt/ai-budget-app/default.conf.bak-20261203`):
+
+   ```nginx
+   server {
+       listen 80;
+       server_name _;
+       root /usr/share/nginx/html;
+       index index.html;
+
+       gzip on;
+       gzip_vary on;
+       gzip_proxied any;
+       gzip_comp_level 6;
+       gzip_min_length 256;
+       gzip_types text/plain text/css application/javascript application/json image/svg+xml application/manifest+json font/ttf;
+
+       location ^~ /_expo/ {
+           add_header Cache-Control "public, max-age=31536000, immutable";
+           try_files $uri =404;
+       }
+       location ^~ /assets/ {
+           add_header Cache-Control "public, max-age=31536000, immutable";
+           location ~* \.ttf$ {
+               types { font/ttf ttf; }   # mime.types has no ttf entry
+               add_header Cache-Control "public, max-age=31536000, immutable";
+               try_files $uri =404;
+           }
+           try_files $uri =404;
+       }
+       location ~* \.(?:js|css|png|jpg|jpeg|gif|svg|ico|woff2?)$ { expires 30d; add_header Cache-Control "public"; try_files $uri =404; }
+       location = /index.html { add_header Cache-Control "no-cache, no-store, must-revalidate"; }
+       location / { try_files $uri $uri/ /index.html; }
+   }
+   ```
+
+   Written with `cat >` (keeps the inode) and applied with `docker exec ai-budget-app-prod nginx -s
+   reload`, which did take effect here. Verify with
+   `curl -s -D - -o /dev/null -H 'Accept-Encoding: gzip' https://app.ai-budget.pl/_expo/static/js/web/<bundle>.js`
+   — expect `Content-Encoding: gzip` and the immutable header.
+
+   The `api.ai-budget.pl` server block in `/opt/shared-nginx/conf.d/ai-budget.conf` has, right after
+   `set $upstream_budget_api`, `gzip on; gzip_vary on; gzip_proxied any; gzip_comp_level 5;
+   gzip_min_length 1024; gzip_types application/json;` (backup `/root/ai-budget.conf.bak-20261203`).
+   `conf.d` is a directory mount, so an in-place edit plus `nginx -s reload` applied it with no
+   restart of the shared container.
+
 3. `/opt/ai-budget-web/docker-compose.yml`:
 
    ```yaml

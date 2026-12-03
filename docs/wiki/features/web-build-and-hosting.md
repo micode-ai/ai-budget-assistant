@@ -37,7 +37,23 @@ canonical: `www` has its own 443 block that 301s to it.
 assembled apex tree (landing + `/blog` + `/help` + sitemap/robots) to the web container's. It
 **copies the committed `site/` trees and never runs the generators**.
 
+**Compression and caching live in two places, neither in the repo.** The SPA container's
+`/opt/ai-budget-app/default.conf` gzips JS/JSON/CSS/SVG/manifest/TTF and serves `/_expo/` and
+`/assets/` as `public, max-age=31536000, immutable` (every file there is content-hashed); the
+`api.ai-budget.pl` server block in `shared-nginx` gzips `application/json` only. Before 2026-12-03
+neither did: the 19.2 MB bundle went out raw (now 4.1 MB on the wire), and the `/_expo/` prefix
+rule was silently beaten by the extension regex, so the bundle was cached 30 days instead of
+immutably. The text of both blocks is in `docs/ops/web-deploy.md`.
+
 ## Invariants
+
+**Hashed-asset locations use `^~`.** nginx checks regex locations after a plain prefix match and
+lets the regex win, so a bare `location /_expo/` loses to `location ~* \.(?:js|…)$` for every
+bundle. `^~` stops the regex search.
+
+**API gzip is JSON-only.** The API has no SSE (gzip would buffer it), and the HTML guest pages
+(`s/`, `sl/`, `g/`) carry a cookie, so compressing them would open them to BREACH-style length
+probing. Keep `gzip_types application/json` unless both of those change.
 
 **`shared-nginx` has no `default_server`.** Any new `*.ai-budget.pl` host needs its own server
 block or it silently lands on an unrelated site on the same box.
@@ -133,4 +149,4 @@ so both the session-restore and the logout paths must gate token retention on
 in) · ABA-269 (SPA moved to `app.ai-budget.pl`, apex became the marketing landing) · ABA-271 (real
 404s, SPA noindex) · ABA-488 (PWA manifest and icons) · ABA-522 (the API rate limit that made cold
 starts fail invisibly on web) · ABA-645 (iOS add-to-home-screen card and landing redirect; phase 2,
-a native iOS app or not, is still open).
+a native iOS app or not, is still open). · ABA-904 (gzip on the SPA container and API JSON, immutable caching of hashed assets — the bundle had gone out raw at 19.2 MB).
