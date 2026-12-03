@@ -1169,6 +1169,10 @@ Jede Einblickkarte hat einen Schweregrad: Kritisch (rot), Warnung (gelb) oder In
 
 Wenn dasselbe Geschäft unter verschiedenen Namen erscheint, öffne **Einstellungen → Händler**, um sie zu bereinigen: Tippe auf **Auswählen**, markiere die Varianten und **Zusammenführen** zu einem Namen. Die App schlägt auch mögliche Gruppen vor (zum Beispiel mehrere *Biedronka*-Einträge), die du mit einem einzigen Tippen zusammenführen kannst — damit gelten sie in diesen Diagrammen als ein einziger Händler.
 
+### Gewohnheiten
+
+Händler, bei denen Sie oft kleine Beträge ausgeben (mindestens 12 Einkäufe in den letzten 90 Tagen, verteilt auf mindestens 6 Wochen). Sie sehen Besuche, durchschnittlichen Einkauf, Monatskosten und einen Jahreswert. Der Jahreswert ist nur eine Hochrechnung in diesem Tempo, keine Prognose und keine Wertung.
+
 ### Nach Mitgliedern
 
 - Wer im gewählten Zeitraum wie viel der Ausgaben erfasst hat.

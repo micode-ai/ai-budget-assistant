@@ -1170,6 +1170,10 @@ Each insight card has severity: critical (red), warning (yellow), or info (blue)
 
 If the same shop appears under several names, open **Settings → Merchants** to tidy them up: tap **Select**, tick the variants, and **Merge** them into one name. The app also suggests likely groups (for example several *Biedronka* entries) that you can merge in a single tap — so they count as one merchant in these charts.
 
+### Habits
+
+Merchants you buy from often in small amounts (at least 12 purchases over the last 90 days, spread across at least 6 weeks). For each you see the number of visits, the average purchase, the monthly cost and a yearly figure. The yearly figure is only a projection at this pace — it is not a forecast or a judgment.
+
 ### By Member
 
 - Who created how much of the spending in the selected period.

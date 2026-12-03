@@ -121,6 +121,10 @@ Cada tarjeta de informacion tiene un nivel de severidad: critico (rojo), adverte
 
 Si la misma tienda aparece con varios nombres, abre **Ajustes → Comerciantes** para ordenarlos: toca **Seleccionar**, marca las variantes y **Combinar** en un solo nombre. La app también sugiere grupos probables (por ejemplo varias entradas de *Biedronka*) que puedes combinar con un solo toque, de modo que cuenten como un único comerciante en estos gráficos.
 
+### Hábitos
+
+Comercios donde compras a menudo cantidades pequeñas (al menos 12 compras en los últimos 90 días, repartidas en al menos 6 semanas). Ves las visitas, la compra media, el coste mensual y una cifra anual. La cifra anual es solo una proyección a este ritmo, no una predicción ni un juicio.
+
 ### Por miembro
 
 - Quién registró cuánto del gasto en el período seleccionado.

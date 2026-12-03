@@ -1169,6 +1169,10 @@ Elke inzichtkaart heeft een ernst: kritiek (rood), waarschuwing (geel) of info (
 
 Als dezelfde winkel onder meerdere namen voorkomt, open dan **Instellingen → Verkopers** om ze op te ruimen: tik op **Selecteren**, vink de varianten aan en **Samenvoegen** tot één naam. De app stelt ook waarschijnlijke groepen voor (bijvoorbeeld meerdere *Biedronka*-vermeldingen) die je met één tik kunt samenvoegen — zodat ze als één verkoper tellen in deze grafieken.
 
+### Gewoontes
+
+Winkels waar u vaak kleine bedragen uitgeeft (minstens 12 aankopen in de afgelopen 90 dagen, verspreid over minstens 6 weken). U ziet het aantal bezoeken, de gemiddelde aankoop, de maandkosten en een jaarbedrag. Het jaarbedrag is slechts een projectie in dit tempo, geen voorspelling en geen oordeel.
+
 ### Per lid
 
 - Wie hoeveel van de uitgaven in de gekozen periode heeft vastgelegd.

@@ -1170,6 +1170,10 @@ Cada cartão de análise tem um nível de gravidade: crítico (vermelho), aviso 
 
 Se a mesma loja aparecer com vários nomes, abra **Definições → Comerciantes** para os arrumar: toque em **Selecionar**, marque as variantes e use **Juntar** para as unir num só nome. A aplicação também sugere grupos prováveis (por exemplo, várias entradas *Biedronka*) que pode juntar com um só toque — para que contem como um único comerciante nestes gráficos.
 
+### Hábitos
+
+Lojas onde compra com frequência pequenos valores (pelo menos 12 compras nos últimos 90 dias, em pelo menos 6 semanas). Vê as visitas, a compra média, o custo mensal e um valor anual. O valor anual é apenas uma projeção a este ritmo, não uma previsão nem um juízo.
+
 ### Por membro
 
 - Quem registou quanto dos gastos no período selecionado.

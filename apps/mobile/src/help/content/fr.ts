@@ -1169,6 +1169,10 @@ Chaque carte d'apercu a un niveau de gravite : critique (rouge), avertissement (
 
 Si le même magasin apparaît sous plusieurs noms, ouvrez **Paramètres → Marchands** pour les réorganiser : appuyez sur **Sélectionner**, cochez les variantes et **Fusionner** en un seul nom. L'application suggère également des groupes probables (par exemple plusieurs entrées *Biedronka*) que vous pouvez fusionner en un seul appui — afin qu'ils comptent comme un seul marchand dans ces graphiques.
 
+### Habitudes
+
+Commerçants chez qui vous faites souvent de petits achats (au moins 12 achats sur les 90 derniers jours, répartis sur au moins 6 semaines). Vous voyez le nombre de passages, l'achat moyen, le coût mensuel et un chiffre annuel. Le chiffre annuel n'est qu'une projection à ce rythme, ni une prévision ni un jugement.
+
 ### Par membre
 
 - Qui a saisi quelle part des dépenses sur la période choisie.

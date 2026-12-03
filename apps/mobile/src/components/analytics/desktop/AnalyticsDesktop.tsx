@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useHydrationStore } from '@/stores/hydrateTransactions';
-import { InflationIndexSection } from '@/components/analytics';
+import { InflationIndexSection, HabitCostCard } from '@/components/analytics';
 import { DrillDownDialog } from './DrillDownDialog';
 import { StoryDialog } from './StoryDialog';
 import { FACET_RAIL_MIN_WIDTH } from '@/components/webLayout.constants';
@@ -116,6 +116,7 @@ export function AnalyticsDesktop() {
     spendingCalendar,
     tagSpending,
     projectSpending,
+    habits,
     aiInsights,
     aiInsightsProGated,
     drillDownParams,
@@ -227,6 +228,8 @@ export function AnalyticsDesktop() {
             vehicles={vehicles}
                 pets={pets}
               />
+
+              <HabitCostCard habits={habits} currency={currency} />
 
               {itemBreakdown.length > 0 && <TopItemsCard itemBreakdown={itemBreakdown} currency={currency} />}
             </>

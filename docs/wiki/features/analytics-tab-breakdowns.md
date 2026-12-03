@@ -65,3 +65,8 @@ subtitle says so.
 from the pure `weekdayPattern.ts`: occurrences are the weekday's calendar days in the period up to today, so a five-Saturday month is not biased and a future day never counts. The insight is the
 peak day's share of total spending (`analytics.peakDayShareInsight`). Rows come from `useFilteredTransactions` (planned, split-receivable and debt rows already excluded) and dates through `transactionDay`.
 Not done: tapping a bar to open a weekday-filtered transaction list, and category chips. Contract: weekday-spending-pattern (docs/contracts, local only).
+
+**Habits** ([ABA-918](https://github.com/micode-ai/ai-budget-assistant/issues/958)). `HabitCostCard` (phone and desktop) lists merchants bought often in small amounts, from the pure
+`habitCost.ts` (`buildHabits`) via `useHabitCosts`. Window: the trailing 90 days, independent of the period picker. A habit has at least 12 purchases on at least 6 distinct weeks and a median ticket no
+more than twice the overall median; it shows visits, average ticket, a monthly figure and a yearly one. Invariant: the yearly figure is a projection, so copy always says "at this pace" and stays neutral.
+Not done: tap-to-filter (the transactions screen has no merchant filter param), a "Set a cap" shortcut, category habits.

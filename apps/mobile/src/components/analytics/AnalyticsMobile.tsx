@@ -9,7 +9,7 @@ import {
   IncomeCategoryBreakdown, MerchantBreakdown, MemberBreakdown, TagBreakdown, ProjectBreakdown,
   DayOfWeekSection, QuickInsights, TopReceiptItems, AiInsightsSection,
   InflationIndexSection, SavingsDetailSheet, CashFlowCard, CommitmentsCard, CashFlowForecastCard, YearOverYearCard, SpendingCalendarCard,
-  DiscoveryStrip,
+  DiscoveryStrip, HabitCostCard,
 } from '@/components/analytics';
 import { useAnalyticsScreenData } from '@/features/analytics/useAnalyticsScreenData';
 import { useSavingsDetail } from '@/hooks/useSavingsDetail';
@@ -61,6 +61,7 @@ export function AnalyticsMobile() {
     spendingCalendar,
     tagSpending,
     projectSpending,
+    habits,
     aiInsights,
     aiInsightsProGated,
     openDrillDown,
@@ -126,6 +127,7 @@ export function AnalyticsMobile() {
         <SpendingTrendChart dailySpending={dailySpending} selectedRange={selectedRange} onBarPress={openDrillDown} />
         <CategoryBreakdown categorySpending={categorySpending} currency={currency} />
         {merchantSpending.length > 0 && <MerchantBreakdown merchantSpending={merchantSpending} currency={currency} />}
+        <HabitCostCard habits={habits} currency={currency} />
         {memberSpending.length > 0 && <MemberBreakdown memberSpending={memberSpending} currency={currency} />}
         {childTotals.active.length > 0 && (
           <ChildrenAnalyticsCard rows={childTotals.active} currency={childTotals.currency} variant="section" />

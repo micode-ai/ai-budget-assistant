@@ -11,6 +11,7 @@ import { useTagStore } from '@/stores/tagStore';
 import { useProjectStore } from '@/stores/projectStore';
 import { useAnalytics, type TimeRange } from '@/features/analytics/useAnalytics';
 import { useCashFlowForecast } from '@/features/analytics/useCashFlowForecast';
+import { useHabitCosts } from '@/features/analytics/useHabitCosts';
 import { getIntlLocale } from '@/i18n';
 import { usePeriodNavigation } from '@/hooks/usePeriodNavigation';
 import { usePriceHistoryStore } from '@/stores/priceHistoryStore';
@@ -55,6 +56,8 @@ export function useAnalyticsScreenData() {
 
   const availableCurrencies = walletSummary.map((s) => s.currencyCode);
   const currency = selectedCurrency || user?.currencyCode || 'USD';
+
+  const habits = useHabitCosts(currency);
 
   useEffect(() => {
     loadAIInsights(i18n.language);
@@ -136,6 +139,7 @@ export function useAnalyticsScreenData() {
     spendingCalendar,
     tagSpending,
     projectSpending,
+    habits,
     aiInsights,
     aiInsightsProGated,
     openDrillDown,

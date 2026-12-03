@@ -1170,6 +1170,10 @@ Cada cartão de insight tem um nível de gravidade: crítico (vermelho), aviso (
 
 Se a mesma loja aparecer com vários nomes, abra **Configurações → Estabelecimentos** para organizá-los: toque em **Selecionar**, marque as variações e use **Mesclar** para uni-las em um só nome. O app também sugere grupos prováveis (por exemplo, várias entradas *Biedronka*) que você pode mesclar com um só toque — assim elas contam como um único estabelecimento nesses gráficos.
 
+### Hábitos
+
+Lojas onde você compra com frequência pequenos valores (pelo menos 12 compras nos últimos 90 dias, em pelo menos 6 semanas). Você vê as visitas, a compra média, o custo mensal e um valor anual. O valor anual é só uma projeção nesse ritmo, não uma previsão nem um julgamento.
+
 ### Por membro
 
 - Quem registrou quanto dos gastos no período selecionado.

@@ -121,6 +121,10 @@ Kazda karta wnioskow ma poziom waznosci: krytyczny (czerwony), ostrzezenie (zolt
 
 Jeśli ten sam sklep pojawia się pod kilkoma nazwami, otwórz **Ustawienia → Sprzedawcy**, aby je uporządkować: kliknij **Wybierz**, zaznacz warianty i **Scal** je w jedną nazwę. Aplikacja sugeruje też prawdopodobne grupy (na przykład kilka wpisów *Biedronka*), które możesz scalić jednym dotknięciem — dzięki temu będą liczone jako jeden sprzedawca na tych wykresach.
 
+### Nawyki
+
+Sprzedawcy, u których często robisz drobne zakupy (co najmniej 12 zakupów w ostatnich 90 dniach, w co najmniej 6 tygodniach). Widzisz liczbę wizyt, średni zakup, koszt miesięczny i kwotę roczną. Kwota roczna to tylko projekcja w tym tempie, a nie prognoza ani ocena.
+
 ### Według członków
 
 - Kto zapisał jaką część wydatków w wybranym okresie.

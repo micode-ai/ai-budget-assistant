@@ -6,6 +6,7 @@ export { MerchantBreakdown } from './MerchantBreakdown';
 export { TagBreakdown } from './TagBreakdown';
 export { ProjectBreakdown } from './ProjectBreakdown';
 export { DayOfWeekSection } from './DayOfWeekSection';
+export { HabitCostCard } from './HabitCostCard';
 export { QuickInsights } from './QuickInsights';
 export { TopReceiptItems } from './TopReceiptItems';
 export { AiInsightsSection } from './AiInsightsSection';
