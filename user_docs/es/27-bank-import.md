@@ -66,6 +66,18 @@ Si ninguno de los bancos anteriores encaja y el archivo no tiene un diseño de c
 
 Los bancos ya listados arriba (mBank, PKO BP, Erste, Alior, Revolut, Wise) no se ven afectados por nada de esto — se importan exactamente como se describe antes en esta página.
 
+## Transferencias entre tus propias cuentas
+
+Cuando mueves dinero de una de tus cuentas a otra (por ejemplo, de la cuenta corriente a la de ahorro) e importas ambos extractos, el mismo dinero aparecería dos veces: como gasto en una cuenta y como ingreso en la otra.
+
+Al importar el segundo extracto, la vista previa muestra la sección **«Parecen transferencias entre tus cuentas»**. Cada tarjeta muestra el importe, la fila de este extracto y el movimiento correspondiente ya importado en tu otra cuenta, además de lo segura que es la coincidencia.
+
+- Las tarjetas **Coincidencia segura** (mismo día o un concepto como «traspaso propio») se aceptan por defecto; las de **Posible coincidencia** esperan tu decisión.
+- Toca **Aceptar** para guardar el par como una sola transferencia, o **Ignorar** para importar la fila como siempre.
+- Las filas aceptadas se marcan en la lista como **Se guardará como transferencia** y no cuentan como gastos ni ingresos.
+
+Tras la importación, la transferencia aparece en **Cartera → Transferencias** y sustituye al movimiento correspondiente de la otra cuenta. Solo se emparejan importes en la misma moneda. **Deshacer** esa importación lo restaura todo.
+
 ## Historial de importaciones y Deshacer
 
 La sección **Importaciones anteriores** muestra las últimas 20 importaciones. Toca la **flecha de deshacer** (↩) para revertir una importación. Todas las transacciones de ese lote se eliminarán.

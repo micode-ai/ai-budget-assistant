@@ -72,6 +72,18 @@ Als geen van de bovenstaande banken past en het bestand geen eenvoudige kolomind
 
 Banken die hierboven al vermeld staan (mBank, PKO BP, Erste, Alior, Revolut, Wise) worden hier niet door beïnvloed — die worden precies zo geïmporteerd als eerder op deze pagina beschreven.
 
+## Overboekingen tussen je eigen rekeningen
+
+Als je geld van de ene eigen rekening naar de andere overmaakt (bijvoorbeeld van je betaalrekening naar je spaarrekening) en beide afschriften importeert, zou hetzelfde geld anders twee keer verschijnen: als uitgave op de ene rekening en als inkomst op de andere.
+
+Bij het importeren van het tweede afschrift toont het voorbeeld een sectie **"Lijkt op overboekingen tussen je rekeningen"**. Elke kaart toont het bedrag, de regel uit dit afschrift en de bijpassende transactie die al in je andere rekening is geïmporteerd, plus hoe zeker de match is.
+
+- Kaarten met **Zekere match** (dezelfde dag, of een omschrijving zoals "eigen rekening") zijn standaard geaccepteerd; kaarten met **Mogelijke match** wachten op jou.
+- Tik op **Accepteren** om het paar als één overboeking op te slaan, of op **Negeren** om de regel gewoon te importeren.
+- Geaccepteerde regels zijn in de lijst gemarkeerd met **Wordt opgeslagen als overboeking** en tellen niet mee als uitgaven of inkomsten.
+
+Na de import staat de overboeking onder **Portemonnee → Overboekingen** en vervangt ze de bijpassende transactie op de andere rekening. Alleen bedragen in dezelfde valuta worden gekoppeld. **Ongedaan maken** van die import zet alles terug.
+
 ## Eerdere imports & ongedaan maken
 
 De sectie **Eerdere imports** onder aan **Instellingen → Transacties importeren** toont de laatste 20 imports — bron, datum en aantal rijen.

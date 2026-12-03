@@ -72,6 +72,18 @@ If none of the banks above fit and the file isn't a simple column layout the app
 
 Banks already listed above (mBank, PKO BP, Erste, Alior, Revolut, Wise) are unaffected by any of this — they import exactly as described earlier on this page.
 
+## Transfers between your own accounts
+
+When you move money from one of your accounts to another (say, from your current account to savings) and import both statements, the same money would otherwise show up twice — as an expense in one account and an income in the other.
+
+When you import the second statement, the preview shows a **"Looks like transfers between your accounts"** section. Each card shows the amount, the row from this statement and the matching transaction already imported into your other account, plus how sure the match is.
+
+- **Strong match** cards (same day, or a description like "own transfer") are accepted by default; **Possible match** cards wait for you.
+- Tap **Accept** to save the pair as one transfer, or **Ignore** to import the row as usual.
+- Accepted rows are marked **Will be saved as a transfer** in the list and are not counted as expenses or incomes.
+
+After the import, the transfer appears under **Wallet → Transfers** and the matching transaction in the other account is replaced by it. Only same-currency amounts are matched. **Undo** on that import restores everything as it was.
+
 ## Past imports & Undo
 
 The **Past imports** section at the bottom of **Settings → Import transactions** shows the last 20 imports — source, date, and row count.

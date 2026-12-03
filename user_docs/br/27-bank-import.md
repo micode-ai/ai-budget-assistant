@@ -72,6 +72,18 @@ Se nenhum dos bancos acima servir e o arquivo não tiver um layout de colunas si
 
 Os bancos já listados acima (mBank, PKO BP, Erste, Alior, Revolut, Wise) não são afetados por nada disso — eles são importados exatamente como descrito antes nesta página.
 
+## Transferências entre as suas próprias contas
+
+Quando você transfere dinheiro de uma conta sua para outra (por exemplo, da conta corrente para a poupança) e importa os dois extratos, o mesmo dinheiro apareceria duas vezes — como despesa em uma conta e como receita na outra.
+
+Ao importar o segundo extrato, a prévia mostra a seção **“Parecem transferências entre as suas contas”**. Cada cartão mostra o valor, a linha deste extrato e a transação correspondente já importada na sua outra conta, além do grau de certeza da correspondência.
+
+- Os cartões **Correspondência certa** (mesmo dia, ou uma descrição como “transferência entre contas”) já vêm aceitos; os de **Possível correspondência** aguardam a sua decisão.
+- Toque em **Aceitar** para salvar o par como uma única transferência, ou em **Ignorar** para importar a linha normalmente.
+- As linhas aceitas ficam marcadas na lista como **Será salvo como transferência** e não contam como despesas nem receitas.
+
+Depois da importação, a transferência aparece em **Carteira → Transferências** e substitui a transação correspondente da outra conta. Só são pareados valores na mesma moeda. **Desfazer** essa importação restaura tudo como estava.
+
 ## Importações anteriores e desfazer
 
 A seção **Importações anteriores**, no final de **Configurações → Importar transações**, mostra as últimas 20 importações — origem, data e número de linhas.

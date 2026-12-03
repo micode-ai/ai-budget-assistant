@@ -66,6 +66,18 @@ Si aucune des banques ci-dessus ne correspond et que le fichier n'a pas une disp
 
 Les banques déjà listées ci-dessus (mBank, PKO BP, Erste, Alior, Revolut, Wise) ne sont pas concernées par tout ceci — elles s'importent exactement comme décrit plus haut sur cette page.
 
+## Virements entre vos propres comptes
+
+Quand vous transférez de l'argent d'un de vos comptes vers un autre (par exemple du compte courant vers l'épargne) et importez les deux relevés, le même argent apparaîtrait sinon deux fois : comme dépense sur un compte et comme revenu sur l'autre.
+
+En important le second relevé, l'aperçu affiche une section **« On dirait des virements entre vos comptes »**. Chaque carte indique le montant, la ligne de ce relevé et l'opération correspondante déjà importée dans votre autre compte, ainsi que la fiabilité de la correspondance.
+
+- Les cartes **Correspondance sûre** (même jour, ou un libellé du type « virement interne ») sont acceptées par défaut ; les cartes **Correspondance possible** attendent votre choix.
+- Touchez **Accepter** pour enregistrer la paire comme un seul virement, ou **Ignorer** pour importer la ligne normalement.
+- Les lignes acceptées sont marquées **Sera enregistré comme virement** dans la liste et ne comptent ni comme dépenses ni comme revenus.
+
+Après l'import, le virement apparaît dans **Portefeuille → Virements** et remplace l'opération correspondante de l'autre compte. Seuls les montants dans la même devise sont rapprochés. **Annuler** cet import rétablit tout.
+
 ## Historique des imports et Annuler
 
 La section **Imports précédents** affiche les 20 derniers imports. Touchez la **flèche d'annulation** (↩) pour annuler un import. Toutes les transactions de ce lot seront supprimées.

@@ -66,6 +66,18 @@ Wenn keine der oben genannten Banken passt und die Datei kein einfaches Spaltenl
 
 Bereits oben aufgeführte Banken (mBank, PKO BP, Erste, Alior, Revolut, Wise) sind davon nicht betroffen — sie werden genau so importiert wie weiter oben auf dieser Seite beschrieben.
 
+## Überweisungen zwischen deinen eigenen Konten
+
+Wenn du Geld von einem deiner Konten auf ein anderes überweist (z. B. vom Girokonto aufs Sparkonto) und beide Kontoauszüge importierst, würde dasselbe Geld sonst doppelt auftauchen — als Ausgabe im einen Konto und als Einnahme im anderen.
+
+Beim Import des zweiten Auszugs zeigt die Vorschau den Abschnitt **„Sieht nach Überweisungen zwischen deinen Konten aus“**. Jede Karte zeigt den Betrag, die Zeile aus diesem Auszug und die passende Buchung, die schon in dein anderes Konto importiert wurde, sowie wie sicher der Treffer ist.
+
+- Karten mit **Sichere Übereinstimmung** (gleicher Tag oder ein Text wie „Umbuchung“) sind standardmäßig übernommen; Karten mit **Mögliche Übereinstimmung** warten auf dich.
+- Tippe auf **Übernehmen**, um das Paar als eine Überweisung zu speichern, oder auf **Ignorieren**, um die Zeile wie gewohnt zu importieren.
+- Übernommene Zeilen sind in der Liste mit **Wird als Überweisung gespeichert** markiert und zählen nicht als Ausgaben oder Einnahmen.
+
+Nach dem Import erscheint die Überweisung unter **Wallet → Überweisungen**, und die passende Buchung im anderen Konto wird durch sie ersetzt. Abgeglichen werden nur Beträge in derselben Währung. **Rückgängig** für diesen Import stellt alles wieder her.
+
 ## Importverlauf & Rückgängig
 
 Der Bereich **Vergangene Importe** zeigt die letzten 20 Importe. Tippe auf den **Rückgängig-Pfeil** (↩) rechts, um einen Import zu widerrufen. Alle Transaktionen aus diesem Import werden entfernt.

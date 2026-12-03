@@ -70,6 +70,18 @@ Jeśli żaden z powyższych banków nie pasuje, a plik nie ma prostego układu k
 
 Banki wymienione wyżej (mBank, PKO BP, Erste, Alior, Revolut, Wise) nie są tym objęte — importują się dokładnie tak, jak opisano wcześniej na tej stronie.
 
+## Przelewy między Twoimi kontami
+
+Gdy przelewasz pieniądze z jednego swojego konta na drugie (np. z konta osobistego na oszczędnościowe) i importujesz oba wyciągi, te same pieniądze pojawiłyby się dwa razy — jako wydatek na jednym koncie i przychód na drugim.
+
+Przy imporcie drugiego wyciągu podgląd pokazuje sekcję **„Wygląda na przelewy między Twoimi kontami”**. Każda karta pokazuje kwotę, wiersz z tego wyciągu i pasującą transakcję zaimportowaną już na inne Twoje konto, a także pewność dopasowania.
+
+- Karty **Pewne dopasowanie** (ten sam dzień albo opis typu „przelew własny”) są domyślnie zaakceptowane; karty **Możliwe dopasowanie** czekają na Twoją decyzję.
+- Stuknij **Akceptuj**, aby zapisać parę jako jeden przelew, albo **Pomiń**, aby zaimportować wiersz jak zwykle.
+- Zaakceptowane wiersze są oznaczone na liście jako **Zostanie zapisany jako przelew** i nie liczą się jako wydatki ani przychody.
+
+Po imporcie przelew pojawia się w **Portfel → Przelewy**, a pasująca transakcja na drugim koncie zostaje nim zastąpiona. Dopasowywane są tylko kwoty w tej samej walucie. **Cofnięcie** tego importu przywraca wszystko jak było.
+
 ## Historia importów i Cofnięcie
 
 Sekcja **Poprzednie importy** na dole **Ustawienia → Import transakcji** pokazuje ostatnie 20 importów.

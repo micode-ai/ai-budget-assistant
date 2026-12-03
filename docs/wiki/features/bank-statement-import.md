@@ -169,6 +169,28 @@ the other. The preview now suggests pairing them.
   logged and never fails the preview.
 - Commit takes `transferPairs` (`rowIdx` + `counterpartId`). Nothing pairs without it.
 
+**The client (preview screen).** `app/settings/import/preview.tsx` renders the suggestions above the
+row list through `src/components/import/TransferSuggestionsSection` — a component-level split: the
+native file renders the phone `TransferSuggestionsView` (stacked cards), the `.web.tsx` renders
+`desktop/TransferSuggestionsDesktop` at >=1024 (both sides of a pair left to right, two cards per row,
+capped at 1200px). The import flow has no other desktop layout before the report. Every card has
+Accept / Ignore (shared `Button`) and a confidence pill.
+
+- The rules are pure, in `src/features/import/transferPairs.ts` (tested): `seedAcceptedTransfers`
+  pre-accepts `high` confidence only, `medium` waits for the user; re-seeded only when a new preview
+  arrives, like the row selection.
+- **A pair is sent only if its row is still selected** (`effectiveAcceptedRowIdxs` /
+  `buildTransferPairs`): the server refuses a pair whose row is not in the commit payload. Accepting a
+  pair on an unticked row ticks it again. No accepted pair → `transferPairs` is omitted, so the
+  payload is byte-identical to before.
+- An accepted row is marked "Will be saved as a transfer" in the list and the summary line
+  (`summarizeImportSelection`) counts it as a transfer, never as an expense or income.
+- After commit the alert appends `createdTransfers` and `skippedTransferPairs`; when a transfer was
+  created the wallet store reloads (`loadWallet`, `loadAccountSummaries`). The report path (enough
+  expenses for ABA-643's report) does not mention them.
+- i18n: `bankImport.transfers.*` in all 11 locales; user docs: the "Transfers between your own
+  accounts" subsection of `user_docs/<lang>/27-bank-import.md`.
+
 ## Invariants (transfer pairing)
 
 **Every accepted pair is re-validated at commit** with the same `isCounterpart` the preview used;
@@ -218,7 +240,9 @@ rendered in CI; it is unverified until someone looks at the deployed build.
 - `AnomalyService.checkExpenseBatch` runs its detectors over every imported expense one by one; on
   a multi-year history that is a very long fire-and-forget pass and may raise alerts about old data.
 
-- No mobile UI for the transfer suggestions yet (API only, ABA-902); cross-currency pairs are not offered.
+- Transfer suggestions: cross-currency pairs are not offered; the desktop section and the phone cards
+  are unverified in a browser / on a device; the other account's soft-deleted counterpart leaves that
+  account's local SQLite only on its next pull.
 
 ## History
 

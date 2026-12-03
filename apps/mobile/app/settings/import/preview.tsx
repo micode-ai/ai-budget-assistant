@@ -24,6 +24,15 @@ import { trackAction } from '@/services/telemetry';
 import { MIN_REPORT_EXPENSES } from '@/features/import/importReport';
 import { exitImportFlow } from '@/features/import/importExit';
 import { fontFamilies } from '@/theme/typography';
+import { useWalletStore } from '@/stores/walletStore';
+import { TransferSuggestionsSection } from '@/components/import/TransferSuggestionsSection';
+import {
+  buildTransferPairs,
+  effectiveAcceptedRowIdxs,
+  seedAcceptedTransfers,
+  setTransferAccepted,
+  summarizeImportSelection,
+} from '@/features/import/transferPairs';
 
 /** Every non-`alreadyImported` row checked — the initial/re-seeded default. */
 function seedSelected(rowsForSeed: ImportRow[]): Set<number> {
@@ -84,6 +93,28 @@ export default function ImportPreviewScreen() {
   useEffect(() => {
     setSelected(seedSelected(rows));
   }, [rows]);
+
+  // Own-account transfer suggestions (ABA-902). Seeded with every high-confidence
+  // pair accepted; re-seeded only when a new preview arrives, like `selected`.
+  const suggestions = useMemo(
+    () => (preview?.status === 'parsed' ? (preview.transferSuggestions ?? []) : []),
+    [preview],
+  );
+  const [acceptedTransfers, setAcceptedTransfers] = useState<Set<number>>(() =>
+    seedAcceptedTransfers(suggestions, rows),
+  );
+  useEffect(() => {
+    setAcceptedTransfers(seedAcceptedTransfers(suggestions, rows));
+  }, [suggestions, rows]);
+  const rowsByIdx = useMemo(() => new Map(rows.map((r) => [r.idx, r])), [rows]);
+  const transferRowIdxs = useMemo(
+    () => effectiveAcceptedRowIdxs(suggestions, acceptedTransfers, selected),
+    [suggestions, acceptedTransfers, selected],
+  );
+  const selectionSummary = useMemo(
+    () => summarizeImportSelection(rows, selected, transferRowIdxs),
+    [rows, selected, transferRowIdxs],
+  );
 
   // The commit payload IS `rows` (each carrying its own currencyCode) — so a
   // user's currency correction is applied here, before anything downstream
@@ -167,6 +198,13 @@ export default function ImportPreviewScreen() {
       return next;
     });
 
+  const handleSetTransferAccepted = (rowIdx: number, on: boolean) => {
+    setAcceptedTransfers((prev) => setTransferAccepted(prev, rowIdx, on));
+    // Accepting a pair on a row the user had unticked brings the row back:
+    // the server only pairs a row that is in the commit payload.
+    if (on) setSelected((prev) => (prev.has(rowIdx) ? prev : new Set(prev).add(rowIdx)));
+  };
+
   const handleImport = async () => {
     setCommitting(true);
     try {
@@ -174,9 +212,11 @@ export default function ImportPreviewScreen() {
       const state = useImportStore.getState();
       const pending = state.pendingMapping;
       const bankId = state.pickedBankId;
+      const transferPairs = buildTransferPairs(suggestions, acceptedTransfers, selected);
 
       const result = await api.importBankCommit({
         rows: rowsToCommit,
+        ...(transferPairs ? { transferPairs } : {}),
         // The parser that actually read the file, so the batch is labelled with
         // it in "Past imports" rather than as "universal". Not the picked id:
         // the server may have fallen back to another parser or to AI mapping.
@@ -189,6 +229,12 @@ export default function ImportPreviewScreen() {
 
       await useExpenseStore.getState().loadExpenses({ force: true });
       await useIncomeStore.getState().loadIncomes({ force: true });
+      if ((result.createdTransfers ?? 0) > 0) {
+        // The transfers and the other account's superseded row live in the wallet data.
+        const wallet = useWalletStore.getState();
+        void wallet.loadWallet();
+        void wallet.loadAccountSummaries();
+      }
 
       // A real statement gets the instant report (ABA-643); a handful of rows keeps the plain alert.
       if (result.batchId && result.createdExpenses >= MIN_REPORT_EXPENSES) {
@@ -196,13 +242,22 @@ export default function ImportPreviewScreen() {
         return;
       }
 
-      showAlert(
-        t('common.done'),
+      const summaryLines = [
         t('bankImport.summary', {
           expenses: result.createdExpenses,
           incomes: result.createdIncomes,
           exchanges: result.createdExchanges,
         }),
+      ];
+      if ((result.createdTransfers ?? 0) > 0) {
+        summaryLines.push(t('bankImport.transfers.created', { count: result.createdTransfers }));
+      }
+      if ((result.skippedTransferPairs ?? 0) > 0) {
+        summaryLines.push(t('bankImport.transfers.skipped', { count: result.skippedTransferPairs }));
+      }
+      showAlert(
+        t('common.done'),
+        summaryLines.join('\n'),
         [{ text: t('common.ok'), onPress: exitImportFlow }],
       );
     } catch (err) {
@@ -222,6 +277,7 @@ export default function ImportPreviewScreen() {
     // A possibleMerge row has at least one candidate in a different currency.
     // Default action = import as new (row stays selected). The user can open the
     // merge screen to merge with an existing record instead.
+    const isTransfer = !isDisabled && checked && transferRowIdxs.has(item.idx);
     const hasPossibleMerge = !isDisabled && item.kind === 'expense' && (item as any).possibleMerge === true;
 
     let kindIcon: React.ComponentProps<typeof Ionicons>['name'];
@@ -280,7 +336,7 @@ export default function ImportPreviewScreen() {
               {formatDate(item.date, undefined, locale)}
             </Text>
 
-            {item.suggestedCategoryName && !isDisabled && (
+            {item.suggestedCategoryName && !isDisabled && !isTransfer && (
               <View style={styles.categoryChip}>
                 <Text style={styles.categoryChipText} numberOfLines={1}>
                   {item.suggestedCategoryName}
@@ -293,6 +349,13 @@ export default function ImportPreviewScreen() {
                 <Text style={styles.alreadyImportedText}>
                   {t('wiseImport.preview.alreadyImported')}
                 </Text>
+              </View>
+            )}
+
+            {isTransfer && (
+              <View style={styles.transferPill}>
+                <Ionicons name="swap-horizontal-outline" size={12} color={theme.colors.primary} />
+                <Text style={styles.transferPillText}>{t('bankImport.transfers.willBeTransfer')}</Text>
               </View>
             )}
 
@@ -391,11 +454,28 @@ export default function ImportPreviewScreen() {
         )}
       </View>
 
+      {suggestions.length > 0 && (
+        <Text style={styles.selectionSummary} testID="import-selection-summary">
+          {t('bankImport.transfers.previewSummary', { ...selectionSummary })}
+        </Text>
+      )}
+
       <FlatList
         data={effectiveRows}
         keyExtractor={(r) => String(r.idx)}
         renderItem={renderRow}
         contentContainerStyle={styles.listContent}
+        ListHeaderComponent={
+          suggestions.length > 0 ? (
+            <TransferSuggestionsSection
+              suggestions={suggestions}
+              rowsByIdx={rowsByIdx}
+              acceptedRowIdxs={transferRowIdxs}
+              onSetAccepted={handleSetTransferAccepted}
+              locale={locale}
+            />
+          ) : null
+        }
         ItemSeparatorComponent={() => <View style={styles.separator} />}
       />
 
@@ -621,6 +701,26 @@ const createStyles = (theme: Theme) => ({
   alreadyImportedText: {
     ...theme.textStyles.caption,
     color: theme.colors.textTertiary,
+  },
+  transferPill: {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    gap: 4,
+    backgroundColor: theme.colors.primaryLight,
+    borderRadius: theme.borderRadius.sm,
+    paddingHorizontal: theme.spacing[2],
+    paddingVertical: 2,
+  },
+  transferPillText: {
+    ...theme.textStyles.caption,
+    color: theme.colors.primary,
+  },
+  selectionSummary: {
+    ...theme.textStyles.bodySm,
+    color: theme.colors.textSecondary,
+    backgroundColor: theme.colors.surface,
+    paddingHorizontal: theme.spacing[4],
+    paddingBottom: theme.spacing[2],
   },
   possibleMergePill: {
     backgroundColor: theme.colors.warningLight,
