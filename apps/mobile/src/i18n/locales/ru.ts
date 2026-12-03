@@ -355,6 +355,8 @@ export default {
     overBudget: 'Превышен',
     dayOfWeekTitle: 'Расходы по дням недели',
     peakDayInsight: 'Больше всего вы тратите по {{day}}',
+    peakDayShareInsight: '{{day}}: {{pct}}% расходов',
+    dayOfWeekAvgNote: 'Среднее за день',
     periodUp: 'больше, чем за прошлый {{period}}',
     periodDown: 'меньше, чем за прошлый {{period}}',
     vsAvgUp: '{{pct}}% выше среднего за 3 месяца',

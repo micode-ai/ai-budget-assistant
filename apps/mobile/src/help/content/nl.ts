@@ -1158,7 +1158,7 @@ Elke inzichtkaart heeft een ernst: kritiek (rood), waarschuwing (geel) of info (
 ### Uitgaven per weekdag (weekdaggrafiek)
 
 - Patroonanalyse die laat zien op welke dagen je het meest uitgeeft
-- Inzicht: "Je geeft het meest uit op zaterdag"
+- De balken tonen het gemiddelde per dag (een maand met vijf zaterdagen vertekent niets); inzicht: "Zaterdag: 31% van de uitgaven"
 
 ### Per verkoper
 

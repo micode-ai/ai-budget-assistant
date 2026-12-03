@@ -1159,7 +1159,7 @@ Cada cartão de insight tem um nível de gravidade: crítico (vermelho), aviso (
 ### Gastos por dia da semana (gráfico semanal)
 
 - Análise de padrões que mostra em quais dias você gasta mais
-- Insight: “Dia em que você mais gasta: sábado”
+- As barras mostram a média por dia (um mês com cinco sábados não distorce); insight: “Sábado: 31% dos gastos”
 
 ### Por estabelecimento
 

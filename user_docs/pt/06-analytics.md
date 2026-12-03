@@ -110,7 +110,7 @@ Cada cartão de análise tem um nível de gravidade: crítico (vermelho), aviso 
 ### Gastos por dia da semana (gráfico semanal)
 
 - Análise de padrões que mostra os dias em que gasta mais
-- Observação: «O dia em que mais gasta: sábado»
+- As barras mostram a média por dia (um mês com cinco sábados não distorce); observação: «Sábado: 31% dos gastos»
 
 ### Por comerciante
 

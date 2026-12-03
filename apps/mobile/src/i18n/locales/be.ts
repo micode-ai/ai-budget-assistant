@@ -353,6 +353,8 @@ export default {
     overBudget: 'Перавышаны',
     dayOfWeekTitle: 'Расходы па днях тыдня',
     peakDayInsight: 'Больш за ўсё вы траціце ў {{day}}',
+    peakDayShareInsight: '{{day}}: {{pct}}% расходаў',
+    dayOfWeekAvgNote: 'Сярэдняе за дзень',
     periodUp: 'больш, чым за мінулы {{period}}',
     periodDown: 'менш, чым за мінулы {{period}}',
     vsAvgUp: '{{pct}}% вышэй сярэдняга за 3 месяцы',

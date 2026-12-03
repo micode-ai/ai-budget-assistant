@@ -1159,7 +1159,7 @@ Each insight card has severity: critical (red), warning (yellow), or info (blue)
 ### Spending by Day of Week (Weekday Chart)
 
 - Pattern analysis showing which days you spend the most
-- Insight: "You spend the most on Saturdays"
+- Bars show the average per day (a month with five Saturdays does not skew it); insight: "Saturdays: 31% of spending"
 
 ### By Merchants
 

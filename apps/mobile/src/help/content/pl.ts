@@ -1158,7 +1158,7 @@ Kazda karta wnioskow ma poziom waznosci: krytyczny (czerwony), ostrzezenie (zolt
 ### Wydatki wg dnia tygodnia (wykres tygodniowy)
 
 - Analiza wzorcow pokazujaca, w ktore dni wydajesz najwiecej
-- Wnioski: "Najwiecej wydajesz w soboty"
+- Słupki pokazują średnią na dzień (miesiąc z pięcioma sobotami nie zniekształca wyniku); wnioski: "Soboty: 31% wydatków"
 
 ### Wedlug sprzedawcow
 

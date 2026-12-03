@@ -1158,7 +1158,7 @@ Chaque carte d'apercu a un niveau de gravite : critique (rouge), avertissement (
 ### Depenses par jour de la semaine (Graphique par jour)
 
 - Analyse des habitudes montrant quels jours vous depensez le plus
-- Apercu : "Vous depensez le plus le samedi"
+- Les barres montrent la moyenne par jour (un mois avec cinq samedis ne fausse rien) ; aperçu : "Samedis : 31 % des dépenses"
 
 ### Par marchands
 

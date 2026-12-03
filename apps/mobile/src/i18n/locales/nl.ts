@@ -353,6 +353,8 @@ export default {
     overBudget: 'Budget overschreden',
     dayOfWeekTitle: 'Uitgaven per weekdag',
     peakDayInsight: 'Je geeft het meest uit op {{day}}',
+    peakDayShareInsight: '{{day}}: {{pct}}% van de uitgaven',
+    dayOfWeekAvgNote: 'Gemiddelde per dag',
     periodUp: 'meer dan vorige {{period}}',
     periodDown: 'minder dan vorige {{period}}',
     vsAvgUp: '{{pct}}% boven 3-maands gemiddelde',

@@ -110,7 +110,7 @@ Jede Einblickkarte hat einen Schweregrad: Kritisch (rot), Warnung (gelb) oder In
 ### Ausgaben nach Wochentag (Wochentagdiagramm)
 
 - Musteranalyse, die zeigt, an welchen Tagen du am meisten ausgibst
-- Einblick: "Am meisten gibst du samstags aus"
+- Die Balken zeigen den Durchschnitt pro Tag (ein Monat mit fünf Samstagen verzerrt nichts); Einblick: "Samstage: 31 % der Ausgaben"
 
 ### Nach Händlern
 

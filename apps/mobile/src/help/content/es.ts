@@ -1158,7 +1158,7 @@ Cada tarjeta de informacion tiene un nivel de severidad: critico (rojo), adverte
 ### Gasto por dia de la semana (Grafico de dias)
 
 - Analisis de patrones que muestra en que dias gastas mas
-- Informacion: "Gastas mas los sabados"
+- Las barras muestran el promedio por día (un mes con cinco sábados no distorsiona); información: "Sábados: 31 % del gasto"
 
 ### Por comerciantes
 

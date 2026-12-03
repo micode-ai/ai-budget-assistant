@@ -61,3 +61,7 @@ so an hour-of-day view would be invented — do not add one without a data sourc
 shows only the most recent weeks that fit at 9 px or more, so a phone gets about six months and the
 subtitle says so.
 
+**Weekday pattern** ([ABA-913](https://github.com/micode-ai/ai-budget-assistant/issues/953)). `DayOfWeekSection` (phone and desktop) plots the average per occurrence of each weekday,
+from the pure `weekdayPattern.ts`: occurrences are the weekday's calendar days in the period up to today, so a five-Saturday month is not biased and a future day never counts. The insight is the
+peak day's share of total spending (`analytics.peakDayShareInsight`). Rows come from `useFilteredTransactions` (planned, split-receivable and debt rows already excluded) and dates through `transactionDay`.
+Not done: tapping a bar to open a weekday-filtered transaction list, and category chips. Contract: weekday-spending-pattern (docs/contracts, local only).

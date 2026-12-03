@@ -85,6 +85,10 @@ export interface DayOfWeekSpending {
   dayLabel: string;
   totalAmount: number;
   transactionCount: number;
+  /** Average per occurrence of this weekday in the period (up to today). */
+  averageAmount?: number;
+  /** Share of total spending, 0..1. */
+  share?: number;
 }
 
 export interface PeriodComparison {

@@ -353,6 +353,8 @@ export default {
     overBudget: 'Sobre presupuesto',
     dayOfWeekTitle: 'Gastos por día de la semana',
     peakDayInsight: 'Gastas más los {{day}}',
+    peakDayShareInsight: '{{day}}: {{pct}} % del gasto',
+    dayOfWeekAvgNote: 'Promedio por día',
     periodUp: 'más que el {{period}} anterior',
     periodDown: 'menos que el {{period}} anterior',
     vsAvgUp: '{{pct}}% sobre el promedio de 3 meses',

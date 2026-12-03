@@ -22,7 +22,7 @@ export function DayOfWeekSection({ dayOfWeekSpending }: Props) {
   const styles = useStyles(createStyles);
 
   const peak = dayOfWeekSpending.reduce(
-    (max, d) => (d.totalAmount > max.totalAmount ? d : max),
+    (max, d) => ((d.averageAmount ?? d.totalAmount) > (max.averageAmount ?? max.totalAmount) ? d : max),
     dayOfWeekSpending[0],
   );
 
@@ -30,10 +30,11 @@ export function DayOfWeekSection({ dayOfWeekSpending }: Props) {
     <View style={styles.section}>
       <Text style={styles.sectionTitle}>{t('analytics.dayOfWeekTitle')}</Text>
       <View style={styles.chartContainer}>
+        <Text style={styles.avgNote}>{t('analytics.dayOfWeekAvgNote')}</Text>
         <WeekdayChart
           data={dayOfWeekSpending.map((d) => ({
             label: d.dayLabel,
-            value: d.totalAmount,
+            value: d.averageAmount ?? d.totalAmount,
             count: d.transactionCount,
           }))}
           formatValue={formatChartValue}
@@ -42,7 +43,9 @@ export function DayOfWeekSection({ dayOfWeekSpending }: Props) {
           <View style={styles.weekdayInsight}>
             <Ionicons name="information-circle-outline" size={16} color={theme.colors.info} />
             <Text style={styles.weekdayInsightText}>
-              {t('analytics.peakDayInsight', { day: peak.dayLabel })}
+              {peak.share != null
+                ? t('analytics.peakDayShareInsight', { day: peak.dayLabel, pct: Math.round(peak.share * 100) })
+                : t('analytics.peakDayInsight', { day: peak.dayLabel })}
             </Text>
           </View>
         )}
@@ -66,6 +69,11 @@ const createStyles = (theme: Theme) => ({
     padding: theme.spacing[4],
     marginBottom: theme.spacing[5],
     ...theme.shadows.sm,
+  },
+  avgNote: {
+    ...theme.textStyles.caption,
+    color: theme.colors.textSecondary,
+    marginBottom: theme.spacing[2],
   },
   weekdayInsight: {
     flexDirection: 'row' as const,
