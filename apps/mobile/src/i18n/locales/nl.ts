@@ -447,6 +447,15 @@ export default {
     projectAnalyticsComingSoon: 'Projectanalyse komt binnenkort',
   },
   chat: {
+    pins: {
+      title: 'Vastgezette vragen',
+      pin: 'Vraag vastzetten',
+      unpin: 'Losmaken',
+      unpinTitle: 'Deze vastgezette vraag verwijderen?',
+      chipHint: 'Tik om opnieuw te vragen met actuele gegevens',
+      limitTitle: 'Limiet bereikt',
+      limitMessage: 'Je kunt maximaal 8 vragen vastzetten. Maak er eerst een los.',
+    },
     suggestOverBudget: 'Over budget',
     suggestOverBudgetQ: 'In welke categorieën zit ik boven mijn budget?',
     suggestDebtLent: '{{name}} is me schuldig',

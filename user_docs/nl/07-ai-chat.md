@@ -274,3 +274,7 @@ In de app verschijnt de grafiek onder het antwoord met een knop **Delen** die he
 Passen je woorden in Telegram, WhatsApp en Slack bij meerdere dingen (bijvoorbeeld een categorie en een winkel), dan tekent de bot de eerste, en een knop onder de grafiek biedt aan hem voor de ander opnieuw te tekenen, bijvoorbeeld voor de categorie met dezelfde naam. De knop werkt alleen voor jou en 24 uur lang. Alle drie de verdelingen zijn Pro; per artikel worden terugbetalingen niet van losse artikelen afgetrokken, en de grafiek meldt dat.
 
 **Free en Pro:** Free dekt uitgaven per categorie (of één categorie) voor deze week of deze maand. Al het andere - projecten, tags, winkels, woorden, inkomsten, andere periodes, verdeling per winkel of in de tijd - is Pro. Je kunt tot 10 grafieken per 10 minuten aanvragen.
+
+## Vastgezette vragen
+
+Houd een van je eigen berichten ingedrukt en kies **Vraag vastzetten**. Vastgezette vragen verschijnen als chips boven het tekstveld (op desktop ook in de gesprekkenlijst). Tik op een chip om opnieuw te vragen met actuele gegevens; houd ingedrukt om los te maken. Je kunt maximaal 8 vragen vastzetten.

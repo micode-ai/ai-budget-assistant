@@ -447,6 +447,15 @@ export default {
     projectAnalyticsComingSoon: 'Project analytics coming soon',
   },
   chat: {
+    pins: {
+      title: 'Pinned questions',
+      pin: 'Pin question',
+      unpin: 'Unpin',
+      unpinTitle: 'Remove this pin?',
+      chipHint: 'Tap to ask again with current data',
+      limitTitle: 'Pin limit reached',
+      limitMessage: 'You can pin up to 8 questions. Unpin one first.',
+    },
     suggestOverBudget: 'Over budget',
     suggestOverBudgetQ: 'Which categories am I over budget in?',
     suggestDebtLent: '{{name}} owes me',

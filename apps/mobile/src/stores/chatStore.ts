@@ -4,6 +4,7 @@ import { generateUUID } from '@budget/shared-utils';
 import { api } from '@/services/api';
 import { useSubscriptionStore } from '@/stores/subscriptionStore';
 import { useUpgradeStore } from '@/stores/upgradeStore';
+import { useChatPinsStore } from '@/stores/chatPinsStore';
 import i18n from '@/i18n';
 import * as chatRepository from '@/db/chatRepository';
 import { sortConversationsForDisplay, type ConversationListStatus } from '@/features/chat/chatLayout';
@@ -577,6 +578,7 @@ export const useChatStore = create<ChatState>()((set, get) => ({
   // account-scoped teardown should not leave one running regardless.
   reset: () => {
     if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    useChatPinsStore.getState().reset();
     set({
       conversations: [],
       currentConversationId: null,

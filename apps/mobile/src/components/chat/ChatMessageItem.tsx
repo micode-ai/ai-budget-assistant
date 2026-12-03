@@ -9,6 +9,7 @@ import { ActionResultCard } from './ActionResultCard';
 import type { ChatMessage } from '@/stores/chatStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
+import { useChatPinsStore } from '@/stores/chatPinsStore';
 
 interface ChatMessageItemProps {
   item: ChatMessage;
@@ -95,10 +96,23 @@ export function ChatMessageItem({
   const isOtherMember = item.role === 'user' && !!item.senderUserId && item.senderUserId !== userId;
   const isUser = isOwnMessage;
 
+  const handlePin = async () => {
+    try {
+      const res = await useChatPinsStore.getState().pin(item.content);
+      if (res === 'limit') showAlert(t('chat.pins.limitTitle'), t('chat.pins.limitMessage'));
+    } catch {
+      showAlert(t('common.error'), t('errors.chatError'));
+    }
+  };
+
   const handleLongPress = () => {
     const preview = item.content.length > 80 ? item.content.slice(0, 80) + '…' : item.content;
     showAlert('', preview, [
       { text: t('common.copy'), onPress: () => Clipboard.setStringAsync(item.content) },
+      // Only the user's own typed questions can be pinned; the text is re-sent as typed.
+      ...(isOwnMessage
+        ? [{ text: t('chat.pins.pin'), onPress: handlePin }]
+        : []),
       { text: t('common.cancel'), style: 'cancel' },
     ]);
   };

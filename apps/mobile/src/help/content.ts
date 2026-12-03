@@ -62,6 +62,8 @@ export async function loadHelpContent(lang: HelpLanguage): Promise<HelpSection[]
     case 'br':
       mod = await import('./content/br');
       break;
+    default:
+      mod = await import('./content/en');
   }
   loaded[lang] = mod.sections;
   return mod.sections;

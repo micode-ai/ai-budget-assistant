@@ -18,6 +18,7 @@ import type { ChatMessage } from '@/stores/chatStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { ChatMessageItem, ChatHistorySheet } from '@/components/chat';
 import { ChatSuggestionChips } from './ChatSuggestionChips';
+import { ChatPinnedChips } from './ChatPinnedChips';
 import { AiUsageBadge } from '@/components/AiUsageBadge';
 import type { UseChatScreenDataReturn } from '@/features/chat/useChatScreenData';
 // `RenameConversationDialog` lives under `chat/desktop/` because that is
@@ -210,6 +211,8 @@ export function ChatMobile({ chat }: ChatMobileProps) {
             ))}
           </View>
         )}
+
+        <ChatPinnedChips onSelect={chat.sendMessage} disabled={chat.isLoading} />
 
         <View style={styles.inputContainer}>
           <TouchableOpacity

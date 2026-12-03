@@ -18,6 +18,7 @@ import {
 } from '@/features/chat/chatLayout';
 import { ConversationRowMenu } from './ConversationRowMenu';
 import { RenameConversationDialog } from './RenameConversationDialog';
+import { PinnedQuestionsRailSection } from './PinnedQuestionsRailSection';
 
 interface ConversationRailProps {
   /** Resolved by the caller via `resolveRailState` — never `'hidden'` here,
@@ -32,6 +33,8 @@ interface ConversationRailProps {
    *  this component only calls it back on the `'retry'` state's header
    *  button — same function, `chat.loadConversations`. */
   loadConversations: () => Promise<void>;
+  /** Re-asks a pinned question as a new message. */
+  onSendPinnedQuestion: (text: string) => void;
 }
 
 /**
@@ -80,6 +83,7 @@ export function ConversationRail({
   onSelectConversation,
   onNewConversation,
   loadConversations,
+  onSendPinnedQuestion,
 }: ConversationRailProps) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -177,6 +181,8 @@ export function ConversationRail({
         </Pressable>
 
         <View style={styles.divider} />
+
+        <PinnedQuestionsRailSection onSend={onSendPinnedQuestion} />
 
         {state === 'retry' ? (
           <Pressable

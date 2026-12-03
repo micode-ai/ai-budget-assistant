@@ -451,6 +451,15 @@ export default {
     projectAnalyticsComingSoon: 'Analityka projektów wkrótce',
   },
   chat: {
+    pins: {
+      title: 'Przypięte pytania',
+      pin: 'Przypnij pytanie',
+      unpin: 'Odepnij',
+      unpinTitle: 'Usunąć to przypięcie?',
+      chipHint: 'Dotknij, aby zapytać ponownie z aktualnymi danymi',
+      limitTitle: 'Osiągnięto limit',
+      limitMessage: 'Możesz przypiąć do 8 pytań. Najpierw odepnij jedno.',
+    },
     suggestOverBudget: 'Przekroczony budżet',
     suggestOverBudgetQ: 'W jakich kategoriach przekroczyłem budżet?',
     suggestDebtLent: '{{name}} jest mi winien',

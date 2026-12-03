@@ -274,3 +274,7 @@ En la app el gráfico aparece bajo la respuesta con un botón **Compartir** que 
 En Telegram, WhatsApp y Slack, si tus palabras encajan con varias cosas (por ejemplo una categoría y una tienda), el bot dibuja la primera, y un botón bajo el gráfico ofrece redibujarlo para la otra, por ejemplo para la categoría del mismo nombre. El botón funciona solo para ti y durante 24 horas. Los tres desgloses son Pro; por artículo los reembolsos no se restan de cada artículo y el gráfico lo indica.
 
 **Free y Pro:** Free cubre los gastos por categoría (o una categoría) de esta semana o este mes. Todo lo demás - proyectos, etiquetas, tiendas, palabras, ingresos, otros periodos, desglose por tienda o en el tiempo - es Pro. Puedes pedir hasta 10 gráficos cada 10 minutos.
+
+## Preguntas fijadas
+
+Mantén pulsado uno de tus mensajes y elige **Fijar pregunta**. Las preguntas fijadas aparecen como chips sobre el campo de texto (y en la lista de conversaciones en escritorio). Toca un chip para preguntar de nuevo con datos actuales; mantenlo pulsado para quitarlo. Puedes fijar hasta 8.

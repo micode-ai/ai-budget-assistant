@@ -449,6 +449,15 @@ export default {
     projectAnalyticsComingSoon: 'Аналітыка па праектах хутка з\'явіцца',
   },
   chat: {
+    pins: {
+      title: 'Замацаваныя пытанні',
+      pin: 'Замацаваць пытанне',
+      unpin: 'Адмацаваць',
+      unpinTitle: 'Адмацаваць гэтае пытанне?',
+      chipHint: 'Націсніце, каб спытаць зноў па свежых данных',
+      limitTitle: 'Дасягнуты ліміт',
+      limitMessage: 'Можна замацаваць да 8 пытанняў. Спачатку адмацуйце адно.',
+    },
     suggestOverBudget: 'Перавышаны бюджэт',
     suggestOverBudgetQ: 'У якіх катэгорыях я перавысіў бюджэт?',
     suggestDebtLent: '{{name}} вінен мне',

@@ -447,6 +447,15 @@ export default {
     projectAnalyticsComingSoon: 'Análise por projeto em breve',
   },
   chat: {
+    pins: {
+      title: 'Perguntas fixadas',
+      pin: 'Fixar pergunta',
+      unpin: 'Desafixar',
+      unpinTitle: 'Remover esta pergunta fixada?',
+      chipHint: 'Toque para perguntar de novo com dados atuais',
+      limitTitle: 'Limite atingido',
+      limitMessage: 'Pode fixar até 8 perguntas. Desafixe uma primeiro.',
+    },
     suggestOverBudget: 'Acima do orçamento',
     suggestOverBudgetQ: 'Em que categorias ultrapassei o orçamento?',
     suggestDebtLent: '{{name}} deve-me',

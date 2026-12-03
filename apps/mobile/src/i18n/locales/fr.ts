@@ -447,6 +447,15 @@ export default {
     projectAnalyticsComingSoon: 'Analytique par projets bientôt disponible',
   },
   chat: {
+    pins: {
+      title: 'Questions épinglées',
+      pin: 'Épingler la question',
+      unpin: 'Désépingler',
+      unpinTitle: 'Retirer cette épingle ?',
+      chipHint: 'Touchez pour reposer la question avec les données actuelles',
+      limitTitle: 'Limite atteinte',
+      limitMessage: "Vous pouvez épingler jusqu'à 8 questions. Désépinglez-en une d'abord.",
+    },
     suggestOverBudget: 'Budget dépassé',
     suggestOverBudgetQ: 'Dans quelles catégories ai-je dépassé mon budget ?',
     suggestDebtLent: '{{name}} me doit',

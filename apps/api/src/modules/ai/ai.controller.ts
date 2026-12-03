@@ -22,6 +22,7 @@ import { AiUsageGuard } from '../subscriptions/guards/ai-usage.guard';
 import { TrackAiUsage } from '../subscriptions/decorators/track-ai-usage.decorator';
 import { AuthenticatedRequest } from '../../common/types';
 import { WhisperService } from './services/whisper.service';
+import { ChatPinnedQuestionsService } from './services/chat-pinned-questions.service';
 import { ChatService } from './services/chat.service';
 import { CategorizationService } from './services/categorization.service';
 import { OcrService } from './services/ocr.service';
@@ -38,7 +39,7 @@ import { PriceTagService } from './services/price-tag.service';
 import { UsageTrackingService } from '../subscriptions/usage-tracking.service';
 import { PrismaService } from '../../database/prisma.service';
 import { getAiCostMultiplier } from './services/model-resolver';
-import { UpdateConversationTitleDto } from './dto';
+import { UpdateConversationTitleDto, PinChatQuestionDto } from './dto';
 
 @Controller('ai')
 @UseGuards(JwtAuthGuard, AccountContextGuard)
@@ -58,6 +59,7 @@ export class AiController {
     private readonly priceTagService: PriceTagService,
     private readonly subscriptionsService: UsageTrackingService,
     private readonly prisma: PrismaService,
+    private readonly pinnedQuestions: ChatPinnedQuestionsService,
   ) {}
 
   // Forward-geocode a typed query into up to 5 candidate places for the expense
@@ -206,6 +208,23 @@ export class AiController {
     @Param('id') id: string,
   ) {
     await this.chatService.deleteConversation(req.user.id, id, req.accountId);
+  }
+
+  // Per-USER pinned questions (not account-scoped). See docs/contracts/chat-pinned-questions.md
+  @Get('chat/pinned-questions')
+  async listPinnedQuestions(@Req() req: AuthenticatedRequest) {
+    return this.pinnedQuestions.list(req.user.id);
+  }
+
+  @Post('chat/pinned-questions')
+  async pinQuestion(@Req() req: AuthenticatedRequest, @Body() dto: PinChatQuestionDto) {
+    return this.pinnedQuestions.pin(req.user.id, dto.text);
+  }
+
+  @Delete('chat/pinned-questions/:id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async unpinQuestion(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    await this.pinnedQuestions.unpin(req.user.id, id);
   }
 
   @Put('chat/conversations/:id/pin')

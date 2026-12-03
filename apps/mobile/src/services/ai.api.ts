@@ -203,6 +203,22 @@ export const aiApi = {
     });
   },
 
+  // Per-user pinned questions (docs/contracts/chat-pinned-questions.md).
+  getPinnedQuestions() {
+    return httpClient.request<Array<{ id: string; text: string; createdAt: string }>>('/ai/chat/pinned-questions');
+  },
+
+  pinQuestion(text: string) {
+    return httpClient.request<{ id: string; text: string; createdAt: string }>('/ai/chat/pinned-questions', {
+      method: 'POST',
+      body: JSON.stringify({ text }),
+    });
+  },
+
+  unpinQuestion(id: string) {
+    return httpClient.request<void>(`/ai/chat/pinned-questions/${id}`, { method: 'DELETE' });
+  },
+
   // PUT, not POST: the body carries the desired end state and the operation
   // is idempotent in both directions (pinning an already-pinned conversation,
   // or unpinning an already-unpinned one, are both no-ops server-side).

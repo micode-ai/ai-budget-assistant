@@ -274,3 +274,7 @@ Dans l'app, le graphique apparaît sous la réponse avec un bouton **Partager** 
 Dans Telegram, WhatsApp et Slack, quand vos mots correspondent à plusieurs choses (par exemple une catégorie et un magasin), le bot dessine la première, et un bouton sous le graphique propose de le redessiner pour l'autre, par exemple pour la catégorie du même nom. Le bouton ne fonctionne que pour vous et pendant 24 heures. Les trois répartitions sont Pro ; par article, les remboursements ne sont pas déduits des articles individuels, et le graphique l'indique.
 
 **Free et Pro :** Free couvre les dépenses par catégorie (ou une catégorie) pour cette semaine ou ce mois. Tout le reste - projets, étiquettes, magasins, mots, revenus, autres périodes, répartition par magasin ou dans le temps - est Pro. Vous pouvez demander jusqu'à 10 graphiques toutes les 10 minutes.
+
+## Questions épinglées
+
+Appuyez longuement sur l'un de vos messages et choisissez **Épingler la question**. Les questions épinglées apparaissent en puces au-dessus du champ de texte (et dans la liste des conversations sur ordinateur). Touchez une puce pour reposer la question avec les données actuelles ; appuyez longuement pour la désépingler. Jusqu'à 8 questions.

@@ -289,3 +289,7 @@ In the app the chart appears under the answer with a **Share** button that sends
 In Telegram, WhatsApp and Slack, when your words fit more than one thing (say a category and a store), the bot draws the first, and a button under the chart offers to redraw it as the other match, such as the category of the same name. The button works for you only and for 24 hours. All three groupings are Pro; by item, refunds are not subtracted from single items, and the chart says so.
 
 **Free and Pro:** Free covers spending by category (or one category) for this week or this month. Everything else - projects, tags, stores, words, income, other periods, store or over-time breakdowns - is Pro. You can request up to 10 charts every 10 minutes.
+
+## Pinned questions
+
+Long-press one of your own messages and choose **Pin question**. Pinned questions appear as chips above the text field (and in the conversation list on desktop). Tap a chip to ask it again with current data; long-press a chip to unpin it. You can pin up to 8 questions.

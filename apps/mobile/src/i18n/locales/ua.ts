@@ -451,6 +451,15 @@ export default {
     projectAnalyticsComingSoon: 'Аналітика за проєктами скоро з\'явиться',
   },
   chat: {
+    pins: {
+      title: 'Закріплені запитання',
+      pin: 'Закріпити запитання',
+      unpin: 'Відкріпити',
+      unpinTitle: 'Відкріпити це запитання?',
+      chipHint: 'Натисніть, щоб запитати знову за свіжими даними',
+      limitTitle: 'Досягнуто ліміт',
+      limitMessage: 'Можна закріпити до 8 запитань. Спочатку відкріпіть одне.',
+    },
     suggestOverBudget: 'Перевищено бюджет',
     suggestOverBudgetQ: 'У яких категоріях я перевищив бюджет?',
     suggestDebtLent: '{{name}} винен мені',

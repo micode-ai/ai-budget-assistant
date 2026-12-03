@@ -106,6 +106,7 @@ the section you came for — it states what must not break and why. A missing se
 - [chat-suggested-questions](features/chat-suggested-questions.md) — tappable starter questions from the user's own data
 - [chat-conversation-management](features/chat-conversation-management.md) — rename, delete, pin,
   and the sharing control
+- [chat-pinned-questions](features/chat-pinned-questions.md) — pin habitual questions, one-tap re-ask
 - [chat-spending-questions](features/chat-spending-questions.md) — split-aware category answers and
   line-item product search
 - [chat-undo-last-action](features/chat-undo-last-action.md) — revert the most recent confirmed

@@ -447,6 +447,15 @@ export default {
     projectAnalyticsComingSoon: 'Projekt-Analytik kommt bald',
   },
   chat: {
+    pins: {
+      title: 'Angepinnte Fragen',
+      pin: 'Frage anpinnen',
+      unpin: 'Lösen',
+      unpinTitle: 'Diese Anheftung entfernen?',
+      chipHint: 'Tippen, um mit aktuellen Daten erneut zu fragen',
+      limitTitle: 'Limit erreicht',
+      limitMessage: 'Du kannst bis zu 8 Fragen anpinnen. Löse zuerst eine.',
+    },
     suggestOverBudget: 'Über dem Budget',
     suggestOverBudgetQ: 'In welchen Kategorien liege ich über dem Budget?',
     suggestDebtLent: '{{name}} schuldet mir',

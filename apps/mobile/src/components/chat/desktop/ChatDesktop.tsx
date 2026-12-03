@@ -132,6 +132,7 @@ export function ChatDesktop({ chat }: ChatDesktopProps) {
           onSelectConversation={chat.loadConversation}
           onNewConversation={chat.startNewConversation}
           loadConversations={chat.loadConversations}
+          onSendPinnedQuestion={chat.sendMessage}
         />
       )}
 

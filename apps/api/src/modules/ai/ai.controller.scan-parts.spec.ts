@@ -28,7 +28,7 @@ describe('AiController.scanReceipt multi-part', () => {
     prisma.user.findUnique.mockResolvedValue({ aiModel: 'balanced' });
     controller = new AiController(
       {} as never, {} as never, {} as never, ocr as never, {} as never, {} as never, {} as never,
-      {} as never, {} as never, {} as never, {} as never, {} as never, subs as never, prisma as never,
+      {} as never, {} as never, {} as never, {} as never, {} as never, subs as never, prisma as never, {} as never,
     );
   });
 

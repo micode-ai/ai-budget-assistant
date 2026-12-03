@@ -451,6 +451,15 @@ export default {
     projectAnalyticsComingSoon: 'Аналитика по проектам скоро появится',
   },
   chat: {
+    pins: {
+      title: 'Закреплённые вопросы',
+      pin: 'Закрепить вопрос',
+      unpin: 'Открепить',
+      unpinTitle: 'Открепить этот вопрос?',
+      chipHint: 'Нажмите, чтобы спросить снова по свежим данным',
+      limitTitle: 'Достигнут лимит',
+      limitMessage: 'Можно закрепить до 8 вопросов. Сначала открепите один.',
+    },
     suggestOverBudget: 'Превышен бюджет',
     suggestOverBudgetQ: 'В каких категориях я превысил бюджет?',
     suggestDebtLent: '{{name}} должен мне',

@@ -1524,6 +1524,10 @@ W aplikacji wykres pojawia się pod odpowiedzią z przyciskiem **Udostępnij**, 
 W Telegramie, WhatsAppie i Slacku, gdy Twoje słowa pasują do kilku rzeczy naraz (np. kategorii i sklepu), bot rysuje pierwszą, a przycisk pod wykresem proponuje narysować go dla drugiej, np. dla kategorii o tej samej nazwie. Przycisk działa tylko dla Ciebie i przez 24 godziny. Wszystkie trzy podziały to Pro; przy podziale na pozycje zwroty nie są odejmowane od pojedynczych pozycji, a wykres o tym informuje.
 
 **Free i Pro:** w planie Free są wydatki według kategorii (lub jednej kategorii) za ten tydzień lub ten miesiąc. Reszta - projekty, tagi, sklepy, słowa, przychody, inne okresy, podział na sklepy lub w czasie - to Pro. Możesz poprosić o maksymalnie 10 wykresów na 10 minut.
+
+## Przypięte pytania
+
+Przytrzymaj własną wiadomość i wybierz **Przypnij pytanie**. Przypięte pytania pojawiają się jako chipy nad polem tekstowym (na komputerze także na liście rozmów). Dotknij chipa, aby zapytać ponownie z aktualnymi danymi; przytrzymaj, aby odpiąć. Możesz przypiąć do 8 pytań.
 `,
   },
   {

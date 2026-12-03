@@ -47,6 +47,7 @@ narration calls use `resolveCheapModel()`. `whisper-1` transcribes voice and
 - [chat-suggested-questions](features/chat-suggested-questions.md) — tappable starter questions built from the user's own data
 - [chat-conversation-management](features/chat-conversation-management.md) — rename, delete, pin,
   sharing
+- [chat-pinned-questions](features/chat-pinned-questions.md) — pin habitual questions, one-tap re-ask
 - [chat-undo-last-action](features/chat-undo-last-action.md) — reverting the most recent confirmed
   write from inside the same conversation
 - [long-receipt](features/long-receipt.md) — `POST /ai/scan-receipt` with `images`: one call over

@@ -147,6 +147,7 @@ enum FeedEventType {
 // ---- Models ----
 
 model User {
+  chatPinnedQuestions        ChatPinnedQuestion[]
   supportThread              SupportThread?
   scheduledChartDigests      ScheduledChartDigest[]
   transactionRevisions       TransactionRevision[]
@@ -1322,6 +1323,21 @@ model ChatConversationPin {
   @@id([userId, conversationId])
   @@index([userId])
   @@map("chat_conversation_pins")
+}
+
+// Per-USER pinned chat question, re-sent as typed (never a stored answer).
+// Cap 8 is enforced in ChatPinnedQuestionsService. See docs/contracts/chat-pinned-questions.md
+model ChatPinnedQuestion {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  text      String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, text])
+  @@index([userId, createdAt])
+  @@map("chat_pinned_questions")
 }
 
 model ChatMessage {

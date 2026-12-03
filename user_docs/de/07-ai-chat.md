@@ -274,3 +274,7 @@ In der App erscheint das Diagramm unter der Antwort mit einer Schaltfläche **Te
 Passen deine Worte in Telegram, WhatsApp und Slack zu mehreren Dingen (etwa einer Kategorie und einem Geschäft), zeichnet der Bot das erste, und eine Schaltfläche unter dem Diagramm bietet an, es für das andere neu zu zeichnen, etwa für die gleichnamige Kategorie. Die Schaltfläche gilt nur für dich und 24 Stunden. Alle drei Aufteilungen sind Pro; nach Artikel werden Erstattungen nicht von einzelnen Artikeln abgezogen, und das Diagramm weist darauf hin.
 
 **Free und Pro:** Free umfasst Ausgaben nach Kategorie (oder eine Kategorie) für diese Woche oder diesen Monat. Alles andere - Projekte, Tags, Geschäfte, Wörter, Einnahmen, andere Zeiträume, Aufteilung nach Geschäft oder über die Zeit - ist Pro. Du kannst bis zu 10 Diagramme pro 10 Minuten anfordern.
+
+## Angepinnte Fragen
+
+Halte eine deiner eigenen Nachrichten gedrückt und wähle **Frage anpinnen**. Angepinnte Fragen erscheinen als Chips über dem Textfeld (am Desktop in der Konversationsliste). Tippe auf einen Chip, um die Frage mit aktuellen Daten erneut zu stellen; halte ihn gedrückt, um ihn zu lösen. Bis zu 8 Fragen sind möglich.

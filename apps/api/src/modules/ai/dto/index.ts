@@ -11,3 +11,10 @@ export class UpdateConversationTitleDto {
   @MaxLength(100)
   title: string;
 }
+
+export class PinChatQuestionDto {
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(500)
+  text: string;
+}
