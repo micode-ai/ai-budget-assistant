@@ -53,3 +53,45 @@ describe('UserContextBuilder — this month (ABA-792)', () => {
     expect(ctx.previousMonthStart).toBeUndefined();
   });
 });
+
+describe('UserContextBuilder — month totals cover the whole month', () => {
+  it('sums every spend row of the month, not just the 50 most recent', async () => {
+    const { builder, prisma } = makeBuilder(null);
+    const monthRows = Array.from({ length: 120 }, (_, i) => ({
+      amount: 10,
+      categoryId: i % 2 ? 'c-food' : 'c-fun',
+      category: { name: i % 2 ? 'Food' : 'Fun' },
+      categorySplits: [],
+    }));
+    // A receipt split across two categories: the splits decide, the row's own category is ignored.
+    monthRows.push({
+      amount: 100,
+      categoryId: 'c-food',
+      category: { name: 'Food' },
+      categorySplits: [
+        { amount: 70, categoryId: 'c-home', category: { name: 'Home' } },
+        { amount: 30, categoryId: 'c-food', category: { name: 'Food' } },
+      ],
+    } as any);
+    prisma.expense.findMany.mockImplementation(({ take }: any) =>
+      Promise.resolve(take === 50 ? monthRows.slice(0, 50) : monthRows),
+    );
+
+    const ctx = await builder.build('u1', 'a1');
+
+    expect(ctx.totalSpentThisMonth).toBe(1300);
+    expect(ctx.topCategories).toEqual([
+      { name: 'Home', amount: 70 },
+      { name: 'Food', amount: 630 },
+      { name: 'Fun', amount: 600 },
+    ].sort((a, b) => b.amount - a.amount));
+  });
+
+  it('leaves planned expenses and split-receivable debt rows out of the month total', async () => {
+    const { builder, prisma } = makeBuilder(null);
+    await builder.build('u1', 'a1');
+    const wheres = prisma.expense.findMany.mock.calls.map(([a]: any) => a.where);
+    const totals = wheres.find((w: any) => w.isPlanned === false);
+    expect(totals).toEqual(expect.objectContaining({ accountId: 'a1', isDeleted: false, isSplitReceivable: false }));
+  });
+});

@@ -29,7 +29,7 @@ function makeService(overrides: {
 
   const prisma: any = { category, expense, income, budgetCategory, expenseCategorySplit };
   const embeddingService: any = { embedAndStore: jest.fn().mockResolvedValue(undefined) };
-  const cacheService: any = { delByPrefix: jest.fn().mockResolvedValue(undefined) };
+  const cacheService: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
 
   const service = new CategoriesService(prisma, embeddingService, cacheService);
   return { service, prisma, embeddingService, cacheService };
@@ -67,8 +67,7 @@ describe('CategoriesService.create', () => {
     });
     expect(prisma.category.create).not.toHaveBeenCalled();
     expect(embeddingService.embedAndStore).toHaveBeenCalledWith('category', 'cat-old', 'Groceries');
-    expect(cacheService.delByPrefix).toHaveBeenCalledWith('chat:get_category_breakdown:acc-1:');
-    expect(cacheService.delByPrefix).toHaveBeenCalledWith('chat:get_expenses:acc-1:');
+    expect(cacheService.incr).toHaveBeenCalledWith('chat:ver:acc-1', expect.any(Number));
     expect(result).toEqual(expect.objectContaining({ id: 'cat-old', isDeleted: false }));
   });
 
@@ -223,7 +222,7 @@ describe('CategoriesService.update', () => {
 
     await service.update('acc-1', 'cat-1', { color: '#000' });
 
-    expect(cacheService.delByPrefix).toHaveBeenCalledWith('chat:get_category_breakdown:acc-1:');
+    expect(cacheService.incr).toHaveBeenCalledWith('chat:ver:acc-1', expect.any(Number));
   });
 
   // @@unique([accountId, name, type]) covers BOTH columns this PATCH can
@@ -393,7 +392,7 @@ describe('CategoriesService.remove', () => {
     const result = await service.remove('acc-1', 'cat-1');
 
     expect(prisma.category.update).toHaveBeenCalledWith({ where: { id: 'cat-1' }, data: { isDeleted: true } });
-    expect(cacheService.delByPrefix).toHaveBeenCalledWith('chat:get_expenses:acc-1:');
+    expect(cacheService.incr).toHaveBeenCalledWith('chat:ver:acc-1', expect.any(Number));
     expect(result).toEqual(expect.objectContaining({ id: 'cat-1', isDeleted: true }));
   });
 

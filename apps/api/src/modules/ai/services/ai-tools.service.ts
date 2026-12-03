@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { buildChatCacheKey, getChatCacheVersion } from '../../../common/cache/chat-cache-key';
 import OpenAI from 'openai';
 import { CacheService } from '../../../common/cache/cache.service';
 import { AiExpenseToolsService } from './ai-expense-tools.service';
@@ -51,6 +52,7 @@ export class AiToolsService {
     accountId: string,
     args: Record<string, unknown>,
     baseCurrency?: string,
+    version = 0,
   ): string {
     const sortedArgs = Object.keys(args)
       .sort()
@@ -58,7 +60,7 @@ export class AiToolsService {
     // baseCurrency is per-user (display currency) and changes the converted amounts,
     // so it MUST be part of the key — otherwise two members of one account with
     // different display currencies would share a cached (wrongly-converted) result.
-    return `chat:${actionType}:${accountId}:${baseCurrency || '-'}:${JSON.stringify(sortedArgs)}`;
+    return buildChatCacheKey(actionType, accountId, version, baseCurrency, JSON.stringify(sortedArgs));
   }
 
   async executeAction(
@@ -141,7 +143,8 @@ export class AiToolsService {
     if (actionType === 'show_chart' || actionType === 'draw_chart' || actionType === 'show_receipt') {
       return this.executeAction(actionType, args, accountId, userId, baseCurrency);
     }
-    const cacheKey = accountId ? this.buildToolCacheKey(actionType, accountId, args, baseCurrency) : null;
+    const version = accountId ? await getChatCacheVersion(this.cacheService, accountId) : 0;
+    const cacheKey = accountId ? this.buildToolCacheKey(actionType, accountId, args, baseCurrency, version) : null;
     if (cacheKey) {
       const cached = await this.cacheService.get<ChatActionResult>(cacheKey);
       if (cached) {

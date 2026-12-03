@@ -41,7 +41,7 @@ function makeService(opts: { existing?: boolean; found?: any } = {}) {
   const service = new ExpensesService(
     prisma,
     { checkAchievements: jest.fn().mockResolvedValue(undefined) } as any,
-    { delByPrefix: jest.fn().mockResolvedValue(undefined), del: jest.fn().mockResolvedValue(undefined) } as any,
+    { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined), del: jest.fn().mockResolvedValue(undefined) } as any,
     { checkExpense: jest.fn().mockResolvedValue(undefined) } as any,
     { upsertRule: jest.fn().mockResolvedValue(undefined) } as any,
     { expireForExpense: jest.fn().mockResolvedValue(undefined) } as any,

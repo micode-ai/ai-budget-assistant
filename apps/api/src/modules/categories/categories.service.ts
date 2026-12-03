@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException, ConflictException, ForbiddenException, BadRequestException } from '@nestjs/common';
+import { bumpChatCacheVersion } from '../../common/cache/chat-cache-key';
 import type { Category } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
 import { EmbeddingService } from '../ai/services/embedding.service';
@@ -16,8 +17,7 @@ export class CategoriesService {
 
   private invalidateChatCache(accountId: string): void {
     if (!accountId) return;
-    void this.cacheService.delByPrefix(`chat:get_category_breakdown:${accountId}:`);
-    void this.cacheService.delByPrefix(`chat:get_expenses:${accountId}:`);
+    void bumpChatCacheVersion(this.cacheService, accountId);
   }
 
   /**

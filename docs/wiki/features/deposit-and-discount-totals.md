@@ -63,9 +63,9 @@ the range, never the row count. They filter `amount > 0` (which excludes NULL), 
 **Default period is all history.** A narrow default window is the known first cause of "found
 nothing", and a deposit question is almost never scoped to a month.
 
-**Bust the cache per tool.** `invalidateExpenseChatCache` lists tools individually rather than
-clearing a blanket `chat:` prefix; without `chat:get_deposit_total:` and `chat:get_discount_total:`
-there, a receipt scanned right after the question serves a ten-minute-stale total.
+**Bust the cache by version.** Both tools are cached under `buildChatCacheKey`, so the single
+version bump in `invalidateExpenseChatCache` retires their results on every expense write; a receipt
+scanned right after the question must not serve a ten-minute-stale total.
 
 **Both are read actions** — not in `isWriteAction`, riding the generic cached `handleReadAction`
 path with no `chat.service.ts` branch.

@@ -47,7 +47,7 @@ describe('DebtsService.getDebtSummary', () => {
           description: 'Lunch money',
         },
       ],
-      lentRepayments: [{ id: 'r-1', amount: 100, date: new Date('2026-06-10'), description: 'paid back' }],
+      lentRepayments: [{ id: 'r-1', relatedDebtExpenseId: 'd-1', amount: 100, date: new Date('2026-06-10'), description: 'paid back' }],
     });
 
     const summary = await service.getDebtSummary('acc-1');
@@ -95,7 +95,7 @@ describe('DebtsService.getDebtSummary', () => {
           description: null,
         },
       ],
-      lentRepayments: [{ id: 'r-2', amount: 40, date: new Date('2026-06-15'), description: null }],
+      lentRepayments: [{ id: 'r-2', relatedDebtExpenseId: 'd-3', amount: 40, date: new Date('2026-06-15'), description: null }],
     });
 
     const summary = await service.getDebtSummary('acc-1');
@@ -116,7 +116,7 @@ describe('DebtsService.getDebtSummary', () => {
           description: 'Borrowed cash',
         },
       ],
-      borrowedRepayments: [{ id: 'r-3', amount: 20, date: new Date('2026-06-05'), description: null }],
+      borrowedRepayments: [{ id: 'r-3', relatedDebtIncomeId: 'b-1', amount: 20, date: new Date('2026-06-05'), description: null }],
     });
 
     const summary = await service.getDebtSummary('acc-1');
@@ -302,5 +302,58 @@ describe('DebtsService.recordRepayment — clientId resolution (ABA-374 bug clas
         data: expect.objectContaining({ relatedDebtIncomeId: 'server-debt-2' }),
       }),
     );
+  });
+});
+
+describe('DebtsService.getDebtSummary repayment lookup', () => {
+  const debt = (id: string, amount: number) => ({
+    id,
+    amount,
+    currencyCode: 'USD',
+    debtContactName: id,
+    debtDueDate: null,
+    date: new Date('2026-06-01'),
+    description: null,
+  });
+
+  it('loads repayments with ONE query per side and attributes them to the right debt', async () => {
+    const { service, expense, income } = makeService({
+      lentDebts: [debt('l-1', 100), debt('l-2', 50), debt('l-3', 10)],
+      lentRepayments: [
+        { id: 'r-a', relatedDebtExpenseId: 'l-1', amount: 30, date: new Date('2026-06-02'), description: null },
+        { id: 'r-b', relatedDebtExpenseId: 'l-2', amount: 50, date: new Date('2026-06-03'), description: null },
+        { id: 'r-c', relatedDebtExpenseId: 'l-1', amount: 20, date: new Date('2026-06-04'), description: null },
+      ],
+      borrowedDebts: [debt('b-1', 40), debt('b-2', 40)],
+      borrowedRepayments: [
+        { id: 'r-d', relatedDebtIncomeId: 'b-2', amount: 15, date: new Date('2026-06-05'), description: null },
+      ],
+    });
+
+    const summary = await service.getDebtSummary('acc-1');
+
+    const lentRepaymentQueries = income.findMany.mock.calls.filter(([a]: any) => a.where.isDebtRepayment);
+    const borrowedRepaymentQueries = expense.findMany.mock.calls.filter(([a]: any) => a.where.isDebtRepayment);
+    expect(lentRepaymentQueries).toHaveLength(1);
+    expect(borrowedRepaymentQueries).toHaveLength(1);
+    expect(lentRepaymentQueries[0][0].where.relatedDebtExpenseId).toEqual({ in: ['l-1', 'l-2', 'l-3'] });
+    expect(lentRepaymentQueries[0][0].where.accountId).toBe('acc-1');
+    expect(borrowedRepaymentQueries[0][0].where.relatedDebtIncomeId).toEqual({ in: ['b-1', 'b-2'] });
+
+    const byId = Object.fromEntries(summary.lent.map((d) => [d.id, d]));
+    expect(byId['l-1']).toEqual(expect.objectContaining({ totalRepaid: 50, remainingAmount: 50, status: 'active' }));
+    expect(byId['l-1'].repayments.map((r) => r.id)).toEqual(['r-a', 'r-c']);
+    expect(byId['l-2']).toEqual(expect.objectContaining({ totalRepaid: 50, remainingAmount: 0, status: 'paid' }));
+    expect(byId['l-3']).toEqual(expect.objectContaining({ totalRepaid: 0, remainingAmount: 10, repayments: [] }));
+    const bById = Object.fromEntries(summary.borrowed.map((d) => [d.id, d]));
+    expect(bById['b-1'].totalRepaid).toBe(0);
+    expect(bById['b-2']).toEqual(expect.objectContaining({ totalRepaid: 15, remainingAmount: 25 }));
+  });
+
+  it('runs no repayment query at all when there are no debts', async () => {
+    const { service, expense, income } = makeService();
+    await service.getDebtSummary('acc-1');
+    expect(income.findMany.mock.calls.filter(([a]: any) => a.where.isDebtRepayment)).toHaveLength(0);
+    expect(expense.findMany.mock.calls.filter(([a]: any) => a.where.isDebtRepayment)).toHaveLength(0);
   });
 });

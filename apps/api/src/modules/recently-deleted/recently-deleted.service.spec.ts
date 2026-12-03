@@ -8,7 +8,7 @@ function build() {
     income: { findFirst: jest.fn(), update: jest.fn(), findMany: jest.fn() },
     accountTransfer: { findFirst: jest.fn() },
   };
-  const cache: any = { del: jest.fn().mockResolvedValue(undefined), delByPrefix: jest.fn().mockResolvedValue(undefined) };
+  const cache: any = { del: jest.fn().mockResolvedValue(undefined), incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
   return { prisma, cache, service: new RecentlyDeletedService(prisma, cache) };
 }
 
@@ -81,7 +81,7 @@ describe('RecentlyDeletedService', () => {
     const { prisma, cache, service } = build();
     prisma.expense.findFirst.mockResolvedValue({ id: 'pk1', updatedAt: new Date(), relatedDebtIncomeId: null });
     await service.restore('acc', [{ entityType: 'expense', id: 'pk1' }]);
-    expect(cache.delByPrefix).toHaveBeenCalledWith('chat:get_expenses:acc:');
+    expect(cache.incr).toHaveBeenCalledWith('chat:ver:acc', expect.any(Number));
     expect(cache.del).toHaveBeenCalledWith('uc:acc');
   });
 
@@ -89,7 +89,7 @@ describe('RecentlyDeletedService', () => {
     const { prisma, cache, service } = build();
     prisma.expense.findFirst.mockResolvedValue(null);
     await service.restore('acc', [{ entityType: 'expense', id: 'gone' }]);
-    expect(cache.delByPrefix).not.toHaveBeenCalled();
+    expect(cache.incr).not.toHaveBeenCalled();
     expect(cache.del).not.toHaveBeenCalled();
   });
 });

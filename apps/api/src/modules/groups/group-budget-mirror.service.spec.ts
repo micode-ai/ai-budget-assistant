@@ -354,7 +354,7 @@ describe('GroupBudgetMirrorService (ABA-660)', () => {
     db = baseDb();
     prisma = makeDb(db);
     rates = { getRates: jest.fn(async () => ({ rates: { EUR: 1, PLN: 4.25 } })) };
-    cache = { delByPrefix: jest.fn(async () => undefined), del: jest.fn(async () => undefined), setIfAbsent: jest.fn(async () => true) };
+    cache = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn(async () => undefined), del: jest.fn(async () => undefined), setIfAbsent: jest.fn(async () => true) };
     svc = new GroupBudgetMirrorService(prisma, rates as any, cache);
   });
   afterEach(() => jest.useRealTimers());

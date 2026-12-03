@@ -23,7 +23,7 @@ describe('ExpenseBulkService.bulkUpdate id resolution', () => {
       $transaction: jest.fn(async (cb: any) => cb(tx)),
     };
     const cacheService: any = {
-      delByPrefix: jest.fn().mockResolvedValue(undefined),
+      incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined),
       del: jest.fn().mockResolvedValue(undefined),
     };
     const service = new ExpenseBulkService(prisma, cacheService);
@@ -102,7 +102,7 @@ describe('ExpenseBulkService.bulkUpdate tag usageCount', () => {
       expense: { findMany: jest.fn().mockResolvedValue([{ id: 'e1' }, { id: 'e2' }, { id: 'e3' }]) },
       $transaction: jest.fn(async (cb: any) => cb(tx)),
     };
-    const cache: any = { delByPrefix: jest.fn(), del: jest.fn() };
+    const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn(), del: jest.fn() };
     return { service: new ExpenseBulkService(prisma, cache), tx };
   };
 
@@ -136,7 +136,7 @@ describe('ExpenseBulkService.bulkUpdate merchant-rule learning', () => {
       },
       $transaction: jest.fn(async (cb: any) => cb(tx)),
     };
-    const cacheService: any = { delByPrefix: jest.fn(), del: jest.fn() };
+    const cacheService: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn(), del: jest.fn() };
     const merchantRules: any = { upsertRule: jest.fn().mockResolvedValue(undefined) };
     return { service: new ExpenseBulkService(prisma, cacheService, merchantRules), merchantRules };
   }

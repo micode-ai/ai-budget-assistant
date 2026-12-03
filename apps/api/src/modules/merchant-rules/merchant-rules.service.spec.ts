@@ -19,7 +19,7 @@ function makePrisma() {
 function makeCacheService() {
   return {
     del: jest.fn().mockResolvedValue(undefined),
-    delByPrefix: jest.fn().mockResolvedValue(undefined),
+    incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined),
   };
 }
 
@@ -363,7 +363,7 @@ describe('MerchantRulesService', () => {
       expect(result).toEqual({ updated: 0 });
       expect(prisma.expense.findMany).not.toHaveBeenCalled();
       expect(prisma.expense.updateMany).not.toHaveBeenCalled();
-      expect(cache.delByPrefix).not.toHaveBeenCalled();
+      expect(cache.incr).not.toHaveBeenCalled();
     });
 
     it('no-ops when the allow-list matches no expenses, without invalidating the cache', async () => {
@@ -377,7 +377,7 @@ describe('MerchantRulesService', () => {
 
       expect(result).toEqual({ updated: 0 });
       expect(prisma.expense.updateMany).not.toHaveBeenCalled();
-      expect(cache.delByPrefix).not.toHaveBeenCalled();
+      expect(cache.incr).not.toHaveBeenCalled();
     });
 
     it('invalidates the expense chat cache for the account after a successful move', async () => {
@@ -391,7 +391,7 @@ describe('MerchantRulesService', () => {
       await service.reapply('acc1', 'rule1', ['cat-a']);
 
       expect(cache.del).toHaveBeenCalledWith('uc:acc1');
-      expect(cache.delByPrefix).toHaveBeenCalledWith('chat:get_expenses:acc1:');
+      expect(cache.incr).toHaveBeenCalledWith('chat:ver:acc1', expect.any(Number));
     });
   });
 });

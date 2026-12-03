@@ -132,7 +132,7 @@ function fakePrisma(incomes: Row[], overrides: Record<string, Row> = {}) {
 }
 
 const rates = { getRates: jest.fn(async () => ({ rates: { PLN: 1, EUR: 0.25, USD: 0.27 } })) };
-const cache = () => ({ get: jest.fn(async () => null), set: jest.fn(async () => undefined), del: jest.fn(async () => undefined), delByPrefix: jest.fn(async () => undefined) });
+const cache = () => ({ get: jest.fn(async () => null), set: jest.fn(async () => undefined), del: jest.fn(async () => undefined), incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn(async () => undefined) });
 
 const plain = (over: Row = {}): Row => ({
   id: 'i', accountId: 'a1', userId: 'u1', amount: 0, currencyCode: 'PLN', date: day('2026-10-05'),

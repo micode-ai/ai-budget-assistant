@@ -5,6 +5,8 @@ import { CategoriesService } from '../../categories/categories.service';
 import { DebtsService } from '../../debts/debts.service';
 import { financialMonth, shiftFinancialMonth } from '../../../common/utils/financial-month';
 import { EXPENSE_NO_BLOB } from '../../../common/utils/expense-select';
+import { attributeToCategories } from '../../../common/utils/category-attribution';
+import { EXCLUDE_SPLIT_RECEIVABLE } from '../../../common/utils/expense-filters';
 
 const UC_TTL_SEC = 60;
 export const ucKey = (accountId: string) => `uc:${accountId}`;
@@ -82,27 +84,45 @@ export class UserContextBuilder {
       ? { accountId, date: { gte: startOfMonth }, isDeleted: false }
       : { userId, date: { gte: startOfMonth }, isDeleted: false };
 
-    const expenses = await this.prisma.expense.findMany({
-      where: expenseWhere,
-      select: {
-        ...EXPENSE_NO_BLOB,
-        category: true,
-        categorySplits: { where: { isDeleted: false }, include: { category: true } },
-        items: { where: { isDeleted: false } },
-      },
-      orderBy: { date: 'desc' },
-      take: 50,
-    });
+    const owner = accountId ? { accountId } : { userId };
+    // Independent reads run together (group of 4) instead of one after another.
+    const [expenses, monthRows, budgets, goals] = await Promise.all([
+      // The 50 most recent rows: ONLY for the prompt's "recent expenses" and "top items" samples.
+      this.prisma.expense.findMany({
+        where: expenseWhere,
+        select: {
+          ...EXPENSE_NO_BLOB,
+          category: true,
+          categorySplits: { where: { isDeleted: false }, include: { category: true } },
+          items: { where: { isDeleted: false } },
+        },
+        orderBy: { date: 'desc' },
+        take: 50,
+      }),
+      // EVERY spend row of the month, narrow columns only (no blob, no items). `totalSpentThisMonth`
+      // and `topCategories` used to be summed over just the 50 rows above, so they under-reported
+      // for any active user. Planned expenses and split-receivable debt rows are not spend.
+      this.prisma.expense.findMany({
+        where: { ...expenseWhere, isPlanned: false, ...EXCLUDE_SPLIT_RECEIVABLE },
+        select: {
+          amount: true,
+          categoryId: true,
+          category: { select: { name: true } },
+          categorySplits: { where: { isDeleted: false }, select: { amount: true, categoryId: true, category: { select: { name: true } } } },
+        },
+      }),
+      this.prisma.budget.findMany({
+        where: accountId
+          ? { accountId, isActive: true, isDeleted: false }
+          : { userId, isActive: true, isDeleted: false },
+        include: { categoryAllocations: { where: { isDeleted: false }, select: { id: true } } },
+      }),
+      this.prisma.savingsGoal.findMany({
+        where: accountId ? { accountId, status: 'active' } : { userId, status: 'active' },
+      }),
+    ]);
 
-    const budgetWhere = accountId
-      ? { accountId, isActive: true, isDeleted: false }
-      : { userId, isActive: true, isDeleted: false };
-    const budgets = await this.prisma.budget.findMany({
-      where: budgetWhere,
-      include: { categoryAllocations: { where: { isDeleted: false }, select: { id: true } } },
-    });
-
-    const totalSpent = expenses.reduce((sum: number, e: ExpenseWithCategory) => sum + Number(e.amount), 0);
+    const totalSpent = monthRows.reduce((sum: number, e) => sum + Number(e.amount), 0);
     // Sum ALL active monthly budgets. A budget's `amount` is its total whether or not it
     // is split into per-category allocations, so category budgets (e.g. a "Life" budget
     // with 8 allocations) must be counted too — excluding them made the context report
@@ -112,16 +132,11 @@ export class UserContextBuilder {
       .filter((b: BudgetRecord) => b.period === 'monthly')
       .reduce((sum: number, b: BudgetRecord) => sum + Number(b.amount), 0);
 
+    // Same split rule as get_category_breakdown: live splits decide, else the expense's own category.
     const categoryTotals = new Map<string, number>();
-    for (const expense of expenses as any[]) {
-      if (expense.categorySplits && expense.categorySplits.length > 0) {
-        for (const split of expense.categorySplits) {
-          const catName = split.category?.name || 'Uncategorized';
-          categoryTotals.set(catName, (categoryTotals.get(catName) || 0) + Number(split.amount));
-        }
-      } else {
-        const categoryName = expense.category?.name || 'Uncategorized';
-        categoryTotals.set(categoryName, (categoryTotals.get(categoryName) || 0) + Number(expense.amount));
+    for (const row of monthRows) {
+      for (const share of attributeToCategories(row)) {
+        categoryTotals.set(share.categoryName, (categoryTotals.get(share.categoryName) || 0) + share.amount);
       }
     }
 
@@ -165,40 +180,39 @@ export class UserContextBuilder {
       .slice(0, 10);
 
     const resolvedAccountId = accountId || (expenses[0] as any)?.accountId;
-    let tags: { name: string }[] = [];
-    let projects: { name: string; spent: number }[] = [];
-    let categoryNames: string[] = [];
 
-    if (resolvedAccountId) {
-      const accountTags = await this.prisma.tag.findMany({
-        where: { accountId: resolvedAccountId, isDeleted: false },
-        orderBy: { usageCount: 'desc' },
-        take: 20,
-      });
-      tags = accountTags.map((t: { name: string }) => ({ name: t.name }));
+    const [accountTags, accountProjects, allCategories, debtSummary] = await Promise.all([
+      resolvedAccountId
+        ? this.prisma.tag.findMany({
+            where: { accountId: resolvedAccountId, isDeleted: false },
+            orderBy: { usageCount: 'desc' },
+            take: 20,
+          })
+        : Promise.resolve([] as { name: string }[]),
+      resolvedAccountId
+        ? this.prisma.project.findMany({
+            where: { accountId: resolvedAccountId, isDeleted: false, isArchived: false },
+            include: {
+              projectExpenses: {
+                where: { isDeleted: false },
+                include: { expense: { select: { amount: true } } },
+              },
+            },
+          })
+        : Promise.resolve([]),
+      resolvedAccountId ? this.categoriesService.findAll(resolvedAccountId) : Promise.resolve([] as { name: string }[]),
+      accountId ? this.debtsService.getDebtSummary(accountId) : Promise.resolve(null),
+    ]);
 
-      const accountProjects = await this.prisma.project.findMany({
-        where: { accountId: resolvedAccountId, isDeleted: false, isArchived: false },
-        include: {
-          projectExpenses: {
-            where: { isDeleted: false },
-            include: { expense: { select: { amount: true } } },
-          },
-        },
-      });
-      projects = accountProjects.map((p: { name: string; projectExpenses: Array<{ expense: { amount: unknown } }> }) => ({
+    const tags: { name: string }[] = accountTags.map((t: { name: string }) => ({ name: t.name }));
+    const projects: { name: string; spent: number }[] = accountProjects.map(
+      (p: { name: string; projectExpenses: Array<{ expense: { amount: unknown } }> }) => ({
         name: p.name,
         spent: p.projectExpenses.reduce((sum: number, pe: { expense: { amount: unknown } }) => sum + Number(pe.expense.amount), 0),
-      }));
+      }),
+    );
+    const categoryNames: string[] = allCategories.map((c: { name: string }) => c.name);
 
-      const allCategories = await this.categoriesService.findAll(resolvedAccountId);
-      categoryNames = allCategories.map((c: { name: string }) => c.name);
-    }
-
-    const goalsWhere = accountId
-      ? { accountId, status: 'active' }
-      : { userId, status: 'active' };
-    const goals = await this.prisma.savingsGoal.findMany({ where: goalsWhere });
     const savingsGoals = goals.map((g: any) => ({
       id: g.id,
       name: g.name,
@@ -210,8 +224,7 @@ export class UserContextBuilder {
     }));
 
     let activeDebts: UserContext['activeDebts'] = [];
-    if (accountId) {
-      const debtSummary = await this.debtsService.getDebtSummary(accountId);
+    if (debtSummary) {
       activeDebts = [
         ...debtSummary.lent
           .filter((d: any) => d.status !== 'paid')
@@ -226,7 +239,6 @@ export class UserContextBuilder {
     // One cheap existence check per type, only when this month is empty.
     let hasAnyTransactions = expenses.length > 0;
     if (!hasAnyTransactions) {
-      const owner = accountId ? { accountId } : { userId };
       const [anyExpense, anyIncome] = await Promise.all([
         this.prisma.expense.findFirst({ where: { ...owner, isDeleted: false }, select: { id: true } }),
         this.prisma.income.findFirst({ where: { ...owner, isDeleted: false }, select: { id: true } }),

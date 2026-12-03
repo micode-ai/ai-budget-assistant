@@ -48,7 +48,7 @@ function makeService(overrides: {
 
   const cache: any = {
     del: jest.fn().mockResolvedValue(undefined),
-    delByPrefix: jest.fn().mockResolvedValue(undefined),
+    incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined),
   };
   const gamificationService: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
   const familyFeed: any = { recordEvent: jest.fn().mockResolvedValue(undefined) };
@@ -447,7 +447,7 @@ describe('IncomesService.create wallet currency registration', () => {
     };
     const cache: any = {
     del: jest.fn().mockResolvedValue(undefined),
-    delByPrefix: jest.fn().mockResolvedValue(undefined),
+    incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined),
   };
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
     const ensureCurrencies = jest.fn().mockResolvedValue(undefined);

@@ -82,7 +82,7 @@ function makeTripShareCreateService() {
     $transaction: jest.fn(async (cb: any) => cb(tx)),
   };
   const cacheService: any = {
-    delByPrefix: jest.fn().mockResolvedValue(undefined),
+    incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined),
     del: jest.fn().mockResolvedValue(undefined),
   };
   const gamificationService: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
@@ -199,7 +199,7 @@ describe('create — trip expense shares', () => {
 
     const prisma: any = { $transaction: jest.fn(async (cb: any) => cb(tx)) };
     const cacheService: any = {
-      delByPrefix: jest.fn().mockResolvedValue(undefined),
+      incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined),
       del: jest.fn().mockResolvedValue(undefined),
     };
     const gamificationService: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
@@ -284,7 +284,7 @@ function makeCreateHooksHandoffService() {
     $transaction: jest.fn(async (cb: any) => cb(tx)),
   };
   const cacheService: any = {
-    delByPrefix: jest.fn().mockResolvedValue(undefined),
+    incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined),
     del: jest.fn().mockResolvedValue(undefined),
   };
   const gamificationService: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
@@ -361,7 +361,7 @@ describe('create() hands off to ExpenseCreatedHooksService', () => {
       expenseCategorySplit: { createMany: jest.fn().mockResolvedValue({}) },
     };
     const prisma: any = { $transaction: jest.fn(async (cb: any) => cb(tx)) };
-    const cacheService: any = { delByPrefix: jest.fn().mockResolvedValue(undefined), del: jest.fn().mockResolvedValue(undefined) };
+    const cacheService: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined), del: jest.fn().mockResolvedValue(undefined) };
     const gamificationService: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
     const anomalyService: any = { checkExpense: jest.fn().mockResolvedValue(undefined), dismissForExpense: jest.fn().mockResolvedValue(undefined) };
     const merchantRulesService: any = { upsertRule: jest.fn().mockResolvedValue(undefined) };
@@ -461,7 +461,7 @@ function makeCategorizedItemsCreateService(opts: { existing?: boolean; storedIte
     $transaction: jest.fn(async (cb: any) => cb(tx)),
   };
   const cacheService: any = {
-    delByPrefix: jest.fn().mockResolvedValue(undefined),
+    incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined),
     del: jest.fn().mockResolvedValue(undefined),
   };
   const gamificationService: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
@@ -720,7 +720,7 @@ function makeItemsService(expense: { id: string; clientId: string }) {
   };
   // Item writes run in one transaction (ABA-886); the mock runs it against itself.
   prisma.$transaction = jest.fn(async (cb: any) => cb(prisma));
-  const cacheService: any = { delByPrefix: jest.fn(), del: jest.fn() };
+  const cacheService: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn(), del: jest.fn() };
   const service = new ExpensesService(
     prisma,
     {} as any,
@@ -1038,7 +1038,7 @@ function makeSplitDefenceService(opts: {
     $transaction: jest.fn(async (cb: any) => cb(tx)),
   };
 
-  const cacheService: any = { delByPrefix: jest.fn(), del: jest.fn().mockResolvedValue(undefined) };
+  const cacheService: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn(), del: jest.fn().mockResolvedValue(undefined) };
   const merchantRulesService: any = { upsertRule: jest.fn().mockResolvedValue(undefined) };
   const service = new ExpensesService(
     prisma,
@@ -1352,7 +1352,7 @@ describe('remove — receipt-split cleanup', () => {
         update: jest.fn().mockResolvedValue({}),
       },
     };
-    const cacheService: any = { delByPrefix: jest.fn(), del: jest.fn().mockResolvedValue(undefined) };
+    const cacheService: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn(), del: jest.fn().mockResolvedValue(undefined) };
     const gamificationService: any = {};
     const anomalyService: any = { dismissForExpense: jest.fn().mockResolvedValue(undefined) };
     const merchantRulesService: any = {};
@@ -1487,7 +1487,7 @@ describe('ExpensesService — createdByApp attribution', () => {
     const service = new ExpensesService(
       prisma,
       {} as any,
-      { delByPrefix: jest.fn(), del: jest.fn() } as any,
+      { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn(), del: jest.fn() } as any,
       {} as any,
       {} as any,
       makeReceiptSplitServiceStub(),

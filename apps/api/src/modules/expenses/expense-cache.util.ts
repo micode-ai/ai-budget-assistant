@@ -1,4 +1,5 @@
 import { CacheService } from '../../common/cache/cache.service';
+import { bumpChatCacheVersion } from '../../common/cache/chat-cache-key';
 import { ucKey } from '../ai/services/user-context-builder.service';
 
 /**
@@ -12,18 +13,11 @@ import { ucKey } from '../ai/services/user-context-builder.service';
 export async function invalidateExpenseChatCache(cacheService: CacheService, accountId: string): Promise<void> {
   if (!accountId) return;
   await Promise.all([
-    cacheService.delByPrefix(`chat:get_expenses:${accountId}:`),
-    cacheService.delByPrefix(`chat:get_budget_status:${accountId}:`),
-    cacheService.delByPrefix(`chat:get_category_breakdown:${accountId}:`),
-    // Reads `Expense.depositAmount` — the returnable-packaging deposit — which
-    // a receipt scan writes, so it goes stale on exactly the same events.
-    cacheService.delByPrefix(`chat:get_deposit_total:${accountId}:`),
-    // Reads `Expense.discountAmount` — same reasoning, a receipt scan writes it.
-    cacheService.delByPrefix(`chat:get_discount_total:${accountId}:`),
-    // The AI-chat layer caches the shield tool result in FRONT of getShield, so
-    // the internal `shield:` bust (post-create block) isn't enough on the chat
-    // surface — bust the chat-layer shield cache on every expense mutation too.
-    cacheService.delByPrefix(`chat:get_inflation_shield:${accountId}:`),
+    // One INCR orphans every versioned `chat:{tool}:{accountId}:v{n}:…` result for this account
+    // (get_expenses, get_budget_status, get_category_breakdown, get_deposit_total,
+    // get_discount_total, get_inflation_shield, …). A new cached chat read tool needs NOTHING here:
+    // it is covered as soon as its key is built through `buildChatCacheKey`.
+    bumpChatCacheVersion(cacheService, accountId),
     // Cached analytics chart PNGs (bots / AI chart tool) read the same expense rows.
     cacheService.delByPrefix(`chart:${accountId}:`),
     cacheService.del(ucKey(accountId)),

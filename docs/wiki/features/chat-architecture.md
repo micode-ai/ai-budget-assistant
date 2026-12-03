@@ -112,11 +112,15 @@ read. The two shopping-list writes are deliberately neither — they never queue
 
 ### Read actions and their cache
 
-`executeWithCache` keys a read on `chat:{actionType}:{accountId}:{baseCurrency}:{sorted-args JSON}`
-with a 10-minute TTL. `baseCurrency` is the caller's `user.currencyCode`: two members of one
+`executeWithCache` keys a read on `chat:{actionType}:{accountId}:v{n}:{baseCurrency}:{sorted-args JSON}`
+with a 10-minute TTL, where `n` is the account's cache version, `chat:ver:{accountId}`
+(`common/cache/chat-cache-key.ts`; a missing counter or a Redis outage reads as 0). `baseCurrency` is the caller's `user.currencyCode`: two members of one
 account with different display currencies would otherwise share a wrongly converted answer.
-Expense writes bust these keys through `invalidateExpenseChatCache` (`expense-cache.util.ts`),
-whose bust list is **per tool** — a new cached read tool must be added there.
+Expense writes bust these keys through `invalidateExpenseChatCache` (`expense-cache.util.ts`) with
+ONE `INCR` of that version (old keys are never read again and expire by their TTL; budget and category
+writes bump it too). There is no per-tool list any more: a new cached read tool is covered as long as
+its key comes from `buildChatCacheKey` — never build a `chat:` result key by hand, or it bypasses the
+version and serves stale answers.
 
 ### Debts and goals from chat
 
@@ -134,7 +138,10 @@ ids, so the model picks one from context, and an ambiguous name is the model's c
 
 `UserContextBuilder.build()` caches under `uc:{accountId}` (`ucKey`) for 60 s. Expense writes
 (`invalidateExpenseChatCache`) and income writes (`IncomesService` create/update/remove,
-`IncomeBulkService`) delete it so the next turn sees the write. `context.monthlyBudget` sums
+`IncomeBulkService`) delete it so the next turn sees the write. `totalSpentThisMonth` and `topCategories` are computed over EVERY spend row of the month (narrow
+columns, planned and split-receivable rows excluded, split attribution via `attributeToCategories`),
+not over the 50-row sample that feeds `recentExpenses`/`topItems` — summing the sample under-reported
+for active users. The builder's independent reads run in groups of four. `context.monthlyBudget` sums
 **every** active monthly budget, category-allocated ones included — excluding those once made the
 model tell users with only allocated budgets that they had no budget.
 

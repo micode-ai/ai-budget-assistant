@@ -476,6 +476,7 @@ Newest last within each section.
 - 2026-12-03 · [ABA-907](https://github.com/micode-ai/ai-budget-assistant/issues/947) — ~40 API expense reads and the app's `SELECT *` list reads pulled every receipt blob; `EXPENSE_NO_BLOB` + a guard spec, PRAGMA-derived column list on the device; receipt endpoints unchanged — `features/expenses-service.md`, `features/receipt-image-memory.md`.
 - 2026-12-03 · [ABA-908](https://github.com/micode-ai/ai-budget-assistant/issues/948) — per-user pinned chat questions (server table, cap 8, chips row + desktop rail group); new page `features/chat-pinned-questions.md`.
 - 2026-12-03 · [ABA-909](https://github.com/micode-ai/ai-budget-assistant/issues/949) — DB init memoised + `(account_id, date)` index, web hydrate parallel, `loadWallet` in-flight dedupe, selectors in the root/tabs layouts and `useHomeScreenData` (budget store kept whole on purpose) — `features/web-data-loading.md`, `features/home-screen.md`, `features/offline-first-sync.md`.
+- 2026-12-03 · [ABA-910](https://github.com/micode-ai/ai-budget-assistant/issues/950) — sync push concurrency 3, versioned chat read-cache keys (one INCR instead of seven SCANs), debt repayments per side, UserContext month total over the whole month (was 50 rows), parallel wallet summary reads, `account_members(user_id)` index, no global rawBody — `features/chat-architecture.md`, `features/debts.md`, `features/offline-first-sync.md`, `features/api-cross-cutting-utilities.md`, `features/deposit-and-discount-totals.md`.
 
 ## Queries
 

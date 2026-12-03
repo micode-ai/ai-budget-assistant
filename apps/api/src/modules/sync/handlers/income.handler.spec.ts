@@ -24,7 +24,7 @@ function makeCtx() {
     project: { findUnique: jest.fn().mockResolvedValue(null), findFirst: jest.fn().mockResolvedValue(null) },
   };
   prisma.$transaction = jest.fn(async (cb: any) => cb(prisma));
-  const cache: any = { del: jest.fn().mockResolvedValue(undefined) };
+  const cache: any = { del: jest.fn().mockResolvedValue(undefined), delByPrefix: jest.fn().mockResolvedValue(undefined) };
   const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
   const incomesService = new IncomesService(prisma, cache, gamification);
   const ctx: SyncHandlerContext = { prisma, expensesService: {} as any, incomesService, logger: new Logger('test') };

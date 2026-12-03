@@ -93,7 +93,7 @@ describe('BudgetsService.create — offline-first idempotency (ABA-316)', () => 
 
   function makeService(prisma: any) {
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
-    const cache: any = { delByPrefix: jest.fn().mockResolvedValue(undefined) };
+    const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     return new BudgetsService(prisma, gamification, cache);
   }
 
@@ -182,7 +182,7 @@ describe('BudgetsService.update — Sentry 2026-09-16 regressions', () => {
 
   function makeService(prisma: any) {
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
-    const cache: any = { delByPrefix: jest.fn().mockResolvedValue(undefined) };
+    const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     return new BudgetsService(prisma, gamification, cache);
   }
 
@@ -261,7 +261,7 @@ describe('BudgetsService.update — Sentry 2026-09-16 regressions', () => {
 describe('getHistory month stepping', () => {
   function makeHistoryService(prisma: any) {
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
-    const cache: any = { delByPrefix: jest.fn().mockResolvedValue(undefined) };
+    const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     return new BudgetsService(prisma, gamification, cache);
   }
 
@@ -378,7 +378,7 @@ describe('getHistory month stepping', () => {
 describe('BudgetsService.findOne — clientId resolution (ABA-374 bug class)', () => {
   function makeService(prisma: any) {
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
-    const cache: any = { delByPrefix: jest.fn().mockResolvedValue(undefined) };
+    const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     return new BudgetsService(prisma, gamification, cache);
   }
 
@@ -416,7 +416,7 @@ describe('BudgetsService.findOne — clientId resolution (ABA-374 bug class)', (
 describe('BudgetsService.getProgress — the projection does not re-spend a lump', () => {
   function makeService(prisma: any) {
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
-    const cache: any = { delByPrefix: jest.fn().mockResolvedValue(undefined) };
+    const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     return new BudgetsService(prisma, gamification, cache);
   }
 
@@ -505,7 +505,7 @@ describe('BudgetsService.getProgress — category budgets count splits', () => {
 
   function makeService(prisma: any) {
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
-    const cache: any = { delByPrefix: jest.fn().mockResolvedValue(undefined) };
+    const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     return new BudgetsService(prisma, gamification, cache);
   }
 
@@ -660,7 +660,7 @@ describe('BudgetsService.getHistory — periods count splits too', () => {
 
   function makeService(prisma: any) {
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
-    const cache: any = { delByPrefix: jest.fn().mockResolvedValue(undefined) };
+    const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     return new BudgetsService(prisma, gamification, cache);
   }
 
@@ -749,7 +749,7 @@ describe('BudgetsService — parent allocation rolls up subcategories', () => {
 
   function makeService(prisma: any) {
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
-    const cache: any = { delByPrefix: jest.fn().mockResolvedValue(undefined) };
+    const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     return new BudgetsService(prisma, gamification, cache);
   }
 
@@ -863,7 +863,7 @@ describe('BudgetsService — parent allocation rolls up subcategories', () => {
 describe('BudgetsService.createWithStatus / getProgress period bounds (public API)', () => {
   function makeService(prisma: any) {
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
-    const cache: any = { delByPrefix: jest.fn().mockResolvedValue(undefined) };
+    const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     return new BudgetsService(prisma, gamification, cache);
   }
 

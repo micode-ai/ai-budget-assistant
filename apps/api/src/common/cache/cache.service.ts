@@ -124,6 +124,23 @@ export class CacheService implements OnModuleDestroy {
     return raw ? (JSON.parse(raw) as T) : null;
   }
 
+  /**
+   * `INCR key` + refresh of its TTL, swallowing Redis errors like `get`/`set`. Used for per-account
+   * cache VERSION counters (`chat:ver:{accountId}`): bumping the version orphans every key built
+   * with the old one, which then expire by their own TTL. Returns the new value, or null on an outage.
+   */
+  async incr(key: string, ttlSec: number): Promise<number | null> {
+    try {
+      const results = await this.redis.multi().incr(key).expire(key, ttlSec).exec();
+      const [err, value] = results?.[0] ?? [null, null];
+      if (err) throw err;
+      return typeof value === 'number' ? value : null;
+    } catch (err) {
+      this.logger.warn(`cache incr failed for ${key}: ${(err as Error).message}`);
+      return null;
+    }
+  }
+
   async delByPrefix(prefix: string): Promise<void> {
     try {
       const pattern = `${prefix}*`;

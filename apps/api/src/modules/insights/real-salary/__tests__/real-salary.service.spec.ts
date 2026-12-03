@@ -25,7 +25,7 @@ function make(o: {
     expense: { findMany: jest.fn().mockResolvedValue(o.expenses ?? []) },
     category: { findMany: jest.fn().mockResolvedValue([]) },
   };
-  const cache: any = { get: jest.fn().mockResolvedValue(o.cached ?? null), set: cacheSet, delByPrefix: jest.fn() };
+  const cache: any = { get: jest.fn().mockResolvedValue(o.cached ?? null), set: cacheSet, incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn() };
   const fx: any = { getRates: jest.fn().mockResolvedValue({ rates: {} }) };
   const priceHistory: any = { getPriceHistory: jest.fn().mockResolvedValue(o.receipt ?? { inflationIndex: null, productCount: 0 }) };
   const official: any = { latestFor: jest.fn().mockResolvedValue(o.official === undefined ? { month: '2026-08', rates: { TOTAL: 3.5, CP04: 5.1 } } : o.official) };

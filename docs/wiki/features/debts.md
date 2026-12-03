@@ -30,6 +30,11 @@ nothing in the product ever reaches them.
 
 ## Invariants
 
+- **Repayments are loaded per side, never per debt.** `getDebtSummary` runs one `relatedDebtExpenseId`/
+  `relatedDebtIncomeId: { in: ids }` query for the lent side and one for the borrowed side, ordered by
+  date, then groups in memory; it also feeds `UserContext.activeDebts`, so an N+1 here is paid on every
+  chat turn.
+
 - **User-facing copy uses the app's own labels.** The Polish help once documented buttons that do
   not exist ("Zarejestruj spłatę", "Przeterminowany" — the app says `Zapisz spłatę`, `Zaległy`) and
   had lost its diacritics (ABA-628). Check `debt.*` in the locale files before writing about it.

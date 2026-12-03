@@ -1,4 +1,5 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { bumpChatCacheVersion } from '../../common/cache/chat-cache-key';
 import { PrismaService } from '../../database/prisma.service';
 import { GamificationService } from '../gamification/gamification.service';
 import { CacheService } from '../../common/cache/cache.service';
@@ -33,7 +34,7 @@ export class BudgetsService {
 
   private invalidateChatCache(accountId: string): void {
     if (!accountId) return;
-    void this.cacheService.delByPrefix(`chat:get_budget_status:${accountId}:`);
+    void bumpChatCacheVersion(this.cacheService, accountId);
   }
 
   private async resolveCategoryId(categoryId: string | undefined | null, accountId: string): Promise<string | null> {

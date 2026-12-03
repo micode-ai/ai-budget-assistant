@@ -19,7 +19,7 @@ function makeFullRow(over: any = {}) {
 }
 
 function makeSvc(prisma: any, cache?: any) {
-  const cacheService: any = cache ?? { delByPrefix: jest.fn(), del: jest.fn().mockResolvedValue(undefined) };
+  const cacheService: any = cache ?? { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn(), del: jest.fn().mockResolvedValue(undefined) };
   return new ExpensesService(
     prisma,
     {} as any,
@@ -155,7 +155,7 @@ describe('update() project link resolution', () => {
 describe('fire-and-forget failures are logged, not swallowed', () => {
   it('stopRecurring and remove log a rejected cache invalidation', async () => {
     const cache: any = {
-      delByPrefix: jest.fn().mockRejectedValue(new Error('redis down')),
+      incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockRejectedValue(new Error('redis down')),
       del: jest.fn().mockRejectedValue(new Error('redis down')),
     };
     const prisma: any = {

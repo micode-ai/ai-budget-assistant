@@ -42,24 +42,12 @@ async function bootstrap() {
   // app-wide 50 MB parser so an anonymous request cannot make the API buffer 50 MB (ABA-809).
   for (const path of SMALL_BODY_PATHS) app.use(path, smallBodyLimit());
 
-  // Increase body size limit for base64 audio/image uploads
-  // verify callback preserves rawBody for Stripe webhook signature verification
-  app.use(
-    json({
-      limit: '50mb',
-      verify: (req: any, _res, buf) => {
-        req.rawBody = buf;
-      },
-    }),
-  );
-  app.use(
-    urlencoded({
-      extended: true,
-      verify: (req: any, _res, buf) => {
-        req.rawBody = buf;
-      },
-    }),
-  );
+  // Increase body size limit for base64 audio/image uploads. No `verify`/rawBody here: the only routes
+  // that verify an HMAC over the raw bytes (Stripe, Slack events + interactivity, WhatsApp) are all in
+  // SMALL_BODY_PATHS, whose own parsers above keep `rawBody` (1 MB cap). Keeping a second copy of every
+  // body up to 50 MB for all other routes only cost heap.
+  app.use(json({ limit: '50mb' }));
+  app.use(urlencoded({ extended: true }));
 
   // Global prefix. The exclusion list (inbound webhooks + the receipt-split
   // guest pages) lives in its own module so it can be unit-tested against the

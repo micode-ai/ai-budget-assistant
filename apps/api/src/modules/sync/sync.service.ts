@@ -29,6 +29,8 @@ type RelationChange = Extract<
  * SYNC_ENTITY_HANDLERS registry — so this class stays the thin dispatcher +
  * relation-junction handler + pull-side snapshot builder.
  */
+const SYNC_PUSH_CONCURRENCY = 3;
+
 @Injectable()
 export class SyncService {
   private readonly logger = new Logger(SyncService.name);
@@ -52,7 +54,10 @@ export class SyncService {
   }
 
   async pushChanges(accountId: string, userId: string, changes: SyncChange[]): Promise<SyncResult[]> {
-    const BATCH_SIZE = 10;
+    // Each expense change runs in its own interactive $transaction that holds a pooled connection
+    // (prod `connection_limit=10`). A batch of 10 under Promise.all let ONE device flushing an offline
+    // queue take the whole pool and starve every other request, so keep it well below the limit.
+    const BATCH_SIZE = SYNC_PUSH_CONCURRENCY;
     const results: SyncResult[] = [];
 
     for (let i = 0; i < changes.length; i += BATCH_SIZE) {
@@ -238,7 +243,9 @@ export class SyncService {
 
   async pullChanges(accountId: string, userId: string, since: Date) {
     // Get all entities updated since the given timestamp
-    const [expenses, expenseItems, budgets, categories, incomes, tags, projects, expenseTags, projectExpenses, categorySplits, portfolioHoldings, investmentTransactions, shoppingLists, shoppingListItems, children, expenseChildren] = await Promise.all([
+    // 16 independent reads, run in groups of 4 so one pull does not take the connection pool (prod
+    // `connection_limit=10`). Results are identical to the old single Promise.all.
+    const [expenses, expenseItems, budgets, categories] = await Promise.all([
       this.prisma.expense.findMany({
         where: {
           accountId,
@@ -266,6 +273,8 @@ export class SyncService {
           updatedAt: { gt: since },
         },
       }),
+    ]);
+    const [incomes, tags, projects, expenseTags] = await Promise.all([
       this.prisma.income.findMany({
         where: {
           accountId,
@@ -275,10 +284,14 @@ export class SyncService {
       this.prisma.tag.findMany({ where: { accountId, updatedAt: { gt: since } } }),
       this.prisma.project.findMany({ where: { accountId, updatedAt: { gt: since } } }),
       this.prisma.expenseTag.findMany({ where: { updatedAt: { gt: since }, expense: { accountId } } }),
+    ]);
+    const [projectExpenses, categorySplits, portfolioHoldings, investmentTransactions] = await Promise.all([
       this.prisma.projectExpense.findMany({ where: { updatedAt: { gt: since }, project: { accountId } } }),
       this.prisma.expenseCategorySplit.findMany({ where: { updatedAt: { gt: since }, expense: { accountId } } }),
       this.prisma.portfolioHolding.findMany({ where: { accountId, updatedAt: { gt: since } }, include: { asset: true } }),
       this.prisma.investmentTransaction.findMany({ where: { accountId, updatedAt: { gt: since } } }),
+    ]);
+    const [shoppingLists, shoppingListItems, children, expenseChildren] = await Promise.all([
       this.prisma.shoppingList.findMany({ where: { accountId, updatedAt: { gt: since } } }),
       this.prisma.shoppingListItem.findMany({ where: { accountId, updatedAt: { gt: since } }, include: { shoppingList: { select: { clientId: true } } } }),
       this.prisma.child.findMany({ where: { accountId, updatedAt: { gt: since } } }),

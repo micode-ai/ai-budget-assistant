@@ -76,7 +76,7 @@ describe('UsersController.updateProfile real-salary cache', () => {
   function makeWithCache() {
     const update = jest.fn().mockResolvedValue({ id: 'u1', email: 'a@b.c', name: 'A', timezone: 'Europe/Berlin' });
     const usersService = { update, listAccountIds: jest.fn().mockResolvedValue(['acc1', 'acc2']) } as any;
-    const cache = { delByPrefix: jest.fn().mockResolvedValue(undefined) } as any;
+    const cache = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) } as any;
     const controller = new UsersController(usersService, {} as any, {} as any, {} as any, {} as any, cache, {} as any);
     return { controller, usersService, cache };
   }

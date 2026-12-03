@@ -21,7 +21,7 @@ through it — which is fewer than the code suggests.
 
 **Write local, queue, push.** A write lands in SQLite immediately and is queued via the `syncQueue`
 table; the push happens when the network allows. `SyncService.pushChanges()` processes the
-`changes[]` array in parallel batches of 10 — enough to make a large resync fast without the
+`changes[]` array in parallel batches of 3 (`SYNC_PUSH_CONCURRENCY`: each expense change holds a pooled connection in its own transaction, and prod has `connection_limit=10`; pull likewise runs its 16 reads in groups of 4) — enough to make a large resync fast without the
 contention of unbounded parallelism.
 
 **Handlers are plain functions, not providers.** Each `process<Entity>Change` is a standalone

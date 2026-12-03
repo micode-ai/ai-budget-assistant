@@ -40,7 +40,7 @@ describe('CategoriesController - server-owned key fields through the real Valida
         CategoriesService,
         { provide: PrismaService, useValue: prisma },
         { provide: EmbeddingService, useValue: { embedAndStore: jest.fn().mockResolvedValue(undefined) } },
-        { provide: CacheService, useValue: { delByPrefix: jest.fn().mockResolvedValue(undefined) } },
+        { provide: CacheService, useValue: { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) } },
       ],
     })
       .overrideGuard(JwtAuthGuard).useValue(passThrough)

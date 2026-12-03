@@ -92,12 +92,12 @@ export class WalletService {
     // Deleted rows are fetched too: a soft-deleted row means the user hid that
     // currency, and resolveWalletCurrencies needs to see it to keep it hidden
     // rather than re-derive it from the movements.
-    const walletBalances = await this.prisma.walletBalance.findMany({
+    const walletBalancesQ = this.prisma.walletBalance.findMany({
       where: { accountId },
     });
 
     // Get income totals grouped by currency
-    const incomeTotals = await this.prisma.income.groupBy({
+    const incomeTotalsQ = this.prisma.income.groupBy({
       by: ['currencyCode'],
       // isSplitReceivable: false — an income whose money another row already
       // accounts for (same rule as the expense query below).
@@ -109,46 +109,61 @@ export class WalletService {
     // isSplitReceivable: false excludes the debt rows a receipt split creates —
     // that money already left as the original receipt expense. See
     // common/utils/expense-filters.ts for the full accounting rationale.
-    const expenseTotals = await this.prisma.expense.groupBy({
+    const expenseTotalsQ = this.prisma.expense.groupBy({
       by: ['currencyCode'],
       where: { accountId, isDeleted: false, isPlanned: false, ...EXCLUDE_SPLIT_RECEIVABLE },
       _sum: { amount: true },
     });
 
     // Get exchange totals (money going out per currency)
-    const exchangeOut = await this.prisma.currencyExchange.groupBy({
+    const exchangeOutQ = this.prisma.currencyExchange.groupBy({
       by: ['fromCurrency'],
       where: { accountId, isDeleted: false },
       _sum: { fromAmount: true },
     });
 
     // Get exchange totals (money coming in per currency)
-    const exchangeIn = await this.prisma.currencyExchange.groupBy({
+    const exchangeInQ = this.prisma.currencyExchange.groupBy({
       by: ['toCurrency'],
       where: { accountId, isDeleted: false },
       _sum: { toAmount: true },
     });
 
     // Get transfers out of this account
-    const transfersOut = await this.prisma.accountTransfer.groupBy({
+    const transfersOutQ = this.prisma.accountTransfer.groupBy({
       by: ['fromCurrency'],
       where: { fromAccountId: accountId, isDeleted: false },
       _sum: { fromAmount: true },
     });
 
     // Get transfers into this account (exclude transfers counted as income to avoid double-counting)
-    const transfersIn = await this.prisma.accountTransfer.groupBy({
+    const transfersInQ = this.prisma.accountTransfer.groupBy({
       by: ['toCurrency'],
       where: { toAccountId: accountId, isDeleted: false, countAsIncome: false },
       _sum: { toAmount: true },
     });
 
     // True-up corrections: wallet-only, never part of spend or income totals.
-    const adjustmentTotals = await this.prisma.walletAdjustment.groupBy({
+    const adjustmentTotalsQ = this.prisma.walletAdjustment.groupBy({
       by: ['currencyCode'],
       where: { accountId, isDeleted: false },
       _sum: { delta: true },
     });
+
+    // Eight independent reads in two groups of four. The queries above are lazy Prisma promises:
+    // they run when awaited here, so each group holds at most four pooled connections at once.
+    const [walletBalances, incomeTotals, expenseTotals, exchangeOut] = await Promise.all([
+      walletBalancesQ,
+      incomeTotalsQ,
+      expenseTotalsQ,
+      exchangeOutQ,
+    ]);
+    const [exchangeIn, transfersOut, transfersIn, adjustmentTotals] = await Promise.all([
+      exchangeInQ,
+      transfersOutQ,
+      transfersInQ,
+      adjustmentTotalsQ,
+    ]);
     const adjustmentMap = new Map<string, number>();
     for (const a of adjustmentTotals) {
       adjustmentMap.set(a.currencyCode, Number(a._sum.delta || 0));

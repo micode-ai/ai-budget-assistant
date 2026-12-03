@@ -12,6 +12,35 @@ const DEBT_ROW_SELECT = {
   description: true,
 } as const;
 
+interface DebtRow {
+  id: string;
+  amount: unknown;
+  currencyCode: string;
+  debtContactName: string | null;
+  debtDueDate: Date | null;
+  date: Date;
+  description: string | null;
+}
+
+interface RepaymentRow {
+  id: string;
+  amount: unknown;
+  date: Date;
+  description: string | null;
+}
+
+function groupRepayments<R extends RepaymentRow>(rows: R[], key: (r: R) => string | null): Map<string, R[]> {
+  const map = new Map<string, R[]>();
+  for (const r of rows) {
+    const k = key(r);
+    if (!k) continue;
+    const list = map.get(k);
+    if (list) list.push(r);
+    else map.set(k, [r]);
+  }
+  return map;
+}
+
 @Injectable()
 export class DebtsService {
   constructor(private readonly prisma: PrismaService) {}
@@ -24,41 +53,16 @@ export class DebtsService {
       orderBy: { date: 'desc' },
     });
 
-    // 2. For each lent debt, find repayment incomes (isDebtRepayment=true, relatedDebtExpenseId=expense.id)
-    const lentSummaries = await Promise.all(
-      lentDebts.map(async (debt) => {
-        const repayments = await this.prisma.income.findMany({
-          where: { accountId, isDebtRepayment: true, relatedDebtExpenseId: debt.id, isDeleted: false },
+    // 2. One query for ALL repayment incomes of these debts (was one query per debt), grouped in memory.
+    //    The date-asc order is applied before grouping, so each debt's list keeps its old order.
+    const lentRepayments = lentDebts.length
+      ? await this.prisma.income.findMany({
+          where: { accountId, isDebtRepayment: true, relatedDebtExpenseId: { in: lentDebts.map((d) => d.id) }, isDeleted: false },
+          select: { id: true, amount: true, date: true, description: true, relatedDebtExpenseId: true },
           orderBy: { date: 'asc' },
-        });
-        const totalRepaid = repayments.reduce((sum, r) => sum + Number(r.amount), 0);
-        const remaining = Number(debt.amount) - totalRepaid;
-        const now = new Date();
-        let status: 'active' | 'paid' | 'overdue' = 'active';
-        if (remaining <= 0) status = 'paid';
-        else if (debt.debtDueDate && debt.debtDueDate < now) status = 'overdue';
-
-        return {
-          id: debt.id,
-          type: 'lent' as const,
-          contactName: debt.debtContactName || 'Unknown',
-          originalAmount: Number(debt.amount),
-          currencyCode: debt.currencyCode,
-          totalRepaid,
-          remainingAmount: Math.max(0, remaining),
-          status,
-          dueDate: debt.debtDueDate,
-          date: debt.date,
-          description: debt.description,
-          repayments: repayments.map((r) => ({
-            id: r.id,
-            amount: Number(r.amount),
-            date: r.date,
-            description: r.description,
-          })),
-        };
-      }),
-    );
+        })
+      : [];
+    const lentSummaries = this.summarize('lent', lentDebts, groupRepayments(lentRepayments, (r) => r.relatedDebtExpenseId));
 
     // 3. Find all incomes where isDebt=true (money I borrowed)
     const borrowedDebts = await this.prisma.income.findMany({
@@ -66,42 +70,15 @@ export class DebtsService {
       orderBy: { date: 'desc' },
     });
 
-    // 4. For each borrowed debt, find repayment expenses
-    const borrowedSummaries = await Promise.all(
-      borrowedDebts.map(async (debt) => {
-        const repayments = await this.prisma.expense.findMany({
-          where: { accountId, isDebtRepayment: true, relatedDebtIncomeId: debt.id, isDeleted: false },
-          select: { id: true, amount: true, date: true, description: true },
+    // 4. Same single-query shape for the repayment expenses of the borrowed side
+    const borrowedRepayments = borrowedDebts.length
+      ? await this.prisma.expense.findMany({
+          where: { accountId, isDebtRepayment: true, relatedDebtIncomeId: { in: borrowedDebts.map((d) => d.id) }, isDeleted: false },
+          select: { id: true, amount: true, date: true, description: true, relatedDebtIncomeId: true },
           orderBy: { date: 'asc' },
-        });
-        const totalRepaid = repayments.reduce((sum, r) => sum + Number(r.amount), 0);
-        const remaining = Number(debt.amount) - totalRepaid;
-        const now = new Date();
-        let status: 'active' | 'paid' | 'overdue' = 'active';
-        if (remaining <= 0) status = 'paid';
-        else if (debt.debtDueDate && debt.debtDueDate < now) status = 'overdue';
-
-        return {
-          id: debt.id,
-          type: 'borrowed' as const,
-          contactName: debt.debtContactName || 'Unknown',
-          originalAmount: Number(debt.amount),
-          currencyCode: debt.currencyCode,
-          totalRepaid,
-          remainingAmount: Math.max(0, remaining),
-          status,
-          dueDate: debt.debtDueDate,
-          date: debt.date,
-          description: debt.description,
-          repayments: repayments.map((r) => ({
-            id: r.id,
-            amount: Number(r.amount),
-            date: r.date,
-            description: r.description,
-          })),
-        };
-      }),
-    );
+        })
+      : [];
+    const borrowedSummaries = this.summarize('borrowed', borrowedDebts, groupRepayments(borrowedRepayments, (r) => r.relatedDebtIncomeId));
 
     // 5. Compute totals
     const defaultCurrency = lentSummaries[0]?.currencyCode || borrowedSummaries[0]?.currencyCode || 'USD';
@@ -116,6 +93,42 @@ export class DebtsService {
         currencyCode: defaultCurrency,
       },
     };
+  }
+
+  private summarize<T extends 'lent' | 'borrowed'>(
+    type: T,
+    debts: DebtRow[],
+    repaymentsByDebt: Map<string, RepaymentRow[]>,
+  ) {
+    const now = new Date();
+    return debts.map((debt) => {
+      const repayments = repaymentsByDebt.get(debt.id) ?? [];
+      const totalRepaid = repayments.reduce((sum, r) => sum + Number(r.amount), 0);
+      const remaining = Number(debt.amount) - totalRepaid;
+      let status: 'active' | 'paid' | 'overdue' = 'active';
+      if (remaining <= 0) status = 'paid';
+      else if (debt.debtDueDate && debt.debtDueDate < now) status = 'overdue';
+
+      return {
+        id: debt.id,
+        type,
+        contactName: debt.debtContactName || 'Unknown',
+        originalAmount: Number(debt.amount),
+        currencyCode: debt.currencyCode,
+        totalRepaid,
+        remainingAmount: Math.max(0, remaining),
+        status,
+        dueDate: debt.debtDueDate,
+        date: debt.date,
+        description: debt.description,
+        repayments: repayments.map((r) => ({
+          id: r.id,
+          amount: Number(r.amount),
+          date: r.date,
+          description: r.description,
+        })),
+      };
+    });
   }
 
   async recordRepayment(

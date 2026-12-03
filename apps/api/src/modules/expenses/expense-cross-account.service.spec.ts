@@ -60,7 +60,7 @@ function makeMergeService(overrides: {
   };
 
   const cacheService: any = {
-    delByPrefix: jest.fn().mockResolvedValue(undefined),
+    incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined),
     del: jest.fn().mockResolvedValue(undefined),
   };
   const anomalyService: any = { dismissForExpense: jest.fn().mockResolvedValue(undefined) };
@@ -226,7 +226,7 @@ describe('mergeExpenses (Tier 2)', () => {
       projectExpense: { upsert: jest.fn() },
     };
     const prisma: any = { $transaction: jest.fn(async (cb: any) => cb(tx)) };
-    const cacheService: any = { delByPrefix: jest.fn(), del: jest.fn() };
+    const cacheService: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn(), del: jest.fn() };
     const service = new ExpenseCrossAccountService(prisma, {} as any, cacheService);
     await expect(service.mergeExpenses('acc-1', 'user-1', { keepId: 'other-acc-expense', mergeId: 'merge-1' }))
       .rejects.toThrow(NotFoundException);
@@ -294,7 +294,7 @@ describe('ExpenseCrossAccountService.moveToAccount', () => {
       $transaction: jest.fn(async (cb: any) => cb(tx)),
     };
     const cacheService: any = {
-      delByPrefix: jest.fn().mockResolvedValue(undefined),
+      incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined),
       del: jest.fn().mockResolvedValue(undefined),
     };
     const anomalyService: any = { dismissForExpense: jest.fn().mockResolvedValue(undefined) };

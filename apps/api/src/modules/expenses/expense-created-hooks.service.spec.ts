@@ -33,7 +33,7 @@ function makeReconcileHooksService(overrides: {
     },
   };
   const cacheService: any = {
-    delByPrefix: jest.fn().mockResolvedValue(undefined),
+    incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined),
     del: jest.fn().mockResolvedValue(undefined),
   };
   const anomalyService: any = {
@@ -138,7 +138,7 @@ function makeHooksService(overrides: {
     },
   };
   const cacheService: any = {
-    delByPrefix: jest.fn().mockResolvedValue(undefined),
+    incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined),
     del: jest.fn().mockResolvedValue(undefined),
   };
   const anomalyService: any = {
@@ -303,7 +303,7 @@ describe('onExpenseCreated', () => {
 describe('onExpenseCreated wallet currency registration', () => {
   function makeService() {
     const prisma: any = { expense: { findFirst: jest.fn().mockResolvedValue(null) } };
-    const cacheService: any = { delByPrefix: jest.fn().mockResolvedValue(undefined) };
+    const cacheService: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     const anomalyService: any = { checkExpense: jest.fn().mockResolvedValue(undefined) };
     const ensureCurrencies = jest.fn().mockResolvedValue(undefined);
     const service = new ExpenseCreatedHooksService(
@@ -357,7 +357,7 @@ describe('onExpenseCreated — merge a receipt into the bank copy', () => {
   function make(bankRow: { id: string } | null) {
     const prisma: any = { expense: { findFirst: jest.fn().mockResolvedValue(bankRow), findMany: jest.fn(), update: jest.fn() } };
     const anomalyService: any = { checkExpense: jest.fn().mockResolvedValue(undefined) };
-    const cacheService: any = { delByPrefix: jest.fn().mockResolvedValue(undefined) };
+    const cacheService: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     const crossAccount: any = { mergeExpenses: jest.fn().mockResolvedValue({}) };
     const service = new ExpenseCreatedHooksService(
       prisma, anomalyService, cacheService,
@@ -408,7 +408,7 @@ describe('onExpenseCreated — merge a receipt into the bank copy', () => {
 describe('onExpenseCreated budget mirror trigger', () => {
   function makeService() {
     const prisma: any = { expense: { findFirst: jest.fn().mockResolvedValue(null) } };
-    const cacheService: any = { delByPrefix: jest.fn().mockResolvedValue(undefined) };
+    const cacheService: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     const anomalyService: any = { checkExpense: jest.fn().mockResolvedValue(undefined) };
     const afterPersonalWrite = jest.fn();
     const service = new ExpenseCreatedHooksService(
