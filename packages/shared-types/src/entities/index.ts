@@ -28,6 +28,7 @@ export * from './user-subscription';
 export * from './anomaly-alert';
 export * from './merchant-rule';
 export * from './purchase-request';
+export * from './wishlist';
 export * from './family-feed';
 export * from './trip';
 export * from './group';

@@ -285,6 +285,7 @@ model User {
 
   importBatches        ImportBatch[]
   purchaseRequests     PurchaseRequest[]     @relation("PurchaseRequestCreator")
+  wishlistItems        WishlistItem[]
   purchaseRequestVotes PurchaseRequestVote[] @relation("PurchaseRequestVoter")
   feedEvents           FamilyFeedEvent[]
   feedReactions        FeedReaction[]
@@ -471,6 +472,7 @@ model Account {
   productCategoryRules           ProductCategoryRule[]
   goalContributions              GoalContribution[]
   purchaseRequests               PurchaseRequest[]
+  wishlistItems                  WishlistItem[]
   feedEvents                     FamilyFeedEvent[]
   settleUpTransactions           SettleUpTransaction[]
   productAliases                 ProductAlias[]
@@ -3527,4 +3529,37 @@ model ScheduledChartDigest {
   @@unique([userId, chartType])
   @@index([userId])
   @@map("scheduled_chart_digests")
+}
+
+// ---- Wishlist with a cooling-off timer ----
+
+enum WishlistStatus {
+  WAITING
+  READY
+  BOUGHT
+  DROPPED
+}
+
+model WishlistItem {
+  id          String         @id @default(cuid())
+  accountId   String         @map("account_id")
+  userId      String         @map("user_id")
+  name        String
+  price       Decimal        @db.Decimal(12, 2)
+  currency    String
+  url         String?
+  waitHours   Int            @map("wait_hours")
+  remindAt    DateTime       @map("remind_at")
+  status      WishlistStatus @default(WAITING)
+  notifiedAt  DateTime?      @map("notified_at")
+  decidedAt   DateTime?      @map("decided_at")
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([accountId, userId, status])
+  @@index([status, remindAt])
+  @@map("wishlist_items")
 }

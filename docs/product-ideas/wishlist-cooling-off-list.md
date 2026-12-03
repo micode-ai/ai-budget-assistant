@@ -1,10 +1,11 @@
 ---
 id: wishlist-cooling-off-list
 title: 'Wishlist with a cooling-off timer for impulse purchases'
-status: idea
+status: building
 priority: P2
 created_at: 2026-11-26
 jira_ticket:
+orchestration_run: 6bc58454-0be8-4854-916b-b34e8078dde4
 ---
 
 # Wishlist with a cooling-off timer for impulse purchases

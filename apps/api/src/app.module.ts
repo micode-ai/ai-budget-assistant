@@ -57,6 +57,7 @@ import { CloseOutModule } from './modules/close-out/close-out.module';
 import { MerchantRulesModule } from './modules/merchant-rules/merchant-rules.module';
 import { CacheModule } from './common/cache/cache.module';
 import { PurchaseRequestsModule } from './modules/purchase-requests/purchase-requests.module';
+import { WishlistModule } from './modules/wishlist/wishlist.module';
 import { FamilyFeedModule } from './modules/family-feed/family-feed.module';
 import { TripSettleUpModule } from './modules/trip-settle-up/trip-settle-up.module';
 import { PriceHistoryModule } from './modules/price-history/price-history.module';
@@ -164,6 +165,7 @@ import { McpModule } from './modules/mcp/mcp.module';
     ImportBatchesModule,
     UserSubscriptionsModule,
     PurchaseRequestsModule,
+    WishlistModule,
     FamilyFeedModule,
     TripSettleUpModule,
     PriceHistoryModule,

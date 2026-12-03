@@ -469,6 +469,7 @@ Newest last within each section.
 - 2026-12-02 · [ABA-900](https://github.com/micode-ai/ai-budget-assistant/issues/940) — bot photo handlers: `receiptFields` and `livePendingReceiptId` now live in `common/bot-receipt-parts.ts` (first slice of the triplicated-receipt-flow tech-debt; the rest of the flow is still copied per platform). Pages touched: `features/long-receipt.md`.
 - 2026-12-03 · [ABA-901](https://github.com/micode-ai/ai-budget-assistant/issues/941) — group-level trip recap endpoint and share card; new page `features/trip-recap.md`. Push to members deferred.
 - 2026-12-03 · [ABA-902](https://github.com/micode-ai/ai-budget-assistant/issues/942) — bank import suggests pairing a previewed row with an already-saved imported row in another own account (same amount/currency, ±3 days) and commits an accepted pair as one `AccountTransfer`; the counterpart keeps its `externalRef` while soft-deleted, rollback restores it via `importBatchId`/`supersededRows`; mobile UI still to do. Page: `features/bank-statement-import.md`.
+- 2026-12-03 · [ABA-903](https://github.com/micode-ai/ai-budget-assistant/issues/943) — wishlist with a cooling-off timer, backend only: new table rather than `isPlanned` expenses, personal scope, hourly CAS cron + push, saved-by-waiting is a per-currency estimate; page `features/wishlist-cooling-off.md`.
 
 ## Queries
 
