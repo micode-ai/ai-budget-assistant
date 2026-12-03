@@ -4221,6 +4221,10 @@ Tippe auf ein beliebiges Abonnement, um den Bearbeitungsbildschirm zu öffnen. D
 ## Betrachter-Rolle
 
 Wenn deine Kontorolle **Betrachter** ist, kannst du die Abonnementliste einsehen, aber keine Abonnements hinzufügen, bearbeiten oder löschen.
+
+## Abo kündigen
+
+Öffne ein Abo und tippe auf **Kündigen oder verwalten**. Bei beliebten Diensten öffnet sich deren eigene Kündigungsseite, sonst suchen wir im Web nach der Kündigung. Danach fragt die App **Gekündigt?** — bei „Ja“ wird das Abo inaktiv.
 `,
   },
   {

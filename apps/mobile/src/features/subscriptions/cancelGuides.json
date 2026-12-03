@@ -1,0 +1,456 @@
+[
+  {
+    "id": "netflix",
+    "name": "Netflix",
+    "patterns": [
+      "netflix"
+    ],
+    "url": "https://www.netflix.com/cancelplan",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "spotify",
+    "name": "Spotify",
+    "patterns": [
+      "spotify"
+    ],
+    "url": "https://www.spotify.com/account/subscription/",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "youtube-premium",
+    "name": "Youtube Premium",
+    "patterns": [
+      "youtube premium",
+      "youtube music"
+    ],
+    "url": "https://www.youtube.com/paid_memberships",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "disney-plus",
+    "name": "Disney Plus",
+    "patterns": [
+      "disney+",
+      "disney plus"
+    ],
+    "url": "https://www.disneyplus.com/account/subscription",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "hbo-max",
+    "name": "Hbo Max",
+    "patterns": [
+      "hbo max",
+      "max.com"
+    ],
+    "url": "https://www.max.com/account/subscription",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "amazon-prime",
+    "name": "Amazon Prime",
+    "patterns": [
+      "amazon prime",
+      "prime video"
+    ],
+    "url": "https://www.amazon.com/mc",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "apple-subscriptions",
+    "name": "Apple Subscriptions",
+    "patterns": [
+      "apple music",
+      "apple tv",
+      "icloud",
+      "apple one"
+    ],
+    "url": "https://support.apple.com/en-us/118428",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "google-one",
+    "name": "Google One",
+    "patterns": [
+      "google one",
+      "google play"
+    ],
+    "url": "https://play.google.com/store/account/subscriptions",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "canal-plus",
+    "name": "Canal Plus",
+    "patterns": [
+      "canal+",
+      "canal plus"
+    ],
+    "url": "https://www.canalplus.com/pl/moje-konto/",
+    "markets": [
+      "pl"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "player-pl",
+    "name": "Player Pl",
+    "patterns": [
+      "player.pl",
+      "player plus"
+    ],
+    "url": "https://player.pl/konto",
+    "markets": [
+      "pl"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "tidal",
+    "name": "Tidal",
+    "patterns": [
+      "tidal"
+    ],
+    "url": "https://account.tidal.com/subscription",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "deezer",
+    "name": "Deezer",
+    "patterns": [
+      "deezer"
+    ],
+    "url": "https://www.deezer.com/account/subscription",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "audible",
+    "name": "Audible",
+    "patterns": [
+      "audible"
+    ],
+    "url": "https://www.audible.com/account/overview",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "storytel",
+    "name": "Storytel",
+    "patterns": [
+      "storytel"
+    ],
+    "url": "https://www.storytel.com/pl/pl/account",
+    "markets": [
+      "pl",
+      "de",
+      "nl"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "empik-go",
+    "name": "Empik Go",
+    "patterns": [
+      "empik go"
+    ],
+    "url": "https://www.empik.com/konto",
+    "markets": [
+      "pl"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "chatgpt",
+    "name": "Chatgpt",
+    "patterns": [
+      "chatgpt",
+      "openai"
+    ],
+    "url": "https://help.openai.com/en/articles/6950777-how-do-i-cancel-my-chatgpt-subscription",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "claude",
+    "name": "Claude",
+    "patterns": [
+      "claude.ai",
+      "claude pro",
+      "anthropic"
+    ],
+    "url": "https://support.anthropic.com/en/articles/8325610-how-do-i-cancel-my-paid-subscription",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "microsoft-365",
+    "name": "Microsoft 365",
+    "patterns": [
+      "microsoft 365",
+      "office 365",
+      "xbox game pass"
+    ],
+    "url": "https://account.microsoft.com/services",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "adobe",
+    "name": "Adobe",
+    "patterns": [
+      "adobe",
+      "creative cloud"
+    ],
+    "url": "https://account.adobe.com/plans",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "dropbox",
+    "name": "Dropbox",
+    "patterns": [
+      "dropbox"
+    ],
+    "url": "https://www.dropbox.com/account/plan",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "patterns": [
+      "notion"
+    ],
+    "url": "https://www.notion.so/my-account",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "canva",
+    "name": "Canva",
+    "patterns": [
+      "canva"
+    ],
+    "url": "https://www.canva.com/settings/billing-and-plans",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "duolingo",
+    "name": "Duolingo",
+    "patterns": [
+      "duolingo"
+    ],
+    "url": "https://support.duolingo.com/hc/en-us/articles/204830690",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "playstation-plus",
+    "name": "Playstation Plus",
+    "patterns": [
+      "playstation plus",
+      "ps plus"
+    ],
+    "url": "https://www.playstation.com/account/subscription-management/",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "nintendo-online",
+    "name": "Nintendo Online",
+    "patterns": [
+      "nintendo switch online"
+    ],
+    "url": "https://accounts.nintendo.com/shop/subscription",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "linkedin-premium",
+    "name": "Linkedin Premium",
+    "patterns": [
+      "linkedin premium"
+    ],
+    "url": "https://www.linkedin.com/premium/products/",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "nordvpn",
+    "name": "Nordvpn",
+    "patterns": [
+      "nordvpn"
+    ],
+    "url": "https://my.nordaccount.com/dashboard/nordvpn/",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "hbo-go-skyshowtime",
+    "name": "Hbo Go Skyshowtime",
+    "patterns": [
+      "skyshowtime"
+    ],
+    "url": "https://www.skyshowtime.com/account",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "dazn",
+    "name": "Dazn",
+    "patterns": [
+      "dazn"
+    ],
+    "url": "https://www.dazn.com/account",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "revolut",
+    "name": "Revolut",
+    "patterns": [
+      "revolut premium",
+      "revolut metal",
+      "revolut plus"
+    ],
+    "url": "https://help.revolut.com/help/profile-and-plan/",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "github-copilot",
+    "name": "Github Copilot",
+    "patterns": [
+      "github copilot"
+    ],
+    "url": "https://github.com/settings/billing",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "zalando-plus",
+    "name": "Zalando Plus",
+    "patterns": [
+      "zalando plus"
+    ],
+    "url": "https://www.zalando.pl/myaccount/",
+    "markets": [
+      "pl",
+      "de"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "allegro-smart",
+    "name": "Allegro Smart",
+    "patterns": [
+      "allegro smart"
+    ],
+    "url": "https://allegro.pl/moje-allegro/smart",
+    "markets": [
+      "pl"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "cda-premium",
+    "name": "Cda Premium",
+    "patterns": [
+      "cda premium"
+    ],
+    "url": "https://www.cda.pl/premium",
+    "markets": [
+      "pl"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "tinder",
+    "name": "Tinder",
+    "patterns": [
+      "tinder"
+    ],
+    "url": "https://tinder.com/app/settings",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "id": "strava",
+    "name": "Strava",
+    "patterns": [
+      "strava"
+    ],
+    "url": "https://www.strava.com/settings/subscription",
+    "markets": [
+      "global"
+    ],
+    "verifiedAt": "2026-12-03"
+  }
+]

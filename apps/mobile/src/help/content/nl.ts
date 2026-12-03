@@ -4298,6 +4298,10 @@ Tik op een abonnement om het bewerkingsscherm te openen. Je kunt:
 ## Rol Kijker
 
 Als je accountrol **Kijker** is, kun je de abonnementenlijst bekijken, maar kun je geen abonnementen toevoegen, bewerken of verwijderen.
+
+## Een abonnement opzeggen
+
+Open een abonnement en tik op **Opzeggen of beheren**. Voor populaire diensten opent de eigen opzegpagina, voor andere zoeken we online hoe je opzegt. Als je terugkomt vraagt de app **Opgezegd?** — antwoord ja en het abonnement wordt inactief.
 `,
   },
   {

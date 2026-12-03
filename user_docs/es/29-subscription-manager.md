@@ -60,3 +60,7 @@ Toca cualquier suscripción para abrir la pantalla de edición. Puedes:
 ## Rol de Observador
 
 Si tu rol en la cuenta es **Observador**, puedes ver la lista de suscripciones pero no puedes agregar, editar ni eliminar suscripciones.
+
+## Cancelar una suscripción
+
+Abre una suscripción y toca **Cancelar o gestionar**. Para servicios populares se abre su propia página de cancelación; para otros, buscamos en la web cómo cancelar. Al volver, la app pregunta **¿Cancelaste?** — responde que sí y la suscripción quedará inactiva.

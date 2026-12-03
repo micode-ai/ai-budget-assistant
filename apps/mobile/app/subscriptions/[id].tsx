@@ -17,6 +17,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { useUserSubscriptionStore } from '@/stores/userSubscriptionStore';
 import { useAccountStore } from '@/stores/accountStore';
 import type { BillingCycle } from '@budget/shared-types';
+import { useCancelGuide } from '@/features/subscriptions/useCancelGuide';
 
 const BILLING_CYCLES: BillingCycle[] = ['monthly', 'yearly', 'quarterly', 'weekly'];
 
@@ -37,6 +38,15 @@ export default function SubscriptionDetailScreen() {
   const [notes, setNotes] = useState(sub?.notes || '');
   const [isActive, setIsActive] = useState(sub?.isActive ?? true);
   const [saving, setSaving] = useState(false);
+
+  const openCancelGuide = useCancelGuide(sub?.name ?? name, async () => {
+    try {
+      await updateSubscription(id, { isActive: false });
+      setIsActive(false);
+    } catch (e) {
+      showAlert(t('common.error'), e instanceof Error ? e.message : t('errors.unknown'));
+    }
+  });
 
   useEffect(() => {
     if (sub) {
@@ -186,6 +196,16 @@ export default function SubscriptionDetailScreen() {
           />
         </View>
 
+        {canEdit && sub.isActive && (
+          <View style={styles.section}>
+            <TouchableOpacity style={styles.cancelGuideButton} onPress={openCancelGuide} activeOpacity={0.7}>
+              <Ionicons name="open-outline" size={18} color={theme.colors.primary} />
+              <Text style={styles.cancelGuideText}>{t('subscriptionManager.cancelButton')}</Text>
+            </TouchableOpacity>
+            <Text style={styles.cancelGuideHint}>{t('subscriptionManager.cancelHint')}</Text>
+          </View>
+        )}
+
         {sub.detectedFrom && (
           <View style={styles.detectedBanner}>
             <Ionicons name="information-circle-outline" size={16} color={theme.colors.textTertiary} />
@@ -224,6 +244,24 @@ export default function SubscriptionDetailScreen() {
 }
 
 const createStyles = (theme: Theme) => ({
+  cancelGuideButton: {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
+    gap: theme.spacing[2],
+    paddingVertical: theme.spacing[3],
+    borderRadius: theme.borderRadius.md,
+    borderWidth: 1,
+    borderColor: theme.colors.primary,
+  },
+  cancelGuideText: {
+    ...theme.textStyles.bodySmMedium,
+    color: theme.colors.primary,
+  },
+  cancelGuideHint: {
+    ...theme.textStyles.caption,
+    color: theme.colors.textTertiary,
+  },
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,

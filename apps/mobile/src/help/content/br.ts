@@ -4318,6 +4318,10 @@ Toque em qualquer assinatura para abrir a tela de edição. Você pode:
 ## Função Visualizador
 
 Se a sua função na conta for **Visualizador**, você pode ver a lista de assinaturas, mas não pode adicionar, editar nem excluir assinaturas.
+
+## Cancelar uma assinatura
+
+Abra uma assinatura e toque em **Cancelar ou gerenciar**. Para serviços populares abre a página de cancelamento do próprio serviço; para os outros, pesquisamos na web como cancelar. Ao voltar, o app pergunta **Você cancelou?** — responda que sim e a assinatura fica inativa.
 `,
   },
   {

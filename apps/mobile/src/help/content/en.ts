@@ -4318,6 +4318,10 @@ Tap any subscription to open the edit screen. You can:
 ## Viewer Role
 
 If your account role is **Viewer**, you can see the subscription list but cannot add, edit, or delete subscriptions.
+
+## Cancelling a subscription
+
+Open a subscription and tap **Cancel or manage**. For popular services it opens the service's own cancel page; for others it searches the web for how to cancel. When you come back, the app asks **Did you cancel?** — answer yes and the subscription becomes inactive.
 `,
   },
   {

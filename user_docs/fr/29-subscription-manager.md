@@ -60,3 +60,7 @@ Appuyez sur n'importe quel abonnement pour ouvrir l'écran de modification. Vous
 ## Rôle Observateur
 
 Si votre rôle dans le compte est **Observateur**, vous pouvez consulter la liste des abonnements mais vous ne pouvez pas en ajouter, modifier ou supprimer.
+
+## Résilier un abonnement
+
+Ouvrez un abonnement et touchez **Résilier ou gérer**. Pour les services courants, la page de résiliation du service s'ouvre ; sinon, nous cherchons sur le web comment résilier. À votre retour, l'app demande **Résilié ?** — répondez oui et l'abonnement devient inactif.

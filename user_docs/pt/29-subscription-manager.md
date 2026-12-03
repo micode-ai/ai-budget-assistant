@@ -60,3 +60,7 @@ Toque em qualquer subscrição para abrir o ecrã de edição. Pode:
 ## Função Leitor
 
 Se a sua função na conta for **Leitor**, pode ver a lista de subscrições, mas não pode adicionar, editar nem eliminar subscrições.
+
+## Cancelar uma subscrição
+
+Abra uma subscrição e toque em **Cancelar ou gerir**. Para serviços populares abre a página de cancelamento do próprio serviço; para os outros, pesquisamos na web como cancelar. Ao voltar, a app pergunta **Cancelou?** — responda que sim e a subscrição fica inativa.

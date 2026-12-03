@@ -4246,6 +4246,10 @@ Kliknij dowolną subskrypcję, aby otworzyć ekran edycji. Możesz:
 ## Rola Obserwatora
 
 Jeśli Twoja rola na koncie to **Obserwator**, możesz przeglądać listę subskrypcji, ale nie możesz ich dodawać, edytować ani usuwać.
+
+## Anulowanie subskrypcji
+
+Otwórz subskrypcję i dotknij **Anuluj lub zarządzaj**. Dla popularnych usług otworzy się ich własna strona anulowania, dla pozostałych — wyszukiwanie w sieci. Po powrocie aplikacja zapyta **Czy anulowano?** — odpowiedz „tak”, a subskrypcja stanie się nieaktywna.
 `,
   },
   {
