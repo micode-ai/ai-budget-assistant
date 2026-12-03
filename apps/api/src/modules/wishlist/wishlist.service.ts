@@ -12,6 +12,9 @@ import type { CreateWishlistItemApiDto } from './dto';
 const HOUR_MS = 3_600_000;
 /** Cap on rows shown in one list: the verdict costs a cashflow compute per row. */
 const MAX_LIST = 100;
+// Each affordability verdict runs several queries; with up to MAX_LIST open rows an unbounded
+// Promise.all would hold the whole connection pool (prod connection_limit=10).
+const VERDICT_CONCURRENCY = 3;
 const BATCH = 100;
 
 @Injectable()
@@ -72,8 +75,9 @@ export class WishlistService {
     ]);
 
     const baseCurrency = user?.currencyCode ?? 'USD';
-    const items = await Promise.all(
-      open.map(async (row) => {
+    const items: WishlistItem[] = [];
+    for (let i = 0; i < open.length; i += VERDICT_CONCURRENCY) {
+      const chunk = await Promise.all(open.slice(i, i + VERDICT_CONCURRENCY).map(async (row) => {
         let verdict: AffordabilityVerdict | null = null;
         try {
           verdict = await this.safeToSpend.checkAffordability(
@@ -88,8 +92,9 @@ export class WishlistService {
           this.logger.warn(`affordability failed for wishlist item ${row.id}: ${(e as Error).message}`);
         }
         return this.toResponse(row, verdict);
-      }),
-    );
+      }));
+      items.push(...chunk);
+    }
 
     const savedByWaiting: Record<string, number> = {};
     for (const d of dropped) {
