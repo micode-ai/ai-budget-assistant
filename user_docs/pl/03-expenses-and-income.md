@@ -233,3 +233,7 @@ Gdy dodajesz wydatek za granicą, a dostęp do lokalizacji jest już włączony,
 ### Powtórz wydatek
 
 Otwórz wydatek i dotknij ikony **Powtórz**, aby utworzyć kopię z dzisiejszą datą (kwota, kategoria, sprzedawca, tagi). Otworzy się do szybkiej edycji. Paragony, pozycje i podziały nie są kopiowane.
+
+## Eksport paragonów jako ZIP
+
+Na ekranie **Paragony** ustaw filtry (okres, sklep, kategoria, kwota) i stuknij **Eksportuj ZIP**. Dostaniesz jeden plik ze zdjęciami i PDF-ami paragonów oraz `index.csv` z datą, sklepem, kwotą, kategorią i nazwą pliku — przyda się księgowemu lub przy reklamacji. Do 100 paragonów (100 MB) na eksport; zawęź filtry, by pobrać resztę. Paragony szyfrowane end-to-end nie są uwzględniane.

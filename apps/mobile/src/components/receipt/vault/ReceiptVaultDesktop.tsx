@@ -9,6 +9,7 @@ import type { useReceiptVault } from '@/hooks/useReceiptVault';
 import { ReceiptThumb } from './ReceiptThumb';
 import { ReceiptPdfPreview } from './ReceiptPdfPreview';
 import { ReceiptVaultFilters } from './ReceiptVaultFilters';
+import { ReceiptVaultExportButton } from './ReceiptVaultExportButton';
 import { ReceiptVaultStates } from './ReceiptVaultStates';
 import { fontFamilies } from '@/theme/typography';
 
@@ -24,6 +25,7 @@ export function ReceiptVaultDesktop({ vault }: { vault: ReturnType<typeof useRec
     <View style={styles.root}>
       <View style={styles.main}>
         <ReceiptVaultFilters filters={filters} onChange={setFilters} merchants={merchants} />
+        <ReceiptVaultExportButton filters={filters} disabled={!loaded || items.length === 0} />
         <View style={styles.headRow}>
           <Text style={[styles.th, styles.cDate]}>{t('receiptVault.colDate')}</Text>
           <Text style={[styles.th, styles.cName]}>{t('receiptVault.colMerchant')}</Text>

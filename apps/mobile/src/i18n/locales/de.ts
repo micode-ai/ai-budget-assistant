@@ -3330,6 +3330,13 @@ export default {
   },
   receiptVault: {
     title: 'Belege',
+    exportButton: 'ZIP exportieren',
+    exportBusy: 'ZIP wird erstellt…',
+    exportFailed: 'Die Belege konnten nicht exportiert werden. Bitte erneut versuchen.',
+    exportNone: 'Keine Belege passen zu diesen Filtern.',
+    exportEncrypted: 'Diese Belege sind Ende-zu-Ende-verschlüsselt und können nicht vom Server exportiert werden.',
+    exportTruncated: 'Nur die ersten {{count}} Belege wurden exportiert. Engere Filter für den Rest.',
+    exportSkippedEncrypted: '{{count}} verschlüsselte Belege wurden ausgelassen.',
     searchPlaceholder: 'Händler oder Beschreibung',
     periodAll: 'Gesamter Zeitraum',
     periodThisMonth: 'Dieser Monat',

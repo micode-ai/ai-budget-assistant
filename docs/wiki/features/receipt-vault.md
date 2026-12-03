@@ -22,7 +22,11 @@ Reached from, in order of prominence: the receipt icon in the phone Transactions
 
 **Encrypted accounts.** Rows with `encryptedPayload` come back with `encrypted: true`; the screen shows the date and a lock label only, and any text or amount filter excludes them.
 
+**ZIP export (ABA-911).** An **Export ZIP** button (`ReceiptVaultExportButton`, phone and desktop) calls `GET /expenses/receipts/export` with the current filters. `ReceiptVaultExportService` plans from metadata, then streams a STORE-mode ZIP (`common/utils/zip-stream.ts`) of every image/PDF part plus `index.csv` (date, merchant, amount, currency, category, file). Native shares the downloaded file, web downloads it. Free on every tier. Caps: 100 receipts, 100 MB (`export-incomplete.txt` when the byte cap stops it).
+
 ## Invariants
+- The export's `where` is `buildReceiptVaultWhere`, the same function the list uses — never a copy, or "export what I see" drifts. `receipts/export` is declared before `@Get(':id')`.
+- Export bytes are loaded one expense at a time and written with backpressure; a failure after headers destroys the connection rather than ending a truncated-but-valid ZIP. CSV cells starting `= + - @` are quoted against formula injection.
 - `GET /expenses/receipts` is declared before `@Get(':id')`, or `receipts` is captured as an id.
 - The list query never selects `receiptImage` bytes.
 - The hook runs above the width switch in `ReceiptVaultView.web.tsx`, so a resize across 1024 keeps filters and rows.
@@ -34,9 +38,10 @@ Reached from, in order of prominence: the receipt icon in the phone Transactions
 - The pdf.js render uses `intent: 'print'`. A `display` render waits on `requestAnimationFrame`, which Android never fires for the hidden off-screen WebView — the preview hung with no error. Headless Chrome fires it, so a desktop check cannot catch this; stub `requestAnimationFrame` when testing.
 
 ## Known gaps
+- E2EE rows are left out of the ZIP (counted in `X-Export-Skipped-Encrypted`; all-encrypted -> 409). The on-device export path is not built. The native client buffers the whole ZIP as a Blob, hence the 100 MB cap.
 - Multi-select share as one PDF is not built (no PDF library; expo-sharing takes one file).
 - Saved-filter views are not reused; filters are local to the screen.
 - PDF pages render only with network (pdf.js comes from cdnjs); offline a PDF stays a tile. At most five pages are rendered.
 
 ## History
-[ABA-871](https://github.com/micode-ai/ai-budget-assistant/issues/911) built it, with the entry in the Settings hub. [ABA-872](https://github.com/micode-ai/ai-budget-assistant/issues/912) moved the entry to Transactions (phone and desktop), added the quick action and the chat link, and dropped the Settings row. [ABA-873](https://github.com/micode-ai/ai-budget-assistant/issues/913) replaced typed filters with picked ones (period chips, calendar, merchant and category pickers), made `endDate` inclusive and added PDF previews. [ABA-874](https://github.com/micode-ai/ai-budget-assistant/issues/914) rendered PDF receipts as page images on the phone (vault, expense screen, chat). [ABA-876](https://github.com/micode-ai/ai-budget-assistant/issues/916) fixed the Android hang (print intent). [ABA-905](https://github.com/micode-ai/ai-budget-assistant/issues/945) made the expense screen show the whole PDF page instead of a cropped blank band.
+[ABA-871](https://github.com/micode-ai/ai-budget-assistant/issues/911) built it, with the entry in the Settings hub. [ABA-872](https://github.com/micode-ai/ai-budget-assistant/issues/912) moved the entry to Transactions (phone and desktop), added the quick action and the chat link, and dropped the Settings row. [ABA-873](https://github.com/micode-ai/ai-budget-assistant/issues/913) replaced typed filters with picked ones (period chips, calendar, merchant and category pickers), made `endDate` inclusive and added PDF previews. [ABA-874](https://github.com/micode-ai/ai-budget-assistant/issues/914) rendered PDF receipts as page images on the phone (vault, expense screen, chat). [ABA-876](https://github.com/micode-ai/ai-budget-assistant/issues/916) fixed the Android hang (print intent). [ABA-905](https://github.com/micode-ai/ai-budget-assistant/issues/945) made the expense screen show the whole PDF page instead of a cropped blank band. [ABA-911](https://github.com/micode-ai/ai-budget-assistant/issues/951) added the filtered ZIP export.

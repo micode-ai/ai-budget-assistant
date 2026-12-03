@@ -3326,6 +3326,13 @@ export default {
   },
   receiptVault: {
     title: 'Recibos',
+    exportButton: 'Exportar ZIP',
+    exportBusy: 'A preparar o ZIP…',
+    exportFailed: 'Não foi possível exportar os recibos. Tente novamente.',
+    exportNone: 'Nenhum recibo corresponde a estes filtros.',
+    exportEncrypted: 'Estes recibos têm encriptação de ponta a ponta e não podem ser exportados a partir do servidor.',
+    exportTruncated: 'Apenas os primeiros {{count}} recibos foram exportados. Restrinja os filtros para os restantes.',
+    exportSkippedEncrypted: '{{count}} recibos encriptados foram omitidos.',
     searchPlaceholder: 'Comerciante ou descrição',
     periodAll: 'Todo o período',
     periodThisMonth: 'Este mês',

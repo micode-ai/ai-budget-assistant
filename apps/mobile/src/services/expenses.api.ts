@@ -83,6 +83,34 @@ export const expensesApi = {
     );
   },
 
+  /**
+   * The vault's current filters as one ZIP (images/PDFs + index.csv). Binary body, so it
+   * bypasses `httpClient.request` (JSON only) like the backup export does.
+   */
+  async exportReceiptsZip(query: string): Promise<{ blob: Blob; fileName: string; skippedEncrypted: number; truncated: boolean }> {
+    const token = await httpClient.getAuthToken();
+    const accountId = httpClient.accountIdGetter?.();
+    const headers: Record<string, string> = {};
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+    if (accountId) headers['X-Account-Id'] = accountId;
+    const response = await fetch(`${httpClient.baseUrl}/expenses/receipts/export${query ? `?${query}` : ''}`, { headers });
+    if (!response.ok) {
+      const body = await response.json().catch(() => ({}));
+      const err = new Error(body?.message || `HTTP ${response.status}`) as Error & { status?: number; code?: string };
+      err.status = response.status;
+      err.code = body?.code;
+      throw err;
+    }
+    const disposition = response.headers.get('Content-Disposition') ?? '';
+    const fileName = /filename="?([^";]+)"?/.exec(disposition)?.[1] ?? 'receipts.zip';
+    return {
+      blob: await response.blob(),
+      fileName,
+      skippedEncrypted: Number(response.headers.get('X-Export-Skipped-Encrypted') ?? 0) || 0,
+      truncated: response.headers.get('X-Export-Truncated') === 'true',
+    };
+  },
+
   /** "Worth it?" regret share per category and merchant (rated purchases only). */
   getWorthItSummary(range?: { from?: string; to?: string }) {
     const params = new URLSearchParams();

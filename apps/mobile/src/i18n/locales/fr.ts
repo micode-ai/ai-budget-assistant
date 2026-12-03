@@ -3330,6 +3330,13 @@ export default {
   },
   receiptVault: {
     title: 'Reçus',
+    exportButton: 'Exporter en ZIP',
+    exportBusy: 'Préparation du ZIP…',
+    exportFailed: "Impossible d'exporter les reçus. Réessayez.",
+    exportNone: 'Aucun reçu ne correspond à ces filtres.',
+    exportEncrypted: 'Ces reçus sont chiffrés de bout en bout et ne peuvent pas être exportés depuis le serveur.',
+    exportTruncated: 'Seuls les {{count}} premiers reçus ont été exportés. Affinez les filtres pour le reste.',
+    exportSkippedEncrypted: '{{count}} reçus chiffrés ont été exclus.',
     searchPlaceholder: 'Commerçant ou description',
     periodAll: 'Toute la période',
     periodThisMonth: 'Ce mois-ci',

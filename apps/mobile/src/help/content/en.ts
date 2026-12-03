@@ -588,6 +588,10 @@ When you add an expense abroad and location access is already allowed, a small c
 ### Repeat a past expense
 
 Open an expense and tap the **Repeat** icon to create a copy dated today (amount, category, merchant, tags). It opens for a quick edit. Receipts, items and splits are not copied.
+
+## Exporting receipts as a ZIP
+
+In the **Receipts** screen, set your filters (period, store, category, amount) and tap **Export ZIP**. You get one file with the receipt images and PDFs plus an \`index.csv\` listing date, store, amount, category and file name — handy for your accountant or a refund claim. Up to 100 receipts (100 MB) per export; narrow the filters for the rest. End-to-end encrypted receipts are not included.
 `,
   },
   {

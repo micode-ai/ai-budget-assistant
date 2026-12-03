@@ -233,3 +233,7 @@ Lorsque vous ajoutez une dépense à l'étranger et que la localisation est déj
 ### Répéter une dépense
 
 Ouvrez une dépense et touchez l’icône **Répéter** pour créer une copie datée d’aujourd’hui (montant, catégorie, commerçant, tags). Elle s’ouvre pour une modification rapide. Les reçus, articles et répartitions ne sont pas copiés.
+
+## Exporter les reçus en ZIP
+
+Dans l'écran **Reçus**, réglez les filtres (période, magasin, catégorie, montant) et touchez **Exporter en ZIP**. Vous obtenez un fichier avec les images et PDF des reçus et un `index.csv` (date, magasin, montant, catégorie, nom de fichier), pratique pour votre comptable ou un remboursement. Jusqu'à 100 reçus (100 Mo) par export ; affinez les filtres pour le reste. Les reçus chiffrés de bout en bout ne sont pas inclus.

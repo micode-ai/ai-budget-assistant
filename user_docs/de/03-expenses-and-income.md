@@ -233,3 +233,7 @@ Wenn du im Ausland eine Ausgabe erfasst und der Standortzugriff bereits erlaubt 
 ### Ausgabe wiederholen
 
 Öffne eine Ausgabe und tippe auf das Symbol **Wiederholen**, um eine Kopie mit heutigem Datum zu erstellen (Betrag, Kategorie, Händler, Tags). Sie öffnet sich zur schnellen Bearbeitung. Belege, Positionen und Aufteilungen werden nicht kopiert.
+
+## Belege als ZIP exportieren
+
+Stelle im Bildschirm **Belege** die Filter ein (Zeitraum, Geschäft, Kategorie, Betrag) und tippe auf **ZIP exportieren**. Du erhältst eine Datei mit den Beleg-Bildern und PDFs sowie einer `index.csv` mit Datum, Geschäft, Betrag, Kategorie und Dateiname – praktisch für den Steuerberater oder eine Erstattung. Bis zu 100 Belege (100 MB) pro Export; für den Rest die Filter enger setzen. Ende-zu-Ende-verschlüsselte Belege sind nicht enthalten.

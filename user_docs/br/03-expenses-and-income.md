@@ -233,3 +233,7 @@ Quando você registra uma despesa no exterior e o acesso à localização já es
 ### Repetir uma despesa
 
 Abra uma despesa e toque no ícone **Repetir** para criar uma cópia com a data de hoje (valor, categoria, estabelecimento, tags). Ela abre para edição rápida. Recibos, itens e divisões não são copiados.
+
+## Exportar recibos em ZIP
+
+Na tela **Recibos**, defina os filtros (período, loja, categoria, valor) e toque em **Exportar ZIP**. Você recebe um arquivo com as imagens e PDFs dos recibos e um `index.csv` com data, loja, valor, categoria e nome do arquivo, útil para o contador ou um pedido de reembolso. Até 100 recibos (100 MB) por exportação; restrinja os filtros para o restante. Os recibos com criptografia de ponta a ponta não são incluídos.

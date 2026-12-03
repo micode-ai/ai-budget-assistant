@@ -7,6 +7,7 @@ import { hasActiveFilters, receiptTitle } from '@/features/receipt/receiptVault'
 import type { useReceiptVault } from '@/hooks/useReceiptVault';
 import { ReceiptThumb } from './ReceiptThumb';
 import { ReceiptVaultFilters } from './ReceiptVaultFilters';
+import { ReceiptVaultExportButton } from './ReceiptVaultExportButton';
 import { ReceiptVaultStates } from './ReceiptVaultStates';
 import { fontFamilies } from '@/theme/typography';
 
@@ -27,6 +28,7 @@ export function ReceiptVaultMobile({ vault }: { vault: ReturnType<typeof useRece
       ListHeaderComponent={
         <View>
           <ReceiptVaultFilters filters={filters} onChange={setFilters} merchants={merchants} compact />
+          <ReceiptVaultExportButton filters={filters} disabled={!loaded || items.length === 0} />
           {loaded && items.length > 0 && <Text style={styles.count}>{t('receiptVault.count', { count: total })}</Text>}
         </View>
       }

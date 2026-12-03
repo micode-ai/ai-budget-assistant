@@ -3346,6 +3346,13 @@ export default {
   },
   receiptVault: {
     title: 'Чеки',
+    exportButton: 'Экспорт в ZIP',
+    exportBusy: 'Готовлю ZIP…',
+    exportFailed: 'Не удалось экспортировать чеки. Попробуйте ещё раз.',
+    exportNone: 'Нет чеков под эти фильтры.',
+    exportEncrypted: 'Эти чеки зашифрованы сквозным шифрованием и не могут быть выгружены с сервера.',
+    exportTruncated: 'Выгружены только первые {{count}} чеков. Сузьте фильтры для остальных.',
+    exportSkippedEncrypted: 'Пропущено зашифрованных чеков: {{count}}.',
     searchPlaceholder: 'Магазин или описание',
     periodAll: 'Всё время',
     periodThisMonth: 'Этот месяц',

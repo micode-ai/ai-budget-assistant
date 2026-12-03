@@ -3314,6 +3314,13 @@ export default {
   },
   receiptVault: {
     title: 'Чэкі',
+    exportButton: 'Экспарт у ZIP',
+    exportBusy: 'Рыхтую ZIP…',
+    exportFailed: 'Не ўдалося экспартаваць чэкі. Паспрабуйце яшчэ раз.',
+    exportNone: 'Няма чэкаў па гэтых фільтрах.',
+    exportEncrypted: 'Гэтыя чэкі зашыфраваны скразным шыфраваннем і не могуць быць выгружаны з сервера.',
+    exportTruncated: 'Выгружаны толькі першыя {{count}} чэкаў. Звузьце фільтры для астатніх.',
+    exportSkippedEncrypted: 'Прапушчана зашыфраваных чэкаў: {{count}}.',
     searchPlaceholder: 'Крама або апісанне',
     periodAll: 'Увесь час',
     periodThisMonth: 'Гэты месяц',

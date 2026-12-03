@@ -3346,6 +3346,13 @@ export default {
   },
   receiptVault: {
     title: 'Paragony',
+    exportButton: 'Eksportuj ZIP',
+    exportBusy: 'Przygotowuję ZIP…',
+    exportFailed: 'Nie udało się wyeksportować paragonów. Spróbuj ponownie.',
+    exportNone: 'Żaden paragon nie pasuje do filtrów.',
+    exportEncrypted: 'Te paragony są szyfrowane end-to-end i nie można ich wyeksportować z serwera.',
+    exportTruncated: 'Wyeksportowano tylko pierwsze {{count}} paragonów. Zawęź filtry, aby pobrać resztę.',
+    exportSkippedEncrypted: 'Pominięto {{count}} zaszyfrowanych paragonów.',
     searchPlaceholder: 'Sprzedawca lub opis',
     periodAll: 'Cały okres',
     periodThisMonth: 'Ten miesiąc',

@@ -3337,6 +3337,13 @@ export default {
   },
   receiptVault: {
     title: 'Receipts',
+    exportButton: 'Export ZIP',
+    exportBusy: 'Preparing ZIP…',
+    exportFailed: 'Could not export the receipts. Try again.',
+    exportNone: 'No receipts match these filters.',
+    exportEncrypted: 'These receipts are end-to-end encrypted and cannot be exported from the server.',
+    exportTruncated: 'Only the first {{count}} receipts were exported. Narrow the filters for the rest.',
+    exportSkippedEncrypted: '{{count}} encrypted receipts were left out.',
     searchPlaceholder: 'Merchant or description',
     periodAll: 'All time',
     periodThisMonth: 'This month',

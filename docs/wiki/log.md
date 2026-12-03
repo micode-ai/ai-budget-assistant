@@ -477,6 +477,7 @@ Newest last within each section.
 - 2026-12-03 · [ABA-908](https://github.com/micode-ai/ai-budget-assistant/issues/948) — per-user pinned chat questions (server table, cap 8, chips row + desktop rail group); new page `features/chat-pinned-questions.md`.
 - 2026-12-03 · [ABA-909](https://github.com/micode-ai/ai-budget-assistant/issues/949) — DB init memoised + `(account_id, date)` index, web hydrate parallel, `loadWallet` in-flight dedupe, selectors in the root/tabs layouts and `useHomeScreenData` (budget store kept whole on purpose) — `features/web-data-loading.md`, `features/home-screen.md`, `features/offline-first-sync.md`.
 - 2026-12-03 · [ABA-910](https://github.com/micode-ai/ai-budget-assistant/issues/950) — sync push concurrency 3, versioned chat read-cache keys (one INCR instead of seven SCANs), debt repayments per side, UserContext month total over the whole month (was 50 rows), parallel wallet summary reads, `account_members(user_id)` index, no global rawBody — `features/chat-architecture.md`, `features/debts.md`, `features/offline-first-sync.md`, `features/api-cross-cutting-utilities.md`, `features/deposit-and-discount-totals.md`.
+- 2026-12-03 · [ABA-911](https://github.com/micode-ai/ai-budget-assistant/issues/951) — receipt vault gained a streamed ZIP export of the current filters (STORE-mode in-repo writer, shared `buildReceiptVaultWhere`, E2EE rows skipped, free tier); page `features/receipt-vault.md`.
 
 ## Queries
 

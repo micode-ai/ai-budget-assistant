@@ -13,7 +13,10 @@ import {
   Req,
   Logger,
   BadRequestException,
+  Res,
 } from '@nestjs/common';
+import type { Response } from 'express';
+import { ReceiptVaultExportService } from './receipt-vault-export.service';
 import { ExpensesService } from './expenses.service';
 import { ExpenseBulkService } from './expense-bulk.service';
 import { ExpenseCrossAccountService } from './expense-cross-account.service';
@@ -40,6 +43,7 @@ export class ExpensesController {
     private readonly sharedActivityService: SharedActivityService,
     private readonly revisionsService: TransactionRevisionsService,
     private readonly worthItService: ExpenseWorthItService,
+    private readonly receiptExport: ReceiptVaultExportService,
   ) {}
 
   @Post()
@@ -81,6 +85,37 @@ export class ExpensesController {
   @Get('worth-it/check-in')
   async worthItCheckIn(@Req() req: AuthenticatedRequest, @Query() q: WorthItCheckInQueryDto) {
     return this.worthItService.getCheckIn(req.accountId, q.minAmount, q.limit);
+  }
+
+  /**
+   * The vault's current filters as one streamed ZIP (images/PDFs + index.csv). Declared BEFORE
+   * `@Get(':id')`. `@Res()` + stream: the archive is never held in memory.
+   */
+  @Get('receipts/export')
+  async exportReceipts(
+    @Req() req: AuthenticatedRequest,
+    @Query() filters: ReceiptVaultFiltersDto,
+    @Res() res: Response,
+  ) {
+    const plan = await this.receiptExport.plan(req.accountId, filters);
+    const from = filters.startDate?.slice(0, 10) ?? 'all';
+    const to = filters.endDate?.slice(0, 10) ?? new Date().toISOString().slice(0, 10);
+    res.status(200);
+    res.setHeader('Content-Type', 'application/zip');
+    res.setHeader('Content-Disposition', `attachment; filename="receipts_${from}_${to}.zip"`);
+    res.setHeader('X-Export-Count', String(plan.ids.length));
+    res.setHeader('X-Export-Truncated', String(plan.truncated));
+    res.setHeader('X-Export-Skipped-Encrypted', String(plan.skippedEncrypted));
+    res.setHeader('Access-Control-Expose-Headers', 'Content-Disposition, X-Export-Count, X-Export-Truncated, X-Export-Skipped-Encrypted');
+    try {
+      await this.receiptExport.stream(req.accountId, plan, res);
+      res.end();
+    } catch (e) {
+      // Headers are already out: kill the connection so the client sees a failure, not a
+      // truncated archive that looks valid.
+      this.logger.warn(`Receipt export aborted: ${e instanceof Error ? e.message : String(e)}`);
+      res.destroy();
+    }
   }
 
   @Get('receipts')

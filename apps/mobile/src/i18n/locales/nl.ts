@@ -3330,6 +3330,13 @@ export default {
   },
   receiptVault: {
     title: 'Bonnetjes',
+    exportButton: 'ZIP exporteren',
+    exportBusy: 'ZIP wordt voorbereid…',
+    exportFailed: 'De bonnetjes konden niet worden geëxporteerd. Probeer het opnieuw.',
+    exportNone: 'Geen bonnetjes komen overeen met deze filters.',
+    exportEncrypted: 'Deze bonnetjes zijn end-to-end versleuteld en kunnen niet vanaf de server worden geëxporteerd.',
+    exportTruncated: 'Alleen de eerste {{count}} bonnetjes zijn geëxporteerd. Verfijn de filters voor de rest.',
+    exportSkippedEncrypted: '{{count}} versleutelde bonnetjes zijn weggelaten.',
     searchPlaceholder: 'Winkel of omschrijving',
     periodAll: 'Altijd',
     periodThisMonth: 'Deze maand',

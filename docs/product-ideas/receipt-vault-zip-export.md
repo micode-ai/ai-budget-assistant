@@ -1,10 +1,11 @@
 ---
 id: receipt-vault-zip-export
 title: 'Export filtered receipts from the vault as one ZIP'
-status: idea
+status: building
 priority: P3
 created_at: 2026-12-01
 jira_ticket:
+orchestration_run: 21a7f0b4-8f89-46fe-bdb0-4d933d190a7a
 ---
 
 # Export filtered receipts from the vault as one ZIP
