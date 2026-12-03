@@ -23,6 +23,12 @@ Kategorie klasyfikują wydatki i dochody. Każda ma nazwę i kolor.
 - Jeśli przypisana kategoria nie pojawia się na innych urządzeniach, otwórz aplikację raz z dostępem do internetu — przypisania zostaną wysłane ponownie automatycznie
 - Kategorii używanej przez wydatki, budżety lub podkategorie nie można usunąć — najpierw usuń je lub przypisz gdzie indziej
 
+### Scalanie kategorii
+
+Aby połączyć dwie kategorie, otwórz kategorię, stuknij **Scal z inną kategorią** i wybierz kategorię, która wszystko przejmie. Trafiają tam transakcje, podkategorie i limity budżetów (limity w tym samym budżecie są sumowane). Następnie scalona kategoria zostaje usunięta. Tej operacji nie można cofnąć i wymaga ona połączenia z internetem.
+
+Gdy usunięcie kategorii jest zablokowane, bo jest ona nadal używana, komunikat proponuje **Scal z inną kategorią** jako wyjście. Scalać mogą tylko właściciele i edytorzy, i tylko kategorie tego samego typu (wydatek z wydatkiem, przychód z przychodem). Kategorii domyślnych nie można scalić z inną, ale inne kategorie można scalić z nimi.
+
 ## Sklepy
 
 Sklepy są tworzone automatycznie podczas dodawania wydatków. Ekran Sklepy służy do usuwania duplikatów i poprawiania błędów.

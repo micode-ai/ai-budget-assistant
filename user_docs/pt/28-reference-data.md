@@ -25,6 +25,12 @@ As categorias classificam as suas despesas e receitas. Cada uma tem um nome e um
 
 **Dica:** Use cores bem distintas nas categorias que quer identificar rapidamente nos gráficos.
 
+### Fundir categorias
+
+Para juntar duas categorias, abra uma categoria, toque em **Fundir noutra categoria** e escolha a categoria que fica com tudo. Passam para lá as transações, subcategorias e limites de orçamento (os limites do mesmo orçamento são somados). Depois, a categoria fundida é eliminada. Esta ação não pode ser anulada e requer ligação à internet.
+
+Quando não é possível eliminar uma categoria porque ainda está em uso, a mensagem oferece **Fundir noutra categoria** como solução. Só os proprietários e editores podem fundir, e apenas categorias do mesmo tipo (despesa com despesa, receita com receita). As categorias predefinidas não podem ser fundidas noutra, mas outras categorias podem ser fundidas nelas.
+
 ## Comerciantes
 
 Os comerciantes são criados automaticamente quando adiciona despesas — por introdução manual, digitalização de talões ou voz. Use o ecrã Comerciantes para limpar duplicados ou corrigir erros de escrita.

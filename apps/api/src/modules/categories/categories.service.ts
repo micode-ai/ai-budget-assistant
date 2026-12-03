@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException, ConflictException, ForbiddenException, BadRequestException } from '@nestjs/common';
 import { bumpChatCacheVersion } from '../../common/cache/chat-cache-key';
+import { touchExpenses } from '../expenses/expense-touch.util';
 import type { Category } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
 import { EmbeddingService } from '../ai/services/embedding.service';
@@ -396,28 +397,55 @@ export class CategoriesService {
 
     const sourceId = source.id;
     const counts = await this.prisma.$transaction(async (tx) => {
-      const [encExpenses, encIncomes, encSplits] = await Promise.all([
+      const [encExpenses, encIncomes, encSplits, encItems] = await Promise.all([
         tx.expense.count({ where: { accountId, categoryId: sourceId, isDeleted: false, encryptedPayload: { not: null } } }),
         tx.income.count({ where: { accountId, categoryId: sourceId, isDeleted: false, encryptedPayload: { not: null } } }),
         tx.expenseCategorySplit.count({
           where: { categoryId: sourceId, isDeleted: false, encryptedPayload: { not: null }, expense: { accountId } },
         }),
+        tx.expenseItem.count({
+          where: { categoryId: sourceId, isDeleted: false, encryptedPayload: { not: null }, expense: { accountId } },
+        }),
       ]);
-      if (encExpenses + encIncomes + encSplits > 0) {
+      if (encExpenses + encIncomes + encSplits + encItems > 0) {
         throw new BadRequestException('Encrypted transactions cannot be moved to another category');
       }
 
       // Include soft-deleted rows: a deleted transaction restored later must
-      // not point at a deleted category.
-      const expenses = await tx.expense.updateMany({ where: { accountId, categoryId: sourceId }, data: { categoryId: target.id } });
-      const incomes = await tx.income.updateMany({ where: { accountId, categoryId: sourceId }, data: { categoryId: target.id } });
+      // not point at a deleted category. Except encrypted ones: the guard above
+      // lets a soft-deleted encrypted row through, and its sealed payload still
+      // names the source, so it stays on the (soft-deleted, FK-valid) source.
+      //
+      // `updatedAt` is set explicitly on every repointed row: `/sync/pull` and
+      // the public changes feed select by `updatedAt > since`, so other devices
+      // only see the move if it is bumped — not left to `@updatedAt` handling
+      // on `updateMany`. `syncVersion` is deliberately NOT bumped (see
+      // `touchExpenses`): it would turn the app's next push of the row into a
+      // version conflict.
+      const now = new Date();
+      // Parents of moved splits/line items change what they show without their
+      // own row changing — touch them first, while the children still name the source.
+      await touchExpenses(tx, accountId, {
+        OR: [
+          { categorySplits: { some: { categoryId: sourceId, encryptedPayload: null } } },
+          { items: { some: { categoryId: sourceId, encryptedPayload: null } } },
+        ],
+      });
+      const expenses = await tx.expense.updateMany({
+        where: { accountId, categoryId: sourceId, encryptedPayload: null },
+        data: { categoryId: target.id, updatedAt: now },
+      });
+      const incomes = await tx.income.updateMany({
+        where: { accountId, categoryId: sourceId, encryptedPayload: null },
+        data: { categoryId: target.id, updatedAt: now },
+      });
       const splits = await tx.expenseCategorySplit.updateMany({
-        where: { categoryId: sourceId, expense: { accountId } },
-        data: { categoryId: target.id },
+        where: { categoryId: sourceId, encryptedPayload: null, expense: { accountId } },
+        data: { categoryId: target.id, updatedAt: now },
       });
       await tx.expenseItem.updateMany({
-        where: { categoryId: sourceId, expense: { accountId } },
-        data: { categoryId: target.id },
+        where: { categoryId: sourceId, encryptedPayload: null, expense: { accountId } },
+        data: { categoryId: target.id, updatedAt: now },
       });
       await tx.merchantCategoryRule.updateMany({ where: { accountId, categoryId: sourceId }, data: { categoryId: target.id } });
       await tx.productCategoryRule.updateMany({ where: { accountId, categoryId: sourceId }, data: { categoryId: target.id } });
@@ -456,8 +484,8 @@ export class CategoriesService {
       // Children: under the target, or roots when the target is a child itself.
       const childParent = target.parentId == null ? target.id : null;
       const children = await tx.category.updateMany({
-        where: { parentId: sourceId, isDeleted: false },
-        data: { parentId: childParent },
+        where: { accountId, parentId: sourceId, isDeleted: false },
+        data: { parentId: childParent, updatedAt: now },
       });
       // Target was a child of the source: it becomes a root.
       if (target.parentId === sourceId) {

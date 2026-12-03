@@ -3,7 +3,14 @@ import i18next from 'i18next';
 import { Platform } from 'react-native';
 import type { Category } from '@budget/shared-types';
 import { generateUUID, catalogKeyForName } from '@budget/shared-utils';
-import { getAllCategories, upsertCategory, deleteCategory as deleteCategoryFromDb, categoryExistsById, getCategoryByClientId, getCategoryById, remapCategoryId, getCategoryByNameExcludingId, getKeyConvergenceCandidates, mergeCategoryInto, countCategoryReferences } from '@/db/categoryRepository';
+import { getAllCategories, upsertCategory, deleteCategory as deleteCategoryFromDb, categoryExistsById, getCategoryByClientId, getCategoryById, remapCategoryId, getCategoryByNameExcludingId, getKeyConvergenceCandidates, mergeCategoryInto, countCategoryReferences, reparentMergedChildren } from '@/db/categoryRepository';
+import {
+  CategoryMergeError,
+  isGlobalCategory,
+  resolveServerCategory,
+  type ServerCategoryRow,
+} from '@/features/categories/categoryMerge';
+import { useConnectivityStore } from '@/services/connectivity';
 import { CATEGORY_SEEDS, seedForKey, seedForName } from '@/features/categories/categorySeeds';
 import { setLastSyncTime } from '@/db/syncMetadataRepository';
 import { useAccountStore } from './accountStore';
@@ -79,7 +86,13 @@ interface CategoryState {
    */
   syncFromServer: (serverCategories: any[], options?: { partial?: boolean }) => Promise<void>;
   deleteCategory: (id: string) => Promise<void>;
-  updateCategory: (id: string, data: { name?: string; color?: string; icon?: string; parentId?: string | null }) => Promise<void>;
+  /**
+   * Move everything behind `sourceId` to `targetId` and delete `sourceId`
+   * (ABA-915). Online only; throws `CategoryMergeError`. Refreshes this store;
+   * the caller refreshes transactions and budgets (`refreshAfterCategoryMerge`).
+   */
+  mergeCategory: (sourceId: string, targetId: string) => Promise<void>;
+  updateCategory:(id: string, data: { name?: string; color?: string; icon?: string; parentId?: string | null }) => Promise<void>;
 }
 
 /**
@@ -587,6 +600,84 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
     set((state) => ({
       categories: state.categories.filter((c) => c.id !== id),
     }));
+  },
+
+  mergeCategory: async (sourceId: string, targetId: string) => {
+    const source = get().categories.find((c) => c.id === sourceId);
+    const target = get().categories.find((c) => c.id === targetId);
+    if (!source || !target || source.id === target.id || source.type !== target.type) {
+      throw new CategoryMergeError('refused');
+    }
+    // Online only, by design: it is one server transaction over every
+    // transaction, budget line and subcategory behind the source, and a queued
+    // copy replayed later would run against data the user never saw.
+    if (useConnectivityStore.getState().status === 'offline') {
+      throw new CategoryMergeError('offline');
+    }
+
+    // The ids on this device may not be the server's (category-id-resolution):
+    // resolve both against the server's own list before asking it to move money.
+    let serverCategories: ServerCategoryRow[];
+    try {
+      serverCategories = ((await api.getCategories()) ?? []) as unknown as ServerCategoryRow[];
+    } catch (error: any) {
+      throw new CategoryMergeError(error?.status ? 'failed' : 'offline', error?.status);
+    }
+    const serverSource = resolveServerCategory(source, serverCategories);
+    const serverTarget = resolveServerCategory(target, serverCategories);
+
+    // Both rows map onto one server category (diverged twins): there is
+    // nothing to move server-side, only the local fold.
+    const serverMerge = !!serverSource && serverSource.id !== serverTarget?.id;
+    if (serverSource && serverMerge) {
+      if (isGlobalCategory(serverSource)) throw new CategoryMergeError('system', 400);
+      // The target has not reached the server yet: the server cannot move
+      // anything into it. Not retried here — the next sync delivers it.
+      if (!serverTarget) throw new CategoryMergeError('targetNotSynced');
+      try {
+        await api.mergeCategory(serverSource.id, serverTarget.id);
+      } catch (error: any) {
+        const status = error?.status as number | undefined;
+        if (!status) throw new CategoryMergeError('offline');
+        if (status === 400 || status === 404 || status === 409) throw new CategoryMergeError('refused', status);
+        throw new CategoryMergeError('failed', status);
+      }
+    }
+
+    // Mirror the move locally. After a server merge the server rows are
+    // already right, so nothing is marked pending; a source that never left
+    // this device has only local rows, and THEIR push must carry the target.
+    await mergeCategoryInto(sourceId, targetId, { markPending: !serverMerge });
+    await reparentMergedChildren(sourceId, targetId, target.parentId ?? null);
+
+    const accountId = useAccountStore.getState().currentAccountId;
+    const localRows = accountId ? await getAllCategories(accountId) : [];
+    if (localRows.length > 0) {
+      set({ categories: localRows });
+    } else {
+      // Web: no local DB to read back - apply the same move in memory.
+      const targetIsRoot = !target.parentId || target.parentId === sourceId;
+      set((state) => ({
+        categories: state.categories
+          .filter((c) => c.id !== sourceId)
+          .map((c) => {
+            if (c.id === targetId && c.parentId === sourceId) return { ...c, parentId: undefined };
+            if (c.parentId === sourceId) return { ...c, parentId: targetIsRoot ? targetId : undefined };
+            return c;
+          }),
+      }));
+    }
+
+    // Converge on the server's view (new parents, the source gone). Best
+    // effort: the local state above is already correct.
+    if (serverMerge) {
+      try {
+        const fresh = await api.getCategories();
+        if (fresh && fresh.length > 0) await get().syncFromServer(fresh);
+      } catch {
+        // Next pull converges.
+      }
+    }
   },
 
   updateCategory: async (id: string, data: { name?: string; color?: string; icon?: string; parentId?: string | null }) => {

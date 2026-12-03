@@ -25,6 +25,12 @@ Categories classify your expenses and income. Each has a name and a color.
 
 **Tip:** Use distinct colors for categories you want to spot quickly in charts.
 
+### Merging categories
+
+To combine two categories, open a category, tap **Merge into another category** and pick the category that takes over. Everything moves there: transactions, sub-categories and budget limits (limits in the same budget are added together). The merged category is then deleted. This cannot be undone and needs an internet connection.
+
+When deleting a category is blocked because it is still in use, the message offers **Merge into another category** as the way out. Only owners and editors can merge, and only categories of the same type (expense into expense, income into income). Built-in categories cannot be merged away, but other categories can be merged into them.
+
 ## Merchants
 
 Merchants are created automatically when you add expenses — from manual entry, receipt scanning, or voice input. Use the Merchants screen to clean up duplicates or fix typos.

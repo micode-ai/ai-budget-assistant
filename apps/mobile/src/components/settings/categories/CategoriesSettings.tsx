@@ -6,6 +6,7 @@ import {
   TextInput,
   ScrollView,
   Switch,
+  Platform,
 } from 'react-native';
 import { showAlert } from '@/utils/alert';
 import { SheetDialog } from '@/components/SheetDialog';
@@ -29,6 +30,8 @@ import {
   type CategoryTreeItem,
 } from './CategoryDragList';
 import { fontFamilies } from '@/theme/typography';
+import { Button } from '@/components/shared/Button';
+import { CategoryMergeSheet } from './CategoryMergeSheet';
 
 
 /**
@@ -131,6 +134,13 @@ export function CategoriesSettings() {
   const [isFixed, setIsFixed] = useState(false);
   // A lifted row freezes the page scroll (phone); a plain swipe still scrolls.
   const [dragging, setDragging] = useState(false);
+  // "Merge into…" (ABA-915): the category being merged away, or null.
+  const [mergeSource, setMergeSource] = useState<Category | null>(null);
+
+  const openMerge = (category: Category) => {
+    if (!canEdit) return;
+    setMergeSource(category);
+  };
 
   // A category with children cannot itself get a parent, so the row is hidden
   // for it entirely. Parents are always of the edited category's own type.
@@ -256,14 +266,20 @@ export function CategoriesSettings() {
             } catch (error: any) {
               if (error?.status === 409) {
                 const d = error.details || {};
+                // Not a dead end (ABA-915): the way to delete a category that
+                // still has records is to merge it into another one.
                 showAlert(
                   t('common.error'),
-                  t('categories.deleteErrorHasRecords', {
+                  `${t('categories.deleteErrorHasRecords', {
                     expenses: d.expenses || 0,
                     incomes: d.incomes || 0,
                     budgets: d.budgets || 0,
                     other: (d.budgetCategories || 0) + (d.splits || 0) + (d.children || 0),
-                  }),
+                  })}\n\n${t('categories.merge.deleteHint')}`,
+                  [
+                    { text: t('common.cancel'), style: 'cancel' },
+                    { text: t('categories.merge.action'), onPress: () => openMerge(category) },
+                  ],
                 );
               } else {
                 showAlert(t('common.error'), error?.message || t('common.error'));
@@ -495,7 +511,25 @@ export function CategoriesSettings() {
             </Text>
           </TouchableOpacity>
         </View>
+
+        {editingCategory && canEdit && (
+          <Button
+            label={t('categories.merge.action')}
+            variant="ghost"
+            icon="git-merge-outline"
+            onPress={() => {
+              const source = editingCategory;
+              closeModal();
+              // iOS cannot present a Modal while another is still animating out.
+              setTimeout(() => openMerge(source), Platform.OS === 'ios' ? 450 : 0);
+            }}
+            style={styles.mergeButton}
+            testID="category-merge-open"
+          />
+        )}
       </SheetDialog>
+
+      <CategoryMergeSheet source={mergeSource} onClose={() => setMergeSource(null)} />
     </>
   );
 }
@@ -668,6 +702,9 @@ const createStyles = (theme: Theme) => ({
   actions: {
     flexDirection: 'row' as const,
     gap: theme.spacing[3],
+  },
+  mergeButton: {
+    marginTop: theme.spacing[3],
   },
   cancelButton: {
     flex: 1,

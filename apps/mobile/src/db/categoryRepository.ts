@@ -203,17 +203,34 @@ export async function getKeyConvergenceCandidates(
  * would ever push the correction and the rows would stay uncategorised on the
  * server forever.
  */
-export async function mergeCategoryInto(staleId: string, survivingId: string): Promise<void> {
+export async function mergeCategoryInto(
+  staleId: string,
+  survivingId: string,
+  options?: {
+    /**
+     * `false` when the server has ALREADY made the same move — a user merge
+     * (ABA-915) mirrored here after `POST /categories/:id/merge` succeeded. The
+     * server rows are right, so re-pushing every moved transaction would be
+     * pure traffic. Defaults to `true`, the convergence case above.
+     */
+    markPending?: boolean;
+  },
+): Promise<void> {
   if (!staleId || !survivingId || staleId === survivingId) return;
 
-  await executeSql(
-    "UPDATE expenses SET category_id = ?, sync_status = 'pending' WHERE category_id = ?",
-    [survivingId, staleId],
-  );
-  await executeSql(
-    "UPDATE incomes SET category_id = ?, sync_status = 'pending' WHERE category_id = ?",
-    [survivingId, staleId],
-  );
+  if (options?.markPending === false) {
+    await executeSql('UPDATE expenses SET category_id = ? WHERE category_id = ?', [survivingId, staleId]);
+    await executeSql('UPDATE incomes SET category_id = ? WHERE category_id = ?', [survivingId, staleId]);
+  } else {
+    await executeSql(
+      "UPDATE expenses SET category_id = ?, sync_status = 'pending' WHERE category_id = ?",
+      [survivingId, staleId],
+    );
+    await executeSql(
+      "UPDATE incomes SET category_id = ?, sync_status = 'pending' WHERE category_id = ?",
+      [survivingId, staleId],
+    );
+  }
   await executeSql('UPDATE budget_categories SET category_id = ? WHERE category_id = ?', [
     survivingId,
     staleId,
@@ -227,6 +244,31 @@ export async function mergeCategoryInto(staleId: string, survivingId: string): P
   } else {
     await executeSql('DELETE FROM categories WHERE id = ?', [staleId]);
   }
+}
+
+/**
+ * Mirror the server's child handling in a user merge (ABA-915): the source's
+ * children move under the target, or become roots when the target is itself a
+ * child (the tree is two levels deep); a target that was the source's own child
+ * becomes a root first.
+ */
+export async function reparentMergedChildren(
+  sourceId: string,
+  targetId: string,
+  targetParentId: string | null | undefined,
+): Promise<void> {
+  const now = Date.now();
+  const targetIsChildOfSource = targetParentId === sourceId;
+  if (targetIsChildOfSource) {
+    await executeSql('UPDATE categories SET parent_id = NULL, updated_at = ? WHERE id = ?', [now, targetId]);
+  }
+  const targetIsRoot = !targetParentId || targetIsChildOfSource;
+  await executeSql('UPDATE categories SET parent_id = ?, updated_at = ? WHERE parent_id = ? AND id != ?', [
+    targetIsRoot ? targetId : null,
+    now,
+    sourceId,
+    targetId,
+  ]);
 }
 
 export interface CategoryReferenceCounts {

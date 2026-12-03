@@ -25,6 +25,12 @@ As categorias classificam suas despesas e receitas. Cada uma tem um nome e uma c
 
 **Dica:** Use cores bem diferentes nas categorias que você quer identificar rapidamente nos gráficos.
 
+### Mesclar categorias
+
+Para juntar duas categorias, abra uma categoria, toque em **Mesclar com outra categoria** e escolha a categoria que vai receber tudo. Transações, subcategorias e limites de orçamento vão para lá (limites do mesmo orçamento são somados). Depois, a categoria mesclada é excluída. Isso não pode ser desfeito e exige conexão com a internet.
+
+Quando não dá para excluir uma categoria porque ela ainda está em uso, a mensagem oferece **Mesclar com outra categoria** como saída. Só proprietários e editores podem mesclar, e apenas categorias do mesmo tipo (despesa com despesa, receita com receita). Categorias padrão não podem ser mescladas em outra, mas outras categorias podem ser mescladas nelas.
+
 ## Estabelecimentos
 
 Os estabelecimentos são criados automaticamente quando você adiciona despesas — por digitação manual, leitura de recibos ou voz. Use a tela Estabelecimentos para limpar duplicatas ou corrigir erros de digitação.

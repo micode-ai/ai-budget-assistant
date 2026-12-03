@@ -22,6 +22,12 @@ Les catégories classifient les dépenses et revenus. Chacune a un nom et une co
 - Si une catégorie que vous avez attribuée n'apparaît pas sur vos autres appareils, ouvrez l'application une fois en ligne : les attributions sont renvoyées automatiquement
 - Une catégorie encore utilisée par des dépenses, des budgets ou des sous-catégories ne peut pas être supprimée : supprimez-les ou réaffectez-les d'abord
 
+### Fusionner des catégories
+
+Pour regrouper deux catégories, ouvrez une catégorie, touchez **Fusionner avec une autre catégorie** et choisissez celle qui reprend tout. Les transactions, sous-catégories et limites de budget y sont déplacées (les limites d’un même budget sont additionnées). La catégorie fusionnée est ensuite supprimée. Cette action est irréversible et nécessite une connexion internet.
+
+Quand la suppression d’une catégorie est bloquée parce qu’elle est encore utilisée, le message propose **Fusionner avec une autre catégorie** comme solution. Seuls les propriétaires et éditeurs peuvent fusionner, et uniquement des catégories du même type (dépense avec dépense, revenu avec revenu). Les catégories par défaut ne peuvent pas être fusionnées dans une autre, mais d’autres catégories peuvent être fusionnées avec elles.
+
 ## Commerçants
 
 Les commerçants sont créés automatiquement lors de l'ajout de dépenses. Utilisez l'écran Commerçants pour nettoyer les doublons.

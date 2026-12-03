@@ -3,13 +3,16 @@ import { CategoriesService } from './categories.service';
 
 const dec = (n: number) => ({ add: (o: any) => dec(n + o.n), n });
 
-function setup(cats: Record<string, any>, opts: { encrypted?: number; allocs?: any[]; existing?: any } = {}) {
+function setup(
+  cats: Record<string, any>,
+  opts: { encrypted?: number; itemsEncrypted?: number; allocs?: any[]; existing?: any } = {},
+) {
   const upd = () => jest.fn().mockResolvedValue({ count: 2 });
   const tx: any = {
     expense: { count: jest.fn().mockResolvedValue(opts.encrypted ?? 0), updateMany: upd() },
     income: { count: jest.fn().mockResolvedValue(0), updateMany: upd() },
     expenseCategorySplit: { count: jest.fn().mockResolvedValue(0), updateMany: upd() },
-    expenseItem: { updateMany: upd() },
+    expenseItem: { count: jest.fn().mockResolvedValue(opts.itemsEncrypted ?? 0), updateMany: upd() },
     merchantCategoryRule: { updateMany: upd() },
     productCategoryRule: { updateMany: upd() },
     budgetCategory: {
@@ -39,9 +42,15 @@ describe('CategoriesService.merge', () => {
   it('repoints records, soft-deletes the source and bumps the chat cache', async () => {
     const { service, tx, cache } = setup({ a: { ...base, id: 'a' }, b: { ...base, id: 'b' } });
     const r = await service.merge('acc', 'a', 'b');
-    expect(tx.expense.updateMany).toHaveBeenCalledWith({ where: { accountId: 'acc', categoryId: 'a' }, data: { categoryId: 'b' } });
+    expect(tx.expense.updateMany).toHaveBeenCalledWith({
+      where: { accountId: 'acc', categoryId: 'a', encryptedPayload: null },
+      data: { categoryId: 'b', updatedAt: expect.any(Date) },
+    });
     expect(tx.merchantCategoryRule.updateMany).toHaveBeenCalled();
-    expect(tx.category.updateMany).toHaveBeenCalledWith({ where: { parentId: 'a', isDeleted: false }, data: { parentId: 'b' } });
+    expect(tx.category.updateMany).toHaveBeenCalledWith({
+      where: { accountId: 'acc', parentId: 'a', isDeleted: false },
+      data: { parentId: 'b', updatedAt: expect.any(Date) },
+    });
     expect(tx.category.update).toHaveBeenCalledWith({ where: { id: 'a' }, data: { isDeleted: true } });
     expect(cache.incr).toHaveBeenCalled();
     expect(r.moved.expenses).toBe(2);
@@ -60,7 +69,48 @@ describe('CategoriesService.merge', () => {
   it('flattens children to roots when the target is itself a child', async () => {
     const { service, tx } = setup({ a: { ...base, id: 'a' }, b: { ...base, id: 'b', parentId: 'p' } });
     await service.merge('acc', 'a', 'b');
-    expect(tx.category.updateMany).toHaveBeenCalledWith({ where: { parentId: 'a', isDeleted: false }, data: { parentId: null } });
+    expect(tx.category.updateMany).toHaveBeenCalledWith({
+      where: { accountId: 'acc', parentId: 'a', isDeleted: false },
+      data: { parentId: null, updatedAt: expect.any(Date) },
+    });
+  });
+
+  it('bumps updatedAt on every repointed transaction row so other devices pull the move, without touching syncVersion', async () => {
+    const { service, tx } = setup({ a: { ...base, id: 'a' }, b: { ...base, id: 'b' } });
+    await service.merge('acc', 'a', 'b');
+    for (const model of [tx.expense, tx.income, tx.expenseCategorySplit, tx.expenseItem]) {
+      const repoint = model.updateMany.mock.calls.find((c: any[]) => c[0].data.categoryId === 'b');
+      expect(repoint).toBeDefined();
+      expect(repoint[0].data.updatedAt).toBeInstanceOf(Date);
+      expect(repoint[0].data).not.toHaveProperty('syncVersion');
+    }
+    // Parents of moved splits / line items are touched (their own row did not change).
+    expect(tx.expense.updateMany).toHaveBeenCalledWith({
+      where: {
+        accountId: 'acc',
+        OR: [
+          { categorySplits: { some: { categoryId: 'a', encryptedPayload: null } } },
+          { items: { some: { categoryId: 'a', encryptedPayload: null } } },
+        ],
+      },
+      data: { updatedAt: expect.any(Date) },
+    });
+  });
+
+  it('never moves an encrypted row, deleted ones included (their sealed payload names the source)', async () => {
+    const { service, tx } = setup({ a: { ...base, id: 'a' }, b: { ...base, id: 'b' } });
+    await service.merge('acc', 'a', 'b');
+    for (const model of [tx.expense, tx.income, tx.expenseCategorySplit, tx.expenseItem]) {
+      const repoint = model.updateMany.mock.calls.find((c: any[]) => c[0].data.categoryId === 'b');
+      expect(repoint[0].where.encryptedPayload).toBeNull();
+      expect(repoint[0].where).not.toHaveProperty('isDeleted');
+    }
+  });
+
+  it('refuses when a live encrypted receipt line item sits on the source', async () => {
+    const { service, tx } = setup({ a: { ...base, id: 'a' }, b: { ...base, id: 'b' } }, { itemsEncrypted: 1 });
+    await expect(service.merge('acc', 'a', 'b')).rejects.toThrow(BadRequestException);
+    expect(tx.expense.updateMany).not.toHaveBeenCalled();
   });
 
   it('rejects self, type mismatch, system source, missing and encrypted', async () => {

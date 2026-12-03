@@ -22,6 +22,12 @@ Las categorías clasifican gastos e ingresos. Cada una tiene un nombre y un colo
 - Si una categoría que asignaste no aparece en tus otros dispositivos, abre la aplicación una vez con conexión — las asignaciones se reenvían automáticamente
 - Una categoría que aún usan gastos, presupuestos o subcategorías no se puede eliminar: primero elimínalos o reasígnalos
 
+### Fusionar categorías
+
+Para unir dos categorías, abre una categoría, toca **Fusionar con otra categoría** y elige la categoría que recibirá todo. Se mueven allí las transacciones, subcategorías y límites de presupuesto (los límites del mismo presupuesto se suman). Después la categoría fusionada se elimina. No se puede deshacer y requiere conexión a internet.
+
+Cuando no se puede eliminar una categoría porque todavía está en uso, el mensaje ofrece **Fusionar con otra categoría** como salida. Solo los propietarios y editores pueden fusionar, y solo categorías del mismo tipo (gasto con gasto, ingreso con ingreso). Las categorías predeterminadas no se pueden fusionar con otra, pero otras categorías sí pueden fusionarse con ellas.
+
 ## Comercios
 
 Los comercios se crean automáticamente al añadir gastos. Usa la pantalla de Comercios para limpiar duplicados.

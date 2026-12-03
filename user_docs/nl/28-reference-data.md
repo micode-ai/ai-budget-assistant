@@ -25,6 +25,12 @@ Categorieën classificeren je uitgaven en inkomsten. Elke categorie heeft een na
 
 **Tip:** Gebruik onderscheidende kleuren voor categorieën die je snel wilt herkennen in grafieken.
 
+### Categorieën samenvoegen
+
+Om twee categorieën samen te voegen, open je een categorie, tik je op **Samenvoegen met andere categorie** en kies je de categorie die alles overneemt. Transacties, subcategorieën en budgetlimieten gaan daarheen (limieten in hetzelfde budget worden opgeteld). Daarna wordt de samengevoegde categorie verwijderd. Dit kan niet ongedaan worden gemaakt en vereist een internetverbinding.
+
+Als het verwijderen van een categorie geblokkeerd is omdat ze nog in gebruik is, biedt de melding **Samenvoegen met andere categorie** als uitweg. Alleen eigenaren en bewerkers kunnen samenvoegen, en alleen categorieën van hetzelfde type (uitgave met uitgave, inkomen met inkomen). Standaardcategorieën kunnen niet in een andere opgaan, maar andere categorieën kunnen er wel mee worden samengevoegd.
+
 ## Verkopers
 
 Verkopers worden automatisch aangemaakt wanneer je uitgaven toevoegt — via handmatige invoer, bonscannen of spraakinvoer. Gebruik het scherm Verkopers om duplicaten op te ruimen of typefouten te corrigeren.

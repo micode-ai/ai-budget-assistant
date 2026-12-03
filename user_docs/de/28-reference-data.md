@@ -23,6 +23,12 @@ Kategorien klassifizieren Ausgaben und Einnahmen. Jede hat einen Namen und eine 
 - Erscheint eine zugewiesene Kategorie nicht auf Ihren anderen Geräten, öffnen Sie die App einmal online — die Zuordnungen werden automatisch erneut gesendet
 - Eine Kategorie, die noch von Ausgaben, Budgets oder Unterkategorien genutzt wird, lässt sich nicht löschen — ändern oder entfernen Sie diese zuerst
 
+### Kategorien zusammenführen
+
+Um zwei Kategorien zusammenzufassen, öffne eine Kategorie, tippe auf **In andere Kategorie zusammenführen** und wähle die Kategorie, die alles übernimmt. Transaktionen, Unterkategorien und Budgetlimits wandern dorthin (Limits im selben Budget werden addiert). Danach wird die zusammengeführte Kategorie gelöscht. Das kann nicht rückgängig gemacht werden und braucht eine Internetverbindung.
+
+Wenn das Löschen einer Kategorie blockiert ist, weil sie noch verwendet wird, bietet die Meldung **In andere Kategorie zusammenführen** als Ausweg an. Zusammenführen können nur Eigentümer und Bearbeiter, und nur Kategorien desselben Typs (Ausgabe in Ausgabe, Einnahme in Einnahme). Standardkategorien können nicht aufgelöst werden, andere Kategorien lassen sich aber mit ihnen zusammenführen.
+
 ## Händler
 
 Händler werden automatisch erstellt wenn du Ausgaben hinzufügst. Der Händler-Bildschirm hilft beim Bereinigen von Duplikaten.

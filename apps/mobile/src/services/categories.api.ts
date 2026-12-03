@@ -44,6 +44,24 @@ export const categoriesApi = {
     return httpClient.request<void>(`/categories/${id}`, { method: 'DELETE' });
   },
 
+  /**
+   * Move everything behind `id` to `targetId` and soft-delete `id` (ABA-915).
+   * Online only: one server transaction, never queued — a destructive bulk
+   * move must not run later on stale data. Pass server ids (see
+   * `resolveServerCategory`); the server also accepts a clientId.
+   */
+  mergeCategory(id: string, targetId: string) {
+    return httpClient.request<{
+      merged: true;
+      sourceId: string;
+      targetId: string;
+      moved: { expenses: number; incomes: number; splits: number; budgetCategories: number; children: number };
+    }>(`/categories/${id}/merge`, {
+      method: 'POST',
+      body: JSON.stringify({ targetId }),
+    });
+  },
+
   getTags() {
     return httpClient.request<Tag[]>('/tags');
   },
