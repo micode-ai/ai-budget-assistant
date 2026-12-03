@@ -3163,6 +3163,19 @@ Each debt shows:
 
 Tap a debt card to view the full expense or income details, where you can record repayments.
 
+## Instalment Plans (BNPL)
+
+A purchase you pay in parts — Klarna, PayPo, a store 0% plan — can be tracked as an **instalment plan**. The **Instalment plans** card sits on the Debts & Loans screen, under the summary cards.
+
+1. Tap **Add plan** on the card (or **+** → **Instalment plan**)
+2. Enter the merchant or name, the total amount, the currency and the number of payments
+3. Choose how often you pay (every N months or weeks) and the date of the first payment
+4. Optionally pick a category, then tap **Create plan**
+
+Nothing is recorded when you create the plan. Each card row shows how many payments are paid, the next payment's amount and date, and what is left; the card header shows what falls due in the next 30 days.
+
+Open a plan to see its full schedule. **Pay next instalment** marks the next payment paid and records it as an expense dated today, in the plan's category. **Cancel plan** skips the unpaid payments; expenses already recorded stay. Viewers of a shared account can see plans but not change them. Instalment payments get the same reminders as debts — 3 days before and the day after a due date — and tapping one opens the plan. On a computer, plans and the create form open in a dialog over the Debts screen.
+
 ## Push Reminders
 
 When a debt has a due date, the app sends automatic push notifications to keep you on track:
@@ -4126,6 +4139,18 @@ If none of the banks above fit and the file isn't a simple column layout the app
 
 Banks already listed above (mBank, PKO BP, Erste, Alior, Revolut, Wise) are unaffected by any of this — they import exactly as described earlier on this page.
 
+## Transfers between your own accounts
+
+When you move money from one of your accounts to another (say, from your current account to savings) and import both statements, the same money would otherwise show up twice — as an expense in one account and an income in the other.
+
+When you import the second statement, the preview shows a **"Looks like transfers between your accounts"** section. Each card shows the amount, the row from this statement and the matching transaction already imported into your other account, plus how sure the match is.
+
+- **Strong match** cards (same day, or a description like "own transfer") are accepted by default; **Possible match** cards wait for you.
+- Tap **Accept** to save the pair as one transfer, or **Ignore** to import the row as usual.
+- Accepted rows are marked **Will be saved as a transfer** in the list and are not counted as expenses or incomes.
+
+After the import, the transfer appears under **Wallet → Transfers** and the matching transaction in the other account is replaced by it. Only same-currency amounts are matched. **Undo** on that import restores everything as it was.
+
 ## Past imports & Undo
 
 The **Past imports** section at the bottom of **Settings → Import transactions** shows the last 20 imports — source, date, and row count.
@@ -4201,6 +4226,12 @@ Categories classify your expenses and income. Each has a name and a color.
 - A category that is still used by expenses, budgets or sub-categories cannot be deleted — delete or reassign those first
 
 **Tip:** Use distinct colors for categories you want to spot quickly in charts.
+
+### Merging categories
+
+To combine two categories, open a category, tap **Merge into another category** and pick the category that takes over. Everything moves there: transactions, sub-categories and budget limits (limits in the same budget are added together). The merged category is then deleted. This cannot be undone and needs an internet connection.
+
+When deleting a category is blocked because it is still in use, the message offers **Merge into another category** as the way out. Only owners and editors can merge, and only categories of the same type (expense into expense, income into income). Built-in categories cannot be merged away, but other categories can be merged into them.
 
 ## Merchants
 
@@ -4546,6 +4577,19 @@ Possible answers:
 - **Yes, but delays a goal** — affordable, but your savings goal "X" slips by approximately N days.
 - **Wait until payday** — affordable after your next expected income arrives (the suggested date is shown).
 
+## Wishlist with a waiting period
+
+Want something but not sure? Put it on the **Wishlist** and give yourself time before buying. Open it from the **Analytics** tab, in the row of tools next to the Scenario Simulator.
+
+1. Tap **Add a wish**, enter what you want, its price and currency.
+2. Choose a wait: **24 hours**, **7 days**, **30 days**, or **Custom** (1–365 days), then tap **Start the wait**.
+3. While it waits, the item shows the time left and a neutral note from the Safe to Spend engine — for example "Fits within today's safe-to-spend amount" or "More than what is left this month". The note informs; the decision stays yours.
+4. When the wait is over you get a notification, and the item moves to **Ready to decide**. Tap **Buy** to open the usual expense form already filled in (nothing is recorded until you save it), or **Drop** if you no longer want it.
+
+**Saved by waiting** adds up the prices of the things you dropped, separately for each currency. It is an estimate — you might never have bought them — not money that was actually moved anywhere. **Delete** removes a wish without counting it.
+
+The wishlist is personal: in a shared account the other members do not see your wishes. Viewers cannot add or change wishes.
+
 ## Android auto-capture
 
 On Android, the app can automatically create an expense from your bank's push notifications — so you never miss a transaction even when you're away from the app.
@@ -4679,6 +4723,16 @@ All members (including viewers) can react.
 - **Single expense or income card** — tap to open the expense or income detail screen.
 - **Grouped card (multiple on same day)** — tap **Show details** to expand the list, then tap an individual row to open it.
 - **Purchase request card** — tap to open the purchase request detail screen.
+
+## Comments on a transaction
+
+Ask "what was this?" right on the transaction instead of in another chat. Open an expense or income in a shared or trip account and tap **Comments** to read the thread and write a reply. On a computer the thread sits at the bottom of the transaction window.
+
+- Every member can comment, viewers included. You can delete only your own comments.
+- A transaction with comments shows a speech-bubble count in the transactions list.
+- When someone comments on a transaction you added, you get a notification (under *Shared Account Activity* in notification settings); tapping it opens the transaction with the thread.
+- Comments are not available on personal accounts or on accounts with end-to-end encryption: the server cannot encrypt a comment.
+- A transaction added offline can be commented on once it has synced.
 
 ## Privacy
 

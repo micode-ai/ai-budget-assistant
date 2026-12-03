@@ -3137,6 +3137,19 @@ Każdy dług pokazuje:
 
 Dotknij karty długu, aby zobaczyć pełne szczegóły wydatku lub przychodu i zapisać spłaty.
 
+## Raty (BNPL)
+
+Zakup płacony w częściach — Klarna, PayPo, raty 0% w sklepie — możesz śledzić jako **zakup na raty**. Karta **Raty** jest na ekranie Długi i Pożyczki, pod kartami podsumowania.
+
+1. Dotknij **Dodaj raty** na karcie (albo **+** → **Zakup na raty**)
+2. Podaj sklep lub nazwę, kwotę całkowitą, walutę i liczbę rat
+3. Wybierz, jak często płacisz (co N miesięcy lub tygodni), i datę pierwszej raty
+4. Opcjonalnie wybierz kategorię i dotknij **Utwórz plan**
+
+Przy tworzeniu nic nie jest zapisywane. Każdy wiersz pokazuje, ile rat spłacono, kwotę i termin następnej oraz ile zostało; nagłówek karty pokazuje, co przypada do zapłaty w ciągu 30 dni.
+
+Otwórz plan, aby zobaczyć cały harmonogram. **Zapłać kolejną ratę** oznacza następną ratę jako zapłaconą i zapisuje ją jako wydatek z dzisiejszą datą, w kategorii planu. **Anuluj plan** pomija niezapłacone raty; zapisane już wydatki zostają. Osoby z rolą „przeglądający” na wspólnym koncie widzą plany, ale nie mogą ich zmieniać. Raty dostają te same przypomnienia co długi — 3 dni przed terminem i dzień po nim — a dotknięcie przypomnienia otwiera plan. Na komputerze plan i formularz otwierają się w oknie nad ekranem długów.
+
 ## Powiadomienia push
 
 Jeśli dług ma ustawioną datę spłaty, aplikacja wysyła automatyczne powiadomienia push:
@@ -4062,6 +4075,18 @@ Jeśli żaden z powyższych banków nie pasuje, a plik nie ma prostego układu k
 
 Banki wymienione wyżej (mBank, PKO BP, Erste, Alior, Revolut, Wise) nie są tym objęte — importują się dokładnie tak, jak opisano wcześniej na tej stronie.
 
+## Przelewy między Twoimi kontami
+
+Gdy przelewasz pieniądze z jednego swojego konta na drugie (np. z konta osobistego na oszczędnościowe) i importujesz oba wyciągi, te same pieniądze pojawiłyby się dwa razy — jako wydatek na jednym koncie i przychód na drugim.
+
+Przy imporcie drugiego wyciągu podgląd pokazuje sekcję **„Wygląda na przelewy między Twoimi kontami”**. Każda karta pokazuje kwotę, wiersz z tego wyciągu i pasującą transakcję zaimportowaną już na inne Twoje konto, a także pewność dopasowania.
+
+- Karty **Pewne dopasowanie** (ten sam dzień albo opis typu „przelew własny”) są domyślnie zaakceptowane; karty **Możliwe dopasowanie** czekają na Twoją decyzję.
+- Stuknij **Akceptuj**, aby zapisać parę jako jeden przelew, albo **Pomiń**, aby zaimportować wiersz jak zwykle.
+- Zaakceptowane wiersze są oznaczone na liście jako **Zostanie zapisany jako przelew** i nie liczą się jako wydatki ani przychody.
+
+Po imporcie przelew pojawia się w **Portfel → Przelewy**, a pasująca transakcja na drugim koncie zostaje nim zastąpiona. Dopasowywane są tylko kwoty w tej samej walucie. **Cofnięcie** tego importu przywraca wszystko jak było.
+
 ## Historia importów i Cofnięcie
 
 Sekcja **Poprzednie importy** na dole **Ustawienia → Import transakcji** pokazuje ostatnie 20 importów.
@@ -4134,6 +4159,12 @@ Kategorie klasyfikują wydatki i dochody. Każda ma nazwę i kolor.
   - Kategorii systemowych (predefiniowanych) nie można usunąć
 - Jeśli przypisana kategoria nie pojawia się na innych urządzeniach, otwórz aplikację raz z dostępem do internetu — przypisania zostaną wysłane ponownie automatycznie
 - Kategorii używanej przez wydatki, budżety lub podkategorie nie można usunąć — najpierw usuń je lub przypisz gdzie indziej
+
+### Scalanie kategorii
+
+Aby połączyć dwie kategorie, otwórz kategorię, stuknij **Scal z inną kategorią** i wybierz kategorię, która wszystko przejmie. Trafiają tam transakcje, podkategorie i limity budżetów (limity w tym samym budżecie są sumowane). Następnie scalona kategoria zostaje usunięta. Tej operacji nie można cofnąć i wymaga ona połączenia z internetem.
+
+Gdy usunięcie kategorii jest zablokowane, bo jest ona nadal używana, komunikat proponuje **Scal z inną kategorią** jako wyjście. Scalać mogą tylko właściciele i edytorzy, i tylko kategorie tego samego typu (wydatek z wydatkiem, przychód z przychodem). Kategorii domyślnych nie można scalić z inną, ale inne kategorie można scalić z nimi.
 
 ## Sklepy
 
@@ -4469,6 +4500,19 @@ Możliwe odpowiedzi:
 - **Tak, ale opóźnia cel** — dostępne, ale cel oszczędnościowy „X" przesuwa się o około N dni.
 - **Poczekaj do wypłaty** — dostępne po nadejściu następnego oczekiwanego przychodu (sugerowana data jest wyświetlana).
 
+## Lista życzeń z czasem oczekiwania
+
+Chcesz coś kupić, ale nie masz pewności? Dodaj to do **Listy życzeń** i daj sobie czas przed zakupem. Otworzysz ją na karcie **Analityka**, w rzędzie narzędzi obok Symulatora scenariuszy.
+
+1. Stuknij **Dodaj życzenie**, wpisz, czego chcesz, cenę i walutę.
+2. Wybierz czas oczekiwania: **24 godziny**, **7 dni**, **30 dni** albo **Własny** (1–365 dni), a potem stuknij **Zacznij czekać**.
+3. W trakcie oczekiwania pozycja pokazuje, ile czasu zostało, oraz neutralną uwagę z mechanizmu Bezpiecznych wydatków — na przykład „Mieści się w dzisiejszej bezpiecznej kwocie” albo „Więcej niż zostało w tym miesiącu”. Uwaga tylko informuje; decyzja należy do Ciebie.
+4. Gdy czas minie, dostaniesz powiadomienie, a pozycja trafi do sekcji **Do decyzji**. Stuknij **Kup**, aby otworzyć zwykły formularz wydatku z wypełnionymi polami (nic nie zostanie zapisane, dopóki go nie zapiszesz), albo **Zrezygnuj**, jeśli już tego nie chcesz.
+
+**Zaoszczędzone dzięki czekaniu** sumuje ceny rzeczy, z których zrezygnowano, osobno dla każdej waluty. To szacunek — być może i tak byś ich nie kupił — a nie pieniądze, które gdzieś faktycznie przeniesiono. **Usuń** kasuje życzenie bez liczenia go.
+
+Lista życzeń jest osobista: na wspólnym koncie inni członkowie nie widzą Twoich życzeń. Obserwatorzy nie mogą dodawać ani zmieniać życzeń.
+
 ## Automatyczne przechwytywanie Android
 
 Na Androidzie aplikacja może automatycznie tworzyć wydatek z powiadomień push Twojego banku — dzięki temu nie przegapisz żadnej transakcji, nawet gdy nie jesteś w aplikacji.
@@ -4602,6 +4646,16 @@ Wszyscy członkowie (w tym obserwatorzy) mogą reagować.
 - **Karta z jednym wydatkiem lub przychodem** — otwiera szczegóły wydatku lub przychodu.
 - **Karta zgrupowana (kilka tego samego dnia)** — stuknij **Pokaż szczegóły**, aby rozwinąć listę, a następnie stuknij pojedynczy wiersz.
 - **Karta prośby o zakup** — otwiera szczegóły prośby o zakup.
+
+## Komentarze do transakcji
+
+Zapytaj „co to było?” bezpośrednio przy transakcji, zamiast na innym czacie. Otwórz wydatek lub przychód na koncie wspólnym albo wyjazdowym i stuknij **Komentarze**, aby przeczytać wątek i odpowiedzieć. Na komputerze wątek jest na dole okna transakcji.
+
+- Komentować może każdy członek, także z rolą przeglądającego. Usunąć możesz tylko własne komentarze.
+- Transakcja z komentarzami ma na liście dymek z ich liczbą.
+- Gdy ktoś skomentuje dodaną przez Ciebie transakcję, dostaniesz powiadomienie (*Aktywność Wspólnego Konta* w ustawieniach powiadomień); stuknięcie otwiera transakcję z wątkiem.
+- Komentarze nie są dostępne na kontach osobistych ani na kontach z szyfrowaniem end-to-end: serwer nie może zaszyfrować komentarza.
+- Transakcję dodaną offline można skomentować po jej synchronizacji.
 
 ## Prywatność
 

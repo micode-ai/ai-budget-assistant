@@ -3163,6 +3163,19 @@ Cada dívida mostra:
 
 Toque num cartão de dívida para ver todos os detalhes da despesa ou receita, onde pode registar reembolsos.
 
+## Pagamentos a prestações (BNPL)
+
+Uma compra paga em partes — Klarna, PayPo, um crédito a 0% — pode ser acompanhada como **plano a prestações**. O cartão **Pagamentos a prestações** está no ecrã Dívidas e empréstimos, por baixo dos cartões de resumo.
+
+1. Toque em **Adicionar plano** no cartão (ou **+** → **Plano a prestações**)
+2. Indique a loja ou nome, o montante total, a moeda e o número de prestações
+3. Escolha a frequência (a cada N meses ou semanas) e a data da primeira prestação
+4. Se quiser, escolha uma categoria e toque em **Criar plano**
+
+Ao criar o plano nada é registado. Cada linha mostra quantas prestações estão pagas, o valor e a data da próxima e quanto falta; o topo do cartão mostra o que vence nos próximos 30 dias.
+
+Abra um plano para ver o calendário completo. **Pagar a próxima prestação** marca-a como paga e regista-a como despesa com a data de hoje, na categoria do plano. **Cancelar plano** ignora as prestações por pagar; as despesas já registadas mantêm-se. Os leitores de uma conta partilhada veem os planos mas não os podem alterar. As prestações recebem os mesmos lembretes que as dívidas — 3 dias antes e no dia a seguir ao vencimento — e tocar no lembrete abre o plano. No computador, o plano e o formulário abrem numa janela sobre o ecrã de dívidas.
+
 ## Lembretes por notificação
 
 Quando uma dívida tem prazo, a aplicação envia notificações automáticas para não perder o controlo:
@@ -4126,6 +4139,18 @@ Se nenhum dos bancos acima servir e o ficheiro não tiver uma disposição de co
 
 Os bancos já indicados acima (mBank, PKO BP, Erste, Alior, Revolut, Wise) não são afetados por nada disto — são importados exatamente como descrito mais acima nesta página.
 
+## Transferências entre as suas próprias contas
+
+Quando transfere dinheiro de uma das suas contas para outra (por exemplo, da conta à ordem para a poupança) e importa os dois extratos, o mesmo dinheiro apareceria duas vezes — como despesa numa conta e como receita na outra.
+
+Ao importar o segundo extrato, a pré-visualização mostra a secção **«Parecem transferências entre as suas contas»**. Cada cartão mostra o montante, a linha deste extrato e o movimento correspondente já importado na sua outra conta, bem como o grau de certeza da correspondência.
+
+- Os cartões **Correspondência segura** (mesmo dia, ou um descritivo como «transferência própria») ficam aceites por omissão; os de **Possível correspondência** aguardam a sua decisão.
+- Toque em **Aceitar** para guardar o par como uma única transferência, ou em **Ignorar** para importar a linha como habitualmente.
+- As linhas aceites ficam marcadas na lista como **Será guardado como transferência** e não contam como despesas nem receitas.
+
+Depois da importação, a transferência aparece em **Carteira → Transferências** e substitui o movimento correspondente da outra conta. Só são emparelhados montantes na mesma moeda. **Anular** essa importação repõe tudo como estava.
+
 ## Importações anteriores e anular
 
 A secção **Importações anteriores**, no fundo de **Definições → Importar transações**, mostra as últimas 20 importações — origem, data e número de linhas.
@@ -4201,6 +4226,12 @@ As categorias classificam as suas despesas e receitas. Cada uma tem um nome e um
 - Uma categoria que ainda é usada por despesas, orçamentos ou subcategorias não pode ser eliminada — elimine ou reatribua primeiro esses elementos
 
 **Dica:** Use cores bem distintas nas categorias que quer identificar rapidamente nos gráficos.
+
+### Fundir categorias
+
+Para juntar duas categorias, abra uma categoria, toque em **Fundir noutra categoria** e escolha a categoria que fica com tudo. Passam para lá as transações, subcategorias e limites de orçamento (os limites do mesmo orçamento são somados). Depois, a categoria fundida é eliminada. Esta ação não pode ser anulada e requer ligação à internet.
+
+Quando não é possível eliminar uma categoria porque ainda está em uso, a mensagem oferece **Fundir noutra categoria** como solução. Só os proprietários e editores podem fundir, e apenas categorias do mesmo tipo (despesa com despesa, receita com receita). As categorias predefinidas não podem ser fundidas noutra, mas outras categorias podem ser fundidas nelas.
 
 ## Comerciantes
 
@@ -4546,6 +4577,19 @@ Respostas possíveis:
 - **Sim, mas atrasa um objetivo** — é comportável, mas o seu objetivo de poupança «X» atrasa cerca de N dias.
 - **Espere pelo dia de pagamento** — passa a ser comportável depois de chegar a próxima receita esperada (é mostrada a data sugerida).
 
+## Lista de desejos com tempo de espera
+
+Quer alguma coisa mas não tem a certeza? Ponha-a na **Lista de desejos** e dê-se tempo antes de comprar. Abre-se no separador **Análise**, na fila de ferramentas ao lado do Simulador de cenários.
+
+1. Toque em **Adicionar desejo** e introduza o que quer, o preço e a moeda.
+2. Escolha uma espera: **24 horas**, **7 dias**, **30 dias** ou **Personalizada** (1–365 dias) e toque em **Começar a espera**.
+3. Durante a espera, o item mostra o tempo que falta e uma nota neutra do cálculo Disponível para gastar — por exemplo «Cabe no que pode gastar hoje com segurança» ou «É mais do que resta este mês». A nota apenas informa; a decisão é sua.
+4. Quando a espera termina, recebe uma notificação e o item passa para **Pronto para decidir**. Toque em **Comprar** para abrir o formulário de despesa habitual já preenchido (nada é registado até o guardar), ou em **Desistir** se já não o quiser.
+
+**Poupado por esperar** soma os preços das coisas de que desistiu, separadamente para cada moeda. É uma estimativa — talvez nunca as comprasse — e não dinheiro que tenha sido realmente movido. **Eliminar** remove um desejo sem o contar.
+
+A lista de desejos é pessoal: numa conta partilhada os outros membros não veem os seus desejos. Os leitores não podem adicionar nem alterar desejos.
+
 ## Captura automática no Android
 
 No Android, a aplicação pode criar automaticamente uma despesa a partir das notificações push do seu banco — para nunca perder uma transação, mesmo quando não está a usar a aplicação.
@@ -4679,6 +4723,16 @@ Todos os membros (incluindo os leitores) podem reagir.
 - **Cartão de uma única despesa ou receita** — toque para abrir o ecrã de detalhe da despesa ou da receita.
 - **Cartão agrupado (várias no mesmo dia)** — toque em **Mostrar detalhes** para expandir a lista e depois toque numa linha para a abrir.
 - **Cartão de pedido de compra** — toque para abrir o ecrã de detalhe do pedido de compra.
+
+## Comentários numa transação
+
+Pergunte «o que foi isto?» na própria transação em vez de noutra conversa. Abra uma despesa ou receita de uma conta partilhada ou de viagem e toque em **Comentários** para ler a conversa e responder. No computador, a conversa fica no fundo da janela da transação.
+
+- Todos os membros podem comentar, incluindo os leitores. Só pode eliminar os seus próprios comentários.
+- Uma transação com comentários mostra um balão com o número na lista.
+- Quando alguém comenta uma transação que adicionou, recebe uma notificação (em *Atividade em contas partilhadas* nas definições de notificações); tocar nela abre a transação com a conversa.
+- Os comentários não estão disponíveis em contas pessoais nem em contas com encriptação ponto a ponto: o servidor não consegue encriptar um comentário.
+- Uma transação adicionada sem ligação pode ser comentada depois de sincronizada.
 
 ## Privacidade
 

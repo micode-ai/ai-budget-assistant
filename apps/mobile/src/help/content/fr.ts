@@ -3132,6 +3132,19 @@ Chaque dette affiche :
 
 Appuyez sur une carte de dette pour voir les details complets de la depense ou du revenu et enregistrer des remboursements.
 
+## Paiements échelonnés (BNPL)
+
+Un achat payé en plusieurs fois — Klarna, PayPo, un crédit à 0 % — peut être suivi comme **paiement échelonné**. La carte **Paiements échelonnés** se trouve sur l’écran Dettes et Prêts, sous les cartes de synthèse.
+
+1. Touchez **Ajouter un plan** sur la carte (ou **+** → **Paiement échelonné**)
+2. Saisissez le marchand ou un nom, le montant total, la devise et le nombre d’échéances
+3. Choisissez la fréquence (tous les N mois ou semaines) et la date de la première échéance
+4. Choisissez éventuellement une catégorie, puis touchez **Créer le plan**
+
+Rien n’est enregistré à la création. Chaque ligne indique combien d’échéances sont payées, le montant et la date de la suivante et ce qui reste ; l’en-tête de la carte indique ce qui est dû dans les 30 prochains jours.
+
+Ouvrez un plan pour voir tout l’échéancier. **Payer la prochaine échéance** la marque payée et l’enregistre comme dépense à la date du jour, dans la catégorie du plan. **Annuler le plan** ignore les échéances non payées ; les dépenses déjà enregistrées restent. Les lecteurs d’un compte partagé voient les plans sans pouvoir les modifier. Les échéances reçoivent les mêmes rappels que les dettes — 3 jours avant et le lendemain de la date — et toucher le rappel ouvre le plan. Sur ordinateur, le plan et le formulaire s’ouvrent dans une fenêtre au-dessus de l’écran des dettes.
+
 ## Notifications push
 
 Si une dette a une date d'échéance, l'application envoie des notifications push automatiques :
@@ -4034,6 +4047,18 @@ Si aucune des banques ci-dessus ne correspond et que le fichier n'a pas une disp
 
 Les banques déjà listées ci-dessus (mBank, PKO BP, Erste, Alior, Revolut, Wise) ne sont pas concernées par tout ceci — elles s'importent exactement comme décrit plus haut sur cette page.
 
+## Virements entre vos propres comptes
+
+Quand vous transférez de l'argent d'un de vos comptes vers un autre (par exemple du compte courant vers l'épargne) et importez les deux relevés, le même argent apparaîtrait sinon deux fois : comme dépense sur un compte et comme revenu sur l'autre.
+
+En important le second relevé, l'aperçu affiche une section **« On dirait des virements entre vos comptes »**. Chaque carte indique le montant, la ligne de ce relevé et l'opération correspondante déjà importée dans votre autre compte, ainsi que la fiabilité de la correspondance.
+
+- Les cartes **Correspondance sûre** (même jour, ou un libellé du type « virement interne ») sont acceptées par défaut ; les cartes **Correspondance possible** attendent votre choix.
+- Touchez **Accepter** pour enregistrer la paire comme un seul virement, ou **Ignorer** pour importer la ligne normalement.
+- Les lignes acceptées sont marquées **Sera enregistré comme virement** dans la liste et ne comptent ni comme dépenses ni comme revenus.
+
+Après l'import, le virement apparaît dans **Portefeuille → Virements** et remplace l'opération correspondante de l'autre compte. Seuls les montants dans la même devise sont rapprochés. **Annuler** cet import rétablit tout.
+
 ## Historique des imports et Annuler
 
 La section **Imports précédents** affiche les 20 derniers imports. Touchez la **flèche d'annulation** (↩) pour annuler un import. Toutes les transactions de ce lot seront supprimées.
@@ -4099,6 +4124,12 @@ Les catégories classifient les dépenses et revenus. Chacune a un nom et une co
 - Les catégories système ne peuvent pas être supprimées
 - Si une catégorie que vous avez attribuée n'apparaît pas sur vos autres appareils, ouvrez l'application une fois en ligne : les attributions sont renvoyées automatiquement
 - Une catégorie encore utilisée par des dépenses, des budgets ou des sous-catégories ne peut pas être supprimée : supprimez-les ou réaffectez-les d'abord
+
+### Fusionner des catégories
+
+Pour regrouper deux catégories, ouvrez une catégorie, touchez **Fusionner avec une autre catégorie** et choisissez celle qui reprend tout. Les transactions, sous-catégories et limites de budget y sont déplacées (les limites d’un même budget sont additionnées). La catégorie fusionnée est ensuite supprimée. Cette action est irréversible et nécessite une connexion internet.
+
+Quand la suppression d’une catégorie est bloquée parce qu’elle est encore utilisée, le message propose **Fusionner avec une autre catégorie** comme solution. Seuls les propriétaires et éditeurs peuvent fusionner, et uniquement des catégories du même type (dépense avec dépense, revenu avec revenu). Les catégories par défaut ne peuvent pas être fusionnées dans une autre, mais d’autres catégories peuvent être fusionnées avec elles.
 
 ## Commerçants
 
@@ -4431,6 +4462,19 @@ Réponses possibles :
 - **Oui, mais retarde un objectif** — abordable, mais votre objectif d'épargne « X » est décalé d'environ N jours.
 - **Attendez le jour de paie** — abordable après l'arrivée de vos prochains revenus attendus (la date suggérée est affichée).
 
+## Liste d’envies avec délai d’attente
+
+Vous avez envie de quelque chose sans en être sûr ? Mettez-le dans la **Liste d’envies** et laissez-vous du temps avant d’acheter. Elle s’ouvre depuis l’onglet **Analyses**, dans la rangée d’outils à côté du Simulateur de scénarios.
+
+1. Touchez **Ajouter une envie**, saisissez ce que vous voulez, son prix et la devise.
+2. Choisissez un délai : **24 heures**, **7 jours**, **30 jours** ou **Personnalisée** (1 à 365 jours), puis touchez **Lancer l’attente**.
+3. Pendant l’attente, l’élément affiche le temps restant et une remarque neutre issue du calcul Dépense sûre — par exemple « Tient dans ce que vous pouvez dépenser aujourd’hui sans risque » ou « Plus que ce qui reste ce mois-ci ». La remarque informe ; la décision vous appartient.
+4. À la fin de l’attente, vous recevez une notification et l’élément passe dans **Prêt à décider**. Touchez **Acheter** pour ouvrir le formulaire de dépense habituel prérempli (rien n’est enregistré tant que vous ne l’avez pas enregistré), ou **Renoncer** si vous n’en voulez plus.
+
+**Économisé en attendant** additionne les prix des choses auxquelles vous avez renoncé, séparément pour chaque devise. C’est une estimation — vous ne les auriez peut-être jamais achetées — et non de l’argent réellement déplacé. **Supprimer** retire une envie sans la compter.
+
+La liste d’envies est personnelle : dans un compte partagé, les autres membres ne voient pas vos envies. Les lecteurs ne peuvent pas ajouter ni modifier d’envies.
+
 ## Capture automatique Android
 
 Sur Android, l'application peut créer automatiquement une dépense à partir des notifications push de votre banque — pour ne manquer aucune transaction même lorsque vous n'êtes pas dans l'application.
@@ -4564,6 +4608,16 @@ Tous les membres (y compris les observateurs) peuvent réagir.
 - **Carte de dépense ou revenu unique** — ouvre l'écran de détail.
 - **Carte groupée (plusieurs le même jour)** — appuyez sur **Afficher les détails** pour développer la liste, puis appuyez sur une ligne individuelle.
 - **Carte de demande d'achat** — ouvre le détail de la demande d'achat.
+
+## Commentaires sur une transaction
+
+Demandez « c'était quoi ? » directement sur la transaction plutôt que dans une autre discussion. Ouvrez une dépense ou un revenu d'un compte partagé ou de voyage et touchez **Commentaires** pour lire le fil et répondre. Sur ordinateur, le fil se trouve en bas de la fenêtre de la transaction.
+
+- Tous les membres peuvent commenter, lecteurs compris. Vous ne pouvez supprimer que vos propres commentaires.
+- Une transaction commentée affiche une bulle avec le nombre de commentaires dans la liste.
+- Quand quelqu'un commente une transaction que vous avez ajoutée, vous recevez une notification (sous *Activité Compte Partagé* dans les réglages des notifications) ; la toucher ouvre la transaction avec le fil.
+- Les commentaires ne sont pas disponibles sur les comptes personnels ni sur les comptes chiffrés de bout en bout : le serveur ne peut pas chiffrer un commentaire.
+- Une transaction ajoutée hors ligne peut être commentée une fois synchronisée.
 
 ## Confidentialité
 

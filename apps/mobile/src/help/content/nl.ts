@@ -3143,6 +3143,19 @@ Elke schuld toont:
 
 Tik op een schuldkaart om de volledige uitgaven- of inkomstendetails te bekijken, waar je terugbetalingen kunt vastleggen.
 
+## Betalingen in termijnen (BNPL)
+
+Een aankoop die je in delen betaalt — Klarna, PayPo, 0%-financiering — kun je bijhouden als **termijnplan**. De kaart **Betalingen in termijnen** staat op het scherm Schulden & Leningen, onder de overzichtskaarten.
+
+1. Tik op **Plan toevoegen** op de kaart (of **+** → **Termijnplan**)
+2. Vul de winkel of naam, het totaalbedrag, de valuta en het aantal termijnen in
+3. Kies hoe vaak je betaalt (elke N maanden of weken) en de datum van de eerste termijn
+4. Kies eventueel een categorie en tik op **Plan aanmaken**
+
+Bij het aanmaken wordt niets vastgelegd. Elke regel toont hoeveel termijnen betaald zijn, bedrag en datum van de volgende en wat er nog openstaat; bovenaan de kaart staat wat de komende 30 dagen vervalt.
+
+Open een plan om het hele schema te zien. **Volgende termijn betalen** markeert de volgende termijn als betaald en legt hem vast als uitgave met de datum van vandaag, in de categorie van het plan. **Plan stopzetten** slaat de onbetaalde termijnen over; al vastgelegde uitgaven blijven staan. Kijkers van een gedeeld account zien plannen maar kunnen ze niet wijzigen. Termijnen krijgen dezelfde herinneringen als schulden — 3 dagen vooraf en de dag na de vervaldatum — en een tik erop opent het plan. Op een computer openen het plan en het formulier in een venster boven het schuldenscherm.
+
 ## Pushherinneringen
 
 Wanneer een schuld een vervaldatum heeft, stuurt de app automatisch pushmeldingen om je op koers te houden:
@@ -4106,6 +4119,18 @@ Als geen van de bovenstaande banken past en het bestand geen eenvoudige kolomind
 
 Banken die hierboven al vermeld staan (mBank, PKO BP, Erste, Alior, Revolut, Wise) worden hier niet door beïnvloed — die worden precies zo geïmporteerd als eerder op deze pagina beschreven.
 
+## Overboekingen tussen je eigen rekeningen
+
+Als je geld van de ene eigen rekening naar de andere overmaakt (bijvoorbeeld van je betaalrekening naar je spaarrekening) en beide afschriften importeert, zou hetzelfde geld anders twee keer verschijnen: als uitgave op de ene rekening en als inkomst op de andere.
+
+Bij het importeren van het tweede afschrift toont het voorbeeld een sectie **"Lijkt op overboekingen tussen je rekeningen"**. Elke kaart toont het bedrag, de regel uit dit afschrift en de bijpassende transactie die al in je andere rekening is geïmporteerd, plus hoe zeker de match is.
+
+- Kaarten met **Zekere match** (dezelfde dag, of een omschrijving zoals "eigen rekening") zijn standaard geaccepteerd; kaarten met **Mogelijke match** wachten op jou.
+- Tik op **Accepteren** om het paar als één overboeking op te slaan, of op **Negeren** om de regel gewoon te importeren.
+- Geaccepteerde regels zijn in de lijst gemarkeerd met **Wordt opgeslagen als overboeking** en tellen niet mee als uitgaven of inkomsten.
+
+Na de import staat de overboeking onder **Portemonnee → Overboekingen** en vervangt ze de bijpassende transactie op de andere rekening. Alleen bedragen in dezelfde valuta worden gekoppeld. **Ongedaan maken** van die import zet alles terug.
+
 ## Eerdere imports & ongedaan maken
 
 De sectie **Eerdere imports** onder aan **Instellingen → Transacties importeren** toont de laatste 20 imports — bron, datum en aantal rijen.
@@ -4181,6 +4206,12 @@ Categorieën classificeren je uitgaven en inkomsten. Elke categorie heeft een na
 - Een categorie die nog wordt gebruikt door uitgaven, budgetten of subcategorieën kan niet worden verwijderd — verwijder of verplaats die eerst
 
 **Tip:** Gebruik onderscheidende kleuren voor categorieën die je snel wilt herkennen in grafieken.
+
+### Categorieën samenvoegen
+
+Om twee categorieën samen te voegen, open je een categorie, tik je op **Samenvoegen met andere categorie** en kies je de categorie die alles overneemt. Transacties, subcategorieën en budgetlimieten gaan daarheen (limieten in hetzelfde budget worden opgeteld). Daarna wordt de samengevoegde categorie verwijderd. Dit kan niet ongedaan worden gemaakt en vereist een internetverbinding.
+
+Als het verwijderen van een categorie geblokkeerd is omdat ze nog in gebruik is, biedt de melding **Samenvoegen met andere categorie** als uitweg. Alleen eigenaren en bewerkers kunnen samenvoegen, en alleen categorieën van hetzelfde type (uitgave met uitgave, inkomen met inkomen). Standaardcategorieën kunnen niet in een andere opgaan, maar andere categorieën kunnen er wel mee worden samengevoegd.
 
 ## Verkopers
 
@@ -4521,6 +4552,19 @@ Mogelijke antwoorden:
 - **Ja, maar vertraagt een doel** — betaalbaar, maar je spaardoel "X" loopt ongeveer N dagen achter.
 - **Wacht tot betaaldag** — betaalbaar na ontvangst van je volgende verwachte inkomen (de voorgestelde datum wordt getoond).
 
+## Verlanglijst met wachttijd
+
+Wil je iets maar twijfel je? Zet het op de **Verlanglijst** en geef jezelf tijd voordat je koopt. Je opent hem op het tabblad **Analyse**, in de rij hulpmiddelen naast de Scenariosimulator.
+
+1. Tik op **Wens toevoegen** en vul in wat je wilt, de prijs en de valuta.
+2. Kies een wachttijd: **24 uur**, **7 dagen**, **30 dagen** of **Eigen** (1–365 dagen) en tik op **Wachttijd starten**.
+3. Tijdens het wachten toont het item de resterende tijd en een neutrale opmerking uit de Veilig-uitgeven-berekening — bijvoorbeeld “Past binnen wat je vandaag veilig kunt uitgeven” of “Meer dan er deze maand over is”. De opmerking informeert alleen; de beslissing blijft bij jou.
+4. Als de wachttijd voorbij is, krijg je een melding en gaat het item naar **Klaar om te beslissen**. Tik op **Kopen** om het gewone uitgavenformulier vooraf ingevuld te openen (er wordt niets vastgelegd tot je het opslaat), of op **Schrappen** als je het niet meer wilt.
+
+**Bespaard door te wachten** telt de prijzen op van wat je schrapte, per valuta apart. Het is een schatting — misschien had je het nooit gekocht — en geen geld dat echt ergens naartoe is gegaan. **Verwijderen** haalt een wens weg zonder hem mee te tellen.
+
+De verlanglijst is persoonlijk: in een gedeeld account zien de andere leden jouw wensen niet. Kijkers kunnen geen wensen toevoegen of wijzigen.
+
 ## Automatisch vastleggen Android
 
 Op Android kan de app automatisch een uitgave aanmaken vanuit de pushmeldingen van je bank — zodat je geen transactie mist, zelfs niet als je niet in de app bent.
@@ -4654,6 +4698,16 @@ Alle leden (inclusief kijkers) kunnen reageren.
 - **Kaart met één uitgave of inkomst** — opent het detailscherm.
 - **Gegroepeerde kaart (meerdere op dezelfde dag)** — tik op **Details tonen** om de lijst uit te vouwen, tik dan op een afzonderlijke rij.
 - **Kaart voor aankoopverzoek** — opent het detail van het aankoopverzoek.
+
+## Reacties op een transactie
+
+Vraag „wat was dit?” direct bij de transactie in plaats van in een andere chat. Open een uitgave of inkomst in een gedeelde of reisrekening en tik op **Reacties** om het gesprek te lezen en te antwoorden. Op de computer staat het gesprek onderaan het transactievenster.
+
+- Alle leden kunnen reageren, ook kijkers. Je kunt alleen je eigen reacties verwijderen.
+- Een transactie met reacties toont in de lijst een tekstballon met het aantal.
+- Reageert iemand op een transactie die jij hebt toegevoegd, dan krijg je een melding (onder *Gedeelde accountactiviteit* in de meldingsinstellingen); tikken opent de transactie met het gesprek.
+- Op persoonlijke rekeningen en op rekeningen met end-to-end-versleuteling zijn reacties niet beschikbaar: de server kan een reactie niet versleutelen.
+- Op een offline toegevoegde transactie kun je reageren zodra die is gesynchroniseerd.
 
 ## Privacy
 

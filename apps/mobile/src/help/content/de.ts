@@ -3134,6 +3134,19 @@ Jede Schuld zeigt:
 
 Tippe auf eine Schulden-Karte, um die vollstandigen Ausgaben- oder Einnahmedetails zu sehen und Ruckzahlungen zu erfassen.
 
+## Ratenpläne (BNPL)
+
+Einen Kauf, den du in Raten bezahlst — Klarna, PayPo, eine 0-%-Finanzierung —, kannst du als **Ratenplan** erfassen. Die Karte **Ratenpläne** steht auf dem Bildschirm Schulden & Darlehen unter den Übersichtskarten.
+
+1. Tippe auf der Karte auf **Plan hinzufügen** (oder **+** → **Ratenplan**)
+2. Gib Händler oder Namen, Gesamtbetrag, Währung und Anzahl der Raten ein
+3. Wähle, wie oft du zahlst (alle N Monate oder Wochen), und das Datum der ersten Rate
+4. Wähle optional eine Kategorie und tippe auf **Plan erstellen**
+
+Beim Erstellen wird nichts gebucht. Jede Zeile zeigt, wie viele Raten bezahlt sind, Betrag und Datum der nächsten Rate und den offenen Rest; oben auf der Karte steht, was in den nächsten 30 Tagen fällig wird.
+
+Öffne einen Plan, um den ganzen Zahlungsplan zu sehen. **Nächste Rate bezahlen** markiert die nächste Rate als bezahlt und erfasst sie als Ausgabe mit heutigem Datum in der Kategorie des Plans. **Plan beenden** überspringt die offenen Raten; bereits erfasste Ausgaben bleiben. Betrachter eines geteilten Kontos sehen Pläne, können sie aber nicht ändern. Raten bekommen dieselben Erinnerungen wie Schulden — 3 Tage vorher und am Tag nach der Fälligkeit —, ein Tipp darauf öffnet den Plan. Am Computer öffnen sich Plan und Formular in einem Dialog über dem Schulden-Bildschirm.
+
 ## Push-Benachrichtigungen
 
 Wenn eine Schuld ein Fälligkeitsdatum hat, sendet die App automatische Push-Benachrichtigungen:
@@ -4046,6 +4059,18 @@ Wenn keine der oben genannten Banken passt und die Datei kein einfaches Spaltenl
 
 Bereits oben aufgeführte Banken (mBank, PKO BP, Erste, Alior, Revolut, Wise) sind davon nicht betroffen — sie werden genau so importiert wie weiter oben auf dieser Seite beschrieben.
 
+## Überweisungen zwischen deinen eigenen Konten
+
+Wenn du Geld von einem deiner Konten auf ein anderes überweist (z. B. vom Girokonto aufs Sparkonto) und beide Kontoauszüge importierst, würde dasselbe Geld sonst doppelt auftauchen — als Ausgabe im einen Konto und als Einnahme im anderen.
+
+Beim Import des zweiten Auszugs zeigt die Vorschau den Abschnitt **„Sieht nach Überweisungen zwischen deinen Konten aus“**. Jede Karte zeigt den Betrag, die Zeile aus diesem Auszug und die passende Buchung, die schon in dein anderes Konto importiert wurde, sowie wie sicher der Treffer ist.
+
+- Karten mit **Sichere Übereinstimmung** (gleicher Tag oder ein Text wie „Umbuchung“) sind standardmäßig übernommen; Karten mit **Mögliche Übereinstimmung** warten auf dich.
+- Tippe auf **Übernehmen**, um das Paar als eine Überweisung zu speichern, oder auf **Ignorieren**, um die Zeile wie gewohnt zu importieren.
+- Übernommene Zeilen sind in der Liste mit **Wird als Überweisung gespeichert** markiert und zählen nicht als Ausgaben oder Einnahmen.
+
+Nach dem Import erscheint die Überweisung unter **Wallet → Überweisungen**, und die passende Buchung im anderen Konto wird durch sie ersetzt. Abgeglichen werden nur Beträge in derselben Währung. **Rückgängig** für diesen Import stellt alles wieder her.
+
 ## Importverlauf & Rückgängig
 
 Der Bereich **Vergangene Importe** zeigt die letzten 20 Importe. Tippe auf den **Rückgängig-Pfeil** (↩) rechts, um einen Import zu widerrufen. Alle Transaktionen aus diesem Import werden entfernt.
@@ -4112,6 +4137,12 @@ Kategorien klassifizieren Ausgaben und Einnahmen. Jede hat einen Namen und eine 
   - Systemkategorien können nicht gelöscht werden
 - Erscheint eine zugewiesene Kategorie nicht auf Ihren anderen Geräten, öffnen Sie die App einmal online — die Zuordnungen werden automatisch erneut gesendet
 - Eine Kategorie, die noch von Ausgaben, Budgets oder Unterkategorien genutzt wird, lässt sich nicht löschen — ändern oder entfernen Sie diese zuerst
+
+### Kategorien zusammenführen
+
+Um zwei Kategorien zusammenzufassen, öffne eine Kategorie, tippe auf **In andere Kategorie zusammenführen** und wähle die Kategorie, die alles übernimmt. Transaktionen, Unterkategorien und Budgetlimits wandern dorthin (Limits im selben Budget werden addiert). Danach wird die zusammengeführte Kategorie gelöscht. Das kann nicht rückgängig gemacht werden und braucht eine Internetverbindung.
+
+Wenn das Löschen einer Kategorie blockiert ist, weil sie noch verwendet wird, bietet die Meldung **In andere Kategorie zusammenführen** als Ausweg an. Zusammenführen können nur Eigentümer und Bearbeiter, und nur Kategorien desselben Typs (Ausgabe in Ausgabe, Einnahme in Einnahme). Standardkategorien können nicht aufgelöst werden, andere Kategorien lassen sich aber mit ihnen zusammenführen.
 
 ## Händler
 
@@ -4444,6 +4475,19 @@ Mögliche Antworten:
 - **Ja, aber verzögert ein Ziel** — leistbar, aber dein Sparziel „X" verschiebt sich um ca. N Tage.
 - **Warte bis zum Zahltag** — leistbar nach dem nächsten erwarteten Einkommenseingang (das vorgeschlagene Datum wird angezeigt).
 
+## Wunschliste mit Wartezeit
+
+Du willst etwas, bist dir aber nicht sicher? Setz es auf die **Wunschliste** und gib dir Zeit vor dem Kauf. Du öffnest sie im Tab **Analysen**, in der Reihe der Werkzeuge neben dem Szenario-Simulator.
+
+1. Tippe auf **Wunsch hinzufügen** und gib ein, was du willst, den Preis und die Währung.
+2. Wähle eine Wartezeit: **24 Stunden**, **7 Tage**, **30 Tage** oder **Eigene** (1–365 Tage), dann tippe auf **Wartezeit starten**.
+3. Während der Wartezeit zeigt der Eintrag die verbleibende Zeit und einen neutralen Hinweis aus der Sicher-ausgeben-Berechnung — zum Beispiel „Passt in den heute sicher verfügbaren Betrag“ oder „Mehr, als für diesen Monat übrig ist“. Der Hinweis informiert nur; die Entscheidung bleibt bei dir.
+4. Ist die Wartezeit vorbei, bekommst du eine Benachrichtigung und der Eintrag wandert zu **Bereit zur Entscheidung**. Tippe auf **Kaufen**, um das übliche Ausgabenformular vorausgefüllt zu öffnen (gespeichert wird erst, wenn du es speicherst), oder auf **Streichen**, wenn du es nicht mehr willst.
+
+**Durch Warten gespart** addiert die Preise der gestrichenen Dinge, getrennt nach Währung. Das ist eine Schätzung — vielleicht hättest du sie ohnehin nicht gekauft — und kein Geld, das tatsächlich irgendwohin bewegt wurde. **Löschen** entfernt einen Wunsch, ohne ihn zu zählen.
+
+Die Wunschliste ist persönlich: In einem gemeinsamen Konto sehen die anderen Mitglieder deine Wünsche nicht. Betrachter können keine Wünsche hinzufügen oder ändern.
+
 ## Android-Auto-Erfassung
 
 Auf Android kann die App automatisch eine Ausgabe aus den Push-Benachrichtigungen deiner Bank erstellen — damit du keine Transaktion verpasst, auch wenn du gerade nicht in der App bist.
@@ -4577,6 +4621,16 @@ Alle Mitglieder (einschließlich Beobachter) können reagieren.
 - **Einzelne Ausgaben- oder Einnahmenkarte** — öffnet die Detailansicht.
 - **Gruppierte Karte (mehrere am selben Tag)** — tippe auf **Details anzeigen**, um die Liste zu erweitern, dann auf eine einzelne Zeile.
 - **Kaufanfragen-Karte** — öffnet die Detailansicht der Kaufanfrage.
+
+## Kommentare zu einer Buchung
+
+Frag „Was war das?“ direkt an der Buchung statt in einem anderen Chat. Öffne eine Ausgabe oder Einnahme in einem gemeinsamen oder Reisekonto und tippe auf **Kommentare**, um den Verlauf zu lesen und zu antworten. Am Computer steht der Verlauf unten im Buchungsfenster.
+
+- Alle Mitglieder können kommentieren, auch Betrachter. Löschen kannst du nur deine eigenen Kommentare.
+- Eine Buchung mit Kommentaren zeigt in der Liste eine Sprechblase mit der Anzahl.
+- Kommentiert jemand eine Buchung, die du angelegt hast, bekommst du eine Benachrichtigung (unter *Gemeinsame Kontoaktivität* in den Benachrichtigungseinstellungen); ein Tipp darauf öffnet die Buchung mit dem Verlauf.
+- In persönlichen Konten und in Konten mit Ende-zu-Ende-Verschlüsselung gibt es keine Kommentare: Der Server kann einen Kommentar nicht verschlüsseln.
+- Eine offline erfasste Buchung kann kommentiert werden, sobald sie synchronisiert ist.
 
 ## Datenschutz
 

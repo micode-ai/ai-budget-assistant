@@ -3134,6 +3134,19 @@ Cada deuda muestra:
 
 Toca una tarjeta de deuda para ver los detalles completos del gasto o ingreso y registrar reembolsos.
 
+## Planes a plazos (BNPL)
+
+Una compra que pagas en partes — Klarna, PayPo, una financiación al 0 % — se puede registrar como **plan a plazos**. La tarjeta **Planes a plazos** está en la pantalla Deudas y Préstamos, debajo de las tarjetas de resumen.
+
+1. Toca **Añadir plan** en la tarjeta (o **+** → **Plan a plazos**)
+2. Introduce el comercio o nombre, el importe total, la moneda y el número de pagos
+3. Elige cada cuánto pagas (cada N meses o semanas) y la fecha del primer pago
+4. Si quieres, elige una categoría y toca **Crear plan**
+
+Al crear el plan no se registra nada. Cada fila muestra cuántos pagos están hechos, el importe y la fecha del siguiente y lo que queda; la cabecera de la tarjeta muestra lo que vence en los próximos 30 días.
+
+Abre un plan para ver su calendario completo. **Pagar el siguiente plazo** marca el siguiente pago como pagado y lo registra como gasto con fecha de hoy, en la categoría del plan. **Cancelar plan** omite los pagos pendientes; los gastos ya registrados se mantienen. Los lectores de una cuenta compartida ven los planes pero no pueden cambiarlos. Los plazos reciben los mismos recordatorios que las deudas — 3 días antes y el día después del vencimiento — y al tocar uno se abre el plan. En el ordenador, el plan y el formulario se abren en un diálogo sobre la pantalla de deudas.
+
 ## Notificaciones push
 
 Si una deuda tiene una fecha de vencimiento, la app envía notificaciones push automáticas:
@@ -4036,6 +4049,18 @@ Si ninguno de los bancos anteriores encaja y el archivo no tiene un diseño de c
 
 Los bancos ya listados arriba (mBank, PKO BP, Erste, Alior, Revolut, Wise) no se ven afectados por nada de esto — se importan exactamente como se describe antes en esta página.
 
+## Transferencias entre tus propias cuentas
+
+Cuando mueves dinero de una de tus cuentas a otra (por ejemplo, de la cuenta corriente a la de ahorro) e importas ambos extractos, el mismo dinero aparecería dos veces: como gasto en una cuenta y como ingreso en la otra.
+
+Al importar el segundo extracto, la vista previa muestra la sección **«Parecen transferencias entre tus cuentas»**. Cada tarjeta muestra el importe, la fila de este extracto y el movimiento correspondiente ya importado en tu otra cuenta, además de lo segura que es la coincidencia.
+
+- Las tarjetas **Coincidencia segura** (mismo día o un concepto como «traspaso propio») se aceptan por defecto; las de **Posible coincidencia** esperan tu decisión.
+- Toca **Aceptar** para guardar el par como una sola transferencia, o **Ignorar** para importar la fila como siempre.
+- Las filas aceptadas se marcan en la lista como **Se guardará como transferencia** y no cuentan como gastos ni ingresos.
+
+Tras la importación, la transferencia aparece en **Cartera → Transferencias** y sustituye al movimiento correspondiente de la otra cuenta. Solo se emparejan importes en la misma moneda. **Deshacer** esa importación lo restaura todo.
+
 ## Historial de importaciones y Deshacer
 
 La sección **Importaciones anteriores** muestra las últimas 20 importaciones. Toca la **flecha de deshacer** (↩) para revertir una importación. Todas las transacciones de ese lote se eliminarán.
@@ -4101,6 +4126,12 @@ Las categorías clasifican gastos e ingresos. Cada una tiene un nombre y un colo
 - Las categorías del sistema no se pueden eliminar
 - Si una categoría que asignaste no aparece en tus otros dispositivos, abre la aplicación una vez con conexión — las asignaciones se reenvían automáticamente
 - Una categoría que aún usan gastos, presupuestos o subcategorías no se puede eliminar: primero elimínalos o reasígnalos
+
+### Fusionar categorías
+
+Para unir dos categorías, abre una categoría, toca **Fusionar con otra categoría** y elige la categoría que recibirá todo. Se mueven allí las transacciones, subcategorías y límites de presupuesto (los límites del mismo presupuesto se suman). Después la categoría fusionada se elimina. No se puede deshacer y requiere conexión a internet.
+
+Cuando no se puede eliminar una categoría porque todavía está en uso, el mensaje ofrece **Fusionar con otra categoría** como salida. Solo los propietarios y editores pueden fusionar, y solo categorías del mismo tipo (gasto con gasto, ingreso con ingreso). Las categorías predeterminadas no se pueden fusionar con otra, pero otras categorías sí pueden fusionarse con ellas.
 
 ## Comercios
 
@@ -4433,6 +4464,19 @@ Respuestas posibles:
 - **Sí, pero retrasa un objetivo** — asequible, pero tu objetivo de ahorro "X" se retrasa aproximadamente N días.
 - **Espera hasta el día de cobro** — asequible después de que llegue tu próximo ingreso esperado (se muestra la fecha sugerida).
 
+## Lista de deseos con tiempo de espera
+
+¿Quieres algo pero no estás seguro? Ponlo en la **Lista de deseos** y date tiempo antes de comprar. Se abre en la pestaña **Análisis**, en la fila de herramientas junto al Simulador de escenarios.
+
+1. Toca **Añadir deseo** e introduce qué quieres, su precio y la moneda.
+2. Elige una espera: **24 horas**, **7 días**, **30 días** o **Personalizada** (1–365 días) y toca **Empezar la espera**.
+3. Mientras espera, el elemento muestra el tiempo restante y una nota neutral del motor de Gasto seguro, por ejemplo «Cabe en lo que puedes gastar hoy con seguridad» o «Es más de lo que queda este mes». La nota solo informa; la decisión es tuya.
+4. Cuando termina la espera recibes una notificación y el elemento pasa a **Listo para decidir**. Toca **Comprar** para abrir el formulario de gasto habitual ya rellenado (no se registra nada hasta que lo guardes), o **Descartar** si ya no lo quieres.
+
+**Ahorrado por esperar** suma los precios de lo que descartaste, por separado para cada moneda. Es una estimación —quizá nunca lo habrías comprado—, no dinero que se haya movido a ningún sitio. **Eliminar** quita un deseo sin contarlo.
+
+La lista de deseos es personal: en una cuenta compartida los demás miembros no ven tus deseos. Los lectores no pueden añadir ni cambiar deseos.
+
 ## Captura automática Android
 
 En Android, la app puede crear automáticamente un gasto a partir de las notificaciones push de tu banco — para que no te pierdas ninguna transacción aunque no estés en la app.
@@ -4566,6 +4610,16 @@ Todos los miembros (incluidos los observadores) pueden reaccionar.
 - **Tarjeta de gasto o ingreso único** — abre la pantalla de detalle.
 - **Tarjeta agrupada (varios el mismo día)** — toca **Mostrar detalles** para expandir la lista, luego toca una fila individual.
 - **Tarjeta de solicitud de compra** — abre el detalle de la solicitud de compra.
+
+## Comentarios en una transacción
+
+Pregunta «¿qué fue esto?» en la propia transacción en lugar de en otro chat. Abre un gasto o ingreso de una cuenta compartida o de viaje y toca **Comentarios** para leer la conversación y responder. En el ordenador, la conversación aparece al final de la ventana de la transacción.
+
+- Todos los miembros pueden comentar, también los lectores. Solo puedes eliminar tus propios comentarios.
+- Una transacción con comentarios muestra un bocadillo con el número en la lista.
+- Cuando alguien comenta una transacción que añadiste, recibes una notificación (en *Actividad de Cuenta Compartida* en los ajustes de notificaciones); al tocarla se abre la transacción con la conversación.
+- Los comentarios no están disponibles en cuentas personales ni en cuentas con cifrado de extremo a extremo: el servidor no puede cifrar un comentario.
+- Una transacción añadida sin conexión se puede comentar cuando se haya sincronizado.
 
 ## Privacidad
 

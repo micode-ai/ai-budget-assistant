@@ -3163,6 +3163,19 @@ Cada dívida mostra:
 
 Toque em um cartão de dívida para ver todos os detalhes da despesa ou receita, onde você pode registrar pagamentos.
 
+## Parcelamentos (BNPL)
+
+Uma compra paga em parcelas — Klarna, PayPo, parcelamento sem juros na loja — pode ser acompanhada como **parcelamento**. O cartão **Parcelamentos** fica na tela Dívidas e empréstimos, abaixo dos cartões de resumo.
+
+1. Toque em **Adicionar parcelamento** no cartão (ou **+** → **Parcelamento**)
+2. Informe a loja ou nome, o valor total, a moeda e o número de parcelas
+3. Escolha a frequência (a cada N meses ou semanas) e a data da primeira parcela
+4. Se quiser, escolha uma categoria e toque em **Criar parcelamento**
+
+Ao criar, nada é registrado. Cada linha mostra quantas parcelas foram pagas, o valor e a data da próxima e quanto falta; o topo do cartão mostra o que vence nos próximos 30 dias.
+
+Abra um parcelamento para ver todas as parcelas. **Pagar a próxima parcela** marca a próxima como paga e a registra como despesa com a data de hoje, na categoria do parcelamento. **Cancelar parcelamento** ignora as parcelas não pagas; as despesas já registradas continuam. Leitores de uma conta compartilhada veem os parcelamentos, mas não podem alterá-los. As parcelas recebem os mesmos lembretes das dívidas — 3 dias antes e no dia seguinte ao vencimento — e tocar no lembrete abre o parcelamento. No computador, o parcelamento e o formulário abrem em uma janela sobre a tela de dívidas.
+
 ## Lembretes por notificação
 
 Quando uma dívida tem vencimento, o app envia notificações automáticas para você não perder o controle:
@@ -4126,6 +4139,18 @@ Se nenhum dos bancos acima servir e o arquivo não tiver um layout de colunas si
 
 Os bancos já listados acima (mBank, PKO BP, Erste, Alior, Revolut, Wise) não são afetados por nada disso — eles são importados exatamente como descrito antes nesta página.
 
+## Transferências entre as suas próprias contas
+
+Quando você transfere dinheiro de uma conta sua para outra (por exemplo, da conta corrente para a poupança) e importa os dois extratos, o mesmo dinheiro apareceria duas vezes — como despesa em uma conta e como receita na outra.
+
+Ao importar o segundo extrato, a prévia mostra a seção **“Parecem transferências entre as suas contas”**. Cada cartão mostra o valor, a linha deste extrato e a transação correspondente já importada na sua outra conta, além do grau de certeza da correspondência.
+
+- Os cartões **Correspondência certa** (mesmo dia, ou uma descrição como “transferência entre contas”) já vêm aceitos; os de **Possível correspondência** aguardam a sua decisão.
+- Toque em **Aceitar** para salvar o par como uma única transferência, ou em **Ignorar** para importar a linha normalmente.
+- As linhas aceitas ficam marcadas na lista como **Será salvo como transferência** e não contam como despesas nem receitas.
+
+Depois da importação, a transferência aparece em **Carteira → Transferências** e substitui a transação correspondente da outra conta. Só são pareados valores na mesma moeda. **Desfazer** essa importação restaura tudo como estava.
+
 ## Importações anteriores e desfazer
 
 A seção **Importações anteriores**, no final de **Configurações → Importar transações**, mostra as últimas 20 importações — origem, data e número de linhas.
@@ -4201,6 +4226,12 @@ As categorias classificam suas despesas e receitas. Cada uma tem um nome e uma c
 - Uma categoria que ainda é usada por despesas, orçamentos ou subcategorias não pode ser excluída — exclua ou reatribua esses itens primeiro
 
 **Dica:** Use cores bem diferentes nas categorias que você quer identificar rapidamente nos gráficos.
+
+### Mesclar categorias
+
+Para juntar duas categorias, abra uma categoria, toque em **Mesclar com outra categoria** e escolha a categoria que vai receber tudo. Transações, subcategorias e limites de orçamento vão para lá (limites do mesmo orçamento são somados). Depois, a categoria mesclada é excluída. Isso não pode ser desfeito e exige conexão com a internet.
+
+Quando não dá para excluir uma categoria porque ela ainda está em uso, a mensagem oferece **Mesclar com outra categoria** como saída. Só proprietários e editores podem mesclar, e apenas categorias do mesmo tipo (despesa com despesa, receita com receita). Categorias padrão não podem ser mescladas em outra, mas outras categorias podem ser mescladas nelas.
 
 ## Estabelecimentos
 
@@ -4546,6 +4577,19 @@ Respostas possíveis:
 - **Sim, mas atrasa uma meta** — dá para pagar, mas sua meta de economia “X” atrasa cerca de N dias.
 - **Espere o dia do pagamento** — dá para pagar depois que a próxima receita esperada entrar (a data sugerida é exibida).
 
+## Lista de desejos com tempo de espera
+
+Quer alguma coisa mas não tem certeza? Coloque na **Lista de desejos** e dê um tempo antes de comprar. Ela abre na aba **Análises**, na fileira de ferramentas ao lado do Simulador de cenários.
+
+1. Toque em **Adicionar desejo** e digite o que você quer, o preço e a moeda.
+2. Escolha uma espera: **24 horas**, **7 dias**, **30 dias** ou **Personalizada** (1–365 dias) e toque em **Começar a espera**.
+3. Enquanto espera, o item mostra o tempo que falta e uma observação neutra do cálculo Livre para gastar — por exemplo "Cabe no que você pode gastar hoje com segurança" ou "É mais do que sobra neste mês". A observação só informa; a decisão é sua.
+4. Quando a espera acaba, você recebe uma notificação e o item vai para **Pronto para decidir**. Toque em **Comprar** para abrir o formulário de despesa de sempre já preenchido (nada é registrado até você salvar), ou em **Desistir** se não quiser mais.
+
+**Economizado esperando** soma os preços das coisas de que você desistiu, separado por moeda. É uma estimativa — talvez você nunca as comprasse — e não dinheiro que foi realmente movido. **Excluir** remove um desejo sem contar.
+
+A lista de desejos é pessoal: numa conta compartilhada os outros membros não veem seus desejos. Leitores não podem adicionar nem alterar desejos.
+
 ## Captura automática no Android
 
 No Android, o app pode criar automaticamente uma despesa a partir das notificações push do seu banco — assim você nunca perde uma transação, mesmo quando não está usando o app.
@@ -4679,6 +4723,16 @@ Todos os membros (inclusive visualizadores) podem reagir.
 - **Cartão de uma única despesa ou receita** — toque para abrir a tela de detalhes da despesa ou da receita.
 - **Cartão agrupado (várias no mesmo dia)** — toque em **Mostrar detalhes** para expandir a lista e depois toque em uma linha para abri-la.
 - **Cartão de pedido de compra** — toque para abrir a tela de detalhes do pedido de compra.
+
+## Comentários em uma transação
+
+Pergunte "o que foi isso?" na própria transação em vez de em outra conversa. Abra uma despesa ou receita de uma conta compartilhada ou de viagem e toque em **Comentários** para ler a conversa e responder. No computador, a conversa fica no fim da janela da transação.
+
+- Todos os membros podem comentar, inclusive os leitores. Você só pode excluir os seus próprios comentários.
+- Uma transação com comentários mostra um balão com o número na lista.
+- Quando alguém comenta uma transação que você adicionou, você recebe uma notificação (em *Atividade em contas compartilhadas* nas configurações de notificações); tocar nela abre a transação com a conversa.
+- Os comentários não estão disponíveis em contas pessoais nem em contas com criptografia de ponta a ponta: o servidor não consegue criptografar um comentário.
+- Uma transação adicionada offline pode ser comentada depois de sincronizada.
 
 ## Privacidade
 
