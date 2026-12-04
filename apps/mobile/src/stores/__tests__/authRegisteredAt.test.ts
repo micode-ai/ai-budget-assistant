@@ -4,7 +4,11 @@
  * field is "when this device signed in", never "when the account was made".
  */
 jest.mock('../../services/secureStorage', () => ({
-  secureStorage: { setItem: jest.fn().mockResolvedValue(undefined) },
+  secureStorage: {
+    setItem: jest.fn().mockResolvedValue(undefined),
+    getItem: jest.fn(),
+    removeItem: jest.fn().mockResolvedValue(undefined),
+  },
 }));
 jest.mock('../../services/api', () => ({ api: { getProfile: jest.fn() } }));
 
@@ -14,6 +18,8 @@ import { secureStorage } from '../../services/secureStorage';
 
 const getProfile = api.getProfile as jest.Mock;
 const setItem = secureStorage.setItem as jest.Mock;
+const getItem = secureStorage.getItem as jest.Mock;
+const removeItem = secureStorage.removeItem as jest.Mock;
 
 describe('profileRegisteredAt', () => {
   it('reads a parseable createdAt as an ISO string', () => {
@@ -37,7 +43,27 @@ describe('refreshRegisteredAt', () => {
     });
     return { set, get: () => state };
   }
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => {
+    jest.clearAllMocks();
+    getItem.mockResolvedValue('tok');
+  });
+
+  it('does not persist the user when sign-out already removed the token', async () => {
+    getProfile.mockResolvedValue({ createdAt: '2026-12-03T12:00:00.000Z' });
+    getItem.mockResolvedValue(null);
+    const h = harness({ user: { id: 'u1' } });
+    await refreshRegisteredAt(h.set as never, 'u1');
+    expect(setItem).not.toHaveBeenCalledWith('user', expect.anything());
+  });
+
+  it('removes the user it just wrote if sign-out removed the token meanwhile', async () => {
+    getProfile.mockResolvedValue({ createdAt: '2026-12-03T12:00:00.000Z' });
+    getItem.mockResolvedValueOnce('tok').mockResolvedValueOnce(null);
+    const h = harness({ user: { id: 'u1' } });
+    await refreshRegisteredAt(h.set as never, 'u1');
+    expect(setItem).toHaveBeenCalledWith('user', expect.any(String));
+    expect(removeItem).toHaveBeenCalledWith('user');
+  });
 
   it('stores and persists registeredAt for the same signed-in user', async () => {
     getProfile.mockResolvedValue({ createdAt: '2026-12-03T12:00:00.000Z' });

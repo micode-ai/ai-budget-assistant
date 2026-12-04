@@ -22,7 +22,9 @@ export function profileRegisteredAt(profile: unknown): string | undefined {
  * Fire-and-forget: fetches the profile and stores `registeredAt` on the signed-in user, then
  * persists the user. Used by the paths that sign in without a profile round trip (a saved session
  * on cold start, a credential restore, email verification). Writes only if `userId` is still the
- * signed-in user. A failure is expected offline and is a `console.warn`, never an error.
+ * signed-in user and the access token is still on the device: a sign-out racing the response must
+ * not get its user JSON written back, and one landing mid-write removes it again. A failure is
+ * expected offline and is a `console.warn`, never an error.
  */
 export async function refreshRegisteredAt(set: AuthStoreSet, userId: string): Promise<void> {
   try {
@@ -34,7 +36,10 @@ export async function refreshRegisteredAt(set: AuthStoreSet, userId: string): Pr
       next = { ...s.user, registeredAt };
       return { user: next };
     });
-    if (next) await secureStorage.setItem('user', JSON.stringify(next));
+    if (!next) return;
+    if ((await secureStorage.getItem('accessToken')) == null) return;
+    await secureStorage.setItem('user', JSON.stringify(next));
+    if ((await secureStorage.getItem('accessToken')) == null) await secureStorage.removeItem('user');
   } catch (e) {
     console.warn('[auth] registration date refresh failed:', e);
   }

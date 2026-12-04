@@ -53,6 +53,10 @@ after it ended, "For you" makes no pick. On desktop it **replaces** the old setu
   client builds every user object with `createdAt: new Date()` at sign-in, so it is "now" at every
   sign-in and the window would never close. `registeredAt` is filled only from `/users/me`; missing
   means no card. Saved-session and restore paths refresh it fire-and-forget.
+- **The background `registeredAt` refresh never writes user JSON after sign-out.** Sign-out removes
+  the stored tokens and user before it clears the in-memory user, so `refreshRegisteredAt` persists
+  only while the access token is still stored, and removes what it wrote if the token vanished
+  mid-write (ABA-925).
 - **A step is undecided (skeleton) until its data answered for the CURRENT account.** Web: pull
   stamps, including `walletStore.lastPullAccountId`; native: local-load stamps, including
   `walletStore.localLoadedAccountId`; budgets and goals loaded flags. A failed load never reads as
@@ -87,3 +91,6 @@ after it ended, "For you" makes no pick. On desktop it **replaces** the old setu
 [ABA-924](https://github.com/micode-ai/ai-budget-assistant/issues/964) — the card, its readiness and
 window rules, and the removal of the desktop setup checklist. Step 5 of the discoverability work
 after ABA-920..923.
+
+[ABA-925](https://github.com/micode-ai/ai-budget-assistant/issues/965) — a registration-date refresh
+landing during sign-out no longer writes the signed-out user's JSON back to the device.
