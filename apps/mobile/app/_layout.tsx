@@ -32,6 +32,7 @@ import { useGenericDeepLink } from '@/hooks/useGenericDeepLink';
 import { useOAuthConsentResume } from '@/hooks/useOAuthConsentResume';
 import { useFirstRunOnboarding } from '@/hooks/useFirstRunOnboarding';
 import { useTelemetryScreenViews } from '@/hooks/useTelemetryScreenViews';
+import { useFeatureVisitLedger } from '@/hooks/useFeatureVisitLedger';
 import { useClientErrorReporting } from '@/hooks/useClientErrorReporting';
 
 // Keep the splash screen visible while we fetch resources
@@ -71,6 +72,7 @@ function RootNavigator() {
   useFirstRunOnboarding(coldStartGateReady);
   useGenericDeepLink(isInitializing, isAuthenticated);
   useTelemetryScreenViews(coldStartGateReady);
+  useFeatureVisitLedger(coldStartGateReady);
   useClientErrorReporting();
 
   // Only changes on a window resize, never on navigation — safe to read here
@@ -1093,6 +1095,13 @@ function RootNavigator() {
           options={{
             headerShown: true,
             title: t('wishlist.title'),
+          }}
+        />
+        <Stack.Screen
+          name="features"
+          options={{
+            headerShown: true,
+            title: t('featureCatalog.title'),
           }}
         />
         <Stack.Screen

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +13,8 @@ import {
   type QuickActionKey,
 } from '@/stores/quickActionStore';
 import { ReorderableToggleList } from '@/components/ReorderableToggleList';
+import { useIsDesktopWeb } from '@/components/webLayout.constants';
+import { omitOrderKey, restoreOrderKey } from '@/features/settings/hiddenOrderKey';
 import { useStyles, useTheme, type Theme } from '@/theme';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
 
@@ -55,6 +57,28 @@ export function WidgetsSettings() {
   const widgets = useWidgetVisibilityStore();
   const quickActions = useQuickActionStore();
 
+  // Desktop leaves out the `all_features` toggle: the rail never shows that quick action (the
+  // top-bar search is desktop's door to the catalog), so the switch would do nothing there. On the
+  // phone, and on narrow web, every value below is the store's own — same array, same `reorder`.
+  const isDesktop = useIsDesktopWeb();
+  const storeQuickOrder = quickActions.order;
+  const storeQuickReorder = quickActions.reorder;
+  const quickKeys = useMemo(
+    () => (isDesktop ? omitOrderKey(QUICK_ACTION_KEYS, 'all_features') : QUICK_ACTION_KEYS),
+    [isDesktop]
+  );
+  // Memoised on the store's array so it stays referentially stable (`ReorderableToggleList`'s
+  // invariant: a fresh array per render loops its during-render sync).
+  const quickOrder = useMemo(
+    () => (isDesktop ? omitOrderKey(storeQuickOrder, 'all_features') : storeQuickOrder),
+    [isDesktop, storeQuickOrder]
+  );
+  const desktopQuickReorder = useCallback(
+    (next: QuickActionKey[]) => storeQuickReorder(restoreOrderKey(next, storeQuickOrder, 'all_features')),
+    [storeQuickReorder, storeQuickOrder]
+  );
+  const quickReorder = isDesktop ? desktopQuickReorder : storeQuickReorder;
+
   const [quickDragging, setQuickDragging] = useState(false);
   const [widgetDragging, setWidgetDragging] = useState(false);
 
@@ -71,6 +95,7 @@ export function WidgetsSettings() {
     shopping_hub: t('dashboard.shoppingList'),
     groups: t('groups.title'),
     receipts: t('receiptVault.title'),
+    all_features: t('featureCatalog.title'),
   };
 
   const widgetLabels: Record<WidgetKey, string> = {
@@ -101,11 +126,11 @@ export function WidgetsSettings() {
 
       <Text style={styles.sectionTitle}>{t('settings.quickActionsTitle')}</Text>
       <ReorderableToggleList
-        keys={QUICK_ACTION_KEYS}
-        order={quickActions.order}
+        keys={quickKeys}
+        order={quickOrder}
         visibility={quickActions.visibility}
         labels={quickActionLabels}
-        onReorder={quickActions.reorder}
+        onReorder={quickReorder}
         onToggle={quickActions.setVisible}
         onDraggingChange={setQuickDragging}
       />

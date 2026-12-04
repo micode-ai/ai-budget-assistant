@@ -9,7 +9,8 @@
  * `h` ("hide"). `normalizeShortcutEvent` lower-cases `event.key` and never
  * reasons about Shift, so `Shift+H` and `h` are the same combo; the plain
  * letter is the honest spelling. No other registered binding uses it
- * (`/`, `mod+k`, `n`, arrows, `enter`, `space`, `?`).
+ * (`/`, `n`, arrows, `enter`, `space`, `?`, and `mod+k` — the shell's command palette since the
+ * feature catalog; it no longer focuses the transactions search).
  */
 export const PRIVACY_SHORTCUT_COMBO = 'h';
 

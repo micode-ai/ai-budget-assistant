@@ -304,15 +304,12 @@ export function ExpensesDesktop() {
   // field (`n`) opened "New Expense" underneath the review and closed it.
   const keyboardNavEnabled = !selectedRow && !createKind && !menuState && !showCategorize && !moveExpenseId;
 
-  // `/` and `Ctrl`/`Cmd`+`K` both focus the same search box — `/` is the
-  // primary, always-reachable binding; `mod+k` is a convenience some
-  // browsers may intercept for their own address-bar/search focus (product
-  // idea's own open question — documented, not solved, since there is no
-  // way to guarantee a page can win that key in every browser).
+  // `/` focuses this screen's search box. `Ctrl`/`Cmd`+`K` used to as well;
+  // it is now the shell's command palette on every desktop screen
+  // (`WebShell.web.tsx`), so this screen no longer registers it — a second
+  // registration here would win (most recent wins) and hide the palette on
+  // the one screen people search most.
   useDesktopShortcut('/', () => searchInputRef.current?.focus(), {
-    description: t('shortcuts.searchFocus'),
-  });
-  useDesktopShortcut('mod+k', () => searchInputRef.current?.focus(), {
     description: t('shortcuts.searchFocus'),
   });
 

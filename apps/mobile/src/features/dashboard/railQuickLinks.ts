@@ -114,6 +114,10 @@ interface LinkDefinition extends RailQuickLink {
  * one opens over the dashboard and its sibling replaces it, which is the
  * inconsistency `dashboardDialogs` exists to prevent.
  *
+ * `all_features` (the "All features" catalog) has no entry ON PURPOSE: desktop reaches the
+ * catalog through the top bar's search field, so a rail row would be a second door to the same
+ * place. A test pins that it never appears.
+ *
  * A `Map`, not an object literal, for the same reason `ROUTE_DIALOGS` is one:
  * an object literal answers a lookup of `constructor`/`toString` with a
  * truthy inherited member, so a junk key from stored JSON could resolve to a

@@ -100,6 +100,14 @@ const RECEIPTS = `<svg viewBox="6 2 36 44" fill="none" xmlns="http://www.w3.org/
 <path d="M16 13H32M16 20H32M16 27H26" stroke="${ICON_COLOR}" stroke-width="1.8" stroke-linecap="round"/>
 </svg>`;
 
+// All features — a 2x2 grid of rounded tiles (the "All features" catalog)
+const ALL_FEATURES = `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="3" y="3" width="14" height="14" rx="3" stroke="${ICON_COLOR}" stroke-width="2"/>
+<rect x="23" y="3" width="14" height="14" rx="3" stroke="${ICON_COLOR}" stroke-width="2"/>
+<rect x="3" y="23" width="14" height="14" rx="3" stroke="${ICON_COLOR}" stroke-width="2"/>
+<rect x="23" y="23" width="14" height="14" rx="3" stroke="${ICON_COLOR}" stroke-width="2"/>
+</svg>`;
+
 // Each icon carries its symbol's viewBox aspect (w/h) so we can render the SVG
 // at exactly that shape — no internal letterboxing — and let the flex container
 // center it. Square boxes would otherwise push a wide symbol (transfers) off-center.
@@ -118,6 +126,7 @@ const ICONS: Record<string, { xml: string; w: number; h: number }> = {
   shopping_hub: { xml: CART, w: 44, h: 40 },
   groups: { xml: GROUPS, w: 44, h: 40 },
   receipts: { xml: RECEIPTS, w: 36, h: 44 },
+  all_features: { xml: ALL_FEATURES, w: 40, h: 40 },
 };
 
 const BOX = 46;

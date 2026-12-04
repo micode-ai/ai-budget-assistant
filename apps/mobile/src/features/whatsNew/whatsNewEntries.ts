@@ -86,6 +86,10 @@ export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
     id: 'shopping-list-auto-check',
     route: '/shopping-list',
   },
+  {
+    id: 'all-features-catalog',
+    route: '/features',
+  },
   // NOTE: the `community-prices-live` entry (ABA-642) is deliberately NOT here yet. Web deploys
   // on every push while COMMUNITY_PRICE_READ_ENABLED is off, so the nudge would point at an empty
   // screen. It is added, with its nine i18n objects, in the same change that flips the server flag

@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
-import type { FlatList } from 'react-native';
+import { Platform, type FlatList } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { showAlert } from '@/utils/alert';
 import { useChatStore } from '@/stores/chatStore';
 import { useAccountStore } from '@/stores/accountStore';
@@ -11,6 +11,7 @@ import { useChatPolling } from '@/hooks/useChatPolling';
 import { useMentionBar } from '@/hooks/useMentionBar';
 import { trackAction } from '@/services/telemetry';
 import { useChatSuggestions } from './useChatSuggestions';
+import { readChatPrefill, searchWithoutParam } from './chatPrefill';
 
 /**
  * Owns all Zustand store subscriptions, derived data, effects and handlers
@@ -132,13 +133,41 @@ export function useChatScreenData() {
   }, [account?.id, loadMembers]);
 
   // Deep link from a chat-mention push: open the originating conversation.
-  const { conversationId: deepLinkConversationId } = useLocalSearchParams<{ conversationId?: string }>();
+  const { conversationId: deepLinkConversationId, prefill: prefillParam } = useLocalSearchParams<{
+    conversationId?: string;
+    prefill?: string;
+  }>();
   useEffect(() => {
     if (deepLinkConversationId && deepLinkConversationId !== currentConversationId) {
       loadConversation(deepLinkConversationId);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deepLinkConversationId]);
+
+  // "Ask the assistant" from the feature catalog: a NEW conversation with the question in the
+  // input, NOT sent. The param is cleared once applied — the chat tab stays mounted, so the same
+  // question asked again must change the param to fire this effect again.
+  const prefill = readChatPrefill(prefillParam);
+  useEffect(() => {
+    if (!prefill) return;
+    startNewConversation();
+    setInputText(prefill);
+    if (Platform.OS === 'web') {
+      // `undefined` leaves `?prefill=…` in the address bar on web, and a reload re-prefilled the
+      // draft. An empty value reads as "no prefill" (`readChatPrefill`); the address bar is then
+      // cleaned once the router has written its own URL for the new params.
+      router.setParams({ prefill: '' });
+      setTimeout(() => {
+        if (typeof window === 'undefined') return;
+        const { pathname, search, hash } = window.location;
+        const next = searchWithoutParam(search, 'prefill');
+        if (next !== search) window.history.replaceState(window.history.state, '', `${pathname}${next}${hash}`);
+      }, 0);
+    } else {
+      router.setParams({ prefill: undefined });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefill]);
 
   const handleSend = async () => {
     if (!inputText.trim() || isLoading) return;

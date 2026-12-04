@@ -14,6 +14,7 @@ import { alertsBadgeCount } from '@/features/alerts/alertsPanelItems';
 import { isSettingsRootPath } from '@/features/settings/settingsRegistry';
 import { AccountSwitcher } from '@/components/AccountSwitcher';
 import { WebSidebar } from '@/components/WebSidebar';
+import { TopBarSearchField } from '@/components/catalog/desktop/TopBarSearchField';
 import { TOP_BAR_HEIGHT, WEB_TOP_BAR_PADDING_X } from '@/components/webLayout.constants';
 import { fontFamilies } from '@/theme/typography';
 
@@ -95,7 +96,7 @@ const ACCOUNT_TRIGGER_MAX_WIDTH = 240;
  * decision, made where width is scarce; `CurrencyPill` itself is unchanged and
  * both phone call sites still render it.
  */
-export function WebTopBar() {
+export function WebTopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const theme = useTheme();
   const { t } = useTranslation();
   const pathname = usePathname();
@@ -192,6 +193,11 @@ export function WebTopBar() {
       <WebSidebar orientation="horizontal" />
 
       <View style={styles.spacer} />
+
+      {/* The catalog's search: opens the shell's command palette (also Ctrl/Cmd+K). A
+          search box, not a fourth tier of control, so it sits outside `controls`, left of
+          the account pill, and is the first thing in the bar to give up width. */}
+      <TopBarSearchField onOpen={onOpenSearch} />
 
       <View style={styles.controls}>
         {/* Tier 1. No `compact`: that flag is a phone-header type scale, and

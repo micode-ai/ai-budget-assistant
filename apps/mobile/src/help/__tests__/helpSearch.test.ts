@@ -98,4 +98,61 @@ describe('searchHelpSections', () => {
     const result = searchHelpSections(mixed, 'shared word');
     expect(result.map((r) => r.section.id)).toEqual(['title-match', 'desc-match', 'body-only']);
   });
+
+  it('finds a section whose title has diacritics from a query without them', () => {
+    const pl = [section({ id: 'zakupy', title: 'Lista zakupów', description: 'x', body: 'y' })];
+    expect(searchHelpSections(pl, 'zakupow').map((r) => r.section.id)).toEqual(['zakupy']);
+  });
+
+  it('cuts the snippet from the original body text', () => {
+    const pl = [section({ id: 'k', title: 'X', description: 'Y', body: 'Wpłać kaucję za butelkę' })];
+    expect(searchHelpSections(pl, 'wplac')[0].snippet).toBe('Wpłać kaucję za butelkę');
+  });
+});
+
+describe('help snippets strip markdown', () => {
+  function body(text: string) {
+    return [section({ id: 'm', title: 'X', description: 'Y', body: text })];
+  }
+
+  it('drops headings, emphasis, quotes and link targets', () => {
+    const r = searchHelpSections(
+      body('## Deposits\n\n> **Kaucja** is tracked [separately](https://example.com/x).'),
+      'kaucja'
+    );
+    expect(r[0].snippet).toBe('Deposits Kaucja is tracked separately.');
+  });
+
+  it('drops table pipes and separator rows', () => {
+    const r = searchHelpSections(body('| Field | Meaning |\n|---|:---:|\n| kaucja | deposit |'), 'kaucja');
+    expect(r[0].snippet).toBe('Field Meaning kaucja deposit');
+  });
+
+  it('still answers when the query only matches inside markdown syntax', () => {
+    const r = searchHelpSections(body('See [the guide](https://example.com/needle) for more.'), 'needle');
+    expect(r).toHaveLength(1);
+    expect(r[0].tier).toBe('body');
+    expect(r[0].snippet).not.toContain('](');
+  });
+});
+
+describe('stripMarkdown', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { stripMarkdown } = require('../helpSearch') as typeof import('../helpSearch');
+
+  it.each([
+    ['# Title', 'Title'],
+    ['### Sub title', 'Sub title'],
+    ['- item one', 'item one'],
+    ['1. first', 'first'],
+    ['> quoted', 'quoted'],
+    ['**bold** and *italic* and __under__ and `code`', 'bold and italic and under and code'],
+    ['![receipt](img.png) photo', 'receipt photo'],
+    ['[link text](https://x.y)', 'link text'],
+    ['line<br>break', 'line break'],
+    ['keep snake_case_words', 'keep snake_case_words'],
+    ['---', ''],
+  ])('%j → %j', (input, expected) => {
+    expect(stripMarkdown(input).replace(/\s+/g, ' ').trim()).toBe(expected);
+  });
 });

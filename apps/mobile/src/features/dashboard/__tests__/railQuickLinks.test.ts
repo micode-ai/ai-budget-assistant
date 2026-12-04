@@ -252,3 +252,16 @@ describe('resolveRailQuickLinks', () => {
     expect(byId.get('transfers')).toBe(ROUTE_TRANSFER);
   });
 });
+
+describe('resolveRailQuickLinks and the catalog shortcut', () => {
+  it('never returns an all_features link, even when visible — the top-bar search covers desktop', () => {
+    const links = resolveRailQuickLinks({
+      order: ['all_features', ...QUICK_ACTION_KEYS],
+      visibility: allOn({ all_features: true }),
+      accountType: 'shared',
+      canEdit: true,
+    });
+    expect(links.map((l) => l.route)).not.toContain('/features');
+    expect(ids(links)).not.toContain('all_features');
+  });
+});

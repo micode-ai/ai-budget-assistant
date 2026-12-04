@@ -64,4 +64,16 @@ describe('quickActionStore default resolution', () => {
     const read = (k: string) => (k === 'voice_income' ? 'false' : undefined);
     expect(resolveVisibility(read).voice_income).toBe(false);
   });
+
+  it('all_features is visible by default and the last key', () => {
+    expect(DEFAULT_VISIBILITY.all_features).toBe(true);
+    expect(QUICK_ACTION_KEYS[QUICK_ACTION_KEYS.length - 1]).toBe('all_features');
+    expect(resolveVisibility(() => undefined).all_features).toBe(true);
+  });
+
+  it('appends all_features last to an order persisted before it existed', () => {
+    const stored = JSON.stringify(QUICK_ACTION_KEYS.filter((k) => k !== 'all_features').reverse());
+    const out = resolveOrder(stored);
+    expect(out[out.length - 1]).toBe('all_features');
+  });
 });

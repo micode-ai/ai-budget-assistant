@@ -1,16 +1,12 @@
 import { useMemo, useState } from 'react';
-import { View, Text, Pressable, ScrollView, Modal, Platform } from 'react-native';
+import { View, Text, Pressable, ScrollView, Modal } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useDesktopShortcut, useRegisteredShortcuts } from '@/hooks/useDesktopShortcuts';
 import { groupShortcutDescriptors } from '@/features/shortcuts/shortcutGrouping';
 import { formatComboForDisplay } from '@/features/shortcuts/shortcutCombo';
-
-function detectIsMac(): boolean {
-  if (Platform.OS !== 'web' || typeof navigator === 'undefined') return false;
-  return /Mac|iPod|iPhone|iPad/.test(navigator.platform ?? '');
-}
+import { detectIsMac } from '@/features/shortcuts/detectIsMac';
 
 /**
  * The `?` cheat sheet. Mounted once by `WebShell.web.tsx`'s `DesktopShell`

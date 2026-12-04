@@ -38,6 +38,10 @@ because settings is their only entry point and they can never be dropped.
 same frame as the native file, so Metro's native graph never reaches the shell, the registry or the
 left pane.
 
+**The registry also feeds desktop search.** The "All features" command palette searches
+`settingsRegistry` entries one by one (phone search uses `settingsHubRows`), matched on label,
+description and `settingsKeywords.<key>` — see [feature-catalog](feature-catalog.md).
+
 **All seventeen route files stay, and there is deliberately no `app/settings/_layout.tsx`.** The
 selection IS the URL, so a bookmark and a reload work with no routing change — and route-level
 `.web.tsx` resolution is unverified in this repo.

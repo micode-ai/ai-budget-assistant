@@ -49,6 +49,7 @@ const SECTIONS = [
   '44-shared-groups',
   '45-connected-apps',
   '46-pet-costs',
+  '47-all-features',
 ];
 
 const docsRoot = path.resolve(__dirname, '..', 'user_docs');

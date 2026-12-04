@@ -44,6 +44,7 @@ import { registerRestoreCredential, attemptRestoreSession } from '../features/au
 import { clearRestoreCredential, isRestoreCredentialAvailable } from '../services/restoreCredentials';
 import { resetTelemetry } from '../services/telemetry';
 import { useFirstRunStore } from './firstRunStore';
+import { useFeatureVisitStore } from './featureVisitStore';
 import type { AuthStoreSet } from './authStore.types';
 
 let isLoggingOut = false;
@@ -658,6 +659,7 @@ export async function logoutAction(set: AuthStoreSet): Promise<void> {
 
     // Reset stores
     useAccountStore.getState().reset();
+    useFeatureVisitStore.getState().reset();
     useScenarioStore.getState().reset();
     useSavedViewStore.getState().reset();
     useBudgetStore.getState().reset();

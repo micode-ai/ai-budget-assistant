@@ -111,6 +111,22 @@ export async function upsertShoppingListItem(item: ShoppingListItemLocal): Promi
   );
 }
 
+/**
+ * Yes/no: does the account hold at least one live item on a live list? A cheap local read for the
+ * feature catalog's "You use this" seeding (the server creates an empty default list on first
+ * hydrate, so a list alone says nothing).
+ */
+export async function hasShoppingListItems(accountId: string): Promise<boolean> {
+  const rows = await executeSql<{ one: number }>(
+    `SELECT 1 AS one FROM shopping_list_items i
+       JOIN shopping_lists l ON l.id = i.shopping_list_id
+      WHERE i.account_id = ? AND i.is_deleted = 0 AND l.is_deleted = 0
+      LIMIT 1`,
+    [accountId],
+  );
+  return rows.length > 0;
+}
+
 export async function getItemsForList(listId: string): Promise<ShoppingListItem[]> {
   const rows = await executeSql<ShoppingListItemRow>(
     'SELECT * FROM shopping_list_items WHERE shopping_list_id = ? AND is_deleted = 0 ORDER BY sort_order, created_at',

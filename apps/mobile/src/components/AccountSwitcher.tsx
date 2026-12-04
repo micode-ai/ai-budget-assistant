@@ -36,8 +36,15 @@ export function AccountSwitcher({
   showCurrency = true,
   maxTriggerWidth,
   desktop = false,
+  shrinkable = false,
 }: {
   compact?: boolean;
+  /**
+   * Let the trigger shrink below its width cap in a crowded row (its label truncates with an
+   * ellipsis), so the controls to its right can never be pushed off-screen. Off by default:
+   * only the phone hero and tab header, whose right cluster grew a search button, opt in.
+   */
+  shrinkable?: boolean;
   /** Hide the inline currency symbol when a separate CurrencyPill sits next to the switcher. */
   showCurrency?: boolean;
   /**
@@ -186,6 +193,7 @@ export function AccountSwitcher({
           styles.trigger,
           compact && styles.triggerCompact,
           maxTriggerWidth !== undefined && { maxWidth: maxTriggerWidth },
+          shrinkable && styles.triggerShrinkable,
         ]}
         onPress={handleTriggerPress}
       >
@@ -448,6 +456,10 @@ const createStyles = (theme: Theme) => ({
     paddingHorizontal: theme.spacing[2],
     paddingVertical: theme.spacing[1],
     maxWidth: 110,
+  },
+  triggerShrinkable: {
+    flexShrink: 1,
+    minWidth: 0,
   },
   triggerText: {
     ...theme.textStyles.bodySmMedium,

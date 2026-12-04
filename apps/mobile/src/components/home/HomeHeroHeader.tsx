@@ -35,7 +35,7 @@ export function HomeHeroHeader({
   return (
     <View style={[styles.heroHeader, !showQuickActions && styles.heroHeaderNoStrip]}>
       <View style={styles.heroTopRow}>
-        <AccountSwitcher compact showCurrency={false} />
+        <AccountSwitcher compact showCurrency={false} shrinkable />
         <CurrencyPill compact />
         <View style={styles.heroTopSpacer} />
         <TouchableOpacity
@@ -46,9 +46,20 @@ export function HomeHeroHeader({
         >
           <Ionicons name={privacyMode ? 'eye-off-outline' : 'eye-outline'} size={22} color={theme.colors.textInverse} />
         </TouchableOpacity>
+        {/* "All features" search: opens the catalog with the field focused. */}
+        <TouchableOpacity
+          onPress={() => router.push('/features?focus=1' as any)}
+          style={[styles.settingsButton, styles.bellButton]}
+          accessibilityRole="button"
+          accessibilityLabel={t('featureCatalog.searchPlaceholder')}
+        >
+          <Ionicons name="search-outline" size={22} color={theme.colors.textInverse} />
+        </TouchableOpacity>
         <TouchableOpacity
           onPress={() => router.push('/alerts' as any)}
           style={[styles.settingsButton, styles.bellButton]}
+          accessibilityRole="button"
+          accessibilityLabel={t('alerts.title')}
         >
           <Ionicons name="notifications-outline" size={22} color={theme.colors.textInverse} />
           {unreadAlertCount > 0 && (
@@ -60,6 +71,8 @@ export function HomeHeroHeader({
         <TouchableOpacity
           onPress={() => router.push('/settings')}
           style={styles.settingsButton}
+          accessibilityRole="button"
+          accessibilityLabel={t('nav.settings')}
         >
           <Ionicons name="settings-outline" size={22} color={theme.colors.textInverse} />
         </TouchableOpacity>
@@ -121,8 +134,10 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: `${theme.colors.textInverse}26`,
     borderRadius: 18,
   },
+  // spacing[1], not [2]: the right cluster holds four 36px buttons since the catalog search
+  // joined it, and a 360dp phone has no room to spare (the account pill shrinks first).
   bellButton: {
-    marginRight: theme.spacing[2],
+    marginRight: theme.spacing[1],
   },
   alertBadge: {
     position: 'absolute' as const,

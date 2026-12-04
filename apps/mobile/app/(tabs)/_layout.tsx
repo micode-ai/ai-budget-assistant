@@ -39,10 +39,19 @@ function TabHeader({ title }: { title: string }) {
     <View style={{ backgroundColor: theme.colors.primary, paddingTop: insets.top }}>
       {/* Controls row */}
       <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, marginTop: 8 }}>
-        <AccountSwitcher compact showCurrency={false} />
+        <AccountSwitcher compact showCurrency={false} shrinkable />
         <CurrencyPill compact />
         <View style={{ flex: 1 }} />
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          {/* "All features" search: opens the catalog with the field focused. */}
+          <TouchableOpacity
+            onPress={() => router.push('/features?focus=1')}
+            style={btn}
+            accessibilityRole="button"
+            accessibilityLabel={t('featureCatalog.searchPlaceholder')}
+          >
+            <Ionicons name="search-outline" size={20} color={theme.colors.textInverse} />
+          </TouchableOpacity>
           <TouchableOpacity
             onPress={() => router.push('/alerts')}
             style={btn}

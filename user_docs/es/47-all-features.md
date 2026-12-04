@@ -1,0 +1,51 @@
+# Todas las funciones — encuentra todo lo que hace la app
+
+> Una pantalla reúne todo lo que hace la app, agrupado según lo que quieres conseguir, y una sola búsqueda encuentra funciones, ajustes y artículos de ayuda. Si nada encaja, puedes preguntar al asistente desde la propia búsqueda.
+
+## Dónde encontrarlo
+
+En el móvil hay tres entradas:
+
+- la **lupa** en la parte superior de cada pestaña, junto a la campana — abre la búsqueda con el teclado ya abierto;
+- el botón **Todas las funciones** en las **Acciones rápidas** del **Panel**;
+- **Ver todas las funciones** en la pantalla **Ayuda** (**Ajustes → Ayuda**).
+
+En un ordenador (una ventana del navegador de más de unos 1000 píxeles de ancho):
+
+- haz clic en el campo **Buscar funciones, ajustes, ayuda** de la barra superior;
+- o pulsa **Ctrl+K** (**⌘K** en Mac) en cualquier pantalla, incluso mientras escribes en un campo.
+
+## El catálogo
+
+Con la búsqueda vacía, la pantalla muestra todas las funciones por grupos: **Registrar**, **Planificar**, **Dinero**, **Análisis**, **Precios** y **Juntos**. Cada elemento tiene una descripción de una línea; tócalo para abrir la función. Una función sin pantalla propia abre su artículo de ayuda.
+
+Solo ves lo que puedes usar ahora mismo. Por ejemplo, el feed familiar y las solicitudes de compra aparecen en una cuenta compartida, las inversiones en una cuenta de inversión, y las funciones que guardan datos se ocultan a un observador.
+
+## Buscar
+
+Escribe con tus propias palabras: un nombre, un sinónimo o lo que quieres hacer. La búsqueda mira en tres sitios a la vez:
+
+- **Funciones** — las funciones de la app, por nombre, descripción y palabras de uso diario;
+- **Ajustes** — las pantallas de ajustes, incluido lo que hay dentro (por ejemplo, «modo oscuro» encuentra la apariencia);
+- **Ayuda** — los artículos de este centro de ayuda.
+
+La búsqueda funciona sin internet y en el idioma que tiene la app.
+
+Si nada encaja, toca **Preguntar al asistente: «…»** al final de los resultados. En **Chat IA** se abre una conversación nueva con tu texto ya escrito: léelo, cámbialo si quieres y envíalo tú. No se envía nada hasta que lo hagas.
+
+En un ordenador, **↑** y **↓** recorren los resultados, **Intro** abre uno y **Esc** cierra la búsqueda.
+
+## Las etiquetas
+
+Cada función puede llevar una etiqueta corta:
+
+- **Lo usas** — ya has abierto esta función o ya tienes datos en ella (por ejemplo, gastos o un presupuesto);
+- **Aún no probado** — todavía no la has usado; merece un vistazo;
+- **Nuevo** — la función se añadió hace poco;
+- **Pro** — la función necesita el plan Pro. Se abre igualmente, para que veas lo que hace.
+
+Las etiquetas son solo palabras: la app nunca muestra cuántas veces has abierto algo. Se calculan en tu dispositivo: lo que has abierto no se envía a ningún sitio y se borra al cerrar sesión.
+
+## Ocultar el botón
+
+El botón **Todas las funciones** es una de tus acciones rápidas. Para ocultarlo o moverlo, abre **Ajustes → Widgets del panel** y cambia allí las acciones rápidas. La lupa de la parte superior de las pestañas se queda.

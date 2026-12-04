@@ -13,6 +13,9 @@ export const QUICK_ACTION_KEYS = [
   'shopping_hub',
   'groups',
   'receipts',
+  // The "All features" catalog. Keep it LAST: missing keys are appended, so an existing user's
+  // stored order gains it at the end too, and new users see it last by construction.
+  'all_features',
 ] as const;
 
 export type QuickActionKey = (typeof QUICK_ACTION_KEYS)[number];
@@ -33,6 +36,8 @@ export const DEFAULT_VISIBILITY: Record<QuickActionKey, boolean> = {
   // The receipt vault (ABA-871) — reachable from the Transactions header; the
   // home shortcut is opt-in so the strip does not grow for everyone.
   receipts: false,
+  // Visible by default for new AND existing users: a missing stored key falls back to this.
+  all_features: true,
 };
 
 const { useStore, resolveVisibility, resolveOrder } = createOrderedVisibilityStore(QUICK_ACTION_KEYS, {

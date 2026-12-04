@@ -58,6 +58,7 @@ SECTIONS = [
     "36-personal-inflation-index", "37-expense-map", "38-shopping-list", "39-wrapped",
     "40-inflation-shield", "41-receipt-price-check", "42-receipt-split",
     "43-real-salary", "44-shared-groups", "45-connected-apps", "46-pet-costs",
+    "47-all-features",
 ]
 
 HELP_NAV = {"en": "Help", "pl": "Pomoc", "de": "Hilfe", "es": "Ayuda", "fr": "Aide",

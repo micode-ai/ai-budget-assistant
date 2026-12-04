@@ -25,6 +25,10 @@ export interface ShortcutRegistration {
    *  inside a text input/textarea/contenteditable node. Defaults to false —
    *  see `isEditableTarget` in `shortcutCombo.ts`. */
   allowInInput: boolean;
+  /** When true, this binding still fires while a shortcut scope opened after it is active (see
+   *  `openShortcutScope`). Only the shell's command-palette combo uses it, so a second Ctrl/Cmd+K
+   *  inside the palette is still swallowed rather than reaching the browser. */
+  aboveScopes?: boolean;
 }
 
 /** The subset of a real `KeyboardEvent` a registered handler receives. */
@@ -57,6 +61,27 @@ export function unregisterShortcut(id: number): void {
   notify();
 }
 
+// Floors of the open shortcut scopes, innermost last. A scope's floor is the first id registered
+// after it opened: only registrations at or above the innermost floor resolve while it is open.
+let scopes: { token: number; floor: number }[] = [];
+let nextScopeToken = 1;
+
+/**
+ * Open a shortcut scope — for an overlay (the command palette) that must swallow every key the
+ * screens behind it bound. Unlike the editable-target block, this holds wherever focus is inside
+ * the overlay (a focused row too, where `Enter` would otherwise also open the table row behind
+ * it). Bindings registered after the scope opened, and `aboveScopes` ones, still resolve. Returns
+ * the close function; calling it twice is harmless. `Esc` is untouched: it is RN `Modal`'s own,
+ * never a registered binding.
+ */
+export function openShortcutScope(): () => void {
+  const token = nextScopeToken++;
+  scopes = [...scopes, { token, floor: nextId }];
+  return () => {
+    scopes = scopes.filter((scope) => scope.token !== token);
+  };
+}
+
 export function subscribeShortcuts(listener: () => void): () => void {
   listeners.add(listener);
   return () => listeners.delete(listener);
@@ -85,13 +110,34 @@ export function resolveShortcutHandler(
   isInputTarget: boolean,
   regs: ShortcutRegistration[] = registrations
 ): ShortcutRegistration | null {
+  const floor = scopes.length > 0 ? scopes[scopes.length - 1].floor : 0;
   for (let i = regs.length - 1; i >= 0; i--) {
     const reg = regs[i];
     if (reg.combo !== combo) continue;
+    // Behind an open scope: as if it were not registered at all.
+    if (reg.id < floor && !reg.aboveScopes) continue;
     if (isInputTarget && !reg.allowInInput) return null;
     return reg;
   }
   return null;
+}
+
+/**
+ * Which listener phase handles an event. react-native-web's `TextInput` calls `stopPropagation()`
+ * in its own keydown handler, so a key typed in one never bubbles to `document`: an `allowInInput`
+ * binding (Ctrl/Cmd+K) could never fire from it. So an editable target is resolved in the CAPTURE
+ * phase, before RN-web sees the event; everything else stays in the BUBBLE phase, so a row handler
+ * that stops propagation (the transactions table) still wins as before. Each event is resolved in
+ * exactly one phase, so nothing fires twice.
+ */
+export function resolveShortcutForPhase(
+  combo: string,
+  isInputTarget: boolean,
+  phase: 'capture' | 'bubble',
+  regs: ShortcutRegistration[] = registrations
+): ShortcutRegistration | null {
+  if ((phase === 'capture') !== isInputTarget) return null;
+  return resolveShortcutHandler(combo, isInputTarget, regs);
 }
 
 /** Test-only: clears every registration between suites so one test's
@@ -99,4 +145,6 @@ export function resolveShortcutHandler(
 export function __resetShortcutRegistryForTests(): void {
   registrations = [];
   nextId = 1;
+  scopes = [];
+  nextScopeToken = 1;
 }

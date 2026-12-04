@@ -127,6 +127,24 @@ export default function HelpIndexScreen() {
           })
         )}
 
+        {/* A second door to the "All features" catalog. */}
+        <TouchableOpacity
+          style={styles.supportCard}
+          onPress={() => router.push('/features')}
+          activeOpacity={0.7}
+          accessibilityRole="button"
+        >
+          <View style={[styles.iconContainer, { backgroundColor: theme.colors.primary + '15' }]}>
+            <Ionicons name="grid-outline" size={22} color={theme.colors.primary} />
+          </View>
+          <View style={styles.cardContent}>
+            <Text style={styles.cardTitle} numberOfLines={1}>
+              {t('featureCatalog.browseAll')}
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
+        </TouchableOpacity>
+
         {/* Contact the developer: below the articles, and below "no results" too. */}
         <TouchableOpacity
           style={styles.supportCard}
