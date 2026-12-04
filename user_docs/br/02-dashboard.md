@@ -33,6 +33,17 @@ Ações disponíveis:
 
 Você pode personalizar essa faixa: vá em **Configurações → Widgets do painel**, abra a seção **Ações rápidas**, ative ou desative qualquer ação e arraste as alças para reordenar. **Receita por voz** e **Escanear fatura** ficam ocultas por padrão — ative-as ali se você registra receitas por voz ou escaneando faturas.
 
+## Para você
+
+Às vezes aparece um cartão **Para você** no topo do painel (no computador, na coluna da direita). Ele sugere um recurso que você ainda não experimentou e que combina com algo que você já faz — por exemplo, se você escaneia notas fiscais, ele pode indicar a verificação de preços da nota.
+
+- Toque no cartão ou em **Experimentar** para abrir o recurso. Depois de abri-lo, o cartão some.
+- Toque em **Agora não** para esconder essa sugestão por um mês.
+- Quando uma sugestão termina, a próxima espera alguns dias, para que o cartão nunca fique insistente.
+- Quando nada se aplica, não há cartão.
+
+A sugestão é calculada no seu dispositivo a partir dos seus próprios dados; nada é enviado para lugar nenhum. Para desligá-la, vá em **Configurações → Widgets do painel** e desative **Para você**.
+
 ## Pontuação de saúde financeira
 
 O widget **Pontuação de saúde financeira** mostra uma única pontuação de 0 a 100 que resume a saúde das suas finanças no mês corrente:

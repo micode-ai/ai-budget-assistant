@@ -9,6 +9,10 @@ import {
   resetUsageSeedTimes,
   seedKey,
   SEED_RETRY_MS,
+  startUsageSeeds,
+  pickSeedAnswers,
+  pickSeedsSettled,
+  useUsageSeedStore,
   type SeedSnapshot,
 } from '../featureUsageSeeding';
 import { useAccountStore } from '../../../stores/accountStore';
@@ -148,5 +152,69 @@ describe('runUsageSeed / takeDueUsageSeeds', () => {
     expect(takeDueUsageSeeds('acc-1', ['groups', 'installments'], 'native', 5_000)).toEqual(['installments', 'groups']);
     expect(takeDueUsageSeeds('acc-1', ['groups', 'installments'], 'native', 6_000)).toEqual([]);
     expect(takeDueUsageSeeds(null, ['groups'], 'native', 7_000)).toEqual([]);
+  });
+});
+
+describe('shared seed outcomes (startUsageSeeds)', () => {
+  const answersFor = (accountId: string, probes: UsageProbe[]) => {
+    const st = useUsageSeedStore.getState();
+    return { answers: pickSeedAnswers(st.answers, accountId, probes), settled: pickSeedsSettled(st.done, accountId, probes) };
+  };
+
+  beforeEach(() => {
+    useUsageSeedStore.getState().reset();
+    mockHasItems.mockReset();
+    useAccountStore.setState({ currentAccountId: 'acc-1' });
+    useShoppingListStore.setState({ lists: [], items: [] });
+    useUserSubscriptionStore.setState({ subscriptions: [] });
+    jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  });
+  afterEach(() => jest.restoreAllMocks());
+
+  it('a second consumer inside the retry window sees the first consumer’s seeded answer', async () => {
+    mockHasItems.mockResolvedValue(true);
+    // Consumer 1 (e.g. the home "For you" card) runs the seed.
+    await startUsageSeeds('acc-1', ['shoppingItems'], 'native', 10_000);
+    expect(mockHasItems).toHaveBeenCalledTimes(1);
+    // Consumer 2 (the catalog) a minute later: throttled, no new read — and still gets the answer.
+    await startUsageSeeds('acc-1', ['shoppingItems', 'expenses'], 'native', 70_000);
+    expect(mockHasItems).toHaveBeenCalledTimes(1);
+    expect(answersFor('acc-1', ['shoppingItems'])).toEqual({ answers: { shoppingItems: true }, settled: { shoppingItems: true } });
+    // Another account never reads it.
+    expect(answersFor('acc-2', ['shoppingItems'])).toEqual({ answers: {}, settled: { shoppingItems: false } });
+  });
+
+  it('a seed in flight is not settled until it finishes, for every consumer', async () => {
+    let resolve: (v: boolean) => void = () => undefined;
+    mockHasItems.mockImplementation(() => new Promise<boolean>((r) => { resolve = r; }));
+    const first = startUsageSeeds('acc-1', ['shoppingItems'], 'native', 10_000);
+    await startUsageSeeds('acc-1', ['shoppingItems'], 'native', 11_000);
+    expect(answersFor('acc-1', ['shoppingItems']).settled).toEqual({ shoppingItems: false });
+    resolve(false);
+    await first;
+    expect(answersFor('acc-1', ['shoppingItems'])).toEqual({ answers: { shoppingItems: false }, settled: { shoppingItems: true } });
+  });
+
+  it('a seed that is not needed (store already holds data) is settled at once', async () => {
+    useShoppingListStore.setState({ items: [{ id: 'i' } as never] });
+    await startUsageSeeds('acc-1', ['shoppingItems'], 'native', 10_000);
+    expect(mockHasItems).not.toHaveBeenCalled();
+    expect(answersFor('acc-1', ['shoppingItems']).settled).toEqual({ shoppingItems: true });
+  });
+
+  it('a store-load seed leaves no answer but settles when the load finishes', async () => {
+    const loadSubscriptions = jest.fn().mockResolvedValue(undefined);
+    useUserSubscriptionStore.setState({ loadSubscriptions });
+    await startUsageSeeds('acc-1', ['trackedSubscriptions'], 'native', 10_000);
+    expect(answersFor('acc-1', ['trackedSubscriptions'])).toEqual({ answers: {}, settled: { trackedSubscriptions: true } });
+  });
+
+  it('reset clears the outcomes and the throttle', async () => {
+    mockHasItems.mockResolvedValue(true);
+    await startUsageSeeds('acc-1', ['shoppingItems'], 'native', 10_000);
+    useUsageSeedStore.getState().reset();
+    expect(answersFor('acc-1', ['shoppingItems']).settled).toEqual({ shoppingItems: false });
+    await startUsageSeeds('acc-1', ['shoppingItems'], 'native', 11_000);
+    expect(mockHasItems).toHaveBeenCalledTimes(2);
   });
 });

@@ -12,6 +12,8 @@ import { InvestmentCard, renderHomeWidget, type HomeWidgetContext } from '@/comp
 import type { QuickActionKey } from '@/stores/quickActionStore';
 import { DemoBanner } from '@/components/demo/DemoBanner';
 import { IosInstallCard } from '@/components/home/IosInstallCard';
+import { useDashboardReadiness } from '@/hooks/useDashboardReadiness';
+import { useForYouSuggestion } from '@/features/forYou/useForYouSuggestion';
 
 export function DashboardMobile() {
   const [safeToSpendSheetVisible, setSafeToSpendSheetVisible] = useState(false);
@@ -59,6 +61,13 @@ export function DashboardMobile() {
   // into the orange. With no strip (viewer role, or every action hidden), drop it.
   const showQuickActions = canEdit && visibleQuickActions.length > 0;
 
+  // Once per dashboard, before the widget list, so an empty suggestion takes no slot.
+  // Native is always ready (`resolveDashboardReadiness` short-circuits). On web a failed
+  // /expenses or /incomes pull is swallowed and still ends a hydrate cycle with empty stores,
+  // so the gate needs the same pull-landed readiness the desktop uses.
+  const readiness = useDashboardReadiness();
+  const forYou = useForYouSuggestion({ enabled: widgetVisibility.forYou, ready: readiness.transactions });
+
   const widgetCtx: HomeWidgetContext = {
     widgetVisibility,
     monthlyBudgetSummary,
@@ -83,6 +92,7 @@ export function DashboardMobile() {
     rates,
     safeToSpendData,
     hasSafeToSpend,
+    forYou,
   };
 
   return (

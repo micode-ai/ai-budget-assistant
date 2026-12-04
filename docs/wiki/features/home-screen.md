@@ -1,7 +1,7 @@
 # Home screen (phone): widgets and quick actions
 
 *Hub: [mobile-app](../mobile-app.md) · desktop counterpart: [desktop-dashboard](desktop-dashboard.md)
-· related: [financial-health-score](financial-health-score.md)*
+· related: [financial-health-score](financial-health-score.md), [feature-catalog](feature-catalog.md)*
 
 ## What this is
 
@@ -29,6 +29,9 @@ preferences in MMKV, not server state.
   `apps/mobile/src/components/settings/widgets/WidgetsSettings.tsx`
 - Tests: `apps/mobile/src/stores/__tests__/quickActionStore.test.ts`,
   `orderedVisibilityStore.test.ts`
+- The `forYou` widget (first in `WIDGET_KEYS`) is the "For you" suggestion; its suggestion is
+  computed once per dashboard and passed as `HomeWidgetContext.forYou`, and the case renders `null`
+  when nothing fires so the two-column split drops it — see [feature-catalog](feature-catalog.md).
 
 ## Key concepts
 

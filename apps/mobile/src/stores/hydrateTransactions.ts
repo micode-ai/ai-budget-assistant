@@ -8,9 +8,16 @@ import { createAccountScopedInflight } from './accountScopedInflight';
 // Tiny store so UI can show a loading indicator while a hydrate cycle runs.
 interface HydrationState {
   isHydrating: boolean;
+  /**
+   * The account whose transactions have been loaded at least once this session (set when a cycle
+   * finishes without throwing). Unlike `isHydrating` it stays set through a refresh, so "loaded
+   * for the current account" is `hydratedAccountId === currentAccountId`. Cleared on sign-out.
+   */
+  hydratedAccountId: string | null;
 }
 export const useHydrationStore = create<HydrationState>(() => ({
   isHydrating: false,
+  hydratedAccountId: null,
 }));
 
 // Runs loadExpenses then loadIncomes SEQUENTIALLY. Their per-store re-entry
@@ -95,6 +102,7 @@ function runCycle(accountId: string | null, opts?: { force?: boolean }): Promise
         await useExpenseStore.getState().loadExpenses(opts);
         await useIncomeStore.getState().loadIncomes(opts);
       }
+      useHydrationStore.setState({ hydratedAccountId: accountId });
       // Web: refresh the wallet figure now that transactions have changed.
       //
       // This block was originally a patch for a race — `walletSummary` used to

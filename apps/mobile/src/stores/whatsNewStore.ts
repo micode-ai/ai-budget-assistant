@@ -17,6 +17,12 @@ export function resolveLastSeenId(read: (key: string) => string | undefined): st
 interface WhatsNewState {
   lastSeenId: string | null;
   markSeen: (id: string) => void;
+  /**
+   * The spotlight was shown in this app session. Deliberately NOT persisted: it only keeps the
+   * home "For you" card from appearing in the same session as the spotlight.
+   */
+  shownThisSession: boolean;
+  markShownThisSession: () => void;
 }
 
 export const useWhatsNewStore = create<WhatsNewState>((set) => ({
@@ -25,4 +31,6 @@ export const useWhatsNewStore = create<WhatsNewState>((set) => ({
     mmkv.set(KEY, id);
     set({ lastSeenId: id });
   },
+  shownThisSession: false,
+  markShownThisSession: () => set({ shownThisSession: true }),
 }));

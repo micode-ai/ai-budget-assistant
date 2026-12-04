@@ -13,7 +13,7 @@ import { useAccountStore } from './accountStore';
 import { useBudgetStore } from './budgetStore';
 import { useExpenseStore } from './expenseStore';
 import { useIncomeStore } from './incomeStore';
-import { hydrateTransactions } from './hydrateTransactions';
+import { hydrateTransactions, useHydrationStore } from './hydrateTransactions';
 import { useCategoryStore } from './categoryStore';
 import { useWalletStore } from './walletStore';
 import { useExchangeRateStore } from './exchangeRateStore';
@@ -45,6 +45,10 @@ import { clearRestoreCredential, isRestoreCredentialAvailable } from '../service
 import { resetTelemetry } from '../services/telemetry';
 import { useFirstRunStore } from './firstRunStore';
 import { useFeatureVisitStore } from './featureVisitStore';
+import { useForYouStore } from './forYouStore';
+import { useWhatsNewStore } from './whatsNewStore';
+import { useDebtStore } from './debtStore';
+import { useUsageSeedStore } from '../features/catalog/featureUsageSeeding';
 import type { AuthStoreSet } from './authStore.types';
 
 let isLoggingOut = false;
@@ -660,6 +664,13 @@ export async function logoutAction(set: AuthStoreSet): Promise<void> {
     // Reset stores
     useAccountStore.getState().reset();
     useFeatureVisitStore.getState().reset();
+    useForYouStore.getState().reset();
+    // "Spotlight shown this session" must not silence the next user's For-you card.
+    useWhatsNewStore.setState({ shownThisSession: false });
+    useUsageSeedStore.getState().reset();
+    // The For-you gate reads `loadedAccountId`; a stale one would let the next sign-in pick early.
+    useDebtStore.getState().reset();
+    useHydrationStore.setState({ hydratedAccountId: null });
     useScenarioStore.getState().reset();
     useSavedViewStore.getState().reset();
     useBudgetStore.getState().reset();

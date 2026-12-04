@@ -2,6 +2,7 @@ import type { DebtSummary } from '@budget/shared-types';
 import type { UseHomeScreenDataReturn } from '@/hooks/useHomeScreenData';
 
 import type { DashboardReadiness } from '@/features/dashboard/dataReadiness';
+import type { ForYouSuggestion } from '@/features/forYou/useForYouSuggestion';
 
 /** Shared prop shape passed into every per-widget card under `home/widgets/`. */
 export interface HomeWidgetContext {
@@ -41,4 +42,9 @@ export interface HomeWidgetContext {
    * reasoning.
    */
   readiness?: DashboardReadiness;
+  /**
+   * The home "For you" suggestion, resolved once by the dashboard (`useForYouSuggestion`). Absent
+   * or `null` = nothing to suggest, and the `forYou` widget renders nothing.
+   */
+  forYou?: ForYouSuggestion | null;
 }

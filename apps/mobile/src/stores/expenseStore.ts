@@ -94,6 +94,8 @@ interface ExpenseState {
    * `resolveWebFirstRun`.
    */
   lastPullAt: number | null;
+  /** The account `lastPullAt` belongs to — see the twin field on `incomeStore`. */
+  lastPullAccountId: string | null;
   filters: ExpenseFilters;
   expenseItems: Record<string, ExpenseItem[]>;
 
@@ -153,6 +155,7 @@ export const useExpenseStore = create<ExpenseState>()(
     isLoading: false,
     error: null,
     lastPullAt: null,
+    lastPullAccountId: null,
     filters: {
       dateRange: 'month',
       categoryId: null,
@@ -1116,7 +1119,7 @@ export const useExpenseStore = create<ExpenseState>()(
       // `resetExpenseSyncThrottle`.
       resetExpenseSyncThrottle();
       noReceiptParts.clear();
-      set({ expenses: [], expenseItems: {}, isLoading: false, error: null, lastPullAt: null, totalThisMonth: 0, expenseTotalsByCurrency: {} });
+      set({ expenses: [], expenseItems: {}, isLoading: false, error: null, lastPullAt: null, lastPullAccountId: null, totalThisMonth: 0, expenseTotalsByCurrency: {} });
     },
 
     // ── Selectors ──────────────────────────────────────────────────────────────

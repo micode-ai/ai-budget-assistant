@@ -80,6 +80,21 @@ export interface DashboardReadiness {
   showInitialLoader: boolean;
 }
 
+/**
+ * A store's pull stamp as evidence about the CURRENT account: `null` unless the stamp was written
+ * by this account's own successful pull. Without it a pull that landed on account A kept the
+ * transactions readiness true after a switch to B whose own pull failed (a swallowed failure sets
+ * no flag), and both the desktop figures and the "For you" gate settled over B's empty stores.
+ */
+export function pullStampForAccount(
+  lastPullAt: number | null,
+  lastPullAccountId: string | null,
+  currentAccountId: string | null,
+): number | null {
+  if (lastPullAt === null || currentAccountId === null) return null;
+  return lastPullAccountId === currentAccountId ? lastPullAt : null;
+}
+
 export function resolveDashboardReadiness({
   isWeb,
   expensesPullAt,

@@ -99,6 +99,7 @@ export function WidgetsSettings() {
   };
 
   const widgetLabels: Record<WidgetKey, string> = {
+    forYou: t('forYou.widgetLabel'),
     safeToSpend: t('safeToSpend.widgetLabel'),
     familyFeed: t('familyFeed.title'),
     inflationShield: t('inflationShield.title'),

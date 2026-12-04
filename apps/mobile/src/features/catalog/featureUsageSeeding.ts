@@ -1,4 +1,5 @@
-import type { UsageProbe } from './featureRegistry';
+import { create } from 'zustand';
+import { SEEDED_PROBES, type SeededProbe, type UsageProbe } from './featureRegistry';
 import { useAccountStore } from '../../stores/accountStore';
 import { useInstallmentStore } from '../../stores/installmentStore';
 import { useUserSubscriptionStore, readCachedSubscriptions } from '../../stores/userSubscriptionStore';
@@ -20,9 +21,7 @@ import { hasShoppingListItems } from '../../db/shoppingListItemRepository';
  * Nothing runs without a current account, and a seed is not retried for the same account within
  * `SEED_RETRY_MS`, so reopening the palette does not repeat requests. The answers are yes/no only.
  */
-export type SeededProbe = Extract<UsageProbe, 'installments' | 'trackedSubscriptions' | 'shoppingItems' | 'groups'>;
-
-export const SEEDED_PROBES: readonly SeededProbe[] = ['installments', 'trackedSubscriptions', 'shoppingItems', 'groups'];
+export { SEEDED_PROBES, type SeededProbe } from './featureRegistry';
 
 export const SEED_RETRY_MS = 5 * 60 * 1000;
 
@@ -48,9 +47,9 @@ export interface PlanUsageSeedsInput {
 export const seedKey = (accountId: string, probe: SeededProbe) => `${accountId}:${probe}`;
 
 /**
- * When each seed last ran, for `SEED_RETRY_MS`. Time-bounded rather than "once per session", so it
- * needs no clearing on sign-out: at worst a re-signed-in user waits out the window or opens the
- * screen itself.
+ * When each seed last ran, for `SEED_RETRY_MS` (time-bounded rather than "once per session").
+ * Cleared on sign-out through `useUsageSeedStore.reset()` (`resetUsageSeedTimes`), so a user who
+ * signs back in is seeded again at once.
  */
 const lastSeedRun = new Map<string, number>();
 
@@ -153,4 +152,107 @@ export async function runUsageSeed(
     console.warn(`[featureCatalog] usage seed ${probe} skipped:`, e instanceof Error ? e.message : e);
     return null;
   }
+}
+
+/**
+ * The seeds' outcomes, shared by every consumer (the catalog screen and the home "For you" card).
+ * The run throttle above is module-level, so a seed answered for one consumer is not re-run for the
+ * next within `SEED_RETRY_MS`; the answer therefore has to live here too, or the second consumer
+ * would see "Not tried yet" for data the first one found. Keyed by `seedKey(accountId, probe)`.
+ * - `answers`: a local yes/no a seed read (SQLite, MMKV cache). A store-load seed leaves none: the
+ *   store itself then answers through the store probes.
+ * - `done`: the seed has finished (or was not needed because the store already held the data), so
+ *   the probe's answer can be trusted. Never unset while signed in: a re-run after the throttle
+ *   window does not make an answered probe "unknown" again.
+ * - `running`: a seed is in flight.
+ */
+interface UsageSeedState {
+  answers: Record<string, boolean>;
+  done: Record<string, true>;
+  running: Record<string, true>;
+  /** Sign-out: clears the outcomes and the run throttle. */
+  reset: () => void;
+}
+
+const EMPTY_SEED_STATE = { answers: {}, done: {}, running: {} };
+
+export const useUsageSeedStore = create<UsageSeedState>((set) => ({
+  ...EMPTY_SEED_STATE,
+  reset: () => {
+    resetUsageSeedTimes();
+    set(EMPTY_SEED_STATE);
+  },
+}));
+
+/**
+ * Runs the seeds due for this account and records every outcome in `useUsageSeedStore`. A wanted
+ * seed that is not due and not in flight is marked done at once (the store holds the data, or an
+ * earlier run already finished). Resolves when the started seeds have finished; never rejects.
+ */
+export async function startUsageSeeds(
+  accountId: string | null,
+  probes: readonly UsageProbe[],
+  platform: 'native' | 'web',
+  now: number = Date.now(),
+): Promise<void> {
+  if (!accountId) return;
+  const due = takeDueUsageSeeds(accountId, probes, platform, now);
+  const wanted = SEEDED_PROBES.filter((p) => probes.includes(p));
+  const st = useUsageSeedStore;
+  const running = st.getState().running;
+  const doneNow = wanted.filter((p) => !due.includes(p) && !running[seedKey(accountId, p)]);
+  if (doneNow.length > 0 || due.length > 0) {
+    st.setState((s) => {
+      const done = { ...s.done };
+      for (const p of doneNow) done[seedKey(accountId, p)] = true;
+      const run = { ...s.running };
+      for (const p of due) run[seedKey(accountId, p)] = true;
+      return { done, running: run };
+    });
+  }
+  await Promise.all(
+    due.map(async (p) => {
+      const answer = await runUsageSeed(p, accountId, platform);
+      const key = seedKey(accountId, p);
+      st.setState((s) => {
+        const run = { ...s.running };
+        delete run[key];
+        return {
+          running: run,
+          done: { ...s.done, [key]: true },
+          answers: answer === null ? s.answers : { ...s.answers, [key]: answer },
+        };
+      });
+    }),
+  );
+}
+
+/** This account's seeded answers for the given probes. Pure. */
+export function pickSeedAnswers(
+  answers: Record<string, boolean>,
+  accountId: string | null,
+  probes: readonly UsageProbe[],
+): Partial<Record<UsageProbe, boolean>> {
+  const out: Partial<Record<UsageProbe, boolean>> = {};
+  if (!accountId) return out;
+  for (const p of SEEDED_PROBES) {
+    if (!probes.includes(p)) continue;
+    const v = answers[seedKey(accountId, p)];
+    if (v !== undefined) out[p] = v;
+  }
+  return out;
+}
+
+/** For each wanted seeded probe: has its seed finished for this account. Pure. */
+export function pickSeedsSettled(
+  done: Record<string, true>,
+  accountId: string | null,
+  probes: readonly UsageProbe[],
+): Partial<Record<UsageProbe, boolean>> {
+  const out: Partial<Record<UsageProbe, boolean>> = {};
+  for (const p of SEEDED_PROBES) {
+    if (!probes.includes(p)) continue;
+    out[p] = !!accountId && done[seedKey(accountId, p)] === true;
+  }
+  return out;
 }

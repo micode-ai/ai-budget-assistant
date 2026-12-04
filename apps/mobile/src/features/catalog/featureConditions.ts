@@ -14,7 +14,8 @@ export interface FeatureContext {
   flags: { inboundMail?: boolean; publicApi?: boolean };
 }
 
-function holds(cond: FeatureCondition, ctx: FeatureContext): boolean {
+/** Exported for the "For you" rules, whose condition triggers use the catalog's own meaning. */
+export function holds(cond: FeatureCondition, ctx: FeatureContext): boolean {
   if (typeof cond !== 'string') return ctx.flags[cond.flag] === true;
   switch (cond) {
     case 'canEdit':

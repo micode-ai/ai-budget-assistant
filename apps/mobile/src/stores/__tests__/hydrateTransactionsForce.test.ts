@@ -13,6 +13,7 @@ jest.mock('../accountStore', () => ({
   useAccountStore: { getState: () => ({ currentAccountId: mockAccountId }) },
 }));
 
+import { resolveDashboardReadiness } from '../../features/dashboard/dataReadiness';
 import { hydrateTransactions, useHydrationStore } from '../hydrateTransactions';
 
 function deferred() {
@@ -86,5 +87,59 @@ describe('hydrateTransactions force handling', () => {
     await hydrateTransactions();
     await hydrateTransactions({ force: true });
     expect(mockLoadExpenses).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('hydratedAccountId', () => {
+  beforeEach(() => {
+    mockLoadExpenses.mockReset().mockResolvedValue(undefined);
+    mockLoadIncomes.mockReset().mockResolvedValue(undefined);
+    useHydrationStore.setState({ hydratedAccountId: null });
+  });
+
+  it('is set to the account once its cycle finishes, and stays set through a refresh', async () => {
+    mockAccountId = 'acc-7';
+    const d = deferred();
+    mockLoadExpenses.mockReturnValueOnce(d.promise);
+    const p = hydrateTransactions();
+    await flush();
+    expect(useHydrationStore.getState().hydratedAccountId).toBeNull();
+    d.resolve();
+    await p;
+    expect(useHydrationStore.getState().hydratedAccountId).toBe('acc-7');
+
+    const d2 = deferred();
+    mockLoadExpenses.mockReturnValueOnce(d2.promise);
+    const refresh = hydrateTransactions({ force: true });
+    await flush();
+    expect(useHydrationStore.getState().isHydrating).toBe(true);
+    expect(useHydrationStore.getState().hydratedAccountId).toBe('acc-7');
+    d2.resolve();
+    await refresh;
+  });
+
+  // The real web failure: `loadExpenses`/`loadIncomes` swallow a failed server pull, so a cycle
+  // still finishes and `hydratedAccountId` is set. The For-you gate must instead key on the
+  // pull having landed (`lastPullAt`), which a swallowed failure leaves null.
+  it('a swallowed pull failure on web leaves the transactions readiness (the For-you gate input) false', () => {
+    const base = {
+      isWeb: true,
+      walletPullAt: null,
+      budgetsPullAt: null,
+      categoriesReady: false,
+      initialWaitElapsed: false,
+    };
+    expect(
+      resolveDashboardReadiness({ ...base, expensesPullAt: null, incomesPullAt: null }).transactions,
+    ).toBe(false);
+    expect(
+      resolveDashboardReadiness({ ...base, expensesPullAt: 5, incomesPullAt: null }).transactions,
+    ).toBe(false);
+    expect(
+      resolveDashboardReadiness({ ...base, expensesPullAt: 5, incomesPullAt: 6 }).transactions,
+    ).toBe(true);
+    expect(
+      resolveDashboardReadiness({ ...base, isWeb: false, expensesPullAt: null, incomesPullAt: null }).transactions,
+    ).toBe(true);
   });
 });

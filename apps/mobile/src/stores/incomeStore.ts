@@ -51,6 +51,12 @@ interface IncomeState {
    * pull that never answered. See the twin field on `expenseStore`.
    */
   lastPullAt: number | null;
+  /**
+   * The account `lastPullAt` belongs to. Cleared with it when a load starts for another account,
+   * so a successful pull on account A is never read as evidence about account B (a swallowed
+   * failure on B would otherwise leave A's stamp standing). See `pullStampForAccount`.
+   */
+  lastPullAccountId: string | null;
   filters: IncomeFilters;
 
   totalThisMonth: number;
@@ -128,6 +134,7 @@ export const useIncomeStore = create<IncomeState>()(
     isLoading: false,
     error: null,
     lastPullAt: null,
+    lastPullAccountId: null,
     filters: {
       dateRange: 'month',
       categoryId: null,
@@ -148,6 +155,10 @@ export const useIncomeStore = create<IncomeState>()(
           set({ incomes: [], isLoading: false });
           return;
         }
+
+        // The pull stamp is per account: a load for another account voids it until this account's
+        // own pull succeeds (see `lastPullAccountId`).
+        if (get().lastPullAccountId !== accountId) set({ lastPullAt: null, lastPullAccountId: null });
 
         // 1. Show local data immediately
         const localIncomes = await loadAllIncomes(accountId);
@@ -171,7 +182,10 @@ export const useIncomeStore = create<IncomeState>()(
         // Skip server-pull if we synced recently for this account (unless forced).
         const msSinceLastSync = Date.now() - _lastIncomesSyncAt;
         const recent = _lastIncomesSyncedAccountId === accountId && msSinceLastSync < INCOMES_SYNC_SKIP_WINDOW_MS;
-        if (recent && !opts?.force) return;
+        // On web the in-memory rows are the only copy, and a load for another account wiped them
+        // along with this account's stamp — so skip only while the stamp is still ours.
+        const stampIsOurs = Platform.OS !== 'web' || get().lastPullAccountId === accountId;
+        if (recent && !opts?.force && stampIsOurs) return;
 
         // 2. Sync pending local → server
         get().syncPendingIncomes();
@@ -354,7 +368,7 @@ export const useIncomeStore = create<IncomeState>()(
           // Web (no real SQLite): the read-back is empty, so fall back to the
           // freshly-built server rows instead of dropping everything.
           const finalIncomes = merged.length > 0 ? merged : builtIncomes.filter((i) => !i.isDeleted);
-          set({ incomes: finalIncomes, lastPullAt: Date.now() });
+          set({ incomes: finalIncomes, lastPullAt: Date.now(), lastPullAccountId: accountId });
           setLastSyncTime(Date.now());
           _lastIncomesSyncAt = Date.now();
           _lastIncomesSyncedAccountId = accountId;
@@ -643,7 +657,7 @@ export const useIncomeStore = create<IncomeState>()(
       // account looked as if it had no income at all.
       _lastIncomesSyncAt = 0;
       _lastIncomesSyncedAccountId = null;
-      set({ incomes: [], isLoading: false, error: null, lastPullAt: null, totalThisMonth: 0, incomeTotalsByCurrency: {} });
+      set({ incomes: [], isLoading: false, error: null, lastPullAt: null, lastPullAccountId: null, totalThisMonth: 0, incomeTotalsByCurrency: {} });
     },
 
     getFilteredIncomes: () => {

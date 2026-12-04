@@ -52,6 +52,7 @@ jest.mock('../incomeStore', () => {
 
 jest.mock('../hydrateTransactions', () => ({
   hydrateTransactions: jest.fn().mockResolvedValue(undefined),
+  useHydrationStore: { setState: jest.fn(), getState: () => ({ isHydrating: false, hydratedAccountId: null }) },
 }));
 
 jest.mock('../categoryStore', () => {
@@ -144,6 +145,10 @@ import { useChatStore } from '../chatStore';
 import { useScenarioStore } from '../scenarioStore';
 import { useDeveloperAppsStore } from '../developerAppsStore';
 import { useConnectedAppsStore } from '../connectedAppsStore';
+import { useHydrationStore } from '../hydrateTransactions';
+import { useDebtStore } from '../debtStore';
+import { useWhatsNewStore } from '../whatsNewStore';
+import { useUsageSeedStore } from '../../features/catalog/featureUsageSeeding';
 import { secureStorage } from '../../services/secureStorage';
 import { api } from '../../services/api';
 import { unregisterPushNotifications } from '../../services/notifications';
@@ -269,6 +274,30 @@ describe('authStore.logout — restore credential cleanup (ABA-465)', () => {
     await useAuthStore.getState().logout();
 
     expect(useInflationShieldStore.getState().reset).toHaveBeenCalledTimes(1);
+  });
+
+  it('clears the per-account hydration flag and the shared usage-seed outcomes on sign-out', async () => {
+    // The "For you" settled gate reads both: a stale "hydrated for acc-1" or a seed outcome from
+    // the previous session would let the next sign-in pick from stores that have not loaded yet.
+    const reset = jest.spyOn(useUsageSeedStore.getState(), 'reset');
+    const debtReset = jest.spyOn(useDebtStore.getState(), 'reset');
+    mockGetItem.mockResolvedValue(null);
+
+    await useAuthStore.getState().logout();
+
+    expect(useHydrationStore.setState).toHaveBeenCalledWith({ hydratedAccountId: null });
+    expect(reset).toHaveBeenCalledTimes(1);
+    expect(debtReset).toHaveBeenCalledTimes(1);
+  });
+
+  it("clears What's New's shown-this-session flag, so it cannot silence the next user's For-you card", async () => {
+    useWhatsNewStore.getState().markShownThisSession();
+    expect(useWhatsNewStore.getState().shownThisSession).toBe(true);
+    mockGetItem.mockResolvedValue(null);
+
+    await useAuthStore.getState().logout();
+
+    expect(useWhatsNewStore.getState().shownThisSession).toBe(false);
   });
 
   // Same defect class one row down the list (ABA-511): both of these hold data

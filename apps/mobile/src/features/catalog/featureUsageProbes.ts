@@ -35,6 +35,14 @@ const PROBES: Record<UsageProbe, () => boolean> = {
   },
   walletBalances: () => useWalletStore.getState().walletBalances.some((w) => !w.isDeleted),
   groups: () => useGroupStore.getState().groups.length > 0,
+  multiCurrencyExpenses: () =>
+    new Set(
+      useExpenseStore
+        .getState()
+        .expenses.filter((e) => !e.isDeleted && e.currencyCode)
+        .map((e) => e.currencyCode)
+    ).size > 1,
+  recurringExpenses: () => useExpenseStore.getState().expenses.some((e) => !e.isDeleted && !!e.recurringId),
 };
 
 export function runUsageProbes(probes: readonly UsageProbe[]): Partial<Record<UsageProbe, boolean>> {

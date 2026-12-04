@@ -33,6 +33,17 @@ Beschikbare acties:
 
 Je kunt deze balk aanpassen: ga naar **Instellingen → Dashboard-widgets**, open de sectie **Snelle acties**, zet acties aan of uit en sleep de handvatten om ze te herordenen. **Inkomsten via spraak** en **Factuur scannen** zijn standaard verborgen — schakel ze daar in als je inkomsten bijhoudt via spraak of factuurscan.
 
+## Voor jou
+
+Soms verschijnt er bovenaan het dashboard (op de computer in de rechterkolom) een kaart **Voor jou**. Die stelt één functie voor die je nog niet hebt geprobeerd en die past bij iets wat je al doet — scan je bijvoorbeeld bonnetjes, dan kan hij je wijzen op de prijscontrole van het bonnetje.
+
+- Tik op de kaart of op **Probeer het** om de functie te openen. Zodra je hem hebt geopend, verdwijnt de kaart.
+- Tik op **Niet nu** om die suggestie een maand te verbergen.
+- Na een suggestie wacht de volgende een paar dagen, zodat de kaart nooit opdringerig wordt.
+- Als er niets past, is er geen kaart.
+
+De suggestie wordt op je apparaat bepaald uit je eigen gegevens; er wordt niets verstuurd. Uitzetten doe je via **Instellingen → Dashboard-widgets**: zet **Voor jou** uit.
+
 ## Financiële gezondheidsscore
 
 De widget **Financiële gezondheidsscore** toont één score van 0–100 die je algehele financiële gezondheid voor de huidige maand samenvat:

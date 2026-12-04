@@ -1,4 +1,4 @@
-import { isDashboardRefreshing, resolveDashboardReadiness } from '../dataReadiness';
+import { isDashboardRefreshing, pullStampForAccount, resolveDashboardReadiness } from '../dataReadiness';
 
 /**
  * These pin the two rules that decide whether the dashboard is allowed to draw
@@ -112,5 +112,16 @@ describe('isDashboardRefreshing', () => {
     expect(isDashboardRefreshing({ ...base, walletLoading: true })).toBe(true);
     expect(isDashboardRefreshing({ ...base, budgetsLoading: true })).toBe(true);
     expect(isDashboardRefreshing({ ...base, categoriesLoading: true })).toBe(true);
+  });
+});
+
+describe('pullStampForAccount', () => {
+  it("passes the stamp through only for the account whose pull wrote it", () => {
+    expect(pullStampForAccount(5, 'acc-a', 'acc-a')).toBe(5);
+    // A pulled, the user is now on B: A's stamp says nothing about B.
+    expect(pullStampForAccount(5, 'acc-a', 'acc-b')).toBeNull();
+    expect(pullStampForAccount(null, 'acc-a', 'acc-a')).toBeNull();
+    expect(pullStampForAccount(5, null, 'acc-a')).toBeNull();
+    expect(pullStampForAccount(5, 'acc-a', null)).toBeNull();
   });
 });

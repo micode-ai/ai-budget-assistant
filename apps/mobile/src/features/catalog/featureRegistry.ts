@@ -33,7 +33,17 @@ export type UsageProbe =
   | 'trackedSubscriptions'
   | 'shoppingItems'
   | 'walletBalances'
-  | 'groups';
+  | 'groups'
+  | 'multiCurrencyExpenses'
+  | 'recurringExpenses';
+
+/**
+ * The probes whose stores fill only on their own screen, answered by a seed
+ * (`featureUsageSeeding.ts`). Here rather than there so pure modules can read the list without
+ * importing the stores.
+ */
+export type SeededProbe = Extract<UsageProbe, 'installments' | 'trackedSubscriptions' | 'shoppingItems' | 'groups'>;
+export const SEEDED_PROBES: readonly SeededProbe[] = ['installments', 'trackedSubscriptions', 'shoppingItems', 'groups'];
 
 export type FeatureCondition =
   | 'canEdit' // accountStore.canEdit()

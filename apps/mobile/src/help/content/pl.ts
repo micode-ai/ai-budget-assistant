@@ -212,6 +212,17 @@ Dostępne akcje:
 
 Możesz dostosować ten pasek: przejdź do **Ustawienia → Widgety pulpitu**, otwórz sekcję **Szybkie akcje**, włącz lub wyłącz dowolne akcje i przeciągnij uchwyty, aby je przestawić. **Przychód głosowo** i **Skanuj fakturę** są domyślnie ukryte — włącz je tam, jeśli rejestrujesz przychody głosowo lub skanując faktury.
 
+## Dla Ciebie
+
+Czasem na górze pulpitu (na komputerze — w prawej kolumnie) pojawia się karta **Dla Ciebie**. Podpowiada jedną funkcję, której jeszcze nie używasz, a która pasuje do tego, co już robisz — np. jeśli skanujesz paragony, może wskazać sprawdzanie cen z paragonu.
+
+- Dotknij karty lub **Wypróbuj**, aby otworzyć funkcję. Po jej otwarciu karta znika.
+- Dotknij **Nie teraz**, aby ukryć tę podpowiedź na miesiąc.
+- Po zakończeniu jednej podpowiedzi następna pojawi się dopiero po kilku dniach, więc karta nie jest natrętna.
+- Gdy nic nie pasuje, karty nie ma wcale.
+
+Podpowiedź jest wyznaczana na Twoim urządzeniu z Twoich własnych danych; nic nie jest nigdzie wysyłane. Aby ją wyłączyć, przejdź do **Ustawienia → Widgety pulpitu** i wyłącz **Dla Ciebie**.
+
 ## Kondycja Finansowa
 
 Widget **Kondycja Finansowa** wyświetla pojedynczy wynik od 0 do 100 podsumowujący Twoją ogólną kondycję finansową w bieżącym miesiącu:

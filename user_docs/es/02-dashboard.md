@@ -33,6 +33,17 @@ Acciones disponibles:
 
 Puedes personalizar esta barra: ve a **Ajustes → Widgets del panel**, abre la sección **Acciones rápidas**, activa o desactiva cualquier acción, y arrastra los controles para reordenarlas. **Ingreso por voz** y **Escanear factura** están ocultos por defecto — actívalos allí si registras ingresos por voz o escaneando facturas.
 
+## Para ti
+
+A veces aparece una tarjeta **Para ti** en la parte superior del panel (en el ordenador, en la columna derecha). Te sugiere una función que aún no has probado y que encaja con algo que ya haces; por ejemplo, si escaneas tickets, puede señalarte la comprobación de precios del ticket.
+
+- Toca la tarjeta o **Probar** para abrir la función. Una vez abierta, la tarjeta desaparece.
+- Toca **Ahora no** para ocultar esa sugerencia durante un mes.
+- Cuando una sugerencia termina, la siguiente espera unos días, para que la tarjeta no resulte insistente.
+- Si nada encaja, no hay tarjeta.
+
+La sugerencia se calcula en tu dispositivo a partir de tus propios datos; no se envía nada a ningún sitio. Para desactivarla, ve a **Ajustes → Widgets del panel** y apaga **Para ti**.
+
 ## Salud Financiera
 
 El widget **Salud Financiera** muestra una puntuación única de 0–100 que resume tu salud financiera general del mes actual:

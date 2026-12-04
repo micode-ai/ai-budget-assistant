@@ -66,12 +66,17 @@ jest.mock('@/stores/gamificationStore', () => ({
 
 import { useIncomeStore } from '../incomeStore';
 import { api } from '@/services/api';
+import { useAccountStore } from '@/stores/accountStore';
+import { pullStampForAccount, resolveDashboardReadiness } from '@/features/dashboard/dataReadiness';
 
 const getIncomes = api.getIncomes as jest.Mock;
+const accountState = useAccountStore.getState as jest.Mock;
+const onAccount = (id: string) => accountState.mockReturnValue({ currentAccountId: id });
 
 describe('incomeStore.lastPullAt', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    onAccount('acc-1');
     // reset() is the real logout action, and it must clear this field — a new
     // user inheriting the previous one's "the server answered" evidence is
     // exactly the false positive this whole field exists to prevent.
@@ -139,5 +144,44 @@ describe('incomeStore.lastPullAt', () => {
         expect(useIncomeStore.getState().error).toBeNull();
         warn.mockRestore();
       });
+  });
+
+  // The For-you / desktop-readiness trap: account A pulled fine, the user switches to B and B's pull
+  // fails (swallowed). A's stamp must not stand in for B, or the transactions readiness reads true
+  // over B's empty store and a For-you pick is made and persisted from data that never loaded.
+  it("does not let account A's pull stamp count for account B after B's pull fails", async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    getIncomes.mockResolvedValueOnce({ data: [] });
+    await useIncomeStore.getState().loadIncomes();
+    expect(useIncomeStore.getState().lastPullAccountId).toBe('acc-1');
+
+    onAccount('acc-2');
+    getIncomes.mockRejectedValueOnce(new Error('offline'));
+    await useIncomeStore.getState().loadIncomes();
+
+    const { lastPullAt, lastPullAccountId } = useIncomeStore.getState();
+    expect(lastPullAt).toBeNull();
+    const stamp = pullStampForAccount(lastPullAt, lastPullAccountId, 'acc-2');
+    expect(stamp).toBeNull();
+    expect(
+      resolveDashboardReadiness({
+        isWeb: true,
+        expensesPullAt: 5,
+        incomesPullAt: stamp,
+        walletPullAt: null,
+        budgetsPullAt: null,
+        categoriesReady: false,
+        initialWaitElapsed: false,
+      }).transactions,
+    ).toBe(false);
+
+    // Back to A inside the 30s window: on web A's rows were wiped by B's load, so A must pull
+    // again rather than skip into a stampless, empty store.
+    onAccount('acc-1');
+    getIncomes.mockResolvedValueOnce({ data: [] });
+    await useIncomeStore.getState().loadIncomes();
+    expect(getIncomes).toHaveBeenCalledTimes(3);
+    expect(useIncomeStore.getState().lastPullAccountId).toBe('acc-1');
+    warn.mockRestore();
   });
 });

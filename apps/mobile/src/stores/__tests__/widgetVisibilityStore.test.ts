@@ -13,11 +13,19 @@ describe('widgetVisibilityStore', () => {
   });
 
   it('inserts a newly-added widget at its intended position, not the end', () => {
-    // familyFeed is WIDGET_KEYS[0]; simulate a persisted order from before it
+    // familyFeed is WIDGET_KEYS[1]; simulate a persisted order from before it
     // existed by omitting it.
     const withoutFamilyFeed = WIDGET_KEYS.filter((k) => k !== 'familyFeed');
     const out = resolveOrder(JSON.stringify(withoutFamilyFeed));
-    expect(out[0]).toBe('familyFeed');
+    expect(out[1]).toBe('familyFeed');
+    expect(out).toEqual([...WIDGET_KEYS]);
+  });
+
+  it('puts forYou first for an existing user whose stored order predates it', () => {
+    expect(WIDGET_KEYS[0]).toBe('forYou');
+    const before = WIDGET_KEYS.filter((k) => k !== 'forYou');
+    const out = resolveOrder(JSON.stringify(before));
+    expect(out[0]).toBe('forYou');
     expect(out).toEqual([...WIDGET_KEYS]);
   });
 });

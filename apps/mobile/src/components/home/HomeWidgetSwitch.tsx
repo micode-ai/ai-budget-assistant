@@ -8,6 +8,7 @@ import { MonthlyBudgetCard } from './widgets/MonthlyBudgetCard';
 import { IncomeExpensesCard } from './widgets/IncomeExpensesCard';
 import { DebtsCard } from './widgets/DebtsCard';
 import { WalletsSection } from './widgets/WalletsSection';
+import { ForYouCard } from './widgets/ForYouCard';
 
 import type { HomeWidgetContext } from './HomeWidgetContext';
 export type { HomeWidgetContext } from './HomeWidgetContext';
@@ -32,6 +33,10 @@ export function renderHomeWidget(key: WidgetKey, ctx: HomeWidgetContext) {
   const { widgetVisibility, monthlyBudgetSummary, widgetRefreshKey, currentAccountType, safeToSpendData, hasSafeToSpend } = ctx;
 
   switch (key) {
+    case 'forYou':
+      // Resolved once per dashboard; `null` when nothing is eligible, so no empty slot.
+      return widgetVisibility.forYou && ctx.forYou ? <ForYouCard key="forYou" suggestion={ctx.forYou} /> : null;
+
     case 'safeToSpend':
       // Shown as the home hero number (tap → breakdown sheet) on mobile, and
       // folded into the desktop focus column's hero (`FocusColumn`) — never a

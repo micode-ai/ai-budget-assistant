@@ -33,6 +33,17 @@ Verfügbare Aktionen:
 
 Du kannst diese Leiste anpassen: Gehe zu **Einstellungen → Dashboard-Widgets**, öffne den Bereich **Schnellaktionen**, aktiviere oder deaktiviere beliebige Aktionen und ziehe die Griffe, um sie neu anzuordnen. **Einnahme per Sprache** und **Rechnung scannen** sind standardmäßig ausgeblendet — aktiviere sie dort, wenn du Einnahmen per Sprache oder Rechnungsscan erfasst.
 
+## Für dich
+
+Manchmal erscheint oben im Dashboard (am Desktop in der rechten Spalte) eine Karte **Für dich**. Sie schlägt eine Funktion vor, die du noch nicht ausprobiert hast und die zu etwas passt, das du schon tust — wenn du zum Beispiel Belege scannst, kann sie dich auf den Belegpreis-Check hinweisen.
+
+- Tippe auf die Karte oder auf **Ausprobieren**, um die Funktion zu öffnen. Sobald du sie geöffnet hast, verschwindet die Karte.
+- Tippe auf **Nicht jetzt**, um diesen Vorschlag für einen Monat auszublenden.
+- Nach einem Vorschlag wartet der nächste ein paar Tage, damit die Karte nicht drängelt.
+- Wenn nichts passt, gibt es keine Karte.
+
+Der Vorschlag wird auf deinem Gerät aus deinen eigenen Daten ermittelt; nichts davon wird irgendwohin gesendet. Zum Abschalten öffne **Einstellungen → Dashboard-Widgets** und schalte **Für dich** aus.
+
 ## Finanzielle Gesundheit
 
 Das Widget **Finanzielle Gesundheit** zeigt eine einzelne Punktzahl von 0–100, die Ihre finanzielle Gesundheit im aktuellen Monat zusammenfasst:

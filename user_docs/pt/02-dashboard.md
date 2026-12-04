@@ -33,6 +33,17 @@ Ações disponíveis:
 
 Pode personalizar esta faixa: vá a **Definições → Widgets do painel**, abra a secção **Ações rápidas**, ative ou desative qualquer ação e arraste as pegas para as reordenar. **Receita por voz** e **Digitalizar fatura** estão ocultas por predefinição — ative-as aí se registar receitas por voz ou digitalizando faturas.
 
+## Para si
+
+Por vezes aparece um cartão **Para si** no topo do painel (no computador, na coluna da direita). Sugere uma funcionalidade que ainda não experimentou e que combina com algo que já faz — por exemplo, se digitaliza talões, pode indicar-lhe a verificação de preços do talão.
+
+- Toque no cartão ou em **Experimentar** para abrir a funcionalidade. Depois de a abrir, o cartão desaparece.
+- Toque em **Agora não** para ocultar essa sugestão durante um mês.
+- Quando uma sugestão termina, a seguinte espera alguns dias, para que o cartão nunca seja insistente.
+- Quando nada se aplica, não há cartão.
+
+A sugestão é calculada no seu dispositivo a partir dos seus próprios dados; nada é enviado para lado nenhum. Para a desligar, aceda a **Definições → Widgets do painel** e desative **Para si**.
+
 ## Pontuação de saúde financeira
 
 O widget **Pontuação de saúde financeira** mostra uma única pontuação de 0 a 100 que resume a saúde financeira global do mês em curso:

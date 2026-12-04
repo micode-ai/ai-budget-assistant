@@ -212,6 +212,17 @@ Available actions:
 
 You can customize this strip: go to **Settings → Dashboard Widgets**, open the **Quick actions** section, toggle any action on or off, and drag the handles to reorder them. **Voice Income** and **Scan Invoice** are hidden by default — turn them on there if you track income by voice or invoice scan.
 
+## For you
+
+Sometimes a **For you** card appears at the top of the Dashboard (on desktop, in the right-hand column). It suggests one feature you have not tried yet that fits something you already do — for example, if you scan receipts, it may point you to the receipt price check.
+
+- Tap the card or **Try it** to open the feature. Once you have opened it, the card goes away.
+- Tap **Not now** to hide that suggestion for a month.
+- After a suggestion ends, the next one waits a few days, so the card never nags.
+- When nothing fits, there is no card at all.
+
+The suggestion is worked out on your device from your own data; nothing about it is sent anywhere. To turn it off, go to **Settings → Dashboard Widgets** and switch off **For you**.
+
 ## Financial Health Score
 
 The **Financial Health Score** widget shows a single 0–100 score summarizing your overall financial health for the current month:

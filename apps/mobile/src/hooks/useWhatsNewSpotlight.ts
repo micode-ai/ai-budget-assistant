@@ -45,6 +45,8 @@ export function useWhatsNewSpotlight(gateOpen: boolean): {
     if (outcome.kind === 'seed-silently') {
       markSeen(outcome.entryId);
     } else if (outcome.kind === 'show') {
+      // Keeps the home "For you" card out of this session (never both at once).
+      useWhatsNewStore.getState().markShownThisSession();
       setActiveEntry(outcome.entry);
     }
   }, [gateOpen, lastSeenId, firstRunSeen, markSeen]);

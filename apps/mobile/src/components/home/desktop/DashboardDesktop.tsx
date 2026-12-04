@@ -31,6 +31,7 @@ import { TransferDialog } from '@/components/wallet/desktop/TransferDialog';
 import { ConverterDialog } from '@/components/wallet/desktop/ConverterDialog';
 import { resolveDialogAction, type DashboardDialogKind } from '@/features/dashboard/dashboardDialogs';
 import { resolveRailQuickLinks } from '@/features/dashboard/railQuickLinks';
+import { useForYouSuggestion } from '@/features/forYou/useForYouSuggestion';
 import type { ExpenseCreatePrefill } from '@/components/expenses/create/ExpenseCreateForm';
 
 /**
@@ -299,6 +300,15 @@ export function DashboardDesktop() {
     steps: setupSteps,
   });
 
+  // Once per dashboard (see `useForYouSuggestion`), gated on the transaction readiness — and only
+  // while the dashboard branch (and with it the rail that shows the card) is mounted, so no pick is
+  // made and persisted behind the loader or the first-run panel.
+  const dashboardMounted = firstRunView === 'dashboard' && !readiness.showInitialLoader;
+  const forYou = useForYouSuggestion({
+    enabled: widgetVisibility.forYou && dashboardMounted,
+    ready: readiness.transactions,
+  });
+
   const widgetCtx: HomeWidgetContext = {
     widgetVisibility,
     monthlyBudgetSummary,
@@ -324,6 +334,7 @@ export function DashboardDesktop() {
     safeToSpendData,
     hasSafeToSpend,
     readiness,
+    forYou,
   };
 
   return (

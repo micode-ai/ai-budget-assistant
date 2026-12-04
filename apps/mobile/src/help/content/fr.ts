@@ -212,6 +212,17 @@ Actions disponibles :
 
 Vous pouvez personnaliser cette barre : allez dans **Paramètres → Widgets du tableau de bord**, ouvrez la section **Actions rapides**, activez ou désactivez n'importe quelle action, et faites glisser les poignées pour les réordonner. **Revenu par voix** et **Scanner une facture** sont masqués par défaut — activez-les là si vous enregistrez vos revenus par voix ou en scannant des factures.
 
+## Pour vous
+
+Parfois, une carte **Pour vous** apparaît en haut du tableau de bord (sur ordinateur, dans la colonne de droite). Elle propose une fonction que vous n'avez pas encore essayée et qui correspond à ce que vous faites déjà — par exemple, si vous scannez des tickets, elle peut vous indiquer la vérification des prix du ticket.
+
+- Touchez la carte ou **Essayer** pour ouvrir la fonction. Une fois ouverte, la carte disparaît.
+- Touchez **Plus tard** pour masquer cette suggestion pendant un mois.
+- Après une suggestion, la suivante attend quelques jours, pour que la carte ne soit jamais insistante.
+- Quand rien ne correspond, il n'y a pas de carte.
+
+La suggestion est calculée sur votre appareil à partir de vos propres données ; rien n'est envoyé nulle part. Pour la désactiver, ouvrez **Paramètres → Widgets du tableau de bord** et désactivez **Pour vous**.
+
 ## Santé Financière
 
 Le widget **Santé Financière** affiche un score unique de 0 à 100 résumant votre santé financière globale pour le mois en cours :

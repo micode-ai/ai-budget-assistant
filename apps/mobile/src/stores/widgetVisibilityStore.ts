@@ -1,6 +1,9 @@
 import { createOrderedVisibilityStore } from './orderedVisibilityStore';
 
 export const WIDGET_KEYS = [
+  // First so existing users get it at the top (insertMissingByPosition); on desktop it is a
+  // rail widget, not a focus-column slot.
+  'forYou',
   'familyFeed',
   'safeToSpend',
   'inflationShield',

@@ -114,8 +114,59 @@ query is not a confirmed question, so the user reads and sends it themselves (sp
 widgets settings list): the top-bar search covers desktop. On the phone it is visible by default
 for new and existing users and hidden for viewers like the rest of the strip.
 
+## "For you" — one contextual suggestion on home
+
+The catalog's second half: instead of waiting for the user to look, the home screen shows at most one
+card pointing at a feature they have not tried, chosen because of something they already do. Design:
+`docs/superpowers/specs/2026-12-04-for-you-slot-design.md`.
+
+**Entry points.**
+- `apps/mobile/src/features/forYou/forYouRules.ts` — `FOR_YOU_RULES`, the ordered rule list (trigger
+  → registry feature); order is priority, first eligible wins. Copy: `forYou.rules.<ruleId>.body`.
+- `selectForYou.ts` — the pure selector (`resolveForYou`, `snoozeForYou`); `forYouGate.ts` — when a
+  pick may be made at all (`forYouActive`, `forYouSettled`, `decideForYou`);
+  `buildForYouCandidates.ts`; `openForYou.ts` — opening marks the feature visited.
+- `useForYouSuggestion.ts` — called ONCE per dashboard (`DashboardMobile`, `DashboardDesktop`), its
+  result passed down as `HomeWidgetContext.forYou`; `ForYouCard.tsx` under
+  `src/components/home/widgets/`.
+- `apps/mobile/src/stores/forYouStore.ts` — MMKV `for-you`: current rule, per-rule snooze dates, the
+  day the last suggestion ended.
+- Shared with the catalog: `useFeatureContext.ts` (`useFeatureContext`, `useFeatureUsage`) and the
+  account-keyed seed store in `featureUsageSeeding.ts`.
+
+**Cadence.** The current suggestion stays until it stops being eligible — no reshuffle. Opened or
+"Not now" (snooze `FOR_YOU_SNOOZE_DAYS`) ends it and starts a `FOR_YOU_GAP_DAYS` gap; ineligible for
+any other reason (account switch, tier, trigger false) drops it silently with no gap. The widget
+renders nothing when no rule fires — no empty card, no fallback queue.
+
+**Invariants.**
+- **Rule ids are permanent once shipped** — they key the persisted snooze map and the i18n strings.
+- **No numbers about the user in the copy** ("You scan receipts", never "12 receipts"), as for the
+  catalog.
+- **A pick is never made or persisted from a not-yet-loaded store.** Native: after the transactions
+  hydrate for this account (`hydratedAccountId`) and the debts load (`loadedAccountId`). Web: also the
+  dashboard's transactions readiness, which needs a pull stamp for the CURRENT account
+  (`pullStampForAccount`) — an account-blind `lastPullAt` let a failed pull on a newly switched
+  account count as loaded, and a condition rule got picked and stuck ahead of the data rules. Seed
+  probes must have answered (installments: plans actually loaded, not "load started"). A failed seed
+  fails open, a failed debt or plans load fails closed (no card until the next load).
+- **Pro features are never suggested to a free user** (user's decision) — the slot never leads to the
+  paywall, although the catalog shows those features with a Pro badge.
+- **Opening from the card marks the feature visited** (`openForYou`). Registry `visitRoutes` can
+  exclude the route a feature opens on (`installments` → `/debts`), so relying on the ledger alone
+  brought that card back after every tap.
+- **Not in a What's New session** (`whatsNewStore.shownThisSession`), and **no work while the widget
+  is hidden** or the desktop first-run view hides the rail.
+- **State is device-local, per signed-in user, shared across that user's accounts**, never sent,
+  reset on logout with the seed store and the debt store.
+- **Close-out is suggested once ever** — the slot is for discovery, not a monthly reminder.
+
 ## Known gaps
 
+- "For you": a financial-month anchor changed in settings can leave the close-out window stale until
+  the next day or account switch.
+- "For you": the account-blind "store already holds data" seed skip for tracked subscriptions and
+  shopping items can answer a probe from the previous account's rows.
 - `Ctrl`/`Cmd`+`K` is inert while another dialog (`aria-modal`) is open — deliberate: a pick
   navigates away, and a screen's own `Modal` would stay drawn over the next route.
 - The admin settings row is excluded from desktop search (no keywords or description; it already
@@ -136,3 +187,6 @@ for new and existing users and hidden for viewers like the rest of the strip.
 - ABA-921 — this catalog and search. Users could not find features buried in Analytics and
   Settings; a code audit plus a Fable ideation pass named the root cause "there is no index".
   Next steps: a data-driven "For you" slot, Budgets → Plan, a first-week card.
+- ABA-922 — the "For you" slot: one contextual suggestion on home, on-device rules over this
+  registry. Reviews caught picks made from stores that had not loaded (native hydration, web pull
+  failures, web account switch) — hence the readiness invariant.

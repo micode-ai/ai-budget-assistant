@@ -59,6 +59,7 @@ interface SyncableState {
   isLoading: boolean;
   error: string | null;
   lastPullAt: number | null;
+  lastPullAccountId: string | null;
 }
 
 type StoreSet = (
@@ -382,6 +383,10 @@ async function _doPullAndMerge(
       return;
     }
 
+    // The pull stamp is per account: a load for another account voids it until this account's
+    // own pull succeeds (see `incomeStore.lastPullAccountId`).
+    if (get().lastPullAccountId !== accountId) set({ lastPullAt: null, lastPullAccountId: null });
+
     // 1. Show local data immediately
     const localExpenses = await loadAllExpenses(accountId);
     if (useAccountStore.getState().currentAccountId !== accountId) return;
@@ -418,7 +423,10 @@ async function _doPullAndMerge(
     const recent =
       _lastExpensesSyncedAccountId === accountId &&
       msSinceLastSync < EXPENSES_SYNC_SKIP_WINDOW_MS;
-    if (recent && !opts?.force) return;
+    // On web the in-memory rows are the only copy, and a load for another account wiped them
+    // along with this account's stamp — so skip only while the stamp is still ours.
+    const stampIsOurs = Platform.OS !== 'web' || get().lastPullAccountId === accountId;
+    if (recent && !opts?.force && stampIsOurs) return;
 
     // 2. Sync pending local → server
     syncPendingExpenses(set, get);
@@ -797,7 +805,7 @@ async function _doPullAndMerge(
       const finalExpenses =
         merged.length > 0 ? merged : builtExpenses.filter((e) => !e.isDeleted);
 
-      set({ expenses: finalExpenses, lastPullAt: Date.now() });
+      set({ expenses: finalExpenses, lastPullAt: Date.now(), lastPullAccountId: accountId });
       setLastSyncTime(Date.now());
       _lastExpensesSyncAt = Date.now();
       _lastExpensesSyncedAccountId = accountId;

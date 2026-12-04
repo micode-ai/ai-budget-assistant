@@ -18,6 +18,8 @@ interface DebtState {
   borrowedDebts: DebtSummary[];
   isLoading: boolean;
   error: string | null;
+  /** The account the lists were last loaded for (null = not loaded / reset). */
+  loadedAccountId: string | null;
 
   loadDebts: () => Promise<void>;
   getActiveDebts: (type?: 'lent' | 'borrowed') => DebtSummary[];
@@ -32,6 +34,7 @@ export const useDebtStore = create<DebtState>()((set, get) => ({
   borrowedDebts: [],
   isLoading: false,
   error: null,
+  loadedAccountId: null,
 
   loadDebts: async () => {
     set({ isLoading: true, error: null });
@@ -135,7 +138,16 @@ export const useDebtStore = create<DebtState>()((set, get) => ({
         }),
       );
 
-      set({ lentDebts, borrowedDebts, isLoading: false });
+      // The account may have switched while the repository reads were in flight; a result for
+      // the old account must not be written under (or stamped as loaded for) the new one.
+      if (useAccountStore.getState().currentAccountId !== accountId) {
+        set({ isLoading: false });
+        return;
+      }
+      // Deliberate asymmetry with the usage-seed gate: a failed seed is marked done (fails open,
+      // the probe just reads the store), while a failed debt load leaves `loadedAccountId`
+      // unchanged (fails closed: the For-you slot stays empty until the next load/refresh).
+      set({ lentDebts, borrowedDebts, isLoading: false, loadedAccountId: accountId });
     } catch (error) {
       set({
         error: error instanceof Error ? error.message : 'Failed to load debts',
@@ -161,5 +173,5 @@ export const useDebtStore = create<DebtState>()((set, get) => ({
     get().borrowedDebts.reduce((s, d) => s + d.remainingAmount, 0),
 
   reset: () =>
-    set({ lentDebts: [], borrowedDebts: [], isLoading: false, error: null }),
+    set({ lentDebts: [], borrowedDebts: [], isLoading: false, error: null, loadedAccountId: null }),
 }));

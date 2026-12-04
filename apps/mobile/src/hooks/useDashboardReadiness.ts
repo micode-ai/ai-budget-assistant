@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
+import { useAccountStore } from '@/stores/accountStore';
 import { useBudgetStore } from '@/stores/budgetStore';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { useExpenseStore } from '@/stores/expenseStore';
@@ -8,6 +9,7 @@ import { useIncomeStore } from '@/stores/incomeStore';
 import { useWalletStore } from '@/stores/walletStore';
 import {
   isDashboardRefreshing,
+  pullStampForAccount,
   resolveDashboardReadiness,
   type DashboardReadiness,
 } from '@/features/dashboard/dataReadiness';
@@ -39,8 +41,14 @@ export interface DashboardReadinessState extends DashboardReadiness {
  * anyway.
  */
 export function useDashboardReadiness(): DashboardReadinessState {
-  const expensesPullAt = useExpenseStore((s) => s.lastPullAt);
-  const incomesPullAt = useIncomeStore((s) => s.lastPullAt);
+  // Per account: a stamp another account's pull left behind is no evidence about this one.
+  const currentAccountId = useAccountStore((s) => s.currentAccountId);
+  const expensesPullAt = useExpenseStore((s) =>
+    pullStampForAccount(s.lastPullAt, s.lastPullAccountId, currentAccountId),
+  );
+  const incomesPullAt = useIncomeStore((s) =>
+    pullStampForAccount(s.lastPullAt, s.lastPullAccountId, currentAccountId),
+  );
   const walletPullAt = useWalletStore((s) => s.lastPullAt);
   const budgetsPullAt = useBudgetStore((s) => s.lastPullAt);
   const categoriesReady = useCategoryStore((s) => s.isInitialized);

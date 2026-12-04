@@ -99,3 +99,35 @@ describe('shoppingItems probe', () => {
     expect(runUsageProbes(['shoppingItems'])).toEqual({ shoppingItems: true });
   });
 });
+
+describe('multiCurrencyExpenses and recurringExpenses', () => {
+  const exp = (o: Record<string, unknown>) => ({ id: 'x', isDeleted: false, currencyCode: 'PLN', ...o }) as never;
+
+  it('multiCurrencyExpenses is true for live PLN and EUR expenses', () => {
+    useExpenseStore.setState({ expenses: [exp({ currencyCode: 'PLN' }), exp({ currencyCode: 'EUR' })] });
+    expect(runUsageProbes(['multiCurrencyExpenses']).multiCurrencyExpenses).toBe(true);
+  });
+  it('multiCurrencyExpenses is false for a single currency', () => {
+    useExpenseStore.setState({ expenses: [exp({}), exp({})] });
+    expect(runUsageProbes(['multiCurrencyExpenses']).multiCurrencyExpenses).toBe(false);
+  });
+  it('multiCurrencyExpenses ignores a deleted second currency', () => {
+    useExpenseStore.setState({ expenses: [exp({}), exp({ currencyCode: 'EUR', isDeleted: true })] });
+    expect(runUsageProbes(['multiCurrencyExpenses']).multiCurrencyExpenses).toBe(false);
+  });
+  it('multiCurrencyExpenses is false with no expenses', () => {
+    expect(runUsageProbes(['multiCurrencyExpenses']).multiCurrencyExpenses).toBe(false);
+  });
+  it('recurringExpenses is true for a live row with a recurringId', () => {
+    useExpenseStore.setState({ expenses: [exp({ recurringId: 'r1' })] });
+    expect(runUsageProbes(['recurringExpenses']).recurringExpenses).toBe(true);
+  });
+  it('recurringExpenses ignores deleted and empty recurringIds', () => {
+    useExpenseStore.setState({ expenses: [exp({ recurringId: 'r1', isDeleted: true }), exp({ recurringId: '' }), exp({})] });
+    expect(runUsageProbes(['recurringExpenses']).recurringExpenses).toBe(false);
+  });
+  it('recurringExpenses is false with none', () => {
+    useExpenseStore.setState({ expenses: [exp({})] });
+    expect(runUsageProbes(['recurringExpenses']).recurringExpenses).toBe(false);
+  });
+});
