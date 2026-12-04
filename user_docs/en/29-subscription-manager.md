@@ -19,7 +19,7 @@ Each subscription stores:
 ## Adding a Subscription
 
 **Manually:**
-1. Go to **Settings → Subscriptions** (or tap the Subscriptions link on the home screen)
+1. Go to **Plan → Subscriptions** (or tap the Subscriptions link on the home screen)
 2. Tap the **+** button
 3. Fill in the name, amount, billing cycle, and next renewal date
 4. Tap **Save**

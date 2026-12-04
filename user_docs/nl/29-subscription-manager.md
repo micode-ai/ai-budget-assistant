@@ -19,7 +19,7 @@ Elk abonnement bevat:
 ## Een abonnement toevoegen
 
 **Handmatig:**
-1. Ga naar **Instellingen → Abonnementen** (of tik op de link 'Abonnementen' op het startscherm)
+1. Ga naar **Plan → Abonnementen** (of tik op de link 'Abonnementen' op het startscherm)
 2. Tik op de knop **+**
 3. Vul naam, bedrag, factuurcyclus en volgende verlengingsdatum in
 4. Tik op **Opslaan**

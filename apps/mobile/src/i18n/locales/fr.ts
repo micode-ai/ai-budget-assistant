@@ -49,7 +49,7 @@ export default {
   nav: {
     dashboard: 'Tableau de bord',
     expenses: 'Transactions',
-    budgets: 'Budget',
+    plan: 'Plan',
     analytics: 'Analyses',
     aiChat: 'Chat IA',
     newExpense: 'Nouvelle dépense',
@@ -5008,6 +5008,36 @@ export default {
         description: "Invitez des amis et gagnez des récompenses",
         keywords: "parrainage, inviter des amis, récompense, mois gratuit, code promo",
       },
+    },
+  },
+  plan: {
+    allBudgets: 'Tous les budgets',
+    sections: {
+      budgets: "Budgets",
+      goals: "Objectifs",
+      debts: "Dettes et échéanciers",
+      subscriptions: "Abonnements",
+      wishlist: "Liste d’envies",
+      closeOut: "Clôturer le mois",
+      tools: "Outils",
+    },
+    seeAll: "Tout voir",
+    retry: "Échec du chargement. Touchez pour réessayer",
+    empty: {
+      budgets: "Créez votre premier budget",
+      goals: "Fixez votre premier objectif",
+      debts: "Suivez une dette ou un paiement échelonné",
+      subscriptions: "Ajoutez un abonnement pour voir ses renouvellements",
+      wishlist: "Notez un achat que vous voulez faire plus tard",
+    },
+    debts: {
+      owedToYou: "On vous doit",
+      youOwe: "Vous devez",
+      next: "Prochain paiement",
+    },
+    closeOut: {
+      body: "Faites le bilan du mois et préparez le suivant",
+      now: "Le mois se termine — clôturez-le maintenant",
     },
   },
 } as const;

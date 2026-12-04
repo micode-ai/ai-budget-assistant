@@ -1,6 +1,6 @@
 import { View, Text, FlatList, TouchableOpacity, RefreshControl, ActivityIndicator } from 'react-native';
 import { router } from 'expo-router';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
@@ -14,6 +14,8 @@ export function BudgetsMobile() {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
+  // A stack screen (All budgets), not a tab: no tab bar clears the system nav bar for us.
+  const insets = useSafeAreaInsets();
 
   const {
     refreshing,
@@ -132,7 +134,7 @@ export function BudgetsMobile() {
         data={visibleBudgets}
         renderItem={renderBudgetItem}
         keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.listContent}
+        contentContainerStyle={[styles.listContent, { paddingBottom: 100 + insets.bottom }]}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }
@@ -143,7 +145,7 @@ export function BudgetsMobile() {
       {/* Floating Action Button (hidden for viewers) */}
       {canEdit && (
         <TouchableOpacity
-          style={styles.fab}
+          style={[styles.fab, { bottom: theme.spacing[5] + insets.bottom }]}
           onPress={() => router.push('/budget/new')}
         >
           <Ionicons name="add" size={28} color={theme.colors.textInverse} />

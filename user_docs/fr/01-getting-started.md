@@ -81,7 +81,7 @@ Apres votre premiere connexion, vous verrez l'ecran **Bienvenue** :
 1. Votre compte **Personnel** est cree automatiquement
 2. Allez dans **Parametres** pour personnaliser votre profil, fuseau horaire et apparence
 3. Ajoutez votre premiere depense depuis le **Tableau de bord** en utilisant les boutons d'actions rapides
-4. Configurez un budget mensuel dans l'onglet **Budgets**
+4. Configurez un budget mensuel dans l'onglet **Plan** (section Budgets)
 
 ## Apercu de la navigation
 
@@ -91,7 +91,7 @@ L'application comporte 5 onglets principaux en bas de l'ecran :
 |---|---|
 | **Tableau de bord** | Apercu rapide, etat du budget, actions rapides |
 | **Transactions** | Consulter et gerer les depenses et revenus |
-| **Budgets** | Creer et suivre les limites de depenses |
+| **Plan** | Budgets, objectifs, dettes, abonnements et clôture du mois |
 | **Analyses** | Graphiques, aperçus et analyse des depenses |
 | **Chat IA** | Poser des questions sur vos finances |
 

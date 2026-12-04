@@ -10,7 +10,7 @@ Les paramètres sont regroupés en sections intitulées. Appuyez sur une ligne p
 
 | Section | Contenu |
 |---|---|
-| **Mes outils** | Portefeuille, Abonnements, Liste de courses, Demandes d'achat, Groupes |
+| **Mes outils** | Portefeuille, Liste de courses, Demandes d'achat, Groupes |
 | **Compte** | Profil, comptes, votre plan, sécurité et chiffrement |
 | **Personnaliser** | Apparence et langue, widgets du tableau de bord et actions rapides, notifications, préférences IA |
 | **Saisie et connexions** | Importer des transactions, bots de chat, reçus par e-mail, applications connectées |

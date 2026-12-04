@@ -54,6 +54,10 @@ interface UserSubscriptionState {
   subscriptions: UserSubscription[];
   isLoading: boolean;
   error: string | null;
+  /** The account `subscriptions` was last successfully loaded for (null = not loaded / reset). */
+  loadedAccountId: string | null;
+  /** The account `error` belongs to (null = no error). */
+  errorAccountId: string | null;
 
   loadSubscriptions: () => Promise<void>;
   createSubscription: (dto: CreateInput) => Promise<UserSubscription>;
@@ -61,22 +65,37 @@ interface UserSubscriptionState {
   deleteSubscription: (id: string) => Promise<void>;
   getTotalMonthlyEquivalent: () => number;
   getActiveCount: () => number;
+  reset: () => void;
 }
+
+let loadSeq = 0;
 
 export const useUserSubscriptionStore = create<UserSubscriptionState>((set, get) => ({
   subscriptions: [],
   isLoading: false,
   error: null,
+  loadedAccountId: null,
+  errorAccountId: null,
 
   async loadSubscriptions() {
-    set({ isLoading: true, error: null });
+    const accountId = useAccountStore.getState().currentAccountId;
+    const seq = ++loadSeq;
+    set({ isLoading: true, error: null, errorAccountId: null });
     try {
       const subscriptions = await api.list();
-      set({ subscriptions, isLoading: false });
-      const accountId = useAccountStore.getState().currentAccountId;
+      // The account changed mid-load: drop the result (and its cache write) entirely.
+      if (useAccountStore.getState().currentAccountId !== accountId) {
+        if (seq === loadSeq) set({ isLoading: false });
+        return;
+      }
+      set({ subscriptions, isLoading: false, loadedAccountId: accountId });
       if (accountId) writeCachedSubscriptions(accountId, subscriptions);
     } catch (e) {
-      set({ isLoading: false, error: e instanceof Error ? e.message : 'Failed to load subscriptions' });
+      if (useAccountStore.getState().currentAccountId !== accountId) {
+        if (seq === loadSeq) set({ isLoading: false });
+        return;
+      }
+      set({ isLoading: false, errorAccountId: accountId, error: e instanceof Error ? e.message : 'Failed to load subscriptions' });
     }
   },
 
@@ -106,5 +125,9 @@ export const useUserSubscriptionStore = create<UserSubscriptionState>((set, get)
 
   getActiveCount() {
     return get().subscriptions.filter((s) => s.isActive).length;
+  },
+
+  reset() {
+    set({ subscriptions: [], isLoading: false, error: null, loadedAccountId: null, errorAccountId: null });
   },
 }));

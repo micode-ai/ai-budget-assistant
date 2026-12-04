@@ -19,6 +19,7 @@ import { useSafeToSpend } from '@/features/insights/useSafeToSpend';
 import { useFinancialMonth } from '@/hooks/useFinancialMonth';
 import { recomputeExpenseTotals } from '@/stores/expenseStore';
 import { recomputeIncomeTotals } from '@/stores/incomeStore';
+import { pullStampForAccount } from '@/features/dashboard/dataReadiness';
 
 /**
  * Owns all Zustand store subscriptions + derived data + effects for the home
@@ -133,7 +134,8 @@ export function useHomeScreenData() {
       // focus for that user would be a request per visit forever. Read through
       // `.getState()` so this effect keeps its current dependencies and does
       // not re-fire on unrelated store writes.
-      if (useBudgetStore.getState().lastPullAt === null) {
+      const budgetState = useBudgetStore.getState();
+      if (pullStampForAccount(budgetState.lastPullAt, budgetState.lastPullAccountId, currentAccountId) === null) {
         void useBudgetStore.getState().loadBudgets();
       }
       if (useWalletStore.getState().lastPullAt === null) {

@@ -238,7 +238,7 @@ interface ProjectedBudget {
  * one of three rows forever.
  *
  * Sorted by `percentageUsed` descending, the same key `groupBudgets` uses on
- * the budgets tab. One sort key covers both states for free: an exceeded
+ * the All budgets screen. One sort key covers both states for free: an exceeded
  * budget is over 100% by definition (`spent > amount`), so it always outranks
  * a merely projected one without a second comparison to keep in step. Sorting
  * matters here precisely because of the cap — unordered, an already-blown

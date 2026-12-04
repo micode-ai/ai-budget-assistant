@@ -8,9 +8,23 @@ Budgetten helpen je je uitgaven te beheersen door limieten in te stellen voor sp
 
 ![Budgetdetails met categorieverdeling](../img/budgets.jpg)
 
+## Het tabblad Plan
+
+Het derde tabblad onderaan het scherm is **Plan**. Het bundelt alles waarmee je plant in korte onderdelen, elk met een **+** om iets toe te voegen en **Alles bekijken** om de volledige lijst te openen:
+
+- **Budgetten** — je budgetten in één oogopslag; **Alles bekijken** opent **Alle budgetten**, de lijst die hieronder wordt beschreven
+- **Doelen** — je spaardoelen
+- **Schulden en termijnen** — wat je verschuldigd bent en wat je tegoed hebt, met de eerstvolgende betaling
+- **Abonnementen** — je terugkerende betalingen en hun eerstvolgende verlengingen
+- **Verlanglijst** — dingen die je later wilt kopen
+- **Maand afsluiten** — blik terug op de maand en bereid de volgende voor
+- **Hulpmiddelen** — de overige planningshulpmiddelen
+
+Een onderdeel zonder inhoud nodigt je uit het eerste item toe te voegen. Kan een onderdeel niet worden geladen, tik er dan op om het opnieuw te proberen. Heb je voor een rekening alleen leesrechten, dan zijn de **+**-knoppen verborgen. Op een computer worden de onderdelen als bord weergegeven.
+
 ## Budgetlijst
 
-Het tabblad **Budgetten** toont al je actieve budgetten:
+Het scherm **Alle budgetten** (**Plan → Budgetten → Alles bekijken**) toont al je actieve budgetten:
 
 - **Budgetnaam** en periode (Dagelijks, Wekelijks, Maandelijks, Jaarlijks, Aangepast)
 - **Voortgangsbalk** — visuele indicator van uitgaven versus limiet
@@ -26,7 +40,7 @@ Het tabblad **Budgetten** toont al je actieve budgetten:
 
 ### Stap voor stap
 
-1. Tik op **Budget maken** op het tabblad Budgetten (of de **+**-knop)
+1. Tik op **Budget maken** bij **Alle budgetten** (of de **+**-knop, of de **+** in het onderdeel Budgetten van het tabblad Plan)
 2. Voer een **Budgetnaam** in (bijv. "Maandelijkse boodschappen") — optioneel: laat je het leeg, dan krijgt het budget de naam van zijn categorie of van zijn periode („Maandbudget”)
 3. Selecteer de **Valuta**
 4. Kies een **Budgetmodus**:

@@ -81,7 +81,7 @@ Appuyez sur le widget pour ouvrir l'ecran complet des **Succes**, ou vous pouvez
 - Affiche vos depenses actuelles par rapport a votre budget mensuel (par ex. **2 846,83 zl sur 20 000,00 zl**)
 - Barre de progression avec code couleur : vert (sous controle), jaune (approche de la limite), rouge/orange (proche ou au-dela du budget)
 - Affiche le **pourcentage utilise** (par ex. 86 % utilise)
-- Appuyez sur la carte pour acceder a l'onglet **Budgets** pour plus de details
+- Appuyez sur la carte pour accéder à l'onglet **Plan** pour plus de détails
 
 > **Note :** Si aucun budget mensuel n'est defini, vous verrez une indication pour en creer un.
 

@@ -33,6 +33,7 @@ import {
 import { alertAction, buildMarkRecurringUpdate } from '@/features/dashboard/attentionActions';
 import { resolveAttentionEnrichment } from '@/features/dashboard/attentionEnrichment';
 import { fontFamilies } from '@/theme/typography';
+import { ALL_BUDGETS_ROUTE } from '@/features/plan/planRoutes';
 
 /**
  * Below this MEASURED panel width a row's action buttons drop under its text
@@ -115,7 +116,7 @@ interface Props {
  * | `possible_merge` | no | a two-expense merge is a real screen with real choices |
  * | Purchase requests | no | voting needs the full context |
  * | Renewal | no | `/subscriptions` |
- * | Budget | no | the Budgets tab, which HAS a desktop treatment |
+ * | Budget | no | the All budgets screen (from Plan), which HAS a desktop treatment |
  *
  * Every one of the four in-place resolutions HOSTS an existing component or
  * store action; none reimplements one. `ExpenseDialog` in particular is the
@@ -371,7 +372,7 @@ export function AttentionPanel({ canEdit }: Props) {
                           })
                         : '',
                     })}
-                    onPress={() => router.push('/(tabs)/budgets')}
+                    onPress={() => router.push(ALL_BUDGETS_ROUTE)}
                     stacked={stacked}
                   />
                 );

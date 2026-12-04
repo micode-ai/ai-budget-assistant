@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import type { CloseOutChecklist, CloseOutStepKey } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { api } from '@/services/api';
+import { ALL_BUDGETS_ROUTE } from '@/features/plan/planRoutes';
 
 /** Where each step is fixed. Existing screens only; the checklist adds no fixing UI of its own. */
 const STEP_ROUTE: Record<CloseOutStepKey, string> = {
@@ -15,8 +16,8 @@ const STEP_ROUTE: Record<CloseOutStepKey, string> = {
   recurring_missing: '/(tabs)/expenses',
 };
 
-/** The budget period summary lives on the budgets tab. */
-const RETROSPECTIVE_ROUTE = '/(tabs)/budgets';
+/** The budget period summary lives on All budgets. */
+const RETROSPECTIVE_ROUTE = ALL_BUDGETS_ROUTE;
 
 export default function CloseOutScreen() {
   const { t } = useTranslation();

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { api } from '@/services/api';
+import { useAccountStore } from './accountStore';
 import type { SavingsGoal, GoalPlan, GoalContribution } from '@budget/shared-types';
 
 interface GoalProgressData {
@@ -16,6 +17,10 @@ interface GoalState {
   contributions: Record<string, GoalContribution[]>;
   isLoading: boolean;
   error: string | null;
+  /** The account `goals` was last successfully loaded for (null = not loaded / reset). */
+  loadedAccountId: string | null;
+  /** The account `error` belongs to (null = no error), so a screen can show a retry only for the current account. */
+  errorAccountId: string | null;
 
   loadGoals: () => Promise<void>;
   createGoal: (dto: { name: string; targetAmount: number; currencyCode: string; deadline: string }) => Promise<{ goal: SavingsGoal; plan: GoalPlan }>;
@@ -27,20 +32,36 @@ interface GoalState {
   reset: () => void;
 }
 
+let loadSeq = 0;
+
 export const useGoalStore = create<GoalState>()((set) => ({
   goals: [],
   contributions: {},
   isLoading: false,
   error: null,
+  loadedAccountId: null,
+  errorAccountId: null,
 
   loadGoals: async () => {
-    set({ isLoading: true, error: null });
+    const accountId = useAccountStore.getState().currentAccountId;
+    const seq = ++loadSeq;
+    set({ isLoading: true, error: null, errorAccountId: null });
     try {
       const goals = await api.getGoals();
-      set({ goals, isLoading: false });
+      // The account changed mid-load: these goals belong to the previous one. Drop them entirely.
+      if (useAccountStore.getState().currentAccountId !== accountId) {
+        if (seq === loadSeq) set({ isLoading: false });
+        return;
+      }
+      set({ goals, isLoading: false, loadedAccountId: accountId });
     } catch (err) {
+      if (useAccountStore.getState().currentAccountId !== accountId) {
+        if (seq === loadSeq) set({ isLoading: false });
+        return;
+      }
       set({
         isLoading: false,
+        errorAccountId: accountId,
         error: err instanceof Error ? err.message : 'Failed to load goals',
       });
     }
@@ -123,6 +144,6 @@ export const useGoalStore = create<GoalState>()((set) => ({
   },
 
   reset: () => {
-    set({ goals: [], contributions: {}, isLoading: false, error: null });
+    set({ goals: [], contributions: {}, isLoading: false, error: null, loadedAccountId: null, errorAccountId: null });
   },
 }));

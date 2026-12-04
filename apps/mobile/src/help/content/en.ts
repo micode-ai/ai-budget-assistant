@@ -146,7 +146,7 @@ After your first login, you'll see the **Welcome** screen:
 1. Your **Personal** account is created automatically
 2. Go to **Settings** to customize your profile, timezone, and appearance
 3. Add your first expense from the **Dashboard** using the quick action buttons
-4. Set up a monthly budget in the **Budgets** tab
+4. Set up a monthly budget in the **Plan** tab (Budgets section)
 
 ## Navigation Overview
 
@@ -156,7 +156,7 @@ The app has 5 main tabs at the bottom of the screen:
 |---|---|
 | **Dashboard** | Quick overview, budget status, quick actions |
 | **Transactions** | View and manage expenses and income |
-| **Budgets** | Create and track spending limits |
+| **Plan** | Budgets, goals, debts, subscriptions and closing the month |
 | **Analytics** | Charts, insights, and spending analysis |
 | **AI Chat** | Ask questions about your finances |
 
@@ -260,7 +260,7 @@ Tap this card to open the full **Achievements** screen with all badges, streak d
 - Shows your current spending against your monthly budget (e.g., **2 846,83 zl of 20 000,00 zl**)
 - Color-coded progress bar: green (under control), yellow (approaching limit), red/orange (near or over budget)
 - Displays **percentage used** (e.g., 86% used)
-- Tap the card to navigate to the **Budgets** tab for details
+- Tap the card to navigate to the **Plan** tab for details
 
 > **Note:** If no monthly budget is set, you'll see a hint to create one.
 
@@ -920,9 +920,23 @@ Budgets help you control your spending by setting limits for specific time perio
 
 ![Budget details with category breakdown]({{IMG:budgets.jpg}})
 
+## The Plan tab
+
+The third tab at the bottom of the screen is **Plan**. It gathers everything you plan with into short sections, each with a **+** to add something and **See all** to open the full list:
+
+- **Budgets** — your budgets at a glance; **See all** opens **All budgets**, the list described below
+- **Goals** — your savings goals
+- **Debts & instalments** — what you owe and what is owed to you, with the next payment
+- **Subscriptions** — your recurring charges and their next renewals
+- **Wishlist** — things you want to buy later
+- **Close the month** — review the month and get ready for the next one
+- **Tools** — the other planning tools
+
+A section with nothing in it yet invites you to add the first item. If a section cannot be loaded, tap it to try again. If you only have viewing access to an account, the **+** buttons are hidden. On a computer the sections are laid out as a board.
+
 ## Budget List
 
-The **Budgets** tab shows all your active budgets:
+**All budgets** (**Plan → Budgets → See all**) shows all your active budgets:
 
 - **Budget name** and period (Daily, Weekly, Monthly, Yearly, Custom)
 - **Progress bar** — visual indicator of spending vs. limit
@@ -938,7 +952,7 @@ The **Budgets** tab shows all your active budgets:
 
 ### Step-by-step
 
-1. Tap **Create Budget** on the Budgets tab (or the **+** button)
+1. Tap **Create Budget** on **All budgets** (or the **+** button, or the **+** in the Budgets section of the Plan tab)
 2. Enter a **Budget Name** (e.g., "Monthly Groceries") — optional: left empty, the budget is named after its category, or after its period ("Monthly Budget")
 3. Select the **Currency**
 4. Choose a **Budget Mode**:
@@ -2107,7 +2121,7 @@ Settings are grouped into labelled sections. Tap any row to open its screen:
 
 | Section | What's inside |
 |---|---|
-| **My tools** | Wallet, Subscriptions, Shopping list, Purchase requests, Groups |
+| **My tools** | Wallet, Shopping list, Purchase requests, Groups |
 | **Account** | Profile, accounts, your plan, security and encryption |
 | **Personalise** | Appearance and language, dashboard widgets and quick actions, notifications, AI preferences |
 | **Capture & connect** | Bank import, chat bots, e-mail receipts, connected apps |
@@ -4324,7 +4338,7 @@ Each subscription stores:
 ## Adding a Subscription
 
 **Manually:**
-1. Go to **Settings → Subscriptions** (or tap the Subscriptions link on the home screen)
+1. Go to **Plan → Subscriptions** (or tap the Subscriptions link on the home screen)
 2. Tap the **+** button
 3. Fill in the name, amount, billing cycle, and next renewal date
 4. Tap **Save**
@@ -4426,7 +4440,7 @@ Below about 1024 pixels wide — which includes most tablets held upright — th
 On a wide window, Settings keeps the whole list down the left side, and the one you pick opens beside it instead of replacing the page — so you can move between Profile, Notifications, Categories and the rest without going back each time.
 
 - The address bar follows your choice, so you can **bookmark a settings page** or reload it and land back where you were.
-- A few rows still open as a full page, because they are places to work rather than switches: **Wallet**, **Shopping list**, **Purchase requests**, **Subscriptions** and **Import**.
+- A few rows still open as a full page, because they are places to work rather than switches: **Wallet**, **Shopping list**, **Purchase requests** and **Import**.
 - Opening one account from Manage accounts, or one project from Projects, also opens a full page — with its own edit and delete buttons in the title bar, and a back arrow that brings you back to the list with the same row still highlighted.
 - **Signing out** lives on the Settings page itself with nothing selected; the gear in the top bar takes you back there.
 

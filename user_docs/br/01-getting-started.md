@@ -81,7 +81,7 @@ Depois do primeiro login, você verá a tela de **Boas-vindas**:
 1. Sua conta **Pessoal** é criada automaticamente
 2. Vá em **Configurações** para personalizar seu perfil, fuso horário e aparência
 3. Adicione sua primeira despesa pelo **Painel** usando os botões de ações rápidas
-4. Configure um orçamento mensal na aba **Orçamento**
+4. Configure um orçamento mensal na aba **Plano** (seção Orçamentos)
 
 ## Visão geral da navegação
 
@@ -91,7 +91,7 @@ O app tem 5 abas principais na parte de baixo da tela:
 |---|---|
 | **Painel** | Visão geral rápida, status do orçamento, ações rápidas |
 | **Transações** | Ver e gerenciar despesas e receitas |
-| **Orçamento** | Criar e acompanhar limites de gastos |
+| **Plano** | Orçamentos, metas, dívidas e parcelamentos, assinaturas e fechamento do mês |
 | **Análises** | Gráficos, insights e análise de gastos |
 | **Chat IA** | Fazer perguntas sobre suas finanças |
 

@@ -49,7 +49,7 @@ Onder ongeveer 1024 pixels breed — dat geldt ook voor de meeste tablets die je
 In een breed venster houden de Instellingen de hele lijst aan de linkerkant, en het onderdeel dat je kiest opent ernaast in plaats van de pagina te vervangen — zo ga je van Profiel naar Meldingen, Categorieën en de rest zonder telkens terug te gaan.
 
 - De adresbalk volgt je keuze, dus je kunt **een instellingenpagina als bladwijzer opslaan** of hem herladen en precies weer uitkomen waar je was.
-- Een paar rijen openen nog wel als volledige pagina, omdat het werkplekken zijn en geen schakelaars: **Portemonnee**, **Boodschappenlijst**, **Aankoopverzoeken**, **Abonnementen** en **Importeren**.
+- Een paar rijen openen nog wel als volledige pagina, omdat het werkplekken zijn en geen schakelaars: **Portemonnee**, **Boodschappenlijst**, **Aankoopverzoeken** en **Importeren**.
 - Eén rekening openen vanuit Rekeningen beheren, of één project vanuit Projecten, opent ook een volledige pagina — met eigen knoppen voor bewerken en verwijderen in de titelbalk, en een terugpijl die je terugbrengt naar de lijst met dezelfde rij nog gemarkeerd.
 - **Uitloggen** staat op de Instellingenpagina zelf, met niets geselecteerd; het tandwiel in de bovenbalk brengt je daar terug.
 

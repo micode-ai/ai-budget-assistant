@@ -20,7 +20,7 @@ the right pane, both inside one page scroll. Native and narrow web are untouched
 ## Key concepts
 
 **Settings is drawn in labelled groups, the same on phone and desktop (ABA-920).** Order: My tools
-(wallet, subscriptions, shopping list, purchase requests, groups) · Account · Personalise · Capture &
+(wallet, shopping list, purchase requests, groups) · Account · Personalise · Capture &
 connect · Data · Help (help center, support, what's new, about) · Share — plus a desktop-only Admin
 group for admins. `groupInOrder` keeps item order and omits an empty group, so a group whose rows are
 all flag-gated or admin-only never draws an orphan header. Pane and link rows mix inside a group; the
@@ -31,8 +31,9 @@ badge, the support dot and the share action by row key.
 **The registry decides what a row is.** Each entry is either a `pane` (`width: 'form'` = a 720px
 left-aligned cap, or `'full'` for a list) or a `link` that navigates out of the shell. The rule:
 *if it changes how the app behaves for you it is a pane; if it is a place you work it is a link.*
-Four destinations stay links permanently — wallet, shopping list, purchase requests, subscriptions —
-because settings is their only entry point and they can never be dropped.
+Three destinations stay links permanently — wallet, shopping list, purchase requests — because
+settings is their only entry point and they can never be dropped. (Subscriptions used to be a
+fourth; it left settings in ABA-923 and is reached from the Plan tab, see [plan-tab](plan-tab.md).)
 
 **`SettingsRoute.web.tsx` is a real no-op split, not a re-export.** Below 1024 it early-returns the
 same frame as the native file, so Metro's native graph never reaches the shell, the registry or the
@@ -92,7 +93,7 @@ phone row except the reference-data screens (phone reaches them through the Refe
 clipped but untappable. `SheetDialog` owns that inset for the sheets it wraps.
 
 **Groups is a permanent link (ABA-646).** `SETTINGS_ENTRIES` has a `link` entry `groups`
-(`groups.title`, `/groups`) after `subscriptions`, so a user who hid the `groups` quick action still has
+(`groups.title`, `/groups`) after the wallet/shopping/purchase-request links, so a user who hid the `groups` quick action still has
 a door. Groups are not account-scoped, so the entry carries no gating. Since ABA-920 the phone has a
 Groups row too, in My tools.
 

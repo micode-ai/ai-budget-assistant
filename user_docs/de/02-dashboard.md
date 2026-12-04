@@ -81,7 +81,7 @@ Tippe auf das Widget, um den vollstandigen **Erfolge**-Bildschirm zu offnen, wo 
 - Zeigt deine aktuellen Ausgaben im Verhaltnis zu deinem Monatsbudget (z.B. **2 846,83 zl von 20 000,00 zl**)
 - Farbcodierter Fortschrittsbalken: grun (unter Kontrolle), gelb (Limit nahert sich), rot/orange (nahe am oder uber dem Budget)
 - Zeigt den **verbrauchten Prozentsatz** an (z.B. 86% verbraucht)
-- Tippe auf die Karte, um zum **Budgets**-Tab zu navigieren
+- Tippe auf die Karte, um zum **Plan**-Tab zu navigieren
 
 > **Hinweis:** Wenn kein Monatsbudget festgelegt ist, siehst du einen Hinweis, eines zu erstellen.
 

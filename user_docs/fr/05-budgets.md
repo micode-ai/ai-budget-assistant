@@ -8,9 +8,23 @@ Les budgets vous aident à contrôler vos dépenses en définissant des limites 
 
 ![Détails du budget avec répartition par catégorie](../img/budgets.jpg)
 
+## L'onglet Plan
+
+Le troisième onglet en bas de l'écran est **Plan**. Il rassemble tout ce que vous planifiez en courtes sections, chacune avec un **+** pour ajouter un élément et **Tout voir** pour ouvrir la liste complète :
+
+- **Budgets** — vos budgets en un coup d'œil ; **Tout voir** ouvre **Tous les budgets**, la liste décrite plus bas
+- **Objectifs** — vos objectifs d'épargne
+- **Dettes et échéanciers** — ce que vous devez et ce qu'on vous doit, avec le prochain paiement
+- **Abonnements** — vos paiements récurrents et leurs prochains renouvellements
+- **Liste d’envies** — ce que vous voulez acheter plus tard
+- **Clôturer le mois** — faites le point sur le mois et préparez le suivant
+- **Outils** — les autres outils de planification
+
+Une section encore vide vous invite à ajouter le premier élément. Si une section ne se charge pas, touchez-la pour réessayer. Si vous n'avez qu'un accès en lecture à un compte, les boutons **+** sont masqués. Sur ordinateur, les sections sont disposées en tableau.
+
 ## Liste des budgets
 
-L'onglet **Budgets** affiche tous vos budgets actifs :
+L'écran **Tous les budgets** (**Plan → Budgets → Tout voir**) affiche tous vos budgets actifs :
 
 - **Nom du budget** et période (Quotidien, Hebdomadaire, Mensuel, Annuel, Personnalisé)
 - **Barre de progression** — indicateur visuel des dépenses par rapport à la limite
@@ -26,7 +40,7 @@ L'onglet **Budgets** affiche tous vos budgets actifs :
 
 ### Étape par étape
 
-1. Appuyez sur **Créer un budget** dans l'onglet Budgets (ou le bouton **+**)
+1. Appuyez sur **Créer un budget** dans **Tous les budgets** (ou le bouton **+**, ou le **+** de la section Budgets de l'onglet Plan)
 2. Entrez un **Nom de budget** (par ex. "Courses mensuelles") — facultatif : laissé vide, le budget prend le nom de sa catégorie ou de sa période (« Budget mensuel »)
 3. Sélectionnez la **Devise**
 4. Choisissez un **Mode de budget** :

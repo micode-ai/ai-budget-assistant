@@ -3,8 +3,8 @@ import { useBudgetStore } from '@/stores/budgetStore';
 import { useAccountStore } from '@/stores/accountStore';
 
 /**
- * Owns the budgets tab's store subscriptions, effects and handlers (formerly
- * `app/(tabs)/budgets.tsx`'s inline body). Pure data/logic layer — no
+ * Owns the All budgets screen's store subscriptions, effects and handlers
+ * (formerly the budgets tab route's inline body). Pure data/logic layer — no
  * theme/JSX-producing render helpers (those stay in `BudgetsMobile`),
  * mirroring `useAnalyticsScreenData.ts`'s same split. Extracted so a desktop
  * view can share the same derived data instead of duplicating it.

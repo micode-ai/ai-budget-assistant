@@ -8,9 +8,23 @@ Os orçamentos ajudam a controlar os gastos, definindo limites para períodos de
 
 ![Detalhes do orçamento com repartição por categoria](../img/budgets.jpg)
 
+## O separador Plano
+
+O terceiro separador na parte inferior do ecrã é o **Plano**. Reúne tudo o que planeia em secções curtas, cada uma com um **+** para adicionar algo e **Ver tudo** para abrir a lista completa:
+
+- **Orçamentos** — os seus orçamentos num relance; **Ver tudo** abre **Todos os orçamentos**, a lista descrita mais abaixo
+- **Objetivos** — os seus objetivos de poupança
+- **Dívidas e prestações** — o que deve e o que lhe devem, com o próximo pagamento
+- **Subscrições** — os seus pagamentos recorrentes e as próximas renovações
+- **Lista de desejos** — coisas que quer comprar mais tarde
+- **Fechar o mês** — reveja o mês e prepare o seguinte
+- **Ferramentas** — as restantes ferramentas de planeamento
+
+Uma secção ainda vazia convida-o a adicionar o primeiro item. Se uma secção não puder ser carregada, toque nela para tentar novamente. Se tiver apenas acesso de leitura a uma conta, os botões **+** ficam ocultos. Num computador, as secções são apresentadas como um quadro.
+
 ## Lista de orçamentos
 
-O separador **Orçamento** mostra todos os seus orçamentos ativos:
+O ecrã **Todos os orçamentos** (**Plano → Orçamentos → Ver tudo**) mostra todos os seus orçamentos ativos:
 
 - **Nome do orçamento** e período (Diário, Semanal, Mensal, Anual, Personalizado)
 - **Barra de progresso** — indicador visual dos gastos face ao limite
@@ -26,7 +40,7 @@ O separador **Orçamento** mostra todos os seus orçamentos ativos:
 
 ### Passo a passo
 
-1. Toque em **Criar orçamento** no separador Orçamento (ou no botão **+**)
+1. Toque em **Criar orçamento** em **Todos os orçamentos** (ou no botão **+**, ou no **+** da secção Orçamentos do separador Plano)
 2. Escreva o **Nome do orçamento** (por exemplo, «Supermercado mensal») — é opcional: se o deixar em branco, o orçamento fica com o nome da sua categoria ou do seu período («Orçamento mensal»)
 3. Escolha a **Moeda**
 4. Escolha o **Tipo de orçamento**:

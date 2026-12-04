@@ -19,7 +19,7 @@ Jedes Abonnement enthält:
 ## Abonnement hinzufügen
 
 **Manuell:**
-1. Gehe zu **Einstellungen → Abonnements** (oder tippe auf den Link „Abonnements" auf dem Startbildschirm)
+1. Gehe zu **Plan → Abos** (oder tippe auf den Link „Abonnements" auf dem Startbildschirm)
 2. Tippe auf die Schaltfläche **+**
 3. Gib Name, Betrag, Abrechnungszyklus und nächstes Verlängerungsdatum ein
 4. Tippe auf **Speichern**

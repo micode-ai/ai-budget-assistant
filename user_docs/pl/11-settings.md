@@ -10,7 +10,7 @@ Ustawienia są podzielone na opisane sekcje. Dotknij dowolnego wiersza, aby otwo
 
 | Sekcja | Zawartość |
 |---|---|
-| **Moje narzędzia** | Portfel, Subskrypcje, Lista zakupów, Wnioski o zakup, Grupy |
+| **Moje narzędzia** | Portfel, Lista zakupów, Wnioski o zakup, Grupy |
 | **Konto** | Profil, konta, twój plan, bezpieczeństwo i szyfrowanie |
 | **Personalizacja** | Wygląd i język, widżety pulpitu i szybkie akcje, powiadomienia, ustawienia AI |
 | **Wprowadzanie i połączenia** | Importuj transakcje, boty czatu, paragony z e-maila, połączone aplikacje |

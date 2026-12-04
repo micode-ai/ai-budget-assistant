@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLocalSearchParams } from 'expo-router';
 import { useWishlistScreen } from '@/features/wishlist/useWishlistScreen';
 import { WishlistPhone } from './WishlistPhone';
 
@@ -9,5 +10,7 @@ import { WishlistPhone } from './WishlistPhone';
  */
 export function WishlistView() {
   const data = useWishlistScreen();
-  return <WishlistPhone data={data} />;
+  // `?add=1` (the Plan tab's "+") opens the phone layout with its add form open; without it, as before.
+  const { add } = useLocalSearchParams<{ add?: string }>();
+  return <WishlistPhone data={data} initialAdding={add === '1'} />;
 }

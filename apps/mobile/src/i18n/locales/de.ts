@@ -49,7 +49,7 @@ export default {
   nav: {
     dashboard: 'Übersicht',
     expenses: 'Transaktionen',
-    budgets: 'Budget',
+    plan: 'Plan',
     analytics: 'Analysen',
     aiChat: 'KI-Chat',
     newExpense: 'Neue Ausgabe',
@@ -5007,6 +5007,36 @@ export default {
         description: "Freunde einladen und Belohnungen bekommen",
         keywords: "Empfehlung, Freunde werben, Belohnung, Gratismonat, Empfehlungscode",
       },
+    },
+  },
+  plan: {
+    allBudgets: 'Alle Budgets',
+    sections: {
+      budgets: "Budgets",
+      goals: "Sparziele",
+      debts: "Schulden & Raten",
+      subscriptions: "Abos",
+      wishlist: "Wunschliste",
+      closeOut: "Monat abschließen",
+      tools: "Werkzeuge",
+    },
+    seeAll: "Alle anzeigen",
+    retry: "Laden fehlgeschlagen. Tippen zum Wiederholen",
+    empty: {
+      budgets: "Lege dein erstes Budget an",
+      goals: "Setz dir dein erstes Sparziel",
+      debts: "Erfasse eine Schuld oder eine Ratenzahlung",
+      subscriptions: "Füge ein Abo hinzu, um seine Verlängerungen zu sehen",
+      wishlist: "Merk dir etwas, das du später kaufen willst",
+    },
+    debts: {
+      owedToYou: "Dir geschuldet",
+      youOwe: "Du schuldest",
+      next: "Nächste Zahlung",
+    },
+    closeOut: {
+      body: "Schau auf den Monat zurück und bereite den nächsten vor",
+      now: "Der Monat endet – schließ ihn jetzt ab",
     },
   },
 } as const;

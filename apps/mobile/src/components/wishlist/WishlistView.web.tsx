@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLocalSearchParams } from 'expo-router';
 import { useWishlistScreen } from '@/features/wishlist/useWishlistScreen';
 import { useIsDesktopWeb } from '../webLayout.constants';
 import { WishlistPhone } from './WishlistPhone';
@@ -11,6 +12,8 @@ import { WishlistDesktop } from './desktop/WishlistDesktop';
  */
 export function WishlistView() {
   const data = useWishlistScreen();
+  // `?add=1` (the Plan tab's "+") opens the phone layout with its add form open; without it, as before.
+  const { add } = useLocalSearchParams<{ add?: string }>();
   const isDesktop = useIsDesktopWeb();
-  return isDesktop ? <WishlistDesktop data={data} /> : <WishlistPhone data={data} />;
+  return isDesktop ? <WishlistDesktop data={data} /> : <WishlistPhone data={data} initialAdding={add === '1'} />;
 }

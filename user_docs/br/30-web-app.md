@@ -49,7 +49,7 @@ Abaixo de cerca de 1024 pixels de largura — o que inclui a maioria dos tablets
 Em uma janela larga, as Configurações mantêm a lista completa no lado esquerdo, e a opção que você escolher abre ao lado em vez de substituir a página — assim você pode passar entre Perfil e conta, Notificações e integrações, Categorias e as demais sem precisar voltar toda vez.
 
 - A barra de endereço acompanha sua escolha, então você pode **salvar uma página de configurações nos favoritos** ou recarregá-la e voltar para o mesmo lugar.
-- Algumas linhas ainda abrem como página inteira, porque são lugares para trabalhar e não chaves liga/desliga: **Carteira**, **Lista de compras**, **Pedidos de compra**, **Assinaturas** e **Importar transações**.
+- Algumas linhas ainda abrem como página inteira, porque são lugares para trabalhar e não chaves liga/desliga: **Carteira**, **Lista de compras**, **Pedidos de compra** e **Importar transações**.
 - Abrir uma conta em Gerenciar contas, ou um projeto em Projetos, também abre uma página inteira — com seus próprios botões de editar e excluir na barra de título, e uma seta de voltar que leva você de volta à lista com a mesma linha ainda destacada.
 - **Sair** fica na própria página de Configurações, sem nada selecionado; a engrenagem na barra superior leva você de volta para lá.
 

@@ -49,7 +49,7 @@ Abaixo de cerca de 1024 píxeis de largura — o que inclui a maioria dos tablet
 Numa janela larga, as Definições mantêm a lista completa no lado esquerdo, e a opção que escolher abre ao lado em vez de substituir a página — assim pode passar entre Perfil e conta, Notificações e integrações, Categorias e as restantes sem ter de voltar atrás de cada vez.
 
 - A barra de endereço acompanha a sua escolha, por isso pode **guardar uma página de definições nos marcadores** ou recarregá-la e voltar ao mesmo sítio.
-- Algumas linhas continuam a abrir numa página inteira, porque são sítios para trabalhar e não interruptores: **Carteira**, **Lista de compras**, **Pedidos de compra**, **Subscrições** e **Importar transações**.
+- Algumas linhas continuam a abrir numa página inteira, porque são sítios para trabalhar e não interruptores: **Carteira**, **Lista de compras**, **Pedidos de compra** e **Importar transações**.
 - Abrir uma conta em Gerir contas, ou um projeto em Projetos, também abre uma página inteira — com os seus próprios botões de editar e eliminar na barra de título, e uma seta para trás que permite voltar à lista com a mesma linha ainda destacada.
 - **Terminar sessão** está na própria página das Definições, sem nada selecionado; a roda dentada na barra superior permite voltar para lá.
 

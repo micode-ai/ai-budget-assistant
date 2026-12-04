@@ -81,7 +81,7 @@ Toque neste cartão para abrir a tela completa de **Conquistas**, com todas as m
 - Mostra seus gastos atuais em relação ao orçamento mensal (por exemplo, **2 846,83 zl de 20 000,00 zl**)
 - Barra de progresso por cores: verde (sob controle), amarelo (perto do limite), vermelho/laranja (quase no limite ou acima do orçamento)
 - Mostra a **porcentagem usada** (por exemplo, 86% usado)
-- Toque no cartão para ir para a aba **Orçamento** e ver os detalhes
+- Toque no cartão para ir para a aba **Plano** e ver os detalhes
 
 > **Observação:** Se nenhum orçamento mensal estiver definido, você verá uma dica para criar um.
 

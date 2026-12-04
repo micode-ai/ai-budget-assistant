@@ -81,7 +81,7 @@ After your first login, you'll see the **Welcome** screen:
 1. Your **Personal** account is created automatically
 2. Go to **Settings** to customize your profile, timezone, and appearance
 3. Add your first expense from the **Dashboard** using the quick action buttons
-4. Set up a monthly budget in the **Budgets** tab
+4. Set up a monthly budget in the **Plan** tab (Budgets section)
 
 ## Navigation Overview
 
@@ -91,7 +91,7 @@ The app has 5 main tabs at the bottom of the screen:
 |---|---|
 | **Dashboard** | Quick overview, budget status, quick actions |
 | **Transactions** | View and manage expenses and income |
-| **Budgets** | Create and track spending limits |
+| **Plan** | Budgets, goals, debts, subscriptions and closing the month |
 | **Analytics** | Charts, insights, and spending analysis |
 | **AI Chat** | Ask questions about your finances |
 

@@ -1,7 +1,7 @@
 # Home screen (phone): widgets and quick actions
 
 *Hub: [mobile-app](../mobile-app.md) · desktop counterpart: [desktop-dashboard](desktop-dashboard.md)
-· related: [financial-health-score](financial-health-score.md), [feature-catalog](feature-catalog.md)*
+· related: [financial-health-score](financial-health-score.md), [feature-catalog](feature-catalog.md), [plan-tab](plan-tab.md)*
 
 ## What this is
 

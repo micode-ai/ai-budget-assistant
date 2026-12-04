@@ -146,7 +146,7 @@ Depois do primeiro login, você verá a tela de **Boas-vindas**:
 1. Sua conta **Pessoal** é criada automaticamente
 2. Vá em **Configurações** para personalizar seu perfil, fuso horário e aparência
 3. Adicione sua primeira despesa pelo **Painel** usando os botões de ações rápidas
-4. Configure um orçamento mensal na aba **Orçamento**
+4. Configure um orçamento mensal na aba **Plano** (seção Orçamentos)
 
 ## Visão geral da navegação
 
@@ -156,7 +156,7 @@ O app tem 5 abas principais na parte de baixo da tela:
 |---|---|
 | **Painel** | Visão geral rápida, status do orçamento, ações rápidas |
 | **Transações** | Ver e gerenciar despesas e receitas |
-| **Orçamento** | Criar e acompanhar limites de gastos |
+| **Plano** | Orçamentos, metas, dívidas e parcelamentos, assinaturas e fechamento do mês |
 | **Análises** | Gráficos, insights e análise de gastos |
 | **Chat IA** | Fazer perguntas sobre suas finanças |
 
@@ -260,7 +260,7 @@ Toque neste cartão para abrir a tela completa de **Conquistas**, com todas as m
 - Mostra seus gastos atuais em relação ao orçamento mensal (por exemplo, **2 846,83 zl de 20 000,00 zl**)
 - Barra de progresso por cores: verde (sob controle), amarelo (perto do limite), vermelho/laranja (quase no limite ou acima do orçamento)
 - Mostra a **porcentagem usada** (por exemplo, 86% usado)
-- Toque no cartão para ir para a aba **Orçamento** e ver os detalhes
+- Toque no cartão para ir para a aba **Plano** e ver os detalhes
 
 > **Observação:** Se nenhum orçamento mensal estiver definido, você verá uma dica para criar um.
 
@@ -920,9 +920,23 @@ Os orçamentos ajudam você a controlar os gastos definindo limites para períod
 
 ![Detalhes do orçamento com divisão por categoria]({{IMG:budgets.jpg}})
 
+## A aba Plano
+
+A terceira aba na parte de baixo da tela é o **Plano**. Ele reúne tudo o que você planeja em seções curtas, cada uma com um **+** para adicionar algo e **Ver tudo** para abrir a lista completa:
+
+- **Orçamentos** — seus orçamentos num relance; **Ver tudo** abre **Todos os orçamentos**, a lista descrita mais abaixo
+- **Metas** — suas metas de economia
+- **Dívidas e parcelamentos** — o que você deve e o que devem a você, com o próximo pagamento
+- **Assinaturas** — suas cobranças recorrentes e as próximas renovações
+- **Lista de desejos** — coisas que você quer comprar mais tarde
+- **Fechar o mês** — revise o mês e se prepare para o próximo
+- **Ferramentas** — as demais ferramentas de planejamento
+
+Uma seção ainda vazia convida você a adicionar o primeiro item. Se uma seção não puder ser carregada, toque nela para tentar de novo. Se você tem apenas acesso de leitura a uma conta, os botões **+** ficam ocultos. No computador, as seções são exibidas como um quadro.
+
 ## Lista de orçamentos
 
-A aba **Orçamento** mostra todos os seus orçamentos ativos:
+A tela **Todos os orçamentos** (**Plano → Orçamentos → Ver tudo**) mostra todos os seus orçamentos ativos:
 
 - **Nome do orçamento** e período (Diário, Semanal, Mensal, Anual, Personalizado)
 - **Barra de progresso** — indicador visual dos gastos em relação ao limite
@@ -938,7 +952,7 @@ A aba **Orçamento** mostra todos os seus orçamentos ativos:
 
 ### Passo a passo
 
-1. Toque em **Criar orçamento** na aba Orçamento (ou no botão **+**)
+1. Toque em **Criar orçamento** em **Todos os orçamentos** (ou no botão **+**, ou no **+** da seção Orçamentos da aba Plano)
 2. Digite o **Nome do orçamento** (por exemplo, “Mercado mensal”) — é opcional: se ficar em branco, o orçamento recebe o nome da categoria ou do período (“Orçamento mensal”)
 3. Selecione a **Moeda**
 4. Escolha o **Tipo de orçamento**:
@@ -2107,7 +2121,7 @@ As Configurações estão agrupadas em seções com título. Toque em uma linha 
 
 | Seção | O que tem lá |
 |---|---|
-| **Minhas ferramentas** | Carteira, Assinaturas, Lista de compras, Pedidos de compra, Grupos |
+| **Minhas ferramentas** | Carteira, Lista de compras, Pedidos de compra, Grupos |
 | **Conta** | Perfil, contas, seu plano, segurança e criptografia |
 | **Personalizar** | Aparência e idioma, widgets do Painel e ações rápidas, notificações, preferências de IA |
 | **Registro e conexões** | Importar transações, bots de chat, recibos por e-mail, apps conectados |
@@ -4324,7 +4338,7 @@ Cada assinatura guarda:
 ## Adicionar uma assinatura
 
 **Manualmente:**
-1. Vá em **Configurações → Assinaturas** (ou toque no link Assinaturas na tela inicial)
+1. Vá em **Plano → Assinaturas** (ou toque no link Assinaturas na tela inicial)
 2. Toque no botão **+**
 3. Preencha o nome, o valor, o ciclo de cobrança e a data da próxima renovação
 4. Toque em **Salvar**
@@ -4426,7 +4440,7 @@ Abaixo de cerca de 1024 pixels de largura — o que inclui a maioria dos tablets
 Em uma janela larga, as Configurações mantêm a lista completa no lado esquerdo, e a opção que você escolher abre ao lado em vez de substituir a página — assim você pode passar entre Perfil e conta, Notificações e integrações, Categorias e as demais sem precisar voltar toda vez.
 
 - A barra de endereço acompanha sua escolha, então você pode **salvar uma página de configurações nos favoritos** ou recarregá-la e voltar para o mesmo lugar.
-- Algumas linhas ainda abrem como página inteira, porque são lugares para trabalhar e não chaves liga/desliga: **Carteira**, **Lista de compras**, **Pedidos de compra**, **Assinaturas** e **Importar transações**.
+- Algumas linhas ainda abrem como página inteira, porque são lugares para trabalhar e não chaves liga/desliga: **Carteira**, **Lista de compras**, **Pedidos de compra** e **Importar transações**.
 - Abrir uma conta em Gerenciar contas, ou um projeto em Projetos, também abre uma página inteira — com seus próprios botões de editar e excluir na barra de título, e uma seta de voltar que leva você de volta à lista com a mesma linha ainda destacada.
 - **Sair** fica na própria página de Configurações, sem nada selecionado; a engrenagem na barra superior leva você de volta para lá.
 

@@ -49,7 +49,7 @@ En dessous d’environ 1024 pixels de large — ce qui inclut la plupart des tab
 Dans une fenêtre large, les Réglages gardent toute la liste sur le côté gauche, et l'élément choisi s'ouvre à côté au lieu de remplacer la page — vous passez donc du Profil aux Notifications, aux Catégories et au reste sans revenir en arrière chaque fois.
 
 - La barre d'adresse suit votre choix : vous pouvez **mettre une page de réglages en favori** ou la recharger et retomber exactement où vous étiez.
-- Quelques lignes s'ouvrent toujours en pleine page, parce que ce sont des lieux de travail et non des interrupteurs : **Portefeuille**, **Liste de courses**, **Demandes d'achat**, **Abonnements** et **Import**.
+- Quelques lignes s'ouvrent toujours en pleine page, parce que ce sont des lieux de travail et non des interrupteurs : **Portefeuille**, **Liste de courses**, **Demandes d'achat** et **Import**.
 - Ouvrir un compte depuis la gestion des comptes, ou un projet depuis les Projets, ouvre aussi une pleine page — avec ses propres boutons de modification et de suppression dans la barre de titre, et une flèche de retour qui vous ramène à la liste avec la même ligne mise en évidence.
 - La **déconnexion** se trouve sur la page Réglages elle-même, quand rien n'est sélectionné ; la roue dentée de la barre du haut y ramène.
 

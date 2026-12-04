@@ -19,7 +19,7 @@ Cada assinatura guarda:
 ## Adicionar uma assinatura
 
 **Manualmente:**
-1. Vá em **Configurações → Assinaturas** (ou toque no link Assinaturas na tela inicial)
+1. Vá em **Plano → Assinaturas** (ou toque no link Assinaturas na tela inicial)
 2. Toque no botão **+**
 3. Preencha o nome, o valor, o ciclo de cobrança e a data da próxima renovação
 4. Toque em **Salvar**

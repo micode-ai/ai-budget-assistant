@@ -19,7 +19,7 @@ Każda subskrypcja zawiera:
 ## Dodawanie subskrypcji
 
 **Ręcznie:**
-1. Przejdź do **Ustawienia → Subskrypcje** (lub kliknij link „Subskrypcje" na ekranie głównym)
+1. Przejdź do **Plan → Subskrypcje** (lub kliknij link „Subskrypcje" na ekranie głównym)
 2. Kliknij przycisk **+**
 3. Podaj nazwę, kwotę, cykl rozliczeniowy i datę następnego odnowienia
 4. Kliknij **Zapisz**

@@ -8,9 +8,23 @@ Los presupuestos te ayudan a controlar tus gastos estableciendo límites para pe
 
 ![Detalles del presupuesto con desglose por categoría](../img/budgets.jpg)
 
+## La pestaña Plan
+
+La tercera pestaña de la parte inferior de la pantalla es **Plan**. Reúne todo lo que planificas en secciones breves, cada una con un **+** para añadir algo y **Ver todo** para abrir la lista completa:
+
+- **Presupuestos** — tus presupuestos de un vistazo; **Ver todo** abre **Todos los presupuestos**, la lista que se describe más abajo
+- **Metas** — tus metas de ahorro
+- **Deudas y plazos** — lo que debes y lo que te deben, con el próximo pago
+- **Suscripciones** — tus cargos recurrentes y sus próximas renovaciones
+- **Lista de deseos** — cosas que quieres comprar más adelante
+- **Cerrar el mes** — repasa el mes y prepárate para el siguiente
+- **Herramientas** — el resto de las herramientas de planificación
+
+Una sección que aún está vacía te invita a añadir el primer elemento. Si una sección no se puede cargar, tócala para intentarlo de nuevo. Si solo tienes acceso de lectura a una cuenta, los botones **+** están ocultos. En un ordenador las secciones se organizan como un tablero.
+
 ## Lista de presupuestos
 
-La pestaña **Presupuestos** muestra todos tus presupuestos activos:
+**Todos los presupuestos** (**Plan → Presupuestos → Ver todo**) muestra todos tus presupuestos activos:
 
 - **Nombre del presupuesto** y período (Diario, Semanal, Mensual, Anual, Personalizado)
 - **Barra de progreso** — indicador visual de gasto vs. límite
@@ -26,7 +40,7 @@ La pestaña **Presupuestos** muestra todos tus presupuestos activos:
 
 ### Paso a paso
 
-1. Toca **Crear presupuesto** en la pestaña Presupuestos (o el botón **+**)
+1. Toca **Crear presupuesto** en **Todos los presupuestos** (o el botón **+**, o el **+** de la sección Presupuestos de la pestaña Plan)
 2. Introduce un **Nombre del presupuesto** (por ejemplo, "Supermercado mensual") — opcional: si lo dejas vacío, el presupuesto toma el nombre de su categoría o de su periodo («Presupuesto mensual»)
 3. Selecciona la **Moneda**
 4. Elige un **Modo de presupuesto**:

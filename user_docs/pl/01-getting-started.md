@@ -81,7 +81,7 @@ Po pierwszym zalogowaniu zobaczysz ekran **Witamy**:
 1. Twoje konto **Osobiste** jest tworzone automatycznie
 2. Przejdz do **Ustawienia**, aby dostosowal profil, strefe czasowa i wyglad
 3. Dodaj swoj pierwszy wydatek z poziomu **Pulpit** za pomoca przyciskow szybkich akcji
-4. Skonfiguruj miesiczny budzet w zakladce **Budzety**
+4. Skonfiguruj miesięczny budżet w zakładce **Plan** (sekcja Budżety)
 
 ## Nawigacja
 
@@ -91,7 +91,7 @@ Aplikacja posiada 5 glownych zakladek na dole ekranu:
 |---|---|
 | **Pulpit** | Szybki przeglad, status budzetu, szybkie akcje |
 | **Transakcje** | Przegladanie i zarzadzanie wydatkami oraz przychodami |
-| **Budzety** | Tworzenie i sledzenie limitow wydatkow |
+| **Plan** | Budżety, cele, długi i raty, subskrypcje i zamknięcie miesiąca |
 | **Analityka** | Wykresy, wnioski i analiza wydatkow |
 | **Czat AI** | Zadawaj pytania o swoje finanse |
 

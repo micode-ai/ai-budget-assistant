@@ -12,6 +12,7 @@ import type { MonthlyBudgetProjection } from '@/features/dashboard/monthlyBudget
 import { PendingValue } from '../PendingValue';
 import type { HomeWidgetContext } from '../HomeWidgetContext';
 import { fontFamilies } from '@/theme/typography';
+import { ALL_BUDGETS_ROUTE } from '@/features/plan/planRoutes';
 
 interface MonthlyBudgetCardProps {
   ctx: HomeWidgetContext;
@@ -90,7 +91,7 @@ export function MonthlyBudgetCard({ ctx, segments, projection }: MonthlyBudgetCa
       : theme.colors.primary;
 
   return (
-    <TouchableOpacity key="monthlyBudget" style={styles.card} activeOpacity={0.7} onPress={() => router.push('/(tabs)/budgets')}>
+    <TouchableOpacity key="monthlyBudget" style={styles.card} activeOpacity={0.7} onPress={() => router.push(ALL_BUDGETS_ROUTE)}>
       <View style={styles.chevronHint}>
         <Ionicons name="chevron-forward" size={16} color={theme.colors.textTertiary} />
       </View>

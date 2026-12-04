@@ -85,6 +85,11 @@ jest.mock('../inflationShieldStore', () => {
   return { useInflationShieldStore: { getState: () => state } };
 });
 
+jest.mock('../userSubscriptionStore', () => {
+  const state = { reset: jest.fn() };
+  return { useUserSubscriptionStore: { getState: () => state } };
+});
+
 jest.mock('../goalStore', () => {
   const state = { reset: jest.fn() };
   return { useGoalStore: { getState: () => state } };

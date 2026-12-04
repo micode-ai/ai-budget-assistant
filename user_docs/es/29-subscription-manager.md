@@ -19,7 +19,7 @@ Cada suscripción almacena:
 ## Agregar una suscripción
 
 **Manualmente:**
-1. Ve a **Configuración → Suscripciones** (o toca el enlace «Suscripciones» en la pantalla de inicio)
+1. Ve a **Plan → Suscripciones** (o toca el enlace «Suscripciones» en la pantalla de inicio)
 2. Toca el botón **+**
 3. Ingresa el nombre, importe, ciclo de facturación y fecha de próxima renovación
 4. Toca **Guardar**

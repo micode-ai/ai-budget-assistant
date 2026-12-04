@@ -68,7 +68,7 @@ export interface BudgetProjection {
    * The single money figure this key's `{{amount}}` placeholder expects, in
    * `budget.currencyCode`. Its MEANING follows the key, and the two shipped
    * call sites in `BudgetCard.tsx` are mirrored exactly rather than
-   * "corrected", so the dashboard and the budgets tab can never quote
+   * "corrected", so the dashboard and the All budgets screen can never quote
    * different numbers for one budget:
    *
    * - `budgetsDesktop.exceedsBy` → the overage, `spent - amount`.

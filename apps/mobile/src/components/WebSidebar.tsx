@@ -3,6 +3,7 @@ import { usePathname, router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme';
 import { SIDEBAR_WIDTH } from '@/components/webLayout.constants';
+import { PLAN_ROUTE } from '@/features/plan/planRoutes';
 
 const tabIcons = {
   home: require('../../assets/widget-icons/home.png'),
@@ -34,7 +35,8 @@ export function WebSidebar({ orientation = 'vertical' }: { orientation?: 'vertic
   const primary = [
     { key: 'home', route: '/(tabs)', match: ['/', '/index'], label: t('nav.dashboard'), img: tabIcons.home },
     { key: 'expenses', route: '/(tabs)/expenses', match: ['/expenses'], label: t('nav.expenses'), img: tabIcons.transactions },
-    { key: 'budgets', route: '/(tabs)/budgets', match: ['/budgets'], label: t('nav.budgets'), img: tabIcons.budget },
+    // Plan stays lit on All budgets (`/budgets`) and a budget's screens (`/budget/...`) below it.
+    { key: 'plan', route: PLAN_ROUTE, match: ['/plan', '/budgets', '/budget/'], label: t('nav.plan'), img: tabIcons.budget },
     { key: 'analytics', route: '/(tabs)/analytics', match: ['/analytics'], label: t('nav.analytics'), img: tabIcons.analytics },
     { key: 'chat', route: '/(tabs)/chat', match: ['/chat'], label: t('nav.aiChat'), img: tabIcons.ai_chat },
   ] as const;

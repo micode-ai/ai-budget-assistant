@@ -81,7 +81,7 @@ Dotknij te karte, aby otworzyc pelny ekran **Osiagniec** ze wszystkimi odznakami
 - Pokazuje biezace wydatki w stosunku do budzetu miesiecznego (np. **2 846,83 zl z 20 000,00 zl**)
 - Pasek postepu z kodowaniem kolorami: zielony (pod kontrola), zolty (zblizasz sie do limitu), czerwony/pomaranczowy (blisko lub ponad budzet)
 - Wyswietla **procent wykorzystania** (np. 86% wykorzystano)
-- Dotknij karte, aby przejsc do zakladki **Budzety** po szczegoly
+- Dotknij kartę, aby przejść do zakładki **Plan** po szczegóły
 
 > **Uwaga:** Jezeli nie masz ustawionego budzetu miesiecznego, zobaczysz podpowiedz, aby go utworzyc.
 

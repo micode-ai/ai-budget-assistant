@@ -146,7 +146,7 @@ Despues de tu primer inicio de sesion, veras la pantalla de **Bienvenida**:
 1. Tu cuenta **Personal** se crea automaticamente
 2. Ve a **Ajustes** para personalizar tu perfil, zona horaria y apariencia
 3. Agrega tu primer gasto desde el **Panel** usando los botones de accion rapida
-4. Configura un presupuesto mensual en la pestana **Presupuestos**
+4. Configura un presupuesto mensual en la pestaña **Plan** (sección Presupuestos)
 
 ## Vista general de la navegacion
 
@@ -156,7 +156,7 @@ La aplicacion tiene 5 pestanas principales en la parte inferior de la pantalla:
 |---|---|
 | **Panel** | Vista rapida, estado del presupuesto, acciones rapidas |
 | **Transacciones** | Ver y gestionar gastos e ingresos |
-| **Presupuestos** | Crear y rastrear limites de gasto |
+| **Plan** | Presupuestos, metas, deudas, suscripciones y cierre del mes |
 | **Analisis** | Graficos, informacion y analisis de gastos |
 | **Chat IA** | Haz preguntas sobre tus finanzas |
 
@@ -260,7 +260,7 @@ Toca esta tarjeta para abrir la pantalla completa de **Logros** con todas las in
 - Muestra tu gasto actual comparado con tu presupuesto mensual (por ejemplo, **2 846,83 zl de 20 000,00 zl**)
 - Barra de progreso con codigo de colores: verde (bajo control), amarillo (acercandose al limite), rojo/naranja (cerca o por encima del presupuesto)
 - Muestra el **porcentaje utilizado** (por ejemplo, 86% utilizado)
-- Toca la tarjeta para ir a la pestana **Presupuestos** y ver los detalles
+- Toca la tarjeta para ir a la pestaña **Plan** y ver los detalles
 
 > **Nota:** Si no tienes un presupuesto mensual configurado, veras una sugerencia para crear uno.
 
@@ -919,9 +919,23 @@ Los presupuestos te ayudan a controlar tus gastos estableciendo límites para pe
 
 ![Detalles del presupuesto con desglose por categoría]({{IMG:budgets.jpg}})
 
+## La pestaña Plan
+
+La tercera pestaña de la parte inferior de la pantalla es **Plan**. Reúne todo lo que planificas en secciones breves, cada una con un **+** para añadir algo y **Ver todo** para abrir la lista completa:
+
+- **Presupuestos** — tus presupuestos de un vistazo; **Ver todo** abre **Todos los presupuestos**, la lista que se describe más abajo
+- **Metas** — tus metas de ahorro
+- **Deudas y plazos** — lo que debes y lo que te deben, con el próximo pago
+- **Suscripciones** — tus cargos recurrentes y sus próximas renovaciones
+- **Lista de deseos** — cosas que quieres comprar más adelante
+- **Cerrar el mes** — repasa el mes y prepárate para el siguiente
+- **Herramientas** — el resto de las herramientas de planificación
+
+Una sección que aún está vacía te invita a añadir el primer elemento. Si una sección no se puede cargar, tócala para intentarlo de nuevo. Si solo tienes acceso de lectura a una cuenta, los botones **+** están ocultos. En un ordenador las secciones se organizan como un tablero.
+
 ## Lista de presupuestos
 
-La pestaña **Presupuestos** muestra todos tus presupuestos activos:
+**Todos los presupuestos** (**Plan → Presupuestos → Ver todo**) muestra todos tus presupuestos activos:
 
 - **Nombre del presupuesto** y período (Diario, Semanal, Mensual, Anual, Personalizado)
 - **Barra de progreso** — indicador visual de gasto vs. límite
@@ -937,7 +951,7 @@ La pestaña **Presupuestos** muestra todos tus presupuestos activos:
 
 ### Paso a paso
 
-1. Toca **Crear presupuesto** en la pestaña Presupuestos (o el botón **+**)
+1. Toca **Crear presupuesto** en **Todos los presupuestos** (o el botón **+**, o el **+** de la sección Presupuestos de la pestaña Plan)
 2. Introduce un **Nombre del presupuesto** (por ejemplo, "Supermercado mensual") — opcional: si lo dejas vacío, el presupuesto toma el nombre de su categoría o de su periodo («Presupuesto mensual»)
 3. Selecciona la **Moneda**
 4. Elige un **Modo de presupuesto**:
@@ -2093,7 +2107,7 @@ Los ajustes están agrupados en secciones con título. Toca cualquier fila para 
 
 | Sección | Contenido |
 |---|---|
-| **Mis herramientas** | Billetera, Suscripciones, Lista de la compra, Solicitudes de compra, Grupos |
+| **Mis herramientas** | Billetera, Lista de la compra, Solicitudes de compra, Grupos |
 | **Cuenta** | Perfil, cuentas, tu plan, seguridad y cifrado |
 | **Personalizar** | Apariencia e idioma, widgets del panel y acciones rápidas, notificaciones, preferencias de IA |
 | **Captura y conexiones** | Importar transacciones, bots de chat, recibos por e-mail, aplicaciones conectadas |
@@ -4216,7 +4230,7 @@ Cada suscripción almacena:
 ## Agregar una suscripción
 
 **Manualmente:**
-1. Ve a **Configuración → Suscripciones** (o toca el enlace «Suscripciones» en la pantalla de inicio)
+1. Ve a **Plan → Suscripciones** (o toca el enlace «Suscripciones» en la pantalla de inicio)
 2. Toca el botón **+**
 3. Ingresa el nombre, importe, ciclo de facturación y fecha de próxima renovación
 4. Toca **Guardar**
@@ -4318,7 +4332,7 @@ Por debajo de unos 1024 píxeles de ancho —lo que incluye la mayoría de las t
 En una ventana ancha, Ajustes mantiene toda la lista en el lado izquierdo, y la opción que eliges se abre junto a ella en lugar de sustituir la página — así te mueves entre Perfil, Notificaciones, Categorías y el resto sin volver atrás cada vez.
 
 - La barra de direcciones sigue tu elección, así que puedes **guardar una página de ajustes en marcadores** o recargarla y volver justo donde estabas.
-- Algunas filas siguen abriéndose como página completa, porque son lugares de trabajo y no interruptores: **Cartera**, **Lista de la compra**, **Solicitudes de compra**, **Suscripciones** e **Importar**.
+- Algunas filas siguen abriéndose como página completa, porque son lugares de trabajo y no interruptores: **Cartera**, **Lista de la compra**, **Solicitudes de compra** e **Importar**.
 - Abrir una cuenta desde Gestionar cuentas, o un proyecto desde Proyectos, también abre una página completa — con sus propios botones de editar y eliminar en la barra de título, y una flecha de volver que te devuelve a la lista con la misma fila resaltada.
 - **Cerrar sesión** está en la propia página de Ajustes, sin nada seleccionado; el engranaje de la barra superior te lleva de vuelta allí.
 

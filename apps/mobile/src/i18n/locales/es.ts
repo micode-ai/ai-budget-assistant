@@ -49,7 +49,7 @@ export default {
   nav: {
     dashboard: 'Panel',
     expenses: 'Transacciones',
-    budgets: 'Presupuesto',
+    plan: 'Plan',
     analytics: 'Análisis',
     aiChat: 'Chat IA',
     newExpense: 'Nuevo gasto',
@@ -5008,6 +5008,36 @@ export default {
         description: "Invita a amigos y gana recompensas",
         keywords: "referido, invitar amigos, recompensa, mes gratis, código promocional",
       },
+    },
+  },
+  plan: {
+    allBudgets: 'Todos los presupuestos',
+    sections: {
+      budgets: "Presupuestos",
+      goals: "Metas",
+      debts: "Deudas y plazos",
+      subscriptions: "Suscripciones",
+      wishlist: "Lista de deseos",
+      closeOut: "Cerrar el mes",
+      tools: "Herramientas",
+    },
+    seeAll: "Ver todo",
+    retry: "No se pudo cargar. Toca para reintentar",
+    empty: {
+      budgets: "Crea tu primer presupuesto",
+      goals: "Fija tu primera meta",
+      debts: "Registra una deuda o un pago a plazos",
+      subscriptions: "Añade una suscripción para ver sus renovaciones",
+      wishlist: "Guarda algo que quieras comprar más adelante",
+    },
+    debts: {
+      owedToYou: "Te deben",
+      youOwe: "Debes",
+      next: "Próximo pago",
+    },
+    closeOut: {
+      body: "Repasa el mes y prepárate para el siguiente",
+      now: "El mes está terminando: ciérralo ahora",
     },
   },
 } as const;

@@ -10,7 +10,7 @@ As Configurações estão agrupadas em seções com título. Toque em uma linha 
 
 | Seção | O que tem lá |
 |---|---|
-| **Minhas ferramentas** | Carteira, Assinaturas, Lista de compras, Pedidos de compra, Grupos |
+| **Minhas ferramentas** | Carteira, Lista de compras, Pedidos de compra, Grupos |
 | **Conta** | Perfil, contas, seu plano, segurança e criptografia |
 | **Personalizar** | Aparência e idioma, widgets do Painel e ações rápidas, notificações, preferências de IA |
 | **Registro e conexões** | Importar transações, bots de chat, recibos por e-mail, apps conectados |

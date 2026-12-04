@@ -146,7 +146,7 @@ Na je eerste keer inloggen zie je het **Welkom**-scherm:
 1. Je **Persoonlijke** account wordt automatisch aangemaakt
 2. Ga naar **Instellingen** om je profiel, tijdzone en weergave aan te passen
 3. Voeg je eerste uitgave toe vanaf het **Dashboard** met de snelle-actieknoppen
-4. Stel een maandbudget in op het tabblad **Budgetten**
+4. Stel een maandbudget in op het tabblad **Plan** (onderdeel Budgetten)
 
 ## Navigatieoverzicht
 
@@ -156,7 +156,7 @@ De app heeft 5 hoofdtabbladen onderaan het scherm:
 |---|---|
 | **Dashboard** | Snel overzicht, budgetstatus, snelle acties |
 | **Transacties** | Uitgaven en inkomsten bekijken en beheren |
-| **Budgetten** | Uitgavenlimieten maken en bijhouden |
+| **Plan** | Budgetten, doelen, schulden en termijnen, abonnementen en de maand afsluiten |
 | **Analyse** | Grafieken, inzichten en uitgavenanalyse |
 | **AI-chat** | Stel vragen over je financiën |
 
@@ -260,7 +260,7 @@ Tik op deze kaart om het volledige **Prestaties**-scherm te openen met alle badg
 - Toont je huidige uitgaven afgezet tegen je maandbudget (bijv. **2 846,83 zl van 20 000,00 zl**)
 - Kleurgecodeerde voortgangsbalk: groen (onder controle), geel (limiet nadert), rood/oranje (bijna over of over budget)
 - Toont het **gebruikte percentage** (bijv. 86% gebruikt)
-- Tik op de kaart om naar het tabblad **Budgetten** te gaan voor details
+- Tik op de kaart om naar het tabblad **Plan** te gaan voor details
 
 > **Let op:** Als er geen maandbudget is ingesteld, zie je een hint om er een te maken.
 
@@ -919,9 +919,23 @@ Budgetten helpen je je uitgaven te beheersen door limieten in te stellen voor sp
 
 ![Budgetdetails met categorieverdeling]({{IMG:budgets.jpg}})
 
+## Het tabblad Plan
+
+Het derde tabblad onderaan het scherm is **Plan**. Het bundelt alles waarmee je plant in korte onderdelen, elk met een **+** om iets toe te voegen en **Alles bekijken** om de volledige lijst te openen:
+
+- **Budgetten** — je budgetten in één oogopslag; **Alles bekijken** opent **Alle budgetten**, de lijst die hieronder wordt beschreven
+- **Doelen** — je spaardoelen
+- **Schulden en termijnen** — wat je verschuldigd bent en wat je tegoed hebt, met de eerstvolgende betaling
+- **Abonnementen** — je terugkerende betalingen en hun eerstvolgende verlengingen
+- **Verlanglijst** — dingen die je later wilt kopen
+- **Maand afsluiten** — blik terug op de maand en bereid de volgende voor
+- **Hulpmiddelen** — de overige planningshulpmiddelen
+
+Een onderdeel zonder inhoud nodigt je uit het eerste item toe te voegen. Kan een onderdeel niet worden geladen, tik er dan op om het opnieuw te proberen. Heb je voor een rekening alleen leesrechten, dan zijn de **+**-knoppen verborgen. Op een computer worden de onderdelen als bord weergegeven.
+
 ## Budgetlijst
 
-Het tabblad **Budgetten** toont al je actieve budgetten:
+Het scherm **Alle budgetten** (**Plan → Budgetten → Alles bekijken**) toont al je actieve budgetten:
 
 - **Budgetnaam** en periode (Dagelijks, Wekelijks, Maandelijks, Jaarlijks, Aangepast)
 - **Voortgangsbalk** — visuele indicator van uitgaven versus limiet
@@ -937,7 +951,7 @@ Het tabblad **Budgetten** toont al je actieve budgetten:
 
 ### Stap voor stap
 
-1. Tik op **Budget maken** op het tabblad Budgetten (of de **+**-knop)
+1. Tik op **Budget maken** bij **Alle budgetten** (of de **+**-knop, of de **+** in het onderdeel Budgetten van het tabblad Plan)
 2. Voer een **Budgetnaam** in (bijv. "Maandelijkse boodschappen") — optioneel: laat je het leeg, dan krijgt het budget de naam van zijn categorie of van zijn periode („Maandbudget”)
 3. Selecteer de **Valuta**
 4. Kies een **Budgetmodus**:
@@ -2091,7 +2105,7 @@ Instellingen zijn gegroepeerd in gelabelde secties. Tik op een rij om het bijbeh
 
 | Sectie | Wat er in zit |
 |---|---|
-| **Mijn hulpmiddelen** | Portemonnee, Abonnementen, Boodschappenlijst, Aankoopverzoeken, Groepen |
+| **Mijn hulpmiddelen** | Portemonnee, Boodschappenlijst, Aankoopverzoeken, Groepen |
 | **Account** | Profiel, accounts, je abonnement, beveiliging en versleuteling |
 | **Personaliseren** | Weergave en taal, dashboardwidgets en snelle acties, meldingen, AI-voorkeuren |
 | **Invoer & koppelingen** | Transacties importeren, chatbots, bonnetjes per e-mail, gekoppelde apps |
@@ -4304,7 +4318,7 @@ Elk abonnement bevat:
 ## Een abonnement toevoegen
 
 **Handmatig:**
-1. Ga naar **Instellingen → Abonnementen** (of tik op de link 'Abonnementen' op het startscherm)
+1. Ga naar **Plan → Abonnementen** (of tik op de link 'Abonnementen' op het startscherm)
 2. Tik op de knop **+**
 3. Vul naam, bedrag, factuurcyclus en volgende verlengingsdatum in
 4. Tik op **Opslaan**
@@ -4406,7 +4420,7 @@ Onder ongeveer 1024 pixels breed — dat geldt ook voor de meeste tablets die je
 In een breed venster houden de Instellingen de hele lijst aan de linkerkant, en het onderdeel dat je kiest opent ernaast in plaats van de pagina te vervangen — zo ga je van Profiel naar Meldingen, Categorieën en de rest zonder telkens terug te gaan.
 
 - De adresbalk volgt je keuze, dus je kunt **een instellingenpagina als bladwijzer opslaan** of hem herladen en precies weer uitkomen waar je was.
-- Een paar rijen openen nog wel als volledige pagina, omdat het werkplekken zijn en geen schakelaars: **Portemonnee**, **Boodschappenlijst**, **Aankoopverzoeken**, **Abonnementen** en **Importeren**.
+- Een paar rijen openen nog wel als volledige pagina, omdat het werkplekken zijn en geen schakelaars: **Portemonnee**, **Boodschappenlijst**, **Aankoopverzoeken** en **Importeren**.
 - Eén rekening openen vanuit Rekeningen beheren, of één project vanuit Projecten, opent ook een volledige pagina — met eigen knoppen voor bewerken en verwijderen in de titelbalk, en een terugpijl die je terugbrengt naar de lijst met dezelfde rij nog gemarkeerd.
 - **Uitloggen** staat op de Instellingenpagina zelf, met niets geselecteerd; het tandwiel in de bovenbalk brengt je daar terug.
 

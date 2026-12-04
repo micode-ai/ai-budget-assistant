@@ -50,7 +50,9 @@ export function useDashboardReadiness(): DashboardReadinessState {
     pullStampForAccount(s.lastPullAt, s.lastPullAccountId, currentAccountId),
   );
   const walletPullAt = useWalletStore((s) => s.lastPullAt);
-  const budgetsPullAt = useBudgetStore((s) => s.lastPullAt);
+  const budgetsPullAt = useBudgetStore((s) =>
+    pullStampForAccount(s.lastPullAt, s.lastPullAccountId, currentAccountId),
+  );
   const categoriesReady = useCategoryStore((s) => s.isInitialized);
 
   const isHydrating = useHydrationStore((s) => s.isHydrating);

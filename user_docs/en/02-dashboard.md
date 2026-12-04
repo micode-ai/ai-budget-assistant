@@ -81,7 +81,7 @@ Tap this card to open the full **Achievements** screen with all badges, streak d
 - Shows your current spending against your monthly budget (e.g., **2 846,83 zl of 20 000,00 zl**)
 - Color-coded progress bar: green (under control), yellow (approaching limit), red/orange (near or over budget)
 - Displays **percentage used** (e.g., 86% used)
-- Tap the card to navigate to the **Budgets** tab for details
+- Tap the card to navigate to the **Plan** tab for details
 
 > **Note:** If no monthly budget is set, you'll see a hint to create one.
 

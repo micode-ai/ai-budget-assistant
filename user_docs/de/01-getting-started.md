@@ -81,7 +81,7 @@ Nach deiner ersten Anmeldung siehst du den **Willkommen**-Bildschirm:
 1. Dein **Personlich**-Konto wird automatisch erstellt
 2. Gehe zu **Einstellungen**, um dein Profil, die Zeitzone und das Erscheinungsbild anzupassen
 3. Fuge deine erste Ausgabe von der **Ubersicht** uber die Schnellaktions-Schaltflachen hinzu
-4. Richte ein monatliches Budget im **Budgets**-Tab ein
+4. Richte ein monatliches Budget im **Plan**-Tab ein (Bereich Budgets)
 
 ## Navigationsuberblick
 
@@ -91,7 +91,7 @@ Die App hat 5 Haupttabs am unteren Bildschirmrand:
 |---|---|
 | **Ubersicht** | Schnelluberblick, Budgetstatus, Schnellaktionen |
 | **Transaktionen** | Ausgaben und Einkommen anzeigen und verwalten |
-| **Budgets** | Ausgabenlimits erstellen und verfolgen |
+| **Plan** | Budgets, Sparziele, Schulden, Abos, Wunschliste und Monatsabschluss |
 | **Analysen** | Diagramme, Einblicke und Ausgabenanalyse |
 | **KI-Chat** | Fragen zu deinen Finanzen stellen |
 

@@ -2,7 +2,7 @@
 
 *Hub: [mobile-app](../mobile-app.md) · related: [settings-desktop-shell](settings-desktop-shell.md),
 [desktop-keyboard-shortcuts](desktop-keyboard-shortcuts.md), [home-screen](home-screen.md),
-[help-content-pipeline](help-content-pipeline.md)*
+[help-content-pipeline](help-content-pipeline.md), [plan-tab](plan-tab.md)*
 
 ## What this is
 
@@ -186,7 +186,8 @@ renders nothing when no rule fires — no empty card, no fallback queue.
 - ABA-920 — settings drawn in labelled groups: the first discoverability step.
 - ABA-921 — this catalog and search. Users could not find features buried in Analytics and
   Settings; a code audit plus a Fable ideation pass named the root cause "there is no index".
-  Next steps: a data-driven "For you" slot, Budgets → Plan, a first-week card.
+  Next steps: a data-driven "For you" slot, Budgets → Plan (done, ABA-923,
+  [plan-tab](plan-tab.md) — it draws its sections from this registry's `plan` group), a first-week card.
 - ABA-922 — the "For you" slot: one contextual suggestion on home, on-device rules over this
   registry. Reviews caught picks made from stores that had not loaded (native hydration, web pull
   failures, web account switch) — hence the readiness invariant.

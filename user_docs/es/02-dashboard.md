@@ -81,7 +81,7 @@ Toca esta tarjeta para abrir la pantalla completa de **Logros** con todas las in
 - Muestra tu gasto actual comparado con tu presupuesto mensual (por ejemplo, **2 846,83 zl de 20 000,00 zl**)
 - Barra de progreso con codigo de colores: verde (bajo control), amarillo (acercandose al limite), rojo/naranja (cerca o por encima del presupuesto)
 - Muestra el **porcentaje utilizado** (por ejemplo, 86% utilizado)
-- Toca la tarjeta para ir a la pestana **Presupuestos** y ver los detalles
+- Toca la tarjeta para ir a la pestaña **Plan** y ver los detalles
 
 > **Nota:** Si no tienes un presupuesto mensual configurado, veras una sugerencia para crear uno.
 

@@ -19,17 +19,22 @@ export interface WishlistLayoutProps {
   data: WishlistScreenData;
 }
 
+export interface WishlistPhoneProps extends WishlistLayoutProps {
+  /** Open with the add form already open (the Plan tab's "+", read from `?add=1` by `WishlistView`). */
+  initialAdding?: boolean;
+}
+
 /**
  * The phone (and narrow web) wishlist: an intro line, the add form behind a
  * button, "Ready to decide" above "Waiting", then "Saved by waiting".
  * Presentational — `data` comes from `WishlistView`, above the width split.
  */
-export function WishlistPhone({ data }: WishlistLayoutProps) {
+export function WishlistPhone({ data, initialAdding = false }: WishlistPhoneProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const insets = useSafeAreaInsets();
-  const [adding, setAdding] = useState(false);
+  const [adding, setAdding] = useState(initialAdding);
   const total = data.waiting.length + data.ready.length;
 
   let body: React.ReactNode;

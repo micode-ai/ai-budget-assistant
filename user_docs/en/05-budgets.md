@@ -8,9 +8,23 @@ Budgets help you control your spending by setting limits for specific time perio
 
 ![Budget details with category breakdown](../img/budgets.jpg)
 
+## The Plan tab
+
+The third tab at the bottom of the screen is **Plan**. It gathers everything you plan with into short sections, each with a **+** to add something and **See all** to open the full list:
+
+- **Budgets** — your budgets at a glance; **See all** opens **All budgets**, the list described below
+- **Goals** — your savings goals
+- **Debts & instalments** — what you owe and what is owed to you, with the next payment
+- **Subscriptions** — your recurring charges and their next renewals
+- **Wishlist** — things you want to buy later
+- **Close the month** — review the month and get ready for the next one
+- **Tools** — the other planning tools
+
+A section with nothing in it yet invites you to add the first item. If a section cannot be loaded, tap it to try again. If you only have viewing access to an account, the **+** buttons are hidden. On a computer the sections are laid out as a board.
+
 ## Budget List
 
-The **Budgets** tab shows all your active budgets:
+**All budgets** (**Plan → Budgets → See all**) shows all your active budgets:
 
 - **Budget name** and period (Daily, Weekly, Monthly, Yearly, Custom)
 - **Progress bar** — visual indicator of spending vs. limit
@@ -26,7 +40,7 @@ The **Budgets** tab shows all your active budgets:
 
 ### Step-by-step
 
-1. Tap **Create Budget** on the Budgets tab (or the **+** button)
+1. Tap **Create Budget** on **All budgets** (or the **+** button, or the **+** in the Budgets section of the Plan tab)
 2. Enter a **Budget Name** (e.g., "Monthly Groceries") — optional: left empty, the budget is named after its category, or after its period ("Monthly Budget")
 3. Select the **Currency**
 4. Choose a **Budget Mode**:

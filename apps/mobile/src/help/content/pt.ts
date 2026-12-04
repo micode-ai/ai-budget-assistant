@@ -146,7 +146,7 @@ Depois do primeiro início de sessão, aparece o ecrã de **Boas-vindas**:
 1. A sua conta **Pessoal** é criada automaticamente
 2. Vá a **Definições** para personalizar o perfil, o fuso horário e o aspeto
 3. Adicione a primeira despesa a partir do **Painel** com os botões de ações rápidas
-4. Configure um orçamento mensal no separador **Orçamento**
+4. Configure um orçamento mensal no separador **Plano** (secção Orçamentos)
 
 ## Visão geral da navegação
 
@@ -156,7 +156,7 @@ A aplicação tem 5 separadores principais na parte inferior do ecrã:
 |---|---|
 | **Painel** | Visão geral rápida, estado do orçamento, ações rápidas |
 | **Transações** | Ver e gerir despesas e receitas |
-| **Orçamento** | Criar e acompanhar limites de gastos |
+| **Plano** | Orçamentos, objetivos, dívidas e prestações, subscrições e fecho do mês |
 | **Análise** | Gráficos, conclusões e análise dos gastos |
 | **Chat IA** | Fazer perguntas sobre as suas finanças |
 
@@ -260,7 +260,7 @@ Toque neste cartão para abrir o ecrã completo de **Conquistas**, com todas as 
 - Mostra os gastos atuais face ao orçamento mensal (por exemplo, **2 846,83 zl de 20 000,00 zl**)
 - Barra de progresso por cores: verde (sob controlo), amarelo (a aproximar-se do limite), vermelho/laranja (perto ou acima do orçamento)
 - Mostra a **percentagem usada** (por exemplo, 86% usado)
-- Toque no cartão para ir para o separador **Orçamento** e ver os detalhes
+- Toque no cartão para ir para o separador **Plano** e ver os detalhes
 
 > **Nota:** Se não tiver um orçamento mensal definido, aparece uma sugestão para criar um.
 
@@ -920,9 +920,23 @@ Os orçamentos ajudam a controlar os gastos, definindo limites para períodos de
 
 ![Detalhes do orçamento com repartição por categoria]({{IMG:budgets.jpg}})
 
+## O separador Plano
+
+O terceiro separador na parte inferior do ecrã é o **Plano**. Reúne tudo o que planeia em secções curtas, cada uma com um **+** para adicionar algo e **Ver tudo** para abrir a lista completa:
+
+- **Orçamentos** — os seus orçamentos num relance; **Ver tudo** abre **Todos os orçamentos**, a lista descrita mais abaixo
+- **Objetivos** — os seus objetivos de poupança
+- **Dívidas e prestações** — o que deve e o que lhe devem, com o próximo pagamento
+- **Subscrições** — os seus pagamentos recorrentes e as próximas renovações
+- **Lista de desejos** — coisas que quer comprar mais tarde
+- **Fechar o mês** — reveja o mês e prepare o seguinte
+- **Ferramentas** — as restantes ferramentas de planeamento
+
+Uma secção ainda vazia convida-o a adicionar o primeiro item. Se uma secção não puder ser carregada, toque nela para tentar novamente. Se tiver apenas acesso de leitura a uma conta, os botões **+** ficam ocultos. Num computador, as secções são apresentadas como um quadro.
+
 ## Lista de orçamentos
 
-O separador **Orçamento** mostra todos os seus orçamentos ativos:
+O ecrã **Todos os orçamentos** (**Plano → Orçamentos → Ver tudo**) mostra todos os seus orçamentos ativos:
 
 - **Nome do orçamento** e período (Diário, Semanal, Mensal, Anual, Personalizado)
 - **Barra de progresso** — indicador visual dos gastos face ao limite
@@ -938,7 +952,7 @@ O separador **Orçamento** mostra todos os seus orçamentos ativos:
 
 ### Passo a passo
 
-1. Toque em **Criar orçamento** no separador Orçamento (ou no botão **+**)
+1. Toque em **Criar orçamento** em **Todos os orçamentos** (ou no botão **+**, ou no **+** da secção Orçamentos do separador Plano)
 2. Escreva o **Nome do orçamento** (por exemplo, «Supermercado mensal») — é opcional: se o deixar em branco, o orçamento fica com o nome da sua categoria ou do seu período («Orçamento mensal»)
 3. Escolha a **Moeda**
 4. Escolha o **Tipo de orçamento**:
@@ -2107,7 +2121,7 @@ As Definições estão agrupadas em secções com título. Toque numa linha para
 
 | Secção | O que contém |
 |---|---|
-| **As minhas ferramentas** | Carteira, Subscrições, Lista de compras, Pedidos de compra, Grupos |
+| **As minhas ferramentas** | Carteira, Lista de compras, Pedidos de compra, Grupos |
 | **Conta** | Perfil, contas, o seu plano, segurança e encriptação |
 | **Personalizar** | Aspeto e idioma, widgets do Painel e ações rápidas, notificações, preferências de IA |
 | **Registo e ligações** | Importar transações, bots de chat, talões por e-mail, aplicações ligadas |
@@ -4324,7 +4338,7 @@ Cada subscrição guarda:
 ## Adicionar uma subscrição
 
 **Manualmente:**
-1. Vá a **Definições → Subscrições** (ou toque no link Subscrições no ecrã inicial)
+1. Vá a **Plano → Subscrições** (ou toque no link Subscrições no ecrã inicial)
 2. Toque no botão **+**
 3. Preencha o nome, o valor, o ciclo de faturação e a data da próxima renovação
 4. Toque em **Guardar**
@@ -4426,7 +4440,7 @@ Abaixo de cerca de 1024 píxeis de largura — o que inclui a maioria dos tablet
 Numa janela larga, as Definições mantêm a lista completa no lado esquerdo, e a opção que escolher abre ao lado em vez de substituir a página — assim pode passar entre Perfil e conta, Notificações e integrações, Categorias e as restantes sem ter de voltar atrás de cada vez.
 
 - A barra de endereço acompanha a sua escolha, por isso pode **guardar uma página de definições nos marcadores** ou recarregá-la e voltar ao mesmo sítio.
-- Algumas linhas continuam a abrir numa página inteira, porque são sítios para trabalhar e não interruptores: **Carteira**, **Lista de compras**, **Pedidos de compra**, **Subscrições** e **Importar transações**.
+- Algumas linhas continuam a abrir numa página inteira, porque são sítios para trabalhar e não interruptores: **Carteira**, **Lista de compras**, **Pedidos de compra** e **Importar transações**.
 - Abrir uma conta em Gerir contas, ou um projeto em Projetos, também abre uma página inteira — com os seus próprios botões de editar e eliminar na barra de título, e uma seta para trás que permite voltar à lista com a mesma linha ainda destacada.
 - **Terminar sessão** está na própria página das Definições, sem nada selecionado; a roda dentada na barra superior permite voltar para lá.
 

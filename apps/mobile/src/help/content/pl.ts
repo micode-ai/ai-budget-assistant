@@ -146,7 +146,7 @@ Po pierwszym zalogowaniu zobaczysz ekran **Witamy**:
 1. Twoje konto **Osobiste** jest tworzone automatycznie
 2. Przejdz do **Ustawienia**, aby dostosowal profil, strefe czasowa i wyglad
 3. Dodaj swoj pierwszy wydatek z poziomu **Pulpit** za pomoca przyciskow szybkich akcji
-4. Skonfiguruj miesiczny budzet w zakladce **Budzety**
+4. Skonfiguruj miesięczny budżet w zakładce **Plan** (sekcja Budżety)
 
 ## Nawigacja
 
@@ -156,7 +156,7 @@ Aplikacja posiada 5 glownych zakladek na dole ekranu:
 |---|---|
 | **Pulpit** | Szybki przeglad, status budzetu, szybkie akcje |
 | **Transakcje** | Przegladanie i zarzadzanie wydatkami oraz przychodami |
-| **Budzety** | Tworzenie i sledzenie limitow wydatkow |
+| **Plan** | Budżety, cele, długi i raty, subskrypcje i zamknięcie miesiąca |
 | **Analityka** | Wykresy, wnioski i analiza wydatkow |
 | **Czat AI** | Zadawaj pytania o swoje finanse |
 
@@ -260,7 +260,7 @@ Dotknij te karte, aby otworzyc pelny ekran **Osiagniec** ze wszystkimi odznakami
 - Pokazuje biezace wydatki w stosunku do budzetu miesiecznego (np. **2 846,83 zl z 20 000,00 zl**)
 - Pasek postepu z kodowaniem kolorami: zielony (pod kontrola), zolty (zblizasz sie do limitu), czerwony/pomaranczowy (blisko lub ponad budzet)
 - Wyswietla **procent wykorzystania** (np. 86% wykorzystano)
-- Dotknij karte, aby przejsc do zakladki **Budzety** po szczegoly
+- Dotknij kartę, aby przejść do zakładki **Plan** po szczegóły
 
 > **Uwaga:** Jezeli nie masz ustawionego budzetu miesiecznego, zobaczysz podpowiedz, aby go utworzyc.
 
@@ -919,9 +919,23 @@ Budżety pomagają kontrolować wydatki poprzez ustalanie limitów na określone
 
 ![Szczegóły budżetu z podziałem na kategorie]({{IMG:budgets.jpg}})
 
+## Zakładka Plan
+
+Trzecia zakładka na dole ekranu to **Plan**. Zbiera wszystko, co planujesz, w krótkich sekcjach — każda ma przycisk **+** do dodawania i **Zobacz wszystko**, które otwiera pełną listę:
+
+- **Budżety** — Twoje budżety w skrócie; **Zobacz wszystko** otwiera **Wszystkie budżety**, czyli listę opisaną poniżej
+- **Cele** — Twoje cele oszczędnościowe
+- **Długi i raty** — ile jesteś winien i ile inni są winni Tobie, wraz z najbliższą płatnością
+- **Subskrypcje** — Twoje płatności cykliczne i ich najbliższe odnowienia
+- **Lista życzeń** — rzeczy, które chcesz kupić później
+- **Zamknij miesiąc** — podsumuj miesiąc i przygotuj się na następny
+- **Narzędzia** — pozostałe narzędzia planowania
+
+Pusta sekcja zachęca do dodania pierwszej pozycji. Jeśli sekcji nie udało się wczytać, dotknij jej, aby spróbować ponownie. Jeśli masz do konta tylko dostęp do odczytu, przyciski **+** są ukryte. Na komputerze sekcje są ułożone w formie tablicy.
+
 ## Lista budżetów
 
-Zakładka **Budżety** wyświetla wszystkie aktywne budżety:
+Ekran **Wszystkie budżety** (**Plan → Budżety → Zobacz wszystko**) wyświetla wszystkie aktywne budżety:
 
 - **Nazwa budżetu** i okres (Dzienny, Tygodniowy, Miesięczny, Roczny, Własny)
 - **Pasek postępu** — wizualny wskaźnik wydatków w stosunku do limitu
@@ -937,7 +951,7 @@ Zakładka **Budżety** wyświetla wszystkie aktywne budżety:
 
 ### Krok po kroku
 
-1. Dotknij **Utwórz budżet** w zakładce Budżety (lub przycisk **+**)
+1. Dotknij **Utwórz budżet** na ekranie Wszystkie budżety (lub przycisk **+**, albo **+** w sekcji Budżety w zakładce Plan)
 2. Wprowadź **Nazwę budżetu** (np. "Miesięczne zakupy spożywcze") — opcjonalnie: jeśli zostawisz pole puste, budżet otrzyma nazwę swojej kategorii lub okresu („Budżet miesięczny”)
 3. Wybierz **Walutę**
 4. Wybierz **Tryb budżetu**:
@@ -2095,7 +2109,7 @@ Ustawienia są podzielone na opisane sekcje. Dotknij dowolnego wiersza, aby otwo
 
 | Sekcja | Zawartość |
 |---|---|
-| **Moje narzędzia** | Portfel, Subskrypcje, Lista zakupów, Wnioski o zakup, Grupy |
+| **Moje narzędzia** | Portfel, Lista zakupów, Wnioski o zakup, Grupy |
 | **Konto** | Profil, konta, twój plan, bezpieczeństwo i szyfrowanie |
 | **Personalizacja** | Wygląd i język, widżety pulpitu i szybkie akcje, powiadomienia, ustawienia AI |
 | **Wprowadzanie i połączenia** | Importuj transakcje, boty czatu, paragony z e-maila, połączone aplikacje |
@@ -4252,7 +4266,7 @@ Każda subskrypcja zawiera:
 ## Dodawanie subskrypcji
 
 **Ręcznie:**
-1. Przejdź do **Ustawienia → Subskrypcje** (lub kliknij link „Subskrypcje" na ekranie głównym)
+1. Przejdź do **Plan → Subskrypcje** (lub kliknij link „Subskrypcje" na ekranie głównym)
 2. Kliknij przycisk **+**
 3. Podaj nazwę, kwotę, cykl rozliczeniowy i datę następnego odnowienia
 4. Kliknij **Zapisz**
@@ -4354,7 +4368,7 @@ Poniżej około 1024 pikseli szerokości — dotyczy to też większości tablet
 W szerokim oknie Ustawienia trzymają całą listę po lewej stronie, a wybrana pozycja otwiera się obok niej, zamiast zastępować stronę — dzięki temu przechodzisz między Profilem, Powiadomieniami, Kategoriami i resztą bez cofania się za każdym razem.
 
 - Pasek adresu podąża za Twoim wyborem, więc możesz **dodać stronę ustawień do zakładek** albo odświeżyć ją i wrócić dokładnie do tego samego miejsca.
-- Kilka pozycji nadal otwiera się na pełnej stronie, bo są miejscami pracy, a nie przełącznikami: **Portfel**, **Lista zakupów**, **Wnioski o zakup**, **Subskrypcje** i **Import**.
+- Kilka pozycji nadal otwiera się na pełnej stronie, bo są miejscami pracy, a nie przełącznikami: **Portfel**, **Lista zakupów**, **Wnioski o zakup** i **Import**.
 - Otwarcie jednego konta z Zarządzania kontami albo jednego projektu z Projektów też otwiera pełną stronę — z własnymi przyciskami edycji i usuwania na belce tytułowej oraz strzałką powrotu, która wraca do listy z tą samą podświetloną pozycją.
 - **Wylogowanie** znajduje się na samej stronie Ustawień, gdy nic nie jest wybrane; koło zębate na górnej belce prowadzi tam z powrotem.
 

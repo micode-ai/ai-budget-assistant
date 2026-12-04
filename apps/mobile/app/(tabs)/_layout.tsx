@@ -205,14 +205,16 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="budgets"
+        name="plan"
         options={{
-          title: t('nav.budgets'),
+          title: t('nav.plan'),
           tabBarIcon: ({ color, size }) => (
             <Image source={tabIcons.budget} style={[tabIconStyles.icon, { width: size, height: size, tintColor: color }]} />
           ),
         }}
       />
+      {/* The old budgets tab: hidden, it only redirects to All budgets (`app/budgets/index.tsx`). */}
+      <Tabs.Screen name="budgets" options={{ href: null }} />
       <Tabs.Screen
         name="analytics"
         options={{

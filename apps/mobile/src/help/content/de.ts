@@ -146,7 +146,7 @@ Nach deiner ersten Anmeldung siehst du den **Willkommen**-Bildschirm:
 1. Dein **Personlich**-Konto wird automatisch erstellt
 2. Gehe zu **Einstellungen**, um dein Profil, die Zeitzone und das Erscheinungsbild anzupassen
 3. Fuge deine erste Ausgabe von der **Ubersicht** uber die Schnellaktions-Schaltflachen hinzu
-4. Richte ein monatliches Budget im **Budgets**-Tab ein
+4. Richte ein monatliches Budget im **Plan**-Tab ein (Bereich Budgets)
 
 ## Navigationsuberblick
 
@@ -156,7 +156,7 @@ Die App hat 5 Haupttabs am unteren Bildschirmrand:
 |---|---|
 | **Ubersicht** | Schnelluberblick, Budgetstatus, Schnellaktionen |
 | **Transaktionen** | Ausgaben und Einkommen anzeigen und verwalten |
-| **Budgets** | Ausgabenlimits erstellen und verfolgen |
+| **Plan** | Budgets, Sparziele, Schulden, Abos, Wunschliste und Monatsabschluss |
 | **Analysen** | Diagramme, Einblicke und Ausgabenanalyse |
 | **KI-Chat** | Fragen zu deinen Finanzen stellen |
 
@@ -260,7 +260,7 @@ Tippe auf das Widget, um den vollstandigen **Erfolge**-Bildschirm zu offnen, wo 
 - Zeigt deine aktuellen Ausgaben im Verhaltnis zu deinem Monatsbudget (z.B. **2 846,83 zl von 20 000,00 zl**)
 - Farbcodierter Fortschrittsbalken: grun (unter Kontrolle), gelb (Limit nahert sich), rot/orange (nahe am oder uber dem Budget)
 - Zeigt den **verbrauchten Prozentsatz** an (z.B. 86% verbraucht)
-- Tippe auf die Karte, um zum **Budgets**-Tab zu navigieren
+- Tippe auf die Karte, um zum **Plan**-Tab zu navigieren
 
 > **Hinweis:** Wenn kein Monatsbudget festgelegt ist, siehst du einen Hinweis, eines zu erstellen.
 
@@ -919,9 +919,23 @@ Budgets helfen dir, deine Ausgaben zu kontrollieren, indem du Limits für bestim
 
 ![Budgetdetails mit Kategorienaufschlüsselung]({{IMG:budgets.jpg}})
 
+## Der Plan-Tab
+
+Der dritte Tab am unteren Bildschirmrand heißt **Plan**. Er bündelt alles, womit du planst, in kurzen Bereichen – jeder mit einem **+** zum Hinzufügen und **Alle anzeigen** für die vollständige Liste:
+
+- **Budgets** – deine Budgets auf einen Blick; **Alle anzeigen** öffnet **Alle Budgets**, die unten beschriebene Liste
+- **Sparziele** – deine Sparziele
+- **Schulden & Raten** – was du schuldest und was dir geschuldet wird, mit der nächsten Zahlung
+- **Abos** – deine wiederkehrenden Zahlungen und ihre nächsten Verlängerungen
+- **Wunschliste** – Dinge, die du später kaufen möchtest
+- **Monat abschließen** – den Monat überprüfen und den nächsten vorbereiten
+- **Werkzeuge** – die übrigen Planungswerkzeuge
+
+Ein Bereich ohne Einträge lädt dich ein, den ersten hinzuzufügen. Lässt sich ein Bereich nicht laden, tippe darauf, um es erneut zu versuchen. Wenn du für ein Konto nur Leserechte hast, sind die **+**-Schaltflächen ausgeblendet. Am Computer werden die Bereiche als Board angeordnet.
+
 ## Budgetliste
 
-Der **Budgets**-Tab zeigt alle deine aktiven Budgets:
+**Alle Budgets** (**Plan → Budgets → Alle anzeigen**) zeigt alle deine aktiven Budgets:
 
 - **Budgetname** und Zeitraum (Täglich, Wöchentlich, Monatlich, Jährlich, Benutzerdefiniert)
 - **Fortschrittsbalken** — visuelle Anzeige der Ausgaben im Verhältnis zum Limit
@@ -937,7 +951,7 @@ Der **Budgets**-Tab zeigt alle deine aktiven Budgets:
 
 ### Schritt für Schritt
 
-1. Tippe auf **Budget erstellen** im Budgets-Tab (oder die **+**-Schaltfläche)
+1. Tippe auf **Budget erstellen** unter **Alle Budgets** (oder die **+**-Schaltfläche, oder das **+** im Bereich Budgets des Plan-Tabs)
 2. Gib einen **Budgetnamen** ein (z.B. "Monatliche Lebensmittel") — optional: Bleibt das Feld leer, heißt das Budget wie seine Kategorie oder nach seinem Zeitraum („Monatsbudget“)
 3. Wähle die **Währung**
 4. Wähle einen **Budget-Modus**:
@@ -2092,7 +2106,7 @@ Die Einstellungen sind in beschriftete Bereiche gegliedert. Tippe auf eine Zeile
 
 | Bereich | Inhalt |
 |---|---|
-| **Meine Werkzeuge** | Geldbörse, Abonnements, Einkaufsliste, Kaufanfragen, Gruppen |
+| **Meine Werkzeuge** | Geldbörse, Einkaufsliste, Kaufanfragen, Gruppen |
 | **Konto** | Profil, Konten, dein Plan, Sicherheit und Verschlüsselung |
 | **Personalisieren** | Darstellung und Sprache, Dashboard-Widgets und Schnellaktionen, Benachrichtigungen, KI-Einstellungen |
 | **Erfassen & verbinden** | Transaktionen importieren, Chat-Bots, E-Mail-Belege, verbundene Apps |
@@ -4227,7 +4241,7 @@ Jedes Abonnement enthält:
 ## Abonnement hinzufügen
 
 **Manuell:**
-1. Gehe zu **Einstellungen → Abonnements** (oder tippe auf den Link „Abonnements" auf dem Startbildschirm)
+1. Gehe zu **Plan → Abos** (oder tippe auf den Link „Abonnements" auf dem Startbildschirm)
 2. Tippe auf die Schaltfläche **+**
 3. Gib Name, Betrag, Abrechnungszyklus und nächstes Verlängerungsdatum ein
 4. Tippe auf **Speichern**
@@ -4329,7 +4343,7 @@ Unter etwa 1024 Pixel Breite — das betrifft auch die meisten im Hochformat geh
 In einem breiten Fenster behalten die Einstellungen die gesamte Liste an der linken Seite, und der gewählte Eintrag öffnet sich daneben, statt die Seite zu ersetzen — so wechseln Sie zwischen Profil, Benachrichtigungen, Kategorien und dem Rest, ohne jedes Mal zurückzugehen.
 
 - Die Adressleiste folgt Ihrer Auswahl, Sie können also **eine Einstellungsseite als Lesezeichen speichern** oder sie neu laden und genau dort landen, wo Sie waren.
-- Einige Einträge öffnen weiterhin eine ganze Seite, weil sie Arbeitsorte und keine Schalter sind: **Geldbeutel**, **Einkaufsliste**, **Kaufanfragen**, **Abonnements** und **Import**.
+- Einige Einträge öffnen weiterhin eine ganze Seite, weil sie Arbeitsorte und keine Schalter sind: **Geldbeutel**, **Einkaufsliste**, **Kaufanfragen** und **Import**.
 - Öffnen Sie ein einzelnes Konto aus der Kontenverwaltung oder ein einzelnes Projekt aus den Projekten, erscheint ebenfalls eine ganze Seite — mit eigenen Schaltflächen zum Bearbeiten und Löschen in der Titelzeile und einem Zurück-Pfeil, der Sie zur Liste mit derselben hervorgehobenen Zeile zurückbringt.
 - Das **Abmelden** liegt auf der Einstellungsseite selbst, wenn nichts ausgewählt ist; das Zahnrad in der oberen Leiste führt dorthin zurück.
 

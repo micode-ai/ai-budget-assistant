@@ -8,9 +8,23 @@ Budgets helfen dir, deine Ausgaben zu kontrollieren, indem du Limits für bestim
 
 ![Budgetdetails mit Kategorienaufschlüsselung](../img/budgets.jpg)
 
+## Der Plan-Tab
+
+Der dritte Tab am unteren Bildschirmrand heißt **Plan**. Er bündelt alles, womit du planst, in kurzen Bereichen – jeder mit einem **+** zum Hinzufügen und **Alle anzeigen** für die vollständige Liste:
+
+- **Budgets** – deine Budgets auf einen Blick; **Alle anzeigen** öffnet **Alle Budgets**, die unten beschriebene Liste
+- **Sparziele** – deine Sparziele
+- **Schulden & Raten** – was du schuldest und was dir geschuldet wird, mit der nächsten Zahlung
+- **Abos** – deine wiederkehrenden Zahlungen und ihre nächsten Verlängerungen
+- **Wunschliste** – Dinge, die du später kaufen möchtest
+- **Monat abschließen** – den Monat überprüfen und den nächsten vorbereiten
+- **Werkzeuge** – die übrigen Planungswerkzeuge
+
+Ein Bereich ohne Einträge lädt dich ein, den ersten hinzuzufügen. Lässt sich ein Bereich nicht laden, tippe darauf, um es erneut zu versuchen. Wenn du für ein Konto nur Leserechte hast, sind die **+**-Schaltflächen ausgeblendet. Am Computer werden die Bereiche als Board angeordnet.
+
 ## Budgetliste
 
-Der **Budgets**-Tab zeigt alle deine aktiven Budgets:
+**Alle Budgets** (**Plan → Budgets → Alle anzeigen**) zeigt alle deine aktiven Budgets:
 
 - **Budgetname** und Zeitraum (Täglich, Wöchentlich, Monatlich, Jährlich, Benutzerdefiniert)
 - **Fortschrittsbalken** — visuelle Anzeige der Ausgaben im Verhältnis zum Limit
@@ -26,7 +40,7 @@ Der **Budgets**-Tab zeigt alle deine aktiven Budgets:
 
 ### Schritt für Schritt
 
-1. Tippe auf **Budget erstellen** im Budgets-Tab (oder die **+**-Schaltfläche)
+1. Tippe auf **Budget erstellen** unter **Alle Budgets** (oder die **+**-Schaltfläche, oder das **+** im Bereich Budgets des Plan-Tabs)
 2. Gib einen **Budgetnamen** ein (z.B. "Monatliche Lebensmittel") — optional: Bleibt das Feld leer, heißt das Budget wie seine Kategorie oder nach seinem Zeitraum („Monatsbudget“)
 3. Wähle die **Währung**
 4. Wähle einen **Budget-Modus**:

@@ -8,9 +8,23 @@ Os orçamentos ajudam você a controlar os gastos definindo limites para períod
 
 ![Detalhes do orçamento com divisão por categoria](../img/budgets.jpg)
 
+## A aba Plano
+
+A terceira aba na parte de baixo da tela é o **Plano**. Ele reúne tudo o que você planeja em seções curtas, cada uma com um **+** para adicionar algo e **Ver tudo** para abrir a lista completa:
+
+- **Orçamentos** — seus orçamentos num relance; **Ver tudo** abre **Todos os orçamentos**, a lista descrita mais abaixo
+- **Metas** — suas metas de economia
+- **Dívidas e parcelamentos** — o que você deve e o que devem a você, com o próximo pagamento
+- **Assinaturas** — suas cobranças recorrentes e as próximas renovações
+- **Lista de desejos** — coisas que você quer comprar mais tarde
+- **Fechar o mês** — revise o mês e se prepare para o próximo
+- **Ferramentas** — as demais ferramentas de planejamento
+
+Uma seção ainda vazia convida você a adicionar o primeiro item. Se uma seção não puder ser carregada, toque nela para tentar de novo. Se você tem apenas acesso de leitura a uma conta, os botões **+** ficam ocultos. No computador, as seções são exibidas como um quadro.
+
 ## Lista de orçamentos
 
-A aba **Orçamento** mostra todos os seus orçamentos ativos:
+A tela **Todos os orçamentos** (**Plano → Orçamentos → Ver tudo**) mostra todos os seus orçamentos ativos:
 
 - **Nome do orçamento** e período (Diário, Semanal, Mensal, Anual, Personalizado)
 - **Barra de progresso** — indicador visual dos gastos em relação ao limite
@@ -26,7 +40,7 @@ A aba **Orçamento** mostra todos os seus orçamentos ativos:
 
 ### Passo a passo
 
-1. Toque em **Criar orçamento** na aba Orçamento (ou no botão **+**)
+1. Toque em **Criar orçamento** em **Todos os orçamentos** (ou no botão **+**, ou no **+** da seção Orçamentos da aba Plano)
 2. Digite o **Nome do orçamento** (por exemplo, “Mercado mensal”) — é opcional: se ficar em branco, o orçamento recebe o nome da categoria ou do período (“Orçamento mensal”)
 3. Selecione a **Moeda**
 4. Escolha o **Tipo de orçamento**:

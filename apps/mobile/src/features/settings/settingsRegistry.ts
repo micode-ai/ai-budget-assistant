@@ -101,7 +101,6 @@ export type SettingsLinkKey =
   | 'wallet'
   | 'shoppingList'
   | 'purchaseRequests'
-  | 'subscriptions'
   | 'groups'
   | 'import'
   | 'subscription'
@@ -168,16 +167,15 @@ export interface SettingsLinkEntry extends SettingsEntryBase {
 export type SettingsEntry = SettingsPaneEntry | SettingsLinkEntry;
 
 /**
- * The four rows that have no other entry point anywhere in the app: none of
+ * The three rows that have no other entry point anywhere in the app: none of
  * them has a top-bar tab, so the settings left pane is the only way to reach
  * them. They may not be dropped, and by the rule above they may not become
- * panes either.
+ * panes either. (Subscriptions left settings: the Plan tab is its home.)
  */
 export const ENTRY_POINT_ONLY_ROUTES: readonly string[] = [
   '/wallet',
   '/shopping-list',
   '/purchase-requests',
-  '/subscriptions',
 ];
 
 /**
@@ -190,7 +188,6 @@ export const SETTINGS_ENTRIES: readonly SettingsEntry[] = [
   // --- My tools: places you work. Links, permanently: they are in settings only because a
   //     phone has no room for more tabs. ---
   { kind: 'link', key: 'wallet', labelKey: 'settingsNav.wallet', route: '/wallet', group: 'tools' },
-  { kind: 'link', key: 'subscriptions', labelKey: 'subscriptionManager.title', route: '/subscriptions', group: 'tools' },
   { kind: 'link', key: 'shoppingList', labelKey: 'shoppingList.title', route: '/shopping-list', group: 'tools' },
   { kind: 'link', key: 'purchaseRequests', labelKey: 'purchaseRequests.settingsTitle', route: '/purchase-requests', group: 'tools' },
   // Shared expense groups (ABA-646). A permanent door for a user who hid the

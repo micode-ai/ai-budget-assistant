@@ -48,6 +48,8 @@ import { useFeatureVisitStore } from './featureVisitStore';
 import { useForYouStore } from './forYouStore';
 import { useWhatsNewStore } from './whatsNewStore';
 import { useDebtStore } from './debtStore';
+import { useUserSubscriptionStore } from './userSubscriptionStore';
+import { resetPlanLoader } from '../features/plan/planLoader';
 import { useUsageSeedStore } from '../features/catalog/featureUsageSeeding';
 import type { AuthStoreSet } from './authStore.types';
 
@@ -670,6 +672,9 @@ export async function logoutAction(set: AuthStoreSet): Promise<void> {
     useUsageSeedStore.getState().reset();
     // The For-you gate reads `loadedAccountId`; a stale one would let the next sign-in pick early.
     useDebtStore.getState().reset();
+    // The Plan tab loads each planning store once per account; stale flags would skip the next user's loads.
+    useUserSubscriptionStore.getState().reset();
+    resetPlanLoader();
     useHydrationStore.setState({ hydratedAccountId: null });
     useScenarioStore.getState().reset();
     useSavedViewStore.getState().reset();

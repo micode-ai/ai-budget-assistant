@@ -81,7 +81,7 @@ Tik op deze kaart om het volledige **Prestaties**-scherm te openen met alle badg
 - Toont je huidige uitgaven afgezet tegen je maandbudget (bijv. **2 846,83 zl van 20 000,00 zl**)
 - Kleurgecodeerde voortgangsbalk: groen (onder controle), geel (limiet nadert), rood/oranje (bijna over of over budget)
 - Toont het **gebruikte percentage** (bijv. 86% gebruikt)
-- Tik op de kaart om naar het tabblad **Budgetten** te gaan voor details
+- Tik op de kaart om naar het tabblad **Plan** te gaan voor details
 
 > **Let op:** Als er geen maandbudget is ingesteld, zie je een hint om er een te maken.
 

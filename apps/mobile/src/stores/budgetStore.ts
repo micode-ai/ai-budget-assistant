@@ -42,6 +42,18 @@ interface BudgetState {
    * and nothing ever retried it.
    */
   lastPullAt: number | null;
+  /** The account `lastPullAt` belongs to (a stamp is no evidence about any other account). */
+  lastPullAccountId: string | null;
+  /** The account a `loadBudgets` last ran to completion for (native readiness; null = none / reset). */
+  loadedAccountId: string | null;
+  /**
+   * The account whose LOCAL (SQLite) read last landed in `budgets` — set before the server pull,
+   * which has no timeout. Native readiness: SQLite is the source of truth there, so a stalled pull
+   * must not hold a budgets card on a skeleton. Meaningless on web (the local read is a `[]` mock).
+   */
+  localLoadedAccountId: string | null;
+  /** The account `error` belongs to. Only local-read failures land here; a failed server pull is swallowed. */
+  errorAccountId: string | null;
   budgetHistory: Record<string, BudgetHistoryEntry[]>;
 
   // Computed
@@ -77,12 +89,18 @@ interface BudgetState {
 // `set`/`get` and keeps only the cross-cutting orchestration (`loadBudgets`),
 // mirroring how walletStore.ts / authStore.ts delegate to their own split
 // modules.
+let budgetLoadSeq = 0;
+
 export const useBudgetStore = create<BudgetState>()(
   subscribeWithSelector((set, get) => ({
     budgets: [],
     isLoading: false,
     error: null,
     lastPullAt: null,
+    lastPullAccountId: null,
+    loadedAccountId: null,
+    localLoadedAccountId: null,
+    errorAccountId: null,
     budgetHistory: {},
 
     activeBudgets: [],
@@ -91,12 +109,17 @@ export const useBudgetStore = create<BudgetState>()(
     loadBudgets: async () => {
       const accountId = useAccountStore.getState().currentAccountId;
       if (!accountId) return;
+      const seq = ++budgetLoadSeq;
+      // A superseded load leaves `isLoading` to the newer one, unless it is itself the latest.
+      const dropStale = () => {
+        if (seq === budgetLoadSeq) set({ isLoading: false });
+      };
 
-      set({ isLoading: true, error: null });
+      set({ isLoading: true, error: null, errorAccountId: null });
       try {
         // 1. Show local data immediately
         const localBudgets = await loadAllBudgets(accountId);
-        if (useAccountStore.getState().currentAccountId !== accountId) return;
+        if (useAccountStore.getState().currentAccountId !== accountId) return dropStale();
 
         // Load allocations for each budget
         for (const budget of localBudgets) {
@@ -115,7 +138,10 @@ export const useBudgetStore = create<BudgetState>()(
         // and `useBudgetsScreenData.ts` (feeding `BudgetsMobile`'s "no
         // budgets yet" empty state) — read an empty list as "there really
         // are no budgets" before the server had a chance to answer.
-        set({ budgets: localBudgets });
+        if (useAccountStore.getState().currentAccountId !== accountId) return dropStale();
+        // A superseded load keeps its rows (as before) but is no readiness evidence: the newer
+        // load stamps when its own read lands.
+        set(seq === budgetLoadSeq ? { budgets: localBudgets, localLoadedAccountId: accountId } : { budgets: localBudgets });
 
         // 2. Sync pending local → server
         get().syncPendingBudgets();
@@ -125,10 +151,12 @@ export const useBudgetStore = create<BudgetState>()(
         await syncBudgetsFromServer(set, get, accountId, localBudgets);
 
         // Server phase settled (either branch above) — safe to clear now.
-        set({ isLoading: false });
+        if (useAccountStore.getState().currentAccountId !== accountId) return dropStale();
+        set({ isLoading: false, loadedAccountId: accountId });
       } catch (e) {
         console.error('Failed to load budgets from SQLite:', e);
-        set({ error: 'Failed to load budgets', isLoading: false });
+        if (useAccountStore.getState().currentAccountId !== accountId) return dropStale();
+        set({ error: 'Failed to load budgets', errorAccountId: accountId, isLoading: false });
       }
     },
 
@@ -150,7 +178,7 @@ export const useBudgetStore = create<BudgetState>()(
     reset: () => {
       clearAllBudgets().catch(() => {});
       clearAllBudgetCategories().catch(() => {});
-      set({ budgets: [], activeBudgets: [], isLoading: false, error: null, budgetHistory: {}, lastPullAt: null, budgetVersion: 0 });
+      set({ budgets: [], activeBudgets: [], isLoading: false, error: null, budgetHistory: {}, lastPullAt: null, lastPullAccountId: null, loadedAccountId: null, localLoadedAccountId: null, errorAccountId: null, budgetVersion: 0 });
     },
   }))
 );

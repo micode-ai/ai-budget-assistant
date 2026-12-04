@@ -146,7 +146,7 @@ Apres votre premiere connexion, vous verrez l'ecran **Bienvenue** :
 1. Votre compte **Personnel** est cree automatiquement
 2. Allez dans **Parametres** pour personnaliser votre profil, fuseau horaire et apparence
 3. Ajoutez votre premiere depense depuis le **Tableau de bord** en utilisant les boutons d'actions rapides
-4. Configurez un budget mensuel dans l'onglet **Budgets**
+4. Configurez un budget mensuel dans l'onglet **Plan** (section Budgets)
 
 ## Apercu de la navigation
 
@@ -156,7 +156,7 @@ L'application comporte 5 onglets principaux en bas de l'ecran :
 |---|---|
 | **Tableau de bord** | Apercu rapide, etat du budget, actions rapides |
 | **Transactions** | Consulter et gerer les depenses et revenus |
-| **Budgets** | Creer et suivre les limites de depenses |
+| **Plan** | Budgets, objectifs, dettes, abonnements et clôture du mois |
 | **Analyses** | Graphiques, aperçus et analyse des depenses |
 | **Chat IA** | Poser des questions sur vos finances |
 
@@ -260,7 +260,7 @@ Appuyez sur le widget pour ouvrir l'ecran complet des **Succes**, ou vous pouvez
 - Affiche vos depenses actuelles par rapport a votre budget mensuel (par ex. **2 846,83 zl sur 20 000,00 zl**)
 - Barre de progression avec code couleur : vert (sous controle), jaune (approche de la limite), rouge/orange (proche ou au-dela du budget)
 - Affiche le **pourcentage utilise** (par ex. 86 % utilise)
-- Appuyez sur la carte pour acceder a l'onglet **Budgets** pour plus de details
+- Appuyez sur la carte pour accéder à l'onglet **Plan** pour plus de détails
 
 > **Note :** Si aucun budget mensuel n'est defini, vous verrez une indication pour en creer un.
 
@@ -919,9 +919,23 @@ Les budgets vous aident à contrôler vos dépenses en définissant des limites 
 
 ![Détails du budget avec répartition par catégorie]({{IMG:budgets.jpg}})
 
+## L'onglet Plan
+
+Le troisième onglet en bas de l'écran est **Plan**. Il rassemble tout ce que vous planifiez en courtes sections, chacune avec un **+** pour ajouter un élément et **Tout voir** pour ouvrir la liste complète :
+
+- **Budgets** — vos budgets en un coup d'œil ; **Tout voir** ouvre **Tous les budgets**, la liste décrite plus bas
+- **Objectifs** — vos objectifs d'épargne
+- **Dettes et échéanciers** — ce que vous devez et ce qu'on vous doit, avec le prochain paiement
+- **Abonnements** — vos paiements récurrents et leurs prochains renouvellements
+- **Liste d’envies** — ce que vous voulez acheter plus tard
+- **Clôturer le mois** — faites le point sur le mois et préparez le suivant
+- **Outils** — les autres outils de planification
+
+Une section encore vide vous invite à ajouter le premier élément. Si une section ne se charge pas, touchez-la pour réessayer. Si vous n'avez qu'un accès en lecture à un compte, les boutons **+** sont masqués. Sur ordinateur, les sections sont disposées en tableau.
+
 ## Liste des budgets
 
-L'onglet **Budgets** affiche tous vos budgets actifs :
+L'écran **Tous les budgets** (**Plan → Budgets → Tout voir**) affiche tous vos budgets actifs :
 
 - **Nom du budget** et période (Quotidien, Hebdomadaire, Mensuel, Annuel, Personnalisé)
 - **Barre de progression** — indicateur visuel des dépenses par rapport à la limite
@@ -937,7 +951,7 @@ L'onglet **Budgets** affiche tous vos budgets actifs :
 
 ### Étape par étape
 
-1. Appuyez sur **Créer un budget** dans l'onglet Budgets (ou le bouton **+**)
+1. Appuyez sur **Créer un budget** dans **Tous les budgets** (ou le bouton **+**, ou le **+** de la section Budgets de l'onglet Plan)
 2. Entrez un **Nom de budget** (par ex. "Courses mensuelles") — facultatif : laissé vide, le budget prend le nom de sa catégorie ou de sa période (« Budget mensuel »)
 3. Sélectionnez la **Devise**
 4. Choisissez un **Mode de budget** :
@@ -2091,7 +2105,7 @@ Les paramètres sont regroupés en sections intitulées. Appuyez sur une ligne p
 
 | Section | Contenu |
 |---|---|
-| **Mes outils** | Portefeuille, Abonnements, Liste de courses, Demandes d'achat, Groupes |
+| **Mes outils** | Portefeuille, Liste de courses, Demandes d'achat, Groupes |
 | **Compte** | Profil, comptes, votre plan, sécurité et chiffrement |
 | **Personnaliser** | Apparence et langue, widgets du tableau de bord et actions rapides, notifications, préférences IA |
 | **Saisie et connexions** | Importer des transactions, bots de chat, reçus par e-mail, applications connectées |
@@ -4214,7 +4228,7 @@ Chaque abonnement contient :
 ## Ajouter un abonnement
 
 **Manuellement :**
-1. Allez dans **Paramètres → Abonnements** (ou appuyez sur le lien « Abonnements » sur l'écran d'accueil)
+1. Allez dans **Plan → Abonnements** (ou appuyez sur le lien « Abonnements » sur l'écran d'accueil)
 2. Appuyez sur le bouton **+**
 3. Saisissez le nom, le montant, le cycle de facturation et la date de prochain renouvellement
 4. Appuyez sur **Enregistrer**
@@ -4316,7 +4330,7 @@ En dessous d’environ 1024 pixels de large — ce qui inclut la plupart des tab
 Dans une fenêtre large, les Réglages gardent toute la liste sur le côté gauche, et l'élément choisi s'ouvre à côté au lieu de remplacer la page — vous passez donc du Profil aux Notifications, aux Catégories et au reste sans revenir en arrière chaque fois.
 
 - La barre d'adresse suit votre choix : vous pouvez **mettre une page de réglages en favori** ou la recharger et retomber exactement où vous étiez.
-- Quelques lignes s'ouvrent toujours en pleine page, parce que ce sont des lieux de travail et non des interrupteurs : **Portefeuille**, **Liste de courses**, **Demandes d'achat**, **Abonnements** et **Import**.
+- Quelques lignes s'ouvrent toujours en pleine page, parce que ce sont des lieux de travail et non des interrupteurs : **Portefeuille**, **Liste de courses**, **Demandes d'achat** et **Import**.
 - Ouvrir un compte depuis la gestion des comptes, ou un projet depuis les Projets, ouvre aussi une pleine page — avec ses propres boutons de modification et de suppression dans la barre de titre, et une flèche de retour qui vous ramène à la liste avec la même ligne mise en évidence.
 - La **déconnexion** se trouve sur la page Réglages elle-même, quand rien n'est sélectionné ; la roue dentée de la barre du haut y ramène.
 

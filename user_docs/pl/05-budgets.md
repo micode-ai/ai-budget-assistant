@@ -8,9 +8,23 @@ Budżety pomagają kontrolować wydatki poprzez ustalanie limitów na określone
 
 ![Szczegóły budżetu z podziałem na kategorie](../img/budgets.jpg)
 
+## Zakładka Plan
+
+Trzecia zakładka na dole ekranu to **Plan**. Zbiera wszystko, co planujesz, w krótkich sekcjach — każda ma przycisk **+** do dodawania i **Zobacz wszystko**, które otwiera pełną listę:
+
+- **Budżety** — Twoje budżety w skrócie; **Zobacz wszystko** otwiera **Wszystkie budżety**, czyli listę opisaną poniżej
+- **Cele** — Twoje cele oszczędnościowe
+- **Długi i raty** — ile jesteś winien i ile inni są winni Tobie, wraz z najbliższą płatnością
+- **Subskrypcje** — Twoje płatności cykliczne i ich najbliższe odnowienia
+- **Lista życzeń** — rzeczy, które chcesz kupić później
+- **Zamknij miesiąc** — podsumuj miesiąc i przygotuj się na następny
+- **Narzędzia** — pozostałe narzędzia planowania
+
+Pusta sekcja zachęca do dodania pierwszej pozycji. Jeśli sekcji nie udało się wczytać, dotknij jej, aby spróbować ponownie. Jeśli masz do konta tylko dostęp do odczytu, przyciski **+** są ukryte. Na komputerze sekcje są ułożone w formie tablicy.
+
 ## Lista budżetów
 
-Zakładka **Budżety** wyświetla wszystkie aktywne budżety:
+Ekran **Wszystkie budżety** (**Plan → Budżety → Zobacz wszystko**) wyświetla wszystkie aktywne budżety:
 
 - **Nazwa budżetu** i okres (Dzienny, Tygodniowy, Miesięczny, Roczny, Własny)
 - **Pasek postępu** — wizualny wskaźnik wydatków w stosunku do limitu
@@ -26,7 +40,7 @@ Zakładka **Budżety** wyświetla wszystkie aktywne budżety:
 
 ### Krok po kroku
 
-1. Dotknij **Utwórz budżet** w zakładce Budżety (lub przycisk **+**)
+1. Dotknij **Utwórz budżet** na ekranie Wszystkie budżety (lub przycisk **+**, albo **+** w sekcji Budżety w zakładce Plan)
 2. Wprowadź **Nazwę budżetu** (np. "Miesięczne zakupy spożywcze") — opcjonalnie: jeśli zostawisz pole puste, budżet otrzyma nazwę swojej kategorii lub okresu („Budżet miesięczny”)
 3. Wybierz **Walutę**
 4. Wybierz **Tryb budżetu**:

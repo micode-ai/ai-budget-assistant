@@ -49,7 +49,7 @@ export default {
   nav: {
     dashboard: 'Pulpit',
     expenses: 'Transakcje',
-    budgets: 'Budżet',
+    plan: 'Plan',
     analytics: 'Analityka',
     aiChat: 'Czat AI',
     newExpense: 'Nowy wydatek',
@@ -5037,6 +5037,36 @@ export default {
         description: "Zapraszaj znajomych i zdobywaj nagrody",
         keywords: "polecenie, zaproś znajomych, nagroda, darmowy miesiąc, kod polecający",
       },
+    },
+  },
+  plan: {
+    allBudgets: 'Wszystkie budżety',
+    sections: {
+      budgets: "Budżety",
+      goals: "Cele",
+      debts: "Długi i raty",
+      subscriptions: "Subskrypcje",
+      wishlist: "Lista życzeń",
+      closeOut: "Zamknij miesiąc",
+      tools: "Narzędzia",
+    },
+    seeAll: "Zobacz wszystko",
+    retry: "Nie udało się wczytać. Dotknij, aby ponowić",
+    empty: {
+      budgets: "Ustaw swój pierwszy budżet",
+      goals: "Wyznacz swój pierwszy cel",
+      debts: "Śledź dług lub plan ratalny",
+      subscriptions: "Dodaj subskrypcję, aby widzieć jej odnowienia",
+      wishlist: "Zapisz coś, co chcesz kupić później",
+    },
+    debts: {
+      owedToYou: "Do odzyskania",
+      youOwe: "Do spłaty",
+      next: "Następna płatność",
+    },
+    closeOut: {
+      body: "Podsumuj miesiąc i przygotuj się na kolejny",
+      now: "Miesiąc się kończy — zamknij go teraz",
     },
   },
 } as const;

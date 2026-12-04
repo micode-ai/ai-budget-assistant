@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { PLAN_ROUTE } from '@/features/plan/planRoutes';
 
 interface DebtsBottomNavProps {
   bottomInset: number;
@@ -23,9 +24,9 @@ export function DebtsBottomNav({ bottomInset }: DebtsBottomNavProps) {
         <Ionicons name="receipt-outline" size={22} color={theme.colors.tabBarInactive} />
         <Text style={styles.tabLabel}>{t('nav.expenses')}</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={styles.tabItem} onPress={() => router.replace('/(tabs)/budgets')}>
+      <TouchableOpacity style={styles.tabItem} onPress={() => router.replace(PLAN_ROUTE)}>
         <Ionicons name="wallet-outline" size={22} color={theme.colors.tabBarInactive} />
-        <Text style={styles.tabLabel}>{t('nav.budgets')}</Text>
+        <Text style={styles.tabLabel}>{t('nav.plan')}</Text>
       </TouchableOpacity>
       <TouchableOpacity style={styles.tabItem} onPress={() => router.replace('/(tabs)/analytics')}>
         <Ionicons name="bar-chart-outline" size={22} color={theme.colors.tabBarInactive} />

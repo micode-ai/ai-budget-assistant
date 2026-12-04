@@ -49,7 +49,7 @@ export default {
   nav: {
     dashboard: 'Dashboard',
     expenses: 'Transactions',
-    budgets: 'Budget',
+    plan: 'Plan',
     analytics: 'Analytics',
     aiChat: 'AI Chat',
     newExpense: 'New Expense',
@@ -5014,6 +5014,36 @@ export default {
         description: "Invite friends and earn rewards",
         keywords: "referral, invite friends, reward, free month, recommend, promo code",
       },
+    },
+  },
+  plan: {
+    allBudgets: 'All budgets',
+    sections: {
+      budgets: "Budgets",
+      goals: "Goals",
+      debts: "Debts & instalments",
+      subscriptions: "Subscriptions",
+      wishlist: "Wishlist",
+      closeOut: "Close the month",
+      tools: "Tools",
+    },
+    seeAll: "See all",
+    retry: "Couldn't load. Tap to retry",
+    empty: {
+      budgets: "Set your first budget",
+      goals: "Set your first goal",
+      debts: "Track a debt or an instalment plan",
+      subscriptions: "Add a subscription to see its renewals",
+      wishlist: "Save something you want to buy later",
+    },
+    debts: {
+      owedToYou: "Owed to you",
+      youOwe: "You owe",
+      next: "Next payment",
+    },
+    closeOut: {
+      body: "Review the month and get ready for the next one",
+      now: "The month is ending — close it now",
     },
   },
 } as const;

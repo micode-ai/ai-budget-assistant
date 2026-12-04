@@ -17,6 +17,8 @@
  * `__tests__/featureRegistry.test.ts`.
  */
 
+import { ALL_BUDGETS_ROUTE } from '@/features/plan/planRoutes';
+
 export const FEATURE_GROUPS = ['capture', 'plan', 'money', 'insights', 'prices', 'together'] as const;
 export type FeatureGroup = (typeof FEATURE_GROUPS)[number];
 
@@ -108,8 +110,9 @@ export const FEATURE_REGISTRY: readonly FeatureEntry[] = [
     id: 'budgets',
     group: 'plan',
     icon: 'pie-chart-outline',
-    route: '/(tabs)/budgets',
-    visitRoutes: ['(tabs)/budgets', 'budget/[id]', 'budget/new'],
+    route: ALL_BUDGETS_ROUTE,
+    // `(tabs)/budgets` is the old tab, kept so visits through a persisted link still count.
+    visitRoutes: ['budgets/index', '(tabs)/budgets', 'budget/[id]', 'budget/new'],
     usedWhen: 'budgets',
   },
   { id: 'goals', group: 'plan', icon: 'flag-outline', route: '/goals', visitRoutes: ['goals/index', 'goals/[id]', 'goals/new'], usedWhen: 'goals' },

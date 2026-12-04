@@ -49,7 +49,7 @@ export default {
   nav: {
     dashboard: 'Dashboard',
     expenses: 'Transacties',
-    budgets: 'Budget',
+    plan: 'Plan',
     analytics: 'Analyse',
     aiChat: 'AI-chat',
     newExpense: 'Nieuwe uitgave',
@@ -5007,6 +5007,36 @@ export default {
         description: "Nodig vrienden uit en verdien beloningen",
         keywords: "doorverwijzing, vrienden uitnodigen, beloning, gratis maand, kortingscode",
       },
+    },
+  },
+  plan: {
+    allBudgets: 'Alle budgetten',
+    sections: {
+      budgets: "Budgetten",
+      goals: "Doelen",
+      debts: "Schulden en termijnen",
+      subscriptions: "Abonnementen",
+      wishlist: "Verlanglijst",
+      closeOut: "Maand afsluiten",
+      tools: "Hulpmiddelen",
+    },
+    seeAll: "Alles bekijken",
+    retry: "Laden mislukt. Tik om het opnieuw te proberen",
+    empty: {
+      budgets: "Stel je eerste budget in",
+      goals: "Stel je eerste doel in",
+      debts: "Houd een schuld of een betaling in termijnen bij",
+      subscriptions: "Voeg een abonnement toe om de verlengingen te zien",
+      wishlist: "Bewaar iets wat je later wilt kopen",
+    },
+    debts: {
+      owedToYou: "Te ontvangen",
+      youOwe: "Te betalen",
+      next: "Volgende betaling",
+    },
+    closeOut: {
+      body: "Blik terug op de maand en bereid de volgende voor",
+      now: "De maand loopt af — sluit hem nu af",
     },
   },
 } as const;

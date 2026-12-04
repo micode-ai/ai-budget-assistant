@@ -49,7 +49,7 @@ Below about 1024 pixels wide — which includes most tablets held upright — th
 On a wide window, Settings keeps the whole list down the left side, and the one you pick opens beside it instead of replacing the page — so you can move between Profile, Notifications, Categories and the rest without going back each time.
 
 - The address bar follows your choice, so you can **bookmark a settings page** or reload it and land back where you were.
-- A few rows still open as a full page, because they are places to work rather than switches: **Wallet**, **Shopping list**, **Purchase requests**, **Subscriptions** and **Import**.
+- A few rows still open as a full page, because they are places to work rather than switches: **Wallet**, **Shopping list**, **Purchase requests** and **Import**.
 - Opening one account from Manage accounts, or one project from Projects, also opens a full page — with its own edit and delete buttons in the title bar, and a back arrow that brings you back to the list with the same row still highlighted.
 - **Signing out** lives on the Settings page itself with nothing selected; the gear in the top bar takes you back there.
 

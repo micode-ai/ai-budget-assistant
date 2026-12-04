@@ -268,6 +268,8 @@ the section you came for — it states what must not break and why. A missing se
 - [month-end-close-out](features/month-end-close-out.md) — the checklist and push two days before a (financial) month ends
 
 ### Budgets
+- [plan-tab](features/plan-tab.md) — the third tab: short sections for budgets, goals, debts,
+  subscriptions, wishlist and close-out, built from the feature registry; All budgets behind it
 - [budgets](features/budgets.md) — periods, the financial month, split-aware progress, the
   projection, threshold pushes
 - [category-merge](features/category-merge.md) — merge a category into another and delete it (API core)

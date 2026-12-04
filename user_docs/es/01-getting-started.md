@@ -81,7 +81,7 @@ Despues de tu primer inicio de sesion, veras la pantalla de **Bienvenida**:
 1. Tu cuenta **Personal** se crea automaticamente
 2. Ve a **Ajustes** para personalizar tu perfil, zona horaria y apariencia
 3. Agrega tu primer gasto desde el **Panel** usando los botones de accion rapida
-4. Configura un presupuesto mensual en la pestana **Presupuestos**
+4. Configura un presupuesto mensual en la pestaña **Plan** (sección Presupuestos)
 
 ## Vista general de la navegacion
 
@@ -91,7 +91,7 @@ La aplicacion tiene 5 pestanas principales en la parte inferior de la pantalla:
 |---|---|
 | **Panel** | Vista rapida, estado del presupuesto, acciones rapidas |
 | **Transacciones** | Ver y gestionar gastos e ingresos |
-| **Presupuestos** | Crear y rastrear limites de gasto |
+| **Plan** | Presupuestos, metas, deudas, suscripciones y cierre del mes |
 | **Analisis** | Graficos, informacion y analisis de gastos |
 | **Chat IA** | Haz preguntas sobre tus finanzas |
 

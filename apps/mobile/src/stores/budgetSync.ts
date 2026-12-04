@@ -37,7 +37,7 @@ interface BudgetSyncState {
 
 type StoreSet = (
   updater:
-    | Partial<BudgetSyncState & { lastPullAt: number | null; isLoading: boolean }>
+    | Partial<BudgetSyncState & { lastPullAt: number | null; lastPullAccountId: string | null; isLoading: boolean }>
     | ((state: BudgetSyncState) => Partial<BudgetSyncState>),
 ) => void;
 type StoreGet = () => BudgetSyncState;
@@ -187,6 +187,7 @@ export async function syncBudgetsFromServer(
         // Only here: the server actually answered. A caught failure below
         // must not set it, or a failed pull would look like a successful one.
         lastPullAt: Date.now(),
+        lastPullAccountId: accountId,
       });
 
       setLastSyncTime(Date.now());

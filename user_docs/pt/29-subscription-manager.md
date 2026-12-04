@@ -19,7 +19,7 @@ Cada subscrição guarda:
 ## Adicionar uma subscrição
 
 **Manualmente:**
-1. Vá a **Definições → Subscrições** (ou toque no link Subscrições no ecrã inicial)
+1. Vá a **Plano → Subscrições** (ou toque no link Subscrições no ecrã inicial)
 2. Toque no botão **+**
 3. Preencha o nome, o valor, o ciclo de faturação e a data da próxima renovação
 4. Toque em **Guardar**

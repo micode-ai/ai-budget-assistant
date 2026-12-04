@@ -193,6 +193,13 @@ function RootNavigator() {
           }}
         />
         <Stack.Screen
+          name="budgets/index"
+          options={{
+            headerShown: true,
+            title: t('plan.allBudgets'),
+          }}
+        />
+        <Stack.Screen
           name="budget/new"
           options={{
             presentation: 'modal',

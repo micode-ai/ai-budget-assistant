@@ -81,7 +81,7 @@ Na je eerste keer inloggen zie je het **Welkom**-scherm:
 1. Je **Persoonlijke** account wordt automatisch aangemaakt
 2. Ga naar **Instellingen** om je profiel, tijdzone en weergave aan te passen
 3. Voeg je eerste uitgave toe vanaf het **Dashboard** met de snelle-actieknoppen
-4. Stel een maandbudget in op het tabblad **Budgetten**
+4. Stel een maandbudget in op het tabblad **Plan** (onderdeel Budgetten)
 
 ## Navigatieoverzicht
 
@@ -91,7 +91,7 @@ De app heeft 5 hoofdtabbladen onderaan het scherm:
 |---|---|
 | **Dashboard** | Snel overzicht, budgetstatus, snelle acties |
 | **Transacties** | Uitgaven en inkomsten bekijken en beheren |
-| **Budgetten** | Uitgavenlimieten maken en bijhouden |
+| **Plan** | Budgetten, doelen, schulden en termijnen, abonnementen en de maand afsluiten |
 | **Analyse** | Grafieken, inzichten en uitgavenanalyse |
 | **AI-chat** | Stel vragen over je financiën |
 

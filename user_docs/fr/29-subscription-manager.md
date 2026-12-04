@@ -19,7 +19,7 @@ Chaque abonnement contient :
 ## Ajouter un abonnement
 
 **Manuellement :**
-1. Allez dans **Paramètres → Abonnements** (ou appuyez sur le lien « Abonnements » sur l'écran d'accueil)
+1. Allez dans **Plan → Abonnements** (ou appuyez sur le lien « Abonnements » sur l'écran d'accueil)
 2. Appuyez sur le bouton **+**
 3. Saisissez le nom, le montant, le cycle de facturation et la date de prochain renouvellement
 4. Appuyez sur **Enregistrer**

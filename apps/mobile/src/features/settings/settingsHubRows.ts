@@ -31,7 +31,6 @@ export interface PhoneHubRow {
 export const PHONE_HUB_ROWS: readonly PhoneHubRow[] = [
   // --- My tools ---
   { key: 'wallet', group: 'tools', icon: 'wallet-outline', labelKey: 'settingsNav.wallet', descriptionKey: 'settingsNav.walletDesc', route: '/wallet' },
-  { key: 'subscriptions', group: 'tools', icon: 'repeat-outline', labelKey: 'subscriptionManager.title', descriptionKey: 'subscriptionManager.settingsSubtitle', route: '/subscriptions' },
   { key: 'shoppingList', group: 'tools', icon: 'basket-outline', labelKey: 'shoppingList.title', descriptionKey: 'shoppingList.settingsSubtitle', route: '/shopping-list' },
   { key: 'purchaseRequests', group: 'tools', icon: 'cart-outline', labelKey: 'purchaseRequests.settingsTitle', descriptionKey: 'purchaseRequests.settingsSubtitle', route: '/purchase-requests' },
   { key: 'groups', group: 'tools', icon: 'people-circle-outline', labelKey: 'groups.title', descriptionKey: 'groups.settingsSubtitle', route: '/groups' },

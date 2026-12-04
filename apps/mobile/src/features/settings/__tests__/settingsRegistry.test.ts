@@ -120,19 +120,20 @@ describe('settingsRegistry', () => {
       .toBe(SETTINGS_ENTRIES.length);
   });
 
-  // Catches: making four features unreachable on desktop. `/wallet`,
-  // `/shopping-list`, `/purchase-requests` and `/subscriptions` have no
-  // top-bar tab, so the settings left pane is their only entry point. They may
-  // not be dropped, and they may not become panes either.
-  it('keeps the four routes that have no other entry point, as links', () => {
+  // Catches: making three features unreachable on desktop. `/wallet`,
+  // `/shopping-list` and `/purchase-requests` have no top-bar tab, so the
+  // settings left pane is their only entry point. They may not be dropped, and
+  // they may not become panes either. (`/subscriptions` left: Plan is its home.)
+  it('keeps the three routes that have no other entry point, as links', () => {
     for (const route of ENTRY_POINT_ONLY_ROUTES) {
       const entry = SETTINGS_ENTRIES.find((e) => e.route === route);
       expect(entry).toBeDefined();
       expect(entry && isLinkEntry(entry)).toBe(true);
     }
     expect(ENTRY_POINT_ONLY_ROUTES).toEqual(
-      expect.arrayContaining(['/wallet', '/shopping-list', '/purchase-requests', '/subscriptions']),
+      expect.arrayContaining(['/wallet', '/shopping-list', '/purchase-requests']),
     );
+    expect(ENTRY_POINT_ONLY_ROUTES).not.toContain('/subscriptions');
   });
 
   // Catches: the Groups door vanishing for a user who hid the `groups` quick
@@ -227,7 +228,7 @@ describe('settingsRegistry', () => {
   it('draws the spec groups in the spec order', () => {
     const drawn = groupInOrder(SETTINGS_ENTRIES).map((g) => [g.group, g.items.map((e) => e.key)]);
     expect(drawn).toEqual([
-      ['tools', ['wallet', 'subscriptions', 'shoppingList', 'purchaseRequests', 'groups']],
+      ['tools', ['wallet', 'shoppingList', 'purchaseRequests', 'groups']],
       ['account', ['profile', 'accounts', 'subscription', 'security']],
       ['personalise', ['appearance', 'widgets', 'notifications', 'ai']],
       ['capture', ['import', 'bots', 'emailReceipts', 'connectedApps']],
@@ -331,8 +332,8 @@ describe('isCurrentSelection', () => {
   // it `resolveSettingsPane(...)?.key`, so a link key cannot reach here today
   // and this is a guard on a future caller passing the raw URL segment — but
   // name the cost rather than call it hypothetical: a link marked current is an
-  // inert row, and `/wallet`, `/shopping-list`, `/purchase-requests` and
-  // `/subscriptions` have no other entry point on desktop at all.
+  // inert row, and `/wallet`, `/shopping-list` and `/purchase-requests` have
+  // no other entry point on desktop at all.
   it('never marks a link row, even when asked by its own key', () => {
     const links = SETTINGS_ENTRIES.filter(isLinkEntry);
     expect(links.length).toBeGreaterThan(0);

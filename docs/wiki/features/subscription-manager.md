@@ -16,7 +16,8 @@ reminds them before a renewal, and books each renewal as an expense.
   behind `ViewerBlockGuard`)
 - Mobile: `src/stores/userSubscriptionStore.ts`, `app/subscriptions/{index,new,[id]}.tsx`,
   `src/components/subscriptions/SubscriptionCalendarView.tsx`, `src/hooks/useSubscriptionCalendar.ts`
-- Entry points in the app: the Settings hub (`settingsRegistry.ts` / `SettingsHubMobile.tsx`), the
+- Entry points in the app: the Plan tab's Subscriptions section ([plan-tab](plan-tab.md); the
+  Settings row was removed in ABA-923), the feature catalog, the
   `subscriptions` quick action, the desktop dashboard's attention panel and rail quick links, and
   Fat Finder's "Track this" on a subscription finding (pre-fills `new.tsx`)
 

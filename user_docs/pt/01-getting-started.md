@@ -81,7 +81,7 @@ Depois do primeiro início de sessão, aparece o ecrã de **Boas-vindas**:
 1. A sua conta **Pessoal** é criada automaticamente
 2. Vá a **Definições** para personalizar o perfil, o fuso horário e o aspeto
 3. Adicione a primeira despesa a partir do **Painel** com os botões de ações rápidas
-4. Configure um orçamento mensal no separador **Orçamento**
+4. Configure um orçamento mensal no separador **Plano** (secção Orçamentos)
 
 ## Visão geral da navegação
 
@@ -91,7 +91,7 @@ A aplicação tem 5 separadores principais na parte inferior do ecrã:
 |---|---|
 | **Painel** | Visão geral rápida, estado do orçamento, ações rápidas |
 | **Transações** | Ver e gerir despesas e receitas |
-| **Orçamento** | Criar e acompanhar limites de gastos |
+| **Plano** | Orçamentos, objetivos, dívidas e prestações, subscrições e fecho do mês |
 | **Análise** | Gráficos, conclusões e análise dos gastos |
 | **Chat IA** | Fazer perguntas sobre as suas finanças |
 
