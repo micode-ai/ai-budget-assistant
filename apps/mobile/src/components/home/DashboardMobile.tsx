@@ -14,6 +14,12 @@ import { DemoBanner } from '@/components/demo/DemoBanner';
 import { IosInstallCard } from '@/components/home/IosInstallCard';
 import { useDashboardReadiness } from '@/hooks/useDashboardReadiness';
 import { useForYouSuggestion } from '@/features/forYou/useForYouSuggestion';
+import { useRouter } from 'expo-router';
+import { FirstWeekCard } from '@/components/home/FirstWeekCard';
+import { useFirstWeekCard } from '@/features/firstWeek/useFirstWeekCard';
+import { forYouAllowedByFirstWeek } from '@/features/firstWeek/firstWeekReadiness';
+import { useFirstWeekStore } from '@/stores/firstWeekStore';
+import { toDateInputValue } from '@/utils/dateInput';
 
 export function DashboardMobile() {
   const [safeToSpendSheetVisible, setSafeToSpendSheetVisible] = useState(false);
@@ -66,7 +72,18 @@ export function DashboardMobile() {
   // /expenses or /incomes pull is swallowed and still ends a hydrate cycle with empty stores,
   // so the gate needs the same pull-landed readiness the desktop uses.
   const readiness = useDashboardReadiness();
-  const forYou = useForYouSuggestion({ enabled: widgetVisibility.forYou, ready: readiness.transactions });
+  const router = useRouter();
+  const firstWeek = useFirstWeekCard({ enabled: true });
+  const firstWeekEndedOn = useFirstWeekStore((s) => s.progress.endedOn);
+  const forYou = useForYouSuggestion({
+    enabled: widgetVisibility.forYou,
+    ready: readiness.transactions,
+    firstWeekAllows: forYouAllowedByFirstWeek({
+      cardVisible: firstWeek.state.kind !== 'hidden',
+      endedOn: firstWeekEndedOn,
+      today: toDateInputValue(new Date()),
+    }),
+  });
 
   const widgetCtx: HomeWidgetContext = {
     widgetVisibility,
@@ -130,6 +147,12 @@ export function DashboardMobile() {
       >
         {/* iOS web only: the "Add to Home Screen" guide (a native no-op; ABA-645) */}
         {!isDesktopWeb && <IosInstallCard />}
+        <FirstWeekCard
+          layout="card"
+          state={firstWeek.state}
+          onOpenStep={(id) => firstWeek.open(id, (route) => router.push(route as never))}
+          onDismiss={firstWeek.dismiss}
+        />
         {(() => {
           const investmentEl = currentAccountType === 'investment' && investmentSummary ? (
             <InvestmentCard key="investment" ctx={widgetCtx} />

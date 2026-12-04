@@ -2,18 +2,19 @@
  * How the first-run entry cards lay out at a given content width.
  *
  * Pure, so the thresholds are testable without a renderer — the same reason
- * `resolveWebFirstRun`, `resolveSetupSteps` and `webFirstRunView` are pure.
+ * `resolveWebFirstRun`, `resolveFirstWeekCard` and `webFirstRunView` are pure.
  * Nothing in this repo renders a component in CI, so an off-by-one here would
  * otherwise be invisible until someone resized a browser.
  */
 
 /**
  * At or above this measured content width the three secondary entry cards sit
- * in ONE row, and the setup checklist is laid out as a horizontal band.
+ * in ONE row, and the first-week checklist is laid out as a horizontal band.
  *
  * Both read the same number on purpose: they are stacked full-width siblings,
  * so the width that stops three cards fitting side by side is the same width
- * that stops three checklist steps fitting side by side.
+ * that stops three checklist steps fitting side by side — and the band holds
+ * three steps per row (`CHECKLIST_BAND_CELL_BASIS`).
  */
 export const FIRST_RUN_ROW_THREE_UP_WIDTH = 900;
 
@@ -59,10 +60,25 @@ export function entryCardBasis(regime: EntryRowRegime): `${number}%` {
  * Is the checklist drawn as a horizontal band (steps across) rather than as a
  * stack of rows?
  *
- * Only in the widest regime. A band whose three steps are squeezed under
- * 300px each stops reading as a progress strip and starts reading as three
- * truncated labels.
+ * Only in the widest regime. A band whose steps are squeezed under ~270px
+ * each stops reading as a progress strip and starts reading as truncated
+ * labels.
  */
 export function isChecklistBand(regime: EntryRowRegime): boolean {
   return regime === 'three';
 }
+
+/**
+ * `flexBasis` of one first-week step in the band, paired with `flexGrow: 1`
+ * and the `CHECKLIST_CELL_MAX_WIDTH` cap: three steps per row, so the six
+ * steps sit in two rows of three directly under the row of three entry cards.
+ *
+ * The old setup checklist had three steps and drew them in ONE row of
+ * `flex: 1` cells. Six in one row at the band's narrowest width (900px of
+ * content, five gaps) leaves roughly 130px a step — the truncated-labels
+ * failure `isChecklistBand` exists to avoid. Wrapping three-up keeps every
+ * cell at the width three entry cards get at the same content width. The
+ * max-width cap still bites on wide screens, so the leftover lands at the
+ * band's right edge rather than inside every cell.
+ */
+export const CHECKLIST_BAND_CELL_BASIS = entryCardBasis('three');

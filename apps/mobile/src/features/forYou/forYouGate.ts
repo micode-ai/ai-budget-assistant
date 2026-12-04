@@ -6,9 +6,17 @@
 import { SEEDED_PROBES, type UsageProbe } from '../catalog/featureRegistry';
 import { resolveForYou, type ForYouCandidate, type ForYouState } from './selectForYou';
 
-/** Widget shown, data ready (web dashboard readiness), and no What's New spotlight this session. */
-export function forYouActive(a: { enabled: boolean; ready: boolean; whatsNewShown: boolean }): boolean {
-  return a.enabled && a.ready && !a.whatsNewShown;
+/**
+ * Widget shown, data ready (web dashboard readiness), no What's New spotlight this session, and the
+ * first-week card allows it (`forYouAllowedByFirstWeek`; absent = allowed).
+ */
+export function forYouActive(a: {
+  enabled: boolean;
+  ready: boolean;
+  whatsNewShown: boolean;
+  firstWeekAllows?: boolean;
+}): boolean {
+  return a.enabled && a.ready && !a.whatsNewShown && a.firstWeekAllows !== false;
 }
 
 /** Probes answered by the expense/income stores, which `hydrateTransactions` fills. */

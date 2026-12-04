@@ -63,7 +63,7 @@ La pantalla principal usa el espacio extra para poner delante de ti lo que neces
 - Los **atajos que usas más a menudo** están en esa columna estrecha: registrar un cambio de divisa, mover dinero entre cuentas, el conversor, tus suscripciones, la lista de la compra y las solicitudes de compra. Los tres primeros se abren sobre la pantalla principal; los demás son pantallas propias. Qué atajos aparecen, y en qué orden, lo decide la misma lista **Acciones rápidas** en Ajustes → Widgets que usa el teléfono: si desactivas uno allí, también desaparece aquí.
 - **Todo lo que añades se abre sobre la pantalla principal** — un gasto, un saldo inicial, un presupuesto — así te quedas en la pantalla que estabas leyendo.
 - La **campana** abre tus avisos e invitaciones como un panel, no como una página aparte.
-- Una **cuenta recién creada** ve una lista corta de primeros pasos en lugar de una pantalla de tarjetas vacías: escanear un recibo, escribirlo a mano o fijar un saldo inicial.
+- Una **cuenta recién creada** ve la tarjeta **Tu primera semana** en la columna estrecha — y, en una pantalla principal vacía, como una franja de seis pasos con una ✕ — en lugar de una simple lista de configuración. Cada paso abre su formulario sobre la pantalla principal.
 
 ## El chat en una pantalla grande
 

@@ -343,6 +343,19 @@ Dotknij **Dotknij, aby zobaczyć szczegóły**, aby otworzyć pełny ekran Kalen
 
 Przeciagnij w dol w dowolnym miejscu na Pulpicie, aby odswiezyc wszystkie dane i zsynchronizowac z serwerem.
 
+## Twój pierwszy tydzień
+
+W pierwszych siedmiu dniach ekran główny pokazuje krótką kartę **Twój pierwszy tydzień** z podstawami, każda na jedno stuknięcie:
+
+- Dodaj pierwszy wydatek
+- Zeskanuj paragon
+- Zapisz przychód
+- Ustaw saldo portfela
+- Ustaw budżet
+- Ustaw cel oszczędnościowy
+
+Każda linia odhacza się sama, gdy te dane naprawdę są w aplikacji — nic nie trzeba zaznaczać ręcznie. Odhaczona linia zostaje odhaczona. Stuknij linię, która jest jeszcze otwarta, aby przejść prosto do jej ekranu. Karta znika, gdy wszystko jest zrobione (z krótką linią „wszystko gotowe”), po siedmiu dniach albo gdy stukniesz **Ukryj** (✕). Nie jest pokazywana osobom z dostępem tylko do odczytu we wspólnym koncie, a gdy jest widoczna, podpowiedź „Dla Ciebie” czeka.
+
 ## FAQ
 
 - **P: Dlaczego Pulpit pokazuje 0 dla wszystkiego?**
@@ -4382,7 +4395,7 @@ Ekran główny wykorzystuje dodatkowe miejsce, żeby pokazać to, co wymaga uwag
 - **Skróty, których używasz najczęściej**, stoją w tej wąskiej kolumnie: zapisanie wymiany waluty, przeniesienie pieniędzy między kontami, przelicznik, Twoje subskrypcje, lista zakupów i wnioski o zakup. Pierwsze trzy otwierają się na wierzchu ekranu głównego, pozostałe to osobne ekrany. Które skróty się pokazują i w jakiej kolejności, decyduje ta sama lista **Szybkie akcje** w Ustawieniach → Widżety, z której korzysta telefon: wyłącz coś tam, i zniknie też tutaj.
 - **Wszystko, co dodajesz, otwiera się nad ekranem głównym** — wydatek, saldo początkowe, budżet — więc zostajesz na ekranie, który właśnie czytasz.
 - **Dzwonek** otwiera alerty i zaproszenia jako panel, a nie osobną stronę.
-- **Nowo utworzone konto** widzi krótką listę kroków startowych, a nie ekran pustych kart: zeskanuj paragon, wpisz go ręcznie albo ustaw saldo początkowe.
+- **Nowo utworzone konto** widzi kartę **Twój pierwszy tydzień** w wąskiej kolumnie — a na pustym ekranie głównym jako pas sześciu kroków z ✕ — zamiast zwykłej listy startowej. Każdy krok otwiera swój formularz nad ekranem głównym.
 
 ## Czat na dużym ekranie
 

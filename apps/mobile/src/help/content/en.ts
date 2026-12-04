@@ -343,6 +343,19 @@ Tap **Tap to view details** to open the full Calendar screen with three tabs:
 
 Pull down anywhere on the Dashboard to refresh all data and sync with the server.
 
+## Your first week
+
+In your first seven days, the home screen shows a short card called **Your first week** with the basics, one tap each:
+
+- Add your first expense
+- Scan a receipt
+- Record an income
+- Set your wallet balance
+- Set a budget
+- Set a savings goal
+
+Each line ticks itself when you really have that data in the app — nothing to check off by hand. A line that has ticked stays ticked. Tap a line that is still open to go straight to its screen. The card disappears once everything is done (with a short "all set" line), after the seven days, or when you tap **Hide** (✕). It is not shown to viewers of a shared account, and while it is on screen the "For you" suggestion waits.
+
 ## FAQ
 
 - **Q: Why does the Dashboard show \$0 for everything?**
@@ -4454,7 +4467,7 @@ The dashboard uses the extra room to put what needs your attention in front of y
 - The **shortcuts you reach for often** stand in that narrow column: recording a currency exchange, moving money between accounts, the converter, your subscriptions, the shopping list and purchase requests. The first three open over the dashboard; the rest are their own screens. Which shortcuts appear, and in what order, comes from the same **Quick actions** list in Settings → Widgets that your phone uses — turn one off there and it goes from here too.
 - **Anything you add opens over the dashboard** — an expense, a starting balance, a budget — so you stay on the screen you were reading.
 - The **bell** opens your alerts and invitations as a panel instead of a separate page.
-- A **brand-new account** sees a short setup checklist rather than a screen of empty cards: scan a receipt, type one in, or set a starting balance.
+- A **new account** sees the **Your first week** card in the narrow column — and, on an empty dashboard, as a band of six steps with a ✕ — instead of a plain checklist. Each step opens its form over the dashboard.
 
 ## The Chat on a Wide Screen
 

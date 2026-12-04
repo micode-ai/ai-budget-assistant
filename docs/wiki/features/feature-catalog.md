@@ -161,6 +161,10 @@ renders nothing when no rule fires — no empty card, no fallback queue.
   reset on logout with the seed store and the debt store.
 - **Close-out is suggested once ever** — the slot is for discovery, not a monthly reminder.
 
+**The first-week card is the sibling slot for brand-new users.** While it is visible (and until the
+day after it ended) "For you" makes no pick and persists nothing — see
+[first-week-card](first-week-card.md).
+
 ## Known gaps
 
 - "For you": a financial-month anchor changed in settings can leave the close-out window stale until

@@ -63,7 +63,7 @@ The dashboard uses the extra room to put what needs your attention in front of y
 - The **shortcuts you reach for often** stand in that narrow column: recording a currency exchange, moving money between accounts, the converter, your subscriptions, the shopping list and purchase requests. The first three open over the dashboard; the rest are their own screens. Which shortcuts appear, and in what order, comes from the same **Quick actions** list in Settings → Widgets that your phone uses — turn one off there and it goes from here too.
 - **Anything you add opens over the dashboard** — an expense, a starting balance, a budget — so you stay on the screen you were reading.
 - The **bell** opens your alerts and invitations as a panel instead of a separate page.
-- A **brand-new account** sees a short setup checklist rather than a screen of empty cards: scan a receipt, type one in, or set a starting balance.
+- A **new account** sees the **Your first week** card in the narrow column — and, on an empty dashboard, as a band of six steps with a ✕ — instead of a plain checklist. Each step opens its form over the dashboard.
 
 ## The Chat on a Wide Screen
 

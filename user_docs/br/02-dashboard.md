@@ -164,6 +164,19 @@ Toque em **Toque para ver os detalhes** para abrir a tela completa do Calendári
 
 Puxe para baixo em qualquer ponto do Painel para atualizar todos os dados e sincronizar com o servidor.
 
+## Sua primeira semana
+
+Nos seus primeiros sete dias, a tela inicial mostra um card curto, **Sua primeira semana**, com o essencial, cada um a um toque:
+
+- Adicione sua primeira despesa
+- Escaneie um recibo
+- Registre uma receita
+- Defina o saldo da carteira
+- Defina um orçamento
+- Defina uma meta de economia
+
+Cada linha se marca sozinha quando esses dados realmente existem no app — não há nada para marcar à mão. Uma linha marcada continua marcada. Toque em uma linha ainda aberta para ir direto à tela dela. O card some quando tudo está feito (com uma breve linha de «tudo pronto»), depois dos sete dias ou quando você toca em **Ocultar** (✕). Ele não aparece para quem só visualiza uma conta compartilhada e, enquanto está na tela, a sugestão «Para você» espera.
+
 ## Perguntas frequentes
 
 - **P: Por que o Painel mostra $0 em tudo?**

@@ -8,12 +8,11 @@ import { useWebFirstRun } from '@/hooks/useWebFirstRun';
 import { useDashboardReadiness } from '@/hooks/useDashboardReadiness';
 import { SafeToSpendSheet } from '@/components/home/SafeToSpendSheet';
 import { SECOND_RAIL_MIN_WIDTH } from '@/components/webLayout.constants';
-import { resolveSetupSteps, shouldShowSetupChecklist } from '@/features/onboarding/resolveSetupSteps';
-import { useBudgetStore } from '@/stores/budgetStore';
-import { useExpenseStore } from '@/stores/expenseStore';
-import { useIncomeStore } from '@/stores/incomeStore';
-import { useWalletStore } from '@/stores/walletStore';
-import { useFirstRunStore } from '@/stores/firstRunStore';
+import { useFirstWeekCard } from '@/features/firstWeek/useFirstWeekCard';
+import { forYouAllowedByFirstWeek } from '@/features/firstWeek/firstWeekReadiness';
+import type { FirstWeekStepId } from '@/features/firstWeek/firstWeekSteps';
+import { useFirstWeekStore } from '@/stores/firstWeekStore';
+import { toDateInputValue } from '@/utils/dateInput';
 import { usePurchaseRequestStore } from '@/stores/purchaseRequestStore';
 import { useUserSubscriptionStore } from '@/stores/userSubscriptionStore';
 import { isPurchaseRequestAccount } from '@/features/dashboard/attentionEnrichment';
@@ -101,7 +100,7 @@ export function DashboardDesktop() {
    * scanner's "Edit" hands to the manual form.
    *
    * ONE slot for the whole screen. Three surfaces open dialogs — the first-run
-   * entry cards, the setup checklist's steps, and the ordinary rail's quick
+   * entry cards, the first-week card's steps, and the ordinary rail's quick
    * actions — and several of their destinations overlap. A slot per surface
    * would let two be open at once and would give the same action two
    * implementations; `resolveDialogAction` is the single table that says which
@@ -135,7 +134,7 @@ export function DashboardDesktop() {
   const { width } = useWindowDimensions();
   const showSecondRail = width >= SECOND_RAIL_MIN_WIDTH;
 
-  const { view: firstRunView, pullAnswered, skip: skipFirstRun } = useWebFirstRun();
+  const { view: firstRunView, skip: skipFirstRun } = useWebFirstRun();
 
   /**
    * Which figures the screen may state as fact yet (ABA-521). Two uses below:
@@ -175,18 +174,6 @@ export function DashboardDesktop() {
     hasSafeToSpend,
     rates,
   } = useHomeScreenData();
-
-  // Checklist inputs. `expenses`/`incomes` are not on `useHomeScreenData`'s
-  // return, so they are read here directly — the same two stores it already
-  // subscribes to through `hydrateTransactions`.
-  const expenseCount = useExpenseStore((s) => s.expenses.length);
-  const incomeCount = useIncomeStore((s) => s.incomes.length);
-  const budgets = useBudgetStore((s) => s.budgets);
-  // The wallet's own "has the server answered" evidence, the twin of
-  // `pullAnswered` for the third source the checklist reads from.
-  const walletPullAt = useWalletStore((s) => s.lastPullAt);
-  const checklistDismissed = useFirstRunStore((s) => s.checklistDismissed);
-  const dismissChecklist = useFirstRunStore((s) => s.dismissChecklist);
 
   // ---- Phase B: the two extra reads --------------------------------------
   //
@@ -229,24 +216,11 @@ export function DashboardDesktop() {
     }
   }, [currentAccountId, currentAccountType, loadSubscriptions, loadPendingPurchaseRequests]);
 
-  // ANY active budget, not `monthlyBudgetSummary.budgetCount`, which filters
-  // `period === 'monthly'`. The row says "Create Budget" and says nothing
-  // about a period, so counting monthly-only left a user whose single budget
-  // is weekly or yearly staring at an instruction they had already followed,
-  // on a row they could never tick. This is the identical filter
-  // `useFinancialHealthScore` applies for its own budget-adherence component
-  // — the component this step exists to unblock — so the tick and the score
-  // cannot disagree about what counts.
-  const activeBudgetCount = useMemo(
-    () => budgets.filter((b) => b.isActive && !b.isDeleted).length,
-    [budgets],
-  );
-
   /**
    * The rail's quick-links card (`RailQuickLinks`): the quick actions that are
    * NOT capture actions — exchange, converter, transfers, subscriptions, and
-   * the two shopping destinations. Resolved HERE, beside `setupSteps` and
-   * `showChecklist`, so the rail keeps holding no opinion of its own about
+   * the two shopping destinations. Resolved HERE, beside the first-week card's
+   * state, so the rail keeps holding no opinion of its own about
    * what it may show; `railQuickLinks.ts` owns every rule.
    *
    * Read from `quickActionStore` on purpose, unlike the fixed capture card
@@ -267,46 +241,42 @@ export function DashboardDesktop() {
     [quickActionOrder, quickActionVisibility, currentAccountType, canEdit],
   );
 
-  const setupSteps = useMemo(
-    () =>
-      resolveSetupSteps({
-        expenseCount,
-        incomeCount,
-        walletCurrencyCount: walletSummary.length,
-        budgetCount: activeBudgetCount,
-      }),
-    [expenseCount, incomeCount, walletSummary.length, activeBudgetCount],
-  );
+  // Either branch that draws the first-week card is on screen: the first-run
+  // panel (as a band) or the ordinary dashboard (in the rail). Never behind the
+  // initial loader — a card that ticks and stamps "all set" while nothing is
+  // drawn would spend its one "all set" showing on a spinner.
+  const firstRunShown = firstRunView === 'first-run' && !readiness.showInitialLoader;
+  const dashboardMounted = firstRunView === 'dashboard' && !readiness.showInitialLoader;
 
-  // The whole rule is `shouldShowSetupChecklist` — pure, so the five
-  // conditions are pinned by tests rather than living as an `&&` chain in a
-  // component nothing in this repo's CI renders.
-  //
-  // All three steps go in, never a pre-filtered list: `[].every(...)` is
-  // `true`, so filtering the done ones out first would report a fresh account
-  // as fully set up and hide the card exactly when it is most useful.
-  //
-  // Both pull flags are doing real work. After the wait bound elapses the view
-  // becomes `'dashboard'` with the server possibly still silent, and a
-  // checklist derived from counts nobody has confirmed would tell an
-  // established, fully-configured user to add their first transaction — or,
-  // via the wallet count, to set a balance they set months ago.
-  const showChecklist = shouldShowSetupChecklist({
-    isDashboardView: firstRunView === 'dashboard',
-    canEdit,
-    transactionPullAnswered: pullAnswered,
-    walletPullAnswered: walletPullAt !== null,
-    dismissed: checklistDismissed,
-    steps: setupSteps,
-  });
+  // The first-week card (replaces the old setup checklist on desktop — one
+  // checklist on both platforms). Called ONCE here and passed down, like
+  // `useForYouSuggestion`: only one dashboard is mounted at a time
+  // (`DashboardView.web.tsx` picks this or `DashboardMobile` by width), so
+  // there is a single writer of its ticks and stamps. Steps resolve through
+  // `openRoute`, so a step opens the same dialog the quick actions do, or
+  // navigates (the goal step) — `resolveDialogAction` stays the one table.
+  const firstWeek = useFirstWeekCard({ enabled: firstRunShown || dashboardMounted });
+  const firstWeekEndedOn = useFirstWeekStore((s) => s.progress.endedOn);
+  const { open: openFirstWeek } = firstWeek;
+  const openFirstWeekStep = useCallback(
+    (id: FirstWeekStepId) => openFirstWeek(id, openRoute),
+    [openFirstWeek, openRoute],
+  );
 
   // Once per dashboard (see `useForYouSuggestion`), gated on the transaction readiness — and only
   // while the dashboard branch (and with it the rail that shows the card) is mounted, so no pick is
   // made and persisted behind the loader or the first-run panel.
-  const dashboardMounted = firstRunView === 'dashboard' && !readiness.showInitialLoader;
+  //
+  // Also gated off while the first-week card is visible and until the day
+  // after it ended (`forYouAllowedByFirstWeek`) — the same call `DashboardMobile` makes.
   const forYou = useForYouSuggestion({
     enabled: widgetVisibility.forYou && dashboardMounted,
     ready: readiness.transactions,
+    firstWeekAllows: forYouAllowedByFirstWeek({
+      cardVisible: firstWeek.state.kind !== 'hidden',
+      endedOn: firstWeekEndedOn,
+      today: toDateInputValue(new Date()),
+    }),
   });
 
   const widgetCtx: HomeWidgetContext = {
@@ -347,7 +317,9 @@ export function DashboardDesktop() {
         ) : firstRunView === 'first-run' ? (
           <FirstRunPanel
             onSkip={skipFirstRun}
-            setupSteps={setupSteps}
+            firstWeek={firstWeek.state}
+            onOpenFirstWeekStep={openFirstWeekStep}
+            onDismissFirstWeek={firstWeek.dismiss}
             onOpenRoute={openRoute}
           />
         ) : (
@@ -365,10 +337,10 @@ export function DashboardDesktop() {
               ctx={widgetCtx}
               widgetOrder={widgetOrder}
               secondRailVisible={showSecondRail}
-              setupSteps={setupSteps}
+              firstWeek={firstWeek.state}
+              onOpenFirstWeekStep={openFirstWeekStep}
+              onDismissFirstWeek={firstWeek.dismiss}
               quickLinks={quickLinks}
-              showChecklist={showChecklist}
-              onDismissChecklist={dismissChecklist}
               onOpenRoute={openRoute}
             />
           </View>
@@ -386,7 +358,7 @@ export function DashboardDesktop() {
       {/* Every dashboard flow that resolves in place, as dialogs over the
           dashboard rather than routes that replace it — this screen's own
           thesis is that navigating away IS the user leaving. Opened by three
-          surfaces (first-run entry cards, setup checklist steps, rail quick
+          surfaces (first-run entry cards, first-week card steps, rail quick
           actions), all of which hand a route to `openRoute` above.
 
           **Mounted HERE, outside the `firstRunView` branch above, and that

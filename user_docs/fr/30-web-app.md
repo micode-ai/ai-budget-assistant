@@ -63,7 +63,7 @@ Le tableau de bord se sert de la place supplémentaire pour mettre devant vous c
 - Les **raccourcis dont vous vous servez le plus** se trouvent dans cette colonne étroite : enregistrer un change de devise, transférer de l’argent entre comptes, le convertisseur, vos abonnements, la liste de courses et les demandes d’achat. Les trois premiers s’ouvrent par-dessus le tableau de bord ; les autres sont des écrans à part entière. Quels raccourcis apparaissent, et dans quel ordre, dépend de la même liste **Actions rapides** dans Réglages → Widgets que celle du téléphone : désactivez-en un là-bas et il disparaît aussi ici.
 - **Tout ce que vous ajoutez s'ouvre par-dessus le tableau de bord** — une dépense, un solde de départ, un budget — vous restez donc sur l'écran que vous lisiez.
 - La **cloche** ouvre vos alertes et vos invitations sous forme de panneau, et non de page séparée.
-- Un **compte tout neuf** voit une courte liste de premiers pas au lieu d'un écran de cartes vides : scanner un ticket, en saisir un à la main, ou définir un solde de départ.
+- Un **compte tout neuf** voit la carte **Votre première semaine** dans la colonne étroite — et, sur un tableau de bord vide, sous forme d'une bande de six étapes avec une ✕ — au lieu d'une simple liste de premiers pas. Chaque étape ouvre son formulaire par-dessus le tableau de bord.
 
 ## Le chat sur un grand écran
 

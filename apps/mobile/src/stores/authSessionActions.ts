@@ -46,12 +46,14 @@ import { resetTelemetry } from '../services/telemetry';
 import { useFirstRunStore } from './firstRunStore';
 import { useFeatureVisitStore } from './featureVisitStore';
 import { useForYouStore } from './forYouStore';
+import { useFirstWeekStore } from './firstWeekStore';
+import { profileRegisteredAt, refreshRegisteredAt } from './authRegisteredAt';
 import { useWhatsNewStore } from './whatsNewStore';
 import { useDebtStore } from './debtStore';
 import { useUserSubscriptionStore } from './userSubscriptionStore';
 import { resetPlanLoader } from '../features/plan/planLoader';
 import { useUsageSeedStore } from '../features/catalog/featureUsageSeeding';
-import type { AuthStoreSet } from './authStore.types';
+import type { AuthStoreSet, ClientUser } from './authStore.types';
 
 let isLoggingOut = false;
 
@@ -135,6 +137,9 @@ async function applyRestoredSession(
     hasSavedSession: false,
   });
 
+  // The restore response carries no registration date; fetch it in the background.
+  void refreshRegisteredAt(set, user.id);
+
   // A restored device has an empty local SQLite until the first sync
   // pull, and useFirstRunOnboarding reads exactly that — so without
   // this a user with years of history is shown "add your first
@@ -170,9 +175,9 @@ export async function initializeAction(set: AuthStoreSet): Promise<void> {
 
     if (accessToken && userJson) {
       // Parse stored user so we can gate biometric on verification status
-      let storedUser: User | null = null;
+      let storedUser: ClientUser | null = null;
       try {
-        storedUser = JSON.parse(userJson) as User;
+        storedUser = JSON.parse(userJson) as ClientUser;
       } catch {
         storedUser = null;
       }
@@ -196,6 +201,9 @@ export async function initializeAction(set: AuthStoreSet): Promise<void> {
           isAuthenticated: !!user.isVerified,
           isInitializing: false,
         });
+        // A saved session never fetched the profile, so the server registration date is
+        // refreshed in the background (fire-and-forget; offline just leaves it unknown).
+        void refreshRegisteredAt(set, user.id);
         // Restore account context from local DB
         await useAccountStore.getState().loadAccounts();
         // Load exchange rates first so baseCurrency is set before
@@ -278,8 +286,9 @@ export async function loginAction(set: AuthStoreSet, email: string, password: st
     // Fetch profile to get isAdmin flag
     try {
       const profile = await api.getProfile();
-      if (profile.isAdmin || profile.aiResponseMode || profile.aiModel || profile.themeMode || profile.accentColor !== undefined) {
-        const updatedUser = { ...user, isAdmin: profile.isAdmin, aiResponseMode: profile.aiResponseMode || 'balanced', aiModel: profile.aiModel || 'balanced', themeMode: profile.themeMode ?? user.themeMode, accentColor: profile.accentColor ?? null };
+      const registeredAt = profileRegisteredAt(profile);
+      if (profile.isAdmin || profile.aiResponseMode || profile.aiModel || profile.themeMode || profile.accentColor !== undefined || registeredAt) {
+        const updatedUser = { ...user, isAdmin: profile.isAdmin, aiResponseMode: profile.aiResponseMode || 'balanced', aiModel: profile.aiModel || 'balanced', themeMode: profile.themeMode ?? user.themeMode, accentColor: profile.accentColor ?? null, registeredAt };
         set({ user: updatedUser });
         await secureStorage.setItem('user', JSON.stringify(updatedUser));
       }
@@ -467,8 +476,9 @@ export async function googleLoginAction(set: AuthStoreSet, idToken: string, lang
 
     try {
       const profile = await api.getProfile();
-      if (profile.isAdmin || profile.aiResponseMode || profile.aiModel || profile.themeMode || profile.accentColor !== undefined) {
-        const updatedUser = { ...user, isAdmin: profile.isAdmin, aiResponseMode: profile.aiResponseMode || 'balanced', aiModel: profile.aiModel || 'balanced', themeMode: profile.themeMode ?? user.themeMode, accentColor: profile.accentColor ?? null };
+      const registeredAt = profileRegisteredAt(profile);
+      if (profile.isAdmin || profile.aiResponseMode || profile.aiModel || profile.themeMode || profile.accentColor !== undefined || registeredAt) {
+        const updatedUser = { ...user, isAdmin: profile.isAdmin, aiResponseMode: profile.aiResponseMode || 'balanced', aiModel: profile.aiModel || 'balanced', themeMode: profile.themeMode ?? user.themeMode, accentColor: profile.accentColor ?? null, registeredAt };
         set({ user: updatedUser });
         await secureStorage.setItem('user', JSON.stringify(updatedUser));
       }
@@ -503,7 +513,7 @@ export async function biometricLoginAction(set: AuthStoreSet): Promise<void> {
       throw new Error('No saved session found');
     }
 
-    const user = JSON.parse(userJson) as User;
+    const user = JSON.parse(userJson) as ClientUser;
 
     // Set tokens in state so api.request() can use them (not authenticated yet)
     set({
@@ -516,7 +526,7 @@ export async function biometricLoginAction(set: AuthStoreSet): Promise<void> {
     // Validate session — getProfile() will trigger token refresh if accessToken is expired
     try {
       const profile = await api.getProfile();
-      const updatedUser: User = {
+      const updatedUser: ClientUser = {
         ...user,
         name: profile.name || user.name,
         currencyCode: (profile.currencyCode || user.currencyCode) as Currency,
@@ -525,6 +535,7 @@ export async function biometricLoginAction(set: AuthStoreSet): Promise<void> {
         aiModel: profile.aiModel || 'balanced',
         themeMode: profile.themeMode ?? user.themeMode,
         accentColor: profile.accentColor ?? null,
+        registeredAt: profileRegisteredAt(profile) ?? user.registeredAt,
       };
       set({ user: updatedUser });
       await secureStorage.setItem('user', JSON.stringify(updatedUser));
@@ -667,6 +678,7 @@ export async function logoutAction(set: AuthStoreSet): Promise<void> {
     useAccountStore.getState().reset();
     useFeatureVisitStore.getState().reset();
     useForYouStore.getState().reset();
+    useFirstWeekStore.getState().reset();
     // "Spotlight shown this session" must not silence the next user's For-you card.
     useWhatsNewStore.setState({ shownThisSession: false });
     useUsageSeedStore.getState().reset();

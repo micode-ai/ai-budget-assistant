@@ -2,12 +2,22 @@ import type { StoreApi } from 'zustand';
 import type { User, Currency, SettleMethod, UserPaymentMethod } from '@budget/shared-types';
 
 /**
+ * The signed-in user as the app holds it: the shared `User` plus fields only the client keeps.
+ *
+ * `registeredAt` is the server's registration date (ISO), filled ONLY from `GET /users/me`
+ * (`profileRegisteredAt` in `authRegisteredAt.ts`). It exists because `createdAt` on this object is
+ * built on the device at sign-in (`new Date()`) and says nothing about the account's age. Absent
+ * until a profile answer arrives; a reader must treat absent as unknown.
+ */
+export type ClientUser = User & { registeredAt?: string };
+
+/**
  * Shared `AuthState` shape, split out so `authSessionActions.ts` and
  * `authRecoveryActions.ts` can import the type without a runtime circular
  * dependency on `authStore.ts` (which imports them for their action bodies).
  */
 export interface AuthState {
-  user: User | null;
+  user: ClientUser | null;
   accessToken: string | null;
   refreshToken: string | null;
   isAuthenticated: boolean;
@@ -23,7 +33,7 @@ export interface AuthState {
   googleLogin: (idToken: string, language?: string) => Promise<void>;
   biometricLogin: () => Promise<void>;
   logout: () => Promise<void>;
-  updateUser: (updates: Partial<User>) => void;
+  updateUser: (updates: Partial<ClientUser>) => void;
   setCurrency: (currencyCode: Currency) => void;
   setPaymentInfo: (paymentMethod: SettleMethod | null, paymentHandle: string | null) => void;
   setPaymentMethods: (methods: UserPaymentMethod[]) => void;

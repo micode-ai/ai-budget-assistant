@@ -164,6 +164,19 @@ Tap **Tap to view details** to open the full Calendar screen with three tabs:
 
 Pull down anywhere on the Dashboard to refresh all data and sync with the server.
 
+## Your first week
+
+In your first seven days, the home screen shows a short card called **Your first week** with the basics, one tap each:
+
+- Add your first expense
+- Scan a receipt
+- Record an income
+- Set your wallet balance
+- Set a budget
+- Set a savings goal
+
+Each line ticks itself when you really have that data in the app — nothing to check off by hand. A line that has ticked stays ticked. Tap a line that is still open to go straight to its screen. The card disappears once everything is done (with a short "all set" line), after the seven days, or when you tap **Hide** (✕). It is not shown to viewers of a shared account, and while it is on screen the "For you" suggestion waits.
+
 ## FAQ
 
 - **Q: Why does the Dashboard show $0 for everything?**

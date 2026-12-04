@@ -14,7 +14,7 @@ interface RailQuickLinksProps {
    */
   links: RailQuickLink[];
   /**
-   * Hands a ROUTE up, exactly as the quick-action card and the setup checklist
+   * Hands a ROUTE up, exactly as the quick-action card and the first-week card
    * do, so `resolveDialogAction`'s single table stays the only thing that
    * decides whether a route opens a dialog or navigates. Three of these seven
    * destinations are forms and open over the dashboard; the three list screens
@@ -34,11 +34,11 @@ interface RailQuickLinksProps {
  *
  * Presentational only: which rows exist, in what order, and who may see them
  * is `railQuickLinks.ts`'s decision — this file is layout, the way
- * `SetupChecklist` is layout over `resolveSetupSteps`. It shares that card's
+ * `FirstWeekCard` is layout over `resolveFirstWeekCard`. It shares that card's
  * shell (2px `borderLight` border, `spacing[4]` padding) so the rail reads as
  * one stack whichever cards happen to be present, and the same
  * `onHoverIn`/`onHoverOut` -> `surfaceSecondary` row hover as
- * `SetupChecklist`/`BudgetCard`/`FacetRail`.
+ * `FirstWeekCard`/`BudgetCard`/`FacetRail`.
  *
  * The heading reuses `settings.quickActionsTitle` — the exact label the
  * Settings screen that governs this list already carries, in all nine
@@ -96,7 +96,7 @@ function QuickLinkRow({
 }
 
 const createStyles = (theme: Theme) => ({
-  // Same shell as the rail's quick-action card and the setup checklist, so the
+  // Same shell as the rail's quick-action card and the first-week card, so the
   // rail begins the same way whichever cards are present.
   card: {
     backgroundColor: theme.colors.surface,
@@ -124,7 +124,7 @@ const createStyles = (theme: Theme) => ({
     paddingVertical: theme.spacing[1.5],
     // Horizontal padding and a radius exist for the hover tint: without them
     // it is a full-bleed strip touching the card's border rather than a block
-    // that reads as one target (`SetupChecklist`'s own note).
+    // that reads as one target (`FirstWeekCard` follows the same rule).
     paddingHorizontal: theme.spacing[2],
     borderRadius: theme.borderRadius.lg,
   },

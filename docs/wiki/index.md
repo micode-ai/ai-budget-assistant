@@ -159,6 +159,7 @@ the section you came for — it states what must not break and why. A missing se
 - [settings-desktop-shell](features/settings-desktop-shell.md) — the two-pane settings layout and
   its pane-vs-link rule
 - [report-periods](features/report-periods.md) — range selection, report generation, file export
+- [first-week-card](features/first-week-card.md) — the six-step checklist for a new user's first 7 days on home, phone and desktop
 - [home-screen](features/home-screen.md) — the phone home tab: widget order, quick actions, the decomposition, the shared visibility-store factory
 - [app-version-gate](features/app-version-gate.md) — the update-available / update-required check and the release rows behind it
 

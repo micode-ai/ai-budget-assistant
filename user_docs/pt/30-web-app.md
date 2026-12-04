@@ -63,7 +63,7 @@ O painel usa o espaço extra para pôr à sua frente o que precisa da sua atenç
 - Os **atalhos que mais usa** ficam nessa coluna estreita: registar um câmbio, mover dinheiro entre contas, o conversor, as suas subscrições, a lista de compras e os pedidos de compra. Os três primeiros abrem por cima do painel; os restantes são ecrãs próprios. Que atalhos aparecem, e por que ordem, vem da mesma lista **Ações rápidas** em Definições → Widgets que o seu telemóvel usa — desative um lá e desaparece também daqui.
 - **Tudo o que adiciona abre por cima do painel** — uma despesa, um saldo inicial, um orçamento — para continuar no ecrã que estava a ler.
 - O **sino** abre os seus alertas e convites num painel, em vez de numa página à parte.
-- Uma **conta acabada de criar** vê uma pequena lista de passos de configuração em vez de um ecrã cheio de cartões vazios: digitalizar um talão, introduzir um à mão ou definir um saldo inicial.
+- Uma **conta acabada de criar** vê o cartão **A sua primeira semana** na coluna estreita — e, num painel vazio, como uma faixa de seis passos com um ✕ — em vez de uma simples lista de passos de configuração. Cada passo abre o seu formulário por cima do painel.
 
 ## O chat num ecrã largo
 

@@ -63,7 +63,7 @@ Het startscherm gebruikt de extra ruimte om te tonen wat je aandacht nodig heeft
 - De **snelkoppelingen die je het meest gebruikt** staan in die smalle kolom: een valutawissel vastleggen, geld tussen rekeningen overboeken, de omrekenaar, je abonnementen, de boodschappenlijst en aankoopverzoeken. De eerste drie openen over het startscherm heen, de rest zijn eigen schermen. Welke snelkoppelingen verschijnen, en in welke volgorde, bepaalt dezelfde lijst **Snelle acties** in Instellingen → Widgets die je telefoon gebruikt: zet er daar één uit en hij verdwijnt hier ook.
 - **Alles wat je toevoegt opent over het startscherm** — een uitgave, een beginsaldo, een budget — zodat je op het scherm blijft dat je aan het lezen was.
 - De **bel** opent je meldingen en uitnodigingen als paneel in plaats van als aparte pagina.
-- Een **nieuwe rekening** ziet een korte lijst met eerste stappen in plaats van een scherm vol lege kaarten: een kassabon scannen, er handmatig een invoeren, of een beginsaldo instellen.
+- Een **nieuwe rekening** ziet de kaart **Je eerste week** in de smalle kolom — en op een leeg startscherm als band met zes stappen en een ✕ — in plaats van een gewone lijst met eerste stappen. Elke stap opent zijn formulier over het startscherm.
 
 ## De chat op een groot scherm
 

@@ -164,6 +164,19 @@ Tippen Sie auf **Tippen für Details**, um den vollständigen Kalenderbildschirm
 
 Ziehe auf der Ubersicht nach unten, um alle Daten zu aktualisieren und mit dem Server zu synchronisieren.
 
+## Deine erste Woche
+
+In den ersten sieben Tagen zeigt die Startseite eine kurze Karte **Deine erste Woche** mit den Grundlagen, jeweils mit einem Tipp erreichbar:
+
+- Erste Ausgabe erfassen
+- Beleg scannen
+- Einnahme erfassen
+- Kontostand der Wallet festlegen
+- Budget festlegen
+- Sparziel festlegen
+
+Jede Zeile hakt sich selbst ab, sobald diese Daten wirklich in der App liegen – du musst nichts von Hand abhaken. Eine abgehakte Zeile bleibt abgehakt. Tippe auf eine offene Zeile, um direkt zum passenden Bildschirm zu gelangen. Die Karte verschwindet, wenn alles erledigt ist (mit einer kurzen Zeile „alles erledigt“), nach den sieben Tagen oder wenn du auf **Ausblenden** (✕) tippst. Betrachtern eines gemeinsamen Kontos wird sie nicht angezeigt, und solange sie sichtbar ist, pausiert der Vorschlag „Für dich“.
+
 ## FAQ
 
 - **F: Warum zeigt die Ubersicht uberall 0 $ an?**

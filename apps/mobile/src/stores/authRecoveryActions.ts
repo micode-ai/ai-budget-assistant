@@ -10,6 +10,7 @@ import { secureStorage } from '../services/secureStorage';
 import type { User, Currency } from '@budget/shared-types';
 import { registerRestoreCredential } from '../features/auth/restoreCredential';
 import type { AuthStoreSet, AuthStoreGet } from './authStore.types';
+import { refreshRegisteredAt } from './authRegisteredAt';
 
 export async function forgotPasswordAction(set: AuthStoreSet, email: string): Promise<void> {
   set({ isLoading: true, error: null });
@@ -102,6 +103,10 @@ export async function verifyEmailAction(
         await secureStorage.setItem('user', JSON.stringify(updatedUser));
       }
     }
+    // Neither branch has the server registration date (a just-registered user has never fetched
+    // the profile); fetch it in the background so the first-week card can show from day one.
+    const verifiedId = get().user?.id;
+    if (verifiedId) void refreshRegisteredAt(set, verifiedId);
     set({ isLoading: false });
   } catch (error) {
     set({

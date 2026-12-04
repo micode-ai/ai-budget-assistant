@@ -121,6 +121,11 @@ zero and a spinner all meaning the same thing.
   13 accents — the disc and the bar differ only in hue, so no colour token could have fixed it; a
   2px ring did. **The same defect is still live on the phone.**
 
+**The first-week card sits in the rail below the quick actions** — the place of the old setup
+checklist, which it replaced. The first-run panel's band draws it as two rows of three with a title
+and ✕ (the old "no title" rule is retired); after the first transaction it moves to the ordinary
+rail with that step ticked. See [first-week-card](first-week-card.md).
+
 ## Known gaps
 
 - `useSafeToSpend.hasEnoughData` is `data !== null` for every non-desktop reader, so the phone still
@@ -132,5 +137,5 @@ zero and a spinner all meaning the same thing.
 ## History
 
 ABA-505 (the layout) · ABA-507 (first-run state, retention pass, top-bar tiering) · ABA-517 (quick
-links) · ABA-518, ABA-521, ABA-523 (the readiness and figure-correctness fixes behind the
+links) · ABA-924 (the first-week card replacing the setup checklist) · ABA-518, ABA-521, ABA-523 (the readiness and figure-correctness fixes behind the
 invariants above).

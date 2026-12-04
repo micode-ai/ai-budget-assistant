@@ -164,6 +164,19 @@ Dotknij **Dotknij, aby zobaczyć szczegóły**, aby otworzyć pełny ekran Kalen
 
 Przeciagnij w dol w dowolnym miejscu na Pulpicie, aby odswiezyc wszystkie dane i zsynchronizowac z serwerem.
 
+## Twój pierwszy tydzień
+
+W pierwszych siedmiu dniach ekran główny pokazuje krótką kartę **Twój pierwszy tydzień** z podstawami, każda na jedno stuknięcie:
+
+- Dodaj pierwszy wydatek
+- Zeskanuj paragon
+- Zapisz przychód
+- Ustaw saldo portfela
+- Ustaw budżet
+- Ustaw cel oszczędnościowy
+
+Każda linia odhacza się sama, gdy te dane naprawdę są w aplikacji — nic nie trzeba zaznaczać ręcznie. Odhaczona linia zostaje odhaczona. Stuknij linię, która jest jeszcze otwarta, aby przejść prosto do jej ekranu. Karta znika, gdy wszystko jest zrobione (z krótką linią „wszystko gotowe”), po siedmiu dniach albo gdy stukniesz **Ukryj** (✕). Nie jest pokazywana osobom z dostępem tylko do odczytu we wspólnym koncie, a gdy jest widoczna, podpowiedź „Dla Ciebie” czeka.
+
 ## FAQ
 
 - **P: Dlaczego Pulpit pokazuje 0 dla wszystkiego?**

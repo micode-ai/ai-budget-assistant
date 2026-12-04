@@ -203,6 +203,11 @@ third-party chart. Most of what it taught is about not trusting numbers.
   production API URL. A whole "the selected account resets on refresh"
   investigation turned out to be a bundle an agent had rebuilt underneath the
   browser. Build to a private output directory and serve that.
+- **The rail's checklist is the first-week card.** It replaced the old setup
+  checklist (`SetupChecklist`): the rail card sits below the quick actions, and
+  the first-run band draws it as two rows of three with a title and a ✕ — the
+  earlier "no title" rule for that band is retired. See
+  `docs/wiki/features/first-week-card.md`.
 - **Fixed slots are a departure and must be counted out loud.** Widget
   visibility and order are user-configurable; the desktop focus column
   overrides that for a named set. It is five widgets today. Each addition is a
@@ -223,6 +228,9 @@ Two findings this screen surfaced that the next one has to handle:
   brand-new user.
 
 ## 5d. What the retention/onboarding pass added
+
+(Its setup checklist in the first-run rail and band no longer exists: the
+first-week card replaced it, see 5c and `docs/wiki/features/first-week-card.md`.)
 
 The dashboard's second pass. Its subject was not layout but **honesty about
 what the app knows**, and most of what it taught generalises.

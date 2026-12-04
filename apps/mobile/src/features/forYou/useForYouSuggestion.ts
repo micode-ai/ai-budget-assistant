@@ -41,13 +41,23 @@ export interface ForYouSuggestion {
  *
  * Idle — no probe, no seed, no flag request, no store subscription beyond its own gates, no pick,
  * no write — while the widget is hidden (`enabled`), the dashboard's data is not ready (`ready`),
- * or the What's New spotlight was shown this session. While active but not yet settled (see
+ * the What's New spotlight was shown this session, or the first-week card is visible / ended today
+ * (`firstWeekAllows`). While active but not yet settled (see
  * `forYouSettled`) it neither picks nor writes. The resolved state is persisted from an effect,
  * never during render. The decisions themselves are the pure `forYouGate.ts`.
  */
-export function useForYouSuggestion({ enabled, ready }: { enabled: boolean; ready: boolean }): ForYouSuggestion | null {
+export function useForYouSuggestion({
+  enabled,
+  ready,
+  firstWeekAllows = true,
+}: {
+  enabled: boolean;
+  ready: boolean;
+  /** `forYouAllowedByFirstWeek(...)` — false while the first-week card is visible or ended today. */
+  firstWeekAllows?: boolean;
+}): ForYouSuggestion | null {
   const whatsNewShown = useWhatsNewStore((s) => s.shownThisSession);
-  const active = forYouActive({ enabled, ready, whatsNewShown });
+  const active = forYouActive({ enabled, ready, whatsNewShown, firstWeekAllows });
 
   // No rule targets a flag-gated feature, so no flag request. Flip to `probeFlags: active` if a rule
   // ever targets a flagged feature.

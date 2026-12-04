@@ -63,7 +63,7 @@ Ekran główny wykorzystuje dodatkowe miejsce, żeby pokazać to, co wymaga uwag
 - **Skróty, których używasz najczęściej**, stoją w tej wąskiej kolumnie: zapisanie wymiany waluty, przeniesienie pieniędzy między kontami, przelicznik, Twoje subskrypcje, lista zakupów i wnioski o zakup. Pierwsze trzy otwierają się na wierzchu ekranu głównego, pozostałe to osobne ekrany. Które skróty się pokazują i w jakiej kolejności, decyduje ta sama lista **Szybkie akcje** w Ustawieniach → Widżety, z której korzysta telefon: wyłącz coś tam, i zniknie też tutaj.
 - **Wszystko, co dodajesz, otwiera się nad ekranem głównym** — wydatek, saldo początkowe, budżet — więc zostajesz na ekranie, który właśnie czytasz.
 - **Dzwonek** otwiera alerty i zaproszenia jako panel, a nie osobną stronę.
-- **Nowo utworzone konto** widzi krótką listę kroków startowych, a nie ekran pustych kart: zeskanuj paragon, wpisz go ręcznie albo ustaw saldo początkowe.
+- **Nowo utworzone konto** widzi kartę **Twój pierwszy tydzień** w wąskiej kolumnie — a na pustym ekranie głównym jako pas sześciu kroków z ✕ — zamiast zwykłej listy startowej. Każdy krok otwiera swój formularz nad ekranem głównym.
 
 ## Czat na dużym ekranie
 

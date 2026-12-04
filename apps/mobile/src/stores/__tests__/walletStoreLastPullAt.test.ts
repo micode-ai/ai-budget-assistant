@@ -2,8 +2,8 @@
  * `walletStore.lastPullAt` is the wallet twin of the fields ABA-507 added to
  * `expenseStore`/`incomeStore`, and it is the only evidence that the wallet
  * server pull actually answered. If it were never written, or were written on
- * the failure path too, `shouldShowSetupChecklist` would be a correct function
- * fed a lie — so the field is pinned here rather than left to integration.
+ * the failure path too, the first-week card's wallet step (`firstWeekProbesSettled`)
+ * would be a correct function fed a lie — so the field is pinned here rather than left to integration.
  *
  * The model is `walletStoreWebConsumption.test.ts`: mock the leaves, call the
  * real store action, assert on the state it actually produced.
@@ -109,14 +109,14 @@ describe('walletStore.lastPullAt', () => {
   it('starts null, because the wallet has not answered yet', () => {
     // Breaks if: the initial value is anything but null, or if reset() stops
     // clearing it. Either turns a fresh session into "we already heard back",
-    // and the checklist then reads an empty wallet as a configured one.
+    // and the first-week card then reads an empty wallet as a settled answer.
     expect(useWalletStore.getState().lastPullAt).toBeNull();
   });
 
   it('records the moment the server pull succeeds', async () => {
     // Breaks if: `lastPullAt: Date.now()` is dropped from the success-path
-    // `set()` in syncWalletFromServer. Without it the checklist never
-    // considers the wallet answered and the card silently never renders.
+    // `set()` in syncWalletFromServer. Without it the first-week card never
+    // considers the wallet answered and its wallet step stays undecided.
     const before = Date.now();
 
     await useWalletStore.getState().loadWallet();
@@ -124,6 +124,8 @@ describe('walletStore.lastPullAt', () => {
     const { lastPullAt } = useWalletStore.getState();
     expect(typeof lastPullAt).toBe('number');
     expect(lastPullAt as number).toBeGreaterThanOrEqual(before);
+    // The stamp names the account it is evidence about (first-week card readiness).
+    expect(useWalletStore.getState().lastPullAccountId).toBe('acc-1');
   });
 
   it('leaves it null when the pull fails, so a failure is never read as an empty wallet', async () => {
@@ -137,6 +139,7 @@ describe('walletStore.lastPullAt', () => {
     await useWalletStore.getState().loadWallet();
 
     expect(useWalletStore.getState().lastPullAt).toBeNull();
+    expect(useWalletStore.getState().lastPullAccountId).toBeNull();
     // Pinning the swallow itself: if this ever starts rejecting or setting
     // `error`, the premise above changes and this should be revisited rather
     // than quietly kept.
@@ -154,5 +157,64 @@ describe('walletStore.lastPullAt', () => {
 
     useWalletStore.getState().reset();
     expect(useWalletStore.getState().lastPullAt).toBeNull();
+    expect(useWalletStore.getState().lastPullAccountId).toBeNull();
+  });
+});
+
+describe('walletStore.localLoadedAccountId', () => {
+  const { useAccountStore } = jest.requireMock('@/stores/accountStore') as {
+    useAccountStore: { getState: jest.Mock };
+  };
+  const { loadAllWalletBalances } = jest.requireMock('@/db/walletRepository') as {
+    loadAllWalletBalances: jest.Mock;
+  };
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    useAccountStore.getState.mockImplementation(() => ({ currentAccountId: 'acc-1' }));
+    useWalletStore.getState().reset();
+    getWalletBalances.mockResolvedValue([]);
+    getCurrencyExchanges.mockResolvedValue([]);
+    getAccountTransfers.mockResolvedValue([]);
+  });
+
+  it('is null before any load', () => {
+    // Native readiness of the first-week wallet step: null means "the local read has not landed".
+    expect(useWalletStore.getState().localLoadedAccountId).toBeNull();
+  });
+
+  it('names the account once the local read landed for it, even if the server pull then fails', async () => {
+    getWalletBalances.mockRejectedValue(new Error('offline'));
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    await useWalletStore.getState().loadWallet();
+    expect(useWalletStore.getState().localLoadedAccountId).toBe('acc-1');
+    warn.mockRestore();
+  });
+
+  it('stays null when the account changed during the local read', async () => {
+    loadAllWalletBalances.mockImplementationOnce(async () => {
+      useAccountStore.getState.mockImplementation(() => ({ currentAccountId: 'acc-2' }));
+      return [];
+    });
+    await useWalletStore.getState()._loadWalletOnce();
+    expect(useWalletStore.getState().localLoadedAccountId).toBeNull();
+  });
+
+  it('is dropped when the wallet starts loading another account, and cleared by reset', async () => {
+    await useWalletStore.getState().loadWallet();
+    expect(useWalletStore.getState().localLoadedAccountId).toBe('acc-1');
+
+    let seenDuringRead: string | null | undefined;
+    useAccountStore.getState.mockImplementation(() => ({ currentAccountId: 'acc-2' }));
+    loadAllWalletBalances.mockImplementationOnce(async () => {
+      seenDuringRead = useWalletStore.getState().localLoadedAccountId;
+      return [];
+    });
+    await useWalletStore.getState().loadWallet();
+    expect(seenDuringRead).toBeNull();
+    expect(useWalletStore.getState().localLoadedAccountId).toBe('acc-2');
+
+    useWalletStore.getState().reset();
+    expect(useWalletStore.getState().localLoadedAccountId).toBeNull();
   });
 });

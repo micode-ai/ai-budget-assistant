@@ -164,6 +164,19 @@ Toque em **Toque para ver detalhes** para abrir o ecrã completo do Calendário,
 
 Puxe para baixo em qualquer ponto do Painel para atualizar todos os dados e sincronizar com o servidor.
 
+## A sua primeira semana
+
+Nos seus primeiros sete dias, o ecrã principal mostra um cartão curto, **A sua primeira semana**, com o essencial, a um toque cada um:
+
+- Adicione a sua primeira despesa
+- Digitalize um recibo
+- Registe um rendimento
+- Defina o saldo da carteira
+- Defina um orçamento
+- Defina uma meta de poupança
+
+Cada linha fica assinalada sozinha quando esses dados existem mesmo na app — não há nada para assinalar à mão. Uma linha assinalada continua assinalada. Toque numa linha ainda aberta para ir diretamente ao respetivo ecrã. O cartão desaparece quando tudo está feito (com uma breve linha «tudo pronto»), passados os sete dias ou quando toca em **Ocultar** (✕). Não é mostrado a quem apenas consulta uma conta partilhada e, enquanto está visível, a sugestão «Para si» espera.
+
 ## Perguntas frequentes
 
 - **P: Porque é que o Painel mostra $0 em tudo?**

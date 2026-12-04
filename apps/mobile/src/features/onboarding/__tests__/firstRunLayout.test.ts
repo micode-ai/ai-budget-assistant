@@ -1,4 +1,6 @@
+import { FIRST_WEEK_STEPS } from '../../firstWeek/firstWeekSteps';
 import {
+  CHECKLIST_BAND_CELL_BASIS,
   FIRST_RUN_ROW_STACK_WIDTH,
   FIRST_RUN_ROW_THREE_UP_WIDTH,
   entryCardBasis,
@@ -99,5 +101,22 @@ describe('isChecklistBand', () => {
     // fitting.
     expect(isChecklistBand(resolveEntryRowRegime(FIRST_RUN_ROW_THREE_UP_WIDTH))).toBe(true);
     expect(isChecklistBand(resolveEntryRowRegime(FIRST_RUN_ROW_THREE_UP_WIDTH - 1))).toBe(false);
+  });
+});
+
+describe('CHECKLIST_BAND_CELL_BASIS', () => {
+  it('holds three steps per row and not four', () => {
+    // Breaks if: the band goes back to one row of `flex: 1` cells (no basis),
+    // or the basis drops to a quarter — six steps at the band's narrowest
+    // width then shrink to ~130px each and their labels truncate.
+    const basis = Number.parseFloat(CHECKLIST_BAND_CELL_BASIS);
+    expect(basis * 3).toBeLessThanOrEqual(100);
+    expect(basis * 4).toBeGreaterThan(100);
+  });
+
+  it('fills whole rows with the first-week steps', () => {
+    // Breaks if: a step is added or removed without revisiting the band —
+    // a seventh step would sit alone in a third row, reading as a stray.
+    expect(FIRST_WEEK_STEPS.length % 3).toBe(0);
   });
 });

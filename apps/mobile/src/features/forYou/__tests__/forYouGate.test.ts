@@ -23,6 +23,12 @@ describe('forYouActive', () => {
     expect(forYouActive({ enabled: true, ready: false, whatsNewShown: false })).toBe(false);
     expect(forYouActive({ enabled: true, ready: true, whatsNewShown: true })).toBe(false);
   });
+
+  it('is inactive while the first-week card does not allow it, and defaults to allowed', () => {
+    expect(forYouActive({ enabled: true, ready: true, whatsNewShown: false, firstWeekAllows: false })).toBe(false);
+    expect(forYouActive({ enabled: true, ready: true, whatsNewShown: false, firstWeekAllows: true })).toBe(true);
+    expect(forYouActive({ enabled: true, ready: true, whatsNewShown: false })).toBe(true);
+  });
 });
 
 describe('forYouSettled', () => {

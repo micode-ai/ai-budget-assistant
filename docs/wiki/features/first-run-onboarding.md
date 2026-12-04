@@ -97,5 +97,5 @@ as `finish()`. Without it the user would land in Settings after their first impo
 
 ## History
 
-The feature · ABA-643 (import leads, origin hand-off to the post-import report) · [ABA-735](https://github.com/micode-ai/ai-budget-assistant/issues/773) (the phone leads with a receipt scan) · ABA-507 (the web dashboard state, the setup checklist, and the route-to-dialog
+The feature · ABA-643 (import leads, origin hand-off to the post-import report) · [ABA-735](https://github.com/micode-ai/ai-budget-assistant/issues/773) (the phone leads with a receipt scan) · ABA-507 (the web dashboard state, the setup checklist (since replaced by the first-week card, ABA-924), and the route-to-dialog
 table it shares with the dashboard).

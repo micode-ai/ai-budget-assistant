@@ -4662,6 +4662,19 @@ export default {
     referral: "inviter des amis, récompense, mois offert, code promo, partager le lien",
     shareApp: "parler à des amis, partager, recommander, lien",
   },
+  firstWeek: {
+    title: "Votre première semaine",
+    steps: {
+      expense: "Ajoutez votre première dépense",
+      receipt: "Scannez un reçu",
+      income: "Enregistrez un revenu",
+      wallet: "Définissez le solde de votre portefeuille",
+      budget: "Créez un budget",
+      goal: "Fixez un objectif d'épargne",
+    },
+    allSet: "Tout est prêt — vous savez maintenant vous repérer",
+    dismiss: "Masquer",
+  },
   forYou: {
     title: "Pour vous",
     tryIt: "Essayer",

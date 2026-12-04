@@ -343,6 +343,19 @@ Toque em **Toque para ver os detalhes** para abrir a tela completa do Calendári
 
 Puxe para baixo em qualquer ponto do Painel para atualizar todos os dados e sincronizar com o servidor.
 
+## Sua primeira semana
+
+Nos seus primeiros sete dias, a tela inicial mostra um card curto, **Sua primeira semana**, com o essencial, cada um a um toque:
+
+- Adicione sua primeira despesa
+- Escaneie um recibo
+- Registre uma receita
+- Defina o saldo da carteira
+- Defina um orçamento
+- Defina uma meta de economia
+
+Cada linha se marca sozinha quando esses dados realmente existem no app — não há nada para marcar à mão. Uma linha marcada continua marcada. Toque em uma linha ainda aberta para ir direto à tela dela. O card some quando tudo está feito (com uma breve linha de «tudo pronto»), depois dos sete dias ou quando você toca em **Ocultar** (✕). Ele não aparece para quem só visualiza uma conta compartilhada e, enquanto está na tela, a sugestão «Para você» espera.
+
 ## Perguntas frequentes
 
 - **P: Por que o Painel mostra \$0 em tudo?**
@@ -4454,7 +4467,7 @@ O painel usa o espaço extra para colocar na sua frente o que precisa da sua ate
 - Os **atalhos que você mais usa** ficam nessa coluna estreita: registrar um câmbio, mover dinheiro entre contas, o conversor, suas assinaturas, a lista de compras e os pedidos de compra. Os três primeiros abrem sobre o painel; os demais são telas próprias. Quais atalhos aparecem, e em que ordem, vem da mesma lista **Ações rápidas** em Configurações → Widgets que o seu celular usa — desative um lá e ele some daqui também.
 - **Tudo o que você adiciona abre sobre o painel** — uma despesa, um saldo inicial, um orçamento — para você continuar na tela que estava lendo.
 - O **sino** abre seus alertas e convites em um painel, em vez de uma página separada.
-- Uma **conta recém-criada** vê uma pequena lista de passos de configuração em vez de uma tela cheia de cards vazios: escanear um recibo, digitar um à mão ou definir um saldo inicial.
+- Uma **conta recém-criada** vê o card **Sua primeira semana** na coluna estreita — e, em um painel vazio, como uma faixa de seis passos com um ✕ — em vez de uma simples lista de passos de configuração. Cada passo abre seu formulário sobre o painel.
 
 ## O chat em uma tela larga
 

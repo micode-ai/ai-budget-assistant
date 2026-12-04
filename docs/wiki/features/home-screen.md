@@ -33,6 +33,11 @@ preferences in MMKV, not server state.
   computed once per dashboard and passed as `HomeWidgetContext.forYou`, and the case renders `null`
   when nothing fires so the two-column split drops it — see [feature-catalog](feature-catalog.md).
 
+## First-week card
+
+A fixed slot above the widget list (outside the widget order) shows new users a six-step checklist
+for their first 7 days — see [first-week-card](first-week-card.md).
+
 ## Key concepts
 
 **Widgets render from the stored order.** `DashboardMobile` maps `widgetOrder` (de-duplicated at

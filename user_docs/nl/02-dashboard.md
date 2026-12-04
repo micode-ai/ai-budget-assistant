@@ -164,6 +164,19 @@ Tik op **Tik om details te bekijken** om het volledige Kalender-scherm met drie 
 
 Trek ergens op het Dashboard omlaag om alle gegevens te vernieuwen en met de server te synchroniseren.
 
+## Je eerste week
+
+In je eerste zeven dagen toont het startscherm een korte kaart, **Je eerste week**, met de basis, elk met één tik:
+
+- Voeg je eerste uitgave toe
+- Scan een bon
+- Leg een inkomen vast
+- Stel je portemonneesaldo in
+- Stel een budget in
+- Stel een spaardoel in
+
+Elke regel vinkt zichzelf af zodra die gegevens echt in de app staan — je hoeft niets met de hand af te vinken. Een afgevinkte regel blijft afgevinkt. Tik op een nog open regel om direct naar het bijbehorende scherm te gaan. De kaart verdwijnt zodra alles klaar is (met een korte regel „alles klaar”), na de zeven dagen of als je op **Verbergen** (✕) tikt. Kijkers van een gedeelde rekening zien hem niet, en zolang hij in beeld is wacht de suggestie „Voor jou”.
+
 ## Veelgestelde vragen
 
 - **V: Waarom toont het Dashboard overal $0?**

@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, type LayoutChangeEvent } from 'react-nati
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
-import { SetupChecklist } from '@/components/home/SetupChecklist';
+import { FirstWeekCard } from '@/components/home/FirstWeekCard';
 import { useImportStore } from '@/stores/importStore';
 import {
   ROUTE_EXPENSE_NEW,
@@ -17,7 +17,8 @@ import {
   resolveEntryRowRegime,
   type EntryRowRegime,
 } from '@/features/onboarding/firstRunLayout';
-import type { SetupStep } from '@/features/onboarding/resolveSetupSteps';
+import type { FirstWeekCardState } from '@/features/firstWeek/firstWeekCard';
+import type { FirstWeekStepId } from '@/features/firstWeek/firstWeekSteps';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -79,8 +80,16 @@ const SECONDARY_CARDS: EntryCard[] = [
 interface FirstRunPanelProps {
   /** The skip link — marks `seen` and reveals the ordinary dashboard. */
   onSkip: () => void;
-  /** All three, from `resolveSetupSteps`. Rendered as the band. */
-  setupSteps: SetupStep[];
+  /**
+   * The first-week card's state, from the ONE `useFirstWeekCard` call in
+   * `DashboardDesktop` (the same state the ordinary rail draws after the first
+   * transaction). Rendered as the band; `hidden` draws nothing.
+   */
+  firstWeek: FirstWeekCardState;
+  /** Opens a step through `DashboardDesktop`'s route table (dialog or navigate). */
+  onOpenFirstWeekStep: (id: FirstWeekStepId) => void;
+  /** Persists the ✕. */
+  onDismissFirstWeek: () => void;
   /**
    * Open an entry's destination — a dialog over the dashboard where one
    * exists, a navigation otherwise. Takes the ROUTE, so the decision stays in
@@ -100,7 +109,7 @@ interface FirstRunPanelProps {
 /**
  * The desktop dashboard's first-run state: ONE composition across the full
  * content width, top-aligned, five blocks — heading + subheading, the
- * full-width primary card, a row of three, the setup checklist as a
+ * full-width primary card, a row of three, the first-week checklist as a
  * full-width band, and the skip link.
  *
  * **It deliberately does NOT use the focus/rail split.** The earlier version
@@ -108,7 +117,8 @@ interface FirstRunPanelProps {
  * will use". That was reversed against a deployed build at 1920x855: all
  * content sat in the top ~290px and the screen showed roughly 500px of empty
  * page below it and ~600px of empty rail beside it, holding one small
- * checklist card. The emptiness was geometric, not a content shortage — and
+ * checklist card (the old setup checklist, since replaced by the first-week
+ * card). The emptiness was geometric, not a content shortage — and
  * an empty rail teaches nothing, because the rail is a container for
  * user-configurable widgets and a user with no data has no widgets. One
  * cause, one fix.
@@ -135,7 +145,13 @@ interface FirstRunPanelProps {
  * Web-only: reached solely from `DashboardDesktop`, which
  * `DashboardView.web.tsx` alone renders.
  */
-export function FirstRunPanel({ onSkip, setupSteps, onOpenRoute }: FirstRunPanelProps) {
+export function FirstRunPanel({
+  onSkip,
+  firstWeek,
+  onOpenFirstWeekStep,
+  onDismissFirstWeek,
+  onOpenRoute,
+}: FirstRunPanelProps) {
   const { t } = useTranslation();
   const styles = useStyles(createStyles);
 
@@ -169,15 +185,19 @@ export function FirstRunPanel({ onSkip, setupSteps, onOpenRoute }: FirstRunPanel
         ))}
       </View>
 
-      {/* Promoted from a rail card to a full-width band. No title, and that is
-          settled rather than outstanding: a full-width strip of three
-          labelled, ticked steps under the entry cards reads as a progress
-          indicator, so the missing title key stopped being a gap when the
-          shape changed. Do NOT add one. */}
-      <SetupChecklist
-        steps={setupSteps}
+      {/* The first-week card as a full-width band (it replaced the old setup
+          checklist here — one checklist on both platforms). Six steps wrap
+          three to a row (`CHECKLIST_BAND_CELL_BASIS`), at the same threshold
+          the entry row goes three-up; below it the card falls back to its
+          vertical list. The transaction steps read open here (this panel
+          shows only while the account has none); a wallet balance, budget or
+          goal set first is ticked as anywhere else. After the first
+          transaction the same card sits in the ordinary rail. */}
+      <FirstWeekCard
+        state={firstWeek}
         layout={isChecklistBand(regime) ? 'band' : 'card'}
-        onOpenStep={(step) => onOpenRoute(step.route)}
+        onOpenStep={onOpenFirstWeekStep}
+        onDismiss={onDismissFirstWeek}
       />
 
       <TouchableOpacity

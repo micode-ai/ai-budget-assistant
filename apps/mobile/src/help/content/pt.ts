@@ -343,6 +343,19 @@ Toque em **Toque para ver detalhes** para abrir o ecrã completo do Calendário,
 
 Puxe para baixo em qualquer ponto do Painel para atualizar todos os dados e sincronizar com o servidor.
 
+## A sua primeira semana
+
+Nos seus primeiros sete dias, o ecrã principal mostra um cartão curto, **A sua primeira semana**, com o essencial, a um toque cada um:
+
+- Adicione a sua primeira despesa
+- Digitalize um recibo
+- Registe um rendimento
+- Defina o saldo da carteira
+- Defina um orçamento
+- Defina uma meta de poupança
+
+Cada linha fica assinalada sozinha quando esses dados existem mesmo na app — não há nada para assinalar à mão. Uma linha assinalada continua assinalada. Toque numa linha ainda aberta para ir diretamente ao respetivo ecrã. O cartão desaparece quando tudo está feito (com uma breve linha «tudo pronto»), passados os sete dias ou quando toca em **Ocultar** (✕). Não é mostrado a quem apenas consulta uma conta partilhada e, enquanto está visível, a sugestão «Para si» espera.
+
 ## Perguntas frequentes
 
 - **P: Porque é que o Painel mostra \$0 em tudo?**
@@ -4454,7 +4467,7 @@ O painel usa o espaço extra para pôr à sua frente o que precisa da sua atenç
 - Os **atalhos que mais usa** ficam nessa coluna estreita: registar um câmbio, mover dinheiro entre contas, o conversor, as suas subscrições, a lista de compras e os pedidos de compra. Os três primeiros abrem por cima do painel; os restantes são ecrãs próprios. Que atalhos aparecem, e por que ordem, vem da mesma lista **Ações rápidas** em Definições → Widgets que o seu telemóvel usa — desative um lá e desaparece também daqui.
 - **Tudo o que adiciona abre por cima do painel** — uma despesa, um saldo inicial, um orçamento — para continuar no ecrã que estava a ler.
 - O **sino** abre os seus alertas e convites num painel, em vez de numa página à parte.
-- Uma **conta acabada de criar** vê uma pequena lista de passos de configuração em vez de um ecrã cheio de cartões vazios: digitalizar um talão, introduzir um à mão ou definir um saldo inicial.
+- Uma **conta acabada de criar** vê o cartão **A sua primeira semana** na coluna estreita — e, num painel vazio, como uma faixa de seis passos com um ✕ — em vez de uma simples lista de passos de configuração. Cada passo abre o seu formulário por cima do painel.
 
 ## O chat num ecrã largo
 

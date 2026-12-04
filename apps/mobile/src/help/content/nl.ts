@@ -343,6 +343,19 @@ Tik op **Tik om details te bekijken** om het volledige Kalender-scherm met drie 
 
 Trek ergens op het Dashboard omlaag om alle gegevens te vernieuwen en met de server te synchroniseren.
 
+## Je eerste week
+
+In je eerste zeven dagen toont het startscherm een korte kaart, **Je eerste week**, met de basis, elk met één tik:
+
+- Voeg je eerste uitgave toe
+- Scan een bon
+- Leg een inkomen vast
+- Stel je portemonneesaldo in
+- Stel een budget in
+- Stel een spaardoel in
+
+Elke regel vinkt zichzelf af zodra die gegevens echt in de app staan — je hoeft niets met de hand af te vinken. Een afgevinkte regel blijft afgevinkt. Tik op een nog open regel om direct naar het bijbehorende scherm te gaan. De kaart verdwijnt zodra alles klaar is (met een korte regel „alles klaar”), na de zeven dagen of als je op **Verbergen** (✕) tikt. Kijkers van een gedeelde rekening zien hem niet, en zolang hij in beeld is wacht de suggestie „Voor jou”.
+
 ## Veelgestelde vragen
 
 - **V: Waarom toont het Dashboard overal \$0?**
@@ -4434,7 +4447,7 @@ Het startscherm gebruikt de extra ruimte om te tonen wat je aandacht nodig heeft
 - De **snelkoppelingen die je het meest gebruikt** staan in die smalle kolom: een valutawissel vastleggen, geld tussen rekeningen overboeken, de omrekenaar, je abonnementen, de boodschappenlijst en aankoopverzoeken. De eerste drie openen over het startscherm heen, de rest zijn eigen schermen. Welke snelkoppelingen verschijnen, en in welke volgorde, bepaalt dezelfde lijst **Snelle acties** in Instellingen → Widgets die je telefoon gebruikt: zet er daar één uit en hij verdwijnt hier ook.
 - **Alles wat je toevoegt opent over het startscherm** — een uitgave, een beginsaldo, een budget — zodat je op het scherm blijft dat je aan het lezen was.
 - De **bel** opent je meldingen en uitnodigingen als paneel in plaats van als aparte pagina.
-- Een **nieuwe rekening** ziet een korte lijst met eerste stappen in plaats van een scherm vol lege kaarten: een kassabon scannen, er handmatig een invoeren, of een beginsaldo instellen.
+- Een **nieuwe rekening** ziet de kaart **Je eerste week** in de smalle kolom — en op een leeg startscherm als band met zes stappen en een ✕ — in plaats van een gewone lijst met eerste stappen. Elke stap opent zijn formulier over het startscherm.
 
 ## De chat op een groot scherm
 

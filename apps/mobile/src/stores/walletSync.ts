@@ -25,7 +25,11 @@ interface WalletSyncState {
 
 type StoreSet = (
   updater: Partial<
-    WalletSyncState & { walletSummary: WalletSummary[]; lastPullAt: number | null }
+    WalletSyncState & {
+      walletSummary: WalletSummary[];
+      lastPullAt: number | null;
+      lastPullAccountId: string | null;
+    }
   >,
 ) => void;
 type StoreGet = () => WalletSyncState & {
@@ -177,7 +181,7 @@ export async function syncWalletFromServer(
     // server's own rows have actually landed. An assignment any earlier — or
     // in the `catch` — would turn "we never heard back" into "the account has
     // no balances", which is the exact confusion this field exists to end.
-    set({ walletSummary: updatedSummary, lastPullAt: Date.now() });
+    set({ walletSummary: updatedSummary, lastPullAt: Date.now(), lastPullAccountId: accountId });
     setLastSyncTime(Date.now());
   } catch (e) {
     console.warn('Wallet server sync skipped:', e);

@@ -63,7 +63,7 @@ Die Übersicht nutzt den zusätzlichen Platz, um Ihnen das Wichtige vor Augen zu
 - Die **Verknüpfungen, die Sie am häufigsten brauchen**, stehen in dieser schmalen Spalte: einen Währungstausch erfassen, Geld zwischen Konten umbuchen, der Umrechner, Ihre Abos, die Einkaufsliste und Kaufanfragen. Die ersten drei öffnen sich über der Übersicht, die übrigen sind eigene Bildschirme. Welche Verknüpfungen erscheinen und in welcher Reihenfolge, entscheidet dieselbe Liste **Schnellaktionen** unter Einstellungen → Widgets, die auch das Telefon nutzt — schalten Sie dort eine aus, verschwindet sie auch hier.
 - **Alles, was Sie hinzufügen, öffnet sich über der Übersicht** — eine Ausgabe, ein Anfangssaldo, ein Budget — Sie bleiben also auf dem Bildschirm, den Sie gerade gelesen haben.
 - Die **Glocke** öffnet Hinweise und Einladungen als Panel statt als eigene Seite.
-- Ein **ganz neues Konto** sieht eine kurze Einrichtungsliste statt eines Bildschirms voller leerer Karten: einen Kassenbon scannen, einen Betrag eintippen oder einen Anfangssaldo setzen.
+- Ein **neues Konto** sieht die Karte **Deine erste Woche** in der schmalen Spalte – und auf einer leeren Übersicht als Band mit sechs Schritten und einem ✕ – statt einer schlichten Einrichtungsliste. Jeder Schritt öffnet sein Formular über der Übersicht.
 
 ## Der Chat auf einem großen Bildschirm
 

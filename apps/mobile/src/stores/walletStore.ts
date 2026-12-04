@@ -103,6 +103,15 @@ interface WalletState {
    * balance, for the moment it took the pull to land.
    */
   lastPullAt: number | null;
+  /** The account `lastPullAt` belongs to (a stamp is no evidence about any other account). */
+  lastPullAccountId: string | null;
+  /**
+   * The account whose SQLite read `walletBalances` last landed for, or `null` before it has (and
+   * from the moment a load for another account starts). The native counterpart of
+   * `lastPullAccountId`: on native the local read IS the answer, but an account switch empties the
+   * list first, so "empty" alone cannot tell "no balances" from "not read yet" (first-week card).
+   */
+  localLoadedAccountId: string | null;
   /**
    * Signed true-up totals per currency for the current account, from `GET /wallet/adjustments`.
    * Cached in MMKV so the offline native summary still includes them.
@@ -208,6 +217,8 @@ export const useWalletStore = create<WalletState>()(
     isLoading: false,
     error: null,
     lastPullAt: null,
+    lastPullAccountId: null,
+    localLoadedAccountId: null,
     adjustmentTotals: {},
 
     loadAccountSummaries: async () => {
@@ -275,7 +286,7 @@ export const useWalletStore = create<WalletState>()(
 
         if (_walletAccountId !== accountId) {
           _walletAccountId = accountId;
-          set({ walletBalances: [], exchanges: [], transfers: [], walletSummary: [], monthlyHistory: [], monthlyHistoryRates: {}, lastPullAt: null, adjustmentTotals: loadCachedAdjustmentTotals(accountId) });
+          set({ walletBalances: [], exchanges: [], transfers: [], walletSummary: [], monthlyHistory: [], monthlyHistoryRates: {}, lastPullAt: null, lastPullAccountId: null, localLoadedAccountId: null, adjustmentTotals: loadCachedAdjustmentTotals(accountId) });
         }
 
         // 1. Load from local DB
@@ -284,7 +295,7 @@ export const useWalletStore = create<WalletState>()(
         const localTransfers = await loadTransfersByAccount(accountId);
         // Guard: abort if account switched during async operation
         if (useAccountStore.getState().currentAccountId !== accountId) return;
-        set({ walletBalances: localBalances, exchanges: localExchanges, transfers: localTransfers });
+        set({ walletBalances: localBalances, exchanges: localExchanges, transfers: localTransfers, localLoadedAccountId: accountId });
 
         // 2. Compute summary from local data
         const summary = await get().computeWalletSummary();
@@ -480,7 +491,7 @@ export const useWalletStore = create<WalletState>()(
       accountSummariesStorage.delete(ACCOUNT_SUMMARIES_KEY);
       _walletAccountId = null;
       _walletLoadInflight = null;
-      set({ walletBalances: [], exchanges: [], transfers: [], walletSummary: [], accountSummaries: {}, monthlyHistory: [], monthlyHistoryRates: {}, selectedMonths: 6, isHistoryLoading: false, isLoading: false, error: null, lastPullAt: null, adjustmentTotals: {} });
+      set({ walletBalances: [], exchanges: [], transfers: [], walletSummary: [], accountSummaries: {}, monthlyHistory: [], monthlyHistoryRates: {}, selectedMonths: 6, isHistoryLoading: false, isLoading: false, error: null, lastPullAt: null, lastPullAccountId: null, localLoadedAccountId: null, adjustmentTotals: {} });
     },
   })),
 );

@@ -34,7 +34,7 @@ import { isPurchaseRequestAccount } from './attentionEnrichment';
  * be silently wrong — which keys are excluded, how `shopping_hub` expands,
  * which rows a viewer or a personal account may not see, whose order wins —
  * lives here where a test can read it. The component is left with layout only.
- * Same reason `resolveSetupSteps` and `dashboardDialogs` are modules.
+ * Same reason `firstWeekCard` and `dashboardDialogs` are modules.
  */
 
 /**

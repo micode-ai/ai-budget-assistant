@@ -4691,6 +4691,19 @@ export default {
     referral: "zaproś znajomych, nagroda, darmowy miesiąc, kod promocyjny, udostępnij link",
     shareApp: "poleć znajomym, udostępnij, polecenie, link",
   },
+  firstWeek: {
+    title: "Twój pierwszy tydzień",
+    steps: {
+      expense: "Dodaj pierwszy wydatek",
+      receipt: "Zeskanuj paragon",
+      income: "Zapisz przychód",
+      wallet: "Ustaw saldo portfela",
+      budget: "Ustaw budżet",
+      goal: "Ustaw cel oszczędnościowy",
+    },
+    allSet: "Wszystko gotowe — wiesz już, jak się tu poruszać",
+    dismiss: "Ukryj",
+  },
   forYou: {
     title: "Dla Ciebie",
     tryIt: "Wypróbuj",

@@ -343,6 +343,19 @@ Tippen Sie auf **Tippen für Details**, um den vollständigen Kalenderbildschirm
 
 Ziehe auf der Ubersicht nach unten, um alle Daten zu aktualisieren und mit dem Server zu synchronisieren.
 
+## Deine erste Woche
+
+In den ersten sieben Tagen zeigt die Startseite eine kurze Karte **Deine erste Woche** mit den Grundlagen, jeweils mit einem Tipp erreichbar:
+
+- Erste Ausgabe erfassen
+- Beleg scannen
+- Einnahme erfassen
+- Kontostand der Wallet festlegen
+- Budget festlegen
+- Sparziel festlegen
+
+Jede Zeile hakt sich selbst ab, sobald diese Daten wirklich in der App liegen – du musst nichts von Hand abhaken. Eine abgehakte Zeile bleibt abgehakt. Tippe auf eine offene Zeile, um direkt zum passenden Bildschirm zu gelangen. Die Karte verschwindet, wenn alles erledigt ist (mit einer kurzen Zeile „alles erledigt“), nach den sieben Tagen oder wenn du auf **Ausblenden** (✕) tippst. Betrachtern eines gemeinsamen Kontos wird sie nicht angezeigt, und solange sie sichtbar ist, pausiert der Vorschlag „Für dich“.
+
 ## FAQ
 
 - **F: Warum zeigt die Ubersicht uberall 0 \$ an?**
@@ -4357,7 +4370,7 @@ Die Übersicht nutzt den zusätzlichen Platz, um Ihnen das Wichtige vor Augen zu
 - Die **Verknüpfungen, die Sie am häufigsten brauchen**, stehen in dieser schmalen Spalte: einen Währungstausch erfassen, Geld zwischen Konten umbuchen, der Umrechner, Ihre Abos, die Einkaufsliste und Kaufanfragen. Die ersten drei öffnen sich über der Übersicht, die übrigen sind eigene Bildschirme. Welche Verknüpfungen erscheinen und in welcher Reihenfolge, entscheidet dieselbe Liste **Schnellaktionen** unter Einstellungen → Widgets, die auch das Telefon nutzt — schalten Sie dort eine aus, verschwindet sie auch hier.
 - **Alles, was Sie hinzufügen, öffnet sich über der Übersicht** — eine Ausgabe, ein Anfangssaldo, ein Budget — Sie bleiben also auf dem Bildschirm, den Sie gerade gelesen haben.
 - Die **Glocke** öffnet Hinweise und Einladungen als Panel statt als eigene Seite.
-- Ein **ganz neues Konto** sieht eine kurze Einrichtungsliste statt eines Bildschirms voller leerer Karten: einen Kassenbon scannen, einen Betrag eintippen oder einen Anfangssaldo setzen.
+- Ein **neues Konto** sieht die Karte **Deine erste Woche** in der schmalen Spalte – und auf einer leeren Übersicht als Band mit sechs Schritten und einem ✕ – statt einer schlichten Einrichtungsliste. Jeder Schritt öffnet sein Formular über der Übersicht.
 
 ## Der Chat auf einem großen Bildschirm
 

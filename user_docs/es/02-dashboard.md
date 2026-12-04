@@ -164,6 +164,19 @@ Toca **Toca para ver detalles** para abrir la pantalla completa del Calendario c
 
 Desliza hacia abajo en cualquier parte del Panel para actualizar todos los datos y sincronizar con el servidor.
 
+## Tu primera semana
+
+Durante tus primeros siete días, la pantalla principal muestra una tarjeta breve, **Tu primera semana**, con lo básico, a un toque cada cosa:
+
+- Añade tu primer gasto
+- Escanea un recibo
+- Registra un ingreso
+- Fija el saldo de tu cartera
+- Crea un presupuesto
+- Define una meta de ahorro
+
+Cada línea se marca sola cuando de verdad tienes esos datos en la app: no hay nada que tachar a mano. Una línea marcada se queda marcada. Toca una línea aún abierta para ir directo a su pantalla. La tarjeta desaparece cuando todo está hecho (con una breve línea de «todo listo»), pasados los siete días o cuando tocas **Ocultar** (✕). No se muestra a los lectores de una cuenta compartida, y mientras está a la vista la sugerencia «Para ti» espera.
+
 ## Preguntas frecuentes
 
 - **P: Por que el Panel muestra $0 en todo?**

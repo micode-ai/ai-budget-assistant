@@ -3,7 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { InvestmentCard, renderHomeWidget } from '@/components/home/HomeWidgetSwitch';
-import { SetupChecklist } from '@/components/home/SetupChecklist';
+import { FirstWeekCard } from '@/components/home/FirstWeekCard';
 import {
   ROUTE_EXPENSE_NEW,
   ROUTE_INCOME_NEW,
@@ -13,7 +13,8 @@ import {
 import { RailQuickLinks } from './RailQuickLinks';
 import type { HomeWidgetContext } from '@/components/home/HomeWidgetContext';
 import type { RailQuickLink } from '@/features/dashboard/railQuickLinks';
-import type { SetupStep } from '@/features/onboarding/resolveSetupSteps';
+import type { FirstWeekCardState } from '@/features/firstWeek/firstWeekCard';
+import type { FirstWeekStepId } from '@/features/firstWeek/firstWeekSteps';
 import type { WidgetKey } from '@/stores/widgetVisibilityStore';
 
 /** Fixed rail COLUMN width (`docs/design/2026-09-05-dashboard-web.md`'s
@@ -44,28 +45,29 @@ interface DashboardRailProps {
    *  of one. Owns its own root element's width either way, so
    *  `DashboardDesktop` no longer wraps this component in a sizing `View`. */
   secondRailVisible: boolean;
-  /** All three, from `resolveSetupSteps`, ticks included. */
-  setupSteps: SetupStep[];
+  /**
+   * The first-week card's state, from the ONE `useFirstWeekCard` call in
+   * `DashboardDesktop`. `hidden` draws nothing — the hook decides whether the
+   * card shows (window, role, dismissal, "all set" already seen), so this
+   * component holds no opinion about what "done" means.
+   */
+  firstWeek: FirstWeekCardState;
+  /** Opens a step through `onOpenRoute`'s table (dialog or navigate). */
+  onOpenFirstWeekStep: (id: FirstWeekStepId) => void;
+  /** Persists the ✕. */
+  onDismissFirstWeek: () => void;
   /**
    * The non-capture quick actions, already resolved by
    * `resolveRailQuickLinks` — order, visibility, viewer and account-type
-   * filtering all decided in `DashboardDesktop`, the same way `setupSteps` and
-   * `showChecklist` are. An empty array means the card is not drawn at all,
+   * filtering all decided in `DashboardDesktop`, the same way the first-week
+   * card's state is. An empty array means the card is not drawn at all,
    * which is the right answer for a user who turned every one of them off.
    */
   quickLinks: RailQuickLink[];
   /**
-   * Whether to render the checklist. Decided by `DashboardDesktop`
-   * (outstanding steps, not dismissed, and built on an answered pull) rather
-   * than here, so this component holds no opinion about what "done" means.
-   */
-  showChecklist: boolean;
-  /** Persists the dismissal. Only ever wired in the ordinary rail. */
-  onDismissChecklist: () => void;
-  /**
    * Open a route's destination — a dialog over the dashboard where one exists,
-   * a navigation otherwise. Used by both the quick-action card and the setup
-   * checklist, which between them cover five of the table's six routes.
+   * a navigation otherwise. Used by the quick-action card, the quick-links card
+   * and (through `DashboardDesktop`) the first-week card.
    *
    * Required, and it takes a ROUTE rather than a dialog kind, so the decision
    * stays in `resolveDialogAction`'s single table and this component never
@@ -80,8 +82,8 @@ interface DashboardRailProps {
 /**
  * Desktop web's fixed-width standing rail (`docs/design/2026-09-05-
  * dashboard-web.md`'s "The rail"; round 6 added a second physical column):
- * the fixed quick-action list (below), then the setup checklist while any
- * step is outstanding, then the quick-links card (`RailQuickLinks` — the
+ * the fixed quick-action list (below), then the first-week card while the
+ * user is in their first week, then the quick-links card (`RailQuickLinks` — the
  * non-capture quick actions), then `InvestmentCard` (investment accounts only —
  * its pre-existing "always first, outside `widgetOrder`" special case,
  * unchanged), then every remaining `WIDGET_KEYS` entry — everything except
@@ -95,15 +97,15 @@ interface DashboardRailProps {
  * a preview of one.
  *
  * **Below `SECOND_RAIL_MIN_WIDTH`**: one 300px column, exactly as before
- * round 6 — quick actions, then the checklist, then the quick links, then
+ * round 6 — quick actions, then the first-week card, then the quick links, then
  * `InvestmentCard`, then every rail widget in order, single-file.
  *
  * **At/above `SECOND_RAIL_MIN_WIDTH`**: two 300px columns. Quick actions,
- * the checklist, the quick links and `InvestmentCard` stay fixed at the top
+ * the first-week card, the quick links and `InvestmentCard` stay fixed at the top
  * of the LEFT column only — quick actions is an action, not information, and per the
  * product owner it must not be pushed below the fold by whatever the user
- * has stacked into `widgetOrder`, nor by the checklist, which is why the
- * checklist sits under it rather than over it; `InvestmentCard` was already
+ * has stacked into `widgetOrder`, nor by the first-week card, which is why the
+ * card sits under it rather than over it; `InvestmentCard` was already
  * "always first" before round 6 and this keeps it that way. The `widgetOrder`-driven list is then split
  * ROW-MAJOR, alternating left/right (item 0 left, item 1 right, item 2
  * left, ...) over only the widgets that actually render something (a
@@ -125,10 +127,10 @@ export function DashboardRail({
   ctx,
   widgetOrder,
   secondRailVisible,
-  setupSteps,
+  firstWeek,
+  onOpenFirstWeekStep,
+  onDismissFirstWeek,
   quickLinks,
-  showChecklist,
-  onDismissChecklist,
   onOpenRoute,
 }: DashboardRailProps) {
   const { canEdit, currentAccountType, investmentSummary } = ctx;
@@ -156,42 +158,28 @@ export function DashboardRail({
   const fixedTop = (
     <>
       {canEdit && <RailQuickActions onOpenRoute={onOpenRoute} />}
-      {/* The checklist outlives the first-run state, and here it sits BELOW
-          the quick actions, not above them.
-
-          The design spec says "top of the ordinary rail"; that is the one
-          thing overridden, by the product owner, against a deployed build
-          where it pushed "+ Add Expense" down by roughly 150px. On the
-          landing screen the primary action outranks a progress list, and this
-          component's own doc comment has always required as much — quick
-          actions must not be pushed below the fold by whatever else the rail
-          is carrying. In the FIRST-RUN composition the same component is a
+      {/* The first-week card outlives the first-run state, and here it sits
+          BELOW the quick actions, not above them — the placement the old setup
+          checklist it replaced was given by the product owner, against a
+          deployed build where a card at the top pushed "+ Add Expense" down by
+          roughly 150px. On the landing screen the primary action outranks a
+          progress list. In the FIRST-RUN composition the same component is a
           full-width band instead, which is `FirstRunPanel`'s to place.
 
-          Position aside, nothing else changed: it takes no `WidgetKey` and no
-          slot — exactly as `InvestmentCard` does — and it stays while any
-          step is outstanding, then disappears on its own. This is what covers
-          the user who adds one expense and never sets a wallet balance: their
-          Safe to Spend reads 0,00 for ever and nothing else on the screen
-          says why.
+          It takes no `WidgetKey` and no slot — exactly as `InvestmentCard`
+          does — and draws nothing when the hook says `hidden`.
 
           It stays inside `fixedTop`, which the two-rail branch renders into
           the LEFT column only — the column the quick actions are in. "Below
           the quick actions" has to mean below them in the same column; a
-          checklist that drifted into the second rail at >= 1680px would be
-          beside them, not below. */}
-      {showChecklist && (
-        <SetupChecklist
-          steps={setupSteps}
-          onDismiss={onDismissChecklist}
-          onOpenStep={(step) => onOpenRoute(step.route)}
-        />
-      )}
+          card that drifted into the second rail at >= 1680px would be beside
+          them, not below. */}
+      <FirstWeekCard state={firstWeek} onOpenStep={onOpenFirstWeekStep} onDismiss={onDismissFirstWeek} />
       {/* The non-capture quick actions — see `RailQuickLinks` and the pure
           `railQuickLinks.ts` behind it.
 
-          BELOW the checklist, not above it. The checklist is transient (it
-          disappears once its three steps are ticked) and it is aimed at
+          BELOW the first-week card, not above it. That card is transient (it
+          disappears after the first week, a ✕, or "all set") and it is aimed at
           exactly the user who has not found anything yet, so it keeps the
           position it was moved into; this card is permanent, and for
           everyone past onboarding it sits directly under the capture card,

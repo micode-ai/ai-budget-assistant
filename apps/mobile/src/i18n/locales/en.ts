@@ -4668,6 +4668,19 @@ export default {
     referral: "invite friends, reward, free month, promo code, share link",
     shareApp: "tell friends, share, recommend, link",
   },
+  firstWeek: {
+    title: "Your first week",
+    steps: {
+      expense: "Add your first expense",
+      receipt: "Scan a receipt",
+      income: "Record an income",
+      wallet: "Set your wallet balance",
+      budget: "Set a budget",
+      goal: "Set a savings goal",
+    },
+    allSet: "You're all set — you know your way around",
+    dismiss: "Hide",
+  },
   forYou: {
     title: "For you",
     tryIt: "Try it",

@@ -4661,6 +4661,19 @@ export default {
     referral: "vrienden uitnodigen, beloning, gratis maand, promocode, link delen",
     shareApp: "aan vrienden vertellen, delen, aanbevelen, link",
   },
+  firstWeek: {
+    title: "Je eerste week",
+    steps: {
+      expense: "Voeg je eerste uitgave toe",
+      receipt: "Scan een bon",
+      income: "Leg een inkomen vast",
+      wallet: "Stel je portemonneesaldo in",
+      budget: "Stel een budget in",
+      goal: "Stel een spaardoel in",
+    },
+    allSet: "Alles klaar — je weet de weg nu wel",
+    dismiss: "Verbergen",
+  },
   forYou: {
     title: "Voor jou",
     tryIt: "Probeer het",
