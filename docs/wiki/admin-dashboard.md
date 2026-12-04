@@ -61,6 +61,7 @@ React Query 5 for all server state; shadcn/ui components; Recharts for charts.
 - **The column is "Last Active", not "Last Login"** — `lastSyncAt` is stamped on every authenticated request ([last-active-tracking](features/last-active-tracking.md)).
 
 ## Known gaps
+- **The admin image installs without the lockfile** (`docker/Dockerfile.admin` runs `npm install` with only the `package.json` files), so every build resolves fresh versions and an upstream release can fail a deploy with no change on our side. ABA-926 was exactly that: a Radix release imported `aria-hidden` without providing it; the fix declared it in `apps/admin/package.json`. Moving the image to `npm ci` needs the faked `apps/api` workspace reworked.
 - `admin:error` carries the raw exception message (truncated to 200 chars); a message that embeds user data would reach the admin feed.
 
 ## Cross-references
@@ -71,4 +72,4 @@ React Query 5 for all server state; shadcn/ui components; Recharts for charts.
 Start at `apps/admin/src/app/<page>/page.tsx` for any page-level change, and `apps/admin/src/lib/api-client.ts` for auth or HTTP issues.
 
 ## History
-ABA-175 (admin service split) · ABA-202 (sortable users table, app-version detail dialog) · ABA-389 ("Last Active") · ABA-420 (communications tab split) · ABA-647 (groups metrics page) · ABA-730 (default Last Active sort, nulls last, Expenses column) · ABA-731 (activation & retention page) · ABA-813 (App column: version and platform each user last ran, see [last-active-tracking](features/last-active-tracking.md)).
+ABA-175 (admin service split) · ABA-202 (sortable users table, app-version detail dialog) · ABA-389 ("Last Active") · ABA-420 (communications tab split) · ABA-647 (groups metrics page) · ABA-730 (default Last Active sort, nulls last, Expenses column) · ABA-731 (activation & retention page) · ABA-813 (App column: version and platform each user last ran, see [last-active-tracking](features/last-active-tracking.md)) · ABA-926 (`aria-hidden` declared after an upstream Radix release broke the image build).
