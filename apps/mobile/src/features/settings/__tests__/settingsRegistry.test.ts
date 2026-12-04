@@ -7,6 +7,8 @@ import pl from '@/i18n/locales/pl';
 import ru from '@/i18n/locales/ru';
 import ua from '@/i18n/locales/ua';
 import be from '@/i18n/locales/be';
+import pt from '@/i18n/locales/pt';
+import br from '@/i18n/locales/br';
 import {
   SETTINGS_ENTRIES,
   SETTINGS_PANE_KEYS,
@@ -21,8 +23,9 @@ import {
   paneContentMaxWidth,
   visibleSettingsEntries,
 } from '../settingsRegistry';
+import { groupInOrder } from '../settingsGroups';
 
-const LOCALES = { en, de, es, fr, nl, pl, ru, ua, be } as const;
+const LOCALES = { en, de, es, fr, nl, pl, ru, ua, be, pt, br } as const;
 
 function lookup(locale: unknown, key: string): unknown {
   return key.split('.').reduce<unknown>(
@@ -90,10 +93,10 @@ describe('settingsRegistry', () => {
   // the whole reported defect turns on, and 'full' must stay uncapped or the
   // three list screens lose the width they were classified 'full' for.
   it('caps a form pane at 720 and leaves a full pane uncapped', () => {
-    expect(paneContentMaxWidth({ kind: 'pane', key: 'appearance', labelKey: 'x', route: '/settings/appearance', width: 'form' }))
+    expect(paneContentMaxWidth({ kind: 'pane', key: 'appearance', labelKey: 'x', route: '/settings/appearance', width: 'form', group: 'personalise' }))
       .toBe(SETTINGS_FORM_MAX_WIDTH);
     expect(SETTINGS_FORM_MAX_WIDTH).toBe(720);
-    expect(paneContentMaxWidth({ kind: 'pane', key: 'categories', labelKey: 'x', route: '/settings/categories', width: 'full' }))
+    expect(paneContentMaxWidth({ kind: 'pane', key: 'categories', labelKey: 'x', route: '/settings/categories', width: 'full', group: 'data' }))
       .toBeUndefined();
   });
 
@@ -215,10 +218,32 @@ describe('settingsRegistry', () => {
   // extraction gives the row a selected state and an empty pane. Each task in
   // this wave adds the keys it moved; that is the point of the test. The order
   // is the order `SETTINGS_ENTRIES` declares, which is the order the left pane
-  // draws - so this also pins that a newly promoted row rises into the pane
-  // block in its intended place rather than being appended.
+  // draws within each group - so this also pins that a newly promoted row
+  // keeps its intended place in its group rather than being appended.
   it('records which entries are panes today', () => {
-    expect(SETTINGS_ENTRIES.filter(isPaneEntry).map((e) => e.key)).toEqual(['profile', 'accounts', 'appearance', 'ai', 'widgets', 'notifications', 'bots', 'emailReceipts', 'security', 'connectedApps', 'data', 'categories', 'merchants', 'products', 'tags', 'projects', 'children', 'vehicles', 'pets', 'developers', 'about']);
+    expect(SETTINGS_ENTRIES.filter(isPaneEntry).map((e) => e.key)).toEqual(['profile', 'accounts', 'security', 'appearance', 'widgets', 'notifications', 'ai', 'bots', 'emailReceipts', 'connectedApps', 'categories', 'merchants', 'products', 'tags', 'projects', 'children', 'vehicles', 'pets', 'data', 'developers', 'about']);
+  });
+
+  it('draws the spec groups in the spec order', () => {
+    const drawn = groupInOrder(SETTINGS_ENTRIES).map((g) => [g.group, g.items.map((e) => e.key)]);
+    expect(drawn).toEqual([
+      ['tools', ['wallet', 'subscriptions', 'shoppingList', 'purchaseRequests', 'groups']],
+      ['account', ['profile', 'accounts', 'subscription', 'security']],
+      ['personalise', ['appearance', 'widgets', 'notifications', 'ai']],
+      ['capture', ['import', 'bots', 'emailReceipts', 'connectedApps']],
+      ['data', ['categories', 'merchants', 'products', 'tags', 'projects', 'children', 'vehicles', 'pets', 'data', 'developers']],
+      ['help', ['help', 'support', 'whatsNew', 'about']],
+      ['share', ['referral', 'shareApp']],
+      ['admin', ['admin']],
+    ]);
+  });
+
+  it('declares SETTINGS_ENTRIES already in drawing order', () => {
+    expect(SETTINGS_ENTRIES.map((e) => e.key)).toEqual(groupInOrder(SETTINGS_ENTRIES).flatMap((g) => g.items.map((e) => e.key)));
+  });
+
+  it('links Help to the help center', () => {
+    expect(SETTINGS_ENTRIES.find((e) => e.key === 'help')).toMatchObject({ kind: 'link', route: '/help', labelKey: 'help.title', group: 'help' });
   });
 });
 

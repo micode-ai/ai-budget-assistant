@@ -6,20 +6,21 @@
 
 Offne die Einstellungen, indem du auf das **Zahnradsymbol** in der oberen rechten Ecke eines beliebigen Bildschirms tippst.
 
-Die Einstellungen sind in Kategorien organisiert. Tippe auf eine Kategorie, um den entsprechenden Bildschirm zu offnen:
+Die Einstellungen sind in beschriftete Bereiche gegliedert. Tippe auf eine Zeile, um den entsprechenden Bildschirm zu öffnen:
 
-| Kategorie | Inhalt |
+| Bereich | Inhalt |
 |---|---|
-| **Profil & Konto** | Name, E-Mail, Zeitzone, Wahrung |
-| **Plan verwalten** | Aktueller Plan, Nutzung, Upgrade-Optionen |
-| **Erscheinungsbild & Sprache** | Design, Sprache |
-| **KI-Einstellungen** | Antwortstil, Modellauswahl |
-| **Dashboard-Widgets** | Widgets ein- oder ausblenden |
-| **Benachrichtigungen & Integrationen** | Push-Benachrichtigungen, Telegram-Bot |
-| **Sicherheit & Verschlusselung** | Ende-zu-Ende-Verschlusselung einrichten |
-| **Geldborse** | Salden, Schulden, Anfangssaldo |
-| **Daten & Berichte** | Synchronisierung, E-Mail-Berichte, Backup & Wiederherstellung |
-| **Uber** | Version, Hilfe, Support, Rechtliches |
+| **Meine Werkzeuge** | Geldbörse, Abonnements, Einkaufsliste, Kaufanfragen, Gruppen |
+| **Konto** | Profil, Konten, dein Plan, Sicherheit und Verschlüsselung |
+| **Personalisieren** | Darstellung und Sprache, Dashboard-Widgets und Schnellaktionen, Benachrichtigungen, KI-Einstellungen |
+| **Erfassen & verbinden** | Transaktionen importieren, Chat-Bots, E-Mail-Belege, verbundene Apps |
+| **Daten** | Stammdaten (Kategorien, Händler, Produkte, Tags, Projekte und mehr), Berichte, Synchronisierung und Backups |
+| **Hilfe** | Hilfe, An den Entwickler schreiben, Neuigkeiten, Über |
+| **Teilen** | Freunde einladen, AI Budget teilen |
+
+Einige Zeilen erscheinen nur, wenn die Funktion für dein Konto verfügbar ist (zum Beispiel E-Mail-Belege oder verbundene Apps). Auf einem Computer (die Web-App auf einem breiten Bildschirm) erscheinen dieselben Bereiche in der linken Spalte, und die Stammdaten-Bildschirme stehen direkt unter **Daten**.
+
+> **Tipp:** Die Zeile **Hilfe** öffnet das Hilfecenter direkt – du musst nicht mehr den Umweg über „Über“ nehmen.
 
 ## Profil & Konto
 

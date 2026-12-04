@@ -6,20 +6,21 @@
 
 Przejdz do Ustawien, dotykajac **ikone zebatki** w prawym gornym rogu dowolnego ekranu.
 
-Ustawienia sa podzielone na kategorie. Dotknij kategorie, aby otworzyc jej dedykowany ekran:
+Ustawienia są podzielone na opisane sekcje. Dotknij dowolnego wiersza, aby otworzyć jego ekran:
 
-| Kategoria | Zawartosc |
+| Sekcja | Zawartość |
 |---|---|
-| **Profil i konto** | Imie, e-mail, strefa czasowa, waluta |
-| **Zarzadzaj planem** | Biezacy plan, uzycie, opcje ulepszenia |
-| **Wyglad i jezyk** | Motyw, jezyk |
-| **Preferencje AI** | Styl odpowiedzi, wybor modelu |
-| **Widgety pulpitu** | Pokazuj lub ukrywaj widgety ekranu glownego |
-| **Powiadomienia i integracje** | Powiadomienia push, bot Telegram |
-| **Bezpieczenstwo i szyfrowanie** | Konfiguracja szyfrowania end-to-end |
-| **Portfel** | Salda, dlugi, saldo poczatkowe |
-| **Dane i raporty** | Synchronizacja, raporty e-mail, kopia zapasowa i przywracanie |
-| **Informacje** | Wersja, pomoc, wsparcie, regulamin |
+| **Moje narzędzia** | Portfel, Subskrypcje, Lista zakupów, Wnioski o zakup, Grupy |
+| **Konto** | Profil, konta, twój plan, bezpieczeństwo i szyfrowanie |
+| **Personalizacja** | Wygląd i język, widżety pulpitu i szybkie akcje, powiadomienia, ustawienia AI |
+| **Wprowadzanie i połączenia** | Importuj transakcje, boty czatu, paragony z e-maila, połączone aplikacje |
+| **Dane** | Słowniki (kategorie, sprzedawcy, produkty, tagi, projekty i więcej), raporty, synchronizacja i kopie zapasowe |
+| **Pomoc** | Pomoc, Napisz do twórcy, Co nowego, O aplikacji |
+| **Udostępnij** | Zaproś znajomych, Udostępnij AI Budżet |
+
+Niektóre wiersze pojawiają się tylko wtedy, gdy funkcja jest dostępna dla twojego konta (na przykład paragony z e-maila lub połączone aplikacje). Na komputerze (aplikacja webowa na szerokim ekranie) te same sekcje widać w lewej kolumnie, a ekrany słowników są wymienione bezpośrednio pod sekcją **Dane**.
+
+> **Wskazówka:** Wiersz **Pomoc** otwiera centrum pomocy bezpośrednio — nie musisz już przechodzić przez Informacje.
 
 ## Profil i konto
 

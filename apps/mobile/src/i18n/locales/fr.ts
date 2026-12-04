@@ -2074,6 +2074,7 @@ export default {
   },
   groups: {
     title: 'Groupes',
+    settingsSubtitle: 'Partagez les dépenses courantes entre amis',
     listEmpty: 'Aucun groupe pour l\'instant',
     listEmptyHint: 'Créez un groupe pour partager des dépenses avec vos amis, même ceux qui n\'ont pas l\'appli.',
     newGroup: 'Nouveau groupe',
@@ -3327,6 +3328,16 @@ export default {
       failed: "Impossible de partager sur cet appareil",
     },
   },
+  settingsGroups: {
+    tools: "Mes outils",
+    account: "Compte",
+    personalise: "Personnaliser",
+    capture: "Saisie et connexions",
+    data: "Données",
+    help: "Aide",
+    share: "Partager",
+    admin: "Admin",
+  },
   settingsNav: {
     profile: 'Profil et compte',
     profileDesc: 'Nom, e-mail, fuseau horaire, devise',
@@ -3362,6 +3373,7 @@ export default {
     productsDesc: 'Gérer les noms et groupes de produits',
     whatsNew: 'Nouveautés',
     whatsNewDesc: "Découvrez ce que l'application peut déjà faire pour vous",
+    helpDesc: 'Guides et réponses aux questions fréquentes',
   },
   categories: {
     title: 'Catégories',

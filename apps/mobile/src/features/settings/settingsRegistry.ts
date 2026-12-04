@@ -14,12 +14,14 @@
  * > **link**.
  *
  * A pane fills the right side and the URL becomes `/settings/x`. A link
- * navigates out of the shell entirely and the URL becomes `/wallet`. Links sit
- * below a divider and carry an outbound arrow, so the two are never confused.
+ * navigates out of the shell entirely and the URL becomes `/wallet`. Position
+ * is decided by the entry's `group` (see `settingsGroups.ts`), not by its kind:
+ * panes and links mix within a group, and the outbound arrow alone is what
+ * tells a link from a pane.
  *
- * ## Why almost everything is a link today
+ * ## Why an entry can be a link
  *
- * A destination can only be *hosted* once its screen has been extracted out of
+ * A destination can only be *hosted* as a pane once its screen has been extracted out of
  * `app/` — `src/` may not import from `app/`, so until the extraction lands
  * there is nothing for the pane to render. The spec's answer is that an entry
  * not yet extracted **stays a link**: the left pane is then complete and
@@ -38,6 +40,8 @@
  * compile error for anything outside it: wave 4 cannot promote `tags/manage`
  * without first admitting, in this type, that it moved the file.
  */
+
+import type { SettingsGroupKey } from './settingsGroups';
 
 /**
  * `'form'` caps the pane's content at {@link SETTINGS_FORM_MAX_WIDTH},
@@ -101,6 +105,7 @@ export type SettingsLinkKey =
   | 'groups'
   | 'import'
   | 'subscription'
+  | 'help'
   | 'referral'
   | 'shareApp'
   | 'whatsNew'
@@ -113,11 +118,11 @@ interface SettingsEntryBase {
   /** Stable id. Also the `screen` a route hands to `SettingsRoute`. */
   key: SettingsEntryKey;
   /**
-   * An i18n key that already exists in all nine locales. This entire body of
-   * work has shipped without minting one, and the left pane deliberately has
-   * no group headers so that it does not have to start now.
+   * An i18n key that already exists in all eleven locales.
    */
   labelKey: string;
+  /** Which labelled group of the left pane (and the phone hub) the row sits in. */
+  group: SettingsGroupKey;
   /** Where the row goes. For a pane this is also the URL the shell shows. */
   route: string;
   /**
@@ -176,86 +181,86 @@ export const ENTRY_POINT_ONLY_ROUTES: readonly string[] = [
 ];
 
 /**
- * Ordered as the left pane draws it: the shell renders every pane in this
- * order, then a divider, then every link in this order. Keeping one array in
- * the final intended order means a row rises into the pane block in the right
- * place the day it is extracted, with no second list to reorder.
+ * Declared in drawing order: the shell draws `groupInOrder(SETTINGS_ENTRIES)`, so groups follow
+ * `SETTINGS_GROUPS` and rows follow this array within a group (a test pins that this array is
+ * already in that order). Panes and links mix inside a group; a row rises from link to pane in
+ * place the day its screen is extracted.
  */
 export const SETTINGS_ENTRIES: readonly SettingsEntry[] = [
-  // --- Configure the app. Panes, once extracted. ---
-  { kind: 'pane', key: 'profile', labelKey: 'settingsNav.profile', route: '/settings/profile', width: 'form' },
-  // Extracted from outside `app/settings/`, like `tags`/`projects` below —
-  // but this one sits beside `profile` rather than with the reference-data
-  // group, because it is identity-adjacent (who you are, where the money
-  // lives) rather than a reference list.
-  { kind: 'pane', key: 'accounts', labelKey: 'accounts.manage', route: '/account/list', width: 'form' },
-  { kind: 'pane', key: 'appearance', labelKey: 'settingsNav.appearance', route: '/settings/appearance', width: 'form' },
-  { kind: 'pane', key: 'ai', labelKey: 'settingsNav.ai', route: '/settings/ai', width: 'form' },
-  { kind: 'pane', key: 'widgets', labelKey: 'settingsNav.widgets', route: '/settings/widgets', width: 'form' },
-  { kind: 'pane', key: 'notifications', labelKey: 'settingsNav.notifications', route: '/settings/notifications', width: 'form' },
-  { kind: 'pane', key: 'bots', labelKey: 'settings.bots.title', route: '/settings/bots', width: 'form' },
-  { kind: 'pane', key: 'emailReceipts', labelKey: 'emailReceipts.title', route: '/settings/email-receipts', width: 'form', requiresFeature: 'inboundMail' },
-  { kind: 'pane', key: 'security', labelKey: 'settingsNav.security', route: '/settings/security', width: 'form' },
-  // Public API: third-party apps connected to your accounts. Beside security, because
-  // disconnecting one is revoking access.
-  { kind: 'pane', key: 'connectedApps', labelKey: 'connectedApps.title', route: '/settings/connected-apps', width: 'form', requiresFeature: 'publicApi' },
-  { kind: 'pane', key: 'data', labelKey: 'settingsNav.data', route: '/settings/data', width: 'form' },
-  // The reference-data group, in the same order `app/settings/reference.tsx`
-  // — the sub-hub these rows are promoted out of, and which dissolves on
-  // desktop only — has always listed them: one level of depth removed, the
-  // same grouping the phone already draws. `categories`/`merchants`/
-  // `products` were always under `app/settings/`; `tags`/`projects` had to be
-  // extracted from elsewhere first, same as `accounts` above, but these two
-  // stay grouped with the rest of the reference-data screens rather than
-  // moving beside `profile`.
+  // --- My tools: places you work. Links, permanently: they are in settings only because a
+  //     phone has no room for more tabs. ---
+  { kind: 'link', key: 'wallet', labelKey: 'settingsNav.wallet', route: '/wallet', group: 'tools' },
+  { kind: 'link', key: 'subscriptions', labelKey: 'subscriptionManager.title', route: '/subscriptions', group: 'tools' },
+  { kind: 'link', key: 'shoppingList', labelKey: 'shoppingList.title', route: '/shopping-list', group: 'tools' },
+  { kind: 'link', key: 'purchaseRequests', labelKey: 'purchaseRequests.settingsTitle', route: '/purchase-requests', group: 'tools' },
+  // Shared expense groups (ABA-646). A permanent door for a user who hid the
+  // `groups` quick action; groups are not account-scoped, so no account gating.
+  { kind: 'link', key: 'groups', labelKey: 'groups.title', route: '/groups', group: 'tools' },
+
+  // --- Account ---
+  { kind: 'pane', key: 'profile', labelKey: 'settingsNav.profile', route: '/settings/profile', width: 'form', group: 'account' },
+  // Extracted from outside `app/settings/`, like `tags`/`projects` below, but identity-adjacent
+  // (who you are, where the money lives) rather than a reference list.
+  { kind: 'pane', key: 'accounts', labelKey: 'accounts.manage', route: '/account/list', width: 'form', group: 'account' },
+  // Commerce flow rather than a control panel, so a link.
+  { kind: 'link', key: 'subscription', labelKey: 'subscription.managePlan', route: '/subscription', group: 'account' },
+  { kind: 'pane', key: 'security', labelKey: 'settingsNav.security', route: '/settings/security', width: 'form', group: 'account' },
+
+  // --- Personalise ---
+  { kind: 'pane', key: 'appearance', labelKey: 'settingsNav.appearance', route: '/settings/appearance', width: 'form', group: 'personalise' },
+  { kind: 'pane', key: 'widgets', labelKey: 'settingsNav.widgets', route: '/settings/widgets', width: 'form', group: 'personalise' },
+  { kind: 'pane', key: 'notifications', labelKey: 'settingsNav.notifications', route: '/settings/notifications', width: 'form', group: 'personalise' },
+  { kind: 'pane', key: 'ai', labelKey: 'settingsNav.ai', route: '/settings/ai', width: 'form', group: 'personalise' },
+
+  // --- Capture & connect ---
+  // A wizard, not a screen: five files driven by `useImportStore`, with a
+  // preview and a column mapper that are full-width workspaces. A wizard
+  // inside a pane is a trap, so this one is a link permanently.
+  { kind: 'link', key: 'import', labelKey: 'bankImport.title', route: '/settings/import', group: 'capture' },
+  { kind: 'pane', key: 'bots', labelKey: 'settings.bots.title', route: '/settings/bots', width: 'form', group: 'capture' },
+  { kind: 'pane', key: 'emailReceipts', labelKey: 'emailReceipts.title', route: '/settings/email-receipts', width: 'form', requiresFeature: 'inboundMail', group: 'capture' },
+  // Public API: third-party apps connected to your accounts.
+  { kind: 'pane', key: 'connectedApps', labelKey: 'connectedApps.title', route: '/settings/connected-apps', width: 'form', requiresFeature: 'publicApi', group: 'capture' },
+
+  // --- Data: the reference-data group, in the order `app/settings/reference.tsx` (the sub-hub
+  //     these rows are promoted out of, which dissolves on desktop only) lists them.
   //
   // The `width` is NOT uniform across the group, and the split is deliberate:
   // `categories`/`merchants`/`products` take `'full'` because their rows carry
   // three or four columns of content, while `tags`/`projects` are
   // single-column lists of short rows and take `'form'` — at `'full'` a
   // trailing action would sit ~800px from the label it belongs to.
-  { kind: 'pane', key: 'categories', labelKey: 'settingsNav.categories', route: '/settings/categories', width: 'full' },
-  { kind: 'pane', key: 'merchants', labelKey: 'settingsNav.merchants', route: '/settings/merchants', width: 'full' },
-  { kind: 'pane', key: 'products', labelKey: 'settingsNav.products', route: '/settings/products', width: 'full' },
-  { kind: 'pane', key: 'tags', labelKey: 'settingsNav.tags', route: '/tags/manage', width: 'form' },
-  { kind: 'pane', key: 'projects', labelKey: 'settingsNav.projects', route: '/projects', width: 'form' },
-  // Child costs: the account's children (names only). A single-column list of
-  // short rows like tags/projects, so `'form'`. Its label key is new — the
-  // first this registry minted — and exists in all nine locales.
-  { kind: 'pane', key: 'children', labelKey: 'children.title', route: '/settings/children', width: 'form' },
+  { kind: 'pane', key: 'categories', labelKey: 'settingsNav.categories', route: '/settings/categories', width: 'full', group: 'data' },
+  { kind: 'pane', key: 'merchants', labelKey: 'settingsNav.merchants', route: '/settings/merchants', width: 'full', group: 'data' },
+  { kind: 'pane', key: 'products', labelKey: 'settingsNav.products', route: '/settings/products', width: 'full', group: 'data' },
+  { kind: 'pane', key: 'tags', labelKey: 'settingsNav.tags', route: '/tags/manage', width: 'form', group: 'data' },
+  { kind: 'pane', key: 'projects', labelKey: 'settingsNav.projects', route: '/projects', width: 'form', group: 'data' },
+  // Child costs: the account's children (names only), `'form'` like tags/projects.
+  { kind: 'pane', key: 'children', labelKey: 'children.title', route: '/settings/children', width: 'form', group: 'data' },
   // Vehicles and what they cost in fuel (ABA-796): cards with three figures each, `'form'` like children.
-  { kind: 'pane', key: 'vehicles', labelKey: 'vehicles.title', route: '/settings/vehicles', width: 'form' },
+  { kind: 'pane', key: 'vehicles', labelKey: 'vehicles.title', route: '/settings/vehicles', width: 'form', group: 'data' },
   // Pets and what they cost (ABA-831): cards with care dates, `'form'` like vehicles.
-  { kind: 'pane', key: 'pets', labelKey: 'pets.title', route: '/settings/pets', width: 'form' },
-  // Public API: the OAuth apps you registered as a developer. Last before `about`, since
+  { kind: 'pane', key: 'pets', labelKey: 'pets.title', route: '/settings/pets', width: 'form', group: 'data' },
+  { kind: 'pane', key: 'data', labelKey: 'settingsNav.data', route: '/settings/data', width: 'form', group: 'data' },
+  // Public API: the OAuth apps you registered as a developer. Last in the group, since
   // almost nobody needs it.
-  { kind: 'pane', key: 'developers', labelKey: 'developerApps.title', route: '/settings/developers', width: 'form', requiresFeature: 'publicApi' },
-  { kind: 'pane', key: 'about', labelKey: 'settingsNav.about', route: '/settings/about', width: 'form' },
+  { kind: 'pane', key: 'developers', labelKey: 'developerApps.title', route: '/settings/developers', width: 'form', requiresFeature: 'publicApi', group: 'data' },
 
-  // --- Places you work. Links, permanently: they are in settings only
-  //     because a phone has no room for more tabs. ---
-  { kind: 'link', key: 'wallet', labelKey: 'settingsNav.wallet', route: '/wallet' },
-  { kind: 'link', key: 'shoppingList', labelKey: 'shoppingList.title', route: '/shopping-list' },
-  { kind: 'link', key: 'purchaseRequests', labelKey: 'purchaseRequests.settingsTitle', route: '/purchase-requests' },
-  { kind: 'link', key: 'subscriptions', labelKey: 'subscriptionManager.title', route: '/subscriptions' },
-  // Shared expense groups (ABA-646). A permanent door for a user who hid the
-  // `groups` quick action; groups are not account-scoped, so no account gating.
-  { kind: 'link', key: 'groups', labelKey: 'groups.title', route: '/groups' },
-  // A wizard, not a screen: five files driven by `useImportStore`, with a
-  // preview and a column mapper that are full-width workspaces. A wizard
-  // inside a pane is a trap, so this one is a link permanently.
-  { kind: 'link', key: 'import', labelKey: 'bankImport.title', route: '/settings/import' },
-  // Account-level, but each is a commerce, share or announcement flow rather
-  // than a control panel.
-  { kind: 'link', key: 'subscription', labelKey: 'subscription.managePlan', route: '/subscription' },
-  { kind: 'link', key: 'referral', labelKey: 'referral.settingsTitle', route: '/referral' },
-  // Opens the system share sheet with a tagged Play link; no screen behind it.
-  { kind: 'link', key: 'shareApp', labelKey: 'shareApp.title', route: '/settings', action: 'shareApp' },
-  { kind: 'link', key: 'whatsNew', labelKey: 'settingsNav.whatsNew', route: '/whats-new' },
+  // --- Help ---
+  // The public help center in the app. About keeps its own Help link too.
+  { kind: 'link', key: 'help', labelKey: 'help.title', route: '/help', group: 'help' },
   // Contact the developer: a conversation, not a control panel, so a link permanently. Carries an
   // unread dot (developer replies not yet seen); `from=settings` is the route pattern it opens from.
-  { kind: 'link', key: 'support', labelKey: 'support.title', route: '/support?from=settings' },
-  { kind: 'link', key: 'admin', labelKey: 'admin.openPanel', route: '/admin', adminOnly: true },
+  { kind: 'link', key: 'support', labelKey: 'support.title', route: '/support?from=settings', group: 'help' },
+  { kind: 'link', key: 'whatsNew', labelKey: 'settingsNav.whatsNew', route: '/whats-new', group: 'help' },
+  { kind: 'pane', key: 'about', labelKey: 'settingsNav.about', route: '/settings/about', width: 'form', group: 'help' },
+
+  // --- Share ---
+  { kind: 'link', key: 'referral', labelKey: 'referral.settingsTitle', route: '/referral', group: 'share' },
+  // Opens the system share sheet with a tagged Play link; no screen behind it.
+  { kind: 'link', key: 'shareApp', labelKey: 'shareApp.title', route: '/settings', action: 'shareApp', group: 'share' },
+
+  { kind: 'link', key: 'admin', labelKey: 'admin.openPanel', route: '/admin', adminOnly: true, group: 'admin' },
 ];
 
 export function isPaneEntry(entry: SettingsEntry): entry is SettingsPaneEntry {

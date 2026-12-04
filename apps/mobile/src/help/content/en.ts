@@ -2092,20 +2092,21 @@ If an account is a credit card, open the wallet and tap **Set up card cycle**. E
 
 Access Settings by tapping the **gear icon** in the top-right corner of any screen.
 
-Settings are organized into categories. Tap any category to open its dedicated screen:
+Settings are grouped into labelled sections. Tap any row to open its screen:
 
-| Category | What's inside |
+| Section | What's inside |
 |---|---|
-| **Profile & Account** | Name, email, timezone, currency |
-| **Manage Plan** | Current plan, usage, upgrade options |
-| **Appearance & Language** | Theme, language |
-| **AI Preferences** | Response style, model selection |
-| **Dashboard Widgets** | Show or hide home screen widgets |
-| **Notifications & Integrations** | Push alerts, Telegram bot |
-| **Security & Encryption** | End-to-end encryption setup |
-| **Wallet** | Balances, debts, initial balance |
-| **Data & Reports** | Sync, email reports, backup & restore |
-| **About** | Version, help, support, legal |
+| **My tools** | Wallet, Subscriptions, Shopping list, Purchase requests, Groups |
+| **Account** | Profile, accounts, your plan, security and encryption |
+| **Personalise** | Appearance and language, dashboard widgets and quick actions, notifications, AI preferences |
+| **Capture & connect** | Bank import, chat bots, e-mail receipts, connected apps |
+| **Data** | Reference data (categories, merchants, products, tags, projects and more), reports, sync and backups |
+| **Help** | Help center, write to the developer, What's New, About |
+| **Share** | Invite friends, share the app |
+
+Some rows appear only when the feature is available for your account (for example e-mail receipts or connected apps). On a computer (the web app on a wide screen) the same sections appear in the left column, and the reference data screens are listed directly under **Data**.
+
+> **Tip:** The **Help** row opens the help center directly — you no longer need to go through About.
 
 ## Profile & Account
 

@@ -2073,6 +2073,7 @@ export default {
   },
   groups: {
     title: 'Групы',
+    settingsSubtitle: 'Агульныя выдаткі з сябрамі',
     listEmpty: 'Пакуль няма груп',
     listEmptyHint: 'Стварыце групу, каб дзяліць агульныя выдаткі з сябрамі, нават калі ў іх няма праграмы.',
     newGroup: 'Новая група',
@@ -3311,6 +3312,16 @@ export default {
       failed: "Не ўдалося падзяліцца на гэтай прыладзе",
     },
   },
+  settingsGroups: {
+    tools: "Мае інструменты",
+    account: "Акаўнт",
+    personalise: "Персаналізацыя",
+    capture: "Увод і падключэнні",
+    data: "Даныя",
+    help: "Дапамога",
+    share: "Падзяліцца",
+    admin: "Адмін",
+  },
   settingsNav: {
     profile: 'Профіль і акаўнт',
     profileDesc: 'Імя, email, часавы пояс, валюта',
@@ -3346,6 +3357,7 @@ export default {
     productsDesc: 'Кіраванне назвамі і групамі тавараў',
     whatsNew: 'Што новага',
     whatsNewDesc: 'Даведайцеся, што гэта праграма ўжо ўмее для вас',
+    helpDesc: 'Інструкцыі і адказы на частыя пытанні',
   },
   categories: {
     title: 'Катэгорыі',

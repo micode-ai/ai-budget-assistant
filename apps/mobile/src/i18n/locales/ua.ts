@@ -2089,6 +2089,7 @@ export default {
   },
   groups: {
     title: 'Групи',
+    settingsSubtitle: 'Спільні витрати з друзями',
     listEmpty: 'Поки що немає груп',
     listEmptyHint: 'Створіть групу, щоб ділити спільні витрати з друзями, навіть якщо в них немає застосунку.',
     newGroup: 'Нова група',
@@ -3343,6 +3344,16 @@ export default {
       failed: "Не вдалося поділитися на цьому пристрої",
     },
   },
+  settingsGroups: {
+    tools: "Мої інструменти",
+    account: "Акаунт",
+    personalise: "Персоналізація",
+    capture: "Введення та підключення",
+    data: "Дані",
+    help: "Допомога",
+    share: "Поділитися",
+    admin: "Адмін",
+  },
   settingsNav: {
     profile: 'Профіль та акаунт',
     profileDesc: 'Ім\'я, email, часовий пояс, валюта',
@@ -3378,6 +3389,7 @@ export default {
     productsDesc: 'Управління назвами та групами товарів',
     whatsNew: 'Що нового',
     whatsNewDesc: 'Дізнайтеся, що цей застосунок вже вміє для вас',
+    helpDesc: 'Інструкції та відповіді на поширені запитання',
   },
   categories: {
     title: 'Категорії',

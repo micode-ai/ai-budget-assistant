@@ -9,10 +9,10 @@ import { useDeveloperAppsStore } from '@/stores/developerAppsStore';
 import { useSupportStore } from '@/stores/supportStore';
 import { shareApp } from '@/features/share/shareApp';
 import { SETTINGS_NAV_WIDTH } from '@/components/webLayout.constants';
+import { SETTINGS_GROUP_LABEL_KEYS, groupInOrder } from '@/features/settings/settingsGroups';
 import {
   isCurrentSelection,
   isLinkEntry,
-  isPaneEntry,
   visibleSettingsEntries,
   type SettingsEntry,
   type SettingsEntryKey,
@@ -27,20 +27,15 @@ interface Props {
 }
 
 /**
- * The shell's left pane: every settings destination, in one flat list.
+ * The shell's left pane: every settings destination, in groups under headers.
  *
- * **Two blocks, one divider.** Panes above, links below, links carrying an
- * outbound arrow — that divider and that arrow are the entire mechanism that
- * keeps "opens here" and "leaves settings" from being confused, which is why
- * there are no group headers: grouping would need new i18n keys, and this body
- * of work has shipped without one.
+ * Group order and membership come from the registry (`settingsGroups.ts`), the
+ * same source the phone hub uses. Panes and links mix within a group; the
+ * outbound arrow on a link row is what says it leaves settings rather than
+ * opening beside the list.
  *
  * **No scroller of its own.** It lives inside the shell's single page scroll,
  * as the dashboard's rail does.
- *
- * The divider renders only when both blocks have rows. Until the first screen
- * is extracted every entry is a link, and a divider with nothing above it
- * would draw a boundary that means nothing.
  */
 export function SettingsNav({ selectedKey, isAdmin, pendingPurchaseRequests }: Props) {
   const styles = useStyles(createStyles);
@@ -60,8 +55,7 @@ export function SettingsNav({ selectedKey, isAdmin, pendingPurchaseRequests }: P
     void useSupportStore.getState().refreshUnread();
   }, []);
   const entries = visibleSettingsEntries(isAdmin, { inboundMail, publicApi });
-  const panes = entries.filter(isPaneEntry);
-  const links = entries.filter(isLinkEntry);
+  const { t } = useTranslation();
 
   const renderRow = (entry: SettingsEntry) => (
     <SettingsNavRow
@@ -75,9 +69,14 @@ export function SettingsNav({ selectedKey, isAdmin, pendingPurchaseRequests }: P
 
   return (
     <View style={styles.nav}>
-      {panes.map(renderRow)}
-      {panes.length > 0 && links.length > 0 && <View style={styles.divider} />}
-      {links.map(renderRow)}
+      {groupInOrder(entries).map(({ group, items }) => (
+        <View key={group}>
+          <Text style={styles.groupHeader} numberOfLines={1} accessibilityRole="header">
+            {t(SETTINGS_GROUP_LABEL_KEYS[group])}
+          </Text>
+          {items.map(renderRow)}
+        </View>
+      ))}
     </View>
   );
 }
@@ -154,11 +153,13 @@ const createStyles = (theme: Theme) => ({
     // dark-theme text.
     backgroundColor: theme.colors.surface,
   },
-  divider: {
-    height: 1,
-    backgroundColor: theme.colors.divider,
-    marginVertical: theme.spacing[3],
-    marginHorizontal: theme.spacing[2],
+  groupHeader: {
+    ...theme.textStyles.caption,
+    color: theme.colors.textTertiary,
+    textTransform: 'uppercase' as const,
+    marginTop: theme.spacing[3],
+    marginBottom: theme.spacing[1],
+    paddingHorizontal: theme.spacing[3],
   },
   row: {
     flexDirection: 'row' as const,

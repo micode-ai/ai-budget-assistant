@@ -6,20 +6,21 @@
 
 Accedez aux Parametres en appuyant sur l'**icone d'engrenage** dans le coin superieur droit de n'importe quel ecran.
 
-Les parametres sont organises en categories. Appuyez sur une categorie pour ouvrir son ecran dedie :
+Les paramètres sont regroupés en sections intitulées. Appuyez sur une ligne pour ouvrir son écran :
 
-| Categorie | Contenu |
+| Section | Contenu |
 |---|---|
-| **Profil et compte** | Nom, e-mail, fuseau horaire, devise |
-| **Gerer le plan** | Plan actuel, utilisation, options de mise a niveau |
-| **Apparence et langue** | Theme, langue |
-| **Preferences IA** | Style de reponse, selection du modele |
-| **Widgets du tableau de bord** | Afficher ou masquer les widgets de l'ecran d'accueil |
-| **Notifications et integrations** | Notifications push, bot Telegram |
-| **Securite et chiffrement** | Configuration du chiffrement de bout en bout |
-| **Portefeuille** | Soldes, dettes, solde initial |
-| **Donnees et rapports** | Synchronisation, rapports par e-mail, sauvegarde et restauration |
-| **A propos** | Version, aide, support, mentions legales |
+| **Mes outils** | Portefeuille, Abonnements, Liste de courses, Demandes d'achat, Groupes |
+| **Compte** | Profil, comptes, votre plan, sécurité et chiffrement |
+| **Personnaliser** | Apparence et langue, widgets du tableau de bord et actions rapides, notifications, préférences IA |
+| **Saisie et connexions** | Importer des transactions, bots de chat, reçus par e-mail, applications connectées |
+| **Données** | Données de référence (catégories, commerçants, produits, tags, projets et plus), rapports, synchronisation et sauvegardes |
+| **Aide** | Aide, Écrire au développeur, Nouveautés, À propos |
+| **Partager** | Inviter des amis, Partager AI Budget |
+
+Certaines lignes n'apparaissent que lorsque la fonctionnalité est disponible pour votre compte (par exemple les reçus par e-mail ou les applications connectées). Sur un ordinateur (l'application web sur un écran large), les mêmes sections apparaissent dans la colonne de gauche, et les écrans de données de référence sont listés directement sous **Données**.
+
+> **Astuce :** La ligne **Aide** ouvre directement le centre d'aide — plus besoin de passer par À propos.
 
 ## Profil et compte
 

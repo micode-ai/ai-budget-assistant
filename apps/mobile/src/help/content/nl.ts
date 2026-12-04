@@ -2076,20 +2076,21 @@ Is een rekening een creditcard, open dan de wallet en tik op **Kaartcyclus inste
 
 Open Instellingen door op het **tandwielpictogram** in de rechterbovenhoek van een scherm te tikken.
 
-Instellingen zijn georganiseerd in categorieën. Tik op een categorie om het bijbehorende scherm te openen:
+Instellingen zijn gegroepeerd in gelabelde secties. Tik op een rij om het bijbehorende scherm te openen:
 
-| Categorie | Wat er in zit |
+| Sectie | Wat er in zit |
 |---|---|
-| **Profiel & Account** | Naam, e-mail, tijdzone, valuta |
-| **Abonnement beheren** | Huidig abonnement, gebruik, upgrade-opties |
-| **Weergave & Taal** | Thema, taal |
-| **AI-voorkeuren** | Antwoordstijl, modelselectie |
-| **Dashboardwidgets** | Widgets op het startscherm tonen of verbergen |
-| **Meldingen & Integraties** | Pushmeldingen, Telegram-bot |
-| **Beveiliging & Versleuteling** | Instellen van end-to-end-versleuteling |
-| **Portemonnee** | Saldo's, schulden, beginsaldo |
-| **Gegevens & Rapporten** | Synchronisatie, e-mailrapporten, back-up & herstel |
-| **Over** | Versie, hulp, ondersteuning, juridisch |
+| **Mijn hulpmiddelen** | Portemonnee, Abonnementen, Boodschappenlijst, Aankoopverzoeken, Groepen |
+| **Account** | Profiel, accounts, je abonnement, beveiliging en versleuteling |
+| **Personaliseren** | Weergave en taal, dashboardwidgets en snelle acties, meldingen, AI-voorkeuren |
+| **Invoer & koppelingen** | Transacties importeren, chatbots, bonnetjes per e-mail, gekoppelde apps |
+| **Gegevens** | Referentiegegevens (categorieën, winkels, producten, tags, projecten en meer), rapporten, synchronisatie en back-ups |
+| **Help** | Help, Schrijf de ontwikkelaar, Wat is er nieuw, Over |
+| **Delen** | Vrienden uitnodigen, AI Budget delen |
+
+Sommige rijen verschijnen alleen als de functie beschikbaar is voor je account (bijvoorbeeld bonnetjes per e-mail of gekoppelde apps). Op een computer (de web-app op een breed scherm) staan dezelfde secties in de linkerkolom en worden de referentiegegevensschermen direct onder **Gegevens** getoond.
+
+> **Tip:** De rij **Help** opent het helpcentrum rechtstreeks — je hoeft niet meer via Over te gaan.
 
 ## Profiel & Account
 

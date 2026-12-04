@@ -2074,6 +2074,7 @@ export default {
   },
   groups: {
     title: 'Groepen',
+    settingsSubtitle: 'Deel lopende kosten met vrienden',
     listEmpty: 'Nog geen groepen',
     listEmptyHint: 'Maak een groep om gedeelde kosten te verdelen met vrienden, ook met wie de app niet heeft.',
     newGroup: 'Nieuwe groep',
@@ -3327,6 +3328,16 @@ export default {
       failed: "Delen is op dit apparaat niet mogelijk",
     },
   },
+  settingsGroups: {
+    tools: "Mijn hulpmiddelen",
+    account: "Account",
+    personalise: "Personaliseren",
+    capture: "Invoer & koppelingen",
+    data: "Gegevens",
+    help: "Help",
+    share: "Delen",
+    admin: "Beheer",
+  },
   settingsNav: {
     profile: 'Profiel & account',
     profileDesc: 'Naam, e-mail, tijdzone, valuta',
@@ -3362,6 +3373,7 @@ export default {
     productsDesc: 'Productnamen en groepen beheren',
     whatsNew: 'Wat is er nieuw',
     whatsNewDesc: 'Ontdek wat deze app al voor je kan doen',
+    helpDesc: 'Handleidingen en antwoorden op veelgestelde vragen',
   },
   categories: {
     title: 'Categorieën',

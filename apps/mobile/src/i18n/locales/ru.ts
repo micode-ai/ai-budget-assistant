@@ -2089,6 +2089,7 @@ export default {
   },
   groups: {
     title: 'Группы',
+    settingsSubtitle: 'Общие расходы с друзьями',
     listEmpty: 'Пока нет групп',
     listEmptyHint: 'Создайте группу, чтобы делить общие расходы с друзьями, даже если у них нет приложения.',
     newGroup: 'Новая группа',
@@ -3343,6 +3344,16 @@ export default {
       failed: "Не удалось поделиться на этом устройстве",
     },
   },
+  settingsGroups: {
+    tools: "Мои инструменты",
+    account: "Аккаунт",
+    personalise: "Персонализация",
+    capture: "Ввод и подключения",
+    data: "Данные",
+    help: "Помощь",
+    share: "Поделиться",
+    admin: "Админ",
+  },
   settingsNav: {
     profile: 'Профиль и аккаунт',
     profileDesc: 'Имя, email, часовой пояс, валюта',
@@ -3378,6 +3389,7 @@ export default {
     productsDesc: 'Управление названиями и группами товаров',
     whatsNew: 'Что нового',
     whatsNewDesc: 'Узнайте, что это приложение уже умеет для вас',
+    helpDesc: 'Инструкции и ответы на частые вопросы',
   },
   categories: {
     title: 'Категории',

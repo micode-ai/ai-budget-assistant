@@ -6,20 +6,21 @@
 
 Para abrir as Configurações, toque no **ícone de engrenagem** no canto superior direito de qualquer tela.
 
-As Configurações são organizadas em categorias. Toque em uma categoria para abrir a tela correspondente:
+As Configurações estão agrupadas em seções com título. Toque em uma linha para abrir a tela correspondente:
 
-| Categoria | O que tem lá |
+| Seção | O que tem lá |
 |---|---|
-| **Perfil e conta** | Nome, e-mail, fuso horário, moeda |
-| **Gerenciar plano** | Plano atual, uso, opções de upgrade |
-| **Aparência e idioma** | Tema, idioma |
-| **Preferências de IA** | Estilo de resposta, escolha do modelo |
-| **Widgets do Painel** | Mostrar ou ocultar os widgets da tela inicial |
-| **Notificações e integrações** | Alertas push, bot do Telegram |
-| **Segurança e criptografia** | Configuração da criptografia de ponta a ponta |
-| **Carteira** | Saldos, dívidas, saldo inicial |
-| **Dados e relatórios** | Sincronização, relatórios por e-mail, backup e restauração |
-| **Sobre** | Versão, ajuda, suporte, informações legais |
+| **Minhas ferramentas** | Carteira, Assinaturas, Lista de compras, Pedidos de compra, Grupos |
+| **Conta** | Perfil, contas, seu plano, segurança e criptografia |
+| **Personalizar** | Aparência e idioma, widgets do Painel e ações rápidas, notificações, preferências de IA |
+| **Registro e conexões** | Importar transações, bots de chat, recibos por e-mail, apps conectados |
+| **Dados** | Dados de referência (categorias, estabelecimentos, produtos, tags, projetos e mais), relatórios, sincronização e backups |
+| **Ajuda** | Ajuda, Escrever para o desenvolvedor, Novidades, Sobre |
+| **Compartilhar** | Convidar amigos, Compartilhar o AI Budget |
+
+Algumas linhas só aparecem quando o recurso está disponível para a sua conta (por exemplo, recibos por e-mail ou apps conectados). Em um computador (o app web em uma tela larga), as mesmas seções aparecem na coluna da esquerda e as telas de dados de referência ficam listadas diretamente em **Dados**.
+
+> **Dica:** A linha **Ajuda** abre a central de ajuda diretamente — você não precisa mais passar por Sobre.
 
 ## Perfil e conta
 

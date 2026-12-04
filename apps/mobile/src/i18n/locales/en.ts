@@ -2081,6 +2081,7 @@ export default {
   },
   groups: {
     title: 'Groups',
+    settingsSubtitle: 'Split ongoing costs with friends',
     listEmpty: 'No groups yet',
     listEmptyHint: 'Create a group to split shared costs with friends, even those who don\'t have the app.',
     newGroup: 'New group',
@@ -3334,6 +3335,16 @@ export default {
       failed: "Couldn't share on this device",
     },
   },
+  settingsGroups: {
+    tools: "My tools",
+    account: "Account",
+    personalise: "Personalise",
+    capture: "Capture & connect",
+    data: "Data",
+    help: "Help",
+    share: "Share",
+    admin: "Admin",
+  },
   settingsNav: {
     profile: 'Profile & Account',
     profileDesc: 'Name, email, timezone, currency',
@@ -3369,6 +3380,7 @@ export default {
     productsDesc: 'Manage product names and groups',
     whatsNew: "What's New",
     whatsNewDesc: 'See what this app can already do for you',
+    helpDesc: 'Guides and answers to common questions',
   },
   categories: {
     title: 'Categories',

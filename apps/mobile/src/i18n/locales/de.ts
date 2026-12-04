@@ -2074,6 +2074,7 @@ export default {
   },
   groups: {
     title: 'Gruppen',
+    settingsSubtitle: 'Laufende Kosten mit Freunden teilen',
     listEmpty: 'Noch keine Gruppen',
     listEmptyHint: 'Erstelle eine Gruppe, um gemeinsame Kosten mit Freunden zu teilen, auch mit denen ohne App.',
     newGroup: 'Neue Gruppe',
@@ -3327,6 +3328,16 @@ export default {
       failed: "Teilen ist auf diesem Gerät nicht möglich",
     },
   },
+  settingsGroups: {
+    tools: "Meine Werkzeuge",
+    account: "Konto",
+    personalise: "Personalisieren",
+    capture: "Erfassen & verbinden",
+    data: "Daten",
+    help: "Hilfe",
+    share: "Teilen",
+    admin: "Admin",
+  },
   settingsNav: {
     profile: 'Profil & Konto',
     profileDesc: 'Name, E-Mail, Zeitzone, Währung',
@@ -3362,6 +3373,7 @@ export default {
     productsDesc: 'Produktnamen und Gruppen verwalten',
     whatsNew: 'Neuigkeiten',
     whatsNewDesc: 'Entdecke, was diese App für dich tun kann',
+    helpDesc: 'Anleitungen und Antworten auf häufige Fragen',
   },
   categories: {
     title: 'Kategorien',

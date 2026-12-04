@@ -2078,20 +2078,21 @@ Si una cuenta es una tarjeta de crédito, abre la cartera y toca **Configurar ci
 
 Accede a los Ajustes tocando el **icono de engranaje** en la esquina superior derecha de cualquier pantalla.
 
-Los ajustes estan organizados en categorias. Toca cualquier categoria para abrir su pantalla dedicada:
+Los ajustes están agrupados en secciones con título. Toca cualquier fila para abrir su pantalla:
 
-| Categoria | Contenido |
+| Sección | Contenido |
 |---|---|
-| **Perfil y cuenta** | Nombre, correo, zona horaria, moneda |
-| **Gestionar plan** | Plan actual, uso, opciones de mejora |
-| **Apariencia e idioma** | Tema, idioma |
-| **Preferencias de IA** | Estilo de respuesta, seleccion de modelo |
-| **Widgets del panel** | Mostrar u ocultar widgets |
-| **Notificaciones e integraciones** | Alertas push, bot de Telegram |
-| **Seguridad y cifrado** | Configuracion de cifrado de extremo a extremo |
-| **Billetera** | Saldos, deudas, saldo inicial |
-| **Datos e informes** | Sincronizacion, informes por email, copia de seguridad |
-| **Acerca de** | Version, ayuda, soporte, informacion legal |
+| **Mis herramientas** | Billetera, Suscripciones, Lista de la compra, Solicitudes de compra, Grupos |
+| **Cuenta** | Perfil, cuentas, tu plan, seguridad y cifrado |
+| **Personalizar** | Apariencia e idioma, widgets del panel y acciones rápidas, notificaciones, preferencias de IA |
+| **Captura y conexiones** | Importar transacciones, bots de chat, recibos por e-mail, aplicaciones conectadas |
+| **Datos** | Datos de referencia (categorías, comercios, productos, etiquetas, proyectos y más), informes, sincronización y copias de seguridad |
+| **Ayuda** | Ayuda, Escribir al desarrollador, Novedades, Acerca de |
+| **Compartir** | Invitar amigos, Compartir AI Budget |
+
+Algunas filas aparecen solo cuando la función está disponible para tu cuenta (por ejemplo, los recibos por e-mail o las aplicaciones conectadas). En un ordenador (la app web en una pantalla ancha) las mismas secciones aparecen en la columna izquierda y las pantallas de datos de referencia se listan directamente bajo **Datos**.
+
+> **Consejo:** La fila **Ayuda** abre el centro de ayuda directamente; ya no necesitas pasar por Acerca de.
 
 ## Perfil y cuenta
 

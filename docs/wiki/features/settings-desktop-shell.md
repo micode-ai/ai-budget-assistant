@@ -10,12 +10,23 @@ the right pane, both inside one page scroll. Native and narrow web are untouched
 ## Entry points
 
 - `apps/mobile/src/features/settings/settingsRegistry.ts` — **the single source of truth**
+- `apps/mobile/src/features/settings/settingsGroups.ts` — group order, header labels, `groupInOrder`
+- `apps/mobile/src/features/settings/settingsHubRows.ts` — the phone hub's rows, each with a `group`
 - `apps/mobile/src/components/settings/SettingsRoute.{tsx,web.tsx}` — where the decision is made
 - `apps/mobile/src/components/settings/` — one extracted component per settings screen
 - `apps/mobile/src/components/SheetDialog.tsx` + `sheetDialog.geometry.ts`
 - `apps/mobile/src/components/webLayout.constants.ts` — `SETTINGS_NAV_WIDTH`
 
 ## Key concepts
+
+**Settings is drawn in labelled groups, the same on phone and desktop (ABA-920).** Order: My tools
+(wallet, subscriptions, shopping list, purchase requests, groups) · Account · Personalise · Capture &
+connect · Data · Help (help center, support, what's new, about) · Share — plus a desktop-only Admin
+group for admins. `groupInOrder` keeps item order and omits an empty group, so a group whose rows are
+all flag-gated or admin-only never draws an orphan header. Pane and link rows mix inside a group; the
+outbound arrow alone marks a link (the old panes / divider / links split is gone). The phone hub's
+rows are data in `settingsHubRows.ts`; the component only draws them and wires the purchase-requests
+badge, the support dot and the share action by row key.
 
 **The registry decides what a row is.** Each entry is either a `pane` (`width: 'form'` = a 720px
 left-aligned cap, or `'full'` for a list) or a `link` that navigates out of the shell. The rule:
@@ -64,8 +75,13 @@ implementation — that is what stops the desktop layer drifting from mobile abo
 into `src/` also removes a phantom expo-router route, since everything under `app/` is a route
 unless excluded.
 
-**`SETTINGS_ENTRIES` is drawn in array order.** Keep the array in left-pane order, so a row rises
-into the pane block in place the day it is extracted.
+**`SETTINGS_ENTRIES` is declared in drawing order, and every entry has a `group`.** A test asserts
+the array equals its grouped order, so a promoted row keeps its place in its group.
+
+**Phone and desktop must not drift.** `settingsHubRows.test.ts` checks both directions: every phone
+row that is a registry key has the same group, route, flag and action; every registry entry has a
+phone row except the reference-data screens (phone reaches them through the Reference data row) and
+`admin` (phone keeps its own admin card). A new settings destination needs a row on both surfaces.
 
 **A bottom-anchored `Modal` must add `insets.bottom`.** The app is edge-to-edge, so a fixed
 `paddingBottom` puts the last row under the system nav bar — on a three-button device it is not just
@@ -73,8 +89,8 @@ clipped but untappable. `SheetDialog` owns that inset for the sheets it wraps.
 
 **Groups is a permanent link (ABA-646).** `SETTINGS_ENTRIES` has a `link` entry `groups`
 (`groups.title`, `/groups`) after `subscriptions`, so a user who hid the `groups` quick action still has
-a door. Groups are not account-scoped, so the entry carries no gating. Only `SettingsNav` consumes the
-registry, so the phone hub is untouched.
+a door. Groups are not account-scoped, so the entry carries no gating. Since ABA-920 the phone has a
+Groups row too, in My tools.
 
 **Developers and Connected apps are gated on `publicApi` (Public API phase 1).** Both panes carry
 `requiresFeature: 'publicApi'`, learned like `inboundMail`: `developerAppsStore.probe()` calls
@@ -90,6 +106,8 @@ and is cleared on "I've saved it" and on sign-out.
   from stops at 720. The fix is shell-level, not one per screen.
 - `import` never becomes a pane — it is a five-file wizard whose preview and column mapper are
   full-width workspaces.
+- The money tools stay in Settings until they have another home (a Plan tab / feature catalog are
+  the planned next discoverability steps).
 - Nothing renders a component in CI, so layout, focus traps and contrast across all accents and both
   themes are verified by hand.
 
@@ -97,4 +115,5 @@ and is cleared on "I've saved it" and on sign-out.
 
 ABA-508 (wave 1) · ABA-510 (wave 2) · ABA-511 (wave 3) · ABA-512 (wave 4 — the three rows that live
 outside `app/settings/`, which is where the pane-child question had to be answered) · ABA-483 (the
-nav-bar inset, copy-pasted into eight sheets before anyone hit it).
+nav-bar inset, copy-pasted into eight sheets before anyone hit it) · [ABA-920](https://github.com/micode-ai/ai-budget-assistant/issues/960)
+(labelled groups on both surfaces, Help and phone Groups rows — first step of the feature-discoverability work).

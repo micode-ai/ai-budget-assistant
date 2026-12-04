@@ -2071,6 +2071,7 @@ export default {
   },
   groups: {
     title: 'Grupos',
+    settingsSubtitle: 'Divida despesas contínuas com amigos',
     listEmpty: 'Ainda não há grupos',
     listEmptyHint: 'Crie um grupo para dividir despesas comuns com amigos, mesmo com quem não tem a aplicação.',
     newGroup: 'Novo grupo',
@@ -3323,6 +3324,16 @@ export default {
       failed: "Não é possível partilhar neste dispositivo",
     },
   },
+  settingsGroups: {
+    tools: "As minhas ferramentas",
+    account: "Conta",
+    personalise: "Personalizar",
+    capture: "Registo e ligações",
+    data: "Dados",
+    help: "Ajuda",
+    share: "Partilhar",
+    admin: "Admin",
+  },
   settingsNav: {
     profile: 'Perfil e conta',
     profileDesc: 'Nome, e-mail, fuso horário, moeda',
@@ -3358,6 +3369,7 @@ export default {
     productsDesc: 'Gerir nomes e grupos de produtos',
     whatsNew: "Novidades",
     whatsNewDesc: 'Veja o que esta aplicação já pode fazer por si',
+    helpDesc: 'Guias e respostas a perguntas frequentes',
   },
   categories: {
     title: 'Categorias',

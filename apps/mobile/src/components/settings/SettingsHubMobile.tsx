@@ -13,31 +13,18 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { SettingsProfileCard, SettingsLogoutButton } from './SettingsIdentity';
 import { PendingSyncChip } from './PendingSyncChip';
 import { shareApp } from '@/features/share/shareApp';
-
-type IconName = keyof typeof Ionicons.glyphMap;
-
-interface SettingsCategory {
-  icon: IconName;
-  label: string;
-  description: string;
-  route: string;
-  /** Runs instead of navigating to `route`. */
-  onPress?: () => void;
-  iconColor?: string;
-  badge?: number;
-  /** An unread marker with no count (support replies). */
-  dot?: boolean;
-}
+import { groupInOrder, SETTINGS_GROUP_LABEL_KEYS } from '@/features/settings/settingsGroups';
+import { visiblePhoneHubRows } from '@/features/settings/settingsHubRows';
 
 /**
- * The settings hub exactly as a phone has always rendered it: all 20 rows, one
- * card, in this order.
+ * The settings hub on a phone: one labelled card per group, in the order of
+ * `SETTINGS_GROUPS`. The rows, their order and their gating live in
+ * `settingsHubRows.ts` (and mirror the desktop registry); this file only draws them.
  *
- * It has ONE definition and both platform files import it — `SettingsIndexView`
+ * It has ONE definition and both platform files import it - `SettingsIndexView`
  * (native) renders only this, and `SettingsIndexView.web` renders this below
  * `DESKTOP_MIN_WIDTH` and the two-pane shell at or above it. The pane/link
- * distinction the shell draws is a desktop-only idea and must never reach the
- * phone: if this rendering changes, that is a bug, not a feature.
+ * distinction the shell draws is a desktop-only idea and must never reach the phone.
  */
 export function SettingsHubMobile() {
   const { t } = useTranslation();
@@ -73,171 +60,8 @@ export function SettingsHubMobile() {
     }, []),
   );
 
-  const categories: SettingsCategory[] = [
-    {
-      icon: 'person-outline',
-      label: t('settingsNav.profile'),
-      description: t('settingsNav.profileDesc'),
-      route: '/settings/profile',
-    },
-    {
-      // Until this row existed, the accounts screen — and with it the financial
-      // month setting — was reachable only by opening the account pill in the
-      // header, which does not read as navigation.
-      icon: 'albums-outline',
-      label: t('accounts.manage'),
-      description: t('settingsNav.accountsDesc'),
-      route: '/account/list',
-    },
-    {
-      icon: 'diamond-outline',
-      label: t('subscription.managePlan'),
-      description: t('settingsNav.subscriptionDesc'),
-      route: '/subscription',
-      iconColor: '#4ECDC4',
-    },
-    {
-      icon: 'color-palette-outline',
-      label: t('settingsNav.appearance'),
-      description: t('settingsNav.appearanceDesc'),
-      route: '/settings/appearance',
-    },
-    {
-      icon: 'sparkles-outline',
-      label: t('settingsNav.ai'),
-      description: t('settingsNav.aiDesc'),
-      route: '/settings/ai',
-    },
-    {
-      icon: 'grid-outline',
-      label: t('settingsNav.widgets'),
-      description: t('settingsNav.widgetsDesc'),
-      route: '/settings/widgets',
-    },
-    {
-      icon: 'notifications-outline',
-      label: t('settingsNav.notifications'),
-      description: t('settingsNav.notificationsDesc'),
-      route: '/settings/notifications',
-    },
-    {
-      icon: 'chatbubbles-outline',
-      label: t('settings.bots.title'),
-      description: t('settings.bots.subtitle'),
-      route: '/settings/bots',
-    },
-    ...(inboundMailOn
-      ? [
-          {
-            icon: 'mail-outline' as IconName,
-            label: t('emailReceipts.title'),
-            description: t('emailReceipts.subtitle'),
-            route: '/settings/email-receipts',
-          },
-        ]
-      : []),
-    {
-      icon: 'cloud-download-outline',
-      label: t('bankImport.title'),
-      description: t('bankImport.subtitle'),
-      route: '/settings/import',
-    },
-    {
-      icon: 'shield-outline',
-      label: t('settingsNav.security'),
-      description: t('settingsNav.securityDesc'),
-      route: '/settings/security',
-    },
-    ...(publicApiOn
-      ? [
-          {
-            icon: 'apps-outline' as IconName,
-            label: t('connectedApps.title'),
-            description: t('connectedApps.subtitle'),
-            route: '/settings/connected-apps',
-          },
-        ]
-      : []),
-    {
-      icon: 'library-outline',
-      label: t('settingsNav.referenceData'),
-      description: t('settingsNav.referenceDataDesc'),
-      route: '/settings/reference',
-    },
-    {
-      icon: 'repeat-outline',
-      label: t('subscriptionManager.title'),
-      description: t('subscriptionManager.settingsSubtitle'),
-      route: '/subscriptions',
-    },
-    {
-      icon: 'cart-outline',
-      label: t('purchaseRequests.settingsTitle'),
-      description: t('purchaseRequests.settingsSubtitle'),
-      route: '/purchase-requests',
-      badge: pendingCount > 0 ? pendingCount : undefined,
-    },
-    {
-      icon: 'basket-outline',
-      label: t('shoppingList.title'),
-      description: t('shoppingList.settingsSubtitle'),
-      route: '/shopping-list',
-    },
-    {
-      icon: 'wallet-outline',
-      label: t('settingsNav.wallet'),
-      description: t('settingsNav.walletDesc'),
-      route: '/wallet',
-    },
-    {
-      icon: 'cloud-outline',
-      label: t('settingsNav.data'),
-      description: t('settingsNav.dataDesc'),
-      route: '/settings/data',
-    },
-    {
-      icon: 'megaphone-outline',
-      label: t('settingsNav.whatsNew'),
-      description: t('settingsNav.whatsNewDesc'),
-      route: '/whats-new',
-    },
-    ...(publicApiOn
-      ? [
-          {
-            icon: 'code-slash-outline' as IconName,
-            label: t('developerApps.title'),
-            description: t('developerApps.subtitle'),
-            route: '/settings/developers',
-          },
-        ]
-      : []),
-    {
-      icon: 'mail-outline',
-      label: t('support.title'),
-      description: t('support.settingsSubtitle'),
-      route: '/support?from=settings',
-      dot: supportUnread,
-    },
-    {
-      icon: 'information-circle-outline',
-      label: t('settingsNav.about'),
-      description: t('settingsNav.aboutDesc'),
-      route: '/settings/about',
-    },
-    {
-      icon: 'people-outline',
-      label: t('referral.settingsTitle'),
-      description: t('referral.settingsSubtitle'),
-      route: '/referral',
-    },
-    {
-      icon: 'share-social-outline',
-      label: t('shareApp.title'),
-      description: t('shareApp.description'),
-      route: 'share-app',
-      onPress: () => void shareApp(t),
-    },
-  ];
+  const rows = visiblePhoneHubRows({ inboundMail: inboundMailOn, publicApi: publicApiOn });
+  const groups = groupInOrder(rows);
 
   return (
     <SafeAreaView style={styles.container} edges={[]}>
@@ -255,44 +79,49 @@ export function SettingsHubMobile() {
         {/* Pending-sync status: renders nothing on a synced account */}
         <PendingSyncChip />
 
-        {/* Category rows */}
-        <View style={styles.card}>
-          {categories.map((category, index) => (
-            <React.Fragment key={category.route}>
-              <TouchableOpacity
-                style={styles.row}
-                onPress={category.onPress ?? (() => router.push(category.route as any))}
-                activeOpacity={0.7}
-              >
-                <View style={styles.iconContainer}>
-                  <Ionicons
-                    name={category.icon}
-                    size={20}
-                    color={category.iconColor || theme.colors.primary}
-                  />
-                </View>
-                <View style={styles.rowContent}>
-                  <Text style={styles.rowLabel}>{category.label}</Text>
-                  <Text style={styles.rowDescription} numberOfLines={1}>
-                    {category.description}
-                  </Text>
-                </View>
-                {category.dot && <View style={styles.dot} accessibilityLabel={t('support.unread')} />}
-                {category.badge !== undefined && (
-                  <View style={styles.badge}>
-                    <Text style={styles.badgeText}>{category.badge}</Text>
-                  </View>
-                )}
-                <Ionicons
-                  name="chevron-forward"
-                  size={18}
-                  color={theme.colors.textTertiary}
-                />
-              </TouchableOpacity>
-              {index < categories.length - 1 && <View style={styles.divider} />}
-            </React.Fragment>
-          ))}
-        </View>
+        {/* Grouped rows */}
+        {groups.map(({ group, items }) => (
+          <View key={group} style={styles.group}>
+            <Text style={styles.groupHeader} numberOfLines={1} accessibilityRole="header">
+              {t(SETTINGS_GROUP_LABEL_KEYS[group])}
+            </Text>
+            <View style={styles.card}>
+              {items.map((row, index) => (
+                <React.Fragment key={row.key}>
+                  <TouchableOpacity
+                    style={styles.row}
+                    onPress={
+                      row.action === 'shareApp'
+                        ? () => void shareApp(t)
+                        : () => router.push(row.route as any)
+                    }
+                    activeOpacity={0.7}
+                  >
+                    <View style={styles.iconContainer}>
+                      <Ionicons name={row.icon} size={20} color={row.iconColor || theme.colors.primary} />
+                    </View>
+                    <View style={styles.rowContent}>
+                      <Text style={styles.rowLabel}>{t(row.labelKey)}</Text>
+                      <Text style={styles.rowDescription} numberOfLines={1}>
+                        {t(row.descriptionKey)}
+                      </Text>
+                    </View>
+                    {row.key === 'support' && supportUnread && (
+                      <View style={styles.dot} accessibilityLabel={t('support.unread')} />
+                    )}
+                    {row.key === 'purchaseRequests' && pendingCount > 0 && (
+                      <View style={styles.badge}>
+                        <Text style={styles.badgeText}>{pendingCount}</Text>
+                      </View>
+                    )}
+                    <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
+                  </TouchableOpacity>
+                  {index < items.length - 1 && <View style={styles.divider} />}
+                </React.Fragment>
+              ))}
+            </View>
+          </View>
+        ))}
 
         {/* Admin panel */}
         {user?.isAdmin && (
@@ -337,12 +166,22 @@ const createStyles = (theme: Theme) => ({
   // the JSX that uses them — the desktop shell's no-selection pane renders the
   // same two pieces.
 
+  group: {
+    marginBottom: theme.spacing[4],
+  },
+  groupHeader: {
+    ...theme.textStyles.caption,
+    color: theme.colors.textTertiary,
+    marginBottom: theme.spacing[2],
+    marginLeft: theme.spacing[1],
+    textTransform: 'uppercase' as const,
+  },
+
   // Card
   card: {
     backgroundColor: theme.colors.surface,
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[4],
-    marginBottom: theme.spacing[4],
   },
   adminCard: {
     backgroundColor: theme.colors.surface,

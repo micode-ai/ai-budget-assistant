@@ -2089,6 +2089,7 @@ export default {
   },
   groups: {
     title: 'Grupy',
+    settingsSubtitle: 'Dziel bieżące koszty ze znajomymi',
     listEmpty: 'Brak grup',
     listEmptyHint: 'Utwórz grupę, aby dzielić wspólne koszty ze znajomymi, także tymi bez aplikacji.',
     newGroup: 'Nowa grupa',
@@ -3343,6 +3344,16 @@ export default {
       failed: "Nie udało się udostępnić na tym urządzeniu",
     },
   },
+  settingsGroups: {
+    tools: "Moje narzędzia",
+    account: "Konto",
+    personalise: "Personalizacja",
+    capture: "Wprowadzanie i połączenia",
+    data: "Dane",
+    help: "Pomoc",
+    share: "Udostępnij",
+    admin: "Admin",
+  },
   settingsNav: {
     profile: 'Profil i konto',
     profileDesc: 'Imię, e-mail, strefa czasowa, waluta',
@@ -3378,6 +3389,7 @@ export default {
     productsDesc: 'Zarządzaj nazwami i grupami produktów',
     whatsNew: 'Co nowego',
     whatsNewDesc: 'Zobacz, co ta aplikacja już potrafi dla Ciebie zrobić',
+    helpDesc: 'Poradniki i odpowiedzi na częste pytania',
   },
   categories: {
     title: 'Kategorie',
