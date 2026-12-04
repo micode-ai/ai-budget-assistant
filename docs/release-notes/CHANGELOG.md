@@ -8,6 +8,31 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.51.0 - 2026-12-05
+
+**Find what the app can do**
+
+- The Budget tab is now **Plan**: budgets, goals, debts and instalments, subscriptions, the
+  wishlist, closing the month and the planning tools on one screen, each section with "+" and
+  "See all". The old budgets list is one tap away under "All budgets", and Subscriptions moved here
+  from Settings (ABA-923).
+- **All features**: a catalog of everything the app does, grouped by job, with search over features,
+  settings and help, and a fallback that asks the assistant. On the web, `Ctrl`/`Cmd`+`K` opens it
+  from anywhere (ABA-921).
+- **For you**: one suggestion on the home screen for a feature that fits what you already do, with
+  "Try it" and "Not now" (ABA-922).
+- **Your first week**: in their first seven days, new users see the basics on the home screen —
+  first expense, a receipt, an income, the wallet balance, a budget and a goal — ticked off as they
+  do them. It replaces the setup checklist on the web dashboard (ABA-924).
+- Settings are drawn in labelled groups, with your tools first (ABA-920).
+
+**Fixes**
+
+- Signing out while the app was refreshing your profile could leave profile data on the device
+  (ABA-925).
+
+---
+
 ## 1.50.0 - 2026-12-03
 
 **Plan before you spend**
