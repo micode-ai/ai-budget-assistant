@@ -171,7 +171,7 @@ describe('expense totals exclude split receivables (ABA-660, the gap ABA-659 rec
     const run = (p: any) => {
       p.account.findUnique.mockResolvedValue({ encryptionTier: 0, currencyCode: 'PLN' });
       p.monthlyDigestCache.upsert.mockImplementation(async (args: Row) => ({ createdAt: NOW, ...args.create }));
-      return new DigestService(p).getDigest('a1', '2026-10');
+      return new DigestService(p, rates as any).getDigest('a1', '2026-10', 'PLN');
     };
     const { a, b, wheres } = await twice(base, [receivable(), receivable({ id: 'rcv-prev', date: day('2026-09-11') })], [inc()], run);
     expect(JSON.stringify(a)).toContain('"totalExpenses":300');
@@ -291,7 +291,7 @@ describe('expense totals exclude split receivables (ABA-660, the gap ABA-659 rec
     const run = (p: any) => {
       p.account.findUnique.mockResolvedValue({ encryptionTier: 0, currencyCode: 'PLN' });
       p.monthlyDigestCache.upsert.mockImplementation(async (args: Row) => ({ createdAt: NOW, ...args.create }));
-      return new DigestService(p).getDigest('a1', '2026-10');
+      return new DigestService(p, rates as any).getDigest('a1', '2026-10', 'PLN');
     };
     const { a } = await twice([...spend, loan], [], [inc()], run);
     expect(JSON.stringify(a)).toContain('"totalExpenses":800');

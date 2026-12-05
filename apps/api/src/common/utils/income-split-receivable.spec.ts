@@ -282,10 +282,11 @@ describe('income totals exclude split-receivable incomes and are otherwise uncha
     const run = (p: any) => {
       p.account.findUnique.mockResolvedValue({ encryptionTier: 0, currencyCode: 'PLN' });
       p.monthlyDigestCache.upsert.mockImplementation(async (args: Row) => ({ createdAt: NOW, ...args.create }));
-      return new DigestService(p).getDigest('a1', '2026-10');
+      return new DigestService(p, rates as any).getDigest('a1', '2026-10', 'PLN');
     };
     const { a, b, wheres } = await twice(base, [flagged(), flagged({ id: 'f2', date: day('2026-09-12') })], run);
-    expect(JSON.stringify(a)).toContain('"totalIncome":3000');
+    // 3000 PLN + the EUR 200 salary converted (200 / 0.25 = 800 PLN) — ABA-930 stopped dropping it.
+    expect(JSON.stringify(a)).toContain('"totalIncome":3800');
     expect(b).toEqual(a);
     expectEveryIncomeQueryExcludes(wheres);
   });

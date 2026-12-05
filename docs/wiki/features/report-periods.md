@@ -16,6 +16,7 @@ With two or more accounts, the H12 context hint beside `ReportScopePicker` offer
   `formatMonthLabel`, `formatDigestPeriod`
 - `apps/mobile/src/services/fileExport.{ts,native.ts,web.ts}` + `fileExport.utils.ts`
 - `apps/api/src/modules/reports/report-currency.util.ts`
+- `apps/api/src/modules/reports/digest.service.ts` — the in-app monthly-digest card (`GET /reports/monthly-digest`)
 - `apps/api/src/modules/reports/generators/pdf-row-layout.util.ts` — `planTransactionRows`
 
 ## Key concepts
@@ -66,6 +67,25 @@ summary all inherited the blend. Rates are fetched only when the rows actually m
 unknown rate **excludes** the amount and sets `fxApproximate`. Transaction rows keep their own
 native currency, because the list is a ledger — which is why the output carries an explicit note.
 
+**The monthly-digest card never serves the open month from a stale cache (ABA-930).** It used to
+cache every month for 7 days, so a digest built on the 1st showed 0 income / 0 expenses all week. A
+month counts as open until a full day after it ends in UTC; an open month (and any result with a
+missing rate) is cached for at most 10 minutes, and a cached open-month row older than that is a
+miss whatever its stored expiry says. Only a closed, exact result keeps the 7-day cache.
+
+**The digest is in the caller's `user.currencyCode`, converted through `common/utils/fx.ts` via
+`convertRowsToBase` (ABA-930).** It used to sum only rows in the account's currency and silently drop
+the rest. Totals, top categories and the previous-month comparison are all converted; an unknown
+rate excludes the amount and sets `fxApproximate`. `MonthlyDigestCache` is keyed by account+period
+only, so the stored `data` carries `currencyCode` and a `cacheVersion` — a currency mismatch or an
+older version is a cache miss (no schema change).
+
+**Digest date bounds are UTC midnights with an exclusive first-of-next-month end (`lt`).** `date` is a
+Postgres `DATE` and Prisma sends a JS `Date` as its UTC calendar day, so a server-local
+`new Date(y, m, 0)` is the previous day on any positive offset. The digest applies the wallet/home
+exclusions: `isDeleted`, `EXCLUDE_SPLIT_RECEIVABLE` and `isPlanned: false` on expenses — never
+`isDebt` (a standalone cash loan is real outflow).
+
 **Plan PDF row heights; do not advance by a constant.** The table advanced by a fixed 14 while the
 description cell wraps, so a long merchant name printed its second line on top of the next row.
 `planTransactionRows` measures, breaks pages height-aware, does not loop forever on a row taller
@@ -101,6 +121,7 @@ Monday-based calendar week, the preset means trailing 7 days, and on a Monday th
 
 ABA-409 (periods) · ABA-410 (tiering corrected — reports are free, only the e-mail schedule is paid;
 user docs had claimed PDF/Excel were Pro in all nine locales) · ABA-411 (the Analytics hand-off) ·
-ABA-412 (the file-export platform split) · ABA-413 (report currency and PDF row layout).
+ABA-412 (the file-export platform split) · ABA-413 (report currency and PDF row layout) · ABA-930
+(digest card: open month not served from a week-old cache, every currency converted).
 
 The consolidated (all accounts / group) report is on [all-accounts-analytics](all-accounts-analytics.md).

@@ -55,7 +55,7 @@ export class ReportsController {
     @Req() req: AuthenticatedRequest,
     @Query('month') month: string,
   ) {
-    return this.digestService.getDigest(req.accountId, month);
+    return this.digestService.getDigest(req.accountId, month, req.user.currencyCode || 'USD');
   }
 
   @Post('trigger-weekly')
