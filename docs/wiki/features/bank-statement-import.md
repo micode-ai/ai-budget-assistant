@@ -24,7 +24,7 @@ rollback, and a request-a-bank path for banks not yet supported.
 
 **A strategy registry of parsers.** Each implements `BankParser { id, displayName, detect(),
 parse(), format? }`; `universal.detect()` always returns `false`, so it is only ever chosen. The
-preview flow is `decodeCsvBuffer` (UTF-8 / Windows-1250 auto-detect) → dispatch (mappingId → bankId
+preview flow is `decodeCsvBuffer` (UTF-8 / Windows-1251 / Windows-1250 auto-detect) → dispatch (mappingId → bankId
 → saved fingerprint → auto-detect) → normalized rows → `pairFxRows` (same date, opposite sign,
 different currency) → `buildExternalRef` → dedup. A `%PDF` header switches to text extraction and a
 PDF parser (Erste, Alior), skipping CSV header/mapping/fingerprint logic. When nothing recognises
@@ -35,6 +35,19 @@ ING, Millennium and Pekao are registered but hidden in `BANKS` until validated a
 exports. mBank and PKO were rewritten against real exports (mBank has a metadata preamble before
 `#Data operacji…#Kwota`; PKO is comma-delimited with one signed `Kwota`). Revolut imports only
 `State=COMPLETED` rows, with per-row currency.
+
+**PrivatBank ([ABA-932](https://github.com/micode-ai/ai-budget-assistant/issues/972)).** `privatbank.parser.ts`, written against real Privat24
+exports published by open-source importers (uabean, balabot, kopiyka) — no user file has been seen yet.
+The current export is XLSX (reaches the parser through `xlsxToCsv`): a title row, then a Ukrainian
+header with the card-currency amount, card currency, description, transaction amount/currency and
+balance; Russian header aliases and a Windows-1251 CSV re-save (separate time column, currencies as
+words) are also read. Detection needs the card-amount, card-currency and description cells, so a
+monobank file (amount column carrying the currency in its name, no currency column) is not claimed.
+Rows book in the **card** currency with the sign of the card amount; a different transaction
+currency is appended to the description (`… (19.18 USD)`), deterministically. Category hints come
+only from Privat24's own category column — the Polish merchant map is deliberately not used. The app
+lists it for the `ua` and `ru` UI languages (`importEntriesFor`). A legacy binary `.xls` (BIFF) is
+not readable and falls through to the AI path.
 
 **German banks ([ABA-843](https://github.com/micode-ai/ai-budget-assistant/issues/881)).** Sparkasse (CSV-CAMT V2/V8 and CSV-MT940, also BW-Bank), Volksbank /
 Raiffeisenbank (Atruvia; also Sparda West and GLS), DKB (the 2023 format and the legacy one), ING
@@ -84,6 +97,17 @@ before it. `exitImportFlow` (`features/import/importExit.ts`) decides where the 
 settings, or — when `importStore.origin === 'onboarding'` — the end of onboarding.
 
 ## Invariants
+
+**An unknown card currency skips the row, never defaults (ABA-932).** In the PrivatBank parser an
+empty card-currency cell means UAH, but a non-empty value that is neither an ISO code nor a known
+symbol/word form drops the row (counted by the preview's not-imported total): a USD card read as UAH
+would be off by ~40×, silently.
+
+**Windows-1251 is chosen only on clear Cyrillic evidence (ABA-932).** After BOM and valid-UTF-8
+checks fail, `decodeCsvBuffer` decodes as 1251 only when the result has at least 3 runs of 5+
+Cyrillic letters, else 1250 as before. A 1250 file's diacritics map to Cyrillic letters under 1251,
+but no Polish, Czech or German word has five diacritics in a row (`żółć` is four), so Central
+European files cannot cross the threshold. Do not lower it without re-checking that argument.
 
 **Pending rows are never imported from a German bank (ABA-843).** Sparkasse `Umsatz vorgemerkt`,
 DKB `Vorgemerkt` and comdirect `offen` rows are skipped. The booked row that replaces a pending one
@@ -248,4 +272,4 @@ rendered in CI; it is unverified until someone looks at the deployed build.
 
 Wise import · ABA-126 (Polish banks) · ABA-116 (Revolut) · ABA-130 (batch history) · ABA-254
 (merchant normalization) · ABA-313 (commit dedup crash) · the service split · ABA-637 (chunked
-commit, repeated rows in one file) · ABA-643 (the post-import report) · [ABA-843](https://github.com/micode-ai/ai-budget-assistant/issues/881) (German banks) · [ABA-902](https://github.com/micode-ai/ai-budget-assistant/issues/942) (own-account transfer pairing).
+commit, repeated rows in one file) · ABA-643 (the post-import report) · [ABA-843](https://github.com/micode-ai/ai-budget-assistant/issues/881) (German banks) · [ABA-902](https://github.com/micode-ai/ai-budget-assistant/issues/942) (own-account transfer pairing) · [ABA-932](https://github.com/micode-ai/ai-budget-assistant/issues/972) (PrivatBank, Windows-1251 detection).

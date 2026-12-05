@@ -1,6 +1,6 @@
 # Importowanie transakcji z banku
 
-> Importuj transakcje z wyciągu CSV, XLSX lub PDF swojego banku. Obsługiwane: mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, banki niemieckie (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) oraz dowolny bank przez uniwersalny mapper kolumn.
+> Importuj transakcje z wyciągu CSV, XLSX lub PDF swojego banku. Obsługiwane: mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, banki niemieckie (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) oraz dowolny bank przez uniwersalny mapper kolumn.
 
 ## Obsługiwane banki
 
@@ -11,6 +11,7 @@
 - **Revolut** — eksport Excel (lub CSV)
 - **Wise** — eksport CSV (wielowalutowy, konwersje wykrywane automatycznie)
 - **Banki niemieckie** — eksport CSV z Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Te banki pojawiają się na liście, gdy aplikacja jest po niemiecku; **Rozpoznaj automatycznie** rozpoznaje pliki w każdym języku. Transakcje oczekujące (jeszcze niezaksięgowane) są pomijane, żeby po zaksięgowaniu nie zaimportowały się dwa razy
+- **PrivatBank** — wyciąg XLSX z Privat24. Bank pojawia się na liście, gdy aplikacja jest po ukraińsku lub rosyjsku; **Rozpoznaj automatycznie** rozpoznaje plik w każdym języku. Kwoty są importowane w walucie karty; zakup w innej walucie zachowuje pierwotną kwotę w opisie. Stary plik .xls trzeba najpierw zapisać jako XLSX
 - **Inny** — dowolny bank, przez uniwersalny mapper kolumn (CSV)
 - **Arkusze** — wyciągi XLSX też działają; aplikacja czyta pierwszy arkusz
 

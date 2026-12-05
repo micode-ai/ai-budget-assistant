@@ -46,7 +46,8 @@ export type ImportPreviewResponse = WiseImportPreviewResponse;
 // Bank Import — new types
 export interface BankParserDescriptor {
   id: 'mbank' | 'pko' | 'revolut' | 'ing' | 'millennium' | 'pekao' | 'erste' | 'alior' | 'universal' | 'ai' | 'monefy' | 'wallet' | 'moneymanager'
-    | 'sparkasse' | 'volksbank' | 'dkb' | 'ing-de' | 'comdirect' | 'commerzbank' | 'n26';
+    | 'sparkasse' | 'volksbank' | 'dkb' | 'ing-de' | 'comdirect' | 'commerzbank' | 'n26'
+    | 'privatbank';
   displayName: string;
 }
 

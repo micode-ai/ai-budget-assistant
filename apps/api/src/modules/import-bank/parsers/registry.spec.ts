@@ -9,7 +9,7 @@ describe('parser registry', () => {
     expect(PARSERS.map((p) => p.id)).toEqual([
       'mbank', 'pko', 'revolut', 'ing', 'millennium', 'pekao', 'erste', 'alior',
       'sparkasse', 'volksbank', 'dkb', 'ing-de', 'comdirect', 'commerzbank', 'n26',
-      'monefy', 'wallet', 'moneymanager', 'universal', 'ai',
+      'privatbank', 'monefy', 'wallet', 'moneymanager', 'universal', 'ai',
     ]);
   });
 

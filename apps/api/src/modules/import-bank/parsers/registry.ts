@@ -19,6 +19,7 @@ import { IngDeParser } from './ing-de.parser';
 import { ComdirectParser } from './comdirect.parser';
 import { CommerzbankParser } from './commerzbank.parser';
 import { N26Parser } from './n26.parser';
+import { PrivatBankParser } from './privatbank.parser';
 
 export const PARSERS: BankParser[] = [
   new MBankParser(),
@@ -39,6 +40,10 @@ export const PARSERS: BankParser[] = [
   new ComdirectParser(),
   new CommerzbankParser(),
   new N26Parser(),
+  // PrivatBank (Ukraine). Its signature is Cyrillic column names
+  // (`Сума в валюті картки` + `Валюта картки`) that no Polish or German export
+  // carries, so it sits after them without changing what they detect.
+  new PrivatBankParser(),
   // Competitor app exports — tried before UniversalParser, which never
   // self-detects, so an unclaimed file still falls through to AI inference.
   new MonefyParser(),

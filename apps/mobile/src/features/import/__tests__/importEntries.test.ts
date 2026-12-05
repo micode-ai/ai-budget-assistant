@@ -46,6 +46,13 @@ describe('importEntriesFor', () => {
     expect(ids('en')).not.toContain('dkb');
   });
 
+  it('lists PrivatBank only for a Ukrainian or Russian UI', () => {
+    const ids = (lang: string) => importEntriesFor(lang).map((e) => e.id);
+    expect(ids('ua')).toContain('privatbank');
+    expect(ids('ru')).toContain('privatbank');
+    for (const lang of ['en', 'pl', 'de', 'be']) expect(ids(lang)).not.toContain('privatbank');
+  });
+
   it('keeps the auto-detect row first in every language', () => {
     for (const lang of ['de', 'pl', 'en']) expect(importEntriesFor(lang)[0].id).toBeUndefined();
   });
@@ -54,6 +61,10 @@ describe('importEntriesFor', () => {
 describe('importSourceLabel', () => {
   it('labels a German bank import whatever the current language', () => {
     expect(importSourceLabel('bank:ing-de')).toBe('ING Deutschland');
+  });
+
+  it('labels a PrivatBank import whatever the current language', () => {
+    expect(importSourceLabel('bank:privatbank')).toBe('PrivatBank');
   });
 
   it('maps a bank source to its brand label', () => {

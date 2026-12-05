@@ -4018,10 +4018,10 @@ Los amigos que se registran con tu código de referido reciben:
   {
     id: '27-bank-import',
     title: `Importar transacciones desde tu banco`,
-    description: `Importa transacciones desde un extracto CSV, XLSX o PDF de tu banco. Compatible con mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, bancos alemanes (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) y cualquier otro banco mediante el mapeador universal de columnas.`,
+    description: `Importa transacciones desde un extracto CSV, XLSX o PDF de tu banco. Compatible con mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, bancos alemanes (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) y cualquier otro banco mediante el mapeador universal de columnas.`,
     body: `# Importar transacciones desde tu banco
 
-> Importa transacciones desde un extracto CSV, XLSX o PDF de tu banco. Compatible con mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, bancos alemanes (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) y cualquier otro banco mediante el mapeador universal de columnas.
+> Importa transacciones desde un extracto CSV, XLSX o PDF de tu banco. Compatible con mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, bancos alemanes (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) y cualquier otro banco mediante el mapeador universal de columnas.
 
 ## Bancos compatibles
 
@@ -4032,6 +4032,7 @@ Los amigos que se registran con tu código de referido reciben:
 - **Revolut** — exportación Excel (o CSV)
 - **Wise** — exportación CSV (multidivisa, conversiones FX detectadas automáticamente)
 - **Bancos alemanes** — exportación CSV de Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Aparecen en la lista cuando la app está en alemán; **Detectar automáticamente** reconoce los archivos en cualquier idioma. Los movimientos pendientes (aún no contabilizados) se omiten para que no se importen dos veces una vez contabilizados
+- **PrivatBank** — el extracto XLSX de Privat24. Aparece en la lista cuando la app está en ucraniano o ruso; **Detectar automáticamente** reconoce el archivo en cualquier idioma. Los importes se importan en la moneda de la tarjeta; una compra en otra moneda conserva su importe original en la descripción. Un archivo .xls antiguo debe guardarse antes como XLSX
 - **Otro** — cualquier banco, mediante el mapeador universal de columnas (CSV)
 - **Hojas de cálculo** — los extractos XLSX también funcionan; la app lee la primera hoja
 

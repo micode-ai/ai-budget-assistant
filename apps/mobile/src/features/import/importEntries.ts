@@ -34,7 +34,8 @@ export interface ImportEntry {
    * App languages this row is shown in; absent means every language. The
    * German banks are listed only for a German UI: a Polish user should not
    * scroll past seven banks they cannot have, and auto-detect still
-   * recognises a German export whatever the language.
+   * recognises a German export whatever the language. PrivatBank is listed for
+   * a Ukrainian or Russian UI on the same reasoning.
    */
   languages?: string[];
 }
@@ -54,6 +55,7 @@ export const IMPORT_ENTRIES: ImportEntry[] = [
   { id: 'comdirect', label: 'comdirect', icon: 'business-outline', languages: ['de'] },
   { id: 'commerzbank', label: 'Commerzbank', icon: 'business-outline', languages: ['de'] },
   { id: 'n26', label: 'N26', icon: 'business-outline', languages: ['de'] },
+  { id: 'privatbank', label: 'PrivatBank', icon: 'business-outline', languages: ['ua', 'ru'] },
   { id: 'universal', label: 'Other (custom CSV)', icon: 'business-outline' },
 ];
 

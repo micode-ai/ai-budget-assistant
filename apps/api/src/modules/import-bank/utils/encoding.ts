@@ -15,7 +15,25 @@ export function decodeCsvBuffer(buf: Buffer, hint: EncodingHint = 'auto'): strin
 
   const asUtf8 = buf.toString('utf-8');
   if (!asUtf8.includes(REPLACEMENT_CHAR)) return asUtf8;
+  const asCyrillic = iconv.decode(buf, 'windows-1251');
+  if (looksCyrillic(asCyrillic)) return asCyrillic;
   return iconv.decode(buf, 'windows-1250');
+}
+
+/**
+ * A legacy single-byte file is Windows-1250 (Polish, and the Latin-1 German
+ * exports, whose umlauts sit at the same bytes) unless it reads as Ukrainian
+ * or Russian under Windows-1251 — a Privat24 statement re-saved as CSV by
+ * Excel on a Cyrillic Windows. Under 1251 every byte from 0xC0 up is a
+ * Cyrillic letter, so a Polish or German file decoded that way shows its
+ * diacritics as isolated Cyrillic letters between Latin ones, while real
+ * Cyrillic text is made of runs of them. Three words of five or more Cyrillic
+ * letters decide it: Polish tops out at four diacritics in a row (`żółć`),
+ * German at two.
+ */
+function looksCyrillic(text: string): boolean {
+  const words = text.match(/[Ѐ-ӿ]{5,}/g);
+  return (words?.length ?? 0) >= 3;
 }
 
 function stripBom(s: string): string {

@@ -4102,10 +4102,10 @@ Quer recomendar o app sem passar pelo programa de indicação? Abra **Configura�
   {
     id: '27-bank-import',
     title: `Importar transações do seu banco`,
-    description: `Importe transações de um extrato do seu banco em CSV, XLSX ou PDF. Suporta mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, bancos alemães (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) e qualquer outro banco pelo mapeador universal de colunas.`,
+    description: `Importe transações de um extrato do seu banco em CSV, XLSX ou PDF. Suporta mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, bancos alemães (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) e qualquer outro banco pelo mapeador universal de colunas.`,
     body: `# Importar transações do seu banco
 
-> Importe transações de um extrato do seu banco em CSV, XLSX ou PDF. Suporta mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, bancos alemães (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) e qualquer outro banco pelo mapeador universal de colunas.
+> Importe transações de um extrato do seu banco em CSV, XLSX ou PDF. Suporta mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, bancos alemães (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) e qualquer outro banco pelo mapeador universal de colunas.
 
 ## Bancos suportados
 
@@ -4116,6 +4116,7 @@ Quer recomendar o app sem passar pelo programa de indicação? Abra **Configura�
 - **Revolut** — exportação Excel (ou CSV)
 - **Wise** — exportação CSV (várias moedas; as conversões de moeda são detectadas automaticamente)
 - **Bancos alemães** — exportação CSV de Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Eles aparecem na lista quando o app está em alemão; **Detectar automaticamente** reconhece os arquivos em qualquer idioma. Lançamentos pendentes (ainda não compensados) são ignorados, para não serem importados duas vezes depois de compensados
+- **PrivatBank** — o extrato XLSX do Privat24. Aparece na lista quando o app está em ucraniano ou russo; **Detectar automaticamente** reconhece o arquivo em qualquer idioma. Os valores são importados na moeda do cartão; uma compra em outra moeda mantém o valor original na descrição. Um arquivo .xls antigo precisa ser salvo antes como XLSX
 - **Outro** — qualquer banco, pelo mapeador universal de colunas (CSV)
 - **Planilhas** — extratos em XLSX também funcionam; o app lê a primeira aba
 

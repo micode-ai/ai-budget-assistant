@@ -4102,10 +4102,10 @@ Want to recommend the app without the referral programme? Open **Settings → Sh
   {
     id: '27-bank-import',
     title: `Importing transactions from your bank`,
-    description: `Import transactions from a CSV, XLSX or PDF statement of your bank. Supports mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, German banks (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26), and any other bank via the universal column mapper.`,
+    description: `Import transactions from a CSV, XLSX or PDF statement of your bank. Supports mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, German banks (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26), and any other bank via the universal column mapper.`,
     body: `# Importing transactions from your bank
 
-> Import transactions from a CSV, XLSX or PDF statement of your bank. Supports mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, German banks (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26), and any other bank via the universal column mapper.
+> Import transactions from a CSV, XLSX or PDF statement of your bank. Supports mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, German banks (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26), and any other bank via the universal column mapper.
 
 ## Supported banks
 
@@ -4116,6 +4116,7 @@ Want to recommend the app without the referral programme? Open **Settings → Sh
 - **Revolut** — Excel (or CSV) export
 - **Wise** — CSV export (multi-currency, FX conversions detected automatically)
 - **German banks** — CSV export from Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. These rows appear in the list when the app is in German; **Detect automatically** recognises the files in any language. Pending (not yet booked) transactions are skipped, so they are not imported twice once booked
+- **PrivatBank** — the XLSX statement from Privat24. PrivatBank appears in the list when the app is in Ukrainian or Russian; **Detect automatically** recognises the file in any language. Amounts are imported in the card currency; a purchase in another currency keeps its original amount in the description. An old-style .xls file has to be re-saved as XLSX first
 - **Other** — any bank, via the universal column mapper (CSV)
 - **Spreadsheets** — XLSX statements work too; the app reads the first sheet
 
