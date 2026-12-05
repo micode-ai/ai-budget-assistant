@@ -8,6 +8,35 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.52.0 - 2026-12-05
+
+**Hints right where a feature helps**
+
+- **Context hints**: a small hint appears on the screen where a feature becomes useful, about the
+  thing in front of you, and opens it with that thing already filled in. Dismiss it with the ✕ and
+  that hint never comes back for the same subject (ABA-927, ABA-928). For example:
+  - the account switcher offers "All accounts together", and a caption under the month total says it
+    covers this account only;
+  - two similar categories, or one shop spelled two ways, can be merged in one tap;
+  - after you change an expense's category, you can move the other expenses from that shop too;
+  - an expense in one account and the same income in another can be recorded as a transfer;
+  - a charge that repeats every month can be tracked as a subscription;
+  - holding several currencies in the wallet suggests a rate alert;
+  - a category you haven't used for a long time can be merged away;
+  - reports can cover all accounts;
+  - a shared receipt can be split by item;
+  - a filter you use again and again can be saved as a view.
+
+**Fixes**
+
+- On the web, the "save this filter as a view" hint no longer shifts the filter column under your
+  mouse (ABA-929).
+- The monthly summary on the reports screen now updates for the current month instead of showing
+  figures cached at the start of the month, and it counts expenses and incomes in every currency,
+  converted into yours (ABA-930).
+
+---
+
 ## 1.51.0 - 2026-12-05
 
 **Find what the app can do**
