@@ -3531,7 +3531,7 @@ Na je eerste keer inloggen zie je het **Welkom**-scherm:
 1. Je **Persoonlijke** account wordt automatisch aangemaakt
 2. Ga naar **Instellingen** om je profiel, tijdzone en weergave aan te passen
 3. Voeg je eerste uitgave toe vanaf het **Dashboard** met de snelle-actieknoppen
-4. Stel een maandbudget in op het tabblad **Budgetten**
+4. Stel een maandbudget in op het tabblad **Plan** (onderdeel Budgetten)
 
 ## Navigatieoverzicht
 
@@ -3541,7 +3541,7 @@ De app heeft 5 hoofdtabbladen onderaan het scherm:
 |---|---|
 | **Dashboard** | Snel overzicht, budgetstatus, snelle acties |
 | **Transacties** | Uitgaven en inkomsten bekijken en beheren |
-| **Budgetten** | Uitgavenlimieten maken en bijhouden |
+| **Plan** | Budgetten, doelen, schulden en termijnen, abonnementen en de maand afsluiten |
 | **Analyse** | Grafieken, inzichten en uitgavenanalyse |
 | **AI-chat** | Stel vragen over je financiën |
 
@@ -3592,6 +3592,17 @@ Beschikbare acties:
 
 Je kunt deze balk aanpassen: ga naar **Instellingen → Dashboard-widgets**, open de sectie **Snelle acties**, zet acties aan of uit en sleep de handvatten om ze te herordenen. **Inkomsten via spraak** en **Factuur scannen** zijn standaard verborgen — schakel ze daar in als je inkomsten bijhoudt via spraak of factuurscan.
 
+## Voor jou
+
+Soms verschijnt er bovenaan het dashboard (op de computer in de rechterkolom) een kaart **Voor jou**. Die stelt één functie voor die je nog niet hebt geprobeerd en die past bij iets wat je al doet — scan je bijvoorbeeld bonnetjes, dan kan hij je wijzen op de prijscontrole van het bonnetje.
+
+- Tik op de kaart of op **Probeer het** om de functie te openen. Zodra je hem hebt geopend, verdwijnt de kaart.
+- Tik op **Niet nu** om die suggestie een maand te verbergen.
+- Na een suggestie wacht de volgende een paar dagen, zodat de kaart nooit opdringerig wordt.
+- Als er niets past, is er geen kaart.
+
+De suggestie wordt op je apparaat bepaald uit je eigen gegevens; er wordt niets verstuurd. Uitzetten doe je via **Instellingen → Dashboard-widgets**: zet **Voor jou** uit.
+
 ## Financiële gezondheidsscore
 
 De widget **Financiële gezondheidsscore** toont één score van 0–100 die je algehele financiële gezondheid voor de huidige maand samenvat:
@@ -3629,7 +3640,7 @@ Tik op deze kaart om het volledige **Prestaties**-scherm te openen met alle badg
 - Toont je huidige uitgaven afgezet tegen je maandbudget (bijv. **2 846,83 zl van 20 000,00 zl**)
 - Kleurgecodeerde voortgangsbalk: groen (onder controle), geel (limiet nadert), rood/oranje (bijna over of over budget)
 - Toont het **gebruikte percentage** (bijv. 86% gebruikt)
-- Tik op de kaart om naar het tabblad **Budgetten** te gaan voor details
+- Tik op de kaart om naar het tabblad **Plan** te gaan voor details
 
 > **Let op:** Als er geen maandbudget is ingesteld, zie je een hint om er een te maken.
 
@@ -3710,6 +3721,19 @@ Tik op **Tik om details te bekijken** om het volledige Kalender-scherm met drie 
 ## Trek omlaag om te vernieuwen
 
 Trek ergens op het Dashboard omlaag om alle gegevens te vernieuwen en met de server te synchroniseren.
+
+## Je eerste week
+
+In je eerste zeven dagen toont het startscherm een korte kaart, **Je eerste week**, met de basis, elk met één tik:
+
+- Voeg je eerste uitgave toe
+- Scan een bon
+- Leg een inkomen vast
+- Stel je portemonneesaldo in
+- Stel een budget in
+- Stel een spaardoel in
+
+Elke regel vinkt zichzelf af zodra die gegevens echt in de app staan — je hoeft niets met de hand af te vinken. Een afgevinkte regel blijft afgevinkt. Tik op een nog open regel om direct naar het bijbehorende scherm te gaan. De kaart verdwijnt zodra alles klaar is (met een korte regel „alles klaar”), na de zeven dagen of als je op **Verbergen** (✕) tikt. Kijkers van een gedeelde rekening zien hem niet, en zolang hij in beeld is wacht de suggestie „Voor jou”.
 
 ## Veelgestelde vragen
 
@@ -3961,6 +3985,10 @@ Voeg je een uitgave toe in het buitenland en is locatietoegang al toegestaan, da
 ### Een uitgave herhalen
 
 Open een uitgave en tik op het pictogram **Herhalen** om een kopie met de datum van vandaag te maken (bedrag, categorie, winkel, tags). Deze opent voor snel bewerken. Bonnen, items en splitsingen worden niet gekopieerd.
+
+## Bonnetjes exporteren als ZIP
+
+Stel in het scherm **Bonnetjes** je filters in (periode, winkel, categorie, bedrag) en tik op **ZIP exporteren**. Je krijgt één bestand met de afbeeldingen en pdf's van de bonnetjes plus een `index.csv` met datum, winkel, bedrag, categorie en bestandsnaam, handig voor je boekhouder of een terugbetaling. Maximaal 100 bonnetjes (100 MB) per export; verfijn de filters voor de rest. End-to-end versleutelde bonnetjes worden niet meegenomen.
 
 ## Spraakinvoer & Bonnen scannen
 URL: https://ai-budget.pl/help/nl/voice-and-receipt/
@@ -4266,9 +4294,23 @@ URL: https://ai-budget.pl/help/nl/budgets/
 Budgetten helpen je je uitgaven te beheersen door limieten in te stellen voor specifieke tijdsperioden. De app houdt je uitgaven bij ten opzichte van deze limieten en stuurt een melding wanneer je je budget nadert of overschrijdt.
 
 
+## Het tabblad Plan
+
+Het derde tabblad onderaan het scherm is **Plan**. Het bundelt alles waarmee je plant in korte onderdelen, elk met een **+** om iets toe te voegen en **Alles bekijken** om de volledige lijst te openen:
+
+- **Budgetten** — je budgetten in één oogopslag; **Alles bekijken** opent **Alle budgetten**, de lijst die hieronder wordt beschreven
+- **Doelen** — je spaardoelen
+- **Schulden en termijnen** — wat je verschuldigd bent en wat je tegoed hebt, met de eerstvolgende betaling
+- **Abonnementen** — je terugkerende betalingen en hun eerstvolgende verlengingen
+- **Verlanglijst** — dingen die je later wilt kopen
+- **Maand afsluiten** — blik terug op de maand en bereid de volgende voor
+- **Hulpmiddelen** — de overige planningshulpmiddelen
+
+Een onderdeel zonder inhoud nodigt je uit het eerste item toe te voegen. Kan een onderdeel niet worden geladen, tik er dan op om het opnieuw te proberen. Heb je voor een rekening alleen leesrechten, dan zijn de **+**-knoppen verborgen. Op een computer worden de onderdelen als bord weergegeven.
+
 ## Budgetlijst
 
-Het tabblad **Budgetten** toont al je actieve budgetten:
+Het scherm **Alle budgetten** (**Plan → Budgetten → Alles bekijken**) toont al je actieve budgetten:
 
 - **Budgetnaam** en periode (Dagelijks, Wekelijks, Maandelijks, Jaarlijks, Aangepast)
 - **Voortgangsbalk** — visuele indicator van uitgaven versus limiet
@@ -4284,7 +4326,7 @@ Het tabblad **Budgetten** toont al je actieve budgetten:
 
 ### Stap voor stap
 
-1. Tik op **Budget maken** op het tabblad Budgetten (of de **+**-knop)
+1. Tik op **Budget maken** bij **Alle budgetten** (of de **+**-knop, of de **+** in het onderdeel Budgetten van het tabblad Plan)
 2. Voer een **Budgetnaam** in (bijv. "Maandelijkse boodschappen") — optioneel: laat je het leeg, dan krijgt het budget de naam van zijn categorie of van zijn periode („Maandbudget”)
 3. Selecteer de **Valuta**
 4. Kies een **Budgetmodus**:
@@ -4511,7 +4553,7 @@ Elke inzichtkaart heeft een ernst: kritiek (rood), waarschuwing (geel) of info (
 ### Uitgaven per weekdag (weekdaggrafiek)
 
 - Patroonanalyse die laat zien op welke dagen je het meest uitgeeft
-- Inzicht: "Je geeft het meest uit op zaterdag"
+- De balken tonen het gemiddelde per dag (een maand met vijf zaterdagen vertekent niets); inzicht: "Zaterdag: 31% van de uitgaven"
 
 ### Per verkoper
 
@@ -4521,6 +4563,10 @@ Elke inzichtkaart heeft een ernst: kritiek (rood), waarschuwing (geel) of info (
 - Namen die alleen in hoofdletters of spaties verschillen (*Lidl*, *LIDL*) tellen als één winkel; onder elke naam zie je hoeveel aankopen je er deed en het gemiddelde aankoopbedrag
 
 Als dezelfde winkel onder meerdere namen voorkomt, open dan **Instellingen → Verkopers** om ze op te ruimen: tik op **Selecteren**, vink de varianten aan en **Samenvoegen** tot één naam. De app stelt ook waarschijnlijke groepen voor (bijvoorbeeld meerdere *Biedronka*-vermeldingen) die je met één tik kunt samenvoegen — zodat ze als één verkoper tellen in deze grafieken.
+
+### Gewoontes
+
+Winkels waar u vaak kleine bedragen uitgeeft (minstens 12 aankopen in de afgelopen 90 dagen, verspreid over minstens 6 weken). U ziet het aantal bezoeken, de gemiddelde aankoop, de maandkosten en een jaarbedrag. Het jaarbedrag is slechts een projectie in dit tempo, geen voorspelling en geen oordeel.
 
 ### Per lid
 
@@ -4877,6 +4923,10 @@ Passen je woorden in Telegram, WhatsApp en Slack bij meerdere dingen (bijvoorbee
 
 **Free en Pro:** Free dekt uitgaven per categorie (of één categorie) voor deze week of deze maand. Al het andere - projecten, tags, winkels, woorden, inkomsten, andere periodes, verdeling per winkel of in de tijd - is Pro. Je kunt tot 10 grafieken per 10 minuten aanvragen.
 
+## Vastgezette vragen
+
+Houd een van je eigen berichten ingedrukt en kies **Vraag vastzetten**. Vastgezette vragen verschijnen als chips boven het tekstveld (op desktop ook in de gesprekkenlijst). Tik op een chip om opnieuw te vragen met actuele gegevens; houd ingedrukt om los te maken. Je kunt maximaal 8 vragen vastzetten.
+
 ## Uitgavenverhaal
 URL: https://ai-budget.pl/help/nl/spending-story/
 
@@ -5152,7 +5202,7 @@ Met de Portemonnee-functie kun je je werkelijke saldo's in elke ondersteunde val
 Open de Portemonnee via:
 - **Dashboard** — tik op **Alles bekijken** naast het gedeelte Portemonnee-saldo's
 - **Dashboard** — tik op de snelactieknop **Overboekingen** voor snelle toegang tot overboekingen
-- **Instellingen** — ga naar Portemonnee > **Saldo's**
+- **Accountmenu** — kies **Portemonnee**
 
 Voor elke valuta zie je:
 
@@ -5191,7 +5241,7 @@ Bovenaan het Portemonnee-scherm toont de kaart **Saldogeschiedenis** hoe je tota
 
 Stel je startsaldo voor elke valuta in:
 
-1. Ga naar **Instellingen** > **Portemonnee** > **Saldo instellen**
+1. Ga naar het accountmenu > **Portemonnee** > **Saldo instellen**
 2. Selecteer de **Valuta** (USD, EUR, PLN, GBP, UAH, RUB of BYN)
 3. Voer het **Bedrag** in — je huidige echte saldo in die valuta
 4. Tik op **Opslaan**
@@ -5207,7 +5257,7 @@ Wissel geld tussen je valutaportemonnees:
 
 ### Stap voor stap
 
-1. Tik op **Wisselen** in de snelacties van het Dashboard, of ga naar **Instellingen** > **Portemonnee**
+1. Tik op **Wisselen** in de snelacties van het Dashboard, of ga naar het accountmenu > **Portemonnee**
 2. Selecteer de valuta **Van** (bijv. USD) — tik op een valutachip om te selecteren
 3. Selecteer de valuta **Naar** (bijv. EUR) — tik op een valutachip om te selecteren
 4. Voer het bedrag in het veld "Van" of "Naar" in — het andere wordt automatisch berekend
@@ -5278,7 +5328,7 @@ Met accountoverboekingen kun je geld tussen verschillende accounts verplaatsen �
 
 ### Stap voor stap
 
-1. Ga naar **Instellingen** > **Portemonnee** > **Overboeking**
+1. Ga naar het accountmenu > **Portemonnee** > **Overboeking**
 2. Selecteer het **Van account** (het bronaccount) — elke accountchip toont het huidige saldo
 3. Selecteer het **Naar account** (het doelaccount)
 4. Kies de **Valuta**
@@ -5366,7 +5416,7 @@ In een gedeeld account zien alle leden de overboekingen die het raken, wie ze oo
 
 Als het saldo in je portemonnee niet meer klopt met het geld dat je echt hebt — door kleine aankopen die je niet hebt vastgelegd — hoef je ze niet te zoeken:
 
-1. Open **Instellingen** > **Portemonnee** en tik op **Corrigeren** op de valutakaart
+1. Open het accountmenu > **Portemonnee** en tik op **Corrigeren** op de valutakaart
 2. Vul het **werkelijke saldo** in — de app toont het verschil
 3. Tik op **Correctie opslaan**
 
@@ -5395,20 +5445,20 @@ URL: https://ai-budget.pl/help/nl/settings/
 
 Open Instellingen door op het **tandwielpictogram** in de rechterbovenhoek van een scherm te tikken.
 
-Instellingen zijn georganiseerd in categorieën. Tik op een categorie om het bijbehorende scherm te openen:
+Instellingen zijn gegroepeerd in gelabelde secties. Tik op een rij om het bijbehorende scherm te openen:
 
-| Categorie | Wat er in zit |
+| Sectie | Wat er in zit |
 |---|---|
-| **Profiel & Account** | Naam, e-mail, tijdzone, valuta |
-| **Abonnement beheren** | Huidig abonnement, gebruik, upgrade-opties |
-| **Weergave & Taal** | Thema, taal |
-| **AI-voorkeuren** | Antwoordstijl, modelselectie |
-| **Dashboardwidgets** | Widgets op het startscherm tonen of verbergen |
-| **Meldingen & Integraties** | Pushmeldingen, Telegram-bot |
-| **Beveiliging & Versleuteling** | Instellen van end-to-end-versleuteling |
-| **Portemonnee** | Saldo's, schulden, beginsaldo |
-| **Gegevens & Rapporten** | Synchronisatie, e-mailrapporten, back-up & herstel |
-| **Over** | Versie, hulp, ondersteuning, juridisch |
+| **Account** | Profiel, accounts, je abonnement, beveiliging en versleuteling |
+| **Personaliseren** | Weergave en taal, dashboardwidgets en snelle acties, meldingen, AI-voorkeuren |
+| **Invoer & koppelingen** | Transacties importeren, chatbots, bonnetjes per e-mail, gekoppelde apps |
+| **Gegevens** | Referentiegegevens (categorieën, winkels, producten, tags, projecten en meer), rapporten, synchronisatie en back-ups |
+| **Help** | Help, Schrijf de ontwikkelaar, Wat is er nieuw, Over |
+| **Delen** | Vrienden uitnodigen, AI Budget delen |
+
+Sommige rijen verschijnen alleen als de functie beschikbaar is voor je account (bijvoorbeeld bonnetjes per e-mail of gekoppelde apps). Op een computer (de web-app op een breed scherm) staan dezelfde secties in de linkerkolom en worden de referentiegegevensschermen direct onder **Gegevens** getoond.
+
+> **Tip:** De rij **Help** opent het helpcentrum rechtstreeks — je hoeft niet meer via Over te gaan.
 
 ## Profiel & Account
 
@@ -6433,6 +6483,19 @@ Elke schuld toont:
 
 Tik op een schuldkaart om de volledige uitgaven- of inkomstendetails te bekijken, waar je terugbetalingen kunt vastleggen.
 
+## Betalingen in termijnen (BNPL)
+
+Een aankoop die je in delen betaalt — Klarna, PayPo, 0%-financiering — kun je bijhouden als **termijnplan**. De kaart **Betalingen in termijnen** staat op het scherm Schulden & Leningen, onder de overzichtskaarten.
+
+1. Tik op **Plan toevoegen** op de kaart (of **+** → **Termijnplan**)
+2. Vul de winkel of naam, het totaalbedrag, de valuta en het aantal termijnen in
+3. Kies hoe vaak je betaalt (elke N maanden of weken) en de datum van de eerste termijn
+4. Kies eventueel een categorie en tik op **Plan aanmaken**
+
+Bij het aanmaken wordt niets vastgelegd. Elke regel toont hoeveel termijnen betaald zijn, bedrag en datum van de volgende en wat er nog openstaat; bovenaan de kaart staat wat de komende 30 dagen vervalt.
+
+Open een plan om het hele schema te zien. **Volgende termijn betalen** markeert de volgende termijn als betaald en legt hem vast als uitgave met de datum van vandaag, in de categorie van het plan. **Plan stopzetten** slaat de onbetaalde termijnen over; al vastgelegde uitgaven blijven staan. Kijkers van een gedeeld account zien plannen maar kunnen ze niet wijzigen. Termijnen krijgen dezelfde herinneringen als schulden — 3 dagen vooraf en de dag na de vervaldatum — en een tik erop opent het plan. Op een computer openen het plan en het formulier in een venster boven het schuldenscherm.
+
 ## Pushherinneringen
 
 Wanneer een schuld een vervaldatum heeft, stuurt de app automatisch pushmeldingen om je op koers te houden:
@@ -7362,6 +7425,18 @@ Als geen van de bovenstaande banken past en het bestand geen eenvoudige kolomind
 
 Banken die hierboven al vermeld staan (mBank, PKO BP, Erste, Alior, Revolut, Wise) worden hier niet door beïnvloed — die worden precies zo geïmporteerd als eerder op deze pagina beschreven.
 
+## Overboekingen tussen je eigen rekeningen
+
+Als je geld van de ene eigen rekening naar de andere overmaakt (bijvoorbeeld van je betaalrekening naar je spaarrekening) en beide afschriften importeert, zou hetzelfde geld anders twee keer verschijnen: als uitgave op de ene rekening en als inkomst op de andere.
+
+Bij het importeren van het tweede afschrift toont het voorbeeld een sectie **"Lijkt op overboekingen tussen je rekeningen"**. Elke kaart toont het bedrag, de regel uit dit afschrift en de bijpassende transactie die al in je andere rekening is geïmporteerd, plus hoe zeker de match is.
+
+- Kaarten met **Zekere match** (dezelfde dag, of een omschrijving zoals "eigen rekening") zijn standaard geaccepteerd; kaarten met **Mogelijke match** wachten op jou.
+- Tik op **Accepteren** om het paar als één overboeking op te slaan, of op **Negeren** om de regel gewoon te importeren.
+- Geaccepteerde regels zijn in de lijst gemarkeerd met **Wordt opgeslagen als overboeking** en tellen niet mee als uitgaven of inkomsten.
+
+Na de import staat de overboeking onder **Portemonnee → Overboekingen** en vervangt ze de bijpassende transactie op de andere rekening. Alleen bedragen in dezelfde valuta worden gekoppeld. **Ongedaan maken** van die import zet alles terug.
+
 ## Eerdere imports & ongedaan maken
 
 De sectie **Eerdere imports** onder aan **Instellingen → Transacties importeren** toont de laatste 20 imports — bron, datum en aantal rijen.
@@ -7432,6 +7507,12 @@ Categorieën classificeren je uitgaven en inkomsten. Elke categorie heeft een na
 - Een categorie die nog wordt gebruikt door uitgaven, budgetten of subcategorieën kan niet worden verwijderd — verwijder of verplaats die eerst
 
 **Tip:** Gebruik onderscheidende kleuren voor categorieën die je snel wilt herkennen in grafieken.
+
+### Categorieën samenvoegen
+
+Om twee categorieën samen te voegen, open je een categorie, tik je op **Samenvoegen met andere categorie** en kies je de categorie die alles overneemt. Transacties, subcategorieën en budgetlimieten gaan daarheen (limieten in hetzelfde budget worden opgeteld). Daarna wordt de samengevoegde categorie verwijderd. Dit kan niet ongedaan worden gemaakt en vereist een internetverbinding.
+
+Als het verwijderen van een categorie geblokkeerd is omdat ze nog in gebruik is, biedt de melding **Samenvoegen met andere categorie** als uitweg. Alleen eigenaren en bewerkers kunnen samenvoegen, en alleen categorieën van hetzelfde type (uitgave met uitgave, inkomen met inkomen). Standaardcategorieën kunnen niet in een andere opgaan, maar andere categorieën kunnen er wel mee worden samengevoegd.
 
 ## Verkopers
 
@@ -7507,7 +7588,7 @@ Elk abonnement bevat:
 ## Een abonnement toevoegen
 
 **Handmatig:**
-1. Ga naar **Instellingen → Abonnementen** (of tik op de link 'Abonnementen' op het startscherm)
+1. Ga naar **Plan → Abonnementen** (of tik op de link 'Abonnementen' op het startscherm)
 2. Tik op de knop **+**
 3. Vul naam, bedrag, factuurcyclus en volgende verlengingsdatum in
 4. Tik op **Opslaan**
@@ -7548,6 +7629,10 @@ Tik op een abonnement om het bewerkingsscherm te openen. Je kunt:
 ## Rol Kijker
 
 Als je accountrol **Kijker** is, kun je de abonnementenlijst bekijken, maar kun je geen abonnementen toevoegen, bewerken of verwijderen.
+
+## Een abonnement opzeggen
+
+Open een abonnement en tik op **Opzeggen of beheren**. Voor populaire diensten opent de eigen opzegpagina, voor andere zoeken we online hoe je opzegt. Als je terugkomt vraagt de app **Opgezegd?** — antwoord ja en het abonnement wordt inactief.
 
 ## Web-app
 URL: https://ai-budget.pl/help/nl/web-app/
@@ -7601,7 +7686,7 @@ Onder ongeveer 1024 pixels breed — dat geldt ook voor de meeste tablets die je
 In een breed venster houden de Instellingen de hele lijst aan de linkerkant, en het onderdeel dat je kiest opent ernaast in plaats van de pagina te vervangen — zo ga je van Profiel naar Meldingen, Categorieën en de rest zonder telkens terug te gaan.
 
 - De adresbalk volgt je keuze, dus je kunt **een instellingenpagina als bladwijzer opslaan** of hem herladen en precies weer uitkomen waar je was.
-- Een paar rijen openen nog wel als volledige pagina, omdat het werkplekken zijn en geen schakelaars: **Portemonnee**, **Boodschappenlijst**, **Aankoopverzoeken**, **Abonnementen** en **Importeren**.
+- Een paar rijen openen nog wel als volledige pagina, omdat het werkplekken zijn en geen schakelaars: **Portemonnee**, **Boodschappenlijst**, **Aankoopverzoeken** en **Importeren**.
 - Eén rekening openen vanuit Rekeningen beheren, of één project vanuit Projecten, opent ook een volledige pagina — met eigen knoppen voor bewerken en verwijderen in de titelbalk, en een terugpijl die je terugbrengt naar de lijst met dezelfde rij nog gemarkeerd.
 - **Uitloggen** staat op de Instellingenpagina zelf, met niets geselecteerd; het tandwiel in de bovenbalk brengt je daar terug.
 
@@ -7615,7 +7700,7 @@ Het startscherm gebruikt de extra ruimte om te tonen wat je aandacht nodig heeft
 - De **snelkoppelingen die je het meest gebruikt** staan in die smalle kolom: een valutawissel vastleggen, geld tussen rekeningen overboeken, de omrekenaar, je abonnementen, de boodschappenlijst en aankoopverzoeken. De eerste drie openen over het startscherm heen, de rest zijn eigen schermen. Welke snelkoppelingen verschijnen, en in welke volgorde, bepaalt dezelfde lijst **Snelle acties** in Instellingen → Widgets die je telefoon gebruikt: zet er daar één uit en hij verdwijnt hier ook.
 - **Alles wat je toevoegt opent over het startscherm** — een uitgave, een beginsaldo, een budget — zodat je op het scherm blijft dat je aan het lezen was.
 - De **bel** opent je meldingen en uitnodigingen als paneel in plaats van als aparte pagina.
-- Een **nieuwe rekening** ziet een korte lijst met eerste stappen in plaats van een scherm vol lege kaarten: een kassabon scannen, er handmatig een invoeren, of een beginsaldo instellen.
+- Een **nieuwe rekening** ziet de kaart **Je eerste week** in de smalle kolom — en op een leeg startscherm als band met zes stappen en een ✕ — in plaats van een gewone lijst met eerste stappen. Elke stap opent zijn formulier over het startscherm.
 
 ## De chat op een groot scherm
 
@@ -7751,6 +7836,19 @@ Mogelijke antwoorden:
 - **Ja, maar vertraagt een doel** — betaalbaar, maar je spaardoel "X" loopt ongeveer N dagen achter.
 - **Wacht tot betaaldag** — betaalbaar na ontvangst van je volgende verwachte inkomen (de voorgestelde datum wordt getoond).
 
+## Verlanglijst met wachttijd
+
+Wil je iets maar twijfel je? Zet het op de **Verlanglijst** en geef jezelf tijd voordat je koopt. Je opent hem op het tabblad **Analyse**, in de rij hulpmiddelen naast de Scenariosimulator.
+
+1. Tik op **Wens toevoegen** en vul in wat je wilt, de prijs en de valuta.
+2. Kies een wachttijd: **24 uur**, **7 dagen**, **30 dagen** of **Eigen** (1–365 dagen) en tik op **Wachttijd starten**.
+3. Tijdens het wachten toont het item de resterende tijd en een neutrale opmerking uit de Veilig-uitgeven-berekening — bijvoorbeeld “Past binnen wat je vandaag veilig kunt uitgeven” of “Meer dan er deze maand over is”. De opmerking informeert alleen; de beslissing blijft bij jou.
+4. Als de wachttijd voorbij is, krijg je een melding en gaat het item naar **Klaar om te beslissen**. Tik op **Kopen** om het gewone uitgavenformulier vooraf ingevuld te openen (er wordt niets vastgelegd tot je het opslaat), of op **Schrappen** als je het niet meer wilt.
+
+**Bespaard door te wachten** telt de prijzen op van wat je schrapte, per valuta apart. Het is een schatting — misschien had je het nooit gekocht — en geen geld dat echt ergens naartoe is gegaan. **Verwijderen** haalt een wens weg zonder hem mee te tellen.
+
+De verlanglijst is persoonlijk: in een gedeeld account zien de andere leden jouw wensen niet. Kijkers kunnen geen wensen toevoegen of wijzigen.
+
 ## Automatisch vastleggen Android
 
 Op Android kan de app automatisch een uitgave aanmaken vanuit de pushmeldingen van je bank — zodat je geen transactie mist, zelfs niet als je niet in de app bent.
@@ -7799,20 +7897,20 @@ Met aankoopverzoeken kan elk accountlid een aankoop voorstellen voor groepsgoedk
 
 ## Een verzoek aanmaken
 
-1. Ga naar **Instellingen → Aankoopverzoeken**.
+1. Open het tabblad **Plan** en ga naar de sectie **Aankoopverzoeken** (alleen op gedeelde accounts).
 2. Tik op de **+** knop.
 3. Vul de titel en het bedrag in (verplicht). Voeg optioneel een categorie, handelaar, beschrijving, foto en deadline toe.
 4. Tik op **Verzenden** — alle andere accountleden ontvangen een melding en kunnen stemmen.
 
 ## Stemmen
 
-Open het verzoek via **Instellingen → Aankoopverzoeken** of via de pushmelding. Tik op **Goedkeuren**, **Afwijzen** of **Onthouden**. Je kunt je stem op elk moment wijzigen zolang het verzoek nog in behandeling is.
+Open het verzoek via **Plan → Aankoopverzoeken** of via de pushmelding. Tik op **Goedkeuren**, **Afwijzen** of **Onthouden**. Je kunt je stem op elk moment wijzigen zolang het verzoek nog in behandeling is.
 
 Telegram- en WhatsApp-leden kunnen direct vanuit het botbericht stemmen via de inlineknopppen.
 
 ## Goedkeuringsregels
 
-De accounteigenaar kan de goedkeuringsregel instellen via **Instellingen → Aankoopverzoeken → Goedkeuringsregel**:
+De accounteigenaar kan de goedkeuringsregel instellen via **Plan → Aankoopverzoeken → Goedkeuringsregel**:
 
 - **Meerderheid** (standaard) — meer dan de helft van alle leden moet goedkeuren.
 - **Unaniem** — elk lid moet goedkeuren; één afwijzing sluit het verzoek.
@@ -7877,6 +7975,16 @@ Alle leden (inclusief kijkers) kunnen reageren.
 - **Gegroepeerde kaart (meerdere op dezelfde dag)** — tik op **Details tonen** om de lijst uit te vouwen, tik dan op een afzonderlijke rij.
 - **Kaart voor aankoopverzoek** — opent het detail van het aankoopverzoek.
 
+## Reacties op een transactie
+
+Vraag „wat was dit?” direct bij de transactie in plaats van in een andere chat. Open een uitgave of inkomst in een gedeelde of reisrekening en tik op **Reacties** om het gesprek te lezen en te antwoorden. Op de computer staat het gesprek onderaan het transactievenster.
+
+- Alle leden kunnen reageren, ook kijkers. Je kunt alleen je eigen reacties verwijderen.
+- Een transactie met reacties toont in de lijst een tekstballon met het aantal.
+- Reageert iemand op een transactie die jij hebt toegevoegd, dan krijg je een melding (onder *Gedeelde accountactiviteit* in de meldingsinstellingen); tikken opent de transactie met het gesprek.
+- Op persoonlijke rekeningen en op rekeningen met end-to-end-versleuteling zijn reacties niet beschikbaar: de server kan een reactie niet versleutelen.
+- Op een offline toegevoegde transactie kun je reageren zodra die is gesynchroniseerd.
+
 ## Privacy
 
 De feed toont de activiteit van alle leden van de gedeelde rekening. Namen van handelaars en beschrijvingen worden bewust weggelaten (ze kunnen versleuteld zijn op het apparaat). Kaarten tonen alleen bedrag en valuta.
@@ -7889,6 +7997,8 @@ URL: https://ai-budget.pl/help/nl/group-trip-wallet/
 ## Een reis aanmaken
 
 Ga naar **Account toevoegen** en kies **Reis**. Geef de reis een naam, kies een einddatum en de valuta waarin jullie vooral zullen uitgeven. Nodig je reisgenoten uit zoals bij elke gedeelde account — deel de uitnodigingslink of -code.
+
+Heb je al afgeronde reizen, dan stelt een kaart onder het aantal reizigers een budget voor de nieuwe voor: de mediaan van de dagelijkse kosten per persoon van je eerdere reizen, maal de reisduur en het aantal personen, met een verdeling per categorie. Het is een schatting, geen belofte. Laat het vinkje staan en de reis wordt met dat budget aangemaakt, dat je altijd kunt aanpassen.
 
 ## Een uitgave splitsen
 
@@ -7926,6 +8036,10 @@ Alleen de eigenaar van de reis kan deze archiveren, vanaf het reisaccountscherm.
 ## Meldingen
 
 Je krijgt een herinnering wanneer een reis eindigt en het tijd is om af te rekenen. Je kunt dit uitschakelen bij **Instellingen → Meldingen**.
+
+## Reisoverzicht
+
+Is een reis afgelopen, open dan **Afrekenen** en tik op **Reisoverzicht delen**. Je krijgt een afbeelding met het totaal, de kosten per persoon en per dag, de duurste dag en de belangrijkste categorieën. Alleen groepstotalen, nooit wat één persoon uitgaf.
 
 ## Persoonlijke Inflatie-index
 URL: https://ai-budget.pl/help/nl/personal-inflation-index/
@@ -8073,7 +8187,7 @@ De Slimme boodschappenlijst is een gedeelde lijst voor je account. In tegenstell
 
 ## Waar je hem vindt
 
-Open **Boodschappenlijst** via de snelle acties op het startscherm, of ga naar **Instellingen → Boodschappenlijst**. Op een gedeeld account zien en bewerken alle leden dezelfde lijst.
+Open **Boodschappenlijst** via de snelle acties op het startscherm, of open de sectie **Boodschappenlijst** op het tabblad **Plan**. Op een gedeeld account zien en bewerken alle leden dezelfde lijst.
 
 ## Lijsten aanmaken en wisselen
 
@@ -8591,7 +8705,7 @@ Groepsgeld blijft gescheiden van je eigen financiën: niets uit een groep versch
 
 Tik op **Groepen** in de snelle acties op het startscherm. Je ziet je groepen en je saldo in elke groep, plus **Nieuwe groep** en **Deelnemen met link**.
 
-Op een computer (een browservenster breder dan ongeveer 1000 pixels) staat **Groepen** ook bij de snelle links rechts op het startscherm en in **Instellingen**. Je groepen verschijnen in een tabel, en een groep maken, een uitgave toevoegen, afrekenen en de ledenlijst openen in een venster boven de pagina.
+Op een computer (een browservenster breder dan ongeveer 1000 pixels) staat **Groepen** ook bij de snelle links rechts op het startscherm en in de sectie **Groepen** op het tabblad **Plan**. Je groepen verschijnen in een tabel, en een groep maken, een uitgave toevoegen, afrekenen en de ledenlijst openen in een venster boven de pagina.
 
 ## Een groep maken
 
@@ -8904,3 +9018,64 @@ Namen van huisdieren en verzorgingsdatums worden niet versleuteld, ook niet op e
 ## Wie wat mag wijzigen
 
 Eigenaren en bewerkers kunnen huisdieren toevoegen, kosten toewijzen en loskoppelen. Kijkers zien de dieren en hun kosten, maar kunnen niets wijzigen.
+
+## Alle functies — vind alles wat de app kan
+URL: https://ai-budget.pl/help/nl/all-features/
+
+> Eén scherm toont alles wat de app kan, gegroepeerd naar wat je wilt regelen, en één zoekveld vindt functies, instellingen en hulpartikelen. Past er niets, dan kun je vanuit de zoekopdracht meteen de assistent iets vragen.
+
+## Waar vind je het
+
+Op de telefoon zijn er drie ingangen:
+
+- het **vergrootglas** bovenaan elk tabblad, naast de bel — het opent de zoekopdracht met het toetsenbord al open;
+- de tegel **Alle functies** bij de **Snelle acties** op het **Dashboard**;
+- **Alle functies bekijken** op het scherm **Help** (**Instellingen → Help**).
+
+Op een computer (een browservenster breder dan ongeveer 1000 pixels):
+
+- klik op het veld **Zoek functies, instellingen, hulp** in de bovenbalk;
+- of druk op **Ctrl+K** (**⌘K** op een Mac) op elk scherm — ook terwijl je in een veld typt.
+
+## De catalogus
+
+Met een leeg zoekveld toont het scherm alle functies in groepen: **Vastleggen**, **Plannen**, **Geld**, **Inzichten**, **Prijzen** en **Samen**. Elke tegel heeft een beschrijving van één regel; tik erop om de functie te openen. Een functie zonder eigen scherm opent haar hulpartikel.
+
+Je ziet alleen wat je nu kunt gebruiken. Zo verschijnen de gezinsfeed en aankoopverzoeken op een gedeelde rekening, beleggingen op een beleggingsrekening, en functies die iets opslaan zijn verborgen voor een kijker.
+
+## Zoeken
+
+Typ in je eigen woorden — een naam, een synoniem of wat je wilt doen. De zoekopdracht kijkt op drie plekken tegelijk:
+
+- **Functies** — de functies van de app, op naam, beschrijving en alledaagse woorden;
+- **Instellingen** — instellingenschermen, ook wat erin zit (bijvoorbeeld "donkere modus" vindt de weergave);
+- **Hulp** — de artikelen van dit helpcentrum.
+
+Zoeken werkt zonder internet en in de taal die in de app is ingesteld.
+
+Past er niets, tik dan op **Vraag de assistent: ‘…’** onderaan de resultaten. In **AI-chat** opent een nieuw gesprek met je tekst al ingevuld — lees hem, pas hem aan als je wilt en verstuur hem zelf. Er wordt niets verstuurd voordat jij dat doet.
+
+Op een computer loop je met **↑** en **↓** door de resultaten, opent **Enter** er een en sluit **Esc** de zoekopdracht.
+
+## De labels op de tegels
+
+Een tegel kan een kort label hebben:
+
+- **Gebruik je** — je hebt deze functie al geopend of hebt er al gegevens in (bijvoorbeeld uitgaven of een budget);
+- **Nog niet geprobeerd** — je hebt haar nog niet gebruikt; het bekijken waard;
+- **Nieuw** — de functie is pas toegevoegd;
+- **Pro** — de functie vraagt het Pro-abonnement. De tegel opent toch, zodat je ziet wat ze doet.
+
+De labels zijn alleen woorden — de app laat nooit zien hoe vaak je iets hebt geopend. Ze worden op je apparaat bepaald: wat je hebt geopend wordt nergens heen gestuurd en wordt gewist als je uitlogt.
+
+## De tegel verbergen
+
+De tegel **Alle functies** is een van je snelle acties. Om hem te verbergen of te verplaatsen, open je **Instellingen → Dashboard-widgets** en pas je daar de snelle acties aan. Het vergrootglas bovenaan de tabbladen blijft.
+
+## Tips
+
+Soms toont een scherm een korte tip als iets daar makkelijker kan. Bijvoorbeeld: het rekeningmenu biedt al je rekeningen samen aan, het totaal op het dashboard herinnert je eraan dat het alleen deze rekening omvat, twee categorieën die op elkaar lijken worden voorgesteld om samen te voegen, één winkel die op meerdere manieren gespeld is wordt voorgesteld als één naam, en nadat je de categorie van een uitgave hebt gewijzigd, biedt de app aan om de andere uitgaven van die winkel ook te verplaatsen.
+
+Meer tips verschijnen als: je je eerste boeking op een andere rekening invoert (je rekeningen naast elkaar bekijken), een winkel die je net gebruikte ook in een vergelijkbare categorie staat (de twee samenvoegen), een uitgave op de ene rekening en een inkomen op een andere eruitzien als geld dat tussen je eigen rekeningen is verplaatst (ze als één overboeking vastleggen), een afschrijving elke maand terugkomt (als abonnement volgen), je portemonnee meerdere valuta bevat (een koersmelding instellen), een categorie niet meer gebruikt wordt (samenvoegen met een andere), een rapport één rekening omvat terwijl het ze allemaal kan omvatten, een gedeelde bon meerdere artikelen heeft (per artikel verdelen) en je hetzelfde filter opnieuw gebruikt (bewaren als opgeslagen weergave).
+
+Een tip stelt alleen voor. Tikken opent het juiste scherm om te bevestigen, en er verandert niets tot je daar bevestigt. Tik op **✕** om een tip te verbergen — voor hetzelfde komt hij niet terug.

@@ -750,7 +750,7 @@ Depois do primeiro login, você verá a tela de **Boas-vindas**:
 1. Sua conta **Pessoal** é criada automaticamente
 2. Vá em **Configurações** para personalizar seu perfil, fuso horário e aparência
 3. Adicione sua primeira despesa pelo **Painel** usando os botões de ações rápidas
-4. Configure um orçamento mensal na aba **Orçamento**
+4. Configure um orçamento mensal na aba **Plano** (seção Orçamentos)
 
 ## Visão geral da navegação
 
@@ -760,7 +760,7 @@ O app tem 5 abas principais na parte de baixo da tela:
 |---|---|
 | **Painel** | Visão geral rápida, status do orçamento, ações rápidas |
 | **Transações** | Ver e gerenciar despesas e receitas |
-| **Orçamento** | Criar e acompanhar limites de gastos |
+| **Plano** | Orçamentos, metas, dívidas e parcelamentos, assinaturas e fechamento do mês |
 | **Análises** | Gráficos, insights e análise de gastos |
 | **Chat IA** | Fazer perguntas sobre suas finanças |
 
@@ -811,6 +811,17 @@ Ações disponíveis:
 
 Você pode personalizar essa faixa: vá em **Configurações → Widgets do painel**, abra a seção **Ações rápidas**, ative ou desative qualquer ação e arraste as alças para reordenar. **Receita por voz** e **Escanear fatura** ficam ocultas por padrão — ative-as ali se você registra receitas por voz ou escaneando faturas.
 
+## Para você
+
+Às vezes aparece um cartão **Para você** no topo do painel (no computador, na coluna da direita). Ele sugere um recurso que você ainda não experimentou e que combina com algo que você já faz — por exemplo, se você escaneia notas fiscais, ele pode indicar a verificação de preços da nota.
+
+- Toque no cartão ou em **Experimentar** para abrir o recurso. Depois de abri-lo, o cartão some.
+- Toque em **Agora não** para esconder essa sugestão por um mês.
+- Quando uma sugestão termina, a próxima espera alguns dias, para que o cartão nunca fique insistente.
+- Quando nada se aplica, não há cartão.
+
+A sugestão é calculada no seu dispositivo a partir dos seus próprios dados; nada é enviado para lugar nenhum. Para desligá-la, vá em **Configurações → Widgets do painel** e desative **Para você**.
+
 ## Pontuação de saúde financeira
 
 O widget **Pontuação de saúde financeira** mostra uma única pontuação de 0 a 100 que resume a saúde das suas finanças no mês corrente:
@@ -848,7 +859,7 @@ Toque neste cartão para abrir a tela completa de **Conquistas**, com todas as m
 - Mostra seus gastos atuais em relação ao orçamento mensal (por exemplo, **2 846,83 zl de 20 000,00 zl**)
 - Barra de progresso por cores: verde (sob controle), amarelo (perto do limite), vermelho/laranja (quase no limite ou acima do orçamento)
 - Mostra a **porcentagem usada** (por exemplo, 86% usado)
-- Toque no cartão para ir para a aba **Orçamento** e ver os detalhes
+- Toque no cartão para ir para a aba **Plano** e ver os detalhes
 
 > **Observação:** Se nenhum orçamento mensal estiver definido, você verá uma dica para criar um.
 
@@ -929,6 +940,19 @@ Toque em **Toque para ver os detalhes** para abrir a tela completa do Calendári
 ## Puxar para atualizar
 
 Puxe para baixo em qualquer ponto do Painel para atualizar todos os dados e sincronizar com o servidor.
+
+## Sua primeira semana
+
+Nos seus primeiros sete dias, a tela inicial mostra um card curto, **Sua primeira semana**, com o essencial, cada um a um toque:
+
+- Adicione sua primeira despesa
+- Escaneie um recibo
+- Registre uma receita
+- Defina o saldo da carteira
+- Defina um orçamento
+- Defina uma meta de economia
+
+Cada linha se marca sozinha quando esses dados realmente existem no app — não há nada para marcar à mão. Uma linha marcada continua marcada. Toque em uma linha ainda aberta para ir direto à tela dela. O card some quando tudo está feito (com uma breve linha de «tudo pronto»), depois dos sete dias ou quando você toca em **Ocultar** (✕). Ele não aparece para quem só visualiza uma conta compartilhada e, enquanto está na tela, a sugestão «Para você» espera.
 
 ## Perguntas frequentes
 
@@ -1180,6 +1204,10 @@ Quando você registra uma despesa no exterior e o acesso à localização já es
 ### Repetir uma despesa
 
 Abra uma despesa e toque no ícone **Repetir** para criar uma cópia com a data de hoje (valor, categoria, estabelecimento, tags). Ela abre para edição rápida. Recibos, itens e divisões não são copiados.
+
+## Exportar recibos em ZIP
+
+Na tela **Recibos**, defina os filtros (período, loja, categoria, valor) e toque em **Exportar ZIP**. Você recebe um arquivo com as imagens e PDFs dos recibos e um `index.csv` com data, loja, valor, categoria e nome do arquivo, útil para o contador ou um pedido de reembolso. Até 100 recibos (100 MB) por exportação; restrinja os filtros para o restante. Os recibos com criptografia de ponta a ponta não são incluídos.
 
 ## Entrada por voz e escaneamento de recibos
 URL: https://ai-budget.pl/help/br/voice-and-receipt/
@@ -1486,9 +1514,23 @@ URL: https://ai-budget.pl/help/br/budgets/
 Os orçamentos ajudam você a controlar os gastos definindo limites para períodos específicos. O app compara suas despesas com esses limites e avisa quando você está chegando perto do orçamento ou passando dele.
 
 
+## A aba Plano
+
+A terceira aba na parte de baixo da tela é o **Plano**. Ele reúne tudo o que você planeja em seções curtas, cada uma com um **+** para adicionar algo e **Ver tudo** para abrir a lista completa:
+
+- **Orçamentos** — seus orçamentos num relance; **Ver tudo** abre **Todos os orçamentos**, a lista descrita mais abaixo
+- **Metas** — suas metas de economia
+- **Dívidas e parcelamentos** — o que você deve e o que devem a você, com o próximo pagamento
+- **Assinaturas** — suas cobranças recorrentes e as próximas renovações
+- **Lista de desejos** — coisas que você quer comprar mais tarde
+- **Fechar o mês** — revise o mês e se prepare para o próximo
+- **Ferramentas** — as demais ferramentas de planejamento
+
+Uma seção ainda vazia convida você a adicionar o primeiro item. Se uma seção não puder ser carregada, toque nela para tentar de novo. Se você tem apenas acesso de leitura a uma conta, os botões **+** ficam ocultos. No computador, as seções são exibidas como um quadro.
+
 ## Lista de orçamentos
 
-A aba **Orçamento** mostra todos os seus orçamentos ativos:
+A tela **Todos os orçamentos** (**Plano → Orçamentos → Ver tudo**) mostra todos os seus orçamentos ativos:
 
 - **Nome do orçamento** e período (Diário, Semanal, Mensal, Anual, Personalizado)
 - **Barra de progresso** — indicador visual dos gastos em relação ao limite
@@ -1504,7 +1546,7 @@ A aba **Orçamento** mostra todos os seus orçamentos ativos:
 
 ### Passo a passo
 
-1. Toque em **Criar orçamento** na aba Orçamento (ou no botão **+**)
+1. Toque em **Criar orçamento** em **Todos os orçamentos** (ou no botão **+**, ou no **+** da seção Orçamentos da aba Plano)
 2. Digite o **Nome do orçamento** (por exemplo, “Mercado mensal”) — é opcional: se ficar em branco, o orçamento recebe o nome da categoria ou do período (“Orçamento mensal”)
 3. Selecione a **Moeda**
 4. Escolha o **Tipo de orçamento**:
@@ -1731,7 +1773,7 @@ Cada cartão de insight tem um nível de gravidade: crítico (vermelho), aviso (
 ### Gastos por dia da semana (gráfico semanal)
 
 - Análise de padrões que mostra em quais dias você gasta mais
-- Insight: “Dia em que você mais gasta: sábado”
+- As barras mostram a média por dia (um mês com cinco sábados não distorce); insight: “Sábado: 31% dos gastos”
 
 ### Por estabelecimento
 
@@ -1741,6 +1783,10 @@ Cada cartão de insight tem um nível de gravidade: crítico (vermelho), aviso (
 - Nomes que só mudam em letras maiúsculas ou espaços (*Lidl*, *LIDL*) contam como um só estabelecimento; abaixo de cada nome você vê quantas compras fez ali e o valor médio por compra
 
 Se a mesma loja aparecer com vários nomes, abra **Configurações → Estabelecimentos** para organizá-los: toque em **Selecionar**, marque as variações e use **Mesclar** para uni-las em um só nome. O app também sugere grupos prováveis (por exemplo, várias entradas *Biedronka*) que você pode mesclar com um só toque — assim elas contam como um único estabelecimento nesses gráficos.
+
+### Hábitos
+
+Lojas onde você compra com frequência pequenos valores (pelo menos 12 compras nos últimos 90 dias, em pelo menos 6 semanas). Você vê as visitas, a compra média, o custo mensal e um valor anual. O valor anual é só uma projeção nesse ritmo, não uma previsão nem um julgamento.
 
 ### Por membro
 
@@ -2112,6 +2158,10 @@ No Telegram, WhatsApp e Slack, quando as suas palavras servem para várias coisa
 
 **Free e Pro:** o Free cobre gastos por categoria (ou uma categoria) desta semana ou deste mês. Todo o resto - projetos, tags, lojas, palavras, receitas, outros períodos, divisão por loja ou ao longo do tempo - é Pro. Você pode pedir até 10 gráficos a cada 10 minutos.
 
+## Perguntas fixadas
+
+Toque e segure uma das suas mensagens e escolha **Fixar pergunta**. As perguntas fixadas aparecem como chips acima do campo de texto (e na lista de conversas no desktop). Toque em um chip para perguntar de novo com dados atuais; toque e segure para desafixar. Você pode fixar até 8 perguntas.
+
 ## História dos gastos
 URL: https://ai-budget.pl/help/br/spending-story/
 
@@ -2387,7 +2437,7 @@ O recurso Carteira permite acompanhar seus saldos reais em cada moeda suportada.
 Acesse a Carteira por:
 - **Painel** — toque em **Ver tudo** ao lado da seção Saldos da carteira
 - **Painel** — toque no botão de ação rápida **Transferências** para acessar as transferências rapidamente
-- **Configurações** — vá em Carteira > **Saldos**
+- **Menu da conta** — escolha **Carteira**
 
 Para cada moeda, você verá:
 
@@ -2426,7 +2476,7 @@ No topo da tela Carteira, o cartão **Histórico do saldo** mostra, em um gráfi
 
 Defina o saldo de partida de cada moeda:
 
-1. Vá em **Configurações** > **Carteira** > **Definir saldo**
+1. Vá no menu da conta > **Carteira** > **Definir saldo**
 2. Selecione a **Moeda** (USD, EUR, PLN, GBP, UAH, RUB ou BYN)
 3. Digite o **Valor** — seu saldo real atual nessa moeda
 4. Toque em **Salvar**
@@ -2442,7 +2492,7 @@ Faça câmbio entre as carteiras das suas moedas:
 
 ### Passo a passo
 
-1. Toque em **Câmbio** nas ações rápidas do Painel, ou vá em **Configurações** > **Carteira**
+1. Toque em **Câmbio** nas ações rápidas do Painel, ou vá no menu da conta > **Carteira**
 2. Selecione a moeda **De** (por exemplo, USD) — toque em um botão de moeda para selecioná-la
 3. Selecione a moeda **Para** (por exemplo, EUR) — toque em um botão de moeda para selecioná-la
 4. Digite o valor no campo “De” ou no campo “Para” — o outro é calculado automaticamente
@@ -2513,7 +2563,7 @@ As transferências entre contas permitem mover dinheiro entre contas diferentes 
 
 ### Passo a passo
 
-1. Vá em **Configurações** > **Carteira** > **Transferência**
+1. Vá no menu da conta > **Carteira** > **Transferência**
 2. Selecione **Da conta** (a conta de origem) — cada botão de conta mostra o saldo atual
 3. Selecione **Para a conta** (a conta de destino)
 4. Escolha a **Moeda**
@@ -2601,7 +2651,7 @@ Em uma conta compartilhada, todos os membros veem as transferências que envolve
 
 Se a carteira se distanciou do dinheiro que você realmente tem — pequenas compras que você nunca registrou —, não é preciso sair caçando cada uma:
 
-1. Vá em **Configurações** > **Carteira** e toque em **Corrigir** no cartão da moeda
+1. Vá no menu da conta > **Carteira** e toque em **Corrigir** no cartão da moeda
 2. Digite o **saldo real** — o app mostra a diferença
 3. Toque em **Salvar correção**
 
@@ -2630,20 +2680,20 @@ URL: https://ai-budget.pl/help/br/settings/
 
 Para abrir as Configurações, toque no **ícone de engrenagem** no canto superior direito de qualquer tela.
 
-As Configurações são organizadas em categorias. Toque em uma categoria para abrir a tela correspondente:
+As Configurações estão agrupadas em seções com título. Toque em uma linha para abrir a tela correspondente:
 
-| Categoria | O que tem lá |
+| Seção | O que tem lá |
 |---|---|
-| **Perfil e conta** | Nome, e-mail, fuso horário, moeda |
-| **Gerenciar plano** | Plano atual, uso, opções de upgrade |
-| **Aparência e idioma** | Tema, idioma |
-| **Preferências de IA** | Estilo de resposta, escolha do modelo |
-| **Widgets do Painel** | Mostrar ou ocultar os widgets da tela inicial |
-| **Notificações e integrações** | Alertas push, bot do Telegram |
-| **Segurança e criptografia** | Configuração da criptografia de ponta a ponta |
-| **Carteira** | Saldos, dívidas, saldo inicial |
-| **Dados e relatórios** | Sincronização, relatórios por e-mail, backup e restauração |
-| **Sobre** | Versão, ajuda, suporte, informações legais |
+| **Conta** | Perfil, contas, seu plano, segurança e criptografia |
+| **Personalizar** | Aparência e idioma, widgets do Painel e ações rápidas, notificações, preferências de IA |
+| **Registro e conexões** | Importar transações, bots de chat, recibos por e-mail, apps conectados |
+| **Dados** | Dados de referência (categorias, estabelecimentos, produtos, tags, projetos e mais), relatórios, sincronização e backups |
+| **Ajuda** | Ajuda, Escrever para o desenvolvedor, Novidades, Sobre |
+| **Compartilhar** | Convidar amigos, Compartilhar o AI Budget |
+
+Algumas linhas só aparecem quando o recurso está disponível para a sua conta (por exemplo, recibos por e-mail ou apps conectados). Em um computador (o app web em uma tela larga), as mesmas seções aparecem na coluna da esquerda e as telas de dados de referência ficam listadas diretamente em **Dados**.
+
+> **Dica:** A linha **Ajuda** abre a central de ajuda diretamente — você não precisa mais passar por Sobre.
 
 ## Perfil e conta
 
@@ -3672,6 +3722,19 @@ Cada dívida mostra:
 
 Toque em um cartão de dívida para ver todos os detalhes da despesa ou receita, onde você pode registrar pagamentos.
 
+## Parcelamentos (BNPL)
+
+Uma compra paga em parcelas — Klarna, PayPo, parcelamento sem juros na loja — pode ser acompanhada como **parcelamento**. O cartão **Parcelamentos** fica na tela Dívidas e empréstimos, abaixo dos cartões de resumo.
+
+1. Toque em **Adicionar parcelamento** no cartão (ou **+** → **Parcelamento**)
+2. Informe a loja ou nome, o valor total, a moeda e o número de parcelas
+3. Escolha a frequência (a cada N meses ou semanas) e a data da primeira parcela
+4. Se quiser, escolha uma categoria e toque em **Criar parcelamento**
+
+Ao criar, nada é registrado. Cada linha mostra quantas parcelas foram pagas, o valor e a data da próxima e quanto falta; o topo do cartão mostra o que vence nos próximos 30 dias.
+
+Abra um parcelamento para ver todas as parcelas. **Pagar a próxima parcela** marca a próxima como paga e a registra como despesa com a data de hoje, na categoria do parcelamento. **Cancelar parcelamento** ignora as parcelas não pagas; as despesas já registradas continuam. Leitores de uma conta compartilhada veem os parcelamentos, mas não podem alterá-los. As parcelas recebem os mesmos lembretes das dívidas — 3 dias antes e no dia seguinte ao vencimento — e tocar no lembrete abre o parcelamento. No computador, o parcelamento e o formulário abrem em uma janela sobre a tela de dívidas.
+
 ## Lembretes por notificação
 
 Quando uma dívida tem vencimento, o app envia notificações automáticas para você não perder o controle:
@@ -4601,6 +4664,18 @@ Se nenhum dos bancos acima servir e o arquivo não tiver um layout de colunas si
 
 Os bancos já listados acima (mBank, PKO BP, Erste, Alior, Revolut, Wise) não são afetados por nada disso — eles são importados exatamente como descrito antes nesta página.
 
+## Transferências entre as suas próprias contas
+
+Quando você transfere dinheiro de uma conta sua para outra (por exemplo, da conta corrente para a poupança) e importa os dois extratos, o mesmo dinheiro apareceria duas vezes — como despesa em uma conta e como receita na outra.
+
+Ao importar o segundo extrato, a prévia mostra a seção **“Parecem transferências entre as suas contas”**. Cada cartão mostra o valor, a linha deste extrato e a transação correspondente já importada na sua outra conta, além do grau de certeza da correspondência.
+
+- Os cartões **Correspondência certa** (mesmo dia, ou uma descrição como “transferência entre contas”) já vêm aceitos; os de **Possível correspondência** aguardam a sua decisão.
+- Toque em **Aceitar** para salvar o par como uma única transferência, ou em **Ignorar** para importar a linha normalmente.
+- As linhas aceitas ficam marcadas na lista como **Será salvo como transferência** e não contam como despesas nem receitas.
+
+Depois da importação, a transferência aparece em **Carteira → Transferências** e substitui a transação correspondente da outra conta. Só são pareados valores na mesma moeda. **Desfazer** essa importação restaura tudo como estava.
+
 ## Importações anteriores e desfazer
 
 A seção **Importações anteriores**, no final de **Configurações → Importar transações**, mostra as últimas 20 importações — origem, data e número de linhas.
@@ -4671,6 +4746,12 @@ As categorias classificam suas despesas e receitas. Cada uma tem um nome e uma c
 - Uma categoria que ainda é usada por despesas, orçamentos ou subcategorias não pode ser excluída — exclua ou reatribua esses itens primeiro
 
 **Dica:** Use cores bem diferentes nas categorias que você quer identificar rapidamente nos gráficos.
+
+### Mesclar categorias
+
+Para juntar duas categorias, abra uma categoria, toque em **Mesclar com outra categoria** e escolha a categoria que vai receber tudo. Transações, subcategorias e limites de orçamento vão para lá (limites do mesmo orçamento são somados). Depois, a categoria mesclada é excluída. Isso não pode ser desfeito e exige conexão com a internet.
+
+Quando não dá para excluir uma categoria porque ela ainda está em uso, a mensagem oferece **Mesclar com outra categoria** como saída. Só proprietários e editores podem mesclar, e apenas categorias do mesmo tipo (despesa com despesa, receita com receita). Categorias padrão não podem ser mescladas em outra, mas outras categorias podem ser mescladas nelas.
 
 ## Estabelecimentos
 
@@ -4746,7 +4827,7 @@ Cada assinatura guarda:
 ## Adicionar uma assinatura
 
 **Manualmente:**
-1. Vá em **Configurações → Assinaturas** (ou toque no link Assinaturas na tela inicial)
+1. Vá em **Plano → Assinaturas** (ou toque no link Assinaturas na tela inicial)
 2. Toque no botão **+**
 3. Preencha o nome, o valor, o ciclo de cobrança e a data da próxima renovação
 4. Toque em **Salvar**
@@ -4787,6 +4868,10 @@ Toque em qualquer assinatura para abrir a tela de edição. Você pode:
 ## Função Visualizador
 
 Se a sua função na conta for **Visualizador**, você pode ver a lista de assinaturas, mas não pode adicionar, editar nem excluir assinaturas.
+
+## Cancelar uma assinatura
+
+Abra uma assinatura e toque em **Cancelar ou gerenciar**. Para serviços populares abre a página de cancelamento do próprio serviço; para os outros, pesquisamos na web como cancelar. Ao voltar, o app pergunta **Você cancelou?** — responda que sim e a assinatura fica inativa.
 
 ## App web
 URL: https://ai-budget.pl/help/br/web-app/
@@ -4840,7 +4925,7 @@ Abaixo de cerca de 1024 pixels de largura — o que inclui a maioria dos tablets
 Em uma janela larga, as Configurações mantêm a lista completa no lado esquerdo, e a opção que você escolher abre ao lado em vez de substituir a página — assim você pode passar entre Perfil e conta, Notificações e integrações, Categorias e as demais sem precisar voltar toda vez.
 
 - A barra de endereço acompanha sua escolha, então você pode **salvar uma página de configurações nos favoritos** ou recarregá-la e voltar para o mesmo lugar.
-- Algumas linhas ainda abrem como página inteira, porque são lugares para trabalhar e não chaves liga/desliga: **Carteira**, **Lista de compras**, **Pedidos de compra**, **Assinaturas** e **Importar transações**.
+- Algumas linhas ainda abrem como página inteira, porque são lugares para trabalhar e não chaves liga/desliga: **Carteira**, **Lista de compras**, **Pedidos de compra** e **Importar transações**.
 - Abrir uma conta em Gerenciar contas, ou um projeto em Projetos, também abre uma página inteira — com seus próprios botões de editar e excluir na barra de título, e uma seta de voltar que leva você de volta à lista com a mesma linha ainda destacada.
 - **Sair** fica na própria página de Configurações, sem nada selecionado; a engrenagem na barra superior leva você de volta para lá.
 
@@ -4854,7 +4939,7 @@ O painel usa o espaço extra para colocar na sua frente o que precisa da sua ate
 - Os **atalhos que você mais usa** ficam nessa coluna estreita: registrar um câmbio, mover dinheiro entre contas, o conversor, suas assinaturas, a lista de compras e os pedidos de compra. Os três primeiros abrem sobre o painel; os demais são telas próprias. Quais atalhos aparecem, e em que ordem, vem da mesma lista **Ações rápidas** em Configurações → Widgets que o seu celular usa — desative um lá e ele some daqui também.
 - **Tudo o que você adiciona abre sobre o painel** — uma despesa, um saldo inicial, um orçamento — para você continuar na tela que estava lendo.
 - O **sino** abre seus alertas e convites em um painel, em vez de uma página separada.
-- Uma **conta recém-criada** vê uma pequena lista de passos de configuração em vez de uma tela cheia de cards vazios: escanear um recibo, digitar um à mão ou definir um saldo inicial.
+- Uma **conta recém-criada** vê o card **Sua primeira semana** na coluna estreita — e, em um painel vazio, como uma faixa de seis passos com um ✕ — em vez de uma simples lista de passos de configuração. Cada passo abre seu formulário sobre o painel.
 
 ## O chat em uma tela larga
 
@@ -4995,6 +5080,19 @@ Respostas possíveis:
 - **Sim, mas atrasa uma meta** — dá para pagar, mas sua meta de economia “X” atrasa cerca de N dias.
 - **Espere o dia do pagamento** — dá para pagar depois que a próxima receita esperada entrar (a data sugerida é exibida).
 
+## Lista de desejos com tempo de espera
+
+Quer alguma coisa mas não tem certeza? Coloque na **Lista de desejos** e dê um tempo antes de comprar. Ela abre na aba **Análises**, na fileira de ferramentas ao lado do Simulador de cenários.
+
+1. Toque em **Adicionar desejo** e digite o que você quer, o preço e a moeda.
+2. Escolha uma espera: **24 horas**, **7 dias**, **30 dias** ou **Personalizada** (1–365 dias) e toque em **Começar a espera**.
+3. Enquanto espera, o item mostra o tempo que falta e uma observação neutra do cálculo Livre para gastar — por exemplo "Cabe no que você pode gastar hoje com segurança" ou "É mais do que sobra neste mês". A observação só informa; a decisão é sua.
+4. Quando a espera acaba, você recebe uma notificação e o item vai para **Pronto para decidir**. Toque em **Comprar** para abrir o formulário de despesa de sempre já preenchido (nada é registrado até você salvar), ou em **Desistir** se não quiser mais.
+
+**Economizado esperando** soma os preços das coisas de que você desistiu, separado por moeda. É uma estimativa — talvez você nunca as comprasse — e não dinheiro que foi realmente movido. **Excluir** remove um desejo sem contar.
+
+A lista de desejos é pessoal: numa conta compartilhada os outros membros não veem seus desejos. Leitores não podem adicionar nem alterar desejos.
+
 ## Captura automática no Android
 
 No Android, o app pode criar automaticamente uma despesa a partir das notificações push do seu banco — assim você nunca perde uma transação, mesmo quando não está usando o app.
@@ -5043,20 +5141,20 @@ Os pedidos de compra permitem que qualquer membro da conta proponha uma compra p
 
 ## Criando um pedido
 
-1. Acesse **Configurações → Pedidos de compra**.
+1. Abra a aba **Plano** e acesse a seção **Pedidos de compra** (apenas em contas compartilhadas).
 2. Toque no botão **+**.
 3. Preencha o título e o valor (obrigatórios). Se quiser, adicione uma categoria, um estabelecimento, uma descrição, uma foto e um prazo.
 4. Toque em **Salvar** — todos os outros membros da conta recebem uma notificação e podem votar.
 
 ## Votação
 
-Abra o pedido em **Configurações → Pedidos de compra** ou pela notificação push. Toque em **Aprovar**, **Rejeitar** ou **Abster-se**. Você pode mudar seu voto a qualquer momento enquanto o pedido estiver pendente.
+Abra o pedido em **Plano → Pedidos de compra** ou pela notificação push. Toque em **Aprovar**, **Rejeitar** ou **Abster-se**. Você pode mudar seu voto a qualquer momento enquanto o pedido estiver pendente.
 
 Membros no Telegram e no WhatsApp podem votar direto na mensagem do bot, usando os botões embutidos.
 
 ## Regras de aprovação
 
-O proprietário da conta pode definir a regra de aprovação em **Configurações → Pedidos de compra → Regra de aprovação**:
+O proprietário da conta pode definir a regra de aprovação em **Plano → Pedidos de compra → Regra de aprovação**:
 
 - **Maioria dos votos** (padrão) — mais da metade de todos os membros precisa aprovar.
 - **Todos precisam concordar** — todos os membros precisam aprovar; uma única rejeição encerra o pedido.
@@ -5121,6 +5219,16 @@ Todos os membros (inclusive visualizadores) podem reagir.
 - **Cartão agrupado (várias no mesmo dia)** — toque em **Mostrar detalhes** para expandir a lista e depois toque em uma linha para abri-la.
 - **Cartão de pedido de compra** — toque para abrir a tela de detalhes do pedido de compra.
 
+## Comentários em uma transação
+
+Pergunte "o que foi isso?" na própria transação em vez de em outra conversa. Abra uma despesa ou receita de uma conta compartilhada ou de viagem e toque em **Comentários** para ler a conversa e responder. No computador, a conversa fica no fim da janela da transação.
+
+- Todos os membros podem comentar, inclusive os leitores. Você só pode excluir os seus próprios comentários.
+- Uma transação com comentários mostra um balão com o número na lista.
+- Quando alguém comenta uma transação que você adicionou, você recebe uma notificação (em *Atividade em contas compartilhadas* nas configurações de notificações); tocar nela abre a transação com a conversa.
+- Os comentários não estão disponíveis em contas pessoais nem em contas com criptografia de ponta a ponta: o servidor não consegue criptografar um comentário.
+- Uma transação adicionada offline pode ser comentada depois de sincronizada.
+
 ## Privacidade
 
 O feed mostra a atividade de todos os membros da conta compartilhada. Na v1, não há opção para esconder transações individuais do feed.
@@ -5135,6 +5243,8 @@ URL: https://ai-budget.pl/help/br/group-trip-wallet/
 ## Criando uma viagem
 
 Toque em **Criar conta** e escolha **Viagem**. Dê um nome, escolha uma data de término e a moeda em que você vai gastar mais. Convide seus companheiros de viagem do mesmo jeito que convidaria qualquer pessoa para uma conta compartilhada — compartilhe o link ou o código de convite.
+
+Se você já tem viagens concluídas, um cartão abaixo do número de viajantes sugere um orçamento para a nova: a mediana do custo diário por pessoa das suas viagens anteriores, vezes a duração e o número de pessoas, com divisão por categorias. É uma estimativa, não uma promessa. Deixe marcado e a viagem é criada com esse orçamento, que você pode editar a qualquer momento.
 
 ## Dividindo uma despesa
 
@@ -5172,6 +5282,10 @@ Só o proprietário da viagem pode arquivá-la, na tela da conta de viagem.
 ## Notificações
 
 Você recebe um lembrete quando uma viagem termina e chega a hora de acertar as contas. Você pode desativá-lo em **Configurações → Notificações**.
+
+## Resumo da viagem
+
+Quando uma viagem termina, abra **Acertar contas** e toque em **Compartilhar resumo da viagem**. Você recebe uma imagem com o total gasto, o custo por pessoa e por dia, o dia mais caro e as principais categorias. Mostra apenas totais do grupo, nunca o que cada pessoa gastou.
 
 ## Índice de inflação pessoal
 URL: https://ai-budget.pl/help/br/personal-inflation-index/
@@ -5319,7 +5433,7 @@ A Lista de compras inteligente é uma lista de tarefas compartilhada da sua cont
 
 ## Onde encontrar
 
-Abra a **Lista de compras** pelas ações rápidas da tela inicial ou acesse **Configurações → Lista de compras**. Em uma conta compartilhada, todo mundo vê e edita a mesma lista.
+Abra a **Lista de compras** pelas ações rápidas da tela inicial ou abra a seção **Lista de compras** na aba **Plano**. Em uma conta compartilhada, todo mundo vê e edita a mesma lista.
 
 ## Criando e trocando de lista
 
@@ -5837,7 +5951,7 @@ O dinheiro do grupo fica separado das suas finanças: nada do que está em um gr
 
 Toque em **Grupos** nas ações rápidas da tela inicial. Você verá seus grupos e seu saldo em cada um, além de **Novo grupo** e **Entrar com link**.
 
-No computador (uma janela do navegador com mais de cerca de 1000 pixels de largura), **Grupos** também aparece nos atalhos à direita da tela inicial e em **Configurações**. Seus grupos aparecem em uma tabela, e criar um grupo, adicionar uma despesa, acertar as contas e a lista de membros abrem em uma janela sobre a página.
+No computador (uma janela do navegador com mais de cerca de 1000 pixels de largura), **Grupos** também aparece nos atalhos à direita da tela inicial e na seção **Grupos** da aba **Plano**. Seus grupos aparecem em uma tabela, e criar um grupo, adicionar uma despesa, acertar as contas e a lista de membros abrem em uma janela sobre a página.
 
 ## Criando um grupo
 
@@ -6150,3 +6264,64 @@ Os nomes dos pets e as datas de cuidados não são criptografados, nem em uma co
 ## Quem pode mudar o quê
 
 Proprietários e editores podem adicionar pets, atribuir custos e removê-los. Leitores veem os pets e os custos deles, mas não podem mudar nada.
+
+## Todos os recursos — encontre tudo o que o app faz
+URL: https://ai-budget.pl/help/br/all-features/
+
+> Uma só tela reúne tudo o que o app faz, agrupado pelo que você quer resolver, e uma só busca encontra recursos, configurações e artigos de ajuda. Se nada servir, você pode perguntar ao assistente direto da busca.
+
+## Onde encontrar
+
+No celular há três entradas:
+
+- a **lupa** no topo de cada aba, ao lado do sino — abre a busca já com o teclado aberto;
+- o botão **Todos os recursos** nas **Ações rápidas** do **Painel**;
+- **Ver todos os recursos** na tela **Ajuda** (**Configurações → Ajuda**).
+
+No computador (uma janela do navegador com mais de uns 1000 pixels de largura):
+
+- clique no campo **Buscar recursos, configurações, ajuda** na barra superior;
+- ou aperte **Ctrl+K** (**⌘K** no Mac) em qualquer tela — mesmo enquanto digita em um campo.
+
+## O catálogo
+
+Com a busca vazia, a tela mostra todos os recursos em grupos: **Registrar**, **Planejar**, **Dinheiro**, **Análises**, **Preços** e **Juntos**. Cada item tem uma descrição de uma linha; toque nele para abrir o recurso. Um recurso sem tela própria abre o seu artigo de ajuda.
+
+Você só vê o que pode usar agora. Por exemplo, o feed da família e os pedidos de compra aparecem em uma conta compartilhada, os investimentos em uma conta de investimento, e os recursos que gravam dados ficam ocultos para um observador.
+
+## Buscar
+
+Digite do seu jeito — um nome, um sinônimo ou o que você quer fazer. A busca procura em três lugares ao mesmo tempo:
+
+- **Recursos** — os recursos do app, por nome, descrição e palavras do dia a dia;
+- **Configurações** — as telas de configurações, incluindo o que tem dentro delas (por exemplo, "modo escuro" encontra a aparência);
+- **Ajuda** — os artigos desta central de ajuda.
+
+A busca funciona sem internet e no idioma configurado no app.
+
+Se nada servir, toque em **Perguntar ao assistente: "…"** no fim dos resultados. Uma nova conversa abre no **Chat IA** com o seu texto já digitado — leia, mude se quiser e envie você mesmo. Nada é enviado antes disso.
+
+No computador, **↑** e **↓** percorrem os resultados, **Enter** abre um e **Esc** fecha a busca.
+
+## As etiquetas
+
+Cada recurso pode ter uma etiqueta curta:
+
+- **Você usa isto** — você já abriu este recurso ou já tem dados nele (por exemplo, despesas ou um orçamento);
+- **Ainda não testado** — você ainda não usou; vale dar uma olhada;
+- **Novo** — o recurso foi adicionado há pouco tempo;
+- **Pro** — o recurso precisa do plano Pro. Abre mesmo assim, para você ver o que ele faz.
+
+As etiquetas são só palavras — o app nunca mostra quantas vezes você abriu alguma coisa. Elas são calculadas no seu dispositivo: o que você abriu não é enviado para lugar nenhum e é apagado quando você sai da conta.
+
+## Ocultar o botão
+
+O botão **Todos os recursos** é uma das suas ações rápidas. Para ocultar ou mudar de lugar, abra **Configurações → Widgets do Painel** e altere as ações rápidas ali. A lupa no topo das abas continua lá.
+
+## Sugestões
+
+Às vezes uma tela mostra uma sugestão curta quando algo ali pode ser feito de um jeito mais simples. Por exemplo: o menu de contas oferece todas as contas juntas, o total do painel lembra que ele inclui só esta conta, duas categorias parecidas são sugeridas para mesclar, uma loja escrita de vários jeitos é sugerida como um nome só e, depois que você muda a categoria de uma despesa, o app oferece mover também as outras despesas dessa loja.
+
+Aparecem mais sugestões quando: você registra o primeiro lançamento em outra conta (ver as contas lado a lado), uma loja que você acabou de usar também aparece em uma categoria parecida (mesclar as duas), uma despesa em uma conta e uma receita em outra parecem dinheiro movido entre as suas próprias contas (registrar como uma transferência), uma cobrança se repete todo mês (acompanhar como assinatura), a carteira tem várias moedas (criar um alerta de câmbio), uma categoria não é mais usada (mesclar com outra), um relatório cobre uma conta só quando pode cobrir todas, um cupom compartilhado tem vários itens (dividir por item) e você usa o mesmo filtro de novo (salvar como visão).
+
+Uma sugestão só propõe. Ao tocar nela abre a tela certa para confirmar, e nada muda até você confirmar lá. Toque em **✕** para ocultar uma sugestão — ela não volta para a mesma coisa.

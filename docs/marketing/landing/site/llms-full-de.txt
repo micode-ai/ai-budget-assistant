@@ -4094,7 +4094,7 @@ Nach deiner ersten Anmeldung siehst du den **Willkommen**-Bildschirm:
 1. Dein **Personlich**-Konto wird automatisch erstellt
 2. Gehe zu **Einstellungen**, um dein Profil, die Zeitzone und das Erscheinungsbild anzupassen
 3. Fuge deine erste Ausgabe von der **Ubersicht** uber die Schnellaktions-Schaltflachen hinzu
-4. Richte ein monatliches Budget im **Budgets**-Tab ein
+4. Richte ein monatliches Budget im **Plan**-Tab ein (Bereich Budgets)
 
 ## Navigationsuberblick
 
@@ -4104,7 +4104,7 @@ Die App hat 5 Haupttabs am unteren Bildschirmrand:
 |---|---|
 | **Ubersicht** | Schnelluberblick, Budgetstatus, Schnellaktionen |
 | **Transaktionen** | Ausgaben und Einkommen anzeigen und verwalten |
-| **Budgets** | Ausgabenlimits erstellen und verfolgen |
+| **Plan** | Budgets, Sparziele, Schulden, Abos, Wunschliste und Monatsabschluss |
 | **Analysen** | Diagramme, Einblicke und Ausgabenanalyse |
 | **KI-Chat** | Fragen zu deinen Finanzen stellen |
 
@@ -4155,6 +4155,17 @@ Verfügbare Aktionen:
 
 Du kannst diese Leiste anpassen: Gehe zu **Einstellungen → Dashboard-Widgets**, öffne den Bereich **Schnellaktionen**, aktiviere oder deaktiviere beliebige Aktionen und ziehe die Griffe, um sie neu anzuordnen. **Einnahme per Sprache** und **Rechnung scannen** sind standardmäßig ausgeblendet — aktiviere sie dort, wenn du Einnahmen per Sprache oder Rechnungsscan erfasst.
 
+## Für dich
+
+Manchmal erscheint oben im Dashboard (am Desktop in der rechten Spalte) eine Karte **Für dich**. Sie schlägt eine Funktion vor, die du noch nicht ausprobiert hast und die zu etwas passt, das du schon tust — wenn du zum Beispiel Belege scannst, kann sie dich auf den Belegpreis-Check hinweisen.
+
+- Tippe auf die Karte oder auf **Ausprobieren**, um die Funktion zu öffnen. Sobald du sie geöffnet hast, verschwindet die Karte.
+- Tippe auf **Nicht jetzt**, um diesen Vorschlag für einen Monat auszublenden.
+- Nach einem Vorschlag wartet der nächste ein paar Tage, damit die Karte nicht drängelt.
+- Wenn nichts passt, gibt es keine Karte.
+
+Der Vorschlag wird auf deinem Gerät aus deinen eigenen Daten ermittelt; nichts davon wird irgendwohin gesendet. Zum Abschalten öffne **Einstellungen → Dashboard-Widgets** und schalte **Für dich** aus.
+
 ## Finanzielle Gesundheit
 
 Das Widget **Finanzielle Gesundheit** zeigt eine einzelne Punktzahl von 0–100, die Ihre finanzielle Gesundheit im aktuellen Monat zusammenfasst:
@@ -4192,7 +4203,7 @@ Tippe auf das Widget, um den vollstandigen **Erfolge**-Bildschirm zu offnen, wo 
 - Zeigt deine aktuellen Ausgaben im Verhaltnis zu deinem Monatsbudget (z.B. **2 846,83 zl von 20 000,00 zl**)
 - Farbcodierter Fortschrittsbalken: grun (unter Kontrolle), gelb (Limit nahert sich), rot/orange (nahe am oder uber dem Budget)
 - Zeigt den **verbrauchten Prozentsatz** an (z.B. 86% verbraucht)
-- Tippe auf die Karte, um zum **Budgets**-Tab zu navigieren
+- Tippe auf die Karte, um zum **Plan**-Tab zu navigieren
 
 > **Hinweis:** Wenn kein Monatsbudget festgelegt ist, siehst du einen Hinweis, eines zu erstellen.
 
@@ -4273,6 +4284,19 @@ Tippen Sie auf **Tippen für Details**, um den vollständigen Kalenderbildschirm
 ## Zum Aktualisieren ziehen
 
 Ziehe auf der Ubersicht nach unten, um alle Daten zu aktualisieren und mit dem Server zu synchronisieren.
+
+## Deine erste Woche
+
+In den ersten sieben Tagen zeigt die Startseite eine kurze Karte **Deine erste Woche** mit den Grundlagen, jeweils mit einem Tipp erreichbar:
+
+- Erste Ausgabe erfassen
+- Beleg scannen
+- Einnahme erfassen
+- Kontostand der Wallet festlegen
+- Budget festlegen
+- Sparziel festlegen
+
+Jede Zeile hakt sich selbst ab, sobald diese Daten wirklich in der App liegen – du musst nichts von Hand abhaken. Eine abgehakte Zeile bleibt abgehakt. Tippe auf eine offene Zeile, um direkt zum passenden Bildschirm zu gelangen. Die Karte verschwindet, wenn alles erledigt ist (mit einer kurzen Zeile „alles erledigt“), nach den sieben Tagen oder wenn du auf **Ausblenden** (✕) tippst. Betrachtern eines gemeinsamen Kontos wird sie nicht angezeigt, und solange sie sichtbar ist, pausiert der Vorschlag „Für dich“.
 
 ## FAQ
 
@@ -4524,6 +4548,10 @@ Wenn du im Ausland eine Ausgabe erfasst und der Standortzugriff bereits erlaubt 
 ### Ausgabe wiederholen
 
 Öffne eine Ausgabe und tippe auf das Symbol **Wiederholen**, um eine Kopie mit heutigem Datum zu erstellen (Betrag, Kategorie, Händler, Tags). Sie öffnet sich zur schnellen Bearbeitung. Belege, Positionen und Aufteilungen werden nicht kopiert.
+
+## Belege als ZIP exportieren
+
+Stelle im Bildschirm **Belege** die Filter ein (Zeitraum, Geschäft, Kategorie, Betrag) und tippe auf **ZIP exportieren**. Du erhältst eine Datei mit den Beleg-Bildern und PDFs sowie einer `index.csv` mit Datum, Geschäft, Betrag, Kategorie und Dateiname – praktisch für den Steuerberater oder eine Erstattung. Bis zu 100 Belege (100 MB) pro Export; für den Rest die Filter enger setzen. Ende-zu-Ende-verschlüsselte Belege sind nicht enthalten.
 
 ## Spracheingabe & Beleg scannen
 URL: https://ai-budget.pl/help/de/voice-and-receipt/
@@ -4829,9 +4857,23 @@ URL: https://ai-budget.pl/help/de/budgets/
 Budgets helfen dir, deine Ausgaben zu kontrollieren, indem du Limits für bestimmte Zeiträume festlegst. Die App verfolgt deine Ausgaben im Verhältnis zu diesen Limits und benachrichtigt dich, wenn du dein Budget annäherst oder überschreitest.
 
 
+## Der Plan-Tab
+
+Der dritte Tab am unteren Bildschirmrand heißt **Plan**. Er bündelt alles, womit du planst, in kurzen Bereichen – jeder mit einem **+** zum Hinzufügen und **Alle anzeigen** für die vollständige Liste:
+
+- **Budgets** – deine Budgets auf einen Blick; **Alle anzeigen** öffnet **Alle Budgets**, die unten beschriebene Liste
+- **Sparziele** – deine Sparziele
+- **Schulden & Raten** – was du schuldest und was dir geschuldet wird, mit der nächsten Zahlung
+- **Abos** – deine wiederkehrenden Zahlungen und ihre nächsten Verlängerungen
+- **Wunschliste** – Dinge, die du später kaufen möchtest
+- **Monat abschließen** – den Monat überprüfen und den nächsten vorbereiten
+- **Werkzeuge** – die übrigen Planungswerkzeuge
+
+Ein Bereich ohne Einträge lädt dich ein, den ersten hinzuzufügen. Lässt sich ein Bereich nicht laden, tippe darauf, um es erneut zu versuchen. Wenn du für ein Konto nur Leserechte hast, sind die **+**-Schaltflächen ausgeblendet. Am Computer werden die Bereiche als Board angeordnet.
+
 ## Budgetliste
 
-Der **Budgets**-Tab zeigt alle deine aktiven Budgets:
+**Alle Budgets** (**Plan → Budgets → Alle anzeigen**) zeigt alle deine aktiven Budgets:
 
 - **Budgetname** und Zeitraum (Täglich, Wöchentlich, Monatlich, Jährlich, Benutzerdefiniert)
 - **Fortschrittsbalken** — visuelle Anzeige der Ausgaben im Verhältnis zum Limit
@@ -4847,7 +4889,7 @@ Der **Budgets**-Tab zeigt alle deine aktiven Budgets:
 
 ### Schritt für Schritt
 
-1. Tippe auf **Budget erstellen** im Budgets-Tab (oder die **+**-Schaltfläche)
+1. Tippe auf **Budget erstellen** unter **Alle Budgets** (oder die **+**-Schaltfläche, oder das **+** im Bereich Budgets des Plan-Tabs)
 2. Gib einen **Budgetnamen** ein (z.B. "Monatliche Lebensmittel") — optional: Bleibt das Feld leer, heißt das Budget wie seine Kategorie oder nach seinem Zeitraum („Monatsbudget“)
 3. Wähle die **Währung**
 4. Wähle einen **Budget-Modus**:
@@ -5074,7 +5116,7 @@ Jede Einblickkarte hat einen Schweregrad: Kritisch (rot), Warnung (gelb) oder In
 ### Ausgaben nach Wochentag (Wochentagdiagramm)
 
 - Musteranalyse, die zeigt, an welchen Tagen du am meisten ausgibst
-- Einblick: "Am meisten gibst du samstags aus"
+- Die Balken zeigen den Durchschnitt pro Tag (ein Monat mit fünf Samstagen verzerrt nichts); Einblick: "Samstage: 31 % der Ausgaben"
 
 ### Nach Händlern
 
@@ -5084,6 +5126,10 @@ Jede Einblickkarte hat einen Schweregrad: Kritisch (rot), Warnung (gelb) oder In
 - Namen, die sich nur in Groß-/Kleinschreibung oder Leerzeichen unterscheiden (*Lidl*, *LIDL*), zählen als ein Händler; unter jedem Namen siehst du, wie viele Einkäufe du dort gemacht hast und den durchschnittlichen Einkauf
 
 Wenn dasselbe Geschäft unter verschiedenen Namen erscheint, öffne **Einstellungen → Händler**, um sie zu bereinigen: Tippe auf **Auswählen**, markiere die Varianten und **Zusammenführen** zu einem Namen. Die App schlägt auch mögliche Gruppen vor (zum Beispiel mehrere *Biedronka*-Einträge), die du mit einem einzigen Tippen zusammenführen kannst — damit gelten sie in diesen Diagrammen als ein einziger Händler.
+
+### Gewohnheiten
+
+Händler, bei denen Sie oft kleine Beträge ausgeben (mindestens 12 Einkäufe in den letzten 90 Tagen, verteilt auf mindestens 6 Wochen). Sie sehen Besuche, durchschnittlichen Einkauf, Monatskosten und einen Jahreswert. Der Jahreswert ist nur eine Hochrechnung in diesem Tempo, keine Prognose und keine Wertung.
 
 ### Nach Mitgliedern
 
@@ -5440,6 +5486,10 @@ Passen deine Worte in Telegram, WhatsApp und Slack zu mehreren Dingen (etwa eine
 
 **Free und Pro:** Free umfasst Ausgaben nach Kategorie (oder eine Kategorie) für diese Woche oder diesen Monat. Alles andere - Projekte, Tags, Geschäfte, Wörter, Einnahmen, andere Zeiträume, Aufteilung nach Geschäft oder über die Zeit - ist Pro. Du kannst bis zu 10 Diagramme pro 10 Minuten anfordern.
 
+## Angepinnte Fragen
+
+Halte eine deiner eigenen Nachrichten gedrückt und wähle **Frage anpinnen**. Angepinnte Fragen erscheinen als Chips über dem Textfeld (am Desktop in der Konversationsliste). Tippe auf einen Chip, um die Frage mit aktuellen Daten erneut zu stellen; halte ihn gedrückt, um ihn zu lösen. Bis zu 8 Fragen sind möglich.
+
 ## Ausgabengeschichte
 URL: https://ai-budget.pl/help/de/spending-story/
 
@@ -5715,7 +5765,7 @@ Die Geldborse-Funktion ermoglicht es dir, deine tatsachlichen Salden in jeder un
 Zugriff auf die Geldborse uber:
 - **Ubersicht** — tippe auf **Alle anzeigen** neben dem Geldborsensalden-Bereich
 - **Ubersicht** — tippe auf die Schnellaktion **Uberweisungen** fur schnellen Zugriff auf Uberweisungen
-- **Einstellungen** — gehe zu Geldborse > **Salden**
+- **Kontomenü** — wähle **Geldborse**
 
 Fur jede Wahrung siehst du:
 
@@ -5756,7 +5806,7 @@ Oben auf dem Geldborse-Bildschirm zeigt die Karte **Saldoverlauf**, wie sich dei
 
 Lege deinen Startsaldo fur jede Wahrung fest:
 
-1. Gehe zu **Einstellungen** > **Geldborse** > **Saldo festlegen**
+1. Gehe zum Kontomenü > **Geldborse** > **Saldo festlegen**
 2. Wahle die **Wahrung** (USD, EUR, PLN, GBP, UAH, RUB oder BYN)
 3. Gib den **Betrag** ein — deinen aktuellen realen Saldo in dieser Wahrung
 4. Tippe auf **Speichern**
@@ -5772,7 +5822,7 @@ Tausche Geld zwischen deinen Wahrungsgelborsen:
 
 ### Schritt fur Schritt
 
-1. Tippe auf **Umtausch** bei den Schnellaktionen der Ubersicht, oder gehe zu **Einstellungen** > **Geldborse**
+1. Tippe auf **Umtausch** bei den Schnellaktionen der Ubersicht, oder gehe zum Kontomenü > **Geldborse**
 2. Wahle die **Von**-Wahrung (z.B. USD) — tippe auf einen Wahrungschip zur Auswahl
 3. Wahle die **Nach**-Wahrung (z.B. EUR) — tippe auf einen Wahrungschip zur Auswahl
 4. Gib den Betrag im "Von"- oder "Nach"-Feld ein — das andere wird automatisch berechnet
@@ -5930,7 +5980,7 @@ In einem gemeinsamen Konto sehen alle Mitglieder die Überweisungen, die es ber�
 
 Wenn der Saldo der Geldbörse nicht mehr zu deinem echten Geld passt — wegen kleiner Käufe, die du nicht erfasst hast —, musst du sie nicht suchen:
 
-1. Öffne **Einstellungen** > **Geldbörse** und tippe auf der Währungskarte auf **Korrigieren**
+1. Öffne das Kontomenü > **Geldbörse** und tippe auf der Währungskarte auf **Korrigieren**
 2. Gib den **tatsächlichen Saldo** ein — die App zeigt die Differenz
 3. Tippe auf **Korrektur speichern**
 
@@ -5959,20 +6009,20 @@ URL: https://ai-budget.pl/help/de/settings/
 
 Offne die Einstellungen, indem du auf das **Zahnradsymbol** in der oberen rechten Ecke eines beliebigen Bildschirms tippst.
 
-Die Einstellungen sind in Kategorien organisiert. Tippe auf eine Kategorie, um den entsprechenden Bildschirm zu offnen:
+Die Einstellungen sind in beschriftete Bereiche gegliedert. Tippe auf eine Zeile, um den entsprechenden Bildschirm zu öffnen:
 
-| Kategorie | Inhalt |
+| Bereich | Inhalt |
 |---|---|
-| **Profil & Konto** | Name, E-Mail, Zeitzone, Wahrung |
-| **Plan verwalten** | Aktueller Plan, Nutzung, Upgrade-Optionen |
-| **Erscheinungsbild & Sprache** | Design, Sprache |
-| **KI-Einstellungen** | Antwortstil, Modellauswahl |
-| **Dashboard-Widgets** | Widgets ein- oder ausblenden |
-| **Benachrichtigungen & Integrationen** | Push-Benachrichtigungen, Telegram-Bot |
-| **Sicherheit & Verschlusselung** | Ende-zu-Ende-Verschlusselung einrichten |
-| **Geldborse** | Salden, Schulden, Anfangssaldo |
-| **Daten & Berichte** | Synchronisierung, E-Mail-Berichte, Backup & Wiederherstellung |
-| **Uber** | Version, Hilfe, Support, Rechtliches |
+| **Konto** | Profil, Konten, dein Plan, Sicherheit und Verschlüsselung |
+| **Personalisieren** | Darstellung und Sprache, Dashboard-Widgets und Schnellaktionen, Benachrichtigungen, KI-Einstellungen |
+| **Erfassen & verbinden** | Transaktionen importieren, Chat-Bots, E-Mail-Belege, verbundene Apps |
+| **Daten** | Stammdaten (Kategorien, Händler, Produkte, Tags, Projekte und mehr), Berichte, Synchronisierung und Backups |
+| **Hilfe** | Hilfe, An den Entwickler schreiben, Neuigkeiten, Über |
+| **Teilen** | Freunde einladen, AI Budget teilen |
+
+Einige Zeilen erscheinen nur, wenn die Funktion für dein Konto verfügbar ist (zum Beispiel E-Mail-Belege oder verbundene Apps). Auf einem Computer (die Web-App auf einem breiten Bildschirm) erscheinen dieselben Bereiche in der linken Spalte, und die Stammdaten-Bildschirme stehen direkt unter **Daten**.
+
+> **Tipp:** Die Zeile **Hilfe** öffnet das Hilfecenter direkt – du musst nicht mehr den Umweg über „Über“ nehmen.
 
 ## Profil & Konto
 
@@ -6987,6 +7037,19 @@ Jede Schuld zeigt:
 
 Tippe auf eine Schulden-Karte, um die vollstandigen Ausgaben- oder Einnahmedetails zu sehen und Ruckzahlungen zu erfassen.
 
+## Ratenpläne (BNPL)
+
+Einen Kauf, den du in Raten bezahlst — Klarna, PayPo, eine 0-%-Finanzierung —, kannst du als **Ratenplan** erfassen. Die Karte **Ratenpläne** steht auf dem Bildschirm Schulden & Darlehen unter den Übersichtskarten.
+
+1. Tippe auf der Karte auf **Plan hinzufügen** (oder **+** → **Ratenplan**)
+2. Gib Händler oder Namen, Gesamtbetrag, Währung und Anzahl der Raten ein
+3. Wähle, wie oft du zahlst (alle N Monate oder Wochen), und das Datum der ersten Rate
+4. Wähle optional eine Kategorie und tippe auf **Plan erstellen**
+
+Beim Erstellen wird nichts gebucht. Jede Zeile zeigt, wie viele Raten bezahlt sind, Betrag und Datum der nächsten Rate und den offenen Rest; oben auf der Karte steht, was in den nächsten 30 Tagen fällig wird.
+
+Öffne einen Plan, um den ganzen Zahlungsplan zu sehen. **Nächste Rate bezahlen** markiert die nächste Rate als bezahlt und erfasst sie als Ausgabe mit heutigem Datum in der Kategorie des Plans. **Plan beenden** überspringt die offenen Raten; bereits erfasste Ausgaben bleiben. Betrachter eines geteilten Kontos sehen Pläne, können sie aber nicht ändern. Raten bekommen dieselben Erinnerungen wie Schulden — 3 Tage vorher und am Tag nach der Fälligkeit —, ein Tipp darauf öffnet den Plan. Am Computer öffnen sich Plan und Formular in einem Dialog über dem Schulden-Bildschirm.
+
 ## Push-Benachrichtigungen
 
 Wenn eine Schuld ein Fälligkeitsdatum hat, sendet die App automatische Push-Benachrichtigungen:
@@ -7866,6 +7929,18 @@ Wenn keine der oben genannten Banken passt und die Datei kein einfaches Spaltenl
 
 Bereits oben aufgeführte Banken (mBank, PKO BP, Erste, Alior, Revolut, Wise) sind davon nicht betroffen — sie werden genau so importiert wie weiter oben auf dieser Seite beschrieben.
 
+## Überweisungen zwischen deinen eigenen Konten
+
+Wenn du Geld von einem deiner Konten auf ein anderes überweist (z. B. vom Girokonto aufs Sparkonto) und beide Kontoauszüge importierst, würde dasselbe Geld sonst doppelt auftauchen — als Ausgabe im einen Konto und als Einnahme im anderen.
+
+Beim Import des zweiten Auszugs zeigt die Vorschau den Abschnitt **„Sieht nach Überweisungen zwischen deinen Konten aus“**. Jede Karte zeigt den Betrag, die Zeile aus diesem Auszug und die passende Buchung, die schon in dein anderes Konto importiert wurde, sowie wie sicher der Treffer ist.
+
+- Karten mit **Sichere Übereinstimmung** (gleicher Tag oder ein Text wie „Umbuchung“) sind standardmäßig übernommen; Karten mit **Mögliche Übereinstimmung** warten auf dich.
+- Tippe auf **Übernehmen**, um das Paar als eine Überweisung zu speichern, oder auf **Ignorieren**, um die Zeile wie gewohnt zu importieren.
+- Übernommene Zeilen sind in der Liste mit **Wird als Überweisung gespeichert** markiert und zählen nicht als Ausgaben oder Einnahmen.
+
+Nach dem Import erscheint die Überweisung unter **Wallet → Überweisungen**, und die passende Buchung im anderen Konto wird durch sie ersetzt. Abgeglichen werden nur Beträge in derselben Währung. **Rückgängig** für diesen Import stellt alles wieder her.
+
 ## Importverlauf & Rückgängig
 
 Der Bereich **Vergangene Importe** zeigt die letzten 20 Importe. Tippe auf den **Rückgängig-Pfeil** (↩) rechts, um einen Import zu widerrufen. Alle Transaktionen aus diesem Import werden entfernt.
@@ -7927,6 +8002,12 @@ Kategorien klassifizieren Ausgaben und Einnahmen. Jede hat einen Namen und eine 
   - Systemkategorien können nicht gelöscht werden
 - Erscheint eine zugewiesene Kategorie nicht auf Ihren anderen Geräten, öffnen Sie die App einmal online — die Zuordnungen werden automatisch erneut gesendet
 - Eine Kategorie, die noch von Ausgaben, Budgets oder Unterkategorien genutzt wird, lässt sich nicht löschen — ändern oder entfernen Sie diese zuerst
+
+### Kategorien zusammenführen
+
+Um zwei Kategorien zusammenzufassen, öffne eine Kategorie, tippe auf **In andere Kategorie zusammenführen** und wähle die Kategorie, die alles übernimmt. Transaktionen, Unterkategorien und Budgetlimits wandern dorthin (Limits im selben Budget werden addiert). Danach wird die zusammengeführte Kategorie gelöscht. Das kann nicht rückgängig gemacht werden und braucht eine Internetverbindung.
+
+Wenn das Löschen einer Kategorie blockiert ist, weil sie noch verwendet wird, bietet die Meldung **In andere Kategorie zusammenführen** als Ausweg an. Zusammenführen können nur Eigentümer und Bearbeiter, und nur Kategorien desselben Typs (Ausgabe in Ausgabe, Einnahme in Einnahme). Standardkategorien können nicht aufgelöst werden, andere Kategorien lassen sich aber mit ihnen zusammenführen.
 
 ## Händler
 
@@ -7994,7 +8075,7 @@ Jedes Abonnement enthält:
 ## Abonnement hinzufügen
 
 **Manuell:**
-1. Gehe zu **Einstellungen → Abonnements** (oder tippe auf den Link „Abonnements" auf dem Startbildschirm)
+1. Gehe zu **Plan → Abos** (oder tippe auf den Link „Abonnements" auf dem Startbildschirm)
 2. Tippe auf die Schaltfläche **+**
 3. Gib Name, Betrag, Abrechnungszyklus und nächstes Verlängerungsdatum ein
 4. Tippe auf **Speichern**
@@ -8035,6 +8116,10 @@ Tippe auf ein beliebiges Abonnement, um den Bearbeitungsbildschirm zu öffnen. D
 ## Betrachter-Rolle
 
 Wenn deine Kontorolle **Betrachter** ist, kannst du die Abonnementliste einsehen, aber keine Abonnements hinzufügen, bearbeiten oder löschen.
+
+## Abo kündigen
+
+Öffne ein Abo und tippe auf **Kündigen oder verwalten**. Bei beliebten Diensten öffnet sich deren eigene Kündigungsseite, sonst suchen wir im Web nach der Kündigung. Danach fragt die App **Gekündigt?** — bei „Ja“ wird das Abo inaktiv.
 
 ## Web-App
 URL: https://ai-budget.pl/help/de/web-app/
@@ -8088,7 +8173,7 @@ Unter etwa 1024 Pixel Breite — das betrifft auch die meisten im Hochformat geh
 In einem breiten Fenster behalten die Einstellungen die gesamte Liste an der linken Seite, und der gewählte Eintrag öffnet sich daneben, statt die Seite zu ersetzen — so wechseln Sie zwischen Profil, Benachrichtigungen, Kategorien und dem Rest, ohne jedes Mal zurückzugehen.
 
 - Die Adressleiste folgt Ihrer Auswahl, Sie können also **eine Einstellungsseite als Lesezeichen speichern** oder sie neu laden und genau dort landen, wo Sie waren.
-- Einige Einträge öffnen weiterhin eine ganze Seite, weil sie Arbeitsorte und keine Schalter sind: **Geldbeutel**, **Einkaufsliste**, **Kaufanfragen**, **Abonnements** und **Import**.
+- Einige Einträge öffnen weiterhin eine ganze Seite, weil sie Arbeitsorte und keine Schalter sind: **Geldbeutel**, **Einkaufsliste**, **Kaufanfragen** und **Import**.
 - Öffnen Sie ein einzelnes Konto aus der Kontenverwaltung oder ein einzelnes Projekt aus den Projekten, erscheint ebenfalls eine ganze Seite — mit eigenen Schaltflächen zum Bearbeiten und Löschen in der Titelzeile und einem Zurück-Pfeil, der Sie zur Liste mit derselben hervorgehobenen Zeile zurückbringt.
 - Das **Abmelden** liegt auf der Einstellungsseite selbst, wenn nichts ausgewählt ist; das Zahnrad in der oberen Leiste führt dorthin zurück.
 
@@ -8102,7 +8187,7 @@ Die Übersicht nutzt den zusätzlichen Platz, um Ihnen das Wichtige vor Augen zu
 - Die **Verknüpfungen, die Sie am häufigsten brauchen**, stehen in dieser schmalen Spalte: einen Währungstausch erfassen, Geld zwischen Konten umbuchen, der Umrechner, Ihre Abos, die Einkaufsliste und Kaufanfragen. Die ersten drei öffnen sich über der Übersicht, die übrigen sind eigene Bildschirme. Welche Verknüpfungen erscheinen und in welcher Reihenfolge, entscheidet dieselbe Liste **Schnellaktionen** unter Einstellungen → Widgets, die auch das Telefon nutzt — schalten Sie dort eine aus, verschwindet sie auch hier.
 - **Alles, was Sie hinzufügen, öffnet sich über der Übersicht** — eine Ausgabe, ein Anfangssaldo, ein Budget — Sie bleiben also auf dem Bildschirm, den Sie gerade gelesen haben.
 - Die **Glocke** öffnet Hinweise und Einladungen als Panel statt als eigene Seite.
-- Ein **ganz neues Konto** sieht eine kurze Einrichtungsliste statt eines Bildschirms voller leerer Karten: einen Kassenbon scannen, einen Betrag eintippen oder einen Anfangssaldo setzen.
+- Ein **neues Konto** sieht die Karte **Deine erste Woche** in der schmalen Spalte – und auf einer leeren Übersicht als Band mit sechs Schritten und einem ✕ – statt einer schlichten Einrichtungsliste. Jeder Schritt öffnet sein Formular über der Übersicht.
 
 ## Der Chat auf einem großen Bildschirm
 
@@ -8238,6 +8323,19 @@ Mögliche Antworten:
 - **Ja, aber verzögert ein Ziel** — leistbar, aber dein Sparziel „X" verschiebt sich um ca. N Tage.
 - **Warte bis zum Zahltag** — leistbar nach dem nächsten erwarteten Einkommenseingang (das vorgeschlagene Datum wird angezeigt).
 
+## Wunschliste mit Wartezeit
+
+Du willst etwas, bist dir aber nicht sicher? Setz es auf die **Wunschliste** und gib dir Zeit vor dem Kauf. Du öffnest sie im Tab **Analysen**, in der Reihe der Werkzeuge neben dem Szenario-Simulator.
+
+1. Tippe auf **Wunsch hinzufügen** und gib ein, was du willst, den Preis und die Währung.
+2. Wähle eine Wartezeit: **24 Stunden**, **7 Tage**, **30 Tage** oder **Eigene** (1–365 Tage), dann tippe auf **Wartezeit starten**.
+3. Während der Wartezeit zeigt der Eintrag die verbleibende Zeit und einen neutralen Hinweis aus der Sicher-ausgeben-Berechnung — zum Beispiel „Passt in den heute sicher verfügbaren Betrag“ oder „Mehr, als für diesen Monat übrig ist“. Der Hinweis informiert nur; die Entscheidung bleibt bei dir.
+4. Ist die Wartezeit vorbei, bekommst du eine Benachrichtigung und der Eintrag wandert zu **Bereit zur Entscheidung**. Tippe auf **Kaufen**, um das übliche Ausgabenformular vorausgefüllt zu öffnen (gespeichert wird erst, wenn du es speicherst), oder auf **Streichen**, wenn du es nicht mehr willst.
+
+**Durch Warten gespart** addiert die Preise der gestrichenen Dinge, getrennt nach Währung. Das ist eine Schätzung — vielleicht hättest du sie ohnehin nicht gekauft — und kein Geld, das tatsächlich irgendwohin bewegt wurde. **Löschen** entfernt einen Wunsch, ohne ihn zu zählen.
+
+Die Wunschliste ist persönlich: In einem gemeinsamen Konto sehen die anderen Mitglieder deine Wünsche nicht. Betrachter können keine Wünsche hinzufügen oder ändern.
+
 ## Android-Auto-Erfassung
 
 Auf Android kann die App automatisch eine Ausgabe aus den Push-Benachrichtigungen deiner Bank erstellen — damit du keine Transaktion verpasst, auch wenn du gerade nicht in der App bist.
@@ -8286,20 +8384,20 @@ Mit Kaufanfragen kann jedes Kontomitglied einen Kauf zur Gruppenfreigabe vorschl
 
 ## Anfrage erstellen
 
-1. Gehe zu **Einstellungen → Kaufanfragen**.
+1. Öffne den Tab **Plan** und gehe zum Abschnitt **Kaufanfragen** (nur bei gemeinsamen Konten).
 2. Tippe auf die Schaltfläche **+**.
 3. Fülle Titel und Betrag aus (erforderlich). Optional kannst du Kategorie, Händler, Beschreibung, Foto und Frist hinzufügen.
 4. Tippe auf **Senden** — alle anderen Kontomitglieder erhalten eine Benachrichtigung und können abstimmen.
 
 ## Abstimmen
 
-Öffne die Anfrage unter **Einstellungen → Kaufanfragen** oder über die Push-Benachrichtigung. Tippe auf **Genehmigen**, **Ablehnen** oder **Enthalten**. Du kannst deine Stimme jederzeit ändern, solange die Anfrage noch aussteht.
+Öffne die Anfrage unter **Plan → Kaufanfragen** oder über die Push-Benachrichtigung. Tippe auf **Genehmigen**, **Ablehnen** oder **Enthalten**. Du kannst deine Stimme jederzeit ändern, solange die Anfrage noch aussteht.
 
 Telegram- und WhatsApp-Mitglieder können direkt über die Inline-Schaltflächen in der Bot-Nachricht abstimmen.
 
 ## Genehmigungsregeln
 
-Der Kontoinhaber kann die Genehmigungsregel unter **Einstellungen → Kaufanfragen → Genehmigungsregel** festlegen:
+Der Kontoinhaber kann die Genehmigungsregel unter **Plan → Kaufanfragen → Genehmigungsregel** festlegen:
 
 - **Mehrheit** (Standard) — mehr als die Hälfte aller Mitglieder muss zustimmen.
 - **Einstimmig** — jedes Mitglied muss zustimmen; eine Ablehnung schließt die Anfrage.
@@ -8364,6 +8462,16 @@ Alle Mitglieder (einschließlich Beobachter) können reagieren.
 - **Gruppierte Karte (mehrere am selben Tag)** — tippe auf **Details anzeigen**, um die Liste zu erweitern, dann auf eine einzelne Zeile.
 - **Kaufanfragen-Karte** — öffnet die Detailansicht der Kaufanfrage.
 
+## Kommentare zu einer Buchung
+
+Frag „Was war das?“ direkt an der Buchung statt in einem anderen Chat. Öffne eine Ausgabe oder Einnahme in einem gemeinsamen oder Reisekonto und tippe auf **Kommentare**, um den Verlauf zu lesen und zu antworten. Am Computer steht der Verlauf unten im Buchungsfenster.
+
+- Alle Mitglieder können kommentieren, auch Betrachter. Löschen kannst du nur deine eigenen Kommentare.
+- Eine Buchung mit Kommentaren zeigt in der Liste eine Sprechblase mit der Anzahl.
+- Kommentiert jemand eine Buchung, die du angelegt hast, bekommst du eine Benachrichtigung (unter *Gemeinsame Kontoaktivität* in den Benachrichtigungseinstellungen); ein Tipp darauf öffnet die Buchung mit dem Verlauf.
+- In persönlichen Konten und in Konten mit Ende-zu-Ende-Verschlüsselung gibt es keine Kommentare: Der Server kann einen Kommentar nicht verschlüsseln.
+- Eine offline erfasste Buchung kann kommentiert werden, sobald sie synchronisiert ist.
+
 ## Datenschutz
 
 Der Feed zeigt Aktivitäten aller Mitglieder des gemeinsamen Kontos. Händlernamen und Beschreibungen werden absichtlich weggelassen (sie können auf dem Gerät verschlüsselt sein). Karten zeigen nur Betrag und Währung.
@@ -8376,6 +8484,8 @@ URL: https://ai-budget.pl/help/de/group-trip-wallet/
 ## Reise erstellen
 
 Gehe zu **Konto hinzufügen** und wähle **Reise**. Gib ihr einen Namen, wähle ein Enddatum und die Währung, in der ihr hauptsächlich ausgeben werdet. Lade deine Reisebegleiter genauso ein wie bei jedem gemeinsamen Konto — teile den Einladungslink oder -code.
+
+Wenn du schon beendete Reisen hast, schlägt eine Karte unter der Reisendenzahl ein Budget für die neue vor: der Median der Tageskosten pro Person deiner früheren Reisen, mal Reisedauer und Personenzahl, mit Kategorienaufteilung. Es ist eine Schätzung, kein Versprechen. Bleibt der Haken gesetzt, wird die Reise mit diesem Budget angelegt, das du jederzeit ändern kannst.
 
 ## Ausgabe aufteilen
 
@@ -8413,6 +8523,10 @@ Nur der Reisebesitzer kann sie archivieren — über den Reisekonto-Bildschirm.
 ## Benachrichtigungen
 
 Du erhältst eine Erinnerung, wenn eine Reise endet und es Zeit zum Abrechnen ist. Du kannst dies unter **Einstellungen → Benachrichtigungen** deaktivieren.
+
+## Reise-Rückblick
+
+Sobald eine Reise beendet ist, öffne **Abrechnen** und tippe auf **Reise-Rückblick teilen**. Du erhältst ein Bild mit Gesamtausgaben, Kosten pro Person und Tag, dem teuersten Tag und den wichtigsten Kategorien. Es zeigt nur Gruppensummen, nie die Ausgaben einzelner Personen.
 
 ## Persönlicher Inflationsindex
 URL: https://ai-budget.pl/help/de/personal-inflation-index/
@@ -8560,7 +8674,7 @@ Die Intelligente Einkaufsliste ist eine gemeinsame Liste für dein Konto. Anders
 
 ## Wo du sie findest
 
-Öffne **Einkaufsliste** über die Schnellaktionen auf dem Startbildschirm oder gehe zu **Einstellungen → Einkaufsliste**. Auf einem gemeinsamen Konto sehen und bearbeiten alle dieselbe Liste.
+Öffne **Einkaufsliste** über die Schnellaktionen auf dem Startbildschirm oder öffne den Abschnitt **Einkaufsliste** im Tab **Plan**. Auf einem gemeinsamen Konto sehen und bearbeiten alle dieselbe Liste.
 
 ## Listen erstellen und wechseln
 
@@ -9078,7 +9192,7 @@ Gruppengeld bleibt von deinen eigenen Finanzen getrennt: Nichts aus einer Gruppe
 
 Tippe in den Schnellaktionen auf dem Startbildschirm auf **Gruppen**. Du siehst deine Gruppen und deinen Saldo in jeder davon, dazu **Neue Gruppe** und **Per Link beitreten**.
 
-Am Computer (Browserfenster breiter als etwa 1000 Pixel) findest du **Gruppen** auch in den Schnell-Links rechts auf dem Startbildschirm und in den **Einstellungen**. Deine Gruppen erscheinen als Tabelle; eine Gruppe erstellen, eine Ausgabe hinzufügen, abrechnen und die Mitgliederliste öffnen sich in einem Fenster über der Seite.
+Am Computer (Browserfenster breiter als etwa 1000 Pixel) findest du **Gruppen** auch in den Schnell-Links rechts auf dem Startbildschirm und im Abschnitt **Gruppen** im Tab **Plan**. Deine Gruppen erscheinen als Tabelle; eine Gruppe erstellen, eine Ausgabe hinzufügen, abrechnen und die Mitgliederliste öffnen sich in einem Fenster über der Seite.
 
 ## Eine Gruppe erstellen
 
@@ -9391,3 +9505,64 @@ Namen der Haustiere und Pflegetermine werden nicht verschlüsselt, auch nicht au
 ## Wer was ändern darf
 
 Eigentümer und Bearbeiter können Haustiere anlegen, Kosten zuordnen und entfernen. Betrachter sehen die Tiere und ihre Kosten, können aber nichts ändern.
+
+## Alle Funktionen — alles finden, was die App kann
+URL: https://ai-budget.pl/help/de/all-features/
+
+> Ein Bildschirm zeigt alles, was die App kann, gruppiert nach dem, was du erledigen willst, und eine Suche findet Funktionen, Einstellungen und Hilfeartikel. Passt nichts, kannst du direkt aus der Suche den Assistenten fragen.
+
+## Wo du es findest
+
+Auf dem Handy gibt es drei Wege:
+
+- die **Lupe** oben in jedem Tab, neben der Glocke — sie öffnet die Suche gleich mit Tastatur;
+- die Kachel **Alle Funktionen** in den **Schnellaktionen** auf der **Übersicht**;
+- **Alle Funktionen ansehen** auf dem Bildschirm **Hilfe** (**Einstellungen → Hilfe**).
+
+Am Computer (ein Browserfenster breiter als etwa 1000 Pixel):
+
+- klicke in der oberen Leiste auf das Feld **Funktionen, Einstellungen, Hilfe suchen**;
+- oder drücke auf jedem Bildschirm **Strg+K** (**⌘K** auf dem Mac) — auch während du in einem Feld tippst.
+
+## Der Katalog
+
+Bei leerer Suche zeigt der Bildschirm alle Funktionen in Gruppen: **Erfassen**, **Planen**, **Geld**, **Auswertungen**, **Preise** und **Gemeinsam**. Jede Kachel hat eine einzeilige Beschreibung; tippe darauf, um die Funktion zu öffnen. Eine Funktion ohne eigenen Bildschirm öffnet ihren Hilfeartikel.
+
+Du siehst nur, was du gerade nutzen kannst. Familien-Feed und Kaufanfragen erscheinen zum Beispiel auf einem gemeinsamen Konto, Investments auf einem Investmentkonto, und Funktionen, die etwas speichern, sind für Betrachter ausgeblendet.
+
+## Suchen
+
+Tippe ein Wort, wie du es sagen würdest — einen Namen, ein Synonym oder was du tun willst. Die Suche schaut an drei Stellen gleichzeitig:
+
+- **Funktionen** — die Funktionen der App, nach Name, Beschreibung und Alltagswörtern;
+- **Einstellungen** — Einstellungsbildschirme, auch das, was darin steckt (zum Beispiel findet „Dunkelmodus“ das Erscheinungsbild);
+- **Hilfe** — die Artikel dieser Hilfe.
+
+Die Suche funktioniert ohne Internet und in der Sprache, die in der App eingestellt ist.
+
+Passt nichts, tippe am Ende der Ergebnisse auf **Assistenten fragen: „…“**. Im **KI-Chat** öffnet sich ein neues Gespräch, in dem dein Text schon steht — lies ihn, ändere ihn bei Bedarf und sende ihn selbst. Bevor du sendest, geht nichts raus.
+
+Am Computer bewegst du dich mit **↑** und **↓** durch die Ergebnisse, **Enter** öffnet eines, **Esc** schließt die Suche.
+
+## Die Hinweise auf den Kacheln
+
+Eine Kachel kann einen kurzen Hinweis tragen:
+
+- **Nutzt du** — du hast die Funktion schon geöffnet oder hast bereits Daten darin (zum Beispiel Ausgaben oder ein Budget);
+- **Noch nicht ausprobiert** — du hast sie noch nicht genutzt; ein Blick lohnt sich;
+- **Neu** — die Funktion ist erst vor Kurzem dazugekommen;
+- **Pro** — die Funktion braucht den Pro-Tarif. Die Kachel öffnet sich trotzdem, damit du siehst, was sie kann.
+
+Die Hinweise sind nur Wörter — die App zeigt nie, wie oft du etwas geöffnet hast. Sie werden auf deinem Gerät ermittelt: Was du geöffnet hast, wird nirgendwohin gesendet und beim Abmelden gelöscht.
+
+## Die Kachel ausblenden
+
+Die Kachel **Alle Funktionen** ist eine deiner Schnellaktionen. Um sie auszublenden oder zu verschieben, öffne **Einstellungen → Dashboard-Widgets** und ändere dort die Schnellaktionen. Die Lupe oben in den Tabs bleibt.
+
+## Hinweise
+
+Manchmal zeigt ein Bildschirm einen kurzen Hinweis, wenn sich dort etwas einfacher erledigen lässt. Zum Beispiel: Das Kontomenü bietet alle Konten zusammen an, die Summe im Dashboard erinnert daran, dass sie nur dieses Konto umfasst, zwei ähnliche Kategorien werden zum Zusammenführen vorgeschlagen, ein Geschäft mit mehreren Schreibweisen wird als ein Name vorgeschlagen, und nachdem du die Kategorie einer Ausgabe geändert hast, bietet die App an, die übrigen Ausgaben dieses Geschäfts ebenfalls zu verschieben.
+
+Weitere Hinweise erscheinen, wenn du den ersten Eintrag in einem weiteren Konto erfasst (die Konten nebeneinander ansehen), ein gerade genutztes Geschäft auch in einer ähnlichen Kategorie vorkommt (beide zusammenführen), eine Ausgabe in einem Konto und eine Einnahme in einem anderen nach Geld aussehen, das zwischen deinen eigenen Konten bewegt wurde (als eine Überweisung erfassen), eine Abbuchung sich jeden Monat wiederholt (als Abo verfolgen), deine Geldbörse mehrere Währungen enthält (einen Kursalarm setzen), eine Kategorie nicht mehr genutzt wird (in eine andere zusammenführen), ein Bericht nur ein Konto umfasst, obwohl er alle umfassen kann, ein gemeinsamer Beleg mehrere Positionen hat (nach Positionen aufteilen) und du denselben Filter wieder nutzt (als gespeicherte Ansicht behalten).
+
+Ein Hinweis schlägt nur vor. Ein Tipp darauf öffnet den passenden Bildschirm zum Bestätigen, und nichts ändert sich, bis du dort bestätigst. Tippe auf **✕**, um einen Hinweis auszublenden — für dieselbe Sache kommt er nicht wieder.

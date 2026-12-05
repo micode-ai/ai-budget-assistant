@@ -4704,7 +4704,7 @@ Po pierwszym zalogowaniu zobaczysz ekran **Witamy**:
 1. Twoje konto **Osobiste** jest tworzone automatycznie
 2. Przejdz do **Ustawienia**, aby dostosowal profil, strefe czasowa i wyglad
 3. Dodaj swoj pierwszy wydatek z poziomu **Pulpit** za pomoca przyciskow szybkich akcji
-4. Skonfiguruj miesiczny budzet w zakladce **Budzety**
+4. Skonfiguruj miesięczny budżet w zakładce **Plan** (sekcja Budżety)
 
 ## Nawigacja
 
@@ -4714,7 +4714,7 @@ Aplikacja posiada 5 glownych zakladek na dole ekranu:
 |---|---|
 | **Pulpit** | Szybki przeglad, status budzetu, szybkie akcje |
 | **Transakcje** | Przegladanie i zarzadzanie wydatkami oraz przychodami |
-| **Budzety** | Tworzenie i sledzenie limitow wydatkow |
+| **Plan** | Budżety, cele, długi i raty, subskrypcje i zamknięcie miesiąca |
 | **Analityka** | Wykresy, wnioski i analiza wydatkow |
 | **Czat AI** | Zadawaj pytania o swoje finanse |
 
@@ -4765,6 +4765,17 @@ Dostępne akcje:
 
 Możesz dostosować ten pasek: przejdź do **Ustawienia → Widgety pulpitu**, otwórz sekcję **Szybkie akcje**, włącz lub wyłącz dowolne akcje i przeciągnij uchwyty, aby je przestawić. **Przychód głosowo** i **Skanuj fakturę** są domyślnie ukryte — włącz je tam, jeśli rejestrujesz przychody głosowo lub skanując faktury.
 
+## Dla Ciebie
+
+Czasem na górze pulpitu (na komputerze — w prawej kolumnie) pojawia się karta **Dla Ciebie**. Podpowiada jedną funkcję, której jeszcze nie używasz, a która pasuje do tego, co już robisz — np. jeśli skanujesz paragony, może wskazać sprawdzanie cen z paragonu.
+
+- Dotknij karty lub **Wypróbuj**, aby otworzyć funkcję. Po jej otwarciu karta znika.
+- Dotknij **Nie teraz**, aby ukryć tę podpowiedź na miesiąc.
+- Po zakończeniu jednej podpowiedzi następna pojawi się dopiero po kilku dniach, więc karta nie jest natrętna.
+- Gdy nic nie pasuje, karty nie ma wcale.
+
+Podpowiedź jest wyznaczana na Twoim urządzeniu z Twoich własnych danych; nic nie jest nigdzie wysyłane. Aby ją wyłączyć, przejdź do **Ustawienia → Widgety pulpitu** i wyłącz **Dla Ciebie**.
+
 ## Kondycja Finansowa
 
 Widget **Kondycja Finansowa** wyświetla pojedynczy wynik od 0 do 100 podsumowujący Twoją ogólną kondycję finansową w bieżącym miesiącu:
@@ -4802,7 +4813,7 @@ Dotknij te karte, aby otworzyc pelny ekran **Osiagniec** ze wszystkimi odznakami
 - Pokazuje biezace wydatki w stosunku do budzetu miesiecznego (np. **2 846,83 zl z 20 000,00 zl**)
 - Pasek postepu z kodowaniem kolorami: zielony (pod kontrola), zolty (zblizasz sie do limitu), czerwony/pomaranczowy (blisko lub ponad budzet)
 - Wyswietla **procent wykorzystania** (np. 86% wykorzystano)
-- Dotknij karte, aby przejsc do zakladki **Budzety** po szczegoly
+- Dotknij kartę, aby przejść do zakładki **Plan** po szczegóły
 
 > **Uwaga:** Jezeli nie masz ustawionego budzetu miesiecznego, zobaczysz podpowiedz, aby go utworzyc.
 
@@ -4883,6 +4894,19 @@ Dotknij **Dotknij, aby zobaczyć szczegóły**, aby otworzyć pełny ekran Kalen
 ## Odswiezanie
 
 Przeciagnij w dol w dowolnym miejscu na Pulpicie, aby odswiezyc wszystkie dane i zsynchronizowac z serwerem.
+
+## Twój pierwszy tydzień
+
+W pierwszych siedmiu dniach ekran główny pokazuje krótką kartę **Twój pierwszy tydzień** z podstawami, każda na jedno stuknięcie:
+
+- Dodaj pierwszy wydatek
+- Zeskanuj paragon
+- Zapisz przychód
+- Ustaw saldo portfela
+- Ustaw budżet
+- Ustaw cel oszczędnościowy
+
+Każda linia odhacza się sama, gdy te dane naprawdę są w aplikacji — nic nie trzeba zaznaczać ręcznie. Odhaczona linia zostaje odhaczona. Stuknij linię, która jest jeszcze otwarta, aby przejść prosto do jej ekranu. Karta znika, gdy wszystko jest zrobione (z krótką linią „wszystko gotowe”), po siedmiu dniach albo gdy stukniesz **Ukryj** (✕). Nie jest pokazywana osobom z dostępem tylko do odczytu we wspólnym koncie, a gdy jest widoczna, podpowiedź „Dla Ciebie” czeka.
 
 ## FAQ
 
@@ -5134,6 +5158,10 @@ Gdy dodajesz wydatek za granicą, a dostęp do lokalizacji jest już włączony,
 ### Powtórz wydatek
 
 Otwórz wydatek i dotknij ikony **Powtórz**, aby utworzyć kopię z dzisiejszą datą (kwota, kategoria, sprzedawca, tagi). Otworzy się do szybkiej edycji. Paragony, pozycje i podziały nie są kopiowane.
+
+## Eksport paragonów jako ZIP
+
+Na ekranie **Paragony** ustaw filtry (okres, sklep, kategoria, kwota) i stuknij **Eksportuj ZIP**. Dostaniesz jeden plik ze zdjęciami i PDF-ami paragonów oraz `index.csv` z datą, sklepem, kwotą, kategorią i nazwą pliku — przyda się księgowemu lub przy reklamacji. Do 100 paragonów (100 MB) na eksport; zawęź filtry, by pobrać resztę. Paragony szyfrowane end-to-end nie są uwzględniane.
 
 ## Wprowadzanie glosowe i skanowanie paragonow
 URL: https://ai-budget.pl/help/pl/voice-and-receipt/
@@ -5439,9 +5467,23 @@ URL: https://ai-budget.pl/help/pl/budgets/
 Budżety pomagają kontrolować wydatki poprzez ustalanie limitów na określone okresy. Aplikacja śledzi Twoje wydatki w stosunku do tych limitów i powiadamia Cię, gdy zbliżasz się do limitu lub go przekraczasz.
 
 
+## Zakładka Plan
+
+Trzecia zakładka na dole ekranu to **Plan**. Zbiera wszystko, co planujesz, w krótkich sekcjach — każda ma przycisk **+** do dodawania i **Zobacz wszystko**, które otwiera pełną listę:
+
+- **Budżety** — Twoje budżety w skrócie; **Zobacz wszystko** otwiera **Wszystkie budżety**, czyli listę opisaną poniżej
+- **Cele** — Twoje cele oszczędnościowe
+- **Długi i raty** — ile jesteś winien i ile inni są winni Tobie, wraz z najbliższą płatnością
+- **Subskrypcje** — Twoje płatności cykliczne i ich najbliższe odnowienia
+- **Lista życzeń** — rzeczy, które chcesz kupić później
+- **Zamknij miesiąc** — podsumuj miesiąc i przygotuj się na następny
+- **Narzędzia** — pozostałe narzędzia planowania
+
+Pusta sekcja zachęca do dodania pierwszej pozycji. Jeśli sekcji nie udało się wczytać, dotknij jej, aby spróbować ponownie. Jeśli masz do konta tylko dostęp do odczytu, przyciski **+** są ukryte. Na komputerze sekcje są ułożone w formie tablicy.
+
 ## Lista budżetów
 
-Zakładka **Budżety** wyświetla wszystkie aktywne budżety:
+Ekran **Wszystkie budżety** (**Plan → Budżety → Zobacz wszystko**) wyświetla wszystkie aktywne budżety:
 
 - **Nazwa budżetu** i okres (Dzienny, Tygodniowy, Miesięczny, Roczny, Własny)
 - **Pasek postępu** — wizualny wskaźnik wydatków w stosunku do limitu
@@ -5457,7 +5499,7 @@ Zakładka **Budżety** wyświetla wszystkie aktywne budżety:
 
 ### Krok po kroku
 
-1. Dotknij **Utwórz budżet** w zakładce Budżety (lub przycisk **+**)
+1. Dotknij **Utwórz budżet** na ekranie Wszystkie budżety (lub przycisk **+**, albo **+** w sekcji Budżety w zakładce Plan)
 2. Wprowadź **Nazwę budżetu** (np. "Miesięczne zakupy spożywcze") — opcjonalnie: jeśli zostawisz pole puste, budżet otrzyma nazwę swojej kategorii lub okresu („Budżet miesięczny”)
 3. Wybierz **Walutę**
 4. Wybierz **Tryb budżetu**:
@@ -5684,7 +5726,7 @@ Kazda karta wnioskow ma poziom waznosci: krytyczny (czerwony), ostrzezenie (zolt
 ### Wydatki wg dnia tygodnia (wykres tygodniowy)
 
 - Analiza wzorcow pokazujaca, w ktore dni wydajesz najwiecej
-- Wnioski: "Najwiecej wydajesz w soboty"
+- Słupki pokazują średnią na dzień (miesiąc z pięcioma sobotami nie zniekształca wyniku); wnioski: "Soboty: 31% wydatków"
 
 ### Wedlug sprzedawcow
 
@@ -5694,6 +5736,10 @@ Kazda karta wnioskow ma poziom waznosci: krytyczny (czerwony), ostrzezenie (zolt
 - Nazwy różniące się tylko wielkością liter lub spacjami (*Lidl*, *LIDL*) liczą się jako jeden sprzedawca; pod każdą nazwą widać liczbę zakupów i średnią kwotę zakupu
 
 Jeśli ten sam sklep pojawia się pod kilkoma nazwami, otwórz **Ustawienia → Sprzedawcy**, aby je uporządkować: kliknij **Wybierz**, zaznacz warianty i **Scal** je w jedną nazwę. Aplikacja sugeruje też prawdopodobne grupy (na przykład kilka wpisów *Biedronka*), które możesz scalić jednym dotknięciem — dzięki temu będą liczone jako jeden sprzedawca na tych wykresach.
+
+### Nawyki
+
+Sprzedawcy, u których często robisz drobne zakupy (co najmniej 12 zakupów w ostatnich 90 dniach, w co najmniej 6 tygodniach). Widzisz liczbę wizyt, średni zakup, koszt miesięczny i kwotę roczną. Kwota roczna to tylko projekcja w tym tempie, a nie prognoza ani ocena.
 
 ### Według członków
 
@@ -6050,6 +6096,10 @@ W Telegramie, WhatsAppie i Slacku, gdy Twoje słowa pasują do kilku rzeczy nara
 
 **Free i Pro:** w planie Free są wydatki według kategorii (lub jednej kategorii) za ten tydzień lub ten miesiąc. Reszta - projekty, tagi, sklepy, słowa, przychody, inne okresy, podział na sklepy lub w czasie - to Pro. Możesz poprosić o maksymalnie 10 wykresów na 10 minut.
 
+## Przypięte pytania
+
+Przytrzymaj własną wiadomość i wybierz **Przypnij pytanie**. Przypięte pytania pojawiają się jako chipy nad polem tekstowym (na komputerze także na liście rozmów). Dotknij chipa, aby zapytać ponownie z aktualnymi danymi; przytrzymaj, aby odpiąć. Możesz przypiąć do 8 pytań.
+
 ## Historia wydatkow
 URL: https://ai-budget.pl/help/pl/spending-story/
 
@@ -6325,7 +6375,7 @@ Funkcja Portfel pozwala sledzic rzeczywiste salda w kazdej obslugiwanej walucie.
 Dostep do Portfela:
 - **Pulpit** — dotknij **Zobacz wszystko** obok sekcji Salda portfela
 - **Pulpit** — dotknij przycisk szybkiej akcji **Przelewy** dla szybkiego dostepu do przelewow
-- **Ustawienia** — przejdz do Portfel > **Salda**
+- **Menu konta** — wybierz **Portfel**
 
 Dla kazdej waluty zobaczysz:
 
@@ -6348,7 +6398,7 @@ Waluta pojawia się w portfelu sama, gdy tylko zapiszesz w niej pierwszą kwotę
 
 Ustaw saldo startowe dla kazdej waluty:
 
-1. Przejdz do **Ustawienia** > **Portfel** > **Ustaw saldo**
+1. Przejdz do menu konta > **Portfel** > **Ustaw saldo**
 2. Wybierz **Walute** (USD, EUR, PLN, GBP, UAH, RUB lub BYN)
 3. Wprowadz **Kwote** — Twoje obecne rzeczywiste saldo w tej walucie
 4. Dotknij **Zapisz**
@@ -6384,7 +6434,7 @@ Wymieniaj pieniadze miedzy swoimi portfelami walutowymi:
 
 ### Krok po kroku
 
-1. Dotknij **Kantor** z szybkich akcji na Pulpicie lub przejdz do **Ustawienia** > **Portfel**
+1. Dotknij **Kantor** z szybkich akcji na Pulpicie lub przejdz do menu konta > **Portfel**
 2. Wybierz walute **Z** (np. USD) — dotknij element waluty, aby wybrac
 3. Wybierz walute **Na** (np. EUR) — dotknij element waluty, aby wybrac
 4. Wprowadz kwote w polu "Z" lub "Na" — drugie pole oblicza sie automatycznie
@@ -6455,7 +6505,7 @@ Przelewaj pieniądze między swoimi kontami (np. z Biznesowego na Osobiste). Prz
 
 ### Krok po kroku
 
-1. Przejdź do **Ustawienia** > **Portfel** > **Przelew**
+1. Przejdź do menu konta > **Portfel** > **Przelew**
 2. Wybierz **Konto źródłowe** — konto, z którego wysyłasz środki. Każdy element konta pokazuje jego aktualne saldo
 3. Wybierz **Konto docelowe** — konto, na które trafiają środki
 4. Wybierz **Walutę** przelewu
@@ -6543,7 +6593,7 @@ Na koncie współdzielonym każdy członek widzi przelewy, które go dotyczą, n
 
 Jeśli saldo w portfelu rozjechało się z pieniędzmi, które naprawdę masz — przez drobne zakupy, których nie zapisałeś — nie musisz ich szukać:
 
-1. Otwórz **Ustawienia** > **Portfel** i stuknij **Popraw** na karcie waluty
+1. Otwórz menu konta > **Portfel** i stuknij **Popraw** na karcie waluty
 2. Wpisz **rzeczywiste saldo** — aplikacja pokaże różnicę
 3. Stuknij **Zapisz korektę**
 
@@ -6572,20 +6622,20 @@ URL: https://ai-budget.pl/help/pl/settings/
 
 Przejdz do Ustawien, dotykajac **ikone zebatki** w prawym gornym rogu dowolnego ekranu.
 
-Ustawienia sa podzielone na kategorie. Dotknij kategorie, aby otworzyc jej dedykowany ekran:
+Ustawienia są podzielone na opisane sekcje. Dotknij dowolnego wiersza, aby otworzyć jego ekran:
 
-| Kategoria | Zawartosc |
+| Sekcja | Zawartość |
 |---|---|
-| **Profil i konto** | Imie, e-mail, strefa czasowa, waluta |
-| **Zarzadzaj planem** | Biezacy plan, uzycie, opcje ulepszenia |
-| **Wyglad i jezyk** | Motyw, jezyk |
-| **Preferencje AI** | Styl odpowiedzi, wybor modelu |
-| **Widgety pulpitu** | Pokazuj lub ukrywaj widgety ekranu glownego |
-| **Powiadomienia i integracje** | Powiadomienia push, bot Telegram |
-| **Bezpieczenstwo i szyfrowanie** | Konfiguracja szyfrowania end-to-end |
-| **Portfel** | Salda, dlugi, saldo poczatkowe |
-| **Dane i raporty** | Synchronizacja, raporty e-mail, kopia zapasowa i przywracanie |
-| **Informacje** | Wersja, pomoc, wsparcie, regulamin |
+| **Konto** | Profil, konta, twój plan, bezpieczeństwo i szyfrowanie |
+| **Personalizacja** | Wygląd i język, widżety pulpitu i szybkie akcje, powiadomienia, ustawienia AI |
+| **Wprowadzanie i połączenia** | Importuj transakcje, boty czatu, paragony z e-maila, połączone aplikacje |
+| **Dane** | Słowniki (kategorie, sprzedawcy, produkty, tagi, projekty i więcej), raporty, synchronizacja i kopie zapasowe |
+| **Pomoc** | Pomoc, Napisz do twórcy, Co nowego, O aplikacji |
+| **Udostępnij** | Zaproś znajomych, Udostępnij AI Budżet |
+
+Niektóre wiersze pojawiają się tylko wtedy, gdy funkcja jest dostępna dla twojego konta (na przykład paragony z e-maila lub połączone aplikacje). Na komputerze (aplikacja webowa na szerokim ekranie) te same sekcje widać w lewej kolumnie, a ekrany słowników są wymienione bezpośrednio pod sekcją **Dane**.
+
+> **Wskazówka:** Wiersz **Pomoc** otwiera centrum pomocy bezpośrednio — nie musisz już przechodzić przez Informacje.
 
 ## Profil i konto
 
@@ -7600,6 +7650,19 @@ Każdy dług pokazuje:
 
 Dotknij karty długu, aby zobaczyć pełne szczegóły wydatku lub przychodu i zapisać spłaty.
 
+## Raty (BNPL)
+
+Zakup płacony w częściach — Klarna, PayPo, raty 0% w sklepie — możesz śledzić jako **zakup na raty**. Karta **Raty** jest na ekranie Długi i Pożyczki, pod kartami podsumowania.
+
+1. Dotknij **Dodaj raty** na karcie (albo **+** → **Zakup na raty**)
+2. Podaj sklep lub nazwę, kwotę całkowitą, walutę i liczbę rat
+3. Wybierz, jak często płacisz (co N miesięcy lub tygodni), i datę pierwszej raty
+4. Opcjonalnie wybierz kategorię i dotknij **Utwórz plan**
+
+Przy tworzeniu nic nie jest zapisywane. Każdy wiersz pokazuje, ile rat spłacono, kwotę i termin następnej oraz ile zostało; nagłówek karty pokazuje, co przypada do zapłaty w ciągu 30 dni.
+
+Otwórz plan, aby zobaczyć cały harmonogram. **Zapłać kolejną ratę** oznacza następną ratę jako zapłaconą i zapisuje ją jako wydatek z dzisiejszą datą, w kategorii planu. **Anuluj plan** pomija niezapłacone raty; zapisane już wydatki zostają. Osoby z rolą „przeglądający” na wspólnym koncie widzą plany, ale nie mogą ich zmieniać. Raty dostają te same przypomnienia co długi — 3 dni przed terminem i dzień po nim — a dotknięcie przypomnienia otwiera plan. Na komputerze plan i formularz otwierają się w oknie nad ekranem długów.
+
 ## Powiadomienia push
 
 Jeśli dług ma ustawioną datę spłaty, aplikacja wysyła automatyczne powiadomienia push:
@@ -8492,6 +8555,18 @@ Jeśli żaden z powyższych banków nie pasuje, a plik nie ma prostego układu k
 
 Banki wymienione wyżej (mBank, PKO BP, Erste, Alior, Revolut, Wise) nie są tym objęte — importują się dokładnie tak, jak opisano wcześniej na tej stronie.
 
+## Przelewy między Twoimi kontami
+
+Gdy przelewasz pieniądze z jednego swojego konta na drugie (np. z konta osobistego na oszczędnościowe) i importujesz oba wyciągi, te same pieniądze pojawiłyby się dwa razy — jako wydatek na jednym koncie i przychód na drugim.
+
+Przy imporcie drugiego wyciągu podgląd pokazuje sekcję **„Wygląda na przelewy między Twoimi kontami”**. Każda karta pokazuje kwotę, wiersz z tego wyciągu i pasującą transakcję zaimportowaną już na inne Twoje konto, a także pewność dopasowania.
+
+- Karty **Pewne dopasowanie** (ten sam dzień albo opis typu „przelew własny”) są domyślnie zaakceptowane; karty **Możliwe dopasowanie** czekają na Twoją decyzję.
+- Stuknij **Akceptuj**, aby zapisać parę jako jeden przelew, albo **Pomiń**, aby zaimportować wiersz jak zwykle.
+- Zaakceptowane wiersze są oznaczone na liście jako **Zostanie zapisany jako przelew** i nie liczą się jako wydatki ani przychody.
+
+Po imporcie przelew pojawia się w **Portfel → Przelewy**, a pasująca transakcja na drugim koncie zostaje nim zastąpiona. Dopasowywane są tylko kwoty w tej samej walucie. **Cofnięcie** tego importu przywraca wszystko jak było.
+
 ## Historia importów i Cofnięcie
 
 Sekcja **Poprzednie importy** na dole **Ustawienia → Import transakcji** pokazuje ostatnie 20 importów.
@@ -8559,6 +8634,12 @@ Kategorie klasyfikują wydatki i dochody. Każda ma nazwę i kolor.
   - Kategorii systemowych (predefiniowanych) nie można usunąć
 - Jeśli przypisana kategoria nie pojawia się na innych urządzeniach, otwórz aplikację raz z dostępem do internetu — przypisania zostaną wysłane ponownie automatycznie
 - Kategorii używanej przez wydatki, budżety lub podkategorie nie można usunąć — najpierw usuń je lub przypisz gdzie indziej
+
+### Scalanie kategorii
+
+Aby połączyć dwie kategorie, otwórz kategorię, stuknij **Scal z inną kategorią** i wybierz kategorię, która wszystko przejmie. Trafiają tam transakcje, podkategorie i limity budżetów (limity w tym samym budżecie są sumowane). Następnie scalona kategoria zostaje usunięta. Tej operacji nie można cofnąć i wymaga ona połączenia z internetem.
+
+Gdy usunięcie kategorii jest zablokowane, bo jest ona nadal używana, komunikat proponuje **Scal z inną kategorią** jako wyjście. Scalać mogą tylko właściciele i edytorzy, i tylko kategorie tego samego typu (wydatek z wydatkiem, przychód z przychodem). Kategorii domyślnych nie można scalić z inną, ale inne kategorie można scalić z nimi.
 
 ## Sklepy
 
@@ -8629,7 +8710,7 @@ Każda subskrypcja zawiera:
 ## Dodawanie subskrypcji
 
 **Ręcznie:**
-1. Przejdź do **Ustawienia → Subskrypcje** (lub kliknij link „Subskrypcje" na ekranie głównym)
+1. Przejdź do **Plan → Subskrypcje** (lub kliknij link „Subskrypcje" na ekranie głównym)
 2. Kliknij przycisk **+**
 3. Podaj nazwę, kwotę, cykl rozliczeniowy i datę następnego odnowienia
 4. Kliknij **Zapisz**
@@ -8670,6 +8751,10 @@ Kliknij dowolną subskrypcję, aby otworzyć ekran edycji. Możesz:
 ## Rola Obserwatora
 
 Jeśli Twoja rola na koncie to **Obserwator**, możesz przeglądać listę subskrypcji, ale nie możesz ich dodawać, edytować ani usuwać.
+
+## Anulowanie subskrypcji
+
+Otwórz subskrypcję i dotknij **Anuluj lub zarządzaj**. Dla popularnych usług otworzy się ich własna strona anulowania, dla pozostałych — wyszukiwanie w sieci. Po powrocie aplikacja zapyta **Czy anulowano?** — odpowiedz „tak”, a subskrypcja stanie się nieaktywna.
 
 ## Aplikacja webowa
 URL: https://ai-budget.pl/help/pl/web-app/
@@ -8723,7 +8808,7 @@ Poniżej około 1024 pikseli szerokości — dotyczy to też większości tablet
 W szerokim oknie Ustawienia trzymają całą listę po lewej stronie, a wybrana pozycja otwiera się obok niej, zamiast zastępować stronę — dzięki temu przechodzisz między Profilem, Powiadomieniami, Kategoriami i resztą bez cofania się za każdym razem.
 
 - Pasek adresu podąża za Twoim wyborem, więc możesz **dodać stronę ustawień do zakładek** albo odświeżyć ją i wrócić dokładnie do tego samego miejsca.
-- Kilka pozycji nadal otwiera się na pełnej stronie, bo są miejscami pracy, a nie przełącznikami: **Portfel**, **Lista zakupów**, **Wnioski o zakup**, **Subskrypcje** i **Import**.
+- Kilka pozycji nadal otwiera się na pełnej stronie, bo są miejscami pracy, a nie przełącznikami: **Portfel**, **Lista zakupów**, **Wnioski o zakup** i **Import**.
 - Otwarcie jednego konta z Zarządzania kontami albo jednego projektu z Projektów też otwiera pełną stronę — z własnymi przyciskami edycji i usuwania na belce tytułowej oraz strzałką powrotu, która wraca do listy z tą samą podświetloną pozycją.
 - **Wylogowanie** znajduje się na samej stronie Ustawień, gdy nic nie jest wybrane; koło zębate na górnej belce prowadzi tam z powrotem.
 
@@ -8737,7 +8822,7 @@ Ekran główny wykorzystuje dodatkowe miejsce, żeby pokazać to, co wymaga uwag
 - **Skróty, których używasz najczęściej**, stoją w tej wąskiej kolumnie: zapisanie wymiany waluty, przeniesienie pieniędzy między kontami, przelicznik, Twoje subskrypcje, lista zakupów i wnioski o zakup. Pierwsze trzy otwierają się na wierzchu ekranu głównego, pozostałe to osobne ekrany. Które skróty się pokazują i w jakiej kolejności, decyduje ta sama lista **Szybkie akcje** w Ustawieniach → Widżety, z której korzysta telefon: wyłącz coś tam, i zniknie też tutaj.
 - **Wszystko, co dodajesz, otwiera się nad ekranem głównym** — wydatek, saldo początkowe, budżet — więc zostajesz na ekranie, który właśnie czytasz.
 - **Dzwonek** otwiera alerty i zaproszenia jako panel, a nie osobną stronę.
-- **Nowo utworzone konto** widzi krótką listę kroków startowych, a nie ekran pustych kart: zeskanuj paragon, wpisz go ręcznie albo ustaw saldo początkowe.
+- **Nowo utworzone konto** widzi kartę **Twój pierwszy tydzień** w wąskiej kolumnie — a na pustym ekranie głównym jako pas sześciu kroków z ✕ — zamiast zwykłej listy startowej. Każdy krok otwiera swój formularz nad ekranem głównym.
 
 ## Czat na dużym ekranie
 
@@ -8873,6 +8958,19 @@ Możliwe odpowiedzi:
 - **Tak, ale opóźnia cel** — dostępne, ale cel oszczędnościowy „X" przesuwa się o około N dni.
 - **Poczekaj do wypłaty** — dostępne po nadejściu następnego oczekiwanego przychodu (sugerowana data jest wyświetlana).
 
+## Lista życzeń z czasem oczekiwania
+
+Chcesz coś kupić, ale nie masz pewności? Dodaj to do **Listy życzeń** i daj sobie czas przed zakupem. Otworzysz ją na karcie **Analityka**, w rzędzie narzędzi obok Symulatora scenariuszy.
+
+1. Stuknij **Dodaj życzenie**, wpisz, czego chcesz, cenę i walutę.
+2. Wybierz czas oczekiwania: **24 godziny**, **7 dni**, **30 dni** albo **Własny** (1–365 dni), a potem stuknij **Zacznij czekać**.
+3. W trakcie oczekiwania pozycja pokazuje, ile czasu zostało, oraz neutralną uwagę z mechanizmu Bezpiecznych wydatków — na przykład „Mieści się w dzisiejszej bezpiecznej kwocie” albo „Więcej niż zostało w tym miesiącu”. Uwaga tylko informuje; decyzja należy do Ciebie.
+4. Gdy czas minie, dostaniesz powiadomienie, a pozycja trafi do sekcji **Do decyzji**. Stuknij **Kup**, aby otworzyć zwykły formularz wydatku z wypełnionymi polami (nic nie zostanie zapisane, dopóki go nie zapiszesz), albo **Zrezygnuj**, jeśli już tego nie chcesz.
+
+**Zaoszczędzone dzięki czekaniu** sumuje ceny rzeczy, z których zrezygnowano, osobno dla każdej waluty. To szacunek — być może i tak byś ich nie kupił — a nie pieniądze, które gdzieś faktycznie przeniesiono. **Usuń** kasuje życzenie bez liczenia go.
+
+Lista życzeń jest osobista: na wspólnym koncie inni członkowie nie widzą Twoich życzeń. Obserwatorzy nie mogą dodawać ani zmieniać życzeń.
+
 ## Automatyczne przechwytywanie Android
 
 Na Androidzie aplikacja może automatycznie tworzyć wydatek z powiadomień push Twojego banku — dzięki temu nie przegapisz żadnej transakcji, nawet gdy nie jesteś w aplikacji.
@@ -8921,20 +9019,20 @@ Wnioski zakupowe pozwalają każdemu członkowi konta zaproponować zakup do gru
 
 ## Tworzenie wniosku
 
-1. Przejdź do **Ustawienia → Wnioski zakupowe**.
+1. Otwórz zakładkę **Plan** i przejdź do sekcji **Wnioski zakupowe** (tylko na kontach wspólnych).
 2. Dotknij przycisku **+**.
 3. Wypełnij tytuł i kwotę (wymagane). Opcjonalnie dodaj kategorię, sprzedawcę, opis, zdjęcie i termin.
 4. Dotknij **Wyślij** — wszyscy inni członkowie konta otrzymają powiadomienie i będą mogli głosować.
 
 ## Głosowanie
 
-Otwórz wniosek z **Ustawienia → Wnioski zakupowe** lub z powiadomienia push. Dotknij **Zatwierdź**, **Odrzuć** lub **Wstrzymaj się**. Możesz zmienić swój głos w dowolnym momencie, gdy wniosek jest jeszcze oczekujący.
+Otwórz wniosek z **Plan → Wnioski zakupowe** lub z powiadomienia push. Dotknij **Zatwierdź**, **Odrzuć** lub **Wstrzymaj się**. Możesz zmienić swój głos w dowolnym momencie, gdy wniosek jest jeszcze oczekujący.
 
 Członkowie Telegrama i WhatsApp mogą głosować bezpośrednio z wiadomości bota, używając przycisków.
 
 ## Reguły zatwierdzania
 
-Właściciel konta może ustawić regułę zatwierdzania w **Ustawienia → Wnioski zakupowe → Reguła zatwierdzania**:
+Właściciel konta może ustawić regułę zatwierdzania w **Plan → Wnioski zakupowe → Reguła zatwierdzania**:
 
 - **Większość** (domyślnie) — ponad połowa wszystkich członków musi zatwierdzić.
 - **Jednomyślność** — każdy członek musi zatwierdzić; jedno odrzucenie zamyka wniosek.
@@ -8999,6 +9097,16 @@ Wszyscy członkowie (w tym obserwatorzy) mogą reagować.
 - **Karta zgrupowana (kilka tego samego dnia)** — stuknij **Pokaż szczegóły**, aby rozwinąć listę, a następnie stuknij pojedynczy wiersz.
 - **Karta prośby o zakup** — otwiera szczegóły prośby o zakup.
 
+## Komentarze do transakcji
+
+Zapytaj „co to było?” bezpośrednio przy transakcji, zamiast na innym czacie. Otwórz wydatek lub przychód na koncie wspólnym albo wyjazdowym i stuknij **Komentarze**, aby przeczytać wątek i odpowiedzieć. Na komputerze wątek jest na dole okna transakcji.
+
+- Komentować może każdy członek, także z rolą przeglądającego. Usunąć możesz tylko własne komentarze.
+- Transakcja z komentarzami ma na liście dymek z ich liczbą.
+- Gdy ktoś skomentuje dodaną przez Ciebie transakcję, dostaniesz powiadomienie (*Aktywność Wspólnego Konta* w ustawieniach powiadomień); stuknięcie otwiera transakcję z wątkiem.
+- Komentarze nie są dostępne na kontach osobistych ani na kontach z szyfrowaniem end-to-end: serwer nie może zaszyfrować komentarza.
+- Transakcję dodaną offline można skomentować po jej synchronizacji.
+
 ## Prywatność
 
 Tablica pokazuje aktywność wszystkich członków konta wspólnego. Nazwy sprzedawców i opisy są celowo pominięte (mogą być zaszyfrowane na urządzeniu). Karty pokazują tylko kwotę i walutę.
@@ -9011,6 +9119,8 @@ URL: https://ai-budget.pl/help/pl/group-trip-wallet/
 ## Tworzenie podróży
 
 Przejdź do **Dodaj konto** i wybierz **Podróż**. Nadaj jej nazwę, wybierz datę zakończenia i walutę, w której będziecie głównie wydawać. Zaproś towarzyszy podróży tak samo jak przy każdym koncie wspólnym — udostępnij link lub kod zaproszenia.
+
+Jeśli masz za sobą zakończone podróże, karta pod liczbą podróżujących proponuje budżet nowej: mediana dziennego kosztu na osobę z poprzednich podróży razy długość wyjazdu i liczba osób, z podziałem na kategorie. To szacunek, nie obietnica. Zostaw zaznaczone, a podróż powstanie z takim budżetem, który możesz w każdej chwili zmienić.
 
 ## Dzielenie wydatku
 
@@ -9048,6 +9158,10 @@ Tylko właściciel podróży może ją zarchiwizować — z ekranu konta podró�
 ## Powiadomienia
 
 Otrzymasz przypomnienie, gdy podróż się zakończy i czas będzie się rozliczyć. Możesz je wyłączyć w **Ustawienia → Powiadomienia**.
+
+## Podsumowanie wyjazdu
+
+Gdy wyjazd się zakończy, otwórz **Rozliczenie** i dotknij **Udostępnij podsumowanie wyjazdu**. Dostaniesz obraz z łączną kwotą, kosztem na osobę i na dzień, najdroższym dniem i głównymi kategoriami. Pokazuje tylko sumy grupy, nigdy wydatków pojedynczej osoby.
 
 ## Osobisty wskaźnik inflacji
 URL: https://ai-budget.pl/help/pl/personal-inflation-index/
@@ -9195,7 +9309,7 @@ Inteligentna lista zakupów to wspólna lista dla Twojego konta. W odróżnieniu
 
 ## Gdzie ją znaleźć
 
-Otwórz **Listę zakupów** z szybkich akcji na ekranie głównym albo przejdź do **Ustawienia → Lista zakupów**. Na koncie wspólnym wszyscy widzą tę samą listę i mogą ją edytować.
+Otwórz **Listę zakupów** z szybkich akcji na ekranie głównym albo otwórz sekcję **Lista zakupów** na zakładce **Plan**. Na koncie wspólnym wszyscy widzą tę samą listę i mogą ją edytować.
 
 ## Tworzenie list i przełączanie między nimi
 
@@ -9713,7 +9827,7 @@ Pieniądze z grupy są oddzielone od Twoich własnych finansów: nic z grupy nie
 
 Dotknij **Grupy** w szybkich akcjach na ekranie głównym. Zobaczysz swoje grupy i swoje saldo w każdej z nich, a także **Nowa grupa** i **Dołącz z linku**.
 
-Na komputerze (okno przeglądarki szersze niż około 1000 pikseli) **Grupy** znajdziesz też w szybkich linkach po prawej stronie ekranu głównego oraz w **Ustawieniach**. Grupy są wyświetlane w tabeli, a tworzenie grupy, dodawanie wydatku, rozliczanie i lista członków otwierają się w oknie nad stroną.
+Na komputerze (okno przeglądarki szersze niż około 1000 pikseli) **Grupy** znajdziesz też w szybkich linkach po prawej stronie ekranu głównego oraz w sekcji **Grupy** na zakładce **Plan**. Grupy są wyświetlane w tabeli, a tworzenie grupy, dodawanie wydatku, rozliczanie i lista członków otwierają się w oknie nad stroną.
 
 ## Tworzenie grupy
 
@@ -10026,3 +10140,64 @@ Imiona zwierząt i daty opieki nie są szyfrowane, nawet na koncie z szyfrowanie
 ## Kto może co zmieniać
 
 Właściciele i edytorzy mogą dodawać zwierzęta, przypisywać koszty i je usuwać. Obserwatorzy widzą zwierzęta i ich koszty, ale niczego nie zmienią.
+
+## Wszystkie funkcje — znajdź wszystko, co potrafi aplikacja
+URL: https://ai-budget.pl/help/pl/all-features/
+
+> Jeden ekran pokazuje wszystko, co potrafi aplikacja, pogrupowane według tego, co chcesz załatwić, a jedno wyszukiwanie znajduje funkcje, ustawienia i artykuły pomocy. Jeśli nic nie pasuje, możesz zapytać asystenta prosto z wyszukiwania.
+
+## Gdzie to znaleźć
+
+Na telefonie są trzy wejścia:
+
+- **lupa** u góry każdej zakładki, obok dzwonka — otwiera wyszukiwanie od razu z klawiaturą;
+- kafelek **Wszystkie funkcje** w **Szybkich akcjach** na **Pulpicie**;
+- **Zobacz wszystkie funkcje** na ekranie **Pomoc** (**Ustawienia → Pomoc**).
+
+Na komputerze (okno przeglądarki szersze niż ok. 1000 pikseli):
+
+- kliknij pole **Szukaj funkcji, ustawień, pomocy** na górnym pasku;
+- albo naciśnij **Ctrl+K** (**⌘K** na Macu) na dowolnym ekranie — nawet gdy piszesz w polu.
+
+## Katalog
+
+Gdy wyszukiwanie jest puste, ekran pokazuje wszystkie funkcje w grupach: **Dodawanie**, **Planowanie**, **Pieniądze**, **Analizy**, **Ceny** i **Razem**. Każdy kafelek ma jednolinijkowy opis; dotknij go, aby otworzyć funkcję. Funkcja bez własnego ekranu otwiera swój artykuł pomocy.
+
+Widzisz tylko to, z czego możesz teraz skorzystać. Na przykład kanał rodziny i prośby o zakup pojawiają się na koncie wspólnym, inwestycje na koncie inwestycyjnym, a funkcje, które coś zapisują, są ukryte dla obserwatora.
+
+## Wyszukiwanie
+
+Wpisz słowo po swojemu — nazwę, synonim albo to, co chcesz zrobić. Wyszukiwanie szuka naraz w trzech miejscach:
+
+- **Funkcje** — funkcje aplikacji po nazwie, opisie i potocznych słowach;
+- **Ustawienia** — ekrany ustawień, łącznie z tym, co jest w środku (np. „tryb ciemny” znajduje wygląd);
+- **Pomoc** — artykuły tego centrum pomocy.
+
+Wyszukiwanie działa bez internetu i w języku, który jest ustawiony w aplikacji.
+
+Jeśli nic nie pasuje, dotknij **Zapytaj asystenta: „…”** na końcu wyników. W zakładce **Czat AI** otworzy się nowa rozmowa z wpisanym już tekstem — przeczytaj go, popraw, jeśli chcesz, i wyślij sam. Nic nie zostanie wysłane, dopóki tego nie zrobisz.
+
+Na komputerze **↑** i **↓** przesuwają po wynikach, **Enter** otwiera wybrany, a **Esc** zamyka wyszukiwanie.
+
+## Etykiety na kafelkach
+
+Kafelek może mieć krótką etykietę:
+
+- **Używasz** — ta funkcja była już przez ciebie otwierana albo masz w niej dane (np. wydatki lub budżet);
+- **Jeszcze nie próbowane** — jeszcze z niej nie korzystasz; warto zajrzeć;
+- **Nowość** — funkcja doszła niedawno;
+- **Pro** — funkcja wymaga planu Pro. Kafelek i tak się otwiera, żebyś zobaczył, co potrafi.
+
+Etykiety to tylko słowa — aplikacja nigdy nie pokazuje, ile razy coś otwierałeś. Są wyliczane na twoim urządzeniu: to, co otwierałeś, nigdzie nie jest wysyłane i znika po wylogowaniu.
+
+## Jak ukryć kafelek
+
+Kafelek **Wszystkie funkcje** jest jedną z twoich szybkich akcji. Aby go ukryć albo przesunąć, otwórz **Ustawienia → Widżety pulpitu** i zmień tam szybkie akcje. Lupa u góry zakładek zostaje.
+
+## Podpowiedzi
+
+Czasem na ekranie pojawia się krótka podpowiedź, gdy coś da się tam zrobić prościej. Na przykład: menu kont proponuje wszystkie konta razem, suma na pulpicie przypomina, że obejmuje tylko to konto, dwie podobne kategorie są proponowane do scalenia, jeden sklep zapisany na kilka sposobów jest proponowany jako jedna nazwa, a po zmianie kategorii wydatku aplikacja proponuje przenieść też pozostałe wydatki z tego sklepu.
+
+Kolejne podpowiedzi pojawiają się, gdy: zapisujesz pierwszy wpis na innym koncie (zobacz konta obok siebie), sklep, którego właśnie użyłeś, jest też w podobnej kategorii (scal obie), wydatek na jednym koncie i przychód na drugim wyglądają na pieniądze przeniesione między twoimi kontami (zapisz je jako jeden przelew), opłata powtarza się co miesiąc (śledź ją jako subskrypcję), portfel ma kilka walut (ustaw alert kursowy), kategoria nie jest już używana (scal ją z inną), raport obejmuje jedno konto, choć może objąć wszystkie, wspólny paragon ma kilka pozycji (podziel go według pozycji) i znów używasz tego samego filtra (zachowaj go jako zapisany widok).
+
+Podpowiedź tylko proponuje. Dotknięcie otwiera odpowiedni ekran do potwierdzenia i nic się nie zmienia, dopóki tam nie potwierdzisz. Dotknij **✕**, aby ukryć podpowiedź — dla tej samej rzeczy już nie wróci.

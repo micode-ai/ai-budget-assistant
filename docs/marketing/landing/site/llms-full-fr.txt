@@ -3516,7 +3516,7 @@ Apres votre premiere connexion, vous verrez l'ecran **Bienvenue** :
 1. Votre compte **Personnel** est cree automatiquement
 2. Allez dans **Parametres** pour personnaliser votre profil, fuseau horaire et apparence
 3. Ajoutez votre premiere depense depuis le **Tableau de bord** en utilisant les boutons d'actions rapides
-4. Configurez un budget mensuel dans l'onglet **Budgets**
+4. Configurez un budget mensuel dans l'onglet **Plan** (section Budgets)
 
 ## Apercu de la navigation
 
@@ -3526,7 +3526,7 @@ L'application comporte 5 onglets principaux en bas de l'ecran :
 |---|---|
 | **Tableau de bord** | Apercu rapide, etat du budget, actions rapides |
 | **Transactions** | Consulter et gerer les depenses et revenus |
-| **Budgets** | Creer et suivre les limites de depenses |
+| **Plan** | Budgets, objectifs, dettes, abonnements et clôture du mois |
 | **Analyses** | Graphiques, aperçus et analyse des depenses |
 | **Chat IA** | Poser des questions sur vos finances |
 
@@ -3577,6 +3577,17 @@ Actions disponibles :
 
 Vous pouvez personnaliser cette barre : allez dans **Paramètres → Widgets du tableau de bord**, ouvrez la section **Actions rapides**, activez ou désactivez n'importe quelle action, et faites glisser les poignées pour les réordonner. **Revenu par voix** et **Scanner une facture** sont masqués par défaut — activez-les là si vous enregistrez vos revenus par voix ou en scannant des factures.
 
+## Pour vous
+
+Parfois, une carte **Pour vous** apparaît en haut du tableau de bord (sur ordinateur, dans la colonne de droite). Elle propose une fonction que vous n'avez pas encore essayée et qui correspond à ce que vous faites déjà — par exemple, si vous scannez des tickets, elle peut vous indiquer la vérification des prix du ticket.
+
+- Touchez la carte ou **Essayer** pour ouvrir la fonction. Une fois ouverte, la carte disparaît.
+- Touchez **Plus tard** pour masquer cette suggestion pendant un mois.
+- Après une suggestion, la suivante attend quelques jours, pour que la carte ne soit jamais insistante.
+- Quand rien ne correspond, il n'y a pas de carte.
+
+La suggestion est calculée sur votre appareil à partir de vos propres données ; rien n'est envoyé nulle part. Pour la désactiver, ouvrez **Paramètres → Widgets du tableau de bord** et désactivez **Pour vous**.
+
 ## Santé Financière
 
 Le widget **Santé Financière** affiche un score unique de 0 à 100 résumant votre santé financière globale pour le mois en cours :
@@ -3614,7 +3625,7 @@ Appuyez sur le widget pour ouvrir l'ecran complet des **Succes**, ou vous pouvez
 - Affiche vos depenses actuelles par rapport a votre budget mensuel (par ex. **2 846,83 zl sur 20 000,00 zl**)
 - Barre de progression avec code couleur : vert (sous controle), jaune (approche de la limite), rouge/orange (proche ou au-dela du budget)
 - Affiche le **pourcentage utilise** (par ex. 86 % utilise)
-- Appuyez sur la carte pour acceder a l'onglet **Budgets** pour plus de details
+- Appuyez sur la carte pour accéder à l'onglet **Plan** pour plus de détails
 
 > **Note :** Si aucun budget mensuel n'est defini, vous verrez une indication pour en creer un.
 
@@ -3695,6 +3706,19 @@ Appuyez sur **Appuyez pour voir les détails** pour ouvrir l'écran complet du C
 ## Tirer pour actualiser
 
 Tirez vers le bas n'importe ou sur le Tableau de bord pour actualiser toutes les donnees et synchroniser avec le serveur.
+
+## Votre première semaine
+
+Pendant vos sept premiers jours, l'écran d'accueil affiche une courte carte, **Votre première semaine**, avec l'essentiel, à un toucher chacun :
+
+- Ajoutez votre première dépense
+- Scannez un reçu
+- Enregistrez un revenu
+- Définissez le solde de votre portefeuille
+- Créez un budget
+- Fixez un objectif d'épargne
+
+Chaque ligne se coche toute seule quand ces données existent vraiment dans l'app — rien à cocher à la main. Une ligne cochée le reste. Touchez une ligne encore ouverte pour aller directement à son écran. La carte disparaît quand tout est fait (avec une courte ligne « tout est prêt »), après les sept jours, ou quand vous touchez **Masquer** (✕). Elle n'est pas montrée aux lecteurs d'un compte partagé, et tant qu'elle est affichée, la suggestion « Pour vous » patiente.
 
 ## FAQ
 
@@ -3946,6 +3970,10 @@ Lorsque vous ajoutez une dépense à l'étranger et que la localisation est déj
 ### Répéter une dépense
 
 Ouvrez une dépense et touchez l’icône **Répéter** pour créer une copie datée d’aujourd’hui (montant, catégorie, commerçant, tags). Elle s’ouvre pour une modification rapide. Les reçus, articles et répartitions ne sont pas copiés.
+
+## Exporter les reçus en ZIP
+
+Dans l'écran **Reçus**, réglez les filtres (période, magasin, catégorie, montant) et touchez **Exporter en ZIP**. Vous obtenez un fichier avec les images et PDF des reçus et un `index.csv` (date, magasin, montant, catégorie, nom de fichier), pratique pour votre comptable ou un remboursement. Jusqu'à 100 reçus (100 Mo) par export ; affinez les filtres pour le reste. Les reçus chiffrés de bout en bout ne sont pas inclus.
 
 ## Saisie vocale et scan de recus
 URL: https://ai-budget.pl/help/fr/voice-and-receipt/
@@ -4251,9 +4279,23 @@ URL: https://ai-budget.pl/help/fr/budgets/
 Les budgets vous aident à contrôler vos dépenses en définissant des limites pour des périodes spécifiques. L'application suit vos dépenses par rapport à ces limites et vous avertit lorsque vous approchez ou dépassez votre budget.
 
 
+## L'onglet Plan
+
+Le troisième onglet en bas de l'écran est **Plan**. Il rassemble tout ce que vous planifiez en courtes sections, chacune avec un **+** pour ajouter un élément et **Tout voir** pour ouvrir la liste complète :
+
+- **Budgets** — vos budgets en un coup d'œil ; **Tout voir** ouvre **Tous les budgets**, la liste décrite plus bas
+- **Objectifs** — vos objectifs d'épargne
+- **Dettes et échéanciers** — ce que vous devez et ce qu'on vous doit, avec le prochain paiement
+- **Abonnements** — vos paiements récurrents et leurs prochains renouvellements
+- **Liste d’envies** — ce que vous voulez acheter plus tard
+- **Clôturer le mois** — faites le point sur le mois et préparez le suivant
+- **Outils** — les autres outils de planification
+
+Une section encore vide vous invite à ajouter le premier élément. Si une section ne se charge pas, touchez-la pour réessayer. Si vous n'avez qu'un accès en lecture à un compte, les boutons **+** sont masqués. Sur ordinateur, les sections sont disposées en tableau.
+
 ## Liste des budgets
 
-L'onglet **Budgets** affiche tous vos budgets actifs :
+L'écran **Tous les budgets** (**Plan → Budgets → Tout voir**) affiche tous vos budgets actifs :
 
 - **Nom du budget** et période (Quotidien, Hebdomadaire, Mensuel, Annuel, Personnalisé)
 - **Barre de progression** — indicateur visuel des dépenses par rapport à la limite
@@ -4269,7 +4311,7 @@ L'onglet **Budgets** affiche tous vos budgets actifs :
 
 ### Étape par étape
 
-1. Appuyez sur **Créer un budget** dans l'onglet Budgets (ou le bouton **+**)
+1. Appuyez sur **Créer un budget** dans **Tous les budgets** (ou le bouton **+**, ou le **+** de la section Budgets de l'onglet Plan)
 2. Entrez un **Nom de budget** (par ex. "Courses mensuelles") — facultatif : laissé vide, le budget prend le nom de sa catégorie ou de sa période (« Budget mensuel »)
 3. Sélectionnez la **Devise**
 4. Choisissez un **Mode de budget** :
@@ -4496,7 +4538,7 @@ Chaque carte d'apercu a un niveau de gravite : critique (rouge), avertissement (
 ### Depenses par jour de la semaine (Graphique par jour)
 
 - Analyse des habitudes montrant quels jours vous depensez le plus
-- Apercu : "Vous depensez le plus le samedi"
+- Les barres montrent la moyenne par jour (un mois avec cinq samedis ne fausse rien) ; aperçu : "Samedis : 31 % des dépenses"
 
 ### Par marchands
 
@@ -4506,6 +4548,10 @@ Chaque carte d'apercu a un niveau de gravite : critique (rouge), avertissement (
 - Les noms qui ne diffèrent que par les majuscules ou les espaces (*Lidl*, *LIDL*) comptent comme un seul commerçant ; sous chaque nom, vous voyez combien d'achats vous y avez faits et le panier moyen
 
 Si le même magasin apparaît sous plusieurs noms, ouvrez **Paramètres → Marchands** pour les réorganiser : appuyez sur **Sélectionner**, cochez les variantes et **Fusionner** en un seul nom. L'application suggère également des groupes probables (par exemple plusieurs entrées *Biedronka*) que vous pouvez fusionner en un seul appui — afin qu'ils comptent comme un seul marchand dans ces graphiques.
+
+### Habitudes
+
+Commerçants chez qui vous faites souvent de petits achats (au moins 12 achats sur les 90 derniers jours, répartis sur au moins 6 semaines). Vous voyez le nombre de passages, l'achat moyen, le coût mensuel et un chiffre annuel. Le chiffre annuel n'est qu'une projection à ce rythme, ni une prévision ni un jugement.
 
 ### Par membre
 
@@ -4862,6 +4908,10 @@ Dans Telegram, WhatsApp et Slack, quand vos mots correspondent à plusieurs chos
 
 **Free et Pro :** Free couvre les dépenses par catégorie (ou une catégorie) pour cette semaine ou ce mois. Tout le reste - projets, étiquettes, magasins, mots, revenus, autres périodes, répartition par magasin ou dans le temps - est Pro. Vous pouvez demander jusqu'à 10 graphiques toutes les 10 minutes.
 
+## Questions épinglées
+
+Appuyez longuement sur l'un de vos messages et choisissez **Épingler la question**. Les questions épinglées apparaissent en puces au-dessus du champ de texte (et dans la liste des conversations sur ordinateur). Touchez une puce pour reposer la question avec les données actuelles ; appuyez longuement pour la désépingler. Jusqu'à 8 questions.
+
 ## Histoire des depenses
 URL: https://ai-budget.pl/help/fr/spending-story/
 
@@ -5137,7 +5187,7 @@ La fonctionnalite Portefeuille vous permet de suivre vos soldes reels dans chaqu
 Accedez au Portefeuille depuis :
 - **Tableau de bord** — appuyez sur **Tout voir** a cote de la section Soldes du Portefeuille
 - **Tableau de bord** — appuyez sur le bouton d'action rapide **Transferts** pour un acces rapide aux transferts
-- **Parametres** — allez dans Portefeuille > **Soldes**
+- **Menu du compte** — choisissez **Portefeuille**
 
 Pour chaque devise, vous verrez :
 
@@ -5160,7 +5210,7 @@ Une devise apparaît d'elle-même dans le portefeuille dès que vous y enregistr
 
 Definissez votre solde de depart pour chaque devise :
 
-1. Allez dans **Parametres** > **Portefeuille** > **Definir le solde**
+1. Allez dans le menu du compte > **Portefeuille** > **Definir le solde**
 2. Selectionnez la **Devise** (USD, EUR, PLN, GBP, UAH, RUB ou BYN)
 3. Entrez le **Montant** — votre solde reel actuel dans cette devise
 4. Appuyez sur **Enregistrer**
@@ -5192,7 +5242,7 @@ Echangez de l'argent entre vos portefeuilles de devises :
 
 ### Etape par etape
 
-1. Appuyez sur **Change** dans les actions rapides du Tableau de bord, ou allez dans **Parametres** > **Portefeuille**
+1. Appuyez sur **Change** dans les actions rapides du Tableau de bord, ou allez dans le menu du compte > **Portefeuille**
 2. Selectionnez la devise **De** (par ex. USD) — appuyez sur une pastille de devise pour selectionner
 3. Selectionnez la devise **Vers** (par ex. EUR) — appuyez sur une pastille de devise pour selectionner
 4. Entrez le montant dans le champ "De" ou "Vers" — l'autre se calcule automatiquement
@@ -5263,7 +5313,7 @@ Transferez de l'argent entre vos differents comptes (par ex. de Entreprise a Per
 
 ### Etape par etape
 
-1. Allez dans **Parametres** > **Portefeuille** > **Transfert**
+1. Allez dans le menu du compte > **Portefeuille** > **Transfert**
 2. Selectionnez le **Compte source** — le compte d'ou l'argent sera debite. Chaque pastille de compte affiche son solde actuel
 3. Selectionnez le **Compte destination** — le compte qui recevra l'argent
 4. Selectionnez la **Devise** du transfert
@@ -5351,7 +5401,7 @@ Dans un compte partagé, tous les membres voient les transferts qui le concernen
 
 Si le solde du portefeuille ne correspond plus à l'argent que vous avez réellement — à cause de petits achats non saisis —, inutile de les chercher :
 
-1. Ouvrez **Paramètres** > **Portefeuille** et touchez **Corriger** sur la carte de la devise
+1. Ouvrez le menu du compte > **Portefeuille** et touchez **Corriger** sur la carte de la devise
 2. Saisissez le **solde réel** — l'application affiche la différence
 3. Touchez **Enregistrer la correction**
 
@@ -5380,20 +5430,20 @@ URL: https://ai-budget.pl/help/fr/settings/
 
 Accedez aux Parametres en appuyant sur l'**icone d'engrenage** dans le coin superieur droit de n'importe quel ecran.
 
-Les parametres sont organises en categories. Appuyez sur une categorie pour ouvrir son ecran dedie :
+Les paramètres sont regroupés en sections intitulées. Appuyez sur une ligne pour ouvrir son écran :
 
-| Categorie | Contenu |
+| Section | Contenu |
 |---|---|
-| **Profil et compte** | Nom, e-mail, fuseau horaire, devise |
-| **Gerer le plan** | Plan actuel, utilisation, options de mise a niveau |
-| **Apparence et langue** | Theme, langue |
-| **Preferences IA** | Style de reponse, selection du modele |
-| **Widgets du tableau de bord** | Afficher ou masquer les widgets de l'ecran d'accueil |
-| **Notifications et integrations** | Notifications push, bot Telegram |
-| **Securite et chiffrement** | Configuration du chiffrement de bout en bout |
-| **Portefeuille** | Soldes, dettes, solde initial |
-| **Donnees et rapports** | Synchronisation, rapports par e-mail, sauvegarde et restauration |
-| **A propos** | Version, aide, support, mentions legales |
+| **Compte** | Profil, comptes, votre plan, sécurité et chiffrement |
+| **Personnaliser** | Apparence et langue, widgets du tableau de bord et actions rapides, notifications, préférences IA |
+| **Saisie et connexions** | Importer des transactions, bots de chat, reçus par e-mail, applications connectées |
+| **Données** | Données de référence (catégories, commerçants, produits, tags, projets et plus), rapports, synchronisation et sauvegardes |
+| **Aide** | Aide, Écrire au développeur, Nouveautés, À propos |
+| **Partager** | Inviter des amis, Partager AI Budget |
+
+Certaines lignes n'apparaissent que lorsque la fonctionnalité est disponible pour votre compte (par exemple les reçus par e-mail ou les applications connectées). Sur un ordinateur (l'application web sur un écran large), les mêmes sections apparaissent dans la colonne de gauche, et les écrans de données de référence sont listés directement sous **Données**.
+
+> **Astuce :** La ligne **Aide** ouvre directement le centre d'aide — plus besoin de passer par À propos.
 
 ## Profil et compte
 
@@ -6407,6 +6457,19 @@ Chaque dette affiche :
 
 Appuyez sur une carte de dette pour voir les details complets de la depense ou du revenu et enregistrer des remboursements.
 
+## Paiements échelonnés (BNPL)
+
+Un achat payé en plusieurs fois — Klarna, PayPo, un crédit à 0 % — peut être suivi comme **paiement échelonné**. La carte **Paiements échelonnés** se trouve sur l’écran Dettes et Prêts, sous les cartes de synthèse.
+
+1. Touchez **Ajouter un plan** sur la carte (ou **+** → **Paiement échelonné**)
+2. Saisissez le marchand ou un nom, le montant total, la devise et le nombre d’échéances
+3. Choisissez la fréquence (tous les N mois ou semaines) et la date de la première échéance
+4. Choisissez éventuellement une catégorie, puis touchez **Créer le plan**
+
+Rien n’est enregistré à la création. Chaque ligne indique combien d’échéances sont payées, le montant et la date de la suivante et ce qui reste ; l’en-tête de la carte indique ce qui est dû dans les 30 prochains jours.
+
+Ouvrez un plan pour voir tout l’échéancier. **Payer la prochaine échéance** la marque payée et l’enregistre comme dépense à la date du jour, dans la catégorie du plan. **Annuler le plan** ignore les échéances non payées ; les dépenses déjà enregistrées restent. Les lecteurs d’un compte partagé voient les plans sans pouvoir les modifier. Les échéances reçoivent les mêmes rappels que les dettes — 3 jours avant et le lendemain de la date — et toucher le rappel ouvre le plan. Sur ordinateur, le plan et le formulaire s’ouvrent dans une fenêtre au-dessus de l’écran des dettes.
+
 ## Notifications push
 
 Si une dette a une date d'échéance, l'application envoie des notifications push automatiques :
@@ -7276,6 +7339,18 @@ Si aucune des banques ci-dessus ne correspond et que le fichier n'a pas une disp
 
 Les banques déjà listées ci-dessus (mBank, PKO BP, Erste, Alior, Revolut, Wise) ne sont pas concernées par tout ceci — elles s'importent exactement comme décrit plus haut sur cette page.
 
+## Virements entre vos propres comptes
+
+Quand vous transférez de l'argent d'un de vos comptes vers un autre (par exemple du compte courant vers l'épargne) et importez les deux relevés, le même argent apparaîtrait sinon deux fois : comme dépense sur un compte et comme revenu sur l'autre.
+
+En important le second relevé, l'aperçu affiche une section **« On dirait des virements entre vos comptes »**. Chaque carte indique le montant, la ligne de ce relevé et l'opération correspondante déjà importée dans votre autre compte, ainsi que la fiabilité de la correspondance.
+
+- Les cartes **Correspondance sûre** (même jour, ou un libellé du type « virement interne ») sont acceptées par défaut ; les cartes **Correspondance possible** attendent votre choix.
+- Touchez **Accepter** pour enregistrer la paire comme un seul virement, ou **Ignorer** pour importer la ligne normalement.
+- Les lignes acceptées sont marquées **Sera enregistré comme virement** dans la liste et ne comptent ni comme dépenses ni comme revenus.
+
+Après l'import, le virement apparaît dans **Portefeuille → Virements** et remplace l'opération correspondante de l'autre compte. Seuls les montants dans la même devise sont rapprochés. **Annuler** cet import rétablit tout.
+
 ## Historique des imports et Annuler
 
 La section **Imports précédents** affiche les 20 derniers imports. Touchez la **flèche d'annulation** (↩) pour annuler un import. Toutes les transactions de ce lot seront supprimées.
@@ -7336,6 +7411,12 @@ Les catégories classifient les dépenses et revenus. Chacune a un nom et une co
 - Les catégories système ne peuvent pas être supprimées
 - Si une catégorie que vous avez attribuée n'apparaît pas sur vos autres appareils, ouvrez l'application une fois en ligne : les attributions sont renvoyées automatiquement
 - Une catégorie encore utilisée par des dépenses, des budgets ou des sous-catégories ne peut pas être supprimée : supprimez-les ou réaffectez-les d'abord
+
+### Fusionner des catégories
+
+Pour regrouper deux catégories, ouvrez une catégorie, touchez **Fusionner avec une autre catégorie** et choisissez celle qui reprend tout. Les transactions, sous-catégories et limites de budget y sont déplacées (les limites d’un même budget sont additionnées). La catégorie fusionnée est ensuite supprimée. Cette action est irréversible et nécessite une connexion internet.
+
+Quand la suppression d’une catégorie est bloquée parce qu’elle est encore utilisée, le message propose **Fusionner avec une autre catégorie** comme solution. Seuls les propriétaires et éditeurs peuvent fusionner, et uniquement des catégories du même type (dépense avec dépense, revenu avec revenu). Les catégories par défaut ne peuvent pas être fusionnées dans une autre, mais d’autres catégories peuvent être fusionnées avec elles.
 
 ## Commerçants
 
@@ -7403,7 +7484,7 @@ Chaque abonnement contient :
 ## Ajouter un abonnement
 
 **Manuellement :**
-1. Allez dans **Paramètres → Abonnements** (ou appuyez sur le lien « Abonnements » sur l'écran d'accueil)
+1. Allez dans **Plan → Abonnements** (ou appuyez sur le lien « Abonnements » sur l'écran d'accueil)
 2. Appuyez sur le bouton **+**
 3. Saisissez le nom, le montant, le cycle de facturation et la date de prochain renouvellement
 4. Appuyez sur **Enregistrer**
@@ -7444,6 +7525,10 @@ Appuyez sur n'importe quel abonnement pour ouvrir l'écran de modification. Vous
 ## Rôle Observateur
 
 Si votre rôle dans le compte est **Observateur**, vous pouvez consulter la liste des abonnements mais vous ne pouvez pas en ajouter, modifier ou supprimer.
+
+## Résilier un abonnement
+
+Ouvrez un abonnement et touchez **Résilier ou gérer**. Pour les services courants, la page de résiliation du service s'ouvre ; sinon, nous cherchons sur le web comment résilier. À votre retour, l'app demande **Résilié ?** — répondez oui et l'abonnement devient inactif.
 
 ## Application web
 URL: https://ai-budget.pl/help/fr/web-app/
@@ -7497,7 +7582,7 @@ En dessous d’environ 1024 pixels de large — ce qui inclut la plupart des tab
 Dans une fenêtre large, les Réglages gardent toute la liste sur le côté gauche, et l'élément choisi s'ouvre à côté au lieu de remplacer la page — vous passez donc du Profil aux Notifications, aux Catégories et au reste sans revenir en arrière chaque fois.
 
 - La barre d'adresse suit votre choix : vous pouvez **mettre une page de réglages en favori** ou la recharger et retomber exactement où vous étiez.
-- Quelques lignes s'ouvrent toujours en pleine page, parce que ce sont des lieux de travail et non des interrupteurs : **Portefeuille**, **Liste de courses**, **Demandes d'achat**, **Abonnements** et **Import**.
+- Quelques lignes s'ouvrent toujours en pleine page, parce que ce sont des lieux de travail et non des interrupteurs : **Portefeuille**, **Liste de courses**, **Demandes d'achat** et **Import**.
 - Ouvrir un compte depuis la gestion des comptes, ou un projet depuis les Projets, ouvre aussi une pleine page — avec ses propres boutons de modification et de suppression dans la barre de titre, et une flèche de retour qui vous ramène à la liste avec la même ligne mise en évidence.
 - La **déconnexion** se trouve sur la page Réglages elle-même, quand rien n'est sélectionné ; la roue dentée de la barre du haut y ramène.
 
@@ -7511,7 +7596,7 @@ Le tableau de bord se sert de la place supplémentaire pour mettre devant vous c
 - Les **raccourcis dont vous vous servez le plus** se trouvent dans cette colonne étroite : enregistrer un change de devise, transférer de l’argent entre comptes, le convertisseur, vos abonnements, la liste de courses et les demandes d’achat. Les trois premiers s’ouvrent par-dessus le tableau de bord ; les autres sont des écrans à part entière. Quels raccourcis apparaissent, et dans quel ordre, dépend de la même liste **Actions rapides** dans Réglages → Widgets que celle du téléphone : désactivez-en un là-bas et il disparaît aussi ici.
 - **Tout ce que vous ajoutez s'ouvre par-dessus le tableau de bord** — une dépense, un solde de départ, un budget — vous restez donc sur l'écran que vous lisiez.
 - La **cloche** ouvre vos alertes et vos invitations sous forme de panneau, et non de page séparée.
-- Un **compte tout neuf** voit une courte liste de premiers pas au lieu d'un écran de cartes vides : scanner un ticket, en saisir un à la main, ou définir un solde de départ.
+- Un **compte tout neuf** voit la carte **Votre première semaine** dans la colonne étroite — et, sur un tableau de bord vide, sous forme d'une bande de six étapes avec une ✕ — au lieu d'une simple liste de premiers pas. Chaque étape ouvre son formulaire par-dessus le tableau de bord.
 
 ## Le chat sur un grand écran
 
@@ -7647,6 +7732,19 @@ Réponses possibles :
 - **Oui, mais retarde un objectif** — abordable, mais votre objectif d'épargne « X » est décalé d'environ N jours.
 - **Attendez le jour de paie** — abordable après l'arrivée de vos prochains revenus attendus (la date suggérée est affichée).
 
+## Liste d’envies avec délai d’attente
+
+Vous avez envie de quelque chose sans en être sûr ? Mettez-le dans la **Liste d’envies** et laissez-vous du temps avant d’acheter. Elle s’ouvre depuis l’onglet **Analyses**, dans la rangée d’outils à côté du Simulateur de scénarios.
+
+1. Touchez **Ajouter une envie**, saisissez ce que vous voulez, son prix et la devise.
+2. Choisissez un délai : **24 heures**, **7 jours**, **30 jours** ou **Personnalisée** (1 à 365 jours), puis touchez **Lancer l’attente**.
+3. Pendant l’attente, l’élément affiche le temps restant et une remarque neutre issue du calcul Dépense sûre — par exemple « Tient dans ce que vous pouvez dépenser aujourd’hui sans risque » ou « Plus que ce qui reste ce mois-ci ». La remarque informe ; la décision vous appartient.
+4. À la fin de l’attente, vous recevez une notification et l’élément passe dans **Prêt à décider**. Touchez **Acheter** pour ouvrir le formulaire de dépense habituel prérempli (rien n’est enregistré tant que vous ne l’avez pas enregistré), ou **Renoncer** si vous n’en voulez plus.
+
+**Économisé en attendant** additionne les prix des choses auxquelles vous avez renoncé, séparément pour chaque devise. C’est une estimation — vous ne les auriez peut-être jamais achetées — et non de l’argent réellement déplacé. **Supprimer** retire une envie sans la compter.
+
+La liste d’envies est personnelle : dans un compte partagé, les autres membres ne voient pas vos envies. Les lecteurs ne peuvent pas ajouter ni modifier d’envies.
+
 ## Capture automatique Android
 
 Sur Android, l'application peut créer automatiquement une dépense à partir des notifications push de votre banque — pour ne manquer aucune transaction même lorsque vous n'êtes pas dans l'application.
@@ -7695,20 +7793,20 @@ Les demandes d'achat permettent à n'importe quel membre du compte de proposer u
 
 ## Créer une demande
 
-1. Allez dans **Paramètres → Demandes d'achat**.
+1. Ouvrez l'onglet **Plan** et allez à la section **Demandes d'achat** (comptes partagés uniquement).
 2. Appuyez sur le bouton **+**.
 3. Remplissez le titre et le montant (obligatoires). Vous pouvez optionnellement ajouter une catégorie, un commerçant, une description, une photo et une date limite.
 4. Appuyez sur **Envoyer** — tous les autres membres du compte recevront une notification et pourront voter.
 
 ## Voter
 
-Ouvrez la demande depuis **Paramètres → Demandes d'achat** ou depuis la notification push. Appuyez sur **Approuver**, **Refuser** ou **S'abstenir**. Vous pouvez modifier votre vote à tout moment tant que la demande est en attente.
+Ouvrez la demande depuis **Plan → Demandes d'achat** ou depuis la notification push. Appuyez sur **Approuver**, **Refuser** ou **S'abstenir**. Vous pouvez modifier votre vote à tout moment tant que la demande est en attente.
 
 Les membres Telegram et WhatsApp peuvent voter directement depuis le message du bot en utilisant les boutons en ligne.
 
 ## Règles d'approbation
 
-Le propriétaire du compte peut définir la règle d'approbation sous **Paramètres → Demandes d'achat → Règle d'approbation** :
+Le propriétaire du compte peut définir la règle d'approbation sous **Plan → Demandes d'achat → Règle d'approbation** :
 
 - **Majorité** (par défaut) — plus de la moitié de tous les membres doit approuver.
 - **Unanime** — chaque membre doit approuver ; un refus ferme la demande.
@@ -7773,6 +7871,16 @@ Tous les membres (y compris les observateurs) peuvent réagir.
 - **Carte groupée (plusieurs le même jour)** — appuyez sur **Afficher les détails** pour développer la liste, puis appuyez sur une ligne individuelle.
 - **Carte de demande d'achat** — ouvre le détail de la demande d'achat.
 
+## Commentaires sur une transaction
+
+Demandez « c'était quoi ? » directement sur la transaction plutôt que dans une autre discussion. Ouvrez une dépense ou un revenu d'un compte partagé ou de voyage et touchez **Commentaires** pour lire le fil et répondre. Sur ordinateur, le fil se trouve en bas de la fenêtre de la transaction.
+
+- Tous les membres peuvent commenter, lecteurs compris. Vous ne pouvez supprimer que vos propres commentaires.
+- Une transaction commentée affiche une bulle avec le nombre de commentaires dans la liste.
+- Quand quelqu'un commente une transaction que vous avez ajoutée, vous recevez une notification (sous *Activité Compte Partagé* dans les réglages des notifications) ; la toucher ouvre la transaction avec le fil.
+- Les commentaires ne sont pas disponibles sur les comptes personnels ni sur les comptes chiffrés de bout en bout : le serveur ne peut pas chiffrer un commentaire.
+- Une transaction ajoutée hors ligne peut être commentée une fois synchronisée.
+
 ## Confidentialité
 
 Le fil affiche l'activité de tous les membres du compte partagé. Les noms de marchands et les descriptions sont intentionnellement omis (ils peuvent être chiffrés sur l'appareil). Les cartes n'affichent que le montant et la devise.
@@ -7785,6 +7893,8 @@ URL: https://ai-budget.pl/help/fr/group-trip-wallet/
 ## Créer un voyage
 
 Allez dans **Ajouter un compte** et choisissez **Voyage**. Donnez-lui un nom, choisissez une date de fin et la devise que vous utiliserez principalement. Invitez vos compagnons de voyage comme pour tout compte partagé — partagez le lien ou le code d'invitation.
+
+Si vous avez déjà des voyages terminés, une carte sous le nombre de voyageurs propose un budget pour le nouveau : la médiane du coût quotidien par personne de vos voyages passés, multipliée par la durée et le nombre de personnes, avec une répartition par catégorie. C'est une estimation, pas une promesse. Laissez la case cochée et le voyage est créé avec ce budget, modifiable à tout moment.
 
 ## Partager une dépense
 
@@ -7822,6 +7932,10 @@ Seul le propriétaire du voyage peut l'archiver, depuis l'écran du compte voyag
 ## Notifications
 
 Vous recevrez un rappel lorsqu'un voyage se termine et qu'il est temps de régler les comptes. Vous pouvez désactiver cela dans **Paramètres → Notifications**.
+
+## Récap du voyage
+
+Quand un voyage est terminé, ouvrez **Régler les comptes** et touchez **Partager le récap du voyage**. Vous obtenez une image avec le total dépensé, le coût par personne et par jour, le jour le plus cher et les principales catégories. Elle n'affiche que les totaux du groupe, jamais les dépenses d'une personne.
 
 ## Indice d'Inflation Personnel
 URL: https://ai-budget.pl/help/fr/personal-inflation-index/
@@ -7969,7 +8083,7 @@ La Liste de courses intelligente est une liste partagée pour votre compte. Cont
 
 ## Où la trouver
 
-Ouvrez **Liste de courses** depuis les accès rapides de l'écran d'accueil, ou allez dans **Paramètres → Liste de courses**. Sur un compte partagé, tout le monde voit et modifie la même liste.
+Ouvrez **Liste de courses** depuis les accès rapides de l'écran d'accueil, ou ouvrez la section **Liste de courses** de l'onglet **Plan**. Sur un compte partagé, tout le monde voit et modifie la même liste.
 
 ## Créer et changer de liste
 
@@ -8487,7 +8601,7 @@ L'argent des groupes reste séparé de vos propres finances : rien d'un groupe n
 
 Touchez **Groupes** dans les actions rapides de l'écran d'accueil. Vous voyez vos groupes et votre solde dans chacun, ainsi que **Nouveau groupe** et **Rejoindre avec un lien**.
 
-Sur un ordinateur (fenêtre de navigateur plus large qu'environ 1000 pixels), **Groupes** se trouve aussi dans les liens rapides à droite de l'écran d'accueil et dans **Paramètres**. Vos groupes s'affichent dans un tableau, et la création d'un groupe, l'ajout d'une dépense, le règlement et la liste des membres s'ouvrent dans une fenêtre par-dessus la page.
+Sur un ordinateur (fenêtre de navigateur plus large qu'environ 1000 pixels), **Groupes** se trouve aussi dans les liens rapides à droite de l'écran d'accueil et dans la section **Groupes** de l'onglet **Plan**. Vos groupes s'affichent dans un tableau, et la création d'un groupe, l'ajout d'une dépense, le règlement et la liste des membres s'ouvrent dans une fenêtre par-dessus la page.
 
 ## Créer un groupe
 
@@ -8800,3 +8914,64 @@ Les noms des animaux et les dates de soins ne sont pas chiffrés, même sur un c
 ## Qui peut modifier quoi
 
 Les propriétaires et éditeurs peuvent ajouter des animaux, attribuer des dépenses et les retirer. Les lecteurs voient les animaux et leurs dépenses, mais ne peuvent rien modifier.
+
+## Toutes les fonctions — trouver tout ce que fait l’app
+URL: https://ai-budget.pl/help/fr/all-features/
+
+> Un seul écran rassemble tout ce que fait l’app, regroupé selon ce que vous voulez faire, et une seule recherche trouve les fonctions, les réglages et les articles d’aide. Si rien ne convient, vous pouvez interroger l’assistant directement depuis la recherche.
+
+## Où le trouver
+
+Sur le téléphone, il y a trois entrées :
+
+- la **loupe** en haut de chaque onglet, à côté de la cloche — elle ouvre la recherche avec le clavier déjà affiché ;
+- la tuile **Toutes les fonctions** dans les **Actions rapides** du **Tableau de bord** ;
+- **Parcourir toutes les fonctions** sur l’écran **Aide** (**Réglages → Aide**).
+
+Sur un ordinateur (une fenêtre de navigateur de plus de 1000 pixels de large environ) :
+
+- cliquez sur le champ **Rechercher fonctions, réglages, aide** dans la barre du haut ;
+- ou appuyez sur **Ctrl+K** (**⌘K** sur Mac) depuis n’importe quel écran — même pendant que vous tapez dans un champ.
+
+## Le catalogue
+
+Tant que la recherche est vide, l’écran montre toutes les fonctions par groupes : **Saisir**, **Planifier**, **Argent**, **Analyses**, **Prix** et **Ensemble**. Chaque tuile a une description d’une ligne ; touchez-la pour ouvrir la fonction. Une fonction sans écran à elle ouvre son article d’aide.
+
+Vous ne voyez que ce que vous pouvez utiliser maintenant. Par exemple, le fil familial et les demandes d’achat apparaissent sur un compte partagé, les investissements sur un compte d’investissement, et les fonctions qui enregistrent quelque chose sont masquées pour un lecteur.
+
+## Rechercher
+
+Tapez avec vos propres mots — un nom, un synonyme ou ce que vous voulez faire. La recherche regarde à trois endroits à la fois :
+
+- **Fonctions** — les fonctions de l’app, par nom, description et mots du quotidien ;
+- **Réglages** — les écrans de réglages, y compris ce qu’ils contiennent (par exemple « mode sombre » trouve l’apparence) ;
+- **Aide** — les articles de ce centre d’aide.
+
+La recherche fonctionne sans internet et dans la langue choisie dans l’app.
+
+Si rien ne convient, touchez **Demander à l’assistant : « … »** à la fin des résultats. Une nouvelle conversation s’ouvre dans **Chat IA** avec votre texte déjà saisi — relisez-le, modifiez-le si vous voulez et envoyez-le vous-même. Rien n’est envoyé avant que vous le fassiez.
+
+Sur un ordinateur, **↑** et **↓** parcourent les résultats, **Entrée** en ouvre un et **Échap** ferme la recherche.
+
+## Les étiquettes sur les tuiles
+
+Une tuile peut porter une courte étiquette :
+
+- **Vous l’utilisez** — vous avez déjà ouvert cette fonction ou vous y avez déjà des données (par exemple des dépenses ou un budget) ;
+- **Pas encore essayé** — vous ne l’avez pas encore utilisée ; ça vaut le coup d’œil ;
+- **Nouveau** — la fonction a été ajoutée récemment ;
+- **Pro** — la fonction demande l’offre Pro. La tuile s’ouvre quand même, pour que vous voyiez ce qu’elle fait.
+
+Les étiquettes ne sont que des mots — l’app n’affiche jamais combien de fois vous avez ouvert quelque chose. Elles sont calculées sur votre appareil : ce que vous avez ouvert n’est envoyé nulle part et s’efface à la déconnexion.
+
+## Masquer la tuile
+
+La tuile **Toutes les fonctions** est l’une de vos actions rapides. Pour la masquer ou la déplacer, ouvrez **Réglages → Widgets du tableau de bord** et modifiez-y les actions rapides. La loupe en haut des onglets reste.
+
+## Suggestions
+
+Parfois, un écran affiche une courte suggestion lorsqu’une chose pourrait y être faite plus simplement. Par exemple : le menu des comptes propose tous vos comptes ensemble, le total du tableau de bord rappelle qu’il ne couvre que ce compte, deux catégories qui se ressemblent sont proposées à la fusion, un même magasin écrit de plusieurs façons est proposé sous un seul nom et, après avoir changé la catégorie d’une dépense, l’app propose de déplacer aussi les autres dépenses de ce magasin.
+
+D’autres suggestions apparaissent quand : vous enregistrez votre première opération dans un autre compte (voir vos comptes côte à côte), un magasin que vous venez d’utiliser figure aussi dans une catégorie semblable (fusionner les deux), une dépense dans un compte et un revenu dans un autre ressemblent à de l’argent déplacé entre vos propres comptes (les enregistrer comme un seul virement), un prélèvement revient chaque mois (le suivre comme abonnement), votre portefeuille contient plusieurs devises (créer une alerte de taux), une catégorie n’est plus utilisée (la fusionner avec une autre), un rapport ne couvre qu’un compte alors qu’il peut les couvrir tous, un ticket partagé contient plusieurs articles (le partager par article) et vous réutilisez le même filtre (le garder comme vue enregistrée).
+
+Une suggestion ne fait que proposer. En la touchant, l’écran adapté s’ouvre pour confirmer, et rien ne change tant que vous n’avez pas confirmé. Touchez **✕** pour masquer une suggestion : elle ne reviendra pas pour la même chose.

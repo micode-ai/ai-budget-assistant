@@ -3628,7 +3628,7 @@ After your first login, you'll see the **Welcome** screen:
 1. Your **Personal** account is created automatically
 2. Go to **Settings** to customize your profile, timezone, and appearance
 3. Add your first expense from the **Dashboard** using the quick action buttons
-4. Set up a monthly budget in the **Budgets** tab
+4. Set up a monthly budget in the **Plan** tab (Budgets section)
 
 ## Navigation Overview
 
@@ -3638,7 +3638,7 @@ The app has 5 main tabs at the bottom of the screen:
 |---|---|
 | **Dashboard** | Quick overview, budget status, quick actions |
 | **Transactions** | View and manage expenses and income |
-| **Budgets** | Create and track spending limits |
+| **Plan** | Budgets, goals, debts, subscriptions and closing the month |
 | **Analytics** | Charts, insights, and spending analysis |
 | **AI Chat** | Ask questions about your finances |
 
@@ -3689,6 +3689,17 @@ Available actions:
 
 You can customize this strip: go to **Settings → Dashboard Widgets**, open the **Quick actions** section, toggle any action on or off, and drag the handles to reorder them. **Voice Income** and **Scan Invoice** are hidden by default — turn them on there if you track income by voice or invoice scan.
 
+## For you
+
+Sometimes a **For you** card appears at the top of the Dashboard (on desktop, in the right-hand column). It suggests one feature you have not tried yet that fits something you already do — for example, if you scan receipts, it may point you to the receipt price check.
+
+- Tap the card or **Try it** to open the feature. Once you have opened it, the card goes away.
+- Tap **Not now** to hide that suggestion for a month.
+- After a suggestion ends, the next one waits a few days, so the card never nags.
+- When nothing fits, there is no card at all.
+
+The suggestion is worked out on your device from your own data; nothing about it is sent anywhere. To turn it off, go to **Settings → Dashboard Widgets** and switch off **For you**.
+
 ## Financial Health Score
 
 The **Financial Health Score** widget shows a single 0–100 score summarizing your overall financial health for the current month:
@@ -3726,7 +3737,7 @@ Tap this card to open the full **Achievements** screen with all badges, streak d
 - Shows your current spending against your monthly budget (e.g., **2 846,83 zl of 20 000,00 zl**)
 - Color-coded progress bar: green (under control), yellow (approaching limit), red/orange (near or over budget)
 - Displays **percentage used** (e.g., 86% used)
-- Tap the card to navigate to the **Budgets** tab for details
+- Tap the card to navigate to the **Plan** tab for details
 
 > **Note:** If no monthly budget is set, you'll see a hint to create one.
 
@@ -3807,6 +3818,19 @@ Tap **Tap to view details** to open the full Calendar screen with three tabs:
 ## Pull to Refresh
 
 Pull down anywhere on the Dashboard to refresh all data and sync with the server.
+
+## Your first week
+
+In your first seven days, the home screen shows a short card called **Your first week** with the basics, one tap each:
+
+- Add your first expense
+- Scan a receipt
+- Record an income
+- Set your wallet balance
+- Set a budget
+- Set a savings goal
+
+Each line ticks itself when you really have that data in the app — nothing to check off by hand. A line that has ticked stays ticked. Tap a line that is still open to go straight to its screen. The card disappears once everything is done (with a short "all set" line), after the seven days, or when you tap **Hide** (✕). It is not shown to viewers of a shared account, and while it is on screen the "For you" suggestion waits.
 
 ## FAQ
 
@@ -4058,6 +4082,10 @@ When you add an expense abroad and location access is already allowed, a small c
 ### Repeat a past expense
 
 Open an expense and tap the **Repeat** icon to create a copy dated today (amount, category, merchant, tags). It opens for a quick edit. Receipts, items and splits are not copied.
+
+## Exporting receipts as a ZIP
+
+In the **Receipts** screen, set your filters (period, store, category, amount) and tap **Export ZIP**. You get one file with the receipt images and PDFs plus an `index.csv` listing date, store, amount, category and file name — handy for your accountant or a refund claim. Up to 100 receipts (100 MB) per export; narrow the filters for the rest. End-to-end encrypted receipts are not included.
 
 ## Voice Input & Receipt Scanning
 URL: https://ai-budget.pl/help/en/voice-and-receipt/
@@ -4364,9 +4392,23 @@ URL: https://ai-budget.pl/help/en/budgets/
 Budgets help you control your spending by setting limits for specific time periods. The app tracks your expenses against these limits and notifies you when you're approaching or exceeding your budget.
 
 
+## The Plan tab
+
+The third tab at the bottom of the screen is **Plan**. It gathers everything you plan with into short sections, each with a **+** to add something and **See all** to open the full list:
+
+- **Budgets** — your budgets at a glance; **See all** opens **All budgets**, the list described below
+- **Goals** — your savings goals
+- **Debts & instalments** — what you owe and what is owed to you, with the next payment
+- **Subscriptions** — your recurring charges and their next renewals
+- **Wishlist** — things you want to buy later
+- **Close the month** — review the month and get ready for the next one
+- **Tools** — the other planning tools
+
+A section with nothing in it yet invites you to add the first item. If a section cannot be loaded, tap it to try again. If you only have viewing access to an account, the **+** buttons are hidden. On a computer the sections are laid out as a board.
+
 ## Budget List
 
-The **Budgets** tab shows all your active budgets:
+**All budgets** (**Plan → Budgets → See all**) shows all your active budgets:
 
 - **Budget name** and period (Daily, Weekly, Monthly, Yearly, Custom)
 - **Progress bar** — visual indicator of spending vs. limit
@@ -4382,7 +4424,7 @@ The **Budgets** tab shows all your active budgets:
 
 ### Step-by-step
 
-1. Tap **Create Budget** on the Budgets tab (or the **+** button)
+1. Tap **Create Budget** on **All budgets** (or the **+** button, or the **+** in the Budgets section of the Plan tab)
 2. Enter a **Budget Name** (e.g., "Monthly Groceries") — optional: left empty, the budget is named after its category, or after its period ("Monthly Budget")
 3. Select the **Currency**
 4. Choose a **Budget Mode**:
@@ -4609,7 +4651,7 @@ Each insight card has severity: critical (red), warning (yellow), or info (blue)
 ### Spending by Day of Week (Weekday Chart)
 
 - Pattern analysis showing which days you spend the most
-- Insight: "You spend the most on Saturdays"
+- Bars show the average per day (a month with five Saturdays does not skew it); insight: "Saturdays: 31% of spending"
 
 ### By Merchants
 
@@ -4619,6 +4661,10 @@ Each insight card has severity: critical (red), warning (yellow), or info (blue)
 - Names that differ only in capital letters or spaces (*Lidl*, *LIDL*) count as one merchant; under each name you see how many purchases you made there and the average purchase
 
 If the same shop appears under several names, open **Settings → Merchants** to tidy them up: tap **Select**, tick the variants, and **Merge** them into one name. The app also suggests likely groups (for example several *Biedronka* entries) that you can merge in a single tap — so they count as one merchant in these charts.
+
+### Habits
+
+Merchants you buy from often in small amounts (at least 12 purchases over the last 90 days, spread across at least 6 weeks). For each you see the number of visits, the average purchase, the monthly cost and a yearly figure. The yearly figure is only a projection at this pace — it is not a forecast or a judgment.
 
 ### By Member
 
@@ -4990,6 +5036,10 @@ In Telegram, WhatsApp and Slack, when your words fit more than one thing (say a 
 
 **Free and Pro:** Free covers spending by category (or one category) for this week or this month. Everything else - projects, tags, stores, words, income, other periods, store or over-time breakdowns - is Pro. You can request up to 10 charts every 10 minutes.
 
+## Pinned questions
+
+Long-press one of your own messages and choose **Pin question**. Pinned questions appear as chips above the text field (and in the conversation list on desktop). Tap a chip to ask it again with current data; long-press a chip to unpin it. You can pin up to 8 questions.
+
 ## Spending Story
 URL: https://ai-budget.pl/help/en/spending-story/
 
@@ -5265,7 +5315,7 @@ The Wallet feature lets you track your actual balances in each supported currenc
 Access the Wallet from:
 - **Dashboard** — tap **See All** next to the Wallet Balances section
 - **Dashboard** — tap the **Transfers** quick action button for quick access to transfers
-- **Settings** — go to Wallet > **Balances**
+- **Account menu** — choose **Wallet**
 
 For each currency, you'll see:
 
@@ -5304,7 +5354,7 @@ At the top of the Wallet screen, the **Balance History** card shows how your tot
 
 Set your starting balance for each currency:
 
-1. Go to **Settings** > **Wallet** > **Set Balance**
+1. Go to the account menu > **Wallet** > **Set Balance**
 2. Select the **Currency** (USD, EUR, PLN, GBP, UAH, RUB, or BYN)
 3. Enter the **Amount** — your current real-world balance in that currency
 4. Tap **Save**
@@ -5320,7 +5370,7 @@ Exchange money between your currency wallets:
 
 ### Step-by-step
 
-1. Tap **Exchange** from the Dashboard quick actions, or go to **Settings** > **Wallet**
+1. Tap **Exchange** from the Dashboard quick actions, or go to the account menu > **Wallet**
 2. Select the **From** currency (e.g., USD) — tap a currency chip to select
 3. Select the **To** currency (e.g., EUR) — tap a currency chip to select
 4. Enter the amount in either the "From" or "To" field — the other auto-calculates
@@ -5391,7 +5441,7 @@ Account transfers let you move money between different accounts — for example,
 
 ### Step-by-step
 
-1. Go to **Settings** > **Wallet** > **Transfer**
+1. Go to the account menu > **Wallet** > **Transfer**
 2. Select the **From Account** (the source account) — each account chip shows its current balance
 3. Select the **To Account** (the destination account)
 4. Choose the **Currency**
@@ -5479,7 +5529,7 @@ In a shared account, every member sees the transfers that touch it, whoever reco
 
 If the wallet has drifted from the money you really have — small purchases you never logged — you do not need to hunt for them:
 
-1. Go to **Settings** > **Wallet** and tap **Correct** on the currency card
+1. Go to the account menu > **Wallet** and tap **Correct** on the currency card
 2. Type the **real balance** — the app shows the difference
 3. Tap **Save correction**
 
@@ -5508,20 +5558,20 @@ URL: https://ai-budget.pl/help/en/settings/
 
 Access Settings by tapping the **gear icon** in the top-right corner of any screen.
 
-Settings are organized into categories. Tap any category to open its dedicated screen:
+Settings are grouped into labelled sections. Tap any row to open its screen:
 
-| Category | What's inside |
+| Section | What's inside |
 |---|---|
-| **Profile & Account** | Name, email, timezone, currency |
-| **Manage Plan** | Current plan, usage, upgrade options |
-| **Appearance & Language** | Theme, language |
-| **AI Preferences** | Response style, model selection |
-| **Dashboard Widgets** | Show or hide home screen widgets |
-| **Notifications & Integrations** | Push alerts, Telegram bot |
-| **Security & Encryption** | End-to-end encryption setup |
-| **Wallet** | Balances, debts, initial balance |
-| **Data & Reports** | Sync, email reports, backup & restore |
-| **About** | Version, help, support, legal |
+| **Account** | Profile, accounts, your plan, security and encryption |
+| **Personalise** | Appearance and language, dashboard widgets and quick actions, notifications, AI preferences |
+| **Capture & connect** | Bank import, chat bots, e-mail receipts, connected apps |
+| **Data** | Reference data (categories, merchants, products, tags, projects and more), reports, sync and backups |
+| **Help** | Help center, write to the developer, What's New, About |
+| **Share** | Invite friends, share the app |
+
+Some rows appear only when the feature is available for your account (for example e-mail receipts or connected apps). On a computer (the web app on a wide screen) the same sections appear in the left column, and the reference data screens are listed directly under **Data**.
+
+> **Tip:** The **Help** row opens the help center directly — you no longer need to go through About.
 
 ## Profile & Account
 
@@ -6550,6 +6600,19 @@ Each debt shows:
 
 Tap a debt card to view the full expense or income details, where you can record repayments.
 
+## Instalment Plans (BNPL)
+
+A purchase you pay in parts — Klarna, PayPo, a store 0% plan — can be tracked as an **instalment plan**. The **Instalment plans** card sits on the Debts & Loans screen, under the summary cards.
+
+1. Tap **Add plan** on the card (or **+** → **Instalment plan**)
+2. Enter the merchant or name, the total amount, the currency and the number of payments
+3. Choose how often you pay (every N months or weeks) and the date of the first payment
+4. Optionally pick a category, then tap **Create plan**
+
+Nothing is recorded when you create the plan. Each card row shows how many payments are paid, the next payment's amount and date, and what is left; the card header shows what falls due in the next 30 days.
+
+Open a plan to see its full schedule. **Pay next instalment** marks the next payment paid and records it as an expense dated today, in the plan's category. **Cancel plan** skips the unpaid payments; expenses already recorded stay. Viewers of a shared account can see plans but not change them. Instalment payments get the same reminders as debts — 3 days before and the day after a due date — and tapping one opens the plan. On a computer, plans and the create form open in a dialog over the Debts screen.
+
 ## Push Reminders
 
 When a debt has a due date, the app sends automatic push notifications to keep you on track:
@@ -7479,6 +7542,18 @@ If none of the banks above fit and the file isn't a simple column layout the app
 
 Banks already listed above (mBank, PKO BP, Erste, Alior, Revolut, Wise) are unaffected by any of this — they import exactly as described earlier on this page.
 
+## Transfers between your own accounts
+
+When you move money from one of your accounts to another (say, from your current account to savings) and import both statements, the same money would otherwise show up twice — as an expense in one account and an income in the other.
+
+When you import the second statement, the preview shows a **"Looks like transfers between your accounts"** section. Each card shows the amount, the row from this statement and the matching transaction already imported into your other account, plus how sure the match is.
+
+- **Strong match** cards (same day, or a description like "own transfer") are accepted by default; **Possible match** cards wait for you.
+- Tap **Accept** to save the pair as one transfer, or **Ignore** to import the row as usual.
+- Accepted rows are marked **Will be saved as a transfer** in the list and are not counted as expenses or incomes.
+
+After the import, the transfer appears under **Wallet → Transfers** and the matching transaction in the other account is replaced by it. Only same-currency amounts are matched. **Undo** on that import restores everything as it was.
+
 ## Past imports & Undo
 
 The **Past imports** section at the bottom of **Settings → Import transactions** shows the last 20 imports — source, date, and row count.
@@ -7549,6 +7624,12 @@ Categories classify your expenses and income. Each has a name and a color.
 - A category that is still used by expenses, budgets or sub-categories cannot be deleted — delete or reassign those first
 
 **Tip:** Use distinct colors for categories you want to spot quickly in charts.
+
+### Merging categories
+
+To combine two categories, open a category, tap **Merge into another category** and pick the category that takes over. Everything moves there: transactions, sub-categories and budget limits (limits in the same budget are added together). The merged category is then deleted. This cannot be undone and needs an internet connection.
+
+When deleting a category is blocked because it is still in use, the message offers **Merge into another category** as the way out. Only owners and editors can merge, and only categories of the same type (expense into expense, income into income). Built-in categories cannot be merged away, but other categories can be merged into them.
 
 ## Merchants
 
@@ -7624,7 +7705,7 @@ Each subscription stores:
 ## Adding a Subscription
 
 **Manually:**
-1. Go to **Settings → Subscriptions** (or tap the Subscriptions link on the home screen)
+1. Go to **Plan → Subscriptions** (or tap the Subscriptions link on the home screen)
 2. Tap the **+** button
 3. Fill in the name, amount, billing cycle, and next renewal date
 4. Tap **Save**
@@ -7665,6 +7746,10 @@ Tap any subscription to open the edit screen. You can:
 ## Viewer Role
 
 If your account role is **Viewer**, you can see the subscription list but cannot add, edit, or delete subscriptions.
+
+## Cancelling a subscription
+
+Open a subscription and tap **Cancel or manage**. For popular services it opens the service's own cancel page; for others it searches the web for how to cancel. When you come back, the app asks **Did you cancel?** — answer yes and the subscription becomes inactive.
 
 ## Web App
 URL: https://ai-budget.pl/help/en/web-app/
@@ -7718,7 +7803,7 @@ Below about 1024 pixels wide — which includes most tablets held upright — th
 On a wide window, Settings keeps the whole list down the left side, and the one you pick opens beside it instead of replacing the page — so you can move between Profile, Notifications, Categories and the rest without going back each time.
 
 - The address bar follows your choice, so you can **bookmark a settings page** or reload it and land back where you were.
-- A few rows still open as a full page, because they are places to work rather than switches: **Wallet**, **Shopping list**, **Purchase requests**, **Subscriptions** and **Import**.
+- A few rows still open as a full page, because they are places to work rather than switches: **Wallet**, **Shopping list**, **Purchase requests** and **Import**.
 - Opening one account from Manage accounts, or one project from Projects, also opens a full page — with its own edit and delete buttons in the title bar, and a back arrow that brings you back to the list with the same row still highlighted.
 - **Signing out** lives on the Settings page itself with nothing selected; the gear in the top bar takes you back there.
 
@@ -7732,7 +7817,7 @@ The dashboard uses the extra room to put what needs your attention in front of y
 - The **shortcuts you reach for often** stand in that narrow column: recording a currency exchange, moving money between accounts, the converter, your subscriptions, the shopping list and purchase requests. The first three open over the dashboard; the rest are their own screens. Which shortcuts appear, and in what order, comes from the same **Quick actions** list in Settings → Widgets that your phone uses — turn one off there and it goes from here too.
 - **Anything you add opens over the dashboard** — an expense, a starting balance, a budget — so you stay on the screen you were reading.
 - The **bell** opens your alerts and invitations as a panel instead of a separate page.
-- A **brand-new account** sees a short setup checklist rather than a screen of empty cards: scan a receipt, type one in, or set a starting balance.
+- A **new account** sees the **Your first week** card in the narrow column — and, on an empty dashboard, as a band of six steps with a ✕ — instead of a plain checklist. Each step opens its form over the dashboard.
 
 ## The Chat on a Wide Screen
 
@@ -7873,6 +7958,19 @@ Possible answers:
 - **Yes, but delays a goal** — affordable, but your savings goal "X" slips by approximately N days.
 - **Wait until payday** — affordable after your next expected income arrives (the suggested date is shown).
 
+## Wishlist with a waiting period
+
+Want something but not sure? Put it on the **Wishlist** and give yourself time before buying. Open it from the **Analytics** tab, in the row of tools next to the Scenario Simulator.
+
+1. Tap **Add a wish**, enter what you want, its price and currency.
+2. Choose a wait: **24 hours**, **7 days**, **30 days**, or **Custom** (1–365 days), then tap **Start the wait**.
+3. While it waits, the item shows the time left and a neutral note from the Safe to Spend engine — for example "Fits within today's safe-to-spend amount" or "More than what is left this month". The note informs; the decision stays yours.
+4. When the wait is over you get a notification, and the item moves to **Ready to decide**. Tap **Buy** to open the usual expense form already filled in (nothing is recorded until you save it), or **Drop** if you no longer want it.
+
+**Saved by waiting** adds up the prices of the things you dropped, separately for each currency. It is an estimate — you might never have bought them — not money that was actually moved anywhere. **Delete** removes a wish without counting it.
+
+The wishlist is personal: in a shared account the other members do not see your wishes. Viewers cannot add or change wishes.
+
 ## Android auto-capture
 
 On Android, the app can automatically create an expense from your bank's push notifications — so you never miss a transaction even when you're away from the app.
@@ -7921,20 +8019,20 @@ Purchase Requests let any account member propose a purchase for group approval b
 
 ## Creating a request
 
-1. Go to **Settings → Purchase Requests**.
+1. Open the **Plan** tab and go to the **Purchase Requests** section (shared accounts only).
 2. Tap the **+** button.
 3. Fill in the title and amount (required). Optionally add a category, merchant, description, photo, and deadline.
 4. Tap **Send** — all other account members receive a notification and can vote.
 
 ## Voting
 
-Open the request from **Settings → Purchase Requests** or from the push notification. Tap **Approve**, **Reject**, or **Abstain**. You can change your vote at any time while the request is still pending.
+Open the request from **Plan → Purchase Requests** or from the push notification. Tap **Approve**, **Reject**, or **Abstain**. You can change your vote at any time while the request is still pending.
 
 Telegram and WhatsApp members can vote directly from the bot message using the inline buttons.
 
 ## Approval rules
 
-The account owner can set the approval rule under **Settings → Purchase Requests → Approval rule**:
+The account owner can set the approval rule under **Plan → Purchase Requests → Approval rule**:
 
 - **Majority** (default) — more than half of all members must approve.
 - **Unanimous** — every member must approve; one rejection closes the request.
@@ -7999,6 +8097,16 @@ All members (including viewers) can react.
 - **Grouped card (multiple on same day)** — tap **Show details** to expand the list, then tap an individual row to open it.
 - **Purchase request card** — tap to open the purchase request detail screen.
 
+## Comments on a transaction
+
+Ask "what was this?" right on the transaction instead of in another chat. Open an expense or income in a shared or trip account and tap **Comments** to read the thread and write a reply. On a computer the thread sits at the bottom of the transaction window.
+
+- Every member can comment, viewers included. You can delete only your own comments.
+- A transaction with comments shows a speech-bubble count in the transactions list.
+- When someone comments on a transaction you added, you get a notification (under *Shared Account Activity* in notification settings); tapping it opens the transaction with the thread.
+- Comments are not available on personal accounts or on accounts with end-to-end encryption: the server cannot encrypt a comment.
+- A transaction added offline can be commented on once it has synced.
+
 ## Privacy
 
 The feed shows activity from all members of the shared account. There is no option to hide individual transactions from the feed in v1.
@@ -8013,6 +8121,8 @@ URL: https://ai-budget.pl/help/en/group-trip-wallet/
 ## Creating a trip
 
 Go to **Add account** and choose **Trip**. Give it a name, pick an end date, and choose the currency you'll mostly be spending in. Invite your travel companions the same way you'd invite anyone to a shared account — share the invite link or code.
+
+If you have finished trips before, a card under the traveller count suggests a budget for the new one: the median daily cost per person on your past trips, times the trip length and number of travellers, with a category split. It is an estimate, not a promise. Leave it ticked and the trip is created with a budget of that size, which you can edit any time.
 
 ## Splitting an expense
 
@@ -8050,6 +8160,10 @@ Only the trip owner can archive it, from the trip account screen.
 ## Notifications
 
 You'll get a reminder when a trip ends and it's time to settle up. You can turn this off in **Settings → Notifications**.
+
+## Trip recap
+
+Once a trip has ended, open **Settle Up** and tap **Share trip recap**. You get an image with the total spent, the cost per person and per day, the biggest day and the top categories. It shows group totals only, never what any one person spent.
 
 ## Personal Inflation Index
 URL: https://ai-budget.pl/help/en/personal-inflation-index/
@@ -8197,7 +8311,7 @@ The Smart Shopping List is a shared checklist for your account. Unlike a plain l
 
 ## Where to Find It
 
-Open **Shopping list** from the home screen quick actions, or go to **Settings → Shopping list**. On a shared account, everyone sees and edits the same list.
+Open **Shopping list** from the home screen quick actions, or open the **Shopping list** section of the **Plan** tab. On a shared account, everyone sees and edits the same list.
 
 ## Creating and Switching Lists
 
@@ -8715,7 +8829,7 @@ Group money is kept separate from your own finances: nothing in a group shows up
 
 Tap **Groups** in the quick actions on the home screen. You'll see your groups and your balance in each, plus **New group** and **Join with link**.
 
-On a computer (a browser window wider than about 1000 pixels), **Groups** is also in the quick links on the right of the home screen and in **Settings**. Your groups appear as a table, and creating a group, adding an expense, settling up and the member list open in a window over the page.
+On a computer (a browser window wider than about 1000 pixels), **Groups** is also in the quick links on the right of the home screen and in the **Groups** section of the **Plan** tab. Your groups appear as a table, and creating a group, adding an expense, settling up and the member list open in a window over the page.
 
 ## Creating a group
 
@@ -9028,3 +9142,64 @@ Pet names and care dates are not encrypted, even on an account with end-to-end e
 ## Who can change what
 
 Owners and editors can add pets, assign costs and remove them. Viewers see the pets and their costs but cannot change anything.
+
+## All features — find anything the app can do
+URL: https://ai-budget.pl/help/en/all-features/
+
+> One screen lists everything the app can do, grouped by what you want to get done, and one search finds features, settings and help articles. If nothing fits, you can ask the assistant straight from the search.
+
+## Where to find it
+
+On the phone there are three ways in:
+
+- the **magnifier** at the top of every tab, next to the bell — it opens the search with the keyboard already up;
+- the **All features** tile in the **Quick actions** on the **Dashboard**;
+- **Browse all features** on the **Help** screen (**Settings → Help**).
+
+On a computer (a browser window wider than about 1000 pixels):
+
+- click the **Search features, settings, help** field in the top bar;
+- or press **Ctrl+K** (**⌘K** on a Mac) on any screen — even while you are typing in a field.
+
+## The catalog
+
+With an empty search the screen shows every feature in groups: **Capture**, **Plan**, **Money**, **Insights**, **Prices** and **Together**. Each tile has a one-line description; tap it to open the feature. A feature that has no screen of its own opens its help article.
+
+You only see what you can use right now. For example, family feed and purchase requests appear on a shared account, investments on an investment account, and writing features are hidden for a viewer.
+
+## Searching
+
+Type a word in your own words — a name, a synonym or what you want to do. The search looks in three places at once:
+
+- **Features** — the app's features, by name, description and everyday words for them;
+- **Settings** — settings screens, including what is inside them (for example "dark mode" finds Appearance);
+- **Help** — articles of this help center.
+
+The search works without internet and in the language the app is set to.
+
+If nothing fits, tap **Ask the assistant: "…"** at the end of the results. A new chat opens on **AI Chat** with your text already typed in — read it, change it if you like, and send it yourself. Nothing is sent until you do.
+
+On a computer use **↑** and **↓** to move through the results, **Enter** to open one, and **Esc** to close the search.
+
+## The labels on the tiles
+
+A tile can carry a short label:
+
+- **You use this** — you have opened this feature, or you already have data in it (for example expenses or a budget);
+- **Not tried yet** — you have not used it yet; worth a look;
+- **New** — the feature was added recently;
+- **Pro** — the feature needs a Pro plan. The tile still opens, so you can see what it does.
+
+The labels are words only — the app never shows how often you opened something. They are worked out on your device: what you opened is not sent anywhere and is cleared when you sign out.
+
+## Turning the tile off
+
+The **All features** tile is one of your quick actions. To hide it or move it, open **Settings → Dashboard Widgets** and change the quick actions there. The magnifier at the top of the tabs stays.
+
+## Hints
+
+Sometimes a screen shows a short hint when something there could be done more easily. For example: the account menu offers all your accounts together, the dashboard total reminds you it covers this account only, two categories that look alike are offered for merging, one shop spelled several ways is offered as a single name, and after you change an expense's category the app offers to move that shop's other expenses too.
+
+More hints appear when: you record your first entry in another account (see your accounts side by side), a shop you just used also appears in a similar category (merge the two), an expense in one account and an income in another look like money moved between your own accounts (record them as one transfer), a charge repeats every month (track it as a subscription), your wallet holds several currencies (get a rate alert), a category is no longer used (merge it into another), a report covers one account while it can cover all of them, a shared receipt has several items (split it by item), and you use the same filter again (keep it as a saved view).
+
+A hint only suggests. Tapping it opens the right screen to confirm, and nothing changes until you confirm there. Tap **✕** to hide a hint — it will not come back for the same thing.
