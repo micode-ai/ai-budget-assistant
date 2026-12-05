@@ -44,3 +44,4 @@ export * from './child';
 export * from './all-accounts';
 export * from './support';
 export * from './close-out';
+export * from './hints';

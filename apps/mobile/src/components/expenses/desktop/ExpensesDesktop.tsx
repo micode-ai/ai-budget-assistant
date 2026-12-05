@@ -27,6 +27,7 @@ import { ExpensesDesktopDialogs } from './ExpensesDesktopDialogs';
 import { useVehicles } from '@/features/vehicles/useVehicles';
 import { usePets } from '@/features/pets/usePets';
 import { useCommentCounts } from '@/features/transactionComments/useTransactionComments';
+import { replaceMergedMerchants } from '@/features/contextHints/merchantHints';
 
 /** The Map toggle only ever applied to the expenses stream (income carries no
  *  location) — mirrors the exact conditional `ExpensesMobile` uses, so a
@@ -426,6 +427,8 @@ export function ExpensesDesktop() {
     onCustomMonthChange: handleCustomMonthChange,
     kind,
     onKindChange: setKind,
+    onMerchantsMerged: (sources: string[], target: string) =>
+      setActive((a) => ({ ...a, merchant: replaceMergedMerchants(a.merchant, sources, target) })),
   };
 
   return (

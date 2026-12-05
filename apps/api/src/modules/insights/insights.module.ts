@@ -9,6 +9,7 @@ import { CashFlowForecastService } from './cash-flow-forecast.service';
 import { NetWorthService } from './net-worth.service';
 import { NetWorthController } from './net-worth.controller';
 import { SafeToSpendService } from './safe-to-spend.service';
+import { ContextHintsService } from './context-hints.service';
 import { WrappedService } from './wrapped.service';
 import { InflationShieldService } from './inflation-shield.service';
 import { InsightNotificationLedger } from './insight-notification-ledger.service';
@@ -45,6 +46,7 @@ import { InflationShieldTrackingModule } from './inflation-shield-tracking.modul
     StoryService,
     FatFinderService,
     SafeToSpendService,
+    ContextHintsService,
     NetWorthService,
     CashFlowForecastService,
     WrappedService,

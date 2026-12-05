@@ -32,6 +32,8 @@ import {
 import { fontFamilies } from '@/theme/typography';
 import { Button } from '@/components/shared/Button';
 import { CategoryMergeSheet } from './CategoryMergeSheet';
+import { ContextHint } from '@/components/shared/ContextHint';
+import { useSimilarCategoriesHint } from '@/features/contextHints/useSimilarCategoriesHint';
 
 
 /**
@@ -136,6 +138,9 @@ export function CategoriesSettings() {
   const [dragging, setDragging] = useState(false);
   // "Merge into…" (ABA-915): the category being merged away, or null.
   const [mergeSource, setMergeSource] = useState<Category | null>(null);
+
+  // H4 (context hints): a pair of look-alike categories, offered as a merge above the list.
+  const similarHint = useSimilarCategoriesHint({ slot: 'categoriesList' });
 
   const openMerge = (category: Category) => {
     if (!canEdit) return;
@@ -366,6 +371,16 @@ export function CategoriesSettings() {
           contentContainerStyle={styles.content}
           scrollEnabled={!dragging}
         >
+          {similarHint.view && (
+            <View style={styles.hint}>
+              <ContextHint
+                text={similarHint.view.text}
+                actionLabel={similarHint.view.actionLabel}
+                onAction={similarHint.view.onAction}
+                onDismiss={similarHint.view.onDismiss}
+              />
+            </View>
+          )}
           {renderSection(t('categories.expenseCategories'), expenseTree, 'expense')}
           {renderSection(t('categories.incomeCategories'), incomeTree, 'income')}
         </SettingsScreenScroll>
@@ -530,6 +545,7 @@ export function CategoriesSettings() {
       </SheetDialog>
 
       <CategoryMergeSheet source={mergeSource} onClose={() => setMergeSource(null)} />
+      <CategoryMergeSheet {...similarHint.mergeSheet} />
     </>
   );
 }
@@ -545,6 +561,7 @@ const createStyles = (theme: Theme) => ({
     flex: 1,
   },
   scrollView: { flex: 1 },
+  hint: { marginTop: theme.spacing[2] },
   content: { padding: theme.spacing[4], paddingBottom: theme.spacing[10] },
   sectionHeader: {
     flexDirection: 'row' as const,

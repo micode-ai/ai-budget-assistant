@@ -52,6 +52,14 @@ describe('buildForYouCandidates', () => {
     expect(one('all-accounts', { ctx: ctx({ accountCount: 1 }) }).triggered).toBe(false);
   });
 
+  it('For you skips the all-accounts rule when it is suppressed', () => {
+    const multi = { ctx: ctx({ accountCount: 2 }) };
+    expect(one('all-accounts', multi).available).toBe(true);
+    expect(one('all-accounts', { ...multi, suppressedFeatureIds: ['all-accounts'] }).available).toBe(false);
+    // Only the named feature is suppressed.
+    expect(one('purchase-requests', { ctx: ctx({ accountType: 'shared' }), suppressedFeatureIds: ['all-accounts'] }).available).toBe(true);
+  });
+
   it('the month-end trigger follows the financial-month window', () => {
     expect(one('close-out', { now: new Date(2026, 11, 30, 12), anchorDay: null }).triggered).toBe(true);
     expect(one('close-out', { now: new Date(2026, 11, 15, 12), anchorDay: null }).triggered).toBe(false);

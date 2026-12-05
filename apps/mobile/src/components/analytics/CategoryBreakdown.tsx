@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -9,10 +10,18 @@ import { drillView } from '@/features/analytics/categoryDrillView';
 import { useDrillParent } from '@/features/analytics/useDrillParent';
 import { CategoryDrillBreadcrumb } from './CategoryDrillBreadcrumb';
 import { fontFamilies } from '@/theme/typography';
+import { ContextHint } from '@/components/shared/ContextHint';
+import { CategoryMergeSheet } from '@/components/settings/categories/CategoryMergeSheet';
+import { useSimilarCategoriesHint } from '@/features/contextHints/useSimilarCategoriesHint';
 
 interface Props {
   categorySpending: CategorySpending[];
   currency: string;
+  /**
+   * The screen draws anomaly-ALERT cards (the anomaly-alerts feature): silences the H4 hint (context
+   * hints). Not QuickInsights' "vs 3-month average" list — that one does not silence.
+   */
+  anomalyVisible?: boolean;
 }
 
 const formatChartValue = (value: number) => {
@@ -22,7 +31,7 @@ const formatChartValue = (value: number) => {
   return value.toFixed(0);
 };
 
-export function CategoryBreakdown({ categorySpending, currency }: Props) {
+export function CategoryBreakdown({ categorySpending, currency, anomalyVisible }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
@@ -31,6 +40,12 @@ export function CategoryBreakdown({ categorySpending, currency }: Props) {
   const drill = (row: CategorySpending) => {
     if (row.children && row.children.length > 0) setDrillParentId(row.categoryId);
   };
+  // H4: a caption under a look-alike pair, only when both of its rows are on screen.
+  const similarHint = useSimilarCategoriesHint({
+    slot: 'categoryBreakdown',
+    rowIds: rows.map((r) => r.categoryId),
+    anomalyVisible,
+  });
 
   return (
     <>
@@ -77,41 +92,54 @@ export function CategoryBreakdown({ categorySpending, currency }: Props) {
             const isAbove = delta != null && delta > 0;
             const drillable = !parent && !!category.children && category.children.length > 0;
             const Row = drillable ? TouchableOpacity : View;
+            const hintHere = !!similarHint.view && !!category.categoryId && similarHint.view.anchorId === category.categoryId;
             return (
-              <Row
-                key={`${category.categoryId ?? 'none'}-${index}`}
-                style={styles.categoryItem}
-                {...(drillable ? { onPress: () => drill(category), accessibilityRole: 'button' as const } : {})}
-              >
-                <View style={styles.categoryInfo}>
-                  <View style={[styles.categoryDot, { backgroundColor: category.color }]} />
-                  <Text style={styles.categoryName}>{category.name}</Text>
-                  {drillable && <Text style={styles.chevron}>›</Text>}
-                </View>
-                <View style={styles.categoryValues}>
-                  <Text style={styles.categoryAmount}>
-                    {formatCurrency(category.amount, currency)}
-                  </Text>
-                  <Text style={styles.categoryPercent}>{category.percentage.toFixed(0)}%</Text>
-                  {showChip && (
-                    <View style={[
-                      styles.vsAvgChip,
-                      { backgroundColor: isAbove ? theme.colors.dangerLight : theme.colors.successLight },
-                    ]}>
-                      <Text style={[
-                        styles.vsAvgChipText,
-                        { color: isAbove ? theme.colors.danger : theme.colors.success },
+              <Fragment key={`${category.categoryId ?? 'none'}-${index}`}>
+                <Row
+                  style={styles.categoryItem}
+                  {...(drillable ? { onPress: () => drill(category), accessibilityRole: 'button' as const } : {})}
+                >
+                  <View style={styles.categoryInfo}>
+                    <View style={[styles.categoryDot, { backgroundColor: category.color }]} />
+                    <Text style={styles.categoryName}>{category.name}</Text>
+                    {drillable && <Text style={styles.chevron}>›</Text>}
+                  </View>
+                  <View style={styles.categoryValues}>
+                    <Text style={styles.categoryAmount}>
+                      {formatCurrency(category.amount, currency)}
+                    </Text>
+                    <Text style={styles.categoryPercent}>{category.percentage.toFixed(0)}%</Text>
+                    {showChip && (
+                      <View style={[
+                        styles.vsAvgChip,
+                        { backgroundColor: isAbove ? theme.colors.dangerLight : theme.colors.successLight },
                       ]}>
-                        {isAbove ? '+' : ''}{Math.round(delta!)}%
-                      </Text>
-                    </View>
-                  )}
-                </View>
-              </Row>
+                        <Text style={[
+                          styles.vsAvgChipText,
+                          { color: isAbove ? theme.colors.danger : theme.colors.success },
+                        ]}>
+                          {isAbove ? '+' : ''}{Math.round(delta!)}%
+                        </Text>
+                      </View>
+                    )}
+                  </View>
+                </Row>
+                {hintHere && similarHint.view && (
+                  <View style={styles.hint}>
+                    <ContextHint
+                      text={similarHint.view.text}
+                      actionLabel={similarHint.view.actionLabel}
+                      onAction={similarHint.view.onAction}
+                      onDismiss={similarHint.view.onDismiss}
+                    />
+                  </View>
+                )}
+              </Fragment>
             );
           })}
         </View>
       )}
+      <CategoryMergeSheet {...similarHint.mergeSheet} />
     </>
   );
 }
@@ -148,6 +176,9 @@ const createStyles = (theme: Theme) => ({
     padding: theme.spacing[4],
     marginBottom: theme.spacing[5],
     ...theme.shadows.sm,
+  },
+  hint: {
+    marginBottom: theme.spacing[2],
   },
   categoryItem: {
     backgroundColor: theme.colors.surface,

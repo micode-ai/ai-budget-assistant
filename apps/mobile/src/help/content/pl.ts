@@ -5834,6 +5834,12 @@ Etykiety to tylko słowa — aplikacja nigdy nie pokazuje, ile razy coś otwiera
 ## Jak ukryć kafelek
 
 Kafelek **Wszystkie funkcje** jest jedną z twoich szybkich akcji. Aby go ukryć albo przesunąć, otwórz **Ustawienia → Widżety pulpitu** i zmień tam szybkie akcje. Lupa u góry zakładek zostaje.
+
+## Podpowiedzi
+
+Czasem na ekranie pojawia się krótka podpowiedź, gdy coś da się tam zrobić prościej. Na przykład: menu kont proponuje wszystkie konta razem, suma na pulpicie przypomina, że obejmuje tylko to konto, dwie podobne kategorie są proponowane do scalenia, jeden sklep zapisany na kilka sposobów jest proponowany jako jedna nazwa, a po zmianie kategorii wydatku aplikacja proponuje przenieść też pozostałe wydatki z tego sklepu.
+
+Podpowiedź tylko proponuje. Dotknięcie otwiera odpowiedni ekran do potwierdzenia i nic się nie zmienia, dopóki tam nie potwierdzisz. Dotknij **✕**, aby ukryć podpowiedź — dla tej samej rzeczy już nie wróci.
 `,
   },
 ];

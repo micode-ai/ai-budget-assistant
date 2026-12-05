@@ -8,6 +8,8 @@ import { SafeToSpendService } from './safe-to-spend.service';
 import { CashFlowForecastService } from './cash-flow-forecast.service';
 import { WrappedService } from './wrapped.service';
 import { InflationShieldService } from './inflation-shield.service';
+import { ContextHintsService } from './context-hints.service';
+import { parseExcludeParam } from './context-hints.util';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 import { SubscriptionTierGuard } from '../subscriptions/guards/subscription-tier.guard';
@@ -33,6 +35,7 @@ export class InsightsController {
     private readonly realSalaryService: RealSalaryService,
     private readonly realSalaryBriefPdf: RealSalaryBriefPdf,
     private readonly cashFlowForecastService: CashFlowForecastService,
+    private readonly contextHintsService: ContextHintsService,
   ) {}
 
   @Get()
@@ -53,6 +56,25 @@ export class InsightsController {
   async getSafeToSpend(@Req() req: AuthenticatedRequest) {
     const baseCurrency = req.user.currencyCode || 'USD';
     return this.safeToSpendService.compute(req.accountId, req.user.id, baseCurrency);
+  }
+
+  /**
+   * GET /insights/hints?from=YYYY-MM-DD&to=YYYY-MM-DD&exclude=id1,id2
+   * Context hints (similar categories, other accounts active). Read-only, FREE.
+   */
+  @Get('hints')
+  async getHints(
+    @Req() req: AuthenticatedRequest,
+    @Query('from') from?: string,
+    @Query('to') to?: string,
+    @Query('exclude') exclude?: string | string[],
+  ) {
+    const ids = parseExcludeParam(exclude);
+    return this.contextHintsService.getHints(
+      req.accountId,
+      { id: req.user.id, currencyCode: req.user.currencyCode || 'USD' },
+      { from, to, exclude: ids },
+    );
   }
 
   /**

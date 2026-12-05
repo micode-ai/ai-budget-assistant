@@ -125,6 +125,8 @@ export function AnalyticsMobile() {
         <InflationIndexSection />
         {incomeByCategory.length > 0 && <IncomeCategoryBreakdown incomeByCategory={incomeByCategory} currency={currency} />}
         <SpendingTrendChart dailySpending={dailySpending} selectedRange={selectedRange} onBarPress={openDrillDown} />
+        {/* No anomalyVisible: H4's silence rule is the anomaly-ALERTS feature only, and this screen
+            draws none — `anomalies` is QuickInsights' "+30% vs 3-month average" list (as on desktop). */}
         <CategoryBreakdown categorySpending={categorySpending} currency={currency} />
         {merchantSpending.length > 0 && <MerchantBreakdown merchantSpending={merchantSpending} currency={currency} />}
         <HabitCostCard habits={habits} currency={currency} />

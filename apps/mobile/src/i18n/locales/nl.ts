@@ -5052,4 +5052,18 @@ export default {
       now: "De maand loopt af — sluit hem nu af",
     },
   },
+  contextHints: {
+    dismiss: "Verbergen",
+    allAccountsRow: "Alle rekeningen samen — totalen en vergelijking",
+    homeTotal: "Alleen deze rekening.",
+    homeTotalAction: "Alle rekeningen bekijken",
+    similarCategories: "{{a}} en {{b}} lijken op elkaar: {{merchants}} komen in allebei voor. Samenvoegen?",
+    sameName: "{{a}} en {{b}} lijken dezelfde categorie. Samenvoegen?",
+    mergeAction: "Samenvoegen",
+    merchantPair: "{{first}} en {{second}}",
+    merchantVariants: "{{names}} lijken op één winkel",
+    merchantVariantsAction: "Samenvoegen",
+    moveTheRest: "Andere uitgaven bij {{merchant}} staan nog onder {{category}}. Ook verplaatsen?",
+    moveTheRestAction: "Verplaatsen",
+  },
 } as const;

@@ -160,6 +160,7 @@ the section you came for — it states what must not break and why. A missing se
   its pane-vs-link rule
 - [report-periods](features/report-periods.md) — range selection, report generation, file export
 - [first-week-card](features/first-week-card.md) — the six-step checklist for a new user's first 7 days on home, phone and desktop
+- [context-hints](features/context-hints.md) — one dismissible in-screen suggestion per screen (all accounts, similar categories, merchant variants, move the rest), the dismiss ledger and `GET /insights/hints`
 - [home-screen](features/home-screen.md) — the phone home tab: widget order, quick actions, the decomposition, the shared visibility-store factory
 - [app-version-gate](features/app-version-gate.md) — the update-available / update-required check and the release rows behind it
 

@@ -21,6 +21,22 @@ import { SUPPORTED_CURRENCIES, getCurrencySymbol } from '@budget/shared-utils';
 import { useAuthStore } from '@/stores/authStore';
 import { TOP_BAR_HEIGHT, WEB_TOP_BAR_PADDING_X } from '@/components/webLayout.constants';
 import { fontFamilies } from '@/theme/typography';
+import { useFeatureVisitStore } from '@/stores/featureVisitStore';
+import { resolveExcludedAccounts } from '@/features/all-accounts/useAllAccounts';
+import { countedAccounts } from '@/features/contextHints/countedAccounts';
+import { isSilenced } from '@/features/contextHints/hintSilence';
+import type { HintCandidate } from '@/features/contextHints/hintTypes';
+import { useHintSilence } from '@/features/contextHints/useHintSilence';
+import { ALL_ACCOUNTS_FEATURE_ID, ALL_ACCOUNTS_ROUTE } from '@/features/contextHints/contextHintConstants';
+
+/** H1 — a structural row, not a nudge: permanent, no ✕, only the demo account hides it. */
+const ALL_ACCOUNTS_ROW: HintCandidate = {
+  id: 'allAccountsSwitcher',
+  slot: 'switcherMenu',
+  subject: '-',
+  write: false,
+  permanent: true,
+};
 
 
 const ACCOUNT_TYPE_ICONS: Record<AccountType, keyof typeof Ionicons.glyphMap> = {
@@ -104,6 +120,21 @@ export function AccountSwitcher({
   const user = useAuthStore((s) => s.user);
   const setCurrency = useAuthStore((s) => s.setCurrency);
   const currencyCode = (user?.currencyCode || 'USD') as Currency;
+
+  // H1: shown from two counted accounts — the set the all-accounts screen sums (archived trips and
+  // the device exclusion list left out, viewer accounts kept).
+  const hintSilence = useHintSilence();
+  const showAllAccountsRow =
+    visible &&
+    countedAccounts(accounts, resolveExcludedAccounts(user?.id, accounts)).length >= 2 &&
+    !isSilenced(ALL_ACCOUNTS_ROW, hintSilence);
+
+  const openAllAccounts = () => {
+    setVisible(false);
+    // Opening it counts as opening the feature, as from the "For you" card (`openForYou`).
+    useFeatureVisitStore.getState().markVisited([ALL_ACCOUNTS_FEATURE_ID]);
+    router.push(ALL_ACCOUNTS_ROUTE);
+  };
 
   const handleSwitch = async (accountId: string) => {
     setVisible(false);
@@ -222,6 +253,22 @@ export function AccountSwitcher({
         <MenuScrim desktop={desktop} styles={styles} theme={theme} onDismiss={() => setVisible(false)}>
           <View style={[styles.dropdown, desktop && styles.dropdownDesktop]}>
             <Text style={styles.dropdownTitle}>{t('accounts.switchAccount')}</Text>
+
+            {showAllAccountsRow && (
+              <TouchableOpacity
+                style={styles.allAccountsRow}
+                onPress={openAllAccounts}
+                accessibilityRole="button"
+              >
+                <View style={styles.accountIcon}>
+                  <Ionicons name="layers-outline" size={20} color={theme.colors.primary} />
+                </View>
+                <Text style={styles.allAccountsText} numberOfLines={2}>
+                  {t('contextHints.allAccountsRow')}
+                </Text>
+                <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
+              </TouchableOpacity>
+            )}
 
             <FlatList
               style={styles.accountList}
@@ -525,6 +572,20 @@ const createStyles = (theme: Theme) => ({
     alignItems: 'center' as const,
     paddingVertical: theme.spacing[3],
     paddingHorizontal: theme.spacing[5],
+  },
+  allAccountsRow: {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    paddingVertical: theme.spacing[3],
+    paddingHorizontal: theme.spacing[5],
+    borderBottomWidth: 1,
+    borderBottomColor: theme.colors.divider,
+  },
+  allAccountsText: {
+    ...theme.textStyles.bodySmMedium,
+    color: theme.colors.primary,
+    flex: 1,
+    marginRight: theme.spacing[2],
   },
   accountItemActive: {
     backgroundColor: theme.colors.primaryLight,

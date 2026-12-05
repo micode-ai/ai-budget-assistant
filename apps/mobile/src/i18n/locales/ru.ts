@@ -5082,4 +5082,18 @@ export default {
       now: "Месяц заканчивается — закройте его сейчас",
     },
   },
+  contextHints: {
+    dismiss: "Скрыть",
+    allAccountsRow: "Все счета вместе — итоги и сравнение",
+    homeTotal: "Только этот счёт.",
+    homeTotalAction: "Посмотреть все счета",
+    similarCategories: "{{a}} и {{b}} похожи: {{merchants}} встречаются в обеих. Объединить их?",
+    sameName: "{{a}} и {{b}} похожи на одну и ту же категорию. Объединить их?",
+    mergeAction: "Объединить",
+    merchantPair: "{{first}} и {{second}}",
+    merchantVariants: "{{names}} похожи на один магазин",
+    merchantVariantsAction: "Объединить",
+    moveTheRest: "Другие расходы в {{merchant}} всё ещё в категории {{category}}. Перенести и их?",
+    moveTheRestAction: "Перенести",
+  },
 } as const;

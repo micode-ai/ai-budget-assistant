@@ -49,3 +49,9 @@ The labels are words only — the app never shows how often you opened something
 ## Turning the tile off
 
 The **All features** tile is one of your quick actions. To hide it or move it, open **Settings → Dashboard Widgets** and change the quick actions there. The magnifier at the top of the tabs stays.
+
+## Hints
+
+Sometimes a screen shows a short hint when something there could be done more easily. For example: the account menu offers all your accounts together, the dashboard total reminds you it covers this account only, two categories that look alike are offered for merging, one shop spelled several ways is offered as a single name, and after you change an expense's category the app offers to move that shop's other expenses too.
+
+A hint only suggests. Tapping it opens the right screen to confirm, and nothing changes until you confirm there. Tap **✕** to hide a hint — it will not come back for the same thing.

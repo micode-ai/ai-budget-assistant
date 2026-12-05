@@ -5886,6 +5886,12 @@ De labels zijn alleen woorden — de app laat nooit zien hoe vaak je iets hebt g
 ## De tegel verbergen
 
 De tegel **Alle functies** is een van je snelle acties. Om hem te verbergen of te verplaatsen, open je **Instellingen → Dashboard-widgets** en pas je daar de snelle acties aan. Het vergrootglas bovenaan de tabbladen blijft.
+
+## Tips
+
+Soms toont een scherm een korte tip als iets daar makkelijker kan. Bijvoorbeeld: het rekeningmenu biedt al je rekeningen samen aan, het totaal op het dashboard herinnert je eraan dat het alleen deze rekening omvat, twee categorieën die op elkaar lijken worden voorgesteld om samen te voegen, één winkel die op meerdere manieren gespeld is wordt voorgesteld als één naam, en nadat je de categorie van een uitgave hebt gewijzigd, biedt de app aan om de andere uitgaven van die winkel ook te verplaatsen.
+
+Een tip stelt alleen voor. Tikken opent het juiste scherm om te bevestigen, en er verandert niets tot je daar bevestigt. Tik op **✕** om een tip te verbergen — voor hetzelfde komt hij niet terug.
 `,
   },
 ];

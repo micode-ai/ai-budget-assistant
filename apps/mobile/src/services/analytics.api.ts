@@ -1,7 +1,21 @@
-import type { DrillDownRequest, DrillDownResponse, AIInsightsResponse, StoryDashboardResponse, SafeToSpendResponse, CashFlowForecastResponse, WrappedResponse, InflationShieldResponse, SavingsKind, SavingsSummaryResponse, NetWorthResponse } from '@budget/shared-types';
+import type { DrillDownRequest, DrillDownResponse, AIInsightsResponse, StoryDashboardResponse, SafeToSpendResponse, CashFlowForecastResponse, WrappedResponse, InflationShieldResponse, SavingsKind, SavingsSummaryResponse, NetWorthResponse, ContextHintsResponse } from '@budget/shared-types';
 import { httpClient } from './http-client';
 
 export const analyticsApi = {
+  /**
+   * Context hints (`GET /insights/hints`): similar category pairs for this account and whether the
+   * caller's other counted accounts moved money in `from..to` (inclusive local days). Sends the
+   * account explicitly so the answer is for the account the caller asked about, which the response
+   * echoes back as `accountId` (callers drop a mismatch).
+   */
+  getContextHints(accountId: string, params: { from: string; to: string; exclude: string[] }) {
+    const ex = params.exclude.length ? `&exclude=${encodeURIComponent(params.exclude.join(','))}` : '';
+    return httpClient.request<ContextHintsResponse>(
+      `/insights/hints?from=${params.from}&to=${params.to}${ex}`,
+      { headers: { 'X-Account-Id': accountId } },
+    );
+  },
+
   getAnalyticsSummary(startDate: string, endDate: string) {
     return httpClient.request<any>(`/analytics/summary?startDate=${startDate}&endDate=${endDate}`);
   },

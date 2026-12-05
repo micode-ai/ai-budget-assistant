@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +9,7 @@ import { Button } from '@/components/shared/Button';
 import { CategoryIcon } from '@/components/CategoryIcon';
 import { useIsDesktopWeb } from '@/components/webLayout.constants';
 import { useCategoryStore } from '@/stores/categoryStore';
-import { mergeTargets, CategoryMergeError } from '@/features/categories/categoryMerge';
+import { mergeTargets, initialMergeTargetId, CategoryMergeError } from '@/features/categories/categoryMerge';
 import { refreshAfterCategoryMerge } from '@/features/categories/refreshAfterCategoryMerge';
 import { categoryLabel } from '@/utils/entityLabel';
 import { showAlert } from '@/utils/alert';
@@ -21,6 +21,14 @@ interface CategoryMergeSheetProps {
   /** The category to merge away; `null` hides the sheet. */
   source: Category | null;
   onClose: () => void;
+  /**
+   * Opens straight on the confirm step with this target (H4, "similar categories"). "Back" still
+   * leads to the picker, so the user can choose another. Ignored when it is not a valid target
+   * (deleted, another type, the source itself). Absent = the picker, as before.
+   */
+  target?: Category | null;
+  /** Called on the success path only, after the merge and before `onClose`. */
+  onMerged?: (source: Category, target: Category) => void;
 }
 
 /**
@@ -32,7 +40,7 @@ interface CategoryMergeSheetProps {
  * (owning the `insets.bottom` rule) and a centred dialog at >= 1024 on web, so
  * the settings desktop pane gets the same flow with no second implementation.
  */
-export function CategoryMergeSheet({ source, onClose }: CategoryMergeSheetProps) {
+export function CategoryMergeSheet({ source, onClose, target: preselected, onMerged }: CategoryMergeSheetProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
@@ -40,19 +48,23 @@ export function CategoryMergeSheet({ source, onClose }: CategoryMergeSheetProps)
   const categories = useCategoryStore((s) => s.categories);
   const mergeCategory = useCategoryStore((s) => s.mergeCategory);
 
-  const [targetId, setTargetId] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  // Each opening starts at the picker.
-  useEffect(() => {
-    setTargetId(null);
-    setBusy(false);
-  }, [source?.id]);
-
   const targets = useMemo(
     () => sortCategoriesAsTree(mergeTargets(categories, source)).map((item) => item.category),
     [categories, source],
   );
+
+  const [targetId, setTargetId] = useState<string | null>(() => initialMergeTargetId(targets, preselected));
+  const [busy, setBusy] = useState(false);
+
+  // Each opening starts at the picker, or at the confirm step for a preselected target. Reset
+  // during render (not in an effect) so a preselected opening never flashes the picker first.
+  const openKey = source ? `${source.id}>${preselected?.id ?? ''}` : null;
+  const [openedFor, setOpenedFor] = useState(openKey);
+  if (openKey !== openedFor) {
+    setOpenedFor(openKey);
+    setTargetId(initialMergeTargetId(targets, preselected));
+    setBusy(false);
+  }
   const target = targets.find((c) => c.id === targetId) ?? null;
 
   const close = () => {
@@ -86,6 +98,7 @@ export function CategoryMergeSheet({ source, onClose }: CategoryMergeSheetProps)
       await mergeCategory(source.id, target.id);
       refreshAfterCategoryMerge();
       setBusy(false);
+      onMerged?.(source, target);
       onClose();
       showAlert(t('categories.merge.success', { source: sourceName, target: targetName }));
     } catch (error) {

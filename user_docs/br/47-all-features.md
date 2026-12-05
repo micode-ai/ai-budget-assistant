@@ -49,3 +49,9 @@ As etiquetas são só palavras — o app nunca mostra quantas vezes você abriu 
 ## Ocultar o botão
 
 O botão **Todos os recursos** é uma das suas ações rápidas. Para ocultar ou mudar de lugar, abra **Configurações → Widgets do Painel** e altere as ações rápidas ali. A lupa no topo das abas continua lá.
+
+## Sugestões
+
+Às vezes uma tela mostra uma sugestão curta quando algo ali pode ser feito de um jeito mais simples. Por exemplo: o menu de contas oferece todas as contas juntas, o total do painel lembra que ele inclui só esta conta, duas categorias parecidas são sugeridas para mesclar, uma loja escrita de vários jeitos é sugerida como um nome só e, depois que você muda a categoria de uma despesa, o app oferece mover também as outras despesas dessa loja.
+
+Uma sugestão só propõe. Ao tocar nela abre a tela certa para confirmar, e nada muda até você confirmar lá. Toque em **✕** para ocultar uma sugestão — ela não volta para a mesma coisa.

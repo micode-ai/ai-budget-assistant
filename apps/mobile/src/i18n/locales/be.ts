@@ -5050,4 +5050,18 @@ export default {
       now: "Месяц заканчваецца — закрыйце яго зараз",
     },
   },
+  contextHints: {
+    dismiss: "Схаваць",
+    allAccountsRow: "Усе рахункі разам — вынікі і параўнанне",
+    homeTotal: "Толькі гэты рахунак.",
+    homeTotalAction: "Паглядзець усе рахункі",
+    similarCategories: "{{a}} і {{b}} падобныя: {{merchants}} сустракаюцца ў абедзвюх. Аб’яднаць іх?",
+    sameName: "{{a}} і {{b}} падобныя на адну і тую ж катэгорыю. Аб’яднаць іх?",
+    mergeAction: "Аб’яднаць",
+    merchantPair: "{{first}} і {{second}}",
+    merchantVariants: "{{names}} падобныя на адну краму",
+    merchantVariantsAction: "Аб’яднаць",
+    moveTheRest: "Іншыя выдаткі ў {{merchant}} усё яшчэ ў катэгорыі {{category}}. Перанесці і іх?",
+    moveTheRestAction: "Перанесці",
+  },
 } as const;

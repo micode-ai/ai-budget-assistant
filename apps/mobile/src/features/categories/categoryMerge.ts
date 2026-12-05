@@ -78,3 +78,15 @@ export class CategoryMergeError extends Error {
     this.name = 'CategoryMergeError';
   }
 }
+
+/**
+ * The target the merge sheet opens on (H4 preselects one): its id when it is one of `targets`
+ * (live, same type, not the source), else `null` — the picker, as when no target is given.
+ */
+export function initialMergeTargetId(
+  targets: readonly Pick<Category, 'id'>[],
+  target: Pick<Category, 'id'> | null | undefined,
+): string | null {
+  if (!target) return null;
+  return targets.some((c) => c.id === target.id) ? target.id : null;
+}

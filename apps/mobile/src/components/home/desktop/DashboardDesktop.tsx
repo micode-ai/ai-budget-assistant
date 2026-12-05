@@ -31,6 +31,10 @@ import { ConverterDialog } from '@/components/wallet/desktop/ConverterDialog';
 import { resolveDialogAction, type DashboardDialogKind } from '@/features/dashboard/dashboardDialogs';
 import { resolveRailQuickLinks } from '@/features/dashboard/railQuickLinks';
 import { useForYouSuggestion } from '@/features/forYou/useForYouSuggestion';
+import { useHomeTotalHint } from '@/features/contextHints/useHomeTotalHint';
+import { ALL_ACCOUNTS_FEATURE_ID } from '@/features/contextHints/contextHintConstants';
+import { selectUnreadAlerts } from '@/features/alerts/alertPresentation';
+import { useAlertStore } from '@/stores/alertStore';
 import type { ExpenseCreatePrefill } from '@/components/expenses/create/ExpenseCreateForm';
 
 /**
@@ -269,14 +273,26 @@ export function DashboardDesktop() {
   //
   // Also gated off while the first-week card is visible and until the day
   // after it ended (`forYouAllowedByFirstWeek`) — the same call `DashboardMobile` makes.
+  // H2 under the month total, decided once here like "For you". The focus column's attention panel
+  // draws every unread anomaly alert, and an alert on screen silences hints.
+  const anomalyVisible = useAlertStore((s) => selectUnreadAlerts(s.alerts).length > 0);
+  const homeTotal = useHomeTotalHint({
+    firstWeekVisible: firstWeek.state.kind !== 'hidden',
+    anomalyVisible,
+  });
+  const homeTotalHint = dashboardMounted ? homeTotal.view : null;
+
   const forYou = useForYouSuggestion({
     enabled: widgetVisibility.forYou && dashboardMounted,
-    ready: readiness.transactions,
+    // Also wait until H2 is decided, so the suppression below is known before "For you" picks.
+    ready: readiness.transactions && homeTotal.decided,
     firstWeekAllows: forYouAllowedByFirstWeek({
       cardVisible: firstWeek.state.kind !== 'hidden',
       endedOn: firstWeekEndedOn,
       today: toDateInputValue(new Date()),
     }),
+    // The home never offers one feature twice: while H2 shows, "For you" skips all-accounts.
+    suppressedFeatureIds: homeTotalHint && widgetVisibility.incomeExpenses ? [ALL_ACCOUNTS_FEATURE_ID] : undefined,
   });
 
   const widgetCtx: HomeWidgetContext = {
@@ -305,6 +321,7 @@ export function DashboardDesktop() {
     hasSafeToSpend,
     readiness,
     forYou,
+    homeTotalHint,
   };
 
   return (

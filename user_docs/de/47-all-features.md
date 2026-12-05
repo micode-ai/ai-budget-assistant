@@ -49,3 +49,9 @@ Die Hinweise sind nur Wörter — die App zeigt nie, wie oft du etwas geöffnet 
 ## Die Kachel ausblenden
 
 Die Kachel **Alle Funktionen** ist eine deiner Schnellaktionen. Um sie auszublenden oder zu verschieben, öffne **Einstellungen → Dashboard-Widgets** und ändere dort die Schnellaktionen. Die Lupe oben in den Tabs bleibt.
+
+## Hinweise
+
+Manchmal zeigt ein Bildschirm einen kurzen Hinweis, wenn sich dort etwas einfacher erledigen lässt. Zum Beispiel: Das Kontomenü bietet alle Konten zusammen an, die Summe im Dashboard erinnert daran, dass sie nur dieses Konto umfasst, zwei ähnliche Kategorien werden zum Zusammenführen vorgeschlagen, ein Geschäft mit mehreren Schreibweisen wird als ein Name vorgeschlagen, und nachdem du die Kategorie einer Ausgabe geändert hast, bietet die App an, die übrigen Ausgaben dieses Geschäfts ebenfalls zu verschieben.
+
+Ein Hinweis schlägt nur vor. Ein Tipp darauf öffnet den passenden Bildschirm zum Bestätigen, und nichts ändert sich, bis du dort bestätigst. Tippe auf **✕**, um einen Hinweis auszublenden — für dieselbe Sache kommt er nicht wieder.

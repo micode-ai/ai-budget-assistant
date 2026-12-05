@@ -19,6 +19,9 @@ import type { ChildMonthRow } from '@/features/children/useChildCosts';
 import { VehiclesAnalyticsCard } from '@/components/vehicles/VehiclesAnalyticsCard';
 import type { Pet, Vehicle } from '@budget/shared-types';
 import { PetsAnalyticsCard } from '@/components/pets/PetsAnalyticsCard';
+import { ContextHint } from '@/components/shared/ContextHint';
+import { CategoryMergeSheet } from '@/components/settings/categories/CategoryMergeSheet';
+import { useSimilarCategoriesHint } from '@/features/contextHints/useSimilarCategoriesHint';
 
 function categoryToRows(categorySpending: CategorySpending[]): BreakdownRow[] {
   return categorySpending.map((c, index) => ({
@@ -150,6 +153,28 @@ export function BreakdownGrid({
   const expenseCardRows = categoryToRows(expenseView.rows);
   const incomeCardRows = incomeToRows(incomeView.rows);
 
+  // H4: a caption under a look-alike pair in the Category tile, only when both rows are on screen.
+  const similarHint = useSimilarCategoriesHint({
+    slot: 'categoryBreakdown',
+    rowIds: expenseView.rows.map((r) => r.categoryId),
+  });
+  const similarHintView = similarHint.view;
+  const categoryAfterRow =
+    similarHintView && similarHintView.anchorId
+      ? {
+          rowId: similarHintView.anchorId,
+          node: (
+            <ContextHint
+              variant="inline"
+              text={similarHintView.text}
+              actionLabel={similarHintView.actionLabel}
+              onAction={similarHintView.onAction}
+              onDismiss={similarHintView.onDismiss}
+            />
+          ),
+        }
+      : undefined;
+
   const hasMerchant = merchantSpending.length > 0;
   const showMerchantInRowA = isWideGrid && hasMerchant;
 
@@ -199,7 +224,9 @@ export function BreakdownGrid({
             size="primary"
             onRowPress={(row) => expenseDrill.setDrillParentId(row.id)}
             drill={expenseView.parent ? { parentName: expenseView.parent.name, onBack: () => expenseDrill.setDrillParentId(null) } : undefined}
+            afterRow={categoryAfterRow}
           />
+          <CategoryMergeSheet {...similarHint.mergeSheet} />
         </View>
         {showMerchantInRowA && (
           <View style={[styles.breakdownTile, { flexBasis: '33%', flexGrow: 1, flexShrink: 1, minWidth: 0 }]}>

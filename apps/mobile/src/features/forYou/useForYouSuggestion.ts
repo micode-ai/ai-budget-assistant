@@ -50,11 +50,14 @@ export function useForYouSuggestion({
   enabled,
   ready,
   firstWeekAllows = true,
+  suppressedFeatureIds,
 }: {
   enabled: boolean;
   ready: boolean;
   /** `forYouAllowedByFirstWeek(...)` — false while the first-week card is visible or ended today. */
   firstWeekAllows?: boolean;
+  /** Features a context hint on the same dashboard already offers (H2 → `all-accounts`). */
+  suppressedFeatureIds?: readonly string[];
 }): ForYouSuggestion | null {
   const whatsNewShown = useWhatsNewStore((s) => s.shownThisSession);
   const active = forYouActive({ enabled, ready, whatsNewShown, firstWeekAllows });
@@ -74,6 +77,8 @@ export function useForYouSuggestion({
   const stored = useForYouStore((s) => s.state);
   const setState = useForYouStore((s) => s.setState);
   const today = localDay(new Date());
+  // A string key, so a fresh array literal per render does not defeat the memo below.
+  const suppressedKey = (suppressedFeatureIds ?? []).join('|');
 
   const settled =
     active &&
@@ -95,6 +100,7 @@ export function useForYouSuggestion({
       probes,
       now: new Date(),
       anchorDay: readAnchorDay(),
+      suppressedFeatureIds: suppressedKey ? suppressedKey.split('|') : [],
     });
     return markUnopenable(built, (ruleId) => {
       const found = entryFor(ruleId);
@@ -103,7 +109,7 @@ export function useForYouSuggestion({
     // `today` stands for `now` (a fresh Date per render would defeat the memo);
     // `currentAccountId` also re-reads the anchor day.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, ctx, isFreeTier, visited, probes, today, currentAccountId]);
+  }, [active, ctx, isFreeTier, visited, probes, today, currentAccountId, suppressedKey]);
 
   const decision = useMemo(
     () => decideForYou({ active, settled, candidates, stored, today }),

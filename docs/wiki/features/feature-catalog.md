@@ -165,6 +165,11 @@ renders nothing when no rule fires — no empty card, no fallback queue.
 day after it ended) "For you" makes no pick and persists nothing — see
 [first-week-card](first-week-card.md).
 
+**Context hints are the in-screen sibling.** A hint is about the thing on the current screen, not a
+feature in general; while the home "This account only" hint shows, "For you" does not offer
+`all-accounts` and waits for that hint's decision before it picks — see
+[context-hints](context-hints.md).
+
 ## Known gaps
 
 - "For you": a financial-month anchor changed in settings can leave the close-out window stale until

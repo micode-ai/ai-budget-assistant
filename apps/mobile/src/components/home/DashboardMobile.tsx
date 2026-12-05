@@ -14,6 +14,8 @@ import { DemoBanner } from '@/components/demo/DemoBanner';
 import { IosInstallCard } from '@/components/home/IosInstallCard';
 import { useDashboardReadiness } from '@/hooks/useDashboardReadiness';
 import { useForYouSuggestion } from '@/features/forYou/useForYouSuggestion';
+import { useHomeTotalHint } from '@/features/contextHints/useHomeTotalHint';
+import { ALL_ACCOUNTS_FEATURE_ID } from '@/features/contextHints/contextHintConstants';
 import { useRouter } from 'expo-router';
 import { FirstWeekCard } from '@/components/home/FirstWeekCard';
 import { useFirstWeekCard } from '@/features/firstWeek/useFirstWeekCard';
@@ -75,14 +77,21 @@ export function DashboardMobile() {
   const router = useRouter();
   const firstWeek = useFirstWeekCard({ enabled: true });
   const firstWeekEndedOn = useFirstWeekStore((s) => s.progress.endedOn);
+  // H2 under the month total, decided once here like "For you". The phone home draws no anomaly
+  // alert itself (only the hero's unread count), so only the first-week card silences it.
+  const homeTotal = useHomeTotalHint({ firstWeekVisible: firstWeek.state.kind !== 'hidden' });
+  const homeTotalHint = homeTotal.view;
   const forYou = useForYouSuggestion({
     enabled: widgetVisibility.forYou,
-    ready: readiness.transactions,
+    // Also wait until H2 is decided, so the suppression below is known before "For you" picks.
+    ready: readiness.transactions && homeTotal.decided,
     firstWeekAllows: forYouAllowedByFirstWeek({
       cardVisible: firstWeek.state.kind !== 'hidden',
       endedOn: firstWeekEndedOn,
       today: toDateInputValue(new Date()),
     }),
+    // The home never offers one feature twice: while H2 shows, "For you" skips all-accounts.
+    suppressedFeatureIds: homeTotalHint && widgetVisibility.incomeExpenses ? [ALL_ACCOUNTS_FEATURE_ID] : undefined,
   });
 
   const widgetCtx: HomeWidgetContext = {
@@ -110,6 +119,7 @@ export function DashboardMobile() {
     safeToSpendData,
     hasSafeToSpend,
     forYou,
+    homeTotalHint,
   };
 
   return (

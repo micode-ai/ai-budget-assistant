@@ -3,6 +3,7 @@ import type { UseHomeScreenDataReturn } from '@/hooks/useHomeScreenData';
 
 import type { DashboardReadiness } from '@/features/dashboard/dataReadiness';
 import type { ForYouSuggestion } from '@/features/forYou/useForYouSuggestion';
+import type { HomeTotalHintView } from '@/features/contextHints/useHomeTotalHint';
 
 /** Shared prop shape passed into every per-widget card under `home/widgets/`. */
 export interface HomeWidgetContext {
@@ -47,4 +48,9 @@ export interface HomeWidgetContext {
    * or `null` = nothing to suggest, and the `forYou` widget renders nothing.
    */
   forYou?: ForYouSuggestion | null;
+  /**
+   * H2 ("This account only.") under the month total, resolved once by the dashboard
+   * (`useHomeTotalHint`). Absent or `null` = no caption.
+   */
+  homeTotalHint?: HomeTotalHintView | null;
 }

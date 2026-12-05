@@ -107,7 +107,11 @@ interface ExpenseState {
   loadExpenses: (opts?: { force?: boolean }) => Promise<void>;
   setExpenses: (expenses: Expense[]) => void;
   addExpense: (expense: Omit<Expense, 'id' | 'localId' | 'accountId' | 'createdAt' | 'updatedAt' | 'syncStatus' | 'syncVersion' | 'isDeleted' | 'items' | 'splits'> & { items?: { description: string; canonicalName?: string; quantity?: number; unitPrice?: number; totalPrice: number; sortOrder?: number; categoryId?: string }[]; receiptImageBase64?: string; receiptImageParts?: ReceiptImagePart[]; receiptFingerprint?: string; scanAttestation?: string; mergeWithExpenseId?: string; splits?: { categoryId: string; amount: number; percentage: number; notes?: string }[]; splitType?: ShareType; shares?: ExpenseShareDto[] }) => Promise<Expense>;
-  updateExpense: (id: string, updates: Partial<Expense> & { splitType?: ShareType; shares?: ExpenseShareDto[] }) => void;
+  /**
+   * Local first, then the push. The returned promise settles when the push does — `true` when the
+   * server accepted it, `false` offline / on failure (it never rejects). Callers may ignore it.
+   */
+  updateExpense: (id: string, updates: Partial<Expense> & { splitType?: ShareType; shares?: ExpenseShareDto[] }) => Promise<boolean>;
   setExpenseProject: (expenseId: string, projectId: string | null) => Promise<void>;
   deleteExpense: (id: string) => void;
   bulkUpdateExpenses: (ids: string[], patch: { categoryId?: string | null; tagIds?: string[]; isDeleted?: boolean }, options?: { awaitServer?: boolean }) => Promise<void>;
@@ -522,10 +526,15 @@ export const useExpenseStore = create<ExpenseState>()(
             );
         }
 
-        api.updateExpense(id, updates).catch((e) =>
-          console.warn('Expense update sync deferred (offline?):', e),
+        return api.updateExpense(id, updates).then(
+          () => true,
+          (e) => {
+            console.warn('Expense update sync deferred (offline?):', e);
+            return false;
+          },
         );
       }
+      return Promise.resolve(false);
     },
 
     // projectId lives in the project_expenses join table (not an expenses column),

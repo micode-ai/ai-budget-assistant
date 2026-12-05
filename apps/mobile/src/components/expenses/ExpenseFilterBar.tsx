@@ -14,6 +14,8 @@ import { useTheme } from '@/theme';
 import { UNCATEGORIZED_CATEGORY_FILTER } from '@/stores/expenseStore';
 import { categoryLabel } from '@/utils/entityLabel';
 import { fontFamilies } from '@/theme/typography';
+import { MerchantVariantHint } from '@/components/merchants/MerchantVariantHint';
+import { replaceMergedMerchants } from '@/features/contextHints/merchantHints';
 
 type DateRange = 'week' | 'month' | 'year' | 'all' | 'custom';
 
@@ -223,6 +225,17 @@ export function ExpenseFilterBar({
           {formatCurrency(filteredTotal, baseCurrency)}
         </Text>
       </View>
+
+      {/* H6: the picked merchant has look-alike names — offer the merge sheet. */}
+      {isExpense && hasMerchants && (
+        <MerchantVariantHint
+          picked={expenseFilters.merchants}
+          containerStyle={styles.hintWrapper}
+          onMerged={(sources, target) =>
+            setExpenseFilters({ merchants: replaceMergedMerchants(expenseFilters.merchants, sources, target) })
+          }
+        />
+      )}
 
       {/* Category dropdown (inline) */}
       {showCategoryPicker && (
@@ -462,6 +475,10 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontFamily: fontFamilies.bold,
     flexShrink: 0,
+  },
+  hintWrapper: {
+    paddingHorizontal: 16,
+    paddingBottom: 8,
   },
   categoryDropdownWrapper: {
     paddingHorizontal: 16,

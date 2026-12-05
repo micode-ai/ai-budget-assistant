@@ -5059,4 +5059,18 @@ export default {
       now: "The month is ending — close it now",
     },
   },
+  contextHints: {
+    dismiss: "Hide",
+    allAccountsRow: "All accounts together — totals and comparison",
+    homeTotal: "This account only.",
+    homeTotalAction: "See all accounts",
+    similarCategories: "{{a}} and {{b}} look alike: {{merchants}} appear in both. Merge them?",
+    sameName: "{{a}} and {{b}} look like the same category. Merge them?",
+    mergeAction: "Merge",
+    merchantPair: "{{first}} and {{second}}",
+    merchantVariants: "{{names}} look like one shop",
+    merchantVariantsAction: "Merge",
+    moveTheRest: "Other {{merchant}} expenses are still under {{category}}. Move them too?",
+    moveTheRestAction: "Move",
+  },
 } as const;

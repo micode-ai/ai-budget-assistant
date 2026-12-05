@@ -11,6 +11,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { filterConsumption } from '@/utils/consumption';
 import { PendingValue } from '../PendingValue';
+import { ContextHint } from '@/components/shared/ContextHint';
 import type { HomeWidgetContext } from '../HomeWidgetContext';
 import { fontFamilies } from '@/theme/typography';
 
@@ -89,6 +90,17 @@ export function IncomeExpensesCard({ ctx, showCounts = false }: IncomeExpensesCa
           )}
         </View>
       </View>
+      {ctx.homeTotalHint && (
+        <View style={styles.hint}>
+          <ContextHint
+            variant="inline"
+            text={t('contextHints.homeTotal')}
+            actionLabel={t('contextHints.homeTotalAction')}
+            onAction={ctx.homeTotalHint.onAction}
+            onDismiss={ctx.homeTotalHint.onDismiss}
+          />
+        </View>
+      )}
     </TouchableOpacity>
   );
 }
@@ -155,6 +167,12 @@ const createStyles = (theme: Theme) => ({
   // Desktop hero sub-line (design round 3's "restore the sub-lines" -
   // see the `showCounts` prop). Mobile never passes `showCounts`, so it
   // never renders this style.
+  // H2 caption (phone widget and desktop focus column alike): a quiet row under the totals.
+  hint: {
+    marginTop: theme.spacing[3],
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.borderLight,
+  },
   countSubline: {
     ...theme.textStyles.caption,
     color: theme.colors.textTertiary,

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -73,6 +73,9 @@ export interface BreakdownCardProps {
   onRowPress?: (row: BreakdownRow) => void;
   /** Set while drilled into a parent: renders the breadcrumb above the donut. */
   drill?: { parentName: string; onBack: () => void };
+  /** Something drawn under one visible row (the Category tile's context hint). Not drawn when that
+   *  row is not visible (collapsed away or absent). */
+  afterRow?: { rowId: string; node: ReactNode };
 }
 
 const PRIMARY_CHART_SIZE = 160;
@@ -134,6 +137,7 @@ export function BreakdownCard({
   collapsedRowCount = DEFAULT_COLLAPSED_ROW_COUNT,
   onRowPress,
   drill,
+  afterRow,
 }: BreakdownCardProps) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -201,79 +205,81 @@ export function BreakdownCard({
               const RowWrap = drillable ? TouchableOpacity : View;
 
               return (
-                <RowWrap
-                  key={`${row.id}-${index}`}
-                  style={[styles.row, index > 0 && styles.rowDivider]}
-                  {...(drillable
-                    ? { onPress: () => onRowPress?.(row), accessibilityRole: 'button' as const }
-                    : {})}
-                >
-                  <View style={styles.rowHeader}>
-                    <View style={styles.rowInfo}>
-                      <View style={[styles.dot, { backgroundColor: resolveColor(row, index) }]} />
-                      <View style={styles.rowText}>
-                        <Text style={styles.rowName} numberOfLines={1}>
-                          {row.name}
-                        </Text>
-                        {!!row.caption && (
-                          <Text style={styles.rowCaption} numberOfLines={1}>
-                            {row.caption}
+                <Fragment key={`${row.id}-${index}`}>
+                  <RowWrap
+                    style={[styles.row, index > 0 && styles.rowDivider]}
+                    {...(drillable
+                      ? { onPress: () => onRowPress?.(row), accessibilityRole: 'button' as const }
+                      : {})}
+                  >
+                    <View style={styles.rowHeader}>
+                      <View style={styles.rowInfo}>
+                        <View style={[styles.dot, { backgroundColor: resolveColor(row, index) }]} />
+                        <View style={styles.rowText}>
+                          <Text style={styles.rowName} numberOfLines={1}>
+                            {row.name}
                           </Text>
-                        )}
+                          {!!row.caption && (
+                            <Text style={styles.rowCaption} numberOfLines={1}>
+                              {row.caption}
+                            </Text>
+                          )}
+                        </View>
+                        {drillable && <Text style={styles.chevron}>›</Text>}
                       </View>
-                      {drillable && <Text style={styles.chevron}>›</Text>}
-                    </View>
-                    <View style={styles.rowValues}>
-                      <Text style={styles.rowAmount}>{formatCurrency(row.amount, currency)}</Text>
-                      <Text style={styles.rowPercent}>{row.percentage.toFixed(0)}%</Text>
-                      {showDeltaChip && (
-                        <View
-                          style={[
-                            styles.deltaChip,
-                            {
-                              backgroundColor: isAboveAverage
-                                ? theme.colors.dangerLight
-                                : theme.colors.successLight,
-                            },
-                          ]}
-                        >
-                          <Text
+                      <View style={styles.rowValues}>
+                        <Text style={styles.rowAmount}>{formatCurrency(row.amount, currency)}</Text>
+                        <Text style={styles.rowPercent}>{row.percentage.toFixed(0)}%</Text>
+                        {showDeltaChip && (
+                          <View
                             style={[
-                              styles.deltaChipText,
-                              { color: isAboveAverage ? theme.colors.danger : theme.colors.success },
+                              styles.deltaChip,
+                              {
+                                backgroundColor: isAboveAverage
+                                  ? theme.colors.dangerLight
+                                  : theme.colors.successLight,
+                              },
                             ]}
                           >
-                            {isAboveAverage ? '+' : ''}
-                            {Math.round(delta as number)}%
-                          </Text>
-                        </View>
-                      )}
-                    </View>
-                  </View>
-
-                  {hasBudget && (
-                    <View style={styles.budgetBar}>
-                      <View style={styles.budgetTrack}>
-                        <View
-                          style={[
-                            styles.budgetFill,
-                            {
-                              width: `${Math.min((row.amount / budget) * 100, 100)}%`,
-                              backgroundColor: isOverBudget
-                                ? theme.colors.danger
-                                : resolveColor(row, index),
-                            },
-                          ]}
-                        />
+                            <Text
+                              style={[
+                                styles.deltaChipText,
+                                { color: isAboveAverage ? theme.colors.danger : theme.colors.success },
+                              ]}
+                            >
+                              {isAboveAverage ? '+' : ''}
+                              {Math.round(delta as number)}%
+                            </Text>
+                          </View>
+                        )}
                       </View>
-                      <Text style={styles.budgetText}>
-                        {isOverBudget
-                          ? t('analytics.overBudget')
-                          : `${formatCurrency(budget - row.amount, currency)} ${t('projects.budgetRemaining')}`}
-                      </Text>
                     </View>
-                  )}
-                </RowWrap>
+
+                    {hasBudget && (
+                      <View style={styles.budgetBar}>
+                        <View style={styles.budgetTrack}>
+                          <View
+                            style={[
+                              styles.budgetFill,
+                              {
+                                width: `${Math.min((row.amount / budget) * 100, 100)}%`,
+                                backgroundColor: isOverBudget
+                                  ? theme.colors.danger
+                                  : resolveColor(row, index),
+                              },
+                            ]}
+                          />
+                        </View>
+                        <Text style={styles.budgetText}>
+                          {isOverBudget
+                            ? t('analytics.overBudget')
+                            : `${formatCurrency(budget - row.amount, currency)} ${t('projects.budgetRemaining')}`}
+                        </Text>
+                      </View>
+                    )}
+                  </RowWrap>
+                  {afterRow && afterRow.rowId === row.id ? <View style={styles.afterRow}>{afterRow.node}</View> : null}
+                </Fragment>
               );
             })}
           </View>
@@ -294,6 +300,9 @@ export function BreakdownCard({
 }
 
 const createStyles = (theme: Theme) => ({
+  afterRow: {
+    paddingVertical: theme.spacing[2],
+  },
   card: {
     backgroundColor: theme.colors.surface,
     borderRadius: theme.borderRadius.xl,

@@ -5047,4 +5047,18 @@ export default {
       now: "O mês está a terminar — feche-o agora",
     },
   },
+  contextHints: {
+    dismiss: "Ocultar",
+    allAccountsRow: "Todas as contas juntas — totais e comparação",
+    homeTotal: "Apenas esta conta.",
+    homeTotalAction: "Ver todas as contas",
+    similarCategories: "{{a}} e {{b}} parecem-se: {{merchants}} aparecem em ambas. Uni-las?",
+    sameName: "{{a}} e {{b}} parecem ser a mesma categoria. Uni-las?",
+    mergeAction: "Unir",
+    merchantPair: "{{first}} e {{second}}",
+    merchantVariants: "{{names}} parecem ser a mesma loja",
+    merchantVariantsAction: "Unir",
+    moveTheRest: "Outras despesas em {{merchant}} ainda estão em {{category}}. Movê-las também?",
+    moveTheRestAction: "Mover",
+  },
 } as const;

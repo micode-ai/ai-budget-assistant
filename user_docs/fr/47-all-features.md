@@ -49,3 +49,9 @@ Les étiquettes ne sont que des mots — l’app n’affiche jamais combien de f
 ## Masquer la tuile
 
 La tuile **Toutes les fonctions** est l’une de vos actions rapides. Pour la masquer ou la déplacer, ouvrez **Réglages → Widgets du tableau de bord** et modifiez-y les actions rapides. La loupe en haut des onglets reste.
+
+## Suggestions
+
+Parfois, un écran affiche une courte suggestion lorsqu’une chose pourrait y être faite plus simplement. Par exemple : le menu des comptes propose tous vos comptes ensemble, le total du tableau de bord rappelle qu’il ne couvre que ce compte, deux catégories qui se ressemblent sont proposées à la fusion, un même magasin écrit de plusieurs façons est proposé sous un seul nom et, après avoir changé la catégorie d’une dépense, l’app propose de déplacer aussi les autres dépenses de ce magasin.
+
+Une suggestion ne fait que proposer. En la touchant, l’écran adapté s’ouvre pour confirmer, et rien ne change tant que vous n’avez pas confirmé. Touchez **✕** pour masquer une suggestion : elle ne reviendra pas pour la même chose.

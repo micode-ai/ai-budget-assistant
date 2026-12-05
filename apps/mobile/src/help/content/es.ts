@@ -5798,6 +5798,12 @@ Las etiquetas son solo palabras: la app nunca muestra cuántas veces has abierto
 ## Ocultar el botón
 
 El botón **Todas las funciones** es una de tus acciones rápidas. Para ocultarlo o moverlo, abre **Ajustes → Widgets del panel** y cambia allí las acciones rápidas. La lupa de la parte superior de las pestañas se queda.
+
+## Sugerencias
+
+A veces una pantalla muestra una breve sugerencia cuando algo en ella se puede hacer más fácil. Por ejemplo: el menú de cuentas ofrece todas tus cuentas juntas, el total del panel te recuerda que solo incluye esta cuenta, se propone fusionar dos categorías parecidas, una tienda escrita de varias formas se propone como un solo nombre y, después de cambiar la categoría de un gasto, la app ofrece mover también los demás gastos de esa tienda.
+
+Una sugerencia solo propone. Al tocarla se abre la pantalla adecuada para confirmar, y nada cambia hasta que lo confirmes allí. Toca **✕** para ocultar una sugerencia: no volverá a aparecer para lo mismo.
 `,
   },
 ];

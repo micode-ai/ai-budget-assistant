@@ -5913,6 +5913,12 @@ As etiquetas são só palavras — a app nunca mostra quantas vezes abriu alguma
 ## Ocultar o botão
 
 O botão **Todas as funcionalidades** é uma das suas ações rápidas. Para o ocultar ou mudar de lugar, abra **Definições → Widgets do Painel** e altere aí as ações rápidas. A lupa no topo dos separadores mantém-se.
+
+## Sugestões
+
+Por vezes, um ecrã mostra uma sugestão curta quando algo ali pode ser feito de forma mais simples. Por exemplo: o menu de contas propõe todas as contas juntas, o total do painel lembra que inclui apenas esta conta, duas categorias parecidas são propostas para fundir, uma loja escrita de várias formas é proposta como um só nome e, depois de mudar a categoria de uma despesa, a app propõe mover também as outras despesas dessa loja.
+
+Uma sugestão apenas propõe. Ao tocar nela abre-se o ecrã certo para confirmar, e nada muda até confirmar lá. Toque em **✕** para ocultar uma sugestão — não volta a aparecer para a mesma coisa.
 `,
   },
 ];

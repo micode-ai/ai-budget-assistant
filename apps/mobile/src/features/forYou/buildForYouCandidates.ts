@@ -20,6 +20,11 @@ export interface BuildForYouCandidatesInput {
   now: Date;
   /** The current account's financial-month anchor (`readAnchorDay`). */
   anchorDay: number | null;
+  /**
+   * Features another surface on the same render already offers (a context hint, e.g. H2 for
+   * `all-accounts`): their rules are unavailable, so the home never offers one feature twice.
+   */
+  suppressedFeatureIds?: readonly string[];
 }
 
 function triggerHolds(trigger: ForYouTrigger, a: BuildForYouCandidatesInput): boolean {
@@ -43,7 +48,8 @@ export function buildForYouCandidates(a: BuildForYouCandidatesInput): ForYouCand
       ruleId: rule.id,
       triggered,
       // Pro is never suggested to a free user: the slot must not lead to the paywall.
-      available: isFeatureVisible(entry, a.ctx) && !status.isPro,
+      available:
+        isFeatureVisible(entry, a.ctx) && !status.isPro && !(a.suppressedFeatureIds ?? []).includes(entry.id),
       used: status.used,
     };
   });

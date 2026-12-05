@@ -12,3 +12,4 @@ export type { WidgetKey } from './widgetVisibilityStore';
 export { useDeveloperAppsStore } from './developerAppsStore';
 export { useConnectedAppsStore } from './connectedAppsStore';
 export { useSupportStore } from './supportStore';
+export { useContextHintStore } from './contextHintStore';

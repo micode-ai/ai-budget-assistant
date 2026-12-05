@@ -5052,4 +5052,18 @@ export default {
       now: "Der Monat endet – schließ ihn jetzt ab",
     },
   },
+  contextHints: {
+    dismiss: "Ausblenden",
+    allAccountsRow: "Alle Konten zusammen — Summen und Vergleich",
+    homeTotal: "Nur dieses Konto.",
+    homeTotalAction: "Alle Konten ansehen",
+    similarCategories: "{{a}} und {{b}} ähneln sich: {{merchants}} kommen in beiden vor. Zusammenführen?",
+    sameName: "{{a}} und {{b}} scheinen dieselbe Kategorie zu sein. Zusammenführen?",
+    mergeAction: "Zusammenführen",
+    merchantPair: "{{first}} und {{second}}",
+    merchantVariants: "{{names}} sehen nach demselben Geschäft aus",
+    merchantVariantsAction: "Zusammenführen",
+    moveTheRest: "Andere Ausgaben bei {{merchant}} stehen noch unter {{category}}. Auch verschieben?",
+    moveTheRestAction: "Verschieben",
+  },
 } as const;

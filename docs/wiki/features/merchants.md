@@ -52,7 +52,10 @@ rule re-apply flow from [merchant-category-rules](merchant-category-rules.md).
 characters that is not in `FINGERPRINT_STOPWORDS` (generic venue words, legal forms, Polish cities)
 as a brand key; `suggestMerchantGroups` groups variants sharing a fingerprint (two or more members)
 with a title-cased canonical name. Only the top three groups by spend are shown as banners, and a
-dismissal persists per fingerprint (MMKV id `merchant-suggestions`).
+dismissal persists per fingerprint (MMKV id `merchant-suggestions`). The same groups and dismissals
+feed the merchant-variant context hint under the transactions merchant filter, and the merge and
+re-apply sheets can be opened outside Settings through `MerchantActionsHost` — see
+[context-hints](context-hints.md).
 
 ## Invariants
 

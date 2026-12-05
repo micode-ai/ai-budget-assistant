@@ -8,6 +8,7 @@ import { useCategoryStore } from '@/stores/categoryStore';
 import { countsForFacet, type ActiveFacets, type LedgerRow } from '@/features/expenses/desktopTable';
 import type { ActiveTab } from '@/features/expenses/useExpensesScreenData';
 import { categoryLabel } from '@/utils/entityLabel';
+import { MerchantVariantHint } from '@/components/merchants/MerchantVariantHint';
 
 /**
  * The facet rail (design spec decision 3): the mobile pill row's desktop
@@ -98,6 +99,8 @@ interface FacetRailProps {
   onCustomMonthChange: (month: number, year: number) => void;
   kind: KindFacet;
   onKindChange: (kind: KindFacet) => void;
+  /** H6's merge succeeded: swap the merged-away merchant values for the target. Optional. */
+  onMerchantsMerged?: (sources: string[], target: string) => void;
 }
 
 export function FacetRail({
@@ -116,6 +119,7 @@ export function FacetRail({
   onCustomMonthChange,
   kind,
   onKindChange,
+  onMerchantsMerged,
 }: FacetRailProps) {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
@@ -265,6 +269,10 @@ export function FacetRail({
                 onToggle={() => setMerchantExpanded((v) => !v)}
               />
             </>
+          )}
+          {/* H6: a picked merchant has look-alike names — offer the merge sheet. */}
+          {active.merchant.length > 0 && (
+            <MerchantVariantHint picked={active.merchant} variant="inline" onMerged={onMerchantsMerged} />
           )}
         </FacetGroupSection>
       </View>

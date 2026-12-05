@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, forwardRef, useImperativeHandle } from 'react';
+import { useState, useEffect, useCallback, useRef, forwardRef, useImperativeHandle } from 'react';
 import {
   View,
   Text,
@@ -40,6 +40,9 @@ import { GroupTransactionBanner } from '@/components/groups/GroupTransactionBann
 import { isMirrorOwnedRow, stripMirrorOwnedFields } from '@/features/groups/groupBudgetMirror';
 import type { Currency, Expense, ExpenseCategorySplit, Tag } from '@budget/shared-types';
 import { fontFamilies } from '@/theme/typography';
+import { ContextHint } from '@/components/shared/ContextHint';
+import { MerchantActionsHost, type MerchantActionsHandle } from '@/components/merchants/MerchantActionsHost';
+import { useMoveTheRestHint } from '@/features/contextHints/useMoveTheRestHint';
 
 export interface ExpenseDetailsCardHandle {
   triggerSave: () => Promise<void>;
@@ -108,6 +111,16 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
 
     // Trip expense shares (Group Trip Wallet): state + edit-cancel revert live in the hook.
     const trip = useTripExpenseShareFields(expense.id, isTripAccount, isEditing);
+
+    // H7: after a save that recategorised this expense, offer to move the merchant's other
+    // expenses too (the rule re-apply sheet, through the host below). Phone and desktop dialog
+    // both render this card, so both get it.
+    const moveTheRest = useMoveTheRestHint(expense.id);
+    const merchantActions = useRef<MerchantActionsHandle>(null);
+    const consumeMoveTheRest = moveTheRest.consume;
+    useEffect(() => {
+      if (isEditing) consumeMoveTheRest();
+    }, [isEditing, consumeMoveTheRest]);
 
     useEffect(() => {
       getTagsForExpense(expense.id).then(setExpenseTags).catch(() => {});
@@ -197,7 +210,7 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
         // generator the create form uses for the same field.
         const startingRecurring = !expense.isRecurring && recurring.isRecurring;
 
-        updateExpense(expense.id, stripMirrorOwnedFields({
+        const pushed = updateExpense(expense.id, stripMirrorOwnedFields({
           amount: numericAmount,
           currencyCode: editCurrencyCode,
           description: editDescription.trim(),
@@ -213,6 +226,14 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
             : {}),
           ...(isTripAccount ? { splitType: trip.splitType, shares: trip.shares } : {}),
         }, mirrorOwned));
+
+        moveTheRest.afterSave({
+          expense: { id: expense.id, serverId: expense.serverId, clientId: expense.clientId },
+          previousCategoryId: expense.categoryId,
+          newCategoryId: editCategory,
+          merchant: editMerchant,
+          pushed,
+        });
 
         if (isTripAccount) {
           trip.markSaved();
@@ -462,6 +483,28 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
             </Text>
           )}
         </View>
+
+        {!isEditing && moveTheRest.view && (
+          <View style={styles.detailRow}>
+            <ContextHint
+              variant="inline"
+              text={moveTheRest.view.text}
+              actionLabel={moveTheRest.view.actionLabel}
+              onAction={() => {
+                // Waits for this save's PATCH and the learned rule, then opens the re-apply sheet
+                // on one fresh preview — or nothing when there is nothing left to move.
+                moveTheRest.act().then((preview) => {
+                  if (preview) merchantActions.current?.openReapplyPreview(preview);
+                });
+              }}
+              onDismiss={moveTheRest.view.onDismiss}
+            />
+          </View>
+        )}
+        <MerchantActionsHost
+          ref={merchantActions}
+          onReapplied={moveTheRest.completed}
+        />
 
         {/* Notes (view-only) */}
         {expense.notes && (

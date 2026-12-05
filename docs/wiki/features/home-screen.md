@@ -38,6 +38,9 @@ preferences in MMKV, not server state.
 A fixed slot above the widget list (outside the widget order) shows new users a six-step checklist
 for their first 7 days — see [first-week-card](first-week-card.md).
 
+The income/expense card can carry a "This account only" context hint, decided once per dashboard
+and passed through `HomeWidgetContext` — see [context-hints](context-hints.md).
+
 ## Key concepts
 
 **Widgets render from the stored order.** `DashboardMobile` maps `widgetOrder` (de-duplicated at
