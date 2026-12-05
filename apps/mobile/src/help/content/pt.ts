@@ -5918,6 +5918,8 @@ O botão **Todas as funcionalidades** é uma das suas ações rápidas. Para o o
 
 Por vezes, um ecrã mostra uma sugestão curta quando algo ali pode ser feito de forma mais simples. Por exemplo: o menu de contas propõe todas as contas juntas, o total do painel lembra que inclui apenas esta conta, duas categorias parecidas são propostas para fundir, uma loja escrita de várias formas é proposta como um só nome e, depois de mudar a categoria de uma despesa, a app propõe mover também as outras despesas dessa loja.
 
+Aparecem mais sugestões quando: regista o primeiro movimento noutra conta (ver as contas lado a lado), uma loja que acabou de usar também aparece numa categoria parecida (fundir as duas), uma despesa numa conta e uma receita noutra parecem dinheiro movido entre as suas próprias contas (registá-las como uma transferência), uma cobrança se repete todos os meses (acompanhá-la como subscrição), a carteira tem várias moedas (criar um alerta de câmbio), uma categoria já não é usada (fundi-la noutra), um relatório abrange uma só conta quando pode abranger todas, um talão partilhado tem vários artigos (dividi-lo por artigo) e volta a usar o mesmo filtro (guardá-lo como vista).
+
 Uma sugestão apenas propõe. Ao tocar nela abre-se o ecrã certo para confirmar, e nada muda até confirmar lá. Toque em **✕** para ocultar uma sugestão — não volta a aparecer para a mesma coisa.
 `,
   },

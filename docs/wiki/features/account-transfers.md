@@ -7,6 +7,8 @@
 Moving money between two accounts the user belongs to, with its own offline write queue — not the
 generic `/sync` machinery.
 
+An expense and an income of the same amount in two of the user's accounts are offered as a transfer by the H8 context hint (`walletStore.addTransferAwaited`, then the two rows deleted) — see [context-hints](context-hints.md).
+
 ## Entry points
 
 - `apps/api/src/modules/account-transfers/`

@@ -79,6 +79,7 @@ export default function IncomeDetailScreen() {
           income={income}
           isEditing={isEditing}
           onSaved={() => setIsEditing(false)}
+          onRemoved={() => router.back()}
         />
 
         {/* Comment thread (shared/trip accounts that are not encrypted, ABA-917) */}

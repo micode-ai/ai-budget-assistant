@@ -7,6 +7,8 @@
 The reports screen's range selection, the PDF/Excel/CSV generation behind it, and the file export
 that saves or shares the result.
 
+With two or more accounts, the H12 context hint beside `ReportScopePicker` offers switching the scope to all accounts — see [context-hints](context-hints.md).
+
 ## Entry points
 
 - `apps/mobile/src/features/reports/reportDateRange.ts` — the whole pure module:

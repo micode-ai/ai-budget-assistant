@@ -11,6 +11,12 @@ import {
 } from '@/features/wallet/frequentTransfers';
 import { exceedsAvailable, resolveAccountBalance } from '@/features/wallet/transferBalances';
 import { useTranslation } from 'react-i18next';
+import type { MirrorPair } from '@budget/shared-types';
+import type { TransferPrefill } from '@/features/wallet/transferPrefill';
+import { fromDateInputValue } from '@/utils/dateInput';
+import { findMirrorPair, mirrorPairForSubmit, mirrorPairsFor } from '@/features/contextHints/mirrorTransfer';
+import { selectContextHints, useContextHintsSession } from '@/features/contextHints/contextHintsLoader';
+import { runMirrorTransfer } from '@/features/contextHints/runMirrorTransfer';
 
 export interface TransferFormOptions {
   /**
@@ -26,6 +32,20 @@ export interface TransferFormOptions {
    * every owner decide. Same shape as `SetBalanceView.onDone`.
    */
   onSaved: () => void;
+  /**
+   * Optional starting values. With `mirrorExpenseId` + `mirrorIncomeId` naming a pair the current
+   * hints answer still holds, submitting runs H8's mirror action with the form's values (transfer
+   * first, then both entries deleted) instead of `addTransfer`. Absent = the form is unchanged.
+   */
+  prefill?: TransferPrefill | null;
+}
+
+/** The pair a prefill names, looked up once in the current account's hints answer. */
+function initialMirrorPair(prefill: TransferPrefill | null | undefined): MirrorPair | null {
+  if (!prefill?.mirrorExpenseId || !prefill.mirrorIncomeId) return null;
+  const accountId = useAccountStore.getState().currentAccountId;
+  const answer = selectContextHints(useContextHintsSession.getState().byAccount, accountId);
+  return findMirrorPair(mirrorPairsFor(answer, accountId), prefill.mirrorExpenseId, prefill.mirrorIncomeId);
 }
 
 /**
@@ -34,7 +54,7 @@ export interface TransferFormOptions {
  * concerns. Mirrors `useExpenseMultiSelect`/`useHomeScreenData`: subscribes to the
  * stores it needs itself so the screen doesn't have to thread props through.
  */
-export function useTransferForm({ onSaved }: TransferFormOptions) {
+export function useTransferForm({ onSaved, prefill }: TransferFormOptions) {
   const { t } = useTranslation();
   const addTransfer = useWalletStore((s) => s.addTransfer);
   const transfers = useWalletStore((s) => s.transfers);
@@ -44,24 +64,30 @@ export function useTransferForm({ onSaved }: TransferFormOptions) {
   const accounts = useAccountStore((s) => s.accounts);
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
 
-  const [fromAccountId, setFromAccountId] = useState(currentAccountId || '');
-  const [toAccountId, setToAccountId] = useState('');
-  const [fromCurrency, setFromCurrency] = useState<Currency>('USD');
-  const [toCurrency, setToCurrency] = useState<Currency>('USD');
-  const [fromAmount, setFromAmount] = useState('');
-  const [toAmount, setToAmount] = useState('');
+  const [fromAccountId, setFromAccountId] = useState(prefill?.fromAccountId ?? (currentAccountId || ''));
+  const [toAccountId, setToAccountId] = useState(prefill?.toAccountId ?? '');
+  const [fromCurrency, setFromCurrency] = useState<Currency>(prefill?.currencyCode ?? 'USD');
+  const [toCurrency, setToCurrency] = useState<Currency>(prefill?.currencyCode ?? 'USD');
+  const [fromAmount, setFromAmount] = useState(prefill?.amount ?? '');
+  const [toAmount, setToAmount] = useState(prefill?.amount ?? '');
   const [exchangeRate, setExchangeRate] = useState('1');
   const [notes, setNotes] = useState('');
   const [countAsIncome, setCountAsIncome] = useState(false);
   const [loadingRate, setLoadingRate] = useState(false);
-  const [date, setDate] = useState(new Date());
+  const [date, setDate] = useState(() =>
+    (prefill ? fromDateInputValue(prefill.date, new Date()) : null) ?? new Date(),
+  );
   const [showDatePicker, setShowDatePicker] = useState(false);
+  // H8: the pair this form replaces (fixed at mount; null = a plain transfer).
+  const [mirrorPair] = useState<MirrorPair | null>(() => initialMirrorPair(prefill));
+  const [submitting, setSubmitting] = useState(false);
+  const submittingRef = useRef(false);
 
-  // A frequent-transfer chip carries its own currencies. Without these guards the
-  // account-change effects below would immediately overwrite them with each
-  // account's default currency, silently discarding what the chip restored.
-  const prefillFromRef = useRef(false);
-  const prefillToRef = useRef(false);
+  // A frequent-transfer chip (or a route prefill) carries its own currencies. Without
+  // these guards the account-change effects below would immediately overwrite them
+  // with each account's default currency, silently discarding what was restored.
+  const prefillFromRef = useRef(!!prefill);
+  const prefillToRef = useRef(!!prefill);
 
   // Balances of the *other* accounts are server-side only — the local SQLite
   // mirror holds nothing for an account the user has never opened.
@@ -160,14 +186,23 @@ export function useTransferForm({ onSaved }: TransferFormOptions) {
     [accounts, fromAccountId],
   );
 
+  // H8 "edit before saving": no frequent-transfer chips — one tap would swap the accounts and turn
+  // the form into a plain transfer under the user's thumb. Changing an account by hand still can.
   const frequentTransfers = useMemo(
-    () =>
-      buildFrequentTransfers(transfers, {
-        eligibleAccountIds: accounts.map((a) => a.id),
-        readOnlyAccountIds: accounts.filter((a) => a.myRole === 'viewer').map((a) => a.id),
-      }),
-    [transfers, accounts],
+    (): FrequentTransfer[] =>
+      mirrorPair
+        ? []
+        : buildFrequentTransfers(transfers, {
+            eligibleAccountIds: accounts.map((a) => a.id),
+            readOnlyAccountIds: accounts.filter((a) => a.myRole === 'viewer').map((a) => a.id),
+          }),
+    [transfers, accounts, mirrorPair],
   );
+
+  // H8: the pair submitting replaces — only while the form still moves the pair's money from the
+  // expense's account to the income's in the pair's currency. Changed accounts, a swapped direction
+  // or another currency → a plain transfer that deletes nothing (and the note goes away).
+  const activeMirrorPair = mirrorPairForSubmit(mirrorPair, { fromAccountId, toAccountId, fromCurrency });
 
   const accountName = (id: string) => accounts.find((a) => a.id === id)?.name ?? '…';
 
@@ -217,7 +252,7 @@ export function useTransferForm({ onSaved }: TransferFormOptions) {
       return;
     }
 
-    addTransfer({
+    const values = {
       fromAccountId,
       fromCurrency,
       fromAmount: from,
@@ -228,7 +263,27 @@ export function useTransferForm({ onSaved }: TransferFormOptions) {
       date,
       notes: notes || undefined,
       countAsIncome,
-    });
+    };
+
+    if (activeMirrorPair) {
+      // H8: transfer first (awaited), then both entries; a failure stays on the form with its
+      // alert, and a recorded transfer (done or partial) leaves it.
+      if (submittingRef.current) return;
+      submittingRef.current = true;
+      setSubmitting(true);
+      void runMirrorTransfer(activeMirrorPair, values, t)
+        .then((outcome) => {
+          if (outcome !== 'failed') onSaved();
+        })
+        .catch((e) => console.warn('[mirrorTransfer] action failed:', e))
+        .finally(() => {
+          submittingRef.current = false;
+          setSubmitting(false);
+        });
+      return;
+    }
+
+    addTransfer(values);
 
     onSaved();
   };
@@ -267,6 +322,10 @@ export function useTransferForm({ onSaved }: TransferFormOptions) {
     chipBalance,
     availableFrom,
     isOverBalance,
+    // H8: submitting replaces the prefilled mirror pair (the form shows a note) — only while the
+    // form still stands for it — and is in flight
+    replacesMirror: activeMirrorPair !== null,
+    submitting,
     // actions
     applyFrequentTransfer,
     applyMaxAmount,

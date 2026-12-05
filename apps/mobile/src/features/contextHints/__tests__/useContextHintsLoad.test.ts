@@ -12,12 +12,33 @@ const resp = (accountId: string): ContextHintsResponse => ({
   accountId,
   similarCategories: [{ sourceId: 's', targetId: 't', reason: 'sameName', sharedMerchants: [] }],
   otherAccountsActive: true,
+  recurringCandidates: [],
+  unusedCategories: [],
+  mirrorPairs: [],
+  currentAccountHasTransactions: false,
+  otherAccountsHaveTransactions: false,
 });
 const current = (id: string | null) => selectContextHints(useContextHintsSession.getState().byAccount, id);
 
 beforeEach(() => invalidateContextHints());
 
 describe('contextHintsLoader', () => {
+  it('fills the wave-2 fields an older API or cached answer lacks', async () => {
+    const legacy = { accountId: 'A', similarCategories: [], otherAccountsActive: true } as unknown as ContextHintsResponse;
+    await loadContextHints('A', PARAMS, async () => legacy);
+    expect(current('A')).toEqual({
+      accountId: 'A',
+      similarCategories: [],
+      otherAccountsActive: true,
+      recurringCandidates: [],
+      unusedCategories: [],
+      mirrorPairs: [],
+      currentAccountHasTransactions: false,
+      otherAccountsHaveTransactions: false,
+    });
+  });
+
+
   it('drops a response whose accountId is not the current account', async () => {
     // Asked for A; the server answered for B (the header moved with an account switch).
     await loadContextHints('A', PARAMS, async () => resp('B'));

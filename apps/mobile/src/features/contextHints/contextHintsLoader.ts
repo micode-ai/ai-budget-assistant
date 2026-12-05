@@ -53,6 +53,24 @@ export function claimKey(accountId: string, params: ContextHintsParams): string 
   return [accountId, params.from, params.to, [...params.exclude].sort().join(',')].join('|');
 }
 
+/**
+ * Fill the fields an older API (or an answer cached before wave 2) does not send, so every reader
+ * can rely on them: missing lists are `[]`, missing facts are `false` (= no hint).
+ */
+export function normalizeContextHints(res: ContextHintsResponse): ContextHintsResponse {
+  const r = res as Partial<ContextHintsResponse> & Pick<ContextHintsResponse, 'accountId'>;
+  return {
+    ...res,
+    similarCategories: r.similarCategories ?? [],
+    otherAccountsActive: r.otherAccountsActive ?? false,
+    recurringCandidates: r.recurringCandidates ?? [],
+    unusedCategories: r.unusedCategories ?? [],
+    mirrorPairs: r.mirrorPairs ?? [],
+    currentAccountHasTransactions: r.currentAccountHasTransactions ?? false,
+    otherAccountsHaveTransactions: r.otherAccountsHaveTransactions ?? false,
+  };
+}
+
 /** The response for `accountId`, only if it is stamped with that account. */
 export function selectContextHints(
   byAccount: Readonly<Record<string, ContextHintsResponse>>,
@@ -113,7 +131,8 @@ export async function loadContextHints(
       useContextHintsSession.setState((s) => ({ failedAccounts: { ...s.failedAccounts, [accountId]: true } }));
       return;
     }
-    useContextHintsSession.setState((s) => ({ byAccount: { ...s.byAccount, [accountId]: res } }));
+    const normalized = normalizeContextHints(res);
+    useContextHintsSession.setState((s) => ({ byAccount: { ...s.byAccount, [accountId]: normalized } }));
   } catch (e) {
     // Offline or a server error: show nothing. Expected while offline, so never console.error.
     console.warn('[contextHints] load failed', e);
@@ -129,7 +148,14 @@ export function invalidateContextHints(): void {
   useContextHintsSession.setState((s) => ({ byAccount: {}, failedAccounts: {}, generation: s.generation + 1 }));
 }
 
+/**
+ * Accounts H3 (`secondAccountFirst`) was already queued for this session — H3 is "once". Cleared on
+ * sign-out only, never by `invalidateContextHints` (a merge must not re-arm it).
+ */
+export const secondAccountFirstQueued = new Set<string>();
+
 /** Sign-out: same as invalidating — another user must never see this session's answers. */
 export function resetContextHintsSession(): void {
   invalidateContextHints();
+  secondAccountFirstQueued.clear();
 }

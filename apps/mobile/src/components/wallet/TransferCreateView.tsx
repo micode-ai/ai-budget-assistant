@@ -11,6 +11,7 @@ import { TransferAvailableRow } from '@/components/wallet/TransferAvailableRow';
 import { useTranslation } from 'react-i18next';
 import { getIntlLocale } from '@/i18n';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import type { TransferPrefill } from '@/features/wallet/transferPrefill';
 
 export interface TransferCreateViewProps {
   /**
@@ -19,6 +20,11 @@ export interface TransferCreateViewProps {
    * is where the decision actually has to be made — see `TransferFormOptions`.
    */
   onSaved: () => void;
+  /**
+   * Optional starting values (the route's params). With both mirror ids (H8 "Edit before
+   * saving") submitting also replaces those two entries, and a note says so.
+   */
+  prefill?: TransferPrefill | null;
 }
 
 /**
@@ -37,11 +43,11 @@ export interface TransferCreateViewProps {
  * `TransferDialog` reproduces the same shortcut in its own header, so the
  * dialog still hosts the screen in full.
  */
-export function TransferCreateView({ onSaved }: TransferCreateViewProps) {
+export function TransferCreateView({ onSaved, prefill }: TransferCreateViewProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const form = useTransferForm({ onSaved });
+  const form = useTransferForm({ onSaved, prefill });
 
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
@@ -163,7 +169,19 @@ export function TransferCreateView({ onSaved }: TransferCreateViewProps) {
           </TouchableOpacity>
         </View>
 
-        <TouchableOpacity style={styles.submitButton} onPress={form.handleSubmit}>
+        {form.replacesMirror && (
+          <View style={styles.mirrorNote}>
+            <Ionicons name="information-circle-outline" size={18} color={theme.colors.textSecondary} />
+            <Text style={styles.mirrorNoteText}>{t('contextHints.mirrorReplacesNote')}</Text>
+          </View>
+        )}
+
+        <TouchableOpacity
+          style={[styles.submitButton, form.submitting && styles.submitButtonBusy]}
+          onPress={form.handleSubmit}
+          disabled={form.submitting}
+          accessibilityState={{ disabled: form.submitting, busy: form.submitting }}
+        >
           <Text style={styles.submitButtonText}>{t('transfer.submit')}</Text>
         </TouchableOpacity>
       </KeyboardAwareScreen>
@@ -281,6 +299,20 @@ const createStyles = (theme: Theme) => ({
     padding: theme.spacing[4],
     alignItems: 'center' as const,
     marginTop: theme.spacing[2],
+  },
+  submitButtonBusy: {
+    opacity: 0.6,
+  },
+  mirrorNote: {
+    flexDirection: 'row' as const,
+    alignItems: 'flex-start' as const,
+    gap: theme.spacing[2],
+    marginBottom: theme.spacing[2],
+  },
+  mirrorNoteText: {
+    ...theme.textStyles.bodySm,
+    color: theme.colors.textSecondary,
+    flex: 1,
   },
   submitButtonText: {
     ...theme.textStyles.bodyLargeSemiBold,

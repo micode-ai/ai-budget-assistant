@@ -5,6 +5,11 @@ const answered = (o: Partial<ContextHintsResponse> = {}): ContextHintsResponse =
   accountId: 'acc-a',
   similarCategories: [],
   otherAccountsActive: true,
+  recurringCandidates: [],
+  unusedCategories: [],
+  mirrorPairs: [],
+  currentAccountHasTransactions: false,
+  otherAccountsHaveTransactions: false,
   ...o,
 });
 

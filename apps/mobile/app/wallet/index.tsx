@@ -1,5 +1,5 @@
 import { View, Text, ScrollView, TouchableOpacity, RefreshControl } from 'react-native';
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -14,6 +14,13 @@ import { getIntlLocale } from '@/i18n';
 import { WalletBalanceCard } from '@/components/wallet/WalletBalanceCard';
 import { CorrectBalanceSheet } from '@/components/wallet/CorrectBalanceSheet';
 import { CardCycleSection } from '@/components/wallet/CardCycleSection';
+import { ContextHint } from '@/components/shared/ContextHint';
+import { MirrorTransferSheet } from '@/components/contextHints/MirrorTransferSheet';
+import { useMirrorTransferHint } from '@/features/contextHints/useMirrorTransferHint';
+import { useWalletHint } from '@/features/contextHints/useWalletHint';
+import { pickScreenSlot, WALLET_SLOT_ORDER } from '@/features/contextHints/pickScreenSlot';
+import { useExchangeRateWatchStore } from '@/stores/exchangeRateWatchStore';
+import { openMirrorTransferFormFromWallet } from '@/features/contextHints/openMirrorTransferForm';
 
 export default function WalletScreen() {
   const [refreshing, setRefreshing] = useState(false);
@@ -28,6 +35,17 @@ export default function WalletScreen() {
 
   const [displayCurrency, setDisplayCurrency] = useState(userCurrency);
   const [correcting, setCorrecting] = useState<{ currencyCode: string; currentBalance: number } | null>(null);
+  // H8 (slot `walletTop`): an expense here and an income in another of the user's accounts (or the
+  // reverse) that look like money moved between them. This screen serves phone and desktop web.
+  const mirror = useMirrorTransferHint({ slot: 'walletTop', openTransferForm: openMirrorTransferFormFromWallet });
+  // H10 (slot `walletCurrencies`, under the currency cards): two or more currencies and no rate
+  // watch. One hint per screen: H8 ranks above it (`WALLET_SLOT_ORDER`).
+  const rateProbe = useWalletHint();
+  const walletSlot = pickScreenSlot(WALLET_SLOT_ORDER, {
+    walletTop: mirror.view !== null,
+    walletCurrencies: rateProbe.visible,
+  });
+  const rateHint = walletSlot === 'walletCurrencies' ? rateProbe.view : null;
 
   const handleEditBalance = (currencyCode: string) => {
     const balance = walletBalances.find((b) => b.currencyCode === currencyCode && !b.isDeleted);
@@ -56,6 +74,16 @@ export default function WalletScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // H10 needs the user's rate watches. Loaded once per mount, and only when the wallet holds two or
+  // more currencies — a one-currency wallet never shows the hint, so it costs no request.
+  const watchesRequested = useRef(false);
+  const multiCurrency = walletSummary.length >= 2;
+  useEffect(() => {
+    if (!multiCurrency || watchesRequested.current) return;
+    watchesRequested.current = true;
+    void useExchangeRateWatchStore.getState().loadWatches();
+  }, [multiCurrency]);
+
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     try {
@@ -73,6 +101,17 @@ export default function WalletScreen() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
       >
         <Text style={styles.title}>{t('wallet.title')}</Text>
+
+        {walletSlot === 'walletTop' && mirror.view && (
+          <View style={styles.hint}>
+            <ContextHint
+              text={mirror.view.text}
+              actionLabel={mirror.view.actionLabel}
+              onAction={mirror.view.onAction}
+              onDismiss={mirror.view.onDismiss}
+            />
+          </View>
+        )}
 
         {walletSummary.length === 0 ? (
           <View style={styles.emptyState}>
@@ -231,6 +270,16 @@ export default function WalletScreen() {
                   )}
                 </TouchableOpacity>
               ))}
+              {rateHint && (
+                <View style={styles.currenciesHint}>
+                  <ContextHint
+                    text={rateHint.text}
+                    actionLabel={rateHint.actionLabel}
+                    onAction={rateHint.onAction}
+                    onDismiss={rateHint.onDismiss}
+                  />
+                </View>
+              )}
             </View>
 
             {canEdit && (
@@ -346,6 +395,7 @@ export default function WalletScreen() {
           </>
         )}
       </ScrollView>
+      <MirrorTransferSheet {...mirror.sheet} />
       {correcting && (
         <CorrectBalanceSheet
           currencyCode={correcting.currencyCode}
@@ -376,6 +426,12 @@ const createStyles = (theme: Theme) => ({
   },
   section: {
     marginBottom: theme.spacing[6],
+  },
+  hint: {
+    marginBottom: theme.spacing[4],
+  },
+  currenciesHint: {
+    marginTop: theme.spacing[1],
   },
   sectionTitle: {
     ...theme.textStyles.h3,

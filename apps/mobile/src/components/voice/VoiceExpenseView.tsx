@@ -15,6 +15,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useVoiceInput } from '@/features/voice/useVoiceInput';
 import { useExpenseStore } from '@/stores/expenseStore';
+import { queuePostSaveHints, snapshotHintsAnswer } from '@/features/contextHints/queuePostSaveHints';
 import { useAuthStore } from '@/stores/authStore';
 import { MerchantInput } from '@/components/MerchantInput';
 import { resolveExistingMerchant } from '@/utils/merchant';
@@ -202,7 +203,9 @@ export function VoiceExpenseView({ onDone, onDirtyChange }: VoiceExpenseViewProp
     }
 
     try {
-      await addExpense({
+      // The hints answer as it stands BEFORE this write (H3/H5 must never decide from a later one).
+      const hintsBefore = snapshotHintsAnswer();
+      const created = await addExpense({
         userId: user?.id || '',
         amount: numericAmount,
         currencyCode: editCurrencyCode as Currency,
@@ -216,6 +219,8 @@ export function VoiceExpenseView({ onDone, onDirtyChange }: VoiceExpenseViewProp
         isDebtRepayment: false,
         location: gpsLocationRef.current ?? undefined,
       });
+      // Context hints H3/H5: decided now from what the device holds; never awaited, never throws.
+      queuePostSaveHints({ kind: 'expense', accountId: created.accountId, id: created.id, merchant: created.merchant, categoryId: created.categoryId }, hintsBefore);
 
       if (!completedRef.current) {
         completedRef.current = true;

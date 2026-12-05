@@ -34,6 +34,8 @@ import { ReportScopePicker, type ReportScope } from '@/components/reports/Report
 import { useAccountGroups } from '@/features/all-accounts/useAccountGroups';
 import { resolveExcludedAccounts } from '@/features/all-accounts/useAllAccounts';
 import { useAccountStore } from '@/stores/accountStore';
+import { ContextHint } from '@/components/shared/ContextHint';
+import { useReportScopeHint } from '@/features/contextHints/useReportScopeHint';
 import { categoryLabel } from '@/utils/entityLabel';
 import { fontFamilies } from '@/theme/typography';
 
@@ -87,6 +89,9 @@ export default function ReportsScreen() {
     if (groupId && !groups.some((g) => g.id === groupId)) setGroupId(null);
   }, [groups, groupId]);
   const accounts = useAccountStore((s) => s.accounts);
+  // H12 (slot `reportScope`, the screen's only slot): "this account" while the user has two or
+  // more counted accounts. The action only switches the scope below; nothing is generated.
+  const scopeHint = useReportScopeHint(scope, setScope);
   // A cross-account report spans accounts with different anchors: use calendar months there.
   const rangeAnchorDay = scope === 'thisAccount' ? anchorDay : null;
   const [showStartPicker, setShowStartPicker] = useState(false);
@@ -245,6 +250,16 @@ export default function ReportsScreen() {
               groupId={groupId}
               onGroupId={setGroupId}
             />
+          )}
+          {accounts.length >= 2 && scopeHint && (
+            <View style={{ marginTop: theme.spacing[3] }}>
+              <ContextHint
+                text={scopeHint.text}
+                actionLabel={scopeHint.actionLabel}
+                onAction={scopeHint.onAction}
+                onDismiss={scopeHint.onDismiss}
+              />
+            </View>
           )}
 
           {/* Format Selector */}

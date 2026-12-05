@@ -34,8 +34,26 @@ export const incomesApi = {
     });
   },
 
-  deleteIncome(id: string) {
-    return httpClient.request<void>(`/incomes/${id}`, { method: 'DELETE' });
+  /**
+   * One live income by its server PK (or clientId); 404 when deleted or not in that account.
+   * `options.accountId` pins `X-Account-Id` like `deleteIncome`: H8 re-reads the mirror row in its
+   * own account before anything is written.
+   */
+  getIncome(id: string, options?: { accountId?: string }) {
+    return httpClient.request<Income>(`/incomes/${id}`, {
+      ...(options?.accountId ? { headers: { 'X-Account-Id': options.accountId } } : {}),
+    });
+  },
+
+  /**
+   * `options.accountId` pins `X-Account-Id` for a row in another of the user's accounts (H8 deletes
+   * the mirror row there), like `children.api.ts`. Without it the current account is sent.
+   */
+  deleteIncome(id: string, options?: { accountId?: string }) {
+    return httpClient.request<void>(`/incomes/${id}`, {
+      method: 'DELETE',
+      ...(options?.accountId ? { headers: { 'X-Account-Id': options.accountId } } : {}),
+    });
   },
 
   bulkUpdateIncomes(data: { ids: string[]; categoryId?: string | null }) {

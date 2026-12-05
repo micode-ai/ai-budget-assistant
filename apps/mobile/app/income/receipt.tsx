@@ -15,6 +15,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useReceiptScanner } from '@/features/receipt/useReceiptScanner';
 import { useIncomeStore } from '@/stores/incomeStore';
+import { queuePostSaveHints, snapshotHintsAnswer } from '@/features/contextHints/queuePostSaveHints';
 import { useAuthStore } from '@/stores/authStore';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { formatCurrency } from '@budget/shared-utils';
@@ -75,7 +76,9 @@ export default function ReceiptIncomeScreen() {
         resolvedCategoryId = matched?.id;
       }
 
-      await addIncome({
+      // The hints answer as it stands BEFORE this write (H3/H5 must never decide from a later one).
+      const hintsBefore = snapshotHintsAnswer();
+      const created = await addIncome({
         userId: user?.id || '',
         amount: scannedReceipt.amount,
         currencyCode: scannedReceipt.currencyCode as Currency,
@@ -86,6 +89,8 @@ export default function ReceiptIncomeScreen() {
         isDebt: false,
         isDebtRepayment: false,
       });
+      // Context hint H3: decided now from what the device holds; never awaited, never throws.
+      queuePostSaveHints({ kind: 'income', accountId: created.accountId, id: created.id, categoryId: created.categoryId }, hintsBefore);
 
       showAlert(t('common.success'), t('incomeReceipt.success'), [
         { text: t('incomeReceipt.scanAnother'), style: 'cancel', onPress: handleReset },

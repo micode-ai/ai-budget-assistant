@@ -38,11 +38,14 @@ import { getIntlLocale } from '@/i18n';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { GroupTransactionBanner } from '@/components/groups/GroupTransactionBanner';
 import { isMirrorOwnedRow, stripMirrorOwnedFields } from '@/features/groups/groupBudgetMirror';
-import type { Currency, Expense, ExpenseCategorySplit, Tag } from '@budget/shared-types';
+import type { Currency, Expense, ExpenseCategorySplit, MerchantRuleReapplyPreview, Tag } from '@budget/shared-types';
 import { fontFamilies } from '@/theme/typography';
 import { ContextHint } from '@/components/shared/ContextHint';
 import { MerchantActionsHost, type MerchantActionsHandle } from '@/components/merchants/MerchantActionsHost';
-import { useMoveTheRestHint } from '@/features/contextHints/useMoveTheRestHint';
+import { useExpenseDetailHint } from '@/features/contextHints/useExpenseDetailHint';
+import { openMirrorTransferFormFromDetail } from '@/features/contextHints/openMirrorTransferForm';
+import { MirrorTransferSheet } from '@/components/contextHints/MirrorTransferSheet';
+import type { TransferPrefill } from '@/features/wallet/transferPrefill';
 
 export interface ExpenseDetailsCardHandle {
   triggerSave: () => Promise<void>;
@@ -59,11 +62,18 @@ interface ExpenseDetailsCardProps {
   tripMembers?: { userId: string; name: string }[];
   /** Runs before the group banner's link opens a group (the desktop dialog closes itself first). */
   onNavigateAway?: () => void;
+  /**
+   * H8 recorded this expense as a transfer and deleted it: the host closes the detail (the phone
+   * route goes back, the desktop dialog closes). Absent = the host shows its own not-found state.
+   */
+  onRemoved?: () => void;
+  /** The host's `ReceiptSection` loaded an attached receipt image (H13 counts it as a receipt). */
+  hasReceipt?: boolean;
 }
 
 export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDetailsCardProps>(
   function ExpenseDetailsCard(
-    { expense, isEditing, onSaved, isTripAccount = false, tripMembers = [], onNavigateAway },
+    { expense, isEditing, onSaved, isTripAccount = false, tripMembers = [], onNavigateAway, onRemoved, hasReceipt = false },
     ref,
   ) {
     const { t } = useTranslation();
@@ -112,12 +122,29 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
     // Trip expense shares (Group Trip Wallet): state + edit-cancel revert live in the hook.
     const trip = useTripExpenseShareFields(expense.id, isTripAccount, isEditing);
 
-    // H7: after a save that recategorised this expense, offer to move the merchant's other
-    // expenses too (the rule re-apply sheet, through the host below). Phone and desktop dialog
-    // both render this card, so both get it.
-    const moveTheRest = useMoveTheRestHint(expense.id);
+    // The detail's one hint (`useExpenseDetailHint`: H7 > H8 > H13 > H9). H7: after a save that recategorised
+    // this expense, offer to move the merchant's other expenses too (the rule re-apply sheet,
+    // through the host below). H8: this expense mirrors an income in another of the user's
+    // accounts — offer to record the pair as a transfer (the confirm sheet below). H13: a shared
+    // receipt not split yet — open the split screen. H9: a monthly charge — open the new
+    // subscription form prefilled. Phone and
+    // desktop dialog both render this card, so both get it.
     const merchantActions = useRef<MerchantActionsHandle>(null);
-    const consumeMoveTheRest = moveTheRest.consume;
+    const openReapplyPreview = useCallback((preview: MerchantRuleReapplyPreview) => {
+      merchantActions.current?.openReapplyPreview(preview);
+    }, []);
+    const openTransferForm = useCallback(
+      (prefill: TransferPrefill) => openMirrorTransferFormFromDetail(prefill, onNavigateAway),
+      [onNavigateAway],
+    );
+    const detailHint = useExpenseDetailHint(expense, {
+      openReapplyPreview,
+      onRemoved,
+      openTransferForm,
+      hasReceiptImage: hasReceipt,
+      onNavigateAway,
+    });
+    const consumeMoveTheRest = detailHint.consume;
     useEffect(() => {
       if (isEditing) consumeMoveTheRest();
     }, [isEditing, consumeMoveTheRest]);
@@ -227,7 +254,7 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
           ...(isTripAccount ? { splitType: trip.splitType, shares: trip.shares } : {}),
         }, mirrorOwned));
 
-        moveTheRest.afterSave({
+        detailHint.afterSave({
           expense: { id: expense.id, serverId: expense.serverId, clientId: expense.clientId },
           previousCategoryId: expense.categoryId,
           newCategoryId: editCategory,
@@ -484,27 +511,22 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
           )}
         </View>
 
-        {!isEditing && moveTheRest.view && (
+        {!isEditing && detailHint.view && (
           <View style={styles.detailRow}>
             <ContextHint
               variant="inline"
-              text={moveTheRest.view.text}
-              actionLabel={moveTheRest.view.actionLabel}
-              onAction={() => {
-                // Waits for this save's PATCH and the learned rule, then opens the re-apply sheet
-                // on one fresh preview — or nothing when there is nothing left to move.
-                moveTheRest.act().then((preview) => {
-                  if (preview) merchantActions.current?.openReapplyPreview(preview);
-                });
-              }}
-              onDismiss={moveTheRest.view.onDismiss}
+              text={detailHint.view.text}
+              actionLabel={detailHint.view.actionLabel}
+              onAction={detailHint.view.onAction}
+              onDismiss={detailHint.view.onDismiss}
             />
           </View>
         )}
         <MerchantActionsHost
           ref={merchantActions}
-          onReapplied={moveTheRest.completed}
+          onReapplied={detailHint.moveTheRestCompleted}
         />
+        <MirrorTransferSheet {...detailHint.mirrorSheet} />
 
         {/* Notes (view-only) */}
         {expense.notes && (

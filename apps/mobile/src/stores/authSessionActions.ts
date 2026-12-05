@@ -17,6 +17,7 @@ import { hydrateTransactions, useHydrationStore } from './hydrateTransactions';
 import { useCategoryStore } from './categoryStore';
 import { useWalletStore } from './walletStore';
 import { useExchangeRateStore } from './exchangeRateStore';
+import { useExchangeRateWatchStore } from './exchangeRateWatchStore';
 import { useInvestmentStore } from './investmentStore';
 import { useInsightsStore } from './insightsStore';
 import { useInflationShieldStore } from './inflationShieldStore';
@@ -702,6 +703,8 @@ export async function logoutAction(set: AuthStoreSet): Promise<void> {
     useIncomeStore.getState().reset();
     useWalletStore.getState().reset();
     useExchangeRateStore.getState().reset();
+    // Rate watches are personal; H10 reads `loadedForUserId`, which must not survive into the next user.
+    useExchangeRateWatchStore.getState().reset();
     useInvestmentStore.getState().reset();
     useInsightsStore.getState().reset();
     // The shield cache is MMKV-backed and was previously absent from this list

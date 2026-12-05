@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Text, TextInput, Pressable, ScrollView, ActivityIndicator, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -28,6 +28,9 @@ import { useVehicles } from '@/features/vehicles/useVehicles';
 import { usePets } from '@/features/pets/usePets';
 import { useCommentCounts } from '@/features/transactionComments/useTransactionComments';
 import { replaceMergedMerchants } from '@/features/contextHints/merchantHints';
+import { pickScreenSlot, TRANSACTIONS_SLOT_ORDER } from '@/features/contextHints/pickScreenSlot';
+import { useSavedFilterHint } from '@/features/contextHints/useSavedFilterHint';
+import { PostSaveHintSlot } from '@/components/shared/PostSaveHintSlot';
 
 /** The Map toggle only ever applied to the expenses stream (income carries no
  *  location) — mirrors the exact conditional `ExpensesMobile` uses, so a
@@ -412,6 +415,21 @@ export function ExpensesDesktop() {
 
   const showMap = viewMode === 'map' && isExpensesTab(activeTab);
 
+  // One hint per screen: the post-save top slot ranks above H6 in the facet rail.
+  const [topHintShown, setTopHintShown] = useState(false);
+  const onTopHintShown = useCallback((shown: boolean) => setTopHintShown(shown), []);
+  // H14 under the saved-view chips ranks between them (TRANSACTIONS_SLOT_ORDER).
+  const filterVisit = useSavedFilterHint(savedViewState);
+  const [savedViewsHintShown, setSavedViewsHintShown] = useState(false);
+  const onSavedViewsHintShown = useCallback((shown: boolean) => setSavedViewsHintShown(shown), []);
+  const screenHintSlot = pickScreenSlot(TRANSACTIONS_SLOT_ORDER, {
+    transactionsTop: topHintShown,
+    savedViews: savedViewsHintShown,
+    merchantFilter: true,
+  });
+  const merchantHintSuppressed = screenHintSlot !== 'merchantFilter';
+  const savedViewsHintSuppressed = screenHintSlot !== 'savedViews';
+
   const facetRailProps = {
     rows: kindNarrowedRows,
     active,
@@ -429,6 +447,7 @@ export function ExpensesDesktop() {
     onKindChange: setKind,
     onMerchantsMerged: (sources: string[], target: string) =>
       setActive((a) => ({ ...a, merchant: replaceMergedMerchants(a.merchant, sources, target) })),
+    merchantHintSuppressed,
   };
 
   return (
@@ -540,7 +559,16 @@ export function ExpensesDesktop() {
         </View>
       </View>
 
-      <SavedViewsBar state={savedViewState} snapshot={captureView(savedViewState)} onApply={applySavedView} />
+      <PostSaveHintSlot landing="transactions" onShown={onTopHintShown} containerStyle={styles.topHint} />
+
+      <SavedViewsBar
+        state={savedViewState}
+        snapshot={captureView(savedViewState)}
+        onApply={applySavedView}
+        filterVisit={filterVisit}
+        hintSuppressed={savedViewsHintSuppressed}
+        onHintShown={onSavedViewsHintShown}
+      />
 
       {collapsed && dropdownOpen && <FacetRail layout="row" {...facetRailProps} />}
 
@@ -802,6 +830,10 @@ const createStyles = (theme: Theme) => ({
     paddingVertical: theme.spacing[3],
     borderBottomWidth: 1,
     borderBottomColor: theme.colors.borderLight,
+  },
+  topHint: {
+    paddingHorizontal: theme.spacing[4],
+    paddingTop: theme.spacing[3],
   },
   searchBox: {
     flexDirection: 'row' as const,

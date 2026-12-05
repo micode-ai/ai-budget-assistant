@@ -5918,6 +5918,8 @@ The **All features** tile is one of your quick actions. To hide it or move it, o
 
 Sometimes a screen shows a short hint when something there could be done more easily. For example: the account menu offers all your accounts together, the dashboard total reminds you it covers this account only, two categories that look alike are offered for merging, one shop spelled several ways is offered as a single name, and after you change an expense's category the app offers to move that shop's other expenses too.
 
+More hints appear when: you record your first entry in another account (see your accounts side by side), a shop you just used also appears in a similar category (merge the two), an expense in one account and an income in another look like money moved between your own accounts (record them as one transfer), a charge repeats every month (track it as a subscription), your wallet holds several currencies (get a rate alert), a category is no longer used (merge it into another), a report covers one account while it can cover all of them, a shared receipt has several items (split it by item), and you use the same filter again (keep it as a saved view).
+
 A hint only suggests. Tapping it opens the right screen to confirm, and nothing changes until you confirm there. Tap **✕** to hide a hint — it will not come back for the same thing.
 `,
   },

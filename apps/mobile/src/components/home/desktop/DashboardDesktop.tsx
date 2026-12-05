@@ -32,6 +32,8 @@ import { resolveDialogAction, type DashboardDialogKind } from '@/features/dashbo
 import { resolveRailQuickLinks } from '@/features/dashboard/railQuickLinks';
 import { useForYouSuggestion } from '@/features/forYou/useForYouSuggestion';
 import { useHomeTotalHint } from '@/features/contextHints/useHomeTotalHint';
+import { PostSaveHintSlot } from '@/components/shared/PostSaveHintSlot';
+import { HOME_SLOT_ORDER, pickScreenSlot } from '@/features/contextHints/pickScreenSlot';
 import { ALL_ACCOUNTS_FEATURE_ID } from '@/features/contextHints/contextHintConstants';
 import { selectUnreadAlerts } from '@/features/alerts/alertPresentation';
 import { useAlertStore } from '@/stores/alertStore';
@@ -276,9 +278,19 @@ export function DashboardDesktop() {
   // H2 under the month total, decided once here like "For you". The focus column's attention panel
   // draws every unread anomaly alert, and an alert on screen silences hints.
   const anomalyVisible = useAlertStore((s) => selectUnreadAlerts(s.alerts).length > 0);
+  // One hint per screen: the post-save top slot ranks above H2 (`pickScreenSlot`).
+  const [topHint, setTopHint] = useState({ shown: false, offersAllAccounts: false });
+  const onTopHintShown = useCallback(
+    (shown: boolean, offersAllAccounts: boolean) =>
+      setTopHint((p) => (p.shown === shown && p.offersAllAccounts === offersAllAccounts ? p : { shown, offersAllAccounts })),
+    [],
+  );
+  const homeTotalSuppressed =
+    pickScreenSlot(HOME_SLOT_ORDER, { homeTop: topHint.shown, homeTotal: true }) !== 'homeTotal';
   const homeTotal = useHomeTotalHint({
     firstWeekVisible: firstWeek.state.kind !== 'hidden',
     anomalyVisible,
+    suppressed: homeTotalSuppressed,
   });
   const homeTotalHint = dashboardMounted ? homeTotal.view : null;
 
@@ -291,8 +303,11 @@ export function DashboardDesktop() {
       endedOn: firstWeekEndedOn,
       today: toDateInputValue(new Date()),
     }),
-    // The home never offers one feature twice: while H2 shows, "For you" skips all-accounts.
-    suppressedFeatureIds: homeTotalHint && widgetVisibility.incomeExpenses ? [ALL_ACCOUNTS_FEATURE_ID] : undefined,
+    // The home never offers one feature twice: while H2 or H3 shows, "For you" skips all-accounts.
+    suppressedFeatureIds:
+      (homeTotalHint && widgetVisibility.incomeExpenses) || topHint.offersAllAccounts
+        ? [ALL_ACCOUNTS_FEATURE_ID]
+        : undefined,
   });
 
   const widgetCtx: HomeWidgetContext = {
@@ -342,6 +357,13 @@ export function DashboardDesktop() {
         ) : (
           <View style={styles.layout}>
             <View style={styles.focusColumn}>
+              {/* Mounted only with the dashboard branch: nothing is claimed behind the loader. */}
+              <PostSaveHintSlot
+                landing="home"
+                screen={{ firstWeekVisible: firstWeek.state.kind !== 'hidden', anomalyVisible }}
+                onShown={onTopHintShown}
+                containerStyle={styles.topHint}
+              />
               <FocusColumn
                 ctx={widgetCtx}
                 onOpenSafeToSpend={() => setSafeToSpendSheetVisible(true)}
@@ -459,5 +481,8 @@ const createStyles = (theme: Theme) => ({
   focusColumn: {
     flex: 1,
     minWidth: 0,
+  },
+  topHint: {
+    marginBottom: theme.spacing[4],
   },
 });

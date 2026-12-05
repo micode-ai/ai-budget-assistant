@@ -8,7 +8,17 @@ export type HintId =
   | 'homeTotalOneAccount'
   | 'similarCategories'
   | 'merchantVariants'
-  | 'moveTheRest';
+  | 'moveTheRest'
+  // Wave 2 (docs/superpowers/specs/2026-12-05-context-hints-design.md). Permanent once shipped.
+  | 'secondAccountFirst'
+  | 'mergeAtSave'
+  | 'mirrorTransfer'
+  | 'trackSubscription'
+  | 'rateAlert'
+  | 'unusedCategory'
+  | 'reportScope'
+  | 'splitReceipt'
+  | 'saveFilterView';
 
 export type HintSlot =
   | 'switcherMenu'
@@ -16,7 +26,17 @@ export type HintSlot =
   | 'categoriesList'
   | 'categoryBreakdown'
   | 'merchantFilter'
-  | 'expenseDetail';
+  | 'expenseDetail'
+  // Wave 2.
+  | 'homeTop'
+  | 'transactionsTop'
+  | 'walletTop'
+  | 'walletCurrencies'
+  | 'incomeDetail'
+  | 'planSubscriptions'
+  | 'categoryRow'
+  | 'reportScope'
+  | 'savedViews';
 
 export interface HintCandidate {
   id: HintId;

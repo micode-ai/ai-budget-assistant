@@ -31,9 +31,11 @@ import {
 } from './currencyExchangeActions';
 import {
   addTransferAction,
+  addTransferAwaitedAction,
   updateTransferAction,
   deleteTransferAction,
   syncPendingTransfersAction,
+  type AddTransferInput,
   type TransferWriteResult,
 } from './accountTransferActions';
 
@@ -153,6 +155,11 @@ interface WalletState {
     notes?: string;
     countAsIncome?: boolean;
   }) => AccountTransfer;
+  /**
+   * `addTransfer` that waits for the server: `saved` = accepted; `failed` = anything else, and the
+   * local row is taken back out so the queue never pushes it (see `addTransferAwaitedAction`).
+   */
+  addTransferAwaited: (data: AddTransferInput) => Promise<{ status: 'saved' | 'failed' }>;
   updateTransfer: (id: string, updates: Partial<AccountTransfer>) => Promise<TransferWriteResult>;
   deleteTransfer: (id: string) => void;
   syncPendingTransfers: () => Promise<void>;
@@ -351,6 +358,7 @@ export const useWalletStore = create<WalletState>()(
     deleteExchange: (id) => deleteExchangeAction(set, get, id),
 
     addTransfer: (data) => addTransferAction(set, get, data),
+    addTransferAwaited: (data) => addTransferAwaitedAction(set, get, data),
     updateTransfer: (id, updates) => updateTransferAction(set, get, id, updates),
     deleteTransfer: (id) => deleteTransferAction(set, get, id),
     syncPendingTransfers: async () => {

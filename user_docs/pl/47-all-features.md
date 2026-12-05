@@ -54,4 +54,6 @@ Kafelek **Wszystkie funkcje** jest jedną z twoich szybkich akcji. Aby go ukryć
 
 Czasem na ekranie pojawia się krótka podpowiedź, gdy coś da się tam zrobić prościej. Na przykład: menu kont proponuje wszystkie konta razem, suma na pulpicie przypomina, że obejmuje tylko to konto, dwie podobne kategorie są proponowane do scalenia, jeden sklep zapisany na kilka sposobów jest proponowany jako jedna nazwa, a po zmianie kategorii wydatku aplikacja proponuje przenieść też pozostałe wydatki z tego sklepu.
 
+Kolejne podpowiedzi pojawiają się, gdy: zapisujesz pierwszy wpis na innym koncie (zobacz konta obok siebie), sklep, którego właśnie użyłeś, jest też w podobnej kategorii (scal obie), wydatek na jednym koncie i przychód na drugim wyglądają na pieniądze przeniesione między twoimi kontami (zapisz je jako jeden przelew), opłata powtarza się co miesiąc (śledź ją jako subskrypcję), portfel ma kilka walut (ustaw alert kursowy), kategoria nie jest już używana (scal ją z inną), raport obejmuje jedno konto, choć może objąć wszystkie, wspólny paragon ma kilka pozycji (podziel go według pozycji) i znów używasz tego samego filtra (zachowaj go jako zapisany widok).
+
 Podpowiedź tylko proponuje. Dotknięcie otwiera odpowiedni ekran do potwierdzenia i nic się nie zmienia, dopóki tam nie potwierdzisz. Dotknij **✕**, aby ukryć podpowiedź — dla tej samej rzeczy już nie wróci.

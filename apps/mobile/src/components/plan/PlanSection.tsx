@@ -20,6 +20,11 @@ export interface PlanSectionProps {
   skeletonRows?: number;
   /** Extra card style, layered over the default (the desktop board's bordered card). */
   style?: StyleProp<ViewStyle>;
+  /**
+   * A context hint drawn after the body — only once the section answered (`rows` or `empty`),
+   * never over a skeleton or a retry row.
+   */
+  hint?: React.ReactNode;
   children?: React.ReactNode;
 }
 
@@ -38,6 +43,7 @@ export function PlanSection({
   onRetry,
   skeletonRows = 2,
   style,
+  hint,
   children,
 }: PlanSectionProps) {
   const { t } = useTranslation();
@@ -100,6 +106,7 @@ export function PlanSection({
         </TouchableOpacity>
       </View>
       {body}
+      {(state === 'rows' || state === 'empty') && hint ? hint : null}
     </View>
   );
 }

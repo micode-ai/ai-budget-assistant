@@ -1,5 +1,5 @@
 import { View, ScrollView, RefreshControl } from 'react-native';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { NewBadgeModal } from '@/components/gamification/NewBadgeModal';
@@ -15,6 +15,8 @@ import { IosInstallCard } from '@/components/home/IosInstallCard';
 import { useDashboardReadiness } from '@/hooks/useDashboardReadiness';
 import { useForYouSuggestion } from '@/features/forYou/useForYouSuggestion';
 import { useHomeTotalHint } from '@/features/contextHints/useHomeTotalHint';
+import { PostSaveHintSlot } from '@/components/shared/PostSaveHintSlot';
+import { HOME_SLOT_ORDER, pickScreenSlot } from '@/features/contextHints/pickScreenSlot';
 import { ALL_ACCOUNTS_FEATURE_ID } from '@/features/contextHints/contextHintConstants';
 import { useRouter } from 'expo-router';
 import { FirstWeekCard } from '@/components/home/FirstWeekCard';
@@ -79,7 +81,19 @@ export function DashboardMobile() {
   const firstWeekEndedOn = useFirstWeekStore((s) => s.progress.endedOn);
   // H2 under the month total, decided once here like "For you". The phone home draws no anomaly
   // alert itself (only the hero's unread count), so only the first-week card silences it.
-  const homeTotal = useHomeTotalHint({ firstWeekVisible: firstWeek.state.kind !== 'hidden' });
+  // One hint per screen: the post-save top slot ranks above H2 (`pickScreenSlot`).
+  const [topHint, setTopHint] = useState({ shown: false, offersAllAccounts: false });
+  const onTopHintShown = useCallback(
+    (shown: boolean, offersAllAccounts: boolean) =>
+      setTopHint((p) => (p.shown === shown && p.offersAllAccounts === offersAllAccounts ? p : { shown, offersAllAccounts })),
+    [],
+  );
+  const homeTotalSuppressed =
+    pickScreenSlot(HOME_SLOT_ORDER, { homeTop: topHint.shown, homeTotal: true }) !== 'homeTotal';
+  const homeTotal = useHomeTotalHint({
+    firstWeekVisible: firstWeek.state.kind !== 'hidden',
+    suppressed: homeTotalSuppressed,
+  });
   const homeTotalHint = homeTotal.view;
   const forYou = useForYouSuggestion({
     enabled: widgetVisibility.forYou,
@@ -90,8 +104,11 @@ export function DashboardMobile() {
       endedOn: firstWeekEndedOn,
       today: toDateInputValue(new Date()),
     }),
-    // The home never offers one feature twice: while H2 shows, "For you" skips all-accounts.
-    suppressedFeatureIds: homeTotalHint && widgetVisibility.incomeExpenses ? [ALL_ACCOUNTS_FEATURE_ID] : undefined,
+    // The home never offers one feature twice: while H2 or H3 shows, "For you" skips all-accounts.
+    suppressedFeatureIds:
+      (homeTotalHint && widgetVisibility.incomeExpenses) || topHint.offersAllAccounts
+        ? [ALL_ACCOUNTS_FEATURE_ID]
+        : undefined,
   });
 
   const widgetCtx: HomeWidgetContext = {
@@ -163,6 +180,12 @@ export function DashboardMobile() {
           onOpenStep={(id) => firstWeek.open(id, (route) => router.push(route as never))}
           onDismiss={firstWeek.dismiss}
         />
+        <PostSaveHintSlot
+          landing="home"
+          screen={{ firstWeekVisible: firstWeek.state.kind !== 'hidden' }}
+          onShown={onTopHintShown}
+          containerStyle={styles.topHint}
+        />
         {(() => {
           const investmentEl = currentAccountType === 'investment' && investmentSummary ? (
             <InvestmentCard key="investment" ctx={widgetCtx} />
@@ -215,5 +238,8 @@ const createStyles = (theme: Theme) => ({
   content: {
     paddingHorizontal: theme.spacing[4],
     paddingBottom: theme.spacing[8],
+  },
+  topHint: {
+    marginTop: theme.spacing[4],
   },
 });

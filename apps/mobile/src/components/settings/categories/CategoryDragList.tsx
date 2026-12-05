@@ -48,6 +48,12 @@ interface Props {
   canEdit: boolean;
   onRowPress: (category: Category) => void;
   renderRow: (item: CategoryTreeItem, touch: CategoryRowTouch) => React.ReactNode;
+  /**
+   * Changes whenever something inside a row changes its height without changing the tree (a
+   * context-hint caption appearing or going). The rows below then MOVE without resizing, and on
+   * web onLayout fires only on a size change — so this re-runs the measurement.
+   */
+  remeasureKey?: string;
 }
 
 /** Long-press that lifts a row on a touch device. */
@@ -122,7 +128,7 @@ const sameTarget = (a: DropTarget | null, b: DropTarget | null) =>
  * There is no edge auto-scroll: the page scroll is frozen for the drag, so a
  * long list is scrolled first and the row lifted after.
  */
-export function CategoryDragList({ type, tree, canEdit, onRowPress, renderRow }: Props) {
+export function CategoryDragList({ type, tree, canEdit, onRowPress, renderRow, remeasureKey }: Props) {
   const { t } = useTranslation();
   const styles = useStyles(createStyles);
   const scope = useContext(DragScopeContext);
@@ -233,7 +239,8 @@ export function CategoryDragList({ type, tree, canEdit, onRowPress, renderRow }:
     return () => {
       cancelled = true;
     };
-  }, [tree, liftedId]);
+    // remeasureKey is a trigger only: a caption in a row moved the rows below it.
+  }, [tree, liftedId, remeasureKey]);
 
   /** A drag just ended: swallow the click the browser sends after the mouseup. */
   const guardNextClick = () => {

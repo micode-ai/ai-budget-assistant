@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, TextInput, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -6,16 +6,30 @@ import { useTheme } from '@/theme';
 import { useAuthStore } from '@/stores/authStore';
 import { useAccountStore } from '@/stores/accountStore';
 import { useSubscriptionStore } from '@/stores/subscriptionStore';
-import { useSavedViewStore } from '@/stores/savedViewStore';
+import { savedViewScopeKey, useSavedViewStore } from '@/stores/savedViewStore';
+import { useContextHintStore } from '@/stores/contextHintStore';
 import { showAlert } from '@/utils/alert';
 import { viewMatches, isEmptyView, type SavedView, type SavedViewSnapshot, type ScreenFilterState } from '@/features/expenses/savedViews';
 import { fontFamilies } from '@/theme/typography';
+import { ContextHint } from '@/components/shared/ContextHint';
+import { savedFilterHint, snapshotSubject } from '@/features/contextHints/savedFilterHint';
+import { selectHint } from '@/features/contextHints/selectHint';
+import { useHintSilence } from '@/features/contextHints/useHintSilence';
+import type { SavedFilterVisit } from '@/features/contextHints/useSavedFilterHint';
 
 interface Props {
   /** Live filter state of the host screen (phone or desktop). */
   state: ScreenFilterState;
   snapshot: SavedViewSnapshot;
   onApply: (view: SavedView) => void;
+  /**
+   * H14's visit memory (`useSavedFilterHint`, called by the host screen). Absent = no H14 here.
+   */
+  filterVisit?: SavedFilterVisit;
+  /** Another slot of the screen draws its hint first (`pickScreenSlot`) — H14 stays hidden. */
+  hintSuppressed?: boolean;
+  /** Reports whether H14 would draw (before `hintSuppressed`), for the screen's `pickScreenSlot`. */
+  onHintShown?: (shown: boolean) => void;
 }
 
 /**
@@ -24,19 +38,44 @@ interface Props {
  * Tap = apply, long-press = rename / delete. Saving uses an inline name field
  * (Alert.prompt is iOS-only).
  */
-export function SavedViewsBar({ state, snapshot, onApply }: Props) {
+export function SavedViewsBar({ state, snapshot, onApply, filterVisit, hintSuppressed = false, onHintShown }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const userId = useAuthStore((s) => s.user?.id);
   const accountId = useAccountStore((s) => s.currentAccountId);
   const isPro = useSubscriptionStore((s) => s.isPro());
-  const { views, setScope, saveView, renameView, deleteView } = useSavedViewStore();
+  const { views, scopeKey, setScope, saveView, renameView, deleteView } = useSavedViewStore();
   const [editing, setEditing] = useState<{ mode: 'save' } | { mode: 'rename'; id: string } | null>(null);
   const [name, setName] = useState('');
+  // The H14 subject the open save field was started from (its action), if any.
+  const [hintSaveSubject, setHintSaveSubject] = useState<string | null>(null);
+  const dismissed = useContextHintStore((s) => s.dismissed);
+  const silence = useHintSilence();
 
   useEffect(() => {
     setScope(userId, accountId);
   }, [userId, accountId, setScope]);
+
+  // H14: decided only once the views loaded are this account's own.
+  const viewsReady = scopeKey !== null && scopeKey === savedViewScopeKey(userId, accountId);
+  const hint = useMemo(() => {
+    if (!filterVisit || !viewsReady) return null;
+    const c = savedFilterHint({
+      current: state,
+      previousVisit: filterVisit.previousVisit,
+      changedThisVisit: filterVisit.changedThisVisit,
+      views,
+      isPro,
+    });
+    return c ? selectHint([c], dismissed, silence) : null;
+  }, [filterVisit, viewsReady, state, views, isPro, dismissed, silence]);
+  // While the save field it opened is up, the slot still counts as this screen's hint.
+  const hintWouldShow = hint !== null && (editing === null || hintSaveSubject !== null);
+  useEffect(() => {
+    onHintShown?.(hintWouldShow);
+  }, [onHintShown, hintWouldShow]);
+  useEffect(() => () => onHintShown?.(false), [onHintShown]);
+  const showHint = hintWouldShow && editing === null && !hintSuppressed;
 
   const canSaveCurrent = !isEmptyView(snapshot);
   if (views.length === 0 && !canSaveCurrent) return null;
@@ -46,11 +85,20 @@ export function SavedViewsBar({ state, snapshot, onApply }: Props) {
     if (editing.mode === 'save') {
       const r = saveView(name, snapshot, isPro);
       if (r === 'limit_reached') showAlert(t('savedViews.title'), t('savedViews.limitFree'));
+      // The filter is a view now: H14 about it is done.
+      if (r === 'ok' && hintSaveSubject) useContextHintStore.getState().dismiss('saveFilterView', hintSaveSubject);
     } else {
       renameView(editing.id, name);
     }
     setEditing(null);
     setName('');
+    setHintSaveSubject(null);
+  };
+
+  const startSave = (fromHint: string | null) => {
+    setName('');
+    setHintSaveSubject(fromHint);
+    setEditing({ mode: 'save' });
   };
 
   const openMenu = (v: SavedView) =>
@@ -88,7 +136,7 @@ export function SavedViewsBar({ state, snapshot, onApply }: Props) {
         {canSaveCurrent && !editing && (
           <Pressable
             accessibilityRole="button"
-            onPress={() => { setName(''); setEditing({ mode: 'save' }); }}
+            onPress={() => startSave(showHint && hint ? snapshotSubject(snapshot) : null)}
             style={[styles.chip, { borderColor: theme.colors.primary, borderStyle: 'dashed' }]}
           >
             <Ionicons name="add" size={14} color={theme.colors.primary} />
@@ -96,6 +144,16 @@ export function SavedViewsBar({ state, snapshot, onApply }: Props) {
           </Pressable>
         )}
       </ScrollView>
+      {showHint && hint && (
+        <View style={styles.hint}>
+          <ContextHint
+            text={t('contextHints.saveFilterView')}
+            actionLabel={t('contextHints.saveFilterViewAction')}
+            onAction={() => startSave(hint.subject)}
+            onDismiss={() => useContextHintStore.getState().dismiss('saveFilterView', hint.subject)}
+          />
+        </View>
+      )}
       {editing && (
         <View style={styles.editRow}>
           <TextInput
@@ -111,7 +169,7 @@ export function SavedViewsBar({ state, snapshot, onApply }: Props) {
           <Pressable onPress={commit} accessibilityRole="button" style={styles.iconBtn}>
             <Ionicons name="checkmark" size={20} color={theme.colors.primary} />
           </Pressable>
-          <Pressable onPress={() => setEditing(null)} accessibilityRole="button" style={styles.iconBtn}>
+          <Pressable onPress={() => { setEditing(null); setHintSaveSubject(null); }} accessibilityRole="button" style={styles.iconBtn}>
             <Ionicons name="close" size={20} color={theme.colors.textTertiary} />
           </Pressable>
         </View>
@@ -128,4 +186,5 @@ const styles = StyleSheet.create({
   editRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 6, gap: 4 },
   input: { flex: 1, borderWidth: 1, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6, fontFamily: fontFamilies.regular, fontSize: 14 },
   iconBtn: { padding: 6 },
+  hint: { paddingHorizontal: 16, paddingTop: 6 },
 });

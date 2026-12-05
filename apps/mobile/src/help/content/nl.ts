@@ -5891,6 +5891,8 @@ De tegel **Alle functies** is een van je snelle acties. Om hem te verbergen of t
 
 Soms toont een scherm een korte tip als iets daar makkelijker kan. Bijvoorbeeld: het rekeningmenu biedt al je rekeningen samen aan, het totaal op het dashboard herinnert je eraan dat het alleen deze rekening omvat, twee categorieën die op elkaar lijken worden voorgesteld om samen te voegen, één winkel die op meerdere manieren gespeld is wordt voorgesteld als één naam, en nadat je de categorie van een uitgave hebt gewijzigd, biedt de app aan om de andere uitgaven van die winkel ook te verplaatsen.
 
+Meer tips verschijnen als: je je eerste boeking op een andere rekening invoert (je rekeningen naast elkaar bekijken), een winkel die je net gebruikte ook in een vergelijkbare categorie staat (de twee samenvoegen), een uitgave op de ene rekening en een inkomen op een andere eruitzien als geld dat tussen je eigen rekeningen is verplaatst (ze als één overboeking vastleggen), een afschrijving elke maand terugkomt (als abonnement volgen), je portemonnee meerdere valuta bevat (een koersmelding instellen), een categorie niet meer gebruikt wordt (samenvoegen met een andere), een rapport één rekening omvat terwijl het ze allemaal kan omvatten, een gedeelde bon meerdere artikelen heeft (per artikel verdelen) en je hetzelfde filter opnieuw gebruikt (bewaren als opgeslagen weergave).
+
 Een tip stelt alleen voor. Tikken opent het juiste scherm om te bevestigen, en er verandert niets tot je daar bevestigt. Tik op **✕** om een tip te verbergen — voor hetzelfde komt hij niet terug.
 `,
   },

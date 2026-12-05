@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   View,
   Text,
@@ -34,6 +34,12 @@ import { Button } from '@/components/shared/Button';
 import { CategoryMergeSheet } from './CategoryMergeSheet';
 import { ContextHint } from '@/components/shared/ContextHint';
 import { useSimilarCategoriesHint } from '@/features/contextHints/useSimilarCategoriesHint';
+import { useUnusedCategoryHint } from '@/features/contextHints/useUnusedCategoryHint';
+import { pickScreenSlot } from '@/features/contextHints/pickScreenSlot';
+import type { HintSlot } from '@/features/contextHints/hintTypes';
+
+/** One hint per screen: H4 above the list ranks above H11 under a row. */
+const CATEGORIES_SLOT_ORDER: readonly HintSlot[] = ['categoriesList', 'categoryRow'];
 
 
 /**
@@ -141,6 +147,14 @@ export function CategoriesSettings() {
 
   // H4 (context hints): a pair of look-alike categories, offered as a merge above the list.
   const similarHint = useSimilarCategoriesHint({ slot: 'categoriesList' });
+
+  // H11 (context hints): an unused category, offered as a merge under its own row.
+  const rowOrderKey = [...expenseTree, ...incomeTree].map((i) => i.category.id).join('|');
+  const rowOrder = useMemo(() => (rowOrderKey ? rowOrderKey.split('|') : []), [rowOrderKey]);
+  const unusedHintSuppressed =
+    pickScreenSlot(CATEGORIES_SLOT_ORDER, { categoriesList: similarHint.view !== null, categoryRow: true }) !==
+    'categoryRow';
+  const unusedHint = useUnusedCategoryHint(rowOrder, unusedHintSuppressed);
 
   const openMerge = (category: Category) => {
     if (!canEdit) return;
@@ -297,35 +311,48 @@ export function CategoriesSettings() {
   };
 
   const renderCategory = ({ category, depth }: CategoryTreeItem, touch: CategoryRowTouch) => (
-    <View style={[styles.row, depth === 1 && styles.childRow]}>
-      <TouchableOpacity
-        style={styles.rowContent}
-        onPress={touch.onPress}
-        onLongPress={touch.onLongPress}
-        onPressOut={touch.onPressOut}
-        delayLongPress={touch.delayLongPress}
-        activeOpacity={canEdit ? 0.7 : 1}
-      >
-        <View style={[styles.colorDot, { backgroundColor: category.color || theme.colors.textTertiary }]} />
-        <CategoryIcon
-          icon={category.icon}
-          size={20}
-          color={theme.colors.textSecondary}
-          style={styles.icon}
-        />
-        <View style={styles.nameContainer}>
-          <Text style={styles.name}>{categoryLabel(category)}</Text>
-          {category.isSystem && (
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>{t('categories.system')}</Text>
-            </View>
-          )}
-        </View>
-      </TouchableOpacity>
-      {canEdit && (
-        <TouchableOpacity onPress={() => handleDelete(category)} hitSlop={8}>
-          <Ionicons name="trash-outline" size={20} color={theme.colors.danger} />
+    <View>
+      <View style={[styles.row, depth === 1 && styles.childRow]}>
+        <TouchableOpacity
+          style={styles.rowContent}
+          onPress={touch.onPress}
+          onLongPress={touch.onLongPress}
+          onPressOut={touch.onPressOut}
+          delayLongPress={touch.delayLongPress}
+          activeOpacity={canEdit ? 0.7 : 1}
+        >
+          <View style={[styles.colorDot, { backgroundColor: category.color || theme.colors.textTertiary }]} />
+          <CategoryIcon
+            icon={category.icon}
+            size={20}
+            color={theme.colors.textSecondary}
+            style={styles.icon}
+          />
+          <View style={styles.nameContainer}>
+            <Text style={styles.name}>{categoryLabel(category)}</Text>
+            {category.isSystem && (
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>{t('categories.system')}</Text>
+              </View>
+            )}
+          </View>
         </TouchableOpacity>
+        {canEdit && (
+          <TouchableOpacity onPress={() => handleDelete(category)} hitSlop={8}>
+            <Ionicons name="trash-outline" size={20} color={theme.colors.danger} />
+          </TouchableOpacity>
+        )}
+      </View>
+      {unusedHint.view && unusedHint.view.anchorId === category.id && (
+        <View style={[styles.rowHint, depth === 1 && styles.childRow]}>
+          <ContextHint
+            variant="inline"
+            text={unusedHint.view.text}
+            actionLabel={unusedHint.view.actionLabel}
+            onAction={() => unusedHint.view && openMerge(unusedHint.view.category)}
+            onDismiss={unusedHint.view.onDismiss}
+          />
+        </View>
       )}
     </View>
   );
@@ -357,6 +384,7 @@ export function CategoriesSettings() {
             canEdit={canEdit}
             onRowPress={openEditModal}
             renderRow={renderCategory}
+            remeasureKey={unusedHint.view ? `hint:${unusedHint.view.anchorId}` : ''}
           />
         )}
       </View>
@@ -544,7 +572,11 @@ export function CategoriesSettings() {
         )}
       </SheetDialog>
 
-      <CategoryMergeSheet source={mergeSource} onClose={() => setMergeSource(null)} />
+      <CategoryMergeSheet
+        source={mergeSource}
+        onClose={() => setMergeSource(null)}
+        onMerged={unusedHint.onMerged}
+      />
       <CategoryMergeSheet {...similarHint.mergeSheet} />
     </>
   );
@@ -562,6 +594,7 @@ const createStyles = (theme: Theme) => ({
   },
   scrollView: { flex: 1 },
   hint: { marginTop: theme.spacing[2] },
+  rowHint: { paddingTop: theme.spacing[1], paddingBottom: theme.spacing[1] },
   content: { padding: theme.spacing[4], paddingBottom: theme.spacing[10] },
   sectionHeader: {
     flexDirection: 'row' as const,

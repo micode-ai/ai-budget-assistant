@@ -8,6 +8,8 @@ A tracker for the user's own subscriptions — Netflix, a gym, SaaS. **Not** our
 that is [subscriptions](../subscriptions.md). This module stores what the user pays other people,
 reminds them before a renewal, and books each renewal as an expense.
 
+A merchant charged monthly that is not tracked yet is offered here, prefilled, by the H9 context hint on the expense detail and the Plan tab — see [context-hints](context-hints.md).
+
 ## Entry points
 
 - `apps/api/src/modules/user-subscriptions/` — service, controller,

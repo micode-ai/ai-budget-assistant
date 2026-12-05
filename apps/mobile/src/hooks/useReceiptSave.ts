@@ -6,6 +6,7 @@ import { api } from '@/services/api';
 import { rememberFuelVehicle } from '@/features/vehicles/receiptFuel';
 import { useAccountStore } from '@/stores/accountStore';
 import { useExpenseStore } from '@/stores/expenseStore';
+import { queuePostSaveHints, snapshotHintsAnswer } from '@/features/contextHints/queuePostSaveHints';
 import { useAuthStore } from '@/stores/authStore';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { useShoppingListStore } from '@/stores/shoppingListStore';
@@ -199,6 +200,8 @@ export function useReceiptSave({
         resolvedCategoryId = matched?.id;
       }
 
+      // The hints answer as it stands BEFORE this write (H3/H5 must never decide from a later one).
+      const hintsBefore = snapshotHintsAnswer();
       const created = await addExpense({
         userId: user?.id || '',
         amount: scannedReceipt.amount,
@@ -230,6 +233,10 @@ export function useReceiptSave({
       });
 
       if (created) onExpenseCreated?.(created);
+      if (created) {
+        // Context hints H3/H5: decided now from what the device holds; never awaited, never throws.
+        queuePostSaveHints({ kind: 'expense', accountId: created.accountId, id: created.id, merchant: created.merchant, categoryId: created.categoryId }, hintsBefore);
+      }
 
       // Fuel log: litres were read from the receipt, the odometer typed on the
       // confirm card. Fire-and-forget like the child costs below; a failure is

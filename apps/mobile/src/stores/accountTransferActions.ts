@@ -65,21 +65,155 @@ type StoreGet = () => TransferActionState & {
   computeWalletSummary: () => Promise<WalletSummary[]>;
 };
 
+/** What a new transfer is made of (the transfer form's values). */
+export interface AddTransferInput {
+  fromAccountId: string;
+  fromCurrency: AccountTransfer['fromCurrency'];
+  fromAmount: number;
+  toAccountId: string;
+  toCurrency: AccountTransfer['toCurrency'];
+  toAmount: number;
+  exchangeRate: number;
+  date: Date;
+  notes?: string;
+  countAsIncome?: boolean;
+}
+
+function createTransferPayload(id: string, data: AddTransferInput, countAsIncome: boolean) {
+  return {
+    localId: id,
+    fromAccountId: data.fromAccountId,
+    fromCurrency: data.fromCurrency,
+    fromAmount: data.fromAmount,
+    toAccountId: data.toAccountId,
+    toCurrency: data.toCurrency,
+    toAmount: data.toAmount,
+    exchangeRate: data.exchangeRate,
+    date: data.date instanceof Date ? data.date.toISOString() : data.date,
+    notes: data.notes,
+    countAsIncome,
+  };
+}
+
+/** The local transfer row, and the local linked income when it counts as income. */
+function buildLocalTransfer(data: AddTransferInput): { transfer: AccountTransfer; income: Income | null } {
+  const id = generateUUID();
+  const now = new Date();
+  const userId = useAuthStore.getState().user?.id || '';
+  const countAsIncome = data.countAsIncome ?? false;
+  const transfer: AccountTransfer = {
+    id,
+    localId: id,
+    userId,
+    ...data,
+    countAsIncome,
+    createdAt: now,
+    updatedAt: now,
+    isDeleted: false,
+    syncStatus: 'pending' as SyncStatus,
+    syncVersion: 0,
+  };
+  if (!countAsIncome) return { transfer, income: null };
+  // Same clientId pattern as the server (`transfer-income-{localId}`), so a sync upserts the row.
+  const incomeId = `transfer-income-${id}`;
+  const income: Income = {
+    id: incomeId,
+    localId: incomeId,
+    userId,
+    accountId: data.toAccountId,
+    amount: data.toAmount,
+    currencyCode: data.toCurrency,
+    description: 'Transfer from account',
+    date: data.date,
+    source: 'manual',
+    isDebt: false,
+    isDebtRepayment: false,
+    createdAt: now,
+    updatedAt: now,
+    isDeleted: false,
+    syncStatus: 'pending' as SyncStatus,
+    syncVersion: 0,
+  };
+  return { transfer, income };
+}
+
+/**
+ * `addTransfer`, but it waits for the server and says whether the transfer was ACCEPTED — for a
+ * caller that must not act on a transfer that may never exist (H8 deletes the two mirror rows only
+ * after this resolves `saved`).
+ *
+ * The transfer queue must never see the row while the request is in flight: `syncPendingTransfers`
+ * runs on offline→online and on foreground (`useTransferQueueAutoFlush`) and pushes every `pending`
+ * row, so a row written as `pending` before the answer could be CREATED by a concurrent flush and
+ * then marked synced over this action's rollback — a transfer on the server the user was told was
+ * not recorded. So, while in flight, the row lives in memory only; SQLite is written once the
+ * answer is known:
+ *
+ * - `saved`  — the server accepted it: the row is written as `synced` with its server PK (and the
+ *   linked income, which the server created with it, also as `synced`).
+ * - `failed` — ANY non-acceptance, offline or refused. The row leaves memory and only a TOMBSTONE
+ *   is written (`is_deleted = 1`, `pending`): the queue can only ever push a DELETE by the local id
+ *   for it, never a create. The server resolves `id OR clientId`, so a create that did commit before
+ *   its response was lost is removed, and a 404 (it never arrived) just marks the tombstone done.
+ *
+ * Never throws.
+ */
+export async function addTransferAwaitedAction(
+  set: StoreSet,
+  get: StoreGet,
+  data: AddTransferInput,
+): Promise<{ status: 'saved' | 'failed' }> {
+  const { transfer, income } = buildLocalTransfer(data);
+  const id = transfer.id;
+  const refreshSummary = () =>
+    get()
+      .computeWalletSummary()
+      .then((summary) => set({ walletSummary: summary }))
+      .catch((e) => console.warn('Failed to refresh the wallet summary:', e));
+
+  set((state) => ({ transfers: [transfer, ...state.transfers] }));
+
+  let serverId: string | undefined;
+  try {
+    const created = await api.createAccountTransfer(createTransferPayload(id, data, transfer.countAsIncome));
+    serverId = created?.id;
+  } catch (e) {
+    // Expected while offline — never console.error (ABA-157).
+    console.warn('Transfer not recorded on the server; rolled back locally:', e);
+    set((state) => ({ transfers: state.transfers.filter((t) => t.id !== id) }));
+    const now = new Date();
+    await insertTransfer({ ...transfer, isDeleted: true, updatedAt: now, syncStatus: 'pending' as SyncStatus }).catch(
+      (err) => console.warn('Failed to write the transfer tombstone to SQLite:', err),
+    );
+    void refreshSummary();
+    return { status: 'failed' };
+  }
+
+  const saved: AccountTransfer = {
+    ...transfer,
+    ...(serverId ? { serverId } : {}),
+    syncStatus: 'synced' as SyncStatus,
+  };
+  // A wallet load during the request re-read SQLite (which never had the row), so re-add if gone.
+  set((state) => ({
+    transfers: state.transfers.some((t) => t.id === id)
+      ? state.transfers.map((t) => (t.id === id ? saved : t))
+      : [saved, ...state.transfers],
+  }));
+  await insertTransfer(saved).catch((e) => console.error('Failed to insert transfer into SQLite:', e));
+  if (income) {
+    await insertIncome({ ...income, syncStatus: 'synced' as SyncStatus }).catch((e) =>
+      console.error('Failed to insert transfer-linked income into SQLite:', e),
+    );
+  }
+  void refreshSummary();
+  return { status: 'saved' };
+}
+
 export function addTransferAction(
   set: StoreSet,
   get: StoreGet,
-  data: {
-    fromAccountId: string;
-    fromCurrency: AccountTransfer['fromCurrency'];
-    fromAmount: number;
-    toAccountId: string;
-    toCurrency: AccountTransfer['toCurrency'];
-    toAmount: number;
-    exchangeRate: number;
-    date: Date;
-    notes?: string;
-    countAsIncome?: boolean;
-  },
+  data: AddTransferInput,
 ): AccountTransfer {
   const id = generateUUID();
   const now = new Date();

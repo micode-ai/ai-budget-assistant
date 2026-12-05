@@ -101,6 +101,8 @@ interface FacetRailProps {
   onKindChange: (kind: KindFacet) => void;
   /** H6's merge succeeded: swap the merged-away merchant values for the target. Optional. */
   onMerchantsMerged?: (sources: string[], target: string) => void;
+  /** A slot ranked above H6 draws its hint (one hint per screen, `pickScreenSlot`). */
+  merchantHintSuppressed?: boolean;
 }
 
 export function FacetRail({
@@ -120,6 +122,7 @@ export function FacetRail({
   kind,
   onKindChange,
   onMerchantsMerged,
+  merchantHintSuppressed = false,
 }: FacetRailProps) {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
@@ -272,7 +275,12 @@ export function FacetRail({
           )}
           {/* H6: a picked merchant has look-alike names — offer the merge sheet. */}
           {active.merchant.length > 0 && (
-            <MerchantVariantHint picked={active.merchant} variant="inline" onMerged={onMerchantsMerged} />
+            <MerchantVariantHint
+              picked={active.merchant}
+              variant="inline"
+              onMerged={onMerchantsMerged}
+              suppressed={merchantHintSuppressed}
+            />
           )}
         </FacetGroupSection>
       </View>

@@ -34,8 +34,26 @@ export const expensesApi = {
     });
   },
 
-  deleteExpense(id: string) {
-    return httpClient.request<void>(`/expenses/${id}`, { method: 'DELETE' });
+  /**
+   * One live expense by its server PK (or clientId); 404 when deleted or not in that account.
+   * `options.accountId` pins `X-Account-Id` like `deleteExpense`: H8 re-reads the mirror row in its
+   * own account before anything is written.
+   */
+  getExpense(id: string, options?: { accountId?: string }) {
+    return httpClient.request<Expense>(`/expenses/${id}`, {
+      ...(options?.accountId ? { headers: { 'X-Account-Id': options.accountId } } : {}),
+    });
+  },
+
+  /**
+   * `options.accountId` pins `X-Account-Id` for a row in another of the user's accounts (H8 deletes
+   * the mirror row there), like `children.api.ts`. Without it the current account is sent.
+   */
+  deleteExpense(id: string, options?: { accountId?: string }) {
+    return httpClient.request<void>(`/expenses/${id}`, {
+      method: 'DELETE',
+      ...(options?.accountId ? { headers: { 'X-Account-Id': options.accountId } } : {}),
+    });
   },
 
   bulkUpdateExpenses(data: { ids: string[]; categoryId?: string | null; tagIds?: string[]; isDeleted?: boolean }) {

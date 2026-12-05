@@ -5,7 +5,7 @@
 
 `POST /categories/:id/merge` (body `{ targetId }`, editor role) moves everything behind a category to
 another of the same type, then soft-deletes it — the way out of the `DELETE` 409. The categories
-settings screen offers it as "Merge into another category".
+settings screen offers it as "Merge into another category". The H4, H5 and H11 context hints open the same merge sheet prefilled (similar pair, merchant seen in both at save time, unused category) — see [context-hints](context-hints.md).
 
 ## Entry points
 

@@ -14,6 +14,7 @@ jest.mock('react-native-mmkv', () => {
       getString(k: string) { return this.m.get(k); }
       set(k: string, v: string) { this.m.set(k, v); }
       delete(k: string) { this.m.delete(k); }
+      clearAll() { this.m.clear(); }
     },
   };
 });

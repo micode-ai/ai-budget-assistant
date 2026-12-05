@@ -60,6 +60,8 @@ interface Props {
   merchantList: string[];
   filteredTotal: number;
   baseCurrency: string;
+  /** A slot ranked above H6 draws its hint (one hint per screen, `pickScreenSlot`). */
+  merchantHintSuppressed?: boolean;
 }
 
 export function ExpenseFilterBar({
@@ -72,6 +74,7 @@ export function ExpenseFilterBar({
   merchantList,
   filteredTotal,
   baseCurrency,
+  merchantHintSuppressed = false,
 }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -231,6 +234,7 @@ export function ExpenseFilterBar({
         <MerchantVariantHint
           picked={expenseFilters.merchants}
           containerStyle={styles.hintWrapper}
+          suppressed={merchantHintSuppressed}
           onMerged={(sources, target) =>
             setExpenseFilters({ merchants: replaceMergedMerchants(expenseFilters.merchants, sources, target) })
           }

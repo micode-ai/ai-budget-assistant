@@ -17,6 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { Audio } from 'expo-av';
 import { uriToBase64 } from '@/utils/fileBase64';
 import { useIncomeStore } from '@/stores/incomeStore';
+import { queuePostSaveHints, snapshotHintsAnswer } from '@/features/contextHints/queuePostSaveHints';
 import { useAuthStore } from '@/stores/authStore';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { api } from '@/services/api';
@@ -212,7 +213,9 @@ export default function VoiceIncomeScreen() {
       return;
     }
     try {
-      await addIncome({
+      // The hints answer as it stands BEFORE this write (H3/H5 must never decide from a later one).
+      const hintsBefore = snapshotHintsAnswer();
+      const created = await addIncome({
         userId: user?.id || '',
         amount: numericAmount,
         currencyCode: editCurrencyCode as Currency,
@@ -223,6 +226,8 @@ export default function VoiceIncomeScreen() {
         isDebt: false,
         isDebtRepayment: false,
       });
+      // Context hint H3: decided now from what the device holds; never awaited, never throws.
+      queuePostSaveHints({ kind: 'income', accountId: created.accountId, id: created.id, categoryId: created.categoryId }, hintsBefore);
       showAlert(t('common.success'), t('incomeVoice.success'), [
         { text: t('incomeVoice.addAnother'), style: 'cancel', onPress: handleReset },
         { text: t('common.done'), onPress: () => router.back() },

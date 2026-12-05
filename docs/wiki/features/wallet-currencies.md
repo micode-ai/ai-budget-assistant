@@ -8,6 +8,8 @@
 Which currencies the wallet shows a balance card for. Every currency an account actually holds
 money in, not only the ones someone set an initial balance for.
 
+Two or more currencies with no rate watch draw the H10 context hint under the currency cards — see [context-hints](context-hints.md).
+
 ## Entry points
 
 - `apps/api/src/common/utils/wallet-currencies.ts` — `resolveWalletCurrencies` · mirror

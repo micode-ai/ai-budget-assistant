@@ -8,6 +8,8 @@ The payer of a shared bill splits it among friends who do not have the app. Each
 public, unauthenticated web link showing only their own share plus a payment deep-link; the payer
 sees a per-person status list (`sent → opened → claimed → settled`).
 
+A receipt with several line items in a shared or trip account offers the split screen through the H13 context hint on the expense detail — see [context-hints](context-hints.md).
+
 ## Entry points
 
 - `apps/api/src/modules/receipt-split/` — the module

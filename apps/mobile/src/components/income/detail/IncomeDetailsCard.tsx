@@ -1,4 +1,4 @@
-import { useState, useEffect, forwardRef, useImperativeHandle } from 'react';
+import { useState, useEffect, useCallback, forwardRef, useImperativeHandle } from 'react';
 import { View, Text, TouchableOpacity, TextInput, Platform } from 'react-native';
 import { parseAmount } from '@/utils/amount';
 import { DatePicker } from '@/components/DatePicker';
@@ -17,6 +17,11 @@ import { getCategoryDisplayName } from '@/utils/categoryDisplayName';
 import { GroupTransactionBanner } from '@/components/groups/GroupTransactionBanner';
 import { ChildBenefitField } from '@/components/children/ChildBenefitField';
 import { fontFamilies } from '@/theme/typography';
+import { ContextHint } from '@/components/shared/ContextHint';
+import { MirrorTransferSheet } from '@/components/contextHints/MirrorTransferSheet';
+import { useMirrorTransferHint } from '@/features/contextHints/useMirrorTransferHint';
+import { openMirrorTransferFormFromDetail } from '@/features/contextHints/openMirrorTransferForm';
+import type { TransferPrefill } from '@/features/wallet/transferPrefill';
 
 export interface IncomeDetailsCardHandle {
   triggerSave: () => void;
@@ -26,10 +31,17 @@ interface IncomeDetailsCardProps {
   income: Income;
   isEditing: boolean;
   onSaved: () => void;
+  /** Runs before a link leaves this card for a route (the desktop dialog closes itself first). */
+  onNavigateAway?: () => void;
+  /**
+   * H8 recorded this income as a transfer and deleted it: the host closes the detail (the phone
+   * route goes back, the desktop dialog closes). Absent = the host shows its own not-found state.
+   */
+  onRemoved?: () => void;
 }
 
 export const IncomeDetailsCard = forwardRef<IncomeDetailsCardHandle, IncomeDetailsCardProps>(
-  function IncomeDetailsCard({ income, isEditing, onSaved }, ref) {
+  function IncomeDetailsCard({ income, isEditing, onSaved, onNavigateAway, onRemoved }, ref) {
     const { t } = useTranslation();
     const theme = useTheme();
     const styles = useStyles(createStyles);
@@ -37,6 +49,27 @@ export const IncomeDetailsCard = forwardRef<IncomeDetailsCardHandle, IncomeDetai
     const { getIncomeCategories, getCategoryById } = useCategoryStore();
 
     const [incomeTags, setIncomeTags] = useState<Tag[]>([]);
+
+    // H8 (slot `incomeDetail`): this income mirrors an expense in another of the user's accounts —
+    // offer to record the pair as a transfer. The detail's only hint; phone route and desktop
+    // dialog both render this card.
+    const openTransferForm = useCallback(
+      (prefill: TransferPrefill) => openMirrorTransferFormFromDetail(prefill, onNavigateAway),
+      [onNavigateAway],
+    );
+    const mirror = useMirrorTransferHint({
+      slot: 'incomeDetail',
+      kind: 'income',
+      local: {
+        id: income.id,
+        serverId: income.serverId,
+        clientId: income.clientId,
+        amount: income.amount,
+        currencyCode: income.currencyCode,
+      },
+      onDone: onRemoved,
+      openTransferForm,
+    });
 
     // Edit form state
     const [editDescription, setEditDescription] = useState(income?.description || '');
@@ -242,6 +275,19 @@ export const IncomeDetailsCard = forwardRef<IncomeDetailsCardHandle, IncomeDetai
 
           {/* Child costs: the 800+ mark (written at once, so not in edit mode). */}
           {!isEditing && <ChildBenefitField income={income} />}
+
+          {!isEditing && mirror.view && (
+            <View style={styles.detailRow}>
+              <ContextHint
+                variant="inline"
+                text={mirror.view.text}
+                actionLabel={mirror.view.actionLabel}
+                onAction={mirror.view.onAction}
+                onDismiss={mirror.view.onDismiss}
+              />
+            </View>
+          )}
+          <MirrorTransferSheet {...mirror.sheet} />
 
           {/* Notes */}
           <View style={styles.detailRow}>

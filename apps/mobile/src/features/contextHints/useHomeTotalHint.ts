@@ -33,7 +33,15 @@ export interface HomeTotalHintState {
  * handed to the card through `HomeWidgetContext`, so the dashboard also knows to keep "For you" off
  * the same feature while it shows.
  */
-export function useHomeTotalHint(screen: { firstWeekVisible?: boolean; anomalyVisible?: boolean }): HomeTotalHintState {
+export function useHomeTotalHint(screen: {
+  firstWeekVisible?: boolean;
+  anomalyVisible?: boolean;
+  /**
+   * Another slot of the home ranks above H2 and draws its hint (`pickScreenSlot`, one hint per
+   * screen): draw nothing. `decided` is unaffected.
+   */
+  suppressed?: boolean;
+}): HomeTotalHintState {
   const { data, settled } = useContextHints();
   const accountId = useAccountStore((s) => s.currentAccountId);
   const accounts = useAccountStore((s) => s.accounts);
@@ -51,7 +59,8 @@ export function useHomeTotalHint(screen: { firstWeekVisible?: boolean; anomalyVi
     return candidate ? selectHint([candidate], dismissed, silence) : null;
   }, [data, counted, accountId, dismissed, silence]);
 
-  const subject = hint?.subject ?? null;
+  const suppressed = screen.suppressed ?? false;
+  const subject = suppressed ? null : hint?.subject ?? null;
   const onDismiss = useCallback(() => {
     if (subject) useContextHintStore.getState().dismiss('homeTotalOneAccount', subject);
   }, [subject]);

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { PLAN_SECTION_ACTIONS, type PlanSectionId } from '@/features/plan/planSections';
 import type { PlanScreenData } from '@/features/plan/usePlanScreenData';
 import { PlanSection } from './PlanSection';
+import { PlanSubscriptionsHint } from './PlanSubscriptionsHint';
 import { BudgetsSummary } from './sections/BudgetsSummary';
 import { CloseOutRow } from './sections/CloseOutRow';
 import { DebtsSummary } from './sections/DebtsSummary';
@@ -70,6 +71,7 @@ export function PlanSectionCard({
       onSeeAll={() => router.push(seeAll as never)}
       onRetry={data.onRefresh}
       style={style}
+      hint={id === 'subscriptions' ? <PlanSubscriptionsHint /> : undefined}
     >
       {sectionBody(id, data)}
     </PlanSection>

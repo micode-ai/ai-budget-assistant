@@ -16,6 +16,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { useUserSubscriptionStore } from '@/stores/userSubscriptionStore';
 import { useAuthStore } from '@/stores/authStore';
 import type { BillingCycle } from '@budget/shared-types';
+import { parseSubscriptionCurrencyParam } from '@/features/contextHints/recurringHints';
 
 const BILLING_CYCLES: BillingCycle[] = ['monthly', 'yearly', 'quarterly', 'weekly'];
 
@@ -34,7 +35,7 @@ export default function NewSubscriptionScreen() {
   const theme = useTheme();
   const styles = useStyles(createStyles);
 
-  const params = useLocalSearchParams<{ name?: string; amount?: string; detectedFrom?: string }>();
+  const params = useLocalSearchParams<{ name?: string; amount?: string; detectedFrom?: string; currencyCode?: string }>();
 
   const [name, setName] = useState(params.name || '');
   const [amount, setAmount] = useState(params.amount || '');
@@ -43,7 +44,10 @@ export default function NewSubscriptionScreen() {
   const [notes, setNotes] = useState('');
   const [saving, setSaving] = useState(false);
 
-  const userCurrency = useAuthStore((s) => s.user?.currencyCode || 'USD');
+  // A prefilled charge (H9) is tracked in the charge's own currency when it is a supported one;
+  // otherwise the display currency, as before.
+  const displayCurrency = useAuthStore((s) => s.user?.currencyCode || 'USD');
+  const userCurrency = parseSubscriptionCurrencyParam(params.currencyCode) ?? displayCurrency;
   const { createSubscription } = useUserSubscriptionStore();
 
   const handleSave = async () => {

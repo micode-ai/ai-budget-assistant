@@ -247,6 +247,8 @@ export function ExpenseDialog({
                 income={row.income}
                 isEditing={isEditing}
                 onSaved={() => setIsEditing(false)}
+                onNavigateAway={onClose}
+                onRemoved={onClose}
               />
             ) : (
               <>
@@ -283,6 +285,8 @@ export function ExpenseDialog({
                   isTripAccount={isTripAccount}
                   tripMembers={tripMembers}
                   onNavigateAway={onClose}
+                  onRemoved={onClose}
+                  hasReceipt={hasReceipt}
                 />
 
                 {/* Mirrors `app/expense/[id].tsx:300-307` exactly — same three

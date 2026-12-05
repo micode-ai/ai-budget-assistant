@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useExpenseStore } from '@/stores/expenseStore';
+import { queuePostSaveHints, snapshotHintsAnswer } from '@/features/contextHints/queuePostSaveHints';
 import { useAuthStore } from '@/stores/authStore';
 import { useAccountStore } from '@/stores/accountStore';
 import { useCategoryStore } from '@/stores/categoryStore';
@@ -250,6 +251,8 @@ export function ExpenseCreateForm({ initial, onDone }: ExpenseCreateFormProps) {
           }))
         : undefined;
 
+      // The hints answer as it stands BEFORE this write (H3/H5 must never decide from a later one).
+      const hintsBefore = snapshotHintsAnswer();
       const newExpense = await addExpense({
         userId: user?.id || '',
         amount: numericAmount,
@@ -274,6 +277,8 @@ export function ExpenseCreateForm({ initial, onDone }: ExpenseCreateFormProps) {
         ...(isTripAccount ? { splitType, shares } : {}),
         location: gpsLocationRef.current ?? undefined,
       });
+      // Context hints H3/H5: decided now from what the device holds; never awaited, never throws.
+      queuePostSaveHints({ kind: 'expense', accountId: newExpense.accountId, id: newExpense.id, merchant: newExpense.merchant, categoryId: newExpense.categoryId }, hintsBefore);
 
       // Save category splits locally
       if (pendingSplits.length >= 2) {

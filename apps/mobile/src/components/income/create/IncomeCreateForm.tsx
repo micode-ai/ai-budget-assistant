@@ -16,6 +16,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useIncomeStore } from '@/stores/incomeStore';
+import { queuePostSaveHints, snapshotHintsAnswer } from '@/features/contextHints/queuePostSaveHints';
 import { useAuthStore } from '@/stores/authStore';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { useTagStore } from '@/stores/tagStore';
@@ -114,7 +115,9 @@ export function IncomeCreateForm({ initial, onDone, onOpenVoice, onOpenReceipt }
 
     setIsSubmitting(true);
     try {
-      await addIncome({
+      // The hints answer as it stands BEFORE this write (H3/H5 must never decide from a later one).
+      const hintsBefore = snapshotHintsAnswer();
+      const created = await addIncome({
         userId: user?.id || '',
         amount: numericAmount,
         currencyCode,
@@ -129,6 +132,8 @@ export function IncomeCreateForm({ initial, onDone, onOpenVoice, onOpenReceipt }
         debtDueDate: isDebt && debtDueDate ? debtDueDate : undefined,
         relatedDebtExpenseId: isDebtRepayment ? initial?.relatedDebtExpenseId : undefined,
       });
+      // Context hint H3: decided now from what the device holds; never awaited, never throws.
+      queuePostSaveHints({ kind: 'income', accountId: created.accountId, id: created.id, categoryId: created.categoryId }, hintsBefore);
 
       trackAction('income_manual', 'completed');
       onDone();

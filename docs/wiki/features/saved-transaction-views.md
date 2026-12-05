@@ -3,7 +3,7 @@
 *Hub: [mobile-app](../mobile-app.md) · sibling: [scenario-simulator](scenario-simulator.md)*
 
 ## What this is
-Chips above the transaction list that re-apply a saved combination of the screen's filters in one tap. Device-local; phone and desktop web share one component.
+Chips above the transaction list that re-apply a saved combination of the screen's filters in one tap. Device-local; phone and desktop web share one component. The H14 context hint offers saving a filter applied again on a later visit, opening the bar's inline save field — see [context-hints](context-hints.md).
 
 ## Entry points
 - `apps/mobile/src/features/expenses/savedViews.ts` — pure model (capture, match, parse) and its test

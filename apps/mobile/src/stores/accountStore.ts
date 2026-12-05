@@ -36,6 +36,7 @@ import { useInstallmentStore } from './installmentStore';
 import { useWishlistStore } from './wishlistStore';
 import { useShoppingListTemplateStore } from './shoppingListTemplateStore';
 import { useTransactionCommentStore } from './transactionCommentStore';
+import { useContextHintStore } from './contextHintStore';
 // Circular by design, like the stores above it: nothing here is
 // dereferenced at module scope, only inside `clearAccountScopedCaches`.
 import { useCategoryStore } from './categoryStore';
@@ -323,6 +324,9 @@ export const useAccountStore = create<AccountState>()((set, get) => ({
     const account = accounts.find((a) => a.id === accountId);
     if (!account) return;
 
+    // A post-save hint was decided for the account being left — never carry it over (belt and
+    // braces: `claimPostSave` already refuses another account's item).
+    useContextHintStore.getState().clearPostSave();
     set({ currentAccountId: accountId });
     await secureStorage.setItem('currentAccountId', accountId);
     // Remember it for the next sign-in as well (see `lastAccountKey`). Best

@@ -322,6 +322,8 @@ export default function ExpenseDetailScreen() {
           onSaved={() => setIsEditing(false)}
           isTripAccount={isTripAccount}
           tripMembers={tripMembers}
+          onRemoved={() => router.back()}
+          hasReceipt={hasReceipt}
         />
 
         {/* Comment thread (shared/trip accounts that are not encrypted, ABA-917) */}

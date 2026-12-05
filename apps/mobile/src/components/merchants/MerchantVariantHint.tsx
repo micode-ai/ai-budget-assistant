@@ -12,6 +12,11 @@ interface Props {
   containerStyle?: StyleProp<ViewStyle>;
   /** After the merge: the filter swaps the merged-away names for the target (`replaceMergedMerchants`). */
   onMerged?: (sources: string[], target: string) => void;
+  /**
+   * A slot ranked above this one draws its hint (`pickScreenSlot`, one hint per screen): draw
+   * nothing. The merge host stays mounted, so an open merge sheet is not torn down.
+   */
+  suppressed?: boolean;
 }
 
 /**
@@ -19,8 +24,9 @@ interface Props {
  * prefilled with the group (the same confirm flow as Merchants settings). Renders nothing when no
  * picked merchant has variants.
  */
-export function MerchantVariantHint({ picked, variant = 'card', containerStyle, onMerged }: Props) {
-  const view = useMerchantVariantHint(picked);
+export function MerchantVariantHint({ picked, variant = 'card', containerStyle, onMerged, suppressed = false }: Props) {
+  const decided = useMerchantVariantHint(picked);
+  const view = suppressed ? null : decided;
   const host = useRef<MerchantActionsHandle>(null);
   return (
     <>

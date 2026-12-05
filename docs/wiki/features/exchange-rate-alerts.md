@@ -7,6 +7,8 @@
 A personal "notify me when this currency pair hits my target" watch, set from the currency-exchange
 screen. Per `userId`, with no `accountId` at all.
 
+A wallet holding two or more currencies with no watch offers this screen through the H10 context hint — see [context-hints](context-hints.md).
+
 ## Entry points
 
 - `apps/api/src/modules/exchange-rate-alerts/` — the module

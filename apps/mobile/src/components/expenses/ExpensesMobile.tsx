@@ -10,7 +10,7 @@ import {
   TextInput,
   Modal,
 } from 'react-native';
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { router } from 'expo-router';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -36,6 +36,9 @@ import { useExpensesScreenData } from '@/features/expenses/useExpensesScreenData
 import { categoryLabel } from '@/utils/entityLabel';
 import { fontFamilies } from '@/theme/typography';
 import { useCommentCounts } from '@/features/transactionComments/useTransactionComments';
+import { PostSaveHintSlot } from '@/components/shared/PostSaveHintSlot';
+import { pickScreenSlot, TRANSACTIONS_SLOT_ORDER } from '@/features/contextHints/pickScreenSlot';
+import { useSavedFilterHint } from '@/features/contextHints/useSavedFilterHint';
 
 const NO_ROWS: { id: string }[] = [];
 
@@ -105,6 +108,21 @@ export function ExpensesMobile() {
   // only on an account that has comments at all.
   useCommentCounts('expense', activeTab === 'expenses' ? expenses : NO_ROWS);
   useCommentCounts('income', activeTab === 'expenses' ? NO_ROWS : incomes);
+
+  // One hint per screen: the post-save top slot ranks above H6 under the merchant filter.
+  const [topHintShown, setTopHintShown] = useState(false);
+  const onTopHintShown = useCallback((shown: boolean) => setTopHintShown(shown), []);
+  // H14 under the saved-view chips ranks between them (TRANSACTIONS_SLOT_ORDER).
+  const filterVisit = useSavedFilterHint(savedViewState);
+  const [savedViewsHintShown, setSavedViewsHintShown] = useState(false);
+  const onSavedViewsHintShown = useCallback((shown: boolean) => setSavedViewsHintShown(shown), []);
+  const screenHintSlot = pickScreenSlot(TRANSACTIONS_SLOT_ORDER, {
+    transactionsTop: topHintShown,
+    savedViews: savedViewsHintShown,
+    merchantFilter: true,
+  });
+  const merchantHintSuppressed = screenHintSlot !== 'merchantFilter';
+  const savedViewsHintSuppressed = screenHintSlot !== 'savedViews';
 
   const renderExpenseItem = useCallback(
     ({ item }: { item: Expense }) => (
@@ -271,7 +289,16 @@ export function ExpensesMobile() {
         <UncategorizedBanner entityType="income" onPress={() => router.push('/income/categorize')} />
       )}
 
-      <SavedViewsBar state={savedViewState} snapshot={captureView(savedViewState)} onApply={applySavedView} />
+      <PostSaveHintSlot landing="transactions" onShown={onTopHintShown} containerStyle={styles.topHint} />
+
+      <SavedViewsBar
+        state={savedViewState}
+        snapshot={captureView(savedViewState)}
+        onApply={applySavedView}
+        filterVisit={filterVisit}
+        hintSuppressed={savedViewsHintSuppressed}
+        onHintShown={onSavedViewsHintShown}
+      />
 
       {/* Period chips + category/merchant filters + month navigator */}
       <ExpenseFilterBar
@@ -284,6 +311,7 @@ export function ExpensesMobile() {
         merchantList={merchantList}
         filteredTotal={filteredTotal}
         baseCurrency={baseCurrency}
+        merchantHintSuppressed={merchantHintSuppressed}
       />
 
       {/* Transaction list */}
@@ -799,6 +827,10 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     justifyContent: 'center' as const,
     alignItems: 'center' as const,
+  },
+  topHint: {
+    marginHorizontal: theme.spacing[4],
+    marginBottom: theme.spacing[2],
   },
   searchBar: {
     flexDirection: 'row' as const,
