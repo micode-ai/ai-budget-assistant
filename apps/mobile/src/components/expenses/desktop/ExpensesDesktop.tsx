@@ -428,6 +428,8 @@ export function ExpensesDesktop() {
     merchantFilter: true,
   });
   const merchantHintSuppressed = screenHintSlot !== 'merchantFilter';
+  const [savedViewsHintNode, setSavedViewsHintNode] = useState<React.ReactNode | null>(null);
+  const onSavedViewsHintNode = useCallback((n: React.ReactNode | null) => setSavedViewsHintNode(n), []);
   const savedViewsHintSuppressed = screenHintSlot !== 'savedViews';
 
   const facetRailProps = {
@@ -568,6 +570,7 @@ export function ExpensesDesktop() {
         filterVisit={filterVisit}
         hintSuppressed={savedViewsHintSuppressed}
         onHintShown={onSavedViewsHintShown}
+        onHintNode={onSavedViewsHintNode}
       />
 
       {collapsed && dropdownOpen && <FacetRail layout="row" {...facetRailProps} />}
@@ -580,6 +583,7 @@ export function ExpensesDesktop() {
           {!collapsed && <FacetRail layout="stack" {...facetRailProps} />}
 
         <View style={styles.mainColumn}>
+          {savedViewsHintNode && <View style={styles.savedViewsHint}>{savedViewsHintNode}</View>}
           <InboundReceiptsBanner desktop />
           <UncategorizedBanner onPress={() => setShowCategorize('expense')} />
           <UncategorizedBanner entityType="income" onPress={() => setShowCategorize('income')} />
@@ -920,6 +924,9 @@ const createStyles = (theme: Theme) => ({
   body: {
     flex: 1,
     flexDirection: 'row' as const,
+  },
+  savedViewsHint: {
+    paddingBottom: theme.spacing[2],
   },
   mainColumn: {
     flex: 1,

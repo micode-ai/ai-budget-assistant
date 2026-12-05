@@ -33,7 +33,7 @@ Wave 1 (built) is the mechanism plus five hints; wave 2 (built) adds nine more. 
 | H11 | Unused category | server (`unusedCategories`) | caption under the row in Categories settings (`categoryRow`) | `CategoryMergeSheet`, source preselected |
 | H12 | Report scope | device | beside `ReportScopePicker` on the reports screen | switches the screen's scope to all accounts (nothing generated) |
 | H13 | Shared receipt → split by item | device | expense detail | `/expense/split?expenseId` |
-| H14 | Same filter again → saved view | device | beside `SavedViewsBar` (`savedViews`, phone and desktop) | the bar's existing inline save field |
+| H14 | Same filter again → saved view | device | computed in `SavedViewsBar`, but drawn by the host BELOW the filter controls (`onHintNode`): top of the desktop content column, between `ExpenseFilterBar` and the list on the phone (`savedViews`) — never above the facet rail or filter chips, which it would shift on the tick that triggers it (ABA-929) | the bar's existing inline save field |
 
 ## Entry points
 

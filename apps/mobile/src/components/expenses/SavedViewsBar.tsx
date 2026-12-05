@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { View, Text, TextInput, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -30,6 +30,13 @@ interface Props {
   hintSuppressed?: boolean;
   /** Reports whether H14 would draw (before `hintSuppressed`), for the screen's `pickScreenSlot`. */
   onHintShown?: (shown: boolean) => void;
+  /**
+   * When given, H14's card is NOT drawn inside the bar: it is handed up as a node for the host
+   * to place below the filter controls. Drawn here it sits above the facet rail / filter chips and
+   * shifts them the instant a filter is ticked, so the user's next tap lands on the wrong row
+   * (ABA-929). `null` = no hint to draw.
+   */
+  onHintNode?: (node: ReactNode | null) => void;
 }
 
 /**
@@ -38,7 +45,7 @@ interface Props {
  * Tap = apply, long-press = rename / delete. Saving uses an inline name field
  * (Alert.prompt is iOS-only).
  */
-export function SavedViewsBar({ state, snapshot, onApply, filterVisit, hintSuppressed = false, onHintShown }: Props) {
+export function SavedViewsBar({ state, snapshot, onApply, filterVisit, hintSuppressed = false, onHintShown, onHintNode }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const userId = useAuthStore((s) => s.user?.id);
@@ -76,6 +83,29 @@ export function SavedViewsBar({ state, snapshot, onApply, filterVisit, hintSuppr
   }, [onHintShown, hintWouldShow]);
   useEffect(() => () => onHintShown?.(false), [onHintShown]);
   const showHint = hintWouldShow && editing === null && !hintSuppressed;
+
+  // The hint's action reads through a ref so the handed-up node stays referentially stable
+  // (a fresh node per render would loop host -> bar -> host).
+  const hintActionRef = useRef<() => void>(() => {});
+  hintActionRef.current = () => {
+    if (hint) startSave(hint.subject);
+  };
+  const hintSubject = hint ? hint.subject : null;
+  const hintNode = useMemo<ReactNode | null>(() => {
+    if (!showHint || hintSubject === null) return null;
+    return (
+      <ContextHint
+        text={t('contextHints.saveFilterView')}
+        actionLabel={t('contextHints.saveFilterViewAction')}
+        onAction={() => hintActionRef.current()}
+        onDismiss={() => useContextHintStore.getState().dismiss('saveFilterView', hintSubject)}
+      />
+    );
+  }, [showHint, hintSubject, t]);
+  useEffect(() => {
+    onHintNode?.(hintNode);
+  }, [onHintNode, hintNode]);
+  useEffect(() => () => onHintNode?.(null), [onHintNode]);
 
   const canSaveCurrent = !isEmptyView(snapshot);
   if (views.length === 0 && !canSaveCurrent) return null;
@@ -144,7 +174,7 @@ export function SavedViewsBar({ state, snapshot, onApply, filterVisit, hintSuppr
           </Pressable>
         )}
       </ScrollView>
-      {showHint && hint && (
+      {showHint && hint && !onHintNode && (
         <View style={styles.hint}>
           <ContextHint
             text={t('contextHints.saveFilterView')}

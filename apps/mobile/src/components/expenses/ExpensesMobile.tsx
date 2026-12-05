@@ -122,6 +122,8 @@ export function ExpensesMobile() {
     merchantFilter: true,
   });
   const merchantHintSuppressed = screenHintSlot !== 'merchantFilter';
+  const [savedViewsHintNode, setSavedViewsHintNode] = useState<React.ReactNode | null>(null);
+  const onSavedViewsHintNode = useCallback((n: React.ReactNode | null) => setSavedViewsHintNode(n), []);
   const savedViewsHintSuppressed = screenHintSlot !== 'savedViews';
 
   const renderExpenseItem = useCallback(
@@ -298,6 +300,7 @@ export function ExpensesMobile() {
         filterVisit={filterVisit}
         hintSuppressed={savedViewsHintSuppressed}
         onHintShown={onSavedViewsHintShown}
+        onHintNode={onSavedViewsHintNode}
       />
 
       {/* Period chips + category/merchant filters + month navigator */}
@@ -313,6 +316,8 @@ export function ExpensesMobile() {
         baseCurrency={baseCurrency}
         merchantHintSuppressed={merchantHintSuppressed}
       />
+
+      {savedViewsHintNode && <View style={styles.savedViewsHint}>{savedViewsHintNode}</View>}
 
       {/* Transaction list */}
       {activeTab === 'expenses' && viewMode === 'map' ? (
@@ -827,6 +832,10 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     justifyContent: 'center' as const,
     alignItems: 'center' as const,
+  },
+  savedViewsHint: {
+    marginHorizontal: theme.spacing[4],
+    marginVertical: theme.spacing[2],
   },
   topHint: {
     marginHorizontal: theme.spacing[4],
