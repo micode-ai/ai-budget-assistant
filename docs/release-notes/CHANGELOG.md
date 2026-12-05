@@ -8,6 +8,27 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.53.0 - 2026-12-06
+
+**Each tool lives where you think about it**
+
+- The "My tools" group has left Settings. Its tools moved to where they belong (ABA-931):
+  - **Plan** gains three sections: **Groups** (after Debts), **Shopping list** and **Purchase
+    requests** (after the Wishlist). Purchase requests show only in shared accounts, and the dot for
+    requests awaiting your vote now sits on that section's header.
+  - **Wallet** is a permanent row in the account menu, on the phone and in the web top bar. It
+    cannot be hidden and works for every role.
+  - Search in the feature catalog still finds all four tools.
+
+**Bank import**
+
+- **PrivatBank**: import the XLSX statement from Privat24. PrivatBank is in the bank list when the
+  app is in Ukrainian or Russian, and "Detect automatically" recognises the file in any language.
+  Amounts are imported in the card currency; a purchase in another currency keeps its original
+  amount in the description (ABA-932).
+
+---
+
 ## 1.52.0 - 2026-12-05
 
 **Hints right where a feature helps**
