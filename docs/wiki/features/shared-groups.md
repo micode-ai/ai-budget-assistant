@@ -1057,8 +1057,9 @@ is `docs/superpowers/specs/2026-10-09-desktop-groups-receipts-report-design.md`.
   turns into `onSwitch({kind: 'expense'})`: the dialog is replaced, never a route push under it. The actions cell
   is now a row so the two icons sit side by side.
 - **Entry points.** The dashboard rail has a seventh quick link (`groups`, in `railQuickLinks.ts`, not
-  gated on edit or account type) and Settings has a permanent `groups` link, so a user who hid the
-  quick action still has a door.
+  gated on edit or account type) and the Groups section of the Plan tab (its "+" is open to viewers, as groups are not
+  account-scoped) is the door that survives a hidden quick action; the Settings `groups` link left in
+  ABA-931 ([plan-tab](plan-tab.md)).
 
 ## Admin metrics
 

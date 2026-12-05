@@ -5060,6 +5060,9 @@ export default {
       debts: "Długi i raty",
       subscriptions: "Subskrypcje",
       wishlist: "Lista życzeń",
+      groups: "Grupy",
+      shopping: "Lista zakupów",
+      purchaseRequests: "Wnioski o zakup",
       closeOut: "Zamknij miesiąc",
       tools: "Narzędzia",
     },
@@ -5071,11 +5074,18 @@ export default {
       debts: "Śledź dług lub plan ratalny",
       subscriptions: "Dodaj subskrypcję, aby widzieć jej odnowienia",
       wishlist: "Zapisz coś, co chcesz kupić później",
+      groups: "Dziel wspólne wydatki ze znajomymi",
+      shopping: "Zapisz, co trzeba kupić",
+      purchaseRequests: "Zaproponuj zakup do głosowania w rodzinie",
     },
     debts: {
       owedToYou: "Do odzyskania",
       youOwe: "Do spłaty",
       next: "Następna płatność",
+    },
+    purchaseRequests: {
+      awaitingVote: "Czeka na twój głos",
+      attention: "Wnioski czekają na decyzję",
     },
     closeOut: {
       body: "Podsumuj miesiąc i przygotuj się na kolejny",

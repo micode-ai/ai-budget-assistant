@@ -6,7 +6,7 @@ Inteligentna lista zakupów to wspólna lista dla Twojego konta. W odróżnieniu
 
 ## Gdzie ją znaleźć
 
-Otwórz **Listę zakupów** z szybkich akcji na ekranie głównym albo przejdź do **Ustawienia → Lista zakupów**. Na koncie wspólnym wszyscy widzą tę samą listę i mogą ją edytować.
+Otwórz **Listę zakupów** z szybkich akcji na ekranie głównym albo otwórz sekcję **Lista zakupów** na zakładce **Plan**. Na koncie wspólnym wszyscy widzą tę samą listę i mogą ją edytować.
 
 ## Tworzenie list i przełączanie między nimi
 

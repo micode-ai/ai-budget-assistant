@@ -1,5 +1,5 @@
 import { FEATURE_REGISTRY, type FeatureEntry } from '@/features/catalog/featureRegistry';
-import { buildPlan, debtsSectionState, sectionState, storeOutcome, PLAN_SECTION_OF } from '../planSections';
+import { buildPlan, debtsSectionState, sectionState, storeOutcome, PLAN_SECTION_OF, SECTION_ORDER } from '../planSections';
 
 const byIds = (ids: string[]): FeatureEntry[] => FEATURE_REGISTRY.filter((e) => ids.includes(e.id));
 const allPlan = FEATURE_REGISTRY.filter((e) => e.group === 'plan');
@@ -25,8 +25,32 @@ describe('buildPlan', () => {
     expect(buildPlan(visible).sections).not.toContain('goals');
   });
 
-  it('ignores entries of other groups', () => {
-    const other = FEATURE_REGISTRY.find((e) => e.group !== 'plan')!;
+  it('keeps the section order fixed', () => {
+    expect(SECTION_ORDER).toEqual([
+      'budgets', 'goals', 'debts', 'groups', 'subscriptions', 'wishlist', 'shopping', 'purchase-requests', 'close-out',
+    ]);
+  });
+
+  // Catches: the three tools that left Settings missing from Plan because they are not `plan` entries.
+  it('shopping list, purchase requests and groups make sections from their own catalog groups', () => {
+    const extra = byIds(['shopping-list', 'purchase-requests', 'shared-groups']);
+    expect(extra.map((e) => e.group).sort()).toEqual(['prices', 'together', 'together']);
+    const { sections, tools } = buildPlan([...allPlan, ...extra]);
+    expect(sections).toEqual([...SECTION_ORDER]);
+    const toolIds = tools.map((t) => t.id);
+    for (const id of ['shopping-list', 'purchase-requests', 'shared-groups']) expect(toolIds).not.toContain(id);
+  });
+
+  // Catches: a purchase-requests section on a personal account, where the catalog hides the entry.
+  it('no purchase-requests entry, no purchase-requests section', () => {
+    const { sections } = buildPlan([...allPlan, ...byIds(['shopping-list', 'shared-groups'])]);
+    expect(sections).not.toContain('purchase-requests');
+    expect(sections).toContain('shopping');
+    expect(sections).toContain('groups');
+  });
+
+  it('ignores entries of other groups that feed no section', () => {
+    const other = FEATURE_REGISTRY.find((e) => e.group !== 'plan' && !(e.id in PLAN_SECTION_OF))!;
     const { sections, tools } = buildPlan([other]);
     expect(sections).toEqual([]);
     expect(tools).toEqual([]);

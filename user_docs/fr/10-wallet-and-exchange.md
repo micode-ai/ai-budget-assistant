@@ -11,7 +11,7 @@ La fonctionnalite Portefeuille vous permet de suivre vos soldes reels dans chaqu
 Accedez au Portefeuille depuis :
 - **Tableau de bord** — appuyez sur **Tout voir** a cote de la section Soldes du Portefeuille
 - **Tableau de bord** — appuyez sur le bouton d'action rapide **Transferts** pour un acces rapide aux transferts
-- **Parametres** — allez dans Portefeuille > **Soldes**
+- **Menu du compte** — choisissez **Portefeuille**
 
 Pour chaque devise, vous verrez :
 
@@ -34,7 +34,7 @@ Une devise apparaît d'elle-même dans le portefeuille dès que vous y enregistr
 
 Definissez votre solde de depart pour chaque devise :
 
-1. Allez dans **Parametres** > **Portefeuille** > **Definir le solde**
+1. Allez dans le menu du compte > **Portefeuille** > **Definir le solde**
 2. Selectionnez la **Devise** (USD, EUR, PLN, GBP, UAH, RUB ou BYN)
 3. Entrez le **Montant** — votre solde reel actuel dans cette devise
 4. Appuyez sur **Enregistrer**
@@ -67,7 +67,7 @@ Echangez de l'argent entre vos portefeuilles de devises :
 
 ### Etape par etape
 
-1. Appuyez sur **Change** dans les actions rapides du Tableau de bord, ou allez dans **Parametres** > **Portefeuille**
+1. Appuyez sur **Change** dans les actions rapides du Tableau de bord, ou allez dans le menu du compte > **Portefeuille**
 2. Selectionnez la devise **De** (par ex. USD) — appuyez sur une pastille de devise pour selectionner
 3. Selectionnez la devise **Vers** (par ex. EUR) — appuyez sur une pastille de devise pour selectionner
 4. Entrez le montant dans le champ "De" ou "Vers" — l'autre se calcule automatiquement
@@ -138,7 +138,7 @@ Transferez de l'argent entre vos differents comptes (par ex. de Entreprise a Per
 
 ### Etape par etape
 
-1. Allez dans **Parametres** > **Portefeuille** > **Transfert**
+1. Allez dans le menu du compte > **Portefeuille** > **Transfert**
 2. Selectionnez le **Compte source** — le compte d'ou l'argent sera debite. Chaque pastille de compte affiche son solde actuel
 3. Selectionnez le **Compte destination** — le compte qui recevra l'argent
 4. Selectionnez la **Devise** du transfert
@@ -226,7 +226,7 @@ Dans un compte partagé, tous les membres voient les transferts qui le concernen
 
 Si le solde du portefeuille ne correspond plus à l'argent que vous avez réellement — à cause de petits achats non saisis —, inutile de les chercher :
 
-1. Ouvrez **Paramètres** > **Portefeuille** et touchez **Corriger** sur la carte de la devise
+1. Ouvrez le menu du compte > **Portefeuille** et touchez **Corriger** sur la carte de la devise
 2. Saisissez le **solde réel** — l'application affiche la différence
 3. Touchez **Enregistrer la correction**
 

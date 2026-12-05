@@ -6,7 +6,7 @@ The Smart Shopping List is a shared checklist for your account. Unlike a plain l
 
 ## Where to Find It
 
-Open **Shopping list** from the home screen quick actions, or go to **Settings → Shopping list**. On a shared account, everyone sees and edits the same list.
+Open **Shopping list** from the home screen quick actions, or open the **Shopping list** section of the **Plan** tab. On a shared account, everyone sees and edits the same list.
 
 ## Creating and Switching Lists
 

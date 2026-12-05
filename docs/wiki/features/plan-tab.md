@@ -8,11 +8,15 @@
 
 The app's third tab. It used to be "Budget" and opened the budgets list; it is now **Plan** — one
 screen of short sections, each with a "+" and a "See all": Budgets, Goals, Debts & instalments,
-Subscriptions, Wishlist, Close the month, and a Tools row for the rest of the registry's `plan`
-group. The old budgets screen is unchanged and now opens as **All budgets** (Plan → Budgets → See
+Groups, Subscriptions, Wishlist, Shopping list, Purchase requests (shared accounts only), Close the
+month, and a Tools row for the rest of the registry's `plan` group. Order: budgets, goals, debts,
+groups, subscriptions, wishlist, shopping, purchase-requests, close-out. Groups, Shopping list and
+Purchase requests left Settings (ABA-931): the Settings "My tools" group is gone, and Wallet moved to
+the account switcher menu. The old budgets screen is unchanged and now opens as **All budgets** (Plan → Budgets → See
 all). The Subscriptions row left Settings: subscriptions are reached from Plan (also from the
 feature catalog and the quick action). Phone and desktop web (≥1024) ship together; no server
-change. Design: `docs/superpowers/specs/2026-12-04-plan-tab-design.md`.
+change. Design: `docs/superpowers/specs/2026-12-04-plan-tab-design.md`; the three added sections
+and the Wallet row: `docs/superpowers/specs/2026-12-05-tools-out-of-settings-design.md`.
 
 ## Entry points
 
@@ -23,7 +27,7 @@ change. Design: `docs/superpowers/specs/2026-12-04-plan-tab-design.md`.
 - `apps/mobile/src/features/plan/planSections.ts` — `PLAN_SECTION_OF`, `PLAN_SECTION_ACTIONS`,
   `buildPlan`, `sectionState`, `storeOutcome`
 - `apps/mobile/src/features/plan/planRoutes.ts` — `PLAN_ROUTE`, `ALL_BUDGETS_ROUTE`,
-  `WISHLIST_ADD_ROUTE`
+  `WISHLIST_ADD_ROUTE`, `SHOPPING_ADD_ROUTE` (`/shopping-list?add=1`)
 - `apps/mobile/src/features/plan/planLoader.ts`, `planRunner.ts`, `usePlanData.ts` — which stores
   to load for the current account and the sequential, once-per-session runner
 - `apps/mobile/src/features/plan/planSummaries.ts` — the pure one-line summaries per section
@@ -40,6 +44,22 @@ change. Design: `docs/superpowers/specs/2026-12-04-plan-tab-design.md`.
 catalog. An explicit map, `PLAN_SECTION_OF`, says which entry feeds which section — `installments`
 feeds Debts & instalments — and every `plan` entry not in the map becomes a tool in the Tools row.
 A new `plan` feature therefore appears on Plan with no change here.
+
+**Three sections were added from Settings (ABA-931).** `PLAN_SECTION_OF` also maps `shared-groups`,
+`shopping-list` and `purchase-requests`; `buildPlan` makes a section for any such id whatever its
+catalog group. Loader keys `groups` (`loadGroups`), `shopping` (`hydrate`) and `purchaseRequests`
+(one unfiltered `loadRequests`, never `loadPendingCount`; skipped on a personal account, where the
+section is hidden). Readiness is per store, through a loaded stamp: `shoppingListStore.loadedAccountId`,
+`purchaseRequestStore.loadedAccountId` (set only by an unfiltered load) and
+`groupStore.loadedForUserId` (groups are per user, so an account switch does not reload them). Summaries:
+`shoppingRows` (unchecked items of the list `planShoppingList` resolves from this account's loaded
+lists: the active list if it is one of them, else the default, else the first — never the store's
+`items`, which follow the device-wide `activeListId` pointer and still name the previous account's
+list after a switch until `hydrate` re-points it after push and pull, so Plan would say "empty" over a
+non-empty list), `purchaseRequestRows` (pending only, awaiting-my-vote first),
+`groupRows` (active groups with my balance). The shopping "+" opens `/shopping-list?add=1`, which opens
+the add sheet, or the create-list sheet when there is no list. i18n: `plan.sections.{shopping,
+purchaseRequests,groups}`, `plan.empty.*`, `plan.purchaseRequests.awaitingVote`.
 
 **A section is one of four states:** loading (skeleton), error (retry), empty (an invitation
 to add the first one), rows (a summary line or a few rows). `sectionState` decides; a failed
@@ -76,7 +96,17 @@ retry, never an empty section.** A failed load and a successful empty load must 
 "set your first budget" over a failed load is a false statement. Errors are tracked per account
 so one account's failure is not shown on another.
 
-**A viewer, or a user on an archived trip, gets no "+"** (`accountStore.canEdit()`), as everywhere.
+**A viewer, or a user on an archived trip, gets no "+"** (`accountStore.canEdit()`), as everywhere —
+with two exceptions (`ADD_OPEN_TO_VIEWERS` in `PlanSectionCard`): the Shopping list "+" (and `?add=1`)
+and the Groups "+" stay open to viewers, because the shopping list is open to every member and groups
+are not account-scoped. The Purchase requests "+" follows `canEdit`, since `POST /purchase-requests`
+is behind `ViewerBlockGuard`.
+
+**The pending dot on the Purchase requests header is derived from Plan's own per-account request list**
+(`hasPendingPurchaseRequests` / `planSectionAttention`), a boolean that stays `false` until this
+account's requests have loaded. The dot carries a word-only screen-reader label,
+`plan.purchaseRequests.attention`. `purchaseRequestStore.pendingCount` is not account-stamped, so reading it would show the
+previous account's dot. The Settings badge it replaces is gone.
 
 **`usePlanScreenData` is called ONCE, above the width split** — in `PlanView` and `PlanView.web`,
 passed down as one prop, never inside `PlanMobile` / `PlanDesktop`. A resize across 1024 swaps the

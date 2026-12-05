@@ -10,6 +10,10 @@ jest.mock('@/stores/goalStore', () => ({ useGoalStore: { getState: () => ({}) } 
 jest.mock('@/stores/installmentStore', () => ({ useInstallmentStore: { getState: () => ({}) } }));
 jest.mock('@/stores/userSubscriptionStore', () => ({ useUserSubscriptionStore: { getState: () => ({}) } }));
 jest.mock('@/stores/wishlistStore', () => ({ useWishlistStore: { getState: () => ({}) } }));
+jest.mock('@/stores/authStore', () => ({ useAuthStore: { getState: () => ({ user: null }) } }));
+jest.mock('@/stores/groupStore', () => ({ useGroupStore: { getState: () => ({}) } }));
+jest.mock('@/stores/shoppingListStore', () => ({ useShoppingListStore: { getState: () => ({}) } }));
+jest.mock('@/stores/purchaseRequestStore', () => ({ usePurchaseRequestStore: { getState: () => ({}) } }));
 
 import { hydrateTransactions } from '@/stores/hydrateTransactions';
 import { PLAN_LOADERS } from '../usePlanData';

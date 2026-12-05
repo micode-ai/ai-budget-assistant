@@ -6,7 +6,7 @@ A Lista de compras inteligente é uma lista de verificação partilhada da sua c
 
 ## Onde a encontrar
 
-Abra a **Lista de compras** a partir das ações rápidas do ecrã inicial, ou aceda a **Definições → Lista de compras**. Numa conta partilhada, todos veem e editam a mesma lista.
+Abra a **Lista de compras** a partir das ações rápidas do ecrã inicial, ou abra a secção **Lista de compras** no separador **Plano**. Numa conta partilhada, todos veem e editam a mesma lista.
 
 ## Criar e mudar de lista
 

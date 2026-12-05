@@ -10,7 +10,6 @@ As Definições estão agrupadas em secções com título. Toque numa linha para
 
 | Secção | O que contém |
 |---|---|
-| **As minhas ferramentas** | Carteira, Lista de compras, Pedidos de compra, Grupos |
 | **Conta** | Perfil, contas, o seu plano, segurança e encriptação |
 | **Personalizar** | Aspeto e idioma, widgets do Painel e ações rápidas, notificações, preferências de IA |
 | **Registo e ligações** | Importar transações, bots de chat, talões por e-mail, aplicações ligadas |

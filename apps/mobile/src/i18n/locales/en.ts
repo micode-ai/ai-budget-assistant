@@ -5037,6 +5037,9 @@ export default {
       debts: "Debts & instalments",
       subscriptions: "Subscriptions",
       wishlist: "Wishlist",
+      groups: "Groups",
+      shopping: "Shopping list",
+      purchaseRequests: "Purchase requests",
       closeOut: "Close the month",
       tools: "Tools",
     },
@@ -5048,11 +5051,18 @@ export default {
       debts: "Track a debt or an instalment plan",
       subscriptions: "Add a subscription to see its renewals",
       wishlist: "Save something you want to buy later",
+      groups: "Split shared costs with friends",
+      shopping: "Add what you need to buy next",
+      purchaseRequests: "Propose a purchase for the family to vote on",
     },
     debts: {
       owedToYou: "Owed to you",
       youOwe: "You owe",
       next: "Next payment",
+    },
+    purchaseRequests: {
+      awaitingVote: "Waiting for your vote",
+      attention: "Requests waiting for a decision",
     },
     closeOut: {
       body: "Review the month and get ready for the next one",

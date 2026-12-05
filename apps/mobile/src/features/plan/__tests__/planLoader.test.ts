@@ -3,6 +3,7 @@ import {
   resetPlanLoader,
   claimPlanAttempts,
   budgetsLoadedAccount,
+  groupsLoadedAccount,
   markPlanTimedOut,
   planTimedOut,
   clearPlanTimeouts,
@@ -13,18 +14,20 @@ import {
 
 const none: Record<PlanStoreKey, string | null> = {
   budgets: null, goals: null, debts: null, installments: null, subscriptions: null, wishlist: null,
+  groups: null, shopping: null, purchaseRequests: null,
 };
 
 describe('planLoadsDue', () => {
   it('everything is due on an empty state, in fixed order', () => {
     expect(planLoadsDue('a', none, new Set())).toEqual([
       'budgets', 'goals', 'debts', 'installments', 'subscriptions', 'wishlist',
+      'groups', 'shopping', 'purchaseRequests',
     ]);
   });
 
   it('skips stores already loaded for this account', () => {
-    expect(planLoadsDue('a', { ...none, goals: 'a', wishlist: 'a' }, new Set())).toEqual([
-      'budgets', 'debts', 'installments', 'subscriptions',
+    expect(planLoadsDue('a', { ...none, goals: 'a', wishlist: 'a', shopping: 'a' }, new Set())).toEqual([
+      'budgets', 'debts', 'installments', 'subscriptions', 'groups', 'purchaseRequests',
     ]);
   });
 
@@ -56,6 +59,23 @@ describe('planLoadsDue', () => {
     resetPlanLoader();
     claimPlanAttempts('a').add('a:goals');
     expect(planLoadsDue('a', none, claimPlanAttempts('a'))).not.toContain('goals');
+  });
+});
+
+describe('groupsLoadedAccount', () => {
+  // Catches: an account switch reloading groups, which are not account-scoped.
+  it('groups loaded for this user count as loaded for any current account', () => {
+    expect(groupsLoadedAccount('a', 'u1', 'u1')).toBe('a');
+    expect(groupsLoadedAccount('b', 'u1', 'u1')).toBe('b');
+    expect(planLoadsDue('b', { ...none, groups: groupsLoadedAccount('b', 'u1', 'u1') }, new Set())).not.toContain('groups');
+  });
+
+  // Catches: the previous user's groups read as this user's answer.
+  it('a load for another user, none, or no signed-in user is not loaded', () => {
+    expect(groupsLoadedAccount('a', 'u2', 'u1')).toBeNull();
+    expect(groupsLoadedAccount('a', 'u1', null)).toBeNull();
+    expect(groupsLoadedAccount('a', null, null)).toBeNull();
+    expect(groupsLoadedAccount('a', undefined, 'u1')).toBeNull();
   });
 });
 

@@ -11,7 +11,7 @@ O recurso Carteira permite acompanhar seus saldos reais em cada moeda suportada.
 Acesse a Carteira por:
 - **Painel** — toque em **Ver tudo** ao lado da seção Saldos da carteira
 - **Painel** — toque no botão de ação rápida **Transferências** para acessar as transferências rapidamente
-- **Configurações** — vá em Carteira > **Saldos**
+- **Menu da conta** — escolha **Carteira**
 
 Para cada moeda, você verá:
 
@@ -50,7 +50,7 @@ No topo da tela Carteira, o cartão **Histórico do saldo** mostra, em um gráfi
 
 Defina o saldo de partida de cada moeda:
 
-1. Vá em **Configurações** > **Carteira** > **Definir saldo**
+1. Vá no menu da conta > **Carteira** > **Definir saldo**
 2. Selecione a **Moeda** (USD, EUR, PLN, GBP, UAH, RUB ou BYN)
 3. Digite o **Valor** — seu saldo real atual nessa moeda
 4. Toque em **Salvar**
@@ -67,7 +67,7 @@ Faça câmbio entre as carteiras das suas moedas:
 
 ### Passo a passo
 
-1. Toque em **Câmbio** nas ações rápidas do Painel, ou vá em **Configurações** > **Carteira**
+1. Toque em **Câmbio** nas ações rápidas do Painel, ou vá no menu da conta > **Carteira**
 2. Selecione a moeda **De** (por exemplo, USD) — toque em um botão de moeda para selecioná-la
 3. Selecione a moeda **Para** (por exemplo, EUR) — toque em um botão de moeda para selecioná-la
 4. Digite o valor no campo “De” ou no campo “Para” — o outro é calculado automaticamente
@@ -138,7 +138,7 @@ As transferências entre contas permitem mover dinheiro entre contas diferentes 
 
 ### Passo a passo
 
-1. Vá em **Configurações** > **Carteira** > **Transferência**
+1. Vá no menu da conta > **Carteira** > **Transferência**
 2. Selecione **Da conta** (a conta de origem) — cada botão de conta mostra o saldo atual
 3. Selecione **Para a conta** (a conta de destino)
 4. Escolha a **Moeda**
@@ -226,7 +226,7 @@ Em uma conta compartilhada, todos os membros veem as transferências que envolve
 
 Se a carteira se distanciou do dinheiro que você realmente tem — pequenas compras que você nunca registrou —, não é preciso sair caçando cada uma:
 
-1. Vá em **Configurações** > **Carteira** e toque em **Corrigir** no cartão da moeda
+1. Vá no menu da conta > **Carteira** e toque em **Corrigir** no cartão da moeda
 2. Digite o **saldo real** — o app mostra a diferença
 3. Toque em **Salvar correção**
 

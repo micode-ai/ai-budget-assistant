@@ -1,9 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, Share } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { showAlert } from '@/utils/alert';
 import { shareLinkOrCopy } from '@/utils/shareLinkOrCopy';
-import { Stack, router } from 'expo-router';
+import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -70,8 +70,21 @@ export default function ShoppingListScreen() {
   const deleteTemplateAction = useShoppingListTemplateStore((s) => s.deleteTemplate);
   const applyTemplateAction = useShoppingListTemplateStore((s) => s.applyTemplate);
 
+  // `?add=1` (the Plan tab's "+", `SHOPPING_ADD_ROUTE`): once this visit's lists have loaded, open
+  // the add-item sheet, or the create-list sheet when there is no list — open to every member, like
+  // the screen's own add button. Consumed once; without the
+  // param nothing changes. Waiting for the hydrate keeps web (no local lists) from offering
+  // "create a list" before the server answered.
+  const { add } = useLocalSearchParams<{ add?: string }>();
+  const addPending = useRef(add === '1');
+
   useEffect(() => {
-    hydrate();
+    void hydrate().then(() => {
+      if (!addPending.current) return;
+      addPending.current = false;
+      if (useShoppingListStore.getState().lists.length > 0) setAddModalVisible(true);
+      else openCreateList();
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAccountId]);
 

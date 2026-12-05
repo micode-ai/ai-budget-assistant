@@ -11,7 +11,7 @@ Die Geldborse-Funktion ermoglicht es dir, deine tatsachlichen Salden in jeder un
 Zugriff auf die Geldborse uber:
 - **Ubersicht** — tippe auf **Alle anzeigen** neben dem Geldborsensalden-Bereich
 - **Ubersicht** — tippe auf die Schnellaktion **Uberweisungen** fur schnellen Zugriff auf Uberweisungen
-- **Einstellungen** — gehe zu Geldborse > **Salden**
+- **Kontomenü** — wähle **Geldborse**
 
 Fur jede Wahrung siehst du:
 
@@ -52,7 +52,7 @@ Oben auf dem Geldborse-Bildschirm zeigt die Karte **Saldoverlauf**, wie sich dei
 
 Lege deinen Startsaldo fur jede Wahrung fest:
 
-1. Gehe zu **Einstellungen** > **Geldborse** > **Saldo festlegen**
+1. Gehe zum Kontomenü > **Geldborse** > **Saldo festlegen**
 2. Wahle die **Wahrung** (USD, EUR, PLN, GBP, UAH, RUB oder BYN)
 3. Gib den **Betrag** ein — deinen aktuellen realen Saldo in dieser Wahrung
 4. Tippe auf **Speichern**
@@ -69,7 +69,7 @@ Tausche Geld zwischen deinen Wahrungsgelborsen:
 
 ### Schritt fur Schritt
 
-1. Tippe auf **Umtausch** bei den Schnellaktionen der Ubersicht, oder gehe zu **Einstellungen** > **Geldborse**
+1. Tippe auf **Umtausch** bei den Schnellaktionen der Ubersicht, oder gehe zum Kontomenü > **Geldborse**
 2. Wahle die **Von**-Wahrung (z.B. USD) — tippe auf einen Wahrungschip zur Auswahl
 3. Wahle die **Nach**-Wahrung (z.B. EUR) — tippe auf einen Wahrungschip zur Auswahl
 4. Gib den Betrag im "Von"- oder "Nach"-Feld ein — das andere wird automatisch berechnet
@@ -227,7 +227,7 @@ In einem gemeinsamen Konto sehen alle Mitglieder die Überweisungen, die es ber�
 
 Wenn der Saldo der Geldbörse nicht mehr zu deinem echten Geld passt — wegen kleiner Käufe, die du nicht erfasst hast —, musst du sie nicht suchen:
 
-1. Öffne **Einstellungen** > **Geldbörse** und tippe auf der Währungskarte auf **Korrigieren**
+1. Öffne das Kontomenü > **Geldbörse** und tippe auf der Währungskarte auf **Korrigieren**
 2. Gib den **tatsächlichen Saldo** ein — die App zeigt die Differenz
 3. Tippe auf **Korrektur speichern**
 

@@ -5030,6 +5030,9 @@ export default {
       debts: "Schulden en termijnen",
       subscriptions: "Abonnementen",
       wishlist: "Verlanglijst",
+      groups: "Groepen",
+      shopping: "Boodschappenlijst",
+      purchaseRequests: "Aankoopverzoeken",
       closeOut: "Maand afsluiten",
       tools: "Hulpmiddelen",
     },
@@ -5041,11 +5044,18 @@ export default {
       debts: "Houd een schuld of een betaling in termijnen bij",
       subscriptions: "Voeg een abonnement toe om de verlengingen te zien",
       wishlist: "Bewaar iets wat je later wilt kopen",
+      groups: "Deel gedeelde kosten met vrienden",
+      shopping: "Schrijf op wat je moet kopen",
+      purchaseRequests: "Stel een aankoop voor waar het gezin over stemt",
     },
     debts: {
       owedToYou: "Te ontvangen",
       youOwe: "Te betalen",
       next: "Volgende betaling",
+    },
+    purchaseRequests: {
+      awaitingVote: "Wacht op jouw stem",
+      attention: "Verzoeken wachten op een besluit",
     },
     closeOut: {
       body: "Blik terug op de maand en bereid de volgende voor",

@@ -3,13 +3,12 @@
  * on every entry and the phone hub takes its group order from the same list, so the two surfaces
  * cannot drift into different groupings.
  */
-export const SETTINGS_GROUPS = ['tools', 'account', 'personalise', 'capture', 'data', 'help', 'share', 'admin'] as const;
+export const SETTINGS_GROUPS = ['account', 'personalise', 'capture', 'data', 'help', 'share', 'admin'] as const;
 
 export type SettingsGroupKey = (typeof SETTINGS_GROUPS)[number];
 
 /** The i18n key of each group's header. */
 export const SETTINGS_GROUP_LABEL_KEYS: Record<SettingsGroupKey, string> = {
-  tools: 'settingsGroups.tools',
   account: 'settingsGroups.account',
   personalise: 'settingsGroups.personalise',
   capture: 'settingsGroups.capture',

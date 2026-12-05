@@ -6,7 +6,7 @@ A Lista de compras inteligente é uma lista de tarefas compartilhada da sua cont
 
 ## Onde encontrar
 
-Abra a **Lista de compras** pelas ações rápidas da tela inicial ou acesse **Configurações → Lista de compras**. Em uma conta compartilhada, todo mundo vê e edita a mesma lista.
+Abra a **Lista de compras** pelas ações rápidas da tela inicial ou abra a seção **Lista de compras** na aba **Plano**. Em uma conta compartilhada, todo mundo vê e edita a mesma lista.
 
 ## Criando e trocando de lista
 

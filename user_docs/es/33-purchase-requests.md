@@ -6,20 +6,20 @@ Las solicitudes de compra permiten que cualquier miembro de la cuenta proponga u
 
 ## Crear una solicitud
 
-1. Ve a **Configuración → Solicitudes de compra**.
+1. Abre la pestaña **Plan** y ve a la sección **Solicitudes de compra** (solo en cuentas compartidas).
 2. Toca el botón **+**.
 3. Completa el título y el monto (obligatorios). Opcionalmente, agrega categoría, comerciante, descripción, foto y fecha límite.
 4. Toca **Enviar** — todos los demás miembros de la cuenta recibirán una notificación y podrán votar.
 
 ## Votar
 
-Abre la solicitud desde **Configuración → Solicitudes de compra** o desde la notificación push. Toca **Aprobar**, **Rechazar** o **Abstenerse**. Puedes cambiar tu voto en cualquier momento mientras la solicitud aún esté pendiente.
+Abre la solicitud desde **Plan → Solicitudes de compra** o desde la notificación push. Toca **Aprobar**, **Rechazar** o **Abstenerse**. Puedes cambiar tu voto en cualquier momento mientras la solicitud aún esté pendiente.
 
 Los miembros de Telegram y WhatsApp pueden votar directamente desde el mensaje del bot usando los botones en línea.
 
 ## Reglas de aprobación
 
-El propietario de la cuenta puede establecer la regla de aprobación en **Configuración → Solicitudes de compra → Regla de aprobación**:
+El propietario de la cuenta puede establecer la regla de aprobación en **Plan → Solicitudes de compra → Regla de aprobación**:
 
 - **Mayoría** (predeterminado) — más de la mitad de todos los miembros debe aprobar.
 - **Unánime** — cada miembro debe aprobar; un rechazo cierra la solicitud.

@@ -6,20 +6,20 @@ Mit Kaufanfragen kann jedes Kontomitglied einen Kauf zur Gruppenfreigabe vorschl
 
 ## Anfrage erstellen
 
-1. Gehe zu **Einstellungen → Kaufanfragen**.
+1. Öffne den Tab **Plan** und gehe zum Abschnitt **Kaufanfragen** (nur bei gemeinsamen Konten).
 2. Tippe auf die Schaltfläche **+**.
 3. Fülle Titel und Betrag aus (erforderlich). Optional kannst du Kategorie, Händler, Beschreibung, Foto und Frist hinzufügen.
 4. Tippe auf **Senden** — alle anderen Kontomitglieder erhalten eine Benachrichtigung und können abstimmen.
 
 ## Abstimmen
 
-Öffne die Anfrage unter **Einstellungen → Kaufanfragen** oder über die Push-Benachrichtigung. Tippe auf **Genehmigen**, **Ablehnen** oder **Enthalten**. Du kannst deine Stimme jederzeit ändern, solange die Anfrage noch aussteht.
+Öffne die Anfrage unter **Plan → Kaufanfragen** oder über die Push-Benachrichtigung. Tippe auf **Genehmigen**, **Ablehnen** oder **Enthalten**. Du kannst deine Stimme jederzeit ändern, solange die Anfrage noch aussteht.
 
 Telegram- und WhatsApp-Mitglieder können direkt über die Inline-Schaltflächen in der Bot-Nachricht abstimmen.
 
 ## Genehmigungsregeln
 
-Der Kontoinhaber kann die Genehmigungsregel unter **Einstellungen → Kaufanfragen → Genehmigungsregel** festlegen:
+Der Kontoinhaber kann die Genehmigungsregel unter **Plan → Kaufanfragen → Genehmigungsregel** festlegen:
 
 - **Mehrheit** (Standard) — mehr als die Hälfte aller Mitglieder muss zustimmen.
 - **Einstimmig** — jedes Mitglied muss zustimmen; eine Ablehnung schließt die Anfrage.

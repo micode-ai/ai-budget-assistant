@@ -11,7 +11,7 @@ The Wallet feature lets you track your actual balances in each supported currenc
 Access the Wallet from:
 - **Dashboard** — tap **See All** next to the Wallet Balances section
 - **Dashboard** — tap the **Transfers** quick action button for quick access to transfers
-- **Settings** — go to Wallet > **Balances**
+- **Account menu** — choose **Wallet**
 
 For each currency, you'll see:
 
@@ -50,7 +50,7 @@ At the top of the Wallet screen, the **Balance History** card shows how your tot
 
 Set your starting balance for each currency:
 
-1. Go to **Settings** > **Wallet** > **Set Balance**
+1. Go to the account menu > **Wallet** > **Set Balance**
 2. Select the **Currency** (USD, EUR, PLN, GBP, UAH, RUB, or BYN)
 3. Enter the **Amount** — your current real-world balance in that currency
 4. Tap **Save**
@@ -67,7 +67,7 @@ Exchange money between your currency wallets:
 
 ### Step-by-step
 
-1. Tap **Exchange** from the Dashboard quick actions, or go to **Settings** > **Wallet**
+1. Tap **Exchange** from the Dashboard quick actions, or go to the account menu > **Wallet**
 2. Select the **From** currency (e.g., USD) — tap a currency chip to select
 3. Select the **To** currency (e.g., EUR) — tap a currency chip to select
 4. Enter the amount in either the "From" or "To" field — the other auto-calculates
@@ -138,7 +138,7 @@ Account transfers let you move money between different accounts — for example,
 
 ### Step-by-step
 
-1. Go to **Settings** > **Wallet** > **Transfer**
+1. Go to the account menu > **Wallet** > **Transfer**
 2. Select the **From Account** (the source account) — each account chip shows its current balance
 3. Select the **To Account** (the destination account)
 4. Choose the **Currency**
@@ -226,7 +226,7 @@ In a shared account, every member sees the transfers that touch it, whoever reco
 
 If the wallet has drifted from the money you really have — small purchases you never logged — you do not need to hunt for them:
 
-1. Go to **Settings** > **Wallet** and tap **Correct** on the currency card
+1. Go to the account menu > **Wallet** and tap **Correct** on the currency card
 2. Type the **real balance** — the app shows the difference
 3. Tap **Save correction**
 

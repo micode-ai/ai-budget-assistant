@@ -10,7 +10,6 @@ Die Einstellungen sind in beschriftete Bereiche gegliedert. Tippe auf eine Zeile
 
 | Bereich | Inhalt |
 |---|---|
-| **Meine Werkzeuge** | Geldbörse, Einkaufsliste, Kaufanfragen, Gruppen |
 | **Konto** | Profil, Konten, dein Plan, Sicherheit und Verschlüsselung |
 | **Personalisieren** | Darstellung und Sprache, Dashboard-Widgets und Schnellaktionen, Benachrichtigungen, KI-Einstellungen |
 | **Erfassen & verbinden** | Transaktionen importieren, Chat-Bots, E-Mail-Belege, verbundene Apps |

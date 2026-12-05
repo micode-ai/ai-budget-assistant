@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 import { PLAN_SECTION_ACTIONS, type PlanSectionId } from '../planSections';
-import { ALL_BUDGETS_ROUTE, WISHLIST_ADD_ROUTE } from '../planRoutes';
+import { ALL_BUDGETS_ROUTE, SHOPPING_ADD_ROUTE, WISHLIST_ADD_ROUTE } from '../planRoutes';
 import en from '../../../i18n/locales/en';
 import de from '../../../i18n/locales/de';
 import es from '../../../i18n/locales/es';
@@ -16,7 +16,9 @@ import pt from '../../../i18n/locales/pt';
 import br from '../../../i18n/locales/br';
 
 const appRoot = path.resolve(__dirname, '../../../../app');
-const SECTIONS: PlanSectionId[] = ['budgets', 'goals', 'debts', 'subscriptions', 'wishlist', 'close-out'];
+const SECTIONS: PlanSectionId[] = [
+  'budgets', 'goals', 'debts', 'groups', 'subscriptions', 'wishlist', 'shopping', 'purchase-requests', 'close-out',
+];
 
 /** The file under `app/` an href lands on: query stripped, `x.tsx` or `x/index.tsx`. */
 function routeFile(href: string): string | null {
@@ -59,6 +61,14 @@ describe('PLAN_SECTION_ACTIONS', () => {
   it('uses the shared Plan routes', () => {
     expect(PLAN_SECTION_ACTIONS.budgets.seeAll).toBe(ALL_BUDGETS_ROUTE);
     expect(PLAN_SECTION_ACTIONS.wishlist.add).toBe(WISHLIST_ADD_ROUTE);
+  });
+
+  // Catches: the sections that left Settings opening the wrong create or list screen.
+  it('gives shopping, purchase requests and groups their routes', () => {
+    expect(PLAN_SECTION_ACTIONS.groups).toEqual({ add: '/groups/new', seeAll: '/groups' });
+    expect(PLAN_SECTION_ACTIONS.shopping).toEqual({ add: SHOPPING_ADD_ROUTE, seeAll: '/shopping-list' });
+    expect(SHOPPING_ADD_ROUTE).toBe('/shopping-list?add=1');
+    expect(PLAN_SECTION_ACTIONS['purchase-requests']).toEqual({ add: '/purchase-requests/new', seeAll: '/purchase-requests' });
   });
 
   // Catches: a typo'd or renamed route that would push to "Unmatched route".

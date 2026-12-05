@@ -10,7 +10,6 @@ Los ajustes están agrupados en secciones con título. Toca cualquier fila para 
 
 | Sección | Contenido |
 |---|---|
-| **Mis herramientas** | Billetera, Lista de la compra, Solicitudes de compra, Grupos |
 | **Cuenta** | Perfil, cuentas, tu plan, seguridad y cifrado |
 | **Personalizar** | Apariencia e idioma, widgets del panel y acciones rápidas, notificaciones, preferencias de IA |
 | **Captura y conexiones** | Importar transacciones, bots de chat, recibos por e-mail, aplicaciones conectadas |

@@ -25,6 +25,10 @@ export interface PlanSectionProps {
    * never over a skeleton or a retry row.
    */
   hint?: React.ReactNode;
+  /** Draws a small dot beside the title (something waits for the user). A dot, never a count. */
+  attention?: boolean;
+  /** The dot's screen-reader label: words only, never a count (it replaces a badge a reader could read). */
+  attentionLabel?: string;
   children?: React.ReactNode;
 }
 
@@ -44,6 +48,8 @@ export function PlanSection({
   skeletonRows = 2,
   style,
   hint,
+  attention = false,
+  attentionLabel,
   children,
 }: PlanSectionProps) {
   const { t } = useTranslation();
@@ -86,9 +92,19 @@ export function PlanSection({
   return (
     <View style={[styles.card, style]}>
       <View style={styles.header}>
-        <Text style={styles.title} numberOfLines={1} accessibilityRole="header">
-          {title}
-        </Text>
+        <View style={styles.titleWrap}>
+          <Text style={styles.title} numberOfLines={1} accessibilityRole="header">
+            {title}
+          </Text>
+          {attention && (
+            <View
+              style={styles.attentionDot}
+              testID="plan-section-attention"
+              accessible={!!attentionLabel}
+              accessibilityLabel={attentionLabel}
+            />
+          )}
+        </View>
         {onAdd && (
           <TouchableOpacity
             onPress={onAdd}
@@ -171,10 +187,23 @@ const createStyles = (theme: Theme) => ({
     alignItems: 'center' as const,
     gap: theme.spacing[2],
   },
+  titleWrap: {
+    flex: 1,
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    gap: theme.spacing[1.5],
+  },
   title: {
     ...theme.textStyles.bodyLargeSemiBold,
     color: theme.colors.textPrimary,
-    flex: 1,
+    flexShrink: 1,
+  },
+  attentionDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    // The colour of the Settings row badge this dot replaces.
+    backgroundColor: theme.colors.primary,
   },
   addButton: {
     width: 28,

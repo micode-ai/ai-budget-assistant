@@ -6,20 +6,20 @@ Purchase Requests let any account member propose a purchase for group approval b
 
 ## Creating a request
 
-1. Go to **Settings → Purchase Requests**.
+1. Open the **Plan** tab and go to the **Purchase Requests** section (shared accounts only).
 2. Tap the **+** button.
 3. Fill in the title and amount (required). Optionally add a category, merchant, description, photo, and deadline.
 4. Tap **Send** — all other account members receive a notification and can vote.
 
 ## Voting
 
-Open the request from **Settings → Purchase Requests** or from the push notification. Tap **Approve**, **Reject**, or **Abstain**. You can change your vote at any time while the request is still pending.
+Open the request from **Plan → Purchase Requests** or from the push notification. Tap **Approve**, **Reject**, or **Abstain**. You can change your vote at any time while the request is still pending.
 
 Telegram and WhatsApp members can vote directly from the bot message using the inline buttons.
 
 ## Approval rules
 
-The account owner can set the approval rule under **Settings → Purchase Requests → Approval rule**:
+The account owner can set the approval rule under **Plan → Purchase Requests → Approval rule**:
 
 - **Majority** (default) — more than half of all members must approve.
 - **Unanimous** — every member must approve; one rejection closes the request.

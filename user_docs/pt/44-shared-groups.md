@@ -12,7 +12,7 @@ O dinheiro do grupo fica separado das suas finanças: nada do que está num grup
 
 Toque em **Grupos** nas ações rápidas do ecrã inicial. Verá os seus grupos e o seu saldo em cada um, além de **Novo grupo** e **Entrar com link**.
 
-Num computador (uma janela do navegador com mais de cerca de 1000 píxeis de largura), **Grupos** aparece também nos atalhos à direita do ecrã inicial e em **Definições**. Os grupos são apresentados numa tabela, e criar um grupo, adicionar uma despesa, acertar contas e a lista de membros abrem numa janela sobre a página.
+Num computador (uma janela do navegador com mais de cerca de 1000 píxeis de largura), **Grupos** aparece também nos atalhos à direita do ecrã inicial e na secção **Grupos** do separador **Plano**. Os grupos são apresentados numa tabela, e criar um grupo, adicionar uma despesa, acertar contas e a lista de membros abrem numa janela sobre a página.
 
 ## Criar um grupo
 

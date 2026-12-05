@@ -15,7 +15,9 @@ on the receipt price-history corpus, restock predictions, and deal detection.
 - `shopping-reminder.cron.ts` — the daily push
 - `common/utils/notification-dedup-ledger.ts` — the generic ledger
 - `apps/mobile/src/stores/shoppingListStore.ts`, `shoppingListSync.ts`
-- `apps/mobile/app/shopping-list/{index,compare,map}.tsx`
+- `apps/mobile/app/shopping-list/{index,compare,map}.tsx` — doors: the Shopping list section of the Plan
+  tab (its "+" opens `/shopping-list?add=1`, open to viewers) and the home quick action; the Settings row
+  is gone (ABA-931, [plan-tab](plan-tab.md))
 - `apps/api/src/modules/shopping-list/shopping-list-guest.controller.ts` — the public guest
   surface, `apps/api/src/modules/shopping-list/helpers/guest-list-page{,-i18n}.ts`
 

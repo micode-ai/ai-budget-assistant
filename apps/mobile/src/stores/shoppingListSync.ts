@@ -10,6 +10,7 @@
  * a server-generated id onto a local row. `markShoppingListSynced`/
  * `markShoppingListItemSynced` are always called WITHOUT a serverId.
  */
+import { Platform } from 'react-native';
 import { withTransaction } from '@/db/client';
 import {
   getAllShoppingLists,
@@ -36,6 +37,7 @@ interface SyncableState {
   lists: ShoppingList[];
   isLoading: boolean;
   error: string | null;
+  loadedAccountId: string | null;
 }
 
 type StoreSet = (
@@ -190,7 +192,15 @@ async function _doPullAndMerge(accountId: string, set: StoreSet): Promise<void> 
     // local archive is protected from a stale server un-archive.
     const localLists = await loadLocalListsWithItems(accountId, true);
     if (useAccountStore.getState().currentAccountId !== accountId) return;
-    set({ lists: localLists.filter((l) => !l.isArchived), isLoading: false });
+    // Native: this account's SQLite answer is a real answer (offline included), so it stamps the
+    // lists as loaded. Web's SQLite is an always-empty mock that has just replaced the lists, so
+    // the stamp is cleared here and only the server pull below sets it again — keeping it would
+    // read another account's (or a wiped refetch's) stamp as "this account has no items".
+    set({
+      lists: localLists.filter((l) => !l.isArchived),
+      isLoading: false,
+      loadedAccountId: Platform.OS !== 'web' ? accountId : null,
+    });
 
     // 2. Push pending local → server (lists first — items need their parent
     // list to exist server-side before addItem can resolve it).
@@ -317,7 +327,10 @@ async function _doPullAndMerge(accountId: string, set: StoreSet): Promise<void> 
     // filter out archived ones — native's `merged` path already excludes them
     // (getAllShoppingLists filters is_archived=0), so the raw server fallback
     // must match that behavior or archived lists leak into the live web UI.
-    set({ lists: merged.length > 0 ? merged : serverLists.filter((l) => !l.isArchived) });
+    set({
+      lists: merged.length > 0 ? merged : serverLists.filter((l) => !l.isArchived),
+      loadedAccountId: accountId,
+    });
   } catch (e) {
     console.error('Failed to load shopping lists from SQLite:', e);
     set({ error: 'Failed to load shopping lists', isLoading: false });

@@ -1866,7 +1866,7 @@ La fonctionnalite Portefeuille vous permet de suivre vos soldes reels dans chaqu
 Accedez au Portefeuille depuis :
 - **Tableau de bord** — appuyez sur **Tout voir** a cote de la section Soldes du Portefeuille
 - **Tableau de bord** — appuyez sur le bouton d'action rapide **Transferts** pour un acces rapide aux transferts
-- **Parametres** — allez dans Portefeuille > **Soldes**
+- **Menu du compte** — choisissez **Portefeuille**
 
 Pour chaque devise, vous verrez :
 
@@ -1889,7 +1889,7 @@ Une devise apparaît d'elle-même dans le portefeuille dès que vous y enregistr
 
 Definissez votre solde de depart pour chaque devise :
 
-1. Allez dans **Parametres** > **Portefeuille** > **Definir le solde**
+1. Allez dans le menu du compte > **Portefeuille** > **Definir le solde**
 2. Selectionnez la **Devise** (USD, EUR, PLN, GBP, UAH, RUB ou BYN)
 3. Entrez le **Montant** — votre solde reel actuel dans cette devise
 4. Appuyez sur **Enregistrer**
@@ -1922,7 +1922,7 @@ Echangez de l'argent entre vos portefeuilles de devises :
 
 ### Etape par etape
 
-1. Appuyez sur **Change** dans les actions rapides du Tableau de bord, ou allez dans **Parametres** > **Portefeuille**
+1. Appuyez sur **Change** dans les actions rapides du Tableau de bord, ou allez dans le menu du compte > **Portefeuille**
 2. Selectionnez la devise **De** (par ex. USD) — appuyez sur une pastille de devise pour selectionner
 3. Selectionnez la devise **Vers** (par ex. EUR) — appuyez sur une pastille de devise pour selectionner
 4. Entrez le montant dans le champ "De" ou "Vers" — l'autre se calcule automatiquement
@@ -1993,7 +1993,7 @@ Transferez de l'argent entre vos differents comptes (par ex. de Entreprise a Per
 
 ### Etape par etape
 
-1. Allez dans **Parametres** > **Portefeuille** > **Transfert**
+1. Allez dans le menu du compte > **Portefeuille** > **Transfert**
 2. Selectionnez le **Compte source** — le compte d'ou l'argent sera debite. Chaque pastille de compte affiche son solde actuel
 3. Selectionnez le **Compte destination** — le compte qui recevra l'argent
 4. Selectionnez la **Devise** du transfert
@@ -2081,7 +2081,7 @@ Dans un compte partagé, tous les membres voient les transferts qui le concernen
 
 Si le solde du portefeuille ne correspond plus à l'argent que vous avez réellement — à cause de petits achats non saisis —, inutile de les chercher :
 
-1. Ouvrez **Paramètres** > **Portefeuille** et touchez **Corriger** sur la carte de la devise
+1. Ouvrez le menu du compte > **Portefeuille** et touchez **Corriger** sur la carte de la devise
 2. Saisissez le **solde réel** — l'application affiche la différence
 3. Touchez **Enregistrer la correction**
 
@@ -2118,7 +2118,6 @@ Les paramètres sont regroupés en sections intitulées. Appuyez sur une ligne p
 
 | Section | Contenu |
 |---|---|
-| **Mes outils** | Portefeuille, Liste de courses, Demandes d'achat, Groupes |
 | **Compte** | Profil, comptes, votre plan, sécurité et chiffrement |
 | **Personnaliser** | Apparence et langue, widgets du tableau de bord et actions rapides, notifications, préférences IA |
 | **Saisie et connexions** | Importer des transactions, bots de chat, reçus par e-mail, applications connectées |
@@ -4566,20 +4565,20 @@ Les demandes d'achat permettent à n'importe quel membre du compte de proposer u
 
 ## Créer une demande
 
-1. Allez dans **Paramètres → Demandes d'achat**.
+1. Ouvrez l'onglet **Plan** et allez à la section **Demandes d'achat** (comptes partagés uniquement).
 2. Appuyez sur le bouton **+**.
 3. Remplissez le titre et le montant (obligatoires). Vous pouvez optionnellement ajouter une catégorie, un commerçant, une description, une photo et une date limite.
 4. Appuyez sur **Envoyer** — tous les autres membres du compte recevront une notification et pourront voter.
 
 ## Voter
 
-Ouvrez la demande depuis **Paramètres → Demandes d'achat** ou depuis la notification push. Appuyez sur **Approuver**, **Refuser** ou **S'abstenir**. Vous pouvez modifier votre vote à tout moment tant que la demande est en attente.
+Ouvrez la demande depuis **Plan → Demandes d'achat** ou depuis la notification push. Appuyez sur **Approuver**, **Refuser** ou **S'abstenir**. Vous pouvez modifier votre vote à tout moment tant que la demande est en attente.
 
 Les membres Telegram et WhatsApp peuvent voter directement depuis le message du bot en utilisant les boutons en ligne.
 
 ## Règles d'approbation
 
-Le propriétaire du compte peut définir la règle d'approbation sous **Paramètres → Demandes d'achat → Règle d'approbation** :
+Le propriétaire du compte peut définir la règle d'approbation sous **Plan → Demandes d'achat → Règle d'approbation** :
 
 - **Majorité** (par défaut) — plus de la moitié de tous les membres doit approuver.
 - **Unanime** — chaque membre doit approuver ; un refus ferme la demande.
@@ -4876,7 +4875,7 @@ La Liste de courses intelligente est une liste partagée pour votre compte. Cont
 
 ## Où la trouver
 
-Ouvrez **Liste de courses** depuis les accès rapides de l'écran d'accueil, ou allez dans **Paramètres → Liste de courses**. Sur un compte partagé, tout le monde voit et modifie la même liste.
+Ouvrez **Liste de courses** depuis les accès rapides de l'écran d'accueil, ou ouvrez la section **Liste de courses** de l'onglet **Plan**. Sur un compte partagé, tout le monde voit et modifie la même liste.
 
 ## Créer et changer de liste
 
@@ -5418,7 +5417,7 @@ L'argent des groupes reste séparé de vos propres finances : rien d'un groupe n
 
 Touchez **Groupes** dans les actions rapides de l'écran d'accueil. Vous voyez vos groupes et votre solde dans chacun, ainsi que **Nouveau groupe** et **Rejoindre avec un lien**.
 
-Sur un ordinateur (fenêtre de navigateur plus large qu'environ 1000 pixels), **Groupes** se trouve aussi dans les liens rapides à droite de l'écran d'accueil et dans **Paramètres**. Vos groupes s'affichent dans un tableau, et la création d'un groupe, l'ajout d'une dépense, le règlement et la liste des membres s'ouvrent dans une fenêtre par-dessus la page.
+Sur un ordinateur (fenêtre de navigateur plus large qu'environ 1000 pixels), **Groupes** se trouve aussi dans les liens rapides à droite de l'écran d'accueil et dans la section **Groupes** de l'onglet **Plan**. Vos groupes s'affichent dans un tableau, et la création d'un groupe, l'ajout d'une dépense, le règlement et la liste des membres s'ouvrent dans une fenêtre par-dessus la page.
 
 ## Créer un groupe
 

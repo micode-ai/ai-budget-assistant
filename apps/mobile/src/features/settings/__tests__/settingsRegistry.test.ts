@@ -23,7 +23,7 @@ import {
   paneContentMaxWidth,
   visibleSettingsEntries,
 } from '../settingsRegistry';
-import { groupInOrder } from '../settingsGroups';
+import { groupInOrder, SETTINGS_GROUPS } from '../settingsGroups';
 
 const LOCALES = { en, de, es, fr, nl, pl, ru, ua, be, pt, br } as const;
 
@@ -120,30 +120,20 @@ describe('settingsRegistry', () => {
       .toBe(SETTINGS_ENTRIES.length);
   });
 
-  // Catches: making three features unreachable on desktop. `/wallet`,
-  // `/shopping-list` and `/purchase-requests` have no top-bar tab, so the
-  // settings left pane is their only entry point. They may not be dropped, and
-  // they may not become panes either. (`/subscriptions` left: Plan is its home.)
-  it('keeps the three routes that have no other entry point, as links', () => {
-    for (const route of ENTRY_POINT_ONLY_ROUTES) {
-      const entry = SETTINGS_ENTRIES.find((e) => e.route === route);
-      expect(entry).toBeDefined();
-      expect(entry && isLinkEntry(entry)).toBe(true);
-    }
-    expect(ENTRY_POINT_ONLY_ROUTES).toEqual(
-      expect.arrayContaining(['/wallet', '/shopping-list', '/purchase-requests']),
-    );
-    expect(ENTRY_POINT_ONLY_ROUTES).not.toContain('/subscriptions');
+  // Catches: a tool drifting back into Settings. Wallet lives in the account menu and the Plan
+  // tab hosts Shopping list, Purchase requests and Groups; none has a Settings row any more.
+  it('has no tools group and none of the four tool rows', () => {
+    expect(SETTINGS_ENTRIES.some((e) => (e.group as string) === 'tools')).toBe(false);
+    expect((SETTINGS_GROUPS as readonly string[]).includes('tools')).toBe(false);
+    const gone = ['wallet', 'shoppingList', 'purchaseRequests', 'groups'];
+    expect(SETTINGS_ENTRIES.filter((e) => gone.includes(e.key))).toEqual([]);
   });
 
-  // Catches: the Groups door vanishing for a user who hid the `groups` quick
-  // action, or being gated like a feature-flagged row (groups are not flagged).
-  it('keeps a permanent ungated link to /groups', () => {
-    const entry = SETTINGS_ENTRIES.find((e) => e.key === 'groups');
-    expect(entry && isLinkEntry(entry)).toBe(true);
-    expect(entry?.route).toBe('/groups');
-    expect(entry?.adminOnly).toBeUndefined();
-    expect(entry?.requiresFeature).toBeUndefined();
+  // Their routes must not be declared settings-only: each has another entry point now.
+  it('declares none of the tool routes as entry-point-only', () => {
+    for (const route of ['/wallet', '/shopping-list', '/purchase-requests', '/groups']) {
+      expect(ENTRY_POINT_ONLY_ROUTES).not.toContain(route);
+    }
   });
 
   // Catches: a pane declared with a route that is neither under `/settings/`
@@ -228,7 +218,6 @@ describe('settingsRegistry', () => {
   it('draws the spec groups in the spec order', () => {
     const drawn = groupInOrder(SETTINGS_ENTRIES).map((g) => [g.group, g.items.map((e) => e.key)]);
     expect(drawn).toEqual([
-      ['tools', ['wallet', 'shoppingList', 'purchaseRequests', 'groups']],
       ['account', ['profile', 'accounts', 'subscription', 'security']],
       ['personalise', ['appearance', 'widgets', 'notifications', 'ai']],
       ['capture', ['import', 'bots', 'emailReceipts', 'connectedApps']],
@@ -332,8 +321,7 @@ describe('isCurrentSelection', () => {
   // it `resolveSettingsPane(...)?.key`, so a link key cannot reach here today
   // and this is a guard on a future caller passing the raw URL segment — but
   // name the cost rather than call it hypothetical: a link marked current is an
-  // inert row, and `/wallet`, `/shopping-list` and `/purchase-requests` have
-  // no other entry point on desktop at all.
+  // inert row.
   it('never marks a link row, even when asked by its own key', () => {
     const links = SETTINGS_ENTRIES.filter(isLinkEntry);
     expect(links.length).toBeGreaterThan(0);

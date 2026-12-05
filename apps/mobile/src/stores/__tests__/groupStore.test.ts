@@ -9,6 +9,11 @@ jest.mock('@/services/api', () => ({
   },
 }));
 
+let mockUserId: string | null = 'u1';
+jest.mock('@/stores/authStore', () => ({
+  useAuthStore: { getState: () => ({ user: mockUserId ? { id: mockUserId } : null }) },
+}));
+
 import { api } from '@/services/api';
 import { useGroupStore } from '../groupStore';
 
@@ -16,6 +21,7 @@ const a = api as unknown as Record<string, jest.Mock>;
 const detail = (v: number) => ({ id: 'g1', ledgerVersion: v, myMemberId: 'm1' }) as never;
 
 beforeEach(() => {
+  mockUserId = 'u1';
   jest.clearAllMocks();
   useGroupStore.getState().reset();
   jest.spyOn(console, 'warn').mockImplementation(() => undefined);
@@ -68,5 +74,29 @@ describe('groupStore', () => {
     expect(a.createGroupExpense.mock.calls[0][1].clientRequestId).toBe('uuid-1');
     useGroupStore.getState().reset();
     expect(useGroupStore.getState().current).toBeNull();
+  });
+
+  // Catches: the Plan tab trusting groups that were never loaded for the signed-in user.
+  it('loadGroups stamps the user it loaded for; a failure or reset does not leave a stamp', async () => {
+    a.listGroups.mockResolvedValueOnce([]);
+    await useGroupStore.getState().loadGroups();
+    expect(useGroupStore.getState().loadedForUserId).toBe('u1');
+
+    useGroupStore.getState().reset();
+    expect(useGroupStore.getState().loadedForUserId).toBeNull();
+
+    a.listGroups.mockRejectedValueOnce(new Error('offline'));
+    await expect(useGroupStore.getState().loadGroups()).rejects.toThrow('offline');
+    expect(useGroupStore.getState().loadedForUserId).toBeNull();
+  });
+
+  // Catches: one user's groups stamped for whoever signed in while the request was in flight.
+  it('does not stamp when the user changed during the load', async () => {
+    a.listGroups.mockImplementationOnce(async () => {
+      mockUserId = 'u2';
+      return [];
+    });
+    await useGroupStore.getState().loadGroups();
+    expect(useGroupStore.getState().loadedForUserId).toBeNull();
   });
 });

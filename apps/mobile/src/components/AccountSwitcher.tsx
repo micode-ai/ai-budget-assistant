@@ -20,6 +20,7 @@ import type { AccountType, Currency } from '@budget/shared-types';
 import { SUPPORTED_CURRENCIES, getCurrencySymbol } from '@budget/shared-utils';
 import { useAuthStore } from '@/stores/authStore';
 import { TOP_BAR_HEIGHT, WEB_TOP_BAR_PADDING_X } from '@/components/webLayout.constants';
+import { ACCOUNT_MENU_WALLET_ROW } from '@/components/accountMenu.constants';
 import { fontFamilies } from '@/theme/typography';
 import { useFeatureVisitStore } from '@/stores/featureVisitStore';
 import { resolveExcludedAccounts } from '@/features/all-accounts/useAllAccounts';
@@ -300,6 +301,18 @@ export function AccountSwitcher({
                 )}
               </View>
             )}
+
+            <TouchableOpacity
+              style={styles.walletRow}
+              onPress={() => {
+                setVisible(false);
+                router.push(ACCOUNT_MENU_WALLET_ROW.route);
+              }}
+              accessibilityRole="button"
+            >
+              <Ionicons name="wallet-outline" size={18} color={theme.colors.primary} />
+              <Text style={styles.manageButtonText}>{t(ACCOUNT_MENU_WALLET_ROW.labelKey)}</Text>
+            </TouchableOpacity>
 
             <View style={styles.currencySection}>
               <Text style={styles.currencyTitle}>{t('accounts.displayCurrency')}</Text>
@@ -661,12 +674,25 @@ const createStyles = (theme: Theme) => ({
     borderTopColor: theme.colors.divider,
     gap: theme.spacing[1.5],
   },
+  walletRow: {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
+    paddingVertical: theme.spacing[3.5],
+    marginTop: theme.spacing[2],
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.divider,
+    gap: theme.spacing[1.5],
+  },
   manageButtonText: {
     ...theme.textStyles.bodySmMedium,
     color: theme.colors.primary,
   },
   accountList: {
     maxHeight: 340,
+    // Gives way when the 82% panel cap is hit, so Wallet, the currency block and
+    // "Manage accounts" below it stay on screen instead of being cut off.
+    flexShrink: 1,
   },
   currencySection: {
     paddingHorizontal: theme.spacing[5],

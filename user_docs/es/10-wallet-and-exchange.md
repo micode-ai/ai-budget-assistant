@@ -11,7 +11,7 @@ La funcion de Billetera te permite rastrear tus saldos reales en cada moneda com
 Accede a la Billetera desde:
 - **Panel** — toca **Ver todo** junto a la seccion de Saldos de la billetera
 - **Panel** — toca el boton de accion rapida **Transferencias** para acceso rapido a transferencias
-- **Ajustes** — ve a Billetera > **Saldos**
+- **Menú de la cuenta** — elige **Billetera**
 
 Para cada moneda, veras:
 
@@ -34,7 +34,7 @@ Una moneda aparece en la cartera por sí sola en cuanto registras dinero en ella
 
 Establece tu saldo inicial para cada moneda:
 
-1. Ve a **Ajustes** > **Billetera** > **Establecer saldo**
+1. Ve al menú de la cuenta > **Billetera** > **Establecer saldo**
 2. Selecciona la **Moneda** (USD, EUR, PLN, GBP, UAH, RUB o BYN)
 3. Introduce el **Importe** — tu saldo real actual en esa moneda
 4. Toca **Guardar**
@@ -130,7 +130,7 @@ Cambia dinero entre tus billeteras de diferentes monedas:
 
 ### Paso a paso
 
-1. Toca **Cambio** desde las acciones rapidas del Panel, o ve a **Ajustes** > **Billetera**
+1. Toca **Cambio** desde las acciones rapidas del Panel, o ve al menú de la cuenta > **Billetera**
 2. Selecciona la moneda de **Origen** (por ejemplo, USD) — toca una ficha de moneda para seleccionar
 3. Selecciona la moneda de **Destino** (por ejemplo, EUR) — toca una ficha de moneda para seleccionar
 4. Introduce el importe en el campo "Origen" o "Destino" — el otro se calcula automaticamente
@@ -228,7 +228,7 @@ Los saldos de la billetera se recalculan automaticamente tras editar o eliminar.
 
 Si el saldo de la billetera ya no coincide con el dinero que tienes de verdad — por pequeñas compras que no registraste —, no hace falta buscarlas:
 
-1. Abre **Ajustes** > **Billetera** y toca **Corregir** en la tarjeta de la divisa
+1. Abre el menú de la cuenta > **Billetera** y toca **Corregir** en la tarjeta de la divisa
 2. Escribe el **saldo real** — la app muestra la diferencia
 3. Toca **Guardar corrección**
 

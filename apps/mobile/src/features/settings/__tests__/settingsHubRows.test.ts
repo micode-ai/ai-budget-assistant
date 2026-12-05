@@ -26,7 +26,6 @@ describe('settingsHubRows', () => {
   it('draws the spec groups in order, with no admin group', () => {
     const drawn = groupInOrder(PHONE_HUB_ROWS).map((g) => [g.group, g.items.map((r) => r.key)]);
     expect(drawn).toEqual([
-      ['tools', ['wallet', 'shoppingList', 'purchaseRequests', 'groups']],
       ['account', ['profile', 'accounts', 'subscription', 'security']],
       ['personalise', ['appearance', 'widgets', 'notifications', 'ai']],
       ['capture', ['import', 'bots', 'emailReceipts', 'connectedApps']],

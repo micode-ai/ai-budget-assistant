@@ -5030,6 +5030,9 @@ export default {
       debts: "Schulden & Raten",
       subscriptions: "Abos",
       wishlist: "Wunschliste",
+      groups: "Gruppen",
+      shopping: "Einkaufsliste",
+      purchaseRequests: "Kaufanfragen",
       closeOut: "Monat abschließen",
       tools: "Werkzeuge",
     },
@@ -5041,11 +5044,18 @@ export default {
       debts: "Erfasse eine Schuld oder eine Ratenzahlung",
       subscriptions: "Füge ein Abo hinzu, um seine Verlängerungen zu sehen",
       wishlist: "Merk dir etwas, das du später kaufen willst",
+      groups: "Teile gemeinsame Kosten mit Freunden",
+      shopping: "Schreib auf, was du als Nächstes kaufen musst",
+      purchaseRequests: "Schlag einen Kauf vor, über den die Familie abstimmt",
     },
     debts: {
       owedToYou: "Dir geschuldet",
       youOwe: "Du schuldest",
       next: "Nächste Zahlung",
+    },
+    purchaseRequests: {
+      awaitingVote: "Wartet auf deine Stimme",
+      attention: "Anfragen warten auf eine Entscheidung",
     },
     closeOut: {
       body: "Schau auf den Monat zurück und bereite den nächsten vor",

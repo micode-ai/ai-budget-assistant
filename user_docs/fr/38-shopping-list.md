@@ -6,7 +6,7 @@ La Liste de courses intelligente est une liste partagée pour votre compte. Cont
 
 ## Où la trouver
 
-Ouvrez **Liste de courses** depuis les accès rapides de l'écran d'accueil, ou allez dans **Paramètres → Liste de courses**. Sur un compte partagé, tout le monde voit et modifie la même liste.
+Ouvrez **Liste de courses** depuis les accès rapides de l'écran d'accueil, ou ouvrez la section **Liste de courses** de l'onglet **Plan**. Sur un compte partagé, tout le monde voit et modifie la même liste.
 
 ## Créer et changer de liste
 

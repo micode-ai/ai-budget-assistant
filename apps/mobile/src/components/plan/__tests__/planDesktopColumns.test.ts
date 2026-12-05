@@ -23,6 +23,30 @@ describe('splitPlanColumns', () => {
     expect(sameColumn(cols, 'budgets', 'goals')).toBe(false);
   });
 
+  it('places all nine sections once each, budgets and goals side by side', () => {
+    const all: PlanSectionId[] = [
+      'budgets', 'goals', 'debts', 'groups', 'subscriptions', 'wishlist', 'shopping', 'purchase-requests', 'close-out',
+    ];
+    const cols = splitPlanColumns(all);
+    expect(cols).toEqual([
+      ['budgets', 'debts', 'subscriptions', 'shopping', 'close-out'],
+      ['goals', 'groups', 'wishlist', 'purchase-requests'],
+    ]);
+    expect([...cols[0], ...cols[1]].sort()).toEqual([...all].sort());
+    expect(sameColumn(cols, 'budgets', 'goals')).toBe(false);
+  });
+
+  it('leaves no empty slot when purchase requests are hidden (personal account)', () => {
+    const cols = splitPlanColumns([
+      'budgets', 'goals', 'debts', 'groups', 'subscriptions', 'wishlist', 'shopping', 'close-out',
+    ]);
+    expect(cols).toEqual([
+      ['budgets', 'debts', 'subscriptions', 'shopping'],
+      ['goals', 'groups', 'wishlist', 'close-out'],
+    ]);
+    expect(cols[0].length - cols[1].length).toBe(0);
+  });
+
   it('puts a single section in the left column and leaves the right one empty', () => {
     expect(splitPlanColumns(['budgets'])).toEqual([['budgets'], []]);
   });

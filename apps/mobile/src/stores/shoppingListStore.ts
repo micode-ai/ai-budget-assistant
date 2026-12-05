@@ -52,6 +52,13 @@ interface ShoppingListState {
   isComparing: boolean;
   isLoading: boolean;
   error: string | null;
+  /**
+   * The account whose lists `lists` holds: stamped by `pullAndMergeShoppingLists` once this
+   * account's lists answered (native: the SQLite read; web: the server pull), cleared when the
+   * lists are cleared (`hydrate` with no account, `reset()`). The Plan tab reads it to tell
+   * "not loaded for this account" from "no items".
+   */
+  loadedAccountId: string | null;
 
   hydrate: () => Promise<void>;
   loadSuggestions: () => Promise<void>;
@@ -100,6 +107,8 @@ interface ShoppingListState {
   revokeShareLink: (id: string) => Promise<void>;
   setActiveList: (id: string) => void;
   compareBasket: (origin?: { lat: number; lng: number }) => Promise<void>;
+  /** Clears the in-memory lists and the loaded stamp (sign-out). Keeps the device's active-list pointer. */
+  reset: () => void;
 }
 
 export const useShoppingListStore = create<ShoppingListState>()(
@@ -113,13 +122,14 @@ export const useShoppingListStore = create<ShoppingListState>()(
     isComparing: false,
     isLoading: false,
     error: null,
+    loadedAccountId: null,
 
     hydrate: async () => {
       set({ suggestions: [], deals: [] });
 
       const accountId = useAccountStore.getState().currentAccountId;
       if (!accountId) {
-        set({ lists: [], isLoading: false });
+        set({ lists: [], isLoading: false, loadedAccountId: null });
         return;
       }
 
@@ -167,6 +177,18 @@ export const useShoppingListStore = create<ShoppingListState>()(
         console.warn('Failed to load deal suggestions:', e);
       }
     },
+
+    reset: () =>
+      set({
+        lists: [],
+        suggestions: [],
+        deals: [],
+        basketResult: null,
+        isComparing: false,
+        isLoading: false,
+        error: null,
+        loadedAccountId: null,
+      }),
 
     setActiveList: (id) => {
       set({ activeListId: id });

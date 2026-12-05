@@ -6,7 +6,7 @@ De Slimme boodschappenlijst is een gedeelde lijst voor je account. In tegenstell
 
 ## Waar je hem vindt
 
-Open **Boodschappenlijst** via de snelle acties op het startscherm, of ga naar **Instellingen → Boodschappenlijst**. Op een gedeeld account zien en bewerken alle leden dezelfde lijst.
+Open **Boodschappenlijst** via de snelle acties op het startscherm, of open de sectie **Boodschappenlijst** op het tabblad **Plan**. Op een gedeeld account zien en bewerken alle leden dezelfde lijst.
 
 ## Lijsten aanmaken en wisselen
 

@@ -6,20 +6,20 @@ Os pedidos de compra permitem que qualquer membro da conta proponha uma compra p
 
 ## Criando um pedido
 
-1. Acesse **Configurações → Pedidos de compra**.
+1. Abra a aba **Plano** e acesse a seção **Pedidos de compra** (apenas em contas compartilhadas).
 2. Toque no botão **+**.
 3. Preencha o título e o valor (obrigatórios). Se quiser, adicione uma categoria, um estabelecimento, uma descrição, uma foto e um prazo.
 4. Toque em **Salvar** — todos os outros membros da conta recebem uma notificação e podem votar.
 
 ## Votação
 
-Abra o pedido em **Configurações → Pedidos de compra** ou pela notificação push. Toque em **Aprovar**, **Rejeitar** ou **Abster-se**. Você pode mudar seu voto a qualquer momento enquanto o pedido estiver pendente.
+Abra o pedido em **Plano → Pedidos de compra** ou pela notificação push. Toque em **Aprovar**, **Rejeitar** ou **Abster-se**. Você pode mudar seu voto a qualquer momento enquanto o pedido estiver pendente.
 
 Membros no Telegram e no WhatsApp podem votar direto na mensagem do bot, usando os botões embutidos.
 
 ## Regras de aprovação
 
-O proprietário da conta pode definir a regra de aprovação em **Configurações → Pedidos de compra → Regra de aprovação**:
+O proprietário da conta pode definir a regra de aprovação em **Plano → Pedidos de compra → Regra de aprovação**:
 
 - **Maioria dos votos** (padrão) — mais da metade de todos os membros precisa aprovar.
 - **Todos precisam concordar** — todos os membros precisam aprovar; uma única rejeição encerra o pedido.

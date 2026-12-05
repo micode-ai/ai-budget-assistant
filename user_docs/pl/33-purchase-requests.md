@@ -6,20 +6,20 @@ Wnioski zakupowe pozwalają każdemu członkowi konta zaproponować zakup do gru
 
 ## Tworzenie wniosku
 
-1. Przejdź do **Ustawienia → Wnioski zakupowe**.
+1. Otwórz zakładkę **Plan** i przejdź do sekcji **Wnioski zakupowe** (tylko na kontach wspólnych).
 2. Dotknij przycisku **+**.
 3. Wypełnij tytuł i kwotę (wymagane). Opcjonalnie dodaj kategorię, sprzedawcę, opis, zdjęcie i termin.
 4. Dotknij **Wyślij** — wszyscy inni członkowie konta otrzymają powiadomienie i będą mogli głosować.
 
 ## Głosowanie
 
-Otwórz wniosek z **Ustawienia → Wnioski zakupowe** lub z powiadomienia push. Dotknij **Zatwierdź**, **Odrzuć** lub **Wstrzymaj się**. Możesz zmienić swój głos w dowolnym momencie, gdy wniosek jest jeszcze oczekujący.
+Otwórz wniosek z **Plan → Wnioski zakupowe** lub z powiadomienia push. Dotknij **Zatwierdź**, **Odrzuć** lub **Wstrzymaj się**. Możesz zmienić swój głos w dowolnym momencie, gdy wniosek jest jeszcze oczekujący.
 
 Członkowie Telegrama i WhatsApp mogą głosować bezpośrednio z wiadomości bota, używając przycisków.
 
 ## Reguły zatwierdzania
 
-Właściciel konta może ustawić regułę zatwierdzania w **Ustawienia → Wnioski zakupowe → Reguła zatwierdzania**:
+Właściciel konta może ustawić regułę zatwierdzania w **Plan → Wnioski zakupowe → Reguła zatwierdzania**:
 
 - **Większość** (domyślnie) — ponad połowa wszystkich członków musi zatwierdzić.
 - **Jednomyślność** — każdy członek musi zatwierdzić; jedno odrzucenie zamyka wniosek.

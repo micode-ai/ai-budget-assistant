@@ -22,8 +22,6 @@ interface Props {
   /** The pane currently open, if any. A link key is never passed here. */
   selectedKey?: SettingsEntryKey;
   isAdmin: boolean;
-  /** Live count for the one row that carries one on the hub today. */
-  pendingPurchaseRequests: number;
 }
 
 /**
@@ -37,7 +35,7 @@ interface Props {
  * **No scroller of its own.** It lives inside the shell's single page scroll,
  * as the dashboard's rail does.
  */
-export function SettingsNav({ selectedKey, isAdmin, pendingPurchaseRequests }: Props) {
+export function SettingsNav({ selectedKey, isAdmin }: Props) {
   const styles = useStyles(createStyles);
   const inboundMail = useInboundReceiptStore((s) => s.availability === 'available');
   // Learn whether the e-mail receipts feature is on (a 404 hides its row).
@@ -62,7 +60,6 @@ export function SettingsNav({ selectedKey, isAdmin, pendingPurchaseRequests }: P
       key={entry.key}
       entry={entry}
       selected={isCurrentSelection(entry, selectedKey)}
-      badge={entry.key === 'purchaseRequests' ? pendingPurchaseRequests : 0}
       dot={entry.key === 'support' && supportUnread}
     />
   );
@@ -84,12 +81,10 @@ export function SettingsNav({ selectedKey, isAdmin, pendingPurchaseRequests }: P
 function SettingsNavRow({
   entry,
   selected,
-  badge,
   dot,
 }: {
   entry: SettingsEntry;
   selected: boolean;
-  badge: number;
   /** An unread marker with no count (support replies). */
   dot?: boolean;
 }) {
@@ -121,11 +116,6 @@ function SettingsNavRow({
       <Text style={[styles.label, selected && styles.labelSelected]} numberOfLines={1}>
         {t(entry.labelKey)}
       </Text>
-      {badge > 0 && (
-        <View style={styles.badge}>
-          <Text style={styles.badgeText}>{badge}</Text>
-        </View>
-      )}
       {dot && <View style={styles.dot} accessibilityLabel={t('support.unread')} />}
       {isLinkEntry(entry) && (
         // The outbound arrow is half the pane/link mechanism — it is what says
@@ -183,25 +173,10 @@ const createStyles = (theme: Theme) => ({
   labelSelected: {
     color: theme.colors.primary,
   },
-  badge: {
-    minWidth: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: theme.colors.primary,
-    justifyContent: 'center' as const,
-    alignItems: 'center' as const,
-    paddingHorizontal: theme.spacing[1],
-  },
   dot: {
     width: 8,
     height: 8,
     borderRadius: 4,
     backgroundColor: theme.colors.primary,
-  },
-  badgeText: {
-    ...theme.textStyles.bodySm,
-    color: theme.colors.textInverse,
-    fontFamily: theme.fonts.semiBold,
-    fontSize: 11,
   },
 });

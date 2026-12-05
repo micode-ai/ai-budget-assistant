@@ -22,21 +22,21 @@ function resolve(locale: unknown, key: string): unknown {
 
 describe('groupInOrder', () => {
   it('returns groups in SETTINGS_GROUPS order for shuffled input', () => {
-    const items = [{ group: 'share' }, { group: 'data' }, { group: 'tools' }, { group: 'account' }] as { group: SettingsGroupKey }[];
-    expect(groupInOrder(items).map((g) => g.group)).toEqual(['tools', 'account', 'data', 'share']);
+    const items = [{ group: 'share' }, { group: 'data' }, { group: 'help' }, { group: 'account' }] as { group: SettingsGroupKey }[];
+    expect(groupInOrder(items).map((g) => g.group)).toEqual(['account', 'data', 'help', 'share']);
   });
 
   it('keeps item order within a group', () => {
     const items = [
       { group: 'data' as const, id: 2 },
-      { group: 'tools' as const, id: 9 },
+      { group: 'help' as const, id: 9 },
       { group: 'data' as const, id: 1 },
     ];
     expect(groupInOrder(items).find((g) => g.group === 'data')?.items.map((i) => i.id)).toEqual([2, 1]);
   });
 
   it('omits a group with no items', () => {
-    expect(groupInOrder([{ group: 'share' as const }, { group: 'tools' as const }]).map((g) => g.group)).toEqual(['tools', 'share']);
+    expect(groupInOrder([{ group: 'share' as const }, { group: 'help' as const }]).map((g) => g.group)).toEqual(['help', 'share']);
     expect(groupInOrder([])).toEqual([]);
   });
 });

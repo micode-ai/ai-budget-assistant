@@ -5,7 +5,16 @@ import { createPlanRunner } from './planRunner';
  * Which planning stores the Plan tab still has to load for the current account.
  * Pure and import-free so `logoutAction` can call `resetPlanLoader` without pulling in stores.
  */
-export type PlanStoreKey = 'budgets' | 'goals' | 'debts' | 'installments' | 'subscriptions' | 'wishlist';
+export type PlanStoreKey =
+  | 'budgets'
+  | 'goals'
+  | 'debts'
+  | 'installments'
+  | 'subscriptions'
+  | 'wishlist'
+  | 'groups'
+  | 'shopping'
+  | 'purchaseRequests';
 
 export const PLAN_STORE_ORDER: readonly PlanStoreKey[] = [
   'budgets',
@@ -14,6 +23,9 @@ export const PLAN_STORE_ORDER: readonly PlanStoreKey[] = [
   'installments',
   'subscriptions',
   'wishlist',
+  'groups',
+  'shopping',
+  'purchaseRequests',
 ];
 
 /**
@@ -55,6 +67,19 @@ export function budgetsLoadedAccount(
   return budgets.localLoadedAccountId === accountId || budgets.loadedAccountId === accountId
     ? accountId
     : null;
+}
+
+/**
+ * Groups are not account-scoped: the store stamps the USER it loaded for. Loaded for this user
+ * counts as loaded for whichever account is current, so an account switch does not reload them;
+ * a load by another user (or none) is no evidence.
+ */
+export function groupsLoadedAccount(
+  accountId: string,
+  userId: string | null | undefined,
+  loadedForUserId: string | null,
+): string | null {
+  return userId && loadedForUserId === userId ? accountId : null;
 }
 
 /** One bound for both a loader and a queued run waiting on its predecessor. */

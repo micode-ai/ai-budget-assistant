@@ -19,6 +19,11 @@ Two or more currencies with no rate watch draw the H10 context hint under the cu
   `WalletCurrencyModule`
 - `apps/api/src/modules/wallet/wallet.service.ts` — `getSummary`, `getSummariesForAccounts`
 - Migration `20260821120000_backfill_wallet_currency_rows`
+- Door: the **Wallet** row in the account switcher menu (phone hero and desktop top bar), for every
+  role, opening `/wallet` and labelled with the screen's own `wallet.title`
+  (`ACCOUNT_MENU_WALLET_ROW` in `apps/mobile/src/components/accountMenu.constants.ts`, pinned by
+  `apps/mobile/src/components/__tests__/permanentDoors.test.ts`); it left Settings in ABA-931 —
+  [plan-tab](plan-tab.md)
 
 ## Key concepts
 

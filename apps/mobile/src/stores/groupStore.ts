@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { randomUUID } from 'expo-crypto';
 import { api } from '@/services/api';
+import { useAuthStore } from '@/stores/authStore';
 import { isLedgerChanged, isSettlementExceedsBalance, type SettleResult } from '@/features/groups/groupMath';
 import type {
   CreateGroupDto,
@@ -31,6 +32,11 @@ interface GroupState {
   isLoading: boolean;
   isLoadingMore: boolean;
   error: string | null;
+  /**
+   * The user whose groups `groups` holds: set only by a successful `loadGroups` for the user still
+   * signed in, cleared by `reset()`. Groups are not account-scoped, so the stamp is a user id.
+   */
+  loadedForUserId: string | null;
 
   loadGroups: () => Promise<void>;
   loadGroup: (id: string) => Promise<void>;
@@ -78,6 +84,7 @@ const initial = {
   isLoading: false,
   isLoadingMore: false,
   error: null as string | null,
+  loadedForUserId: null as string | null,
 };
 
 function messageOf(e: unknown): string {
@@ -114,10 +121,12 @@ export const useGroupStore = create<GroupState>()((set, get) => {
     ...initial,
 
     loadGroups: async () => {
+      const userId = useAuthStore.getState().user?.id ?? null;
       set({ isLoading: true });
       try {
         const groups = await run('loadGroups', () => api.listGroups());
-        set({ groups });
+        const stillCurrent = !!userId && useAuthStore.getState().user?.id === userId;
+        set({ groups, loadedForUserId: stillCurrent ? userId : null });
       } finally {
         set({ isLoading: false });
       }

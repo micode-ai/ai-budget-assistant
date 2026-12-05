@@ -1866,7 +1866,7 @@ Met de Portemonnee-functie kun je je werkelijke saldo's in elke ondersteunde val
 Open de Portemonnee via:
 - **Dashboard** — tik op **Alles bekijken** naast het gedeelte Portemonnee-saldo's
 - **Dashboard** — tik op de snelactieknop **Overboekingen** voor snelle toegang tot overboekingen
-- **Instellingen** — ga naar Portemonnee > **Saldo's**
+- **Accountmenu** — kies **Portemonnee**
 
 Voor elke valuta zie je:
 
@@ -1905,7 +1905,7 @@ Bovenaan het Portemonnee-scherm toont de kaart **Saldogeschiedenis** hoe je tota
 
 Stel je startsaldo voor elke valuta in:
 
-1. Ga naar **Instellingen** > **Portemonnee** > **Saldo instellen**
+1. Ga naar het accountmenu > **Portemonnee** > **Saldo instellen**
 2. Selecteer de **Valuta** (USD, EUR, PLN, GBP, UAH, RUB of BYN)
 3. Voer het **Bedrag** in — je huidige echte saldo in die valuta
 4. Tik op **Opslaan**
@@ -1922,7 +1922,7 @@ Wissel geld tussen je valutaportemonnees:
 
 ### Stap voor stap
 
-1. Tik op **Wisselen** in de snelacties van het Dashboard, of ga naar **Instellingen** > **Portemonnee**
+1. Tik op **Wisselen** in de snelacties van het Dashboard, of ga naar het accountmenu > **Portemonnee**
 2. Selecteer de valuta **Van** (bijv. USD) — tik op een valutachip om te selecteren
 3. Selecteer de valuta **Naar** (bijv. EUR) — tik op een valutachip om te selecteren
 4. Voer het bedrag in het veld "Van" of "Naar" in — het andere wordt automatisch berekend
@@ -1993,7 +1993,7 @@ Met accountoverboekingen kun je geld tussen verschillende accounts verplaatsen �
 
 ### Stap voor stap
 
-1. Ga naar **Instellingen** > **Portemonnee** > **Overboeking**
+1. Ga naar het accountmenu > **Portemonnee** > **Overboeking**
 2. Selecteer het **Van account** (het bronaccount) — elke accountchip toont het huidige saldo
 3. Selecteer het **Naar account** (het doelaccount)
 4. Kies de **Valuta**
@@ -2081,7 +2081,7 @@ In een gedeeld account zien alle leden de overboekingen die het raken, wie ze oo
 
 Als het saldo in je portemonnee niet meer klopt met het geld dat je echt hebt — door kleine aankopen die je niet hebt vastgelegd — hoef je ze niet te zoeken:
 
-1. Open **Instellingen** > **Portemonnee** en tik op **Corrigeren** op de valutakaart
+1. Open het accountmenu > **Portemonnee** en tik op **Corrigeren** op de valutakaart
 2. Vul het **werkelijke saldo** in — de app toont het verschil
 3. Tik op **Correctie opslaan**
 
@@ -2118,7 +2118,6 @@ Instellingen zijn gegroepeerd in gelabelde secties. Tik op een rij om het bijbeh
 
 | Sectie | Wat er in zit |
 |---|---|
-| **Mijn hulpmiddelen** | Portemonnee, Boodschappenlijst, Aankoopverzoeken, Groepen |
 | **Account** | Profiel, accounts, je abonnement, beveiliging en versleuteling |
 | **Personaliseren** | Weergave en taal, dashboardwidgets en snelle acties, meldingen, AI-voorkeuren |
 | **Invoer & koppelingen** | Transacties importeren, chatbots, bonnetjes per e-mail, gekoppelde apps |
@@ -4656,20 +4655,20 @@ Met aankoopverzoeken kan elk accountlid een aankoop voorstellen voor groepsgoedk
 
 ## Een verzoek aanmaken
 
-1. Ga naar **Instellingen → Aankoopverzoeken**.
+1. Open het tabblad **Plan** en ga naar de sectie **Aankoopverzoeken** (alleen op gedeelde accounts).
 2. Tik op de **+** knop.
 3. Vul de titel en het bedrag in (verplicht). Voeg optioneel een categorie, handelaar, beschrijving, foto en deadline toe.
 4. Tik op **Verzenden** — alle andere accountleden ontvangen een melding en kunnen stemmen.
 
 ## Stemmen
 
-Open het verzoek via **Instellingen → Aankoopverzoeken** of via de pushmelding. Tik op **Goedkeuren**, **Afwijzen** of **Onthouden**. Je kunt je stem op elk moment wijzigen zolang het verzoek nog in behandeling is.
+Open het verzoek via **Plan → Aankoopverzoeken** of via de pushmelding. Tik op **Goedkeuren**, **Afwijzen** of **Onthouden**. Je kunt je stem op elk moment wijzigen zolang het verzoek nog in behandeling is.
 
 Telegram- en WhatsApp-leden kunnen direct vanuit het botbericht stemmen via de inlineknopppen.
 
 ## Goedkeuringsregels
 
-De accounteigenaar kan de goedkeuringsregel instellen via **Instellingen → Aankoopverzoeken → Goedkeuringsregel**:
+De accounteigenaar kan de goedkeuringsregel instellen via **Plan → Aankoopverzoeken → Goedkeuringsregel**:
 
 - **Meerderheid** (standaard) — meer dan de helft van alle leden moet goedkeuren.
 - **Unaniem** — elk lid moet goedkeuren; één afwijzing sluit het verzoek.
@@ -4966,7 +4965,7 @@ De Slimme boodschappenlijst is een gedeelde lijst voor je account. In tegenstell
 
 ## Waar je hem vindt
 
-Open **Boodschappenlijst** via de snelle acties op het startscherm, of ga naar **Instellingen → Boodschappenlijst**. Op een gedeeld account zien en bewerken alle leden dezelfde lijst.
+Open **Boodschappenlijst** via de snelle acties op het startscherm, of open de sectie **Boodschappenlijst** op het tabblad **Plan**. Op een gedeeld account zien en bewerken alle leden dezelfde lijst.
 
 ## Lijsten aanmaken en wisselen
 
@@ -5508,7 +5507,7 @@ Groepsgeld blijft gescheiden van je eigen financiën: niets uit een groep versch
 
 Tik op **Groepen** in de snelle acties op het startscherm. Je ziet je groepen en je saldo in elke groep, plus **Nieuwe groep** en **Deelnemen met link**.
 
-Op een computer (een browservenster breder dan ongeveer 1000 pixels) staat **Groepen** ook bij de snelle links rechts op het startscherm en in **Instellingen**. Je groepen verschijnen in een tabel, en een groep maken, een uitgave toevoegen, afrekenen en de ledenlijst openen in een venster boven de pagina.
+Op een computer (een browservenster breder dan ongeveer 1000 pixels) staat **Groepen** ook bij de snelle links rechts op het startscherm en in de sectie **Groepen** op het tabblad **Plan**. Je groepen verschijnen in een tabel, en een groep maken, een uitgave toevoegen, afrekenen en de ledenlijst openen in een venster boven de pagina.
 
 ## Een groep maken
 

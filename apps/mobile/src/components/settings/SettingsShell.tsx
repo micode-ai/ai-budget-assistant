@@ -1,8 +1,7 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { View, ScrollView } from 'react-native';
 import { useStyles, type Theme } from '@/theme';
 import { useAuthStore } from '@/stores/authStore';
-import { usePurchaseRequestStore } from '@/stores/purchaseRequestStore';
 import {
   SETTINGS_FORM_MAX_WIDTH,
   paneContentMaxWidth,
@@ -50,15 +49,6 @@ interface Props {
 export function SettingsShell({ selected, children }: Props) {
   const styles = useStyles(createStyles);
   const isAdmin = useAuthStore((s) => s.user?.isAdmin ?? false);
-  const pendingCount = usePurchaseRequestStore((s) => s.pendingCount);
-  const loadPendingCount = usePurchaseRequestStore((s) => s.loadPendingCount);
-
-  // The one row that carries live data. The hub loads the same count on mount;
-  // without it the desktop left pane would silently drop a badge the phone
-  // shows.
-  useEffect(() => {
-    loadPendingCount();
-  }, [loadPendingCount]);
 
   const pane = resolveSettingsPane(selected);
   // No selection is treated as a form: the profile card and logout button are
@@ -69,11 +59,7 @@ export function SettingsShell({ selected, children }: Props) {
     <View style={styles.root}>
       <ScrollView style={styles.pageScroll} contentContainerStyle={styles.pageContent}>
         <View style={styles.body}>
-          <SettingsNav
-            selectedKey={pane?.key}
-            isAdmin={isAdmin}
-            pendingPurchaseRequests={pendingCount}
-          />
+          <SettingsNav selectedKey={pane?.key} isAdmin={isAdmin} />
           <View style={styles.pane}>
             {/* Left-aligned, never centred: centred content inside a
                 left-aligned shell reads adrift. */}

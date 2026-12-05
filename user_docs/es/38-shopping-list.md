@@ -6,7 +6,7 @@ La Lista de la compra inteligente es una lista compartida para tu cuenta. A dife
 
 ## Dónde encontrarla
 
-Abre **Lista de la compra** desde los accesos rápidos de la pantalla de inicio, o ve a **Ajustes → Lista de la compra**. En una cuenta compartida, todos ven y editan la misma lista.
+Abre **Lista de la compra** desde los accesos rápidos de la pantalla de inicio, o abre la sección **Lista de la compra** de la pestaña **Plan**. En una cuenta compartida, todos ven y editan la misma lista.
 
 ## Crear y cambiar de lista
 

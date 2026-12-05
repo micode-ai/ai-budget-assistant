@@ -23,7 +23,9 @@ voting until the outbound half ships. (Found 2026-09-29 while fact-checking an a
   WhatsApp ids use `--` because UUIDs contain `-`)
 - Mobile: `apps/mobile/src/stores/purchaseRequestStore.ts`; `app/purchase-requests/index.tsx`
   (Active / Approved / History), `new.tsx` (also edit, via `?editId=`), `[id].tsx`; entry from the
-  Settings hub with a pending-count badge, and the `shopping_hub` quick action
+  Purchase requests section of the Plan tab (shared accounts only; a pending dot on its header, "+"
+  follows `canEdit`) and the `shopping_hub` quick action — the Settings row and badge left in ABA-931,
+  see [plan-tab](plan-tab.md)
 - Schema: `purchase_requests`, `purchase_request_votes`, `Account.purchaseApprovalRule`,
   `Expense.isPlanned`
 

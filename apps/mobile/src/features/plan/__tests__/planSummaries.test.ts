@@ -1,6 +1,9 @@
-import type { DebtSummary, InstallmentPlan, SavingsGoal, UserSubscription, WishlistItem } from '@budget/shared-types';
+import type {
+  DebtSummary, GroupSummary, InstallmentPlan, PurchaseRequest, SavingsGoal, ShoppingList, ShoppingListItem, UserSubscription, WishlistItem,
+} from '@budget/shared-types';
 import {
   debtDueDay, budgetsClosestToLimit, activeGoals, debtOverview, nextRenewals, wishlistPreview, closeOutEmphasised,
+  shoppingRows, planShoppingList, purchaseRequestRows, groupRows, planSectionAttention, hasPendingPurchaseRequests,
 } from '../planSummaries';
 
 const identity = (a: number) => a;
@@ -111,5 +114,137 @@ describe('closeOutEmphasised', () => {
   it('true on the last day of the month, false the day after (calendar month)', () => {
     expect(closeOutEmphasised(new Date(2026, 11, 31), 1)).toBe(true);
     expect(closeOutEmphasised(new Date(2027, 0, 1), 1)).toBe(false);
+  });
+});
+
+describe('shoppingRows', () => {
+  const item = (id: string, isChecked: boolean): ShoppingListItem =>
+    ({ id, rawLabel: `label-${id}`, canonicalName: null, isChecked } as unknown as ShoppingListItem);
+
+  // Catches: bought items shown as still to buy, or the list overflowing the section.
+  it('skips checked items, keeps list order and caps at 3', () => {
+    const rows = shoppingRows([item('a', true), item('b', false), item('c', false), item('d', true), item('e', false), item('f', false)]);
+    expect(rows).toEqual([
+      { id: 'b', name: 'label-b' },
+      { id: 'c', name: 'label-c' },
+      { id: 'e', name: 'label-e' },
+    ]);
+  });
+
+  it('nothing unchecked -> no rows', () => {
+    expect(shoppingRows([item('a', true)])).toEqual([]);
+  });
+});
+
+describe('planShoppingList', () => {
+  const list = (id: string, isDefault = false): ShoppingList =>
+    ({ id, isDefault, items: [{ id: `${id}-1`, rawLabel: 'milk', canonicalName: null, isChecked: false }] } as unknown as ShoppingList);
+
+  // Catches: Plan saying "empty" over B's non-empty list while the device-wide pointer still names A's list.
+  it('stale active list from another account -> falls back to the default list of this account', () => {
+    const lists = [list('b1'), list('b2', true)];
+    const resolved = planShoppingList(lists, 'a-list');
+    expect(resolved?.id).toBe('b2');
+    expect(shoppingRows(resolved?.items ?? [])).toEqual([{ id: 'b2-1', name: 'milk' }]);
+  });
+
+  it('no default -> first list; no pointer at all -> same fallback', () => {
+    expect(planShoppingList([list('b1'), list('b2')], 'a-list')?.id).toBe('b1');
+    expect(planShoppingList([list('b1'), list('b2', true)], null)?.id).toBe('b2');
+  });
+
+  it('active list belongs to this account -> it wins over the default', () => {
+    expect(planShoppingList([list('b1'), list('b2', true)], 'b1')?.id).toBe('b1');
+  });
+
+  it('no lists -> null', () => {
+    expect(planShoppingList([], 'a-list')).toBeNull();
+  });
+});
+
+describe('purchaseRequestRows', () => {
+  const pr = (id: string, over: Partial<PurchaseRequest>): PurchaseRequest =>
+    ({
+      id, title: `t-${id}`, amount: 10, currency: 'PLN', status: 'PENDING', createdByUserId: 'other',
+      createdAt: '2026-12-01T10:00:00Z', votes: [], ...over,
+    } as unknown as PurchaseRequest);
+
+  // Catches: decided requests listed as open, and the user's pending vote buried under others.
+  it('drops non-pending requests and puts the ones awaiting my vote first, newest first', () => {
+    const rows = purchaseRequestRows(
+      [
+        pr('approved', { status: 'APPROVED', createdAt: '2026-12-05T00:00:00Z' }),
+        pr('mine', { createdByUserId: 'me', createdAt: '2026-12-04T00:00:00Z' }),
+        pr('voted', { votes: [{ userId: 'me' } as never], createdAt: '2026-12-03T00:00:00Z' }),
+        pr('awaitOld', { createdAt: '2026-12-01T00:00:00Z' }),
+        pr('awaitNew', { createdAt: '2026-12-02T00:00:00Z' }),
+      ],
+      'me',
+      5,
+    );
+    expect(rows.map((r) => r.id)).toEqual(['awaitNew', 'awaitOld', 'mine', 'voted']);
+    expect(rows.map((r) => r.awaitingMyVote)).toEqual([true, true, false, false]);
+  });
+
+  it('caps at 3 by default', () => {
+    const many = ['a', 'b', 'c', 'd'].map((id) => pr(id, {}));
+    expect(purchaseRequestRows(many, 'me')).toHaveLength(3);
+  });
+
+  it('without a user id nothing is awaiting my vote', () => {
+    expect(purchaseRequestRows([pr('a', {})], null)[0].awaitingMyVote).toBe(false);
+  });
+});
+
+describe('groupRows', () => {
+  const g = (id: string, over: Partial<GroupSummary> = {}): GroupSummary =>
+    ({ id, name: `g-${id}`, emoji: null, currencyCode: 'EUR', status: 'active', memberCount: 2, myBalance: 5, ...over } as GroupSummary);
+
+  // Catches: the section listing every group instead of a short preview.
+  it('caps at 3 in store order, with my balance', () => {
+    const rows = groupRows([g('a'), g('b', { myBalance: -3 }), g('c'), g('d')]);
+    expect(rows.map((r) => r.id)).toEqual(['a', 'b', 'c']);
+    expect(rows[1]).toMatchObject({ name: 'g-b', balance: -3, currencyCode: 'EUR' });
+  });
+
+  it('leaves archived groups out', () => {
+    expect(groupRows([g('a', { status: 'archived' }), g('b')]).map((r) => r.id)).toEqual(['b']);
+  });
+});
+
+describe('hasPendingPurchaseRequests', () => {
+  const req = (id: string, status: PurchaseRequest['status']) => ({ id, status }) as PurchaseRequest;
+
+  it('is true when the list loaded for this account has a PENDING request', () => {
+    expect(hasPendingPurchaseRequests([req('a', 'APPROVED'), req('b', 'PENDING')], true)).toBe(true);
+  });
+
+  it('is false when the list loaded for this account has nothing pending', () => {
+    expect(hasPendingPurchaseRequests([req('a', 'APPROVED'), req('b', 'REJECTED'), req('c', 'PURCHASED')], true)).toBe(false);
+    expect(hasPendingPurchaseRequests([], true)).toBe(false);
+  });
+
+  it('is false until the list is loaded for the current account, whatever it holds', () => {
+    expect(hasPendingPurchaseRequests([req('a', 'PENDING')], false)).toBe(false);
+  });
+
+  it('ignores the store pendingCount: account B loaded with nothing pending shows no dot even if A left a count', () => {
+    // Store state after switching from shared account A (pendingCount 3) to B, whose list is empty.
+    const store = { pendingCount: 3, requests: [] as PurchaseRequest[], loadedAccountId: 'B' };
+    const pending = hasPendingPurchaseRequests(store.requests, store.loadedAccountId === 'B');
+    expect(pending).toBe(false);
+    expect(planSectionAttention('purchase-requests', { purchaseRequestsPending: pending })).toBe(false);
+  });
+});
+
+describe('planSectionAttention', () => {
+  it('marks purchase requests exactly when one is pending', () => {
+    expect(planSectionAttention('purchase-requests', { purchaseRequestsPending: false })).toBe(false);
+    expect(planSectionAttention('purchase-requests', { purchaseRequestsPending: true })).toBe(true);
+  });
+
+  it('never marks any other section', () => {
+    const ids = ['budgets', 'goals', 'debts', 'groups', 'subscriptions', 'wishlist', 'shopping', 'close-out'] as const;
+    for (const id of ids) expect(planSectionAttention(id, { purchaseRequestsPending: true })).toBe(false);
   });
 });

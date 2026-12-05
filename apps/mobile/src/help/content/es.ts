@@ -1866,7 +1866,7 @@ La funcion de Billetera te permite rastrear tus saldos reales en cada moneda com
 Accede a la Billetera desde:
 - **Panel** — toca **Ver todo** junto a la seccion de Saldos de la billetera
 - **Panel** — toca el boton de accion rapida **Transferencias** para acceso rapido a transferencias
-- **Ajustes** — ve a Billetera > **Saldos**
+- **Menú de la cuenta** — elige **Billetera**
 
 Para cada moneda, veras:
 
@@ -1889,7 +1889,7 @@ Una moneda aparece en la cartera por sí sola en cuanto registras dinero en ella
 
 Establece tu saldo inicial para cada moneda:
 
-1. Ve a **Ajustes** > **Billetera** > **Establecer saldo**
+1. Ve al menú de la cuenta > **Billetera** > **Establecer saldo**
 2. Selecciona la **Moneda** (USD, EUR, PLN, GBP, UAH, RUB o BYN)
 3. Introduce el **Importe** — tu saldo real actual en esa moneda
 4. Toca **Guardar**
@@ -1985,7 +1985,7 @@ Cambia dinero entre tus billeteras de diferentes monedas:
 
 ### Paso a paso
 
-1. Toca **Cambio** desde las acciones rapidas del Panel, o ve a **Ajustes** > **Billetera**
+1. Toca **Cambio** desde las acciones rapidas del Panel, o ve al menú de la cuenta > **Billetera**
 2. Selecciona la moneda de **Origen** (por ejemplo, USD) — toca una ficha de moneda para seleccionar
 3. Selecciona la moneda de **Destino** (por ejemplo, EUR) — toca una ficha de moneda para seleccionar
 4. Introduce el importe en el campo "Origen" o "Destino" — el otro se calcula automaticamente
@@ -2083,7 +2083,7 @@ Los saldos de la billetera se recalculan automaticamente tras editar o eliminar.
 
 Si el saldo de la billetera ya no coincide con el dinero que tienes de verdad — por pequeñas compras que no registraste —, no hace falta buscarlas:
 
-1. Abre **Ajustes** > **Billetera** y toca **Corregir** en la tarjeta de la divisa
+1. Abre el menú de la cuenta > **Billetera** y toca **Corregir** en la tarjeta de la divisa
 2. Escribe el **saldo real** — la app muestra la diferencia
 3. Toca **Guardar corrección**
 
@@ -2120,7 +2120,6 @@ Los ajustes están agrupados en secciones con título. Toca cualquier fila para 
 
 | Sección | Contenido |
 |---|---|
-| **Mis herramientas** | Billetera, Lista de la compra, Solicitudes de compra, Grupos |
 | **Cuenta** | Perfil, cuentas, tu plan, seguridad y cifrado |
 | **Personalizar** | Apariencia e idioma, widgets del panel y acciones rápidas, notificaciones, preferencias de IA |
 | **Captura y conexiones** | Importar transacciones, bots de chat, recibos por e-mail, aplicaciones conectadas |
@@ -4568,20 +4567,20 @@ Las solicitudes de compra permiten que cualquier miembro de la cuenta proponga u
 
 ## Crear una solicitud
 
-1. Ve a **Configuración → Solicitudes de compra**.
+1. Abre la pestaña **Plan** y ve a la sección **Solicitudes de compra** (solo en cuentas compartidas).
 2. Toca el botón **+**.
 3. Completa el título y el monto (obligatorios). Opcionalmente, agrega categoría, comerciante, descripción, foto y fecha límite.
 4. Toca **Enviar** — todos los demás miembros de la cuenta recibirán una notificación y podrán votar.
 
 ## Votar
 
-Abre la solicitud desde **Configuración → Solicitudes de compra** o desde la notificación push. Toca **Aprobar**, **Rechazar** o **Abstenerse**. Puedes cambiar tu voto en cualquier momento mientras la solicitud aún esté pendiente.
+Abre la solicitud desde **Plan → Solicitudes de compra** o desde la notificación push. Toca **Aprobar**, **Rechazar** o **Abstenerse**. Puedes cambiar tu voto en cualquier momento mientras la solicitud aún esté pendiente.
 
 Los miembros de Telegram y WhatsApp pueden votar directamente desde el mensaje del bot usando los botones en línea.
 
 ## Reglas de aprobación
 
-El propietario de la cuenta puede establecer la regla de aprobación en **Configuración → Solicitudes de compra → Regla de aprobación**:
+El propietario de la cuenta puede establecer la regla de aprobación en **Plan → Solicitudes de compra → Regla de aprobación**:
 
 - **Mayoría** (predeterminado) — más de la mitad de todos los miembros debe aprobar.
 - **Unánime** — cada miembro debe aprobar; un rechazo cierra la solicitud.
@@ -4878,7 +4877,7 @@ La Lista de la compra inteligente es una lista compartida para tu cuenta. A dife
 
 ## Dónde encontrarla
 
-Abre **Lista de la compra** desde los accesos rápidos de la pantalla de inicio, o ve a **Ajustes → Lista de la compra**. En una cuenta compartida, todos ven y editan la misma lista.
+Abre **Lista de la compra** desde los accesos rápidos de la pantalla de inicio, o abre la sección **Lista de la compra** de la pestaña **Plan**. En una cuenta compartida, todos ven y editan la misma lista.
 
 ## Crear y cambiar de lista
 
@@ -5420,7 +5419,7 @@ El dinero de los grupos se mantiene separado de tus propias finanzas: nada de un
 
 Toca **Grupos** en las acciones rápidas de la pantalla de inicio. Verás tus grupos y tu saldo en cada uno, además de **Nuevo grupo** y **Unirse con enlace**.
 
-En un ordenador (una ventana de navegador de más de unos 1000 píxeles) también encuentras **Grupos** en los enlaces rápidos a la derecha de la pantalla de inicio y en **Ajustes**. Tus grupos aparecen en una tabla, y crear un grupo, añadir un gasto, saldar cuentas y la lista de miembros se abren en una ventana sobre la página.
+En un ordenador (una ventana de navegador de más de unos 1000 píxeles) también encuentras **Grupos** en los enlaces rápidos a la derecha de la pantalla de inicio y en la sección **Grupos** de la pestaña **Plan**. Tus grupos aparecen en una tabla, y crear un grupo, añadir un gasto, saldar cuentas y la lista de miembros se abren en una ventana sobre la página.
 
 ## Crear un grupo
 

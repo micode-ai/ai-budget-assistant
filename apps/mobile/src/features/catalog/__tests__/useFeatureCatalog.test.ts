@@ -111,13 +111,13 @@ describe('buildSettingsSearchItems', () => {
   const t = (k: string) => `T:${k}`;
   it('maps hub rows to search items with their keywords key', () => {
     const items = buildSettingsSearchItems(PHONE_HUB_ROWS, t);
-    const wallet = items.find((i) => i.key === 'wallet');
-    expect(wallet).toEqual({
-      key: 'wallet',
-      label: 'T:settingsNav.wallet',
-      description: 'T:settingsNav.walletDesc',
-      keywords: 'T:settingsKeywords.wallet',
-      route: '/wallet',
+    const profile = items.find((i) => i.key === 'profile');
+    expect(profile).toEqual({
+      key: 'profile',
+      label: 'T:settingsNav.profile',
+      description: 'T:settingsNav.profileDesc',
+      keywords: 'T:settingsKeywords.profile',
+      route: '/settings/profile',
     });
     expect(items).toHaveLength(PHONE_HUB_ROWS.length);
   });

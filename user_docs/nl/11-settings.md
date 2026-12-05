@@ -10,7 +10,6 @@ Instellingen zijn gegroepeerd in gelabelde secties. Tik op een rij om het bijbeh
 
 | Sectie | Wat er in zit |
 |---|---|
-| **Mijn hulpmiddelen** | Portemonnee, Boodschappenlijst, Aankoopverzoeken, Groepen |
 | **Account** | Profiel, accounts, je abonnement, beveiliging en versleuteling |
 | **Personaliseren** | Weergave en taal, dashboardwidgets en snelle acties, meldingen, AI-voorkeuren |
 | **Invoer & koppelingen** | Transacties importeren, chatbots, bonnetjes per e-mail, gekoppelde apps |

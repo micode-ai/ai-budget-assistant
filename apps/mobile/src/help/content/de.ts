@@ -1866,7 +1866,7 @@ Die Geldborse-Funktion ermoglicht es dir, deine tatsachlichen Salden in jeder un
 Zugriff auf die Geldborse uber:
 - **Ubersicht** — tippe auf **Alle anzeigen** neben dem Geldborsensalden-Bereich
 - **Ubersicht** — tippe auf die Schnellaktion **Uberweisungen** fur schnellen Zugriff auf Uberweisungen
-- **Einstellungen** — gehe zu Geldborse > **Salden**
+- **Kontomenü** — wähle **Geldborse**
 
 Fur jede Wahrung siehst du:
 
@@ -1907,7 +1907,7 @@ Oben auf dem Geldborse-Bildschirm zeigt die Karte **Saldoverlauf**, wie sich dei
 
 Lege deinen Startsaldo fur jede Wahrung fest:
 
-1. Gehe zu **Einstellungen** > **Geldborse** > **Saldo festlegen**
+1. Gehe zum Kontomenü > **Geldborse** > **Saldo festlegen**
 2. Wahle die **Wahrung** (USD, EUR, PLN, GBP, UAH, RUB oder BYN)
 3. Gib den **Betrag** ein — deinen aktuellen realen Saldo in dieser Wahrung
 4. Tippe auf **Speichern**
@@ -1924,7 +1924,7 @@ Tausche Geld zwischen deinen Wahrungsgelborsen:
 
 ### Schritt fur Schritt
 
-1. Tippe auf **Umtausch** bei den Schnellaktionen der Ubersicht, oder gehe zu **Einstellungen** > **Geldborse**
+1. Tippe auf **Umtausch** bei den Schnellaktionen der Ubersicht, oder gehe zum Kontomenü > **Geldborse**
 2. Wahle die **Von**-Wahrung (z.B. USD) — tippe auf einen Wahrungschip zur Auswahl
 3. Wahle die **Nach**-Wahrung (z.B. EUR) — tippe auf einen Wahrungschip zur Auswahl
 4. Gib den Betrag im "Von"- oder "Nach"-Feld ein — das andere wird automatisch berechnet
@@ -2082,7 +2082,7 @@ In einem gemeinsamen Konto sehen alle Mitglieder die Überweisungen, die es ber�
 
 Wenn der Saldo der Geldbörse nicht mehr zu deinem echten Geld passt — wegen kleiner Käufe, die du nicht erfasst hast —, musst du sie nicht suchen:
 
-1. Öffne **Einstellungen** > **Geldbörse** und tippe auf der Währungskarte auf **Korrigieren**
+1. Öffne das Kontomenü > **Geldbörse** und tippe auf der Währungskarte auf **Korrigieren**
 2. Gib den **tatsächlichen Saldo** ein — die App zeigt die Differenz
 3. Tippe auf **Korrektur speichern**
 
@@ -2119,7 +2119,6 @@ Die Einstellungen sind in beschriftete Bereiche gegliedert. Tippe auf eine Zeile
 
 | Bereich | Inhalt |
 |---|---|
-| **Meine Werkzeuge** | Geldbörse, Einkaufsliste, Kaufanfragen, Gruppen |
 | **Konto** | Profil, Konten, dein Plan, Sicherheit und Verschlüsselung |
 | **Personalisieren** | Darstellung und Sprache, Dashboard-Widgets und Schnellaktionen, Benachrichtigungen, KI-Einstellungen |
 | **Erfassen & verbinden** | Transaktionen importieren, Chat-Bots, E-Mail-Belege, verbundene Apps |
@@ -4579,20 +4578,20 @@ Mit Kaufanfragen kann jedes Kontomitglied einen Kauf zur Gruppenfreigabe vorschl
 
 ## Anfrage erstellen
 
-1. Gehe zu **Einstellungen → Kaufanfragen**.
+1. Öffne den Tab **Plan** und gehe zum Abschnitt **Kaufanfragen** (nur bei gemeinsamen Konten).
 2. Tippe auf die Schaltfläche **+**.
 3. Fülle Titel und Betrag aus (erforderlich). Optional kannst du Kategorie, Händler, Beschreibung, Foto und Frist hinzufügen.
 4. Tippe auf **Senden** — alle anderen Kontomitglieder erhalten eine Benachrichtigung und können abstimmen.
 
 ## Abstimmen
 
-Öffne die Anfrage unter **Einstellungen → Kaufanfragen** oder über die Push-Benachrichtigung. Tippe auf **Genehmigen**, **Ablehnen** oder **Enthalten**. Du kannst deine Stimme jederzeit ändern, solange die Anfrage noch aussteht.
+Öffne die Anfrage unter **Plan → Kaufanfragen** oder über die Push-Benachrichtigung. Tippe auf **Genehmigen**, **Ablehnen** oder **Enthalten**. Du kannst deine Stimme jederzeit ändern, solange die Anfrage noch aussteht.
 
 Telegram- und WhatsApp-Mitglieder können direkt über die Inline-Schaltflächen in der Bot-Nachricht abstimmen.
 
 ## Genehmigungsregeln
 
-Der Kontoinhaber kann die Genehmigungsregel unter **Einstellungen → Kaufanfragen → Genehmigungsregel** festlegen:
+Der Kontoinhaber kann die Genehmigungsregel unter **Plan → Kaufanfragen → Genehmigungsregel** festlegen:
 
 - **Mehrheit** (Standard) — mehr als die Hälfte aller Mitglieder muss zustimmen.
 - **Einstimmig** — jedes Mitglied muss zustimmen; eine Ablehnung schließt die Anfrage.
@@ -4889,7 +4888,7 @@ Die Intelligente Einkaufsliste ist eine gemeinsame Liste für dein Konto. Anders
 
 ## Wo du sie findest
 
-Öffne **Einkaufsliste** über die Schnellaktionen auf dem Startbildschirm oder gehe zu **Einstellungen → Einkaufsliste**. Auf einem gemeinsamen Konto sehen und bearbeiten alle dieselbe Liste.
+Öffne **Einkaufsliste** über die Schnellaktionen auf dem Startbildschirm oder öffne den Abschnitt **Einkaufsliste** im Tab **Plan**. Auf einem gemeinsamen Konto sehen und bearbeiten alle dieselbe Liste.
 
 ## Listen erstellen und wechseln
 
@@ -5431,7 +5430,7 @@ Gruppengeld bleibt von deinen eigenen Finanzen getrennt: Nichts aus einer Gruppe
 
 Tippe in den Schnellaktionen auf dem Startbildschirm auf **Gruppen**. Du siehst deine Gruppen und deinen Saldo in jeder davon, dazu **Neue Gruppe** und **Per Link beitreten**.
 
-Am Computer (Browserfenster breiter als etwa 1000 Pixel) findest du **Gruppen** auch in den Schnell-Links rechts auf dem Startbildschirm und in den **Einstellungen**. Deine Gruppen erscheinen als Tabelle; eine Gruppe erstellen, eine Ausgabe hinzufügen, abrechnen und die Mitgliederliste öffnen sich in einem Fenster über der Seite.
+Am Computer (Browserfenster breiter als etwa 1000 Pixel) findest du **Gruppen** auch in den Schnell-Links rechts auf dem Startbildschirm und im Abschnitt **Gruppen** im Tab **Plan**. Deine Gruppen erscheinen als Tabelle; eine Gruppe erstellen, eine Ausgabe hinzufügen, abrechnen und die Mitgliederliste öffnen sich in einem Fenster über der Seite.
 
 ## Eine Gruppe erstellen
 

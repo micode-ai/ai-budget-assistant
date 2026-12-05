@@ -6,20 +6,20 @@ Les demandes d'achat permettent à n'importe quel membre du compte de proposer u
 
 ## Créer une demande
 
-1. Allez dans **Paramètres → Demandes d'achat**.
+1. Ouvrez l'onglet **Plan** et allez à la section **Demandes d'achat** (comptes partagés uniquement).
 2. Appuyez sur le bouton **+**.
 3. Remplissez le titre et le montant (obligatoires). Vous pouvez optionnellement ajouter une catégorie, un commerçant, une description, une photo et une date limite.
 4. Appuyez sur **Envoyer** — tous les autres membres du compte recevront une notification et pourront voter.
 
 ## Voter
 
-Ouvrez la demande depuis **Paramètres → Demandes d'achat** ou depuis la notification push. Appuyez sur **Approuver**, **Refuser** ou **S'abstenir**. Vous pouvez modifier votre vote à tout moment tant que la demande est en attente.
+Ouvrez la demande depuis **Plan → Demandes d'achat** ou depuis la notification push. Appuyez sur **Approuver**, **Refuser** ou **S'abstenir**. Vous pouvez modifier votre vote à tout moment tant que la demande est en attente.
 
 Les membres Telegram et WhatsApp peuvent voter directement depuis le message du bot en utilisant les boutons en ligne.
 
 ## Règles d'approbation
 
-Le propriétaire du compte peut définir la règle d'approbation sous **Paramètres → Demandes d'achat → Règle d'approbation** :
+Le propriétaire du compte peut définir la règle d'approbation sous **Plan → Demandes d'achat → Règle d'approbation** :
 
 - **Majorité** (par défaut) — plus de la moitié de tous les membres doit approuver.
 - **Unanime** — chaque membre doit approuver ; un refus ferme la demande.

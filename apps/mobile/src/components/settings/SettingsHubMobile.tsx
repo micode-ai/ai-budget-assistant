@@ -5,7 +5,6 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/stores/authStore';
-import { usePurchaseRequestStore } from '@/stores/purchaseRequestStore';
 import { useInboundReceiptStore } from '@/stores/inboundReceiptStore';
 import { useDeveloperAppsStore } from '@/stores/developerAppsStore';
 import { useSupportStore } from '@/stores/supportStore';
@@ -32,12 +31,6 @@ export function SettingsHubMobile() {
   const styles = useStyles(createStyles);
   const insets = useSafeAreaInsets();
   const { user } = useAuthStore();
-  const { pendingCount, loadPendingCount } = usePurchaseRequestStore();
-
-  useEffect(() => {
-    loadPendingCount();
-  }, [loadPendingCount]);
-
   // E-mail receipts (ABA-644): the row exists only while the server feature is on.
   const inboundMailOn = useInboundReceiptStore((s) => s.availability === 'available');
   useEffect(() => {
@@ -108,11 +101,6 @@ export function SettingsHubMobile() {
                     </View>
                     {row.key === 'support' && supportUnread && (
                       <View style={styles.dot} accessibilityLabel={t('support.unread')} />
-                    )}
-                    {row.key === 'purchaseRequests' && pendingCount > 0 && (
-                      <View style={styles.badge}>
-                        <Text style={styles.badgeText}>{pendingCount}</Text>
-                      </View>
                     )}
                     <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
                   </TouchableOpacity>
@@ -223,27 +211,11 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.divider,
     marginVertical: theme.spacing[2],
   },
-  badge: {
-    minWidth: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: theme.colors.primary,
-    justifyContent: 'center' as const,
-    alignItems: 'center' as const,
-    paddingHorizontal: theme.spacing[1],
-    marginRight: theme.spacing[1],
-  },
   dot: {
     width: 8,
     height: 8,
     borderRadius: 4,
     backgroundColor: theme.colors.primary,
     marginRight: theme.spacing[2],
-  },
-  badgeText: {
-    ...theme.textStyles.bodySm,
-    color: theme.colors.textInverse,
-    fontFamily: theme.fonts.semiBold,
-    fontSize: 11,
   },
 });

@@ -5025,6 +5025,9 @@ export default {
       debts: "Dívidas e prestações",
       subscriptions: "Subscrições",
       wishlist: "Lista de desejos",
+      groups: "Grupos",
+      shopping: "Lista de compras",
+      purchaseRequests: "Pedidos de compra",
       closeOut: "Fechar o mês",
       tools: "Ferramentas",
     },
@@ -5036,11 +5039,18 @@ export default {
       debts: "Registe uma dívida ou um plano de prestações",
       subscriptions: "Adicione uma subscrição para ver as renovações",
       wishlist: "Guarde algo que queira comprar mais tarde",
+      groups: "Divida despesas partilhadas com amigos",
+      shopping: "Anote o que precisa de comprar",
+      purchaseRequests: "Proponha uma compra para a família votar",
     },
     debts: {
       owedToYou: "Devem-lhe",
       youOwe: "Deve",
       next: "Próximo pagamento",
+    },
+    purchaseRequests: {
+      awaitingVote: "Aguarda o seu voto",
+      attention: "Pedidos à espera de decisão",
     },
     closeOut: {
       body: "Reveja o mês e prepare-se para o próximo",

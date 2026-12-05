@@ -1866,7 +1866,7 @@ Funkcja Portfel pozwala sledzic rzeczywiste salda w kazdej obslugiwanej walucie.
 Dostep do Portfela:
 - **Pulpit** — dotknij **Zobacz wszystko** obok sekcji Salda portfela
 - **Pulpit** — dotknij przycisk szybkiej akcji **Przelewy** dla szybkiego dostepu do przelewow
-- **Ustawienia** — przejdz do Portfel > **Salda**
+- **Menu konta** — wybierz **Portfel**
 
 Dla kazdej waluty zobaczysz:
 
@@ -1889,7 +1889,7 @@ Waluta pojawia się w portfelu sama, gdy tylko zapiszesz w niej pierwszą kwotę
 
 Ustaw saldo startowe dla kazdej waluty:
 
-1. Przejdz do **Ustawienia** > **Portfel** > **Ustaw saldo**
+1. Przejdz do menu konta > **Portfel** > **Ustaw saldo**
 2. Wybierz **Walute** (USD, EUR, PLN, GBP, UAH, RUB lub BYN)
 3. Wprowadz **Kwote** — Twoje obecne rzeczywiste saldo w tej walucie
 4. Dotknij **Zapisz**
@@ -1926,7 +1926,7 @@ Wymieniaj pieniadze miedzy swoimi portfelami walutowymi:
 
 ### Krok po kroku
 
-1. Dotknij **Kantor** z szybkich akcji na Pulpicie lub przejdz do **Ustawienia** > **Portfel**
+1. Dotknij **Kantor** z szybkich akcji na Pulpicie lub przejdz do menu konta > **Portfel**
 2. Wybierz walute **Z** (np. USD) — dotknij element waluty, aby wybrac
 3. Wybierz walute **Na** (np. EUR) — dotknij element waluty, aby wybrac
 4. Wprowadz kwote w polu "Z" lub "Na" — drugie pole oblicza sie automatycznie
@@ -1997,7 +1997,7 @@ Przelewaj pieniądze między swoimi kontami (np. z Biznesowego na Osobiste). Prz
 
 ### Krok po kroku
 
-1. Przejdź do **Ustawienia** > **Portfel** > **Przelew**
+1. Przejdź do menu konta > **Portfel** > **Przelew**
 2. Wybierz **Konto źródłowe** — konto, z którego wysyłasz środki. Każdy element konta pokazuje jego aktualne saldo
 3. Wybierz **Konto docelowe** — konto, na które trafiają środki
 4. Wybierz **Walutę** przelewu
@@ -2085,7 +2085,7 @@ Na koncie współdzielonym każdy członek widzi przelewy, które go dotyczą, n
 
 Jeśli saldo w portfelu rozjechało się z pieniędzmi, które naprawdę masz — przez drobne zakupy, których nie zapisałeś — nie musisz ich szukać:
 
-1. Otwórz **Ustawienia** > **Portfel** i stuknij **Popraw** na karcie waluty
+1. Otwórz menu konta > **Portfel** i stuknij **Popraw** na karcie waluty
 2. Wpisz **rzeczywiste saldo** — aplikacja pokaże różnicę
 3. Stuknij **Zapisz korektę**
 
@@ -2122,7 +2122,6 @@ Ustawienia są podzielone na opisane sekcje. Dotknij dowolnego wiersza, aby otwo
 
 | Sekcja | Zawartość |
 |---|---|
-| **Moje narzędzia** | Portfel, Lista zakupów, Wnioski o zakup, Grupy |
 | **Konto** | Profil, konta, twój plan, bezpieczeństwo i szyfrowanie |
 | **Personalizacja** | Wygląd i język, widżety pulpitu i szybkie akcje, powiadomienia, ustawienia AI |
 | **Wprowadzanie i połączenia** | Importuj transakcje, boty czatu, paragony z e-maila, połączone aplikacje |
@@ -4604,20 +4603,20 @@ Wnioski zakupowe pozwalają każdemu członkowi konta zaproponować zakup do gru
 
 ## Tworzenie wniosku
 
-1. Przejdź do **Ustawienia → Wnioski zakupowe**.
+1. Otwórz zakładkę **Plan** i przejdź do sekcji **Wnioski zakupowe** (tylko na kontach wspólnych).
 2. Dotknij przycisku **+**.
 3. Wypełnij tytuł i kwotę (wymagane). Opcjonalnie dodaj kategorię, sprzedawcę, opis, zdjęcie i termin.
 4. Dotknij **Wyślij** — wszyscy inni członkowie konta otrzymają powiadomienie i będą mogli głosować.
 
 ## Głosowanie
 
-Otwórz wniosek z **Ustawienia → Wnioski zakupowe** lub z powiadomienia push. Dotknij **Zatwierdź**, **Odrzuć** lub **Wstrzymaj się**. Możesz zmienić swój głos w dowolnym momencie, gdy wniosek jest jeszcze oczekujący.
+Otwórz wniosek z **Plan → Wnioski zakupowe** lub z powiadomienia push. Dotknij **Zatwierdź**, **Odrzuć** lub **Wstrzymaj się**. Możesz zmienić swój głos w dowolnym momencie, gdy wniosek jest jeszcze oczekujący.
 
 Członkowie Telegrama i WhatsApp mogą głosować bezpośrednio z wiadomości bota, używając przycisków.
 
 ## Reguły zatwierdzania
 
-Właściciel konta może ustawić regułę zatwierdzania w **Ustawienia → Wnioski zakupowe → Reguła zatwierdzania**:
+Właściciel konta może ustawić regułę zatwierdzania w **Plan → Wnioski zakupowe → Reguła zatwierdzania**:
 
 - **Większość** (domyślnie) — ponad połowa wszystkich członków musi zatwierdzić.
 - **Jednomyślność** — każdy członek musi zatwierdzić; jedno odrzucenie zamyka wniosek.
@@ -4914,7 +4913,7 @@ Inteligentna lista zakupów to wspólna lista dla Twojego konta. W odróżnieniu
 
 ## Gdzie ją znaleźć
 
-Otwórz **Listę zakupów** z szybkich akcji na ekranie głównym albo przejdź do **Ustawienia → Lista zakupów**. Na koncie wspólnym wszyscy widzą tę samą listę i mogą ją edytować.
+Otwórz **Listę zakupów** z szybkich akcji na ekranie głównym albo otwórz sekcję **Lista zakupów** na zakładce **Plan**. Na koncie wspólnym wszyscy widzą tę samą listę i mogą ją edytować.
 
 ## Tworzenie list i przełączanie między nimi
 
@@ -5456,7 +5455,7 @@ Pieniądze z grupy są oddzielone od Twoich własnych finansów: nic z grupy nie
 
 Dotknij **Grupy** w szybkich akcjach na ekranie głównym. Zobaczysz swoje grupy i swoje saldo w każdej z nich, a także **Nowa grupa** i **Dołącz z linku**.
 
-Na komputerze (okno przeglądarki szersze niż około 1000 pikseli) **Grupy** znajdziesz też w szybkich linkach po prawej stronie ekranu głównego oraz w **Ustawieniach**. Grupy są wyświetlane w tabeli, a tworzenie grupy, dodawanie wydatku, rozliczanie i lista członków otwierają się w oknie nad stroną.
+Na komputerze (okno przeglądarki szersze niż około 1000 pikseli) **Grupy** znajdziesz też w szybkich linkach po prawej stronie ekranu głównego oraz w sekcji **Grupy** na zakładce **Plan**. Grupy są wyświetlane w tabeli, a tworzenie grupy, dodawanie wydatku, rozliczanie i lista członków otwierają się w oknie nad stroną.
 
 ## Tworzenie grupy
 

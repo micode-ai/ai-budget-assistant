@@ -11,7 +11,7 @@ Funkcja Portfel pozwala sledzic rzeczywiste salda w kazdej obslugiwanej walucie.
 Dostep do Portfela:
 - **Pulpit** — dotknij **Zobacz wszystko** obok sekcji Salda portfela
 - **Pulpit** — dotknij przycisk szybkiej akcji **Przelewy** dla szybkiego dostepu do przelewow
-- **Ustawienia** — przejdz do Portfel > **Salda**
+- **Menu konta** — wybierz **Portfel**
 
 Dla kazdej waluty zobaczysz:
 
@@ -34,7 +34,7 @@ Waluta pojawia się w portfelu sama, gdy tylko zapiszesz w niej pierwszą kwotę
 
 Ustaw saldo startowe dla kazdej waluty:
 
-1. Przejdz do **Ustawienia** > **Portfel** > **Ustaw saldo**
+1. Przejdz do menu konta > **Portfel** > **Ustaw saldo**
 2. Wybierz **Walute** (USD, EUR, PLN, GBP, UAH, RUB lub BYN)
 3. Wprowadz **Kwote** — Twoje obecne rzeczywiste saldo w tej walucie
 4. Dotknij **Zapisz**
@@ -71,7 +71,7 @@ Wymieniaj pieniadze miedzy swoimi portfelami walutowymi:
 
 ### Krok po kroku
 
-1. Dotknij **Kantor** z szybkich akcji na Pulpicie lub przejdz do **Ustawienia** > **Portfel**
+1. Dotknij **Kantor** z szybkich akcji na Pulpicie lub przejdz do menu konta > **Portfel**
 2. Wybierz walute **Z** (np. USD) — dotknij element waluty, aby wybrac
 3. Wybierz walute **Na** (np. EUR) — dotknij element waluty, aby wybrac
 4. Wprowadz kwote w polu "Z" lub "Na" — drugie pole oblicza sie automatycznie
@@ -142,7 +142,7 @@ Przelewaj pieniądze między swoimi kontami (np. z Biznesowego na Osobiste). Prz
 
 ### Krok po kroku
 
-1. Przejdź do **Ustawienia** > **Portfel** > **Przelew**
+1. Przejdź do menu konta > **Portfel** > **Przelew**
 2. Wybierz **Konto źródłowe** — konto, z którego wysyłasz środki. Każdy element konta pokazuje jego aktualne saldo
 3. Wybierz **Konto docelowe** — konto, na które trafiają środki
 4. Wybierz **Walutę** przelewu
@@ -230,7 +230,7 @@ Na koncie współdzielonym każdy członek widzi przelewy, które go dotyczą, n
 
 Jeśli saldo w portfelu rozjechało się z pieniędzmi, które naprawdę masz — przez drobne zakupy, których nie zapisałeś — nie musisz ich szukać:
 
-1. Otwórz **Ustawienia** > **Portfel** i stuknij **Popraw** na karcie waluty
+1. Otwórz menu konta > **Portfel** i stuknij **Popraw** na karcie waluty
 2. Wpisz **rzeczywiste saldo** — aplikacja pokaże różnicę
 3. Stuknij **Zapisz korektę**
 

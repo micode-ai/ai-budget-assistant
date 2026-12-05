@@ -29,12 +29,6 @@ export interface PhoneHubRow {
 }
 
 export const PHONE_HUB_ROWS: readonly PhoneHubRow[] = [
-  // --- My tools ---
-  { key: 'wallet', group: 'tools', icon: 'wallet-outline', labelKey: 'settingsNav.wallet', descriptionKey: 'settingsNav.walletDesc', route: '/wallet' },
-  { key: 'shoppingList', group: 'tools', icon: 'basket-outline', labelKey: 'shoppingList.title', descriptionKey: 'shoppingList.settingsSubtitle', route: '/shopping-list' },
-  { key: 'purchaseRequests', group: 'tools', icon: 'cart-outline', labelKey: 'purchaseRequests.settingsTitle', descriptionKey: 'purchaseRequests.settingsSubtitle', route: '/purchase-requests' },
-  { key: 'groups', group: 'tools', icon: 'people-circle-outline', labelKey: 'groups.title', descriptionKey: 'groups.settingsSubtitle', route: '/groups' },
-
   // --- Account ---
   { key: 'profile', group: 'account', icon: 'person-outline', labelKey: 'settingsNav.profile', descriptionKey: 'settingsNav.profileDesc', route: '/settings/profile' },
   // Until this row existed, the accounts screen (and the financial month setting) was reachable

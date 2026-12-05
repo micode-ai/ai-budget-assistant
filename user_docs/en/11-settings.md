@@ -10,7 +10,6 @@ Settings are grouped into labelled sections. Tap any row to open its screen:
 
 | Section | What's inside |
 |---|---|
-| **My tools** | Wallet, Shopping list, Purchase requests, Groups |
 | **Account** | Profile, accounts, your plan, security and encryption |
 | **Personalise** | Appearance and language, dashboard widgets and quick actions, notifications, AI preferences |
 | **Capture & connect** | Bank import, chat bots, e-mail receipts, connected apps |

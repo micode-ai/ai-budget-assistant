@@ -1882,7 +1882,7 @@ A funcionalidade Carteira permite acompanhar os seus saldos reais em cada moeda 
 Aceda à Carteira a partir de:
 - **Painel** — toque em **Ver tudo** ao lado da secção Saldos da carteira
 - **Painel** — toque no botão de ação rápida **Transferências** para aceder rapidamente às transferências
-- **Definições** — vá a Carteira > **Saldos**
+- **Menu da conta** — escolha **Carteira**
 
 Para cada moeda, verá:
 
@@ -1921,7 +1921,7 @@ No topo do ecrã Carteira, o cartão **Histórico do saldo** mostra, num gráfic
 
 Defina o saldo de partida de cada moeda:
 
-1. Vá a **Definições** > **Carteira** > **Definir saldo**
+1. Vá ao menu da conta > **Carteira** > **Definir saldo**
 2. Selecione a **Moeda** (USD, EUR, PLN, GBP, UAH, RUB ou BYN)
 3. Introduza o **Montante** — o seu saldo real atual nessa moeda
 4. Toque em **Guardar**
@@ -1938,7 +1938,7 @@ Faça câmbios entre as carteiras das suas moedas:
 
 ### Passo a passo
 
-1. Toque em **Câmbio** nas ações rápidas do Painel, ou vá a **Definições** > **Carteira**
+1. Toque em **Câmbio** nas ações rápidas do Painel, ou vá ao menu da conta > **Carteira**
 2. Selecione a moeda **De** (por exemplo, USD) — toque num botão de moeda para a selecionar
 3. Selecione a moeda **Para** (por exemplo, EUR) — toque num botão de moeda para a selecionar
 4. Introduza o montante no campo «De» ou no campo «Para» — o outro é calculado automaticamente
@@ -2009,7 +2009,7 @@ As transferências entre contas permitem mover dinheiro entre contas diferentes 
 
 ### Passo a passo
 
-1. Vá a **Definições** > **Carteira** > **Transferência**
+1. Vá ao menu da conta > **Carteira** > **Transferência**
 2. Selecione **Da conta** (a conta de origem) — cada botão de conta mostra o saldo atual
 3. Selecione **Para a conta** (a conta de destino)
 4. Escolha a **Moeda**
@@ -2097,7 +2097,7 @@ Numa conta partilhada, todos os membros veem as transferências que envolvem ess
 
 Se a carteira deixou de corresponder ao dinheiro que realmente tem — pequenas compras que nunca registou —, não precisa de as procurar:
 
-1. Vá a **Definições** > **Carteira** e toque em **Corrigir** no cartão da moeda
+1. Vá ao menu da conta > **Carteira** e toque em **Corrigir** no cartão da moeda
 2. Escreva o **saldo real** — a aplicação mostra a diferença
 3. Toque em **Guardar correção**
 
@@ -2134,7 +2134,6 @@ As Definições estão agrupadas em secções com título. Toque numa linha para
 
 | Secção | O que contém |
 |---|---|
-| **As minhas ferramentas** | Carteira, Lista de compras, Pedidos de compra, Grupos |
 | **Conta** | Perfil, contas, o seu plano, segurança e encriptação |
 | **Personalizar** | Aspeto e idioma, widgets do Painel e ações rápidas, notificações, preferências de IA |
 | **Registo e ligações** | Importar transações, bots de chat, talões por e-mail, aplicações ligadas |
@@ -4681,20 +4680,20 @@ Os pedidos de compra permitem que qualquer membro da conta proponha uma compra p
 
 ## Criar um pedido
 
-1. Aceda a **Definições → Pedidos de compra**.
+1. Abra o separador **Plano** e aceda à secção **Pedidos de compra** (apenas em contas partilhadas).
 2. Toque no botão **+**.
 3. Preencha o título e o valor (obrigatórios). Opcionalmente, adicione uma categoria, um comerciante, uma descrição, uma fotografia e um prazo.
 4. Toque em **Guardar** — todos os outros membros da conta recebem uma notificação e podem votar.
 
 ## Votação
 
-Abra o pedido a partir de **Definições → Pedidos de compra** ou da notificação push. Toque em **Aprovar**, **Rejeitar** ou **Abster-se**. Pode alterar o seu voto a qualquer momento enquanto o pedido estiver pendente.
+Abra o pedido a partir de **Plano → Pedidos de compra** ou da notificação push. Toque em **Aprovar**, **Rejeitar** ou **Abster-se**. Pode alterar o seu voto a qualquer momento enquanto o pedido estiver pendente.
 
 Os membros no Telegram e no WhatsApp podem votar diretamente na mensagem do bot, através dos botões integrados.
 
 ## Regras de aprovação
 
-O proprietário da conta pode definir a regra de aprovação em **Definições → Pedidos de compra → Regra de aprovação**:
+O proprietário da conta pode definir a regra de aprovação em **Plano → Pedidos de compra → Regra de aprovação**:
 
 - **Maioria dos votos** (predefinição) — mais de metade de todos os membros tem de aprovar.
 - **Todos têm de concordar** — todos os membros têm de aprovar; uma única rejeição encerra o pedido.
@@ -4993,7 +4992,7 @@ A Lista de compras inteligente é uma lista de verificação partilhada da sua c
 
 ## Onde a encontrar
 
-Abra a **Lista de compras** a partir das ações rápidas do ecrã inicial, ou aceda a **Definições → Lista de compras**. Numa conta partilhada, todos veem e editam a mesma lista.
+Abra a **Lista de compras** a partir das ações rápidas do ecrã inicial, ou abra a secção **Lista de compras** no separador **Plano**. Numa conta partilhada, todos veem e editam a mesma lista.
 
 ## Criar e mudar de lista
 
@@ -5535,7 +5534,7 @@ O dinheiro do grupo fica separado das suas finanças: nada do que está num grup
 
 Toque em **Grupos** nas ações rápidas do ecrã inicial. Verá os seus grupos e o seu saldo em cada um, além de **Novo grupo** e **Entrar com link**.
 
-Num computador (uma janela do navegador com mais de cerca de 1000 píxeis de largura), **Grupos** aparece também nos atalhos à direita do ecrã inicial e em **Definições**. Os grupos são apresentados numa tabela, e criar um grupo, adicionar uma despesa, acertar contas e a lista de membros abrem numa janela sobre a página.
+Num computador (uma janela do navegador com mais de cerca de 1000 píxeis de largura), **Grupos** aparece também nos atalhos à direita do ecrã inicial e na secção **Grupos** do separador **Plano**. Os grupos são apresentados numa tabela, e criar um grupo, adicionar uma despesa, acertar contas e a lista de membros abrem numa janela sobre a página.
 
 ## Criar um grupo
 

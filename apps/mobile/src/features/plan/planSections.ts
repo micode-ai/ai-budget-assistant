@@ -1,11 +1,34 @@
 import type { FeatureEntry } from '@/features/catalog/featureRegistry';
-import { ALL_BUDGETS_ROUTE, WISHLIST_ADD_ROUTE } from './planRoutes';
+import { ALL_BUDGETS_ROUTE, SHOPPING_ADD_ROUTE, WISHLIST_ADD_ROUTE } from './planRoutes';
 
-export type PlanSectionId = 'budgets' | 'goals' | 'debts' | 'subscriptions' | 'wishlist' | 'close-out';
+export type PlanSectionId =
+  | 'budgets'
+  | 'goals'
+  | 'debts'
+  | 'groups'
+  | 'subscriptions'
+  | 'wishlist'
+  | 'shopping'
+  | 'purchase-requests'
+  | 'close-out';
 
-const SECTION_ORDER: readonly PlanSectionId[] = ['budgets', 'goals', 'debts', 'subscriptions', 'wishlist', 'close-out'];
+export const SECTION_ORDER: readonly PlanSectionId[] = [
+  'budgets',
+  'goals',
+  'debts',
+  'groups',
+  'subscriptions',
+  'wishlist',
+  'shopping',
+  'purchase-requests',
+  'close-out',
+];
 
-/** Which Plan section a registry entry feeds. Unlisted `plan` entries are tools. */
+/**
+ * Which Plan section a registry entry feeds. Unlisted `plan` entries are tools. Shopping list,
+ * purchase requests and groups stay in their own catalog groups (prices, together) but still feed
+ * a section here — the catalog's visibility conditions decide whether the section exists.
+ */
 export const PLAN_SECTION_OF: Readonly<Record<string, PlanSectionId>> = {
   budgets: 'budgets',
   goals: 'goals',
@@ -14,6 +37,9 @@ export const PLAN_SECTION_OF: Readonly<Record<string, PlanSectionId>> = {
   subscriptions: 'subscriptions',
   wishlist: 'wishlist',
   'close-out': 'close-out',
+  'shared-groups': 'groups',
+  'shopping-list': 'shopping',
+  'purchase-requests': 'purchase-requests',
 };
 
 /**
@@ -24,19 +50,25 @@ export const PLAN_SECTION_ACTIONS: Readonly<Record<PlanSectionId, { add?: string
   budgets: { add: '/budget/new', seeAll: ALL_BUDGETS_ROUTE },
   goals: { add: '/goals/new', seeAll: '/goals' },
   debts: { add: '/expense/new?isDebt=true', seeAll: '/debts' },
+  groups: { add: '/groups/new', seeAll: '/groups' },
   subscriptions: { add: '/subscriptions/new', seeAll: '/subscriptions' },
   wishlist: { add: WISHLIST_ADD_ROUTE, seeAll: '/wishlist' },
+  shopping: { add: SHOPPING_ADD_ROUTE, seeAll: '/shopping-list' },
+  'purchase-requests': { add: '/purchase-requests/new', seeAll: '/purchase-requests' },
   'close-out': { seeAll: '/close-out' },
 };
 
+/**
+ * A visible entry listed in `PLAN_SECTION_OF` creates its section whatever its catalog group; only
+ * `plan` entries without a section become tools.
+ */
 export function buildPlan(visible: FeatureEntry[]): { sections: PlanSectionId[]; tools: FeatureEntry[] } {
-  const plan = visible.filter((e) => e.group === 'plan');
   const present = new Set<PlanSectionId>();
   const tools: FeatureEntry[] = [];
-  for (const entry of plan) {
+  for (const entry of visible) {
     const section = PLAN_SECTION_OF[entry.id];
     if (section) present.add(section);
-    else tools.push(entry);
+    else if (entry.group === 'plan') tools.push(entry);
   }
   return { sections: SECTION_ORDER.filter((s) => present.has(s)), tools };
 }

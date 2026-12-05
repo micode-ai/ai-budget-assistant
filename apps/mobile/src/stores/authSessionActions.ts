@@ -27,6 +27,8 @@ import { useMerchantRulesStore } from './merchantRulesStore';
 import { useShareIntakeStore } from './shareIntakeStore';
 import { useShoppingListTemplateStore } from './shoppingListTemplateStore';
 import { useGroupStore } from './groupStore';
+import { useShoppingListStore } from './shoppingListStore';
+import { usePurchaseRequestStore } from './purchaseRequestStore';
 import { useGroupBudgetStore } from './groupBudgetStore';
 import { useInboundReceiptStore } from './inboundReceiptStore';
 import { useTransactionCommentStore } from './transactionCommentStore';
@@ -727,6 +729,10 @@ export async function logoutAction(set: AuthStoreSet): Promise<void> {
     useShareIntakeStore.getState().reset();
     useShoppingListTemplateStore.getState().reset();
     useGroupStore.getState().reset();
+    // Shopping lists and purchase requests carry a loaded-for-account stamp the Plan tab trusts;
+    // like the lists themselves, neither may survive into the next user's session.
+    useShoppingListStore.getState().reset();
+    usePurchaseRequestStore.getState().reset();
     useGroupBudgetStore.getState().reset();
     // E-mail receipts (ABA-644): the address, the pending items and the feature gate are
     // per user - the next person to sign in must not see another's inbox.

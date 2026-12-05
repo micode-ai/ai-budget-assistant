@@ -13,6 +13,9 @@ import { useIncomeStore } from '@/stores/incomeStore';
 import { useInstallmentStore } from '@/stores/installmentStore';
 import { useUserSubscriptionStore } from '@/stores/userSubscriptionStore';
 import { useWishlistStore } from '@/stores/wishlistStore';
+import { useGroupStore } from '@/stores/groupStore';
+import { useShoppingListStore } from '@/stores/shoppingListStore';
+import { usePurchaseRequestStore } from '@/stores/purchaseRequestStore';
 import { useFinancialMonth } from '@/hooks/useFinancialMonth';
 import { pullStampForAccount } from '@/features/dashboard/dataReadiness';
 import { useFeatureContext } from '@/features/catalog/useFeatureContext';
@@ -30,9 +33,16 @@ import {
   budgetsClosestToLimit,
   closeOutEmphasised,
   debtOverview,
+  groupRows,
+  hasPendingPurchaseRequests,
   nextRenewals,
+  planShoppingList,
+  purchaseRequestRows,
+  shoppingRows,
   wishlistPreview,
   type DebtOverview,
+  type GroupRow,
+  type PurchaseRequestRow,
 } from './planSummaries';
 import { usePlanData } from './usePlanData';
 
@@ -80,6 +90,17 @@ export interface PlanScreenData {
   debts: PlanDebts;
   subscriptions: UserSubscription[];
   wishlist: WishlistItem[];
+  /** The active shopping list's first unchecked items. */
+  shopping: { id: string; name: string }[];
+  /** Pending requests, the ones awaiting my vote first. */
+  purchaseRequests: PurchaseRequestRow[];
+  /** Up to three active groups with my balance. */
+  groups: GroupRow[];
+  /**
+   * This account's own loaded request list has a pending request (`hasPendingPurchaseRequests`).
+   * Drives the purchase-requests header dot; false until the list is stamped for this account.
+   */
+  purchaseRequestsPending: boolean;
   closeOutNow: boolean;
 }
 
@@ -182,6 +203,27 @@ export function usePlanScreenData(): PlanScreenData {
   const wishlistLoaded = useWishlistStore((s) => s.loaded && s.accountId === currentAccountId && currentAccountId !== null);
   const wishlistError = useWishlistStore((s) => s.error !== null);
 
+  // Shopping list (account-scoped; its stamp is the account whose lists it holds)
+  const shoppingLists = useShoppingListStore((s) => s.lists);
+  const shoppingActiveListId = useShoppingListStore((s) => s.activeListId);
+  const shoppingLoading = useShoppingListStore((s) => s.isLoading);
+  const shoppingLoaded = useShoppingListStore((s) => s.loadedAccountId === currentAccountId && currentAccountId !== null);
+  const shoppingError = useShoppingListStore((s) => s.error !== null);
+
+  // Purchase requests (shared accounts; no error flag — a settled attempt without a stamp is a failure)
+  const requestList = usePurchaseRequestStore((s) => s.requests);
+  const requestsLoading = usePurchaseRequestStore((s) => s.isLoading);
+  const requestsLoaded = usePurchaseRequestStore(
+    (s) => s.loadedAccountId === currentAccountId && currentAccountId !== null,
+  );
+  const userId = useAuthStore((s) => s.user?.id ?? null);
+
+  // Groups (not account-scoped: loaded for the signed-in user)
+  const groupList = useGroupStore((s) => s.groups);
+  const groupsLoading = useGroupStore((s) => s.isLoading);
+  const groupsLoaded = useGroupStore((s) => userId !== null && s.loadedForUserId === userId);
+  const groupsError = useGroupStore((s) => s.error !== null);
+
   const { anchorDay } = useFinancialMonth();
   // Re-render when a load times out (the marks are module state).
   useSyncExternalStore(subscribePlanTimeouts, getPlanTimeoutsVersion, getPlanTimeoutsVersion);
@@ -200,6 +242,8 @@ export function usePlanScreenData(): PlanScreenData {
   // the load during this visit (each load clears the previous error when it starts).
   const debtsFailed = debtsError && attempted('debts');
   const wishlistFailed = wishlistError && attempted('wishlist');
+  const shoppingFailed = shoppingError && attempted('shopping');
+  const groupsFailed = groupsError && attempted('groups');
 
   // Budgets: closest to their limit first.
   const visibleBudgets = budgetList.filter((b) => !b.isDeleted && b.accountId === currentAccountId);
@@ -272,6 +316,34 @@ export function usePlanScreenData(): PlanScreenData {
     timedOut: timedOut('wishlist'),
   });
 
+  // Not the store's `items`: those follow the device-wide active pointer, stale after a switch.
+  const shopping = shoppingLoaded ? shoppingRows(planShoppingList(shoppingLists, shoppingActiveListId)?.items ?? []) : [];
+  const shoppingOutcome = storeOutcome({
+    loaded: shoppingLoaded,
+    loading: shoppingLoading,
+    failed: shoppingFailed,
+    attempted: attempted('shopping'),
+    timedOut: timedOut('shopping'),
+  });
+
+  const purchaseRequests = requestsLoaded ? purchaseRequestRows(requestList, userId) : [];
+  const requestsOutcome = storeOutcome({
+    loaded: requestsLoaded,
+    loading: requestsLoading,
+    failed: false,
+    attempted: attempted('purchaseRequests'),
+    timedOut: timedOut('purchaseRequests'),
+  });
+
+  const groups = groupsLoaded ? groupRows(groupList) : [];
+  const groupsOutcome = storeOutcome({
+    loaded: groupsLoaded,
+    loading: groupsLoading,
+    failed: groupsFailed,
+    attempted: attempted('groups'),
+    timedOut: timedOut('groups'),
+  });
+
   const state: Record<PlanSectionId, SectionState> = {
     budgets: sectionState({ ...budgetsOutcome, count: budgets.length }),
     goals: sectionState({ ...goalsOutcome, count: goals.length }),
@@ -283,6 +355,9 @@ export function usePlanScreenData(): PlanScreenData {
     }),
     subscriptions: sectionState({ ...subsOutcome, count: subscriptions.length }),
     wishlist: sectionState({ ...wishlistOutcome, count: wishlist.length }),
+    groups: sectionState({ ...groupsOutcome, count: groups.length }),
+    shopping: sectionState({ ...shoppingOutcome, count: shopping.length }),
+    'purchase-requests': sectionState({ ...requestsOutcome, count: purchaseRequests.length }),
     'close-out': 'rows',
   };
 
@@ -303,6 +378,10 @@ export function usePlanScreenData(): PlanScreenData {
     },
     subscriptions,
     wishlist,
+    shopping,
+    purchaseRequests,
+    groups,
+    purchaseRequestsPending: hasPendingPurchaseRequests(requestList, requestsLoaded),
     closeOutNow: closeOutEmphasised(today, anchorDay),
   };
 }

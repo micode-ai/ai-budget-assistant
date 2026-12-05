@@ -98,10 +98,6 @@ export type SettingsPaneKey = (typeof SETTINGS_PANE_KEYS)[number];
  * them is a control panel, so none is ever hosted in the right pane.
  */
 export type SettingsLinkKey =
-  | 'wallet'
-  | 'shoppingList'
-  | 'purchaseRequests'
-  | 'groups'
   | 'import'
   | 'subscription'
   | 'help'
@@ -167,16 +163,12 @@ export interface SettingsLinkEntry extends SettingsEntryBase {
 export type SettingsEntry = SettingsPaneEntry | SettingsLinkEntry;
 
 /**
- * The three rows that have no other entry point anywhere in the app: none of
- * them has a top-bar tab, so the settings left pane is the only way to reach
- * them. They may not be dropped, and by the rule above they may not become
- * panes either. (Subscriptions left settings: the Plan tab is its home.)
+ * Routes whose only entry point used to be a settings row. Empty since the tools left Settings:
+ * Wallet is in the account menu, the Plan tab hosts Shopping list, Purchase requests and Groups,
+ * and Subscriptions lives on the Plan tab. Kept (with its test) so a future settings-only route
+ * has an explicit place to be declared.
  */
-export const ENTRY_POINT_ONLY_ROUTES: readonly string[] = [
-  '/wallet',
-  '/shopping-list',
-  '/purchase-requests',
-];
+export const ENTRY_POINT_ONLY_ROUTES: readonly string[] = [];
 
 /**
  * Declared in drawing order: the shell draws `groupInOrder(SETTINGS_ENTRIES)`, so groups follow
@@ -185,15 +177,6 @@ export const ENTRY_POINT_ONLY_ROUTES: readonly string[] = [
  * place the day its screen is extracted.
  */
 export const SETTINGS_ENTRIES: readonly SettingsEntry[] = [
-  // --- My tools: places you work. Links, permanently: they are in settings only because a
-  //     phone has no room for more tabs. ---
-  { kind: 'link', key: 'wallet', labelKey: 'settingsNav.wallet', route: '/wallet', group: 'tools' },
-  { kind: 'link', key: 'shoppingList', labelKey: 'shoppingList.title', route: '/shopping-list', group: 'tools' },
-  { kind: 'link', key: 'purchaseRequests', labelKey: 'purchaseRequests.settingsTitle', route: '/purchase-requests', group: 'tools' },
-  // Shared expense groups (ABA-646). A permanent door for a user who hid the
-  // `groups` quick action; groups are not account-scoped, so no account gating.
-  { kind: 'link', key: 'groups', labelKey: 'groups.title', route: '/groups', group: 'tools' },
-
   // --- Account ---
   { kind: 'pane', key: 'profile', labelKey: 'settingsNav.profile', route: '/settings/profile', width: 'form', group: 'account' },
   // Extracted from outside `app/settings/`, like `tags`/`projects` below, but identity-adjacent

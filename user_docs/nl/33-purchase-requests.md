@@ -6,20 +6,20 @@ Met aankoopverzoeken kan elk accountlid een aankoop voorstellen voor groepsgoedk
 
 ## Een verzoek aanmaken
 
-1. Ga naar **Instellingen → Aankoopverzoeken**.
+1. Open het tabblad **Plan** en ga naar de sectie **Aankoopverzoeken** (alleen op gedeelde accounts).
 2. Tik op de **+** knop.
 3. Vul de titel en het bedrag in (verplicht). Voeg optioneel een categorie, handelaar, beschrijving, foto en deadline toe.
 4. Tik op **Verzenden** — alle andere accountleden ontvangen een melding en kunnen stemmen.
 
 ## Stemmen
 
-Open het verzoek via **Instellingen → Aankoopverzoeken** of via de pushmelding. Tik op **Goedkeuren**, **Afwijzen** of **Onthouden**. Je kunt je stem op elk moment wijzigen zolang het verzoek nog in behandeling is.
+Open het verzoek via **Plan → Aankoopverzoeken** of via de pushmelding. Tik op **Goedkeuren**, **Afwijzen** of **Onthouden**. Je kunt je stem op elk moment wijzigen zolang het verzoek nog in behandeling is.
 
 Telegram- en WhatsApp-leden kunnen direct vanuit het botbericht stemmen via de inlineknopppen.
 
 ## Goedkeuringsregels
 
-De accounteigenaar kan de goedkeuringsregel instellen via **Instellingen → Aankoopverzoeken → Goedkeuringsregel**:
+De accounteigenaar kan de goedkeuringsregel instellen via **Plan → Aankoopverzoeken → Goedkeuringsregel**:
 
 - **Meerderheid** (standaard) — meer dan de helft van alle leden moet goedkeuren.
 - **Unaniem** — elk lid moet goedkeuren; één afwijzing sluit het verzoek.

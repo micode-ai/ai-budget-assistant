@@ -11,7 +11,7 @@ Met de Portemonnee-functie kun je je werkelijke saldo's in elke ondersteunde val
 Open de Portemonnee via:
 - **Dashboard** — tik op **Alles bekijken** naast het gedeelte Portemonnee-saldo's
 - **Dashboard** — tik op de snelactieknop **Overboekingen** voor snelle toegang tot overboekingen
-- **Instellingen** — ga naar Portemonnee > **Saldo's**
+- **Accountmenu** — kies **Portemonnee**
 
 Voor elke valuta zie je:
 
@@ -50,7 +50,7 @@ Bovenaan het Portemonnee-scherm toont de kaart **Saldogeschiedenis** hoe je tota
 
 Stel je startsaldo voor elke valuta in:
 
-1. Ga naar **Instellingen** > **Portemonnee** > **Saldo instellen**
+1. Ga naar het accountmenu > **Portemonnee** > **Saldo instellen**
 2. Selecteer de **Valuta** (USD, EUR, PLN, GBP, UAH, RUB of BYN)
 3. Voer het **Bedrag** in — je huidige echte saldo in die valuta
 4. Tik op **Opslaan**
@@ -67,7 +67,7 @@ Wissel geld tussen je valutaportemonnees:
 
 ### Stap voor stap
 
-1. Tik op **Wisselen** in de snelacties van het Dashboard, of ga naar **Instellingen** > **Portemonnee**
+1. Tik op **Wisselen** in de snelacties van het Dashboard, of ga naar het accountmenu > **Portemonnee**
 2. Selecteer de valuta **Van** (bijv. USD) — tik op een valutachip om te selecteren
 3. Selecteer de valuta **Naar** (bijv. EUR) — tik op een valutachip om te selecteren
 4. Voer het bedrag in het veld "Van" of "Naar" in — het andere wordt automatisch berekend
@@ -138,7 +138,7 @@ Met accountoverboekingen kun je geld tussen verschillende accounts verplaatsen �
 
 ### Stap voor stap
 
-1. Ga naar **Instellingen** > **Portemonnee** > **Overboeking**
+1. Ga naar het accountmenu > **Portemonnee** > **Overboeking**
 2. Selecteer het **Van account** (het bronaccount) — elke accountchip toont het huidige saldo
 3. Selecteer het **Naar account** (het doelaccount)
 4. Kies de **Valuta**
@@ -226,7 +226,7 @@ In een gedeeld account zien alle leden de overboekingen die het raken, wie ze oo
 
 Als het saldo in je portemonnee niet meer klopt met het geld dat je echt hebt — door kleine aankopen die je niet hebt vastgelegd — hoef je ze niet te zoeken:
 
-1. Open **Instellingen** > **Portemonnee** en tik op **Corrigeren** op de valutakaart
+1. Open het accountmenu > **Portemonnee** en tik op **Corrigeren** op de valutakaart
 2. Vul het **werkelijke saldo** in — de app toont het verschil
 3. Tik op **Correctie opslaan**
 

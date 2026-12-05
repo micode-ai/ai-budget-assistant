@@ -6,7 +6,7 @@ Die Intelligente Einkaufsliste ist eine gemeinsame Liste für dein Konto. Anders
 
 ## Wo du sie findest
 
-Öffne **Einkaufsliste** über die Schnellaktionen auf dem Startbildschirm oder gehe zu **Einstellungen → Einkaufsliste**. Auf einem gemeinsamen Konto sehen und bearbeiten alle dieselbe Liste.
+Öffne **Einkaufsliste** über die Schnellaktionen auf dem Startbildschirm oder öffne den Abschnitt **Einkaufsliste** im Tab **Plan**. Auf einem gemeinsamen Konto sehen und bearbeiten alle dieselbe Liste.
 
 ## Listen erstellen und wechseln
 

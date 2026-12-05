@@ -15,6 +15,8 @@ How many features exist is whatever `FEATURE_REGISTRY` holds — never restate i
 
 ## Entry points
 
+- Wallet, shopping list, purchase requests and groups no longer have a Settings row (ABA-931): the
+  catalog tiles remain, and their doors are the Plan tab and the account menu ([plan-tab](plan-tab.md)).
 - `apps/mobile/src/features/catalog/featureRegistry.ts` — `FEATURE_REGISTRY`, the single source:
   id, group, icon, route, `visitRoutes`, `usedWhen` probe, `tier`, `since`, `when` conditions
 - `apps/mobile/src/features/catalog/featureConditions.ts` — `isFeatureVisible` / `visibleFeatures`

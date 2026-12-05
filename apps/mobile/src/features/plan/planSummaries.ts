@@ -1,6 +1,17 @@
-import type { DebtSummary, InstallmentPlan, SavingsGoal, UserSubscription, WishlistItem } from '@budget/shared-types';
+import type {
+  DebtSummary,
+  GroupSummary,
+  InstallmentPlan,
+  PurchaseRequest,
+  SavingsGoal,
+  ShoppingList,
+  ShoppingListItem,
+  UserSubscription,
+  WishlistItem,
+} from '@budget/shared-types';
 import { fromDateInputValue, toDateInputValue } from '@/utils/dateInput';
 import { isInMonthEndWindow } from '@/features/forYou/forYouRules';
+import type { PlanSectionId } from './planSections';
 
 /**
  * Calendar day (`YYYY-MM-DD`) of a debt's due date, which reaches us from two sources:
@@ -92,6 +103,106 @@ export function wishlistPreview(items: WishlistItem[], n = 2): WishlistItem[] {
     .filter((i) => i.status === 'WAITING' || i.status === 'READY')
     .sort((a, b) => (a.remindAt < b.remindAt ? -1 : a.remindAt > b.remindAt ? 1 : 0))
     .slice(0, n);
+}
+
+/**
+ * The active list's first unchecked items, in list order. `items` is the shopping-list store's
+ * `items` (already the active list's). The name is what the list screen shows (`rawLabel`).
+ */
+/**
+ * The list the Plan shopping section shows, resolved from THIS account's loaded lists: the active
+ * list if it is one of them, else the default list, else the first (the fallback `addItem` uses).
+ * `activeListId` is one device-wide pointer shared by every account, and `hydrate` re-points it
+ * only after the push and pull, so right after an account switch it still names the previous
+ * account's list while the lists are already stamped as loaded; reading the store's `items`
+ * then would draw "empty" over a list that has items.
+ */
+export function planShoppingList(lists: ShoppingList[], activeListId: string | null): ShoppingList | null {
+  return lists.find((l) => l.id === activeListId) ?? lists.find((l) => l.isDefault) ?? lists[0] ?? null;
+}
+
+export function shoppingRows(items: ShoppingListItem[], max = 3): { id: string; name: string }[] {
+  return items
+    .filter((i) => !i.isChecked)
+    .slice(0, max)
+    .map((i) => ({ id: i.id, name: i.rawLabel || i.canonicalName || '' }));
+}
+
+export interface PurchaseRequestRow {
+  id: string;
+  title: string;
+  amount: number;
+  currency: string;
+  /** Pending, not created by me, and I have not voted yet. */
+  awaitingMyVote: boolean;
+}
+
+/**
+ * Pending requests only: the ones awaiting my vote (not mine, no vote of mine) first, then the
+ * rest; newest first inside each group. `userId` null = nobody's vote is known to be awaited.
+ */
+export function purchaseRequestRows(
+  requests: PurchaseRequest[],
+  userId: string | null | undefined,
+  max = 3,
+): PurchaseRequestRow[] {
+  const awaiting = (r: PurchaseRequest) =>
+    !!userId && r.createdByUserId !== userId && !(r.votes ?? []).some((v) => v.userId === userId);
+  return requests
+    .filter((r) => r.status === 'PENDING')
+    .map((r) => ({ r, mine: awaiting(r) }))
+    .sort((a, b) => {
+      if (a.mine !== b.mine) return a.mine ? -1 : 1;
+      if (a.r.createdAt !== b.r.createdAt) return a.r.createdAt > b.r.createdAt ? -1 : 1;
+      return a.r.id < b.r.id ? -1 : a.r.id > b.r.id ? 1 : 0;
+    })
+    .slice(0, max)
+    .map(({ r, mine }) => ({
+      id: r.id,
+      title: r.title,
+      amount: r.amount,
+      currency: r.currency,
+      awaitingMyVote: mine,
+    }));
+}
+
+export interface GroupRow {
+  id: string;
+  name: string;
+  emoji: string | null;
+  currencyCode: string;
+  /** My balance in the group's currency: positive = owed to me, negative = I owe. */
+  balance?: number;
+}
+
+/** Active groups in the store's order (archived ones are history, not plans), with my balance. */
+export function groupRows(groups: GroupSummary[], max = 3): GroupRow[] {
+  return groups
+    .filter((g) => g.status === 'active')
+    .slice(0, max)
+    .map((g) => ({
+      id: g.id,
+      name: g.name,
+      emoji: g.emoji,
+      currencyCode: g.currencyCode,
+      balance: g.myBalance,
+    }));
+}
+
+/**
+ * Whether this account has a pending purchase request — the same question the server's
+ * `pending-count` answers (`status: 'PENDING'` in the account), asked of the request list Plan
+ * already loads and stamps per account. Deliberately NOT `purchaseRequestStore.pendingCount`: that
+ * number carries no account and survives an account switch, so it could put one shared account's
+ * dot on another. `false` until the list is loaded for the current account.
+ */
+export function hasPendingPurchaseRequests(requests: PurchaseRequest[], loadedForCurrentAccount: boolean): boolean {
+  return loadedForCurrentAccount && requests.some((r) => r.status === 'PENDING');
+}
+
+/** Whether a section header carries the attention dot: only purchase requests, when one is pending. A dot, never a count. */
+export function planSectionAttention(id: PlanSectionId, input: { purchaseRequestsPending: boolean }): boolean {
+  return id === 'purchase-requests' && input.purchaseRequestsPending;
 }
 
 /** `YYYY-MM-DD` -> a short local day and month ("5 Dec"); the raw string if it does not parse. */

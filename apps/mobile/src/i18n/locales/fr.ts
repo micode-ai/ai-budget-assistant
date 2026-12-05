@@ -5031,6 +5031,9 @@ export default {
       debts: "Dettes et échéanciers",
       subscriptions: "Abonnements",
       wishlist: "Liste d’envies",
+      groups: "Groupes",
+      shopping: "Liste de courses",
+      purchaseRequests: "Demandes d’achat",
       closeOut: "Clôturer le mois",
       tools: "Outils",
     },
@@ -5042,11 +5045,18 @@ export default {
       debts: "Suivez une dette ou un paiement échelonné",
       subscriptions: "Ajoutez un abonnement pour voir ses renouvellements",
       wishlist: "Notez un achat que vous voulez faire plus tard",
+      groups: "Partagez des dépenses communes entre amis",
+      shopping: "Notez ce que vous devez acheter",
+      purchaseRequests: "Proposez un achat au vote de la famille",
     },
     debts: {
       owedToYou: "On vous doit",
       youOwe: "Vous devez",
       next: "Prochain paiement",
+    },
+    purchaseRequests: {
+      awaitingVote: "Attend votre vote",
+      attention: "Demandes en attente de décision",
     },
     closeOut: {
       body: "Faites le bilan du mois et préparez le suivant",

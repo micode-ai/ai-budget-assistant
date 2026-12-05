@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { api } from '@/services/api';
+import { useAccountStore } from '@/stores/accountStore';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useFamilyFeedStore } from '@/stores/familyFeedStore';
 import type {
@@ -15,6 +16,12 @@ interface PurchaseRequestState {
   requests: PurchaseRequest[];
   isLoading: boolean;
   pendingCount: number;
+  /**
+   * The account whose FULL request list `requests` holds: set only by a successful unfiltered
+   * load for the account still current, cleared by a filtered load and by `reset()`. The Plan tab
+   * reads it to tell "not loaded for this account" from "no requests".
+   */
+  loadedAccountId: string | null;
 
   loadRequests: (status?: PurchaseRequestStatus) => Promise<void>;
   createRequest: (dto: CreatePurchaseRequestDto) => Promise<void>;
@@ -32,12 +39,15 @@ export const usePurchaseRequestStore = create<PurchaseRequestState>()((set, get)
   requests: [],
   isLoading: false,
   pendingCount: 0,
+  loadedAccountId: null,
 
   loadRequests: async (status?) => {
+    const accountId = useAccountStore.getState().currentAccountId;
     set({ isLoading: true });
     try {
       const requests = await api.getPurchaseRequests(status);
-      set({ requests, isLoading: false });
+      const stillCurrent = !!accountId && useAccountStore.getState().currentAccountId === accountId;
+      set({ requests, isLoading: false, loadedAccountId: !status && stillCurrent ? accountId : null });
     } catch (e) {
       console.warn('[purchaseRequestStore] loadRequests failed', e);
       set({ isLoading: false });
@@ -99,5 +109,5 @@ export const usePurchaseRequestStore = create<PurchaseRequestState>()((set, get)
     }
   },
 
-  reset: () => set({ requests: [], pendingCount: 0, isLoading: false }),
+  reset: () => set({ requests: [], pendingCount: 0, isLoading: false, loadedAccountId: null }),
 }));

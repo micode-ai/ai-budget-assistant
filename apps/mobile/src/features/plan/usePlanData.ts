@@ -7,12 +7,17 @@ import { useGoalStore } from '@/stores/goalStore';
 import { useInstallmentStore } from '@/stores/installmentStore';
 import { useUserSubscriptionStore } from '@/stores/userSubscriptionStore';
 import { useWishlistStore } from '@/stores/wishlistStore';
+import { useAuthStore } from '@/stores/authStore';
+import { useGroupStore } from '@/stores/groupStore';
+import { useShoppingListStore } from '@/stores/shoppingListStore';
+import { usePurchaseRequestStore } from '@/stores/purchaseRequestStore';
 import { hydrateTransactions } from '@/stores/hydrateTransactions';
 import {
   PLAN_LOAD_TIMEOUT_MS,
   PLAN_STORE_ORDER,
   planRunner,
   budgetsLoadedAccount,
+  groupsLoadedAccount,
   claimPlanAttempts,
   clearPlanTimeouts,
   markPlanTimedOut,
@@ -44,6 +49,15 @@ export const PLAN_LOADERS: Record<PlanStoreKey, () => Promise<void>> = {
   installments: () => useInstallmentStore.getState().loadPlans(),
   subscriptions: () => useUserSubscriptionStore.getState().loadSubscriptions(),
   wishlist: () => useWishlistStore.getState().load(),
+  groups: () => useGroupStore.getState().loadGroups(),
+  shopping: () => useShoppingListStore.getState().hydrate(),
+  // Purchase requests exist on shared accounts only (the catalog hides the section on a personal
+  // one), so a personal account makes no request. Unfiltered: the section needs pending ones and
+  // a filtered load would not stamp the store.
+  purchaseRequests: async () => {
+    if (useAccountStore.getState().currentAccount()?.type === 'personal') return;
+    await usePurchaseRequestStore.getState().loadRequests();
+  },
 };
 
 /** Which account each store last loaded successfully, read from the live stores. */
@@ -58,6 +72,9 @@ function readLoaded(accountId: string): Record<PlanStoreKey, string | null> {
     installments: installments.status === 'ready' ? installments.loadedAccountId : null,
     subscriptions: useUserSubscriptionStore.getState().loadedAccountId,
     wishlist: wishlist.loaded ? wishlist.accountId : null,
+    groups: groupsLoadedAccount(accountId, useAuthStore.getState().user?.id, useGroupStore.getState().loadedForUserId),
+    shopping: useShoppingListStore.getState().loadedAccountId,
+    purchaseRequests: usePurchaseRequestStore.getState().loadedAccountId,
   };
 }
 

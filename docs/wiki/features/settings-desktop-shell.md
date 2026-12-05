@@ -19,14 +19,13 @@ the right pane, both inside one page scroll. Native and narrow web are untouched
 
 ## Key concepts
 
-**Settings is drawn in labelled groups, the same on phone and desktop (ABA-920).** Order: My tools
-(wallet, shopping list, purchase requests, groups) · Account · Personalise · Capture &
+**Settings is drawn in labelled groups, the same on phone and desktop (ABA-920).** Order: Account · Personalise · Capture &
 connect · Data · Help (help center, support, what's new, about) · Share — plus a desktop-only Admin
 group for admins. `groupInOrder` keeps item order and omits an empty group, so a group whose rows are
 all flag-gated or admin-only never draws an orphan header. Pane and link rows mix inside a group; the
 outbound arrow alone marks a link (the old panes / divider / links split is gone). The phone hub's
-rows are data in `settingsHubRows.ts`; the component only draws them and wires the purchase-requests
-badge, the support dot and the share action by row key.
+rows are data in `settingsHubRows.ts`; the component only draws them and wires the support dot and
+the share action by row key.
 
 **The registry decides what a row is.** Each entry is either a `pane` (`width: 'form'` = a 720px
 left-aligned cap, or `'full'` for a list) or a `link` that navigates out of the shell. The rule:
@@ -92,10 +91,12 @@ phone row except the reference-data screens (phone reaches them through the Refe
 `paddingBottom` puts the last row under the system nav bar — on a three-button device it is not just
 clipped but untappable. `SheetDialog` owns that inset for the sheets it wraps.
 
-**Groups is a permanent link (ABA-646).** `SETTINGS_ENTRIES` has a `link` entry `groups`
-(`groups.title`, `/groups`) after the wallet/shopping/purchase-request links, so a user who hid the `groups` quick action still has
-a door. Groups are not account-scoped, so the entry carries no gating. Since ABA-920 the phone has a
-Groups row too, in My tools.
+**Tools left Settings (ABA-931).** The "My tools" group and its wallet, shopping list, purchase
+requests and groups rows are gone, along with the purchase-requests badge in `SettingsNav` and
+`SettingsHubMobile`; `ENTRY_POINT_ONLY_ROUTES` (routes whose only door was a settings row) is now `[]`.
+Their doors are the Plan tab (groups, shopping list, purchase requests — [plan-tab](plan-tab.md)) and the
+account switcher menu (Wallet). Before that, Groups was a permanent link (ABA-646) so a user who hid the
+`groups` quick action still had a door. Design: `docs/superpowers/specs/2026-12-05-tools-out-of-settings-design.md`.
 
 **Developers and Connected apps are gated on `publicApi` (Public API phase 1).** Both panes carry
 `requiresFeature: 'publicApi'`, learned like `inboundMail`: `developerAppsStore.probe()` calls
