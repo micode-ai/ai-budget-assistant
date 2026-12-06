@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { showAlert } from '@/utils/alert';
 import { api } from '@/services/api';
 import { rememberFuelVehicle } from '@/features/vehicles/receiptFuel';
+import { waitForServerCreate } from '@/features/expenses/waitForServerCreate';
 import { useAccountStore } from '@/stores/accountStore';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { queuePostSaveHints, snapshotHintsAnswer } from '@/features/contextHints/queuePostSaveHints';
@@ -104,6 +105,12 @@ interface UseReceiptSaveParams {
  * GPS-vs-scanned-location precedence, resetting scan state before
  * navigating away) that are easy to break on a casual edit.
  */
+/**
+ * How long the fuel log waits for the expense create (receipt image included)
+ * to reach the server before giving up and reporting the failure.
+ */
+const FUEL_LOG_CREATE_TIMEOUT_MS = 60_000;
+
 export function useReceiptSave({
   scannedReceipt,
   merchant,
@@ -129,6 +136,14 @@ export function useReceiptSave({
   const { addExpense } = useExpenseStore();
   const { user } = useAuthStore();
 
+  // One save per scan: a second tap on the confirm button (or a tap after a
+  // late alert covered the success alert) must never create a second expense.
+  // Released on failure and whenever a new scan replaces this one.
+  const savingRef = useRef(false);
+  useEffect(() => {
+    savingRef.current = false;
+  }, [scannedReceipt]);
+
   const gpsLocationRef = useRef<CapturedLocation | null>(null);
   useEffect(() => {
     captureCurrentLocation({ askPermission: true }).then((loc) => { gpsLocationRef.current = loc; });
@@ -136,6 +151,8 @@ export function useReceiptSave({
 
   const handleConfirmExpense = async () => {
     if (!scannedReceipt) return;
+    if (savingRef.current) return;
+    savingRef.current = true;
 
     try {
       // Parse date if available
@@ -238,26 +255,6 @@ export function useReceiptSave({
         queuePostSaveHints({ kind: 'expense', accountId: created.accountId, id: created.id, merchant: created.merchant, categoryId: created.categoryId }, hintsBefore);
       }
 
-      // Fuel log: litres were read from the receipt, the odometer typed on the
-      // confirm card. Fire-and-forget like the child costs below; a failure is
-      // reported because the expense itself is already saved.
-      if (created && fuelLog) {
-        void api
-          .upsertFuelLog(fuelLog.vehicleId, created.serverId ?? created.id, {
-            liters: fuelLog.litres,
-            odometerKm: fuelLog.odometerKm,
-            isFullTank: true,
-          })
-          .then(() => {
-            const accountId = useAccountStore.getState().currentAccountId;
-            if (accountId) rememberFuelVehicle(accountId, fuelLog.vehicleId);
-          })
-          .catch((e) => {
-            console.warn('[fuel] receipt fuel log failed:', e instanceof Error ? e.message : String(e));
-            showAlert(t('common.error'), t('receiptFuel.logFailed'));
-          });
-      }
-
       // Child costs: lines attributed on the confirm card. Fire-and-forget like
       // the rest of the save; a failure is reported, never swallowed.
       if (created && itemChildren && Object.values(itemChildren).some(Boolean)) {
@@ -275,7 +272,12 @@ export function useReceiptSave({
       // leaving satisfied, and interrupting a batch-scanning run with a system
       // sheet is exactly how a prompt earns a one-star answer. It throttles
       // itself, so calling it on every Done is safe (ABA-485).
+      // Whether the user has already left the result alert. A late failure
+      // alert (fuel log) must not strand them on the confirm card: on Android a
+      // second alert replaces the success one, so its OK re-offers the exits.
+      let exited = false;
       const finish = () => {
+        exited = true;
         if (onDone) onDone();
         else router.back();
         void maybeAskForReview();
@@ -295,6 +297,7 @@ export function useReceiptSave({
       // otherwise the next share would re-scan an already saved file. The
       // queue closes the screen itself once it is empty.
       const finishQueue = () => {
+        exited = true;
         queue?.onNext();
         if (!queue?.hasNext) void maybeAskForReview();
       };
@@ -303,6 +306,7 @@ export function useReceiptSave({
         ? [{
             text: t('receipt.undoShoppingListCheck'),
             onPress: () => {
+              exited = true;
               useShoppingListStore.getState().undoReceiptReconciliation(checkedIds);
               proceed();
             },
@@ -320,11 +324,40 @@ export function useReceiptSave({
       const actions = queue
         ? [{ text: queue.hasNext ? t('shareIntake.next') : t('common.done'), onPress: finishQueue }]
         : [
-            { text: t('receipt.scanAnother'), style: 'cancel' as const, onPress: onReset },
+            { text: t('receipt.scanAnother'), style: 'cancel' as const, onPress: () => { exited = true; onReset(); } },
             { text: t('common.done'), onPress: finish },
           ];
-      showAlert(title, body, [...undoButton, ...actions]);
+      const showResult = () => showAlert(title, body, [...undoButton, ...actions]);
+      showResult();
+
+      // Fuel log: litres were read from the receipt, the odometer typed on the
+      // confirm card. `addExpense` returns before the server create lands, and
+      // the fuel-log endpoint 404s until the expense exists there — so wait for
+      // the create, then write against the server PK. A failure is reported
+      // because the expense itself is already saved.
+      if (created && fuelLog) {
+        void waitForServerCreate(created.id, FUEL_LOG_CREATE_TIMEOUT_MS)
+          .then((serverId) => {
+            if (!serverId) throw new Error('Expense was not created on the server');
+            return api.upsertFuelLog(fuelLog.vehicleId, serverId, {
+              liters: fuelLog.litres,
+              odometerKm: fuelLog.odometerKm,
+              isFullTank: true,
+            });
+          })
+          .then(() => {
+            const accountId = useAccountStore.getState().currentAccountId;
+            if (accountId) rememberFuelVehicle(accountId, fuelLog.vehicleId);
+          })
+          .catch((e) => {
+            console.warn('[fuel] receipt fuel log failed:', e instanceof Error ? e.message : String(e));
+            showAlert(t('common.error'), t('receiptFuel.logFailed'), [
+              { text: t('common.ok'), onPress: () => { if (!exited) showResult(); } },
+            ]);
+          });
+      }
     } catch {
+      savingRef.current = false;
       showAlert(t('common.error'), t('receipt.saveFailed'));
     }
   };

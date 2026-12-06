@@ -1,47 +1,7 @@
 import { Platform } from 'react-native';
 import { useChildStore } from '@/stores/childStore';
-import { useExpenseStore } from '@/stores/expenseStore';
+import { waitForServerCreate } from '@/features/expenses/waitForServerCreate';
 import { resolveLineIdBySortOrder } from './useChildAttribution';
-
-/** How long the web waits for a just-saved expense to reach the server. */
-const WEB_CREATE_TIMEOUT_MS = 20_000;
-
-/**
- * Resolves once the web's fire-and-forget create of `expenseId` has landed
- * (the row gained a `serverId`), `false` if it failed (back to `pending`) or
- * timed out. `addExpense` does not return that promise, and `PUT
- * /expenses/:id/children` 404s until the row exists.
- */
-function waitForServerCreate(expenseId: string): Promise<boolean> {
-  return new Promise((resolve) => {
-    const state = () => useExpenseStore.getState().expenses.find((e) => e.id === expenseId);
-    const settled = (): boolean | null => {
-      const e = state();
-      if (!e) return false;
-      if (e.serverId) return true;
-      if (e.syncStatus === 'pending') return false;
-      return null;
-    };
-    const now = settled();
-    if (now !== null) {
-      resolve(now);
-      return;
-    }
-    let done = false;
-    const finish = (value: boolean) => {
-      if (done) return;
-      done = true;
-      clearTimeout(timer);
-      unsubscribe();
-      resolve(value);
-    };
-    const unsubscribe = useExpenseStore.subscribe(() => {
-      const v = settled();
-      if (v !== null) finish(v);
-    });
-    const timer = setTimeout(() => finish(false), WEB_CREATE_TIMEOUT_MS);
-  });
-}
 
 /**
  * Attribute a just-created expense to children (the create form's "For" row).
@@ -53,7 +13,7 @@ function waitForServerCreate(expenseId: string): Promise<boolean> {
 export async function attributeNewExpense(expenseId: string, childIds: string[]): Promise<void> {
   if (childIds.length === 0) return;
   if (Platform.OS === 'web') {
-    const created = await waitForServerCreate(expenseId);
+    const created = (await waitForServerCreate(expenseId)) !== null;
     if (!created) throw new Error('Expense was not created on the server');
   }
   await useChildStore.getState().setExpenseChildren(expenseId, childIds);
@@ -78,7 +38,7 @@ export async function attributeNewReceiptLines(
     .map(([index, childId]) => [Number(index), childId] as const);
   if (entries.length === 0) return 0;
   if (Platform.OS === 'web') {
-    const created = await waitForServerCreate(expenseId);
+    const created = (await waitForServerCreate(expenseId)) !== null;
     if (!created) throw new Error('Expense was not created on the server');
   }
   let failed = 0;

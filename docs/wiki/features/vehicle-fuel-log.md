@@ -105,6 +105,12 @@ the expense amount over the litres, as in the app).
 - Bot fuel log permissions: the offer remembers its `userId`, so another member tapping it in a group or channel is ignored, and
   the writer role (`AccountMember.role !== 'viewer'`) is re-checked both when the button is tapped and when the reading is
   written — the role may have changed since the receipt was saved.
+- App receipt save ([ABA-933](https://github.com/micode-ai/ai-budget-assistant/issues/973)): the fuel log is written only AFTER the expense create has
+  reached the server (`waitForServerCreate`, `src/features/expenses/`), against the server PK. `addExpense` returns while
+  `POST /expenses` (with the receipt image) is still in flight, and `PUT /vehicles/:id/fuel-logs/:expenseId` 404s until the
+  expense exists — firing it straight after `addExpense` failed almost every time. `useReceiptSave` also allows ONE save per scan,
+  and a late fuel-log failure alert re-offers the success alert's exits: on Android it replaces the success alert, and the user
+  left on the confirm card tapped save again and got a duplicate expense.
 - A failure to build the offer never reads as a failed save: the expense is already written, so the offer path logs and shows no button.
 
 ## Renewal reminders (ABA-827)
@@ -155,4 +161,5 @@ The API (Vehicle + FuelLog, the full-tank method) came first; [ABA-796](https://
 [ABA-811](https://github.com/micode-ai/ai-budget-assistant/issues/849) added the vehicle screen (periods, by month, by kind, consumption trend, every cost) after the card was reported as too thin.
 ABA-827 added the renewal dates and the reminder cron; ABA-829 the app's fields, due-soon chips, Renewals card and the roll-forward offer.
 ABA-826 read litres and price per litre off a fuel receipt; ABA-830 gave the three bots the "Add to fuel log" button.
+ABA-933 fixed the receipt-save fuel log racing the expense create (and the duplicate expense its failure alert led to).
 ABA-838 added the km-based service interval, the mileage estimate and the reset on a service cost (API only).
