@@ -6,6 +6,9 @@ slug: "automatic-expense-tracking"
 pair: "auto-capture"
 lang: "en"
 date: "2026-08-11"
+video: "y5bdXdVDyFI"
+video_title: "In 1956 they promised a robot accountant"
+video_date: "2026-10-26"
 ---
 
 # Automatic Expense Tracking: Stop Typing Every Purchase

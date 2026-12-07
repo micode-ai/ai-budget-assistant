@@ -6,6 +6,9 @@ slug: "christmas-budget"
 pair: "christmas"
 lang: "en"
 date: "2026-10-02"
+video: "shXsBWouahU"
+video_title: "Don't Look Down — your credit card cycle, due date and reminder"
+video_date: "2026-12-03"
 ---
 
 # How Much Does Christmas Cost? A Step-by-Step Christmas Budget

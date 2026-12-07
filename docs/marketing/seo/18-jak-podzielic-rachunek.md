@@ -6,6 +6,9 @@ slug: "jak-podzielic-rachunek"
 pair: "split-bill"
 lang: "pl"
 date: "2026-08-11"
+video: "_pdo44s6NCs"
+video_title: "12 długów po jednym wyjeździe? Wystarczą 3 przelewy"
+video_date: "2026-12-07"
 ---
 
 # Jak podzielić rachunek ze znajomymi, żeby naprawdę odzyskać pieniądze

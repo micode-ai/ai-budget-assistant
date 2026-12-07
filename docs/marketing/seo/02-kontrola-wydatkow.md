@@ -6,6 +6,9 @@ slug: "kontrola-wydatkow-aplikacja"
 pair: "expenses"
 lang: "pl"
 date: "2026-06-19"
+video: "6RhTVKB_lqE"
+video_title: "Tata pospolity — miesięczny limit dla jednego sklepu"
+video_date: "2026-12-05"
 ---
 
 # Kontrola wydatków bez ręcznego wpisywania wszystkiego

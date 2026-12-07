@@ -6,6 +6,9 @@ slug: "irregular-income-budgeting"
 pair: "irregular-income"
 lang: "en"
 date: "2026-09-20"
+video: "UeBDCibNZhM"
+video_title: "Payday is 21 days away — your next 30 days, day by day"
+video_date: "2026-11-23"
 ---
 
 # Budgeting With Irregular Income: What Actually Works

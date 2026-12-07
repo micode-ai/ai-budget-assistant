@@ -662,6 +662,52 @@ def calc_html(kind, lang):
 
 _CALC_RE = re.compile(r"(?:<p>)?<!--\s*calculator:([a-z0-9]+)\s*-->(?:</p>)?")
 
+# An ad film for the article's feature, set by frontmatter `video: "<YouTube id>"` plus
+# `video_title` and `video_date` (the upload date, which VideoObject requires). Rendered as a
+# click-to-load facade above the first section: a plain link to the Short with its thumbnail,
+# so the page loads nothing from YouTube until the reader asks for it, and reads (and crawls)
+# as a link without JS. The film must be in the article's own language - a Polish article
+# gets the Polish cut, never the English one.
+VIDEO_LABEL = {"en": "Watch the film", "pl": "Obejrzyj film", "de": "Film ansehen", "es": "Ver el vídeo",
+               "fr": "Voir le film", "ru": "Смотреть фильм", "ua": "Дивитися фільм", "be": "Глядзець фільм",
+               "nl": "Bekijk de film", "pt": "Ver o filme", "br": "Assistir ao filme"}
+VIDEO_CSS = (".vid{margin:24px auto;max-width:300px}"
+             ".vid a{position:relative;display:block;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000}"
+             ".vid img{width:100%;height:100%;object-fit:cover;display:block}"
+             ".vid-btn{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;"
+             "background:rgba(0,0,0,.62);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center}"
+             ".vid iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:12px}"
+             ".vid figcaption{font-size:14px;color:#666;text-align:center;margin-top:8px}")
+CSS += VIDEO_CSS
+_YT_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
+VIDEO_JS = ('<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-yt]");'
+            'if(!a)return;e.preventDefault();var f=document.createElement("iframe");'
+            'f.src="https://www.youtube-nocookie.com/embed/"+a.getAttribute("data-yt")+"?autoplay=1&playsinline=1&rel=0";'
+            'f.title=a.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture";'
+            'f.setAttribute("allowfullscreen","");a.replaceWith(f)})</script>')
+
+def video_meta(m, path):
+    vid = m.get("video", "").strip()
+    if not vid:
+        return None
+    if not _YT_ID.match(vid) or not m.get("video_title") or not m.get("video_date"):
+        raise ValueError(f"{path}: `video` needs an 11-char YouTube id plus video_title and video_date")
+    return vid, m["video_title"], m["video_date"]
+
+def video_html(v, lang):
+    vid, title, _ = v
+    t = html.escape(title)
+    label = html.escape(VIDEO_LABEL.get(lang, VIDEO_LABEL["en"]) + ": " + title)
+    return (f'<figure class="vid"><a href="https://www.youtube.com/shorts/{vid}" data-yt="{vid}" aria-label="{label}">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" width="300" height="533" loading="lazy">'
+            f'<span class="vid-btn" aria-hidden="true">&#9654;</span></a><figcaption>{t}</figcaption></figure>' + VIDEO_JS)
+
+def video_jsonld(v, lang, desc):
+    vid, title, date = v
+    return {"@type": "VideoObject", "name": title, "description": desc or title, "inLanguage": bcp47(lang),
+            "thumbnailUrl": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", "uploadDate": date,
+            "contentUrl": f"https://www.youtube.com/shorts/{vid}", "embedUrl": f"https://www.youtube.com/embed/{vid}"}
+
 def to_html(body, lang=None, src="blog"):
     out = md_lib.markdown(body, extensions=["extra", "sane_lists", "smarty"])
     out = _CALC_RE.sub(lambda m: calc_html(m.group(1), lang or "en"), out)
@@ -1066,6 +1112,11 @@ def build():
                                  "itemListElement": [{"@type": "ListItem", "position": i, "name": n}
                                                      for i, n in enumerate(items, 1)]})
         body_html = to_html(a["body"], lang)
+        v = video_meta(m, a["path"])
+        if v:
+            ld["@graph"].append(video_jsonld(v, lang, desc))
+            fig = video_html(v, lang)
+            body_html = (body_html.replace("<h2", fig + "<h2", 1) if "<h2" in body_html else body_html + fig)
         # Lead with the publication date and add "Updated" only when the file really changed
         # later. git_date() is the last-commit date, so a repo-wide frontmatter edit would
         # otherwise stamp every article as updated today and bury when it was actually published.

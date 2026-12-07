@@ -6,6 +6,9 @@ slug: "ile-kosztuje-wychowanie-dziecka"
 pair: "child-costs"
 lang: "pl"
 date: "2026-12-02"
+video: "-evbhIHnjTs"
+video_title: "„Ja kosztuję 0 zł” — dziecko kontra aplikacja do budżetu"
+video_date: "2026-12-07"
 ---
 
 # Ile kosztuje wychowanie dziecka? Koszty miesięczne według wieku

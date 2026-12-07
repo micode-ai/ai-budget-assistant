@@ -6,6 +6,9 @@ slug: "expense-tracker"
 pair: "expenses"
 lang: "en"
 date: "2026-06-19"
+video: "ebFHWlaAKTc"
+video_title: "Common Dad — a monthly cap for one shop"
+video_date: "2026-12-01"
 ---
 
 # Expense Tracker: Stop Losing Money You Don't Notice Leaving

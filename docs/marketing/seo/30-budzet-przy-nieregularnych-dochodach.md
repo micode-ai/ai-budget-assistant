@@ -6,6 +6,9 @@ slug: "budzet-przy-nieregularnych-dochodach"
 pair: "irregular-income"
 lang: "pl"
 date: "2026-09-20"
+video: "RPu_TPAhnfg"
+video_title: "Do wypłaty 21 dni. Mgła opada — najbliższe 30 dni dzień po dniu"
+video_date: "2026-12-05"
 ---
 
 # Budżet przy nieregularnych dochodach: co naprawdę działa

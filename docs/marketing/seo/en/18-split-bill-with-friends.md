@@ -6,6 +6,9 @@ slug: "split-bill-with-friends"
 pair: "split-bill"
 lang: "en"
 date: "2026-08-11"
+video: "tWhTa0ygC_Q"
+video_title: "You paid for everyone, and your friend “forgot”"
+video_date: "2026-10-02"
 ---
 
 # How to Split Bills With Friends and Actually Get Paid Back

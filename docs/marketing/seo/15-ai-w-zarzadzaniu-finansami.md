@@ -6,6 +6,9 @@ slug: "ai-w-zarzadzaniu-finansami"
 pair: "ai-budget"
 lang: "pl"
 date: "2026-06-27"
+video: "TmGn_PjMyz4"
+video_title: "Kto ile wydał? Zapytaj w czacie — dostaniesz wykres"
+video_date: "2026-12-05"
 ---
 
 # AI w zarządzaniu finansami, czyli koniec z porzucaniem budżetu

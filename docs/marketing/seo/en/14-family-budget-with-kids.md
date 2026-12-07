@@ -6,6 +6,9 @@ slug: "family-budget-with-kids"
 pair: "family"
 lang: "en"
 date: "2026-06-27"
+video: "kj4UUMMt6-o"
+video_title: "“I cost 0 zł” — a kid vs. the budget app"
+video_date: "2026-11-15"
 ---
 
 # Family Budgeting With Kids Without Losing Your Mind

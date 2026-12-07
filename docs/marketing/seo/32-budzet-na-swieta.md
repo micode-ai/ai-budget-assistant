@@ -6,6 +6,9 @@ slug: "budzet-na-swieta"
 pair: "christmas"
 lang: "pl"
 date: "2026-10-02"
+video: "EElmWxxUevQ"
+video_title: "Nie patrz w dół — cykl karty kredytowej, termin i przypomnienie"
+video_date: "2026-12-05"
 ---
 
 # Ile kosztują święta? Budżet na Boże Narodzenie krok po kroku

@@ -6,6 +6,9 @@ slug: "receipt-scanner-app"
 pair: "receipts"
 lang: "en"
 date: "2026-08-11"
+video: "HgUhZ7l8fk4"
+video_title: "Scan a receipt, AI sorts your spending"
+video_date: "2026-09-27"
 ---
 
 # Receipt Scanner App: Why Line Items Beat the Total

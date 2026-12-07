@@ -6,6 +6,9 @@ slug: "how-ai-helps-budgeting"
 pair: "ai-budget"
 lang: "en"
 date: "2026-06-27"
+video: "4b2Oz184uBI"
+video_title: "Who spent how much? Ask the chat, get a chart"
+video_date: "2026-12-02"
 ---
 
 # How AI Can Help You Budget (Without the Hype)

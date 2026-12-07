@@ -6,6 +6,9 @@ slug: "how-to-budget"
 pair: "budget"
 lang: "en"
 date: "2026-06-19"
+video: "DtT46Cmd1xg"
+video_title: "“Dad, are we rich?” All your accounts, one number"
+video_date: "2026-12-05"
 ---
 
 # How to Budget Your Money (Without Giving Up After Two Weeks)

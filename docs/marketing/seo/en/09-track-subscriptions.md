@@ -6,6 +6,9 @@ slug: "track-subscriptions"
 pair: "subscriptions"
 lang: "en"
 date: "2026-06-20"
+video: "kkgLK8G-R_Y"
+video_title: "Wild SUBSCRIPTIONS appeared! An 8-bit RPG budget battle"
+video_date: "2026-10-09"
 ---
 
 # How to Track Subscriptions So They Stop Quietly Draining You

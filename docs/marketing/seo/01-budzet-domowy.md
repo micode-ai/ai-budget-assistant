@@ -6,6 +6,9 @@ slug: "jak-prowadzic-budzet-domowy"
 pair: "budget"
 lang: "pl"
 date: "2026-06-19"
+video: "OqiizETX9w8"
+video_title: "„Tato, jesteśmy bogaci?” Wszystkie konta, jedna liczba"
+video_date: "2026-12-05"
 ---
 
 # Jak prowadzić budżet domowy, który naprawdę działa

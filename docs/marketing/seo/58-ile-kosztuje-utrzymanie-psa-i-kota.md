@@ -6,6 +6,9 @@ slug: "ile-kosztuje-utrzymanie-psa-i-kota"
 pair: "pet-costs"
 lang: "pl"
 date: "2026-12-02"
+video: "cCsS3_CM6hg"
+video_title: "Ile naprawdę kosztuje pies? Prześwietliliśmy rok Yoki"
+video_date: "2026-12-07"
 ---
 
 # Ile kosztuje utrzymanie psa i kota? Koszty miesięczne i roczne

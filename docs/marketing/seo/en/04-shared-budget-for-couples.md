@@ -6,6 +6,9 @@ slug: "shared-budget-for-couples"
 pair: "shared-budget"
 lang: "en"
 date: "2026-06-20"
+video: "DUwQ0nteoJI"
+video_title: "One budget for the whole family"
+video_date: "2026-09-29"
 ---
 
 # A Shared Budget for Couples That Doesn't Start Arguments

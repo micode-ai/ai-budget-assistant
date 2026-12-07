@@ -6,6 +6,9 @@ slug: "skanowanie-paragonow"
 pair: "receipts"
 lang: "pl"
 date: "2026-08-11"
+video: "-h3uv51kzqE"
+video_title: "Paragon za długi na jedno zdjęcie? Zrób go w częściach"
+video_date: "2026-12-07"
 ---
 
 # Skanowanie paragonów: liczą się pozycje, nie suma

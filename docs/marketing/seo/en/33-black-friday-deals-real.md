@@ -6,6 +6,9 @@ slug: "black-friday-deals-real"
 pair: "black-friday"
 lang: "en"
 date: "2026-10-02"
+video: "nboLws4EjYY"
+video_title: "Black Friday: check your receipt before you leave the till"
+video_date: "2026-10-30"
 ---
 
 # Black Friday Budget: Are the Deals Real? Check Before Buying

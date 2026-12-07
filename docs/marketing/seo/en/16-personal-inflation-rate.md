@@ -6,6 +6,9 @@ slug: "personal-inflation-rate"
 pair: "inflation"
 lang: "en"
 date: "2026-07-05"
+video: "ujDpuauYpaY"
+video_title: "Your receipts know prices are rising before you do"
+video_date: "2026-10-22"
 ---
 
 # Your Personal Inflation Rate Is Not the One on the News
