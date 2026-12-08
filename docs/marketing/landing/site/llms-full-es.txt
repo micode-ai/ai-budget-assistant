@@ -3798,6 +3798,10 @@ Usa el boton flotante **+** (esquina inferior derecha) para agregar una nueva tr
 
 Con filtros o búsqueda activos, toca **+ Guardar vista**, ponle nombre y aparecerá como chip sobre la lista. Toca el chip para reaplicarla; mantén pulsado para renombrar o eliminar. Los periodos se guardan de forma relativa («este mes»). El plan gratuito guarda 5 vistas, Pro sin límite. Las vistas se guardan en este dispositivo.
 
+### Conciliar con tu banco
+
+Toca el círculo de un gasto para marcarlo como conciliado con tu banco. La barra sobre la lista muestra cuántos están verificados, **Solo sin verificar** oculta los marcados y el botón de doble marca verifica todos los mostrados.
+
 ## Agregar un nuevo gasto (Manual)
 
 
@@ -3896,15 +3900,17 @@ Divide un gasto individual entre multiples categorias:
 
 ### Gastos recurrentes
 
-Convierte cualquier gasto en una serie que se registra automáticamente — en el formulario de creación o más tarde, en un gasto que ya guardaste:
+Convierte cualquier gasto en una serie de pagos previstos — en el formulario de creación o más tarde, en un gasto que ya guardaste:
 
 1. Toca **Repetir**
 2. Elige con qué frecuencia se repite: **Semanal**, **Mensual** o **Anual**
-3. Guarda — la app registra automáticamente una nueva copia de este gasto cada período, el día que corresponda
+3. Guarda — el gasto no se registra solo. El día del pago la app te lo recuerda, y el pago aparece en **Facturas de este mes**, en la pestaña Análisis
+
+Cuando pagues, toca el recordatorio o **Registrar** junto a la factura: se abre el formulario con el importe anterior, que puedes cambiar. La factura también se marca sola cuando llega un pago con el mismo nombre — escrito a mano, capturado de una notificación del banco o importado de un extracto —, sea cual sea el importe. Es útil para facturas que cambian cada mes, como el agua, la luz o el gas.
 
 > **Consejo:** No hace falta decidirlo al registrar el gasto. Abre cualquier gasto que aún no forme parte de una serie, toca **Editar**, activa **Repetir**, elige un período y guarda — el mismo interruptor que en el formulario de creación.
 
-Un gasto que ya forma parte de una serie muestra en su pantalla de detalles un aviso **Parte de una serie recurrente** en lugar del interruptor, con el período (por ejemplo, «Se repite Mensual»). Toca **Detener repetición** para terminar la serie — las copias ya creadas se mantienen, solo se detiene el registro automático futuro.
+Un gasto que ya forma parte de una serie muestra en su pantalla de detalles un aviso **Parte de una serie recurrente** en lugar del interruptor, con el período (por ejemplo, «Se repite Mensual»). Toca **Detener repetición** para terminar la serie — los pagos ya registrados se mantienen, solo se detienen los recordatorios.
 
 ### Formas más rápidas de añadir gastos
 
@@ -3994,6 +4000,14 @@ Abre un gasto y toca el icono **Repetir** para crear una copia con la fecha de h
 ## Exportar recibos como ZIP
 
 En la pantalla **Recibos**, ajusta los filtros (periodo, tienda, categoría, importe) y toca **Exportar ZIP**. Obtienes un archivo con las imágenes y PDF de los recibos y un `index.csv` con fecha, tienda, importe, categoría y nombre de archivo, útil para tu gestor o una reclamación. Hasta 100 recibos (100 MB) por exportación; acota los filtros para el resto. Los recibos cifrados de extremo a extremo no se incluyen.
+
+### Comprobación de importes inusuales
+
+Si un importe es al menos diez veces lo habitual en esa categoría, la app pregunta una vez al guardar: «¿Querías decir 12.50?». Usa la sugerencia o mantén lo escrito. Desactívalo en Ajustes → Datos.
+
+### Adjuntar documentos a un gasto
+
+Abre un gasto y toca **Añadir documento** en la tarjeta **Documentos** para adjuntar una factura en PDF o una foto de garantía (hasta 3 archivos de 5 MB). Toca un archivo para abrirlo o compartirlo, o la papelera para quitarlo. Las fotos se reducen antes de subirlas. Los gastos cifrados no admiten documentos.
 
 ## Entrada de voz y Escaneo de recibos
 URL: https://ai-budget.pl/help/es/voice-and-receipt/
@@ -4446,6 +4460,10 @@ Al elegir una categoría al crear un presupuesto, puedes escoger **10 / 20 / 30 
 
 Dos días antes de que acabe el mes (o tu mes financiero), la app envía una lista corta: transacciones sin categoría, posibles duplicados y pagos recurrentes aún sin registrar. Toca una fila para corregirla en la pantalla habitual; los pasos hechos se marcan solos. Si todo está en orden, no se envía nada. Se desactiva en Ajustes → Notificaciones → Lista de fin de mes.
 
+## Presupuestos desde tu historial
+
+Cuando tengas al menos dos meses completos de gastos, la pantalla vacía de Presupuestos muestra **Sugerir presupuestos según mi historial**. La app propone un límite mensual por categoría: el gasto mensual típico (mediana) de tus últimos 3 meses completos, redondeado, en tu moneda. Se omiten las categorías raras o puntuales y las que ya tienen un presupuesto mensual. Edita cualquier importe, desmarca filas y toca **Crear presupuestos**.
+
 ## Analisis
 URL: https://ai-budget.pl/help/es/analytics/
 
@@ -4650,6 +4668,17 @@ Si la cuenta tiene un vehículo, la tarjeta **Vehículos** muestra lo que costó
 ---
 
 *Ver tambien: [Presupuestos](./05-budgets.md) | [Historia de gastos](./08-spending-story.md) | [Exportacion e informes](./16-export-reports.md)*
+
+
+## Facturas de este mes
+
+La pestaña Análisis enumera tus suscripciones, gastos recurrentes, cuotas y deudas pedidas del mes actual por fecha de vencimiento, con el total que falta por pagar. Una factura se marca sola cuando registras un pago con el mismo nombre y un importe similar (dentro de aproximadamente un cuarto), incluidos los capturados desde notificaciones bancarias e importaciones. Si un pago solo parece similar, la fila lo indica pero sigue sin pagar. Las facturas vencidas se resaltan; toca una fila para abrirla.
+
+Un gasto recurrente funciona distinto: su factura se marca en cuanto llega un pago con el mismo nombre, sea cual sea el importe, porque el agua, la luz o el gas cambian cada mes. Mientras no esté pagada, **Registrar** a su lado abre el formulario del gasto con el importe anterior.
+
+## Esencial y flexible
+
+La pestaña Análisis muestra cuánto del gasto de este mes es esencial y cuánto flexible, con una tendencia de seis meses. Supermercado y suministros empiezan como esenciales; ocio o compras, como flexibles. Toca «Mostrar categorías» y elige una etiqueta para cada categoría; una subcategoría sigue a su principal. Las categorías sin etiqueta se cuentan aparte. Es una ayuda de planificación, no un juicio.
 
 ## Chat IA
 URL: https://ai-budget.pl/help/es/ai-chat/
@@ -7552,6 +7581,10 @@ Si tu rol en la cuenta es **Observador**, puedes ver la lista de suscripciones p
 ## Cancelar una suscripción
 
 Abre una suscripción y toca **Cancelar o gestionar**. Para servicios populares se abre su propia página de cancelación; para otros, buscamos en la web cómo cancelar. Al volver, la app pregunta **¿Cancelaste?** — responde que sí y la suscripción quedará inactiva.
+
+## Suscripciones solapadas
+
+Si dos o más suscripciones activas parecen el mismo tipo de servicio (por ejemplo, dos de vídeo), una tarjeta sobre la lista muestra cuántas son y su coste conjunto, con un enlace **Cancelar** para cada una. Algunos planes agrupan varios servicios, así que puedes descartar la tarjeta con ✕; solo vuelve si añades otro servicio similar.
 
 ## Aplicación web
 URL: https://ai-budget.pl/help/es/web-app/

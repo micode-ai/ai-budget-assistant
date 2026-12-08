@@ -4966,6 +4966,10 @@ Uzyj plywajacego przycisku **+** (prawy dolny rog), aby dodac nowa transakcje.
 
 Gdy aktywne są filtry lub wyszukiwanie, dotknij **+ Zapisz widok**, nadaj nazwę, a pojawi się jako chip nad listą. Dotknij chipa, by zastosować widok; przytrzymaj, by zmienić nazwę lub usunąć. Okresy są zapisywane względnie („ten miesiąc”). Plan darmowy zapisuje 5 widoków, Pro bez limitu. Widoki są przechowywane na tym urządzeniu.
 
+### Sprawdzanie z bankiem
+
+Dotknij kółka przy wydatku, aby oznaczyć go jako zgodny z bankiem. Pasek nad listą pokazuje, ile jest sprawdzonych, **Tylko niesprawdzone** ukrywa oznaczone, a przycisk podwójnego ptaszka oznacza wszystkie widoczne.
+
 ## Dodawanie nowego wydatku (recznie)
 
 
@@ -5064,15 +5068,17 @@ Rozdziel pojedynczy wydatek miedzy wiele kategorii:
 
 ### Cykliczne wydatki
 
-Zamień dowolny wydatek w automatycznie rejestrowaną serię — w formularzu tworzenia lub później, w już zapisanym wydatku:
+Zamień dowolny wydatek w serię oczekiwanych płatności — w formularzu tworzenia lub później, w już zapisanym wydatku:
 
 1. Dotknij **Powtarzaj**
 2. Wybierz, jak często ma się powtarzać: **Co tydzień**, **Co miesiąc** lub **Co rok**
-3. Zapisz — aplikacja automatycznie rejestruje nową kopię tego wydatku co okres, w dniu, w którym jest należny
+3. Zapisz — sam wydatek nie jest dodawany automatycznie. W dniu płatności aplikacja o niej przypomni, a płatność pojawi się w **Rachunkach w tym miesiącu** na karcie Analityka
+
+Gdy zapłacisz, dotknij przypomnienia lub **Zapisz** przy rachunku: otworzy się formularz z poprzednią kwotą, którą możesz zmienić. Rachunek odhaczy się też sam, gdy pojawi się płatność o tej samej nazwie — wpisana ręcznie, z powiadomienia banku lub z wyciągu — na dowolną kwotę. To wygodne przy rachunkach, które co miesiąc są inne: woda, prąd, gaz.
 
 > **Wskazówka:** Nie musisz decydować o tym od razu przy dodawaniu wydatku. Otwórz dowolny wydatek, który nie jest jeszcze częścią serii, dotknij **Edytuj**, włącz **Powtarzaj**, wybierz okres i zapisz — ten sam przełącznik, co w formularzu tworzenia.
 
-Wydatek, który jest już częścią serii, pokazuje na ekranie szczegółów baner **Część serii cyklicznej** zamiast przełącznika, wraz z okresem (np. „Powtarza się Co miesiąc"). Dotknij **Zatrzymaj powtarzanie**, aby zakończyć serię — już utworzone kopie pozostają, zatrzymuje się tylko przyszłe automatyczne rejestrowanie.
+Wydatek, który jest już częścią serii, pokazuje na ekranie szczegółów baner **Część serii cyklicznej** zamiast przełącznika, wraz z okresem (np. „Powtarza się Co miesiąc"). Dotknij **Zatrzymaj powtarzanie**, aby zakończyć serię — zapisane płatności zostają, kończą się tylko przypomnienia.
 
 ### Szybsze sposoby dodawania wydatków
 
@@ -5162,6 +5168,14 @@ Otwórz wydatek i dotknij ikony **Powtórz**, aby utworzyć kopię z dzisiejszą
 ## Eksport paragonów jako ZIP
 
 Na ekranie **Paragony** ustaw filtry (okres, sklep, kategoria, kwota) i stuknij **Eksportuj ZIP**. Dostaniesz jeden plik ze zdjęciami i PDF-ami paragonów oraz `index.csv` z datą, sklepem, kwotą, kategorią i nazwą pliku — przyda się księgowemu lub przy reklamacji. Do 100 paragonów (100 MB) na eksport; zawęź filtry, by pobrać resztę. Paragony szyfrowane end-to-end nie są uwzględniane.
+
+### Sprawdzanie nietypowych kwot
+
+Jeśli kwota jest co najmniej dziesięciokrotnie wyższa niż zwykle w danej kategorii, aplikacja raz zapyta przy zapisie: „Czy chodziło o 12.50?”. Użyj propozycji lub zostaw wpisaną kwotę. Wyłączysz to w Ustawienia → Dane.
+
+### Dołączanie dokumentów do wydatku
+
+Otwórz wydatek i dotknij **Dodaj dokument** w karcie **Dokumenty**, aby dołączyć fakturę w PDF lub zdjęcie gwarancji (do 3 plików, po 5 MB). Dotknij pliku, aby go otworzyć lub udostępnić, albo kosza, aby go usunąć. Zdjęcia są zmniejszane przed wysłaniem. Zaszyfrowane wydatki nie przyjmują dokumentów.
 
 ## Wprowadzanie glosowe i skanowanie paragonow
 URL: https://ai-budget.pl/help/pl/voice-and-receipt/
@@ -5614,6 +5628,10 @@ Gdy przy tworzeniu budżetu wybierzesz jedną kategorię, możesz wybrać **o 10
 
 Dwa dni przed końcem miesiąca (lub miesiąca finansowego) aplikacja wysyła krótką listę: transakcje bez kategorii, możliwe duplikaty i płatności cykliczne jeszcze niewprowadzone. Dotknij wiersza, aby poprawić go na zwykłym ekranie; zrobione pozycje odhaczają się same. Gdy wszystko jest w porządku, nic nie przychodzi. Wyłączysz to w Ustawienia → Powiadomienia → Lista na koniec miesiąca.
 
+## Budżety z Twojej historii
+
+Gdy masz co najmniej dwa pełne miesiące wydatków, pusty ekran Budżetów pokazuje **Zaproponuj budżety z mojej historii**. Aplikacja proponuje miesięczny limit dla kategorii — typowe (mediana) miesięczne wydatki z ostatnich 3 pełnych miesięcy, zaokrąglone, w Twojej walucie. Rzadkie lub jednorazowe kategorie oraz te, które mają już miesięczny budżet, są pomijane. Zmień dowolną kwotę, odznacz niechciane wiersze i dotknij **Utwórz budżety**.
+
 ## Analityka
 URL: https://ai-budget.pl/help/pl/analytics/
 
@@ -5818,6 +5836,17 @@ Gdy konto ma pojazd, karta **Pojazdy** pokazuje, ile każdy kosztował w ostatni
 ---
 
 *Zobacz takze: [Budzety](./05-budgets.md) | [Historia wydatkow](./08-spending-story.md) | [Eksport i raporty](./16-export-reports.md)*
+
+
+## Rachunki w tym miesiącu
+
+Karta Analityka wyświetla subskrypcje, wydatki cykliczne, raty i pożyczone długi z bieżącego miesiąca według terminu, wraz z kwotą, która jeszcze została do zapłaty. Rachunek odhacza się sam, gdy zaksięgujesz płatność o tej samej nazwie i podobnej kwocie (w granicach około jednej czwartej), także z powiadomień bankowych i importów. Jeśli płatność tylko wygląda podobnie, wiersz to zaznacza, ale pozostaje niezapłacony. Rachunki po terminie są wyróżnione; dotknij wiersza, aby go otworzyć.
+
+Wydatek cykliczny działa inaczej: jego rachunek odhacza się, gdy tylko pojawi się płatność o tej samej nazwie, na dowolną kwotę — woda, prąd czy gaz co miesiąc kosztują inaczej. Dopóki nie jest opłacony, przycisk **Zapisz** obok otwiera formularz wydatku z poprzednią kwotą.
+
+## Niezbędne i elastyczne
+
+Karta Analizy pokazuje, jaka część wydatków z tego miesiąca jest niezbędna, a jaka elastyczna, wraz z trendem z sześciu miesięcy. Zakupy spożywcze i opłaty startują jako niezbędne, rozrywka czy zakupy jako elastyczne. Dotknij „Pokaż kategorie” i wybierz oznaczenie dla dowolnej kategorii; podkategoria dziedziczy po nadrzędnej. Kategorie bez oznaczenia są liczone osobno. To pomoc w planowaniu, nie ocena.
 
 ## Czat AI
 URL: https://ai-budget.pl/help/pl/ai-chat/
@@ -8756,6 +8785,10 @@ Jeśli Twoja rola na koncie to **Obserwator**, możesz przeglądać listę subsk
 ## Anulowanie subskrypcji
 
 Otwórz subskrypcję i dotknij **Anuluj lub zarządzaj**. Dla popularnych usług otworzy się ich własna strona anulowania, dla pozostałych — wyszukiwanie w sieci. Po powrocie aplikacja zapyta **Czy anulowano?** — odpowiedz „tak”, a subskrypcja stanie się nieaktywna.
+
+## Nakładające się subskrypcje
+
+Jeśli co najmniej dwie aktywne subskrypcje wyglądają na ten sam rodzaj usługi (np. dwa serwisy wideo), karta nad listą pokazuje ich liczbę i łączny koszt oraz link **Anuluj** przy każdej. Niektóre plany łączą kilka usług, więc kartę można odrzucić przez ✕; wróci tylko po dodaniu kolejnej podobnej usługi.
 
 ## Aplikacja webowa
 URL: https://ai-budget.pl/help/pl/web-app/

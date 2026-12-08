@@ -1011,6 +1011,10 @@ Use o botão flutuante **+** (canto inferior direito) para adicionar uma nova tr
 
 Com filtros ou pesquisa ativos, toque em **+ Guardar vista**, dê-lhe um nome e aparece como chip por cima da lista. Toque no chip para a reaplicar; prima longamente para mudar o nome ou eliminar. Os períodos são guardados de forma relativa («este mês»). O plano gratuito guarda 5 vistas, o Pro sem limite. As vistas ficam neste dispositivo.
 
+### Conferir com o banco
+
+Toque no círculo de uma despesa para a marcar como conferida com o seu banco. A barra acima da lista mostra quantas estão conferidas, **Só por conferir** esconde as marcadas e o botão de visto duplo marca todas as mostradas.
+
 ## Adicionar uma nova despesa (manual)
 
 
@@ -1109,15 +1113,17 @@ Reparta uma única despesa por várias categorias:
 
 ### Despesas recorrentes
 
-Transforme qualquer despesa numa série que se regista sozinha — no formulário de criação ou, mais tarde, numa despesa já guardada:
+Transforme qualquer despesa numa série de pagamentos previstos — no formulário de criação ou, mais tarde, numa despesa já guardada:
 
 1. Toque em **Repetir**
 2. Escolha a frequência: **Semanal**, **Mensal** ou **Anual**
-3. Guarde — a aplicação regista automaticamente uma nova cópia desta despesa em cada período, no dia em que vence
+3. Guarde — a despesa não é registada sozinha. No dia do pagamento a aplicação lembra-o, e o pagamento aparece em **Contas deste mês**, no separador Análise
+
+Quando pagar, toque no lembrete ou em **Registar** junto à conta: abre-se o formulário com o valor anterior, que pode alterar. A conta também fica assinalada sozinha quando chega um pagamento com o mesmo nome — introduzido à mão, captado de uma notificação do banco ou importado de um extrato —, seja qual for o valor. Dá jeito para contas que mudam todos os meses, como água, eletricidade ou gás.
 
 > **Dica:** Não tem de decidir isto quando regista a despesa pela primeira vez. Abra qualquer despesa que ainda não faça parte de uma série, toque em **Editar**, ative **Repetir**, escolha o período e guarde — é o mesmo interruptor do formulário de criação.
 
-Uma despesa que já faz parte de uma série mostra, no ecrã de detalhes, a faixa **Faz parte de uma série recorrente** em vez do interruptor, com o período (por exemplo, «Repete-se mensalmente»). Toque em **Parar recorrência** para terminar a série — as cópias anteriores mantêm-se, só deixa de haver registo automático no futuro.
+Uma despesa que já faz parte de uma série mostra, no ecrã de detalhes, a faixa **Faz parte de uma série recorrente** em vez do interruptor, com o período (por exemplo, «Repete-se mensalmente»). Toque em **Parar recorrência** para terminar a série — os pagamentos já registados mantêm-se, só os lembretes param.
 
 ### Formas mais rápidas de adicionar despesas
 
@@ -1207,6 +1213,14 @@ Abra uma despesa e toque no ícone **Repetir** para criar uma cópia com a data 
 ## Exportar recibos em ZIP
 
 No ecrã **Recibos**, defina os filtros (período, loja, categoria, valor) e toque em **Exportar ZIP**. Obtém um ficheiro com as imagens e PDF dos recibos e um `index.csv` com data, loja, valor, categoria e nome do ficheiro, útil para o contabilista ou um pedido de reembolso. Até 100 recibos (100 MB) por exportação; restrinja os filtros para os restantes. Os recibos com encriptação de ponta a ponta não são incluídos.
+
+### Verificação de valores invulgares
+
+Se um valor for pelo menos dez vezes o habitual da categoria, a app pergunta uma vez ao guardar: «Queria dizer 12.50?». Use a sugestão ou mantenha o que escreveu. Desative em Definições → Dados.
+
+### Anexar documentos a uma despesa
+
+Abra uma despesa e toque em **Adicionar documento** no cartão **Documentos** para anexar uma fatura em PDF ou uma foto da garantia (até 3 ficheiros de 5 MB). Toque num ficheiro para o abrir ou partilhar, ou no caixote para o remover. As fotos são reduzidas antes do envio. As despesas cifradas não aceitam documentos.
 
 ## Entrada por voz e digitalização de talões
 URL: https://ai-budget.pl/help/pt/voice-and-receipt/
@@ -1660,6 +1674,10 @@ Ao escolher uma categoria ao criar um orçamento, pode escolher **menos 10 / 20 
 
 Dois dias antes do fim do mês (ou do seu mês financeiro), a app envia uma lista curta: transações sem categoria, possíveis duplicados e pagamentos recorrentes ainda não registados. Toque numa linha para corrigir no ecrã habitual; os passos concluídos são marcados sozinhos. Se estiver tudo em ordem, não é enviado nada. Desative em Definições → Notificações → Lista de fim de mês.
 
+## Orçamentos a partir do seu histórico
+
+Quando tiver pelo menos dois meses completos de despesas, o ecrã de Orçamentos vazio mostra **Sugerir orçamentos a partir do meu histórico**. A app propõe um limite mensal por categoria: a despesa mensal típica (mediana) dos seus últimos 3 meses completos, arredondada, na sua moeda. Categorias raras ou pontuais e as que já têm um orçamento mensal são omitidas. Edite os valores, desmarque linhas e toque em **Criar orçamentos**.
+
 ## Análise
 URL: https://ai-budget.pl/help/pt/analytics/
 
@@ -1864,6 +1882,17 @@ Se a conta tiver um veículo, o cartão **Veículos** mostra quanto custou cada 
 ---
 
 *Ver também: [Orçamentos](./05-budgets.md) | [História dos gastos](./08-spending-story.md) | [Exportação e relatórios](./16-export-reports.md)*
+
+
+## Contas deste mês
+
+O separador Análise lista as suas subscrições, despesas recorrentes, prestações e dívidas contraídas do mês atual por data de vencimento, com o total que falta pagar. Uma conta marca-se sozinha quando regista um pagamento com o mesmo nome e um valor semelhante (dentro de cerca de um quarto), incluindo os captados de notificações bancárias e importações. Se um pagamento apenas parecer semelhante, a linha indica-o mas continua por pagar. As contas em atraso ficam destacadas; toque numa linha para a abrir.
+
+Uma despesa recorrente funciona de outra forma: a conta fica assinalada assim que chega um pagamento com o mesmo nome, seja qual for o valor, porque a água, a eletricidade ou o gás mudam todos os meses. Enquanto não estiver paga, **Registar** ao lado abre o formulário da despesa com o valor anterior.
+
+## Essencial e flexível
+
+O separador Análise mostra quanto da despesa deste mês é essencial e quanto é flexível, com uma tendência de seis meses. Supermercado e contas começam como essenciais; lazer ou compras, como flexíveis. Toque em «Mostrar categorias» e escolha uma etiqueta para cada categoria; uma subcategoria segue a principal. As categorias sem etiqueta são contadas à parte. É uma ajuda de planeamento, não um juízo.
 
 ## Chat IA
 URL: https://ai-budget.pl/help/pt/ai-chat/
@@ -2819,7 +2848,7 @@ Interruptores para as preferências de notificação:
 | **Alertas de orçamento** | Receba um aviso quando atingir os limites do orçamento |
 | **Atividade em contas partilhadas** | Receba um aviso quando outras pessoas adicionarem despesas a contas partilhadas |
 | **Lembretes de dívidas** | Receba um aviso 3 dias antes do prazo de uma dívida e quando esta ficar em atraso |
-| **Despesas recorrentes** | Receba um aviso quando a aplicação registar automaticamente uma despesa recorrente |
+| **Despesas recorrentes** | Receba um lembrete quando um pagamento recorrente vencer |
 | **Renovações de subscrições** | Receba um aviso 3 dias antes da renovação de uma subscrição acompanhada |
 | **Alertas de anomalias** | Receba avisos sobre gastos invulgares: cobranças duplicadas, aumentos de preço ou picos numa categoria |
 | **Lembrete de registo** | Receba um lembrete se não registar despesas há 3 ou mais dias, e ainda um lembrete no dia seguinte a registar-se na aplicação, se ainda não tiver adicionado nada |
@@ -4872,6 +4901,10 @@ Se a sua função na conta for **Leitor**, pode ver a lista de subscrições, ma
 ## Cancelar uma subscrição
 
 Abra uma subscrição e toque em **Cancelar ou gerir**. Para serviços populares abre a página de cancelamento do próprio serviço; para os outros, pesquisamos na web como cancelar. Ao voltar, a app pergunta **Cancelou?** — responda que sim e a subscrição fica inativa.
+
+## Subscrições sobrepostas
+
+Se duas ou mais subscrições ativas parecerem o mesmo tipo de serviço (por exemplo, dois de vídeo), um cartão acima da lista mostra quantas são e o custo conjunto, com uma ligação **Cancelar** para cada uma. Alguns planos agrupam vários serviços, por isso pode dispensar o cartão com ✕; só volta se adicionar outro serviço semelhante.
 
 ## Aplicação web
 URL: https://ai-budget.pl/help/pt/web-app/

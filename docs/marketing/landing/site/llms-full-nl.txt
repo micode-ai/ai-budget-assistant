@@ -3793,6 +3793,10 @@ Gebruik de zwevende **+**-knop (rechtsonder) om een nieuwe transactie toe te voe
 
 Tik bij actieve filters of zoekopdracht op **+ Weergave opslaan**, geef een naam en hij verschijnt als chip boven de lijst. Tik op de chip om hem toe te passen; lang indrukken om te hernoemen of te verwijderen. Periodes worden relatief opgeslagen (“deze maand”). Gratis: 5 weergaven, Pro onbeperkt. Weergaven staan op dit apparaat.
 
+### Afstemmen met je bank
+
+Tik op het rondje bij een uitgave om die af te vinken als afgestemd met je bank. De balk boven de lijst toont hoeveel er gecontroleerd zijn, **Alleen niet-gecontroleerde** verbergt de afgevinkte en de dubbele vinkknop vinkt alles wat getoond wordt af.
+
 ## Een nieuwe uitgave toevoegen (handmatig)
 
 
@@ -3891,15 +3895,17 @@ Verdeel één uitgave over meerdere categorieën:
 
 ### Terugkerende uitgaven
 
-Maak van elke uitgave een automatisch geregistreerde reeks — in het aanmaakformulier of later, bij een uitgave die je al hebt opgeslagen:
+Maak van elke uitgave een reeks verwachte betalingen — in het aanmaakformulier of later, bij een uitgave die je al hebt opgeslagen:
 
 1. Tik op **Herhalen**
 2. Kies hoe vaak deze zich herhaalt: **Wekelijks**, **Maandelijks** of **Jaarlijks**
-3. Sla op — de app registreert automatisch elke periode een nieuwe kopie van deze uitgave, op de dag dat deze verschuldigd is
+3. Sla op — er wordt niets automatisch geregistreerd. Op de vervaldag herinnert de app je eraan, en de betaling verschijnt bij **Rekeningen deze maand** op het tabblad Analyse
+
+Als je betaald hebt, tik je op de herinnering of op **Vastleggen** naast de rekening: het formulier opent met het vorige bedrag, dat je kunt aanpassen. De rekening wordt ook vanzelf afgevinkt zodra er een betaling met dezelfde naam binnenkomt — met de hand ingevoerd, uit een bankmelding of uit een afschrift geïmporteerd —, ongeacht het bedrag. Handig voor rekeningen die elke maand anders zijn, zoals water, stroom of gas.
 
 > **Tip:** Je hoeft dit niet meteen te beslissen bij het toevoegen van de uitgave. Open een uitgave die nog geen deel uitmaakt van een reeks, tik op **Bewerken**, zet **Herhalen** aan, kies een periode en sla op — dezelfde schakelaar als in het aanmaakformulier.
 
-Een uitgave die al deel uitmaakt van een reeks toont op het detailscherm een banner **Onderdeel van een terugkerende reeks** in plaats van de schakelaar, met de periode (bijv. "Herhaalt Maandelijks"). Tik op **Herhaling stoppen** om de reeks te beëindigen — al gemaakte kopieën blijven staan, alleen de toekomstige automatische registratie stopt.
+Een uitgave die al deel uitmaakt van een reeks toont op het detailscherm een banner **Onderdeel van een terugkerende reeks** in plaats van de schakelaar, met de periode (bijv. "Herhaalt Maandelijks"). Tik op **Herhaling stoppen** om de reeks te beëindigen — al vastgelegde betalingen blijven staan, alleen de herinneringen stoppen.
 
 ### Snellere manieren om uitgaven toe te voegen
 
@@ -3989,6 +3995,14 @@ Open een uitgave en tik op het pictogram **Herhalen** om een kopie met de datum 
 ## Bonnetjes exporteren als ZIP
 
 Stel in het scherm **Bonnetjes** je filters in (periode, winkel, categorie, bedrag) en tik op **ZIP exporteren**. Je krijgt één bestand met de afbeeldingen en pdf's van de bonnetjes plus een `index.csv` met datum, winkel, bedrag, categorie en bestandsnaam, handig voor je boekhouder of een terugbetaling. Maximaal 100 bonnetjes (100 MB) per export; verfijn de filters voor de rest. End-to-end versleutelde bonnetjes worden niet meegenomen.
+
+### Controle op ongebruikelijke bedragen
+
+Is een bedrag minstens tien keer zo hoog als gebruikelijk in die categorie, dan vraagt de app één keer bij opslaan: “Bedoelde je 12.50?”. Gebruik de suggestie of behoud je invoer. Uitzetten kan in Instellingen → Gegevens.
+
+### Documenten aan een uitgave koppelen
+
+Open een uitgave en tik op **Document toevoegen** in de kaart **Documenten** om een factuur als pdf of een garantiefoto toe te voegen (maximaal 3 bestanden van 5 MB). Tik op een bestand om het te openen of te delen, of op de prullenbak om het te verwijderen. Foto’s worden vóór het uploaden verkleind. Versleutelde uitgaven kunnen geen documenten bevatten.
 
 ## Spraakinvoer & Bonnen scannen
 URL: https://ai-budget.pl/help/nl/voice-and-receipt/
@@ -4441,6 +4455,10 @@ Kies je bij het maken van een budget één categorie, dan kun je **10 / 20 / 30%
 
 Twee dagen voor het einde van de maand (of je financiële maand) stuurt de app een korte checklist: transacties zonder categorie, mogelijke dubbelen en terugkerende betalingen die nog niet zijn vastgelegd. Tik op een regel om het op het gebruikelijke scherm te corrigeren; afgeronde punten worden vanzelf afgevinkt. Is alles netjes, dan komt er niets. Uitzetten kan via Instellingen → Meldingen → Checklist einde maand.
 
+## Budgetten uit je geschiedenis
+
+Heb je minstens twee volledige maanden aan uitgaven, dan toont het lege Budgetscherm **Budgetten voorstellen op basis van mijn geschiedenis**. De app stelt per categorie een maandlimiet voor: de typische (mediaan) maandelijkse uitgaven van je laatste 3 volledige maanden, afgerond, in je weergavevaluta. Zeldzame of eenmalige categorieën en categorieën met een bestaand maandbudget worden overgeslagen. Pas bedragen aan, vink rijen uit en tik op **Budgetten maken**.
+
 ## Analyse
 URL: https://ai-budget.pl/help/nl/analytics/
 
@@ -4645,6 +4663,17 @@ Heeft de rekening een voertuig, dan toont de kaart **Voertuigen** wat elk de afg
 ---
 
 *Zie ook: [Budgetten](./05-budgets.md) | [Uitgavenverhaal](./08-spending-story.md) | [Export & Rapporten](./16-export-reports.md)*
+
+
+## Rekeningen deze maand
+
+Het tabblad Analyse toont je abonnementen, terugkerende uitgaven, termijnbetalingen en geleende schulden van de huidige maand op vervaldatum, met het bedrag dat nog betaald moet worden. Een rekening vinkt zichzelf af wanneer je een betaling boekt met dezelfde naam en een vergelijkbaar bedrag (binnen ongeveer een kwart), ook uit bankmeldingen en imports. Lijkt een betaling alleen maar op een rekening, dan staat dat bij de rij, maar blijft ze openstaan. Te late rekeningen zijn gemarkeerd; tik op een rij om te openen.
+
+Een terugkerende uitgave werkt anders: de rekening wordt afgevinkt zodra er een betaling met dezelfde naam binnenkomt, ongeacht het bedrag, want water, stroom of gas kosten elke maand iets anders. Zolang die openstaat, opent **Vastleggen** ernaast het uitgavenformulier met het vorige bedrag.
+
+## Noodzakelijk en flexibel
+
+Het tabblad Analyse toont hoeveel van de uitgaven van deze maand noodzakelijk en hoeveel flexibel is, met een trend over zes maanden. Boodschappen en vaste lasten beginnen als noodzakelijk, entertainment of shoppen als flexibel. Tik op 'Categorieën tonen' en kies een label voor een categorie; een subcategorie volgt de hoofdcategorie. Categorieën zonder label worden apart geteld. Het is een planningshulp, geen oordeel.
 
 ## AI-chat
 URL: https://ai-budget.pl/help/nl/ai-chat/
@@ -5585,7 +5614,7 @@ Schakelaars voor meldingsvoorkeuren:
 | **Budgetwaarschuwingen** | Ontvang een melding wanneer je budgetdrempels bereikt |
 | **Activiteit gedeeld account** | Ontvang een melding wanneer anderen uitgaven toevoegen aan gedeelde accounts |
 | **Schuldherinneringen** | Ontvang 3 dagen voor de vervaldatum van een schuld een melding en wanneer deze achterstallig wordt |
-| **Terugkerende uitgaven** | Melding wanneer de app automatisch een terugkerende uitgave registreert |
+| **Terugkerende uitgaven** | Herinnering wanneer een terugkerende betaling vervalt |
 | **Abonnementsverlengingen** | Melding 3 dagen voor verlenging van een gevolgd abonnement |
 | **Anomaliemeldingen** | Melding bij ongewone uitgaven: dubbele kosten, prijsstijgingen of categoriepieken |
 | **Trackingherinnering** | Melding als je 3+ dagen geen uitgaven hebt geregistreerd, plus één herinnering de dag na je aanmelding als je nog niets hebt toegevoegd |
@@ -7634,6 +7663,10 @@ Als je accountrol **Kijker** is, kun je de abonnementenlijst bekijken, maar kun 
 ## Een abonnement opzeggen
 
 Open een abonnement en tik op **Opzeggen of beheren**. Voor populaire diensten opent de eigen opzegpagina, voor andere zoeken we online hoe je opzegt. Als je terugkomt vraagt de app **Opgezegd?** — antwoord ja en het abonnement wordt inactief.
+
+## Overlappende abonnementen
+
+Als twee of meer actieve abonnementen op hetzelfde soort dienst lijken (bijvoorbeeld twee videodiensten), toont een kaart boven de lijst het aantal en de totale kosten, met een **Opzeggen**-link per dienst. Sommige abonnementen bundelen meerdere diensten, dus je kunt de kaart sluiten met ✕; hij komt alleen terug als je nog een soortgelijke dienst toevoegt.
 
 ## Web-app
 URL: https://ai-budget.pl/help/nl/web-app/

@@ -4356,6 +4356,10 @@ Verwende die schwebende **+**-Schaltflache (unten rechts), um eine neue Transakt
 
 Bei aktiven Filtern oder aktiver Suche tippe auf **+ Ansicht speichern**, vergib einen Namen, und sie erscheint als Chip über der Liste. Tippe auf den Chip, um sie anzuwenden; lange drücken zum Umbenennen oder Löschen. Zeiträume werden relativ gespeichert („dieser Monat“). Der kostenlose Tarif speichert 5 Ansichten, Pro unbegrenzt. Die Ansichten liegen auf diesem Gerät.
 
+### Mit der Bank abgleichen
+
+Tippe auf den Kreis bei einer Ausgabe, um sie als mit der Bank abgeglichen abzuhaken. Die Leiste über der Liste zeigt, wie viele abgehakt sind, **Nur nicht abgehakte** blendet die abgehakten aus, und die Doppelhaken-Taste hakt alle angezeigten ab.
+
 ## Neue Ausgabe hinzufugen (Manuell)
 
 
@@ -4454,15 +4458,17 @@ Teile eine einzelne Ausgabe auf mehrere Kategorien auf:
 
 ### Wiederkehrende Ausgaben
 
-Verwandle jede Ausgabe in eine automatisch protokollierte Serie — im Erstellungsformular oder später bei einer bereits gespeicherten Ausgabe:
+Mach aus jeder Ausgabe eine Serie erwarteter Zahlungen — im Erstellungsformular oder später bei einer bereits gespeicherten Ausgabe:
 
 1. Tippe auf **Wiederholen**
 2. Wähle, wie oft sie sich wiederholt: **Wöchentlich**, **Monatlich** oder **Jährlich**
-3. Speichern — die App protokolliert automatisch jeden Zeitraum eine neue Kopie dieser Ausgabe, am fälligen Tag
+3. Speichern — es wird nichts automatisch gebucht. Am Fälligkeitstag erinnert dich die App, und die Zahlung erscheint unter **Rechnungen diesen Monat** im Tab Analyse
+
+Wenn du bezahlt hast, tippe auf die Erinnerung oder auf **Erfassen** neben der Rechnung: Das Formular öffnet sich mit dem letzten Betrag, den du ändern kannst. Die Rechnung hakt sich auch von selbst ab, sobald eine Zahlung mit demselben Namen eingeht — von Hand erfasst, aus einer Bankbenachrichtigung übernommen oder aus einem Kontoauszug importiert —, egal mit welchem Betrag. Praktisch für Rechnungen, die jeden Monat anders ausfallen, etwa Wasser, Strom oder Gas.
 
 > **Tipp:** Du musst dich nicht sofort beim Anlegen der Ausgabe entscheiden. Öffne eine beliebige Ausgabe, die noch nicht Teil einer Serie ist, tippe auf **Bearbeiten**, aktiviere **Wiederholen**, wähle einen Zeitraum und speichere — derselbe Schalter wie im Erstellungsformular.
 
-Eine Ausgabe, die bereits Teil einer Serie ist, zeigt auf ihrer Detailseite statt des Schalters ein Banner **Teil einer wiederkehrenden Serie** mit dem Zeitraum (z. B. „Wiederholt sich Monatlich"). Tippe auf **Wiederholung stoppen**, um die Serie zu beenden — bereits erstellte Kopien bleiben erhalten, nur das künftige automatische Protokollieren endet.
+Eine Ausgabe, die bereits Teil einer Serie ist, zeigt auf ihrer Detailseite statt des Schalters ein Banner **Teil einer wiederkehrenden Serie** mit dem Zeitraum (z. B. „Wiederholt sich Monatlich"). Tippe auf **Wiederholung stoppen**, um die Serie zu beenden — bereits erfasste Zahlungen bleiben, nur die Erinnerungen enden.
 
 ### Schnellere Wege, Ausgaben zu erfassen
 
@@ -4552,6 +4558,14 @@ Wenn du im Ausland eine Ausgabe erfasst und der Standortzugriff bereits erlaubt 
 ## Belege als ZIP exportieren
 
 Stelle im Bildschirm **Belege** die Filter ein (Zeitraum, Geschäft, Kategorie, Betrag) und tippe auf **ZIP exportieren**. Du erhältst eine Datei mit den Beleg-Bildern und PDFs sowie einer `index.csv` mit Datum, Geschäft, Betrag, Kategorie und Dateiname – praktisch für den Steuerberater oder eine Erstattung. Bis zu 100 Belege (100 MB) pro Export; für den Rest die Filter enger setzen. Ende-zu-Ende-verschlüsselte Belege sind nicht enthalten.
+
+### Prüfung ungewöhnlicher Beträge
+
+Ist ein Betrag mindestens zehnmal so hoch wie üblich in dieser Kategorie, fragt die App beim Speichern einmal: „Meintest du 12.50?“. Nimm den Vorschlag oder behalte deine Eingabe. Abschalten unter Einstellungen → Daten.
+
+### Dokumente an eine Ausgabe anhängen
+
+Öffne eine Ausgabe und tippe in der Karte **Dokumente** auf **Dokument hinzufügen**, um eine Rechnung als PDF oder ein Garantiefoto anzuhängen (bis zu 3 Dateien, je 5 MB). Tippe auf eine Datei, um sie zu öffnen oder zu teilen, oder auf den Papierkorb, um sie zu entfernen. Fotos werden vor dem Hochladen verkleinert. Verschlüsselte Ausgaben können keine Dokumente aufnehmen.
 
 ## Spracheingabe & Beleg scannen
 URL: https://ai-budget.pl/help/de/voice-and-receipt/
@@ -5004,6 +5018,10 @@ Wählst du beim Erstellen eines Budgets eine Kategorie, kannst du **10 / 20 / 30
 
 Zwei Tage vor dem Ende des Monats (oder deines Finanzmonats) schickt die App eine kurze Checkliste: Buchungen ohne Kategorie, mögliche Duplikate und wiederkehrende Zahlungen, die noch nicht erfasst sind. Tippe auf eine Zeile, um es auf dem gewohnten Bildschirm zu korrigieren; erledigte Punkte werden automatisch abgehakt. Ist alles sauber, kommt nichts. Abschalten unter Einstellungen → Benachrichtigungen → Checkliste zum Monatsende.
 
+## Budgets aus deinem Verlauf
+
+Sobald du mindestens zwei volle Monate Ausgaben hast, zeigt der leere Budget-Bildschirm **Budgets aus meinem Verlauf vorschlagen**. Die App schlägt pro Kategorie ein Monatslimit vor — die typischen (Median) Monatsausgaben deiner letzten 3 vollen Monate, gerundet, in deiner Anzeigewährung. Seltene oder einmalige Kategorien und Kategorien mit bestehendem Monatsbudget werden ausgelassen. Passe Beträge an, deaktiviere Zeilen und tippe auf **Budgets erstellen**.
+
 ## Analysen
 URL: https://ai-budget.pl/help/de/analytics/
 
@@ -5208,6 +5226,17 @@ Hat das Konto ein Fahrzeug, zeigt die Karte **Fahrzeuge**, was jedes in den letz
 ---
 
 *Siehe auch: [Budgets](./05-budgets.md) | [Ausgabengeschichte](./08-spending-story.md) | [Export & Berichte](./16-export-reports.md)*
+
+
+## Rechnungen diesen Monat
+
+Die Registerkarte Analyse listet deine Abos, wiederkehrenden Ausgaben, Ratenzahlungen und geliehenen Schulden des aktuellen Monats nach Fälligkeit, mit der Summe, die noch zu zahlen ist. Eine Rechnung hakt sich selbst ab, wenn du eine Zahlung mit gleichem Namen und ähnlichem Betrag (etwa ein Viertel Abweichung) buchst, auch aus Bankbenachrichtigungen und Importen. Sieht eine Zahlung nur ähnlich aus, wird das vermerkt, die Zeile bleibt aber offen. Überfällige Rechnungen sind hervorgehoben; tippe auf eine Zeile, um sie zu öffnen.
+
+Eine wiederkehrende Ausgabe funktioniert anders: Ihre Rechnung hakt sich ab, sobald eine Zahlung mit demselben Namen eingeht, egal mit welchem Betrag, denn Wasser, Strom oder Gas kosten jeden Monat anders. Solange sie offen ist, öffnet **Erfassen** daneben das Ausgabenformular mit dem letzten Betrag.
+
+## Notwendig und flexibel
+
+Der Analyse-Tab zeigt, wie viel der Ausgaben dieses Monats notwendig und wie viel flexibel ist, mit einem Sechs-Monats-Trend. Lebensmittel und Nebenkosten starten als notwendig, Unterhaltung oder Shopping als flexibel. Tippe auf „Kategorien anzeigen“ und wähle für jede Kategorie ein Label; eine Unterkategorie folgt ihrer Hauptkategorie. Kategorien ohne Label werden separat gezählt. Es ist eine Planungshilfe, keine Bewertung.
 
 ## KI-Chat
 URL: https://ai-budget.pl/help/de/ai-chat/
@@ -8121,6 +8150,10 @@ Wenn deine Kontorolle **Betrachter** ist, kannst du die Abonnementliste einsehen
 ## Abo kündigen
 
 Öffne ein Abo und tippe auf **Kündigen oder verwalten**. Bei beliebten Diensten öffnet sich deren eigene Kündigungsseite, sonst suchen wir im Web nach der Kündigung. Danach fragt die App **Gekündigt?** — bei „Ja“ wird das Abo inaktiv.
+
+## Sich überschneidende Abos
+
+Wenn zwei oder mehr aktive Abos wie derselbe Diensttyp aussehen (z. B. zwei Streamingdienste), zeigt eine Karte über der Liste Anzahl und Gesamtkosten, mit einem **Kündigen**-Link je Dienst. Manche Tarife bündeln mehrere Dienste – mit ✕ blendest du die Karte aus; sie erscheint nur wieder, wenn du einen weiteren ähnlichen Dienst hinzufügst.
 
 ## Web-App
 URL: https://ai-budget.pl/help/de/web-app/
