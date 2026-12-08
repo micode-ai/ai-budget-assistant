@@ -20,6 +20,11 @@ import { formatCurrency } from '@budget/shared-utils';
 import type { UserSubscription } from '@budget/shared-types';
 import { SubscriptionCalendarView } from '@/components/subscriptions/SubscriptionCalendarView';
 import { fontFamilies } from '@/theme/typography';
+import { OverlapCard } from '@/components/subscriptions/OverlapCard';
+import { findOverlapGroups } from '@/features/subscriptions/overlapGroups';
+import { buildCancelTarget } from '@/features/subscriptions/cancelGuides';
+import { useOverlapDismissalStore } from '@/stores/overlapDismissalStore';
+import { Linking } from 'react-native';
 
 const CYCLE_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
   monthly: 'calendar-outline',
@@ -41,6 +46,16 @@ export default function SubscriptionsScreen() {
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
   const canEdit = useAccountStore((s) => s.canEdit());
 
+  const dismissedOverlaps = useOverlapDismissalStore((s) => s.dismissed);
+  const dismissOverlap = useOverlapDismissalStore((s) => s.dismiss);
+  const openCancel = useCallback(
+    (sub: UserSubscription) => {
+      Linking.openURL(buildCancelTarget(sub.name).url).catch(() =>
+        showAlert(t('common.error'), t('subscriptionManager.cancelOpenFailed')),
+      );
+    },
+    [t],
+  );
   const [refreshing, setRefreshing] = useState(false);
   const [viewMode, setViewMode] = useState<ViewMode>('list');
 
@@ -176,6 +191,8 @@ export default function SubscriptionsScreen() {
   const inactiveSubscriptions = subscriptions.filter((s) => !s.isActive);
   const monthlyTotal = getTotalMonthlyEquivalent();
 
+  const overlapGroups = findOverlapGroups(subscriptions, dismissedOverlaps);
+
   const listData = [...activeSubscriptions, ...inactiveSubscriptions];
 
   if (isLoading && subscriptions.length === 0) {
@@ -222,6 +239,16 @@ export default function SubscriptionsScreen() {
           <Text style={styles.totalAmount}>{formatCurrency(monthlyTotal, userCurrency as any)}</Text>
           <Text style={styles.totalSub}>{t('subscriptionManager.activeCount', { count: activeSubscriptions.length })}</Text>
         </View>
+
+        {overlapGroups.map((g) => (
+          <OverlapCard
+            key={g.key}
+            group={g}
+            canEdit={canEdit}
+            onDismiss={() => dismissOverlap(g.key)}
+            onCancel={openCancel}
+          />
+        ))}
 
         {/* List / Calendar toggle */}
         <View style={styles.toggleRow}>

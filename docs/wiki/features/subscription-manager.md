@@ -35,7 +35,15 @@ A merchant charged monthly that is not tracked yet is offered here, prefilled, b
 **The calendar view** projects `nextRenewalDate` forward and back by the billing cycle to find every
 renewal day in the displayed month — a weekly subscription can appear five times.
 
+**Overlap card (ABA-936).** `features/subscriptions/overlapGroups.ts` groups active subscriptions by a
+coarse category guessed from the name dictionary and shows `OverlapCard` above the list when two or
+more share one. Device-side, no API or migration.
+
 ## Invariants
+
+**Overlap dismissal is per group and per device** (`overlapDismissalStore`, MMKV); the key carries the
+member ids, so a newly added overlapping service re-surfaces it. The combined cost is shown only when
+all members share one currency — never an unconverted sum.
 
 **Booking a renewal and advancing `nextRenewalDate` happen in one `$transaction`**, so a crash
 cannot charge twice.
@@ -48,6 +56,8 @@ the renewal date, `source: 'manual'`.
 
 ## Known gaps
 
+- Overlap: no user-editable category and no monthly-digest line yet; the dictionary is hand-kept and bundles can false-positive (hence dismissal).
+
 - The booked expense is still `source: 'manual'`, but since ABA-776 it carries `userSubscriptionId`
   (set only by the renewal cron, no FK), which the fixed-vs-flexible card and the forecast read
   directly ([analytics-cash-flow](analytics-cash-flow.md)). Renewals booked before ABA-776 were
@@ -58,4 +68,4 @@ the renewal date, `source: 'manual'`.
 ## History
 
 ABA-208 (the tracker) · ABA-209 (entry points — the screen shipped with none) · ABA-211 (auto-charge)
-· ABA-259 (renewal calendar).
+· ABA-259 (renewal calendar) · ABA-936 (overlap card).

@@ -4324,6 +4324,10 @@ Jeśli Twoja rola na koncie to **Obserwator**, możesz przeglądać listę subsk
 ## Anulowanie subskrypcji
 
 Otwórz subskrypcję i dotknij **Anuluj lub zarządzaj**. Dla popularnych usług otworzy się ich własna strona anulowania, dla pozostałych — wyszukiwanie w sieci. Po powrocie aplikacja zapyta **Czy anulowano?** — odpowiedz „tak”, a subskrypcja stanie się nieaktywna.
+
+## Nakładające się subskrypcje
+
+Jeśli co najmniej dwie aktywne subskrypcje wyglądają na ten sam rodzaj usługi (np. dwa serwisy wideo), karta nad listą pokazuje ich liczbę i łączny koszt oraz link **Anuluj** przy każdej. Niektóre plany łączą kilka usług, więc kartę można odrzucić przez ✕; wróci tylko po dodaniu kolejnej podobnej usługi.
 `,
   },
   {

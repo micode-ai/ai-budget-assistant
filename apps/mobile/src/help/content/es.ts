@@ -4288,6 +4288,10 @@ Si tu rol en la cuenta es **Observador**, puedes ver la lista de suscripciones p
 ## Cancelar una suscripción
 
 Abre una suscripción y toca **Cancelar o gestionar**. Para servicios populares se abre su propia página de cancelación; para otros, buscamos en la web cómo cancelar. Al volver, la app pregunta **¿Cancelaste?** — responde que sí y la suscripción quedará inactiva.
+
+## Suscripciones solapadas
+
+Si dos o más suscripciones activas parecen el mismo tipo de servicio (por ejemplo, dos de vídeo), una tarjeta sobre la lista muestra cuántas son y su coste conjunto, con un enlace **Cancelar** para cada una. Algunos planes agrupan varios servicios, así que puedes descartar la tarjeta con ✕; solo vuelve si añades otro servicio similar.
 `,
   },
   {

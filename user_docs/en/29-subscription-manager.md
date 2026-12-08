@@ -64,3 +64,7 @@ If your account role is **Viewer**, you can see the subscription list but cannot
 ## Cancelling a subscription
 
 Open a subscription and tap **Cancel or manage**. For popular services it opens the service's own cancel page; for others it searches the web for how to cancel. When you come back, the app asks **Did you cancel?** — answer yes and the subscription becomes inactive.
+
+## Overlapping subscriptions
+
+If two or more active subscriptions look like the same kind of service (for example two video streaming services), a card above the list shows how many and what they cost together, with a **Cancel** link for each. Some plans bundle several services, so tap ✕ to dismiss the card; it returns only if you add another overlapping service.

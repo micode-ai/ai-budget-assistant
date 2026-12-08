@@ -25,7 +25,7 @@ export function normalizeName(s: string): string {
     .trim();
 }
 
-function matches(normalized: string, pattern: string): boolean {
+export function matches(normalized: string, pattern: string): boolean {
   const p = normalizeName(pattern);
   if (!p) return false;
   if (p.length > 3) return normalized.includes(p);

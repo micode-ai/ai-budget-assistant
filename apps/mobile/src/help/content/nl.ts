@@ -4376,6 +4376,10 @@ Als je accountrol **Kijker** is, kun je de abonnementenlijst bekijken, maar kun 
 ## Een abonnement opzeggen
 
 Open een abonnement en tik op **Opzeggen of beheren**. Voor populaire diensten opent de eigen opzegpagina, voor andere zoeken we online hoe je opzegt. Als je terugkomt vraagt de app **Opgezegd?** — antwoord ja en het abonnement wordt inactief.
+
+## Overlappende abonnementen
+
+Als twee of meer actieve abonnementen op hetzelfde soort dienst lijken (bijvoorbeeld twee videodiensten), toont een kaart boven de lijst het aantal en de totale kosten, met een **Opzeggen**-link per dienst. Sommige abonnementen bundelen meerdere diensten, dus je kunt de kaart sluiten met ✕; hij komt alleen terug als je nog een soortgelijke dienst toevoegt.
 `,
   },
   {

@@ -4396,6 +4396,10 @@ Se a sua função na conta for **Visualizador**, você pode ver a lista de assin
 ## Cancelar uma assinatura
 
 Abra uma assinatura e toque em **Cancelar ou gerenciar**. Para serviços populares abre a página de cancelamento do próprio serviço; para os outros, pesquisamos na web como cancelar. Ao voltar, o app pergunta **Você cancelou?** — responda que sim e a assinatura fica inativa.
+
+## Assinaturas sobrepostas
+
+Se duas ou mais assinaturas ativas parecerem o mesmo tipo de serviço (por exemplo, dois de vídeo), um cartão acima da lista mostra quantas são e o custo conjunto, com um link **Cancelar** para cada uma. Alguns planos agrupam vários serviços, então você pode dispensar o cartão com ✕; ele só volta se você adicionar outro serviço parecido.
 `,
   },
   {

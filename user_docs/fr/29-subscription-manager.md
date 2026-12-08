@@ -64,3 +64,7 @@ Si votre rôle dans le compte est **Observateur**, vous pouvez consulter la list
 ## Résilier un abonnement
 
 Ouvrez un abonnement et touchez **Résilier ou gérer**. Pour les services courants, la page de résiliation du service s'ouvre ; sinon, nous cherchons sur le web comment résilier. À votre retour, l'app demande **Résilié ?** — répondez oui et l'abonnement devient inactif.
+
+## Abonnements qui se recoupent
+
+Si au moins deux abonnements actifs semblent du même type de service (par exemple deux services vidéo), une carte au-dessus de la liste indique leur nombre et leur coût total, avec un lien **Résilier** pour chacun. Certaines offres regroupent plusieurs services : fermez la carte avec ✕ ; elle ne revient que si vous ajoutez un autre service similaire.

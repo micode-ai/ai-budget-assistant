@@ -506,6 +506,7 @@ Newest last within each section.
 - 2026-12-06 · [ABA-933](https://github.com/micode-ai/ai-budget-assistant/issues/973) — receipt fuel log raced the expense create (404) and its failure alert, replacing the success alert on Android, led to a duplicate save; fuel log now waits for the server PK, one save per scan; vehicle-fuel-log.
 - 2026-12-07 · [ABA-934](https://github.com/micode-ai/ai-budget-assistant/issues/974) — blog articles carry their ad film through `video`/`video_title`/`video_date` frontmatter: a click-to-load YouTube facade before the first heading (no YouTube request until click) plus a `VideoObject`; the film must match the article's language and topic, a bad id fails the build — `features/marketing-site.md`.
 - 2026-12-08 · [ABA-935](https://github.com/micode-ai/ai-budget-assistant/issues/975) — moving an expense onto an account that already holds its `externalRef` hit the per-account unique index as a 500; it is now `409 EXPENSE_ALREADY_IN_TARGET` (a soft-deleted twin lets the move through and nulls the ref), and notification capture dedups the ref across every account in SQLite, since the in-memory store holds only the current one and Android re-delivers pushes — `features/move-expense-between-accounts.md`, `features/bank-notification-capture.md`.
+- 2026-12-08 · [ABA-936](https://github.com/micode-ai/ai-budget-assistant/issues/976) — overlapping-subscription card: device-side dictionary grouping, per-group MMKV dismissal, no migration; page `features/subscription-manager.md`.
 
 ## Queries
 

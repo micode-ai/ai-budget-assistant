@@ -4396,6 +4396,10 @@ Se a sua função na conta for **Leitor**, pode ver a lista de subscrições, ma
 ## Cancelar uma subscrição
 
 Abra uma subscrição e toque em **Cancelar ou gerir**. Para serviços populares abre a página de cancelamento do próprio serviço; para os outros, pesquisamos na web como cancelar. Ao voltar, a app pergunta **Cancelou?** — responda que sim e a subscrição fica inativa.
+
+## Subscrições sobrepostas
+
+Se duas ou mais subscrições ativas parecerem o mesmo tipo de serviço (por exemplo, dois de vídeo), um cartão acima da lista mostra quantas são e o custo conjunto, com uma ligação **Cancelar** para cada uma. Alguns planos agrupam vários serviços, por isso pode dispensar o cartão com ✕; só volta se adicionar outro serviço semelhante.
 `,
   },
   {

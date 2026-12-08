@@ -4299,6 +4299,10 @@ Wenn deine Kontorolle **Betrachter** ist, kannst du die Abonnementliste einsehen
 ## Abo kündigen
 
 Öffne ein Abo und tippe auf **Kündigen oder verwalten**. Bei beliebten Diensten öffnet sich deren eigene Kündigungsseite, sonst suchen wir im Web nach der Kündigung. Danach fragt die App **Gekündigt?** — bei „Ja“ wird das Abo inaktiv.
+
+## Sich überschneidende Abos
+
+Wenn zwei oder mehr aktive Abos wie derselbe Diensttyp aussehen (z. B. zwei Streamingdienste), zeigt eine Karte über der Liste Anzahl und Gesamtkosten, mit einem **Kündigen**-Link je Dienst. Manche Tarife bündeln mehrere Dienste – mit ✕ blendest du die Karte aus; sie erscheint nur wieder, wenn du einen weiteren ähnlichen Dienst hinzufügst.
 `,
   },
   {

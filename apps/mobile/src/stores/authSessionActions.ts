@@ -50,6 +50,7 @@ import { useFirstRunStore } from './firstRunStore';
 import { useFeatureVisitStore } from './featureVisitStore';
 import { useForYouStore } from './forYouStore';
 import { useContextHintStore } from './contextHintStore';
+import { useOverlapDismissalStore } from './overlapDismissalStore';
 import { resetContextHintsSession } from '../features/contextHints/contextHintsLoader';
 import { useFirstWeekStore } from './firstWeekStore';
 import { profileRegisteredAt, refreshRegisteredAt } from './authRegisteredAt';
@@ -684,6 +685,7 @@ export async function logoutAction(set: AuthStoreSet): Promise<void> {
     useFeatureVisitStore.getState().reset();
     useForYouStore.getState().reset();
     useContextHintStore.getState().reset();
+    useOverlapDismissalStore.getState().reset();
     resetContextHintsSession();
     useFirstWeekStore.getState().reset();
     // "Spotlight shown this session" must not silence the next user's For-you card.
