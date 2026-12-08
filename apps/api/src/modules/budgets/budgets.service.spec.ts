@@ -929,3 +929,56 @@ describe('BudgetsService.createWithStatus / getProgress period bounds (public AP
     expect(p.periodEnd.getTime()).toBeGreaterThan(p.periodStart.getTime());
   });
 });
+
+describe('BudgetsService.getSuggestions — budgets from spending history', () => {
+  function make(prisma: any) {
+    return new BudgetsService(prisma, {} as any, {} as any);
+  }
+  const now = new Date(2026, 11, 8, 12);
+  const row = (categoryId: string, amount: number) => ({ amount, categoryId, categorySplits: [] });
+
+  it('is not eligible with fewer than two months of data', async () => {
+    const findMany = jest
+      .fn()
+      .mockResolvedValueOnce([row('c1', 10)])
+      .mockResolvedValue([]);
+    const res = await make({ expense: { findMany } }).getSuggestions('a1', 'USD', null, now);
+    expect(res).toEqual({ eligible: false, currencyCode: 'USD', monthsWithData: 1, suggestions: [] });
+  });
+
+  it('proposes the median, flags budgeted categories, ignores one-offs', async () => {
+    const findMany = jest
+      .fn()
+      .mockResolvedValueOnce([row('food', 400), row('gift', 900)])
+      .mockResolvedValueOnce([row('food', 450)])
+      .mockResolvedValueOnce([row('food', 500), row('fun', 60)]);
+    const prisma: any = {
+      expense: { findMany },
+      category: { findMany: jest.fn().mockResolvedValue([{ id: 'food', name: 'Food' }]) },
+      budget: {
+        findMany: jest.fn().mockResolvedValue([{ categoryAllocations: [{ categoryId: 'food' }] }]),
+      },
+    };
+    const res = await make(prisma).getSuggestions('a1', 'USD', null, now);
+    expect(res.eligible).toBe(true);
+    expect(res.suggestions).toEqual([
+      { categoryId: 'food', categoryName: 'Food', amount: 450, monthsWithSpend: 3, alreadyBudgeted: true },
+    ]);
+    // three complete months, current one excluded
+    expect(findMany).toHaveBeenCalledTimes(3);
+    const first = findMany.mock.calls[0][0].where.date;
+    expect(first.lte.getMonth()).toBe(10);
+  });
+
+  it('counts category splits, not the receipt category', async () => {
+    const split = (categoryId: string, amount: number) => ({ amount: 100, categoryId: 'other', categorySplits: [{ categoryId, amount }] });
+    const findMany = jest.fn().mockResolvedValue([split('food', 100)]);
+    const prisma: any = {
+      expense: { findMany },
+      category: { findMany: jest.fn().mockResolvedValue([{ id: 'food', name: 'Food' }]) },
+      budget: { findMany: jest.fn().mockResolvedValue([]) },
+    };
+    const res = await make(prisma).getSuggestions('a1', 'USD', null, now);
+    expect(res.suggestions.map((s) => s.categoryId)).toEqual(['food']);
+  });
+});

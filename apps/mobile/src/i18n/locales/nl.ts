@@ -830,6 +830,14 @@ export default {
     choosePdf: 'PDF uploaden',
     userPromptPlaceholder: 'Aanvullende instructies voor AI (optioneel)',
   },
+  budgetSuggest: {
+    cta: 'Budgetten voorstellen op basis van mijn geschiedenis',
+    title: 'Budgetten uit je uitgaven',
+    hint: 'De voorgestelde maandlimieten zijn de typische (mediaan) maandelijkse uitgaven van je laatste 3 volledige maanden, in {{currency}}. Pas aan of vink elke rij uit.',
+    amountFor: 'Maandlimiet voor {{name}}',
+    total: '{{count}} geselecteerd · {{amount}} per maand',
+    confirm: 'Budgetten maken',
+  },
   budgetNew: {
     reduce: {
       title: 'Verlaag ten opzichte van je eerdere uitgaven',

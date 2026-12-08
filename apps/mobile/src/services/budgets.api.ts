@@ -1,10 +1,14 @@
-import type { Budget, BudgetProgress, BudgetHistoryEntry } from '@budget/shared-types';
+import type { Budget, BudgetProgress, BudgetHistoryEntry, BudgetSuggestionsResponse } from '@budget/shared-types';
 import type { CreateBudgetDto, UpdateBudgetDto } from '@budget/shared-types';
 import { httpClient } from './http-client';
 
 export const budgetsApi = {
   getBudgets() {
     return httpClient.request<Budget[]>('/budgets');
+  },
+
+  getBudgetSuggestions() {
+    return httpClient.request<BudgetSuggestionsResponse>('/budgets/suggestions');
   },
 
   /** `accountId` names a target account other than the current one (e.g. a just-created trip). */

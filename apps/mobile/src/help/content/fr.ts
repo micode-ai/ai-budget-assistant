@@ -1082,6 +1082,10 @@ Quand vous choisissez une catégorie en créant un budget, choisissez **10 / 20 
 ## Clôture du mois
 
 Deux jours avant la fin du mois (ou de votre mois financier), l'app envoie une courte liste : transactions sans catégorie, doublons possibles et paiements récurrents pas encore saisis. Touchez une ligne pour corriger sur l'écran habituel ; les points faits se cochent seuls. Rien n'est envoyé si tout est en ordre. Désactivez-le dans Réglages → Notifications → Liste de fin de mois.
+
+## Budgets d'après votre historique
+
+Dès que vous avez au moins deux mois complets de dépenses, l'écran Budgets vide affiche **Suggérer des budgets d'après mon historique**. L'application propose une limite mensuelle par catégorie : la dépense mensuelle typique (médiane) de vos 3 derniers mois complets, arrondie, dans votre devise. Les catégories rares ou ponctuelles et celles qui ont déjà un budget mensuel sont écartées. Modifiez un montant, décochez des lignes, puis touchez **Créer les budgets**.
 `,
   },
   {

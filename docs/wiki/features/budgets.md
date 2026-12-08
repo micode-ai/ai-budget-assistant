@@ -71,6 +71,8 @@ than half the elapsed days, silently withdrawing the warning from someone who sp
 
 **Reduction-target shortcut.** In the create form (overall mode, one category picked) `ReductionTargetPicker` offers "10/20/30% less" against last month, the 3-month average or the same month last year, and fills the Amount with `applyReduction(baseline, %)`. The baseline is `computeReductionBaseline` in `apps/mobile/src/features/budgets/reductionTarget.ts` — split-aware via `attributeToCategories`, calendar months, current month excluded, deleted/planned skipped. It creates an ordinary single-category budget: no new entity, progress, threshold push and history are the existing ones. Not yet built: home widget, period-end result card, "first met target" achievement.
 
+**Budgets from spending history (ABA-941).** `GET /budgets/suggestions` (`BudgetsService.getSuggestions`, maths in `common/utils/budget-suggestions.ts`) proposes a monthly limit per category: the **median** of the last 3 COMPLETE financial months (current month excluded, anchor-aware), split-aware, display currency only, rounded to a friendly step. Needs spend in 2 of the 3 months; a category needs spend in 2 months too (rare / one-off skipped). Categories already in an active monthly budget come back `alreadyBudgeted` and are hidden by the client, never overwritten. The mobile `BudgetSuggestionsEntry` (`components/budgets/BudgetSuggestions.tsx`, empty states of phone and desktop) shows an editable checkbox preview; confirm calls the ordinary `budgetStore.addBudget` once per ticked row. The endpoint never writes. Not built: total-cap stretch, entry inside the create form.
+
 ## Invariants
 
 **Change a duplicated pair on both sides.** `financial-month.ts`, `budget-projection.ts` and
@@ -145,3 +147,4 @@ ABA-171 (period util) · ABA-314 (category threshold alerts) · ABA-383 (financi
 ABA-523 (projection) · ABA-529 (split-aware progress) · ABA-537 (store split) · category
 hierarchy roll-up [ABA-696](https://github.com/micode-ai/ai-budget-assistant/issues/729) · optional name [ABA-732](https://github.com/micode-ai/ai-budget-assistant/issues/770).
 - [ABA-850](https://github.com/micode-ai/ai-budget-assistant/issues/888) — reduction-target shortcut in budget creation.
+- [ABA-941](https://github.com/micode-ai/ai-budget-assistant/issues/982) — budgets from spending history.

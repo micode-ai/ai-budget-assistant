@@ -33,6 +33,12 @@ export class BudgetsController {
     return this.budgetsService.findAll(req.accountId, filters);
   }
 
+  // Declared before `:id`, or `suggestions` is captured as an id.
+  @Get('suggestions')
+  async getSuggestions(@Req() req: AuthenticatedRequest) {
+    return this.budgetsService.getSuggestions(req.accountId, req.user.currencyCode, req.monthAnchorDay);
+  }
+
   @Get(':id')
   async findOne(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.budgetsService.findOne(req.accountId, id);

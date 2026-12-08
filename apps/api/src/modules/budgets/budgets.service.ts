@@ -5,7 +5,8 @@ import { GamificationService } from '../gamification/gamification.service';
 import { CacheService } from '../../common/cache/cache.service';
 import { computeBudgetPeriod } from './budget-period.util';
 import { projectBudgetSpend } from '../../common/utils/budget-projection';
-import { shiftFinancialMonth } from '../../common/utils/financial-month';
+import { financialMonth, shiftFinancialMonth } from '../../common/utils/financial-month';
+import { buildBudgetSuggestions, SUGGESTION_MONTHS, MIN_MONTHS_WITH_SPEND } from '../../common/utils/budget-suggestions';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
 import { attributeToCategories, attributableAmountForCategories } from '../../common/utils/category-attribution';
 import { EXCLUDE_SPLIT_RECEIVABLE, categoryOrSplitFilter } from '../../common/utils/expense-filters';
@@ -268,6 +269,89 @@ export class BudgetsService {
     this.invalidateChatCache(accountId);
 
     return { success: true };
+  }
+
+  /**
+   * Proposed monthly limits from the last three COMPLETE financial months (read-only, no LLM).
+   * Contract: docs/contracts/budget-suggestions.md.
+   */
+  async getSuggestions(
+    accountId: string,
+    currencyCode: string,
+    anchorDay: number | null = null,
+    now: Date = new Date(),
+  ) {
+    const totals = new Map<string, number[]>();
+    const monthHasSpend: boolean[] = [];
+
+    for (let i = 0; i < SUGGESTION_MONTHS; i++) {
+      const { start, end } = financialMonth(shiftFinancialMonth(now, -(i + 1), anchorDay), anchorDay);
+      const rows = await this.prisma.expense.findMany({
+        where: {
+          accountId,
+          isDeleted: false,
+          isPlanned: false,
+          ...EXCLUDE_SPLIT_RECEIVABLE,
+          currencyCode,
+          date: { gte: start, lte: end },
+        },
+        select: {
+          amount: true,
+          categoryId: true,
+          categorySplits: { where: { isDeleted: false }, select: { categoryId: true, amount: true } },
+        },
+      });
+      monthHasSpend.push(rows.length > 0);
+      for (const row of rows) {
+        for (const part of attributeToCategories(row)) {
+          if (!part.categoryId) continue;
+          let arr = totals.get(part.categoryId);
+          if (!arr) {
+            arr = new Array(SUGGESTION_MONTHS).fill(0);
+            totals.set(part.categoryId, arr);
+          }
+          arr[i] += part.amount;
+        }
+      }
+    }
+
+    const monthsWithData = monthHasSpend.filter(Boolean).length;
+    if (monthsWithData < MIN_MONTHS_WITH_SPEND) {
+      return { eligible: false, currencyCode, monthsWithData, suggestions: [] };
+    }
+
+    const candidates = buildBudgetSuggestions(totals);
+    if (candidates.length === 0) {
+      return { eligible: true, currencyCode, monthsWithData, suggestions: [] };
+    }
+
+    const [categories, budgets] = await Promise.all([
+      this.prisma.category.findMany({
+        where: { id: { in: candidates.map((c) => c.categoryId) }, isDeleted: false },
+        select: { id: true, name: true },
+      }),
+      this.prisma.budget.findMany({
+        where: { accountId, isDeleted: false, period: 'monthly', currencyCode },
+        include: CATEGORY_ALLOCATIONS_INCLUDE,
+      }),
+    ]);
+    const names = new Map(categories.map((c) => [c.id, c.name]));
+    const budgeted = new Set<string>();
+    for (const b of budgets as any[]) {
+      for (const a of b.categoryAllocations || []) budgeted.add(a.categoryId);
+    }
+
+    const suggestions = candidates
+      .filter((c) => names.has(c.categoryId))
+      .map((c) => ({
+        categoryId: c.categoryId,
+        categoryName: names.get(c.categoryId) as string,
+        amount: c.amount,
+        monthsWithSpend: c.monthsWithSpend,
+        alreadyBudgeted: budgeted.has(c.categoryId),
+      }));
+
+    return { eligible: true, currencyCode, monthsWithData, suggestions };
   }
 
   async getHistory(accountId: string, id: string, periods: number = 6, anchorDay: number | null = null, now: Date = new Date()) {

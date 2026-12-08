@@ -154,3 +154,7 @@ Al elegir una categoría al crear un presupuesto, puedes escoger **10 / 20 / 30 
 ## Cierre del mes
 
 Dos días antes de que acabe el mes (o tu mes financiero), la app envía una lista corta: transacciones sin categoría, posibles duplicados y pagos recurrentes aún sin registrar. Toca una fila para corregirla en la pantalla habitual; los pasos hechos se marcan solos. Si todo está en orden, no se envía nada. Se desactiva en Ajustes → Notificaciones → Lista de fin de mes.
+
+## Presupuestos desde tu historial
+
+Cuando tengas al menos dos meses completos de gastos, la pantalla vacía de Presupuestos muestra **Sugerir presupuestos según mi historial**. La app propone un límite mensual por categoría: el gasto mensual típico (mediana) de tus últimos 3 meses completos, redondeado, en tu moneda. Se omiten las categorías raras o puntuales y las que ya tienen un presupuesto mensual. Edita cualquier importe, desmarca filas y toca **Crear presupuestos**.

@@ -830,6 +830,14 @@ export default {
     choosePdf: 'Importer PDF',
     userPromptPlaceholder: 'Instructions supplémentaires pour l\'IA (facultatif)',
   },
+  budgetSuggest: {
+    cta: 'Suggérer des budgets d\'après mon historique',
+    title: 'Budgets d\'après vos dépenses',
+    hint: 'Les limites mensuelles proposées sont la dépense mensuelle typique (médiane) de vos 3 derniers mois complets, en {{currency}}. Modifiez ou décochez n\'importe quelle ligne.',
+    amountFor: 'Limite mensuelle pour {{name}}',
+    total: '{{count}} sélectionnés · {{amount}} par mois',
+    confirm: 'Créer les budgets',
+  },
   budgetNew: {
     reduce: {
       title: 'Réduire selon vos dépenses passées',

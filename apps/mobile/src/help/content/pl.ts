@@ -1082,6 +1082,10 @@ Gdy przy tworzeniu budżetu wybierzesz jedną kategorię, możesz wybrać **o 10
 ## Zamknięcie miesiąca
 
 Dwa dni przed końcem miesiąca (lub miesiąca finansowego) aplikacja wysyła krótką listę: transakcje bez kategorii, możliwe duplikaty i płatności cykliczne jeszcze niewprowadzone. Dotknij wiersza, aby poprawić go na zwykłym ekranie; zrobione pozycje odhaczają się same. Gdy wszystko jest w porządku, nic nie przychodzi. Wyłączysz to w Ustawienia → Powiadomienia → Lista na koniec miesiąca.
+
+## Budżety z Twojej historii
+
+Gdy masz co najmniej dwa pełne miesiące wydatków, pusty ekran Budżetów pokazuje **Zaproponuj budżety z mojej historii**. Aplikacja proponuje miesięczny limit dla kategorii — typowe (mediana) miesięczne wydatki z ostatnich 3 pełnych miesięcy, zaokrąglone, w Twojej walucie. Rzadkie lub jednorazowe kategorie oraz te, które mają już miesięczny budżet, są pomijane. Zmień dowolną kwotę, odznacz niechciane wiersze i dotknij **Utwórz budżety**.
 `,
   },
   {

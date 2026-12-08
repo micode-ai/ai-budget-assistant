@@ -35,3 +35,20 @@ export interface BudgetHistoryEntry {
   actual: number;
   isOverBudget: boolean;
 }
+
+export interface BudgetSuggestion {
+  categoryId: string;
+  categoryName: string;
+  /** Median monthly spend of the last 3 complete financial months, rounded to a friendly number. */
+  amount: number;
+  monthsWithSpend: number;
+  /** The category already sits in an active monthly budget; shown disabled, never overwritten. */
+  alreadyBudgeted: boolean;
+}
+
+export interface BudgetSuggestionsResponse {
+  eligible: boolean;
+  currencyCode: string;
+  monthsWithData: number;
+  suggestions: BudgetSuggestion[];
+}

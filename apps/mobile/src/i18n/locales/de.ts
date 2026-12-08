@@ -830,6 +830,14 @@ export default {
     choosePdf: 'PDF hochladen',
     userPromptPlaceholder: 'Zusätzliche Anweisungen für KI (optional)',
   },
+  budgetSuggest: {
+    cta: 'Budgets aus meinem Verlauf vorschlagen',
+    title: 'Budgets aus deinen Ausgaben',
+    hint: 'Die vorgeschlagenen Monatslimits sind die typischen (Median) Monatsausgaben deiner letzten 3 vollen Monate in {{currency}}. Bearbeite oder deaktiviere jede Zeile.',
+    amountFor: 'Monatslimit für {{name}}',
+    total: '{{count}} ausgewählt · {{amount}} pro Monat',
+    confirm: 'Budgets erstellen',
+  },
   budgetNew: {
     reduce: {
       title: 'Um einen Anteil deiner bisherigen Ausgaben senken',

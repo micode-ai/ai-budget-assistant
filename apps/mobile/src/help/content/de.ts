@@ -1082,6 +1082,10 @@ Wählst du beim Erstellen eines Budgets eine Kategorie, kannst du **10 / 20 / 30
 ## Monatsabschluss
 
 Zwei Tage vor dem Ende des Monats (oder deines Finanzmonats) schickt die App eine kurze Checkliste: Buchungen ohne Kategorie, mögliche Duplikate und wiederkehrende Zahlungen, die noch nicht erfasst sind. Tippe auf eine Zeile, um es auf dem gewohnten Bildschirm zu korrigieren; erledigte Punkte werden automatisch abgehakt. Ist alles sauber, kommt nichts. Abschalten unter Einstellungen → Benachrichtigungen → Checkliste zum Monatsende.
+
+## Budgets aus deinem Verlauf
+
+Sobald du mindestens zwei volle Monate Ausgaben hast, zeigt der leere Budget-Bildschirm **Budgets aus meinem Verlauf vorschlagen**. Die App schlägt pro Kategorie ein Monatslimit vor — die typischen (Median) Monatsausgaben deiner letzten 3 vollen Monate, gerundet, in deiner Anzeigewährung. Seltene oder einmalige Kategorien und Kategorien mit bestehendem Monatsbudget werden ausgelassen. Passe Beträge an, deaktiviere Zeilen und tippe auf **Budgets erstellen**.
 `,
   },
   {

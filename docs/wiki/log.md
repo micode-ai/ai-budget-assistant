@@ -512,6 +512,7 @@ Newest last within each section.
 - 2026-12-08 · [ABA-938](https://github.com/micode-ai/ai-budget-assistant/issues/979) — entry-time typo prompt when an amount is >=10x the category median, local only, toggle in settings; page `features/unusual-amount-confirm.md`.
 - 2026-12-08 · [ABA-939](https://github.com/micode-ai/ai-budget-assistant/issues/980) — statement closing-balance check: parsers return per-currency balances, preview carries `balanceCheck` (Revolut first) — `features/bank-statement-import.md`.
 - 2026-12-08 · [ABA-940](https://github.com/micode-ai/ai-budget-assistant/issues/981) — essential/flexible split: `Category.spendingNature` resolved own → seeded default → parent → none, unsorted kept apart, online-only label; page `features/needs-wants-split.md`.
+- 2026-12-08 · [ABA-941](https://github.com/micode-ai/ai-budget-assistant/issues/982) — budget suggestions: median of last 3 complete financial months, display currency only, existing monthly allocations skipped, endpoint read-only and creation via the ordinary `addBudget`; page `features/budgets.md`
 
 ## Queries
 

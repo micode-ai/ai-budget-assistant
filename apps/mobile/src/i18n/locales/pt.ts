@@ -827,6 +827,14 @@ export default {
     choosePdf: 'Carregar PDF',
     userPromptPlaceholder: 'Instruções adicionais para a IA (opcional)',
   },
+  budgetSuggest: {
+    cta: 'Sugerir orçamentos a partir do meu histórico',
+    title: 'Orçamentos a partir das suas despesas',
+    hint: 'Os limites mensais propostos são a despesa mensal típica (mediana) dos seus últimos 3 meses completos, em {{currency}}. Edite ou desmarque qualquer linha.',
+    amountFor: 'Limite mensal de {{name}}',
+    total: '{{count}} selecionados · {{amount}} por mês',
+    confirm: 'Criar orçamentos',
+  },
   budgetNew: {
     reduce: {
       title: 'Reduzir face à tua despesa anterior',

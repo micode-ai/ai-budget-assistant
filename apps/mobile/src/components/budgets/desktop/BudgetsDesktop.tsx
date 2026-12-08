@@ -15,6 +15,7 @@ import {
 import { BudgetCard } from './BudgetCard';
 import { BudgetDialog } from './BudgetDialog';
 import { BudgetCreateDialog } from './BudgetCreateDialog';
+import { BudgetSuggestionsEntry } from '../BudgetSuggestions';
 
 /**
  * Desktop Budgets screen (`docs/design/2026-09-05-budgets-web.md`). Follows
@@ -109,6 +110,7 @@ export function BudgetsDesktop() {
                     <Text style={styles.emptyButtonText}>{t('budgets.createBudget')}</Text>
                   </Pressable>
                 )}
+                {canEdit && <BudgetSuggestionsEntry />}
               </View>
             </View>
           ) : (

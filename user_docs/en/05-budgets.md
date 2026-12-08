@@ -154,3 +154,7 @@ When you pick one category while creating a budget, choose **10 / 20 / 30% less*
 ## Month-end close-out
 
 Two days before the month (or your financial month) ends, the app sends a short checklist: uncategorized transactions, possible duplicates and recurring bills not logged yet. Tap a row to fix it on the usual screen; rows tick off as you go. Nothing is sent when everything is tidy. Turn it off in Settings → Notifications → Month-end checklist.
+
+## Budgets from your history
+
+Once you have at least two full months of expenses, the empty Budgets screen shows **Suggest budgets from my history**. The app proposes a monthly limit per category — the typical (median) monthly spend of your last 3 full months, rounded to a friendly number, in your display currency. Rare or one-off categories and categories that already have a monthly budget are left out. Edit any amount, untick rows you do not want, then tap **Create budgets**.

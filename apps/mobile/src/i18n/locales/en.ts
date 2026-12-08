@@ -833,6 +833,14 @@ export default {
     choosePdf: 'Upload PDF',
     userPromptPlaceholder: 'Additional instructions for AI (optional)',
   },
+  budgetSuggest: {
+    cta: 'Suggest budgets from my history',
+    title: 'Budgets from your spending',
+    hint: 'Proposed monthly limits are the typical (median) monthly spend of your last 3 full months, in {{currency}}. Edit or untick any row.',
+    amountFor: 'Monthly limit for {{name}}',
+    total: '{{count}} selected · {{amount}} per month',
+    confirm: 'Create budgets',
+  },
   budgetNew: {
     reduce: {
       title: 'Reduce by a share of your past spending',

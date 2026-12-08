@@ -9,6 +9,7 @@ import { getIntlLocale } from '@/i18n';
 import type { Budget } from '@budget/shared-types';
 import { useBudgetsScreenData } from '@/features/budgets/useBudgetsScreenData';
 import { fontFamilies } from '@/theme/typography';
+import { BudgetSuggestionsEntry } from './BudgetSuggestions';
 
 export function BudgetsMobile() {
   const { t } = useTranslation();
@@ -124,6 +125,7 @@ export function BudgetsMobile() {
         >
           <Text style={styles.addButtonText}>{t('budgets.createBudget')}</Text>
         </TouchableOpacity>
+        {canEdit && <BudgetSuggestionsEntry />}
       </View>
     );
   };

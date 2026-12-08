@@ -154,3 +154,7 @@ Ao escolher uma categoria ao criar um orçamento, você pode escolher **10 / 20 
 ## Fechamento do mês
 
 Dois dias antes do fim do mês (ou do seu mês financeiro), o app envia uma lista curta: transações sem categoria, possíveis duplicatas e pagamentos recorrentes ainda não registrados. Toque em uma linha para corrigir na tela de sempre; os passos concluídos são marcados sozinhos. Se estiver tudo em ordem, nada é enviado. Desative em Configurações → Notificações → Lista de fim de mês.
+
+## Orçamentos a partir do seu histórico
+
+Quando você tiver pelo menos dois meses completos de gastos, a tela de Orçamentos vazia mostra **Sugerir orçamentos a partir do meu histórico**. O app propõe um limite mensal por categoria: o gasto mensal típico (mediana) dos seus últimos 3 meses completos, arredondado, na sua moeda. Categorias raras ou pontuais e as que já têm orçamento mensal são omitidas. Edite os valores, desmarque linhas e toque em **Criar orçamentos**.

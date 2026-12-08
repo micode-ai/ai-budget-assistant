@@ -842,6 +842,14 @@ export default {
     choosePdf: 'Wgraj PDF',
     userPromptPlaceholder: 'Dodatkowe instrukcje dla AI (opcjonalnie)',
   },
+  budgetSuggest: {
+    cta: 'Zaproponuj budżety z mojej historii',
+    title: 'Budżety na podstawie Twoich wydatków',
+    hint: 'Proponowane miesięczne limity to typowe (mediana) miesięczne wydatki z ostatnich 3 pełnych miesięcy, w {{currency}}. Edytuj lub odznacz dowolny wiersz.',
+    amountFor: 'Miesięczny limit: {{name}}',
+    total: 'Wybrano: {{count}} · {{amount}} miesięcznie',
+    confirm: 'Utwórz budżety',
+  },
   budgetNew: {
     reduce: {
       title: 'Zmniejsz o część dotychczasowych wydatków',
