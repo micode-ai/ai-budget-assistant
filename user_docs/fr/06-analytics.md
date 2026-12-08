@@ -207,3 +207,7 @@ Si le compte a un véhicule, la carte **Véhicules** indique ce que chacun a co�
 ## Factures de ce mois
 
 L'onglet Analyses liste vos abonnements, dépenses récurrentes, échéances de paiement échelonné et dettes empruntées du mois en cours, par date d'échéance, avec le total restant à payer. Une facture se coche toute seule quand vous enregistrez un paiement de même nom et de montant proche (à environ un quart près), y compris ceux capturés depuis les notifications bancaires et les imports. Si un paiement ne fait que ressembler, la ligne l'indique mais reste impayée. Les factures en retard sont surlignées ; touchez une ligne pour l'ouvrir.
+
+## Essentiel et flexible
+
+L'onglet Analyses montre la part des dépenses du mois qui est essentielle et celle qui est flexible, avec une tendance sur six mois. Les courses et les charges démarrent comme essentielles, les loisirs ou les achats comme flexibles. Touchez « Afficher les catégories » et choisissez une étiquette pour chaque catégorie ; une sous-catégorie suit sa catégorie parente. Les catégories sans étiquette sont comptées à part. C'est une aide à la planification, pas un jugement.

@@ -16,6 +16,7 @@ import { TrendAndWeekdayRow } from './TrendAndWeekdayRow';
 import { CashFlowRow } from './CashFlowRow';
 import { CashFlowForecastCard } from '../CashFlowForecastCard';
 import { BillsChecklistCard } from '../BillsChecklistCard';
+import { NeedsWantsCard } from '../NeedsWantsCard';
 import { YearOverYearCard } from '../YearOverYearCard';
 import { SpendingCalendarCard } from '../SpendingCalendarCard';
 import { BreakdownGrid } from './BreakdownGrid';
@@ -114,6 +115,7 @@ export function AnalyticsDesktop() {
     cashFlowAnalytics,
     cashFlowForecast,
     billsChecklist,
+    needsWants,
     yearOverYear,
     spendingCalendar,
     tagSpending,
@@ -204,6 +206,7 @@ export function AnalyticsDesktop() {
               <CashFlowRow analytics={cashFlowAnalytics} currency={currency} />
 
               {billsChecklist && <BillsChecklistCard checklist={billsChecklist} />}
+              {needsWants && <NeedsWantsCard data={needsWants.data} reload={needsWants.reload} />}
               {cashFlowForecast && <CashFlowForecastCard forecast={cashFlowForecast} />}
 
               {yearOverYear && <YearOverYearCard data={yearOverYear} currency={currency} />}

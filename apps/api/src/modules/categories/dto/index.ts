@@ -71,6 +71,11 @@ export class UpdateCategoryDto {
   @IsString()
   @IsIn(['TOTAL', 'CP01', 'CP02', 'CP03', 'CP04', 'CP05', 'CP06', 'CP07', 'CP08', 'CP09', 'CP10', 'CP11', 'CP12', 'CP13'])
   coicopDivision?: string;
+
+  /** Needs-vs-wants label; null resets to the seeded default / parent. */
+  @IsOptional()
+  @IsIn(['essential', 'flexible', null])
+  spendingNature?: 'essential' | 'flexible' | null;
 }
 
 export class MergeCategoryDto {

@@ -238,6 +238,11 @@ export class CategoriesService {
       throw new ForbiddenException('coicopDivision can only be set on an account category');
     }
 
+    // A system row is global: a label set on it would change every account's split.
+    if (dto?.spendingNature !== undefined && category.accountId == null) {
+      throw new ForbiddenException('spendingNature can only be set on an account category');
+    }
+
     // systemKey / nameCustomized are server-owned: never taken from a client.
     const {
       clientId: _ignoredClientId,

@@ -1298,6 +1298,10 @@ Se a conta tiver um veículo, o cartão **Veículos** mostra quanto custou cada 
 ## Contas deste mês
 
 O separador Análise lista as suas subscrições, despesas recorrentes, prestações e dívidas contraídas do mês atual por data de vencimento, com o total que falta pagar. Uma conta marca-se sozinha quando regista um pagamento com o mesmo nome e um valor semelhante (dentro de cerca de um quarto), incluindo os captados de notificações bancárias e importações. Se um pagamento apenas parecer semelhante, a linha indica-o mas continua por pagar. As contas em atraso ficam destacadas; toque numa linha para a abrir.
+
+## Essencial e flexível
+
+O separador Análise mostra quanto da despesa deste mês é essencial e quanto é flexível, com uma tendência de seis meses. Supermercado e contas começam como essenciais; lazer ou compras, como flexíveis. Toque em «Mostrar categorias» e escolha uma etiqueta para cada categoria; uma subcategoria segue a principal. As categorias sem etiqueta são contadas à parte. É uma ajuda de planeamento, não um juízo.
 `,
   },
   {

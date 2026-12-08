@@ -1297,6 +1297,10 @@ Heeft de rekening een voertuig, dan toont de kaart **Voertuigen** wat elk de afg
 ## Rekeningen deze maand
 
 Het tabblad Analyse toont je abonnementen, terugkerende uitgaven, termijnbetalingen en geleende schulden van de huidige maand op vervaldatum, met het bedrag dat nog betaald moet worden. Een rekening vinkt zichzelf af wanneer je een betaling boekt met dezelfde naam en een vergelijkbaar bedrag (binnen ongeveer een kwart), ook uit bankmeldingen en imports. Lijkt een betaling alleen maar op een rekening, dan staat dat bij de rij, maar blijft ze openstaan. Te late rekeningen zijn gemarkeerd; tik op een rij om te openen.
+
+## Noodzakelijk en flexibel
+
+Het tabblad Analyse toont hoeveel van de uitgaven van deze maand noodzakelijk en hoeveel flexibel is, met een trend over zes maanden. Boodschappen en vaste lasten beginnen als noodzakelijk, entertainment of shoppen als flexibel. Tik op 'Categorieën tonen' en kies een label voor een categorie; een subcategorie volgt de hoofdcategorie. Categorieën zonder label worden apart geteld. Het is een planningshulp, geen oordeel.
 `,
   },
   {

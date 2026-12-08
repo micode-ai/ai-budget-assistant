@@ -1297,6 +1297,10 @@ Si la cuenta tiene un vehículo, la tarjeta **Vehículos** muestra lo que costó
 ## Facturas de este mes
 
 La pestaña Análisis enumera tus suscripciones, gastos recurrentes, cuotas y deudas pedidas del mes actual por fecha de vencimiento, con el total que falta por pagar. Una factura se marca sola cuando registras un pago con el mismo nombre y un importe similar (dentro de aproximadamente un cuarto), incluidos los capturados desde notificaciones bancarias e importaciones. Si un pago solo parece similar, la fila lo indica pero sigue sin pagar. Las facturas vencidas se resaltan; toca una fila para abrirla.
+
+## Esencial y flexible
+
+La pestaña Análisis muestra cuánto del gasto de este mes es esencial y cuánto flexible, con una tendencia de seis meses. Supermercado y suministros empiezan como esenciales; ocio o compras, como flexibles. Toca «Mostrar categorías» y elige una etiqueta para cada categoría; una subcategoría sigue a su principal. Las categorías sin etiqueta se cuentan aparte. Es una ayuda de planificación, no un juicio.
 `,
   },
   {

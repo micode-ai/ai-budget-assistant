@@ -12,6 +12,7 @@ import { useProjectStore } from '@/stores/projectStore';
 import { useAnalytics, type TimeRange } from '@/features/analytics/useAnalytics';
 import { useCashFlowForecast } from '@/features/analytics/useCashFlowForecast';
 import { useBillsChecklist } from '@/features/analytics/useBillsChecklist';
+import { useNeedsWants } from '@/features/analytics/useNeedsWants';
 import { useHabitCosts } from '@/features/analytics/useHabitCosts';
 import { getIntlLocale } from '@/i18n';
 import { usePeriodNavigation } from '@/hooks/usePeriodNavigation';
@@ -47,6 +48,7 @@ export function useAnalyticsScreenData() {
   // Forward-looking, so only meaningful while the CURRENT period is open.
   const cashFlowForecast = useCashFlowForecast(isCurrentPeriod);
   const billsChecklist = useBillsChecklist(isCurrentPeriod);
+  const needsWants = useNeedsWants();
 
   const { aiInsights, aiInsightsProGated, loadAIInsights } = useInsightsStore();
   const { loadRates } = useExchangeRateStore();
@@ -138,6 +140,7 @@ export function useAnalyticsScreenData() {
     cashFlowAnalytics,
     cashFlowForecast,
     billsChecklist,
+    needsWants,
     yearOverYear,
     spendingCalendar,
     tagSpending,

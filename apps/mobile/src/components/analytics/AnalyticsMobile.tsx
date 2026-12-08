@@ -8,7 +8,7 @@ import {
   AnalyticsHeader, SummaryCards, SpendingTrendChart, CategoryBreakdown,
   IncomeCategoryBreakdown, MerchantBreakdown, MemberBreakdown, TagBreakdown, ProjectBreakdown,
   DayOfWeekSection, QuickInsights, TopReceiptItems, AiInsightsSection,
-  InflationIndexSection, SavingsDetailSheet, CashFlowCard, CommitmentsCard, CashFlowForecastCard, BillsChecklistCard, YearOverYearCard, SpendingCalendarCard,
+  InflationIndexSection, SavingsDetailSheet, CashFlowCard, CommitmentsCard, CashFlowForecastCard, BillsChecklistCard, NeedsWantsCard, YearOverYearCard, SpendingCalendarCard,
   DiscoveryStrip, HabitCostCard,
 } from '@/components/analytics';
 import { useAnalyticsScreenData } from '@/features/analytics/useAnalyticsScreenData';
@@ -58,6 +58,7 @@ export function AnalyticsMobile() {
     cashFlowAnalytics,
     cashFlowForecast,
     billsChecklist,
+    needsWants,
     yearOverYear,
     spendingCalendar,
     tagSpending,
@@ -118,6 +119,7 @@ export function AnalyticsMobile() {
           <CommitmentsCard commitments={cashFlowAnalytics.commitments} currency={currency} />
         )}
         {billsChecklist && <BillsChecklistCard checklist={billsChecklist} />}
+        {needsWants && <NeedsWantsCard data={needsWants.data} reload={needsWants.reload} />}
         {cashFlowForecast && <CashFlowForecastCard forecast={cashFlowForecast} />}
         {yearOverYear && <YearOverYearCard data={yearOverYear} currency={currency} />}
         {spendingCalendar && <SpendingCalendarCard data={spendingCalendar} currency={currency} />}

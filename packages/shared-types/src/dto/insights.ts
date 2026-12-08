@@ -343,3 +343,34 @@ export interface BillsChecklistResponse {
   fxApproximate: boolean;
   encryptionRestricted?: boolean;
 }
+
+// ---- Needs vs wants split (docs/contracts/needs-vs-wants-split.md) ----
+
+export type SpendingNatureSource = 'user' | 'default' | 'inherited' | 'none';
+
+export interface NeedsWantsMonth {
+  /** `YYYY-MM`. */
+  month: string;
+  essential: number;
+  flexible: number;
+  unsorted: number;
+}
+
+export interface NeedsWantsCategory {
+  categoryId: string | null;
+  name: string;
+  icon?: string | null;
+  nature: 'essential' | 'flexible' | null;
+  source: SpendingNatureSource;
+  /** Current month, in `baseCurrency`. */
+  amount: number;
+}
+
+export interface NeedsWantsResponse {
+  baseCurrency: string;
+  months: NeedsWantsMonth[];
+  current: { essential: number; flexible: number; unsorted: number; essentialPct: number | null };
+  categories: NeedsWantsCategory[];
+  fxApproximate: boolean;
+  encryptionRestricted?: boolean;
+}

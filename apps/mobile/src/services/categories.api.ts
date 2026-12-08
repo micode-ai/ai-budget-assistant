@@ -30,6 +30,8 @@ export const categoriesApi = {
       icon?: string;
       color?: string;
       coicopDivision?: CoicopDivision | null;
+      /** Needs-vs-wants label; `null` resets to the default. Online only. */
+      spendingNature?: 'essential' | 'flexible' | null;
       /** A server id or a clientId; `null` clears the parent. */
       parentId?: string | null;
     },

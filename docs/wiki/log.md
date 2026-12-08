@@ -511,6 +511,7 @@ Newest last within each section.
 - 2026-12-08 · [ABA-937](https://github.com/micode-ai/ai-budget-assistant/issues/978) — monthly bills checklist: ticks only on name + amount band, category-only is a suggestion; a paid subscription's occurrence is found one cycle back since booking advances `nextRenewalDate`; no table — `features/bills-checklist.md`.
 - 2026-12-08 · [ABA-938](https://github.com/micode-ai/ai-budget-assistant/issues/979) — entry-time typo prompt when an amount is >=10x the category median, local only, toggle in settings; page `features/unusual-amount-confirm.md`.
 - 2026-12-08 · [ABA-939](https://github.com/micode-ai/ai-budget-assistant/issues/980) — statement closing-balance check: parsers return per-currency balances, preview carries `balanceCheck` (Revolut first) — `features/bank-statement-import.md`.
+- 2026-12-08 · [ABA-940](https://github.com/micode-ai/ai-budget-assistant/issues/981) — essential/flexible split: `Category.spendingNature` resolved own → seeded default → parent → none, unsorted kept apart, online-only label; page `features/needs-wants-split.md`.
 
 ## Queries
 

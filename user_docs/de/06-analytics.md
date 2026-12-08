@@ -207,3 +207,7 @@ Hat das Konto ein Fahrzeug, zeigt die Karte **Fahrzeuge**, was jedes in den letz
 ## Rechnungen diesen Monat
 
 Die Registerkarte Analyse listet deine Abos, wiederkehrenden Ausgaben, Ratenzahlungen und geliehenen Schulden des aktuellen Monats nach Fälligkeit, mit der Summe, die noch zu zahlen ist. Eine Rechnung hakt sich selbst ab, wenn du eine Zahlung mit gleichem Namen und ähnlichem Betrag (etwa ein Viertel Abweichung) buchst, auch aus Bankbenachrichtigungen und Importen. Sieht eine Zahlung nur ähnlich aus, wird das vermerkt, die Zeile bleibt aber offen. Überfällige Rechnungen sind hervorgehoben; tippe auf eine Zeile, um sie zu öffnen.
+
+## Notwendig und flexibel
+
+Der Analyse-Tab zeigt, wie viel der Ausgaben dieses Monats notwendig und wie viel flexibel ist, mit einem Sechs-Monats-Trend. Lebensmittel und Nebenkosten starten als notwendig, Unterhaltung oder Shopping als flexibel. Tippe auf „Kategorien anzeigen“ und wähle für jede Kategorie ein Label; eine Unterkategorie folgt ihrer Hauptkategorie. Kategorien ohne Label werden separat gezählt. Es ist eine Planungshilfe, keine Bewertung.
