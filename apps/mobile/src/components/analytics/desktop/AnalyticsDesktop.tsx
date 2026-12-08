@@ -15,6 +15,7 @@ import { AnalyticsSummaryStrip } from './AnalyticsSummaryStrip';
 import { TrendAndWeekdayRow } from './TrendAndWeekdayRow';
 import { CashFlowRow } from './CashFlowRow';
 import { CashFlowForecastCard } from '../CashFlowForecastCard';
+import { BillsChecklistCard } from '../BillsChecklistCard';
 import { YearOverYearCard } from '../YearOverYearCard';
 import { SpendingCalendarCard } from '../SpendingCalendarCard';
 import { BreakdownGrid } from './BreakdownGrid';
@@ -112,6 +113,7 @@ export function AnalyticsDesktop() {
     predictions,
     cashFlowAnalytics,
     cashFlowForecast,
+    billsChecklist,
     yearOverYear,
     spendingCalendar,
     tagSpending,
@@ -201,6 +203,7 @@ export function AnalyticsDesktop() {
             <>
               <CashFlowRow analytics={cashFlowAnalytics} currency={currency} />
 
+              {billsChecklist && <BillsChecklistCard checklist={billsChecklist} />}
               {cashFlowForecast && <CashFlowForecastCard forecast={cashFlowForecast} />}
 
               {yearOverYear && <YearOverYearCard data={yearOverYear} currency={currency} />}

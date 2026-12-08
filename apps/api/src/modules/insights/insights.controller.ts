@@ -6,6 +6,7 @@ import { StoryService } from './story.service';
 import { FatFinderService } from './fat-finder.service';
 import { SafeToSpendService } from './safe-to-spend.service';
 import { CashFlowForecastService } from './cash-flow-forecast.service';
+import { BillsChecklistService } from './bills-checklist.service';
 import { WrappedService } from './wrapped.service';
 import { InflationShieldService } from './inflation-shield.service';
 import { ContextHintsService } from './context-hints.service';
@@ -36,6 +37,7 @@ export class InsightsController {
     private readonly realSalaryBriefPdf: RealSalaryBriefPdf,
     private readonly cashFlowForecastService: CashFlowForecastService,
     private readonly contextHintsService: ContextHintsService,
+    private readonly billsChecklistService: BillsChecklistService,
   ) {}
 
   @Get()
@@ -85,6 +87,15 @@ export class InsightsController {
   @Get('cash-flow-forecast')
   async getCashFlowForecast(@Req() req: AuthenticatedRequest) {
     return this.cashFlowForecastService.getForecast(req.accountId, req.user.currencyCode || 'USD');
+  }
+
+  /**
+   * GET /insights/bills-checklist
+   * What is left to pay this financial month. Read-only and FREE; viewers may read it.
+   */
+  @Get('bills-checklist')
+  async getBillsChecklist(@Req() req: AuthenticatedRequest) {
+    return this.billsChecklistService.getChecklist(req.accountId, req.user.currencyCode || 'USD');
   }
 
   /**

@@ -1288,6 +1288,11 @@ Si le compte a un véhicule, la carte **Véhicules** indique ce que chacun a co�
 ---
 
 *Voir aussi : Budgets | Histoire des depenses | Export et rapports*
+
+
+## Factures de ce mois
+
+L'onglet Analyses liste vos abonnements, dépenses récurrentes, échéances de paiement échelonné et dettes empruntées du mois en cours, par date d'échéance, avec le total restant à payer. Une facture se coche toute seule quand vous enregistrez un paiement de même nom et de montant proche (à environ un quart près), y compris ceux capturés depuis les notifications bancaires et les imports. Si un paiement ne fait que ressembler, la ligne l'indique mais reste impayée. Les factures en retard sont surlignées ; touchez une ligne pour l'ouvrir.
 `,
   },
   {

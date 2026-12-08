@@ -17,6 +17,7 @@ export { MemberBreakdown } from './MemberBreakdown';
 export { CashFlowCard } from './CashFlowCard';
 export { CommitmentsCard } from './CommitmentsCard';
 export { CashFlowForecastCard } from './CashFlowForecastCard';
+export { BillsChecklistCard } from './BillsChecklistCard';
 export { YearOverYearCard } from './YearOverYearCard';
 export { SpendingCalendarCard } from './SpendingCalendarCard';
 export { DiscoveryStrip } from './DiscoveryStrip';

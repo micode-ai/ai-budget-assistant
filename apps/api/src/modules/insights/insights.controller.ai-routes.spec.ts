@@ -30,6 +30,7 @@ function buildController(overrides: {
     undefined as any, // realSalaryBriefPdf — not exercised here
     undefined as any, // cashFlowForecastService — not exercised here
     undefined as any, // contextHintsService — not exercised here
+    undefined as any, // billsChecklistService — not exercised here
   );
 
   return { ctrl, insightsService, aiInsightsService, storyService, fatFinderService };

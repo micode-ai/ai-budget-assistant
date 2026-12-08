@@ -202,3 +202,8 @@ Se a conta tiver um veículo, o cartão **Veículos** mostra quanto custou cada 
 ---
 
 *Ver também: [Orçamentos](./05-budgets.md) | [História dos gastos](./08-spending-story.md) | [Exportação e relatórios](./16-export-reports.md)*
+
+
+## Contas deste mês
+
+O separador Análise lista as suas subscrições, despesas recorrentes, prestações e dívidas contraídas do mês atual por data de vencimento, com o total que falta pagar. Uma conta marca-se sozinha quando regista um pagamento com o mesmo nome e um valor semelhante (dentro de cerca de um quarto), incluindo os captados de notificações bancárias e importações. Se um pagamento apenas parecer semelhante, a linha indica-o mas continua por pagar. As contas em atraso ficam destacadas; toque numa linha para a abrir.

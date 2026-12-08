@@ -202,3 +202,8 @@ Si la cuenta tiene un vehículo, la tarjeta **Vehículos** muestra lo que costó
 ---
 
 *Ver tambien: [Presupuestos](./05-budgets.md) | [Historia de gastos](./08-spending-story.md) | [Exportacion e informes](./16-export-reports.md)*
+
+
+## Facturas de este mes
+
+La pestaña Análisis enumera tus suscripciones, gastos recurrentes, cuotas y deudas pedidas del mes actual por fecha de vencimiento, con el total que falta por pagar. Una factura se marca sola cuando registras un pago con el mismo nombre y un importe similar (dentro de aproximadamente un cuarto), incluidos los capturados desde notificaciones bancarias e importaciones. Si un pago solo parece similar, la fila lo indica pero sigue sin pagar. Las facturas vencidas se resaltan; toca una fila para abrirla.

@@ -1288,6 +1288,11 @@ Gdy konto ma pojazd, karta **Pojazdy** pokazuje, ile każdy kosztował w ostatni
 ---
 
 *Zobacz takze: Budzety | Historia wydatkow | Eksport i raporty*
+
+
+## Rachunki w tym miesiącu
+
+Karta Analityka wyświetla subskrypcje, wydatki cykliczne, raty i pożyczone długi z bieżącego miesiąca według terminu, wraz z kwotą, która jeszcze została do zapłaty. Rachunek odhacza się sam, gdy zaksięgujesz płatność o tej samej nazwie i podobnej kwocie (w granicach około jednej czwartej), także z powiadomień bankowych i importów. Jeśli płatność tylko wygląda podobnie, wiersz to zaznacza, ale pozostaje niezapłacony. Rachunki po terminie są wyróżnione; dotknij wiersza, aby go otworzyć.
 `,
   },
   {

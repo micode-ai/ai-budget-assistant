@@ -1,0 +1,100 @@
+import { View, Text, TouchableOpacity } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useTranslation } from 'react-i18next';
+import { router } from 'expo-router';
+import { formatCurrency } from '@budget/shared-utils';
+import { useTheme, useStyles, type Theme } from '@/theme';
+import { getIntlLocale } from '@/i18n';
+import { fontFamilies } from '@/theme/typography';
+import type { BillsChecklistResponse } from '@budget/shared-types';
+
+interface Props {
+  checklist: BillsChecklistResponse;
+}
+
+/** `YYYY-MM-DD` as a LOCAL date — never `new Date(string)`, which reads it as UTC. */
+function parseDay(iso: string): Date {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+/**
+ * "What is left to pay this month", from `GET /insights/bills-checklist`.
+ * Rows tick themselves when the matching payment is booked; a probable but
+ * unconfirmed payment is only hinted. Shared by phone and desktop;
+ * docs/contracts/monthly-bills-checklist.md.
+ */
+export function BillsChecklistCard({ checklist }: Props) {
+  const { t } = useTranslation();
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
+  const currency = checklist.baseCurrency;
+  const dayFormat = new Intl.DateTimeFormat(getIntlLocale(), { day: 'numeric', month: 'short' });
+  const total = checklist.items.length;
+
+  return (
+    <View style={styles.section}>
+      <Text style={styles.sectionTitle}>{t('analytics.billsTitle')}</Text>
+      <View style={styles.card}>
+        <Text style={styles.headline}>
+          {checklist.dueCount === 0
+            ? t('analytics.billsAllPaid')
+            : t('analytics.billsRemaining', { amount: formatCurrency(checklist.totalRemaining, currency) })}
+        </Text>
+        <Text style={styles.progress}>
+          {t('analytics.billsProgress', { paid: checklist.paidCount, total })}
+        </Text>
+        {checklist.items.map((item) => {
+          const paid = item.status === 'paid';
+          const overdue = item.status === 'overdue';
+          return (
+            <TouchableOpacity
+              key={item.key}
+              style={styles.row}
+              onPress={() => router.push(item.route as never)}
+              accessibilityRole="button"
+              accessibilityLabel={`${item.label} ${formatCurrency(item.amount, currency)}`}
+              accessibilityState={{ checked: paid }}
+            >
+              <Ionicons
+                name={paid ? 'checkmark-circle' : overdue ? 'alert-circle' : 'ellipse-outline'}
+                size={22}
+                color={paid ? theme.colors.success : overdue ? theme.colors.danger : theme.colors.textTertiary}
+              />
+              <View style={styles.rowText}>
+                <Text style={[styles.label, paid && styles.paidText]} numberOfLines={1}>{item.label}</Text>
+                <Text style={[styles.meta, overdue && { color: theme.colors.danger }]} numberOfLines={1}>
+                  {overdue ? `${t('analytics.billsOverdue')} · ` : ''}
+                  {dayFormat.format(parseDay(item.dueDate))}
+                  {item.suggestedExpenseId && !paid ? ` · ${t('analytics.billsSuggested')}` : ''}
+                </Text>
+              </View>
+              <Text style={[styles.amount, paid && styles.paidText]}>{formatCurrency(item.amount, currency)}</Text>
+            </TouchableOpacity>
+          );
+        })}
+        {checklist.fxApproximate && <Text style={styles.note}>{t('analytics.billsFx')}</Text>}
+      </View>
+    </View>
+  );
+}
+
+const createStyles = (theme: Theme) => ({
+  section: { marginBottom: theme.spacing[5] },
+  sectionTitle: { ...theme.textStyles.h3, color: theme.colors.textPrimary, marginBottom: theme.spacing[3] },
+  card: {
+    backgroundColor: theme.colors.surface,
+    borderRadius: theme.borderRadius.xl,
+    padding: theme.spacing[4],
+    ...theme.shadows.sm,
+  },
+  headline: { ...theme.textStyles.bodyMedium, fontFamily: fontFamilies.semiBold, color: theme.colors.textPrimary },
+  progress: { ...theme.textStyles.caption, color: theme.colors.textTertiary, marginBottom: theme.spacing[2] },
+  row: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: theme.spacing[3], paddingVertical: theme.spacing[2] },
+  rowText: { flex: 1, minWidth: 0 },
+  label: { ...theme.textStyles.body, color: theme.colors.textPrimary },
+  meta: { ...theme.textStyles.caption, color: theme.colors.textTertiary },
+  amount: { ...theme.textStyles.bodyMedium, color: theme.colors.textPrimary, fontVariant: ['tabular-nums' as const] },
+  paidText: { color: theme.colors.textTertiary, textDecorationLine: 'line-through' as const },
+  note: { ...theme.textStyles.caption, color: theme.colors.textTertiary, marginTop: theme.spacing[2] },
+});

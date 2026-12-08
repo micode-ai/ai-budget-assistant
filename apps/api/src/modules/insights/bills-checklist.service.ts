@@ -1,0 +1,187 @@
+import { Injectable } from '@nestjs/common';
+import { PrismaService } from '../../database/prisma.service';
+import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
+import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
+import { convertAmount, getRatesSafe } from '../../common/utils/fx';
+import { financialMonth } from '../../common/utils/financial-month';
+import { addCycle, addPeriod, isoDay, startOfDay, type BillingCycle } from '../../common/utils/cash-flow-dates';
+import type { BillChecklistItem, BillsChecklistResponse } from '@budget/shared-types';
+import { resolveBills, type BillInput, type BillExpense } from './bills-checklist.util';
+
+const MAX_EXPENSES = 2000;
+
+function subtractCycle(date: Date, cycle: BillingCycle): Date {
+  const prev = new Date(date);
+  if (cycle === 'weekly') prev.setDate(prev.getDate() - 7);
+  else if (cycle === 'monthly') prev.setMonth(prev.getMonth() - 1);
+  else if (cycle === 'quarterly') prev.setMonth(prev.getMonth() - 3);
+  else prev.setFullYear(prev.getFullYear() - 1);
+  return prev;
+}
+
+/**
+ * "What is left to pay this month": subscriptions, recurring series, instalment
+ * payments and borrowed debts of the account's financial month, each ticked
+ * only when a booked expense matches it. Computed per request, no table of its
+ * own. See docs/contracts/monthly-bills-checklist.md.
+ */
+@Injectable()
+export class BillsChecklistService {
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly exchangeRateService: ExchangeRateService,
+  ) {}
+
+  async getChecklist(accountId: string, base: string, now: Date = new Date()): Promise<BillsChecklistResponse> {
+    const account = await this.prisma.account.findUnique({
+      where: { id: accountId },
+      select: { encryptionTier: true, monthAnchorDay: true },
+    });
+    if ((account?.encryptionTier ?? 0) >= 2) {
+      return { encryptionRestricted: true, baseCurrency: base } as BillsChecklistResponse;
+    }
+    const today = startOfDay(now);
+    const { start, end } = financialMonth(now, account?.monthAnchorDay ?? null);
+    const periodStart = startOfDay(start);
+    const periodEnd = startOfDay(end);
+    const rates = await getRatesSafe(this.exchangeRateService, base);
+    let fxApproximate = false;
+    const toBase = (amount: number, currency: string): number | null => {
+      const v = convertAmount(amount, currency, base, rates);
+      if (currency !== base) fxApproximate = true;
+      if (v === null) fxApproximate = true;
+      return v;
+    };
+
+    const [subs, recurring, payments, borrowed, expenses] = await Promise.all([
+      this.prisma.userSubscription.findMany({
+        where: { accountId, isActive: true },
+        select: { id: true, name: true, amount: true, currencyCode: true, billingCycle: true, nextRenewalDate: true, categoryId: true },
+      }),
+      this.prisma.expense.findMany({
+        where: {
+          accountId, isRecurring: true, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE,
+          recurringId: { not: null }, recurringPeriod: { in: ['monthly', 'yearly'] },
+        },
+        select: { id: true, recurringId: true, recurringPeriod: true, date: true, amount: true, currencyCode: true, description: true, merchant: true, categoryId: true },
+        orderBy: { date: 'desc' },
+      }),
+      this.prisma.installmentPayment.findMany({
+        where: { accountId, dueDate: { gte: periodStart, lte: periodEnd }, status: { in: ['pending', 'paid'] }, plan: { status: 'active' } },
+        select: { id: true, planId: true, dueDate: true, amount: true, status: true, expenseId: true, plan: { select: { name: true, currencyCode: true, categoryId: true } } },
+      }),
+      this.prisma.income.findMany({
+        where: { accountId, isDeleted: false, isDebt: true, debtDueDate: { not: null, lte: periodEnd } },
+        select: { id: true, amount: true, currencyCode: true, debtDueDate: true, debtContactName: true },
+      }),
+      this.prisma.expense.findMany({
+        where: {
+          accountId, isDeleted: false, isPlanned: false, isDebtRepayment: false, ...EXCLUDE_SPLIT_RECEIVABLE,
+          date: { gte: periodStart, lte: new Date(periodEnd.getTime() + 86_399_999) },
+        },
+        select: { id: true, amount: true, currencyCode: true, date: true, description: true, merchant: true, categoryId: true },
+        orderBy: { date: 'asc' },
+        take: MAX_EXPENSES,
+      }),
+    ]);
+
+    const meta = new Map<string, { source: BillChecklistItem['source']; route: string }>();
+    const bills: BillInput[] = [];
+    const add = (key: string, source: BillChecklistItem['source'], route: string, label: string, dueDate: Date, amount: number, currency: string, categoryId?: string | null) => {
+      const v = toBase(amount, currency);
+      if (v === null) return;
+      meta.set(key, { source, route });
+      bills.push({ key, label, dueDate, amount: v, currencyCode: base, categoryId });
+    };
+
+    for (const s of subs) {
+      const cycle = s.billingCycle as BillingCycle;
+      if (cycle === 'weekly') continue;
+      // A renewal already booked has advanced nextRenewalDate, so look one cycle back as well.
+      let cur = startOfDay(new Date(s.nextRenewalDate));
+      for (let prev = subtractCycle(cur, cycle); prev >= periodStart; prev = subtractCycle(cur, cycle)) cur = prev;
+      for (; cur <= periodEnd; cur = addCycle(cur, cycle)) {
+        if (cur >= periodStart) add(`sub:${s.id}:${isoDay(cur)}`, 'subscription', '/subscriptions', s.name, cur, Number(s.amount), s.currencyCode, s.categoryId);
+      }
+    }
+    const seen = new Set<string>();
+    for (const t of recurring) {
+      if (!t.recurringId || seen.has(t.recurringId)) continue;
+      seen.add(t.recurringId);
+      const label = t.description || t.merchant || '';
+      const period = t.recurringPeriod as string;
+      let cur = startOfDay(new Date(t.date));
+      for (; cur <= periodEnd; cur = addPeriod(cur, period)) {
+        if (cur >= periodStart) add(`rec:${t.recurringId}:${isoDay(cur)}`, 'recurring', `/expense/${t.id}`, label, cur, Number(t.amount), t.currencyCode, t.categoryId);
+      }
+    }
+
+    const resolved = resolveBills(
+      bills,
+      expenses.flatMap((e): BillExpense[] => {
+        const v = toBase(Number(e.amount), e.currencyCode);
+        return v === null ? [] : [{ id: e.id, amount: v, currencyCode: base, date: startOfDay(new Date(e.date)), description: e.description, merchant: e.merchant, categoryId: e.categoryId }];
+      }),
+      today, periodStart, periodEnd,
+    );
+
+    const items: BillChecklistItem[] = resolved.map((r) => ({
+      key: r.key, source: meta.get(r.key)!.source, route: meta.get(r.key)!.route, label: r.label,
+      dueDate: isoDay(r.dueDate), amount: round(r.amount), status: r.status,
+      ...(r.paidExpenseId ? { paidExpenseId: r.paidExpenseId } : {}),
+      ...(r.suggestedExpenseId ? { suggestedExpenseId: r.suggestedExpenseId } : {}),
+    }));
+
+    // Instalment payments carry their own paid state (the booked expense id).
+    for (const p of payments) {
+      const v = toBase(Number(p.amount), p.plan.currencyCode);
+      if (v === null) continue;
+      const due = startOfDay(new Date(p.dueDate));
+      items.push({
+        key: `inst:${p.id}`, source: 'installment', route: `/installments/${p.planId}`, label: p.plan.name,
+        dueDate: isoDay(due), amount: round(v),
+        status: p.status === 'paid' ? 'paid' : due < today ? 'overdue' : 'due',
+        ...(p.status === 'paid' && p.expenseId ? { paidExpenseId: p.expenseId } : {}),
+      });
+    }
+
+    // Borrowed debts: remaining balance, overdue ones from earlier periods stay visible.
+    if (borrowed.length > 0) {
+      const repayments = await this.prisma.expense.findMany({
+        where: { accountId, isDeleted: false, isDebtRepayment: true, relatedDebtIncomeId: { in: borrowed.map((b) => b.id) } },
+        select: { relatedDebtIncomeId: true, amount: true },
+      });
+      const repaid = new Map<string, number>();
+      for (const r of repayments) {
+        if (r.relatedDebtIncomeId) repaid.set(r.relatedDebtIncomeId, (repaid.get(r.relatedDebtIncomeId) ?? 0) + Number(r.amount));
+      }
+      for (const b of borrowed) {
+        const remaining = Number(b.amount) - (repaid.get(b.id) ?? 0);
+        const v = remaining > 0 ? toBase(remaining, b.currencyCode) : null;
+        if (v === null || !b.debtDueDate) continue;
+        const due = startOfDay(new Date(b.debtDueDate));
+        items.push({
+          key: `debt:${b.id}`, source: 'debt', route: '/debts', label: b.debtContactName ?? '',
+          dueDate: isoDay(due), amount: round(v), status: due < today ? 'overdue' : 'due',
+        });
+      }
+    }
+
+    items.sort((a, b) => a.dueDate.localeCompare(b.dueDate) || a.label.localeCompare(b.label));
+    const open = items.filter((i) => i.status !== 'paid');
+    return {
+      baseCurrency: base,
+      periodStart: isoDay(periodStart),
+      periodEnd: isoDay(periodEnd),
+      items,
+      totalRemaining: round(open.reduce((s, i) => s + i.amount, 0)),
+      paidCount: items.length - open.length,
+      dueCount: open.length,
+      fxApproximate,
+    };
+  }
+}
+
+function round(n: number): number {
+  return Math.round(n * 100) / 100;
+}

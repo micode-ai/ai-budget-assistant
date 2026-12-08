@@ -1289,6 +1289,11 @@ Se a conta tiver um veículo, o cartão **Veículos** mostra quanto custou cada 
 ---
 
 *Veja também: Orçamentos | História dos gastos | Exportação e relatórios*
+
+
+## Contas deste mês
+
+A aba Análise lista suas assinaturas, despesas recorrentes, parcelas e dívidas contraídas do mês atual por data de vencimento, com o total que falta pagar. Uma conta se marca sozinha quando você registra um pagamento com o mesmo nome e um valor parecido (dentro de cerca de um quarto), inclusive os captados de notificações bancárias e importações. Se um pagamento apenas parecer semelhante, a linha indica isso, mas continua em aberto. As contas atrasadas ficam destacadas; toque em uma linha para abri-la.
 `,
   },
   {

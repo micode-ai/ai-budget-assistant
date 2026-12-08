@@ -309,3 +309,37 @@ export interface NetWorthResponse {
   fxApproximate: boolean;
   computedAt: string;
 }
+
+// ---- Monthly bills checklist (docs/contracts/monthly-bills-checklist.md) ----
+
+export type BillSource = 'subscription' | 'recurring' | 'installment' | 'debt';
+export type BillStatus = 'paid' | 'due' | 'overdue';
+
+export interface BillChecklistItem {
+  key: string;
+  source: BillSource;
+  label: string;
+  /** `YYYY-MM-DD`. */
+  dueDate: string;
+  /** In `baseCurrency`. */
+  amount: number;
+  status: BillStatus;
+  /** Set when status is `paid`: the expense that settled it. */
+  paidExpenseId?: string;
+  /** A probable payment that was NOT ticked (category-only or amount outside the band). */
+  suggestedExpenseId?: string;
+  /** App route of the owning screen. */
+  route: string;
+}
+
+export interface BillsChecklistResponse {
+  baseCurrency: string;
+  periodStart: string;
+  periodEnd: string;
+  items: BillChecklistItem[];
+  totalRemaining: number;
+  paidCount: number;
+  dueCount: number;
+  fxApproximate: boolean;
+  encryptionRestricted?: boolean;
+}

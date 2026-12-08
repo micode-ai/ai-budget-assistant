@@ -1,4 +1,4 @@
-import type { DrillDownRequest, DrillDownResponse, AIInsightsResponse, StoryDashboardResponse, SafeToSpendResponse, CashFlowForecastResponse, WrappedResponse, InflationShieldResponse, SavingsKind, SavingsSummaryResponse, NetWorthResponse, ContextHintsResponse } from '@budget/shared-types';
+import type { DrillDownRequest, DrillDownResponse, AIInsightsResponse, StoryDashboardResponse, SafeToSpendResponse, CashFlowForecastResponse, BillsChecklistResponse, WrappedResponse, InflationShieldResponse, SavingsKind, SavingsSummaryResponse, NetWorthResponse, ContextHintsResponse } from '@budget/shared-types';
 import { httpClient } from './http-client';
 
 export const analyticsApi = {
@@ -114,6 +114,10 @@ export const analyticsApi = {
 
   getCashFlowForecast() {
     return httpClient.request<CashFlowForecastResponse>('/insights/cash-flow-forecast');
+  },
+
+  getBillsChecklist() {
+    return httpClient.request<BillsChecklistResponse>('/insights/bills-checklist');
   },
 
   getWrapped(year?: number, month?: number) {

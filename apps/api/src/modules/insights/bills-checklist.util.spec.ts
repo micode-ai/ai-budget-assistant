@@ -1,0 +1,36 @@
+import { resolveBills, matchBill, type BillInput, type BillExpense } from './bills-checklist.util';
+
+const d = (s: string) => new Date(`${s}T00:00:00`);
+const start = d('2026-12-01');
+const end = d('2026-12-31');
+const bill = (o: Partial<BillInput> = {}): BillInput => ({
+  key: 'b1', label: 'Netflix', dueDate: d('2026-12-10'), amount: 50, currencyCode: 'PLN', ...o,
+});
+const exp = (o: Partial<BillExpense> = {}): BillExpense => ({
+  id: 'e1', amount: 50, currencyCode: 'PLN', date: d('2026-12-09'), merchant: 'NETFLIX.COM', ...o,
+});
+
+describe('bills checklist matching', () => {
+  it('ticks on name + amount within band', () => {
+    expect(matchBill(bill(), [exp({ amount: 55 })], start, end)).toEqual({ status: 'paid', expenseId: 'e1' });
+  });
+  it('only suggests when the name matches but the amount is out of band', () => {
+    expect(matchBill(bill(), [exp({ amount: 120 })], start, end).status).toBe('suggested');
+  });
+  it('only suggests on category + amount without a name match', () => {
+    const r = matchBill(bill({ categoryId: 'c' }), [exp({ merchant: 'Other', categoryId: 'c' })], start, end);
+    expect(r.status).toBe('suggested');
+  });
+  it('never matches another currency or a payment long before the due date', () => {
+    expect(matchBill(bill(), [exp({ currencyCode: 'EUR' })], start, end).status).toBe('none');
+    expect(matchBill(bill({ dueDate: d('2026-12-28') }), [exp()], start, end).status).toBe('none');
+  });
+  it('one expense settles at most one bill', () => {
+    const r = resolveBills([bill({ key: 'a' }), bill({ key: 'b', dueDate: d('2026-12-12') })], [exp()], d('2026-12-05'), start, end);
+    expect(r.map((x) => x.status)).toEqual(['paid', 'due']);
+  });
+  it('marks unpaid past-due bills overdue', () => {
+    const r = resolveBills([bill()], [], d('2026-12-20'), start, end);
+    expect(r[0].status).toBe('overdue');
+  });
+});

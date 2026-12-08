@@ -1288,6 +1288,11 @@ Heeft de rekening een voertuig, dan toont de kaart **Voertuigen** wat elk de afg
 ---
 
 *Zie ook: Budgetten | Uitgavenverhaal | Export & Rapporten*
+
+
+## Rekeningen deze maand
+
+Het tabblad Analyse toont je abonnementen, terugkerende uitgaven, termijnbetalingen en geleende schulden van de huidige maand op vervaldatum, met het bedrag dat nog betaald moet worden. Een rekening vinkt zichzelf af wanneer je een betaling boekt met dezelfde naam en een vergelijkbaar bedrag (binnen ongeveer een kwart), ook uit bankmeldingen en imports. Lijkt een betaling alleen maar op een rekening, dan staat dat bij de rij, maar blijft ze openstaan. Te late rekeningen zijn gemarkeerd; tik op een rij om te openen.
 `,
   },
   {

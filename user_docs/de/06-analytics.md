@@ -202,3 +202,8 @@ Hat das Konto ein Fahrzeug, zeigt die Karte **Fahrzeuge**, was jedes in den letz
 ---
 
 *Siehe auch: [Budgets](./05-budgets.md) | [Ausgabengeschichte](./08-spending-story.md) | [Export & Berichte](./16-export-reports.md)*
+
+
+## Rechnungen diesen Monat
+
+Die Registerkarte Analyse listet deine Abos, wiederkehrenden Ausgaben, Ratenzahlungen und geliehenen Schulden des aktuellen Monats nach Fälligkeit, mit der Summe, die noch zu zahlen ist. Eine Rechnung hakt sich selbst ab, wenn du eine Zahlung mit gleichem Namen und ähnlichem Betrag (etwa ein Viertel Abweichung) buchst, auch aus Bankbenachrichtigungen und Importen. Sieht eine Zahlung nur ähnlich aus, wird das vermerkt, die Zeile bleibt aber offen. Überfällige Rechnungen sind hervorgehoben; tippe auf eine Zeile, um sie zu öffnen.
