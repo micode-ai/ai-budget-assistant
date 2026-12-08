@@ -2539,6 +2539,13 @@ export default {
     creating: 'Criando...',
     create: 'Criar',
   },
+  categoryPicker: {
+    title: 'Escolher categoria',
+    searchPlaceholder: 'Buscar categorias',
+    all: 'Todas…',
+    noResults: 'Nenhuma categoria encontrada',
+    newCategory: 'Nova categoria',
+  },
   investments: {
     portfolio: 'Carteira',
     totalValue: 'Valor total',

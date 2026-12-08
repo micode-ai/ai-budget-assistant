@@ -2543,6 +2543,13 @@ export default {
     creating: 'Aanmaken...',
     create: 'Aanmaken',
   },
+  categoryPicker: {
+    title: 'Categorie kiezen',
+    searchPlaceholder: 'Categorieën zoeken',
+    all: 'Alle…',
+    noResults: 'Geen categorieën gevonden',
+    newCategory: 'Nieuwe categorie',
+  },
   investments: {
     portfolio: 'Portfolio',
     totalValue: 'Totale waarde',

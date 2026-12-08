@@ -437,7 +437,7 @@ Toca el círculo de un gasto para marcarlo como conciliado con tu banco. La barr
 6. Toca la **Fecha** — viene rellenada con la de hoy; tócala para registrar el gasto en un día anterior
 7. Selecciona una **Categoria** de las fichas:
    - Comida y Restaurantes, Supermercado, Transporte, Compras, Entretenimiento, Salud y Fitness, Facturas y Servicios, Educacion, Viajes, Cafe y Bebidas, Suscripciones, Ropa, Cuidado personal
-   - Toca el boton **+** para crear una categoria personalizada
+   - Toca **Todas…** para abrir la lista completa con búsqueda y **Nueva categoría**
 8. Busca y selecciona **Etiquetas** (por ejemplo, #te, #cerveza, #supermercado) — opcional
 9. Selecciona **Agregar a proyecto** (por ejemplo, "Vacaciones") — opcional
 10. Toca **Dividir gasto** para dividir el gasto entre multiples categorias — opcional
@@ -445,7 +445,7 @@ Toca el círculo de un gasto para marcarlo como conciliado con tu banco. La barr
 
 ### Categorias
 
-La aplicacion incluye 14 categorias de gastos predefinidas. Tambien puedes crear categorias personalizadas tocando el boton **+** en el selector de categorias. Cada categoria tiene un color unico para facilitar su identificacion en graficos y listas.
+La aplicacion incluye 14 categorias de gastos predefinidas. El selector muestra solo las categorías que más usas, con la actual primero; toca **Todas…** para abrir la lista completa, buscar en ella o crear una categoría personalizada con **Nueva categoría**. Cada categoria tiene un color unico para facilitar su identificacion en graficos y listas.
 
 Toca el filtro de categoría encima de la lista de transacciones para filtrar por categoría. Funciona en ambas pestañas, Gastos e Ingresos:
 

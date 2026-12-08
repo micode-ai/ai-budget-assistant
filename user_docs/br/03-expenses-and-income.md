@@ -58,7 +58,7 @@ Toque no círculo de uma despesa para marcá-la como conferida com o seu banco. 
 6. Toque na **Data** — ela vem preenchida com o dia de hoje; toque nela para registrar a despesa em um dia anterior
 7. Selecione uma **Categoria** nos botões:
    - Alimentação e restaurantes, Mercado, Transporte, Compras, Entretenimento, Saúde e academia, Contas e serviços, Educação, Viagens, Café e bebidas, Assinaturas, Roupas, Cuidados pessoais
-   - Toque no botão **+** para criar uma categoria personalizada
+   - Toque em **Todas…** para abrir a lista completa com busca e **Nova categoria**
 8. Pesquise e selecione **Tags** (por exemplo, #chá, #cerveja, #mercado) — opcional
 9. Selecione **Adicionar ao projeto** (por exemplo, “Férias”) — opcional
 10. Toque em **Dividir despesa** para dividir a despesa entre várias categorias — opcional
@@ -66,7 +66,7 @@ Toque no círculo de uma despesa para marcá-la como conferida com o seu banco. 
 
 ### Categorias
 
-O app oferece 14 categorias de despesa integradas. Você também pode criar categorias personalizadas tocando no botão **+** no seletor de categorias. Cada categoria tem uma cor própria, para ser fácil de identificar nos gráficos e nas listas.
+O app oferece 14 categorias de despesa integradas. O seletor mostra só as categorias que você mais usa, com a atual primeiro; toque em **Todas…** para abrir a lista completa, buscar nela ou criar uma categoria personalizada com **Nova categoria**. Cada categoria tem uma cor própria, para ser fácil de identificar nos gráficos e nas listas.
 
 Toque no filtro de categoria acima da lista de transações para filtrar por categoria. Ele funciona tanto na aba Despesas quanto na aba Receitas:
 

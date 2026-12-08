@@ -58,7 +58,7 @@ Dotknij kółka przy wydatku, aby oznaczyć go jako zgodny z bankiem. Pasek nad 
 6. Dotknij **Daty** — jest wypełniona dzisiejszą datą; dotknij jej, aby zapisać wydatek z wcześniejszego dnia
 7. Wybierz **Kategorie** z dostepnych elementow:
    - Jedzenie i restauracje, Artykuly spozywcze, Transport, Zakupy, Rozrywka, Zdrowie i fitness, Rachunki i media, Edukacja, Podroze, Kawa i napoje, Subskrypcje, Odziez, Higiena osobista
-   - Dotknij przycisk **+**, aby utworzyc wlasna kategorie
+   - Dotknij **Wszystkie…**, aby otworzyć pełną listę z wyszukiwarką i przyciskiem **Nowa kategoria**
 8. Wyszukaj i wybierz **Tagi** (np. #herbata, #piwo, #supermarket) — opcjonalnie
 9. Wybierz **Dodaj do projektu** (np. "Wakacje") — opcjonalnie
 10. Dotknij **Podziel wydatek**, aby rozdzielic wydatek miedzy wiele kategorii — opcjonalnie
@@ -66,7 +66,7 @@ Dotknij kółka przy wydatku, aby oznaczyć go jako zgodny z bankiem. Pasek nad 
 
 ### Kategorie
 
-Aplikacja udostepnia 13 wbudowanych kategorii wydatkow. Mozesz rowniez tworzyc wlasne kategorie, dotykajac przycisk **+** w selektorze kategorii. Kazda kategoria ma unikatowy kolor do latwej identyfikacji na wykresach i listach.
+Aplikacja udostepnia 13 wbudowanych kategorii wydatkow. Selektor pokazuje tylko kategorie, których używasz najczęściej, z bieżącą na początku; dotknij **Wszystkie…**, aby otworzyć pełną listę z wyszukiwarką lub utworzyć własną kategorię przyciskiem **Nowa kategoria**. Kazda kategoria ma unikatowy kolor do latwej identyfikacji na wykresach i listach.
 
 Dotknij filtra kategorii nad listą transakcji, aby filtrować według kategorii. Działa na obu kartach — Wydatki i Przychody:
 

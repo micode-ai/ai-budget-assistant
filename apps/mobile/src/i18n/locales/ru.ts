@@ -2558,6 +2558,13 @@ export default {
     creating: 'Создание...',
     create: 'Создать',
   },
+  categoryPicker: {
+    title: 'Выбор категории',
+    searchPlaceholder: 'Поиск категорий',
+    all: 'Все…',
+    noResults: 'Категории не найдены',
+    newCategory: 'Новая категория',
+  },
   investments: {
     portfolio: 'Портфель',
     totalValue: 'Общая стоимость',

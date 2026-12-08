@@ -1,0 +1,132 @@
+/**
+ * Which categories the picker row shows (ABA-947). Pure so it is testable:
+ * counts the category of the most recent transactions, ties broken by recency,
+ * padded from the tree order when there is little history.
+ */
+
+export const FREQUENT_ROW_SIZE = 8;
+const HISTORY_WINDOW = 200;
+
+interface RowCategory {
+  id: string;
+  parentId?: string | null;
+  isDeleted?: boolean;
+}
+
+interface RowTransaction {
+  categoryId?: string | null;
+  date?: Date | string | number | null;
+}
+
+function time(d: RowTransaction['date']): number {
+  if (d == null) return 0;
+  const n = d instanceof Date ? d.getTime() : new Date(d).getTime();
+  return Number.isFinite(n) ? n : 0;
+}
+
+/**
+ * @param categories  the live categories of one type, in tree order
+ * @param transactions loaded expenses or incomes of the same type, any order
+ * @param selectedId  always in the row when live: kept in its slot, else prepended
+ */
+export function pickFrequentCategoryIds(
+  categories: readonly RowCategory[],
+  transactions: readonly RowTransaction[],
+  selectedId: string,
+  limit: number = FREQUENT_ROW_SIZE,
+): string[] {
+  const live = categories.filter((c) => !c.isDeleted);
+  const liveIds = new Set(live.map((c) => c.id));
+
+  const recent = [...transactions]
+    .sort((a, b) => time(b.date) - time(a.date))
+    .slice(0, HISTORY_WINDOW);
+
+  const stats = new Map<string, { count: number; latest: number }>();
+  for (const tx of recent) {
+    const id = tx.categoryId;
+    if (!id || !liveIds.has(id)) continue;
+    const s = stats.get(id);
+    const ts = time(tx.date);
+    if (s) {
+      s.count += 1;
+      if (ts > s.latest) s.latest = ts;
+    } else {
+      stats.set(id, { count: 1, latest: ts });
+    }
+  }
+
+  const ranked = [...stats.entries()]
+    .sort((a, b) => b[1].count - a[1].count || b[1].latest - a[1].latest)
+    .map(([id]) => id);
+
+  const out: string[] = [];
+  for (const id of ranked) {
+    if (out.length >= limit) break;
+    if (!out.includes(id)) out.push(id);
+  }
+  if (out.length < limit) {
+    // Little history: fill with top-level categories in tree order.
+    for (const c of live) {
+      if (out.length >= limit) break;
+      if (c.parentId && liveIds.has(c.parentId)) continue;
+      if (!out.includes(c.id)) out.push(c.id);
+    }
+  }
+  // A selected chip already in the row keeps its slot, so tapping one never
+  // reshuffles the row under the finger; one outside it is prepended.
+  if (selectedId && liveIds.has(selectedId) && !out.includes(selectedId)) {
+    out.unshift(selectedId);
+    if (out.length > limit) out.pop();
+  }
+  return out;
+}
+
+/** Case- and diacritics-insensitive form used by the picker search. */
+export function normalizeForSearch(s: string): string {
+  return s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
+interface TreeRow<T> {
+  category: T;
+  depth: 0 | 1;
+}
+
+/**
+ * Filters a tree-ordered list by a query on the display name. A parent whose
+ * child matches stays (so the child keeps its heading); a matching parent
+ * brings none of its children unless they match too.
+ */
+export function filterCategoryTree<T extends { id: string }>(
+  rows: readonly TreeRow<T>[],
+  query: string,
+  nameOf: (c: T) => string,
+): TreeRow<T>[] {
+  const q = normalizeForSearch(query);
+  if (!q) return [...rows];
+  const out: TreeRow<T>[] = [];
+  let pendingParent: TreeRow<T> | null = null;
+  let parentEmitted = false;
+  for (const row of rows) {
+    const hit = normalizeForSearch(nameOf(row.category)).includes(q);
+    if (row.depth === 0) {
+      pendingParent = row;
+      parentEmitted = false;
+      if (hit) {
+        out.push(row);
+        parentEmitted = true;
+      }
+    } else if (hit) {
+      if (pendingParent && !parentEmitted) {
+        out.push(pendingParent);
+        parentEmitted = true;
+      }
+      out.push(row);
+    }
+  }
+  return out;
+}

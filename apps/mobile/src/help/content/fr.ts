@@ -437,7 +437,7 @@ Touchez le cercle d'une dépense pour la pointer comme rapprochée avec votre ba
 6. Appuyez sur la **Date** — elle est pré-remplie avec aujourd'hui ; appuyez dessus pour enregistrer la dépense à une date antérieure
 7. Selectionnez une **Categorie** parmi les pastilles :
    - Alimentation, Courses, Transport, Shopping, Divertissement, Sante & Fitness, Factures & Services, Education, Voyage, Cafe & Boissons, Abonnements, Vetements, Soins personnels
-   - Appuyez sur le bouton **+** pour creer une categorie personnalisee
+   - Appuyez sur **Toutes…** pour ouvrir la liste complète avec recherche et **Nouvelle catégorie**
 8. Recherchez et selectionnez des **Etiquettes** (par ex. #the, #biere, #supermarche) — optionnel
 9. Selectionnez **Ajouter a un projet** (par ex. "Vacances") — optionnel
 10. Appuyez sur **Diviser la depense** pour repartir la depense entre plusieurs categories — optionnel
@@ -445,7 +445,7 @@ Touchez le cercle d'une dépense pour la pointer comme rapprochée avec votre ba
 
 ### Categories
 
-L'application fournit 14 categories de depenses integrees. Vous pouvez egalement creer des categories personnalisees en appuyant sur le bouton **+** dans le selecteur de categories. Chaque categorie a une couleur unique pour une identification facile dans les graphiques et les listes.
+L'application fournit 14 categories de depenses integrees. Le sélecteur n'affiche que les catégories que vous utilisez le plus, la catégorie actuelle en premier ; appuyez sur **Toutes…** pour ouvrir la liste complète, y chercher ou créer une catégorie personnalisée avec **Nouvelle catégorie**. Chaque categorie a une couleur unique pour une identification facile dans les graphiques et les listes.
 
 Touchez le filtre de catégorie au-dessus de la liste des transactions pour filtrer par catégorie. Il fonctionne sur les deux onglets, Dépenses et Revenus :
 

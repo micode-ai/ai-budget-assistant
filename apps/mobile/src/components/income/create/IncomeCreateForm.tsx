@@ -21,12 +21,11 @@ import { useAuthStore } from '@/stores/authStore';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { useTagStore } from '@/stores/tagStore';
 import { TagPicker } from '@/components/TagPicker';
-import { SUPPORTED_CURRENCIES, formatDate, sortCategoriesAsTree } from '@budget/shared-utils';
+import { SUPPORTED_CURRENCIES, formatDate } from '@budget/shared-utils';
 import type { Currency } from '@budget/shared-types';
 import { getIntlLocale } from '@/i18n';
 import { useTheme, useStyles, type Theme } from '@/theme';
-import { getCategoryDisplayName } from '@/utils/categoryDisplayName';
-import { CreateCategoryModal } from '@/components/CreateCategoryModal';
+import { CategoryPickerField } from '@/components/categories/CategoryPickerField';
 import { DatePicker } from '@/components/DatePicker';
 import { trackAction } from '@/services/telemetry';
 import { fontFamilies } from '@/theme/typography';
@@ -67,7 +66,7 @@ export function IncomeCreateForm({ initial, onDone, onOpenVoice, onOpenReceipt }
 
   const { addIncome } = useIncomeStore();
   const { user } = useAuthStore();
-  const { getIncomeCategories, loadCategories, isInitialized: categoriesInitialized } = useCategoryStore();
+  const { loadCategories, isInitialized: categoriesInitialized } = useCategoryStore();
   const { loadTags } = useTagStore();
 
   const isDebtRepayment = initial?.isDebtRepayment === 'true';
@@ -85,7 +84,6 @@ export function IncomeCreateForm({ initial, onDone, onOpenVoice, onOpenReceipt }
   const [date, setDate] = useState(new Date());
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showCreateCategory, setShowCreateCategory] = useState(false);
 
   // Debt state
   const [isDebt, setIsDebt] = useState(initial?.isDebt === 'true');
@@ -237,52 +235,12 @@ export function IncomeCreateForm({ initial, onDone, onOpenVoice, onOpenReceipt }
           {/* Category */}
           <View style={styles.fieldContainer}>
             <Text style={styles.fieldLabel}>{t('incomeNew.category')}</Text>
-            <View style={styles.categoryGrid}>
-              {sortCategoriesAsTree(getIncomeCategories()).map(({ category: cat, depth }) => (
-                <TouchableOpacity
-                  key={cat.id}
-                  style={[
-                    styles.categoryChip,
-                    depth === 1 && styles.childCategoryChip,
-                    selectedCategory === cat.id && {
-                      backgroundColor: cat.color,
-                      borderColor: cat.color,
-                    },
-                  ]}
-                  onPress={() =>
-                    setSelectedCategory(selectedCategory === cat.id ? '' : cat.id)
-                  }
-                >
-                  <Text
-                    numberOfLines={1}
-                    ellipsizeMode="tail"
-                    style={[
-                      styles.categoryChipText,
-                      selectedCategory === cat.id && styles.categoryChipTextSelected,
-                    ]}
-                  >
-                    {getCategoryDisplayName(cat, t)}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-              <TouchableOpacity
-                style={[styles.categoryChip, styles.addCategoryChip]}
-                onPress={() => setShowCreateCategory(true)}
-              >
-                <Ionicons name="add" size={16} color={theme.colors.primary} />
-              </TouchableOpacity>
-            </View>
+            <CategoryPickerField
+              type="income"
+              value={selectedCategory}
+              onChange={setSelectedCategory}
+            />
           </View>
-
-          <CreateCategoryModal
-            visible={showCreateCategory}
-            type="income"
-            onClose={() => setShowCreateCategory(false)}
-            onCreated={(categoryId) => {
-              setSelectedCategory(categoryId);
-              setShowCreateCategory(false);
-            }}
-          />
 
           {/* Tags */}
           <TagPicker
@@ -503,39 +461,6 @@ const createStyles = (theme: Theme) => ({
     fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
-  },
-  categoryGrid: {
-    flexDirection: 'row' as const,
-    flexWrap: 'wrap' as const,
-    gap: theme.spacing[2],
-  },
-  childCategoryChip: { marginLeft: theme.spacing[3] },
-  categoryChip: {
-    width: '31%' as const,
-    paddingHorizontal: theme.spacing[2],
-    paddingVertical: theme.spacing[2.5],
-    borderRadius: theme.borderRadius['2xl'],
-    borderWidth: 1.5,
-    borderColor: theme.colors.border,
-    backgroundColor: theme.colors.surface,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-  },
-  addCategoryChip: {
-    borderStyle: 'dashed' as const,
-    borderColor: theme.colors.primary,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-  },
-  categoryChipText: {
-    fontFamily: fontFamilies.regular,
-    fontSize: 13,
-    color: theme.colors.textSecondary,
-    textAlign: 'center' as const,
-  },
-  categoryChipTextSelected: {
-    color: theme.colors.textInverse,
-    fontWeight: '600' as const,
   },
   footer: {
     padding: theme.spacing[4],

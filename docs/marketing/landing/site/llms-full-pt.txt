@@ -1028,7 +1028,7 @@ Toque no círculo de uma despesa para a marcar como conferida com o seu banco. A
 6. Toque na **Data** — vem preenchida com o dia de hoje; toque nela para registar a despesa num dia anterior
 7. Selecione uma **Categoria** nos botões:
    - Alimentação e restaurantes, Supermercado, Transportes, Compras, Entretenimento, Saúde e fitness, Contas e serviços, Educação, Viagens, Café e bebidas, Subscrições, Vestuário, Cuidados pessoais
-   - Toque no botão **+** para criar uma categoria personalizada
+   - Toque em **Todas…** para abrir a lista completa com pesquisa e **Nova categoria**
 8. Pesquise e selecione **Etiquetas** (por exemplo, #chá, #cerveja, #supermercado) — opcional
 9. Selecione **Adicionar ao projeto** (por exemplo, «Férias») — opcional
 10. Toque em **Dividir despesa** para repartir a despesa por várias categorias — opcional
@@ -1036,7 +1036,7 @@ Toque no círculo de uma despesa para a marcar como conferida com o seu banco. A
 
 ### Categorias
 
-A aplicação inclui 14 categorias de despesa predefinidas. Também pode criar categorias personalizadas tocando no botão **+** no seletor de categorias. Cada categoria tem uma cor própria, para ser fácil de identificar nos gráficos e nas listas.
+A aplicação inclui 14 categorias de despesa predefinidas. O seletor mostra apenas as categorias que mais usa, com a atual em primeiro lugar; toque em **Todas…** para abrir a lista completa, pesquisar nela ou criar uma categoria personalizada com **Nova categoria**. Cada categoria tem uma cor própria, para ser fácil de identificar nos gráficos e nas listas.
 
 Toque no filtro de categoria por cima da lista de transações para filtrar por categoria. Funciona tanto no separador Despesas como no separador Receitas:
 
@@ -1124,6 +1124,8 @@ Quando pagar, toque no lembrete ou em **Registar** junto à conta: abre-se o for
 > **Dica:** Não tem de decidir isto quando regista a despesa pela primeira vez. Abra qualquer despesa que ainda não faça parte de uma série, toque em **Editar**, ative **Repetir**, escolha o período e guarde — é o mesmo interruptor do formulário de criação.
 
 Uma despesa que já faz parte de uma série mostra, no ecrã de detalhes, a faixa **Faz parte de uma série recorrente** em vez do interruptor, com o período (por exemplo, «Repete-se mensalmente»). Toque em **Parar recorrência** para terminar a série — os pagamentos já registados mantêm-se, só os lembretes param.
+
+As despesas recorrentes têm um ícone de repetição na lista de movimentos. Para ver só essas, ative **Só recorrentes** por cima da lista (no computador, também no painel de filtros).
 
 ### Formas mais rápidas de adicionar despesas
 

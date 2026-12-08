@@ -2543,6 +2543,13 @@ export default {
     creating: 'Création...',
     create: 'Créer',
   },
+  categoryPicker: {
+    title: 'Choisir une catégorie',
+    searchPlaceholder: 'Rechercher une catégorie',
+    all: 'Toutes…',
+    noResults: 'Aucune catégorie trouvée',
+    newCategory: 'Nouvelle catégorie',
+  },
   investments: {
     portfolio: 'Portefeuille',
     totalValue: 'Valeur totale',

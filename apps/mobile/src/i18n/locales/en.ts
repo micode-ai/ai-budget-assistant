@@ -2550,6 +2550,13 @@ export default {
     creating: 'Creating...',
     create: 'Create',
   },
+  categoryPicker: {
+    title: 'Select category',
+    searchPlaceholder: 'Search categories',
+    all: 'All…',
+    noResults: 'No categories found',
+    newCategory: 'New category',
+  },
   investments: {
     portfolio: 'Portfolio',
     totalValue: 'Total Value',

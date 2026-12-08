@@ -58,7 +58,7 @@ Tik op het rondje bij een uitgave om die af te vinken als afgestemd met je bank.
 6. Tik op de **Datum** — deze is vooraf ingevuld met vandaag; tik erop om de uitgave op een eerdere dag te boeken
 7. Selecteer een **Categorie** uit de chips:
    - Eten & Uit eten, Boodschappen, Vervoer, Winkelen, Entertainment, Gezondheid & Fitness, Rekeningen & Nutsvoorzieningen, Onderwijs, Reizen, Koffie & Drankjes, Abonnementen, Kleding, Persoonlijke verzorging
-   - Tik op de **+**-knop om een aangepaste categorie te maken
+   - Tik op **Alle…** voor de volledige lijst met zoeken en **Nieuwe categorie**
 8. Zoek en selecteer **Tags** (bijv. #thee, #bier, #supermarkt) — optioneel
 9. Selecteer **Aan project toevoegen** (bijv. "Vakantie") — optioneel
 10. Tik op **Uitgave splitsen** om de uitgave over meerdere categorieën te verdelen — optioneel
@@ -66,7 +66,7 @@ Tik op het rondje bij een uitgave om die af te vinken als afgestemd met je bank.
 
 ### Categorieën
 
-De app biedt 14 ingebouwde uitgavencategorieën. Je kunt ook aangepaste categorieën maken door op de **+**-knop in de categoriekiezer te tikken. Elke categorie heeft een unieke kleur, zodat je ze makkelijk herkent in grafieken en lijsten.
+De app biedt 14 ingebouwde uitgavencategorieën. De kiezer toont alleen de categorieën die je het vaakst gebruikt, met de huidige vooraan; tik op **Alle…** om de volledige lijst te openen, erin te zoeken of met **Nieuwe categorie** een eigen categorie te maken. Elke categorie heeft een unieke kleur, zodat je ze makkelijk herkent in grafieken en lijsten.
 
 Tik op het categoriefilter boven de transactielijst om op categorie te filteren. Het werkt op beide tabbladen — Uitgaven en Inkomsten:
 

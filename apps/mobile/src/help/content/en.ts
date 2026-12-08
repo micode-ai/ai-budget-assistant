@@ -437,7 +437,7 @@ Tap the circle on an expense to tick it as matched with your bank. The bar above
 6. Tap the **Date** — it's pre-filled with today; tap it to log the expense on an earlier day
 7. Select a **Category** from the chips:
    - Food & Dining, Groceries, Transport, Shopping, Entertainment, Health & Fitness, Bills & Utilities, Education, Travel, Coffee & Drinks, Subscriptions, Clothing, Personal Care
-   - Tap the **+** button to create a custom category
+   - Tap **All…** for the full list, search, and **New category**
 8. Search and select **Tags** (e.g., #tea, #beer, #supermarket) — optional
 9. Select **Add to Project** (e.g., "Vacation") — optional
 10. Tap **Split Expense** to divide the expense across multiple categories — optional
@@ -445,7 +445,7 @@ Tap the circle on an expense to tick it as matched with your bank. The bar above
 
 ### Categories
 
-The app provides 14 built-in expense categories. You can also create custom categories by tapping the **+** button in the category selector. Each category has a unique color for easy identification in charts and lists.
+The app provides 14 built-in expense categories. The selector shows only the categories you use most, with the current one first; tap **All…** to open the full list, search it, or create a custom category with **New category**. Each category has a unique color for easy identification in charts and lists.
 
 Tap the category filter above the transaction list to filter by category. It works on both the Expenses and the Income tab:
 

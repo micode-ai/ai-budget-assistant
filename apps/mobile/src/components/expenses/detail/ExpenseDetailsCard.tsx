@@ -32,8 +32,9 @@ import { useExpenseChildSelection } from '@/hooks/useExpenseChildSelection';
 import { ChildAttributionField } from '@/components/children/ChildAttributionField';
 import { useTripExpenseShareFields } from '@/hooks/useTripExpenseShareFields';
 import { getCategoryDisplayName } from '@/utils/categoryDisplayName';
+import { CategoryPickerField } from '@/components/categories/CategoryPickerField';
 import { categoryLabel } from '@/utils/entityLabel';
-import { formatDate, formatCurrency, generateUUID, SUPPORTED_CURRENCIES, sortCategoriesAsTree } from '@budget/shared-utils';
+import { formatDate, formatCurrency, generateUUID, SUPPORTED_CURRENCIES } from '@budget/shared-utils';
 import { getIntlLocale } from '@/i18n';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { GroupTransactionBanner } from '@/components/groups/GroupTransactionBanner';
@@ -80,7 +81,7 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
     const theme = useTheme();
     const styles = useStyles(createStyles);
     const { updateExpense, setExpenseProject } = useExpenseStore();
-    const { getExpenseCategories, getCategoryById } = useCategoryStore();
+    const { getCategoryById } = useCategoryStore();
     const { projects } = useProjectStore();
     // ABA-661: a budget-mirror share row. Its amount, currency and date follow the group (the server
     // ignores edits to them), so they are shown read-only and never sent; the rest is the user's.
@@ -473,33 +474,12 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
         <View style={styles.detailRow}>
           <Text style={styles.detailLabel}>{t('expenseDetail.category')}</Text>
           {isEditing ? (
-            <View style={styles.categoryGrid}>
-              {sortCategoriesAsTree(getExpenseCategories()).map(({ category: cat, depth }) => (
-                <TouchableOpacity
-                  key={cat.id}
-                  style={[
-                    styles.categoryChip,
-                    depth === 1 && styles.childCategoryChip,
-                    editCategory === cat.id && {
-                      backgroundColor: cat.color,
-                      borderColor: cat.color,
-                    },
-                  ]}
-                  onPress={() => setEditCategory(editCategory === cat.id ? '' : cat.id)}
-                >
-                  <Text
-                    numberOfLines={1}
-                    ellipsizeMode="tail"
-                    style={[
-                      styles.categoryChipText,
-                      editCategory === cat.id && styles.categoryChipTextSelected,
-                    ]}
-                  >
-                    {getCategoryDisplayName(cat, t)}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </View>
+            <CategoryPickerField
+              type="expense"
+              value={editCategory}
+              onChange={setEditCategory}
+              allowCreate={false}
+            />
           ) : (
             <Text style={styles.detailValue}>
               {(expense.categoryId &&
@@ -827,34 +807,6 @@ const createStyles = (theme: Theme) => ({
     fontSize: 16,
     color: theme.colors.textPrimary,
     fontFamily: fontFamilies.medium,
-  },
-  categoryGrid: {
-    flexDirection: 'row' as const,
-    flexWrap: 'wrap' as const,
-    gap: theme.spacing[2],
-    marginTop: theme.spacing[1],
-  },
-  childCategoryChip: { marginLeft: theme.spacing[3] },
-  categoryChip: {
-    width: '31%' as const,
-    paddingHorizontal: theme.spacing[2],
-    paddingVertical: theme.spacing[2],
-    borderRadius: theme.borderRadius.xl,
-    borderWidth: 1.5,
-    borderColor: theme.colors.border,
-    backgroundColor: theme.colors.surface,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-  },
-  categoryChipText: {
-    fontFamily: fontFamilies.regular,
-    fontSize: 13,
-    color: theme.colors.textSecondary,
-    textAlign: 'center' as const,
-  },
-  categoryChipTextSelected: {
-    color: theme.colors.textInverse,
-    fontWeight: '600' as const,
   },
   splitRow: {
     flexDirection: 'row' as const,

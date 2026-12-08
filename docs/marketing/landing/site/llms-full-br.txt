@@ -1029,7 +1029,7 @@ Toque no círculo de uma despesa para marcá-la como conferida com o seu banco. 
 6. Toque na **Data** — ela vem preenchida com o dia de hoje; toque nela para registrar a despesa em um dia anterior
 7. Selecione uma **Categoria** nos botões:
    - Alimentação e restaurantes, Mercado, Transporte, Compras, Entretenimento, Saúde e academia, Contas e serviços, Educação, Viagens, Café e bebidas, Assinaturas, Roupas, Cuidados pessoais
-   - Toque no botão **+** para criar uma categoria personalizada
+   - Toque em **Todas…** para abrir a lista completa com busca e **Nova categoria**
 8. Pesquise e selecione **Tags** (por exemplo, #chá, #cerveja, #mercado) — opcional
 9. Selecione **Adicionar ao projeto** (por exemplo, “Férias”) — opcional
 10. Toque em **Dividir despesa** para dividir a despesa entre várias categorias — opcional
@@ -1037,7 +1037,7 @@ Toque no círculo de uma despesa para marcá-la como conferida com o seu banco. 
 
 ### Categorias
 
-O app oferece 14 categorias de despesa integradas. Você também pode criar categorias personalizadas tocando no botão **+** no seletor de categorias. Cada categoria tem uma cor própria, para ser fácil de identificar nos gráficos e nas listas.
+O app oferece 14 categorias de despesa integradas. O seletor mostra só as categorias que você mais usa, com a atual primeiro; toque em **Todas…** para abrir a lista completa, buscar nela ou criar uma categoria personalizada com **Nova categoria**. Cada categoria tem uma cor própria, para ser fácil de identificar nos gráficos e nas listas.
 
 Toque no filtro de categoria acima da lista de transações para filtrar por categoria. Ele funciona tanto na aba Despesas quanto na aba Receitas:
 
@@ -1125,6 +1125,8 @@ Quando pagar, toque no lembrete ou em **Registrar** ao lado da conta: o formulá
 > **Dica:** Você não precisa decidir isso quando registra a despesa pela primeira vez. Abra qualquer despesa que ainda não faça parte de uma série, toque em **Editar**, ative **Repetir**, escolha o período e salve — é a mesma chave do formulário de criação.
 
 Uma despesa que já faz parte de uma série mostra, na tela de detalhes, o banner **Faz parte de uma série recorrente** em vez da chave, com o período (por exemplo, “Repete mensalmente”). Toque em **Parar recorrência** para encerrar a série — os pagamentos já registrados continuam, só os lembretes param.
+
+As despesas recorrentes têm um ícone de repetição na lista de transações. Para ver só elas, ative **Só recorrentes** acima da lista (no computador, também no painel de filtros).
 
 ### Formas mais rápidas de adicionar despesas
 

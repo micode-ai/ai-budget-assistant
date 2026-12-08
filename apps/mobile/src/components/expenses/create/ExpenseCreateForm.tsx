@@ -45,12 +45,11 @@ import { useExpenseChildSelection } from '@/hooks/useExpenseChildSelection';
 import { ChildAttributionField } from '@/components/children/ChildAttributionField';
 import { attributeNewExpense } from '@/features/children/attributeNewExpense';
 import { insertSplit } from '@/db/splitRepository';
-import { SUPPORTED_CURRENCIES, generateUUID, formatDate, sortCategoriesAsTree } from '@budget/shared-utils';
+import { SUPPORTED_CURRENCIES, generateUUID, formatDate } from '@budget/shared-utils';
 import type { Currency, ExpenseCategorySplit, ShareType } from '@budget/shared-types';
 import { getIntlLocale } from '@/i18n';
 import { useTheme, useStyles, type Theme } from '@/theme';
-import { getCategoryDisplayName } from '@/utils/categoryDisplayName';
-import { CreateCategoryModal } from '@/components/CreateCategoryModal';
+import { CategoryPickerField } from '@/components/categories/CategoryPickerField';
 import { MerchantInput } from '@/components/MerchantInput';
 import { DatePicker } from '@/components/DatePicker';
 import { captureCurrentLocation, type CapturedLocation } from '@/services/locationCapture';
@@ -69,17 +68,6 @@ function countryDisplayName(code: string): string {
   } catch {
     return code;
   }
-}
-
-function getContrastTextColor(hexColor: string | undefined): string {
-  if (!hexColor || typeof hexColor !== 'string') return '#ffffff';
-  const hex = hexColor.replace('#', '');
-  if (hex.length < 6) return '#ffffff';
-  const r = parseInt(hex.substring(0, 2), 16);
-  const g = parseInt(hex.substring(2, 4), 16);
-  const b = parseInt(hex.substring(4, 6), 16);
-  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return luminance > 0.5 ? '#1a1a1a' : '#ffffff';
 }
 
 /**
@@ -137,7 +125,7 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
   const currentAccount = useAccountStore((s) => s.currentAccount());
   const accountMembersMap = useAccountStore((s) => s.members);
   const loadMembers = useAccountStore((s) => s.loadMembers);
-  const { getExpenseCategories, loadCategories, isInitialized: categoriesInitialized } = useCategoryStore();
+  const { loadCategories, isInitialized: categoriesInitialized } = useCategoryStore();
   const { loadTags } = useTagStore();
   const { loadProjects } = useProjectStore();
 
@@ -198,7 +186,6 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
   });
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showCreateCategory, setShowCreateCategory] = useState(false);
 
   // Recurring, debt, and manual-category-split sub-forms are independently
   // evolving concerns extracted out of this screen's state (tech-debt
@@ -550,56 +537,13 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
 
           {/* Category */}
           <View style={styles.fieldContainer}>
-            <Text style={styles.fieldLabel}>{t('expenseNew.category')}</Text>
-            <View style={styles.categoryGrid}>
-              {sortCategoriesAsTree(getExpenseCategories()).map(({ category: cat, depth }) => (
-                <TouchableOpacity
-                  key={cat.id}
-                  style={[
-                    styles.categoryChip,
-                    depth === 1 && styles.childCategoryChip,
-                    selectedCategory === cat.id && cat.color && {
-                      backgroundColor: cat.color,
-                      borderColor: cat.color,
-                    },
-                  ]}
-                  onPress={() =>
-                    setSelectedCategory(selectedCategory === cat.id ? '' : cat.id)
-                  }
-                >
-                  <Text
-                    numberOfLines={1}
-                    ellipsizeMode="tail"
-                    style={[
-                      styles.categoryChipText,
-                      selectedCategory === cat.id && {
-                        color: getContrastTextColor(cat.color),
-                        fontWeight: '600',
-                      },
-                    ]}
-                  >
-                    {getCategoryDisplayName(cat, t)}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-              <TouchableOpacity
-                style={[styles.categoryChip, styles.addCategoryChip]}
-                onPress={() => setShowCreateCategory(true)}
-              >
-                <Ionicons name="add" size={16} color={theme.colors.primary} />
-              </TouchableOpacity>
-            </View>
+            <CategoryPickerField
+              type="expense"
+              label={t('expenseNew.category')}
+              value={selectedCategory}
+              onChange={setSelectedCategory}
+            />
           </View>
-
-          <CreateCategoryModal
-            visible={showCreateCategory}
-            type="expense"
-            onClose={() => setShowCreateCategory(false)}
-            onCreated={(categoryId) => {
-              setSelectedCategory(categoryId);
-              setShowCreateCategory(false);
-            }}
-          />
 
           {/* Tags */}
           <TagPicker
@@ -754,35 +698,6 @@ const createStyles = (theme: Theme) => ({
     fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
-  },
-  categoryGrid: {
-    flexDirection: 'row' as const,
-    flexWrap: 'wrap' as const,
-    gap: theme.spacing[2],
-  },
-  categoryChip: {
-    width: '31%' as const,
-    paddingHorizontal: theme.spacing[2],
-    paddingVertical: theme.spacing[2.5],
-    borderRadius: theme.borderRadius['2xl'],
-    borderWidth: 1.5,
-    borderColor: theme.colors.border,
-    backgroundColor: theme.colors.surface,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-  },
-  childCategoryChip: { marginLeft: theme.spacing[3] },
-  addCategoryChip: {
-    borderStyle: 'dashed' as const,
-    borderColor: theme.colors.primary,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-  },
-  categoryChipText: {
-    fontFamily: fontFamilies.regular,
-    fontSize: 13,
-    color: theme.colors.textSecondary,
-    textAlign: 'center' as const,
   },
   footer: {
     padding: theme.spacing[4],

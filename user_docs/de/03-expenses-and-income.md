@@ -58,7 +58,7 @@ Tippe auf den Kreis bei einer Ausgabe, um sie als mit der Bank abgeglichen abzuh
 6. Tippe auf das **Datum** — es ist mit dem heutigen Tag vorbelegt; tippe darauf, um die Ausgabe auf einen früheren Tag zu buchen
 7. Wahle eine **Kategorie** aus den Chips:
    - Essen & Restaurants, Lebensmittel, Transport, Einkaufen, Unterhaltung, Gesundheit & Fitness, Rechnungen & Nebenkosten, Bildung, Reisen, Kaffee & Getranke, Abonnements, Kleidung, Korperpflege
-   - Tippe auf die **+**-Schaltflache, um eine benutzerdefinierte Kategorie zu erstellen
+   - Tippe auf **Alle…** für die vollständige Liste mit Suche und **Neue Kategorie**
 8. Suche und wahle **Tags** (z.B. #tee, #bier, #supermarkt) — optional
 9. Wahle **Zum Projekt hinzufugen** (z.B. "Urlaub") — optional
 10. Tippe auf **Ausgabe aufteilen**, um die Ausgabe auf mehrere Kategorien aufzuteilen — optional
@@ -66,7 +66,7 @@ Tippe auf den Kreis bei einer Ausgabe, um sie als mit der Bank abgeglichen abzuh
 
 ### Kategorien
 
-Die App bietet 14 integrierte Ausgabenkategorien. Du kannst auch benutzerdefinierte Kategorien erstellen, indem du auf die **+**-Schaltflache im Kategorieauswahler tippst. Jede Kategorie hat eine einzigartige Farbe fur einfache Identifizierung in Diagrammen und Listen.
+Die App bietet 14 integrierte Ausgabenkategorien. Die Auswahl zeigt nur die Kategorien, die du am häufigsten nutzt, die aktuelle zuerst; tippe auf **Alle…**, um die vollständige Liste zu öffnen, sie zu durchsuchen oder mit **Neue Kategorie** eine eigene Kategorie anzulegen. Jede Kategorie hat eine einzigartige Farbe fur einfache Identifizierung in Diagrammen und Listen.
 
 Tippe auf den Kategoriefilter über der Transaktionsliste, um nach Kategorie zu filtern. Das funktioniert auf beiden Tabs — Ausgaben und Einkommen:
 

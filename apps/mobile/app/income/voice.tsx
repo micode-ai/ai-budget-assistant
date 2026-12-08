@@ -22,11 +22,10 @@ import { useAuthStore } from '@/stores/authStore';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { api } from '@/services/api';
 import type { Currency } from '@budget/shared-types';
-import { SUPPORTED_CURRENCIES, sortCategoriesAsTree } from '@budget/shared-utils';
+import { SUPPORTED_CURRENCIES } from '@budget/shared-utils';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useSubscriptionStore } from '@/stores/subscriptionStore';
-import { getCategoryDisplayName } from '@/utils/categoryDisplayName';
-import { CreateCategoryModal } from '@/components/CreateCategoryModal';
+import { CategoryPickerField } from '@/components/categories/CategoryPickerField';
 import i18n from '@/i18n';
 import { fontFamilies } from '@/theme/typography';
 
@@ -111,11 +110,10 @@ export default function VoiceIncomeScreen() {
   const [editCategory, setEditCategory] = useState('');
   const [editCurrencyCode, setEditCurrencyCode] = useState('');
   const [showCurrencyPicker, setShowCurrencyPicker] = useState(false);
-  const [showCreateCategory, setShowCreateCategory] = useState(false);
 
   const { addIncome } = useIncomeStore();
   const { user } = useAuthStore();
-  const { getIncomeCategories, getCategoryByName, loadCategories, isInitialized: categoriesInitialized } = useCategoryStore();
+  const { getCategoryByName, loadCategories, isInitialized: categoriesInitialized } = useCategoryStore();
 
   useEffect(() => {
     if (!categoriesInitialized) loadCategories();
@@ -351,50 +349,12 @@ export default function VoiceIncomeScreen() {
               {/* Category */}
               <View style={styles.fieldGroup}>
                 <Text style={styles.fieldLabel}>{t('incomeVoice.category')}</Text>
-                <View style={styles.categoryGrid}>
-                  {sortCategoriesAsTree(getIncomeCategories()).map(({ category: cat, depth }) => (
-                    <TouchableOpacity
-                      key={cat.id}
-                      style={[
-                        styles.categoryChip,
-                        depth === 1 && styles.childCategoryChip,
-                        editCategory === cat.id && {
-                          backgroundColor: cat.color,
-                          borderColor: cat.color,
-                        },
-                      ]}
-                      onPress={() => setEditCategory(editCategory === cat.id ? '' : cat.id)}
-                    >
-                      <Text
-                        numberOfLines={1}
-                        ellipsizeMode="tail"
-                        style={[
-                          styles.categoryChipText,
-                          editCategory === cat.id && styles.categoryChipTextSelected,
-                        ]}
-                      >
-                        {getCategoryDisplayName(cat, t)}
-                      </Text>
-                    </TouchableOpacity>
-                  ))}
-                  <TouchableOpacity
-                    style={[styles.categoryChip, styles.addCategoryChip]}
-                    onPress={() => setShowCreateCategory(true)}
-                  >
-                    <Ionicons name="add" size={16} color={theme.colors.success} />
-                  </TouchableOpacity>
-                </View>
+                <CategoryPickerField
+                  type="income"
+                  value={editCategory}
+                  onChange={setEditCategory}
+                />
               </View>
-
-              <CreateCategoryModal
-                visible={showCreateCategory}
-                type="income"
-                onClose={() => setShowCreateCategory(false)}
-                onCreated={(categoryId) => {
-                  setEditCategory(categoryId);
-                  setShowCreateCategory(false);
-                }}
-              />
 
               {/* Confidence */}
               <View style={styles.confidenceRow}>
@@ -595,39 +555,6 @@ const createStyles = (theme: Theme) => ({
     fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
-  },
-  categoryGrid: {
-    flexDirection: 'row' as const,
-    flexWrap: 'wrap' as const,
-    gap: theme.spacing[2],
-  },
-  childCategoryChip: { marginLeft: theme.spacing[3] },
-  categoryChip: {
-    width: '31%' as const,
-    paddingHorizontal: theme.spacing[2],
-    paddingVertical: theme.spacing[2],
-    borderRadius: theme.borderRadius.xl,
-    borderWidth: 1.5,
-    borderColor: theme.colors.border,
-    backgroundColor: theme.colors.surface,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-  },
-  categoryChipText: {
-    fontFamily: fontFamilies.regular,
-    fontSize: 13,
-    color: theme.colors.textSecondary,
-    textAlign: 'center' as const,
-  },
-  categoryChipTextSelected: {
-    color: theme.colors.textInverse,
-    fontWeight: '600' as const,
-  },
-  addCategoryChip: {
-    borderStyle: 'dashed' as const,
-    borderColor: theme.colors.success,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
   },
   confidenceRow: {
     flexDirection: 'row' as const,

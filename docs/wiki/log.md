@@ -518,6 +518,7 @@ Newest last within each section.
 - 2026-12-08 · [ABA-942](https://github.com/micode-ai/ai-budget-assistant/issues/983) — documents card was missing from the desktop expense dialog (web ≥1024); mounted there too, invariant added; page `features/expense-documents.md`.
 - 2026-12-08 · [ABA-945](https://github.com/micode-ai/ai-budget-assistant/issues/985) — recurring series remind instead of auto-logging; a recurring bill ticks on its series or a name match at any amount; Record from the checklist and the push; pages `features/recurring-expenses.md`, `features/bills-checklist.md`.
 - 2026-12-08 · [ABA-946](https://github.com/micode-ai/ai-budget-assistant/issues/986) — recurring rows marked in both lists, `recurringOnly` filter, series banner extracted and shown in the desktop dialog (it had been phone-only); page `features/recurring-expenses.md`.
+- 2026-12-08 · [ABA-947](https://github.com/micode-ai/ai-budget-assistant/issues/987) — the six copied category chip grids on expense/income forms replaced by one `CategoryPickerField` (most-used row + searchable "All…" sheet); new page `features/category-picker.md`.
 
 ## Queries
 

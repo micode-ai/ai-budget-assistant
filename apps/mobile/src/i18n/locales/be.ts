@@ -2542,6 +2542,13 @@ export default {
     creating: 'Стварэнне...',
     create: 'Стварыць',
   },
+  categoryPicker: {
+    title: 'Выбар катэгорыі',
+    searchPlaceholder: 'Пошук катэгорый',
+    all: 'Усе…',
+    noResults: 'Катэгорыі не знойдзены',
+    newCategory: 'Новая катэгорыя',
+  },
   investments: {
     portfolio: 'Партфель',
     totalValue: 'Агульны кошт',

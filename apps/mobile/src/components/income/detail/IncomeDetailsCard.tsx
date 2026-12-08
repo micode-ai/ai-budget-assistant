@@ -9,11 +9,12 @@ import { useIncomeStore } from '@/stores/incomeStore';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { getTagsForIncome } from '@/db/tagRepository';
 import { TagChip } from '@/components/TagChip';
-import { formatCurrency, formatDate, SUPPORTED_CURRENCIES, sortCategoriesAsTree } from '@budget/shared-utils';
+import { formatCurrency, formatDate, SUPPORTED_CURRENCIES } from '@budget/shared-utils';
 import { getIntlLocale } from '@/i18n';
 import type { Currency, Income, Tag } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getCategoryDisplayName } from '@/utils/categoryDisplayName';
+import { CategoryPickerField } from '@/components/categories/CategoryPickerField';
 import { GroupTransactionBanner } from '@/components/groups/GroupTransactionBanner';
 import { ChildBenefitField } from '@/components/children/ChildBenefitField';
 import { fontFamilies } from '@/theme/typography';
@@ -46,7 +47,7 @@ export const IncomeDetailsCard = forwardRef<IncomeDetailsCardHandle, IncomeDetai
     const theme = useTheme();
     const styles = useStyles(createStyles);
     const { updateIncome } = useIncomeStore();
-    const { getIncomeCategories, getCategoryById } = useCategoryStore();
+    const { getCategoryById } = useCategoryStore();
 
     const [incomeTags, setIncomeTags] = useState<Tag[]>([]);
 
@@ -237,35 +238,12 @@ export const IncomeDetailsCard = forwardRef<IncomeDetailsCardHandle, IncomeDetai
           <View style={styles.detailRow}>
             <Text style={styles.detailLabel}>{t('incomeDetail.category')}</Text>
             {isEditing ? (
-              <View style={styles.categoryGrid}>
-                {sortCategoriesAsTree(getIncomeCategories()).map(({ category: cat, depth }) => (
-                  <TouchableOpacity
-                    key={cat.id}
-                    style={[
-                      styles.categoryChip,
-                      depth === 1 && styles.childCategoryChip,
-                      editCategory === cat.id && {
-                        backgroundColor: cat.color,
-                        borderColor: cat.color,
-                      },
-                    ]}
-                    onPress={() =>
-                      setEditCategory(editCategory === cat.id ? '' : cat.id)
-                    }
-                  >
-                    <Text
-                      style={[
-                        styles.categoryChipText,
-                        editCategory === cat.id && styles.categoryChipTextSelected,
-                      ]}
-                      numberOfLines={1}
-                      ellipsizeMode="tail"
-                    >
-                      {getCategoryDisplayName(cat, t)}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
+              <CategoryPickerField
+                type="income"
+                value={editCategory}
+                onChange={setEditCategory}
+                allowCreate={false}
+              />
             ) : (
               <Text style={styles.detailValue}>
                 {(income.categoryId && (() => { const c = getCategoryById(income.categoryId); return c ? getCategoryDisplayName(c, t) : null; })()) || '-'}
@@ -474,34 +452,6 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.md,
     padding: theme.spacing[2],
-  },
-  categoryGrid: {
-    flexDirection: 'row' as const,
-    flexWrap: 'wrap' as const,
-    gap: theme.spacing[2],
-    marginTop: theme.spacing[1],
-  },
-  childCategoryChip: { marginLeft: theme.spacing[3] },
-  categoryChip: {
-    width: '31%' as const,
-    paddingHorizontal: theme.spacing[2],
-    paddingVertical: theme.spacing[2],
-    borderRadius: theme.borderRadius['2xl'],
-    borderWidth: 1.5,
-    borderColor: theme.colors.border,
-    backgroundColor: theme.colors.surface,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-  },
-  categoryChipText: {
-    fontFamily: fontFamilies.regular,
-    fontSize: 13,
-    color: theme.colors.textSecondary,
-    textAlign: 'center' as const,
-  },
-  categoryChipTextSelected: {
-    color: theme.colors.textInverse,
-    fontWeight: '600' as const,
   },
   debtSection: {
     marginTop: theme.spacing[4],
