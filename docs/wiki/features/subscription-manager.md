@@ -35,7 +35,7 @@ A merchant charged monthly that is not tracked yet is offered here, prefilled, b
 **The calendar view** projects `nextRenewalDate` forward and back by the billing cycle to find every
 renewal day in the displayed month — a weekly subscription can appear five times.
 
-**Overlap card (ABA-936).** `features/subscriptions/overlapGroups.ts` groups active subscriptions by a
+**Overlap card (ABA-943).** `features/subscriptions/overlapGroups.ts` groups active subscriptions by a
 coarse category guessed from the name dictionary and shows `OverlapCard` above the list when two or
 more share one. Device-side, no API or migration.
 
@@ -68,4 +68,4 @@ the renewal date, `source: 'manual'`.
 ## History
 
 ABA-208 (the tracker) · ABA-209 (entry points — the screen shipped with none) · ABA-211 (auto-charge)
-· ABA-259 (renewal calendar) · ABA-936 (overlap card).
+· ABA-259 (renewal calendar) · ABA-943 (overlap card).
