@@ -164,6 +164,8 @@ Wanneer je de Telegram-bot gebruikt, kun je op twee manieren van account wissele
 
 De automatische detectie verandert je standaardaccount niet — het geldt alleen voor het huidige bericht. Gebruik `/account` om permanent te wisselen.
 
+Hoort een uitgave die je in de bot toevoegt bij een winkel die je bijna altijd op een andere rekening zet, dan vraagt de bot het direct na het opslaan: tik op **🔀 Verplaatsen** om hem daarheen te sturen. Staat hij goed, negeer het bericht dan gewoon. In WhatsApp en Slack werkt het hetzelfde.
+
 ## Veelgestelde vragen
 
 - **V: Hoeveel accounts kan ik hebben?**

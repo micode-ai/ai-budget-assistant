@@ -1,5 +1,6 @@
 import {
   findMirrorPairs,
+  findOtherAccountMerchants,
   isPairCoveredByTransfer,
   findRecurringCandidates,
   findSimilarCategoryPairs,
@@ -337,5 +338,56 @@ describe('findUnusedCategories', () => {
     const r = findUnusedCategories(cats, used, new Set(), now);
     expect(r).toHaveLength(20);
     expect(r[0].categoryId).toBe('c00');
+  });
+});
+
+describe('findOtherAccountMerchants', () => {
+  const names = new Map([
+    ['cur', 'Personal'],
+    ['fam', 'Family'],
+    ['biz', 'Business'],
+  ]);
+  const r = (accountId: string, merchant: string, count: number, day = 1) => ({
+    accountId,
+    merchant,
+    count,
+    latest: new Date(Date.UTC(2026, 10, day)),
+  });
+
+  it('offers a merchant booked on another account, with the latest spelling there', () => {
+    const out = findOtherAccountMerchants(
+      [r('fam', 'BIEDRONKA', 2, 1), r('fam', 'Biedronka ', 2, 9)],
+      'cur',
+      names,
+    );
+    expect(out).toEqual([{ merchantKey: 'biedronka', merchant: 'Biedronka', accountId: 'fam', accountName: 'Family' }]);
+  });
+
+  it('needs three rows on the other account', () => {
+    expect(findOtherAccountMerchants([r('fam', 'Lidl', 2)], 'cur', names)).toEqual([]);
+    expect(findOtherAccountMerchants([r('fam', 'Lidl', 3)], 'cur', names)).toHaveLength(1);
+  });
+
+  it('survives one stray row on the current account, not a real split', () => {
+    expect(findOtherAccountMerchants([r('fam', 'Lidl', 3), r('cur', 'Lidl', 1)], 'cur', names)).toHaveLength(1);
+    expect(findOtherAccountMerchants([r('fam', 'Lidl', 5), r('cur', 'Lidl', 2)], 'cur', names)).toEqual([]);
+  });
+
+  it('needs the other account to hold most of the merchant across all accounts', () => {
+    // fam 4 of 7 rows: a merchant the user spreads over accounts.
+    expect(findOtherAccountMerchants([r('fam', 'Orlen', 4), r('biz', 'Orlen', 3)], 'cur', names)).toEqual([]);
+  });
+
+  it('gives no answer on a tie between two other accounts', () => {
+    expect(findOtherAccountMerchants([r('fam', 'Orlen', 3), r('biz', 'Orlen', 3)], 'cur', names)).toEqual([]);
+  });
+
+  it('ignores accounts outside the eligible set and blank merchants', () => {
+    expect(findOtherAccountMerchants([r('viewer', 'Lidl', 9), r('fam', '  ', 9)], 'cur', names)).toEqual([]);
+  });
+
+  it('orders by count, most booked first', () => {
+    const out = findOtherAccountMerchants([r('fam', 'A', 3), r('biz', 'B', 8)], 'cur', names);
+    expect(out.map((m) => m.merchantKey)).toEqual(['b', 'a']);
   });
 });

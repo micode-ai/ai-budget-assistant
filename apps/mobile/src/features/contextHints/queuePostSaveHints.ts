@@ -12,7 +12,7 @@ import { isDemoAccountId } from '../demo/demoAccount';
 import { secondAccountFirstQueued, selectContextHints, useContextHintsSession } from './contextHintsLoader';
 import { countedAccounts } from './countedAccounts';
 import { postSaveDismissed } from './postSaveQueue';
-import { mergeAtSaveHint, secondAccountFirstHint, type SavedTx } from './postSaveHints';
+import { likelyOtherAccountHint, mergeAtSaveHint, secondAccountFirstHint, type SavedTx } from './postSaveHints';
 import { transactionsReadyFor } from './transactionsReady';
 
 export type { SavedTx } from './postSaveHints';
@@ -62,6 +62,15 @@ export function queuePostSaveHints(saved: SavedTx, before: ContextHintsResponse 
     const answer = before && before.accountId === saved.accountId ? before : null;
     if (!answer) return;
     const hints = useContextHintStore.getState();
+
+    // H15 first: an expense on the wrong account is the costliest thing a save can get wrong, and a
+    // second account's first save is exactly when it happens. A write hint (a move); the landing
+    // screen hides it for viewers.
+    const h15 = likelyOtherAccountHint(saved, answer, useAccountStore.getState().accounts);
+    if (h15 && !postSaveDismissed(h15, hints.dismissed)) {
+      hints.queuePostSave(h15);
+      return;
+    }
 
     // H3 — read-only, so not gated on canEdit. Counted = the all-accounts set, and the saved account
     // must be one of them (an excluded account is not "side by side" there).

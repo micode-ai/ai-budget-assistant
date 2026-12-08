@@ -580,6 +580,7 @@ Tik op een uitgave om de volledige details te bekijken:
 - **Bewerken** — de uitgave wijzigen, inclusief de **valuta** (tik op de valutachip naast het bedrag; het bedrag zelf wordt niet omgerekend, alleen anders gelabeld); als de uitgave nog geen deel uitmaakt van een terugkerende reeks, kun je hier ook **Herhalen** aanzetten om er een te starten
 - **Kopiëren** — een duplicaat maken
 - **Verwijderen** — de uitgave verwijderen (met bevestiging)
+- **Naar een andere rekening verplaatsen** — voor een uitgave op de verkeerde rekening. Staat die winkel bijna altijd op een andere rekening van je, dan stelt de app die zelf voor — direct na het opslaan en op het uitgavescherm: tik op **Verplaatsen**, of op ✕ als hij goed staat (dan vraagt de app het niet meer voor die winkel op deze rekening)
 
 ## Inkomstendetails
 
@@ -1860,6 +1861,8 @@ Wanneer je de Telegram-bot gebruikt, kun je op twee manieren van account wissele
 2. **Automatisch** — vermeld een accountnaam in je bericht (bijv. "Toon uitgaven in Familie") en de AI bevraagt dat account voor het huidige verzoek
 
 De automatische detectie verandert je standaardaccount niet — het geldt alleen voor het huidige bericht. Gebruik \`/account\` om permanent te wisselen.
+
+Hoort een uitgave die je in de bot toevoegt bij een winkel die je bijna altijd op een andere rekening zet, dan vraagt de bot het direct na het opslaan: tik op **🔀 Verplaatsen** om hem daarheen te sturen. Staat hij goed, negeer het bericht dan gewoon. In WhatsApp en Slack werkt het hetzelfde.
 
 ## Veelgestelde vragen
 

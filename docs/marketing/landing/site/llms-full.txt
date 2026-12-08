@@ -4050,6 +4050,7 @@ Tap any expense to view its full details:
 - **Edit** — modify the expense, including its **currency** (tap the currency chip next to the amount; the amount itself is not converted, only relabelled); if it isn't already part of a recurring series, you can also turn on **Repeat** here to start one
 - **Copy** — create a duplicate
 - **Delete** — remove the expense (with confirmation)
+- **Move to another account** — for an expense recorded on the wrong account. If that shop is almost always recorded on another of your accounts, the app suggests it by itself — right after you save and on the expense screen: tap **Move**, or ✕ if it belongs where it is (the app then stops asking about that shop on this account)
 
 ## Income Details
 
@@ -5312,6 +5313,8 @@ When using the Telegram bot, you can switch accounts in two ways:
 2. **Automatically** — mention an account name in your message (e.g., "Show expenses in Family"), and the AI will query that account for the current request
 
 The automatic detection does not change your default account — it only applies to the current message. Use `/account` to permanently switch.
+
+If an expense you add in a bot belongs to a shop you almost always record on another account, the bot asks right after saving: tap **🔀 Move** to send it there. Ignore the message if it is right where it is. The same works in WhatsApp and Slack.
 
 ## FAQ
 

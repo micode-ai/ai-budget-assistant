@@ -1,9 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { router, useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import type { Category } from '@budget/shared-types';
+import type { Category, Expense } from '@budget/shared-types';
 import { useAccountStore } from '../../stores/accountStore';
 import { useCategoryStore } from '../../stores/categoryStore';
+import { useExpenseStore } from '../../stores/expenseStore';
+import { showAlert } from '../../utils/alert';
+import { moveErrorMessageKey } from '../expenses/moveTargets';
+import { moveToSuggestedAccount } from './otherAccountHint';
 import { useContextHintStore } from '../../stores/contextHintStore';
 import { useFeatureVisitStore } from '../../stores/featureVisitStore';
 import { categoryLabel } from '../../utils/entityLabel';
@@ -11,7 +15,7 @@ import { ALL_ACCOUNTS_FEATURE_ID, ALL_ACCOUNTS_ROUTE } from './contextHintConsta
 import { invalidateContextHints } from './contextHintsLoader';
 import { isSilenced } from './hintSilence';
 import type { HintCandidate } from './hintTypes';
-import { mergeAtSaveDrawable, openSecondAccountFirstHint } from './postSaveHints';
+import { findSavedExpense, mergeAtSaveDrawable, openSecondAccountFirstHint } from './postSaveHints';
 import { postSaveDismissed, releaseClaimedPostSave, type Landing, type PostSaveHint } from './postSaveQueue';
 import { selectHint } from './selectHint';
 import { useHintSilence } from './useHintSilence';
@@ -34,13 +38,13 @@ export interface PostSaveHintState {
   offersAllAccounts: boolean;
 }
 
-/** The candidate a queued item stands for: H5 changes data (a merge), H3 only opens a screen. */
+/** The candidate a queued item stands for: H5 (a merge) and H15 (a move) change data, H3 only opens a screen. */
 export function postSaveCandidate(h: PostSaveHint, landing: Landing): HintCandidate {
   return {
     id: h.id,
     slot: landing === 'home' ? 'homeTop' : 'transactionsTop',
     subject: h.subject,
-    write: h.id === 'mergeAtSave',
+    write: h.id !== 'secondAccountFirst',
   };
 }
 
@@ -54,9 +58,19 @@ export function postSaveText(
   h: PostSaveHint,
   live: readonly Category[],
   t: Translate,
+  expenses: readonly Expense[] = [],
 ): { text: string; actionLabel: string } | null {
   if (h.id === 'secondAccountFirst') {
     return { text: t('contextHints.secondAccountFirst'), actionLabel: t('contextHints.homeTotalAction') };
+  }
+  if (h.id === 'likelyOtherAccount') {
+    // Only while the saved row is still here (not moved, deleted or swapped out with the account).
+    const row = findSavedExpense(expenses, h.expenseId);
+    if (!row || (row.accountId && row.accountId !== h.accountId)) return null;
+    return {
+      text: t('contextHints.likelyOtherAccount', { merchant: h.merchant, account: h.targetAccountName }),
+      actionLabel: t('contextHints.likelyOtherAccountAction'),
+    };
   }
   if (!mergeAtSaveDrawable(h, live)) return null;
   const other = live.find((c) => !c.isDeleted && c.id === h.otherCategoryId);
@@ -88,6 +102,7 @@ export function usePostSaveHint(
   const { t } = useTranslation();
   const accountId = useAccountStore((s) => s.currentAccountId);
   const categories = useCategoryStore((s) => s.categories);
+  const expenses = useExpenseStore((s) => s.expenses);
   const queued = useContextHintStore((s) => s.postSave);
   const dismissed = useContextHintStore((s) => s.dismissed);
   const silence = useHintSilence(screen);
@@ -99,7 +114,10 @@ export function usePostSaveHint(
   const claimedRef = useRef<PostSaveHint | null>(null);
   const drawnRef = useRef(false);
 
-  const copyFor = useCallback((h: PostSaveHint) => postSaveText(h, categories, t), [categories, t]);
+  const copyFor = useCallback(
+    (h: PostSaveHint) => postSaveText(h, categories, t, expenses),
+    [categories, t, expenses],
+  );
 
   const drop = useCallback(() => {
     claimedRef.current = null;
@@ -203,13 +221,29 @@ export function usePostSaveHint(
       setMergeOpen(true);
       return;
     }
+    if (drawnItem.id === 'likelyOtherAccount') {
+      const row = findSavedExpense(useExpenseStore.getState().expenses, drawnItem.expenseId);
+      drop();
+      if (!row) return;
+      void moveToSuggestedAccount(
+        row.id,
+        { accountId: drawnItem.targetAccountId, accountName: drawnItem.targetAccountName },
+        {
+          move: useExpenseStore.getState().moveExpense,
+          alert: showAlert,
+          errorKey: moveErrorMessageKey,
+          t,
+        },
+      );
+      return;
+    }
     openSecondAccountFirstHint(drawnItem.subject, ALL_ACCOUNTS_FEATURE_ID, ALL_ACCOUNTS_ROUTE, {
       dismiss: useContextHintStore.getState().dismiss,
       markVisited: useFeatureVisitStore.getState().markVisited,
       push: (href) => router.push(href as never),
     });
     drop();
-  }, [drawnItem, drop]);
+  }, [drawnItem, drop, t]);
 
   const view = useMemo<PostSaveHintView | null>(
     () => (drawnItem && copy ? { text: copy.text, actionLabel: copy.actionLabel, onAction, onDismiss } : null),

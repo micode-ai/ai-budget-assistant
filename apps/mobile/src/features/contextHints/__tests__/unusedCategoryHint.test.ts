@@ -32,6 +32,7 @@ const answer = (over: Partial<ContextHintsResponse> = {}): ContextHintsResponse 
   mirrorPairs: [],
   currentAccountHasTransactions: true,
   otherAccountsHaveTransactions: false,
+  otherAccountMerchants: [],
   ...over,
 });
 

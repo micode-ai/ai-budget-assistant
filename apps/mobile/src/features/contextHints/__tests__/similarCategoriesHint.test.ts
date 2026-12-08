@@ -73,7 +73,7 @@ describe('similarCategoriesHints', () => {
 describe('similarPairsFor', () => {
   const data: ContextHintsResponse = { accountId: 'acc-a', similarCategories: [pair('groceries', 'food')], otherAccountsActive: false,
     recurringCandidates: [], unusedCategories: [], mirrorPairs: [],
-    currentAccountHasTransactions: false, otherAccountsHaveTransactions: false,
+    currentAccountHasTransactions: false, otherAccountsHaveTransactions: false, otherAccountMerchants: [],
   };
   it('answers only for the current account', () => {
     expect(similarPairsFor(data, 'acc-a')).toHaveLength(1);

@@ -201,6 +201,7 @@ Tippe auf eine beliebige Ausgabe, um die vollstandigen Details anzuzeigen:
 - **Bearbeiten** — die Ausgabe ändern, einschließlich ihrer **Währung** (tippe auf den Währungs-Chip neben dem Betrag; der Betrag selbst wird nicht umgerechnet, nur neu beschriftet); ist sie noch nicht Teil einer wiederkehrenden Serie, kannst du hier auch **Wiederholen** aktivieren, um eine zu starten
 - **Kopieren** — ein Duplikat erstellen
 - **Loschen** — die Ausgabe entfernen (mit Bestatigung)
+- **In ein anderes Konto verschieben** — für eine Ausgabe im falschen Konto. Wird dieses Geschäft fast immer in einem anderen deiner Konten erfasst, schlägt die App es von selbst vor — direkt nach dem Speichern und auf dem Ausgabenbildschirm: tippe auf **Verschieben** oder auf ✕, wenn alles stimmt (dann fragt die App für dieses Geschäft in diesem Konto nicht mehr)
 
 ## Einkommensdetails
 

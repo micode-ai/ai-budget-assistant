@@ -1,5 +1,5 @@
 import { registerCommandMenu } from './helpers/bot-commands';
-import { Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit, OnModuleDestroy, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Telegraf } from 'telegraf';
 import { randomBytes, timingSafeEqual } from 'crypto';
@@ -19,6 +19,7 @@ import { GroupHandler } from './handlers/group.handler';
 import { escapeHtml } from './helpers/format-telegram';
 import { StatsHandler } from './handlers/stats.handler';
 import { ChartDigestHandler } from './handlers/chart-digest.handler';
+import { AccountMoveHandler } from './handlers/account-move.handler';
 import { BotContext } from './types';
 
 @Injectable()
@@ -44,6 +45,7 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
     private readonly groupHandler: GroupHandler,
     private readonly statsHandler: StatsHandler,
     private readonly chartDigestHandler: ChartDigestHandler,
+    @Optional() private readonly accountMoveHandler?: AccountMoveHandler,
   ) {}
 
   async onModuleInit(): Promise<void> {
@@ -345,6 +347,12 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
 
       if (data.startsWith('receipt_new:')) {
         await this.photoHandler.handleNewReceiptCallback(ctx, data.slice('receipt_new:'.length));
+        return;
+      }
+
+      // "Move to the account this shop usually goes to" after a save (ABA-948).
+      if (data.startsWith('acct_move:')) {
+        await this.accountMoveHandler?.handleCallback(ctx, data.slice('acct_move:'.length));
         return;
       }
 

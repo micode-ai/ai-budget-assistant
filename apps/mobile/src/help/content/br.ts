@@ -580,6 +580,7 @@ Toque em qualquer despesa para ver todos os detalhes:
 - **Editar** — altera a despesa, inclusive a **moeda** (toque no botão de moeda ao lado do valor; o valor em si não é convertido, só muda a moeda indicada); se a despesa ainda não fizer parte de uma série recorrente, você também pode ativar **Repetir** aqui para iniciar uma
 - **Copiar** — cria uma cópia
 - **Excluir** — remove a despesa (com confirmação)
+- **Mover para outra conta** — para um gasto lançado na conta errada. Se essa loja quase sempre é lançada em outra das suas contas, o app sugere essa conta sozinho — logo depois de salvar e na tela do gasto: toque em **Mover**, ou em ✕ se estiver no lugar certo (aí o app para de perguntar sobre essa loja nesta conta)
 
 ## Detalhes da receita
 
@@ -1876,6 +1877,8 @@ Ao usar o bot do Telegram, você pode trocar de conta de duas formas:
 2. **Automaticamente** — mencione o nome de uma conta na mensagem (por exemplo, “Mostre as despesas em Família”) e a IA consulta essa conta para a solicitação atual
 
 A detecção automática não muda sua conta padrão — ela vale só para a mensagem atual. Use \`/account\` para trocar de forma permanente.
+
+Se um gasto adicionado no bot for de uma loja que você quase sempre lança em outra conta, o bot pergunta logo depois de salvar: toque em **🔀 Mover** para enviá-lo para lá. Se estiver no lugar certo, é só ignorar a mensagem. No WhatsApp e no Slack funciona do mesmo jeito.
 
 ## Perguntas frequentes
 

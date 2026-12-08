@@ -201,6 +201,7 @@ Appuyez sur une depense pour afficher ses details complets :
 - **Modifier** — modifier la dépense, y compris sa **devise** (appuyez sur la puce de devise à côté du montant ; le montant lui-même n'est pas converti, seulement réétiqueté) ; si elle ne fait pas encore partie d'une série récurrente, vous pouvez aussi activer **Répéter** ici pour en démarrer une
 - **Copier** — creer un doublon
 - **Supprimer** — supprimer la depense (avec confirmation)
+- **Déplacer vers un autre compte** — pour une dépense enregistrée sur le mauvais compte. Si ce magasin est presque toujours enregistré sur un autre de vos comptes, l'application le propose d'elle-même — juste après l'enregistrement et sur l'écran de la dépense : touchez **Déplacer**, ou ✕ si elle est au bon endroit (l'application ne pose alors plus la question pour ce magasin sur ce compte)
 
 ## Details d'un revenu
 

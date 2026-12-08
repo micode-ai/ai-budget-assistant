@@ -1,6 +1,7 @@
 import type {
   MirrorPair,
   MirrorPairRow,
+  OtherAccountMerchant,
   RecurringCandidate,
   SimilarCategoryPair,
   UnusedCategory,
@@ -343,4 +344,90 @@ export function findUnusedCategories(
     if (out.length >= MAX_UNUSED_CATEGORIES) break;
   }
   return out;
+}
+
+// ---------------------------------------------------------------------------
+// H15 — a merchant booked almost only on another account
+// ---------------------------------------------------------------------------
+
+export const OTHER_ACCOUNT_LOOKBACK_DAYS = 180;
+/** At least this many expenses of the merchant on the other account. */
+const OTHER_ACCOUNT_MIN_ROWS = 3;
+/** The other account holds at least this share of the merchant's expenses across the accounts. */
+const OTHER_ACCOUNT_MIN_SHARE = 0.7;
+/** …and at least this many times the current account's count. */
+const OTHER_ACCOUNT_MIN_RATIO = 3;
+const MAX_OTHER_ACCOUNT_MERCHANTS = 300;
+
+export interface MerchantAccountCount {
+  accountId: string;
+  merchant: string;
+  count: number;
+  /** Latest row date, to pick the display spelling. */
+  latest: Date;
+}
+
+/**
+ * H15. For each merchant key, the account other than `currentAccountId` with the most expenses of
+ * it. Offered when that account has >= 3 of them, >= 70 % of all of them across `accounts`, and at
+ * least three times the current account's count (so the one wrong row being looked at — or one
+ * stray — does not cancel the hint, while a merchant the user really splits never fires). A tie
+ * between two other accounts is no answer. Only accounts in `accounts` (id → name) are counted.
+ */
+export function findOtherAccountMerchants(
+  rows: MerchantAccountCount[],
+  currentAccountId: string,
+  accounts: ReadonlyMap<string, string>,
+): OtherAccountMerchant[] {
+  const byKey = new Map<string, Map<string, { count: number; latest: Date; merchant: string }>>();
+  for (const r of rows) {
+    if (!accounts.has(r.accountId)) continue;
+    const key = (r.merchant ?? '').trim().toLowerCase();
+    if (!key) continue;
+    let perAccount = byKey.get(key);
+    if (!perAccount) byKey.set(key, (perAccount = new Map()));
+    const a = perAccount.get(r.accountId);
+    if (!a) {
+      perAccount.set(r.accountId, { count: r.count, latest: r.latest, merchant: r.merchant.trim() });
+    } else {
+      a.count += r.count;
+      if (r.latest > a.latest) {
+        a.latest = r.latest;
+        a.merchant = r.merchant.trim();
+      }
+    }
+  }
+
+  const out: (OtherAccountMerchant & { count: number })[] = [];
+  for (const [merchantKey, perAccount] of byKey) {
+    let total = 0;
+    let best: { accountId: string; count: number; merchant: string } | null = null;
+    let tie = false;
+    for (const [accountId, a] of perAccount) {
+      total += a.count;
+      if (accountId === currentAccountId) continue;
+      if (!best || a.count > best.count) {
+        best = { accountId, count: a.count, merchant: a.merchant };
+        tie = false;
+      } else if (a.count === best.count) {
+        tie = true;
+      }
+    }
+    if (!best || tie) continue;
+    const current = perAccount.get(currentAccountId)?.count ?? 0;
+    if (best.count < OTHER_ACCOUNT_MIN_ROWS) continue;
+    if (best.count < OTHER_ACCOUNT_MIN_SHARE * total) continue;
+    if (best.count < OTHER_ACCOUNT_MIN_RATIO * current) continue;
+    out.push({
+      merchantKey,
+      merchant: best.merchant,
+      accountId: best.accountId,
+      accountName: accounts.get(best.accountId) ?? '',
+      count: best.count,
+    });
+  }
+  return out
+    .sort((a, b) => b.count - a.count || a.merchantKey.localeCompare(b.merchantKey))
+    .slice(0, MAX_OTHER_ACCOUNT_MERCHANTS)
+    .map(({ count: _count, ...m }) => m);
 }

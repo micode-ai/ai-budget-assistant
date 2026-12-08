@@ -7,14 +7,17 @@ import { buildChatCacheKey, getChatCacheVersion } from '../../common/cache/chat-
 import type {
   ContextHintsResponse,
   MirrorPair,
+  OtherAccountMerchant,
   RecurringCandidate,
   SimilarCategoryPair,
   UnusedCategory,
 } from '@budget/shared-types';
 import {
   MIRROR_PAIR_LOOKBACK_DAYS,
+  OTHER_ACCOUNT_LOOKBACK_DAYS,
   RECURRING_LOOKBACK_DAYS,
   findMirrorPairs,
+  findOtherAccountMerchants,
   findRecurringCandidates,
   findSimilarCategoryPairs,
   findUnusedCategories,
@@ -34,6 +37,7 @@ interface AccountPart {
 
 interface UserFacts {
   mirrorPairs: MirrorPair[];
+  otherAccountMerchants: OtherAccountMerchant[];
   currentAccountHasTransactions: boolean;
   otherAccountsHaveTransactions: boolean;
 }
@@ -56,6 +60,7 @@ function isUserFacts(v: unknown): v is UserFacts {
   return (
     isPlainObject(v) &&
     Array.isArray(v.mirrorPairs) &&
+    Array.isArray(v.otherAccountMerchants) &&
     typeof v.currentAccountHasTransactions === 'boolean' &&
     typeof v.otherAccountsHaveTransactions === 'boolean'
   );
@@ -82,7 +87,7 @@ function parseRange(from?: string, to?: string): { gte: Date; lte: Date } | null
  * - account part (H4 similar categories, H9 recurring candidates, H11 unused categories),
  *   keyed by the account's chat-cache version, which every expense/budget/category write bumps;
  * - range user part (H2 other accounts active in the range);
- * - range-free user part "user2" (H8 mirror pairs, H3/H5 activity facts).
+ * - range-free user part "user2" (H8 mirror pairs, H15 other-account merchants, H3/H5 activity facts).
  * Encryption on the current account is checked BEFORE any cache read: enabling it does
  * not bump the chat version, so a cached plaintext result must never be served afterwards.
  */
@@ -288,18 +293,19 @@ export class ContextHintsService {
     // a cache entry that may carry mirror pairs written before encryption was enabled.
     if (encrypted) {
       const memberships = await this.memberships(userId);
-      return { mirrorPairs: [], ...(await this.activityFacts(accountId, memberships, exclude)) };
+      return { mirrorPairs: [], otherAccountMerchants: [], ...(await this.activityFacts(accountId, memberships, exclude)) };
     }
     const key = `hints:user2:${userId}:${accountId}:${excludeHash(exclude)}`;
     const cached = await this.cache.get<unknown>(key);
     if (isUserFacts(cached)) return cached;
 
     const memberships = await this.memberships(userId);
-    const [mirrorPairs, facts] = await Promise.all([
+    const [mirrorPairs, otherAccountMerchants, facts] = await Promise.all([
       this.mirrorPairs(accountId, memberships, exclude),
+      this.otherAccountMerchants(accountId, memberships),
       this.activityFacts(accountId, memberships, exclude),
     ]);
-    const result: UserFacts = { mirrorPairs, ...facts };
+    const result: UserFacts = { mirrorPairs, otherAccountMerchants, ...facts };
     await this.cache.set(key, result, CACHE_TTL_SEC);
     return result;
   }
@@ -319,7 +325,7 @@ export class ContextHintsService {
     accountId: string,
     memberships: MembershipRow[],
     exclude: string[],
-  ): Promise<Omit<UserFacts, 'mirrorPairs'>> {
+  ): Promise<Omit<UserFacts, 'mirrorPairs' | 'otherAccountMerchants'>> {
     const ids = countedOtherAccountIds(memberships, accountId, exclude);
     const anyIn = async (accountFilter: string | { in: string[] }) => {
       const [expense, income] = await Promise.all([
@@ -333,6 +339,47 @@ export class ContextHintsService {
       ids.length > 0 ? anyIn({ in: ids }) : Promise.resolve(false),
     ]);
     return { currentAccountHasTransactions, otherAccountsHaveTransactions };
+  }
+
+  /**
+   * H15: merchants booked almost only on another account. Only accounts the user can write to,
+   * unencrypted (tier 0, the merchant is readable) and not archived take part, the current account
+   * included — a hint whose action is a move needs both ends writable. The all-accounts exclusion
+   * list is a view preference and does not apply.
+   */
+  private async otherAccountMerchants(accountId: string, memberships: MembershipRow[]): Promise<OtherAccountMerchant[]> {
+    const eligible = memberships.filter(
+      (m) => m.role !== 'viewer' && (m.account.encryptionTier ?? 0) === 0 && m.account.tripStatus !== 'archived',
+    );
+    if (!eligible.some((m) => m.account.id === accountId) || eligible.length < 2) return [];
+    const names = new Map(eligible.map((m) => [m.account.id, m.account.name]));
+    const groups = await this.prisma.expense.groupBy({
+      by: ['accountId', 'merchant'],
+      where: {
+        accountId: { in: [...names.keys()] },
+        isDeleted: false,
+        isPlanned: false,
+        isDebt: false,
+        isSplitReceivable: false,
+        source: { not: 'group' },
+        merchant: { not: null },
+        date: { gte: new Date(Date.now() - OTHER_ACCOUNT_LOOKBACK_DAYS * DAY_MS) },
+      },
+      _count: { _all: true },
+      _max: { date: true },
+    });
+    return findOtherAccountMerchants(
+      groups
+        .filter((g) => g.merchant)
+        .map((g) => ({
+          accountId: g.accountId,
+          merchant: g.merchant as string,
+          count: g._count._all,
+          latest: g._max.date ?? new Date(0),
+        })),
+      accountId,
+      names,
+    );
   }
 
   /**

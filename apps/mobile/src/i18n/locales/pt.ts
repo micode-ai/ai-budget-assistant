@@ -5164,6 +5164,8 @@ export default {
     reportScopeAction: "Usar todas as contas",
     trackSubscription: "{{merchant}} repete-se todos os meses. Acompanhar as renovações?",
     trackSubscriptionAction: "Acompanhar",
+    likelyOtherAccount: "{{merchant}} costuma ir para a conta «{{account}}». Mover esta despesa para lá?",
+    likelyOtherAccountAction: "Mover",
     splitReceipt: "Comprado para várias pessoas? Divida por artigo",
     splitReceiptAction: "Dividir",
     unusedCategoryExpense: "Sem despesas aqui desde {{month}}. Uni-la a outra?",

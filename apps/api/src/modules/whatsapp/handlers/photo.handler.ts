@@ -34,6 +34,7 @@ import {
   buildFuelSavedText,
   fuelOfferParams,
 } from '../../../common/bot-receipt-fuel';
+import { AccountMoveHandler } from './account-move.handler';
 import type { ReceiptFuel } from '../../ai/utils/receipt-fuel';
 import { logFireAndForget } from '../../../common/utils/fire-and-forget';
 import { CacheService } from '../../../common/cache/cache.service';
@@ -138,6 +139,7 @@ export class PhotoHandler {
     private readonly cache: CacheService,
     @Optional() private readonly receiptDuplicates?: ReceiptDuplicateService,
     @Optional() private readonly fuelLog?: BotReceiptFuelService,
+    @Optional() private readonly accountMove?: AccountMoveHandler,
   ) {}
 
   async handleImage(msg: WaMediaMessage, userState: WhatsAppUserState): Promise<void> {
@@ -683,6 +685,12 @@ export class PhotoHandler {
       }
 
       if (expense) await this.offerFuelLog(data, expense.id, userState);
+      if (expense) {
+        await this.accountMove?.offer(
+          { userId: data.userId, accountId: data.accountId, expenseId: expense.id, merchant: data.merchant, description: data.description },
+          userState,
+        );
+      }
     } catch (error) {
       this.logger.error(`PhotoHandler.handleReceiptAddCallback error for ${userState.waPhoneNumber}: ${error}`);
       await this.client.sendText(waPhoneNumber, t('somethingWrong', language));

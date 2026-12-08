@@ -164,6 +164,8 @@ Bei der Nutzung des Telegram-Bots kannst du auf zwei Arten zwischen Konten wechs
 
 Die automatische Erkennung andert nicht dein Standardkonto — sie gilt nur fur die aktuelle Nachricht. Verwende `/account` zum dauerhaften Wechsel.
 
+Gehört eine im Bot erfasste Ausgabe zu einem Geschäft, das du fast immer in einem anderen Konto erfasst, fragt der Bot direkt nach dem Speichern: Tippe auf **🔀 Verschieben**, um sie dorthin zu verschieben. Stimmt alles, ignoriere die Nachricht einfach. In WhatsApp und Slack funktioniert das genauso.
+
 ## FAQ
 
 - **F: Wie viele Konten kann ich haben?**

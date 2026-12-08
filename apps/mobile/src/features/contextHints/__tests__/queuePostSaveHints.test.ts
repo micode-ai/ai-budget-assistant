@@ -51,6 +51,7 @@ const answer = (over: Partial<ContextHintsResponse> = {}): ContextHintsResponse 
   mirrorPairs: [],
   currentAccountHasTransactions: false,
   otherAccountsHaveTransactions: true,
+  otherAccountMerchants: [],
   ...over,
 });
 
@@ -75,6 +76,43 @@ beforeEach(() => {
 });
 
 describe('queuePostSaveHints', () => {
+  it('queues H15 first when the merchant is booked on another writable account', () => {
+    mockState.accounts = [
+      { id: 'A', type: 'personal', name: 'Family', myRole: 'owner' } as never,
+      { id: 'B', type: 'personal', name: 'Me', myRole: 'owner' } as never,
+    ];
+    useContextHintsSession.setState({
+      byAccount: {
+        B: answer({ otherAccountMerchants: [{ merchantKey: 'lidl', merchant: 'LIDL', accountId: 'A', accountName: 'Old name' }] }),
+      },
+    });
+    queuePostSaveHints(saved, snapshotHintsAnswer());
+    expect(mockState.queued).toEqual([
+      {
+        id: 'likelyOtherAccount',
+        accountId: 'B',
+        subject: 'B:lidl',
+        expenseId: 'new-1',
+        merchant: 'Lidl',
+        targetAccountId: 'A',
+        targetAccountName: 'Family',
+      },
+    ]);
+  });
+
+  it('skips a dismissed H15 and falls through to H3', () => {
+    mockState.accounts = [
+      { id: 'A', type: 'personal', name: 'Family', myRole: 'owner' } as never,
+      { id: 'B', type: 'personal', name: 'Me', myRole: 'owner' } as never,
+    ];
+    mockState.dismissed = new Set(['likelyOtherAccount:B:lidl']);
+    useContextHintsSession.setState({
+      byAccount: { B: answer({ otherAccountMerchants: [{ merchantKey: 'lidl', merchant: 'Lidl', accountId: 'A', accountName: 'Family' }] }) },
+    });
+    queuePostSaveHints(saved, snapshotHintsAnswer());
+    expect(mockState.queued).toEqual([{ id: 'secondAccountFirst', accountId: 'B', subject: 'B' }]);
+  });
+
   it('queues H3 before H5, and H3 only once per session', () => {
     queuePostSaveHints(saved, snapshotHintsAnswer());
     expect(mockState.queued).toEqual([{ id: 'secondAccountFirst', accountId: 'B', subject: 'B' }]);

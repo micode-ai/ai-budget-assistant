@@ -10,6 +10,7 @@ const answered = (o: Partial<ContextHintsResponse> = {}): ContextHintsResponse =
   mirrorPairs: [],
   currentAccountHasTransactions: false,
   otherAccountsHaveTransactions: false,
+  otherAccountMerchants: [],
   ...o,
 });
 

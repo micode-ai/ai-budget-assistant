@@ -1,4 +1,6 @@
-import { Inject, Injectable, Logger, ForbiddenException } from '@nestjs/common';
+import { Inject, Injectable, Logger, ForbiddenException, Optional } from '@nestjs/common';
+import { confirmedExpense } from '../../../common/bot-account-move';
+import { AccountMoveHandler } from './account-move.handler';
 import Redis from 'ioredis';
 import { randomUUID } from 'crypto';
 import { ChatService } from '../../ai/services/chat.service';
@@ -27,6 +29,7 @@ export class ChatHandler {
     @Inject(SLACK_REDIS) private readonly redis: Redis,
     private readonly chartDelivery: ChartDeliveryService,
     private readonly receiptAttachments: ReceiptAttachmentService,
+    @Optional() private readonly accountMove?: AccountMoveHandler,
   ) {}
 
   async handleText(text: string, userState: SlackUserState, placeholderTs?: string): Promise<void> {
@@ -191,6 +194,16 @@ export class ChatHandler {
         markdownToSlack(result.message) +
           accountFooter(t, language, { name: pending.accountName ?? '', multiAccount: !!userState.multiAccount }),
       );
+
+      // A confirmed expense in the ACTIVE account may belong elsewhere (ABA-948); one the message
+      // named an account for was put there on purpose, so it is not second-guessed.
+      const created = confirmedExpense(result.actionResult);
+      if (created && (!pending.accountId || pending.accountId === accountId)) {
+        await this.accountMove?.offer(
+          { userId, accountId, expenseId: created.id, description: created.description },
+          userState,
+        );
+      }
     } catch (error) {
       this.logger.error(`Error in ChatHandler.handleConfirmCallback: ${error}`);
       await this.slackClient.sendText(

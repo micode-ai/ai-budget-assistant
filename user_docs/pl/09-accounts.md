@@ -164,6 +164,8 @@ Korzystajac z bota Telegram, mozesz przelaczac konta na dwa sposoby:
 
 Automatyczne wykrywanie nie zmienia Twojego domyslnego konta — dotyczy tylko biezacej wiadomosci. Uzyj `/account` aby trwale przelaczac.
 
+Jeśli wydatek dodany w bocie dotyczy sklepu, który prawie zawsze zapisujesz na innym koncie, bot zapyta o to zaraz po zapisaniu: dotknij **🔀 Przenieś**, aby go tam przenieść. Jeśli wszystko się zgadza, po prostu nie odpowiadaj. W WhatsApp i Slacku działa to tak samo.
+
 ## FAQ
 
 - **P: Ile kont moge miec?**

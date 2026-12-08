@@ -18,6 +18,17 @@ export type PostSaveHint =
       pair: { sourceId: string; targetId: string };
       merchant: string;
       otherCategoryId: string;
+    }
+  | {
+      /** H15 (ABA-948). Subject = `otherAccountSubject(accountId, merchantKey)`. */
+      id: 'likelyOtherAccount';
+      accountId: string;
+      subject: string;
+      /** The id the save path created; the store may hold the row under its server id later. */
+      expenseId: string;
+      merchant: string;
+      targetAccountId: string;
+      targetAccountName: string;
     };
 
 /** The screens that may draw a post-save hint. */

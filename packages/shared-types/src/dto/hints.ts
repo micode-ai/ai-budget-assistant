@@ -48,6 +48,19 @@ export interface UnusedCategory {
   lastUsedAt: string | null;
 }
 
+/**
+ * A merchant the user books almost only on ANOTHER account they can write to (H15): an expense of
+ * it saved on the current account was probably recorded on the wrong one.
+ */
+export interface OtherAccountMerchant {
+  /** merchant.trim().toLowerCase() */
+  merchantKey: string;
+  /** Display spelling of the latest row on the other account. */
+  merchant: string;
+  accountId: string;
+  accountName: string;
+}
+
 export interface ContextHintsResponse {
   accountId: string;
   similarCategories: SimilarCategoryPair[];
@@ -62,4 +75,6 @@ export interface ContextHintsResponse {
   currentAccountHasTransactions: boolean;
   /** User2 part; all history, counted accounts. */
   otherAccountsHaveTransactions: boolean;
+  /** User2 part (H15); [] when the current account is encrypted or read-only. */
+  otherAccountMerchants: OtherAccountMerchant[];
 }

@@ -29,6 +29,8 @@ import { ShoppingListModule } from '../shopping-list/shopping-list.module';
 import { GroupsModule } from '../groups/groups.module';
 import { VehiclesModule } from '../vehicles/vehicles.module';
 import { BotReceiptFuelService } from '../../common/bot-receipt-fuel';
+import { BotAccountMoveService } from '../../common/bot-account-move';
+import { AccountMoveHandler } from './handlers/account-move.handler';
 import { WA_REDIS } from './types';
 
 @Global()
@@ -64,6 +66,8 @@ import { WA_REDIS } from './types';
     WhatsAppChartSender,
     WhatsAppDigestSender,
     BotReceiptFuelService,
+    BotAccountMoveService,
+    AccountMoveHandler,
     {
       provide: WA_REDIS,
       useFactory: (config: ConfigService) =>

@@ -1,4 +1,4 @@
-import { Injectable, Logger, ForbiddenException } from '@nestjs/common';
+import { Injectable, Logger, ForbiddenException, Optional } from '@nestjs/common';
 import { Markup } from 'telegraf';
 import { randomUUID } from 'crypto';
 import { ChatService } from '../../ai/services/chat.service';
@@ -13,6 +13,9 @@ import { t } from '../helpers/i18n';
 import { ChartDeliveryService } from '../../charts/chart-delivery.service';
 import type { ChatAttachment } from '@budget/shared-types';
 import { ReceiptAttachmentService } from '../../ai/services/receipt-attachment.service';
+
+import { AccountMoveHandler } from './account-move.handler';
+import { confirmedExpense } from '../../../common/bot-account-move';
 
 interface PendingActionData {
   conversationId: string;
@@ -45,6 +48,7 @@ export class ChatHandler {
     private readonly cache: CacheService,
     private readonly chartDelivery: ChartDeliveryService,
     private readonly receiptAttachments: ReceiptAttachmentService,
+    @Optional() private readonly accountMove?: AccountMoveHandler,
   ) {}
 
   async handleText(ctx: BotContext): Promise<void> {
@@ -260,6 +264,17 @@ export class ChatHandler {
           escapeHtml,
         );
       await ctx.editMessageText(html, { parse_mode: 'HTML' });
+
+      // A confirmed expense in the ACTIVE account may belong elsewhere (ABA-948); one the message
+      // named an account for was put there on purpose, so it is not second-guessed.
+      const created = confirmedExpense(result.actionResult);
+      if (created && (!actionData.accountId || actionData.accountId === ctx.userState.accountId)) {
+        await this.accountMove?.offer(
+          ctx,
+          { userId: ctx.userState.userId, accountId: ctx.userState.accountId, expenseId: created.id, description: created.description },
+          ctx.userState.language,
+        );
+      }
     } catch (error) {
       this.logger.error(`Error confirming action: ${error}`);
       await ctx.answerCbQuery('Failed to confirm. Please try again.');

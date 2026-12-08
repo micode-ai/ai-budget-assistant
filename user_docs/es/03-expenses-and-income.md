@@ -201,6 +201,7 @@ Toca cualquier gasto para ver sus detalles completos:
 - **Editar** — modificar el gasto, incluida su **moneda** (toca el chip de moneda junto al importe; el importe no se convierte, solo se reetiqueta); si aún no forma parte de una serie recurrente, también puedes activar **Repetir** aquí para iniciar una
 - **Copiar** — crear un duplicado
 - **Eliminar** — eliminar el gasto (con confirmacion)
+- **Mover a otra cuenta** — para un gasto anotado en la cuenta equivocada. Si esa tienda casi siempre se anota en otra de tus cuentas, la app te la propone sola — justo después de guardar y en la pantalla del gasto: toca **Mover**, o ✕ si está donde debe (entonces la app deja de preguntar por esa tienda en esta cuenta)
 
 ## Detalles del ingreso
 

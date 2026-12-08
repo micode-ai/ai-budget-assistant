@@ -68,6 +68,7 @@ export function normalizeContextHints(res: ContextHintsResponse): ContextHintsRe
     mirrorPairs: r.mirrorPairs ?? [],
     currentAccountHasTransactions: r.currentAccountHasTransactions ?? false,
     otherAccountsHaveTransactions: r.otherAccountsHaveTransactions ?? false,
+    otherAccountMerchants: r.otherAccountMerchants ?? [],
   };
 }
 

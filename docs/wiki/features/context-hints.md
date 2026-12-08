@@ -33,6 +33,7 @@ Wave 1 (built) is the mechanism plus five hints; wave 2 (built) adds nine more. 
 | H11 | Unused category | server (`unusedCategories`) | caption under the row in Categories settings (`categoryRow`) | `CategoryMergeSheet`, source preselected |
 | H12 | Report scope | device | beside `ReportScopePicker` on the reports screen | switches the screen's scope to all accounts (nothing generated) |
 | H13 | Shared receipt → split by item | device | expense detail | `/expense/split?expenseId` |
+| H15 | Merchant booked on another account → move this expense | server (`otherAccountMerchants`) | post-save top slots (decided before H3) and the expense detail (phone route, desktop `ExpenseDialog`) | `expenseStore.moveExpense` to that account (ABA-948) |
 | H14 | Same filter again → saved view | device | computed in `SavedViewsBar`, but drawn by the host BELOW the filter controls (`onHintNode`): top of the desktop content column, between `ExpenseFilterBar` and the list on the phone (`savedViews`) — never above the facet rail or filter chips, which it would shift on the tick that triggers it (ABA-929) | the bar's existing inline save field |
 
 ## Entry points
@@ -179,7 +180,32 @@ account switch clears the queue. While H3 shows, home's "For you" does not offer
 and draws only the first in its order (`pickScreenSlot`): home `['homeTop', 'homeTotal']`,
 transactions `['transactionsTop', 'savedViews', 'merchantFilter']`, wallet `['walletTop',
 'walletCurrencies']`, Categories settings H4's list slot above H11's row slot. The expense detail has
-its own arbiter, H7 > H8 > H13 > H9 (`EXPENSE_DETAIL_HINT_ORDER`).
+its own arbiter, H7 > H15 > H8 > H13 > H9 (`EXPENSE_DETAIL_HINT_ORDER`).
+
+**H15 (ABA-948).** A write hint for an expense saved on the wrong account. The server's user2 part
+lists `otherAccountMerchants` (`findOtherAccountMerchants`): over the last 180 days, the merchant
+key's best OTHER account holds >= 3 expenses, >= 70 % of them across the eligible accounts and >= 3x
+the current account's count (so the one wrong row being looked at does not cancel it, while a
+merchant the user really splits never fires); a tie between two other accounts is no answer.
+Eligible = non-viewer, tier 0, not archived — both ends of a move must be writable; the all-accounts
+exclusion list does not apply (it is a view preference). Debts, planned, split-receivable and
+group-share rows are not counted. On the device `otherAccountFor` re-checks that the target is still
+a writable account and prefers its local name. Post-save it is decided FIRST, before H3 (a second
+account's first save is exactly when this mistake happens); on the detail it catches what no save
+form saw (bank-push, imports, bots). The action is the normal move with its usual success/error
+alert; on the detail `onRemoved` closes the screen. Subject = `{accountId}:{merchantKey}`.
+
+**H15 in the bots.** A bot writes to the account picked with `/account`, and the choice persists, so
+the same mistake happens there. `common/bot-account-move.ts` (`BotAccountMoveService`) runs the same
+rule (`findOtherAccountMerchants`) on demand for the ONE saved row — keyed by its merchant, or by its
+description when there is none (typed and chat expenses), at least three characters, matched
+case-insensitively — and the Telegram, WhatsApp and Slack `AccountMoveHandler`s send one "🔀 Move"
+button after `/expense`, a confirmed chat `create_expense` (only when the message did not name an
+account) and a saved receipt. The offer is a Redis key `{prefix}:acct_move:{offerId}` for 24 h; the
+press re-checks the presser (`not_owner` is ignored, as in groups and channels) and their role on the
+SOURCE account (a bot has no `ViewerBlockGuard`/`TripArchivedGuard`), then calls
+`ExpenseCrossAccountService.moveToAccount`. A 409 is "already in that account — delete this copy in
+the app", a 404 is "no longer valid". No "it's right" button: ignoring the offer changes nothing.
 
 **H8.** A write hint. The caption names the other account ("money moved to Savings, not
 spending"). A detail screen offers the pair whose row is this one and still has the paired amount
@@ -347,6 +373,8 @@ ciphertext and the action could never find it.
 - **Cache keys**: account part `'{"v":2}'` (bump it on any shape change), range user part and user2
   part both carry `accountId` and the exclude hash. Encrypted accounts get no server hints (H4, H5,
   H8, H9, H11); H13 is silent on `encryptionTier >= 1`.
+- **H15's action never writes the ledger.** Moving the row must not retire the hint — the next time
+  that merchant lands on the wrong account it has to ask again; only ✕ ("it is right here") does.
 - **No numbers about the user's behaviour** in any wave-2 copy either: H14 says "this filter", never
   how often; H11 names a month, never a count.
 
@@ -416,3 +444,7 @@ the form still moves its money between its accounts in its currency (else a plai
 hidden), re-read both rows before any write, awaited the current row's server delete before dropping
 the device copy, kept shared-group share rows out of the pairs and bucketed the pairing by
 `currency|cents`; H3 now waits for the transaction stores to hold the saved account.
+
+[ABA-948](https://github.com/micode-ai/ai-budget-assistant/issues/988) — H15: an expense of a merchant
+booked almost only on another writable account offers a move, after the save and on the detail. The
+user2 cache guard now requires `otherAccountMerchants`, so entries cached before it are recomputed.

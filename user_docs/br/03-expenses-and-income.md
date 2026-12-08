@@ -201,6 +201,7 @@ Toque em qualquer despesa para ver todos os detalhes:
 - **Editar** — altera a despesa, inclusive a **moeda** (toque no botão de moeda ao lado do valor; o valor em si não é convertido, só muda a moeda indicada); se a despesa ainda não fizer parte de uma série recorrente, você também pode ativar **Repetir** aqui para iniciar uma
 - **Copiar** — cria uma cópia
 - **Excluir** — remove a despesa (com confirmação)
+- **Mover para outra conta** — para um gasto lançado na conta errada. Se essa loja quase sempre é lançada em outra das suas contas, o app sugere essa conta sozinho — logo depois de salvar e na tela do gasto: toque em **Mover**, ou em ✕ se estiver no lugar certo (aí o app para de perguntar sobre essa loja nesta conta)
 
 ## Detalhes da receita
 

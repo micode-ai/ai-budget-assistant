@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import type { Expense, MerchantRuleReapplyPreview } from '@budget/shared-types';
 import type { TransferPrefill } from '../wallet/transferPrefill';
 import { EXPENSE_DETAIL_HINT_ORDER, pickExpenseDetailHint, type ExpenseDetailHintId } from './expenseDetailHint';
+import { useLikelyOtherAccountHint } from './useLikelyOtherAccountHint';
 import { useMirrorTransferHint, type MirrorTransferSheetProps } from './useMirrorTransferHint';
 import { useMoveTheRestHint, type MoveTheRestSave } from './useMoveTheRestHint';
 import { useSplitReceiptHint } from './useSplitReceiptHint';
@@ -18,7 +19,7 @@ export interface ExpenseDetailHintView {
 export interface ExpenseDetailHintOptions {
   /** H7's action opens the rule re-apply sheet on this preview (the card's `MerchantActionsHost`). */
   openReapplyPreview: (preview: MerchantRuleReapplyPreview) => void;
-  /** H8 recorded the transfer and deleted this expense: the host closes the detail. */
+  /** H8 recorded the transfer and deleted this expense, or H15 moved it away: the host closes the detail. */
   onRemoved?: () => void;
   /** H8 "Edit before saving": the host opens the transfer form. */
   openTransferForm: (prefill: TransferPrefill) => void;
@@ -30,7 +31,7 @@ export interface ExpenseDetailHintOptions {
 
 /**
  * The expense detail screen's one-per-screen arbiter (phone route and desktop `ExpenseDialog`, both
- * through `ExpenseDetailsCard`): H7 > H8 > H13 > H9. H7 keeps its own behaviour —
+ * through `ExpenseDetailsCard`): H7 > H15 > H8 > H13 > H9. H7 keeps its own behaviour —
  * `afterSave`, `consume` (entering edit mode) and `completed` pass straight through.
  */
 export function useExpenseDetailHint(expense: Expense, opts: ExpenseDetailHintOptions): {
@@ -56,11 +57,13 @@ export function useExpenseDetailHint(expense: Expense, opts: ExpenseDetailHintOp
     openTransferForm,
   });
 
+  const likelyOtherAccount = useLikelyOtherAccountHint(expense, onRemoved);
   const splitReceipt = useSplitReceiptHint(expense, { hasReceiptImage, onNavigateAway });
   const trackSubscription = useTrackSubscriptionHint({ slot: 'expenseDetail', expense, onNavigateAway });
 
   const h7 = moveTheRest.view;
   const h7Act = moveTheRest.act;
+  const h15 = likelyOtherAccount.view;
   const h8 = mirror.view;
   const h13 = splitReceipt.view;
   const h9 = trackSubscription.view;
@@ -81,12 +84,13 @@ export function useExpenseDetailHint(expense: Expense, opts: ExpenseDetailHintOp
             onDismiss: h7.onDismiss,
           }
         : null,
+      likelyOtherAccount: h15 ? { id: 'likelyOtherAccount', ...h15 } : null,
       mirrorTransfer: h8 ? { id: 'mirrorTransfer', ...h8 } : null,
       splitReceipt: h13 ? { id: 'splitReceipt', ...h13 } : null,
       trackSubscription: h9 ? { id: 'trackSubscription', ...h9 } : null,
     };
     return pickExpenseDetailHint(EXPENSE_DETAIL_HINT_ORDER.map((id) => byId[id]));
-  }, [h7, h7Act, h8, h13, h9, openReapplyPreview]);
+  }, [h7, h7Act, h15, h8, h13, h9, openReapplyPreview]);
 
   return {
     view,

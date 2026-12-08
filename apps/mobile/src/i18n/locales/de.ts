@@ -5169,6 +5169,8 @@ export default {
     reportScopeAction: "Alle Konten verwenden",
     trackSubscription: "{{merchant}} wiederholt sich jeden Monat. Verlängerungen verfolgen?",
     trackSubscriptionAction: "Verfolgen",
+    likelyOtherAccount: "{{merchant}} wird meist im Konto „{{account}}“ erfasst. Diese Ausgabe dorthin verschieben?",
+    likelyOtherAccountAction: "Verschieben",
     splitReceipt: "Für mehrere Personen gekauft? Nach Positionen aufteilen",
     splitReceiptAction: "Aufteilen",
     unusedCategoryExpense: "Seit {{month}} keine Ausgaben hier. Mit einer anderen zusammenführen?",

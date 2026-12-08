@@ -1,6 +1,7 @@
 import type { Category, ContextHintsResponse, Expense } from '@budget/shared-types';
 import type { PostSaveHint } from './postSaveQueue';
 import { liveSimilarPairs, similarPairsFor } from './similarCategoriesHint';
+import { otherAccountFor, otherAccountSubject } from './otherAccountHint';
 
 /**
  * The post-save deciders (wave 2): H3 "second account's first transaction → see all accounts" and
@@ -41,6 +42,38 @@ export function secondAccountFirstHint(
   if (answer.otherAccountsHaveTransactions !== true) return null;
   if (alreadyQueued.has(saved.accountId)) return null;
   return { id: 'secondAccountFirst', accountId: saved.accountId, subject: saved.accountId };
+}
+
+/**
+ * H15 (ABA-948). An expense whose merchant the server lists as booked almost only on another
+ * account the user can write to. Decided from the answer taken BEFORE the save, so the row just
+ * saved is not part of the counts.
+ */
+export function likelyOtherAccountHint(
+  saved: SavedTx,
+  answer: ContextHintsResponse | null,
+  accounts: Parameters<typeof otherAccountFor>[3],
+): PostSaveHint | null {
+  if (saved.kind !== 'expense') return null;
+  const target = otherAccountFor(answer, saved.accountId, saved.merchant, accounts);
+  if (!target) return null;
+  return {
+    id: 'likelyOtherAccount',
+    accountId: saved.accountId,
+    subject: otherAccountSubject(saved.accountId, target.merchantKey),
+    expenseId: saved.id,
+    merchant: target.merchant,
+    targetAccountId: target.accountId,
+    targetAccountName: target.accountName,
+  };
+}
+
+/** The saved row in the store by any of its ids (the store may have re-keyed it to the server id). */
+export function findSavedExpense<T extends { id: string; serverId?: string | null; clientId?: string | null; localId?: string | null; isDeleted?: boolean }>(
+  expenses: readonly T[],
+  id: string,
+): T | null {
+  return expenses.find((e) => !e.isDeleted && [e.id, e.serverId, e.clientId, e.localId].some((x) => !!x && x === id)) ?? null;
 }
 
 function sameCategory(id: string | null | undefined, c: Category): boolean {

@@ -18,6 +18,8 @@ account). It reassigns the existing `accountId` column — no migration, no copy
   `apps/mobile/src/db/expenseRepository.ts`; the swap-horizontal action and account-picker sheet in
   `apps/mobile/app/expense/[id].tsx`; `expenseDetail.move*` i18n keys
 - Tests: `expense-cross-account.service.spec.ts`
+- Suggested moves: the context hint H15 (ABA-948) offers this move when the expense's merchant is
+  booked almost only on another account — see [context-hints](context-hints.md)
 
 ## Key concepts
 

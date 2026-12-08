@@ -20,6 +20,7 @@ function make(opts: {
   subCategories?: { categoryId: string }[];
   rules?: { categoryId: string }[];
   transfers?: unknown[];
+  merchantGroups?: { accountId: string; merchant: string | null; _count: { _all: number }; _max: { date: Date | null } }[];
 }) {
   const prisma: any = {
     account: { findUnique: jest.fn().mockResolvedValue({ encryptionTier: opts.tier ?? 0 }) },
@@ -43,7 +44,9 @@ function make(opts: {
     },
     $queryRaw: jest.fn().mockResolvedValue(opts.splitUse ?? []),
     expense: {
-      groupBy: jest.fn(async (args: any) => (args?._max ? (opts.expenseUse ?? []) : [])),
+      groupBy: jest.fn(async (args: any) =>
+        args?.by?.includes('accountId') ? (opts.merchantGroups ?? []) : args?._max ? (opts.expenseUse ?? []) : [],
+      ),
       findMany: jest.fn(async (args: any) => (args?.where?.amount ? (opts.mirrorExpenses ?? []) : [])),
       findFirst: jest.fn().mockResolvedValue(opts.expenseHit ? { id: 'e' } : null),
     },
@@ -226,6 +229,7 @@ describe('ContextHintsService', () => {
     expect(r.recurringCandidates).toEqual([]);
     expect(r.unusedCategories).toEqual([]);
     expect(r.mirrorPairs).toEqual([]);
+    expect(r.otherAccountMerchants).toEqual([]);
     const keys = cache.get.mock.calls.map((c: unknown[]) => String(c[0]));
     expect(keys.some((k: string) => k.startsWith('chat:hints:') || k.startsWith('hints:user2:'))).toBe(false);
     expect(prisma.income.findMany).not.toHaveBeenCalled();
@@ -296,7 +300,12 @@ describe('ContextHintsService', () => {
     const r = await svc.getHints('acc', user, { ...range, exclude: ['z', 'a'] });
     const call = cache.set.mock.calls.find((c: unknown[]) => String(c[0]).startsWith('hints:user2:'));
     expect(call[0]).toMatch(/^hints:user2:u1:acc:[0-9a-f]{16}$/);
-    expect(call[1]).toEqual({ mirrorPairs: [], currentAccountHasTransactions: true, otherAccountsHaveTransactions: true });
+    expect(call[1]).toEqual({
+      mirrorPairs: [],
+      otherAccountMerchants: [],
+      currentAccountHasTransactions: true,
+      otherAccountsHaveTransactions: true,
+    });
     expect(call[2]).toBe(600);
     expect(r.currentAccountHasTransactions).toBe(true);
     // Same exclude hash as the range user part.
@@ -305,11 +314,62 @@ describe('ContextHintsService', () => {
   });
 
   it('serves a well-formed cached user2 part without touching Prisma for it', async () => {
-    const cachedPart = { mirrorPairs: [], currentAccountHasTransactions: true, otherAccountsHaveTransactions: false };
+    const cachedPart = {
+      mirrorPairs: [],
+      otherAccountMerchants: [],
+      currentAccountHasTransactions: true,
+      otherAccountsHaveTransactions: false,
+    };
     const { svc, prisma } = make({ user2Cached: cachedPart });
     const r = await svc.getHints('acc', user, { exclude: [] });
     expect(r).toMatchObject(cachedPart);
     expect(prisma.accountMember.findMany).not.toHaveBeenCalled();
+  });
+
+  describe('other-account merchants (H15)', () => {
+    const g = (accountId: string, merchant: string, n: number) => ({
+      accountId,
+      merchant,
+      _count: { _all: n },
+      _max: { date: new Date('2026-12-01') },
+    });
+
+    it('offers a merchant booked on another writable account', async () => {
+      const { svc, prisma } = make({
+        memberships: [other('acc'), other('fam')],
+        merchantGroups: [g('fam', 'Biedronka', 5), g('acc', 'Lidl', 4)],
+      });
+      const r = await svc.getHints('acc', user, range);
+      expect(r.otherAccountMerchants).toEqual([
+        { merchantKey: 'biedronka', merchant: 'Biedronka', accountId: 'fam', accountName: 'fam' },
+      ]);
+      const args = prisma.expense.groupBy.mock.calls.map((c: any[]) => c[0]).find((a: any) => a.by.includes('accountId'));
+      expect(args.where.accountId).toEqual({ in: ['acc', 'fam'] });
+      expect(args.where).toMatchObject({ isDeleted: false, isPlanned: false, isDebt: false, isSplitReceivable: false });
+    });
+
+    it('leaves out viewer, encrypted and archived accounts, and is empty when the current one is a viewer', async () => {
+      const { svc, prisma } = make({
+        memberships: [other('acc'), other('v', 0, { role: 'viewer' }), other('e', 1), other('t', 0, { tripStatus: 'archived' })],
+      });
+      const r = await svc.getHints('acc', user, range);
+      expect(r.otherAccountMerchants).toEqual([]);
+      expect(prisma.expense.groupBy.mock.calls.some((c: any[]) => c[0].by.includes('accountId'))).toBe(false);
+
+      const viewer = make({ memberships: [other('acc', 0, { role: 'viewer' }), other('fam')], merchantGroups: [g('fam', 'X', 9)] });
+      expect((await viewer.svc.getHints('acc', user, range)).otherAccountMerchants).toEqual([]);
+    });
+
+    it('treats a cached user2 part without the field as a miss', async () => {
+      const { svc, prisma } = make({
+        memberships: [other('acc'), other('fam')],
+        user2Cached: { mirrorPairs: [], currentAccountHasTransactions: true, otherAccountsHaveTransactions: true },
+        merchantGroups: [g('fam', 'Biedronka', 3)],
+      });
+      const r = await svc.getHints('acc', user, range);
+      expect(r.otherAccountMerchants).toHaveLength(1);
+      expect(prisma.accountMember.findMany).toHaveBeenCalled();
+    });
   });
 
   describe('unused categories wiring', () => {

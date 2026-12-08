@@ -28,6 +28,8 @@ import { ShoppingListModule } from '../shopping-list/shopping-list.module';
 import { GroupsModule } from '../groups/groups.module';
 import { VehiclesModule } from '../vehicles/vehicles.module';
 import { BotReceiptFuelService } from '../../common/bot-receipt-fuel';
+import { BotAccountMoveService } from '../../common/bot-account-move';
+import { AccountMoveHandler } from './handlers/account-move.handler';
 
 @Global()
 @Module({
@@ -63,6 +65,8 @@ import { BotReceiptFuelService } from '../../common/bot-receipt-fuel';
     TelegramDigestSender,
     TelegramChartSender,
     BotReceiptFuelService,
+    BotAccountMoveService,
+    AccountMoveHandler,
   ],
   exports: [TelegramService, TelegramLinkService, TelegramBotService],
 })

@@ -164,6 +164,8 @@ Ao usar o bot do Telegram, você pode trocar de conta de duas formas:
 
 A detecção automática não muda sua conta padrão — ela vale só para a mensagem atual. Use `/account` para trocar de forma permanente.
 
+Se um gasto adicionado no bot for de uma loja que você quase sempre lança em outra conta, o bot pergunta logo depois de salvar: toque em **🔀 Mover** para enviá-lo para lá. Se estiver no lugar certo, é só ignorar a mensagem. No WhatsApp e no Slack funciona do mesmo jeito.
+
 ## Perguntas frequentes
 
 - **P: Quantas contas posso ter?**

@@ -17,6 +17,7 @@ const resp = (accountId: string): ContextHintsResponse => ({
   mirrorPairs: [],
   currentAccountHasTransactions: false,
   otherAccountsHaveTransactions: false,
+  otherAccountMerchants: [],
 });
 const current = (id: string | null) => selectContextHints(useContextHintsSession.getState().byAccount, id);
 
@@ -35,6 +36,7 @@ describe('contextHintsLoader', () => {
       mirrorPairs: [],
       currentAccountHasTransactions: false,
       otherAccountsHaveTransactions: false,
+      otherAccountMerchants: [],
     });
   });
 

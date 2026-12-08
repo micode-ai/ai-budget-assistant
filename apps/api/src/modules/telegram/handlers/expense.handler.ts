@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { randomUUID } from 'crypto';
 import { ExpensesService } from '../../expenses/expenses.service';
 import { ChatActionRecorderService } from '../../ai/services/chat-action-recorder.service';
@@ -10,6 +10,7 @@ import { accountFooter } from '../../../common/utils/bot-account';
 import { escapeHtml } from '../helpers/format-telegram';
 import { t } from '../helpers/i18n';
 import { logFireAndForget } from '../../../common/utils/fire-and-forget';
+import { AccountMoveHandler } from './account-move.handler';
 
 @Injectable()
 export class ExpenseHandler {
@@ -19,6 +20,7 @@ export class ExpenseHandler {
     private readonly expensesService: ExpensesService,
     private readonly chatActionRecorder: ChatActionRecorderService,
     private readonly linkService: TelegramLinkService,
+    @Optional() private readonly accountMove?: AccountMoveHandler,
   ) {}
 
   async handle(ctx: BotContext): Promise<void> {
@@ -75,6 +77,14 @@ export class ExpenseHandler {
         `✅ Expense added: <b>${formatCurrency(parsed.amount, currencyCode)}</b>${parsed.description ? ` — ${parsed.description}` : ''}${categoryName}${accountFooter(t, ctx.userState.language, { name: ctx.userState.accountName ?? '', multiAccount: !!ctx.userState.multiAccount }, escapeHtml)}`,
         { parse_mode: 'HTML' },
       );
+
+      if (expense) {
+        await this.accountMove?.offer(
+          ctx,
+          { userId: ctx.userState.userId, accountId: ctx.userState.accountId, expenseId: expense.id, description: parsed.description },
+          ctx.userState.language,
+        );
+      }
 
       // Makes this write undoable via chat's "undo" (ABA-599) — a /expense command
       // never touches ChatActionLifecycleService.confirmAction, so without this

@@ -580,6 +580,7 @@ Dotknij dowolny wydatek, aby zobaczyc jego pelne szczegoly:
 - **Edytuj** — zmodyfikuj wydatek, w tym jego **walutę** (dotknij plakietki waluty obok kwoty; sama kwota nie jest przeliczana, zmienia się tylko jej oznaczenie); jeśli wydatek nie jest jeszcze częścią cyklicznej serii, możesz tu też włączyć **Powtarzaj**, aby ją rozpocząć
 - **Kopiuj** — utworz duplikat
 - **Usun** — usun wydatek (z potwierdzeniem)
+- **Przenieś na inne konto** — gdy wydatek trafił na złe konto. Jeśli ten sklep prawie zawsze jest zapisywany na innym Twoim koncie, aplikacja sama je zaproponuje — zaraz po zapisaniu i na ekranie wydatku: dotknij **Przenieś** albo ✕, jeśli wszystko się zgadza (wtedy aplikacja przestanie pytać o ten sklep na tym koncie)
 
 ## Szczegoly przychodu
 
@@ -1860,6 +1861,8 @@ Korzystajac z bota Telegram, mozesz przelaczac konta na dwa sposoby:
 2. **Automatycznie** — wspomnij nazwe konta w wiadomosci (np. "Pokaz wydatki w Family"), a AI odpyta to konto dla biezacego zapytania
 
 Automatyczne wykrywanie nie zmienia Twojego domyslnego konta — dotyczy tylko biezacej wiadomosci. Uzyj \`/account\` aby trwale przelaczac.
+
+Jeśli wydatek dodany w bocie dotyczy sklepu, który prawie zawsze zapisujesz na innym koncie, bot zapyta o to zaraz po zapisaniu: dotknij **🔀 Przenieś**, aby go tam przenieść. Jeśli wszystko się zgadza, po prostu nie odpowiadaj. W WhatsApp i Slacku działa to tak samo.
 
 ## FAQ
 

@@ -5169,6 +5169,8 @@ export default {
     reportScopeAction: "Alle rekeningen gebruiken",
     trackSubscription: "{{merchant}} komt elke maand terug. Verlengingen bijhouden?",
     trackSubscriptionAction: "Bijhouden",
+    likelyOtherAccount: "{{merchant}} staat meestal op de rekening \"{{account}}\". Deze uitgave daarheen verplaatsen?",
+    likelyOtherAccountAction: "Verplaatsen",
     splitReceipt: "Voor meerdere mensen gekocht? Verdeel het per artikel",
     splitReceiptAction: "Verdelen",
     unusedCategoryExpense: "Sinds {{month}} geen uitgaven meer hier. Samenvoegen met een andere?",

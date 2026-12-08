@@ -201,6 +201,7 @@ Tap any expense to view its full details:
 - **Edit** — modify the expense, including its **currency** (tap the currency chip next to the amount; the amount itself is not converted, only relabelled); if it isn't already part of a recurring series, you can also turn on **Repeat** here to start one
 - **Copy** — create a duplicate
 - **Delete** — remove the expense (with confirmation)
+- **Move to another account** — for an expense recorded on the wrong account. If that shop is almost always recorded on another of your accounts, the app suggests it by itself — right after you save and on the expense screen: tap **Move**, or ✕ if it belongs where it is (the app then stops asking about that shop on this account)
 
 ## Income Details
 

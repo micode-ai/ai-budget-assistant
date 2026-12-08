@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { randomUUID } from 'crypto';
 import { ExpensesService } from '../../expenses/expenses.service';
 import { SlackClientService } from '../slack-client.service';
@@ -9,6 +9,7 @@ import { parseAmount } from '../../whatsapp/helpers/parse-amount';
 import { accountFooter } from '../../../common/utils/bot-account';
 import { t } from '../helpers/i18n';
 import { logFireAndForget } from '../../../common/utils/fire-and-forget';
+import { AccountMoveHandler } from './account-move.handler';
 
 @Injectable()
 export class ExpenseHandler {
@@ -19,6 +20,7 @@ export class ExpenseHandler {
     private readonly slackClient: SlackClientService,
     private readonly chatActionRecorder: ChatActionRecorderService,
     private readonly linkService: SlackLinkService,
+    @Optional() private readonly accountMove?: AccountMoveHandler,
   ) {}
 
   async handle(args: string, userState: SlackUserState): Promise<void> {
@@ -76,6 +78,13 @@ export class ExpenseHandler {
         userState.channel,
         `${t('expenseCreated', lang)}: *${amountStr}*${descPart}${categoryName}${accountFooter(t, lang, { name: userState.accountName ?? '', multiAccount: !!userState.multiAccount })}`,
       );
+
+      if (expense) {
+        await this.accountMove?.offer(
+          { userId: userState.userId, accountId: userState.accountId, expenseId: expense.id, description: parsed.description },
+          userState,
+        );
+      }
 
       // Makes this write undoable via chat's "undo" (ABA-599) — a plain "expense"
       // command never touches ChatActionLifecycleService.confirmAction. Fire-and-forget:

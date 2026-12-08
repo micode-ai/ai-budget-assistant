@@ -35,6 +35,7 @@ import {
   buildFuelSavedText,
   fuelOfferParams,
 } from '../../../common/bot-receipt-fuel';
+import { AccountMoveHandler } from './account-move.handler';
 import type { ReceiptFuel } from '../../ai/utils/receipt-fuel';
 import { logFireAndForget } from '../../../common/utils/fire-and-forget';
 import type { ReceiptImagePart } from '@budget/shared-types';
@@ -173,6 +174,7 @@ export class PhotoHandler {
     private readonly linkService: TelegramLinkService,
     @Optional() private readonly receiptDuplicates?: ReceiptDuplicateService,
     @Optional() private readonly fuelLog?: BotReceiptFuelService,
+    @Optional() private readonly accountMove?: AccountMoveHandler,
   ) {}
 
   async handlePhoto(ctx: BotContext): Promise<void> {
@@ -779,6 +781,13 @@ export class PhotoHandler {
       }
 
       if (expense) await this.offerFuelLog(ctx, data, expense.id);
+      if (expense) {
+        await this.accountMove?.offer(
+          ctx,
+          { userId: data.userId, accountId: data.accountId, expenseId: expense.id, merchant: data.merchant, description: data.description },
+          data.language,
+        );
+      }
     } catch (error) {
       this.logger.error(`Error creating receipt expense: ${error}`);
       await safeAnswerCb(ctx, 'Failed to create expense.');

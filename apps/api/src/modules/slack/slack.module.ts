@@ -30,6 +30,8 @@ import { GroupsModule } from '../groups/groups.module';
 import { ChartsModule } from '../charts/charts.module';
 import { VehiclesModule } from '../vehicles/vehicles.module';
 import { BotReceiptFuelService } from '../../common/bot-receipt-fuel';
+import { BotAccountMoveService } from '../../common/bot-account-move';
+import { AccountMoveHandler } from './handlers/account-move.handler';
 import { SLACK_REDIS } from './types';
 
 @Global()
@@ -65,6 +67,8 @@ import { SLACK_REDIS } from './types';
     SlackChartSender,
     SlackDigestSender,
     BotReceiptFuelService,
+    BotAccountMoveService,
+    AccountMoveHandler,
     {
       provide: SLACK_REDIS,
       useFactory: (config: ConfigService) =>

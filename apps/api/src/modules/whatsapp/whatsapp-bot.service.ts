@@ -1,4 +1,5 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
+import { AccountMoveHandler } from './handlers/account-move.handler';
 import Redis from 'ioredis';
 import { WhatsAppLinkService } from './whatsapp-link.service';
 import { WhatsAppClientService } from './whatsapp-client.service';
@@ -46,6 +47,7 @@ export class WhatsAppBotService {
     private readonly voiceDigestService: VoiceDigestService,
     private readonly groupHandler: GroupHandler,
     private readonly statsHandler: StatsHandler,
+    @Optional() private readonly accountMoveHandler?: AccountMoveHandler,
   ) {}
 
   async handleUpdate(body: WaWebhookBody): Promise<void> {
@@ -327,6 +329,9 @@ export class WhatsAppBotService {
       case 'receipt_new':
         return this.photoHandler.handleNewReceiptCallback(payload, userState);
       // "Add to fuel log" after a fuel receipt (ABA-830): `fuel_log--{offerId}` / `fuel_skip--{offerId}`.
+      // "Move to the account this shop usually goes to" after a save (ABA-948): `acct_move--{offerId}`.
+      case 'acct_move':
+        return this.accountMoveHandler?.handleCallback(payload, userState);
       case 'fuel_log':
         return this.photoHandler.handleFuelLogCallback(payload, userState);
       case 'fuel_skip':

@@ -107,8 +107,8 @@ describe('H9 recurring candidates', () => {
 });
 
 describe('expense detail arbiter', () => {
-  it('the detail arbiter order is H7, H8, H13, H9', () => {
-    expect(EXPENSE_DETAIL_HINT_ORDER).toEqual(['moveTheRest', 'mirrorTransfer', 'splitReceipt', 'trackSubscription']);
+  it('the detail arbiter order is H7, H15, H8, H13, H9', () => {
+    expect(EXPENSE_DETAIL_HINT_ORDER).toEqual(['moveTheRest', 'likelyOtherAccount', 'mirrorTransfer', 'splitReceipt', 'trackSubscription']);
     const pick = (present: Partial<Record<(typeof EXPENSE_DETAIL_HINT_ORDER)[number], boolean>>) =>
       pickExpenseDetailHint(EXPENSE_DETAIL_HINT_ORDER.map((id) => (present[id] ? id : null)));
     expect(pick({ moveTheRest: true, mirrorTransfer: true, splitReceipt: true, trackSubscription: true })).toBe('moveTheRest');

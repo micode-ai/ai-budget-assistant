@@ -1,4 +1,5 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
+import { AccountMoveHandler } from './handlers/account-move.handler';
 import Redis from 'ioredis';
 import { SlackLinkService } from './slack-link.service';
 import { SlackClientService } from './slack-client.service';
@@ -40,6 +41,7 @@ export class SlackBotService {
     @Inject(SLACK_REDIS) private readonly redis: Redis,
     private readonly groupHandler: GroupHandler,
     private readonly statsHandler: StatsHandler,
+    @Optional() private readonly accountMoveHandler?: AccountMoveHandler,
   ) {}
 
   /** Events API callback (DM messages). */
@@ -250,6 +252,8 @@ export class SlackBotService {
       }
       case 'receipt_new': return this.photoHandler.handleNewReceiptCallback(payload, userState);
       // "Add to fuel log" after a fuel receipt (ABA-830).
+      // "Move to the account this shop usually goes to" after a save (ABA-948).
+      case 'acct_move': return this.accountMoveHandler?.handleCallback(payload, userState);
       case 'fuel_log': return this.photoHandler.handleFuelLogCallback(payload, userState);
       case 'fuel_skip': return this.photoHandler.handleFuelSkipCallback(payload, userState);
       case 'catz_y': return this.categorizeHandler.handleYes(Number(payload), userState);

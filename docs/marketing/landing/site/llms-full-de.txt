@@ -4516,6 +4516,7 @@ Tippe auf eine beliebige Ausgabe, um die vollstandigen Details anzuzeigen:
 - **Bearbeiten** — die Ausgabe ändern, einschließlich ihrer **Währung** (tippe auf den Währungs-Chip neben dem Betrag; der Betrag selbst wird nicht umgerechnet, nur neu beschriftet); ist sie noch nicht Teil einer wiederkehrenden Serie, kannst du hier auch **Wiederholen** aktivieren, um eine zu starten
 - **Kopieren** — ein Duplikat erstellen
 - **Loschen** — die Ausgabe entfernen (mit Bestatigung)
+- **In ein anderes Konto verschieben** — für eine Ausgabe im falschen Konto. Wird dieses Geschäft fast immer in einem anderen deiner Konten erfasst, schlägt die App es von selbst vor — direkt nach dem Speichern und auf dem Ausgabenbildschirm: tippe auf **Verschieben** oder auf ✕, wenn alles stimmt (dann fragt die App für dieses Geschäft in diesem Konto nicht mehr)
 
 ## Einkommensdetails
 
@@ -5763,6 +5764,8 @@ Bei der Nutzung des Telegram-Bots kannst du auf zwei Arten zwischen Konten wechs
 2. **Automatisch** — erwahne einen Kontonamen in deiner Nachricht (z.B. "Zeige Ausgaben in Family"), und die KI fragt dieses Konto fur die aktuelle Anfrage ab
 
 Die automatische Erkennung andert nicht dein Standardkonto — sie gilt nur fur die aktuelle Nachricht. Verwende `/account` zum dauerhaften Wechsel.
+
+Gehört eine im Bot erfasste Ausgabe zu einem Geschäft, das du fast immer in einem anderen Konto erfasst, fragt der Bot direkt nach dem Speichern: Tippe auf **🔀 Verschieben**, um sie dorthin zu verschieben. Stimmt alles, ignoriere die Nachricht einfach. In WhatsApp und Slack funktioniert das genauso.
 
 ## FAQ
 

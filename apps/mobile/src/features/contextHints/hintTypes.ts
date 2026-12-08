@@ -18,7 +18,9 @@ export type HintId =
   | 'unusedCategory'
   | 'reportScope'
   | 'splitReceipt'
-  | 'saveFilterView';
+  | 'saveFilterView'
+  // H15 (ABA-948): an expense of a merchant the user books on another account.
+  | 'likelyOtherAccount';
 
 export type HintSlot =
   | 'switcherMenu'

@@ -164,6 +164,8 @@ When using the Telegram bot, you can switch accounts in two ways:
 
 The automatic detection does not change your default account — it only applies to the current message. Use `/account` to permanently switch.
 
+If an expense you add in a bot belongs to a shop you almost always record on another account, the bot asks right after saving: tap **🔀 Move** to send it there. Ignore the message if it is right where it is. The same works in WhatsApp and Slack.
+
 ## FAQ
 
 - **Q: How many accounts can I have?**
