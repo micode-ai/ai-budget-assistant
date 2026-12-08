@@ -605,6 +605,20 @@ export default {
     saving: 'Zapisywanie...',
     saveExpense: 'Zapisz wydatek',
   },
+  expenseDocuments: {
+    title: 'Dokumenty',
+    add: 'Dodaj dokument',
+    hint: 'Do {{count}} plików, po {{size}} każdy (PDF lub zdjęcie)',
+    deleteTitle: 'Usuń dokument',
+    deleteConfirm: 'Usunąć „{{name}}”?',
+    error: {
+      limit: 'Do jednego wydatku można dołączyć do 3 dokumentów.',
+      size: 'Plik jest większy niż 5 MB.',
+      type: 'Można dołączyć tylko pliki PDF i zdjęcia.',
+      encrypted: 'Do zaszyfrowanego wydatku nie można dołączać dokumentów.',
+      generic: 'Nie udało się dołączyć dokumentu. Spróbuj ponownie.',
+    },
+  },
   expenseDetail: {
     repeat: 'Powtórz dzisiaj',
     moveTitle: 'Przenieś na konto',

@@ -597,6 +597,20 @@ export default {
     saving: 'Speichern...',
     saveExpense: 'Ausgabe speichern',
   },
+  expenseDocuments: {
+    title: 'Dokumente',
+    add: 'Dokument hinzufügen',
+    hint: 'Bis zu {{count}} Dateien, je {{size}} (PDF oder Foto)',
+    deleteTitle: 'Dokument löschen',
+    deleteConfirm: '„{{name}}“ löschen?',
+    error: {
+      limit: 'Pro Ausgabe können bis zu 3 Dokumente angehängt werden.',
+      size: 'Die Datei ist größer als 5 MB.',
+      type: 'Nur PDF- und Fotodateien können angehängt werden.',
+      encrypted: 'An verschlüsselte Ausgaben können keine Dokumente angehängt werden.',
+      generic: 'Das Dokument konnte nicht angehängt werden. Bitte erneut versuchen.',
+    },
+  },
   expenseDetail: {
     repeat: 'Heute wiederholen',
     moveTitle: 'In Konto verschieben',

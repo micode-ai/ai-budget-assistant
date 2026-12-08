@@ -241,3 +241,7 @@ Na ekranie **Paragony** ustaw filtry (okres, sklep, kategoria, kwota) i stuknij 
 ### Sprawdzanie nietypowych kwot
 
 Jeśli kwota jest co najmniej dziesięciokrotnie wyższa niż zwykle w danej kategorii, aplikacja raz zapyta przy zapisie: „Czy chodziło o 12.50?”. Użyj propozycji lub zostaw wpisaną kwotę. Wyłączysz to w Ustawienia → Dane.
+
+### Dołączanie dokumentów do wydatku
+
+Otwórz wydatek i dotknij **Dodaj dokument** w karcie **Dokumenty**, aby dołączyć fakturę w PDF lub zdjęcie gwarancji (do 3 plików, po 5 MB). Dotknij pliku, aby go otworzyć lub udostępnić, albo kosza, aby go usunąć. Zdjęcia są zmniejszane przed wysłaniem. Zaszyfrowane wydatki nie przyjmują dokumentów.

@@ -620,6 +620,10 @@ Stel in het scherm **Bonnetjes** je filters in (periode, winkel, categorie, bedr
 ### Controle op ongebruikelijke bedragen
 
 Is een bedrag minstens tien keer zo hoog als gebruikelijk in die categorie, dan vraagt de app één keer bij opslaan: “Bedoelde je 12.50?”. Gebruik de suggestie of behoud je invoer. Uitzetten kan in Instellingen → Gegevens.
+
+### Documenten aan een uitgave koppelen
+
+Open een uitgave en tik op **Document toevoegen** in de kaart **Documenten** om een factuur als pdf of een garantiefoto toe te voegen (maximaal 3 bestanden van 5 MB). Tik op een bestand om het te openen of te delen, of op de prullenbak om het te verwijderen. Foto’s worden vóór het uploaden verkleind. Versleutelde uitgaven kunnen geen documenten bevatten.
 `,
   },
   {

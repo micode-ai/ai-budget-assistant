@@ -597,6 +597,20 @@ export default {
     saving: 'A guardar...',
     saveExpense: 'Guardar despesa',
   },
+  expenseDocuments: {
+    title: 'Documentos',
+    add: 'Adicionar documento',
+    hint: 'Até {{count}} ficheiros de {{size}} cada (PDF ou foto)',
+    deleteTitle: 'Eliminar documento',
+    deleteConfirm: 'Eliminar «{{name}}»?',
+    error: {
+      limit: 'Pode anexar até 3 documentos a uma despesa.',
+      size: 'O ficheiro tem mais de 5 MB.',
+      type: 'Só é possível anexar ficheiros PDF e fotos.',
+      encrypted: 'Não é possível anexar documentos a uma despesa cifrada.',
+      generic: 'Não foi possível anexar o documento. Tente novamente.',
+    },
+  },
   expenseDetail: {
     repeat: 'Repetir hoje',
     moveTitle: 'Mover para conta',

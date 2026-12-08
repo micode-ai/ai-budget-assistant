@@ -241,3 +241,7 @@ In the **Receipts** screen, set your filters (period, store, category, amount) a
 ### Unusual amount check
 
 If an amount is at least ten times what you usually spend in that category, the app asks "Did you mean 12.50?" once when you save. Use the suggestion or keep what you typed. Turn it off in Settings → Data.
+
+### Attaching documents to an expense
+
+Open an expense and tap **Add document** in the **Documents** card to attach an invoice PDF or a warranty photo (up to 3 files, 5 MB each). Tap a file to open or share it, or the bin to remove it. Photos are shrunk before upload. Editors and owners can add files; encrypted expenses cannot hold documents.

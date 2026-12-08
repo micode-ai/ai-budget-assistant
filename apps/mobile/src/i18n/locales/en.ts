@@ -600,6 +600,20 @@ export default {
     saving: 'Saving...',
     saveExpense: 'Save Expense',
   },
+  expenseDocuments: {
+    title: 'Documents',
+    add: 'Add document',
+    hint: 'Up to {{count}} files, {{size}} each (PDF or photo)',
+    deleteTitle: 'Delete document',
+    deleteConfirm: 'Delete "{{name}}"?',
+    error: {
+      limit: 'You can attach up to 3 documents to one expense.',
+      size: 'The file is larger than 5 MB.',
+      type: 'Only PDF and photo files can be attached.',
+      encrypted: 'Documents cannot be attached to an encrypted expense.',
+      generic: 'Could not attach the document. Try again.',
+    },
+  },
   expenseDetail: {
     repeat: 'Repeat today',
     moveTitle: 'Move to account',

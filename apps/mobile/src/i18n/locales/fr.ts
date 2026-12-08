@@ -597,6 +597,20 @@ export default {
     saving: 'Enregistrement...',
     saveExpense: 'Enregistrer la dépense',
   },
+  expenseDocuments: {
+    title: 'Documents',
+    add: 'Ajouter un document',
+    hint: 'Jusqu’à {{count}} fichiers de {{size}} chacun (PDF ou photo)',
+    deleteTitle: 'Supprimer le document',
+    deleteConfirm: 'Supprimer « {{name}} » ?',
+    error: {
+      limit: 'Vous pouvez joindre jusqu’à 3 documents à une dépense.',
+      size: 'Le fichier dépasse 5 Mo.',
+      type: 'Seuls les fichiers PDF et les photos peuvent être joints.',
+      encrypted: 'Impossible de joindre des documents à une dépense chiffrée.',
+      generic: 'Impossible de joindre le document. Réessayez.',
+    },
+  },
   expenseDetail: {
     repeat: "Répéter aujourd'hui",
     moveTitle: 'Déplacer vers un compte',

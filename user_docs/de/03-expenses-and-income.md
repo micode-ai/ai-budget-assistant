@@ -241,3 +241,7 @@ Stelle im Bildschirm **Belege** die Filter ein (Zeitraum, Geschäft, Kategorie, 
 ### Prüfung ungewöhnlicher Beträge
 
 Ist ein Betrag mindestens zehnmal so hoch wie üblich in dieser Kategorie, fragt die App beim Speichern einmal: „Meintest du 12.50?“. Nimm den Vorschlag oder behalte deine Eingabe. Abschalten unter Einstellungen → Daten.
+
+### Dokumente an eine Ausgabe anhängen
+
+Öffne eine Ausgabe und tippe in der Karte **Dokumente** auf **Dokument hinzufügen**, um eine Rechnung als PDF oder ein Garantiefoto anzuhängen (bis zu 3 Dateien, je 5 MB). Tippe auf eine Datei, um sie zu öffnen oder zu teilen, oder auf den Papierkorb, um sie zu entfernen. Fotos werden vor dem Hochladen verkleinert. Verschlüsselte Ausgaben können keine Dokumente aufnehmen.

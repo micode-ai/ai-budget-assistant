@@ -241,3 +241,7 @@ En la pantalla **Recibos**, ajusta los filtros (periodo, tienda, categoría, imp
 ### Comprobación de importes inusuales
 
 Si un importe es al menos diez veces lo habitual en esa categoría, la app pregunta una vez al guardar: «¿Querías decir 12.50?». Usa la sugerencia o mantén lo escrito. Desactívalo en Ajustes → Datos.
+
+### Adjuntar documentos a un gasto
+
+Abre un gasto y toca **Añadir documento** en la tarjeta **Documentos** para adjuntar una factura en PDF o una foto de garantía (hasta 3 archivos de 5 MB). Toca un archivo para abrirlo o compartirlo, o la papelera para quitarlo. Las fotos se reducen antes de subirlas. Los gastos cifrados no admiten documentos.

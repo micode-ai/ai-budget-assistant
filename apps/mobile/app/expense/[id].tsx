@@ -20,6 +20,7 @@ import {
   type ExpenseDetailsCardHandle,
 } from '@/components/expenses/detail/ExpenseDetailsCard';
 import { ExpenseItemsSection } from '@/components/expenses/detail/ExpenseItemsSection';
+import { ExpenseDocumentsSection } from '@/components/expenses/detail/ExpenseDocumentsSection';
 import { ReceiptSection } from '@/components/expenses/detail/ReceiptSection';
 import { LocationSection } from '@/components/expenses/detail/LocationSection';
 import { FuelSection } from '@/components/expenses/detail/FuelSection';
@@ -338,6 +339,9 @@ export default function ExpenseDetailScreen() {
 
         {/* Receipt Image */}
         <ReceiptSection expenseId={id!} canEdit={canEdit} onReceiptLoaded={setHasReceipt} />
+
+        {/* Invoice PDFs / warranty photos */}
+        <ExpenseDocumentsSection expenseId={id!} canEdit={canEdit} encrypted={!!expense.encryptedPayload} />
 
         {/* Location (map card / add-location affordance) */}
         <LocationSection expense={expense} canEdit={canEdit} />

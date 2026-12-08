@@ -241,3 +241,7 @@ Dans l'écran **Reçus**, réglez les filtres (période, magasin, catégorie, mo
 ### Vérification des montants inhabituels
 
 Si un montant est au moins dix fois supérieur à l’habitude de la catégorie, l’app demande une fois à l’enregistrement : « Vouliez-vous dire 12.50 ? ». Utilisez la suggestion ou gardez votre saisie. Désactivable dans Réglages → Données.
+
+### Joindre des documents à une dépense
+
+Ouvrez une dépense et touchez **Ajouter un document** dans la carte **Documents** pour joindre une facture PDF ou une photo de garantie (jusqu’à 3 fichiers de 5 Mo). Touchez un fichier pour l’ouvrir ou le partager, ou la corbeille pour le retirer. Les photos sont réduites avant l’envoi. Les dépenses chiffrées n’acceptent pas de documents.

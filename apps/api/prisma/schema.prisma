@@ -696,6 +696,7 @@ model Expense {
   groupCashLink        GroupCashLink?
   groupCashSuggestions GroupCashSuggestion[]
   receiptParts         ExpenseReceiptPart[]
+  documents            ExpenseDocument[]
   refunds              Income[]                  @relation("ExpenseRefunds")
 
   @@unique([accountId, clientId])
@@ -727,6 +728,22 @@ model ExpenseReceiptPart {
 
   @@unique([expenseId, index])
   @@map("expense_receipt_parts")
+}
+
+/// Invoice PDFs / warranty photos attached to an expense (max 3 x 5 MB). Never read by a model.
+model ExpenseDocument {
+  id        String   @id @default(uuid())
+  expenseId String   @map("expense_id")
+  name      String
+  mimeType  String   @map("mime_type")
+  sizeBytes Int      @map("size_bytes")
+  data      Bytes
+  createdAt DateTime @default(now()) @map("created_at")
+
+  expense Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+
+  @@index([expenseId, createdAt])
+  @@map("expense_documents")
 }
 
 model ExpenseItem {

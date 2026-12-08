@@ -224,3 +224,12 @@ export interface WorthItCheckInItem {
   date: string;
   categoryId: string | null;
 }
+
+/** An invoice PDF / warranty photo attached to an expense (metadata only; bytes are fetched on demand). */
+export interface ExpenseDocumentMeta {
+  id: string;
+  name: string;
+  mimeType: string;
+  sizeBytes: number;
+  createdAt: string;
+}

@@ -513,6 +513,7 @@ Newest last within each section.
 - 2026-12-08 · [ABA-939](https://github.com/micode-ai/ai-budget-assistant/issues/980) — statement closing-balance check: parsers return per-currency balances, preview carries `balanceCheck` (Revolut first) — `features/bank-statement-import.md`.
 - 2026-12-08 · [ABA-940](https://github.com/micode-ai/ai-budget-assistant/issues/981) — essential/flexible split: `Category.spendingNature` resolved own → seeded default → parent → none, unsorted kept apart, online-only label; page `features/needs-wants-split.md`.
 - 2026-12-08 · [ABA-941](https://github.com/micode-ai/ai-budget-assistant/issues/982) — budget suggestions: median of last 3 complete financial months, display currency only, existing monthly allocations skipped, endpoint read-only and creation via the ordinary `addBudget`; page `features/budgets.md`
+- 2026-12-08 · [ABA-942](https://github.com/micode-ai/ai-budget-assistant/issues/983) — attached invoice PDFs / warranty photos: new `expense_documents` table (not the image-only receipt parts), `/expenses/:id/documents` routes, Documents card on expense detail, 3 x 5 MB, E2EE expenses refused; vault ZIP integration still open — `features/expense-documents.md`.
 
 ## Queries
 

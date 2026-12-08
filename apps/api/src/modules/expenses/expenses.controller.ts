@@ -28,6 +28,7 @@ import { ViewerBlockGuard } from '../accounts/guards/account-role.guard';
 import { TripArchivedGuard } from '../accounts/guards/trip-archived.guard';
 import { CreateExpenseDto, UpdateExpenseDto, ExpenseFiltersDto, ReceiptVaultFiltersDto, CreateExpenseItemDto, UpdateExpenseItemDto, SaveReceiptImageDto, SaveReceiptPartsDto, BulkUpdateExpensesDto, MergeExpensesDto, MoveExpenseDto, WorthItSummaryQueryDto, WorthItCheckInQueryDto } from './dto';
 import { ExpenseWorthItService } from './expense-worth-it.service';
+import { ExpenseDocumentsService } from './expense-documents.service';
 import { AuthenticatedRequest } from '../../common/types';
 
 @Controller('expenses')
@@ -44,6 +45,7 @@ export class ExpensesController {
     private readonly revisionsService: TransactionRevisionsService,
     private readonly worthItService: ExpenseWorthItService,
     private readonly receiptExport: ReceiptVaultExportService,
+    private readonly documentsService: ExpenseDocumentsService,
   ) {}
 
   @Post()
@@ -294,6 +296,39 @@ export class ExpensesController {
     @Body() dto: SaveReceiptPartsDto,
   ) {
     return this.expensesService.saveReceiptParts(req.accountId, id, dto.parts);
+  }
+
+  // ---- Documents (invoice PDF / warranty photo, ABA expense-document-attachments) ----
+
+  @Get(':id/documents')
+  async listDocuments(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    return this.documentsService.list(req.accountId, id);
+  }
+
+  @Post(':id/documents')
+  @UseGuards(new ViewerBlockGuard(), TripArchivedGuard)
+  async addDocument(
+    @Req() req: AuthenticatedRequest,
+    @Param('id') id: string,
+    @Body() body: { name?: string; mimeType?: string; dataBase64?: string },
+  ) {
+    // Inline-typed body skips the whitelist pipe: pick fields explicitly.
+    return this.documentsService.add(req.accountId, id, {
+      name: body?.name,
+      mimeType: body?.mimeType,
+      dataBase64: body?.dataBase64,
+    });
+  }
+
+  @Get(':id/documents/:docId')
+  async getDocument(@Req() req: AuthenticatedRequest, @Param('id') id: string, @Param('docId') docId: string) {
+    return this.documentsService.get(req.accountId, id, docId);
+  }
+
+  @Delete(':id/documents/:docId')
+  @UseGuards(new ViewerBlockGuard(), TripArchivedGuard)
+  async deleteDocument(@Req() req: AuthenticatedRequest, @Param('id') id: string, @Param('docId') docId: string) {
+    return this.documentsService.remove(req.accountId, id, docId);
   }
 
   // ---- Category Splits ----

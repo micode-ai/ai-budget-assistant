@@ -1,4 +1,4 @@
-import type { Expense, ExpenseItem, ExpenseCategorySplit, ReceiptImagePart } from '@budget/shared-types';
+import type { Expense, ExpenseItem, ExpenseCategorySplit, ReceiptImagePart, ExpenseDocumentMeta } from '@budget/shared-types';
 import type { CreateExpenseDto, UpdateExpenseDto, MergeExpensesDto, MergeExpensesResponse, MoveExpenseResponse } from '@budget/shared-types';
 import type { PaginatedResponse, WorthItSummary, WorthItCheckInItem } from '@budget/shared-types';
 import { httpClient } from './http-client';
@@ -179,6 +179,30 @@ export const expensesApi = {
     return httpClient.request<{ success: boolean }>(`/expenses/${expenseId}/receipt-parts`, {
       method: 'PUT',
       body: JSON.stringify({ parts }),
+    });
+  },
+
+  /** Invoice PDFs / warranty photos attached to an expense (metadata only). */
+  listExpenseDocuments(expenseId: string) {
+    return httpClient.request<ExpenseDocumentMeta[]>(`/expenses/${expenseId}/documents`);
+  },
+
+  addExpenseDocument(expenseId: string, doc: { name: string; mimeType: string; dataBase64: string }) {
+    return httpClient.request<ExpenseDocumentMeta>(`/expenses/${expenseId}/documents`, {
+      method: 'POST',
+      body: JSON.stringify(doc),
+    });
+  },
+
+  getExpenseDocument(expenseId: string, docId: string) {
+    return httpClient.request<ExpenseDocumentMeta & { dataBase64: string }>(
+      `/expenses/${expenseId}/documents/${docId}`,
+    );
+  },
+
+  deleteExpenseDocument(expenseId: string, docId: string) {
+    return httpClient.request<{ success: boolean }>(`/expenses/${expenseId}/documents/${docId}`, {
+      method: 'DELETE',
     });
   },
 

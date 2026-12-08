@@ -620,6 +620,10 @@ Na tela **Recibos**, defina os filtros (período, loja, categoria, valor) e toqu
 ### Verificação de valores incomuns
 
 Se um valor for pelo menos dez vezes o habitual da categoria, o app pergunta uma vez ao salvar: “Você quis dizer 12.50?”. Use a sugestão ou mantenha o que digitou. Desative em Ajustes → Dados.
+
+### Anexar documentos a uma despesa
+
+Abra uma despesa e toque em **Adicionar documento** no cartão **Documentos** para anexar uma fatura em PDF ou uma foto da garantia (até 3 arquivos de 5 MB). Toque em um arquivo para abri-lo ou compartilhá-lo, ou na lixeira para removê-lo. As fotos são reduzidas antes do envio. Despesas criptografadas não aceitam documentos.
 `,
   },
   {

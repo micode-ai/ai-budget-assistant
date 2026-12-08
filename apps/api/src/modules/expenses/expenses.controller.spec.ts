@@ -1,3 +1,4 @@
+import { ExpenseDocumentsService } from './expense-documents.service';
 import { ReceiptVaultExportService } from './receipt-vault-export.service';
 import { ExpenseWorthItService } from './expense-worth-it.service';
 import { TransactionRevisionsService } from '../transaction-revisions/transaction-revisions.service';
@@ -63,6 +64,7 @@ describe('ExpensesController routing', () => {
         { provide: TransactionRevisionsService, useValue: { list: jest.fn() } },
         { provide: ExpenseWorthItService, useValue: { getSummary: jest.fn(), getCheckIn: jest.fn() } },
         { provide: ReceiptVaultExportService, useValue: { plan: jest.fn(), stream: jest.fn() } },
+        { provide: ExpenseDocumentsService, useValue: { list: jest.fn(), add: jest.fn(), get: jest.fn(), remove: jest.fn() } },
       ],
     })
       .overrideGuard(JwtAuthGuard)

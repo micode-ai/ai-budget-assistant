@@ -597,6 +597,20 @@ export default {
     saving: 'Opslaan...',
     saveExpense: 'Uitgave opslaan',
   },
+  expenseDocuments: {
+    title: 'Documenten',
+    add: 'Document toevoegen',
+    hint: 'Maximaal {{count}} bestanden van elk {{size}} (pdf of foto)',
+    deleteTitle: 'Document verwijderen',
+    deleteConfirm: '‘{{name}}’ verwijderen?',
+    error: {
+      limit: 'Je kunt maximaal 3 documenten aan een uitgave koppelen.',
+      size: 'Het bestand is groter dan 5 MB.',
+      type: 'Alleen pdf- en fotobestanden kunnen worden toegevoegd.',
+      encrypted: 'Aan een versleutelde uitgave kunnen geen documenten worden toegevoegd.',
+      generic: 'Het document kon niet worden toegevoegd. Probeer het opnieuw.',
+    },
+  },
   expenseDetail: {
     repeat: 'Vandaag herhalen',
     moveTitle: 'Naar account verplaatsen',
