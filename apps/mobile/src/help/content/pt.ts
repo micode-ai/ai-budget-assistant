@@ -522,15 +522,17 @@ Reparta uma única despesa por várias categorias:
 
 ### Despesas recorrentes
 
-Transforme qualquer despesa numa série que se regista sozinha — no formulário de criação ou, mais tarde, numa despesa já guardada:
+Transforme qualquer despesa numa série de pagamentos previstos — no formulário de criação ou, mais tarde, numa despesa já guardada:
 
 1. Toque em **Repetir**
 2. Escolha a frequência: **Semanal**, **Mensal** ou **Anual**
-3. Guarde — a aplicação regista automaticamente uma nova cópia desta despesa em cada período, no dia em que vence
+3. Guarde — a despesa não é registada sozinha. No dia do pagamento a aplicação lembra-o, e o pagamento aparece em **Contas deste mês**, no separador Análise
+
+Quando pagar, toque no lembrete ou em **Registar** junto à conta: abre-se o formulário com o valor anterior, que pode alterar. A conta também fica assinalada sozinha quando chega um pagamento com o mesmo nome — introduzido à mão, captado de uma notificação do banco ou importado de um extrato —, seja qual for o valor. Dá jeito para contas que mudam todos os meses, como água, eletricidade ou gás.
 
 > **Dica:** Não tem de decidir isto quando regista a despesa pela primeira vez. Abra qualquer despesa que ainda não faça parte de uma série, toque em **Editar**, ative **Repetir**, escolha o período e guarde — é o mesmo interruptor do formulário de criação.
 
-Uma despesa que já faz parte de uma série mostra, no ecrã de detalhes, a faixa **Faz parte de uma série recorrente** em vez do interruptor, com o período (por exemplo, «Repete-se mensalmente»). Toque em **Parar recorrência** para terminar a série — as cópias anteriores mantêm-se, só deixa de haver registo automático no futuro.
+Uma despesa que já faz parte de uma série mostra, no ecrã de detalhes, a faixa **Faz parte de uma série recorrente** em vez do interruptor, com o período (por exemplo, «Repete-se mensalmente»). Toque em **Parar recorrência** para terminar a série — os pagamentos já registados mantêm-se, só os lembretes param.
 
 ### Formas mais rápidas de adicionar despesas
 
@@ -1310,6 +1312,8 @@ Se a conta tiver um veículo, o cartão **Veículos** mostra quanto custou cada 
 ## Contas deste mês
 
 O separador Análise lista as suas subscrições, despesas recorrentes, prestações e dívidas contraídas do mês atual por data de vencimento, com o total que falta pagar. Uma conta marca-se sozinha quando regista um pagamento com o mesmo nome e um valor semelhante (dentro de cerca de um quarto), incluindo os captados de notificações bancárias e importações. Se um pagamento apenas parecer semelhante, a linha indica-o mas continua por pagar. As contas em atraso ficam destacadas; toque numa linha para a abrir.
+
+Uma despesa recorrente funciona de outra forma: a conta fica assinalada assim que chega um pagamento com o mesmo nome, seja qual for o valor, porque a água, a eletricidade ou o gás mudam todos os meses. Enquanto não estiver paga, **Registar** ao lado abre o formulário da despesa com o valor anterior.
 
 ## Essencial e flexível
 
@@ -2297,7 +2301,7 @@ Interruptores para as preferências de notificação:
 | **Alertas de orçamento** | Receba um aviso quando atingir os limites do orçamento |
 | **Atividade em contas partilhadas** | Receba um aviso quando outras pessoas adicionarem despesas a contas partilhadas |
 | **Lembretes de dívidas** | Receba um aviso 3 dias antes do prazo de uma dívida e quando esta ficar em atraso |
-| **Despesas recorrentes** | Receba um aviso quando a aplicação registar automaticamente uma despesa recorrente |
+| **Despesas recorrentes** | Receba um lembrete quando um pagamento recorrente vencer |
 | **Renovações de subscrições** | Receba um aviso 3 dias antes da renovação de uma subscrição acompanhada |
 | **Alertas de anomalias** | Receba avisos sobre gastos invulgares: cobranças duplicadas, aumentos de preço ou picos numa categoria |
 | **Lembrete de registo** | Receba um lembrete se não registar despesas há 3 ou mais dias, e ainda um lembrete no dia seguinte a registar-se na aplicação, se ainda não tiver adicionado nada |

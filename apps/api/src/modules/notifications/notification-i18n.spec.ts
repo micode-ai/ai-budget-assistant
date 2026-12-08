@@ -135,11 +135,18 @@ describe('recurring expense push body', () => {
   const params = { description: 'Rent', amount: '2400.00', currencyCode: 'PLN', period: 'monthly' as const };
 
   it('localises the period in pl', () => {
-    expect(ni18n.recurringExpenseBody('pl', params)).toBe('2400.00 PLN automatycznie dodane (co miesiąc)');
+    expect(ni18n.recurringExpenseBody('pl', params)).toBe('Zwykle 2400.00 PLN (co miesiąc). Dotknij, aby zapisać płatność.');
   });
 
   it('keeps the English words in en', () => {
-    expect(ni18n.recurringExpenseBody('en', params)).toBe('PLN 2400.00 auto-logged (monthly)');
+    expect(ni18n.recurringExpenseBody('en', params)).toBe('Usually PLN 2400.00 (monthly). Tap to record the payment.');
+  });
+
+  it('is a reminder, never a claim that the payment was logged (ABA-945)', () => {
+    for (const lang of LANGS) {
+      expect(ni18n.recurringExpenseTitle(lang, params)).toContain('Rent');
+      expect(ni18n.recurringExpenseBody(lang, params)).not.toMatch(/auto|automat|аўтамат/i);
+    }
   });
 
   it('never leaks a raw period word outside English', () => {

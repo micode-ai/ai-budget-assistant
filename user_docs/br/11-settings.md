@@ -148,7 +148,7 @@ Chaves para as preferências de notificação:
 | **Alertas de orçamento** | Seja avisado quando atingir os limites do orçamento |
 | **Atividade em contas compartilhadas** | Seja avisado quando outras pessoas adicionarem despesas em contas compartilhadas |
 | **Lembretes de dívidas** | Seja avisado 3 dias antes do vencimento de uma dívida e quando ela ficar atrasada |
-| **Despesas recorrentes** | Seja avisado quando o app registrar automaticamente uma despesa recorrente |
+| **Despesas recorrentes** | Receba um lembrete quando um pagamento recorrente vencer |
 | **Renovações de assinaturas** | Seja avisado 3 dias antes da renovação de uma assinatura acompanhada |
 | **Alertas de anomalias** | Seja avisado sobre gastos fora do comum: cobranças duplicadas, aumentos de preço ou picos em uma categoria |
 | **Lembrete de registro** | Receba um lembrete se você não registrar despesas há 3 dias ou mais, além de um lembrete no dia seguinte ao cadastro, caso ainda não tenha adicionado nada |

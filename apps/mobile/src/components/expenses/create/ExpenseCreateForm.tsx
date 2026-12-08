@@ -15,6 +15,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useExpenseStore } from '@/stores/expenseStore';
+import {
+  resolveRecurringPrefill,
+  parseRecurringPeriod,
+  pickRecurringId,
+} from '@/features/expenses/recurringPrefill';
 import { queuePostSaveHints, snapshotHintsAnswer } from '@/features/contextHints/queuePostSaveHints';
 import { useAuthStore } from '@/stores/authStore';
 import { detectUnusualAmount } from '@/features/expenses/unusualAmount';
@@ -100,6 +105,9 @@ export type ExpenseCreatePrefill = {
   source?: string;
   /** Dedup key for a captured text; absent = none. */
   externalRef?: string;
+  /** Attach to an existing recurring series (reuse its id, never re-roll it). */
+  recurringId?: string;
+  recurringPeriod?: string;
 };
 
 interface ExpenseCreateFormProps {
@@ -107,7 +115,15 @@ interface ExpenseCreateFormProps {
   onDone: () => void;
 }
 
-export function ExpenseCreateForm({ initial, onDone }: ExpenseCreateFormProps) {
+export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreateFormProps) {
+  // A prefill naming a series is completed from that series' latest expense once.
+  const [initial] = useState(() =>
+    resolveRecurringPrefill(
+      rawInitial,
+      useExpenseStore.getState().expenses,
+      useCategoryStore.getState().categories,
+    ),
+  );
   useEffect(() => {
     trackAction('expense_manual', 'started');
   }, []);
@@ -188,7 +204,11 @@ export function ExpenseCreateForm({ initial, onDone }: ExpenseCreateFormProps) {
   // evolving concerns extracted out of this screen's state (tech-debt
   // expense-new-screen-god-file) — each owns its own hook + presentational
   // component; handleSubmit below still reads their values directly.
-  const recurring = useRecurringExpenseFields();
+  const recurring = useRecurringExpenseFields(
+    initial?.recurringId
+      ? { isRecurring: true, recurringPeriod: parseRecurringPeriod(initial.recurringPeriod) ?? 'monthly' }
+      : undefined,
+  );
 
   const isDebtRepayment = initial?.isDebtRepayment === 'true';
   const debt = useDebtExpenseFields({
@@ -305,7 +325,7 @@ export function ExpenseCreateForm({ initial, onDone }: ExpenseCreateFormProps) {
         source: initial?.source === 'notification' ? 'notification' : 'manual',
         externalRef: initial?.source === 'notification' ? initial.externalRef || undefined : undefined,
         isRecurring: recurring.isRecurring,
-        recurringId: recurring.isRecurring ? generateUUID() : undefined,
+        recurringId: pickRecurringId(initial?.recurringId, recurring.isRecurring, generateUUID),
         recurringPeriod: recurring.isRecurring ? recurring.recurringPeriod : undefined,
         isDebt: debt.isDebt && !isDebtRepayment,
         isDebtRepayment,

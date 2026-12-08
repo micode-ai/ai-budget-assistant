@@ -207,4 +207,29 @@ describe('handleNotificationResponse — debt_reminder (ABA-914)', () => {
     handleNotificationResponse(notificationResponse({ type: 'debt_reminder' }));
     expect(push).toHaveBeenCalledWith('/debts');
   });
+
+  describe('recurring_expense', () => {
+    beforeEach(() => push.mockClear());
+
+    it('opens the create form attached to the series on a due reminder', () => {
+      handleNotificationResponse(
+        notificationResponse({
+          type: 'recurring_expense',
+          kind: 'recurring_due',
+          expenseRecurringId: 'r1',
+          recurringPeriod: 'monthly',
+          dueDate: '2026-12-08',
+        }),
+      );
+      expect(push).toHaveBeenCalledWith({
+        pathname: '/expense/new',
+        params: { recurringId: 'r1', recurringPeriod: 'monthly' },
+      });
+    });
+
+    it('keeps the legacy behaviour without a kind', () => {
+      handleNotificationResponse(notificationResponse({ type: 'recurring_expense' }));
+      expect(push).toHaveBeenCalledWith('/(tabs)/expenses');
+    });
+  });
 });

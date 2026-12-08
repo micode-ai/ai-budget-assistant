@@ -221,6 +221,21 @@ export function handleNotificationResponse(
       }
       break;
     }
+    case 'recurring_expense':
+      // "Time to pay" reminder: open the create form attached to the series. A legacy push
+      // without `kind` (the old auto-log notice) keeps opening the transactions list.
+      if (data.kind === 'recurring_due' && data.expenseRecurringId) {
+        router.push({
+          pathname: '/expense/new',
+          params: {
+            recurringId: String(data.expenseRecurringId),
+            recurringPeriod: String(data.recurringPeriod ?? 'monthly'),
+          },
+        } as never);
+      } else {
+        router.push('/(tabs)/expenses');
+      }
+      break;
     case 'month_end_closeout':
       router.push('/close-out' as any);
       break;

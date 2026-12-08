@@ -522,15 +522,17 @@ Repartissez une depense unique entre plusieurs categories :
 
 ### Dépenses récurrentes
 
-Transformez n'importe quelle dépense en une série enregistrée automatiquement — depuis le formulaire de création, ou plus tard sur une dépense déjà enregistrée :
+Transformez n'importe quelle dépense en une série de paiements attendus — depuis le formulaire de création, ou plus tard sur une dépense déjà enregistrée :
 
 1. Appuyez sur **Répéter**
 2. Choisissez la fréquence : **Hebdomadaire**, **Mensuel** ou **Annuel**
-3. Enregistrez — l'application enregistre automatiquement une nouvelle copie de cette dépense à chaque période, le jour où elle est due
+3. Enregistrez — rien n'est ajouté automatiquement. Le jour du paiement, l'application vous le rappelle, et le paiement apparaît dans **Factures de ce mois**, dans l'onglet Analyse
+
+Quand vous payez, touchez le rappel ou **Enregistrer** à côté de la facture : le formulaire s'ouvre avec le montant précédent, que vous pouvez modifier. La facture se coche aussi toute seule dès qu'un paiement du même nom arrive — saisi à la main, capté depuis une notification bancaire ou importé d'un relevé —, quel que soit le montant. Pratique pour les factures qui changent chaque mois : eau, électricité, gaz.
 
 > **Astuce :** Vous n'êtes pas obligé de le décider dès la création de la dépense. Ouvrez une dépense qui ne fait pas encore partie d'une série, appuyez sur **Modifier**, activez **Répéter**, choisissez une période, puis enregistrez — le même interrupteur que sur le formulaire de création.
 
-Une dépense qui fait déjà partie d'une série affiche, sur son écran de détails, une bannière **Fait partie d'une série récurrente** à la place de l'interrupteur, avec la période (par ex. « Se répète Mensuel »). Appuyez sur **Arrêter la répétition** pour mettre fin à la série — les copies déjà créées restent, seul l'enregistrement automatique futur s'arrête.
+Une dépense qui fait déjà partie d'une série affiche, sur son écran de détails, une bannière **Fait partie d'une série récurrente** à la place de l'interrupteur, avec la période (par ex. « Se répète Mensuel »). Appuyez sur **Arrêter la répétition** pour mettre fin à la série — les paiements déjà enregistrés restent, seuls les rappels s'arrêtent.
 
 ### Des façons plus rapides d’ajouter des dépenses
 
@@ -1309,6 +1311,8 @@ Si le compte a un véhicule, la carte **Véhicules** indique ce que chacun a co�
 ## Factures de ce mois
 
 L'onglet Analyses liste vos abonnements, dépenses récurrentes, échéances de paiement échelonné et dettes empruntées du mois en cours, par date d'échéance, avec le total restant à payer. Une facture se coche toute seule quand vous enregistrez un paiement de même nom et de montant proche (à environ un quart près), y compris ceux capturés depuis les notifications bancaires et les imports. Si un paiement ne fait que ressembler, la ligne l'indique mais reste impayée. Les factures en retard sont surlignées ; touchez une ligne pour l'ouvrir.
+
+Une dépense récurrente fonctionne autrement : sa facture se coche dès qu'un paiement du même nom arrive, quel que soit le montant, car l'eau, l'électricité ou le gaz changent chaque mois. Tant qu'elle n'est pas payée, **Enregistrer** à côté ouvre le formulaire de dépense avec le montant précédent.
 
 ## Essentiel et flexible
 

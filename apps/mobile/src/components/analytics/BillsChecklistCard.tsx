@@ -6,7 +6,8 @@ import { formatCurrency } from '@budget/shared-utils';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import { fontFamilies } from '@/theme/typography';
-import type { BillsChecklistResponse } from '@budget/shared-types';
+import { useAccountStore } from '@/stores/accountStore';
+import type { BillsChecklistResponse, BillChecklistItem } from '@budget/shared-types';
 
 interface Props {
   checklist: BillsChecklistResponse;
@@ -31,6 +32,22 @@ export function BillsChecklistCard({ checklist }: Props) {
   const currency = checklist.baseCurrency;
   const dayFormat = new Intl.DateTimeFormat(getIntlLocale(), { day: 'numeric', month: 'short' });
   const total = checklist.items.length;
+  const canEdit = useAccountStore((st) => st.canEdit());
+
+  const record = (item: BillChecklistItem) => {
+    const p = item.recordPrefill;
+    if (!p) return;
+    const params: Record<string, string> = {
+      amount: String(p.amount),
+      currencyCode: p.currencyCode,
+      recurringId: p.recurringId,
+      recurringPeriod: p.recurringPeriod,
+    };
+    if (p.description) params.description = p.description;
+    if (p.merchant) params.merchant = p.merchant;
+    if (p.categoryId) params.categoryId = p.categoryId;
+    router.push({ pathname: '/expense/new', params } as never);
+  };
 
   return (
     <View style={styles.section}>
@@ -47,6 +64,7 @@ export function BillsChecklistCard({ checklist }: Props) {
         {checklist.items.map((item) => {
           const paid = item.status === 'paid';
           const overdue = item.status === 'overdue';
+          const showRecord = canEdit && !paid && !!item.recordPrefill;
           return (
             <TouchableOpacity
               key={item.key}
@@ -69,6 +87,17 @@ export function BillsChecklistCard({ checklist }: Props) {
                   {item.suggestedExpenseId && !paid ? ` · ${t('analytics.billsSuggested')}` : ''}
                 </Text>
               </View>
+              {showRecord && (
+                <TouchableOpacity
+                  style={styles.recordBtn}
+                  onPress={() => record(item)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${t('analytics.billsRecord')} ${item.label}`}
+                  hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
+                >
+                  <Text style={styles.recordText}>{t('analytics.billsRecord')}</Text>
+                </TouchableOpacity>
+              )}
               <Text style={[styles.amount, paid && styles.paidText]}>{formatCurrency(item.amount, currency)}</Text>
             </TouchableOpacity>
           );
@@ -96,5 +125,13 @@ const createStyles = (theme: Theme) => ({
   meta: { ...theme.textStyles.caption, color: theme.colors.textTertiary },
   amount: { ...theme.textStyles.bodyMedium, color: theme.colors.textPrimary, fontVariant: ['tabular-nums' as const] },
   paidText: { color: theme.colors.textTertiary, textDecorationLine: 'line-through' as const },
+  recordBtn: {
+    borderWidth: 1,
+    borderColor: theme.colors.primary,
+    borderRadius: theme.borderRadius.md,
+    paddingHorizontal: theme.spacing[2],
+    paddingVertical: theme.spacing[1],
+  },
+  recordText: { ...theme.textStyles.caption, fontFamily: fontFamilies.semiBold, color: theme.colors.primary },
   note: { ...theme.textStyles.caption, color: theme.colors.textTertiary, marginTop: theme.spacing[2] },
 });

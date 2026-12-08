@@ -5,7 +5,7 @@ import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
 import { convertAmount, getRatesSafe } from '../../common/utils/fx';
 import { financialMonth } from '../../common/utils/financial-month';
 import { addCycle, addPeriod, isoDay, startOfDay, type BillingCycle } from '../../common/utils/cash-flow-dates';
-import type { BillChecklistItem, BillsChecklistResponse } from '@budget/shared-types';
+import type { BillChecklistItem, BillRecordPrefill, BillsChecklistResponse } from '@budget/shared-types';
 import { resolveBills, type BillInput, type BillExpense } from './bills-checklist.util';
 
 const MAX_EXPENSES = 2000;
@@ -63,7 +63,7 @@ export class BillsChecklistService {
           accountId, isRecurring: true, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE,
           recurringId: { not: null }, recurringPeriod: { in: ['monthly', 'yearly'] },
         },
-        select: { id: true, recurringId: true, recurringPeriod: true, date: true, amount: true, currencyCode: true, description: true, merchant: true, categoryId: true },
+        select: { id: true, recurringId: true, recurringPeriod: true, date: true, amount: true, currencyCode: true, description: true, merchant: true, categoryId: true, encryptedPayload: true },
         orderBy: { date: 'desc' },
       }),
       this.prisma.installmentPayment.findMany({
@@ -79,19 +79,25 @@ export class BillsChecklistService {
           accountId, isDeleted: false, isPlanned: false, isDebtRepayment: false, ...EXCLUDE_SPLIT_RECEIVABLE,
           date: { gte: periodStart, lte: new Date(periodEnd.getTime() + 86_399_999) },
         },
-        select: { id: true, amount: true, currencyCode: true, date: true, description: true, merchant: true, categoryId: true },
+        select: { id: true, amount: true, currencyCode: true, date: true, description: true, merchant: true, categoryId: true, recurringId: true },
         orderBy: { date: 'asc' },
         take: MAX_EXPENSES,
       }),
     ]);
 
-    const meta = new Map<string, { source: BillChecklistItem['source']; route: string }>();
+    const meta = new Map<string, { source: BillChecklistItem['source']; route: string; recordPrefill?: BillRecordPrefill }>();
     const bills: BillInput[] = [];
-    const add = (key: string, source: BillChecklistItem['source'], route: string, label: string, dueDate: Date, amount: number, currency: string, categoryId?: string | null) => {
+    const add = (
+      key: string, source: BillChecklistItem['source'], route: string, label: string, dueDate: Date, amount: number, currency: string,
+      categoryId?: string | null, recurring?: { recurringId: string; recordPrefill: BillRecordPrefill },
+    ) => {
       const v = toBase(amount, currency);
       if (v === null) return;
-      meta.set(key, { source, route });
-      bills.push({ key, label, dueDate, amount: v, currencyCode: base, categoryId });
+      meta.set(key, { source, route, ...(recurring ? { recordPrefill: recurring.recordPrefill } : {}) });
+      bills.push({
+        key, label, dueDate, amount: v, currencyCode: base, categoryId,
+        ...(recurring ? { anyAmount: true, recurringId: recurring.recurringId } : {}),
+      });
     };
 
     for (const s of subs) {
@@ -110,9 +116,23 @@ export class BillsChecklistService {
       seen.add(t.recurringId);
       const label = t.description || t.merchant || '';
       const period = t.recurringPeriod as string;
+      // An E2EE row's plaintext columns are blanked; never prefill them.
+      const plain = !t.encryptedPayload;
+      const recordPrefill: BillRecordPrefill = {
+        amount: Number(t.amount),
+        currencyCode: t.currencyCode,
+        recurringId: t.recurringId,
+        recurringPeriod: period as BillRecordPrefill['recurringPeriod'],
+        ...(plain && t.description ? { description: t.description } : {}),
+        ...(plain && t.merchant ? { merchant: t.merchant } : {}),
+        ...(t.categoryId ? { categoryId: t.categoryId } : {}),
+      };
       let cur = startOfDay(new Date(t.date));
       for (; cur <= periodEnd; cur = addPeriod(cur, period)) {
-        if (cur >= periodStart) add(`rec:${t.recurringId}:${isoDay(cur)}`, 'recurring', `/expense/${t.id}`, label, cur, Number(t.amount), t.currencyCode, t.categoryId);
+        if (cur >= periodStart) {
+          add(`rec:${t.recurringId}:${isoDay(cur)}`, 'recurring', `/expense/${t.id}`, label, cur, Number(t.amount), t.currencyCode, t.categoryId,
+            { recurringId: t.recurringId, recordPrefill });
+        }
       }
     }
 
@@ -120,7 +140,7 @@ export class BillsChecklistService {
       bills,
       expenses.flatMap((e): BillExpense[] => {
         const v = toBase(Number(e.amount), e.currencyCode);
-        return v === null ? [] : [{ id: e.id, amount: v, currencyCode: base, date: startOfDay(new Date(e.date)), description: e.description, merchant: e.merchant, categoryId: e.categoryId }];
+        return v === null ? [] : [{ id: e.id, amount: v, currencyCode: base, date: startOfDay(new Date(e.date)), description: e.description, merchant: e.merchant, categoryId: e.categoryId, recurringId: e.recurringId }];
       }),
       today, periodStart, periodEnd,
     );
@@ -130,6 +150,7 @@ export class BillsChecklistService {
       dueDate: isoDay(r.dueDate), amount: round(r.amount), status: r.status,
       ...(r.paidExpenseId ? { paidExpenseId: r.paidExpenseId } : {}),
       ...(r.suggestedExpenseId ? { suggestedExpenseId: r.suggestedExpenseId } : {}),
+      ...(meta.get(r.key)!.recordPrefill && r.status !== 'paid' ? { recordPrefill: meta.get(r.key)!.recordPrefill } : {}),
     }));
 
     // Instalment payments carry their own paid state (the booked expense id).

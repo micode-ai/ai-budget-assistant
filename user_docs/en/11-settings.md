@@ -148,7 +148,7 @@ Toggle switches for notification preferences:
 | **Budget Alerts** | Get notified when you reach budget thresholds |
 | **Shared Account Activity** | Get notified when others add expenses to shared accounts |
 | **Debt Reminders** | Get notified 3 days before a debt is due and when it becomes overdue |
-| **Recurring Expenses** | Get notified when the app automatically records a recurring expense |
+| **Recurring Expenses** | Get reminded when a recurring payment is due |
 | **Subscription Renewals** | Get notified 3 days before a tracked subscription renews |
 | **Anomaly Alerts** | Get notified about unusual spending: duplicate charges, price increases, or category spikes |
 | **Tracking Reminder** | Get a nudge if you haven't logged any expenses for 3+ days, plus one reminder the day after you sign up if you haven't added anything yet |

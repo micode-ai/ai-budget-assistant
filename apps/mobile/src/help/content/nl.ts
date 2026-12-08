@@ -522,15 +522,17 @@ Verdeel één uitgave over meerdere categorieën:
 
 ### Terugkerende uitgaven
 
-Maak van elke uitgave een automatisch geregistreerde reeks — in het aanmaakformulier of later, bij een uitgave die je al hebt opgeslagen:
+Maak van elke uitgave een reeks verwachte betalingen — in het aanmaakformulier of later, bij een uitgave die je al hebt opgeslagen:
 
 1. Tik op **Herhalen**
 2. Kies hoe vaak deze zich herhaalt: **Wekelijks**, **Maandelijks** of **Jaarlijks**
-3. Sla op — de app registreert automatisch elke periode een nieuwe kopie van deze uitgave, op de dag dat deze verschuldigd is
+3. Sla op — er wordt niets automatisch geregistreerd. Op de vervaldag herinnert de app je eraan, en de betaling verschijnt bij **Rekeningen deze maand** op het tabblad Analyse
+
+Als je betaald hebt, tik je op de herinnering of op **Vastleggen** naast de rekening: het formulier opent met het vorige bedrag, dat je kunt aanpassen. De rekening wordt ook vanzelf afgevinkt zodra er een betaling met dezelfde naam binnenkomt — met de hand ingevoerd, uit een bankmelding of uit een afschrift geïmporteerd —, ongeacht het bedrag. Handig voor rekeningen die elke maand anders zijn, zoals water, stroom of gas.
 
 > **Tip:** Je hoeft dit niet meteen te beslissen bij het toevoegen van de uitgave. Open een uitgave die nog geen deel uitmaakt van een reeks, tik op **Bewerken**, zet **Herhalen** aan, kies een periode en sla op — dezelfde schakelaar als in het aanmaakformulier.
 
-Een uitgave die al deel uitmaakt van een reeks toont op het detailscherm een banner **Onderdeel van een terugkerende reeks** in plaats van de schakelaar, met de periode (bijv. "Herhaalt Maandelijks"). Tik op **Herhaling stoppen** om de reeks te beëindigen — al gemaakte kopieën blijven staan, alleen de toekomstige automatische registratie stopt.
+Een uitgave die al deel uitmaakt van een reeks toont op het detailscherm een banner **Onderdeel van een terugkerende reeks** in plaats van de schakelaar, met de periode (bijv. "Herhaalt Maandelijks"). Tik op **Herhaling stoppen** om de reeks te beëindigen — al vastgelegde betalingen blijven staan, alleen de herinneringen stoppen.
 
 ### Snellere manieren om uitgaven toe te voegen
 
@@ -1309,6 +1311,8 @@ Heeft de rekening een voertuig, dan toont de kaart **Voertuigen** wat elk de afg
 ## Rekeningen deze maand
 
 Het tabblad Analyse toont je abonnementen, terugkerende uitgaven, termijnbetalingen en geleende schulden van de huidige maand op vervaldatum, met het bedrag dat nog betaald moet worden. Een rekening vinkt zichzelf af wanneer je een betaling boekt met dezelfde naam en een vergelijkbaar bedrag (binnen ongeveer een kwart), ook uit bankmeldingen en imports. Lijkt een betaling alleen maar op een rekening, dan staat dat bij de rij, maar blijft ze openstaan. Te late rekeningen zijn gemarkeerd; tik op een rij om te openen.
+
+Een terugkerende uitgave werkt anders: de rekening wordt afgevinkt zodra er een betaling met dezelfde naam binnenkomt, ongeacht het bedrag, want water, stroom of gas kosten elke maand iets anders. Zolang die openstaat, opent **Vastleggen** ernaast het uitgavenformulier met het vorige bedrag.
 
 ## Noodzakelijk en flexibel
 
@@ -2281,7 +2285,7 @@ Schakelaars voor meldingsvoorkeuren:
 | **Budgetwaarschuwingen** | Ontvang een melding wanneer je budgetdrempels bereikt |
 | **Activiteit gedeeld account** | Ontvang een melding wanneer anderen uitgaven toevoegen aan gedeelde accounts |
 | **Schuldherinneringen** | Ontvang 3 dagen voor de vervaldatum van een schuld een melding en wanneer deze achterstallig wordt |
-| **Terugkerende uitgaven** | Melding wanneer de app automatisch een terugkerende uitgave registreert |
+| **Terugkerende uitgaven** | Herinnering wanneer een terugkerende betaling vervalt |
 | **Abonnementsverlengingen** | Melding 3 dagen voor verlenging van een gevolgd abonnement |
 | **Anomaliemeldingen** | Melding bij ongewone uitgaven: dubbele kosten, prijsstijgingen of categoriepieken |
 | **Trackingherinnering** | Melding als je 3+ dagen geen uitgaven hebt geregistreerd, plus één herinnering de dag na je aanmelding als je nog niets hebt toegevoegd |

@@ -33,4 +33,22 @@ describe('bills checklist matching', () => {
     const r = resolveBills([bill()], [], d('2026-12-20'), start, end);
     expect(r[0].status).toBe('overdue');
   });
+
+  describe('recurring bills (ABA-945)', () => {
+    const rec = (o: Partial<BillInput> = {}) => bill({ label: 'Electricity', amount: 140, anyAmount: true, recurringId: 'r1', ...o });
+    it('tick on a name match at any amount', () => {
+      expect(matchBill(rec(), [exp({ merchant: 'Electricity', amount: 410 })], start, end).status).toBe('paid');
+    });
+    it('tick on an instance of the same series, whatever its name, amount or currency', () => {
+      const e = exp({ merchant: 'Something else', amount: 9, currencyCode: 'EUR', recurringId: 'r1' });
+      expect(matchBill(rec(), [e], start, end)).toEqual({ status: 'paid', expenseId: 'e1' });
+    });
+    it('still need a name match or the series: category and amount alone only suggest', () => {
+      const r = matchBill(rec({ categoryId: 'c' }), [exp({ merchant: 'Other', amount: 140, categoryId: 'c' })], start, end);
+      expect(r.status).toBe('suggested');
+    });
+    it('keep the early-payment window', () => {
+      expect(matchBill(rec({ dueDate: d('2026-12-28') }), [exp({ merchant: 'Electricity', recurringId: 'r1' })], start, end).status).toBe('none');
+    });
+  });
 });

@@ -143,15 +143,17 @@ Divida uma única despesa entre várias categorias:
 
 ### Despesas recorrentes
 
-Transforme qualquer despesa em uma série que se registra sozinha — no formulário de criação ou depois, em uma despesa já salva:
+Transforme qualquer despesa em uma série de pagamentos previstos — no formulário de criação ou depois, em uma despesa já salva:
 
 1. Toque em **Repetir**
 2. Escolha a frequência: **Semanal**, **Mensal** ou **Anual**
-3. Salve — o app registra automaticamente uma nova cópia dessa despesa a cada período, no dia do vencimento
+3. Salve — a despesa não é registrada sozinha. No dia do pagamento o app avisa você, e o pagamento aparece em **Contas deste mês**, na aba Análise
+
+Quando pagar, toque no lembrete ou em **Registrar** ao lado da conta: o formulário abre com o valor anterior, que você pode alterar. A conta também é marcada sozinha quando chega um pagamento com o mesmo nome — digitado à mão, capturado de uma notificação do banco ou importado de um extrato —, qualquer que seja o valor. Ajuda com contas que mudam todo mês, como água, luz ou gás.
 
 > **Dica:** Você não precisa decidir isso quando registra a despesa pela primeira vez. Abra qualquer despesa que ainda não faça parte de uma série, toque em **Editar**, ative **Repetir**, escolha o período e salve — é a mesma chave do formulário de criação.
 
-Uma despesa que já faz parte de uma série mostra, na tela de detalhes, o banner **Faz parte de uma série recorrente** em vez da chave, com o período (por exemplo, “Repete mensalmente”). Toque em **Parar recorrência** para encerrar a série — as cópias anteriores continuam, só o registro automático futuro é interrompido.
+Uma despesa que já faz parte de uma série mostra, na tela de detalhes, o banner **Faz parte de uma série recorrente** em vez da chave, com o período (por exemplo, “Repete mensalmente”). Toque em **Parar recorrência** para encerrar a série — os pagamentos já registrados continuam, só os lembretes param.
 
 ### Formas mais rápidas de adicionar despesas
 

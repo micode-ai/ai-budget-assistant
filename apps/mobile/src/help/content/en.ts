@@ -522,15 +522,17 @@ Divide a single expense across multiple categories:
 
 ### Recurring Expenses
 
-Turn any expense into an auto-logging series — on the create form, or later on an expense you already saved:
+Turn any expense into a series of expected payments — on the create form, or later on an expense you already saved:
 
 1. Tap **Repeat**
 2. Choose how often it repeats: **Weekly**, **Monthly**, or **Yearly**
-3. Save — the app automatically logs a new copy of this expense each period, on the day it's due
+3. Save — nothing is logged automatically. On the due date the app reminds you, and the payment shows up in **Bills this month** on the Analytics tab
+
+When you pay, tap the reminder or **Record** next to the bill: the form opens with last time's amount, which you can change. The bill is also ticked off on its own when a payment with the same name arrives — typed by hand, captured from a bank notification or imported from a statement — whatever the amount. That suits bills that change every month, such as water, electricity or gas.
 
 > **Tip:** You don't have to decide this when you first log the expense. Open any expense that isn't part of a series yet, tap **Edit**, turn on **Repeat**, pick a period, and save — the same toggle as on the create form.
 
-An expense that's already part of a series shows a **Part of a recurring series** banner on its details screen instead of the toggle, with the period (e.g., "Repeats Monthly"). Tap **Stop Recurring** to end the series — past copies stay, only future auto-logging stops.
+An expense that's already part of a series shows a **Part of a recurring series** banner on its details screen instead of the toggle, with the period (e.g., "Repeats Monthly"). Tap **Stop Recurring** to end the series — past payments stay, only the reminders stop.
 
 ### Faster Ways to Add Expenses
 
@@ -1309,6 +1311,8 @@ When the account has a vehicle, the **Vehicles** card shows what each one cost o
 ## Bills this month
 
 The Analytics tab lists your subscriptions, recurring expenses, instalment payments and borrowed debts for the current month, sorted by due date, with the total still to pay. A bill ticks itself when you book a payment with the same name and a similar amount (within about a quarter), including payments captured from bank notifications and imports. If a payment only looks similar, the row says so but stays unpaid. Overdue bills are highlighted; tap a row to open it.
+
+A recurring expense is different: its bill ticks off as soon as a payment with the same name arrives, whatever the amount, because water, electricity or gas change every month. While it is unpaid, **Record** next to it opens the expense form with last time's amount.
 
 ## Essential vs flexible
 
@@ -2296,7 +2300,7 @@ Toggle switches for notification preferences:
 | **Budget Alerts** | Get notified when you reach budget thresholds |
 | **Shared Account Activity** | Get notified when others add expenses to shared accounts |
 | **Debt Reminders** | Get notified 3 days before a debt is due and when it becomes overdue |
-| **Recurring Expenses** | Get notified when the app automatically records a recurring expense |
+| **Recurring Expenses** | Get reminded when a recurring payment is due |
 | **Subscription Renewals** | Get notified 3 days before a tracked subscription renews |
 | **Anomaly Alerts** | Get notified about unusual spending: duplicate charges, price increases, or category spikes |
 | **Tracking Reminder** | Get a nudge if you haven't logged any expenses for 3+ days, plus one reminder the day after you sign up if you haven't added anything yet |

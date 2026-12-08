@@ -29,6 +29,12 @@ deterministic, no model, no table, no migration.
   and never a bill.
 - **A paid subscription must not vanish.** Booking a renewal advances `nextRenewalDate`, so the
   service steps one cycle back to find this period's occurrence, then matches it.
+- **Recurring series tick differently (ABA-945).** A recurring bill is `paid` by an expense of the
+  same series (`recurringId`, any name, amount or currency) or by a NAME match at ANY amount
+  (`BillInput.anyAmount`) — water, electricity and gas vary, and the series no longer auto-books
+  a clone that would tick it. Unpaid recurring rows carry `recordPrefill` for the app's **Record**
+  action. The same rule decides whether the recurring cron still reminds
+  ([recurring-expenses](recurring-expenses.md)).
 - **Ticking rule.** `paid` needs a NAME match (merchant or description contains the bill label or
   vice versa, ≥3 chars) AND an amount within `max(25 %, 1)` of the bill, in the same currency (both
   converted to the caller's base), dated no earlier than 10 days before the due date. A category-only
@@ -50,8 +56,9 @@ deterministic, no model, no table, no migration.
 
 - No manual tick/untick for cash bills (needs a persisted override table), no push for overdue rows.
 - Weekly cycles are left out on purpose; no offline fallback.
-- Variable bills (electricity) tick only when the name matches and the amount is within the band.
+- A variable bill tracked as a SUBSCRIPTION still needs the amount band; as a recurring series it ticks at any amount (ABA-945).
 
 ## History
 
 - ABA-937 — first version: matcher, endpoint, card.
+- [ABA-945](https://github.com/micode-ai/ai-budget-assistant/issues/985) — recurring rows tick on the series or a name match at any amount; Record action.

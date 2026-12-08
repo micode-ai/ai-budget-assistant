@@ -143,15 +143,17 @@ Reparta uma única despesa por várias categorias:
 
 ### Despesas recorrentes
 
-Transforme qualquer despesa numa série que se regista sozinha — no formulário de criação ou, mais tarde, numa despesa já guardada:
+Transforme qualquer despesa numa série de pagamentos previstos — no formulário de criação ou, mais tarde, numa despesa já guardada:
 
 1. Toque em **Repetir**
 2. Escolha a frequência: **Semanal**, **Mensal** ou **Anual**
-3. Guarde — a aplicação regista automaticamente uma nova cópia desta despesa em cada período, no dia em que vence
+3. Guarde — a despesa não é registada sozinha. No dia do pagamento a aplicação lembra-o, e o pagamento aparece em **Contas deste mês**, no separador Análise
+
+Quando pagar, toque no lembrete ou em **Registar** junto à conta: abre-se o formulário com o valor anterior, que pode alterar. A conta também fica assinalada sozinha quando chega um pagamento com o mesmo nome — introduzido à mão, captado de uma notificação do banco ou importado de um extrato —, seja qual for o valor. Dá jeito para contas que mudam todos os meses, como água, eletricidade ou gás.
 
 > **Dica:** Não tem de decidir isto quando regista a despesa pela primeira vez. Abra qualquer despesa que ainda não faça parte de uma série, toque em **Editar**, ative **Repetir**, escolha o período e guarde — é o mesmo interruptor do formulário de criação.
 
-Uma despesa que já faz parte de uma série mostra, no ecrã de detalhes, a faixa **Faz parte de uma série recorrente** em vez do interruptor, com o período (por exemplo, «Repete-se mensalmente»). Toque em **Parar recorrência** para terminar a série — as cópias anteriores mantêm-se, só deixa de haver registo automático no futuro.
+Uma despesa que já faz parte de uma série mostra, no ecrã de detalhes, a faixa **Faz parte de uma série recorrente** em vez do interruptor, com o período (por exemplo, «Repete-se mensalmente»). Toque em **Parar recorrência** para terminar a série — os pagamentos já registados mantêm-se, só os lembretes param.
 
 ### Formas mais rápidas de adicionar despesas
 

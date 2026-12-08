@@ -65,7 +65,9 @@ export function subscriptionOccurrences(nextRenewalDate: Date, cycle: BillingCyc
 
 /**
  * Due dates of a recurring-expense series in (today, until], from its latest
- * instance: today's instance is assumed already booked by the 08:00 cron.
+ * instance. Today's and any already-due occurrence are left out: since ABA-945
+ * the cron only reminds, so an unpaid one is the bills checklist's "due" row,
+ * and once paid it is an expense already counted as spent.
  */
 export function recurringOccurrences(latestDate: Date, period: string, today: Date, until: Date): Date[] {
   let current = addPeriod(new Date(latestDate), period);

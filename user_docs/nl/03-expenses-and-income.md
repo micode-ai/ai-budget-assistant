@@ -143,15 +143,17 @@ Verdeel één uitgave over meerdere categorieën:
 
 ### Terugkerende uitgaven
 
-Maak van elke uitgave een automatisch geregistreerde reeks — in het aanmaakformulier of later, bij een uitgave die je al hebt opgeslagen:
+Maak van elke uitgave een reeks verwachte betalingen — in het aanmaakformulier of later, bij een uitgave die je al hebt opgeslagen:
 
 1. Tik op **Herhalen**
 2. Kies hoe vaak deze zich herhaalt: **Wekelijks**, **Maandelijks** of **Jaarlijks**
-3. Sla op — de app registreert automatisch elke periode een nieuwe kopie van deze uitgave, op de dag dat deze verschuldigd is
+3. Sla op — er wordt niets automatisch geregistreerd. Op de vervaldag herinnert de app je eraan, en de betaling verschijnt bij **Rekeningen deze maand** op het tabblad Analyse
+
+Als je betaald hebt, tik je op de herinnering of op **Vastleggen** naast de rekening: het formulier opent met het vorige bedrag, dat je kunt aanpassen. De rekening wordt ook vanzelf afgevinkt zodra er een betaling met dezelfde naam binnenkomt — met de hand ingevoerd, uit een bankmelding of uit een afschrift geïmporteerd —, ongeacht het bedrag. Handig voor rekeningen die elke maand anders zijn, zoals water, stroom of gas.
 
 > **Tip:** Je hoeft dit niet meteen te beslissen bij het toevoegen van de uitgave. Open een uitgave die nog geen deel uitmaakt van een reeks, tik op **Bewerken**, zet **Herhalen** aan, kies een periode en sla op — dezelfde schakelaar als in het aanmaakformulier.
 
-Een uitgave die al deel uitmaakt van een reeks toont op het detailscherm een banner **Onderdeel van een terugkerende reeks** in plaats van de schakelaar, met de periode (bijv. "Herhaalt Maandelijks"). Tik op **Herhaling stoppen** om de reeks te beëindigen — al gemaakte kopieën blijven staan, alleen de toekomstige automatische registratie stopt.
+Een uitgave die al deel uitmaakt van een reeks toont op het detailscherm een banner **Onderdeel van een terugkerende reeks** in plaats van de schakelaar, met de periode (bijv. "Herhaalt Maandelijks"). Tik op **Herhaling stoppen** om de reeks te beëindigen — al vastgelegde betalingen blijven staan, alleen de herinneringen stoppen.
 
 ### Snellere manieren om uitgaven toe te voegen
 

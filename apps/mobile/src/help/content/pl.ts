@@ -522,15 +522,17 @@ Rozdziel pojedynczy wydatek miedzy wiele kategorii:
 
 ### Cykliczne wydatki
 
-Zamień dowolny wydatek w automatycznie rejestrowaną serię — w formularzu tworzenia lub później, w już zapisanym wydatku:
+Zamień dowolny wydatek w serię oczekiwanych płatności — w formularzu tworzenia lub później, w już zapisanym wydatku:
 
 1. Dotknij **Powtarzaj**
 2. Wybierz, jak często ma się powtarzać: **Co tydzień**, **Co miesiąc** lub **Co rok**
-3. Zapisz — aplikacja automatycznie rejestruje nową kopię tego wydatku co okres, w dniu, w którym jest należny
+3. Zapisz — sam wydatek nie jest dodawany automatycznie. W dniu płatności aplikacja o niej przypomni, a płatność pojawi się w **Rachunkach w tym miesiącu** na karcie Analityka
+
+Gdy zapłacisz, dotknij przypomnienia lub **Zapisz** przy rachunku: otworzy się formularz z poprzednią kwotą, którą możesz zmienić. Rachunek odhaczy się też sam, gdy pojawi się płatność o tej samej nazwie — wpisana ręcznie, z powiadomienia banku lub z wyciągu — na dowolną kwotę. To wygodne przy rachunkach, które co miesiąc są inne: woda, prąd, gaz.
 
 > **Wskazówka:** Nie musisz decydować o tym od razu przy dodawaniu wydatku. Otwórz dowolny wydatek, który nie jest jeszcze częścią serii, dotknij **Edytuj**, włącz **Powtarzaj**, wybierz okres i zapisz — ten sam przełącznik, co w formularzu tworzenia.
 
-Wydatek, który jest już częścią serii, pokazuje na ekranie szczegółów baner **Część serii cyklicznej** zamiast przełącznika, wraz z okresem (np. „Powtarza się Co miesiąc"). Dotknij **Zatrzymaj powtarzanie**, aby zakończyć serię — już utworzone kopie pozostają, zatrzymuje się tylko przyszłe automatyczne rejestrowanie.
+Wydatek, który jest już częścią serii, pokazuje na ekranie szczegółów baner **Część serii cyklicznej** zamiast przełącznika, wraz z okresem (np. „Powtarza się Co miesiąc"). Dotknij **Zatrzymaj powtarzanie**, aby zakończyć serię — zapisane płatności zostają, kończą się tylko przypomnienia.
 
 ### Szybsze sposoby dodawania wydatków
 
@@ -1309,6 +1311,8 @@ Gdy konto ma pojazd, karta **Pojazdy** pokazuje, ile każdy kosztował w ostatni
 ## Rachunki w tym miesiącu
 
 Karta Analityka wyświetla subskrypcje, wydatki cykliczne, raty i pożyczone długi z bieżącego miesiąca według terminu, wraz z kwotą, która jeszcze została do zapłaty. Rachunek odhacza się sam, gdy zaksięgujesz płatność o tej samej nazwie i podobnej kwocie (w granicach około jednej czwartej), także z powiadomień bankowych i importów. Jeśli płatność tylko wygląda podobnie, wiersz to zaznacza, ale pozostaje niezapłacony. Rachunki po terminie są wyróżnione; dotknij wiersza, aby go otworzyć.
+
+Wydatek cykliczny działa inaczej: jego rachunek odhacza się, gdy tylko pojawi się płatność o tej samej nazwie, na dowolną kwotę — woda, prąd czy gaz co miesiąc kosztują inaczej. Dopóki nie jest opłacony, przycisk **Zapisz** obok otwiera formularz wydatku z poprzednią kwotą.
 
 ## Niezbędne i elastyczne
 

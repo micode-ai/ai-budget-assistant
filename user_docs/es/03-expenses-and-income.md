@@ -143,15 +143,17 @@ Divide un gasto individual entre multiples categorias:
 
 ### Gastos recurrentes
 
-Convierte cualquier gasto en una serie que se registra automáticamente — en el formulario de creación o más tarde, en un gasto que ya guardaste:
+Convierte cualquier gasto en una serie de pagos previstos — en el formulario de creación o más tarde, en un gasto que ya guardaste:
 
 1. Toca **Repetir**
 2. Elige con qué frecuencia se repite: **Semanal**, **Mensual** o **Anual**
-3. Guarda — la app registra automáticamente una nueva copia de este gasto cada período, el día que corresponda
+3. Guarda — el gasto no se registra solo. El día del pago la app te lo recuerda, y el pago aparece en **Facturas de este mes**, en la pestaña Análisis
+
+Cuando pagues, toca el recordatorio o **Registrar** junto a la factura: se abre el formulario con el importe anterior, que puedes cambiar. La factura también se marca sola cuando llega un pago con el mismo nombre — escrito a mano, capturado de una notificación del banco o importado de un extracto —, sea cual sea el importe. Es útil para facturas que cambian cada mes, como el agua, la luz o el gas.
 
 > **Consejo:** No hace falta decidirlo al registrar el gasto. Abre cualquier gasto que aún no forme parte de una serie, toca **Editar**, activa **Repetir**, elige un período y guarda — el mismo interruptor que en el formulario de creación.
 
-Un gasto que ya forma parte de una serie muestra en su pantalla de detalles un aviso **Parte de una serie recurrente** en lugar del interruptor, con el período (por ejemplo, «Se repite Mensual»). Toca **Detener repetición** para terminar la serie — las copias ya creadas se mantienen, solo se detiene el registro automático futuro.
+Un gasto que ya forma parte de una serie muestra en su pantalla de detalles un aviso **Parte de una serie recurrente** en lugar del interruptor, con el período (por ejemplo, «Se repite Mensual»). Toca **Detener repetición** para terminar la serie — los pagos ya registrados se mantienen, solo se detienen los recordatorios.
 
 ### Formas más rápidas de añadir gastos
 

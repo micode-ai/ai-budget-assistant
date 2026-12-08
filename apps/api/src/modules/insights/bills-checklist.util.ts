@@ -3,6 +3,10 @@
  * expense matches it by NAME and by amount band; a category-only or
  * out-of-band match is a suggestion and never ticks (false auto-ticks hide a
  * missed bill). docs/contracts/monthly-bills-checklist.md.
+ *
+ * Recurring bills (ABA-945) are variable by nature — water, electricity, gas —
+ * so they tick on an expense of the same series, or on a name match at ANY
+ * amount (`anyAmount`). Subscriptions keep the band.
  */
 
 export interface BillInput {
@@ -12,6 +16,10 @@ export interface BillInput {
   amount: number;
   currencyCode: string;
   categoryId?: string | null;
+  /** Variable bill: a name match ticks at any amount (recurring series). */
+  anyAmount?: boolean;
+  /** Recurring series id: an expense of the same series always ticks it. */
+  recurringId?: string | null;
 }
 
 export interface BillExpense {
@@ -22,6 +30,7 @@ export interface BillExpense {
   description?: string | null;
   merchant?: string | null;
   categoryId?: string | null;
+  recurringId?: string | null;
 }
 
 export interface BillMatch {
@@ -59,9 +68,12 @@ export function matchBill(bill: BillInput, expenses: BillExpense[], periodStart:
   let suggested: string | undefined;
   for (const e of expenses) {
     const t = e.date.getTime();
-    if (t < earliest || t > periodEnd.getTime() || e.currencyCode !== bill.currencyCode) continue;
+    if (t < earliest || t > periodEnd.getTime()) continue;
+    // An instance of the same series is the payment, whatever its currency or amount.
+    if (bill.recurringId && e.recurringId === bill.recurringId) return { status: 'paid', expenseId: e.id };
+    if (e.currencyCode !== bill.currencyCode) continue;
     const named = namesMatch(bill.label, e.merchant, e.description);
-    if (named && inAmountBand(bill.amount, e.amount)) return { status: 'paid', expenseId: e.id };
+    if (named && (bill.anyAmount || inAmountBand(bill.amount, e.amount))) return { status: 'paid', expenseId: e.id };
     if (!suggested && (named || (bill.categoryId && e.categoryId === bill.categoryId && inAmountBand(bill.amount, e.amount)))) {
       suggested = e.id;
     }

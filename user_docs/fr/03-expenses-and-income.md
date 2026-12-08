@@ -143,15 +143,17 @@ Repartissez une depense unique entre plusieurs categories :
 
 ### Dépenses récurrentes
 
-Transformez n'importe quelle dépense en une série enregistrée automatiquement — depuis le formulaire de création, ou plus tard sur une dépense déjà enregistrée :
+Transformez n'importe quelle dépense en une série de paiements attendus — depuis le formulaire de création, ou plus tard sur une dépense déjà enregistrée :
 
 1. Appuyez sur **Répéter**
 2. Choisissez la fréquence : **Hebdomadaire**, **Mensuel** ou **Annuel**
-3. Enregistrez — l'application enregistre automatiquement une nouvelle copie de cette dépense à chaque période, le jour où elle est due
+3. Enregistrez — rien n'est ajouté automatiquement. Le jour du paiement, l'application vous le rappelle, et le paiement apparaît dans **Factures de ce mois**, dans l'onglet Analyse
+
+Quand vous payez, touchez le rappel ou **Enregistrer** à côté de la facture : le formulaire s'ouvre avec le montant précédent, que vous pouvez modifier. La facture se coche aussi toute seule dès qu'un paiement du même nom arrive — saisi à la main, capté depuis une notification bancaire ou importé d'un relevé —, quel que soit le montant. Pratique pour les factures qui changent chaque mois : eau, électricité, gaz.
 
 > **Astuce :** Vous n'êtes pas obligé de le décider dès la création de la dépense. Ouvrez une dépense qui ne fait pas encore partie d'une série, appuyez sur **Modifier**, activez **Répéter**, choisissez une période, puis enregistrez — le même interrupteur que sur le formulaire de création.
 
-Une dépense qui fait déjà partie d'une série affiche, sur son écran de détails, une bannière **Fait partie d'une série récurrente** à la place de l'interrupteur, avec la période (par ex. « Se répète Mensuel »). Appuyez sur **Arrêter la répétition** pour mettre fin à la série — les copies déjà créées restent, seul l'enregistrement automatique futur s'arrête.
+Une dépense qui fait déjà partie d'une série affiche, sur son écran de détails, une bannière **Fait partie d'une série récurrente** à la place de l'interrupteur, avec la période (par ex. « Se répète Mensuel »). Appuyez sur **Arrêter la répétition** pour mettre fin à la série — les paiements déjà enregistrés restent, seuls les rappels s'arrêtent.
 
 ### Des façons plus rapides d’ajouter des dépenses
 

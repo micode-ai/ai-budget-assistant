@@ -148,7 +148,7 @@ Interruptores para as preferências de notificação:
 | **Alertas de orçamento** | Receba um aviso quando atingir os limites do orçamento |
 | **Atividade em contas partilhadas** | Receba um aviso quando outras pessoas adicionarem despesas a contas partilhadas |
 | **Lembretes de dívidas** | Receba um aviso 3 dias antes do prazo de uma dívida e quando esta ficar em atraso |
-| **Despesas recorrentes** | Receba um aviso quando a aplicação registar automaticamente uma despesa recorrente |
+| **Despesas recorrentes** | Receba um lembrete quando um pagamento recorrente vencer |
 | **Renovações de subscrições** | Receba um aviso 3 dias antes da renovação de uma subscrição acompanhada |
 | **Alertas de anomalias** | Receba avisos sobre gastos invulgares: cobranças duplicadas, aumentos de preço ou picos numa categoria |
 | **Lembrete de registo** | Receba um lembrete se não registar despesas há 3 ou mais dias, e ainda um lembrete no dia seguinte a registar-se na aplicação, se ainda não tiver adicionado nada |

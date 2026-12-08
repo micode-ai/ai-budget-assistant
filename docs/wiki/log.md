@@ -516,6 +516,7 @@ Newest last within each section.
 - 2026-12-08 · [ABA-942](https://github.com/micode-ai/ai-budget-assistant/issues/983) — attached invoice PDFs / warranty photos: new `expense_documents` table (not the image-only receipt parts), `/expenses/:id/documents` routes, Documents card on expense detail, 3 x 5 MB, E2EE expenses refused; vault ZIP integration still open — `features/expense-documents.md`.
 - 2026-12-08 · [ABA-944](https://github.com/micode-ai/ai-budget-assistant/issues/984) — expenses gained a user-set `isCleared` tick (column, `PATCH /expenses/cleared-through`, counter, unchecked filter, phone and desktop). New page `features/transaction-cleared-mark.md`.
 - 2026-12-08 · [ABA-942](https://github.com/micode-ai/ai-budget-assistant/issues/983) — documents card was missing from the desktop expense dialog (web ≥1024); mounted there too, invariant added; page `features/expense-documents.md`.
+- 2026-12-08 · [ABA-945](https://github.com/micode-ai/ai-budget-assistant/issues/985) — recurring series remind instead of auto-logging; a recurring bill ticks on its series or a name match at any amount; Record from the checklist and the push; pages `features/recurring-expenses.md`, `features/bills-checklist.md`.
 
 ## Queries
 

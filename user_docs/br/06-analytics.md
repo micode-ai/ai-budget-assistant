@@ -208,6 +208,8 @@ Se a conta tiver um veículo, o cartão **Veículos** mostra quanto custou cada 
 
 A aba Análise lista suas assinaturas, despesas recorrentes, parcelas e dívidas contraídas do mês atual por data de vencimento, com o total que falta pagar. Uma conta se marca sozinha quando você registra um pagamento com o mesmo nome e um valor parecido (dentro de cerca de um quarto), inclusive os captados de notificações bancárias e importações. Se um pagamento apenas parecer semelhante, a linha indica isso, mas continua em aberto. As contas atrasadas ficam destacadas; toque em uma linha para abri-la.
 
+Uma despesa recorrente funciona diferente: a conta é marcada assim que chega um pagamento com o mesmo nome, qualquer que seja o valor, porque água, luz ou gás mudam todo mês. Enquanto não estiver paga, **Registrar** ao lado abre o formulário da despesa com o valor anterior.
+
 ## Essencial e flexível
 
 A aba Análise mostra quanto do gasto deste mês é essencial e quanto é flexível, com uma tendência de seis meses. Mercado e contas começam como essenciais; lazer ou compras, como flexíveis. Toque em “Mostrar categorias” e escolha uma etiqueta para cada categoria; uma subcategoria segue a principal. As categorias sem etiqueta são contadas à parte. É uma ajuda de planejamento, não um julgamento.

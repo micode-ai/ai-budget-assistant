@@ -330,6 +330,22 @@ export interface BillChecklistItem {
   suggestedExpenseId?: string;
   /** App route of the owning screen. */
   route: string;
+  /**
+   * Recurring rows only (ABA-945): what the app's "Record" action prefills — the last instance of
+   * the series, in its ORIGINAL currency, plus the series id so the new expense joins the series.
+   */
+  recordPrefill?: BillRecordPrefill;
+}
+
+export interface BillRecordPrefill {
+  amount: number;
+  currencyCode: string;
+  description?: string;
+  merchant?: string;
+  /** Server category id. */
+  categoryId?: string;
+  recurringId: string;
+  recurringPeriod: 'weekly' | 'monthly' | 'yearly';
 }
 
 export interface BillsChecklistResponse {

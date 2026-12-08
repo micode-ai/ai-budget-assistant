@@ -522,15 +522,17 @@ Divida uma única despesa entre várias categorias:
 
 ### Despesas recorrentes
 
-Transforme qualquer despesa em uma série que se registra sozinha — no formulário de criação ou depois, em uma despesa já salva:
+Transforme qualquer despesa em uma série de pagamentos previstos — no formulário de criação ou depois, em uma despesa já salva:
 
 1. Toque em **Repetir**
 2. Escolha a frequência: **Semanal**, **Mensal** ou **Anual**
-3. Salve — o app registra automaticamente uma nova cópia dessa despesa a cada período, no dia do vencimento
+3. Salve — a despesa não é registrada sozinha. No dia do pagamento o app avisa você, e o pagamento aparece em **Contas deste mês**, na aba Análise
+
+Quando pagar, toque no lembrete ou em **Registrar** ao lado da conta: o formulário abre com o valor anterior, que você pode alterar. A conta também é marcada sozinha quando chega um pagamento com o mesmo nome — digitado à mão, capturado de uma notificação do banco ou importado de um extrato —, qualquer que seja o valor. Ajuda com contas que mudam todo mês, como água, luz ou gás.
 
 > **Dica:** Você não precisa decidir isso quando registra a despesa pela primeira vez. Abra qualquer despesa que ainda não faça parte de uma série, toque em **Editar**, ative **Repetir**, escolha o período e salve — é a mesma chave do formulário de criação.
 
-Uma despesa que já faz parte de uma série mostra, na tela de detalhes, o banner **Faz parte de uma série recorrente** em vez da chave, com o período (por exemplo, “Repete mensalmente”). Toque em **Parar recorrência** para encerrar a série — as cópias anteriores continuam, só o registro automático futuro é interrompido.
+Uma despesa que já faz parte de uma série mostra, na tela de detalhes, o banner **Faz parte de uma série recorrente** em vez da chave, com o período (por exemplo, “Repete mensalmente”). Toque em **Parar recorrência** para encerrar a série — os pagamentos já registrados continuam, só os lembretes param.
 
 ### Formas mais rápidas de adicionar despesas
 
@@ -1310,6 +1312,8 @@ Se a conta tiver um veículo, o cartão **Veículos** mostra quanto custou cada 
 ## Contas deste mês
 
 A aba Análise lista suas assinaturas, despesas recorrentes, parcelas e dívidas contraídas do mês atual por data de vencimento, com o total que falta pagar. Uma conta se marca sozinha quando você registra um pagamento com o mesmo nome e um valor parecido (dentro de cerca de um quarto), inclusive os captados de notificações bancárias e importações. Se um pagamento apenas parecer semelhante, a linha indica isso, mas continua em aberto. As contas atrasadas ficam destacadas; toque em uma linha para abri-la.
+
+Uma despesa recorrente funciona diferente: a conta é marcada assim que chega um pagamento com o mesmo nome, qualquer que seja o valor, porque água, luz ou gás mudam todo mês. Enquanto não estiver paga, **Registrar** ao lado abre o formulário da despesa com o valor anterior.
 
 ## Essencial e flexível
 
@@ -2297,7 +2301,7 @@ Chaves para as preferências de notificação:
 | **Alertas de orçamento** | Seja avisado quando atingir os limites do orçamento |
 | **Atividade em contas compartilhadas** | Seja avisado quando outras pessoas adicionarem despesas em contas compartilhadas |
 | **Lembretes de dívidas** | Seja avisado 3 dias antes do vencimento de uma dívida e quando ela ficar atrasada |
-| **Despesas recorrentes** | Seja avisado quando o app registrar automaticamente uma despesa recorrente |
+| **Despesas recorrentes** | Receba um lembrete quando um pagamento recorrente vencer |
 | **Renovações de assinaturas** | Seja avisado 3 dias antes da renovação de uma assinatura acompanhada |
 | **Alertas de anomalias** | Seja avisado sobre gastos fora do comum: cobranças duplicadas, aumentos de preço ou picos em uma categoria |
 | **Lembrete de registro** | Receba um lembrete se você não registrar despesas há 3 dias ou mais, além de um lembrete no dia seguinte ao cadastro, caso ainda não tenha adicionado nada |

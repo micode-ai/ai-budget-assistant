@@ -143,15 +143,17 @@ Divide a single expense across multiple categories:
 
 ### Recurring Expenses
 
-Turn any expense into an auto-logging series — on the create form, or later on an expense you already saved:
+Turn any expense into a series of expected payments — on the create form, or later on an expense you already saved:
 
 1. Tap **Repeat**
 2. Choose how often it repeats: **Weekly**, **Monthly**, or **Yearly**
-3. Save — the app automatically logs a new copy of this expense each period, on the day it's due
+3. Save — nothing is logged automatically. On the due date the app reminds you, and the payment shows up in **Bills this month** on the Analytics tab
+
+When you pay, tap the reminder or **Record** next to the bill: the form opens with last time's amount, which you can change. The bill is also ticked off on its own when a payment with the same name arrives — typed by hand, captured from a bank notification or imported from a statement — whatever the amount. That suits bills that change every month, such as water, electricity or gas.
 
 > **Tip:** You don't have to decide this when you first log the expense. Open any expense that isn't part of a series yet, tap **Edit**, turn on **Repeat**, pick a period, and save — the same toggle as on the create form.
 
-An expense that's already part of a series shows a **Part of a recurring series** banner on its details screen instead of the toggle, with the period (e.g., "Repeats Monthly"). Tap **Stop Recurring** to end the series — past copies stay, only future auto-logging stops.
+An expense that's already part of a series shows a **Part of a recurring series** banner on its details screen instead of the toggle, with the period (e.g., "Repeats Monthly"). Tap **Stop Recurring** to end the series — past payments stay, only the reminders stop.
 
 ### Faster Ways to Add Expenses
 

@@ -522,15 +522,17 @@ Teile eine einzelne Ausgabe auf mehrere Kategorien auf:
 
 ### Wiederkehrende Ausgaben
 
-Verwandle jede Ausgabe in eine automatisch protokollierte Serie — im Erstellungsformular oder später bei einer bereits gespeicherten Ausgabe:
+Mach aus jeder Ausgabe eine Serie erwarteter Zahlungen — im Erstellungsformular oder später bei einer bereits gespeicherten Ausgabe:
 
 1. Tippe auf **Wiederholen**
 2. Wähle, wie oft sie sich wiederholt: **Wöchentlich**, **Monatlich** oder **Jährlich**
-3. Speichern — die App protokolliert automatisch jeden Zeitraum eine neue Kopie dieser Ausgabe, am fälligen Tag
+3. Speichern — es wird nichts automatisch gebucht. Am Fälligkeitstag erinnert dich die App, und die Zahlung erscheint unter **Rechnungen diesen Monat** im Tab Analyse
+
+Wenn du bezahlt hast, tippe auf die Erinnerung oder auf **Erfassen** neben der Rechnung: Das Formular öffnet sich mit dem letzten Betrag, den du ändern kannst. Die Rechnung hakt sich auch von selbst ab, sobald eine Zahlung mit demselben Namen eingeht — von Hand erfasst, aus einer Bankbenachrichtigung übernommen oder aus einem Kontoauszug importiert —, egal mit welchem Betrag. Praktisch für Rechnungen, die jeden Monat anders ausfallen, etwa Wasser, Strom oder Gas.
 
 > **Tipp:** Du musst dich nicht sofort beim Anlegen der Ausgabe entscheiden. Öffne eine beliebige Ausgabe, die noch nicht Teil einer Serie ist, tippe auf **Bearbeiten**, aktiviere **Wiederholen**, wähle einen Zeitraum und speichere — derselbe Schalter wie im Erstellungsformular.
 
-Eine Ausgabe, die bereits Teil einer Serie ist, zeigt auf ihrer Detailseite statt des Schalters ein Banner **Teil einer wiederkehrenden Serie** mit dem Zeitraum (z. B. „Wiederholt sich Monatlich"). Tippe auf **Wiederholung stoppen**, um die Serie zu beenden — bereits erstellte Kopien bleiben erhalten, nur das künftige automatische Protokollieren endet.
+Eine Ausgabe, die bereits Teil einer Serie ist, zeigt auf ihrer Detailseite statt des Schalters ein Banner **Teil einer wiederkehrenden Serie** mit dem Zeitraum (z. B. „Wiederholt sich Monatlich"). Tippe auf **Wiederholung stoppen**, um die Serie zu beenden — bereits erfasste Zahlungen bleiben, nur die Erinnerungen enden.
 
 ### Schnellere Wege, Ausgaben zu erfassen
 
@@ -1309,6 +1311,8 @@ Hat das Konto ein Fahrzeug, zeigt die Karte **Fahrzeuge**, was jedes in den letz
 ## Rechnungen diesen Monat
 
 Die Registerkarte Analyse listet deine Abos, wiederkehrenden Ausgaben, Ratenzahlungen und geliehenen Schulden des aktuellen Monats nach Fälligkeit, mit der Summe, die noch zu zahlen ist. Eine Rechnung hakt sich selbst ab, wenn du eine Zahlung mit gleichem Namen und ähnlichem Betrag (etwa ein Viertel Abweichung) buchst, auch aus Bankbenachrichtigungen und Importen. Sieht eine Zahlung nur ähnlich aus, wird das vermerkt, die Zeile bleibt aber offen. Überfällige Rechnungen sind hervorgehoben; tippe auf eine Zeile, um sie zu öffnen.
+
+Eine wiederkehrende Ausgabe funktioniert anders: Ihre Rechnung hakt sich ab, sobald eine Zahlung mit demselben Namen eingeht, egal mit welchem Betrag, denn Wasser, Strom oder Gas kosten jeden Monat anders. Solange sie offen ist, öffnet **Erfassen** daneben das Ausgabenformular mit dem letzten Betrag.
 
 ## Notwendig und flexibel
 

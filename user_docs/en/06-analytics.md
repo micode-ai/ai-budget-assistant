@@ -207,6 +207,8 @@ When the account has a vehicle, the **Vehicles** card shows what each one cost o
 
 The Analytics tab lists your subscriptions, recurring expenses, instalment payments and borrowed debts for the current month, sorted by due date, with the total still to pay. A bill ticks itself when you book a payment with the same name and a similar amount (within about a quarter), including payments captured from bank notifications and imports. If a payment only looks similar, the row says so but stays unpaid. Overdue bills are highlighted; tap a row to open it.
 
+A recurring expense is different: its bill ticks off as soon as a payment with the same name arrives, whatever the amount, because water, electricity or gas change every month. While it is unpaid, **Record** next to it opens the expense form with last time's amount.
+
 ## Essential vs flexible
 
 The Analytics tab shows how much of this month's spending is essential and how much is flexible, with a six-month trend. Common categories such as groceries and utilities start as essential, and entertainment or shopping as flexible. Tap "Show categories" and choose a label for any category; a subcategory follows its parent. Categories without a label are counted separately. It is a planning aid, not a judgement.

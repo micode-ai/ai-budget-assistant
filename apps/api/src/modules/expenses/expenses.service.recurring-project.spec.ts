@@ -69,10 +69,16 @@ describe('stopRecurring stops the whole series', () => {
     });
   });
 
-  it('leaves the cron nothing to pick for a stopped series', async () => {
+  it('leaves the cron nothing to remind about for a stopped series', async () => {
+    // b's next occurrence is today, so a still-running series WOULD be reminded.
+    const monthAgo = new Date();
+    monthAgo.setHours(0, 0, 0, 0);
+    monthAgo.setMonth(monthAgo.getMonth() - 1);
+    const twoMonthsAgo = new Date(monthAgo);
+    twoMonthsAgo.setMonth(twoMonthsAgo.getMonth() - 1);
     const rows: any[] = [
-      { id: 'a', accountId: 'acc-1', recurringId: 'rec-1', isRecurring: true, isDeleted: false, recurringPeriod: 'monthly', date: new Date('2020-01-01') },
-      { id: 'b', accountId: 'acc-1', recurringId: 'rec-1', isRecurring: true, isDeleted: false, recurringPeriod: 'monthly', date: new Date('2020-02-01') },
+      { id: 'a', accountId: 'acc-1', recurringId: 'rec-1', isRecurring: true, isDeleted: false, recurringPeriod: 'monthly', date: twoMonthsAgo },
+      { id: 'b', accountId: 'acc-1', recurringId: 'rec-1', isRecurring: true, isDeleted: false, recurringPeriod: 'monthly', date: monthAgo },
     ];
     const matches = (r: any, w: any) =>
       (w.accountId === undefined || r.accountId === w.accountId) &&
@@ -92,8 +98,10 @@ describe('stopRecurring stops the whole series', () => {
     };
     await makeSvc(prisma).stopRecurring('acc-1', 'b');
 
-    const cron = new ExpenseRecurringCron(prisma, { sendToUser: jest.fn() } as any);
+    const sendToUser = jest.fn();
+    const cron = new ExpenseRecurringCron(prisma, { sendToUser } as any, { setIfAbsent: jest.fn().mockResolvedValue(true) } as any);
     await cron.handleRecurringExpenses();
+    expect(sendToUser).not.toHaveBeenCalled();
     expect(prisma.expense.create).not.toHaveBeenCalled();
   });
 });
