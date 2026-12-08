@@ -8,6 +8,43 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.54.0 - 2026-12-08
+
+**Know what is left to pay, and what you can change**
+
+- **Bills this month** on the Analytics tab: subscriptions, recurring payments, instalments and
+  debts due this month in one checklist. A bill ticks itself when a matching payment lands; a
+  near-match is only suggested (ABA-937).
+- **Essential vs flexible**: a new Analytics card splits your spending into what you must pay and
+  what you could cut, with a six-month trend. Relabel any category with one tap (ABA-940).
+- **Overlapping subscriptions**: the subscriptions screen points out when you pay for two services
+  that do the same job (music, video, storage, news, fitness) and links to cancelling one (ABA-943).
+
+**Fewer mistakes, more trust in the numbers**
+
+- **"Did you mean 12.50?"**: when a typed amount is far above what you usually spend in that
+  category, the app asks once before saving. You can turn it off in Data settings (ABA-938).
+- **Checked against the bank**: tick each expense once you have matched it with your bank, see
+  "N of M checked", show only unchecked ones, or tick everything shown at once (ABA-944).
+- **Budgets from your history**: an empty budget list now offers monthly limits based on your last
+  three months of spending. Adjust the amounts, pick the categories, confirm (ABA-941).
+
+**Documents**
+
+- Attach invoice PDFs and warranty photos to an expense: up to three files per expense, opened
+  and shared from the expense screen (ABA-942).
+
+**Fixes**
+
+- Scanning a fuel receipt with the fuel log filled in no longer reports a false failure, and the
+  same scan can no longer be saved twice (ABA-933).
+- Moving an expense to an account that already holds the same bank transaction now explains why
+  it cannot move instead of a generic error, and a bank notification is no longer booked twice
+  after switching accounts (ABA-935).
+- "Worth it?" ratings no longer disappear after a sync.
+
+---
+
 ## 1.53.0 - 2026-12-06
 
 **Each tool lives where you think about it**
