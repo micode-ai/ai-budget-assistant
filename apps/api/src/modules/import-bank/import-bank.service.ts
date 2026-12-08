@@ -248,7 +248,7 @@ export class ImportBankService {
     }
 
     const parseErrors = countParseFailures(text, parsed.rows.length);
-    return this.dedup.buildPreviewResponse(accountId, parser, parsed.rows, parseErrors, fingerprint);
+    return this.dedup.buildPreviewResponse(accountId, parser, parsed.rows, parseErrors, fingerprint, parsed.balances);
   }
 
   /** PDF statement path: extract text, pick a PDF parser, then shared dedup. */

@@ -16,6 +16,8 @@ export interface ParserOptions {
 export interface ParserResult {
   rows: Omit<ImportRow, 'externalRef' | 'alreadyImported'>[];
   detectedHeaders: string[];
+  /** Per-currency opening/closing balance, when the file carries a running balance. */
+  balances?: { currencyCode: string; opening: number; closing: number; fees?: number }[];
 }
 
 export interface BankParser {

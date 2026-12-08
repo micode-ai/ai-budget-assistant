@@ -256,6 +256,12 @@ rendered in CI; it is unverified until someone looks at the deployed build.
   `ImportReportView.tsx` with a `desktop` flag (default false); the desktop page uses the same
   `createImportReportStyles`. No keyboard shortcuts are registered: it is a short one-time form.
 
+## Statement balance check (ABA-939)
+
+A parser that can read a running balance returns `ParserResult.balances` (per currency, opening and closing); `ImportBankDedupService.buildPreviewResponse` turns that into `balanceCheck` on the preview via `utils/statement-balance-check.ts`. Only Revolut extracts balances so far; the AI-PDF path keeps its own `extractionWarning`.
+
+Invariants: the sum uses the RAW parsed rows (before FX pairing and dedup), so duplicates and own-account transfers still count towards the statement's arithmetic; a file without balances, or a currency with no rows, produces no check (silent); the check is optional and a failure never fails the preview. Known gaps: no mobile card yet, no Polish CSV parsers, no adjustment action.
+
 ## Known gaps
 
 - ING, Millennium and Pekao are unvalidated against real exports.

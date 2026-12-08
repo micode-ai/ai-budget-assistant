@@ -1,3 +1,4 @@
+import { computeBalanceChecks } from '../utils/statement-balance-check';
 import * as fs from 'fs';
 import * as path from 'path';
 import { RevolutParser } from './revolut.parser';
@@ -101,5 +102,56 @@ describe('RevolutParser', () => {
       const { rows } = parser.parse(FIXTURE);
       expect(rows).toHaveLength(6);
     });
+  });
+});
+
+describe('RevolutParser balances', () => {
+  it('derives opening and closing per currency from the running balance', () => {
+    const csv = [
+      'Type,Product,Started Date,Completed Date,Description,Amount,Fee,Currency,State,Balance',
+      'CARD_PAYMENT,Current,2026-01-15 10:00:00,2026-01-15 10:00:01,A,-50.00,0.00,PLN,COMPLETED,950.00',
+      'TOPUP,Current,2026-01-16 10:00:00,2026-01-16 10:00:01,B,1000.00,0.00,PLN,COMPLETED,1950.00',
+      'CARD_PAYMENT,Current,2026-01-17 10:00:00,,C,-5.00,0.00,PLN,PENDING,',
+    ].join('\n');
+    expect(new RevolutParser().parse(csv).balances).toEqual([
+      { currencyCode: 'PLN', opening: 1000, closing: 1950, fees: 0 },
+    ]);
+  });
+});
+
+describe('RevolutParser balances with fees', () => {
+  const head = 'Type,Product,Started Date,Completed Date,Description,Amount,Fee,Currency,State,Balance';
+  it('fee on a middle row: reports fees and a consistent check', () => {
+    const csv = [head,
+      'CARD_PAYMENT,Current,2026-01-15 10:00:00,2026-01-15 10:00:01,X,-50.00,0.00,PLN,COMPLETED,950.00',
+      'CARD_PAYMENT,Current,2026-01-16 10:00:00,2026-01-16 10:00:01,X,-100.00,2.00,PLN,COMPLETED,848.00',
+      'CARD_PAYMENT,Current,2026-01-17 10:00:00,2026-01-17 10:00:01,X,200.00,0.00,PLN,COMPLETED,1048.00',
+    ].join('\n');
+    const { rows, balances } = new RevolutParser().parse(csv);
+    expect(balances).toEqual([{ currencyCode: 'PLN', opening: 1000, closing: 1048, fees: 2 }]);
+    const checks = computeBalanceChecks(rows, balances, { parseErrors: 0, duplicateCount: 0 });
+    expect(checks[0].status).toBe('match');
+  });
+
+  it('fee on the first row: opening adds the fee back', () => {
+    const csv = [head,
+      'CARD_PAYMENT,Current,2026-01-15 10:00:00,2026-01-15 10:00:01,X,-50.00,1.50,PLN,COMPLETED,948.50',
+      'CARD_PAYMENT,Current,2026-01-16 10:00:00,2026-01-16 10:00:01,X,-10.00,0.00,PLN,COMPLETED,938.50',
+    ].join('\n');
+    const { rows, balances } = new RevolutParser().parse(csv);
+    expect(balances).toEqual([{ currencyCode: 'PLN', opening: 1000, closing: 938.5, fees: 1.5 }]);
+    const checks = computeBalanceChecks(rows, balances, { parseErrors: 0, duplicateCount: 0 });
+    expect(checks[0].status).toBe('match');
+  });
+
+  it('emits no balances for a currency when a completed row has no Balance', () => {
+    const csv = [head,
+      'CARD_PAYMENT,Current,2026-01-15 10:00:00,2026-01-15 10:00:01,X,-50.00,0.00,PLN,COMPLETED,950.00',
+      'CARD_PAYMENT,Current,2026-01-16 10:00:00,2026-01-16 10:00:01,X,-10.00,0.00,PLN,COMPLETED,',
+      'CARD_PAYMENT,Current,2026-01-17 10:00:00,2026-01-17 10:00:01,X,-5.00,0.00,PLN,COMPLETED,935.00',
+    ].join('\n');
+    const { rows, balances } = new RevolutParser().parse(csv);
+    expect(rows).toHaveLength(3);
+    expect(balances).toEqual([]);
   });
 });

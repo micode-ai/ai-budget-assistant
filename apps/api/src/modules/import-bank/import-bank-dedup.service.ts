@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { computeBalanceChecks, type StatementBalance } from './utils/statement-balance-check';
 import { PrismaService } from '../../database/prisma.service';
 import { expensePayee, DUP_DAY_MS } from '../anomaly/anomaly-helpers.util';
 import { normalizeMerchantPL } from './merchants/merchants-pl';
@@ -26,6 +27,7 @@ export class ImportBankDedupService {
     parsedRows: ReturnType<BankParser['parse']>['rows'],
     parseErrors: number,
     fingerprint?: string,
+    balances?: StatementBalance[],
   ): Promise<BankImportPreviewResponse> {
     const withRefs: ImportRow[] = parsedRows.map((r) => ({
       ...r,
@@ -73,6 +75,17 @@ export class ImportBankDedupService {
     // skipped counts — possibleMerge rows still import as new by default.
     await this.flagPossibleMerges(accountId, paired);
 
+    let balanceCheck: BankImportPreviewResponse['balanceCheck'];
+    try {
+      const checks = computeBalanceChecks(parsedRows, balances, {
+        parseErrors,
+        duplicateCount: paired.filter((r) => r.alreadyImported).length,
+      });
+      if (checks.length > 0) balanceCheck = checks;
+    } catch {
+      // optional extra, never fails the preview
+    }
+
     return {
       status: 'parsed',
       detectedBankId: parser.id,
@@ -82,6 +95,7 @@ export class ImportBankDedupService {
       parseErrors,
       rows: paired,
       headerFingerprint: fingerprint,
+      ...(balanceCheck ? { balanceCheck } : {}),
     };
   }
 

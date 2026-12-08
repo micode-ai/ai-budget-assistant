@@ -63,6 +63,19 @@ export interface ColumnMapping {
 
 export type BankImportPreviewStatus = 'parsed' | 'needs_mapping' | 'needs_picker' | 'needs_ai_consent';
 
+export interface BalanceCheck {
+  status: 'match' | 'mismatch';
+  currencyCode: string;
+  opening: number;
+  closing: number;
+  /** Signed sum of every parsed row, duplicates and own transfers included. */
+  importedNet: number;
+  expectedNet: number;
+  /** expectedNet - importedNet; 0 on a match. */
+  difference: number;
+  causes: Array<'parse_errors' | 'duplicates_present'>;
+}
+
 export type ExtractionWarning = 'balance_mismatch' | 'no_balance' | 'pages_truncated';
 
 /**
@@ -122,6 +135,8 @@ export interface BankImportPreviewResponse {
    * file carries a currency column and its values were used instead.
    */
   currencyAssumed?: string;
+  /** Closing-balance tie-out, one per currency; absent when the file carries no balances. */
+  balanceCheck?: BalanceCheck[];
   /** Set on the PDF extraction path when completeness could not be confirmed. */
   extractionWarning?: ExtractionWarning;
   /** Pages beyond AI_IMPORT_MAX_PDF_PAGES that were not read. */
