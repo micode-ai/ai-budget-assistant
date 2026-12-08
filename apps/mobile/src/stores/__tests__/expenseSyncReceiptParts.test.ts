@@ -185,3 +185,12 @@ describe('syncPendingExpenses — receipt image and parts', () => {
     warn.mockRestore();
   });
 });
+
+describe('syncPendingExpenses — row marks (ABA-944)', () => {
+  it('carries the cleared tick and the worth-it rating, so an offline tick is not lost', async () => {
+    await run(makePendingExpense({ isCleared: true, worthIt: false }));
+    expect(mockApi.createExpense).toHaveBeenCalledWith(
+      expect.objectContaining({ isCleared: true, worthIt: false }),
+    );
+  });
+});

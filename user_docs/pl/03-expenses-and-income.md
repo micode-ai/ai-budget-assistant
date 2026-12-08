@@ -40,6 +40,10 @@ Uzyj plywajacego przycisku **+** (prawy dolny rog), aby dodac nowa transakcje.
 
 Gdy aktywne są filtry lub wyszukiwanie, dotknij **+ Zapisz widok**, nadaj nazwę, a pojawi się jako chip nad listą. Dotknij chipa, by zastosować widok; przytrzymaj, by zmienić nazwę lub usunąć. Okresy są zapisywane względnie („ten miesiąc”). Plan darmowy zapisuje 5 widoków, Pro bez limitu. Widoki są przechowywane na tym urządzeniu.
 
+### Sprawdzanie z bankiem
+
+Dotknij kółka przy wydatku, aby oznaczyć go jako zgodny z bankiem. Pasek nad listą pokazuje, ile jest sprawdzonych, **Tylko niesprawdzone** ukrywa oznaczone, a przycisk podwójnego ptaszka oznacza wszystkie widoczne.
+
 ## Dodawanie nowego wydatku (recznie)
 
 ![Formularz nowego wydatku](../img/expense-3.jpg)

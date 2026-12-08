@@ -419,6 +419,10 @@ Usa el boton flotante **+** (esquina inferior derecha) para agregar una nueva tr
 
 Con filtros o búsqueda activos, toca **+ Guardar vista**, ponle nombre y aparecerá como chip sobre la lista. Toca el chip para reaplicarla; mantén pulsado para renombrar o eliminar. Los periodos se guardan de forma relativa («este mes»). El plan gratuito guarda 5 vistas, Pro sin límite. Las vistas se guardan en este dispositivo.
 
+### Conciliar con tu banco
+
+Toca el círculo de un gasto para marcarlo como conciliado con tu banco. La barra sobre la lista muestra cuántos están verificados, **Solo sin verificar** oculta los marcados y el botón de doble marca verifica todos los mostrados.
+
 ## Agregar un nuevo gasto (Manual)
 
 ![Formulario de nuevo gasto]({{IMG:expense-3.jpg}})

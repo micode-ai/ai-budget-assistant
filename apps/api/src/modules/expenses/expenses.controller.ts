@@ -26,7 +26,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 import { ViewerBlockGuard } from '../accounts/guards/account-role.guard';
 import { TripArchivedGuard } from '../accounts/guards/trip-archived.guard';
-import { CreateExpenseDto, UpdateExpenseDto, ExpenseFiltersDto, ReceiptVaultFiltersDto, CreateExpenseItemDto, UpdateExpenseItemDto, SaveReceiptImageDto, SaveReceiptPartsDto, BulkUpdateExpensesDto, MergeExpensesDto, MoveExpenseDto, WorthItSummaryQueryDto, WorthItCheckInQueryDto } from './dto';
+import { CreateExpenseDto, UpdateExpenseDto, ExpenseFiltersDto, ReceiptVaultFiltersDto, CreateExpenseItemDto, UpdateExpenseItemDto, SaveReceiptImageDto, SaveReceiptPartsDto, BulkUpdateExpensesDto, MarkClearedDto, MergeExpensesDto, MoveExpenseDto, WorthItSummaryQueryDto, WorthItCheckInQueryDto } from './dto';
 import { ExpenseWorthItService } from './expense-worth-it.service';
 import { ExpenseDocumentsService } from './expense-documents.service';
 import { AuthenticatedRequest } from '../../common/types';
@@ -144,6 +144,13 @@ export class ExpensesController {
   @UseGuards(new ViewerBlockGuard(), TripArchivedGuard)
   async bulkUpdate(@Req() req: AuthenticatedRequest, @Body() dto: BulkUpdateExpensesDto) {
     return this.expenseBulkService.bulkUpdate(req.accountId, dto);
+  }
+
+  // ABA-944: declared before `:id` like `bulk`.
+  @Patch('cleared')
+  @UseGuards(new ViewerBlockGuard(), TripArchivedGuard)
+  async markCleared(@Req() req: AuthenticatedRequest, @Body() dto: MarkClearedDto) {
+    return this.expenseBulkService.markCleared(req.accountId, dto.ids, dto.cleared ?? true);
   }
 
   @Post('merge')

@@ -129,6 +129,14 @@ export const expensesApi = {
     };
   },
 
+  /** Marks exactly these expenses (server PK or local id) as checked against the bank. */
+  markExpensesCleared(ids: string[], cleared = true) {
+    return httpClient.request<{ updated: number }>('/expenses/cleared', {
+      method: 'PATCH',
+      body: JSON.stringify({ ids, cleared }),
+    });
+  },
+
   /** "Worth it?" regret share per category and merchant (rated purchases only). */
   getWorthItSummary(range?: { from?: string; to?: string }) {
     const params = new URLSearchParams();

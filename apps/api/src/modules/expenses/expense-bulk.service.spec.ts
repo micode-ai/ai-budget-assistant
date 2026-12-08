@@ -161,3 +161,33 @@ describe('ExpenseBulkService.bulkUpdate merchant-rule learning', () => {
     expect(merchantRules.upsertRule).not.toHaveBeenCalled();
   });
 });
+
+describe('ExpenseBulkService.markCleared (ABA-944)', () => {
+  it('ticks only the given rows, by id or clientId, scoped to the account', async () => {
+    const updateMany = jest.fn().mockResolvedValue({ count: 2 });
+    const service = new ExpenseBulkService({ expense: { updateMany } } as any, {} as any);
+
+    const res = await service.markCleared('acc-1', ['srv-1', 'local-2'], true);
+
+    expect(res).toEqual({ updated: 2 });
+    const arg = updateMany.mock.calls[0][0];
+    expect(arg.where).toMatchObject({ accountId: 'acc-1', isDeleted: false, isPlanned: false, isCleared: false });
+    expect(arg.where.OR).toEqual([{ id: { in: ['srv-1', 'local-2'] } }, { clientId: { in: ['srv-1', 'local-2'] } }]);
+    expect(arg.where.date).toBeUndefined();
+    expect(arg.data).toMatchObject({ isCleared: true, syncVersion: { increment: 1 } });
+  });
+
+  it('un-checking targets the checked rows', async () => {
+    const updateMany = jest.fn().mockResolvedValue({ count: 0 });
+    const service = new ExpenseBulkService({ expense: { updateMany } } as any, {} as any);
+    await service.markCleared('acc-1', ['a'], false);
+    expect(updateMany.mock.calls[0][0].where.isCleared).toBe(true);
+  });
+
+  it('does nothing for an empty list', async () => {
+    const updateMany = jest.fn();
+    const service = new ExpenseBulkService({ expense: { updateMany } } as any, {} as any);
+    expect(await service.markCleared('acc-1', [], true)).toEqual({ updated: 0 });
+    expect(updateMany).not.toHaveBeenCalled();
+  });
+});

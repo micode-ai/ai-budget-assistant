@@ -68,6 +68,8 @@ interface ExpenseFilters {
   categoryId: string | null;
   merchants: string[];
   searchQuery: string;
+  /** Show only expenses not yet ticked as matched with the bank (ABA-944). */
+  uncheckedOnly?: boolean;
   customMonth?: number; // 0-11
   customYear?: number;
 }
@@ -119,6 +121,8 @@ interface ExpenseState {
   moveExpense: (id: string, targetAccountId: string) => Promise<void>;
   stopRecurringExpense: (id: string) => Promise<void>;
   setFilters: (filters: Partial<ExpenseFilters>) => void;
+  /** Ticks every listed expense as checked (offline-first: SQLite, then one server call). */
+  markCleared: (ids: string[]) => Promise<boolean>;
 
   // Expense Items actions
   loadExpenseItems: (expenseId: string) => Promise<ExpenseItem[]>;
@@ -142,7 +146,7 @@ interface ExpenseState {
   syncPendingExpenses: () => Promise<void>;
 
   // Selectors
-  getFilteredExpenses: () => Expense[];
+  getFilteredExpenses: (opts?: { ignoreUnchecked?: boolean }) => Expense[];
   getDistinctMerchants: () => string[];
   getMerchantCounts: () => { merchant: string; count: number }[];
   renameMerchant: (from: string, to: string | null) => Promise<number>;
@@ -535,6 +539,31 @@ export const useExpenseStore = create<ExpenseState>()(
         );
       }
       return Promise.resolve(false);
+    },
+
+    markCleared: (ids) => {
+      const idSet = new Set(ids);
+      const now = new Date();
+      set((state) => ({
+        expenses: state.expenses.map((e) =>
+          idSet.has(e.id)
+            ? { ...e, isCleared: true, updatedAt: now, syncStatus: e.syncStatus === 'synced' ? 'pending' : e.syncStatus }
+            : e,
+        ),
+      }));
+      for (const e of get().expenses) {
+        if (!idSet.has(e.id)) continue;
+        updateExpenseInDb(e.id, { isCleared: true }, now, e.syncStatus).catch((err) =>
+          console.warn('Failed to persist cleared mark in SQLite:', err),
+        );
+      }
+      return api.markExpensesCleared(ids).then(
+        () => true,
+        (e) => {
+          console.warn('Cleared-through sync deferred (offline?):', e);
+          return false;
+        },
+      );
     },
 
     // projectId lives in the project_expenses join table (not an expenses column),
@@ -1133,7 +1162,7 @@ export const useExpenseStore = create<ExpenseState>()(
 
     // ── Selectors ──────────────────────────────────────────────────────────────
 
-    getFilteredExpenses: () => {
+    getFilteredExpenses: (opts) => {
       const { expenses, filters } = get();
       let filtered = expenses.filter((e) => !e.isDeleted);
 
@@ -1188,6 +1217,10 @@ export const useExpenseStore = create<ExpenseState>()(
 
       if (filters.merchants.length > 0) {
         filtered = filtered.filter((e) => e.merchant != null && filters.merchants.includes(e.merchant));
+      }
+
+      if (filters.uncheckedOnly && !opts?.ignoreUnchecked) {
+        filtered = filtered.filter((e) => !e.isCleared);
       }
 
       if (filters.searchQuery) {

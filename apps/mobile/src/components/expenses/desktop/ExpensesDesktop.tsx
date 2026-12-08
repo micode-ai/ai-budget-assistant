@@ -20,6 +20,9 @@ import { BulkActionBar } from '@/components/BulkActionBar';
 import { SummaryStrip } from './SummaryStrip';
 import { TransactionTable } from './TransactionTable';
 import { SavedViewsBar } from '../SavedViewsBar';
+import { ClearedBar } from '../ClearedBar';
+import { useExpenseStore } from '@/stores/expenseStore';
+import type { Expense } from '@budget/shared-types';
 import { captureView, type SavedView, type ScreenFilterState } from '@/features/expenses/savedViews';
 import { FacetRail, FacetRailTrigger, type KindFacet, type PeriodFacet } from './FacetRail';
 import { RowContextMenu } from './RowContextMenu';
@@ -573,6 +576,8 @@ export function ExpensesDesktop() {
         onHintNode={onSavedViewsHintNode}
       />
 
+      {activeTab === 'expenses' && <ClearedBar />}
+
       {collapsed && dropdownOpen && <FacetRail layout="row" {...facetRailProps} />}
 
       {/* ONE page scroll for the whole screen — filters and rows move together
@@ -751,6 +756,16 @@ export function ExpensesDesktop() {
             closeMenu();
             handleDuplicate();
           }}
+          cleared={menuState.row.kind === 'expense' ? !!menuState.row.expense.isCleared : undefined}
+          onToggleCleared={
+            menuState.row.kind === 'expense'
+              ? () => {
+                  const e = (menuState.row as { expense: Expense }).expense;
+                  closeMenu();
+                  void useExpenseStore.getState().updateExpense(e.id, { isCleared: !e.isCleared });
+                }
+              : undefined
+          }
           onMove={
             // ABA-661: a group share row or a group-linked payment cannot be moved (400 EXPENSE_LINKED).
             canMove && menuState.row.kind === 'expense' && canMoveExpenseRow(menuState.row.expense)

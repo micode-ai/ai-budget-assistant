@@ -143,6 +143,13 @@ export default {
     shoppingListFull: 'Lista de compras',
   },
   expenses: {
+    clearedProgress: "{{checked}} de {{total}} conferidas",
+    clearedUncheckedOnly: "Só não conferidas",
+    clearedMarkAll: "Marcar todas as exibidas como conferidas",
+    clearedToggle: "Marcar como conferida",
+    clearedUntoggle: "Remover conferência",
+    clearedMarkAllTitle: "Marcar todas as exibidas como conferidas?",
+    clearedMarkAllBody: "Cada despesa exibida será marcada como conferida com o seu banco.",
     noExpenses: 'Nenhuma despesa ainda',
     addFirst: 'Adicione sua primeira despesa tocando no botão +',
     addExpense: 'Adicionar despesa',

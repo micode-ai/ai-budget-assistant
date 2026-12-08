@@ -143,6 +143,13 @@ export default {
     shoppingListFull: 'Список покупок',
   },
   expenses: {
+    clearedProgress: "Звірено {{checked}} з {{total}}",
+    clearedUncheckedOnly: "Лише не звірені",
+    clearedMarkAll: "Позначити всі показані як звірені",
+    clearedToggle: "Позначити як звірену",
+    clearedUntoggle: "Зняти позначку",
+    clearedMarkAllTitle: "Позначити всі показані як звірені?",
+    clearedMarkAllBody: "Кожну показану витрату буде позначено як звірену з банком.",
     noExpenses: 'Витрат ще немає',
     addFirst: 'Додайте першу витрату, натиснувши кнопку +',
     addExpense: 'Додати витрату',

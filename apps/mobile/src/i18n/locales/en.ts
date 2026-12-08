@@ -143,6 +143,13 @@ export default {
     shoppingListFull: 'Shopping list',
   },
   expenses: {
+    clearedProgress: "{{checked}} of {{total}} checked",
+    clearedUncheckedOnly: "Unchecked only",
+    clearedMarkAll: "Mark all shown as checked",
+    clearedToggle: "Mark as checked",
+    clearedUntoggle: "Mark as unchecked",
+    clearedMarkAllTitle: "Mark all shown as checked?",
+    clearedMarkAllBody: "Every expense shown here will be ticked as matched with your bank.",
     noExpenses: 'No expenses yet',
     addFirst: 'Add your first expense by tapping the + button',
     addExpense: 'Add Expense',

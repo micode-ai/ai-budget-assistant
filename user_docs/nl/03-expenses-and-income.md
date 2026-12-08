@@ -40,6 +40,10 @@ Gebruik de zwevende **+**-knop (rechtsonder) om een nieuwe transactie toe te voe
 
 Tik bij actieve filters of zoekopdracht op **+ Weergave opslaan**, geef een naam en hij verschijnt als chip boven de lijst. Tik op de chip om hem toe te passen; lang indrukken om te hernoemen of te verwijderen. Periodes worden relatief opgeslagen (“deze maand”). Gratis: 5 weergaven, Pro onbeperkt. Weergaven staan op dit apparaat.
 
+### Afstemmen met je bank
+
+Tik op het rondje bij een uitgave om die af te vinken als afgestemd met je bank. De balk boven de lijst toont hoeveel er gecontroleerd zijn, **Alleen niet-gecontroleerde** verbergt de afgevinkte en de dubbele vinkknop vinkt alles wat getoond wordt af.
+
 ## Een nieuwe uitgave toevoegen (handmatig)
 
 ![Formulier nieuwe uitgave](../img/expense-3.jpg)

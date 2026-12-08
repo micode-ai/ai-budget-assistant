@@ -29,6 +29,27 @@ export class ExpenseBulkService {
     @Optional() private readonly merchantRules?: MerchantRulesService,
   ) {}
 
+  /** Marks every live, non-planned expense dated on or before `through` as (un)checked. */
+  /**
+   * Ticks (or unticks) exactly the given rows. The ids come from the device, so each may be a
+   * server PK or a local clientId — resolved like `bulkUpdate`. Rows not on the server yet are
+   * simply not found here; their own create push carries `isCleared`.
+   */
+  async markCleared(accountId: string, ids: string[], cleared: boolean): Promise<{ updated: number }> {
+    if (ids.length === 0) return { updated: 0 };
+    const res = await this.prisma.expense.updateMany({
+      where: {
+        accountId,
+        isDeleted: false,
+        isPlanned: false,
+        isCleared: !cleared,
+        OR: [{ id: { in: ids } }, { clientId: { in: ids } }],
+      },
+      data: { isCleared: cleared, updatedAt: new Date(), syncVersion: { increment: 1 } },
+    });
+    return { updated: res.count };
+  }
+
   async bulkUpdate(accountId: string, dto: BulkUpdateExpensesDto): Promise<{ updated: number }> {
     const { ids, categoryId, tagIds, isDeleted } = dto;
 

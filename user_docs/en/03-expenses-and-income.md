@@ -40,6 +40,10 @@ Use the floating **+** button (bottom-right) to add a new transaction.
 
 When you have filters or a search active, tap **+ Save view**, name it and it appears as a chip above the list. Tap a chip to reapply it; long-press to rename or delete. Periods are saved relative ("this month"). The free plan keeps 5 views, Pro keeps unlimited. Views are stored on this device.
 
+### Checking against your bank
+
+Tap the circle on an expense to tick it as matched with your bank. The bar above the list shows how many are checked, **Unchecked only** hides the ticked ones, and the double-tick button ticks everything shown.
+
 ## Adding a New Expense (Manual)
 
 ![New expense form](../img/expense-3.jpg)

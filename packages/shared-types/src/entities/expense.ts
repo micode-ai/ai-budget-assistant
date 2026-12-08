@@ -65,6 +65,8 @@ export interface Expense {
   depositAmount?: number;
   /** "Worth it?" rating: true = worth it, false = not worth it, undefined = unrated. Plaintext even on E2EE rows. */
   worthIt?: boolean | null;
+  /** Ticked by the user after matching it with the bank. Plaintext even on E2EE rows. */
+  isCleared?: boolean;
   currencyCode: Currency;
   description?: string;
   notes?: string;

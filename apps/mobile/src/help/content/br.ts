@@ -419,6 +419,10 @@ Use o botão flutuante **+** (canto inferior direito) para adicionar uma nova tr
 
 Com filtros ou busca ativos, toque em **+ Salvar visão**, dê um nome e ela aparece como chip acima da lista. Toque no chip para reaplicar; segure para renomear ou excluir. Os períodos são salvos de forma relativa (“este mês”). O plano gratuito guarda 5 visões, o Pro sem limite. As visões ficam neste dispositivo.
 
+### Conferir com o banco
+
+Toque no círculo de uma despesa para marcá-la como conferida com o seu banco. A barra acima da lista mostra quantas estão conferidas, **Só não conferidas** esconde as marcadas e o botão de visto duplo marca todas as exibidas.
+
 ## Adicionando uma nova despesa (manual)
 
 ![Formulário de nova despesa]({{IMG:expense-3.jpg}})

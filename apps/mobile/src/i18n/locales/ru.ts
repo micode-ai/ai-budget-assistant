@@ -143,6 +143,13 @@ export default {
     shoppingListFull: 'Список покупок',
   },
   expenses: {
+    clearedProgress: "Сверено {{checked}} из {{total}}",
+    clearedUncheckedOnly: "Только несверенные",
+    clearedMarkAll: "Отметить все показанные как сверенные",
+    clearedToggle: "Отметить как сверенную",
+    clearedUntoggle: "Снять отметку",
+    clearedMarkAllTitle: "Отметить все показанные как сверенные?",
+    clearedMarkAllBody: "Каждая показанная трата будет отмечена как сверенная с банком.",
     noExpenses: 'Расходов пока нет',
     addFirst: 'Добавьте первый расход, нажав кнопку +',
     addExpense: 'Добавить расход',

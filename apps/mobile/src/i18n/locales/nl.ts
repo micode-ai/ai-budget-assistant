@@ -143,6 +143,13 @@ export default {
     shoppingListFull: 'Boodschappenlijst',
   },
   expenses: {
+    clearedProgress: "{{checked}} van {{total}} gecontroleerd",
+    clearedUncheckedOnly: "Alleen niet-gecontroleerde",
+    clearedMarkAll: "Alle getoonde uitgaven afvinken",
+    clearedToggle: "Afvinken als gecontroleerd",
+    clearedUntoggle: "Vinkje weghalen",
+    clearedMarkAllTitle: "Alle getoonde uitgaven afvinken?",
+    clearedMarkAllBody: "Elke getoonde uitgave wordt gemarkeerd als afgestemd met je bank.",
     noExpenses: 'Nog geen uitgaven',
     addFirst: 'Voeg je eerste uitgave toe door op de + knop te tikken',
     addExpense: 'Uitgave toevoegen',

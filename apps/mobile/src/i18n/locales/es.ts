@@ -143,6 +143,13 @@ export default {
     shoppingListFull: 'Lista de compras',
   },
   expenses: {
+    clearedProgress: "{{checked}} de {{total}} verificados",
+    clearedUncheckedOnly: "Solo sin verificar",
+    clearedMarkAll: "Marcar todos los mostrados como verificados",
+    clearedToggle: "Marcar como verificado",
+    clearedUntoggle: "Quitar verificación",
+    clearedMarkAllTitle: "¿Marcar todos los mostrados como verificados?",
+    clearedMarkAllBody: "Cada gasto mostrado se marcará como conciliado con tu banco.",
     noExpenses: 'Aún no hay gastos',
     addFirst: 'Agrega tu primer gasto tocando el botón +',
     addExpense: 'Agregar gasto',

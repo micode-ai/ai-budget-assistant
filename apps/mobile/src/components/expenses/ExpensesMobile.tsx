@@ -22,6 +22,7 @@ import { ExpenseListItem } from '@/components/expenses/ExpenseListItem';
 import { IncomeListItem } from '@/components/expenses/IncomeListItem';
 import { SavedViewsBar } from '@/components/expenses/SavedViewsBar';
 import { captureView } from '@/features/expenses/savedViews';
+import { ClearedBar } from '@/components/expenses/ClearedBar';
 import { ExpenseFilterBar } from '@/components/expenses/ExpenseFilterBar';
 import { BulkTagPickerSheet } from '@/components/BulkTagPickerSheet';
 import { BulkChildPickerSheet } from '@/components/children/BulkChildPickerSheet';
@@ -316,6 +317,8 @@ export function ExpensesMobile() {
         baseCurrency={baseCurrency}
         merchantHintSuppressed={merchantHintSuppressed}
       />
+
+      {activeTab === 'expenses' && <ClearedBar />}
 
       {savedViewsHintNode && <View style={styles.savedViewsHint}>{savedViewsHintNode}</View>}
 

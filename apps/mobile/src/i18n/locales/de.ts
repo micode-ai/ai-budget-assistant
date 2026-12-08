@@ -143,6 +143,13 @@ export default {
     shoppingListFull: 'Einkaufsliste',
   },
   expenses: {
+    clearedProgress: "{{checked}} von {{total}} abgehakt",
+    clearedUncheckedOnly: "Nur nicht abgehakte",
+    clearedMarkAll: "Alle angezeigten abhaken",
+    clearedToggle: "Als abgehakt markieren",
+    clearedUntoggle: "Haken entfernen",
+    clearedMarkAllTitle: "Alle angezeigten abhaken?",
+    clearedMarkAllBody: "Jede hier angezeigte Ausgabe wird als mit der Bank abgeglichen markiert.",
     noExpenses: 'Noch keine Ausgaben',
     addFirst: 'Füge deine erste Ausgabe hinzu, indem du auf die + Taste tippst',
     addExpense: 'Ausgabe hinzufügen',

@@ -619,6 +619,8 @@ model Expense {
   discountAmount      Decimal?  @map("discount_amount") @db.Decimal(12, 2)
   depositAmount       Decimal?  @map("deposit_amount") @db.Decimal(12, 2)
   worthIt             Boolean?  @map("worth_it")
+  /// Ticked by the user after matching it against the bank (ABA-944).
+  isCleared           Boolean   @default(false) @map("is_cleared")
   currencyCode        String    @default("USD") @map("currency_code")
   description         String?
   notes               String?

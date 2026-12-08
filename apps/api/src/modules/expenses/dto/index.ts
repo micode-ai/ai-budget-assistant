@@ -200,6 +200,10 @@ export class CreateExpenseDto {
   @IsBoolean()
   worthIt?: boolean | null;
 
+  @IsOptional()
+  @IsBoolean()
+  isCleared?: boolean;
+
   @IsString()
   currencyCode: string;
 
@@ -378,6 +382,10 @@ export class UpdateExpenseDto {
   @IsOptional()
   @IsBoolean()
   worthIt?: boolean | null;
+
+  @IsOptional()
+  @IsBoolean()
+  isCleared?: boolean;
 
   @IsOptional()
   @IsString()
@@ -581,6 +589,22 @@ export class BulkUpdateExpensesDto {
   @IsOptional()
   @IsBoolean()
   isDeleted?: boolean;
+}
+
+/**
+ * Body for `PATCH /expenses/cleared` — tick (or untick) exactly the rows the user saw (ABA-944).
+ * Ids, not a date: the list is usually filtered, and a date bound would tick rows of every
+ * other category and month that the user never compared with the bank.
+ */
+export class MarkClearedDto {
+  @IsArray()
+  @ArrayMaxSize(5000)
+  @IsString({ each: true })
+  ids: string[];
+
+  @IsOptional()
+  @IsBoolean()
+  cleared?: boolean;
 }
 
 /** Query for `GET /expenses/receipts` — the receipt vault (ABA receipt-vault). */

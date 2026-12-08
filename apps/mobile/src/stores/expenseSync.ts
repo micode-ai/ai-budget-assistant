@@ -291,6 +291,8 @@ export async function syncPendingExpenses(
             ? expense.date.toISOString()
             : String(expense.date),
         source: expense.source,
+        worthIt: expense.worthIt ?? undefined,
+        isCleared: expense.isCleared || undefined,
         isDebt: expense.isDebt || undefined,
         isDebtRepayment: expense.isDebtRepayment || undefined,
         debtContactName: encPayload.debtContactName ?? expense.debtContactName,
@@ -590,6 +592,16 @@ async function _doPullAndMerge(
           isPlanned: decrypted.isPlanned || false,
           isSplitReceivable: decrypted.isSplitReceivable || false,
           userSubscriptionId: (decrypted as { userSubscriptionId?: string | null }).userSubscriptionId ?? null,
+          // Both columns travel in the pull: `upsertExpense` writes them from this
+          // object, so leaving them out reset every rating and every tick on each pull.
+          worthIt:
+            (decrypted as { worthIt?: boolean | null }).worthIt !== undefined
+              ? (decrypted as { worthIt?: boolean | null }).worthIt ?? null
+              : localExpense?.worthIt ?? null,
+          isCleared:
+            (decrypted as { isCleared?: boolean }).isCleared !== undefined
+              ? !!(decrypted as { isCleared?: boolean }).isCleared
+              : localExpense?.isCleared ?? false,
           debtContactName: decrypted.debtContactName ?? undefined,
           debtDueDate: decrypted.debtDueDate
             ? new Date(decrypted.debtDueDate)

@@ -40,6 +40,10 @@ Utilisez le bouton flottant **+** (en bas a droite) pour ajouter une nouvelle tr
 
 Quand des filtres ou une recherche sont actifs, touchez **+ Enregistrer la vue**, nommez-la : elle apparaît en puce au-dessus de la liste. Touchez la puce pour la réappliquer ; appui long pour renommer ou supprimer. Les périodes sont enregistrées en relatif (« ce mois-ci »). Le forfait gratuit garde 5 vues, Pro sans limite. Les vues sont stockées sur cet appareil.
 
+### Pointer avec votre banque
+
+Touchez le cercle d'une dépense pour la pointer comme rapprochée avec votre banque. La barre au-dessus de la liste indique combien sont pointées, **Non pointées seulement** masque les autres et le bouton double coche pointe toutes les dépenses affichées.
+
 ## Ajouter une nouvelle depense (Saisie manuelle)
 
 ![Formulaire de nouvelle depense](../img/expense-3.jpg)

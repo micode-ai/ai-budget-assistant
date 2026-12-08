@@ -141,6 +141,13 @@ export default {
     shoppingListFull: 'Спіс пакупак',
   },
   expenses: {
+    clearedProgress: "Звернута {{checked}} з {{total}}",
+    clearedUncheckedOnly: "Толькі не звернутыя",
+    clearedMarkAll: "Адзначыць усе паказаныя як звернутыя",
+    clearedToggle: "Адзначыць як звернутую",
+    clearedUntoggle: "Зняць адзнаку",
+    clearedMarkAllTitle: "Адзначыць усе паказаныя як звернутыя?",
+    clearedMarkAllBody: "Кожная паказаная выдатка будзе адзначана як звернутая з банкам.",
     noExpenses: 'Расходаў пакуль няма',
     addFirst: 'Дадайце першы расход, націснуўшы кнопку +',
     addExpense: 'Дадаць расход',

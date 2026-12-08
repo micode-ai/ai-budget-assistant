@@ -143,6 +143,13 @@ export default {
     shoppingListFull: 'Lista zakupów',
   },
   expenses: {
+    clearedProgress: "Sprawdzono {{checked}} z {{total}}",
+    clearedUncheckedOnly: "Tylko niesprawdzone",
+    clearedMarkAll: "Oznacz wszystkie widoczne jako sprawdzone",
+    clearedToggle: "Oznacz jako sprawdzone",
+    clearedUntoggle: "Cofnij oznaczenie",
+    clearedMarkAllTitle: "Oznaczyć wszystkie widoczne jako sprawdzone?",
+    clearedMarkAllBody: "Każdy widoczny wydatek zostanie oznaczony jako zgodny z bankiem.",
     noExpenses: 'Brak wydatków',
     addFirst: 'Dodaj swój pierwszy wydatek, naciskając przycisk +',
     addExpense: 'Dodaj wydatek',

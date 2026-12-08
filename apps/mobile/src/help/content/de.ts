@@ -419,6 +419,10 @@ Verwende die schwebende **+**-Schaltflache (unten rechts), um eine neue Transakt
 
 Bei aktiven Filtern oder aktiver Suche tippe auf **+ Ansicht speichern**, vergib einen Namen, und sie erscheint als Chip über der Liste. Tippe auf den Chip, um sie anzuwenden; lange drücken zum Umbenennen oder Löschen. Zeiträume werden relativ gespeichert („dieser Monat“). Der kostenlose Tarif speichert 5 Ansichten, Pro unbegrenzt. Die Ansichten liegen auf diesem Gerät.
 
+### Mit der Bank abgleichen
+
+Tippe auf den Kreis bei einer Ausgabe, um sie als mit der Bank abgeglichen abzuhaken. Die Leiste über der Liste zeigt, wie viele abgehakt sind, **Nur nicht abgehakte** blendet die abgehakten aus, und die Doppelhaken-Taste hakt alle angezeigten ab.
+
 ## Neue Ausgabe hinzufugen (Manuell)
 
 ![Neues Ausgabenformular]({{IMG:expense-3.jpg}})

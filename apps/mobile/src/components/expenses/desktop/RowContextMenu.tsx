@@ -26,6 +26,9 @@ interface Props {
   onClose: () => void;
   onEdit: () => void;
   onDuplicate: () => void;
+  /** Present only on expense rows: toggles the checked-with-the-bank tick (ABA-944). */
+  onToggleCleared?: () => void;
+  cleared?: boolean;
   /** Present only when this row can be moved (expense row, caller can edit,
    *  at least one eligible target account) - absent hides the item. */
   onMove?: () => void;
@@ -68,7 +71,7 @@ const VIEWPORT_MARGIN = 8;
  * valid `.focus()` target and steal the trap's initial focus away from the
  * menu's own first item.
  */
-export function RowContextMenu({ anchor, canEdit, onClose, onEdit, onDuplicate, onMove, onDelete }: Props) {
+export function RowContextMenu({ anchor, canEdit, onClose, onEdit, onDuplicate, onToggleCleared, cleared, onMove, onDelete }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
@@ -110,6 +113,13 @@ export function RowContextMenu({ anchor, canEdit, onClose, onEdit, onDuplicate, 
             <Pressable style={styles.item} onPress={act(onDuplicate)} accessibilityRole="menuitem">
               <Ionicons name="copy-outline" size={16} color={theme.colors.primary} />
               <Text style={styles.itemText}>{t('common.duplicate')}</Text>
+            </Pressable>
+          )}
+
+          {canEdit && onToggleCleared && (
+            <Pressable style={styles.item} onPress={act(onToggleCleared)} accessibilityRole="menuitem">
+              <Ionicons name={cleared ? 'close-circle-outline' : 'checkmark-circle-outline'} size={16} color={theme.colors.primary} />
+              <Text style={styles.itemText}>{cleared ? t('expenses.clearedUntoggle') : t('expenses.clearedToggle')}</Text>
             </Pressable>
           )}
 

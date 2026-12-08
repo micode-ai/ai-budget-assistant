@@ -618,6 +618,13 @@ async function runInitializeDatabase(): Promise<void> {
       // Column already exists, ignore
     }
 
+    // Add is_cleared column to expenses (checked against the bank by hand, ABA-944)
+    try {
+      expoDb.execSync(`ALTER TABLE expenses ADD COLUMN is_cleared INTEGER NOT NULL DEFAULT 0`);
+    } catch {
+      // Column already exists, ignore
+    }
+
     // Add session_user_id to accounts (multi-user device isolation)
     try {
       expoDb.execSync(`ALTER TABLE accounts ADD COLUMN session_user_id TEXT NOT NULL DEFAULT ''`);

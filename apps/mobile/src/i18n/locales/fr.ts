@@ -143,6 +143,13 @@ export default {
     shoppingListFull: 'Liste de courses',
   },
   expenses: {
+    clearedProgress: "{{checked}} sur {{total}} pointées",
+    clearedUncheckedOnly: "Non pointées seulement",
+    clearedMarkAll: "Pointer toutes les dépenses affichées",
+    clearedToggle: "Pointer",
+    clearedUntoggle: "Retirer le pointage",
+    clearedMarkAllTitle: "Pointer toutes les dépenses affichées ?",
+    clearedMarkAllBody: "Chaque dépense affichée sera marquée comme rapprochée avec votre banque.",
     noExpenses: 'Aucune dépense pour le moment',
     addFirst: 'Ajoutez votre première dépense en appuyant sur le bouton +',
     addExpense: 'Ajouter une dépense',

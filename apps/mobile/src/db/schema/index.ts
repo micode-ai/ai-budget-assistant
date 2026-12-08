@@ -71,6 +71,7 @@ export const expenses = sqliteTable('expenses', {
   isPlanned: integer('is_planned', { mode: 'boolean' }).default(false),
   userSubscriptionId: text('user_subscription_id'),
   worthIt: integer('worth_it'),
+  isCleared: integer('is_cleared', { mode: 'boolean' }).default(false),
   paidByUserId: text('paid_by_user_id'),
 });
 

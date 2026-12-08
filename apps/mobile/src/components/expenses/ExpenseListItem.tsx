@@ -9,6 +9,8 @@ import type { Expense } from '@budget/shared-types';
 import { useTheme } from '@/theme';
 import { groupTransactionMark } from '@/features/groups/groupBudgetMirror';
 import { fontFamilies } from '@/theme/typography';
+import { useExpenseStore } from '@/stores/expenseStore';
+import { useAccountStore } from '@/stores/accountStore';
 import { CommentCountBadge } from '@/components/transactionComments/CommentCountBadge';
 
 interface Props {
@@ -24,6 +26,9 @@ export function ExpenseListItem({ item, isMultiSelect, isSelected, onToggleSelec
   const { t } = useTranslation();
   // ABA-661: a budget-mirror share row, or a payment linked to a group leg (left out of totals).
   const groupMark = groupTransactionMark(item, 'expense');
+  const canEdit = useAccountStore((s) => s.canEdit)();
+  const updateExpense = useExpenseStore((s) => s.updateExpense);
+  const cleared = !!item.isCleared;
 
   return (
     <TouchableOpacity
@@ -110,6 +115,22 @@ export function ExpenseListItem({ item, isMultiSelect, isSelected, onToggleSelec
         <Text style={[styles.amount, { color: theme.colors.danger }]}>
           -{formatCurrency(item.amount, item.currencyCode)}
         </Text>
+        {!isMultiSelect && !item.isPlanned && (
+          <TouchableOpacity
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: cleared, disabled: !canEdit }}
+            accessibilityLabel={cleared ? t('expenses.clearedUntoggle') : t('expenses.clearedToggle')}
+            disabled={!canEdit}
+            hitSlop={10}
+            onPress={() => void updateExpense(item.id, { isCleared: !cleared })}
+          >
+            <Ionicons
+              name={cleared ? 'checkmark-circle' : 'ellipse-outline'}
+              size={22}
+              color={cleared ? theme.colors.success : theme.colors.textTertiary}
+            />
+          </TouchableOpacity>
+        )}
       </View>
     </TouchableOpacity>
   );
