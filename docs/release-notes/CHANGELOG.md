@@ -8,6 +8,30 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.55.0 - 2026-12-08
+
+**Recurring payments that match the real bill**
+
+- **Recurring expenses now remind instead of booking themselves.** On the due day you get a
+  "time to pay" notification; tap it (or **Record** in Bills this month) to log the payment with
+  the real amount. Water, electricity and gas no longer get a copy of last month's amount, and a
+  bank-push or imported payment is no longer counted twice. Subscriptions still book themselves (ABA-945).
+- **A recurring bill ticks at any amount** once a payment of that series, or one with the same
+  name, arrives (ABA-945).
+- **Recurring expenses are marked** with a repeat icon in the list, can be shown on their own with
+  the "Recurring only" filter, and the expense screen shows the series with a way to stop it (ABA-946).
+
+**Faster entry**
+
+- **Compact category picker**: one row of the categories you use most, plus **All…** with search
+  and **New category**, instead of a grid that filled the screen (ABA-947).
+
+**Fixes**
+
+- Web: expense documents now show in the desktop expense dialog too (ABA-942).
+
+---
+
 ## 1.54.0 - 2026-12-08
 
 **Know what is left to pay, and what you can change**
