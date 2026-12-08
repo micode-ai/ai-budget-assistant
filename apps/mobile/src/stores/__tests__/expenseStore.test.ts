@@ -553,3 +553,36 @@ describe('expenseStore — getFilteredExpenses "uncategorized" filter', () => {
   });
 });
 
+
+describe('expenseStore — getFilteredExpenses "recurringOnly" filter (ABA-946)', () => {
+  const rec = (id: string, isRecurring?: boolean): Expense =>
+    ({
+      id,
+      amount: 10,
+      categoryId: null,
+      date: new Date('2026-09-15T12:00:00Z'),
+      isDeleted: false,
+      isRecurring,
+      merchant: null,
+      description: null,
+      notes: null,
+    }) as unknown as Expense;
+  const base = { dateRange: 'all', categoryId: null, merchants: [], searchQuery: '' };
+  const ids = () => useExpenseStore.getState().getFilteredExpenses().map((e) => e.id);
+
+  beforeEach(() => {
+    useExpenseStore.setState({
+      expenses: [rec('a', true), rec('b', false), rec('c')],
+      filters: base,
+    } as any);
+  });
+
+  it('keeps every row when the flag is off', () => {
+    expect(ids()).toEqual(['a', 'b', 'c']);
+  });
+
+  it('keeps only recurring rows when the flag is on', () => {
+    useExpenseStore.setState({ filters: { ...base, recurringOnly: true } } as any);
+    expect(ids()).toEqual(['a']);
+  });
+});

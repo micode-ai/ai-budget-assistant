@@ -534,6 +534,8 @@ Als je betaald hebt, tik je op de herinnering of op **Vastleggen** naast de reke
 
 Een uitgave die al deel uitmaakt van een reeks toont op het detailscherm een banner **Onderdeel van een terugkerende reeks** in plaats van de schakelaar, met de periode (bijv. "Herhaalt Maandelijks"). Tik op **Herhaling stoppen** om de reeks te beëindigen — al vastgelegde betalingen blijven staan, alleen de herinneringen stoppen.
 
+Terugkerende uitgaven hebben in de transactielijst een herhaalicoon. Zet **Alleen terugkerend** boven de lijst aan om alleen die te zien (op de computer ook in het filterpaneel).
+
 ### Snellere manieren om uitgaven toe te voegen
 
 Elke uitgave met de hand intypen is de langzaamste weg. Als je ongeveer tien uitgaven met de hand hebt toegevoegd, toont de app eenmalig snellere opties — elke optie opent een eigen scherm:

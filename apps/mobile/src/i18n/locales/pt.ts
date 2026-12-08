@@ -145,6 +145,7 @@ export default {
   expenses: {
     clearedProgress: "{{checked}} de {{total}} conferidas",
     clearedUncheckedOnly: "Só por conferir",
+    recurringOnly: "Só recorrentes",
     clearedMarkAll: "Marcar todas as mostradas como conferidas",
     clearedToggle: "Marcar como conferida",
     clearedUntoggle: "Remover conferência",
@@ -684,6 +685,7 @@ export default {
     cameraPermissionDenied: 'É necessária permissão de acesso à câmara',
   },
   recurring: {
+    rowLabel: "Recorrente",
     repeat: 'Repetir',
     repeatDesc: 'Lembrar-me em cada período; fica assinalada quando pagar',
     period: 'Período',

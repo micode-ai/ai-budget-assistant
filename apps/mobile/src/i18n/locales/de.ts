@@ -145,6 +145,7 @@ export default {
   expenses: {
     clearedProgress: "{{checked}} von {{total}} abgehakt",
     clearedUncheckedOnly: "Nur nicht abgehakte",
+    recurringOnly: "Nur wiederkehrende",
     clearedMarkAll: "Alle angezeigten abhaken",
     clearedToggle: "Als abgehakt markieren",
     clearedUntoggle: "Haken entfernen",
@@ -684,6 +685,7 @@ export default {
     cameraPermissionDenied: 'Kamerazugriff erforderlich',
   },
   recurring: {
+    rowLabel: "Wiederkehrend",
     repeat: 'Wiederholen',
     repeatDesc: 'Jede Periode erinnern; wird abgehakt, wenn du zahlst',
     period: 'Zeitraum',

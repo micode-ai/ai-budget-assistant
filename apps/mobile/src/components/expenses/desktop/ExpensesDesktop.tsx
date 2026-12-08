@@ -206,12 +206,16 @@ export function ExpensesDesktop() {
   // period-filtered (the period facet writes straight into the same store
   // filters `getFilteredExpenses`/`getFilteredIncomes` already read); the
   // kind/category/merchant facets narrow further, below.
+  // "Unchecked only" (ABA-944) and "Recurring only" (ABA-946) are expense-only flags: an income
+  // can be neither, so with either on the incomes would otherwise slip through unfiltered.
+  const recurringOnlyActive = useExpenseStore((s) => !!s.filters.recurringOnly);
+  const expenseOnlyFlag = useExpenseStore((s) => !!s.filters.uncheckedOnly || !!s.filters.recurringOnly);
   const rows: LedgerRow[] = useMemo(
     () => [
       ...expenses.map((expense) => ({ kind: 'expense' as const, expense })),
-      ...incomes.map((income) => ({ kind: 'income' as const, income })),
+      ...(expenseOnlyFlag ? [] : incomes.map((income) => ({ kind: 'income' as const, income }))),
     ],
-    [expenses, incomes]
+    [expenses, incomes, expenseOnlyFlag]
   );
 
   // Resolved from the FULL (pre-facet, pre-kind) row set, deliberately — a
@@ -370,6 +374,7 @@ export function ExpensesDesktop() {
     setActive({ categoryId: [], accountId: [], merchant: [] });
     setKind('all');
     handlePeriodChange('all');
+    useExpenseStore.getState().setFilters({ uncheckedOnly: false, recurringOnly: false });
   };
 
   // Saved views: the desktop snapshot is its multi-select facets + kind + period.
@@ -397,7 +402,8 @@ export function ExpensesDesktop() {
     (period !== 'all' ? 1 : 0) +
     (kind !== 'all' ? 1 : 0) +
     (active.categoryId.length > 0 ? 1 : 0) +
-    (active.merchant.length > 0 ? 1 : 0);
+    (active.merchant.length > 0 ? 1 : 0) +
+    (recurringOnlyActive ? 1 : 0);
 
   const handleSearchChange = (text: string) => {
     // The mobile `handleSearchChange` writes only whichever store matches

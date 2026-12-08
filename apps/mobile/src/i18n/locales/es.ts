@@ -145,6 +145,7 @@ export default {
   expenses: {
     clearedProgress: "{{checked}} de {{total}} verificados",
     clearedUncheckedOnly: "Solo sin verificar",
+    recurringOnly: "Solo recurrentes",
     clearedMarkAll: "Marcar todos los mostrados como verificados",
     clearedToggle: "Marcar como verificado",
     clearedUntoggle: "Quitar verificación",
@@ -684,6 +685,7 @@ export default {
     cameraPermissionDenied: 'Se requiere acceso a la cámara',
   },
   recurring: {
+    rowLabel: "Recurrente",
     repeat: 'Repetir',
     repeatDesc: 'Recordarme cada período; se marca al pagar',
     period: 'Período',

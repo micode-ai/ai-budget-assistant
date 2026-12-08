@@ -155,6 +155,8 @@ When you pay, tap the reminder or **Record** next to the bill: the form opens wi
 
 An expense that's already part of a series shows a **Part of a recurring series** banner on its details screen instead of the toggle, with the period (e.g., "Repeats Monthly"). Tap **Stop Recurring** to end the series — past payments stay, only the reminders stop.
 
+Recurring expenses carry a repeat icon in the transactions list. To see only them, turn on **Recurring only** above the list (on a computer, also in the filter panel).
+
 ### Faster Ways to Add Expenses
 
 Typing every expense by hand is the slowest way in. After you have added about ten expenses by hand, the app shows a one-time suggestion with faster options — each one opens its own screen:

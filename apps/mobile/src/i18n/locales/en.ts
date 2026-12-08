@@ -145,6 +145,7 @@ export default {
   expenses: {
     clearedProgress: "{{checked}} of {{total}} checked",
     clearedUncheckedOnly: "Unchecked only",
+    recurringOnly: "Recurring only",
     clearedMarkAll: "Mark all shown as checked",
     clearedToggle: "Mark as checked",
     clearedUntoggle: "Mark as unchecked",
@@ -687,6 +688,7 @@ export default {
     cameraPermissionDenied: 'Camera permission is required',
   },
   recurring: {
+    rowLabel: "Recurring",
     repeat: 'Repeat',
     repeatDesc: 'Remind me each period; it ticks off when you pay',
     period: 'Period',

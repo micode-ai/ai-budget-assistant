@@ -17,6 +17,7 @@ export function ClearedBar() {
   const theme = useTheme();
   const { t } = useTranslation();
   const uncheckedOnly = useExpenseStore((s) => !!s.filters.uncheckedOnly);
+  const recurringOnly = useExpenseStore((s) => !!s.filters.recurringOnly);
   const setFilters = useExpenseStore((s) => s.setFilters);
   const markCleared = useExpenseStore((s) => s.markCleared);
   // Subscribe to the list so the counter follows every tick.
@@ -55,6 +56,20 @@ export function ClearedBar() {
         >
           <Text style={[styles.chipText, { color: uncheckedOnly ? theme.colors.primary : theme.colors.textSecondary }]}>
             {t('expenses.clearedUncheckedOnly')}
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          accessibilityRole="switch"
+          accessibilityState={{ checked: recurringOnly }}
+          onPress={() => setFilters({ recurringOnly: !recurringOnly })}
+          style={[
+            styles.chip,
+            { borderColor: recurringOnly ? theme.colors.primary : theme.colors.border },
+            recurringOnly && { backgroundColor: theme.colors.primaryLight },
+          ]}
+        >
+          <Text style={[styles.chipText, { color: recurringOnly ? theme.colors.primary : theme.colors.textSecondary }]}>
+            {t('expenses.recurringOnly')}
           </Text>
         </TouchableOpacity>
         {canEdit && checked < total && (

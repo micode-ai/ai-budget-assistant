@@ -4,6 +4,7 @@ import { View, Text, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { useExpenseStore } from '@/stores/expenseStore';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { countsForFacet, type ActiveFacets, type LedgerRow } from '@/features/expenses/desktopTable';
 import type { ActiveTab } from '@/features/expenses/useExpensesScreenData';
@@ -128,6 +129,10 @@ export function FacetRail({
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const categories = useCategoryStore((s) => s.categories);
+  // ABA-946: a store-level flag (like ClearedBar's uncheckedOnly), not a rail facet, so it
+  // needs no prop plumbing and is not counted in `activeFacetCount`.
+  const recurringOnly = useExpenseStore((s) => !!s.filters.recurringOnly);
+  const setExpenseFilters = useExpenseStore((s) => s.setFilters);
   const [categoryExpanded, setCategoryExpanded] = useState(false);
   const [merchantExpanded, setMerchantExpanded] = useState(false);
 
@@ -218,6 +223,14 @@ export function FacetRail({
           <RadioRow label={t('expenses.tabExpenses')} selected={kind === 'expenses'} onPress={() => onKindChange('expenses')} />
           <RadioRow label={t('expenses.tabIncome')} selected={kind === 'income'} onPress={() => onKindChange('income')} />
           <RadioRow label={t('expensesDesktop.kindAll')} selected={kind === 'all'} onPress={() => onKindChange('all')} />
+        </FacetGroupSection>
+
+        <FacetGroupSection title={t('recurring.rowLabel')}>
+          <CheckboxRow
+            label={t('expenses.recurringOnly')}
+            selected={recurringOnly}
+            onPress={() => setExpenseFilters({ recurringOnly: !recurringOnly })}
+          />
         </FacetGroupSection>
 
         <FacetGroupSection
@@ -418,7 +431,7 @@ function CheckboxRow({
   onPress,
 }: {
   label: string;
-  count: number;
+  count?: number;
   color?: string;
   selected: boolean;
   onPress: () => void;
@@ -448,7 +461,7 @@ function CheckboxRow({
       <Text style={styles.optionLabel} numberOfLines={1}>
         {label}
       </Text>
-      <Text style={[styles.optionCount, { fontVariant: ['tabular-nums'] }]}>{count}</Text>
+      {count != null && <Text style={[styles.optionCount, { fontVariant: ['tabular-nums'] }]}>{count}</Text>}
     </Pressable>
   );
 }

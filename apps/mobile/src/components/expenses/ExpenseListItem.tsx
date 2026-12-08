@@ -79,9 +79,19 @@ export function ExpenseListItem({ item, isMultiSelect, isSelected, onToggleSelec
         )}
       </View>
       <View style={styles.details}>
-        <Text style={[styles.description, { color: theme.colors.textPrimary }]} numberOfLines={1}>
-          {item.description || 'Expense'}
-        </Text>
+        <View style={styles.descriptionRow}>
+          <Text style={[styles.description, styles.descriptionText, { color: theme.colors.textPrimary }]} numberOfLines={1}>
+            {item.description || 'Expense'}
+          </Text>
+          {item.isRecurring ? (
+            <Ionicons
+              name="repeat-outline"
+              size={14}
+              color={theme.colors.textTertiary}
+              accessibilityLabel={t('recurring.rowLabel')}
+            />
+          ) : null}
+        </View>
         {item.merchant ? (
           <Text style={[styles.merchant, { color: theme.colors.textSecondary }]} numberOfLines={1}>
             {item.merchant}
@@ -167,6 +177,14 @@ const styles = StyleSheet.create({
   },
   details: {
     flex: 1,
+  },
+  descriptionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  descriptionText: {
+    flexShrink: 1,
   },
   description: {
     fontSize: 15,

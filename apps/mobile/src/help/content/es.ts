@@ -534,6 +534,8 @@ Cuando pagues, toca el recordatorio o **Registrar** junto a la factura: se abre 
 
 Un gasto que ya forma parte de una serie muestra en su pantalla de detalles un aviso **Parte de una serie recurrente** en lugar del interruptor, con el período (por ejemplo, «Se repite Mensual»). Toca **Detener repetición** para terminar la serie — los pagos ya registrados se mantienen, solo se detienen los recordatorios.
 
+Los gastos recurrentes llevan un icono de repetición en la lista de movimientos. Para ver solo esos, activa **Solo recurrentes** encima de la lista (en el ordenador, también en el panel de filtros).
+
 ### Formas más rápidas de añadir gastos
 
 Escribir cada gasto a mano es la forma más lenta. Cuando hayas añadido unos diez gastos a mano, la app te mostrará una sola vez opciones más rápidas — cada una abre su propia pantalla:

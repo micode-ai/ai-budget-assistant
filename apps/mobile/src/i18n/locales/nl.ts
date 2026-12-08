@@ -145,6 +145,7 @@ export default {
   expenses: {
     clearedProgress: "{{checked}} van {{total}} gecontroleerd",
     clearedUncheckedOnly: "Alleen niet-gecontroleerde",
+    recurringOnly: "Alleen terugkerend",
     clearedMarkAll: "Alle getoonde uitgaven afvinken",
     clearedToggle: "Afvinken als gecontroleerd",
     clearedUntoggle: "Vinkje weghalen",
@@ -684,6 +685,7 @@ export default {
     cameraPermissionDenied: 'Camera-toestemming is vereist',
   },
   recurring: {
+    rowLabel: "Terugkerend",
     repeat: 'Herhalen',
     repeatDesc: 'Elke periode herinneren; wordt afgevinkt zodra je betaalt',
     period: 'Periode',

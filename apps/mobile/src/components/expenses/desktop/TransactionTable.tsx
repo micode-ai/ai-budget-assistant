@@ -484,9 +484,19 @@ export function TransactionTable({
                             indentation under the group's date. */}
                         <View style={styles.cellDate} />
                         <View style={styles.cellDescription}>
-                          <Text style={styles.descriptionText} numberOfLines={1}>
-                            {description}
-                          </Text>
+                          <View style={styles.descriptionLine}>
+                            <Text style={[styles.descriptionText, styles.descriptionTextShrink]} numberOfLines={1}>
+                              {description}
+                            </Text>
+                            {row.kind === 'expense' && row.expense.isRecurring ? (
+                              <Ionicons
+                                name="repeat-outline"
+                                size={14}
+                                color={theme.colors.textTertiary}
+                                accessibilityLabel={t('recurring.rowLabel')}
+                              />
+                            ) : null}
+                          </View>
                           {merchant ? (
                             <Text style={styles.merchantText} numberOfLines={1}>
                               {merchant}
@@ -896,6 +906,14 @@ const createStyles = (theme: Theme) => ({
   descriptionText: {
     ...theme.textStyles.bodySmMedium,
     color: theme.colors.textPrimary,
+  },
+  descriptionLine: {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    gap: theme.spacing[1.5],
+  },
+  descriptionTextShrink: {
+    flexShrink: 1,
   },
   merchantText: {
     ...theme.textStyles.caption,

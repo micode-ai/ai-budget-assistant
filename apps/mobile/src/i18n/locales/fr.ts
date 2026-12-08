@@ -145,6 +145,7 @@ export default {
   expenses: {
     clearedProgress: "{{checked}} sur {{total}} pointées",
     clearedUncheckedOnly: "Non pointées seulement",
+    recurringOnly: "Récurrentes seulement",
     clearedMarkAll: "Pointer toutes les dépenses affichées",
     clearedToggle: "Pointer",
     clearedUntoggle: "Retirer le pointage",
@@ -684,6 +685,7 @@ export default {
     cameraPermissionDenied: 'Accès à la caméra requis',
   },
   recurring: {
+    rowLabel: "Récurrente",
     repeat: 'Répéter',
     repeatDesc: 'Me le rappeler à chaque période ; coché dès que vous payez',
     period: 'Période',

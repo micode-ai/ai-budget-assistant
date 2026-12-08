@@ -145,6 +145,7 @@ export default {
   expenses: {
     clearedProgress: "Sprawdzono {{checked}} z {{total}}",
     clearedUncheckedOnly: "Tylko niesprawdzone",
+    recurringOnly: "Tylko cykliczne",
     clearedMarkAll: "Oznacz wszystkie widoczne jako sprawdzone",
     clearedToggle: "Oznacz jako sprawdzone",
     clearedUntoggle: "Cofnij oznaczenie",
@@ -692,6 +693,7 @@ export default {
     cameraPermissionDenied: 'Wymagany dostęp do kamery',
   },
   recurring: {
+    rowLabel: "Cykliczny",
     repeat: 'Powtarzaj',
     repeatDesc: 'Przypominaj co okres; odhaczy się, gdy zapłacisz',
     period: 'Okres',

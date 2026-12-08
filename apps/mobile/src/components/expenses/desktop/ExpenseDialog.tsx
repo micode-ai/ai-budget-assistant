@@ -6,6 +6,7 @@ import { formatCurrency } from '@budget/shared-utils';
 import { showAlert } from '@/utils/alert';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { canMoveExpenseRow } from '@/features/groups/groupBudgetMirror';
+import { RecurringSeriesBanner } from '@/components/expenses/detail/RecurringSeriesBanner';
 import {
   ExpenseDetailsCard,
   type ExpenseDetailsCardHandle,
@@ -278,6 +279,7 @@ export function ExpenseDialog({
                     </Text>
                   )}
                 </View>
+                {!isEditing && <RecurringSeriesBanner expense={row.expense} canEdit={canEdit} />}
                 <ExpenseDetailsCard
                   ref={expenseRef}
                   expense={row.expense}

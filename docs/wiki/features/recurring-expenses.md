@@ -25,8 +25,12 @@ still auto-book because their price is fixed.
   `src/components/expenses/detail/ExpenseDetailsCard.tsx` (start a series on an existing expense)
 - `apps/mobile/src/features/dashboard/attentionActions.ts` — the "mark as recurring" action on an
   anomaly `recurring_suggestion` alert
-- `apps/mobile/app/expense/[id].tsx` — the "Part of a recurring series" banner and its inline Stop
-  Recurring button; `expenseStore.stopRecurringExpense`
+- `apps/mobile/src/components/expenses/detail/RecurringSeriesBanner.tsx` — the "Part of a recurring
+  series" banner and its Stop Recurring button (`expenseStore.stopRecurringExpense`), shared by the
+  phone route `app/expense/[id].tsx` and the desktop `ExpenseDialog.tsx` (view mode) since ABA-946
+- The list mark and filter (ABA-946): a repeat icon on recurring rows in `ExpenseListItem.tsx` and
+  `desktop/TransactionTable.tsx`; `filters.recurringOnly` in `expenseStore`, toggled from
+  `ClearedBar.tsx` and the desktop `FacetRail.tsx`
 - `apps/mobile/src/components/settings/notifications/NotificationsSettings.tsx` — the preference
   toggle
 
@@ -63,6 +67,10 @@ and bumps `syncVersion`. History is preserved; nothing is deleted.
 **Preference.** `User.notifyRecurringExpenses` (default `true`) is checked inside `sendToUser`; it
 suppresses the reminder. Exposed as `recurringExpenses` on
 `GET/PATCH /users/me/notification-preferences`.
+
+**Expense-only list flags hide incomes on desktop.** "Unchecked only" and "Recurring only" can be
+true of an expense only, so with either on the desktop ledger drops its income rows; "Clear all"
+resets both flags.
 
 ## Invariants
 
@@ -112,4 +120,5 @@ let `notification-i18n.ts` label it; a pre-label alias once sent the English wor
 ABA-457 (paginated, latest-date-wins dedup) ·
 ABA-477 (the create-screen sub-form split) · ABA-532 (mark-as-recurring from the alert) ·
 ABA-615 (start a series from the edit card) · ABA-861 (localised period in the push) ·
-[ABA-945](https://github.com/micode-ai/ai-budget-assistant/issues/985) (remind instead of auto-logging; tick on the real payment at any amount).
+[ABA-945](https://github.com/micode-ai/ai-budget-assistant/issues/985) (remind instead of auto-logging; tick on the real payment at any amount) ·
+[ABA-946](https://github.com/micode-ai/ai-budget-assistant/issues/986) (list icon, "Recurring only" filter, series banner on desktop).

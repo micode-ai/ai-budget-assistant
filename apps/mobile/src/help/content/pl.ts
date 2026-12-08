@@ -534,6 +534,8 @@ Gdy zapłacisz, dotknij przypomnienia lub **Zapisz** przy rachunku: otworzy się
 
 Wydatek, który jest już częścią serii, pokazuje na ekranie szczegółów baner **Część serii cyklicznej** zamiast przełącznika, wraz z okresem (np. „Powtarza się Co miesiąc"). Dotknij **Zatrzymaj powtarzanie**, aby zakończyć serię — zapisane płatności zostają, kończą się tylko przypomnienia.
 
+Wydatki cykliczne mają na liście transakcji ikonę powtarzania. Aby widzieć tylko je, włącz **Tylko cykliczne** nad listą (na komputerze także w panelu filtrów).
+
 ### Szybsze sposoby dodawania wydatków
 
 Wpisywanie każdego wydatku ręcznie to najwolniejsza droga. Gdy dodasz ręcznie około dziesięciu wydatków, aplikacja jednorazowo podpowie szybsze sposoby — każdy otwiera swój ekran:

@@ -534,6 +534,8 @@ Quand vous payez, touchez le rappel ou **Enregistrer** à côté de la facture :
 
 Une dépense qui fait déjà partie d'une série affiche, sur son écran de détails, une bannière **Fait partie d'une série récurrente** à la place de l'interrupteur, avec la période (par ex. « Se répète Mensuel »). Appuyez sur **Arrêter la répétition** pour mettre fin à la série — les paiements déjà enregistrés restent, seuls les rappels s'arrêtent.
 
+Les dépenses récurrentes portent une icône de répétition dans la liste des opérations. Pour n'afficher qu'elles, activez **Récurrentes seulement** au-dessus de la liste (sur ordinateur, aussi dans le panneau de filtres).
+
 ### Des façons plus rapides d’ajouter des dépenses
 
 Saisir chaque dépense à la main est la voie la plus lente. Après une dizaine de dépenses saisies à la main, l’application vous propose une seule fois des options plus rapides — chacune ouvre son propre écran :

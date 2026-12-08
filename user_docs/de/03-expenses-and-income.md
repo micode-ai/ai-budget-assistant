@@ -155,6 +155,8 @@ Wenn du bezahlt hast, tippe auf die Erinnerung oder auf **Erfassen** neben der R
 
 Eine Ausgabe, die bereits Teil einer Serie ist, zeigt auf ihrer Detailseite statt des Schalters ein Banner **Teil einer wiederkehrenden Serie** mit dem Zeitraum (z. B. „Wiederholt sich Monatlich"). Tippe auf **Wiederholung stoppen**, um die Serie zu beenden — bereits erfasste Zahlungen bleiben, nur die Erinnerungen enden.
 
+Wiederkehrende Ausgaben tragen in der Umsatzliste ein Wiederholungssymbol. Um nur sie zu sehen, aktiviere **Nur wiederkehrende** über der Liste (am Computer auch im Filterbereich).
+
 ### Schnellere Wege, Ausgaben zu erfassen
 
 Jede Ausgabe von Hand einzutippen ist der langsamste Weg. Wenn du etwa zehn Ausgaben von Hand erfasst hast, zeigt die App einmalig schnellere Möglichkeiten — jede öffnet ihren eigenen Bildschirm:

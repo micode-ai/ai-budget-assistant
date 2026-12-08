@@ -143,6 +143,7 @@ export default {
   expenses: {
     clearedProgress: "Звернута {{checked}} з {{total}}",
     clearedUncheckedOnly: "Толькі не звернутыя",
+    recurringOnly: "Толькі паўторныя",
     clearedMarkAll: "Адзначыць усе паказаныя як звернутыя",
     clearedToggle: "Адзначыць як звернутую",
     clearedUntoggle: "Зняць адзнаку",
@@ -690,6 +691,7 @@ export default {
     cameraPermissionDenied: 'Патрабуецца доступ да камеры',
   },
   recurring: {
+    rowLabel: "Паўторны",
     repeat: 'Паўтараць',
     repeatDesc: 'Нагадваць кожны перыяд; адзначыцца, калі вы заплаціце',
     period: 'Перыяд',

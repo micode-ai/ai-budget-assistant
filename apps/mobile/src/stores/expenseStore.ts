@@ -70,6 +70,8 @@ interface ExpenseFilters {
   searchQuery: string;
   /** Show only expenses not yet ticked as matched with the bank (ABA-944). */
   uncheckedOnly?: boolean;
+  /** Show only rows that belong to a recurring series (ABA-946). */
+  recurringOnly?: boolean;
   customMonth?: number; // 0-11
   customYear?: number;
 }
@@ -1221,6 +1223,10 @@ export const useExpenseStore = create<ExpenseState>()(
 
       if (filters.uncheckedOnly && !opts?.ignoreUnchecked) {
         filtered = filtered.filter((e) => !e.isCleared);
+      }
+
+      if (filters.recurringOnly) {
+        filtered = filtered.filter((e) => !!e.isRecurring);
       }
 
       if (filters.searchQuery) {

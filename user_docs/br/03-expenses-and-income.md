@@ -155,6 +155,8 @@ Quando pagar, toque no lembrete ou em **Registrar** ao lado da conta: o formulá
 
 Uma despesa que já faz parte de uma série mostra, na tela de detalhes, o banner **Faz parte de uma série recorrente** em vez da chave, com o período (por exemplo, “Repete mensalmente”). Toque em **Parar recorrência** para encerrar a série — os pagamentos já registrados continuam, só os lembretes param.
 
+As despesas recorrentes têm um ícone de repetição na lista de transações. Para ver só elas, ative **Só recorrentes** acima da lista (no computador, também no painel de filtros).
+
 ### Formas mais rápidas de adicionar despesas
 
 Digitar cada despesa à mão é o jeito mais lento. Depois que você adiciona umas dez despesas à mão, o app mostra uma única vez uma sugestão com opções mais rápidas — cada uma abre a sua própria tela:

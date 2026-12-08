@@ -145,6 +145,7 @@ export default {
   expenses: {
     clearedProgress: "Сверено {{checked}} из {{total}}",
     clearedUncheckedOnly: "Только несверенные",
+    recurringOnly: "Только повторяющиеся",
     clearedMarkAll: "Отметить все показанные как сверенные",
     clearedToggle: "Отметить как сверенную",
     clearedUntoggle: "Снять отметку",
@@ -692,6 +693,7 @@ export default {
     cameraPermissionDenied: 'Требуется доступ к камере',
   },
   recurring: {
+    rowLabel: "Повторяющийся",
     repeat: 'Повторять',
     repeatDesc: 'Напоминать каждый период; отметится, когда вы заплатите',
     period: 'Период',
