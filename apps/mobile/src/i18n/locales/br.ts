@@ -588,6 +588,7 @@ export default {
     moveSuccessTitle: 'Despesa movida',
     moveSuccess: 'Movida para {{account}}.',
     moveError: 'Não foi possível mover a despesa. Tente novamente.',
+    moveAlreadyInTarget: 'Esta transação já está em {{account}}. Exclua esta cópia em vez de movê-la.',
     notFound: 'Despesa não encontrada',
     amount: 'Valor',
     currency: 'Moeda',

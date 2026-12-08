@@ -591,6 +591,7 @@ export default {
     moveSuccessTitle: 'Expense moved',
     moveSuccess: 'Moved to {{account}}.',
     moveError: 'Couldn\'t move the expense. Please try again.',
+    moveAlreadyInTarget: 'This transaction is already in {{account}}. Delete this copy instead of moving it.',
     notFound: 'Expense not found',
     amount: 'Amount',
     currency: 'Currency',

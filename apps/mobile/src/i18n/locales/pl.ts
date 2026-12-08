@@ -596,6 +596,7 @@ export default {
     moveSuccessTitle: 'Wydatek przeniesiony',
     moveSuccess: 'Przeniesiono na {{account}}.',
     moveError: 'Nie udało się przenieść wydatku. Spróbuj ponownie.',
+    moveAlreadyInTarget: 'Ta transakcja jest już na koncie {{account}}. Usuń tę kopię zamiast ją przenosić.',
     notFound: 'Nie znaleziono wydatku',
     amount: 'Kwota',
     currency: 'Waluta',

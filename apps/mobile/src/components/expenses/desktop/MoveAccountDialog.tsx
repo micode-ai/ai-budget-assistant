@@ -6,7 +6,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { showAlert } from '@/utils/alert';
 import { useAccountStore } from '@/stores/accountStore';
 import { useExpenseStore } from '@/stores/expenseStore';
-import { getMoveTargets } from '@/features/expenses/moveTargets';
+import { getMoveTargets, moveErrorMessageKey } from '@/features/expenses/moveTargets';
 
 interface Props {
   expenseId: string;
@@ -38,9 +38,9 @@ export function MoveAccountDialog({ expenseId, onClose }: Props) {
       await moveExpense(expenseId, targetAccountId);
       onClose();
       showAlert(t('expenseDetail.moveSuccessTitle'), t('expenseDetail.moveSuccess', { account: targetName }));
-    } catch {
+    } catch (e) {
       setIsMoving(false);
-      showAlert(t('common.error'), t('expenseDetail.moveError'));
+      showAlert(t('common.error'), t(moveErrorMessageKey(e), { account: targetName }));
     }
   };
 

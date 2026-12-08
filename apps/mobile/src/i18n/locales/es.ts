@@ -588,6 +588,7 @@ export default {
     moveSuccessTitle: 'Gasto movido',
     moveSuccess: 'Movido a {{account}}.',
     moveError: 'No se pudo mover el gasto. Inténtalo de nuevo.',
+    moveAlreadyInTarget: 'Esta transacción ya está en {{account}}. Elimina esta copia en lugar de moverla.',
     notFound: 'Gasto no encontrado',
     amount: 'Importe',
     currency: 'Moneda',

@@ -355,6 +355,20 @@ export async function moveExpenseAccountInDb(id: string, targetAccountId: string
   await executeSql('UPDATE expense_items SET category_id = NULL WHERE expense_id = ?', [id]);
 }
 
+/**
+ * Whether a live expense with this externalRef exists in ANY account on the device.
+ * Notification capture dedups through this rather than the in-memory store, which holds
+ * only the current account: a bank push Android re-delivers after the user switched
+ * accounts was otherwise booked a second time in the other account.
+ */
+export async function hasExpenseWithExternalRef(externalRef: string): Promise<boolean> {
+  const rows = await executeSql<{ n: number }>(
+    'SELECT COUNT(*) AS n FROM expenses WHERE external_ref = ? AND is_deleted = 0',
+    [externalRef],
+  );
+  return Number(rows[0]?.n ?? 0) > 0;
+}
+
 export async function saveReceiptImageLocally(
   expenseId: string,
   imageBase64: string,

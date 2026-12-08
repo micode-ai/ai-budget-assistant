@@ -59,7 +59,11 @@ notification capture, unlike receipt scanning (see that page's "Five automatic r
 written offline-first through `expenseStore.addExpense` with an `externalRef` of
 `notif:<sha256(package|amount|merchant|date).slice(0,16)>`, deduplicated server-side by
 `@@unique([accountId, externalRef])` — which is what stops two devices on one account booking the
-same push twice.
+same push twice. That index is per account, so the client check is what stops a cross-account
+duplicate: before creating a stub `captureService.ts` looks the ref up in the in-memory store AND in
+SQLite across every account (`hasExpenseWithExternalRef`). Android re-delivers a push (an updated
+notification, the pre-bridge replay); with only the store — which holds the current account — a
+re-delivery after an account switch was booked again in the other account (ABA-935).
 
 **The description is the merchant alone** (`description.ts`, `capturedExpenseDescription`); with no parsed merchant it is the localized source label `expenseDetail.sourceNotification` („Autozapis” / „Auto-captured”). It used to be `${merchant} (auto-captured)` in English in every language, which the one-line list row truncated to „Sklep Osiedlowy (aut…” and which only repeated the row's own source badge (ABA-695). Old rows keep the old text: it is user-editable, so there is no backfill.
 

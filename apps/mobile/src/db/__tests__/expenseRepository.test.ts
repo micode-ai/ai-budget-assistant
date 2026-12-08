@@ -18,6 +18,7 @@ jest.mock('../client', () => ({
 import {
   updateExpenseInDb,
   moveExpenseAccountInDb,
+  hasExpenseWithExternalRef,
   loadAllExpenses,
   upsertExpense,
   resetExpenseListColumnsCache,
@@ -156,5 +157,22 @@ describe('createdByApp — "Added via <app>" (public API)', () => {
     expect(sql).toContain('user_subscription_id = COALESCE(excluded.user_subscription_id, user_subscription_id)');
     expect(sql).toContain('created_by_app_id = COALESCE(excluded.created_by_app_id, created_by_app_id)');
     expect(sql).toContain('created_by_app_name = COALESCE(excluded.created_by_app_name, created_by_app_name)');
+  });
+});
+
+describe('hasExpenseWithExternalRef', () => {
+  it('looks across every account, live rows only', async () => {
+    mockExecuteSql.mockResolvedValueOnce([{ n: 1 }]);
+    await expect(hasExpenseWithExternalRef('notif:abc')).resolves.toBe(true);
+    const [sql, params] = mockExecuteSql.mock.calls[0];
+    expect(sql).toContain('external_ref = ?');
+    expect(sql).toContain('is_deleted = 0');
+    expect(sql).not.toContain('account_id');
+    expect(params).toEqual(['notif:abc']);
+  });
+
+  it('is false when no row carries the ref', async () => {
+    mockExecuteSql.mockResolvedValueOnce([{ n: 0 }]);
+    await expect(hasExpenseWithExternalRef('notif:abc')).resolves.toBe(false);
   });
 });

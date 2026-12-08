@@ -588,6 +588,7 @@ export default {
     moveSuccessTitle: 'Ausgabe verschoben',
     moveSuccess: 'Nach {{account}} verschoben.',
     moveError: 'Ausgabe konnte nicht verschoben werden. Bitte versuche es erneut.',
+    moveAlreadyInTarget: 'Diese Transaktion ist bereits in {{account}}. Lösche diese Kopie, statt sie zu verschieben.',
     notFound: 'Ausgabe nicht gefunden',
     amount: 'Betrag',
     currency: 'Währung',

@@ -1,5 +1,5 @@
 import { ExpenseCrossAccountService } from './expense-cross-account.service';
-import { NotFoundException, BadRequestException, ForbiddenException } from '@nestjs/common';
+import { NotFoundException, BadRequestException, ConflictException, ForbiddenException } from '@nestjs/common';
 
 // ---------------------------------------------------------------------------
 // mergeExpenses (Tier 2 merge action)
@@ -249,6 +249,7 @@ describe('ExpenseCrossAccountService.moveToAccount', () => {
     sourceCategoryName?: string | null;
     targetCategoryMatch?: { id: string } | null;
     clientIdClash?: { id: string } | null;
+    externalRefTwin?: { id: string; isDeleted: boolean } | null;
     items?: any[];
     productRules?: any;
   }) {
@@ -270,9 +271,13 @@ describe('ExpenseCrossAccountService.moveToAccount', () => {
       expense: {
         findFirst: jest
           .fn()
-          // first call resolves the source expense; second (clientId clash check) if any
-          .mockResolvedValueOnce(expense)
-          .mockResolvedValueOnce(opts.clientIdClash ?? null),
+          // first call resolves the source expense; later ones are the target-account
+          // externalRef twin check and the clientId clash check, told apart by their where.
+          .mockImplementation(async ({ where }: any) => {
+            if (where.accountId === 'acc-src') return expense;
+            if ('externalRef' in where) return opts.externalRefTwin ?? null;
+            return opts.clientIdClash ?? null;
+          }),
         update: jest.fn().mockResolvedValue({}),
       },
       expenseItem: { findMany: jest.fn().mockResolvedValue(opts.items ?? []) },
@@ -421,6 +426,40 @@ describe('ExpenseCrossAccountService.moveToAccount', () => {
     expect(newClientId).not.toBe('cli-1');
     // UUID v4 shape
     expect(newClientId).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
+  });
+
+  it('refuses with 409 EXPENSE_ALREADY_IN_TARGET when the target already books the same bank transaction', async () => {
+    // Production 2026-12-08: one bank push captured into two accounts; moving one copy onto
+    // the other hit @@unique([accountId, externalRef]) and surfaced as an unhandled 500.
+    const { service, tx } = makeService({
+      expense: { id: 'srv-1', clientId: 'cli-1', externalRef: 'notif:abc', categoryId: null, encryptedPayload: null },
+      externalRefTwin: { id: 'twin', isDeleted: false },
+    });
+    const err = await service
+      .moveToAccount('acc-src', 'user-1', 'cli-1', { targetAccountId: 'acc-dst' })
+      .catch((e) => e);
+    expect(err).toBeInstanceOf(ConflictException);
+    expect(err.getResponse()).toMatchObject({ code: 'EXPENSE_ALREADY_IN_TARGET' });
+    expect(tx.expense.update).not.toHaveBeenCalled();
+  });
+
+  it('moves past a soft-deleted twin and drops its own externalRef', async () => {
+    const { service, tx } = makeService({
+      expense: { id: 'srv-1', clientId: 'cli-1', externalRef: 'notif:abc', categoryId: null, encryptedPayload: null },
+      externalRefTwin: { id: 'twin', isDeleted: true },
+    });
+    await service.moveToAccount('acc-src', 'user-1', 'cli-1', { targetAccountId: 'acc-dst' });
+    const data = tx.expense.update.mock.calls[0][0].data;
+    expect(data.accountId).toBe('acc-dst');
+    expect(data.externalRef).toBeNull();
+  });
+
+  it('keeps externalRef when the target has no row with it', async () => {
+    const { service, tx } = makeService({
+      expense: { id: 'srv-1', clientId: 'cli-1', externalRef: 'notif:abc', categoryId: null, encryptedPayload: null },
+    });
+    await service.moveToAccount('acc-src', 'user-1', 'cli-1', { targetAccountId: 'acc-dst' });
+    expect(tx.expense.update.mock.calls[0][0].data).not.toHaveProperty('externalRef');
   });
 
   it('rejects moving to the same account', async () => {

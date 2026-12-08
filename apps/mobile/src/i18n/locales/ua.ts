@@ -596,6 +596,7 @@ export default {
     moveSuccessTitle: 'Витрату перенесено',
     moveSuccess: 'Перенесено на «{{account}}».',
     moveError: 'Не вдалося перенести витрату. Спробуйте ще раз.',
+    moveAlreadyInTarget: 'Ця операція вже є в акаунті {{account}}. Видаліть цю копію замість перенесення.',
     notFound: 'Витрату не знайдено',
     amount: 'Сума',
     currency: 'Валюта',

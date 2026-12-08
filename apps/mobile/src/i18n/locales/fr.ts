@@ -588,6 +588,7 @@ export default {
     moveSuccessTitle: 'Dépense déplacée',
     moveSuccess: 'Déplacée vers {{account}}.',
     moveError: 'Impossible de déplacer la dépense. Veuillez réessayer.',
+    moveAlreadyInTarget: 'Cette transaction est déjà dans {{account}}. Supprimez cette copie au lieu de la déplacer.',
     notFound: 'Dépense introuvable',
     amount: 'Montant',
     currency: 'Devise',

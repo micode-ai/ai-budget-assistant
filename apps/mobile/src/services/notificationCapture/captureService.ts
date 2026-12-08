@@ -27,6 +27,7 @@ import { contentMatchesExisting } from './contentMatch';
 import { capturedExpenseDescription } from './description';
 import i18n from '@/i18n';
 import { captureCurrentLocation } from '@/services/locationCapture';
+import { hasExpenseWithExternalRef } from '@/db/expenseRepository';
 
 /** The row's own source label ("Autozapis" / "Auto-captured"), used as the description when no merchant was parsed. */
 function sourceLabel(): string {
@@ -89,16 +90,17 @@ async function handleBankNotification(payload: BankNotificationPayload): Promise
     if (_inFlight.has(externalRef)) return;
     _inFlight.add(externalRef);
 
-    const existingExpenses = useExpenseStore.getState().expenses;
-    const alreadyExists = existingExpenses.some(
-      (e) => e.externalRef === externalRef && !e.isDeleted,
-    );
-    if (alreadyExists) {
-      _inFlight.delete(externalRef);
-      return;
-    }
-
     try {
+      // The store holds only the CURRENT account, so the externalRef check also asks
+      // SQLite, which holds every account: Android re-delivers a bank push (an updated
+      // notification, the pre-bridge replay), and after an account switch the store
+      // missed it and the same charge was booked again in the other account.
+      const existingExpenses = useExpenseStore.getState().expenses;
+      const alreadyExists =
+        existingExpenses.some((e) => e.externalRef === externalRef && !e.isDeleted) ||
+        (await hasExpenseWithExternalRef(externalRef));
+      if (alreadyExists) return;
+
       // --- Content-dedup (Tier 1, Case B) ---
       // After the externalRef fast-path check, also reject the stub when a richer
       // expense already covers the same transaction (same amount + currency + date ±1d

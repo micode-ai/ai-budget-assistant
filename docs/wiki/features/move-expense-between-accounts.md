@@ -51,6 +51,14 @@ sealed with the source account's key and cannot decrypt under the target.
 mocked-Prisma unit test hid it (ABA-351). The moving device self-heals: the target-account pull
 soft-deletes the stale local row (its old clientId is no longer returned) and creates the new one.
 
+**A target that already holds the expense's `externalRef` refuses the move with
+`409 EXPENSE_ALREADY_IN_TARGET`.** `externalRef` names one bank transaction (an import row, a captured
+push) and is unique per account, soft-deleted rows included; a live twin means the same charge is
+already booked there, so moving would duplicate it — the app shows `expenseDetail.moveAlreadyInTarget`
+(via `moveErrorMessageKey`) telling the user to delete this copy instead. A soft-deleted twin does not
+block: the move goes ahead and the moved row's `externalRef` is nulled. Before ABA-935 neither case
+was checked and the update's P2002 escaped as a 500.
+
 **Line items are remapped like the expense's own category.** Each distinct item `categoryId` goes
 through the same `remapCategory` (case-insensitive name match in the target, else `null`) inside the
 move's transaction. Left alone, the items pointed at the source account's categories, which the
@@ -69,4 +77,5 @@ rules to forget are keyed by the source ids, so they are read first and passed i
 ## History
 
 Introduced with the move endpoint; ABA-351 (clientId reassigned instead of nulled) · ABA-368
-(moved to `ExpenseCrossAccountService`) · ABA-602 (source-account product rules unlearned).
+(moved to `ExpenseCrossAccountService`) · ABA-602 (source-account product rules unlearned) · [ABA-935](https://github.com/micode-ai/ai-budget-assistant/issues/975)
+(externalRef twin in the target: 409 instead of a 500).

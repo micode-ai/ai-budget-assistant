@@ -1,4 +1,4 @@
-import { Injectable, Logger, NotFoundException, BadRequestException, ForbiddenException, Optional } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException, BadRequestException, ConflictException, ForbiddenException, Optional } from '@nestjs/common';
 import { randomUUID } from 'crypto';
 import { PrismaClient } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
@@ -188,7 +188,7 @@ export class ExpenseCrossAccountService {
     // Resolve the expense within the source account (by server PK or clientId).
     const expense = await this.prisma.expense.findFirst({
       where: { accountId: sourceAccountId, isDeleted: false, OR: [{ id }, { clientId: id }] },
-      select: { id: true, clientId: true, categoryId: true, encryptedPayload: true, source: true, groupCashLink: { select: { id: true } } },
+      select: { id: true, clientId: true, externalRef: true, categoryId: true, encryptedPayload: true, source: true, groupCashLink: { select: { id: true } } },
     });
     if (!expense) throw new NotFoundException('Expense not found');
 
@@ -212,6 +212,28 @@ export class ExpenseCrossAccountService {
     }
     if (membership.role === 'viewer') {
       throw new ForbiddenException('You have view-only access to the target account');
+    }
+
+    // externalRef is unique per account (@@unique([accountId, externalRef])) and names ONE bank
+    // transaction (an import row, a captured push). The target already holding it means the
+    // same charge is booked there — moving would make it a duplicate, and the update itself
+    // failed with an unhandled P2002 (a 500). Refuse with a code the app can explain.
+    // A SOFT-DELETED twin still holds the ref (the unique index spans deleted rows): the user
+    // removed that copy, so the move goes ahead and ours drops the ref, which the deleted twin
+    // still occupies in the target.
+    let dropExternalRef = false;
+    if (expense.externalRef) {
+      const sameCharge = await this.prisma.expense.findFirst({
+        where: { accountId: targetAccountId, externalRef: expense.externalRef, id: { not: expense.id } },
+        select: { id: true, isDeleted: true },
+      });
+      if (sameCharge?.isDeleted) dropExternalRef = true;
+      else if (sameCharge) {
+        throw new ConflictException({
+          code: 'EXPENSE_ALREADY_IN_TARGET',
+          message: 'This transaction is already recorded in the target account',
+        });
+      }
     }
 
     // Remap the category by name into the target account (else clear it).
@@ -288,6 +310,7 @@ export class ExpenseCrossAccountService {
         syncVersion: { increment: 1 },
       };
       if (!keepClientId) moveData.clientId = randomUUID();
+      if (dropExternalRef) moveData.externalRef = null;
 
       await tx.expense.update({ where: { id: expense.id }, data: moveData, select: { id: true } });
     });

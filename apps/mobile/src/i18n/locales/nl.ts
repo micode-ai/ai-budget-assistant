@@ -588,6 +588,7 @@ export default {
     moveSuccessTitle: 'Uitgave verplaatst',
     moveSuccess: 'Verplaatst naar {{account}}.',
     moveError: 'Kon de uitgave niet verplaatsen. Probeer het opnieuw.',
+    moveAlreadyInTarget: 'Deze transactie staat al in {{account}}. Verwijder deze kopie in plaats van hem te verplaatsen.',
     notFound: 'Uitgave niet gevonden',
     amount: 'Bedrag',
     currency: 'Valuta',

@@ -28,6 +28,7 @@ import { PetSection } from '@/components/expenses/detail/PetSection';
 import { canMoveExpenseRow, isMirrorOwnedRow } from '@/features/groups/groupBudgetMirror';
 import { fontFamilies } from '@/theme/typography';
 import { TransactionCommentsRow } from '@/components/transactionComments/TransactionCommentsRow';
+import { moveErrorMessageKey } from '@/features/expenses/moveTargets';
 
 export default function ExpenseDetailScreen() {
   const { t } = useTranslation();
@@ -182,9 +183,9 @@ export default function ExpenseDetailScreen() {
       setIsMoving(false);
       showAlert(t('expenseDetail.moveSuccessTitle'), t('expenseDetail.moveSuccess', { account: targetName }));
       router.back();
-    } catch {
+    } catch (e) {
       setIsMoving(false);
-      showAlert(t('common.error'), t('expenseDetail.moveError'));
+      showAlert(t('common.error'), t(moveErrorMessageKey(e), { account: targetName }));
     }
   };
 
