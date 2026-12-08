@@ -18,12 +18,13 @@ An expense can carry up to 3 attached files (PDF, JPEG, PNG or WebP, 5 MB each) 
 - The list never selects `data`; every lookup resolves the expense by `accountId` first and the document by `(id, expenseId)`, so a doc id cannot be guessed across expenses.
 - The upload body is inline-typed, so the controller picks the three fields explicitly; validation (mime, size, name sanitising) lives in `decodeExpenseDocument`.
 - An expense with `encryptedPayload` refuses uploads (409 `documents_encrypted`); the card hides the add button. File bodies are not E2EE-encrypted yet.
-- Writes are behind `ViewerBlockGuard`.
+- Writes are behind `ViewerBlockGuard` and `TripArchivedGuard`.
+- The card is mounted in BOTH expense surfaces: `app/expense/[id].tsx` (phone, narrow web) and the desktop `ExpenseDialog.tsx` (web ≥1024). The first release mounted it only in the route, so desktop users never saw it.
 - Stable error codes: `document_mime`, `document_empty`, `document_size`, `document_name`, `documents_limit`, `documents_encrypted` (mapped by `documentErrorKey`).
 
 ## Known gaps
 - Not yet in the receipt vault browse or the ZIP export (`ReceiptVaultExportService`); next step is to add documents as extra entries and an `index.csv` column.
-- No offline queue: add/delete need a connection. No bot upload path. Desktop web uses the same shared card (no dedicated desktop layout yet).
+- No offline queue: add/delete need a connection. No bot upload path. Desktop web shows the same card inside the expense dialog (`components/expenses/desktop/ExpenseDialog.tsx`); there is no dedicated desktop layout.
 - Included in account backups: no (bytes are excluded like receipt images).
 
 ## History

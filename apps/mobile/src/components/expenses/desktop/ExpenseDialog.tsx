@@ -16,6 +16,7 @@ import {
 } from '@/components/income/detail/IncomeDetailsCard';
 import { ExpenseItemsSection } from '@/components/expenses/detail/ExpenseItemsSection';
 import { ReceiptSection } from '@/components/expenses/detail/ReceiptSection';
+import { ExpenseDocumentsSection } from '@/components/expenses/detail/ExpenseDocumentsSection';
 import { LocationSection } from '@/components/expenses/detail/LocationSection';
 import { FuelSection } from '@/components/expenses/detail/FuelSection';
 import { UtilityReadingSection } from '@/components/utilities/UtilityReadingSection';
@@ -308,6 +309,12 @@ export function ExpenseDialog({
                   expenseId={row.expense.id}
                   canEdit={canEdit}
                   onReceiptLoaded={setHasReceipt}
+                />
+                {/* Invoice PDFs / warranty photos (ABA-942) — same order as `[id].tsx`. */}
+                <ExpenseDocumentsSection
+                  expenseId={row.expense.id}
+                  canEdit={canEdit}
+                  encrypted={!!row.expense.encryptedPayload}
                 />
                 <LocationSection expense={row.expense} canEdit={canEdit} />
                 <FuelSection expense={row.expense} canEdit={canEdit} />
