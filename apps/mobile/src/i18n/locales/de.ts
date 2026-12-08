@@ -910,6 +910,14 @@ export default {
     invalid: 'Keine gültige Rechnung',
     divideByZero: 'Division durch null nicht möglich',
   },
+  unusualAmount: {
+    title: 'Meintest du {{amount}}?',
+    message: 'Du hast {{amount}} eingegeben, üblich sind in dieser Kategorie etwa {{median}}.',
+    use: '{{amount}} verwenden',
+    keep: 'Wie eingegeben lassen',
+    settingTitle: 'Ungewöhnliche Beträge bestätigen',
+    settingDesc: 'Vor dem Speichern nachfragen, wenn eine Ausgabe weit über dem Üblichen der Kategorie liegt',
+  },
   validation: {
     fillAllFields: 'Bitte fülle alle Felder aus',
     invalidEmail: 'Bitte gib eine gültige E-Mail-Adresse ein',

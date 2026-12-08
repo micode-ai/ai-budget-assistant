@@ -616,6 +616,10 @@ Open an expense and tap the **Repeat** icon to create a copy dated today (amount
 ## Exporting receipts as a ZIP
 
 In the **Receipts** screen, set your filters (period, store, category, amount) and tap **Export ZIP**. You get one file with the receipt images and PDFs plus an \`index.csv\` listing date, store, amount, category and file name — handy for your accountant or a refund claim. Up to 100 receipts (100 MB) per export; narrow the filters for the rest. End-to-end encrypted receipts are not included.
+
+### Unusual amount check
+
+If an amount is at least ten times what you usually spend in that category, the app asks "Did you mean 12.50?" once when you save. Use the suggestion or keep what you typed. Turn it off in Settings → Data.
 `,
   },
   {

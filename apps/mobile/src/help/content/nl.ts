@@ -616,6 +616,10 @@ Open een uitgave en tik op het pictogram **Herhalen** om een kopie met de datum 
 ## Bonnetjes exporteren als ZIP
 
 Stel in het scherm **Bonnetjes** je filters in (periode, winkel, categorie, bedrag) en tik op **ZIP exporteren**. Je krijgt één bestand met de afbeeldingen en pdf's van de bonnetjes plus een \`index.csv\` met datum, winkel, bedrag, categorie en bestandsnaam, handig voor je boekhouder of een terugbetaling. Maximaal 100 bonnetjes (100 MB) per export; verfijn de filters voor de rest. End-to-end versleutelde bonnetjes worden niet meegenomen.
+
+### Controle op ongebruikelijke bedragen
+
+Is een bedrag minstens tien keer zo hoog als gebruikelijk in die categorie, dan vraagt de app één keer bij opslaan: “Bedoelde je 12.50?”. Gebruik de suggestie of behoud je invoer. Uitzetten kan in Instellingen → Gegevens.
 `,
   },
   {

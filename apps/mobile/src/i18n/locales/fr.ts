@@ -910,6 +910,14 @@ export default {
     invalid: 'Calcul non valide',
     divideByZero: 'Division par zéro impossible',
   },
+  unusualAmount: {
+    title: 'Vouliez-vous dire {{amount}} ?',
+    message: 'Vous avez saisi {{amount}}, mais le montant habituel de cette catégorie est d’environ {{median}}.',
+    use: 'Utiliser {{amount}}',
+    keep: 'Garder la saisie',
+    settingTitle: 'Confirmer les montants inhabituels',
+    settingDesc: 'Demander avant d’enregistrer une dépense très supérieure à l’habitude de sa catégorie',
+  },
   validation: {
     fillAllFields: 'Veuillez remplir tous les champs',
     invalidEmail: 'Veuillez entrer une adresse e-mail valide',

@@ -1,3 +1,4 @@
+import { useUnusualAmountSettingsStore } from '@/stores/unusualAmountSettingsStore';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
@@ -114,6 +115,8 @@ export function DataSettings() {
   const isBusinessTier = useSubscriptionStore((s) => s.isBusiness());
   const captureEnabled = useLocationSettingsStore((s) => s.captureEnabled);
   const setCaptureEnabled = useLocationSettingsStore((s) => s.setCaptureEnabled);
+  const unusualConfirm = useUnusualAmountSettingsStore((s) => s.enabled);
+  const setUnusualConfirm = useUnusualAmountSettingsStore((s) => s.setEnabled);
   const autoCheckEnabled = useShoppingListAutoCheckStore((s) => s.enabled);
   const setAutoCheckEnabled = useShoppingListAutoCheckStore((s) => s.setEnabled);
   const contributeCommunityPrices = useAuthStore((s) => s.user?.contributeCommunityPrices ?? false);
@@ -336,6 +339,23 @@ export function DataSettings() {
             </View>
             <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
           </TouchableOpacity>
+        </View>
+      </View>
+
+      {/* Unusual amount confirm */}
+      <View style={styles.section}>
+        <View style={styles.card}>
+          <View style={styles.fieldRow}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.fieldLabel}>{t('unusualAmount.settingTitle')}</Text>
+              <Text style={styles.fieldDesc}>{t('unusualAmount.settingDesc')}</Text>
+            </View>
+            <Switch
+              value={unusualConfirm}
+              onValueChange={setUnusualConfirm}
+              trackColor={{ false: theme.colors.border, true: theme.colors.primary }}
+            />
+          </View>
         </View>
       </View>
 

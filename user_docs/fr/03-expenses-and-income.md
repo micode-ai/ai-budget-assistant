@@ -237,3 +237,7 @@ Ouvrez une dépense et touchez l’icône **Répéter** pour créer une copie da
 ## Exporter les reçus en ZIP
 
 Dans l'écran **Reçus**, réglez les filtres (période, magasin, catégorie, montant) et touchez **Exporter en ZIP**. Vous obtenez un fichier avec les images et PDF des reçus et un `index.csv` (date, magasin, montant, catégorie, nom de fichier), pratique pour votre comptable ou un remboursement. Jusqu'à 100 reçus (100 Mo) par export ; affinez les filtres pour le reste. Les reçus chiffrés de bout en bout ne sont pas inclus.
+
+### Vérification des montants inhabituels
+
+Si un montant est au moins dix fois supérieur à l’habitude de la catégorie, l’app demande une fois à l’enregistrement : « Vouliez-vous dire 12.50 ? ». Utilisez la suggestion ou gardez votre saisie. Désactivable dans Réglages → Données.

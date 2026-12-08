@@ -509,6 +509,7 @@ Newest last within each section.
 - 2026-12-08 · [ABA-936](https://github.com/micode-ai/ai-budget-assistant/issues/976) — overlapping-subscription card: device-side dictionary grouping, per-group MMKV dismissal, no migration; page `features/subscription-manager.md`.
 - 2026-12-08 · [ABA-936](https://github.com/micode-ai/ai-budget-assistant/issues/977) — the Radix releases of 2026-12-07 left `@radix-ui/number` and `@radix-ui/primitive` uninstalled in the lockfile-less admin image and failed `Deploy to VPS` again (ABA-926 class); declared both in `apps/admin/package.json`, verified with a local `Dockerfile.admin` builder build — `admin-dashboard.md`.
 - 2026-12-08 · [ABA-937](https://github.com/micode-ai/ai-budget-assistant/issues/978) — monthly bills checklist: ticks only on name + amount band, category-only is a suggestion; a paid subscription's occurrence is found one cycle back since booking advances `nextRenewalDate`; no table — `features/bills-checklist.md`.
+- 2026-12-08 · [ABA-938](https://github.com/micode-ai/ai-budget-assistant/issues/979) — entry-time typo prompt when an amount is >=10x the category median, local only, toggle in settings; page `features/unusual-amount-confirm.md`.
 
 ## Queries
 

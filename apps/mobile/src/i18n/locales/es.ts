@@ -910,6 +910,14 @@ export default {
     invalid: 'Operación no válida',
     divideByZero: 'No se puede dividir entre cero',
   },
+  unusualAmount: {
+    title: '¿Querías decir {{amount}}?',
+    message: 'Escribiste {{amount}}, pero lo habitual en esta categoría es unos {{median}}.',
+    use: 'Usar {{amount}}',
+    keep: 'Mantener lo escrito',
+    settingTitle: 'Confirmar importes inusuales',
+    settingDesc: 'Preguntar antes de guardar un gasto muy superior al habitual de su categoría',
+  },
   validation: {
     fillAllFields: 'Por favor completa todos los campos',
     invalidEmail: 'Por favor ingresa un correo electrónico válido',

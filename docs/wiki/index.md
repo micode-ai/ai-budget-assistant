@@ -223,6 +223,7 @@ the section you came for — it states what must not break and why. A missing se
 - [expense-bulk-operations](features/expense-bulk-operations.md) — bulk category/tag/delete for expenses and incomes, and the two traps behind every silent no-op
 - [move-expense-between-accounts](features/move-expense-between-accounts.md) — re-homing an expense, what crosses the account boundary and what does not
 - [expense-detail-editing](features/expense-detail-editing.md) — project links, currency relabel, extracting items from a receipt attached later
+- [unusual-amount-confirm](features/unusual-amount-confirm.md) — entry-time "did you mean 12.50?" typo prompt
 - [wallet-balance-history](features/wallet-balance-history.md) — monthly per-currency net change as signed bars, the wallet-local currency toggle
 - [base-currency](features/base-currency.md) — changing `user.currencyCode` on the client, optimistically and through one action
 - [portuguese-locales](features/portuguese-locales.md) — European (`pt`) and Brazilian (`br`) Portuguese: internal vs external codes, never `br` into `Intl`, the chat variant

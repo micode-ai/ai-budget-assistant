@@ -616,6 +616,10 @@ Abra uma despesa e toque no ícone **Repetir** para criar uma cópia com a data 
 ## Exportar recibos em ZIP
 
 Na tela **Recibos**, defina os filtros (período, loja, categoria, valor) e toque em **Exportar ZIP**. Você recebe um arquivo com as imagens e PDFs dos recibos e um \`index.csv\` com data, loja, valor, categoria e nome do arquivo, útil para o contador ou um pedido de reembolso. Até 100 recibos (100 MB) por exportação; restrinja os filtros para o restante. Os recibos com criptografia de ponta a ponta não são incluídos.
+
+### Verificação de valores incomuns
+
+Se um valor for pelo menos dez vezes o habitual da categoria, o app pergunta uma vez ao salvar: “Você quis dizer 12.50?”. Use a sugestão ou mantenha o que digitou. Desative em Ajustes → Dados.
 `,
   },
   {

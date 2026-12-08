@@ -910,6 +910,14 @@ export default {
     invalid: 'Ongeldige som',
     divideByZero: 'Delen door nul is niet mogelijk',
   },
+  unusualAmount: {
+    title: 'Bedoelde je {{amount}}?',
+    message: 'Je typte {{amount}}, maar gebruikelijk in deze categorie is ongeveer {{median}}.',
+    use: '{{amount}} gebruiken',
+    keep: 'Zo laten',
+    settingTitle: 'Ongebruikelijke bedragen bevestigen',
+    settingDesc: 'Vragen voordat een uitgave wordt opgeslagen die ver boven het gebruikelijke voor de categorie ligt',
+  },
   validation: {
     fillAllFields: 'Vul alle velden in',
     invalidEmail: 'Voer een geldig e-mailadres in',

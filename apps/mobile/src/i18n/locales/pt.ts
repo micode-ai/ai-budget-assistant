@@ -907,6 +907,14 @@ export default {
     invalid: 'Cálculo inválido',
     divideByZero: 'Não é possível dividir por zero',
   },
+  unusualAmount: {
+    title: 'Queria dizer {{amount}}?',
+    message: 'Introduziu {{amount}}, mas o habitual nesta categoria é cerca de {{median}}.',
+    use: 'Usar {{amount}}',
+    keep: 'Manter como escrito',
+    settingTitle: 'Confirmar valores invulgares',
+    settingDesc: 'Perguntar antes de guardar uma despesa muito acima do habitual da categoria',
+  },
   validation: {
     fillAllFields: 'Preencha todos os campos',
     invalidEmail: 'Introduza um endereço de e-mail válido',

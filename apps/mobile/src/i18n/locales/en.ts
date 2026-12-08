@@ -913,6 +913,14 @@ export default {
     invalid: 'Not a valid sum',
     divideByZero: 'Cannot divide by zero',
   },
+  unusualAmount: {
+    title: 'Did you mean {{amount}}?',
+    message: 'You typed {{amount}}, but your usual in this category is about {{median}}.',
+    use: 'Use {{amount}}',
+    keep: 'Keep as typed',
+    settingTitle: 'Confirm unusual amounts',
+    settingDesc: 'Ask before saving an expense far above your usual for its category',
+  },
   validation: {
     fillAllFields: 'Please fill in all fields',
     invalidEmail: 'Please enter a valid email address',

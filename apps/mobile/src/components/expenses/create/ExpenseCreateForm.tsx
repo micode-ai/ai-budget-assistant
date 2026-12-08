@@ -17,6 +17,8 @@ import { useTranslation } from 'react-i18next';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { queuePostSaveHints, snapshotHintsAnswer } from '@/features/contextHints/queuePostSaveHints';
 import { useAuthStore } from '@/stores/authStore';
+import { detectUnusualAmount } from '@/features/expenses/unusualAmount';
+import { useUnusualAmountSettingsStore } from '@/stores/unusualAmountSettingsStore';
 import { useAccountStore } from '@/stores/accountStore';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { useTagStore } from '@/stores/tagStore';
@@ -214,8 +216,8 @@ export function ExpenseCreateForm({ initial, onDone }: ExpenseCreateFormProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAccount?.id, isTripAccount]);
 
-  const handleSubmit = async () => {
-    const numericAmount = parseAmountExpression(amount);
+  const handleSubmit = async (opts?: { amountOverride?: number; skipUnusualCheck?: boolean }) => {
+    const numericAmount = opts?.amountOverride ?? parseAmountExpression(amount);
     if (!numericAmount || numericAmount <= 0) {
       trackAction('expense_manual', 'failed');
       showAlert(t('common.error'), t('validation.invalidAmount'));
@@ -237,6 +239,43 @@ export function ExpenseCreateForm({ initial, onDone }: ExpenseCreateFormProps) {
           : t('trip.splitPercentageMismatch'),
       );
       return;
+    }
+
+    // Typo check: one non-blocking prompt per save, purely from rows already on the device.
+    // Skipped for an exact trip split: its shares are absolute amounts summing to the typed
+    // total, so accepting a suggested amount would make the split invalid.
+    const exactTripSplit = isTripAccount && splitType === 'exact';
+    if (!exactTripSplit && !opts?.skipUnusualCheck && useUnusualAmountSettingsStore.getState().enabled) {
+      const unusual = detectUnusualAmount({
+        amount: numericAmount,
+        categoryId: selectedCategory,
+        currencyCode,
+        isDebt: debt.isDebt || isDebtRepayment,
+        isSplit: categorySplit.pendingSplits.length >= 2,
+        history: useExpenseStore.getState().expenses,
+      });
+      if (unusual) {
+        const suggested = unusual.suggestion.toFixed(2);
+        showAlert(
+          t('unusualAmount.title', { amount: suggested }),
+          t('unusualAmount.message', { amount: numericAmount.toFixed(2), median: unusual.median.toFixed(2) }),
+          [
+            {
+              text: t('unusualAmount.use', { amount: suggested }),
+              onPress: () => {
+                setAmount(suggested);
+                void handleSubmit({ amountOverride: unusual.suggestion, skipUnusualCheck: true });
+              },
+            },
+            {
+              text: t('unusualAmount.keep'),
+              style: 'cancel',
+              onPress: () => void handleSubmit({ skipUnusualCheck: true }),
+            },
+          ],
+        );
+        return;
+      }
     }
 
     setIsSubmitting(true);
@@ -582,7 +621,7 @@ export function ExpenseCreateForm({ initial, onDone }: ExpenseCreateFormProps) {
         <View style={styles.footer}>
           <TouchableOpacity
             style={[styles.submitButton, (isSubmitting || isAmountExpressionInvalid(amount)) && styles.submitButtonDisabled]}
-            onPress={handleSubmit}
+            onPress={() => handleSubmit()}
             disabled={isSubmitting || isAmountExpressionInvalid(amount)}
           >
             <Ionicons name="checkmark" size={22} color={theme.colors.textInverse} />

@@ -922,6 +922,14 @@ export default {
     invalid: 'Nieprawidłowe działanie',
     divideByZero: 'Nie można dzielić przez zero',
   },
+  unusualAmount: {
+    title: 'Czy chodziło o {{amount}}?',
+    message: 'Wpisano {{amount}}, a zwykle w tej kategorii wydajesz ok. {{median}}.',
+    use: 'Użyj {{amount}}',
+    keep: 'Zostaw jak wpisano',
+    settingTitle: 'Potwierdzaj nietypowe kwoty',
+    settingDesc: 'Pytaj przed zapisem wydatku znacznie wyższego niż zwykle w kategorii',
+  },
   validation: {
     fillAllFields: 'Proszę wypełnić wszystkie pola',
     invalidEmail: 'Proszę podać prawidłowy adres e-mail',

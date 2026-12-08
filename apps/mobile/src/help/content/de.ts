@@ -616,6 +616,10 @@ Wenn du im Ausland eine Ausgabe erfasst und der Standortzugriff bereits erlaubt 
 ## Belege als ZIP exportieren
 
 Stelle im Bildschirm **Belege** die Filter ein (Zeitraum, Geschäft, Kategorie, Betrag) und tippe auf **ZIP exportieren**. Du erhältst eine Datei mit den Beleg-Bildern und PDFs sowie einer \`index.csv\` mit Datum, Geschäft, Betrag, Kategorie und Dateiname – praktisch für den Steuerberater oder eine Erstattung. Bis zu 100 Belege (100 MB) pro Export; für den Rest die Filter enger setzen. Ende-zu-Ende-verschlüsselte Belege sind nicht enthalten.
+
+### Prüfung ungewöhnlicher Beträge
+
+Ist ein Betrag mindestens zehnmal so hoch wie üblich in dieser Kategorie, fragt die App beim Speichern einmal: „Meintest du 12.50?“. Nimm den Vorschlag oder behalte deine Eingabe. Abschalten unter Einstellungen → Daten.
 `,
   },
   {
