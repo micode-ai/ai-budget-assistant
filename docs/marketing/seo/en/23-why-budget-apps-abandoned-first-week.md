@@ -6,6 +6,9 @@ slug: "why-budget-apps-abandoned-first-week"
 pair: "app-abandonment"
 lang: "en"
 date: "2026-08-25"
+video: "13RwshYd4DM"
+video_title: "Five receipts by hand? Skip the intro. Scan another"
+video_date: "2026-12-09"
 ---
 
 # Why Most Budgeting Apps Get Deleted in the First Week

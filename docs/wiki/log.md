@@ -520,6 +520,7 @@ Newest last within each section.
 - 2026-12-08 · [ABA-946](https://github.com/micode-ai/ai-budget-assistant/issues/986) — recurring rows marked in both lists, `recurringOnly` filter, series banner extracted and shown in the desktop dialog (it had been phone-only); page `features/recurring-expenses.md`.
 - 2026-12-08 · [ABA-947](https://github.com/micode-ai/ai-budget-assistant/issues/987) — the six copied category chip grids on expense/income forms replaced by one `CategoryPickerField` (most-used row + searchable "All…" sheet); new page `features/category-picker.md`.
 - 2026-12-08 · [ABA-948](https://github.com/micode-ai/ai-budget-assistant/issues/988) — H15 "this merchant usually goes to another account — move it?": server detector over writable tier-0 accounts in the user2 hints part, post-save (before H3) and expense-detail hint, action = the existing move, which deliberately never retires the hint. Pages: `features/context-hints.md`, `features/move-expense-between-accounts.md`.
+- 2026-12-09 · [ABA-949](https://github.com/micode-ai/ai-budget-assistant/issues/989) — the batch receipt-scanning film embedded on the PL auto-capture and EN first-week-abandonment articles; one film per article, so a film whose feature article is taken goes to one whose argument it illustrates — `features/marketing-site.md`.
 
 ## Queries
 

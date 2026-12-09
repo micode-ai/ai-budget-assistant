@@ -6,6 +6,9 @@ slug: "automatyczne-zapisywanie-wydatkow"
 pair: "auto-capture"
 lang: "pl"
 date: "2026-08-11"
+video: "9AW3FkmY0tA"
+video_title: "Pięć paragonów ręcznie? Pomiń intro. Skanuj kolejny"
+video_date: "2026-12-09"
 ---
 
 # Automatyczne zapisywanie wydatków: koniec z ręcznym wpisywaniem
