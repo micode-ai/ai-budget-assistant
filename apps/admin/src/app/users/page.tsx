@@ -173,6 +173,11 @@ export default function UsersPage() {
                       <TierBadge
                         tier={(user.subscription?.tier ?? "free") as SubscriptionTier}
                         complimentary={user.isComplimentary}
+                        cancelsAt={
+                          user.subscription?.cancelAtPeriodEnd
+                            ? (user.subscription.currentPeriodEnd ?? user.subscription.trialEnd ?? "")
+                            : null
+                        }
                       />
                     </TableCell>
                     <TableCell>

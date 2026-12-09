@@ -51,7 +51,7 @@ export function makeServices(prismaOverrides: Record<string, any> = {}, adminGat
     get: jest.fn().mockReturnValue(undefined),
   };
 
-  const telegramService: any = { notifyNewSubscription: jest.fn() };
+  const telegramService: any = { notifyNewSubscription: jest.fn(), notifySubscriptionCancellation: jest.fn() };
   const notificationsService: any = { sendToUser: jest.fn().mockReturnValue(Promise.resolve()) };
 
   const subscriptions = new SubscriptionsService(prisma, configService);

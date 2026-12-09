@@ -288,6 +288,8 @@ the section you came for — it states what must not break and why. A missing se
 ### Pricing and revenue
 - [subscription-pricing](features/subscription-pricing.md) — where prices live, displayed vs
   charged, and how to change a live Stripe price
+- [stripe-subscription-lifecycle](features/stripe-subscription-lifecycle.md) — webhooks, cancel-at-period-end
+  vs ended, ops alerts, the admin "Cancels" badge
 - [admin-revenue-metrics](features/admin-revenue-metrics.md) — investor metrics, acquisition, and
   keeping admin-granted tiers out of revenue
 - [upgrade-paywall](features/upgrade-paywall.md) — `TIER_REQUIRED`, the one upgrade sheet, trial limits, the P2002 upsert race

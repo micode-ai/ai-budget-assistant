@@ -145,7 +145,15 @@ export class AdminService {
           appVersion: true,
           appPlatform: true,
           subscription: {
-            select: { tier: true, status: true, aiRequestsUsed: true, stripeSubscriptionId: true },
+            select: {
+              tier: true,
+              status: true,
+              aiRequestsUsed: true,
+              stripeSubscriptionId: true,
+              cancelAtPeriodEnd: true,
+              currentPeriodEnd: true,
+              trialEnd: true,
+            },
           },
           // Expenses this user created (across all their accounts), deleted ones excluded.
           _count: { select: { expenses: { where: { isDeleted: false } } } },
@@ -164,6 +172,11 @@ export class AdminService {
             tier: subscription.tier,
             status: subscription.status,
             aiRequestsUsed: subscription.aiRequestsUsed,
+            // Cancelled in the Stripe portal: still paid until the period ends, then Stripe's
+            // subscription.deleted drops it to free. The UI marks it so it doesn't read as plain Pro.
+            cancelAtPeriodEnd: subscription.cancelAtPeriodEnd,
+            currentPeriodEnd: subscription.currentPeriodEnd,
+            trialEnd: subscription.trialEnd,
           }
         : null,
       isComplimentary: isComplimentarySub(subscription),

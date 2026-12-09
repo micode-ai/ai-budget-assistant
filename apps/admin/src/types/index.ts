@@ -62,6 +62,10 @@ export interface AdminUserListItem {
     tier: SubscriptionTier;
     status: SubscriptionStatus;
     aiRequestsUsed: number;
+    /** Cancelled in the Stripe portal; the tier lasts until `currentPeriodEnd`. */
+    cancelAtPeriodEnd?: boolean;
+    currentPeriodEnd?: string | null;
+    trialEnd?: string | null;
   } | null;
   /** Paid tier granted by an admin with no payment behind it. Excluded from every MRR figure. */
   isComplimentary: boolean;

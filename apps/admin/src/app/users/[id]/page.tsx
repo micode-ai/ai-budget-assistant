@@ -120,9 +120,20 @@ export default function UserDetailPage({ params }: { params: Promise<{ id: strin
               <TierBadge
                 tier={(user.subscription?.tier ?? "free") as SubscriptionTier}
                 complimentary={user.isComplimentary}
+                cancelsAt={
+                  user.subscription?.cancelAtPeriodEnd
+                    ? (user.subscription.currentPeriodEnd ?? user.subscription.trialEnd ?? "")
+                    : null
+                }
               />
               <Badge variant="outline">{user.subscription?.status ?? "none"}</Badge>
             </div>
+            {user.subscription?.cancelAtPeriodEnd && user.subscription.tier !== "free" && (
+              <p className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-700 dark:text-red-400">
+                The user cancelled this subscription in the Stripe portal. The tier stays active until
+                the period end below (no further charge), then drops to Free automatically.
+              </p>
+            )}
             {user.isComplimentary && (
               <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-400">
                 Granted manually — no Stripe subscription behind this tier. This user is excluded

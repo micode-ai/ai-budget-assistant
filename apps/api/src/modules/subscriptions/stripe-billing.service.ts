@@ -2,7 +2,7 @@ import { Injectable, BadRequestException, Logger, Optional, Inject, forwardRef }
 import { ConfigService } from '@nestjs/config';
 import Stripe from 'stripe';
 import { PrismaService } from '../../database/prisma.service';
-import { TelegramService } from '../telegram/telegram.service';
+import { TelegramService, SubscriptionCancellationKind } from '../telegram/telegram.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import * as ni18n from '../notifications/notification-i18n';
 import { AdminGateway } from '../admin/admin.gateway';
@@ -208,10 +208,16 @@ export class StripeBillingService {
     // Capture current state before update (for notification logic)
     const existingSub = await this.prisma.subscription.findUnique({
       where: { userId },
-      select: { tier: true, status: true },
+      select: { tier: true, status: true, cancelAtPeriodEnd: true },
     });
     const previousTier = existingSub?.tier;
     const previousStatus = existingSub?.status;
+    const previousCancelScheduled = existingSub?.cancelAtPeriodEnd === true;
+
+    // A portal cancellation keeps the subscription active/trialing until the period ends; Stripe
+    // marks it with cancel_at_period_end, or (newer portal flows) with a cancel_at timestamp.
+    const cancelScheduled = stripeSub.cancel_at_period_end === true || stripeSub.cancel_at != null;
+    const cancelAt = stripeSub.cancel_at ? new Date(stripeSub.cancel_at * 1000) : periodEnd;
 
     const data = {
       tier,
@@ -221,7 +227,7 @@ export class StripeBillingService {
       stripePriceId: priceId,
       currentPeriodStart: periodStart,
       currentPeriodEnd: periodEnd,
-      cancelAtPeriodEnd: stripeSub.cancel_at_period_end,
+      cancelAtPeriodEnd: cancelScheduled,
       trialStart: stripeSub.trial_start
         ? new Date(stripeSub.trial_start * 1000)
         : null,
@@ -259,6 +265,17 @@ export class StripeBillingService {
       }
     }
 
+    // Ops channel: a paid subscription was cancelled in the portal, or the cancellation undone.
+    if (tier !== 'free' && cancelScheduled !== previousCancelScheduled) {
+      void this.notifyOpsCancellation(
+        userId,
+        cancelScheduled ? 'cancel_scheduled' : 'cancel_reverted',
+        tier,
+        newStatus === 'trialing',
+        cancelAt,
+      );
+    }
+
     // Notify user when trial ends and subscription becomes active
     if (previousStatus === 'trialing' && newStatus === 'active') {
       const tierUpper = tier.toUpperCase();
@@ -279,7 +296,7 @@ export class StripeBillingService {
 
     const existing = await this.prisma.subscription.findUnique({
       where: { userId },
-      select: { tier: true },
+      select: { tier: true, status: true },
     });
 
     await this.prisma.subscription.update({
@@ -295,6 +312,36 @@ export class StripeBillingService {
     });
 
     this.emitTierChange(userId, existing?.tier ?? 'free', 'free');
+
+    if (existing && existing.tier !== 'free') {
+      void this.notifyOpsCancellation(userId, 'ended', existing.tier, existing.status === 'trialing', null);
+    }
+  }
+
+  /** Fire-and-forget ops alert; never throws into the webhook. */
+  private async notifyOpsCancellation(
+    userId: string,
+    kind: SubscriptionCancellationKind,
+    tier: string,
+    trial: boolean,
+    endsAt: Date | null,
+  ): Promise<void> {
+    try {
+      const user = await this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { name: true, email: true },
+      });
+      if (!user) return;
+      this.telegramService.notifySubscriptionCancellation(kind, {
+        userName: user.name,
+        userEmail: user.email,
+        tier,
+        trial,
+        endsAt,
+      });
+    } catch (error) {
+      this.logger.warn(`Failed to send cancellation notification: ${error}`);
+    }
   }
 
   /** Live admin feed. Fire-and-forget: a gateway failure must never affect the webhook response. */

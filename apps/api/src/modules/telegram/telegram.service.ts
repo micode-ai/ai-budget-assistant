@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
+import { escapeHtml } from './helpers/format-telegram';
 
 /**
  * Ops notifier for MiCode. Sends operational alerts (registrations, payments,
@@ -111,4 +112,35 @@ export class TelegramService {
     const text = `💰 <b>New subscription</b>\n\nUser: ${userName}\nEmail: ${userEmail}\nPlan: ${tier.toUpperCase()}`;
     this.sendMessage(text).catch(logFireAndForget(this.logger, 'TelegramService.notifyNewSubscription'));
   }
+
+  /**
+   * A paid subscription is going away (or came back). `cancel_scheduled` — the user cancelled in
+   * the Stripe portal and keeps the tier until `endsAt`; `cancel_reverted` — they undid that;
+   * `ended` — Stripe deleted the subscription and the user is now on free.
+   */
+  notifySubscriptionCancellation(
+    kind: SubscriptionCancellationKind,
+    info: { userName: string; userEmail: string; tier: string; trial: boolean; endsAt?: Date | null },
+  ): void {
+    const heading = {
+      cancel_scheduled: '🚪 <b>Subscription cancelled</b> (ends at period end)',
+      cancel_reverted: '↩️ <b>Cancellation withdrawn</b>',
+      ended: '🔚 <b>Subscription ended</b> — user is on FREE now',
+    }[kind];
+    const lines = [
+      heading,
+      '',
+      `User: ${escapeHtml(info.userName)}`,
+      `Email: ${escapeHtml(info.userEmail)}`,
+      `Plan: ${info.tier.toUpperCase()}${info.trial ? ' (trial)' : ''}`,
+    ];
+    if (kind === 'cancel_scheduled' && info.endsAt) {
+      lines.push(`Keeps access until: ${info.endsAt.toISOString().slice(0, 10)}`);
+    }
+    this.sendMessage(lines.join('\n')).catch(
+      logFireAndForget(this.logger, 'TelegramService.notifySubscriptionCancellation'),
+    );
+  }
 }
+
+export type SubscriptionCancellationKind = 'cancel_scheduled' | 'cancel_reverted' | 'ended';

@@ -14,7 +14,7 @@ The monetisation layer: Stripe-backed subscription plans (Free / Pro / Business)
 ## Key concepts
 - **Tiers** — `free | pro | business` (defined in `shared-types` as `SubscriptionTier`)
 - **Stripe integration** — `STRIPE_SECRET_KEY` env var; API version pinned to `2026-01-28.clover` (must match SDK version in `package-lock.json`)
-- **Webhook** — Stripe posts lifecycle events (checkout completed, subscription updated/cancelled) to `POST /webhooks/stripe` (outside the `/api/v1` prefix); the handler updates the user's `Subscription` row in Postgres
+- **Webhook** — Stripe posts lifecycle events (checkout completed, subscription updated/cancelled) to `POST /webhooks/stripe` (outside the `/api/v1` prefix); the handler updates the user's `Subscription` row in Postgres. A portal cancellation keeps the tier until period end; lifecycle, ops alerts and the admin "Cancels" badge: [stripe-subscription-lifecycle](features/stripe-subscription-lifecycle.md)
 - **Paywall and tier gating** — the API refuses a gated endpoint with a `TIER_REQUIRED` 403; the caller opens the one shared sheet via `useUpgradeStore.getState().show()`. Detail, invariants and the P2002 upsert-race rule: [upgrade-paywall](features/upgrade-paywall.md). Prices: [subscription-pricing](features/subscription-pricing.md)
 - **Admin view** — `/subscriptions` page shows current subscriber counts, tier distribution, and per-user subscription details
 

@@ -71,7 +71,10 @@ describe('AdminService.getUsers — comped flagging and billing filter', () => {
     const res = await new AdminService(prisma, cache, ownership).getUsers({ ...base });
 
     expect(res.data.map((u: any) => u.isComplimentary)).toEqual([false, true, false]);
-    expect(res.data[0].subscription).toEqual({ tier: 'pro', status: 'active', aiRequestsUsed: 3 });
+    expect(res.data[0].subscription).toEqual(
+      expect.objectContaining({ tier: 'pro', status: 'active', aiRequestsUsed: 3 }),
+    );
+    expect(res.data[0].subscription).not.toHaveProperty('stripeSubscriptionId');
     expect(JSON.stringify(res.data)).not.toContain('sub_1');
   });
 });

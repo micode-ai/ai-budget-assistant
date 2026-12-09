@@ -136,6 +136,102 @@ describe('StripeBillingService — handleWebhookEvent', () => {
     });
   });
 
+  describe('ops cancellation alerts', () => {
+    const user = { name: 'Ann', email: 'ann@x' };
+    const flush = () => new Promise((r) => setImmediate(r));
+    const updatedEvent = (sub: Record<string, any>): any => ({
+      type: 'customer.subscription.updated',
+      data: {
+        object: {
+          id: 'sub_1',
+          status: 'trialing',
+          customer: 'cus_1',
+          metadata: { userId: 'u1' },
+          items: { data: [{ price: { id: 'price_1' }, current_period_end: 1767225600 }] },
+          cancel_at_period_end: false,
+          cancel_at: null,
+          ...sub,
+        },
+      },
+    });
+
+    function setup(existing: Record<string, any>) {
+      const r = makeService({
+        subscription: {
+          findUnique: jest.fn().mockResolvedValue(existing),
+          upsert: jest.fn().mockResolvedValue({}),
+          update: jest.fn().mockResolvedValue({}),
+        },
+        user: { findUnique: jest.fn().mockResolvedValue(user) },
+      });
+      r.telegramService.notifySubscriptionCancellation = jest.fn();
+      (r.service as any).resolveTierFromPrice = jest.fn().mockResolvedValue('pro');
+      return r;
+    }
+
+    it('alerts and stores the flag when a paid subscription is cancelled at period end', async () => {
+      const { service, telegramService, prisma } = setup({ tier: 'pro', status: 'trialing', cancelAtPeriodEnd: false });
+      await service.handleWebhookEvent(updatedEvent({ cancel_at_period_end: true }));
+      await flush();
+      expect(prisma.subscription.upsert.mock.calls[0][0].update.cancelAtPeriodEnd).toBe(true);
+      expect(telegramService.notifySubscriptionCancellation).toHaveBeenCalledWith(
+        'cancel_scheduled',
+        expect.objectContaining({ userEmail: 'ann@x', tier: 'pro', trial: true, endsAt: new Date(1767225600 * 1000) }),
+      );
+    });
+
+    it('treats a cancel_at timestamp as a scheduled cancellation', async () => {
+      const { service, telegramService, prisma } = setup({ tier: 'pro', status: 'active', cancelAtPeriodEnd: false });
+      await service.handleWebhookEvent(updatedEvent({ status: 'active', cancel_at: 1767000000 }));
+      await flush();
+      expect(prisma.subscription.upsert.mock.calls[0][0].update.cancelAtPeriodEnd).toBe(true);
+      expect(telegramService.notifySubscriptionCancellation).toHaveBeenCalledWith(
+        'cancel_scheduled',
+        expect.objectContaining({ trial: false, endsAt: new Date(1767000000 * 1000) }),
+      );
+    });
+
+    it('does not repeat the alert on later updates of an already-cancelled subscription', async () => {
+      const { service, telegramService } = setup({ tier: 'pro', status: 'trialing', cancelAtPeriodEnd: true });
+      await service.handleWebhookEvent(updatedEvent({ cancel_at_period_end: true }));
+      await flush();
+      expect(telegramService.notifySubscriptionCancellation).not.toHaveBeenCalled();
+    });
+
+    it('alerts when the cancellation is withdrawn', async () => {
+      const { service, telegramService } = setup({ tier: 'pro', status: 'active', cancelAtPeriodEnd: true });
+      await service.handleWebhookEvent(updatedEvent({ status: 'active' }));
+      await flush();
+      expect(telegramService.notifySubscriptionCancellation).toHaveBeenCalledWith(
+        'cancel_reverted',
+        expect.anything(),
+      );
+    });
+
+    it('alerts when a paid subscription is deleted', async () => {
+      const { service, telegramService } = setup({ tier: 'business', status: 'active' });
+      await service.handleWebhookEvent({
+        type: 'customer.subscription.deleted',
+        data: { object: { id: 'sub_1', metadata: { userId: 'u1' } } },
+      } as any);
+      await flush();
+      expect(telegramService.notifySubscriptionCancellation).toHaveBeenCalledWith(
+        'ended',
+        expect.objectContaining({ tier: 'business', trial: false }),
+      );
+    });
+
+    it('stays silent when a free row is deleted', async () => {
+      const { service, telegramService } = setup({ tier: 'free', status: 'canceled' });
+      await service.handleWebhookEvent({
+        type: 'customer.subscription.deleted',
+        data: { object: { id: 'sub_1', metadata: { userId: 'u1' } } },
+      } as any);
+      await flush();
+      expect(telegramService.notifySubscriptionCancellation).not.toHaveBeenCalled();
+    });
+  });
+
   it('does not throw for unhandled event types (graceful no-op)', async () => {
     const { service } = makeService();
     const event: any = { type: 'unhandled.event.type', data: { object: {} } };
