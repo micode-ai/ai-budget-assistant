@@ -7,7 +7,7 @@ import {
   totalsByMember,
 } from '../chart-aggregation.util';
 import { addDays, mondayOf } from '../chart-period.util';
-import type { AdhocGroupBy, AdhocLoaded, AdhocSlice } from './adhoc-chart.types';
+import type { AdhocGroupBy, AdhocLoaded, AdhocOtherBreakdown, AdhocSlice } from './adhoc-chart.types';
 
 export interface AdhocAggregateInput {
   loaded: AdhocLoaded;
@@ -46,12 +46,17 @@ export interface AdhocAggregate {
   noMerchantAmount: number;
   /** `item` only: refunds exist in the window and were not netted (a refund cannot be traced to a line). */
   refundsNotNetted: boolean;
+  /** Pie groupings with an "Other" slice: what was folded into it (see `AdhocOtherBreakdown`). */
+  other?: AdhocOtherBreakdown;
 }
 
-type NameRows = { rows: AdhocSlice[]; total: number; noMerchantAmount: number };
+type PieRows = { rows: AdhocSlice[]; total: number; other?: AdhocOtherBreakdown };
+type NameRows = PieRows & { noMerchantAmount: number };
 
 const MAX_SLICES = 6;
 const MIN_SLICE_SHARE = 0.02;
+/** Folded rows listed by name in `other.rows`; the rest are summed into `moreCount`/`moreAmount`. */
+export const OTHER_ROWS_CAP = 30;
 const round2 = (n: number): number => Math.round(n * 100) / 100;
 const EMPTY = (groupBy: AdhocGroupBy): AdhocAggregate => ({
   rows: [],
@@ -90,7 +95,7 @@ function pieRows(
   totals: Map<string | null, number>,
   name: (key: string | null) => string,
   otherLabel: string
-): { rows: AdhocSlice[]; total: number } {
+): PieRows {
   const total = Math.max(0, round2([...totals.values()].reduce((s, v) => s + v, 0)));
   const positive = [...totals.entries()].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
   const drawn = positive.reduce((s, [, v]) => s + v, 0);
@@ -100,11 +105,27 @@ function pieRows(
   // Never a lone "Other": the top slice is always drawn, even under 2%.
   const kept = big.length ? big : positive.slice(0, 1);
   const keptKeys = new Set(kept.map(([k]) => k));
-  const other = positive.filter(([k]) => !keptKeys.has(k)).reduce((s, [, v]) => s + v, 0);
+  const folded = positive.filter(([k]) => !keptKeys.has(k));
+  const other = folded.reduce((s, [, v]) => s + v, 0);
   const slices = kept.map(([k, v]) => ({ label: name(k), amount: round2(v) }));
   if (other > 0) slices.push({ label: otherLabel, amount: round2(other) });
   const pct = percentages(slices.map((s) => s.amount));
-  return { rows: slices.map((s, i) => ({ ...s, pct: pct[i] })), total };
+  const rows = slices.map((s, i) => ({ ...s, pct: pct[i] }));
+  if (other <= 0) return { rows, total };
+  // What "Other" holds, so a follow-up question about that slice can be answered (it is a bucket,
+  // not a category of the account).
+  const listed = folded.slice(0, OTHER_ROWS_CAP);
+  const rest = folded.slice(OTHER_ROWS_CAP);
+  return {
+    rows,
+    total,
+    other: {
+      label: otherLabel,
+      rows: listed.map(([k, v]) => ({ label: name(k), amount: round2(v) })),
+      moreCount: rest.length,
+      moreAmount: round2(rest.reduce((s, [, v]) => s + v, 0)),
+    },
+  };
 }
 
 function categoryTotals(
@@ -148,6 +169,7 @@ function nameRows(input: AdhocAggregateInput, groupBy: AdhocGroupBy): NameRows {
       rows: pie.rows,
       total: round2(pie.rows.reduce((s, r) => s + r.amount, 0)),
       noMerchantAmount,
+      ...(pie.other ? { other: pie.other } : {}),
     };
   }
   const keyOf = groupBy === 'category' ? rollUp(input.parentOf) : (id: string) => id;
@@ -188,7 +210,7 @@ function timeRows(
  * frequent (trimmed) spelling, ties to the first seen. A null or blank label is the unnamed row.
  * Refunds are not netted (they cannot be traced to a line).
  */
-function itemRows(input: AdhocAggregateInput): { rows: AdhocSlice[]; total: number } {
+function itemRows(input: AdhocAggregateInput): PieRows {
   const totals = new Map<string | null, number>();
   const spellings = new Map<string, Map<string, number>>();
   for (const u of input.loaded.units) {

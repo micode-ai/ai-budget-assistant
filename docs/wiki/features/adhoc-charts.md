@@ -201,12 +201,23 @@ as a separate message, DM only. The app ignores `alternatives` (the model's sent
 - **A bot alternative button is bound to its user and account** (`cha` id in Redis, 24 h); never
   trust the callback payload for anything but the id.
 - **`draw_chart` is a READ tool**: no confirmation card; in bots the narration carries no figure.
+- **What a chart showed stays in the history as a `system` row (ABA-950).** The narration states no
+  figures and the tool result is not stored, so a follow-up about a slice ("what is in Other?") had
+  nothing to go on: the "Other" label is a localized word that can equal a real category's name, and
+  the model looked that category up instead. After a successful `draw_chart`, `handleReadAction`
+  stores `drawChartHistoryNote(result)` (every slice with its amount; for a pie with an "Other" slice,
+  what it holds — `AdhocSeries.other`, up to `OTHER_ROWS_CAP` rows by name plus a remainder — and that
+  it is NOT a category) as a `system` ChatMessage before the assistant reply. System rows reach the
+  model through the history and never the client (`chat-conversation.service.ts` returns only
+  user/assistant). Do not drop the folded rows in `pieRows` again.
 - Never import a runtime value from `@budget/shared-types` into the API (deploy guard).
 
 ## Known gaps
 - The `tag` / `project` groupBy is designed but not built; `normalizeSpec` rejects any other `groupBy`.
 - Comparisons (two subjects or two periods in one chart) are out of scope — a separate task.
-- The chart card is not persisted in chat history; after a reload only the text remains.
+- The chart card is not persisted in chat history; after a reload only the text remains (the model
+  keeps the `system` note, the user sees the text only).
+- The `member` grouping folds through `topWithOther` and has no `other` breakdown yet.
 - A free user may be asked to clarify between two projects and then be refused (the free tier has
   no project subject).
 - Non-English chart labels were not reviewed by native speakers.
@@ -216,6 +227,7 @@ as a separate message, DM only. The app ignores `alternatives` (the model's sent
 ## History
 Design: `docs/superpowers/specs/2026-12-01-adhoc-chat-charts-design.md`; issue [ABA-882](https://github.com/micode-ai/ai-budget-assistant/issues/922). Topic words mapped to categories semantically: [ABA-883](https://github.com/micode-ai/ai-budget-assistant/issues/923). Phase 2 (item / weekday / member groupings, bot alternative buttons): [ABA-884](https://github.com/micode-ai/ai-budget-assistant/issues/924).
 Phase 2 (item, weekday, member, bot alternatives): see the spec's Phases section.
+Chart contents kept in the history for follow-up questions: [ABA-950](https://github.com/micode-ai/ai-budget-assistant/issues/990).
 Related: [bot-charts](bot-charts.md), [chat-architecture](chat-architecture.md),
 [chat-spending-questions](chat-spending-questions.md),
 [display-currency-conversion](display-currency-conversion.md).

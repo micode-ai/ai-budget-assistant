@@ -9,6 +9,7 @@ import {
   AiChartToolsService,
   CHART_PERIODS,
   CHART_TYPES,
+  drawChartHistoryNote,
   drawChartNarration,
 } from './ai-chart-tools.service';
 import { AI_TOOL_DEFINITIONS, AI_WRITE_ACTION_TYPES } from './ai-tool-schemas';
@@ -329,5 +330,61 @@ describe('drawChartNarration', () => {
     expect(n.chartDrawn).toBe(false);
     expect(String(n.reason)).toMatch(/Pro/);
     expect(n).not.toHaveProperty('total');
+  });
+});
+
+describe('drawChartHistoryNote', () => {
+  const withOther: AdhocSeries = {
+    ...SERIES,
+    rows: [
+      { label: 'Orlen', amount: 1000, pct: 81 },
+      { label: 'Inne', amount: 234.5, pct: 19 },
+    ],
+    other: {
+      label: 'Inne',
+      rows: [
+        { label: 'BP', amount: 200 },
+        { label: 'Shell', amount: 34.5 },
+      ],
+      moreCount: 0,
+      moreAmount: 0,
+    },
+  };
+
+  it('lists every slice with its amount, the subject, period and total', () => {
+    const note = drawChartHistoryNote({ actionType: 'draw_chart', success: true, data: { series: withOther } })!;
+    expect(note).toContain('«Car»');
+    expect(note).toContain('2026-11-01..2026-11-30');
+    expect(note).toContain('total 1234.50 PLN');
+    expect(note).toContain('Orlen 1000.00; Inne 234.50');
+  });
+
+  it('says what the "Other" slice holds and that it is not a category', () => {
+    const note = drawChartHistoryNote({ actionType: 'draw_chart', success: true, data: { series: withOther } })!;
+    expect(note).toContain('«Inne» is the chart\'s catch-all slice');
+    expect(note).toContain('NOT a category');
+    expect(note).toContain('BP 200.00; Shell 34.50');
+    expect(note).not.toContain('more totalling');
+  });
+
+  it('names the remainder past the listed rows', () => {
+    const s = { ...withOther, other: { ...withOther.other!, moreCount: 12, moreAmount: 40 } };
+    const note = drawChartHistoryNote({ actionType: 'draw_chart', success: true, data: { series: s } })!;
+    expect(note).toContain('and 12 more totalling 40.00');
+  });
+
+  it('no "Other" paragraph without an Other slice', () => {
+    const note = drawChartHistoryNote({ actionType: 'draw_chart', success: true, data: { series: SERIES } })!;
+    expect(note).not.toContain('catch-all');
+  });
+
+  it('nothing for a failure, a clarification or an empty series', () => {
+    expect(drawChartHistoryNote({ actionType: 'draw_chart', success: false, data: { refusal: 'no_data' } })).toBeNull();
+    expect(
+      drawChartHistoryNote({ actionType: 'draw_chart', success: true, data: { needsClarification: true, names: ['A'] } })
+    ).toBeNull();
+    expect(
+      drawChartHistoryNote({ actionType: 'draw_chart', success: true, data: { series: { ...SERIES, rows: [] } } })
+    ).toBeNull();
   });
 });

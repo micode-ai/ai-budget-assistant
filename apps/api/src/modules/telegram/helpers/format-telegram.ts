@@ -1,3 +1,5 @@
+import { markdownTablesToLists } from '../../../common/utils/markdown-tables';
+
 /**
  * Escapes HTML special characters for Telegram HTML parse mode.
  */
@@ -13,7 +15,8 @@ export function escapeHtml(text: string): string {
  * Supports: **bold**, *italic*, `code`, ```code blocks```, headers (## → bold)
  */
 export function markdownToTelegramHtml(md: string): string {
-  let html = escapeHtml(md);
+  // No table syntax in Telegram: tables become lists first.
+  let html = escapeHtml(markdownTablesToLists(md));
 
   // Code blocks (``` ... ```)
   html = html.replace(/```[\s\S]*?```/g, (match) => {

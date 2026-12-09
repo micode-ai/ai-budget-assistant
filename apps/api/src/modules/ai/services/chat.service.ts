@@ -20,7 +20,7 @@ import { SemanticExpenseFilterService } from '../semantic-filter/semantic-expens
 import { logCacheUsage } from '../utils/log-cache-usage';
 import type { ChatActionType, ChatAttachment } from '@budget/shared-types';
 import { withFinancialMonthDefault } from '../utils/financial-month-args';
-import { drawChartNarration } from './ai-chart-tools.service';
+import { drawChartHistoryNote, drawChartNarration } from './ai-chart-tools.service';
 
 interface ChatMessageRecord {
   role: string;
@@ -477,6 +477,16 @@ export class ChatService {
 
     const summaryText = followUpResponse.choices[0]?.message?.content || 'Here are your results.';
     const tokensUsed = followUpResponse.usage?.total_tokens || 0;
+
+    // draw_chart: what the image showed (every slice, and what "Other" holds) stays in the history as
+    // a system row — the narration states no figures, so without it a follow-up about a slice has
+    // nothing to go on. System rows reach the model only, never the client.
+    const chartNote = actionType === 'draw_chart' ? drawChartHistoryNote(result) : null;
+    if (chartNote) {
+      await this.prisma.chatMessage.create({
+        data: { conversationId: conversation.id, role: 'system', content: chartNote, mentionedUserIds: [] },
+      });
+    }
 
     const assistantMsg = await this.prisma.chatMessage.create({
       data: {

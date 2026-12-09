@@ -1,3 +1,5 @@
+import { markdownTablesToLists } from '../../../common/utils/markdown-tables';
+
 /**
  * Convert Markdown produced by ChatService into WhatsApp-flavored text.
  *
@@ -10,7 +12,8 @@ const BOLD_OPEN = 'BO';
 const BOLD_CLOSE = 'BC';
 
 export function markdownToWhatsApp(markdown: string): string {
-  let out = markdown;
+  // No table syntax in WhatsApp: tables become lists first.
+  let out = markdownTablesToLists(markdown);
   // 1) Stash **bold**
   out = out.replace(/\*\*(.+?)\*\*/g, `${BOLD_OPEN}$1${BOLD_CLOSE}`);
   // 2) *italic* -> _italic_

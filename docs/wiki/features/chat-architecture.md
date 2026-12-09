@@ -227,6 +227,14 @@ show how to log the first expense by just writing it. The flag is optional and o
 
 ## Invariants
 
+- **`system` ChatMessage rows are model-only context.** Only `draw_chart` writes one (the chart's
+  slices, ABA-950 — see [adhoc-charts](adhoc-charts.md)); the history builder passes it to the model,
+  `chat-conversation.service.ts` never returns it to a client. A new kind of stored context follows
+  the same rule rather than hiding text inside an assistant reply.
+- **Bot replies never carry a Markdown table.** The prompt allows tables (the app renders them);
+  Telegram, WhatsApp and Slack have no table syntax, so `markdownToTelegramHtml`, `markdownToWhatsApp`
+  and `markdownToSlack` all run `common/utils/markdown-tables.ts` first (header line + one
+  `• a · b · c` per row). A new bot formatter must do the same (ABA-950).
 - **A write only ever executes from `confirmAction`**, never on the turn that proposed it. The
   exceptions are named and few — the two shopping-list tools — and each has its own branch BEFORE
   the `isWriteAction` check; a new immediate write must do the same, or it falls through to the

@@ -311,6 +311,11 @@ export interface AdhocSeries {
   startDate: string;
   endDate: string;
   alternatives: { kind: AdhocResolvedKind; name: string }[];
+  /**
+   * Pie groupings with an "Other" slice: the rows it sums, largest first (at most 30 by name, the
+   * remainder as `moreCount`/`moreAmount`). Absent when there is no "Other" slice.
+   */
+  other?: { label: string; rows: { label: string; amount: number }[]; moreCount: number; moreAmount: number };
 }
 
 export type AdhocOutcome =

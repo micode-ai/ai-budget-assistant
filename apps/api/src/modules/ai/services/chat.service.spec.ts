@@ -247,6 +247,24 @@ describe('ChatService', () => {
       expect(n).toMatchObject({ total: 980, currency: 'PLN' });
       expect(n).not.toHaveProperty('rows');
     });
+
+    it('stores what the chart showed as a system row, before the assistant reply', async () => {
+      setup();
+      await service.chat('owner-1', 'chart my car project', 'conv-1', 'acc-1', 'Mine', 'owner', 'Alice', [], false, { supportsChartAttachments: true });
+      const roles = deps.prisma.chatMessage.create.mock.calls.map((c: any) => c[0].data.role);
+      expect(roles).toEqual(['user', 'system', 'assistant']);
+      const note = deps.prisma.chatMessage.create.mock.calls[1][0].data.content;
+      expect(note).toContain('[Chart context]');
+      expect(note).toContain('Nov 980.00');
+    });
+
+    it('a failed chart leaves no system row', async () => {
+      setup();
+      deps.aiTools.executeWithCache = jest.fn().mockResolvedValue({ actionType: 'draw_chart', success: false, data: { refusal: 'no_data' } });
+      await service.chat('owner-1', 'chart my car project', 'conv-1', 'acc-1', 'Mine', 'owner', 'Alice', []);
+      const roles = deps.prisma.chatMessage.create.mock.calls.map((c: any) => c[0].data.role);
+      expect(roles).toEqual(['user', 'assistant']);
+    });
   });
 
   describe('check_affordability (read action, no confirmation)', () => {

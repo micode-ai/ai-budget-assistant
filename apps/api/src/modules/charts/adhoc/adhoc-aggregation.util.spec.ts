@@ -211,6 +211,40 @@ describe('aggregateAdhoc', () => {
     expect(r.rows.reduce((s, x) => s + x.pct, 0)).toBe(100);
   });
 
+  it('other: lists the folded rows, largest first, with their amounts', () => {
+    const ids = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'];
+    const l = loaded(ids.map((id, i) => unit({ amount: 100 - i * 5, categoryId: id })));
+    const r = aggregateAdhoc(input(l, { groupBy: 'subcategory' }));
+    expect(r.other).toEqual({
+      label: 'Other',
+      rows: [
+        { label: 'c7', amount: 70 },
+        { label: 'c8', amount: 65 },
+      ],
+      moreCount: 0,
+      moreAmount: 0,
+    });
+  });
+
+  it('other: absent when nothing was folded', () => {
+    const l = loaded([unit({ amount: 60, categoryId: 'c1' }), unit({ amount: 40, categoryId: 'c2' })]);
+    expect(aggregateAdhoc(input(l, { groupBy: 'subcategory' })).other).toBeUndefined();
+  });
+
+  it('other: item grouping caps the listed rows at 30 and sums the rest', () => {
+    // 6 big lines, then 40 small ones of 1 each (all under 2% of the total).
+    const lines = [
+      ...Array.from({ length: 6 }, (_, i) => ({ label: `big${i}`, amount: 1000 })),
+      ...Array.from({ length: 40 }, (_, i) => ({ label: `small${i}`, amount: 1 })),
+    ];
+    const l = loaded([unit({ amount: 6040, lines })]);
+    const r = aggregateAdhoc(input(l, { groupBy: 'item' }));
+    expect(r.rows[r.rows.length - 1]).toMatchObject({ label: 'Other', amount: 40 });
+    expect(r.other?.rows).toHaveLength(30);
+    expect(r.other?.moreCount).toBe(10);
+    expect(r.other?.moreAmount).toBe(10);
+  });
+
   it('a 1.5% slice folds into Other', () => {
     const l = loaded([
       unit({ amount: 60, categoryId: 'c1' }),

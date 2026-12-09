@@ -226,3 +226,43 @@ export function drawChartNarration(
       refundNote,
   };
 }
+
+const fmtAmount = (n: number): string => n.toFixed(2);
+
+/**
+ * The conversation-history note a successful `draw_chart` leaves behind, stored as a `system`
+ * ChatMessage (never sent to the client). Without it the next turn sees only the narration ("the
+ * chart is below") and has no idea what the image showed: asked "what is in Inne?" — "Inne" being
+ * the Polish "Other" slice — the model looked up an account CATEGORY named "Inne" and answered with
+ * a total ten times the chart's. The note lists every slice and what the "Other" slice holds, and
+ * says that the "Other" slice is not a category. `null` when nothing was drawn.
+ */
+export function drawChartHistoryNote(result: ChatActionResult): string | null {
+  const s = (result.data as { series?: AdhocSeries } | undefined)?.series;
+  if (!result.success || !s || s.rows.length === 0) return null;
+  const cur = s.currency;
+  const subject = s.subjectLabel
+    ? `${s.subjectKind ?? 'subject'} «${s.subjectLabel}»`
+    : `all ${s.measure === 'income' ? 'income' : 'spending'}`;
+  const slices = s.rows
+    .filter((r) => !r.future)
+    .map((r) => `${r.label} ${fmtAmount(r.amount)}`)
+    .join('; ');
+  const lines = [
+    `[Chart context] The chart just shown to the user ("${s.title}"): ${s.measure}, ${subject}, ` +
+      `grouped by ${s.appliedGroupBy}, ${s.startDate}..${s.endDate}, total ${fmtAmount(s.total)} ${cur}. ` +
+      `Slices (${cur}): ${slices}.`,
+  ];
+  const o = s.other;
+  if (o && o.rows.length > 0) {
+    const more = o.moreCount > 0 ? `; and ${o.moreCount} more totalling ${fmtAmount(o.moreAmount)}` : '';
+    lines.push(
+      `«${o.label}» is the chart's catch-all slice for the smaller rows of this chart — it is NOT a ` +
+        `category of the account. It holds (${cur}): ` +
+        o.rows.map((r) => `${r.label} ${fmtAmount(r.amount)}`).join('; ') +
+        `${more}. If the user asks what is in «${o.label}» (or "other"), answer from this list; ` +
+        `do not look up a category with that name.`
+    );
+  }
+  return lines.join('\n');
+}

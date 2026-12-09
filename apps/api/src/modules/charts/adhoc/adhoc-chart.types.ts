@@ -41,6 +41,17 @@ export interface AdhocSlice {
   future?: boolean;
 }
 
+/**
+ * A pie's "Other" slice, unfolded: the rows it sums, largest first, at most `OTHER_ROWS_CAP` by
+ * name and the remainder as `moreCount`/`moreAmount`. Absent when the chart has no "Other" slice.
+ */
+export interface AdhocOtherBreakdown {
+  label: string;
+  rows: { label: string; amount: number }[];
+  moreCount: number;
+  moreAmount: number;
+}
+
 export type ResolvedKind = 'project' | 'category' | 'tag' | 'merchant' | 'text';
 
 export interface AdhocSeries {
@@ -68,6 +79,8 @@ export interface AdhocSeries {
   startDate: string;
   endDate: string;
   alternatives: { kind: ResolvedKind; name: string }[];
+  /** Pie groupings with an "Other" slice: what it holds. */
+  other?: AdhocOtherBreakdown;
 }
 
 export type AdhocOutcome =

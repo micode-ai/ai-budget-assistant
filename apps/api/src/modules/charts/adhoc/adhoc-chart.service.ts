@@ -399,6 +399,7 @@ export class AdhocChartService {
       startDate: window.from,
       endDate: window.to,
       alternatives: named && 'alternatives' in named ? named.alternatives : [],
+      ...(agg.other ? { other: agg.other } : {}),
     };
     await this.cache.set(prep.key, JSON.stringify(series), CACHE_TTL_SEC);
     return { ok: true, series };

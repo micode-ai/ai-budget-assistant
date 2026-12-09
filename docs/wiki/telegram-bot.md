@@ -30,6 +30,7 @@ A Telegraf-based Telegram bot embedded in the NestJS API (`modules/telegram/`) t
 ## Invariants
 - **No module-level `Map` for mid-flow state.** It was wiped on every deploy restart, orphaning any in-flight confirmation or receipt scan (tech-debt `telegram-handlers-in-memory-state`, closed). New flow state goes into `CacheService` with a TTL.
 - **Write a mutated cached object back.** With a `Map`, `handleDateInput` mutating the pending receipt's `date` persisted for free by reference; a Redis read is a fresh deserialized copy, so the handler must `cache.set` it again or the edit silently reverts on the next read. The same applies to every handler that edits a cached object.
+- **Markdown tables become lists** before the HTML conversion (`markdownTablesToLists`, ABA-950): Telegram has no table syntax. See [chat-architecture](features/chat-architecture.md).
 - **A new string shared by two or more bots goes in `common/bot-i18n/shared-messages.ts`**, not into this bot's `helpers/i18n.ts`.
 
 - **The webhook always carries a secret.** In webhook mode the bot registers `TELEGRAM_WEBHOOK_SECRET`, or a random per-process secret when it is unset, as Telegram's `secret_token`; `verifyWebhookSecret` compares it timing-safely and rejects everything in long-polling mode, where Telegram never calls the endpoint. Before ABA-626 an unset secret made the public webhook accept forged updates.
