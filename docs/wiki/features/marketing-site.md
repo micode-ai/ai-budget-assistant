@@ -324,6 +324,29 @@ life-situation articles (2000 zł a month, a family budget with children) get 2.
 4–6. New PL topics should be of the second kind. The ABA-739 bank-title rewrite (2026-11-09) is
 still to be re-measured from the new query table.
 
+**The ABA-739 retitle, re-measured, and the 2026-11-28 step (2026-12-09 query).** The PL
+bank-statement pages went from ~43 impressions a day (10-12..11-08, CTR 0.50%, position 8.4) to
+~430 a day after the 11-09 retitle (11-10..11-27, CTR 0.68%, position 7.7). On 2026-11-28 the site
+total halved in one day (≈1150 → ≈550/day). This happened in every language at once, with
+position per page unchanged, so it was not a ranking loss. PKO and Millennium fell ~90% and
+Erste recovered by 11-30. Nothing on the site changed: no `noindex` in the committed pages,
+robots/canonical fine live, all uptime checks green, the PKO page untouched. In the following
+week (11-28..12-06) the bank pages ran at ~175/day with CTR 1.02% and position 6.9, still 4×
+the pre-retitle base. The 12-09 drop alert (-35% site) compares against weeks holding that
+peak. Reading: Google widened the query set the retitled pages were shown for, then pulled part of
+it back. The retitle itself worked (impressions and CTR both up).
+
+The GSC compare (11-20..11-27 vs 11-28..12-06) corrected the first reading. The lost queries are
+the target intent: "jak pobrać wyciąg z (konta) ipko" and "jak pobrać wyciąg z (konta) millennium
+(aplikacja)". They were not taken by another page of ours. These pages sat at ~9–10, the bottom of
+page 1. Where they still appear they show at 10–11, so a two-place slip put them on page 2. The
+per-page average position looks "unchanged" because it only counts the days the page was shown.
+Erste at ~6 survived. The weak spot is the body: PKO, Millennium, Pekao, ING and Alior answer
+their own title's question with "find the export option, we did not verify the button name". Erste,
+mBank and Revolut give sourced click paths, Erste including the mobile-app path. The lever is
+concrete, sourced web + app download steps on those five pages (the ABA-890 browser-sourcing
+method), not another retitle.
+
 **Seasonal pages: read the query before the calendar.** The RU New Year article drew 471 of its
 impressions from one query, "как составить бюджет на рождество" (position 6.6, no clicks), while
 its title promised "how much to save" for New Year and its opening said to start saving in

@@ -540,6 +540,7 @@ Newest last within each section.
 - 2026-11-09 (no issue, query ritual) — why no Play review since August: the rating prompt (1.24.0) asks only on a receipt-scan Done or a Wrapped share, a path ~10 users reached; also `hasAction()` is called without `await`. Pages: `features/store-rating-prompt.md` (Known gaps).
 - 2026-11-09 (no issue, query ritual) — who `not-set` is: Android installs whose Play Install Referrer is `(not set)` — Play's "direct" traffic through a bare Play link (Play Console: 20 direct vs 13 explore in 28 d); best-activating source (22/32), ru/ua-heavy; our two guest pages link to Play untagged. Pages: `features/acquisition-tracking.md` (Known gaps).
 - 2026-11-13 (no issue, query ritual) — the 400 on the first `POST /mcp` after Claude Code's token is protocol-version negotiation, not a bug: the client probes MCP revision 2026-07-28 first, our SDK (up to `2025-11-25`, even in 1.32.2) refuses the header, the client falls back to `initialize`. Pages: `features/mcp-connector.md`.
+- 2026-12-09 (no issue, query ritual) — the 12-09 Search Console drop alert (-35% site) is a one-day step on 2026-11-28 in every language at once with positions unchanged and no site-side cause; the alert's baseline holds the post-ABA-739 peak. ABA-739 re-measured: PL bank pages ~43 → ~430 → ~175 impressions/day, CTR 0.50% → 0.68% → 1.02%. Page `features/marketing-site.md`.
 
 ## Lint passes
 
