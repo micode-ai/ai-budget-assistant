@@ -23,6 +23,13 @@ describe('ImportBankController', () => {
     expect(opts).not.toHaveProperty('useAi');
   });
 
+  // Sentry AI-BUDGET-V: a multipart body with no file part reached
+  // `file.buffer` and crashed with a TypeError 500.
+  it('answers 400, not a TypeError, when no file part was uploaded', () => {
+    expect(() => controller.preview(req, undefined, {} as any)).toThrow('No file uploaded');
+    expect(service.parsePreview).not.toHaveBeenCalled();
+  });
+
   it('records consent on the dedicated endpoint', async () => {
     await expect(controller.aiConsent(req)).resolves.toEqual({ ok: true });
     expect(aiPreview.grantAiConsent).toHaveBeenCalledWith('acc');

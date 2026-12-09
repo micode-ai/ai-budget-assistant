@@ -98,6 +98,11 @@ settings, or — when `importStore.origin === 'onboarding'` — the end of onboa
 
 ## Invariants
 
+**A preview with no file part is a 400, never a 500 (ABA-951).** Both `ImportBankController.preview`
+and `ImportWiseController.preview` check `file?.buffer` first. The client attaches the file through
+`appendFormDataFile`, because a browser `FormData` cannot carry React Native's `{ uri, name, type }`
+descriptor — see [web-data-loading](web-data-loading.md).
+
 **An unknown card currency skips the row, never defaults (ABA-932).** In the PrivatBank parser an
 empty card-currency cell means UAH, but a non-empty value that is neither an ISO code nor a known
 symbol/word form drops the row (counted by the preview's not-imported total): a USD card read as UAH
@@ -278,4 +283,4 @@ Invariants: the sum uses the RAW parsed rows (before FX pairing and dedup), so d
 
 Wise import · ABA-126 (Polish banks) · ABA-116 (Revolut) · ABA-130 (batch history) · ABA-254
 (merchant normalization) · ABA-313 (commit dedup crash) · the service split · ABA-637 (chunked
-commit, repeated rows in one file) · ABA-643 (the post-import report) · [ABA-843](https://github.com/micode-ai/ai-budget-assistant/issues/881) (German banks) · [ABA-902](https://github.com/micode-ai/ai-budget-assistant/issues/942) (own-account transfer pairing) · [ABA-932](https://github.com/micode-ai/ai-budget-assistant/issues/972) (PrivatBank, Windows-1251 detection).
+commit, repeated rows in one file) · ABA-643 (the post-import report) · [ABA-843](https://github.com/micode-ai/ai-budget-assistant/issues/881) (German banks) · [ABA-902](https://github.com/micode-ai/ai-budget-assistant/issues/942) (own-account transfer pairing) · [ABA-932](https://github.com/micode-ai/ai-budget-assistant/issues/972) (PrivatBank, Windows-1251 detection) · [ABA-951](https://github.com/micode-ai/ai-budget-assistant/issues/991) (file uploads from the web build, Sentry AI-BUDGET-V).

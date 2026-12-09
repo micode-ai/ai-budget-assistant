@@ -1,6 +1,6 @@
 import {
   Controller, Post, Get, Delete, Param, Body, UseGuards, Req,
-  UseInterceptors, UploadedFile, Query, HttpCode,
+  UseInterceptors, UploadedFile, Query, HttpCode, BadRequestException,
 } from '@nestjs/common';
 import { ThrottlerGuard, Throttle } from '@nestjs/throttler';
 import { FileInterceptor } from '@nestjs/platform-express';
@@ -29,7 +29,7 @@ export class ImportBankController {
   @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024 } }))
   preview(
     @Req() req: AuthenticatedRequest,
-    @UploadedFile() file: Express.Multer.File,
+    @UploadedFile() file: Express.Multer.File | undefined,
     @Body() body: {
       mapping?: string;
       delimiter?: string;
@@ -49,6 +49,10 @@ export class ImportBankController {
     // ImportBankService.resolveAiConsent / grantAiConsent). The client flow
     // is: preview -> needs_ai_consent -> user accepts -> POST /ai-consent ->
     // re-request preview.
+    // A multipart body with no `file` part (the web client once appended a
+    // plain object, which a browser sends as the string "[object Object]")
+    // must be a 400, not a TypeError 500 (Sentry AI-BUDGET-V).
+    if (!file?.buffer) throw new BadRequestException('No file uploaded');
     return this.service.parsePreview(req.accountId, req.user.id, file.buffer, {
       bankId, mappingId, encoding,
       inlineMapping,

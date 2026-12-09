@@ -117,6 +117,13 @@ not remember, rather than write a key another user could pick up.
 
 **`loadWallet` is one request set per account at a time.** It is called from the session bootstrap, the dashboard and its focus retry; concurrent calls for the same account share one in-flight promise (`_loadWalletOnce` is the body), cleared in `reset()` (ABA-909). On web `hydrateTransactions` loads expenses and incomes in parallel — the sequential rule is a native SQLite-connection rule.
 
+**A file upload goes through `appendFormDataFile`, never `form.append(field, { uri, name, type })`
+(ABA-951).** React Native's `FormData` reads that descriptor; a browser's stringifies it to
+`"[object Object]"` and sends no file part, so multer leaves `file` undefined. On web the helper
+(`src/services/formDataFile.web.ts`) fetches the picker's `blob:` URI and appends a real named
+`Blob`; `formDataFile.native.ts` keeps the descriptor. Bank import preview, Wise preview and the
+request-a-bank attachment were all dead on web until this, and nothing failed on native.
+
 ## The invisible `Failed to fetch` (ABA-522)
 
 The startup failures behind the three bugs above were investigated three times and written up as
@@ -149,5 +156,5 @@ reappears, check this first.**
 ABA-498 (selection lost on refresh) · ABA-506 (failed account list) · ABA-518 (wallet
 reconstruction, budget retry) · ABA-519 (remembered account, categories after a failed fetch) ·
 ABA-520 (module-scope caches) · ABA-522 (proxy rate limit) · ABA-712 (category create collapsed the
-list). The dashboard's own readiness rules
+list) · [ABA-951](https://github.com/micode-ai/ai-budget-assistant/issues/991) (multipart file uploads on web). The dashboard's own readiness rules
 (ABA-521) are on [desktop-dashboard](desktop-dashboard.md).
