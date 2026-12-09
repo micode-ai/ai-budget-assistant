@@ -1144,7 +1144,13 @@ Alior nie daje prostego CSV do wyciągu, dlatego aplikacja ma osobny czytnik tek
 
 ## Jak pobrać wyciąg z Alior Banku?
 
-Zaloguj się do bankowości internetowej Alior na komputerze, otwórz sekcję wyciągów z rachunku, wybierz okres i pobierz wyciąg w formacie PDF. Dokładnej nazwy przycisków nie udało się nam potwierdzić na stronach banku, a serwis bywa zmieniany. Ważne, by był to oryginalny PDF z banku, który zatytułowano „Wyciąg z rachunku bankowego”, a nie zrzut ekranu ani skan.
+Według [strony Alior Banku o bankowości mobilnej](https://www.aliorbank.pl/dodatkowe-informacje/bankowosc-elektroniczna/bankowosc-mobilna.html) (stan na grudzień 2026) w aplikacji Alior Mobile wyciąg z rachunku pobierzesz w **szczegółach rachunku, w zakładce „Wyciąg z rachunku”**. W bankowości internetowej Alior Online otwórz sekcję wyciągów z rachunku i pobierz wyciąg w formacie PDF. Ścieżki do wyciągu w Alior Online bank na swoich stronach nie opisuje, a serwis bywa zmieniany.
+
+Ważne, by był to oryginalny PDF z banku, który zatytułowano „Wyciąg z rachunku bankowego”, a nie zrzut ekranu ani skan.
+
+### Dlaczego nie historia operacji?
+
+Historię zobaczysz w Alior Online w menu **Płatności → Historia transakcji**, z filtrem okresu pod **Pokaż filtry** ([Alior o historii operacji](https://www.aliorbank.pl/dodatkowe-informacje/pomoc/pytania-i-odpowiedzi/jak-sprawdzic-historie-operacji.html)). Bank nie opisuje jednak dla klientów indywidualnych eksportu historii do pliku, a przycisk **Pobierz PDF** w szczegółach przelewu daje tylko potwierdzenie jednej operacji. Dlatego czytnik Alior w aplikacji jest napisany pod miesięczny wyciąg PDF.
 
 ## Jak zaimportować wyciąg PDF krok po kroku?
 
@@ -1286,7 +1292,9 @@ Uczciwie: czytnik ING istnieje w aplikacji, ale nie został jeszcze potwierdzony
 
 ## Jak wyeksportować historię z ING?
 
-Zaloguj się do bankowości internetowej ING na komputerze, otwórz historię transakcji wybranego rachunku, ustaw zakres dat i poszukaj opcji pobrania historii do pliku CSV. Nie weryfikowaliśmy dokładnej nazwy przycisku na stronach banku, a serwis bywa zmieniany, więc wybierz CSV, jeśli bank oferuje kilka formatów.
+Według [listy funkcji Moje ING](https://www.ing.pl/indywidualni/bankowosc-internetowa-mojeing/mozliwosci-i-funkcje) (stan na grudzień 2026) listę transakcji pobierzesz w formacie **CSV** albo PDF, zarówno w bankowości internetowej, jak i w aplikacji Moje ING. Dotyczy to historii pojedynczego produktu (konto osobiste, oszczędnościowe, karta) i **historii zbiorczej** ze wszystkich rachunków naraz. Otwórz historię transakcji, ustaw zakres dat i pobierz listę jako **CSV**, bo dla niego aplikacja ma czytnik ING. Strony banku nie podają dokładnej ścieżki przycisków, a serwis bywa zmieniany.
+
+Miesięczny wyciąg to co innego. [Według ING](https://www.ing.pl/pomoc-i-kontakt/centrum-pomocy-konta/gdzie-moge-znalezc-wyciag-bankowy) link do wyciągów jest w szczegółach konta i karty oraz w Historii, w sekcji **Wyciągi**, w formatach PDF i MT940. Do importu wygodniejsza jest jednak lista transakcji w CSV: wybierasz dowolny zakres dat, a nie pełny miesiąc.
 
 ## Jak zaimportować plik z ING krok po kroku?
 
@@ -1418,7 +1426,17 @@ Czytnik Millennium jest w aplikacji, ale nie został jeszcze sprawdzony na prawd
 
 ## Jak wyeksportować historię z Millennium?
 
-Zaloguj się do bankowości internetowej Millennium na komputerze, otwórz historię rachunku, wybierz zakres dat i poszukaj opcji pobrania historii do pliku CSV. Na [stronie Millenetu dla klientów biznesowych](https://www.bankmillennium.pl/biznes/bankowosc-elektroniczna/bankowosc-internetowa/millenet-dla-klientow-indywidualnych-biznes/mozliwosci) bank opisuje pobranie historii transakcji w formatach PDF, XLS, HTML i CSV, za bieżący i poprzedni rok (stan na grudzień 2026); w Millenecie dla klientów indywidualnych układ może się różnić. Nie weryfikowaliśmy dokładnej nazwy przycisku na stronach banku, więc jeśli oferowanych jest kilka formatów, wybierz CSV.
+Według [przewodnika Banku Millennium po Millenecie](https://www.bankmillennium.pl/pierwszykrokonline/poznaj-millenet) (stan na grudzień 2026) plik z historią pobierzesz w bankowości internetowej Millenet:
+
+1. Wejdź w **Moje Finanse** → **Wyciąg z historii transakcji**.
+2. Wybierz rachunek i okres: od 1 dnia do 36 miesięcy.
+3. Jako format wybierz **CSV**. Bank oferuje też PDF, XLS i HTML ([przewodnik po aplikacjach](https://www.bankmillennium.pl/pierwszykrokonline/poznaj-aplikacje)), ale czytnik Millennium w aplikacji obsługuje CSV.
+
+Zestawienie obejmuje wszystkie transakcje z wybranego okresu, nie da się zaznaczyć pojedynczych.
+
+### A w aplikacji mobilnej Millennium?
+
+W aplikacji historię zobaczysz w **Produkty → Wszystkie → wybrany produkt → Historia** (do 3 lat wstecz), ale według banku zestawienie wielu transakcji generuje się w Millenecie, nie w aplikacji. Miesięczne wyciągi z ostatnich 12 miesięcy pobierzesz za darmo i w aplikacji, i w Millenecie, w formacie PDF ([Bank Millennium o wyciągach](https://www.bankmillennium.pl/klienci-indywidualni/wsparcie/bank-na-co-dzien/wyciagi)). Do importu użyj jednak pliku CSV z Millenetu.
 
 ## Jak zaimportować plik z Millennium krok po kroku?
 
@@ -1482,7 +1500,14 @@ Czytnik Pekao jest w aplikacji, ale nie został jeszcze potwierdzony na prawdziw
 
 ## Jak wyeksportować historię z Pekao?
 
-Zaloguj się do bankowości internetowej Pekao na komputerze, otwórz historię rachunku, wybierz zakres dat i poszukaj opcji pobrania historii do pliku CSV. Dokładnej nazwy przycisku nie udało się nam potwierdzić na stronach banku, więc jeśli dostępnych jest kilka formatów, wybierz CSV.
+Według [przewodnika po Pekao24](https://www.pekao.com.pl/dam/jcr:254ca345-5938-4bf8-a8c1-75367d53e222/26_01_Przewodnik_po_Pekao24.2026-02-16-10-08-07.pdf) (wydanie ze stycznia 2026, stan na grudzień 2026) w bankowości internetowej Pekao24 historię operacji pobierzesz jako plik **PDF, TXT lub CSV**, dla kont, kart kredytowych, lokat i kredytów. Otwórz historię wybranego rachunku (widok **Lista operacji**), ustaw zakres dat i zapisz ją w formacie **CSV**, bo dla niego aplikacja ma czytnik Pekao. Przewodnik nie podaje nazwy samego przycisku eksportu.
+
+Dwie rzeczy z przewodnika, które warto wiedzieć przed pobraniem:
+
+- **Najwyżej 1500 transakcji w jednym pliku.** Przy dłuższym okresie pobierz kilka plików, na przykład kwartał po kwartale. Nakładające się zakresy nie szkodzą, bo duplikaty są wykrywane.
+- **Historia starsza niż 90 dni wymaga dodatkowej autoryzacji**, tak samo jak pobranie trzeciego lub starszego wyciągu.
+
+Miesięczne wyciągi i zestawienia transakcji są w zakładce danego produktu ([Pekao o e-Papierze](https://www.pekao.com.pl/epapier.html)). W aplikacji PeoPay bank opisuje sprawdzanie salda i historii, ale nie eksport historii do pliku, więc plik CSV pobierz w Pekao24 na komputerze.
 
 ## Jak zaimportować plik z Pekao krok po kroku?
 
@@ -1544,9 +1569,19 @@ Aby zaimportować historię z PKO BP, wyeksportuj operacje z bankowości interne
 
 Czytnik PKO BP powstał na prawdziwym eksporcie, więc obsługuje jego specyficzny układ, w którym szczegóły operacji są rozrzucone po kilku kolumnach bez nazw.
 
-## Jak wyeksportować historię z PKO BP?
+## Jak pobrać wyciąg z iPKO?
 
-Zaloguj się do bankowości internetowej PKO BP na komputerze, otwórz historię operacji wybranego rachunku, ustaw zakres dat i poszukaj opcji pobrania lub eksportu historii do pliku CSV. Dokładna nazwa opcji zależy od wersji serwisu, więc jeśli bank oferuje kilka formatów, wybierz CSV.
+Według [strony PKO BP o wyciągach](https://www.pkobp.pl/klient-indywidualny/aplikacja-iko-ipko/zmien-wyciag) (stan na grudzień 2026) miesięczny wyciąg pobierzesz w serwisie internetowym iPKO:
+
+1. W zakładce **Moje produkty** wybierz konto, z którego chcesz pobrać wyciąg.
+2. Wybierz **Szczegóły** → **Korespondencja z banku**.
+3. Kliknij **Pobierz wyciąg** i wybierz dokument.
+
+W aplikacji IKO bank opisuje pod **Ustawienia → Dane i personalizacja → Moje dane → Korespondencja z banku** tylko zmianę formy wyciągu (papierowy lub elektroniczny), nie jego pobranie. [Centrum wsparcia PKO BP](https://www.pkobp.pl/klient-indywidualny/aplikacja-iko-ipko/centrum-wsparcia-bankowosci-elektronicznej/korzystanie) też kieruje po wyciąg do serwisu internetowego, więc pobierz go na komputerze.
+
+### Historia operacji w CSV, czyli plik do importu
+
+Do budżetu wygodniej wgrać historię operacji niż miesięczny wyciąg: wybierasz dowolny zakres dat, a czytnik PKO BP w aplikacji jest napisany właśnie pod plik CSV z historii. Historię znajdziesz w iPKO w **Moje produkty** → konto → **Operacje na koncie**, a w IKO w **Szczegóły konta → Historia** ([PKO BP o historii konta](https://www.pkobp.pl/aktualnosci/bankowosc-elektroniczna/zmiany-w-historii-konta-aplikacja-serwis)). Ustaw zakres dat i pobierz listę operacji w formacie CSV. Strony banku nie podają nazwy przycisku eksportu dla kont osobistych, więc jeśli zobaczysz kilka formatów, wybierz CSV. Opcja **Pobierz raport JPK_WB** spod trzech kropek to raport dla urzędu skarbowego w XML, nie historia do budżetu.
 
 Pobierz od razu dłuższy okres, na przykład trzy miesiące, bo nakładające się zakresy nie powodują duplikatów.
 
@@ -1581,7 +1616,7 @@ Więcej ogólnych wskazówek znajdziesz w poradniku [Jak zaimportować wyciąg b
 
 **Jak wyeksportować historię z PKO BP do CSV?**
 
-W bankowości internetowej otwórz historię operacji rachunku, wybierz zakres dat i skorzystaj z opcji eksportu lub pobrania historii do CSV. Dokładne nazwy przycisków mogą się zmieniać, więc szukaj formatu CSV na liście dostępnych formatów.
+W iPKO wejdź w Moje produkty, wybierz konto i otwórz Operacje na koncie, ustaw zakres dat i pobierz listę operacji jako CSV. Miesięczny wyciąg jest w innym miejscu: Moje produkty → konto → Szczegóły → Korespondencja z banku → Pobierz wyciąg. Do importu lepsza jest historia w CSV.
 
 **Czy aplikacja czyta kwoty z PKO ze znakiem plus i minus?**
 

@@ -16,7 +16,17 @@ Czytnik Millennium jest w aplikacji, ale nie został jeszcze sprawdzony na prawd
 
 ## Jak wyeksportować historię z Millennium?
 
-Zaloguj się do bankowości internetowej Millennium na komputerze, otwórz historię rachunku, wybierz zakres dat i poszukaj opcji pobrania historii do pliku CSV. Na [stronie Millenetu dla klientów biznesowych](https://www.bankmillennium.pl/biznes/bankowosc-elektroniczna/bankowosc-internetowa/millenet-dla-klientow-indywidualnych-biznes/mozliwosci) bank opisuje pobranie historii transakcji w formatach PDF, XLS, HTML i CSV, za bieżący i poprzedni rok (stan na grudzień 2026); w Millenecie dla klientów indywidualnych układ może się różnić. Nie weryfikowaliśmy dokładnej nazwy przycisku na stronach banku, więc jeśli oferowanych jest kilka formatów, wybierz CSV.
+Według [przewodnika Banku Millennium po Millenecie](https://www.bankmillennium.pl/pierwszykrokonline/poznaj-millenet) (stan na grudzień 2026) plik z historią pobierzesz w bankowości internetowej Millenet:
+
+1. Wejdź w **Moje Finanse** → **Wyciąg z historii transakcji**.
+2. Wybierz rachunek i okres: od 1 dnia do 36 miesięcy.
+3. Jako format wybierz **CSV**. Bank oferuje też PDF, XLS i HTML ([przewodnik po aplikacjach](https://www.bankmillennium.pl/pierwszykrokonline/poznaj-aplikacje)), ale czytnik Millennium w aplikacji obsługuje CSV.
+
+Zestawienie obejmuje wszystkie transakcje z wybranego okresu, nie da się zaznaczyć pojedynczych.
+
+### A w aplikacji mobilnej Millennium?
+
+W aplikacji historię zobaczysz w **Produkty → Wszystkie → wybrany produkt → Historia** (do 3 lat wstecz), ale według banku zestawienie wielu transakcji generuje się w Millenecie, nie w aplikacji. Miesięczne wyciągi z ostatnich 12 miesięcy pobierzesz za darmo i w aplikacji, i w Millenecie, w formacie PDF ([Bank Millennium o wyciągach](https://www.bankmillennium.pl/klienci-indywidualni/wsparcie/bank-na-co-dzien/wyciagi)). Do importu użyj jednak pliku CSV z Millenetu.
 
 ## Jak zaimportować plik z Millennium krok po kroku?
 

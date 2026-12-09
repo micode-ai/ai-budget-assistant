@@ -16,7 +16,13 @@ Alior nie daje prostego CSV do wyciągu, dlatego aplikacja ma osobny czytnik tek
 
 ## Jak pobrać wyciąg z Alior Banku?
 
-Zaloguj się do bankowości internetowej Alior na komputerze, otwórz sekcję wyciągów z rachunku, wybierz okres i pobierz wyciąg w formacie PDF. Dokładnej nazwy przycisków nie udało się nam potwierdzić na stronach banku, a serwis bywa zmieniany. Ważne, by był to oryginalny PDF z banku, który zatytułowano „Wyciąg z rachunku bankowego”, a nie zrzut ekranu ani skan.
+Według [strony Alior Banku o bankowości mobilnej](https://www.aliorbank.pl/dodatkowe-informacje/bankowosc-elektroniczna/bankowosc-mobilna.html) (stan na grudzień 2026) w aplikacji Alior Mobile wyciąg z rachunku pobierzesz w **szczegółach rachunku, w zakładce „Wyciąg z rachunku”**. W bankowości internetowej Alior Online otwórz sekcję wyciągów z rachunku i pobierz wyciąg w formacie PDF. Ścieżki do wyciągu w Alior Online bank na swoich stronach nie opisuje, a serwis bywa zmieniany.
+
+Ważne, by był to oryginalny PDF z banku, który zatytułowano „Wyciąg z rachunku bankowego”, a nie zrzut ekranu ani skan.
+
+### Dlaczego nie historia operacji?
+
+Historię zobaczysz w Alior Online w menu **Płatności → Historia transakcji**, z filtrem okresu pod **Pokaż filtry** ([Alior o historii operacji](https://www.aliorbank.pl/dodatkowe-informacje/pomoc/pytania-i-odpowiedzi/jak-sprawdzic-historie-operacji.html)). Bank nie opisuje jednak dla klientów indywidualnych eksportu historii do pliku, a przycisk **Pobierz PDF** w szczegółach przelewu daje tylko potwierdzenie jednej operacji. Dlatego czytnik Alior w aplikacji jest napisany pod miesięczny wyciąg PDF.
 
 ## Jak zaimportować wyciąg PDF krok po kroku?
 

@@ -345,7 +345,10 @@ Erste at ~6 survived. The weak spot is the body: PKO, Millennium, Pekao, ING and
 their own title's question with "find the export option, we did not verify the button name". Erste,
 mBank and Revolut give sourced click paths, Erste including the mobile-app path. The lever is
 concrete, sourced web + app download steps on those five pages (the ABA-890 browser-sourcing
-method), not another retitle.
+method), not another retitle. [ABA-953](https://github.com/micode-ai/ai-budget-assistant/issues/993)
+did that from each bank's own help pages. Where a bank documents no click path, the article says
+so rather than inventing one: PKO's CSV export button, ING's and Pekao's export paths and Alior
+Online's statement path are all undocumented. Re-measure PKO and Millennium in the 12-23 snapshot.
 
 **Seasonal pages: read the query before the calendar.** The RU New Year article drew 471 of its
 impressions from one query, "как составить бюджет на рождество" (position 6.6, no clicks), while

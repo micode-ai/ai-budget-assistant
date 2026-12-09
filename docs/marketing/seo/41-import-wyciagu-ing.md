@@ -16,7 +16,9 @@ Uczciwie: czytnik ING istnieje w aplikacji, ale nie został jeszcze potwierdzony
 
 ## Jak wyeksportować historię z ING?
 
-Zaloguj się do bankowości internetowej ING na komputerze, otwórz historię transakcji wybranego rachunku, ustaw zakres dat i poszukaj opcji pobrania historii do pliku CSV. Nie weryfikowaliśmy dokładnej nazwy przycisku na stronach banku, a serwis bywa zmieniany, więc wybierz CSV, jeśli bank oferuje kilka formatów.
+Według [listy funkcji Moje ING](https://www.ing.pl/indywidualni/bankowosc-internetowa-mojeing/mozliwosci-i-funkcje) (stan na grudzień 2026) listę transakcji pobierzesz w formacie **CSV** albo PDF, zarówno w bankowości internetowej, jak i w aplikacji Moje ING. Dotyczy to historii pojedynczego produktu (konto osobiste, oszczędnościowe, karta) i **historii zbiorczej** ze wszystkich rachunków naraz. Otwórz historię transakcji, ustaw zakres dat i pobierz listę jako **CSV**, bo dla niego aplikacja ma czytnik ING. Strony banku nie podają dokładnej ścieżki przycisków, a serwis bywa zmieniany.
+
+Miesięczny wyciąg to co innego. [Według ING](https://www.ing.pl/pomoc-i-kontakt/centrum-pomocy-konta/gdzie-moge-znalezc-wyciag-bankowy) link do wyciągów jest w szczegółach konta i karty oraz w Historii, w sekcji **Wyciągi**, w formatach PDF i MT940. Do importu wygodniejsza jest jednak lista transakcji w CSV: wybierasz dowolny zakres dat, a nie pełny miesiąc.
 
 ## Jak zaimportować plik z ING krok po kroku?
 

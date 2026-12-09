@@ -14,9 +14,19 @@ Aby zaimportować historię z PKO BP, wyeksportuj operacje z bankowości interne
 
 Czytnik PKO BP powstał na prawdziwym eksporcie, więc obsługuje jego specyficzny układ, w którym szczegóły operacji są rozrzucone po kilku kolumnach bez nazw.
 
-## Jak wyeksportować historię z PKO BP?
+## Jak pobrać wyciąg z iPKO?
 
-Zaloguj się do bankowości internetowej PKO BP na komputerze, otwórz historię operacji wybranego rachunku, ustaw zakres dat i poszukaj opcji pobrania lub eksportu historii do pliku CSV. Dokładna nazwa opcji zależy od wersji serwisu, więc jeśli bank oferuje kilka formatów, wybierz CSV.
+Według [strony PKO BP o wyciągach](https://www.pkobp.pl/klient-indywidualny/aplikacja-iko-ipko/zmien-wyciag) (stan na grudzień 2026) miesięczny wyciąg pobierzesz w serwisie internetowym iPKO:
+
+1. W zakładce **Moje produkty** wybierz konto, z którego chcesz pobrać wyciąg.
+2. Wybierz **Szczegóły** → **Korespondencja z banku**.
+3. Kliknij **Pobierz wyciąg** i wybierz dokument.
+
+W aplikacji IKO bank opisuje pod **Ustawienia → Dane i personalizacja → Moje dane → Korespondencja z banku** tylko zmianę formy wyciągu (papierowy lub elektroniczny), nie jego pobranie. [Centrum wsparcia PKO BP](https://www.pkobp.pl/klient-indywidualny/aplikacja-iko-ipko/centrum-wsparcia-bankowosci-elektronicznej/korzystanie) też kieruje po wyciąg do serwisu internetowego, więc pobierz go na komputerze.
+
+### Historia operacji w CSV, czyli plik do importu
+
+Do budżetu wygodniej wgrać historię operacji niż miesięczny wyciąg: wybierasz dowolny zakres dat, a czytnik PKO BP w aplikacji jest napisany właśnie pod plik CSV z historii. Historię znajdziesz w iPKO w **Moje produkty** → konto → **Operacje na koncie**, a w IKO w **Szczegóły konta → Historia** ([PKO BP o historii konta](https://www.pkobp.pl/aktualnosci/bankowosc-elektroniczna/zmiany-w-historii-konta-aplikacja-serwis)). Ustaw zakres dat i pobierz listę operacji w formacie CSV. Strony banku nie podają nazwy przycisku eksportu dla kont osobistych, więc jeśli zobaczysz kilka formatów, wybierz CSV. Opcja **Pobierz raport JPK_WB** spod trzech kropek to raport dla urzędu skarbowego w XML, nie historia do budżetu.
 
 Pobierz od razu dłuższy okres, na przykład trzy miesiące, bo nakładające się zakresy nie powodują duplikatów.
 
@@ -51,7 +61,7 @@ Więcej ogólnych wskazówek znajdziesz w poradniku [Jak zaimportować wyciąg b
 
 **Jak wyeksportować historię z PKO BP do CSV?**
 
-W bankowości internetowej otwórz historię operacji rachunku, wybierz zakres dat i skorzystaj z opcji eksportu lub pobrania historii do CSV. Dokładne nazwy przycisków mogą się zmieniać, więc szukaj formatu CSV na liście dostępnych formatów.
+W iPKO wejdź w Moje produkty, wybierz konto i otwórz Operacje na koncie, ustaw zakres dat i pobierz listę operacji jako CSV. Miesięczny wyciąg jest w innym miejscu: Moje produkty → konto → Szczegóły → Korespondencja z banku → Pobierz wyciąg. Do importu lepsza jest historia w CSV.
 
 **Czy aplikacja czyta kwoty z PKO ze znakiem plus i minus?**
 

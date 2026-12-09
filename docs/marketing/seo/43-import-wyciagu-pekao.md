@@ -16,7 +16,14 @@ Czytnik Pekao jest w aplikacji, ale nie został jeszcze potwierdzony na prawdziw
 
 ## Jak wyeksportować historię z Pekao?
 
-Zaloguj się do bankowości internetowej Pekao na komputerze, otwórz historię rachunku, wybierz zakres dat i poszukaj opcji pobrania historii do pliku CSV. Dokładnej nazwy przycisku nie udało się nam potwierdzić na stronach banku, więc jeśli dostępnych jest kilka formatów, wybierz CSV.
+Według [przewodnika po Pekao24](https://www.pekao.com.pl/dam/jcr:254ca345-5938-4bf8-a8c1-75367d53e222/26_01_Przewodnik_po_Pekao24.2026-02-16-10-08-07.pdf) (wydanie ze stycznia 2026, stan na grudzień 2026) w bankowości internetowej Pekao24 historię operacji pobierzesz jako plik **PDF, TXT lub CSV**, dla kont, kart kredytowych, lokat i kredytów. Otwórz historię wybranego rachunku (widok **Lista operacji**), ustaw zakres dat i zapisz ją w formacie **CSV**, bo dla niego aplikacja ma czytnik Pekao. Przewodnik nie podaje nazwy samego przycisku eksportu.
+
+Dwie rzeczy z przewodnika, które warto wiedzieć przed pobraniem:
+
+- **Najwyżej 1500 transakcji w jednym pliku.** Przy dłuższym okresie pobierz kilka plików, na przykład kwartał po kwartale. Nakładające się zakresy nie szkodzą, bo duplikaty są wykrywane.
+- **Historia starsza niż 90 dni wymaga dodatkowej autoryzacji**, tak samo jak pobranie trzeciego lub starszego wyciągu.
+
+Miesięczne wyciągi i zestawienia transakcji są w zakładce danego produktu ([Pekao o e-Papierze](https://www.pekao.com.pl/epapier.html)). W aplikacji PeoPay bank opisuje sprawdzanie salda i historii, ale nie eksport historii do pliku, więc plik CSV pobierz w Pekao24 na komputerze.
 
 ## Jak zaimportować plik z Pekao krok po kroku?
 
