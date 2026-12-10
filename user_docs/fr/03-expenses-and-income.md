@@ -25,6 +25,8 @@ Maintenez appuye sur une transaction dans la liste pour ouvrir le menu d'actions
 - **Dupliquer** — creer une nouvelle transaction avec les memes donnees
 - **Supprimer** — supprimer la transaction (avec confirmation)
 
+L’en-tête affiche aussi le montant total des dépenses sélectionnées dans votre devise d’affichage (précédé de « ≈ » si des montants ont été convertis). Touchez-le pour le copier. Les créances de notes partagées sont exclues, comme dans tout total de dépenses.
+
 > **Remarque :** Dupliquer et Supprimer ne sont disponibles que pour les proprietaires et editeurs du compte.
 
 ### Actions groupees

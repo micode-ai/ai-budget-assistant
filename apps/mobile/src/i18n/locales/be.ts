@@ -175,6 +175,8 @@ export default {
     bulkCancel: 'Адмяніць',
     bulkSelectAll: 'Выбраць усё',
     bulkSelected: 'Выбрана: {{count}}',
+    bulkTotalCopied: 'Суму скапіявана',
+    bulkTotalCopy: 'Скапіяваць суму',
     bulkSetCategory: 'Задаць катэгорыю',
     bulkAddTag: 'Дадаць тэг',
     bulkDelete: 'Выдаліць',

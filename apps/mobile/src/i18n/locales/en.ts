@@ -177,6 +177,8 @@ export default {
     bulkCancel: 'Cancel',
     bulkSelectAll: 'Select All',
     bulkSelected: '{{count}} selected',
+    bulkTotalCopied: 'Total copied',
+    bulkTotalCopy: 'Copy total',
     bulkSetCategory: 'Set Category',
     bulkAddTag: 'Add Tag',
     bulkDelete: 'Delete',

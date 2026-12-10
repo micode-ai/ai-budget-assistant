@@ -404,6 +404,8 @@ Long-press any transaction in the list to open a quick action menu:
 - **Duplicate** — create a new transaction pre-filled with the same data
 - **Delete** — remove the transaction (with confirmation)
 
+The header also shows the combined amount of the selected expenses in your display currency (prefixed with ≈ when some amounts were converted). Tap it to copy it. Split-bill receivables are left out, like in every spending total.
+
 > **Note:** Duplicate and Delete are only available for account owners and editors.
 
 ### Bulk Actions

@@ -404,6 +404,8 @@ Przytrzymaj dowolna transakcje na liscie, aby otworzyc menu szybkich akcji:
 - **Duplikuj** — utworz nowa transakcje z tymi samymi danymi
 - **Usun** — usun transakcje (z potwierdzeniem)
 
+Nagłówek pokazuje też łączną kwotę zaznaczonych wydatków w walucie wyświetlania (z „≈”, gdy część kwot przeliczono). Dotknij, aby skopiować. Należności z podziału rachunku nie są wliczane, jak w każdej sumie wydatków.
+
 > **Uwaga:** Duplikowanie i usuwanie sa dostepne tylko dla wlascicieli i edytorow konta.
 
 ### Akcje zbiorcze

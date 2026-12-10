@@ -532,6 +532,7 @@ Newest last within each section.
 - 2026-12-10 · [ABA-957](https://github.com/micode-ai/ai-budget-assistant/issues/997) — optional tip on an expense (`Expense.tipAmount`, an "of which" part of `amount`): form chips, detail row, Tips Quick Insights card; new page `features/tip-tracking.md`.
 - 2026-12-10 · [ABA-958](https://github.com/micode-ai/ai-budget-assistant/issues/998) — merchant detail page computed client-side from the decrypted expense store, grouped by the Analytics `merchantKey`; pages: merchants
 - 2026-12-10 · [ABA-959](https://github.com/micode-ai/ai-budget-assistant/issues/999) — expenses carry an optional `paymentMethod` (cash/card/transfer/other) + free-text `paymentCard`; form chips, detail row, Analytics per-method breakdown — `features/payment-method.md`.
+- 2026-12-10 · [ABA-960](https://github.com/micode-ai/ai-budget-assistant/issues/1000) — running total of the multi-selected expenses (phone header + desktop bulk bar), FX-approximate, split receivables excluded, tap to copy — `features/selection-running-total.md`.
 
 ## Queries
 

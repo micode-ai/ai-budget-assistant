@@ -25,6 +25,8 @@ Houd een transactie in de lijst lang ingedrukt om een snelle-actiemenu te openen
 - **Dupliceren** — maak een nieuwe transactie aan, vooraf ingevuld met dezelfde gegevens
 - **Verwijderen** — verwijder de transactie (met bevestiging)
 
+De kop toont ook het totaalbedrag van de geselecteerde uitgaven in je weergavevaluta (met „≈” als bedragen zijn omgerekend). Tik erop om het te kopiëren. Vorderingen uit gesplitste rekeningen tellen niet mee, zoals in elk uitgaventotaal.
+
 > **Let op:** Dupliceren en Verwijderen zijn alleen beschikbaar voor accounteigenaren en -bewerkers.
 
 ### Bulkacties

@@ -25,6 +25,8 @@ Toque e segure qualquer transação da lista para abrir um menu de ações rápi
 - **Duplicar** — cria uma nova transação preenchida com os mesmos dados
 - **Excluir** — remove a transação (com confirmação)
 
+O cabeçalho também mostra o valor total das despesas selecionadas na sua moeda de exibição (com «≈» se houve conversões). Toque para copiar. Os valores a receber de contas divididas ficam de fora, como em qualquer total de despesas.
+
 > **Observação:** Duplicar e Excluir só estão disponíveis para proprietários e editores da conta.
 
 ### Ações em massa

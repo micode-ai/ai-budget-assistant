@@ -177,6 +177,8 @@ export default {
     bulkCancel: 'Отмена',
     bulkSelectAll: 'Выбрать все',
     bulkSelected: 'Выбрано: {{count}}',
+    bulkTotalCopied: 'Сумма скопирована',
+    bulkTotalCopy: 'Скопировать сумму',
     bulkSetCategory: 'Задать категорию',
     bulkAddTag: 'Добавить тег',
     bulkDelete: 'Удалить',

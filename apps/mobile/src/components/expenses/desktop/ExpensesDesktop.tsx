@@ -22,6 +22,9 @@ import { TransactionTable } from './TransactionTable';
 import { SavedViewsBar } from '../SavedViewsBar';
 import { ClearedBar } from '../ClearedBar';
 import { useExpenseStore } from '@/stores/expenseStore';
+import { useExchangeRateStore } from '@/stores/exchangeRateStore';
+import { SelectionTotalChip } from '@/components/expenses/SelectionTotalChip';
+import { summariseSelection } from '@/features/expenses/selectionTotal';
 import type { Expense } from '@budget/shared-types';
 import { captureView, type SavedView, type ScreenFilterState } from '@/features/expenses/savedViews';
 import { FacetRail, FacetRailTrigger, type KindFacet, type PeriodFacet } from './FacetRail';
@@ -265,6 +268,11 @@ export function ExpensesDesktop() {
   // needs the table's own RENDERED order and is resolved inside
   // `TransactionTable` from its own day-grouping/sort state.
   const visibleSelectableIds = useMemo(() => visibleExpenses.map((e) => e.id), [visibleExpenses]);
+  const fxRates = useExchangeRateStore((s) => s.rates);
+  const selectionTotal = useMemo(
+    () => summariseSelection(visibleExpenses, multiSelect.selectedIds, baseCurrency, fxRates),
+    [visibleExpenses, multiSelect.selectedIds, baseCurrency, fxRates],
+  );
 
   // Judgment call: narrowing a facet UNDER an active selection TRIMS it down
   // to whatever is still visible, rather than leaving it untouched (a bulk
@@ -608,6 +616,7 @@ export function ExpensesDesktop() {
               onClear={multiSelect.exitMultiSelect}
               clearAccessibilityLabel={t('expensesDesktop.clearSelection')}
             >
+              <SelectionTotalChip total={selectionTotal} baseCurrency={baseCurrency} />
               {multiSelect.isBulkProcessing ? (
                 <ActivityIndicator size="small" color={theme.colors.primary} />
               ) : (

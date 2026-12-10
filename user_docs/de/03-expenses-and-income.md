@@ -25,6 +25,8 @@ Halte eine beliebige Transaktion in der Liste gedruckt, um das Schnellaktionsmen
 - **Duplizieren** — eine neue Transaktion mit denselben Daten erstellen
 - **Loschen** — die Transaktion entfernen (mit Bestatigung)
 
+Die Kopfzeile zeigt außerdem die Gesamtsumme der ausgewählten Ausgaben in Ihrer Anzeigewährung (mit „≈“, wenn Beträge umgerechnet wurden). Tippen Sie darauf, um sie zu kopieren. Forderungen aus geteilten Rechnungen zählen wie in jeder Ausgabensumme nicht mit.
+
 > **Hinweis:** Duplizieren und Loschen sind nur fur Kontoinhaber und Bearbeiter verfugbar.
 
 ### Massenaktionen

@@ -10,7 +10,7 @@ import {
   TextInput,
   Modal,
 } from 'react-native';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { router } from 'expo-router';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -35,6 +35,9 @@ import { UncategorizedBanner } from '@/components/categorize/UncategorizedBanner
 import { InboundReceiptsBanner } from '@/components/inboundMail/InboundReceiptsBanner';
 import { useExpensesScreenData } from '@/features/expenses/useExpensesScreenData';
 import { categoryLabel } from '@/utils/entityLabel';
+import { SelectionTotalChip } from '@/components/expenses/SelectionTotalChip';
+import { summariseSelection } from '@/features/expenses/selectionTotal';
+import { useExchangeRateStore } from '@/stores/exchangeRateStore';
 import { fontFamilies } from '@/theme/typography';
 import { useCommentCounts } from '@/features/transactionComments/useTransactionComments';
 import { PostSaveHintSlot } from '@/components/shared/PostSaveHintSlot';
@@ -104,6 +107,12 @@ export function ExpensesMobile() {
     expensesLoading,
     incomesLoading,
   } = useExpensesScreenData();
+
+  const rates = useExchangeRateStore((s) => s.rates);
+  const selectionTotal = useMemo(
+    () => summariseSelection(expenses, multiSelect.selectedIds, baseCurrency, rates),
+    [expenses, multiSelect.selectedIds, baseCurrency, rates],
+  );
 
   // Comment badges (ABA-917): one batched count call for the list on screen,
   // only on an account that has comments at all.
@@ -200,9 +209,12 @@ export function ExpensesMobile() {
           <TouchableOpacity onPress={multiSelect.exitMultiSelect} style={styles.multiSelectCancel}>
             <Text style={styles.multiSelectCancelText}>{t('expenses.bulkCancel')}</Text>
           </TouchableOpacity>
-          <Text style={styles.multiSelectCount}>
-            {t('expenses.bulkSelected', { count: multiSelect.selectedIds.size })}
-          </Text>
+          <View style={styles.multiSelectCountColumn}>
+            <Text style={styles.multiSelectCount}>
+              {t('expenses.bulkSelected', { count: multiSelect.selectedIds.size })}
+            </Text>
+            <SelectionTotalChip total={selectionTotal} baseCurrency={baseCurrency} />
+          </View>
           <TouchableOpacity onPress={multiSelect.selectAll} style={styles.multiSelectSelectAll}>
             <Text style={styles.multiSelectSelectAllText}>{t('expenses.bulkSelectAll')}</Text>
           </TouchableOpacity>
@@ -994,6 +1006,9 @@ const createStyles = (theme: Theme) => ({
     fontFamily: fontFamilies.regular,
     fontSize: 15,
     color: theme.colors.primary,
+  },
+  multiSelectCountColumn: {
+    alignItems: 'center' as const,
   },
   multiSelectCount: {
     fontSize: 15,

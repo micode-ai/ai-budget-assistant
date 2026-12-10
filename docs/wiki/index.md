@@ -226,6 +226,7 @@ the section you came for — it states what must not break and why. A missing se
 - [transaction-edit-history](features/transaction-edit-history.md) — who edited a shared transaction and the before/after diff (API only)
 - [expenses-service](features/expenses-service.md) — which expenses service owns which write path, the create hook chain, `createdByUserName`
 - [expense-bulk-operations](features/expense-bulk-operations.md) — bulk category/tag/delete for expenses and incomes, and the two traps behind every silent no-op
+- [selection-running-total](features/selection-running-total.md) — combined amount of the multi-selected expenses, FX-approximate, tap to copy
 - [move-expense-between-accounts](features/move-expense-between-accounts.md) — re-homing an expense, what crosses the account boundary and what does not
 - [expense-detail-editing](features/expense-detail-editing.md) — project links, currency relabel, extracting items from a receipt attached later
 - [unusual-amount-confirm](features/unusual-amount-confirm.md) — entry-time "did you mean 12.50?" typo prompt

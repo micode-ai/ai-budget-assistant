@@ -404,6 +404,8 @@ Mantén presionada cualquier transaccion en la lista para abrir el menu de accio
 - **Duplicar** — crear una nueva transaccion con los mismos datos
 - **Eliminar** — eliminar la transaccion (con confirmacion)
 
+El encabezado también muestra el importe total de los gastos seleccionados en tu moneda de visualización (con «≈» si se convirtieron importes). Tócalo para copiarlo. Los cobros pendientes de cuentas divididas no se incluyen, como en cualquier total de gastos.
+
 > **Nota:** Duplicar y Eliminar solo estan disponibles para propietarios y editores de la cuenta.
 
 ### Acciones masivas

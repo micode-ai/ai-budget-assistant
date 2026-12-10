@@ -25,6 +25,8 @@ Mantenha premida qualquer transação da lista para abrir um menu de ações rá
 - **Duplicar** — cria uma nova transação preenchida com os mesmos dados
 - **Eliminar** — remove a transação (com confirmação)
 
+O cabeçalho mostra também o valor total das despesas selecionadas na sua moeda de apresentação (com «≈» se houve conversões). Toque para copiar. Os valores a receber de contas divididas ficam de fora, como em qualquer total de despesas.
+
 > **Nota:** Duplicar e Eliminar só estão disponíveis para proprietários e editores da conta.
 
 ### Ações em massa
