@@ -12,7 +12,7 @@ append-only: the five originals, then `income_vs_expense`, `top_merchants`, `spe
 
 ## Entry points
 - `apps/api/src/modules/charts/charts.service.ts` — `getChart`: gates, cache, data, render.
-- `apps/api/src/modules/charts/chart-data.service.ts` and `chart-aggregation.util.ts` — numbers.
+- `apps/api/src/modules/charts/chart-data.service.ts` (registry lookup + shared range helpers), `charts/loaders/*.loader.ts` (one `ChartLoader` per type, each declaring `namesEncrypted` — true refuses the chart at encryption tier 1; a new type is a loader file plus an entry in `loaders/index.ts`, pinned by `loaders/chart-loaders.spec.ts`) and `chart-aggregation.util.ts` — numbers.
 - `apps/api/src/modules/charts/templates/` — SVG builders (style B), `buildChartSvg` in `index.ts`.
 - `apps/api/src/modules/charts/chart-render.service.ts` — resvg rasteriser, one render at a time.
 - `apps/api/src/modules/charts/chart-delivery.service.ts` — the single getChart -> refusal -> tier -> send flow.
