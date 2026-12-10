@@ -31,6 +31,7 @@ import {
 } from '../../community-prices/scan-attestation.util';
 import { isDepositCategoryName } from '../../../common/utils/deposit-category';
 import { normalizePaymentMethod, cardLabelFromText } from '../../../common/utils/payment-method-text';
+import { normalizeMerchantPL } from '../../import-bank/merchants/merchants-pl';
 import { reconcileReceiptCategory } from '../utils/receipt-overall-category.util';
 import type {
   CategoryWithName,
@@ -97,8 +98,18 @@ export class ReceiptFinalizerService {
     // enforce (see docs/wiki/features/merchant-category-rules.md). Checked
     // first, unconditionally: a rule hit is never second-guessed by
     // `suggestedCategory` below, even when the model itself answered `null`.
-    const merchantKey = parsed.merchantName?.trim().toLowerCase();
-    const ruleCategoryId = merchantKey ? merchantRulesMap.get(merchantKey) : undefined;
+    //
+    // The printed name goes through the same chain dictionary as statement import, so a
+    // receipt that prints the legal entity ("Dino Polska S.A.") lands on the brand the
+    // user's other rows already use ("Dino"). Without it the scan minted a second merchant,
+    // and every merchant-keyed feature (rules, the H15 move hint, the merchant page) split.
+    // A rule learned on the raw printed name before this still applies.
+    const merchantName = normalizeMerchantPL(parsed.merchantName?.trim() || undefined) ?? null;
+    const merchantKey = merchantName?.trim().toLowerCase();
+    const rawMerchantKey = parsed.merchantName?.trim().toLowerCase();
+    const ruleCategoryId = merchantKey
+      ? merchantRulesMap.get(merchantKey) ?? (rawMerchantKey ? merchantRulesMap.get(rawMerchantKey) : undefined)
+      : undefined;
 
     const matchedCategory = categories.find(
       (c: CategoryWithName) => c.name.toLowerCase() === parsed.suggestedCategory?.toLowerCase(),
@@ -109,10 +120,10 @@ export class ReceiptFinalizerService {
       if (parsed.items.length === 1) {
         description = parsed.items[0].description;
       } else {
-        description = `${parsed.merchantName || 'Purchase'} (${parsed.items.length} items)`;
+        description = `${merchantName || 'Purchase'} (${parsed.items.length} items)`;
       }
-    } else if (parsed.merchantName) {
-      description = `Purchase at ${parsed.merchantName}`;
+    } else if (merchantName) {
+      description = `Purchase at ${merchantName}`;
     } else {
       description = 'Receipt expense';
     }
@@ -147,7 +158,7 @@ export class ReceiptFinalizerService {
       description,
       categoryId: ruleCategoryId ?? matchedCategory?.id ?? null,
       categorySuggestion: parsed.suggestedCategory || null,
-      merchant: parsed.merchantName,
+      merchant: merchantName,
       date: parsed.date,
       confidence: parsed.confidence || 0.7,
       receiptItems: parsed.items || [],

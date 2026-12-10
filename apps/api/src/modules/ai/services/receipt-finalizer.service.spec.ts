@@ -79,6 +79,30 @@ describe('ReceiptFinalizerService', () => {
     expect(result.categorySuggestion).toBeNull();
   });
 
+  describe('merchant name (the chain dictionary, as in statement import)', () => {
+    it('maps a printed legal entity onto the brand', async () => {
+      const r = await runFinalize({ merchantName: 'Dino Polska S.A.' });
+      expect(r.merchant).toBe('Dino');
+    });
+
+    it('keeps a name the dictionary does not know', async () => {
+      const r = await runFinalize({ merchantName: '  Corner Bakery ' });
+      expect(r.merchant).toBe('Corner Bakery');
+    });
+
+    it('still applies a rule learned on the raw printed name', async () => {
+      merchantRulesMock.getRulesMap.mockResolvedValue(new Map([['dino polska s.a.', 'cat-rule']]));
+      const r = await runFinalize({ merchantName: 'Dino Polska S.A.' });
+      expect(r.categoryId).toBe('cat-rule');
+    });
+
+    it('prefers a rule on the brand', async () => {
+      merchantRulesMock.getRulesMap.mockResolvedValue(new Map([['dino', 'cat-brand'], ['dino polska s.a.', 'cat-raw']]));
+      const r = await runFinalize({ merchantName: 'Dino Polska S.A.' });
+      expect(r.categoryId).toBe('cat-brand');
+    });
+  });
+
   describe('payment method (prefilled from what the receipt prints)', () => {
     it('keeps a card answer and builds the label from the printed masked number', async () => {
       const r = await runFinalize({ paymentMethod: 'card', paymentCard: 'VISA ************1234' });

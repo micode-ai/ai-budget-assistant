@@ -67,6 +67,8 @@ re-apply sheets can be opened outside Settings through `MerchantActionsHost` —
 
 **Dates on the page go through `formatDate`'s own defaults, never `dateStyle`.** Intl throws `Invalid option` when `dateStyle`/`timeStyle` is mixed with `year`/`month`/`day`; the first 1.56.0 web build crashed the whole page on open that way. `formatDate` now skips its defaults when a style is passed (`formatDateOptions.test.ts`), but an `as Intl.DateTimeFormatOptions` cast is what hid it from the type checker — do not reintroduce one.
 
+**A scanned receipt's merchant goes through the chain dictionary** (`normalizeMerchantPL`, the one statement import uses) in `ReceiptFinalizerService`, so a printed legal entity ("<Brand> Polska S.A.") lands on the brand the user's other rows already carry. The device snap (`resolveExistingMerchant`) is exact-only by design, so without this a scan minted a second merchant and every merchant-keyed feature split — rules, the H15 move hint, the merchant page ([ABA-963](https://github.com/micode-ai/ai-budget-assistant/issues/1003)). A rule learned on the raw printed name still applies after the brand rule.
+
 **The heuristic never auto-merges.** It only proposes; the user confirms each merge. Automatic
 normalization exists only on the server's dictionary side.
 
