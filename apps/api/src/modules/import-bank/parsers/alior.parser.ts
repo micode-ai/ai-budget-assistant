@@ -2,6 +2,7 @@ import type { BankParser, ParserOptions, ParserResult } from './parser.interface
 import { parsePolishAmount } from '../utils/polish-amount';
 import { parsePolishDate } from '../utils/polish-date';
 import { suggestCategoryFromMerchantPL } from '../merchants/merchants-pl';
+import { paymentFieldsFor } from '../utils/payment-fields';
 
 // Thousands separator may be a regular or non-breaking space; build at runtime
 // to keep the source ASCII-only.
@@ -9,6 +10,7 @@ const THOUSANDS_SEP = ' ' + String.fromCharCode(0x00a0);
 const NUM = `[0-9]{1,3}(?:[${THOUSANDS_SEP}][0-9]{3})*,[0-9]{2}`;
 // Standalone posting/operation date line: YYYY.MM.DD
 const DATE_LINE = /^[0-9]{4}\.[0-9]{2}\.[0-9]{2}$/;
+const MASKED_CARD_RE = /\b[0-9]{4}\s+X{4}\s+X{4}\s+[0-9]{4}\b/i;
 // The amount line: "<opis…> <signed KWOTA> <SALDO>".
 const AMOUNT_LINE = new RegExp(`^(.+?)\\s+(-?${NUM})\\s+(${NUM})$`);
 
@@ -54,15 +56,18 @@ export class AliorParser implements BankParser {
       const merchant = this.extractMerchant(lines[i + 3] ?? '');
       const description = merchant ? `${opis} ${merchant}`.trim() : opis;
 
+      const kind = kwota < 0 ? ('expense' as const) : ('income' as const);
       out.push({
         idx: out.length,
-        kind: kwota < 0 ? 'expense' : 'income',
+        kind,
         date: opDate,
         amount: Math.abs(kwota),
         currencyCode: 'PLN',
         description,
         merchant: merchant || undefined,
         suggestedCategoryName: suggestCategoryFromMerchantPL(`${opis} ${merchant}`),
+        // The operation wording (opis) and the masked card number only, never the merchant line.
+        ...paymentFieldsFor(kind, opis, (lines[i + 3] ?? '').match(MASKED_CARD_RE)?.[0]),
       });
 
       i += 2; // skip the consumed date lines

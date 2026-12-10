@@ -12,7 +12,7 @@ import { parseAmountExpression, isAmountExpressionInvalid } from '@/utils/amount
 import { AmountExpressionHelper } from '@/components/AmountExpressionHelper';
 import { TipField } from './TipField';
 import { PaymentMethodField } from './PaymentMethodField';
-import { applyPaymentMethod } from '@/features/expenses/paymentMethod';
+import { applyPaymentMethod, PAYMENT_METHOD_OPTIONS } from '@/features/expenses/paymentMethod';
 import type { PaymentMethod } from '@budget/shared-types';
 import { applyTip } from '@/features/expenses/tip';
 import { KeyboardAvoidingScreen as KeyboardAvoidingView } from '@/components/KeyboardAvoidingScreen';
@@ -101,6 +101,9 @@ export type ExpenseCreatePrefill = {
   /** Attach to an existing recurring series (reuse its id, never re-roll it). */
   recurringId?: string;
   recurringPeriod?: string;
+  /** Prefilled "Paid by" (a scanned receipt or a captured bank push); any other value is ignored. */
+  paymentMethod?: string;
+  paymentCard?: string;
 };
 
 interface ExpenseCreateFormProps {
@@ -158,8 +161,12 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
 
   const [amount, setAmount] = useState(initial?.amount || '');
   const [tipText, setTipText] = useState('');
-  const [payMethod, setPayMethod] = useState<PaymentMethod | null>(null);
-  const [payCard, setPayCard] = useState('');
+  const [payMethod, setPayMethod] = useState<PaymentMethod | null>(() =>
+    (PAYMENT_METHOD_OPTIONS as readonly string[]).includes(initial?.paymentMethod ?? '')
+      ? (initial!.paymentMethod as PaymentMethod)
+      : null,
+  );
+  const [payCard, setPayCard] = useState(() => initial?.paymentCard ?? '');
   const [description, setDescription] = useState(initial?.description || '');
   const [merchant, setMerchant] = useState(initial?.merchant || '');
   const [selectedCategory, setSelectedCategory] = useState(initial?.categoryId || '');

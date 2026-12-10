@@ -1,3 +1,4 @@
+import { paymentFromCapturedText } from '@/features/expenses/paymentMethod';
 import { useEffect, useRef } from 'react';
 import { AppState, type AlertButton } from 'react-native';
 import { router } from 'expo-router';
@@ -84,6 +85,7 @@ export async function openSharedText(text: string): Promise<void> {
     params: buildSharedTextPrefill({
       amount, currencyCode, merchant, categoryId, date, externalRef,
       description: merchant ? undefined : text,
+      ...paymentFromCapturedText(text, merchant),
     }),
   });
 }

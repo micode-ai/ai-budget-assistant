@@ -1,3 +1,4 @@
+import type { PaymentMethod } from '@budget/shared-types';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { router } from 'expo-router';
 import { showAlert } from '@/utils/alert';
@@ -140,6 +141,8 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
   const [saveImage, setSaveImage] = useState(true);
   const [userPrompt, setUserPrompt] = useState('');
   const [merchant, setMerchant] = useState('');
+  const [payMethod, setPayMethod] = useState<PaymentMethod | null>(null);
+  const [payCard, setPayCard] = useState('');
   /** Long receipt: the user is collecting several photos of one receipt. */
   const [partsMode, setPartsMode] = useState(false);
   /** "Merge with the bank's record" on the confirm card — reset per scan. */
@@ -287,6 +290,9 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
     if (scannedReceipt) {
       setShowConfirm(true);
       setMerchant(resolveExistingMerchant(scannedReceipt.merchant, getDistinctMerchants()));
+      // Prefill only what the receipt prints; a blank stays blank.
+      setPayMethod(scannedReceipt.paymentMethod ?? null);
+      setPayCard(scannedReceipt.paymentMethod === 'card' ? scannedReceipt.paymentCard ?? '' : '');
       setMergeWithBank(defaultMergeWithBank(scannedReceipt.possibleDuplicate));
       setFuelOdometer('');
       useSubscriptionStore.getState().loadUsage();
@@ -446,6 +452,8 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
         ? { vehicleId: fuelVehicle.id, litres: scannedFuel.litres, odometerKm: fuelOdometerKm }
         : null,
     merchant,
+    paymentMethod: payMethod,
+    paymentCard: payCard,
     saveImage,
     imageUri,
     isPdf,
@@ -539,6 +547,10 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
             isPdf={isPdf}
             merchant={merchant}
             onMerchantChange={setMerchant}
+            payMethod={payMethod}
+            payCard={payCard}
+            onPayMethod={setPayMethod}
+            onPayCard={setPayCard}
             items={items}
             onEditItem={handleItemFieldChange}
             onAddItem={handleAddItem}

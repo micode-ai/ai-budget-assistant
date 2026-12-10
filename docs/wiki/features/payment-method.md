@@ -16,6 +16,16 @@ it, and Analytics → Quick Insights shows spend per method once at least one ex
 - `apps/mobile/src/db/expenseRepository.ts`, `stores/expenseStore.ts`, `stores/expenseSync.ts`
 - `apps/mobile/src/features/analytics/useSummaryAnalytics.ts` — `paymentBreakdown`
 
+## Filled in automatically ([ABA-962](https://github.com/micode-ai/ai-budget-assistant/issues/1002))
+
+Four capture paths prefill the method; none of them ever overwrites one the user picked, and an unclear source stays NULL (never `other`).
+
+- **Receipt scan** (app and the three bots): the OCR schema's `paymentMethod` is a strict enum (`cash|card|transfer|other|null`) plus `paymentCard` (the masked number as printed). `ReceiptFinalizerService.receiptPayment` normalizes (an older free-form cached answer still maps) and builds the card label only from a printed masked number. The confirm card shows an editable `PaymentMethodField`; the value also travels into the manual form via `buildReceiptPrefill`.
+- **Statement import**: each parser feeds only its transaction-TYPE text and card-number cell to `paymentFieldsFor` (`import-bank/utils/payment-fields.ts`), never the merchant or title. Wise decides by description prefix. The fields are not part of `buildExternalRef`, so dedup is unchanged.
+- **Bank notification capture / shared bank SMS**: `paymentFromCapturedText` (mobile `features/expenses/paymentMethod.ts`) cuts the merchant out of the text first, so a shop named "Card Factory" never decides it.
+
+The rules are `inferPaymentMethodFromText`, a deliberately duplicated pair — `apps/api/src/common/utils/payment-method-text.ts` canonical, `packages/shared-utils/src/formatting/payment-method-text.ts` mirror for the app — byte-identical below the header, pinned by `paymentMethodTextParity.test.ts`. Change both. Decisions: an ATM / cash withdrawal is never tagged; BLIK, direct debit (Lastschrift, polecenie zapłaty) and transfers are `transfer`; matching uses Unicode-aware word edges because JS `\b` is ASCII-only and misses `kartą`, `gotówka` and every Cyrillic word.
+
 ## Invariants
 
 - NULL means "not recorded", never "cash"; the breakdown keeps untagged rows as an `unspecified` bucket so the parts sum to `totalSpent`.
@@ -27,6 +37,9 @@ it, and Analytics → Quick Insights shows spend per method once at least one ex
 
 ## Known gaps
 
-Editing the method after creation, default to last used, auto-tagging from bank-notification capture / statement
-import, a list filter chip, a chat tool ("how much by card in November?"), per-card cycle spend, the desktop
+Editing the method after creation, default to last used, matching a detected masked card to a label the user already uses for the same last four digits, ING PL / Millennium / Pekao / Monefy imports (no type column to read), a list filter chip, a chat tool ("how much by card in November?"), per-card cycle spend, the desktop
 `ExpenseDialog`, and the public API field are not done.
+
+## History
+
+[ABA-959](https://github.com/micode-ai/ai-budget-assistant/issues/999) added the field (manual only). [ABA-962](https://github.com/micode-ai/ai-budget-assistant/issues/1002) prefills it from receipts, statement imports and bank pushes.

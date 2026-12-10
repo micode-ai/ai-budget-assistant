@@ -61,6 +61,7 @@ export class DkbParser implements BankParser {
           amount: parseGermanAmount(r['Betrag (EUR)']),
           counterparty: r['Auftraggeber / Begünstigter'],
           purpose: r['Verwendungszweck'] || r['Buchungstext'],
+          typeText: r['Buchungstext'],
         }),
       )
       .filter(notNull);

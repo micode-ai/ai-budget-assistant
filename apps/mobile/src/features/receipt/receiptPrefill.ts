@@ -1,5 +1,6 @@
 import type { ExpenseCreatePrefill } from '@/components/expenses/create/ExpenseCreateForm';
 import type { ScannedReceipt } from '@/features/receipt/useReceiptScanner';
+import type { PaymentMethod } from '@budget/shared-types';
 
 export interface ReceiptPrefillInputs {
   receipt: ScannedReceipt;
@@ -12,6 +13,9 @@ export interface ReceiptPrefillInputs {
    * local yet.
    */
   resolveCategoryByName: (name: string) => string | undefined;
+  /** "Paid by" as currently shown in the confirm card (the user may have changed it). */
+  paymentMethod?: PaymentMethod | null;
+  paymentCard?: string;
 }
 
 /**
@@ -40,6 +44,8 @@ export function buildReceiptPrefill({
   receipt,
   merchant,
   resolveCategoryByName,
+  paymentMethod = null,
+  paymentCard = '',
 }: ReceiptPrefillInputs): ExpenseCreatePrefill {
   let categoryId = receipt.categoryId || '';
   if (!categoryId && receipt.categorySuggestion) {
@@ -52,5 +58,7 @@ export function buildReceiptPrefill({
     merchant: merchant.trim(),
     categoryId,
     currencyCode: receipt.currencyCode,
+    ...(paymentMethod ? { paymentMethod } : {}),
+    ...(paymentMethod === 'card' && paymentCard.trim() ? { paymentCard: paymentCard.trim() } : {}),
   };
 }

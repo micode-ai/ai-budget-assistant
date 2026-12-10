@@ -264,3 +264,5 @@ Cuando pagues en un restaurante, introduce la cuenta como importe y rellena el c
 ## Registrar cómo pagaste
 
 Bajo el importe, elige **Efectivo**, **Tarjeta**, **Transferencia** u **Otro** en la fila **Pagado con**; para una tarjeta puedes escribir su nombre (p. ej. Visa 1234). Toca de nuevo la opción para quitarla. El método aparece en el gasto y Análisis muestra **Por método de pago** cuando hay al menos un gasto marcado.
+
+**Se rellena solo.** Un ticket escaneado rellena el método de pago con lo que imprime (efectivo, tarjeta, BLIK) y, si el comprobante del terminal muestra un número de tarjeta enmascarado, también la tarjeta (por ejemplo •1234); revísalo antes de guardar. La importación de extractos y las notificaciones bancarias capturadas marcan los pagos con tarjeta como **Tarjeta** y las transferencias y BLIK como **Transferencia**. Las retiradas de efectivo y lo que no esté claro quedan en blanco, y nunca se reemplaza un método que elegiste tú.

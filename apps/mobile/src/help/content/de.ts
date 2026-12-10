@@ -643,6 +643,8 @@ Wenn du im Restaurant zahlst, gib die Rechnung als Betrag ein und fülle dann da
 ## Zahlungsart festhalten
 
 Wähle unter dem Betrag in der Zeile **Bezahlt mit** **Bar**, **Karte**, **Überweisung** oder **Sonstiges**; bei einer Karte kannst du ihren Namen eingeben (z. B. Visa 1234). Erneutes Tippen hebt die Auswahl auf. Die Zahlungsart erscheint im Ausgabeneintrag, und die Analyse zeigt **Nach Zahlungsart**, sobald mindestens eine Ausgabe markiert ist.
+
+**Wird für dich ausgefüllt.** Ein gescannter Kassenbon füllt **Bezahlt mit** aus dem, was er druckt (bar, Karte, BLIK), und wenn der Terminalbeleg eine maskierte Kartennummer zeigt, auch die Karte (z. B. •1234); prüfe es vor dem Speichern. Ein Kontoauszugsimport und automatisch erfasste Bankbenachrichtigungen markieren Kartenzahlungen als **Karte**, Überweisungen, Lastschriften und BLIK als **Überweisung**. Bargeldabhebungen und alles Unklare bleiben leer, und eine selbst gewählte Zahlungsart wird nie ersetzt.
 `,
   },
   {

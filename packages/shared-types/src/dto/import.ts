@@ -1,3 +1,5 @@
+import type { PaymentMethod } from '../entities/primitives';
+
 export type WiseImportRowKind = 'expense' | 'income' | 'fx';
 
 export interface WiseImportRow {
@@ -18,6 +20,10 @@ export interface WiseImportRow {
   fxRate?: number;
   possibleMerge?: boolean;
   mergeCandidateIds?: string[];
+  /** Expense rows only; read from the statement's transaction type, null/absent when unclear. */
+  paymentMethod?: PaymentMethod | null;
+  /** Short card label ("•8000"), only with paymentMethod 'card'. */
+  paymentCard?: string | null;
 }
 
 export interface WiseImportPreviewResponse {

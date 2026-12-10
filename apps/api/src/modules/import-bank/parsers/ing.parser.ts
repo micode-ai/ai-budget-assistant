@@ -3,6 +3,7 @@ import type { BankParser, ParserOptions, ParserResult } from './parser.interface
 import { parsePolishAmount } from '../utils/polish-amount';
 import { parsePolishDate } from '../utils/polish-date';
 import { suggestCategoryFromMerchantPL } from '../merchants/merchants-pl';
+import { paymentFieldsFor } from '../utils/payment-fields';
 
 export class IngParser implements BankParser {
   id = 'ing' as const;
@@ -51,6 +52,8 @@ export class IngParser implements BankParser {
       description,
       merchant,
       suggestedCategoryName: suggestCategoryFromMerchantPL(merchant),
+      // Type/details columns only when the export has them; never the counterparty or title.
+      ...paymentFieldsFor(kind, r['Typ transakcji'], r['Szczegóły']),
     };
   }
 }

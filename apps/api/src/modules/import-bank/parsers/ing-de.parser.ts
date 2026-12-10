@@ -50,6 +50,8 @@ export class IngDeParser implements BankParser {
           currency: r[iAmount + 1],
           counterparty: (r[iParty] ?? '').replace(/^VISA\s+/i, ''),
           purpose: (iPurpose >= 0 ? r[iPurpose] : '') || r[iText],
+          // The bank prefixes card bookings with "VISA " in the counterparty column.
+          typeText: [iText >= 0 ? r[iText] : '', /^VISA\s/i.test(r[iParty] ?? '') ? 'VISA' : ''].join(' '),
         }),
       )
       .filter(notNull);

@@ -52,6 +52,8 @@ export type SharedTextPrefill = {
   date?: string;
   source: 'notification';
   externalRef?: string;
+  paymentMethod?: string;
+  paymentCard?: string;
 };
 
 export function buildSharedTextPrefill(i: {
@@ -62,6 +64,8 @@ export function buildSharedTextPrefill(i: {
   categoryId?: string;
   date?: Date;
   externalRef?: string;
+  paymentMethod?: string;
+  paymentCard?: string;
 }): SharedTextPrefill {
   const out: SharedTextPrefill = { source: 'notification' };
   if (i.amount != null && i.amount > 0) out.amount = String(i.amount);
@@ -71,5 +75,7 @@ export function buildSharedTextPrefill(i: {
   if (i.categoryId) out.categoryId = i.categoryId;
   if (i.date) out.date = i.date.toISOString();
   if (i.externalRef) out.externalRef = i.externalRef;
+  if (i.paymentMethod) out.paymentMethod = i.paymentMethod;
+  if (i.paymentMethod === 'card' && i.paymentCard) out.paymentCard = i.paymentCard;
   return out;
 }

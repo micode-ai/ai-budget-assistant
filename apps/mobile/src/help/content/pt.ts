@@ -643,6 +643,8 @@ Quando paga num restaurante, introduza a conta como valor e preencha o campo opc
 ## Registar como pagou
 
 Por baixo do valor, escolha **Dinheiro**, **Cartão**, **Transferência** ou **Outro** na linha **Pago com**; para um cartão pode escrever o nome (p. ex. Visa 1234). Toque outra vez na opção para a limpar. O método aparece na despesa e a Análise mostra **Por método de pagamento** assim que houver uma despesa marcada.
+
+**Preenchido por si.** Um talão digitalizado preenche o método de pagamento com o que imprime (numerário, cartão, BLIK) e, quando o talão do terminal mostra um número de cartão mascarado, também o cartão (por exemplo •1234); confirme antes de guardar. A importação de extratos e as notificações bancárias capturadas marcam os pagamentos com cartão como **Cartão** e as transferências e BLIK como **Transferência**. Levantamentos e tudo o que não for claro ficam em branco, e um método escolhido por si nunca é substituído.
 `,
   },
   {

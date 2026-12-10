@@ -234,6 +234,8 @@ export function receiptFields(receipt: ReceiptExpense) {
     date: receipt.date,
     discountAmount: receipt.discountAmount,
     depositAmount: receipt.depositAmount,
+    paymentMethod: receipt.paymentMethod ?? null,
+    paymentCard: receipt.paymentCard ?? null,
     items: receipt.receiptItems || [],
     receiptFingerprint: receipt.fingerprint,
     scanAttestation: receipt.scanAttestation,

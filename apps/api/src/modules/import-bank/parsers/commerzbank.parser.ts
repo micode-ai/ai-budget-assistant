@@ -35,6 +35,7 @@ export class CommerzbankParser implements BankParser {
           currency: r['Währung'],
           counterparty: party,
           purpose,
+          typeText: r['Umsatzart'],
         });
       })
       .filter(notNull);

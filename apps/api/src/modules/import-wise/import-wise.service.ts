@@ -44,6 +44,25 @@ interface WiseRawRow {
   Merchant: string;
   'Total fees': string;
   Note: string;
+  'Card Last Four Digits'?: string;
+}
+
+/**
+ * How a Wise expense was paid, from Wise's own description prefix (never the merchant name:
+ * "Sent money to Card Factory" is a transfer). Anything else (fees, direct debits) stays blank.
+ */
+export function wisePaymentFields(
+  kind: string,
+  r: Pick<WiseRawRow, 'Description' | 'Card Last Four Digits'>,
+): { paymentMethod?: 'card' | 'transfer'; paymentCard?: string } {
+  if (kind !== 'expense') return {};
+  const desc = (r.Description ?? '').trim();
+  const last4 = (r['Card Last Four Digits'] ?? '').trim();
+  if (/^card\s+transaction\b/i.test(desc) || /^\d{4}$/.test(last4)) {
+    return { paymentMethod: 'card', ...(/^\d{4}$/.test(last4) ? { paymentCard: `•${last4}` } : {}) };
+  }
+  if (/^(?:sent\s+money|money\s+sent|transfer\s+to|wise\s+transfer)\b/i.test(desc)) return { paymentMethod: 'transfer' };
+  return {};
 }
 
 
@@ -198,6 +217,7 @@ export class ImportWiseService {
           externalRef: `wise:${r['TransferWise ID']}`,
           suggestedCategoryName: suggestCategory(merchant),
           alreadyImported: false,
+          ...wisePaymentFields(kind, r),
         } as WiseImportRow;
       });
 
@@ -298,6 +318,8 @@ export class ImportWiseService {
                 source: 'import',
                 externalRef: row.externalRef,
                 importBatchId: batchId,
+                paymentMethod: row.paymentMethod ?? null,
+                paymentCard: row.paymentMethod === 'card' ? row.paymentCard ?? null : null,
                 ...(categoryId ? { categoryId } : {}),
               },
               select: { id: true },

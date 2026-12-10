@@ -389,6 +389,9 @@ export class ImportBankService {
             source: 'import',
             externalRef: row.externalRef,
             importBatchId: batchId,
+            // Card details only make sense on a card payment; unclear rows stay null.
+            paymentMethod: row.paymentMethod ?? null,
+            paymentCard: row.paymentMethod === 'card' ? row.paymentCard ?? null : null,
             ...(categoryId ? { categoryId } : {}),
           });
           createdExpenseIds.push(id);

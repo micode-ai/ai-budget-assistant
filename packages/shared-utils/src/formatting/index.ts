@@ -394,3 +394,7 @@ export * from './card-cycle';
 
 // Country -> supported currency and the travel-currency nudge decision
 export * from './country-currency';
+
+// Payment method from free text (twin of the API's common/utils/payment-method-text.ts)
+export { inferPaymentMethodFromText, normalizePaymentMethod, cardLabelFromText } from './payment-method-text';
+export type { PaymentMethodGuess, InferredPaymentMethod } from './payment-method-text';

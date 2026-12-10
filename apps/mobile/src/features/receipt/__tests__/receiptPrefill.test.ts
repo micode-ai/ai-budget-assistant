@@ -89,3 +89,21 @@ describe('buildReceiptPrefill', () => {
     expect(out).toMatchObject({ amount: '12', currencyCode: 'EUR', description: 'Lidl' });
   });
 });
+
+describe('buildReceiptPrefill — paid by', () => {
+  const resolve = () => undefined;
+
+  it('carries the shown method and card into the manual form', () => {
+    const p = buildReceiptPrefill({ receipt: receipt(), merchant: 'X', resolveCategoryByName: resolve, paymentMethod: 'card', paymentCard: ' Visa •1234 ' });
+    expect(p.paymentMethod).toBe('card');
+    expect(p.paymentCard).toBe('Visa •1234');
+  });
+
+  it('drops the card label for any other method, and adds nothing when blank', () => {
+    const cash = buildReceiptPrefill({ receipt: receipt(), merchant: 'X', resolveCategoryByName: resolve, paymentMethod: 'cash', paymentCard: 'Visa' });
+    expect(cash.paymentMethod).toBe('cash');
+    expect(cash.paymentCard).toBeUndefined();
+    const none = buildReceiptPrefill({ receipt: receipt(), merchant: 'X', resolveCategoryByName: resolve });
+    expect('paymentMethod' in none).toBe(false);
+  });
+});

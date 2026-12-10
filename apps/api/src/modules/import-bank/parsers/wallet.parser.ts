@@ -3,6 +3,7 @@ import type { BankParser, ParserOptions, ParserResult } from './parser.interface
 import { parsePolishAmount } from '../utils/polish-amount';
 import { inferSlashDateOrder, parsePolishDate, type DateFormat } from '../utils/polish-date';
 import { sniffDelimiter } from '../utils/delimiter';
+import { paymentFieldsFor } from '../utils/payment-fields';
 
 /**
  * Wallet by BudgetBakers export ("Settings → Export → CSV").
@@ -106,6 +107,8 @@ export class WalletParser implements BankParser {
       description,
       merchant: payee || undefined,
       suggestedCategoryName: category || undefined,
+      // Wallet's explicit paymentType column (CASH, DEBIT_CARD, TRANSFER, ...).
+      ...paymentFieldsFor(kind, get('paymenttype')),
     };
   }
 }

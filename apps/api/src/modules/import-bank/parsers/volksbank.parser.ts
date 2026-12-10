@@ -28,6 +28,7 @@ export class VolksbankParser implements BankParser {
           currency: r['Waehrung'] ?? r['Währung'],
           counterparty: r['Name Zahlungsbeteiligter'],
           purpose: (r['Verwendungszweck'] || r['Buchungstext'] || '').split(/\s(?:EREF|MREF|CRED|IBAN|BIC):/)[0],
+          typeText: r['Buchungstext'],
         }),
       )
       .filter(notNull);

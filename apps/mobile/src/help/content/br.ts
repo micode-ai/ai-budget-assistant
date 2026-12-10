@@ -643,6 +643,8 @@ Quando pagar em um restaurante, digite a conta como valor e preencha o campo opc
 ## Registrar como você pagou
 
 Abaixo do valor, escolha **Dinheiro**, **Cartão**, **Transferência** ou **Outro** na linha **Pago com**; para um cartão você pode digitar o nome (ex.: Visa 1234). Toque de novo na opção para limpar. A forma aparece na despesa e a Análise mostra **Por forma de pagamento** assim que houver uma despesa marcada.
+
+**Preenchido para você.** Um cupom escaneado preenche a forma de pagamento com o que está impresso (dinheiro, cartão, BLIK) e, quando o comprovante da maquininha mostra um número de cartão mascarado, também o cartão (por exemplo •1234); confira antes de salvar. A importação de extratos e as notificações do banco capturadas marcam pagamentos com cartão como **Cartão** e transferências e BLIK como **Transferência**. Saques e o que não estiver claro ficam em branco, e uma forma que você escolheu nunca é substituída.
 `,
   },
   {

@@ -1,6 +1,7 @@
 import * as Papa from 'papaparse';
 import type { BankParser, ParserOptions, ParserResult } from './parser.interface';
 import { suggestCategoryFromMerchantPL } from '../merchants/merchants-pl';
+import { paymentFieldsFor } from '../utils/payment-fields';
 
 /**
  * Revolut CSV export ("Statements → CSV" in the Revolut app).
@@ -116,6 +117,8 @@ export class RevolutParser implements BankParser {
       description,
       merchant,
       suggestedCategoryName: suggestCategoryFromMerchantPL(description),
+      // The Type column (CARD_PAYMENT, TRANSFER, ATM, ...), never the description.
+      ...paymentFieldsFor(kind, r['Type']),
     };
   }
 

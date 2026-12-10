@@ -110,7 +110,10 @@ export interface ParsedReceipt {
   tax: number | null;
   total: number;
   currency: string;
+  /** 'cash' | 'card' | 'transfer' | 'other' as the receipt prints it; null when it does not say. */
   paymentMethod: string | null;
+  /** Masked card the receipt prints ("Visa ****1234"), only with a card payment; null otherwise. */
+  paymentCard?: string | null;
   confidence: number;
   /** Litres / price per litre read off a fuel-station line and validated against its value; null otherwise. */
   fuel?: ReceiptFuel | null;
@@ -137,6 +140,10 @@ export interface ReceiptExpense {
    * and, when the split reconciles, emitted as its own category group.
    */
   depositAmount: number | null;
+  /** How the receipt says it was paid (normalized), prefilled on the expense; null when it does not say. */
+  paymentMethod: 'cash' | 'card' | 'transfer' | 'other' | null;
+  /** Card label from the printed masked number ("Visa •1234"); only with paymentMethod 'card'. */
+  paymentCard: string | null;
   currencyCode: string;
   description: string;
   categoryId: string | null;
@@ -274,10 +281,18 @@ Return a JSON object with the following structure:
   "tax": number or null,
   "total": total amount the customer actually pays (after discount, including tax) — REQUIRED,
   "currency": "USD/EUR/PLN/etc",
-  "paymentMethod": "cash/card/etc or null",
+  "paymentMethod": "cash" | "card" | "transfer" | "other" | null (see payment rules below),
+  "paymentCard": the masked card number exactly as printed (e.g. "VISA ************1234", "**** 5678"), or null (see payment rules below),
   "suggestedCategory": "a category from the available list, or null if none of them genuinely fits this purchase — never pick the closest wrong one; a category that only shares a generic word with the purchase (e.g. 'Zakupy …' / 'Shopping …') is NOT a fit — groceries never go into a building-supplies category",
   "confidence": 0-1 confidence score
 }
+
+Payment rules (paymentMethod / paymentCard):
+- Read the payment line the receipt prints, usually near the total: Polish "Forma płatności", "Płatność", "Gotówka", "Karta", "Karta płatnicza", "BLIK"; elsewhere "Cash", "Card", "Barzahlung", "EC-Karte", "Kartenzahlung", "Efectivo", "Tarjeta", "Espèces", "Carte", "Наличные", "Карта", "Готівка".
+- "card" for any card or phone/watch card payment (Visa, Mastercard, Maestro, contactless, Apple Pay, Google Pay); "cash" for cash; "transfer" for BLIK, bank transfer or a payment from the bank account; "other" only for a voucher, gift card, meal card or loyalty points that paid the whole receipt.
+- "Reszta" / change given back means cash. A receipt split across two methods: the one that paid the larger part.
+- Return null when the receipt does not state how it was paid. Never guess from the store or the amount.
+- paymentCard: only when paymentMethod is "card" AND a masked card number is printed (often on the terminal slip at the bottom). Copy it as printed; never invent digits. Otherwise null.
 
 Store-address rules (merchantAddress / merchantStreet / merchantCity / merchantPostalCode / merchantCountry):
 - These describe the PHYSICAL STORE where the purchase happened (the point of sale) — NOT the seller company's registered office, head office, or legal seat.
@@ -363,7 +378,7 @@ export const RECEIPT_RESPONSE_FORMAT = {
       required: [
         'merchantName', 'merchantAddress', 'merchantStreet', 'merchantCity', 'merchantPostalCode',
         'merchantCountry', 'date', 'time', 'items', 'subtotal', 'discount', 'deposit', 'tax', 'total',
-        'currency', 'paymentMethod', 'suggestedCategory', 'confidence', 'fuel',
+        'currency', 'paymentMethod', 'paymentCard', 'suggestedCategory', 'confidence', 'fuel',
       ],
       properties: {
         merchantName: NULLABLE_STRING,
@@ -395,7 +410,8 @@ export const RECEIPT_RESPONSE_FORMAT = {
         tax: NULLABLE_NUMBER,
         total: NULLABLE_NUMBER,
         currency: NULLABLE_STRING,
-        paymentMethod: NULLABLE_STRING,
+        paymentMethod: { type: ['string', 'null'], enum: ['cash', 'card', 'transfer', 'other', null] },
+        paymentCard: NULLABLE_STRING,
         suggestedCategory: NULLABLE_STRING,
         confidence: NULLABLE_NUMBER,
         fuel: {

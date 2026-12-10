@@ -34,6 +34,7 @@ export class SparkasseParser implements BankParser {
           currency: r['Waehrung'],
           counterparty: r['Beguenstigter/Zahlungspflichtiger'],
           purpose: r['Verwendungszweck'] || r['Buchungstext'],
+          typeText: r['Buchungstext'],
         });
       })
       .filter(notNull);

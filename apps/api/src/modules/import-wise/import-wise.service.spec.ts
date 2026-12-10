@@ -118,6 +118,21 @@ describe('ImportWiseService', () => {
       });
     });
 
+    it('reads card spends and transfers from the Wise description, not the merchant name', async () => {
+      const text = csv(
+        row({ id: 'tw-c', date: '2026-01-10', amount: '-5.00', currency: 'EUR', description: 'Card transaction of 5.00 (EUR) issued by Biedronka' }),
+        row({ id: 'tw-t', date: '2026-01-11', amount: '-9.00', currency: 'EUR', description: 'Sent money to Card Factory' }),
+        row({ id: 'tw-f', date: '2026-01-12', amount: '-1.00', currency: 'EUR', description: 'Wise Charges for: 123' }),
+        row({ id: 'tw-i', date: '2026-01-13', amount: '7.00', currency: 'EUR', description: 'Card transaction refund' }),
+      );
+      const res = await service.parsePreview('acc-1', 'user-1', Buffer.from(text, 'utf-8'));
+      const by = (ref: string) => res.rows.find((r) => r.externalRef === ref)!;
+      expect(by('wise:tw-c').paymentMethod).toBe('card');
+      expect(by('wise:tw-t').paymentMethod).toBe('transfer');
+      expect(by('wise:tw-f').paymentMethod).toBeUndefined();
+      expect(by('wise:tw-i').paymentMethod).toBeUndefined();
+    });
+
     it('classifies a positive amount as income', async () => {
       const text = csv(row({ id: 'tw-2', date: '2026-01-11', amount: '100.00', currency: 'GBP', description: 'Salary' }));
       const res = await service.parsePreview('acc-1', 'user-1', Buffer.from(text, 'utf-8'));
@@ -408,6 +423,21 @@ describe('ImportWiseService', () => {
       expect(res.createdIncomes).toBe(0);
       expect(res.createdExchanges).toBe(0);
       expect(res.batchId).toBe('batch-1');
+    });
+
+    it('writes paymentMethod, and the card label only for a card row', async () => {
+      const tx = txStub();
+      prisma.$transaction.mockImplementation(async (cb: any) => cb(tx));
+      const base = { idx: 0, kind: 'expense', date: '2026-01-10', amount: 5, currencyCode: 'EUR', description: 'x', alreadyImported: false };
+      await service.commit('acc-1', 'user-1', {
+        rows: [
+          { ...base, externalRef: 'wise:a', paymentMethod: 'card', paymentCard: '•1234' },
+          { ...base, idx: 1, externalRef: 'wise:b', paymentMethod: 'transfer', paymentCard: '•1234' },
+          { ...base, idx: 2, externalRef: 'wise:c' },
+        ],
+      } as any);
+      const data = tx.expense.create.mock.calls.map((c: any) => [c[0].data.paymentMethod, c[0].data.paymentCard]);
+      expect(data).toEqual([['card', '•1234'], ['transfer', null], [null, null]]);
     });
 
     it('writes an income row', async () => {

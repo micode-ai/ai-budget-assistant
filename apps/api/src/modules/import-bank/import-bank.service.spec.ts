@@ -304,6 +304,30 @@ describe('ImportBankService.parsePreview', () => {
     expect(res.skippedDuplicates).toBe(2);
   });
 
+  it('commit writes paymentMethod and a card label only for card rows, null otherwise', async () => {
+    prisma.expense.findMany.mockResolvedValue([]);
+    const createMany = jest.fn(async ({ data }: any) => ({ count: data.length }));
+    const tx = { expense: { createMany }, income: { create: jest.fn() }, currencyExchange: { create: jest.fn() } };
+    (prisma as any).$transaction = jest.fn(async (cb: any) => cb(tx));
+    const row = (externalRef: string, extra: Record<string, unknown>) => ({
+      kind: 'expense' as const, externalRef, amount: 10, currencyCode: 'PLN', description: 'x',
+      date: '2026-01-01', alreadyImported: false, ...extra,
+    });
+    await service.commit('acc-1', 'user-1', {
+      rows: [
+        row('r1', { paymentMethod: 'card', paymentCard: '•8000' }),
+        row('r2', { paymentMethod: 'transfer', paymentCard: '•1111' }),
+        row('r3', {}),
+      ],
+    } as any);
+    const data = createMany.mock.calls[0][0].data;
+    expect(data.map((d: any) => [d.paymentMethod, d.paymentCard])).toEqual([
+      ['card', '•8000'],
+      ['transfer', null],
+      [null, null],
+    ]);
+  });
+
   // A ten-year Monefy history is ~12k rows. One `create` per row inside an
   // interactive transaction overran Prisma's 5 s default timeout, and the
   // whole import rolled back. Rows go in with batched createMany under an

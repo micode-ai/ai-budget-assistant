@@ -1,4 +1,4 @@
-import { applyPaymentMethod, breakdownByPaymentMethod, normalizeCard } from '../paymentMethod';
+import { applyPaymentMethod, breakdownByPaymentMethod, normalizeCard, paymentFromCapturedText } from '../paymentMethod';
 
 describe('paymentMethod', () => {
   it('normalizes a card label', () => {
@@ -27,5 +27,27 @@ describe('paymentMethod', () => {
       { key: 'unspecified', total: 1, count: 1 },
     ]);
     expect(out.reduce((s, b) => s + b.total, 0)).toBe(36);
+  });
+});
+
+describe('paymentFromCapturedText', () => {
+  it('reads a card push with its masked number', () => {
+    expect(paymentFromCapturedText('Transakcja kartą *8000: 12,99 PLN ZABKA', 'ZABKA')).toEqual({
+      paymentMethod: 'card',
+      paymentCard: '•8000',
+    });
+  });
+
+  it('reads a BLIK push as a transfer', () => {
+    expect(paymentFromCapturedText('BLIK: płatność 25,00 PLN w Allegro', 'Allegro')).toEqual({ paymentMethod: 'transfer' });
+  });
+
+  it('never lets the merchant name decide', () => {
+    expect(paymentFromCapturedText('Wydano 40,00 PLN w CARD FACTORY', 'CARD FACTORY')).toEqual({});
+  });
+
+  it('leaves an unclear push blank', () => {
+    expect(paymentFromCapturedText('Wydano 40,00 PLN w Biedronka', 'Biedronka')).toEqual({});
+    expect(paymentFromCapturedText(null)).toEqual({});
   });
 });

@@ -1,3 +1,5 @@
+import type { PaymentMethod } from '@budget/shared-types';
+import { applyPaymentMethod } from '@/features/expenses/paymentMethod';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { router } from 'expo-router';
@@ -26,6 +28,9 @@ import type { ScanPart } from '@/features/receipt/receiptParts';
 interface UseReceiptSaveParams {
   scannedReceipt: ScannedReceipt | null;
   merchant: string;
+  /** "Paid by" as shown in the confirm card: prefilled from the scan, editable. */
+  paymentMethod?: PaymentMethod | null;
+  paymentCard?: string;
   saveImage: boolean;
   imageUri: string | null;
   isPdf: boolean;
@@ -114,6 +119,8 @@ const FUEL_LOG_CREATE_TIMEOUT_MS = 60_000;
 export function useReceiptSave({
   scannedReceipt,
   merchant,
+  paymentMethod = null,
+  paymentCard = '',
   saveImage,
   imageUri,
   isPdf,
@@ -227,6 +234,7 @@ export function useReceiptSave({
         currencyCode: scannedReceipt.currencyCode as Currency,
         description: scannedReceipt.description,
         merchant: merchant.trim() || undefined,
+        ...applyPaymentMethod(paymentMethod, paymentCard),
         categoryId: resolvedCategoryId,
         date: expenseDate,
         source: 'ocr',
@@ -368,6 +376,8 @@ export function useReceiptSave({
     const params = buildReceiptPrefill({
       receipt: scannedReceipt,
       merchant,
+      paymentMethod,
+      paymentCard,
       resolveCategoryByName: (name) =>
         useCategoryStore.getState().getCategoryByName(name, 'expense')?.id,
     });

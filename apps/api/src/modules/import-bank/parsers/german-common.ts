@@ -2,6 +2,7 @@ import * as Papa from 'papaparse';
 import { parsePolishAmount } from '../utils/polish-amount';
 import { parsePolishDate } from '../utils/polish-date';
 import { suggestCategoryFromMerchantDE } from '../merchants/merchants-de';
+import { paymentFieldsFor } from '../utils/payment-fields';
 
 /**
  * Helpers shared by the German bank parsers (Sparkasse, DKB, ING Deutschland,
@@ -84,7 +85,7 @@ export function clean(s: string | undefined): string {
  */
 export function germanRow(
   idx: number,
-  f: { date: string; amount: number; currency?: string; counterparty?: string; purpose?: string },
+  f: { date: string; amount: number; currency?: string; counterparty?: string; purpose?: string; typeText?: string },
 ) {
   if (!f.date || !Number.isFinite(f.amount) || f.amount === 0) return null;
   const counterparty = clean(f.counterparty);
@@ -99,6 +100,8 @@ export function germanRow(
     description: purpose || counterparty,
     merchant: counterparty || undefined,
     suggestedCategoryName: suggestCategoryFromMerchantDE(`${counterparty} ${purpose}`),
+    // Booking-type column only (Buchungstext, Umsatzart, N26 Type); never the counterparty or purpose.
+    ...paymentFieldsFor(f.amount < 0 ? 'expense' : 'income', f.typeText),
   };
 }
 

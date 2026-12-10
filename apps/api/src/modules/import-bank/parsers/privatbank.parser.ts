@@ -3,6 +3,7 @@ import type { BankParser, ParserOptions, ParserResult } from './parser.interface
 import { clean, detectCells, notNull } from './german-common';
 import { parsePolishAmount } from '../utils/polish-amount';
 import { parsePolishDate } from '../utils/polish-date';
+import { paymentFieldsFor } from '../utils/payment-fields';
 import { sniffDelimiter } from '../utils/delimiter';
 
 /**
@@ -38,6 +39,7 @@ const COLUMNS = {
   date: ['дата'],
   time: ['час', 'время'],
   category: ['категорія', 'категория'],
+  card: ['картка', 'карта'],
   description: ['опис операції', 'описание операции'],
   cardAmount: ['сума в валюті картки', 'сумма в валюте карты'],
   cardCurrency: ['валюта картки', 'валюта карты'],
@@ -158,6 +160,7 @@ export class PrivatBankParser implements BankParser {
     const k = {
       date: key('date'),
       category: key('category'),
+      card: key('card'),
       description: key('description'),
       cardAmount: key('cardAmount'),
       cardCurrency: key('cardCurrency'),
@@ -191,9 +194,10 @@ export class PrivatBankParser implements BankParser {
             ? `${merchant} (${txAmount.toFixed(2)} ${txCurrency})`
             : merchant;
 
+        const kind = (amount < 0 ? 'expense' : 'income') as 'expense' | 'income';
         return {
           idx,
-          kind: (amount < 0 ? 'expense' : 'income') as 'expense' | 'income',
+          kind,
           date,
           amount: Math.abs(amount),
           currencyCode: currency,
@@ -204,6 +208,8 @@ export class PrivatBankParser implements BankParser {
           // Only Privat24's own category: the Polish brand dictionary's short
           // substrings (BP, HM…) misfire on Ukrainian descriptions.
           suggestedCategoryName: amount < 0 ? bankCategoryHint(cell(r, k.category)) : undefined,
+          // The masked card number in `Картка`; an empty cell (a bank-side row) stays blank.
+          ...paymentFieldsFor(kind, cell(r, k.card)),
         };
       })
       .filter(notNull);

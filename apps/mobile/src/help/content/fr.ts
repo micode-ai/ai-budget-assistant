@@ -643,6 +643,8 @@ Quand vous payez au restaurant, saisissez l'addition comme montant, puis remplis
 ## Indiquer le mode de paiement
 
 Sous le montant, choisissez **Espèces**, **Carte**, **Virement** ou **Autre** dans la ligne **Payé par** ; pour une carte, saisissez son nom (par ex. Visa 1234). Touchez de nouveau le choix pour l'effacer. Le mode apparaît sur la dépense et Analyses affiche **Par mode de paiement** dès qu'une dépense est renseignée.
+
+**Rempli pour vous.** Un ticket scanné remplit le mode de paiement d'après ce qu'il imprime (espèces, carte, BLIK) et, si le ticket du terminal affiche un numéro de carte masqué, la carte aussi (par exemple •1234) ; vérifiez avant d'enregistrer. L'import de relevé et les notifications bancaires capturées marquent les paiements par carte comme **Carte**, les virements, prélèvements et BLIK comme **Virement**. Les retraits d'espèces et tout ce qui n'est pas clair restent vides, et un mode que vous avez choisi n'est jamais remplacé.
 `,
   },
   {

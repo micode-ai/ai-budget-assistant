@@ -3,6 +3,7 @@ import type { BankParser, ParserOptions, ParserResult } from './parser.interface
 import { parsePolishAmount } from '../utils/polish-amount';
 import { parsePolishDate } from '../utils/polish-date';
 import { suggestCategoryFromMerchantPL } from '../merchants/merchants-pl';
+import { paymentFieldsFor } from '../utils/payment-fields';
 
 /**
  * Real mBank CSV exports begin with a multi-line metadata preamble
@@ -98,6 +99,8 @@ export class MBankParser implements BankParser {
       description,
       merchant,
       suggestedCategoryName: suggestCategoryFromMerchantPL(categorySource),
+      // Operation type + card-number column only; the title/counterparty is a merchant.
+      ...paymentFieldsFor(kind, opis, r['#Numer karty']),
     };
   }
 }

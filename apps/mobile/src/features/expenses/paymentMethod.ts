@@ -1,4 +1,5 @@
 import type { PaymentMethod } from '@budget/shared-types';
+import { inferPaymentMethodFromText } from '@budget/shared-utils';
 
 /**
  * How an expense was paid (ABA-959). NULL means "not recorded", never "cash".
@@ -50,4 +51,24 @@ export function breakdownByPaymentMethod(
     map.set(key, b);
   }
   return [...map.values()].sort((a, b) => b.total - a.total);
+}
+
+/**
+ * "Paid by" read off a captured bank push or a shared bank SMS: card wording or a masked
+ * card number → card (with its label), BLIK / transfer wording → transfer. The merchant is
+ * cut out first, so a shop called "Card Factory" never decides it. Unclear → nothing.
+ */
+export function paymentFromCapturedText(
+  text: string | null | undefined,
+  merchant?: string | null,
+): { paymentMethod?: PaymentMethod; paymentCard?: string } {
+  let body = text ?? '';
+  const m = merchant?.trim();
+  if (m) body = body.replace(new RegExp(m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), ' ');
+  const guess = inferPaymentMethodFromText(body);
+  if (!guess.method) return {};
+  return {
+    paymentMethod: guess.method,
+    ...(guess.method === 'card' && guess.card ? { paymentCard: normalizeCard(guess.card) } : {}),
+  };
 }

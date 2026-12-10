@@ -264,3 +264,5 @@ When you pay at a restaurant, enter the bill as the amount, then fill the option
 ## Recording how you paid
 
 Under the amount, pick **Cash**, **Card**, **Transfer** or **Other** in the **Paid by** row; for a card you can type its name (for example Visa 1234). Tap the chosen chip again to clear it. The method shows on the expense, and Analytics gets a **By payment method** row once at least one expense is tagged.
+
+**Filled in for you.** A scanned receipt fills **Paid by** from what it prints (cash, card, BLIK) and, when the terminal slip shows a masked card number, the card (for example •1234); check it before saving. A bank-statement import and an auto-captured bank notification tag card payments as **Card** and transfers and BLIK as **Transfer**. Cash withdrawals and anything unclear stay blank, and a method you picked yourself is never replaced.

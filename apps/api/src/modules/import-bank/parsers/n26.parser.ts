@@ -46,6 +46,8 @@ export class N26Parser implements BankParser {
           currency: 'EUR',
           counterparty: pick(r, 'Partner Name', 'Payee', 'Empfänger'),
           purpose: purpose === '-' ? '' : purpose,
+          // N26 books card spends as "Presentment" / "MasterCard Payment"; the rules do not know the former.
+          typeText: /^presentment$/i.test(pick(r, 'Type', 'Typ')) ? 'Card payment' : pick(r, 'Type', 'Typ'),
         });
       })
       .filter(notNull);

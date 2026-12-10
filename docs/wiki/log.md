@@ -536,6 +536,7 @@ Newest last within each section.
 - 2026-12-10 · [ABA-961](https://github.com/micode-ai/ai-budget-assistant/issues/1001) — month calendar heatmap (median-relative shading, tap a day → drill-down) on the Analytics tab; found the year-scale ABA-798 grid already existed and kept both — `features/analytics-tab-breakdowns.md`.
 - 2026-12-10 · [ABA-958](https://github.com/micode-ai/ai-budget-assistant/issues/998) — fix: the merchant page crashed on open (web 1.56.0+0f07cee, `Invalid option` from `toLocaleDateString`) because `formatDate` merged its year/month/day defaults into a passed `dateStyle`; `formatDate` now skips defaults when a style is given — `features/merchants.md`.
 - 2026-12-10 · [ABA-958](https://github.com/micode-ai/ai-budget-assistant/issues/998) — fix: on desktop web the expense dialog stayed open over the merchant page (the link now calls `onNavigateAway` first), and the merchant value is drawn as a link (primary, underline, chevron) — `features/merchants.md`.
+- 2026-12-10 · [ABA-962](https://github.com/micode-ai/ai-budget-assistant/issues/1002) — "Paid by" is now prefilled from a scanned receipt (strict OCR enum + printed masked card), bank-statement type columns and bank pushes, through the API/shared-utils twin `inferPaymentMethodFromText`; ATM never tagged, unclear stays NULL, merchant text never decides; JS `\b` is ASCII-only so the matchers use Unicode edges — `features/payment-method.md`.
 
 ## Queries
 

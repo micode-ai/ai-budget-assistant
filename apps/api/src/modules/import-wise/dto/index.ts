@@ -1,6 +1,6 @@
-import { IsArray, IsBoolean, IsNumber, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { IsArray, IsBoolean, IsIn, IsNumber, IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
-import type { WiseImportRowKind } from '@budget/shared-types';
+import type { WiseImportRowKind, PaymentMethod } from '@budget/shared-types';
 
 export class WiseImportRowDto {
   @IsNumber()
@@ -54,6 +54,15 @@ export class WiseImportRowDto {
   @IsOptional()
   @IsNumber()
   fxRate?: number;
+
+  @IsOptional()
+  @IsIn(['cash', 'card', 'transfer', 'other'])
+  paymentMethod?: PaymentMethod | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(40)
+  paymentCard?: string | null;
 }
 
 export class WiseImportCommitDto {

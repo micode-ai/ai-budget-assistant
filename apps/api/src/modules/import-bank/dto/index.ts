@@ -1,8 +1,8 @@
 import {
-  IsArray, IsBoolean, IsIn, IsNumber, IsObject, IsOptional, IsString, ValidateNested,
+  IsArray, IsBoolean, IsIn, IsNumber, IsObject, IsOptional, IsString, MaxLength, ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-import type { ImportRowKind, ColumnMapping } from '@budget/shared-types';
+import type { ImportRowKind, ColumnMapping, PaymentMethod } from '@budget/shared-types';
 import { PARSERS } from '../parsers/registry';
 
 export class ImportRowDto {
@@ -66,6 +66,15 @@ export class ImportRowDto {
   @IsOptional()
   @IsNumber()
   fxRate?: number;
+
+  @IsOptional()
+  @IsIn(['cash', 'card', 'transfer', 'other'])
+  paymentMethod?: PaymentMethod | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(40)
+  paymentCard?: string | null;
 }
 
 export class OwnTransferPairBodyDto {

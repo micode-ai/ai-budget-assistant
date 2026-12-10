@@ -79,6 +79,27 @@ describe('ReceiptFinalizerService', () => {
     expect(result.categorySuggestion).toBeNull();
   });
 
+  describe('payment method (prefilled from what the receipt prints)', () => {
+    it('keeps a card answer and builds the label from the printed masked number', async () => {
+      const r = await runFinalize({ paymentMethod: 'card', paymentCard: 'VISA ************1234' });
+      expect(r.paymentMethod).toBe('card');
+      expect(r.paymentCard).toBe('Visa •1234');
+    });
+
+    it('maps a free-form answer from an older cached parse', async () => {
+      const r = await runFinalize({ paymentMethod: 'Gotówka', paymentCard: undefined });
+      expect(r.paymentMethod).toBe('cash');
+      expect(r.paymentCard).toBeNull();
+    });
+
+    it('drops a card label on a non-card payment and leaves an unstated payment blank', async () => {
+      expect((await runFinalize({ paymentMethod: 'cash', paymentCard: '**** 1234' })).paymentCard).toBeNull();
+      const none = await runFinalize({ paymentMethod: null });
+      expect(none.paymentMethod).toBeNull();
+      expect(none.paymentCard).toBeNull();
+    });
+  });
+
   describe('merchant rules (learned category wins over the model guess)', () => {
     it('a merchant rule wins over the model\'s suggested category', async () => {
       merchantRulesMock.getRulesMap.mockResolvedValue(new Map([['zabka', 'cat-groceries']]));

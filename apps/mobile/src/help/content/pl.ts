@@ -643,6 +643,8 @@ Płacąc w restauracji, wpisz rachunek jako kwotę, a następnie wypełnij opcjo
 ## Sposób płatności
 
 Pod kwotą wybierz **Gotówka**, **Karta**, **Przelew** lub **Inne** w wierszu **Zapłacono**; dla karty możesz wpisać jej nazwę (np. Visa 1234). Ponowne dotknięcie czipa czyści wybór. Sposób widać przy wydatku, a w Analityce pojawia się wiersz **Wg sposobu płatności**, gdy oznaczono choć jeden wydatek.
+
+**Uzupełnia się samo.** Zeskanowany paragon wypełnia **Zapłacono** tym, co na nim wydrukowano (gotówka, karta, BLIK), a gdy wydruk z terminala pokazuje zamaskowany numer karty — także kartę (np. •1234); sprawdź przed zapisaniem. Import wyciągu i automatycznie przechwycone powiadomienia banku oznaczają płatności kartą jako **Karta**, a przelewy i BLIK jako **Przelew**. Wypłaty z bankomatu i wszystko niejasne zostają puste, a sposobu wybranego przez Ciebie nic nie nadpisuje.
 `,
   },
   {

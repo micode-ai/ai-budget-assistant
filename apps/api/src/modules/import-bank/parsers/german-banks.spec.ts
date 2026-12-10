@@ -182,3 +182,25 @@ describe('German helpers', () => {
     expect(suggestCategoryFromMerchantDE('Erika Müller')).toBeUndefined();
   });
 });
+
+describe('German bank payment method (booking-type column only)', () => {
+  it('ING DE: the VISA prefix marks a card booking, a standing order is a transfer', () => {
+    const { rows } = parseFixture('ing-de.csv');
+    expect(rows[0].paymentMethod).toBe('card');
+    expect(rows[1].paymentMethod).toBe('transfer');
+  });
+
+  it('N26: Presentment is a card spend; income stays blank', () => {
+    const { rows } = parseFixture('n26.csv');
+    expect(rows[0].paymentMethod).toBe('card');
+    expect(rows[1].paymentMethod).toBeUndefined();
+  });
+
+  it('Sparkasse / Commerzbank / comdirect: Buchungstext, Umsatzart and Vorgang; unclear stays blank', () => {
+    const sp = parseFixture('sparkasse-camt.csv').rows;
+    expect(sp.find((r) => r.description.startsWith('KOSTEN KONTO'))!.paymentMethod).toBeUndefined();
+    expect(sp.find((r) => r.description.includes('Debitk'))!.paymentMethod).toBe('card');
+    expect(parseFixture('commerzbank.csv').rows[0].paymentMethod).toBe('transfer');
+    expect(parseFixture('dkb.csv').rows.every((r) => r.paymentMethod === undefined)).toBe(true);
+  });
+});

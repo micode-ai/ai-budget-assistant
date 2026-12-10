@@ -53,6 +53,7 @@ export class ComdirectParser implements BankParser {
           currency,
           counterparty: party,
           purpose: purpose || r['Vorgang'],
+          typeText: r['Vorgang'],
         });
       })
       .filter(notNull);

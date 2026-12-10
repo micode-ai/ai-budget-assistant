@@ -3,6 +3,7 @@ import type { BankParser, ParserOptions, ParserResult } from './parser.interface
 import { parsePolishAmount } from '../utils/polish-amount';
 import { parsePolishDate } from '../utils/polish-date';
 import { suggestCategoryFromMerchantPL } from '../merchants/merchants-pl';
+import { paymentFieldsFor } from '../utils/payment-fields';
 
 interface PkoColIndex {
   date: number;
@@ -68,16 +69,20 @@ export class PkoParser implements BankParser {
     const currencyCode = (idx.currency >= 0 ? (cells[idx.currency] ?? '').trim() : '') || 'PLN';
     const typ = idx.type >= 0 ? (cells[idx.type] ?? '').trim() : '';
     const description = this.buildDescription(cells, idx) || typ;
+    // Only the transaction type and the card-number cell: the merchant must never be read as a card.
+    const cardCell = cells.find((c) => /Numer karty:/i.test(c ?? '')) ?? '';
+    const kind = amount < 0 ? ('expense' as const) : ('income' as const);
 
     return {
       idx: i,
-      kind: amount < 0 ? ('expense' as const) : ('income' as const),
+      kind,
       date,
       amount: Math.abs(amount),
       currencyCode,
       description,
       merchant: description || undefined,
       suggestedCategoryName: suggestCategoryFromMerchantPL(description),
+      ...paymentFieldsFor(kind, typ, cardCell),
     };
   }
 

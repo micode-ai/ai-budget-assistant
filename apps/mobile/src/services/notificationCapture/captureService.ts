@@ -1,3 +1,4 @@
+import { paymentFromCapturedText } from '@/features/expenses/paymentMethod';
 /**
  * Notification Auto-Capture service.
  * Subscribes to onBankNotification DeviceEventEmitter events (Android only) and
@@ -154,6 +155,7 @@ async function handleBankNotification(payload: BankNotificationPayload): Promise
         currencyCode: currencyCode as any,
         description: capturedExpenseDescription(merchant, sourceLabel()),
         merchant: merchant ?? undefined,
+        ...paymentFromCapturedText(`${payload.title ?? ''} ${payload.text ?? ''}`, merchant),
         date: occurredAt,
         categoryId,
         source: 'notification',

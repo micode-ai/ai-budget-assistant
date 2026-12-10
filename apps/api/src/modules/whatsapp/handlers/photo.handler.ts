@@ -88,6 +88,9 @@ interface PendingReceiptData {
   date: string | null;
   discountAmount: number | null;
   depositAmount: number | null;
+  /** Printed payment method and card label from the scan (prefilled, never guessed). */
+  paymentMethod?: 'cash' | 'card' | 'transfer' | 'other' | null;
+  paymentCard?: string | null;
   merchant: string | null | undefined;
   location?: { lat: number; lng: number; name?: string } | null;
   categorySplits?: ReceiptExpense['categorySplits'];
@@ -319,6 +322,8 @@ export class PhotoHandler {
       date: receipt.date,
       discountAmount: receipt.discountAmount,
       depositAmount: receipt.depositAmount,
+      paymentMethod: receipt.paymentMethod ?? null,
+      paymentCard: receipt.paymentCard ?? null,
       merchant: receipt.merchant,
       location: receipt.location,
       categorySplits: receipt.categorySplits ?? [],
@@ -598,6 +603,8 @@ export class PhotoHandler {
         amount: data.amount,
         discountAmount: data.discountAmount || undefined,
         depositAmount: data.depositAmount || undefined,
+        paymentMethod: data.paymentMethod ?? undefined,
+        paymentCard: data.paymentCard ?? undefined,
         currencyCode: data.currencyCode,
         description: data.description,
         merchant: data.merchant ?? undefined,

@@ -30,6 +30,7 @@ import {
   usableCommunitySalt,
 } from '../../community-prices/scan-attestation.util';
 import { isDepositCategoryName } from '../../../common/utils/deposit-category';
+import { normalizePaymentMethod, cardLabelFromText } from '../../../common/utils/payment-method-text';
 import { reconcileReceiptCategory } from '../utils/receipt-overall-category.util';
 import type {
   CategoryWithName,
@@ -141,6 +142,7 @@ export class ReceiptFinalizerService {
       amount: parsed.total || 0,
       discountAmount: parsed.discount || null,
       depositAmount: parsed.deposit || null,
+      ...this.receiptPayment(parsed.paymentMethod, parsed.paymentCard),
       currencyCode: parsed.currency || 'USD',
       description,
       categoryId: ruleCategoryId ?? matchedCategory?.id ?? null,
@@ -154,6 +156,19 @@ export class ReceiptFinalizerService {
       priceFindings: [],
       categorySplits: [],
     };
+  }
+
+  /**
+   * The receipt's printed payment method, normalized (a free-form answer from an older
+   * cached parse still maps), and a card label built only from a printed masked number.
+   */
+  private receiptPayment(
+    rawMethod: string | null | undefined,
+    rawCard: string | null | undefined,
+  ): { paymentMethod: ReceiptExpense['paymentMethod']; paymentCard: string | null } {
+    const paymentMethod = normalizePaymentMethod(rawMethod);
+    const paymentCard = paymentMethod === 'card' && rawCard ? cardLabelFromText(rawCard)?.slice(0, 40) ?? null : null;
+    return { paymentMethod, paymentCard };
   }
 
   /**

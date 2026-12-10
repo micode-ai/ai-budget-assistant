@@ -1,3 +1,4 @@
+import type { PaymentMethod } from '@budget/shared-types';
 import { useState, useCallback, useRef } from 'react';
 import * as ImagePicker from 'expo-image-picker';
 import { PICKER_TYPES, isPdfAsset } from './pickerTypes';
@@ -49,6 +50,10 @@ export interface ScannedReceipt {
   amount: number;
   discountAmount: number | null;
   depositAmount: number | null;
+  /** How the receipt says it was paid; null when it does not say (absent from older servers). */
+  paymentMethod?: PaymentMethod | null;
+  /** Card label from a printed masked number ("Visa •1234"); only with `card`. */
+  paymentCard?: string | null;
   currencyCode: string;
   description: string;
   categoryId: string | null;

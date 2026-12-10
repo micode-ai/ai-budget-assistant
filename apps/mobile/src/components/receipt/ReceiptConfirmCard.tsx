@@ -7,6 +7,8 @@ import type { Currency } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import { MerchantInput } from '@/components/MerchantInput';
+import { PaymentMethodField } from '@/components/expenses/create/PaymentMethodField';
+import type { PaymentMethod } from '@budget/shared-types';
 import PriceFindingsCard from '@/components/receipt/PriceFindingsCard';
 import DuplicateReceiptBanner from '@/components/receipt/DuplicateReceiptBanner';
 import CategorySplitChips from '@/components/receipt/CategorySplitChips';
@@ -23,6 +25,11 @@ interface Props {
   isPdf: boolean;
   merchant: string;
   onMerchantChange: (text: string) => void;
+  /** "Paid by", prefilled from what the receipt prints; the user may change or clear it. */
+  payMethod: PaymentMethod | null;
+  payCard: string;
+  onPayMethod: (m: PaymentMethod | null) => void;
+  onPayCard: (text: string) => void;
   /** Local, editable copy of the receipt's line items (ABA
    * receipt-line-item-editing) — from `useReceiptCategorySplit`, NOT
    * `scannedReceipt.receiptItems` directly. */
@@ -72,6 +79,10 @@ export default function ReceiptConfirmCard({
   isPdf,
   merchant,
   onMerchantChange,
+  payMethod,
+  payCard,
+  onPayMethod,
+  onPayCard,
   items,
   onEditItem,
   onAddItem,
@@ -167,6 +178,10 @@ export default function ReceiptConfirmCard({
 
         <View style={styles.merchantField}>
           <MerchantInput value={merchant} onChangeText={onMerchantChange} />
+        </View>
+
+        <View style={styles.merchantField}>
+          <PaymentMethodField method={payMethod} card={payCard} onMethod={onPayMethod} onCard={onPayCard} />
         </View>
 
         <View style={styles.expenseRow}>

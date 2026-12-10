@@ -2,6 +2,7 @@ import * as Papa from 'papaparse';
 import type { BankParser, ParserOptions, ParserResult } from './parser.interface';
 import { parsePolishAmount } from '../utils/polish-amount';
 import { sniffDelimiter } from '../utils/delimiter';
+import { paymentFieldsFor } from '../utils/payment-fields';
 
 /**
  * "Money Manager" exports. Two unrelated apps ship under that name and users
@@ -135,6 +136,8 @@ export class MoneyManagerParser implements BankParser {
       description,
       merchant: note || desc || undefined,
       suggestedCategoryName: category ? (subcategory ? `${category} / ${subcategory}` : category) : undefined,
+      // The Account Type column (Cash / Card / Bank Accounts); only the first two read as a method.
+      ...paymentFieldsFor(kind, get('account type')),
     };
   }
 

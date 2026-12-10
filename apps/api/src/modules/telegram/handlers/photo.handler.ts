@@ -124,6 +124,9 @@ interface PendingReceiptData {
   date: string | null;
   discountAmount: number | null;
   depositAmount: number | null;
+  /** Printed payment method and card label from the scan (prefilled, never guessed). */
+  paymentMethod?: 'cash' | 'card' | 'transfer' | 'other' | null;
+  paymentCard?: string | null;
   items: Array<{
     description: string;
     /** Category the scan classified this line into; survives even when the
@@ -679,6 +682,8 @@ export class PhotoHandler {
           amount: data.amount,
           discountAmount: data.discountAmount || undefined,
           depositAmount: data.depositAmount || undefined,
+          paymentMethod: data.paymentMethod ?? undefined,
+          paymentCard: data.paymentCard ?? undefined,
           currencyCode: data.currencyCode,
           description: data.description,
           merchant: data.merchant,

@@ -2,6 +2,7 @@ import type { BankParser, ParserOptions, ParserResult } from './parser.interface
 import { parsePolishAmount } from '../utils/polish-amount';
 import { parsePolishDate } from '../utils/polish-date';
 import { suggestCategoryFromMerchantPL } from '../merchants/merchants-pl';
+import { paymentFieldsFor } from '../utils/payment-fields';
 
 // Thousands separator in Polish amounts may be a regular space or a
 // non-breaking space; build the class at runtime to keep the source ASCII.
@@ -123,6 +124,8 @@ export class ErsteParser implements BankParser {
       description,
       merchant: description || undefined,
       suggestedCategoryName: suggestCategoryFromMerchantPL(opisFull),
+      // The wording before the merchant only ("TRANSAKCJA KARTĄ DOP. VISA ... KARTĄ"), never the merchant.
+      ...paymentFieldsFor(kind, cardM ? `${opisFull.slice(0, cardM.index)} KARTĄ` : b.opis[0]),
     };
   }
 }
