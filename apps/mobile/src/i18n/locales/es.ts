@@ -445,6 +445,8 @@ export default {
     totalSavingsText: 'Ahorraste {{amount}} en descuentos este {{range}}.',
     totalDepositsPaid: 'Depósitos pagados',
     totalDepositsPaidText: 'Pagaste {{amount}} en depósitos de envases retornables este {{range}}.',
+    totalTipsPaid: 'Propinas',
+    totalTipsPaidText: 'De ello, {{amount}} fueron propinas este {{range}}.',
     savingsDetailDiscountTitle: 'Ahorros por descuento',
     savingsDetailDepositTitle: 'Depósitos pagados',
     savingsDetailByStore: 'Por tienda',

@@ -210,6 +210,11 @@ export default function ExpenseDetailScreen() {
               {t('receipt.deposit')}: {formatCurrency(expense.depositAmount, expense.currencyCode)}
             </Text>
           )}
+          {expense.tipAmount != null && expense.tipAmount > 0 && (
+            <Text style={styles.discountText}>
+              {t('tip.label')}: {formatCurrency(expense.tipAmount, expense.currencyCode)}
+            </Text>
+          )}
           <View style={styles.sourceBadge}>
             <Ionicons
               name={(sourceIcon[expense.source] || 'help-circle-outline') as any}

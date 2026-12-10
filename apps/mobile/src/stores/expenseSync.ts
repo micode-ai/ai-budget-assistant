@@ -269,6 +269,7 @@ export async function syncPendingExpenses(
         // ENCRYPTION_FIELDS tier and is not fed to maybeEncrypt, so a tier-2
         // account stores its deposit in clear. Known gap — see CLAUDE.md.
         depositAmount: expense.depositAmount,
+        tipAmount: expense.tipAmount,
         currencyCode: expense.currencyCode,
         description: encPayload.description ?? expense.description,
         notes: encPayload.notes ?? expense.notes,
@@ -550,6 +551,7 @@ async function _doPullAndMerge(
           se.discountAmount != null ? Number(se.discountAmount) : undefined;
         const serverDeposit =
           se.depositAmount != null ? Number(se.depositAmount) : undefined;
+        const serverTip = se.tipAmount != null ? Number(se.tipAmount) : undefined;
         const localExpense = localById.get(expenseId);
         const serverProjectId =
           se.projectExpenses &&
@@ -573,6 +575,7 @@ async function _doPullAndMerge(
           amount: Number(decrypted.amount),
           discountAmount: serverDiscount ?? localExpense?.discountAmount,
           depositAmount: serverDeposit ?? localExpense?.depositAmount,
+          tipAmount: serverTip ?? localExpense?.tipAmount,
           splits: serverSplits ?? localExpense?.splits,
           currencyCode: decrypted.currencyCode,
           description: decrypted.description ?? undefined,

@@ -445,6 +445,8 @@ export default {
     totalSavingsText: 'Sie haben {{amount}} durch Rabatte in diesem {{range}} gespart.',
     totalDepositsPaid: 'Gezahltes Pfand',
     totalDepositsPaidText: 'Sie haben {{amount}} Pfand für Mehrwegverpackungen in diesem {{range}} gezahlt.',
+    totalTipsPaid: 'Trinkgeld',
+    totalTipsPaidText: 'Davon {{amount}} Trinkgeld in diesem {{range}}.',
     savingsDetailDiscountTitle: 'Rabattersparnis',
     savingsDetailDepositTitle: 'Gezahltes Pfand',
     savingsDetailByStore: 'Nach Geschäft',

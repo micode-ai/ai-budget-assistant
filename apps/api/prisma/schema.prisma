@@ -618,6 +618,8 @@ model Expense {
   amount              Decimal   @db.Decimal(12, 2)
   discountAmount      Decimal?  @map("discount_amount") @db.Decimal(12, 2)
   depositAmount       Decimal?  @map("deposit_amount") @db.Decimal(12, 2)
+  /// Tip / service charge already INCLUDED in `amount` (an "of which" figure, ABA-957).
+  tipAmount           Decimal?  @map("tip_amount") @db.Decimal(12, 2)
   worthIt             Boolean?  @map("worth_it")
   /// Ticked by the user after matching it against the bank (ABA-944).
   isCleared           Boolean   @default(false) @map("is_cleared")

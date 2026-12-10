@@ -633,6 +633,10 @@ Se um valor for pelo menos dez vezes o habitual da categoria, a app pergunta uma
 ### Anexar documentos a uma despesa
 
 Abra uma despesa e toque em **Adicionar documento** no cartão **Documentos** para anexar uma fatura em PDF ou uma foto da garantia (até 3 ficheiros de 5 MB). Toque num ficheiro para o abrir ou partilhar, ou no caixote para o remover. As fotos são reduzidas antes do envio. As despesas cifradas não aceitam documentos.
+
+## Registar uma gorjeta
+
+Quando paga num restaurante, introduza a conta como valor e preencha o campo opcional **Gorjeta** ou toque em 5%, 10%, 15% ou 20%. O total guardado é a conta mais a gorjeta, e a gorjeta fica registada à parte: aparece na despesa e como linha **Gorjetas** na análise.
 `,
   },
   {

@@ -633,6 +633,10 @@ Is een bedrag minstens tien keer zo hoog als gebruikelijk in die categorie, dan 
 ### Documenten aan een uitgave koppelen
 
 Open een uitgave en tik op **Document toevoegen** in de kaart **Documenten** om een factuur als pdf of een garantiefoto toe te voegen (maximaal 3 bestanden van 5 MB). Tik op een bestand om het te openen of te delen, of op de prullenbak om het te verwijderen. Foto’s worden vóór het uploaden verkleind. Versleutelde uitgaven kunnen geen documenten bevatten.
+
+## Een fooi vastleggen
+
+Als je in een restaurant betaalt, voer de rekening in als bedrag en vul dan het optionele veld **Fooi** in of tik op 5%, 10%, 15% of 20%. Het opgeslagen totaal is de rekening plus de fooi, en de fooi wordt apart bewaard: je ziet hem bij de uitgave en als rij **Fooien** in de analyse.
 `,
   },
   {

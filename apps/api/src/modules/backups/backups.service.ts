@@ -484,7 +484,7 @@ export class BackupsService {
           userId, accountId, clientId: exp.clientId,
           // Remap to this account's category id; null if the category wasn't restored.
           categoryId: remap(maps.category, exp.categoryId),
-          amount: exp.amount, discountAmount: exp.discountAmount, depositAmount: exp.depositAmount,
+          amount: exp.amount, discountAmount: exp.discountAmount, depositAmount: exp.depositAmount, tipAmount: exp.tipAmount,
           currencyCode: exp.currencyCode || 'USD',
           description: exp.description, notes: exp.notes, merchant: exp.merchant,
           date: new Date(exp.date), time: exp.time,

@@ -445,6 +445,8 @@ export default {
     totalSavingsText: 'Poupou {{amount}} em descontos (período: {{range}}).',
     totalDepositsPaid: 'Depósitos pagos',
     totalDepositsPaidText: 'Pagou {{amount}} em depósitos de embalagens retornáveis (período: {{range}}).',
+    totalTipsPaid: 'Gorjetas',
+    totalTipsPaidText: 'Dos quais {{amount}} em gorjetas (período: {{range}}).',
     savingsDetailDiscountTitle: 'Poupança em descontos',
     savingsDetailDepositTitle: 'Depósitos pagos',
     savingsDetailByStore: 'Por loja',

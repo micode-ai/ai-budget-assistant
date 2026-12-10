@@ -27,6 +27,7 @@ export interface CreateExpenseDto {
   amount: number;
   discountAmount?: number;
   depositAmount?: number;
+  tipAmount?: number;
   /** "Worth it?" rating; `null` on update clears it. */
   worthIt?: boolean | null;
   /** Checked against the bank by hand. */
@@ -79,6 +80,7 @@ export interface UpdateExpenseDto {
   amount?: number;
   discountAmount?: number;
   depositAmount?: number;
+  tipAmount?: number;
   /** "Worth it?" rating; `null` on update clears it. */
   worthIt?: boolean | null;
   /** Checked against the bank by hand. */

@@ -633,6 +633,10 @@ If an amount is at least ten times what you usually spend in that category, the 
 ### Attaching documents to an expense
 
 Open an expense and tap **Add document** in the **Documents** card to attach an invoice PDF or a warranty photo (up to 3 files, 5 MB each). Tap a file to open or share it, or the bin to remove it. Photos are shrunk before upload. Editors and owners can add files; encrypted expenses cannot hold documents.
+
+## Recording a tip
+
+When you pay at a restaurant, enter the bill as the amount, then fill the optional **Tip** field or tap 5%, 10%, 15% or 20%. The saved total is the bill plus the tip, and the tip is kept separately: it shows on the expense and as a **Tips** row in Analytics, so you can see what you really pay for food versus what you leave on top.
 `,
   },
   {

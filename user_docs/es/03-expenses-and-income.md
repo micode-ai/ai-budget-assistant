@@ -254,3 +254,7 @@ Si un importe es al menos diez veces lo habitual en esa categoría, la app pregu
 ### Adjuntar documentos a un gasto
 
 Abre un gasto y toca **Añadir documento** en la tarjeta **Documentos** para adjuntar una factura en PDF o una foto de garantía (hasta 3 archivos de 5 MB). Toca un archivo para abrirlo o compartirlo, o la papelera para quitarlo. Las fotos se reducen antes de subirlas. Los gastos cifrados no admiten documentos.
+
+## Registrar una propina
+
+Cuando pagues en un restaurante, introduce la cuenta como importe y rellena el campo opcional **Propina** o pulsa 5 %, 10 %, 15 % o 20 %. El total guardado es la cuenta más la propina, y esta se conserva por separado: aparece en el gasto y como fila **Propinas** en Análisis.

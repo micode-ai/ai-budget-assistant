@@ -611,6 +611,13 @@ async function runInitializeDatabase(): Promise<void> {
       // Column already exists, ignore
     }
 
+    // Add tip_amount column to expenses (tip / service charge included in amount)
+    try {
+      expoDb.execSync(`ALTER TABLE expenses ADD COLUMN tip_amount REAL`);
+    } catch {
+      // Column already exists, ignore
+    }
+
     // Add worth_it column to expenses ("Worth it?" rating, 0/1/NULL)
     try {
       expoDb.execSync(`ALTER TABLE expenses ADD COLUMN worth_it INTEGER`);

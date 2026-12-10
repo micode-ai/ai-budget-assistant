@@ -55,6 +55,8 @@ export interface AnalyticsSummary {
    * real FX conversion.
    */
   totalDepositsPaid: number;
+  /** Sum of `Expense.tipAmount` (part of `totalSpent`, not extra), display currency, local single pass. */
+  totalTipsPaid: number;
   averagePerDay: number;
   transactionCount: number;
   trend: number;

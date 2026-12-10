@@ -447,6 +447,8 @@ export default {
     totalSavingsText: 'Zaoszczędziłeś {{amount}} na rabatach w tym {{range}}.',
     totalDepositsPaid: 'Zapłacona kaucja',
     totalDepositsPaidText: 'Zapłaciłeś {{amount}} kaucji za opakowania zwrotne w tym {{range}}.',
+    totalTipsPaid: 'Napiwki',
+    totalTipsPaidText: 'Z tego {{amount}} to napiwki w tym {{range}}.',
     savingsDetailDiscountTitle: 'Oszczędności z rabatów',
     savingsDetailDepositTitle: 'Zapłacona kaucja',
     savingsDetailByStore: 'Według sklepu',

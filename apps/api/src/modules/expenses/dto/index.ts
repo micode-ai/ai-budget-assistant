@@ -195,6 +195,12 @@ export class CreateExpenseDto {
   @Min(0)
   depositAmount?: number;
 
+  /** Tip / service charge included in `amount` (ABA-957). */
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  tipAmount?: number;
+
   /** "Worth it?" rating; `null` on update clears it. */
   @IsOptional()
   @IsBoolean()
@@ -377,6 +383,12 @@ export class UpdateExpenseDto {
   @IsNumber()
   @Min(0)
   depositAmount?: number;
+
+  /** Tip / service charge included in `amount` (ABA-957). */
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  tipAmount?: number;
 
   /** "Worth it?" rating; `null` on update clears it. */
   @IsOptional()

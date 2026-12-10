@@ -359,6 +359,7 @@ export const useExpenseStore = create<ExpenseState>()(
           // ENCRYPTION_FIELDS tier and is not fed to maybeEncrypt, so a tier-2
           // account stores its deposit in clear. Known gap — see CLAUDE.md.
           depositAmount: newExpense.depositAmount,
+          tipAmount: newExpense.tipAmount,
           currencyCode: newExpense.currencyCode,
           description: encPayload.description ?? newExpense.description,
           notes: encPayload.notes ?? newExpense.notes,

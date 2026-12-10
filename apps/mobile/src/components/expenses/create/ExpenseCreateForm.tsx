@@ -10,6 +10,8 @@ import {
 import { showAlert } from '@/utils/alert';
 import { parseAmountExpression, isAmountExpressionInvalid } from '@/utils/amount';
 import { AmountExpressionHelper } from '@/components/AmountExpressionHelper';
+import { TipField } from './TipField';
+import { applyTip } from '@/features/expenses/tip';
 import { KeyboardAvoidingScreen as KeyboardAvoidingView } from '@/components/KeyboardAvoidingScreen';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -152,6 +154,7 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
   const [shares, setShares] = useState<TripExpenseShareValue[]>([]);
 
   const [amount, setAmount] = useState(initial?.amount || '');
+  const [tipText, setTipText] = useState('');
   const [description, setDescription] = useState(initial?.description || '');
   const [merchant, setMerchant] = useState(initial?.merchant || '');
   const [selectedCategory, setSelectedCategory] = useState(initial?.categoryId || '');
@@ -224,7 +227,12 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
   }, [currentAccount?.id, isTripAccount]);
 
   const handleSubmit = async (opts?: { amountOverride?: number; skipUnusualCheck?: boolean }) => {
-    const numericAmount = opts?.amountOverride ?? parseAmountExpression(amount);
+    const billAmount = opts?.amountOverride ?? parseAmountExpression(amount);
+    // The stored amount is the TOTAL paid (bill + tip); the tip is recorded on its own.
+    const { amount: numericAmount, tipAmount } = applyTip(
+      billAmount > 0 ? billAmount : 0,
+      parseFloat(tipText.replace(',', '.')) || 0,
+    );
     if (!numericAmount || numericAmount <= 0) {
       trackAction('expense_manual', 'failed');
       showAlert(t('common.error'), t('validation.invalidAmount'));
@@ -302,6 +310,7 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
       const newExpense = await addExpense({
         userId: user?.id || '',
         amount: numericAmount,
+        tipAmount,
         currencyCode,
         description: description.trim(),
         merchant: merchant.trim() || undefined,
@@ -407,6 +416,7 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
             />
           </View>
           <AmountExpressionHelper value={amount} onChange={setAmount} />
+          <TipField bill={parseAmountExpression(amount) || 0} value={tipText} onChange={setTipText} />
 
           {showRememberedChip && (
             <TouchableOpacity

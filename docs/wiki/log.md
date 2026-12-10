@@ -529,6 +529,8 @@ Newest last within each section.
 - 2026-12-10 · [ABA-955](https://github.com/micode-ai/ai-budget-assistant/issues/995) — report-scheduler weekly/monthly crons now stream users via `paginateById`, share one stats helper and have a spec; pages: report-periods
 - 2026-12-10 · [ABA-956](https://github.com/micode-ai/ai-budget-assistant/issues/996) — search across past chat conversations: phone history-sheet field over local SQLite plus `GET /ai/chat/conversations/search`; user/assistant rows only, encrypted accounts local-only; desktop rail field and scroll-to-message left open — `features/chat-conversation-search.md`.
 
+- 2026-12-10 · [ABA-957](https://github.com/micode-ai/ai-budget-assistant/issues/997) — optional tip on an expense (`Expense.tipAmount`, an "of which" part of `amount`): form chips, detail row, Tips Quick Insights card; new page `features/tip-tracking.md`.
+
 ## Queries
 
 - 2026-11-26 (no issue, query ritual) — GSC 11-16: fr Monefy comparison 143 → 3 is one page dropped from a zero-click query trial on 2026-11-07, not technical; the rest of `blog/fr` grew. Pages: `features/marketing-site.md`.

@@ -101,6 +101,18 @@ export function QuickInsights({ summary, anomalies, predictions, selectedRange, 
             })}
           />
         )}
+
+        {summary.totalTipsPaid > 0 && (
+          <SavingsCard
+            icon="restaurant-outline"
+            iconColor={theme.colors.info}
+            title={t('analytics.totalTipsPaid')}
+            text={t('analytics.totalTipsPaidText', {
+              amount: formatCurrency(summary.totalTipsPaid, currency),
+              range: t(`analytics.${selectedRange}`),
+            })}
+          />
+        )}
       </View>
 
       {/* Anomalies */}

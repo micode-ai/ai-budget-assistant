@@ -445,6 +445,8 @@ export default {
     totalSavingsText: 'Je hebt {{amount}} bespaard via kortingen in deze {{range}}.',
     totalDepositsPaid: 'Betaald statiegeld',
     totalDepositsPaidText: 'Je hebt {{amount}} statiegeld betaald voor retourverpakkingen in deze {{range}}.',
+    totalTipsPaid: 'Fooien',
+    totalTipsPaidText: 'Waarvan {{amount}} aan fooien in deze {{range}}.',
     savingsDetailDiscountTitle: 'Kortingsbesparing',
     savingsDetailDepositTitle: 'Betaald statiegeld',
     savingsDetailByStore: 'Per winkel',

@@ -445,6 +445,8 @@ export default {
     totalSavingsText: 'Você economizou {{amount}} em descontos (período: {{range}}).',
     totalDepositsPaid: 'Vasilhames pagos',
     totalDepositsPaidText: 'Você pagou {{amount}} em depósitos de vasilhames retornáveis (período: {{range}}).',
+    totalTipsPaid: 'Gorjetas',
+    totalTipsPaidText: 'Desse total, {{amount}} foram gorjetas (período: {{range}}).',
     savingsDetailDiscountTitle: 'Economia em descontos',
     savingsDetailDepositTitle: 'Vasilhames pagos',
     savingsDetailByStore: 'Por loja',

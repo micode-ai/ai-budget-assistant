@@ -445,6 +445,8 @@ export default {
     totalSavingsText: 'Vous avez économisé {{amount}} en remises ce {{range}}.',
     totalDepositsPaid: 'Consignes payées',
     totalDepositsPaidText: 'Vous avez payé {{amount}} de consignes sur emballages consignés ce {{range}}.',
+    totalTipsPaid: 'Pourboires',
+    totalTipsPaidText: 'Dont {{amount}} de pourboires ce {{range}}.',
     savingsDetailDiscountTitle: 'Économies sur remises',
     savingsDetailDepositTitle: 'Consignes payées',
     savingsDetailByStore: 'Par magasin',

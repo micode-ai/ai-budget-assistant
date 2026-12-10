@@ -447,6 +447,8 @@ export default {
     totalSavingsText: 'Ви заощадили {{amount}} на знижках за {{range}}.',
     totalDepositsPaid: 'Сплачена застава',
     totalDepositsPaidText: 'Ви сплатили {{amount}} застави за тару за {{range}}.',
+    totalTipsPaid: 'Чайові',
+    totalTipsPaidText: 'З них {{amount}} — чайові за {{range}}.',
     savingsDetailDiscountTitle: 'Економія на знижках',
     savingsDetailDepositTitle: 'Сплачена застава',
     savingsDetailByStore: 'За магазинами',

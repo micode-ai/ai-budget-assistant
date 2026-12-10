@@ -117,6 +117,7 @@ the section you came for — it states what must not break and why. A missing se
 - [worth-it-rating](features/worth-it-rating.md) — one-tap "worth it?" rating on a purchase and
   the regret-share-by-category/merchant summary
 - [transaction-cleared-mark](features/transaction-cleared-mark.md) — tick expenses as matched with the bank, unchecked filter, bulk tick
+- [tip-tracking](features/tip-tracking.md) — optional tip recorded separately on an expense.
 - [deposit-and-discount-totals](features/deposit-and-discount-totals.md) — deposit and discount
   answers from the columns, in chat and on the Analytics tab
 - [amount-expression-input](features/amount-expression-input.md) — type a sum like 12.50+3.20*2 into the amount field

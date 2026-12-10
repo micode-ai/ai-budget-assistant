@@ -445,6 +445,8 @@ export default {
     totalSavingsText: 'You saved {{amount}} from discounts this {{range}}.',
     totalDepositsPaid: 'Deposits Paid',
     totalDepositsPaidText: 'You paid {{amount}} in returnable-packaging deposits this {{range}}.',
+    totalTipsPaid: 'Tips',
+    totalTipsPaidText: 'Of which {{amount}} went to tips this {{range}}.',
     savingsDetailDiscountTitle: 'Discount savings',
     savingsDetailDepositTitle: 'Deposits paid',
     savingsDetailByStore: 'By store',

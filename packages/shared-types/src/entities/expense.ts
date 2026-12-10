@@ -63,6 +63,8 @@ export interface Expense {
   discountAmount?: number;
   /** Returnable-packaging deposit included in `amount` (kaucja / Pfand). */
   depositAmount?: number;
+  /** Tip / service charge INCLUDED in `amount` (an "of which" figure). */
+  tipAmount?: number;
   /** "Worth it?" rating: true = worth it, false = not worth it, undefined = unrated. Plaintext even on E2EE rows. */
   worthIt?: boolean | null;
   /** Ticked by the user after matching it with the bank. Plaintext even on E2EE rows. */

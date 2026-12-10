@@ -32,6 +32,10 @@ export function useSummaryAnalytics(
       (sum, e) => sum + toDisplayCurrency(e.depositAmount || 0, e.currencyCode),
       0,
     );
+    const totalTipsPaid = filteredExpenses.reduce(
+      (sum, e) => sum + toDisplayCurrency(e.tipAmount || 0, e.currencyCode),
+      0,
+    );
     const transactionCount = filteredExpenses.length;
 
     // Divide by the days that have HAPPENED: on the 5th, five days of spending
@@ -97,6 +101,7 @@ export function useSummaryAnalytics(
       totalSpent,
       totalDiscountSavings,
       totalDepositsPaid,
+      totalTipsPaid,
       averagePerDay,
       transactionCount,
       trend: 0,

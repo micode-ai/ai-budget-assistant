@@ -254,3 +254,7 @@ Si un montant est au moins dix fois supérieur à l’habitude de la catégorie,
 ### Joindre des documents à une dépense
 
 Ouvrez une dépense et touchez **Ajouter un document** dans la carte **Documents** pour joindre une facture PDF ou une photo de garantie (jusqu’à 3 fichiers de 5 Mo). Touchez un fichier pour l’ouvrir ou le partager, ou la corbeille pour le retirer. Les photos sont réduites avant l’envoi. Les dépenses chiffrées n’acceptent pas de documents.
+
+## Enregistrer un pourboire
+
+Quand vous payez au restaurant, saisissez l'addition comme montant, puis remplissez le champ facultatif **Pourboire** ou touchez 5 %, 10 %, 15 % ou 20 %. Le total enregistré est l'addition plus le pourboire, et celui-ci est conservé séparément : il apparaît sur la dépense et sous forme de ligne **Pourboires** dans l'analyse.

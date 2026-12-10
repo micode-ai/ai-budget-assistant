@@ -1,0 +1,29 @@
+# Tip tracking
+
+*Hub: [expenses](../index.md) · related: [deposit-and-discount-totals](deposit-and-discount-totals.md)*
+
+## What this is
+
+An optional tip / service charge recorded on its own on an expense (ABA-957). The expense form has a
+"Tip" input with 5/10/15/20 % chips; the saved `amount` is bill + tip and `Expense.tipAmount` holds the
+tip. The expense detail shows it and Analytics → Quick Insights shows a "Tips" row ("of which").
+
+## Entry points
+
+- `apps/api/prisma/schema.prisma` (`tipAmount`), migration `20261210100000_add_expense_tip_amount`
+- `apps/api/src/modules/expenses/expenses.service.ts` — three write sites + `findAll` select
+- `apps/mobile/src/features/expenses/tip.ts` — pure helpers; `components/expenses/create/TipField.tsx`
+- `apps/mobile/src/db/expenseRepository.ts`, `stores/expenseStore.ts`, `stores/expenseSync.ts`
+- `apps/mobile/src/features/analytics/useSummaryAnalytics.ts` — `totalTipsPaid`
+
+## Invariants
+
+- `amount` is the TOTAL; `tipAmount` is an "of which" part. Never add it to a total again.
+- Like `depositAmount` it is in neither `ENCRYPTION_FIELDS` tier: a tier-2 account stores it in clear (known gap).
+- `tipAmount` must be written at all three `ExpensesService` write sites and be in `findAll`'s `select`.
+- Chosen as a column, not a flagged line item: works for manual entries and aggregates trivially.
+
+## Known gaps
+
+OCR tip-line prefill, proportional tip in receipt/group splitting, a tappable tips breakdown, a chat tool,
+the desktop `ExpenseDialog` row and the public API field are not done.

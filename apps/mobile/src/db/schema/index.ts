@@ -38,6 +38,7 @@ export const expenses = sqliteTable('expenses', {
   accountId: text('account_id').notNull(),
   amount: real('amount').notNull(),
   discountAmount: real('discount_amount'),
+  tipAmount: real('tip_amount'),
   currencyCode: text('currency_code').notNull().default('USD'),
   description: text('description'),
   notes: text('notes'),
