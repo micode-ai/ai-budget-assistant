@@ -69,6 +69,11 @@ export function getCurrencySymbol(currency: Currency | string): string {
 // Date formatting
 export function formatDate(date: Date | string, options?: Intl.DateTimeFormatOptions, locale: string = 'en-US'): string {
   const d = typeof date === 'string' ? new Date(date) : date;
+  // Intl throws "Invalid option" when dateStyle/timeStyle is combined with year/month/day,
+  // so the defaults apply only when the caller did not pick a style (ABA-958 crash).
+  if (options?.dateStyle || options?.timeStyle) {
+    return d.toLocaleDateString(locale, options);
+  }
   return d.toLocaleDateString(locale, {
     year: 'numeric',
     month: 'short',

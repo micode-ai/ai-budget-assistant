@@ -33,7 +33,7 @@ export function MerchantDetailView({ merchant }: { merchant: string }) {
   }, [isRulesLoaded, loadRules]);
 
   const money = (v: number) => formatCurrency(v, displayCurrency);
-  const day = (d: string | null) => (d ? formatDate(d, { dateStyle: 'medium' } as Intl.DateTimeFormatOptions, getIntlLocale()) : '—');
+  const day = (d: string | null) => (d ? formatDate(d, undefined, getIntlLocale()) : '—');
   const manage = () => router.push('/settings/merchants');
 
   const stat = (label: string, value: string) => (
