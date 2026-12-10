@@ -118,6 +118,7 @@ the section you came for — it states what must not break and why. A missing se
   the regret-share-by-category/merchant summary
 - [transaction-cleared-mark](features/transaction-cleared-mark.md) — tick expenses as matched with the bank, unchecked filter, bulk tick
 - [tip-tracking](features/tip-tracking.md) — optional tip recorded separately on an expense.
+- [payment-method](features/payment-method.md) — optional cash/card/transfer tag per expense with a card label.
 - [deposit-and-discount-totals](features/deposit-and-discount-totals.md) — deposit and discount
   answers from the columns, in chat and on the Analytics tab
 - [amount-expression-input](features/amount-expression-input.md) — type a sum like 12.50+3.20*2 into the amount field

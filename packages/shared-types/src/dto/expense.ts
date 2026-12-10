@@ -1,4 +1,4 @@
-import type { Currency, ReceiptImagePart, ExpenseSource, ShareType, SettleMethod, SettleUpTransaction } from '../entities';
+import type { Currency, ReceiptImagePart, ExpenseSource, PaymentMethod, ShareType, SettleMethod, SettleUpTransaction } from '../entities';
 
 export interface ExpenseShareDto {
   userId: string;
@@ -28,6 +28,8 @@ export interface CreateExpenseDto {
   discountAmount?: number;
   depositAmount?: number;
   tipAmount?: number;
+  paymentMethod?: PaymentMethod | null;
+  paymentCard?: string | null;
   /** "Worth it?" rating; `null` on update clears it. */
   worthIt?: boolean | null;
   /** Checked against the bank by hand. */
@@ -81,6 +83,8 @@ export interface UpdateExpenseDto {
   discountAmount?: number;
   depositAmount?: number;
   tipAmount?: number;
+  paymentMethod?: PaymentMethod | null;
+  paymentCard?: string | null;
   /** "Worth it?" rating; `null` on update clears it. */
   worthIt?: boolean | null;
   /** Checked against the bank by hand. */

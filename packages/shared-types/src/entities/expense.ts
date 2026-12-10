@@ -1,4 +1,4 @@
-import type { Currency, SyncStatus, ExpenseSource, RecurringPeriod } from './primitives';
+import type { Currency, SyncStatus, ExpenseSource, RecurringPeriod, PaymentMethod } from './primitives';
 import type { Category } from './category';
 import type { ExpenseTag } from './tag';
 import type { ExpenseChildLink } from './child';
@@ -65,6 +65,10 @@ export interface Expense {
   depositAmount?: number;
   /** Tip / service charge INCLUDED in `amount` (an "of which" figure). */
   tipAmount?: number;
+  /** How it was paid; undefined = not recorded. Plaintext even on E2EE rows. */
+  paymentMethod?: PaymentMethod | null;
+  /** Free-text card label ("Visa 1234"), only with `paymentMethod: 'card'`. */
+  paymentCard?: string | null;
   /** "Worth it?" rating: true = worth it, false = not worth it, undefined = unrated. Plaintext even on E2EE rows. */
   worthIt?: boolean | null;
   /** Ticked by the user after matching it with the bank. Plaintext even on E2EE rows. */

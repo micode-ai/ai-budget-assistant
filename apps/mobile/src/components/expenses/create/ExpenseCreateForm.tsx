@@ -11,6 +11,9 @@ import { showAlert } from '@/utils/alert';
 import { parseAmountExpression, isAmountExpressionInvalid } from '@/utils/amount';
 import { AmountExpressionHelper } from '@/components/AmountExpressionHelper';
 import { TipField } from './TipField';
+import { PaymentMethodField } from './PaymentMethodField';
+import { applyPaymentMethod } from '@/features/expenses/paymentMethod';
+import type { PaymentMethod } from '@budget/shared-types';
 import { applyTip } from '@/features/expenses/tip';
 import { KeyboardAvoidingScreen as KeyboardAvoidingView } from '@/components/KeyboardAvoidingScreen';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -155,6 +158,8 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
 
   const [amount, setAmount] = useState(initial?.amount || '');
   const [tipText, setTipText] = useState('');
+  const [payMethod, setPayMethod] = useState<PaymentMethod | null>(null);
+  const [payCard, setPayCard] = useState('');
   const [description, setDescription] = useState(initial?.description || '');
   const [merchant, setMerchant] = useState(initial?.merchant || '');
   const [selectedCategory, setSelectedCategory] = useState(initial?.categoryId || '');
@@ -311,6 +316,7 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
         userId: user?.id || '',
         amount: numericAmount,
         tipAmount,
+        ...applyPaymentMethod(payMethod, payCard),
         currencyCode,
         description: description.trim(),
         merchant: merchant.trim() || undefined,
@@ -416,6 +422,7 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
             />
           </View>
           <AmountExpressionHelper value={amount} onChange={setAmount} />
+          <PaymentMethodField method={payMethod} card={payCard} onMethod={setPayMethod} onCard={setPayCard} />
           <TipField bill={parseAmountExpression(amount) || 0} value={tipText} onChange={setTipText} />
 
           {showRememberedChip && (

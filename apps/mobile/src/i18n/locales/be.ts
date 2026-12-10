@@ -312,6 +312,18 @@ export default {
       custom: 'Свой',
     },
   },
+  paymentMethod: {
+    label: 'Спосаб аплаты',
+    cash: 'Наяўныя',
+    card: 'Картка',
+    transfer: 'Пераклад',
+    other: 'Іншае',
+    unspecified: 'Не пазначана',
+    cardPlaceholder: 'Назва карткі, напрыклад Visa 1234',
+    analyticsTitle: 'Па спосабе аплаты',
+    analyticsLine: '{{method}}: {{amount}} ({{count}})',
+  },
+
   analytics: {
     week: 'Тыдзень',
     month: 'Месяц',

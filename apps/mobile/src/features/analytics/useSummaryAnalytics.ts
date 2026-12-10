@@ -9,6 +9,7 @@ import { groupExpensesByCategory, computeVsAverage } from './categoryGrouping';
 import { elapsedDays, inWindow, trailingMonthWindows } from './periodWindows';
 import { localDayKey, transactionDay } from './localDayKey';
 import type { TimeRange, AnalyticsSummary } from './useAnalytics';
+import { breakdownByPaymentMethod } from '@/features/expenses/paymentMethod';
 
 const TRAILING_MONTHS = 3;
 
@@ -36,6 +37,7 @@ export function useSummaryAnalytics(
       (sum, e) => sum + toDisplayCurrency(e.tipAmount || 0, e.currencyCode),
       0,
     );
+    const paymentBreakdown = breakdownByPaymentMethod(filteredExpenses, toDisplayCurrency);
     const transactionCount = filteredExpenses.length;
 
     // Divide by the days that have HAPPENED: on the 5th, five days of spending
@@ -102,6 +104,7 @@ export function useSummaryAnalytics(
       totalDiscountSavings,
       totalDepositsPaid,
       totalTipsPaid,
+      paymentBreakdown,
       averagePerDay,
       transactionCount,
       trend: 0,

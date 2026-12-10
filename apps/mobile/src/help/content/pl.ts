@@ -637,6 +637,10 @@ Otwórz wydatek i dotknij **Dodaj dokument** w karcie **Dokumenty**, aby dołąc
 ## Zapisywanie napiwku
 
 Płacąc w restauracji, wpisz rachunek jako kwotę, a następnie wypełnij opcjonalne pole **Napiwek** albo dotknij 5%, 10%, 15% lub 20%. Zapisana suma to rachunek plus napiwek, a sam napiwek jest zapisywany osobno: widać go przy wydatku oraz w wierszu **Napiwki** w analityce.
+
+## Sposób płatności
+
+Pod kwotą wybierz **Gotówka**, **Karta**, **Przelew** lub **Inne** w wierszu **Zapłacono**; dla karty możesz wpisać jej nazwę (np. Visa 1234). Ponowne dotknięcie czipa czyści wybór. Sposób widać przy wydatku, a w Analityce pojawia się wiersz **Wg sposobu płatności**, gdy oznaczono choć jeden wydatek.
 `,
   },
   {

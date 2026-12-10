@@ -312,6 +312,18 @@ export default {
       custom: 'Personalizado',
     },
   },
+  paymentMethod: {
+    label: 'Pago com',
+    cash: 'Dinheiro',
+    card: 'Cartão',
+    transfer: 'Transferência',
+    other: 'Outro',
+    unspecified: 'Não informado',
+    cardPlaceholder: 'Nome do cartão, ex.: Visa 1234',
+    analyticsTitle: 'Por forma de pagamento',
+    analyticsLine: '{{method}}: {{amount}} ({{count}})',
+  },
+
   analytics: {
     week: 'Semana',
     month: 'Mês',

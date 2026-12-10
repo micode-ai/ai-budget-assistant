@@ -258,3 +258,7 @@ Open an expense and tap **Add document** in the **Documents** card to attach an 
 ## Recording a tip
 
 When you pay at a restaurant, enter the bill as the amount, then fill the optional **Tip** field or tap 5%, 10%, 15% or 20%. The saved total is the bill plus the tip, and the tip is kept separately: it shows on the expense and as a **Tips** row in Analytics, so you can see what you really pay for food versus what you leave on top.
+
+## Recording how you paid
+
+Under the amount, pick **Cash**, **Card**, **Transfer** or **Other** in the **Paid by** row; for a card you can type its name (for example Visa 1234). Tap the chosen chip again to clear it. The method shows on the expense, and Analytics gets a **By payment method** row once at least one expense is tagged.

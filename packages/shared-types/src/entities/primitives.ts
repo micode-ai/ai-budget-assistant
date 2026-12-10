@@ -20,6 +20,11 @@ export type ShareType = 'equal' | 'exact' | 'percentage' | 'shares';
 
 export type SettleMethod = 'blik' | 'revolut' | 'paypal' | 'cash' | 'other';
 
+/** How an expense was paid (ABA-959). */
+export type PaymentMethod = 'cash' | 'card' | 'transfer' | 'other';
+
+export const PAYMENT_METHODS: readonly PaymentMethod[] = ['cash', 'card', 'transfer', 'other'];
+
 export type SettleStatus = 'pending' | 'confirmed';
 
 export type AccountRole = 'owner' | 'editor' | 'viewer';

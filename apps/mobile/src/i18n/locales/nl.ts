@@ -312,6 +312,18 @@ export default {
       custom: 'Aangepast',
     },
   },
+  paymentMethod: {
+    label: 'Betaald met',
+    cash: 'Contant',
+    card: 'Kaart',
+    transfer: 'Overboeking',
+    other: 'Overig',
+    unspecified: 'Niet opgegeven',
+    cardPlaceholder: 'Kaartnaam, bijv. Visa 1234',
+    analyticsTitle: 'Per betaalmethode',
+    analyticsLine: '{{method}}: {{amount}} ({{count}})',
+  },
+
   analytics: {
     week: 'Week',
     month: 'Maand',

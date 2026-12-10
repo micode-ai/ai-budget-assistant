@@ -620,6 +620,10 @@ model Expense {
   depositAmount       Decimal?  @map("deposit_amount") @db.Decimal(12, 2)
   /// Tip / service charge already INCLUDED in `amount` (an "of which" figure, ABA-957).
   tipAmount           Decimal?  @map("tip_amount") @db.Decimal(12, 2)
+  /// How it was paid: cash | card | transfer | other. NULL = not recorded (ABA-959).
+  paymentMethod       String?   @map("payment_method")
+  /// Free-text card label ("Visa 1234"); only meaningful with paymentMethod = card.
+  paymentCard         String?   @map("payment_card")
   worthIt             Boolean?  @map("worth_it")
   /// Ticked by the user after matching it against the bank (ABA-944).
   isCleared           Boolean   @default(false) @map("is_cleared")

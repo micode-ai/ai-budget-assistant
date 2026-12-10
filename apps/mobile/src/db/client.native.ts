@@ -618,6 +618,15 @@ async function runInitializeDatabase(): Promise<void> {
       // Column already exists, ignore
     }
 
+    // Add payment_method / payment_card columns to expenses (how it was paid, ABA-959)
+    for (const col of ['payment_method', 'payment_card']) {
+      try {
+        expoDb.execSync(`ALTER TABLE expenses ADD COLUMN ${col} TEXT`);
+      } catch {
+        // Column already exists, ignore
+      }
+    }
+
     // Add worth_it column to expenses ("Worth it?" rating, 0/1/NULL)
     try {
       expoDb.execSync(`ALTER TABLE expenses ADD COLUMN worth_it INTEGER`);

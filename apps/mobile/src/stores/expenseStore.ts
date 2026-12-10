@@ -360,6 +360,8 @@ export const useExpenseStore = create<ExpenseState>()(
           // account stores its deposit in clear. Known gap — see CLAUDE.md.
           depositAmount: newExpense.depositAmount,
           tipAmount: newExpense.tipAmount,
+          paymentMethod: newExpense.paymentMethod ?? undefined,
+          paymentCard: newExpense.paymentCard ?? undefined,
           currencyCode: newExpense.currencyCode,
           description: encPayload.description ?? newExpense.description,
           notes: encPayload.notes ?? newExpense.notes,

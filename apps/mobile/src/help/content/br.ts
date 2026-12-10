@@ -637,6 +637,10 @@ Abra uma despesa e toque em **Adicionar documento** no cartão **Documentos** pa
 ## Registrar uma gorjeta
 
 Quando pagar em um restaurante, digite a conta como valor e preencha o campo opcional **Gorjeta** ou toque em 5%, 10%, 15% ou 20%. O total salvo é a conta mais a gorjeta, e a gorjeta fica registrada separadamente: aparece na despesa e como linha **Gorjetas** na análise.
+
+## Registrar como você pagou
+
+Abaixo do valor, escolha **Dinheiro**, **Cartão**, **Transferência** ou **Outro** na linha **Pago com**; para um cartão você pode digitar o nome (ex.: Visa 1234). Toque de novo na opção para limpar. A forma aparece na despesa e a Análise mostra **Por forma de pagamento** assim que houver uma despesa marcada.
 `,
   },
   {

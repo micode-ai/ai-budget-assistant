@@ -210,6 +210,12 @@ export default function ExpenseDetailScreen() {
               {t('receipt.deposit')}: {formatCurrency(expense.depositAmount, expense.currencyCode)}
             </Text>
           )}
+          {expense.paymentMethod && (
+            <Text style={styles.discountText}>
+              {t('paymentMethod.label')}: {t(`paymentMethod.${expense.paymentMethod}`)}
+              {expense.paymentCard ? ` · ${expense.paymentCard}` : ''}
+            </Text>
+          )}
           {expense.tipAmount != null && expense.tipAmount > 0 && (
             <Text style={styles.discountText}>
               {t('tip.label')}: {formatCurrency(expense.tipAmount, expense.currencyCode)}

@@ -4,7 +4,7 @@
  * share store state without a circular import.
  */
 import { Platform } from 'react-native';
-import type { Expense, ExpenseItem, ExpenseCategorySplit, SyncStatus, Currency } from '@budget/shared-types';
+import type { Expense, ExpenseItem, ExpenseCategorySplit, SyncStatus, Currency, PaymentMethod } from '@budget/shared-types';
 import { setLastSyncTime } from '@/db/syncMetadataRepository';
 import { withTransaction } from '@/db/client';
 import {
@@ -293,6 +293,8 @@ export async function syncPendingExpenses(
             : String(expense.date),
         source: expense.source,
         worthIt: expense.worthIt ?? undefined,
+        paymentMethod: expense.paymentMethod ?? undefined,
+        paymentCard: expense.paymentCard ?? undefined,
         isCleared: expense.isCleared || undefined,
         isDebt: expense.isDebt || undefined,
         isDebtRepayment: expense.isDebtRepayment || undefined,
@@ -605,6 +607,10 @@ async function _doPullAndMerge(
             (decrypted as { isCleared?: boolean }).isCleared !== undefined
               ? !!(decrypted as { isCleared?: boolean }).isCleared
               : localExpense?.isCleared ?? false,
+          paymentMethod:
+            (decrypted as { paymentMethod?: PaymentMethod | null }).paymentMethod ?? localExpense?.paymentMethod ?? undefined,
+          paymentCard:
+            (decrypted as { paymentCard?: string | null }).paymentCard ?? localExpense?.paymentCard ?? undefined,
           debtContactName: decrypted.debtContactName ?? undefined,
           debtDueDate: decrypted.debtDueDate
             ? new Date(decrypted.debtDueDate)

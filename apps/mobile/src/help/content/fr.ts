@@ -637,6 +637,10 @@ Ouvrez une dépense et touchez **Ajouter un document** dans la carte **Documents
 ## Enregistrer un pourboire
 
 Quand vous payez au restaurant, saisissez l'addition comme montant, puis remplissez le champ facultatif **Pourboire** ou touchez 5 %, 10 %, 15 % ou 20 %. Le total enregistré est l'addition plus le pourboire, et celui-ci est conservé séparément : il apparaît sur la dépense et sous forme de ligne **Pourboires** dans l'analyse.
+
+## Indiquer le mode de paiement
+
+Sous le montant, choisissez **Espèces**, **Carte**, **Virement** ou **Autre** dans la ligne **Payé par** ; pour une carte, saisissez son nom (par ex. Visa 1234). Touchez de nouveau le choix pour l'effacer. Le mode apparaît sur la dépense et Analyses affiche **Par mode de paiement** dès qu'une dépense est renseignée.
 `,
   },
   {

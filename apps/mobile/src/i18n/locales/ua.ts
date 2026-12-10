@@ -314,6 +314,18 @@ export default {
       custom: 'Свій',
     },
   },
+  paymentMethod: {
+    label: 'Спосіб оплати',
+    cash: 'Готівка',
+    card: 'Картка',
+    transfer: 'Переказ',
+    other: 'Інше',
+    unspecified: 'Не вказано',
+    cardPlaceholder: 'Назва картки, наприклад Visa 1234',
+    analyticsTitle: 'За способом оплати',
+    analyticsLine: '{{method}}: {{amount}} ({{count}})',
+  },
+
   analytics: {
     week: 'Тиждень',
     month: 'Місяць',

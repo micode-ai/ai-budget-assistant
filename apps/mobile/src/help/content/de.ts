@@ -637,6 +637,10 @@ Ist ein Betrag mindestens zehnmal so hoch wie üblich in dieser Kategorie, fragt
 ## Trinkgeld erfassen
 
 Wenn du im Restaurant zahlst, gib die Rechnung als Betrag ein und fülle dann das optionale Feld **Trinkgeld** aus oder tippe auf 5 %, 10 %, 15 % oder 20 %. Die gespeicherte Summe ist Rechnung plus Trinkgeld, das Trinkgeld wird zusätzlich separat festgehalten: Es erscheint in der Ausgabe und als Zeile **Trinkgeld** in der Analyse.
+
+## Zahlungsart festhalten
+
+Wähle unter dem Betrag in der Zeile **Bezahlt mit** **Bar**, **Karte**, **Überweisung** oder **Sonstiges**; bei einer Karte kannst du ihren Namen eingeben (z. B. Visa 1234). Erneutes Tippen hebt die Auswahl auf. Die Zahlungsart erscheint im Ausgabeneintrag, und die Analyse zeigt **Nach Zahlungsart**, sobald mindestens eine Ausgabe markiert ist.
 `,
   },
   {

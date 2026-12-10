@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import type { PaymentBucket } from '@/features/expenses/paymentMethod';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { useTagStore } from '@/stores/tagStore';
 import { useProjectStore } from '@/stores/projectStore';
@@ -57,6 +58,8 @@ export interface AnalyticsSummary {
   totalDepositsPaid: number;
   /** Sum of `Expense.tipAmount` (part of `totalSpent`, not extra), display currency, local single pass. */
   totalTipsPaid: number;
+  /** Spend per payment method, display currency (ABA-959). Untagged rows are the `unspecified` bucket. */
+  paymentBreakdown: PaymentBucket[];
   averagePerDay: number;
   transactionCount: number;
   trend: number;

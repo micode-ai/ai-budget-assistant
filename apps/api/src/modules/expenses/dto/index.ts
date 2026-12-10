@@ -201,6 +201,17 @@ export class CreateExpenseDto {
   @Min(0)
   tipAmount?: number;
 
+  /** How it was paid (ABA-959). */
+  @IsOptional()
+  @IsIn(['cash', 'card', 'transfer', 'other'])
+  paymentMethod?: string;
+
+  /** Free-text card label, only with paymentMethod = card (ABA-959). */
+  @IsOptional()
+  @IsString()
+  @MaxLength(40)
+  paymentCard?: string;
+
   /** "Worth it?" rating; `null` on update clears it. */
   @IsOptional()
   @IsBoolean()
@@ -389,6 +400,17 @@ export class UpdateExpenseDto {
   @IsNumber()
   @Min(0)
   tipAmount?: number;
+
+  /** How it was paid (ABA-959). */
+  @IsOptional()
+  @IsIn(['cash', 'card', 'transfer', 'other'])
+  paymentMethod?: string;
+
+  /** Free-text card label, only with paymentMethod = card (ABA-959). */
+  @IsOptional()
+  @IsString()
+  @MaxLength(40)
+  paymentCard?: string;
 
   /** "Worth it?" rating; `null` on update clears it. */
   @IsOptional()

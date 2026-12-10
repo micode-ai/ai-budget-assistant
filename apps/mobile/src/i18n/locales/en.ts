@@ -312,6 +312,18 @@ export default {
       custom: 'Custom',
     },
   },
+  paymentMethod: {
+    label: 'Paid by',
+    cash: 'Cash',
+    card: 'Card',
+    transfer: 'Transfer',
+    other: 'Other',
+    unspecified: 'Not specified',
+    cardPlaceholder: 'Card name, e.g. Visa 1234',
+    analyticsTitle: 'By payment method',
+    analyticsLine: '{{method}}: {{amount}} ({{count}})',
+  },
+
   analytics: {
     week: 'Week',
     month: 'Month',

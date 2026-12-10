@@ -258,3 +258,7 @@ Abre un gasto y toca **Añadir documento** en la tarjeta **Documentos** para adj
 ## Registrar una propina
 
 Cuando pagues en un restaurante, introduce la cuenta como importe y rellena el campo opcional **Propina** o pulsa 5 %, 10 %, 15 % o 20 %. El total guardado es la cuenta más la propina, y esta se conserva por separado: aparece en el gasto y como fila **Propinas** en Análisis.
+
+## Registrar cómo pagaste
+
+Bajo el importe, elige **Efectivo**, **Tarjeta**, **Transferencia** u **Otro** en la fila **Pagado con**; para una tarjeta puedes escribir su nombre (p. ej. Visa 1234). Toca de nuevo la opción para quitarla. El método aparece en el gasto y Análisis muestra **Por método de pago** cuando hay al menos un gasto marcado.

@@ -258,3 +258,7 @@ Open een uitgave en tik op **Document toevoegen** in de kaart **Documenten** om 
 ## Een fooi vastleggen
 
 Als je in een restaurant betaalt, voer de rekening in als bedrag en vul dan het optionele veld **Fooi** in of tik op 5%, 10%, 15% of 20%. Het opgeslagen totaal is de rekening plus de fooi, en de fooi wordt apart bewaard: je ziet hem bij de uitgave en als rij **Fooien** in de analyse.
+
+## Vastleggen hoe je betaalde
+
+Kies onder het bedrag in de rij **Betaald met** **Contant**, **Kaart**, **Overboeking** of **Overig**; bij een kaart kun je de naam typen (bijv. Visa 1234). Tik nogmaals op de keuze om die te wissen. De methode staat bij de uitgave en Analyse toont **Per betaalmethode** zodra minstens één uitgave is gemarkeerd.

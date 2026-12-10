@@ -102,6 +102,23 @@ export function QuickInsights({ summary, anomalies, predictions, selectedRange, 
           />
         )}
 
+        {summary.paymentBreakdown.some((b) => b.key !== 'unspecified') && (
+          <SavingsCard
+            icon="card-outline"
+            iconColor={theme.colors.info}
+            title={t('paymentMethod.analyticsTitle')}
+            text={summary.paymentBreakdown
+              .map((b) =>
+                t('paymentMethod.analyticsLine', {
+                  method: t(`paymentMethod.${b.key}`),
+                  amount: formatCurrency(b.total, currency),
+                  count: b.count,
+                }),
+              )
+              .join('\n')}
+          />
+        )}
+
         {summary.totalTipsPaid > 0 && (
           <SavingsCard
             icon="restaurant-outline"

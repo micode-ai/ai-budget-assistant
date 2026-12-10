@@ -312,6 +312,18 @@ export default {
       custom: 'Benutzerdefiniert',
     },
   },
+  paymentMethod: {
+    label: 'Bezahlt mit',
+    cash: 'Bar',
+    card: 'Karte',
+    transfer: 'Überweisung',
+    other: 'Sonstiges',
+    unspecified: 'Nicht angegeben',
+    cardPlaceholder: 'Kartenname, z. B. Visa 1234',
+    analyticsTitle: 'Nach Zahlungsart',
+    analyticsLine: '{{method}}: {{amount}} ({{count}})',
+  },
+
   analytics: {
     week: 'Woche',
     month: 'Monat',

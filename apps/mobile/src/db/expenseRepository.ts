@@ -41,6 +41,8 @@ interface ExpenseRow {
   user_subscription_id?: string | null;
   worth_it?: number | null;
   is_cleared?: number | null;
+  payment_method?: string | null;
+  payment_card?: string | null;
   created_at: number;
   updated_at: number;
   is_deleted: number;
@@ -96,6 +98,8 @@ function rowToExpense(row: ExpenseRow): Expense {
     userSubscriptionId: row.user_subscription_id ?? null,
     worthIt: row.worth_it == null ? null : row.worth_it === 1,
     isCleared: row.is_cleared === 1,
+    paymentMethod: (row.payment_method as Expense['paymentMethod']) ?? undefined,
+    paymentCard: row.payment_card ?? undefined,
     createdAt: new Date(row.created_at),
     updatedAt: new Date(row.updated_at),
     isDeleted: row.is_deleted === 1,
@@ -150,6 +154,8 @@ function expenseToParams(expense: Expense): (string | number | null)[] {
     expense.userSubscriptionId ?? null,
     expense.worthIt == null ? null : expense.worthIt ? 1 : 0,
     expense.isCleared ? 1 : 0,
+    expense.paymentMethod ?? null,
+    expense.paymentCard ?? null,
   ];
 }
 
@@ -205,8 +211,8 @@ export async function insertExpense(expense: Expense): Promise<void> {
       created_by_user_name,
       created_at, updated_at,
       is_deleted, sync_status, sync_version, is_planned, paid_by_user_id, is_split_receivable,
-      created_by_app_id, created_by_app_name, user_subscription_id, worth_it, is_cleared
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      created_by_app_id, created_by_app_name, user_subscription_id, worth_it, is_cleared, payment_method, payment_card
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     expenseToParams(expense),
   );
 }
@@ -231,6 +237,14 @@ export async function updateExpenseInDb(
   if (updates.worthIt !== undefined) {
     setClauses.push('worth_it = ?');
     params.push(updates.worthIt == null ? null : updates.worthIt ? 1 : 0);
+  }
+  if (updates.paymentMethod !== undefined) {
+    setClauses.push('payment_method = ?');
+    params.push(updates.paymentMethod ?? null);
+  }
+  if (updates.paymentCard !== undefined) {
+    setClauses.push('payment_card = ?');
+    params.push(updates.paymentCard ?? null);
   }
   if (updates.isCleared !== undefined) {
     setClauses.push('is_cleared = ?');
@@ -460,8 +474,8 @@ export async function upsertExpense(expense: Expense): Promise<void> {
       created_by_user_name,
       created_at, updated_at,
       is_deleted, sync_status, sync_version, is_planned, paid_by_user_id, is_split_receivable,
-      created_by_app_id, created_by_app_name, user_subscription_id, worth_it, is_cleared
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      created_by_app_id, created_by_app_name, user_subscription_id, worth_it, is_cleared, payment_method, payment_card
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(id) DO UPDATE SET
       local_id = excluded.local_id,
       server_id = excluded.server_id,
@@ -505,7 +519,9 @@ export async function upsertExpense(expense: Expense): Promise<void> {
       is_split_receivable = excluded.is_split_receivable,
       user_subscription_id = COALESCE(excluded.user_subscription_id, user_subscription_id),
       worth_it = excluded.worth_it,
-      is_cleared = excluded.is_cleared`,
+      is_cleared = excluded.is_cleared,
+      payment_method = excluded.payment_method,
+      payment_card = excluded.payment_card`,
     expenseToParams(expense),
   );
 }

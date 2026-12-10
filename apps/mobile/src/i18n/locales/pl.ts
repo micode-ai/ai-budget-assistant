@@ -314,6 +314,18 @@ export default {
       custom: 'Własny',
     },
   },
+  paymentMethod: {
+    label: 'Zapłacono',
+    cash: 'Gotówka',
+    card: 'Karta',
+    transfer: 'Przelew',
+    other: 'Inne',
+    unspecified: 'Nie podano',
+    cardPlaceholder: 'Nazwa karty, np. Visa 1234',
+    analyticsTitle: 'Wg sposobu płatności',
+    analyticsLine: '{{method}}: {{amount}} ({{count}})',
+  },
+
   analytics: {
     week: 'Tydzień',
     month: 'Miesiąc',
