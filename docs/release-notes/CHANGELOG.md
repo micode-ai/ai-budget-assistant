@@ -26,6 +26,8 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 - **Search past AI chats** from the chat history (ABA-956).
 - **Wrong account?** When an expense's merchant is almost always booked on another of your
   accounts, the app and the Telegram, WhatsApp and Slack bots offer to move it in one tap (ABA-948).
+- **Filled in for you**: how you paid is read from a scanned receipt (cash, card and its last
+  four digits), from bank statements and from bank notifications (ABA-962).
 
 **Fixes**
 
@@ -33,6 +35,10 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 - AI chat remembers what a chart it drew contained, so follow-up questions about it are answered
   correctly; the bots show tables as lists (ABA-950).
 - Monthly report e-mails and digests are processed in batches, more reliably (ABA-955).
+- A receipt printed with the chain's legal company name now matches your earlier purchases there,
+  so the "move to another account" hint appears for it too (ABA-963).
+- Web: the expense window shows the payment method and tip, and the chat sidebar has search
+  (ABA-964).
 
 ---
 
