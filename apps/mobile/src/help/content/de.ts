@@ -1330,6 +1330,10 @@ Eine wiederkehrende Ausgabe funktioniert anders: Ihre Rechnung hakt sich ab, sob
 ## Notwendig und flexibel
 
 Der Analyse-Tab zeigt, wie viel der Ausgaben dieses Monats notwendig und wie viel flexibel ist, mit einem Sechs-Monats-Trend. Lebensmittel und Nebenkosten starten als notwendig, Unterhaltung oder Shopping als flexibel. Tippe auf „Kategorien anzeigen“ und wähle für jede Kategorie ein Label; eine Unterkategorie folgt ihrer Hauptkategorie. Kategorien ohne Label werden separat gezählt. Es ist eine Planungshilfe, keine Bewertung.
+
+## Monatskalender
+
+Auf dem Analyse-Tab zeigt ein Kalender bei gewähltem Monat jeden Tag nach Ausgaben eingefärbt (im Vergleich zu einem typischen Ausgabentag, damit ein großer Kauf die übrigen nicht verdeckt). Tippe auf einen Tag, um seine Transaktionen zu sehen; in der Desktop-Web-App zeigt das Überfahren die Tagessumme. Geplante Ausgaben und aufgeteilte Forderungen zählen nicht.
 `,
   },
   {

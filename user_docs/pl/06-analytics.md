@@ -213,3 +213,7 @@ Wydatek cykliczny działa inaczej: jego rachunek odhacza się, gdy tylko pojawi 
 ## Niezbędne i elastyczne
 
 Karta Analizy pokazuje, jaka część wydatków z tego miesiąca jest niezbędna, a jaka elastyczna, wraz z trendem z sześciu miesięcy. Zakupy spożywcze i opłaty startują jako niezbędne, rozrywka czy zakupy jako elastyczne. Dotknij „Pokaż kategorie” i wybierz oznaczenie dla dowolnej kategorii; podkategoria dziedziczy po nadrzędnej. Kategorie bez oznaczenia są liczone osobno. To pomoc w planowaniu, nie ocena.
+
+## Kalendarz miesiąca
+
+W zakładce Analizy, przy wybranym zakresie miesiąca, kalendarz barwi każdy dzień według wydatków (w porównaniu z typowym dniem wydatków, aby jeden duży zakup nie przysłonił reszty). Dotknij dnia, aby zobaczyć jego transakcje; w wersji web na komputerze najedź na dzień, by zobaczyć sumę. Wydatki planowane i należności z podziału nie są liczone.

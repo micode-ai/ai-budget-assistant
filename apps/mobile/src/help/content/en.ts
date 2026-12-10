@@ -1330,6 +1330,10 @@ A recurring expense is different: its bill ticks off as soon as a payment with t
 ## Essential vs flexible
 
 The Analytics tab shows how much of this month's spending is essential and how much is flexible, with a six-month trend. Common categories such as groceries and utilities start as essential, and entertainment or shopping as flexible. Tap "Show categories" and choose a label for any category; a subcategory follows its parent. Categories without a label are counted separately. It is a planning aid, not a judgement.
+
+## Month calendar
+
+On the Analytics tab, with the month range selected, a calendar shows each day shaded by how much you spent (compared with your typical spending day, so one big purchase does not hide the rest). Tap a day to see its transactions; on the desktop web app hover a day to see its total. Planned expenses and split receivables are not counted.
 `,
   },
   {

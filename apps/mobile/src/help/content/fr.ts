@@ -1330,6 +1330,10 @@ Une dépense récurrente fonctionne autrement : sa facture se coche dès qu'un p
 ## Essentiel et flexible
 
 L'onglet Analyses montre la part des dépenses du mois qui est essentielle et celle qui est flexible, avec une tendance sur six mois. Les courses et les charges démarrent comme essentielles, les loisirs ou les achats comme flexibles. Touchez « Afficher les catégories » et choisissez une étiquette pour chaque catégorie ; une sous-catégorie suit sa catégorie parente. Les catégories sans étiquette sont comptées à part. C'est une aide à la planification, pas un jugement.
+
+## Calendrier du mois
+
+Dans l'onglet Analyses, avec la période du mois, un calendrier colore chaque jour selon vos dépenses (par rapport à votre jour de dépense typique, pour qu'un gros achat ne masque pas le reste). Touchez un jour pour voir ses transactions ; sur le web bureau, survolez un jour pour voir son total. Les dépenses prévues et les créances de partage ne sont pas comptées.
 `,
   },
   {

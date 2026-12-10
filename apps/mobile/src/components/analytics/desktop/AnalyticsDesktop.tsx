@@ -19,6 +19,7 @@ import { BillsChecklistCard } from '../BillsChecklistCard';
 import { NeedsWantsCard } from '../NeedsWantsCard';
 import { YearOverYearCard } from '../YearOverYearCard';
 import { SpendingCalendarCard } from '../SpendingCalendarCard';
+import { MonthCalendarCard } from '../MonthCalendarCard';
 import { BreakdownGrid } from './BreakdownGrid';
 import { useVehicles } from '@/features/vehicles/useVehicles';
 import { usePets } from '@/features/pets/usePets';
@@ -124,6 +125,8 @@ export function AnalyticsDesktop() {
     aiInsights,
     aiInsightsProGated,
     drillDownParams,
+    dayDrillDownParams,
+    dateRange,
   } = useAnalyticsScreenData();
   const childTotals = useChildrenMonthTotals({ activeOnly: true });
   const { vehicles } = useVehicles();
@@ -134,6 +137,7 @@ export function AnalyticsDesktop() {
   // either is ever open at a time, and both close via the same `onClose`
   // shape every desktop dialog in this app uses.
   const [drillDownOpen, setDrillDownOpen] = useState(false);
+  const [dayDrillDown, setDayDrillDown] = useState<string | null>(null);
   const [storyOpen, setStoryOpen] = useState(false);
 
   // "Zero transactions in the selected period" (design's Empty state) means
@@ -211,6 +215,17 @@ export function AnalyticsDesktop() {
 
               {yearOverYear && <YearOverYearCard data={yearOverYear} currency={currency} />}
 
+              {selectedRange === 'month' && (
+                <MonthCalendarCard
+                  desktop
+                  dailySpending={dailySpending}
+                  startDate={dateRange.startDate}
+                  endDate={dateRange.endDate}
+                  currency={currency}
+                  onDayPress={setDayDrillDown}
+                />
+              )}
+
               {spendingCalendar && <SpendingCalendarCard data={spendingCalendar} currency={currency} />}
 
               <TrendAndWeekdayRow
@@ -266,6 +281,10 @@ export function AnalyticsDesktop() {
 
       {drillDownOpen && (
         <DrillDownDialog params={drillDownParams} onClose={() => setDrillDownOpen(false)} />
+      )}
+
+      {dayDrillDown && (
+        <DrillDownDialog params={dayDrillDownParams(dayDrillDown)} onClose={() => setDayDrillDown(null)} />
       )}
 
       {storyOpen && (

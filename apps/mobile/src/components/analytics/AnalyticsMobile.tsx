@@ -8,7 +8,7 @@ import {
   AnalyticsHeader, SummaryCards, SpendingTrendChart, CategoryBreakdown,
   IncomeCategoryBreakdown, MerchantBreakdown, MemberBreakdown, TagBreakdown, ProjectBreakdown,
   DayOfWeekSection, QuickInsights, TopReceiptItems, AiInsightsSection,
-  InflationIndexSection, SavingsDetailSheet, CashFlowCard, CommitmentsCard, CashFlowForecastCard, BillsChecklistCard, NeedsWantsCard, YearOverYearCard, SpendingCalendarCard,
+  InflationIndexSection, SavingsDetailSheet, CashFlowCard, CommitmentsCard, CashFlowForecastCard, BillsChecklistCard, NeedsWantsCard, YearOverYearCard, SpendingCalendarCard, MonthCalendarCard,
   DiscoveryStrip, HabitCostCard,
 } from '@/components/analytics';
 import { useAnalyticsScreenData } from '@/features/analytics/useAnalyticsScreenData';
@@ -68,6 +68,8 @@ export function AnalyticsMobile() {
     aiInsightsProGated,
     openDrillDown,
     drillDownParams,
+    openDayDrillDown,
+    dateRange,
   } = useAnalyticsScreenData();
 
   const savingsDetail = useSavingsDetail();
@@ -122,6 +124,15 @@ export function AnalyticsMobile() {
         {needsWants && <NeedsWantsCard data={needsWants.data} reload={needsWants.reload} />}
         {cashFlowForecast && <CashFlowForecastCard forecast={cashFlowForecast} />}
         {yearOverYear && <YearOverYearCard data={yearOverYear} currency={currency} />}
+        {selectedRange === 'month' && (
+          <MonthCalendarCard
+            dailySpending={dailySpending}
+            startDate={dateRange.startDate}
+            endDate={dateRange.endDate}
+            currency={currency}
+            onDayPress={openDayDrillDown}
+          />
+        )}
         {spendingCalendar && <SpendingCalendarCard data={spendingCalendar} currency={currency} />}
 
 

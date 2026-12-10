@@ -111,7 +111,28 @@ export function useAnalyticsScreenData() {
     [dateRange.startDate, dateRange.endDate, currency, selectedRange],
   );
 
+  // Params for the drill-down list narrowed to one calendar day (month calendar).
+  const dayDrillDownParams = useCallback(
+    (dayKey: string) => {
+      const [y, m, d] = dayKey.split('-').map(Number);
+      return {
+        startDate: new Date(y, m - 1, d, 0, 0, 0, 0).toISOString(),
+        endDate: new Date(y, m - 1, d, 23, 59, 59, 999).toISOString(),
+        currencyCode: currency,
+        level: 'month',
+      };
+    },
+    [currency],
+  );
+  const openDayDrillDown = useCallback(
+    (dayKey: string) => router.push({ pathname: '/analytics/drill-down', params: dayDrillDownParams(dayKey) }),
+    [dayDrillDownParams],
+  );
+
   return {
+    dayDrillDownParams,
+    openDayDrillDown,
+    dateRange,
     selectedRange,
     setSelectedRange,
     selectedCurrency,

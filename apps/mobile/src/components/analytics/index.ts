@@ -21,4 +21,5 @@ export { BillsChecklistCard } from './BillsChecklistCard';
 export { NeedsWantsCard } from './NeedsWantsCard';
 export { YearOverYearCard } from './YearOverYearCard';
 export { SpendingCalendarCard } from './SpendingCalendarCard';
+export { MonthCalendarCard } from './MonthCalendarCard';
 export { DiscoveryStrip } from './DiscoveryStrip';

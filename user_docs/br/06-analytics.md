@@ -213,3 +213,7 @@ Uma despesa recorrente funciona diferente: a conta é marcada assim que chega um
 ## Essencial e flexível
 
 A aba Análise mostra quanto do gasto deste mês é essencial e quanto é flexível, com uma tendência de seis meses. Mercado e contas começam como essenciais; lazer ou compras, como flexíveis. Toque em “Mostrar categorias” e escolha uma etiqueta para cada categoria; uma subcategoria segue a principal. As categorias sem etiqueta são contadas à parte. É uma ajuda de planejamento, não um julgamento.
+
+## Calendário do mês
+
+Na aba Análises, com o intervalo do mês, um calendário sombreia cada dia conforme o que você gastou (comparado ao seu dia de gasto típico, para que uma compra grande não esconda as demais). Toque em um dia para ver as transações; na web de computador, passe o mouse para ver o total. Gastos planejados e valores a receber de divisões não contam.

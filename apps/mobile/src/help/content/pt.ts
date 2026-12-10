@@ -1331,6 +1331,10 @@ Uma despesa recorrente funciona de outra forma: a conta fica assinalada assim qu
 ## Essencial e flexível
 
 O separador Análise mostra quanto da despesa deste mês é essencial e quanto é flexível, com uma tendência de seis meses. Supermercado e contas começam como essenciais; lazer ou compras, como flexíveis. Toque em «Mostrar categorias» e escolha uma etiqueta para cada categoria; uma subcategoria segue a principal. As categorias sem etiqueta são contadas à parte. É uma ajuda de planeamento, não um juízo.
+
+## Calendário do mês
+
+No separador Análise, com o intervalo do mês, um calendário sombreia cada dia conforme o que gastou (comparado com o seu dia de gasto típico, para que uma compra grande não esconda as restantes). Toque num dia para ver as suas transações; na web de computador, passe o rato para ver o total. As despesas planeadas e os valores a receber de divisões não contam.
 `,
   },
   {

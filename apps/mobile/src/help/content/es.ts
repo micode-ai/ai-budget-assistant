@@ -1330,6 +1330,10 @@ Un gasto recurrente funciona distinto: su factura se marca en cuanto llega un pa
 ## Esencial y flexible
 
 La pestaña Análisis muestra cuánto del gasto de este mes es esencial y cuánto flexible, con una tendencia de seis meses. Supermercado y suministros empiezan como esenciales; ocio o compras, como flexibles. Toca «Mostrar categorías» y elige una etiqueta para cada categoría; una subcategoría sigue a su principal. Las categorías sin etiqueta se cuentan aparte. Es una ayuda de planificación, no un juicio.
+
+## Calendario del mes
+
+En la pestaña Análisis, con el rango de mes, un calendario sombrea cada día según lo gastado (comparado con tu día de gasto típico, para que una compra grande no oculte el resto). Toca un día para ver sus transacciones; en la web de escritorio, pasa el cursor para ver el total. Los gastos planificados y los cobros divididos no cuentan.
 `,
   },
   {

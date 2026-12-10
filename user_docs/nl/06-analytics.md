@@ -213,3 +213,7 @@ Een terugkerende uitgave werkt anders: de rekening wordt afgevinkt zodra er een 
 ## Noodzakelijk en flexibel
 
 Het tabblad Analyse toont hoeveel van de uitgaven van deze maand noodzakelijk en hoeveel flexibel is, met een trend over zes maanden. Boodschappen en vaste lasten beginnen als noodzakelijk, entertainment of shoppen als flexibel. Tik op 'Categorieën tonen' en kies een label voor een categorie; een subcategorie volgt de hoofdcategorie. Categorieën zonder label worden apart geteld. Het is een planningshulp, geen oordeel.
+
+## Maandkalender
+
+Op het tabblad Analyse toont een kalender bij het maandbereik elke dag ingekleurd naar uitgaven (vergeleken met je gebruikelijke uitgavendag, zodat één grote aankoop de rest niet verbergt). Tik op een dag om de transacties te zien; in de desktop-webapp toont hoveren het dagtotaal. Geplande uitgaven en gesplitste vorderingen tellen niet mee.
