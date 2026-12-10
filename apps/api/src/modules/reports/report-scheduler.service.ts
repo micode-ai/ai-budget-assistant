@@ -5,6 +5,7 @@ import { MailService } from '../mail/mail.service';
 import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
 import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
 import { digestPeriodsEndingYesterday } from './monthly-digest-period.util';
+import { DEFAULT_PAGINATE_BATCH_SIZE, paginateById } from '../../common/utils/paginate';
 
 @Injectable()
 export class ReportSchedulerService {
@@ -53,47 +54,132 @@ export class ReportSchedulerService {
     return total;
   }
 
+
+  /** Rates for the account currency; an FX outage degrades to raw amounts, with a warning. */
+  private async loadRates(currencyCode: string): Promise<Record<string, number>> {
+    try {
+      const rateData = await this.exchangeRateService.getRates(currencyCode);
+      return rateData.rates;
+    } catch (error) {
+      this.logger.warn(
+        `Could not fetch exchange rates for ${currencyCode}, sums may be inaccurate: ${error instanceof Error ? error.message : error}`,
+      );
+      return {};
+    }
+  }
+
+  private async sumFor(model: 'expense' | 'income', accountId: string, currencyCode: string, rates: Record<string, number>, from: Date, to: Date): Promise<number> {
+    const args = {
+      by: ['currencyCode' as const],
+      where: { accountId, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: from, lte: to } },
+      _sum: { amount: true as const },
+    };
+    const groups = model === 'expense' ? await this.prisma.expense.groupBy(args) : await this.prisma.income.groupBy(args);
+    return this.sumWithConversion(groups, currencyCode, rates);
+  }
+
+  /**
+   * Totals, savings rate and top-5 categories for one account and period. Shared by the weekly and
+   * monthly paths. `prev` (optional) adds the previous period's totals for the monthly change figures.
+   */
+  private async buildAccountStats(
+    account: { id: string; currencyCode: string },
+    period: { start: Date; end: Date },
+    prev?: { start: Date; end: Date },
+  ) {
+    const rates = await this.loadRates(account.currencyCode);
+    const cur = account.currencyCode;
+    const [totalExpenses, totalIncome] = await Promise.all([
+      this.sumFor('expense', account.id, cur, rates, period.start, period.end),
+      this.sumFor('income', account.id, cur, rates, period.start, period.end),
+    ]);
+    const [prevTotalExpenses, prevTotalIncome] = prev
+      ? await Promise.all([
+          this.sumFor('expense', account.id, cur, rates, prev.start, prev.end),
+          this.sumFor('income', account.id, cur, rates, prev.start, prev.end),
+        ])
+      : [0, 0];
+
+    const savingsRate = totalIncome > 0
+      ? Math.max(-100, ((totalIncome - totalExpenses) / totalIncome) * 100)
+      : (totalExpenses > 0 ? -100 : 0);
+
+    // Top categories — group by category AND currency, then convert and re-aggregate
+    const categoryBreakdownRaw = await this.prisma.expense.groupBy({
+      by: ['categoryId', 'currencyCode'],
+      where: { accountId: account.id, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: period.start, lte: period.end } },
+      _sum: { amount: true },
+    });
+    const categoryTotals = new Map<string, number>();
+    for (const row of categoryBreakdownRaw) {
+      const catId = row.categoryId || '';
+      const converted = this.convertAmount(Number(row._sum.amount || 0), row.currencyCode, cur, rates);
+      categoryTotals.set(catId, (categoryTotals.get(catId) || 0) + converted);
+    }
+    const sortedCategories = [...categoryTotals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const categoryIds = sortedCategories.map(([id]) => id).filter(Boolean);
+    const categoryNames = await this.prisma.category.findMany({
+      where: { id: { in: categoryIds } },
+      select: { id: true, name: true },
+    });
+    const nameMap = new Map(categoryNames.map(c => [c.id, c.name]));
+    const topCategories = sortedCategories.map(([catId, amount]) => ({
+      name: nameMap.get(catId) || 'Uncategorized',
+      amount,
+      percentage: totalExpenses > 0 ? (amount / totalExpenses) * 100 : 0,
+    }));
+
+    return { totalExpenses, totalIncome, prevTotalExpenses, prevTotalIncome, savingsRate, topCategories };
+  }
+
+  private readonly userInclude = {
+    subscription: true,
+    accountMembers: {
+      include: {
+        account: { select: { id: true, name: true, currencyCode: true, encryptionTier: true, monthAnchorDay: true } },
+      },
+    },
+  } as const;
+
   // Runs every day at 08:00 UTC — process weekly emails
   @Cron('0 8 * * *')
   async processWeeklyEmails() {
     const today = new Date().getDay(); // 0=Sun, 1=Mon, ...
+    let processed = 0;
 
-    const users = await this.prisma.user.findMany({
-      where: {
-        weeklyEmailEnabled: true,
-        weeklyEmailDay: today,
-        isActive: true,
-      },
-      include: {
-        subscription: true,
-        accountMembers: {
-          include: {
-            account: { select: { id: true, name: true, currencyCode: true, encryptionTier: true, monthAnchorDay: true } },
-          },
+    // The sweep sends mail but mutates nothing the where-clause reads, so id-cursor paging is stable.
+    const pages = paginateById((cursor) =>
+      this.prisma.user.findMany({
+        where: {
+          weeklyEmailEnabled: true,
+          weeklyEmailDay: today,
+          isActive: true,
+          ...(cursor ? { id: { gt: cursor } } : {}),
         },
-      },
-    });
-
-    this.logger.log(`Processing weekly emails for ${users.length} users`);
-
-    for (const user of users) {
-      // Business tier only
-      if (user.subscription?.tier !== 'business') continue;
-      await this.sendWeeklyEmailsForUser(user);
+        include: this.userInclude,
+        take: DEFAULT_PAGINATE_BATCH_SIZE,
+        orderBy: { id: 'asc' },
+      }),
+    );
+    for await (const page of pages) {
+      for (const user of page) {
+        processed += 1;
+        // Business tier only
+        if (user.subscription?.tier !== 'business') continue;
+        try {
+          await this.sendWeeklyEmailsForUser(user);
+        } catch (error) {
+          this.logger.warn(`Weekly email failed for user ${user.id}: ${error}`);
+        }
+      }
     }
+    this.logger.log(`Processed weekly emails for ${processed} users`);
   }
 
   async processWeeklyEmailsForUser(userId: string) {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
-      include: {
-        subscription: true,
-        accountMembers: {
-          include: {
-            account: { select: { id: true, name: true, currencyCode: true, encryptionTier: true, monthAnchorDay: true } },
-          },
-        },
-      },
+      include: this.userInclude,
     });
 
     if (!user || !user.weeklyEmailEnabled) {
@@ -123,67 +209,7 @@ export class ReportSchedulerService {
         const weekStart = new Date(now);
         weekStart.setDate(now.getDate() - 7);
 
-        // Fetch exchange rates for account base currency to convert multi-currency amounts
-        let rates: Record<string, number> = {};
-        try {
-          const rateData = await this.exchangeRateService.getRates(account.currencyCode);
-          rates = rateData.rates;
-        } catch {
-          this.logger.warn(`Could not fetch exchange rates for ${account.currencyCode}, sums may be inaccurate`);
-        }
-
-        // Group expenses and incomes by currency, then convert to account currency
-        const [expenseGroups, incomeGroups] = await Promise.all([
-          this.prisma.expense.groupBy({
-            by: ['currencyCode'],
-            where: { accountId: account.id, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: weekStart, lte: now } },
-            _sum: { amount: true },
-          }),
-          this.prisma.income.groupBy({
-            by: ['currencyCode'],
-            where: { accountId: account.id, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: weekStart, lte: now } },
-            _sum: { amount: true },
-          }),
-        ]);
-
-        const totalExpenses = await this.sumWithConversion(expenseGroups, account.currencyCode, rates);
-        const totalIncome = await this.sumWithConversion(incomeGroups, account.currencyCode, rates);
-        const savingsRate = totalIncome > 0 ? Math.max(-100, ((totalIncome - totalExpenses) / totalIncome) * 100) : (totalExpenses > 0 ? -100 : 0);
-
-        // Top categories — group by category AND currency, then convert and re-aggregate
-        const categoryBreakdownRaw = await this.prisma.expense.groupBy({
-          by: ['categoryId', 'currencyCode'],
-          where: { accountId: account.id, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: weekStart, lte: now } },
-          _sum: { amount: true },
-        });
-
-        // Aggregate per category with currency conversion
-        const categoryTotals = new Map<string, number>();
-        for (const row of categoryBreakdownRaw) {
-          const catId = row.categoryId || '';
-          const raw = Number(row._sum.amount || 0);
-          const converted = this.convertAmount(raw, row.currencyCode, account.currencyCode, rates);
-          categoryTotals.set(catId, (categoryTotals.get(catId) || 0) + converted);
-        }
-
-        // Sort and take top 5
-        const sortedCategories = [...categoryTotals.entries()]
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 5);
-
-        const categoryIds = sortedCategories.map(([id]) => id).filter(Boolean);
-        const categoryNames = await this.prisma.category.findMany({
-          where: { id: { in: categoryIds } },
-          select: { id: true, name: true },
-        });
-        const nameMap = new Map(categoryNames.map(c => [c.id, c.name]));
-
-        const topCategories = sortedCategories.map(([catId, amount]) => ({
-          name: nameMap.get(catId) || 'Uncategorized',
-          amount,
-          percentage: totalExpenses > 0 ? (amount / totalExpenses) * 100 : 0,
-        }));
-
+        const stats = await this.buildAccountStats(account, { start: weekStart, end: now });
         const periodLabel = `${weekStart.toISOString().split('T')[0]} — ${now.toISOString().split('T')[0]}`;
 
         await this.mailService.sendWeeklyReport({
@@ -191,10 +217,10 @@ export class ReportSchedulerService {
           userName: user.name,
           accountName: account.name,
           periodLabel,
-          totalIncome,
-          totalExpenses,
-          savingsRate: Math.round(savingsRate * 10) / 10,
-          topCategories,
+          totalIncome: stats.totalIncome,
+          totalExpenses: stats.totalExpenses,
+          savingsRate: Math.round(stats.savingsRate * 10) / 10,
+          topCategories: stats.topCategories,
           currencyCode: account.currencyCode,
         });
       } catch (error) {
@@ -207,135 +233,62 @@ export class ReportSchedulerService {
   // turns over — the 1st, or the anchor day of a financial month (ABA-791).
   @Cron('0 9 * * *')
   async processMonthlyDigests(now: Date = new Date()) {
-    const users = await this.prisma.user.findMany({
-      where: {
-        monthlyDigestEnabled: true,
-        isActive: true,
-      },
-      include: {
-        subscription: true,
-        accountMembers: {
-          include: {
-            account: { select: { id: true, name: true, currencyCode: true, encryptionTier: true, monthAnchorDay: true } },
-          },
-        },
-      },
-    });
-
-    this.logger.log(`Processing monthly digests for ${users.length} users`);
-
     const TIER_HIERARCHY: Record<string, number> = { free: 0, pro: 1, business: 2 };
+    let processed = 0;
 
-    for (const user of users) {
-      const tier = user.subscription?.tier || 'free';
-      if (TIER_HIERARCHY[tier] < TIER_HIERARCHY['pro']) continue;
+    const pages = paginateById((cursor) =>
+      this.prisma.user.findMany({
+        where: {
+          monthlyDigestEnabled: true,
+          isActive: true,
+          ...(cursor ? { id: { gt: cursor } } : {}),
+        },
+        include: this.userInclude,
+        take: DEFAULT_PAGINATE_BATCH_SIZE,
+        orderBy: { id: 'asc' },
+      }),
+    );
+    for await (const page of pages) {
+      for (const user of page) {
+        processed += 1;
+        const tier = user.subscription?.tier || 'free';
+        if (TIER_HIERARCHY[tier] < TIER_HIERARCHY['pro']) continue;
 
-      for (const membership of user.accountMembers) {
-        const account = membership.account;
-        if (account.encryptionTier >= 2) continue;
-        const periods = digestPeriodsEndingYesterday(now, account.monthAnchorDay ?? null);
-        if (!periods) continue;
+        for (const membership of user.accountMembers) {
+          const account = membership.account;
+          if (account.encryptionTier >= 2) continue;
+          const periods = digestPeriodsEndingYesterday(now, account.monthAnchorDay ?? null);
+          if (!periods) continue;
 
-        try {
-          const prevMonth = periods.start;
-          const prevMonthEnd = periods.end;
-          const twoMonthsAgo = periods.prevStart;
-          const twoMonthsAgoEnd = periods.prevEnd;
-
-          // Fetch exchange rates for currency conversion
-          let rates: Record<string, number> = {};
           try {
-            const rateData = await this.exchangeRateService.getRates(account.currencyCode);
-            rates = rateData.rates;
-          } catch {
-            this.logger.warn(`Could not fetch exchange rates for ${account.currencyCode}, sums may be inaccurate`);
+            const stats = await this.buildAccountStats(
+              account,
+              { start: periods.start, end: periods.end },
+              { start: periods.prevStart, end: periods.prevEnd },
+            );
+            const incomeChange = stats.prevTotalIncome > 0 ? ((stats.totalIncome - stats.prevTotalIncome) / stats.prevTotalIncome) * 100 : 0;
+            const expenseChange = stats.prevTotalExpenses > 0 ? ((stats.totalExpenses - stats.prevTotalExpenses) / stats.prevTotalExpenses) * 100 : 0;
+
+            await this.mailService.sendMonthlyDigest({
+              to: user.email,
+              userName: user.name,
+              accountName: account.name,
+              periodLabel: periods.label,
+              totalIncome: stats.totalIncome,
+              totalExpenses: stats.totalExpenses,
+              savingsRate: Math.round(stats.savingsRate * 10) / 10,
+              topCategories: stats.topCategories,
+              incomeChange: Math.round(incomeChange * 10) / 10,
+              expenseChange: Math.round(expenseChange * 10) / 10,
+              currencyCode: account.currencyCode,
+            });
+          } catch (error) {
+            this.logger.error(`Monthly digest failed for user ${user.id}, account ${account.id}: ${error}`);
           }
-
-          // Group by currency and convert to account base currency
-          const [expGroups, incGroups, prevExpGroups, prevIncGroups] = await Promise.all([
-            this.prisma.expense.groupBy({
-              by: ['currencyCode'],
-              where: { accountId: account.id, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: prevMonth, lte: prevMonthEnd } },
-              _sum: { amount: true },
-            }),
-            this.prisma.income.groupBy({
-              by: ['currencyCode'],
-              where: { accountId: account.id, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: prevMonth, lte: prevMonthEnd } },
-              _sum: { amount: true },
-            }),
-            this.prisma.expense.groupBy({
-              by: ['currencyCode'],
-              where: { accountId: account.id, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: twoMonthsAgo, lte: twoMonthsAgoEnd } },
-              _sum: { amount: true },
-            }),
-            this.prisma.income.groupBy({
-              by: ['currencyCode'],
-              where: { accountId: account.id, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: twoMonthsAgo, lte: twoMonthsAgoEnd } },
-              _sum: { amount: true },
-            }),
-          ]);
-
-          const totalExpenses = await this.sumWithConversion(expGroups, account.currencyCode, rates);
-          const totalIncome = await this.sumWithConversion(incGroups, account.currencyCode, rates);
-          const prevTotalExpenses = await this.sumWithConversion(prevExpGroups, account.currencyCode, rates);
-          const prevTotalIncome = await this.sumWithConversion(prevIncGroups, account.currencyCode, rates);
-
-          const savingsRate = totalIncome > 0 ? Math.max(-100, ((totalIncome - totalExpenses) / totalIncome) * 100) : (totalIncome === 0 && totalExpenses > 0 ? -100 : 0);
-          const incomeChange = prevTotalIncome > 0 ? ((totalIncome - prevTotalIncome) / prevTotalIncome) * 100 : 0;
-          const expenseChange = prevTotalExpenses > 0 ? ((totalExpenses - prevTotalExpenses) / prevTotalExpenses) * 100 : 0;
-
-          // Top categories — group by category AND currency, then convert and re-aggregate
-          const categoryBreakdownRaw = await this.prisma.expense.groupBy({
-            by: ['categoryId', 'currencyCode'],
-            where: { accountId: account.id, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: prevMonth, lte: prevMonthEnd } },
-            _sum: { amount: true },
-          });
-
-          const categoryTotals = new Map<string, number>();
-          for (const row of categoryBreakdownRaw) {
-            const catId = row.categoryId || '';
-            const raw = Number(row._sum.amount || 0);
-            const converted = this.convertAmount(raw, row.currencyCode, account.currencyCode, rates);
-            categoryTotals.set(catId, (categoryTotals.get(catId) || 0) + converted);
-          }
-
-          const sortedCategories = [...categoryTotals.entries()]
-            .sort((a, b) => b[1] - a[1])
-            .slice(0, 5);
-
-          const categoryIds = sortedCategories.map(([id]) => id).filter(Boolean);
-          const categoryNames = await this.prisma.category.findMany({
-            where: { id: { in: categoryIds } },
-            select: { id: true, name: true },
-          });
-          const nameMap = new Map(categoryNames.map(c => [c.id, c.name]));
-
-          const topCategories = sortedCategories.map(([catId, amount]) => ({
-            name: nameMap.get(catId) || 'Uncategorized',
-            amount,
-            percentage: totalExpenses > 0 ? (amount / totalExpenses) * 100 : 0,
-          }));
-
-          const monthLabel = periods.label;
-
-          await this.mailService.sendMonthlyDigest({
-            to: user.email,
-            userName: user.name,
-            accountName: account.name,
-            periodLabel: monthLabel,
-            totalIncome,
-            totalExpenses,
-            savingsRate: Math.round(savingsRate * 10) / 10,
-            topCategories,
-            incomeChange: Math.round(incomeChange * 10) / 10,
-            expenseChange: Math.round(expenseChange * 10) / 10,
-            currencyCode: account.currencyCode,
-          });
-        } catch (error) {
-          this.logger.error(`Monthly digest failed for user ${user.id}, account ${account.id}: ${error}`);
         }
       }
     }
+    this.logger.log(`Processed monthly digests for ${processed} users`);
   }
 
   // Cleanup expired reports — runs daily at 03:00 UTC

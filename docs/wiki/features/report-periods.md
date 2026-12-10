@@ -16,6 +16,7 @@ With two or more accounts, the H12 context hint beside `ReportScopePicker` offer
   `formatMonthLabel`, `formatDigestPeriod`
 - `apps/mobile/src/services/fileExport.{ts,native.ts,web.ts}` + `fileExport.utils.ts`
 - `apps/api/src/modules/reports/report-currency.util.ts`
+- `apps/api/src/modules/reports/report-scheduler.service.ts` — the 08:00 weekly e-mail (business) and 09:00 monthly digest (pro+) crons; users stream through `paginateById`, both paths share `buildAccountStats`, an FX outage warns and falls back to raw amounts, one failing user/account never aborts the rest (spec alongside)
 - `apps/api/src/modules/reports/digest.service.ts` — the in-app monthly-digest card (`GET /reports/monthly-digest`)
 - `apps/api/src/modules/reports/generators/pdf-row-layout.util.ts` — `planTransactionRows`
 
@@ -123,5 +124,7 @@ ABA-409 (periods) · ABA-410 (tiering corrected — reports are free, only the e
 user docs had claimed PDF/Excel were Pro in all nine locales) · ABA-411 (the Analytics hand-off) ·
 ABA-412 (the file-export platform split) · ABA-413 (report currency and PDF row layout) · ABA-930
 (digest card: open month not served from a week-old cache, every currency converted).
+
+ABA-955 (scheduler crons paginated, deduplicated, tested).
 
 The consolidated (all accounts / group) report is on [all-accounts-analytics](all-accounts-analytics.md).
