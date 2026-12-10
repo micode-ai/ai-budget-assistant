@@ -4268,6 +4268,8 @@ Aplikacja uczy się na podstawie Twoich poprawek. Za każdym razem, gdy zmienisz
 
 Ustaw miesięczny limit dla sklepu na ekranie Sprzedawcy (dotknij **+** w karcie *Miesięczne limity w sklepach*). Cienki pasek pokazuje wydatki w tym miesiącu, a powiadomienie dostaniesz przy 80% i 100%. Limity nie zmieniają budżetów.
 
+- Dotknij strzałki **›** przy sprzedawcy (albo nazwy sprzedawcy w wydatku lub w Analityce), aby otworzyć jego stronę: łączne wydatki, ten rok, średni koszyk, wizyty, pierwszy i ostatni zakup, wykres z 12 miesięcy, reguła kategorii i limit miesięczny oraz wszystkie zakupy
+
 ## Tagi
 
 Tagi pozwalają oznaczać wydatki dowolnymi słowami kluczowymi, niezależnie od kategorii.

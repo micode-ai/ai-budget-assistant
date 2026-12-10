@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
+import { router } from 'expo-router';
 import { showAlert } from '@/utils/alert';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -282,6 +283,16 @@ export function MerchantsSettings() {
                         <Text style={styles.sub}>{t('merchants.expensesCount', { count })}</Text>
                       </View>
                     </TouchableOpacity>
+                    {!selecting && (
+                      <TouchableOpacity
+                        onPress={() => router.push(`/merchant/${encodeURIComponent(merchant)}`)}
+                        hitSlop={8}
+                        accessibilityRole="button"
+                        accessibilityLabel={t('merchantDetail.open')}
+                      >
+                        <Ionicons name="chevron-forward" size={20} color={theme.colors.textTertiary} />
+                      </TouchableOpacity>
+                    )}
                     {canEdit && !selecting && (
                       <TouchableOpacity onPress={() => handleDelete(merchant, count)} hitSlop={8}>
                         <Ionicons name="trash-outline" size={20} color={theme.colors.danger} />

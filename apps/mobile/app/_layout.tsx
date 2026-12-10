@@ -172,6 +172,13 @@ function RootNavigator() {
           }}
         />
         <Stack.Screen
+          name="merchant/[name]"
+          options={{
+            headerShown: true,
+            title: t('merchantDetail.title'),
+          }}
+        />
+        <Stack.Screen
           name="expense/merge"
           options={{
             headerShown: true,

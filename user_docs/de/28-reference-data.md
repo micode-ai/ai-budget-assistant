@@ -52,6 +52,8 @@ Die App lernt aus deinen Korrekturen. Jedes Mal, wenn du die Kategorie einer Aus
 
 Legen Sie auf dem Händler-Bildschirm ein Monatslimit für einen Händler fest (**+** in der Karte *Monatliche Händlerlimits*). Ein dünner Balken zeigt die Ausgaben dieses Monats, und bei 80 % und 100 % erhalten Sie eine Mitteilung. Limits ändern Ihre Budgets nicht.
 
+- Tippe auf den Pfeil **›** bei einem Händler (oder auf den Händlernamen in einer Ausgabe bzw. in der Analyse), um seine Seite zu öffnen: Gesamtausgaben, dieses Jahr, durchschnittlicher Einkauf, Besuche, erster und letzter Einkauf, 12-Monats-Diagramm, Kategorieregel und Monatslimit sowie alle Einkäufe
+
 ## Tags
 
 Tags ermöglichen die Kennzeichnung von Ausgaben mit freien Schlüsselwörtern.

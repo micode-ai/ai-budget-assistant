@@ -1,4 +1,5 @@
-import { View, Text } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import { InteractiveDonutChart } from '@/components/interactive-charts';
@@ -38,7 +39,14 @@ export function MerchantBreakdown({ merchantSpending, currency }: Props) {
         />
       </View>
       {merchantSpending.map((m) => (
-        <View key={m.merchant} style={styles.row}>
+        <TouchableOpacity
+          key={m.merchant}
+          style={styles.row}
+          activeOpacity={m.isOther ? 1 : 0.7}
+          disabled={m.isOther}
+          accessibilityRole={m.isOther ? undefined : 'button'}
+          onPress={() => router.push(`/merchant/${encodeURIComponent(m.merchant)}`)}
+        >
           <View style={styles.rowInfo}>
             <View style={[styles.dot, { backgroundColor: m.color }]} />
             <View style={styles.rowText}>
@@ -54,7 +62,7 @@ export function MerchantBreakdown({ merchantSpending, currency }: Props) {
             <Text style={styles.rowAmount}>{formatCurrency(m.amount, currency)}</Text>
             <Text style={styles.rowPercent}>{m.percentage.toFixed(0)}%</Text>
           </View>
-        </View>
+        </TouchableOpacity>
       ))}
     </View>
   );

@@ -51,6 +51,8 @@ L'app apprend de vos corrections. Chaque fois que vous modifiez la catégorie d'
 
 Fixez un plafond mensuel pour un commerçant sur l'écran Commerçants (touchez **+** dans la carte *Plafonds mensuels par commerçant*). Une fine barre montre les dépenses du mois et vous êtes alerté à 80 % et 100 %. Les plafonds ne modifient pas vos budgets.
 
+- Touchez la flèche **›** d'un commerçant (ou son nom dans une dépense ou dans Analyses) pour ouvrir sa page : total dépensé, cette année, panier moyen, visites, premier et dernier achat, graphique sur 12 mois, règle de catégorie et plafond mensuel, et tous les achats
+
 ## Étiquettes
 
 Les étiquettes permettent de marquer les dépenses avec des mots-clés libres.

@@ -4338,6 +4338,8 @@ O app aprende com as suas correções. Sempre que você muda a categoria de uma 
 
 Defina um limite mensal para um estabelecimento na tela Estabelecimentos (toque em **+** no cartão *Limites mensais por estabelecimento*). Uma barra fina mostra os gastos do mês e você recebe um aviso em 80% e 100%. Os limites não alteram seus orçamentos.
 
+- Toque na seta **›** de um estabelecimento (ou no nome dele em uma despesa ou em Análises) para abrir a página: total gasto, este ano, compra média, visitas, primeira e última compra, gráfico de 12 meses, regra de categoria e limite mensal, e todas as compras
+
 ## Tags
 
 As tags permitem marcar despesas com palavras-chave livres, independentemente das categorias.

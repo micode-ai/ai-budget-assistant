@@ -57,7 +57,11 @@ feed the merchant-variant context hint under the transactions merchant filter, a
 re-apply sheets can be opened outside Settings through `MerchantActionsHost` — see
 [context-hints](context-hints.md).
 
+**Merchant page (ABA-958).** `/merchant/<encoded name>` (`app/merchant/[name].tsx` → `src/components/merchants/MerchantDetailView.tsx`) shows lifetime total, this year, average basket, visits, first/last purchase, a 12-month bar chart, the learned category rule, any monthly cap, and every purchase through `ExpenseListItem`. Figures come from the pure `features/merchants/merchantDetail.ts` over the in-memory expense store — decrypted, so tier-1 encryption and web (no SQLite) both work. Opened from the expense detail merchant, the Analytics merchant rows and a chevron on the settings list (the row tap itself stays rename). One component, two layouts: two columns at `isDesktopWeb`.
+
 ## Invariants
+
+**The page groups with `merchantKey`** (trim + lowercase), the Analytics breakdown's key, so a donut slice and its page always cover the same rows; do not add a second grouping rule. Split receivables are excluded (`filterConsumption`) and amounts convert to the display currency.
 
 **The heuristic never auto-merges.** It only proposes; the user confirms each merge. Automatic
 normalization exists only on the server's dictionary side.
@@ -69,4 +73,4 @@ derived from expenses, so the screen has no `+` (see [reference-data-screens](re
 
 ABA-140 (the field, OCR/import population, filters) · ABA-141 (management screen, capture
 reconciliation, voice writes `merchant`) · ABA-142 (one filter row, multi-select picker) · ABA-254
-(multi-merge, grouping suggestions, persisted dismissals).
+(multi-merge, grouping suggestions, persisted dismissals) · ABA-958 (merchant detail page).

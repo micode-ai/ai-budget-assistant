@@ -57,6 +57,8 @@ The app learns from your corrections. Every time you change the category of an e
 
 Set a monthly cap for one merchant on the Merchants screen (tap **+** in the *Monthly merchant caps* card). A thin bar shows this month's spending at that merchant, and you get a notification at 80% and 100%. Caps do not change your budgets.
 
+- Tap the **›** arrow on a merchant row (or the merchant name on an expense, or a merchant in Analytics) to open its page: total spent, this year, average basket, visits, first and last purchase, a 12-month chart, the category rule and monthly cap, and every purchase
+
 ## Tags
 
 Tags let you label expenses with free-form keywords that cut across categories.

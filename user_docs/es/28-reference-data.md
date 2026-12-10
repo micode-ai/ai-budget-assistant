@@ -51,6 +51,8 @@ La app aprende de tus correcciones. Cada vez que cambias la categoría de un gas
 
 Fija un límite mensual para un comercio en la pantalla Comercios (toca **+** en la tarjeta *Límites mensuales por comercio*). Una barra fina muestra el gasto de este mes y recibes un aviso al 80% y al 100%. Los límites no cambian tus presupuestos.
 
+- Toca la flecha **›** de un comercio (o su nombre en un gasto o en Analíticas) para abrir su página: total gastado, este año, compra media, visitas, primera y última compra, gráfico de 12 meses, regla de categoría y límite mensual, y todas las compras
+
 ## Etiquetas
 
 Las etiquetas permiten marcar gastos con palabras clave libres que van más allá de las categorías.

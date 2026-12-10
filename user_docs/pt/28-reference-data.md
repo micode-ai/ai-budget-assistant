@@ -57,6 +57,8 @@ A aplicação aprende com as suas correções. Sempre que altera a categoria de 
 
 Defina um limite mensal para um comerciante no ecrã Comerciantes (toque em **+** no cartão *Limites mensais por comerciante*). Uma barra fina mostra os gastos deste mês e recebe um aviso a 80% e 100%. Os limites não alteram os seus orçamentos.
 
+- Toque na seta **›** de um comerciante (ou no nome dele numa despesa ou em Análises) para abrir a página: total gasto, este ano, compra média, visitas, primeira e última compra, gráfico de 12 meses, regra de categoria e limite mensal, e todas as compras
+
 ## Etiquetas
 
 As etiquetas permitem marcar despesas com palavras-chave livres, independentemente das categorias.

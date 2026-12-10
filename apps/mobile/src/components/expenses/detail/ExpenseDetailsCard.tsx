@@ -435,7 +435,13 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
         ) : expense.merchant ? (
           <View style={styles.detailRow}>
             <Text style={styles.detailLabel}>{t('expenses.merchant')}</Text>
-            <Text style={styles.detailValue}>{expense.merchant}</Text>
+            <Text
+              style={styles.detailValue}
+              accessibilityRole="link"
+              onPress={() => router.push(`/merchant/${encodeURIComponent(expense.merchant!)}`)}
+            >
+              {expense.merchant}
+            </Text>
           </View>
         ) : null}
 
