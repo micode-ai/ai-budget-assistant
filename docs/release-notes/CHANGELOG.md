@@ -8,6 +8,34 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.56.0 - 2026-12-10
+
+**See where the money went**
+
+- **Merchant page**: tap a merchant to see lifetime and this-year spend, the average basket,
+  a 12-month trend and every purchase, with its learned category and any monthly cap. Open it
+  from an expense, the Analytics merchant list or merchant settings (ABA-958).
+- **Month calendar** on the Analytics tab: each day shaded by how much you spent; tap a day to
+  see its transactions (ABA-961).
+- **How it was paid**: tag an expense as cash, card, transfer or other, and name the card.
+  Analytics shows the split by payment method (ABA-959).
+- **Tips on their own**: record the tip separately from the total, with 5/10/15/20% chips, and
+  see your tips in Quick Insights (ABA-957).
+- **Running total in multi-select**: selected transactions are totalled in your display
+  currency; tap the total to copy it (ABA-960).
+- **Search past AI chats** from the chat history (ABA-956).
+- **Wrong account?** When an expense's merchant is almost always booked on another of your
+  accounts, the app and the Telegram, WhatsApp and Slack bots offer to move it in one tap (ABA-948).
+
+**Fixes**
+
+- Web: bank-statement and Wise import previews work again (ABA-951).
+- AI chat remembers what a chart it drew contained, so follow-up questions about it are answered
+  correctly; the bots show tables as lists (ABA-950).
+- Monthly report e-mails and digests are processed in batches, more reliably (ABA-955).
+
+---
+
 ## 1.55.0 - 2026-12-08
 
 **Recurring payments that match the real bill**
