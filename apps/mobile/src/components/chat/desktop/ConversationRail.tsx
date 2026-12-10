@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { View, Text, Pressable, ScrollView, ActivityIndicator } from 'react-native';
+import { View, Text, Pressable, ScrollView, ActivityIndicator, TextInput } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import type { ChatConversation } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { fontFamilies } from '@/theme/typography';
 import { CHAT_RAIL_WIDTH } from '@/components/webLayout.constants';
 import { showAlert } from '@/utils/alert';
 import { useChatStore } from '@/stores/chatStore';
@@ -19,6 +20,8 @@ import {
 import { ConversationRowMenu } from './ConversationRowMenu';
 import { RenameConversationDialog } from './RenameConversationDialog';
 import { PinnedQuestionsRailSection } from './PinnedQuestionsRailSection';
+import { useChatSearch } from '@/features/chat/useChatSearch';
+import { splitHighlight, type ChatSearchRow } from '@/features/chat/chatSearch';
 
 interface ConversationRailProps {
   /** Resolved by the caller via `resolveRailState` — never `'hidden'` here,
@@ -90,6 +93,12 @@ export function ConversationRail({
   const styles = useStyles(createStyles);
 
   const isFreshConversation = !currentConversationId;
+  // The same search as the phone's history sheet (ABA-964): one hook, results replace the list.
+  const search = useChatSearch();
+  const openSearchRow = (row: ChatSearchRow) => {
+    search.setQuery('');
+    if (row.conversationId !== currentConversationId) onSelectConversation(row.conversationId);
+  };
   const [newHovered, setNewHovered] = useState(false);
 
   const ownedConversationIds = useChatStore((s) => s.ownedConversationIds);
@@ -197,14 +206,49 @@ export function ConversationRail({
           <Text style={styles.sectionLabel}>{t('chat.historyTitle')}</Text>
         )}
 
-        {state === 'loading' && (
+        <View style={styles.searchBox}>
+          <Ionicons name="search" size={14} color={theme.colors.textSecondary} />
+          <TextInput
+            style={styles.searchInput}
+            value={search.query}
+            onChangeText={search.setQuery}
+            placeholder={t('chat.searchPlaceholder')}
+            placeholderTextColor={theme.colors.textTertiary}
+            autoCorrect={false}
+            accessibilityLabel={t('chat.searchPlaceholder')}
+          />
+          {search.query.length > 0 && (
+            <Pressable onPress={() => search.setQuery('')} accessibilityRole="button" accessibilityLabel={t('common.cancel')}>
+              <Ionicons name="close-circle" size={14} color={theme.colors.textSecondary} />
+            </Pressable>
+          )}
+        </View>
+
+        {search.isSearching && (
+          <>
+            {search.rows.length === 0 && (
+              <View style={styles.loadingRow}>
+                {search.searching ? (
+                  <ActivityIndicator size="small" color={theme.colors.primary} />
+                ) : (
+                  <Text style={styles.loadingText}>{t('chat.searchNoResults')}</Text>
+                )}
+              </View>
+            )}
+            {search.rows.map((row) => (
+              <SearchResultRow key={row.conversationId} row={row} query={search.trimmedQuery} onPress={() => openSearchRow(row)} />
+            ))}
+          </>
+        )}
+
+        {!search.isSearching && state === 'loading' && (
           <View style={styles.loadingRow}>
             <ActivityIndicator size="small" color={theme.colors.primary} />
             <Text style={styles.loadingText}>{t('chat.loadingHistory')}</Text>
           </View>
         )}
 
-        {orderedConversations.map((item, index) => (
+        {!search.isSearching && orderedConversations.map((item, index) => (
           <View key={item.id}>
             <ConversationRow
               item={item}
@@ -238,6 +282,35 @@ export function ConversationRail({
 
       <RenameConversationDialog conversation={renamingConversation} onClose={() => setRenamingConversation(null)} />
     </View>
+  );
+}
+
+function SearchResultRow({ row, query, onPress }: { row: ChatSearchRow; query: string; onPress: () => void }) {
+  const { t } = useTranslation();
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
+  const [hovered, setHovered] = useState(false);
+  const [before, match, after] = splitHighlight(row.snippet, query);
+  return (
+    <Pressable
+      onPress={onPress}
+      onHoverIn={() => setHovered(true)}
+      onHoverOut={() => setHovered(false)}
+      accessibilityRole="button"
+      style={[styles.row, hovered && styles.rowHovered]}
+    >
+      <View style={styles.rowTop}>
+        <Ionicons name={row.isShared ? 'people' : 'chatbubble-ellipses-outline'} size={16} color={theme.colors.textSecondary} />
+        <Text style={styles.rowTitle} numberOfLines={1}>
+          {row.title || t('chat.conversationUntitled')}
+        </Text>
+      </View>
+      <Text style={styles.snippet} numberOfLines={2}>
+        {before}
+        <Text style={styles.snippetMatch}>{match}</Text>
+        {after}
+      </Text>
+    </Pressable>
   );
 }
 
@@ -473,5 +546,33 @@ const createStyles = (theme: Theme) => ({
   rowDate: {
     ...theme.textStyles.caption,
     color: theme.colors.textTertiary,
+  },
+  searchBox: {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    gap: theme.spacing[1.5],
+    marginHorizontal: theme.spacing[1],
+    marginBottom: theme.spacing[2],
+    paddingHorizontal: theme.spacing[2],
+    paddingVertical: theme.spacing[1.5],
+    borderRadius: theme.borderRadius.md,
+    borderWidth: 1,
+    borderColor: theme.colors.borderLight,
+    backgroundColor: theme.colors.background,
+  },
+  searchInput: {
+    ...theme.textStyles.bodySm,
+    flex: 1,
+    color: theme.colors.textPrimary,
+    padding: 0,
+  },
+  snippet: {
+    ...theme.textStyles.caption,
+    color: theme.colors.textSecondary,
+    marginTop: theme.spacing[0.5],
+  },
+  snippetMatch: {
+    fontFamily: fontFamilies.semiBold,
+    color: theme.colors.primary,
   },
 });

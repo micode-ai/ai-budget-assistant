@@ -10,6 +10,10 @@ snippet of the first matching message.
 
 ## Entry points
 
+- `apps/mobile/src/features/chat/useChatSearch.ts` — the debounced search state, ONE hook for the phone's
+  `ChatHistorySheet` and the desktop `ConversationRail` (ABA-964: the search first shipped on the phone
+  only; never give either surface its own copy)
+
 - `GET /ai/chat/conversations/search?q=` — `ChatConversationService.searchConversations`
 - `apps/api/src/modules/ai/utils/conversation-search.ts` — query normalisation, snippet, grouping and caps
 - `apps/mobile/src/db/chatRepository.ts` — `searchMessages` (SQLite `LIKE`)
@@ -38,6 +42,7 @@ with the other `chat/conversations*` routes.
 
 ## Known gaps
 
-Opening a result does not scroll to the matching message; the desktop rail has no search field yet;
-a result for a conversation outside the loaded list is not opened. Caps: 2-character minimum, 20
+Opening a result does not scroll to the matching message; on the phone a result for a conversation
+outside the loaded list is not opened (the desktop rail opens any result by id through
+`loadConversation`). Caps: 2-character minimum, 20
 conversations, 3 hits each.

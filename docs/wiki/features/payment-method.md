@@ -13,6 +13,7 @@ it, and Analytics → Quick Insights shows spend per method once at least one ex
 - `apps/api/prisma/schema.prisma` (`paymentMethod`, `paymentCard`), migration `20261210120000_add_expense_payment_method`
 - `apps/api/src/modules/expenses/expenses.service.ts` — three write sites + `findAll` select; DTO `@IsIn` list
 - `apps/mobile/src/features/expenses/paymentMethod.ts` — pure helpers; `components/expenses/create/PaymentMethodField.tsx`
+- `apps/mobile/src/components/expenses/detail/ExpenseAmountNotes.tsx` — the "Paid by" line under the amount, ONE component for the phone route and the desktop `ExpenseDialog` (ABA-964: it existed on the phone only, so a method the receipt scan filled was invisible on desktop web)
 - `apps/mobile/src/db/expenseRepository.ts`, `stores/expenseStore.ts`, `stores/expenseSync.ts`
 - `apps/mobile/src/features/analytics/useSummaryAnalytics.ts` — `paymentBreakdown`
 
@@ -37,8 +38,8 @@ The rules are `inferPaymentMethodFromText`, a deliberately duplicated pair — `
 
 ## Known gaps
 
-Editing the method after creation, default to last used, matching a detected masked card to a label the user already uses for the same last four digits, ING PL / Millennium / Pekao / Monefy imports (no type column to read), a list filter chip, a chat tool ("how much by card in November?"), per-card cycle spend, the desktop
-`ExpenseDialog`, and the public API field are not done.
+Editing the method after creation, default to last used, matching a detected masked card to a label the user already uses for the same last four digits, ING PL / Millennium / Pekao / Monefy imports (no type column to read), a list filter chip, a chat tool ("how much by card in November?"), per-card cycle spend
+and the public API field are not done.
 
 ## History
 

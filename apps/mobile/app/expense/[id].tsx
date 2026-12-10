@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { ExpenseAmountNotes } from '@/components/expenses/detail/ExpenseAmountNotes';
 import { View, Text, TouchableOpacity, Modal, Pressable, ScrollView } from 'react-native';
 import { showAlert } from '@/utils/alert';
 import { RecurringSeriesBanner } from '@/components/expenses/detail/RecurringSeriesBanner';
@@ -200,27 +201,7 @@ export default function ExpenseDetailScreen() {
           <Text style={styles.amountText}>
             {formatCurrency(expense.amount, expense.currencyCode)}
           </Text>
-          {expense.discountAmount != null && expense.discountAmount > 0 && (
-            <Text style={styles.discountText}>
-              {t('receipt.discount')}: -{formatCurrency(expense.discountAmount, expense.currencyCode)}
-            </Text>
-          )}
-          {expense.depositAmount != null && expense.depositAmount > 0 && (
-            <Text style={styles.discountText}>
-              {t('receipt.deposit')}: {formatCurrency(expense.depositAmount, expense.currencyCode)}
-            </Text>
-          )}
-          {expense.paymentMethod && (
-            <Text style={styles.discountText}>
-              {t('paymentMethod.label')}: {t(`paymentMethod.${expense.paymentMethod}`)}
-              {expense.paymentCard ? ` · ${expense.paymentCard}` : ''}
-            </Text>
-          )}
-          {expense.tipAmount != null && expense.tipAmount > 0 && (
-            <Text style={styles.discountText}>
-              {t('tip.label')}: {formatCurrency(expense.tipAmount, expense.currencyCode)}
-            </Text>
-          )}
+          <ExpenseAmountNotes expense={expense} textStyle={styles.discountText} />
           <View style={styles.sourceBadge}>
             <Ionicons
               name={(sourceIcon[expense.source] || 'help-circle-outline') as any}

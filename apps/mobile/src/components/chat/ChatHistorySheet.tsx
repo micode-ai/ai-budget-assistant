@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Modal, View, Text, TextInput, FlatList, TouchableOpacity, ActivityIndicator, Pressable, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -7,14 +7,8 @@ import type { ChatConversation } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useChatStore } from '@/stores/chatStore';
 import { showAlert } from '@/utils/alert';
-import { useAuthStore } from '@/stores/authStore';
-import { useAccountStore } from '@/stores/accountStore';
-import {
-  searchChatConversations,
-  splitHighlight,
-  CHAT_SEARCH_MIN_LENGTH,
-  type ChatSearchRow,
-} from '@/features/chat/chatSearch';
+import { useChatSearch } from '@/features/chat/useChatSearch';
+import { splitHighlight, type ChatSearchRow } from '@/features/chat/chatSearch';
 import {
   sortConversationsForDisplay,
   pinnedGroupBoundary,
@@ -100,33 +94,14 @@ export function ChatHistorySheet({
   // was the one path that bypassed the menu's own swallowing overlay).
   // Search (chat-conversation-search). Debounced; results replace the list while a
   // query of at least CHAT_SEARCH_MIN_LENGTH characters is typed.
-  const [searchQuery, setSearchQuery] = useState('');
-  const [searchRows, setSearchRows] = useState<ChatSearchRow[]>([]);
-  const [searching, setSearching] = useState(false);
-  const userId = useAuthStore((s) => s.user?.id);
-  const accountId = useAccountStore((s) => s.currentAccountId) ?? undefined;
-  const trimmedQuery = searchQuery.trim();
-  const isSearching = trimmedQuery.length >= CHAT_SEARCH_MIN_LENGTH;
-
-  useEffect(() => {
-    if (!isSearching || !userId) {
-      setSearchRows([]);
-      setSearching(false);
-      return;
-    }
-    let cancelled = false;
-    setSearching(true);
-    const timer = setTimeout(() => {
-      void searchChatConversations(userId, accountId, trimmedQuery)
-        .then((rows) => !cancelled && setSearchRows(rows))
-        .catch(() => !cancelled && setSearchRows([]))
-        .finally(() => !cancelled && setSearching(false));
-    }, 300);
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, [trimmedQuery, isSearching, userId, accountId]);
+  const {
+    query: searchQuery,
+    setQuery: setSearchQuery,
+    trimmedQuery,
+    isSearching,
+    rows: searchRows,
+    searching,
+  } = useChatSearch();
 
   const openSearchRow = (row: ChatSearchRow) => {
     const known = conversations.find((c) => c.id === row.conversationId);

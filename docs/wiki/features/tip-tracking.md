@@ -25,5 +25,7 @@ tip. The expense detail shows it and Analytics → Quick Insights shows a "Tips"
 
 ## Known gaps
 
-OCR tip-line prefill, proportional tip in receipt/group splitting, a tappable tips breakdown, a chat tool,
-the desktop `ExpenseDialog` row and the public API field are not done.
+OCR tip-line prefill, proportional tip in receipt/group splitting, a tappable tips breakdown, a chat tool
+and the public API field are not done. The tip row under the amount is the shared
+`components/expenses/detail/ExpenseAmountNotes.tsx`, drawn by both the phone route and the desktop
+`ExpenseDialog` (ABA-964).

@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { ExpenseAmountNotes } from '@/components/expenses/detail/ExpenseAmountNotes';
 import { Modal, View, Text, Pressable, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -258,26 +259,15 @@ export function ExpenseDialog({
                     renders it only as an edit FIELD. On mobile the read-only
                     amount is drawn by `app/expense/[id].tsx:188-200`, outside
                     the card, so hosting the card alone opened an expense with
-                    no amount at all. Mirrored here with the same discount and
-                    deposit conditions. (`IncomeDetailsCard` owns its own
+                    no amount at all. The lines under it are the shared
+                    `ExpenseAmountNotes`, never a copy. (`IncomeDetailsCard` owns its own
                     amount, which is why only this branch needs it — do not
                     "fix" that asymmetry by moving either one.) */}
                 <View style={styles.amountCard}>
                   <Text style={styles.amountText}>
                     {formatCurrency(row.expense.amount, row.expense.currencyCode)}
                   </Text>
-                  {row.expense.discountAmount != null && row.expense.discountAmount > 0 && (
-                    <Text style={styles.amountNote}>
-                      {t('receipt.discount')}: -
-                      {formatCurrency(row.expense.discountAmount, row.expense.currencyCode)}
-                    </Text>
-                  )}
-                  {row.expense.depositAmount != null && row.expense.depositAmount > 0 && (
-                    <Text style={styles.amountNote}>
-                      {t('receipt.deposit')}:{' '}
-                      {formatCurrency(row.expense.depositAmount, row.expense.currencyCode)}
-                    </Text>
-                  )}
+                  <ExpenseAmountNotes expense={row.expense} textStyle={styles.amountNote} />
                 </View>
                 {!isEditing && <RecurringSeriesBanner expense={row.expense} canEdit={canEdit} />}
                 <ExpenseDetailsCard
