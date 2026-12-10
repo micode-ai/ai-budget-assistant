@@ -293,6 +293,10 @@ export class ChatService {
     return this.chatActionLifecycle.rejectAction(userId, conversationId, actionId, reason, accountId);
   }
 
+  async searchConversations(userId: string, accountId: string | undefined, q: unknown) {
+    return this.chatConversationService.searchConversations(userId, accountId, q);
+  }
+
   async getConversations(userId: string, accountId?: string) {
     return this.chatConversationService.getConversations(userId, accountId);
   }

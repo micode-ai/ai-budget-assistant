@@ -153,6 +153,19 @@ export const aiApi = {
     }>>('/ai/chat/conversations');
   },
 
+  searchChatConversations(q: string) {
+    return httpClient.request<{
+      results: Array<{
+        conversationId: string;
+        title: string | null;
+        isShared: boolean;
+        updatedAt: string;
+        hits: Array<{ messageId: string; role: string; createdAt: string; snippet: string }>;
+      }>;
+      encryptionRestricted: boolean;
+    }>(`/ai/chat/conversations/search?q=${encodeURIComponent(q)}`);
+  },
+
   getChatConversationMessages(conversationId: string) {
     return httpClient.request<Array<{
       id: string;

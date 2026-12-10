@@ -2,6 +2,7 @@ import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/commo
 import { PrismaService } from '../../../database/prisma.service';
 import { CacheService } from '../../../common/cache/cache.service';
 import { mergeConversationLists } from '../utils/conversation-list';
+import { groupSearchHits, normalizeSearchQuery, SEARCHABLE_ROLES } from '../utils/conversation-search';
 
 @Injectable()
 export class ChatConversationService {
@@ -62,6 +63,41 @@ export class ChatConversationService {
       createdAt: c.createdAt,
       updatedAt: c.updatedAt,
     }));
+  }
+
+  /**
+   * Keyword search over the caller's visible conversations (same predicate as
+   * the list). Lifecycle rows are never searched. Encrypted accounts
+   * (tier >= 2) are searched on the device only, never here.
+   */
+  async searchConversations(userId: string, accountId: string | undefined, rawQuery: unknown) {
+    const query = normalizeSearchQuery(rawQuery);
+    if (!query || !accountId) return { results: [], encryptionRestricted: false };
+
+    const account = await this.prisma.account.findUnique({ where: { id: accountId }, select: { encryptionTier: true } });
+    if ((account?.encryptionTier ?? 0) >= 2) return { results: [], encryptionRestricted: true };
+
+    const messages = await this.prisma.chatMessage.findMany({
+      where: {
+        role: { in: [...SEARCHABLE_ROLES] },
+        content: { contains: query, mode: 'insensitive' },
+        conversation: { accountId, OR: [{ isShared: true }, { userId }] },
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 200,
+      select: {
+        id: true,
+        conversationId: true,
+        role: true,
+        content: true,
+        createdAt: true,
+        conversation: { select: { id: true, title: true, isShared: true, updatedAt: true } },
+      },
+    });
+
+    const convs = new Map<string, { id: string; title: string | null; isShared: boolean; updatedAt: Date }>();
+    for (const m of messages) convs.set(m.conversation.id, m.conversation);
+    return { results: groupSearchHits([...convs.values()], messages, query), encryptionRestricted: false };
   }
 
   async getConversationMessages(userId: string, conversationId: string, accountId?: string, since?: string) {

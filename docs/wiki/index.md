@@ -105,6 +105,7 @@ the section you came for — it states what must not break and why. A missing se
 
 ### AI chat
 - [chat-suggested-questions](features/chat-suggested-questions.md) — tappable starter questions from the user's own data
+- [chat-conversation-search](features/chat-conversation-search.md) — keyword search over past conversations.
 - [chat-conversation-management](features/chat-conversation-management.md) — rename, delete, pin,
   and the sharing control
 - [chat-pinned-questions](features/chat-pinned-questions.md) — pin habitual questions, one-tap re-ask

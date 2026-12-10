@@ -584,6 +584,8 @@ export default {
     budget: 'Budget',
     history: 'Geschiedenis',
     historyTitle: 'Gesprekken',
+    searchPlaceholder: 'Gesprekken doorzoeken',
+    searchNoResults: 'Geen overeenkomende berichten',
     historyEmpty: 'Nog geen gesprekken',
     newConversation: 'Nieuw gesprek',
     loadingHistory: 'Laden...',

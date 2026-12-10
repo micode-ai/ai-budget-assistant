@@ -1442,6 +1442,8 @@ You can browse and reopen previous AI conversations at any time:
 
 > Loaded conversation history is also saved locally for offline access after the first load.
 
+**Search:** type at least 2 characters in the search field at the top of the History list to find messages across your past conversations. Matching text is highlighted; tap a result to open that conversation. For encrypted accounts, search runs only on your device.
+
 ### Managing a Conversation
 
 Each conversation in the list has its own **⋯** menu. In the browser it appears

@@ -592,6 +592,8 @@ export default {
     budget: 'Budżet',
     history: 'Historia',
     historyTitle: 'Rozmowy',
+    searchPlaceholder: 'Szukaj w rozmowach',
+    searchNoResults: 'Brak pasujących wiadomości',
     historyEmpty: 'Brak rozmów',
     newConversation: 'Nowa rozmowa',
     loadingHistory: 'Ładowanie...',

@@ -139,3 +139,67 @@ export async function upsertMessage(message: ChatMessage): Promise<void> {
     ],
   );
 }
+
+export const CHAT_SEARCH_MIN_LENGTH = 2;
+const CHAT_SEARCH_MAX_CONVERSATIONS = 20;
+const CHAT_SEARCH_MAX_HITS = 3;
+
+export interface ChatSearchHit {
+  messageId: string;
+  role: string;
+  createdAt: number;
+  content: string;
+}
+
+export interface ChatSearchResult {
+  conversationId: string;
+  title: string | null;
+  isShared: boolean;
+  updatedAt: number;
+  hits: ChatSearchHit[];
+}
+
+/**
+ * Local keyword search over the cached messages (docs/contracts/chat-conversation-search.md).
+ * Same predicate as `getConversations` (account AND (shared OR mine)); only user/assistant
+ * rows are searched, never `pending_action`/`action_*`/`system`. `%`, `_` and `\` in the
+ * query are escaped so they match literally. The mirror holds only conversations the
+ * device has opened, so callers should merge with the server result when online.
+ */
+export async function searchMessages(
+  userId: string,
+  accountId: string | undefined,
+  query: string,
+): Promise<ChatSearchResult[]> {
+  const q = query.trim();
+  if (!accountId || q.length < CHAT_SEARCH_MIN_LENGTH) return [];
+  const like = `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+  const rows = await executeSql<MessageRow & { c_title: string | null; c_shared: number | null; c_updated: number }>(
+    `SELECT m.*, c.title AS c_title, c.is_shared AS c_shared, c.updated_at AS c_updated
+       FROM chat_messages m JOIN chat_conversations c ON c.id = m.conversation_id
+      WHERE c.account_id = ? AND (c.is_shared = 1 OR c.user_id = ?)
+        AND m.role IN ('user', 'assistant') AND m.content LIKE ? ESCAPE '\\'
+      ORDER BY c.updated_at DESC, m.created_at DESC
+      LIMIT 200`,
+    [accountId, userId, like],
+  );
+  const byConv = new Map<string, ChatSearchResult>();
+  for (const r of rows) {
+    let entry = byConv.get(r.conversation_id);
+    if (!entry) {
+      if (byConv.size >= CHAT_SEARCH_MAX_CONVERSATIONS) continue;
+      entry = {
+        conversationId: r.conversation_id,
+        title: r.c_title,
+        isShared: r.c_shared === 1,
+        updatedAt: r.c_updated,
+        hits: [],
+      };
+      byConv.set(r.conversation_id, entry);
+    }
+    if (entry.hits.length < CHAT_SEARCH_MAX_HITS) {
+      entry.hits.push({ messageId: r.id, role: r.role, createdAt: r.created_at, content: r.content });
+    }
+  }
+  return [...byConv.values()];
+}

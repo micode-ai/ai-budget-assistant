@@ -1443,6 +1443,8 @@ Você pode navegar pelas conversas anteriores com a IA e reabri-las a qualquer m
 
 > Depois do primeiro carregamento, o histórico de conversas também fica salvo localmente para acesso offline.
 
+**Pesquisa:** digite pelo menos 2 caracteres no campo de pesquisa no topo do histórico para encontrar mensagens nas conversas anteriores. O texto correspondente é destacado; toque em um resultado para abrir a conversa. Em contas criptografadas, a pesquisa roda apenas no seu dispositivo.
+
 ### Gerenciando uma conversa
 
 Cada conversa da lista tem seu próprio menu **⋯**. No navegador, ele aparece

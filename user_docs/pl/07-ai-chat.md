@@ -114,6 +114,8 @@ Możesz przeglądać i wznawiać poprzednie rozmowy z AI w dowolnym momencie:
 
 > Załadowana historia jest zapisywana lokalnie i dostępna offline po pierwszym załadowaniu.
 
+**Wyszukiwanie:** wpisz co najmniej 2 znaki w polu wyszukiwania na górze listy historii, aby znaleźć wiadomości w dawnych rozmowach. Pasujący tekst jest wyróżniony; stuknij wynik, aby otworzyć rozmowę. W kontach szyfrowanych wyszukiwanie działa tylko na Twoim urządzeniu.
+
 ### Zarządzanie rozmową
 
 Każda rozmowa na liście ma własne menu **⋯**. W przeglądarce pojawia się ono po najechaniu na wiersz (albo gdy to właśnie ta rozmowa jest otwarta); na telefonie jest zawsze widoczne, a długie przytrzymanie wiersza otwiera to samo menu.

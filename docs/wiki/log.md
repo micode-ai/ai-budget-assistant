@@ -527,6 +527,7 @@ Newest last within each section.
 - 2026-12-09 · [ABA-953](https://github.com/micode-ai/ai-budget-assistant/issues/993) — the 11-28 GSC step was PKO/Millennium slipping from ~9–10 to page 2 on their own target queries, and five PL bank articles answered "jak pobrać wyciąg" with "find the button". Their download sections now carry only bank-documented paths, formats and limits, linked and dated; undocumented paths are stated as such. Page `features/marketing-site.md`.
 - 2026-12-10 · [ABA-954](https://github.com/micode-ai/ai-budget-assistant/issues/994) — `ChartDataService` split into one `ChartLoader` per chart type under `charts/loaders/`; the encryption-tier-1 refusal is now each loader's `namesEncrypted` flag, pinned by a registry spec — `features/bot-charts.md`.
 - 2026-12-10 · [ABA-955](https://github.com/micode-ai/ai-budget-assistant/issues/995) — report-scheduler weekly/monthly crons now stream users via `paginateById`, share one stats helper and have a spec; pages: report-periods
+- 2026-12-10 · [ABA-956](https://github.com/micode-ai/ai-budget-assistant/issues/996) — search across past chat conversations: phone history-sheet field over local SQLite plus `GET /ai/chat/conversations/search`; user/assistant rows only, encrypted accounts local-only; desktop rail field and scroll-to-message left open — `features/chat-conversation-search.md`.
 
 ## Queries
 

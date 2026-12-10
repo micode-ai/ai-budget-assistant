@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Modal, View, Text, FlatList, TouchableOpacity, ActivityIndicator, Pressable, StyleSheet } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Modal, View, Text, TextInput, FlatList, TouchableOpacity, ActivityIndicator, Pressable, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +7,14 @@ import type { ChatConversation } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useChatStore } from '@/stores/chatStore';
 import { showAlert } from '@/utils/alert';
+import { useAuthStore } from '@/stores/authStore';
+import { useAccountStore } from '@/stores/accountStore';
+import {
+  searchChatConversations,
+  splitHighlight,
+  CHAT_SEARCH_MIN_LENGTH,
+  type ChatSearchRow,
+} from '@/features/chat/chatSearch';
 import {
   sortConversationsForDisplay,
   pinnedGroupBoundary,
@@ -90,6 +98,60 @@ export function ChatHistorySheet({
   // sheet reopening with a stale menu already showing (a real Task 5 fix,
   // ABA-514 round 1: `menuRow` used to survive a back press because this
   // was the one path that bypassed the menu's own swallowing overlay).
+  // Search (chat-conversation-search). Debounced; results replace the list while a
+  // query of at least CHAT_SEARCH_MIN_LENGTH characters is typed.
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchRows, setSearchRows] = useState<ChatSearchRow[]>([]);
+  const [searching, setSearching] = useState(false);
+  const userId = useAuthStore((s) => s.user?.id);
+  const accountId = useAccountStore((s) => s.currentAccountId) ?? undefined;
+  const trimmedQuery = searchQuery.trim();
+  const isSearching = trimmedQuery.length >= CHAT_SEARCH_MIN_LENGTH;
+
+  useEffect(() => {
+    if (!isSearching || !userId) {
+      setSearchRows([]);
+      setSearching(false);
+      return;
+    }
+    let cancelled = false;
+    setSearching(true);
+    const timer = setTimeout(() => {
+      void searchChatConversations(userId, accountId, trimmedQuery)
+        .then((rows) => !cancelled && setSearchRows(rows))
+        .catch(() => !cancelled && setSearchRows([]))
+        .finally(() => !cancelled && setSearching(false));
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [trimmedQuery, isSearching, userId, accountId]);
+
+  const openSearchRow = (row: ChatSearchRow) => {
+    const known = conversations.find((c) => c.id === row.conversationId);
+    setSearchQuery('');
+    if (known) onSelectConversation(known);
+  };
+
+  const renderSearchRow = ({ item }: { item: ChatSearchRow }) => {
+    const [before, match, after] = splitHighlight(item.snippet, trimmedQuery);
+    return (
+      <TouchableOpacity style={styles.conversationItem} onPress={() => openSearchRow(item)} activeOpacity={0.7}>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.conversationTitle} numberOfLines={1}>
+            {item.title || t('chat.conversationUntitled')}
+          </Text>
+          <Text style={styles.conversationDate} numberOfLines={2}>
+            {before}
+            <Text style={{ fontWeight: '700', color: theme.colors.primary }}>{match}</Text>
+            {after}
+          </Text>
+        </View>
+      </TouchableOpacity>
+    );
+  };
+
   const handleHardwareBack = () => {
     if (menuRow) {
       closeMenu();
@@ -229,6 +291,44 @@ export function ChatHistorySheet({
               <Ionicons name="close" size={24} color={theme.colors.textSecondary} />
             </TouchableOpacity>
           </View>
+          <View style={styles.searchBox}>
+            <Ionicons name="search" size={16} color={theme.colors.textSecondary} />
+            <TextInput
+              style={styles.searchInput}
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+              placeholder={t('chat.searchPlaceholder')}
+              placeholderTextColor={theme.colors.textTertiary}
+              autoCorrect={false}
+              returnKeyType="search"
+              accessibilityLabel={t('chat.searchPlaceholder')}
+            />
+            {searchQuery.length > 0 && (
+              <TouchableOpacity onPress={() => setSearchQuery('')} accessibilityLabel={t('common.cancel')}>
+                <Ionicons name="close-circle" size={16} color={theme.colors.textSecondary} />
+              </TouchableOpacity>
+            )}
+          </View>
+          {isSearching ? (
+            <FlatList
+              data={searchRows}
+              renderItem={renderSearchRow}
+              keyExtractor={(item) => item.conversationId}
+              contentContainerStyle={styles.conversationList}
+              keyboardShouldPersistTaps="handled"
+              ListEmptyComponent={
+                searching ? (
+                  <View style={styles.historyLoadingContainer}>
+                    <ActivityIndicator size="small" color={theme.colors.primary} />
+                  </View>
+                ) : (
+                  <View style={styles.historyEmptyContainer}>
+                    <Text style={styles.historyEmptyText}>{t('chat.searchNoResults')}</Text>
+                  </View>
+                )
+              }
+            />
+          ) : (
           <FlatList
             data={orderedConversations}
             renderItem={renderConversationItem}
@@ -248,6 +348,7 @@ export function ChatHistorySheet({
               )
             }
           />
+          )}
         </Pressable>
 
         {/* The row menu: an in-sheet overlay, NOT a second `Modal` (decision
@@ -311,6 +412,23 @@ const createStyles = (theme: Theme) =>
       borderTopLeftRadius: theme.borderRadius['2xl'],
       borderTopRightRadius: theme.borderRadius['2xl'],
       maxHeight: '70%' as const,
+    },
+    searchBox: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.spacing[2],
+      marginHorizontal: theme.spacing[5],
+      marginVertical: theme.spacing[2],
+      paddingHorizontal: theme.spacing[3],
+      borderRadius: theme.borderRadius.lg,
+      backgroundColor: theme.colors.surface,
+    },
+    searchInput: {
+      flex: 1,
+      paddingVertical: theme.spacing[2],
+      color: theme.colors.textPrimary,
+      fontFamily: theme.fonts.regular,
+      fontSize: 14,
     },
     modalHandle: {
       width: 36,

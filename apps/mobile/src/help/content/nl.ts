@@ -1442,6 +1442,8 @@ Je kunt eerdere AI-gesprekken op elk moment doorbladeren en heropenen:
 
 > Geladen gespreksgeschiedenis wordt na het eerste laden ook lokaal opgeslagen voor offline toegang.
 
+**Zoeken:** typ minstens 2 tekens in het zoekveld bovenaan de geschiedenislijst om berichten in eerdere gesprekken te vinden. Overeenkomsten worden gemarkeerd; tik op een resultaat om dat gesprek te openen. Bij versleutelde accounts wordt alleen op je apparaat gezocht.
+
 ### Een gesprek beheren
 
 Elk gesprek in de lijst heeft zijn eigen **⋯**-menu. In de browser verschijnt het wanneer je met de muis over een rij zweeft (of wanneer het de rij is die je open hebt staan); op de telefoon is het altijd zichtbaar, en een lange tik op de rij opent hetzelfde menu.

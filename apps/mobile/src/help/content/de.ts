@@ -1442,6 +1442,8 @@ Du kannst frühere KI-Gespräche jederzeit aufrufen:
 
 > Der geladene Verlauf wird lokal gespeichert und steht nach dem ersten Laden auch offline zur Verfügung.
 
+**Suche:** Gib mindestens 2 Zeichen in das Suchfeld oben in der Verlaufsliste ein, um Nachrichten in deinen früheren Gesprächen zu finden. Treffer werden hervorgehoben; tippe auf ein Ergebnis, um das Gespräch zu öffnen. Bei verschlüsselten Konten läuft die Suche nur auf deinem Gerät.
+
 ### Eine Unterhaltung verwalten
 
 Jede Unterhaltung in der Liste hat ihr eigenes **⋯**-Menü. Im Browser erscheint es, wenn du mit der Maus über eine Zeile fährst (oder wenn es die Unterhaltung ist, die du gerade geöffnet hast); auf dem Telefon ist es immer sichtbar, und ein langes Antippen der Zeile öffnet dasselbe Menü.

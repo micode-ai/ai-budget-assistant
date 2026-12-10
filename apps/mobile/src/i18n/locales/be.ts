@@ -590,6 +590,8 @@ export default {
     budget: 'Бюджэт',
     history: 'Гісторыя',
     historyTitle: 'Размовы',
+    searchPlaceholder: 'Пошук па размовах',
+    searchNoResults: 'Супадзенняў у паведамленнях няма',
     historyEmpty: 'Няма размоў',
     newConversation: 'Новая размова',
     loadingHistory: 'Загрузка...',

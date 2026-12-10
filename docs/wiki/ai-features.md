@@ -45,6 +45,7 @@ narration calls use `resolveCheapModel()`. `whisper-1` transcribes voice and
   receipt capture for incomes, `POST /ai/parse-income`, `Income.source`
 
 - [chat-suggested-questions](features/chat-suggested-questions.md) — tappable starter questions built from the user's own data
+- [chat-conversation-search](features/chat-conversation-search.md) — keyword search over past conversations (phone sheet, server route).
 - [chat-conversation-management](features/chat-conversation-management.md) — rename, delete, pin,
   sharing
 - [chat-pinned-questions](features/chat-pinned-questions.md) — pin habitual questions, one-tap re-ask

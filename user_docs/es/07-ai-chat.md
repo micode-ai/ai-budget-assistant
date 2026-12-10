@@ -114,6 +114,8 @@ Puedes explorar y reabrir conversaciones anteriores en cualquier momento:
 
 > El historial cargado se guarda localmente para acceso sin conexión después de la primera carga.
 
+**Búsqueda:** escribe al menos 2 caracteres en el campo de búsqueda en la parte superior del historial para encontrar mensajes en tus conversaciones anteriores. El texto coincidente se resalta; toca un resultado para abrir esa conversación. En cuentas cifradas, la búsqueda se hace solo en tu dispositivo.
+
 ### Gestionar una conversación
 
 Cada conversación de la lista tiene su propio menú **⋯**. En el navegador aparece al pasar el cursor sobre una fila (o cuando es la que tienes abierta); en el teléfono siempre está visible, y una pulsación larga sobre la fila abre el mismo menú.

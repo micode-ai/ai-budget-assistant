@@ -584,6 +584,8 @@ export default {
     budget: 'Orçamento',
     history: 'Histórico',
     historyTitle: 'Conversas',
+    searchPlaceholder: 'Pesquisar conversas',
+    searchNoResults: 'Nenhuma mensagem correspondente',
     historyEmpty: 'Nenhuma conversa ainda',
     newConversation: 'Nova conversa',
     loadingHistory: 'Carregando...',

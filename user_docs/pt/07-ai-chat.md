@@ -114,6 +114,8 @@ Pode consultar e reabrir conversas anteriores com a IA a qualquer momento:
 
 > Depois do primeiro carregamento, o histórico de conversas também é guardado localmente para acesso offline.
 
+**Pesquisa:** escreve pelo menos 2 caracteres no campo de pesquisa no topo do histórico para encontrar mensagens nas conversas anteriores. O texto correspondente é realçado; toca num resultado para abrir a conversa. Em contas cifradas, a pesquisa corre apenas no teu dispositivo.
+
 ### Gerir uma conversa
 
 Cada conversa da lista tem o seu próprio menu **⋯**. No navegador, aparece

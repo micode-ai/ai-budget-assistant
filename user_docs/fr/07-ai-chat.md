@@ -114,6 +114,8 @@ Vous pouvez parcourir et rouvrir des conversations précédentes à tout moment 
 
 > L'historique chargé est enregistré localement pour un accès hors ligne après le premier chargement.
 
+**Recherche :** saisissez au moins 2 caractères dans le champ de recherche en haut de l’historique pour retrouver des messages dans vos conversations passées. Le texte correspondant est surligné ; touchez un résultat pour ouvrir la conversation. Pour les comptes chiffrés, la recherche s’effectue uniquement sur votre appareil.
+
 ### Gérer une conversation
 
 Chaque conversation de la liste a son propre menu **⋯**. Dans le navigateur, il apparaît quand vous survolez une ligne (ou quand c'est celle que vous avez ouverte) ; sur le téléphone, il est toujours visible, et un appui long sur la ligne ouvre le même menu.

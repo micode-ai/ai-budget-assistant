@@ -163,6 +163,11 @@ export class AiController {
     return this.chatService.getConversations(req.user.id, req.accountId);
   }
 
+  @Get('chat/conversations/search')
+  async searchConversations(@Req() req: AuthenticatedRequest, @Query('q') q?: string) {
+    return this.chatService.searchConversations(req.user.id, req.accountId, q);
+  }
+
   @Get('chat/conversations/:id/messages')
   async getConversationMessages(
     @Req() req: AuthenticatedRequest,

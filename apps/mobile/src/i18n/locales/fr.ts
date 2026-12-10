@@ -584,6 +584,8 @@ export default {
     budget: 'Budget',
     history: 'Historique',
     historyTitle: 'Conversations',
+    searchPlaceholder: 'Rechercher des conversations',
+    searchNoResults: 'Aucun message correspondant',
     historyEmpty: 'Aucune conversation',
     newConversation: 'Nouvelle conversation',
     loadingHistory: 'Chargement...',
