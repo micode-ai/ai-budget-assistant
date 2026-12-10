@@ -435,13 +435,20 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
         ) : expense.merchant ? (
           <View style={styles.detailRow}>
             <Text style={styles.detailLabel}>{t('expenses.merchant')}</Text>
-            <Text
-              style={styles.detailValue}
+            {/* A link to the merchant page: underlined + chevron so it reads as tappable.
+                onNavigateAway closes the desktop ExpenseDialog first, or it stays open
+                over the page it just opened. */}
+            <TouchableOpacity
+              style={styles.merchantLinkRow}
               accessibilityRole="link"
-              onPress={() => router.push(`/merchant/${encodeURIComponent(expense.merchant!)}`)}
+              onPress={() => {
+                onNavigateAway?.();
+                router.push(`/merchant/${encodeURIComponent(expense.merchant!)}`);
+              }}
             >
-              {expense.merchant}
-            </Text>
+              <Text style={[styles.detailValue, styles.merchantLinkText]}>{expense.merchant}</Text>
+              <Ionicons name="chevron-forward" size={16} color={theme.colors.primary} />
+            </TouchableOpacity>
           </View>
         ) : null}
 
@@ -740,6 +747,16 @@ const createStyles = (theme: Theme) => ({
     fontSize: 16,
     color: theme.colors.textPrimary,
     fontFamily: fontFamilies.medium,
+  },
+  merchantLinkRow: {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    alignSelf: 'flex-start' as const,
+    gap: theme.spacing[1],
+  },
+  merchantLinkText: {
+    color: theme.colors.primary,
+    textDecorationLine: 'underline' as const,
   },
   detailEditInput: {
     fontSize: 16,

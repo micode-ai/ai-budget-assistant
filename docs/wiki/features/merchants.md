@@ -63,6 +63,8 @@ re-apply sheets can be opened outside Settings through `MerchantActionsHost` —
 
 **The page groups with `merchantKey`** (trim + lowercase), the Analytics breakdown's key, so a donut slice and its page always cover the same rows; do not add a second grouping rule. Split receivables are excluded (`filterConsumption`) and amounts convert to the display currency.
 
+**Every entry point that can sit inside a dialog closes it before navigating.** The expense detail's merchant link calls `onNavigateAway` (the desktop `ExpenseDialog` passes its `onClose`) before `router.push`, exactly as the group banner does; without it the dialog stayed open over the merchant page. The link is drawn as a link (primary colour, underline, chevron), since a plain value did not read as tappable.
+
 **Dates on the page go through `formatDate`'s own defaults, never `dateStyle`.** Intl throws `Invalid option` when `dateStyle`/`timeStyle` is mixed with `year`/`month`/`day`; the first 1.56.0 web build crashed the whole page on open that way. `formatDate` now skips its defaults when a style is passed (`formatDateOptions.test.ts`), but an `as Intl.DateTimeFormatOptions` cast is what hid it from the type checker — do not reintroduce one.
 
 **The heuristic never auto-merges.** It only proposes; the user confirms each merge. Automatic
