@@ -692,7 +692,20 @@ def video_meta(m, path):
         return None
     if not _YT_ID.match(vid) or not m.get("video_title") or not m.get("video_date"):
         raise ValueError(f"{path}: `video` needs an 11-char YouTube id plus video_title and video_date")
-    return vid, m["video_title"], m["video_date"]
+    return vid, m["video_title"], video_upload_datetime(str(m["video_date"]).strip(), path)
+
+_DATE_ONLY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_DATETIME_TZ = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$")
+
+def video_upload_datetime(value, path):
+    # Search Console flags VideoObject.uploadDate without a time and timezone ("Invalid datetime
+    # value", "missing a timezone"). Frontmatter keeps the readable YYYY-MM-DD; a bare date is
+    # emitted as midnight UTC. A full datetime is accepted only when it carries its offset.
+    if _DATE_ONLY.match(value):
+        return value + "T00:00:00+00:00"
+    if _DATETIME_TZ.match(value):
+        return value
+    raise ValueError(f"{path}: video_date must be YYYY-MM-DD or an ISO 8601 datetime with a timezone")
 
 def video_html(v, lang):
     vid, title, _ = v
