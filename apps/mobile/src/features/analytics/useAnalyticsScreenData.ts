@@ -19,6 +19,7 @@ import { usePeriodNavigation } from '@/hooks/usePeriodNavigation';
 import { usePriceHistoryStore } from '@/stores/priceHistoryStore';
 import { useAlertStore } from '@/stores/alertStore';
 import type { Currency } from '@budget/shared-types';
+import { dayDrillDownParams as dayParamsFor } from './dayDrillDown';
 
 /**
  * Owns all Zustand store subscriptions, derived data, effects and handlers
@@ -111,19 +112,8 @@ export function useAnalyticsScreenData() {
     [dateRange.startDate, dateRange.endDate, currency, selectedRange],
   );
 
-  // Params for the drill-down list narrowed to one calendar day (month calendar).
-  const dayDrillDownParams = useCallback(
-    (dayKey: string) => {
-      const [y, m, d] = dayKey.split('-').map(Number);
-      return {
-        startDate: new Date(y, m - 1, d, 0, 0, 0, 0).toISOString(),
-        endDate: new Date(y, m - 1, d, 23, 59, 59, 999).toISOString(),
-        currencyCode: currency,
-        level: 'month',
-      };
-    },
-    [currency],
-  );
+  // Params for one calendar day tapped on the month calendar: opens that day's transactions.
+  const dayDrillDownParams = useCallback((dayKey: string) => dayParamsFor(dayKey, currency), [currency]);
   const openDayDrillDown = useCallback(
     (dayKey: string) => router.push({ pathname: '/analytics/drill-down', params: dayDrillDownParams(dayKey) }),
     [dayDrillDownParams],
