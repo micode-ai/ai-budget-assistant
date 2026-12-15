@@ -285,3 +285,32 @@ describe('AnalyticsService.getDiscountRows', () => {
     expect(prisma.expense.findMany).not.toHaveBeenCalled();
   });
 });
+
+describe('AnalyticsService.getDrillDown month breadcrumb', () => {
+  const make = () => {
+    const prisma: any = {
+      account: { findUnique: jest.fn().mockResolvedValue({ encryptionTier: 0 }) },
+      expense: {
+        findMany: jest.fn().mockResolvedValue([{ date: new Date('2026-12-12T10:00:00Z'), amount: 486.2 }]),
+      },
+    };
+    const cache: any = { get: jest.fn().mockResolvedValue(null), set: jest.fn().mockResolvedValue(undefined) };
+    return new AnalyticsService(prisma, cache);
+  };
+
+  it('gives the month crumb an id when the month is opened directly (no parentId)', async () => {
+    // The month calendar's day tap opens level=month narrowed to one day, with no parentId.
+    const res: any = await make().getDrillDown(
+      'acc-1', 'month', new Date('2026-12-11T23:00:00Z'), new Date('2026-12-12T22:59:59Z'),
+      undefined, 'PLN', 'pl', 'Europe/Warsaw',
+    );
+    expect(res.breadcrumb[1]).toMatchObject({ level: 'month', id: '2026-12' });
+  });
+
+  it('keeps the parentId when drilling in from the year', async () => {
+    const res: any = await make().getDrillDown(
+      'acc-1', 'month', new Date('2026-12-01T00:00:00Z'), new Date('2026-12-31T00:00:00Z'), '2026-12', 'PLN', 'pl', 'UTC',
+    );
+    expect(res.breadcrumb[1].id).toBe('2026-12');
+  });
+});

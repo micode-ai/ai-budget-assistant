@@ -4,6 +4,7 @@ import { api } from '@/services/api';
 import { getIntlLocale } from '@/i18n';
 import type { DrillDownLevel, ChartConfig, ChartDataPoint } from '@budget/shared-types';
 import type { DrillDownResponse } from '@budget/shared-types';
+import { localizeDrillDownResponse } from './localizeDrillDown';
 
 export interface BreadcrumbItem {
   level: DrillDownLevel;
@@ -29,59 +30,8 @@ export function useDrillDown(params: DrillDownParams) {
   const { t, i18n } = useTranslation();
 
   const localizeResponse = useCallback(
-    (response: DrillDownResponse): DrillDownResponse => {
-      const level = response.chart.drillDown?.currentLevel;
-      // Intl needs the real tag: a raw `br` is Breton to Intl.
-      const locale = getIntlLocale();
-
-      // Localize chart title
-      let title = response.chart.title;
-      if (level === 'year') {
-        title = t('drillDown.monthlySpending');
-      } else if (level === 'month') {
-        // Extract month name from breadcrumb (server sends English month name as 2nd item)
-        const monthBreadcrumb = response.breadcrumb[1];
-        const monthName = monthBreadcrumb?.id
-          ? (() => {
-              const [year, month] = monthBreadcrumb.id.split('-').map(Number);
-              return new Intl.DateTimeFormat(locale, { month: 'long' }).format(new Date(year, month - 1));
-            })()
-          : '';
-        title = t('drillDown.weeklySpending', { month: monthName });
-      } else if (level === 'week') {
-        title = t('drillDown.dailySpending');
-      } else if (level === 'day') {
-        title = t('drillDown.transactions');
-      }
-
-      // Localize breadcrumb labels
-      const breadcrumb = response.breadcrumb.map((item) => {
-        if (item.level === 'month' && item.id) {
-          const [year, month] = item.id.split('-').map(Number);
-          return {
-            ...item,
-            label: new Intl.DateTimeFormat(locale, { month: 'long' }).format(new Date(year, month - 1)),
-          };
-        }
-        if (item.level === 'week' && item.id) {
-          return { ...item, label: t('drillDown.weekLabel', { n: item.id }) };
-        }
-        if (item.level === 'day' && item.id) {
-          const date = new Date(item.id);
-          return {
-            ...item,
-            label: new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' }).format(date),
-          };
-        }
-        return item;
-      });
-
-      return {
-        ...response,
-        chart: { ...response.chart, title },
-        breadcrumb,
-      };
-    },
+    // Intl needs the real tag: a raw `br` is Breton to Intl.
+    (response: DrillDownResponse): DrillDownResponse => localizeDrillDownResponse(response, t, getIntlLocale()),
     [t, i18n.language],
   );
 

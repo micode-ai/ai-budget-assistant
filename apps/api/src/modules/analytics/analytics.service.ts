@@ -523,7 +523,9 @@ export class AnalyticsService {
 
       const breadcrumb = [
         { level: 'year' as DrillDownLevel, label: `${calendarPartsInTimezone(startDate, timezone).year}` },
-        { level: 'month' as DrillDownLevel, label: monthLabel, id: parentId },
+        // A month opened directly (the month calendar's day tap) has no parentId; the client
+        // localizes the title from this id, so derive it rather than leave it empty.
+        { level: 'month' as DrillDownLevel, label: monthLabel, id: parentId ?? yearMonthIdInTimezone(startDate, timezone) },
       ];
       return { chart, breadcrumb };
     }
