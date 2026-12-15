@@ -11,7 +11,7 @@ An expense can carry up to 3 attached files (PDF, JPEG, PNG or WebP, 5 MB each) 
 
 ## Key concepts
 **A new table, not `expense_receipt_parts`.** Parts are an ordered top-to-bottom receipt that OCR/AI paths read and are image-only by contract (`parts_with_pdf`). Documents are unordered proof, carry a name, and no model ever reads them.
-**Photos are downscaled** on the device with `compressAndEncodeImage` before upload; a PDF is sent as picked. Opening materializes a file via `materializeReceipt` (data URL on web), shares it, then releases it; base64 is never kept in state.
+**Photos are downscaled** on the device with `compressAndEncodeImage` before upload; a PDF is sent as picked. Opening materializes a file via `materializeNamedDocument` (data URL on web, where `a.download` carries the name), shares it, then releases it; base64 is never kept in state. On Android the share target names the attachment after the FILE, so the file is written under the document's own name (`shareFileName` sanitises it and fixes the extension) inside its own `share-<n>` cache folder, which `releaseReceipt` removes with it.
 **Free on every tier**; the 3 x 5 MB caps are the quota.
 
 ## Invariants
@@ -20,6 +20,7 @@ An expense can carry up to 3 attached files (PDF, JPEG, PNG or WebP, 5 MB each) 
 - An expense with `encryptedPayload` refuses uploads (409 `documents_encrypted`); the card hides the add button. File bodies are not E2EE-encrypted yet.
 - Writes are behind `ViewerBlockGuard` and `TripArchivedGuard`.
 - The card is mounted in BOTH expense surfaces: `app/expense/[id].tsx` (phone, narrow web) and the desktop `ExpenseDialog.tsx` (web ≥1024). The first release mounted it only in the route, so desktop users never saw it.
+- Never share a document through `materializeReceipt`: its `receipt-<id>-<n>` name is what the recipient sees on Android (ABA-967).
 - Stable error codes: `document_mime`, `document_empty`, `document_size`, `document_name`, `documents_limit`, `documents_encrypted` (mapped by `documentErrorKey`).
 
 ## Known gaps
@@ -29,3 +30,4 @@ An expense can carry up to 3 attached files (PDF, JPEG, PNG or WebP, 5 MB each) 
 
 ## History
 [ABA-942](https://github.com/micode-ai/ai-budget-assistant/issues/983) built it (idea `expense-document-attachments`).
+- [ABA-967](https://github.com/micode-ai/ai-budget-assistant/issues/1008): Android shared documents as `receipt-doc-<id>-<n>.jpg`; they now keep their own name.

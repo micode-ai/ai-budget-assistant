@@ -541,6 +541,7 @@ Newest last within each section.
 - 2026-12-10 · [ABA-964](https://github.com/micode-ai/ai-budget-assistant/issues/1004) — 1.56.0 shipped payment method, tip and chat search phone-only ("desktop" in Out of scope); the amount lines are now one `ExpenseAmountNotes` for the phone route and `ExpenseDialog`, chat search one `useChatSearch` for the sheet and the desktop rail; parity rule added to CLAUDE.md — `features/payment-method.md`, `features/tip-tracking.md`, `features/chat-conversation-search.md`.
 - 2026-12-12 · [ABA-965](https://github.com/micode-ai/ai-budget-assistant/issues/1005) — Search Console flagged the blog's `VideoObject.uploadDate` (a bare frontmatter date) as an invalid datetime missing a timezone; `build_blog.py` now emits `T00:00:00+00:00` and rejects an offset-less datetime. Page: `features/marketing-site.md`.
 - 2026-12-15 · [ABA-966](https://github.com/micode-ai/ai-budget-assistant/issues/1007) — the month calendar's day tap opens the drill-down at month level with no `parentId`, so the month crumb had no id and the title lost its month ("Wydatki: "), bars stayed "Week N"; API derives the id, client localization extracted to `localizeDrillDown.ts` with a label fallback — `features/analytics-tab-breakdowns.md`.
+- 2026-12-15 · [ABA-967](https://github.com/micode-ai/ai-budget-assistant/issues/1008) — Android names a shared attachment after the file, so expense documents went out as `receipt-doc-<id>-<n>`; `materializeNamedDocument` writes them under their own name in a per-share folder — `features/expense-documents.md`.
 
 ## Queries
 

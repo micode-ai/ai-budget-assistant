@@ -9,7 +9,7 @@ import { api } from '@/services/api';
 import { showAlert } from '@/utils/alert';
 import { uriToBase64 } from '@/utils/fileBase64';
 import { compressAndEncodeImage } from '@/features/receipt/receiptImage';
-import { materializeReceipt, releaseReceipt } from '@/features/receipt/receiptImageCache';
+import { materializeNamedDocument, releaseReceipt } from '@/features/receipt/receiptImageCache';
 import {
   EXPENSE_DOCUMENTS_MAX,
   EXPENSE_DOCUMENT_MAX_BYTES,
@@ -90,7 +90,7 @@ export function ExpenseDocumentsSection({ expenseId, canEdit = false, encrypted 
     setBusy(true);
     try {
       const full = await api.getExpenseDocument(expenseId, doc.id);
-      const { uri, isFile } = await materializeReceipt(`doc-${doc.id}`, full.dataBase64, full.mimeType);
+      const { uri, isFile } = await materializeNamedDocument(doc.name, full.dataBase64, full.mimeType);
       if (Platform.OS === 'web') {
         const a = document.createElement('a');
         a.href = uri;
