@@ -31,6 +31,7 @@ import { UNCATEGORIZED_CATEGORY_FILTER, countsAsUncategorized } from './category
 import { createAccountScopedInflight } from './accountScopedInflight';
 import { filterIncomeConsumption } from '@/utils/consumption';
 import { serverChildRef, useChildStore } from './childStore';
+import { compareTransactionsNewestFirst } from '@/features/expenses/transactionOrder';
 
 interface IncomeFilters {
   dateRange: 'week' | 'month' | 'year' | 'all' | 'custom';
@@ -722,7 +723,7 @@ export const useIncomeStore = create<IncomeState>()(
         );
       }
 
-      return filtered.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      return filtered.sort(compareTransactionsNewestFirst);
     },
   }))
 );

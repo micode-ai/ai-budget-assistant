@@ -73,8 +73,21 @@ export function pickFrequentCategoryIds(
       if (!out.includes(c.id)) out.push(c.id);
     }
   }
-  // A selected chip already in the row keeps its slot, so tapping one never
-  // reshuffles the row under the finger; one outside it is prepended.
+  return withSelectedCategory(out, liveIds, selectedId, limit);
+}
+
+/**
+ * A selected chip already in the row keeps its slot, so tapping one never
+ * reshuffles the row under the finger; one outside it is prepended. Ids no
+ * longer live are dropped. Never moves a chip that is already in the row.
+ */
+export function withSelectedCategory(
+  row: readonly string[],
+  liveIds: ReadonlySet<string>,
+  selectedId: string,
+  limit: number = FREQUENT_ROW_SIZE,
+): string[] {
+  const out = row.filter((id) => liveIds.has(id));
   if (selectedId && liveIds.has(selectedId) && !out.includes(selectedId)) {
     out.unshift(selectedId);
     if (out.length > limit) out.pop();

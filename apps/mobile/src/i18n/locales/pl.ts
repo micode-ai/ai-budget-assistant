@@ -316,6 +316,11 @@ export default {
       custom: 'Własny',
     },
   },
+  tip: {
+    label: 'Napiwek',
+    placeholder: 'Opcjonalnie',
+  },
+
   paymentMethod: {
     label: 'Zapłacono',
     cash: 'Gotówka',

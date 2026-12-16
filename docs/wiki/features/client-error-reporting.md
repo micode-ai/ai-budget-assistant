@@ -86,6 +86,10 @@ component that installed it. `installGlobalErrorHandler` is idempotent and is a 
   a few times a session; web telemetry's "never force a refresh" rule is about a 15-second batch.
 - Not signed in → nothing is sent (the endpoint is authenticated). A crash on the sign-in screen is
   not reported.
+- **A Fabric mount crash is native too**, even when JS caused it: ABA-969's `IllegalStateException:
+  The specified child already has a parent` (a store-driven reorder of keyed chips) left nothing in
+  `client_errors`. Empty `client_errors` for a crash a user reports → read Play Console → Android
+  vitals → Crashes and ANRs.
 - No admin page reads `client_errors` yet; query it on the database (`fingerprint`, `created_at`).
 - Errors thrown before `RootNavigator`'s first effect (module initialisation) are not seen by the
   global handler.

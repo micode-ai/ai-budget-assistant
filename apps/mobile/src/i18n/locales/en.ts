@@ -314,6 +314,11 @@ export default {
       custom: 'Custom',
     },
   },
+  tip: {
+    label: 'Tip',
+    placeholder: 'Optional',
+  },
+
   paymentMethod: {
     label: 'Paid by',
     cash: 'Cash',

@@ -16,7 +16,7 @@ and pushed the rest of the form off the screen (ABA-947). Phone and desktop web 
 - `apps/mobile/src/components/categories/CategoryPickerSheet.tsx` — full list: search, parent groups,
   bottom sheet on the phone, centred dialog at ≥1024
 - `apps/mobile/src/features/categories/frequentCategories.ts` — pure `pickFrequentCategoryIds`,
-  `filterCategoryTree`, `normalizeForSearch` (tested in `__tests__/frequentCategories.test.ts`)
+  `withSelectedCategory`, `filterCategoryTree`, `normalizeForSearch` (tested in `__tests__/frequentCategories.test.ts`)
 - Used by: `ExpenseCreateForm`, `ExpenseDetailsCard`, `IncomeCreateForm`, `IncomeDetailsCard`,
   `VoiceExpenseView`, `app/income/voice.tsx`
 
@@ -34,6 +34,16 @@ and pushed the rest of the form off the screen (ABA-947). Phone and desktop web 
 
 ## Invariants
 
+- **The row's order is frozen for the life of the mounted field (ABA-969).** It is ranked once, as
+  soon as categories exist (an empty history freezes too — a new user's first save would otherwise
+  re-rank), and afterwards only `withSelectedCategory` touches it: it may prepend a selected chip
+  from outside the row or drop a dead id, never move a chip already there. Re-ranking on every store
+  change crashed Android natively: the save adds the expense while the form is still mounted (the
+  screen is popping), a young category's chip MOVED inside the horizontal ScrollView, and Fabric threw
+  `The specified child already has a parent` from `ReactClippingViewManager.addView` — the JS error
+  reporting never sees it, only Play Console Android vitals does. Do not reintroduce a store-driven
+  reorder of keyed children in any horizontal chip row.
+
 - One component for every form: a new expense/income form uses `CategoryPickerField`, never a new
   grid copy — the grids drifted apart six times.
 - The row is computed from the stores' loaded transactions only; on web with little loaded history it
@@ -46,4 +56,5 @@ and pushed the rest of the form off the screen (ABA-947). Phone and desktop web 
 
 ## History
 
+- [ABA-969](https://github.com/micode-ai/ai-budget-assistant/issues/1010) — frozen row order after a native crash on saving into a just-created category.
 - [ABA-947](https://github.com/micode-ai/ai-budget-assistant/issues/987) — first version; replaced the chip grids.

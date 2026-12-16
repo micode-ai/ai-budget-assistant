@@ -60,6 +60,7 @@ import { useGamificationStore } from './gamificationStore';
 import { UNCATEGORIZED_CATEGORY_FILTER, countsAsUncategorized } from './categoryFilter';
 import { isMirrorOwnedRow } from '@/features/groups/groupBudgetMirror';
 import { nextExpenseAmount } from '@/features/expenses/itemAmountDelta';
+import { compareTransactionsNewestFirst } from '@/features/expenses/transactionOrder';
 // Re-exported so existing importers (the filter bar, tests) keep working.
 export { UNCATEGORIZED_CATEGORY_FILTER };
 
@@ -1242,7 +1243,7 @@ export const useExpenseStore = create<ExpenseState>()(
         );
       }
 
-      return filtered.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      return filtered.sort(compareTransactionsNewestFirst);
     },
 
     getDistinctMerchants: () => computeDistinctMerchants(get().expenses),

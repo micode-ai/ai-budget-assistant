@@ -314,6 +314,11 @@ export default {
       custom: 'Aangepast',
     },
   },
+  tip: {
+    label: 'Fooi',
+    placeholder: 'Optioneel',
+  },
+
   paymentMethod: {
     label: 'Betaald met',
     cash: 'Contant',

@@ -23,6 +23,10 @@ tip. The expense detail shows it and Analytics → Quick Insights shows a "Tips"
 - `tipAmount` must be written at all three `ExpensesService` write sites and be in `findAll`'s `select`.
 - Chosen as a column, not a flagged line item: works for manual entries and aggregates trivially.
 
+**`tip.*` keys live in all 11 locales.** ABA-957 shipped `t('tip.label')`/`t('tip.placeholder')`
+with no locale entry, so 1.56.0 showed raw keys on the form and the detail screen (i18next falls back
+to the key); added in [ABA-969](https://github.com/micode-ai/ai-budget-assistant/issues/1010).
+
 ## Known gaps
 
 OCR tip-line prefill, proportional tip in receipt/group splitting, a tappable tips breakdown, a chat tool

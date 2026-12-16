@@ -314,6 +314,11 @@ export default {
       custom: 'Personalizado',
     },
   },
+  tip: {
+    label: 'Propina',
+    placeholder: 'Opcional',
+  },
+
   paymentMethod: {
     label: 'Pagado con',
     cash: 'Efectivo',

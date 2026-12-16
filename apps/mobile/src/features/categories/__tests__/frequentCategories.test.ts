@@ -1,5 +1,6 @@
 import {
   pickFrequentCategoryIds,
+  withSelectedCategory,
   filterCategoryTree,
   normalizeForSearch,
 } from '../frequentCategories';
@@ -56,6 +57,32 @@ describe('pickFrequentCategoryIds', () => {
     const withOld = [...cats, { id: 'old' }];
     expect(pickFrequentCategoryIds(withOld, tx, '', 1)).toEqual(['c']);
     expect(pickFrequentCategoryIds(withOld, tx, '', 3)).not.toContain('old');
+  });
+});
+
+describe('withSelectedCategory (ABA-969: the frozen row is never reordered)', () => {
+  const live = new Set(['a', 'b', 'c', 'new']);
+  it('keeps a selected chip that is already in the row in its slot', () => {
+    expect(withSelectedCategory(['a', 'b', 'c'], live, 'c')).toEqual(['a', 'b', 'c']);
+  });
+  it('prepends a selected chip from outside the row and trims to the limit', () => {
+    expect(withSelectedCategory(['a', 'b', 'c'], live, 'new', 3)).toEqual(['new', 'a', 'b']);
+  });
+  it('drops ids that are no longer live', () => {
+    expect(withSelectedCategory(['a', 'gone', 'b'], live, '')).toEqual(['a', 'b']);
+  });
+  it('re-ranking after a save would move chips — which is why the field freezes the row', () => {
+    // A young category, prepended while selected, ranks elsewhere once the saved expense counts.
+    const c4 = [{ id: 'a' }, { id: 'b' }, { id: 'k' }];
+    const before = [{ categoryId: 'a', date: day(1) }, { categoryId: 'a', date: day(1) }, { categoryId: 'b', date: day(1) }];
+    const after = [...before, { categoryId: 'k', date: day(2) }];
+    const rankedBefore = pickFrequentCategoryIds(c4, before, 'k', 2);
+    const rankedAfter = pickFrequentCategoryIds(c4, after, 'k', 2);
+    expect(rankedBefore).toEqual(['k', 'a']);
+    expect(rankedAfter).toEqual(['a', 'k']);
+    // The frozen base row plus the selection does not move anything.
+    const frozen = pickFrequentCategoryIds(c4, before, '', 2);
+    expect(withSelectedCategory(frozen, new Set(['a', 'b', 'k']), 'k', 2)).toEqual(['k', 'a']);
   });
 });
 

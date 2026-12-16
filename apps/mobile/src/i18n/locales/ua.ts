@@ -316,6 +316,11 @@ export default {
       custom: 'Свій',
     },
   },
+  tip: {
+    label: 'Чайові',
+    placeholder: 'Необовʼязково',
+  },
+
   paymentMethod: {
     label: 'Спосіб оплати',
     cash: 'Готівка',

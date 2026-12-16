@@ -81,6 +81,12 @@ as the phone screen, because anything it omitted would be unreachable from deskt
 **The two handles are asymmetric on purpose** — the expense one returns a Promise, the income one
 returns void — and neither should be widened, because the Save button awaits neither.
 
+**List order inside a day is newest first (ABA-969).** `Expense.date` is a calendar day, so
+`getFilteredExpenses`/`getFilteredIncomes` sort through `compareTransactionsNewestFirst`
+(`features/expenses/transactionOrder.ts`): day desc, then `time` (HH:MM) when both rows have one, then
+`createdAt` desc. Sorting on `date` alone left same-day rows in store order — oldest on top. Phone and
+desktop read the same store getters.
+
 ## Known gaps
 
 - `ExpensesDesktop.tsx` has been split once already (the four overlay dialogs moved to

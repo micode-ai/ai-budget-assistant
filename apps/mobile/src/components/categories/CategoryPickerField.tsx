@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -12,7 +12,7 @@ import { CategoryIcon } from '@/components/CategoryIcon';
 import { CreateCategoryModal } from '@/components/CreateCategoryModal';
 import { isDesktopWeb } from '@/components/webLayout.constants';
 import { getCategoryDisplayName } from '@/utils/categoryDisplayName';
-import { pickFrequentCategoryIds } from '@/features/categories/frequentCategories';
+import { pickFrequentCategoryIds, withSelectedCategory } from '@/features/categories/frequentCategories';
 import { CategoryPickerSheet } from './CategoryPickerSheet';
 
 interface Props {
@@ -57,14 +57,25 @@ export function CategoryPickerField({
     [categories, type],
   );
 
+  // The row's order is decided ONCE per mounted form, as soon as categories
+  // are there, and then frozen (ABA-969). A brand-new user's first save would
+  // otherwise re-rank too, so an empty history freezes as well. Saving an expense adds
+  // it to the store while this form is still mounted (the screen is popping);
+  // re-ranking then MOVED keyed chips inside the horizontal ScrollView, and
+  // Fabric on Android crashed the app natively ("The specified child already
+  // has a parent", ReactClippingViewManager.addView) — every save into a
+  // young category whose rank the new row changed.
+  const history = type === 'expense' ? transactions : incomes;
+  const frozenRow = useRef<string[] | null>(null);
+  const ranked = useMemo(
+    () => frozenRow.current ?? pickFrequentCategoryIds(ofType, history, ''),
+    [ofType, history],
+  );
+  if (frozenRow.current === null && ofType.length > 0) frozenRow.current = ranked;
+  const liveIds = useMemo(() => new Set(ofType.map((c) => c.id)), [ofType]);
   const ids = useMemo(
-    () =>
-      pickFrequentCategoryIds(
-        ofType,
-        type === 'expense' ? transactions : incomes,
-        value,
-      ),
-    [ofType, transactions, incomes, type, value],
+    () => withSelectedCategory(ranked, liveIds, value),
+    [ranked, liveIds, value],
   );
   const byId = useMemo(() => new Map(ofType.map((c) => [c.id, c])), [ofType]);
   const chips = ids.map((id) => byId.get(id)).filter((c): c is NonNullable<typeof c> => !!c);

@@ -314,6 +314,11 @@ export default {
       custom: 'Свой',
     },
   },
+  tip: {
+    label: 'Чаявыя',
+    placeholder: 'Неабавязкова',
+  },
+
   paymentMethod: {
     label: 'Спосаб аплаты',
     cash: 'Наяўныя',

@@ -316,6 +316,11 @@ export default {
       custom: 'Свой',
     },
   },
+  tip: {
+    label: 'Чаевые',
+    placeholder: 'Необязательно',
+  },
+
   paymentMethod: {
     label: 'Способ оплаты',
     cash: 'Наличные',

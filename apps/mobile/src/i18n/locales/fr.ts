@@ -314,6 +314,11 @@ export default {
       custom: 'Personnalisé',
     },
   },
+  tip: {
+    label: 'Pourboire',
+    placeholder: 'Facultatif',
+  },
+
   paymentMethod: {
     label: 'Payé par',
     cash: 'Espèces',

@@ -314,6 +314,11 @@ export default {
       custom: 'Personalizado',
     },
   },
+  tip: {
+    label: 'Gorjeta',
+    placeholder: 'Opcional',
+  },
+
   paymentMethod: {
     label: 'Pago com',
     cash: 'Dinheiro',

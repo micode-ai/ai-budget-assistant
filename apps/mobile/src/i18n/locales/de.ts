@@ -314,6 +314,11 @@ export default {
       custom: 'Benutzerdefiniert',
     },
   },
+  tip: {
+    label: 'Trinkgeld',
+    placeholder: 'Optional',
+  },
+
   paymentMethod: {
     label: 'Bezahlt mit',
     cash: 'Bar',
