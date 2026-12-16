@@ -8,6 +8,20 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.56.1 - 2026-12-17
+
+**Fixes**
+
+- Android: saving an expense into a category you had just created no longer closes the app (ABA-969).
+- Transactions list: inside one day the most recently added transaction is now on top (ABA-969).
+- Expense form and details: the tip field has its proper label in every language instead of a
+  placeholder text (ABA-969).
+- Month calendar in Analytics: tapping a day opens that day's transactions straight away (ABA-968),
+  and the drill-down names the month and translates the week bars (ABA-966).
+- Android: a shared expense document keeps its own file name (ABA-967).
+
+---
+
 ## 1.56.0 - 2026-12-10
 
 **See where the money went**
