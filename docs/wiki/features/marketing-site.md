@@ -350,6 +350,22 @@ did that from each bank's own help pages. Where a bank documents no click path, 
 so rather than inventing one: PKO's CSV export button, ING's and Pekao's export paths and Alior
 Online's statement path are all undocumented. Re-measure PKO and Millennium in the 12-23 snapshot.
 
+**The 12-16 alert (-51% site) is mostly the same base, plus one real loss and one second step (2026-12-16 query).**
+The week 12-07..12-13 drew 2788 impressions against 3626 the week before. That is -23%, not -51%: the
+four-week base still holds the two pre-11-28 peak weeks, and it will until the 12-30 run. Three things sit underneath:
+- **The EN blog is a real ranking loss.** Its weighted position went from ~8 to 25–45 on 11-26/27, a day
+  or two before the site-wide step, and it has stayed there (≈120 → ≈25 impressions a day). Google's
+  November 2026 core update ran 11-10 → 11-24; nothing on the site changed on EN pages that week (the
+  ABA-934 film embeds came on 12-07, after the loss).
+- **A second, smaller step on 2026-12-11** (≈494 → ≈275 a day), right after Google's December spam update
+  (12-08 → 12-09). It sits mostly on the PL bank pages. Erste holds position ~6 while its impressions fall
+  (≈140 → ≈50 a day), so the query set was narrowed, not the page demoted. Millennium dropped to single digits
+  after ABA-953 deployed on 12-09, too soon to judge that rewrite. Bank-statement queries also look
+  month-cyclical: Erste climbed from the 4th of November, so compare bank pages day-of-month to day-of-month.
+- **Not technical:** the pages return 200, are self-canonical and `index,follow`, and robots.txt allows everything (checked live).
+Next read: the 12-23 snapshot for PKO/Millennium, and EN against the December core update (announced
+11-24, not started as of 12-15). Do not rewrite EN pages before that update settles.
+
 **Seasonal pages: read the query before the calendar.** The RU New Year article drew 471 of its
 impressions from one query, "как составить бюджет на рождество" (position 6.6, no clicks), while
 its title promised "how much to save" for New Year and its opening said to start saving in
