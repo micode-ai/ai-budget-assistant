@@ -23,7 +23,7 @@ import {
   type ItemEditError,
 } from '../../../common/utils/receipt-item-edit';
 
-import { buildItemCategoryMap, resolveProposedSplits } from '../../ai/utils/receipt-split-items';
+import { createReceiptExpense, reconcileReceiptShoppingList, recordReceiptUndoable } from '../../../common/bot-receipt-save';
 import { ChatActionRecorderService } from '../../ai/services/chat-action-recorder.service';
 import { buildPriceCheckLine } from '../../../common/bot-receipt-price-check';
 import {
@@ -36,7 +36,6 @@ import {
 } from '../../../common/bot-receipt-fuel';
 import { AccountMoveHandler } from './account-move.handler';
 import type { ReceiptFuel } from '../../ai/utils/receipt-fuel';
-import { logFireAndForget } from '../../../common/utils/fire-and-forget';
 import { CacheService } from '../../../common/cache/cache.service';
 import type { ReceiptImagePart } from '@budget/shared-types';
 import { MAX_BOT_PARTS,
@@ -744,51 +743,7 @@ export class PhotoHandler {
         ]);
         return;
       }
-      const resolvedSplits = await resolveProposedSplits(
-        data.categorySplits ?? [],
-        (name) => this.categoriesService.create(data.accountId, data.userId, { name, type: 'expense', icon: '🏷️' }),
-      );
-      const itemCategoryIds = buildItemCategoryMap(resolvedSplits);
-      const parts: ReceiptImagePart[] =
-        data.parts ??
-        (data.receiptImageBase64 ? [{ imageBase64: data.receiptImageBase64, mimeType: data.receiptMimeType }] : []);
-      // A single photo saves the original upload, exactly as before; a multi-part
-      // receipt saves the parts it read (part 1 may then be the thumbnail).
-      const image = parts.length <= 1 && data.originalImage ? data.originalImage : parts[0];
-
-      const { expense } = await this.expensesService.create(data.accountId, data.userId, {
-        localId: randomUUID(),
-        amount: data.amount,
-        discountAmount: data.discountAmount || undefined,
-        depositAmount: data.depositAmount || undefined,
-        paymentMethod: data.paymentMethod ?? undefined,
-        paymentCard: data.paymentCard ?? undefined,
-        currencyCode: data.currencyCode,
-        description: data.description,
-        merchant: data.merchant ?? undefined,
-        categoryId: data.categoryId || undefined,
-        date: data.date ? `${data.date}T12:00:00.000Z` : new Date().toISOString(),
-        source: 'ocr',
-        location: data.location ?? undefined,
-        splits: resolvedSplits.length ? resolvedSplits : undefined,
-        // Part 1 is the receipt image every reader shows; parts 2..N travel beside it.
-        receiptImageBase64: image?.imageBase64,
-        receiptImageParts: parts.length > 1 ? parts.slice(1) : undefined,
-        receiptMimeType: image?.mimeType ?? data.receiptMimeType,
-        receiptFingerprint: data.receiptFingerprint,
-        scanAttestation: data.scanAttestation,
-        // The user chose to fold the matching expense into this receipt (ABA-744).
-        mergeWithExpenseId: mode === 'merge' ? data.mergeCandidate?.id : undefined,
-        items: data.items.map((item, index) => ({
-          description: item.description,
-          canonicalName: item.canonicalName,
-          quantity: item.quantity || 1,
-          unitPrice: item.unitPrice || item.totalPrice,
-          totalPrice: item.totalPrice,
-          sortOrder: index,
-          categoryId: itemCategoryIds.get(index) ?? item.categoryId ?? undefined,
-        })),
-      });
+      const { expense } = await createReceiptExpense({ categoriesService: this.categoriesService, expensesService: this.expensesService }, data, mode);
 
       await this.redis.del(`slack:receipt:${shortId}`);
       await this.clearPointer(userState, shortId);
@@ -801,13 +756,8 @@ export class PhotoHandler {
       // Awaited so its count can ride the SAME confirmation message, but its own
       // failure must never be reported as an expense-creation failure — the
       // expense was already created successfully by this point.
-      const reconciled = await this.shoppingListService
-        .reconcileWithReceipt(data.accountId, data.items)
-        .catch((e) => {
-          this.logger.warn(`shoppingListService.reconcileWithReceipt failed: ${e}`);
-          return { checkedLabels: [] as string[] };
-        });
-      const shoppingLine = buildShoppingListReconciliationLine(reconciled.checkedLabels, language);
+      const checkedLabels = await reconcileReceiptShoppingList(this.shoppingListService, this.logger, data.accountId, data.items);
+      const shoppingLine = buildShoppingListReconciliationLine(checkedLabels, language);
 
       const amountStr = `${data.amount} ${data.currencyCode}`;
       await this.client.sendText(
@@ -821,33 +771,11 @@ export class PhotoHandler {
           this.accountLine(data),
       );
 
-      // Makes this write undoable via chat's "undo" (ABA-599) — a receipt-confirm
-      // button never touches ChatActionLifecycleService.confirmAction. Fire-and-forget:
-      // must never affect the reply already sent above. Guarded on `expense` truthy —
-      // defensive only, ExpensesService.create() always resolves one.
+      // Makes this write undoable via chat's "undo" (ABA-599).
       if (expense) {
-        const currentConversationId = userState.conversationId;
-        void this.chatActionRecorder
-          .recordExternalWrite({
-            userId: data.userId,
-            accountId: data.accountId,
-            conversationId: currentConversationId,
-            actionType: 'create_expense',
-            resultData: {
-              id: expense.id,
-              amount: Number(expense.amount),
-              currencyCode: expense.currencyCode,
-              description: expense.description,
-              category: (expense as any)?.category?.name,
-              date: expense.date,
-            },
-          })
-          .then((newConversationId) => {
-            if (newConversationId !== currentConversationId) {
-              return this.linkService.updateConversationId(userState.slackUserId, newConversationId);
-            }
-          })
-          .catch(logFireAndForget(this.logger, 'PhotoHandler.recordUndoable'));
+        recordReceiptUndoable(this.chatActionRecorder, this.logger, data, expense, userState.conversationId, (id) =>
+          this.linkService.updateConversationId(userState.slackUserId, id),
+        );
       }
 
       if (expense) await this.offerFuelLog(data, expense.id, userState);

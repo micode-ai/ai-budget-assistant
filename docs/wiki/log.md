@@ -552,6 +552,7 @@ Newest last within each section.
 - 2026-12-17 · [ABA-975](https://github.com/micode-ai/ai-budget-assistant/issues/1016) — desktop `TransactionTable.tsx` split from 961 lines into a ~270-line composer plus `transactionTable/` (header, row, `useTransactionSelection`, controls, styles); behaviour unchanged. Pages: none (no desktop-table page yet).
 - 2026-12-17 · [ABA-976](https://github.com/micode-ai/ai-budget-assistant/issues/1017) — settings form constants moved to `constants.ts` beside ProfileSettings/CategoriesSettings; hooks and ExpenseCreateForm split still open (tech-debt `settings-forms-single-function-components`).
 
+- 2026-12-17 · [ABA-977](https://github.com/micode-ai/ai-budget-assistant/issues/1018) — the bot photo handlers' receipt save core (expense build/create, shopping reconcile, undo record) is shared in `common/bot-receipt-save.ts`; Telegram/WhatsApp/Slack call it. Page: `features/bot-receipt-editing.md`.
 ## Queries
 
 - 2026-11-26 (no issue, query ritual) — GSC 11-16: fr Monefy comparison 143 → 3 is one page dropped from a zero-click query trial on 2026-11-07, not technical; the rest of `blog/fr` grew. Pages: `features/marketing-site.md`.

@@ -83,3 +83,6 @@ corrections typed on the old card are lost.
 ## History
 
 ABA-482.
+
+## Shared save core (ABA-977)
+The platform-neutral half of confirming a scanned receipt lives in `apps/api/src/common/bot-receipt-save.ts`; the Telegram, WhatsApp and Slack photo handlers only read the pending receipt, ask the merge question, clear their own cache keys and render the confirmation. A change to what a bot-saved receipt writes is made there once, not in three handlers.

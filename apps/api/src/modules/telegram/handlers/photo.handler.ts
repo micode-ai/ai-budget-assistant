@@ -25,7 +25,7 @@ import {
   type ItemEditCommand,
   type ItemEditError,
 } from '../../../common/utils/receipt-item-edit';
-import { buildItemCategoryMap, resolveProposedSplits } from '../../ai/utils/receipt-split-items';
+import { createReceiptExpense, reconcileReceiptShoppingList, recordReceiptUndoable } from '../../../common/bot-receipt-save';
 import { buildPriceCheckLine } from '../../../common/bot-receipt-price-check';
 import {
   BotReceiptFuelService,
@@ -37,7 +37,6 @@ import {
 } from '../../../common/bot-receipt-fuel';
 import { AccountMoveHandler } from './account-move.handler';
 import type { ReceiptFuel } from '../../ai/utils/receipt-fuel';
-import { logFireAndForget } from '../../../common/utils/fire-and-forget';
 import type { ReceiptImagePart } from '@budget/shared-types';
 import { MAX_BOT_PARTS,
   MAX_BOT_PART_BYTES,
@@ -666,51 +665,7 @@ export class PhotoHandler {
     await safeAnswerCb(ctx, 'Creating expense...');
 
     try {
-      const resolvedSplits = await resolveProposedSplits(
-        data.categorySplits ?? [],
-        (name) => this.categoriesService.create(data.accountId, data.userId, { name, type: 'expense', icon: '🏷️' }),
-      );
-      const itemCategoryIds = buildItemCategoryMap(resolvedSplits);
-      const parts: ReceiptImagePart[] =
-        data.parts ??
-        (data.receiptImageBase64 ? [{ imageBase64: data.receiptImageBase64, mimeType: data.receiptMimeType }] : []);
-      const { expense } = await this.expensesService.create(
-        data.accountId,
-        data.userId,
-        {
-          localId: randomUUID(),
-          amount: data.amount,
-          discountAmount: data.discountAmount || undefined,
-          depositAmount: data.depositAmount || undefined,
-          paymentMethod: data.paymentMethod ?? undefined,
-          paymentCard: data.paymentCard ?? undefined,
-          currencyCode: data.currencyCode,
-          description: data.description,
-          merchant: data.merchant,
-          categoryId: data.categoryId || undefined,
-          date: data.date ? `${data.date}T12:00:00.000Z` : new Date().toISOString(),
-          source: 'ocr',
-          location: data.location ?? undefined,
-          splits: resolvedSplits.length ? resolvedSplits : undefined,
-          receiptMimeType: data.receiptMimeType,
-          // Part 1 is the receipt image every reader shows; parts 2..N travel beside it.
-          receiptImageBase64: parts[0]?.imageBase64,
-          receiptImageParts: parts.length > 1 ? parts.slice(1) : undefined,
-          receiptFingerprint: data.receiptFingerprint,
-          scanAttestation: data.scanAttestation,
-          // The user chose to fold the matching expense into this receipt (ABA-744).
-          mergeWithExpenseId: mode === 'merge' ? data.mergeCandidate?.id : undefined,
-          items: data.items.map((item, index) => ({
-            description: item.description,
-            canonicalName: item.canonicalName,
-            quantity: item.quantity || 1,
-            unitPrice: item.unitPrice || item.totalPrice,
-            totalPrice: item.totalPrice,
-            sortOrder: index,
-            categoryId: itemCategoryIds.get(index) ?? item.categoryId ?? undefined,
-          })),
-        },
-      );
+      const { expense } = await createReceiptExpense({ categoriesService: this.categoriesService, expensesService: this.expensesService }, data, mode);
 
       await this.cache.del(pendingReceiptKey(receiptId));
       await this.clearPointer(ctx, receiptId);
@@ -726,13 +681,8 @@ export class PhotoHandler {
       // Awaited so its count can ride the SAME confirmation message, but its own
       // failure must never be reported as an expense-creation failure — the
       // expense was already created successfully by this point.
-      const reconciled = await this.shoppingListService
-        .reconcileWithReceipt(data.accountId, data.items)
-        .catch((e) => {
-          this.logger.warn(`shoppingListService.reconcileWithReceipt failed: ${e}`);
-          return { checkedLabels: [] as string[] };
-        });
-      const shoppingLine = buildShoppingListReconciliationLine(reconciled.checkedLabels, data.language);
+      const checkedLabels = await reconcileReceiptShoppingList(this.shoppingListService, this.logger, data.accountId, data.items);
+      const shoppingLine = buildShoppingListReconciliationLine(checkedLabels, data.language);
       const confirmationText =
         `✅ Expense created: <b>${formatCurrency(data.amount, data.currencyCode)}</b> — ${escapeHtml(data.description)}` +
         (shoppingLine ? `\n${escapeHtml(shoppingLine)}` : '') +
@@ -752,37 +702,13 @@ export class PhotoHandler {
         } catch {}
       }
 
-      // Makes this write undoable via chat's "undo" (ABA-599) — a receipt-confirm
-      // callback never touches ChatActionLifecycleService.confirmAction. Uses
-      // data.userId/data.accountId (how this handler already resolves the user)
-      // rather than ctx.userState, which may be stale or absent by the time the
-      // callback fires. Fire-and-forget: must never affect the reply already sent.
-      // Guarded on `expense` truthy — defensive only, ExpensesService.create()
-      // always resolves one.
+      // Makes this write undoable via chat's "undo" (ABA-599). Uses data.userId/accountId
+      // (how this handler resolves the user), not ctx.userState, which may be stale here.
       if (expense) {
-        const currentConversationId = ctx.userState?.conversationId ?? null;
         const telegramUserId = String(ctx.from!.id);
-        void this.chatActionRecorder
-          .recordExternalWrite({
-            userId: data.userId,
-            accountId: data.accountId,
-            conversationId: currentConversationId,
-            actionType: 'create_expense',
-            resultData: {
-              id: expense.id,
-              amount: Number(expense.amount),
-              currencyCode: expense.currencyCode,
-              description: expense.description,
-              category: (expense as any)?.category?.name,
-              date: expense.date,
-            },
-          })
-          .then((newConversationId) => {
-            if (newConversationId !== currentConversationId) {
-              return this.linkService.updateConversationId(telegramUserId, newConversationId);
-            }
-          })
-          .catch(logFireAndForget(this.logger, 'PhotoHandler.recordUndoable'));
+        recordReceiptUndoable(this.chatActionRecorder, this.logger, data, expense, ctx.userState?.conversationId, (id) =>
+          this.linkService.updateConversationId(telegramUserId, id),
+        );
       }
 
       if (expense) await this.offerFuelLog(ctx, data, expense.id);
