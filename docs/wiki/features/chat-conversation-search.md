@@ -6,7 +6,8 @@
 
 A keyword search over past chat conversations, in the phone's history sheet. Results replace the
 list while at least two characters are typed, showing the conversation title and a highlighted
-snippet of the first matching message.
+snippet of the newest matching message (`groupSearchHits` sorts each conversation's hits newest first and
+keeps three; the row shows the first of them).
 
 ## Entry points
 

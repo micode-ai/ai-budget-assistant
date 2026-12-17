@@ -198,7 +198,7 @@ the other. The preview now suggests pairing them.
   logged and never fails the preview.
 - Commit takes `transferPairs` (`rowIdx` + `counterpartId`). Nothing pairs without it.
 
-**The client (preview screen).** `app/settings/import/preview.tsx` renders the suggestions above the
+**The client (preview screen).** `app/settings/import/preview.tsx` is a thin route over `components/import/ImportPreviewView.tsx`; state and the commit live in `hooks/useImportPreview.ts` (selection rules: `features/import/previewSelection.ts`, unit-tested; row, footer, bank picker and currency sheet are their own components). It renders the suggestions above the
 row list through `src/components/import/TransferSuggestionsSection` — a component-level split: the
 native file renders the phone `TransferSuggestionsView` (stacked cards), the `.web.tsx` renders
 `desktop/TransferSuggestionsDesktop` at >=1024 (both sides of a pair left to right, two cards per row,

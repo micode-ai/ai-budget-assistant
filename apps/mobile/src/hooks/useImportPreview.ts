@@ -1,0 +1,195 @@
+import { useEffect, useMemo, useState } from 'react';
+import { router } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import type { ImportRow } from '@budget/shared-types';
+import { showAlert } from '@/utils/alert';
+import { api } from '@/services/api';
+import { useImportStore } from '@/stores/importStore';
+import { useExpenseStore } from '@/stores/expenseStore';
+import { useIncomeStore } from '@/stores/incomeStore';
+import { useWalletStore } from '@/stores/walletStore';
+import { useUpgradeStore } from '@/stores/upgradeStore';
+import { isTierRequiredError } from '@/services/importErrors';
+import { trackAction } from '@/services/telemetry';
+import { applyCurrencyOverride } from '@/features/import/applyCurrencyOverride';
+import { buildCommitMappingContext } from '@/features/import/buildCommitMappingContext';
+import { MIN_REPORT_EXPENSES } from '@/features/import/importReport';
+import { exitImportFlow } from '@/features/import/importExit';
+import {
+  buildTransferPairs,
+  effectiveAcceptedRowIdxs,
+  seedAcceptedTransfers,
+  setTransferAccepted,
+  summarizeImportSelection,
+} from '@/features/import/transferPairs';
+import {
+  deselect,
+  ensureSelected,
+  rowsToCommit,
+  seedSelected,
+  toggleSelected,
+} from '@/features/import/previewSelection';
+
+/**
+ * State and actions of the bank-import preview screen. Every hook is declared
+ * unconditionally: `preview` can change on a re-render of the same mounted
+ * screen (needs_picker -> parsed after a bank pick), so the view's early
+ * returns must come after this hook, never before.
+ */
+export function useImportPreview() {
+  const { t } = useTranslation();
+  const preview = useImportStore((s) => s.previewData);
+  const file = useImportStore((s) => s.fileAsset);
+  const setPreview = useImportStore((s) => s.setPreview);
+  const setBankId = useImportStore((s) => s.setPickedBankId);
+  const [committing, setCommitting] = useState(false);
+  const [currencyOverride, setCurrencyOverride] = useState<string | null>(null);
+  const [showCurrencyPicker, setShowCurrencyPicker] = useState(false);
+
+  useEffect(() => {
+    trackAction('import_bank', 'started');
+  }, []);
+
+  const rows = useMemo<ImportRow[]>(
+    () => (preview?.status === 'parsed' ? (preview.rows ?? []) : []),
+    [preview],
+  );
+
+  const [selected, setSelected] = useState<Set<number>>(() => seedSelected(rows));
+  // Re-seed whenever a NEW preview's rows arrive (incl. the in-place
+  // needs_picker -> parsed transition). `rows` is keyed only on `preview`, so
+  // toggling a checkbox or the currency never clobbers a manual selection.
+  useEffect(() => {
+    setSelected(seedSelected(rows));
+  }, [rows]);
+
+  // Own-account transfer suggestions (ABA-902), re-seeded like `selected`.
+  const suggestions = useMemo(
+    () => (preview?.status === 'parsed' ? (preview.transferSuggestions ?? []) : []),
+    [preview],
+  );
+  const [acceptedTransfers, setAcceptedTransfers] = useState<Set<number>>(() =>
+    seedAcceptedTransfers(suggestions, rows),
+  );
+  useEffect(() => {
+    setAcceptedTransfers(seedAcceptedTransfers(suggestions, rows));
+  }, [suggestions, rows]);
+
+  const rowsByIdx = useMemo(() => new Map(rows.map((r) => [r.idx, r])), [rows]);
+  const transferRowIdxs = useMemo(
+    () => effectiveAcceptedRowIdxs(suggestions, acceptedTransfers, selected),
+    [suggestions, acceptedTransfers, selected],
+  );
+  const selectionSummary = useMemo(
+    () => summarizeImportSelection(rows, selected, transferRowIdxs),
+    [rows, selected, transferRowIdxs],
+  );
+  // The commit payload IS `rows`, so the currency correction applies here.
+  const effectiveRows = useMemo(
+    () => applyCurrencyOverride(rows, currencyOverride),
+    [rows, currencyOverride],
+  );
+
+  const toggle = (idx: number) => setSelected((prev) => toggleSelected(prev, idx));
+  const deselectRow = (idx: number) => setSelected((prev) => deselect(prev, idx));
+
+  const handleSetTransferAccepted = (rowIdx: number, on: boolean) => {
+    setAcceptedTransfers((prev) => setTransferAccepted(prev, rowIdx, on));
+    // Accepting a pair on an unticked row brings it back: the server only
+    // pairs a row that is in the commit payload.
+    if (on) setSelected((prev) => ensureSelected(prev, rowIdx));
+  };
+
+  const pickBank = async (bankId: string) => {
+    if (!file) return;
+    setBankId(bankId);
+    if (bankId === 'universal') {
+      router.replace('/settings/import/mapper');
+      return;
+    }
+    try {
+      setPreview(await api.importBankPreview(file, { bankId }));
+    } catch (err) {
+      if (isTierRequiredError(err)) {
+        useUpgradeStore.getState().show(t('bankImport.aiPdfPaywall'), err.requiredTier ?? 'pro');
+        return;
+      }
+      showAlert(t('bankImport.error.parseFailed'), err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const handleImport = async () => {
+    if (!preview) return;
+    setCommitting(true);
+    try {
+      const state = useImportStore.getState();
+      const transferPairs = buildTransferPairs(suggestions, acceptedTransfers, selected);
+      const result = await api.importBankCommit({
+        rows: rowsToCommit(effectiveRows, selected),
+        ...(transferPairs ? { transferPairs } : {}),
+        // The parser that actually read the file (not the picked id: the server
+        // may have fallen back). A mapper trip below overrides it.
+        ...(preview.detectedBankId ? { bankId: preview.detectedBankId } : {}),
+        ...buildCommitMappingContext(preview, state.pendingMapping, state.pickedBankId),
+      });
+
+      trackAction('import_bank', 'completed');
+
+      await useExpenseStore.getState().loadExpenses({ force: true });
+      await useIncomeStore.getState().loadIncomes({ force: true });
+      if ((result.createdTransfers ?? 0) > 0) {
+        const wallet = useWalletStore.getState();
+        void wallet.loadWallet();
+        void wallet.loadAccountSummaries();
+      }
+
+      // A real statement gets the instant report (ABA-643); a handful of rows keeps the plain alert.
+      if (result.batchId && result.createdExpenses >= MIN_REPORT_EXPENSES) {
+        router.replace({ pathname: '/settings/import/report', params: { batchId: result.batchId } });
+        return;
+      }
+
+      const summaryLines = [
+        t('bankImport.summary', {
+          expenses: result.createdExpenses,
+          incomes: result.createdIncomes,
+          exchanges: result.createdExchanges,
+        }),
+      ];
+      if ((result.createdTransfers ?? 0) > 0) {
+        summaryLines.push(t('bankImport.transfers.created', { count: result.createdTransfers }));
+      }
+      if ((result.skippedTransferPairs ?? 0) > 0) {
+        summaryLines.push(t('bankImport.transfers.skipped', { count: result.skippedTransferPairs }));
+      }
+      showAlert(t('common.done'), summaryLines.join('\n'), [
+        { text: t('common.ok'), onPress: exitImportFlow },
+      ]);
+    } catch (err) {
+      trackAction('import_bank', 'failed');
+      showAlert(t('bankImport.error.parseFailed'), err instanceof Error ? err.message : String(err));
+    } finally {
+      setCommitting(false);
+    }
+  };
+
+  return {
+    preview,
+    committing,
+    currencyOverride,
+    setCurrencyOverride,
+    showCurrencyPicker,
+    setShowCurrencyPicker,
+    selected,
+    effectiveRows,
+    suggestions,
+    rowsByIdx,
+    transferRowIdxs,
+    selectionSummary,
+    toggle,
+    deselectRow,
+    handleSetTransferAccepted,
+    pickBank,
+    handleImport,
+  };
+}
