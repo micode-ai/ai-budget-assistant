@@ -11,7 +11,7 @@ approved in the product before the rest followed.
 ## Entry points
 
 - `apps/mobile/src/components/expenses/ExpensesView.{tsx,web.tsx}` — the only file that decides
-- `ExpensesMobile.tsx` — today's phone JSX, in exactly one definition
+- `ExpensesMobile.tsx` — today's phone JSX, in exactly one definition; a thin composition of `expenses/mobile/` (`useExpensesMobile` state, header, list empty/map, FAB, bulk bar, bulk sheets, a `*Styles.ts` per piece). A phone feature goes into the owning piece, never back into the route-level body
 - `apps/mobile/src/components/expenses/desktop/ExpensesDesktop.tsx` + `ExpensesDesktopDialogs.tsx`
 - `apps/mobile/src/features/expenses/desktopTable.ts` — day grouping, subtotals, facet counts,
   `summarise`, `rangeBetween`

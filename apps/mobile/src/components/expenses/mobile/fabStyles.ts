@@ -1,0 +1,55 @@
+import type { Theme } from '@/theme';
+
+export const createStyles = (theme: Theme) => ({
+  fabOverlay: {
+    position: 'absolute' as const,
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: theme.colors.scrim,
+  },
+  fabContainer: {
+    position: 'absolute' as const,
+    right: theme.spacing[5],
+    bottom: theme.spacing[5],
+    alignItems: 'flex-end' as const,
+  },
+  fab: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: theme.colors.primary,
+    justifyContent: 'center' as const,
+    alignItems: 'center' as const,
+    ...theme.shadows.xl,
+  },
+  fabOption: {
+    position: 'absolute' as const,
+    right: 4,
+    bottom: 0,
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+  },
+  fabOptionButton: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: theme.colors.secondary,
+    justifyContent: 'center' as const,
+    alignItems: 'center' as const,
+    ...theme.shadows.lg,
+  },
+  fabOptionLabel: {
+    position: 'absolute' as const,
+    right: 58,
+    backgroundColor: theme.colors.surfaceElevated,
+    paddingHorizontal: theme.spacing[3],
+    paddingVertical: theme.spacing[1.5],
+    borderRadius: theme.borderRadius.sm,
+    color: theme.colors.textPrimary,
+    ...theme.textStyles.bodySmMedium,
+    overflow: 'hidden' as const,
+    ...theme.shadows.md,
+  },
+});

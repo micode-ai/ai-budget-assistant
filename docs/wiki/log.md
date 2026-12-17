@@ -548,6 +548,7 @@ Newest last within each section.
 - 2026-12-17 · [ABA-971](https://github.com/micode-ai/ai-budget-assistant/issues/1012) — retired the 11 fixed-role subagents; knowledge with no wiki home moved to new `features/ai-engineering-conventions.md` and `features/stripe-billing.md`, plus `features/prisma-migrations.md` (applied migrations frozen, two-deploy drops, mobile SQLite DDL), `mobile-app.md` (store/API-client conventions, web answer for native-only APIs, MMKV) and `features/production-operations.md` (backup rules). Two role-file claims were already stale against the code (per-tool chat-cache bust list, `zustand persist` + `mmkvStorage`) and were not carried.
 - 2026-12-17 · [ABA-972](https://github.com/micode-ai/ai-budget-assistant/issues/1013) — reports route split into `useReports` hook + `components/reports/*` sections (`ReportsView` reusable by a desktop twin); no behaviour change. Page: report-periods.
 - 2026-12-17 · [ABA-973](https://github.com/micode-ai/ai-budget-assistant/issues/1014) — import preview route split into `useImportPreview` + `components/import/ImportPreview*` + `features/import/previewSelection.ts`; page `features/bank-statement-import.md`.
+- 2026-12-17 · [ABA-974](https://github.com/micode-ai/ai-budget-assistant/issues/1015) — `ExpensesMobile.tsx` split from 1110 lines into a thin composition plus `expenses/mobile/` pieces and `useExpensesMobile`; piece map added to `features/desktop-transactions-screen.md`.
 
 ## Queries
 
