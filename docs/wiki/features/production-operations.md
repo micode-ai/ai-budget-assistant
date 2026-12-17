@@ -40,6 +40,14 @@ Adding env vars: `docker restart` does NOT reload `env_file`. Must `docker compo
 
 **Log rotation (ABA-165, gap found in ABA-432).** `docker-compose.prod.yml` sets `logging` `json-file` `max-size: 10m` / `max-file: 3` on postgres/redis/api/admin (~30 MB/container) so logs can't fill the disk. **That covers only 4 of the 16 containers on the box.** Everything created outside compose has no limit — including **our own** `ai-budget-web-prod` and `ai-budget-app-prod` (hand-created on the VPS in ABA-213/ABA-269) and `shared-nginx`, whose json.log had reached **244 MB** by 2026-08-24. Recreating them with `--log-opt max-size=10m --log-opt max-file=3` is the fix and is **not yet done** (ABA-432); `shared-nginx` needs a window because it briefly interrupts every site on the box. Also left alone deliberately: **`/root/.gradle` 4.3 GB + `/opt/android-sdk` 2.9 GB** of Android toolchain on a server that only runs API/admin/nginx — mobile builds happen on EAS and GitHub runners, so it is almost certainly a leftover, but it may belong to another project.
 
+**Backup and recovery rules** (from the retired `aba-devops-engineer`, ABA-971). At least one copy
+lives off the VPS, encrypted, with the decryption key stored separately; retention is explicit and
+pruned automatically; every mechanism ships with a runnable restore and is test-restored into a
+scratch database before it is called working; failures — not successes — alert the ops bot; a
+backup never locks the live DB. Scripts are idempotent (`set -euo pipefail`, absolute paths, no
+prompts, safe to run twice), in the style of `scripts/deploy.sh`. Read the VPS state before changing
+it — if `docker-compose.prod.yml` or `.env.production` there differs from the repo, surface it.
+
 ## History
 
 ABA-151 · ABA-163 · ABA-165 · ABA-317 · ABA-319 · ABA-432 · ABA-644 · ABA-751 · ABA-810.

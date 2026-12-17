@@ -117,6 +117,25 @@ config is `"orientation": "default"` because Android 16 ignores a manifest lock 
 **Eleven locales, all updated together.** `en.ts` is the source; a missing key renders the key string,
 because i18next falls back to the key, not to English.
 
+**Store and repository conventions.** One store per domain, shape `{ items, isLoading, error, ... }`,
+actions `loadXxx`/`createXxx`/`updateXxx`/`deleteXxx`; a sub-concept extends its domain's store
+rather than getting a new one. Screens subscribe to `accountStore.currentAccountId` in a `useEffect`,
+never inside a store. A new store is registered in `src/stores/index.ts`. Repositories use raw
+`executeSql()` with `?` placeholders, not Drizzle's builder; a feature in an existing domain uses that
+domain's repository. Types come from `@budget/shared-types`, never redefined locally.
+
+**API methods go in a domain file.** A new call goes in `src/services/<domain>.api.ts`, re-exported by
+`api.ts` — never on the barrel itself. `HttpClient` already injects the Bearer token and
+`X-Account-Id` and handles 401 → refresh → logout; do not add any of it by hand.
+
+**Every native-only API ships its web answer.** A new native-only module gets a `.web.ts` sibling
+or a `Platform.OS === 'web'` guard, never neither — a broken web build blocks the product at
+`app.ai-budget.pl`, not just a preview. Do not polyfill SQLite on web.
+
+**Device-local state uses MMKV.** State that never leaves the device (preferences, local scenarios,
+key material) is kept in MMKV — the store owns a named instance (`new MMKV({ id: '…' })`, as in
+`savedViewStore.ts` or `travelCurrencyStore.ts`) and writes through it; no Prisma table, no sync row.
+
 ## Known gaps
 
 - The stale comment above `header:` in `app/(tabs)/_layout.tsx`.

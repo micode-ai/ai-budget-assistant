@@ -20,6 +20,8 @@ The monetisation layer: Stripe-backed subscription plans (Free / Pro / Business)
 
 - **Three services (ABA-824)** — `StripeBillingService` (checkout, portal, webhooks; injected only by the two controllers), `UsageTrackingService` (AI quota, `trackAiUsage`/`refundAiUsage`/`recordAdditionalUsage`, member limit, usage stats; exported and injected by every AI-consuming module) and `SubscriptionsService` (the subscription row via `getOrCreateSubscription`, plans, price-key resolution). New AI callers inject `UsageTrackingService`; a new Stripe event goes in `StripeBillingService`.
 
+- **Stripe integration rules** — SDK instances, the webhook, gates and the trial: [stripe-billing](features/stripe-billing.md). AI metering: [ai-engineering-conventions](features/ai-engineering-conventions.md).
+
 ## Cross-references
 - Talks to: Stripe API (checkout sessions, subscription management, webhooks)
 - Used by: `ai-features` — AI usage limits depend on subscription tier

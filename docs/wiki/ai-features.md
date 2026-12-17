@@ -36,6 +36,7 @@ narration calls use `resolveCheapModel()`. `whisper-1` transcribes voice and
 
 ## Feature pages
 
+- [ai-engineering-conventions](features/ai-engineering-conventions.md) — rules for any OpenAI call, inside or outside `modules/ai/`: model selection, metering, prompt languages
 - [chat-architecture](features/chat-architecture.md) — one chat turn end to end: service boundaries,
   the confirmation flow, the read cache, `UserContext`, language detection, the `chat/*` endpoints
 - [goals](features/goals.md) — savings goals, the `update_goal_balance` tool, the contribution log

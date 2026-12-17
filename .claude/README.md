@@ -20,15 +20,26 @@ Subagents for delegated work via the `Agent` tool live at `agents/*.md` (top lev
 
 **Only agent definitions belong at `agents/*.md` with `name:`/`description:` frontmatter.** Claude Code loads `agents/**/*.md` recursively, so a note in a subfolder (`learning-notes/`, `_context/`, `lessons/`) that carries such frontmatter registers as a subagent.
 
-### Typical workflow for a cross-cutting feature
+### Why there are only four (ABA-971)
 
-1. `aba-architect` writes a design doc (data model, API surface, mobile flow, build order).
-2. `aba-designer` (native) or `aba-web-designer` (desktop web) writes a UI spec for the affected screens.
-3. `aba-db-engineer` lands schema changes (shared-types entities → Prisma migration → SQLite schema).
-4. `aba-backend-engineer` implements the API (in parallel with mobile SQLite work).
-5. `aba-mobile-engineer` / `aba-web-engineer` implement the client side (stores, screens, i18n × 9).
-6. `aba-code-reviewer` (and `aba-security` for auth, endpoints, webhooks, uploads) reviews the branch.
-7. The lead session runs `finish-aba-task`; sub-agents report back instead of creating issues.
+The role agents (architect, designers, backend/mobile/web/db/ai/stripe/devops engineers,
+pattern-finder) were retired: a fixed team mirroring an org chart cost tokens on every handoff and
+duplicated lookups, while the main session does the same work with the wiki and the skills. Their
+knowledge moved to `docs/wiki/` (see `features/ai-engineering-conventions.md`,
+`features/stripe-billing.md`, `features/prisma-migrations.md`, `mobile-app.md`,
+`features/production-operations.md`). The local copies sit in `.claude/agents-retired/`, which
+Claude Code does not load.
+
+What remains is a subagent where it earns its cost:
+
+- `aba-code-reviewer` and `aba-security` — one independent read of the finished change, before the
+  commit. Not after every step.
+- `blog-writer` and `seo-specialist` — large self-contained jobs whose context the main session
+  does not need.
+
+Delegate when the work is independent or needs a read not anchored on yours; otherwise do it in
+the main session. For a cross-cutting design, write `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`
+and follow `CLAUDE.md`'s dependency order.
 
 ## Other files in this directory
 

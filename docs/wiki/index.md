@@ -103,6 +103,7 @@ the section you came for — it states what must not break and why. A missing se
   in-app help screen and the public help center, and the three places a new section is registered
 
 ### AI chat
+- [ai-engineering-conventions](features/ai-engineering-conventions.md) — rules for any OpenAI call: model selection, usage metering, prompt languages, what to reuse
 - [chat-suggested-questions](features/chat-suggested-questions.md) — tappable starter questions from the user's own data
 - [chat-conversation-search](features/chat-conversation-search.md) — keyword search over past conversations.
 - [chat-conversation-management](features/chat-conversation-management.md) — rename, delete, pin,
@@ -295,6 +296,7 @@ the section you came for — it states what must not break and why. A missing se
   vs ended, ops alerts, the admin "Cancels" badge
 - [admin-revenue-metrics](features/admin-revenue-metrics.md) — investor metrics, acquisition, and
   keeping admin-granted tiers out of revenue
+- [stripe-billing](features/stripe-billing.md) — SDK instances, the raw-body webhook, state-based handlers, tier guards, the trial
 - [upgrade-paywall](features/upgrade-paywall.md) — `TIER_REQUIRED`, the one upgrade sheet, trial limits, the P2002 upsert race
 
 ### Shared accounts

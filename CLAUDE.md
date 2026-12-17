@@ -117,6 +117,8 @@ When modifying features that span multiple packages, follow this order:
 
 Mobile SQLite changes (step 5-6) are independent from API Prisma changes (step 3-4) and can run in parallel.
 
+A cross-cutting design is written first to `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`. Subagents are for independent work or a fresh read of a finished change (`aba-code-reviewer`, `aba-security`), not a fixed team — see `.claude/README.md`.
+
 ## Commands
 
 ```bash
