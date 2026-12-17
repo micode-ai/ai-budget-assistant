@@ -548,3 +548,75 @@ Collected from `receipt-journey`, `real-salary`, `shared-family`, `oddam-pietnas
 | The phone floated beside the heroine's hand; Madame's sleeve and second hand lay over the app screen | A held prop needs a grip: solve the arm (two-segment IK from the shoulder) to the prop's lower corner, palm BEHIND the prop, only the thumb over the bezel. Draw the other arm behind the prop or clear of it; the app screen must read in full. |
 | A figure cut by the frame edge to head + one hand (Michał bottom-left in 05) | No half-figures: either half-length with head, shoulders and both hands inside the frame and clear of the caption plate, or out of the shot. Check the 4:5 band (y 260–1536): a background gag below it is lost in the feed. |
 | On the Story the arched frame rule and its flower garland ran through the eyebrow, the headline and the subline | An arch is a full-width curve: on 9:16 set its crown above the canvas (`top = -150`) and keep the garland off the crown where the text sits; check the longest language's headline (EN) against the rules. |
+
+## Astrophoto star atlas (from `pierwsza-gwiazdka`)
+
+| Symptom | Cause and fix |
+|---|---|
+| The delivery sync check put the turn 165 ms and the poster 208 ms early although picture and sound were both built on the same cue | The visual change ON the cue frame was too small for the check, so it found an earlier, larger change (the camera settling, the poster's ease-in). An eased reveal that starts at 0 on the cue frame reads as "nothing happened". Make the cue frame itself carry a jump: on the turn every matched star steps to 60 % and the grade steps 45 % of the way; the poster pops at 60 % ON its cut (complete 0.5 s later); a tap dot appears ON the tap frame, never one frame early. Point the probe at what honestly changes on the cue (for a search: the list becoming results), not only at the decorative layer. |
+| The hook's atlas pointer from the son's finger to the first star never drew | `CAST.anchor()` returns `{x, y}` objects; indexing `tip[0]` gave `NaN`, and a canvas path with `NaN` draws nothing and throws nothing. Destructure anchors into arrays in one place, and snap frame 0 after any hook change. |
+| The scroll gag ended on a nearly empty sheet (two rows left) | The flick distances summed past the list's length. Sum the scroll against `rows × rowHeight − visible height` and give the list enough rows (18 here) for three flicks. |
+| An EN search result title ran out of the magnified row ("How much did we spend on Christma…") | The app shows the title on ONE line, so at the phone's width a long title is truncated in the app too — the film must not cheat the width. Write a shorter first message ("What did Christmas Eve cost us?") so the key word is inside the line, and check the lens in every language. |
+| The look test invented UI the feature does not have (a "3 results" chip, a date on the result row, the whole word highlighted in a pill) | Read the component before drawing it: `ChatHistorySheet` has no counter and no date on a search row, and `splitHighlight` bolds only the first occurrence of the typed letters, not the word. Also: the snippet is the NEWEST matching message (hits sorted createdAt desc), not the first, whatever the wiki says. |
+
+## Frost on glass (from `niech-ostygnie`)
+
+| Symptom | Cause and fix |
+|---|---|
+| The frost read as bird feathers (first try) and then as a cobweb of scratches (second) | Real window frost is a fern DENDRITE, not a feather: a wavy stem whose side branches leave at ~55° at slightly irregular spacing (5–6 px at the top level), shrink toward the tip, and branch again two more levels. Long straight top-level stems with sparse random twigs read as scratches; regular single-level barbs with gaps read as feathers. Bake the strokes once, add a blurred copy (the milky body between crystals) and a density field heavier at the bottom and edges, then animate only by thresholding. |
+| The breath gag's ghost letters were invisible | Over regrown frost a gentle multiplier on the letter mask (milk ×0.7, ice ×0.82) is lost in the melt. The ghost must cut the fog AND the ice where the letters were (fog ×0.38, ice and haze ×0.4–0.45 on the letter mask, scaled by local fog) — faint against the whole pane, but plainly readable as the word. |
+| The seek-purity check failed at one time only, the same pixel count on every run | A per-frame mix canvas drawn with plain `drawImage` keeps the previous frame wherever the plate is not fully opaque. Start each mix with `globalCompositeOperation = 'copy'`. GPU blur rounding is real noise (a few levels on <0.2 % of pixels), so compare with a tolerance; a real leak shows thousands of pixels off by tens of levels. |
+| The writing arm was a brown pole with a glove floating above it | A sleeve reaching away from the camera tapers hard (twice as wide at the frame edge as at the wrist), carries folds and a warm rim, and a ribbed cuff overlaps the wrist so the glove grows out of it. Charcoal wool reads as a coat; brown reads as a stick. |
+| A schnauzer drawn from behind at the glass read as a penguin | Seen over the owner's shoulder, the dog's face is only visible as its REFLECTION in the glass: draw the front face (folded ears, white brows and beard, black nose exactly on the print) faint, and the real head as a blurred dark shape near the lens. |
+
+## Thermal camera (from `gdzie-ucieka-grudzien`)
+
+| Symptom | Cause and fix |
+|---|---|
+| The look test's phone card was invented (a "Grudzień 2026" header, "Wydano w tym miesiącu", a mniej/więcej legend, a today ring, a selected-day sheet) | `MonthCalendarCard` has none of these: a section title outside the card, a one-line summary, narrow weekday headers, the grid (surfaceSecondary under primary at opacity 0/.25/.45/.7/1, white numbers from level 3, future cells transparent), the peak caption, the hint. Draw the component, not the look test. The gate transpiles the app's own `monthHeatmap.ts` and compares every cell. |
+| The brief said "tap a day → that day's expenses"; the app does not do that in one tap | `openDayDrillDown` opens Explore Data at MONTH level narrowed to the day: one weekly bar ("Week 2", an untranslated server label) under the title "Wydatki: " with an EMPTY month (app bug: the breadcrumb's month id is undefined). The list is two more taps away (bar → week, Saturday bar → day). Show all three taps, switch the screen one 8th after each, and report the deviation. |
+| A small hot object (the wallet) read orange, not white-hot | Lens blur + the quarter-res bloom mix + vignette pull a small object's peak down ~0.1. Give the hero object a core ABOVE the white point (heat + 0.03, clamped) and a contrast stretch on the field (×1.07 + 0.015), not a hotter whole scene. |
+| The warm "after" palette made every warm thing the same orange (people, radiator, dog) | A brand palette that only runs brown→orange compresses the 0.4–0.75 band where all the bodies live. Give its cold end plum/aubergine (keeps the night) and spread 0.4→0.82 over deep red → orange → light peach. |
+| Yoka read as a fox / a loaf, not a schnauzer | In LWIR fur is cool and thin skin warm: draw a PROFILE with a flat skull, a long straight muzzle, a jutting brow visor (cool), a squared beard block hanging onto the paws (cool, strands), a folded V ear tipping forward (warm), a cold black nose. Keep the whole head inside the frame on her beat (the sofa camera had to go to scale 0.95). Still the weakest read at feed size: a front-facing head would read more surely. |
+| The son's reflection in the window looked like an alien in a chef's hat | A cool hair cap drawn ABOVE a warm head ellipse reads as a hat. Draw the hair as a larger cool mass behind the face (rim on top and sides), add warm ears and a neck. LWIR glass is a mirror, so the reflection is legitimately there. |
+| Sync FAIL 168 ms on a lock beep although the readout popped on the cue | The event region was where the readout sat in an earlier camera framing. When a camera key changes, re-aim every sync region in `gen-cues.py` at where the element is NOW. Same check failed a type-on caption that starts at 0 chars on the cue — start it at ≥ 60 % typed. |
+| An EN app string was written from memory ("Tap a bar to drill deeper"; en.ts says "Tap a bar to explore deeper") | The PL gate checks only the PL table. Run `gate.cjs --lang en` BEFORE the EN render, and in a chained pipeline stop on the gate's failure (`&&`), not `;` — the first EN run rendered on past the FAIL. |
+
+## Banknote engraving (from `pod-swiatlo`)
+
+| Symptom | Cause and fix |
+|---|---|
+| Sync FAIL −42 ms on a pop although it appeared exactly on the cue frame | `cues_check.py` takes the video onset as the first frame whose change exceeds 0.5 × the region's MAX change. A 60 %→100 % scale pop makes the NEXT frame the bigger change, so the onset lands one frame late. Anything that must hit a cue appears at FULL size on the cue frame (`s = 1`), with only a short life pop (≤ 0.05) or a wash after it. A progressive reveal (rosette, line glow) must finish ≥ one 8th before the cue, or the cue sees a ramp instead of a hit. |
+| Sync FAIL 100–200 ms on the value / lens / sweep cues | The region was aimed at an earlier layout, or something else moved inside it before the cue (the UV sweep started at the cue but entered the region a frame early). Re-aim every region at where the element is NOW, start a sweep outside its own region, and nothing in a region may move before its cue. |
+| The look test's "Rozpoznano z: paragon / wyciąg / push" chips and a green check were invented | The expense detail shows "Zapłacono: Karta · •1234" (one line, NO line at all when the method is unset) plus the source badge (Skan paragonu / Zaimportowano / Autozapis). Each source fills its OWN expense at creation — there is no "recognised from" UI. The card label is `•1234` (`cardLabelFromText`), not `•••• 1234`; BLIK infers as transfer. The gate transpiles `payment-method-text.ts` and runs it on every printed receipt/statement/push text. |
+| The brief wanted the user to fix the method on a saved expense | The method cannot be edited after saving (known gap). Put the "picks it himself" gag on the receipt confirm card BEFORE saving; never show the app guessing on a faded receipt — no chip selected until the finger taps. "Nie podano" exists only as the Analytics bucket. |
+| Yoka as a watermark read as a white cartoon sticker | A watermark is a tone, not a drawing: engrave her from a soft grey source at alpha 0.55 (0.28 under UV) in the paper's own cream-light, never white fill with an outline. |
+| Michał's raised arm read as a flat paper strip, then as disconnected boxes | Draw the sleeve as ONE stroked path (outline 104 / cloth 96 / light 60) from shoulder to cuff, then cuff, forearm, hand and a thumb sprite on top. Separate rectangles per segment never join at feed size. |
+| UV shots were too pale and the fibres looked like confetti | Grade with a lavender MULTIPLY (#5E44B8) plus a 0.32 screen gradient, then add fluorescence as `lighter` layers; fibres short, thin and sparse (≈330) with a small bloom. Exclude the phone screen from the grade with an evenodd clip. |
+| The faded receipt vanished under UV | A blank paper on a violet field has no edge. Give it a drop shadow and a faint bluish own glow — it must read as "a receipt with nothing on it", not as nothing. |
+| Microtext rendered as reversed gibberish | Canvas text on a path was drawn with a negative scale. Draw microprint with plain `fillText` along rows (Arial, small), never mirrored; keep must-read microprint large enough for the jeweller's loupe shot. |
+| Fibres and the grade painted over the phone's black OFF screen | The clip hole must exist whenever the phone exists (`ph`), not only when it is on. |
+| The burin disappeared behind the medallion and the "?" stamp was small and pale | Z-order the tool above the vignette layer; a stamped glyph is a payoff — orange, bold, ≥ 1.5× the line height. |
+
+## Assembly manual (from instrukcja-obslugi)
+
+- **A switched-off phone must not be a black slab.** In a print-look film an off screen drawn as real-colour black
+  (#121416) became the darkest, biggest object in every frame below the live phone. Draw an off screen as PRINT: the
+  phone body's ink outline plus two gloss strokes on the K plate, and only paint real colour while the screen is live.
+- **A tap hand anchored to one camera leaks into the next shot.** The hand's exit (`c + 0.55 s`) ran past the cut to
+  the next panel, where the same page coordinates map elsewhere, so a giant sleeve swept across panel 6. Clamp each
+  hand/lens lifetime to its shot's end (and ≥ 0.25 s before the next cue in its region).
+- **`clear()` exact-on-cue tolerance.** `e8(k)` is rounded to 6 decimals, the cue table to 4: `abs(d) < 1e-6` never
+  matched, so a chord change exactly ON a cue was rejected as "not clear". Use `1e-3`.
+- **A helper that sets `strokeStyle` poisons the next shape.** `MN.line(..., WHITE)` (the ribbon's white core) left
+  the context stroking white, and the gift's bow and lid vanished (white on white). Reset ink after any white line.
+- **Sync probe on a falling object.** The arm's flight crossed the landing region for 0.3 s before the cue, so the
+  frame before the cue already had ≥ half the window maximum. Aim the probe where ONLY the landing burst appears (the
+  floor dashes beside the impact, clear of the flight path) and drop any post-landing bounce.
+- **Tap feedback must be visible to the probe.** A 6–10 % pressed tint and the show-taps dot gave a 2.0 diff — too
+  faint. Pressed state ≥ 16–22 % alpha, and a press ring on share-sheet targets, gave 12–15.
+- **Cast at feed size needs zoom AND furniture.** At s 1.1 on a 916-px-wide panel the figures were ~170 px tall with
+  an empty top half. s 1.4 plus wall props that carry story (a calendar with 21 days crossed off = "three weeks
+  later", a night window) fixed both.
+- **Caption box top = y − 10.** A caption at y 292 put its label box at 282, outside the 285 feed band; the gate
+  caught it. Captions at y 300; a lens under the caption starts ≥ 520.

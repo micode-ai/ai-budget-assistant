@@ -22,7 +22,10 @@ With two or more accounts, the H12 context hint beside `ReportScopePicker` offer
 
 ## Key concepts
 
-**The screen holds only chips and pickers**; every boundary is resolved by the pure module. Five
+**The route `app/reports.tsx` is a thin shell (ABA-972)**: state, seeding and handlers live in
+`src/hooks/useReports.ts`; the view is `src/components/reports/ReportsView.tsx` (generator section,
+`MonthlyDigestCard`, `RecentReportsList`), layout-agnostic so a desktop twin reuses it with the same
+hook. **The screen holds only chips and pickers**; every boundary is resolved by the pure module. Five
 modes: the presets, `specificMonth` (a 24-month picker) and `custom` (an arbitrary pair).
 
 **Month presets follow the financial month (ABA-783).** The pure functions take the account's
@@ -36,8 +39,8 @@ over (the 1st, or the anchor day), for the period that ended yesterday against t
 
 **Report generation in all three formats is FREE**, as is backup export/restore. The only paid part
 is scheduled e-mail delivery: the weekly summary is `business`, the monthly digest e-mail `pro`+.
-The in-app digest card is free. The orphaned `tierBadge` styles on the reports screen are dead
-leftovers of an abandoned gate — do not wire them up.
+The in-app digest card is free. The old `tierBadge` styles were dead leftovers of an abandoned gate
+and were removed in ABA-972 — do not reintroduce a gate.
 
 **The report is computed in the CALLER's display currency**, taken from `req.user.currencyCode`,
 never inferred from a row.
@@ -128,3 +131,5 @@ ABA-412 (the file-export platform split) · ABA-413 (report currency and PDF row
 ABA-955 (scheduler crons paginated, deduplicated, tested).
 
 The consolidated (all accounts / group) report is on [all-accounts-analytics](all-accounts-analytics.md).
+
+ABA-972 (route split into `useReports` + `components/reports/*`).
