@@ -6,10 +6,9 @@ area you are working in, then the feature page.
 Design and conventions: [`docs/superpowers/specs/2026-09-22-llm-wiki-design.md`](../superpowers/specs/2026-09-22-llm-wiki-design.md).
 Ingest ritual: the `finish-aba-task` skill. Journal: [`log.md`](log.md).
 
-> **Migration in progress.** `CLAUDE.md` is being drained into this wiki one feature per task
-> (design decision 2). A subject with no page here is still described in `CLAUDE.md` — that file
-> remains authoritative for anything not yet listed below. A migrated subject leaves behind only a
-> pointer, so it is never described in two places.
+> **Migration finished (2026-12-17).** Every feature once described in `CLAUDE.md` has a page here,
+> and `CLAUDE.md` keeps only rules that bite outside a single feature. A feature's invariants live
+> on its page alone — never copied back into `CLAUDE.md`.
 
 ## How to read a page
 

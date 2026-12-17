@@ -68,10 +68,10 @@ if you have not this session. Then:
 1. **Find the page.** Start at `docs/wiki/index.md` → the hub for the area → the feature page.
 2. **No page yet?** Create one at `docs/wiki/features/<slug>.md` using the template below, and add
    it to `index.md` under its hub.
-3. **Still described in `CLAUDE.md`?** Move that bullet's content onto the page and leave a short
-   pointer in its place — two or three sentences naming the page and carrying only the invariants
-   worth seeing without opening it. This is how the migration progresses: one feature per task, by
-   whoever touches it.
+3. **Feature rules stay on the page.** Do not copy a feature's invariants back into `CLAUDE.md` as a
+   pointer: "carried here" pointers once grew it back to 12k words loaded into every session. If a
+   rule genuinely bites outside its feature (any new endpoint, any new `Expense` column, any screen),
+   add it to `CLAUDE.md`'s Key Patterns in one line — see step 4.
 4. **Add one line to `docs/wiki/log.md` at the END of its `## Ingests` section** (just above
    `## Queries`), shaped `- YYYY-MM-DD · [ABA-N](issue url) — …`: date, ABA link, what was learned,
    pages touched. One line. The detail belongs on the page, the reasoning in the issue. Never append
@@ -140,7 +140,7 @@ Do NOT append a new feature description to it — that is what the wiki is for.
 - Appending a new feature's description to `CLAUDE.md` instead of creating a wiki page.
 - Creating the wiki page but forgetting to link it from `index.md` — an orphan page is a page
   nobody finds.
-- Leaving the old `CLAUDE.md` bullet in place alongside the new page, so the same subject is
-  described twice and the two drift apart.
+- Copying a feature's invariants into `CLAUDE.md` "so they are seen" — the same subject is then
+  described twice, the two drift apart, and every session pays for it.
 - Editing only `en` user docs and leaving the other 8 locales stale.
 - Quoting a real user's merchant, category or amount as evidence.

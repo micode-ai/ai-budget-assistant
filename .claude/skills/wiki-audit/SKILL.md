@@ -43,8 +43,8 @@ each page: which other page would a reader have to find on their own? Pages that
 (an id resolution, a shared util, a duplicated pure function) should name each other.
 
 **Data gaps.** A subject with no page at all. Compare `docs/wiki/index.md` against what the repo
-actually contains, and against what is still described in `CLAUDE.md` — everything left there is a
-gap by definition.
+actually contains. Also flag any feature-specific rule that has crept back into `CLAUDE.md` — it
+belongs on the feature's page.
 
 ## Fixing
 
