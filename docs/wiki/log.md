@@ -550,6 +550,7 @@ Newest last within each section.
 - 2026-12-17 · [ABA-973](https://github.com/micode-ai/ai-budget-assistant/issues/1014) — import preview route split into `useImportPreview` + `components/import/ImportPreview*` + `features/import/previewSelection.ts`; page `features/bank-statement-import.md`.
 - 2026-12-17 · [ABA-974](https://github.com/micode-ai/ai-budget-assistant/issues/1015) — `ExpensesMobile.tsx` split from 1110 lines into a thin composition plus `expenses/mobile/` pieces and `useExpensesMobile`; piece map added to `features/desktop-transactions-screen.md`.
 - 2026-12-17 · [ABA-975](https://github.com/micode-ai/ai-budget-assistant/issues/1016) — desktop `TransactionTable.tsx` split from 961 lines into a ~270-line composer plus `transactionTable/` (header, row, `useTransactionSelection`, controls, styles); behaviour unchanged. Pages: none (no desktop-table page yet).
+- 2026-12-17 · [ABA-976](https://github.com/micode-ai/ai-budget-assistant/issues/1017) — settings form constants moved to `constants.ts` beside ProfileSettings/CategoriesSettings; hooks and ExpenseCreateForm split still open (tech-debt `settings-forms-single-function-components`).
 
 ## Queries
 
