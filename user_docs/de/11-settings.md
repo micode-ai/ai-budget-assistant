@@ -78,6 +78,8 @@ Wahle dein Design:
 
 **Textgröße** — macht den gesamten Text in der App größer: Wähle unter Darstellung Standard, Groß oder Extra groß. Eine Beispielzeile zeigt das Ergebnis sofort. Die Einstellung gilt nur auf diesem Gerät (sie wird nicht synchronisiert) und wächst zusammen mit der Schriftgröße deines Telefons nie über das hinaus, was auf den Bildschirm passt.
 
+**Haptisches Feedback** — ein leichtes Antippen beim Speichern, Löschen oder Überschreiten eines Budgets. Unter Darstellung ein- oder ausschaltbar, gilt nur auf diesem Gerät (Handy und Tablet, nicht im Web).
+
 ## KI-Einstellungen
 
 ### KI-Antwortstil

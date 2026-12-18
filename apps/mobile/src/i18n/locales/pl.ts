@@ -1130,6 +1130,8 @@ export default {
     textSizeHint: 'Dotyczy całej aplikacji, tylko na tym urządzeniu.',
     textSizePreviewName: 'Zakupy spożywcze',
     textSizePreviewMeta: 'Dziś, karta',
+    hapticFeedback: 'Wibracje przy akcjach',
+    hapticFeedbackHint: 'Lekkie stuknięcie przy zapisie, usunięciu lub przekroczeniu limitu budżetu. Tylko na tym urządzeniu.',
     customColor: 'Własny',
     pickColor: 'Wybierz kolor',
     applyColor: 'Zastosuj',

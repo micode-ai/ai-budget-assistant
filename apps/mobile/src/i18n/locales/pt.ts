@@ -1116,6 +1116,8 @@ export default {
     textSizeHint: 'Aplica-se a toda a app, apenas neste dispositivo.',
     textSizePreviewName: 'Mercearia',
     textSizePreviewMeta: 'Hoje, cartão',
+    hapticFeedback: 'Resposta háptica',
+    hapticFeedbackHint: 'Um toque leve ao guardar, eliminar ou ultrapassar um limite de orçamento. Apenas neste dispositivo.',
     customColor: 'Personalizada',
     pickColor: 'Escolher uma cor',
     applyColor: 'Aplicar',

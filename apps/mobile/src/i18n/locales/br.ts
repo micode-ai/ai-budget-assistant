@@ -1116,6 +1116,8 @@ export default {
     textSizeHint: 'Vale para todo o app, apenas neste aparelho.',
     textSizePreviewName: 'Mercado',
     textSizePreviewMeta: 'Hoje, cartão',
+    hapticFeedback: 'Resposta tátil',
+    hapticFeedbackHint: 'Um toque leve ao salvar, excluir ou ultrapassar um limite de orçamento. Apenas neste aparelho.',
     customColor: 'Personalizada',
     pickColor: 'Escolher uma cor',
     applyColor: 'Aplicar',

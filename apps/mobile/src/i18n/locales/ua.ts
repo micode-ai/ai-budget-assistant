@@ -1130,6 +1130,8 @@ export default {
     textSizeHint: 'Діє в усьому застосунку, лише на цьому пристрої.',
     textSizePreviewName: 'Продукти',
     textSizePreviewMeta: 'Сьогодні, картка',
+    hapticFeedback: 'Тактильний відгук',
+    hapticFeedbackHint: 'Легка вібрація під час збереження, видалення чи перевищення ліміту бюджету. Лише на цьому пристрої.',
     customColor: 'Власний',
     pickColor: 'Виберіть колір',
     applyColor: 'Застосувати',

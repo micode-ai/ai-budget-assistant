@@ -78,6 +78,8 @@ Choisissez votre theme :
 
 **Taille du texte** — agrandit tout le texte de l'app : choisis Par défaut, Grand ou Très grand dans Apparence. Une ligne d'exemple montre le résultat tout de suite. Le réglage ne vaut que sur cet appareil (il n'est pas synchronisé) et, combiné à la taille de police de ton téléphone, ne dépasse jamais ce qui tient à l'écran.
 
+**Retour haptique** — une légère vibration à l'enregistrement, à la suppression ou au dépassement d'un budget. À activer ou désactiver dans Apparence, sur cet appareil uniquement (mobile et tablette, pas le web).
+
 ## Preferences IA
 
 ### Style de reponse de l'IA

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, Switch, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useThemeStore } from '@/stores/themeStore';
@@ -9,6 +9,8 @@ import { SUPPORTED_LANGUAGES, changeLanguage } from '@/i18n';
 import { DEFAULT_ACCENT, PRESET_ACCENTS } from '@/theme/presetAccents';
 import { ColorPicker } from '@/components/ColorPicker';
 import { SheetDialog } from '@/components/SheetDialog';
+import { useHapticsStore } from '@/stores/hapticsStore';
+import { haptics } from '@/utils/haptics';
 import { useTextSizeStore } from '@/stores/textSizeStore';
 import { TEXT_SIZE_LEVELS, type TextSizeLevel } from '@/theme/textScale';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
@@ -49,6 +51,7 @@ export function AppearanceSettings() {
   const styles = useStyles(createStyles);
   const { mode, setMode, accent, customAccent, setAccent, setCustomAccent } = useThemeStore();
   const { level: textLevel, setLevel: setTextLevel } = useTextSizeStore();
+  const { enabled: hapticsOn, setEnabled: setHapticsOn } = useHapticsStore();
   const [pickerOpen, setPickerOpen] = React.useState(false);
   const activeAccent = accent ?? DEFAULT_ACCENT;
   const isCustom = accent !== null && !PRESET_ACCENTS.includes(accent);
@@ -127,6 +130,24 @@ export function AppearanceSettings() {
         <Text style={styles.textPreviewAmount}>-24,50 €</Text>
       </View>
       <Text style={styles.textPreviewHint}>{t('settings.textSizeHint')}</Text>
+
+      {/* Haptic feedback: native only, there is nothing to vibrate on web */}
+      {Platform.OS !== 'web' && (
+        <>
+          <View style={styles.hapticRow}>
+            <Text style={styles.hapticLabel}>{t('settings.hapticFeedback')}</Text>
+            <Switch
+              value={hapticsOn}
+              onValueChange={(v) => {
+                setHapticsOn(v);
+                if (v) haptics.selection();
+              }}
+              accessibilityLabel={t('settings.hapticFeedback')}
+            />
+          </View>
+          <Text style={styles.textPreviewHint}>{t('settings.hapticFeedbackHint')}</Text>
+        </>
+      )}
 
       {/* Accent */}
       <Text style={styles.sectionTitle}>{t('settings.accentColor')}</Text>
@@ -208,6 +229,8 @@ const createStyles = (theme: Theme) => ({
   textPreviewMeta: { ...theme.textStyles.caption, color: theme.colors.textSecondary },
   textPreviewAmount: { ...theme.textStyles.bodyLargeSemiBold, color: theme.colors.textPrimary, marginTop: theme.spacing[1] },
   textPreviewHint: { ...theme.textStyles.caption, color: theme.colors.textSecondary, marginTop: theme.spacing[2] },
+  hapticRow: { flexDirection: 'row' as const, alignItems: 'center' as const, justifyContent: 'space-between' as const, marginTop: theme.spacing[4] },
+  hapticLabel: { ...theme.textStyles.bodyLargeSemiBold, color: theme.colors.textPrimary, flex: 1, marginRight: theme.spacing[3] },
   scrollView: {
     flex: 1,
   },

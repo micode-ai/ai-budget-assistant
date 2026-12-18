@@ -9,6 +9,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useHomeEquivalent } from '@/hooks/useHomeEquivalent';
+import { haptics } from '@/utils/haptics';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { getTagsForExpense } from '@/db/tagRepository';
 import { buildRepeatExpenseData, canRepeatExpense } from '@/features/expenses/repeatExpense';
@@ -152,6 +153,7 @@ export default function ExpenseDetailScreen() {
         style: 'destructive',
         onPress: () => {
           deleteExpense(expense.id);
+          haptics.warning();
           router.back();
         },
       },

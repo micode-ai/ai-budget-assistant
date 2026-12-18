@@ -1118,6 +1118,8 @@ export default {
     textSizeHint: 'Geldt voor de hele app, alleen op dit apparaat.',
     textSizePreviewName: 'Boodschappen',
     textSizePreviewMeta: 'Vandaag, kaart',
+    hapticFeedback: 'Haptische feedback',
+    hapticFeedbackHint: 'Een lichte tik bij opslaan, verwijderen of het overschrijden van een budgetlimiet. Alleen op dit apparaat.',
     customColor: 'Aangepast',
     pickColor: 'Kies een kleur',
     applyColor: 'Toepassen',

@@ -27,6 +27,7 @@ import { getIntlLocale } from '@/i18n';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { CategoryPickerField } from '@/components/categories/CategoryPickerField';
 import { DatePicker } from '@/components/DatePicker';
+import { haptics } from '@/utils/haptics';
 import { trackAction } from '@/services/telemetry';
 import { fontFamilies } from '@/theme/typography';
 
@@ -130,6 +131,7 @@ export function IncomeCreateForm({ initial, onDone, onOpenVoice, onOpenReceipt }
         debtDueDate: isDebt && debtDueDate ? debtDueDate : undefined,
         relatedDebtExpenseId: isDebtRepayment ? initial?.relatedDebtExpenseId : undefined,
       });
+      haptics.success();
       // Context hint H3: decided now from what the device holds; never awaited, never throws.
       queuePostSaveHints({ kind: 'income', accountId: created.accountId, id: created.id, categoryId: created.categoryId }, hintsBefore);
 

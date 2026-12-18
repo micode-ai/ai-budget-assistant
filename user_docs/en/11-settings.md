@@ -91,6 +91,8 @@ Choose your theme:
 
 **Text size** — make all text in the app bigger: choose Default, Large or Extra large under Appearance. A sample row shows the result right away. The setting applies on this device only (it is not synced), and together with your phone's own font size it never grows past a size where screens stop fitting.
 
+**Haptic feedback** — a light tap when you save, delete, or cross a budget limit. Turn it on or off under Appearance; it applies on this device only (phones and tablets, not the web).
+
 ## AI Preferences
 
 ### AI Response Style

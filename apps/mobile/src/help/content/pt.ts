@@ -2277,6 +2277,8 @@ Escolha o tema:
 
 **Tamanho do texto** — aumenta todo o texto da app: escolhe Predefinido, Grande ou Extra grande em Aparência. Uma linha de exemplo mostra logo o resultado. A definição aplica-se apenas neste dispositivo (não é sincronizada) e, juntamente com o tamanho de letra do telemóvel, nunca cresce além do que cabe no ecrã.
 
+**Resposta háptica** — um toque leve ao guardar, eliminar ou ultrapassar um limite de orçamento. Ative ou desative em Aparência; aplica-se apenas neste dispositivo (telemóvel e tablet, não na web).
+
 ## Preferências de IA
 
 ### Estilo de resposta da IA

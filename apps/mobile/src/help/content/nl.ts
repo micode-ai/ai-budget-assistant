@@ -2261,6 +2261,8 @@ Kies je thema:
 
 **Tekstgrootte** — maakt alle tekst in de app groter: kies Standaard, Groot of Extra groot onder Weergave. Een voorbeeldrij toont meteen het resultaat. De instelling geldt alleen op dit apparaat (ze wordt niet gesynchroniseerd) en groeit samen met de lettergrootte van je telefoon nooit verder dan wat op het scherm past.
 
+**Haptische feedback** — een lichte tik bij opslaan, verwijderen of het overschrijden van een budgetlimiet. Aan of uit te zetten onder Uiterlijk, alleen op dit apparaat (telefoon en tablet, niet web).
+
 ## AI-voorkeuren
 
 ### AI-antwoordstijl

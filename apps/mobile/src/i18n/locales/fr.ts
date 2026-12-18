@@ -1118,6 +1118,8 @@ export default {
     textSizeHint: 'S\'applique à toute l\'app, sur cet appareil uniquement.',
     textSizePreviewName: 'Courses',
     textSizePreviewMeta: 'Aujourd\'hui, carte',
+    hapticFeedback: 'Retour haptique',
+    hapticFeedbackHint: 'Une légère vibration à l\'enregistrement, à la suppression ou au dépassement d\'un budget. Sur cet appareil uniquement.',
     customColor: 'Personnalisée',
     pickColor: 'Choisir une couleur',
     applyColor: 'Appliquer',

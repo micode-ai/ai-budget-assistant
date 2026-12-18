@@ -1128,6 +1128,8 @@ export default {
     textSizeHint: 'Дзейнічае ва ўсёй праграме, толькі на гэтай прыладзе.',
     textSizePreviewName: 'Прадукты',
     textSizePreviewMeta: 'Сёння, картка',
+    hapticFeedback: 'Тактыльны водгук',
+    hapticFeedbackHint: 'Лёгкая вібрацыя пры захаванні, выдаленні або перавышэнні ліміту бюджэту. Толькі на гэтай прыладзе.',
     customColor: 'Свой',
     pickColor: 'Выберыце колер',
     applyColor: 'Ужыць',

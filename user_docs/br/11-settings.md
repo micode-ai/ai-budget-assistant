@@ -91,6 +91,8 @@ Escolha o tema:
 
 **Tamanho do texto** — aumenta todo o texto do app: escolha Padrão, Grande ou Extra grande em Aparência. Uma linha de exemplo mostra o resultado na hora. A configuração vale apenas neste aparelho (não é sincronizada) e, junto com o tamanho de fonte do celular, nunca cresce além do que cabe na tela.
 
+**Resposta tátil** — um toque leve ao salvar, excluir ou ultrapassar um limite de orçamento. Ative ou desative em Aparência; vale apenas neste aparelho (celular e tablet, não na web).
+
 ## Preferências de IA
 
 ### Estilo de resposta da IA

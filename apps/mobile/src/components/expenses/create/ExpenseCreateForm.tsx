@@ -50,6 +50,7 @@ import { useExpenseChildSelection } from '@/hooks/useExpenseChildSelection';
 import { ChildAttributionField } from '@/components/children/ChildAttributionField';
 import { attributeNewExpense } from '@/features/children/attributeNewExpense';
 import { insertSplit } from '@/db/splitRepository';
+import { snapshotOverBudget, hapticsAfterSave } from '@/utils/haptics';
 import { SUPPORTED_CURRENCIES, generateUUID, formatDate } from '@budget/shared-utils';
 import type { Currency, ExpenseCategorySplit, ShareType } from '@budget/shared-types';
 import { getIntlLocale } from '@/i18n';
@@ -319,6 +320,7 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
 
       // The hints answer as it stands BEFORE this write (H3/H5 must never decide from a later one).
       const hintsBefore = snapshotHintsAnswer();
+      const overBudgetBefore = snapshotOverBudget();
       const newExpense = await addExpense({
         userId: user?.id || '',
         amount: numericAmount,
@@ -345,6 +347,7 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
         ...(isTripAccount ? { splitType, shares } : {}),
         location: gpsLocationRef.current ?? undefined,
       });
+      hapticsAfterSave(overBudgetBefore);
       // Context hints H3/H5: decided now from what the device holds; never awaited, never throws.
       queuePostSaveHints({ kind: 'expense', accountId: newExpense.accountId, id: newExpense.id, merchant: newExpense.merchant, categoryId: newExpense.categoryId }, hintsBefore);
 

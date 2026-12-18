@@ -1118,6 +1118,8 @@ export default {
     textSizeHint: 'Gilt für die ganze App, nur auf diesem Gerät.',
     textSizePreviewName: 'Lebensmittel',
     textSizePreviewMeta: 'Heute, Karte',
+    hapticFeedback: 'Haptisches Feedback',
+    hapticFeedbackHint: 'Ein leichtes Antippen beim Speichern, Löschen oder Überschreiten eines Budgets. Nur auf diesem Gerät.',
     customColor: 'Eigene',
     pickColor: 'Farbe wählen',
     applyColor: 'Übernehmen',

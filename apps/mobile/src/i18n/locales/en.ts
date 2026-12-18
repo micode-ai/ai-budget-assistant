@@ -1122,6 +1122,8 @@ export default {
     textSizeHint: 'Applies to the whole app on this device only.',
     textSizePreviewName: 'Groceries',
     textSizePreviewMeta: 'Today, Card',
+    hapticFeedback: 'Haptic feedback',
+    hapticFeedbackHint: 'A light tap when you save, delete, or cross a budget limit. This device only.',
     customColor: 'Custom',
     pickColor: 'Pick a color',
     applyColor: 'Apply',

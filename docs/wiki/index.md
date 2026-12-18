@@ -199,6 +199,7 @@ the section you came for — it states what must not break and why. A missing se
 - [shared-ui-primitives](features/shared-ui-primitives.md) — the shared Button, EmptyState and Skeleton,
   contrast-tested; adopt them where a task touches a screen
 - [text-size-setting](features/text-size-setting.md) — in-app Text size multiplier applied in Text.render, device-local, capped 1.4× with OS scale
+- [haptic-feedback](features/haptic-feedback.md) — wrapper + device-local toggle for save/delete/budget-cross taps
 - [typography](features/typography.md) — every text style in Montserrat: a weight is a family, never
   a `fontWeight`, and the guard that fails on a size without a family
 

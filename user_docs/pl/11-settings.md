@@ -78,6 +78,8 @@ Wybierz motyw:
 
 **Rozmiar tekstu** — powiększa cały tekst w aplikacji: wybierz Domyślny, Duży lub Bardzo duży w sekcji Wygląd. Przykładowy wiersz od razu pokazuje efekt. Ustawienie działa tylko na tym urządzeniu (nie jest synchronizowane), a razem z rozmiarem czcionki telefonu nigdy nie urośnie ponad to, co mieści się na ekranie.
 
+**Wibracje przy akcjach** — lekkie stuknięcie przy zapisie, usunięciu lub przekroczeniu limitu budżetu. Włączysz lub wyłączysz je w Wyglądzie; działa tylko na tym urządzeniu (telefon i tablet, nie w przeglądarce).
+
 ## Preferencje AI
 
 ### Styl odpowiedzi AI

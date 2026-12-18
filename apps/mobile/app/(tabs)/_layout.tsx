@@ -2,7 +2,7 @@ import { Tabs, Redirect, router } from 'expo-router';
 import { TouchableOpacity, Text, Image, StyleSheet, View, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import * as Haptics from 'expo-haptics';
+import { haptics } from '@/utils/haptics';
 import { useAuthStore } from '@/stores/authStore';
 import { useTranslation } from 'react-i18next';
 import { AccountSwitcher, CurrencyPill } from '@/components/AccountSwitcher';
@@ -149,9 +149,7 @@ export default function TabLayout() {
       <Tabs
       screenListeners={{
         tabPress: () => {
-          if (Platform.OS !== 'web') {
-            Haptics.selectionAsync().catch(() => {});
-          }
+          haptics.selection();
         },
       }}
       screenOptions={{

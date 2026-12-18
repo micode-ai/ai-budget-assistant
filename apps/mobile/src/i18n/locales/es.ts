@@ -1118,6 +1118,8 @@ export default {
     textSizeHint: 'Se aplica a toda la app, solo en este dispositivo.',
     textSizePreviewName: 'Comestibles',
     textSizePreviewMeta: 'Hoy, tarjeta',
+    hapticFeedback: 'Respuesta háptica',
+    hapticFeedbackHint: 'Una vibración suave al guardar, eliminar o superar un límite de presupuesto. Solo en este dispositivo.',
     customColor: 'Personalizado',
     pickColor: 'Elegir un color',
     applyColor: 'Aplicar',
