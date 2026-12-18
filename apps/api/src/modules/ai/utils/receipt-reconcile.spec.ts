@@ -93,6 +93,20 @@ describe('betterRead', () => {
 describe('isDiscountAlreadyInLines', () => {
   const TOL = RECEIPT_RECONCILE_TOLERANCE_PCT;
 
+  it('detects net lines that also carry their own already-applied discounts (Rossmann "Uwzgl. opust")', () => {
+    // Lines 20 + 26.85 already make the 46.85 total; the model also put the two
+    // 5.00 "Uwzgl. opust" rows on the lines and 10.00 in the receipt discount.
+    const receipt = {
+      items: [
+        { totalPrice: 20, lineDiscount: 5 },
+        { totalPrice: 26.85, lineDiscount: 5 },
+      ],
+      discount: 10,
+      total: 46.85,
+    };
+    expect(isDiscountAlreadyInLines(receipt, TOL)).toBe(true);
+  });
+
   it('detects a discount whose value the line items already have taken off', () => {
     // Sinsay, 2026-08-14: printed lines are 2,09 and 13,99, SUMA PLN 16,08.
     // The model reported the receipt's `Podatek PTU 3,01` — the VAT — as a

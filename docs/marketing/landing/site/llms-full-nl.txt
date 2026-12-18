@@ -3778,6 +3778,8 @@ Houd een transactie in de lijst lang ingedrukt om een snelle-actiemenu te openen
 - **Dupliceren** — maak een nieuwe transactie aan, vooraf ingevuld met dezelfde gegevens
 - **Verwijderen** — verwijder de transactie (met bevestiging)
 
+De kop toont ook het totaalbedrag van de geselecteerde uitgaven in je weergavevaluta (met „≈” als bedragen zijn omgerekend). Tik erop om het te kopiëren. Vorderingen uit gesplitste rekeningen tellen niet mee, zoals in elk uitgaventotaal.
+
 > **Let op:** Dupliceren en Verwijderen zijn alleen beschikbaar voor accounteigenaren en -bewerkers.
 
 ### Bulkacties
@@ -4007,6 +4009,18 @@ Is een bedrag minstens tien keer zo hoog als gebruikelijk in die categorie, dan 
 
 Open een uitgave en tik op **Document toevoegen** in de kaart **Documenten** om een factuur als pdf of een garantiefoto toe te voegen (maximaal 3 bestanden van 5 MB). Tik op een bestand om het te openen of te delen, of op de prullenbak om het te verwijderen. Foto’s worden vóór het uploaden verkleind. Versleutelde uitgaven kunnen geen documenten bevatten.
 
+## Een fooi vastleggen
+
+Als je in een restaurant betaalt, voer de rekening in als bedrag en vul dan het optionele veld **Fooi** in of tik op 5%, 10%, 15% of 20%. Het opgeslagen totaal is de rekening plus de fooi, en de fooi wordt apart bewaard: je ziet hem bij de uitgave en als rij **Fooien** in de analyse.
+
+## Vastleggen hoe je betaalde
+
+Kies onder het bedrag in de rij **Betaald met** **Contant**, **Kaart**, **Overboeking** of **Overig**; bij een kaart kun je de naam typen (bijv. Visa 1234). Tik nogmaals op de keuze om die te wissen. De methode staat bij de uitgave en Analyse toont **Per betaalmethode** zodra minstens één uitgave is gemarkeerd.
+
+**Wordt voor je ingevuld.** Een gescande bon vult **Betaald met** in met wat erop staat (contant, kaart, BLIK) en, als het pinbonnetje een gemaskeerd kaartnummer toont, ook de kaart (bijvoorbeeld •1234); controleer het vóór het opslaan. Een afschriftimport en automatisch vastgelegde bankmeldingen markeren kaartbetalingen als **Kaart** en overboekingen, incasso's en BLIK als **Overboeking**. Geldopnames en alles wat onduidelijk is blijven leeg, en een methode die je zelf koos wordt nooit vervangen.
+
+Staat een transactie in een andere valuta dan uw hoofdvaluta, dan toont een kleine grijze regel onder het bedrag ongeveer wat het in uw hoofdvaluta is (bijv. `≈ 54,10 PLN`), tegen de koers van vandaag. Bij een onbekende koers wordt de regel verborgen; in privacymodus is hij gemaskeerd.
+
 ## Spraakinvoer & Bonnen scannen
 URL: https://ai-budget.pl/help/nl/voice-and-receipt/
 
@@ -4098,6 +4112,15 @@ AI-extractie is niet altijd perfect — een cijfer in de prijs kan wegvallen, ee
 - **Tik op + Product toevoegen** onderaan de lijst om een regel toe te voegen die de scan gemist heeft.
 
 Elk item wordt getoond — er is geen limiet, hoeveel de bon er ook heeft. Elke wijziging werkt de categorieverdeling en de totalen direct bij, zodat wat je opslaat altijd overeenkomt met wat je op het scherm ziet. Het totaalbedrag, de korting en het statiegeld van de bon blijven zoals gescand — alleen de afzonderlijke items zijn bewerkbaar.
+
+### Kortingen op producten
+
+Staat er direct onder een product een korting (bijvoorbeeld „Rabat −2,00” of „Opust”), dan toont het product beide prijzen: wat je betaalde vetgedrukt, met de normale prijs doorgestreept ernaast, en „Korting −2,00” onder de naam. Onder de lijst toont een overzicht het totaal vóór kortingen en alle kortingen samen, inclusief het deel dat voor de hele bon geldt (bijvoorbeeld een coupon).
+
+- Om de korting van een product toe te voegen of te corrigeren, tik je op het product en vul je **Korting** in — op het bevestigingsscherm en later in de uitgavedetails. Die kan niet hoger zijn dan de prijs van het product.
+- Valt de korting al onder de korting van de bon (de scan zette die op de hele bon), dan blijft het totaal gelijk — de korting verhuist alleen naar het product. In de uitgavedetails gaat wat boven de korting van de bon uitkomt ook van het totaal af.
+- Prijsgeschiedenis en je persoonlijke inflatie-index blijven de normale prijs gebruiken, zodat een aanbieding niet op dalende prijzen lijkt.
+- Een bon die is opgeslagen vóór kortingen per product bestonden, toont één prijs. Is de foto bewaard, tik dan onder de bon op **Kortingen per product lezen**: de app leest de bon opnieuw en voegt de kortingen toe aan de bijbehorende producten — verder verandert er niets. In de prijsgeschiedenis van een product is een aankoop met korting gemarkeerd als **In de aanbieding**, met de prijs die je echt betaalde.
 
 ### Categorieverdeling
 
@@ -4506,6 +4529,10 @@ Je kunt ook een hele uitgavencategorie als vast markeren: open **Instellingen �
 
 Zichtbaar terwijl je de huidige periode bekijkt. Het is een schatting van je saldo voor elk van de komende 30 dagen: het saldo van vandaag, plus inkomsten die elke maand binnenkomen, min abonnementsverlengingen en terugkerende uitgaven op hun datum, min een gemiddelde dag aan dagelijkse uitgaven. Zou het saldo onder nul zakken, dan noemt de kaart vanaf welke dag, en de staven onder de lijn laten het zien. **Binnenkort** toont de volgende betalingen en inkomsten. Inleg voor spaardoelen wordt niet afgetrokken en inkomsten die niet maandelijks komen tellen niet mee – zie het als richtlijn, niet als belofte. Geplande aankopen en schulden met een vervaldatum worden ook op hun datum afgetrokken (achterstallige vandaag); geld dat anderen jou schuldig zijn telt niet mee. Wil je de prognose met dat geld zien, zet dan **Geld meetellen dat men jou schuldig is** aan op de kaart: wat nog openstaat, telt dan mee op elke vervaldatum (achterstallige vandaag). Zo telt **Onregelmatig inkomen meetellen** de gemiddelde dag aan niet-maandelijks inkomen (freelance, terugbetalingen) van de afgelopen maanden mee; de schakelaar verschijnt alleen als er zulk inkomen is.
 
+## Wat er is veranderd
+
+In de maandweergave toont de kaart **Wat er is veranderd** de drie categorieën die het meest stegen en de drie die het meest daalden ten opzichte van vorige maand, met het bedrag en het aandeel in de verandering. Zolang de maand loopt, wordt vergeleken met dezelfde dagen van vorige maand.
+
 ## Jaar op jaar
 
 In de maand- en jaarweergave vergelijkt deze kaart de periode met dezelfde periode een jaar eerder: het totaal en de belangrijkste categorieën, elk met wat je toen uitgaf en de verandering. Zolang de periode loopt, worden dezelfde dagen vergeleken: de eerste week van deze maand met de eerste week van dezelfde maand vorig jaar. Meer uitgeven is rood, minder groen; een categorie zonder uitgaven vorig jaar heet **nieuw**. Heeft je account een **Financiële maand**, dan is "dezelfde maand vorig jaar" die financiële maand. De kaart verschijnt zodra er uitgaven zijn in de periode van vorig jaar.
@@ -4678,6 +4705,10 @@ Een terugkerende uitgave werkt anders: de rekening wordt afgevinkt zodra er een 
 
 Het tabblad Analyse toont hoeveel van de uitgaven van deze maand noodzakelijk en hoeveel flexibel is, met een trend over zes maanden. Boodschappen en vaste lasten beginnen als noodzakelijk, entertainment of shoppen als flexibel. Tik op 'Categorieën tonen' en kies een label voor een categorie; een subcategorie volgt de hoofdcategorie. Categorieën zonder label worden apart geteld. Het is een planningshulp, geen oordeel.
 
+## Maandkalender
+
+Op het tabblad Analyse toont een kalender bij het maandbereik elke dag ingekleurd naar uitgaven (vergeleken met je gebruikelijke uitgavendag, zodat één grote aankoop de rest niet verbergt). Tik op een dag om de transacties te zien; in de desktop-webapp toont hoveren het dagtotaal. Geplande uitgaven en gesplitste vorderingen tellen niet mee.
+
 ## AI-chat
 URL: https://ai-budget.pl/help/nl/ai-chat/
 
@@ -4793,6 +4824,8 @@ Je kunt eerdere AI-gesprekken op elk moment doorbladeren en heropenen:
 5. Om opnieuw te beginnen, tik je op de knop **Nieuw gesprek** (linksboven, zichtbaar wanneer een eerder gesprek is geladen)
 
 > Geladen gespreksgeschiedenis wordt na het eerste laden ook lokaal opgeslagen voor offline toegang.
+
+**Zoeken:** typ minstens 2 tekens in het zoekveld bovenaan de geschiedenislijst om berichten in eerdere gesprekken te vinden. Overeenkomsten worden gemarkeerd; tik op een resultaat om dat gesprek te openen. Bij versleutelde accounts wordt alleen op je apparaat gezocht.
 
 ### Een gesprek beheren
 
@@ -4958,6 +4991,14 @@ Passen je woorden in Telegram, WhatsApp en Slack bij meerdere dingen (bijvoorbee
 ## Vastgezette vragen
 
 Houd een van je eigen berichten ingedrukt en kies **Vraag vastzetten**. Vastgezette vragen verschijnen als chips boven het tekstveld (op desktop ook in de gesprekkenlijst). Tik op een chip om opnieuw te vragen met actuele gegevens; houd ingedrukt om los te maken. Je kunt maximaal 8 vragen vastzetten.
+
+## Meerdere uitgaven in één bericht
+
+Typ of zeg meerdere aankopen tegelijk, bijvoorbeeld „koffie 12, bus 4,50, lunch 38”. De assistent toont één kaart met alle regels: vink een regel uit om hem over te slaan of pas een bedrag aan en bevestig één keer. „Ongedaan maken” verwijdert daarna de hele batch. Maximaal 10 uitgaven per bericht.
+
+## Een antwoord beoordelen
+
+Tik op de duim omhoog of omlaag onder een antwoord van de assistent. Na een duim omlaag kun je kiezen wat er misging (verkeerde cijfers, je verkeerd begrepen, verkeerde actie, anders) en een korte opmerking toevoegen. Tik nogmaals op dezelfde duim om je stem in te trekken. Alleen de beoordeling, de reden en de gebruikte tools worden verstuurd, nooit de tekst van je gesprek, en een stem telt niet mee voor je AI-limiet. Op accounts met volledige end-to-end-versleuteling wordt de knop niet getoond.
 
 ## Uitgavenverhaal
 URL: https://ai-budget.pl/help/nl/spending-story/
@@ -5523,6 +5564,12 @@ Je e-mail wordt direct bijgewerkt en er worden nieuwe inlogtokens uitgegeven. Al
 
 > **Opmerking:** De verificatiecode verloopt na 30 minuten. Tik op **Code opnieuw verzenden** om terug te gaan naar Stap 1 en een nieuwe code aan te vragen.
 
+### Uitloggen op alle andere apparaten
+
+Telefoon kwijt, oud toestel verkocht of een gedeelde computer gebruikt? Ga naar **Instellingen → Profiel**, tik op **Uitloggen op alle andere apparaten** en bevestig. Elke andere telefoon, tablet en browser met je account moet opnieuw inloggen; het apparaat dat je nu gebruikt blijft ingelogd.
+
+> **Niet beïnvloed:** gekoppelde apps (intrekken doe je onder Gekoppelde apps) en chatbot-koppelingen (Telegram, WhatsApp, Slack).
+
 ## Weergave & Taal
 
 ### Taal
@@ -5554,6 +5601,10 @@ Kies je thema:
 - **Donker** — gebruik altijd het donkere thema
 
 **Accentkleur** — kies de accentkleur van de app, gebruikt voor knoppen, links en het actieve tabblad. Tik op een voorinstelling, of tik op **Aangepast** om de kleurkiezer te openen en elke kleur te kiezen. Je accentkleur werkt zowel in het lichte als het donkere thema en wordt opgeslagen in je account, zodat hij je volgt op al je apparaten. Tik op de standaardkleur om terug te gaan naar de oorspronkelijke kleur. Zodat tekst op knoppen en links altijd goed leesbaar blijft, kan de app je kleur iets donkerder of lichter weergeven, of er donkere tekst op zetten in plaats van witte — het voorbeeld in de kleurkiezer laat precies zien hoe het eruitziet.
+
+**Tekstgrootte** — maakt alle tekst in de app groter: kies Standaard, Groot of Extra groot onder Weergave. Een voorbeeldrij toont meteen het resultaat. De instelling geldt alleen op dit apparaat (ze wordt niet gesynchroniseerd) en groeit samen met de lettergrootte van je telefoon nooit verder dan wat op het scherm past.
+
+**Haptische feedback** — een lichte tik bij opslaan, verwijderen of het overschrijden van een budgetlimiet. Aan of uit te zetten onder Uiterlijk, alleen op dit apparaat (telefoon en tablet, niet web).
 
 ## AI-voorkeuren
 
@@ -7575,6 +7626,8 @@ De app leert van je correcties. Elke keer dat je de categorie wijzigt van een ui
 
 Stel op het scherm Winkels een maandlimiet in voor één winkel (tik op **+** in de kaart *Maandlimieten per winkel*). Een dunne balk toont de uitgaven van deze maand en je krijgt een melding bij 80% en 100%. Limieten wijzigen je budgetten niet.
 
+- Tik op de pijl **›** bij een winkel (of op de winkelnaam bij een uitgave of in Analyse) om de pagina te openen: totaal uitgegeven, dit jaar, gemiddeld bedrag, bezoeken, eerste en laatste aankoop, grafiek van 12 maanden, categorieregel en maandlimiet, en alle aankopen
+
 ## Tags
 
 Met tags kun je uitgaven labelen met vrije trefwoorden die categorieën overstijgen.
@@ -8283,6 +8336,7 @@ Wil je al vóór de kassa weten wat de boodschappen kosten? Geef artikelen een p
 - Heb je het product al eens gekocht en de bon gescand, dan stelt het prijsvenster de **laatst betaalde prijs** (en waar) voor — tik erop om hem in te vullen. Je kunt hem altijd aanpassen.
 - Bij een aantal hoger dan 1 toont het artikel de prijs, het aantal en het regeltotaal, bijv. *4,99 × 3 = 14,97*.
 - Zodra minstens één artikel een prijs heeft, verschijnt boven de lijst een overzicht: **Nog te kopen** (alleen niet-afgevinkte artikelen — het bedrag daalt terwijl je afvinkt), het totaal van de **hele lijst** en hoeveel artikelen nog geen prijs hebben.
+- Tik onder de samenvatting op **Budget instellen** om een bestedingslimiet voor deze boodschappen in te stellen. De samenvatting toont dan hoeveel van het budget **over** is na de afgevinkte items — oranje als het krap wordt of de hele lijst erover zou gaan, rood zodra je erover zit. Met **Budget wijzigen** pas je het aan; een leeg bedrag verwijdert het. Het budget is privé: mensen met een deellink zien het nooit.
 
 Prijzen zijn in de valuta van je account. Elk accountlid kan ze invullen, en het is gratis in elk abonnement.
 

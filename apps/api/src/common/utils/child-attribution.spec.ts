@@ -50,6 +50,13 @@ describe('childAmounts', () => {
     expect(Math.round(out.reduce((s, r) => s + r.amount, 0) * 100)).toBe(10000);
   });
 
+  it('lines: a line\'s own discount inside the receipt discount is not taken twice (ABA-986)', () => {
+    // Receipt discount 10 = 4 on A's line + 6 basket. Nets 36 + 60 = 96; the 6 is spread.
+    const items = [item({ totalPrice: 40, lineDiscount: 4, childId: 'A' }), item({ totalPrice: 60 })];
+    const out = childAmounts(expense({ discountAmount: 10 }), [], items);
+    expect(out).toEqual([{ childId: 'A', categoryId: 'cat1', amount: 33.75 }]);
+  });
+
   it('lines: sums attributed lines and folds the receipt discount proportionally', () => {
     const items = [item({ totalPrice: 40, childId: 'A' }), item({ totalPrice: 60 })];
     const out = childAmounts(expense({ discountAmount: 10 }), [], items);

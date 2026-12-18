@@ -50,6 +50,23 @@ const fromCents = (cents: number): number => Math.round(cents) / 100;
 const isUsableAmount = (amount: number): boolean => Number.isFinite(amount) && amount > 0;
 
 /**
+ * The part of the receipt discount that belongs to no line (ABA-986).
+ *
+ * `discount` is the receipt's WHOLE discount — per-line ones included, the way
+ * `Expense.discountAmount` and the OCR `discount` are defined — while the lines
+ * are already taken net of their own `lineDiscount`. Subtracting the whole
+ * discount from net lines took every line discount off twice.
+ */
+function basketDiscountCents(
+  items: ReadonlyArray<{ lineDiscount?: number }>,
+  discount: number | null | undefined,
+): number {
+  if (typeof discount !== 'number' || !Number.isFinite(discount) || discount <= 0) return 0;
+  const lineCents = items.reduce((sum, i) => sum + (i.lineDiscount && i.lineDiscount > 0 ? toCents(i.lineDiscount) : 0), 0);
+  return Math.max(0, toCents(discount) - lineCents);
+}
+
+/**
  * Do the receipt's lines add up to its total, within `tolerancePct`? The same
  * gate `buildCategorySplits` applies, exported on its own (ABA-642). Mirrored in
  * `apps/api/src/common/utils/receipt-category-split.ts` — change one, change the
@@ -74,8 +91,7 @@ export function receiptTotalsReconcile(params: {
     const lineDiscountCents = i.lineDiscount ? toCents(i.lineDiscount) : 0;
     return sum + Math.max(0, toCents(i.amount) - lineDiscountCents);
   }, 0);
-  const discountCents =
-    typeof discount === 'number' && Number.isFinite(discount) && discount > 0 ? toCents(discount) : 0;
+  const discountCents = basketDiscountCents(usable, discount);
   const depositCents =
     typeof deposit === 'number' && Number.isFinite(deposit) && deposit > 0 ? toCents(deposit) : 0;
 
@@ -131,6 +147,8 @@ export function buildCategorySplits(params: {
   // feature at the shops whose entire marketing is basket coupons. A shop that
   // prints its discounts per line is unaffected: those are already folded into
   // the line prices, and `discount` is then 0.
+  // Lines here are gross (this copy does not net per-line discounts), so the
+  // WHOLE discount comes off them. See basketDiscountCents for the netted form.
   const discountCents =
     typeof discount === 'number' && Number.isFinite(discount) && discount > 0 ? toCents(discount) : 0;
 

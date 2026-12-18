@@ -4986,6 +4986,8 @@ Przytrzymaj dowolna transakcje na liscie, aby otworzyc menu szybkich akcji:
 - **Duplikuj** — utworz nowa transakcje z tymi samymi danymi
 - **Usun** — usun transakcje (z potwierdzeniem)
 
+Nagłówek pokazuje też łączną kwotę zaznaczonych wydatków w walucie wyświetlania (z „≈”, gdy część kwot przeliczono). Dotknij, aby skopiować. Należności z podziału rachunku nie są wliczane, jak w każdej sumie wydatków.
+
 > **Uwaga:** Duplikowanie i usuwanie sa dostepne tylko dla wlascicieli i edytorow konta.
 
 ### Akcje zbiorcze
@@ -5215,6 +5217,18 @@ Jeśli kwota jest co najmniej dziesięciokrotnie wyższa niż zwykle w danej kat
 
 Otwórz wydatek i dotknij **Dodaj dokument** w karcie **Dokumenty**, aby dołączyć fakturę w PDF lub zdjęcie gwarancji (do 3 plików, po 5 MB). Dotknij pliku, aby go otworzyć lub udostępnić, albo kosza, aby go usunąć. Zdjęcia są zmniejszane przed wysłaniem. Zaszyfrowane wydatki nie przyjmują dokumentów.
 
+## Zapisywanie napiwku
+
+Płacąc w restauracji, wpisz rachunek jako kwotę, a następnie wypełnij opcjonalne pole **Napiwek** albo dotknij 5%, 10%, 15% lub 20%. Zapisana suma to rachunek plus napiwek, a sam napiwek jest zapisywany osobno: widać go przy wydatku oraz w wierszu **Napiwki** w analityce.
+
+## Sposób płatności
+
+Pod kwotą wybierz **Gotówka**, **Karta**, **Przelew** lub **Inne** w wierszu **Zapłacono**; dla karty możesz wpisać jej nazwę (np. Visa 1234). Ponowne dotknięcie czipa czyści wybór. Sposób widać przy wydatku, a w Analityce pojawia się wiersz **Wg sposobu płatności**, gdy oznaczono choć jeden wydatek.
+
+**Uzupełnia się samo.** Zeskanowany paragon wypełnia **Zapłacono** tym, co na nim wydrukowano (gotówka, karta, BLIK), a gdy wydruk z terminala pokazuje zamaskowany numer karty — także kartę (np. •1234); sprawdź przed zapisaniem. Import wyciągu i automatycznie przechwycone powiadomienia banku oznaczają płatności kartą jako **Karta**, a przelewy i BLIK jako **Przelew**. Wypłaty z bankomatu i wszystko niejasne zostają puste, a sposobu wybranego przez Ciebie nic nie nadpisuje.
+
+Jeśli transakcja jest w innej walucie niż Twoja główna, mała szara linia pod kwotą pokazuje w przybliżeniu jej wartość w walucie głównej (np. `≈ 54,10 PLN`) po dzisiejszym kursie. Gdy kurs jest nieznany, linia jest ukryta, a w trybie prywatności zamaskowana.
+
 ## Wprowadzanie glosowe i skanowanie paragonow
 URL: https://ai-budget.pl/help/pl/voice-and-receipt/
 
@@ -5306,6 +5320,15 @@ Ekstrakcja AI nie zawsze jest idealna — cyfra w cenie moze zostac pominieta, r
 - **Stuknij + Dodaj pozycje** na dole listy, aby dodac pozycje pominieta przez skan.
 
 Wyswietlane sa wszystkie pozycje — bez limitu, niezaleznie od tego, ile ich jest na paragonie. Kazda zmiana natychmiast aktualizuje podzial na kategorie i sumy, wiec to, co zapisujesz, zawsze odpowiada temu, co widac na ekranie. Laczna kwota, rabat i kaucja z paragonu pozostaja takie, jak zeskanowano — edytowac mozna tylko poszczegolne pozycje.
+
+### Rabaty na pozycjach
+
+Gdy rabat jest wydrukowany tuż pod produktem (np. „Rabat −2,00” albo „Opust”), pozycja pokazuje obie ceny: zapłaconą pogrubioną, a obok przekreśloną cenę regularną, a pod nazwą „Rabat −2,00”. Pod listą podsumowanie pokazuje sumę przed rabatami i wszystkie rabaty razem, w tym część dotyczącą całego paragonu (np. kupon).
+
+- Aby dodać lub poprawić rabat pozycji, dotknij jej i wypełnij pole **Rabat** — na ekranie potwierdzenia i później w szczegółach wydatku. Nie może być większy niż cena pozycji.
+- Jeśli rabat paragonu już go obejmuje (skan przypisał go do całego paragonu), suma się nie zmienia — rabat tylko przechodzi na pozycję. W szczegółach wydatku nadwyżka ponad rabat paragonu jest też odejmowana od sumy.
+- Historia cen i Twój osobisty wskaźnik inflacji nadal korzystają z ceny regularnej, więc promocja nie wygląda jak spadek cen.
+- Paragon zapisany, zanim pojawiły się rabaty na pozycjach, pokazuje jedną cenę. Jeśli jego zdjęcie jest zapisane, dotknij **Odczytaj rabaty na pozycjach** pod paragonem: aplikacja odczyta go ponownie i doda rabaty do pasujących pozycji — nic więcej się nie zmienia. W historii cen produktu zakup z rabatem jest oznaczony **W promocji** z ceną, którą faktycznie zapłacono.
 
 ### Podział na kategorie
 
@@ -5714,6 +5737,10 @@ Możesz też oznaczyć całą kategorię wydatków jako stałą: otwórz **Ustaw
 
 Widoczne, gdy oglądasz bieżący okres. To szacunek salda na każdy z najbliższych 30 dni: dzisiejsze saldo, plus przychody wpływające co miesiąc, minus odnowienia subskrypcji i wydatki cykliczne w ich terminach, minus typowy dzień codziennych wydatków. Jeśli saldo miałoby spaść poniżej zera, karta podaje, od którego dnia, a słupki pod linią to pokazują. **Nadchodzące** wymienia najbliższe płatności i wpływy. Wpłaty na cele oszczędnościowe nie są odejmowane, a przychody, które nie przychodzą co miesiąc, nie są liczone – traktuj tę liczbę jako wskazówkę, nie obietnicę. Planowane zakupy i długi z terminem spłaty też są odejmowane w ich dniu (zaległe — dziś); pieniądze, które inni są Ci winni, nie są liczone. Aby zobaczyć prognozę z tymi pieniędzmi, włącz na karcie **Uwzględnij pieniądze, które ktoś Ci winien**: pozostała kwota zostanie dodana w dniu terminu zwrotu (zaległe — dziś). Podobnie **Uwzględnij nieregularne przychody** dodaje średni dzień przychodów, które nie przychodzą co miesiąc (zlecenia, zwroty), z ostatnich miesięcy; przełącznik pojawia się tylko, gdy takie przychody są.
 
+## Co się zmieniło
+
+W widoku miesiąca karta **Co się zmieniło** pokazuje trzy kategorie, które wzrosły najbardziej, i trzy, które spadły najbardziej względem zeszłego miesiąca, z kwotą i udziałem w zmianie. Gdy miesiąc trwa, porównanie dotyczy tych samych dni zeszłego miesiąca.
+
 ## Rok do roku
 
 W widoku miesiąca i roku ta karta porównuje okres z tym samym okresem rok wcześniej: sumę i najważniejsze kategorie, każdą z ówczesną kwotą i zmianą. Dopóki okres trwa, porównywana jest ta sama liczba dni, więc pierwszy tydzień tego miesiąca zestawiany jest z pierwszym tygodniem tego samego miesiąca rok temu. Większe wydatki są czerwone, mniejsze zielone; kategoria bez wydatków rok temu ma oznaczenie **nowe**. Jeśli konto ma **Miesiąc finansowy**, „ten sam miesiąc rok temu” to ten miesiąc finansowy. Karta pojawia się, gdy w zeszłorocznym okresie są wydatki.
@@ -5886,6 +5913,10 @@ Wydatek cykliczny działa inaczej: jego rachunek odhacza się, gdy tylko pojawi 
 
 Karta Analizy pokazuje, jaka część wydatków z tego miesiąca jest niezbędna, a jaka elastyczna, wraz z trendem z sześciu miesięcy. Zakupy spożywcze i opłaty startują jako niezbędne, rozrywka czy zakupy jako elastyczne. Dotknij „Pokaż kategorie” i wybierz oznaczenie dla dowolnej kategorii; podkategoria dziedziczy po nadrzędnej. Kategorie bez oznaczenia są liczone osobno. To pomoc w planowaniu, nie ocena.
 
+## Kalendarz miesiąca
+
+W zakładce Analizy, przy wybranym zakresie miesiąca, kalendarz barwi każdy dzień według wydatków (w porównaniu z typowym dniem wydatków, aby jeden duży zakup nie przysłonił reszty). Dotknij dnia, aby zobaczyć jego transakcje; w wersji web na komputerze najedź na dzień, by zobaczyć sumę. Wydatki planowane i należności z podziału nie są liczone.
+
 ## Czat AI
 URL: https://ai-budget.pl/help/pl/ai-chat/
 
@@ -6001,6 +6032,8 @@ Możesz przeglądać i wznawiać poprzednie rozmowy z AI w dowolnym momencie:
 5. Aby rozpocząć od nowa, dotknij **Nowa rozmowa** (górny lewy róg)
 
 > Załadowana historia jest zapisywana lokalnie i dostępna offline po pierwszym załadowaniu.
+
+**Wyszukiwanie:** wpisz co najmniej 2 znaki w polu wyszukiwania na górze listy historii, aby znaleźć wiadomości w dawnych rozmowach. Pasujący tekst jest wyróżniony; stuknij wynik, aby otworzyć rozmowę. W kontach szyfrowanych wyszukiwanie działa tylko na Twoim urządzeniu.
 
 ### Zarządzanie rozmową
 
@@ -6166,6 +6199,14 @@ W Telegramie, WhatsAppie i Slacku, gdy Twoje słowa pasują do kilku rzeczy nara
 ## Przypięte pytania
 
 Przytrzymaj własną wiadomość i wybierz **Przypnij pytanie**. Przypięte pytania pojawiają się jako chipy nad polem tekstowym (na komputerze także na liście rozmów). Dotknij chipa, aby zapytać ponownie z aktualnymi danymi; przytrzymaj, aby odpiąć. Możesz przypiąć do 8 pytań.
+
+## Kilka wydatków w jednej wiadomości
+
+Napisz lub powiedz kilka zakupów naraz, np. „kawa 12, autobus 4,50, obiad 38”. Asystent pokaże jedną kartę ze wszystkimi wierszami: odznacz wiersz, aby go pominąć, lub zmień kwotę, a potem potwierdź raz. „Cofnij” usuwa potem całą paczkę. Do 10 wydatków w jednej wiadomości.
+
+## Oceń odpowiedź
+
+Dotknij kciuka w górę lub w dół pod odpowiedzią asystenta. Po kciuku w dół możesz wybrać, co poszło nie tak (błędne liczby, źle cię zrozumiał, zła akcja, inne) i dodać krótki komentarz. Dotknij ponownie tego samego kciuka, aby cofnąć głos. Wysyłana jest tylko ocena, powód i użyte narzędzia, nigdy treść rozmowy, a głos nie wlicza się do limitu AI. Na kontach z pełnym szyfrowaniem end-to-end ta kontrolka się nie pojawia.
 
 ## Historia wydatkow
 URL: https://ai-budget.pl/help/pl/spending-story/
@@ -6722,6 +6763,12 @@ Wybierz domyslna walute, dotykajac jednego z elementow waluty:
 
 Wybrana waluta jest podswietlona. Ustawia to domyslna walute dla nowych wydatkow, przychodow i wyswietlania na Pulpicie.
 
+### Wyloguj ze wszystkich innych urządzeń
+
+Zgubiony telefon, sprzedane stare urządzenie albo wspólny komputer? Wejdź w **Ustawienia → Profil**, dotknij **Wyloguj ze wszystkich innych urządzeń** i potwierdź. Każdy inny telefon, tablet i każda przeglądarka zalogowane na Twoje konto zostaną poproszone o ponowne logowanie; urządzenie, z którego korzystasz, pozostaje zalogowane.
+
+> **Nie dotyczy:** połączonych aplikacji (odwołasz je w Połączonych aplikacjach) i powiązań z botami czatu (Telegram, WhatsApp, Slack).
+
 ## Wyglad i jezyk
 
 ### Jezyk
@@ -6753,6 +6800,10 @@ Wybierz motyw:
 - **Ciemny** — zawsze uzywa ciemnego motywu
 
 **Kolor akcentu** — wybierz kolor wyroznienia aplikacji, uzywany dla przyciskow, linkow i aktywnej zakladki. Dotknij gotowego koloru albo dotknij **Niestandardowy**, aby otworzyc wybor kolorow i wybrac dowolny kolor. Twoj akcent dziala zarowno w jasnym, jak i ciemnym motywie i jest zapisywany na Twoim koncie, dzieki czemu towarzyszy Ci na wszystkich urzadzeniach. Dotknij domyslnego koloru, aby wrocic do pierwotnego koloru. Aby tekst na przyciskach i linkach był zawsze czytelny, aplikacja może wyświetlić Twój kolor nieco ciemniej lub jaśniej albo użyć na nim ciemnego tekstu zamiast białego — podgląd w wyborze kolorów pokazuje dokładnie, jak to będzie wyglądać.
+
+**Rozmiar tekstu** — powiększa cały tekst w aplikacji: wybierz Domyślny, Duży lub Bardzo duży w sekcji Wygląd. Przykładowy wiersz od razu pokazuje efekt. Ustawienie działa tylko na tym urządzeniu (nie jest synchronizowane), a razem z rozmiarem czcionki telefonu nigdy nie urośnie ponad to, co mieści się na ekranie.
+
+**Wibracje przy akcjach** — lekkie stuknięcie przy zapisie, usunięciu lub przekroczeniu limitu budżetu. Włączysz lub wyłączysz je w Wyglądzie; działa tylko na tym urządzeniu (telefon i tablet, nie w przeglądarce).
 
 ## Preferencje AI
 
@@ -8734,6 +8785,8 @@ Aplikacja uczy się na podstawie Twoich poprawek. Za każdym razem, gdy zmienisz
 
 Ustaw miesięczny limit dla sklepu na ekranie Sprzedawcy (dotknij **+** w karcie *Miesięczne limity w sklepach*). Cienki pasek pokazuje wydatki w tym miesiącu, a powiadomienie dostaniesz przy 80% i 100%. Limity nie zmieniają budżetów.
 
+- Dotknij strzałki **›** przy sprzedawcy (albo nazwy sprzedawcy w wydatku lub w Analityce), aby otworzyć jego stronę: łączne wydatki, ten rok, średni koszyk, wizyty, pierwszy i ostatni zakup, wykres z 12 miesięcy, reguła kategorii i limit miesięczny oraz wszystkie zakupy
+
 ## Tagi
 
 Tagi pozwalają oznaczać wydatki dowolnymi słowami kluczowymi, niezależnie od kategorii.
@@ -9440,6 +9493,7 @@ Chcesz wiedzieć, ile wyjdą zakupy, zanim staniesz przy kasie? Dodaj produktom 
 - Jeśli kupowałeś już ten produkt i zeskanowałeś paragon, okno ceny podpowie **ostatnio zapłaconą cenę** (i sklep) — stuknij ją, aby wstawić. Zawsze możesz ją zmienić.
 - Przy ilości większej niż 1 produkt pokazuje cenę, ilość i sumę pozycji, np. *4,99 × 3 = 14,97*.
 - Gdy choć jeden produkt ma cenę, nad listą pojawia się podsumowanie: **Zostało do kupienia** (tylko niezaznaczone — kwota maleje, gdy odhaczasz produkty), suma **Całej listy** i liczba produktów bez ceny.
+- Pod podsumowaniem dotknij **Ustaw budżet**, aby wyznaczyć limit wydatków na te zakupy. Podsumowanie pokazuje wtedy, ile budżetu **zostało** po zaznaczonych pozycjach — na bursztynowo, gdy zostaje mało lub cała lista by go przekroczyła, na czerwono po przekroczeniu. **Zmień budżet** pozwala go edytować, a zapis pustej kwoty go usuwa. Budżet jest prywatny: osoby z linkiem do udostępnienia nigdy go nie widzą.
 
 Ceny są w walucie Twojego konta. Może je ustawiać każdy członek konta i są darmowe w każdym planie.
 

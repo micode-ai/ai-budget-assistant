@@ -125,6 +125,10 @@ export async function updateExpenseItemInDb(
     setClauses.push('total_price = ?');
     params.push(updates.totalPrice);
   }
+  if (updates.lineDiscount !== undefined) {
+    setClauses.push('line_discount = ?');
+    params.push(updates.lineDiscount ? updates.lineDiscount : null);
+  }
   if (updates.sortOrder !== undefined) {
     setClauses.push('sort_order = ?');
     params.push(updates.sortOrder);

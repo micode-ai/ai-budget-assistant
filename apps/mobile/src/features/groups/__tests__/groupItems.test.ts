@@ -139,6 +139,19 @@ describe('linesFromScan', () => {
     expect(r.discountText).toBe('1');
   });
 
+  it('moves a scanned line discount from the receipt discount onto its line (ABA-986)', () => {
+    const r = linesFromScan(
+      [
+        { description: 'Eggs', totalPrice: 20.98, lineDiscount: 5.27 },
+        { description: 'Wine', totalPrice: 40 },
+      ],
+      8.27,
+      key,
+    );
+    expect(r.lines.map((l) => l.discountText)).toEqual(['5.27', '']);
+    expect(r.discountText).toBe('3');
+  });
+
   it('folds a negative line into the line above, the overflow into the receipt discount', () => {
     const r = linesFromScan(
       [

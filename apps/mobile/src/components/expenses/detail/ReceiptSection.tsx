@@ -25,6 +25,7 @@ import { useExpenseStore } from '@/stores/expenseStore';
 import { api } from '@/services/api';
 import { applyCarriedAttribution, resolveLineIdBySortOrder } from '@/features/children/useChildAttribution';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { lineDiscountOf, matchScannedLineDiscounts } from '@/features/expenses/itemDiscount';
 import { fontFamilies } from '@/theme/typography';
 
 interface ReceiptSectionProps {
@@ -43,7 +44,7 @@ export function ReceiptSection({
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const { loadReceiptImage, loadReceiptParts, saveReceiptImage, deleteReceiptImage, loadExpenseItems, addExpenseItem, deleteExpenseItem } =
+  const { loadReceiptImage, loadReceiptParts, saveReceiptImage, deleteReceiptImage, loadExpenseItems, addExpenseItem, updateExpenseItem, deleteExpenseItem } =
     useExpenseStore();
 
   // The receipt lives on disk, not in state. Holding the base64 here kept a
@@ -66,6 +67,12 @@ export function ReceiptSection({
   const [viewerUri, setViewerUri] = useState<string | null>(null);
   const [imageLoading, setImageLoading] = useState(false);
   const [extracting, setExtracting] = useState(false);
+  const [readingDiscounts, setReadingDiscounts] = useState(false);
+  // "Read item discounts" is offered only where it can do something: lines to
+  // pair with, none of which carries a discount yet (ABA-986).
+  const items = useExpenseStore((st) => st.expenseItems[expenseId]);
+  const liveItems = (items ?? []).filter((i) => !i.isDeleted);
+  const canReadDiscounts = liveItems.length > 0 && liveItems.every((i) => lineDiscountOf(i) == null);
   const [imageViewVisible, setImageViewVisible] = useState(false);
   const receiptUriRef = useRef<string | null>(null);
 
@@ -216,6 +223,47 @@ export function ReceiptSection({
     setPartsLoadFailed(false);
   };
 
+  // A long receipt re-reads ALL its parts in one call (billed per part).
+  const scanStoredReceipt = (base64: string) =>
+    extraBase64Ref.current.length > 0 && !isPdf
+      ? scanEncodedParts([base64, ...extraBase64Ref.current], undefined, {
+          scanReceipt: (b64, prompt) => api.scanReceipt(b64, prompt),
+          scanReceiptParts: (parts, prompt) => api.scanReceiptParts(parts, prompt),
+        })
+      : api.scanReceipt(base64, undefined, isPdf ? 'application/pdf' : undefined);
+
+  // ABA-986: a receipt saved before line discounts existed shows one price per
+  // line. Re-read the stored receipt and write ONLY the discounts onto the
+  // existing lines they pair with (matchScannedLineDiscounts) — names,
+  // categories, children and the total stay. The server raises the receipt
+  // discount if the lines now exceed it.
+  const handleReadDiscounts = async () => {
+    const base64 = receiptBase64Ref.current;
+    if (!base64 || readingDiscounts || extracting) return;
+    if (partsLoadFailed) {
+      showAlert(t('common.error'), t('expenseDetail.receiptPartsLoadFailed'));
+      return;
+    }
+    setReadingDiscounts(true);
+    try {
+      const receipt = await scanStoredReceipt(base64);
+      const existing = (await loadExpenseItems(expenseId)).filter((i) => !i.isDeleted);
+      const { updates } = matchScannedLineDiscounts(existing, receipt?.receiptItems ?? []);
+      for (const u of updates) updateExpenseItem(expenseId, u.itemId, { lineDiscount: u.lineDiscount });
+      showAlert(
+        '',
+        updates.length > 0
+          ? t('expenseDetail.readDiscountsDone', { count: updates.length })
+          : t('expenseDetail.readDiscountsNone'),
+      );
+    } catch (e) {
+      console.warn('[ReceiptSection] Read item discounts failed:', e);
+      showAlert(t('common.error'), t('expenseDetail.extractItemsFailed'));
+    } finally {
+      setReadingDiscounts(false);
+    }
+  };
+
   // Re-run OCR over the attached receipt and apply its line items to this
   // expense — the "regenerate" flow: the expense was logged first (manually or
   // captured by a push/import) and the receipt came later.
@@ -228,14 +276,7 @@ export function ReceiptSection({
     }
     setExtracting(true);
     try {
-      // A long receipt re-reads ALL its parts in one call (billed per part).
-      const receipt =
-        extraBase64Ref.current.length > 0 && !isPdf
-          ? await scanEncodedParts([base64, ...extraBase64Ref.current], undefined, {
-              scanReceipt: (b64, prompt) => api.scanReceipt(b64, prompt),
-              scanReceiptParts: (parts, prompt) => api.scanReceiptParts(parts, prompt),
-            })
-          : await api.scanReceipt(base64, undefined, isPdf ? 'application/pdf' : undefined);
+      const receipt = await scanStoredReceipt(base64);
       const scannedItems = receipt?.receiptItems ?? [];
       if (scannedItems.length === 0) {
         showAlert('', t('expenseDetail.extractItemsNoItems'));
@@ -253,6 +294,7 @@ export function ReceiptSection({
             quantity: qty,
             unitPrice: it.unitPrice ?? Math.round((it.totalPrice / qty) * 100) / 100,
             totalPrice: it.totalPrice,
+            lineDiscount: it.lineDiscount ?? null,
             sortOrder: index,
           });
         });
@@ -416,6 +458,22 @@ ${t('children.carryLost', { count: lost })}` : done);
                     : t('expenseDetail.extractItems')}
                 </Text>
               </TouchableOpacity>
+              {canEdit && canReadDiscounts && (
+                <TouchableOpacity
+                  style={styles.imageActionBtn}
+                  onPress={handleReadDiscounts}
+                  disabled={readingDiscounts || extracting}
+                >
+                  {readingDiscounts ? (
+                    <ActivityIndicator size="small" color={theme.colors.primary} />
+                  ) : (
+                    <Ionicons name="pricetag-outline" size={18} color={theme.colors.primary} />
+                  )}
+                  <Text style={styles.imageActionText}>
+                    {readingDiscounts ? t('expenseDetail.readingDiscounts') : t('expenseDetail.readDiscounts')}
+                  </Text>
+                </TouchableOpacity>
+              )}
               <TouchableOpacity style={styles.imageActionBtn} onPress={handleShowAttachOptions}>
                 <Ionicons name="swap-horizontal-outline" size={18} color={theme.colors.secondary} />
                 <Text style={[styles.imageActionText, { color: theme.colors.secondary }]}>

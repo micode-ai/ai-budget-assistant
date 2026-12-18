@@ -39,6 +39,7 @@ export interface SavableReceipt {
     quantity?: number;
     unitPrice?: number;
     totalPrice: number;
+    lineDiscount?: number;
   }>;
   parts?: ReceiptImagePart[];
   /** Legacy (written before `parts` existed); read only as part 1's fallback. */
@@ -101,6 +102,10 @@ export async function createReceiptExpense(
       quantity: item.quantity || 1,
       unitPrice: item.unitPrice || item.totalPrice,
       totalPrice: item.totalPrice,
+      // The scan's own line discount (ABA-986), clamped to the line.
+      ...(item.lineDiscount && item.lineDiscount > 0
+        ? { lineDiscount: Math.min(item.lineDiscount, item.totalPrice) }
+        : {}),
       sortOrder: index,
       categoryId: itemCategoryIds.get(index) ?? item.categoryId ?? undefined,
     })),

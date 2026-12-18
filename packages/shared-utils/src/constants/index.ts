@@ -116,7 +116,7 @@ export const ENCRYPTION_FIELDS: Record<string, { tier1: string[]; tier2: string[
   },
   expense_item: {
     tier1: ['description'],
-    tier2: ['unitPrice', 'totalPrice'],
+    tier2: ['unitPrice', 'totalPrice', 'lineDiscount'],
   },
   income: {
     tier1: ['description', 'notes', 'debtContactName'],

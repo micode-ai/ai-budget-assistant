@@ -397,3 +397,25 @@ describe('receiptTotalsReconcile — coupon receipts', () => {
     expect(receiptTotalsReconcile({ items: [{ amount: 60 }, { amount: 37 }], total: 100 })).toBe(true);
   });
 });
+
+describe('per-line discounts are part of the receipt discount (ABA-986)', () => {
+  // Biedronka: eggs 20.98 with "Rabat -5.27" under them, wine 40.00, a 3.00
+  // coupon on the basket. Paid 52.71; the receipt discount is 8.27 (both).
+  const items = [
+    { index: 0, amount: 20.98, lineDiscount: 5.27, categoryId: 'food', categoryName: 'Food' },
+    { index: 1, amount: 40, categoryId: 'alcohol', categoryName: 'Alcohol' },
+  ];
+
+  it('reconciles with the whole discount, not with it taken twice', () => {
+    expect(receiptTotalsReconcile({ items, total: 52.71, discount: 8.27 })).toBe(true);
+  });
+
+  it('spreads only the basket part and leaves each line its own discount', () => {
+    const splits = buildCategorySplits({ items, total: 52.71, discount: 8.27 });
+    const byId = Object.fromEntries(splits.map((s) => [s.categoryId, s.amount]));
+    // Net lines 15.71 + 40.00 = 55.71; the 3.00 coupon spread in proportion.
+    expect(byId.food).toBeCloseTo(14.86, 2);
+    expect(byId.alcohol).toBeCloseTo(37.85, 2);
+    expect(byId.food + byId.alcohol).toBeCloseTo(52.71, 2);
+  });
+});

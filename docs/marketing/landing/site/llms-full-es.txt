@@ -3783,6 +3783,8 @@ Mantén presionada cualquier transaccion en la lista para abrir el menu de accio
 - **Duplicar** — crear una nueva transaccion con los mismos datos
 - **Eliminar** — eliminar la transaccion (con confirmacion)
 
+El encabezado también muestra el importe total de los gastos seleccionados en tu moneda de visualización (con «≈» si se convirtieron importes). Tócalo para copiarlo. Los cobros pendientes de cuentas divididas no se incluyen, como en cualquier total de gastos.
+
 > **Nota:** Duplicar y Eliminar solo estan disponibles para propietarios y editores de la cuenta.
 
 ### Acciones masivas
@@ -4012,6 +4014,18 @@ Si un importe es al menos diez veces lo habitual en esa categoría, la app pregu
 
 Abre un gasto y toca **Añadir documento** en la tarjeta **Documentos** para adjuntar una factura en PDF o una foto de garantía (hasta 3 archivos de 5 MB). Toca un archivo para abrirlo o compartirlo, o la papelera para quitarlo. Las fotos se reducen antes de subirlas. Los gastos cifrados no admiten documentos.
 
+## Registrar una propina
+
+Cuando pagues en un restaurante, introduce la cuenta como importe y rellena el campo opcional **Propina** o pulsa 5 %, 10 %, 15 % o 20 %. El total guardado es la cuenta más la propina, y esta se conserva por separado: aparece en el gasto y como fila **Propinas** en Análisis.
+
+## Registrar cómo pagaste
+
+Bajo el importe, elige **Efectivo**, **Tarjeta**, **Transferencia** u **Otro** en la fila **Pagado con**; para una tarjeta puedes escribir su nombre (p. ej. Visa 1234). Toca de nuevo la opción para quitarla. El método aparece en el gasto y Análisis muestra **Por método de pago** cuando hay al menos un gasto marcado.
+
+**Se rellena solo.** Un ticket escaneado rellena el método de pago con lo que imprime (efectivo, tarjeta, BLIK) y, si el comprobante del terminal muestra un número de tarjeta enmascarado, también la tarjeta (por ejemplo •1234); revísalo antes de guardar. La importación de extractos y las notificaciones bancarias capturadas marcan los pagos con tarjeta como **Tarjeta** y las transferencias y BLIK como **Transferencia**. Las retiradas de efectivo y lo que no esté claro quedan en blanco, y nunca se reemplaza un método que elegiste tú.
+
+Si una transacción está en una moneda distinta de la principal, una línea gris bajo el importe muestra aproximadamente su valor en tu moneda principal (por ejemplo `≈ 54,10 PLN`) al tipo de cambio de hoy. Se oculta si no se conoce el tipo y se enmascara en el modo privacidad.
+
 ## Entrada de voz y Escaneo de recibos
 URL: https://ai-budget.pl/help/es/voice-and-receipt/
 
@@ -4103,6 +4117,15 @@ La extracción por IA no siempre es perfecta: puede faltar una cifra en el preci
 - **Toca + Añadir artículo** al final de la lista para añadir una línea que el escaneo pasó por alto.
 
 Se muestran todos los artículos, sin límite, sean los que sean los que tenga el recibo. Cualquier cambio actualiza de inmediato la división por categorías y los totales, así que lo que guardas siempre coincide con lo que ves en pantalla. El importe total, el descuento y el depósito del recibo se mantienen tal como se escanearon — solo los artículos individuales son editables.
+
+### Descuentos en artículos
+
+Cuando un descuento está impreso justo debajo de un producto (por ejemplo, «Rabat −2,00» u «Opust»), el artículo muestra ambos precios: lo que pagaste en negrita, con el precio normal tachado al lado, y «Descuento −2,00» bajo el nombre. Debajo de la lista, un resumen muestra el total antes de descuentos y todos los descuentos juntos, incluida la parte que se aplica a todo el recibo (un cupón, por ejemplo).
+
+- Para añadir o corregir el descuento de un artículo, tócalo y rellena **Descuento**, en la pantalla de confirmación y más tarde en los detalles del gasto. No puede superar el precio del artículo.
+- Si el descuento del recibo ya lo incluye (el escaneo lo asignó a todo el recibo), el total no cambia: el descuento solo pasa al artículo. En los detalles del gasto, lo que supere el descuento del recibo también se resta del total.
+- El historial de precios y tu índice de inflación personal siguen usando el precio normal, así que una oferta no parece una bajada de precios.
+- Un recibo guardado antes de los descuentos por artículo muestra un solo precio. Si su foto está guardada, toca **Leer descuentos de artículos** bajo el recibo: la app lo vuelve a leer y añade los descuentos a los artículos correspondientes; nada más cambia. En el historial de precios de un producto, una compra con descuento aparece marcada **En oferta** con el precio que pagaste de verdad.
 
 ### División por categorías
 
@@ -4511,6 +4534,10 @@ También puedes marcar una categoría de gasto entera como fija: abre **Ajustes 
 
 Se muestra mientras ves el periodo actual. Es una estimación de tu saldo para cada uno de los próximos 30 días: el saldo de hoy, más los ingresos que llegan cada mes, menos las renovaciones de suscripciones y los gastos recurrentes en sus fechas, menos un día típico de gasto cotidiano. Si el saldo fuera a bajar de cero, la tarjeta indica a partir de qué día, y las barras bajo la línea lo muestran. **Próximamente** enumera los siguientes pagos e ingresos. Las aportaciones a metas de ahorro no se restan y los ingresos que no son mensuales no se cuentan, así que tómalo como una orientación, no como una promesa. Las compras planificadas y las deudas tuyas con fecha de vencimiento también se restan en su fecha (las vencidas, hoy); el dinero que otros te deben no se cuenta. Para ver la previsión con ese dinero, activa **Contar el dinero que te deben** en la tarjeta: lo que aún te deben se suma en cada fecha de vencimiento (lo vencido, hoy). Del mismo modo, **Contar ingresos irregulares** suma el día medio de los ingresos no mensuales (trabajos puntuales, reembolsos) de los últimos meses; solo aparece si tienes ingresos de ese tipo.
 
+## Qué ha cambiado
+
+En la vista mensual, la tarjeta **Qué ha cambiado** muestra las tres categorías que más subieron y las tres que más bajaron respecto al mes pasado, con el importe y su parte del cambio. Mientras el mes está en curso, se compara con los mismos días del mes pasado.
+
 ## Interanual
 
 En las vistas de mes y año, esta tarjeta compara el periodo con el mismo periodo de hace un año: el total y las principales categorías, cada una con lo que gastaste entonces y la variación. Mientras el periodo sigue en curso compara el mismo número de días, así que la primera semana de este mes se compara con la primera semana del mismo mes del año pasado. Gastar más se ve en rojo y gastar menos en verde; una categoría sin gastos el año pasado se marca como **nuevo**. Si tu cuenta tiene un **Mes financiero**, «el mismo mes del año pasado» es ese mes financiero. La tarjeta aparece cuando hay gastos en el periodo del año pasado.
@@ -4683,6 +4710,10 @@ Un gasto recurrente funciona distinto: su factura se marca en cuanto llega un pa
 
 La pestaña Análisis muestra cuánto del gasto de este mes es esencial y cuánto flexible, con una tendencia de seis meses. Supermercado y suministros empiezan como esenciales; ocio o compras, como flexibles. Toca «Mostrar categorías» y elige una etiqueta para cada categoría; una subcategoría sigue a su principal. Las categorías sin etiqueta se cuentan aparte. Es una ayuda de planificación, no un juicio.
 
+## Calendario del mes
+
+En la pestaña Análisis, con el rango de mes, un calendario sombrea cada día según lo gastado (comparado con tu día de gasto típico, para que una compra grande no oculte el resto). Toca un día para ver sus transacciones; en la web de escritorio, pasa el cursor para ver el total. Los gastos planificados y los cobros divididos no cuentan.
+
 ## Chat IA
 URL: https://ai-budget.pl/help/es/ai-chat/
 
@@ -4798,6 +4829,8 @@ Puedes explorar y reabrir conversaciones anteriores en cualquier momento:
 5. Para empezar de nuevo, toca **Nueva conversación** (arriba a la izquierda)
 
 > El historial cargado se guarda localmente para acceso sin conexión después de la primera carga.
+
+**Búsqueda:** escribe al menos 2 caracteres en el campo de búsqueda en la parte superior del historial para encontrar mensajes en tus conversaciones anteriores. El texto coincidente se resalta; toca un resultado para abrir esa conversación. En cuentas cifradas, la búsqueda se hace solo en tu dispositivo.
 
 ### Gestionar una conversación
 
@@ -4963,6 +4996,14 @@ En Telegram, WhatsApp y Slack, si tus palabras encajan con varias cosas (por eje
 ## Preguntas fijadas
 
 Mantén pulsado uno de tus mensajes y elige **Fijar pregunta**. Las preguntas fijadas aparecen como chips sobre el campo de texto (y en la lista de conversaciones en escritorio). Toca un chip para preguntar de nuevo con datos actuales; mantenlo pulsado para quitarlo. Puedes fijar hasta 8.
+
+## Varios gastos en un mensaje
+
+Escribe o di varias compras a la vez, por ejemplo «café 12, autobús 4,50, comida 38». El asistente muestra una tarjeta con todas las filas: desmarca una para omitirla o edita un importe y confirma una sola vez. Decir «deshacer» después elimina todo el lote. Hasta 10 gastos por mensaje.
+
+## Valorar una respuesta
+
+Toca el pulgar arriba o abajo bajo una respuesta del asistente. Tras un pulgar abajo puedes elegir qué falló (cifras incorrectas, no te entendió, acción incorrecta, otro) y añadir un breve comentario. Toca de nuevo el mismo pulgar para retirar tu voto. Solo se envían la valoración, el motivo y las herramientas usadas, nunca el texto de tu conversación, y un voto no cuenta para tu límite de IA. El control no se muestra en cuentas con cifrado de extremo a extremo completo.
 
 ## Historia de gastos
 URL: https://ai-budget.pl/help/es/spending-story/
@@ -5517,6 +5558,12 @@ Selecciona tu moneda predeterminada tocando una de las fichas de moneda:
 
 La moneda seleccionada se resalta. Esto establece la moneda predeterminada para nuevos gastos, ingresos y visualizacion del Panel.
 
+### Cerrar sesión en todos los demás dispositivos
+
+¿Perdiste un teléfono, vendiste uno viejo o usaste un ordenador compartido? Ve a **Ajustes → Perfil**, toca **Cerrar sesión en todos los demás dispositivos** y confirma. Cualquier otro teléfono, tablet o navegador con tu cuenta tendrá que volver a iniciar sesión; el dispositivo que usas sigue conectado.
+
+> **No se ven afectados:** las apps conectadas (revócalas en Apps conectadas) y los enlaces de bots de chat (Telegram, WhatsApp, Slack).
+
 ## Apariencia e idioma
 
 ### Idioma
@@ -5548,6 +5595,10 @@ Elige tu tema:
 - **Oscuro** — siempre usa el tema oscuro
 
 **Color de acento** — elige el color de resalte de la app, usado en botones, enlaces y la pestaña activa. Toca una muestra predefinida, o toca **Personalizado** para abrir el selector de color y elegir cualquier color. Tu color de acento funciona tanto en modo claro como oscuro y se guarda en tu cuenta, por lo que te acompaña en todos tus dispositivos. Toca la muestra predeterminada para volver al color original. Para que el texto de botones y enlaces siempre se lea bien, la app puede mostrar tu color un poco más oscuro o más claro, o poner texto oscuro en lugar de blanco sobre él; la vista previa del selector muestra exactamente cómo se verá.
+
+**Tamaño del texto** — agranda todo el texto de la app: elige Predeterminado, Grande o Extra grande en Apariencia. Una fila de ejemplo muestra el resultado al instante. El ajuste solo vale en este dispositivo (no se sincroniza) y, junto con el tamaño de letra de tu teléfono, nunca crece más de lo que cabe en pantalla.
+
+**Respuesta háptica** — una vibración suave al guardar, eliminar o superar un límite de presupuesto. Se activa o desactiva en Apariencia y solo afecta a este dispositivo (móvil y tableta, no la web).
 
 ## Preferencias de IA
 
@@ -7498,6 +7549,8 @@ La app aprende de tus correcciones. Cada vez que cambias la categoría de un gas
 
 Fija un límite mensual para un comercio en la pantalla Comercios (toca **+** en la tarjeta *Límites mensuales por comercio*). Una barra fina muestra el gasto de este mes y recibes un aviso al 80% y al 100%. Los límites no cambian tus presupuestos.
 
+- Toca la flecha **›** de un comercio (o su nombre en un gasto o en Analíticas) para abrir su página: total gastado, este año, compra media, visitas, primera y última compra, gráfico de 12 meses, regla de categoría y límite mensual, y todas las compras
+
 ## Etiquetas
 
 Las etiquetas permiten marcar gastos con palabras clave libres que van más allá de las categorías.
@@ -8201,6 +8254,7 @@ También puedes **pedirle al asistente de IA** que añada artículos: abre la pe
 - Si ya compraste ese producto y escaneaste el recibo, la ventana de precio sugiere el **último precio que pagaste** (y dónde): tócalo para rellenarlo. Siempre puedes cambiarlo.
 - Con una cantidad mayor que 1, el artículo muestra el precio, la cantidad y el total de la línea, p. ej. *4,99 × 3 = 14,97*.
 - En cuanto un artículo tiene precio, aparece un resumen encima de la lista: **Falta por comprar** (solo artículos sin marcar; baja a medida que los marcas), el total de **Toda la lista** y cuántos artículos siguen sin precio.
+- Bajo el resumen, toca **Fijar un presupuesto** para poner un tope de gasto a esta compra. El resumen muestra cuánto del presupuesto **queda** tras los artículos marcados: ámbar si queda poco o la lista entera se pasaría, rojo cuando te has pasado. Toca **Cambiar presupuesto** para editarlo, o guarda un importe vacío para quitarlo. El presupuesto es privado: quien tenga un enlace compartido nunca lo ve.
 
 Los precios están en la moneda de tu cuenta. Cualquier miembro de la cuenta puede ponerlos y son gratis en todos los planes.
 

@@ -1,4 +1,4 @@
-import { isDiscountLine, extractReceiptDiscounts } from './receipt-discount';
+import { isDiscountLine, extractReceiptDiscounts, normalizeLineDiscounts, reconcileLineDiscounts, sumLineDiscounts, type DiscountLineItem } from './receipt-discount';
 
 describe('receipt-discount util', () => {
   describe('isDiscountLine', () => {
@@ -87,6 +87,114 @@ describe('receipt-discount util', () => {
       // sanity: the util has no access to `amount`; product prices are unchanged
       const r = extractReceiptDiscounts(items, null);
       expect(r.items.map((i) => i.totalPrice)).toEqual([49.9, 4.99]);
+    });
+  });
+  describe('per-line attachment (ABA-986)', () => {
+    it('attaches a discount row to the product printed directly above it', () => {
+      const r = extractReceiptDiscounts<DiscountLineItem>(
+        [
+          { description: 'Mleko Łaciate 3,2% 1L', totalPrice: 4.99 },
+          { description: 'Jaja Ściółkowe 10szt', totalPrice: 20.98 },
+          { description: 'Rabat', totalPrice: -5.27 },
+          { description: 'Chleb', totalPrice: 6.49 },
+        ],
+        null,
+      );
+      expect(r.items.map((i) => i.lineDiscount)).toEqual([undefined, 5.27, undefined]);
+      expect(r.discount).toBe(5.27);
+    });
+
+    it('sums two discount rows under the same product', () => {
+      const r = extractReceiptDiscounts<DiscountLineItem>(
+        [
+          { description: 'Kawa', totalPrice: 30 },
+          { description: 'Rabat', totalPrice: -5 },
+          { description: 'Lidl Plus rabat', totalPrice: -3 },
+        ],
+        null,
+      );
+      expect(r.items[0].lineDiscount).toBe(8);
+    });
+
+    it('keeps coupons and summary lines on the basket', () => {
+      const r = extractReceiptDiscounts<DiscountLineItem>(
+        [
+          { description: 'Kawa', totalPrice: 30 },
+          { description: 'Lidl Plus kupon', totalPrice: -6 },
+          { description: 'RABAT 50%', totalPrice: -2 },
+        ],
+        null,
+      );
+      // The rabat follows a coupon, not a product: it cannot be placed.
+      expect(r.items[0].lineDiscount).toBeUndefined();
+      expect(r.discount).toBe(8);
+    });
+
+    it('keeps the model\'s own lineDiscount when it already covers the pulled row', () => {
+      const r = extractReceiptDiscounts<DiscountLineItem>(
+        [
+          { description: 'Kawa', totalPrice: 30, lineDiscount: 5 },
+          { description: 'Rabat', totalPrice: -5 },
+        ],
+        5,
+      );
+      expect(r.items[0].lineDiscount).toBe(5);
+      expect(r.discount).toBe(5);
+    });
+
+    it('never attaches more than the line is worth', () => {
+      const r = extractReceiptDiscounts<DiscountLineItem>(
+        [
+          { description: 'Woda', totalPrice: 2 },
+          { description: 'Opust', totalPrice: -3 },
+        ],
+        null,
+      );
+      expect(r.items[0].lineDiscount).toBe(2);
+      expect(r.discount).toBe(3);
+    });
+  });
+
+  describe('normalizeLineDiscounts', () => {
+    it('drops null, zero and NaN and clamps to the line', () => {
+      const r = normalizeLineDiscounts([
+        { totalPrice: 5, lineDiscount: null },
+        { totalPrice: 5, lineDiscount: 0 },
+        { totalPrice: 5, lineDiscount: NaN },
+        { totalPrice: 5, lineDiscount: 7 },
+        { totalPrice: 5, lineDiscount: -1.5 },
+      ]);
+      expect(r.map((i) => i.lineDiscount)).toEqual([undefined, undefined, undefined, 5, 1.5]);
+      expect('lineDiscount' in r[0]).toBe(false);
+    });
+  });
+
+  describe('reconcileLineDiscounts', () => {
+    const items = [
+      { totalPrice: 20, lineDiscount: 4 },
+      { totalPrice: 10 },
+    ];
+
+    it('leaves line discounts within the receipt discount alone', () => {
+      const r = reconcileLineDiscounts({ items, discount: 6, total: 24 }, 5);
+      expect(r.items).toBe(items);
+      expect(r.discount).toBe(6);
+    });
+
+    it('raises the receipt discount when the receipt reconciles with the line sum', () => {
+      const r = reconcileLineDiscounts({ items, discount: null, total: 26 }, 5);
+      expect(r.discount).toBe(4);
+      expect(r.items[0].lineDiscount).toBe(4);
+    });
+
+    it('drops line discounts the receipt does not support (lines already net)', () => {
+      const r = reconcileLineDiscounts({ items, discount: null, total: 30 }, 5);
+      expect(r.discount).toBeNull();
+      expect(r.items.every((i) => !('lineDiscount' in i))).toBe(true);
+    });
+
+    it('sums line discounts in cents', () => {
+      expect(sumLineDiscounts([{ lineDiscount: 0.1 }, { lineDiscount: 0.2 }, {}])).toBe(0.3);
     });
   });
 });

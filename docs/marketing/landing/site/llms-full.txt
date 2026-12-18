@@ -3875,6 +3875,8 @@ Long-press any transaction in the list to open a quick action menu:
 - **Duplicate** — create a new transaction pre-filled with the same data
 - **Delete** — remove the transaction (with confirmation)
 
+The header also shows the combined amount of the selected expenses in your display currency (prefixed with ≈ when some amounts were converted). Tap it to copy it. Split-bill receivables are left out, like in every spending total.
+
 > **Note:** Duplicate and Delete are only available for account owners and editors.
 
 ### Bulk Actions
@@ -4104,6 +4106,18 @@ If an amount is at least ten times what you usually spend in that category, the 
 
 Open an expense and tap **Add document** in the **Documents** card to attach an invoice PDF or a warranty photo (up to 3 files, 5 MB each). Tap a file to open or share it, or the bin to remove it. Photos are shrunk before upload. Editors and owners can add files; encrypted expenses cannot hold documents.
 
+## Recording a tip
+
+When you pay at a restaurant, enter the bill as the amount, then fill the optional **Tip** field or tap 5%, 10%, 15% or 20%. The saved total is the bill plus the tip, and the tip is kept separately: it shows on the expense and as a **Tips** row in Analytics, so you can see what you really pay for food versus what you leave on top.
+
+## Recording how you paid
+
+Under the amount, pick **Cash**, **Card**, **Transfer** or **Other** in the **Paid by** row; for a card you can type its name (for example Visa 1234). Tap the chosen chip again to clear it. The method shows on the expense, and Analytics gets a **By payment method** row once at least one expense is tagged.
+
+**Filled in for you.** A scanned receipt fills **Paid by** from what it prints (cash, card, BLIK) and, when the terminal slip shows a masked card number, the card (for example •1234); check it before saving. A bank-statement import and an auto-captured bank notification tag card payments as **Card** and transfers and BLIK as **Transfer**. Cash withdrawals and anything unclear stay blank, and a method you picked yourself is never replaced.
+
+If a transaction is in a currency other than your main one, a small grey line under the amount shows roughly what it is in your main currency (for example `≈ 54.10 PLN`), at today's exchange rate. It is hidden when the rate is unknown, and masked in privacy mode.
+
 ## Voice Input & Receipt Scanning
 URL: https://ai-budget.pl/help/en/voice-and-receipt/
 
@@ -4195,6 +4209,15 @@ AI extraction isn't always perfect — a price digit can get dropped, a discount
 - **Tap + Add item** at the bottom of the list to add a line the scan missed.
 
 Every item is listed — there's no cutoff, however many the receipt has. Any change you make updates the category split and totals immediately, so what you save always matches what's on screen. The receipt's overall total, discount, and deposit stay as scanned; only the individual line items are editable.
+
+### Discounts on Items
+
+When a discount is printed right under a product (for example "Rabat −2.00" or "Opust"), the item shows both prices: what you paid in bold, with the regular price struck through beside it, and "Discount −2.00" under the name. Below the list a summary shows the total before discounts and all discounts together, including the part that applies to the whole receipt (a coupon, for example).
+
+- To add or correct an item's discount, tap the item and fill in **Discount** — on the confirmation screen and later in the expense details. It can't be more than the item's price.
+- If the receipt's discount already covers it (the scan put it on the whole receipt), the total stays the same — the discount just moves onto the item. In the expense details, a discount beyond the receipt's own is also taken off the total.
+- Price history and your personal inflation index keep using the regular price, so a promotion doesn't look like prices falling.
+- A receipt saved before item discounts existed shows one price per item. If its photo is stored, tap **Read item discounts** under the receipt: the app reads the receipt again and adds the discounts to the matching items — nothing else changes. In a product's price history, a purchase made on a discount is marked **On promo** with the price you actually paid.
 
 ### Category Splits
 
@@ -4604,6 +4627,10 @@ You can also mark a whole expense category as fixed: open **Settings → Categor
 
 Shown while you are looking at the current period. It is an estimate of your balance for each of the next 30 days: today's wallet balance, plus income that arrives every month, minus subscription renewals and recurring expenses on their dates, minus a typical day of everyday spending. If the balance would drop below zero, the card says from which day, and the bars below the line show it. **Coming up** lists the next payments and income. Savings-goal contributions are not subtracted, and income that does not come monthly is not counted, so treat the figure as a guide, not a promise. Planned purchases and money you owe with a due date are subtracted on their dates too (overdue ones today); money others owe you is not counted. To see the forecast with it, turn on **Count money owed to you** on the card: what is still owed is then added on each due date (overdue ones today). Likewise, **Count irregular income** adds the average day of income that does not come monthly (freelance work, refunds) over recent months; it appears only when there is such income.
 
+## What Changed
+
+In the month view, a **What changed** card lists the three categories that grew most and the three that shrank most compared with last month, with the amount and its share of the change. While the month is in progress, it is compared with the same days of last month.
+
 ## Year over Year
 
 In the month and year views, this card compares the period with the same period a year earlier: the total and the top categories, each with what you spent then and the change. While the period is still running it compares the same number of days, so the first week of this month is set against the first week of the same month last year. More spending reads red, less reads green; a category you did not spend on last year is marked **new**. If your account has a **Financial Month**, "the same month last year" is that financial month. The card appears once there is spending in last year's period.
@@ -4775,6 +4802,10 @@ A recurring expense is different: its bill ticks off as soon as a payment with t
 
 The Analytics tab shows how much of this month's spending is essential and how much is flexible, with a six-month trend. Common categories such as groceries and utilities start as essential, and entertainment or shopping as flexible. Tap "Show categories" and choose a label for any category; a subcategory follows its parent. Categories without a label are counted separately. It is a planning aid, not a judgement.
 
+## Month calendar
+
+On the Analytics tab, with the month range selected, a calendar shows each day shaded by how much you spent (compared with your typical spending day, so one big purchase does not hide the rest). Tap a day to see its transactions; on the desktop web app hover a day to see its total. Planned expenses and split receivables are not counted.
+
 ## AI Chat
 URL: https://ai-budget.pl/help/en/ai-chat/
 
@@ -4890,6 +4921,8 @@ You can browse and reopen previous AI conversations at any time:
 5. To start fresh, tap the **New Conversation** button (top-left, visible when a past conversation is loaded)
 
 > Loaded conversation history is also saved locally for offline access after the first load.
+
+**Search:** type at least 2 characters in the search field at the top of the History list to find messages across your past conversations. Matching text is highlighted; tap a result to open that conversation. For encrypted accounts, search runs only on your device.
 
 ### Managing a Conversation
 
@@ -5070,6 +5103,14 @@ In Telegram, WhatsApp and Slack, when your words fit more than one thing (say a 
 ## Pinned questions
 
 Long-press one of your own messages and choose **Pin question**. Pinned questions appear as chips above the text field (and in the conversation list on desktop). Tap a chip to ask it again with current data; long-press a chip to unpin it. You can pin up to 8 questions.
+
+## Several expenses in one message
+
+Write or say several purchases at once, for example "coffee 12, bus 4.50, lunch 38". The assistant shows one card with every row: untick a row to leave it out or edit an amount, then confirm once. Saying "undo" afterwards removes the whole batch. Up to 10 expenses per message.
+
+## Rate an answer
+
+Tap the thumbs-up or thumbs-down under an assistant answer. After a thumbs-down you can pick what went wrong (wrong numbers, misunderstood you, wrong action, other) and add a short comment. Tap the same thumb again to take your vote back. Only the rating, the reason and the tools used are sent, never the text of your conversation, and a vote does not count toward your AI limit. The control is not shown on accounts with full end-to-end encryption.
 
 ## Spending Story
 URL: https://ai-budget.pl/help/en/spending-story/
@@ -5635,6 +5676,12 @@ Your email is updated immediately and new login tokens are issued. If you close 
 
 > **Note:** The verification code expires in 30 minutes. Tap **Resend code** to go back to Step 1 and request a new code.
 
+### Sign out of all other devices
+
+Lost a phone, sold an old one, or used a shared computer? Go to **Settings → Profile** and tap **Sign out of all other devices**, then confirm. Every other phone, tablet and browser signed in to your account is asked to sign in again; the device you are using stays signed in.
+
+> **Not affected:** connected apps (revoke them under Connected apps) and chat bot links (Telegram, WhatsApp, Slack).
+
 ## Appearance & Language
 
 ### Language
@@ -5666,6 +5713,10 @@ Choose your theme:
 - **Dark** — always use dark theme
 
 **Accent color** — pick the app's highlight color, used for buttons, links, and the active tab. Tap a preset swatch, or tap **Custom** to open the color picker and choose any color. Your accent works in both light and dark mode and is saved to your account, so it follows you across devices. Tap the default swatch to go back to the original color. So that text on buttons and links always stays easy to read, the app may paint your color a little darker or lighter, or put dark text on it instead of white — the preview in the picker shows exactly how it will look.
+
+**Text size** — make all text in the app bigger: choose Default, Large or Extra large under Appearance. A sample row shows the result right away. The setting applies on this device only (it is not synced), and together with your phone's own font size it never grows past a size where screens stop fitting.
+
+**Haptic feedback** — a light tap when you save, delete, or cross a budget limit. Turn it on or off under Appearance; it applies on this device only (phones and tablets, not the web).
 
 ## AI Preferences
 
@@ -7691,6 +7742,8 @@ The app learns from your corrections. Every time you change the category of an e
 
 Set a monthly cap for one merchant on the Merchants screen (tap **+** in the *Monthly merchant caps* card). A thin bar shows this month's spending at that merchant, and you get a notification at 80% and 100%. Caps do not change your budgets.
 
+- Tap the **›** arrow on a merchant row (or the merchant name on an expense, or a merchant in Analytics) to open its page: total spent, this year, average basket, visits, first and last purchase, a 12-month chart, the category rule and monthly cap, and every purchase
+
 ## Tags
 
 Tags let you label expenses with free-form keywords that cut across categories.
@@ -8408,6 +8461,7 @@ Want to know how much the trip will cost before you get to the checkout? Give it
 - If you've bought that product before and scanned the receipt, the price sheet suggests the **last price you paid** (and where) — tap it to fill it in. You can always change it.
 - With a quantity above 1, the item shows the price, the quantity and the line total, e.g. *4.99 × 3 = 14.97*.
 - Once at least one item has a price, a summary appears above the list: **Still to buy** (unchecked items only — it goes down as you tick things off), the **Whole list** total, and how many items still have no price.
+- Under the summary, tap **Set a budget** to give the list a spending cap for this trip. The summary then shows how much of the budget is **left** after the items you have ticked — amber when it runs low or the whole list would go over, red once you are over. Tap **Change budget** to edit it, or save an empty amount to remove it. The budget is private: people with a share link never see it.
 
 Prices are in your account's currency. Anyone on the account can set them, and they're free on every plan.
 

@@ -68,10 +68,11 @@ with a `console.warn` carrying only a count. The Statement PDF gate does not wai
 `countStatementQueue` counts only changes in good standing and reports the undeliverable lines, and
 the dialog says how many line attributions could not be sent and are not in the statement.
 
-**Local `line_discount` comes only from server data (ruling R13).** The receipt create request does
-not send OCR line discounts, so a line created on the device is written with `lineDiscount: null`
-(`expenseStore.addExpense`) — storing the scanned value made line totals jump once the server's lines
-were adopted, and differ from the web and the statement.
+**Local `line_discount` equals the server's (ruling R13, revised by ABA-986).** R13 stored `null`
+because the create request did not send OCR line discounts. Since ABA-986 `expenseStore.addExpense`
+stores the scanned value AND sends it, so adopting the server's lines changes nothing. Line nets are
+spread only the BASKET part of the receipt discount (`discount − Σ lineDiscount`) — see
+[receipt-line-discounts](receipt-line-discounts.md).
 
 **Statement PDF.** `POST /children/:id/statement` builds a bounded, paged PDF: summary, per-month
 and per-category tables, an expense list and a receipt appendix. Receipts are fetched 20 at a time
@@ -164,9 +165,6 @@ and crons. Split receipts are skipped on purpose.
 - Web "Extract items" waits for new lines sequentially.
 - The reports `PdfGenerator` never draws its page footer (pre-existing, separate issue); the
   statement has its own footer.
-- The app does not send OCR line discounts on receipt create, so server `lineDiscount` is 0 for
-  device-scanned receipts, and the device stores none either (ruling R13), so phone, web and
-  statement agree (none of them shows a per-line discount for such a receipt).
 - A line attribution whose line never reaches the server is dropped after seven days and is not in
   the statement (the dialog says how many).
 - "Data as of" prints in UTC. The statement's receipt-id query is the first `= ANY(${array})` raw

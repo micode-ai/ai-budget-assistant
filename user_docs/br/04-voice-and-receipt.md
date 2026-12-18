@@ -91,6 +91,15 @@ A extração por IA nem sempre é perfeita — um dígito de um preço pode se p
 
 Todos os itens são listados — não há limite, por mais itens que o recibo tenha. Qualquer alteração atualiza na hora a divisão por categoria e os totais, então o que você salva sempre corresponde ao que está na tela. O total geral do recibo, o desconto e o vasilhame ficam como foram escaneados; só os itens individuais podem ser editados.
 
+### Descontos nos itens
+
+Quando um desconto está impresso logo abaixo de um produto (por exemplo, "Rabat −2,00" ou "Opust"), o item mostra os dois preços: o que você pagou em negrito, com o preço normal riscado ao lado, e "Desconto −2,00" abaixo do nome. Abaixo da lista, um resumo mostra o total antes dos descontos e todos os descontos juntos, incluindo a parte que vale para o recibo inteiro (um cupom, por exemplo).
+
+- Para adicionar ou corrigir o desconto de um item, toque nele e preencha **Desconto** — na tela de confirmação e depois nos detalhes da despesa. Ele não pode ser maior que o preço do item.
+- Se o desconto do recibo já o inclui (a leitura atribuiu ao recibo inteiro), o total não muda — o desconto só passa para o item. Nos detalhes da despesa, o que passar do desconto do recibo também é tirado do total.
+- O histórico de preços e o seu índice de inflação pessoal continuam usando o preço normal, para que uma promoção não pareça queda de preços.
+- Um recibo salvo antes dos descontos por item mostra um só preço. Se a foto estiver salva, toque em **Ler descontos dos itens** abaixo do recibo: o app lê o recibo de novo e adiciona os descontos aos itens correspondentes — nada mais muda. No histórico de preços de um produto, uma compra com desconto aparece marcada **Em promoção** com o preço que você realmente pagou.
+
 ### Divisão por categoria
 
 Recibos de supermercado costumam misturar vários tipos de itens na mesma compra — alimentos, produtos de limpeza, bebidas alcoólicas. Quando o app reconhece mais de um tipo de item em um recibo, ele divide automaticamente a despesa entre as categorias correspondentes, em vez de colocar tudo em uma só.

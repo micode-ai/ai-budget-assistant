@@ -5,7 +5,7 @@ import { PrismaService } from '../../../database/prisma.service';
 import { resolveAiModel } from './model-resolver';
 import { logCacheUsage } from '../utils/log-cache-usage';
 import { sanitizeForPrompt, RECEIPT_PART_MIME_TYPES } from '../utils/sanitize';
-import { extractReceiptDiscounts } from '../utils/receipt-discount';
+import { extractReceiptDiscounts, normalizeLineDiscounts, reconcileLineDiscounts } from '../utils/receipt-discount';
 import {
   RECEIPT_RECONCILE_TOLERANCE_PCT,
   betterRead,
@@ -43,9 +43,10 @@ export interface ReceiptItem {
   categoryId?: string | null;
   categoryName?: string | null;
   /**
-   * Per-line discount applied to this item (if the discount was per-item rather
-   * than basket-wide). Populated by extractReceiptDiscounts when it can match
-   * discount lines to products.
+   * Money off THIS line, printed as a discount row beneath it (Rabat / Opust).
+   * `totalPrice` stays the line's own printed (shelf) value; the paid value is
+   * `totalPrice − lineDiscount`. Always also inside the receipt `discount`
+   * (Σ lineDiscount ≤ discount). See `utils/receipt-discount.ts`.
    */
   lineDiscount?: number;
 }
@@ -272,7 +273,8 @@ Return a JSON object with the following structure:
       "canonicalName": "product name with size discriminators in title case (see canonicalName rules below)",
       "quantity": 1,
       "unitPrice": 10.00,
-      "totalPrice": 10.00
+      "totalPrice": 10.00,
+      "lineDiscount": null
     }
   ],
   "subtotal": number or null (sum BEFORE any discount and BEFORE tax, when shown),
@@ -320,7 +322,10 @@ Discount extraction (read carefully — Polish/Lidl/Biedronka receipts often hav
   - "Opust" lines under each item are PER-ITEM discounts (e.g. "Opust -4,56")
   - "OPUSTY ŁĄCZNIE" / "RABAT ŁĄCZNIE" prints the SUM of all per-item discounts
   - If both per-item Opust lines AND a "OPUSTY ŁĄCZNIE: -X,XX" total are present, use the ŁĄCZNIE total — do NOT add it to the per-item lines (would double-count)
-- Output discount as a single POSITIVE number (drop the minus sign)
+- Output discount as a single POSITIVE number (drop the minus sign). It is the sum of ALL discounts on the receipt, the per-line ones below included
+- Per-line discount ("lineDiscount" on an item): when one or more discount rows (Rabat, Opust, Upust, Promocja, Obniżka, Rabatt, Скидка, Знижка…) are printed DIRECTLY BENEATH a product line and belong to it, put the POSITIVE sum of those rows into that product's "lineDiscount" — and do NOT emit those rows as items of their own. The product's "totalPrice" stays its own printed value, BEFORE that discount
+  - Coupons and vouchers ("Lidl Plus kupon", "Kupon", "Voucher", "Gutschein") and summary lines ("OPUSTY ŁĄCZNIE", "RABAT ŁĄCZNIE", "zaoszczędzono") are NOT per-line: they only count in the receipt "discount"
+  - "lineDiscount" is null for every product with no discount row printed under it. Never derive it from "regular price vs sale price" markings, never spread a basket discount across lines
 - Do NOT compute a discount from "regular price vs sale price" markings unless there is also an explicit discount line
 - Receipt math layout:
   - Polish/EU style (VAT included in prices): items_sum − discount = post-discount total ("Suma PLN"), then optional packaging deposit ("kaucja") → final "DO ZAPŁATY"
@@ -394,13 +399,14 @@ export const RECEIPT_RESPONSE_FORMAT = {
           items: {
             type: 'object',
             additionalProperties: false,
-            required: ['description', 'canonicalName', 'quantity', 'unitPrice', 'totalPrice'],
+            required: ['description', 'canonicalName', 'quantity', 'unitPrice', 'totalPrice', 'lineDiscount'],
             properties: {
               description: { type: 'string' },
               canonicalName: NULLABLE_STRING,
               quantity: NULLABLE_NUMBER,
               unitPrice: NULLABLE_NUMBER,
               totalPrice: { type: 'number' },
+              lineDiscount: NULLABLE_NUMBER,
             },
           },
         },
@@ -785,6 +791,8 @@ User note about this receipt: "${safeNote}"`;
     parsed.discount = discount;
 
     if (parsed.items && parsed.items.length > 0) {
+      // The model's own per-line discounts: null → absent, clamped to the line.
+      parsed.items = normalizeLineDiscounts(parsed.items);
       // Some receipts print discounts as their own line ("OPUST PIWO ... -8,00") and the
       // model sometimes emits those as negative line items. Pull them out of the product
       // list and fold their value into the receipt discount. This only cleans the item
@@ -820,6 +828,14 @@ User note about this receipt: "${safeNote}"`;
         `[OCR] Discount ${parsed.discount} is already reflected in the line values (they reconcile with the total without it) - clearing it`,
       );
       parsed.discount = null;
+    }
+
+    // Per-line discounts last of all, on the final discount: Σ lineDiscount must not
+    // exceed it, and lines that only add up without their discounts lose them.
+    if (parsed.items && parsed.items.length > 0) {
+      const reconciled = reconcileLineDiscounts(parsed, RECEIPT_RECONCILE_TOLERANCE_PCT);
+      parsed.items = reconciled.items;
+      parsed.discount = reconciled.discount;
     }
 
     parsed.fuel = extractReceiptFuel((parsed as { fuel?: unknown }).fuel, parsed.items ?? []);

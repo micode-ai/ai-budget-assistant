@@ -20,6 +20,7 @@ import { ChildLinePicker } from '@/components/children/ChildLinePicker';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { ExpenseItem } from '@budget/shared-types';
 import { fontFamilies } from '@/theme/typography';
+import { ItemDiscountLabel, ItemDiscountSummary, ItemPrice } from '@/components/receipt/ItemPrice';
 
 interface ExpenseItemsSectionProps {
   expenseId: string;
@@ -32,6 +33,13 @@ export function ExpenseItemsSection({ expenseId, currencyCode }: ExpenseItemsSec
   const styles = useStyles(createStyles);
   const { expenseItems, loadExpenseItems, addExpenseItem, updateExpenseItem, deleteExpenseItem } =
     useExpenseStore();
+  // The receipt discount, for the totals row under the list (ABA-986).
+  const receiptDiscount = useExpenseStore(
+    (s) =>
+      s.expenses.find(
+        (e) => e.id === expenseId || e.serverId === expenseId || e.clientId === expenseId || e.localId === expenseId,
+      )?.discountAmount,
+  );
 
   const items = expenseItems[expenseId] || [];
 
@@ -49,6 +57,7 @@ export function ExpenseItemsSection({ expenseId, currencyCode }: ExpenseItemsSec
   const [itemQuantity, setItemQuantity] = useState('1');
   const [itemUnitPrice, setItemUnitPrice] = useState('0');
   const [itemTotalPrice, setItemTotalPrice] = useState('0');
+  const [itemDiscount, setItemDiscount] = useState('');
 
   useEffect(() => {
     loadExpenseItems(expenseId);
@@ -60,6 +69,7 @@ export function ExpenseItemsSection({ expenseId, currencyCode }: ExpenseItemsSec
     setItemQuantity('1');
     setItemUnitPrice('0');
     setItemTotalPrice('0');
+    setItemDiscount('');
     setItemModalVisible(true);
   };
 
@@ -69,6 +79,7 @@ export function ExpenseItemsSection({ expenseId, currencyCode }: ExpenseItemsSec
     setItemQuantity(item.quantity.toString());
     setItemUnitPrice(item.unitPrice.toString());
     setItemTotalPrice(item.totalPrice.toString());
+    setItemDiscount(item.lineDiscount && Number(item.lineDiscount) > 0 ? String(item.lineDiscount) : '');
     setItemModalVisible(true);
   };
 
@@ -76,6 +87,11 @@ export function ExpenseItemsSection({ expenseId, currencyCode }: ExpenseItemsSec
     const total = parseAmount(itemTotalPrice);
     if (!itemDescription.trim() || isNaN(total) || total <= 0) {
       showAlert(t('common.error'), t('validation.invalidAmount'));
+      return;
+    }
+    const discount = itemDiscount.trim() ? parseAmount(itemDiscount) : 0;
+    if (isNaN(discount) || discount < 0 || discount > total) {
+      showAlert(t('common.error'), t('receipt.itemDiscountInvalid'));
       return;
     }
 
@@ -90,6 +106,8 @@ export function ExpenseItemsSection({ expenseId, currencyCode }: ExpenseItemsSec
           quantity: parseAmount(itemQuantity) || 1,
           unitPrice: parseAmount(itemUnitPrice) || 0,
           totalPrice: total,
+          // 0, not null, clears it: the server column is NOT NULL.
+          lineDiscount: discount,
         },
         { adjustAmount: true },
       );
@@ -101,6 +119,7 @@ export function ExpenseItemsSection({ expenseId, currencyCode }: ExpenseItemsSec
           quantity: parseAmount(itemQuantity) || 1,
           unitPrice: parseAmount(itemUnitPrice) || 0,
           totalPrice: total,
+          lineDiscount: discount > 0 ? discount : null,
           sortOrder: items.length,
         },
         { adjustAmount: true },
@@ -143,6 +162,7 @@ export function ExpenseItemsSection({ expenseId, currencyCode }: ExpenseItemsSec
                   );
                   return quantityLine ? <Text style={styles.itemMeta}>{quantityLine}</Text> : null;
                 })()}
+                <ItemDiscountLabel item={item} currencyCode={currencyCode} />
                 {showChildren && (
                   <ChildLinePicker
                     children={kids.activeChildren}
@@ -155,7 +175,7 @@ export function ExpenseItemsSection({ expenseId, currencyCode }: ExpenseItemsSec
                 )}
               </View>
               <View style={styles.itemActions}>
-                <Text style={styles.itemTotal}>{formatCurrency(item.totalPrice, currencyCode)}</Text>
+                <ItemPrice item={item} currencyCode={currencyCode} style={styles.itemTotal} />
                 <View style={styles.itemButtons}>
                   <TouchableOpacity onPress={() => openEditItem(item)} style={styles.itemIconBtn}>
                     <Ionicons name="pencil-outline" size={16} color={theme.colors.primary} />
@@ -168,6 +188,11 @@ export function ExpenseItemsSection({ expenseId, currencyCode }: ExpenseItemsSec
             </View>
           ))
         )}
+        <ItemDiscountSummary
+          items={items.filter((i) => !i.isDeleted)}
+          receiptDiscount={receiptDiscount}
+          currencyCode={currencyCode}
+        />
       </View>
 
       <Modal visible={itemModalVisible} transparent animationType="slide">
@@ -212,6 +237,15 @@ export function ExpenseItemsSection({ expenseId, currencyCode }: ExpenseItemsSec
               value={itemTotalPrice}
               onChangeText={setItemTotalPrice}
               keyboardType="decimal-pad"
+            />
+
+            <Text style={styles.modalLabel}>{t('receipt.itemDiscount')}</Text>
+            <TextInput
+              style={styles.modalInput}
+              value={itemDiscount}
+              onChangeText={setItemDiscount}
+              keyboardType="decimal-pad"
+              placeholder="0"
             />
 
             <View style={styles.modalActions}>

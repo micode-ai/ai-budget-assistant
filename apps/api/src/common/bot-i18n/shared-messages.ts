@@ -116,19 +116,39 @@ export function buildItemListBlock(
   lang?: string,
 ): string {
   const money = (value: number) => `${value.toFixed(2)} ${currencyCode}`;
-  const sum = items.reduce(
-    (acc, item) => acc + (Number.isFinite(item.totalPrice) ? item.totalPrice : 0),
-    0,
-  );
+  // Paid prices (shelf price minus the line's own discount, ABA-986): the receipt
+  // total is net of discounts, so that is what the lines are compared with.
+  const paid = (item: EditableItem) => {
+    const price = Number.isFinite(item.totalPrice) ? item.totalPrice : 0;
+    const off = item.lineDiscount && item.lineDiscount > 0 ? Math.min(item.lineDiscount, price) : 0;
+    return Math.round((price - off) * 100) / 100;
+  };
+  const sum = items.reduce((acc, item) => acc + paid(item), 0);
   const sumLine = t('itemSumLine', lang, { sum: money(sum), total: money(total) });
 
   if (items.length === 0) return `${t('itemsEmpty', lang)}\n${sumLine}`;
 
   const lines = items.map((item, index) => {
     const quantity = item.quantity && item.quantity > 1 ? `${item.quantity}\u00d7 ` : '';
-    return `${index + 1}. ${quantity}${item.description} \u2014 ${money(item.totalPrice)}`;
+    return `${index + 1}. ${quantity}${item.description} \u2014 ${formatBotItemPrice(t, item, money, lang)}`;
   });
   return `${lines.join('\n')}\n${sumLine}`;
+}
+
+/**
+ * One line's price for a bot message: the paid price, and the shelf price beside
+ * it when the line had its own discount (ABA-986). Plain text, no markup.
+ */
+export function formatBotItemPrice(
+  t: (key: string, lang?: string, params?: Record<string, string>) => string,
+  item: { totalPrice: number; lineDiscount?: number | null },
+  money: (value: number) => string,
+  lang?: string,
+): string {
+  const price = Number.isFinite(item.totalPrice) ? item.totalPrice : 0;
+  const off = item.lineDiscount && item.lineDiscount > 0 ? Math.min(item.lineDiscount, price) : 0;
+  if (off <= 0) return money(price);
+  return t('itemLineDiscounted', lang, { paid: money(Math.round((price - off) * 100) / 100), regular: money(price) });
 }
 
 /** Minimal shape of a duplicate match — structurally `ReceiptDuplicateMatch`. */
@@ -213,6 +233,19 @@ export const sharedMessages: Record<string, Record<string, string>> = {
     nl: '\u270f\ufe0f Stuur \u00e9\u00e9n correctie per bericht:\n<code>3 = 14,69</code> \u2014 prijs van regel 3\n<code>3: Roggebrood</code> \u2014 regel 3 hernoemen\n<code>3 -</code> \u2014 regel 3 verwijderen\n<code>+ Brood 5,99</code> \u2014 regel toevoegen\n<code>= 233,98</code> \u2014 bontotaal\nAls je klaar bent, tik je op \u201eUitgave toevoegen\u201d.',
     pt: '\u270f\ufe0f Envie uma corre\u00e7\u00e3o por mensagem:\n<code>3 = 14,69</code> \u2014 pre\u00e7o da linha 3\n<code>3: P\u00e3o de centeio</code> \u2014 mudar o nome da linha 3\n<code>3 -</code> \u2014 eliminar a linha 3\n<code>+ P\u00e3o 5,99</code> \u2014 adicionar uma linha\n<code>= 233,98</code> \u2014 total do tal\u00e3o\nQuando terminar, toque em \u00abAdicionar despesa\u00bb.',
     br: '\u270f\ufe0f Envie uma corre\u00e7\u00e3o por mensagem:\n<code>3 = 14,69</code> \u2014 pre\u00e7o da linha 3\n<code>3: P\u00e3o de centeio</code> \u2014 renomear a linha 3\n<code>3 -</code> \u2014 excluir a linha 3\n<code>+ P\u00e3o 5,99</code> \u2014 adicionar uma linha\n<code>= 233,98</code> \u2014 total do recibo\nQuando terminar, toque em \u201cAdicionar despesa\u201d.',
+  },
+  itemLineDiscounted: {
+    en: '{{paid}} (instead of {{regular}})',
+    ru: '{{paid}} (вместо {{regular}})',
+    ua: '{{paid}} (замість {{regular}})',
+    de: '{{paid}} (statt {{regular}})',
+    es: '{{paid}} (en vez de {{regular}})',
+    fr: '{{paid}} (au lieu de {{regular}})',
+    pl: '{{paid}} (zamiast {{regular}})',
+    be: '{{paid}} (замест {{regular}})',
+    nl: '{{paid}} (in plaats van {{regular}})',
+    pt: '{{paid}} (em vez de {{regular}})',
+    br: '{{paid}} (em vez de {{regular}})',
   },
   itemSumLine: {
     en: 'Lines: {{sum}} \u00b7 receipt total: {{total}}',

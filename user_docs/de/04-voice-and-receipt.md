@@ -91,6 +91,15 @@ Die KI-Extraktion ist nicht immer perfekt — eine Ziffer im Preis kann fehlen, 
 
 Jeder Artikel wird angezeigt — es gibt keine Begrenzung, egal wie viele der Beleg enthält. Jede Änderung aktualisiert sofort die Kategorienaufteilung und die Summen, sodass das Gespeicherte immer dem entspricht, was auf dem Bildschirm zu sehen ist. Der Gesamtbetrag, Rabatt und Pfand des Belegs bleiben wie gescannt — nur die einzelnen Artikel sind bearbeitbar.
 
+### Rabatte auf Positionen
+
+Steht ein Rabatt direkt unter einem Produkt (zum Beispiel „Rabat −2,00“ oder „Opust“), zeigt die Position beide Preise: den bezahlten fett, daneben den durchgestrichenen regulären Preis, und unter dem Namen „Rabatt −2,00“. Unter der Liste zeigt eine Zusammenfassung die Summe vor Rabatten und alle Rabatte zusammen, einschließlich des Teils, der für den ganzen Beleg gilt (zum Beispiel ein Coupon).
+
+- Um den Rabatt einer Position hinzuzufügen oder zu korrigieren, tippe auf die Position und fülle **Rabatt** aus — auf dem Bestätigungsbildschirm und später in den Ausgabendetails. Er darf nicht höher sein als der Preis der Position.
+- Deckt der Rabatt des Belegs ihn schon ab (der Scan hat ihn dem ganzen Beleg zugeordnet), bleibt die Summe gleich — der Rabatt wandert nur auf die Position. In den Ausgabendetails wird, was über den Rabatt des Belegs hinausgeht, zusätzlich von der Summe abgezogen.
+- Preisverlauf und dein persönlicher Inflationsindex nutzen weiter den regulären Preis, damit ein Angebot nicht wie sinkende Preise aussieht.
+- Ein Beleg, der vor den Positionsrabatten gespeichert wurde, zeigt einen Preis. Ist sein Foto gespeichert, tippe unter dem Beleg auf **Rabatte der Positionen lesen**: Die App liest den Beleg erneut und ergänzt die Rabatte bei den passenden Positionen — sonst ändert sich nichts. Im Preisverlauf eines Produkts ist ein Kauf mit Rabatt als **Im Angebot** markiert, mit dem tatsächlich bezahlten Preis.
+
 ### Aufteilung nach Kategorien
 
 Kassenbons vom Supermarkt enthalten oft mehrere Arten von Artikeln in einem Einkauf — Lebensmittel, Haushaltsartikel, Alkohol. Wenn die App mehr als eine Art von Artikel auf einem Beleg erkennt, teilt sie die Ausgabe automatisch auf die passenden Kategorien auf, anstatt alles einer einzigen zuzuordnen.

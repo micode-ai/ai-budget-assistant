@@ -70,6 +70,8 @@ the section you came for — it states what must not break and why. A missing se
   table the user confirms from, dedup, quota, Gmail forwarding codes, E2EE tiers, the two switches
 - [share-to-capture](features/share-to-capture.md) — Android "Share → AI Budget": shared images and
   PDFs become expenses on the receipt confirm card, one after another
+- [receipt-line-discounts](features/receipt-line-discounts.md) — a line's shelf price and paid price,
+  the discount row under it, and why the receipt discount includes line discounts
 - [receipt-category-split](features/receipt-category-split.md) — splitting one receipt's line items
   across categories at scan time, the deposit group, category proposals
 - [long-receipt](features/long-receipt.md) — a receipt too long for one photo, read from 2–4

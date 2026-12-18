@@ -1,3 +1,4 @@
+import { receiptDiscountWithLines } from '@/features/expenses/itemDiscount';
 import type { PaymentMethod } from '@budget/shared-types';
 import { applyPaymentMethod } from '@/features/expenses/paymentMethod';
 import { useEffect, useRef } from 'react';
@@ -190,6 +191,7 @@ export function useReceiptSave({
             quantity: item.quantity,
             unitPrice: item.unitPrice,
             totalPrice: item.totalPrice,
+            lineDiscount: item.lineDiscount,
             sortOrder: index,
             categoryId: resolveKey(itemCategories[index]),
           }))
@@ -229,7 +231,9 @@ export function useReceiptSave({
       const created = await addExpense({
         userId: user?.id || '',
         amount: scannedReceipt.amount,
-        discountAmount: scannedReceipt.discountAmount ?? undefined,
+        // Σ line discounts ≤ the receipt discount (ABA-986): a discount set on a
+        // line by hand above what the scan read raises the receipt discount.
+        discountAmount: receiptDiscountWithLines(scannedReceipt.discountAmount, items ?? []) ?? undefined,
         depositAmount: scannedReceipt.depositAmount ?? undefined,
         currencyCode: scannedReceipt.currencyCode as Currency,
         description: scannedReceipt.description,

@@ -52,6 +52,23 @@ const fromCents = (cents: number): number => Math.round(cents) / 100;
 const isUsableAmount = (amount: number): boolean => Number.isFinite(amount) && amount > 0;
 
 /**
+ * The part of the receipt discount that belongs to no line (ABA-986).
+ *
+ * `discount` is the receipt's WHOLE discount — per-line ones included, the way
+ * `Expense.discountAmount` and the OCR `discount` are defined — while the lines
+ * are already taken net of their own `lineDiscount`. Subtracting the whole
+ * discount from net lines took every line discount off twice.
+ */
+function basketDiscountCents(
+  items: ReadonlyArray<{ lineDiscount?: number }>,
+  discount: number | null | undefined,
+): number {
+  if (typeof discount !== 'number' || !Number.isFinite(discount) || discount <= 0) return 0;
+  const lineCents = items.reduce((sum, i) => sum + (i.lineDiscount && i.lineDiscount > 0 ? toCents(i.lineDiscount) : 0), 0);
+  return Math.max(0, toCents(discount) - lineCents);
+}
+
+/**
  * Do the receipt's lines add up to its total, within `tolerancePct`?
  *
  * Extracted from `buildCategorySplits` (ABA-642) with no behaviour change, so
@@ -87,8 +104,7 @@ export function receiptTotalsReconcile(params: {
     const lineDiscountCents = i.lineDiscount ? toCents(i.lineDiscount) : 0;
     return sum + Math.max(0, toCents(i.amount) - lineDiscountCents);
   }, 0);
-  const discountCents =
-    typeof discount === 'number' && Number.isFinite(discount) && discount > 0 ? toCents(discount) : 0;
+  const discountCents = basketDiscountCents(usable, discount);
   const depositCents =
     typeof deposit === 'number' && Number.isFinite(deposit) && deposit > 0 ? toCents(deposit) : 0;
 
@@ -147,8 +163,7 @@ export function buildCategorySplits(params: {
     const lineDiscountCents = i.lineDiscount ? toCents(i.lineDiscount) : 0;
     return sum + Math.max(0, toCents(i.amount) - lineDiscountCents);
   }, 0);
-  const discountCents =
-    typeof discount === 'number' && Number.isFinite(discount) && discount > 0 ? toCents(discount) : 0;
+  const discountCents = basketDiscountCents(usable, discount);
   const depositCents =
     typeof deposit === 'number' && Number.isFinite(deposit) && deposit > 0 ? toCents(deposit) : 0;
 

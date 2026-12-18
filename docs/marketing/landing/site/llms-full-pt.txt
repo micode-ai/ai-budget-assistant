@@ -996,6 +996,8 @@ Mantenha premida qualquer transação da lista para abrir um menu de ações rá
 - **Duplicar** — cria uma nova transação preenchida com os mesmos dados
 - **Eliminar** — remove a transação (com confirmação)
 
+O cabeçalho mostra também o valor total das despesas selecionadas na sua moeda de apresentação (com «≈» se houve conversões). Toque para copiar. Os valores a receber de contas divididas ficam de fora, como em qualquer total de despesas.
+
 > **Nota:** Duplicar e Eliminar só estão disponíveis para proprietários e editores da conta.
 
 ### Ações em massa
@@ -1225,6 +1227,18 @@ Se um valor for pelo menos dez vezes o habitual da categoria, a app pergunta uma
 
 Abra uma despesa e toque em **Adicionar documento** no cartão **Documentos** para anexar uma fatura em PDF ou uma foto da garantia (até 3 ficheiros de 5 MB). Toque num ficheiro para o abrir ou partilhar, ou no caixote para o remover. As fotos são reduzidas antes do envio. As despesas cifradas não aceitam documentos.
 
+## Registar uma gorjeta
+
+Quando paga num restaurante, introduza a conta como valor e preencha o campo opcional **Gorjeta** ou toque em 5%, 10%, 15% ou 20%. O total guardado é a conta mais a gorjeta, e a gorjeta fica registada à parte: aparece na despesa e como linha **Gorjetas** na análise.
+
+## Registar como pagou
+
+Por baixo do valor, escolha **Dinheiro**, **Cartão**, **Transferência** ou **Outro** na linha **Pago com**; para um cartão pode escrever o nome (p. ex. Visa 1234). Toque outra vez na opção para a limpar. O método aparece na despesa e a Análise mostra **Por método de pagamento** assim que houver uma despesa marcada.
+
+**Preenchido por si.** Um talão digitalizado preenche o método de pagamento com o que imprime (numerário, cartão, BLIK) e, quando o talão do terminal mostra um número de cartão mascarado, também o cartão (por exemplo •1234); confirme antes de guardar. A importação de extratos e as notificações bancárias capturadas marcam os pagamentos com cartão como **Cartão** e as transferências e BLIK como **Transferência**. Levantamentos e tudo o que não for claro ficam em branco, e um método escolhido por si nunca é substituído.
+
+Se uma transação estiver numa moeda diferente da principal, uma pequena linha cinzenta sob o montante mostra aproximadamente o valor na sua moeda principal (por exemplo `≈ 54,10 PLN`) à taxa de hoje. Fica oculta se a taxa for desconhecida e mascarada no modo de privacidade.
+
 ## Entrada por voz e digitalização de talões
 URL: https://ai-budget.pl/help/pt/voice-and-receipt/
 
@@ -1316,6 +1330,15 @@ A extração por IA nem sempre é perfeita — pode perder-se um algarismo de um
 - **Toque em + Adicionar artigo** no fim da lista para acrescentar uma linha que a digitalização não apanhou.
 
 Todos os artigos são listados — não há limite, por muitos que o talão tenha. Qualquer alteração atualiza de imediato a divisão por categoria e os totais, para que o que guarda corresponda sempre ao que está no ecrã. O total geral do talão, o desconto e o depósito mantêm-se como foram digitalizados; só as linhas individuais são editáveis.
+
+### Descontos nos artigos
+
+Quando um desconto está impresso logo por baixo de um produto (por exemplo, «Rabat −2,00» ou «Opust»), o artigo mostra os dois preços: o que pagou a negrito, com o preço normal riscado ao lado, e «Desconto −2,00» por baixo do nome. Por baixo da lista, um resumo mostra o total antes dos descontos e todos os descontos juntos, incluindo a parte que se aplica ao talão inteiro (um cupão, por exemplo).
+
+- Para adicionar ou corrigir o desconto de um artigo, toque nele e preencha **Desconto** — no ecrã de confirmação e mais tarde nos detalhes da despesa. Não pode ser superior ao preço do artigo.
+- Se o desconto do talão já o inclui (a leitura atribuiu-o ao talão inteiro), o total mantém-se — o desconto apenas passa para o artigo. Nos detalhes da despesa, o que ultrapassar o desconto do talão também é retirado ao total.
+- O histórico de preços e o seu índice de inflação pessoal continuam a usar o preço normal, para que uma promoção não pareça uma descida de preços.
+- Um talão guardado antes dos descontos por artigo mostra um só preço. Se a fotografia estiver guardada, toque em **Ler descontos dos artigos** por baixo do talão: a aplicação lê-o de novo e adiciona os descontos aos artigos correspondentes — nada mais muda. No histórico de preços de um produto, uma compra com desconto aparece marcada **Em promoção** com o preço que realmente pagou.
 
 ### Divisão por categoria
 
@@ -1725,6 +1748,10 @@ Também pode marcar uma categoria de despesa inteira como fixa: abra **Definiç�
 
 Aparece quando está a ver o período atual. É uma estimativa do seu saldo para cada um dos próximos 30 dias: o saldo de hoje, mais as receitas que chegam todos os meses, menos as renovações de subscrições e as despesas recorrentes nas respetivas datas, menos um dia típico de gastos do dia a dia. Se o saldo for ficar abaixo de zero, o cartão indica a partir de que dia, e as barras abaixo da linha mostram-no. **A seguir** lista os próximos pagamentos e receitas. As contribuições para objetivos de poupança não são descontadas e as receitas que não são mensais não contam, por isso encare o valor como uma orientação, não uma promessa. As compras planeadas e as dívidas com data de pagamento também são descontadas na respetiva data (as em atraso, hoje); o dinheiro que lhe devem não é contado. Para ver a previsão com esse dinheiro, ative **Contar o dinheiro que lhe devem** no cartão: o que ainda está em dívida é somado em cada data de vencimento (o que está atrasado, hoje). Da mesma forma, **Contar rendimentos irregulares** soma o dia médio dos rendimentos não mensais (trabalhos pontuais, reembolsos) dos últimos meses; só aparece se tiver rendimentos desse tipo.
 
+## O que mudou
+
+Na vista mensal, o cartão **O que mudou** lista as três categorias que mais subiram e as três que mais desceram face ao mês passado, com o valor e a sua parte da variação. Enquanto o mês decorre, a comparação é feita com os mesmos dias do mês passado.
+
 ## Ano a ano
 
 Nas vistas de mês e ano, este cartão compara o período com o mesmo período de há um ano: o total e as principais categorias, cada uma com o que gastou nessa altura e a variação. Enquanto o período decorre, compara o mesmo número de dias: a primeira semana deste mês com a primeira semana do mesmo mês do ano passado. Gastar mais aparece a vermelho e menos a verde; uma categoria sem gastos no ano passado é marcada como **novo**. Se a sua conta tiver um **Mês financeiro**, «o mesmo mês do ano passado» é esse mês financeiro. O cartão aparece quando há gastos no período do ano passado.
@@ -1897,6 +1924,10 @@ Uma despesa recorrente funciona de outra forma: a conta fica assinalada assim qu
 
 O separador Análise mostra quanto da despesa deste mês é essencial e quanto é flexível, com uma tendência de seis meses. Supermercado e contas começam como essenciais; lazer ou compras, como flexíveis. Toque em «Mostrar categorias» e escolha uma etiqueta para cada categoria; uma subcategoria segue a principal. As categorias sem etiqueta são contadas à parte. É uma ajuda de planeamento, não um juízo.
 
+## Calendário do mês
+
+No separador Análise, com o intervalo do mês, um calendário sombreia cada dia conforme o que gastou (comparado com o seu dia de gasto típico, para que uma compra grande não esconda as restantes). Toque num dia para ver as suas transações; na web de computador, passe o rato para ver o total. As despesas planeadas e os valores a receber de divisões não contam.
+
 ## Chat IA
 URL: https://ai-budget.pl/help/pt/ai-chat/
 
@@ -2012,6 +2043,8 @@ Pode consultar e reabrir conversas anteriores com a IA a qualquer momento:
 5. Para começar do zero, toque no botão **Nova conversa** (canto superior esquerdo, visível quando uma conversa anterior está carregada)
 
 > Depois do primeiro carregamento, o histórico de conversas também é guardado localmente para acesso offline.
+
+**Pesquisa:** escreve pelo menos 2 caracteres no campo de pesquisa no topo do histórico para encontrar mensagens nas conversas anteriores. O texto correspondente é realçado; toca num resultado para abrir a conversa. Em contas cifradas, a pesquisa corre apenas no teu dispositivo.
 
 ### Gerir uma conversa
 
@@ -2192,6 +2225,14 @@ No Telegram, WhatsApp e Slack, quando as suas palavras servem a várias coisas (
 ## Perguntas fixadas
 
 Prima longamente uma das suas mensagens e escolha **Fixar pergunta**. As perguntas fixadas aparecem como chips acima do campo de texto (e na lista de conversas no ambiente de trabalho). Toque num chip para perguntar de novo com dados atuais; prima longamente para desafixar. Pode fixar até 8 perguntas.
+
+## Várias despesas numa mensagem
+
+Escreva ou diga várias compras de uma vez, por exemplo «café 12, autocarro 4,50, almoço 38». O assistente mostra um cartão com todas as linhas: desmarque uma para a omitir ou edite um valor e confirme uma só vez. Dizer «anular» a seguir remove o lote inteiro. Até 10 despesas por mensagem.
+
+## Avaliar uma resposta
+
+Toque no polegar para cima ou para baixo por baixo de uma resposta do assistente. Após um polegar para baixo, pode indicar o que correu mal (números errados, não o compreendeu, ação errada, outro) e acrescentar um breve comentário. Toque outra vez no mesmo polegar para retirar o voto. Só são enviados a avaliação, o motivo e as ferramentas usadas, nunca o texto da conversa, e um voto não conta para o limite de IA. O controlo não aparece em contas com cifragem ponto a ponto completa.
 
 ## História dos gastos
 URL: https://ai-budget.pl/help/pt/spending-story/
@@ -2757,6 +2798,12 @@ O e-mail é atualizado de imediato e são emitidos novos tokens de sessão. Se f
 
 > **Nota:** O código de verificação expira ao fim de 30 minutos. Toque em **Reenviar código** para voltar ao Passo 1 e pedir um código novo.
 
+### Terminar sessão em todos os outros dispositivos
+
+Perdeste um telemóvel, vendeste um antigo ou usaste um computador partilhado? Vai a **Definições → Perfil**, toca em **Terminar sessão em todos os outros dispositivos** e confirma. Qualquer outro telemóvel, tablet ou navegador com a tua conta terá de iniciar sessão novamente; o dispositivo que estás a usar continua com sessão iniciada.
+
+> **Não são afetados:** as aplicações ligadas (revoga-as em Aplicações ligadas) e as ligações de bots de chat (Telegram, WhatsApp, Slack).
+
 ## Aspeto e idioma
 
 ### Idioma
@@ -2788,6 +2835,10 @@ Escolha o tema:
 - **Escuro** — usa sempre o tema escuro
 
 **Cor de destaque** — escolha a cor de realce da aplicação, usada nos botões, nos links e no separador ativo. Toque numa das amostras predefinidas ou em **Personalizada** para abrir o seletor de cores e escolher qualquer cor. A cor de destaque funciona no modo claro e no escuro e fica guardada na sua conta, pelo que está disponível em todos os seus dispositivos. Toque na amostra predefinida para voltar à cor original. Para que o texto nos botões e nas ligações seja sempre fácil de ler, a aplicação pode mostrar a sua cor um pouco mais escura ou mais clara, ou usar texto escuro em vez de branco sobre ela — a pré-visualização no seletor mostra exatamente como vai ficar.
+
+**Tamanho do texto** — aumenta todo o texto da app: escolhe Predefinido, Grande ou Extra grande em Aparência. Uma linha de exemplo mostra logo o resultado. A definição aplica-se apenas neste dispositivo (não é sincronizada) e, juntamente com o tamanho de letra do telemóvel, nunca cresce além do que cabe no ecrã.
+
+**Resposta háptica** — um toque leve ao guardar, eliminar ou ultrapassar um limite de orçamento. Ative ou desative em Aparência; aplica-se apenas neste dispositivo (telemóvel e tablet, não na web).
 
 ## Preferências de IA
 
@@ -4813,6 +4864,8 @@ A aplicação aprende com as suas correções. Sempre que altera a categoria de 
 
 Defina um limite mensal para um comerciante no ecrã Comerciantes (toque em **+** no cartão *Limites mensais por comerciante*). Uma barra fina mostra os gastos deste mês e recebe um aviso a 80% e 100%. Os limites não alteram os seus orçamentos.
 
+- Toque na seta **›** de um comerciante (ou no nome dele numa despesa ou em Análises) para abrir a página: total gasto, este ano, compra média, visitas, primeira e última compra, gráfico de 12 meses, regra de categoria e limite mensal, e todas as compras
+
 ## Etiquetas
 
 As etiquetas permitem marcar despesas com palavras-chave livres, independentemente das categorias.
@@ -5530,6 +5583,7 @@ Quer saber quanto vão custar as compras antes de chegar à caixa? Atribua um pr
 - Se já comprou esse produto antes e digitalizou o talão, o painel de preço sugere o **último preço que pagou** (e onde) — toque nele para o preencher. Pode sempre alterá-lo.
 - Com uma quantidade superior a 1, o artigo mostra o preço, a quantidade e o total da linha, por ex. *4,99 × 3 = 14,97*.
 - Assim que pelo menos um artigo tiver preço, aparece um resumo por cima da lista: **Falta comprar** (só os artigos por marcar — vai descendo à medida que os marca), o total da **Lista inteira** e quantos artigos ainda não têm preço.
+- Por baixo do resumo, toque em **Definir um orçamento** para fixar um limite de gasto para esta compra. O resumo mostra quanto do orçamento **resta** depois dos artigos marcados — âmbar quando está a acabar ou a lista inteira o ultrapassaria, vermelho quando já o ultrapassou. Toque em **Alterar orçamento** para o editar, ou guarde um valor vazio para o remover. O orçamento é privado: quem tem uma ligação de partilha nunca o vê.
 
 Os preços estão na moeda da sua conta. Qualquer pessoa da conta pode defini-los, e são gratuitos em todos os planos.
 

@@ -9,7 +9,7 @@ import type { ReceiptItem, ScannedReceipt } from '@/features/receipt/useReceiptS
 import type { ItemCategorySheetItem } from '@/components/receipt/ItemCategorySheet';
 import type { ReceiptCategorySplit } from '@budget/shared-utils';
 
-type EditableItemFields = Pick<ReceiptItem, 'description' | 'quantity' | 'unitPrice' | 'totalPrice'>;
+type EditableItemFields = Pick<ReceiptItem, 'description' | 'quantity' | 'unitPrice' | 'totalPrice' | 'lineDiscount'>;
 
 /**
  * Owns the receipt category-split state for `app/expense/receipt.tsx`

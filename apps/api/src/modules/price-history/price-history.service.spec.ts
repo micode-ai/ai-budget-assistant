@@ -95,6 +95,37 @@ describe('PriceHistoryService', () => {
       expect(result.pricePoints).toEqual([{ itemId: 'i1', date: '2026-06-01', price: 12.5, merchant: 'Biedronka' }]);
     });
 
+    it('carries the paid price of a discounted purchase beside the shelf price (ABA-986)', async () => {
+      const svc = makeSvc([
+        { id: 'i1', resolvedName: 'Eggs', rawName: 'Eggs', date: new Date('2026-06-01'), unitPrice: 10.49, paidUnitPrice: 7.85, merchant: 'B', currency: 'PLN' },
+        { id: 'i2', resolvedName: 'Eggs', rawName: 'Eggs', date: new Date('2026-07-01'), unitPrice: 10.49, merchant: 'B', currency: 'PLN' },
+      ]);
+      const result = await svc.getProductDetail('acc-1', 'Eggs');
+      expect(result.pricePoints).toEqual([
+        { itemId: 'i1', date: '2026-06-01', price: 10.49, paidPrice: 7.85, merchant: 'B' },
+        { itemId: 'i2', date: '2026-07-01', price: 10.49, merchant: 'B' },
+      ]);
+      expect(result.priceChangePct).toBe(0); // the shelf price did not move
+    });
+
+    it('fetchRows derives the paid per-unit price from the line discount, leaving unitPrice the shelf price', async () => {
+      const prisma: any = {
+        productAlias: { findMany: jest.fn().mockResolvedValue([]) },
+        expenseItem: {
+          findMany: jest.fn().mockResolvedValue([
+            { id: 'i1', canonicalName: 'Eggs', unitPrice: 10.49, quantity: 2, totalPrice: 20.98, lineDiscount: 5.27, expense: { date: new Date('2026-06-01'), merchant: 'B', currencyCode: 'PLN' } },
+            { id: 'i2', canonicalName: 'Milk', unitPrice: 4, quantity: 1, totalPrice: 4, lineDiscount: 0, expense: { date: new Date('2026-06-01'), merchant: 'B', currencyCode: 'PLN' } },
+          ]),
+        },
+      };
+      const svc = new PriceHistoryService(prisma, null as any);
+      (svc as any).getAliasMap = jest.fn().mockResolvedValue(new Map());
+      const rows = await (svc as any).fetchRows('acc-1');
+      expect(rows[0].unitPrice).toBe(10.49);
+      expect(rows[0].paidUnitPrice).toBe(7.86); // 15.71 paid for 2
+      expect(rows[1]).not.toHaveProperty('paidUnitPrice');
+    });
+
     it('sorts stores cheapest-first is left to the caller — service returns latest price per merchant', async () => {
       const svc = makeSvc([
         { id: 'i1', resolvedName: 'Olive Oil', rawName: 'Olive Oil', date: new Date('2026-01-01'), unitPrice: 15, merchant: 'Kaufland', currency: 'PLN' },

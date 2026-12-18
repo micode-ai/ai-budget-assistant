@@ -51,6 +51,8 @@ export interface EditableItem {
   quantity?: number;
   unitPrice?: number;
   totalPrice: number;
+  /** Money off this line (ABA-986): `totalPrice` is the shelf price, paid is the difference. */
+  lineDiscount?: number;
 }
 
 /** `index` is 1-based — the number the user sees in the rendered list. */
@@ -156,6 +158,8 @@ export function applyItemEditCommand(
       ...target,
       totalPrice: command.amount,
       unitPrice: round2(command.amount / quantity),
+      // A corrected shelf price below the line's discount cannot keep all of it.
+      ...(target.lineDiscount ? { lineDiscount: Math.min(target.lineDiscount, command.amount) } : {}),
     };
     return { ok: true, items: items.map((it, i) => (i === position ? replaced : it)), total };
   }
@@ -239,6 +243,7 @@ export function recomputeSplits(params: {
       return {
         index,
         amount: item.totalPrice,
+        lineDiscount: item.lineDiscount,
         categoryId: key,
         categoryName: key ? names.get(key) ?? item.categoryName ?? null : null,
       };

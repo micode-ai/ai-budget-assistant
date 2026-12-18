@@ -67,16 +67,15 @@ export function reconciliationGapPct(receipt: ReconcilableReceipt): number | nul
   if (linesTotal <= 0) return null;
 
   // Lines are gross: a discount comes off them, a deposit is added on top.
-  // Per-line discounts (e.g. Lidl "Opust" lines) are already reflected in the
-  // line's totalPrice, so we need to add them back to get the gross amount.
+  // A line's own discount (`lineDiscount`, a Lidl "Opust" row) is NOT taken off
+  // its totalPrice — it is part of the receipt discount, which sums every
+  // discount. The larger of the two stands in for a model that under-read the
+  // footer.
   const lineDiscounts = lines.reduce((sum, line) => {
     const discount = Number(line?.lineDiscount);
     return sum + (Number.isFinite(discount) ? discount : 0);
   }, 0);
   const basketDiscount = positive(receipt.discount) ?? 0;
-  // Expected = linesTotal - basketDiscount (line discounts are already in the line total)
-  // But if the model's discount is smaller than the sum of per-line discounts,
-  // use the per-line total as the more accurate signal (Lidl with RABAT lines)
   const effectiveDiscount = Math.max(basketDiscount, lineDiscounts);
   const expected = linesTotal - effectiveDiscount + positive(receipt.deposit);
   // Measured against the larger of the amount due and the lines, not the amount
@@ -111,16 +110,19 @@ export function reconciliationGapPct(receipt: ReconcilableReceipt): number | nul
  * neither form reconciles, it says nothing and leaves the re-read to decide.
  */
 export function isDiscountAlreadyInLines(receipt: ReconcilableReceipt, tolerancePct: number): boolean {
-  // Per-line discounts are already reflected in the line totals, so only
-  // basket-wide discounts need to be tested. If a basket discount is already
-  // in the lines, removing it should make the receipt reconcile better.
   if (!positive(receipt.discount)) return false;
 
   const withDiscount = reconciliationGapPct(receipt);
   // Unmeasurable, or already reconciling — either way there is nothing to doubt.
   if (withDiscount === null || withDiscount <= tolerancePct) return false;
 
-  const withoutDiscount = reconciliationGapPct({ ...receipt, discount: null });
+  // Without ANY discount: a line's own discount is part of the receipt discount,
+  // so lines that are already net carry no discount of their own either.
+  const withoutDiscount = reconciliationGapPct({
+    ...receipt,
+    discount: null,
+    items: (receipt.items ?? []).map((line) => ({ ...line, lineDiscount: null })),
+  });
   if (withoutDiscount === null) return false;
 
   return withoutDiscount <= tolerancePct;
@@ -200,8 +202,7 @@ export function buildCorrectionNote(receipt: ReconcilableReceipt, gapPct: number
   //     Every quantity on that receipt was correct, so telling the model to
   //     re-check the Ilosc column sends it to look at the one column that was
   //     already right.
-  // Per-line discounts (e.g. Lidl "Opust" lines) are already reflected in the
-  // line's totalPrice, so we need to add them back to get the gross amount.
+  // Same effective discount as reconciliationGapPct: lines are gross.
   const lineDiscounts = lines.reduce((sum, line) => {
     const discount = Number(line?.lineDiscount);
     return sum + (Number.isFinite(discount) ? discount : 0);

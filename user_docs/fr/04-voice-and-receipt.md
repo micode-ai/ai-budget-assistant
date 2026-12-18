@@ -91,6 +91,15 @@ L'extraction par IA n'est pas toujours parfaite — un chiffre du prix peut êtr
 
 Tous les articles sont affichés — il n'y a pas de limite, quel que soit leur nombre sur le reçu. Toute modification met immédiatement à jour la répartition par catégories et les totaux, afin que ce que vous enregistrez corresponde toujours à ce qui est affiché. Le montant total, la remise et la consigne du reçu restent tels que scannés — seuls les articles individuels sont modifiables.
 
+### Remises sur les articles
+
+Quand une remise est imprimée juste sous un produit (par exemple « Rabat −2,00 » ou « Opust »), l'article affiche les deux prix : ce que vous avez payé en gras, le prix normal barré à côté, et « Remise −2,00 » sous le nom. Sous la liste, un récapitulatif montre le total avant remises et toutes les remises ensemble, y compris la part qui porte sur tout le ticket (un bon de réduction, par exemple).
+
+- Pour ajouter ou corriger la remise d'un article, touchez-le et remplissez **Remise**, sur l'écran de confirmation puis plus tard dans le détail de la dépense. Elle ne peut pas dépasser le prix de l'article.
+- Si la remise du ticket l'inclut déjà (le scan l'a placée sur tout le ticket), le total ne change pas : la remise passe simplement sur l'article. Dans le détail de la dépense, ce qui dépasse la remise du ticket est en plus déduit du total.
+- L'historique des prix et votre indice d'inflation personnel continuent d'utiliser le prix normal, pour qu'une promotion ne ressemble pas à une baisse des prix.
+- Un ticket enregistré avant les remises par article affiche un seul prix. Si sa photo est conservée, touchez **Lire les remises des articles** sous le ticket : l'appli le relit et ajoute les remises aux articles correspondants — rien d'autre ne change. Dans l'historique des prix d'un produit, un achat remisé est marqué **En promo** avec le prix réellement payé.
+
 ### Répartition par catégories
 
 Les tickets de supermarché mélangent souvent plusieurs types d'articles en un seul achat — alimentation, produits ménagers, alcool. Lorsque l'application reconnaît plus d'un type d'article sur un reçu, elle répartit automatiquement la dépense entre les catégories correspondantes au lieu de tout attribuer à une seule.

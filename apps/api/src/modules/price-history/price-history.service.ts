@@ -23,12 +23,37 @@ type Period = PriceHistoryPeriod;
 // No migration needed — reuses the existing non-null canonicalName column.
 const IGNORED_SENTINEL = '__ignored__';
 
+/**
+ * The per-unit price paid for a line with its own discount: the shelf per-unit
+ * price scaled by paid/shelf of the line. Empty for a line without one.
+ */
+function paidUnitPriceOf(item: {
+  unitPrice?: number | string | null;
+  quantity?: number | string | null;
+  totalPrice?: number | string | null;
+  lineDiscount?: number | string | null;
+}): { paidUnitPrice?: number } {
+  const total = Number(item.totalPrice);
+  const off = Number(item.lineDiscount);
+  if (!Number.isFinite(total) || total <= 0 || !Number.isFinite(off) || off <= 0) return {};
+  const shelf = perUnitPrice(item);
+  if (!Number.isFinite(shelf) || shelf <= 0) return {};
+  const ratio = Math.max(0, total - Math.min(off, total)) / total;
+  return { paidUnitPrice: Math.round(shelf * ratio * 100) / 100 };
+}
+
 interface RawItemRow {
   id: string;
   rawName: string;       // original expense_items.canonical_name, before alias resolution
   resolvedName: string;
   date: Date;
   unitPrice: number;
+  /**
+   * Per-unit price actually paid, when the line had its own discount (ABA-986).
+   * Display only: every index, trend and comparison reads `unitPrice`, the shelf
+   * price, so a promotion never reads as deflation.
+   */
+  paidUnitPrice?: number;
   merchant: string;
   currency: string;
   locationLat?: number | null;
@@ -359,6 +384,7 @@ export class PriceHistoryService {
         itemId: i.id,
         date: i.date.toISOString().slice(0, 10),
         price: i.unitPrice,
+        ...(i.paidUnitPrice !== undefined ? { paidPrice: i.paidUnitPrice } : {}),
         merchant: i.merchant,
       })),
     };
@@ -552,6 +578,7 @@ export class PriceHistoryService {
       unitPrice: number;
       quantity: number;
       totalPrice: number;
+      lineDiscount?: number | string | null;
       expense: {
         date: Date;
         merchant: string | null;
@@ -571,6 +598,7 @@ export class PriceHistoryService {
         unitPrice: true,
         quantity: true,
         totalPrice: true,
+        lineDiscount: true,
         expense: {
           select: { date: true, merchant: true, currencyCode: true, locationLat: true, locationLng: true },
         },
@@ -590,6 +618,7 @@ export class PriceHistoryService {
         // and falls back to totalPrice when unitPrice is missing/non-positive (perUnitPrice;
         // previously a stored 0 unitPrice produced a literal 0 point here).
         unitPrice: perUnitPrice(item),
+        ...paidUnitPriceOf(item),
         merchant: item.expense.merchant ?? 'Unknown',
         currency: item.expense.currencyCode ?? 'PLN',
         // Decimal? columns → Number(...); null/undefined stay null
@@ -719,6 +748,7 @@ export class PriceHistoryService {
             itemId: i.id,
             date: i.date.toISOString().slice(0, 10),
             price: i.unitPrice,
+            ...(i.paidUnitPrice !== undefined ? { paidPrice: i.paidUnitPrice } : {}),
             merchant: i.merchant,
           })),
       });

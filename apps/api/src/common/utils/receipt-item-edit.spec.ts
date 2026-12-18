@@ -77,6 +77,14 @@ describe('parseItemEditCommand', () => {
 });
 
 describe('applyItemEditCommand', () => {
+  it('keeps a line discount on a price correction, never above the new price (ABA-986)', () => {
+    const lines = [{ description: 'Eggs', quantity: 1, totalPrice: 20.98, lineDiscount: 5.27 }];
+    const up = applyItemEditCommand(lines, 15.71, { kind: 'setPrice', index: 1, amount: 21.98 });
+    const down = applyItemEditCommand(lines, 15.71, { kind: 'setPrice', index: 1, amount: 4 });
+    expect(up.ok && up.items[0].lineDiscount).toBe(5.27);
+    expect(down.ok && down.items[0].lineDiscount).toBe(4);
+  });
+
   it('sets the line total and recomputes the unit price from the quantity', () => {
     // A stale unitPrice is what feeds the Personal Inflation Index, so it must
     // never survive a price correction.

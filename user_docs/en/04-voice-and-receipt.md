@@ -91,6 +91,15 @@ AI extraction isn't always perfect — a price digit can get dropped, a discount
 
 Every item is listed — there's no cutoff, however many the receipt has. Any change you make updates the category split and totals immediately, so what you save always matches what's on screen. The receipt's overall total, discount, and deposit stay as scanned; only the individual line items are editable.
 
+### Discounts on Items
+
+When a discount is printed right under a product (for example "Rabat −2.00" or "Opust"), the item shows both prices: what you paid in bold, with the regular price struck through beside it, and "Discount −2.00" under the name. Below the list a summary shows the total before discounts and all discounts together, including the part that applies to the whole receipt (a coupon, for example).
+
+- To add or correct an item's discount, tap the item and fill in **Discount** — on the confirmation screen and later in the expense details. It can't be more than the item's price.
+- If the receipt's discount already covers it (the scan put it on the whole receipt), the total stays the same — the discount just moves onto the item. In the expense details, a discount beyond the receipt's own is also taken off the total.
+- Price history and your personal inflation index keep using the regular price, so a promotion doesn't look like prices falling.
+- A receipt saved before item discounts existed shows one price per item. If its photo is stored, tap **Read item discounts** under the receipt: the app reads the receipt again and adds the discounts to the matching items — nothing else changes. In a product's price history, a purchase made on a discount is marked **On promo** with the price you actually paid.
+
 ### Category Splits
 
 Grocery-store receipts often mix several kinds of items in one trip — food, household supplies, alcohol. When the app recognizes more than one kind of item on a receipt, it automatically splits the expense across the matching categories instead of putting it all in one.

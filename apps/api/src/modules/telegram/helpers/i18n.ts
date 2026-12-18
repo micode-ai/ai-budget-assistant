@@ -3,6 +3,7 @@ import {
   createBotT,
   buildCategorySplitLine as buildSharedCategorySplitLine,
   buildItemListBlock as buildSharedItemListBlock,
+  formatBotItemPrice,
   buildShoppingListReconciliationLine as buildSharedShoppingListReconciliationLine,
   type CategorySplitLineItem,
 } from '../../../common/bot-i18n/shared-messages';
@@ -117,6 +118,15 @@ export function buildItemListBlock(
   lang?: string,
 ): string {
   return buildSharedItemListBlock(t, items, currencyCode, total, lang);
+}
+
+/** A receipt line's price: paid, with the shelf price beside it when it had a discount (ABA-986). */
+export function formatItemPrice(
+  item: { totalPrice: number; lineDiscount?: number | null },
+  money: (value: number) => string,
+  lang?: string,
+): string {
+  return formatBotItemPrice(t, item, money, lang);
 }
 
 export function buildShoppingListReconciliationLine(checkedLabels: string[], lang?: string): string {

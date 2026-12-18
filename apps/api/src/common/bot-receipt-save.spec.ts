@@ -42,6 +42,22 @@ describe('bot-receipt-save', () => {
     expect(create.mock.calls[0][2]).toMatchObject({ receiptImageBase64: 'p1', receiptImageParts: [{ imageBase64: 'p2', mimeType: 'image/jpeg' }] });
   });
 
+  it('saves a line\'s own discount, clamped to the line, and none for a line without one (ABA-986)', async () => {
+    const { create, deps } = make();
+    await createReceiptExpense(deps, {
+      ...base,
+      items: [
+        { description: 'Eggs', totalPrice: 20.98, lineDiscount: 5.27 },
+        { description: 'Water', totalPrice: 2, lineDiscount: 3 },
+        { description: 'Milk', totalPrice: 4 },
+      ],
+    });
+    const items = create.mock.calls[0][2].items;
+    expect(items[0].lineDiscount).toBe(5.27);
+    expect(items[1].lineDiscount).toBe(2);
+    expect(items[2]).not.toHaveProperty('lineDiscount');
+  });
+
   it('folds the candidate only in merge mode and falls back to the legacy image', async () => {
     const { create, deps } = make();
     await createReceiptExpense(deps, { ...base, receiptImageBase64: 'legacy' }, 'merge');

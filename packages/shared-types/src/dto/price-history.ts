@@ -13,7 +13,8 @@ export interface PriceHistoryProduct {
   currency: string;
   purchaseCount: number;
   stores: StoreLatestPrice[];
-  pricePoints: { itemId: string; date: string; price: number; merchant: string }[];
+  /** `price` is the shelf per-unit price; `paidPrice` the per-unit price paid when that purchase had its own discount (ABA-986). */
+  pricePoints: { itemId: string; date: string; price: number; paidPrice?: number; merchant: string }[];
 }
 
 export type PriceHistoryPeriod = '3m' | '6m' | '12m' | 'all';

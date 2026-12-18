@@ -16,7 +16,7 @@ import { BotContext } from '../types';
 import { formatCurrency, escapeHtml } from '../helpers/format-telegram';
 import { downloadFile } from '../helpers/download-file';
 import { accountFooter } from '../../../common/utils/bot-account';
-import { t, buildCategorySplitLine, buildItemListBlock, buildShoppingListReconciliationLine } from '../helpers/i18n';
+import { t, buildCategorySplitLine, buildItemListBlock, buildShoppingListReconciliationLine, formatItemPrice } from '../helpers/i18n';
 import {
   parseItemEditCommand,
   applyItemEditCommand,
@@ -139,6 +139,8 @@ interface PendingReceiptData {
     quantity?: number;
     unitPrice?: number;
     totalPrice: number;
+    /** Money off this line (ABA-986); saved with the expense. */
+    lineDiscount?: number;
   }>;
   /** Image parts, top to bottom; part 1 is the scanned file (also a PDF). The
    * one copy of the image — part 1 is not stored a second time. */
@@ -431,7 +433,7 @@ export class PhotoHandler {
       summary += `\n<b>Items:</b>\n`;
       for (const item of receipt.receiptItems) {
         const qty = item.quantity && item.quantity > 1 ? `${item.quantity}× ` : '';
-        summary += `  • ${qty}${escapeHtml(item.description)} — ${formatCurrency(item.totalPrice, receipt.currencyCode)}\n`;
+        summary += `  • ${qty}${escapeHtml(item.description)} — ${escapeHtml(formatItemPrice(item, (v) => formatCurrency(v, receipt.currencyCode), lang))}\n`;
       }
     } else if (receipt.receiptItems && receipt.receiptItems.length > 10) {
       summary += `\n<i>${receipt.receiptItems.length} items found</i>\n`;

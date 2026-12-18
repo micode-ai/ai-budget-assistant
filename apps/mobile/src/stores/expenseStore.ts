@@ -59,7 +59,7 @@ import { useGamificationStore } from './gamificationStore';
  */
 import { UNCATEGORIZED_CATEGORY_FILTER, countsAsUncategorized } from './categoryFilter';
 import { isMirrorOwnedRow } from '@/features/groups/groupBudgetMirror';
-import { nextExpenseAmount } from '@/features/expenses/itemAmountDelta';
+import { lineDiscountOf, receiptAfterLineEdit } from '@/features/expenses/itemDiscount';
 import { compareTransactionsNewestFirst } from '@/features/expenses/transactionOrder';
 // Re-exported so existing importers (the filter bar, tests) keep working.
 export { UNCATEGORIZED_CATEGORY_FILTER };
@@ -111,7 +111,7 @@ interface ExpenseState {
   // Actions
   loadExpenses: (opts?: { force?: boolean }) => Promise<void>;
   setExpenses: (expenses: Expense[]) => void;
-  addExpense: (expense: Omit<Expense, 'id' | 'localId' | 'accountId' | 'createdAt' | 'updatedAt' | 'syncStatus' | 'syncVersion' | 'isDeleted' | 'items' | 'splits'> & { items?: { description: string; canonicalName?: string; quantity?: number; unitPrice?: number; totalPrice: number; sortOrder?: number; categoryId?: string }[]; receiptImageBase64?: string; receiptImageParts?: ReceiptImagePart[]; receiptFingerprint?: string; scanAttestation?: string; mergeWithExpenseId?: string; splits?: { categoryId: string; amount: number; percentage: number; notes?: string }[]; splitType?: ShareType; shares?: ExpenseShareDto[] }) => Promise<Expense>;
+  addExpense: (expense: Omit<Expense, 'id' | 'localId' | 'accountId' | 'createdAt' | 'updatedAt' | 'syncStatus' | 'syncVersion' | 'isDeleted' | 'items' | 'splits'> & { items?: { description: string; canonicalName?: string; quantity?: number; unitPrice?: number; totalPrice: number; lineDiscount?: number | null; sortOrder?: number; categoryId?: string }[]; receiptImageBase64?: string; receiptImageParts?: ReceiptImagePart[]; receiptFingerprint?: string; scanAttestation?: string; mergeWithExpenseId?: string; splits?: { categoryId: string; amount: number; percentage: number; notes?: string }[]; splitType?: ShareType; shares?: ExpenseShareDto[] }) => Promise<Expense>;
   /**
    * Local first, then the push. The returned promise settles when the push does — `true` when the
    * server accepted it, `false` offline / on failure (it never rejects). Callers may ignore it.
@@ -134,7 +134,7 @@ interface ExpenseState {
    * line's delta, sent with the line so the server writes both in one transaction.
    * Off for "Extract items", which re-reads the same receipt and must not move it.
    */
-  addExpenseItem: (expenseId: string, itemData: { description: string; quantity: number; unitPrice: number; totalPrice: number; sortOrder: number }, opts?: { adjustAmount?: boolean }) => ExpenseItem;
+  addExpenseItem: (expenseId: string, itemData: { description: string; quantity: number; unitPrice: number; totalPrice: number; lineDiscount?: number | null; sortOrder: number }, opts?: { adjustAmount?: boolean }) => ExpenseItem;
   updateExpenseItem: (expenseId: string, itemId: string, updates: Partial<ExpenseItem>, opts?: { adjustAmount?: boolean }) => void;
   deleteExpenseItem: (expenseId: string, itemId: string, opts?: { adjustAmount?: boolean }) => void;
 
@@ -291,12 +291,10 @@ export const useExpenseStore = create<ExpenseState>()(
           unitPrice: item.unitPrice ?? 0,
           totalPrice: item.totalPrice,
           sortOrder: item.sortOrder ?? index,
-          // Child costs (R13): no line discount from the scan. The create request
-          // does not send one, so the server's line has none; storing the OCR value
-          // here made a line total jump once the server's lines were adopted, and
-          // differ from the web and the statement. `line_discount` comes only from
-          // server data. The category is kept as scanned (it IS sent).
-          lineDiscount: null,
+          // The scanned line discount (ABA-986). Stored AND sent in the create
+          // below — the same value on both sides, so adopting the server's lines
+          // later changes nothing (R13 stored null here because it was not sent).
+          lineDiscount: lineDiscountOf(item),
           categoryId: item.categoryId ?? null,
           createdAt: now,
           updatedAt: now,
@@ -330,6 +328,7 @@ export const useExpenseStore = create<ExpenseState>()(
         quantity: Math.max(0, item.quantity ?? 1),
         unitPrice: Math.max(0, item.unitPrice ?? 0),
         totalPrice: Math.max(0, item.totalPrice ?? 0),
+        ...(lineDiscountOf(item) != null ? { lineDiscount: lineDiscountOf(item)! } : {}),
         sortOrder: item.sortOrder,
         categoryId: resolveCatId(item.categoryId),
       }));
@@ -950,7 +949,7 @@ export const useExpenseStore = create<ExpenseState>()(
       const id = generateUUID();
       const now = new Date();
       const expenseAmount = opts?.adjustAmount
-        ? moveExpenseTotalForLine(expenseId, 0, itemData.totalPrice)
+        ? moveExpenseForLineEdit(expenseId, null, null, itemData)
         : undefined;
 
       const newItem: ExpenseItem = {
@@ -987,6 +986,7 @@ export const useExpenseStore = create<ExpenseState>()(
           quantity: itemData.quantity,
           unitPrice: itemData.unitPrice,
           totalPrice: itemData.totalPrice,
+          ...(lineDiscountOf(itemData) != null ? { lineDiscount: lineDiscountOf(itemData)! } : {}),
           sortOrder: itemData.sortOrder,
           expenseAmount,
         })
@@ -1019,8 +1019,8 @@ export const useExpenseStore = create<ExpenseState>()(
       const now = new Date();
       const before = (get().expenseItems[expenseId] ?? []).find((item) => item.id === itemId);
       const expenseAmount =
-        opts?.adjustAmount && before && updates.totalPrice !== undefined
-          ? moveExpenseTotalForLine(expenseId, Number(before.totalPrice), updates.totalPrice)
+        opts?.adjustAmount && before && (updates.totalPrice !== undefined || updates.lineDiscount !== undefined)
+          ? moveExpenseForLineEdit(expenseId, itemId, before, { ...before, ...updates })
           : undefined;
       set((state) => {
         const currentItems = state.expenseItems[expenseId] || [];
@@ -1058,7 +1058,7 @@ export const useExpenseStore = create<ExpenseState>()(
       const before = (get().expenseItems[expenseId] ?? []).find((item) => item.id === itemId);
       const expenseAmount =
         opts?.adjustAmount && before
-          ? moveExpenseTotalForLine(expenseId, Number(before.totalPrice), 0)
+          ? moveExpenseForLineEdit(expenseId, itemId, before, null)
           : undefined;
       set((state) => {
         const currentItems = state.expenseItems[expenseId] || [];
@@ -1455,20 +1455,33 @@ function findExpenseRow(expenseId: string): Expense | undefined {
  * amount follows its group; the server skips it too). The expense keeps its sync
  * status: the server writes the amount itself, together with the line.
  */
-function moveExpenseTotalForLine(expenseId: string, oldLinePrice: number, newLinePrice: number): number | undefined {
+function moveExpenseForLineEdit(
+  expenseId: string,
+  itemId: string | null,
+  before: { totalPrice: number; lineDiscount?: number | null } | null,
+  after: { totalPrice: number; lineDiscount?: number | null } | null,
+): number | undefined {
   const row = findExpenseRow(expenseId);
   if (!row || isMirrorOwnedRow(row)) return undefined;
+  const others = (useExpenseStore.getState().expenseItems[expenseId] ?? []).filter(
+    (i) => !i.isDeleted && i.id !== itemId,
+  );
+  const otherLineDiscounts = others.reduce((sum, i) => sum + (lineDiscountOf(i) ?? 0), 0);
   const current = Number(row.amount);
-  const amount = nextExpenseAmount(current, oldLinePrice, newLinePrice);
-  if (amount === current) return undefined;
+  const currentDiscount = Number(row.discountAmount) || 0;
+  const next = receiptAfterLineEdit({ amount: current, receiptDiscount: currentDiscount, before, after, otherLineDiscounts });
+  const discountAmount = next.receiptDiscount ?? 0;
+  const amountChanged = next.amount !== current;
+  if (!amountChanged && discountAmount === currentDiscount) return undefined;
   const updatedAt = new Date();
+  const updates = { amount: next.amount, discountAmount };
   useExpenseStore.setState((state) => ({
-    expenses: state.expenses.map((e) => (e.id === row.id ? { ...e, amount, updatedAt } : e)),
+    expenses: state.expenses.map((e) => (e.id === row.id ? { ...e, ...updates, updatedAt } : e)),
   }));
-  updateExpenseInDb(row.id, { amount }, updatedAt, row.syncStatus).catch((e) =>
+  updateExpenseInDb(row.id, updates, updatedAt, row.syncStatus).catch((e) =>
     console.warn('Failed to save the moved expense total in SQLite:', e),
   );
-  return amount;
+  return amountChanged ? next.amount : undefined;
 }
 
 /** The line did not reach the server: let the regular expense sync carry the new total. */

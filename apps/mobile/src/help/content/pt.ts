@@ -746,6 +746,15 @@ A extração por IA nem sempre é perfeita — pode perder-se um algarismo de um
 
 Todos os artigos são listados — não há limite, por muitos que o talão tenha. Qualquer alteração atualiza de imediato a divisão por categoria e os totais, para que o que guarda corresponda sempre ao que está no ecrã. O total geral do talão, o desconto e o depósito mantêm-se como foram digitalizados; só as linhas individuais são editáveis.
 
+### Descontos nos artigos
+
+Quando um desconto está impresso logo por baixo de um produto (por exemplo, «Rabat −2,00» ou «Opust»), o artigo mostra os dois preços: o que pagou a negrito, com o preço normal riscado ao lado, e «Desconto −2,00» por baixo do nome. Por baixo da lista, um resumo mostra o total antes dos descontos e todos os descontos juntos, incluindo a parte que se aplica ao talão inteiro (um cupão, por exemplo).
+
+- Para adicionar ou corrigir o desconto de um artigo, toque nele e preencha **Desconto** — no ecrã de confirmação e mais tarde nos detalhes da despesa. Não pode ser superior ao preço do artigo.
+- Se o desconto do talão já o inclui (a leitura atribuiu-o ao talão inteiro), o total mantém-se — o desconto apenas passa para o artigo. Nos detalhes da despesa, o que ultrapassar o desconto do talão também é retirado ao total.
+- O histórico de preços e o seu índice de inflação pessoal continuam a usar o preço normal, para que uma promoção não pareça uma descida de preços.
+- Um talão guardado antes dos descontos por artigo mostra um só preço. Se a fotografia estiver guardada, toque em **Ler descontos dos artigos** por baixo do talão: a aplicação lê-o de novo e adiciona os descontos aos artigos correspondentes — nada mais muda. No histórico de preços de um produto, uma compra com desconto aparece marcada **Em promoção** com o preço que realmente pagou.
+
 ### Divisão por categoria
 
 Os talões de supermercado misturam muitas vezes vários tipos de artigos na mesma compra — alimentação, produtos para a casa, bebidas alcoólicas. Quando a aplicação reconhece mais do que um tipo de artigo num talão, divide automaticamente a despesa pelas categorias correspondentes, em vez de a pôr toda numa só.

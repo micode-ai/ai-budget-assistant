@@ -37,4 +37,17 @@ describe('buildItemListBlock', () => {
   it('says so when every line has been deleted rather than rendering an empty list', () => {
     expect(buildItemListBlock(t, [], 'PLN', 233.98, 'en')).toContain('itemsEmpty');
   });
+
+  it('shows the paid price with the shelf price beside it, and sums paid prices (ABA-986)', () => {
+    const block = buildItemListBlock(
+      t,
+      [{ description: 'Eggs', totalPrice: 20.98, lineDiscount: 5.27 }, { description: 'Milk', totalPrice: 4 }],
+      'PLN',
+      19.71,
+      'en',
+    );
+    expect(block).toContain('1. Eggs — itemLineDiscounted(paid=15.71 PLN,regular=20.98 PLN)');
+    expect(block).toContain('2. Milk — 4.00 PLN');
+    expect(block).toContain('itemSumLine(sum=19.71 PLN,total=19.71 PLN)');
+  });
 });

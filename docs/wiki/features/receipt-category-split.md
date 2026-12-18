@@ -63,6 +63,10 @@ block below the goods total, never as a line item, yet is included in the amount
 **never** spread and never absorbs the residual, because it is an exact printed figure and
 guessing which lines the bottles were on is worse than leaving it alone.
 
+**The receipt discount includes line discounts (ABA-986).** Lines are netted by their own
+`lineDiscount`, so only `discount − Σ lineDiscount` is spread as a basket discount; subtracting the
+whole discount took each line discount twice. See [receipt-line-discounts](receipt-line-discounts.md).
+
 **The deposit is its own split group**, appended after the discount-spread and residual steps, and
 it counts toward the two-group minimum — so a receipt that is otherwise entirely groceries now
 splits into groceries plus deposit. Its category name comes from `DEPOSIT_CATEGORY_NAMES`, resolved

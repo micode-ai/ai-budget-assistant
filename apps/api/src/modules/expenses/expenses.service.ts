@@ -992,6 +992,39 @@ export class ExpensesService {
     return { total: expenseAmount, changed: true };
   }
 
+  /**
+   * A line's own discount is part of the receipt discount (ABA-986:
+   * Σ lineDiscount ≤ discountAmount). A hand-set line discount first MOVES money
+   * the receipt discount already holds onto the line — the usual case, a scan that
+   * left a "Rabat" on the basket — and only the part above it is new money off,
+   * which raises the receipt discount (the app lowers the total by the same
+   * excess). It is never LOWERED: the receipt discount is read from the receipt's
+   * footer, and a deleted line — a misread, or the delete-then-add of
+   * re-extracting the items — does not change what the footer says. An encrypted
+   * row's discount is not readable here and is left alone.
+   */
+  private async applyItemDiscountChange(tx: PrismaClient, expensePk: string): Promise<boolean> {
+    const expense = await tx.expense.findUnique({
+      where: { id: expensePk },
+      select: { discountAmount: true, encryptedPayload: true },
+    });
+    if (!expense || expense.encryptedPayload) return false;
+    const currentCents = Math.round(Number(expense.discountAmount ?? 0) * 100);
+    const lines: Array<{ lineDiscount: unknown }> = await tx.expenseItem.findMany({
+      where: { expenseId: expensePk, isDeleted: false },
+      select: { lineDiscount: true },
+    });
+    const linesCents = lines.reduce((sum, l) => sum + Math.max(0, Math.round(Number(l.lineDiscount ?? 0) * 100)), 0);
+    if (linesCents <= currentCents) return false;
+    const nextCents = linesCents;
+    await tx.expense.update({
+      where: { id: expensePk },
+      select: { id: true },
+      data: { discountAmount: nextCents > 0 ? nextCents / 100 : null, syncVersion: { increment: 1 } },
+    });
+    return true;
+  }
+
   /** The amount moved with a line: same follow-ups as an amount edit through `update()`. */
   private afterItemAmountChange(accountId: string, changed: boolean): void {
     if (!changed) return;
@@ -1022,10 +1055,11 @@ export class ExpensesService {
         },
       });
       const { total, changed } = await this.applyItemEditAmount(tx, row, dto.expenseAmount);
+      const discountChanged = dto.lineDiscount ? await this.applyItemDiscountChange(tx, expensePk) : false;
       // A new line moves Σitems, so it moves both the tolerance gate and the group
       // sums the split was derived from.
       await this.rebuildCategorySplits(tx, expensePk, total);
-      return { created, changed };
+      return { created, changed: changed || discountChanged };
     });
     // Only a child row changed; bump the parent so change feeds re-deliver it (expense-touch.util.ts).
     await touchExpenses(this.prisma, accountId, { id: expensePk });
@@ -1055,10 +1089,12 @@ export class ExpensesService {
         },
       });
       const { total, changed } = await this.applyItemEditAmount(tx, row, dto.expenseAmount);
+      const discountChanged =
+        dto.lineDiscount === undefined ? false : await this.applyItemDiscountChange(tx, expensePk);
       // Editing a line price moves money out from under the split just as an
       // amount edit does — same rule, same re-derivation.
       await this.rebuildCategorySplits(tx, expensePk, total);
-      return { updated, changed };
+      return { updated, changed: changed || discountChanged };
     });
     await touchExpenses(this.prisma, accountId, { id: expensePk });
     this.afterItemAmountChange(accountId, changed);

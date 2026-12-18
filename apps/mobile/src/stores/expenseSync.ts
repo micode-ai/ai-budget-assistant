@@ -3,6 +3,7 @@
  * expenseStore.ts. Functions accept Zustand's (set, get) as params so they
  * share store state without a circular import.
  */
+import { lineDiscountOf } from '@/features/expenses/itemDiscount';
 import { Platform } from 'react-native';
 import type { Expense, ExpenseItem, ExpenseCategorySplit, SyncStatus, Currency, PaymentMethod } from '@budget/shared-types';
 import { setLastSyncTime } from '@/db/syncMetadataRepository';
@@ -191,6 +192,7 @@ async function unackedItems(expense: Expense) {
       quantity: Math.max(0, item.quantity ?? 1),
       unitPrice: Math.max(0, item.unitPrice ?? 0),
       totalPrice: Math.max(0, item.totalPrice ?? 0),
+      ...(lineDiscountOf(item) != null ? { lineDiscount: lineDiscountOf(item)! } : {}),
       sortOrder: item.sortOrder,
       categoryId: categoryRef(item.categoryId),
     }));

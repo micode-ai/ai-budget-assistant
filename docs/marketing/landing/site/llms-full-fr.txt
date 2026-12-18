@@ -3763,6 +3763,8 @@ Maintenez appuye sur une transaction dans la liste pour ouvrir le menu d'actions
 - **Dupliquer** — creer une nouvelle transaction avec les memes donnees
 - **Supprimer** — supprimer la transaction (avec confirmation)
 
+L’en-tête affiche aussi le montant total des dépenses sélectionnées dans votre devise d’affichage (précédé de « ≈ » si des montants ont été convertis). Touchez-le pour le copier. Les créances de notes partagées sont exclues, comme dans tout total de dépenses.
+
 > **Remarque :** Dupliquer et Supprimer ne sont disponibles que pour les proprietaires et editeurs du compte.
 
 ### Actions groupees
@@ -3992,6 +3994,18 @@ Si un montant est au moins dix fois supérieur à l’habitude de la catégorie,
 
 Ouvrez une dépense et touchez **Ajouter un document** dans la carte **Documents** pour joindre une facture PDF ou une photo de garantie (jusqu’à 3 fichiers de 5 Mo). Touchez un fichier pour l’ouvrir ou le partager, ou la corbeille pour le retirer. Les photos sont réduites avant l’envoi. Les dépenses chiffrées n’acceptent pas de documents.
 
+## Enregistrer un pourboire
+
+Quand vous payez au restaurant, saisissez l'addition comme montant, puis remplissez le champ facultatif **Pourboire** ou touchez 5 %, 10 %, 15 % ou 20 %. Le total enregistré est l'addition plus le pourboire, et celui-ci est conservé séparément : il apparaît sur la dépense et sous forme de ligne **Pourboires** dans l'analyse.
+
+## Indiquer le mode de paiement
+
+Sous le montant, choisissez **Espèces**, **Carte**, **Virement** ou **Autre** dans la ligne **Payé par** ; pour une carte, saisissez son nom (par ex. Visa 1234). Touchez de nouveau le choix pour l'effacer. Le mode apparaît sur la dépense et Analyses affiche **Par mode de paiement** dès qu'une dépense est renseignée.
+
+**Rempli pour vous.** Un ticket scanné remplit le mode de paiement d'après ce qu'il imprime (espèces, carte, BLIK) et, si le ticket du terminal affiche un numéro de carte masqué, la carte aussi (par exemple •1234) ; vérifiez avant d'enregistrer. L'import de relevé et les notifications bancaires capturées marquent les paiements par carte comme **Carte**, les virements, prélèvements et BLIK comme **Virement**. Les retraits d'espèces et tout ce qui n'est pas clair restent vides, et un mode que vous avez choisi n'est jamais remplacé.
+
+Si une transaction est dans une autre devise que votre devise principale, une petite ligne grise sous le montant indique sa valeur approximative dans votre devise principale (par exemple `≈ 54,10 PLN`) au taux du jour. Elle est masquée si le taux est inconnu, et cachée en mode confidentialité.
+
 ## Saisie vocale et scan de recus
 URL: https://ai-budget.pl/help/fr/voice-and-receipt/
 
@@ -4083,6 +4097,15 @@ L'extraction par IA n'est pas toujours parfaite — un chiffre du prix peut êtr
 - **Touchez + Ajouter un article** en bas de la liste pour ajouter une ligne que le scan a manquée.
 
 Tous les articles sont affichés — il n'y a pas de limite, quel que soit leur nombre sur le reçu. Toute modification met immédiatement à jour la répartition par catégories et les totaux, afin que ce que vous enregistrez corresponde toujours à ce qui est affiché. Le montant total, la remise et la consigne du reçu restent tels que scannés — seuls les articles individuels sont modifiables.
+
+### Remises sur les articles
+
+Quand une remise est imprimée juste sous un produit (par exemple « Rabat −2,00 » ou « Opust »), l'article affiche les deux prix : ce que vous avez payé en gras, le prix normal barré à côté, et « Remise −2,00 » sous le nom. Sous la liste, un récapitulatif montre le total avant remises et toutes les remises ensemble, y compris la part qui porte sur tout le ticket (un bon de réduction, par exemple).
+
+- Pour ajouter ou corriger la remise d'un article, touchez-le et remplissez **Remise**, sur l'écran de confirmation puis plus tard dans le détail de la dépense. Elle ne peut pas dépasser le prix de l'article.
+- Si la remise du ticket l'inclut déjà (le scan l'a placée sur tout le ticket), le total ne change pas : la remise passe simplement sur l'article. Dans le détail de la dépense, ce qui dépasse la remise du ticket est en plus déduit du total.
+- L'historique des prix et votre indice d'inflation personnel continuent d'utiliser le prix normal, pour qu'une promotion ne ressemble pas à une baisse des prix.
+- Un ticket enregistré avant les remises par article affiche un seul prix. Si sa photo est conservée, touchez **Lire les remises des articles** sous le ticket : l'appli le relit et ajoute les remises aux articles correspondants — rien d'autre ne change. Dans l'historique des prix d'un produit, un achat remisé est marqué **En promo** avec le prix réellement payé.
 
 ### Répartition par catégories
 
@@ -4491,6 +4514,10 @@ Vous pouvez aussi marquer une catégorie de dépenses entière comme fixe : ouvr
 
 Affiché lorsque vous consultez la période en cours. C'est une estimation de votre solde pour chacun des 30 prochains jours : le solde d'aujourd'hui, plus les revenus qui arrivent chaque mois, moins les renouvellements d'abonnements et les dépenses récurrentes à leur date, moins une journée type de dépenses courantes. Si le solde devait passer sous zéro, la carte indique à partir de quel jour, et les barres sous la ligne le montrent. **À venir** liste les prochains paiements et revenus. Les versements vers les objectifs d'épargne ne sont pas déduits et les revenus non mensuels ne sont pas comptés : c'est un repère, pas une promesse. Les achats prévus et les dettes à rembourser avec une échéance sont aussi déduits à leur date (ceux en retard, aujourd'hui) ; l'argent que d'autres vous doivent n'est pas compté. Pour voir la prévision avec cet argent, activez **Compter l'argent qu'on vous doit** sur la carte : ce qui reste dû est alors ajouté à chaque échéance (les retards, aujourd'hui). De même, **Compter les revenus irréguliers** ajoute la journée moyenne des revenus non mensuels (missions, remboursements) des derniers mois ; l'option n'apparaît que s'il existe de tels revenus.
 
+## Ce qui a changé
+
+Dans la vue mensuelle, la carte **Ce qui a changé** liste les trois catégories qui ont le plus augmenté et les trois qui ont le plus baissé par rapport au mois dernier, avec le montant et sa part de la variation. Tant que le mois est en cours, la comparaison porte sur les mêmes jours du mois dernier.
+
 ## Sur un an
 
 Dans les vues mois et année, cette carte compare la période à la même période un an plus tôt : le total et les principales catégories, chacune avec ce que vous dépensiez alors et l'évolution. Tant que la période est en cours, elle compare le même nombre de jours : la première semaine de ce mois face à la première semaine du même mois l'an dernier. Dépenser plus s'affiche en rouge, moins en vert ; une catégorie sans dépense l'an dernier est marquée **nouveau**. Si votre compte a un **Mois financier**, « le même mois l'an dernier » est ce mois financier. La carte apparaît dès qu'il y a des dépenses sur la période de l'an dernier.
@@ -4663,6 +4690,10 @@ Une dépense récurrente fonctionne autrement : sa facture se coche dès qu'un p
 
 L'onglet Analyses montre la part des dépenses du mois qui est essentielle et celle qui est flexible, avec une tendance sur six mois. Les courses et les charges démarrent comme essentielles, les loisirs ou les achats comme flexibles. Touchez « Afficher les catégories » et choisissez une étiquette pour chaque catégorie ; une sous-catégorie suit sa catégorie parente. Les catégories sans étiquette sont comptées à part. C'est une aide à la planification, pas un jugement.
 
+## Calendrier du mois
+
+Dans l'onglet Analyses, avec la période du mois, un calendrier colore chaque jour selon vos dépenses (par rapport à votre jour de dépense typique, pour qu'un gros achat ne masque pas le reste). Touchez un jour pour voir ses transactions ; sur le web bureau, survolez un jour pour voir son total. Les dépenses prévues et les créances de partage ne sont pas comptées.
+
 ## Chat IA
 URL: https://ai-budget.pl/help/fr/ai-chat/
 
@@ -4778,6 +4809,8 @@ Vous pouvez parcourir et rouvrir des conversations précédentes à tout moment 
 5. Pour recommencer, appuyez sur **Nouvelle conversation** (en haut à gauche)
 
 > L'historique chargé est enregistré localement pour un accès hors ligne après le premier chargement.
+
+**Recherche :** saisissez au moins 2 caractères dans le champ de recherche en haut de l’historique pour retrouver des messages dans vos conversations passées. Le texte correspondant est surligné ; touchez un résultat pour ouvrir la conversation. Pour les comptes chiffrés, la recherche s’effectue uniquement sur votre appareil.
 
 ### Gérer une conversation
 
@@ -4943,6 +4976,14 @@ Dans Telegram, WhatsApp et Slack, quand vos mots correspondent à plusieurs chos
 ## Questions épinglées
 
 Appuyez longuement sur l'un de vos messages et choisissez **Épingler la question**. Les questions épinglées apparaissent en puces au-dessus du champ de texte (et dans la liste des conversations sur ordinateur). Touchez une puce pour reposer la question avec les données actuelles ; appuyez longuement pour la désépingler. Jusqu'à 8 questions.
+
+## Plusieurs dépenses en un message
+
+Écrivez ou dites plusieurs achats d'un coup, par exemple « café 12, bus 4,50, déjeuner 38 ». L'assistant affiche une carte avec chaque ligne : décochez une ligne pour l'exclure ou modifiez un montant, puis confirmez une seule fois. Dire « annuler » ensuite supprime tout le lot. Jusqu'à 10 dépenses par message.
+
+## Évaluer une réponse
+
+Touchez le pouce levé ou baissé sous une réponse de l'assistant. Après un pouce baissé, vous pouvez indiquer ce qui n'allait pas (chiffres erronés, mauvaise compréhension, mauvaise action, autre) et ajouter un court commentaire. Touchez de nouveau le même pouce pour retirer votre vote. Seuls la note, le motif et les outils utilisés sont envoyés, jamais le texte de votre conversation, et un vote ne compte pas dans votre limite d'IA. Le contrôle n'apparaît pas sur les comptes à chiffrement de bout en bout complet.
 
 ## Histoire des depenses
 URL: https://ai-budget.pl/help/fr/spending-story/
@@ -5495,6 +5536,12 @@ Selectionnez votre devise par defaut en appuyant sur l'une des pastilles de devi
 
 La devise selectionnee est mise en surbrillance. Cela definit la devise par defaut pour les nouvelles depenses, revenus et l'affichage du Tableau de bord.
 
+### Se déconnecter de tous les autres appareils
+
+Téléphone perdu, ancien appareil vendu ou ordinateur partagé ? Allez dans **Réglages → Profil**, touchez **Se déconnecter de tous les autres appareils** et confirmez. Tout autre téléphone, tablette ou navigateur connecté à votre compte devra se reconnecter ; l'appareil que vous utilisez reste connecté.
+
+> **Non concernés :** les applications connectées (révoquez-les dans Applications connectées) et les liens de bots de chat (Telegram, WhatsApp, Slack).
+
 ## Apparence et langue
 
 ### Langue
@@ -5526,6 +5573,10 @@ Choisissez votre theme :
 - **Sombre** — toujours utiliser le theme sombre
 
 **Couleur d'accent** — choisissez la couleur de mise en valeur de l'application, utilisee pour les boutons, les liens et l'onglet actif. Appuyez sur une couleur predefinie, ou sur **Personnalise** pour ouvrir le selecteur de couleurs et choisir n'importe quelle couleur. Votre couleur d'accent fonctionne a la fois en mode clair et sombre et est enregistree sur votre compte, elle vous suit donc sur tous vos appareils. Appuyez sur la couleur par defaut pour revenir a la couleur d'origine. Pour que le texte des boutons et des liens reste toujours lisible, l'application peut afficher votre couleur un peu plus foncée ou plus claire, ou y mettre du texte sombre au lieu de blanc ; l'aperçu du sélecteur montre exactement le rendu.
+
+**Taille du texte** — agrandit tout le texte de l'app : choisis Par défaut, Grand ou Très grand dans Apparence. Une ligne d'exemple montre le résultat tout de suite. Le réglage ne vaut que sur cet appareil (il n'est pas synchronisé) et, combiné à la taille de police de ton téléphone, ne dépasse jamais ce qui tient à l'écran.
+
+**Retour haptique** — une légère vibration à l'enregistrement, à la suppression ou au dépassement d'un budget. À activer ou désactiver dans Apparence, sur cet appareil uniquement (mobile et tablette, pas le web).
 
 ## Preferences IA
 
@@ -7476,6 +7527,8 @@ L'app apprend de vos corrections. Chaque fois que vous modifiez la catégorie d'
 
 Fixez un plafond mensuel pour un commerçant sur l'écran Commerçants (touchez **+** dans la carte *Plafonds mensuels par commerçant*). Une fine barre montre les dépenses du mois et vous êtes alerté à 80 % et 100 %. Les plafonds ne modifient pas vos budgets.
 
+- Touchez la flèche **›** d'un commerçant (ou son nom dans une dépense ou dans Analyses) pour ouvrir sa page : total dépensé, cette année, panier moyen, visites, premier et dernier achat, graphique sur 12 mois, règle de catégorie et plafond mensuel, et tous les achats
+
 ## Étiquettes
 
 Les étiquettes permettent de marquer les dépenses avec des mots-clés libres.
@@ -8179,6 +8232,7 @@ Envie de savoir combien coûteront les courses avant d’arriver à la caisse ? 
 - Si vous avez déjà acheté ce produit et scanné le reçu, la fenêtre de prix propose le **dernier prix payé** (et où) : touchez-le pour le reprendre. Vous pouvez toujours le modifier.
 - Avec une quantité supérieure à 1, l’article affiche le prix, la quantité et le total de la ligne, par ex. *4,99 × 3 = 14,97*.
 - Dès qu’un article a un prix, un récapitulatif apparaît au-dessus de la liste : **Reste à acheter** (articles non cochés uniquement — il baisse à mesure que vous cochez), le total de **Toute la liste** et le nombre d’articles encore sans prix.
+- Sous le résumé, touchez **Définir un budget** pour fixer un plafond de dépense à cette course. Le résumé indique alors ce qu'il **reste** du budget après les articles cochés — orange quand il baisse ou que toute la liste le dépasserait, rouge une fois dépassé. Touchez **Modifier le budget** pour le changer, ou enregistrez un montant vide pour le retirer. Le budget est privé : les personnes avec un lien de partage ne le voient jamais.
 
 Les prix sont dans la devise de votre compte. Tout membre du compte peut les saisir, et c’est gratuit dans toutes les offres.
 

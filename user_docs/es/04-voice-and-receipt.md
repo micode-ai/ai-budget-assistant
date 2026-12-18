@@ -91,6 +91,15 @@ La extracción por IA no siempre es perfecta: puede faltar una cifra en el preci
 
 Se muestran todos los artículos, sin límite, sean los que sean los que tenga el recibo. Cualquier cambio actualiza de inmediato la división por categorías y los totales, así que lo que guardas siempre coincide con lo que ves en pantalla. El importe total, el descuento y el depósito del recibo se mantienen tal como se escanearon — solo los artículos individuales son editables.
 
+### Descuentos en artículos
+
+Cuando un descuento está impreso justo debajo de un producto (por ejemplo, «Rabat −2,00» u «Opust»), el artículo muestra ambos precios: lo que pagaste en negrita, con el precio normal tachado al lado, y «Descuento −2,00» bajo el nombre. Debajo de la lista, un resumen muestra el total antes de descuentos y todos los descuentos juntos, incluida la parte que se aplica a todo el recibo (un cupón, por ejemplo).
+
+- Para añadir o corregir el descuento de un artículo, tócalo y rellena **Descuento**, en la pantalla de confirmación y más tarde en los detalles del gasto. No puede superar el precio del artículo.
+- Si el descuento del recibo ya lo incluye (el escaneo lo asignó a todo el recibo), el total no cambia: el descuento solo pasa al artículo. En los detalles del gasto, lo que supere el descuento del recibo también se resta del total.
+- El historial de precios y tu índice de inflación personal siguen usando el precio normal, así que una oferta no parece una bajada de precios.
+- Un recibo guardado antes de los descuentos por artículo muestra un solo precio. Si su foto está guardada, toca **Leer descuentos de artículos** bajo el recibo: la app lo vuelve a leer y añade los descuentos a los artículos correspondientes; nada más cambia. En el historial de precios de un producto, una compra con descuento aparece marcada **En oferta** con el precio que pagaste de verdad.
+
 ### División por categorías
 
 Los recibos del supermercado a menudo mezclan varios tipos de artículos en una sola compra — alimentos, artículos del hogar, alcohol. Cuando la aplicación reconoce más de un tipo de artículo en un recibo, divide automáticamente el gasto entre las categorías correspondientes en lugar de asignarlo todo a una sola.

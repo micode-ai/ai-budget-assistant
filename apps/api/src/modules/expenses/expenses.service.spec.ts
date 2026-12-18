@@ -703,6 +703,7 @@ function makeItemsService(expense: { id: string; clientId: string }) {
       }),
       updateMany: jest.fn().mockResolvedValue({ count: 1 }),
       update: jest.fn().mockResolvedValue({}),
+      findUnique: jest.fn().mockResolvedValue({ discountAmount: 5, encryptedPayload: null }),
     },
     expenseItem: {
       findMany: jest.fn().mockResolvedValue([]),
@@ -783,6 +784,51 @@ describe('item edits carry the new expense total (ABA-886)', () => {
     await service.createItem('acc-1', 'local-uuid-1', { description: 'x', totalPrice: 1.5, expenseAmount: 11.5 } as any);
 
     expect(amountWrites(prisma)).toHaveLength(0);
+  });
+});
+
+describe('a line discount keeps the receipt discount at least Σ line discounts (ABA-986)', () => {
+  const expense = { id: 'server-pk-1', clientId: 'local-uuid-1' };
+  const discountWrites = (prisma: any) =>
+    prisma.expense.update.mock.calls
+      .filter((c: any[]) => c[0]?.data && 'discountAmount' in c[0].data)
+      .map((c: any[]) => c[0].data.discountAmount);
+
+  it('moves a discount the receipt already holds onto the line without changing it', async () => {
+    const { service, prisma } = makeItemsService(expense);
+    prisma.expenseItem.findFirst.mockResolvedValue({ id: 'item-1', expenseId: expense.id, lineDiscount: 0 });
+    prisma.expenseItem.findMany.mockResolvedValue([{ lineDiscount: 2 }, { lineDiscount: 1 }]);
+    await service.updateItem('acc-1', 'local-uuid-1', 'item-1', { lineDiscount: 2 } as any);
+    expect(discountWrites(prisma)).toEqual([]); // 5 already covers 3
+  });
+
+  it('raises the receipt discount to the line sum when the lines exceed it', async () => {
+    const { service, prisma } = makeItemsService(expense);
+    prisma.expenseItem.findMany.mockResolvedValue([{ lineDiscount: 4 }, { lineDiscount: 3 }]);
+    await service.createItem('acc-1', 'local-uuid-1', { description: 'x', totalPrice: 10, lineDiscount: 3 } as any);
+    expect(discountWrites(prisma)).toEqual([7]);
+  });
+
+  it('does nothing when the discount is not sent', async () => {
+    const { service, prisma } = makeItemsService(expense);
+    prisma.expenseItem.findMany.mockResolvedValue([{ lineDiscount: 9 }]);
+    await service.updateItem('acc-1', 'local-uuid-1', 'item-1', { totalPrice: 4 } as any);
+    expect(discountWrites(prisma)).toEqual([]);
+  });
+
+  it('never lowers the receipt discount when a line is deleted', async () => {
+    const { service, prisma } = makeItemsService(expense);
+    prisma.expenseItem.findFirst.mockResolvedValue({ id: 'item-1', expenseId: expense.id, lineDiscount: 8 });
+    await service.removeItem('acc-1', 'local-uuid-1', 'item-1');
+    expect(discountWrites(prisma)).toEqual([]);
+  });
+
+  it('leaves an encrypted row\'s discount alone', async () => {
+    const { service, prisma } = makeItemsService(expense);
+    prisma.expense.findUnique.mockResolvedValue({ discountAmount: 0, encryptedPayload: 'x' });
+    prisma.expenseItem.findMany.mockResolvedValue([{ lineDiscount: 2 }]);
+    await service.createItem('acc-1', 'local-uuid-1', { description: 'x', totalPrice: 10, lineDiscount: 2 } as any);
+    expect(discountWrites(prisma)).toEqual([]);
   });
 });
 

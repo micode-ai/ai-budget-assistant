@@ -105,6 +105,8 @@ interface PendingReceiptData {
     quantity?: number;
     unitPrice?: number;
     totalPrice: number;
+    /** Money off this line (ABA-986); saved with the expense. */
+    lineDiscount?: number;
   }>;
   /** Image parts, top to bottom; part 1 is the scanned file (also a PDF). The
    * one copy of the image — part 1 is not stored a second time. */

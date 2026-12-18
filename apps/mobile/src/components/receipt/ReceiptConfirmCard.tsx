@@ -17,7 +17,7 @@ import { ReceiptImageViewer } from '@/components/receipt/ReceiptImageViewer';
 import type { ReceiptItem, ScannedReceipt } from '@/features/receipt/useReceiptScanner';
 import { fontFamilies } from '@/theme/typography';
 
-type EditableItemFields = Pick<ReceiptItem, 'description' | 'quantity' | 'unitPrice' | 'totalPrice'>;
+type EditableItemFields = Pick<ReceiptItem, 'description' | 'quantity' | 'unitPrice' | 'totalPrice' | 'lineDiscount'>;
 
 interface Props {
   scannedReceipt: ScannedReceipt | null;
@@ -225,6 +225,7 @@ export default function ReceiptConfirmCard({
           onAddItem={onAddItem}
           onRemoveItem={onRemoveItem}
           lineChildren={lineChildren}
+          receiptDiscount={scannedReceipt?.discountAmount}
         />
 
         <View style={styles.confidenceRow}>

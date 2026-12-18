@@ -132,6 +132,13 @@ export function ProductDetailSheet({
           <View style={styles.priceRowLeft}>
             <Text style={styles.priceRowDate}>{point.date}</Text>
             <Text style={styles.priceRowMerchant} numberOfLines={1}>{point.merchant}</Text>
+            {/* The chart and the index stay on the shelf price; a purchase that
+                had its own discount says what was actually paid (ABA-986). */}
+            {point.paidPrice != null && (
+              <Text style={styles.priceRowPromo}>
+                {t('priceHistory.onPromoPaid', { price: `${point.paidPrice.toFixed(2)} ${product.currency}` })}
+              </Text>
+            )}
           </View>
           <Text style={styles.priceRowValue}>
             {point.price.toFixed(2)} {product.currency}
@@ -231,6 +238,11 @@ const createStyles = (theme: Theme) => ({
   priceRowMerchant: {
     ...theme.textStyles.caption,
     color: theme.colors.textTertiary,
+    marginTop: 1,
+  },
+  priceRowPromo: {
+    ...theme.textStyles.caption,
+    color: theme.colors.success,
     marginTop: 1,
   },
   priceRowValue: {

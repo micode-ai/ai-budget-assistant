@@ -4341,6 +4341,8 @@ Halte eine beliebige Transaktion in der Liste gedruckt, um das Schnellaktionsmen
 - **Duplizieren** — eine neue Transaktion mit denselben Daten erstellen
 - **Loschen** — die Transaktion entfernen (mit Bestatigung)
 
+Die Kopfzeile zeigt außerdem die Gesamtsumme der ausgewählten Ausgaben in Ihrer Anzeigewährung (mit „≈“, wenn Beträge umgerechnet wurden). Tippen Sie darauf, um sie zu kopieren. Forderungen aus geteilten Rechnungen zählen wie in jeder Ausgabensumme nicht mit.
+
 > **Hinweis:** Duplizieren und Loschen sind nur fur Kontoinhaber und Bearbeiter verfugbar.
 
 ### Massenaktionen
@@ -4570,6 +4572,18 @@ Ist ein Betrag mindestens zehnmal so hoch wie üblich in dieser Kategorie, fragt
 
 Öffne eine Ausgabe und tippe in der Karte **Dokumente** auf **Dokument hinzufügen**, um eine Rechnung als PDF oder ein Garantiefoto anzuhängen (bis zu 3 Dateien, je 5 MB). Tippe auf eine Datei, um sie zu öffnen oder zu teilen, oder auf den Papierkorb, um sie zu entfernen. Fotos werden vor dem Hochladen verkleinert. Verschlüsselte Ausgaben können keine Dokumente aufnehmen.
 
+## Trinkgeld erfassen
+
+Wenn du im Restaurant zahlst, gib die Rechnung als Betrag ein und fülle dann das optionale Feld **Trinkgeld** aus oder tippe auf 5 %, 10 %, 15 % oder 20 %. Die gespeicherte Summe ist Rechnung plus Trinkgeld, das Trinkgeld wird zusätzlich separat festgehalten: Es erscheint in der Ausgabe und als Zeile **Trinkgeld** in der Analyse.
+
+## Zahlungsart festhalten
+
+Wähle unter dem Betrag in der Zeile **Bezahlt mit** **Bar**, **Karte**, **Überweisung** oder **Sonstiges**; bei einer Karte kannst du ihren Namen eingeben (z. B. Visa 1234). Erneutes Tippen hebt die Auswahl auf. Die Zahlungsart erscheint im Ausgabeneintrag, und die Analyse zeigt **Nach Zahlungsart**, sobald mindestens eine Ausgabe markiert ist.
+
+**Wird für dich ausgefüllt.** Ein gescannter Kassenbon füllt **Bezahlt mit** aus dem, was er druckt (bar, Karte, BLIK), und wenn der Terminalbeleg eine maskierte Kartennummer zeigt, auch die Karte (z. B. •1234); prüfe es vor dem Speichern. Ein Kontoauszugsimport und automatisch erfasste Bankbenachrichtigungen markieren Kartenzahlungen als **Karte**, Überweisungen, Lastschriften und BLIK als **Überweisung**. Bargeldabhebungen und alles Unklare bleiben leer, und eine selbst gewählte Zahlungsart wird nie ersetzt.
+
+Ist eine Transaktion nicht in Ihrer Hauptwährung, zeigt eine kleine graue Zeile unter dem Betrag den ungefähren Wert in Ihrer Hauptwährung (z. B. `≈ 54,10 PLN`) zum heutigen Kurs. Ist der Kurs unbekannt, wird sie ausgeblendet; im Privatsphäre-Modus ist sie maskiert.
+
 ## Spracheingabe & Beleg scannen
 URL: https://ai-budget.pl/help/de/voice-and-receipt/
 
@@ -4661,6 +4675,15 @@ Die KI-Extraktion ist nicht immer perfekt — eine Ziffer im Preis kann fehlen, 
 - **Tippe auf + Artikel hinzufügen** am Ende der Liste, um eine vom Scan übersehene Zeile hinzuzufügen.
 
 Jeder Artikel wird angezeigt — es gibt keine Begrenzung, egal wie viele der Beleg enthält. Jede Änderung aktualisiert sofort die Kategorienaufteilung und die Summen, sodass das Gespeicherte immer dem entspricht, was auf dem Bildschirm zu sehen ist. Der Gesamtbetrag, Rabatt und Pfand des Belegs bleiben wie gescannt — nur die einzelnen Artikel sind bearbeitbar.
+
+### Rabatte auf Positionen
+
+Steht ein Rabatt direkt unter einem Produkt (zum Beispiel „Rabat −2,00“ oder „Opust“), zeigt die Position beide Preise: den bezahlten fett, daneben den durchgestrichenen regulären Preis, und unter dem Namen „Rabatt −2,00“. Unter der Liste zeigt eine Zusammenfassung die Summe vor Rabatten und alle Rabatte zusammen, einschließlich des Teils, der für den ganzen Beleg gilt (zum Beispiel ein Coupon).
+
+- Um den Rabatt einer Position hinzuzufügen oder zu korrigieren, tippe auf die Position und fülle **Rabatt** aus — auf dem Bestätigungsbildschirm und später in den Ausgabendetails. Er darf nicht höher sein als der Preis der Position.
+- Deckt der Rabatt des Belegs ihn schon ab (der Scan hat ihn dem ganzen Beleg zugeordnet), bleibt die Summe gleich — der Rabatt wandert nur auf die Position. In den Ausgabendetails wird, was über den Rabatt des Belegs hinausgeht, zusätzlich von der Summe abgezogen.
+- Preisverlauf und dein persönlicher Inflationsindex nutzen weiter den regulären Preis, damit ein Angebot nicht wie sinkende Preise aussieht.
+- Ein Beleg, der vor den Positionsrabatten gespeichert wurde, zeigt einen Preis. Ist sein Foto gespeichert, tippe unter dem Beleg auf **Rabatte der Positionen lesen**: Die App liest den Beleg erneut und ergänzt die Rabatte bei den passenden Positionen — sonst ändert sich nichts. Im Preisverlauf eines Produkts ist ein Kauf mit Rabatt als **Im Angebot** markiert, mit dem tatsächlich bezahlten Preis.
 
 ### Aufteilung nach Kategorien
 
@@ -5069,6 +5092,10 @@ Du kannst auch eine ganze Ausgabenkategorie als fix markieren: Öffne **Einstell
 
 Wird angezeigt, solange du den aktuellen Zeitraum ansiehst. Es ist eine Schätzung deines Kontostands für jeden der nächsten 30 Tage: der heutige Kontostand, plus Einnahmen, die jeden Monat kommen, minus Abo-Verlängerungen und wiederkehrende Ausgaben an ihren Terminen, minus ein typischer Tag mit Alltagsausgaben. Würde der Stand unter null fallen, nennt die Karte den Tag, ab dem das passiert, und die Balken unter der Linie zeigen es. **Demnächst** listet die nächsten Zahlungen und Einnahmen. Sparziel-Einzahlungen werden nicht abgezogen und nicht monatliche Einnahmen nicht mitgezählt – nimm die Zahl als Orientierung, nicht als Zusage. Geplante Käufe und Schulden mit Fälligkeitsdatum werden ebenfalls an ihrem Datum abgezogen (überfällige heute); Geld, das andere dir schulden, wird nicht eingerechnet. Um die Prognose damit zu sehen, schalte auf der Karte **Geld einrechnen, das man dir schuldet** ein: Der noch offene Betrag wird dann am jeweiligen Fälligkeitstag addiert (überfällige heute). Ebenso rechnet **Unregelmäßige Einnahmen einrechnen** den durchschnittlichen Tag nicht monatlicher Einnahmen (Freiberufliches, Erstattungen) der letzten Monate ein; der Schalter erscheint nur, wenn es solche Einnahmen gibt.
 
+## Was sich geändert hat
+
+In der Monatsansicht zeigt die Karte **Was sich geändert hat** die drei Kategorien mit dem größten Anstieg und die drei mit dem größten Rückgang gegenüber dem Vormonat, mit Betrag und Anteil an der Veränderung. Solange der Monat läuft, wird mit denselben Tagen des Vormonats verglichen.
+
 ## Im Jahresvergleich
 
 In der Monats- und Jahresansicht vergleicht diese Karte den Zeitraum mit demselben Zeitraum ein Jahr zuvor: die Summe und die wichtigsten Kategorien, jeweils mit dem damaligen Betrag und der Veränderung. Solange der Zeitraum läuft, werden dieselben Tage verglichen, die erste Woche dieses Monats also mit der ersten Woche desselben Monats im Vorjahr. Mehr Ausgaben erscheinen rot, weniger grün; eine Kategorie ohne Ausgaben im Vorjahr ist als **neu** markiert. Hat dein Konto einen **Finanzmonat**, ist „derselbe Monat im Vorjahr“ dieser Finanzmonat. Die Karte erscheint, sobald es im Vorjahreszeitraum Ausgaben gibt.
@@ -5241,6 +5268,10 @@ Eine wiederkehrende Ausgabe funktioniert anders: Ihre Rechnung hakt sich ab, sob
 
 Der Analyse-Tab zeigt, wie viel der Ausgaben dieses Monats notwendig und wie viel flexibel ist, mit einem Sechs-Monats-Trend. Lebensmittel und Nebenkosten starten als notwendig, Unterhaltung oder Shopping als flexibel. Tippe auf „Kategorien anzeigen“ und wähle für jede Kategorie ein Label; eine Unterkategorie folgt ihrer Hauptkategorie. Kategorien ohne Label werden separat gezählt. Es ist eine Planungshilfe, keine Bewertung.
 
+## Monatskalender
+
+Auf dem Analyse-Tab zeigt ein Kalender bei gewähltem Monat jeden Tag nach Ausgaben eingefärbt (im Vergleich zu einem typischen Ausgabentag, damit ein großer Kauf die übrigen nicht verdeckt). Tippe auf einen Tag, um seine Transaktionen zu sehen; in der Desktop-Web-App zeigt das Überfahren die Tagessumme. Geplante Ausgaben und aufgeteilte Forderungen zählen nicht.
+
 ## KI-Chat
 URL: https://ai-budget.pl/help/de/ai-chat/
 
@@ -5356,6 +5387,8 @@ Du kannst frühere KI-Gespräche jederzeit aufrufen:
 5. Tippe auf **Neues Gespräch** (oben links), um neu zu beginnen
 
 > Der geladene Verlauf wird lokal gespeichert und steht nach dem ersten Laden auch offline zur Verfügung.
+
+**Suche:** Gib mindestens 2 Zeichen in das Suchfeld oben in der Verlaufsliste ein, um Nachrichten in deinen früheren Gesprächen zu finden. Treffer werden hervorgehoben; tippe auf ein Ergebnis, um das Gespräch zu öffnen. Bei verschlüsselten Konten läuft die Suche nur auf deinem Gerät.
 
 ### Eine Unterhaltung verwalten
 
@@ -5521,6 +5554,14 @@ Passen deine Worte in Telegram, WhatsApp und Slack zu mehreren Dingen (etwa eine
 ## Angepinnte Fragen
 
 Halte eine deiner eigenen Nachrichten gedrückt und wähle **Frage anpinnen**. Angepinnte Fragen erscheinen als Chips über dem Textfeld (am Desktop in der Konversationsliste). Tippe auf einen Chip, um die Frage mit aktuellen Daten erneut zu stellen; halte ihn gedrückt, um ihn zu lösen. Bis zu 8 Fragen sind möglich.
+
+## Mehrere Ausgaben in einer Nachricht
+
+Schreibe oder sprich mehrere Käufe auf einmal, z. B. „Kaffee 12, Bus 4,50, Mittagessen 38“. Der Assistent zeigt eine Karte mit allen Zeilen: Hake eine Zeile ab, um sie wegzulassen, oder ändere einen Betrag, und bestätige einmal. „Rückgängig“ entfernt danach den ganzen Stapel. Bis zu 10 Ausgaben pro Nachricht.
+
+## Antwort bewerten
+
+Tippe unter einer Antwort des Assistenten auf Daumen hoch oder Daumen runter. Nach einem Daumen runter kannst du wählen, was schiefgelaufen ist (falsche Zahlen, dich missverstanden, falsche Aktion, sonstiges), und einen kurzen Kommentar hinzufügen. Tippe erneut auf denselben Daumen, um deine Bewertung zurückzunehmen. Gesendet werden nur Bewertung, Grund und verwendete Werkzeuge, nie der Text deiner Unterhaltung, und eine Bewertung zählt nicht zu deinem KI-Limit. Bei Konten mit vollständiger Ende-zu-Ende-Verschlüsselung wird das Bedienelement nicht angezeigt.
 
 ## Ausgabengeschichte
 URL: https://ai-budget.pl/help/de/spending-story/
@@ -6074,6 +6115,12 @@ Wahle deine Standardwahrung, indem du auf einen der Wahrungschips tippst:
 
 Die ausgewahlte Wahrung ist hervorgehoben. Dies legt die Standardwahrung fur neue Ausgaben, Einkommen und die Ubersichtsanzeige fest.
 
+### Auf allen anderen Geräten abmelden
+
+Handy verloren, altes Gerät verkauft oder einen gemeinsamen Computer benutzt? Öffne **Einstellungen → Profil**, tippe auf **Auf allen anderen Geräten abmelden** und bestätige. Jedes andere Handy, Tablet und jeder Browser mit deinem Konto muss sich neu anmelden; das Gerät, das du gerade benutzt, bleibt angemeldet.
+
+> **Nicht betroffen:** verbundene Apps (widerrufe sie unter Verbundene Apps) und Chat-Bot-Verknüpfungen (Telegram, WhatsApp, Slack).
+
 ## Erscheinungsbild & Sprache
 
 ### Sprache
@@ -6105,6 +6152,10 @@ Wahle dein Design:
 - **Dunkel** — immer dunkles Design verwenden
 
 **Akzentfarbe** — Wähle die Hervorhebungsfarbe der App, die für Schaltflächen, Links und den aktiven Tab verwendet wird. Tippe auf eine vorgegebene Farbe oder auf **Benutzerdefiniert**, um den Farbwähler zu öffnen und eine beliebige Farbe auszuwählen. Deine Akzentfarbe funktioniert sowohl im hellen als auch im dunklen Design und wird in deinem Konto gespeichert, sodass sie dich auf allen Geräten begleitet. Tippe auf die Standardfarbe, um zur ursprünglichen Farbe zurückzukehren. Damit Text auf Schaltflächen und Links immer gut lesbar bleibt, kann die App deine Farbe etwas dunkler oder heller darstellen oder dunklen statt weißen Text darauf setzen — die Vorschau im Farbwähler zeigt genau, wie es aussehen wird.
+
+**Textgröße** — macht den gesamten Text in der App größer: Wähle unter Darstellung Standard, Groß oder Extra groß. Eine Beispielzeile zeigt das Ergebnis sofort. Die Einstellung gilt nur auf diesem Gerät (sie wird nicht synchronisiert) und wächst zusammen mit der Schriftgröße deines Telefons nie über das hinaus, was auf den Bildschirm passt.
+
+**Haptisches Feedback** — ein leichtes Antippen beim Speichern, Löschen oder Überschreiten eines Budgets. Unter Darstellung ein- oder ausschaltbar, gilt nur auf diesem Gerät (Handy und Tablet, nicht im Web).
 
 ## KI-Einstellungen
 
@@ -8067,6 +8118,8 @@ Die App lernt aus deinen Korrekturen. Jedes Mal, wenn du die Kategorie einer Aus
 
 Legen Sie auf dem Händler-Bildschirm ein Monatslimit für einen Händler fest (**+** in der Karte *Monatliche Händlerlimits*). Ein dünner Balken zeigt die Ausgaben dieses Monats, und bei 80 % und 100 % erhalten Sie eine Mitteilung. Limits ändern Ihre Budgets nicht.
 
+- Tippe auf den Pfeil **›** bei einem Händler (oder auf den Händlernamen in einer Ausgabe bzw. in der Analyse), um seine Seite zu öffnen: Gesamtausgaben, dieses Jahr, durchschnittlicher Einkauf, Besuche, erster und letzter Einkauf, 12-Monats-Diagramm, Kategorieregel und Monatslimit sowie alle Einkäufe
+
 ## Tags
 
 Tags ermöglichen die Kennzeichnung von Ausgaben mit freien Schlüsselwörtern.
@@ -8770,6 +8823,7 @@ Du möchtest schon vor der Kasse wissen, was der Einkauf kostet? Gib den Artikel
 - Hast du das Produkt schon einmal gekauft und den Beleg gescannt, schlägt das Preisfenster den **zuletzt bezahlten Preis** (und wo) vor — tippe darauf, um ihn zu übernehmen. Ändern kannst du ihn jederzeit.
 - Bei einer Menge über 1 zeigt der Artikel Preis, Menge und Zeilensumme, z. B. *4,99 × 3 = 14,97*.
 - Sobald mindestens ein Artikel einen Preis hat, erscheint über der Liste eine Übersicht: **Noch zu kaufen** (nur nicht abgehakte Artikel — der Betrag sinkt beim Abhaken), die Summe der **ganzen Liste** und wie viele Artikel noch keinen Preis haben.
+- Tippe unter der Zusammenfassung auf **Budget festlegen**, um der Liste für diesen Einkauf eine Obergrenze zu geben. Die Zusammenfassung zeigt dann, wie viel vom Budget nach den abgehakten Artikeln **übrig** ist – gelb, wenn es knapp wird oder die ganze Liste darüber läge, rot, sobald du drüber bist. Mit **Budget ändern** passt du es an; ein leerer Betrag entfernt es. Das Budget ist privat: Personen mit Freigabelink sehen es nie.
 
 Preise gelten in der Währung deines Kontos. Jedes Kontomitglied kann sie setzen, und sie sind in jedem Tarif kostenlos.
 

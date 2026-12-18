@@ -88,9 +88,11 @@ export function childAmounts(
   // receipt discount is spread over the whole basket, as buildCategorySplits does.
   const groups = new Map<string, { childId: string | null; categoryId: string | null; cents: number }>();
   let netTotal = 0;
+  let lineDiscounts = 0;
   for (const line of myItems) {
     if (!Number.isFinite(line.totalPrice) || line.totalPrice <= 0) continue;
     const net = Math.max(0, toCents(line.totalPrice) - toCents(positive(line.lineDiscount)));
+    lineDiscounts += toCents(line.totalPrice) - net;
     const categoryId = line.categoryId ?? expense.categoryId;
     const key = `${line.childId ?? ''}\u0000${categoryId ?? ''}`;
     const g = groups.get(key) ?? { childId: line.childId, categoryId, cents: 0 };
@@ -105,7 +107,9 @@ export function childAmounts(
     .sort((a, b) => b.cents - a.cents || a.key.localeCompare(b.key));
   if (ordered.length === 0) return [];
 
-  const discountCents = toCents(positive(expense.discountAmount));
+  // The receipt discount is the WHOLE discount (ABA-986); the line discounts in
+  // it are already off the nets above, so only the rest is spread.
+  const discountCents = Math.max(0, toCents(positive(expense.discountAmount)) - lineDiscounts);
   if (discountCents > 0 && netTotal > discountCents) {
     let spread = 0;
     for (const g of ordered) {

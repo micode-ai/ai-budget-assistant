@@ -73,14 +73,14 @@ export const expensesApi = {
     return httpClient.request<ExpenseItem[]>(`/expenses/${expenseId}/items`);
   },
 
-  createExpenseItem(expenseId: string, data: { description: string; quantity: number; unitPrice: number; totalPrice: number; sortOrder?: number; expenseAmount?: number }) {
+  createExpenseItem(expenseId: string, data: { description: string; quantity: number; unitPrice: number; totalPrice: number; lineDiscount?: number; sortOrder?: number; expenseAmount?: number }) {
     return httpClient.request<ExpenseItem>(`/expenses/${expenseId}/items`, {
       method: 'POST',
       body: JSON.stringify(data),
     });
   },
 
-  updateExpenseItem(expenseId: string, itemId: string, data: { description?: string; quantity?: number; unitPrice?: number; totalPrice?: number; sortOrder?: number; expenseAmount?: number }) {
+  updateExpenseItem(expenseId: string, itemId: string, data: { description?: string; quantity?: number; unitPrice?: number; totalPrice?: number; lineDiscount?: number; sortOrder?: number; expenseAmount?: number }) {
     return httpClient.request<ExpenseItem>(`/expenses/${expenseId}/items/${itemId}`, {
       method: 'PATCH',
       body: JSON.stringify(data),

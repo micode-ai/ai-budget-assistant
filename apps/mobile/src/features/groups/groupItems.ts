@@ -123,6 +123,8 @@ export function draftsFromView(
 export interface ScannedLine {
   description: string;
   totalPrice: number;
+  /** Money off this line, read by OCR under it (ABA-986); part of the receipt discount. */
+  lineDiscount?: number | null;
 }
 
 /**
@@ -155,7 +157,11 @@ export function linesFromScan(
     }
     if (kept.length >= MAX_GROUP_ITEMS) continue;
     const name = (s.description ?? '').trim().slice(0, MAX_ITEM_NAME_LENGTH);
-    kept.push({ name, price: round2(p), discount: 0 });
+    // The scan's own line discount (ABA-986) is already inside the receipt
+    // discount, so it moves from the basket onto the line.
+    const own = Math.min(Math.max(0, cents(Number(s.lineDiscount) || 0)), cents(p));
+    basket = Math.max(0, basket - own);
+    kept.push({ name, price: round2(p), discount: own / 100 });
   }
   return {
     lines: kept.map((k, i) => ({

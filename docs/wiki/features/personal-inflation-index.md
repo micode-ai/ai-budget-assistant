@@ -45,7 +45,10 @@ boundaries; majority currency by row count. `null` below three products.
 line and the model emits them as negative items. `extractReceiptDiscounts` (`modules/ai/utils/receipt-discount.ts`) pulls a line only when it
 is **negative AND** carries a discount label in one of the supported languages — the negative gate
 stops a positive product with a label-like brand name from being pulled — and folds it into
-`parsed.discount` as `max(existing, Σ pulled)`. The paid total is never touched.
+`parsed.discount` as `max(existing, Σ pulled)`. The paid total is never touched. Since ABA-986 a
+pulled row also becomes the `lineDiscount` of the product printed above it
+([receipt-line-discounts](receipt-line-discounts.md)); the index still reads the shelf price, and a
+discounted purchase's price point only carries the paid price as `paidPrice` for display.
 
 **Two ways to reach a product's detail, on two different data sources (ABA-588).**
 `InflationIndexSection`'s top-3-movers list opens `ProductDetailSheet` from a `PriceHistoryProduct`

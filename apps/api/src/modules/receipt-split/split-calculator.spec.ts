@@ -564,3 +564,22 @@ describe('reassignSplitItem', () => {
     expect(assignments).toEqual(current);
   });
 });
+
+describe('resolveItemSplit with a line discount inside the receipt discount (ABA-986)', () => {
+  it('scales only by the basket part of the discount', () => {
+    // 20 with 5 off + 30; receipt discount 5 is entirely that line's: nothing left to spread.
+    const out = resolveItemSplit(
+      [{ id: 'i1', totalPrice: 20, lineDiscount: 5 }, item('i2', 30)],
+      [
+        { participantId: 'p1', itemIds: ['i1'] },
+        { participantId: 'p2', itemIds: ['i2'] },
+      ],
+      45,
+      5,
+    );
+    expect(out.shares).toEqual([
+      { participantId: 'p1', amount: 15 },
+      { participantId: 'p2', amount: 30 },
+    ]);
+  });
+});

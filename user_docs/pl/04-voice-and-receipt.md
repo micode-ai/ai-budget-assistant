@@ -91,6 +91,15 @@ Ekstrakcja AI nie zawsze jest idealna — cyfra w cenie moze zostac pominieta, r
 
 Wyswietlane sa wszystkie pozycje — bez limitu, niezaleznie od tego, ile ich jest na paragonie. Kazda zmiana natychmiast aktualizuje podzial na kategorie i sumy, wiec to, co zapisujesz, zawsze odpowiada temu, co widac na ekranie. Laczna kwota, rabat i kaucja z paragonu pozostaja takie, jak zeskanowano — edytowac mozna tylko poszczegolne pozycje.
 
+### Rabaty na pozycjach
+
+Gdy rabat jest wydrukowany tuż pod produktem (np. „Rabat −2,00” albo „Opust”), pozycja pokazuje obie ceny: zapłaconą pogrubioną, a obok przekreśloną cenę regularną, a pod nazwą „Rabat −2,00”. Pod listą podsumowanie pokazuje sumę przed rabatami i wszystkie rabaty razem, w tym część dotyczącą całego paragonu (np. kupon).
+
+- Aby dodać lub poprawić rabat pozycji, dotknij jej i wypełnij pole **Rabat** — na ekranie potwierdzenia i później w szczegółach wydatku. Nie może być większy niż cena pozycji.
+- Jeśli rabat paragonu już go obejmuje (skan przypisał go do całego paragonu), suma się nie zmienia — rabat tylko przechodzi na pozycję. W szczegółach wydatku nadwyżka ponad rabat paragonu jest też odejmowana od sumy.
+- Historia cen i Twój osobisty wskaźnik inflacji nadal korzystają z ceny regularnej, więc promocja nie wygląda jak spadek cen.
+- Paragon zapisany, zanim pojawiły się rabaty na pozycjach, pokazuje jedną cenę. Jeśli jego zdjęcie jest zapisane, dotknij **Odczytaj rabaty na pozycjach** pod paragonem: aplikacja odczyta go ponownie i doda rabaty do pasujących pozycji — nic więcej się nie zmienia. W historii cen produktu zakup z rabatem jest oznaczony **W promocji** z ceną, którą faktycznie zapłacono.
+
 ### Podział na kategorie
 
 Paragony z sklepów spożywczych często łączą różne rodzaje zakupów w jednej wizycie — jedzenie, chemię gospodarczą, alkohol. Gdy aplikacja rozpozna na paragonie więcej niż jeden rodzaj pozycji, automatycznie dzieli wydatek między pasujące kategorie, zamiast przypisywać całość do jednej.

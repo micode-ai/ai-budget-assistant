@@ -153,7 +153,11 @@ export function resolveItemSplit(
   // anything else (no discount, no lines, or data where the discount swallows
   // the whole basket) leaves the amounts exactly as they were.
   const linesSumNetCents = [...netPriceCentsById.values()].reduce((sum, c) => sum + c, 0);
-  const basketDiscountCents = Math.round(discountAmount * 100);
+  // `discountAmount` is the receipt's WHOLE discount (ABA-986), per-line ones
+  // included — those are already off the net prices above, so only the rest is
+  // a basket discount.
+  const lineDiscountsCents = items.reduce((sum, i) => sum + Math.max(0, Math.round((i.lineDiscount ?? 0) * 100)), 0);
+  const basketDiscountCents = Math.max(0, Math.round(discountAmount * 100) - lineDiscountsCents);
   const discountFactor =
     basketDiscountCents > 0 && linesSumNetCents > 0 && basketDiscountCents < linesSumNetCents
       ? (linesSumNetCents - basketDiscountCents) / linesSumNetCents

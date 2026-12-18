@@ -151,7 +151,8 @@ not be corrected, only thrown away.
 ## Hand-edited receipt lines move the total (ABA-886)
 
 Adding, editing or deleting a line in `ExpenseItemsSection` moves the expense total by that line's
-delta (`features/expenses/itemAmountDelta.ts`), and the item request carries the new total as
+delta (`receiptAfterLineEdit` in `features/expenses/itemDiscount.ts`; a line discount moves it only
+by the part above the receipt discount — see [receipt-line-discounts](receipt-line-discounts.md)), and the item request carries the new total as
 `expenseAmount`. The server writes the line, the amount and the split rebuild in one transaction.
 
 - **Delta, never Σ lines.** A receipt total is net of a basket discount and includes a deposit that is

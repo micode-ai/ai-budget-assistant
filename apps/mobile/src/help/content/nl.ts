@@ -746,6 +746,15 @@ AI-extractie is niet altijd perfect — een cijfer in de prijs kan wegvallen, ee
 
 Elk item wordt getoond — er is geen limiet, hoeveel de bon er ook heeft. Elke wijziging werkt de categorieverdeling en de totalen direct bij, zodat wat je opslaat altijd overeenkomt met wat je op het scherm ziet. Het totaalbedrag, de korting en het statiegeld van de bon blijven zoals gescand — alleen de afzonderlijke items zijn bewerkbaar.
 
+### Kortingen op producten
+
+Staat er direct onder een product een korting (bijvoorbeeld „Rabat −2,00” of „Opust”), dan toont het product beide prijzen: wat je betaalde vetgedrukt, met de normale prijs doorgestreept ernaast, en „Korting −2,00” onder de naam. Onder de lijst toont een overzicht het totaal vóór kortingen en alle kortingen samen, inclusief het deel dat voor de hele bon geldt (bijvoorbeeld een coupon).
+
+- Om de korting van een product toe te voegen of te corrigeren, tik je op het product en vul je **Korting** in — op het bevestigingsscherm en later in de uitgavedetails. Die kan niet hoger zijn dan de prijs van het product.
+- Valt de korting al onder de korting van de bon (de scan zette die op de hele bon), dan blijft het totaal gelijk — de korting verhuist alleen naar het product. In de uitgavedetails gaat wat boven de korting van de bon uitkomt ook van het totaal af.
+- Prijsgeschiedenis en je persoonlijke inflatie-index blijven de normale prijs gebruiken, zodat een aanbieding niet op dalende prijzen lijkt.
+- Een bon die is opgeslagen vóór kortingen per product bestonden, toont één prijs. Is de foto bewaard, tik dan onder de bon op **Kortingen per product lezen**: de app leest de bon opnieuw en voegt de kortingen toe aan de bijbehorende producten — verder verandert er niets. In de prijsgeschiedenis van een product is een aankoop met korting gemarkeerd als **In de aanbieding**, met de prijs die je echt betaalde.
+
 ### Categorieverdeling
 
 Kassabonnen van de supermarkt combineren vaak meerdere soorten aankopen in één keer — eten, huishoudelijke producten, alcohol. Wanneer de app meer dan één soort item op een bon herkent, verdeelt hij de uitgave automatisch over de bijbehorende categorieën in plaats van alles onder één categorie te plaatsen.

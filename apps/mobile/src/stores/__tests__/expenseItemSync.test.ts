@@ -293,8 +293,8 @@ describe('editing a line reaches the server', () => {
   });
 });
 
-describe('a scanned line keeps no local line discount (R13)', () => {
-  it('writes lineDiscount null: the create request sends none, so the server line has none', async () => {
+describe('a scanned line discount is stored AND sent (ABA-986, was R13)', () => {
+  it('writes the same lineDiscount locally as the create request sends', async () => {
     (api.createExpense as jest.Mock).mockResolvedValueOnce({});
 
     await useExpenseStore.getState().addExpense({
@@ -306,6 +306,26 @@ describe('a scanned line keeps no local line discount (R13)', () => {
       accountId: 'acc-1',
       source: 'ocr',
       items: [{ description: 'Wino', quantity: 1, unitPrice: 60, totalPrice: 60, sortOrder: 0, lineDiscount: 5 }],
+    } as any);
+
+    const written = repo.insertExpenseItems.mock.calls.at(-1)![0];
+    expect(written[0].lineDiscount).toBe(5);
+    const sent = (api.createExpense as jest.Mock).mock.calls.at(-1)![0];
+    expect(sent.items[0].lineDiscount).toBe(5);
+  });
+
+  it('sends no lineDiscount and stores null for a line without one', async () => {
+    (api.createExpense as jest.Mock).mockResolvedValueOnce({});
+
+    await useExpenseStore.getState().addExpense({
+      amount: 60,
+      currencyCode: 'PLN',
+      description: 'Biedronka',
+      date: new Date(),
+      categoryId: 'cat-1',
+      accountId: 'acc-1',
+      source: 'ocr',
+      items: [{ description: 'Wino', quantity: 1, unitPrice: 60, totalPrice: 60, sortOrder: 0 }],
     } as any);
 
     const written = repo.insertExpenseItems.mock.calls.at(-1)![0];

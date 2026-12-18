@@ -11,6 +11,7 @@ import type { ReceiptItem } from '@/features/receipt/useReceiptScanner';
 import type { Child } from '@budget/shared-types';
 import { ChildLinePicker } from '@/components/children/ChildLinePicker';
 import { fontFamilies } from '@/theme/typography';
+import { ItemDiscountLabel, ItemDiscountSummary, ItemPrice } from '@/components/receipt/ItemPrice';
 
 /** Child costs: the confirm card's per-line "For" pickers (state owned by `useReceiptCategorySplit`). */
 export interface ReceiptLineChildren {
@@ -23,7 +24,7 @@ export interface ReceiptLineChildren {
   onChange: (index: number, childId: string | null) => void;
 }
 
-type EditableItemFields = Pick<ReceiptItem, 'description' | 'quantity' | 'unitPrice' | 'totalPrice'>;
+type EditableItemFields = Pick<ReceiptItem, 'description' | 'quantity' | 'unitPrice' | 'totalPrice' | 'lineDiscount'>;
 
 interface Props {
   items: ReceiptItem[];
@@ -32,6 +33,8 @@ interface Props {
   onAddItem: (item: EditableItemFields) => void;
   onRemoveItem: (index: number) => void;
   lineChildren?: ReceiptLineChildren;
+  /** The receipt's whole discount, for the totals row under the list (ABA-986). */
+  receiptDiscount?: number | null;
 }
 
 interface DraftFields {
@@ -39,9 +42,10 @@ interface DraftFields {
   quantity: string;
   unitPrice: string;
   totalPrice: string;
+  lineDiscount: string;
 }
 
-const EMPTY_DRAFT: DraftFields = { description: '', quantity: '', unitPrice: '', totalPrice: '' };
+const EMPTY_DRAFT: DraftFields = { description: '', quantity: '', unitPrice: '', totalPrice: '', lineDiscount: '' };
 
 function toDraft(item: ReceiptItem): DraftFields {
   return {
@@ -49,6 +53,7 @@ function toDraft(item: ReceiptItem): DraftFields {
     quantity: item.quantity != null ? String(item.quantity) : '',
     unitPrice: item.unitPrice != null ? String(item.unitPrice) : '',
     totalPrice: String(item.totalPrice),
+    lineDiscount: item.lineDiscount ? String(item.lineDiscount) : '',
   };
 }
 
@@ -72,6 +77,7 @@ export default function ReceiptItemsEditor({
   onAddItem,
   onRemoveItem,
   lineChildren,
+  receiptDiscount,
 }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -79,43 +85,49 @@ export default function ReceiptItemsEditor({
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   const [isAdding, setIsAdding] = useState(false);
   const [draft, setDraft] = useState<DraftFields>(EMPTY_DRAFT);
-  const [draftError, setDraftError] = useState(false);
+  const [draftError, setDraftError] = useState<null | 'itemRequiredError' | 'itemDiscountInvalid'>(null);
 
   const closeEditors = () => {
     setExpandedIndex(null);
     setIsAdding(false);
     setDraft(EMPTY_DRAFT);
-    setDraftError(false);
+    setDraftError(null);
   };
 
   const startEdit = (index: number, item: ReceiptItem) => {
     setIsAdding(false);
     setExpandedIndex(index);
     setDraft(toDraft(item));
-    setDraftError(false);
+    setDraftError(null);
   };
 
   const startAdd = () => {
     setExpandedIndex(null);
     setIsAdding(true);
     setDraft(EMPTY_DRAFT);
-    setDraftError(false);
+    setDraftError(null);
   };
 
   const commitDraft = () => {
     const description = draft.description.trim();
     const totalPrice = parseAmount(draft.totalPrice);
     if (!description || !Number.isFinite(totalPrice) || totalPrice <= 0) {
-      setDraftError(true);
+      setDraftError('itemRequiredError');
       return;
     }
     const quantity = draft.quantity.trim() ? parseAmount(draft.quantity) : NaN;
     const unitPrice = draft.unitPrice.trim() ? parseAmount(draft.unitPrice) : NaN;
+    const lineDiscount = draft.lineDiscount.trim() ? parseAmount(draft.lineDiscount) : 0;
+    if (!Number.isFinite(lineDiscount) || lineDiscount < 0 || lineDiscount > totalPrice) {
+      setDraftError('itemDiscountInvalid');
+      return;
+    }
     const patch: EditableItemFields = {
       description,
       totalPrice,
       quantity: Number.isFinite(quantity) ? quantity : undefined,
       unitPrice: Number.isFinite(unitPrice) ? unitPrice : undefined,
+      lineDiscount: lineDiscount > 0 ? lineDiscount : undefined,
     };
     if (isAdding) {
       onAddItem(patch);
@@ -160,7 +172,16 @@ export default function ReceiptItemsEditor({
           keyboardType="decimal-pad"
         />
       </View>
-      {draftError && <Text style={styles.errorText}>{t('receipt.itemRequiredError')}</Text>}
+      <TextInput
+        style={styles.input}
+        value={draft.lineDiscount}
+        onChangeText={(text) => setDraft((d) => ({ ...d, lineDiscount: text }))}
+        placeholder={t('receipt.itemDiscount')}
+        placeholderTextColor={theme.colors.textDisabled}
+        keyboardType="decimal-pad"
+        accessibilityLabel={t('receipt.itemDiscount')}
+      />
+      {draftError && <Text style={styles.errorText}>{t(`receipt.${draftError}`)}</Text>}
       <View style={styles.editActions}>
         <TouchableOpacity style={styles.editActionButton} onPress={closeEditors}>
           <Text style={styles.editActionCancelText}>{t('common.cancel')}</Text>
@@ -204,10 +225,9 @@ export default function ReceiptItemsEditor({
                     {item.description}
                   </Text>
                   {quantityLine && <Text style={styles.itemMeta}>{quantityLine}</Text>}
+                  <ItemDiscountLabel item={item} currencyCode={currencyCode} />
                 </View>
-                <Text style={styles.itemPrice}>
-                  {formatCurrency(item.totalPrice, (currencyCode || 'USD') as Currency)}
-                </Text>
+                <ItemPrice item={item} currencyCode={currencyCode} style={styles.itemPrice} />
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => onRemoveItem(index)}
@@ -232,6 +252,8 @@ export default function ReceiptItemsEditor({
           </View>
         );
       })}
+
+      <ItemDiscountSummary items={items} receiptDiscount={receiptDiscount} currencyCode={currencyCode} />
 
       {isAdding ? (
         renderDraftForm()
