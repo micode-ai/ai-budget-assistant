@@ -115,6 +115,7 @@ async function pushPendingLists(accountId: string): Promise<void> {
         await api.updateList(list.clientId, {
           name: list.name,
           isArchived: list.isArchived,
+          budgetCap: list.budgetCap ?? null,
         });
       }
       await markShoppingListSynced(list.id);
@@ -259,6 +260,7 @@ async function _doPullAndMerge(accountId: string, set: StoreSet): Promise<void> 
           isArchived: sl.isArchived,
           sortOrder: sl.sortOrder,
           createdByUserId: sl.createdByUserId,
+          budgetCap: sl.budgetCap ?? null,
           items: [],
           isDeleted: false,
           syncStatus: 'synced',

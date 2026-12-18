@@ -22,6 +22,8 @@ export interface ShoppingList {
   isArchived: boolean;
   sortOrder: number;
   createdByUserId: string;
+  /** Optional trip spending cap in the account currency. null = none. Never sent to guests. */
+  budgetCap?: number | null;
   items: ShoppingListItem[];
 }
 
@@ -34,6 +36,7 @@ export interface UpdateShoppingListDto {
   name?: string;
   isArchived?: boolean;
   sortOrder?: number;
+  budgetCap?: number | null;
 }
 
 export interface CreateShoppingListItemDto {

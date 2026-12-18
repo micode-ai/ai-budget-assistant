@@ -5128,6 +5128,7 @@ Quer saber quanto as compras vão custar antes de chegar ao caixa? Coloque preç
 - Se você já comprou esse produto antes e escaneou o recibo, o painel de preço sugere o **último preço que você pagou** (e onde) — toque nele para preencher. Você sempre pode alterá-lo.
 - Com quantidade acima de 1, o item mostra o preço, a quantidade e o total da linha, por exemplo *4,99 × 3 = 14,97*.
 - Assim que pelo menos um item tiver preço, aparece um resumo acima da lista: **Falta comprar** (só os itens não marcados — o valor diminui conforme você marca), o total da **Lista inteira** e quantos itens ainda estão sem preço.
+- Abaixo do resumo, toque em **Definir um orçamento** para fixar um limite de gasto para esta compra. O resumo mostra quanto do orçamento **resta** depois dos itens marcados — âmbar quando está acabando ou a lista inteira o ultrapassaria, vermelho quando já o ultrapassou. Toque em **Alterar orçamento** para editar, ou salve um valor vazio para remover. O orçamento é privado: quem tem um link de compartilhamento nunca o vê.
 
 Os preços ficam na moeda da sua conta. Qualquer pessoa da conta pode defini-los, e eles são grátis em todos os planos.
 

@@ -15,7 +15,12 @@ import { ListSwitcherModal } from '@/components/shopping-list/ListSwitcherModal'
 import { TemplatesModal } from '@/components/shopping-list/TemplatesModal';
 import { ListNameModal, type NameModalState } from '@/components/shopping-list/ListNameModal';
 import { ItemEditModal, type ItemEditState, type ItemEditPatch } from '@/components/shopping-list/ItemEditModal';
-import { computeShoppingListTotals, lineTotal } from '@/features/shopping-list/listTotals';
+import {
+  computeBudgetCapStatus,
+  computeShoppingListTotals,
+  lineTotal,
+  parsePriceInput,
+} from '@/features/shopping-list/listTotals';
 import { formatCurrency } from '@budget/shared-utils';
 import type {
   ShoppingList,
@@ -57,6 +62,7 @@ export default function ShoppingListScreen() {
   const setActiveList = useShoppingListStore((s) => s.setActiveList);
   const createList = useShoppingListStore((s) => s.createList);
   const renameList = useShoppingListStore((s) => s.renameList);
+  const setBudgetCap = useShoppingListStore((s) => s.setBudgetCap);
   const archiveList = useShoppingListStore((s) => s.archiveList);
   const deleteList = useShoppingListStore((s) => s.deleteList);
   const shareList = useShoppingListStore((s) => s.shareList);
@@ -147,6 +153,8 @@ export default function ShoppingListScreen() {
 
   const checkedCount = useMemo(() => items.filter((i) => i.isChecked).length, [items]);
   const totals = useMemo(() => computeShoppingListTotals(items), [items]);
+  const budgetCap = lists.find((l) => l.id === activeListId)?.budgetCap ?? null;
+  const capStatus = useMemo(() => computeBudgetCapStatus(items, budgetCap), [items, budgetCap]);
 
   // ─── Item edit sheet (name / price / note, scan a price tag) ──────────────
   // Editable by any member, like quantity — a price is a note about the list,
@@ -213,6 +221,15 @@ export default function ShoppingListScreen() {
   const handleSaveNameModal = () => {
     if (!nameModal) return;
     const trimmed = nameModal.value.trim();
+    if (nameModal.mode === 'budgetCap') {
+      const cap = parsePriceInput(trimmed);
+      // undefined = not a valid amount: keep the sheet open instead of dropping the input.
+      if (cap !== undefined && nameModal.id) {
+        setBudgetCap(nameModal.id, cap);
+        closeNameModal();
+      }
+      return;
+    }
     if (!trimmed) {
       closeNameModal();
       return;
@@ -532,17 +549,56 @@ export default function ShoppingListScreen() {
           </View>
         ) : (
           <>
-            {totals.hasAnyPrice && (
+            {(totals.hasAnyPrice || capStatus || canEdit) && (
               <View style={styles.totalsCard} accessibilityRole="summary">
+                {capStatus && (
+                  <View style={styles.totalsRow} accessibilityLiveRegion="polite">
+                    <Text style={styles.totalsLabel}>
+                      {t(capStatus.left < 0 ? 'shoppingList.budgetOver' : 'shoppingList.budgetLeft', {
+                        cap: formatCurrency(budgetCap ?? 0, currency),
+                      })}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.totalsValue,
+                        capStatus.level === 'warn' && { color: theme.colors.warning },
+                        capStatus.level === 'over' && { color: theme.colors.danger },
+                      ]}
+                    >
+                      {formatCurrency(Math.abs(capStatus.left), currency)}
+                    </Text>
+                  </View>
+                )}
+                {capStatus && capStatus.partial && (
+                  <Text style={styles.totalsNote}>{t('shoppingList.budgetPartial')}</Text>
+                )}
+                {totals.hasAnyPrice && (
                 <View style={styles.totalsRow}>
                   <Text style={styles.totalsLabel}>{t('shoppingList.totalRemaining')}</Text>
                   <Text style={styles.totalsValue}>{formatCurrency(totals.remaining, currency)}</Text>
                 </View>
-                {totals.remaining !== totals.total && (
+                )}
+                {totals.hasAnyPrice && totals.remaining !== totals.total && (
                   <View style={styles.totalsRow}>
                     <Text style={styles.totalsSubLabel}>{t('shoppingList.totalAll')}</Text>
                     <Text style={styles.totalsSubValue}>{formatCurrency(totals.total, currency)}</Text>
                   </View>
+                )}
+                {canEdit && activeListId && (
+                  <TouchableOpacity
+                    accessibilityRole="button"
+                    onPress={() =>
+                      setNameModal({
+                        mode: 'budgetCap',
+                        id: activeListId,
+                        value: budgetCap != null ? String(budgetCap) : '',
+                      })
+                    }
+                  >
+                    <Text style={[styles.totalsNote, { color: theme.colors.primary }]}>
+                      {t(budgetCap == null ? 'shoppingList.budgetSet' : 'shoppingList.budgetEdit')}
+                    </Text>
+                  </TouchableOpacity>
                 )}
                 {totals.unpricedCount > 0 && (
                   <Text style={styles.totalsNote}>

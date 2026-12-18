@@ -5127,6 +5127,7 @@ Want to know how much the trip will cost before you get to the checkout? Give it
 - If you've bought that product before and scanned the receipt, the price sheet suggests the **last price you paid** (and where) — tap it to fill it in. You can always change it.
 - With a quantity above 1, the item shows the price, the quantity and the line total, e.g. *4.99 × 3 = 14.97*.
 - Once at least one item has a price, a summary appears above the list: **Still to buy** (unchecked items only — it goes down as you tick things off), the **Whole list** total, and how many items still have no price.
+- Under the summary, tap **Set a budget** to give the list a spending cap for this trip. The summary then shows how much of the budget is **left** after the items you have ticked — amber when it runs low or the whole list would go over, red once you are over. Tap **Change budget** to edit it, or save an empty amount to remove it. The budget is private: people with a share link never see it.
 
 Prices are in your account's currency. Anyone on the account can set them, and they're free on every plan.
 

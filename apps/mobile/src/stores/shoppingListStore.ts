@@ -100,6 +100,8 @@ interface ShoppingListState {
   deleteList: (id: string) => Promise<void>;
   renameList: (id: string, name: string) => Promise<void>;
   archiveList: (id: string) => Promise<void>;
+  /** Sets (or clears with null) the list's trip budget cap, in the account currency. */
+  setBudgetCap: (id: string, cap: number | null) => Promise<void>;
   /** Creates (or returns the already-active) guest share link, returning its
    * URL — shopping-list-guest-share-link. Throws on failure; caller alerts. */
   shareList: (id: string) => Promise<string>;
@@ -212,6 +214,7 @@ export const useShoppingListStore = create<ShoppingListState>()(
         isArchived: false,
         sortOrder: get().lists.length,
         createdByUserId: userId,
+        budgetCap: null,
         items: [],
         isDeleted: false,
         syncStatus: 'pending',
@@ -296,6 +299,27 @@ export const useShoppingListStore = create<ShoppingListState>()(
         })
         .catch((e) => {
           console.warn('Shopping list rename sync deferred (offline?):', e);
+        });
+    },
+
+    setBudgetCap: async (id, cap) => {
+      set((state) => ({
+        lists: state.lists.map((l) => (l.id === id ? { ...l, budgetCap: cap } : l)),
+      }));
+
+      try {
+        await updateShoppingList(id, { budgetCap: cap });
+      } catch (e) {
+        console.error('Failed to update shopping list budget cap in SQLite:', e);
+      }
+
+      api
+        .updateList(id, { budgetCap: cap })
+        .then(() => {
+          markShoppingListSynced(id).catch(() => {});
+        })
+        .catch((e) => {
+          console.warn('Shopping list budget cap sync deferred (offline?):', e);
         });
     },
 

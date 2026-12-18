@@ -36,6 +36,7 @@ function toList(row: any): ShoppingList {
     id: row.id, accountId: row.accountId, clientId: row.clientId, name: row.name,
     isDefault: row.isDefault, isArchived: row.isArchived, sortOrder: row.sortOrder,
     createdByUserId: row.createdByUserId,
+    budgetCap: row.budgetCap == null ? null : Number(row.budgetCap),
     items: (row.items ?? []).map(toItem),
   };
 }
@@ -119,7 +120,7 @@ export class ShoppingListService {
     if (!list) throw new NotFoundException('List not found');
     const updated = await this.prisma.shoppingList.update({
       where: { id: list.id },
-      data: { name: dto.name, isArchived: dto.isArchived, sortOrder: dto.sortOrder, syncVersion: { increment: 1 } },
+      data: { name: dto.name, isArchived: dto.isArchived, sortOrder: dto.sortOrder, budgetCap: dto.budgetCap, syncVersion: { increment: 1 } },
       include: { items: { where: { isDeleted: false } } },
     });
     return toList(updated);

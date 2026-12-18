@@ -63,6 +63,7 @@ Envie de savoir combien coûteront les courses avant d’arriver à la caisse ? 
 - Si vous avez déjà acheté ce produit et scanné le reçu, la fenêtre de prix propose le **dernier prix payé** (et où) : touchez-le pour le reprendre. Vous pouvez toujours le modifier.
 - Avec une quantité supérieure à 1, l’article affiche le prix, la quantité et le total de la ligne, par ex. *4,99 × 3 = 14,97*.
 - Dès qu’un article a un prix, un récapitulatif apparaît au-dessus de la liste : **Reste à acheter** (articles non cochés uniquement — il baisse à mesure que vous cochez), le total de **Toute la liste** et le nombre d’articles encore sans prix.
+- Sous le résumé, touchez **Définir un budget** pour fixer un plafond de dépense à cette course. Le résumé indique alors ce qu'il **reste** du budget après les articles cochés — orange quand il baisse ou que toute la liste le dépasserait, rouge une fois dépassé. Touchez **Modifier le budget** pour le changer, ou enregistrez un montant vide pour le retirer. Le budget est privé : les personnes avec un lien de partage ne le voient jamais.
 
 Les prix sont dans la devise de votre compte. Tout membre du compte peut les saisir, et c’est gratuit dans toutes les offres.
 

@@ -5,7 +5,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
 
 export interface NameModalState {
-  mode: 'create' | 'rename' | 'saveTemplate' | 'renameTemplate';
+  mode: 'create' | 'rename' | 'saveTemplate' | 'renameTemplate' | 'budgetCap';
   id?: string;
   value: string;
 }
@@ -15,6 +15,7 @@ const TITLE_KEY: Record<NameModalState['mode'], string> = {
   rename: 'shoppingList.renameList',
   saveTemplate: 'shoppingList.saveAsTemplate',
   renameTemplate: 'shoppingList.renameTemplate',
+  budgetCap: 'shoppingList.budgetCapTitle',
 };
 
 const PLACEHOLDER_KEY: Record<NameModalState['mode'], string> = {
@@ -22,6 +23,7 @@ const PLACEHOLDER_KEY: Record<NameModalState['mode'], string> = {
   rename: 'shoppingList.listName',
   saveTemplate: 'shoppingList.templateNamePlaceholder',
   renameTemplate: 'shoppingList.templateNamePlaceholder',
+  budgetCap: 'shoppingList.budgetCapPlaceholder',
 };
 
 interface ListNameModalProps {
@@ -42,6 +44,8 @@ export function ListNameModal({
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
+  // An empty budget field is valid: it clears the cap.
+  const canSave = nameModal?.mode === 'budgetCap' || !!nameModal?.value.trim();
 
   return (
     <Modal visible={nameModal !== null} transparent animationType="slide" onRequestClose={onClose}>
@@ -59,7 +63,8 @@ export function ListNameModal({
             placeholder={t(PLACEHOLDER_KEY[nameModal?.mode ?? 'create'])}
             placeholderTextColor={theme.colors.textTertiary}
             autoFocus
-            autoCapitalize="words"
+            autoCapitalize={nameModal?.mode === 'budgetCap' ? 'none' : 'words'}
+            keyboardType={nameModal?.mode === 'budgetCap' ? 'decimal-pad' : 'default'}
             returnKeyType="done"
             onSubmitEditing={onSave}
           />
@@ -68,9 +73,9 @@ export function ListNameModal({
               <Text style={styles.cancelText}>{t('common.cancel')}</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={[styles.saveBtn, !nameModal?.value.trim() && styles.saveBtnDisabled]}
+              style={[styles.saveBtn, !canSave && styles.saveBtnDisabled]}
               onPress={onSave}
-              disabled={!nameModal?.value.trim()}
+              disabled={!canSave}
             >
               <Text style={styles.saveText}>{t('common.save')}</Text>
             </TouchableOpacity>

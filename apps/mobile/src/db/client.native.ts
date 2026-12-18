@@ -742,6 +742,7 @@ async function runInitializeDatabase(): Promise<void> {
 
     // Shopping list item price: price per unit, in the account currency. NULL = not priced.
     try { expoDb.execSync(`ALTER TABLE shopping_list_items ADD COLUMN unit_price REAL`); } catch {}
+    try { expoDb.execSync(`ALTER TABLE shopping_lists ADD COLUMN budget_cap REAL`); } catch {}
 
     // Child costs: children, whole-expense links, line attribution and the 800+ mark.
     // `children.id` is the local id = the server's clientId; `server_id` is the server PK.

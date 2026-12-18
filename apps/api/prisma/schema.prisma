@@ -1048,6 +1048,8 @@ model ShoppingList {
   // link also dies implicitly once isArchived/isDeleted flips true (see
   // ShoppingListGuestController.findUsableList), never on a timer.
   guestToken      String?  @unique @map("guest_token")
+  /// Optional spending cap for the trip, in the account currency. Owner-private: never on the guest page.
+  budgetCap       Decimal? @map("budget_cap") @db.Decimal(12, 2)
   createdAt       DateTime @default(now()) @map("created_at")
   updatedAt       DateTime @updatedAt @map("updated_at")
 

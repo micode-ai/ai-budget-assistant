@@ -65,6 +65,7 @@ Quer saber quanto vão custar as compras antes de chegar à caixa? Atribua um pr
 - Se já comprou esse produto antes e digitalizou o talão, o painel de preço sugere o **último preço que pagou** (e onde) — toque nele para o preencher. Pode sempre alterá-lo.
 - Com uma quantidade superior a 1, o artigo mostra o preço, a quantidade e o total da linha, por ex. *4,99 × 3 = 14,97*.
 - Assim que pelo menos um artigo tiver preço, aparece um resumo por cima da lista: **Falta comprar** (só os artigos por marcar — vai descendo à medida que os marca), o total da **Lista inteira** e quantos artigos ainda não têm preço.
+- Por baixo do resumo, toque em **Definir um orçamento** para fixar um limite de gasto para esta compra. O resumo mostra quanto do orçamento **resta** depois dos artigos marcados — âmbar quando está a acabar ou a lista inteira o ultrapassaria, vermelho quando já o ultrapassou. Toque em **Alterar orçamento** para o editar, ou guarde um valor vazio para o remover. O orçamento é privado: quem tem uma ligação de partilha nunca o vê.
 
 Os preços estão na moeda da sua conta. Qualquer pessoa da conta pode defini-los, e são gratuitos em todos os planos.
 

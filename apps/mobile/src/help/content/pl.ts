@@ -5047,6 +5047,7 @@ Chcesz wiedzieć, ile wyjdą zakupy, zanim staniesz przy kasie? Dodaj produktom 
 - Jeśli kupowałeś już ten produkt i zeskanowałeś paragon, okno ceny podpowie **ostatnio zapłaconą cenę** (i sklep) — stuknij ją, aby wstawić. Zawsze możesz ją zmienić.
 - Przy ilości większej niż 1 produkt pokazuje cenę, ilość i sumę pozycji, np. *4,99 × 3 = 14,97*.
 - Gdy choć jeden produkt ma cenę, nad listą pojawia się podsumowanie: **Zostało do kupienia** (tylko niezaznaczone — kwota maleje, gdy odhaczasz produkty), suma **Całej listy** i liczba produktów bez ceny.
+- Pod podsumowaniem dotknij **Ustaw budżet**, aby wyznaczyć limit wydatków na te zakupy. Podsumowanie pokazuje wtedy, ile budżetu **zostało** po zaznaczonych pozycjach — na bursztynowo, gdy zostaje mało lub cała lista by go przekroczyła, na czerwono po przekroczeniu. **Zmień budżet** pozwala go edytować, a zapis pustej kwoty go usuwa. Budżet jest prywatny: osoby z linkiem do udostępnienia nigdy go nie widzą.
 
 Ceny są w walucie Twojego konta. Może je ustawiać każdy członek konta i są darmowe w każdym planie.
 

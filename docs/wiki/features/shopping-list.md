@@ -22,7 +22,7 @@ on the receipt price-history corpus, restock predictions, and deal detection.
   surface, `apps/api/src/modules/shopping-list/helpers/guest-list-page{,-i18n}.ts`
 
 Migrations: `20260707173751_add_shopping_lists`, `20260717120000_add_shopping_notification_log`,
-`20260914000000_add_shopping_list_templates`, `20260924000000_add_shopping_list_guest_token`.
+`20260914000000_add_shopping_list_templates`, `20260924000000_add_shopping_list_guest_token`, `20261218100000_add_shopping_list_budget_cap`.
 
 ## Key concepts
 
@@ -44,6 +44,7 @@ soft delete. They mirror the in-memory `merchantRulesStore` precedent rather tha
 - **The guest toggle is Post/Redirect/Get.** `POST /sl/:token/items/:itemId/toggle` answers 303 to `/sl/:token`; rendering the page straight from the POST let a refresh re-submit and flip the item back ([ABA-600](https://github.com/micode-ai/ai-budget-assistant/issues/624)). Each row is one submit button with a drawn tick box — a `disabled` checkbox inside the button swallowed clicks on the box.
 - **On web the share button copies the link.** `shareLinkOrCopy` falls back to the clipboard when `Share.share` rejects (a desktop browser); only a failed create is reported as an error.
 
+- **A list's budget cap is owner-private and per list (ABA-983).** `ShoppingList.budgetCap` is never selected by the guest controller or rendered on `/sl/:token`. Ticked items count as spent, unticked as still to buy; `computeBudgetCapStatus` (`features/shopping-list/listTotals.ts`) is the single source for left / projected / level. The cap is in the account currency. A `PATCH` with `budgetCap: null` clears it, `undefined` leaves it; the sync push always sends it with the follow-up `updateList`.
 
 **The local row `id` is the `clientId`, permanently.** It never adopts the server PK.
 
@@ -270,3 +271,7 @@ AI chat add tool) · ABA-350 (push de-duplication) · ABA-352 and ABA-429 (scree
 twice — it grew back once) · ABA-360 (remove and query chat tools) · ABA-455 (the ledger
 generalised) · ABA-531 and ABA-545 (receipt reconciliation, mobile then bots) · ABA-548
 (templates) · ABA-587 (guest share link) · ABA-622 (item prices, totals, receipt price hint) · ABA-623 (price-tag scan) · ABA-624 (in-page web camera).
+
+## Known gaps
+
+- No "use what is left in my Groceries budget" shortcut yet; the Shopping Mode header figure waits for that branch to re-land ([shopping-mode](shopping-mode.md)).

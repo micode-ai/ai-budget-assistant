@@ -63,6 +63,7 @@ Wil je al vóór de kassa weten wat de boodschappen kosten? Geef artikelen een p
 - Heb je het product al eens gekocht en de bon gescand, dan stelt het prijsvenster de **laatst betaalde prijs** (en waar) voor — tik erop om hem in te vullen. Je kunt hem altijd aanpassen.
 - Bij een aantal hoger dan 1 toont het artikel de prijs, het aantal en het regeltotaal, bijv. *4,99 × 3 = 14,97*.
 - Zodra minstens één artikel een prijs heeft, verschijnt boven de lijst een overzicht: **Nog te kopen** (alleen niet-afgevinkte artikelen — het bedrag daalt terwijl je afvinkt), het totaal van de **hele lijst** en hoeveel artikelen nog geen prijs hebben.
+- Tik onder de samenvatting op **Budget instellen** om een bestedingslimiet voor deze boodschappen in te stellen. De samenvatting toont dan hoeveel van het budget **over** is na de afgevinkte items — oranje als het krap wordt of de hele lijst erover zou gaan, rood zodra je erover zit. Met **Budget wijzigen** pas je het aan; een leeg bedrag verwijdert het. Het budget is privé: mensen met een deellink zien het nooit.
 
 Prijzen zijn in de valuta van je account. Elk accountlid kan ze invullen, en het is gratis in elk abonnement.
 

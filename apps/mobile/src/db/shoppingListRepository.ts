@@ -10,6 +10,7 @@ interface ShoppingListRow {
   is_archived: number;
   sort_order: number;
   created_by_user_id: string | null;
+  budget_cap?: number | null;
   is_deleted: number;
   sync_status: string;
   sync_version: number;
@@ -39,6 +40,7 @@ export function rowToShoppingList(row: ShoppingListRow): ShoppingList {
     isArchived: row.is_archived === 1,
     sortOrder: row.sort_order,
     createdByUserId: row.created_by_user_id ?? '',
+    budgetCap: row.budget_cap ?? null,
     items: [],
   };
 }
@@ -64,6 +66,7 @@ function shoppingListToParams(list: ShoppingListLocal): (string | number | null)
     list.isArchived ? 1 : 0,
     list.sortOrder,
     list.createdByUserId ?? null,
+    list.budgetCap ?? null,
     list.isDeleted ? 1 : 0,
     list.syncStatus,
     list.syncVersion,
@@ -76,8 +79,8 @@ export async function upsertShoppingList(list: ShoppingListLocal): Promise<void>
   await executeSql(
     `INSERT INTO shopping_lists (
       id, account_id, client_id, name, is_default, is_archived, sort_order,
-      created_by_user_id, is_deleted, sync_status, sync_version, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      created_by_user_id, budget_cap, is_deleted, sync_status, sync_version, created_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(id) DO UPDATE SET
       account_id = excluded.account_id,
       client_id = excluded.client_id,
@@ -86,6 +89,7 @@ export async function upsertShoppingList(list: ShoppingListLocal): Promise<void>
       is_archived = excluded.is_archived,
       sort_order = excluded.sort_order,
       created_by_user_id = excluded.created_by_user_id,
+      budget_cap = excluded.budget_cap,
       is_deleted = excluded.is_deleted,
       sync_status = excluded.sync_status,
       sync_version = excluded.sync_version,
@@ -136,7 +140,7 @@ export async function markShoppingListSynced(id: string, serverId?: string): Pro
 
 export async function updateShoppingList(
   id: string,
-  patch: { name?: string; isArchived?: boolean },
+  patch: { name?: string; isArchived?: boolean; budgetCap?: number | null },
 ): Promise<void> {
   const sets: string[] = [];
   const params: (string | number)[] = [];
@@ -147,6 +151,10 @@ export async function updateShoppingList(
   if (patch.isArchived !== undefined) {
     sets.push('is_archived = ?');
     params.push(patch.isArchived ? 1 : 0);
+  }
+  if (patch.budgetCap !== undefined) {
+    sets.push('budget_cap = ?');
+    params.push(patch.budgetCap as number);
   }
   sets.push("sync_status = 'pending'", 'updated_at = ?');
   params.push(Date.now(), id);

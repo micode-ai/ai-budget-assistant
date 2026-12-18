@@ -5022,6 +5022,7 @@ Du möchtest schon vor der Kasse wissen, was der Einkauf kostet? Gib den Artikel
 - Hast du das Produkt schon einmal gekauft und den Beleg gescannt, schlägt das Preisfenster den **zuletzt bezahlten Preis** (und wo) vor — tippe darauf, um ihn zu übernehmen. Ändern kannst du ihn jederzeit.
 - Bei einer Menge über 1 zeigt der Artikel Preis, Menge und Zeilensumme, z. B. *4,99 × 3 = 14,97*.
 - Sobald mindestens ein Artikel einen Preis hat, erscheint über der Liste eine Übersicht: **Noch zu kaufen** (nur nicht abgehakte Artikel — der Betrag sinkt beim Abhaken), die Summe der **ganzen Liste** und wie viele Artikel noch keinen Preis haben.
+- Tippe unter der Zusammenfassung auf **Budget festlegen**, um der Liste für diesen Einkauf eine Obergrenze zu geben. Die Zusammenfassung zeigt dann, wie viel vom Budget nach den abgehakten Artikeln **übrig** ist – gelb, wenn es knapp wird oder die ganze Liste darüber läge, rot, sobald du drüber bist. Mit **Budget ändern** passt du es an; ein leerer Betrag entfernt es. Das Budget ist privat: Personen mit Freigabelink sehen es nie.
 
 Preise gelten in der Währung deines Kontos. Jedes Kontomitglied kann sie setzen, und sie sind in jedem Tarif kostenlos.
 

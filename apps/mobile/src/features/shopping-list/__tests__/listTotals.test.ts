@@ -60,3 +60,30 @@ describe('parsePriceInput', () => {
     expect(parsePriceInput('1 200')).toBe(1200);
   });
 });
+
+describe('computeBudgetCapStatus', () => {
+  const { computeBudgetCapStatus } = require('../listTotals');
+  const it1 = (price: number | null, isChecked: boolean) => ({ unitPrice: price, quantity: 1, isChecked });
+
+  it('is null without a cap', () => {
+    expect(computeBudgetCapStatus([it1(5, true)], null)).toBeNull();
+  });
+  it('splits spent and still to buy', () => {
+    const s = computeBudgetCapStatus([it1(10, true), it1(20, false)], 100);
+    expect(s).toMatchObject({ spent: 10, toBuy: 20, left: 90, projectedLeft: 70, level: 'ok', partial: false });
+  });
+  it('goes amber when under 20% is left', () => {
+    expect(computeBudgetCapStatus([it1(85, true)], 100).level).toBe('warn');
+  });
+  it('goes amber when the whole list would exceed the cap', () => {
+    expect(computeBudgetCapStatus([it1(10, true), it1(95, false)], 100).level).toBe('warn');
+  });
+  it('goes red when ticked items exceed the cap', () => {
+    const s = computeBudgetCapStatus([it1(120, true)], 100);
+    expect(s.level).toBe('over');
+    expect(s.left).toBe(-20);
+  });
+  it('flags unpriced items as partial', () => {
+    expect(computeBudgetCapStatus([it1(null, false), it1(5, true)], 100).partial).toBe(true);
+  });
+});

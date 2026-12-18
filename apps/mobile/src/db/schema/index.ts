@@ -332,6 +332,7 @@ export const shoppingLists = sqliteTable('shopping_lists', {
   isArchived: integer('is_archived', { mode: 'boolean' }).default(false),
   sortOrder: integer('sort_order').default(0),
   createdByUserId: text('created_by_user_id'),
+  budgetCap: real('budget_cap'),
   isDeleted: integer('is_deleted', { mode: 'boolean' }).default(false),
   syncStatus: text('sync_status').default('pending'),
   syncVersion: integer('sync_version').default(0),

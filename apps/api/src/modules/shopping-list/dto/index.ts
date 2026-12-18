@@ -23,6 +23,8 @@ export class UpdateListDto {
   @IsOptional() @IsString() name?: string;
   @IsOptional() @IsBoolean() isArchived?: boolean;
   @IsOptional() @IsInt() sortOrder?: number;
+  // null clears the cap (IsOptional lets null through; undefined leaves it unchanged).
+  @IsOptional() @IsNumber({ maxDecimalPlaces: 2 }) @Min(0) @Max(9_999_999_999) budgetCap?: number | null;
 }
 export class CreateItemDto {
   @IsString() clientId: string;

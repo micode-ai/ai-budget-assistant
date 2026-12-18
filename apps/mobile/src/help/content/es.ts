@@ -5011,6 +5011,7 @@ También puedes **pedirle al asistente de IA** que añada artículos: abre la pe
 - Si ya compraste ese producto y escaneaste el recibo, la ventana de precio sugiere el **último precio que pagaste** (y dónde): tócalo para rellenarlo. Siempre puedes cambiarlo.
 - Con una cantidad mayor que 1, el artículo muestra el precio, la cantidad y el total de la línea, p. ej. *4,99 × 3 = 14,97*.
 - En cuanto un artículo tiene precio, aparece un resumen encima de la lista: **Falta por comprar** (solo artículos sin marcar; baja a medida que los marcas), el total de **Toda la lista** y cuántos artículos siguen sin precio.
+- Bajo el resumen, toca **Fijar un presupuesto** para poner un tope de gasto a esta compra. El resumen muestra cuánto del presupuesto **queda** tras los artículos marcados: ámbar si queda poco o la lista entera se pasaría, rojo cuando te has pasado. Toca **Cambiar presupuesto** para editarlo, o guarda un importe vacío para quitarlo. El presupuesto es privado: quien tenga un enlace compartido nunca lo ve.
 
 Los precios están en la moneda de tu cuenta. Cualquier miembro de la cuenta puede ponerlos y son gratis en todos los planes.
 

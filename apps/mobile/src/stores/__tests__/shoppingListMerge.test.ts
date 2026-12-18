@@ -125,6 +125,7 @@ describe('pushPendingLists (via pullAndMergeShoppingLists)', () => {
     expect(api.updateList).toHaveBeenCalledWith('list-1', {
       name: 'Renamed Groceries',
       isArchived: true,
+      budgetCap: null,
     });
   });
 
