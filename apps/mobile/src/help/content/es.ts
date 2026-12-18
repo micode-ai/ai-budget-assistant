@@ -2202,6 +2202,12 @@ Selecciona tu moneda predeterminada tocando una de las fichas de moneda:
 
 La moneda seleccionada se resalta. Esto establece la moneda predeterminada para nuevos gastos, ingresos y visualizacion del Panel.
 
+### Cerrar sesión en todos los demás dispositivos
+
+¿Perdiste un teléfono, vendiste uno viejo o usaste un ordenador compartido? Ve a **Ajustes → Perfil**, toca **Cerrar sesión en todos los demás dispositivos** y confirma. Cualquier otro teléfono, tablet o navegador con tu cuenta tendrá que volver a iniciar sesión; el dispositivo que usas sigue conectado.
+
+> **No se ven afectados:** las apps conectadas (revócalas en Apps conectadas) y los enlaces de bots de chat (Telegram, WhatsApp, Slack).
+
 ## Apariencia e idioma
 
 ### Idioma

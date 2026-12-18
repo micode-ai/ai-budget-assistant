@@ -51,6 +51,12 @@ O e-mail é atualizado de imediato e são emitidos novos tokens de sessão. Se f
 
 > **Nota:** O código de verificação expira ao fim de 30 minutos. Toque em **Reenviar código** para voltar ao Passo 1 e pedir um código novo.
 
+### Terminar sessão em todos os outros dispositivos
+
+Perdeste um telemóvel, vendeste um antigo ou usaste um computador partilhado? Vai a **Definições → Perfil**, toca em **Terminar sessão em todos os outros dispositivos** e confirma. Qualquer outro telemóvel, tablet ou navegador com a tua conta terá de iniciar sessão novamente; o dispositivo que estás a usar continua com sessão iniciada.
+
+> **Não são afetados:** as aplicações ligadas (revoga-as em Aplicações ligadas) e as ligações de bots de chat (Telegram, WhatsApp, Slack).
+
 ## Aspeto e idioma
 
 ### Idioma

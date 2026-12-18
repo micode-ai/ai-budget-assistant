@@ -1174,6 +1174,15 @@ export default {
       wallets: 'Portemonnee-saldi',
       financialHealth: 'Financiële gezondheidsscore',
     },
+    signOutEverywhere: {
+      row: 'Uitloggen op alle andere apparaten',
+      rowHint: 'Beëindigt elke andere sessie van je account. Dit apparaat blijft ingelogd.',
+      confirmTitle: 'Andere apparaten uitloggen?',
+      confirmMessage: 'Elke andere telefoon, tablet of browser die bij je account is ingelogd, moet opnieuw inloggen. Dit apparaat blijft ingelogd. Gekoppelde apps en chatbot-koppelingen worden niet beïnvloed.',
+      confirmButton: 'Uitloggen',
+      successTitle: 'Klaar',
+      successMessage: 'Alle andere apparaten zijn uitgelogd.',
+    },
     changeEmail: {
       title: 'E-mail wijzigen',
       step1Title: 'Nieuw e-mailadres',

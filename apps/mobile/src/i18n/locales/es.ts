@@ -1174,6 +1174,15 @@ export default {
       wallets: 'Saldos de billetera',
       financialHealth: 'Salud Financiera',
     },
+    signOutEverywhere: {
+      row: 'Cerrar sesión en todos los demás dispositivos',
+      rowHint: 'Termina cualquier otra sesión de tu cuenta. Este dispositivo sigue conectado.',
+      confirmTitle: '¿Cerrar sesión en otros dispositivos?',
+      confirmMessage: 'Cualquier otro teléfono, tablet o navegador con tu cuenta iniciada tendrá que volver a iniciar sesión. Este dispositivo sigue conectado. Las apps conectadas y los enlaces de bots de chat no se ven afectados.',
+      confirmButton: 'Cerrar sesión',
+      successTitle: 'Listo',
+      successMessage: 'Se cerró la sesión en todos los demás dispositivos.',
+    },
     changeEmail: {
       title: 'Cambiar correo electrónico',
       step1Title: 'Nueva dirección de correo',

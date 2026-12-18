@@ -51,6 +51,12 @@ Seu e-mail é atualizado na hora e novos tokens de login são emitidos. Se você
 
 > **Observação:** O código de verificação expira em 30 minutos. Toque em **Reenviar código** para voltar à Etapa 1 e pedir um novo código.
 
+### Sair de todos os outros dispositivos
+
+Perdeu um celular, vendeu um antigo ou usou um computador compartilhado? Vá em **Configurações → Perfil**, toque em **Sair de todos os outros dispositivos** e confirme. Qualquer outro celular, tablet ou navegador com a sua conta precisará entrar novamente; o dispositivo que você está usando continua conectado.
+
+> **Não são afetados:** apps conectados (revogue-os em Apps conectados) e vínculos de bots de chat (Telegram, WhatsApp, Slack).
+
 ## Aparência e idioma
 
 ### Idioma

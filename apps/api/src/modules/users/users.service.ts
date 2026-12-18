@@ -105,6 +105,17 @@ export class UsersService {
     });
   }
 
+  /**
+   * "Sign out of all other devices": one atomic increment revokes every token issued before.
+   * Returns the row so the caller signs the current device's fresh tokens at the NEW version.
+   */
+  async bumpTokenVersion(id: string) {
+    return this.prisma.user.update({
+      where: { id },
+      data: { tokenVersion: { increment: 1 } },
+    });
+  }
+
   async updatePasswordReset(id: string, data: {
     passwordResetCode: string | null;
     passwordResetExpiresAt: Date | null;

@@ -38,6 +38,12 @@ Wybierz domyslna walute, dotykajac jednego z elementow waluty:
 
 Wybrana waluta jest podswietlona. Ustawia to domyslna walute dla nowych wydatkow, przychodow i wyswietlania na Pulpicie.
 
+### Wyloguj ze wszystkich innych urządzeń
+
+Zgubiony telefon, sprzedane stare urządzenie albo wspólny komputer? Wejdź w **Ustawienia → Profil**, dotknij **Wyloguj ze wszystkich innych urządzeń** i potwierdź. Każdy inny telefon, tablet i każda przeglądarka zalogowane na Twoje konto zostaną poproszone o ponowne logowanie; urządzenie, z którego korzystasz, pozostaje zalogowane.
+
+> **Nie dotyczy:** połączonych aplikacji (odwołasz je w Połączonych aplikacjach) i powiązań z botami czatu (Telegram, WhatsApp, Slack).
+
 ## Wyglad i jezyk
 
 ### Jezyk

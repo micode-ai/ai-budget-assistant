@@ -1174,6 +1174,15 @@ export default {
       wallets: 'Soldes du portefeuille',
       financialHealth: 'Santé Financière',
     },
+    signOutEverywhere: {
+      row: 'Se déconnecter de tous les autres appareils',
+      rowHint: 'Met fin à toutes les autres sessions de votre compte. Cet appareil reste connecté.',
+      confirmTitle: 'Déconnecter les autres appareils ?',
+      confirmMessage: 'Tout autre téléphone, tablette ou navigateur connecté à votre compte devra se reconnecter. Cet appareil reste connecté. Les applications connectées et les liens de bots de chat ne sont pas concernés.',
+      confirmButton: 'Se déconnecter',
+      successTitle: 'Terminé',
+      successMessage: 'Tous les autres appareils ont été déconnectés.',
+    },
     changeEmail: {
       title: 'Changer l\'e-mail',
       step1Title: 'Nouvelle adresse e-mail',

@@ -1174,6 +1174,15 @@ export default {
       wallets: 'Wallet-Salden',
       financialHealth: 'Finanzielle Gesundheit',
     },
+    signOutEverywhere: {
+      row: 'Auf allen anderen Geräten abmelden',
+      rowHint: 'Beendet jede andere Sitzung deines Kontos. Dieses Gerät bleibt angemeldet.',
+      confirmTitle: 'Andere Geräte abmelden?',
+      confirmMessage: 'Jedes andere Handy, Tablet oder jeder Browser, der bei deinem Konto angemeldet ist, muss sich neu anmelden. Dieses Gerät bleibt angemeldet. Verbundene Apps und Chat-Bot-Verknüpfungen sind nicht betroffen.',
+      confirmButton: 'Abmelden',
+      successTitle: 'Fertig',
+      successMessage: 'Alle anderen Geräte wurden abgemeldet.',
+    },
     changeEmail: {
       title: 'E-Mail ändern',
       step1Title: 'Neue E-Mail-Adresse',

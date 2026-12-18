@@ -626,6 +626,27 @@ export class AuthService {
   }
 
   /**
+   * "Sign out of all other devices": bumps `tokenVersion`, so every token issued before (access and
+   * refresh, on every device) is rejected, and returns a fresh pair at the new version for the
+   * calling device. OAuth connected-app tokens and bot links are separate and untouched.
+   */
+  async logoutAll(userId: string) {
+    // Fail CLOSED: an uncounted bump would let a stolen token keep logging the owner out.
+    await this.checkRateLimit('logout-all', userId, 5);
+    const user = await this.usersService.findById(userId);
+    if (!user || !user.isActive) {
+      throw new UnauthorizedException();
+    }
+    const updated = await this.usersService.bumpTokenVersion(user.id);
+    const tokens = await this.generateTokens(user.id, user.email, updated.tokenVersion);
+    return {
+      message: 'Signed out of all other devices',
+      accessToken: tokens.accessToken,
+      refreshToken: tokens.refreshToken,
+    };
+  }
+
+  /**
    * `tv` is the user's `tokenVersion` (ABA-809). JwtStrategy and refreshToken reject a
    * token whose `tv` differs from the row's, so bumping the column revokes every token
    * issued before. A token from before ABA-809 has no `tv` and reads as 0 — the column's

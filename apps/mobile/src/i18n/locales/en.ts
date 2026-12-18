@@ -1178,6 +1178,15 @@ export default {
       wallets: 'Wallet Balances',
       financialHealth: 'Financial Health Score',
     },
+    signOutEverywhere: {
+      row: 'Sign out of all other devices',
+      rowHint: 'Ends every other session of your account. This device stays signed in.',
+      confirmTitle: 'Sign out of other devices?',
+      confirmMessage: 'Every other phone, tablet or browser signed in to your account will be asked to sign in again. This device stays signed in. Connected apps and chat bot links are not affected.',
+      confirmButton: 'Sign out',
+      successTitle: 'Done',
+      successMessage: 'All other devices have been signed out.',
+    },
     changeEmail: {
       title: 'Change Email',
       step1Title: 'New email address',

@@ -51,6 +51,12 @@ Your email is updated immediately and new login tokens are issued. If you close 
 
 > **Note:** The verification code expires in 30 minutes. Tap **Resend code** to go back to Step 1 and request a new code.
 
+### Sign out of all other devices
+
+Lost a phone, sold an old one, or used a shared computer? Go to **Settings → Profile** and tap **Sign out of all other devices**, then confirm. Every other phone, tablet and browser signed in to your account is asked to sign in again; the device you are using stays signed in.
+
+> **Not affected:** connected apps (revoke them under Connected apps) and chat bot links (Telegram, WhatsApp, Slack).
+
 ## Appearance & Language
 
 ### Language

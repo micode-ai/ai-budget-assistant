@@ -9,7 +9,7 @@
 The end-to-end authentication system spanning the NestJS API (`modules/auth/`) and the mobile app (`app/(auth)/`). Handles registration, email verification, login, Google sign-in, JWT lifecycle, password reset, email change, and account context injection.
 
 ## Entry points
-- `apps/api/src/modules/auth/auth.controller.ts` — public endpoints: `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/forgot-password`, `POST /auth/reset-password`, `POST /auth/verify-email`, `POST /auth/resend-verification`, `POST /auth/google`; JWT-guarded: `POST /auth/change-email/request`, `POST /auth/change-email/confirm`
+- `apps/api/src/modules/auth/auth.controller.ts` — public endpoints: `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/forgot-password`, `POST /auth/reset-password`, `POST /auth/verify-email`, `POST /auth/resend-verification`, `POST /auth/google`; JWT-guarded: `POST /auth/change-email/request`, `POST /auth/change-email/confirm`, `POST /auth/logout-all`
 - `apps/api/src/modules/auth/auth.service.ts` — token generation, bcrypt hashing, the 6-digit code flows, `googleLogin`, `buildAuthResponse`
 - `apps/api/src/modules/auth/google-token-verifier.ts` — `GoogleTokenVerifier`, the server-side ID-token check
 - `apps/api/src/modules/auth/guards/jwt-auth.guard.ts` — `JwtAuthGuard` (validates Bearer token)
@@ -44,6 +44,7 @@ Migration: `20260621000000_add_google_auth` (`User.googleId String? @unique`, `p
 - **Auth rate limits live in Redis ([ABA-808](https://github.com/micode-ai/ai-budget-assistant/issues/846)).** `checkRateLimit(bucket, key, max, failOpen)` counts through `CacheService.incrementWindow` under `auth:rl:<bucket>:<key>`, shared by every process and surviving deploys. Login (10 per e-mail, 50 per client IP per 15 min) fails OPEN on a Redis outage, so an outage cannot lock everyone out; the code checks (verify, reset, e-mail change) fail CLOSED, because an uncounted guess at a 6-digit code is the attack itself.
 
 - **Every JWT carries `tv`, the user's `tokenVersion` ([ABA-809](https://github.com/micode-ai/ai-budget-assistant/issues/847)).** `JwtStrategy`, `refreshToken` and the admin socket reject a token whose `tv` differs from the row (`token-version.util.ts`). A password reset and an e-mail change increment the column, so every earlier session ends; e-mail change returns fresh tokens at the new version. A token without `tv` predates ABA-809 and reads as 0 — the column's default — which is why nobody was signed out by the deploy. Never issue a token without passing `user.tokenVersion` to `generateTokens`.
+- **"Sign out of all other devices" ([ABA-979](https://github.com/micode-ai/ai-budget-assistant/issues/1020)) is one `tokenVersion` increment plus a fresh pair for the caller.** `POST /auth/logout-all` returns tokens signed at the NEW version (`UsersService.bumpTokenVersion` returns the row) — signing at the old version would log out the device that asked. The rate limit (`logout-all`, per user) fails CLOSED. The mobile row lives in `ProfileSettings`, which serves both the phone screen and the desktop pane, and stores the pair with `setTokens`. It does NOT touch OAuth connected-app / MCP tokens (own revoke list) or Telegram/WhatsApp/Slack links; the confirm copy says so. Restore credentials mint a session at the user's current `tokenVersion`, so they cannot resurrect a revoked token. A device list would need a device table that does not exist.
 
 ## Known gaps
 - A stranger can exhaust someone's password-reset quota (keyed by e-mail), and register's 409 and login's Google-only message reveal that an address is registered.
@@ -55,4 +56,4 @@ Migration: `20260621000000_add_google_auth` (`User.googleId String? @unique`, `p
 - Guards: all non-public API routes use `JwtAuthGuard` then `AccountContextGuard`
 
 ## History
-ABA-282 (Google sign-in) · ABA-291 (web nonce) · ABA-389 (last-activity stamping moved into `JwtStrategy`) · ABA-464/465 ([restore credentials](features/restore-credentials.md)).
+ABA-282 (Google sign-in) · ABA-291 (web nonce) · ABA-389 (last-activity stamping moved into `JwtStrategy`) · ABA-464/465 ([restore credentials](features/restore-credentials.md)) · ABA-979 (sign out of all other devices).

@@ -95,7 +95,8 @@ export function ProfileSettings() {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const { user, updateUser, setCurrency, setPaymentMethods } = useAuthStore();
+  const { user, updateUser, setCurrency, setPaymentMethods, setTokens } = useAuthStore();
+  const [signingOutOthers, setSigningOutOthers] = useState(false);
   const { desktop } = useSettingsPane();
 
   const [changingEmail, setChangingEmail] = useState(false);
@@ -130,6 +131,36 @@ export function ProfileSettings() {
       return;
     }
     router.push('/settings/change-email' as any);
+  };
+
+  /**
+   * "Sign out of all other devices": the server bumps `tokenVersion` and returns a token pair at the
+   * new version, which this device stores so it keeps working; every other client gets a 401 on its
+   * next request. Shared by the phone screen and the desktop pane (this component serves both).
+   */
+  const performSignOutOthers = async () => {
+    setSigningOutOthers(true);
+    try {
+      const result = await api.logoutAll();
+      setTokens(result.accessToken, result.refreshToken);
+      showAlert(t('settings.signOutEverywhere.successTitle'), t('settings.signOutEverywhere.successMessage'));
+    } catch (e) {
+      showAlert(t('common.error'), e instanceof Error ? e.message : t('errors.unknown'));
+    } finally {
+      setSigningOutOthers(false);
+    }
+  };
+
+  const handleSignOutOthers = () => {
+    if (signingOutOthers) return;
+    showAlert(
+      t('settings.signOutEverywhere.confirmTitle'),
+      t('settings.signOutEverywhere.confirmMessage'),
+      [
+        { text: t('common.cancel'), style: 'cancel' },
+        { text: t('settings.signOutEverywhere.confirmButton'), style: 'destructive', onPress: performSignOutOthers },
+      ],
+    );
   };
 
   const handleSaveName = async () => {
@@ -378,6 +409,23 @@ export function ProfileSettings() {
             </View>
             <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
           </TouchableOpacity>
+        </View>
+
+        {/* Sign out of all other devices */}
+        <View style={[styles.card, { marginTop: theme.spacing[6] }]}>
+          <TouchableOpacity
+            style={styles.fieldRow}
+            onPress={handleSignOutOthers}
+            disabled={signingOutOthers}
+            accessibilityRole="button"
+          >
+            <View style={styles.fieldValueRow}>
+              <Ionicons name="log-out-outline" size={18} color={theme.colors.textSecondary} />
+              <Text style={styles.fieldLabel}>{t('settings.signOutEverywhere.row')}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
+          </TouchableOpacity>
+          <Text style={styles.paymentHint}>{t('settings.signOutEverywhere.rowHint')}</Text>
         </View>
       </SettingsScreenKeyboardScroll>
 

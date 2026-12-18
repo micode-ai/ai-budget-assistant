@@ -68,4 +68,11 @@ export class AuthController {
   async changeEmailConfirm(@Req() req: any, @Body() dto: ChangeEmailConfirmDto) {
     return this.authService.changeEmailConfirm(req.user.id, dto);
   }
+
+  @Post('logout-all')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(JwtAuthGuard)
+  async logoutAll(@Req() req: any) {
+    return this.authService.logoutAll(req.user.id);
+  }
 }

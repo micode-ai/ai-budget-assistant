@@ -29,6 +29,7 @@ function makeService() {
     updateEmailVerification: jest.fn().mockResolvedValue(undefined),
     updateEmailChange: jest.fn().mockResolvedValue(undefined),
     updateLastSync: jest.fn().mockResolvedValue(undefined),
+    bumpTokenVersion: jest.fn(),
     update: jest.fn(),
     claimUnverifiedForGoogle: jest.fn(),
     create: jest.fn(),
@@ -648,5 +649,44 @@ describe('AuthService — login rate limit (ABA-808)', () => {
     await expect(service.login({ email: 'a@b.c', password: 'x' } as any, '1.2.3.4')).rejects.toThrow(UnauthorizedException);
     const err = await service.verifyEmail('a@b.c', '123456').catch((e) => e);
     expect((err as HttpException).getStatus()).toBe(429);
+  });
+});
+
+describe('AuthService — logoutAll', () => {
+  it('bumps tokenVersion and signs the current device at the NEW version', async () => {
+    const { service, usersService, jwtService } = makeService();
+    usersService.findById.mockResolvedValue({ id: 'u1', email: 'a@b.c', isActive: true, tokenVersion: 2 });
+    usersService.bumpTokenVersion.mockResolvedValue({ id: 'u1', tokenVersion: 3 });
+
+    const res = await service.logoutAll('u1');
+
+    expect(usersService.bumpTokenVersion).toHaveBeenCalledWith('u1');
+    expect(jwtService.signAsync).toHaveBeenCalledWith(
+      { sub: 'u1', email: 'a@b.c', tv: 3 },
+      expect.anything(),
+    );
+    expect(res.accessToken).toBe('jwt-token');
+    expect(res.refreshToken).toBe('jwt-token');
+  });
+
+  it('rejects an inactive or missing user without bumping', async () => {
+    const { service, usersService } = makeService();
+    usersService.findById.mockResolvedValue({ id: 'u1', isActive: false });
+    await expect(service.logoutAll('u1')).rejects.toThrow(UnauthorizedException);
+    expect(usersService.bumpTokenVersion).not.toHaveBeenCalled();
+  });
+
+  it('is rate limited and fails CLOSED when Redis is down', async () => {
+    const { service, usersService, cache } = makeService();
+    usersService.findById.mockResolvedValue({ id: 'u1', email: 'a@b.c', isActive: true, tokenVersion: 0 });
+    usersService.bumpTokenVersion.mockResolvedValue({ id: 'u1', tokenVersion: 1 });
+    for (let i = 0; i < 5; i++) await service.logoutAll('u1');
+    const limited = await service.logoutAll('u1').catch((e) => e);
+    expect((limited as HttpException).getStatus()).toBe(429);
+
+    cache.incrementWindow.mockRejectedValue(new Error('redis down'));
+    const closed = await service.logoutAll('u2').catch((e) => e);
+    expect((closed as HttpException).getStatus()).toBe(429);
+    expect(usersService.bumpTokenVersion).toHaveBeenCalledTimes(5);
   });
 });

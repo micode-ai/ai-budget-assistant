@@ -1186,6 +1186,15 @@ export default {
       wallets: 'Salda portfela',
       financialHealth: 'Kondycja Finansowa',
     },
+    signOutEverywhere: {
+      row: 'Wyloguj ze wszystkich innych urządzeń',
+      rowHint: 'Kończy każdą inną sesję Twojego konta. To urządzenie pozostaje zalogowane.',
+      confirmTitle: 'Wylogować inne urządzenia?',
+      confirmMessage: 'Każdy inny telefon, tablet lub przeglądarka zalogowane na Twoje konto zostaną poproszone o ponowne logowanie. To urządzenie pozostaje zalogowane. Połączone aplikacje i boty czatu nie są objęte.',
+      confirmButton: 'Wyloguj',
+      successTitle: 'Gotowe',
+      successMessage: 'Wylogowano wszystkie inne urządzenia.',
+    },
     changeEmail: {
       title: 'Zmień e-mail',
       step1Title: 'Nowy adres e-mail',

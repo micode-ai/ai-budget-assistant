@@ -1172,6 +1172,15 @@ export default {
       wallets: 'Saldos das carteiras',
       financialHealth: 'Pontuação de saúde financeira',
     },
+    signOutEverywhere: {
+      row: 'Terminar sessão em todos os outros dispositivos',
+      rowHint: 'Termina todas as outras sessões da tua conta. Este dispositivo continua com sessão iniciada.',
+      confirmTitle: 'Terminar sessão noutros dispositivos?',
+      confirmMessage: 'Qualquer outro telemóvel, tablet ou navegador com sessão iniciada na tua conta terá de iniciar sessão novamente. Este dispositivo continua com sessão iniciada. As aplicações ligadas e as ligações de bots de chat não são afetadas.',
+      confirmButton: 'Terminar sessão',
+      successTitle: 'Concluído',
+      successMessage: 'Foi terminada a sessão em todos os outros dispositivos.',
+    },
     changeEmail: {
       title: 'Alterar e-mail',
       step1Title: 'Novo endereço de e-mail',

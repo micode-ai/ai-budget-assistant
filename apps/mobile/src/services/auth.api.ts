@@ -81,6 +81,13 @@ export const authApi = {
     });
   },
 
+  logoutAll() {
+    return httpClient.request<{ message: string; accessToken: string; refreshToken: string }>(
+      '/auth/logout-all',
+      { method: 'POST' },
+    );
+  },
+
   changeEmailConfirm(dto: { code: string }) {
     return httpClient.request<{ message: string; accessToken: string; refreshToken: string }>(
       '/auth/change-email/confirm',

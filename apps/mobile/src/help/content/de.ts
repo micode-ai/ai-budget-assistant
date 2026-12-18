@@ -2201,6 +2201,12 @@ Wahle deine Standardwahrung, indem du auf einen der Wahrungschips tippst:
 
 Die ausgewahlte Wahrung ist hervorgehoben. Dies legt die Standardwahrung fur neue Ausgaben, Einkommen und die Ubersichtsanzeige fest.
 
+### Auf allen anderen Geräten abmelden
+
+Handy verloren, altes Gerät verkauft oder einen gemeinsamen Computer benutzt? Öffne **Einstellungen → Profil**, tippe auf **Auf allen anderen Geräten abmelden** und bestätige. Jedes andere Handy, Tablet und jeder Browser mit deinem Konto muss sich neu anmelden; das Gerät, das du gerade benutzt, bleibt angemeldet.
+
+> **Nicht betroffen:** verbundene Apps (widerrufe sie unter Verbundene Apps) und Chat-Bot-Verknüpfungen (Telegram, WhatsApp, Slack).
+
 ## Erscheinungsbild & Sprache
 
 ### Sprache

@@ -51,6 +51,12 @@ Je e-mail wordt direct bijgewerkt en er worden nieuwe inlogtokens uitgegeven. Al
 
 > **Opmerking:** De verificatiecode verloopt na 30 minuten. Tik op **Code opnieuw verzenden** om terug te gaan naar Stap 1 en een nieuwe code aan te vragen.
 
+### Uitloggen op alle andere apparaten
+
+Telefoon kwijt, oud toestel verkocht of een gedeelde computer gebruikt? Ga naar **Instellingen → Profiel**, tik op **Uitloggen op alle andere apparaten** en bevestig. Elke andere telefoon, tablet en browser met je account moet opnieuw inloggen; het apparaat dat je nu gebruikt blijft ingelogd.
+
+> **Niet beïnvloed:** gekoppelde apps (intrekken doe je onder Gekoppelde apps) en chatbot-koppelingen (Telegram, WhatsApp, Slack).
+
 ## Weergave & Taal
 
 ### Taal

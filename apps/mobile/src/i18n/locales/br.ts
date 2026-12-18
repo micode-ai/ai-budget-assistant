@@ -1172,6 +1172,15 @@ export default {
       wallets: 'Saldos das carteiras',
       financialHealth: 'Pontuação de saúde financeira',
     },
+    signOutEverywhere: {
+      row: 'Sair de todos os outros dispositivos',
+      rowHint: 'Encerra todas as outras sessões da sua conta. Este dispositivo continua conectado.',
+      confirmTitle: 'Sair dos outros dispositivos?',
+      confirmMessage: 'Qualquer outro celular, tablet ou navegador conectado à sua conta precisará entrar novamente. Este dispositivo continua conectado. Apps conectados e vínculos de bots de chat não são afetados.',
+      confirmButton: 'Sair',
+      successTitle: 'Pronto',
+      successMessage: 'Todos os outros dispositivos foram desconectados.',
+    },
     changeEmail: {
       title: 'Alterar e-mail',
       step1Title: 'Novo endereço de e-mail',

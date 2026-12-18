@@ -38,6 +38,12 @@ Selectionnez votre devise par defaut en appuyant sur l'une des pastilles de devi
 
 La devise selectionnee est mise en surbrillance. Cela definit la devise par defaut pour les nouvelles depenses, revenus et l'affichage du Tableau de bord.
 
+### Se déconnecter de tous les autres appareils
+
+Téléphone perdu, ancien appareil vendu ou ordinateur partagé ? Allez dans **Réglages → Profil**, touchez **Se déconnecter de tous les autres appareils** et confirmez. Tout autre téléphone, tablette ou navigateur connecté à votre compte devra se reconnecter ; l'appareil que vous utilisez reste connecté.
+
+> **Non concernés :** les applications connectées (révoquez-les dans Applications connectées) et les liens de bots de chat (Telegram, WhatsApp, Slack).
+
 ## Apparence et langue
 
 ### Langue
