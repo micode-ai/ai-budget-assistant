@@ -8,6 +8,35 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.57.0 - 2026-12-18
+
+**Read your receipts and your money more easily**
+
+- **Discounts on receipt items**: when a discount is printed under a product, the item shows the
+  price you paid with the regular price struck through, and the total lists all discounts. You
+  can add or fix an item's discount by hand; an older receipt with its photo saved gets its item
+  discounts with **Read item discounts**. Price history and your inflation index keep the regular
+  price, and a purchase on a discount is marked **On promo** with what you paid. The Telegram,
+  WhatsApp and Slack bots show and save item discounts too (ABA-986).
+- **What changed**: a card on the Analytics tab with the categories that moved most against last
+  month (ABA-981).
+- **Several expenses in one chat message**: tell the AI chat about a few purchases at once and
+  confirm them together (ABA-982).
+- **Home-currency equivalent** under transactions in another currency (ABA-978).
+- **Shopping list budget**: give a list an optional cap and see what is left to spend (ABA-983).
+- **Rate AI chat answers** with a thumbs up or down and a reason (ABA-985).
+- **Text size** setting for the whole app (ABA-980).
+- **Haptic feedback** on save, delete and crossing a budget, with a Settings toggle (ABA-984).
+- **Sign out of all other devices** from Settings (ABA-979).
+
+**Under the hood**
+
+- Shared receipt-saving code for the Telegram, WhatsApp and Slack bots (ABA-977); large screens
+  split into smaller parts (ABA-972–ABA-976); the project knowledge base reorganised (ABA-970,
+  ABA-971).
+
+---
+
 ## 1.56.1 - 2026-12-17
 
 **Fixes**
