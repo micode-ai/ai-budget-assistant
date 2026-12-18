@@ -2267,6 +2267,8 @@ Escolha o tema:
 
 **Cor de destaque** — escolha a cor de realce do app, usada nos botões, nos links e na aba ativa. Toque em uma das amostras prontas ou em **Personalizada** para abrir o seletor de cores e escolher qualquer cor. A cor de destaque funciona nos modos claro e escuro e fica salva na sua conta, então acompanha você em todos os aparelhos. Toque na amostra padrão para voltar à cor original. Para que o texto nos botões e nos links fique sempre fácil de ler, o app pode mostrar sua cor um pouco mais escura ou mais clara, ou usar texto escuro em vez de branco sobre ela — a prévia no seletor mostra exatamente como vai ficar.
 
+**Tamanho do texto** — aumenta todo o texto do app: escolha Padrão, Grande ou Extra grande em Aparência. Uma linha de exemplo mostra o resultado na hora. A configuração vale apenas neste aparelho (não é sincronizada) e, junto com o tamanho de fonte do celular, nunca cresce além do que cabe na tela.
+
 ## Preferências de IA
 
 ### Estilo de resposta da IA

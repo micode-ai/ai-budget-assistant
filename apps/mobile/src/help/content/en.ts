@@ -2266,6 +2266,8 @@ Choose your theme:
 
 **Accent color** — pick the app's highlight color, used for buttons, links, and the active tab. Tap a preset swatch, or tap **Custom** to open the color picker and choose any color. Your accent works in both light and dark mode and is saved to your account, so it follows you across devices. Tap the default swatch to go back to the original color. So that text on buttons and links always stays easy to read, the app may paint your color a little darker or lighter, or put dark text on it instead of white — the preview in the picker shows exactly how it will look.
 
+**Text size** — make all text in the app bigger: choose Default, Large or Extra large under Appearance. A sample row shows the result right away. The setting applies on this device only (it is not synced), and together with your phone's own font size it never grows past a size where screens stop fitting.
+
 ## AI Preferences
 
 ### AI Response Style

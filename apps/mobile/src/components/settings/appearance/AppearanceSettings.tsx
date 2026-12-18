@@ -9,6 +9,8 @@ import { SUPPORTED_LANGUAGES, changeLanguage } from '@/i18n';
 import { DEFAULT_ACCENT, PRESET_ACCENTS } from '@/theme/presetAccents';
 import { ColorPicker } from '@/components/ColorPicker';
 import { SheetDialog } from '@/components/SheetDialog';
+import { useTextSizeStore } from '@/stores/textSizeStore';
+import { TEXT_SIZE_LEVELS, type TextSizeLevel } from '@/theme/textScale';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
 
 type IconName = keyof typeof Ionicons.glyphMap;
@@ -46,6 +48,7 @@ export function AppearanceSettings() {
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const { mode, setMode, accent, customAccent, setAccent, setCustomAccent } = useThemeStore();
+  const { level: textLevel, setLevel: setTextLevel } = useTextSizeStore();
   const [pickerOpen, setPickerOpen] = React.useState(false);
   const activeAccent = accent ?? DEFAULT_ACCENT;
   const isCustom = accent !== null && !PRESET_ACCENTS.includes(accent);
@@ -100,6 +103,30 @@ export function AppearanceSettings() {
           </TouchableOpacity>
         ))}
       </View>
+
+      {/* Text size */}
+      <Text style={styles.sectionTitle}>{t('settings.textSize')}</Text>
+      <View style={styles.themeRow}>
+        {TEXT_SIZE_LEVELS.map((lvl: TextSizeLevel) => (
+          <TouchableOpacity
+            key={lvl}
+            style={[styles.themeChip, textLevel === lvl && styles.themeChipActive]}
+            onPress={() => setTextLevel(lvl)}
+            accessibilityRole="button"
+            accessibilityState={{ selected: textLevel === lvl }}
+          >
+            <Text style={[styles.themeChipText, textLevel === lvl && styles.themeChipTextActive]} numberOfLines={2}>
+              {t(lvl === 'default' ? 'settings.textSizeDefault' : lvl === 'large' ? 'settings.textSizeLarge' : 'settings.textSizeXLarge')}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+      <View style={styles.textPreview}>
+        <Text style={styles.textPreviewName}>{t('settings.textSizePreviewName')}</Text>
+        <Text style={styles.textPreviewMeta}>{t('settings.textSizePreviewMeta')}</Text>
+        <Text style={styles.textPreviewAmount}>-24,50 €</Text>
+      </View>
+      <Text style={styles.textPreviewHint}>{t('settings.textSizeHint')}</Text>
 
       {/* Accent */}
       <Text style={styles.sectionTitle}>{t('settings.accentColor')}</Text>
@@ -169,6 +196,18 @@ export function AppearanceSettings() {
 }
 
 const createStyles = (theme: Theme) => ({
+  textPreview: {
+    marginTop: theme.spacing[2],
+    backgroundColor: theme.colors.surface,
+    borderRadius: theme.borderRadius.lg,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    padding: theme.spacing[3],
+  },
+  textPreviewName: { ...theme.textStyles.bodyMedium, color: theme.colors.textPrimary },
+  textPreviewMeta: { ...theme.textStyles.caption, color: theme.colors.textSecondary },
+  textPreviewAmount: { ...theme.textStyles.bodyLargeSemiBold, color: theme.colors.textPrimary, marginTop: theme.spacing[1] },
+  textPreviewHint: { ...theme.textStyles.caption, color: theme.colors.textSecondary, marginTop: theme.spacing[2] },
   scrollView: {
     flex: 1,
   },

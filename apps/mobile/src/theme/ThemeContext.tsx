@@ -8,6 +8,10 @@ import { shadows, darkShadows, type ShadowPresets } from './shadows';
 import { spacing } from './spacing';
 import { borderRadius } from './borderRadius';
 import { textStyles, fontFamilies } from './typography';
+import { installTextScale } from './installTextScale';
+
+// Every Text resolves its size through the in-app Text size multiplier.
+installTextScale();
 
 export interface Theme {
   colors: ThemeColors;

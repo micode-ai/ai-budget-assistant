@@ -2238,6 +2238,8 @@ Choisissez votre theme :
 
 **Couleur d'accent** — choisissez la couleur de mise en valeur de l'application, utilisee pour les boutons, les liens et l'onglet actif. Appuyez sur une couleur predefinie, ou sur **Personnalise** pour ouvrir le selecteur de couleurs et choisir n'importe quelle couleur. Votre couleur d'accent fonctionne a la fois en mode clair et sombre et est enregistree sur votre compte, elle vous suit donc sur tous vos appareils. Appuyez sur la couleur par defaut pour revenir a la couleur d'origine. Pour que le texte des boutons et des liens reste toujours lisible, l'application peut afficher votre couleur un peu plus foncée ou plus claire, ou y mettre du texte sombre au lieu de blanc ; l'aperçu du sélecteur montre exactement le rendu.
 
+**Taille du texte** — agrandit tout le texte de l'app : choisis Par défaut, Grand ou Très grand dans Apparence. Une ligne d'exemple montre le résultat tout de suite. Le réglage ne vaut que sur cet appareil (il n'est pas synchronisé) et, combiné à la taille de police de ton téléphone, ne dépasse jamais ce qui tient à l'écran.
+
 ## Preferences IA
 
 ### Style de reponse de l'IA

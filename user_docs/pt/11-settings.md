@@ -89,6 +89,8 @@ Escolha o tema:
 
 **Cor de destaque** — escolha a cor de realce da aplicação, usada nos botões, nos links e no separador ativo. Toque numa das amostras predefinidas ou em **Personalizada** para abrir o seletor de cores e escolher qualquer cor. A cor de destaque funciona no modo claro e no escuro e fica guardada na sua conta, pelo que está disponível em todos os seus dispositivos. Toque na amostra predefinida para voltar à cor original. Para que o texto nos botões e nas ligações seja sempre fácil de ler, a aplicação pode mostrar a sua cor um pouco mais escura ou mais clara, ou usar texto escuro em vez de branco sobre ela — a pré-visualização no seletor mostra exatamente como vai ficar.
 
+**Tamanho do texto** — aumenta todo o texto da app: escolhe Predefinido, Grande ou Extra grande em Aparência. Uma linha de exemplo mostra logo o resultado. A definição aplica-se apenas neste dispositivo (não é sincronizada) e, juntamente com o tamanho de letra do telemóvel, nunca cresce além do que cabe no ecrã.
+
 ## Preferências de IA
 
 ### Estilo de resposta da IA

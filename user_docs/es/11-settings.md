@@ -76,6 +76,8 @@ Elige tu tema:
 
 **Color de acento** — elige el color de resalte de la app, usado en botones, enlaces y la pestaña activa. Toca una muestra predefinida, o toca **Personalizado** para abrir el selector de color y elegir cualquier color. Tu color de acento funciona tanto en modo claro como oscuro y se guarda en tu cuenta, por lo que te acompaña en todos tus dispositivos. Toca la muestra predeterminada para volver al color original. Para que el texto de botones y enlaces siempre se lea bien, la app puede mostrar tu color un poco más oscuro o más claro, o poner texto oscuro en lugar de blanco sobre él; la vista previa del selector muestra exactamente cómo se verá.
 
+**Tamaño del texto** — agranda todo el texto de la app: elige Predeterminado, Grande o Extra grande en Apariencia. Una fila de ejemplo muestra el resultado al instante. El ajuste solo vale en este dispositivo (no se sincroniza) y, junto con el tamaño de letra de tu teléfono, nunca crece más de lo que cabe en pantalla.
+
 ## Preferencias de IA
 
 ### Estilo de respuesta de la IA

@@ -2242,6 +2242,8 @@ Wybierz motyw:
 
 **Kolor akcentu** — wybierz kolor wyroznienia aplikacji, uzywany dla przyciskow, linkow i aktywnej zakladki. Dotknij gotowego koloru albo dotknij **Niestandardowy**, aby otworzyc wybor kolorow i wybrac dowolny kolor. Twoj akcent dziala zarowno w jasnym, jak i ciemnym motywie i jest zapisywany na Twoim koncie, dzieki czemu towarzyszy Ci na wszystkich urzadzeniach. Dotknij domyslnego koloru, aby wrocic do pierwotnego koloru. Aby tekst na przyciskach i linkach był zawsze czytelny, aplikacja może wyświetlić Twój kolor nieco ciemniej lub jaśniej albo użyć na nim ciemnego tekstu zamiast białego — podgląd w wyborze kolorów pokazuje dokładnie, jak to będzie wyglądać.
 
+**Rozmiar tekstu** — powiększa cały tekst w aplikacji: wybierz Domyślny, Duży lub Bardzo duży w sekcji Wygląd. Przykładowy wiersz od razu pokazuje efekt. Ustawienie działa tylko na tym urządzeniu (nie jest synchronizowane), a razem z rozmiarem czcionki telefonu nigdy nie urośnie ponad to, co mieści się na ekranie.
+
 ## Preferencje AI
 
 ### Styl odpowiedzi AI
