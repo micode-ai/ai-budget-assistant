@@ -111,6 +111,10 @@ export const createStyles = (theme: Theme) => ({
   cellAmount: {
     width: 140,
   },
+  homeEquivalentText: {
+    ...theme.textStyles.caption,
+    color: theme.colors.textTertiary,
+  },
   alignEnd: {
     alignItems: 'flex-end' as const,
   },

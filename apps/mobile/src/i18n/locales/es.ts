@@ -647,6 +647,7 @@ export default {
     },
   },
   expenseDetail: {
+    homeEquivalentNote: 'Al tipo de cambio de hoy',
     repeat: 'Repetir hoy',
     moveTitle: 'Mover a cuenta',
     moveSubtitle: 'Elige la cuenta a la que mover este gasto. Las etiquetas, el proyecto y la categoría no se conservarán.',

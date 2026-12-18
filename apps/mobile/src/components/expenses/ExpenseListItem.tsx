@@ -11,6 +11,7 @@ import { groupTransactionMark } from '@/features/groups/groupBudgetMirror';
 import { fontFamilies } from '@/theme/typography';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useAccountStore } from '@/stores/accountStore';
+import { useHomeEquivalent } from '@/hooks/useHomeEquivalent';
 import { CommentCountBadge } from '@/components/transactionComments/CommentCountBadge';
 
 interface Props {
@@ -29,6 +30,7 @@ export function ExpenseListItem({ item, isMultiSelect, isSelected, onToggleSelec
   const canEdit = useAccountStore((s) => s.canEdit)();
   const updateExpense = useExpenseStore((s) => s.updateExpense);
   const cleared = !!item.isCleared;
+  const homeEquivalentLine = useHomeEquivalent()(item.amount, item.currencyCode);
 
   return (
     <TouchableOpacity
@@ -122,9 +124,16 @@ export function ExpenseListItem({ item, isMultiSelect, isSelected, onToggleSelec
             {t('expenses.receivable')}
           </Text>
         )}
-        <Text style={[styles.amount, { color: theme.colors.danger }]}>
-          -{formatCurrency(item.amount, item.currencyCode)}
-        </Text>
+        <View style={styles.amountColumn}>
+          <Text style={[styles.amount, { color: theme.colors.danger }]}>
+            -{formatCurrency(item.amount, item.currencyCode)}
+          </Text>
+          {homeEquivalentLine ? (
+            <Text style={[styles.homeEquivalent, { color: theme.colors.textTertiary }]} numberOfLines={1}>
+              {homeEquivalentLine}
+            </Text>
+          ) : null}
+        </View>
         {!isMultiSelect && !item.isPlanned && (
           <TouchableOpacity
             accessibilityRole="checkbox"
@@ -216,6 +225,13 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: fontFamilies.semiBold,
     textTransform: 'uppercase',
+  },
+  amountColumn: {
+    alignItems: 'flex-end',
+  },
+  homeEquivalent: {
+    fontSize: 12,
+    fontFamily: fontFamilies.regular,
   },
   amount: {
     fontSize: 15,

@@ -647,6 +647,7 @@ export default {
     },
   },
   expenseDetail: {
+    homeEquivalentNote: 'Au taux du jour',
     repeat: "Répéter aujourd'hui",
     moveTitle: 'Déplacer vers un compte',
     moveSubtitle: 'Choisissez le compte vers lequel déplacer cette dépense. Les tags, le projet et la catégorie ne seront pas conservés.',

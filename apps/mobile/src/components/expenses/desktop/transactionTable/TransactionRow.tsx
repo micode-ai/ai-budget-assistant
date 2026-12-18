@@ -5,6 +5,7 @@ import { formatCurrency } from '@budget/shared-utils';
 import { useTheme, useStyles } from '@/theme';
 import { groupTransactionMark } from '@/features/groups/groupBudgetMirror';
 import { rowId, type LedgerRow } from '@/features/expenses/desktopTable';
+import { useHomeEquivalent } from '@/hooks/useHomeEquivalent';
 import { CommentCountBadge } from '@/components/transactionComments/CommentCountBadge';
 import { RowCheckbox, RowMenuButton } from './tableControls';
 import { createStyles } from './tableStyles';
@@ -52,6 +53,7 @@ export function TransactionRow({
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
+  const homeEquivalent = useHomeEquivalent();
 
   const id = rowId(row);
   const isIncome = row.kind === 'income';
@@ -193,6 +195,11 @@ export function TransactionRow({
           {isIncome ? '+' : '-'}
           {formatCurrency(amount, currencyCode)}
         </Text>
+        {homeEquivalent(amount, currencyCode) ? (
+          <Text style={styles.homeEquivalentText} numberOfLines={1}>
+            {homeEquivalent(amount, currencyCode)}
+          </Text>
+        ) : null}
       </View>
       {canEdit && (
         <View style={[styles.cellMenu, styles.alignCenter]}>

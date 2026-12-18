@@ -9,6 +9,7 @@ import { useTheme } from '@/theme';
 import { useTranslation } from 'react-i18next';
 import { groupTransactionMark } from '@/features/groups/groupBudgetMirror';
 import { fontFamilies } from '@/theme/typography';
+import { useHomeEquivalent } from '@/hooks/useHomeEquivalent';
 import { CommentCountBadge } from '@/components/transactionComments/CommentCountBadge';
 
 interface Props {
@@ -18,6 +19,7 @@ interface Props {
 
 export function IncomeListItem({ item, onLongPress }: Props) {
   const theme = useTheme();
+  const homeEquivalentLine = useHomeEquivalent()(item.amount, item.currencyCode);
   const { t } = useTranslation();
   // ABA-661: a settlement I received, linked to its group leg, so it is left out of income totals.
   const linked = groupTransactionMark(item, 'income') === 'linked';
@@ -44,9 +46,16 @@ export function IncomeListItem({ item, onLongPress }: Props) {
         )}
         <CommentCountBadge entityType="income" item={item} />
       </View>
-      <Text style={[styles.amount, { color: theme.colors.success }]}>
-        +{formatCurrency(item.amount, item.currencyCode)}
-      </Text>
+      <View style={styles.amountColumn}>
+        <Text style={[styles.amount, { color: theme.colors.success }]}>
+          +{formatCurrency(item.amount, item.currencyCode)}
+        </Text>
+        {homeEquivalentLine ? (
+          <Text style={[styles.homeEquivalent, { color: theme.colors.textTertiary }]} numberOfLines={1}>
+            {homeEquivalentLine}
+          </Text>
+        ) : null}
+      </View>
     </TouchableOpacity>
   );
 }
@@ -84,6 +93,13 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     marginTop: 2,
+  },
+  amountColumn: {
+    alignItems: 'flex-end',
+  },
+  homeEquivalent: {
+    fontSize: 12,
+    fontFamily: fontFamilies.regular,
   },
   amount: {
     fontSize: 15,

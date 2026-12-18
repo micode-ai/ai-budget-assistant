@@ -647,6 +647,7 @@ export default {
     },
   },
   expenseDetail: {
+    homeEquivalentNote: 'Tegen de koers van vandaag',
     repeat: 'Vandaag herhalen',
     moveTitle: 'Naar account verplaatsen',
     moveSubtitle: 'Kies het account waarnaar je deze uitgave wilt verplaatsen. Tags, project en categorie gaan niet mee.',

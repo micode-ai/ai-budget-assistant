@@ -655,6 +655,7 @@ export default {
     },
   },
   expenseDetail: {
+    homeEquivalentNote: 'Po dzisiejszym kursie',
     repeat: 'Powtórz dzisiaj',
     moveTitle: 'Przenieś na konto',
     moveSubtitle: 'Wybierz konto, na które przenieść ten wydatek. Tagi, projekt i kategoria nie zostaną przeniesione.',

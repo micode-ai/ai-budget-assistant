@@ -645,6 +645,8 @@ Als je in een restaurant betaalt, voer de rekening in als bedrag en vul dan het 
 Kies onder het bedrag in de rij **Betaald met** **Contant**, **Kaart**, **Overboeking** of **Overig**; bij een kaart kun je de naam typen (bijv. Visa 1234). Tik nogmaals op de keuze om die te wissen. De methode staat bij de uitgave en Analyse toont **Per betaalmethode** zodra minstens één uitgave is gemarkeerd.
 
 **Wordt voor je ingevuld.** Een gescande bon vult **Betaald met** in met wat erop staat (contant, kaart, BLIK) en, als het pinbonnetje een gemaskeerd kaartnummer toont, ook de kaart (bijvoorbeeld •1234); controleer het vóór het opslaan. Een afschriftimport en automatisch vastgelegde bankmeldingen markeren kaartbetalingen als **Kaart** en overboekingen, incasso's en BLIK als **Overboeking**. Geldopnames en alles wat onduidelijk is blijven leeg, en een methode die je zelf koos wordt nooit vervangen.
+
+Staat een transactie in een andere valuta dan uw hoofdvaluta, dan toont een kleine grijze regel onder het bedrag ongeveer wat het in uw hoofdvaluta is (bijv. \`≈ 54,10 PLN\`), tegen de koers van vandaag. Bij een onbekende koers wordt de regel verborgen; in privacymodus is hij gemaskeerd.
 `,
   },
   {

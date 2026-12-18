@@ -8,6 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import { useHomeEquivalent } from '@/hooks/useHomeEquivalent';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { getTagsForExpense } from '@/db/tagRepository';
 import { buildRepeatExpenseData, canRepeatExpense } from '@/features/expenses/repeatExpense';
@@ -35,6 +36,7 @@ import { moveErrorMessageKey } from '@/features/expenses/moveTargets';
 
 export default function ExpenseDetailScreen() {
   const { t } = useTranslation();
+  const homeEquivalent = useHomeEquivalent();
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const canEdit = useAccountStore((s) => s.canEdit());
@@ -201,6 +203,11 @@ export default function ExpenseDetailScreen() {
           <Text style={styles.amountText}>
             {formatCurrency(expense.amount, expense.currencyCode)}
           </Text>
+          {homeEquivalent(expense.amount, expense.currencyCode) ? (
+            <Text style={styles.discountText}>
+              {homeEquivalent(expense.amount, expense.currencyCode)} · {t('expenseDetail.homeEquivalentNote')}
+            </Text>
+          ) : null}
           <ExpenseAmountNotes expense={expense} textStyle={styles.discountText} />
           <View style={styles.sourceBadge}>
             <Ionicons

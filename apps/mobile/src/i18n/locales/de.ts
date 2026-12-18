@@ -647,6 +647,7 @@ export default {
     },
   },
   expenseDetail: {
+    homeEquivalentNote: 'Zum heutigen Kurs',
     repeat: 'Heute wiederholen',
     moveTitle: 'In Konto verschieben',
     moveSubtitle: 'Wähle ein Konto, in das diese Ausgabe verschoben werden soll. Tags, Projekt und Kategorie werden nicht übernommen.',
