@@ -8,7 +8,7 @@ import {
   AnalyticsHeader, SummaryCards, SpendingTrendChart, CategoryBreakdown,
   IncomeCategoryBreakdown, MerchantBreakdown, MemberBreakdown, TagBreakdown, ProjectBreakdown,
   DayOfWeekSection, QuickInsights, TopReceiptItems, AiInsightsSection,
-  InflationIndexSection, SavingsDetailSheet, CashFlowCard, CommitmentsCard, CashFlowForecastCard, BillsChecklistCard, NeedsWantsCard, YearOverYearCard, SpendingCalendarCard, MonthCalendarCard,
+  InflationIndexSection, SavingsDetailSheet, CashFlowCard, CommitmentsCard, CashFlowForecastCard, BillsChecklistCard, NeedsWantsCard, YearOverYearCard, MonthMoversCard, SpendingCalendarCard, MonthCalendarCard,
   DiscoveryStrip, HabitCostCard,
 } from '@/components/analytics';
 import { useAnalyticsScreenData } from '@/features/analytics/useAnalyticsScreenData';
@@ -60,6 +60,7 @@ export function AnalyticsMobile() {
     billsChecklist,
     needsWants,
     yearOverYear,
+    monthMovers,
     spendingCalendar,
     tagSpending,
     projectSpending,
@@ -123,6 +124,7 @@ export function AnalyticsMobile() {
         {billsChecklist && <BillsChecklistCard checklist={billsChecklist} />}
         {needsWants && <NeedsWantsCard data={needsWants.data} reload={needsWants.reload} />}
         {cashFlowForecast && <CashFlowForecastCard forecast={cashFlowForecast} />}
+        {monthMovers && <MonthMoversCard data={monthMovers} currency={currency} />}
         {yearOverYear && <YearOverYearCard data={yearOverYear} currency={currency} />}
         {selectedRange === 'month' && (
           <MonthCalendarCard

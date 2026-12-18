@@ -556,6 +556,7 @@ Newest last within each section.
 - 2026-12-18 · [ABA-978](https://github.com/micode-ai/ai-budget-assistant/issues/1019) — secondary "≈ home amount" line on foreign-currency rows (phone, desktop, detail); unknown rate hides the line, latest rates only — `features/home-currency-equivalent.md`.
 - 2026-12-18 · [ABA-979](https://github.com/micode-ai/ai-budget-assistant/issues/1020) — Sign out of all other devices: `POST /auth/logout-all` bumps `tokenVersion` and returns tokens at the new version; one shared ProfileSettings row for phone and desktop; connected apps and bot links untouched. Pages: [auth](auth.md).
 - 2026-12-18 · [ABA-980](https://github.com/micode-ai/ai-budget-assistant/issues/1021) — in-app Text size: one multiplier in a Text.render wrapper, capped 1.4× with OS scale, device-local; page [text-size-setting](features/text-size-setting.md).
+- 2026-12-18 · [ABA-981](https://github.com/micode-ai/ai-budget-assistant/issues/1022) — "What changed" month-movers card on the Analytics tab (category level, same-days window mid-month, phone + desktop); chat tool and merchant drill-down deferred — `features/analytics-month-movers.md`.
 
 ## Queries
 

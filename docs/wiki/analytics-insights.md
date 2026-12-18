@@ -20,6 +20,7 @@ The spending analysis layer: server-side aggregations (`modules/analytics/`, `mo
 - [all-accounts-analytics](features/all-accounts-analytics.md) — spending and income across every account, merged categories, Pro account groups and one consolidated report
 - [analytics-cash-flow](features/analytics-cash-flow.md) — income vs spending with the savings rate, and fixed vs flexible spending
 - [analytics-period-comparisons](features/analytics-period-comparisons.md) — "vs last period", "vs 3-month average", avg per day, category chips and the anomaly list: same-days windows while a period is in progress
+- [analytics-month-movers](features/analytics-month-movers.md) — "What changed" card: top category movers vs the previous month
 - [safe-to-spend](features/safe-to-spend.md) — the deterministic "safe to spend today" number and the chat affordability check
 - [bills-checklist](features/bills-checklist.md) — this month's bills ticked off by matching payments
 - [needs-wants-split](features/needs-wants-split.md) — essential vs flexible share of spending, per category label

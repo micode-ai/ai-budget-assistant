@@ -18,6 +18,7 @@ import { CashFlowForecastCard } from '../CashFlowForecastCard';
 import { BillsChecklistCard } from '../BillsChecklistCard';
 import { NeedsWantsCard } from '../NeedsWantsCard';
 import { YearOverYearCard } from '../YearOverYearCard';
+import { MonthMoversCard } from '../MonthMoversCard';
 import { SpendingCalendarCard } from '../SpendingCalendarCard';
 import { MonthCalendarCard } from '../MonthCalendarCard';
 import { BreakdownGrid } from './BreakdownGrid';
@@ -118,6 +119,7 @@ export function AnalyticsDesktop() {
     billsChecklist,
     needsWants,
     yearOverYear,
+    monthMovers,
     spendingCalendar,
     tagSpending,
     projectSpending,
@@ -213,6 +215,7 @@ export function AnalyticsDesktop() {
               {needsWants && <NeedsWantsCard data={needsWants.data} reload={needsWants.reload} />}
               {cashFlowForecast && <CashFlowForecastCard forecast={cashFlowForecast} />}
 
+              {monthMovers && <MonthMoversCard data={monthMovers} currency={currency} />}
               {yearOverYear && <YearOverYearCard data={yearOverYear} currency={currency} />}
 
               {selectedRange === 'month' && (

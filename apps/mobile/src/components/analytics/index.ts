@@ -20,6 +20,7 @@ export { CashFlowForecastCard } from './CashFlowForecastCard';
 export { BillsChecklistCard } from './BillsChecklistCard';
 export { NeedsWantsCard } from './NeedsWantsCard';
 export { YearOverYearCard } from './YearOverYearCard';
+export { MonthMoversCard } from './MonthMoversCard';
 export { SpendingCalendarCard } from './SpendingCalendarCard';
 export { MonthCalendarCard } from './MonthCalendarCard';
 export { DiscoveryStrip } from './DiscoveryStrip';

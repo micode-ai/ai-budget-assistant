@@ -270,6 +270,7 @@ the section you came for — it states what must not break and why. A missing se
 - [all-accounts-analytics](features/all-accounts-analytics.md) — all-accounts overview, account groups (Pro) and the consolidated report
 - [analytics-cash-flow](features/analytics-cash-flow.md) — income vs spending with the savings rate and monthly bars, and fixed (recurring + tracked subscriptions) vs flexible spending
 - [analytics-period-comparisons](features/analytics-period-comparisons.md) — "vs last period", "vs 3-month average", avg per day, category chips and the anomaly list compare the same days while a period is in progress
+- [analytics-month-movers](features/analytics-month-movers.md) — "What changed" card: top category increases and decreases vs the previous month
 - [spending-by-member](features/spending-by-member.md) — the by-member donut on shared accounts
 - [financial-health-score](features/financial-health-score.md) — the four-component 0–100 score, and why it lies while loading
 - [scenario-simulator](features/scenario-simulator.md) — what-if projections and device-local saved scenarios
