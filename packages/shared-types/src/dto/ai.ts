@@ -33,6 +33,7 @@ export interface ChatRequest {
 
 export type ChatActionType =
   | 'create_expense'
+  | 'create_expenses'
   | 'create_income'
   | 'create_budget'
   | 'create_category'
@@ -172,8 +173,29 @@ export interface UndoLastActionData {
   description?: string;
 }
 
+/** One row of a batch expense entry (create_expenses). */
+export interface CreateExpensesItem {
+  amount: number;
+  currencyCode: Currency;
+  description: string;
+  categoryName?: string;
+  date?: string;
+}
+
+/** create_expenses: up to 10 expenses confirmed together as ONE pending action. */
+export interface CreateExpensesActionData {
+  items: CreateExpensesItem[];
+}
+
+/** Optional edits the confirmation card sends with POST /ai/chat/confirm (create_expenses only). */
+export interface ConfirmActionOverrides {
+  skipIndexes?: number[];
+  amountOverrides?: Record<string, number>;
+}
+
 export type ChatActionData =
   | CreateExpenseActionData
+  | CreateExpensesActionData
   | CreateIncomeActionData
   | CreateBudgetActionData
   | CreateCategoryActionData

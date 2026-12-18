@@ -342,6 +342,18 @@ ${JSON.stringify(contextData, null, 2)}
     };
   }
 
+  /** Multi-line list of a create_expenses batch — also what the bots show as the one confirmation message. */
+  private buildBatchSummary(args: Record<string, unknown>): string {
+    const items = Array.isArray(args.items) ? (args.items as Array<Record<string, unknown>>) : [];
+    return items
+      .map((it) => {
+        const d = sanitizeForPrompt(typeof it.description === 'string' ? it.description : '', 100);
+        const c = sanitizeForPrompt(typeof it.categoryName === 'string' ? it.categoryName : typeof it.category === 'string' ? it.category : '', 50);
+        return `• ${d ? `${d} — ` : ''}${it.amount} ${it.currencyCode ?? ''}${c ? ` [${c}]` : ''}`.trimEnd();
+      })
+      .join('\n');
+  }
+
   buildActionSummary(actionType: ChatActionType, args: Record<string, unknown>, lang = 'English'): string {
     // A bare 'Portuguese' reads as Brazilian, like every other fixed-string helper.
     const key = lang === 'Portuguese' ? 'Brazilian Portuguese' : lang;
@@ -351,6 +363,9 @@ ${JSON.stringify(contextData, null, 2)}
     // prefixes it. Used for the PRE-confirmation prompt only; the POST-confirm text is
     // getUndoConfirmText below (different tense — "undo the last action: X" reads wrong once it's
     // already done).
+    if (actionType === 'create_expenses') {
+      return this.buildBatchSummary(args);
+    }
     if (actionType === 'undo_last_action') {
       const originalActionType = args.originalActionType as ChatActionType | undefined;
       const od = (args.originalResultData as Record<string, unknown>) || {};
@@ -364,7 +379,9 @@ ${JSON.stringify(contextData, null, 2)}
         goalName: od.goalName,
         newAmount: od.newAmount,
       };
-      const inner = originalActionType ? this.buildActionSummary(originalActionType, mappedArgs, lang) : '';
+      const inner = originalActionType === 'create_expenses'
+        ? this.buildBatchSummary({ items: od.items })
+        : originalActionType ? this.buildActionSummary(originalActionType, mappedArgs, lang) : '';
       const prefixes: Record<string, string> = {
         Russian: 'отмена последнего действия',
         Ukrainian: 'скасування останньої дії',

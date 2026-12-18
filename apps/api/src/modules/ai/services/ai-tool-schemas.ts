@@ -30,6 +30,36 @@ export const AI_TOOL_DEFINITIONS: OpenAI.Chat.Completions.ChatCompletionTool[] =
   {
     type: 'function',
     function: {
+      name: 'create_expenses',
+      description: 'Create SEVERAL expenses at once (2 to 10) from one message — use when the user lists multiple purchases together (e.g. "coffee 12, bus 4.50, lunch 38"). Shown as ONE confirmation card. For a single purchase use create_expense.',
+      parameters: {
+        type: 'object',
+        properties: {
+          items: {
+            type: 'array',
+            minItems: 2,
+            maxItems: 10,
+            description: 'The expenses, in the order the user gave them',
+            items: {
+              type: 'object',
+              properties: {
+                amount: { type: 'number', description: 'The expense amount' },
+                currencyCode: { type: 'string', enum: CURRENCY_CODES, description: `Currency code of the amount. ${CURRENCY_SYMBOL_HINT}` },
+                description: { type: 'string', description: 'What the expense was for' },
+                categoryName: { type: 'string', description: 'Category name' },
+                date: { type: 'string', description: 'ISO date (YYYY-MM-DD). Omit for today.' },
+              },
+              required: ['amount', 'currencyCode', 'description'],
+            },
+          },
+        },
+        required: ['items'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
       name: 'create_income',
       description: 'Create a new income entry. Use when the user asks to add or record income.',
       parameters: {
@@ -394,6 +424,7 @@ export const AI_TOOL_DEFINITIONS: OpenAI.Chat.Completions.ChatCompletionTool[] =
  */
 export const AI_WRITE_ACTION_TYPES = [
   'create_expense',
+  'create_expenses',
   'create_income',
   'create_budget',
   'create_category',

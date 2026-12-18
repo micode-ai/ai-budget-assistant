@@ -1646,6 +1646,10 @@ No Telegram, WhatsApp e Slack, quando as suas palavras servem para várias coisa
 ## Perguntas fixadas
 
 Toque e segure uma das suas mensagens e escolha **Fixar pergunta**. As perguntas fixadas aparecem como chips acima do campo de texto (e na lista de conversas no desktop). Toque em um chip para perguntar de novo com dados atuais; toque e segure para desafixar. Você pode fixar até 8 perguntas.
+
+## Várias despesas em uma mensagem
+
+Escreva ou diga várias compras de uma vez, por exemplo «café 12, ônibus 4,50, almoço 38». O assistente mostra um cartão com todas as linhas: desmarque uma para omiti-la ou edite um valor e confirme uma só vez. Dizer «desfazer» depois remove o lote inteiro. Até 10 despesas por mensagem.
 `,
   },
   {

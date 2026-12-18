@@ -555,6 +555,8 @@ export default {
     actionRejected: 'Actie geannuleerd',
     confirming: 'Verwerken...',
     actionCreateExpense: 'Uitgave toevoegen',
+    actionCreateExpenses: '{{count}} uitgaven toevoegen',
+    batchSelected: '{{count}} van {{total}} geselecteerd',
     actionCreateIncome: 'Inkomsten toevoegen',
     actionCreateBudget: 'Budget aanmaken',
     actionCreateCategory: 'Categorie aanmaken',

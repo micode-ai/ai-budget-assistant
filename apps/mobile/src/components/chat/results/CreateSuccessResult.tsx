@@ -12,6 +12,7 @@ export function CreateSuccessResult({ actionType, data }: { actionType: string; 
 
   const labels: Record<string, string> = {
     create_expense: t('chat.actionCreateExpense'),
+    create_expenses: t('chat.actionCreateExpenses', { count: Number(data.count ?? 0) }),
     create_income: t('chat.actionCreateIncome'),
     create_budget: t('chat.actionCreateBudget'),
     create_category: t('chat.actionCreateCategory'),

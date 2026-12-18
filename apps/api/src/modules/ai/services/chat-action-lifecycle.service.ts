@@ -1,15 +1,16 @@
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { randomUUID } from 'crypto';
 import { PrismaService } from '../../../database/prisma.service';
 import { AiToolsService } from './ai-tools.service';
 import { PromptBuilder } from './prompt-builder.service';
-import type { ChatActionType, ChatActionResult, ChatPendingAction, UndoLastActionData } from '@budget/shared-types';
+import type { ConfirmActionOverrides, ChatActionType, ChatActionResult, ChatPendingAction, UndoLastActionData } from '@budget/shared-types';
 
 // The 5 write types docs/product-ideas/chat-undo-last-action.md scopes "undo" to. create_budget
 // and create_category are deliberately excluded — no clean single-row revert for either, and the
 // sketch this feature was built from names exactly these 5.
 const UNDOABLE_ACTION_TYPES = new Set<ChatActionType>([
   'create_expense',
+  'create_expenses',
   'create_income',
   'create_debt',
   'record_debt_repayment',
@@ -23,6 +24,31 @@ const UNDO_WINDOW_MS = 15 * 60 * 1000;
 // How long a queued write action stays confirmable. Matches the Redis TTL the Telegram and
 // WhatsApp bots use for their pending actions (1800s), so every channel expires at the same age.
 export const PENDING_ACTION_TTL_SEC = 1800;
+
+/** Normalizes a create_expenses payload: at most 10 rows, each with a positive amount. */
+export function normalizeBatchItems(data: Record<string, unknown>): Record<string, unknown> {
+  const raw = Array.isArray(data.items) ? (data.items as Array<Record<string, unknown>>) : [];
+  const items = raw
+    .filter((it) => it && typeof it === 'object' && Number(it.amount) > 0 && Number.isFinite(Number(it.amount)))
+    .slice(0, 10);
+  return { ...data, items };
+}
+
+/** Drops unticked rows and applies edited amounts (card -> confirm). Bad overrides are ignored. */
+export function applyBatchOverrides(data: Record<string, unknown>, overrides?: ConfirmActionOverrides): Record<string, unknown> {
+  const { items } = normalizeBatchItems(data) as { items: Array<Record<string, unknown>> };
+  const skip = new Set((overrides?.skipIndexes ?? []).filter((n) => Number.isInteger(n)));
+  const amounts = overrides?.amountOverrides ?? {};
+  return {
+    ...data,
+    items: items
+      .map((it, i) => {
+        const o = Number(amounts[String(i)]);
+        return Number.isFinite(o) && o > 0 ? { ...it, amount: o } : it;
+      })
+      .filter((_, i) => !skip.has(i)),
+  };
+}
 
 type UndoLookup =
   | { status: 'ok'; messageId: string; actionType: ChatActionType; result: ChatActionResult }
@@ -38,7 +64,7 @@ export class ChatActionLifecycleService {
     private readonly aiToolsService: AiToolsService,
   ) {}
 
-  async confirmAction(userId: string, conversationId: string, actionId: string, accountId?: string) {
+  async confirmAction(userId: string, conversationId: string, actionId: string, accountId?: string, overrides?: ConfirmActionOverrides) {
     const conversation = await this.prisma.chatConversation.findFirst({
       where: { id: conversationId, accountId, OR: [{ isShared: true }, { userId }] },
     });
@@ -71,9 +97,16 @@ export class ChatActionLifecycleService {
 
     const effectiveAccountId = pendingData.accountId || accountId || '';
 
+    const execData = pendingData.actionType === 'create_expenses'
+      ? applyBatchOverrides(pendingData.data as Record<string, unknown>, overrides)
+      : (pendingData.data as Record<string, unknown>);
+    if (pendingData.actionType === 'create_expenses' && (execData.items as unknown[]).length === 0) {
+      throw new BadRequestException('No expenses selected');
+    }
+
     const result = await this.aiToolsService.executeAction(
       pendingData.actionType,
-      pendingData.data as Record<string, unknown>,
+      execData,
       effectiveAccountId,
       userId,
     );
@@ -113,7 +146,7 @@ export class ChatActionLifecycleService {
     const confirmText = result.success
       ? (pendingData.actionType === 'undo_last_action'
           ? this.promptBuilder.getUndoConfirmText(lang, result.data || {})
-          : this.promptBuilder.getConfirmText(lang, this.promptBuilder.buildActionSummary(pendingData.actionType, pendingData.data as Record<string, unknown>, lang)))
+          : this.promptBuilder.getConfirmText(lang, this.promptBuilder.buildActionSummary(pendingData.actionType, pendingData.actionType === 'create_expenses' ? { items: (result.data as Record<string, unknown>)?.items } : (pendingData.data as Record<string, unknown>), lang)))
       : this.promptBuilder.getFailText(lang, result.errorMessage);
 
     const assistantMsg = await this.prisma.chatMessage.create({
@@ -301,6 +334,12 @@ export class ChatActionLifecycleService {
     userId?: string,
     uiLanguage?: string | null,
   ) {
+    if (actionType === 'create_expenses') {
+      args = normalizeBatchItems(args);
+      if ((args.items as unknown[]).length === 0) {
+        throw new BadRequestException('No valid expenses to add');
+      }
+    }
     const displaySummary = this.promptBuilder.buildActionSummary(actionType, args);
     const pendingAction: ChatPendingAction = {
       id: randomUUID(),

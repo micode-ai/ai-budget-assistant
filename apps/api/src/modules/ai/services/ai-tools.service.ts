@@ -74,6 +74,8 @@ export class AiToolsService {
       switch (actionType) {
         case 'create_expense':
           return await this.aiExpenseTools.executeCreateExpense(data, accountId, userId);
+        case 'create_expenses':
+          return await this.aiExpenseTools.executeCreateExpenses(data, accountId, userId);
         case 'create_income':
           return await this.aiExpenseTools.executeCreateIncome(data, accountId, userId);
         case 'create_budget':

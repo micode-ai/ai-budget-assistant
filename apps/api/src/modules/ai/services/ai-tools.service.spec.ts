@@ -84,6 +84,7 @@ describe('AiToolsService.getToolDefinitions', () => {
     const names = svc.getToolDefinitions().map((t) => t.function.name);
     expect(names).toEqual([
       'create_expense',
+      'create_expenses',
       'create_income',
       'create_budget',
       'create_category',

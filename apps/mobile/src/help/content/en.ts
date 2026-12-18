@@ -1645,6 +1645,10 @@ In Telegram, WhatsApp and Slack, when your words fit more than one thing (say a 
 ## Pinned questions
 
 Long-press one of your own messages and choose **Pin question**. Pinned questions appear as chips above the text field (and in the conversation list on desktop). Tap a chip to ask it again with current data; long-press a chip to unpin it. You can pin up to 8 questions.
+
+## Several expenses in one message
+
+Write or say several purchases at once, for example "coffee 12, bus 4.50, lunch 38". The assistant shows one card with every row: untick a row to leave it out or edit an amount, then confirm once. Saying "undo" afterwards removes the whole batch. Up to 10 expenses per message.
 `,
   },
   {

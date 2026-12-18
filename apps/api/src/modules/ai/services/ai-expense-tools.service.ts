@@ -90,6 +90,46 @@ export class AiExpenseToolsService {
     };
   }
 
+  /**
+   * Batch create (create_expenses): every row goes through the normal create path, so categories,
+   * merchant rules, anomaly checks and account scoping apply unchanged. Partial failure: rows that
+   * pass are saved, the rest are reported in `failures`; success only when at least one saved.
+   */
+  async executeCreateExpenses(
+    data: Record<string, unknown>,
+    accountId: string,
+    userId: string,
+  ): Promise<ChatActionResult> {
+    const items = Array.isArray(data.items) ? (data.items as Array<Record<string, unknown>>).slice(0, 10) : [];
+    const saved: Array<Record<string, unknown>> = [];
+    const failures: Array<{ index: number; description: string; error: string }> = [];
+    for (let i = 0; i < items.length; i++) {
+      const description = String(items[i]?.description || '');
+      try {
+        const amount = Number(items[i]?.amount);
+        if (!Number.isFinite(amount) || amount <= 0) throw new Error('Invalid amount');
+        const res = await this.executeCreateExpense(items[i], accountId, userId);
+        if (res.success && res.data) saved.push(res.data);
+        else failures.push({ index: i, description, error: res.errorMessage || 'Failed to create expense' });
+      } catch (err) {
+        failures.push({ index: i, description, error: err instanceof Error ? err.message : 'Failed to create expense' });
+      }
+    }
+    if (saved.length === 0) {
+      return {
+        actionType: 'create_expenses',
+        success: false,
+        errorMessage: failures[0]?.error || 'Nothing to save',
+        data: { count: 0, failed: failures.length, items: [], failures },
+      };
+    }
+    return {
+      actionType: 'create_expenses',
+      success: true,
+      data: { count: saved.length, failed: failures.length, items: saved, failures },
+    };
+  }
+
   async executeCreateIncome(
     data: Record<string, unknown>,
     accountId: string,

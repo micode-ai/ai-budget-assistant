@@ -280,3 +280,7 @@ Passen deine Worte in Telegram, WhatsApp und Slack zu mehreren Dingen (etwa eine
 ## Angepinnte Fragen
 
 Halte eine deiner eigenen Nachrichten gedrückt und wähle **Frage anpinnen**. Angepinnte Fragen erscheinen als Chips über dem Textfeld (am Desktop in der Konversationsliste). Tippe auf einen Chip, um die Frage mit aktuellen Daten erneut zu stellen; halte ihn gedrückt, um ihn zu lösen. Bis zu 8 Fragen sind möglich.
+
+## Mehrere Ausgaben in einer Nachricht
+
+Schreibe oder sprich mehrere Käufe auf einmal, z. B. „Kaffee 12, Bus 4,50, Mittagessen 38“. Der Assistent zeigt eine Karte mit allen Zeilen: Hake eine Zeile ab, um sie wegzulassen, oder ändere einen Betrag, und bestätige einmal. „Rückgängig“ entfernt danach den ganzen Stapel. Bis zu 10 Ausgaben pro Nachricht.

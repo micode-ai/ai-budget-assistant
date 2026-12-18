@@ -1630,6 +1630,10 @@ En Telegram, WhatsApp y Slack, si tus palabras encajan con varias cosas (por eje
 ## Preguntas fijadas
 
 Mantén pulsado uno de tus mensajes y elige **Fijar pregunta**. Las preguntas fijadas aparecen como chips sobre el campo de texto (y en la lista de conversaciones en escritorio). Toca un chip para preguntar de nuevo con datos actuales; mantenlo pulsado para quitarlo. Puedes fijar hasta 8.
+
+## Varios gastos en un mensaje
+
+Escribe o di varias compras a la vez, por ejemplo «café 12, autobús 4,50, comida 38». El asistente muestra una tarjeta con todas las filas: desmarca una para omitirla o edita un importe y confirma una sola vez. Decir «deshacer» después elimina todo el lote. Hasta 10 gastos por mensaje.
 `,
   },
   {

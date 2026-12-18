@@ -557,6 +557,8 @@ export default {
     actionRejected: 'Дзеянне скасавана',
     confirming: 'Апрацоўка...',
     actionCreateExpense: 'Дадаць расход',
+    actionCreateExpenses: 'Дадаць расходы: {{count}}',
+    batchSelected: 'Выбрана {{count}} з {{total}}',
     actionCreateIncome: 'Дадаць даход',
     actionCreateBudget: 'Стварыць бюджэт',
     actionCreateCategory: 'Стварыць катэгорыю',

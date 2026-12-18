@@ -559,6 +559,8 @@ export default {
     actionRejected: 'Akcja anulowana',
     confirming: 'Przetwarzanie...',
     actionCreateExpense: 'Dodaj wydatek',
+    actionCreateExpenses: 'Dodaj wydatki: {{count}}',
+    batchSelected: 'Wybrano {{count}} z {{total}}',
     actionCreateIncome: 'Dodaj przychód',
     actionCreateBudget: 'Utwórz budżet',
     actionCreateCategory: 'Utwórz kategorię',

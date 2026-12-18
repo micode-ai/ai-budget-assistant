@@ -71,6 +71,7 @@ export function ActionResultCard({ actionResult, desktop = false }: ActionResult
     case 'get_category_breakdown':
       return <CategoryBreakdownResult data={data} desktop={desktop} />;
     case 'create_expense':
+    case 'create_expenses':
     case 'create_income':
     case 'create_budget':
     case 'create_category':

@@ -280,3 +280,7 @@ Dans Telegram, WhatsApp et Slack, quand vos mots correspondent à plusieurs chos
 ## Questions épinglées
 
 Appuyez longuement sur l'un de vos messages et choisissez **Épingler la question**. Les questions épinglées apparaissent en puces au-dessus du champ de texte (et dans la liste des conversations sur ordinateur). Touchez une puce pour reposer la question avec les données actuelles ; appuyez longuement pour la désépingler. Jusqu'à 8 questions.
+
+## Plusieurs dépenses en un message
+
+Écrivez ou dites plusieurs achats d'un coup, par exemple « café 12, bus 4,50, déjeuner 38 ». L'assistant affiche une carte avec chaque ligne : décochez une ligne pour l'exclure ou modifiez un montant, puis confirmez une seule fois. Dire « annuler » ensuite supprime tout le lot. Jusqu'à 10 dépenses par message.

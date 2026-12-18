@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { ChatConversation, ChatPendingAction, ChatActionResult } from '@budget/shared-types';
+import type { ChatConversation, ChatPendingAction, ChatActionResult, ConfirmActionOverrides } from '@budget/shared-types';
 import { generateUUID } from '@budget/shared-utils';
 import { api } from '@/services/api';
 import { useSubscriptionStore } from '@/stores/subscriptionStore';
@@ -51,7 +51,7 @@ interface ChatState {
 
   // Actions
   sendMessage: (content: string, mentions?: { userId: string }[]) => Promise<void>;
-  confirmAction: (actionId: string) => Promise<void>;
+  confirmAction: (actionId: string, overrides?: ConfirmActionOverrides) => Promise<void>;
   rejectAction: (actionId: string, reason?: string) => Promise<void>;
   addMessage: (message: ChatMessage) => void;
   setConversationId: (id: string) => void;
@@ -173,14 +173,14 @@ export const useChatStore = create<ChatState>()((set, get) => ({
     }
   },
 
-  confirmAction: async (actionId: string) => {
+  confirmAction: async (actionId: string, overrides?: ConfirmActionOverrides) => {
     const { currentConversationId } = get();
     if (!currentConversationId) return;
 
     set({ isConfirming: true });
 
     try {
-      const response = await api.confirmChatAction(currentConversationId, actionId);
+      const response = await api.confirmChatAction(currentConversationId, actionId, overrides);
 
       // Mark the pending action message as confirmed
       set((state) => ({

@@ -18,7 +18,7 @@ import {
 } from '../utils/semantic-filter';
 import { SemanticExpenseFilterService } from '../semantic-filter/semantic-expense-filter.service';
 import { logCacheUsage } from '../utils/log-cache-usage';
-import type { ChatActionType, ChatAttachment } from '@budget/shared-types';
+import type { ChatActionType, ChatAttachment, ConfirmActionOverrides } from '@budget/shared-types';
 import { withFinancialMonthDefault } from '../utils/financial-month-args';
 import { drawChartHistoryNote, drawChartNarration } from './ai-chart-tools.service';
 
@@ -285,8 +285,8 @@ export class ChatService {
     };
   }
 
-  async confirmAction(userId: string, conversationId: string, actionId: string, accountId?: string) {
-    return this.chatActionLifecycle.confirmAction(userId, conversationId, actionId, accountId);
+  async confirmAction(userId: string, conversationId: string, actionId: string, accountId?: string, overrides?: ConfirmActionOverrides) {
+    return this.chatActionLifecycle.confirmAction(userId, conversationId, actionId, accountId, overrides);
   }
 
   async rejectAction(userId: string, conversationId: string, actionId: string, reason?: string, accountId?: string) {

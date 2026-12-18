@@ -559,6 +559,8 @@ export default {
     actionRejected: 'Действие отменено',
     confirming: 'Выполняется...',
     actionCreateExpense: 'Добавить расход',
+    actionCreateExpenses: 'Добавить расходы: {{count}}',
+    batchSelected: 'Выбрано {{count}} из {{total}}',
     actionCreateIncome: 'Добавить доход',
     actionCreateBudget: 'Создать бюджет',
     actionCreateCategory: 'Создать категорию',

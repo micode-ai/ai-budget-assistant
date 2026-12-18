@@ -1630,6 +1630,10 @@ Passen je woorden in Telegram, WhatsApp en Slack bij meerdere dingen (bijvoorbee
 ## Vastgezette vragen
 
 Houd een van je eigen berichten ingedrukt en kies **Vraag vastzetten**. Vastgezette vragen verschijnen als chips boven het tekstveld (op desktop ook in de gesprekkenlijst). Tik op een chip om opnieuw te vragen met actuele gegevens; houd ingedrukt om los te maken. Je kunt maximaal 8 vragen vastzetten.
+
+## Meerdere uitgaven in één bericht
+
+Typ of zeg meerdere aankopen tegelijk, bijvoorbeeld „koffie 12, bus 4,50, lunch 38”. De assistent toont één kaart met alle regels: vink een regel uit om hem over te slaan of pas een bedrag aan en bevestig één keer. „Ongedaan maken” verwijdert daarna de hele batch. Maximaal 10 uitgaven per bericht.
 `,
   },
   {

@@ -1630,6 +1630,10 @@ W Telegramie, WhatsAppie i Slacku, gdy Twoje słowa pasują do kilku rzeczy nara
 ## Przypięte pytania
 
 Przytrzymaj własną wiadomość i wybierz **Przypnij pytanie**. Przypięte pytania pojawiają się jako chipy nad polem tekstowym (na komputerze także na liście rozmów). Dotknij chipa, aby zapytać ponownie z aktualnymi danymi; przytrzymaj, aby odpiąć. Możesz przypiąć do 8 pytań.
+
+## Kilka wydatków w jednej wiadomości
+
+Napisz lub powiedz kilka zakupów naraz, np. „kawa 12, autobus 4,50, obiad 38”. Asystent pokaże jedną kartę ze wszystkimi wierszami: odznacz wiersz, aby go pominąć, lub zmień kwotę, a potem potwierdź raz. „Cofnij” usuwa potem całą paczkę. Do 10 wydatków w jednej wiadomości.
 `,
   },
   {

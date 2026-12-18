@@ -555,6 +555,8 @@ export default {
     actionRejected: 'Aktion abgebrochen',
     confirming: 'Wird verarbeitet...',
     actionCreateExpense: 'Ausgabe hinzufügen',
+    actionCreateExpenses: '{{count}} Ausgaben hinzufügen',
+    batchSelected: '{{count}} von {{total}} ausgewählt',
     actionCreateIncome: 'Einnahme hinzufügen',
     actionCreateBudget: 'Budget erstellen',
     actionCreateCategory: 'Kategorie erstellen',

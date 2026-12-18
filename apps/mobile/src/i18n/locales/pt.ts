@@ -555,6 +555,8 @@ export default {
     actionRejected: 'Ação cancelada',
     confirming: 'A processar...',
     actionCreateExpense: 'Adicionar despesa',
+    actionCreateExpenses: 'Adicionar {{count}} despesas',
+    batchSelected: '{{count}} de {{total}} selecionadas',
     actionCreateIncome: 'Adicionar receita',
     actionCreateBudget: 'Criar orçamento',
     actionCreateCategory: 'Criar categoria',

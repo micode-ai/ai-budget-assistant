@@ -356,3 +356,4 @@ the section you came for — it states what must not break and why. A missing se
 
 [`wiki-health-trends.md`](wiki-health-trends.md) — appended by the `/wiki-health-scan` command.
 Do not edit by hand.
+- [chat-multiple-expenses](features/chat-multiple-expenses.md) — batch expense entry in chat (ai-features)

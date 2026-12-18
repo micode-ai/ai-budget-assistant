@@ -145,9 +145,14 @@ export class AiController {
   @TrackAiUsage('chat', 0.5)
   async confirmAction(
     @Req() req: AuthenticatedRequest,
-    @Body() body: { conversationId: string; actionId: string },
+    @Body() body: { conversationId: string; actionId: string; skipIndexes?: number[]; amountOverrides?: Record<string, number> },
   ) {
-    return this.chatService.confirmAction(req.user.id, body.conversationId, body.actionId, req.accountId);
+    // Inline-typed body skips the ValidationPipe whitelist: only these two known keys are read.
+    const overrides = {
+      skipIndexes: Array.isArray(body.skipIndexes) ? body.skipIndexes.slice(0, 10).map(Number) : undefined,
+      amountOverrides: body.amountOverrides && typeof body.amountOverrides === 'object' ? body.amountOverrides : undefined,
+    };
+    return this.chatService.confirmAction(req.user.id, body.conversationId, body.actionId, req.accountId, overrides);
   }
 
   @Post('chat/reject')

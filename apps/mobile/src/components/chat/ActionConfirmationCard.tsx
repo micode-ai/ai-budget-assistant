@@ -1,13 +1,14 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
-import type { ChatPendingAction } from '@budget/shared-types';
+import type { ChatPendingAction, ConfirmActionOverrides, CreateExpensesItem } from '@budget/shared-types';
 import { fontFamilies } from '@/theme/typography';
 
 const ACTION_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
   create_expense: 'receipt-outline',
+  create_expenses: 'albums-outline',
   create_income: 'cash-outline',
   create_budget: 'pie-chart-outline',
   create_category: 'folder-outline',
@@ -16,7 +17,7 @@ const ACTION_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
 
 interface ActionConfirmationCardProps {
   pendingAction: ChatPendingAction;
-  onConfirm: (actionId: string) => void;
+  onConfirm: (actionId: string, overrides?: ConfirmActionOverrides) => void;
   onReject: (actionId: string) => void;
   isConfirming: boolean;
   /** Additive, default `false` (design's §5a rule 1). See the button-row and
@@ -35,6 +36,24 @@ export function ActionConfirmationCard({
   const theme = useTheme();
   const styles = useStyles(createStyles);
 
+  const isBatch = pendingAction.actionType === 'create_expenses';
+  const batchItems: CreateExpensesItem[] = isBatch && Array.isArray((pendingAction.data as { items?: unknown }).items)
+    ? ((pendingAction.data as { items: CreateExpensesItem[] }).items)
+    : [];
+  // Batch card state: which rows are ticked and any edited amounts (text, parsed on confirm).
+  const [unticked, setUnticked] = useState<Set<number>>(new Set());
+  const [amountEdits, setAmountEdits] = useState<Record<number, string>>({});
+  const selectedCount = batchItems.length - unticked.size;
+
+  const confirmBatch = () => {
+    const amountOverrides: Record<string, number> = {};
+    for (const [i, text] of Object.entries(amountEdits)) {
+      const n = Number(text.replace(',', '.'));
+      if (Number.isFinite(n) && n > 0 && n !== batchItems[Number(i)]?.amount) amountOverrides[i] = n;
+    }
+    onConfirm(pendingAction.id, { skipIndexes: [...unticked], amountOverrides });
+  };
+
   const icon = ACTION_ICONS[pendingAction.actionType] || 'create-outline';
   const data = pendingAction.data as Record<string, unknown>;
 
@@ -47,9 +66,46 @@ export function ActionConfirmationCard({
         <Text style={styles.title}>{t('chat.confirmTitle')}</Text>
       </View>
 
-      <Text style={styles.summary}>{pendingAction.displaySummary}</Text>
+      {isBatch ? (
+        <View>
+          {batchItems.map((it, i) => {
+            const on = !unticked.has(i);
+            return (
+              <View key={i} style={styles.detailRow}>
+                <TouchableOpacity
+                  onPress={() => setUnticked((prev) => {
+                    const next = new Set(prev);
+                    if (next.has(i)) next.delete(i); else next.add(i);
+                    return next;
+                  })}
+                  disabled={isConfirming}
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked: on }}
+                  style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}
+                >
+                  <Ionicons name={on ? 'checkbox' : 'square-outline'} size={20} color={theme.colors.primary} />
+                  <Text style={[styles.detailValue, { marginLeft: 8, flex: 1, opacity: on ? 1 : 0.5 }]} numberOfLines={1}>
+                    {it.description}
+                  </Text>
+                </TouchableOpacity>
+                <TextInput
+                  value={amountEdits[i] ?? String(it.amount)}
+                  onChangeText={(v) => setAmountEdits((prev) => ({ ...prev, [i]: v }))}
+                  editable={on && !isConfirming}
+                  keyboardType="decimal-pad"
+                  style={[styles.detailValue, desktop && styles.detailValueDesktop, { minWidth: 64, textAlign: 'right', opacity: on ? 1 : 0.5 }]}
+                />
+                <Text style={[styles.detailValue, { marginLeft: 4 }]}>{it.currencyCode}</Text>
+              </View>
+            );
+          })}
+          <Text style={styles.summary}>{t('chat.batchSelected', { count: selectedCount, total: batchItems.length })}</Text>
+        </View>
+      ) : (
+        <Text style={styles.summary}>{pendingAction.displaySummary}</Text>
+      )}
 
-      {'amount' in data && data.amount != null ? (
+      {!isBatch && 'amount' in data && data.amount != null ? (
         <View style={styles.detailRow}>
           <Text style={styles.detailLabel}>{t('chat.amount')}:</Text>
           <Text style={[styles.detailValue, desktop && styles.detailValueDesktop]}>
@@ -57,13 +113,13 @@ export function ActionConfirmationCard({
           </Text>
         </View>
       ) : null}
-      {'categoryName' in data && data.categoryName ? (
+      {!isBatch && 'categoryName' in data && data.categoryName ? (
         <View style={styles.detailRow}>
           <Text style={styles.detailLabel}>{t('chat.category')}:</Text>
           <Text style={[styles.detailValue, desktop && styles.detailValueDesktop]}>{String(data.categoryName)}</Text>
         </View>
       ) : null}
-      {'date' in data || 'startDate' in data ? (
+      {!isBatch && ('date' in data || 'startDate' in data) ? (
         <View style={styles.detailRow}>
           <Text style={styles.detailLabel}>{t('chat.date')}:</Text>
           <Text style={[styles.detailValue, desktop && styles.detailValueDesktop]}>{String(data.date || data.startDate || '')}</Text>
@@ -90,8 +146,8 @@ export function ActionConfirmationCard({
             desktop && styles.buttonDesktop,
             isConfirming && styles.buttonDisabled,
           ]}
-          onPress={() => onConfirm(pendingAction.id)}
-          disabled={isConfirming}
+          onPress={() => (isBatch ? confirmBatch() : onConfirm(pendingAction.id))}
+          disabled={isConfirming || (isBatch && selectedCount === 0)}
         >
           {isConfirming ? (
             <ActivityIndicator size="small" color={theme.colors.textInverse} />

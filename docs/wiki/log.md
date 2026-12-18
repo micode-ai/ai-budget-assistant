@@ -557,6 +557,7 @@ Newest last within each section.
 - 2026-12-18 · [ABA-979](https://github.com/micode-ai/ai-budget-assistant/issues/1020) — Sign out of all other devices: `POST /auth/logout-all` bumps `tokenVersion` and returns tokens at the new version; one shared ProfileSettings row for phone and desktop; connected apps and bot links untouched. Pages: [auth](auth.md).
 - 2026-12-18 · [ABA-980](https://github.com/micode-ai/ai-budget-assistant/issues/1021) — in-app Text size: one multiplier in a Text.render wrapper, capped 1.4× with OS scale, device-local; page [text-size-setting](features/text-size-setting.md).
 - 2026-12-18 · [ABA-981](https://github.com/micode-ai/ai-budget-assistant/issues/1022) — "What changed" month-movers card on the Analytics tab (category level, same-days window mid-month, phone + desktop); chat tool and merchant drill-down deferred — `features/analytics-month-movers.md`.
+- 2026-12-18 · [ABA-982](https://github.com/micode-ai/ai-budget-assistant/issues/1023) — chat `create_expenses` batch tool (one pending action, confirm overrides, whole-batch undo); page [chat-multiple-expenses](features/chat-multiple-expenses.md).
 
 ## Queries
 

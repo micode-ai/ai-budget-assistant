@@ -104,7 +104,7 @@ export const aiApi = {
     });
   },
 
-  confirmChatAction(conversationId: string, actionId: string) {
+  confirmChatAction(conversationId: string, actionId: string, overrides?: { skipIndexes?: number[]; amountOverrides?: Record<string, number> }) {
     return httpClient.request<{
       message: string;
       conversationId: string;
@@ -118,7 +118,7 @@ export const aiApi = {
       };
     }>('/ai/chat/confirm', {
       method: 'POST',
-      body: JSON.stringify({ conversationId, actionId }),
+      body: JSON.stringify({ conversationId, actionId, ...overrides }),
     });
   },
 

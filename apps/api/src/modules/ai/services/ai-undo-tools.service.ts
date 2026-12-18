@@ -92,6 +92,26 @@ export class AiUndoToolsService {
     };
   }
 
+  /** Reverts a whole create_expenses batch (one undo). Rows already gone/edited are `skipped`. */
+  private async revertExpenseBatch(od: Record<string, unknown>, accountId: string): Promise<ChatActionResult> {
+    const items = Array.isArray(od.items) ? (od.items as Array<Record<string, unknown>>) : [];
+    let reverted = 0;
+    const skipped: Array<{ description: unknown; error?: string }> = [];
+    for (const it of items) {
+      const res = await this.revertEntityCreate('expense', String(it.id || ''), accountId);
+      if (res.success) reverted++;
+      else skipped.push({ description: it.description, error: res.errorMessage });
+    }
+    if (reverted === 0) {
+      return { actionType: 'undo_last_action', success: false, errorMessage: skipped[0]?.error || 'Nothing to undo' };
+    }
+    return {
+      actionType: 'undo_last_action',
+      success: true,
+      data: { undoneEntityType: 'expense', count: reverted, skipped, description: `${reverted}` },
+    };
+  }
+
   /**
    * Reverts an update_goal_balance write: restores the pre-write currentAmount/status and removes
    * the GoalContribution row it created (if any). Refuses if the goal's CURRENT currentAmount no
@@ -149,6 +169,9 @@ export class AiUndoToolsService {
 
     if (originalActionType === 'update_goal_balance') {
       return this.revertGoalBalance(od, accountId);
+    }
+    if (originalActionType === 'create_expenses') {
+      return this.revertExpenseBatch(od, accountId);
     }
     const entity = this.resolveUndoEntity(originalActionType, od);
     if (!entity) {

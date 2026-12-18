@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { ActionConfirmationCard } from './ActionConfirmationCard';
 import { ActionResultCard } from './ActionResultCard';
 import type { ChatMessage } from '@/stores/chatStore';
+import type { ConfirmActionOverrides } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
 import { useChatPinsStore } from '@/stores/chatPinsStore';
@@ -15,7 +16,7 @@ interface ChatMessageItemProps {
   item: ChatMessage;
   userId: string | undefined;
   isConfirming: boolean;
-  onConfirm: (actionId: string) => Promise<void>;
+  onConfirm: (actionId: string, overrides?: ConfirmActionOverrides) => Promise<void>;
   onReject: (actionId: string, reason?: string) => Promise<void>;
   /** Additive, default `false` (design's §5a rule 1) — the phone keeps its
    *  `'80%'` bubble cap BY CONSTRUCTION. See `bubbleTouchableWide` below for

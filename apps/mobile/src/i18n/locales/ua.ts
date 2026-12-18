@@ -559,6 +559,8 @@ export default {
     actionRejected: 'Дію скасовано',
     confirming: 'Виконується...',
     actionCreateExpense: 'Додати витрату',
+    actionCreateExpenses: 'Додати витрати: {{count}}',
+    batchSelected: 'Вибрано {{count}} з {{total}}',
     actionCreateIncome: 'Додати дохід',
     actionCreateBudget: 'Створити бюджет',
     actionCreateCategory: 'Створити категорію',
