@@ -16,7 +16,7 @@ export function installTextScale(): void {
   const original = T.render;
   if (typeof original !== 'function') return;
   installed = true;
-  T.render = function scaledRender(props: any, ref: any) {
+  T.render = function ScaledTextRender(props: any, ref: any) {
     const level = useTextSizeStore((s) => s.level);
     if (level === 'default') return original.call(this, props, ref);
     const flat = StyleSheet.flatten(props.style) as TextStyle | undefined;
