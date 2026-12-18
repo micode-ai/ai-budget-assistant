@@ -1383,13 +1383,39 @@ model ChatMessage {
   senderUserId     String?  @map("sender_user_id")
   mentionedUserIds String[] @map("mentioned_user_ids")
   tokensUsed       Int?     @map("tokens_used")
+  // The tool that produced an assistant answer (null for plain replies); snapshotted into ChatMessageFeedback.
+  toolName         String?  @map("tool_name")
   createdAt        DateTime @default(now()) @map("created_at")
 
   // Relations
   conversation ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  feedback     ChatMessageFeedback[]
 
   @@index([conversationId, createdAt])
   @@map("chat_messages")
+}
+
+// A user's thumb on an assistant answer. Stores NO message text (privacy-first): rating, reason chip,
+// tool names, locale and an optional short user comment. docs/contracts/chat-answer-feedback.md
+model ChatMessageFeedback {
+  id             String   @id @default(uuid())
+  messageId      String   @map("message_id")
+  conversationId String   @map("conversation_id")
+  userId         String   @map("user_id")
+  accountId      String   @map("account_id")
+  rating         String
+  reason         String?
+  comment        String?
+  toolNames      String[] @map("tool_names")
+  locale         String?
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  message ChatMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, userId])
+  @@index([rating, createdAt])
+  @@map("chat_message_feedback")
 }
 
 model SyncLog {

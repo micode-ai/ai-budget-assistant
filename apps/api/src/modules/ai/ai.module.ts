@@ -18,6 +18,7 @@ import { CategorizeBotService } from './services/categorize-bot.service';
 import { GoalPlannerService } from './services/goal-planner.service';
 import { UserContextBuilder } from './services/user-context-builder.service';
 import { ChatPinnedQuestionsService } from './services/chat-pinned-questions.service';
+import { ChatFeedbackService } from './services/chat-feedback.service';
 import { ChatConversationService } from './services/chat-conversation.service';
 import { ChatActionLifecycleService } from './services/chat-action-lifecycle.service';
 import { ChatActionRecorderService } from './services/chat-action-recorder.service';
@@ -73,6 +74,7 @@ import { ReceiptRescanAdminController } from './receipt-rescan.admin.controller'
     UserContextBuilder,
     ChatConversationService,
     ChatPinnedQuestionsService,
+    ChatFeedbackService,
     ChatActionLifecycleService,
     ChatActionRecorderService,
     AiToolsService,

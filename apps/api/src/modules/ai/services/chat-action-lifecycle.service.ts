@@ -154,6 +154,7 @@ export class ChatActionLifecycleService {
         conversationId,
         role: 'assistant',
         content: confirmText,
+        toolName: pendingData.actionType,
         mentionedUserIds: [],
       },
     });

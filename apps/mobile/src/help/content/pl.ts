@@ -1634,6 +1634,10 @@ Przytrzymaj własną wiadomość i wybierz **Przypnij pytanie**. Przypięte pyta
 ## Kilka wydatków w jednej wiadomości
 
 Napisz lub powiedz kilka zakupów naraz, np. „kawa 12, autobus 4,50, obiad 38”. Asystent pokaże jedną kartę ze wszystkimi wierszami: odznacz wiersz, aby go pominąć, lub zmień kwotę, a potem potwierdź raz. „Cofnij” usuwa potem całą paczkę. Do 10 wydatków w jednej wiadomości.
+
+## Oceń odpowiedź
+
+Dotknij kciuka w górę lub w dół pod odpowiedzią asystenta. Po kciuku w dół możesz wybrać, co poszło nie tak (błędne liczby, źle cię zrozumiał, zła akcja, inne) i dodać krótki komentarz. Dotknij ponownie tego samego kciuka, aby cofnąć głos. Wysyłana jest tylko ocena, powód i użyte narzędzia, nigdy treść rozmowy, a głos nie wlicza się do limitu AI. Na kontach z pełnym szyfrowaniem end-to-end ta kontrolka się nie pojawia.
 `,
   },
   {

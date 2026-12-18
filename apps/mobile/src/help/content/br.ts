@@ -1650,6 +1650,10 @@ Toque e segure uma das suas mensagens e escolha **Fixar pergunta**. As perguntas
 ## Várias despesas em uma mensagem
 
 Escreva ou diga várias compras de uma vez, por exemplo «café 12, ônibus 4,50, almoço 38». O assistente mostra um cartão com todas as linhas: desmarque uma para omiti-la ou edite um valor e confirme uma só vez. Dizer «desfazer» depois remove o lote inteiro. Até 10 despesas por mensagem.
+
+## Avaliar uma resposta
+
+Toque no polegar para cima ou para baixo abaixo de uma resposta do assistente. Depois de um polegar para baixo, você pode escolher o que deu errado (números errados, não te entendeu, ação errada, outro) e adicionar um breve comentário. Toque no mesmo polegar de novo para retirar seu voto. Só são enviados a avaliação, o motivo e as ferramentas usadas, nunca o texto da conversa, e um voto não conta no seu limite de IA. O controle não aparece em contas com criptografia de ponta a ponta completa.
 `,
   },
   {

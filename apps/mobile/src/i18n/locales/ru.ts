@@ -513,6 +513,20 @@ export default {
     projectAnalyticsComingSoon: 'Аналитика по проектам скоро появится',
   },
   chat: {
+    feedback: {
+      helpful: 'Полезно',
+      notHelpful: 'Не помогло',
+      whatWrong: 'Что пошло не так?',
+      reason: {
+        wrong_numbers: 'Неверные цифры',
+        misunderstood: 'Неправильно понял',
+        wrong_action: 'Выполнено не то действие',
+        other: 'Другое',
+      },
+      commentPlaceholder: 'Добавьте комментарий (необязательно)',
+      done: 'Готово',
+      thanks: 'Спасибо за отзыв',
+    },
     pins: {
       title: 'Закреплённые вопросы',
       pin: 'Закрепить вопрос',

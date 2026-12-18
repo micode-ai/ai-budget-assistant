@@ -1634,6 +1634,10 @@ Mantén pulsado uno de tus mensajes y elige **Fijar pregunta**. Las preguntas fi
 ## Varios gastos en un mensaje
 
 Escribe o di varias compras a la vez, por ejemplo «café 12, autobús 4,50, comida 38». El asistente muestra una tarjeta con todas las filas: desmarca una para omitirla o edita un importe y confirma una sola vez. Decir «deshacer» después elimina todo el lote. Hasta 10 gastos por mensaje.
+
+## Valorar una respuesta
+
+Toca el pulgar arriba o abajo bajo una respuesta del asistente. Tras un pulgar abajo puedes elegir qué falló (cifras incorrectas, no te entendió, acción incorrecta, otro) y añadir un breve comentario. Toca de nuevo el mismo pulgar para retirar tu voto. Solo se envían la valoración, el motivo y las herramientas usadas, nunca el texto de tu conversación, y un voto no cuenta para tu límite de IA. El control no se muestra en cuentas con cifrado de extremo a extremo completo.
 `,
   },
   {

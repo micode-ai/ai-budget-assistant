@@ -284,3 +284,7 @@ Houd een van je eigen berichten ingedrukt en kies **Vraag vastzetten**. Vastgeze
 ## Meerdere uitgaven in één bericht
 
 Typ of zeg meerdere aankopen tegelijk, bijvoorbeeld „koffie 12, bus 4,50, lunch 38”. De assistent toont één kaart met alle regels: vink een regel uit om hem over te slaan of pas een bedrag aan en bevestig één keer. „Ongedaan maken” verwijdert daarna de hele batch. Maximaal 10 uitgaven per bericht.
+
+## Een antwoord beoordelen
+
+Tik op de duim omhoog of omlaag onder een antwoord van de assistent. Na een duim omlaag kun je kiezen wat er misging (verkeerde cijfers, je verkeerd begrepen, verkeerde actie, anders) en een korte opmerking toevoegen. Tik nogmaals op dezelfde duim om je stem in te trekken. Alleen de beoordeling, de reden en de gebruikte tools worden verstuurd, nooit de tekst van je gesprek, en een stem telt niet mee voor je AI-limiet. Op accounts met volledige end-to-end-versleuteling wordt de knop niet getoond.

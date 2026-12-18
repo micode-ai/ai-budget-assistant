@@ -20,6 +20,7 @@ import { ReferralsService } from '../referrals/referrals.service';
 import { AdminInvestorMetricsService } from './admin-investor-metrics.service';
 import { AdminActivationService } from './admin-activation.service';
 import { AdminGroupMetricsService } from './admin-group-metrics.service';
+import { AdminChatFeedbackService } from './admin-chat-feedback.service';
 
 interface AdminRequest extends Request {
   user: { id: string; email: string; name: string };
@@ -36,6 +37,7 @@ export class AdminController {
     private readonly investorMetricsService: AdminInvestorMetricsService,
     private readonly groupMetricsService: AdminGroupMetricsService,
     private readonly activationService: AdminActivationService,
+    private readonly chatFeedbackService: AdminChatFeedbackService,
   ) {}
 
   private getIp(req: Request): string | null {
@@ -251,6 +253,11 @@ export class AdminController {
   @Get('analytics/overview')
   async getAnalyticsOverview() {
     return this.adminAnalyticsService.getAnalyticsOverview();
+  }
+
+  @Get('chat-feedback')
+  async getChatFeedback(@Query('days') days?: string) {
+    return this.chatFeedbackService.getSummary(days ? parseInt(days, 10) : undefined);
   }
 
   @Get('analytics/ai-usage')

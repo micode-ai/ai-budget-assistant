@@ -6,6 +6,7 @@ import * as Clipboard from 'expo-clipboard';
 import { useTranslation } from 'react-i18next';
 import { ActionConfirmationCard } from './ActionConfirmationCard';
 import { ActionResultCard } from './ActionResultCard';
+import { ChatFeedbackBar } from './ChatFeedbackBar';
 import type { ChatMessage } from '@/stores/chatStore';
 import type { ConfirmActionOverrides } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
@@ -153,6 +154,9 @@ export function ChatMessageItem({
           )}
           {!isUser && item.actionResult && (
             <ActionResultCard actionResult={item.actionResult} desktop={desktop} />
+          )}
+          {item.role === 'assistant' && !item.pendingAction && item.content.length > 0 && (
+            <ChatFeedbackBar messageId={item.id} />
           )}
         </View>
       </TouchableOpacity>

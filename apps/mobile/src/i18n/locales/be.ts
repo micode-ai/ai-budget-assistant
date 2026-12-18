@@ -511,6 +511,20 @@ export default {
     projectAnalyticsComingSoon: 'Аналітыка па праектах хутка з\'явіцца',
   },
   chat: {
+    feedback: {
+      helpful: 'Карысна',
+      notHelpful: 'Не дапамагло',
+      whatWrong: 'Што пайшло не так?',
+      reason: {
+        wrong_numbers: 'Няправільныя лічбы',
+        misunderstood: 'Няправільна зразумеў',
+        wrong_action: 'Выканана не тое дзеянне',
+        other: 'Іншае',
+      },
+      commentPlaceholder: 'Дадайце каментарый (неабавязкова)',
+      done: 'Гатова',
+      thanks: 'Дзякуй за водгук',
+    },
     pins: {
       title: 'Замацаваныя пытанні',
       pin: 'Замацаваць пытанне',

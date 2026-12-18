@@ -509,6 +509,20 @@ export default {
     projectAnalyticsComingSoon: 'Analytique par projets bientôt disponible',
   },
   chat: {
+    feedback: {
+      helpful: 'Utile',
+      notHelpful: 'Pas utile',
+      whatWrong: 'Qu\'est-ce qui n\'allait pas ?',
+      reason: {
+        wrong_numbers: 'Chiffres erronés',
+        misunderstood: 'M\'a mal compris',
+        wrong_action: 'Mauvaise action effectuée',
+        other: 'Autre',
+      },
+      commentPlaceholder: 'Ajouter un commentaire (facultatif)',
+      done: 'Terminé',
+      thanks: 'Merci pour votre retour',
+    },
     pins: {
       title: 'Questions épinglées',
       pin: 'Épingler la question',

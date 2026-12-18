@@ -1634,6 +1634,10 @@ Appuyez longuement sur l'un de vos messages et choisissez **Épingler la questio
 ## Plusieurs dépenses en un message
 
 Écrivez ou dites plusieurs achats d'un coup, par exemple « café 12, bus 4,50, déjeuner 38 ». L'assistant affiche une carte avec chaque ligne : décochez une ligne pour l'exclure ou modifiez un montant, puis confirmez une seule fois. Dire « annuler » ensuite supprime tout le lot. Jusqu'à 10 dépenses par message.
+
+## Évaluer une réponse
+
+Touchez le pouce levé ou baissé sous une réponse de l'assistant. Après un pouce baissé, vous pouvez indiquer ce qui n'allait pas (chiffres erronés, mauvaise compréhension, mauvaise action, autre) et ajouter un court commentaire. Touchez de nouveau le même pouce pour retirer votre vote. Seuls la note, le motif et les outils utilisés sont envoyés, jamais le texte de votre conversation, et un vote ne compte pas dans votre limite d'IA. Le contrôle n'apparaît pas sur les comptes à chiffrement de bout en bout complet.
 `,
   },
   {

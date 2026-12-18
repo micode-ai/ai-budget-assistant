@@ -509,6 +509,20 @@ export default {
     projectAnalyticsComingSoon: 'Project analytics coming soon',
   },
   chat: {
+    feedback: {
+      helpful: 'Helpful',
+      notHelpful: 'Not helpful',
+      whatWrong: 'What went wrong?',
+      reason: {
+        wrong_numbers: 'Wrong numbers',
+        misunderstood: 'Misunderstood me',
+        wrong_action: 'Wrong action taken',
+        other: 'Other',
+      },
+      commentPlaceholder: 'Add a comment (optional)',
+      done: 'Done',
+      thanks: 'Thanks for the feedback',
+    },
     pins: {
       title: 'Pinned questions',
       pin: 'Pin question',

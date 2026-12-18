@@ -560,6 +560,7 @@ Newest last within each section.
 - 2026-12-18 · [ABA-982](https://github.com/micode-ai/ai-budget-assistant/issues/1023) — chat `create_expenses` batch tool (one pending action, confirm overrides, whole-batch undo); page [chat-multiple-expenses](features/chat-multiple-expenses.md).
 - 2026-12-18 · [ABA-983](https://github.com/micode-ai/ai-budget-assistant/issues/1024) — optional per-list budget cap (`budget_cap`), left/amber/red figure on the list totals card, owner-private (never on the guest page) — `features/shopping-list.md`.
 - 2026-12-18 · [ABA-984](https://github.com/micode-ai/ai-budget-assistant/issues/1025) — haptic feedback wrapper (`utils/haptics.ts`) + device-local toggle; budget-cross warning via before/after over-budget snapshot. Page `features/haptic-feedback.md`.
+- 2026-12-18 · [ABA-985](https://github.com/micode-ai/ai-budget-assistant/issues/1026) — chat answer thumbs with a reason: no text stored, online-only, never counts toward the AI limit, hidden at encryptionTier >= 2; page [chat-answer-feedback](features/chat-answer-feedback.md)
 
 ## Queries
 

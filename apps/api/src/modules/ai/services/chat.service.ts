@@ -342,7 +342,7 @@ export class ChatService {
       : this.promptBuilder.getFailText(lang, result.errorMessage);
 
     const assistantMsg = await this.prisma.chatMessage.create({
-      data: { conversationId: conversation.id, role: 'assistant', content: text, mentionedUserIds: [] },
+      data: { conversationId: conversation.id, role: 'assistant', content: text, toolName: 'add_to_shopping_list', mentionedUserIds: [] },
     });
 
     return {
@@ -371,7 +371,7 @@ export class ChatService {
       : this.promptBuilder.getFailText(lang, result.errorMessage);
 
     const assistantMsg = await this.prisma.chatMessage.create({
-      data: { conversationId: conversation.id, role: 'assistant', content: text, mentionedUserIds: [] },
+      data: { conversationId: conversation.id, role: 'assistant', content: text, toolName: 'remove_from_shopping_list', mentionedUserIds: [] },
     });
 
     return {
@@ -498,6 +498,7 @@ export class ChatService {
         role: 'assistant',
         content: summaryText,
         tokensUsed,
+        toolName: actionType,
         mentionedUserIds: [],
       },
     });

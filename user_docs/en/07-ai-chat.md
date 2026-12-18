@@ -299,3 +299,7 @@ Long-press one of your own messages and choose **Pin question**. Pinned question
 ## Several expenses in one message
 
 Write or say several purchases at once, for example "coffee 12, bus 4.50, lunch 38". The assistant shows one card with every row: untick a row to leave it out or edit an amount, then confirm once. Saying "undo" afterwards removes the whole batch. Up to 10 expenses per message.
+
+## Rate an answer
+
+Tap the thumbs-up or thumbs-down under an assistant answer. After a thumbs-down you can pick what went wrong (wrong numbers, misunderstood you, wrong action, other) and add a short comment. Tap the same thumb again to take your vote back. Only the rating, the reason and the tools used are sent, never the text of your conversation, and a vote does not count toward your AI limit. The control is not shown on accounts with full end-to-end encryption.

@@ -509,6 +509,20 @@ export default {
     projectAnalyticsComingSoon: 'Projectanalyse komt binnenkort',
   },
   chat: {
+    feedback: {
+      helpful: 'Nuttig',
+      notHelpful: 'Niet nuttig',
+      whatWrong: 'Wat ging er mis?',
+      reason: {
+        wrong_numbers: 'Verkeerde cijfers',
+        misunderstood: 'Begreep me verkeerd',
+        wrong_action: 'Verkeerde actie uitgevoerd',
+        other: 'Anders',
+      },
+      commentPlaceholder: 'Voeg een opmerking toe (optioneel)',
+      done: 'Klaar',
+      thanks: 'Bedankt voor je feedback',
+    },
     pins: {
       title: 'Vastgezette vragen',
       pin: 'Vraag vastzetten',

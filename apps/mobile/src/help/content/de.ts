@@ -1634,6 +1634,10 @@ Halte eine deiner eigenen Nachrichten gedrückt und wähle **Frage anpinnen**. A
 ## Mehrere Ausgaben in einer Nachricht
 
 Schreibe oder sprich mehrere Käufe auf einmal, z. B. „Kaffee 12, Bus 4,50, Mittagessen 38“. Der Assistent zeigt eine Karte mit allen Zeilen: Hake eine Zeile ab, um sie wegzulassen, oder ändere einen Betrag, und bestätige einmal. „Rückgängig“ entfernt danach den ganzen Stapel. Bis zu 10 Ausgaben pro Nachricht.
+
+## Antwort bewerten
+
+Tippe unter einer Antwort des Assistenten auf Daumen hoch oder Daumen runter. Nach einem Daumen runter kannst du wählen, was schiefgelaufen ist (falsche Zahlen, dich missverstanden, falsche Aktion, sonstiges), und einen kurzen Kommentar hinzufügen. Tippe erneut auf denselben Daumen, um deine Bewertung zurückzunehmen. Gesendet werden nur Bewertung, Grund und verwendete Werkzeuge, nie der Text deiner Unterhaltung, und eine Bewertung zählt nicht zu deinem KI-Limit. Bei Konten mit vollständiger Ende-zu-Ende-Verschlüsselung wird das Bedienelement nicht angezeigt.
 `,
   },
   {

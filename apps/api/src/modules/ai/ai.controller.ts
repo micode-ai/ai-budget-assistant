@@ -23,6 +23,7 @@ import { TrackAiUsage } from '../subscriptions/decorators/track-ai-usage.decorat
 import { AuthenticatedRequest } from '../../common/types';
 import { WhisperService } from './services/whisper.service';
 import { ChatPinnedQuestionsService } from './services/chat-pinned-questions.service';
+import { ChatFeedbackService } from './services/chat-feedback.service';
 import { ChatService } from './services/chat.service';
 import { CategorizationService } from './services/categorization.service';
 import { OcrService } from './services/ocr.service';
@@ -39,7 +40,7 @@ import { PriceTagService } from './services/price-tag.service';
 import { UsageTrackingService } from '../subscriptions/usage-tracking.service';
 import { PrismaService } from '../../database/prisma.service';
 import { getAiCostMultiplier } from './services/model-resolver';
-import { UpdateConversationTitleDto, PinChatQuestionDto } from './dto';
+import { UpdateConversationTitleDto, PinChatQuestionDto, ChatFeedbackDto } from './dto';
 
 @Controller('ai')
 @UseGuards(JwtAuthGuard, AccountContextGuard)
@@ -60,6 +61,7 @@ export class AiController {
     private readonly subscriptionsService: UsageTrackingService,
     private readonly prisma: PrismaService,
     private readonly pinnedQuestions: ChatPinnedQuestionsService,
+    private readonly chatFeedback: ChatFeedbackService,
   ) {}
 
   // Forward-geocode a typed query into up to 5 candidate places for the expense
@@ -235,6 +237,22 @@ export class AiController {
   @HttpCode(HttpStatus.NO_CONTENT)
   async unpinQuestion(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     await this.pinnedQuestions.unpin(req.user.id, id);
+  }
+
+  // Thumbs on an assistant answer. No AiUsageGuard: a vote is not an AI call. See docs/contracts/chat-answer-feedback.md
+  @Put('chat/messages/:messageId/feedback')
+  async submitChatFeedback(
+    @Req() req: AuthenticatedRequest,
+    @Param('messageId') messageId: string,
+    @Body() dto: ChatFeedbackDto,
+  ) {
+    return this.chatFeedback.submit(req.accountId, req.user.id, messageId, dto);
+  }
+
+  @Delete('chat/messages/:messageId/feedback')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async removeChatFeedback(@Req() req: AuthenticatedRequest, @Param('messageId') messageId: string) {
+    await this.chatFeedback.remove(req.accountId, req.user.id, messageId);
   }
 
   @Put('chat/conversations/:id/pin')

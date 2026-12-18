@@ -513,6 +513,20 @@ export default {
     projectAnalyticsComingSoon: 'Аналітика за проєктами скоро з\'явиться',
   },
   chat: {
+    feedback: {
+      helpful: 'Корисно',
+      notHelpful: 'Не допомогло',
+      whatWrong: 'Що пішло не так?',
+      reason: {
+        wrong_numbers: 'Хибні цифри',
+        misunderstood: 'Неправильно зрозумів',
+        wrong_action: 'Виконано не ту дію',
+        other: 'Інше',
+      },
+      commentPlaceholder: 'Додайте коментар (необов\'язково)',
+      done: 'Готово',
+      thanks: 'Дякуємо за відгук',
+    },
     pins: {
       title: 'Закріплені запитання',
       pin: 'Закріпити запитання',

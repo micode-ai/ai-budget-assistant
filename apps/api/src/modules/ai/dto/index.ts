@@ -1,4 +1,4 @@
-import { IsString, IsNotEmpty, Matches, MaxLength } from 'class-validator';
+import { IsString, IsNotEmpty, Matches, MaxLength, IsIn, IsOptional } from 'class-validator';
 
 // Same gap `SettleUpPayDto` (modules/trip-settle-up/dto/index.ts) documents:
 // a bare shared-types interface carries no class-validator decorators, so
@@ -19,4 +19,25 @@ export class PinChatQuestionDto {
   @Matches(/\S/, { message: 'text must not be blank' })
   @MaxLength(500)
   text: string;
+}
+
+export const CHAT_FEEDBACK_REASONS = ['wrong_numbers', 'misunderstood', 'wrong_action', 'other'] as const;
+
+export class ChatFeedbackDto {
+  @IsIn(['up', 'down'])
+  rating: 'up' | 'down';
+
+  @IsOptional()
+  @IsIn([...CHAT_FEEDBACK_REASONS])
+  reason?: (typeof CHAT_FEEDBACK_REASONS)[number];
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(280)
+  comment?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(10)
+  locale?: string;
 }

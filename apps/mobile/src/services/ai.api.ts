@@ -216,6 +216,21 @@ export const aiApi = {
     });
   },
 
+  // Thumbs on an assistant answer (docs/contracts/chat-answer-feedback.md). Online-only, never a usage-limit hit.
+  submitChatFeedback(
+    messageId: string,
+    body: { rating: 'up' | 'down'; reason?: string; comment?: string; locale?: string },
+  ) {
+    return httpClient.request<{ messageId: string; rating: string; reason: string | null }>(
+      `/ai/chat/messages/${messageId}/feedback`,
+      { method: 'PUT', body: JSON.stringify(body) },
+    );
+  },
+
+  removeChatFeedback(messageId: string) {
+    return httpClient.request<void>(`/ai/chat/messages/${messageId}/feedback`, { method: 'DELETE' });
+  },
+
   // Per-user pinned questions (docs/contracts/chat-pinned-questions.md).
   getPinnedQuestions() {
     return httpClient.request<Array<{ id: string; text: string; createdAt: string }>>('/ai/chat/pinned-questions');
