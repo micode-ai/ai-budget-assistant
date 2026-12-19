@@ -152,6 +152,8 @@ Interruptores para las preferencias de notificaciones:
 
 **Horas de silencio:** actívalas para retener las notificaciones no urgentes por la noche (por defecto 22:00–08:00, en tu zona horaria). Llegan al terminar la franja; las alertas de seguridad siempre llegan al instante.
 
+**Modo ausente:** ¿De vacaciones o enfermo? Elige 7, 14 o 30 días para pausar los recordatorios de registro, los avisos de huecos, el resumen del mes y la lista de cierre de mes hasta esa fecha. Las alertas de seguridad, facturas y cuentas compartidas siguen llegando. Toca **Reanudar ahora** para terminar antes.
+
 ### Bot de Telegram
 
 Vincula tu cuenta de Telegram para recibir notificaciones y gestionar gastos a traves del bot de Telegram. Consulta [Bot de Telegram](./22-telegram-bot.md) para mas detalles.

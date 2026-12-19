@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { api } from '@/services/api';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
+import { toDateInputValue } from '@/utils/dateInput';
 
 /**
  * The notification settings body: twelve per-user push preferences, plus a
@@ -68,6 +69,7 @@ export function NotificationsSettings() {
   const [quietEnabled, setQuietEnabled] = useState(false);
   const [quietStart, setQuietStart] = useState(1320);
   const [quietEnd, setQuietEnd] = useState(480);
+  const [pausedUntil, setPausedUntil] = useState<string | null>(null);
   const [notifLoading, setNotifLoading] = useState(true);
 
   const loadNotificationPreferences = useCallback(async () => {
@@ -93,6 +95,7 @@ export function NotificationsSettings() {
       setQuietEnabled(prefs.quietHoursEnabled ?? false);
       setQuietStart(prefs.quietHoursStart ?? 1320);
       setQuietEnd(prefs.quietHoursEnd ?? 480);
+      setPausedUntil(prefs.nudgesPausedUntil ?? null);
     } catch (e) {
       console.error('Failed to load notification preferences:', e);
     } finally {
@@ -242,6 +245,23 @@ export function NotificationsSettings() {
       await api.updateNotificationPreferences(which === 'start' ? { quietHoursStart: next } : { quietHoursEnd: next });
     } catch (e) {
       (which === 'start' ? setQuietStart : setQuietEnd)(prev);
+      showAlert(t('common.error'), e instanceof Error ? e.message : t('errors.unknown'));
+    }
+  };
+
+  const setPause = async (days: number | null) => {
+    const prev = pausedUntil;
+    let next: string | null = null;
+    if (days !== null) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      next = toDateInputValue(d);
+    }
+    setPausedUntil(next);
+    try {
+      await api.updateNotificationPreferences({ nudgesPausedUntil: next });
+    } catch (e) {
+      setPausedUntil(prev);
       showAlert(t('common.error'), e instanceof Error ? e.message : t('errors.unknown'));
     }
   };
@@ -538,6 +558,32 @@ export function NotificationsSettings() {
               trackColor={{ false: theme.colors.border, true: theme.colors.primary }}
               disabled={notifLoading}
             />
+          </View>
+
+          <View style={styles.divider} />
+
+          <View style={styles.fieldRow}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.fieldLabel}>{t('notifications.awayMode')}</Text>
+              <Text style={styles.fieldDesc}>
+                {pausedUntil
+                  ? t('notifications.awayModeActive', { date: pausedUntil })
+                  : t('notifications.awayModeDesc')}
+              </Text>
+            </View>
+          </View>
+          <View style={styles.fieldRow}>
+            {pausedUntil ? (
+              <TouchableOpacity accessibilityRole="button" disabled={notifLoading} onPress={() => setPause(null)} style={{ padding: 10 }}>
+                <Text style={styles.fieldLabel}>{t('notifications.awayModeResume')}</Text>
+              </TouchableOpacity>
+            ) : (
+              [7, 14, 30].map((days) => (
+                <TouchableOpacity key={days} accessibilityRole="button" disabled={notifLoading} onPress={() => setPause(days)} style={{ padding: 10 }}>
+                  <Text style={styles.fieldLabel}>{t('notifications.awayModeDays', { count: days })}</Text>
+                </TouchableOpacity>
+              ))
+            )}
           </View>
 
           <View style={styles.divider} />

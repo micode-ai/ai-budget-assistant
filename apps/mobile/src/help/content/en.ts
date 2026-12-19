@@ -2363,6 +2363,8 @@ Toggle switches for notification preferences:
 
 **Quiet hours:** switch on to hold non-urgent notifications overnight (default 22:00–08:00, in your time zone). They arrive when the window ends; security alerts always arrive immediately.
 
+**Away mode:** going on holiday or ill? Pick 7, 14 or 30 days to pause logging reminders, tracking-gap warnings, month-in-review and month-end checklist pushes until that date. Security, bill and shared-account alerts still arrive. Tap **Resume now** to end it early.
+
 ### Telegram Bot
 
 Link your Telegram account to receive notifications and manage expenses via the Telegram bot. See Telegram Bot for details.

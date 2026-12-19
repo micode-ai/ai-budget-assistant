@@ -165,6 +165,8 @@ Chaves para as preferências de notificação:
 
 **Horário silencioso:** ative para reter as notificações não urgentes durante a noite (padrão 22:00–08:00, no seu fuso horário). Elas chegam quando a janela termina; os alertas de segurança sempre chegam na hora.
 
+**Modo ausente:** de férias ou doente? Escolha 7, 14 ou 30 dias para pausar os lembretes de registro, os avisos de lacunas, o resumo do mês e a lista de fechamento do mês até essa data. Os alertas de segurança, contas e contas compartilhadas continuam chegando. Toque em **Retomar agora** para terminar antes.
+
 ### Bot do Telegram
 
 Vincule sua conta do Telegram para receber notificações e gerenciar despesas pelo bot do Telegram. Veja [Bot do Telegram](./22-telegram-bot.md) para mais detalhes.

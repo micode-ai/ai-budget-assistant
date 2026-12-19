@@ -563,6 +563,7 @@ Newest last within each section.
 - 2026-12-18 · [ABA-985](https://github.com/micode-ai/ai-budget-assistant/issues/1026) — chat answer thumbs with a reason: no text stored, online-only, never counts toward the AI limit, hidden at encryptionTier >= 2; page [chat-answer-feedback](features/chat-answer-feedback.md)
 - 2026-12-18 · [ABA-986](https://github.com/micode-ai/ai-budget-assistant/issues/1027) — a receipt line shows shelf and paid price; OCR reads the per-line discount (positional, guarded), the receipt discount includes line ones, and every netting consumer had been subtracting them twice; R13 lifted · features/receipt-line-discounts (new), receipt-category-split, child-costs, expense-detail-editing, personal-inflation-index
 - 2026-12-19 · [ABA-987](https://github.com/micode-ai/ai-budget-assistant/issues/1028) — a user reported "no categories to assign": All… sat off-screen past chips ending flush with the edge; moved first, and a frozen picker row whose ids die is now topped up · features/category-picker.md
+- 2026-12-20 · [ABA-988](https://github.com/micode-ai/ai-budget-assistant/issues/1029) — away mode: `User.nudgesPausedUntil` silences tracking-gap/activation/wrapped/close-out pushes centrally in `NotificationsService` (dropped, not held); presets in NotificationsSettings — `features/away-mode.md`.
 
 ## Queries
 

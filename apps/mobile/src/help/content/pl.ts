@@ -2339,6 +2339,8 @@ Przelaczniki dla preferencji powiadomien:
 
 **Godziny ciszy:** włącz, aby wstrzymać niepilne powiadomienia na noc (domyślnie 22:00–08:00, w Twojej strefie czasowej). Dotrą po zakończeniu okna; alerty bezpieczeństwa zawsze przychodzą od razu.
 
+**Tryb nieobecności:** urlop albo choroba? Wybierz 7, 14 lub 30 dni, aby do tej daty wstrzymać przypomnienia o wydatkach, ostrzeżenia o przerwie, podsumowanie miesiąca i listę zamknięcia miesiąca. Alerty bezpieczeństwa, rachunków i kont wspólnych nadal przychodzą. Dotknij **Wznów teraz**, aby zakończyć wcześniej.
+
 ### Bot Telegram
 
 Polacz swoje konto Telegram, aby otrzymywac powiadomienia i zarzadzac wydatkami za pomoca bota Telegram. Zobacz Bot Telegram, aby uzyskac szczegoly.

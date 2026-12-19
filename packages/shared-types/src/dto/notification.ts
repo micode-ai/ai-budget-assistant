@@ -25,6 +25,8 @@ export interface UpdateNotificationPreferencesDto {
   /** Minutes from local midnight (0-1439). */
   quietHoursStart?: number;
   quietHoursEnd?: number;
+  /** Away mode: `YYYY-MM-DD` to pause logging nudges through that day (UTC), `null` to resume. */
+  nudgesPausedUntil?: string | null;
 }
 
 export interface NotificationPreferencesResponse {
@@ -48,4 +50,6 @@ export interface NotificationPreferencesResponse {
   quietHoursEnabled: boolean;
   quietHoursStart: number;
   quietHoursEnd: number;
+  /** `YYYY-MM-DD` while away mode is active, else null. */
+  nudgesPausedUntil: string | null;
 }

@@ -192,6 +192,7 @@ the section you came for — it states what must not break and why. A missing se
 - [store-rating-prompt](features/store-rating-prompt.md) — the Play rating request, its two
   throttles, and why it is marked before it fires
 - [notification-quiet-hours](features/notification-quiet-hours.md) — hold non-urgent pushes overnight
+- [away-mode](features/away-mode.md) — pause logging nudges for a holiday or illness
 - [debt-reminders](features/debt-reminders.md) — the daily due-soon / overdue push for lent and borrowed money
 - [installment-plans](features/installment-plans.md) — instalment / BNPL schedules, paid-per-payment expense booking, reminders
 - [gamification](features/gamification.md) — achievements, the tracking streak, the every-third-day lapse reminder

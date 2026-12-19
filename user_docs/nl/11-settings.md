@@ -165,6 +165,8 @@ Schakelaars voor meldingsvoorkeuren:
 
 **Stille uren:** schakel in om niet-urgente meldingen 's nachts vast te houden (standaard 22:00–08:00, in jouw tijdzone). Ze komen binnen na afloop van het venster; beveiligingsmeldingen komen altijd direct.
 
+**Afwezigheidsmodus:** op vakantie of ziek? Kies 7, 14 of 30 dagen om herinneringen om uitgaven te noteren, waarschuwingen voor gaten, het maandoverzicht en de maandafsluitchecklist tot die datum te pauzeren. Beveiligings-, rekening- en gedeelde-accountmeldingen blijven komen. Tik op **Nu hervatten** om eerder te stoppen.
+
 ### Telegram-bot
 
 Koppel je Telegram-account om meldingen te ontvangen en uitgaven te beheren via de Telegram-bot. Zie [Telegram-bot](./22-telegram-bot.md) voor details.

@@ -3,6 +3,7 @@ import { PrismaService } from '../../database/prisma.service';
 import { GroupOwnershipService } from '../groups/group-ownership.service';
 import type { SettleMethod } from '@budget/shared-types';
 import { AcquisitionDto } from '../auth/dto';
+import { isNudgePaused, parsePauseDate } from '../notifications/nudge-pause.util';
 
 interface CreateUserData {
   email: string;
@@ -225,9 +226,12 @@ export class UsersService {
         quietHoursEnabled: true,
         quietHoursStart: true,
         quietHoursEnd: true,
+        nudgesPausedUntil: true,
       },
     });
+    const pausedUntil = user?.nudgesPausedUntil && isNudgePaused(user.nudgesPausedUntil) ? user.nudgesPausedUntil : null;
     return {
+      nudgesPausedUntil: pausedUntil ? pausedUntil.toISOString().slice(0, 10) : null,
       budgetAlerts: user?.notifyBudgetAlerts ?? true,
       sharedAccountActivity: user?.notifySharedActivity ?? true,
       debtReminders: user?.notifyDebtReminders ?? true,
@@ -253,9 +257,19 @@ export class UsersService {
 
   async updateNotificationPreferences(
     userId: string,
-    prefs: { budgetAlerts?: boolean; sharedAccountActivity?: boolean; debtReminders?: boolean; recurringExpenses?: boolean; subscriptionRenewals?: boolean; anomalyAlerts?: boolean; trackingGap?: boolean; purchaseRequests?: boolean; tripSettleUp?: boolean; shoppingReminders?: boolean; shoppingDeals?: boolean; inflationShield?: boolean; monthlyWrapped?: boolean; monthEndCloseout?: boolean; groupActivity?: boolean; groupReminders?: boolean; leafletPromos?: boolean; quietHoursEnabled?: boolean; quietHoursStart?: number; quietHoursEnd?: number },
+    prefs: { budgetAlerts?: boolean; sharedAccountActivity?: boolean; debtReminders?: boolean; recurringExpenses?: boolean; subscriptionRenewals?: boolean; anomalyAlerts?: boolean; trackingGap?: boolean; purchaseRequests?: boolean; tripSettleUp?: boolean; shoppingReminders?: boolean; shoppingDeals?: boolean; inflationShield?: boolean; monthlyWrapped?: boolean; monthEndCloseout?: boolean; groupActivity?: boolean; groupReminders?: boolean; leafletPromos?: boolean; quietHoursEnabled?: boolean; quietHoursStart?: number; quietHoursEnd?: number; nudgesPausedUntil?: string | null },
   ) {
-    const data: Record<string, boolean | number> = {};
+    const data: Record<string, boolean | number | Date | null> = {};
+    if (prefs.nudgesPausedUntil !== undefined) {
+      if (prefs.nudgesPausedUntil === null) data.nudgesPausedUntil = null;
+      else {
+        try {
+          data.nudgesPausedUntil = parsePauseDate(String(prefs.nudgesPausedUntil));
+        } catch (e) {
+          throw new BadRequestException((e as Error).message);
+        }
+      }
+    }
     for (const k of ['quietHoursStart', 'quietHoursEnd'] as const) {
       if (prefs[k] !== undefined && !isValidMinuteOfDay(prefs[k])) {
         throw new BadRequestException(`${k} must be an integer between 0 and 1439`);

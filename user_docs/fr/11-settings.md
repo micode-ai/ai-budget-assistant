@@ -152,6 +152,8 @@ Interrupteurs a bascule pour les preferences de notifications :
 
 **Heures calmes :** activez-les pour retenir les notifications non urgentes la nuit (par défaut 22:00–08:00, dans votre fuseau horaire). Elles arrivent à la fin de la plage ; les alertes de sécurité arrivent toujours immédiatement.
 
+**Mode absence :** en vacances ou malade ? Choisissez 7, 14 ou 30 jours pour suspendre les rappels de saisie, les alertes d'inactivité, le bilan du mois et la liste de fin de mois jusqu'à cette date. Les alertes de sécurité, de factures et de comptes partagés continuent d'arriver. Touchez **Reprendre maintenant** pour terminer plus tôt.
+
 ### Bot Telegram
 
 Liez votre compte Telegram pour recevoir des notifications et gerer vos depenses via le bot Telegram. Voir [Bot Telegram](./22-telegram-bot.md) pour plus de details.

@@ -182,6 +182,8 @@ model User {
   // Minutes from local midnight (0-1439) in `timezone`.
   quietHoursStart            Int                   @default(1320) @map("quiet_hours_start")
   quietHoursEnd              Int                   @default(480) @map("quiet_hours_end")
+  // Away mode: logging nudges (tracking gap, activation, wrapped, close-out) are silenced until the end of this UTC day.
+  nudgesPausedUntil          DateTime?             @map("nudges_paused_until")
   heldPushes                 HeldPush[]
   voiceDigestEnabled         Boolean               @default(false) @map("voice_digest_enabled")
   voiceDigestDay             Int                   @default(1) @map("voice_digest_day")

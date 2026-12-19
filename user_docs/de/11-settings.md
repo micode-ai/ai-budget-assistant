@@ -152,6 +152,8 @@ Umschaltflachen fur Benachrichtigungspraferenzen:
 
 **Ruhezeiten:** Aktiviere sie, um nicht dringende Benachrichtigungen über Nacht zurückzuhalten (Standard 22:00–08:00, in deiner Zeitzone). Sie kommen nach Ende des Zeitfensters; Sicherheitswarnungen immer sofort.
 
+**Abwesenheitsmodus:** Urlaub oder krank? Wähle 7, 14 oder 30 Tage, um Erfassungs-Erinnerungen, Lückenwarnungen, Monatsrückblick und Monatsabschluss-Checkliste bis zu diesem Datum zu pausieren. Sicherheits-, Rechnungs- und Konto-Benachrichtigungen kommen weiter an. Mit **Jetzt fortsetzen** beendest du die Pause früher.
+
 ### Telegram-Bot
 
 Verknupfe dein Telegram-Konto, um Benachrichtigungen zu erhalten und Ausgaben uber den Telegram-Bot zu verwalten. Siehe [Telegram-Bot](./22-telegram-bot.md) fur Details.

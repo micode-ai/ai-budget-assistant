@@ -45,6 +45,8 @@ export class TrackingGapReminderCron {
             notifyTrackingGap: true,
             pushToken: { not: null },
             isActive: true,
+            // Away mode: a paused user is never nudged (sendToUser also guards).
+            OR: [{ nudgesPausedUntil: null }, { nudgesPausedUntil: { lte: now } }],
           },
           select: {
             id: true,

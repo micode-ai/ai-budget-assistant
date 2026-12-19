@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import type { NotificationType } from '@budget/shared-types';
 import { isInQuietHours, quietHoursReleaseAt } from './quiet-hours.util';
+import { shouldSuppressNudge } from './nudge-pause.util';
 
 /** Untyped (security/system) pushes are never held either; see holdIfQuiet. */
 const QUIET_HOURS_EXEMPT: ReadonlySet<string> = new Set(['voice_digest_disabled']);
@@ -88,10 +89,13 @@ export class NotificationsService {
         quietHoursEnabled: true,
         quietHoursStart: true,
         quietHoursEnd: true,
+        nudgesPausedUntil: true,
       },
     });
 
     if (!user?.pushToken) return false;
+    // Away mode: dropped, not held — a held nudge would land as a burst when the pause ends.
+    if (shouldSuppressNudge(user, notificationType)) return false;
 
     if (notificationType === 'budget_alert' && !user.notifyBudgetAlerts) return false;
     if (notificationType === 'spending_anomaly' && !user.notifyAnomalyAlerts) return false;
@@ -172,12 +176,14 @@ export class NotificationsService {
         quietHoursEnabled: true,
         quietHoursStart: true,
         quietHoursEnd: true,
+        nudgesPausedUntil: true,
       },
     });
 
     type UserWithToken = typeof users[number];
     let eligible = users.filter((u: UserWithToken) => {
       if (!u.pushToken || !this.isValidExpoPushToken(u.pushToken)) return false;
+      if (shouldSuppressNudge(u, notificationType)) return false;
       if (notificationType === 'budget_alert' && !u.notifyBudgetAlerts) return false;
       if (notificationType === 'spending_anomaly' && !u.notifyAnomalyAlerts) return false;
       if (notificationType === 'shared_expense' && !u.notifySharedActivity) return false;
@@ -306,6 +312,7 @@ export class NotificationsService {
             notifyTripSettleUp: true,
             notifyShoppingReminders: true,
             notifyShoppingDeals: true,
+            nudgesPausedUntil: true,
           },
         },
       },
@@ -320,7 +327,7 @@ export class NotificationsService {
 
         const token = row.user?.pushToken;
         // The preference may have been switched off while the push was waiting.
-        if (!token || !this.isValidExpoPushToken(token) || this.isTypeDisabled(row.user, row.type)) continue;
+        if (!token || !this.isValidExpoPushToken(token) || this.isTypeDisabled(row.user, row.type) || shouldSuppressNudge(row.user, row.type)) continue;
 
         const tickets = await this.sendPushNotifications([
           { to: token, title: row.title, body: row.body, data: (row.data as Record<string, unknown>) ?? undefined, sound: 'default' },
