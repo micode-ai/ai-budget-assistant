@@ -8,6 +8,18 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.57.1 - 2026-12-19
+
+**Fixes**
+
+- Category picker: **All…** is now the first chip in the row, so the full category list is always
+  one tap away; before, it could sit off-screen at the end of the row and look as if categories
+  were missing (ABA-987).
+- Category picker: the row of frequent categories no longer empties after a sync replaces category
+  ids while a form is open (ABA-987).
+
+---
+
 ## 1.57.0 - 2026-12-18
 
 **Read your receipts and your money more easily**
