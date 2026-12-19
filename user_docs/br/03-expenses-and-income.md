@@ -60,7 +60,7 @@ Toque no círculo de uma despesa para marcá-la como conferida com o seu banco. 
 6. Toque na **Data** — ela vem preenchida com o dia de hoje; toque nela para registrar a despesa em um dia anterior
 7. Selecione uma **Categoria** nos botões:
    - Alimentação e restaurantes, Mercado, Transporte, Compras, Entretenimento, Saúde e academia, Contas e serviços, Educação, Viagens, Café e bebidas, Assinaturas, Roupas, Cuidados pessoais
-   - Toque em **Todas…** para abrir a lista completa com busca e **Nova categoria**
+   - Toque em **Todas…** (no começo da linha) para abrir a lista completa com busca e **Nova categoria**
 8. Pesquise e selecione **Tags** (por exemplo, #chá, #cerveja, #mercado) — opcional
 9. Selecione **Adicionar ao projeto** (por exemplo, “Férias”) — opcional
 10. Toque em **Dividir despesa** para dividir a despesa entre várias categorias — opcional

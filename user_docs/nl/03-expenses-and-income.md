@@ -60,7 +60,7 @@ Tik op het rondje bij een uitgave om die af te vinken als afgestemd met je bank.
 6. Tik op de **Datum** — deze is vooraf ingevuld met vandaag; tik erop om de uitgave op een eerdere dag te boeken
 7. Selecteer een **Categorie** uit de chips:
    - Eten & Uit eten, Boodschappen, Vervoer, Winkelen, Entertainment, Gezondheid & Fitness, Rekeningen & Nutsvoorzieningen, Onderwijs, Reizen, Koffie & Drankjes, Abonnementen, Kleding, Persoonlijke verzorging
-   - Tik op **Alle…** voor de volledige lijst met zoeken en **Nieuwe categorie**
+   - Tik op **Alle…** (vooraan in de rij) voor de volledige lijst met zoeken en **Nieuwe categorie**
 8. Zoek en selecteer **Tags** (bijv. #thee, #bier, #supermarkt) — optioneel
 9. Selecteer **Aan project toevoegen** (bijv. "Vakantie") — optioneel
 10. Tik op **Uitgave splitsen** om de uitgave over meerdere categorieën te verdelen — optioneel

@@ -95,6 +95,28 @@ export function withSelectedCategory(
   return out;
 }
 
+/**
+ * Repairs a frozen row whose ids stopped being live: keeps the survivors in
+ * their order and APPENDS ids from a fresh ranking until the row is full.
+ * Without it a row frozen on ids the store later replaced (a sync folding a
+ * device-id twin into the server's row, a seed tombstoned on the first pull)
+ * shrank to nothing and the form offered no category but "All…". Appending
+ * never moves a chip already there (ABA-969).
+ */
+export function topUpRow(
+  row: readonly string[],
+  liveIds: ReadonlySet<string>,
+  fresh: readonly string[],
+  limit: number = FREQUENT_ROW_SIZE,
+): string[] {
+  const out = row.filter((id) => liveIds.has(id));
+  for (const id of fresh) {
+    if (out.length >= limit) break;
+    if (liveIds.has(id) && !out.includes(id)) out.push(id);
+  }
+  return out;
+}
+
 /** Case- and diacritics-insensitive form used by the picker search. */
 export function normalizeForSearch(s: string): string {
   return s

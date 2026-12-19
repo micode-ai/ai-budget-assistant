@@ -439,7 +439,7 @@ Dotknij kółka przy wydatku, aby oznaczyć go jako zgodny z bankiem. Pasek nad 
 6. Dotknij **Daty** — jest wypełniona dzisiejszą datą; dotknij jej, aby zapisać wydatek z wcześniejszego dnia
 7. Wybierz **Kategorie** z dostepnych elementow:
    - Jedzenie i restauracje, Artykuly spozywcze, Transport, Zakupy, Rozrywka, Zdrowie i fitness, Rachunki i media, Edukacja, Podroze, Kawa i napoje, Subskrypcje, Odziez, Higiena osobista
-   - Dotknij **Wszystkie…**, aby otworzyć pełną listę z wyszukiwarką i przyciskiem **Nowa kategoria**
+   - Dotknij **Wszystkie…** (na początku rzędu), aby otworzyć pełną listę z wyszukiwarką i przyciskiem **Nowa kategoria**
 8. Wyszukaj i wybierz **Tagi** (np. #herbata, #piwo, #supermarket) — opcjonalnie
 9. Wybierz **Dodaj do projektu** (np. "Wakacje") — opcjonalnie
 10. Dotknij **Podziel wydatek**, aby rozdzielic wydatek miedzy wiele kategorii — opcjonalnie

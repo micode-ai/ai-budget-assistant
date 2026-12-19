@@ -60,7 +60,7 @@ Tippe auf den Kreis bei einer Ausgabe, um sie als mit der Bank abgeglichen abzuh
 6. Tippe auf das **Datum** — es ist mit dem heutigen Tag vorbelegt; tippe darauf, um die Ausgabe auf einen früheren Tag zu buchen
 7. Wahle eine **Kategorie** aus den Chips:
    - Essen & Restaurants, Lebensmittel, Transport, Einkaufen, Unterhaltung, Gesundheit & Fitness, Rechnungen & Nebenkosten, Bildung, Reisen, Kaffee & Getranke, Abonnements, Kleidung, Korperpflege
-   - Tippe auf **Alle…** für die vollständige Liste mit Suche und **Neue Kategorie**
+   - Tippe auf **Alle…** (ganz vorn in der Reihe) für die vollständige Liste mit Suche und **Neue Kategorie**
 8. Suche und wahle **Tags** (z.B. #tee, #bier, #supermarkt) — optional
 9. Wahle **Zum Projekt hinzufugen** (z.B. "Urlaub") — optional
 10. Tippe auf **Ausgabe aufteilen**, um die Ausgabe auf mehrere Kategorien aufzuteilen — optional

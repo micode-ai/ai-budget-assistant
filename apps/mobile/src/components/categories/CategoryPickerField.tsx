@@ -12,7 +12,11 @@ import { CategoryIcon } from '@/components/CategoryIcon';
 import { CreateCategoryModal } from '@/components/CreateCategoryModal';
 import { isDesktopWeb } from '@/components/webLayout.constants';
 import { getCategoryDisplayName } from '@/utils/categoryDisplayName';
-import { pickFrequentCategoryIds, withSelectedCategory } from '@/features/categories/frequentCategories';
+import {
+  pickFrequentCategoryIds,
+  topUpRow,
+  withSelectedCategory,
+} from '@/features/categories/frequentCategories';
 import { CategoryPickerSheet } from './CategoryPickerSheet';
 
 interface Props {
@@ -66,13 +70,21 @@ export function CategoryPickerField({
   // has a parent", ReactClippingViewManager.addView) — every save into a
   // young category whose rank the new row changed.
   const history = type === 'expense' ? transactions : incomes;
-  const frozenRow = useRef<string[] | null>(null);
-  const ranked = useMemo(
-    () => frozenRow.current ?? pickFrequentCategoryIds(ofType, history, ''),
-    [ofType, history],
-  );
-  if (frozenRow.current === null && ofType.length > 0) frozenRow.current = ranked;
+  // A frozen id can stop being live: the first pull of a session folds a
+  // device-id twin into the server's row and tombstones seeds, so every id the
+  // row froze on can be replaced under it. Dropping them without refilling left
+  // an empty row — the form offered no category at all, only "All…". The dead
+  // ids go and fresh ones are APPENDED; a surviving chip never moves.
   const liveIds = useMemo(() => new Set(ofType.map((c) => c.id)), [ofType]);
+  const frozenRow = useRef<string[] | null>(null);
+  const ranked = useMemo(() => {
+    const frozen = frozenRow.current;
+    if (frozen && frozen.every((id) => liveIds.has(id))) return frozen;
+    const fresh = pickFrequentCategoryIds(ofType, history, '');
+    const next = frozen ? topUpRow(frozen, liveIds, fresh) : fresh;
+    if (ofType.length > 0) frozenRow.current = next;
+    return next;
+  }, [ofType, history, liveIds]);
   const ids = useMemo(
     () => withSelectedCategory(ranked, liveIds, value),
     [ranked, liveIds, value],
@@ -84,6 +96,20 @@ export function CategoryPickerField({
 
   const row = (
     <>
+      {/* "All…" comes FIRST: at the end it sat past the right edge of the
+          horizontal row, and when the visible chips happened to end flush with
+          the edge nothing hinted at more — users read two chips as the whole
+          category list and reported categories missing. */}
+      <TouchableOpacity
+        style={[styles.chip, styles.allChip]}
+        onPress={() => setShowAll(true)}
+        accessibilityRole="button"
+      >
+        <Ionicons name="apps-outline" size={16} color={theme.colors.primary} />
+        <Text style={[styles.chipText, { color: theme.colors.primary }]} numberOfLines={1}>
+          {t('categoryPicker.all')}
+        </Text>
+      </TouchableOpacity>
       {chips.map((cat) => {
         const selected = cat.id === value;
         const color = cat.color || theme.colors.primary;
@@ -111,16 +137,6 @@ export function CategoryPickerField({
           </TouchableOpacity>
         );
       })}
-      <TouchableOpacity
-        style={[styles.chip, styles.allChip]}
-        onPress={() => setShowAll(true)}
-        accessibilityRole="button"
-      >
-        <Ionicons name="apps-outline" size={16} color={theme.colors.primary} />
-        <Text style={[styles.chipText, { color: theme.colors.primary }]} numberOfLines={1}>
-          {t('categoryPicker.all')}
-        </Text>
-      </TouchableOpacity>
     </>
   );
 

@@ -1,6 +1,7 @@
 import {
   pickFrequentCategoryIds,
   withSelectedCategory,
+  topUpRow,
   filterCategoryTree,
   normalizeForSearch,
 } from '../frequentCategories';
@@ -106,5 +107,23 @@ describe('filterCategoryTree', () => {
 describe('normalizeForSearch', () => {
   it('strips accents and case', () => {
     expect(normalizeForSearch('  Żółć É ')).toBe('zołc e');
+  });
+});
+
+describe('topUpRow (a frozen row whose ids the store replaced)', () => {
+  it('refills a row whose every id died, instead of leaving it empty', () => {
+    const live = new Set(['srv-a', 'srv-b', 'srv-c']);
+    expect(topUpRow(['default-exp-a', 'default-exp-b'], live, ['srv-a', 'srv-b', 'srv-c']))
+      .toEqual(['srv-a', 'srv-b', 'srv-c']);
+  });
+
+  it('keeps survivors in place and only appends', () => {
+    const live = new Set(['b', 'c', 'd', 'x']);
+    expect(topUpRow(['a', 'b', 'c'], live, ['x', 'b', 'd'])).toEqual(['b', 'c', 'x', 'd']);
+  });
+
+  it('respects the limit and skips dead fresh ids', () => {
+    const live = new Set(['a', 'b', 'c']);
+    expect(topUpRow(['a'], live, ['z', 'b', 'c'], 2)).toEqual(['a', 'b']);
   });
 });

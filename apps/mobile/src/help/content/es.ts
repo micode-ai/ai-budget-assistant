@@ -439,7 +439,7 @@ Toca el círculo de un gasto para marcarlo como conciliado con tu banco. La barr
 6. Toca la **Fecha** — viene rellenada con la de hoy; tócala para registrar el gasto en un día anterior
 7. Selecciona una **Categoria** de las fichas:
    - Comida y Restaurantes, Supermercado, Transporte, Compras, Entretenimiento, Salud y Fitness, Facturas y Servicios, Educacion, Viajes, Cafe y Bebidas, Suscripciones, Ropa, Cuidado personal
-   - Toca **Todas…** para abrir la lista completa con búsqueda y **Nueva categoría**
+   - Toca **Todas…** (al principio de la fila) para abrir la lista completa con búsqueda y **Nueva categoría**
 8. Busca y selecciona **Etiquetas** (por ejemplo, #te, #cerveza, #supermercado) — opcional
 9. Selecciona **Agregar a proyecto** (por ejemplo, "Vacaciones") — opcional
 10. Toca **Dividir gasto** para dividir el gasto entre multiples categorias — opcional
