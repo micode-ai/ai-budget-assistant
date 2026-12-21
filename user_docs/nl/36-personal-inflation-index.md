@@ -32,6 +32,15 @@ Tik op een product om te zien:
 - Een tabel met de laatste prijs in elke winkel waar je dat product hebt gekocht, gesorteerd van goedkoopst naar duurste
 - Een optie om het product te hernoemen (zie hieronder)
 
+## Prijs per kg of liter
+
+Als de bonregel een verpakkingsgrootte vermeldt (bijvoorbeeld 500g of 1L), toont de app naast de betaalde prijs ook de prijs per kg of liter. De prijscontrole van de bon doet hetzelfde.
+
+- Tik boven de grafiek op **Per kg** of **Per liter** om op eenheidsprijs te vergelijken (beschikbaar als bij elke aankoop de grootte bekend is).
+- **Andere verpakkingsgroottes** toont hetzelfde product in andere maten, goedkoopste per kg of liter eerst, zodat je ziet of de grote verpakking echt voordeliger was.
+
+De grootte wordt uit de tekst van de bon gelezen. Is die onduidelijk, dan wordt geen eenheidsprijs getoond; kijk altijd even op de bon.
+
 ## Prijsgeschiedenis van een product opzoeken
 
 Het tabblad Analyses toont alleen de producten met de grootste prijswijzigingen. Om de

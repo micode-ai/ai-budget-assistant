@@ -1,4 +1,5 @@
 import type { ReceiptCheckFinding } from '@budget/shared-types';
+import { resolvePackMeasure, toPerUnit, type PackMeasure } from './unit-price.util';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -6,6 +7,24 @@ export interface ReceiptCheckLine {
   canonicalName: string;
   unitPrice: number;
   quantity: number;
+  /** Pack size of one priced unit, when readable; only feeds the per-kg/litre figures. */
+  measure?: PackMeasure | null;
+}
+
+/** A stored or scanned line as the check's input. Both passes build lines here. */
+export function toReceiptCheckLine(item: {
+  canonicalName: string;
+  description?: string | null;
+  quantity?: number | string | null;
+  unitPrice?: number | string | null;
+  totalPrice?: number | string | null;
+}): ReceiptCheckLine {
+  return {
+    canonicalName: item.canonicalName,
+    quantity: Number(item.quantity) > 0 ? Number(item.quantity) : 1,
+    unitPrice: perUnitPrice(item),
+    measure: resolvePackMeasure(item),
+  };
 }
 
 export interface ReceiptCheckPoint {
@@ -110,14 +129,22 @@ export function median(values: number[]): number {
  * product can produce at most one finding.
  */
 export function groupReceiptLines(lines: ReceiptCheckLine[]): ReceiptCheckLine[] {
-  const groups = new Map<string, { canonicalName: string; quantity: number; total: number }>();
+  const groups = new Map<
+    string,
+    { canonicalName: string; quantity: number; total: number; measure: PackMeasure | null }
+  >();
 
   for (const line of lines) {
     const name = line.canonicalName?.trim();
     if (!name) continue;
     const quantity = line.quantity > 0 ? line.quantity : 1;
     const key = normalizeName(name);
-    const group = groups.get(key) ?? { canonicalName: name, quantity: 0, total: 0 };
+    const measure = line.measure ?? null;
+    const group = groups.get(key) ?? { canonicalName: name, quantity: 0, total: 0, measure };
+    // One finding covers all lines of a name: keep a size only when they agree.
+    if (group.measure?.amount !== measure?.amount || group.measure?.unit !== measure?.unit) {
+      group.measure = null;
+    }
     group.quantity += quantity;
     group.total += line.unitPrice * quantity;
     groups.set(key, group);
@@ -127,6 +154,7 @@ export function groupReceiptLines(lines: ReceiptCheckLine[]): ReceiptCheckLine[]
     canonicalName: g.canonicalName,
     quantity: g.quantity,
     unitPrice: g.total / g.quantity,
+    measure: g.measure,
   }));
 }
 
@@ -208,6 +236,9 @@ export function checkReceiptPrices(input: {
     const overpaidAmount = (line.unitPrice - baseline) * line.quantity;
     if (overpaidAmount < cfg.minAmount) continue;
 
+    const paid = toPerUnit(line.unitPrice, line.measure ?? null);
+    const usual = toPerUnit(baseline, line.measure ?? null);
+
     findings.push({
       canonicalName: line.canonicalName,
       merchant: input.merchant,
@@ -217,6 +248,7 @@ export function checkReceiptPrices(input: {
       quantity: line.quantity,
       changePct: round1(changePct),
       overpaidAmount: round2(overpaidAmount),
+      ...(paid && usual ? { perUnit: { unit: paid.unit, paid: paid.price, baseline: usual.price } } : {}),
       source,
       confidence: pointCount >= 3 ? 'high' : 'low',
     });

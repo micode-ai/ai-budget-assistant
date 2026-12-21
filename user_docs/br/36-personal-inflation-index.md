@@ -32,6 +32,15 @@ Toque em qualquer produto para ver:
 - Uma tabela com o preço mais recente em cada loja onde você comprou esse produto, do mais barato para o mais caro
 - Uma opção para renomear o produto (veja abaixo)
 
+## Preço por kg ou litro
+
+Quando a linha da nota informa o tamanho da embalagem (por exemplo 500g ou 1L), o app também mostra o preço por kg ou litro ao lado do preço pago. A conferência de preços da nota faz o mesmo.
+
+- Toque em **Por kg** ou **Por litro** acima do gráfico para comparar pelo preço unitário (disponível quando todas as compras têm tamanho conhecido).
+- **Outros tamanhos de embalagem** mostra o mesmo produto em outros formatos, do mais barato por kg ou litro ao mais caro, para ver se a embalagem maior compensou.
+
+O tamanho é lido do texto da nota. Se não estiver claro, o preço unitário não aparece, e sempre vale conferir a nota.
+
 ## Buscando o histórico de preços de um produto
 
 A aba Análises só lista os produtos que mais variaram — aqueles cujo preço mais mudou.

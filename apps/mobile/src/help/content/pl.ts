@@ -4896,6 +4896,15 @@ Stuknij w dowolny produkt, aby zobaczyć:
 - Tabelę z najnowszą ceną w każdym sklepie, w którym kupowałeś ten produkt, posortowaną od najtańszej
 - Opcję zmiany nazwy produktu (patrz niżej)
 
+## Cena za kg lub litr
+
+Gdy pozycja na paragonie podaje wielkość opakowania (np. 500g lub 1L), aplikacja obok zapłaconej ceny pokazuje też cenę za kg lub litr. Tak samo działa sprawdzanie cen na paragonie.
+
+- Dotknij **Za kg** lub **Za litr** nad wykresem, aby porównać ceny jednostkowe (dostępne, gdy każdy zakup ma znaną wielkość).
+- **Inne wielkości opakowań** pokazują ten sam produkt w innych rozmiarach, od najtańszego za kg lub litr, więc widać, czy większe opakowanie naprawdę się opłacało.
+
+Wielkość jest odczytywana z tekstu paragonu. Gdy nie jest jasna, cena jednostkowa się nie pojawia, a paragon zawsze warto sprawdzić.
+
 ## Wyszukiwanie historii cen produktu
 
 Karta Analityka pokazuje tylko produkty z największymi zmianami cen. Aby sprawdzić historię

@@ -572,6 +572,7 @@ Newest last within each section.
 - 2026-12-21 · [ABA-995](https://github.com/micode-ai/ai-budget-assistant/issues/1038) — annual-plan hint on monthly subscriptions, device-side (MMKV, no migration); page `features/subscription-manager.md`.
 - 2026-12-21 · [ABA-996](https://github.com/micode-ai/ai-budget-assistant/issues/1039) — a cancelled state already existed (`isActive=false`); added `cancelledAt` and a one-currency savings tally — `features/subscription-manager.md`.
 - 2026-12-21 · [ABA-997](https://github.com/micode-ai/ai-budget-assistant/issues/1040) — share one transaction as text with privacy toggles, phone + desktop — `features/share-transaction.md`.
+- 2026-12-21 · [ABA-998](https://github.com/micode-ai/ai-budget-assistant/issues/1041) — price per kg/litre is derived on read from the raw receipt line (the product name drops multipack counts); new page `features/unit-price.md`, updated `features/receipt-price-check.md`.
 
 ## Queries
 

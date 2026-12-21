@@ -32,6 +32,15 @@ Toque em qualquer produto para ver:
 - Uma tabela com o preço mais recente em cada loja onde comprou esse produto, do mais barato para o mais caro
 - Uma opção para mudar o nome do produto (ver abaixo)
 
+## Preço por kg ou litro
+
+Quando a linha do talão indica o tamanho da embalagem (por exemplo 500g ou 1L), a aplicação mostra também o preço por kg ou litro junto ao preço pago. A verificação de preços do talão faz o mesmo.
+
+- Toque em **Por kg** ou **Por litro** por cima do gráfico para comparar pelo preço unitário (disponível quando todas as compras têm tamanho conhecido).
+- **Outros tamanhos de embalagem** mostra o mesmo produto noutros formatos, do mais barato por kg ou litro para o mais caro, para ver se a embalagem maior compensou.
+
+O tamanho é lido do texto do talão. Se não for claro, não é mostrado o preço unitário, e vale sempre a pena olhar para o talão.
+
 ## Pesquisar o histórico de preços de um produto
 
 O separador Análise só lista os produtos com maiores variações — aqueles cujo preço mais mudou.

@@ -89,8 +89,7 @@ label (`товаров: {{count}}`) rather than before an agreeing noun. Do not 
   a server-geocoded location, and only for the same store/region/currency; a personal history of 2+ points
   wins. Community findings are inline-only: `detectPriceOvercharge` stays personal-only, so the "both
   passes agree" invariant is scoped to `source: 'personal'`.
-- No per-litre/kg normalization: that needs a *parsed* size — value, unit and conversion — not a raw
-  token.
+- Findings carry a per-kg/litre figure for information only ([unit-price](unit-price.md)); the gates still compare pack prices.
 - No index on `expense_items.canonical_name`.
 - No real *saved* counter; that would need a dispute or refund flow to prove the user acted.
 

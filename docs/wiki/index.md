@@ -266,6 +266,7 @@ the section you came for — it states what must not break and why. A missing se
   the opt-in community layer and its daily push, admin upload
 - [anomaly-alerts](features/anomaly-alerts.md) — rule-based alerts fired on expense write
 - [inflation-shield](features/inflation-shield.md) — price forecasting and stock-up advice
+- [unit-price](features/unit-price.md) — price per kg or litre parsed from receipt lines, and pack-size comparison
 - [personal-inflation-index](features/personal-inflation-index.md) — price history from receipt
   lines, canonical product names, the Laspeyres index
 - [real-salary](features/real-salary.md) — personal inflation vs. pay: Eurostat HICP by COICOP

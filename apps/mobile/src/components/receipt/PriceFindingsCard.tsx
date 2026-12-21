@@ -101,6 +101,17 @@ export default function PriceFindingsCard({ findings }: Props) {
                 {formatCurrency(f.overpaidAmount, currencyCode as Currency)}
               </Text>
             </View>
+            {f.perUnit && (
+              <Text style={styles.priceLabel}>
+                {[f.perUnit.baseline, f.perUnit.paid]
+                  .map((value) =>
+                    t(f.perUnit!.unit === 'kg' ? 'priceHistory.perKg' : 'priceHistory.perLitre', {
+                      price: formatCurrency(value, currencyCode as Currency),
+                    }),
+                  )
+                  .join(' → ')}
+              </Text>
+            )}
             {f.source === 'community' ? (
               <Text style={styles.lowConfidence}>{t('receiptCheck.communityBaseline')}</Text>
             ) : f.confidence === 'low' && (

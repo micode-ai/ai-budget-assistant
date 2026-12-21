@@ -11,10 +11,13 @@ import type {
   PriceHistoryPeriod,
   ProductListItem,
   StoreLatestPrice,
+  NormalizedUnitPrice,
+  ProductSizeVariant,
   BasketCompareItem,
   BasketCompareResponse,
 } from '@budget/shared-types';
 import { perUnitPrice, type ReceiptCheckHistory } from './receipt-check.util';
+import { baseProductName, itemPerUnit } from './unit-price.util';
 import { resolveCheapModel } from '../ai/services/model-resolver';
 
 type Period = PriceHistoryPeriod;
@@ -54,6 +57,8 @@ interface RawItemRow {
    * price, so a promotion never reads as deflation.
    */
   paidUnitPrice?: number;
+  /** Shelf price per kg or litre, when the line's pack size can be read. */
+  perUnit?: NormalizedUnitPrice;
   merchant: string;
   currency: string;
   locationLat?: number | null;
@@ -353,8 +358,11 @@ export class PriceHistoryService {
         merchantName: item.merchant,
         latestPrice: item.unitPrice,
         latestDate: item.date.toISOString().slice(0, 10),
+        ...(item.perUnit ? { perUnit: item.perUnit } : {}),
       });
     }
+
+    const sizeVariants = this.indexSizeVariants(allRows)(canonicalName, currency);
 
     const midMs = (items[0].date.getTime() + items[items.length - 1].date.getTime()) / 2;
     const mid = new Date(midMs);
@@ -386,7 +394,9 @@ export class PriceHistoryService {
         price: i.unitPrice,
         ...(i.paidUnitPrice !== undefined ? { paidPrice: i.paidUnitPrice } : {}),
         merchant: i.merchant,
+        ...(i.perUnit ? { perUnit: i.perUnit } : {}),
       })),
+      ...(sizeVariants ? { sizeVariants } : {}),
     };
   }
 
@@ -575,6 +585,7 @@ export class PriceHistoryService {
     const items: Array<{
       id: string;
       canonicalName: string;
+      description?: string | null;
       unitPrice: number;
       quantity: number;
       totalPrice: number;
@@ -595,6 +606,7 @@ export class PriceHistoryService {
       select: {
         id: true,
         canonicalName: true,
+        description: true,
         unitPrice: true,
         quantity: true,
         totalPrice: true,
@@ -619,6 +631,7 @@ export class PriceHistoryService {
         // previously a stored 0 unitPrice produced a literal 0 point here).
         unitPrice: perUnitPrice(item),
         ...paidUnitPriceOf(item),
+        perUnit: itemPerUnit(item),
         merchant: item.expense.merchant ?? 'Unknown',
         currency: item.expense.currencyCode ?? 'PLN',
         // Decimal? columns → Number(...); null/undefined stay null
@@ -634,6 +647,41 @@ export class PriceHistoryService {
         select: { rawName: true, canonicalName: true },
       });
     return new Map(aliases.map((a) => [a.rawName, a.canonicalName]));
+  }
+
+  /**
+   * Groups the latest purchase of every sized product by its name without the
+   * size. Pack sizes are separate products (canonicalName keeps the size), so
+   * this is what puts the 500 g and the 1 kg pack side by side. Rows must be
+   * sorted by date ascending, as fetchRows returns them.
+   */
+  private indexSizeVariants(
+    rows: RawItemRow[],
+  ): (name: string, currency: string) => ProductSizeVariant[] | undefined {
+    const byBase = new Map<string, Map<string, ProductSizeVariant>>();
+    const key = (name: string, currency: string) => `${currency}|${baseProductName(name)}`;
+    for (const row of [...rows].sort((a, b) => a.date.getTime() - b.date.getTime())) {
+      if (!row.perUnit) continue;
+      const k = key(row.resolvedName, row.currency);
+      const group = byBase.get(k) ?? new Map<string, ProductSizeVariant>();
+      group.set(row.resolvedName, {
+        canonicalName: row.resolvedName,
+        merchantName: row.merchant,
+        latestPrice: row.unitPrice,
+        latestDate: row.date.toISOString().slice(0, 10),
+        perUnit: row.perUnit,
+      });
+      byBase.set(k, group);
+    }
+    return (name, currency) => {
+      const group = byBase.get(key(name, currency));
+      const own = group?.get(name);
+      if (!group || !own) return undefined;
+      // Per-kg and per-litre prices are not comparable with each other.
+      const variants = [...group.values()].filter((v) => v.perUnit.unit === own.perUnit.unit);
+      if (variants.length < 2) return undefined;
+      return variants.sort((a, b) => a.perUnit.price - b.perUnit.price);
+    };
   }
 
   private resolveMajorityCurrency(rows: Pick<RawItemRow, 'currency'>[]): string {
@@ -703,6 +751,7 @@ export class PriceHistoryService {
       }
     }
 
+    const sizeVariantsOf = this.indexSizeVariants(rows);
     const products: PriceHistoryProduct[] = [];
     let weightedSum = 0;
     let totalWeight = 0;
@@ -730,8 +779,11 @@ export class PriceHistoryService {
           merchantName: item.merchant,
           latestPrice: item.unitPrice,
           latestDate: item.date.toISOString().slice(0, 10),
+          ...(item.perUnit ? { perUnit: item.perUnit } : {}),
         });
       }
+
+      const sizeVariants = sizeVariantsOf(name, items[0].currency);
 
       products.push({
         rawName: rawNameByProduct.get(name) ?? name,
@@ -750,7 +802,9 @@ export class PriceHistoryService {
             price: i.unitPrice,
             ...(i.paidUnitPrice !== undefined ? { paidPrice: i.paidUnitPrice } : {}),
             merchant: i.merchant,
+            ...(i.perUnit ? { perUnit: i.perUnit } : {}),
           })),
+        ...(sizeVariants ? { sizeVariants } : {}),
       });
     }
 

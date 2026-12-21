@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { showAlert } from '@/utils/alert';
 import { useStyles, useTheme, type Theme } from '@/theme';
 import { InteractiveLineChart } from '@/components/interactive-charts';
-import type { PriceHistoryProduct } from '@budget/shared-types';
+import type { NormalizedUnitPrice, PriceHistoryProduct } from '@budget/shared-types';
 
 /**
  * Stable accessible-name id for the product title. Referenced by the desktop
@@ -80,6 +80,19 @@ export function ProductDetailSheet({
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const [isDeletingPoint, setIsDeletingPoint] = useState(false);
+  const [byUnit, setByUnit] = useState(false);
+
+  const formatPerUnit = (perUnit: NormalizedUnitPrice) =>
+    t(perUnit.unit === 'kg' ? 'priceHistory.perKg' : 'priceHistory.perLitre', {
+      price: `${perUnit.price.toFixed(2)} ${product.currency}`,
+    });
+
+  // The unit-price chart needs every point in the same unit: a series with holes
+  // would read as a complete history.
+  const chartUnit = product.pricePoints[0]?.perUnit?.unit;
+  const canChartByUnit =
+    !!chartUnit && product.pricePoints.every((p) => p.perUnit?.unit === chartUnit);
+  const showByUnit = byUnit && canChartByUnit;
 
   const confirmDeletePricePoint = (point: PriceHistoryProduct['pricePoints'][number]) => {
     showAlert(
@@ -116,10 +129,36 @@ export function ProductDetailSheet({
 
       {/* Price history chart */}
       <Text style={styles.sheetSubtitle}>{t('priceHistory.priceHistoryChart')}</Text>
+      {canChartByUnit && (
+        <View style={styles.toggleRow}>
+          {[false, true].map((unitMode) => {
+            const selected = showByUnit === unitMode;
+            return (
+              <TouchableOpacity
+                key={String(unitMode)}
+                style={[styles.toggle, selected && styles.toggleSelected]}
+                onPress={() => setByUnit(unitMode)}
+                accessibilityRole="button"
+                accessibilityState={{ selected }}
+              >
+                <Text style={[styles.toggleText, selected && styles.toggleTextSelected]}>
+                  {t(
+                    !unitMode
+                      ? 'priceHistory.chartPackPrice'
+                      : chartUnit === 'kg'
+                        ? 'priceHistory.chartPerKg'
+                        : 'priceHistory.chartPerLitre',
+                  )}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+      )}
       <InteractiveLineChart
         data={product.pricePoints.map((p) => ({
           label: p.date,
-          value: p.price,
+          value: showByUnit ? p.perUnit!.price : p.price,
         }))}
         height={180}
         lineColor={theme.colors.primary}
@@ -140,9 +179,12 @@ export function ProductDetailSheet({
               </Text>
             )}
           </View>
-          <Text style={styles.priceRowValue}>
-            {point.price.toFixed(2)} {product.currency}
-          </Text>
+          <View style={styles.priceColumn}>
+            <Text style={styles.priceRowValue}>
+              {point.price.toFixed(2)} {product.currency}
+            </Text>
+            {point.perUnit && <Text style={styles.perUnit}>{formatPerUnit(point.perUnit)}</Text>}
+          </View>
           {canEdit && (
             <TouchableOpacity
               style={styles.priceRowDelete}
@@ -178,11 +220,45 @@ export function ProductDetailSheet({
                 {store.merchantName}
               </Text>
             </View>
-            <Text style={styles.storePrice}>
-              {store.latestPrice.toFixed(2)} {product.currency}
-            </Text>
+            <View style={styles.priceColumn}>
+              <Text style={styles.storePrice}>
+                {store.latestPrice.toFixed(2)} {product.currency}
+              </Text>
+              {store.perUnit && <Text style={styles.perUnit}>{formatPerUnit(store.perUnit)}</Text>}
+            </View>
           </View>
         ))}
+
+      {/* Other pack sizes of the same product, cheapest per kg/litre first */}
+      {product.sizeVariants && (
+        <>
+          <Text style={styles.sheetSubtitle}>{t('priceHistory.otherSizes')}</Text>
+          {product.sizeVariants.map((variant) => (
+            <View key={variant.canonicalName} style={styles.storeRow}>
+              <View style={styles.variantLeft}>
+                <Text
+                  style={[
+                    styles.storeName,
+                    variant.canonicalName === product.canonicalName && styles.currentVariant,
+                  ]}
+                  numberOfLines={2}
+                >
+                  {variant.canonicalName}
+                </Text>
+                <Text style={styles.priceRowMerchant} numberOfLines={1}>
+                  {variant.merchantName} · {variant.latestDate}
+                </Text>
+              </View>
+              <View style={styles.priceColumn}>
+                <Text style={styles.storePrice}>{formatPerUnit(variant.perUnit)}</Text>
+                <Text style={styles.perUnit}>
+                  {variant.latestPrice.toFixed(2)} {product.currency}
+                </Text>
+              </View>
+            </View>
+          ))}
+        </>
+      )}
 
       {/* Rename — editors/owners only */}
       {canEdit && (
@@ -248,6 +324,43 @@ const createStyles = (theme: Theme) => ({
   priceRowValue: {
     ...theme.textStyles.bodySmMedium,
     color: theme.colors.textPrimary,
+  },
+  priceColumn: {
+    alignItems: 'flex-end' as const,
+  },
+  perUnit: {
+    ...theme.textStyles.caption,
+    color: theme.colors.textSecondary,
+  },
+  toggleRow: {
+    flexDirection: 'row' as const,
+    gap: theme.spacing[2],
+    marginBottom: theme.spacing[2],
+  },
+  toggle: {
+    paddingHorizontal: theme.spacing[3],
+    paddingVertical: theme.spacing[1.5],
+    borderRadius: theme.borderRadius.md,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+  },
+  toggleSelected: {
+    backgroundColor: theme.colors.primary,
+    borderColor: theme.colors.primary,
+  },
+  toggleText: {
+    ...theme.textStyles.bodySm,
+    color: theme.colors.textPrimary,
+  },
+  toggleTextSelected: {
+    color: theme.colors.textInverse,
+  },
+  variantLeft: {
+    flex: 1,
+    marginRight: theme.spacing[2],
+  },
+  currentVariant: {
+    ...theme.textStyles.bodyMedium,
   },
   priceRowDelete: {
     padding: theme.spacing[1],

@@ -4858,6 +4858,15 @@ Appuyez sur un produit pour voir :
 - Un tableau affichant le dernier prix dans chaque magasin où vous avez acheté ce produit, trié du moins cher au plus cher
 - Une option pour renommer le produit (voir ci-dessous)
 
+## Prix au kg ou au litre
+
+Quand la ligne du ticket indique le format (par exemple 500g ou 1L), l'application affiche aussi le prix au kg ou au litre à côté du prix payé. La vérification des prix du ticket fait de même.
+
+- Touchez **Au kg** ou **Au litre** au-dessus du graphique pour comparer au prix unitaire (disponible quand le format de chaque achat est connu).
+- **Autres formats** liste le même produit dans d'autres tailles, du moins cher au kg ou au litre au plus cher, pour voir si le grand format était vraiment avantageux.
+
+Le format est lu dans le texte du ticket. S'il n'est pas clair, aucun prix unitaire n'est affiché, et un coup d'œil au ticket reste utile.
+
 ## Rechercher l'historique des prix d'un produit
 
 L'onglet Analyses n'affiche que les produits dont le prix a le plus varié. Pour consulter

@@ -5,7 +5,7 @@ import * as ni18n from '../notifications/notification-i18n';
 import { PriceHistoryService } from '../price-history/price-history.service';
 import {
   checkReceiptPrices,
-  perUnitPrice,
+  toReceiptCheckLine,
   resolveReceiptCheckConfig,
   type ReceiptCheckLine,
 } from '../price-history/receipt-check.util';
@@ -406,20 +406,19 @@ export class AnomalyDetectorsService {
 
       const items: Array<{
         canonicalName: string | null;
+        description: string | null;
         quantity: number;
         unitPrice: number;
         totalPrice: number;
       }> = await (this.prisma as any).expenseItem.findMany({
         where: { expenseId: expense.id, isDeleted: false, canonicalName: { not: null } },
-        select: { canonicalName: true, quantity: true, unitPrice: true, totalPrice: true },
+        select: { canonicalName: true, description: true, quantity: true, unitPrice: true, totalPrice: true },
       });
       if (items.length === 0) return;
 
-      const lines: ReceiptCheckLine[] = items.map((item) => ({
-        canonicalName: item.canonicalName as string,
-        quantity: Number(item.quantity) > 0 ? Number(item.quantity) : 1,
-        unitPrice: perUnitPrice(item),
-      }));
+      const lines: ReceiptCheckLine[] = items.map((item) =>
+        toReceiptCheckLine({ ...item, canonicalName: item.canonicalName as string }),
+      );
 
       const config = resolveReceiptCheckConfig(process.env);
       const now = expense.date;

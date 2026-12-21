@@ -1,7 +1,25 @@
+export type PriceUnit = 'kg' | 'l';
+
+/** A shelf price normalised to one kilogram or litre. Absent when the pack size is unknown. */
+export interface NormalizedUnitPrice {
+  price: number;
+  unit: PriceUnit;
+}
+
 export interface StoreLatestPrice {
   merchantName: string;
   latestPrice: number;
   latestDate: string; // ISO date YYYY-MM-DD
+  perUnit?: NormalizedUnitPrice;
+}
+
+/** Latest purchase of one pack size of a product. */
+export interface ProductSizeVariant {
+  canonicalName: string;
+  merchantName: string;
+  latestPrice: number;
+  latestDate: string;
+  perUnit: NormalizedUnitPrice;
 }
 
 export interface PriceHistoryProduct {
@@ -14,7 +32,9 @@ export interface PriceHistoryProduct {
   purchaseCount: number;
   stores: StoreLatestPrice[];
   /** `price` is the shelf per-unit price; `paidPrice` the per-unit price paid when that purchase had its own discount (ABA-986). */
-  pricePoints: { itemId: string; date: string; price: number; paidPrice?: number; merchant: string }[];
+  pricePoints: { itemId: string; date: string; price: number; paidPrice?: number; merchant: string; perUnit?: NormalizedUnitPrice }[];
+  /** Every known pack size of this product, this one included; only when there are two or more. Cheapest per unit first. */
+  sizeVariants?: ProductSizeVariant[];
 }
 
 export type PriceHistoryPeriod = '3m' | '6m' | '12m' | 'all';

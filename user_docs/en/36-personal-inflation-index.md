@@ -32,6 +32,15 @@ Tap any product to see:
 - A table showing the latest price at each store you've bought that product, sorted cheapest first
 - An option to rename the product (see below)
 
+## Price per kg or litre
+
+When the receipt line states a pack size (for example 500g or 1L), the app also shows the price per kg or litre next to the price you paid. The receipt price check does the same.
+
+- Tap **Per kg** or **Per litre** above the chart to compare by unit price (shown when every purchase has a known size).
+- **Other pack sizes** lists the same product in other sizes, cheapest per kg or litre first, so you can see whether the bigger pack really was the better deal.
+
+Sizes are read from the text of the receipt. If it is unclear, no unit price is shown, and it is always worth a glance at the receipt.
+
 ## Search a Product's Price History
 
 The Analytics tab only lists your top movers — the products whose price has changed the most.

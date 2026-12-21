@@ -32,6 +32,15 @@ Toca cualquier producto para ver:
 - Una tabla con el último precio en cada tienda donde has comprado ese producto, ordenada del más barato al más caro
 - Una opción para renombrar el producto (ver más abajo)
 
+## Precio por kg o litro
+
+Cuando la línea del ticket indica el tamaño del envase (por ejemplo 500g o 1L), la app muestra junto al precio pagado el precio por kg o litro. La revisión de precios del ticket hace lo mismo.
+
+- Toca **Por kg** o **Por litro** sobre el gráfico para comparar por precio unitario (disponible cuando todas las compras tienen tamaño conocido).
+- **Otros tamaños** muestra el mismo producto en otros formatos, del más barato por kg o litro al más caro, para ver si el envase grande realmente compensaba.
+
+El tamaño se lee del texto del ticket. Si no está claro, no se muestra el precio unitario, y siempre conviene mirar el ticket.
+
 ## Buscar el historial de precios de un producto
 
 La pestaña Análisis solo muestra los productos con mayores cambios de precio. Para consultar el

@@ -15,6 +15,8 @@ export interface ReceiptCheckFinding {
   changePct: number;
   /** (paid − baseline) × quantity, 2 decimals, in currencyCode. */
   overpaidAmount: number;
+  /** Paid and baseline prices per kg or litre, when the pack size is known. */
+  perUnit?: { unit: 'kg' | 'l'; paid: number; baseline: number };
   source: 'personal' | 'community';
   /** 'high' when backed by 3+ prior purchases, 'low' when backed by exactly 2. */
   confidence: 'high' | 'low';

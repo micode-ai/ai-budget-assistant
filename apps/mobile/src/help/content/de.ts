@@ -4871,6 +4871,15 @@ Tippe auf ein beliebiges Produkt, um Folgendes zu sehen:
 - Eine Tabelle mit dem aktuellen Preis in jeder Filiale, in der du das Produkt gekauft hast, sortiert vom günstigsten Preis
 - Eine Option, das Produkt umzubenennen (siehe unten)
 
+## Preis pro kg oder Liter
+
+Wenn die Bonzeile eine Packungsgröße nennt (z. B. 500g oder 1L), zeigt die App neben dem bezahlten Preis auch den Preis pro kg oder Liter. Die Bon-Preisprüfung tut das ebenfalls.
+
+- Tippe über dem Diagramm auf **Pro kg** oder **Pro Liter**, um nach Grundpreis zu vergleichen (verfügbar, wenn bei jedem Kauf die Größe bekannt ist).
+- **Andere Packungsgrößen** zeigt dasselbe Produkt in anderen Größen, günstigster Grundpreis zuerst, so siehst du, ob die größere Packung wirklich besser war.
+
+Die Größe wird aus dem Bontext gelesen. Ist sie unklar, wird kein Grundpreis angezeigt; ein Blick auf den Bon lohnt sich immer.
+
 ## Preisverlauf eines Produkts suchen
 
 Die Registerkarte Analysen zeigt nur die Produkte mit den größten Preisänderungen. Um den

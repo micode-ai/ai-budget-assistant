@@ -5,7 +5,7 @@ import { MerchantRulesService } from '../../merchant-rules/merchant-rules.servic
 import type { ReceiptCheckFinding } from '@budget/shared-types';
 import {
   checkReceiptPrices,
-  perUnitPrice,
+  toReceiptCheckLine,
   resolveReceiptCheckConfig,
   type ReceiptCheckLine,
   type CommunityBaseline,
@@ -199,11 +199,7 @@ export class ReceiptFinalizerService {
 
       const lines: ReceiptCheckLine[] = (receipt.receiptItems ?? [])
         .filter((item) => !!item.canonicalName?.trim())
-        .map((item) => ({
-          canonicalName: item.canonicalName as string,
-          quantity: Number(item.quantity) > 0 ? Number(item.quantity) : 1,
-          unitPrice: perUnitPrice(item),
-        }));
+        .map((item) => toReceiptCheckLine({ ...item, canonicalName: item.canonicalName as string }));
       if (lines.length === 0) return [];
 
       const config = resolveReceiptCheckConfig(process.env);
