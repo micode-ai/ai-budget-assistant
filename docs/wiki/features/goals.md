@@ -87,6 +87,14 @@ history is supplemental to the goal.
   picked instead.
 - Goals are not part of the offline sync queue; `goalStore` talks to the API directly.
 
+## Read by third parties
+
+Connected apps read goals read-only with `goals:read`: `GET /public/v1/savings-goals` (ABA-991,
+[public-api](public-api.md)) and the MCP tool `list_savings_goals` (ABA-989,
+[mcp-connector](mcp-connector.md)), both through `readSavingsGoals` in
+`public-api/public-read-extended.views.ts`. Neither writes a goal or a contribution, so the
+`updateGoal` funnel above stays the only writer.
+
 ## History
 
 - ABA-262 — `goal_contributions` (migration `20260615100000_add_goal_contributions`), the

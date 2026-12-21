@@ -42,11 +42,12 @@ with API responses.
 
 ## Invariants
 
-**The generic `/sync` queue is NOT the mobile sync path.** `POST /sync/push` and `GET /sync/pull`
-exist on the server and `api.pushChanges` / `api.pullChanges` exist in the client — with **zero call
-sites**. Debugging a sync failure by reading `sync.service.ts` or `syncMetadataRepository.ts` will
-explain nothing: start from the store's own `*Sync.ts` instead. The server module still matters for
-whatever else reaches it, but the app does not.
+**The generic `/sync` queue is NOT the mobile sync path — except for child costs.** Every other
+entity pushes through its store's own `*Sync.ts` / `*Actions.ts` over ordinary REST, so debugging an
+expense, income or budget sync by reading `sync.service.ts` explains nothing. Since ABA-747 the one
+consumer is [child-costs](features/child-costs.md): `childSync.ts` drains the device `sync_queue`
+through `api.pushChanges` (`POST /sync/push`, account pinned by an explicit `X-Account-Id`).
+`api.pullChanges` (`GET /sync/pull`) still has no call site in the app.
 
 **Web has no SQLite.** `client.web.ts` is an in-memory mock whose reads return `[]`, so any logic
 gated on a local-row count behaves as though the account were empty. Several bugs have come from
@@ -56,7 +57,8 @@ code reading a persisted value on a path only native reaches.
 
 - Two consumers of one schema that are kept in step by hand — a Prisma field change with no matching
   SQLite change fails only at runtime.
-- The generic queue's dead client methods are still exported, which is what made this page wrong.
+- `api.pullChanges` is exported with no call site — dead client methods are what made this page wrong
+  once, and its "zero call sites" claim went stale again when child costs started using the push.
 
 ## Where to look first
 
