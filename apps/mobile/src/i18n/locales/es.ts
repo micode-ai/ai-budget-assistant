@@ -1463,6 +1463,13 @@ export default {
     possibleMerge: 'Puede existir ya en otra moneda',
     mergeWithExisting: 'Combinar con existente',
     importAsNew: 'Importar como nuevo',
+    checked: {
+      confirmed: 'Tus registros confirmados por este extracto: {{count}}',
+      toggle: 'Marcarlos como revisados junto con las filas importadas',
+      done: 'Registros marcados como revisados: {{count}}',
+      showUnchecked: 'Ver sin revisar',
+      confirmOnly: 'Marcar como revisados ({{count}})',
+    },
     transfers: {
       title: 'Parecen transferencias entre tus cuentas',
       hint: 'Estas filas coinciden con un movimiento ya importado en otra de tus cuentas. Acepta para guardar cada par como una sola transferencia en lugar de un gasto y un ingreso.',

@@ -1467,6 +1467,13 @@ export default {
     possibleMerge: 'May already exist in another currency',
     mergeWithExisting: 'Merge with existing',
     importAsNew: 'Import as new',
+    checked: {
+      confirmed: 'Your entries confirmed by this statement: {{count}}',
+      toggle: 'Mark them and the imported rows as checked',
+      done: 'Entries marked as checked: {{count}}',
+      showUnchecked: 'Show unchecked',
+      confirmOnly: 'Mark as checked ({{count}})',
+    },
     transfers: {
       title: 'Looks like transfers between your accounts',
       hint: 'These rows match a transaction already imported into another of your accounts. Accept to save each pair as one transfer instead of an expense and an income.',

@@ -7,6 +7,7 @@ import type { ImportReportResponse } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useImportReport } from '@/hooks/useImportReport';
 import { exitImportFlow } from '@/features/import/importExit';
+import StatementCheckCard from './StatementCheckCard';
 
 /**
  * The instant report after a statement import (ABA-643): where the money went, the subscriptions
@@ -53,6 +54,7 @@ export function ImportReportView({ batchId }: { batchId: string }) {
         <Ionicons name="checkmark-circle-outline" size={48} color={theme.colors.success} />
         <Text style={styles.emptyTitle}>{t('importReport.importedTitle')}</Text>
         <Text style={styles.emptyText}>{t('importReport.noReport')}</Text>
+        <StatementCheckCard />
         <TouchableOpacity style={styles.primaryButton} onPress={exitImportFlow}>
           <Text style={styles.primaryButtonText}>{t('common.done')}</Text>
         </TouchableOpacity>
@@ -77,6 +79,8 @@ export function ImportReportView({ batchId }: { batchId: string }) {
           </Text>
           {report.fxApproximate && <Text style={styles.note}>{t('importReport.fxApproximate')}</Text>}
         </View>
+
+        <StatementCheckCard />
 
         {/* Where the money went */}
         {report.categories.length > 0 && (

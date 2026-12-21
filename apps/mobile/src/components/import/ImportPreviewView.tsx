@@ -13,6 +13,7 @@ import ImportNoticeBanner from '@/components/import/ImportNoticeBanner';
 import ImportBankPicker from '@/components/import/ImportBankPicker';
 import ImportPreviewRow from '@/components/import/ImportPreviewRow';
 import ImportPreviewFooter from '@/components/import/ImportPreviewFooter';
+import ImportCheckedCard from '@/components/import/ImportCheckedCard';
 import ImportCurrencyPickerModal from '@/components/import/ImportCurrencyPickerModal';
 import { TransferSuggestionsSection } from '@/components/import/TransferSuggestionsSection';
 
@@ -93,6 +94,8 @@ export default function ImportPreviewView() {
         )}
       </View>
 
+      <ImportCheckedCard confirmedCount={p.confirmedCount} value={p.markChecked} onChange={p.setMarkChecked} />
+
       {p.suggestions.length > 0 && (
         <Text style={styles.selectionSummary} testID="import-selection-summary">
           {t('bankImport.transfers.previewSummary', { ...p.selectionSummary })}
@@ -130,6 +133,7 @@ export default function ImportPreviewView() {
       <ImportPreviewFooter
         selectedCount={p.selected.size}
         committing={p.committing}
+        confirmCount={p.markChecked ? p.confirmedCount : 0}
         onImport={p.handleImport}
       />
 

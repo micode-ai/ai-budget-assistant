@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { BankImportPreviewResponse, ColumnMapping } from '@budget/shared-types';
+import type { StatementRange } from '@/features/import/statementCheck';
 
 export interface ImportFileAsset {
   uri: string;
@@ -36,6 +37,9 @@ interface ImportState {
    * screen set it; the report clears it.
    */
   origin: 'onboarding' | null;
+  /** Set by a commit that ticked entries; the report offers the unconfirmed ones. */
+  statementCheck: { range: StatementRange; checked: number } | null;
+  setStatementCheck: (check: ImportState['statementCheck']) => void;
   setOrigin: (origin: 'onboarding' | null) => void;
   setPreview: (preview: BankImportPreviewResponse | null) => void;
   setFileAsset: (asset: ImportFileAsset | null) => void;
@@ -54,6 +58,8 @@ export const useImportStore = create<ImportState>((set) => ({
   pendingMapping: null,
   aiConsentGrantedFor: null,
   origin: null,
+  statementCheck: null,
+  setStatementCheck: (statementCheck) => set({ statementCheck }),
   setOrigin: (origin) => set({ origin }),
   setPreview: (previewData) => set({ previewData }),
   setFileAsset: (fileAsset) => set({ fileAsset }),
@@ -67,5 +73,6 @@ export const useImportStore = create<ImportState>((set) => ({
     pickedBankId: null,
     pickedMappingId: null,
     pendingMapping: null,
+    statementCheck: null,
   }),
 }));

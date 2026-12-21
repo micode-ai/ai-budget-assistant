@@ -13,6 +13,11 @@ export interface WiseImportRow {
   externalRef: string;
   suggestedCategoryName?: string;
   alreadyImported: boolean;
+  /**
+   * Bank preview only: set on an `alreadyImported` expense row whose existing expense the commit can
+   * tick as checked against the bank (not planned, not cash, not yet checked).
+   */
+  matchedExpenseId?: string;
   fxFromCurrency?: string;
   fxFromAmount?: number;
   fxToCurrency?: string;
@@ -164,6 +169,10 @@ export interface BankImportCommitDto {
   rows: ImportRow[];
   /** Pairs the user accepted. Re-validated server-side; an invalid one imports as a normal row. */
   transferPairs?: OwnTransferPairDto[];
+  /** Tick the imported expenses and `confirmedExpenseIds` as checked. Absent = leave unticked. */
+  markCleared?: boolean;
+  /** `matchedExpenseId`s from the preview: existing entries the statement confirms. */
+  confirmedExpenseIds?: string[];
   saveMapping?: { name: string };
   bankId?: BankParserDescriptor['id'];
   headerFingerprint?: string;
@@ -185,7 +194,10 @@ export interface BankImportCommitResponse {
   skippedDuplicates: number;
   parseErrors: number;
   savedMappingId?: string;
-  batchId: string;
+  /** Existing expenses ticked as checked because the statement confirmed them. */
+  checkedExpenses?: number;
+  /** Absent when nothing was inserted (a commit that only confirmed existing entries). */
+  batchId?: string;
 }
 
 export interface CsvImportMapping {

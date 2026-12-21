@@ -1463,6 +1463,13 @@ export default {
     possibleMerge: 'Existiert möglicherweise in einer anderen Währung',
     mergeWithExisting: 'Mit vorhandenem Eintrag zusammenführen',
     importAsNew: 'Als neu importieren',
+    checked: {
+      confirmed: 'Deine Einträge, die dieser Auszug bestätigt: {{count}}',
+      toggle: 'Diese und die importierten Zeilen als geprüft markieren',
+      done: 'Als geprüft markierte Einträge: {{count}}',
+      showUnchecked: 'Ungeprüfte anzeigen',
+      confirmOnly: 'Als geprüft markieren ({{count}})',
+    },
     transfers: {
       title: 'Sieht nach Überweisungen zwischen deinen Konten aus',
       hint: 'Diese Zeilen passen zu einer Buchung, die bereits in ein anderes deiner Konten importiert wurde. Bestätige, um jedes Paar als eine Überweisung statt als Ausgabe und Einnahme zu speichern.',

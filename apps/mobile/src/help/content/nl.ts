@@ -4201,6 +4201,12 @@ Er worden in de loop van de tijd meer banken toegevoegd. Als die van jou er nog 
 
 De app slaat rijen over die al in je account bestaan door te matchen op datum, bedrag en valuta — hetzelfde bestand twee keer importeren maakt geen duplicaten aan. Gematchte rijen zijn standaard uitgevinkt; vink er één opnieuw aan als het werkelijk een aparte transactie is.
 
+## Invoer die het afschrift bevestigt
+
+Als je uitgaven met de hand invoert, toont het voorbeeld hoeveel daarvan dit afschrift bevestigt. Staat **Deze en de geïmporteerde regels als gecontroleerd markeren** aan (standaard), dan vinkt de import die invoer en de nieuwe regels af, ook als er niets nieuws is. Contante uitgaven worden nooit afgevinkt. Zet de optie uit om niets af te vinken.
+
+Na het importeren opent **Niet-gecontroleerde tonen** je transacties binnen de data van het afschrift, alleen niet-afgevinkte uitgaven die niet contant zijn: wat de bank niet toont, dubbele invoer of verkeerde bedragen. Een import ongedaan maken verwijdert de geïmporteerde regels, maar de vinkjes op je eigen invoer blijven.
+
 ## Waar je de export van je bank vindt
 
 - **mBank**: Web banking → Historia operacji → Eksport → CSV

@@ -4221,6 +4221,12 @@ Vão sendo adicionados mais bancos ao longo do tempo. Se o seu ainda não estive
 
 A aplicação ignora as linhas que já existem na sua conta, comparando data, valor e moeda — importar o mesmo ficheiro duas vezes não cria duplicados. As linhas coincidentes ficam desmarcadas por predefinição; volte a marcar uma se for mesmo uma transação diferente.
 
+## Registos confirmados pelo extrato
+
+Se regista as despesas à mão, a pré-visualização mostra quantas delas este extrato confirma. Com **Marcá-los como verificados, tal como as linhas importadas** ativo (predefinição), a importação assinala esses registos e os novos, mesmo que não haja nada novo a acrescentar. As despesas em numerário nunca são assinaladas. Desative para não assinalar nada.
+
+Depois de importar, **Ver por verificar** abre as transações nas datas do extrato apenas com as despesas não assinaladas e sem ser em numerário: o que o banco não mostra, registos duplicados ou valores errados. Anular uma importação remove as linhas importadas, mas mantém as marcas nos seus registos.
+
 ## Onde encontrar a exportação do seu banco
 
 - **mBank**: Web banking → Historia operacji → Eksport → CSV

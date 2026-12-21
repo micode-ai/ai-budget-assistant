@@ -6,14 +6,17 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 interface Props {
   selectedCount: number;
   committing: boolean;
+  /** Existing entries to tick; alone they are enough to commit (nothing new to import). */
+  confirmCount: number;
   onImport: () => void;
 }
 
-export default function ImportPreviewFooter({ selectedCount, committing, onImport }: Props) {
+export default function ImportPreviewFooter({ selectedCount, committing, confirmCount, onImport }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const disabled = selectedCount === 0 || committing;
+  const confirmOnly = selectedCount === 0 && confirmCount > 0;
+  const disabled = (selectedCount === 0 && !confirmOnly) || committing;
   return (
     <View style={styles.previewFooter}>
       <TouchableOpacity
@@ -26,7 +29,9 @@ export default function ImportPreviewFooter({ selectedCount, committing, onImpor
           <ActivityIndicator color={theme.colors.textInverse} />
         ) : (
           <Text style={styles.primaryButtonText}>
-            {t('common.import')} ({selectedCount})
+            {confirmOnly
+              ? t('bankImport.checked.confirmOnly', { count: confirmCount })
+              : `${t('common.import')} (${selectedCount})`}
           </Text>
         )}
       </TouchableOpacity>

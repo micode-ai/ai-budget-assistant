@@ -8,6 +8,9 @@ import { useExpenseStore } from '@/stores/expenseStore';
 import { useAccountStore } from '@/stores/accountStore';
 import { clearedProgress, uncheckedIds } from '@/features/expenses/clearedMark';
 import { showAlert } from '@/utils/alert';
+import { useIncomeStore } from '@/stores/incomeStore';
+import { getIntlLocale } from '@/i18n';
+import { transactionDay } from '@/features/analytics/localDayKey';
 
 /**
  * "12 of 48 checked" counter, "Unchecked only" filter and the bulk tick (ABA-944).
@@ -19,6 +22,9 @@ export function ClearedBar() {
   const uncheckedOnly = useExpenseStore((s) => !!s.filters.uncheckedOnly);
   const recurringOnly = useExpenseStore((s) => !!s.filters.recurringOnly);
   const setFilters = useExpenseStore((s) => s.setFilters);
+  const range = useExpenseStore((s) => s.filters.statementRange);
+  const formatDay = (day: string) =>
+    transactionDay(day).toLocaleDateString(getIntlLocale(), { day: 'numeric', month: 'short' });
   const markCleared = useExpenseStore((s) => s.markCleared);
   // Subscribe to the list so the counter follows every tick.
   useExpenseStore((s) => s.expenses);
@@ -26,7 +32,13 @@ export function ClearedBar() {
   const canEdit = useAccountStore((s) => s.canEdit)();
   const periodRows = useExpenseStore.getState().getFilteredExpenses({ ignoreUnchecked: true });
   const { checked, total } = clearedProgress(periodRows);
-  if (total === 0) return null;
+  // With a statement's dates applied the bar stays, or there would be no way to remove them.
+  if (total === 0 && !range) return null;
+
+  const clearRange = () => {
+    useIncomeStore.getState().setFilters({ dateRange: 'month' });
+    setFilters({ dateRange: 'month', uncheckedOnly: false });
+  };
 
   const onMarkAll = () => {
     const ids = uncheckedIds(periodRows);
@@ -44,6 +56,19 @@ export function ClearedBar() {
         {t('expenses.clearedProgress', { checked, total })}
       </Text>
       <View style={styles.actions}>
+        {range && (
+          <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityLabel={t('common.close')}
+            onPress={clearRange}
+            style={[styles.chip, styles.rangeChip, { borderColor: theme.colors.primary, backgroundColor: theme.colors.primaryLight }]}
+          >
+            <Text style={[styles.chipText, { color: theme.colors.primary }]}>
+              {`${formatDay(range.from)} – ${formatDay(range.to)}`}
+            </Text>
+            <Ionicons name="close" size={14} color={theme.colors.primary} />
+          </TouchableOpacity>
+        )}
         <TouchableOpacity
           accessibilityRole="switch"
           accessibilityState={{ checked: uncheckedOnly }}
@@ -89,7 +114,8 @@ export function ClearedBar() {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 6 },
   text: { fontSize: 13, fontFamily: fontFamilies.medium },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', flexShrink: 1, gap: 12 },
+  rangeChip: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   chip: { borderWidth: 1, borderRadius: 14, paddingHorizontal: 10, paddingVertical: 4 },
   chipText: { fontSize: 13, fontFamily: fontFamilies.medium },
 });

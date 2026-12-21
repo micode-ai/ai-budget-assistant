@@ -1461,6 +1461,13 @@ export default {
     possibleMerge: 'Pode já existir noutra moeda',
     mergeWithExisting: 'Juntar à existente',
     importAsNew: 'Importar como nova',
+    checked: {
+      confirmed: 'Os seus registos confirmados por este extrato: {{count}}',
+      toggle: 'Marcá-los como verificados, tal como as linhas importadas',
+      done: 'Registos marcados como verificados: {{count}}',
+      showUnchecked: 'Ver por verificar',
+      confirmOnly: 'Marcar como verificados ({{count}})',
+    },
     transfers: {
       title: 'Parecem transferências entre as suas contas',
       hint: 'Estas linhas correspondem a um movimento já importado noutra das suas contas. Aceite para guardar cada par como uma única transferência em vez de uma despesa e uma receita.',

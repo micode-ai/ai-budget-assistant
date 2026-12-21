@@ -212,7 +212,9 @@ export function ExpensesDesktop() {
   // "Unchecked only" (ABA-944) and "Recurring only" (ABA-946) are expense-only flags: an income
   // can be neither, so with either on the incomes would otherwise slip through unfiltered.
   const recurringOnlyActive = useExpenseStore((s) => !!s.filters.recurringOnly);
-  const expenseOnlyFlag = useExpenseStore((s) => !!s.filters.uncheckedOnly || !!s.filters.recurringOnly);
+  const expenseOnlyFlag = useExpenseStore(
+    (s) => !!s.filters.uncheckedOnly || !!s.filters.recurringOnly || !!s.filters.statementRange
+  );
   const rows: LedgerRow[] = useMemo(
     () => [
       ...expenses.map((expense) => ({ kind: 'expense' as const, expense })),

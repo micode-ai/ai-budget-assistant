@@ -7,7 +7,8 @@ import { subscribeWithSelector } from 'zustand/middleware';
 import type { Expense, ExpenseItem, ExpenseCategorySplit, SyncStatus, MergeExpensesFieldChoices, ExpenseShareDto, ShareType, ReceiptImagePart } from '@budget/shared-types';
 import { generateUUID, getStartOfMonth, getEndOfMonth, getStartOfWeek, getEndOfWeek, financialMonth } from '@budget/shared-utils';
 import { readAnchorDay } from '@/hooks/useFinancialMonth';
-import { transactionDay } from '@/features/analytics/localDayKey';
+import { localDayKey, transactionDay } from '@/features/analytics/localDayKey';
+import { isWithinStatement, type StatementRange } from '@/features/import/statementCheck';
 import {
   insertExpense,
   updateExpenseInDb,
@@ -73,6 +74,11 @@ interface ExpenseFilters {
   uncheckedOnly?: boolean;
   /** Show only rows that belong to a recurring series (ABA-946). */
   recurringOnly?: boolean;
+  /**
+   * Dates of an imported statement. Overrides the period and hides cash and planned rows, which a
+   * bank cannot confirm. Choosing any period clears it.
+   */
+  statementRange?: StatementRange;
   customMonth?: number; // 0-11
   customYear?: number;
 }
@@ -852,9 +858,11 @@ export const useExpenseStore = create<ExpenseState>()(
     },
 
     setFilters: (filters) =>
-      set((state) => ({
-        filters: { ...state.filters, ...filters },
-      })),
+      set((state) => {
+        const next = { ...state.filters, ...filters };
+        if ('dateRange' in filters && !('statementRange' in filters)) delete next.statementRange;
+        return { filters: next };
+      }),
 
     // ── Expense Items ──────────────────────────────────────────────────────────
 
@@ -1163,6 +1171,8 @@ export const useExpenseStore = create<ExpenseState>()(
       // `resetExpenseSyncThrottle`.
       resetExpenseSyncThrottle();
       noReceiptParts.clear();
+      // A statement's dates belong to the account it was imported into.
+      set((state) => ({ filters: { ...state.filters, statementRange: undefined } }));
       set({ expenses: [], expenseItems: {}, isLoading: false, error: null, lastPullAt: null, lastPullAccountId: null, totalThisMonth: 0, expenseTotalsByCurrency: {} });
     },
 
@@ -1173,7 +1183,15 @@ export const useExpenseStore = create<ExpenseState>()(
       let filtered = expenses.filter((e) => !e.isDeleted);
 
       const now = new Date();
-      if (filters.dateRange === 'custom' && filters.customMonth != null && filters.customYear != null) {
+      const range = filters.statementRange;
+      if (range) {
+        filtered = filtered.filter((e) =>
+          isWithinStatement(
+            { day: localDayKey(e.date), paymentMethod: e.paymentMethod, isPlanned: e.isPlanned },
+            range,
+          ),
+        );
+      } else if (filters.dateRange === 'custom' && filters.customMonth != null && filters.customYear != null) {
         const startDate = new Date(filters.customYear, filters.customMonth, 1);
         const endDate = new Date(filters.customYear, filters.customMonth + 1, 0, 23, 59, 59, 999);
         filtered = filtered.filter((e) => {

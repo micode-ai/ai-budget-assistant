@@ -25,6 +25,12 @@
 
 La app omite filas que ya existen en la cuenta, comparando por fecha, importe y divisa.
 
+## Registros confirmados por el extracto
+
+Si anotas los gastos a mano, la vista previa muestra cuántos de ellos confirma este extracto. Con **Marcarlos como revisados junto con las filas importadas** activado (por defecto), la importación marca esos registros y los nuevos, aunque no haya nada nuevo que añadir. Los gastos en efectivo nunca se marcan. Desactívalo para no marcar nada.
+
+Tras importar, **Ver sin revisar** abre tus transacciones de las fechas del extracto solo con los gastos sin marcar y que no son en efectivo: lo que el banco no muestra, registros duplicados o importes erróneos. Deshacer una importación elimina las filas importadas, pero mantiene las marcas de tus propios registros.
+
 ## Dónde encontrar el export en tu banco
 
 - **Revolut**: app de Revolut → Inicio → Cuentas → elige la divisa → Más (...) → Extracto → elige el periodo y el tipo de documento **Excel** → Generar

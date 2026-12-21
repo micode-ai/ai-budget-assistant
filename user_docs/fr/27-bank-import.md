@@ -25,6 +25,12 @@
 
 L'application ignore les lignes déjà présentes dans le compte, en correspondant par date, montant et devise.
 
+## Saisies confirmées par le relevé
+
+Si vous saisissez vos dépenses à la main, l'aperçu indique combien d'entre elles ce relevé confirme. Avec **Les marquer comme vérifiées, ainsi que les lignes importées** activé (par défaut), l'import coche ces saisies et les nouvelles, même s'il n'y a rien de nouveau à ajouter. Les dépenses en espèces ne sont jamais cochées. Désactivez l'option pour ne rien cocher.
+
+Après l'import, **Voir les non vérifiées** ouvre vos transactions sur les dates du relevé avec seulement les dépenses non cochées hors espèces : ce que la banque ne montre pas, les doublons ou les montants erronés. Annuler un import supprime les lignes importées mais conserve les coches sur vos propres saisies.
+
 ## Où trouver l'export dans votre banque
 
 - **Revolut** : application Revolut → Accueil → Comptes → choisir la devise → Plus (...) → Relevé → choisir la période et le type de document **Excel** → Générer

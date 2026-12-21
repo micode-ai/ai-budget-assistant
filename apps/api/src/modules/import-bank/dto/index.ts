@@ -1,5 +1,5 @@
 import {
-  IsArray, IsBoolean, IsIn, IsNumber, IsObject, IsOptional, IsString, MaxLength, ValidateNested,
+  ArrayMaxSize, IsArray, IsBoolean, IsIn, IsNumber, IsObject, IsOptional, IsString, MaxLength, ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import type { ImportRowKind, ColumnMapping, PaymentMethod } from '@budget/shared-types';
@@ -37,6 +37,10 @@ export class ImportRowDto {
 
   @IsBoolean()
   alreadyImported: boolean;
+
+  @IsOptional()
+  @IsString()
+  matchedExpenseId?: string;
 
   @IsOptional()
   @IsBoolean()
@@ -102,6 +106,16 @@ export class BankImportCommitBodyDto {
   @ValidateNested({ each: true })
   @Type(() => OwnTransferPairBodyDto)
   transferPairs?: OwnTransferPairBodyDto[];
+
+  @IsOptional()
+  @IsBoolean()
+  markCleared?: boolean;
+
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(20_000)
+  @IsString({ each: true })
+  confirmedExpenseIds?: string[];
 
   @IsOptional()
   @ValidateNested()

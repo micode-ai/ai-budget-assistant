@@ -307,7 +307,10 @@ export class ImportBankService {
     let createdTransfers = 0;
     let skippedTransferPairs = 0;
     let skippedDuplicates = 0;
-    let batchId!: string;
+    let batchId: string | undefined;
+    let checkedExpenses = 0;
+    const markCleared = dto.markCleared === true;
+    const confirmedIds = markCleared ? [...new Set(dto.confirmedExpenseIds ?? [])] : [];
     const createdExpenseIds: string[] = [];
 
     const categoryCache = new Map<string, string | null>();
@@ -344,7 +347,27 @@ export class ImportBankService {
     // import back. The timeout is raised as well, for the same reason the
     // backup restore raises it — the work is bounded by the file, not by us.
     await this.prisma.$transaction(async (tx) => {
-      batchId = await this.importBatches.createBatch(tx as any, { accountId, userId, source });
+      // Existing entries the statement confirms. Filtered again here: an id can be
+      // stale (deleted, re-marked as cash) or come from another account.
+      if (confirmedIds.length > 0) {
+        const res = await tx.expense.updateMany({
+          where: {
+            accountId,
+            isDeleted: false,
+            isPlanned: false,
+            isCleared: false,
+            id: { in: confirmedIds },
+            // `not: 'cash'` alone would drop the rows with no payment method (SQL NULL).
+            OR: [{ paymentMethod: null }, { paymentMethod: { not: 'cash' } }],
+          },
+          data: { isCleared: true, updatedAt: new Date(), syncVersion: { increment: 1 } },
+        });
+        checkedExpenses = res.count;
+      }
+      // Nothing to insert (every line is already recorded): no empty batch in the history.
+      if (rowsToInsert.length === 0) return;
+      const batch = await this.importBatches.createBatch(tx as any, { accountId, userId, source });
+      batchId = batch;
 
       const expenses: Record<string, unknown>[] = [];
       const incomes: Record<string, unknown>[] = [];
@@ -353,7 +376,7 @@ export class ImportBankService {
       // Accepted pairs become ONE AccountTransfer each and their row is not
       // inserted as an expense/income (it would double-count the money).
       const paired = await this.ownTransfers.applyPairs(
-        tx as any, { accountId, userId, batchId }, rowsToInsert, dto.transferPairs, pairCandidates,
+        tx as any, { accountId, userId, batchId: batch }, rowsToInsert, dto.transferPairs, pairCandidates,
       );
       createdTransfers = paired.created;
       skippedTransferPairs = paired.skipped;
@@ -387,8 +410,10 @@ export class ImportBankService {
             merchant: normalizeMerchantPL(row.merchant) ?? null,
             date: new Date(row.date),
             source: 'import',
+            // It came from the bank, so it is checked from the start.
+            isCleared: markCleared,
             externalRef: row.externalRef,
-            importBatchId: batchId,
+            importBatchId: batch,
             // Card details only make sense on a card payment; unclear rows stay null.
             paymentMethod: row.paymentMethod ?? null,
             paymentCard: row.paymentMethod === 'card' ? row.paymentCard ?? null : null,
@@ -412,7 +437,7 @@ export class ImportBankService {
             description: row.description,
             date: new Date(row.date),
             externalRef: row.externalRef,
-            importBatchId: batchId,
+            importBatchId: batch,
             ...(categoryId ? { categoryId } : {}),
           });
         } else if (row.kind === 'fx') {
@@ -427,7 +452,7 @@ export class ImportBankService {
             exchangeRate: row.fxRate ?? 0,
             date: new Date(row.date),
             externalRef: row.externalRef,
-            importBatchId: batchId,
+            importBatchId: batch,
           });
         }
       }
@@ -441,7 +466,7 @@ export class ImportBankService {
       createdIncomes = await insertInChunks((data) => (tx as any).income.createMany({ data }), incomes);
       createdExchanges = await insertInChunks((data) => (tx as any).currencyExchange.createMany({ data }), exchanges);
 
-      await this.importBatches.finalizeBatch(tx as any, batchId, createdExpenses + createdIncomes + createdExchanges + createdTransfers);
+      await this.importBatches.finalizeBatch(tx as any, batch, createdExpenses + createdIncomes + createdExchanges + createdTransfers);
     }, { timeout: COMMIT_TX_TIMEOUT_MS, maxWait: 10_000 });
 
     // Fire-and-forget anomaly detection on the committed expenses.
@@ -505,6 +530,7 @@ export class ImportBankService {
       skippedDuplicates,
       parseErrors: 0,
       savedMappingId,
+      checkedExpenses,
       batchId,
     };
   }

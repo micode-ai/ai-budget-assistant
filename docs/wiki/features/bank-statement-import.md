@@ -150,6 +150,15 @@ expenses and incomes regardless of source, greedy one-to-one, FX excluded. Match
 `alreadyImported` and unchecked. `Expense.date`/`Income.date` are `@db.Date`, so the date match is
 exact.
 
+**A statement line confirms at most one entry (ABA-999).** `flagContentDuplicates` keeps a queue per
+(date, amount, currency): an already-checked expense absorbs a line first, so one bank line never ticks
+a second entry, and a cash or planned one last. Only an expense that is not deleted, planned, cash or
+already checked gets `matchedExpenseId`; commit filters the ids again by account and those flags
+(`paymentMethod` null must stay eligible, so it is not a bare `not: 'cash'`). Nothing is ticked without
+`markCleared: true`, so an older client imports unchecked. A currency correction on the preview drops
+the matches. A commit that inserts nothing creates no `ImportBatch`, and `batchId` is absent. Rollback
+does not untick entries that existed before the import. Wise (`import-wise`) does not tick.
+
 **Drop duplicates BEFORE opening the transaction (ABA-313).** Postgres aborts the whole
 transaction on the first unique violation (later statements fail with `25P02`), so the old
 catch-P2002-and-continue crashed the entire import. `dropDuplicateRows` removes refs already in the
@@ -163,7 +172,7 @@ rolled the whole import back. Rows are built first, then written 1000 per statem
 transaction with `timeout: 120_000`. Expense ids are generated in the service because `createMany`
 returns no rows and `checkExpenseBatch` needs them. Do not reintroduce per-row writes there.
 
-**Every commit writes an `ImportBatch` in the same transaction** and stamps its rows with
+**Every commit that inserts rows writes an `ImportBatch` in the same transaction** and stamps its rows with
 `importBatchId`. Rollback (`DELETE /import/batches/:id`, within 30 days of a committed batch) sets
 `isDeleted` **and nulls `externalRef`**, so the same file can be imported again.
 

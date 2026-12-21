@@ -8,6 +8,21 @@ import type { BankParser } from './parsers/parser.interface';
 import type { BankImportPreviewResponse, ImportRow } from '@budget/shared-types';
 import { buildExternalRef, disambiguateRepeatedRefs } from './utils/build-external-ref';
 
+interface Slot {
+  id?: string;
+  /** 0 already checked (or an income), 1 confirmable, 2 cash or planned. */
+  rank: number;
+}
+
+/** Whether a bank statement line can tick this expense. */
+export function isConfirmable(e: {
+  isPlanned?: boolean | null;
+  isCleared?: boolean | null;
+  paymentMethod?: string | null;
+}): boolean {
+  return !e.isPlanned && !e.isCleared && e.paymentMethod !== 'cash';
+}
+
 /**
  * Preview-shaping + dedup concern, split out of ImportBankService (ABA — see
  * "Expenses service split (ABA-368)" convention in CLAUDE.md). Owns stamping
@@ -42,7 +57,10 @@ export class ImportBankDedupService {
     const [exExp, exInc, exFx] = await Promise.all([
       this.prisma.expense.findMany({
         where: { accountId, externalRef: { in: refs } },
-        select: { externalRef: true },
+        select: {
+          externalRef: true, id: true, isDeleted: true, isPlanned: true, isCleared: true,
+          paymentMethod: true,
+        },
       }),
       this.prisma.income.findMany({
         where: { accountId, externalRef: { in: refs } },
@@ -59,8 +77,15 @@ export class ImportBankDedupService {
       ...exInc.map((e) => e.externalRef!),
       ...exFx.map((e) => e.externalRef!),
     ]);
+    // Expenses an earlier import of this statement line created (soft-deleted ones confirm nothing).
+    const byRef = new Map(
+      exExp.filter((e) => e.isDeleted === false).map((e) => [e.externalRef!, e]),
+    );
     for (const r of paired) {
-      if (seen.has(r.externalRef)) r.alreadyImported = true;
+      if (!seen.has(r.externalRef)) continue;
+      r.alreadyImported = true;
+      const own = r.kind === 'expense' ? byRef.get(r.externalRef) : undefined;
+      if (own && isConfirmable(own)) r.matchedExpenseId = own.id;
     }
 
     // Content-based dedup: flag rows that match an EXISTING transaction
@@ -102,7 +127,7 @@ export class ImportBankDedupService {
   /**
    * Mark import rows that already exist in the account as `alreadyImported`,
    * matching on (date, signed-amount-in-cents, currency) against existing
-   * Expense/Income regardless of source. Uses a multiset so the match is
+   * Expense/Income regardless of source. Uses a queue per key so the match is
    * one-to-one: if the file has two identical rows but only one already
    * exists, only one is flagged and the other remains importable. FX rows are
    * excluded (they dedup by externalRef only).
@@ -128,7 +153,10 @@ export class ImportBankDedupService {
     const [exps, incs] = await Promise.all([
       this.prisma.expense.findMany({
         where: { accountId, isDeleted: false, date: dateFilter },
-        select: { date: true, amount: true, currencyCode: true },
+        select: {
+          id: true, date: true, amount: true, currencyCode: true, isPlanned: true,
+          isCleared: true, paymentMethod: true,
+        },
       }),
       this.prisma.income.findMany({
         where: { accountId, isDeleted: false, date: dateFilter },
@@ -141,11 +169,26 @@ export class ImportBankDedupService {
     const toIso = (d: Date) => new Date(d).toISOString().slice(0, 10);
     const cents = (amount: number, sign: number) => Math.round(sign * Number(amount) * 100);
 
-    // Multiset of existing transactions available to absorb a duplicate.
-    const counts = new Map<string, number>();
-    const bump = (k: string, by: number) => counts.set(k, (counts.get(k) ?? 0) + by);
-    for (const e of exps) bump(keyOf(toIso(e.date), cents(e.amount as unknown as number, -1), e.currencyCode), 1);
-    for (const i of incs) bump(keyOf(toIso(i.date), cents(i.amount as unknown as number, 1), i.currencyCode), 1);
+    // Existing transactions available to absorb a duplicate, per key. Order
+    // matters only for which expense gets ticked: an already-checked one takes a
+    // line first (so one bank line never confirms a second entry), a cash or
+    // planned one last (the bank cannot confirm it).
+    const slots = new Map<string, Slot[]>();
+    const add = (k: string, slot: Slot) => {
+      const list = slots.get(k);
+      if (list) list.push(slot);
+      else slots.set(k, [slot]);
+    };
+    for (const e of exps) {
+      add(keyOf(toIso(e.date), cents(e.amount as unknown as number, -1), e.currencyCode), {
+        id: e.id,
+        rank: e.isCleared ? 0 : isConfirmable(e) ? 1 : 2,
+      });
+    }
+    for (const i of incs) {
+      add(keyOf(toIso(i.date), cents(i.amount as unknown as number, 1), i.currencyCode), { rank: 0 });
+    }
+    for (const list of slots.values()) list.sort((a, b) => a.rank - b.rank);
 
     const rowKey = (r: ImportRow) =>
       keyOf(r.date, cents(r.amount, r.kind === 'expense' ? -1 : 1), r.currencyCode);
@@ -154,18 +197,19 @@ export class ImportBankDedupService {
     // consume their slot first to avoid double-counting against content dups.
     for (const r of candidates) {
       if (!r.alreadyImported) continue;
-      const k = rowKey(r);
-      if ((counts.get(k) ?? 0) > 0) bump(k, -1);
+      const list = slots.get(rowKey(r));
+      if (!list?.length) continue;
+      const own = r.matchedExpenseId ? list.findIndex((s) => s.id === r.matchedExpenseId) : -1;
+      list.splice(Math.max(own, 0), 1);
     }
 
     // Greedily flag remaining rows that still have an existing match available.
     for (const r of candidates) {
       if (r.alreadyImported) continue;
-      const k = rowKey(r);
-      if ((counts.get(k) ?? 0) > 0) {
-        r.alreadyImported = true;
-        bump(k, -1);
-      }
+      const slot = slots.get(rowKey(r))?.shift();
+      if (!slot) continue;
+      r.alreadyImported = true;
+      if (slot.rank === 1) r.matchedExpenseId = slot.id;
     }
   }
 

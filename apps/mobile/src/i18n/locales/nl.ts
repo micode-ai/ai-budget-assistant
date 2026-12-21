@@ -1463,6 +1463,13 @@ export default {
     possibleMerge: 'Mogelijk duplicaat',
     mergeWithExisting: 'Samenvoegen met bestaande',
     importAsNew: 'Importeren als nieuw',
+    checked: {
+      confirmed: 'Je invoer die dit afschrift bevestigt: {{count}}',
+      toggle: 'Deze en de geïmporteerde regels als gecontroleerd markeren',
+      done: 'Als gecontroleerd gemarkeerd: {{count}}',
+      showUnchecked: 'Niet-gecontroleerde tonen',
+      confirmOnly: 'Markeren als gecontroleerd ({{count}})',
+    },
     transfers: {
       title: 'Lijkt op overboekingen tussen je rekeningen',
       hint: 'Deze regels komen overeen met een transactie die al in een andere rekening van je is geïmporteerd. Accepteer om elk paar als één overboeking op te slaan in plaats van een uitgave en een inkomst.',

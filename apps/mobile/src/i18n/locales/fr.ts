@@ -1463,6 +1463,13 @@ export default {
     possibleMerge: 'Possible doublon',
     mergeWithExisting: 'Fusionner avec l\'existant',
     importAsNew: 'Importer comme nouveau',
+    checked: {
+      confirmed: 'Vos saisies confirmées par ce relevé : {{count}}',
+      toggle: 'Les marquer comme vérifiées, ainsi que les lignes importées',
+      done: 'Saisies marquées comme vérifiées : {{count}}',
+      showUnchecked: 'Voir les non vérifiées',
+      confirmOnly: 'Marquer comme vérifiées ({{count}})',
+    },
     transfers: {
       title: 'On dirait des virements entre vos comptes',
       hint: 'Ces lignes correspondent à une opération déjà importée dans un autre de vos comptes. Acceptez pour enregistrer chaque paire comme un seul virement au lieu d\'une dépense et d\'un revenu.',

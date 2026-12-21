@@ -10,5 +10,5 @@ Body `{ through: 'YYYY-MM-DD', cleared?: boolean (default true) }`. Marks every 
 **Pure `clearedProgress(rows)`** (`apps/mobile/src/features/expenses/clearedMark.ts`): `{ checked, total }` over non-planned rows;
 `filterUnchecked(rows)`.
 
-**Invariants**: viewers cannot toggle; a planned expense is not counted; imported rows start unchecked (pre-check on statement match is a follow-up);
+**Invariants**: viewers cannot toggle; a planned expense is not counted; imported rows start unchecked unless the import ticks them (`statement-import-auto-check.md`);
 the bulk update bumps `syncVersion`.

@@ -15,6 +15,8 @@ import { applyCurrencyOverride } from '@/features/import/applyCurrencyOverride';
 import { buildCommitMappingContext } from '@/features/import/buildCommitMappingContext';
 import { MIN_REPORT_EXPENSES } from '@/features/import/importReport';
 import { exitImportFlow } from '@/features/import/importExit';
+import { confirmableIds, statementRange } from '@/features/import/statementCheck';
+import { openStatementLeftovers } from '@/features/import/openStatementLeftovers';
 import {
   buildTransferPairs,
   effectiveAcceptedRowIdxs,
@@ -90,6 +92,18 @@ export function useImportPreview() {
     [rows, currencyOverride],
   );
 
+  // Tick confirmed entries and imported rows as checked against the bank.
+  const [markChecked, setMarkChecked] = useState(true);
+  const confirmedIds = useMemo(
+    () =>
+      confirmableIds(
+        rows,
+        currencyOverride,
+        preview?.status === 'parsed' ? preview.currencyAssumed : undefined,
+      ),
+    [rows, currencyOverride, preview],
+  );
+
   const toggle = (idx: number) => setSelected((prev) => toggleSelected(prev, idx));
   const deselectRow = (idx: number) => setSelected((prev) => deselect(prev, idx));
 
@@ -127,6 +141,7 @@ export function useImportPreview() {
       const result = await api.importBankCommit({
         rows: rowsToCommit(effectiveRows, selected),
         ...(transferPairs ? { transferPairs } : {}),
+        ...(markChecked ? { markCleared: true, confirmedExpenseIds: confirmedIds } : {}),
         // The parser that actually read the file (not the picked id: the server
         // may have fallen back). A mapper trip below overrides it.
         ...(preview.detectedBankId ? { bankId: preview.detectedBankId } : {}),
@@ -142,6 +157,10 @@ export function useImportPreview() {
         void wallet.loadWallet();
         void wallet.loadAccountSummaries();
       }
+
+      const range = markChecked ? statementRange(rows) : null;
+      const checked = result.checkedExpenses ?? 0;
+      useImportStore.getState().setStatementCheck(range ? { range, checked } : null);
 
       // A real statement gets the instant report (ABA-643); a handful of rows keeps the plain alert.
       if (result.batchId && result.createdExpenses >= MIN_REPORT_EXPENSES) {
@@ -162,7 +181,11 @@ export function useImportPreview() {
       if ((result.skippedTransferPairs ?? 0) > 0) {
         summaryLines.push(t('bankImport.transfers.skipped', { count: result.skippedTransferPairs }));
       }
+      if (checked > 0) summaryLines.push(t('bankImport.checked.done', { count: checked }));
       showAlert(t('common.done'), summaryLines.join('\n'), [
+        ...(range
+          ? [{ text: t('bankImport.checked.showUnchecked'), onPress: () => openStatementLeftovers(range) }]
+          : []),
         { text: t('common.ok'), onPress: exitImportFlow },
       ]);
     } catch (err) {
@@ -189,6 +212,9 @@ export function useImportPreview() {
     toggle,
     deselectRow,
     handleSetTransferAccepted,
+    markChecked,
+    setMarkChecked,
+    confirmedCount: confirmedIds.length,
     pickBank,
     handleImport,
   };

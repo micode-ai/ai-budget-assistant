@@ -27,6 +27,12 @@ More banks are added over time. If yours isn't listed yet, use **Other** and map
 
 The app skips rows that already exist in your account by matching on date, amount, and currency — importing the same file twice won't create duplicates. Matched rows are unchecked by default; re-check one if it's genuinely a separate transaction.
 
+## Entries the statement confirms
+
+If you log expenses by hand, the preview shows how many of them this statement confirms. With **Mark them and the imported rows as checked** on (the default), importing ticks those entries and the new ones, even when there is nothing new to add. Cash entries are never ticked. Switch it off to leave everything unticked.
+
+After the import, **Show unchecked** opens your transactions for the statement's dates with only the unticked, non-cash expenses: things the bank does not show, double entries or wrong amounts. Undoing an import removes the imported rows but leaves the ticks on your own entries.
+
 ## Where to find your bank's export
 
 - **mBank**: Web banking → Historia operacji → Eksport → CSV

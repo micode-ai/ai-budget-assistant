@@ -20,8 +20,18 @@ The bulk call sends the **ids of the rows the user saw** (server PK or local id,
 - The bulk call bumps `syncVersion`.
 - The pull must map `isCleared` (and `worthIt`) onto the built expense: `upsertExpense` writes both columns from that object, so an omitted field resets every local tick or rating on each pull. `worthIt` had been reset this way since ABA-875; fixed together with this.
 
+## Ticking from a bank statement (ABA-999)
+
+The bank import preview returns `matchedExpenseId` on a matched expense row, and the commit ticks those
+entries and the inserted rows when `markCleared` is true. Matching lives in
+[bank-statement-import](bank-statement-import.md). On the client:
+`apps/mobile/src/features/import/statementCheck.ts` (pure), `ImportCheckedCard` (preview),
+`StatementCheckCard` (report), `openStatementLeftovers`, and `ExpenseFilters.statementRange`, which
+overrides the period, hides cash and planned rows, is cleared by choosing any period, and shows as a
+removable chip in `ClearedBar`. The bar stays visible while it is set, even with nothing to list.
+
 ## Known gaps
-Expenses only (no incomes); imported rows are not pre-checked on a statement match; the bulk tick ticks the shown rows, with no date picker.
+Expenses only (no incomes); the bulk tick ticks the shown rows, with no date picker.
 
 ## History
-[ABA-944](https://github.com/micode-ai/ai-budget-assistant/issues/984).
+[ABA-944](https://github.com/micode-ai/ai-budget-assistant/issues/984) · [ABA-999](https://github.com/micode-ai/ai-budget-assistant/issues/1042) (ticked from a statement).

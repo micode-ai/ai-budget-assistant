@@ -25,6 +25,12 @@
 
 Die App überspringt Zeilen, die bereits im Konto vorhanden sind, durch Abgleich von Datum, Betrag und Währung.
 
+## Vom Auszug bestätigte Einträge
+
+Wenn du Ausgaben von Hand erfasst, zeigt die Vorschau, wie viele davon dieser Auszug bestätigt. Ist **Diese und die importierten Zeilen als geprüft markieren** aktiv (Standard), hakt der Import diese Einträge und die neuen ab, auch wenn es nichts Neues hinzuzufügen gibt. Bareinträge werden nie abgehakt. Schalte die Option aus, um nichts abzuhaken.
+
+Nach dem Import öffnet **Ungeprüfte anzeigen** deine Transaktionen im Zeitraum des Auszugs, nur mit nicht abgehakten Ausgaben ohne Bargeld: was die Bank nicht zeigt, doppelte Einträge oder falsche Beträge. Wird ein Import rückgängig gemacht, verschwinden die importierten Zeilen, die Haken an deinen eigenen Einträgen bleiben.
+
 ## Wo du den Export in deiner Bank findest
 
 - **Revolut**: Revolut-App → Start → Konten → Währung wählen → Mehr (...) → Kontoauszug → Zeitraum und Dokumenttyp **Excel** wählen → Generieren

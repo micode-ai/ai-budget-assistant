@@ -4221,6 +4221,12 @@ Novos bancos são adicionados com o tempo. Se o seu ainda não estiver na lista,
 
 O app ignora as linhas que já existem na sua conta, comparando data, valor e moeda — importar o mesmo arquivo duas vezes não cria duplicatas. As linhas coincidentes ficam desmarcadas por padrão; marque de novo se for mesmo uma transação diferente.
 
+## Lançamentos confirmados pelo extrato
+
+Se você lança as despesas à mão, a prévia mostra quantas delas este extrato confirma. Com **Marcar como conferidos, junto com as linhas importadas** ativado (padrão), a importação marca esses lançamentos e os novos, mesmo que não haja nada novo para adicionar. Despesas em dinheiro nunca são marcadas. Desative para não marcar nada.
+
+Depois de importar, **Ver não conferidos** abre as transações nas datas do extrato só com as despesas não marcadas e que não são em dinheiro: o que o banco não mostra, lançamentos duplicados ou valores errados. Desfazer uma importação remove as linhas importadas, mas mantém as marcas nos seus lançamentos.
+
 ## Onde encontrar a exportação do seu banco
 
 - **mBank**: Web banking → Historia operacji → Eksport → CSV

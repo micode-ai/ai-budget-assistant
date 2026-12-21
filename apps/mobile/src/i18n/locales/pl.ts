@@ -1477,6 +1477,13 @@ export default {
     possibleMerge: 'Możliwy duplikat',
     mergeWithExisting: 'Scal z istniejącą',
     importAsNew: 'Importuj jako nową',
+    checked: {
+      confirmed: 'Twoje wpisy potwierdzone przez ten wyciąg: {{count}}',
+      toggle: 'Oznacz je i zaimportowane pozycje jako sprawdzone',
+      done: 'Wpisy oznaczone jako sprawdzone: {{count}}',
+      showUnchecked: 'Pokaż niesprawdzone',
+      confirmOnly: 'Oznacz jako sprawdzone ({{count}})',
+    },
     transfers: {
       title: 'Wygląda na przelewy między Twoimi kontami',
       hint: 'Te wiersze pasują do transakcji zaimportowanej już na inne Twoje konto. Zaakceptuj, aby zapisać każdą parę jako jeden przelew zamiast wydatku i przychodu.',

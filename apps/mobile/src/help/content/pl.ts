@@ -4157,6 +4157,12 @@ Chcesz polecić aplikację bez programu poleceń? Otwórz **Ustawienia → Udost
 
 Aplikacja pomija wiersze, które już istnieją w koncie, dopasowując po dacie, kwocie i walucie.
 
+## Wpisy potwierdzone przez wyciąg
+
+Jeśli dodajesz wydatki ręcznie, podgląd pokazuje, ile z nich potwierdza ten wyciąg. Przy włączonej opcji **Oznacz je i zaimportowane pozycje jako sprawdzone** (domyślnie) import odznacza te wpisy oraz nowe, także wtedy, gdy nie ma nic nowego do dodania. Wpisy gotówkowe nigdy nie są odznaczane. Wyłącz opcję, aby nic nie odznaczać.
+
+Po imporcie **Pokaż niesprawdzone** otwiera transakcje z okresu wyciągu, tylko nieodznaczone i niegotówkowe wydatki: to, czego bank nie pokazuje, podwójne wpisy lub błędne kwoty. Cofnięcie importu usuwa zaimportowane pozycje, ale nie zdejmuje oznaczeń z twoich wpisów.
+
 ## Gdzie znaleźć eksport w swoim banku
 
 - **mBank**: Bankowość internetowa → Historia operacji → Eksport → CSV
