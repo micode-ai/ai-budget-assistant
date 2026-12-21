@@ -115,8 +115,11 @@ from `db/pendingSyncRepository.ts`, which counts rows with `sync_status IN ('pen
 table (expenses, incomes, account transfers, currency exchanges, budgets, investment transactions).
 The pure rule is `features/syncStatus/pendingSyncSummary.ts`. Tap offers "Sync now" via `runManualSync`.
 
-- **The chip counts `sync_status` rows only** (`PENDING_SYNC_TABLES`), never `sync_queue`. The queue's only
-  user is child costs (ABA-747), so a child write still waiting in `sync_queue` is not shown in the count.
+- **The chip counts `sync_status` rows of `PENDING_SYNC_TABLES` plus the child-cost rows of `sync_queue`**
+  ([ABA-994](https://github.com/micode-ai/ai-budget-assistant/issues/1037)) — child costs are the queue's only user, and before that a queued child write was
+  invisible. A queue row counts while `attempts < CHILD_QUEUE_MAX_ATTEMPTS` (the drain drops it after);
+  rejected once = failed. "Sync now" (`runManualSync`) also drains the current account's child queue.
+  A new entity synced through the queue must be added to this count, or it is invisible again.
 - Failed (`error`) rows show at once; `pending` rows only after 5 minutes, so brief offline stays quiet.
 - **Soft-deleted rows are never counted** (`is_deleted = 0` in `loadPendingRows`). A delete is sent once at delete time and its row is never marked synced afterwards, while the push loops skip `isDeleted` rows, so every deleted row stays `pending` forever — counting them showed "Waiting to sync: 52" right after a successful sync ([ABA-729](https://github.com/micode-ai/ai-budget-assistant/issues/766)). The count must equal what a sync would upload. Since ABA-749 a failed expense delete stays `pending` and is resent, but the chip still does not count it; the same holds for income deletes since ABA-754.
 - Web renders nothing: the SQLite mock returns no rows. Contract: `docs/contracts/pending-sync-status-indicator.md`.

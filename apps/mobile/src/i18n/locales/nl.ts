@@ -1118,6 +1118,7 @@ export default {
       currency_exchanges: 'Valutawissels',
       budgets: 'Budgetten',
       investment_transactions: 'Beleggingen',
+      child_costs: 'Kosten kinderen',
     },
   },
   settings: {

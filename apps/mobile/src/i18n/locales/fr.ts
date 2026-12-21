@@ -1118,6 +1118,7 @@ export default {
       currency_exchanges: 'Changes de devises',
       budgets: 'Budgets',
       investment_transactions: 'Investissements',
+      child_costs: 'Dépenses des enfants',
     },
   },
   settings: {

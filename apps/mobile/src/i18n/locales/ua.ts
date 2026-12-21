@@ -1130,6 +1130,7 @@ export default {
       currency_exchanges: 'Обмін валют',
       budgets: 'Бюджети',
       investment_transactions: 'Інвестиції',
+      child_costs: 'Витрати на дітей',
     },
   },
   settings: {

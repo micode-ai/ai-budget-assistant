@@ -60,7 +60,7 @@ import { maybeEncrypt } from '@/services/encryptionHelper';
 
 export type QueuedChildChange = StoredQueuedChildChange;
 
-const MAX_ATTEMPTS = 10;
+const MAX_ATTEMPTS = childRepo.CHILD_QUEUE_MAX_ATTEMPTS;
 
 /** How long a line change may stay undeliverable (expense on the server, line not) before it is dropped. */
 export const UNDELIVERABLE_LINE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
