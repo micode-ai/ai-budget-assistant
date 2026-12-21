@@ -565,6 +565,7 @@ Newest last within each section.
 - 2026-12-19 · [ABA-987](https://github.com/micode-ai/ai-budget-assistant/issues/1028) — a user reported "no categories to assign": All… sat off-screen past chips ending flush with the edge; moved first, and a frozen picker row whose ids die is now topped up · features/category-picker.md
 - 2026-12-20 · [ABA-988](https://github.com/micode-ai/ai-budget-assistant/issues/1029) — away mode: `User.nudgesPausedUntil` silences tracking-gap/activation/wrapped/close-out pushes centrally in `NotificationsService` (dropped, not held); presets in NotificationsSettings — `features/away-mode.md`.
 - 2026-12-21 · [ABA-989](https://github.com/micode-ai/ai-budget-assistant/issues/1030) — MCP read expansion: nine more read tools (receipt items, prices, tags, projects, debts, shopping, goals) and three scopes; existing scopes' meaning is never widened (a new data class gets a new scope), tier-1 refuses item/price tools outright, money totals are per currency — `features/mcp-connector.md`.
+- 2026-12-21 · [ABA-990](https://github.com/micode-ai/ai-budget-assistant/issues/1031) — MCP write tools: R5 settled — assistants write only behind the consent page's off-by-default "Allow changes" switch (server strips `*:write` unless `allow_write: true`), writes reuse the REST DTOs and adapters, updates count as destructive, and a per-grant write budget fails closed against prompt injection — `features/mcp-connector.md`.
 
 ## Queries
 

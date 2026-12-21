@@ -95,7 +95,7 @@ unset APP_TOKEN
   `/public/v1/account`, checks `/mcp` refuses that token, refreshes, revokes, checks the token is dead, and deletes
   the developer app. This is the public API's first real end-to-end run in production.
 - MCP mode fetches the three discovery documents, registers a client (`MCP smoke test`, loopback redirect), approves
-  with `resource` and no scope (so the default read scopes, `MCP_DEFAULT_SCOPES`), exchanges the code, checks `/public/v1/account`
+  with `resource` and no scope (so `MCP_DEFAULT_SCOPES`; with the "Allow changes" switch off the grant gets only the read scopes), exchanges the code, checks `/public/v1/account`
   refuses the MCP token (401), checks `/mcp` without a token answers 401 with the `resource_metadata` challenge, runs
   `initialize` + `tools/call list_accounts` (must contain `ACCOUNT_ID`), refreshes, repeats the call with the new
   token, revokes, and checks `/mcp` answers 401 `invalid_token`.

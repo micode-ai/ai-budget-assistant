@@ -1,11 +1,11 @@
 import React from 'react';
-import { ActivityIndicator, Image, Linking, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Image, Linking, Switch, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { ConsentState } from '@/features/oauth-consent/useConsent';
-import { consentAppDisplay, scopeIcon, scopeLabelKey } from '@/features/oauth-consent/consentDisplay';
+import { consentAppDisplay, isWriteScope, scopeIcon, scopeLabelKey } from '@/features/oauth-consent/consentDisplay';
 import type { OAuthConsentAccount } from '@/services/oauth.api';
 import { fontFamilies } from '@/theme/typography';
 
@@ -169,13 +169,38 @@ export function ConsentBody({ consent, desktop }: ConsentBodyProps) {
 
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>{t('oauthConsent.wantsTo', { app: app.name })}</Text>
-        {consent.scopes.map((scope) => (
+        {(consent.writeOptional ? consent.scopes.filter((s) => !isWriteScope(s)) : consent.scopes).map((scope) => (
           <View key={scope} style={styles.scopeRow}>
             <Ionicons name={scopeIcon(scope)} size={18} color={theme.colors.primary} />
             <Text style={styles.body}>{t(scopeLabelKey(scope))}</Text>
           </View>
         ))}
       </View>
+
+      {consent.writeOptional ? (
+        <View style={styles.section}>
+          <View style={styles.switchRow}>
+            <View style={styles.switchText}>
+              <Text style={styles.sectionTitle}>{t('oauthConsent.allowChanges')}</Text>
+              <Text style={styles.hint}>{t('oauthConsent.allowChangesHint')}</Text>
+            </View>
+            <Switch
+              value={consent.allowWrite}
+              onValueChange={consent.setAllowWrite}
+              disabled={submitting}
+              accessibilityLabel={t('oauthConsent.allowChanges')}
+            />
+          </View>
+          {consent.allowWrite
+            ? consent.scopes.filter(isWriteScope).map((scope) => (
+                <View key={scope} style={styles.scopeRow}>
+                  <Ionicons name={scopeIcon(scope)} size={18} color={theme.colors.warning} />
+                  <Text style={styles.body}>{t(scopeLabelKey(scope))}</Text>
+                </View>
+              ))
+            : null}
+        </View>
+      ) : null}
 
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>{t('oauthConsent.accountTitle')}</Text>
@@ -356,6 +381,19 @@ const createStyles = (theme: Theme) => ({
   sectionTitle: {
     ...theme.textStyles.bodyLargeSemiBold,
     color: theme.colors.textPrimary,
+  },
+  switchRow: {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    gap: theme.spacing[3],
+  },
+  switchText: {
+    flex: 1,
+    gap: theme.spacing[1],
+  },
+  hint: {
+    ...theme.textStyles.bodySm,
+    color: theme.colors.textSecondary,
   },
   scopeRow: {
     flexDirection: 'row' as const,

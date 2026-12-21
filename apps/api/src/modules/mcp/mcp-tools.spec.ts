@@ -7,7 +7,7 @@ import { listPublicIncomes } from '../public-api/public-incomes.query';
 import { toPublicExpense } from '../public-api/mappers/public-expense.mapper';
 import { listConnectedAccounts } from '../public-api/public-read.views';
 import { createMcpServer, type McpServerContext } from './mcp-server.factory';
-import { MCP_MAX_ROWS, MCP_TOOL_NAMES } from './mcp-tools';
+import { MCP_DELETES_PER_WINDOW, MCP_MAX_ROWS, MCP_TOOL_NAMES, MCP_WRITES_PER_WINDOW } from './mcp-tools';
 
 jest.mock('../public-api/public-expenses.query', () => ({
   listPublicExpenses: jest.fn(),
@@ -65,6 +65,11 @@ describe('MCP tools', () => {
   let prisma: { category: { findMany: jest.Mock } };
   let priceHistory: { listProducts: jest.Mock; getProductDetail: jest.Mock };
   let debts: { getDebtSummary: jest.Mock };
+  let expenseWriter: { create: jest.Mock; update: jest.Mock; remove: jest.Mock };
+  let incomeWriter: { create: jest.Mock; update: jest.Mock; remove: jest.Mock };
+  let writeHits: Map<string, number>;
+  let cache: { incrementWindowWithTtl: jest.Mock };
+  let shopping: { addItem: jest.Mock; updateItem: jest.Mock; deleteItem: jest.Mock; resolveOrCreateDefaultForAdd: jest.Mock };
   let logs: string[];
 
   beforeEach(async () => {
@@ -82,6 +87,21 @@ describe('MCP tools', () => {
     prisma = { category: { findMany: jest.fn(async () => []) } };
     priceHistory = { listProducts: jest.fn(async () => []), getProductDetail: jest.fn() };
     debts = { getDebtSummary: jest.fn(async () => ({ lent: [], borrowed: [], totals: {} })) };
+    expenseWriter = { create: jest.fn(async () => ({ id: EXP_ID, isNew: true })), update: jest.fn(async () => ({ id: EXP_ID })), remove: jest.fn(async () => undefined) };
+    incomeWriter = { create: jest.fn(), update: jest.fn(), remove: jest.fn(async () => undefined) };
+    writeHits = new Map();
+    cache = {
+      incrementWindowWithTtl: jest.fn(async (key: string) => {
+        writeHits.set(key, (writeHits.get(key) ?? 0) + 1);
+        return { hits: writeHits.get(key)!, ttlMs: 300_000 };
+      }),
+    };
+    shopping = {
+      addItem: jest.fn(async () => ({})),
+      updateItem: jest.fn(async () => ({ id: 'it-1', rawLabel: 'Mleko', quantity: 2, unitPrice: null, note: null, isChecked: true })),
+      deleteItem: jest.fn(async () => undefined),
+      resolveOrCreateDefaultForAdd: jest.fn(async () => ({ id: 'list-default' })),
+    };
     const ctx: McpServerContext = {
       bearer: BEARER,
       resource: RESOURCE,
@@ -91,6 +111,10 @@ describe('MCP tools', () => {
       analytics: analytics as never,
       priceHistory: priceHistory as never,
       debts: debts as never,
+      expenseWriter: expenseWriter as never,
+      incomeWriter: incomeWriter as never,
+      shopping: shopping as never,
+      cache: cache as never,
     };
     const server = createMcpServer(ctx);
     const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
@@ -107,7 +131,7 @@ describe('MCP tools', () => {
   const call = (name: string, args: Record<string, unknown> = {}) => client.callTool({ name, arguments: args }) as Promise<any>;
   const text = (r: any) => (r.content as Array<{ text: string }>).map((c) => c.text).join('\n');
 
-  it('tools/list returns exactly the eighteen tools, all read-only', async () => {
+  it('tools/list returns exactly the read and write tools, each annotated by its effect', async () => {
     const { tools } = await client.listTools();
     expect(tools.map((t) => t.name).sort()).toEqual(
       [
@@ -129,13 +153,30 @@ describe('MCP tools', () => {
         'list_shopping_lists',
         'get_shopping_list',
         'list_savings_goals',
+        'create_expense',
+        'update_expense',
+        'delete_expense',
+        'create_income',
+        'update_income',
+        'delete_income',
+        'add_shopping_items',
+        'update_shopping_item',
+        'remove_shopping_item',
       ].sort(),
     );
     expect([...MCP_TOOL_NAMES].sort()).toEqual(tools.map((t) => t.name).sort());
+    const writes = ['create_expense', 'update_expense', 'create_income', 'update_income', 'add_shopping_items', 'update_shopping_item'];
+    const deletes = ['delete_expense', 'delete_income', 'remove_shopping_item'];
     for (const t of tools) {
-      expect(t.annotations?.readOnlyHint).toBe(true);
-      expect(t.annotations?.destructiveHint).toBe(false);
-      expect(t.description).toMatch(/read-only/i);
+      const isWrite = writes.includes(t.name) || deletes.includes(t.name);
+      expect(t.annotations?.readOnlyHint).toBe(!isWrite);
+      // An update overwrites with no revision trail: destructive like a delete; a create is not.
+      expect(t.annotations?.destructiveHint).toBe(isWrite && !['create_expense', 'create_income', 'add_shopping_items'].includes(t.name));
+      if (isWrite) expect(t.description).toMatch(/go-ahead/);
+      else expect(t.description).toMatch(/read-only/i);
+    }
+    for (const n of ['create_expense', 'create_income', 'add_shopping_items']) {
+      expect(tools.find((t) => t.name === n)!.annotations?.idempotentHint).toBe(false);
     }
     const accountCurrency = ['list_expenses', 'get_expense', 'list_incomes', 'get_income', 'list_categories', 'list_budgets', 'get_budget', 'get_spending_summary'];
     for (const t of tools.filter((x) => accountCurrency.includes(x.name))) expect(t.description).toMatch(/account's currency/);
@@ -145,12 +186,142 @@ describe('MCP tools', () => {
     }
   });
 
-  it('no write tool and no receipt-image tool exists', async () => {
+  it('no receipt-image or budget-write tool exists', async () => {
     const { tools } = await client.listTools();
     for (const t of tools) {
-      expect(t.name).not.toMatch(/create|update|delete|write|set_|add_|remove|image|photo|download/i);
+      expect(t.name).not.toMatch(/image|photo|download/i);
       expect(JSON.stringify(t.inputSchema)).not.toMatch(/image|photo/i);
     }
+    expect(tools.some((t) => /^(create|update|delete)_budget/.test(t.name))).toBe(false);
+  });
+
+  it.each([
+    ['create_expense', { amount: '1.00', date: '2026-12-01' }, ['expenses:write']],
+    ['update_expense', { id: EXP_ID, amount: '2.00' }, ['expenses:write']],
+    ['delete_expense', { id: EXP_ID }, ['expenses:write']],
+    ['create_income', { amount: '1.00', date: '2026-12-01' }, ['incomes:write']],
+    ['delete_income', { id: EXP_ID }, ['incomes:write']],
+    ['add_shopping_items', { items: [{ label: 'Mleko' }] }, ['shopping:write']],
+    ['update_shopping_item', { item_id: EXP_ID, checked: true }, ['shopping:write']],
+    ['remove_shopping_item', { item_id: EXP_ID }, ['shopping:write']],
+  ])('%s requires %j, and without it nothing is written', async (name, args, scopes) => {
+    authorize.mockRejectedValueOnce(new PublicApiError(403, 'insufficient_scope', 'missing', { required: scopes as string[] }));
+    const r = await call(name as string, { account_id: ACC2, ...(args as object) });
+    expect(authorize).toHaveBeenCalledWith(BEARER, expect.objectContaining({ requiredScopes: scopes, accountId: ACC2, resource: RESOURCE }));
+    expect(text(r)).toMatch(/^insufficient_scope: /);
+    for (const m of [expenseWriter.create, expenseWriter.update, expenseWriter.remove, incomeWriter.create, incomeWriter.remove, shopping.addItem, shopping.updateItem, shopping.deleteItem]) {
+      expect(m).not.toHaveBeenCalled();
+    }
+  });
+
+  it('create_expense validates with the REST DTO, writes through the adapter with the grant context and a generated key, and answers the row', async () => {
+    (getPublicExpense as jest.Mock).mockResolvedValue({ id: EXP_ID });
+    const r = await call('create_expense', { amount: '12.50', date: '2026-12-01', description: 'Obiad' });
+    expect(r.isError).toBeFalsy();
+    const [ctx, key, body] = expenseWriter.create.mock.calls[0];
+    expect(ctx).toEqual({ accountId: 'acc-1', userId: 'user-1', clientDbId: 'c-1' });
+    expect(key).toMatch(/^[0-9a-f-]{36}$/);
+    expect(body).toMatchObject({ amount: '12.50', date: '2026-12-01', description: 'Obiad' });
+    expect(r.structuredContent.id).toBe(EXP_ID);
+    expect(text(r)).toMatch(/^Added: expense /);
+  });
+
+  it('create_expense: an idempotency_key is passed through and a repeat says so', async () => {
+    (getPublicExpense as jest.Mock).mockResolvedValue({ id: EXP_ID });
+    expenseWriter.create.mockResolvedValueOnce({ id: EXP_ID, isNew: false });
+    const key = '00000000-0000-4000-8000-00000000abcd';
+    const r = await call('create_expense', { amount: '1.00', date: '2026-12-01', idempotency_key: key });
+    expect(expenseWriter.create.mock.calls[0][1]).toBe(key);
+    expect(text(r)).toMatch(/^Already added/);
+  });
+
+  it('create_expense refuses what the REST DTO refuses (three decimals) as validation_failed, before writing', async () => {
+    const r = await call('create_expense', { amount: '1.005', date: '2026-12-01' });
+    expect(r.isError).toBe(true);
+    expect(text(r)).toMatch(/^validation_failed: .*amount/);
+    expect(expenseWriter.create).not.toHaveBeenCalled();
+  });
+
+  it('update_expense with no field to change is refused', async () => {
+    const r = await call('update_expense', { id: EXP_ID });
+    expect(text(r)).toMatch(/^validation_failed: /);
+    expect(expenseWriter.update).not.toHaveBeenCalled();
+  });
+
+  it('every write tool refuses a tier-1 account as account_encrypted, before writing', async () => {
+    authorize.mockResolvedValue(authorized({ accountId: ACC_ENC, encryptionTier: 1 }));
+    for (const [name, args] of [
+      ['create_expense', { amount: '1.00', date: '2026-12-01' }],
+      ['delete_income', { id: EXP_ID }],
+      ['add_shopping_items', { items: [{ label: 'Mleko' }] }],
+    ] as const) {
+      const r = await call(name, { account_id: ACC_ENC, ...args });
+      expect(text(r)).toMatch(/^account_encrypted: /);
+    }
+    expect(expenseWriter.create).not.toHaveBeenCalled();
+    expect(incomeWriter.remove).not.toHaveBeenCalled();
+    expect(shopping.addItem).not.toHaveBeenCalled();
+  });
+
+  it('add_shopping_items without list_id adds to the default list as the grantor, one fresh clientId per item', async () => {
+    (prisma as any).shoppingList = { findFirst: jest.fn(async () => ({ id: 'list-default', name: 'Dom', isDefault: true, isArchived: false, budgetCap: null })) };
+    (prisma as any).shoppingListItem = { findMany: jest.fn(async () => []) };
+    const r = await call('add_shopping_items', { items: [{ label: 'Mleko', quantity: 2 }, { label: 'Chleb' }] });
+    expect(shopping.resolveOrCreateDefaultForAdd).toHaveBeenCalledWith('acc-1', 'user-1');
+    expect(shopping.addItem).toHaveBeenCalledTimes(2);
+    const [acc, user, list, dto] = shopping.addItem.mock.calls[0];
+    expect([acc, user, list]).toEqual(['acc-1', 'user-1', 'list-default']);
+    expect(dto).toMatchObject({ rawLabel: 'Mleko', quantity: 2 });
+    expect(dto.clientId).not.toBe(shopping.addItem.mock.calls[1][3].clientId);
+    expect(text(r)).toBe('Added 2 items to Dom.');
+  });
+
+  it("a shopping item of another account (service NotFound) is not_found, not internal_error", async () => {
+    const { NotFoundException } = jest.requireActual('@nestjs/common');
+    shopping.deleteItem.mockRejectedValueOnce(new NotFoundException('Item not found'));
+    const r = await call('remove_shopping_item', { item_id: EXP_ID });
+    expect(text(r)).toMatch(/^not_found: /);
+  });
+
+  it('changes have their own per-grant budget, deletions a tighter one; read tools never touch it', async () => {
+    (getPublicExpense as jest.Mock).mockResolvedValue({ id: EXP_ID });
+    await call('list_tags');
+    expect(cache.incrementWindowWithTtl).not.toHaveBeenCalled();
+    writeHits.set('mcp:d:grant-1', MCP_DELETES_PER_WINDOW);
+    const r = await call('delete_expense', { id: EXP_ID });
+    expect(text(r)).toMatch(/^rate_limited: Too many deletions on this connection.*Retry in 300 seconds/);
+    expect(expenseWriter.remove).not.toHaveBeenCalled();
+    // A create still fits the general budget.
+    const ok = await call('create_expense', { amount: '1.00', date: '2026-12-01' });
+    expect(ok.isError).toBeFalsy();
+    writeHits.set('mcp:w:grant-1', MCP_WRITES_PER_WINDOW);
+    expect(text(await call('create_expense', { amount: '1.00', date: '2026-12-01' }))).toMatch(/^rate_limited: Too many changes/);
+  });
+
+  it('a Redis failure refuses the change (fails closed)', async () => {
+    cache.incrementWindowWithTtl.mockRejectedValueOnce(new Error('redis down'));
+    const r = await call('remove_shopping_item', { item_id: EXP_ID });
+    expect(text(r)).toMatch(/^unavailable: /);
+    expect(shopping.deleteItem).not.toHaveBeenCalled();
+  });
+
+  it('add_shopping_items with an idempotency_key derives the same clientIds on a retry', async () => {
+    (prisma as any).shoppingList = { findFirst: jest.fn(async () => ({ id: 'list-default', name: 'Dom', isDefault: true, isArchived: false, budgetCap: null })) };
+    (prisma as any).shoppingListItem = { findMany: jest.fn(async () => []) };
+    const args = { idempotency_key: '00000000-0000-4000-8000-00000000abcd', items: [{ label: 'Mleko' }, { label: 'Chleb' }] };
+    await call('add_shopping_items', args);
+    await call('add_shopping_items', args);
+    const ids = shopping.addItem.mock.calls.map((c) => c[3].clientId);
+    expect(ids[0]).toBe(ids[2]);
+    expect(ids[1]).toBe(ids[3]);
+    expect(ids[0]).not.toBe(ids[1]);
+    expect(ids[0]).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-8[0-9a-f]{3}-[0-9a-f]{12}$/);
+  });
+
+  it('update_shopping_item maps the fields and answers the item', async () => {
+    const r = await call('update_shopping_item', { item_id: EXP_ID, checked: true, unit_price: null });
+    expect(shopping.updateItem).toHaveBeenCalledWith('acc-1', EXP_ID, { isChecked: true, rawLabel: undefined, quantity: undefined, unitPrice: null, note: undefined });
+    expect(r.structuredContent).toMatchObject({ id: 'it-1', checked: true });
   });
 
   it.each([

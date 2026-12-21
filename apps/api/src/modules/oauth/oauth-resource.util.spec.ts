@@ -79,7 +79,7 @@ describe('mcp.config', () => {
     expect(isMcpEnabled(cfg({ PUBLIC_API_ENABLED: 'true', MCP_ENABLED: '1' }))).toBe(false);
   });
 
-  it('default and allowed scopes are the eight read scopes', () => {
+  it('default and allowed scopes: the read scopes plus the opt-in writes', () => {
     const reads = [
       'expenses:read',
       'categories:read',
@@ -89,6 +89,9 @@ describe('mcp.config', () => {
       'debts:read',
       'shopping:read',
       'goals:read',
+      'expenses:write',
+      'incomes:write',
+      'shopping:write',
     ];
     expect([...MCP_DEFAULT_SCOPES]).toEqual(reads);
     expect([...DCR_ALLOWED_SCOPES]).toEqual(reads);

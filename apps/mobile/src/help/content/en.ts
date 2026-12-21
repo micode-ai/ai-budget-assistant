@@ -5816,6 +5816,7 @@ When an app has several accounts, it tells us which one each request is about �
 - **See who owes whom: names, amounts and repayments** — the app can read the debts you recorded: who lent or borrowed, the amounts, repayments and due dates.
 - **See your shopping lists** — the app can read your shopping lists and their items.
 - **See your savings goals and progress** — the app can read your goals with the target, the amount saved and the deadline.
+- **Add, tick off, change and remove shopping-list items** — offered only to an AI assistant, under the **Allow changes** switch.
 
 Every connected app can also see the name, type and currency of the accounts you ticked, and your name. It never gets your e-mail address, and it can never see an account you did not tick.
 
@@ -5856,9 +5857,11 @@ You can let an AI assistant such as Claude or ChatGPT read your AI Budget data a
 2. The assistant opens an AI Budget page where you sign in as usual. It shows the assistant's own name and the note **registered automatically by an AI assistant** — we have not checked such an assistant, so only connect one you started yourself. Tick the accounts it may use and tap **Allow**.
 3. Ask your question in the assistant.
 
-An assistant has **read-only** access: it can read expenses with the line items of your receipts and the prices of products across shops, income, categories, tags, projects, budgets, spending totals, debts, shopping lists and savings goals — so you can ask "how much did we spend on nappies this year?", "where was butter cheapest?" or "who still owes me money?". It cannot add, change or delete anything and it cannot download receipt photos. Accounts with full encryption cannot be connected, and text-encrypted accounts hide their encrypted text, exactly as for any connected app; receipt items and product prices are not available for them at all.
+By default an assistant has **read-only** access: it can read expenses with the line items of your receipts and the prices of products across shops, income, categories, tags, projects, budgets, spending totals, debts, shopping lists and savings goals — so you can ask "how much did we spend on nappies this year?", "where was butter cheapest?" or "who still owes me money?". It cannot add, change or delete anything and it cannot download receipt photos. Accounts with full encryption cannot be connected, and text-encrypted accounts hide their encrypted text, exactly as for any connected app; receipt items and product prices are not available for them at all.
 
 If you connected an assistant before December 2026, it does not see debts, shopping lists and savings goals yet. Connect it again in the assistant (in Claude: remove the connector and add it again) and allow the new permissions.
+
+**Allowing changes.** The connection page has an **Allow changes** switch, off by default. With it on, the assistant can also add, change and delete expenses and income, and add, tick off and remove shopping-list items — for example "add 23.50 at Lidl for groceries" or "put milk and bread on the list". It asks you before each change, and what it adds shows **Added via** and its name. It cannot change budgets, and text-encrypted accounts stay read-only. To take the permission back, connect the assistant again with the switch off.
 
 To cut an assistant off, open **Settings → Connected apps** and tap **Disconnect** next to it. It loses access at once.
 

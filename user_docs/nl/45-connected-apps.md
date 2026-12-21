@@ -31,6 +31,7 @@ Heeft een app meerdere rekeningen, dan geeft hij bij elk verzoek zelf aan om wel
 - **Zien wie wie wat schuldig is: namen, bedragen en terugbetalingen** — de app kan de schulden lezen die je hebt vastgelegd: wie aan wie leende, de bedragen, terugbetalingen en vervaldatums.
 - **Je boodschappenlijsten zien** — de app kan je boodschappenlijsten en de artikelen erop lezen.
 - **Je spaardoelen en de voortgang zien** — de app kan je doelen lezen met het doelbedrag, het gespaarde bedrag en de deadline.
+- **Artikelen op boodschappenlijsten toevoegen, afvinken, wijzigen en verwijderen** — alleen aangeboden aan een AI-assistent, onder de schakelaar **Wijzigingen toestaan**.
 
 Elke gekoppelde app ziet ook de naam, het type en de valuta van de rekeningen die je hebt aangevinkt, en jouw naam. Je e-mailadres krijgt hij nooit, en een rekening die je niet hebt aangevinkt ziet hij niet.
 
@@ -71,9 +72,11 @@ Je kunt een AI-assistent zoals Claude of ChatGPT toestaan je AI Budget-gegevens 
 2. De assistent opent een AI Budget-pagina waar je zoals gewoonlijk inlogt. Daarop staan de naam van de assistent en de opmerking **automatisch geregistreerd door een AI-assistent** — zo'n assistent hebben we niet gecontroleerd, koppel dus alleen een assistent die je zelf hebt gestart. Vink de rekeningen aan die hij mag gebruiken en tik op **Toestaan**.
 3. Stel je vraag in de assistent.
 
-Een assistent heeft **alleen leestoegang**: hij kan uitgaven lezen met de regels van je bonnetjes en de prijzen van producten in verschillende winkels, en verder inkomsten, categorieën, tags, projecten, budgetten, uitgaventotalen, schulden, boodschappenlijsten en spaardoelen — je kunt dus vragen "hoeveel hebben we dit jaar aan luiers uitgegeven?", "waar was boter het goedkoopst?" of "wie is mij nog geld schuldig?". Hij kan niets toevoegen, wijzigen of verwijderen en geen foto's van bonnetjes downloaden. Accounts met volledige versleuteling kunnen niet worden gekoppeld, en accounts met tekstversleuteling verbergen hun versleutelde tekst, net als voor elke gekoppelde app; bonregels en productprijzen zijn voor hen helemaal niet beschikbaar.
+Standaard heeft een assistent **alleen leestoegang**: hij kan uitgaven lezen met de regels van je bonnetjes en de prijzen van producten in verschillende winkels, en verder inkomsten, categorieën, tags, projecten, budgetten, uitgaventotalen, schulden, boodschappenlijsten en spaardoelen — je kunt dus vragen "hoeveel hebben we dit jaar aan luiers uitgegeven?", "waar was boter het goedkoopst?" of "wie is mij nog geld schuldig?". Hij kan niets toevoegen, wijzigen of verwijderen en geen foto's van bonnetjes downloaden. Accounts met volledige versleuteling kunnen niet worden gekoppeld, en accounts met tekstversleuteling verbergen hun versleutelde tekst, net als voor elke gekoppelde app; bonregels en productprijzen zijn voor hen helemaal niet beschikbaar.
 
 Heb je een assistent vóór december 2026 gekoppeld, dan ziet hij schulden, boodschappenlijsten en spaardoelen nog niet. Koppel hem opnieuw in de assistent (in Claude: verwijder de connector en voeg hem opnieuw toe) en sta de nieuwe rechten toe.
+
+**Wijzigingen toestaan.** Op de koppelpagina staat de schakelaar **Wijzigingen toestaan**, standaard uit. Staat hij aan, dan kan de assistent ook uitgaven en inkomsten toevoegen, wijzigen en verwijderen, en artikelen op boodschappenlijsten toevoegen, afvinken en verwijderen — bijvoorbeeld "voeg 23,50 bij Lidl toe voor boodschappen" of "zet melk en brood op de lijst". Hij vraagt het je vóór elke wijziging, en wat hij toevoegt toont **Toegevoegd via** met zijn naam. Budgetten kan hij niet wijzigen, en accounts met tekstversleuteling blijven alleen-lezen. Om de toestemming in te trekken, koppel je de assistent opnieuw met de schakelaar uit.
 
 Om een assistent los te koppelen open je **Instellingen → Gekoppelde apps** en tik je ernaast op **Ontkoppelen**. Hij verliest direct de toegang.
 

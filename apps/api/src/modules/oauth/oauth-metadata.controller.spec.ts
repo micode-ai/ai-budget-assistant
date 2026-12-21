@@ -6,7 +6,7 @@ import { McpEnabledGuard } from './guards/mcp-enabled.guard';
 const cfg = (env: Record<string, string | undefined>): ConfigService =>
   ({ get: (k: string) => env[k] }) as unknown as ConfigService;
 const ON = { PUBLIC_API_ENABLED: 'true', MCP_ENABLED: 'true' };
-const READ_SCOPES = ['expenses:read', 'categories:read', 'incomes:read', 'budgets:read', 'analytics:read', 'debts:read', 'shopping:read', 'goals:read'];
+const READ_SCOPES = ['expenses:read', 'categories:read', 'incomes:read', 'budgets:read', 'analytics:read', 'debts:read', 'shopping:read', 'goals:read', 'expenses:write', 'incomes:write', 'shopping:write'];
 
 describe('OAuthMetadataController', () => {
   it('is guarded by McpEnabledGuard at class level (every route 404s with either flag off)', () => {

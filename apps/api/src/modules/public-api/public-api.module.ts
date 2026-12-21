@@ -39,6 +39,6 @@ import { PublicIncomeWriteAdapter } from './public-income-write.adapter';
   controllers: [PublicAccountController, PublicAccountsController, PublicBudgetsController, PublicCategoriesController, PublicExpensesController, PublicIncomesController, PublicAnalyticsController],
   providers: [PublicApiAuthGuard, PublicApiAuthorizer, PublicApiRateLimitService, PublicApiExceptionFilter, PublicWriteGuard, PublicExpenseWriteAdapter, PublicIncomeWriteAdapter, PublicBudgetWriteAdapter, PublicAnalyticsService],
   // PublicApiAuthorizer and PublicAnalyticsService also serve the MCP tools (McpModule).
-  exports: [PublicApiAuthGuard, PublicApiAuthorizer, PublicApiRateLimitService, PublicApiExceptionFilter, PublicWriteGuard, PublicAnalyticsService],
+  exports: [PublicApiAuthGuard, PublicApiAuthorizer, PublicApiRateLimitService, PublicApiExceptionFilter, PublicWriteGuard, PublicAnalyticsService, PublicExpenseWriteAdapter, PublicIncomeWriteAdapter],
 })
 export class PublicApiModule {}

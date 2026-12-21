@@ -53,6 +53,8 @@ export function buildApproveBody(
   p: OAuthAuthorizeParams,
   decision: 'allow' | 'deny',
   accountIds: string[],
+  /** The "Allow changes" switch (ABA-990); `undefined` when the page did not offer it. */
+  allowWrite?: boolean,
 ): OAuthApproveBody {
   return {
     client_id: p.client_id,
@@ -63,6 +65,7 @@ export function buildApproveBody(
     code_challenge_method: p.code_challenge_method,
     ...(typeof p.resource === 'string' ? { resource: p.resource } : {}),
     ...(decision === 'allow' ? { account_ids: accountIds } : {}),
+    ...(decision === 'allow' && allowWrite !== undefined ? { allow_write: allowWrite } : {}),
     decision,
   };
 }

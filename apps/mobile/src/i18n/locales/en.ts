@@ -4494,6 +4494,8 @@ export default {
     byDeveloper: 'Made by {{name}}',
     privacyPolicy: 'Privacy policy',
     wantsTo: '{{app}} wants to:',
+    allowChanges: 'Allow changes',
+    allowChangesHint: 'Off: the assistant can only read. On: it can also add, change and delete expenses and income, and edit your shopping lists. It asks you before each change.',
     scopes: {
       expensesRead: 'See your expenses: amounts, dates, categories, items and tags',
       expensesWrite: 'Add, change and delete expenses',
@@ -4507,6 +4509,7 @@ export default {
       debtsRead: 'See who owes whom: names, amounts and repayments',
       shoppingRead: 'See your shopping lists',
       goalsRead: 'See your savings goals and progress',
+      shoppingWrite: 'Add, tick off, change and remove shopping-list items',
       unknown: 'An unknown permission',
     },
     accountTitle: 'Accounts to connect',

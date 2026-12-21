@@ -205,6 +205,39 @@ describe('useConsent', () => {
     expect(hook.current.status).toBe('done');
   });
 
+  it('no write switch offered: allow_write is not sent', async () => {
+    mockPreview.mockResolvedValue(PREVIEW);
+    mockApprove.mockResolvedValue({ redirectTo: 'https://app.example.com/cb?code=c' });
+    const hook = await renderConsent();
+    expect(hook.current.writeOptional).toBe(false);
+    act(() => hook.current.toggle('a-main'));
+    await act(async () => {
+      await hook.current.allow();
+    });
+    expect(mockApprove.mock.calls[0][0]).not.toHaveProperty('allow_write');
+  });
+
+  it('ABA-990: the write switch starts off and sends allow_write false; turned on it sends true', async () => {
+    mockPreview.mockResolvedValue({ ...PREVIEW, writeOptional: true, writeConnected: false });
+    mockApprove.mockResolvedValue({ redirectTo: 'https://app.example.com/cb?code=c' });
+    const hook = await renderConsent();
+    expect(hook.current.writeOptional).toBe(true);
+    expect(hook.current.allowWrite).toBe(false);
+    act(() => hook.current.toggle('a-main'));
+    await act(async () => {
+      await hook.current.allow();
+    });
+    expect(mockApprove.mock.calls[0][0]).toMatchObject({ allow_write: false, decision: 'allow' });
+  });
+
+  it('ABA-990: a connection that already may write starts the switch on, and the user can turn it on/off', async () => {
+    mockPreview.mockResolvedValue({ ...PREVIEW, writeOptional: true, writeConnected: true });
+    const hook = await renderConsent();
+    expect(hook.current.allowWrite).toBe(true);
+    act(() => hook.current.setAllowWrite(false));
+    expect(hook.current.allowWrite).toBe(false);
+  });
+
   it('re-consent pre-ticks the connected accounts, flags isReconsent, and drops a connected viewer row', async () => {
     mockPreview.mockResolvedValue({
       ...PREVIEW,

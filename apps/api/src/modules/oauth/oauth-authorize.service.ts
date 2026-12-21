@@ -17,7 +17,7 @@ import { InvalidScopeError, parseScopeParam, type PublicScope } from './oauth-sc
 import { generateToken, sha256Hex } from './oauth-crypto.util';
 import { OAUTH_CODE_TTL_SEC, oauthCodeKey, type OAuthCodePayload } from './oauth-code';
 import { InvalidTargetError, assertClientResource, parseResourceParam } from './oauth-resource.util';
-import { assertScopesAllowedForClient, defaultScopesForClient } from './oauth-scope-policy';
+import { assertScopesAllowedForClient, defaultScopesForClient, grantedScopesForApproval, isWriteScope } from './oauth-scope-policy';
 import type { AuthorizeApproveDto, AuthorizePreviewQueryDto } from './dto/authorize.dto';
 
 export const CONNECTED_APPS_URL = 'https://app.ai-budget.pl/settings/connected-apps';
@@ -70,6 +70,14 @@ export interface AuthorizePreview {
     redirectHost: string | null;
   };
   scopes: PublicScope[];
+  /**
+   * ABA-990: true when an assistant-registered client asked for a `*:write` scope. The consent page then
+   * shows the "Allow changes" switch (off by default) and lists the write scopes under it; the approve's
+   * `allow_write` decides whether they are granted.
+   */
+  writeOptional: boolean;
+  /** The user's current active grant for this client already holds a `*:write` scope (the switch's start position on a reconnect). */
+  writeConnected: boolean;
   accounts: AuthorizePreviewAccount[];
 }
 
@@ -124,7 +132,7 @@ export class OAuthAuthorizeService {
   async preview(userId: string, q: AuthorizePreviewQueryDto): Promise<AuthorizePreview> {
     const { client, scopes, redirectUri } = await this.validate(q, { check: true, value: q.response_type });
 
-    const [developer, memberships, connectedRows] = await Promise.all([
+    const [developer, memberships, connectedRows, activeGrant] = await Promise.all([
       // Owner-less (dynamic-registration) clients have no publisher to show.
       client.ownerUserId
         ? this.prisma.user.findUnique({ where: { id: client.ownerUserId }, select: { name: true } })
@@ -138,8 +146,13 @@ export class OAuthAuthorizeService {
         where: { grant: { clientId: client.id, userId, revokedAt: null } },
         select: { accountId: true },
       }),
+      this.prisma.oAuthGrant.findFirst({
+        where: { clientId: client.id, userId, revokedAt: null },
+        select: { scopes: true },
+      }),
     ]);
     const connected = new Set(connectedRows.map((r) => r.accountId));
+    const writeOptional = client.source === 'mcp_dcr' && scopes.some(isWriteScope);
 
     return {
       app: {
@@ -153,6 +166,8 @@ export class OAuthAuthorizeService {
         redirectHost: client.source === 'mcp_dcr' ? redirectHostOf(redirectUri) : null,
       },
       scopes,
+      writeOptional,
+      writeConnected: writeOptional && (activeGrant?.scopes ?? []).some(isWriteScope),
       accounts: memberships.map((m) => {
         const encrypted = m.account.encryptionTier >= 2;
         const viewer = m.role === 'viewer';
@@ -208,7 +223,9 @@ export class OAuthAuthorizeService {
       memberships.push(membership);
     }
 
-    const { grant, addedAccountIds } = await this.grants.replaceActive(req.client.id, userId, accountIds, req.scopes);
+    // ABA-990: an assistant's write scopes only on the user's explicit "Allow changes".
+    const scopes = grantedScopesForApproval(req.client, req.scopes, dto.allow_write);
+    const { grant, addedAccountIds } = await this.grants.replaceActive(req.client.id, userId, accountIds, scopes);
 
     // Newly connected accounts are real connections (they show in Connected apps) whether or not the
     // code below is stored, so the e-mail goes out here; a retry after a failed store adds nothing new.
@@ -231,7 +248,7 @@ export class OAuthAuthorizeService {
       clientDbId: req.client.id,
       redirectUri: req.redirectUri,
       codeChallenge: req.codeChallenge,
-      scopes: req.scopes,
+      scopes,
       // Only an MCP-bound code carries the key: a public-API code stays exactly as before.
       ...(req.resource !== null ? { resource: req.resource } : {}),
     };

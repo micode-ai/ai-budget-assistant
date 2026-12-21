@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { ApiExcludeController } from '@nestjs/swagger';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import type { Request, Response } from 'express';
+import { CacheService } from '../../common/cache/cache.service';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
 import { PrismaService } from '../../database/prisma.service';
 import { BudgetsService } from '../budgets/budgets.service';
@@ -12,6 +13,9 @@ import { mcpResourceUrl } from '../oauth/mcp.config';
 import { PriceHistoryService } from '../price-history/price-history.service';
 import { PublicAnalyticsService } from '../public-api/public-analytics.service';
 import { PublicApiAuthorizer } from '../public-api/public-api-authorizer.service';
+import { PublicExpenseWriteAdapter } from '../public-api/public-expense-write.adapter';
+import { PublicIncomeWriteAdapter } from '../public-api/public-income-write.adapter';
+import { ShoppingListService } from '../shopping-list/shopping-list.service';
 import { authenticateMcp } from './mcp-auth';
 import { createMcpServer } from './mcp-server.factory';
 
@@ -45,6 +49,10 @@ export class McpController {
     private readonly analytics: PublicAnalyticsService,
     private readonly priceHistory: PriceHistoryService,
     private readonly debts: DebtsService,
+    private readonly expenseWriter: PublicExpenseWriteAdapter,
+    private readonly incomeWriter: PublicIncomeWriteAdapter,
+    private readonly shopping: ShoppingListService,
+    private readonly cache: CacheService,
   ) {}
 
   @Post()
@@ -72,6 +80,10 @@ export class McpController {
       analytics: this.analytics,
       priceHistory: this.priceHistory,
       debts: this.debts,
+      expenseWriter: this.expenseWriter,
+      incomeWriter: this.incomeWriter,
+      shopping: this.shopping,
+      cache: this.cache,
     });
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     res.on('close', () => {

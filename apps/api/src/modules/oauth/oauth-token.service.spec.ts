@@ -732,12 +732,12 @@ describe('OAuthTokenService resource binding and the registered-assistant policy
     expect(t.getTokens().find((x) => x.tokenHash === sha256Hex(first.refresh_token)).rotatedAt).toBeNull();
   });
 
-  it('a DCR client code holding a write scope in its grant is invalid_scope at exchange', async () => {
+  it('a DCR client code holding a refused scope (budgets:write) in its grant is invalid_scope at exchange', async () => {
     const t = build();
     t.clients[0].source = 'mcp_dcr';
-    t.grants[0].scopes = ['expenses:read', 'expenses:write'];
+    t.grants[0].scopes = ['expenses:read', 'budgets:write'];
     const e = await oauthErr(
-      t.svc.token(exchangeBody(t.putCode({ resource: MCP, scopes: ['expenses:read', 'expenses:write'] })), undefined),
+      t.svc.token(exchangeBody(t.putCode({ resource: MCP, scopes: ['expenses:read', 'budgets:write'] })), undefined),
     );
     expect(e.body.error).toBe('invalid_scope');
     expect(t.getTokens()).toHaveLength(0);

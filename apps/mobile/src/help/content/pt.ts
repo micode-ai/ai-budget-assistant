@@ -5817,6 +5817,7 @@ Quando uma aplicação tem várias contas, indica-nos a que conta se refere cada
 - **Ver quem deve a quem: nomes, montantes e reembolsos** — a aplicação pode ler as dívidas que registou: quem emprestou a quem, os montantes, os reembolsos e os prazos.
 - **Ver as suas listas de compras** — a aplicação pode ler as suas listas de compras e os respetivos artigos.
 - **Ver os seus objetivos de poupança e o progresso** — a aplicação pode ler os seus objetivos com o montante pretendido, o valor poupado e o prazo.
+- **Adicionar, assinalar, alterar e remover artigos das listas de compras** — oferecido apenas a um assistente de IA, sob o interruptor **Permitir alterações**.
 
 Qualquer aplicação ligada pode ver também o nome, o tipo e a moeda das contas que marcou, bem como o seu nome. Nunca recebe o seu endereço de e-mail e nunca pode ver uma conta que não tenha marcado.
 
@@ -5857,9 +5858,11 @@ Pode permitir que um assistente de IA, como o Claude ou o ChatGPT, leia os seus 
 2. O assistente abre uma página do AI Budget onde inicia sessão como habitualmente. A página mostra o nome do próprio assistente e a nota **registada automaticamente por um assistente de IA** — não verificámos esse assistente, por isso ligue apenas um que tenha sido o próprio a iniciar. Marque as contas que ele pode usar e toque em **Permitir**.
 3. Faça a sua pergunta no assistente.
 
-Um assistente tem acesso **só de leitura**: pode ler as despesas com as linhas dos seus talões e os preços dos produtos em várias lojas, as receitas, as categorias, as etiquetas, os projetos, os orçamentos, os totais de despesa, as dívidas, as listas de compras e os objetivos de poupança — por isso pode perguntar «quanto gastámos em fraldas este ano?», «onde estava a manteiga mais barata?» ou «quem ainda me deve dinheiro?». Não pode adicionar, alterar nem apagar nada, nem descarregar fotos de talões. As contas com encriptação total não podem ser ligadas, e as contas com encriptação de texto ocultam o texto encriptado, tal como para qualquer aplicação ligada; as linhas dos talões e os preços dos produtos não estão de todo disponíveis para elas.
+Por predefinição, um assistente tem acesso **só de leitura**: pode ler as despesas com as linhas dos seus talões e os preços dos produtos em várias lojas, as receitas, as categorias, as etiquetas, os projetos, os orçamentos, os totais de despesa, as dívidas, as listas de compras e os objetivos de poupança — por isso pode perguntar «quanto gastámos em fraldas este ano?», «onde estava a manteiga mais barata?» ou «quem ainda me deve dinheiro?». Não pode adicionar, alterar nem apagar nada, nem descarregar fotos de talões. As contas com encriptação total não podem ser ligadas, e as contas com encriptação de texto ocultam o texto encriptado, tal como para qualquer aplicação ligada; as linhas dos talões e os preços dos produtos não estão de todo disponíveis para elas.
 
 Se ligou um assistente antes de dezembro de 2026, ele ainda não vê as dívidas, as listas de compras nem os objetivos. Volte a ligá-lo no assistente (no Claude: remova o conector e adicione-o novamente) e autorize as novas permissões.
+
+**Permitir alterações.** A página de ligação tem um interruptor **Permitir alterações**, desligado por predefinição. Com ele ligado, o assistente também pode adicionar, alterar e apagar despesas e receitas, e adicionar, assinalar e remover artigos das listas de compras — por exemplo, «adiciona 23,50 no Lidl em mercearia» ou «põe leite e pão na lista». Pergunta-lhe antes de cada alteração, e o que adiciona mostra **Adicionado via** com o seu nome. Não pode alterar orçamentos, e as contas com encriptação de texto continuam só de leitura. Para retirar a permissão, volte a ligar o assistente com o interruptor desligado.
 
 Para cortar o acesso a um assistente, abra **Definições → Aplicações ligadas** e toque em **Desligar** ao lado dele. Perde o acesso de imediato.
 

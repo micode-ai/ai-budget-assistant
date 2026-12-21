@@ -10,8 +10,9 @@ add `https://api.ai-budget.pl/mcp` as a custom connector in Claude, ChatGPT and 
 about their own spending. It is a second front door onto the same data as `/public/v1` and more (receipt line search, product prices, tags, projects, debts,
 shopping lists, savings goals — ABA-989), behind the same OAuth server: the assistant registers itself
 (Dynamic Client Registration, RFC 7591), the user approves on the existing consent page, and every tool call
-is authorized exactly like a REST call. Read tools only (`MCP_TOOLS` in `mcp-tools.ts` is the list), no
-writes, no receipt images.
+is authorized exactly like a REST call. Read tools, plus write tools for expenses, incomes and shopping
+lists that the user grants with an "Allow changes" switch on the consent page (ABA-990). `MCP_TOOLS` in
+`mcp-tools.ts` is the list; no receipt images, no budget writes.
 
 Gated by **`PUBLIC_API_ENABLED` and `MCP_ENABLED`** (both must be exactly `true`); **enabled in production
 on 2026-11-13** (runbook steps 1-2: nginx blocks and the flag). Design:
@@ -28,7 +29,8 @@ API, `apps/api/src/modules/mcp/` — the resource server:
   `list_expenses`, `get_expense`, `list_incomes`, `get_income`, `list_categories`, `list_budgets`,
   `get_budget`, `get_spending_summary`, and since ABA-989 `search_receipt_items`, `list_products`,
   `get_product_price_history`, `list_tags`, `list_projects`, `get_debt_summary`, `list_shopping_lists`,
-  `get_shopping_list`, `list_savings_goals`)
+  `get_shopping_list`, `list_savings_goals`; ABA-990 adds the write tools of `mcp-write-tools.ts`), `mcp-tool-spec.ts`
+  (the tool shape and its `effect`: read / create / update / delete → MCP annotations)
 
 API, `apps/api/src/modules/oauth/` — the additions on the authorization server:
 - `mcp.config.ts` (`isMcpEnabled`, `MCP_DEFAULT_SCOPES`, issuer/resource defaults, `normalizeResourceUrl`),
@@ -72,6 +74,14 @@ Ids are compared as normalized strings, so issuance stores exactly the normalize
 (`expenses:read`, `categories:read`, `incomes:read`, `budgets:read`, `analytics:read`, and since ABA-989
 `debts:read`, `shopping:read`, `goals:read`); `receipts:read` and every `*:write` are `invalid_scope` at
 authorize, token and refresh. A request with no `scope` gets exactly that set.
+
+**Write access is the user's explicit opt-in (ABA-990).** `MCP_DEFAULT_SCOPES` (and `scopes_supported`) also
+name `expenses:write`, `incomes:write`, `shopping:write`, so the consent page can offer them; for an `mcp_dcr`
+client the preview returns `writeOptional` and the page shows an "Allow changes" switch, **off by default**
+(on when the current grant already writes — `writeConnected`). `grantedScopesForApproval` drops every
+`*:write` from the grant and the code unless the approve body carries `allow_write: true`; the server decides,
+never the requested scope list. A reconnect with the switch off replaces the grant's scopes, revoking writes.
+Manual (developer) clients ignore the switch. `budgets:write` and `receipts:read` stay refused for `mcp_dcr`.
 
 **Which scope a tool needs (ABA-989).** Item search, products, prices, tags and projects use
 `expenses:read` — its consent line already says "items and tags", and items, tags and projects ride on
@@ -130,9 +140,18 @@ encryption tier. A revoke, a block or a demotion stops `/mcp` on the next tool c
 anything else; `/public/v1` refuses an MCP-bound token. A DCR client without `resource` is
 `invalid_target` (R4), so an anonymous self-registered client can never reach the REST API.
 
-**`/mcp` is read-only because of its tool set, not because of a scope check** (R5). A manual client can
-hold write scopes and an MCP-bound token. Adding a write tool therefore forces a scope-policy decision
-(which scopes, which client sources, confirmation UX) — it must not be done by just registering the tool.
+**A write tool exists only with its scope policy** (R5, settled for expenses/incomes/shopping by ABA-990). A
+manual client can hold write scopes and an MCP-bound token, so registering a tool is what exposes a write.
+A new write tool needs: its scope in `DCR_ALLOWED_SCOPES` (or it is refused to assistants), the opt-in switch
+covering it, the per-grant write budget (`consumeWriteBudget`), tier ≥1 refused, and arguments validated by
+the REST DTO (`validatePublicBody`) and written through the REST adapter — never a second set of rules.
+There is no in-app confirmation: MCP clients confirm non-read-only tools, so the annotations must be honest —
+`update` and `delete` effects are `destructiveHint`, only `create` is not.
+
+**The write budget fails closed.** On top of one rate-limit unit per call, every change costs one unit of a
+per-grant budget (60 changes, 20 deletions per 10 minutes, `mcp:w:`/`mcp:d:` keys): a prompt-injected
+assistant (instructions hidden in a merchant name, a note, a receipt line another member wrote) could
+otherwise delete a row per unit. A Redis error refuses the change (`unavailable`).
 
 **One rate-limit unit per tool call.** `consumeRateLimit` exists for this: the controller's connection
 check before dispatch passes `false`, and each tool call authorizes again with the count, so a call costs
@@ -234,7 +253,15 @@ touched.
 - Price-history paths include planned expenses' lines; `search_receipt_items` excludes them.
 - The new scopes guard no `/public/v1` endpoint yet (MCP-only views).
 
+- Writes over MCP: no budget writes, no receipt upload; deleted rows cannot be restored through the connector.
+- `shopping:write` guards no `/public/v1` route; `grantAccountAccess` shows `read_write` only for `expenses:write`.
+
 ## History
+
+[ABA-990](https://github.com/micode-ai/ai-budget-assistant/issues/1031): write tools — expenses, incomes, shopping
+items — behind the consent page's "Allow changes" switch; per-grant write budget. Spec
+`docs/superpowers/specs/2026-12-21-mcp-write-tools-design.md`.
+
 
 [ABA-989](https://github.com/micode-ai/ai-budget-assistant/issues/1030): read expansion — receipt line search,
 products and price history, tags, projects, debts, shopping lists, savings goals; scopes `debts:read`,

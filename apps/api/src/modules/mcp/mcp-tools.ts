@@ -1,14 +1,9 @@
 import { Logger } from '@nestjs/common';
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
-import { z, type ZodRawShape } from 'zod';
-import type { PrismaService } from '../../database/prisma.service';
-import type { BudgetsService } from '../budgets/budgets.service';
-import type { DebtsService } from '../debts/debts.service';
-import type { PriceHistoryService } from '../price-history/price-history.service';
-import type { PublicScope } from '../oauth/oauth-scopes';
-import { isDateOnly, PUBLIC_EXPENSES_DEFAULT_LIMIT, PUBLIC_EXPENSES_MAX_LIMIT } from '../public-api/dto/public-expense.dto';
-import type { PublicAnalyticsService } from '../public-api/public-analytics.service';
-import type { AuthorizedContext, PublicApiAuthorizer } from '../public-api/public-api-authorizer.service';
+import { z } from 'zod';
+import { MCP_MAX_ROWS, tool, type McpToolDeps, type McpToolSpec, type ToolOutput } from './mcp-tool-spec';
+import { MCP_WRITE_TOOLS } from './mcp-write-tools';
+import { isDateOnly, PUBLIC_EXPENSES_DEFAULT_LIMIT } from '../public-api/dto/public-expense.dto';
 import { PublicApiError } from '../public-api/public-api-error';
 import {
   listConnectedAccounts,
@@ -32,61 +27,11 @@ import {
   searchReceiptItems,
 } from '../public-api/public-read-extended.views';
 
-/** No tool result ever carries more rows than this (the public list maximum). */
-export const MCP_MAX_ROWS = PUBLIC_EXPENSES_MAX_LIMIT;
-
-/** What every tool reads through; built per `/mcp` request by the controller. */
-export interface McpToolDeps {
-  /** The caller's access token — passed to the authorizer, never logged. */
-  bearer: string;
-  /** `MCP_RESOURCE_URL`: the surface every token used here must be bound to. */
-  resource: string;
-  authorizer: Pick<PublicApiAuthorizer, 'authorize'>;
-  prisma: PrismaService;
-  budgets: BudgetsService;
-  analytics: PublicAnalyticsService;
-  priceHistory: Pick<PriceHistoryService, 'listProducts' | 'getProductDetail'>;
-  debts: Pick<DebtsService, 'getDebtSummary'>;
-}
-
-interface ToolOutput {
-  /** Exactly the JSON the `/public/v1` endpoint answers (rows capped at MCP_MAX_ROWS). */
-  json: Record<string, unknown>;
-  /** One line for clients that render only text. */
-  summary: string;
-}
-
-export interface McpToolSpec {
-  name: string;
-  title: string;
-  description: string;
-  /** Required scopes; `[]` together with `connectionLevel` (token-only). */
-  scopes: PublicScope[];
-  /** Addresses the connection, not one account (`list_accounts` only). */
-  connectionLevel: boolean;
-  input: ZodRawShape;
-  run(deps: McpToolDeps, auth: AuthorizedContext, args: Record<string, unknown>): Promise<ToolOutput>;
-}
-
-function tool<S extends ZodRawShape>(spec: {
-  name: string;
-  title: string;
-  description: string;
-  scopes: PublicScope[];
-  connectionLevel?: boolean;
-  input: S;
-  run(deps: McpToolDeps, auth: AuthorizedContext, args: z.infer<z.ZodObject<S>>): Promise<ToolOutput>;
-}): McpToolSpec {
-  return {
-    ...spec,
-    connectionLevel: spec.connectionLevel ?? false,
-    run: (deps, auth, args) => spec.run(deps, auth, args as z.infer<z.ZodObject<S>>),
-  };
-}
+export { MCP_MAX_ROWS, tool, type McpToolDeps, type McpToolSpec } from './mcp-tool-spec';
 
 // ── descriptions ────────────────────────────────────────────────────────────
 
-const READ_ONLY = 'Read-only: this connector cannot create, change or delete anything.';
+const READ_ONLY = 'Read-only: this tool changes nothing.';
 const CURRENCY =
   "Amounts are decimal strings in the account's currency (each row also carries its own `currency`, which can differ for a foreign purchase).";
 const ACCOUNT = 'Pass `account_id` (an id from list_accounts) when the connection covers more than one account.';
@@ -565,6 +510,7 @@ export const MCP_TOOLS: readonly McpToolSpec[] = [
       return { json: json as unknown as Record<string, unknown>, summary: `${json.data.length} savings goals.` };
     },
   }),
+  ...MCP_WRITE_TOOLS,
 ];
 
 export const MCP_TOOL_NAMES: readonly string[] = MCP_TOOLS.map((t) => t.name);
@@ -602,6 +548,7 @@ export async function runMcpTool(t: McpToolSpec, deps: McpToolDeps, args: Record
       accountId: t.connectionLevel ? null : typeof args.account_id === 'string' ? args.account_id : null,
       resource: deps.resource,
     });
+    if (t.effect !== 'read') await consumeWriteBudget(deps, auth.oauth.grantId, t.effect === 'delete');
     const { json, summary } = await t.run(deps, auth, args);
     return { content: [{ type: 'text', text: summary }], structuredContent: json };
   } catch (err) {
@@ -614,6 +561,35 @@ export async function runMcpTool(t: McpToolSpec, deps: McpToolDeps, args: Record
     return toolError('internal_error: Something went wrong on our side. Retry in a moment.');
   } finally {
     logger.log(`tool=${t.name} outcome=${outcome} ms=${Date.now() - started}${errName ? ` err=${errName}` : ''}`);
+  }
+}
+
+/** Changes per grant per window, on top of the shared per-call rate limit (ABA-990 security review). */
+export const MCP_WRITE_WINDOW_MS = 10 * 60_000;
+export const MCP_WRITES_PER_WINDOW = 60;
+export const MCP_DELETES_PER_WINDOW = 20;
+
+/**
+ * A tighter budget for the write tools: a prompt-injected assistant (instructions hidden in a merchant name
+ * or a note it read) can otherwise delete a row per rate-limit unit. Counts every change, and deletes
+ * separately. Fails closed: a Redis error refuses the change instead of allowing it unmetered.
+ */
+async function consumeWriteBudget(deps: McpToolDeps, grantId: string, isDelete: boolean): Promise<void> {
+  const checks: Array<[string, number]> = [[`mcp:w:${grantId}`, MCP_WRITES_PER_WINDOW]];
+  if (isDelete) checks.push([`mcp:d:${grantId}`, MCP_DELETES_PER_WINDOW]);
+  for (const [key, limit, noun] of checks.map(([k, l]) => [k, l, k.startsWith('mcp:d:') ? 'deletions' : 'changes'] as const)) {
+    let hits: number;
+    let ttlMs: number;
+    try {
+      ({ hits, ttlMs } = await deps.cache.incrementWindowWithTtl(key, MCP_WRITE_WINDOW_MS));
+    } catch {
+      throw new PublicApiError(503, 'unavailable', 'Changes are temporarily unavailable. Retry in a minute.');
+    }
+    if (hits > limit) {
+      const err = new PublicApiError(429, 'rate_limited', `Too many ${noun} on this connection (at most ${limit} per 10 minutes).`, { budget: noun, limit });
+      err.retryAfterSec = Math.max(1, Math.ceil((ttlMs > 0 ? ttlMs : MCP_WRITE_WINDOW_MS) / 1000));
+      throw err;
+    }
   }
 }
 
@@ -634,6 +610,8 @@ export function toolErrorText(err: PublicApiError, args: Record<string, unknown>
     case 'grant_inactive':
       return `grant_inactive: Account ${account}: ${err.message}`;
     case 'rate_limited':
+      // The write budget (consumeWriteBudget) says which budget ran out; the shared limiter does not.
+      if (err.details?.budget) return `rate_limited: ${err.message} Retry in ${err.retryAfterSec ?? 60} seconds.`;
       return `rate_limited: Too many requests on this connection. Retry in ${err.retryAfterSec ?? 60} seconds.`;
     case 'insufficient_scope': {
       const required = Array.isArray(err.details?.required) ? (err.details!.required as string[]).join(', ') : 'the needed scope';

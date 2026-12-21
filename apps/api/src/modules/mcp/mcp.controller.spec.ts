@@ -12,6 +12,9 @@ import { McpEnabledGuard } from '../oauth/guards/mcp-enabled.guard';
 import { PublicAnalyticsService } from '../public-api/public-analytics.service';
 import { PriceHistoryService } from '../price-history/price-history.service';
 import { DebtsService } from '../debts/debts.service';
+import { PublicExpenseWriteAdapter } from '../public-api/public-expense-write.adapter';
+import { PublicIncomeWriteAdapter } from '../public-api/public-income-write.adapter';
+import { ShoppingListService } from '../shopping-list/shopping-list.service';
 import { PublicApiAuthorizer } from '../public-api/public-api-authorizer.service';
 import { PublicApiRateLimitService } from '../public-api/public-api-rate-limit.service';
 import { MCP_BODY_LIMIT_BYTES, MCP_PATH, mcpBodyLimit } from './mcp-body-limit';
@@ -110,6 +113,9 @@ describe('McpController (HTTP)', () => {
         { provide: PublicAnalyticsService, useValue: {} },
         { provide: PriceHistoryService, useValue: {} },
         { provide: DebtsService, useValue: {} },
+        { provide: PublicExpenseWriteAdapter, useValue: {} },
+        { provide: PublicIncomeWriteAdapter, useValue: {} },
+        { provide: ShoppingListService, useValue: {} },
         { provide: ConfigService, useValue: { get: (k: string) => env[k] } },
       ],
     }).compile();
@@ -204,7 +210,7 @@ describe('McpController (HTTP)', () => {
 
     const list = await rpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' }).set('mcp-protocol-version', '2025-06-18');
     expect(list.status).toBe(200);
-    expect(list.body.result.tools).toHaveLength(18);
+    expect(list.body.result.tools).toHaveLength(27);
 
     const called = await rpc({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'list_expenses', arguments: { limit: 10 } } }).set(
       'mcp-protocol-version',

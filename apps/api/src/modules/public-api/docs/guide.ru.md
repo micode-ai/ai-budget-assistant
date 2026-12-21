@@ -27,7 +27,7 @@ AI Budget API позволяет вашему приложению читать 
 | `response_type` | `code` |
 | `client_id` | идентификатор вашего клиента |
 | `redirect_uri` | один из зарегистрированных redirect URI, в точности |
-| `scope` | через пробел: `expenses:read`, `expenses:write`, `receipts:read`, `categories:read`, `incomes:read`, `incomes:write`, `budgets:read`, `budgets:write`, `analytics:read`, `debts:read`, `shopping:read`, `goals:read` (последние три относятся только к инструментам MCP-коннектора; ни один эндпоинт `/public/v1` их пока не использует) |
+| `scope` | через пробел: `expenses:read`, `expenses:write`, `receipts:read`, `categories:read`, `incomes:read`, `incomes:write`, `budgets:read`, `budgets:write`, `analytics:read`, `debts:read`, `shopping:read`, `goals:read`, `shopping:write` (последние четыре относятся только к инструментам MCP-коннектора; ни один эндпоинт `/public/v1` их пока не использует) |
 | `state` | случайное значение, которое вы проверяете при возврате |
 | `code_challenge` | SHA-256 от `code_verifier` в base64url (43 символа) |
 | `code_challenge_method` | `S256` |

@@ -388,7 +388,8 @@ export class ShoppingListService {
     return { checkedLabels: matched.map((m) => m.rawLabel) };
   }
 
-  private async resolveOrCreateDefaultForAdd(accountId: string, userId: string) {
+  /** The list a name-only add goes to (the AI chat tool and the MCP `add_shopping_items`): the first active list, else the revived/created default. */
+  async resolveOrCreateDefaultForAdd(accountId: string, userId: string) {
     const existing = await this.prisma.shoppingList.findFirst({
       where: { accountId, isDeleted: false, isArchived: false },
       orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],

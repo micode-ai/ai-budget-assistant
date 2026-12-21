@@ -4488,6 +4488,8 @@ export default {
     byDeveloper: 'Créée par {{name}}',
     privacyPolicy: 'Politique de confidentialité',
     wantsTo: '{{app}} souhaite :',
+    allowChanges: 'Autoriser les modifications',
+    allowChangesHint: 'Désactivé : l’assistant peut seulement lire. Activé : il peut aussi ajouter, modifier et supprimer des dépenses et des revenus, et modifier vos listes de courses. Il vous demande avant chaque modification.',
     scopes: {
       expensesRead: 'Voir vos dépenses : montants, dates, catégories, articles et étiquettes',
       expensesWrite: 'Ajouter, modifier et supprimer des dépenses',
@@ -4501,6 +4503,7 @@ export default {
       debtsRead: 'Voir qui doit quoi à qui : noms, montants et remboursements',
       shoppingRead: 'Voir vos listes de courses',
       goalsRead: 'Voir vos objectifs d’épargne et leur progression',
+      shoppingWrite: 'Ajouter, cocher, modifier et retirer des articles des listes de courses',
       unknown: 'Une autorisation inconnue',
     },
     accountTitle: 'Comptes à connecter',

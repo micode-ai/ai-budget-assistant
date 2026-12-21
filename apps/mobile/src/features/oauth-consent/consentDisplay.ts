@@ -21,6 +21,7 @@ const SCOPE_LABEL_KEYS: Record<OAuthScope, string> = {
   'debts:read': 'oauthConsent.scopes.debtsRead',
   'shopping:read': 'oauthConsent.scopes.shoppingRead',
   'goals:read': 'oauthConsent.scopes.goalsRead',
+  'shopping:write': 'oauthConsent.scopes.shoppingWrite',
 };
 
 const SCOPE_ICONS: Record<OAuthScope, IconName> = {
@@ -36,6 +37,7 @@ const SCOPE_ICONS: Record<OAuthScope, IconName> = {
   'debts:read': 'swap-horizontal-outline',
   'shopping:read': 'cart-outline',
   'goals:read': 'flag-outline',
+  'shopping:write': 'cart-outline',
 };
 
 export function scopeLabelKey(scope: string): string {
@@ -249,4 +251,9 @@ export function initialAccountSelection(accounts: OAuthConsentAccount[]): string
   }
   const selectable = accounts.filter((a) => a.selectable);
   return selectable.length === 1 ? [selectable[0].id] : [];
+}
+
+/** ABA-990: a scope that lets the app change data (listed under the "Allow changes" switch). */
+export function isWriteScope(scope: string): boolean {
+  return scope.endsWith(':write');
 }

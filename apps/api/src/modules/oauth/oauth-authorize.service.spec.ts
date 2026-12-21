@@ -67,6 +67,9 @@ function build(
   const grants: any[] = [];
   const prisma: any = {
     oAuthGrantAccount: { findMany: jest.fn(async () => connectedAccountIds.map((accountId) => ({ accountId }))) },
+    oAuthGrant: {
+      findFirst: jest.fn(async ({ where }: any) => grants.find((g) => g.clientId === where.clientId && g.userId === where.userId) ?? null),
+    },
     user: { findUnique: jest.fn(async () => ({ name: 'Dev Person' })) },
     accountMember: {
       findMany: jest.fn(),
@@ -553,21 +556,37 @@ describe('OAuthAuthorizeService resource and the registered-assistant scope poli
   const dcrQuery = { ...query, client_id: dcrClient.clientId, scope: undefined, resource: MCP };
   const dcrApprove = { ...approveBody, client_id: dcrClient.clientId, scope: undefined, resource: MCP };
 
-  it('DCR client without scope gets MCP_DEFAULT_SCOPES (preview and approve)', async () => {
-    const { svc, grantsSvc } = build([member('u1', 'owner')], [], { env: MCP_ON });
+  const READS = ['expenses:read', 'categories:read', 'incomes:read', 'budgets:read', 'analytics:read', 'debts:read', 'shopping:read', 'goals:read'];
+  const WRITES = ['expenses:write', 'incomes:write', 'shopping:write'];
+
+  it('DCR client without scope is offered MCP_DEFAULT_SCOPES with the write switch; approve without allow_write grants reads only', async () => {
+    const { svc, grantsSvc, cache } = build([member('u1', 'owner')], [], { env: MCP_ON });
     const r = await svc.preview('u1', dcrQuery);
-    expect(r.scopes).toEqual(['expenses:read', 'categories:read', 'incomes:read', 'budgets:read', 'analytics:read', 'debts:read', 'shopping:read', 'goals:read']);
+    expect(r.scopes).toEqual([...READS, ...WRITES]);
+    expect(r.writeOptional).toBe(true);
+    expect(r.writeConnected).toBe(false);
     await svc.approve('u1', dcrApprove);
-    expect(grantsSvc.replaceActive).toHaveBeenCalledWith('cdb9', 'u1', ['acc1'], [
-      'expenses:read',
-      'categories:read',
-      'incomes:read',
-      'budgets:read',
-      'analytics:read',
-      'debts:read',
-      'shopping:read',
-      'goals:read',
-    ]);
+    expect(grantsSvc.replaceActive).toHaveBeenCalledWith('cdb9', 'u1', ['acc1'], READS);
+    const payload = cache.setStrict.mock.calls[0][1];
+    expect(payload.scopes).toEqual(READS);
+  });
+
+  it('allow_write: true grants the write scopes too, and a reconnect preview starts the switch on; turning it off revokes them', async () => {
+    const { svc, grantsSvc } = build([member('u1', 'owner')], [], { env: MCP_ON });
+    await svc.approve('u1', { ...dcrApprove, allow_write: true });
+    expect(grantsSvc.replaceActive).toHaveBeenLastCalledWith('cdb9', 'u1', ['acc1'], [...READS, ...WRITES]);
+    expect((await svc.preview('u1', dcrQuery)).writeConnected).toBe(true);
+    await svc.approve('u1', { ...dcrApprove, allow_write: false });
+    expect(grantsSvc.replaceActive).toHaveBeenLastCalledWith('cdb9', 'u1', ['acc1'], READS);
+    expect((await svc.preview('u1', dcrQuery)).writeConnected).toBe(false);
+  });
+
+  it('a manual client ignores allow_write and gets the write scopes it asked for, with no switch', async () => {
+    const { svc, grantsSvc } = build([member('u1', 'owner')]);
+    const r = await svc.preview('u1', { ...query, scope: 'expenses:read expenses:write' });
+    expect(r.writeOptional).toBe(false);
+    await svc.approve('u1', { ...approveBody, scope: 'expenses:read expenses:write', allow_write: false });
+    expect(grantsSvc.replaceActive).toHaveBeenLastCalledWith(client.id, 'u1', ['acc1'], ['expenses:read', 'expenses:write']);
   });
 
   it('preview returns registeredByAssistant for an mcp_dcr client (no developer name)', async () => {
@@ -601,9 +620,9 @@ describe('OAuthAuthorizeService resource and the registered-assistant scope poli
     expect(r.scopes).toEqual(['expenses:read']);
   });
 
-  it('a DCR client asking for a write scope or receipts:read is invalid_scope (preview and approve)', async () => {
+  it('a DCR client asking for receipts:read or budgets:write is invalid_scope (preview and approve)', async () => {
     const { svc, grantsSvc } = build([member('u1', 'owner')], [], { env: MCP_ON });
-    for (const scope of ['expenses:read expenses:write', 'receipts:read', 'budgets:write']) {
+    for (const scope of ['expenses:read receipts:read', 'receipts:read', 'budgets:write']) {
       await expectOAuthError(svc.preview('u1', { ...dcrQuery, scope }), 'bad', 'invalid_scope');
       await expectOAuthError(svc.approve('u1', { ...dcrApprove, scope }), 'bad', 'invalid_scope');
     }

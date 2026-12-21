@@ -44,6 +44,7 @@ export const TEXTS_EN: DocTexts = {
   'scope.debts:read': 'Read debts: who owes whom, with names, amounts and repayments. Used by the MCP connector only.',
   'scope.shopping:read': 'Read shopping lists and their items. Used by the MCP connector only.',
   'scope.goals:read': 'Read savings goals and their progress. Used by the MCP connector only.',
+  'scope.shopping:write': 'Add, tick off, change and remove shopping-list items. Used by the MCP connector only.',
 
   // ── tags ─────────────────────────────────────────────────────────────────
   'tag.OAuth':

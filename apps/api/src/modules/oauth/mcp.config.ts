@@ -7,7 +7,11 @@ export const DEFAULT_MCP_RESOURCE_URL = 'https://api.ai-budget.pl/mcp';
 export const DEFAULT_OAUTH_ISSUER = 'https://api.ai-budget.pl';
 export const DEFAULT_OAUTH_AUTHORIZE_URL = 'https://app.ai-budget.pl/authorize';
 
-/** What a dynamically registered assistant gets when its authorize request names no scope. */
+/**
+ * What a dynamically registered assistant gets when its authorize request names no scope, and what the
+ * metadata advertises. The `*:write` scopes are only ever GRANTED when the user turns on "Allow changes"
+ * on the consent page (`allow_write`, ABA-990) — see `grantedScopesForApproval`.
+ */
 export const MCP_DEFAULT_SCOPES = [
   'expenses:read',
   'categories:read',
@@ -17,9 +21,12 @@ export const MCP_DEFAULT_SCOPES = [
   'debts:read',
   'shopping:read',
   'goals:read',
+  'expenses:write',
+  'incomes:write',
+  'shopping:write',
 ] as const satisfies readonly PublicScope[];
 
-/** The only scopes a `mcp_dcr` client may ever hold: read-only, and no receipt images. */
+/** The only scopes a `mcp_dcr` client may ever hold: no receipt images, no budget writes (ABA-990). */
 export const DCR_ALLOWED_SCOPES: readonly PublicScope[] = MCP_DEFAULT_SCOPES;
 
 function flag(config: ConfigService, name: string): boolean {

@@ -27,7 +27,7 @@ Każde żądanie autoryzacji używa PKCE z metodą `S256` (inne metody nie są a
 | `response_type` | `code` |
 | `client_id` | identyfikator Twojego klienta |
 | `redirect_uri` | jeden z zarejestrowanych redirect URI, dokładnie |
-| `scope` | rozdzielone spacjami: `expenses:read`, `expenses:write`, `receipts:read`, `categories:read`, `incomes:read`, `incomes:write`, `budgets:read`, `budgets:write`, `analytics:read`, `debts:read`, `shopping:read`, `goals:read` (trzy ostatnie dotyczą tylko narzędzi konektora MCP; żaden endpoint `/public/v1` jeszcze ich nie używa) |
+| `scope` | rozdzielone spacjami: `expenses:read`, `expenses:write`, `receipts:read`, `categories:read`, `incomes:read`, `incomes:write`, `budgets:read`, `budgets:write`, `analytics:read`, `debts:read`, `shopping:read`, `goals:read`, `shopping:write` (cztery ostatnie dotyczą tylko narzędzi konektora MCP; żaden endpoint `/public/v1` jeszcze ich nie używa) |
 | `state` | losowa wartość, którą sprawdzasz po powrocie |
 | `code_challenge` | SHA-256 z `code_verifier` w base64url (43 znaki) |
 | `code_challenge_method` | `S256` |

@@ -4487,6 +4487,8 @@ export default {
     byDeveloper: 'Entwickelt von {{name}}',
     privacyPolicy: 'Datenschutzerklärung',
     wantsTo: '{{app}} möchte:',
+    allowChanges: 'Änderungen erlauben',
+    allowChangesHint: 'Aus: Der Assistent kann nur lesen. An: Er kann auch Ausgaben und Einnahmen hinzufügen, ändern und löschen und deine Einkaufslisten bearbeiten. Vor jeder Änderung fragt er dich.',
     scopes: {
       expensesRead: 'Deine Ausgaben sehen: Beträge, Daten, Kategorien, Positionen und Tags',
       expensesWrite: 'Ausgaben hinzufügen, ändern und löschen',
@@ -4500,6 +4502,7 @@ export default {
       debtsRead: 'Sehen, wer wem etwas schuldet: Namen, Beträge und Rückzahlungen',
       shoppingRead: 'Deine Einkaufslisten sehen',
       goalsRead: 'Deine Sparziele und den Fortschritt sehen',
+      shoppingWrite: 'Einträge auf Einkaufslisten hinzufügen, abhaken, ändern und entfernen',
       unknown: 'Eine unbekannte Berechtigung',
     },
     accountTitle: 'Zu verbindende Konten',

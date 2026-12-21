@@ -95,7 +95,7 @@ function errorBody(code: PublicApiErrorCode, message: string, details?: Record<s
  * class-validator messages start with the property path (`amount must be …`, `items.0.name must …`);
  * `forbidNonWhitelisted` says `property extra should not exist`.
  */
-function groupByField(messages: string[]): Record<string, string[]> {
+export function groupByField(messages: string[]): Record<string, string[]> {
   const out: Record<string, string[]> = {};
   for (const m of messages) {
     const field = /^property (\S+) should not exist$/.exec(m)?.[1] ?? m.split(' ')[0] ?? '_';

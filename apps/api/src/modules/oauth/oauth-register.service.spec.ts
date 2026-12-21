@@ -6,7 +6,7 @@ import {
   DCR_REGISTRATIONS_PER_HOUR,
 } from './oauth-register.service';
 
-const READ_SCOPES = ['expenses:read', 'categories:read', 'incomes:read', 'budgets:read', 'analytics:read', 'debts:read', 'shopping:read', 'goals:read'];
+const READ_SCOPES = ['expenses:read', 'categories:read', 'incomes:read', 'budgets:read', 'analytics:read', 'debts:read', 'shopping:read', 'goals:read', 'expenses:write', 'incomes:write', 'shopping:write'];
 
 function build() {
   const created: any[] = [];
@@ -254,15 +254,15 @@ describe('OAuthRegisterService', () => {
     expect(r.grant_types).toEqual(['authorization_code']);
   });
 
-  it('drops write and receipt scopes from the returned scope', async () => {
+  it('drops receipt and budget-write scopes from the returned scope, keeps the allowed writes', async () => {
     const { svc } = build();
-    const r = await svc.register({ ...valid, scope: 'expenses:read expenses:write receipts:read budgets:read' }, '1.1.1.1');
-    expect(r.scope).toBe('expenses:read budgets:read');
+    const r = await svc.register({ ...valid, scope: 'expenses:read expenses:write receipts:read budgets:read budgets:write' }, '1.1.1.1');
+    expect(r.scope).toBe('expenses:read expenses:write budgets:read');
   });
 
   it('a scope with nothing allowed in it falls back to the read scopes', async () => {
     const { svc } = build();
-    const r = await svc.register({ ...valid, scope: 'expenses:write offline_access' }, '1.1.1.1');
+    const r = await svc.register({ ...valid, scope: 'budgets:write offline_access' }, '1.1.1.1');
     expect(r.scope).toBe(READ_SCOPES.join(' '));
   });
 

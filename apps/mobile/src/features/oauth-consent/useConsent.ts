@@ -55,6 +55,11 @@ export interface ConsentState {
   toggle(id: string): void;
   /** Some account is already connected: this is a re-consent that replaces the set. */
   isReconsent: boolean;
+  /** ABA-990: the request holds write scopes the user may turn on or leave off. */
+  writeOptional: boolean;
+  /** The "Allow changes" switch; off by default, on when the connection already may change data. */
+  allowWrite: boolean;
+  setAllowWrite(on: boolean): void;
   allow(): Promise<void>;
   deny(): Promise<void>;
 }
@@ -80,6 +85,7 @@ interface Loaded {
   app: OAuthConsentApp;
   scopes: OAuthScope[];
   accounts: OAuthConsentAccount[];
+  writeOptional: boolean;
 }
 
 /**
@@ -102,6 +108,7 @@ export function useConsent(searchParams: RawSearchParams): ConsentState {
   const [pendingDecision, setPendingDecision] = useState<'allow' | 'deny' | null>(null);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [selectedAccountIds, setSelectedAccountIds] = useState<string[]>([]);
+  const [allowWrite, setAllowWrite] = useState(false);
   const inFlight = useRef(false);
 
   useEffect(() => {
@@ -121,8 +128,9 @@ export function useConsent(searchParams: RawSearchParams): ConsentState {
       .preview(paramsRef.current)
       .then((preview) => {
         if (cancelled) return;
-        setLoaded({ app: preview.app, scopes: preview.scopes, accounts: preview.accounts });
+        setLoaded({ app: preview.app, scopes: preview.scopes, accounts: preview.accounts, writeOptional: preview.writeOptional === true });
         setSelectedAccountIds(initialAccountSelection(preview.accounts));
+        setAllowWrite(preview.writeOptional === true && preview.writeConnected === true);
         setStatus('ready');
       })
       .catch((e) => {
@@ -161,6 +169,7 @@ export function useConsent(searchParams: RawSearchParams): ConsentState {
             p,
             decision,
             (accounts ?? []).filter((a) => selectedAccountIds.includes(a.id)).map((a) => a.id),
+            loaded?.writeOptional ? allowWrite : undefined,
           ),
         );
         await openRedirect(redirectTo);
@@ -180,7 +189,7 @@ export function useConsent(searchParams: RawSearchParams): ConsentState {
         setPendingDecision(null);
       }
     },
-    [status, selectedAccountIds, accounts],
+    [status, selectedAccountIds, accounts, loaded?.writeOptional, allowWrite],
   );
 
   const allow = useCallback(() => decide('allow'), [decide]);
@@ -197,6 +206,9 @@ export function useConsent(searchParams: RawSearchParams): ConsentState {
     selectedAccountIds,
     toggle,
     isReconsent: (loaded?.accounts ?? []).some((a) => a.connected),
+    writeOptional: loaded?.writeOptional ?? false,
+    allowWrite,
+    setAllowWrite,
     allow,
     deny,
   };

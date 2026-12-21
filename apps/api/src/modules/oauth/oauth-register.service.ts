@@ -30,7 +30,7 @@ function tooMany(): HttpException {
  * a confidential developer app. PKCE S256 is required of every client at authorize either way.
  * Owner-less, `source = 'mcp_dcr'` and never verified — its name, URI and logo are
  * untrusted text the consent page shows as such. What it may do afterwards is fixed elsewhere:
- * read scopes only (oauth-scope-policy.ts) and only for the MCP resource (ruling R4).
+ * the scopes of oauth-scope-policy.ts — writes only on the user's "Allow changes" (ABA-990) — and only for the MCP resource (ruling R4).
  */
 @Injectable()
 export class OAuthRegisterService {

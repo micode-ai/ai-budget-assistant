@@ -4509,6 +4509,8 @@ export default {
     byDeveloper: 'Twórca: {{name}}',
     privacyPolicy: 'Polityka prywatności',
     wantsTo: '{{app}} chce:',
+    allowChanges: 'Zezwól na zmiany',
+    allowChangesHint: 'Wyłączone: asystent może tylko czytać. Włączone: może też dodawać, zmieniać i usuwać wydatki i przychody oraz edytować listy zakupów. Przed każdą zmianą zapyta Cię o zgodę.',
     scopes: {
       expensesRead: 'Widzieć Twoje wydatki: kwoty, daty, kategorie, pozycje i tagi',
       expensesWrite: 'Dodawać, zmieniać i usuwać wydatki',
@@ -4522,6 +4524,7 @@ export default {
       debtsRead: 'Widzieć, kto komu jest winien: imiona, kwoty i spłaty',
       shoppingRead: 'Widzieć Twoje listy zakupów',
       goalsRead: 'Widzieć Twoje cele oszczędnościowe i postęp',
+      shoppingWrite: 'Dodawać, odhaczać, zmieniać i usuwać pozycje list zakupów',
       unknown: 'Nieznane uprawnienie',
     },
     accountTitle: 'Konta do połączenia',

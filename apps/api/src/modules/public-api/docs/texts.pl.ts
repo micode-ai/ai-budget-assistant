@@ -40,6 +40,7 @@ export const TEXTS_PL: DocTexts = {
   'scope.debts:read': 'Odczyt długów: kto komu jest winien, z imionami, kwotami i spłatami. Używany tylko przez konektor MCP.',
   'scope.shopping:read': 'Odczyt list zakupów i ich pozycji. Używany tylko przez konektor MCP.',
   'scope.goals:read': 'Odczyt celów oszczędnościowych i postępu. Używany tylko przez konektor MCP.',
+  'scope.shopping:write': 'Dodawanie, odhaczanie, zmiana i usuwanie pozycji list zakupów. Używany tylko przez konektor MCP.',
 
   // ── tags ─────────────────────────────────────────────────────────────────
   'tag.OAuth':

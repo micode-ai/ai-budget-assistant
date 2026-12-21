@@ -1,4 +1,4 @@
-import { assertScopesAllowedForClient, defaultScopesForClient } from './oauth-scope-policy';
+import { assertScopesAllowedForClient, defaultScopesForClient, grantedScopesForApproval } from './oauth-scope-policy';
 import { InvalidScopeError, PUBLIC_SCOPES } from './oauth-scopes';
 import { MCP_DEFAULT_SCOPES } from './mcp.config';
 
@@ -10,20 +10,24 @@ describe('oauth scope policy', () => {
     expect(() => assertScopesAllowedForClient(dcr, [...MCP_DEFAULT_SCOPES])).not.toThrow();
   });
 
-  it('mcp_dcr + expenses:write throws InvalidScopeError', () => {
-    expect(() => assertScopesAllowedForClient(dcr, ['expenses:read', 'expenses:write'])).toThrow(
-      InvalidScopeError
-    );
+  it('mcp_dcr may hold expenses:write, incomes:write and shopping:write (granted only on opt-in, ABA-990)', () => {
+    expect(() => assertScopesAllowedForClient(dcr, ['expenses:read', 'expenses:write', 'incomes:write', 'shopping:write'])).not.toThrow();
   });
 
   it('mcp_dcr + receipts:read throws InvalidScopeError', () => {
     expect(() => assertScopesAllowedForClient(dcr, ['receipts:read'])).toThrow(InvalidScopeError);
   });
 
-  it('every write scope is refused for mcp_dcr', () => {
-    for (const s of PUBLIC_SCOPES.filter((x) => x.endsWith(':write'))) {
-      expect(() => assertScopesAllowedForClient(dcr, [s])).toThrow(InvalidScopeError);
-    }
+  it('budgets:write is refused for mcp_dcr', () => {
+    expect(() => assertScopesAllowedForClient(dcr, ['budgets:write'])).toThrow(InvalidScopeError);
+  });
+
+  it('grantedScopesForApproval: mcp_dcr keeps writes only with allow_write === true; manual always keeps them', () => {
+    const asked = ['expenses:read', 'expenses:write', 'shopping:write'] as const;
+    expect(grantedScopesForApproval(dcr, [...asked], undefined)).toEqual(['expenses:read']);
+    expect(grantedScopesForApproval(dcr, [...asked], false)).toEqual(['expenses:read']);
+    expect(grantedScopesForApproval(dcr, [...asked], true)).toEqual([...asked]);
+    expect(grantedScopesForApproval(manual, [...asked], false)).toEqual([...asked]);
   });
 
   it('a manual client is unrestricted', () => {

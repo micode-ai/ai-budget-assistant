@@ -4488,6 +4488,8 @@ export default {
     byDeveloper: 'Creada por {{name}}',
     privacyPolicy: 'Política de privacidad',
     wantsTo: '{{app}} quiere:',
+    allowChanges: 'Permitir cambios',
+    allowChangesHint: 'Desactivado: el asistente solo puede leer. Activado: también puede añadir, cambiar y borrar gastos e ingresos y editar tus listas de la compra. Te pregunta antes de cada cambio.',
     scopes: {
       expensesRead: 'Ver tus gastos: importes, fechas, categorías, artículos y etiquetas',
       expensesWrite: 'Añadir, modificar y eliminar gastos',
@@ -4501,6 +4503,7 @@ export default {
       debtsRead: 'Ver quién debe a quién: nombres, importes y devoluciones',
       shoppingRead: 'Ver tus listas de la compra',
       goalsRead: 'Ver tus metas de ahorro y su progreso',
+      shoppingWrite: 'Añadir, marcar, cambiar y quitar artículos de las listas de la compra',
       unknown: 'Un permiso desconocido',
     },
     accountTitle: 'Cuentas que se conectarán',

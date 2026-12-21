@@ -26,7 +26,8 @@ export type OAuthScope =
   | 'analytics:read'
   | 'debts:read'
   | 'shopping:read'
-  | 'goals:read';
+  | 'goals:read'
+  | 'shopping:write';
 
 export interface OAuthConsentApp {
   name: string;
@@ -63,6 +64,14 @@ export interface OAuthConsentAccount {
 export interface OAuthAuthorizePreview {
   app: OAuthConsentApp;
   scopes: OAuthScope[];
+  /**
+   * ABA-990: an assistant asked for write scopes. The page shows the "Allow changes" switch (off by
+   * default) and sends `allow_write`; the server grants the write scopes only when it is true. Absent
+   * (an older API) reads as false.
+   */
+  writeOptional?: boolean;
+  /** The assistant's current connection already may change data (the switch starts on). */
+  writeConnected?: boolean;
   accounts: OAuthConsentAccount[];
 }
 
@@ -89,6 +98,8 @@ export interface OAuthApproveBody {
   resource?: string;
   /** Accounts the app may use; the server replaces the connection's set with exactly these. */
   account_ids?: string[];
+  /** ABA-990: the "Allow changes" switch; sent only when the preview offered it. */
+  allow_write?: boolean;
   decision: 'allow' | 'deny';
 }
 

@@ -1,4 +1,4 @@
-import { ArrayMaxSize, IsArray, IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
+import { ArrayMaxSize, IsArray, IsBoolean, IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
 
 /**
  * The OAuth request parameters are deliberately loose here (optional strings): the authorize
@@ -32,5 +32,10 @@ export class AuthorizeApproveDto {
   @IsOptional() @IsString() @MaxLength(64) account_id?: string;
   /** Required for `allow` (this or `account_id`); ignored for `deny`. */
   @IsOptional() @IsArray() @ArrayMaxSize(50) @IsString({ each: true }) @MaxLength(64, { each: true }) account_ids?: string[];
+  /**
+   * ABA-990: the consent page's "Allow changes" switch. Only an assistant-registered (`mcp_dcr`) client
+   * reads it: anything but `true` grants it no `*:write` scope. Ignored for a manual client.
+   */
+  @IsOptional() @IsBoolean() allow_write?: boolean;
   @IsIn(['allow', 'deny']) decision!: 'allow' | 'deny';
 }

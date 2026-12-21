@@ -4487,6 +4487,8 @@ export default {
     byDeveloper: 'Gemaakt door {{name}}',
     privacyPolicy: 'Privacybeleid',
     wantsTo: '{{app}} wil:',
+    allowChanges: 'Wijzigingen toestaan',
+    allowChangesHint: 'Uit: de assistent kan alleen lezen. Aan: hij kan ook uitgaven en inkomsten toevoegen, wijzigen en verwijderen en je boodschappenlijsten bewerken. Hij vraagt het je vóór elke wijziging.',
     scopes: {
       expensesRead: 'Je uitgaven zien: bedragen, datums, categorieën, artikelen en tags',
       expensesWrite: 'Uitgaven toevoegen, wijzigen en verwijderen',
@@ -4500,6 +4502,7 @@ export default {
       debtsRead: 'Zien wie wie wat schuldig is: namen, bedragen en terugbetalingen',
       shoppingRead: 'Je boodschappenlijsten zien',
       goalsRead: 'Je spaardoelen en de voortgang zien',
+      shoppingWrite: 'Artikelen op boodschappenlijsten toevoegen, afvinken, wijzigen en verwijderen',
       unknown: 'Een onbekende toestemming',
     },
     accountTitle: 'Te koppelen rekeningen',

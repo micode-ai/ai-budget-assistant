@@ -27,7 +27,7 @@ Every authorization request uses PKCE with `S256` (no other method is accepted).
 | `response_type` | `code` |
 | `client_id` | your client id |
 | `redirect_uri` | one of your registered redirect URIs, exactly |
-| `scope` | space-separated: `expenses:read`, `expenses:write`, `receipts:read`, `categories:read`, `incomes:read`, `incomes:write`, `budgets:read`, `budgets:write`, `analytics:read`, `debts:read`, `shopping:read`, `goals:read` (the last three guide only MCP connector tools; no `/public/v1` endpoint uses them yet) |
+| `scope` | space-separated: `expenses:read`, `expenses:write`, `receipts:read`, `categories:read`, `incomes:read`, `incomes:write`, `budgets:read`, `budgets:write`, `analytics:read`, `debts:read`, `shopping:read`, `goals:read`, `shopping:write` (the last four guide only MCP connector tools; no `/public/v1` endpoint uses them yet) |
 | `state` | a random value you check on return |
 | `code_challenge` | base64url SHA-256 of the `code_verifier` (43 characters) |
 | `code_challenge_method` | `S256` |
