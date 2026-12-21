@@ -27,7 +27,7 @@ Every authorization request uses PKCE with `S256` (no other method is accepted).
 | `response_type` | `code` |
 | `client_id` | your client id |
 | `redirect_uri` | one of your registered redirect URIs, exactly |
-| `scope` | space-separated: `expenses:read`, `expenses:write`, `receipts:read`, `categories:read`, `incomes:read`, `incomes:write`, `budgets:read`, `budgets:write`, `analytics:read`, `debts:read`, `shopping:read`, `goals:read`, `shopping:write` (the last four guide only MCP connector tools; no `/public/v1` endpoint uses them yet) |
+| `scope` | space-separated: `expenses:read`, `expenses:write`, `receipts:read`, `categories:read`, `incomes:read`, `incomes:write`, `budgets:read`, `budgets:write`, `analytics:read`, `debts:read`, `shopping:read`, `goals:read`, `shopping:write` |
 | `state` | a random value you check on return |
 | `code_challenge` | base64url SHA-256 of the `code_verifier` (43 characters) |
 | `code_challenge_method` | `S256` |
@@ -322,7 +322,26 @@ curl "https://api.ai-budget.pl/public/v1/analytics/summary?from=2026-10-01&to=20
   -H "Authorization: Bearer $ACCESS_TOKEN"
 ```
 
-## 12. Errors
+## 12. Receipt lines, tags, projects, debts, shopping lists and goals
+
+Read-only views of the rest of the user's budget, plus shopping-list writes. They answer exactly what the AI Budget MCP connector answers, and none of them has a changes feed: read them when you need them.
+
+- **Receipt lines and prices** (scope `expenses:read`): `GET /public/v1/receipt-items?search=` searches the lines of scanned receipts, paginated, with `totals` per currency over every match; `GET /public/v1/products` lists the products bought and `GET /public/v1/products/price-history?product=` one product's prices across stores. On an end-to-end encrypted account all three answer `403 account_encrypted`.
+- **Tags and projects** (scope `expenses:read`): `GET /public/v1/tags`, `GET /public/v1/projects` — the ids for `tag_ids` and `project_id`.
+- **Debts** (scope `debts:read`): `GET /public/v1/debts` — lent and borrowed money with repayments, `totals` per currency.
+- **Savings goals** (scope `goals:read`): `GET /public/v1/savings-goals`.
+- **Shopping lists** (scope `shopping:read`): `GET /public/v1/shopping-lists`, `GET /public/v1/shopping-lists/default`, `GET /public/v1/shopping-lists/{id}`. With `shopping:write`: `POST /public/v1/shopping-lists/items` adds items (an optional `Idempotency-Key` makes a retry safe), `PATCH` and `DELETE /public/v1/shopping-list-items/{id}` change or remove one item.
+- Every list here returns at most 200 rows and says when it was cut (`total`, `items_truncated`, `price_points_truncated`). Boolean query parameters take `true` or `false`.
+
+```bash
+curl -X POST https://api.ai-budget.pl/public/v1/shopping-lists/items \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Idempotency-Key: 5a2e8c1d-3f4b-4e6a-9c7d-1b2e3f4a5c6d" \
+  -H "Content-Type: application/json" \
+  -d '{"items":[{"label":"Butter","quantity":2}]}'
+```
+
+## 13. Errors
 
 Every `/public/v1` error has the same body:
 
@@ -363,7 +382,7 @@ Branch on `code`; `message` is for people and may change. New codes may be added
 
 `/oauth/token` and `/oauth/revoke` answer in the OAuth format `{"error": "...", "error_description": "..."}` with these codes: `invalid_request`, `invalid_client`, `invalid_grant`, `unsupported_grant_type`, `invalid_scope`, `invalid_target`, `slow_down`, `temporarily_unavailable`. `invalid_grant` on a refresh means the connection is gone (revoked by the user, a reused refresh token, or no account of the connection is usable any more because the user lost edit rights to all of them) — ask the user to connect again. `invalid_target` means the `resource` parameter names a resource this server does not serve, or differs from the one the authorization was issued for; omit `resource` for this API.
 
-## 13. Rate limits
+## 14. Rate limits
 
 - **120 requests per minute per connection** (one user in your app, all the accounts of the connection together).
 - **1,200 requests per minute per app**, across all its connections.
@@ -373,7 +392,7 @@ Every authenticated and authorised `/public/v1` response carries `X-RateLimit-Li
 
 In front of the API an edge proxy also caps floods. Its `429` is not the JSON above and, for a browser app on a third-party origin, carries no CORS headers, so the browser reports it as a network error. Treat such an unreadable failure like a `429`: back off and retry.
 
-## 14. End-to-end encrypted accounts
+## 15. End-to-end encrypted accounts
 
 Users can encrypt their data end to end in the app, and then even our servers cannot read it:
 
@@ -383,6 +402,6 @@ Users can encrypt their data end to end in the app, and then even our servers ca
 - Category names on `/categories` are `null` as well, with `"encrypted_fields": ["name"]` on each category.
 - The `merchant` and `search` filters answer `403 account_encrypted`, and receipt files are not available.
 
-## 15. Try it in this page
+## 16. Try it in this page
 
 The **Authorize** button above runs the real OAuth flow with PKCE against the user's real data. To use it, add `https://api.ai-budget.pl/public/docs/oauth2-redirect.html` to your app's redirect URIs, then enter your `client_id` (and the secret, for a confidential client).

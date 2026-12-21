@@ -27,7 +27,7 @@ AI Budget API позволяет вашему приложению читать 
 | `response_type` | `code` |
 | `client_id` | идентификатор вашего клиента |
 | `redirect_uri` | один из зарегистрированных redirect URI, в точности |
-| `scope` | через пробел: `expenses:read`, `expenses:write`, `receipts:read`, `categories:read`, `incomes:read`, `incomes:write`, `budgets:read`, `budgets:write`, `analytics:read`, `debts:read`, `shopping:read`, `goals:read`, `shopping:write` (последние четыре относятся только к инструментам MCP-коннектора; ни один эндпоинт `/public/v1` их пока не использует) |
+| `scope` | через пробел: `expenses:read`, `expenses:write`, `receipts:read`, `categories:read`, `incomes:read`, `incomes:write`, `budgets:read`, `budgets:write`, `analytics:read`, `debts:read`, `shopping:read`, `goals:read`, `shopping:write` |
 | `state` | случайное значение, которое вы проверяете при возврате |
 | `code_challenge` | SHA-256 от `code_verifier` в base64url (43 символа) |
 | `code_challenge_method` | `S256` |
@@ -322,7 +322,26 @@ curl "https://api.ai-budget.pl/public/v1/analytics/summary?from=2026-10-01&to=20
   -H "Authorization: Bearer $ACCESS_TOKEN"
 ```
 
-## 12. Ошибки
+## 12. Позиции чеков, теги, проекты, долги, списки покупок и цели
+
+Представления остальной части бюджета пользователя только для чтения, плюс запись в списки покупок. Они возвращают ровно то же, что MCP-коннектор AI Budget, и ни у одного нет ленты изменений: читайте их, когда они нужны.
+
+- **Позиции чеков и цены** (scope `expenses:read`): `GET /public/v1/receipt-items?search=` ищет по позициям отсканированных чеков, постранично, с `totals` по валютам по всем совпадениям; `GET /public/v1/products` — купленные товары, `GET /public/v1/products/price-history?product=` — цены одного товара в разных магазинах. Для аккаунта со сквозным шифрованием все три возвращают `403 account_encrypted`.
+- **Теги и проекты** (scope `expenses:read`): `GET /public/v1/tags`, `GET /public/v1/projects` — идентификаторы для `tag_ids` и `project_id`.
+- **Долги** (scope `debts:read`): `GET /public/v1/debts` — деньги, данные и взятые в долг, с погашениями, `totals` по валютам.
+- **Цели накоплений** (scope `goals:read`): `GET /public/v1/savings-goals`.
+- **Списки покупок** (scope `shopping:read`): `GET /public/v1/shopping-lists`, `GET /public/v1/shopping-lists/default`, `GET /public/v1/shopping-lists/{id}`. С `shopping:write`: `POST /public/v1/shopping-lists/items` добавляет позиции (необязательный `Idempotency-Key` делает повтор безопасным), `PATCH` и `DELETE /public/v1/shopping-list-items/{id}` меняют или удаляют одну позицию.
+- Каждый список здесь возвращает не больше 200 строк и сообщает, если он обрезан (`total`, `items_truncated`, `price_points_truncated`). Логические параметры запроса принимают `true` или `false`.
+
+```bash
+curl -X POST https://api.ai-budget.pl/public/v1/shopping-lists/items \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Idempotency-Key: 5a2e8c1d-3f4b-4e6a-9c7d-1b2e3f4a5c6d" \
+  -H "Content-Type: application/json" \
+  -d '{"items":[{"label":"Butter","quantity":2}]}'
+```
+
+## 13. Ошибки
 
 У любой ошибки `/public/v1` одинаковое тело:
 
@@ -363,7 +382,7 @@ curl "https://api.ai-budget.pl/public/v1/analytics/summary?from=2026-10-01&to=20
 
 `/oauth/token` и `/oauth/revoke` отвечают в формате OAuth `{"error": "...", "error_description": "..."}` с кодами: `invalid_request`, `invalid_client`, `invalid_grant`, `unsupported_grant_type`, `invalid_scope`, `invalid_target`, `slow_down`, `temporarily_unavailable`. `invalid_grant` при обновлении означает, что подключения больше нет (пользователь его отозвал, был повторно предъявлен refresh-токен или ни один счёт подключения больше не пригоден, потому что пользователь потерял право редактирования на всех), — попросите пользователя подключить приложение заново. `invalid_target` означает, что параметр `resource` указывает ресурс, который этот сервер не обслуживает, или не тот, для которого была выдана авторизация; для этого API не передавайте `resource`.
 
-## 13. Лимиты запросов
+## 14. Лимиты запросов
 
 - **120 запросов в минуту на подключение** (один пользователь в вашем приложении, все счета подключения вместе).
 - **1200 запросов в минуту на приложение** — суммарно по всем его подключениям.
@@ -373,7 +392,7 @@ curl "https://api.ai-budget.pl/public/v1/analytics/summary?from=2026-10-01&to=20
 
 Перед API стоит ещё и прокси, который гасит лавины запросов. Его `429` — не в формате JSON выше, а браузерному приложению со стороннего домена он приходит без заголовков CORS, и браузер сообщает о нём как о сетевой ошибке. Такой нечитаемый сбой считайте `429`: подождите и повторите.
 
-## 14. Счета со сквозным шифрованием
+## 15. Счета со сквозным шифрованием
 
 Пользователи могут включить в приложении сквозное шифрование своих данных — тогда их не могут прочитать даже наши серверы:
 
@@ -383,6 +402,6 @@ curl "https://api.ai-budget.pl/public/v1/analytics/summary?from=2026-10-01&to=20
 - Названия категорий в `/categories` тоже равны `null`, а у каждой категории `"encrypted_fields": ["name"]`.
 - Фильтры `merchant` и `search` возвращают `403 account_encrypted`, файлы чеков недоступны.
 
-## 15. Попробуйте прямо на этой странице
+## 16. Попробуйте прямо на этой странице
 
 Кнопка **Authorize** выше запускает настоящий поток OAuth с PKCE на реальных данных пользователя. Чтобы ею воспользоваться, добавьте `https://api.ai-budget.pl/public/docs/oauth2-redirect.html` в redirect URI своего приложения, а затем введите свой `client_id` (и секрет — для конфиденциального клиента).

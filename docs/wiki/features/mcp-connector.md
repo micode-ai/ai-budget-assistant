@@ -44,9 +44,9 @@ API, `apps/api/src/modules/oauth/` — the additions on the authorization server
 
 Shared with the public API (`apps/api/src/modules/public-api/`): `public-api-authorizer.service.ts`
 (the whole authorization, see [public-api](public-api.md)), `public-read.views.ts` (the row/page views both
-the REST controllers and the MCP tools call), `public-read-extended.views.ts` (ABA-989: the views of the
-tools that have no REST endpoint yet — item search, products/prices through `PriceHistoryService`, tags,
-projects, debts through `DebtsService`, shopping lists, goals).
+the REST controllers and the MCP tools call), `public-read-extended.views.ts` (ABA-989: item search, products/prices through `PriceHistoryService`, tags,
+projects, debts through `DebtsService`, shopping lists, goals — served on `/public/v1` too since ABA-991),
+`public-shopping-write.ts` (the shopping-list writes both surfaces call).
 
 Elsewhere: `apps/api/src/global-prefix-exclusions.ts` (the five root paths), `apps/api/src/cors-options.ts`,
 `apps/admin/src/app/api-apps/page.tsx` (lists and blocks assistant-registered clients),
@@ -251,12 +251,14 @@ touched.
   scan capped at 5 000 lines. Bounded by one rate-limit unit per call; if usage grows, cache per account,
   aggregate in SQL or add a `pg_trgm` index.
 - Price-history paths include planned expenses' lines; `search_receipt_items` excludes them.
-- The new scopes guard no `/public/v1` endpoint yet (MCP-only views).
 
 - Writes over MCP: no budget writes, no receipt upload; deleted rows cannot be restored through the connector.
-- `shopping:write` guards no `/public/v1` route; `grantAccountAccess` shows `read_write` only for `expenses:write`.
+- `grantAccountAccess` shows `read_write` only for `expenses:write`.
 
 ## History
+
+[ABA-991](https://github.com/micode-ai/ai-budget-assistant/issues/1032): the ABA-989/990 views and shopping writes also served on `/public/v1` (see
+[public-api](public-api.md)); shopping writes moved to `public-shopping-write.ts`, shared by both surfaces.
 
 [ABA-990](https://github.com/micode-ai/ai-budget-assistant/issues/1031): write tools — expenses, incomes, shopping
 items — behind the consent page's "Allow changes" switch; per-grant write budget. Spec

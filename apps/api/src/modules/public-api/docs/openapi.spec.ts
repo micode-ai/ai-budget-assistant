@@ -14,6 +14,9 @@ import { PublicCategoriesController } from '../controllers/public-categories.con
 import { PublicExpensesController } from '../controllers/public-expenses.controller';
 import { PublicBudgetsController } from '../controllers/public-budgets.controller';
 import { PublicIncomesController } from '../controllers/public-incomes.controller';
+import { PublicDebtsGoalsController } from '../controllers/public-debts-goals.controller';
+import { PublicReceiptItemsController } from '../controllers/public-receipt-items.controller';
+import { PublicShoppingController } from '../controllers/public-shopping.controller';
 import { REQUIRE_SCOPES_KEY } from '../decorators/require-scopes.decorator';
 import { TOKEN_ONLY_KEY } from '../decorators/token-only.decorator';
 import { PUBLIC_API_ERROR_CODES } from '../public-api-error';
@@ -66,6 +69,7 @@ describe('public OpenAPI document', () => {
     const ids = operations(doc).map((o) => o.op.operationId).sort();
     expect(ids).toEqual(
       [
+        'addShoppingItems',
         'createBudget',
         'createExpense',
         'createIncome',
@@ -77,9 +81,13 @@ describe('public OpenAPI document', () => {
         'getAnalyticsMonthly',
         'getAnalyticsSummary',
         'getBudget',
+        'getDebtSummary',
+        'getDefaultShoppingList',
         'getExpense',
         'getExpenseReceipt',
         'getIncome',
+        'getProductPriceHistory',
+        'getShoppingList',
         'issueToken',
         'listAccounts',
         'listBudgets',
@@ -88,12 +96,38 @@ describe('public OpenAPI document', () => {
         'listExpenses',
         'listIncomeChanges',
         'listIncomes',
+        'listProducts',
+        'listProjects',
+        'listSavingsGoals',
+        'listShoppingLists',
+        'listTags',
+        'removeShoppingItem',
         'revokeToken',
+        'searchReceiptItems',
         'updateBudget',
         'updateExpense',
         'updateIncome',
+        'updateShoppingItem',
       ].sort(),
     );
+  });
+
+  it('publishes the frozen ABA-991 schema names', () => {
+    const names = Object.keys(doc.components!.schemas ?? {});
+    for (const name of [
+      'PublicReceiptItemSearch',
+      'PublicProductList',
+      'PublicProductPriceHistory',
+      'PublicTagList',
+      'PublicProjectList',
+      'PublicDebtSummary',
+      'PublicSavingsGoalList',
+      'PublicShoppingListSummaryList',
+      'PublicShoppingList',
+      'PublicShoppingItemUpdated',
+    ]) {
+      expect(names).toContain(name);
+    }
   });
 
   it('publishes the frozen phase 2 schema names', () => {
@@ -158,7 +192,7 @@ describe('public OpenAPI document', () => {
   });
 
   it('each operation publishes exactly the scopes its route enforces', () => {
-    const controllers = [PublicAccountController, PublicAccountsController, PublicAnalyticsController, PublicBudgetsController, PublicCategoriesController, PublicExpensesController, PublicIncomesController];
+    const controllers = [PublicAccountController, PublicAccountsController, PublicAnalyticsController, PublicBudgetsController, PublicCategoriesController, PublicExpensesController, PublicIncomesController, PublicReceiptItemsController, PublicDebtsGoalsController, PublicShoppingController];
     const enforced = new Map<string, string[]>();
     for (const ctrl of controllers) {
       const proto = ctrl.prototype as unknown as Record<string, object>;
