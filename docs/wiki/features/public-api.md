@@ -11,7 +11,9 @@ our own OAuth 2.0 authorization server in front of it. Phase 1 opens **expenses*
 create, update, delete, receipt download, an incremental changes feed) and the account's expense
 categories. Phase 2 (ABA-713) adds **incomes** (list, detail, changes feed, create/update/delete),
 **budgets** (list/detail with current-period progress, create/update/delete) and read-only
-**analytics** totals, plus income categories. The first consumer is our own AI Accounting product. Any user can register an app,
+**analytics** totals, plus income categories. ABA-991 serves the data first opened to the MCP
+connector: receipt line search, products and price history, tags, projects, debts, savings goals and
+shopping lists (with item writes). The first consumer is our own AI Accounting product. Any user can register an app,
 self-serve; API access is free; the user's own subscription tier still applies.
 
 Everything ships dark behind **`PUBLIC_API_ENABLED`** (default off, anything but `true` is off).
@@ -38,7 +40,10 @@ API, `apps/api/src/modules/oauth/` — the authorization server:
 API, `apps/api/src/modules/public-api/` — the resource server:
 - `public-api.module.ts`; controllers `public-account.controller.ts`, `public-categories.controller.ts`,
   `public-expenses.controller.ts`, `public-incomes.controller.ts`, `public-budgets.controller.ts`,
-  `public-analytics.controller.ts`
+  `public-analytics.controller.ts`, and (ABA-991) `public-receipt-items.controller.ts` (receipt lines, products,
+  prices, tags, projects), `public-debts-goals.controller.ts`, `public-shopping.controller.ts`
+- `public-read-extended.views.ts` + `public-shopping-write.ts` — the views and shopping writes of the ABA-991
+  routes, shared with the MCP tools; DTOs in `dto/public-extended.dto.ts`, OpenAPI texts in `docs/texts-extended.{en,pl,ru}.ts`
 - `public-api-authorizer.service.ts` — the whole per-request authorization (extracted from the guard in the MCP work, so
   `/public/v1` and `/mcp` share one core); `guards/public-api-auth.guard.ts` is a thin adapter over it; `guards/public-write.guard.ts`
 - `public-read.views.ts` — the row and page views shared by the REST controllers and the MCP tools
@@ -110,7 +115,8 @@ one in `global-prefix-exclusions.ts`, never `oauth/(.*)`, so the consent page's 
 
 **Scopes.** `expenses:read`, `expenses:write`, `receipts:read`, `categories:read`,
 `incomes:read`, `incomes:write`, `budgets:read`, `budgets:write`, `analytics:read`
-(`oauth-scopes.ts`). `GET /public/v1/account` needs only a valid token. User e-mail is never shared.
+and since ABA-991 on REST too `debts:read`, `shopping:read`, `goals:read`, `shopping:write`
+(`oauth-scopes.ts`); receipt lines, products, tags and projects use `expenses:read`. `GET /public/v1/account` needs only a valid token. User e-mail is never shared.
 
 **Data model.** `OAuthClient` (public `clientId` `aba_ci_…`, `secretHash` null for public clients,
 `redirectUris`, `status` active/blocked, `isVerified`, per-client rate-limit overrides, soft
@@ -357,6 +363,14 @@ for the whole `app.ai-budget.pl` host (SPA navigation can reach `/authorize` wit
 applied in the VPS nginx from `docker/nginx/api-public.conf`; the page also frame-busts itself on
 web.
 
+**The ABA-991 routes answer through the MCP tools' functions** (`public-read-extended.views.ts`,
+`public-shopping-write.ts`), so REST and `/mcp` return the same JSON. A new field or rule goes into the
+shared function, never into one surface. The one deliberate difference: `PATCH /shopping-list-items/{id}`
+answers `quantity`/`unit_price` as decimal strings, the MCP tool as numbers.
+
+**Boolean query flags read the raw value.** The global pipe's implicit conversion turns the string
+`"false"` into `true`; `include_*` flags use a raw-value transform and refuse anything but `true`/`false`.
+
 ## Known gaps
 
 - **Moving an expense to another account leaves no tombstone in the source feed**, and renaming a
@@ -376,10 +390,16 @@ web.
   available when it landed; run it before the first pilot of the new scopes.
 - **The app's Analytics tab differs from the API**: the tab adds an amount with no known rate
   unconverted and its currency picker filters rather than converts. Aligning the app is a separate task.
+- The ABA-991 resources have no changes feed; REST shopping writes have no per-grant write budget (the MCP
+  one exists for assistant clients only).
 - Budget `is_active` is read-only; categories, tags and projects are not writable; goals and debts as
   resources, and webhooks, are later phases.
 
 ## History
+
+Public API extended resources ([ABA-991](https://github.com/micode-ai/ai-budget-assistant/issues/1032)): receipt items, products and prices, tags, projects, debts,
+savings goals and shopping lists (read and item writes) over the MCP connector's views, for manual
+integrations that hold `/public/v1` tokens.
 
 Public API phase 2 ([ABA-713](https://github.com/micode-ai/ai-budget-assistant/issues/747), spec `docs/superpowers/specs/2026-11-03-public-api-phase-2-design.md`):
 incomes, budgets and analytics totals with five new scopes, income categories, shared list/feed,

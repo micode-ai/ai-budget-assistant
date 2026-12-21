@@ -1,4 +1,5 @@
 import type { DocTexts } from './openapi';
+import { TEXTS_EXTENDED_PL } from './texts-extended.pl';
 
 /** Polish texts of the public API reference — the same keys as `texts.en.ts` (see `texts.spec.ts`). */
 /** Teksty powtarzane w każdej operacji i odpowiedzi analityki (zob. blok Analytics). */
@@ -37,10 +38,10 @@ export const TEXTS_PL: DocTexts = {
   'scope.budgets:read': 'Odczyt budżetów i tego, ile z każdego zostało wydane.',
   'scope.budgets:write': 'Dodawanie, edycja i usuwanie budżetów.',
   'scope.analytics:read': 'Odczyt analityki: ujawnia sumy przychodów i wydatków.',
-  'scope.debts:read': 'Odczyt długów: kto komu jest winien, z imionami, kwotami i spłatami. Używany tylko przez konektor MCP.',
-  'scope.shopping:read': 'Odczyt list zakupów i ich pozycji. Używany tylko przez konektor MCP.',
-  'scope.goals:read': 'Odczyt celów oszczędnościowych i postępu. Używany tylko przez konektor MCP.',
-  'scope.shopping:write': 'Dodawanie, odhaczanie, zmiana i usuwanie pozycji list zakupów. Używany tylko przez konektor MCP.',
+  'scope.debts:read': 'Odczyt długów: kto komu jest winien, z imionami, kwotami i spłatami (`GET /public/v1/debts`).',
+  'scope.shopping:read': 'Odczyt list zakupów i ich pozycji (`GET /public/v1/shopping-lists`).',
+  'scope.goals:read': 'Odczyt celów oszczędnościowych i postępu (`GET /public/v1/savings-goals`).',
+  'scope.shopping:write': 'Dodawanie, odhaczanie, zmiana i usuwanie pozycji list zakupów.',
 
   // ── tags ─────────────────────────────────────────────────────────────────
   'tag.OAuth':
@@ -568,4 +569,5 @@ export const TEXTS_PL: DocTexts = {
   'schema.PublicExpenseItemInput.quantity': 'Ciąg dziesiętny większy od 0, najwyżej 3 miejsca po przecinku. Domyślnie `"1"`.',
   'schema.PublicExpenseItemInput.unit_price': 'Ciąg dziesiętny, najwyżej 2 miejsca po przecinku. Domyślnie `"0"`.',
   'schema.PublicExpenseItemInput.total_price': 'Wartość pozycji, ciąg dziesiętny, najwyżej 2 miejsca po przecinku.',
+  ...TEXTS_EXTENDED_PL,
 };

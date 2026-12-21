@@ -1,12 +1,11 @@
-import { NotFoundException } from '@nestjs/common';
-import { createHash, randomUUID } from 'crypto';
+import { randomUUID } from 'crypto';
 import { z } from 'zod';
 import { PublicExpenseCreateDto, PublicExpenseUpdateDto } from '../public-api/dto/public-expense.dto';
 import { PublicIncomeCreateDto, PublicIncomeUpdateDto } from '../public-api/dto/public-income.dto';
 import type { AuthorizedContext } from '../public-api/public-api-authorizer.service';
 import { PublicApiError } from '../public-api/public-api-error';
 import { validatePublicBody } from '../public-api/public-body-validation';
-import { readShoppingList } from '../public-api/public-read-extended.views';
+import { addPublicShoppingItems, notFoundAs, removePublicShoppingItem } from '../public-api/public-shopping-write';
 import { readPublicExpense, readPublicIncome } from '../public-api/public-read.views';
 import type { PublicWriteContext } from '../public-api/public-write.shared';
 import { tool, type McpToolSpec } from './mcp-tool-spec';
@@ -66,26 +65,10 @@ function defined(args: Record<string, unknown>, keys: readonly string[]): Record
   return out;
 }
 
-/** A service's NotFoundException (another account's id, a deleted row) becomes the public 404. */
-async function notFoundAs<T>(noun: string, run: () => Promise<T>): Promise<T> {
-  try {
-    return await run();
-  } catch (err) {
-    if (err instanceof NotFoundException) throw new PublicApiError(404, 'not_found', `${noun} not found.`);
-    throw err;
-  }
-}
-
 const EXPENSE_CREATE_FIELDS = ['amount', 'currency', 'date', 'time', 'category_id', 'description', 'merchant', 'notes', 'tag_ids', 'project_id', 'items'] as const;
 const EXPENSE_UPDATE_FIELDS = ['amount', 'currency', 'date', 'time', 'category_id', 'description', 'merchant', 'notes', 'tag_ids', 'project_id'] as const;
 const INCOME_CREATE_FIELDS = ['amount', 'currency', 'date', 'category_id', 'description', 'notes', 'tag_ids', 'project_id'] as const;
 const INCOME_UPDATE_FIELDS = INCOME_CREATE_FIELDS;
-
-/** A stable UUID-shaped clientId for item `index` of a keyed `add_shopping_items` call, so a retry with the same key adds nothing twice. */
-export function itemClientId(key: string, index: number): string {
-  const h = createHash('sha256').update(`mcp-shopping:${key.toLowerCase()}:${index}`).digest('hex');
-  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`;
-}
 
 const nullable = <T extends z.ZodTypeAny>(t: T, what: string) => t.nullable().optional().describe(`${what} Send null to clear it.`);
 
@@ -316,20 +299,14 @@ export const MCP_WRITE_TOOLS: readonly McpToolSpec[] = [
     },
     run: async (d, auth, a) => {
       refuseEncrypted(auth);
-      const accountId = auth.accountId!;
-      const listId = a.list_id ?? (await d.shopping.resolveOrCreateDefaultForAdd(accountId, auth.user.id)).id;
-      await notFoundAs('Shopping list', async () => {
-        for (const [index, item] of a.items.entries()) {
-          await d.shopping.addItem(accountId, auth.user.id, listId, {
-            clientId: a.idempotency_key ? itemClientId(a.idempotency_key, index) : randomUUID(),
-            rawLabel: item.label,
-            quantity: item.quantity,
-            unitPrice: item.unit_price,
-            note: item.note,
-          });
-        }
-      });
-      const json = await readShoppingList(d.prisma, accountId, listId);
+      const json = await addPublicShoppingItems(
+        d.shopping,
+        d.prisma,
+        { accountId: auth.accountId!, userId: auth.user.id },
+        a.list_id,
+        a.idempotency_key,
+        a.items,
+      );
       return { json: json as unknown as Record<string, unknown>, summary: `Added ${a.items.length} items to ${json.name}.` };
     },
   }),
@@ -383,7 +360,7 @@ export const MCP_WRITE_TOOLS: readonly McpToolSpec[] = [
     input: { account_id: accountIdInput, item_id: z.string().trim().uuid().describe('An item id from get_shopping_list.') },
     run: async (d, auth, a) => {
       refuseEncrypted(auth);
-      await notFoundAs('Shopping list item', () => d.shopping.deleteItem(auth.accountId!, a.item_id));
+      await removePublicShoppingItem(d.shopping, auth.accountId!, a.item_id);
       return { json: { id: a.item_id, deleted: true }, summary: `Removed item ${a.item_id}.` };
     },
   }),

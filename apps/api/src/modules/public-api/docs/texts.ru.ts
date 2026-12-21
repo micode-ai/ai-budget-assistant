@@ -1,4 +1,5 @@
 import type { DocTexts } from './openapi';
+import { TEXTS_EXTENDED_RU } from './texts-extended.ru';
 
 /** Russian texts of the public API reference — the same keys as `texts.en.ts` (see `texts.spec.ts`). */
 /** Тексты, повторяющиеся в каждой операции и ответе аналитики (см. блок Analytics). */
@@ -37,10 +38,10 @@ export const TEXTS_RU: DocTexts = {
   'scope.budgets:read': 'Чтение бюджетов и того, сколько потрачено из каждого.',
   'scope.budgets:write': 'Создание, изменение и удаление бюджетов.',
   'scope.analytics:read': 'Чтение аналитики: раскрывает суммы доходов и расходов.',
-  'scope.debts:read': 'Чтение долгов: кто кому должен, с именами, суммами и возвратами. Используется только MCP-коннектором.',
-  'scope.shopping:read': 'Чтение списков покупок и их позиций. Используется только MCP-коннектором.',
-  'scope.goals:read': 'Чтение целей накоплений и прогресса по ним. Используется только MCP-коннектором.',
-  'scope.shopping:write': 'Добавление, отметка, изменение и удаление позиций списков покупок. Используется только MCP-коннектором.',
+  'scope.debts:read': 'Чтение долгов: кто кому должен, с именами, суммами и возвратами (`GET /public/v1/debts`).',
+  'scope.shopping:read': 'Чтение списков покупок и их позиций (`GET /public/v1/shopping-lists`).',
+  'scope.goals:read': 'Чтение целей накоплений и прогресса по ним (`GET /public/v1/savings-goals`).',
+  'scope.shopping:write': 'Добавление, отметка, изменение и удаление позиций списков покупок.',
 
   // ── tags ─────────────────────────────────────────────────────────────────
   'tag.OAuth':
@@ -568,4 +569,5 @@ export const TEXTS_RU: DocTexts = {
   'schema.PublicExpenseItemInput.quantity': 'Десятичная строка больше 0, не более 3 знаков после точки. По умолчанию `"1"`.',
   'schema.PublicExpenseItemInput.unit_price': 'Десятичная строка, не более 2 знаков после точки. По умолчанию `"0"`.',
   'schema.PublicExpenseItemInput.total_price': 'Сумма по позиции, десятичная строка, не более 2 знаков после точки.',
+  ...TEXTS_EXTENDED_RU,
 };

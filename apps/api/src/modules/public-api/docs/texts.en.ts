@@ -1,4 +1,5 @@
 import type { DocTexts } from './openapi';
+import { TEXTS_EXTENDED_EN } from './texts-extended.en';
 
 /**
  * English texts of the public API reference. Keys are produced by `textSlots` in `openapi.ts`;
@@ -41,10 +42,10 @@ export const TEXTS_EN: DocTexts = {
   'scope.budgets:read': 'Read budgets and how much of each is spent.',
   'scope.budgets:write': 'Create, edit and delete budgets.',
   'scope.analytics:read': 'Read analytics: reveals totals of income and spending.',
-  'scope.debts:read': 'Read debts: who owes whom, with names, amounts and repayments. Used by the MCP connector only.',
-  'scope.shopping:read': 'Read shopping lists and their items. Used by the MCP connector only.',
-  'scope.goals:read': 'Read savings goals and their progress. Used by the MCP connector only.',
-  'scope.shopping:write': 'Add, tick off, change and remove shopping-list items. Used by the MCP connector only.',
+  'scope.debts:read': 'Read debts: who owes whom, with names, amounts and repayments (`GET /public/v1/debts`).',
+  'scope.shopping:read': 'Read shopping lists and their items (`GET /public/v1/shopping-lists`).',
+  'scope.goals:read': 'Read savings goals and their progress (`GET /public/v1/savings-goals`).',
+  'scope.shopping:write': 'Add, tick off, change and remove shopping-list items.',
 
   // ── tags ─────────────────────────────────────────────────────────────────
   'tag.OAuth':
@@ -572,4 +573,5 @@ export const TEXTS_EN: DocTexts = {
   'schema.PublicExpenseItemInput.quantity': 'Decimal string greater than 0, up to 3 decimal places. Default `"1"`.',
   'schema.PublicExpenseItemInput.unit_price': 'Decimal string, up to 2 decimal places. Default `"0"`.',
   'schema.PublicExpenseItemInput.total_price': 'Line total, decimal string, up to 2 decimal places.',
+  ...TEXTS_EXTENDED_EN,
 };

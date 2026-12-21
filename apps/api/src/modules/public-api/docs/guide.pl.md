@@ -27,7 +27,7 @@ Każde żądanie autoryzacji używa PKCE z metodą `S256` (inne metody nie są a
 | `response_type` | `code` |
 | `client_id` | identyfikator Twojego klienta |
 | `redirect_uri` | jeden z zarejestrowanych redirect URI, dokładnie |
-| `scope` | rozdzielone spacjami: `expenses:read`, `expenses:write`, `receipts:read`, `categories:read`, `incomes:read`, `incomes:write`, `budgets:read`, `budgets:write`, `analytics:read`, `debts:read`, `shopping:read`, `goals:read`, `shopping:write` (cztery ostatnie dotyczą tylko narzędzi konektora MCP; żaden endpoint `/public/v1` jeszcze ich nie używa) |
+| `scope` | rozdzielone spacjami: `expenses:read`, `expenses:write`, `receipts:read`, `categories:read`, `incomes:read`, `incomes:write`, `budgets:read`, `budgets:write`, `analytics:read`, `debts:read`, `shopping:read`, `goals:read`, `shopping:write` |
 | `state` | losowa wartość, którą sprawdzasz po powrocie |
 | `code_challenge` | SHA-256 z `code_verifier` w base64url (43 znaki) |
 | `code_challenge_method` | `S256` |
@@ -322,7 +322,26 @@ curl "https://api.ai-budget.pl/public/v1/analytics/summary?from=2026-10-01&to=20
   -H "Authorization: Bearer $ACCESS_TOKEN"
 ```
 
-## 12. Błędy
+## 12. Pozycje paragonów, tagi, projekty, długi, listy zakupów i cele
+
+Widoki tylko do odczytu pozostałej części budżetu użytkownika oraz zapis list zakupów. Zwracają dokładnie to samo co konektor MCP AI Budget i żaden z nich nie ma kanału zmian: odczytuj je, gdy są potrzebne.
+
+- **Pozycje paragonów i ceny** (zakres `expenses:read`): `GET /public/v1/receipt-items?search=` przeszukuje pozycje zeskanowanych paragonów, stronicowane, z `totals` w podziale na waluty po wszystkich trafieniach; `GET /public/v1/products` zwraca kupowane produkty, a `GET /public/v1/products/price-history?product=` ceny jednego produktu w różnych sklepach. Na koncie szyfrowanym end-to-end wszystkie trzy zwracają `403 account_encrypted`.
+- **Tagi i projekty** (zakres `expenses:read`): `GET /public/v1/tags`, `GET /public/v1/projects` — identyfikatory do `tag_ids` i `project_id`.
+- **Długi** (zakres `debts:read`): `GET /public/v1/debts` — pieniądze pożyczone komuś i od kogoś, ze spłatami, `totals` w podziale na waluty.
+- **Cele oszczędnościowe** (zakres `goals:read`): `GET /public/v1/savings-goals`.
+- **Listy zakupów** (zakres `shopping:read`): `GET /public/v1/shopping-lists`, `GET /public/v1/shopping-lists/default`, `GET /public/v1/shopping-lists/{id}`. Z `shopping:write`: `POST /public/v1/shopping-lists/items` dodaje pozycje (opcjonalny `Idempotency-Key` czyni ponowienie bezpiecznym), `PATCH` i `DELETE /public/v1/shopping-list-items/{id}` zmieniają lub usuwają jedną pozycję.
+- Każda lista tutaj zwraca najwyżej 200 wierszy i mówi, gdy została obcięta (`total`, `items_truncated`, `price_points_truncated`). Parametry logiczne w zapytaniu przyjmują `true` lub `false`.
+
+```bash
+curl -X POST https://api.ai-budget.pl/public/v1/shopping-lists/items \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Idempotency-Key: 5a2e8c1d-3f4b-4e6a-9c7d-1b2e3f4a5c6d" \
+  -H "Content-Type: application/json" \
+  -d '{"items":[{"label":"Butter","quantity":2}]}'
+```
+
+## 13. Błędy
 
 Każdy błąd `/public/v1` ma taką samą treść:
 
@@ -363,7 +382,7 @@ Logikę opieraj na `code`; `message` jest dla ludzi i może się zmieniać. Mog�
 
 `/oauth/token` i `/oauth/revoke` odpowiadają w formacie OAuth `{"error": "...", "error_description": "..."}` z kodami: `invalid_request`, `invalid_client`, `invalid_grant`, `unsupported_grant_type`, `invalid_scope`, `invalid_target`, `slow_down`, `temporarily_unavailable`. `invalid_grant` przy odświeżaniu oznacza, że połączenia już nie ma (użytkownik je unieważnił, użyto zużytego tokenu odświeżania albo żadne konto połączenia nie nadaje się już do użycia, bo użytkownik stracił uprawnienia do edycji wszystkich) — poproś użytkownika o ponowne połączenie. `invalid_target` oznacza, że parametr `resource` wskazuje zasób, którego ten serwer nie obsługuje, albo inny niż ten, dla którego wydano autoryzację; dla tego API pomiń `resource`.
 
-## 13. Limity żądań
+## 14. Limity żądań
 
 - **120 żądań na minutę na połączenie** (jeden użytkownik w Twojej aplikacji, wszystkie konta połączenia razem).
 - **1200 żądań na minutę na aplikację**, łącznie dla wszystkich jej połączeń.
@@ -373,7 +392,7 @@ Każda odpowiedź `/public/v1` na uwierzytelnione i autoryzowane żądanie zawie
 
 Przed API działa też serwer pośredniczący, który ogranicza zalewy żądań. Jego `429` nie ma powyższego formatu JSON, a aplikacji przeglądarkowej z obcej domeny przychodzi bez nagłówków CORS, więc przeglądarka zgłasza go jako błąd sieci. Taki nieczytelny błąd traktuj jak `429`: odczekaj i ponów.
 
-## 14. Konta szyfrowane end-to-end
+## 15. Konta szyfrowane end-to-end
 
 Użytkownicy mogą w aplikacji zaszyfrować swoje dane end-to-end — wtedy nawet nasze serwery nie mogą ich odczytać:
 
@@ -383,6 +402,6 @@ Użytkownicy mogą w aplikacji zaszyfrować swoje dane end-to-end — wtedy nawe
 - Nazwy kategorii w `/categories` również mają wartość `null`, a każda kategoria ma `"encrypted_fields": ["name"]`.
 - Filtry `merchant` i `search` zwracają `403 account_encrypted`, a pliki paragonów są niedostępne.
 
-## 15. Wypróbuj na tej stronie
+## 16. Wypróbuj na tej stronie
 
 Przycisk **Authorize** powyżej uruchamia prawdziwy przepływ OAuth z PKCE na prawdziwych danych użytkownika. Aby z niego skorzystać, dodaj `https://api.ai-budget.pl/public/docs/oauth2-redirect.html` do redirect URI swojej aplikacji, a następnie wpisz swój `client_id` (i sekret — w przypadku klienta poufnego).

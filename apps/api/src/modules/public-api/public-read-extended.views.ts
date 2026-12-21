@@ -16,8 +16,8 @@ import { CURSOR_ID, dateRangeFilter } from './list-feed.util';
  * Read views beyond the `/public/v1` REST set (ABA-989): receipt lines and prices, tags, projects,
  * debts, shopping lists and savings goals. Same contract as `public-read.views.ts` — plain functions
  * of (data source, account, encryption tier, query), account-scoped by the account the authorizer
- * returned, tier-1 masking per `public-encryption-fields.ts`. Today only the MCP tools call them; a
- * REST endpoint added later must answer through the same function.
+ * returned, tier-1 masking per `public-encryption-fields.ts`. Both the MCP tools and the `/public/v1`
+ * routes of ABA-991 answer through these functions, so the two surfaces return the same JSON.
  * Design: docs/superpowers/specs/2026-12-21-mcp-read-expansion-design.md.
  */
 
