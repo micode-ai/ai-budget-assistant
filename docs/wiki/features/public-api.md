@@ -371,6 +371,13 @@ answers `quantity`/`unit_price` as decimal strings, the MCP tool as numbers.
 **Boolean query flags read the raw value.** The global pipe's implicit conversion turns the string
 `"false"` into `true`; `include_*` flags use a raw-value transform and refuse anything but `true`/`false`.
 
+**Receipt-line search is literal and in the receipt's language (ABA-992).** `search` on `/receipt-items`
+(and MCP `search_receipt_items`) is a case-insensitive substring of the line or product name, with up to 8
+`|`-separated alternatives (`receiptSearchTerms`). Lines are printed in Polish, so a caller asking in
+another language must pass the original word and synonyms; an empty page is not proof of no spending. The
+descriptions say both — an assistant once searched one translated word, found nothing and reported a month
+of fuel purchases as none.
+
 ## Known gaps
 
 - **Moving an expense to another account leaves no tombstone in the source feed**, and renaming a

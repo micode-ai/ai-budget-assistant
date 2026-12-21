@@ -9,7 +9,7 @@ export const TEXTS_EXTENDED_EN: DocTexts = {
   'op.searchReceiptItems.summary': 'Search receipt line items',
   'op.searchReceiptItems.description':
     'Line items of scanned receipts whose description or normalized product name contains `search`, newest first, paginated with an opaque cursor (pass `next_cursor` as `cursor` with the SAME filters). Planned expenses are left out.\n\n`totals` sums every matching line, not only this page, per currency: `paid` is the shelf price minus the line\'s own discount (a receipt-level discount is not spread over lines). When more than 5000 lines match, the totals cover the newest 5000 and `totals_truncated` is `true`.\n\nOn an end-to-end encrypted account this answers `403 account_encrypted`.',
-  'op.searchReceiptItems.param.search': 'Text to find in the line description or product name, case-insensitive, 2–100 characters. Required.',
+  'op.searchReceiptItems.param.search': 'Text to find in the line description or product name, case-insensitive, 2–100 characters. Required. Separate alternatives with `|` (up to 8): `benzyna|paliwo|fuel` matches a line containing any of them. Receipt lines are in the language of the receipt, so search in that language, not a translation.',
   'op.searchReceiptItems.param.date_from': 'Only receipts on or after this date (`YYYY-MM-DD`, inclusive).',
   'op.searchReceiptItems.param.date_to': 'Only receipts on or before this date (`YYYY-MM-DD`, inclusive; not earlier than `date_from`).',
   'op.searchReceiptItems.param.limit': 'Page size, 1–200 (default 50).',

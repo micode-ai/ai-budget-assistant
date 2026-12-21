@@ -317,6 +317,8 @@ export const MCP_TOOLS: readonly McpToolSpec[] = [
     title: 'Search receipt line items',
     description: sentences(
       'Searches the line items of scanned receipts (e.g. "nappies", "masło") by text in the line or its product name, newest first, with an optional date range.',
+      'Lines are printed in the language of the receipt (mostly Polish), not the user\'s: search the receipt\'s words, and pass alternatives separated by `|` — e.g. "benzyna|paliwo|pb95|diesel" for fuel, not the translated word alone.',
+      'No match does NOT mean no spending: the purchase may have no scanned receipt or use another word. Before saying there was none, check list_expenses or get_spending_summary by category (fuel usually sits under a car or transport category).',
       '`totals` sums every matching line, not just this page, per currency: `paid` is shelf price minus the line\'s own discount. Use it for "how much did we spend on X".',
       'Not available for end-to-end encrypted accounts.',
       PAGING,
@@ -326,7 +328,12 @@ export const MCP_TOOLS: readonly McpToolSpec[] = [
     scopes: ['expenses:read'],
     input: {
       account_id: accountIdInput,
-      search: z.string().trim().min(2).max(100).describe('Text to find in the line description or product name, case-insensitive (at least 2 characters).'),
+      search: z
+        .string()
+        .trim()
+        .min(2)
+        .max(100)
+        .describe('Text to find in the line description or product name, case-insensitive (at least 2 characters). Alternatives separated by `|` (up to 8), in the receipt\'s language: "benzyna|paliwo|fuel".'),
       from: dateInput('First day').optional(),
       to: dateInput('Last day').optional(),
       limit: limitInput,
@@ -341,7 +348,9 @@ export const MCP_TOOLS: readonly McpToolSpec[] = [
         limit: clampLimit(a.limit),
         cursor: a.cursor,
       });
-      const totals = json.totals.map((t) => `${t.paid} ${t.currency} over ${t.lines} lines`).join('; ') || 'no matches';
+      const totals =
+        json.totals.map((t) => `${t.paid} ${t.currency} over ${t.lines} lines`).join('; ') ||
+        'no matches — this is not proof of no spending: try the receipt-language word and synonyms with `|`, or list_expenses / get_spending_summary by category';
       const base = page(json, 'matching lines', 'search_receipt_items');
       return { json: json as unknown as Record<string, unknown>, summary: `${base.summary} Totals: ${totals}${json.totals_truncated ? ' (newest 5000 lines only)' : ''}.` };
     },

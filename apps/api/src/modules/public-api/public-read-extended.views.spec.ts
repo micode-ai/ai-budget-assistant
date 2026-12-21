@@ -11,6 +11,7 @@ import {
   readShoppingList,
   readShoppingLists,
   readTagList,
+  receiptSearchTerms,
   searchReceiptItems,
 } from './public-read-extended.views';
 
@@ -52,6 +53,24 @@ describe('searchReceiptItems', () => {
     ]);
     expect(r.totals_truncated).toBe(false);
     expect(callArg(findMany, 1).take).toBe(ITEM_TOTALS_SCAN_CAP + 1);
+  });
+
+  it('`|` separates alternatives: each term is matched in the line and the product name', async () => {
+    const findMany = jest.fn().mockResolvedValue([]);
+    await searchReceiptItems({ expenseItem: { findMany } } as never, 'acc-1', 0, { search: 'benzyna | paliwo|бензин', limit: 5 });
+    expect(callArg(findMany, 0).where.OR).toEqual(
+      ['benzyna', 'paliwo', 'бензин'].flatMap((t) => [
+        { description: { contains: t, mode: 'insensitive' } },
+        { canonicalName: { contains: t, mode: 'insensitive' } },
+      ]),
+    );
+  });
+
+  it('receiptSearchTerms drops short and duplicate terms, caps the count, and falls back to the whole string', () => {
+    expect(receiptSearchTerms('masło')).toEqual(['masło']);
+    expect(receiptSearchTerms('pb|a||pb| on ')).toEqual(['pb', 'on']);
+    expect(receiptSearchTerms('a|b')).toEqual(['a|b']);
+    expect(receiptSearchTerms(Array.from({ length: 12 }, (_, i) => `t${i}`).join('|'))).toHaveLength(8);
   });
 
   it('a cursor narrows the page query but not the totals query', async () => {

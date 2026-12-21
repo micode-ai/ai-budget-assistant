@@ -6,7 +6,7 @@ export const TEXTS_EXTENDED_PL: DocTexts = {
   'op.searchReceiptItems.summary': 'Wyszukiwanie pozycji paragonów',
   'op.searchReceiptItems.description':
     'Pozycje zeskanowanych paragonów, których opis lub znormalizowana nazwa produktu zawiera `search`, od najnowszych, stronicowane nieprzezroczystym kursorem (przekazuj `next_cursor` jako `cursor` z TYMI SAMYMI filtrami). Wydatki planowane są pomijane.\n\n`totals` sumuje wszystkie pasujące pozycje, nie tylko tę stronę, osobno dla każdej waluty: `paid` to cena półkowa minus rabat tej pozycji (rabat na cały paragon nie jest rozkładany na pozycje). Gdy pasuje ponad 5000 pozycji, sumy obejmują 5000 najnowszych, a `totals_truncated` ma wartość `true`.\n\nNa koncie szyfrowanym end-to-end zwraca `403 account_encrypted`.',
-  'op.searchReceiptItems.param.search': 'Tekst szukany w opisie pozycji lub nazwie produktu, bez rozróżniania wielkości liter, 2–100 znaków. Wymagany.',
+  'op.searchReceiptItems.param.search': 'Tekst szukany w opisie pozycji lub nazwie produktu, bez rozróżniania wielkości liter, 2–100 znaków. Wymagany. Warianty rozdziel znakiem `|` (do 8): `benzyna|paliwo|fuel` pasuje do pozycji zawierającej którykolwiek z nich. Pozycje są w języku paragonu, więc szukaj w tym języku, a nie w tłumaczeniu.',
   'op.searchReceiptItems.param.date_from': 'Tylko paragony z tą datą lub późniejsze (`YYYY-MM-DD`, włącznie).',
   'op.searchReceiptItems.param.date_to': 'Tylko paragony z tą datą lub wcześniejsze (`YYYY-MM-DD`, włącznie; nie wcześniej niż `date_from`).',
   'op.searchReceiptItems.param.limit': 'Rozmiar strony, 1–200 (domyślnie 50).',

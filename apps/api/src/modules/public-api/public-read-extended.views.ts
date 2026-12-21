@@ -79,16 +79,31 @@ export interface PublicReceiptItemSearch {
   totals_truncated: boolean;
 }
 
+/** How many `|`-separated alternatives one receipt search may carry. */
+export const RECEIPT_SEARCH_MAX_TERMS = 8;
+
+/**
+ * The alternatives of a receipt search: `benzyna|paliwo|fuel` matches a line containing any of them.
+ * Receipt text is in the language of the receipt, so a caller (an AI assistant above all) asking in another
+ * language needs the original word and its synonyms in one call — a single translated word found nothing
+ * on Polish receipts and was read as "no such spending". Terms shorter than 2 characters are dropped;
+ * with none left the whole string is the one term.
+ */
+export function receiptSearchTerms(search: string): string[] {
+  const terms = [...new Set(search.split('|').map((t) => t.trim()).filter((t) => t.length >= 2))];
+  return terms.length ? terms.slice(0, RECEIPT_SEARCH_MAX_TERMS) : [search.trim()];
+}
+
 function itemWhere(accountId: string, q: Pick<ReceiptItemSearchQuery, 'search' | 'date_from' | 'date_to'>): Prisma.ExpenseItemWhereInput {
   const date = dateRangeFilter(q.date_from, q.date_to);
   return {
     isDeleted: false,
     // A planned expense is never spend; its lines are not purchases either.
     expense: { accountId, isDeleted: false, isPlanned: false, ...(date ? { date } : {}) },
-    OR: [
-      { description: { contains: q.search, mode: 'insensitive' } },
-      { canonicalName: { contains: q.search, mode: 'insensitive' } },
-    ],
+    OR: receiptSearchTerms(q.search).flatMap((term) => [
+      { description: { contains: term, mode: 'insensitive' as const } },
+      { canonicalName: { contains: term, mode: 'insensitive' as const } },
+    ]),
   };
 }
 
@@ -100,7 +115,8 @@ function itemCursorWhere(cursor: string): Prisma.ExpenseItemWhereInput {
 }
 
 /**
- * Receipt lines whose description or canonical product name contains `search`, newest first,
+ * Receipt lines whose description or canonical product name contains `search` (or any of its
+ * `|`-separated alternatives, `receiptSearchTerms`), newest first,
  * keyset-paged over `(expense date, item id)`, with totals over all matches. `paid` is the line's
  * shelf price minus its own line discount (ABA-986); a receipt-level discount is not spread here.
  */
