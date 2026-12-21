@@ -529,7 +529,7 @@ Newest last within each section.
 - 2026-12-10 · [ABA-955](https://github.com/micode-ai/ai-budget-assistant/issues/995) — report-scheduler weekly/monthly crons now stream users via `paginateById`, share one stats helper and have a spec; pages: report-periods
 - 2026-12-10 · [ABA-956](https://github.com/micode-ai/ai-budget-assistant/issues/996) — search across past chat conversations: phone history-sheet field over local SQLite plus `GET /ai/chat/conversations/search`; user/assistant rows only, encrypted accounts local-only; desktop rail field and scroll-to-message left open — `features/chat-conversation-search.md`.
 
-- 2026-12-10 · [ABA-957](https://github.com/micode-ai/ai-budget-assistant/issues/997) — optional tip on an expense (`Expense.tipAmount`, an "of which" part of `amount`): form chips, detail row, Tips Quick Insights card; new page `features/tip-tracking.md`.
+- 2026-12-10 · [ABA-957](https://github.com/micode-ai/ai-budget-assistant/issues/1040) — optional tip on an expense (`Expense.tipAmount`, an "of which" part of `amount`): form chips, detail row, Tips Quick Insights card; new page `features/tip-tracking.md`.
 - 2026-12-10 · [ABA-958](https://github.com/micode-ai/ai-budget-assistant/issues/998) — merchant detail page computed client-side from the decrypted expense store, grouped by the Analytics `merchantKey`; pages: merchants
 - 2026-12-10 · [ABA-959](https://github.com/micode-ai/ai-budget-assistant/issues/999) — expenses carry an optional `paymentMethod` (cash/card/transfer/other) + free-text `paymentCard`; form chips, detail row, Analytics per-method breakdown — `features/payment-method.md`.
 - 2026-12-10 · [ABA-960](https://github.com/micode-ai/ai-budget-assistant/issues/1000) — running total of the multi-selected expenses (phone header + desktop bulk bar), FX-approximate, split receivables excluded, tap to copy — `features/selection-running-total.md`.
@@ -571,6 +571,7 @@ Newest last within each section.
 - 2026-12-21 · [ABA-994](https://github.com/micode-ai/ai-budget-assistant/issues/1037) — the pending-sync chip ignored `sync_queue`, so queued child-cost changes were invisible and "Sync now" never drained them; it now counts the queue rows the drain would still send and drains the current account's queue; its constants sit in a pure module because `childStore.test` mocks `childRepository` whole (an exported constant there broke CI) — `features/offline-first-sync.md`.
 - 2026-12-21 · [ABA-995](https://github.com/micode-ai/ai-budget-assistant/issues/1038) — annual-plan hint on monthly subscriptions, device-side (MMKV, no migration); page `features/subscription-manager.md`.
 - 2026-12-21 · [ABA-996](https://github.com/micode-ai/ai-budget-assistant/issues/1039) — a cancelled state already existed (`isActive=false`); added `cancelledAt` and a one-currency savings tally — `features/subscription-manager.md`.
+- 2026-12-21 · [ABA-997](https://github.com/micode-ai/ai-budget-assistant/issues/1040) — share one transaction as text with privacy toggles, phone + desktop — `features/share-transaction.md`.
 
 ## Queries
 

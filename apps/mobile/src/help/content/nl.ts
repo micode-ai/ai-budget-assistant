@@ -647,6 +647,8 @@ Kies onder het bedrag in de rij **Betaald met** **Contant**, **Kaart**, **Overbo
 **Wordt voor je ingevuld.** Een gescande bon vult **Betaald met** in met wat erop staat (contant, kaart, BLIK) en, als het pinbonnetje een gemaskeerd kaartnummer toont, ook de kaart (bijvoorbeeld •1234); controleer het vóór het opslaan. Een afschriftimport en automatisch vastgelegde bankmeldingen markeren kaartbetalingen als **Kaart** en overboekingen, incasso's en BLIK als **Overboeking**. Geldopnames en alles wat onduidelijk is blijven leeg, en een methode die je zelf koos wordt nooit vervangen.
 
 Staat een transactie in een andere valuta dan uw hoofdvaluta, dan toont een kleine grijze regel onder het bedrag ongeveer wat het in uw hoofdvaluta is (bijv. \`≈ 54,10 PLN\`), tegen de koers van vandaag. Bij een onbekende koers wordt de regel verborgen; in privacymodus is hij gemaskeerd.
+
+**Een transactie delen.** Tik bij een uitgave op het deel-icoon om een korte tekst te sturen met winkel, datum, bedrag en bonartikelen. Categorie en notitie blijven verborgen tenzij je ze aanzet; rekeningnaam en saldo's worden nooit meegestuurd. Niet beschikbaar voor end-to-end versleutelde uitgaven.
 `,
   },
   {

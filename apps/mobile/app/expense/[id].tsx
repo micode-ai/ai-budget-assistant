@@ -33,6 +33,7 @@ import { PetSection } from '@/components/expenses/detail/PetSection';
 import { canMoveExpenseRow, isMirrorOwnedRow } from '@/features/groups/groupBudgetMirror';
 import { fontFamilies } from '@/theme/typography';
 import { TransactionCommentsRow } from '@/components/transactionComments/TransactionCommentsRow';
+import { ShareTransactionSheet } from '@/components/expenses/detail/ShareTransactionSheet';
 import { moveErrorMessageKey } from '@/features/expenses/moveTargets';
 
 export default function ExpenseDetailScreen() {
@@ -65,6 +66,7 @@ export default function ExpenseDetailScreen() {
     : null;
 
   const [isEditing, setIsEditing] = useState(false);
+  const [showShare, setShowShare] = useState(false);
   const [showMovePicker, setShowMovePicker] = useState(false);
   const [isMoving, setIsMoving] = useState(false);
   const [hasReceipt, setHasReceipt] = useState(false);
@@ -344,6 +346,15 @@ export default function ExpenseDetailScreen() {
                   <Ionicons name="repeat" size={22} color={theme.colors.primary} />
                 </TouchableOpacity>
               )}
+              {!expense.encryptedPayload && (
+                <TouchableOpacity
+                  style={styles.copyButton}
+                  onPress={() => setShowShare(true)}
+                  accessibilityLabel={t('shareTx.title')}
+                >
+                  <Ionicons name="share-outline" size={22} color={theme.colors.primary} />
+                </TouchableOpacity>
+              )}
               <TouchableOpacity style={styles.copyButton} onPress={handleCopy}>
                 <Ionicons name="copy-outline" size={22} color={theme.colors.secondary} />
               </TouchableOpacity>
@@ -386,6 +397,8 @@ export default function ExpenseDetailScreen() {
           )}
         </View>
       </KeyboardAwareScreen>
+
+      <ShareTransactionSheet visible={showShare} expense={expense} onClose={() => setShowShare(false)} />
 
       {/* Move-to-account picker */}
       <Modal

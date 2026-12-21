@@ -268,3 +268,5 @@ Pod kwotą wybierz **Gotówka**, **Karta**, **Przelew** lub **Inne** w wierszu *
 **Uzupełnia się samo.** Zeskanowany paragon wypełnia **Zapłacono** tym, co na nim wydrukowano (gotówka, karta, BLIK), a gdy wydruk z terminala pokazuje zamaskowany numer karty — także kartę (np. •1234); sprawdź przed zapisaniem. Import wyciągu i automatycznie przechwycone powiadomienia banku oznaczają płatności kartą jako **Karta**, a przelewy i BLIK jako **Przelew**. Wypłaty z bankomatu i wszystko niejasne zostają puste, a sposobu wybranego przez Ciebie nic nie nadpisuje.
 
 Jeśli transakcja jest w innej walucie niż Twoja główna, mała szara linia pod kwotą pokazuje w przybliżeniu jej wartość w walucie głównej (np. `≈ 54,10 PLN`) po dzisiejszym kursie. Gdy kurs jest nieznany, linia jest ukryta, a w trybie prywatności zamaskowana.
+
+**Udostępnianie transakcji.** Na wydatku dotknij ikony udostępniania, aby wysłać krótki tekst z miejscem, datą, kwotą i pozycjami paragonu. Kategoria i notatka są ukryte, dopóki ich nie włączysz; nazwa konta i salda nigdy nie są dołączane. Niedostępne dla wydatków szyfrowanych end-to-end.

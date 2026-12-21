@@ -22,6 +22,7 @@ import { ExpenseDocumentsSection } from '@/components/expenses/detail/ExpenseDoc
 import { LocationSection } from '@/components/expenses/detail/LocationSection';
 import { FuelSection } from '@/components/expenses/detail/FuelSection';
 import { UtilityReadingSection } from '@/components/utilities/UtilityReadingSection';
+import { ShareTransactionSheet } from '@/components/expenses/detail/ShareTransactionSheet';
 import { PetSection } from '@/components/expenses/detail/PetSection';
 import type { LedgerRow } from '@/features/expenses/desktopTable';
 import { TransactionCommentThreadSection } from '@/components/transactionComments/TransactionCommentThreadSection';
@@ -135,6 +136,7 @@ export function ExpenseDialog({
 
   const [isEditing, setIsEditing] = useState(initialEditing);
   const [hasReceipt, setHasReceipt] = useState(false);
+  const [showShare, setShowShare] = useState(false);
   const expenseRef = useRef<ExpenseDetailsCardHandle>(null);
   const incomeRef = useRef<IncomeDetailsCardHandle>(null);
 
@@ -206,6 +208,9 @@ export function ExpenseDialog({
           padding: 24,
         }}
       >
+        {!isIncome && (
+          <ShareTransactionSheet visible={showShare} expense={row.expense} onClose={() => setShowShare(false)} />
+        )}
         <View style={styles.panel}>
           <View style={styles.header}>
             <Text nativeID={TITLE_ID} style={styles.title} numberOfLines={1}>
@@ -220,6 +225,16 @@ export function ExpenseDialog({
                   style={styles.iconButton}
                 >
                   <Ionicons name="pencil" size={18} color={theme.colors.primary} />
+                </Pressable>
+              )}
+              {!isIncome && !isEditing && !row.expense.encryptedPayload && (
+                <Pressable
+                  onPress={() => setShowShare(true)}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('shareTx.title')}
+                  style={styles.iconButton}
+                >
+                  <Ionicons name="share-outline" size={18} color={theme.colors.primary} />
                 </Pressable>
               )}
               {canEdit && !isEditing && onMove && (isIncome || canMoveExpenseRow(row.expense)) && (
