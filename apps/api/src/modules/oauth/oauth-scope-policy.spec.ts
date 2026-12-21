@@ -6,7 +6,7 @@ const dcr = { source: 'mcp_dcr' as const };
 const manual = { source: 'manual' as const };
 
 describe('oauth scope policy', () => {
-  it('mcp_dcr may hold the five read scopes', () => {
+  it('mcp_dcr may hold the read scopes', () => {
     expect(() => assertScopesAllowedForClient(dcr, [...MCP_DEFAULT_SCOPES])).not.toThrow();
   });
 
@@ -30,11 +30,11 @@ describe('oauth scope policy', () => {
     expect(() => assertScopesAllowedForClient(manual, [...PUBLIC_SCOPES])).not.toThrow();
   });
 
-  it('defaults: the five read scopes for mcp_dcr (a fresh copy), null for manual', () => {
+  it('defaults: the read scopes for mcp_dcr (a fresh copy), null for manual', () => {
     const d = defaultScopesForClient(dcr)!;
     expect(d).toEqual([...MCP_DEFAULT_SCOPES]);
     d.push('expenses:write');
-    expect(defaultScopesForClient(dcr)).toHaveLength(5);
+    expect(defaultScopesForClient(dcr)).toHaveLength(MCP_DEFAULT_SCOPES.length);
     expect(defaultScopesForClient(manual)).toBeNull();
   });
 });

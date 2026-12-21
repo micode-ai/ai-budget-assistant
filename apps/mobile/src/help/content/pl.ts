@@ -5735,6 +5735,9 @@ Gdy aplikacja ma kilka kont, przy każdym zapytaniu sama wskazuje, którego kont
 - **Widzieć i dodawać Twoje przychody** — aplikacja może czytać przychody połączonego konta, a z uprawnieniem do zapisu dodawać, zmieniać i usuwać przychody. Przychody dodane przez nią mają na ekranie przychodu napis **Dodano przez** i nazwę aplikacji. Przychody powstałe z przelewu między Twoimi kontami są tylko do odczytu.
 - **Widzieć i zarządzać Twoimi budżetami** — aplikacja może czytać budżety wraz z postępem bieżącego okresu, a z uprawnieniem do zapisu tworzyć je, zmieniać i usuwać.
 - **Widzieć sumy Twoich przychodów i wydatków** — aplikacja może czytać zestawienia: sumy według kategorii i według miesięcy. Dostaje te sumy, a nie pojedyncze wpisy, a kwoty są przeliczone na Twoją walutę wyświetlania.
+- **Widzieć, kto komu jest winien: imiona, kwoty i spłaty** — aplikacja może odczytać zapisane długi: kto pożyczył komu, kwoty, spłaty i terminy.
+- **Widzieć Twoje listy zakupów** — aplikacja może odczytać Twoje listy zakupów i ich pozycje.
+- **Widzieć Twoje cele oszczędnościowe i postęp** — aplikacja może odczytać Twoje cele: kwotę docelową, odłożoną sumę i termin.
 
 Każda połączona aplikacja widzi też nazwę, typ i walutę kont, które zaznaczasz, oraz Twoje imię. Nigdy nie dostaje Twojego adresu e-mail i nie widzi żadnego konta, którego nie zaznaczyłeś.
 
@@ -5775,7 +5778,9 @@ Możesz pozwolić asystentowi AI, takiemu jak Claude czy ChatGPT, czytać Twoje 
 2. Asystent otworzy stronę AI Budżet, na której zalogujesz się jak zwykle. Zobaczysz na niej nazwę asystenta i dopisek **zarejestrowany automatycznie przez asystenta AI** — takiego asystenta nie sprawdzaliśmy, więc łącz tylko tego, którego sam uruchomiłeś. Zaznacz konta, z których może korzystać, i dotknij **Zezwól**.
 3. Zadaj pytanie w asystencie.
 
-Asystent ma dostęp **tylko do odczytu**: czyta wydatki, przychody, kategorie, budżety i podsumowania wydatków, ale nie może niczego dodawać, zmieniać ani usuwać i nie pobiera zdjęć paragonów. Konta z pełnym szyfrowaniem nie da się połączyć, a konta z szyfrowaniem tekstów ukrywają zaszyfrowane teksty — tak samo jak w każdej połączonej aplikacji.
+Asystent ma dostęp **tylko do odczytu**: może czytać wydatki razem z pozycjami paragonów i cenami produktów w różnych sklepach, przychody, kategorie, tagi, projekty, budżety, sumy wydatków, długi, listy zakupów i cele oszczędnościowe — możesz więc zapytać „ile wydaliśmy w tym roku na pieluchy?”, „gdzie masło było najtańsze?” albo „kto jest mi jeszcze winien pieniądze?”. Nie może niczego dodać, zmienić ani usunąć i nie może pobrać zdjęć paragonów. Kont z pełnym szyfrowaniem nie da się połączyć, a konta z szyfrowaniem tekstu ukrywają zaszyfrowany tekst, tak jak dla każdej połączonej aplikacji; pozycje paragonów i ceny produktów nie są dla nich w ogóle dostępne.
+
+Jeśli asystent został połączony przed grudniem 2026, nie widzi jeszcze długów, list zakupów ani celów. Połącz go ponownie w asystencie (w Claude: usuń konektor i dodaj go jeszcze raz) i zezwól na nowe uprawnienia.
 
 Aby odciąć asystenta, otwórz **Ustawienia → Połączone aplikacje** i dotknij **Rozłącz** przy nim. Traci dostęp natychmiast.
 

@@ -17,6 +17,7 @@ export const PUBLIC_TIER1_FIELDS = {
   expense: {
     nulled: { description: 'description', notes: 'notes', merchant: 'merchant', locationName: 'location.name' },
     // receiptImageBase64: the bytes are not in PublicExpense (Task 9's receipt endpoint owns them).
+    // debtContactName: not on any REST row; the MCP `get_debt_summary` serves it as `contact_name`, nulled at tier 1 (DEBT_TIER1_ENCRYPTED_FIELDS).
     notExposed: ['receiptUrl', 'receiptImageBase64', 'debtContactName'],
   },
   income: {
@@ -87,3 +88,15 @@ export const BUDGET_TIER1_ENCRYPTED_FIELDS: readonly string[] = [
 export const ANALYTICS_BY_CATEGORY_TIER1_ENCRYPTED_FIELDS: readonly string[] = Object.values(
   PUBLIC_TIER1_FIELDS.category.nulled,
 ).map((field) => `category_${field}`);
+
+/** `encrypted_fields` of the tag list (ABA-989) at tier 1. */
+export const TAG_TIER1_ENCRYPTED_FIELDS: readonly string[] = ['name'];
+
+/** `encrypted_fields` of the project list (ABA-989) at tier 1; `description` is not exposed at all. */
+export const PROJECT_TIER1_ENCRYPTED_FIELDS: readonly string[] = ['name'];
+
+/**
+ * `encrypted_fields` of the debt summary (ABA-989) at tier 1: the debt row's `debtContactName` and
+ * `description` (tier-1 on both expense and income), and each repayment row's `description`.
+ */
+export const DEBT_TIER1_ENCRYPTED_FIELDS: readonly string[] = ['contact_name', 'description', 'repayments.description'];

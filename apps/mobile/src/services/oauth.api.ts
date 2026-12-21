@@ -13,7 +13,7 @@ import { httpClient } from './http-client';
  * so callers read the code from the thrown error's `body` (`features/oauth-consent/consentErrors.ts`).
  */
 
-/** The phase-1 scopes. The server rejects any other value, so the UI never sees one. */
+/** The public scopes (`PUBLIC_SCOPES` in the API). The server rejects any other value, so the UI never sees one. */
 export type OAuthScope =
   | 'expenses:read'
   | 'expenses:write'
@@ -23,7 +23,10 @@ export type OAuthScope =
   | 'incomes:write'
   | 'budgets:read'
   | 'budgets:write'
-  | 'analytics:read';
+  | 'analytics:read'
+  | 'debts:read'
+  | 'shopping:read'
+  | 'goals:read';
 
 export interface OAuthConsentApp {
   name: string;

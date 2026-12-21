@@ -63,6 +63,8 @@ describe('MCP tools', () => {
   let analytics: { summary: jest.Mock; byCategory: jest.Mock; monthly: jest.Mock };
   let budgets: { findAll: jest.Mock; getAccountAnchorDay: jest.Mock; getProgress: jest.Mock };
   let prisma: { category: { findMany: jest.Mock } };
+  let priceHistory: { listProducts: jest.Mock; getProductDetail: jest.Mock };
+  let debts: { getDebtSummary: jest.Mock };
   let logs: string[];
 
   beforeEach(async () => {
@@ -78,6 +80,8 @@ describe('MCP tools', () => {
     };
     budgets = { findAll: jest.fn(async () => []), getAccountAnchorDay: jest.fn(async () => 1), getProgress: jest.fn() };
     prisma = { category: { findMany: jest.fn(async () => []) } };
+    priceHistory = { listProducts: jest.fn(async () => []), getProductDetail: jest.fn() };
+    debts = { getDebtSummary: jest.fn(async () => ({ lent: [], borrowed: [], totals: {} })) };
     const ctx: McpServerContext = {
       bearer: BEARER,
       resource: RESOURCE,
@@ -85,6 +89,8 @@ describe('MCP tools', () => {
       prisma: prisma as never,
       budgets: budgets as never,
       analytics: analytics as never,
+      priceHistory: priceHistory as never,
+      debts: debts as never,
     };
     const server = createMcpServer(ctx);
     const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
@@ -101,7 +107,7 @@ describe('MCP tools', () => {
   const call = (name: string, args: Record<string, unknown> = {}) => client.callTool({ name, arguments: args }) as Promise<any>;
   const text = (r: any) => (r.content as Array<{ text: string }>).map((c) => c.text).join('\n');
 
-  it('tools/list returns exactly the nine tools, all read-only', async () => {
+  it('tools/list returns exactly the eighteen tools, all read-only', async () => {
     const { tools } = await client.listTools();
     expect(tools.map((t) => t.name).sort()).toEqual(
       [
@@ -114,6 +120,15 @@ describe('MCP tools', () => {
         'list_categories',
         'list_expenses',
         'list_incomes',
+        'search_receipt_items',
+        'list_products',
+        'get_product_price_history',
+        'list_tags',
+        'list_projects',
+        'get_debt_summary',
+        'list_shopping_lists',
+        'get_shopping_list',
+        'list_savings_goals',
       ].sort(),
     );
     expect([...MCP_TOOL_NAMES].sort()).toEqual(tools.map((t) => t.name).sort());
@@ -122,19 +137,77 @@ describe('MCP tools', () => {
       expect(t.annotations?.destructiveHint).toBe(false);
       expect(t.description).toMatch(/read-only/i);
     }
-    for (const t of tools.filter((x) => x.name !== 'list_accounts')) expect(t.description).toMatch(/account's currency/);
-    for (const t of tools.filter((x) => ['list_expenses', 'list_incomes'].includes(x.name))) {
+    const accountCurrency = ['list_expenses', 'get_expense', 'list_incomes', 'get_income', 'list_categories', 'list_budgets', 'get_budget', 'get_spending_summary'];
+    for (const t of tools.filter((x) => accountCurrency.includes(x.name))) expect(t.description).toMatch(/account's currency/);
+    for (const t of tools.filter((x) => ['list_expenses', 'list_incomes', 'search_receipt_items'].includes(x.name))) {
       expect(t.description).toMatch(/next_cursor/);
       expect(t.description).toMatch(/200/);
     }
   });
 
-  it('no write or receipt tool exists', async () => {
+  it('no write tool and no receipt-image tool exists', async () => {
     const { tools } = await client.listTools();
     for (const t of tools) {
-      expect(t.name).not.toMatch(/create|update|delete|write|receipt|set_|add_|remove/i);
-      expect(JSON.stringify(t.inputSchema)).not.toMatch(/receipt/i);
+      expect(t.name).not.toMatch(/create|update|delete|write|set_|add_|remove|image|photo|download/i);
+      expect(JSON.stringify(t.inputSchema)).not.toMatch(/image|photo/i);
     }
+  });
+
+  it.each([
+    ['search_receipt_items', { search: 'mleko' }, ['expenses:read']],
+    ['list_products', {}, ['expenses:read']],
+    ['get_product_price_history', { product: 'mleko' }, ['expenses:read']],
+    ['list_tags', {}, ['expenses:read']],
+    ['list_projects', {}, ['expenses:read']],
+    ['get_debt_summary', {}, ['debts:read']],
+    ['list_shopping_lists', {}, ['shopping:read']],
+    ['get_shopping_list', {}, ['shopping:read']],
+    ['list_savings_goals', {}, ['goals:read']],
+  ])('%s requires %j on the MCP resource for the addressed account', async (name, args, scopes) => {
+    authorize.mockRejectedValueOnce(
+      new PublicApiError(403, 'insufficient_scope', 'missing', { required: scopes as string[] }),
+    );
+    const r = await call(name as string, { account_id: ACC2, ...(args as object) });
+    expect(authorize).toHaveBeenCalledWith(
+      BEARER,
+      expect.objectContaining({ requiredScopes: scopes, resource: RESOURCE, accountId: ACC2, connectionLevel: false }),
+    );
+    expect(r.isError).toBe(true);
+    expect(text(r)).toMatch(/^insufficient_scope: .*reconnect/);
+  });
+
+  it('item and price tools are refused for a tier-1 account, never answered empty', async () => {
+    authorize.mockResolvedValue(authorized({ accountId: ACC_ENC, encryptionTier: 1 }));
+    for (const [name, args] of [
+      ['search_receipt_items', { search: 'mleko' }],
+      ['list_products', {}],
+      ['get_product_price_history', { product: 'mleko' }],
+    ] as const) {
+      const r = await call(name, { account_id: ACC_ENC, ...args });
+      expect(r.isError).toBe(true);
+      expect(text(r)).toMatch(/^account_encrypted: /);
+    }
+    expect(priceHistory.listProducts).not.toHaveBeenCalled();
+    expect(priceHistory.getProductDetail).not.toHaveBeenCalled();
+  });
+
+  it('get_debt_summary passes the account and states remaining totals per currency', async () => {
+    debts.getDebtSummary.mockResolvedValueOnce({
+      lent: [
+        { id: 'd1', type: 'lent', contactName: 'Ola', originalAmount: 100, currencyCode: 'PLN', totalRepaid: 40, remainingAmount: 60, status: 'active', dueDate: null, date: new Date('2026-12-01'), description: 'Bilety', repayments: [] },
+      ],
+      borrowed: [
+        { id: 'd2', type: 'borrowed', contactName: 'Jan', originalAmount: 20, currencyCode: 'EUR', totalRepaid: 0, remainingAmount: 20, status: 'overdue', dueDate: new Date('2026-12-10'), date: new Date('2026-11-01'), description: null, repayments: [] },
+      ],
+      totals: {},
+    });
+    const r = await call('get_debt_summary', { account_id: ACC2 });
+    expect(debts.getDebtSummary).toHaveBeenCalledWith('acc-1');
+    expect(r.structuredContent.totals).toEqual([
+      { currency: 'PLN', lent_remaining: '60.00', borrowed_remaining: '0.00' },
+      { currency: 'EUR', lent_remaining: '0.00', borrowed_remaining: '20.00' },
+    ]);
+    expect(r.structuredContent.data.map((d: { contact_name: string }) => d.contact_name)).toEqual(['Ola', 'Jan']);
   });
 
   it('list_expenses authorizes on the MCP resource for the addressed account and maps through toPublicExpense with its encryptionTier', async () => {

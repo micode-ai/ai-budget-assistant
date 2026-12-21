@@ -556,7 +556,7 @@ describe('OAuthAuthorizeService resource and the registered-assistant scope poli
   it('DCR client without scope gets MCP_DEFAULT_SCOPES (preview and approve)', async () => {
     const { svc, grantsSvc } = build([member('u1', 'owner')], [], { env: MCP_ON });
     const r = await svc.preview('u1', dcrQuery);
-    expect(r.scopes).toEqual(['expenses:read', 'categories:read', 'incomes:read', 'budgets:read', 'analytics:read']);
+    expect(r.scopes).toEqual(['expenses:read', 'categories:read', 'incomes:read', 'budgets:read', 'analytics:read', 'debts:read', 'shopping:read', 'goals:read']);
     await svc.approve('u1', dcrApprove);
     expect(grantsSvc.replaceActive).toHaveBeenCalledWith('cdb9', 'u1', ['acc1'], [
       'expenses:read',
@@ -564,6 +564,9 @@ describe('OAuthAuthorizeService resource and the registered-assistant scope poli
       'incomes:read',
       'budgets:read',
       'analytics:read',
+      'debts:read',
+      'shopping:read',
+      'goals:read',
     ]);
   });
 

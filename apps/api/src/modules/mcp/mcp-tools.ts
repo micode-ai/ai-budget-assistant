@@ -3,6 +3,8 @@ import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { z, type ZodRawShape } from 'zod';
 import type { PrismaService } from '../../database/prisma.service';
 import type { BudgetsService } from '../budgets/budgets.service';
+import type { DebtsService } from '../debts/debts.service';
+import type { PriceHistoryService } from '../price-history/price-history.service';
 import type { PublicScope } from '../oauth/oauth-scopes';
 import { isDateOnly, PUBLIC_EXPENSES_DEFAULT_LIMIT, PUBLIC_EXPENSES_MAX_LIMIT } from '../public-api/dto/public-expense.dto';
 import type { PublicAnalyticsService } from '../public-api/public-analytics.service';
@@ -18,6 +20,17 @@ import {
   readPublicIncome,
   readPublicIncomeList,
 } from '../public-api/public-read.views';
+import {
+  readDebtSummary,
+  readProductList,
+  readProductPriceHistory,
+  readProjectList,
+  readSavingsGoals,
+  readShoppingList,
+  readShoppingLists,
+  readTagList,
+  searchReceiptItems,
+} from '../public-api/public-read-extended.views';
 
 /** No tool result ever carries more rows than this (the public list maximum). */
 export const MCP_MAX_ROWS = PUBLIC_EXPENSES_MAX_LIMIT;
@@ -32,6 +45,8 @@ export interface McpToolDeps {
   prisma: PrismaService;
   budgets: BudgetsService;
   analytics: PublicAnalyticsService;
+  priceHistory: Pick<PriceHistoryService, 'listProducts' | 'getProductDetail'>;
+  debts: Pick<DebtsService, 'getDebtSummary'>;
 }
 
 interface ToolOutput {
@@ -152,7 +167,7 @@ export const MCP_TOOLS: readonly McpToolSpec[] = [
     name: 'list_expenses',
     title: 'List expenses',
     description: sentences(
-      'Lists expenses of one account, newest first, with optional date range, category, text search and amount filters.',
+      'Lists expenses of one account, newest first, with optional date range, category, project, merchant, text search and amount filters.',
       PAGING,
       CURRENCY,
       ACCOUNT,
@@ -164,6 +179,8 @@ export const MCP_TOOLS: readonly McpToolSpec[] = [
       from: dateInput('First day').optional(),
       to: dateInput('Last day').optional(),
       category_id: categoryIdInput,
+      project_id: z.string().uuid().optional().describe('Only expenses linked to this project (an id from list_projects).'),
+      merchant: z.string().min(1).max(200).optional().describe('Case-insensitive text contained in the merchant (store) name.'),
       search: searchInput,
       min_amount: amountInput('Smallest amount'),
       max_amount: amountInput('Largest amount'),
@@ -178,6 +195,8 @@ export const MCP_TOOLS: readonly McpToolSpec[] = [
         date_from: a.from,
         date_to: a.to,
         category_id: a.category_id,
+        project_id: a.project_id,
+        merchant: a.merchant,
         search: a.search,
         min_amount: a.min_amount === undefined ? undefined : String(a.min_amount),
         max_amount: a.max_amount === undefined ? undefined : String(a.max_amount),
@@ -344,6 +363,206 @@ export const MCP_TOOLS: readonly McpToolSpec[] = [
       }
       const json = await d.analytics.monthly(accountId, auth.user.id, range, tier);
       return capped(json, `months (${json.currency})`);
+    },
+  }),
+  // ── receipt lines and prices (ABA-989) ────────────────────────────────────
+
+  tool({
+    name: 'search_receipt_items',
+    title: 'Search receipt line items',
+    description: sentences(
+      'Searches the line items of scanned receipts (e.g. "nappies", "masło") by text in the line or its product name, newest first, with an optional date range.',
+      '`totals` sums every matching line, not just this page, per currency: `paid` is shelf price minus the line\'s own discount. Use it for "how much did we spend on X".',
+      'Not available for end-to-end encrypted accounts.',
+      PAGING,
+      ACCOUNT,
+      READ_ONLY,
+    ),
+    scopes: ['expenses:read'],
+    input: {
+      account_id: accountIdInput,
+      search: z.string().trim().min(2).max(100).describe('Text to find in the line description or product name, case-insensitive (at least 2 characters).'),
+      from: dateInput('First day').optional(),
+      to: dateInput('Last day').optional(),
+      limit: limitInput,
+      cursor: cursorInput,
+    },
+    run: async (d, auth, a) => {
+      if (a.from !== undefined && a.to !== undefined && a.to < a.from) throw validation('to', 'to must not be before from');
+      const json = await searchReceiptItems(d.prisma, auth.accountId!, auth.oauth.encryptionTier, {
+        search: a.search,
+        date_from: a.from,
+        date_to: a.to,
+        limit: clampLimit(a.limit),
+        cursor: a.cursor,
+      });
+      const totals = json.totals.map((t) => `${t.paid} ${t.currency} over ${t.lines} lines`).join('; ') || 'no matches';
+      const base = page(json, 'matching lines', 'search_receipt_items');
+      return { json: json as unknown as Record<string, unknown>, summary: `${base.summary} Totals: ${totals}${json.totals_truncated ? ' (newest 5000 lines only)' : ''}.` };
+    },
+  }),
+
+  tool({
+    name: 'list_products',
+    title: 'List purchased products',
+    description: sentences(
+      'Lists the products the account has bought on scanned receipts (normalized product names), most often bought first, with the purchase count and the last purchase date.',
+      'Pass a `product` value to get_product_price_history for its prices across stores.',
+      `Returns at most ${MCP_MAX_ROWS} products; narrow with \`search\`.`,
+      'Not available for end-to-end encrypted accounts.',
+      ACCOUNT,
+      READ_ONLY,
+    ),
+    scopes: ['expenses:read'],
+    input: {
+      account_id: accountIdInput,
+      search: z.string().trim().min(1).max(100).optional().describe('Only products whose name contains this text, case-insensitive.'),
+    },
+    run: async (d, auth, a) => {
+      const json = await readProductList(d.priceHistory, auth.accountId!, auth.oauth.encryptionTier, a.search);
+      const cut = json.total > json.data.length ? ` Showing ${json.data.length} of ${json.total}; narrow with search.` : '';
+      return { json: json as unknown as Record<string, unknown>, summary: `${json.data.length} products.${cut}` };
+    },
+  }),
+
+  tool({
+    name: 'get_product_price_history',
+    title: 'Product price history',
+    description: sentences(
+      'Price history of one product across stores: the latest unit price per store (cheapest first) and every purchase (the newest 200), oldest first.',
+      '`paid_unit_price` is the price after the line\'s own discount when there was one.',
+      'Not available for end-to-end encrypted accounts.',
+      ACCOUNT,
+      READ_ONLY,
+    ),
+    scopes: ['expenses:read'],
+    input: {
+      account_id: accountIdInput,
+      product: z.string().trim().min(1).max(200).describe('The `product` value exactly as list_products returned it.'),
+    },
+    run: async (d, auth, a) => {
+      const json = await readProductPriceHistory(d.priceHistory, auth.accountId!, auth.oauth.encryptionTier, a.product);
+      const cheapest = json.stores[0];
+      const where = cheapest ? ` Cheapest lately: ${cheapest.merchant} at ${cheapest.latest_price} ${json.currency}.` : '';
+      return { json: json as unknown as Record<string, unknown>, summary: `${json.product}: ${json.purchase_count} purchases in ${json.stores.length} stores.${where}` };
+    },
+  }),
+
+  // ── tags and projects ─────────────────────────────────────────────────────
+
+  tool({
+    name: 'list_tags',
+    title: 'List tags',
+    description: sentences(`The account's tags, most used first (at most ${MCP_MAX_ROWS}).`, ACCOUNT, READ_ONLY),
+    scopes: ['expenses:read'],
+    input: { account_id: accountIdInput },
+    run: async (d, auth) => {
+      const json = await readTagList(d.prisma, auth.accountId!, auth.oauth.encryptionTier);
+      return { json: json as unknown as Record<string, unknown>, summary: `${json.data.length} tags.` };
+    },
+  }),
+
+  tool({
+    name: 'list_projects',
+    title: 'List projects',
+    description: sentences(
+      `The account's projects (renovation, wedding, a trip...) with dates and optional budget, newest first (at most ${MCP_MAX_ROWS}).`,
+      'Pass an `id` as `project_id` to list_expenses for the project\'s expenses.',
+      ACCOUNT,
+      READ_ONLY,
+    ),
+    scopes: ['expenses:read'],
+    input: {
+      account_id: accountIdInput,
+      include_archived: z.boolean().optional().describe('Also list archived projects (default false).'),
+    },
+    run: async (d, auth, a) => {
+      const json = await readProjectList(d.prisma, auth.accountId!, auth.oauth.encryptionTier, a.include_archived ?? false);
+      return { json: json as unknown as Record<string, unknown>, summary: `${json.data.length} projects.` };
+    },
+  }),
+
+  // ── debts, shopping, goals ────────────────────────────────────────────────
+
+  tool({
+    name: 'get_debt_summary',
+    title: 'Debts summary',
+    description: sentences(
+      'Money the user lent (`direction: lent`, others owe the user) and borrowed (`borrowed`, the user owes), each with repayments, remaining amount and status (active, overdue, paid).',
+      'Open debts first; paid ones only with `include_paid`. `totals` gives what remains per currency.',
+      `At most ${MCP_MAX_ROWS} debts.`,
+      ACCOUNT,
+      READ_ONLY,
+    ),
+    scopes: ['debts:read'],
+    input: {
+      account_id: accountIdInput,
+      include_paid: z.boolean().optional().describe('Also list fully repaid debts (default false).'),
+    },
+    run: async (d, auth, a) => {
+      const json = await readDebtSummary(d.debts, auth.accountId!, auth.oauth.encryptionTier, a.include_paid ?? false);
+      const totals = json.totals.map((t) => `owed to the user ${t.lent_remaining}, owed by the user ${t.borrowed_remaining} ${t.currency}`).join('; ');
+      return { json: json as unknown as Record<string, unknown>, summary: `${json.data.length} debts.${totals ? ` Remaining: ${totals}.` : ''}` };
+    },
+  }),
+
+  tool({
+    name: 'list_shopping_lists',
+    title: 'List shopping lists',
+    description: sentences(
+      "The account's shopping lists with how many items each has and how many are ticked off; the default list first.",
+      ACCOUNT,
+      READ_ONLY,
+    ),
+    scopes: ['shopping:read'],
+    input: {
+      account_id: accountIdInput,
+      include_archived: z.boolean().optional().describe('Also list archived lists (default false).'),
+    },
+    run: async (d, auth, a) => {
+      const json = await readShoppingLists(d.prisma, auth.accountId!, a.include_archived ?? false);
+      return { json: json as unknown as Record<string, unknown>, summary: `${json.data.length} shopping lists.` };
+    },
+  }),
+
+  tool({
+    name: 'get_shopping_list',
+    title: 'Get a shopping list',
+    description: sentences(
+      'One shopping list with its items (still to buy first): label, quantity, the price the user noted, and whether it is ticked off. Without `id`, the default list.',
+      `At most ${MCP_MAX_ROWS} items; \`items_truncated\` marks a longer list.`,
+      ACCOUNT,
+      READ_ONLY,
+    ),
+    scopes: ['shopping:read'],
+    input: {
+      account_id: accountIdInput,
+      id: z.string().trim().uuid({ message: 'id must be the shopping list id (a UUID)' }).optional().describe('A list id from list_shopping_lists; omit for the default list.'),
+    },
+    run: async (d, auth, a) => {
+      const json = await readShoppingList(d.prisma, auth.accountId!, a.id);
+      const open = json.items.filter((i) => !i.checked).length;
+      return { json: json as unknown as Record<string, unknown>, summary: `${json.name}: ${json.items_total} items, ${open} still to buy${json.items_truncated ? ` (showing ${MCP_MAX_ROWS})` : ''}.` };
+    },
+  }),
+
+  tool({
+    name: 'list_savings_goals',
+    title: 'List savings goals',
+    description: sentences(
+      'Savings goals with target, amount saved, remaining, progress percentage and deadline, nearest deadline first. Completed or cancelled goals only with `include_closed`.',
+      'Each goal carries its own `currency`.',
+      ACCOUNT,
+      READ_ONLY,
+    ),
+    scopes: ['goals:read'],
+    input: {
+      account_id: accountIdInput,
+      include_closed: z.boolean().optional().describe('Also list goals that are no longer active (default false).'),
+    },
+    run: async (d, auth, a) => {
+      const json = await readSavingsGoals(d.prisma, auth.accountId!, a.include_closed ?? false);
+      return { json: json as unknown as Record<string, unknown>, summary: `${json.data.length} savings goals.` };
     },
   }),
 ];

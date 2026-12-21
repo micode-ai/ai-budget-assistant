@@ -6,8 +6,10 @@ import type { Request, Response } from 'express';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
 import { PrismaService } from '../../database/prisma.service';
 import { BudgetsService } from '../budgets/budgets.service';
+import { DebtsService } from '../debts/debts.service';
 import { McpEnabledGuard } from '../oauth/guards/mcp-enabled.guard';
 import { mcpResourceUrl } from '../oauth/mcp.config';
+import { PriceHistoryService } from '../price-history/price-history.service';
 import { PublicAnalyticsService } from '../public-api/public-analytics.service';
 import { PublicApiAuthorizer } from '../public-api/public-api-authorizer.service';
 import { authenticateMcp } from './mcp-auth';
@@ -41,6 +43,8 @@ export class McpController {
     private readonly prisma: PrismaService,
     private readonly budgets: BudgetsService,
     private readonly analytics: PublicAnalyticsService,
+    private readonly priceHistory: PriceHistoryService,
+    private readonly debts: DebtsService,
   ) {}
 
   @Post()
@@ -66,6 +70,8 @@ export class McpController {
       prisma: this.prisma,
       budgets: this.budgets,
       analytics: this.analytics,
+      priceHistory: this.priceHistory,
+      debts: this.debts,
     });
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     res.on('close', () => {

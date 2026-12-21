@@ -7,12 +7,12 @@ export type McpServerContext = McpToolDeps;
 export const MCP_SERVER_INFO = { name: 'ai-budget-assistant', version: '1.0.0' } as const;
 
 const INSTRUCTIONS =
-  'Read-only access to the user\'s AI Budget Assistant data: expenses, incomes, categories, budgets and spending totals. ' +
+  'Read-only access to the user\'s AI Budget Assistant data: expenses with receipt line items and product prices, incomes, categories, tags, projects, budgets, spending totals, debts, shopping lists and savings goals. ' +
   'If the connection covers several accounts, call list_accounts first and pass account_id to the other tools. ' +
   'List tools return at most 200 rows per call; page with cursor = next_cursor while has_more is true.';
 
 /**
- * A fresh MCP server for ONE `/mcp` request (the transport is stateless): the nine read tools,
+ * A fresh MCP server for ONE `/mcp` request (the transport is stateless): the read tools of MCP_TOOLS,
  * each bound to this request's bearer token. Every tool authorizes itself through the shared
  * `PublicApiAuthorizer` on the MCP resource — the server holds no authorization state of its own.
  */

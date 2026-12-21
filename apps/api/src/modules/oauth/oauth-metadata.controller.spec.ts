@@ -6,7 +6,7 @@ import { McpEnabledGuard } from './guards/mcp-enabled.guard';
 const cfg = (env: Record<string, string | undefined>): ConfigService =>
   ({ get: (k: string) => env[k] }) as unknown as ConfigService;
 const ON = { PUBLIC_API_ENABLED: 'true', MCP_ENABLED: 'true' };
-const FIVE = ['expenses:read', 'categories:read', 'incomes:read', 'budgets:read', 'analytics:read'];
+const READ_SCOPES = ['expenses:read', 'categories:read', 'incomes:read', 'budgets:read', 'analytics:read', 'debts:read', 'shopping:read', 'goals:read'];
 
 describe('OAuthMetadataController', () => {
   it('is guarded by McpEnabledGuard at class level (every route 404s with either flag off)', () => {
@@ -21,7 +21,7 @@ describe('OAuthMetadataController', () => {
       token_endpoint: 'https://api.ai-budget.pl/oauth/token',
       revocation_endpoint: 'https://api.ai-budget.pl/oauth/revoke',
       registration_endpoint: 'https://api.ai-budget.pl/oauth/register',
-      scopes_supported: FIVE,
+      scopes_supported: READ_SCOPES,
       response_types_supported: ['code'],
       grant_types_supported: ['authorization_code', 'refresh_token'],
       code_challenge_methods_supported: ['S256'],
@@ -47,7 +47,7 @@ describe('OAuthMetadataController', () => {
     const expected = {
       resource: 'https://api.ai-budget.pl/mcp',
       authorization_servers: ['https://api.ai-budget.pl'],
-      scopes_supported: FIVE,
+      scopes_supported: READ_SCOPES,
       bearer_methods_supported: ['header'],
     };
     expect(c.protectedResource()).toEqual(expected);

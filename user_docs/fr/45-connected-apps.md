@@ -28,6 +28,9 @@ Quand une application a plusieurs comptes, elle nous indique à chaque requête 
 - **Voir et ajouter vos revenus** — l'application peut lire les revenus du compte connecté et, avec l'autorisation d'écriture, ajouter, modifier et supprimer des revenus. Les revenus qu'elle ajoute affichent **Ajouté via** et le nom de l'application. Un revenu créé par un virement entre vos comptes est en lecture seule.
 - **Voir et gérer vos budgets** — l'application peut lire vos budgets avec l'avancement de la période en cours et, avec l'autorisation d'écriture, les créer, les modifier et les supprimer.
 - **Voir les totaux de vos revenus et dépenses** — l'application peut lire des synthèses : totaux par catégorie et par mois. Elle reçoit ces totaux, pas les opérations une à une, et les montants sont convertis dans votre devise d'affichage.
+- **Voir qui doit quoi à qui : noms, montants et remboursements** — l’app peut lire les dettes que vous avez enregistrées : qui a prêté à qui, les montants, les remboursements et les échéances.
+- **Voir vos listes de courses** — l’app peut lire vos listes de courses et leurs articles.
+- **Voir vos objectifs d’épargne et leur progression** — l’app peut lire vos objectifs avec le montant visé, la somme épargnée et l’échéance.
 
 Toute application connectée voit aussi le nom, le type et la devise des comptes que vous avez cochés, ainsi que votre nom. Elle ne reçoit jamais votre adresse e-mail et ne voit aucun compte que vous n'avez pas coché.
 
@@ -68,7 +71,9 @@ Vous pouvez autoriser un assistant IA comme Claude ou ChatGPT à lire vos donné
 2. L'assistant ouvre une page AI Budget où vous vous connectez comme d'habitude. Elle affiche le nom de l'assistant et la mention **enregistré automatiquement par un assistant IA** : nous n'avons pas vérifié cet assistant, ne connectez donc que celui que vous avez lancé vous-même. Cochez les comptes qu'il peut utiliser et touchez **Autoriser**.
 3. Posez votre question dans l'assistant.
 
-L'assistant a un accès **en lecture seule** : il lit les dépenses, revenus, catégories, budgets et totaux de dépenses, mais ne peut rien ajouter, modifier ni supprimer, et ne télécharge pas les photos de reçus. Les comptes à chiffrement complet ne peuvent pas être connectés, et les comptes à chiffrement du texte masquent leurs textes chiffrés, comme pour toute application connectée.
+Un assistant a un accès **en lecture seule** : il peut lire les dépenses avec les lignes de vos tickets et les prix des produits dans différents magasins, les revenus, les catégories, les tags, les projets, les budgets, les totaux de dépenses, les dettes, les listes de courses et les objectifs d’épargne — vous pouvez donc demander « combien avons-nous dépensé en couches cette année ? », « où le beurre était-il le moins cher ? » ou « qui me doit encore de l’argent ? ». Il ne peut rien ajouter, modifier ni supprimer, et ne peut pas télécharger les photos de tickets. Les comptes au chiffrement complet ne peuvent pas être connectés, et les comptes au chiffrement du texte masquent leur texte chiffré, comme pour toute app connectée ; les lignes de tickets et les prix des produits n’y sont pas disponibles du tout.
+
+Si vous avez connecté un assistant avant décembre 2026, il ne voit pas encore les dettes, les listes de courses ni les objectifs. Reconnectez-le dans l’assistant (dans Claude : retirez le connecteur puis ajoutez-le à nouveau) et autorisez les nouvelles permissions.
 
 Pour déconnecter un assistant, ouvrez **Paramètres → Applications connectées** et touchez **Déconnecter** à côté de lui. Il perd l'accès immédiatement.
 

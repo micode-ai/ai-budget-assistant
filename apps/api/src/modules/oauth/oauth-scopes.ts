@@ -8,6 +8,9 @@ export const PUBLIC_SCOPES = [
   'budgets:read',
   'budgets:write',
   'analytics:read',
+  'debts:read',
+  'shopping:read',
+  'goals:read',
 ] as const;
 export type PublicScope = (typeof PUBLIC_SCOPES)[number];
 

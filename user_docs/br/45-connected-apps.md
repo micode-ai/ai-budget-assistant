@@ -28,6 +28,9 @@ Quando um app tem várias contas, ele nos informa a qual conta cada solicitaçã
 - **Ver e adicionar suas receitas** — o app pode ler as receitas da conta conectada e, com a permissão de escrita, adicionar, alterar e excluir receitas. As receitas que ele adicionar mostram **Adicionado via** e o nome do app. Receitas criadas por uma transferência entre suas contas são somente leitura.
 - **Ver e gerenciar seus orçamentos** — o app pode ler seus orçamentos com o andamento do período atual e, com a permissão de escrita, criá-los, alterá-los e excluí-los.
 - **Ver os totais das suas receitas e gastos** — o app pode ler resumos: totais por categoria e por mês. Ele recebe esses totais, não os lançamentos individuais, e os valores são convertidos para a sua moeda de exibição.
+- **Ver quem deve para quem: nomes, valores e pagamentos** — o app pode ler as dívidas que você registrou: quem emprestou para quem, os valores, os pagamentos e os prazos.
+- **Ver suas listas de compras** — o app pode ler suas listas de compras e os itens delas.
+- **Ver suas metas de economia e o progresso** — o app pode ler suas metas com o valor-alvo, o valor guardado e o prazo.
 
 Todo app conectado também pode ver o nome, o tipo e a moeda das contas que você marcou, além do seu nome. Ele nunca recebe seu endereço de e-mail e nunca pode ver uma conta que você não marcou.
 
@@ -68,7 +71,9 @@ Você pode permitir que um assistente de IA, como o Claude ou o ChatGPT, leia se
 2. O assistente abre uma página do AI Budget onde você entra normalmente. Ela mostra o nome do próprio assistente e o aviso **registrado automaticamente por um assistente de IA** — nós não verificamos esse assistente, então só conecte um que você mesmo tenha iniciado. Marque as contas que ele pode usar e toque em **Permitir**.
 3. Faça sua pergunta no assistente.
 
-Um assistente tem acesso **somente leitura**: ele pode ler despesas, receitas, categorias, orçamentos e totais de gastos, mas não pode adicionar, alterar nem excluir nada, nem baixar as fotos dos recibos. Contas com criptografia total não podem ser conectadas, e contas com criptografia de texto ocultam o texto criptografado, exatamente como acontece com qualquer app conectado.
+Um assistente tem acesso **somente leitura**: ele pode ler os gastos com os itens das suas notas fiscais e os preços dos produtos em lojas diferentes, as receitas, as categorias, as tags, os projetos, os orçamentos, os totais de gastos, as dívidas, as listas de compras e as metas de economia — então você pode perguntar "quanto gastamos com fraldas este ano?", "onde a manteiga estava mais barata?" ou "quem ainda me deve dinheiro?". Ele não pode adicionar, alterar nem excluir nada, nem baixar fotos de notas. Contas com criptografia total não podem ser conectadas, e contas com criptografia de texto escondem o texto criptografado, como para qualquer app conectado; os itens das notas e os preços dos produtos não ficam disponíveis para elas.
+
+Se você conectou um assistente antes de dezembro de 2026, ele ainda não vê dívidas, listas de compras nem metas. Conecte-o de novo no assistente (no Claude: remova o conector e adicione-o outra vez) e permita as novas permissões.
 
 Para cortar o acesso de um assistente, abra **Configurações → Apps conectados** e toque em **Desconectar** ao lado dele. Ele perde o acesso na hora.
 

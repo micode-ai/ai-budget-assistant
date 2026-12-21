@@ -41,6 +41,9 @@ export const TEXTS_EN: DocTexts = {
   'scope.budgets:read': 'Read budgets and how much of each is spent.',
   'scope.budgets:write': 'Create, edit and delete budgets.',
   'scope.analytics:read': 'Read analytics: reveals totals of income and spending.',
+  'scope.debts:read': 'Read debts: who owes whom, with names, amounts and repayments. Used by the MCP connector only.',
+  'scope.shopping:read': 'Read shopping lists and their items. Used by the MCP connector only.',
+  'scope.goals:read': 'Read savings goals and their progress. Used by the MCP connector only.',
 
   // ── tags ─────────────────────────────────────────────────────────────────
   'tag.OAuth':

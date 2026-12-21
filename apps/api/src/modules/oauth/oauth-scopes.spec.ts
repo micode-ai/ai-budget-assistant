@@ -22,6 +22,9 @@ describe('parseScopeParam', () => {
       'budgets:read',
       'budgets:write',
       'analytics:read',
+      'debts:read',
+      'shopping:read',
+      'goals:read',
     ]);
   });
   it('accepts the phase 2 scopes in order', () => {

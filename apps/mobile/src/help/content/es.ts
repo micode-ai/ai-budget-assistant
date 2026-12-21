@@ -5699,6 +5699,9 @@ Cuando una app tiene varias cuentas, nos indica en cada petición a cuál se ref
 - **Ver y añadir tus ingresos** — la app puede leer los ingresos de la cuenta conectada y, con el permiso de escritura, añadir, modificar y eliminar ingresos. Los ingresos que añade muestran **Añadido a través de** y el nombre de la app. Los ingresos creados por una transferencia entre tus cuentas son de solo lectura.
 - **Ver y gestionar tus presupuestos** — la app puede leer tus presupuestos con el avance del periodo actual y, con el permiso de escritura, crearlos, modificarlos y eliminarlos.
 - **Ver los totales de tus ingresos y gastos** — la app puede leer resúmenes: totales por categoría y por mes. Recibe esos totales, no los movimientos individuales, y las cifras se convierten a tu moneda de visualización.
+- **Ver quién debe a quién: nombres, importes y devoluciones** — la app puede leer las deudas que registraste: quién prestó a quién, los importes, las devoluciones y los plazos.
+- **Ver tus listas de la compra** — la app puede leer tus listas de la compra y sus artículos.
+- **Ver tus metas de ahorro y su progreso** — la app puede leer tus metas con el objetivo, lo ahorrado y la fecha límite.
 
 Toda app conectada ve además el nombre, el tipo y la moneda de las cuentas que marcaste, y tu nombre. Nunca recibe tu dirección de correo y no puede ver ninguna cuenta que no hayas marcado.
 
@@ -5739,7 +5742,9 @@ Puedes permitir que un asistente de IA como Claude o ChatGPT lea tus datos de AI
 2. El asistente abre una página de AI Budget en la que inicias sesión como siempre. Muestra el nombre del asistente y la nota **registrado automáticamente por un asistente de IA**: no hemos verificado a ese asistente, así que conecta solo uno que hayas iniciado tú. Marca las cuentas que puede usar y toca **Permitir**.
 3. Haz tu pregunta en el asistente.
 
-El asistente tiene acceso **de solo lectura**: lee gastos, ingresos, categorías, presupuestos y totales de gasto, pero no puede añadir, cambiar ni borrar nada ni descargar fotos de recibos. Las cuentas con cifrado completo no se pueden conectar, y las cuentas con cifrado de texto ocultan sus textos cifrados, igual que con cualquier app conectada.
+Un asistente tiene acceso **de solo lectura**: puede leer los gastos con las líneas de tus tickets y los precios de los productos en distintas tiendas, los ingresos, las categorías, las etiquetas, los proyectos, los presupuestos, los totales de gasto, las deudas, las listas de la compra y las metas de ahorro, así que puedes preguntar «¿cuánto hemos gastado en pañales este año?», «¿dónde estaba más barata la mantequilla?» o «¿quién me debe todavía dinero?». No puede añadir, cambiar ni borrar nada, ni descargar fotos de tickets. Las cuentas con cifrado completo no se pueden conectar, y las cuentas con cifrado de texto ocultan su texto cifrado, igual que para cualquier app conectada; las líneas de los tickets y los precios de productos no están disponibles para ellas.
+
+Si conectaste un asistente antes de diciembre de 2026, todavía no ve las deudas, las listas de la compra ni las metas. Vuelve a conectarlo en el asistente (en Claude: quita el conector y añádelo de nuevo) y permite los nuevos permisos.
 
 Para desconectar un asistente, abre **Ajustes → Apps conectadas** y toca **Desconectar** junto a él. Pierde el acceso al instante.
 

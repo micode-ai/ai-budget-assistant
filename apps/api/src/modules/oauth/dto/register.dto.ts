@@ -177,7 +177,7 @@ function parseAuthMethod(value: unknown): DcrAuthMethod {
   return value as DcrAuthMethod;
 }
 
-/** Requested ∩ DCR_ALLOWED_SCOPES, in request order; nothing requested (or nothing allowed) → the five read scopes. */
+/** Requested ∩ DCR_ALLOWED_SCOPES, in request order; nothing requested (or nothing allowed) → MCP_DEFAULT_SCOPES. */
 function parseScopes(value: unknown): PublicScope[] {
   if (value === undefined || value === null || value === '') return [...MCP_DEFAULT_SCOPES];
   if (typeof value !== 'string') throw meta('scope must be a space-separated string');

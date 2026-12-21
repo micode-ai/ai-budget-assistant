@@ -10,6 +10,8 @@ import { GLOBAL_PREFIX_EXCLUDED_ROUTES } from '../../global-prefix-exclusions';
 import { BudgetsService } from '../budgets/budgets.service';
 import { McpEnabledGuard } from '../oauth/guards/mcp-enabled.guard';
 import { PublicAnalyticsService } from '../public-api/public-analytics.service';
+import { PriceHistoryService } from '../price-history/price-history.service';
+import { DebtsService } from '../debts/debts.service';
 import { PublicApiAuthorizer } from '../public-api/public-api-authorizer.service';
 import { PublicApiRateLimitService } from '../public-api/public-api-rate-limit.service';
 import { MCP_BODY_LIMIT_BYTES, MCP_PATH, mcpBodyLimit } from './mcp-body-limit';
@@ -106,6 +108,8 @@ describe('McpController (HTTP)', () => {
         { provide: CacheService, useValue: cache },
         { provide: BudgetsService, useValue: {} },
         { provide: PublicAnalyticsService, useValue: {} },
+        { provide: PriceHistoryService, useValue: {} },
+        { provide: DebtsService, useValue: {} },
         { provide: ConfigService, useValue: { get: (k: string) => env[k] } },
       ],
     }).compile();
@@ -200,7 +204,7 @@ describe('McpController (HTTP)', () => {
 
     const list = await rpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' }).set('mcp-protocol-version', '2025-06-18');
     expect(list.status).toBe(200);
-    expect(list.body.result.tools).toHaveLength(9);
+    expect(list.body.result.tools).toHaveLength(18);
 
     const called = await rpc({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'list_expenses', arguments: { limit: 10 } } }).set(
       'mcp-protocol-version',

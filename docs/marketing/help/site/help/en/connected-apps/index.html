@@ -116,6 +116,9 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <li><strong>See and add your income</strong> — the app can read the income of the connected account and, with the write permission, add, change and delete income entries. Income it adds shows <strong>Added via</strong> and the app&rsquo;s name. Income created by a transfer between your accounts is read-only.</li>
 <li><strong>See and manage your budgets</strong> — the app can read your budgets with the progress of the current period and, with the write permission, create, change and delete them.</li>
 <li><strong>See your income and spending totals</strong> — the app can read summaries: totals by category and by month. It shares those totals, not individual entries, and the figures are converted into your display currency.</li>
+<li><strong>See who owes whom: names, amounts and repayments</strong> — the app can read the debts you recorded: who lent or borrowed, the amounts, repayments and due dates.</li>
+<li><strong>See your shopping lists</strong> — the app can read your shopping lists and their items.</li>
+<li><strong>See your savings goals and progress</strong> — the app can read your goals with the target, the amount saved and the deadline.</li>
 </ul>
 <p>Every connected app can also see the name, type and currency of the accounts you ticked, and your name. It never gets your e-mail address, and it can never see an account you did not tick.</p>
 <h2>Seeing and disconnecting apps</h2>
@@ -142,7 +145,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <li>The assistant opens an AI Budget page where you sign in as usual. It shows the assistant&rsquo;s own name and the note <strong>registered automatically by an AI assistant</strong> — we have not checked such an assistant, so only connect one you started yourself. Tick the accounts it may use and tap <strong>Allow</strong>.</li>
 <li>Ask your question in the assistant.</li>
 </ol>
-<p>An assistant has <strong>read-only</strong> access: it can read expenses, income, categories, budgets and spending totals, but it cannot add, change or delete anything and it cannot download receipt photos. Accounts with full encryption cannot be connected, and text-encrypted accounts hide their encrypted text, exactly as for any connected app.</p>
+<p>An assistant has <strong>read-only</strong> access: it can read expenses with the line items of your receipts and the prices of products across shops, income, categories, tags, projects, budgets, spending totals, debts, shopping lists and savings goals — so you can ask &ldquo;how much did we spend on nappies this year?&rdquo;, &ldquo;where was butter cheapest?&rdquo; or &ldquo;who still owes me money?&rdquo;. It cannot add, change or delete anything and it cannot download receipt photos. Accounts with full encryption cannot be connected, and text-encrypted accounts hide their encrypted text, exactly as for any connected app; receipt items and product prices are not available for them at all.</p>
+<p>If you connected an assistant before December 2026, it does not see debts, shopping lists and savings goals yet. Connect it again in the assistant (in Claude: remove the connector and add it again) and allow the new permissions.</p>
 <p>To cut an assistant off, open <strong>Settings → Connected apps</strong> and tap <strong>Disconnect</strong> next to it. It loses access at once.</p>
 <h2>For developers</h2>
 <p>You can build your own app on the AI Budget API — it&rsquo;s free. Open <strong>Settings → Developers</strong> and tap <strong>Create app</strong>: give it a name, a homepage and the redirect addresses it will use, and choose <strong>Server app</strong> or <strong>Mobile or browser app</strong>. You get a <strong>Client ID</strong> right away; a server app also gets a client secret, shown <strong>only once</strong> — copy it immediately.</p>

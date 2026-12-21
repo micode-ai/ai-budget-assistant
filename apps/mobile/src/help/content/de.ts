@@ -5710,6 +5710,9 @@ Hat eine App mehrere Konten, teilt sie uns bei jeder Anfrage mit, um welches es 
 - **Deine Einnahmen sehen und hinzufügen** – die App kann die Einnahmen des verbundenen Kontos lesen und mit der Schreibberechtigung Einnahmen hinzufügen, ändern und löschen. Von ihr angelegte Einnahmen zeigen **Hinzugefügt über** und den App-Namen. Einnahmen aus einer Überweisung zwischen deinen Konten sind schreibgeschützt.
 - **Deine Budgets sehen und verwalten** – die App kann deine Budgets samt Fortschritt des aktuellen Zeitraums lesen und mit der Schreibberechtigung anlegen, ändern und löschen.
 - **Deine Einnahmen- und Ausgabensummen sehen** – die App kann Auswertungen lesen: Summen nach Kategorie und nach Monat. Sie erhält diese Summen, nicht einzelne Einträge, und die Beträge werden in deine Anzeigewährung umgerechnet.
+- **Sehen, wer wem etwas schuldet: Namen, Beträge und Rückzahlungen** — die App kann deine erfassten Schulden lesen: wer wem Geld geliehen hat, Beträge, Rückzahlungen und Fälligkeiten.
+- **Deine Einkaufslisten sehen** — die App kann deine Einkaufslisten und ihre Einträge lesen.
+- **Deine Sparziele und den Fortschritt sehen** — die App kann deine Ziele mit Zielbetrag, gespartem Betrag und Frist lesen.
 
 Jede verbundene App sieht außerdem Namen, Typ und Währung der Konten, die du angehakt hast, sowie deinen Namen. Deine E-Mail-Adresse bekommt sie nie, und ein Konto, das du nicht angehakt hast, sieht sie nicht.
 
@@ -5750,7 +5753,9 @@ Du kannst einem KI-Assistenten wie Claude oder ChatGPT erlauben, deine AI-Budget
 2. Der Assistent öffnet eine AI-Budget-Seite, auf der du dich wie gewohnt anmeldest. Sie zeigt den Namen des Assistenten und den Hinweis **automatisch von einem KI-Assistenten registriert** — einen solchen Assistenten haben wir nicht geprüft, verbinde also nur einen, den du selbst gestartet hast. Wähle die Konten, die er nutzen darf, und tippe auf **Erlauben**.
 3. Stelle deine Frage im Assistenten.
 
-Der Assistent hat **nur Lesezugriff**: Er liest Ausgaben, Einnahmen, Kategorien, Budgets und Ausgabensummen, kann aber nichts hinzufügen, ändern oder löschen und lädt keine Belegfotos herunter. Konten mit voller Verschlüsselung lassen sich nicht verbinden, und bei Konten mit Textverschlüsselung bleiben verschlüsselte Texte verborgen — wie bei jeder verbundenen App.
+Ein Assistent hat **nur Lesezugriff**: Er kann Ausgaben mit den Positionen deiner Kassenbons und den Preisen von Produkten in verschiedenen Geschäften lesen, außerdem Einnahmen, Kategorien, Tags, Projekte, Budgets, Ausgabensummen, Schulden, Einkaufslisten und Sparziele — du kannst also fragen „Wie viel haben wir dieses Jahr für Windeln ausgegeben?“, „Wo war Butter am günstigsten?“ oder „Wer schuldet mir noch Geld?“. Er kann nichts hinzufügen, ändern oder löschen und keine Belegfotos herunterladen. Konten mit vollständiger Verschlüsselung lassen sich nicht verbinden, und Konten mit Textverschlüsselung verbergen ihren verschlüsselten Text wie bei jeder verbundenen App; Bonpositionen und Produktpreise sind für sie gar nicht verfügbar.
+
+Wenn du einen Assistenten vor Dezember 2026 verbunden hast, sieht er Schulden, Einkaufslisten und Sparziele noch nicht. Verbinde ihn im Assistenten erneut (in Claude: Connector entfernen und wieder hinzufügen) und erlaube die neuen Berechtigungen.
 
 Um einen Assistenten zu trennen, öffne **Einstellungen → Verbundene Apps** und tippe daneben auf **Trennen**. Er verliert den Zugriff sofort.
 

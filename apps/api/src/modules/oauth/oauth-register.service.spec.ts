@@ -6,7 +6,7 @@ import {
   DCR_REGISTRATIONS_PER_HOUR,
 } from './oauth-register.service';
 
-const FIVE = ['expenses:read', 'categories:read', 'incomes:read', 'budgets:read', 'analytics:read'];
+const READ_SCOPES = ['expenses:read', 'categories:read', 'incomes:read', 'budgets:read', 'analytics:read', 'debts:read', 'shopping:read', 'goals:read'];
 
 function build() {
   const created: any[] = [];
@@ -75,7 +75,7 @@ describe('OAuthRegisterService', () => {
       grant_types: ['authorization_code', 'refresh_token'],
       response_types: ['code'],
       token_endpoint_auth_method: 'none',
-      scope: FIVE.join(' '),
+      scope: READ_SCOPES.join(' '),
     });
     expect(r).not.toHaveProperty('client_secret');
   });
@@ -260,10 +260,10 @@ describe('OAuthRegisterService', () => {
     expect(r.scope).toBe('expenses:read budgets:read');
   });
 
-  it('a scope with nothing allowed in it falls back to the five read scopes', async () => {
+  it('a scope with nothing allowed in it falls back to the read scopes', async () => {
     const { svc } = build();
     const r = await svc.register({ ...valid, scope: 'expenses:write offline_access' }, '1.1.1.1');
-    expect(r.scope).toBe(FIVE.join(' '));
+    expect(r.scope).toBe(READ_SCOPES.join(' '));
   });
 
   it('the 11th registration from one IP in the window is 429; another IP is unaffected', async () => {

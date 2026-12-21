@@ -14,6 +14,9 @@ export const MCP_DEFAULT_SCOPES = [
   'incomes:read',
   'budgets:read',
   'analytics:read',
+  'debts:read',
+  'shopping:read',
+  'goals:read',
 ] as const satisfies readonly PublicScope[];
 
 /** The only scopes a `mcp_dcr` client may ever hold: read-only, and no receipt images. */

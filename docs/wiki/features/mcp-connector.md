@@ -7,9 +7,10 @@ the data rules this reuses), [chat-architecture](chat-architecture.md) (our own 
 
 A read-only [Model Context Protocol](https://modelcontextprotocol.io) endpoint, `POST /mcp`, so a user can
 add `https://api.ai-budget.pl/mcp` as a custom connector in Claude, ChatGPT and other assistants and ask
-about their own spending. It is a second front door onto the same data as `/public/v1`, behind the same
-OAuth server: the assistant registers itself (Dynamic Client Registration, RFC 7591), the user approves on
-the existing consent page, and every tool call is authorized exactly like a REST call. Nine tools, no
+about their own spending. It is a second front door onto the same data as `/public/v1` and more (receipt line search, product prices, tags, projects, debts,
+shopping lists, savings goals — ABA-989), behind the same OAuth server: the assistant registers itself
+(Dynamic Client Registration, RFC 7591), the user approves on the existing consent page, and every tool call
+is authorized exactly like a REST call. Read tools only (`MCP_TOOLS` in `mcp-tools.ts` is the list), no
 writes, no receipt images.
 
 Gated by **`PUBLIC_API_ENABLED` and `MCP_ENABLED`** (both must be exactly `true`); **enabled in production
@@ -23,9 +24,11 @@ on 2026-11-13** (runbook steps 1-2: nginx blocks and the flag). Design:
 API, `apps/api/src/modules/mcp/` — the resource server:
 - `mcp.module.ts`, `mcp.controller.ts` (`POST /mcp`, stateless: one SDK server per request),
   `mcp-server.factory.ts`, `mcp-auth.ts` (the connection-level pre-check and the 401 challenge),
-  `mcp-body-limit.ts` (route-scoped 128 KB parser), `mcp-tools.ts` (the nine tools: `list_accounts`,
+  `mcp-body-limit.ts` (route-scoped 128 KB parser), `mcp-tools.ts` (`MCP_TOOLS`: `list_accounts`,
   `list_expenses`, `get_expense`, `list_incomes`, `get_income`, `list_categories`, `list_budgets`,
-  `get_budget`, `get_spending_summary`)
+  `get_budget`, `get_spending_summary`, and since ABA-989 `search_receipt_items`, `list_products`,
+  `get_product_price_history`, `list_tags`, `list_projects`, `get_debt_summary`, `list_shopping_lists`,
+  `get_shopping_list`, `list_savings_goals`)
 
 API, `apps/api/src/modules/oauth/` — the additions on the authorization server:
 - `mcp.config.ts` (`isMcpEnabled`, `MCP_DEFAULT_SCOPES`, issuer/resource defaults, `normalizeResourceUrl`),
@@ -39,7 +42,9 @@ API, `apps/api/src/modules/oauth/` — the additions on the authorization server
 
 Shared with the public API (`apps/api/src/modules/public-api/`): `public-api-authorizer.service.ts`
 (the whole authorization, see [public-api](public-api.md)), `public-read.views.ts` (the row/page views both
-the REST controllers and the MCP tools call).
+the REST controllers and the MCP tools call), `public-read-extended.views.ts` (ABA-989: the views of the
+tools that have no REST endpoint yet — item search, products/prices through `PriceHistoryService`, tags,
+projects, debts through `DebtsService`, shopping lists, goals).
 
 Elsewhere: `apps/api/src/global-prefix-exclusions.ts` (the five root paths), `apps/api/src/cors-options.ts`,
 `apps/admin/src/app/api-apps/page.tsx` (lists and blocks assistant-registered clients),
@@ -63,9 +68,18 @@ at authorize or token is `invalid_target`. The
 resource rides on the authorization code in Redis next to the rest of the code (no DB column, ruling R1).
 Ids are compared as normalized strings, so issuance stores exactly the normalized `MCP_RESOURCE_URL`.
 
-**Who may hold what.** A `mcp_dcr` client gets only `expenses:read`, `categories:read`, `incomes:read`,
-`budgets:read`, `analytics:read`; `receipts:read` and every `*:write` are `invalid_scope` at authorize,
-token and refresh. A request with no `scope` gets exactly those five (`MCP_DEFAULT_SCOPES`). A DCR client
+**Who may hold what.** A `mcp_dcr` client gets only the read scopes in `MCP_DEFAULT_SCOPES`
+(`expenses:read`, `categories:read`, `incomes:read`, `budgets:read`, `analytics:read`, and since ABA-989
+`debts:read`, `shopping:read`, `goals:read`); `receipts:read` and every `*:write` are `invalid_scope` at
+authorize, token and refresh. A request with no `scope` gets exactly that set.
+
+**Which scope a tool needs (ABA-989).** Item search, products, prices, tags and projects use
+`expenses:read` — its consent line already says "items and tags", and items, tags and projects ride on
+every expense row. Debts (`debts:read`), shopping lists (`shopping:read`) and goals (`goals:read`) got their
+own scopes: debts carry the counterparty's name, which `/public/v1` never serves, and the other two are data
+classes nobody consented to. Widening an existing scope's meaning would silently change consents already
+given. A grant keeps the scopes it was approved with (`grant.scopes` on token and refresh), so an assistant
+connected earlier answers `insufficient_scope … reconnect` for the new tools until the user reconnects. A DCR client
 must send `resource` (R4) — it may only ever hold MCP tokens, never `/public/v1` ones. Manual
 (developer-registered) clients may also obtain MCP-bound tokens (R5).
 
@@ -160,6 +174,18 @@ otherwise they would answer 400/413 and reveal a dark route. The five paths are 
 account's tier, via the shared `public-read.views.ts`. A new tool reads through those views, never
 through a Prisma query of its own.
 
+**Tier 1 on the extended tools (ABA-989).** Item search, products and price history are refused with
+`account_encrypted` at tier ≥1: item descriptions and merchants are tier-1, and the canonical product name
+is derived from the description, so serving or searching it would be the oracle `readPublicExpenseList`
+refuses. Debt `contact_name`/`description`/repayment descriptions and tag/project names are `null` with
+`encrypted_fields` (`DEBT_/TAG_/PROJECT_TIER1_ENCRYPTED_FIELDS`). Shopping lists and goals are not in
+`ENCRYPTION_FIELDS` (the app keeps them plaintext) and are served. A field the app starts encrypting must be
+added here before it reaches a tool.
+
+**Money totals never cross currencies.** `search_receipt_items` totals and `get_debt_summary` totals are one
+entry per currency (the app's `getDebtSummary.totals` adds currencies together — never surface that figure).
+An item's `paid` is `totalPrice − lineDiscount`; a receipt-level discount is not spread (ABA-986).
+
 **Never log a token, code, verifier, secret, token hash or any financial row.** MCP logs carry tool name,
 outcome and duration only — plus, on `internal_error`, the error's class name (`err=<name>`), never its
 message.
@@ -200,7 +226,21 @@ than 30 days that has no grant active or revoked within the last 30 days — non
 whose latest `revokedAt` is over 30 days old. Manual clients and clients with an active grant are never
 touched.
 
+- **Cost of the extended tools (ABA-989, security review):** `list_products`/`get_product_price_history`
+  (`PriceHistoryService.listProducts`/`fetchRows`) and `get_debt_summary` load every relevant row of the
+  account per call, as the app's own screens do; `search_receipt_items` is an unindexed `ILIKE` plus a totals
+  scan capped at 5 000 lines. Bounded by one rate-limit unit per call; if usage grows, cache per account,
+  aggregate in SQL or add a `pg_trgm` index.
+- Price-history paths include planned expenses' lines; `search_receipt_items` excludes them.
+- The new scopes guard no `/public/v1` endpoint yet (MCP-only views).
+
 ## History
+
+[ABA-989](https://github.com/micode-ai/ai-budget-assistant/issues/1030): read expansion — receipt line search,
+products and price history, tags, projects, debts, shopping lists, savings goals; scopes `debts:read`,
+`shopping:read`, `goals:read`; `project_id`/`merchant` filters on `list_expenses`. Spec
+`docs/superpowers/specs/2026-12-21-mcp-read-expansion-design.md`. Write tools remain a separate task.
+
 
 [ABA-891](https://github.com/micode-ai/ai-budget-assistant/issues/931): claude.ai could not register (400 on DCR, secret auth method refused); confidential DCR clients added.
 

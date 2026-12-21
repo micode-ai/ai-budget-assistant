@@ -37,6 +37,9 @@ export const TEXTS_PL: DocTexts = {
   'scope.budgets:read': 'Odczyt budżetów i tego, ile z każdego zostało wydane.',
   'scope.budgets:write': 'Dodawanie, edycja i usuwanie budżetów.',
   'scope.analytics:read': 'Odczyt analityki: ujawnia sumy przychodów i wydatków.',
+  'scope.debts:read': 'Odczyt długów: kto komu jest winien, z imionami, kwotami i spłatami. Używany tylko przez konektor MCP.',
+  'scope.shopping:read': 'Odczyt list zakupów i ich pozycji. Używany tylko przez konektor MCP.',
+  'scope.goals:read': 'Odczyt celów oszczędnościowych i postępu. Używany tylko przez konektor MCP.',
 
   // ── tags ─────────────────────────────────────────────────────────────────
   'tag.OAuth':

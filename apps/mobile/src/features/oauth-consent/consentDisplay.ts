@@ -18,6 +18,9 @@ const SCOPE_LABEL_KEYS: Record<OAuthScope, string> = {
   'budgets:read': 'oauthConsent.scopes.budgetsRead',
   'budgets:write': 'oauthConsent.scopes.budgetsWrite',
   'analytics:read': 'oauthConsent.scopes.analyticsRead',
+  'debts:read': 'oauthConsent.scopes.debtsRead',
+  'shopping:read': 'oauthConsent.scopes.shoppingRead',
+  'goals:read': 'oauthConsent.scopes.goalsRead',
 };
 
 const SCOPE_ICONS: Record<OAuthScope, IconName> = {
@@ -30,6 +33,9 @@ const SCOPE_ICONS: Record<OAuthScope, IconName> = {
   'budgets:read': 'pie-chart-outline',
   'budgets:write': 'wallet-outline',
   'analytics:read': 'stats-chart-outline',
+  'debts:read': 'swap-horizontal-outline',
+  'shopping:read': 'cart-outline',
+  'goals:read': 'flag-outline',
 };
 
 export function scopeLabelKey(scope: string): string {
