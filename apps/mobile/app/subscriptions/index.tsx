@@ -26,6 +26,7 @@ import { buildCancelTarget } from '@/features/subscriptions/cancelGuides';
 import { useOverlapDismissalStore } from '@/stores/overlapDismissalStore';
 import { useAnnualHintStore, annualHintKey } from '@/stores/annualHintStore';
 import { totalAnnualSaving } from '@/features/subscriptions/annualComparison';
+import { computeCancelledSavings } from '@/features/subscriptions/cancelledSavings';
 import { Linking } from 'react-native';
 
 const CYCLE_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
@@ -206,7 +207,7 @@ export default function SubscriptionsScreen() {
     ),
   );
 
-  const listData = [...activeSubscriptions, ...inactiveSubscriptions];
+  const cancelledSavings = computeCancelledSavings(subscriptions, userCurrency);
 
   if (isLoading && subscriptions.length === 0) {
     return (
@@ -261,6 +262,24 @@ export default function SubscriptionsScreen() {
                 count: annualSaving.count,
               })}
             </Text>
+          </View>
+        )}
+
+        {cancelledSavings && (
+          <View style={styles.totalCard}>
+            <Text style={styles.totalSub}>
+              {t('subscriptionManager.savedSummary', {
+                amount: formatCurrency(cancelledSavings.monthly, cancelledSavings.currencyCode as any),
+                count: cancelledSavings.count,
+              })}
+            </Text>
+            {cancelledSavings.cumulative > 0 && (
+              <Text style={styles.totalSub}>
+                {t('subscriptionManager.savedCumulative', {
+                  amount: formatCurrency(cancelledSavings.cumulative, cancelledSavings.currencyCode as any),
+                })}
+              </Text>
+            )}
           </View>
         )}
 
@@ -323,7 +342,11 @@ export default function SubscriptionsScreen() {
             {activeSubscriptions.length > 0 && (
               <Text style={styles.sectionTitle}>{t('subscriptionManager.activeTitle')}</Text>
             )}
-            {listData.map(renderSubscriptionCard)}
+            {activeSubscriptions.map(renderSubscriptionCard)}
+            {inactiveSubscriptions.length > 0 && (
+              <Text style={styles.sectionTitle}>{t('subscriptionManager.cancelledTitle')}</Text>
+            )}
+            {inactiveSubscriptions.map(renderSubscriptionCard)}
           </View>
         )}
       </ScrollView>

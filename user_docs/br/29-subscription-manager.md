@@ -72,3 +72,5 @@ Se duas ou mais assinaturas ativas parecerem o mesmo tipo de serviço (por exemp
 ## Dica do plano anual
 
 Abra uma assinatura mensal e informe o preço do plano anual. O app mostra quanto custam doze pagamentos mensais, o preço anual, quanto você economizaria e em quantos meses o plano anual se paga. **Mudar para anual** passa o ciclo para anual nesse preço; a primeira cobrança anual será na próxima renovação. O preço fica neste dispositivo. Se a economia valer a pena, a lista mostra uma linha de resumo.
+
+As assinaturas canceladas vão para a seção **Cancelados** e um cartão mostra quanto você economiza por mês, mais um total economizado estimado. Reativar uma a remove do cálculo.

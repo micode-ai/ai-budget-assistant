@@ -82,4 +82,8 @@ export class UpdateUserSubscriptionDto {
   @IsOptional()
   @IsBoolean()
   isActive?: boolean;
+
+  @IsOptional()
+  @IsDateString()
+  cancelledAt?: string;
 }

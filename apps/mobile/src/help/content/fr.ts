@@ -4383,6 +4383,8 @@ Si au moins deux abonnements actifs semblent du même type de service (par exemp
 ## Indice de formule annuelle
 
 Ouvrez un abonnement mensuel et saisissez le prix de sa formule annuelle. L'app affiche le coût de douze paiements mensuels, le prix annuel, votre économie et après combien de mois la formule annuelle est rentabilisée. **Passer à l'annuel** met le cycle en annuel à ce prix ; le premier prélèvement annuel a lieu au prochain renouvellement. Le prix reste sur cet appareil. Si l'économie est notable, la liste affiche une ligne de synthèse.
+
+Les abonnements résiliés passent dans la section **Résiliés** et une carte indique ce que vous économisez par mois, plus une estimation du total économisé. Le réactiver le retire du calcul.
 `,
   },
   {

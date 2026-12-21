@@ -45,7 +45,18 @@ and the break-even month; "Switch to annual" is a normal `PATCH` to `yearly` + t
 leaving `nextRenewalDate` alone. The list shows a summary line from `totalAnnualSaving`. Maths:
 `features/subscriptions/annualComparison.ts`; prices: `annualHintStore` (MMKV, per device).
 
+**Cancelled savings tally (ABA-996).** `isActive=false` is the "cancelled" state; the API stamps
+`cancelledAt` (date) on the active→inactive `PATCH` and clears it on re-activation. The list shows the
+inactive rows under a "Cancelled" title and a card "you save X/month by cancelling N" plus an
+*estimated* cumulative (full months since `cancelledAt` × monthly equivalent). Maths:
+`features/subscriptions/cancelledSavings.ts`. Contract: `docs/contracts/cancelled-subscription-savings-tally.md`.
+
 ## Invariants
+
+**The savings tally sums one currency only** (the display currency, else the largest group) and never
+feeds spend, analytics, forecast or safe-to-spend. Rows cancelled before ABA-996 have no date: they
+count monthly, not cumulative. Not yet built: the gamification badge, and auto-reopening on a new
+charge from the same merchant.
 
 **The annual price is device-only** (no API, no migration), keyed `accountId:subscriptionId`. The
 summary sums savings only within one currency and only above 10% of the yearly cost — never an

@@ -72,3 +72,5 @@ Wenn zwei oder mehr aktive Abos wie derselbe Diensttyp aussehen (z. B. zwei Stre
 ## Hinweis zum Jahrestarif
 
 Öffne ein monatliches Abo und gib den Preis des Jahrestarifs ein. Die App zeigt, was zwölf Monatszahlungen kosten, den Jahrespreis, deine Ersparnis und nach wie vielen Monaten sich der Jahrestarif lohnt. **Auf jährlich wechseln** stellt den Zyklus auf jährlich zu diesem Preis um; die erste Jahresbelastung erfolgt am nächsten Verlängerungstermin. Der Preis bleibt auf diesem Gerät. Lohnt sich ein Wechsel, zeigt die Liste eine Zusammenfassung.
+
+Gekündigte Abos wandern in den Bereich **Gekündigt**; eine Karte zeigt, wie viel du pro Monat sparst, plus eine geschätzte Gesamtersparnis. Wenn du eines wieder aktivierst, verschwindet es aus der Rechnung.

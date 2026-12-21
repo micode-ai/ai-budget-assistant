@@ -21,6 +21,7 @@ interface UpdateUserSubscriptionInput {
   categoryId?: string | null;
   notes?: string | null;
   isActive?: boolean;
+  cancelledAt?: string;
 }
 
 export const userSubscriptionsApi = {

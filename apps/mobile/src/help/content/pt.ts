@@ -4493,6 +4493,8 @@ Se duas ou mais subscrições ativas parecerem o mesmo tipo de serviço (por exe
 ## Dica do plano anual
 
 Abra uma subscrição mensal e indique o preço do plano anual. A app mostra quanto custam doze pagamentos mensais, o preço anual, quanto pouparia e ao fim de quantos meses o plano anual compensa. **Mudar para anual** passa o ciclo a anual a esse preço; o primeiro débito anual será na próxima renovação. O preço fica neste dispositivo. Se a poupança valer a pena, a lista mostra uma linha de resumo.
+
+As subscrições canceladas passam para a secção **Cancelados** e um cartão mostra quanto poupa por mês, mais um total poupado estimado. Reativar uma retira-a do cálculo.
 `,
   },
   {

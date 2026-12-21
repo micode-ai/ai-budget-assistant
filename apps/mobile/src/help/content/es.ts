@@ -4385,6 +4385,8 @@ Si dos o más suscripciones activas parecen el mismo tipo de servicio (por ejemp
 ## Aviso de plan anual
 
 Abre una suscripción mensual e introduce el precio de su plan anual. La app muestra lo que cuestan doce pagos mensuales, el precio anual, cuánto ahorrarías y en cuántos meses se amortiza el plan anual. **Cambiar a anual** pasa el ciclo a anual con ese precio; el primer cargo anual será en la próxima renovación. El precio se guarda en este dispositivo. Si el ahorro merece la pena, la lista muestra una línea de resumen.
+
+Las suscripciones canceladas pasan a la sección **Canceladas** y una tarjeta muestra cuánto ahorras al mes, más un total ahorrado estimado. Si reactivas una, sale del cálculo.
 `,
   },
   {

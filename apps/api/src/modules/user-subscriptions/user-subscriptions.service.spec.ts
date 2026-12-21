@@ -150,3 +150,32 @@ describe('remove', () => {
     expect(result).toEqual({ success: true });
   });
 });
+
+describe('cancelledAt (savings tally, ABA-996)', () => {
+  it('stamps the end date when an active row is cancelled', async () => {
+    const findFirst = jest.fn().mockResolvedValue(makeSub());
+    const { service, prisma } = makeService({ findFirst });
+    await service.update('acc-1', 'sub-1', { isActive: false });
+    const data = prisma.userSubscription.update.mock.calls[0][0].data;
+    expect(data.cancelledAt).toBeInstanceOf(Date);
+  });
+
+  it('uses an explicit end date', async () => {
+    const { service, prisma } = makeService({ findFirst: jest.fn().mockResolvedValue(makeSub()) });
+    await service.update('acc-1', 'sub-1', { isActive: false, cancelledAt: '2026-11-05' });
+    expect(prisma.userSubscription.update.mock.calls[0][0].data.cancelledAt).toEqual(new Date('2026-11-05'));
+  });
+
+  it('clears it on re-activation', async () => {
+    const findFirst = jest.fn().mockResolvedValue(makeSub({ isActive: false, cancelledAt: new Date('2026-11-05') }));
+    const { service, prisma } = makeService({ findFirst });
+    await service.update('acc-1', 'sub-1', { isActive: true });
+    expect(prisma.userSubscription.update.mock.calls[0][0].data.cancelledAt).toBeNull();
+  });
+
+  it('leaves it alone on unrelated edits', async () => {
+    const { service, prisma } = makeService({ findFirst: jest.fn().mockResolvedValue(makeSub({ isActive: false })) });
+    await service.update('acc-1', 'sub-1', { name: 'X' });
+    expect('cancelledAt' in prisma.userSubscription.update.mock.calls[0][0].data).toBe(false);
+  });
+});

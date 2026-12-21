@@ -46,6 +46,7 @@ export class UserSubscriptionsService {
       notes: sub.notes ?? null,
       detectedFrom: sub.detectedFrom ?? null,
       isActive: sub.isActive,
+      cancelledAt: sub.cancelledAt instanceof Date ? sub.cancelledAt.toISOString().split('T')[0] : null,
       monthlyEquivalent: Math.round(this.computeMonthlyEquivalent(Number(sub.amount), sub.billingCycle) * 100) / 100,
       daysUntilRenewal: this.computeDaysUntilRenewal(sub.nextRenewalDate),
       createdAt: sub.createdAt instanceof Date ? sub.createdAt.toISOString() : String(sub.createdAt),
@@ -100,6 +101,14 @@ export class UserSubscriptionsService {
     if ('categoryId' in dto) data.categoryId = await this.resolveCategory(accountId, dto.categoryId);
     if ('notes' in dto) data.notes = dto.notes ?? null;
     if (dto.isActive !== undefined) data.isActive = dto.isActive;
+    // The end date feeds the savings tally: stamp it when a row goes inactive, clear it on re-activation.
+    if (dto.isActive === false && existing.isActive) {
+      data.cancelledAt = dto.cancelledAt ? new Date(dto.cancelledAt) : new Date(new Date().toISOString().split('T')[0]);
+    } else if (dto.isActive === true) {
+      data.cancelledAt = null;
+    } else if (dto.cancelledAt !== undefined && !existing.isActive) {
+      data.cancelledAt = new Date(dto.cancelledAt);
+    }
 
     const sub = await this.prisma.userSubscription.update({ where: { id }, data });
     return this.mapSubscription(sub);

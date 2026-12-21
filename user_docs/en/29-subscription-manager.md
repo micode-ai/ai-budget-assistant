@@ -72,3 +72,5 @@ If two or more active subscriptions look like the same kind of service (for exam
 ## Annual plan hint
 
 Open a monthly subscription and enter the price of its annual plan. The app shows what twelve monthly payments cost, the annual price, how much you would save and after how many months the annual plan pays off. **Switch to annual** changes the billing cycle to yearly at that price; the first yearly charge falls on the next renewal date. The price stays on this device. When savings are worthwhile, the list shows a summary line.
+
+Cancelled subscriptions move to a **Cancelled** section, and a card shows how much you save per month by cancelling them, plus an estimated total saved so far. Turning one back on removes it from the tally.

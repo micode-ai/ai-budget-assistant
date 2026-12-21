@@ -4473,6 +4473,8 @@ Als twee of meer actieve abonnementen op hetzelfde soort dienst lijken (bijvoorb
 ## Hint voor het jaarplan
 
 Open een maandelijks abonnement en vul de prijs van het jaarplan in. De app toont wat twaalf maandbetalingen kosten, de jaarprijs, hoeveel je bespaart en na hoeveel maanden het jaarplan zich terugverdient. **Overstappen op jaarlijks** zet de cyclus op jaarlijks tegen die prijs; de eerste jaarlijkse afschrijving valt op de volgende verlenging. De prijs blijft op dit apparaat. Is de besparing de moeite waard, dan toont de lijst een samenvattende regel.
+
+Opgezegde abonnementen verhuizen naar het gedeelte **Opgezegd**, en een kaart toont wat je per maand bespaart plus een geschat totaal tot nu toe. Weer inschakelen haalt het uit de berekening.
 `,
   },
   {

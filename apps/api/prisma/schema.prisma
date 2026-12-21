@@ -2427,6 +2427,8 @@ model UserSubscription {
   notes           String?
   detectedFrom    String?  @map("detected_from")
   isActive        Boolean  @default(true) @map("is_active")
+  // Day the user marked it cancelled (isActive=false); cleared on re-activation. Feeds the savings tally only.
+  cancelledAt     DateTime? @map("cancelled_at") @db.Date
   createdAt       DateTime @default(now()) @map("created_at")
   updatedAt       DateTime @updatedAt @map("updated_at")
 

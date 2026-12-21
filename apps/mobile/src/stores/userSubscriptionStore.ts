@@ -48,6 +48,7 @@ interface UpdateInput {
   categoryId?: string | null;
   notes?: string | null;
   isActive?: boolean;
+  cancelledAt?: string;
 }
 
 interface UserSubscriptionState {

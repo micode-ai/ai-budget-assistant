@@ -72,3 +72,5 @@ Jeśli co najmniej dwie aktywne subskrypcje wyglądają na ten sam rodzaj usług
 ## Podpowiedź o planie rocznym
 
 Otwórz subskrypcję miesięczną i wpisz cenę planu rocznego. Aplikacja pokaże koszt dwunastu płatności miesięcznych, cenę roczną, ile zaoszczędzisz i po ilu miesiącach plan roczny się zwraca. **Przejdź na roczny** zmienia cykl na roczny w tej cenie; pierwsza roczna opłata przypada na najbliższe odnowienie. Cena zostaje na tym urządzeniu. Gdy oszczędność jest warta uwagi, lista pokazuje linię podsumowania.
+
+Anulowane subskrypcje trafiają do sekcji **Anulowane**, a karta pokazuje, ile oszczędzasz miesięcznie, oraz szacunkową sumę dotychczasowych oszczędności. Ponowne włączenie usuwa pozycję z zestawienia.

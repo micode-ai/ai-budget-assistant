@@ -12,6 +12,8 @@ export interface UserSubscription {
   notes: string | null;
   detectedFrom: string | null;
   isActive: boolean;
+  /** Day it was marked cancelled (YYYY-MM-DD); null while active or for rows cancelled before ABA-996. */
+  cancelledAt?: string | null;
   monthlyEquivalent: number;
   daysUntilRenewal: number;
   createdAt: string;
