@@ -24,6 +24,8 @@ import { OverlapCard } from '@/components/subscriptions/OverlapCard';
 import { findOverlapGroups } from '@/features/subscriptions/overlapGroups';
 import { buildCancelTarget } from '@/features/subscriptions/cancelGuides';
 import { useOverlapDismissalStore } from '@/stores/overlapDismissalStore';
+import { useAnnualHintStore, annualHintKey } from '@/stores/annualHintStore';
+import { totalAnnualSaving } from '@/features/subscriptions/annualComparison';
 import { Linking } from 'react-native';
 
 const CYCLE_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
@@ -48,6 +50,7 @@ export default function SubscriptionsScreen() {
 
   const dismissedOverlaps = useOverlapDismissalStore((s) => s.dismissed);
   const dismissOverlap = useOverlapDismissalStore((s) => s.dismiss);
+  const annualPrices = useAnnualHintStore((s) => s.prices);
   const openCancel = useCallback(
     (sub: UserSubscription) => {
       Linking.openURL(buildCancelTarget(sub.name).url).catch(() =>
@@ -193,6 +196,16 @@ export default function SubscriptionsScreen() {
 
   const overlapGroups = findOverlapGroups(subscriptions, dismissedOverlaps);
 
+  const annualSaving = totalAnnualSaving(
+    subscriptions,
+    Object.fromEntries(
+      subscriptions.flatMap((s) => {
+        const p = annualPrices[annualHintKey(currentAccountId ?? '', s.id)];
+        return p ? [[s.id, p] as [string, number]] : [];
+      }),
+    ),
+  );
+
   const listData = [...activeSubscriptions, ...inactiveSubscriptions];
 
   if (isLoading && subscriptions.length === 0) {
@@ -239,6 +252,17 @@ export default function SubscriptionsScreen() {
           <Text style={styles.totalAmount}>{formatCurrency(monthlyTotal, userCurrency as any)}</Text>
           <Text style={styles.totalSub}>{t('subscriptionManager.activeCount', { count: activeSubscriptions.length })}</Text>
         </View>
+
+        {annualSaving && (
+          <View style={styles.totalCard}>
+            <Text style={styles.totalSub}>
+              {t('subscriptionManager.annual.summary', {
+                amount: formatCurrency(annualSaving.total, annualSaving.currencyCode as any),
+                count: annualSaving.count,
+              })}
+            </Text>
+          </View>
+        )}
 
         {overlapGroups.map((g) => (
           <OverlapCard

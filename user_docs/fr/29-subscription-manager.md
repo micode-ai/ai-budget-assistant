@@ -68,3 +68,7 @@ Ouvrez un abonnement et touchez **Résilier ou gérer**. Pour les services coura
 ## Abonnements qui se recoupent
 
 Si au moins deux abonnements actifs semblent du même type de service (par exemple deux services vidéo), une carte au-dessus de la liste indique leur nombre et leur coût total, avec un lien **Résilier** pour chacun. Certaines offres regroupent plusieurs services : fermez la carte avec ✕ ; elle ne revient que si vous ajoutez un autre service similaire.
+
+## Indice de formule annuelle
+
+Ouvrez un abonnement mensuel et saisissez le prix de sa formule annuelle. L'app affiche le coût de douze paiements mensuels, le prix annuel, votre économie et après combien de mois la formule annuelle est rentabilisée. **Passer à l'annuel** met le cycle en annuel à ce prix ; le premier prélèvement annuel a lieu au prochain renouvellement. Le prix reste sur cet appareil. Si l'économie est notable, la liste affiche une ligne de synthèse.

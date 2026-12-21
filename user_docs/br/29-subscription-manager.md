@@ -68,3 +68,7 @@ Abra uma assinatura e toque em **Cancelar ou gerenciar**. Para serviços popular
 ## Assinaturas sobrepostas
 
 Se duas ou mais assinaturas ativas parecerem o mesmo tipo de serviço (por exemplo, dois de vídeo), um cartão acima da lista mostra quantas são e o custo conjunto, com um link **Cancelar** para cada uma. Alguns planos agrupam vários serviços, então você pode dispensar o cartão com ✕; ele só volta se você adicionar outro serviço parecido.
+
+## Dica do plano anual
+
+Abra uma assinatura mensal e informe o preço do plano anual. O app mostra quanto custam doze pagamentos mensais, o preço anual, quanto você economizaria e em quantos meses o plano anual se paga. **Mudar para anual** passa o ciclo para anual nesse preço; a primeira cobrança anual será na próxima renovação. O preço fica neste dispositivo. Se a economia valer a pena, a lista mostra uma linha de resumo.

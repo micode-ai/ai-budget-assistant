@@ -68,3 +68,7 @@ Open een abonnement en tik op **Opzeggen of beheren**. Voor populaire diensten o
 ## Overlappende abonnementen
 
 Als twee of meer actieve abonnementen op hetzelfde soort dienst lijken (bijvoorbeeld twee videodiensten), toont een kaart boven de lijst het aantal en de totale kosten, met een **Opzeggen**-link per dienst. Sommige abonnementen bundelen meerdere diensten, dus je kunt de kaart sluiten met ✕; hij komt alleen terug als je nog een soortgelijke dienst toevoegt.
+
+## Hint voor het jaarplan
+
+Open een maandelijks abonnement en vul de prijs van het jaarplan in. De app toont wat twaalf maandbetalingen kosten, de jaarprijs, hoeveel je bespaart en na hoeveel maanden het jaarplan zich terugverdient. **Overstappen op jaarlijks** zet de cyclus op jaarlijks tegen die prijs; de eerste jaarlijkse afschrijving valt op de volgende verlenging. De prijs blijft op dit apparaat. Is de besparing de moeite waard, dan toont de lijst een samenvattende regel.

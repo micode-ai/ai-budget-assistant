@@ -68,3 +68,7 @@ Open a subscription and tap **Cancel or manage**. For popular services it opens 
 ## Overlapping subscriptions
 
 If two or more active subscriptions look like the same kind of service (for example two video streaming services), a card above the list shows how many and what they cost together, with a **Cancel** link for each. Some plans bundle several services, so tap ✕ to dismiss the card; it returns only if you add another overlapping service.
+
+## Annual plan hint
+
+Open a monthly subscription and enter the price of its annual plan. The app shows what twelve monthly payments cost, the annual price, how much you would save and after how many months the annual plan pays off. **Switch to annual** changes the billing cycle to yearly at that price; the first yearly charge falls on the next renewal date. The price stays on this device. When savings are worthwhile, the list shows a summary line.

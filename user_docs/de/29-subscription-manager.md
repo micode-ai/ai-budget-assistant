@@ -68,3 +68,7 @@ Wenn deine Kontorolle **Betrachter** ist, kannst du die Abonnementliste einsehen
 ## Sich überschneidende Abos
 
 Wenn zwei oder mehr aktive Abos wie derselbe Diensttyp aussehen (z. B. zwei Streamingdienste), zeigt eine Karte über der Liste Anzahl und Gesamtkosten, mit einem **Kündigen**-Link je Dienst. Manche Tarife bündeln mehrere Dienste – mit ✕ blendest du die Karte aus; sie erscheint nur wieder, wenn du einen weiteren ähnlichen Dienst hinzufügst.
+
+## Hinweis zum Jahrestarif
+
+Öffne ein monatliches Abo und gib den Preis des Jahrestarifs ein. Die App zeigt, was zwölf Monatszahlungen kosten, den Jahrespreis, deine Ersparnis und nach wie vielen Monaten sich der Jahrestarif lohnt. **Auf jährlich wechseln** stellt den Zyklus auf jährlich zu diesem Preis um; die erste Jahresbelastung erfolgt am nächsten Verlängerungstermin. Der Preis bleibt auf diesem Gerät. Lohnt sich ein Wechsel, zeigt die Liste eine Zusammenfassung.

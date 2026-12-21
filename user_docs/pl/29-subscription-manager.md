@@ -68,3 +68,7 @@ Otwórz subskrypcję i dotknij **Anuluj lub zarządzaj**. Dla popularnych usług
 ## Nakładające się subskrypcje
 
 Jeśli co najmniej dwie aktywne subskrypcje wyglądają na ten sam rodzaj usługi (np. dwa serwisy wideo), karta nad listą pokazuje ich liczbę i łączny koszt oraz link **Anuluj** przy każdej. Niektóre plany łączą kilka usług, więc kartę można odrzucić przez ✕; wróci tylko po dodaniu kolejnej podobnej usługi.
+
+## Podpowiedź o planie rocznym
+
+Otwórz subskrypcję miesięczną i wpisz cenę planu rocznego. Aplikacja pokaże koszt dwunastu płatności miesięcznych, cenę roczną, ile zaoszczędzisz i po ilu miesiącach plan roczny się zwraca. **Przejdź na roczny** zmienia cykl na roczny w tej cenie; pierwsza roczna opłata przypada na najbliższe odnowienie. Cena zostaje na tym urządzeniu. Gdy oszczędność jest warta uwagi, lista pokazuje linię podsumowania.

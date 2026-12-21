@@ -4489,6 +4489,10 @@ Abra uma subscrição e toque em **Cancelar ou gerir**. Para serviços populares
 ## Subscrições sobrepostas
 
 Se duas ou mais subscrições ativas parecerem o mesmo tipo de serviço (por exemplo, dois de vídeo), um cartão acima da lista mostra quantas são e o custo conjunto, com uma ligação **Cancelar** para cada uma. Alguns planos agrupam vários serviços, por isso pode dispensar o cartão com ✕; só volta se adicionar outro serviço semelhante.
+
+## Dica do plano anual
+
+Abra uma subscrição mensal e indique o preço do plano anual. A app mostra quanto custam doze pagamentos mensais, o preço anual, quanto pouparia e ao fim de quantos meses o plano anual compensa. **Mudar para anual** passa o ciclo a anual a esse preço; o primeiro débito anual será na próxima renovação. O preço fica neste dispositivo. Se a poupança valer a pena, a lista mostra uma linha de resumo.
 `,
   },
   {

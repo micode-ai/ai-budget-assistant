@@ -39,7 +39,17 @@ renewal day in the displayed month — a weekly subscription can appear five tim
 coarse category guessed from the name dictionary and shows `OverlapCard` above the list when two or
 more share one. Device-side, no API or migration.
 
+**Annual-plan hint (ABA-995).** On a monthly subscription's detail screen, `AnnualPlanCard` takes an
+annual price (in the subscription's currency) and shows the yearly cost of the monthly plan, the saving
+and the break-even month; "Switch to annual" is a normal `PATCH` to `yearly` + the annual amount,
+leaving `nextRenewalDate` alone. The list shows a summary line from `totalAnnualSaving`. Maths:
+`features/subscriptions/annualComparison.ts`; prices: `annualHintStore` (MMKV, per device).
+
 ## Invariants
+
+**The annual price is device-only** (no API, no migration), keyed `accountId:subscriptionId`. The
+summary sums savings only within one currency and only above 10% of the yearly cost — never an
+unconverted sum.
 
 **Overlap dismissal is per group and per device** (`overlapDismissalStore`, MMKV); the key carries the
 member ids, so a newly added overlapping service re-surfaces it. The combined cost is shown only when
@@ -56,6 +66,8 @@ the renewal date, `source: 'manual'`.
 
 ## Known gaps
 
+- Annual hint: no stored typical prices for known services, no trial-aware suggestion, no cash-flow forecast note, no audit log of the switch; the hint does not follow the user to another device.
+
 - Overlap: no user-editable category and no monthly-digest line yet; the dictionary is hand-kept and bundles can false-positive (hence dismissal).
 
 - The booked expense is still `source: 'manual'`, but since ABA-776 it carries `userSubscriptionId`
@@ -68,4 +80,4 @@ the renewal date, `source: 'manual'`.
 ## History
 
 ABA-208 (the tracker) · ABA-209 (entry points — the screen shipped with none) · ABA-211 (auto-charge)
-· ABA-259 (renewal calendar) · ABA-943 (overlap card).
+· ABA-259 (renewal calendar) · ABA-943 (overlap card) · [ABA-995](https://github.com/micode-ai/ai-budget-assistant/issues/1038) (annual-plan hint).

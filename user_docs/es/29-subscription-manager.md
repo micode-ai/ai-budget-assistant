@@ -68,3 +68,7 @@ Abre una suscripción y toca **Cancelar o gestionar**. Para servicios populares 
 ## Suscripciones solapadas
 
 Si dos o más suscripciones activas parecen el mismo tipo de servicio (por ejemplo, dos de vídeo), una tarjeta sobre la lista muestra cuántas son y su coste conjunto, con un enlace **Cancelar** para cada una. Algunos planes agrupan varios servicios, así que puedes descartar la tarjeta con ✕; solo vuelve si añades otro servicio similar.
+
+## Aviso de plan anual
+
+Abre una suscripción mensual e introduce el precio de su plan anual. La app muestra lo que cuestan doce pagos mensuales, el precio anual, cuánto ahorrarías y en cuántos meses se amortiza el plan anual. **Cambiar a anual** pasa el ciclo a anual con ese precio; el primer cargo anual será en la próxima renovación. El precio se guarda en este dispositivo. Si el ahorro merece la pena, la lista muestra una línea de resumen.

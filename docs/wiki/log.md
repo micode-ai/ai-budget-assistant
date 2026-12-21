@@ -569,6 +569,7 @@ Newest last within each section.
 - 2026-12-21 · [ABA-991](https://github.com/micode-ai/ai-budget-assistant/issues/1032) — the MCP-only data (receipt lines, prices, tags, projects, debts, goals, shopping lists and item writes) also on `/public/v1`, through the same view/write functions so both surfaces answer alike; boolean query flags must read the raw value (implicit conversion makes "false" true) — `features/public-api.md`, `features/mcp-connector.md`.
 - 2026-12-21 · [ABA-992](https://github.com/micode-ai/ai-budget-assistant/issues/1035) — an assistant searched receipt lines with a translated word, got nothing from Polish receipts and reported no spending: receipt search takes `|` alternatives, and the REST/MCP descriptions say to search in the receipt's language and never read an empty search as no spending — `features/public-api.md`.
 - 2026-12-21 · [ABA-994](https://github.com/micode-ai/ai-budget-assistant/issues/1037) — the pending-sync chip ignored `sync_queue`, so queued child-cost changes were invisible and "Sync now" never drained them; it now counts the queue rows the drain would still send and drains the current account's queue; its constants sit in a pure module because `childStore.test` mocks `childRepository` whole (an exported constant there broke CI) — `features/offline-first-sync.md`.
+- 2026-12-21 · [ABA-995](https://github.com/micode-ai/ai-budget-assistant/issues/1038) — annual-plan hint on monthly subscriptions, device-side (MMKV, no migration); page `features/subscription-manager.md`.
 
 ## Queries
 

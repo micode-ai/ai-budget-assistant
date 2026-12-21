@@ -18,6 +18,7 @@ import { useUserSubscriptionStore } from '@/stores/userSubscriptionStore';
 import { useAccountStore } from '@/stores/accountStore';
 import type { BillingCycle } from '@budget/shared-types';
 import { useCancelGuide } from '@/features/subscriptions/useCancelGuide';
+import { AnnualPlanCard } from '@/components/subscriptions/AnnualPlanCard';
 
 const BILLING_CYCLES: BillingCycle[] = ['monthly', 'yearly', 'quarterly', 'weekly'];
 
@@ -195,6 +196,8 @@ export default function SubscriptionDetailScreen() {
             placeholderTextColor={theme.colors.textTertiary}
           />
         </View>
+
+        <AnnualPlanCard sub={sub} canEdit={canEdit} onOpenGuide={openCancelGuide} />
 
         {canEdit && sub.isActive && (
           <View style={styles.section}>
