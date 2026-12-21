@@ -1,5 +1,5 @@
 import { executeSql } from './client';
-import { CHILD_QUEUE_MAX_ATTEMPTS, CHILD_QUEUE_TYPES_SQL } from './childRepository';
+import { CHILD_QUEUE_MAX_ATTEMPTS, CHILD_QUEUE_TYPES_SQL } from './childQueue.constants';
 import type { PendingEntity, PendingRow } from '@/features/syncStatus/pendingSyncSummary';
 
 /** Tables whose `sync_status` is a trustworthy pending marker (all have updated_at). */

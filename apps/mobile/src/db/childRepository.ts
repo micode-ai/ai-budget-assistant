@@ -1,4 +1,5 @@
 import { executeSql } from './client';
+import { CHILD_QUEUE_TYPES_SQL } from './childQueue.constants';
 import type { Child, ExpenseChildLink } from '@budget/shared-types';
 
 /**
@@ -306,11 +307,7 @@ export async function replaceExpenseChildLinks(
  * `/sync/push` `expense_item` change (see childSync.ts).
  */
 export type ChildQueueEntityType = 'child' | 'expense_child' | 'expense_item_child';
-export const CHILD_QUEUE_TYPES_SQL = "('child', 'expense_child', 'expense_item_child')";
 const QUEUE_TYPES_SQL = CHILD_QUEUE_TYPES_SQL;
-
-/** A queued child-cost change rejected this many times is dropped by the drain (childSync). */
-export const CHILD_QUEUE_MAX_ATTEMPTS = 10;
 
 export interface NewQueuedChildChange {
   entityType: ChildQueueEntityType;

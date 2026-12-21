@@ -50,6 +50,7 @@
  * queued.
  */
 import { Platform } from 'react-native';
+import { CHILD_QUEUE_MAX_ATTEMPTS } from '@/db/childQueue.constants';
 import type { SyncChange, ExpenseChildLink, ExpenseItem } from '@budget/shared-types';
 import * as childRepo from '@/db/childRepository';
 import type { StoredQueuedChildChange } from '@/db/childRepository';
@@ -60,7 +61,7 @@ import { maybeEncrypt } from '@/services/encryptionHelper';
 
 export type QueuedChildChange = StoredQueuedChildChange;
 
-const MAX_ATTEMPTS = childRepo.CHILD_QUEUE_MAX_ATTEMPTS;
+const MAX_ATTEMPTS = CHILD_QUEUE_MAX_ATTEMPTS;
 
 /** How long a line change may stay undeliverable (expense on the server, line not) before it is dropped. */
 export const UNDELIVERABLE_LINE_TTL_MS = 7 * 24 * 60 * 60 * 1000;

@@ -117,7 +117,8 @@ The pure rule is `features/syncStatus/pendingSyncSummary.ts`. Tap offers "Sync n
 
 - **The chip counts `sync_status` rows of `PENDING_SYNC_TABLES` plus the child-cost rows of `sync_queue`**
   ([ABA-994](https://github.com/micode-ai/ai-budget-assistant/issues/1037)) — child costs are the queue's only user, and before that a queued child write was
-  invisible. A queue row counts while `attempts < CHILD_QUEUE_MAX_ATTEMPTS` (the drain drops it after);
+  invisible. A queue row counts while `attempts < CHILD_QUEUE_MAX_ATTEMPTS` (the drain drops it after; the queue
+  constants live in the pure `db/childQueue.constants.ts`, since store tests mock `childRepository` whole);
   rejected once = failed. "Sync now" (`runManualSync`) also drains the current account's child queue.
   A new entity synced through the queue must be added to this count, or it is invisible again.
 - Failed (`error`) rows show at once; `pending` rows only after 5 minutes, so brief offline stays quiet.
