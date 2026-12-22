@@ -21,8 +21,11 @@ describe('OpenAI call parameters', () => {
     const missing: string[] = [];
     for (const { name, text } of files) {
       for (const m of text.matchAll(/chat\.completions\.create\(/g)) {
+        const args = text.slice(m.index, m.index! + 400);
+        // The speech model (voice digest) is not a reasoning model.
+        if (args.includes("modalities: ['text', 'audio']")) continue;
         calls++;
-        if (!text.slice(m.index, m.index! + 400).includes('...NO_REASONING')) missing.push(name);
+        if (!args.includes('...NO_REASONING')) missing.push(name);
       }
     }
     expect(calls).toBeGreaterThan(20);
@@ -33,8 +36,8 @@ describe('OpenAI call parameters', () => {
     expect(files.filter((f) => /\bmax_tokens\s*:/.test(f.text)).map((f) => f.name)).toEqual([]);
   });
 
-  it('no chat model retired on 2027-01-14 is named in code', () => {
-    const retired = /['"`]gpt-(4o|4o-mini|4\.1|4\.1-mini|4\.1-nano)['"`]/;
+  it('no model retired in January 2027 is named in code', () => {
+    const retired = /['"`](gpt-(4o|4o-mini|4\.1|4\.1-mini|4\.1-nano|4o-mini-tts)|tts-1(-hd)?)['"`]/;
     expect(files.filter((f) => retired.test(f.text)).map((f) => f.name)).toEqual([]);
   });
 });

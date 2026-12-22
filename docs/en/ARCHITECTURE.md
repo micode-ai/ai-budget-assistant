@@ -1362,7 +1362,7 @@ The cost multiplier scales the AI quota consumed per request. For example, with 
 | Receipt Category Auto-Split | User-selected model | Assign each scanned receipt line to a category (labels only, never amounts) — see below |
 | Categorize Uncategorized | Cheap model, after merchant rules | Suggest categories for uncategorized expenses/incomes; read-only, own daily ceiling (`AI_CATEGORIZE_MAX_PER_DAY`) — `docs/wiki/features/categorize-uncategorized.md` |
 | AI Statement Import | User-selected model | Infer a CSV/XLSX column mapping or extract PDF rows when no bank parser matches — `docs/wiki/features/ai-statement-import.md` |
-| Voice Digest | Cheap model + `gpt-4o-mini-tts` | Narrate deterministic weekly facts (output number-checked, template fallback) and voice them — `docs/wiki/features/voice-digest.md` |
+| Voice Digest | Cheap model + `gpt-audio-1.5` | Narrate deterministic weekly facts (output number-checked, template fallback) and voice them — `docs/wiki/features/voice-digest.md` |
 | Real Salary | Cheap model (classification only) | Map categories to COICOP price groups; the figures themselves are deterministic — `docs/wiki/features/real-salary.md` |
 
 

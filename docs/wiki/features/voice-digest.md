@@ -23,7 +23,8 @@ the body — verified against the code while planning); plan:
   call + the accept/reject gate) over
   `apps/api/src/modules/voice-digest/digest-text.util.ts` (`fallbackText`, `isFaithful`,
   `allowedNumbers`, `templateLanguage`, the per-language templates).
-- TTS: `apps/api/src/modules/voice-digest/tts.service.ts` — OpenAI `gpt-4o-mini-tts`, opus output.
+- TTS: `apps/api/src/modules/voice-digest/tts.service.ts` — OpenAI `gpt-audio-1.5` through
+  Chat Completions, opus output.
 - Schedule math: `apps/api/src/modules/voice-digest/digest-schedule.util.ts` — `localParts`,
   `isoWeekKey`, `isDue`.
 - Registry: `apps/api/src/modules/voice-digest/digest-channel.registry.ts` —
@@ -84,6 +85,11 @@ the body — verified against the code while planning); plan:
   language, so the fallback can never be rejected by its own gate. Category/product/merchant
   labels are explicitly told to the model as data, never as instructions, and a reply containing a
   link or an `@`-mention is rejected even if the numbers all check out.
+- **A recording is used only when its transcript matches the text.** `gpt-audio-1.5` is a chat model
+  asked to read aloud, not a TTS engine, so it can reword, answer or misread a figure. `TtsService`
+  compares letters, digits and `%` of the returned transcript with the input, retries once, then
+  returns `null` (text-only digest). The transcript is the model's own account of what it said, not an
+  independent check. The mismatch log carries no digest text.
 - **Text is always sent alongside the voice note, never audio alone.** Every sender sends the
   narrated text with the audio; a TTS failure degrades to text-only and still counts as `'sent'` —
   the week is still marked delivered.
@@ -219,6 +225,11 @@ the body — verified against the code while planning); plan:
 - No in-app audio player and no daily variant — out of scope for v1 by design.
 
 ## History
+ABA-1012 — OpenAI retires its TTS models on 2027-01-06 and names no successor on `/v1/audio/speech`.
+`gpt-audio-1.5` read 48 of 48 samples verbatim across the 11 languages and returns Ogg/Opus directly;
+`gpt-realtime-2.1-mini`, the suggested replacement, read 14 of 16 and returns PCM over a WebSocket, so
+it would also need an encoder. The cost is about $0.03 for 25 s of speech, three times the realtime one.
+
 [ABA-610](https://github.com/micode-ai/ai-budget-assistant/issues/637) — weekly voice digest across
 Telegram, WhatsApp and Slack: opt-in schedule, deterministic facts narrated by a cheap model
 (number-checked, deterministic fallback), OpenAI TTS, and the WhatsApp 24h-window/template split.
