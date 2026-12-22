@@ -6,6 +6,7 @@ import { useImportReport } from '@/hooks/useImportReport';
 import { exitImportFlow } from '@/features/import/importExit';
 import { FACET_RAIL_MIN_WIDTH } from '@/components/webLayout.constants';
 import { SummaryTile } from '@/components/analytics/desktop/SummaryTile';
+import StatementCheckCard from '../StatementCheckCard';
 import { ImportReportCategoryRows, PickRow, createImportReportStyles } from '../ImportReportView';
 
 /** The report is a centred page, not a fill-the-area table: a two-column report across 1900px is a void. */
@@ -67,6 +68,7 @@ export function ImportReportDesktop({ batchId }: { batchId: string }) {
           <Ionicons name="cloud-offline-outline" size={48} color={theme.colors.textTertiary} />
           <Text style={styles.stateTitle}>{t('importReport.importedTitle')}</Text>
           <Text style={styles.stateText}>{t('importReport.loadFailed')}</Text>
+          <StatementCheckCard />
           <View style={styles.stateActions}>
             <Pressable onPress={retry} accessibilityRole="button" style={styles.primaryButton}>
               <Text style={styles.primaryButtonText}>{t('common.retry')}</Text>
@@ -87,6 +89,7 @@ export function ImportReportDesktop({ batchId }: { batchId: string }) {
           <Ionicons name="checkmark-circle-outline" size={48} color={theme.colors.success} />
           <Text style={styles.stateTitle}>{t('importReport.importedTitle')}</Text>
           <Text style={styles.stateText}>{t('importReport.noReport')}</Text>
+          <StatementCheckCard />
           <View style={styles.stateActions}>
             <Pressable onPress={exitImportFlow} accessibilityRole="button" style={styles.primaryButton}>
               <Text style={styles.primaryButtonText}>{t('common.done')}</Text>
@@ -121,6 +124,8 @@ export function ImportReportDesktop({ batchId }: { batchId: string }) {
             </SummaryTile>
           </View>
           {report.fxApproximate && <Text style={styles.footnote}>{t('importReport.fxApproximate')}</Text>}
+
+          <StatementCheckCard />
 
           <View style={[styles.columns, !sideBeside && styles.columnsStacked]}>
             <View style={styles.main}>
