@@ -30,6 +30,8 @@ add button.
 - **Values that arrive on their own are not a user change** (location, equal trip shares);
   otherwise merely opening a prefilled form creates a draft. A member taken out of an equal split
   is tracked separately.
+- **A resumed private draft stays private while the encryption tier loads** (`keepsPrivateChoice`):
+  "not known yet" is not "not offered", and dropping the flag would show the expense to everyone.
 - A resumed expense keeps the location it was entered at.
 
 ## Known gaps

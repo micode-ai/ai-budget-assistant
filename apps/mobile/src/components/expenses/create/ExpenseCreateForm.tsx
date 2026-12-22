@@ -13,7 +13,8 @@ import { AmountExpressionHelper } from '@/components/AmountExpressionHelper';
 import { TipField } from './TipField';
 import { PaymentMethodField } from './PaymentMethodField';
 import { PrivateExpenseField } from '@/components/expenses/PrivateExpenseField';
-import { useCanMarkPrivate } from '@/features/expenses/useCanMarkPrivate';
+import { usePrivateOffer } from '@/features/expenses/useCanMarkPrivate';
+import { keepsPrivateChoice } from '@/features/expenses/privateExpense';
 import { applyPaymentMethod, PAYMENT_METHOD_OPTIONS } from '@/features/expenses/paymentMethod';
 import type { PaymentMethod } from '@budget/shared-types';
 import { applyTip } from '@/features/expenses/tip';
@@ -244,9 +245,9 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
 
   const [isPrivate, setIsPrivate] = useState(draftValues?.isPrivate ?? false);
   const [privateUntil, setPrivateUntil] = useState<string | null>(draftValues?.privateUntil ?? null);
-  const offersPrivate = useCanMarkPrivate();
+  const offer = usePrivateOffer();
   // Debts and recurring series show themselves to other people by design (the server refuses).
-  const showPrivate = offersPrivate && !debt.isDebt && !isDebtRepayment && !recurring.isRecurring;
+  const showPrivate = keepsPrivateChoice(offer, isPrivate) && !debt.isDebt && !isDebtRepayment && !recurring.isRecurring;
 
   // Child costs: the "For" row. A new expense has no receipt lines, so there is
   // nothing to replace — the children are attributed right after the save.
