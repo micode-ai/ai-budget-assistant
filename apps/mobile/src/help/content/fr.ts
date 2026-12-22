@@ -3089,6 +3089,17 @@ Disponible sur **tous les plans** :
 
 Accedez a la sauvegarde depuis **Parametres** > **Rapports et email**.
 
+## Exporter toutes mes données
+
+Emportez tout, depuis **tous les comptes** à la fois : **Paramètres** > **Données et rapports** > **Exporter toutes mes données**. Disponible sur tous les plans.
+
+Vous obtenez un fichier ZIP avec votre profil et vos réglages, un tableau CSV de toutes les dépenses et recettes, vos autres données (discussions, objectifs, listes de courses, investissements, etc.) et une sauvegarde par compte que **Restaurer la sauvegarde** sait lire.
+
+- Des comptes appartenant à quelqu’un d’autre, seules vos propres saisies sont incluses.
+- Les photos de reçus et les pièces jointes ne sont incluses que si vous les activez, dans la limite de 100 Mo.
+- Les comptes chiffrés de bout en bout sont exportés chiffrés et seule l’application peut les lire avec votre clé. Enregistrez des rapports lisibles avant de partir.
+- Le fichier est créé sur le serveur : synchronisez d’abord. 5 exports par heure au maximum.
+
 ## Rapports par email
 
 Resumes automatises par email livres dans votre boite de reception :

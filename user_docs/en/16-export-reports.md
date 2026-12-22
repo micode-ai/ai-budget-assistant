@@ -86,6 +86,17 @@ Available on **all plans**:
 
 Access backup from **Settings** > **Reports & Email**.
 
+## Export All My Data
+
+Take everything with you, across **every account** at once: **Settings** > **Data & Reports** > **Export all my data**. Available on all plans.
+
+You get one ZIP file with your profile and settings, a CSV table of every expense and income, your other records (chats, goals, shopping lists, investments and more) and one backup file per account that **Import Backup** can read.
+
+- From accounts that someone else owns, only the entries you added are included.
+- Receipt photos and attachments are left out unless you switch them on; they are limited to 100 MB.
+- End-to-end encrypted accounts are exported in encrypted form and can only be read by the app with your key. Save readable reports before you leave.
+- The file is built on the server, so sync first. You can export up to 5 times an hour.
+
 ## Email Reports
 
 Automated email summaries delivered to your inbox:

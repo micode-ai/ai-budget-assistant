@@ -2881,6 +2881,18 @@ export default {
     action: 'Fazer cópia',
     dismiss: 'Fechar',
   },
+  dataExport: {
+    sectionTitle: 'Os seus dados',
+    button: 'Exportar todos os meus dados',
+    description: 'Um ZIP com todas as contas, as transações em CSV, o perfil e as definições. Sincronize primeiro para incluir os registos recentes.',
+    includeReceipts: 'Incluir fotos de recibos e anexos',
+    exporting: 'A preparar a exportação...',
+    savedTo: 'Os seus dados foram guardados em:\n{{location}}',
+    shared: 'A exportação está pronta. Escolha no menu onde a guardar.',
+    rateLimited: 'Já exportou várias vezes nesta hora. Tente mais tarde.',
+    busy: 'O servidor está ocupado com outras exportações. Tente daqui a um minuto.',
+    failed: 'Não foi possível exportar os seus dados. Tente novamente.',
+  },
   reports: {
     title: 'Relatórios',
     settingsTitle: 'Relatórios e e-mail',

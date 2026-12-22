@@ -2892,6 +2892,18 @@ export default {
     action: 'Make a backup',
     dismiss: 'Dismiss',
   },
+  dataExport: {
+    sectionTitle: 'Your data',
+    button: 'Export all my data',
+    description: 'One ZIP with every account, your transactions as CSV, profile and settings. Sync first so recent entries are included.',
+    includeReceipts: 'Include receipt photos and attachments',
+    exporting: 'Preparing your export...',
+    savedTo: 'Your data was saved to:\n{{location}}',
+    shared: 'Your export is ready. Choose where to save it in the menu.',
+    rateLimited: 'You have exported several times this hour. Try again later.',
+    busy: 'The server is busy with other exports. Try again in a minute.',
+    failed: 'Could not export your data. Try again.',
+  },
   reports: {
     title: 'Reports',
     settingsTitle: 'Reports & Email',

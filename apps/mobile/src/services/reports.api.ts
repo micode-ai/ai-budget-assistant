@@ -85,6 +85,23 @@ export const reportsApi = {
     return { blob, fileName, backupId };
   },
 
+  /** Everything the server holds about the user, across every account, as one ZIP. */
+  async exportAllData(includeReceipts: boolean): Promise<{ blob: Blob; fileName: string }> {
+    const token = await httpClient.getAuthToken();
+    const response = await fetch(`${httpClient.baseUrl}/users/me/export?includeReceipts=${includeReceipts}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!response.ok) {
+      const body = await response.json().catch(() => ({}));
+      const err = new Error(body?.message || `HTTP ${response.status}`) as Error & { code?: string };
+      err.code = body?.code;
+      throw err;
+    }
+    const disposition = response.headers.get('Content-Disposition') ?? '';
+    const fileName = /filename="?([^";]+)"?/.exec(disposition)?.[1] ?? 'ai-budget-export.zip';
+    return { blob: await response.blob(), fileName };
+  },
+
   restoreBackup(data: string, overwrite: boolean) {
     return httpClient.request<RestoreBackupResponse>('/backups/restore', {
       method: 'POST',

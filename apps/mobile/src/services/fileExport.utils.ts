@@ -11,6 +11,7 @@ const MIME_BY_EXTENSION: Record<string, string> = {
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   xls: 'application/vnd.ms-excel',
   json: 'application/json',
+  zip: 'application/zip',
   txt: 'text/plain',
   png: 'image/png',
   jpg: 'image/jpeg',

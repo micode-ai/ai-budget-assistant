@@ -86,6 +86,17 @@ Disponível em **todos os planos**:
 
 Aceda à cópia de segurança em **Definições** > **Relatórios e e-mail**.
 
+## Exportar todos os meus dados
+
+Leve tudo, de **todas as contas** de uma vez: **Definições** > **Dados e relatórios** > **Exportar todos os meus dados**. Disponível em todos os planos.
+
+Recebe um ficheiro ZIP com o perfil e as definições, uma tabela CSV de todas as despesas e receitas, os restantes registos (conversas, objetivos, listas de compras, investimentos e mais) e uma cópia de segurança por conta que **Importar cópia de segurança** consegue ler.
+
+- Das contas que pertencem a outra pessoa só entram os seus próprios registos.
+- As fotos de recibos e os anexos só entram se os ativar, até 100 MB.
+- As contas com encriptação ponta a ponta são exportadas encriptadas e só a aplicação as consegue ler com a sua chave. Guarde relatórios legíveis antes de sair.
+- O ficheiro é criado no servidor, por isso sincronize primeiro. Até 5 exportações por hora.
+
 ## Relatórios por e-mail
 
 Resumos automáticos entregues na sua caixa de correio:

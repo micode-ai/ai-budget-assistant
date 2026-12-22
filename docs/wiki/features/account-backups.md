@@ -98,4 +98,5 @@ rewrites, account data.
 
 ## History
 
+ABA-1001 — `exportBackup` split over `buildBackup`, which [data-export](data-export.md) reuses.
 ABA-163 — streamed export, receipt-image strip, fresh ids, atomic restore.

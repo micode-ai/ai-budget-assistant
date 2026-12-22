@@ -55,6 +55,7 @@ the section you came for — it states what must not break and why. A missing se
   empty loads, retries, sign-out resets, and the proxy limit behind `Failed to fetch`
 - [account-switch-reload](features/account-switch-reload.md) — why a switch must not coalesce with
   the previous account's load, and why account-scoped stores clear before loading
+- [data-export](features/data-export.md) — "export all my data": one ZIP across accounts, own-rows scope for shared ones
 - [account-backups](features/account-backups.md) — the user's JSON export/restore: serialized once, fresh ids, atomic restore
 
 ### Receipts

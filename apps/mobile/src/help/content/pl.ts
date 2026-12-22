@@ -3094,6 +3094,17 @@ Dostepne na **wszystkich planach**:
 
 Uzyskaj dostep do kopii zapasowej z **Ustawienia** > **Raporty i e-mail**.
 
+## Eksportuj wszystkie moje dane
+
+Zabierz wszystko ze **wszystkich kont** naraz: **Ustawienia** > **Dane i raporty** > **Eksportuj wszystkie moje dane**. Dostępne we wszystkich planach.
+
+Otrzymasz jeden plik ZIP z profilem i ustawieniami, tabelą CSV wszystkich wydatków i przychodów, pozostałymi danymi (czaty, cele, listy zakupów, inwestycje i inne) oraz kopią zapasową każdego konta, którą można wczytać przez **Przywroc kopie zapasowa**.
+
+- Z kont należących do innej osoby trafiają tylko Twoje własne wpisy.
+- Zdjęcia paragonów i załączniki są dołączane tylko po włączeniu tej opcji, do 100 MB.
+- Konta szyfrowane end-to-end są eksportowane w postaci zaszyfrowanej i odczyta je tylko aplikacja z Twoim kluczem. Przed odejściem zapisz czytelne raporty.
+- Plik powstaje na serwerze, więc najpierw zsynchronizuj. Do 5 eksportów na godzinę.
+
 ## Raporty e-mail
 
 Automatyczne podsumowania e-mail dostarczane do Twojej skrzynki odbiorczej:

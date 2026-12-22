@@ -2885,6 +2885,18 @@ export default {
     action: 'Sicherung erstellen',
     dismiss: 'Schließen',
   },
+  dataExport: {
+    sectionTitle: 'Ihre Daten',
+    button: 'Alle meine Daten exportieren',
+    description: 'Eine ZIP-Datei mit allen Konten, Ihren Buchungen als CSV, Profil und Einstellungen. Synchronisieren Sie vorher, damit neue Einträge enthalten sind.',
+    includeReceipts: 'Belegfotos und Anhänge einschließen',
+    exporting: 'Export wird erstellt...',
+    savedTo: 'Ihre Daten wurden gespeichert unter:\n{{location}}',
+    shared: 'Ihr Export ist fertig. Wählen Sie im Menü den Speicherort.',
+    rateLimited: 'Sie haben in dieser Stunde schon mehrmals exportiert. Versuchen Sie es später erneut.',
+    busy: 'Der Server ist mit anderen Exporten beschäftigt. Versuchen Sie es in einer Minute erneut.',
+    failed: 'Ihre Daten konnten nicht exportiert werden. Versuchen Sie es erneut.',
+  },
   reports: {
     title: 'Berichte',
     settingsTitle: 'Berichte & E-Mail',

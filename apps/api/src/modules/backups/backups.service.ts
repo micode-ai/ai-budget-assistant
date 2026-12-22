@@ -33,13 +33,37 @@ const BACKUP_VERSION = 1;
 const MAX_BACKUP_SIZE = 50 * 1024 * 1024; // 50MB
 const DISCARD_WINDOW_MS = 60 * 60 * 1000;
 
+/** What a set of transactions points at; a category brings its parents. */
+function referencedIds(expenses: any[], incomes: any[], categories: Array<{ id: string; parentId?: string | null }>) {
+  const byId = new Map(categories.map((c) => [c.id, c]));
+  const out = { categories: new Set<string>(), tags: new Set<string>(), projects: new Set<string>() };
+  const addCategory = (id: string | null | undefined) => {
+    while (id && !out.categories.has(id)) {
+      out.categories.add(id);
+      id = byId.get(id)?.parentId;
+    }
+  };
+  for (const row of [...expenses, ...incomes]) {
+    addCategory(row.categoryId);
+    for (const item of [...(row.items ?? []), ...(row.categorySplits ?? [])]) addCategory(item.categoryId);
+    for (const t of [...(row.expenseTags ?? []), ...(row.incomeTags ?? [])]) out.tags.add(t.tagId);
+    for (const p of [...(row.projectExpenses ?? []), ...(row.projectIncomes ?? [])]) out.projects.add(p.projectId);
+  }
+  return out;
+}
+
 @Injectable()
 export class BackupsService {
   private readonly logger = new Logger(BackupsService.name);
 
   constructor(private readonly prisma: PrismaService) {}
 
-  async exportBackup(accountId: string, userId: string): Promise<{ jsonStr: string; fileName: string; backupId: string }> {
+  /**
+   * The backup object of one account. With `authorUserId` (the all-data export of an account the
+   * caller does not own) only rows that user authored are read, and children are left out;
+   * categories, tags and projects stay whole so those rows can be read.
+   */
+  async buildBackup(accountId: string, authorUserId?: string) {
     const account = await this.prisma.account.findUnique({
       where: { id: accountId },
       select: { encryptionEnabled: true, encryptionTier: true },
@@ -49,35 +73,36 @@ export class BackupsService {
     // Query all entities in parallel. Deliberately NOT exported: inbound e-receipts
     // (inbound_receipts / inbound_mail_addresses, ABA-644) are transient staging rows holding
     // forwarded mail, and a backup file must never carry them.
+    const mine = authorUserId ? { userId: authorUserId } : {};
     const [expenses, incomes, budgets, categories, tags, projects, walletBalances, currencyExchanges, children] = await Promise.all([
       this.prisma.expense.findMany({
-        where: { accountId, isDeleted: false },
+        where: { accountId, isDeleted: false, ...mine },
         // Everything but the receipt blob: it is selected away rather than loaded and
         // nulled, so 1.5 MB per receipt never reaches the heap.
         select: {
           ...EXPENSE_NO_BLOB,
           items: { where: { isDeleted: false } },
           expenseTags: { where: { isDeleted: false } },
-          expenseChildren: { where: { isDeleted: false } },
+          expenseChildren: { where: { isDeleted: false, ...(authorUserId ? { childId: { in: [] as string[] } } : {}) } },
           categorySplits: { where: { isDeleted: false } },
           projectExpenses: { where: { isDeleted: false } },
         },
       }),
       this.prisma.income.findMany({
-        where: { accountId, isDeleted: false },
+        where: { accountId, isDeleted: false, ...mine },
         include: {
           incomeTags: { where: { isDeleted: false } },
           projectIncomes: { where: { isDeleted: false } },
         },
       }),
-      this.prisma.budget.findMany({ where: { accountId, isDeleted: false } }),
+      this.prisma.budget.findMany({ where: { accountId, isDeleted: false, ...mine } }),
       this.prisma.category.findMany({ where: { accountId, isDeleted: false } }),
       this.prisma.tag.findMany({ where: { accountId, isDeleted: false } }),
       this.prisma.project.findMany({ where: { accountId, isDeleted: false } }),
-      this.prisma.walletBalance.findMany({ where: { accountId, isDeleted: false } }),
-      this.prisma.currencyExchange.findMany({ where: { accountId, isDeleted: false } }),
+      this.prisma.walletBalance.findMany({ where: { accountId, isDeleted: false, ...mine } }),
+      this.prisma.currencyExchange.findMany({ where: { accountId, isDeleted: false, ...mine } }),
       // Child costs: the user's own data, so it belongs in their export (archived ones too).
-      this.prisma.child.findMany({ where: { accountId, isDeleted: false } }),
+      authorUserId ? Promise.resolve([]) : this.prisma.child.findMany({ where: { accountId, isDeleted: false } }),
     ]);
 
     // The binary receipt images are not queried (see `EXPENSE_NO_BLOB` above). They are stored as DB blobs and dominate
@@ -90,6 +115,8 @@ export class BackupsService {
     // future include ever pull them in. Restore never writes parts either.
     for (const exp of expenses) {
       (exp as { receiptParts?: unknown }).receiptParts = undefined;
+      // A line's child link names a child that a non-owner's export does not carry.
+      if (authorUserId) for (const item of exp.items ?? []) (item as { childId: string | null }).childId = null;
     }
 
     const entityCounts = {
@@ -108,6 +135,8 @@ export class BackupsService {
 
     // `version` and `data` live at the TOP level so restore (client + server)
     // can validate and read the file directly — no outer envelope.
+    // A non-owner takes only the categories, tags and projects their own rows point at.
+    const refs = authorUserId ? referencedIds(expenses, incomes, categories) : null;
     const backup = {
       version: BACKUP_VERSION,
       appVersion: '1.0.0',
@@ -121,14 +150,21 @@ export class BackupsService {
         expenses,
         incomes,
         budgets,
-        categories,
-        tags,
-        projects,
+        categories: refs ? categories.filter((c) => refs.categories.has(c.id)) : categories,
+        tags: refs ? tags.filter((t) => refs.tags.has(t.id)) : tags,
+        projects: refs ? projects.filter((p) => refs.projects.has(p.id)) : projects,
         walletBalances,
         currencyExchanges,
         children,
       },
     };
+
+    return backup;
+  }
+
+  async exportBackup(accountId: string, userId: string): Promise<{ jsonStr: string; fileName: string; backupId: string }> {
+    const backup = await this.buildBackup(accountId);
+    const { entityCounts, fileName } = backup;
 
     // Serialize ONCE. The controller streams this string straight to the
     // response body, so Nest never re-serializes the (potentially large)
@@ -148,7 +184,7 @@ export class BackupsService {
         accountId,
         version: BACKUP_VERSION,
         entityCounts,
-        encrypted: account.encryptionEnabled,
+        encrypted: backup.encrypted,
         encryptionKeyVersion: null,
         fileSize,
       },

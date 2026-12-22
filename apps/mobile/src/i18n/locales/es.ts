@@ -2885,6 +2885,18 @@ export default {
     action: 'Hacer copia',
     dismiss: 'Cerrar',
   },
+  dataExport: {
+    sectionTitle: 'Tus datos',
+    button: 'Exportar todos mis datos',
+    description: 'Un ZIP con todas las cuentas, tus movimientos en CSV, el perfil y los ajustes. Sincroniza antes para incluir los últimos registros.',
+    includeReceipts: 'Incluir fotos de recibos y adjuntos',
+    exporting: 'Preparando la exportación...',
+    savedTo: 'Tus datos se guardaron en:\n{{location}}',
+    shared: 'La exportación está lista. Elige en el menú dónde guardarla.',
+    rateLimited: 'Has exportado varias veces en esta hora. Inténtalo más tarde.',
+    busy: 'El servidor está ocupado con otras exportaciones. Inténtalo en un minuto.',
+    failed: 'No se pudieron exportar tus datos. Inténtalo de nuevo.',
+  },
   reports: {
     title: 'Informes',
     settingsTitle: 'Informes y correo',

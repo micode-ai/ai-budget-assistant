@@ -3091,6 +3091,17 @@ Verfügbar in **allen Plänen**:
 
 Greife auf Backups über **Einstellungen** > **Berichte & E-Mail** zu.
 
+## Alle meine Daten exportieren
+
+Nimm alles mit, aus **allen Konten** auf einmal: **Einstellungen** > **Daten & Berichte** > **Alle meine Daten exportieren**. In allen Plänen verfügbar.
+
+Du erhältst eine ZIP-Datei mit Profil und Einstellungen, einer CSV-Tabelle aller Ausgaben und Einnahmen, deinen übrigen Daten (Chats, Sparziele, Einkaufslisten, Investitionen und mehr) und einer Backup-Datei je Konto, die **Backup wiederherstellen** lesen kann.
+
+- Aus Konten, die jemand anderem gehören, sind nur deine eigenen Einträge enthalten.
+- Belegfotos und Anhänge sind nur enthalten, wenn du sie einschaltest; höchstens 100 MB.
+- Ende-zu-Ende-verschlüsselte Konten werden verschlüsselt exportiert und sind nur in der App mit deinem Schlüssel lesbar. Speichere vor dem Weggang lesbare Berichte.
+- Die Datei wird auf dem Server erstellt, synchronisiere daher vorher. Bis zu 5 Exporte pro Stunde.
+
 ## E-Mail-Berichte
 
 Automatisierte E-Mail-Zusammenfassungen, die in deinen Posteingang geliefert werden:

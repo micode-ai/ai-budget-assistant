@@ -19,6 +19,9 @@ export type BackupExportResult =
   | { status: 'cancelled' }
   | { status: 'error'; error: string };
 
+/** `code` is the API's refusal (`EXPORT_RATE_LIMITED`, `EXPORT_BUSY`), for a translated message. */
+export type DataExportResult = FileExportResult | { status: 'error'; error: string; code?: string };
+
 interface ReportState {
   reports: ReportListItem[];
   isGenerating: boolean;
@@ -33,6 +36,8 @@ interface ReportState {
   isExporting: boolean;
   isRestoring: boolean;
   backupHistory: BackupHistoryItem[];
+  /** The all-accounts export is running. */
+  isExportingAll: boolean;
 
   // Preferences
   preferences: ReportPreferencesResponse | null;
@@ -47,6 +52,7 @@ interface ReportState {
   downloadReport: (reportId: string, fileName: string) => Promise<FileExportResult>;
   loadMonthlyDigest: (month: string) => Promise<void>;
   exportBackup: () => Promise<BackupExportResult>;
+  exportAllData: (includeReceipts: boolean) => Promise<DataExportResult>;
   restoreBackup: (data: string, overwrite: boolean) => Promise<{ restoredCounts: Record<string, number>; errors: string[] }>;
   loadBackupHistory: () => Promise<void>;
   loadPreferences: () => Promise<void>;
@@ -75,6 +81,7 @@ export const useReportStore = create<ReportState>()((set, get) => ({
   isExporting: false,
   isRestoring: false,
   backupHistory: [],
+  isExportingAll: false,
   preferences: null,
 
   generateReport: async (dto: GenerateReportDto) => {
@@ -197,6 +204,22 @@ export const useReportStore = create<ReportState>()((set, get) => ({
     }
   },
 
+  exportAllData: async (includeReceipts: boolean): Promise<DataExportResult> => {
+    set({ isExportingAll: true });
+    try {
+      const { blob, fileName } = await api.exportAllData(includeReceipts);
+      return await saveFile(blob, fileName);
+    } catch (err) {
+      return {
+        status: 'error',
+        error: err instanceof Error ? err.message : 'Failed to export data',
+        code: (err as { code?: string }).code,
+      };
+    } finally {
+      set({ isExportingAll: false });
+    }
+  },
+
   restoreBackup: async (data: string, overwrite: boolean) => {
     set({ isRestoring: true, error: null });
     try {
@@ -250,6 +273,7 @@ export const useReportStore = create<ReportState>()((set, get) => ({
       isExporting: false,
       isRestoring: false,
       backupHistory: [],
+      isExportingAll: false,
       preferences: null,
     });
   },

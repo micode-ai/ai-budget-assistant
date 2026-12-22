@@ -1,10 +1,16 @@
-import { IsString, IsBoolean, IsOptional, IsArray } from 'class-validator';
+import { IsString, IsBoolean, IsOptional, IsArray, IsIn } from 'class-validator';
 
 export class CreateBackupDto {
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
   includeEntities?: string[];
+}
+
+export class DataExportQueryDto {
+  @IsOptional()
+  @IsIn(['true', 'false'])
+  includeReceipts?: 'true' | 'false';
 }
 
 export class RestoreBackupDto {

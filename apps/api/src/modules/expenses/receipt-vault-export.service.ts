@@ -3,6 +3,7 @@ import type { Writable } from 'stream';
 import { once } from 'events';
 import { PrismaService } from '../../database/prisma.service';
 import { ZipStreamWriter } from '../../common/utils/zip-stream';
+import { csvCell } from '../../common/utils/csv';
 import { buildReceiptVaultWhere } from './receipt-vault-where.util';
 import type { ReceiptVaultFiltersDto } from './dto';
 
@@ -18,12 +19,7 @@ const EXT: Record<string, string> = {
   'application/pdf': 'pdf',
 };
 
-/** A cell starting with = + - @ would run as a formula in a spreadsheet; quote it. */
-export function csvCell(v: string | number | null | undefined): string {
-  let s = v === null || v === undefined ? '' : String(v);
-  if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
-  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-}
+export { csvCell };
 
 export function exportFileName(date: Date, merchant: string | null, id: string, part: number, mime: string): string {
   const slug =

@@ -3100,6 +3100,17 @@ Beschikbaar in **alle abonnementen**:
 
 Open back-up via **Instellingen** > **Rapporten & E-mail**.
 
+## Al mijn gegevens exporteren
+
+Neem alles mee, uit **alle rekeningen** tegelijk: **Instellingen** > **Gegevens & rapporten** > **Al mijn gegevens exporteren**. Beschikbaar in alle abonnementen.
+
+Je krijgt één ZIP-bestand met je profiel en instellingen, een CSV-tabel van alle uitgaven en inkomsten, je overige gegevens (chats, doelen, boodschappenlijsten, beleggingen en meer) en per rekening een back-up die **Back-up herstellen** kan lezen.
+
+- Uit rekeningen van iemand anders komen alleen je eigen invoeren mee.
+- Bonfoto’s en bijlagen gaan alleen mee als je ze inschakelt, tot 100 MB.
+- Rekeningen met end-to-end-versleuteling worden versleuteld geëxporteerd en zijn alleen in de app met je sleutel te lezen. Bewaar leesbare rapporten voordat je vertrekt.
+- Het bestand wordt op de server gemaakt, synchroniseer dus eerst. Maximaal 5 exports per uur.
+
 ## E-mailrapporten
 
 Geautomatiseerde e-mailoverzichten die in je inbox worden bezorgd:

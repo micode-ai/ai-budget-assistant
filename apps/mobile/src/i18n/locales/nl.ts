@@ -2885,6 +2885,18 @@ export default {
     action: 'Back-up maken',
     dismiss: 'Sluiten',
   },
+  dataExport: {
+    sectionTitle: 'Jouw gegevens',
+    button: 'Al mijn gegevens exporteren',
+    description: 'Eén ZIP met alle rekeningen, je transacties als CSV, profiel en instellingen. Synchroniseer eerst zodat recente invoer meekomt.',
+    includeReceipts: 'Bonfoto’s en bijlagen meenemen',
+    exporting: 'Export wordt voorbereid...',
+    savedTo: 'Je gegevens zijn opgeslagen in:\n{{location}}',
+    shared: 'Je export is klaar. Kies in het menu waar je hem wilt opslaan.',
+    rateLimited: 'Je hebt dit uur al meerdere keren geëxporteerd. Probeer het later opnieuw.',
+    busy: 'De server is bezig met andere exports. Probeer het over een minuut.',
+    failed: 'Je gegevens konden niet worden geëxporteerd. Probeer het opnieuw.',
+  },
   reports: {
     title: 'Rapporten',
     settingsTitle: 'Rapporten & e-mail',

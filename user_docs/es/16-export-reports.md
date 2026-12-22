@@ -86,6 +86,17 @@ Disponible en **todos los planes**:
 
 Accede a la copia de seguridad desde **Ajustes** > **Informes y email**.
 
+## Exportar todos mis datos
+
+Llévatelo todo, de **todas las cuentas** a la vez: **Ajustes** > **Datos e informes** > **Exportar todos mis datos**. Disponible en todos los planes.
+
+Obtienes un archivo ZIP con tu perfil y ajustes, una tabla CSV de todos los gastos e ingresos, tus demás registros (chats, metas, listas de compra, inversiones y más) y una copia de seguridad por cuenta que **Restaurar copia de seguridad** puede leer.
+
+- De las cuentas que pertenecen a otra persona solo se incluyen tus propios registros.
+- Las fotos de recibos y los adjuntos solo se incluyen si los activas, hasta 100 MB.
+- Las cuentas cifradas de extremo a extremo se exportan cifradas y solo la app puede leerlas con tu clave. Guarda informes legibles antes de irte.
+- El archivo se crea en el servidor, así que sincroniza antes. Hasta 5 exportaciones por hora.
+
 ## Informes por email
 
 Resumenes automaticos por email entregados en tu bandeja de entrada:

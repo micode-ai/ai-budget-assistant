@@ -86,6 +86,17 @@ Disponível em **todos os planos**:
 
 Acesse o backup em **Configurações** > **Relatórios e e-mail**.
 
+## Exportar todos os meus dados
+
+Leve tudo, de **todas as contas** de uma vez: **Configurações** > **Dados e relatórios** > **Exportar todos os meus dados**. Disponível em todos os planos.
+
+Você recebe um arquivo ZIP com o perfil e as configurações, uma tabela CSV de todas as despesas e receitas, os demais registros (conversas, metas, listas de compras, investimentos e mais) e um backup por conta que **Importar backup** consegue ler.
+
+- Das contas que pertencem a outra pessoa entram apenas os seus próprios lançamentos.
+- Fotos de recibos e anexos só entram se você ativar, até 100 MB.
+- Contas com criptografia de ponta a ponta são exportadas criptografadas e só o app consegue lê-las com a sua chave. Salve relatórios legíveis antes de sair.
+- O arquivo é criado no servidor, então sincronize antes. Até 5 exportações por hora.
+
 ## Relatórios por e-mail
 
 Resumos automáticos entregues na sua caixa de entrada:
