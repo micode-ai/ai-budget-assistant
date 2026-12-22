@@ -77,6 +77,21 @@ describe('DataExportService', () => {
     expect(prisma.userSubscription.findMany).toHaveBeenCalledWith({ where: { accountId: { in: ['own'] } } });
   });
 
+  it('carries budget limits, list templates, trip shares and bill splits, without the split tokens', async () => {
+    const { prisma, service } = setup();
+    prisma.budgetCategory.findMany.mockResolvedValue([{ id: 'limit-row' }]);
+    prisma.shoppingListTemplate.findMany.mockResolvedValue([{ id: 'template-row' }]);
+    prisma.tripExpenseShare.findMany.mockResolvedValue([{ id: 'share-row' }]);
+    prisma.receiptSplitParticipant.findMany.mockResolvedValue([
+      { id: 'split-row', token: 'guest-secret', groupToken: 'group-secret', flags: [] },
+    ]);
+    const zip = await run(service);
+
+    for (const id of ['limit-row', 'template-row', 'share-row', 'split-row']) expect(zip).toContain(id);
+    expect(zip).not.toContain('guest-secret');
+    expect(zip).not.toContain('group-secret');
+  });
+
   it('never selects credentials into the profile', async () => {
     const { prisma, service } = setup();
     await run(service);

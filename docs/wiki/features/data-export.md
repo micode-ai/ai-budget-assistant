@@ -32,8 +32,8 @@ list in `loadUserRecords`. The archive is streamed with the receipt vault's `Zip
 - **In chats, a message is its author's, and so is what quotes it**: another user's conversation
   title is their first message, and an assistant reply in a shared chat quotes whoever asked.
 - **Profile columns are an allow-list** (`loadProfile`). `User` holds codes and tokens; a new column
-  must not reach a downloadable file by default. The same applies to `ShoppingList.guestToken` and
-  group guest tokens.
+  must not reach a downloadable file by default. The same applies to `ShoppingList.guestToken`,
+  group guest tokens and the bill-split `token`/`groupToken`.
 - **A new model holding user-entered data is added to `loadUserRecords`** (or to the backup), or it
   is silently missing from the export. Nothing checks this.
 - **One export at a time per process**: a whole account is held in memory on a small heap. A reader

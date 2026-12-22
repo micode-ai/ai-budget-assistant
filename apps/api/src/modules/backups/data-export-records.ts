@@ -133,6 +133,22 @@ export async function loadUserRecords(prisma: PrismaService, userId: string, own
         .then((rows) => rows.map(({ guestToken: _token, ...r }) => r)),
     shoppingListItems: () =>
       prisma.shoppingListItem.findMany({ where: { isDeleted: false, OR: [inOwned, { addedByUserId: userId }] } }),
+    shoppingListTemplates: () =>
+      prisma.shoppingListTemplate.findMany({
+        where: { OR: [inOwned, { createdByUserId: userId }] },
+        include: { items: true },
+      }),
+    budgetCategoryLimits: () =>
+      prisma.budgetCategory.findMany({ where: { isDeleted: false, budget: { ...mineOrOwned, isDeleted: false } } }),
+    tripExpenseShares: () =>
+      prisma.tripExpenseShare.findMany({
+        where: { expense: { isDeleted: false }, OR: [{ userId }, { expense: inOwned }] },
+      }),
+    receiptSplits: () =>
+      prisma.receiptSplitParticipant
+        .findMany({ where: { ...viaExpense, NOT: { expenseId: { in: hiddenExpenseIds } } }, include: { flags: true } })
+        // Both tokens open the guest page without a sign-in.
+        .then((rows) => rows.map(({ token: _token, groupToken: _groupToken, ...r }) => r)),
     purchaseRequests: () =>
       prisma.purchaseRequest.findMany({
         where: { OR: [inOwned, { createdByUserId: userId }] },
