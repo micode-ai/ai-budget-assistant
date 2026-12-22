@@ -17,6 +17,10 @@ another account. Not the server's database backup: that is the nightly `pg_dump`
 - `apps/mobile/src/services/reports.api.ts` — `downloadBackupData()` → `{ blob, fileName }`
 - `apps/mobile/src/stores/reportStore.ts` — `exportBackup()` → `BackupExportResult`,
   `restoreBackup()`, `loadBackupHistory()`
+- Freshness reminder: `GET /backups/status`, `DELETE /backups/history/:id`;
+  `apps/mobile/src/features/backup/backupFreshness.ts`, `apps/mobile/src/stores/backupStatusStore.ts`,
+  `apps/mobile/src/components/home/BackupReminderCard.tsx`,
+  `apps/mobile/src/components/settings/data/BackupStatusRow.tsx`
 
 ## Key concepts
 
@@ -34,7 +38,18 @@ projects, budgets, wallet balances, expenses, incomes and exchanges, deduplicati
 SAF folder picker, with the path), `shared` (system share sheet), `cancelled`, or `error` — so the
 UI only claims success when the file actually landed somewhere.
 
+**Backup freshness** comes from the server: the newest `BackupHistory` row of this user and account,
+so web and app agree. The settings row warns when there is none or it is 90 days old. The home card
+needs more than 100 transactions (20 at `encryptionTier >= 2`), an editor role and no dismissal in
+the last 60 days (device-local, per account). The count is server-side because web has no SQLite.
+No push or e-mail, by design.
+
 ## Invariants
+
+**A history row must mean a file the user could keep.** The row is written when the export is sent,
+before the file is saved, so the client discards it (`X-Backup-Id`, CORS-exposed) when the save is
+cancelled or fails, naming the exported account rather than the current one. The delete is limited to
+the caller's own row from the last hour, and has no `ViewerBlockGuard` because a viewer may export.
 
 **Never re-serialize the export.** Returning `data: backup` through Nest tripled peak memory and
 OOM-crashed the API. The service builds the JSON string once and the controller `res.send`s it.
@@ -72,6 +87,9 @@ rewrites, account data.
 
 ## Known gaps
 
+- A dismissed share sheet still counts as a backup (the iOS route, and Android's fallback):
+  `expo-sharing` cannot report a cancel. So does an app killed while the folder picker is open.
+- Builds older than the freshness reminder never discard a cancelled export.
 - Not carried across: the receipt image (stripped from the export), the import batch, the trip
   payer (`paidByUserId`) and the linked debt income/expense — each points at a row of the source
   account. Every restored row is attributed to the restoring user.

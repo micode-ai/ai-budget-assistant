@@ -7,6 +7,7 @@ import type {
   ReportPreferencesResponse,
   RestoreBackupResponse,
   BackupHistoryItem,
+  BackupStatusResponse,
 } from '@budget/shared-types';
 import { httpClient } from './http-client';
 
@@ -61,7 +62,7 @@ export const reportsApi = {
   // Single call: the backup JSON streams in the body and the filename comes
   // back in the X-Backup-Filename header (the API no longer round-trips the
   // whole payload twice).
-  async downloadBackupData(): Promise<{ blob: Blob; fileName: string }> {
+  async downloadBackupData(): Promise<{ blob: Blob; fileName: string; backupId: string | null }> {
     const token = await httpClient.getAuthToken();
     const accountId = httpClient.accountIdGetter?.();
     const headers: Record<string, string> = {};
@@ -79,14 +80,27 @@ export const reportsApi = {
     const fileName =
       response.headers.get('X-Backup-Filename') ||
       `backup_${new Date().toISOString().split('T')[0]}.json`;
+    const backupId = response.headers.get('X-Backup-Id');
     const blob = await response.blob();
-    return { blob, fileName };
+    return { blob, fileName, backupId };
   },
 
   restoreBackup(data: string, overwrite: boolean) {
     return httpClient.request<RestoreBackupResponse>('/backups/restore', {
       method: 'POST',
       body: JSON.stringify({ data, overwrite }),
+    });
+  },
+
+  getBackupStatus() {
+    return httpClient.request<BackupStatusResponse>('/backups/status');
+  },
+
+  /** `accountId` is the account that was exported, which may no longer be the current one. */
+  discardBackupRecord(id: string, accountId: string | null) {
+    return httpClient.request<{ success: boolean }>(`/backups/history/${id}`, {
+      method: 'DELETE',
+      headers: accountId ? { 'X-Account-Id': accountId } : undefined,
     });
   },
 

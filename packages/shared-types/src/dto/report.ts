@@ -66,6 +66,13 @@ export interface RestoreBackupResponse {
   errors: string[];
 }
 
+/** `GET /backups/status`: the caller's freshness data for the current account. */
+export interface BackupStatusResponse {
+  lastBackupAt: string | null;
+  transactionCount: number;
+  encryptionTier: number;
+}
+
 export interface BackupHistoryItem {
   id: string;
   version: number;

@@ -3087,6 +3087,7 @@ Disponible en **todos los planes**:
   - **Donde se guarda el archivo:** En Android se abre un selector de carpetas y la copia se escribe en la carpeta que elijas; despues la app te muestra la ruta exacta. Si omites el selector (o en iOS), se abre el menu del sistema para compartir, de modo que puedas "Guardar en Archivos", Descargas o una unidad en la nube. El mensaje de exito solo aparece cuando el archivo se ha guardado o compartido realmente.
 - **Restaurar copia de seguridad** — importa una copia de seguridad exportada previamente
 - Si el cifrado esta activado, los campos cifrados se incluyen tal cual en la copia de seguridad
+- **Última copia** — la línea sobre el botón muestra la antigüedad de tu copia más reciente de esta cuenta y avisa si no hay ninguna o tiene más de 3 meses. Las cuentas con más de 100 transacciones (más de 20 si están totalmente cifradas) también ven una tarjeta recordatoria en la pantalla de inicio; al cerrarla se oculta 60 días. No se envían correos ni notificaciones push.
 
 Accede a la copia de seguridad desde **Ajustes** > **Informes y email**.
 

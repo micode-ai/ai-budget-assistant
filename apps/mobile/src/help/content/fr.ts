@@ -3085,6 +3085,7 @@ Disponible sur **tous les plans** :
   - **Ou le fichier est enregistre :** Sur Android, un selecteur de dossier s'ouvre et la sauvegarde est ecrite dans le dossier que vous choisissez ; l'application affiche ensuite le chemin exact. Si vous ignorez le selecteur (ou sur iOS), le menu de partage du systeme s'ouvre afin que vous puissiez "Enregistrer dans Fichiers", Telechargements ou un espace cloud. Le message de reussite n'apparait qu'une fois le fichier reellement enregistre ou partage.
 - **Restaurer la sauvegarde** — importer une sauvegarde precedemment exportee
 - Si le chiffrement est active, les champs chiffres sont inclus tels quels dans la sauvegarde
+- **Dernière sauvegarde** — la ligne au-dessus du bouton indique l’âge de votre dernière sauvegarde de ce compte et avertit s’il n’y en a pas ou si elle a plus de 3 mois. Les comptes de plus de 100 transactions (plus de 20 pour les comptes entièrement chiffrés) voient aussi une carte de rappel sur l’écran d’accueil ; la fermer la masque pendant 60 jours. Aucun e-mail ni notification push n’est envoyé.
 
 Accedez a la sauvegarde depuis **Parametres** > **Rapports et email**.
 

@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 import { api } from '@/services/api';
+import { useAccountStore } from '@/stores/accountStore';
+import { useBackupStatusStore } from '@/stores/backupStatusStore';
 import { saveFile, shareFile, type FileExportResult } from '@/services/fileExport';
 import type {
   GenerateReportDto,
@@ -50,6 +52,17 @@ interface ReportState {
   loadPreferences: () => Promise<void>;
   updatePreferences: (dto: UpdateReportPreferencesDto) => Promise<void>;
   reset: () => void;
+}
+
+/** Discards the record of an unsaved export, then refreshes the freshness status. */
+async function settleBackupRecord(unsavedId: string | null, exportedAccountId: string | null): Promise<void> {
+  try {
+    if (unsavedId) await api.discardBackupRecord(unsavedId, exportedAccountId);
+  } catch (err) {
+    console.warn('Failed to discard backup record', err);
+  }
+  const accountId = useAccountStore.getState().currentAccountId;
+  if (accountId) await useBackupStatusStore.getState().load(accountId);
 }
 
 export const useReportStore = create<ReportState>()((set, get) => ({
@@ -160,18 +173,25 @@ export const useReportStore = create<ReportState>()((set, get) => ({
 
   exportBackup: async (): Promise<BackupExportResult> => {
     set({ isExporting: true, error: null });
+    // The server records the export when it sends it; a file that never landed must not count.
+    let unsavedId: string | null = null;
+    const exportedAccountId = useAccountStore.getState().currentAccountId;
     try {
-      const { blob, fileName } = await api.downloadBackupData();
+      const { blob, fileName, backupId } = await api.downloadBackupData();
+      unsavedId = backupId;
 
       // Android: folder picker; iOS: share sheet; web: browser download.
       // A cancelled picker comes back as 'cancelled' and the caller stays quiet.
       const result = await saveFile(blob, fileName);
+      if (result.status === 'saved' || result.status === 'shared') unsavedId = null;
+      await settleBackupRecord(unsavedId, exportedAccountId);
 
       await get().loadBackupHistory();
       set({ isExporting: false, error: result.status === 'error' ? result.error : null });
       return result;
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Failed to export backup';
+      await settleBackupRecord(unsavedId, exportedAccountId);
       set({ isExporting: false, error: message });
       return { status: 'error', error: message };
     }

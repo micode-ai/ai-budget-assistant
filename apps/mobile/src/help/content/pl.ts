@@ -3090,6 +3090,7 @@ Dostepne na **wszystkich planach**:
   - **Gdzie zapisywany jest plik:** W systemie Android otwiera sie wybor folderu, a kopia zapasowa jest zapisywana w wybranym folderze — aplikacja pokazuje nastepnie dokladna sciezke. Jesli pominiesz wybor folderu (lub w systemie iOS), otworzy sie systemowe menu udostepniania, dzieki czemu mozesz "Zapisac w Plikach", Pobranych lub na dysku w chmurze. Komunikat o powodzeniu pojawia sie dopiero po faktycznym zapisaniu lub udostepnieniu pliku.
 - **Przywroc kopie zapasowa** — importuj wczesniej wyeksportowana kopie zapasowa
 - Jesli szyfrowanie jest wlaczone, zaszyfrowane pola sa uwzgledniane w kopii zapasowej w stanie niezmienionym
+- **Ostatnia kopia** — wiersz nad przyciskiem pokazuje, jak stara jest najnowsza kopia tego konta, i ostrzega, gdy jej brak lub ma ponad 3 miesiące. Konta z ponad 100 transakcjami (w pełni szyfrowane: ponad 20) dostają też kartę z przypomnieniem na ekranie głównym; po zamknięciu znika na 60 dni. Nie wysyłamy e-maili ani powiadomień push.
 
 Uzyskaj dostep do kopii zapasowej z **Ustawienia** > **Raporty i e-mail**.
 

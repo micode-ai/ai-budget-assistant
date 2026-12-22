@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { InvestmentCard, renderHomeWidget } from '@/components/home/HomeWidgetSwitch';
 import { FirstWeekCard } from '@/components/home/FirstWeekCard';
+import { BackupReminderCard } from '@/components/home/BackupReminderCard';
 import {
   ROUTE_EXPENSE_NEW,
   ROUTE_INCOME_NEW,
@@ -190,6 +191,8 @@ export function DashboardRail({
           second rail, where "under the quick actions" would become "beside
           them". */}
       {quickLinks.length > 0 && <RailQuickLinks links={quickLinks} onOpenRoute={onOpenRoute} />}
+      {/* Under the permanent cards: a rare nudge never pushes an action down. */}
+      <BackupReminderCard suppressed={firstWeek.kind !== 'hidden'} />
       {investmentEl}
     </>
   );

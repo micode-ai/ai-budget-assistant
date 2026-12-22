@@ -82,6 +82,7 @@ Beschikbaar in **alle abonnementen**:
   - **Waar het bestand wordt opgeslagen:** Op Android wordt een mapkiezer geopend en wordt de back-up naar de gekozen map geschreven — de app toont je vervolgens het exacte pad. Als je de kiezer overslaat (of op iOS), wordt in plaats daarvan het systeemdeelvenster geopend zodat je "Opslaan in Bestanden", Downloads of een clouddrive kunt kiezen. Het succesbericht verschijnt pas wanneer het bestand daadwerkelijk is opgeslagen of gedeeld.
 - **Back-up herstellen** — importeer een eerder geëxporteerde back-up
 - Als versleuteling is ingeschakeld, worden versleutelde velden ongewijzigd opgenomen in de back-up
+- **Laatste back-up** — de regel boven de knop toont hoe oud je nieuwste back-up van dit account is en waarschuwt als er geen is of als die ouder is dan 3 maanden. Accounts met meer dan 100 transacties (volledig versleutelde: meer dan 20) krijgen ook een herinneringskaart op het startscherm; na sluiten blijft die 60 dagen verborgen. Er worden geen e-mails of pushmeldingen verstuurd.
 
 Open back-up via **Instellingen** > **Rapporten & E-mail**.
 

@@ -20,6 +20,7 @@ import { HOME_SLOT_ORDER, pickScreenSlot } from '@/features/contextHints/pickScr
 import { ALL_ACCOUNTS_FEATURE_ID } from '@/features/contextHints/contextHintConstants';
 import { useRouter } from 'expo-router';
 import { FirstWeekCard } from '@/components/home/FirstWeekCard';
+import { BackupReminderCard } from '@/components/home/BackupReminderCard';
 import { useFirstWeekCard } from '@/features/firstWeek/useFirstWeekCard';
 import { forYouAllowedByFirstWeek } from '@/features/firstWeek/firstWeekReadiness';
 import { useFirstWeekStore } from '@/stores/firstWeekStore';
@@ -180,6 +181,7 @@ export function DashboardMobile() {
           onOpenStep={(id) => firstWeek.open(id, (route) => router.push(route as never))}
           onDismiss={firstWeek.dismiss}
         />
+        <BackupReminderCard suppressed={firstWeek.state.kind !== 'hidden'} />
         <PostSaveHintSlot
           landing="home"
           screen={{ firstWeekVisible: firstWeek.state.kind !== 'hidden' }}

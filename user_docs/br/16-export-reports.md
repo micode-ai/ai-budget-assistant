@@ -82,6 +82,7 @@ Disponível em **todos os planos**:
   - **Onde o arquivo é salvo:** No Android, um seletor de pastas abre e o backup é gravado na pasta que você escolher — em seguida o app mostra o caminho exato. Se você pular o seletor (ou no iOS), o menu de compartilhamento do sistema abre para você usar “Salvar em Arquivos”, Downloads ou um serviço de armazenamento em nuvem. A mensagem de sucesso só aparece depois que o arquivo foi de fato salvo ou compartilhado.
 - **Importar backup** — importa um backup exportado anteriormente
 - Se a criptografia estiver ativada, os campos criptografados entram no backup do jeito que estão
+- **Último backup** — a linha acima do botão mostra a idade do backup mais recente desta conta e avisa quando não há nenhum ou ele tem mais de 3 meses. Contas com mais de 100 transações (totalmente criptografadas: mais de 20) também veem um cartão de lembrete na tela inicial; ao fechá-lo, ele fica oculto por 60 dias. Não enviamos e-mails nem notificações push.
 
 Acesse o backup em **Configurações** > **Relatórios e e-mail**.
 

@@ -3087,6 +3087,7 @@ Verfügbar in **allen Plänen**:
   - **Wo die Datei gespeichert wird:** Unter Android öffnet sich eine Ordnerauswahl und das Backup wird in den gewählten Ordner geschrieben — die App zeigt dir anschließend den genauen Pfad. Wenn du die Auswahl überspringst (oder unter iOS) öffnet sich stattdessen das System-Teilen-Menü, sodass du es in "Dateien", Downloads oder einem Cloud-Speicher sichern kannst. Die Erfolgsmeldung erscheint erst, wenn die Datei tatsächlich gespeichert oder geteilt wurde.
 - **Backup wiederherstellen** — importiere ein zuvor exportiertes Backup
 - Wenn Verschlüsselung aktiviert ist, werden verschlüsselte Felder unverändert im Backup enthalten
+- **Letzte Sicherung** — die Zeile über der Schaltfläche zeigt, wie alt die neueste Sicherung dieses Kontos ist, und warnt, wenn es keine gibt oder sie älter als 3 Monate ist. Konten mit mehr als 100 Buchungen (bei vollständig verschlüsselten mehr als 20) erhalten zusätzlich eine Erinnerungskarte auf der Startseite; nach dem Schließen bleibt sie 60 Tage verborgen. Es werden keine E-Mails oder Push-Nachrichten verschickt.
 
 Greife auf Backups über **Einstellungen** > **Berichte & E-Mail** zu.
 

@@ -65,6 +65,7 @@ async function bootstrap() {
       origin: corsOrigins,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
       credentials: true,
+      exposedHeaders: ['X-Backup-Filename', 'X-Backup-Id'],
     }),
   );
 

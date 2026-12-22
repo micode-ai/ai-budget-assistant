@@ -3115,6 +3115,7 @@ Available on **all plans**:
   - **Where the file is saved:** On Android, a folder picker opens and the backup is written to the folder you choose — the app then shows you the exact path. If you skip the picker (or on iOS), the system share sheet opens instead so you can "Save to Files", Downloads, or a cloud drive. The success message only appears once the file is actually saved or shared.
 - **Restore Backup** — import a previously exported backup
 - If encryption is enabled, encrypted fields are included as-is in the backup
+- **Last backup** — the line above the button shows how old your latest backup of this account is, and warns when there is none or it is over 3 months old. Accounts with more than 100 transactions (more than 20 for fully encrypted ones) also get a reminder card on the home screen; closing it hides it for 60 days. No e-mails or push notifications are sent.
 
 Access backup from **Settings** > **Reports & Email**.
 

@@ -3116,6 +3116,7 @@ Disponível em **todos os planos**:
   - **Onde o ficheiro é guardado:** No Android, abre-se um seletor de pastas e a cópia de segurança é gravada na pasta que escolher — a aplicação mostra depois o caminho exato. Se ignorar o seletor (ou no iOS), abre-se a folha de partilha do sistema para poder usar «Guardar em Ficheiros» ou guardá-la nas Transferências ou num serviço de armazenamento na nuvem. A mensagem de sucesso só aparece depois de o ficheiro ter sido efetivamente guardado ou partilhado.
 - **Importar cópia de segurança** — importa uma cópia de segurança exportada anteriormente
 - Se a encriptação estiver ativa, os campos encriptados são incluídos tal como estão na cópia de segurança
+- **Última cópia** — a linha por cima do botão mostra a antiguidade da cópia mais recente desta conta e avisa se não houver nenhuma ou se tiver mais de 3 meses. Contas com mais de 100 transações (totalmente encriptadas: mais de 20) veem também um cartão de lembrete no ecrã inicial; ao fechá-lo fica oculto durante 60 dias. Não são enviados e-mails nem notificações push.
 
 Aceda à cópia de segurança em **Definições** > **Relatórios e e-mail**.
 

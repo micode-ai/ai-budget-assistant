@@ -557,3 +557,30 @@ describe('BackupsService — children restore hardening', () => {
     },
   );
 });
+
+describe('BackupsService freshness', () => {
+  it('reports the last export, live transaction count and encryption tier, scoped to the caller', async () => {
+    const prisma = {
+      backupHistory: { findFirst: jest.fn().mockResolvedValue({ createdAt: new Date('2026-01-02T03:04:05Z') }) },
+      expense: { count: jest.fn().mockResolvedValue(120) },
+      income: { count: jest.fn().mockResolvedValue(5) },
+      account: { findUnique: jest.fn().mockResolvedValue({ encryptionTier: 2 }) },
+    };
+    const service = new BackupsService(prisma as never);
+    await expect(service.getStatus('acc', 'user')).resolves.toEqual({
+      lastBackupAt: '2026-01-02T03:04:05.000Z',
+      transactionCount: 125,
+      encryptionTier: 2,
+    });
+    expect(prisma.backupHistory.findFirst.mock.calls[0][0].where).toEqual({ accountId: 'acc', userId: 'user' });
+    expect(prisma.expense.count.mock.calls[0][0].where).toEqual({ accountId: 'acc', isDeleted: false, isPlanned: false });
+  });
+
+  it('discards only a recent record of the caller in this account', async () => {
+    const prisma = { backupHistory: { deleteMany: jest.fn().mockResolvedValue({ count: 1 }) } };
+    await new BackupsService(prisma as never).discardRecord('acc', 'user', 'rec');
+    const where = prisma.backupHistory.deleteMany.mock.calls[0][0].where;
+    expect(where).toMatchObject({ id: 'rec', accountId: 'acc', userId: 'user' });
+    expect(Date.now() - where.createdAt.gte.getTime()).toBeLessThanOrEqual(60 * 60 * 1000 + 1000);
+  });
+});

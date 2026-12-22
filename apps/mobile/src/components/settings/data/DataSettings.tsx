@@ -16,6 +16,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import { useTranslation } from 'react-i18next';
 import { runManualSync } from '@/features/syncStatus/runManualSync';
 import { PendingSyncChip } from '../PendingSyncChip';
+import { BackupStatusRow } from './BackupStatusRow';
 import { useReportStore } from '@/stores/reportStore';
 import { useSubscriptionStore } from '@/stores/subscriptionStore';
 import { useLocationSettingsStore } from '@/stores/locationSettingsStore';
@@ -481,6 +482,8 @@ export function DataSettings() {
           </TouchableOpacity>
 
           <View style={styles.divider} />
+
+          <BackupStatusRow />
 
           <TouchableOpacity
             style={styles.fieldRow}

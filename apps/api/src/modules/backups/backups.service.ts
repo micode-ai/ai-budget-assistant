@@ -31,6 +31,7 @@ function mappedIds(map: Map<string, string>, rows: Array<Record<string, unknown>
 
 const BACKUP_VERSION = 1;
 const MAX_BACKUP_SIZE = 50 * 1024 * 1024; // 50MB
+const DISCARD_WINDOW_MS = 60 * 60 * 1000;
 
 @Injectable()
 export class BackupsService {
@@ -38,7 +39,7 @@ export class BackupsService {
 
   constructor(private readonly prisma: PrismaService) {}
 
-  async exportBackup(accountId: string, userId: string): Promise<{ jsonStr: string; fileName: string }> {
+  async exportBackup(accountId: string, userId: string): Promise<{ jsonStr: string; fileName: string; backupId: string }> {
     const account = await this.prisma.account.findUnique({
       where: { id: accountId },
       select: { encryptionEnabled: true, encryptionTier: true },
@@ -141,7 +142,7 @@ export class BackupsService {
     }
 
     // Record history
-    await this.prisma.backupHistory.create({
+    const record = await this.prisma.backupHistory.create({
       data: {
         userId,
         accountId,
@@ -153,7 +154,7 @@ export class BackupsService {
       },
     });
 
-    return { jsonStr, fileName };
+    return { jsonStr, fileName, backupId: record.id };
   }
 
   async restoreBackup(accountId: string, userId: string, dto: RestoreBackupDto) {
@@ -306,6 +307,36 @@ export class BackupsService {
       },
     });
     return history.map(h => ({ ...h, createdAt: h.createdAt.toISOString() }));
+  }
+
+  /** What the freshness reminder needs: the caller's last export of this account and how much is in it. */
+  async getStatus(accountId: string, userId: string) {
+    const [last, expenses, incomes, account] = await Promise.all([
+      this.prisma.backupHistory.findFirst({
+        where: { accountId, userId },
+        orderBy: { createdAt: 'desc' },
+        select: { createdAt: true },
+      }),
+      this.prisma.expense.count({ where: { accountId, isDeleted: false, isPlanned: false } }),
+      this.prisma.income.count({ where: { accountId, isDeleted: false } }),
+      this.prisma.account.findUnique({ where: { id: accountId }, select: { encryptionTier: true } }),
+    ]);
+    return {
+      lastBackupAt: last?.createdAt.toISOString() ?? null,
+      transactionCount: expenses + incomes,
+      encryptionTier: account?.encryptionTier ?? 0,
+    };
+  }
+
+  /**
+   * Takes back the record of an export whose file the user never saved. Limited to a fresh row of
+   * the caller's own, so it cannot be used to wipe the history.
+   */
+  async discardRecord(accountId: string, userId: string, id: string) {
+    await this.prisma.backupHistory.deleteMany({
+      where: { id, accountId, userId, createdAt: { gte: new Date(Date.now() - DISCARD_WINDOW_MS) } },
+    });
+    return { success: true };
   }
 
   // Private helpers for restore
