@@ -5,6 +5,16 @@ import type { SettleMethod } from '@budget/shared-types';
 import { AcquisitionDto } from '../auth/dto';
 import { isNudgePaused, parsePauseDate } from '../notifications/nudge-pause.util';
 
+/**
+ * What "end every session" writes. Restore credentials go in the same statement: they mint a full
+ * session without a password, so one left behind would outlive the revocation. Every bump of
+ * `tokenVersion` must use this.
+ */
+const REVOKE_SESSIONS = {
+  tokenVersion: { increment: 1 },
+  restoreCredentials: { deleteMany: {} },
+};
+
 interface CreateUserData {
   email: string;
   passwordHash?: string;
@@ -113,7 +123,7 @@ export class UsersService {
   async bumpTokenVersion(id: string) {
     return this.prisma.user.update({
       where: { id },
-      data: { tokenVersion: { increment: 1 } },
+      data: REVOKE_SESSIONS,
     });
   }
 
@@ -125,7 +135,7 @@ export class UsersService {
     return this.prisma.user.update({
       where: { id },
       // A new password revokes every session issued under the old one (ABA-809).
-      data: data.passwordHash ? { ...data, tokenVersion: { increment: 1 } } : data,
+      data: data.passwordHash ? { ...data, ...REVOKE_SESSIONS } : data,
     });
   }
 
@@ -327,7 +337,7 @@ export class UsersService {
     return this.prisma.user.update({
       where: { id },
       // Moving the account to a new address revokes every session issued before (ABA-809).
-      data: data.email ? { ...data, tokenVersion: { increment: 1 } } : data,
+      data: data.email ? { ...data, ...REVOKE_SESSIONS } : data,
     });
   }
 

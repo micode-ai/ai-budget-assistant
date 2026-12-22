@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/stores/authStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { api } from '@/services/api';
+import { registerRestoreCredential } from '@/features/auth/restoreCredential';
 import { secureStorage } from '@/services/secureStorage';
 import {
   PENDING_EMAIL_CHANGE_KEY as PENDING_KEY,
@@ -121,6 +122,9 @@ export function ChangeEmailView({ onDone }: ChangeEmailViewProps) {
       const result = await api.changeEmailConfirm({ code: code.trim() });
       updateUser({ email: pendingEmail });
       setTokens(result.accessToken, result.refreshToken);
+      // The server dropped every restore credential with the old sessions, this device's included.
+      const userId = useAuthStore.getState().user?.id;
+      if (userId) void registerRestoreCredential(userId);
       await secureStorage.removeItem(PENDING_KEY);
       showAlert(
         t('settings.changeEmail.success'),

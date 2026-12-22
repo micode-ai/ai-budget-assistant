@@ -426,3 +426,34 @@ describe('UsersService.deactivate (ABA-650)', () => {
     expect(result).toEqual({ id: 'u1', isActive: false });
   });
 });
+
+describe('UsersService session revocation', () => {
+  const revoked = { tokenVersion: { increment: 1 }, restoreCredentials: { deleteMany: {} } };
+  const update = jest.fn().mockResolvedValue({});
+  const service = new UsersService({ user: { update } } as any, {} as any);
+  const written = () => update.mock.calls[0][0].data;
+
+  beforeEach(() => update.mockClear());
+
+  it('drops restore credentials with the sessions on sign-out everywhere', async () => {
+    await service.bumpTokenVersion('u1');
+    expect(written()).toEqual(revoked);
+  });
+
+  it('drops them on a password reset, but not when a code is only requested', async () => {
+    await service.updatePasswordReset('u1', { passwordResetCode: null, passwordResetExpiresAt: null, passwordHash: 'h' });
+    expect(written()).toMatchObject({ passwordHash: 'h', ...revoked });
+    update.mockClear();
+    await service.updatePasswordReset('u1', { passwordResetCode: 'c', passwordResetExpiresAt: new Date() });
+    expect(written()).not.toHaveProperty('restoreCredentials');
+  });
+
+  it('drops them on a confirmed e-mail change, but not on a pending one', async () => {
+    const cleared = { emailChangePending: null, emailChangeCode: null, emailChangeExpiresAt: null };
+    await service.updateEmailChange('u1', { ...cleared, email: 'new@example.com' });
+    expect(written()).toMatchObject({ email: 'new@example.com', ...revoked });
+    update.mockClear();
+    await service.updateEmailChange('u1', { ...cleared, emailChangePending: 'new@example.com' });
+    expect(written()).not.toHaveProperty('restoreCredentials');
+  });
+});

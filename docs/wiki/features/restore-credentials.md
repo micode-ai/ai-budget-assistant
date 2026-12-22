@@ -96,6 +96,13 @@ of history is shown "add your first expense".
 the token-valid guard; `clearRestoreCredential()` runs outside it, so an offline sign-out still
 leaves no credential a signed-out device could silently use to sign back in.
 
+**Ending every session drops the user's restore credentials, in the same statement (ABA-1009).** A
+restore credential mints a full session with no password, so it must not outlive a password reset, an
+e-mail change or "sign out of all other devices". `REVOKE_SESSIONS` in `users.service.ts` pairs the
+`tokenVersion` bump with the delete; never bump `tokenVersion` without it. The server cannot tell which
+credential belongs to the calling device, so that one goes too, and the app registers it again right
+after the action.
+
 ## Known gaps
 
 - **Verification is production-only.** Nothing in a dev environment can execute the real Credential
@@ -108,5 +115,5 @@ leaves no credential a signed-out device could silently use to sign back in.
 
 ## History
 
-ABA-464 (server) · ABA-465 (Android client). Design:
+ABA-464 (server) · ABA-465 (Android client) · ABA-1009 (revoked with the sessions). Design:
 `docs/superpowers/specs/2026-08-30-restore-credentials-design.md`.

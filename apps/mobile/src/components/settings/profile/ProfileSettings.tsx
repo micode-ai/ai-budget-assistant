@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/stores/authStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { api } from '@/services/api';
+import { registerRestoreCredential } from '@/features/auth/restoreCredential';
 import { SettingsScreenKeyboardScroll } from '../SettingsScreenKeyboardScroll';
 import { useSettingsPane } from '../SettingsPaneContext';
 import { ChangeEmailDialog } from './ChangeEmailDialog';
@@ -143,6 +144,9 @@ export function ProfileSettings() {
     try {
       const result = await api.logoutAll();
       setTokens(result.accessToken, result.refreshToken);
+      // The server dropped every restore credential with the old sessions, this device's included.
+      const userId = useAuthStore.getState().user?.id;
+      if (userId) void registerRestoreCredential(userId);
       showAlert(t('settings.signOutEverywhere.successTitle'), t('settings.signOutEverywhere.successMessage'));
     } catch (e) {
       showAlert(t('common.error'), e instanceof Error ? e.message : t('errors.unknown'));
