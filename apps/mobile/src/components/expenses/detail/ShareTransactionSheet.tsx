@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Modal, Platform, Pressable, Share, Switch, Text, View } from 'react-native';
+import { Modal, Platform, Pressable, ScrollView, Share, Switch, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Clipboard from 'expo-clipboard';
 import { useTranslation } from 'react-i18next';
 import type { Expense } from '@budget/shared-types';
 import { useStyles, useTheme, type Theme } from '@/theme';
 import { Button } from '@/components/shared/Button';
 import { showAlert } from '@/utils/alert';
+import { displayCategoryName } from '@/utils/categoryDisplayName';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useCategoryStore } from '@/stores/categoryStore';
 import {
@@ -25,6 +27,7 @@ export function ShareTransactionSheet({ visible, expense, onClose }: Props) {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
+  const insets = useSafeAreaInsets();
   const [opts, setOpts] = useState<TransactionShareOptions>(DEFAULT_SHARE_OPTIONS);
   const items = useExpenseStore((s) => s.expenseItems[expense.id]);
   const loadExpenseItems = useExpenseStore((s) => s.loadExpenseItems);
@@ -34,7 +37,8 @@ export function ShareTransactionSheet({ visible, expense, onClose }: Props) {
   const categories = useCategoryStore((s) => s.categories);
 
   const text = useMemo(() => {
-    const cat = categories.find((c) => c.id === expense.categoryId)?.name ?? expense.category?.name;
+    const category = categories.find((c) => c.id === expense.categoryId) ?? expense.category;
+    const cat = displayCategoryName(category, i18n.language) || undefined;
     return buildTransactionShareText(
       {
         merchant: expense.merchant,
@@ -91,20 +95,23 @@ export function ShareTransactionSheet({ visible, expense, onClose }: Props) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable style={styles.overlay} onPress={onClose}>
-        <Pressable style={styles.sheet}>
+        <Pressable style={[styles.sheet, { paddingBottom: theme.spacing[6] + insets.bottom }]}>
           <Text style={styles.title}>{t('shareTx.title')}</Text>
-          <Text style={styles.preview} selectable>{text}</Text>
-          {toggles.map((row) => (
-            <View key={row.key} style={styles.row}>
-              <Text style={styles.rowLabel}>{row.label}</Text>
-              <Switch
-                value={opts[row.key]}
-                onValueChange={(v) => setOpts((o) => ({ ...o, [row.key]: v }))}
-                trackColor={{ true: theme.colors.primary }}
-              />
-            </View>
-          ))}
-          <Text style={styles.hint}>{t('shareTx.privacyHint')}</Text>
+          {/* A long receipt must not push the switches and the button off the screen. */}
+          <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+            <Text style={styles.preview} selectable>{text}</Text>
+            {toggles.map((row) => (
+              <View key={row.key} style={styles.row}>
+                <Text style={styles.rowLabel}>{row.label}</Text>
+                <Switch
+                  value={opts[row.key]}
+                  onValueChange={(v) => setOpts((o) => ({ ...o, [row.key]: v }))}
+                  trackColor={{ true: theme.colors.primary }}
+                />
+              </View>
+            ))}
+            <Text style={styles.hint}>{t('shareTx.privacyHint')}</Text>
+          </ScrollView>
           <Button label={t('shareTx.share')} onPress={send} />
         </Pressable>
       </Pressable>
@@ -119,12 +126,14 @@ const createStyles = (theme: Theme) => ({
     borderTopLeftRadius: theme.borderRadius.xl,
     borderTopRightRadius: theme.borderRadius.xl,
     padding: theme.spacing[4],
-    paddingBottom: theme.spacing[6],
     gap: theme.spacing[3],
     maxWidth: 560,
+    maxHeight: '90%' as const,
     width: '100%' as const,
     alignSelf: 'center' as const,
   },
+  scroll: { flexShrink: 1, flexGrow: 0 },
+  scrollContent: { gap: theme.spacing[3] },
   title: { ...theme.textStyles.h3, color: theme.colors.textPrimary },
   preview: {
     ...theme.textStyles.bodySm,
