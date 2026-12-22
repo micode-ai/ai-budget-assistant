@@ -2,6 +2,7 @@ import { Injectable, Logger, NotFoundException, BadRequestException, ConflictExc
 import { randomUUID } from 'crypto';
 import { PrismaClient } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
+import { runExternalRefLookup } from '../../common/privacy/privacy-context';
 import { CacheService } from '../../common/cache/cache.service';
 import { AnomalyService } from '../anomaly/anomaly.service';
 import { MergeExpensesDto, MoveExpenseDto } from './dto';
@@ -228,10 +229,13 @@ export class ExpenseCrossAccountService {
     // still occupies in the target.
     let dropExternalRef = false;
     if (expense.externalRef) {
-      const sameCharge = await this.prisma.expense.findFirst({
-        where: { accountId: targetAccountId, externalRef: expense.externalRef, id: { not: expense.id } },
-        select: { id: true, isDeleted: true },
-      });
+      const { externalRef } = expense;
+      const sameCharge = await runExternalRefLookup(() =>
+        this.prisma.expense.findFirst({
+          where: { accountId: targetAccountId, externalRef, id: { not: expense.id } },
+          select: { id: true, isDeleted: true },
+        }),
+      );
       if (sameCharge?.isDeleted) dropExternalRef = true;
       else if (sameCharge) {
         throw new ConflictException({

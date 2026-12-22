@@ -1,3 +1,4 @@
+import { currentViewerId, privacyStorage } from '../../common/privacy/privacy-context';
 import { MerchantCapsService, merchantKey, monthPeriod, reachedThreshold } from './merchant-caps.service';
 
 describe('merchant cap helpers', () => {
@@ -45,6 +46,18 @@ describe('MerchantCapsService.checkAccount', () => {
     expect(where.currencyCode).toBe('PLN');
     expect(where.refundOfExpense.isDeleted).toBe(false);
     expect(where.refundOfExpense.merchant).toEqual({ equals: 'wolt', mode: 'insensitive' });
+  });
+
+  it('measures spend as the member who gets the push, not as the author', async () => {
+    const { svc, prisma } = make(base, 85);
+    let viewer: string | undefined;
+    prisma.expense.aggregate.mockImplementation(async () => {
+      viewer = currentViewerId();
+      return { _sum: { amount: 85 } };
+    });
+    await privacyStorage.run({ viewerId: 'author', actorId: 'author' }, () => svc.checkAccount('a1', 'PLN', today));
+    expect(viewer).toBe('u1');
+    expect(prisma.income.aggregate.mock.calls[0][0].where.refundOfExpense.OR).toContainEqual({ userId: 'u1' });
   });
 
   it('pushes once at 80%', async () => {

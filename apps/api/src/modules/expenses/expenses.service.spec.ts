@@ -1,3 +1,4 @@
+import { privacyStorage } from '../../common/privacy/privacy-context';
 import { ExpensesService } from './expenses.service';
 
 /**
@@ -956,6 +957,19 @@ describe('child-row edits touch the parent expense updatedAt', () => {
       service.setSplits('acc-1', 'server-pk-1', [{ categoryId: 'foreign-cat', amount: 10, percentage: 100 }]),
     ).rejects.toThrow('Unknown category');
     expect(resolve).toHaveBeenCalledWith('foreign-cat', 'acc-1');
+    expect(prisma.$transaction).not.toHaveBeenCalled();
+  });
+
+  it('refuses to split another member\'s private expense (ABA-1003)', async () => {
+    const { service, prisma } = withTouch();
+    prisma.expense.findFirst = jest.fn().mockResolvedValue({ id: 'server-pk-1', isPrivate: true, userId: 'author' });
+    prisma.$transaction = jest.fn();
+    await privacyStorage.run({ viewerId: 'partner', actorId: 'partner' }, async () => {
+      await expect(
+        service.setSplits('acc-1', 'server-pk-1', [{ categoryId: 'c1', amount: 10, percentage: 100 }]),
+      ).rejects.toThrow('private');
+      await expect(service.removeSplits('acc-1', 'server-pk-1')).rejects.toThrow('private');
+    });
     expect(prisma.$transaction).not.toHaveBeenCalled();
   });
 

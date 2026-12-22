@@ -31,6 +31,14 @@ are summed there; the app masks it. There is no account-owner override.
   private expense. The middleware cannot redact a copy.
 - A backup or export leaves out other members' private rows (`visibleExpenseWhere`): a redacted row
   in a file would overwrite the real one on restore.
+- **A push to another member is computed as that member** (`runAsViewer`). Merchant caps summed the
+  author's private purchase and sent the merchant and amount to the cap's owner.
+- **A duplicate check on `externalRef` runs in `runExternalRefLookup`.** The ref is unique per account,
+  so a hidden holder would otherwise fail the insert and roll back the whole import.
+- **A bulk write is narrowed only by keys that reveal something.** Filtering on `encryptedPayload` does
+  not, and narrowing by it left other members' private rows in a merged, deleted category.
+- **The middleware does not narrow a filter through a relation** (`refundOfExpense: { merchant }`): add
+  `viewerExpenseWhere()` there.
 - SQLite `is_private` is nullable so a row that never learned the flag is not re-pushed as `false`.
 
 ## Known gaps

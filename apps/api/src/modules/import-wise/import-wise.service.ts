@@ -3,6 +3,7 @@ import { GroupBudgetMirrorService } from '../groups/group-budget-mirror.service'
 import { randomUUID } from 'crypto';
 import * as Papa from 'papaparse';
 import { PrismaService } from '../../database/prisma.service';
+import { runExternalRefLookup } from '../../common/privacy/privacy-context';
 import { ImportBatchesService } from '../import-batches/import-batches.service';
 import { AnomalyService } from '../anomaly/anomaly.service';
 import { MerchantRulesService } from '../merchant-rules/merchant-rules.service';
@@ -228,10 +229,12 @@ export class ImportWiseService {
     const allRefs = allRows.map((r) => r.externalRef);
 
     const [existingExpenses, existingIncomes, existingExchanges] = await Promise.all([
-      this.prisma.expense.findMany({
-        where: { accountId, externalRef: { in: allRefs } },
-        select: { externalRef: true },
-      }),
+      runExternalRefLookup(() =>
+        this.prisma.expense.findMany({
+          where: { accountId, externalRef: { in: allRefs } },
+          select: { externalRef: true },
+        }),
+      ),
       this.prisma.income.findMany({
         where: { accountId, externalRef: { in: allRefs } },
         select: { externalRef: true },

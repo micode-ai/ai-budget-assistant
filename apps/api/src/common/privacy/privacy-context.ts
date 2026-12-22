@@ -12,6 +12,8 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 export interface PrivacyStore {
   viewerId?: string;
   actorId?: string;
+  /** See `runExternalRefLookup`. */
+  refLookup?: boolean;
 }
 
 export const privacyStorage = new AsyncLocalStorage<PrivacyStore>();
@@ -26,6 +28,26 @@ export const currentActorId = () => privacyStorage.getStore()?.actorId;
 export function runRedacted<T>(fn: () => Promise<T>): Promise<T> {
   // `await` inside the store: a PrismaPromise is lazy and would otherwise execute outside it.
   return privacyStorage.run({ actorId: currentActorId() }, async () => await fn());
+}
+
+/** Runs `fn` as `viewerId` would see it, e.g. to compute what a push to that member says. */
+export function runAsViewer<T>(viewerId: string, fn: () => Promise<T>): Promise<T> {
+  return privacyStorage.run({ viewerId, actorId: currentActorId() }, async () => await fn());
+}
+
+/**
+ * Lets a duplicate check find an `externalRef` held by another member's private expense. The key is
+ * unique per account, so a hidden holder would otherwise surface as a failed insert that rolls back
+ * the whole import. Only the ref itself is exposed; every other detail stays redacted.
+ */
+export function runExternalRefLookup<T>(fn: () => Promise<T>): Promise<T> {
+  return privacyStorage.run({ ...privacyStorage.getStore(), refLookup: true }, async () => await fn());
+}
+
+/** For a `where` on an expense RELATION, which the middleware does not narrow. */
+export function viewerExpenseWhere() {
+  const viewer = currentViewerId();
+  return viewer ? { OR: [{ isPrivate: false }, { userId: viewer }] } : { isPrivate: false };
 }
 
 /** For a `where`: rows the current actor may take away with them (exports, backups). */

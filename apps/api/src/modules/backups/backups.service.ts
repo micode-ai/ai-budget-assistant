@@ -1,4 +1,4 @@
-import { visibleExpenseWhere } from '../../common/privacy/privacy-context';
+import { visibleExpenseWhere, runExternalRefLookup } from '../../common/privacy/privacy-context';
 import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 import { Injectable, NotFoundException, BadRequestException, Logger } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
@@ -671,7 +671,9 @@ export class BackupsService {
   private async freeExternalRef(tx: Prisma.TransactionClient, kind: 'expense' | 'income', accountId: string, externalRef: string | null | undefined, clientId: string) {
     if (!externalRef) return null;
     const where = { accountId, externalRef, NOT: { clientId } };
-    const taken = kind === 'expense' ? await tx.expense.findFirst({ where, select: { id: true } }) : await tx.income.findFirst({ where, select: { id: true } });
+    const taken = kind === 'expense'
+      ? await runExternalRefLookup(() => tx.expense.findFirst({ where, select: { id: true } }))
+      : await tx.income.findFirst({ where, select: { id: true } });
     return taken ? null : externalRef;
   }
 

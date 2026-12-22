@@ -1426,9 +1426,10 @@ export class ExpensesService {
   ) {
     const expense = await this.prisma.expense.findFirst({
       where: { id: expenseId, accountId, isDeleted: false },
-      select: { id: true },
+      select: { id: true, isPrivate: true, userId: true },
     });
     if (!expense) throw new NotFoundException('Expense not found');
+    assertNotOthersPrivate(expense);
 
     // Every split's category resolved inside THIS account (server id, clientId or name). The
     // raw id was written as-is once, so another account's category could be attached and its
@@ -1481,9 +1482,10 @@ export class ExpensesService {
   async removeSplits(accountId: string, expenseId: string) {
     const expense = await this.prisma.expense.findFirst({
       where: { id: expenseId, accountId, isDeleted: false },
-      select: { id: true },
+      select: { id: true, isPrivate: true, userId: true },
     });
     if (!expense) throw new NotFoundException('Expense not found');
+    assertNotOthersPrivate(expense);
 
     await this.prisma.$transaction(async (tx: PrismaClient) => {
       await tx.expenseCategorySplit.updateMany({

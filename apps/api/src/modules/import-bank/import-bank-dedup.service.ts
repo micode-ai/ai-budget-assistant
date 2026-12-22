@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { computeBalanceChecks, type StatementBalance } from './utils/statement-balance-check';
 import { PrismaService } from '../../database/prisma.service';
+import { currentViewerId, runExternalRefLookup } from '../../common/privacy/privacy-context';
 import { expensePayee, DUP_DAY_MS } from '../anomaly/anomaly-helpers.util';
 import { normalizeMerchantPL } from './merchants/merchants-pl';
 import { pairFxRows } from './utils/fx-pairing';
@@ -31,6 +32,10 @@ export function isConfirmable(e: {
  * pre-commit duplicate-removal pass that keeps the commit transaction from
  * ever hitting the `(account_id, external_ref)` unique constraint (ABA-313).
  */
+/** Another member's private expense absorbs its statement line but is never offered for ticking. */
+const isOthersPrivate = (e: { isPrivate?: boolean; userId?: string }) =>
+  !!e.isPrivate && e.userId !== currentViewerId();
+
 @Injectable()
 export class ImportBankDedupService {
   constructor(private readonly prisma: PrismaService) {}
@@ -55,13 +60,15 @@ export class ImportBankDedupService {
 
     const refs = paired.map((r) => r.externalRef);
     const [exExp, exInc, exFx] = await Promise.all([
-      this.prisma.expense.findMany({
-        where: { accountId, externalRef: { in: refs } },
-        select: {
-          externalRef: true, id: true, isDeleted: true, isPlanned: true, isCleared: true,
-          paymentMethod: true,
-        },
-      }),
+      runExternalRefLookup(() =>
+        this.prisma.expense.findMany({
+          where: { accountId, externalRef: { in: refs } },
+          select: {
+            externalRef: true, id: true, isDeleted: true, isPlanned: true, isCleared: true,
+            paymentMethod: true, isPrivate: true, userId: true,
+          },
+        }),
+      ),
       this.prisma.income.findMany({
         where: { accountId, externalRef: { in: refs } },
         select: { externalRef: true },
@@ -85,7 +92,7 @@ export class ImportBankDedupService {
       if (!seen.has(r.externalRef)) continue;
       r.alreadyImported = true;
       const own = r.kind === 'expense' ? byRef.get(r.externalRef) : undefined;
-      if (own && isConfirmable(own)) r.matchedExpenseId = own.id;
+      if (own && !isOthersPrivate(own) && isConfirmable(own)) r.matchedExpenseId = own.id;
     }
 
     // Content-based dedup: flag rows that match an EXISTING transaction
@@ -155,7 +162,7 @@ export class ImportBankDedupService {
         where: { accountId, isDeleted: false, date: dateFilter },
         select: {
           id: true, date: true, amount: true, currencyCode: true, isPlanned: true,
-          isCleared: true, paymentMethod: true,
+          isCleared: true, paymentMethod: true, isPrivate: true, userId: true,
         },
       }),
       this.prisma.income.findMany({
@@ -182,7 +189,7 @@ export class ImportBankDedupService {
     for (const e of exps) {
       add(keyOf(toIso(e.date), cents(e.amount as unknown as number, -1), e.currencyCode), {
         id: e.id,
-        rank: e.isCleared ? 0 : isConfirmable(e) ? 1 : 2,
+        rank: e.isCleared ? 0 : isConfirmable(e) && !isOthersPrivate(e) ? 1 : 2,
       });
     }
     for (const i of incs) {
@@ -275,7 +282,9 @@ export class ImportBankDedupService {
     const existing = new Set<string>();
     if (refs.length) {
       const [exExp, exInc, exFx] = await Promise.all([
-        this.prisma.expense.findMany({ where: { accountId, externalRef: { in: refs } }, select: { externalRef: true } }),
+        runExternalRefLookup(() =>
+          this.prisma.expense.findMany({ where: { accountId, externalRef: { in: refs } }, select: { externalRef: true } }),
+        ),
         this.prisma.income.findMany({ where: { accountId, externalRef: { in: refs } }, select: { externalRef: true } }),
         this.prisma.currencyExchange.findMany({ where: { accountId, externalRef: { in: refs } }, select: { externalRef: true } }),
       ]);

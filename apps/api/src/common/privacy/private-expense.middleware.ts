@@ -1,5 +1,5 @@
 import { Prisma } from '@prisma/client';
-import { currentActorId, currentViewerId } from './privacy-context';
+import { currentActorId, currentViewerId, privacyStorage } from './privacy-context';
 
 /**
  * The one server-side redaction point for private expenses. Every Prisma query passes through it,
@@ -31,6 +31,18 @@ const PROBE_KEYS = new Set<string>([
   'description', ...NULLED_FIELDS, ...EMPTIED_RELATIONS,
 ]);
 
+/**
+ * For bulk WRITES a sealed-payload filter reveals nothing (private is not offered on encrypted
+ * accounts), and narrowing by it left other members' private rows behind in a category merge.
+ */
+const WRITE_PROBE_KEYS = new Set([...PROBE_KEYS].filter((k) => k !== 'encryptedPayload'));
+
+/** `runExternalRefLookup`: a duplicate check may match on the ref. */
+const REF_LOOKUP_PROBE_KEYS = new Set([...PROBE_KEYS].filter((k) => k !== 'externalRef'));
+
+/** A write of only these (see `touchExpenses`) changes nothing the author owns. */
+const TOUCH_KEYS = new Set(['syncVersion', 'updatedAt']);
+
 /** Child models whose rows ARE the details; filtered through their `expense` relation. */
 const DETAIL_MODELS = new Set(['ExpenseItem', 'ExpenseTag', 'ExpenseDocument', 'ExpenseReceiptPart']);
 
@@ -61,13 +73,13 @@ function visibleFilter(viewerId: string | undefined): Obj {
   return viewerId ? { OR: [{ isPrivate: false }, { userId: viewerId }] } : { isPrivate: false };
 }
 
-function mentionsProbeKey(node: unknown): boolean {
-  if (Array.isArray(node)) return node.some(mentionsProbeKey);
+function mentionsProbeKey(node: unknown, keys: Set<string>): boolean {
+  if (Array.isArray(node)) return node.some((n) => mentionsProbeKey(n, keys));
   if (!isObj(node)) return false;
   // A relation filter on another model (`project: { description }`) is not about the expense, but
   // over-filtering there only hides private rows from a search, which is the safe direction.
   return Object.entries(node).some(
-    ([k, v]) => v !== undefined && (PROBE_KEYS.has(k) || mentionsProbeKey(v)),
+    ([k, v]) => v !== undefined && (keys.has(k) || mentionsProbeKey(v, keys)),
   );
 }
 
@@ -115,8 +127,10 @@ function planSelection(model: string, args: Obj): { args: Obj; plan: Plan } {
   return { args: next, plan };
 }
 
-function redactRow(row: Obj): void {
-  for (const key of NULLED_FIELDS) if (key in row) row[key] = null;
+function redactRow(row: Obj, keepRef: boolean): void {
+  for (const key of NULLED_FIELDS) {
+    if (key in row && !(keepRef && key === 'externalRef')) row[key] = null;
+  }
   if ('description' in row) row.description = PRIVATE_EXPENSE_LABEL;
   for (const key of EMPTIED_RELATIONS) if (Array.isArray(row[key])) row[key] = [];
   if (Array.isArray(row.categorySplits)) {
@@ -129,17 +143,23 @@ function redactRow(row: Obj): void {
   if (Array.isArray(row.projectExpenses)) row.projectExpenses = [];
 }
 
-function redactResult(model: string, result: unknown, plan: Plan, viewerId: string | undefined): void {
+function redactResult(
+  model: string,
+  result: unknown,
+  plan: Plan,
+  viewerId: string | undefined,
+  keepRef: boolean,
+): void {
   if (Array.isArray(result)) {
-    for (const row of result) redactResult(model, row, plan, viewerId);
+    for (const row of result) redactResult(model, row, plan, viewerId, keepRef);
     return;
   }
   if (!isObj(result)) return;
   for (const [field, child] of Object.entries(plan.children)) {
-    redactResult(relations.get(model)!.get(field)!, result[field], child, viewerId);
+    redactResult(relations.get(model)!.get(field)!, result[field], child, viewerId, keepRef);
   }
   if (model === 'Expense') {
-    if (result.isPrivate === true && result.userId !== viewerId) redactRow(result);
+    if (result.isPrivate === true && result.userId !== viewerId) redactRow(result, keepRef);
     for (const key of plan.added) delete result[key];
   }
 }
@@ -151,6 +171,8 @@ export function privateExpenseMiddleware(): Prisma.Middleware {
 
     const viewerId = currentViewerId();
     const actorId = currentActorId();
+    const refLookup = privacyStorage.getStore()?.refLookup === true;
+    const readKeys = refLookup ? REF_LOOKUP_PROBE_KEYS : PROBE_KEYS;
     const reading = READ_ACTIONS.has(params.action);
     let args: Obj = params.args ?? {};
 
@@ -165,7 +187,8 @@ export function privateExpenseMiddleware(): Prisma.Middleware {
       if (
         params.action === 'deleteMany' ||
         args.data?.isDeleted !== undefined ||
-        mentionsProbeKey(args.where)
+        (!Object.keys(args.data ?? {}).every((k) => TOUCH_KEYS.has(k)) &&
+          mentionsProbeKey(args.where, WRITE_PROBE_KEYS))
       ) {
         args = { ...args, where: withFilter(args.where, visibleFilter(actorId)) };
       }
@@ -185,9 +208,9 @@ export function privateExpenseMiddleware(): Prisma.Middleware {
       if (model === 'Expense') {
         const grouped = ([] as string[]).concat(args.by ?? [], args.distinct ?? []);
         if (
-          mentionsProbeKey(args.where) ||
-          mentionsProbeKey(args.orderBy) ||
-          grouped.some((k) => PROBE_KEYS.has(k))
+          mentionsProbeKey(args.where, readKeys) ||
+          mentionsProbeKey(args.orderBy, readKeys) ||
+          grouped.some((k) => readKeys.has(k))
         ) {
           args = { ...args, where: withFilter(args.where, visibleFilter(viewerId)) };
         }
@@ -203,7 +226,7 @@ export function privateExpenseMiddleware(): Prisma.Middleware {
 
     const planned = planSelection(model, args);
     const result = await next(params.args === undefined ? params : { ...params, args: planned.args });
-    redactResult(model, result, planned.plan, viewerId);
+    redactResult(model, result, planned.plan, viewerId, refLookup);
     return result;
   };
 }

@@ -4,6 +4,7 @@ import { NotificationsService } from '../notifications/notifications.service';
 import * as ni18n from '../notifications/notification-i18n';
 import { UpsertMerchantCapDto } from './dto';
 import { sumRefundsForExpenses } from '../../common/utils/refund-netting';
+import { runAsViewer, viewerExpenseWhere } from '../../common/privacy/privacy-context';
 
 export const MERCHANT_CAP_THRESHOLDS = [80, 100];
 export const MAX_MERCHANT_CAPS_PER_ACCOUNT = 30;
@@ -62,7 +63,7 @@ export class MerchantCapsService {
     const refunded = await sumRefundsForExpenses(
       this.prisma as any,
       accountId,
-      { merchant: { equals: cap.merchantNormalized, mode: 'insensitive' } },
+      { merchant: { equals: cap.merchantNormalized, mode: 'insensitive' }, ...viewerExpenseWhere() },
       { gte: start, lte: end },
       cap.currencyCode,
     );
@@ -135,7 +136,8 @@ export class MerchantCapsService {
       for (const cap of caps) {
         const amount = Number(cap.amount);
         if (amount <= 0) continue;
-        const spent = await this.spentAtMerchant(accountId, cap, start, end);
+        // As the recipient sees it: the author's private purchase must not reach another member's push.
+        const spent = await runAsViewer(cap.userId, () => this.spentAtMerchant(accountId, cap, start, end));
         const threshold = reachedThreshold((spent / amount) * 100);
         if (threshold === null) continue;
         const already = cap.lastAlertPeriod === period ? (cap.lastAlertThreshold ?? 0) : 0;
