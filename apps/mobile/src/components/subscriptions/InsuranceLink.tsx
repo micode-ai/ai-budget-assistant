@@ -12,7 +12,7 @@ export function InsuranceLink() {
       icon="umbrella-outline"
       variant="secondary"
       onPress={() => router.push('/insurance' as any)}
-      style={{ marginBottom: 12, alignSelf: 'stretch' }}
+      style={{ marginBottom: 12, width: '100%', maxWidth: 480, alignSelf: 'center' }}
     />
   );
 }
