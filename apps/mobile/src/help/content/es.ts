@@ -1864,6 +1864,16 @@ Esta fila solo la ve el Propietario — Editores y Observadores no la ven en abs
 - Consulta las invitaciones que aun no han sido aceptadas
 - **Cancelar invitacion** — revoca una invitacion pendiente
 
+## Gastos privados (regalos y sorpresas)
+
+En una cuenta compartida puedes ocultar a los demás en qué fue un gasto. Activa **Ocultar a los demás** al añadirlo o más tarde en el propio gasto.
+
+Los demás siguen viendo la fecha, la categoría, quién lo añadió y una línea «Gasto privado». No ven descripción, tienda, nota, recibo, ubicación, artículos, etiquetas ni comentarios. El importe cuenta en totales y presupuestos, así que puede deducirse de ellos.
+
+Puedes fijar una **fecha de revelación**: ese día el gasto será visible para todos.
+
+El propietario de la cuenta tampoco puede verlo. Solo tú puedes editar, eliminar o revelar tu gasto privado. No está disponible en cuentas personales, de viaje o cifradas, ni para deudas y gastos recurrentes. El chat de IA y los bots también ocultan los detalles, incluso a ti.
+
 ## Roles y permisos
 
 | Permiso | Propietario | Editor | Observador |

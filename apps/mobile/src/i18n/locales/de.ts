@@ -5379,4 +5379,13 @@ export default {
     saveFilterView: "Diesen Filter als Ansicht behalten",
     saveFilterViewAction: "Ansicht speichern",
   },
+  privateExpense: {
+    title: 'Private Ausgabe',
+    toggle: 'Vor anderen verbergen',
+    hint: 'Andere in diesem Konto sehen nur Datum, Kategorie und wer sie hinzugefügt hat. Der Betrag zählt weiter in Summen und Budgets.',
+    revealSet: 'An einem Datum aufdecken',
+    revealOn: 'Wird am {{date}} sichtbar',
+    revealClear: 'Aufdeckdatum entfernen',
+    hiddenNotice: 'Die Details sieht nur die Person, die die Ausgabe hinzugefügt hat.',
+  },
 } as const;

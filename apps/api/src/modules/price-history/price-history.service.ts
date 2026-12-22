@@ -1,3 +1,4 @@
+import { runRedacted } from '../../common/privacy/privacy-context';
 import { Injectable, Logger } from '@nestjs/common';
 import OpenAI from 'openai';
 import { PrismaService } from '../../database/prisma.service';
@@ -116,7 +117,8 @@ export class PriceHistoryService {
     const cached = await this.cache.get<PriceHistoryResponse>(cacheKey);
     if (cached) return cached;
 
-    const rows = await this.fetchRows(accountId);
+    // Cached per account, so built as if nobody were looking.
+    const rows = await runRedacted(() => this.fetchRows(accountId));
     const currency = this.resolveMajorityCurrency(rows);
     const filtered = rows.filter((r) => r.currency === currency);
     const { inflationIndex, productCount, products } = this.computeInflationIndex(filtered, period);

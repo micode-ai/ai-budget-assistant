@@ -123,6 +123,16 @@ Seul le Proprietaire voit cette ligne — les Editeurs et Observateurs ne la voi
 - Consultez les invitations qui n'ont pas encore ete acceptees
 - **Annuler l'invitation** — revoquer une invitation en attente
 
+## Dépenses privées (cadeaux et surprises)
+
+Dans un compte partagé, vous pouvez cacher aux autres l’objet d’une dépense. Activez **Masquer aux autres** à l’ajout ou plus tard dans la dépense.
+
+Les autres voient toujours la date, la catégorie, qui l’a ajoutée et une ligne « Dépense privée ». Ils ne voient ni description, magasin, note, reçu, lieu, articles, étiquettes ni commentaires. Le montant compte dans les totaux et les budgets et peut donc en être déduit.
+
+Vous pouvez définir une **date de révélation** : ce jour-là, la dépense devient visible pour tous.
+
+Le propriétaire du compte n’y a pas accès non plus. Vous seul pouvez modifier, supprimer ou révéler votre dépense privée. Indisponible dans les comptes personnels, de voyage ou chiffrés, ni pour les dettes et les dépenses récurrentes. Le chat IA et les bots masquent aussi les détails, même à vous.
+
 ## Roles et permissions
 
 | Permission | Proprietaire | Editeur | Observateur |

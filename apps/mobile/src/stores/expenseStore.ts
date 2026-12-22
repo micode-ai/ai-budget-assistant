@@ -368,6 +368,8 @@ export const useExpenseStore = create<ExpenseState>()(
           tipAmount: newExpense.tipAmount,
           paymentMethod: newExpense.paymentMethod ?? undefined,
           paymentCard: newExpense.paymentCard ?? undefined,
+          isPrivate: newExpense.isPrivate,
+          privateUntil: newExpense.privateUntil,
           currencyCode: newExpense.currencyCode,
           description: encPayload.description ?? newExpense.description,
           notes: encPayload.notes ?? newExpense.notes,

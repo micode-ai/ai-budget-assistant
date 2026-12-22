@@ -1,3 +1,4 @@
+import { runRedacted } from '../../common/privacy/privacy-context';
 import { Injectable } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import { CacheService } from '../../common/cache/cache.service';
@@ -299,7 +300,7 @@ export class PublicAnalyticsService {
     const key = `pa:an:${accountId}:${route}:${q.from}:${q.to}:${type ?? '-'}:${currency}`;
     const hit = await this.cache.get<T>(key);
     if (hit) return hit;
-    const result = await compute(currency);
+    const result = await runRedacted(() => compute(currency));
     await this.cache.set(key, result, CACHE_TTL_SEC);
     return result;
   }

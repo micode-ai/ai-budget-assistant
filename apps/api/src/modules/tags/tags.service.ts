@@ -1,3 +1,4 @@
+import { visibleExpenseWhere } from '../../common/privacy/privacy-context';
 import {
   Injectable,
   NotFoundException,
@@ -47,7 +48,7 @@ export class TagsService {
   /** Resolve an expense by server PK or mobile clientId; null if not found. */
   private async resolveExpensePk(accountId: string, idOrClientId: string): Promise<string | null> {
     const e = await this.prisma.expense.findFirst({
-      where: { accountId, isDeleted: false, OR: [{ id: idOrClientId }, { clientId: idOrClientId }] },
+      where: { accountId, isDeleted: false, OR: [{ id: idOrClientId }, { clientId: idOrClientId }], ...visibleExpenseWhere() },
       select: { id: true },
     });
     return e?.id ?? null;

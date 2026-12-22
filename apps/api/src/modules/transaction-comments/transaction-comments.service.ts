@@ -1,3 +1,4 @@
+import { currentViewerId } from '../../common/privacy/privacy-context';
 import {
   BadRequestException,
   ForbiddenException,
@@ -56,9 +57,12 @@ export class TransactionCommentsService {
     const where = { accountId, OR: [{ id: idOrClientId }, { clientId: idOrClientId }] };
     const row =
       entityType === 'expense'
-        ? await this.prisma.expense.findFirst({ where, select: { id: true, userId: true } })
+        ? await this.prisma.expense.findFirst({ where, select: { id: true, userId: true, isPrivate: true } })
         : await this.prisma.income.findFirst({ where, select: { id: true, userId: true } });
-    if (!row) throw new NotFoundException('Transaction not found');
+    // No comment thread on somebody else's private expense: to them it is not there.
+    if (!row || ('isPrivate' in row && row.isPrivate && row.userId !== currentViewerId())) {
+      throw new NotFoundException('Transaction not found');
+    }
     return row;
   }
 

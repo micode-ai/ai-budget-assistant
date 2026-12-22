@@ -1,3 +1,4 @@
+import { assertNotOthersPrivate } from './expense-privacy.util';
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import type { ExpenseDocumentMeta } from '@budget/shared-types';
 import { PrismaService } from '../../database/prisma.service';
@@ -16,7 +17,7 @@ export class ExpenseDocumentsService {
   private async resolveExpense(accountId: string, id: string) {
     const e = await this.prisma.expense.findFirst({
       where: { accountId, isDeleted: false, OR: [{ id }, { clientId: id }] },
-      select: { id: true, encryptedPayload: true },
+      select: { id: true, encryptedPayload: true, isPrivate: true, userId: true },
     });
     if (!e) throw new NotFoundException('Expense not found');
     return e;
@@ -35,6 +36,7 @@ export class ExpenseDocumentsService {
   async add(accountId: string, expenseId: string, body: { name?: unknown; mimeType?: unknown; dataBase64?: unknown }) {
     const doc = decodeExpenseDocument(body);
     const e = await this.resolveExpense(accountId, expenseId);
+    assertNotOthersPrivate(e);
     if (e.encryptedPayload) throw new ConflictException('documents_encrypted');
     const count = await this.prisma.expenseDocument.count({ where: { expenseId: e.id } });
     if (count >= EXPENSE_DOCUMENTS_MAX) throw new ConflictException('documents_limit');
@@ -57,6 +59,7 @@ export class ExpenseDocumentsService {
 
   async remove(accountId: string, expenseId: string, docId: string) {
     const e = await this.resolveExpense(accountId, expenseId);
+    assertNotOthersPrivate(e);
     const res = await this.prisma.expenseDocument.deleteMany({ where: { id: docId, expenseId: e.id } });
     if (res.count === 0) throw new NotFoundException('Document not found');
     return { success: true };

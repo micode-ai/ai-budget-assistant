@@ -1,5 +1,6 @@
 import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
+import { privateExpenseMiddleware } from '../common/privacy/private-expense.middleware';
 
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
@@ -7,6 +8,8 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     super({
       log: process.env.NODE_ENV === 'development' ? ['query', 'info', 'warn', 'error'] : ['error'],
     });
+    // Private expenses are redacted here, for every read path at once. `?.` for spec doubles.
+    this.$use?.(privateExpenseMiddleware());
   }
 
   async onModuleInit() {

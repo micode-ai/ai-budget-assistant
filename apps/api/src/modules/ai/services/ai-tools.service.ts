@@ -1,3 +1,4 @@
+import { runRedacted } from '../../../common/privacy/privacy-context';
 import { Injectable, Logger } from '@nestjs/common';
 import { buildChatCacheKey, getChatCacheVersion } from '../../../common/cache/chat-cache-key';
 import OpenAI from 'openai';
@@ -64,6 +65,18 @@ export class AiToolsService {
   }
 
   async executeAction(
+    actionType: ChatActionType,
+    data: Record<string, unknown>,
+    accountId: string,
+    userId: string,
+    baseCurrency?: string,
+  ): Promise<ChatActionResult> {
+    // The model never sees a private expense: results are cached per account and a
+    // conversation can be shared.
+    return runRedacted(() => this.runAction(actionType, data, accountId, userId, baseCurrency));
+  }
+
+  private async runAction(
     actionType: ChatActionType,
     data: Record<string, unknown>,
     accountId: string,

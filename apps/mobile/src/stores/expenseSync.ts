@@ -1,3 +1,4 @@
+import { isHiddenExpense } from '@/features/expenses/privateExpense';
 /**
  * expenseSync.ts — server pull/merge and pending-sync logic extracted from
  * expenseStore.ts. Functions accept Zustand's (set, get) as params so they
@@ -11,6 +12,7 @@ import { withTransaction } from '@/db/client';
 import {
   loadAllExpenses,
   upsertExpense,
+  scrubHiddenExpense,
   softDeleteExpenseInDb,
   updateExpenseInDb,
   setExpenseServerId,
@@ -94,6 +96,10 @@ const EXPENSES_SYNC_SKIP_WINDOW_MS = 30_000;
  * account guards, and dropping the reference would let a second pull run
  * beside it.
  */
+/** Required lazily: a static import of authStore closes a cycle through the expense store. */
+const currentUserId = (): string | undefined =>
+  require('@/stores/authStore').useAuthStore.getState().user?.id;
+
 export function resetExpenseSyncThrottle(): void {
   _lastExpensesSyncAt = 0;
   _lastExpensesSyncedAccountId = null;
@@ -298,6 +304,8 @@ export async function syncPendingExpenses(
         paymentMethod: expense.paymentMethod ?? undefined,
         paymentCard: expense.paymentCard ?? undefined,
         isCleared: expense.isCleared || undefined,
+        isPrivate: expense.isPrivate,
+        privateUntil: expense.privateUntil,
         isDebt: expense.isDebt || undefined,
         isDebtRepayment: expense.isDebtRepayment || undefined,
         debtContactName: encPayload.debtContactName ?? expense.debtContactName,
@@ -564,6 +572,9 @@ async function _doPullAndMerge(
             ? se.projectExpenses[0].projectId ?? se.projectExpenses[0].project?.id
             : undefined;
         const decrypted = decryptedAll[i];
+        // Somebody else's private row arrives stripped: no falling back to what was stored before.
+        const hidden = !!se.isPrivate && isHiddenExpense(se, currentUserId());
+        const kept = hidden ? undefined : localExpense;
         // The server already sends the category breakdown with the expense.
         // Carrying it here is what makes splits visible on web at all, where
         // SQLite is a no-op and `attachSplits` below can never find anything.
@@ -577,19 +588,19 @@ async function _doPullAndMerge(
           userId: decrypted.userId,
           accountId: decrypted.accountId,
           amount: Number(decrypted.amount),
-          discountAmount: serverDiscount ?? localExpense?.discountAmount,
-          depositAmount: serverDeposit ?? localExpense?.depositAmount,
-          tipAmount: serverTip ?? localExpense?.tipAmount,
+          discountAmount: serverDiscount ?? kept?.discountAmount,
+          depositAmount: serverDeposit ?? kept?.depositAmount,
+          tipAmount: serverTip ?? kept?.tipAmount,
           splits: serverSplits ?? localExpense?.splits,
           currencyCode: decrypted.currencyCode,
           description: decrypted.description ?? undefined,
           notes: decrypted.notes ?? undefined,
-          merchant: decrypted.merchant ?? localExpense?.merchant,
+          merchant: decrypted.merchant ?? kept?.merchant,
           categoryId: serverCategoryId || localExpense?.categoryId,
           date: new Date(decrypted.date),
           time: decrypted.time ?? undefined,
           location: parseServerLocation(decrypted),
-          projectId: serverProjectId || localExpense?.projectId,
+          projectId: serverProjectId || kept?.projectId,
           source: decrypted.source || 'manual',
           isRecurring: decrypted.isRecurring || false,
           recurringId: decrypted.recurringId ?? undefined,
@@ -605,14 +616,16 @@ async function _doPullAndMerge(
             (decrypted as { worthIt?: boolean | null }).worthIt !== undefined
               ? (decrypted as { worthIt?: boolean | null }).worthIt ?? null
               : localExpense?.worthIt ?? null,
+          isPrivate: !!se.isPrivate,
+          privateUntil: se.privateUntil ? String(se.privateUntil).slice(0, 10) : null,
           isCleared:
             (decrypted as { isCleared?: boolean }).isCleared !== undefined
               ? !!(decrypted as { isCleared?: boolean }).isCleared
               : localExpense?.isCleared ?? false,
           paymentMethod:
-            (decrypted as { paymentMethod?: PaymentMethod | null }).paymentMethod ?? localExpense?.paymentMethod ?? undefined,
+            (decrypted as { paymentMethod?: PaymentMethod | null }).paymentMethod ?? kept?.paymentMethod ?? undefined,
           paymentCard:
-            (decrypted as { paymentCard?: string | null }).paymentCard ?? localExpense?.paymentCard ?? undefined,
+            (decrypted as { paymentCard?: string | null }).paymentCard ?? kept?.paymentCard ?? undefined,
           debtContactName: decrypted.debtContactName ?? undefined,
           debtDueDate: decrypted.debtDueDate
             ? new Date(decrypted.debtDueDate)
@@ -641,6 +654,7 @@ async function _doPullAndMerge(
         }
         for (const e of builtExpenses) {
           await upsertExpense(e);
+          if (e.isPrivate && isHiddenExpense(e, currentUserId())) await scrubHiddenExpense(e.id);
         }
         for (let i = 0; i < serverExpenses.length; i++) {
           const se = serverExpenses[i];

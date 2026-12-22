@@ -1,3 +1,4 @@
+import { runRedacted } from '../../common/privacy/privacy-context';
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
@@ -67,7 +68,7 @@ export class WrappedService {
     const cached = await this.cacheService.get<WrappedResponse>(key);
     if (cached) return cached;
 
-    const result = await this.compute(accountId, userId, baseCurrency, year);
+    const result = await runRedacted(() => this.compute(accountId, userId, baseCurrency, year));
     await this.cacheService.set(key, result, CACHE_TTL_SEC);
     return result;
   }
@@ -90,7 +91,8 @@ export class WrappedService {
     const cached = await this.cacheService.get<WrappedResponse>(key);
     if (cached) return cached;
 
-    const result = await this.computeMonthly(accountId, userId, baseCurrency, year, month, anchorDay);
+    // Cached per account, so built as if nobody were looking.
+    const result = await runRedacted(() => this.computeMonthly(accountId, userId, baseCurrency, year, month, anchorDay));
     await this.cacheService.set(key, result, CACHE_TTL_SEC);
     return result;
   }

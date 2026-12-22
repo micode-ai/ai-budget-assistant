@@ -1,3 +1,4 @@
+import { runRedacted } from '../../../common/privacy/privacy-context';
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../database/prisma.service';
 import { CacheService } from '../../../common/cache/cache.service';
@@ -63,6 +64,11 @@ export class UserContextBuilder {
   ) {}
 
   async build(userId: string, accountId?: string): Promise<UserContext> {
+    // Cached per account and fed to the model: built as if nobody were looking.
+    return runRedacted(() => this.buildContext(userId, accountId));
+  }
+
+  private async buildContext(userId: string, accountId?: string): Promise<UserContext> {
     if (accountId) {
       const cached = await this.cache.get<UserContext>(ucKey(accountId));
       if (cached) return cached;

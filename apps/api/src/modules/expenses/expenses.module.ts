@@ -1,3 +1,4 @@
+import { PrivateRevealCron } from './private-reveal.cron';
 import { ReceiptDuplicateService } from './receipt-duplicate.service';
 import { Module } from '@nestjs/common';
 import { ExpensesController } from './expenses.controller';
@@ -30,7 +31,7 @@ import { TransactionRevisionsModule } from '../transaction-revisions/transaction
 @Module({
   imports: [TransactionRevisionsModule, WalletCurrencyModule, BudgetsModule, GamificationModule, AnomalyModule, MerchantRulesModule, FamilyFeedModule, CommunityPriceModule, InflationShieldTrackingModule, ReceiptSplitModule, GroupBudgetMirrorModule],
   controllers: [ExpensesController],
-  providers: [ReceiptDuplicateService, ExpensesService, ExpenseBulkService, ExpenseCrossAccountService, ExpenseCreatedHooksService, ExpenseWorthItService, ExpenseRecurringCron, ReceiptVaultExportService, ExpenseDocumentsService],
+  providers: [ReceiptDuplicateService, ExpensesService, ExpenseBulkService, ExpenseCrossAccountService, ExpenseCreatedHooksService, ExpenseWorthItService, ExpenseRecurringCron, PrivateRevealCron, ReceiptVaultExportService, ExpenseDocumentsService],
   exports: [ExpensesService, ExpenseBulkService, ExpenseCrossAccountService, ReceiptDuplicateService, ExpenseCreatedHooksService],
 })
 export class ExpensesModule {}

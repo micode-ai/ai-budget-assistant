@@ -1,3 +1,4 @@
+import { runRedacted } from '../../common/privacy/privacy-context';
 import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
@@ -37,9 +38,14 @@ export class AnomalyService {
 
   /** Entry point for a single new expense. Never throws. */
   async checkExpense(accountId: string, userId: string, expenseId: string): Promise<void> {
+    // Alerts are stored and shown to members, so they are built as if nobody were looking.
+    return runRedacted(() => this.runExpenseCheck(accountId, userId, expenseId));
+  }
+
+  private async runExpenseCheck(accountId: string, userId: string, expenseId: string): Promise<void> {
     try {
       const expense = await this.prisma.expense.findFirst({
-        where: { id: expenseId, accountId, isDeleted: false },
+        where: { id: expenseId, accountId, isDeleted: false, isPrivate: false },
         select: SPLITS_SELECT,
       });
       if (!expense) return;
@@ -61,10 +67,14 @@ export class AnomalyService {
 
   /** Entry point for import commits. Skips the duplicate detector (preview already dedups). */
   async checkExpenseBatch(accountId: string, userId: string, expenseIds: string[]): Promise<void> {
+    return runRedacted(() => this.runBatchCheck(accountId, userId, expenseIds));
+  }
+
+  private async runBatchCheck(accountId: string, userId: string, expenseIds: string[]): Promise<void> {
     try {
       if (expenseIds.length === 0) return;
       const expenses = await this.prisma.expense.findMany({
-        where: { id: { in: expenseIds }, accountId, isDeleted: false },
+        where: { id: { in: expenseIds }, accountId, isDeleted: false, isPrivate: false },
         select: SPLITS_SELECT,
       });
       for (const expense of expenses) {

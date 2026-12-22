@@ -65,6 +65,11 @@ export class ExpenseCrossAccountService {
       if (!keepRow) throw new NotFoundException(`Expense to keep not found: ${keepId}`);
       if (!mergeRow) throw new NotFoundException(`Expense to merge not found: ${mergeId}`);
 
+      // Folding a private row into a visible one would publish it.
+      if (keepRow.isPrivate || mergeRow.isPrivate) {
+        throw new BadRequestException({ code: 'EXPENSE_PRIVATE', message: 'A private expense cannot be merged' });
+      }
+
       // Extra safety: both must be in this account (the query already scopes by accountId,
       // but be explicit so a crafted mergeId from another account is rejected loudly).
       if (keepRow.accountId !== accountId || mergeRow.accountId !== accountId) {

@@ -157,6 +157,7 @@ describe('CategorizeSuggestionsService.suggest', () => {
     expect(where).toEqual({
       accountId: 'acc',
       categoryId: null,
+      isPrivate: false,
       isDeleted: false,
       isPlanned: false,
       isSplitReceivable: false,

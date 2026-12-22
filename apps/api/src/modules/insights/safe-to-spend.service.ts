@@ -1,3 +1,4 @@
+import { runRedacted } from '../../common/privacy/privacy-context';
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { WalletService } from '../wallet/wallet.service';
@@ -309,7 +310,7 @@ export class SafeToSpendService {
       return cached;
     }
 
-    const result = await this.computeUncached(accountId, baseCurrency);
+    const result = await runRedacted(() => this.computeUncached(accountId, baseCurrency));
     await this.cacheService.set(cacheKey, result, CACHE_TTL_SEC);
     return result;
   }

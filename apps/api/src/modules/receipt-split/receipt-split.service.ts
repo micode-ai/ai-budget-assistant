@@ -166,10 +166,15 @@ export class ReceiptSplitService {
         userId: true,
         paidByUserId: true,
         discountAmount: true,
+        isPrivate: true,
         items: { where: { isDeleted: false }, select: { id: true, totalPrice: true } },
       },
     });
     if (!expense) throw new NotFoundException('Expense not found');
+    // A guest page and its debt rows would show the lines to other people.
+    if (expense.isPrivate) {
+      throw new BadRequestException({ code: 'EXPENSE_PRIVATE', message: 'A private expense cannot be split' });
+    }
     return expense;
   }
 

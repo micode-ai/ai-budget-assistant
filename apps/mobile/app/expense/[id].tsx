@@ -1,3 +1,6 @@
+import { HIDDEN_AMOUNT, isHiddenExpense } from '@/features/expenses/privateExpense';
+import { PrivateExpenseSection } from '@/components/expenses/detail/PrivateExpenseSection';
+import { useAuthStore } from '@/stores/authStore';
 import { useState, useEffect, useRef } from 'react';
 import { ExpenseAmountNotes } from '@/components/expenses/detail/ExpenseAmountNotes';
 import { View, Text, TouchableOpacity, Modal, Pressable, ScrollView } from 'react-native';
@@ -41,7 +44,8 @@ export default function ExpenseDetailScreen() {
   const homeEquivalent = useHomeEquivalent();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const canEdit = useAccountStore((s) => s.canEdit());
+  const canEditAccount = useAccountStore((s) => s.canEdit());
+  const viewerId = useAuthStore((s) => s.user?.id);
   const currentAccount = useAccountStore((s) => s.currentAccount());
   const accountMembersMap = useAccountStore((s) => s.members);
   const loadMembers = useAccountStore((s) => s.loadMembers);
@@ -65,6 +69,9 @@ export default function ExpenseDetailScreen() {
       )
     : null;
 
+  // Somebody else's private expense is read-only and its amount is masked.
+  const hidden = !!expense && isHiddenExpense(expense, viewerId);
+  const canEdit = canEditAccount && !hidden;
   const [isEditing, setIsEditing] = useState(false);
   const [showShare, setShowShare] = useState(false);
   const [showMovePicker, setShowMovePicker] = useState(false);
@@ -205,9 +212,9 @@ export default function ExpenseDetailScreen() {
         {/* Amount Card */}
         <View style={styles.amountCard}>
           <Text style={styles.amountText}>
-            {formatCurrency(expense.amount, expense.currencyCode)}
+            {hidden ? HIDDEN_AMOUNT : formatCurrency(expense.amount, expense.currencyCode)}
           </Text>
-          {homeEquivalent(expense.amount, expense.currencyCode) ? (
+          {!hidden && homeEquivalent(expense.amount, expense.currencyCode) ? (
             <Text style={styles.discountText}>
               {homeEquivalent(expense.amount, expense.currencyCode)} · {t('expenseDetail.homeEquivalentNote')}
             </Text>
@@ -233,6 +240,7 @@ export default function ExpenseDetailScreen() {
 
         {/* Recurring Series Banner */}
         <RecurringSeriesBanner expense={expense} canEdit={canEdit} />
+        <PrivateExpenseSection expense={expense} canEdit={canEdit} />
 
         {/* Planned Purchase Banner */}
         {expense.isPlanned ? (
@@ -286,7 +294,7 @@ export default function ExpenseDetailScreen() {
         />
 
         {/* Comment thread (shared/trip accounts that are not encrypted, ABA-917) */}
-        <TransactionCommentsRow entityType="expense" item={expense} autoOpen={openComments === '1'} />
+        {!hidden && <TransactionCommentsRow entityType="expense" item={expense} autoOpen={openComments === '1'} />}
 
         {/* Receipt Items — OCR expenses carry them from the scan; any expense
             can gain them by attaching a receipt and running "Extract items". */}
@@ -346,7 +354,7 @@ export default function ExpenseDetailScreen() {
                   <Ionicons name="repeat" size={22} color={theme.colors.primary} />
                 </TouchableOpacity>
               )}
-              {!expense.encryptedPayload && (
+              {!hidden && !expense.encryptedPayload && (
                 <TouchableOpacity
                   style={styles.copyButton}
                   onPress={() => setShowShare(true)}

@@ -5374,4 +5374,13 @@ export default {
     saveFilterView: "Guardar este filtro como vista",
     saveFilterViewAction: "Guardar vista",
   },
+  privateExpense: {
+    title: 'Despesa privada',
+    toggle: 'Ocultar aos outros',
+    hint: 'Os outros nesta conta veem apenas a data, a categoria e quem a adicionou. O valor continua a contar nos totais e orçamentos.',
+    revealSet: 'Revelar numa data',
+    revealOn: 'Revela-se a {{date}}',
+    revealClear: 'Remover data de revelação',
+    hiddenNotice: 'Só quem adicionou esta despesa pode ver os detalhes.',
+  },
 } as const;

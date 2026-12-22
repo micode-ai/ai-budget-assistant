@@ -1,3 +1,5 @@
+import { HIDDEN_AMOUNT, isHiddenExpense } from '@/features/expenses/privateExpense';
+import { useAuthStore } from '@/stores/authStore';
 import React from 'react';
 import { View, Text, TouchableOpacity, Image, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
@@ -30,6 +32,7 @@ export function ExpenseListItem({ item, isMultiSelect, isSelected, onToggleSelec
   const canEdit = useAccountStore((s) => s.canEdit)();
   const updateExpense = useExpenseStore((s) => s.updateExpense);
   const cleared = !!item.isCleared;
+  const hidden = isHiddenExpense(item, useAuthStore((s) => s.user?.id));
   const homeEquivalentLine = useHomeEquivalent()(item.amount, item.currencyCode);
 
   return (
@@ -46,7 +49,7 @@ export function ExpenseListItem({ item, isMultiSelect, isSelected, onToggleSelec
           router.push(`/expense/${item.id}`);
         }
       }}
-      onLongPress={() => onLongPress(item)}
+      onLongPress={hidden ? undefined : () => onLongPress(item)}
       delayLongPress={400}
       activeOpacity={0.7}
     >
@@ -83,7 +86,7 @@ export function ExpenseListItem({ item, isMultiSelect, isSelected, onToggleSelec
       <View style={styles.details}>
         <View style={styles.descriptionRow}>
           <Text style={[styles.description, styles.descriptionText, { color: theme.colors.textPrimary }]} numberOfLines={1}>
-            {item.description || 'Expense'}
+            {hidden ? t('privateExpense.title') : item.description || 'Expense'}
           </Text>
           {item.isRecurring ? (
             <Ionicons
@@ -126,15 +129,15 @@ export function ExpenseListItem({ item, isMultiSelect, isSelected, onToggleSelec
         )}
         <View style={styles.amountColumn}>
           <Text style={[styles.amount, { color: theme.colors.danger }]}>
-            -{formatCurrency(item.amount, item.currencyCode)}
+            {hidden ? HIDDEN_AMOUNT : `-${formatCurrency(item.amount, item.currencyCode)}`}
           </Text>
-          {homeEquivalentLine ? (
+          {homeEquivalentLine && !hidden ? (
             <Text style={[styles.homeEquivalent, { color: theme.colors.textTertiary }]} numberOfLines={1}>
               {homeEquivalentLine}
             </Text>
           ) : null}
         </View>
-        {!isMultiSelect && !item.isPlanned && (
+        {!isMultiSelect && !item.isPlanned && !hidden && (
           <TouchableOpacity
             accessibilityRole="checkbox"
             accessibilityState={{ checked: cleared, disabled: !canEdit }}

@@ -72,6 +72,14 @@ export async function loadUserRecords(prisma: PrismaService, userId: string, own
   const mineOrOwned = { OR: [inOwned, { userId }] };
   const viaExpense = { OR: [inOwned, { expense: { userId } }], expense: { isDeleted: false } };
 
+  // Comments written before an expense was made private still quote it.
+  const hiddenExpenseIds = (
+    (await prisma.expense.findMany({
+      where: { isPrivate: true, userId: { not: userId } },
+      select: { id: true },
+    })) ?? []
+  ).map((e) => e.id);
+
   const sections = {
     chatConversations: () =>
       prisma.chatConversation.findMany({
@@ -130,7 +138,9 @@ export async function loadUserRecords(prisma: PrismaService, userId: string, own
         include: { votes: { where: { userId } } },
       }),
     transactionComments: () =>
-      prisma.transactionComment.findMany({ where: { OR: [inOwned, { authorUserId: userId }] } }),
+      prisma.transactionComment.findMany({
+        where: { OR: [inOwned, { authorUserId: userId }], NOT: { entityId: { in: hiddenExpenseIds } } },
+      }),
     tripSettleUps: () => prisma.settleUpTransaction.findMany({ where: { OR: [{ fromUserId: userId }, { toUserId: userId }] } }),
     groupMemberships: () =>
       prisma.expenseGroupMember.findMany({

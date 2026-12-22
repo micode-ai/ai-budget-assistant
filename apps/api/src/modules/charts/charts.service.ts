@@ -1,3 +1,4 @@
+import { runRedacted } from '../../common/privacy/privacy-context';
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { CacheService } from '../../common/cache/cache.service';
@@ -172,15 +173,17 @@ export class ChartsService {
       return { ok: false, refusal: 'rate_limited' };
     }
 
-    const loaded = await this.chartData.load({
-      accountId,
-      userId,
-      currency,
-      lang,
-      timezone: user.timezone,
-      encryptionTier: account.encryptionTier,
-      req,
-    });
+    const loaded = await runRedacted(() =>
+      this.chartData.load({
+        accountId,
+        userId,
+        currency,
+        lang,
+        timezone: user.timezone,
+        encryptionTier: account.encryptionTier,
+        req,
+      }),
+    );
     if ('refusal' in loaded) return { ok: false, refusal: loaded.refusal };
 
     const svg = buildChartSvg(loaded.data, {

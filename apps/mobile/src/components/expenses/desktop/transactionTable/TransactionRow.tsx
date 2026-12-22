@@ -1,3 +1,5 @@
+import { HIDDEN_AMOUNT, isHiddenExpense } from '@/features/expenses/privateExpense';
+import { useAuthStore } from '@/stores/authStore';
 import { View, Text, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -57,7 +59,11 @@ export function TransactionRow({
 
   const id = rowId(row);
   const isIncome = row.kind === 'income';
-  const description = rowDescription(row) || t(isIncome ? 'nav.income' : 'dashboard.expense');
+  const userId = useAuthStore((s) => s.user?.id);
+  const hidden = row.kind === 'expense' && isHiddenExpense(row.expense, userId);
+  const description = hidden
+    ? t('privateExpense.title')
+    : rowDescription(row) || t(isIncome ? 'nav.income' : 'dashboard.expense');
   const merchant = row.kind === 'expense' ? row.expense.merchant : undefined;
   const categoryId = rowCategoryId(row);
   const category = categoryId ? categoryById.get(categoryId) : undefined;
@@ -105,7 +111,7 @@ export function TransactionRow({
         selected && styles.rowSelected,
         keyboardFocused && styles.rowKeyboardFocused,
       ]}
-      {...(canEdit ? ({ onContextMenu: handleRowContextMenu } as object) : {})}
+      {...(canEdit && !hidden ? ({ onContextMenu: handleRowContextMenu } as object) : {})}
     >
       {canEdit && (
         <View style={[styles.cellCheckbox, styles.alignCenter]}>
@@ -193,9 +199,9 @@ export function TransactionRow({
           ]}
         >
           {isIncome ? '+' : '-'}
-          {formatCurrency(amount, currencyCode)}
+          {hidden ? HIDDEN_AMOUNT : formatCurrency(amount, currencyCode)}
         </Text>
-        {homeEquivalent(amount, currencyCode) ? (
+        {!hidden && homeEquivalent(amount, currencyCode) ? (
           <Text style={styles.homeEquivalentText} numberOfLines={1}>
             {homeEquivalent(amount, currencyCode)}
           </Text>
@@ -203,14 +209,14 @@ export function TransactionRow({
       </View>
       {canEdit && (
         <View style={[styles.cellMenu, styles.alignCenter]}>
-          <RowMenuButton
+          {!hidden && <RowMenuButton
             visible={revealed}
             onPress={handleMenuButtonPress}
             onFocus={() => onControlFocus(id)}
             onBlur={() => onControlBlur(id)}
             theme={theme}
             accessibilityLabel={t('expensesDesktop.rowActions')}
-          />
+          />}
         </View>
       )}
     </Pressable>

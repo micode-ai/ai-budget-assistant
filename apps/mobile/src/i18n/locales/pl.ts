@@ -5413,4 +5413,13 @@ export default {
     saveFilterView: "Zachowaj ten filtr jako widok",
     saveFilterViewAction: "Zapisz widok",
   },
+  privateExpense: {
+    title: 'Prywatny wydatek',
+    toggle: 'Ukryj przed innymi',
+    hint: 'Inni na tym koncie widzą tylko datę, kategorię i kto go dodał. Kwota nadal wlicza się do sum i budżetów.',
+    revealSet: 'Ujawnij w wybranym dniu',
+    revealOn: 'Ujawni się {{date}}',
+    revealClear: 'Usuń datę ujawnienia',
+    hiddenNotice: 'Szczegóły widzi tylko osoba, która dodała ten wydatek.',
+  },
 } as const;

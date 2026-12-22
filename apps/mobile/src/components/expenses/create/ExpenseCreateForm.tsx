@@ -12,6 +12,8 @@ import { parseAmountExpression, isAmountExpressionInvalid } from '@/utils/amount
 import { AmountExpressionHelper } from '@/components/AmountExpressionHelper';
 import { TipField } from './TipField';
 import { PaymentMethodField } from './PaymentMethodField';
+import { PrivateExpenseField } from '@/components/expenses/PrivateExpenseField';
+import { useCanMarkPrivate } from '@/features/expenses/useCanMarkPrivate';
 import { applyPaymentMethod, PAYMENT_METHOD_OPTIONS } from '@/features/expenses/paymentMethod';
 import type { PaymentMethod } from '@budget/shared-types';
 import { applyTip } from '@/features/expenses/tip';
@@ -221,6 +223,12 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
 
   const categorySplit = useCategorySplitEditor();
 
+  const [isPrivate, setIsPrivate] = useState(false);
+  const [privateUntil, setPrivateUntil] = useState<string | null>(null);
+  const offersPrivate = useCanMarkPrivate();
+  // Debts and recurring series show themselves to other people by design (the server refuses).
+  const showPrivate = offersPrivate && !debt.isDebt && !isDebtRepayment && !recurring.isRecurring;
+
   // Child costs: the "For" row. A new expense has no receipt lines, so there is
   // nothing to replace — the children are attributed right after the save.
   const childSelection = useExpenseChildSelection();
@@ -344,6 +352,7 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
         debtDueDate: debt.isDebt && debt.debtDueDate ? debt.debtDueDate : undefined,
         relatedDebtIncomeId: isDebtRepayment ? initial?.relatedDebtIncomeId : undefined,
         splits: splitsPayload,
+        ...(showPrivate && isPrivate ? { isPrivate: true, privateUntil } : {}),
         ...(isTripAccount ? { splitType, shares } : {}),
         location: gpsLocationRef.current ?? undefined,
       });
@@ -591,6 +600,17 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
           {/* Recurring Toggle */}
           {!isDebtRepayment && !debt.isDebt && (
             <RecurringExpenseFields {...recurring} />
+          )}
+
+          {showPrivate && (
+            <PrivateExpenseField
+              isPrivate={isPrivate}
+              privateUntil={privateUntil}
+              onChange={(on, until) => {
+                setIsPrivate(on);
+                setPrivateUntil(until);
+              }}
+            />
           )}
 
           {/* Debt Toggle */}

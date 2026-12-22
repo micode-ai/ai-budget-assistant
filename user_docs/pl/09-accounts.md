@@ -123,6 +123,16 @@ Ten wiersz widzi tylko Wlasciciel — Edytorzy i Obserwatorzy w ogole go nie wid
 - Przegladaj zaproszenia, ktore nie zostaly jeszcze zaakceptowane
 - **Anuluj zaproszenie** — cofnij oczekujace zaproszenie
 
+## Prywatne wydatki (prezenty i niespodzianki)
+
+Na wspólnym koncie możesz ukryć przed innymi, czego dotyczył wydatek. Włącz **Ukryj przed innymi** podczas dodawania wydatku albo później w samym wydatku.
+
+Inni nadal widzą datę, kategorię, kto go dodał, i wiersz „Prywatny wydatek”. Nie widzą opisu, sklepu, notatki, paragonu, miejsca, pozycji, tagów ani komentarzy. Kwota wlicza się do sum i budżetów, więc da się ją z nich wyliczyć.
+
+Możesz ustawić **datę ujawnienia**: tego dnia wydatek stanie się widoczny dla wszystkich.
+
+Właściciel konta też nie widzi szczegółów. Tylko Ty możesz edytować, usunąć lub odkryć swój prywatny wydatek. Niedostępne na kontach osobistych, wyjazdowych i szyfrowanych oraz dla długów i wydatków cyklicznych. Czat AI i boty ukrywają szczegóły także przed Tobą.
+
 ## Role i uprawnienia
 
 | Uprawnienie | Wlasciciel | Edytor | Obserwator |

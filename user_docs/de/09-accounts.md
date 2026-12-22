@@ -123,6 +123,16 @@ Nur der Eigentumer sieht diese Zeile — Bearbeiter und Betrachter sehen sie in 
 - Zeige Einladungen an, die noch nicht angenommen wurden
 - **Einladung stornieren** — widerrufe eine ausstehende Einladung
 
+## Private Ausgaben (Geschenke und Überraschungen)
+
+In einem gemeinsamen Konto kannst du vor den anderen verbergen, wofür eine Ausgabe war. Aktiviere **Vor anderen verbergen** beim Hinzufügen oder später in der Ausgabe.
+
+Die anderen sehen weiterhin Datum, Kategorie, wer sie hinzugefügt hat, und eine Zeile „Private Ausgabe“. Sie sehen weder Beschreibung, Geschäft, Notiz, Beleg, Ort, Positionen, Tags noch Kommentare. Der Betrag zählt in Summen und Budgets und lässt sich daraus errechnen.
+
+Du kannst ein **Aufdeckdatum** setzen: An diesem Tag wird die Ausgabe für alle sichtbar.
+
+Auch der Kontoinhaber hat keinen Zugriff. Nur du kannst deine private Ausgabe bearbeiten, löschen oder aufdecken. Nicht verfügbar in persönlichen, Reise- und verschlüsselten Konten sowie für Schulden und wiederkehrende Ausgaben. KI-Chat und Bots verbergen die Details auch vor dir.
+
 ## Rollen und Berechtigungen
 
 | Berechtigung | Eigentumer | Bearbeiter | Betrachter |

@@ -5386,4 +5386,13 @@ export default {
     saveFilterView: "Keep this filter as a view",
     saveFilterViewAction: "Save view",
   },
+  privateExpense: {
+    title: 'Private expense',
+    toggle: 'Hide from others',
+    hint: 'Others in this account see only the date, category and who added it. The amount still counts in totals and budgets.',
+    revealSet: 'Reveal on a date',
+    revealOn: 'Reveals on {{date}}',
+    revealClear: 'Remove reveal date',
+    hiddenNotice: 'Only the person who added this can see its details.',
+  },
 } as const;

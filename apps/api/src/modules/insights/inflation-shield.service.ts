@@ -1,3 +1,4 @@
+import { runRedacted } from '../../common/privacy/privacy-context';
 import { Injectable, Logger } from '@nestjs/common';
 import { PriceHistoryService } from '../price-history/price-history.service';
 import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
@@ -50,7 +51,8 @@ export class InflationShieldService {
     const cached = await this.cache.get<InflationShieldResponse>(cacheKey);
     if (cached) return cached;
 
-    const trends = await this.priceHistory.getProductTrends(accountId);
+    // Cached per account, so built as if nobody were looking.
+    const trends = await runRedacted(() => this.priceHistory.getProductTrends(accountId));
     const rates = await getRatesSafe(this.exchangeRate, baseCurrency);
     if (rates === null) {
       this.logger.warn(`shield: FX rates unavailable for ${baseCurrency}`);

@@ -73,6 +73,10 @@ export interface Expense {
   worthIt?: boolean | null;
   /** Ticked by the user after matching it with the bank. Plaintext even on E2EE rows. */
   isCleared?: boolean;
+  /** Details visible to the author only; the amount still counts (shared accounts). */
+  isPrivate?: boolean;
+  /** `YYYY-MM-DD` on which a private expense opens itself. */
+  privateUntil?: string | null;
   currencyCode: Currency;
   description?: string;
   notes?: string;

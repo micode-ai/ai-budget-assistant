@@ -1,3 +1,4 @@
+import { runRedacted } from '../../../common/privacy/privacy-context';
 import { Injectable, Logger } from '@nestjs/common';
 import { createHash } from 'crypto';
 import { PrismaService } from '../../../database/prisma.service';
@@ -143,7 +144,7 @@ export class AdhocChartService {
     if (cached) return { ok: true, series: cached };
 
     if (!prep.hitTaken && !(await this.takeRateHit(userId))) return refuse('rate_limited');
-    return this.compute(accountId, spec, prep);
+    return runRedacted(() => this.compute(accountId, spec, prep));
   }
 
   async getPng(userId: string, accountId: string, spec: AdhocChartSpec): Promise<PngOutcome> {
@@ -175,7 +176,7 @@ export class AdhocChartService {
     let series = await this.readSeries(prep.key);
     if (!series) {
       if (!prep.hitTaken && !(await this.takeRateHit(userId))) return refuse('rate_limited');
-      const computed = await this.compute(accountId, spec, prep);
+      const computed = await runRedacted(() => this.compute(accountId, spec, prep));
       if (!computed.ok) return computed;
       series = computed.series;
     }

@@ -5379,4 +5379,13 @@ export default {
     saveFilterView: "Bewaar dit filter als weergave",
     saveFilterViewAction: "Weergave opslaan",
   },
+  privateExpense: {
+    title: 'Privé-uitgave',
+    toggle: 'Verbergen voor anderen',
+    hint: 'Anderen in dit account zien alleen de datum, categorie en wie hem toevoegde. Het bedrag telt mee in totalen en budgetten.',
+    revealSet: 'Op een datum onthullen',
+    revealOn: 'Wordt zichtbaar op {{date}}',
+    revealClear: 'Onthuldatum verwijderen',
+    hiddenNotice: 'Alleen wie deze uitgave toevoegde kan de details zien.',
+  },
 } as const;

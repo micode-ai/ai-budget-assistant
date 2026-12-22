@@ -120,6 +120,8 @@ export class CategorizeSuggestionsService {
       isPlanned: false,
       isSplitReceivable: false,
       isDebt: false,
+      // The result is cached per account and goes to the model.
+      isPrivate: false,
     };
     const [rows, skippedEncrypted] = await Promise.all([
       this.prisma.expense.findMany({

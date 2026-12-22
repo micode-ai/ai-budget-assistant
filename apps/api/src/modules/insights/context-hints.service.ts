@@ -1,3 +1,4 @@
+import { runRedacted } from '../../common/privacy/privacy-context';
 import { createHash } from 'crypto';
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
@@ -125,11 +126,13 @@ export class ContextHintsService {
     if (isAccountPart(cached)) return cached;
 
     const now = new Date();
-    const [similarCategories, recurringCandidates, unusedCategories] = await Promise.all([
-      this.similarCategories(accountId),
-      this.recurringCandidates(accountId, now),
-      this.unusedCategories(accountId, now),
-    ]);
+    const [similarCategories, recurringCandidates, unusedCategories] = await runRedacted(() =>
+      Promise.all([
+        this.similarCategories(accountId),
+        this.recurringCandidates(accountId, now),
+        this.unusedCategories(accountId, now),
+      ]),
+    );
     const result: AccountPart = { similarCategories, recurringCandidates, unusedCategories };
     await this.cache.set(key, result, CACHE_TTL_SEC);
     return result;

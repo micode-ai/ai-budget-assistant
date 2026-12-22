@@ -577,6 +577,7 @@ Newest last within each section.
 - 2026-12-22 · [ABA-1000](https://github.com/micode-ai/ai-budget-assistant/issues/1043) — backup freshness reminder: `BackupHistory` is written before the file is saved, so a cancelled export must discard its row; status and count are server-side. Page `features/account-backups.md`.
 - 2026-12-22 · [ABA-1001](https://github.com/micode-ai/ai-budget-assistant/issues/1044) — export all my data: ownership decides scope, a shared chat’s title and AI replies are their author’s text; new page data-export, linked from index and account-backups
 - 2026-12-22 · [ABA-1002](https://github.com/micode-ai/ai-budget-assistant/issues/1045) — category archive: choosing paths skip archived rows, showing paths keep them; new page `features/category-archive.md`, linked from index.
+- 2026-12-22 · [ABA-1003](https://github.com/micode-ai/ai-budget-assistant/issues/1046) — private expenses: redaction is a Prisma middleware; copies (push, feed, rules, exports, split notes in `/sync/pull`) need their own check, and mocked tests did not notice the middleware was never registered — `features/private-expense.md`.
 
 ## Queries
 

@@ -43,6 +43,8 @@ interface ExpenseRow {
   is_cleared?: number | null;
   payment_method?: string | null;
   payment_card?: string | null;
+  is_private?: number | null;
+  private_until?: string | null;
   created_at: number;
   updated_at: number;
   is_deleted: number;
@@ -100,6 +102,8 @@ function rowToExpense(row: ExpenseRow): Expense {
     isCleared: row.is_cleared === 1,
     paymentMethod: (row.payment_method as Expense['paymentMethod']) ?? undefined,
     paymentCard: row.payment_card ?? undefined,
+    isPrivate: row.is_private == null ? undefined : row.is_private === 1,
+    privateUntil: row.private_until ?? undefined,
     createdAt: new Date(row.created_at),
     updatedAt: new Date(row.updated_at),
     isDeleted: row.is_deleted === 1,
@@ -156,6 +160,8 @@ function expenseToParams(expense: Expense): (string | number | null)[] {
     expense.isCleared ? 1 : 0,
     expense.paymentMethod ?? null,
     expense.paymentCard ?? null,
+    expense.isPrivate == null ? null : expense.isPrivate ? 1 : 0,
+    expense.privateUntil ?? null,
   ];
 }
 
@@ -211,8 +217,8 @@ export async function insertExpense(expense: Expense): Promise<void> {
       created_by_user_name,
       created_at, updated_at,
       is_deleted, sync_status, sync_version, is_planned, paid_by_user_id, is_split_receivable,
-      created_by_app_id, created_by_app_name, user_subscription_id, worth_it, is_cleared, payment_method, payment_card
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      created_by_app_id, created_by_app_name, user_subscription_id, worth_it, is_cleared, payment_method, payment_card, is_private, private_until
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     expenseToParams(expense),
   );
 }
@@ -245,6 +251,14 @@ export async function updateExpenseInDb(
   if (updates.paymentCard !== undefined) {
     setClauses.push('payment_card = ?');
     params.push(updates.paymentCard ?? null);
+  }
+  if (updates.isPrivate !== undefined) {
+    setClauses.push('is_private = ?');
+    params.push(updates.isPrivate ? 1 : 0);
+  }
+  if (updates.privateUntil !== undefined) {
+    setClauses.push('private_until = ?');
+    params.push(updates.privateUntil ?? null);
   }
   if (updates.isCleared !== undefined) {
     setClauses.push('is_cleared = ?');
@@ -474,8 +488,8 @@ export async function upsertExpense(expense: Expense): Promise<void> {
       created_by_user_name,
       created_at, updated_at,
       is_deleted, sync_status, sync_version, is_planned, paid_by_user_id, is_split_receivable,
-      created_by_app_id, created_by_app_name, user_subscription_id, worth_it, is_cleared, payment_method, payment_card
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      created_by_app_id, created_by_app_name, user_subscription_id, worth_it, is_cleared, payment_method, payment_card, is_private, private_until
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(id) DO UPDATE SET
       local_id = excluded.local_id,
       server_id = excluded.server_id,
@@ -521,7 +535,9 @@ export async function upsertExpense(expense: Expense): Promise<void> {
       worth_it = excluded.worth_it,
       is_cleared = excluded.is_cleared,
       payment_method = excluded.payment_method,
-      payment_card = excluded.payment_card`,
+      payment_card = excluded.payment_card,
+      is_private = excluded.is_private,
+      private_until = excluded.private_until`,
     expenseToParams(expense),
   );
 }
@@ -608,4 +624,18 @@ export async function countTransactions(accountId: string): Promise<number> {
     [accountId, accountId],
   );
   return Number(rows[0]?.n ?? 0);
+}
+
+/**
+ * Drops what this device had stored of an expense somebody else has since made private. The pull
+ * upsert COALESCEs some columns and only inserts receipt lines, so neither would remove them.
+ */
+export async function scrubHiddenExpense(id: string): Promise<void> {
+  await executeSql(
+    `UPDATE expenses SET discount_amount = NULL, deposit_amount = NULL, tip_amount = NULL,
+       external_ref = NULL, receipt_url = NULL, receipt_image = NULL WHERE id = ?`,
+    [id],
+  );
+  await executeSql('DELETE FROM expense_items WHERE expense_id = ?', [id]);
+  await executeSql('DELETE FROM expense_tags WHERE expense_id = ?', [id]);
 }

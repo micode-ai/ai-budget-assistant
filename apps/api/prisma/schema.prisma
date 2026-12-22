@@ -655,6 +655,11 @@ model Expense {
   isDeleted           Boolean   @default(false) @map("is_deleted")
   isPlanned           Boolean   @default(false) @map("is_planned")
   isSplitReceivable   Boolean   @default(false) @map("is_split_receivable")
+  /// Details are visible to the author only (gifts, surprises). The amount still counts.
+  /// Redacted in `common/privacy/private-expense.middleware.ts`.
+  isPrivate           Boolean   @default(false) @map("is_private")
+  /// Optional day on which `PrivateRevealCron` clears `isPrivate`.
+  privateUntil        DateTime? @map("private_until") @db.Date
   /// The tracked subscription whose renewal booked this expense (ABA-776). Set only by
   /// SubscriptionRenewalCron; null for everything else. A plain id, no FK: deleting the
   /// subscription must not touch the expense history.

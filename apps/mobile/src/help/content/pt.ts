@@ -1880,6 +1880,16 @@ Visível apenas para o Proprietário da conta — os Editores e Leitores não ve
 - Consulte os convites que ainda não foram aceites
 - **Cancelar convite** — revogue um convite pendente
 
+## Despesas privadas (presentes e surpresas)
+
+Numa conta partilhada pode ocultar aos outros em que foi gasta uma despesa. Ative **Ocultar aos outros** ao adicioná-la ou mais tarde na própria despesa.
+
+Os outros continuam a ver a data, a categoria, quem a adicionou e uma linha «Despesa privada». Não veem descrição, loja, nota, recibo, local, artigos, etiquetas nem comentários. O valor conta nos totais e orçamentos, pelo que pode ser deduzido a partir deles.
+
+Pode definir uma **data de revelação**: nesse dia a despesa fica visível para todos.
+
+O proprietário da conta também não consegue ver. Só você pode editar, eliminar ou revelar a sua despesa privada. Não disponível em contas pessoais, de viagem ou encriptadas, nem para dívidas e despesas recorrentes. O chat de IA e os bots também ocultam os detalhes, mesmo de si.
+
 ## Funções e permissões
 
 | Permissão | Proprietário | Editor | Leitor |

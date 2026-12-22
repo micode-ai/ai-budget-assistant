@@ -1,3 +1,4 @@
+import { currentActorId } from '../../../common/privacy/privacy-context';
 import type { SyncChange } from '@budget/shared-types';
 import { resolveExpenseCategoryId } from '../../expenses/expense-category-resolver.util';
 import { touchExpenses } from '../../expenses/expense-touch.util';
@@ -50,6 +51,14 @@ export async function processExpenseItemChange(
         return { entityId, status: 'conflict', serverVersion: existing.syncVersion, serverData: existing };
       }
       return { entityId, status: 'success', serverId: existing.id, serverVersion: existing.syncVersion };
+    }
+
+    const parent = await ctx.prisma.expense?.findFirst({
+      where: { id: payload.expenseId, accountId },
+      select: { isPrivate: true, userId: true },
+    });
+    if (parent?.isPrivate && parent.userId !== currentActorId()) {
+      return { entityId, status: 'error', error: 'Entity not found' };
     }
 
     const created = await ctx.prisma.expenseItem.create({

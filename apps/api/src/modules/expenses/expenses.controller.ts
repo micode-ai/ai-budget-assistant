@@ -57,7 +57,8 @@ export class ExpensesController {
     if (isNew) {
       this.budgetAlertService.checkBudgetsForAccount(req.accountId, dto.currencyCode)
         .catch(e => this.logger.error('Budget alert check failed', e));
-      if (expense) {
+      // A private expense is announced to nobody.
+      if (expense && !expense.isPrivate) {
         this.sharedActivityService.notifyExpenseCreated(
           req.accountId, req.user.id, expense.id, dto.amount, dto.currencyCode, dto.description,
         ).catch(e => this.logger.error('Shared activity notification failed', e));

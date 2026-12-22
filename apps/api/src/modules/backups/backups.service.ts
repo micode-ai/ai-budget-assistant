@@ -1,3 +1,4 @@
+import { visibleExpenseWhere } from '../../common/privacy/privacy-context';
 import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 import { Injectable, NotFoundException, BadRequestException, Logger } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
@@ -76,7 +77,9 @@ export class BackupsService {
     const mine = authorUserId ? { userId: authorUserId } : {};
     const [expenses, incomes, budgets, categories, tags, projects, walletBalances, currencyExchanges, children] = await Promise.all([
       this.prisma.expense.findMany({
-        where: { accountId, isDeleted: false, ...mine },
+        // Another member's private expense is left out: a redacted copy in a file would
+        // overwrite the real one on restore.
+        where: { accountId, isDeleted: false, ...mine, ...visibleExpenseWhere() },
         // Everything but the receipt blob: it is selected away rather than loaded and
         // nulled, so 1.5 MB per receipt never reaches the heap.
         select: {
@@ -544,11 +547,14 @@ export class BackupsService {
     const errs: string[] = [];
     for (const exp of expenses) {
       try {
-        const existing = await tx.expense.findFirst({ where: { accountId, clientId: exp.clientId }, select: { id: true } });
-        if (existing && !overwrite) { skipped++; continue; }
+        const existing = await tx.expense.findFirst({ where: { accountId, clientId: exp.clientId }, select: { id: true, isPrivate: true, userId: true } });
+        // Somebody else's private row is not this backup's to overwrite or take over.
+        if (existing && (!overwrite || (existing.isPrivate && existing.userId !== userId))) { skipped++; continue; }
 
         const data = {
           userId, accountId, clientId: exp.clientId,
+          isPrivate: exp.isPrivate === true,
+          privateUntil: exp.isPrivate === true && exp.privateUntil ? new Date(exp.privateUntil) : null,
           // Remap to this account's category id; null if the category wasn't restored.
           categoryId: remap(maps.category, exp.categoryId),
           amount: exp.amount, discountAmount: exp.discountAmount, depositAmount: exp.depositAmount, tipAmount: exp.tipAmount, paymentMethod: exp.paymentMethod, paymentCard: exp.paymentCard,

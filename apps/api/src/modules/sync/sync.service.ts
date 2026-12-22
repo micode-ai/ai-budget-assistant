@@ -1,3 +1,4 @@
+import { currentActorId, visibleExpenseWhere } from '../../common/privacy/privacy-context';
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { ExpensesService } from '../expenses/expenses.service';
@@ -232,7 +233,7 @@ export class SyncService {
     ids: { expenseId?: string; incomeId?: string; tagId?: string; projectId?: string; categoryId?: string },
   ): Promise<boolean> {
     const checks: Promise<unknown>[] = [];
-    if (ids.expenseId !== undefined) checks.push(this.prisma.expense.findFirst({ where: { id: ids.expenseId, accountId }, select: { id: true } }));
+    if (ids.expenseId !== undefined) checks.push(this.prisma.expense.findFirst({ where: { id: ids.expenseId, accountId, ...(currentActorId() ? visibleExpenseWhere() : {}) }, select: { id: true } }));
     if (ids.incomeId !== undefined) checks.push(this.prisma.income.findFirst({ where: { id: ids.incomeId, accountId }, select: { id: true } }));
     if (ids.tagId !== undefined) checks.push(this.prisma.tag.findFirst({ where: { id: ids.tagId, accountId }, select: { id: true } }));
     if (ids.projectId !== undefined) checks.push(this.prisma.project.findFirst({ where: { id: ids.projectId, accountId }, select: { id: true } }));
@@ -287,7 +288,10 @@ export class SyncService {
     ]);
     const [projectExpenses, categorySplits, portfolioHoldings, investmentTransactions] = await Promise.all([
       this.prisma.projectExpense.findMany({ where: { updatedAt: { gt: since }, project: { accountId } } }),
-      this.prisma.expenseCategorySplit.findMany({ where: { updatedAt: { gt: since }, expense: { accountId } } }),
+      this.prisma.expenseCategorySplit.findMany({
+        where: { updatedAt: { gt: since }, expense: { accountId } },
+        include: { expense: { select: { isPrivate: true, userId: true } } },
+      }),
       this.prisma.portfolioHolding.findMany({ where: { accountId, updatedAt: { gt: since } }, include: { asset: true } }),
       this.prisma.investmentTransaction.findMany({ where: { accountId, updatedAt: { gt: since } } }),
     ]);
@@ -371,11 +375,15 @@ export class SyncService {
         version: 1,
         timestamp: pe.updatedAt.toISOString(),
       })),
-      ...categorySplits.map((cs: { id: string; isDeleted: boolean; updatedAt: Date }) => ({
+      // The split travels for the totals; its note is a detail of a private expense.
+      ...categorySplits.map(({ expense, ...cs }) => ({
         entityType: 'expense_category_split' as const,
         entityId: cs.id,
         operation: cs.isDeleted ? 'delete' as const : 'update' as const,
-        data: cs,
+        data:
+          expense?.isPrivate && expense.userId !== userId
+            ? { ...cs, notes: null, encryptedPayload: null }
+            : cs,
         version: 1,
         timestamp: cs.updatedAt.toISOString(),
       })),

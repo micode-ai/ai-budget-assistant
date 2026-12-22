@@ -1,3 +1,4 @@
+import { visibleExpenseWhere } from '../../common/privacy/privacy-context';
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { CacheService } from '../../common/cache/cache.service';
@@ -61,8 +62,9 @@ export class ExpenseBulkService {
         accountId,
         isDeleted: false,
         OR: [{ id: { in: ids } }, { clientId: { in: ids } }],
+        ...visibleExpenseWhere(),
       },
-      select: { id: true, merchant: true },
+      select: { id: true, merchant: true, isPrivate: true },
     });
     const ownedIds = owned.map((e) => e.id);
     if (ownedIds.length === 0) return { updated: 0 };
@@ -137,7 +139,7 @@ export class ExpenseBulkService {
     // the next import or categorize pass resolves these merchants for free.
     if (!isDeleted && typeof updateData.categoryId === 'string' && this.merchantRules) {
       const merchants = new Set(
-        owned.map((e) => (e.merchant ?? '').trim().toLowerCase()).filter((m) => m.length > 0),
+        owned.filter((e) => !e.isPrivate).map((e) => (e.merchant ?? '').trim().toLowerCase()).filter((m) => m.length > 0),
       );
       for (const merchant of merchants) {
         void this.merchantRules

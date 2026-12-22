@@ -1,3 +1,4 @@
+import { visibleExpenseWhere } from '../../common/privacy/privacy-context';
 import { HttpException, HttpStatus, Injectable, ServiceUnavailableException } from '@nestjs/common';
 import type { Writable } from 'stream';
 import { PrismaService } from '../../database/prisma.service';
@@ -222,6 +223,7 @@ export class DataExportService {
         isDeleted: false,
         encryptedPayload: null,
         ...mine,
+        ...visibleExpenseWhere(),
         OR: [{ receiptImage: { not: null } }, { documents: { some: {} } }],
       },
       select: { id: true, date: true },

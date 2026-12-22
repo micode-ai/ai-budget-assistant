@@ -31,6 +31,7 @@ import { applyChildCategoryRules } from '../children/child-category-rules.util';
 import { applyVehicleCategoryRules } from '../vehicles/vehicle-cost-rules.util';
 import { applyPetCategoryRules } from '../pets/pet-cost-rules.util';
 import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
+import { assertCanBePrivate, assertNotOthersPrivate, privateUntilColumn } from './expense-privacy.util';
 
 /**
  * CRUD orchestrator for expenses. `bulkUpdate` lives in ExpenseBulkService,
@@ -252,9 +253,16 @@ export class ExpensesService {
       // Check if this is a new expense or an update (for notification dedup)
       const existing = await tx.expense.findUnique({
         where: { accountId_clientId: { accountId, clientId: dto.localId } },
-        select: { id: true },
+        select: { id: true, userId: true, isPrivate: true },
       });
       const isNew = !existing;
+      if (existing) assertNotOthersPrivate(existing);
+      if (dto.isPrivate) {
+        // Only the author hides their own row; a repeat push of the same localId must not let
+        // somebody else do it.
+        if (existing) assertNotOthersPrivate({ isPrivate: true, userId: existing.userId });
+        await assertCanBePrivate(this.prisma, accountId, dto, existing?.id);
+      }
 
       const resolvedCategoryId = await this.resolveCategoryId(dto.categoryId, accountId, dto.categoryName);
       // ABA-660: `group` rows are written only by the budget mirror; a client cannot mint one.
@@ -272,6 +280,8 @@ export class ExpensesService {
         paymentCard: dto.paymentCard,
         worthIt: dto.worthIt,
         isCleared: dto.isCleared,
+        isPrivate: dto.isPrivate,
+        privateUntil: privateUntilColumn(dto.isPrivate ? dto.privateUntil : undefined),
         currencyCode: dto.currencyCode,
         description: dto.description,
         notes: dto.notes,
@@ -309,6 +319,8 @@ export class ExpensesService {
         paymentCard: dto.paymentCard,
         worthIt: dto.worthIt,
         isCleared: dto.isCleared,
+          isPrivate: dto.isPrivate,
+          privateUntil: privateUntilColumn(dto.isPrivate === false ? null : dto.privateUntil),
           currencyCode: dto.currencyCode,
           description: dto.description,
           notes: dto.notes,
@@ -592,6 +604,8 @@ export class ExpensesService {
           paymentCard: true,
           worthIt: true,
           isCleared: true,
+          isPrivate: true,
+          privateUntil: true,
           currencyCode: true,
           description: true,
           notes: true,
@@ -696,6 +710,22 @@ export class ExpensesService {
 
   async update(accountId: string, id: string, dto: UpdateExpenseDto, editorUserId?: string) {
     const expense = await this.findOne(accountId, id);
+    assertNotOthersPrivate(expense);
+    const willBePrivate: boolean = dto.isPrivate ?? !!expense.isPrivate;
+    if (dto.isPrivate !== undefined && dto.isPrivate !== !!expense.isPrivate) {
+      assertNotOthersPrivate({ isPrivate: true, userId: expense.userId });
+    }
+    if (willBePrivate) {
+      // The merged state: an edit must not turn a private row into one that shows itself.
+      await assertCanBePrivate(this.prisma, accountId, {
+        isDebt: dto.isDebt ?? expense.isDebt,
+        isDebtRepayment: dto.isDebtRepayment ?? expense.isDebtRepayment,
+        isRecurring: dto.isRecurring ?? expense.isRecurring,
+        source: expense.source,
+        encryptedPayload: dto.encryptedPayload ?? expense.encryptedPayload,
+        shares: dto.shares,
+      }, expense.isPrivate ? undefined : expense.id);
+    }
     // ABA-660: a budget-mirror share row's amount, currency and date follow the group (the mirror
     // re-syncs them); the user owns everything else on it, the category above all.
     const mirrorOwned = expense.source === 'group';
@@ -719,6 +749,8 @@ export class ExpensesService {
         paymentCard: dto.paymentCard,
         worthIt: dto.worthIt,
         isCleared: dto.isCleared,
+          isPrivate: dto.isPrivate,
+          privateUntil: privateUntilColumn(willBePrivate ? dto.privateUntil : null),
           currencyCode: mirrorOwned ? undefined : dto.currencyCode,
           description: dto.description,
           notes: dto.notes,
@@ -841,6 +873,14 @@ export class ExpensesService {
         });
       }
 
+      // The line items and tags are hidden or shown along with the row, but `/sync/pull` finds
+      // them by their own `updatedAt`.
+      if (dto.isPrivate !== undefined && dto.isPrivate !== !!expense.isPrivate) {
+        const touched = { where: { expenseId: expense.id }, data: { updatedAt: new Date() } };
+        await tx.expenseItem.updateMany(touched);
+        await tx.expenseTag.updateMany(touched);
+      }
+
       const refreshed = await tx.expense.findUnique({
         where: { id: expense.id },
         select: {
@@ -865,7 +905,13 @@ export class ExpensesService {
       return refreshed;
     }).then((updated) => {
       this.invalidateChatCache(accountId).catch(logFireAndForget(this.logger, 'ExpensesService.invalidateChatCache'));
-      if (updated?.merchant && dto.categoryId !== undefined && resolvedCategoryId) {
+      if (willBePrivate && !expense.isPrivate) {
+        void this.createdHooks
+          .retractShared(accountId, expense.id)
+          .catch(logFireAndForget(this.logger, 'ExpensesService.retractShared'));
+      }
+      // A learned rule is an account-wide list of merchant names.
+      if (!willBePrivate && updated?.merchant && dto.categoryId !== undefined && resolvedCategoryId) {
         const merchantNormalized = updated.merchant.trim().toLowerCase();
         this.merchantRules
           .upsertRule(accountId, merchantNormalized, resolvedCategoryId)
@@ -889,6 +935,7 @@ export class ExpensesService {
 
   async remove(accountId: string, id: string) {
     const expense = await this.findOne(accountId, id);
+    assertNotOthersPrivate(expense);
 
     await this.prisma.expense.update({
       where: { id: expense.id },
@@ -964,9 +1011,10 @@ export class ExpensesService {
         isDeleted: false,
         OR: [{ id }, { clientId: id }],
       },
-      select: { id: true, amount: true, source: true },
+      select: { id: true, amount: true, source: true, isPrivate: true, userId: true },
     });
     if (!expense) throw new NotFoundException('Expense not found');
+    assertNotOthersPrivate(expense);
     return expense;
   }
 

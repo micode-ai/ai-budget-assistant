@@ -5380,4 +5380,13 @@ export default {
     saveFilterView: "Garder ce filtre comme vue",
     saveFilterViewAction: "Enregistrer la vue",
   },
+  privateExpense: {
+    title: 'Dépense privée',
+    toggle: 'Masquer aux autres',
+    hint: 'Les autres membres du compte voient seulement la date, la catégorie et qui l’a ajoutée. Le montant reste compté dans les totaux et les budgets.',
+    revealSet: 'Révéler à une date',
+    revealOn: 'Révélée le {{date}}',
+    revealClear: 'Supprimer la date de révélation',
+    hiddenNotice: 'Seule la personne qui a ajouté cette dépense en voit les détails.',
+  },
 } as const;

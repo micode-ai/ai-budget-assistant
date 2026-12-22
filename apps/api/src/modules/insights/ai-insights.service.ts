@@ -1,3 +1,4 @@
+import { runRedacted } from '../../common/privacy/privacy-context';
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
@@ -97,7 +98,7 @@ export class AiInsightsService {
     }
 
     // Generate new insights — tracking happens inside after successful OpenAI call
-    return this.generateInsights(accountId, currentMonthStart, currentMonthEnd, language, encryptionTier, responseMode, userId, aiModelPref);
+    return runRedacted(() => this.generateInsights(accountId, currentMonthStart, currentMonthEnd, language, encryptionTier, responseMode, userId, aiModelPref));
   }
 
   private async generateInsights(accountId: string, periodStart: Date, periodEnd: Date, language?: string, encryptionTier = 0, responseMode: AiResponseMode = 'balanced', userId?: string, aiModelPref?: string) {

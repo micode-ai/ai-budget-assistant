@@ -1864,6 +1864,16 @@ Alleen de Eigenaar ziet deze rij — Bewerkers en Kijkers zien hem helemaal niet
 - Bekijk uitnodigingen die nog niet zijn geaccepteerd
 - **Uitnodiging annuleren** — een openstaande uitnodiging intrekken
 
+## Privé-uitgaven (cadeaus en verrassingen)
+
+In een gedeeld account kun je voor anderen verbergen waar een uitgave voor was. Zet **Verbergen voor anderen** aan bij het toevoegen of later in de uitgave zelf.
+
+Anderen zien nog wel de datum, de categorie, wie hem toevoegde en een regel "Privé-uitgave". Ze zien geen omschrijving, winkel, notitie, bon, locatie, artikelen, tags of reacties. Het bedrag telt mee in totalen en budgetten en is daaruit dus af te leiden.
+
+Je kunt een **onthuldatum** instellen: op die dag wordt de uitgave voor iedereen zichtbaar.
+
+Ook de eigenaar van het account kan niet meekijken. Alleen jij kunt je privé-uitgave bewerken, verwijderen of onthullen. Niet beschikbaar in persoonlijke, reis- en versleutelde accounts, en niet voor schulden en terugkerende uitgaven. De AI-chat en de bots verbergen de details ook voor jou.
+
 ## Rollen en machtigingen
 
 | Machtiging | Eigenaar | Bewerker | Kijker |

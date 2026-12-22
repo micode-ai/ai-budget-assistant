@@ -646,6 +646,10 @@ async function runInitializeDatabase(): Promise<void> {
       // Column already exists, ignore
     }
 
+    // Private expenses (nullable: NULL = unknown, never pushed as `false`)
+    try { expoDb.execSync(`ALTER TABLE expenses ADD COLUMN is_private INTEGER`); } catch {}
+    try { expoDb.execSync(`ALTER TABLE expenses ADD COLUMN private_until TEXT`); } catch {}
+
     // Add session_user_id to accounts (multi-user device isolation)
     try {
       expoDb.execSync(`ALTER TABLE accounts ADD COLUMN session_user_id TEXT NOT NULL DEFAULT ''`);

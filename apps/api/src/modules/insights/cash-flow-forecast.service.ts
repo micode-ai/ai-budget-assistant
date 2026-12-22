@@ -1,3 +1,4 @@
+import { runRedacted } from '../../common/privacy/privacy-context';
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { WalletService } from '../wallet/wallet.service';
@@ -51,7 +52,7 @@ export class CashFlowForecastService {
     const key = cashFlowForecastCacheKey(accountId, baseCurrency);
     const cached = await this.cacheService.get<CashFlowForecastResponse>(key);
     if (cached) return cached;
-    const result = await this.compute(accountId, baseCurrency, new Date());
+    const result = await runRedacted(() => this.compute(accountId, baseCurrency, new Date()));
     await this.cacheService.set(key, result, CACHE_TTL_SEC);
     return result;
   }

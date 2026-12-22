@@ -1,3 +1,6 @@
+import { HIDDEN_AMOUNT, isHiddenExpense } from '@/features/expenses/privateExpense';
+import { PrivateExpenseSection } from '@/components/expenses/detail/PrivateExpenseSection';
+import { useAuthStore } from '@/stores/authStore';
 import { useRef, useState } from 'react';
 import { ExpenseAmountNotes } from '@/components/expenses/detail/ExpenseAmountNotes';
 import { Modal, View, Text, Pressable, ScrollView } from 'react-native';
@@ -124,7 +127,7 @@ export interface ExpenseDialogProps {
 export function ExpenseDialog({
   row,
   onClose,
-  canEdit,
+  canEdit: canEditAccount,
   isTripAccount = false,
   tripMembers = [],
   initialEditing = false,
@@ -141,8 +144,12 @@ export function ExpenseDialog({
   const incomeRef = useRef<IncomeDetailsCardHandle>(null);
 
   const isIncome = row.kind === 'income';
+  const viewerId = useAuthStore((s) => s.user?.id);
+  // Somebody else's private expense is read-only and its amount is masked.
+  const hidden = row.kind === 'expense' && isHiddenExpense(row.expense, viewerId);
+  const canEdit = canEditAccount && !hidden;
   const description = isIncome ? row.income.description : row.expense.description;
-  const title = description || t(isIncome ? 'nav.income' : 'dashboard.expense');
+  const title = hidden ? t('privateExpense.title') : description || t(isIncome ? 'nav.income' : 'dashboard.expense');
 
   /**
    * `ExpenseDetailsCardHandle`/`IncomeDetailsCardHandle` expose only
@@ -227,7 +234,7 @@ export function ExpenseDialog({
                   <Ionicons name="pencil" size={18} color={theme.colors.primary} />
                 </Pressable>
               )}
-              {!isIncome && !isEditing && !row.expense.encryptedPayload && (
+              {!isIncome && !isEditing && !hidden && !row.expense.encryptedPayload && (
                 <Pressable
                   onPress={() => setShowShare(true)}
                   accessibilityRole="button"
@@ -280,11 +287,12 @@ export function ExpenseDialog({
                     "fix" that asymmetry by moving either one.) */}
                 <View style={styles.amountCard}>
                   <Text style={styles.amountText}>
-                    {formatCurrency(row.expense.amount, row.expense.currencyCode)}
+                    {hidden ? HIDDEN_AMOUNT : formatCurrency(row.expense.amount, row.expense.currencyCode)}
                   </Text>
                   <ExpenseAmountNotes expense={row.expense} textStyle={styles.amountNote} />
                 </View>
                 {!isEditing && <RecurringSeriesBanner expense={row.expense} canEdit={canEdit} />}
+                {!isEditing && <PrivateExpenseSection expense={row.expense} canEdit={canEdit} />}
                 <ExpenseDetailsCard
                   ref={expenseRef}
                   expense={row.expense}

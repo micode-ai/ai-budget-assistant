@@ -221,6 +221,16 @@ export class CreateExpenseDto {
   @IsBoolean()
   isCleared?: boolean;
 
+  /** Details visible to the author only; the amount still counts (shared accounts). */
+  @IsOptional()
+  @IsBoolean()
+  isPrivate?: boolean;
+
+  /** `YYYY-MM-DD` on which a private expense opens itself; `null` clears it. */
+  @IsOptional()
+  @IsDateString()
+  privateUntil?: string | null;
+
   @IsString()
   currencyCode: string;
 
@@ -420,6 +430,16 @@ export class UpdateExpenseDto {
   @IsOptional()
   @IsBoolean()
   isCleared?: boolean;
+
+  /** Details visible to the author only; the amount still counts (shared accounts). */
+  @IsOptional()
+  @IsBoolean()
+  isPrivate?: boolean;
+
+  /** `YYYY-MM-DD` on which a private expense opens itself; `null` clears it. */
+  @IsOptional()
+  @IsDateString()
+  privateUntil?: string | null;
 
   @IsOptional()
   @IsString()

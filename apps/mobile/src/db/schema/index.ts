@@ -75,6 +75,9 @@ export const expenses = sqliteTable('expenses', {
   paymentCard: text('payment_card'),
   worthIt: integer('worth_it'),
   isCleared: integer('is_cleared', { mode: 'boolean' }).default(false),
+  // Nullable on purpose: NULL = this row never learned the flag, so a re-push must not send `false`.
+  isPrivate: integer('is_private', { mode: 'boolean' }),
+  privateUntil: text('private_until'),
   paidByUserId: text('paid_by_user_id'),
 });
 

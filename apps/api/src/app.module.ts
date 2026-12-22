@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { APP_FILTER } from '@nestjs/core';
+import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
+import { PrivacyContextInterceptor } from './common/privacy/privacy-context.interceptor';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { RedisThrottlerStorage } from './common/cache/redis-throttler-storage';
 import { SentryExceptionFilter } from './common/filters/sentry-exception.filter';
@@ -196,6 +197,11 @@ import { McpModule } from './modules/mcp/mcp.module';
     {
       provide: APP_FILTER,
       useClass: SentryExceptionFilter,
+    },
+    {
+      // Who is looking, for private-expense redaction in PrismaService.
+      provide: APP_INTERCEPTOR,
+      useClass: PrivacyContextInterceptor,
     },
   ],
 })

@@ -1,3 +1,4 @@
+import { currentViewerId } from '../../common/privacy/privacy-context';
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { diffTransaction } from './transaction-revision.util';
@@ -60,6 +61,14 @@ export class TransactionRevisionsService {
 
   /** Newest first, scoped by accountId. Category ids are resolved to names. */
   async list(accountId: string, entityType: RevisionEntityType, entityId: string) {
+    // The history of a private expense quotes its old values.
+    if (entityType === 'expense') {
+      const expense = await this.prisma.expense.findFirst({
+        where: { accountId, OR: [{ id: entityId }, { clientId: entityId }] },
+        select: { isPrivate: true, userId: true },
+      });
+      if (expense?.isPrivate && expense.userId !== currentViewerId()) return [];
+    }
     const rows = await this.prisma.transactionRevision.findMany({
       where: { accountId, entityType, entityId },
       orderBy: { createdAt: 'desc' },

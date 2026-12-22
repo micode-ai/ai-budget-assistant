@@ -16,6 +16,7 @@ import { GroupBudgetMirrorService } from '../groups/group-budget-mirror.service'
 
 /** The subset of a persisted Expense row the post-create hook chain needs. */
 export interface ExpenseCreatedHookExpense {
+  isPrivate?: boolean | null;
   id: string;
   amount: unknown;
   currencyCode: string;
@@ -161,6 +162,12 @@ export class ExpenseCreatedHooksService {
     await invalidateExpenseChatCache(this.cacheService, accountId);
   }
 
+  /** An existing expense just turned private: take back what was already said about it. */
+  async retractShared(accountId: string, expenseId: string): Promise<void> {
+    await this.prisma.familyFeedEvent.deleteMany({ where: { accountId, entityId: expenseId } });
+    await this.anomalyService.dismissForExpense(accountId, expenseId);
+  }
+
   /**
    * Run every post-create side effect for a genuinely new expense.
    * `learnableItems` must already be the RESOLVED (server categoryId,
@@ -179,6 +186,8 @@ export class ExpenseCreatedHooksService {
     // ORDERING IS CRITICAL: reconcileNotificationStub must run BEFORE checkExpense
     // so detectDuplicateCharge sees the stub already gone (isDeleted:true) and
     // does not raise a spurious duplicate_charge alert for the auto-reconciled pair.
+    // A private expense is announced to nobody and teaches no account-wide rule.
+    const isPrivate = !!expense.isPrivate;
     const run = async () => {
       // The user's explicit merge goes first, so checkExpense never sees the
       // bank copy and raises no possible_merge alert for a pair already merged.
@@ -198,7 +207,7 @@ export class ExpenseCreatedHooksService {
           logFireAndForget(this.logger, 'ExpenseCreatedHooksService.reconcileNotificationStub'),
         );
       }
-      await this.anomalyService
+      if (!isPrivate) await this.anomalyService
         .checkExpense(accountId, userId, expense.id)
         .catch(logFireAndForget(this.logger, 'ExpenseCreatedHooksService.checkExpense'));
       // ABA-660: a captured payment may be one of the user's group cash legs (budget mirror). Last, so
@@ -208,7 +217,7 @@ export class ExpenseCreatedHooksService {
     void run().catch(logFireAndForget(this.logger, 'ExpenseCreatedHooksService.onExpenseCreated#run'));
 
     // fire-and-forget: record in family feed (non-personal accounts only)
-    void this.familyFeed
+    if (!isPrivate) void this.familyFeed
       ?.recordEvent(accountId, userId, 'EXPENSE_ADDED', expense.id, {
         amount: Number(expense.amount),
         currency: expense.currencyCode,
@@ -219,7 +228,7 @@ export class ExpenseCreatedHooksService {
     // This is the ONLY contribution site: it needs a valid server-signed scan token,
     // so an item edit through sync can never re-vote. Consent, E2EE, eligibility and
     // rate limits are gated inside the service; never throws.
-    void this.communityPrices
+    if (!isPrivate) void this.communityPrices
       ?.recordContribution(accountId, userId, expense.id, options.scanAttestation)
       .catch(logFireAndForget(this.logger, 'ExpenseCreatedHooksService.recordContribution'));
 
@@ -243,7 +252,7 @@ export class ExpenseCreatedHooksService {
     // server categoryId. Never throws: ProductRulesService.upsertRules already
     // never throws on its own, and the .catch here is the belt-and-suspenders
     // guarantee for this call site specifically.
-    if (learnableItems.length > 0) {
+    if (!isPrivate && learnableItems.length > 0) {
       void this.productRules
         ?.upsertRules(accountId, learnableItems)
         .catch(logFireAndForget(this.logger, 'ExpenseCreatedHooksService.upsertRules'));

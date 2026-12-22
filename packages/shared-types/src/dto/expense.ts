@@ -34,6 +34,10 @@ export interface CreateExpenseDto {
   worthIt?: boolean | null;
   /** Checked against the bank by hand. */
   isCleared?: boolean;
+  /** Details visible to the author only; the amount still counts (shared accounts). */
+  isPrivate?: boolean;
+  /** `YYYY-MM-DD` on which a private expense opens itself. */
+  privateUntil?: string | null;
   currencyCode: Currency;
   description?: string;
   notes?: string;
@@ -89,6 +93,10 @@ export interface UpdateExpenseDto {
   worthIt?: boolean | null;
   /** Checked against the bank by hand. */
   isCleared?: boolean;
+  /** Details visible to the author only; the amount still counts (shared accounts). */
+  isPrivate?: boolean;
+  /** `YYYY-MM-DD` on which a private expense opens itself. */
+  privateUntil?: string | null;
   currencyCode?: Currency;
   description?: string;
   notes?: string;

@@ -123,6 +123,16 @@ Visible only to the account Owner — Editors and Viewers don't see this row in 
 - View invitations that haven't been accepted yet
 - **Cancel Invitation** — revoke a pending invite
 
+## Private Expenses (gifts and surprises)
+
+In a shared account you can hide what an expense was from the other members. Turn on **Hide from others** when adding an expense, or later on the expense itself.
+
+Others still see the date, the category, who added it and a row called "Private expense". They see no description, shop, note, receipt, location, items, tags or comments. The amount still counts in totals and budgets, so it can be worked out from them.
+
+You can set a **reveal date**: on that day the expense becomes visible to everyone.
+
+The account owner has no override. Only you can edit, delete or unhide your private expense. Not available in personal, trip or encrypted accounts, or for debts and recurring expenses. The AI chat and the chat bots also hide the details, including from you.
+
 ## Roles and Permissions
 
 | Permission | Owner | Editor | Viewer |
