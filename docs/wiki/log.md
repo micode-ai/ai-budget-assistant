@@ -647,3 +647,4 @@ Newest last within each section.
 - 2026-12-22 ABA-1010 — re-activating a cancelled subscription kept its old renewal date, so the renewal cron booked every missed period — `features/subscription-manager.md`.
 - 2026-12-22 ABA-1011: chat and vision calls moved to GPT-6 (Luna; Sol for `quality`); every call needs `NO_REASONING` and `max_completion_tokens` — `features/ai-engineering-conventions.md`.
 - 2026-12-22 ABA-1012: the voice digest is spoken by `gpt-audio-1.5`, and a recording whose transcript differs from the text is dropped — `features/voice-digest.md`.
+- 2026-12-23 ABA-1013: voice recognition moved to `gpt-transcribe`; Telegram voice failed for the `ua` and `br` locales because OpenAI wants ISO codes — `features/ai-engineering-conventions.md`.

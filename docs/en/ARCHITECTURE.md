@@ -1348,7 +1348,7 @@ The cost multiplier scales the AI quota consumed per request. For example, with 
 
 | Service | OpenAI Model | Purpose |
 |---------|--------------|---------|
-| Transcription | `whisper-1` (fixed) | Convert audio to text |
+| Transcription | `gpt-transcribe` (fixed) | Convert audio to text |
 | Expense Parsing | User-selected model | Extract expense data from text |
 | Categorization | User-selected model | Suggest expense categories |
 | Receipt Scanner | User-selected model | Extract data from receipt images (incl. structured store address) |

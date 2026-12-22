@@ -31,7 +31,7 @@ receipt OCR.
 
 Models: the main chat turn uses the model the user picked (`User.aiModel`, resolved by
 `resolveAiModel` in `apps/api/src/modules/ai/services/model-resolver.ts`); short formatting and
-narration calls use `resolveCheapModel()`. `whisper-1` transcribes voice and
+narration calls use `resolveCheapModel()`. `gpt-transcribe` transcribes voice and
 `text-embedding-3-small` does the matching above. Model ids live in those files, not here.
 
 ## Feature pages

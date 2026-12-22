@@ -116,7 +116,7 @@ export default function SettingsPage() {
         <CardContent>
           <div className="grid gap-3 max-w-md">
             {[
-              { feature: "voice", cost: 0.02, desc: "Whisper-1 transcription" },
+              { feature: "voice", cost: 0.02, desc: "Voice transcription" },
               { feature: "chat", cost: 0.011, desc: "GPT-4 Turbo chat" },
               { feature: "parse", cost: 0.008, desc: "GPT-4 Turbo parsing" },
               { feature: "categorization", cost: 0.005, desc: "GPT-4 Turbo categorization" },

@@ -159,7 +159,7 @@ See `.env.example`:
 - `JWT_SECRET`, `JWT_EXPIRES_IN` — JWT token config
 - `TOTP_ENC_KEY` — 32-byte key (`openssl rand -hex 32`) encrypting two-factor (TOTP) secrets at rest. Unset = nobody can enrol, and enrolled users can only sign in with a recovery code; never change it once used. See `docs/wiki/features/two-factor-authentication.md`.
 - `GOOGLE_OAUTH_CLIENT_IDS` — comma-separated Google OAuth client IDs (web,ios,android) accepted as ID-token audiences for `POST /auth/google` (ABA-282). Client-side IDs are baked into the app via `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` / `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` / `EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID`
-- `OPENAI_API_KEY` — OpenAI for AI features (Whisper, GPT)
+- `OPENAI_API_KEY` — OpenAI for AI features (speech, GPT)
 - `FIREBASE_PROJECT_ID`, `FIREBASE_PRIVATE_KEY`, `FIREBASE_CLIENT_EMAIL` — push notifications
 - `EXPO_PUBLIC_API_URL` — API URL for mobile app
 - `STRIPE_SECRET_KEY` — Stripe API key (apiVersion pinned to `2026-01-28.clover`, must match SDK in `package-lock.json`)

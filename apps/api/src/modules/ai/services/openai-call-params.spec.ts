@@ -36,8 +36,8 @@ describe('OpenAI call parameters', () => {
     expect(files.filter((f) => /\bmax_tokens\s*:/.test(f.text)).map((f) => f.name)).toEqual([]);
   });
 
-  it('no model retired in January 2027 is named in code', () => {
-    const retired = /['"`](gpt-(4o|4o-mini|4\.1|4\.1-mini|4\.1-nano|4o-mini-tts)|tts-1(-hd)?)['"`]/;
+  it('no model retired in January or February 2027 is named in code', () => {
+    const retired = /['"`](gpt-(4o|4o-mini|4\.1|4\.1-mini|4\.1-nano|4o-mini-tts)|tts-1(-hd)?|whisper-1)['"`]/;
     expect(files.filter((f) => retired.test(f.text)).map((f) => f.name)).toEqual([]);
   });
 });

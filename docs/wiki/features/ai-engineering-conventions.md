@@ -28,9 +28,9 @@ Harvested from the retired `aba-ai-engineer` and `aba-stripe-engineer` agent def
 assignment, confirmation rendering) run on `CHEAP_MODEL`. The user's preference is reserved for the
 reasoning turn, so its cost multiplier means something.
 
-**Modality constants.** Vision, TTS and Whisper models are named constants in the service that owns
+**Modality constants.** Vision, TTS and speech-recognition models are named constants in the service that owns
 the modality (`OCR_RECEIPT_MODEL` in `ocr.service.ts`, `PRICE_TAG_MODEL`, `LEAFLET_MODEL`,
-`MATCH_MODEL`, `whisper-1`, the TTS model in `voice-digest`). These are legitimate, not violations
+`MATCH_MODEL`, `TRANSCRIBE_MODEL` in `whisper.service.ts`, the TTS model in `voice-digest`). These are legitimate, not violations
 to move into the resolver.
 
 **Metering.** An AI endpoint carries `@TrackAiUsage(feature, multiplier?)` and `@UseGuards(AiUsageGuard)`:
@@ -75,14 +75,20 @@ uses `recordAdditionalUsage`, which feeds AI-COGS but does not count against the
 - **Tier limits**: read `AI_REQUEST_LIMITS`/`TRIAL_REQUEST_LIMITS` before reasoning about limits or
   limit copy — trial limits currently equal the tier limits. Changing either is a pricing decision
   and needs explicit human approval.
+- **Speech recognition gets an ISO language code, never an app locale.** OpenAI answers `ua` and `br` with
+  a 400; `WhisperService` maps them to `uk` and `pt`. `gpt-transcribe` also rejects `verbose_json`, and
+  without `TRANSCRIBE_PROMPT` it often spells amounts out in words.
 
 ## Known gaps
 
 - `fast` and `balanced` both run `gpt-6-luna`; they differ only in output budget and cost multiplier.
 - `ESTIMATED_COST_PER_REQUEST` still carries GPT-4-era prices, so admin AI-COGS overstates the spend.
-- OpenAI retires `whisper-1` on 2027-02-26; it is not migrated yet.
 
 ## History
+
+ABA-1013 — voice recognition moved from `whisper-1` (shut down 2027-02-26) to `gpt-transcribe`. 19 synthetic
+phrases in 11 languages through the real expense parser: amount and currency right in 17, against 16 before.
+Silence now gives an empty text, where `whisper-1` invented a sentence.
 
 ABA-1011 — moved off GPT-4o / GPT-4.1 before their shutdown on 2027-01-14. Measured on the real prompts:
 24 reads of the synthetic long receipts (clean and photo-like) reconciled 24 on `gpt-6-luna`, 22 on

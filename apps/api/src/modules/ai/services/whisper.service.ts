@@ -2,6 +2,16 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 
+/** Replaces whisper-1, which OpenAI switches off on 2027-02-26 (ABA-1013). */
+const TRANSCRIBE_MODEL = 'gpt-transcribe';
+
+/** Without it the model often spells amounts out in words. */
+const TRANSCRIBE_PROMPT =
+  'A voice note about personal spending. Write all amounts, prices and quantities in digits, e.g. 18.50, not in words.';
+
+/** App locales that are not the ISO code of the language; OpenAI answers them with a 400. */
+const LOCALE_TO_ISO: Record<string, string> = { ua: 'uk', br: 'pt' };
+
 @Injectable()
 export class WhisperService {
   private readonly openai: OpenAI;
@@ -24,17 +34,20 @@ export class WhisperService {
     const blob = new Blob([arrayBuffer], { type: detectedMime });
     const file = new File([blob], `audio.${ext}`, { type: detectedMime });
 
+    const isoLanguage = language ? (LOCALE_TO_ISO[language] ?? language) : undefined;
     const response = await this.openai.audio.transcriptions.create({
       file,
-      model: 'whisper-1',
-      language: language || undefined,
-      response_format: 'verbose_json',
+      model: TRANSCRIBE_MODEL,
+      prompt: TRANSCRIBE_PROMPT,
+      language: isoLanguage,
     });
+    // The model has no `verbose_json`; these two fields are missing from the SDK's types.
+    const details = response as { languages?: { code: string }[]; usage?: { seconds?: number } };
 
     return {
       text: response.text,
-      language: response.language || language || 'en',
-      duration: response.duration || 0,
+      language: details.languages?.[0]?.code || isoLanguage || 'en',
+      duration: details.usage?.seconds || 0,
     };
   }
 
