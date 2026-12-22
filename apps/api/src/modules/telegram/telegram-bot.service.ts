@@ -1,6 +1,7 @@
 import { registerCommandMenu } from './helpers/bot-commands';
 import { Injectable, Logger, OnModuleInit, OnModuleDestroy, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { Agent } from 'https';
 import { Telegraf } from 'telegraf';
 import { randomBytes, timingSafeEqual } from 'crypto';
 import { PrismaService } from '../../database/prisma.service';
@@ -17,10 +18,18 @@ import { PurchaseRequestHandler } from './handlers/purchase-request.handler';
 import { CategorizeHandler } from './handlers/categorize.handler';
 import { GroupHandler } from './handlers/group.handler';
 import { escapeHtml } from './helpers/format-telegram';
+import { TelegramService } from './telegram.service';
 import { StatsHandler } from './handlers/stats.handler';
 import { ChartDigestHandler } from './handlers/chart-digest.handler';
 import { AccountMoveHandler } from './handlers/account-move.handler';
 import { BotContext } from './types';
+
+const RETRY_BASE_MS = 5_000;
+const RETRY_MAX_MS = 60_000;
+/** Consecutive failed connection attempts before the ops channel is alerted. */
+const ALERT_AFTER_FAILURES = 3;
+/** A connection must last this long before the failure count is forgotten. */
+const STABLE_AFTER_MS = 30_000;
 
 @Injectable()
 export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
@@ -28,6 +37,13 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
   private bot: Telegraf<BotContext> | null = null;
   private botUsername: string = '';
   private webhookSecret: string | null = null;
+  /** Null while connected, or when no token is configured. */
+  private downSince: number | null = null;
+  private failures = 0;
+  private alerted = false;
+  private stopped = false;
+  private retryTimer: NodeJS.Timeout | null = null;
+  private stableTimer: NodeJS.Timeout | null = null;
 
   constructor(
     private readonly config: ConfigService,
@@ -46,6 +62,7 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
     private readonly statsHandler: StatsHandler,
     private readonly chartDigestHandler: ChartDigestHandler,
     @Optional() private readonly accountMoveHandler?: AccountMoveHandler,
+    @Optional() private readonly ops?: TelegramService,
   ) {}
 
   async onModuleInit(): Promise<void> {
@@ -55,11 +72,28 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
       return;
     }
 
+    this.downSince = Date.now();
+    await this.connect(botToken);
+  }
+
+  /**
+   * One connection attempt. Every failure, at startup or later, goes to
+   * `onConnectionLost`, which schedules the next one: a single failed `getMe`
+   * at boot used to leave the bot dead until the next restart.
+   */
+  private async connect(botToken: string): Promise<void> {
     try {
-      this.bot = new Telegraf<BotContext>(botToken);
+      // IPv4 only. With both families Node gives the IPv4 attempt 250 ms, and a
+      // busy event loop during app startup overruns that; it then falls back to
+      // IPv6, which the container has no route for, and the request fails.
+      const bot = new Telegraf<BotContext>(botToken, {
+        telegram: { agent: new Agent({ keepAlive: true, keepAliveMsecs: 10_000, family: 4 }) },
+      });
+      this.bot = bot;
 
       // Get bot info
-      const botInfo = await this.bot.telegram.getMe();
+      const botInfo = await bot.telegram.getMe();
+      if (this.stopped) return;
       this.botUsername = botInfo.username || '';
       this.logger.log(`Bot username: @${this.botUsername}`);
 
@@ -67,14 +101,13 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
       this.registerMiddleware();
       this.registerHandlers();
       // The Menu button's command list, so /account can be found (ABA-812).
-      registerCommandMenu(this.bot.telegram).catch((err) => {
+      registerCommandMenu(bot.telegram).catch((err) => {
         this.logger.warn(`setMyCommands failed: ${err}`);
       });
 
       // Global error handler — without this, any unhandled error in a handler
-      // bubbles out of the polling loop and rejects bot.launch(), silently
-      // killing the bot until the process restarts.
-      this.bot.catch((err, ctx) => {
+      // bubbles out of the polling loop and rejects bot.launch().
+      bot.catch((err, ctx) => {
         this.logger.error(
           `Unhandled bot error (update ${ctx.update.update_id}): ${err instanceof Error ? err.stack || err.message : err}`,
         );
@@ -88,27 +121,76 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
         // registered with Telegram for this process — without it the public
         // endpoint would accept forged updates impersonating any linked user.
         this.webhookSecret = this.config.get<string>('TELEGRAM_WEBHOOK_SECRET') || randomBytes(32).toString('hex');
-        await this.bot.telegram.setWebhook(fullUrl, {
+        await bot.telegram.setWebhook(fullUrl, {
           secret_token: this.webhookSecret,
         });
         this.logger.log(`Telegram webhook set to ${fullUrl}`);
+        this.onConnected();
       } else {
-        // Long polling mode for development
-        this.bot.launch().catch((err) => {
-          this.logger.error(`Failed to launch bot: ${err}`);
-        });
+        // Long polling. `launch()` settles only when polling ends, so a
+        // rejection here can also come hours later (409 conflict, 401).
+        await bot.telegram.deleteWebhook();
+        bot.launch().catch((err) => this.onConnectionLost(botToken, err));
         this.logger.log('Telegram bot started in long-polling mode');
+        this.onConnected();
       }
     } catch (error) {
-      this.logger.error(`Failed to initialize Telegram bot: ${error}`);
+      this.onConnectionLost(botToken, error);
     }
   }
 
+  private onConnected(): void {
+    this.downSince = null;
+    // Polling can die right after launch (409 while another instance polls).
+    // Resetting the count at once would keep such a loop below the alert forever.
+    this.stableTimer = setTimeout(() => {
+      const wasOutage = this.failures >= ALERT_AFTER_FAILURES;
+      this.failures = 0;
+      this.alerted = false;
+      // Sent even when the DOWN alert never got through, so no outage is silent.
+      if (wasOutage) void this.ops?.sendMessage('✅ <b>Telegram bot is back</b>');
+    }, STABLE_AFTER_MS);
+    this.stableTimer.unref?.();
+  }
+
+  private onConnectionLost(botToken: string, error: unknown): void {
+    if (this.stopped) return;
+    if (this.stableTimer) clearTimeout(this.stableTimer);
+    this.downSince ??= Date.now();
+    this.failures += 1;
+    const delay = Math.min(RETRY_BASE_MS * 2 ** (this.failures - 1), RETRY_MAX_MS);
+    this.logger.error(`Telegram bot is down (attempt ${this.failures}), retrying in ${delay / 1000}s: ${error}`);
+    if (this.failures >= ALERT_AFTER_FAILURES && !this.alerted) {
+      this.alerted = true;
+      void this.ops
+        ?.sendMessage(
+          `🚨 <b>Telegram bot is DOWN</b>\n\nUsers get no replies. Still retrying.\n<code>${escapeHtml(String(error)).slice(0, 500)}</code>`,
+        )
+        .then((sent) => {
+          // Not delivered (Telegram itself unreachable): try again next failure.
+          if (!sent) this.alerted = false;
+        });
+    }
+    this.retryTimer = setTimeout(() => void this.connect(botToken), delay);
+    this.retryTimer.unref?.();
+  }
+
+  /** For `/health/telegram-bot`: how long the bot has been unable to serve users. */
+  getConnectionStatus(): { status: 'ok' | 'down' | 'unconfigured'; downSeconds: number } {
+    if (!this.bot) return { status: 'unconfigured', downSeconds: 0 };
+    if (this.downSince === null) return { status: 'ok', downSeconds: 0 };
+    return { status: 'down', downSeconds: Math.floor((Date.now() - this.downSince) / 1000) };
+  }
+
   async onModuleDestroy(): Promise<void> {
-    if (this.bot) {
-      const webhookUrl = this.config.get<string>('TELEGRAM_WEBHOOK_URL');
-      if (!webhookUrl) {
+    this.stopped = true;
+    if (this.retryTimer) clearTimeout(this.retryTimer);
+    if (this.stableTimer) clearTimeout(this.stableTimer);
+    if (this.bot && !this.config.get<string>('TELEGRAM_WEBHOOK_URL')) {
+      try {
         this.bot.stop('Module destroy');
+      } catch {
+        // Telegraf throws when polling never started, e.g. between retries.
       }
     }
   }

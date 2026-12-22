@@ -2,6 +2,7 @@ import { Controller, Get, HttpCode, HttpStatus, HttpException } from '@nestjs/co
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 import { PrismaService } from '../../database/prisma.service';
+import { TelegramBotService } from '../telegram/telegram-bot.service';
 
 @Controller('health')
 export class HealthController {
@@ -10,6 +11,7 @@ export class HealthController {
   constructor(
     private readonly prisma: PrismaService,
     private readonly configService: ConfigService,
+    private readonly telegramBot: TelegramBotService,
   ) {}
 
   @Get()
@@ -33,6 +35,20 @@ export class HealthController {
       throw new HttpException(body, HttpStatus.SERVICE_UNAVAILABLE);
     }
 
+    return body;
+  }
+
+  /**
+   * Separate from `/health`, which the container HEALTHCHECK uses: a dead bot
+   * must raise an alert, not get the API restarted.
+   */
+  @Get('telegram-bot')
+  @HttpCode(HttpStatus.OK)
+  checkTelegramBot() {
+    const body = { ...this.telegramBot.getConnectionStatus(), timestamp: new Date().toISOString() };
+    if (body.status !== 'ok') {
+      throw new HttpException(body, HttpStatus.SERVICE_UNAVAILABLE);
+    }
     return body;
   }
 

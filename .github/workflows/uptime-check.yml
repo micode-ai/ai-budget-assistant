@@ -22,6 +22,8 @@ jobs:
             url: https://api.ai-budget.pl/api/v1/health
           - label: ai
             url: https://api.ai-budget.pl/api/v1/health/ai
+          - label: telegram-bot
+            url: https://api.ai-budget.pl/api/v1/health/telegram-bot
     steps:
       - name: Hit ${{ matrix.url }}
         id: probe

@@ -34,6 +34,8 @@ A Telegraf-based Telegram bot embedded in the NestJS API (`modules/telegram/`) t
 - **A new string shared by two or more bots goes in `common/bot-i18n/shared-messages.ts`**, not into this bot's `helpers/i18n.ts`.
 
 - **The webhook always carries a secret.** In webhook mode the bot registers `TELEGRAM_WEBHOOK_SECRET`, or a random per-process secret when it is unset, as Telegram's `secret_token`; `verifyWebhookSecret` compares it timing-safely and rejects everything in long-polling mode, where Telegram never calls the endpoint. Before ABA-626 an unset secret made the public webhook accept forged updates.
+- **The bot connects over IPv4 only, and never gives up ([ABA-1008](https://github.com/micode-ai/ai-budget-assistant/issues/1051)).** With both address families Node allows the IPv4 attempt 250 ms; the stalled event loop during app startup overruns it, and the container has no IPv6 route, so `getMe` failed with an empty `reason:`. It was tried once, which left the bot dead for a day behind a healthy API. Keep `family: 4` on the Telegraf agent, and route every failure through `onConnectionLost` (backoff 5–60 s, ops alert after 3 in a row, recovery message after 30 s stable). A successful one-off request from the container does not disprove this fault: it only happens during startup.
+- **`GET /api/v1/health/telegram-bot` is 503 while the bot is down.** It is separate from `/health` on purpose: the container HEALTHCHECK must not restart the API over a dead bot. The external `uptime-check.yml` probe also covers the case where the server cannot reach Telegram to send its own alert.
 
 ## Cross-references
 - Talks to: `ai-features` — `ChatHandler` and `VoiceHandler` call `ChatService` / `WhisperService` directly
@@ -44,7 +46,7 @@ A Telegraf-based Telegram bot embedded in the NestJS API (`modules/telegram/`) t
 Bot message handling → `apps/api/src/modules/telegram/` handler files. Localisation issues → `helpers/i18n.ts` and `common/bot-i18n/shared-messages.ts`. Ops alerts → `telegram.service.ts` and `.github/workflows/uptime-check.yml`.
 
 ## History
-ABA-319 (ops bot split) · ABA-462 (shared bot i18n) · ABA-482 (receipt line-item editing) · tech-debt `telegram-handlers-in-memory-state` (Redis-backed state).
+ABA-319 (ops bot split) · ABA-462 (shared bot i18n) · ABA-482 (receipt line-item editing) · ABA-1008 (self-reconnect and outage alert) · tech-debt `telegram-handlers-in-memory-state` (Redis-backed state).
 
 ## Charts
 `/stats` opens a type then period picker and sends a PNG chart; see [bot-charts](features/bot-charts.md).
