@@ -74,3 +74,9 @@ Si dos o más suscripciones activas parecen el mismo tipo de servicio (por ejemp
 Abre una suscripción mensual e introduce el precio de su plan anual. La app muestra lo que cuestan doce pagos mensuales, el precio anual, cuánto ahorrarías y en cuántos meses se amortiza el plan anual. **Cambiar a anual** pasa el ciclo a anual con ese precio; el primer cargo anual será en la próxima renovación. El precio se guarda en este dispositivo. Si el ahorro merece la pena, la lista muestra una línea de resumen.
 
 Las suscripciones canceladas pasan a la sección **Canceladas** y una tarjeta muestra cuánto ahorras al mes, más un total ahorrado estimado. Si reactivas una, sale del cálculo.
+
+## Pólizas de seguro
+
+Toca **Pólizas de seguro** encima de la lista de suscripciones (o busca **Seguros** en todas las funciones) para reunir las pólizas de hogar, salud, vida, viaje, mascota y coche. Indica la aseguradora, el tipo, la prima, la frecuencia, la fecha del próximo pago y, si quieres, el número de póliza y la categoría de gasto. Si pagas más de una vez al año, indica también la fecha de renovación.
+
+La pantalla muestra cuánto cuestan tus pólizas activas al año y qué parte de tus ingresos de los últimos 12 meses suponen. Recibirás un aviso 30 y 7 días antes de la renovación, cuando aún puedes comparar ofertas. Cada prima se registra como gasto en su fecha de pago, así que no la añadas otra vez.

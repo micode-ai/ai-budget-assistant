@@ -4533,6 +4533,12 @@ Se duas ou mais subscrições ativas parecerem o mesmo tipo de serviço (por exe
 Abra uma subscrição mensal e indique o preço do plano anual. A app mostra quanto custam doze pagamentos mensais, o preço anual, quanto pouparia e ao fim de quantos meses o plano anual compensa. **Mudar para anual** passa o ciclo a anual a esse preço; o primeiro débito anual será na próxima renovação. O preço fica neste dispositivo. Se a poupança valer a pena, a lista mostra uma linha de resumo.
 
 As subscrições canceladas passam para a secção **Cancelados** e um cartão mostra quanto poupa por mês, mais um total poupado estimado. Reativar uma retira-a do cálculo.
+
+## Apólices de seguro
+
+Toque em **Apólices de seguro** acima da lista de subscrições (ou procure **Seguros** em todas as funcionalidades) para juntar as apólices de casa, saúde, vida, viagem, animal e automóvel. Indique a seguradora, o tipo, o prémio, a periodicidade, a data do próximo pagamento e, se quiser, o número da apólice e a categoria de despesa. Se pagar mais do que uma vez por ano, indique também a data de renovação.
+
+O ecrã mostra quanto custam por ano as apólices ativas e que parte dos rendimentos dos últimos 12 meses representam. Recebe um lembrete 30 e 7 dias antes da renovação, quando ainda há tempo para comparar. Cada prémio é registado como despesa na data de pagamento, por isso não o adicione outra vez.
 `,
   },
   {

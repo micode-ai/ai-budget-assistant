@@ -20,6 +20,7 @@ import { formatCurrency } from '@budget/shared-utils';
 import type { UserSubscription } from '@budget/shared-types';
 import { SubscriptionCalendarView } from '@/components/subscriptions/SubscriptionCalendarView';
 import { fontFamilies } from '@/theme/typography';
+import { InsuranceLink } from '@/components/subscriptions/InsuranceLink';
 import { OverlapCard } from '@/components/subscriptions/OverlapCard';
 import { findOverlapGroups } from '@/features/subscriptions/overlapGroups';
 import { buildCancelTarget } from '@/features/subscriptions/cancelGuides';
@@ -226,6 +227,7 @@ export default function SubscriptionsScreen() {
           <Ionicons name="repeat-outline" size={56} color={theme.colors.textTertiary} />
           <Text style={styles.emptyTitle}>{t('subscriptionManager.emptyTitle')}</Text>
           <Text style={styles.emptyText}>{t('subscriptionManager.emptyDescription')}</Text>
+          <InsuranceLink />
           {canEdit && (
             <TouchableOpacity
               style={styles.addButton}
@@ -253,6 +255,8 @@ export default function SubscriptionsScreen() {
           <Text style={styles.totalAmount}>{formatCurrency(monthlyTotal, userCurrency as any)}</Text>
           <Text style={styles.totalSub}>{t('subscriptionManager.activeCount', { count: activeSubscriptions.length })}</Text>
         </View>
+
+        <InsuranceLink />
 
         {annualSaving && (
           <View style={styles.totalCard}>

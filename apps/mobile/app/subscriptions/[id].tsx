@@ -16,7 +16,9 @@ import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useUserSubscriptionStore } from '@/stores/userSubscriptionStore';
 import { useAccountStore } from '@/stores/accountStore';
-import type { BillingCycle } from '@budget/shared-types';
+import type { BillingCycle, PolicyType } from '@budget/shared-types';
+import { PolicyFields } from '@/components/subscriptions/PolicyFields';
+import { isValidDateInput } from '@/features/subscriptions/insurancePolicies';
 import { useCancelGuide } from '@/features/subscriptions/useCancelGuide';
 import { AnnualPlanCard } from '@/components/subscriptions/AnnualPlanCard';
 
@@ -38,6 +40,10 @@ export default function SubscriptionDetailScreen() {
   const [nextRenewalDate, setNextRenewalDate] = useState(sub?.nextRenewalDate || '');
   const [notes, setNotes] = useState(sub?.notes || '');
   const [isActive, setIsActive] = useState(sub?.isActive ?? true);
+  const [policyType, setPolicyType] = useState<PolicyType>(sub?.policyType ?? 'other');
+  const [policyNumber, setPolicyNumber] = useState(sub?.policyNumber || '');
+  const [policyRenewalDate, setPolicyRenewalDate] = useState(sub?.policyRenewalDate || '');
+  const [categoryId, setCategoryId] = useState(sub?.categoryId || '');
   const [saving, setSaving] = useState(false);
 
   const openCancelGuide = useCancelGuide(sub?.name ?? name, async () => {
@@ -57,6 +63,10 @@ export default function SubscriptionDetailScreen() {
       setNextRenewalDate(sub.nextRenewalDate);
       setNotes(sub.notes || '');
       setIsActive(sub.isActive);
+      setPolicyType(sub.policyType ?? 'other');
+      setPolicyNumber(sub.policyNumber || '');
+      setPolicyRenewalDate(sub.policyRenewalDate || '');
+      setCategoryId(sub.categoryId || '');
     }
   }, [sub]);
 
@@ -80,6 +90,12 @@ export default function SubscriptionDetailScreen() {
       showAlert(t('common.error'), t('subscriptionManager.errorAmount'));
       return;
     }
+    const isPolicy = !!sub.policyType;
+    const renewal = billingCycle === 'yearly' ? '' : policyRenewalDate.trim();
+    if (isPolicy && (!isValidDateInput(nextRenewalDate) || (renewal && !isValidDateInput(renewal)))) {
+      showAlert(t('common.error'), t('insurance.errorDate'));
+      return;
+    }
     setSaving(true);
     try {
       await updateSubscription(id, {
@@ -89,6 +105,13 @@ export default function SubscriptionDetailScreen() {
         nextRenewalDate,
         notes: notes.trim() || null,
         isActive,
+        ...(isPolicy && {
+          policyType,
+          policyNumber: policyNumber.trim() || null,
+          policyRenewalDate: renewal || null,
+          // Only when changed, so an archived or not-yet-synced category is left as it is.
+          ...(categoryId !== (sub.categoryId || '') && { categoryId: categoryId || null }),
+        }),
       });
       router.back();
     } catch (e) {
@@ -121,7 +144,7 @@ export default function SubscriptionDetailScreen() {
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
 
         <View style={styles.section}>
-          <Text style={styles.label}>{t('subscriptionManager.fieldName')}</Text>
+          <Text style={styles.label}>{t(sub.policyType ? 'insurance.fieldName' : 'subscriptionManager.fieldName')}</Text>
           <TextInput
             style={[styles.input, !canEdit && styles.inputDisabled]}
             value={name}
@@ -162,7 +185,7 @@ export default function SubscriptionDetailScreen() {
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.label}>{t('subscriptionManager.fieldNextRenewal')}</Text>
+          <Text style={styles.label}>{t(sub.policyType ? 'insurance.fieldNextPayment' : 'subscriptionManager.fieldNextRenewal')}</Text>
           <TextInput
             style={[styles.input, !canEdit && styles.inputDisabled]}
             value={nextRenewalDate}
@@ -171,6 +194,21 @@ export default function SubscriptionDetailScreen() {
             placeholderTextColor={theme.colors.textTertiary}
           />
         </View>
+
+        {sub.policyType && (
+          <PolicyFields
+            type={policyType}
+            onTypeChange={setPolicyType}
+            number={policyNumber}
+            onNumberChange={setPolicyNumber}
+            showRenewalDate={billingCycle !== 'yearly'}
+            renewalDate={policyRenewalDate}
+            onRenewalDateChange={setPolicyRenewalDate}
+            categoryId={categoryId}
+            onCategoryChange={setCategoryId}
+            canEdit={canEdit}
+          />
+        )}
 
         <View style={styles.section}>
           <View style={styles.activeRow}>

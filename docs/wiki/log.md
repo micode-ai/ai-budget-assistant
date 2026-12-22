@@ -579,6 +579,7 @@ Newest last within each section.
 - 2026-12-22 · [ABA-1002](https://github.com/micode-ai/ai-budget-assistant/issues/1045) — category archive: choosing paths skip archived rows, showing paths keep them; new page `features/category-archive.md`, linked from index.
 - 2026-12-22 · [ABA-1003](https://github.com/micode-ai/ai-budget-assistant/issues/1046) — private expenses: redaction is a Prisma middleware; copies (push, feed, rules, exports, split notes in `/sync/pull`) need their own check, and mocked tests did not notice the middleware was never registered — `features/private-expense.md`.
 - 2026-12-22 · [ABA-1004](https://github.com/micode-ai/ai-budget-assistant/issues/1047) — two-factor sign-in: secret in its own table, enabling ends other sessions, a password reset clears the code limits; new page two-factor-authentication, auth updated
+- 2026-12-22 · [ABA-1005](https://github.com/micode-ai/ai-budget-assistant/issues/1048) — insurance policies are subscriptions with a `policyType`; payment date and contract renewal are separate fields. Pages: features/insurance-policies (new), features/subscription-manager, index.
 
 ## Queries
 

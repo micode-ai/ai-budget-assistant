@@ -978,6 +978,13 @@ function RootNavigator() {
           }}
         />
         <Stack.Screen
+          name="insurance/index"
+          options={{
+            headerShown: true,
+            title: t('insurance.title'),
+          }}
+        />
+        <Stack.Screen
           name="subscriptions/index"
           options={{
             headerShown: true,

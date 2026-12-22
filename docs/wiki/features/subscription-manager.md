@@ -53,6 +53,8 @@ inactive rows under a "Cancelled" title and a card "you save X/month by cancelli
 
 ## Invariants
 
+**A row with `policyType` is an insurance policy** ([insurance-policies](insurance-policies.md)): it is charged like any subscription but is left out of the overlap card and the cancelled-savings tally.
+
 **The savings tally sums one currency only** (the display currency, else the largest group) and never
 feeds spend, analytics, forecast or safe-to-spend. Rows cancelled before ABA-996 have no date: they
 count monthly, not cumulative. Not yet built: the gamification badge, and auto-reopening on a new

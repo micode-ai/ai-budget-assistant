@@ -1,5 +1,5 @@
 import { httpClient } from './http-client';
-import type { UserSubscription } from '@budget/shared-types';
+import type { InsuranceSummary, PolicyType, UserSubscription } from '@budget/shared-types';
 
 interface CreateUserSubscriptionInput {
   name: string;
@@ -10,6 +10,9 @@ interface CreateUserSubscriptionInput {
   categoryId?: string;
   notes?: string;
   detectedFrom?: string;
+  policyType?: PolicyType;
+  policyNumber?: string;
+  policyRenewalDate?: string;
 }
 
 interface UpdateUserSubscriptionInput {
@@ -22,11 +25,18 @@ interface UpdateUserSubscriptionInput {
   notes?: string | null;
   isActive?: boolean;
   cancelledAt?: string;
+  policyType?: PolicyType;
+  policyNumber?: string | null;
+  policyRenewalDate?: string | null;
 }
 
 export const userSubscriptionsApi = {
   list() {
     return httpClient.request<UserSubscription[]>('/user-subscriptions');
+  },
+
+  getInsuranceSummary() {
+    return httpClient.request<InsuranceSummary>('/user-subscriptions/insurance-summary');
   },
 
   create(dto: CreateUserSubscriptionInput) {

@@ -43,7 +43,7 @@ export function findOverlapGroups(
 ): OverlapGroup[] {
   const byCat = new Map<OverlapCategory, UserSubscription[]>();
   for (const s of subs) {
-    if (!s.isActive) continue;
+    if (!s.isActive || s.policyType) continue;
     const cat = guessOverlapCategory(s.name);
     if (!cat) continue;
     byCat.set(cat, [...(byCat.get(cat) ?? []), s]);

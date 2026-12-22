@@ -36,7 +36,7 @@ function makeService(overrides: {
       delete: overrides.delete ?? jest.fn().mockResolvedValue(makeSub()),
     },
   };
-  const service = new UserSubscriptionsService(prisma);
+  const service = new UserSubscriptionsService(prisma, {} as any);
   return { service, prisma };
 }
 
@@ -177,5 +177,35 @@ describe('cancelledAt (savings tally, ABA-996)', () => {
     const { service, prisma } = makeService({ findFirst: jest.fn().mockResolvedValue(makeSub({ isActive: false })) });
     await service.update('acc-1', 'sub-1', { name: 'X' });
     expect('cancelledAt' in prisma.userSubscription.update.mock.calls[0][0].data).toBe(false);
+  });
+});
+
+describe('insuranceSummary', () => {
+  const run = async (policies: unknown[], incomes: unknown[]) => {
+    const prisma: any = {
+      userSubscription: { findMany: jest.fn().mockResolvedValue(policies) },
+      income: { findMany: jest.fn().mockResolvedValue(incomes) },
+    };
+    const fx: any = { getRates: jest.fn().mockResolvedValue({ rates: { EUR: 0.5 } }) };
+    return new UserSubscriptionsService(prisma, fx).insuranceSummary('acc-1', 'PLN');
+  };
+
+  it('annualises premiums, converts them and relates them to income', async () => {
+    const r = await run(
+      [
+        makeSub({ amount: 100, currencyCode: 'PLN', billingCycle: 'monthly', policyType: 'life' }),
+        makeSub({ amount: 300, currencyCode: 'EUR', billingCycle: 'yearly', policyType: 'home' }),
+      ],
+      [{ amount: 36000, currencyCode: 'PLN' }],
+    );
+    expect(r).toMatchObject({ yearlyTotal: 1800, policyCount: 2, incomeShare: 5, fxApproximate: false });
+  });
+
+  it('excludes unknown currencies and gives no share against partial income', async () => {
+    const r = await run(
+      [makeSub({ amount: 100, currencyCode: 'CHF', billingCycle: 'yearly', policyType: 'car' })],
+      [{ amount: 10, currencyCode: 'PLN' }, { amount: 10, currencyCode: 'CHF' }],
+    );
+    expect(r).toMatchObject({ yearlyTotal: 0, excludedCount: 1, incomeShare: null, fxApproximate: true });
   });
 });

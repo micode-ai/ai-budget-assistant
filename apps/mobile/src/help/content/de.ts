@@ -4436,6 +4436,12 @@ Wenn zwei oder mehr aktive Abos wie derselbe Diensttyp aussehen (z. B. zwei Stre
 Öffne ein monatliches Abo und gib den Preis des Jahrestarifs ein. Die App zeigt, was zwölf Monatszahlungen kosten, den Jahrespreis, deine Ersparnis und nach wie vielen Monaten sich der Jahrestarif lohnt. **Auf jährlich wechseln** stellt den Zyklus auf jährlich zu diesem Preis um; die erste Jahresbelastung erfolgt am nächsten Verlängerungstermin. Der Preis bleibt auf diesem Gerät. Lohnt sich ein Wechsel, zeigt die Liste eine Zusammenfassung.
 
 Gekündigte Abos wandern in den Bereich **Gekündigt**; eine Karte zeigt, wie viel du pro Monat sparst, plus eine geschätzte Gesamtersparnis. Wenn du eines wieder aktivierst, verschwindet es aus der Rechnung.
+
+## Versicherungspolicen
+
+Tippe über der Abo-Liste auf **Versicherungspolicen** (oder suche **Versicherungen** unter allen Funktionen), um Policen für Wohnen, Gesundheit, Leben, Reise, Haustier und Auto an einem Ort zu halten. Gib Versicherer, Art, Prämie, Zahlungsrhythmus, nächsten Zahlungstermin und auf Wunsch Policennummer und Ausgabenkategorie an. Zahlst du öfter als jährlich, gib auch das Verlängerungsdatum an.
+
+Der Bildschirm zeigt, was deine aktiven Policen pro Jahr kosten und welcher Anteil deines Einkommens der letzten 12 Monate das ist. Du wirst 30 und 7 Tage vor der Verlängerung erinnert, solange noch Zeit zum Vergleichen ist. Jede Prämie wird am Zahlungstag als Ausgabe erfasst, trage sie also nicht zusätzlich ein.
 `,
   },
   {

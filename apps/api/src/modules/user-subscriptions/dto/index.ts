@@ -12,6 +12,9 @@ import {
 const BILLING_CYCLES = ['monthly', 'yearly', 'quarterly', 'weekly'] as const;
 type BillingCycle = (typeof BILLING_CYCLES)[number];
 
+export const POLICY_TYPES = ['home', 'health', 'life', 'travel', 'pet', 'car', 'other'] as const;
+type PolicyType = (typeof POLICY_TYPES)[number];
+
 export class CreateUserSubscriptionDto {
   @IsString()
   @MaxLength(200)
@@ -44,6 +47,19 @@ export class CreateUserSubscriptionDto {
   @IsString()
   @MaxLength(100)
   detectedFrom?: string;
+
+  @IsOptional()
+  @IsIn(POLICY_TYPES)
+  policyType?: PolicyType | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  policyNumber?: string | null;
+
+  @IsOptional()
+  @IsDateString()
+  policyRenewalDate?: string | null;
 }
 
 export class UpdateUserSubscriptionDto {
@@ -86,4 +102,17 @@ export class UpdateUserSubscriptionDto {
   @IsOptional()
   @IsDateString()
   cancelledAt?: string;
+
+  @IsOptional()
+  @IsIn(POLICY_TYPES)
+  policyType?: PolicyType | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  policyNumber?: string | null;
+
+  @IsOptional()
+  @IsDateString()
+  policyRenewalDate?: string | null;
 }

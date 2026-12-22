@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { MMKV } from 'react-native-mmkv';
 import { api } from '@/services/api';
 import { useAccountStore } from '@/stores/accountStore';
-import type { UserSubscription, BillingCycle } from '@budget/shared-types';
+import type { UserSubscription, BillingCycle, PolicyType } from '@budget/shared-types';
 
 /**
  * Last loaded list per account, so the offline Safe-to-Spend can still count
@@ -37,6 +37,9 @@ interface CreateInput {
   categoryId?: string;
   notes?: string;
   detectedFrom?: string;
+  policyType?: PolicyType;
+  policyNumber?: string;
+  policyRenewalDate?: string;
 }
 
 interface UpdateInput {
@@ -49,6 +52,9 @@ interface UpdateInput {
   notes?: string | null;
   isActive?: boolean;
   cancelledAt?: string;
+  policyType?: PolicyType;
+  policyNumber?: string | null;
+  policyRenewalDate?: string | null;
 }
 
 interface UserSubscriptionState {

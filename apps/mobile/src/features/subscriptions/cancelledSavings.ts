@@ -31,7 +31,8 @@ export function computeCancelledSavings(
   preferredCurrency: string,
   now: Date = new Date(),
 ): CancelledSavings | null {
-  const cancelled = subs.filter((s) => !s.isActive && s.monthlyEquivalent > 0);
+  // A replaced insurance policy is not a saving: the cover moved to another row.
+  const cancelled = subs.filter((s) => !s.isActive && !s.policyType && s.monthlyEquivalent > 0);
   if (cancelled.length === 0) return null;
 
   const groups = new Map<string, UserSubscription[]>();

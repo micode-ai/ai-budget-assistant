@@ -4513,6 +4513,12 @@ Als twee of meer actieve abonnementen op hetzelfde soort dienst lijken (bijvoorb
 Open een maandelijks abonnement en vul de prijs van het jaarplan in. De app toont wat twaalf maandbetalingen kosten, de jaarprijs, hoeveel je bespaart en na hoeveel maanden het jaarplan zich terugverdient. **Overstappen op jaarlijks** zet de cyclus op jaarlijks tegen die prijs; de eerste jaarlijkse afschrijving valt op de volgende verlenging. De prijs blijft op dit apparaat. Is de besparing de moeite waard, dan toont de lijst een samenvattende regel.
 
 Opgezegde abonnementen verhuizen naar het gedeelte **Opgezegd**, en een kaart toont wat je per maand bespaart plus een geschat totaal tot nu toe. Weer inschakelen haalt het uit de berekening.
+
+## Verzekeringspolissen
+
+Tik boven de abonnementenlijst op **Verzekeringspolissen** (of zoek **Verzekeringen** bij alle functies) om polissen voor woning, zorg, leven, reis, huisdier en auto op één plek te bewaren. Vul verzekeraar, soort, premie, betaalfrequentie, volgende betaaldatum en eventueel polisnummer en uitgavencategorie in. Betaal je vaker dan jaarlijks, vul dan ook de verlengdatum in.
+
+Het scherm toont wat je actieve polissen per jaar kosten en welk deel van je inkomen van de afgelopen 12 maanden dat is. Je krijgt 30 en 7 dagen voor de verlenging een herinnering, wanneer je nog kunt vergelijken. Elke premie wordt op de betaaldag als uitgave geboekt, voeg die dus niet nog eens toe.
 `,
   },
   {

@@ -9,13 +9,15 @@ import {
 } from 'react-native';
 import { showAlert } from '@/utils/alert';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { router, useLocalSearchParams } from 'expo-router';
+import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useUserSubscriptionStore } from '@/stores/userSubscriptionStore';
 import { useAuthStore } from '@/stores/authStore';
-import type { BillingCycle } from '@budget/shared-types';
+import type { BillingCycle, PolicyType } from '@budget/shared-types';
+import { PolicyFields } from '@/components/subscriptions/PolicyFields';
+import { isValidDateInput } from '@/features/subscriptions/insurancePolicies';
 import { parseSubscriptionCurrencyParam } from '@/features/contextHints/recurringHints';
 
 const BILLING_CYCLES: BillingCycle[] = ['monthly', 'yearly', 'quarterly', 'weekly'];
@@ -35,11 +37,16 @@ export default function NewSubscriptionScreen() {
   const theme = useTheme();
   const styles = useStyles(createStyles);
 
-  const params = useLocalSearchParams<{ name?: string; amount?: string; detectedFrom?: string; currencyCode?: string }>();
+  const params = useLocalSearchParams<{ name?: string; amount?: string; detectedFrom?: string; currencyCode?: string; policy?: string }>();
+  const isPolicy = params.policy === '1';
 
   const [name, setName] = useState(params.name || '');
   const [amount, setAmount] = useState(params.amount || '');
-  const [billingCycle, setBillingCycle] = useState<BillingCycle>('monthly');
+  const [billingCycle, setBillingCycle] = useState<BillingCycle>(isPolicy ? 'yearly' : 'monthly');
+  const [policyType, setPolicyType] = useState<PolicyType>('home');
+  const [policyNumber, setPolicyNumber] = useState('');
+  const [policyRenewalDate, setPolicyRenewalDate] = useState('');
+  const [categoryId, setCategoryId] = useState('');
   const [nextRenewalDate, setNextRenewalDate] = useState(getDefaultNextRenewal());
   const [notes, setNotes] = useState('');
   const [saving, setSaving] = useState(false);
@@ -61,6 +68,12 @@ export default function NewSubscriptionScreen() {
       return;
     }
 
+    const renewal = billingCycle === 'yearly' ? '' : policyRenewalDate.trim();
+    if (isPolicy && (!isValidDateInput(nextRenewalDate) || (renewal && !isValidDateInput(renewal)))) {
+      showAlert(t('common.error'), t('insurance.errorDate'));
+      return;
+    }
+
     setSaving(true);
     try {
       await createSubscription({
@@ -71,6 +84,12 @@ export default function NewSubscriptionScreen() {
         nextRenewalDate,
         notes: notes.trim() || undefined,
         detectedFrom: params.detectedFrom || undefined,
+        ...(isPolicy && {
+          policyType,
+          policyNumber: policyNumber.trim() || undefined,
+          policyRenewalDate: renewal || undefined,
+          categoryId: categoryId || undefined,
+        }),
       });
       router.back();
     } catch (e) {
@@ -82,15 +101,16 @@ export default function NewSubscriptionScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
+      {isPolicy && <Stack.Screen options={{ title: t('insurance.addTitle') }} />}
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
 
         <View style={styles.section}>
-          <Text style={styles.label}>{t('subscriptionManager.fieldName')}</Text>
+          <Text style={styles.label}>{t(isPolicy ? 'insurance.fieldName' : 'subscriptionManager.fieldName')}</Text>
           <TextInput
             style={styles.input}
             value={name}
             onChangeText={setName}
-            placeholder={t('subscriptionManager.fieldNamePlaceholder')}
+            placeholder={isPolicy ? undefined : t('subscriptionManager.fieldNamePlaceholder')}
             placeholderTextColor={theme.colors.textTertiary}
           />
         </View>
@@ -125,7 +145,7 @@ export default function NewSubscriptionScreen() {
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.label}>{t('subscriptionManager.fieldNextRenewal')}</Text>
+          <Text style={styles.label}>{t(isPolicy ? 'insurance.fieldNextPayment' : 'subscriptionManager.fieldNextRenewal')}</Text>
           <TextInput
             style={styles.input}
             value={nextRenewalDate}
@@ -135,13 +155,28 @@ export default function NewSubscriptionScreen() {
           />
         </View>
 
+        {isPolicy && (
+          <PolicyFields
+            type={policyType}
+            onTypeChange={setPolicyType}
+            number={policyNumber}
+            onNumberChange={setPolicyNumber}
+            showRenewalDate={billingCycle !== 'yearly'}
+            renewalDate={policyRenewalDate}
+            onRenewalDateChange={setPolicyRenewalDate}
+            categoryId={categoryId}
+            onCategoryChange={setCategoryId}
+            canEdit
+          />
+        )}
+
         <View style={styles.section}>
           <Text style={styles.label}>{t('subscriptionManager.fieldNotes')}</Text>
           <TextInput
             style={[styles.input, styles.notesInput]}
             value={notes}
             onChangeText={setNotes}
-            placeholder={t('subscriptionManager.fieldNotesPlaceholder')}
+            placeholder={isPolicy ? undefined : t('subscriptionManager.fieldNotesPlaceholder')}
             placeholderTextColor={theme.colors.textTertiary}
             multiline
             numberOfLines={3}

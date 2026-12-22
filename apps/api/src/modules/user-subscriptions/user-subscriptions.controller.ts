@@ -28,6 +28,11 @@ export class UserSubscriptionsController {
     return this.service.findAll(req.accountId);
   }
 
+  @Get('insurance-summary')
+  insuranceSummary(@Req() req: AuthenticatedRequest) {
+    return this.service.insuranceSummary(req.accountId, req.user.currencyCode || 'USD');
+  }
+
   @Post()
   @UseGuards(new ViewerBlockGuard())
   create(@Req() req: AuthenticatedRequest, @Body() dto: CreateUserSubscriptionDto) {

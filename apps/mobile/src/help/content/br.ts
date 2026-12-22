@@ -4533,6 +4533,12 @@ Se duas ou mais assinaturas ativas parecerem o mesmo tipo de serviço (por exemp
 Abra uma assinatura mensal e informe o preço do plano anual. O app mostra quanto custam doze pagamentos mensais, o preço anual, quanto você economizaria e em quantos meses o plano anual se paga. **Mudar para anual** passa o ciclo para anual nesse preço; a primeira cobrança anual será na próxima renovação. O preço fica neste dispositivo. Se a economia valer a pena, a lista mostra uma linha de resumo.
 
 As assinaturas canceladas vão para a seção **Cancelados** e um cartão mostra quanto você economiza por mês, mais um total economizado estimado. Reativar uma a remove do cálculo.
+
+## Apólices de seguro
+
+Toque em **Apólices de seguro** acima da lista de assinaturas (ou procure **Seguros** em todas as funções) para reunir as apólices de casa, saúde, vida, viagem, pet e carro. Informe a seguradora, o tipo, o prêmio, a frequência, a data do próximo pagamento e, se quiser, o número da apólice e a categoria de despesa. Se você paga mais de uma vez por ano, informe também a data de renovação.
+
+A tela mostra quanto as apólices ativas custam por ano e qual parte da sua renda dos últimos 12 meses isso representa. Você recebe um lembrete 30 e 7 dias antes da renovação, quando ainda dá tempo de comparar. Cada prêmio é registrado como despesa na data do pagamento, então não o adicione de novo.
 `,
   },
   {

@@ -325,6 +325,7 @@ the section you came for — it states what must not break and why. A missing se
 
 ### Recurring charges
 - [subscription-cancel-guides](features/subscription-cancel-guides.md) — "Cancel or manage" link per tracked subscription, static catalog
+- [insurance-policies](features/insurance-policies.md) — insurance premiums and renewal dates on top of tracked subscriptions
 - [subscription-manager](features/subscription-manager.md) — tracking the user's own subscriptions,
   renewal reminders, auto-booked renewals (not Stripe)
 - [recurring-expenses](features/recurring-expenses.md) — Repeat-marked expenses cloned by a daily cron, and why Stop is per row

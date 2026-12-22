@@ -4532,6 +4532,12 @@ If two or more active subscriptions look like the same kind of service (for exam
 Open a monthly subscription and enter the price of its annual plan. The app shows what twelve monthly payments cost, the annual price, how much you would save and after how many months the annual plan pays off. **Switch to annual** changes the billing cycle to yearly at that price; the first yearly charge falls on the next renewal date. The price stays on this device. When savings are worthwhile, the list shows a summary line.
 
 Cancelled subscriptions move to a **Cancelled** section, and a card shows how much you save per month by cancelling them, plus an estimated total saved so far. Turning one back on removes it from the tally.
+
+## Insurance policies
+
+Tap **Insurance policies** above the subscription list (or find **Insurance** in All features) to keep home, health, life, travel, pet and car policies in one place. Add the insurer, type, premium, billing cycle, next payment date and, if you like, the policy number and expense category. For premiums paid more often than yearly, also enter the date the policy renews.
+
+The screen shows what your active policies cost per year and what share of your last 12 months of income that is. You get a reminder 30 and 7 days before a policy renews, while there is still time to compare offers. Each premium is recorded as an expense on its payment date, so do not add it a second time.
 `,
   },
   {
