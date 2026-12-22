@@ -645,6 +645,11 @@ export default {
     pinConversation: 'Anheften',
     unpinConversation: 'Nicht mehr anheften',
   },
+  expenseDraft: {
+    resume: 'Entwurf fortsetzen',
+    discard: 'Entwurf verwerfen',
+    discardTitle: 'Diese unfertige Ausgabe verwerfen?',
+  },
   expenseNew: {
     amountPlaceholder: '0,00',
     description: 'Beschreibung',

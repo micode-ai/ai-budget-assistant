@@ -653,6 +653,11 @@ export default {
     pinConversation: 'Закріпити',
     unpinConversation: 'Відкріпити',
   },
+  expenseDraft: {
+    resume: 'Продовжити чернетку',
+    discard: 'Видалити чернетку',
+    discardTitle: 'Видалити цю незавершену витрату?',
+  },
   expenseNew: {
     amountPlaceholder: '0.00',
     description: 'Опис',

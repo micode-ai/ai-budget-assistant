@@ -87,23 +87,10 @@ interface Props {
  * happens today on the routed screen and is not a regression introduced by
  * hosting it in a dialog.
  *
- * **Deliberately no "discard changes?" confirmation on close**, unlike
- * `ExpenseDialog.requestClose`. That guard is gated on `ExpenseDialog`'s own
- * `isEditing` toggle — an explicit, observable signal that the user chose to
- * start changing EXISTING data. This dialog has no such signal: `onDone` is
- * the only callback either create form exposes (per the fixed `{ initial?,
- * onDone }` / `{ initial?, onDone, onOpenVoice?, onOpenReceipt? }` shapes),
- * neither form reports whether any field was actually touched, and opening
- * this dialog IS the act of starting a create — there's no untouched "view"
- * state to compare against the way there is for an existing row. Confirming
- * on every close (scrim click, Esc, or the header's X) regardless of whether
- * anything was typed would be more interruptive than useful, and building a
- * real dirty-tracking signal would mean adding a prop to forms that Tasks 1
- * and 2 shipped with a fixed, already-consumed interface. The accepted
- * trade-off is a stray click on the scrim can lose a half-filled NEW entry —
- * lower stakes than `ExpenseDialog`'s case (an edit to data that already
- * existed before the dialog opened), but a real one; worth reconsidering if
- * either form ever grows a dirty-state signal for another reason.
+ * **No "discard changes?" confirmation on close.** A stray scrim click no longer
+ * loses a half-filled expense: `ExpenseCreateForm` keeps it as a draft
+ * (`useExpenseDraft`) and the list offers to resume it. A half-filled income has
+ * no draft and is still lost.
  *
  * **`CreateCategoryModal`** (rendered by both create forms) is itself an RN
  * `Modal`, so opening it from within this one nests a second `Modal` inside

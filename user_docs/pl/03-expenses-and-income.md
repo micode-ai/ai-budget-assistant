@@ -159,6 +159,10 @@ Wydatek, który jest już częścią serii, pokazuje na ekranie szczegółów ba
 
 Wydatki cykliczne mają na liście transakcji ikonę powtarzania. Aby widzieć tylko je, włącz **Tylko cykliczne** nad listą (na komputerze także w panelu filtrów).
 
+### Niedokończone wydatki
+
+Jeśli zamkniesz formularz nowego wydatku bez zapisywania, wpisane dane zostaną zachowane jako szkic. Nad listą transakcji pojawi się wiersz **Wróć do szkicu**: dotknij go, aby dokończyć, albo dotknij krzyżyka, aby odrzucić szkic. Możesz też przytrzymać przycisk dodawania. Dla każdego konta przechowywany jest jeden szkic, tylko na tym urządzeniu, przez 7 dni. Usuwa go wylogowanie, zmiana konta i zapisanie wydatku.
+
 ### Szybsze sposoby dodawania wydatków
 
 Wpisywanie każdego wydatku ręcznie to najwolniejsza droga. Gdy dodasz ręcznie około dziesięciu wydatków, aplikacja jednorazowo podpowie szybsze sposoby — każdy otwiera swój ekran:

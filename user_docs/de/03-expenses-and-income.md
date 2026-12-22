@@ -159,6 +159,10 @@ Eine Ausgabe, die bereits Teil einer Serie ist, zeigt auf ihrer Detailseite stat
 
 Wiederkehrende Ausgaben tragen in der Umsatzliste ein Wiederholungssymbol. Um nur sie zu sehen, aktiviere **Nur wiederkehrende** über der Liste (am Computer auch im Filterbereich).
 
+### Unfertige Ausgaben
+
+Wenn du das Formular für eine neue Ausgabe verlässt, ohne zu speichern, bleibt die Eingabe als Entwurf erhalten. Über der Transaktionsliste erscheint die Zeile **Entwurf fortsetzen**: Tippe darauf, um weiterzumachen, oder auf das Kreuz, um den Entwurf zu verwerfen. Du kannst auch die Hinzufügen-Schaltfläche gedrückt halten. Pro Konto wird ein Entwurf 7 Tage lang nur auf diesem Gerät gespeichert. Beim Abmelden oder Kontowechsel wird er gelöscht, ebenso nach dem Speichern der Ausgabe.
+
 ### Schnellere Wege, Ausgaben zu erfassen
 
 Jede Ausgabe von Hand einzutippen ist der langsamste Weg. Wenn du etwa zehn Ausgaben von Hand erfasst hast, zeigt die App einmalig schnellere Möglichkeiten — jede öffnet ihren eigenen Bildschirm:

@@ -581,6 +581,7 @@ Newest last within each section.
 - 2026-12-22 · [ABA-1004](https://github.com/micode-ai/ai-budget-assistant/issues/1047) — two-factor sign-in: secret in its own table, enabling ends other sessions, a password reset clears the code limits; new page two-factor-authentication, auth updated
 - 2026-12-22 · [ABA-1005](https://github.com/micode-ai/ai-budget-assistant/issues/1048) — insurance policies are subscriptions with a `policyType`; payment date and contract renewal are separate fields. Pages: features/insurance-policies (new), features/subscription-manager, index.
 - 2026-12-22 · [ABA-1006](https://github.com/micode-ai/ai-budget-assistant/issues/1049) — bank loans store terms only, the device computes the schedule; `parseAmount` cuts grouped numbers. Page `features/bank-loans.md`.
+- 2026-12-22 · [ABA-1007](https://github.com/micode-ai/ai-budget-assistant/issues/1050) — the add-expense form keeps one device-only draft; a new form field must be added to the draft too. Page `features/expense-drafts`, `index`.
 
 ## Queries
 

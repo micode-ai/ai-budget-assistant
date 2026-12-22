@@ -538,6 +538,10 @@ An expense that's already part of a series shows a **Part of a recurring series*
 
 Recurring expenses carry a repeat icon in the transactions list. To see only them, turn on **Recurring only** above the list (on a computer, also in the filter panel).
 
+### Unfinished expenses
+
+If you leave the new expense form before saving, what you typed is kept as a draft. A **Resume draft** row appears above the transaction list: tap it to carry on, or tap the cross to discard it. You can also long-press the add button. One draft is kept per account, on this device only, for 7 days. Signing out or switching accounts removes it. Saving the expense removes it too.
+
 ### Faster Ways to Add Expenses
 
 Typing every expense by hand is the slowest way in. After you have added about ten expenses by hand, the app shows a one-time suggestion with faster options — each one opens its own screen:

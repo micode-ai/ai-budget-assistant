@@ -653,6 +653,11 @@ export default {
     pinConversation: 'Przypnij',
     unpinConversation: 'Odepnij',
   },
+  expenseDraft: {
+    resume: 'Wróć do szkicu',
+    discard: 'Odrzuć szkic',
+    discardTitle: 'Odrzucić ten niedokończony wydatek?',
+  },
   expenseNew: {
     amountPlaceholder: '0,00',
     description: 'Opis',

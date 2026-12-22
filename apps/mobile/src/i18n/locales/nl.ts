@@ -645,6 +645,11 @@ export default {
     pinConversation: 'Vastzetten',
     unpinConversation: 'Losmaken',
   },
+  expenseDraft: {
+    resume: 'Concept hervatten',
+    discard: 'Concept verwijderen',
+    discardTitle: 'Deze onafgemaakte uitgave verwijderen?',
+  },
   expenseNew: {
     amountPlaceholder: '0,00',
     description: 'Omschrijving',

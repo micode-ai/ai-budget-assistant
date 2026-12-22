@@ -1031,7 +1031,7 @@ Toque no círculo de uma despesa para marcá-la como conferida com o seu banco. 
 6. Toque na **Data** — ela vem preenchida com o dia de hoje; toque nela para registrar a despesa em um dia anterior
 7. Selecione uma **Categoria** nos botões:
    - Alimentação e restaurantes, Mercado, Transporte, Compras, Entretenimento, Saúde e academia, Contas e serviços, Educação, Viagens, Café e bebidas, Assinaturas, Roupas, Cuidados pessoais
-   - Toque em **Todas…** para abrir a lista completa com busca e **Nova categoria**
+   - Toque em **Todas…** (no começo da linha) para abrir a lista completa com busca e **Nova categoria**
 8. Pesquise e selecione **Tags** (por exemplo, #chá, #cerveja, #mercado) — opcional
 9. Selecione **Adicionar ao projeto** (por exemplo, “Férias”) — opcional
 10. Toque em **Dividir despesa** para dividir a despesa entre várias categorias — opcional
@@ -1129,6 +1129,10 @@ Quando pagar, toque no lembrete ou em **Registrar** ao lado da conta: o formulá
 Uma despesa que já faz parte de uma série mostra, na tela de detalhes, o banner **Faz parte de uma série recorrente** em vez da chave, com o período (por exemplo, “Repete mensalmente”). Toque em **Parar recorrência** para encerrar a série — os pagamentos já registrados continuam, só os lembretes param.
 
 As despesas recorrentes têm um ícone de repetição na lista de transações. Para ver só elas, ative **Só recorrentes** acima da lista (no computador, também no painel de filtros).
+
+### Despesas não concluídas
+
+Se você sair do formulário de uma nova despesa sem salvar, o que foi digitado fica guardado como rascunho. A linha **Retomar rascunho** aparece acima da lista de transações: toque nela para continuar, ou no X para descartar. Você também pode manter pressionado o botão de adicionar. Fica um rascunho por conta, somente neste aparelho, por 7 dias. Ele é removido ao sair, ao trocar de conta e ao salvar a despesa.
 
 ### Formas mais rápidas de adicionar despesas
 
@@ -1239,6 +1243,8 @@ Abaixo do valor, escolha **Dinheiro**, **Cartão**, **Transferência** ou **Outr
 **Preenchido para você.** Um cupom escaneado preenche a forma de pagamento com o que está impresso (dinheiro, cartão, BLIK) e, quando o comprovante da maquininha mostra um número de cartão mascarado, também o cartão (por exemplo •1234); confira antes de salvar. A importação de extratos e as notificações do banco capturadas marcam pagamentos com cartão como **Cartão** e transferências e BLIK como **Transferência**. Saques e o que não estiver claro ficam em branco, e uma forma que você escolheu nunca é substituída.
 
 Se uma transação estiver em uma moeda diferente da principal, uma pequena linha cinza sob o valor mostra aproximadamente quanto é na sua moeda principal (por exemplo `≈ 54,10 PLN`) pela cotação de hoje. Fica oculta se a cotação for desconhecida e mascarada no modo privacidade.
+
+**Compartilhar uma transação.** Em uma despesa, toque no ícone de compartilhar para enviar um texto curto com o estabelecimento, a data, o valor e os itens do recibo. A categoria e a nota ficam ocultas, a menos que você as ative; o nome da conta e os saldos nunca são incluídos. Indisponível para despesas com criptografia de ponta a ponta.
 
 ## Entrada por voz e escaneamento de recibos
 URL: https://ai-budget.pl/help/br/voice-and-receipt/
@@ -2437,6 +2443,16 @@ Visível só para o Proprietário da conta — Editores e Visualizadores não ve
 - Veja os convites que ainda não foram aceitos
 - **Cancelar convite** — revogue um convite pendente
 
+## Despesas privadas (presentes e surpresas)
+
+Em uma conta compartilhada você pode ocultar dos outros com o que foi uma despesa. Ative **Ocultar dos outros** ao adicioná-la ou depois na própria despesa.
+
+Os outros continuam vendo a data, a categoria, quem adicionou e uma linha "Despesa privada". Eles não veem descrição, loja, observação, recibo, local, itens, tags nem comentários. O valor conta nos totais e orçamentos, então pode ser deduzido deles.
+
+Você pode definir uma **data de revelação**: nesse dia a despesa fica visível para todos.
+
+O dono da conta também não consegue ver. Só você pode editar, excluir ou revelar sua despesa privada. Não disponível em contas pessoais, de viagem ou criptografadas, nem para dívidas e despesas recorrentes. O chat de IA e os bots também ocultam os detalhes, inclusive de você.
+
 ## Funções e permissões
 
 | Permissão | Proprietário | Editor | Visualizador |
@@ -2912,6 +2928,8 @@ Chaves para as preferências de notificação:
 
 **Horário silencioso:** ative para reter as notificações não urgentes durante a noite (padrão 22:00–08:00, no seu fuso horário). Elas chegam quando a janela termina; os alertas de segurança sempre chegam na hora.
 
+**Modo ausente:** de férias ou doente? Escolha 7, 14 ou 30 dias para pausar os lembretes de registro, os avisos de lacunas, o resumo do mês e a lista de fechamento do mês até essa data. Os alertas de segurança, contas e contas compartilhadas continuam chegando. Toque em **Retomar agora** para terminar antes.
+
 ### Bot do Telegram
 
 Vincule sua conta do Telegram para receber notificações e gerenciar despesas pelo bot do Telegram. Veja [Bot do Telegram](./22-telegram-bot.md) para mais detalhes.
@@ -2921,6 +2939,8 @@ Vincule sua conta do Telegram para receber notificações e gerenciar despesas p
 Configure a criptografia de ponta a ponta (E2EE) para proteger seus dados financeiros. Veja [Criptografia](./15-encryption.md) para mais detalhes.
 
 **Compartilhar estatísticas de uso.** Abaixo da criptografia, esta chave decide se o app registra quais telas você abre e se ações como adicionar uma despesa dão certo. Nunca registra valores, nomes nem o que você digita. As estatísticas ficam vinculadas à sua conta, mostram para nós quais recursos são usados e são guardadas por 90 dias. Ela vem ligada por padrão e vale só para este dispositivo; desligá-la também apaga o que ainda não foi enviado.
+
+**Autenticação em duas etapas.** Opcional. Em Configurações → Segurança toque em **Ativar**, digite sua senha, escaneie o QR code com um app autenticador (no celular você pode abri-lo direto ou copiar a chave) e digite o código de 6 dígitos. Você recebe 10 códigos de recuperação exibidos uma única vez: guarde-os. Cada um substitui uma vez o código do app. A partir daí, entrar com e-mail e senha também pede um código. Entrar com o Google não (o Google tem sua própria segunda etapa), nem abrir o app com a digital ou com uma sessão salva. Os bots do Telegram, WhatsApp e Slack e os apps conectados não mudam. Para desativar é preciso um código ou código de recuperação; depois seus outros dispositivos são desconectados, assim como após usar um código de recuperação. Se perder o celular e os códigos, fale com o suporte. Contas que usam só o Google não têm senha para proteger, então a opção não aparece. Uma versão antiga do app não consegue pedir o código: atualize-o primeiro. Ao ativar, seus outros dispositivos também são desconectados.
 
 ## Categorias
 
@@ -3638,8 +3658,20 @@ Disponível em **todos os planos**:
   - **Onde o arquivo é salvo:** No Android, um seletor de pastas abre e o backup é gravado na pasta que você escolher — em seguida o app mostra o caminho exato. Se você pular o seletor (ou no iOS), o menu de compartilhamento do sistema abre para você usar “Salvar em Arquivos”, Downloads ou um serviço de armazenamento em nuvem. A mensagem de sucesso só aparece depois que o arquivo foi de fato salvo ou compartilhado.
 - **Importar backup** — importa um backup exportado anteriormente
 - Se a criptografia estiver ativada, os campos criptografados entram no backup do jeito que estão
+- **Último backup** — a linha acima do botão mostra a idade do backup mais recente desta conta e avisa quando não há nenhum ou ele tem mais de 3 meses. Contas com mais de 100 transações (totalmente criptografadas: mais de 20) também veem um cartão de lembrete na tela inicial; ao fechá-lo, ele fica oculto por 60 dias. Não enviamos e-mails nem notificações push.
 
 Acesse o backup em **Configurações** > **Relatórios e e-mail**.
+
+## Exportar todos os meus dados
+
+Leve tudo, de **todas as contas** de uma vez: **Configurações** > **Dados e relatórios** > **Exportar todos os meus dados**. Disponível em todos os planos.
+
+Você recebe um arquivo ZIP com o perfil e as configurações, uma tabela CSV de todas as despesas e receitas, os demais registros (conversas, metas, listas de compras, investimentos e mais) e um backup por conta que **Importar backup** consegue ler.
+
+- Das contas que pertencem a outra pessoa entram apenas os seus próprios lançamentos.
+- Fotos de recibos e anexos só entram se você ativar, até 100 MB.
+- Contas com criptografia de ponta a ponta são exportadas criptografadas e só o app consegue lê-las com a sua chave. Salve relatórios legíveis antes de sair.
+- O arquivo é criado no servidor, então sincronize antes. Até 5 exportações por hora.
 
 ## Relatórios por e-mail
 
@@ -3819,6 +3851,18 @@ Uma compra paga em parcelas — Klarna, PayPo, parcelamento sem juros na loja �
 Ao criar, nada é registrado. Cada linha mostra quantas parcelas foram pagas, o valor e a data da próxima e quanto falta; o topo do cartão mostra o que vence nos próximos 30 dias.
 
 Abra um parcelamento para ver todas as parcelas. **Pagar a próxima parcela** marca a próxima como paga e a registra como despesa com a data de hoje, na categoria do parcelamento. **Cancelar parcelamento** ignora as parcelas não pagas; as despesas já registradas continuam. Leitores de uma conta compartilhada veem os parcelamentos, mas não podem alterá-los. As parcelas recebem os mesmos lembretes das dívidas — 3 dias antes e no dia seguinte ao vencimento — e tocar no lembrete abre o parcelamento. No computador, o parcelamento e o formulário abrem em uma janela sobre a tela de dívidas.
+
+## Empréstimos bancários e financiamentos
+
+Um financiamento imobiliário, de carro ou empréstimo pessoal tem uma tela própria, **Empréstimos e financiamentos**: pelo botão na tela de dívidas e empréstimos ou em **Todos os recursos**.
+
+1. Toque em **Adicionar empréstimo**
+2. Informe nome, valor, moeda, taxa anual, prazo em meses, data de liberação e dia de pagamento
+3. Opcionalmente, o **texto do pagamento no banco**: despesas cujo estabelecimento ou descrição o contenha marcam as parcelas como pagas
+
+Você vê quanto falta, a parte já paga, os juros pagos, a próxima parcela, a data de quitação e o cronograma completo. Informe um **pagamento extra por mês** para ver quanto antes terminaria e quanto de juros economizaria.
+
+O cronograma é uma estimativa para parcelas fixas pagas em dia. Depois de uma amortização ou mudança de taxa, use **Ajustar ao saldo do banco**: informe o saldo do banco e o restante é recalculado. Empréstimos precisam de internet. Adicionar um não registra nenhuma despesa.
 
 ## Lembretes por notificação
 
@@ -4704,6 +4748,12 @@ Novos bancos são adicionados com o tempo. Se o seu ainda não estiver na lista,
 
 O app ignora as linhas que já existem na sua conta, comparando data, valor e moeda — importar o mesmo arquivo duas vezes não cria duplicatas. As linhas coincidentes ficam desmarcadas por padrão; marque de novo se for mesmo uma transação diferente.
 
+## Lançamentos confirmados pelo extrato
+
+Se você lança as despesas à mão, a prévia mostra quantas delas este extrato confirma. Com **Marcar como conferidos, junto com as linhas importadas** ativado (padrão), a importação marca esses lançamentos e os novos, mesmo que não haja nada novo para adicionar. Despesas em dinheiro nunca são marcadas. Desative para não marcar nada.
+
+Depois de importar, **Ver não conferidos** abre as transações nas datas do extrato só com as despesas não marcadas e que não são em dinheiro: o que o banco não mostra, lançamentos duplicados ou valores errados. Desfazer uma importação remove as linhas importadas, mas mantém as marcas nos seus lançamentos.
+
 ## Onde encontrar a exportação do seu banco
 
 - **mBank**: Web banking → Historia operacji → Eksport → CSV
@@ -4839,6 +4889,12 @@ Para juntar duas categorias, abra uma categoria, toque em **Mesclar com outra ca
 
 Quando não dá para excluir uma categoria porque ela ainda está em uso, a mensagem oferece **Mesclar com outra categoria** como saída. Só proprietários e editores podem mesclar, e apenas categorias do mesmo tipo (despesa com despesa, receita com receita). Categorias padrão não podem ser mescladas em outra, mas outras categorias podem ser mescladas nelas.
 
+### Arquivar categorias
+
+Não usa mais uma categoria, mas quer manter o histórico? Abra-a e toque em **Arquivar**. Ela deixa de aparecer na escolha ao adicionar transações e orçamentos, e a categorização automática para de escolhê-la. As subcategorias são arquivadas junto. Lançamentos anteriores, análises, orçamentos e pagamentos recorrentes continuam como estão.
+
+As categorias arquivadas ficam no final da tela; toque em **Restaurar** para recuperar uma. Criar uma categoria com o mesmo nome também a restaura. Uma regra de estabelecimento que aponte para uma categoria arquivada fica pausada até você restaurar a categoria ou excluir a regra. Arquivar exige conexão com a internet.
+
 ## Estabelecimentos
 
 Os estabelecimentos são criados automaticamente quando você adiciona despesas — por digitação manual, leitura de recibos ou voz. Use a tela Estabelecimentos para limpar duplicatas ou corrigir erros de digitação.
@@ -4964,6 +5020,18 @@ Abra uma assinatura e toque em **Cancelar ou gerenciar**. Para serviços popular
 ## Assinaturas sobrepostas
 
 Se duas ou mais assinaturas ativas parecerem o mesmo tipo de serviço (por exemplo, dois de vídeo), um cartão acima da lista mostra quantas são e o custo conjunto, com um link **Cancelar** para cada uma. Alguns planos agrupam vários serviços, então você pode dispensar o cartão com ✕; ele só volta se você adicionar outro serviço parecido.
+
+## Dica do plano anual
+
+Abra uma assinatura mensal e informe o preço do plano anual. O app mostra quanto custam doze pagamentos mensais, o preço anual, quanto você economizaria e em quantos meses o plano anual se paga. **Mudar para anual** passa o ciclo para anual nesse preço; a primeira cobrança anual será na próxima renovação. O preço fica neste dispositivo. Se a economia valer a pena, a lista mostra uma linha de resumo.
+
+As assinaturas canceladas vão para a seção **Cancelados** e um cartão mostra quanto você economiza por mês, mais um total economizado estimado. Reativar uma a remove do cálculo.
+
+## Apólices de seguro
+
+Toque em **Apólices de seguro** acima da lista de assinaturas (ou procure **Seguros** em todas as funções) para reunir as apólices de casa, saúde, vida, viagem, pet e carro. Informe a seguradora, o tipo, o prêmio, a frequência, a data do próximo pagamento e, se quiser, o número da apólice e a categoria de despesa. Se você paga mais de uma vez por ano, informe também a data de renovação.
+
+A tela mostra quanto as apólices ativas custam por ano e qual parte da sua renda dos últimos 12 meses isso representa. Você recebe um lembrete 30 e 7 dias antes da renovação, quando ainda dá tempo de comparar. Cada prêmio é registrado como despesa na data do pagamento, então não o adicione de novo.
 
 ## App web
 URL: https://ai-budget.pl/help/br/web-app/
@@ -5413,6 +5481,15 @@ Toque em qualquer produto para ver:
 - Um gráfico do histórico de preços ao longo do tempo
 - Uma tabela com o preço mais recente em cada loja onde você comprou esse produto, do mais barato para o mais caro
 - Uma opção para renomear o produto (veja abaixo)
+
+## Preço por kg ou litro
+
+Quando a linha da nota informa o tamanho da embalagem (por exemplo 500g ou 1L), o app também mostra o preço por kg ou litro ao lado do preço pago. A conferência de preços da nota faz o mesmo.
+
+- Toque em **Por kg** ou **Por litro** acima do gráfico para comparar pelo preço unitário (disponível quando todas as compras têm tamanho conhecido).
+- **Outros tamanhos de embalagem** mostra o mesmo produto em outros formatos, do mais barato por kg ou litro ao mais caro, para ver se a embalagem maior compensou.
+
+O tamanho é lido do texto da nota. Se não estiver claro, o preço unitário não aparece, e sempre vale conferir a nota.
 
 ## Buscando o histórico de preços de um produto
 
@@ -6225,6 +6302,10 @@ Quando um app tem várias contas, ele nos informa a qual conta cada solicitaçã
 - **Ver e adicionar suas receitas** — o app pode ler as receitas da conta conectada e, com a permissão de escrita, adicionar, alterar e excluir receitas. As receitas que ele adicionar mostram **Adicionado via** e o nome do app. Receitas criadas por uma transferência entre suas contas são somente leitura.
 - **Ver e gerenciar seus orçamentos** — o app pode ler seus orçamentos com o andamento do período atual e, com a permissão de escrita, criá-los, alterá-los e excluí-los.
 - **Ver os totais das suas receitas e gastos** — o app pode ler resumos: totais por categoria e por mês. Ele recebe esses totais, não os lançamentos individuais, e os valores são convertidos para a sua moeda de exibição.
+- **Ver quem deve para quem: nomes, valores e pagamentos** — o app pode ler as dívidas que você registrou: quem emprestou para quem, os valores, os pagamentos e os prazos.
+- **Ver suas listas de compras** — o app pode ler suas listas de compras e os itens delas.
+- **Ver suas metas de economia e o progresso** — o app pode ler suas metas com o valor-alvo, o valor guardado e o prazo.
+- **Adicionar, marcar, alterar e remover itens das listas de compras** — oferecido só a um assistente de IA, sob a chave **Permitir alterações**.
 
 Todo app conectado também pode ver o nome, o tipo e a moeda das contas que você marcou, além do seu nome. Ele nunca recebe seu endereço de e-mail e nunca pode ver uma conta que você não marcou.
 
@@ -6265,7 +6346,11 @@ Você pode permitir que um assistente de IA, como o Claude ou o ChatGPT, leia se
 2. O assistente abre uma página do AI Budget onde você entra normalmente. Ela mostra o nome do próprio assistente e o aviso **registrado automaticamente por um assistente de IA** — nós não verificamos esse assistente, então só conecte um que você mesmo tenha iniciado. Marque as contas que ele pode usar e toque em **Permitir**.
 3. Faça sua pergunta no assistente.
 
-Um assistente tem acesso **somente leitura**: ele pode ler despesas, receitas, categorias, orçamentos e totais de gastos, mas não pode adicionar, alterar nem excluir nada, nem baixar as fotos dos recibos. Contas com criptografia total não podem ser conectadas, e contas com criptografia de texto ocultam o texto criptografado, exatamente como acontece com qualquer app conectado.
+Por padrão, um assistente tem acesso **somente leitura**: ele pode ler os gastos com os itens das suas notas fiscais e os preços dos produtos em lojas diferentes, as receitas, as categorias, as tags, os projetos, os orçamentos, os totais de gastos, as dívidas, as listas de compras e as metas de economia — então você pode perguntar "quanto gastamos com fraldas este ano?", "onde a manteiga estava mais barata?" ou "quem ainda me deve dinheiro?". Ele não pode adicionar, alterar nem excluir nada, nem baixar fotos de notas. Contas com criptografia total não podem ser conectadas, e contas com criptografia de texto escondem o texto criptografado, como para qualquer app conectado; os itens das notas e os preços dos produtos não ficam disponíveis para elas.
+
+Se você conectou um assistente antes de dezembro de 2026, ele ainda não vê dívidas, listas de compras nem metas. Conecte-o de novo no assistente (no Claude: remova o conector e adicione-o outra vez) e permita as novas permissões.
+
+**Permitir alterações.** A página de conexão tem uma chave **Permitir alterações**, desligada por padrão. Com ela ligada, o assistente também pode adicionar, alterar e excluir gastos e receitas, e adicionar, marcar e remover itens das listas de compras — por exemplo, "adiciona 23,50 no Carrefour em mercado" ou "coloca leite e pão na lista". Ele pergunta antes de cada alteração, e o que ele adiciona mostra **Adicionado via** com o nome dele. Ele não pode alterar orçamentos, e contas com criptografia de texto continuam somente leitura. Para retirar a permissão, conecte o assistente de novo com a chave desligada.
 
 Para cortar o acesso de um assistente, abra **Configurações → Apps conectados** e toque em **Desconectar** ao lado dele. Ele perde o acesso na hora.
 

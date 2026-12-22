@@ -20,6 +20,8 @@ import { BulkActionBar } from '@/components/BulkActionBar';
 import { SummaryStrip } from './SummaryStrip';
 import { TransactionTable } from './TransactionTable';
 import { SavedViewsBar } from '../SavedViewsBar';
+import { ResumeDraftRow } from '../ResumeDraftRow';
+import { useExpenseDraftStore } from '@/stores/expenseDraftStore';
 import { ClearedBar } from '../ClearedBar';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useExchangeRateStore } from '@/stores/exchangeRateStore';
@@ -72,6 +74,8 @@ function matchesDynamicFacet(row: LedgerRow, chosen: string[], key: 'categoryId'
   const bucket = typeof value === 'string' && value.length > 0 ? value : '';
   return chosen.includes(bucket);
 }
+
+const RESUME_DRAFT = { resumeDraft: '1' };
 
 /**
  * Desktop transactions screen (design spec decision 3): a facet rail beside
@@ -179,6 +183,12 @@ export function ExpensesDesktop() {
   // buttons open `CreateDialog` in place instead, so they set this directly
   // rather than calling that handler.
   const [createKind, setCreateKind] = useState<'expense' | 'income' | null>(null);
+  const [resumingDraft, setResumingDraft] = useState(false);
+  const hasDraft = useExpenseDraftStore((s) => !!s.draft);
+  const resumeExpenseDraft = () => {
+    setResumingDraft(true);
+    setCreateKind('expense');
+  };
   // Task 10: the categorize review, opened from one of the two uncategorized
   // banners above `SummaryStrip`. Tri-state like `createKind` — `null` means
   // closed, `'expense'`/`'income'` says which banner opened it.
@@ -571,7 +581,12 @@ export function ExpensesDesktop() {
                 <Ionicons name="add" size={18} color={theme.colors.success} />
                 <Text style={styles.addIncomeButtonText}>{t('incomes.addIncome')}</Text>
               </Pressable>
-              <Pressable style={styles.addButton} onPress={() => setCreateKind('expense')} accessibilityRole="button">
+              <Pressable
+                style={styles.addButton}
+                onPress={() => setCreateKind('expense')}
+                onLongPress={hasDraft ? resumeExpenseDraft : undefined}
+                accessibilityRole="button"
+              >
                 <Ionicons name="add" size={18} color={theme.colors.textInverse} />
                 <Text style={styles.addButtonText}>{t('expenses.addExpense')}</Text>
               </Pressable>
@@ -605,6 +620,7 @@ export function ExpensesDesktop() {
 
         <View style={styles.mainColumn}>
           {savedViewsHintNode && <View style={styles.savedViewsHint}>{savedViewsHintNode}</View>}
+          <ResumeDraftRow onResume={resumeExpenseDraft} />
           <InboundReceiptsBanner desktop />
           <UncategorizedBanner onPress={() => setShowCategorize('expense')} />
           <UncategorizedBanner entityType="income" onPress={() => setShowCategorize('income')} />
@@ -818,7 +834,11 @@ export function ExpensesDesktop() {
         moveExpenseId={moveExpenseId}
         onCloseMove={() => setMoveExpenseId(null)}
         createKind={createKind}
-        onCloseCreateDialog={() => setCreateKind(null)}
+        createInitial={resumingDraft ? RESUME_DRAFT : undefined}
+        onCloseCreateDialog={() => {
+          setCreateKind(null);
+          setResumingDraft(false);
+        }}
         showCategorize={showCategorize}
         onCloseCategorize={() => setShowCategorize(null)}
         showBulkCategoryPicker={multiSelect.showBulkCategoryPicker}

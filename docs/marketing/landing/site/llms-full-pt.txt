@@ -1030,7 +1030,7 @@ Toque no círculo de uma despesa para a marcar como conferida com o seu banco. A
 6. Toque na **Data** — vem preenchida com o dia de hoje; toque nela para registar a despesa num dia anterior
 7. Selecione uma **Categoria** nos botões:
    - Alimentação e restaurantes, Supermercado, Transportes, Compras, Entretenimento, Saúde e fitness, Contas e serviços, Educação, Viagens, Café e bebidas, Subscrições, Vestuário, Cuidados pessoais
-   - Toque em **Todas…** para abrir a lista completa com pesquisa e **Nova categoria**
+   - Toque em **Todas…** (no início da fila) para abrir a lista completa com pesquisa e **Nova categoria**
 8. Pesquise e selecione **Etiquetas** (por exemplo, #chá, #cerveja, #supermercado) — opcional
 9. Selecione **Adicionar ao projeto** (por exemplo, «Férias») — opcional
 10. Toque em **Dividir despesa** para repartir a despesa por várias categorias — opcional
@@ -1128,6 +1128,10 @@ Quando pagar, toque no lembrete ou em **Registar** junto à conta: abre-se o for
 Uma despesa que já faz parte de uma série mostra, no ecrã de detalhes, a faixa **Faz parte de uma série recorrente** em vez do interruptor, com o período (por exemplo, «Repete-se mensalmente»). Toque em **Parar recorrência** para terminar a série — os pagamentos já registados mantêm-se, só os lembretes param.
 
 As despesas recorrentes têm um ícone de repetição na lista de movimentos. Para ver só essas, ative **Só recorrentes** por cima da lista (no computador, também no painel de filtros).
+
+### Despesas por terminar
+
+Se sair do formulário de uma nova despesa sem guardar, o que escreveu fica guardado como rascunho. Aparece a linha **Retomar rascunho** por cima da lista de transações: toque nela para continuar, ou na cruz para o descartar. Também pode manter premido o botão de adicionar. É guardado um rascunho por conta, apenas neste dispositivo, durante 7 dias. É removido ao terminar sessão, ao mudar de conta e ao guardar a despesa.
 
 ### Formas mais rápidas de adicionar despesas
 
@@ -1238,6 +1242,8 @@ Por baixo do valor, escolha **Dinheiro**, **Cartão**, **Transferência** ou **O
 **Preenchido por si.** Um talão digitalizado preenche o método de pagamento com o que imprime (numerário, cartão, BLIK) e, quando o talão do terminal mostra um número de cartão mascarado, também o cartão (por exemplo •1234); confirme antes de guardar. A importação de extratos e as notificações bancárias capturadas marcam os pagamentos com cartão como **Cartão** e as transferências e BLIK como **Transferência**. Levantamentos e tudo o que não for claro ficam em branco, e um método escolhido por si nunca é substituído.
 
 Se uma transação estiver numa moeda diferente da principal, uma pequena linha cinzenta sob o montante mostra aproximadamente o valor na sua moeda principal (por exemplo `≈ 54,10 PLN`) à taxa de hoje. Fica oculta se a taxa for desconhecida e mascarada no modo de privacidade.
+
+**Partilhar uma transação.** Numa despesa, toque no ícone de partilha para enviar um texto curto com o comerciante, a data, o valor e os artigos do talão. A categoria e a nota ficam ocultas a menos que as ative; o nome da conta e os saldos nunca são incluídos. Indisponível para despesas com cifragem ponta a ponta.
 
 ## Entrada por voz e digitalização de talões
 URL: https://ai-budget.pl/help/pt/voice-and-receipt/
@@ -2436,6 +2442,16 @@ Visível apenas para o Proprietário da conta — os Editores e Leitores não ve
 - Consulte os convites que ainda não foram aceites
 - **Cancelar convite** — revogue um convite pendente
 
+## Despesas privadas (presentes e surpresas)
+
+Numa conta partilhada pode ocultar aos outros em que foi gasta uma despesa. Ative **Ocultar aos outros** ao adicioná-la ou mais tarde na própria despesa.
+
+Os outros continuam a ver a data, a categoria, quem a adicionou e uma linha «Despesa privada». Não veem descrição, loja, nota, recibo, local, artigos, etiquetas nem comentários. O valor conta nos totais e orçamentos, pelo que pode ser deduzido a partir deles.
+
+Pode definir uma **data de revelação**: nesse dia a despesa fica visível para todos.
+
+O proprietário da conta também não consegue ver. Só você pode editar, eliminar ou revelar a sua despesa privada. Não disponível em contas pessoais, de viagem ou encriptadas, nem para dívidas e despesas recorrentes. O chat de IA e os bots também ocultam os detalhes, mesmo de si.
+
 ## Funções e permissões
 
 | Permissão | Proprietário | Editor | Leitor |
@@ -2911,6 +2927,8 @@ Interruptores para as preferências de notificação:
 
 **Horas de silêncio:** ative para reter as notificações não urgentes durante a noite (por defeito 22:00–08:00, no seu fuso horário). Chegam quando a janela termina; os alertas de segurança chegam sempre de imediato.
 
+**Modo ausente:** de férias ou doente? Escolha 7, 14 ou 30 dias para pausar os lembretes de registo, os avisos de lacunas, o resumo do mês e a lista de fecho do mês até essa data. Os alertas de segurança, faturas e contas partilhadas continuam a chegar. Toque em **Retomar agora** para terminar mais cedo.
+
 ### Bot do Telegram
 
 Associe a sua conta do Telegram para receber notificações e gerir despesas através do bot do Telegram. Consulte [Bot do Telegram](./22-telegram-bot.md) para mais detalhes.
@@ -2920,6 +2938,8 @@ Associe a sua conta do Telegram para receber notificações e gerir despesas atr
 Configure a encriptação ponto a ponto (E2EE) para proteger os seus dados financeiros. Consulte [Encriptação](./15-encryption.md) para mais detalhes.
 
 **Partilhar estatísticas de utilização.** Abaixo da encriptação, este interruptor decide se a app regista que ecrãs abre e se ações como adicionar uma despesa são concluídas. Nunca regista valores, nomes nem o que escreve. As estatísticas estão associadas à sua conta, mostram-nos que funcionalidades são usadas e são guardadas durante 90 dias. Está ativado por predefinição e aplica-se apenas a este dispositivo; desativá-lo também apaga o que ainda não foi enviado.
+
+**Autenticação de dois fatores.** Opcional. Em Definições → Segurança toque em **Ativar**, introduza a palavra-passe, leia o código QR com uma app de autenticação (no telemóvel pode abri-la diretamente ou copiar a chave) e escreva o código de 6 dígitos. Recebe 10 códigos de recuperação mostrados apenas uma vez: guarde-os. Cada um substitui uma vez o código da app. A partir daí, iniciar sessão com e-mail e palavra-passe também pede um código. Entrar com a Google não (a Google tem o seu próprio segundo passo), nem abrir a app com impressão digital ou com uma sessão guardada. Os bots do Telegram, WhatsApp e Slack e as apps ligadas não são afetados. Para desativar precisa de um código ou código de recuperação; depois a sessão é terminada nos outros dispositivos, tal como após usar um código de recuperação. Se perder o telemóvel e os códigos, contacte o suporte. As contas que só usam a Google não têm palavra-passe a proteger, por isso a opção não é apresentada. Uma versão antiga da app não consegue pedir o código: atualize-a primeiro. A ativação também termina a sessão nos outros dispositivos.
 
 ## Categorias
 
@@ -3637,8 +3657,20 @@ Disponível em **todos os planos**:
   - **Onde o ficheiro é guardado:** No Android, abre-se um seletor de pastas e a cópia de segurança é gravada na pasta que escolher — a aplicação mostra depois o caminho exato. Se ignorar o seletor (ou no iOS), abre-se a folha de partilha do sistema para poder usar «Guardar em Ficheiros» ou guardá-la nas Transferências ou num serviço de armazenamento na nuvem. A mensagem de sucesso só aparece depois de o ficheiro ter sido efetivamente guardado ou partilhado.
 - **Importar cópia de segurança** — importa uma cópia de segurança exportada anteriormente
 - Se a encriptação estiver ativa, os campos encriptados são incluídos tal como estão na cópia de segurança
+- **Última cópia** — a linha por cima do botão mostra a antiguidade da cópia mais recente desta conta e avisa se não houver nenhuma ou se tiver mais de 3 meses. Contas com mais de 100 transações (totalmente encriptadas: mais de 20) veem também um cartão de lembrete no ecrã inicial; ao fechá-lo fica oculto durante 60 dias. Não são enviados e-mails nem notificações push.
 
 Aceda à cópia de segurança em **Definições** > **Relatórios e e-mail**.
+
+## Exportar todos os meus dados
+
+Leve tudo, de **todas as contas** de uma vez: **Definições** > **Dados e relatórios** > **Exportar todos os meus dados**. Disponível em todos os planos.
+
+Recebe um ficheiro ZIP com o perfil e as definições, uma tabela CSV de todas as despesas e receitas, os restantes registos (conversas, objetivos, listas de compras, investimentos e mais) e uma cópia de segurança por conta que **Importar cópia de segurança** consegue ler.
+
+- Das contas que pertencem a outra pessoa só entram os seus próprios registos.
+- As fotos de recibos e os anexos só entram se os ativar, até 100 MB.
+- As contas com encriptação ponta a ponta são exportadas encriptadas e só a aplicação as consegue ler com a sua chave. Guarde relatórios legíveis antes de sair.
+- O ficheiro é criado no servidor, por isso sincronize primeiro. Até 5 exportações por hora.
 
 ## Relatórios por e-mail
 
@@ -3818,6 +3850,18 @@ Uma compra paga em partes — Klarna, PayPo, um crédito a 0% — pode ser acomp
 Ao criar o plano nada é registado. Cada linha mostra quantas prestações estão pagas, o valor e a data da próxima e quanto falta; o topo do cartão mostra o que vence nos próximos 30 dias.
 
 Abra um plano para ver o calendário completo. **Pagar a próxima prestação** marca-a como paga e regista-a como despesa com a data de hoje, na categoria do plano. **Cancelar plano** ignora as prestações por pagar; as despesas já registadas mantêm-se. Os leitores de uma conta partilhada veem os planos mas não os podem alterar. As prestações recebem os mesmos lembretes que as dívidas — 3 dias antes e no dia a seguir ao vencimento — e tocar no lembrete abre o plano. No computador, o plano e o formulário abrem numa janela sobre o ecrã de dívidas.
+
+## Empréstimos bancários e créditos
+
+Um crédito à habitação, automóvel ou pessoal tem o seu próprio ecrã **Empréstimos e créditos**: pelo botão no ecrã de dívidas e empréstimos ou em **Todas as funcionalidades**.
+
+1. Toque em **Adicionar empréstimo**
+2. Introduza nome, montante, moeda, taxa anual, prazo em meses, data de libertação e dia de pagamento
+3. Opcionalmente, o **texto do pagamento no banco**: as despesas cujo comerciante ou descrição o contenha marcam as prestações como pagas
+
+Vê o que falta pagar, a parte amortizada, os juros pagos, a próxima prestação, a data de fim e o plano completo. Introduza um **pagamento extra por mês** para ver quanto mais cedo terminaria e quantos juros pouparia.
+
+O plano é uma estimativa para prestações constantes pagas a tempo. Após uma amortização antecipada ou mudança de taxa, use **Acertar com o saldo do banco**: introduza o saldo do banco e o resto é recalculado. Os empréstimos precisam de ligação à Internet. Adicionar um não regista qualquer despesa.
 
 ## Lembretes por notificação
 
@@ -4703,6 +4747,12 @@ Vão sendo adicionados mais bancos ao longo do tempo. Se o seu ainda não estive
 
 A aplicação ignora as linhas que já existem na sua conta, comparando data, valor e moeda — importar o mesmo ficheiro duas vezes não cria duplicados. As linhas coincidentes ficam desmarcadas por predefinição; volte a marcar uma se for mesmo uma transação diferente.
 
+## Registos confirmados pelo extrato
+
+Se regista as despesas à mão, a pré-visualização mostra quantas delas este extrato confirma. Com **Marcá-los como verificados, tal como as linhas importadas** ativo (predefinição), a importação assinala esses registos e os novos, mesmo que não haja nada novo a acrescentar. As despesas em numerário nunca são assinaladas. Desative para não assinalar nada.
+
+Depois de importar, **Ver por verificar** abre as transações nas datas do extrato apenas com as despesas não assinaladas e sem ser em numerário: o que o banco não mostra, registos duplicados ou valores errados. Anular uma importação remove as linhas importadas, mas mantém as marcas nos seus registos.
+
 ## Onde encontrar a exportação do seu banco
 
 - **mBank**: Web banking → Historia operacji → Eksport → CSV
@@ -4838,6 +4888,12 @@ Para juntar duas categorias, abra uma categoria, toque em **Fundir noutra catego
 
 Quando não é possível eliminar uma categoria porque ainda está em uso, a mensagem oferece **Fundir noutra categoria** como solução. Só os proprietários e editores podem fundir, e apenas categorias do mesmo tipo (despesa com despesa, receita com receita). As categorias predefinidas não podem ser fundidas noutra, mas outras categorias podem ser fundidas nelas.
 
+### Arquivar categorias
+
+Já não usa uma categoria, mas quer manter o histórico? Abra-a e toque em **Arquivar**. Deixa de aparecer na escolha ao adicionar movimentos e orçamentos, e a categorização automática deixa de a escolher. As subcategorias são arquivadas com ela. Os registos anteriores, a análise, os orçamentos e os pagamentos recorrentes mantêm-se.
+
+As categorias arquivadas aparecem no fim do ecrã; toque em **Restaurar** para recuperar uma. Criar uma categoria com o mesmo nome também a restaura. Uma regra de comerciante que aponte para uma categoria arquivada fica em pausa até restaurar a categoria ou eliminar a regra. Arquivar requer ligação à internet.
+
 ## Comerciantes
 
 Os comerciantes são criados automaticamente quando adiciona despesas — por introdução manual, digitalização de talões ou voz. Use o ecrã Comerciantes para limpar duplicados ou corrigir erros de escrita.
@@ -4963,6 +5019,18 @@ Abra uma subscrição e toque em **Cancelar ou gerir**. Para serviços populares
 ## Subscrições sobrepostas
 
 Se duas ou mais subscrições ativas parecerem o mesmo tipo de serviço (por exemplo, dois de vídeo), um cartão acima da lista mostra quantas são e o custo conjunto, com uma ligação **Cancelar** para cada uma. Alguns planos agrupam vários serviços, por isso pode dispensar o cartão com ✕; só volta se adicionar outro serviço semelhante.
+
+## Dica do plano anual
+
+Abra uma subscrição mensal e indique o preço do plano anual. A app mostra quanto custam doze pagamentos mensais, o preço anual, quanto pouparia e ao fim de quantos meses o plano anual compensa. **Mudar para anual** passa o ciclo a anual a esse preço; o primeiro débito anual será na próxima renovação. O preço fica neste dispositivo. Se a poupança valer a pena, a lista mostra uma linha de resumo.
+
+As subscrições canceladas passam para a secção **Cancelados** e um cartão mostra quanto poupa por mês, mais um total poupado estimado. Reativar uma retira-a do cálculo.
+
+## Apólices de seguro
+
+Toque em **Apólices de seguro** acima da lista de subscrições (ou procure **Seguros** em todas as funcionalidades) para juntar as apólices de casa, saúde, vida, viagem, animal e automóvel. Indique a seguradora, o tipo, o prémio, a periodicidade, a data do próximo pagamento e, se quiser, o número da apólice e a categoria de despesa. Se pagar mais do que uma vez por ano, indique também a data de renovação.
+
+O ecrã mostra quanto custam por ano as apólices ativas e que parte dos rendimentos dos últimos 12 meses representam. Recebe um lembrete 30 e 7 dias antes da renovação, quando ainda há tempo para comparar. Cada prémio é registado como despesa na data de pagamento, por isso não o adicione outra vez.
 
 ## Aplicação web
 URL: https://ai-budget.pl/help/pt/web-app/
@@ -5412,6 +5480,15 @@ Toque em qualquer produto para ver:
 - Um gráfico do histórico de preços ao longo do tempo
 - Uma tabela com o preço mais recente em cada loja onde comprou esse produto, do mais barato para o mais caro
 - Uma opção para mudar o nome do produto (ver abaixo)
+
+## Preço por kg ou litro
+
+Quando a linha do talão indica o tamanho da embalagem (por exemplo 500g ou 1L), a aplicação mostra também o preço por kg ou litro junto ao preço pago. A verificação de preços do talão faz o mesmo.
+
+- Toque em **Por kg** ou **Por litro** por cima do gráfico para comparar pelo preço unitário (disponível quando todas as compras têm tamanho conhecido).
+- **Outros tamanhos de embalagem** mostra o mesmo produto noutros formatos, do mais barato por kg ou litro para o mais caro, para ver se a embalagem maior compensou.
+
+O tamanho é lido do texto do talão. Se não for claro, não é mostrado o preço unitário, e vale sempre a pena olhar para o talão.
 
 ## Pesquisar o histórico de preços de um produto
 
@@ -6224,6 +6301,10 @@ Quando uma aplicação tem várias contas, indica-nos a que conta se refere cada
 - **Ver e adicionar as suas receitas** — a aplicação pode ler as receitas da conta ligada e, com a permissão de escrita, adicionar, alterar e eliminar receitas. As receitas que adicionar mostram **Adicionado via** e o nome da aplicação. As receitas criadas por uma transferência entre as suas contas são só de leitura.
 - **Ver e gerir os seus orçamentos** — a aplicação pode ler os seus orçamentos com o progresso do período atual e, com a permissão de escrita, criá-los, alterá-los e eliminá-los.
 - **Ver os totais das suas receitas e gastos** — a aplicação pode ler resumos: totais por categoria e por mês. Partilha esses totais, não os registos individuais, e os valores são convertidos para a sua moeda de apresentação.
+- **Ver quem deve a quem: nomes, montantes e reembolsos** — a aplicação pode ler as dívidas que registou: quem emprestou a quem, os montantes, os reembolsos e os prazos.
+- **Ver as suas listas de compras** — a aplicação pode ler as suas listas de compras e os respetivos artigos.
+- **Ver os seus objetivos de poupança e o progresso** — a aplicação pode ler os seus objetivos com o montante pretendido, o valor poupado e o prazo.
+- **Adicionar, assinalar, alterar e remover artigos das listas de compras** — oferecido apenas a um assistente de IA, sob o interruptor **Permitir alterações**.
 
 Qualquer aplicação ligada pode ver também o nome, o tipo e a moeda das contas que marcou, bem como o seu nome. Nunca recebe o seu endereço de e-mail e nunca pode ver uma conta que não tenha marcado.
 
@@ -6264,7 +6345,11 @@ Pode permitir que um assistente de IA, como o Claude ou o ChatGPT, leia os seus 
 2. O assistente abre uma página do AI Budget onde inicia sessão como habitualmente. A página mostra o nome do próprio assistente e a nota **registada automaticamente por um assistente de IA** — não verificámos esse assistente, por isso ligue apenas um que tenha sido o próprio a iniciar. Marque as contas que ele pode usar e toque em **Permitir**.
 3. Faça a sua pergunta no assistente.
 
-Um assistente tem acesso **só de leitura**: pode ler despesas, receitas, categorias, orçamentos e totais de gastos, mas não pode adicionar, alterar nem eliminar nada, nem transferir as fotografias dos talões. As contas com encriptação total não podem ser ligadas, e as contas com encriptação de texto ocultam o texto encriptado, tal como acontece com qualquer aplicação ligada.
+Por predefinição, um assistente tem acesso **só de leitura**: pode ler as despesas com as linhas dos seus talões e os preços dos produtos em várias lojas, as receitas, as categorias, as etiquetas, os projetos, os orçamentos, os totais de despesa, as dívidas, as listas de compras e os objetivos de poupança — por isso pode perguntar «quanto gastámos em fraldas este ano?», «onde estava a manteiga mais barata?» ou «quem ainda me deve dinheiro?». Não pode adicionar, alterar nem apagar nada, nem descarregar fotos de talões. As contas com encriptação total não podem ser ligadas, e as contas com encriptação de texto ocultam o texto encriptado, tal como para qualquer aplicação ligada; as linhas dos talões e os preços dos produtos não estão de todo disponíveis para elas.
+
+Se ligou um assistente antes de dezembro de 2026, ele ainda não vê as dívidas, as listas de compras nem os objetivos. Volte a ligá-lo no assistente (no Claude: remova o conector e adicione-o novamente) e autorize as novas permissões.
+
+**Permitir alterações.** A página de ligação tem um interruptor **Permitir alterações**, desligado por predefinição. Com ele ligado, o assistente também pode adicionar, alterar e apagar despesas e receitas, e adicionar, assinalar e remover artigos das listas de compras — por exemplo, «adiciona 23,50 no Lidl em mercearia» ou «põe leite e pão na lista». Pergunta-lhe antes de cada alteração, e o que adiciona mostra **Adicionado via** com o seu nome. Não pode alterar orçamentos, e as contas com encriptação de texto continuam só de leitura. Para retirar a permissão, volte a ligar o assistente com o interruptor desligado.
 
 Para cortar o acesso a um assistente, abra **Definições → Aplicações ligadas** e toque em **Desligar** ao lado dele. Perde o acesso de imediato.
 

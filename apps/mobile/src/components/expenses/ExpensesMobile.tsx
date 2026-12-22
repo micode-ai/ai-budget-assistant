@@ -22,6 +22,10 @@ import { ExpensesMobileFab } from './mobile/ExpensesMobileFab';
 import { ExpensesMobileBulkBar } from './mobile/ExpensesMobileBulkBar';
 import { ExpensesMobileBulkSheets } from './mobile/ExpensesMobileBulkSheets';
 import { createStyles } from './mobile/screenStyles';
+import { ResumeDraftRow } from './ResumeDraftRow';
+import { useExpenseDraftStore } from '@/stores/expenseDraftStore';
+
+const resumeExpenseDraft = () => router.push({ pathname: '/expense/new', params: { resumeDraft: '1' } });
 
 const ItemSeparator = () => {
   const styles = useStyles(createStyles);
@@ -33,6 +37,7 @@ export function ExpensesMobile() {
   const styles = useStyles(createStyles);
   const s = useExpensesMobile();
   const { multiSelect, activeTab, handleLongPress } = s;
+  const hasDraft = useExpenseDraftStore((state) => !!state.draft);
 
   const renderExpenseItem = useCallback(
     ({ item }: { item: Expense }) => (
@@ -72,6 +77,7 @@ export function ExpensesMobile() {
         clearSearch={s.clearSearch}
       />
 
+      {activeTab === 'expenses' && <ResumeDraftRow onResume={resumeExpenseDraft} />}
       {activeTab === 'expenses' && <InboundReceiptsBanner />}
       {activeTab === 'expenses' && <UncategorizedBanner onPress={() => router.push('/expense/categorize')} />}
       {activeTab === 'income' && (
@@ -149,6 +155,7 @@ export function ExpensesMobile() {
         handleScanReceipt={s.handleScanReceipt}
         handleVoiceInput={s.handleVoiceInput}
         handleAddExpense={s.handleAddExpense}
+        onResumeDraft={hasDraft ? resumeExpenseDraft : undefined}
       />
 
       {multiSelect.isMultiSelect && (

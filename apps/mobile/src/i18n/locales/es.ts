@@ -645,6 +645,11 @@ export default {
     pinConversation: 'Fijar',
     unpinConversation: 'Dejar de fijar',
   },
+  expenseDraft: {
+    resume: 'Retomar borrador',
+    discard: 'Descartar borrador',
+    discardTitle: '¿Descartar este gasto sin terminar?',
+  },
   expenseNew: {
     amountPlaceholder: '0.00',
     description: 'Descripción',

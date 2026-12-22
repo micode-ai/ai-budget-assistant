@@ -30,12 +30,15 @@ const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((
  * which would silently restore old links and wipe line attribution without
  * the confirmation.
  */
-export function useExpenseChildSelection(expense?: Expense) {
+/** `preselected` seeds a new expense's row (a resumed draft). */
+export function useExpenseChildSelection(expense?: Expense, preselected?: string[]) {
   const { t } = useTranslation();
   const kids = useAccountChildren();
 
   const initial = useMemo(
-    () => (expense?.expenseChildren ?? []).map((l) => l.childId),
+    () => (expense ? (expense.expenseChildren ?? []).map((l) => l.childId) : (preselected ?? [])),
+    // `preselected` is read once: it only ever seeds.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [expense?.expenseChildren],
   );
   const [selected, setSelected] = useState<string[]>(initial);

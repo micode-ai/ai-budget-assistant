@@ -3797,7 +3797,7 @@ Touchez le cercle d'une dépense pour la pointer comme rapprochée avec votre ba
 6. Appuyez sur la **Date** — elle est pré-remplie avec aujourd'hui ; appuyez dessus pour enregistrer la dépense à une date antérieure
 7. Selectionnez une **Categorie** parmi les pastilles :
    - Alimentation, Courses, Transport, Shopping, Divertissement, Sante & Fitness, Factures & Services, Education, Voyage, Cafe & Boissons, Abonnements, Vetements, Soins personnels
-   - Appuyez sur **Toutes…** pour ouvrir la liste complète avec recherche et **Nouvelle catégorie**
+   - Appuyez sur **Toutes…** (en tête de la rangée) pour ouvrir la liste complète avec recherche et **Nouvelle catégorie**
 8. Recherchez et selectionnez des **Etiquettes** (par ex. #the, #biere, #supermarche) — optionnel
 9. Selectionnez **Ajouter a un projet** (par ex. "Vacances") — optionnel
 10. Appuyez sur **Diviser la depense** pour repartir la depense entre plusieurs categories — optionnel
@@ -3895,6 +3895,10 @@ Quand vous payez, touchez le rappel ou **Enregistrer** à côté de la facture :
 Une dépense qui fait déjà partie d'une série affiche, sur son écran de détails, une bannière **Fait partie d'une série récurrente** à la place de l'interrupteur, avec la période (par ex. « Se répète Mensuel »). Appuyez sur **Arrêter la répétition** pour mettre fin à la série — les paiements déjà enregistrés restent, seuls les rappels s'arrêtent.
 
 Les dépenses récurrentes portent une icône de répétition dans la liste des opérations. Pour n'afficher qu'elles, activez **Récurrentes seulement** au-dessus de la liste (sur ordinateur, aussi dans le panneau de filtres).
+
+### Dépenses inachevées
+
+Si vous quittez le formulaire d'une nouvelle dépense sans enregistrer, votre saisie est conservée comme brouillon. Une ligne **Reprendre le brouillon** apparaît au-dessus de la liste des transactions : touchez-la pour continuer, ou touchez la croix pour le supprimer. Vous pouvez aussi maintenir le bouton d'ajout enfoncé. Un seul brouillon par compte est conservé, sur cet appareil uniquement, pendant 7 jours. Il est supprimé à la déconnexion, au changement de compte et à l'enregistrement de la dépense.
 
 ### Des façons plus rapides d’ajouter des dépenses
 
@@ -4005,6 +4009,8 @@ Sous le montant, choisissez **Espèces**, **Carte**, **Virement** ou **Autre** d
 **Rempli pour vous.** Un ticket scanné remplit le mode de paiement d'après ce qu'il imprime (espèces, carte, BLIK) et, si le ticket du terminal affiche un numéro de carte masqué, la carte aussi (par exemple •1234) ; vérifiez avant d'enregistrer. L'import de relevé et les notifications bancaires capturées marquent les paiements par carte comme **Carte**, les virements, prélèvements et BLIK comme **Virement**. Les retraits d'espèces et tout ce qui n'est pas clair restent vides, et un mode que vous avez choisi n'est jamais remplacé.
 
 Si une transaction est dans une autre devise que votre devise principale, une petite ligne grise sous le montant indique sa valeur approximative dans votre devise principale (par exemple `≈ 54,10 PLN`) au taux du jour. Elle est masquée si le taux est inconnu, et cachée en mode confidentialité.
+
+**Partager une transaction.** Sur une dépense, touchez l'icône de partage pour envoyer un court texte avec le commerçant, la date, le montant et les articles du ticket. La catégorie et la note restent masquées sauf si vous les activez ; le nom du compte et les soldes ne sont jamais inclus. Indisponible pour les dépenses chiffrées de bout en bout.
 
 ## Saisie vocale et scan de recus
 URL: https://ai-budget.pl/help/fr/voice-and-receipt/
@@ -5187,6 +5193,16 @@ Seul le Proprietaire voit cette ligne — les Editeurs et Observateurs ne la voi
 - Consultez les invitations qui n'ont pas encore ete acceptees
 - **Annuler l'invitation** — revoquer une invitation en attente
 
+## Dépenses privées (cadeaux et surprises)
+
+Dans un compte partagé, vous pouvez cacher aux autres l’objet d’une dépense. Activez **Masquer aux autres** à l’ajout ou plus tard dans la dépense.
+
+Les autres voient toujours la date, la catégorie, qui l’a ajoutée et une ligne « Dépense privée ». Ils ne voient ni description, magasin, note, reçu, lieu, articles, étiquettes ni commentaires. Le montant compte dans les totaux et les budgets et peut donc en être déduit.
+
+Vous pouvez définir une **date de révélation** : ce jour-là, la dépense devient visible pour tous.
+
+Le propriétaire du compte n’y a pas accès non plus. Vous seul pouvez modifier, supprimer ou révéler votre dépense privée. Indisponible dans les comptes personnels, de voyage ou chiffrés, ni pour les dettes et les dépenses récurrentes. Le chat IA et les bots masquent aussi les détails, même à vous.
+
 ## Roles et permissions
 
 | Permission | Proprietaire | Editeur | Observateur |
@@ -5649,6 +5665,8 @@ Interrupteurs a bascule pour les preferences de notifications :
 
 **Heures calmes :** activez-les pour retenir les notifications non urgentes la nuit (par défaut 22:00–08:00, dans votre fuseau horaire). Elles arrivent à la fin de la plage ; les alertes de sécurité arrivent toujours immédiatement.
 
+**Mode absence :** en vacances ou malade ? Choisissez 7, 14 ou 30 jours pour suspendre les rappels de saisie, les alertes d'inactivité, le bilan du mois et la liste de fin de mois jusqu'à cette date. Les alertes de sécurité, de factures et de comptes partagés continuent d'arriver. Touchez **Reprendre maintenant** pour terminer plus tôt.
+
 ### Bot Telegram
 
 Liez votre compte Telegram pour recevoir des notifications et gerer vos depenses via le bot Telegram. Voir [Bot Telegram](./22-telegram-bot.md) pour plus de details.
@@ -5658,6 +5676,8 @@ Liez votre compte Telegram pour recevoir des notifications et gerer vos depenses
 Configurez le chiffrement de bout en bout (E2EE) pour proteger vos donnees financieres. Voir [Chiffrement](./15-encryption.md) pour plus de details.
 
 **Partager les statistiques d'utilisation.** Sous le chiffrement, cet interrupteur détermine si l'application enregistre les écrans que vous ouvrez et si des actions comme l'ajout d'une dépense aboutissent. Elle n'enregistre jamais de montants, de noms ni ce que vous saisissez. Les statistiques sont liées à votre compte, nous montrent quelles fonctions sont utilisées et sont conservées 90 jours. Il est activé par défaut et ne concerne que cet appareil ; le désactiver supprime aussi ce qui n'a pas encore été envoyé.
+
+**Authentification à deux facteurs.** Facultative. Dans Paramètres → Sécurité, touchez **Activer**, saisissez votre mot de passe, scannez le QR code avec une application d'authentification (sur téléphone, vous pouvez l'ouvrir directement ou copier la clé), puis saisissez le code à 6 chiffres. Vous recevez 10 codes de récupération affichés une seule fois : conservez-les. Chacun remplace une fois le code de l'application. Ensuite, la connexion par e-mail et mot de passe demande aussi un code. La connexion avec Google non (Google a sa propre seconde étape), ni l'ouverture de l'application avec l'empreinte ou une session enregistrée. Les bots Telegram, WhatsApp et Slack et les applications connectées ne sont pas concernés. Pour désactiver, il faut un code ou un code de récupération ; vos autres appareils sont alors déconnectés, comme après l'usage d'un code de récupération. Si vous perdez le téléphone et les codes, contactez l'assistance. Les comptes qui utilisent uniquement Google n'ont pas de mot de passe à protéger : l'option n'est pas proposée. Une ancienne version de l'application ne peut pas demander le code : mettez-la d'abord à jour. L'activation déconnecte aussi vos autres appareils.
 
 ## Categories
 
@@ -6373,8 +6393,20 @@ Disponible sur **tous les plans** :
   - **Ou le fichier est enregistre :** Sur Android, un selecteur de dossier s'ouvre et la sauvegarde est ecrite dans le dossier que vous choisissez ; l'application affiche ensuite le chemin exact. Si vous ignorez le selecteur (ou sur iOS), le menu de partage du systeme s'ouvre afin que vous puissiez "Enregistrer dans Fichiers", Telechargements ou un espace cloud. Le message de reussite n'apparait qu'une fois le fichier reellement enregistre ou partage.
 - **Restaurer la sauvegarde** — importer une sauvegarde precedemment exportee
 - Si le chiffrement est active, les champs chiffres sont inclus tels quels dans la sauvegarde
+- **Dernière sauvegarde** — la ligne au-dessus du bouton indique l’âge de votre dernière sauvegarde de ce compte et avertit s’il n’y en a pas ou si elle a plus de 3 mois. Les comptes de plus de 100 transactions (plus de 20 pour les comptes entièrement chiffrés) voient aussi une carte de rappel sur l’écran d’accueil ; la fermer la masque pendant 60 jours. Aucun e-mail ni notification push n’est envoyé.
 
 Accedez a la sauvegarde depuis **Parametres** > **Rapports et email**.
+
+## Exporter toutes mes données
+
+Emportez tout, depuis **tous les comptes** à la fois : **Paramètres** > **Données et rapports** > **Exporter toutes mes données**. Disponible sur tous les plans.
+
+Vous obtenez un fichier ZIP avec votre profil et vos réglages, un tableau CSV de toutes les dépenses et recettes, vos autres données (discussions, objectifs, listes de courses, investissements, etc.) et une sauvegarde par compte que **Restaurer la sauvegarde** sait lire.
+
+- Des comptes appartenant à quelqu’un d’autre, seules vos propres saisies sont incluses.
+- Les photos de reçus et les pièces jointes ne sont incluses que si vous les activez, dans la limite de 100 Mo.
+- Les comptes chiffrés de bout en bout sont exportés chiffrés et seule l’application peut les lire avec votre clé. Enregistrez des rapports lisibles avant de partir.
+- Le fichier est créé sur le serveur : synchronisez d’abord. 5 exports par heure au maximum.
 
 ## Rapports par email
 
@@ -6554,6 +6586,18 @@ Un achat payé en plusieurs fois — Klarna, PayPo, un crédit à 0 % — peut �
 Rien n’est enregistré à la création. Chaque ligne indique combien d’échéances sont payées, le montant et la date de la suivante et ce qui reste ; l’en-tête de la carte indique ce qui est dû dans les 30 prochains jours.
 
 Ouvrez un plan pour voir tout l’échéancier. **Payer la prochaine échéance** la marque payée et l’enregistre comme dépense à la date du jour, dans la catégorie du plan. **Annuler le plan** ignore les échéances non payées ; les dépenses déjà enregistrées restent. Les lecteurs d’un compte partagé voient les plans sans pouvoir les modifier. Les échéances reçoivent les mêmes rappels que les dettes — 3 jours avant et le lendemain de la date — et toucher le rappel ouvre le plan. Sur ordinateur, le plan et le formulaire s’ouvrent dans une fenêtre au-dessus de l’écran des dettes.
+
+## Prêts bancaires et crédits immobiliers
+
+Un crédit immobilier, auto ou à la consommation a son propre écran **Prêts et crédits immobiliers** : via le bouton de l’écran des dettes et prêts ou via **Toutes les fonctionnalités**.
+
+1. Touchez **Ajouter un prêt**
+2. Saisissez le nom, le montant, la devise, le taux annuel, la durée en mois, la date de déblocage et le jour de paiement
+3. Facultatif, le **libellé du paiement à la banque** : les dépenses dont le commerçant ou la description le contient marquent les échéances comme payées
+
+Vous voyez le reste à rembourser, la part remboursée, les intérêts payés, la prochaine échéance, la date de fin et le tableau complet. Saisissez un **versement en plus chaque mois** pour voir de combien le prêt se terminerait plus tôt et les intérêts économisés.
+
+Le tableau est une estimation pour des mensualités constantes payées à temps. Après un remboursement anticipé ou un changement de taux, utilisez **Ajuster au solde de la banque** : saisissez le capital restant et la suite est recalculée. Les prêts nécessitent une connexion. En ajouter un n’enregistre aucune dépense.
 
 ## Notifications push
 
@@ -7383,6 +7427,12 @@ URL: https://ai-budget.pl/help/fr/bank-import/
 
 L'application ignore les lignes déjà présentes dans le compte, en correspondant par date, montant et devise.
 
+## Saisies confirmées par le relevé
+
+Si vous saisissez vos dépenses à la main, l'aperçu indique combien d'entre elles ce relevé confirme. Avec **Les marquer comme vérifiées, ainsi que les lignes importées** activé (par défaut), l'import coche ces saisies et les nouvelles, même s'il n'y a rien de nouveau à ajouter. Les dépenses en espèces ne sont jamais cochées. Désactivez l'option pour ne rien cocher.
+
+Après l'import, **Voir les non vérifiées** ouvre vos transactions sur les dates du relevé avec seulement les dépenses non cochées hors espèces : ce que la banque ne montre pas, les doublons ou les montants erronés. Annuler un import supprime les lignes importées mais conserve les coches sur vos propres saisies.
+
 ## Où trouver l'export dans votre banque
 
 - **Revolut** : application Revolut → Accueil → Comptes → choisir la devise → Plus (...) → Relevé → choisir la période et le type de document **Excel** → Générer
@@ -7504,6 +7554,12 @@ Pour regrouper deux catégories, ouvrez une catégorie, touchez **Fusionner avec
 
 Quand la suppression d’une catégorie est bloquée parce qu’elle est encore utilisée, le message propose **Fusionner avec une autre catégorie** comme solution. Seuls les propriétaires et éditeurs peuvent fusionner, et uniquement des catégories du même type (dépense avec dépense, revenu avec revenu). Les catégories par défaut ne peuvent pas être fusionnées dans une autre, mais d’autres catégories peuvent être fusionnées avec elles.
 
+### Archiver des catégories
+
+Vous n’utilisez plus une catégorie mais voulez garder son historique ? Ouvrez-la et touchez **Archiver**. Elle disparaît des listes de choix lors de l’ajout d’opérations et de budgets, et la catégorisation automatique ne la choisit plus. Ses sous-catégories sont archivées avec elle. Les anciennes opérations, les analyses, les budgets et les paiements récurrents ne changent pas.
+
+Les catégories archivées sont listées en bas de l’écran ; touchez **Restaurer** pour en récupérer une. Créer une catégorie du même nom la restaure aussi. Une règle de commerçant qui vise une catégorie archivée est en pause tant que vous n’avez pas restauré la catégorie ou supprimé la règle. L’archivage nécessite une connexion internet.
+
 ## Commerçants
 
 Les commerçants sont créés automatiquement lors de l'ajout de dépenses. Utilisez l'écran Commerçants pour nettoyer les doublons.
@@ -7621,6 +7677,18 @@ Ouvrez un abonnement et touchez **Résilier ou gérer**. Pour les services coura
 ## Abonnements qui se recoupent
 
 Si au moins deux abonnements actifs semblent du même type de service (par exemple deux services vidéo), une carte au-dessus de la liste indique leur nombre et leur coût total, avec un lien **Résilier** pour chacun. Certaines offres regroupent plusieurs services : fermez la carte avec ✕ ; elle ne revient que si vous ajoutez un autre service similaire.
+
+## Indice de formule annuelle
+
+Ouvrez un abonnement mensuel et saisissez le prix de sa formule annuelle. L'app affiche le coût de douze paiements mensuels, le prix annuel, votre économie et après combien de mois la formule annuelle est rentabilisée. **Passer à l'annuel** met le cycle en annuel à ce prix ; le premier prélèvement annuel a lieu au prochain renouvellement. Le prix reste sur cet appareil. Si l'économie est notable, la liste affiche une ligne de synthèse.
+
+Les abonnements résiliés passent dans la section **Résiliés** et une carte indique ce que vous économisez par mois, plus une estimation du total économisé. Le réactiver le retire du calcul.
+
+## Contrats d’assurance
+
+Touchez **Contrats d’assurance** au-dessus de la liste des abonnements (ou cherchez **Assurances** dans toutes les fonctions) pour réunir vos contrats habitation, santé, vie, voyage, animal et auto. Indiquez l’assureur, le type, la cotisation, la fréquence, la date du prochain paiement et, si vous le souhaitez, le numéro de contrat et la catégorie de dépense. Si vous payez plus d’une fois par an, indiquez aussi la date de renouvellement.
+
+L’écran affiche le coût annuel de vos contrats actifs et la part de vos revenus des 12 derniers mois qu’il représente. Un rappel arrive 30 et 7 jours avant le renouvellement, quand il est encore temps de comparer. Chaque cotisation est enregistrée comme dépense à sa date de paiement : ne l’ajoutez pas une seconde fois.
 
 ## Application web
 URL: https://ai-budget.pl/help/fr/web-app/
@@ -8063,6 +8131,15 @@ Appuyez sur un produit pour voir :
 - Un graphique d'historique des prix dans le temps
 - Un tableau affichant le dernier prix dans chaque magasin où vous avez acheté ce produit, trié du moins cher au plus cher
 - Une option pour renommer le produit (voir ci-dessous)
+
+## Prix au kg ou au litre
+
+Quand la ligne du ticket indique le format (par exemple 500g ou 1L), l'application affiche aussi le prix au kg ou au litre à côté du prix payé. La vérification des prix du ticket fait de même.
+
+- Touchez **Au kg** ou **Au litre** au-dessus du graphique pour comparer au prix unitaire (disponible quand le format de chaque achat est connu).
+- **Autres formats** liste le même produit dans d'autres tailles, du moins cher au kg ou au litre au plus cher, pour voir si le grand format était vraiment avantageux.
+
+Le format est lu dans le texte du ticket. S'il n'est pas clair, aucun prix unitaire n'est affiché, et un coup d'œil au ticket reste utile.
 
 ## Rechercher l'historique des prix d'un produit
 
@@ -8875,6 +8952,10 @@ Quand une application a plusieurs comptes, elle nous indique à chaque requête 
 - **Voir et ajouter vos revenus** — l'application peut lire les revenus du compte connecté et, avec l'autorisation d'écriture, ajouter, modifier et supprimer des revenus. Les revenus qu'elle ajoute affichent **Ajouté via** et le nom de l'application. Un revenu créé par un virement entre vos comptes est en lecture seule.
 - **Voir et gérer vos budgets** — l'application peut lire vos budgets avec l'avancement de la période en cours et, avec l'autorisation d'écriture, les créer, les modifier et les supprimer.
 - **Voir les totaux de vos revenus et dépenses** — l'application peut lire des synthèses : totaux par catégorie et par mois. Elle reçoit ces totaux, pas les opérations une à une, et les montants sont convertis dans votre devise d'affichage.
+- **Voir qui doit quoi à qui : noms, montants et remboursements** — l’app peut lire les dettes que vous avez enregistrées : qui a prêté à qui, les montants, les remboursements et les échéances.
+- **Voir vos listes de courses** — l’app peut lire vos listes de courses et leurs articles.
+- **Voir vos objectifs d’épargne et leur progression** — l’app peut lire vos objectifs avec le montant visé, la somme épargnée et l’échéance.
+- **Ajouter, cocher, modifier et retirer des articles des listes de courses** — proposé uniquement à un assistant IA, sous l’interrupteur **Autoriser les modifications**.
 
 Toute application connectée voit aussi le nom, le type et la devise des comptes que vous avez cochés, ainsi que votre nom. Elle ne reçoit jamais votre adresse e-mail et ne voit aucun compte que vous n'avez pas coché.
 
@@ -8915,7 +8996,11 @@ Vous pouvez autoriser un assistant IA comme Claude ou ChatGPT à lire vos donné
 2. L'assistant ouvre une page AI Budget où vous vous connectez comme d'habitude. Elle affiche le nom de l'assistant et la mention **enregistré automatiquement par un assistant IA** : nous n'avons pas vérifié cet assistant, ne connectez donc que celui que vous avez lancé vous-même. Cochez les comptes qu'il peut utiliser et touchez **Autoriser**.
 3. Posez votre question dans l'assistant.
 
-L'assistant a un accès **en lecture seule** : il lit les dépenses, revenus, catégories, budgets et totaux de dépenses, mais ne peut rien ajouter, modifier ni supprimer, et ne télécharge pas les photos de reçus. Les comptes à chiffrement complet ne peuvent pas être connectés, et les comptes à chiffrement du texte masquent leurs textes chiffrés, comme pour toute application connectée.
+Par défaut, un assistant a un accès **en lecture seule** : il peut lire les dépenses avec les lignes de vos tickets et les prix des produits dans différents magasins, les revenus, les catégories, les tags, les projets, les budgets, les totaux de dépenses, les dettes, les listes de courses et les objectifs d’épargne — vous pouvez donc demander « combien avons-nous dépensé en couches cette année ? », « où le beurre était-il le moins cher ? » ou « qui me doit encore de l’argent ? ». Il ne peut rien ajouter, modifier ni supprimer, et ne peut pas télécharger les photos de tickets. Les comptes au chiffrement complet ne peuvent pas être connectés, et les comptes au chiffrement du texte masquent leur texte chiffré, comme pour toute app connectée ; les lignes de tickets et les prix des produits n’y sont pas disponibles du tout.
+
+Si vous avez connecté un assistant avant décembre 2026, il ne voit pas encore les dettes, les listes de courses ni les objectifs. Reconnectez-le dans l’assistant (dans Claude : retirez le connecteur puis ajoutez-le à nouveau) et autorisez les nouvelles permissions.
+
+**Autoriser les modifications.** La page de connexion comporte un interrupteur **Autoriser les modifications**, désactivé par défaut. S’il est activé, l’assistant peut aussi ajouter, modifier et supprimer des dépenses et des revenus, et ajouter, cocher et retirer des articles des listes de courses — par exemple « ajoute 23,50 chez Lidl en courses » ou « mets du lait et du pain sur la liste ». Il vous demande avant chaque modification, et ce qu’il ajoute affiche **Ajouté via** avec son nom. Il ne peut pas modifier les budgets, et les comptes au chiffrement du texte restent en lecture seule. Pour retirer cette permission, reconnectez l’assistant avec l’interrupteur désactivé.
 
 Pour déconnecter un assistant, ouvrez **Paramètres → Applications connectées** et touchez **Déconnecter** à côté de lui. Il perd l'accès immédiatement.
 

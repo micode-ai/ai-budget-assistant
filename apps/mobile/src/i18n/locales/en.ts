@@ -648,6 +648,11 @@ export default {
     pinConversation: 'Pin',
     unpinConversation: 'Unpin',
   },
+  expenseDraft: {
+    resume: 'Resume draft',
+    discard: 'Discard draft',
+    discardTitle: 'Discard this unfinished expense?',
+  },
   expenseNew: {
     amountPlaceholder: '0.00',
     description: 'Description',

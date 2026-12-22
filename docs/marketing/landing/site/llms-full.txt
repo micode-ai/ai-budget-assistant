@@ -3909,7 +3909,7 @@ Tap the circle on an expense to tick it as matched with your bank. The bar above
 6. Tap the **Date** — it's pre-filled with today; tap it to log the expense on an earlier day
 7. Select a **Category** from the chips:
    - Food & Dining, Groceries, Transport, Shopping, Entertainment, Health & Fitness, Bills & Utilities, Education, Travel, Coffee & Drinks, Subscriptions, Clothing, Personal Care
-   - Tap **All…** for the full list, search, and **New category**
+   - Tap **All…** (first in the row) for the full list, search, and **New category**
 8. Search and select **Tags** (e.g., #tea, #beer, #supermarket) — optional
 9. Select **Add to Project** (e.g., "Vacation") — optional
 10. Tap **Split Expense** to divide the expense across multiple categories — optional
@@ -4007,6 +4007,10 @@ When you pay, tap the reminder or **Record** next to the bill: the form opens wi
 An expense that's already part of a series shows a **Part of a recurring series** banner on its details screen instead of the toggle, with the period (e.g., "Repeats Monthly"). Tap **Stop Recurring** to end the series — past payments stay, only the reminders stop.
 
 Recurring expenses carry a repeat icon in the transactions list. To see only them, turn on **Recurring only** above the list (on a computer, also in the filter panel).
+
+### Unfinished expenses
+
+If you leave the new expense form before saving, what you typed is kept as a draft. A **Resume draft** row appears above the transaction list: tap it to carry on, or tap the cross to discard it. You can also long-press the add button. One draft is kept per account, on this device only, for 7 days. Signing out or switching accounts removes it. Saving the expense removes it too.
 
 ### Faster Ways to Add Expenses
 
@@ -4117,6 +4121,8 @@ Under the amount, pick **Cash**, **Card**, **Transfer** or **Other** in the **Pa
 **Filled in for you.** A scanned receipt fills **Paid by** from what it prints (cash, card, BLIK) and, when the terminal slip shows a masked card number, the card (for example •1234); check it before saving. A bank-statement import and an auto-captured bank notification tag card payments as **Card** and transfers and BLIK as **Transfer**. Cash withdrawals and anything unclear stay blank, and a method you picked yourself is never replaced.
 
 If a transaction is in a currency other than your main one, a small grey line under the amount shows roughly what it is in your main currency (for example `≈ 54.10 PLN`), at today's exchange rate. It is hidden when the rate is unknown, and masked in privacy mode.
+
+**Share a transaction.** On an expense, tap the share icon to send a short text with the merchant, date, amount and receipt items. Category and note stay hidden unless you switch them on; the account name and balances are never included. Not available for end-to-end encrypted expenses.
 
 ## Voice Input & Receipt Scanning
 URL: https://ai-budget.pl/help/en/voice-and-receipt/
@@ -5314,6 +5320,16 @@ Visible only to the account Owner — Editors and Viewers don't see this row in 
 - View invitations that haven't been accepted yet
 - **Cancel Invitation** — revoke a pending invite
 
+## Private Expenses (gifts and surprises)
+
+In a shared account you can hide what an expense was from the other members. Turn on **Hide from others** when adding an expense, or later on the expense itself.
+
+Others still see the date, the category, who added it and a row called "Private expense". They see no description, shop, note, receipt, location, items, tags or comments. The amount still counts in totals and budgets, so it can be worked out from them.
+
+You can set a **reveal date**: on that day the expense becomes visible to everyone.
+
+The account owner has no override. Only you can edit, delete or unhide your private expense. Not available in personal, trip or encrypted accounts, or for debts and recurring expenses. The AI chat and the chat bots also hide the details, including from you.
+
 ## Roles and Permissions
 
 | Permission | Owner | Editor | Viewer |
@@ -5789,6 +5805,8 @@ Toggle switches for notification preferences:
 
 **Quiet hours:** switch on to hold non-urgent notifications overnight (default 22:00–08:00, in your time zone). They arrive when the window ends; security alerts always arrive immediately.
 
+**Away mode:** going on holiday or ill? Pick 7, 14 or 30 days to pause logging reminders, tracking-gap warnings, month-in-review and month-end checklist pushes until that date. Security, bill and shared-account alerts still arrive. Tap **Resume now** to end it early.
+
 ### Telegram Bot
 
 Link your Telegram account to receive notifications and manage expenses via the Telegram bot. See [Telegram Bot](./22-telegram-bot.md) for details.
@@ -5798,6 +5816,8 @@ Link your Telegram account to receive notifications and manage expenses via the 
 Set up end-to-end encryption (E2EE) to protect your financial data. See [Encryption](./15-encryption.md) for details.
 
 **Share usage statistics.** Below encryption, this switch decides whether the app records which screens you open and whether actions such as adding an expense succeed. It never records amounts, names or anything you type. The statistics are linked to your account, help us see which features are used, and are kept for 90 days. It is on by default and applies to this device only; turning it off also deletes anything not yet sent.
+
+**Two-factor authentication.** Optional. In Settings → Security tap **Turn on**, enter your password, scan the QR code with an authenticator app (on a phone you can open the app directly or copy the key), then type the 6-digit code. You get 10 recovery codes, shown only once: save them. Each works once instead of the app code. From then on, signing in with e-mail and password also asks for a code. Signing in with Google does not (Google has its own second step), and neither does opening the app with a fingerprint or a saved session. Telegram, WhatsApp and Slack bots and connected apps are not affected. To turn it off you need a code or a recovery code; your other devices are then signed out, as they are after using a recovery code. If you lose both the phone and the recovery codes, contact support. Accounts that only use Google sign-in have no password to protect, so the option is not offered. An older version of the app cannot ask for the code: update it first. Turning it on also signs out your other devices.
 
 ## Categories
 
@@ -6515,8 +6535,20 @@ Available on **all plans**:
   - **Where the file is saved:** On Android, a folder picker opens and the backup is written to the folder you choose — the app then shows you the exact path. If you skip the picker (or on iOS), the system share sheet opens instead so you can "Save to Files", Downloads, or a cloud drive. The success message only appears once the file is actually saved or shared.
 - **Restore Backup** — import a previously exported backup
 - If encryption is enabled, encrypted fields are included as-is in the backup
+- **Last backup** — the line above the button shows how old your latest backup of this account is, and warns when there is none or it is over 3 months old. Accounts with more than 100 transactions (more than 20 for fully encrypted ones) also get a reminder card on the home screen; closing it hides it for 60 days. No e-mails or push notifications are sent.
 
 Access backup from **Settings** > **Reports & Email**.
+
+## Export All My Data
+
+Take everything with you, across **every account** at once: **Settings** > **Data & Reports** > **Export all my data**. Available on all plans.
+
+You get one ZIP file with your profile and settings, a CSV table of every expense and income, your other records (chats, goals, shopping lists, investments and more) and one backup file per account that **Import Backup** can read.
+
+- From accounts that someone else owns, only the entries you added are included.
+- Receipt photos and attachments are left out unless you switch them on; they are limited to 100 MB.
+- End-to-end encrypted accounts are exported in encrypted form and can only be read by the app with your key. Save readable reports before you leave.
+- The file is built on the server, so sync first. You can export up to 5 times an hour.
 
 ## Email Reports
 
@@ -6696,6 +6728,18 @@ A purchase you pay in parts — Klarna, PayPo, a store 0% plan — can be tracke
 Nothing is recorded when you create the plan. Each card row shows how many payments are paid, the next payment's amount and date, and what is left; the card header shows what falls due in the next 30 days.
 
 Open a plan to see its full schedule. **Pay next instalment** marks the next payment paid and records it as an expense dated today, in the plan's category. **Cancel plan** skips the unpaid payments; expenses already recorded stay. Viewers of a shared account can see plans but not change them. Instalment payments get the same reminders as debts — 3 days before and the day after a due date — and tapping one opens the plan. On a computer, plans and the create form open in a dialog over the Debts screen.
+
+## Bank Loans and Mortgages
+
+A mortgage, car loan or consumer loan from a bank has its own screen, **Loans and mortgages**, opened from the button on the Debts & Loans screen or from **All features**.
+
+1. Tap **Add loan**
+2. Enter the name, the amount borrowed, currency, yearly interest rate, term in months, the date the loan was paid out and the payment day
+3. Optionally enter the **payment text in the bank**: expenses whose merchant or description contains it mark instalments as paid
+
+The loan shows what is left to repay, the share of principal repaid, interest paid so far, the next payment, the payoff date and the full schedule. Enter an **extra payment each month** to see how much earlier the loan would end and how much interest you would save.
+
+The schedule is an estimate for equal (annuity) instalments paid on time. After an overpayment or a rate change, use **Match the bank balance**: enter what your bank shows today and the rest of the schedule is recalculated. Loans need an internet connection. Adding a loan records no expense.
 
 ## Push Reminders
 
@@ -7581,6 +7625,12 @@ More banks are added over time. If yours isn't listed yet, use **Other** and map
 
 The app skips rows that already exist in your account by matching on date, amount, and currency — importing the same file twice won't create duplicates. Matched rows are unchecked by default; re-check one if it's genuinely a separate transaction.
 
+## Entries the statement confirms
+
+If you log expenses by hand, the preview shows how many of them this statement confirms. With **Mark them and the imported rows as checked** on (the default), importing ticks those entries and the new ones, even when there is nothing new to add. Cash entries are never ticked. Switch it off to leave everything unticked.
+
+After the import, **Show unchecked** opens your transactions for the statement's dates with only the unticked, non-cash expenses: things the bank does not show, double entries or wrong amounts. Undoing an import removes the imported rows but leaves the ticks on your own entries.
+
 ## Where to find your bank's export
 
 - **mBank**: Web banking → Historia operacji → Eksport → CSV
@@ -7716,6 +7766,12 @@ To combine two categories, open a category, tap **Merge into another category** 
 
 When deleting a category is blocked because it is still in use, the message offers **Merge into another category** as the way out. Only owners and editors can merge, and only categories of the same type (expense into expense, income into income). Built-in categories cannot be merged away, but other categories can be merged into them.
 
+### Archiving categories
+
+No longer use a category but want to keep its history? Open it and tap **Archive**. It disappears from the pickers when you add transactions and budgets, and automatic categorization stops choosing it. Its subcategories are archived with it. Past records, analytics, budgets and recurring payments stay as they are.
+
+Archived categories are listed at the bottom of the screen; tap **Restore** to bring one back. Creating a category with the same name restores it too. A merchant rule pointing at an archived category is paused until you restore the category or delete the rule. Archiving needs an internet connection.
+
 ## Merchants
 
 Merchants are created automatically when you add expenses — from manual entry, receipt scanning, or voice input. Use the Merchants screen to clean up duplicates or fix typos.
@@ -7841,6 +7897,18 @@ Open a subscription and tap **Cancel or manage**. For popular services it opens 
 ## Overlapping subscriptions
 
 If two or more active subscriptions look like the same kind of service (for example two video streaming services), a card above the list shows how many and what they cost together, with a **Cancel** link for each. Some plans bundle several services, so tap ✕ to dismiss the card; it returns only if you add another overlapping service.
+
+## Annual plan hint
+
+Open a monthly subscription and enter the price of its annual plan. The app shows what twelve monthly payments cost, the annual price, how much you would save and after how many months the annual plan pays off. **Switch to annual** changes the billing cycle to yearly at that price; the first yearly charge falls on the next renewal date. The price stays on this device. When savings are worthwhile, the list shows a summary line.
+
+Cancelled subscriptions move to a **Cancelled** section, and a card shows how much you save per month by cancelling them, plus an estimated total saved so far. Turning one back on removes it from the tally.
+
+## Insurance policies
+
+Tap **Insurance policies** above the subscription list (or find **Insurance** in All features) to keep home, health, life, travel, pet and car policies in one place. Add the insurer, type, premium, billing cycle, next payment date and, if you like, the policy number and expense category. For premiums paid more often than yearly, also enter the date the policy renews.
+
+The screen shows what your active policies cost per year and what share of your last 12 months of income that is. You get a reminder 30 and 7 days before a policy renews, while there is still time to compare offers. Each premium is recorded as an expense on its payment date, so do not add it a second time.
 
 ## Web App
 URL: https://ai-budget.pl/help/en/web-app/
@@ -8290,6 +8358,15 @@ Tap any product to see:
 - A price history chart over time
 - A table showing the latest price at each store you've bought that product, sorted cheapest first
 - An option to rename the product (see below)
+
+## Price per kg or litre
+
+When the receipt line states a pack size (for example 500g or 1L), the app also shows the price per kg or litre next to the price you paid. The receipt price check does the same.
+
+- Tap **Per kg** or **Per litre** above the chart to compare by unit price (shown when every purchase has a known size).
+- **Other pack sizes** lists the same product in other sizes, cheapest per kg or litre first, so you can see whether the bigger pack really was the better deal.
+
+Sizes are read from the text of the receipt. If it is unclear, no unit price is shown, and it is always worth a glance at the receipt.
 
 ## Search a Product's Price History
 
@@ -9102,6 +9179,10 @@ When an app has several accounts, it tells us which one each request is about �
 - **See and add your income** — the app can read the income of the connected account and, with the write permission, add, change and delete income entries. Income it adds shows **Added via** and the app's name. Income created by a transfer between your accounts is read-only.
 - **See and manage your budgets** — the app can read your budgets with the progress of the current period and, with the write permission, create, change and delete them.
 - **See your income and spending totals** — the app can read summaries: totals by category and by month. It shares those totals, not individual entries, and the figures are converted into your display currency.
+- **See who owes whom: names, amounts and repayments** — the app can read the debts you recorded: who lent or borrowed, the amounts, repayments and due dates.
+- **See your shopping lists** — the app can read your shopping lists and their items.
+- **See your savings goals and progress** — the app can read your goals with the target, the amount saved and the deadline.
+- **Add, tick off, change and remove shopping-list items** — offered only to an AI assistant, under the **Allow changes** switch.
 
 Every connected app can also see the name, type and currency of the accounts you ticked, and your name. It never gets your e-mail address, and it can never see an account you did not tick.
 
@@ -9142,7 +9223,11 @@ You can let an AI assistant such as Claude or ChatGPT read your AI Budget data a
 2. The assistant opens an AI Budget page where you sign in as usual. It shows the assistant's own name and the note **registered automatically by an AI assistant** — we have not checked such an assistant, so only connect one you started yourself. Tick the accounts it may use and tap **Allow**.
 3. Ask your question in the assistant.
 
-An assistant has **read-only** access: it can read expenses, income, categories, budgets and spending totals, but it cannot add, change or delete anything and it cannot download receipt photos. Accounts with full encryption cannot be connected, and text-encrypted accounts hide their encrypted text, exactly as for any connected app.
+By default an assistant has **read-only** access: it can read expenses with the line items of your receipts and the prices of products across shops, income, categories, tags, projects, budgets, spending totals, debts, shopping lists and savings goals — so you can ask "how much did we spend on nappies this year?", "where was butter cheapest?" or "who still owes me money?". It cannot add, change or delete anything and it cannot download receipt photos. Accounts with full encryption cannot be connected, and text-encrypted accounts hide their encrypted text, exactly as for any connected app; receipt items and product prices are not available for them at all.
+
+If you connected an assistant before December 2026, it does not see debts, shopping lists and savings goals yet. Connect it again in the assistant (in Claude: remove the connector and add it again) and allow the new permissions.
+
+**Allowing changes.** The connection page has an **Allow changes** switch, off by default. With it on, the assistant can also add, change and delete expenses and income, and add, tick off and remove shopping-list items — for example "add 23.50 at Lidl for groceries" or "put milk and bread on the list". It asks you before each change, and what it adds shows **Added via** and its name. It cannot change budgets, and text-encrypted accounts stay read-only. To take the permission back, connect the assistant again with the switch off.
 
 To cut an assistant off, open **Settings → Connected apps** and tap **Disconnect** next to it. It loses access at once.
 

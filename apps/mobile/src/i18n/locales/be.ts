@@ -651,6 +651,11 @@ export default {
     pinConversation: 'Замацаваць',
     unpinConversation: 'Адмацаваць',
   },
+  expenseDraft: {
+    resume: 'Працягнуць чарнавік',
+    discard: 'Выдаліць чарнавік',
+    discardTitle: 'Выдаліць гэты незавершаны расход?',
+  },
   expenseNew: {
     amountPlaceholder: '0.00',
     description: 'Апісанне',

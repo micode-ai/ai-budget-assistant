@@ -3817,7 +3817,7 @@ Toca el círculo de un gasto para marcarlo como conciliado con tu banco. La barr
 6. Toca la **Fecha** — viene rellenada con la de hoy; tócala para registrar el gasto en un día anterior
 7. Selecciona una **Categoria** de las fichas:
    - Comida y Restaurantes, Supermercado, Transporte, Compras, Entretenimiento, Salud y Fitness, Facturas y Servicios, Educacion, Viajes, Cafe y Bebidas, Suscripciones, Ropa, Cuidado personal
-   - Toca **Todas…** para abrir la lista completa con búsqueda y **Nueva categoría**
+   - Toca **Todas…** (al principio de la fila) para abrir la lista completa con búsqueda y **Nueva categoría**
 8. Busca y selecciona **Etiquetas** (por ejemplo, #te, #cerveza, #supermercado) — opcional
 9. Selecciona **Agregar a proyecto** (por ejemplo, "Vacaciones") — opcional
 10. Toca **Dividir gasto** para dividir el gasto entre multiples categorias — opcional
@@ -3915,6 +3915,10 @@ Cuando pagues, toca el recordatorio o **Registrar** junto a la factura: se abre 
 Un gasto que ya forma parte de una serie muestra en su pantalla de detalles un aviso **Parte de una serie recurrente** en lugar del interruptor, con el período (por ejemplo, «Se repite Mensual»). Toca **Detener repetición** para terminar la serie — los pagos ya registrados se mantienen, solo se detienen los recordatorios.
 
 Los gastos recurrentes llevan un icono de repetición en la lista de movimientos. Para ver solo esos, activa **Solo recurrentes** encima de la lista (en el ordenador, también en el panel de filtros).
+
+### Gastos sin terminar
+
+Si sales del formulario de un gasto nuevo sin guardarlo, lo que escribiste se conserva como borrador. Encima de la lista de transacciones aparece la fila **Retomar borrador**: tócala para continuar o toca la cruz para descartarlo. También puedes mantener pulsado el botón de añadir. Se guarda un borrador por cuenta, solo en este dispositivo, durante 7 días. Se elimina al cerrar sesión, al cambiar de cuenta y al guardar el gasto.
 
 ### Formas más rápidas de añadir gastos
 
@@ -4025,6 +4029,8 @@ Bajo el importe, elige **Efectivo**, **Tarjeta**, **Transferencia** u **Otro** e
 **Se rellena solo.** Un ticket escaneado rellena el método de pago con lo que imprime (efectivo, tarjeta, BLIK) y, si el comprobante del terminal muestra un número de tarjeta enmascarado, también la tarjeta (por ejemplo •1234); revísalo antes de guardar. La importación de extractos y las notificaciones bancarias capturadas marcan los pagos con tarjeta como **Tarjeta** y las transferencias y BLIK como **Transferencia**. Las retiradas de efectivo y lo que no esté claro quedan en blanco, y nunca se reemplaza un método que elegiste tú.
 
 Si una transacción está en una moneda distinta de la principal, una línea gris bajo el importe muestra aproximadamente su valor en tu moneda principal (por ejemplo `≈ 54,10 PLN`) al tipo de cambio de hoy. Se oculta si no se conoce el tipo y se enmascara en el modo privacidad.
+
+**Compartir una transacción.** En un gasto, toca el icono de compartir para enviar un texto breve con el comercio, la fecha, el importe y los artículos del recibo. La categoría y la nota quedan ocultas salvo que las actives; el nombre de la cuenta y los saldos nunca se incluyen. No disponible para gastos con cifrado de extremo a extremo.
 
 ## Entrada de voz y Escaneo de recibos
 URL: https://ai-budget.pl/help/es/voice-and-receipt/
@@ -5207,6 +5213,16 @@ Esta fila solo la ve el Propietario — Editores y Observadores no la ven en abs
 - Consulta las invitaciones que aun no han sido aceptadas
 - **Cancelar invitacion** — revoca una invitacion pendiente
 
+## Gastos privados (regalos y sorpresas)
+
+En una cuenta compartida puedes ocultar a los demás en qué fue un gasto. Activa **Ocultar a los demás** al añadirlo o más tarde en el propio gasto.
+
+Los demás siguen viendo la fecha, la categoría, quién lo añadió y una línea «Gasto privado». No ven descripción, tienda, nota, recibo, ubicación, artículos, etiquetas ni comentarios. El importe cuenta en totales y presupuestos, así que puede deducirse de ellos.
+
+Puedes fijar una **fecha de revelación**: ese día el gasto será visible para todos.
+
+El propietario de la cuenta tampoco puede verlo. Solo tú puedes editar, eliminar o revelar tu gasto privado. No está disponible en cuentas personales, de viaje o cifradas, ni para deudas y gastos recurrentes. El chat de IA y los bots también ocultan los detalles, incluso a ti.
+
 ## Roles y permisos
 
 | Permiso | Propietario | Editor | Observador |
@@ -5671,6 +5687,8 @@ Interruptores para las preferencias de notificaciones:
 
 **Horas de silencio:** actívalas para retener las notificaciones no urgentes por la noche (por defecto 22:00–08:00, en tu zona horaria). Llegan al terminar la franja; las alertas de seguridad siempre llegan al instante.
 
+**Modo ausente:** ¿De vacaciones o enfermo? Elige 7, 14 o 30 días para pausar los recordatorios de registro, los avisos de huecos, el resumen del mes y la lista de cierre de mes hasta esa fecha. Las alertas de seguridad, facturas y cuentas compartidas siguen llegando. Toca **Reanudar ahora** para terminar antes.
+
 ### Bot de Telegram
 
 Vincula tu cuenta de Telegram para recibir notificaciones y gestionar gastos a traves del bot de Telegram. Consulta [Bot de Telegram](./22-telegram-bot.md) para mas detalles.
@@ -5680,6 +5698,8 @@ Vincula tu cuenta de Telegram para recibir notificaciones y gestionar gastos a t
 Configura el cifrado de extremo a extremo (E2EE) para proteger tus datos financieros. Consulta [Cifrado](./15-encryption.md) para mas detalles.
 
 **Compartir estadísticas de uso.** Debajo del cifrado, este interruptor decide si la app registra qué pantallas abres y si acciones como añadir un gasto se completan. Nunca registra importes, nombres ni nada de lo que escribes. Las estadísticas están vinculadas a tu cuenta, nos ayudan a ver qué funciones se usan y se conservan 90 días. Está activado por defecto y solo afecta a este dispositivo; al desactivarlo también se borra lo que aún no se haya enviado.
+
+**Autenticación en dos pasos.** Opcional. En Ajustes → Seguridad toca **Activar**, introduce tu contraseña, escanea el código QR con una app de autenticación (en el teléfono puedes abrirla directamente o copiar la clave) y escribe el código de 6 dígitos. Recibirás 10 códigos de recuperación que solo se muestran una vez: guárdalos. Cada uno sustituye una vez al código de la app. Desde entonces, entrar con correo y contraseña también pide un código. Entrar con Google no (Google tiene su propio segundo paso), ni abrir la app con huella o con una sesión guardada. Los bots de Telegram, WhatsApp y Slack y las apps conectadas no cambian. Para desactivarla necesitas un código o un código de recuperación; después se cierra la sesión en tus otros dispositivos, igual que tras usar un código de recuperación. Si pierdes el teléfono y los códigos, contacta con soporte. Las cuentas que solo usan Google no tienen contraseña que proteger, así que no se ofrece la opción. Una versión antigua de la app no puede pedir el código: actualízala antes. Al activarla también se cierra la sesión en tus otros dispositivos.
 
 ## Categorias
 
@@ -6395,8 +6415,20 @@ Disponible en **todos los planes**:
   - **Donde se guarda el archivo:** En Android se abre un selector de carpetas y la copia se escribe en la carpeta que elijas; despues la app te muestra la ruta exacta. Si omites el selector (o en iOS), se abre el menu del sistema para compartir, de modo que puedas "Guardar en Archivos", Descargas o una unidad en la nube. El mensaje de exito solo aparece cuando el archivo se ha guardado o compartido realmente.
 - **Restaurar copia de seguridad** — importa una copia de seguridad exportada previamente
 - Si el cifrado esta activado, los campos cifrados se incluyen tal cual en la copia de seguridad
+- **Última copia** — la línea sobre el botón muestra la antigüedad de tu copia más reciente de esta cuenta y avisa si no hay ninguna o tiene más de 3 meses. Las cuentas con más de 100 transacciones (más de 20 si están totalmente cifradas) también ven una tarjeta recordatoria en la pantalla de inicio; al cerrarla se oculta 60 días. No se envían correos ni notificaciones push.
 
 Accede a la copia de seguridad desde **Ajustes** > **Informes y email**.
+
+## Exportar todos mis datos
+
+Llévatelo todo, de **todas las cuentas** a la vez: **Ajustes** > **Datos e informes** > **Exportar todos mis datos**. Disponible en todos los planes.
+
+Obtienes un archivo ZIP con tu perfil y ajustes, una tabla CSV de todos los gastos e ingresos, tus demás registros (chats, metas, listas de compra, inversiones y más) y una copia de seguridad por cuenta que **Restaurar copia de seguridad** puede leer.
+
+- De las cuentas que pertenecen a otra persona solo se incluyen tus propios registros.
+- Las fotos de recibos y los adjuntos solo se incluyen si los activas, hasta 100 MB.
+- Las cuentas cifradas de extremo a extremo se exportan cifradas y solo la app puede leerlas con tu clave. Guarda informes legibles antes de irte.
+- El archivo se crea en el servidor, así que sincroniza antes. Hasta 5 exportaciones por hora.
 
 ## Informes por email
 
@@ -6576,6 +6608,18 @@ Una compra que pagas en partes — Klarna, PayPo, una financiación al 0 % — s
 Al crear el plan no se registra nada. Cada fila muestra cuántos pagos están hechos, el importe y la fecha del siguiente y lo que queda; la cabecera de la tarjeta muestra lo que vence en los próximos 30 días.
 
 Abre un plan para ver su calendario completo. **Pagar el siguiente plazo** marca el siguiente pago como pagado y lo registra como gasto con fecha de hoy, en la categoría del plan. **Cancelar plan** omite los pagos pendientes; los gastos ya registrados se mantienen. Los lectores de una cuenta compartida ven los planes pero no pueden cambiarlos. Los plazos reciben los mismos recordatorios que las deudas — 3 días antes y el día después del vencimiento — y al tocar uno se abre el plan. En el ordenador, el plan y el formulario se abren en un diálogo sobre la pantalla de deudas.
+
+## Préstamos bancarios e hipotecas
+
+Una hipoteca, un préstamo de coche o personal tiene su propia pantalla, **Préstamos e hipotecas**: desde el botón de la pantalla de deudas y préstamos o desde **Todas las funciones**.
+
+1. Toca **Añadir préstamo**
+2. Introduce nombre, importe, moneda, interés anual, plazo en meses, fecha de desembolso y día de pago
+3. Opcionalmente, el **texto del pago en el banco**: los gastos cuyo comercio o descripción lo contenga marcan las cuotas como pagadas
+
+Verás lo pendiente, la parte amortizada, los intereses pagados, la próxima cuota, la fecha de fin y el cuadro completo. Introduce un **pago extra cada mes** para ver cuánto antes terminaría y cuántos intereses ahorrarías.
+
+El cuadro es una estimación para cuotas constantes pagadas a tiempo. Tras una amortización anticipada o un cambio de tipo, usa **Ajustar al saldo del banco**: introduce el saldo del banco y el resto se recalcula. Los préstamos necesitan conexión. Añadir uno no registra ningún gasto.
 
 ## Notificaciones push
 
@@ -7405,6 +7449,12 @@ URL: https://ai-budget.pl/help/es/bank-import/
 
 La app omite filas que ya existen en la cuenta, comparando por fecha, importe y divisa.
 
+## Registros confirmados por el extracto
+
+Si anotas los gastos a mano, la vista previa muestra cuántos de ellos confirma este extracto. Con **Marcarlos como revisados junto con las filas importadas** activado (por defecto), la importación marca esos registros y los nuevos, aunque no haya nada nuevo que añadir. Los gastos en efectivo nunca se marcan. Desactívalo para no marcar nada.
+
+Tras importar, **Ver sin revisar** abre tus transacciones de las fechas del extracto solo con los gastos sin marcar y que no son en efectivo: lo que el banco no muestra, registros duplicados o importes erróneos. Deshacer una importación elimina las filas importadas, pero mantiene las marcas de tus propios registros.
+
 ## Dónde encontrar el export en tu banco
 
 - **Revolut**: app de Revolut → Inicio → Cuentas → elige la divisa → Más (...) → Extracto → elige el periodo y el tipo de documento **Excel** → Generar
@@ -7526,6 +7576,12 @@ Para unir dos categorías, abre una categoría, toca **Fusionar con otra categor
 
 Cuando no se puede eliminar una categoría porque todavía está en uso, el mensaje ofrece **Fusionar con otra categoría** como salida. Solo los propietarios y editores pueden fusionar, y solo categorías del mismo tipo (gasto con gasto, ingreso con ingreso). Las categorías predeterminadas no se pueden fusionar con otra, pero otras categorías sí pueden fusionarse con ellas.
 
+### Archivar categorías
+
+¿Ya no usas una categoría pero quieres conservar su historial? Ábrela y pulsa **Archivar**. Desaparece de los selectores al añadir movimientos y presupuestos, y la categorización automática deja de elegirla. Sus subcategorías se archivan con ella. Los registros anteriores, el análisis, los presupuestos y los pagos recurrentes no cambian.
+
+Las categorías archivadas aparecen al final de la pantalla; pulsa **Restaurar** para recuperarlas. Crear una categoría con el mismo nombre también la restaura. Una regla de comercio que apunta a una categoría archivada queda en pausa hasta que restaures la categoría o borres la regla. Archivar requiere conexión a internet.
+
 ## Comercios
 
 Los comercios se crean automáticamente al añadir gastos. Usa la pantalla de Comercios para limpiar duplicados.
@@ -7643,6 +7699,18 @@ Abre una suscripción y toca **Cancelar o gestionar**. Para servicios populares 
 ## Suscripciones solapadas
 
 Si dos o más suscripciones activas parecen el mismo tipo de servicio (por ejemplo, dos de vídeo), una tarjeta sobre la lista muestra cuántas son y su coste conjunto, con un enlace **Cancelar** para cada una. Algunos planes agrupan varios servicios, así que puedes descartar la tarjeta con ✕; solo vuelve si añades otro servicio similar.
+
+## Aviso de plan anual
+
+Abre una suscripción mensual e introduce el precio de su plan anual. La app muestra lo que cuestan doce pagos mensuales, el precio anual, cuánto ahorrarías y en cuántos meses se amortiza el plan anual. **Cambiar a anual** pasa el ciclo a anual con ese precio; el primer cargo anual será en la próxima renovación. El precio se guarda en este dispositivo. Si el ahorro merece la pena, la lista muestra una línea de resumen.
+
+Las suscripciones canceladas pasan a la sección **Canceladas** y una tarjeta muestra cuánto ahorras al mes, más un total ahorrado estimado. Si reactivas una, sale del cálculo.
+
+## Pólizas de seguro
+
+Toca **Pólizas de seguro** encima de la lista de suscripciones (o busca **Seguros** en todas las funciones) para reunir las pólizas de hogar, salud, vida, viaje, mascota y coche. Indica la aseguradora, el tipo, la prima, la frecuencia, la fecha del próximo pago y, si quieres, el número de póliza y la categoría de gasto. Si pagas más de una vez al año, indica también la fecha de renovación.
+
+La pantalla muestra cuánto cuestan tus pólizas activas al año y qué parte de tus ingresos de los últimos 12 meses suponen. Recibirás un aviso 30 y 7 días antes de la renovación, cuando aún puedes comparar ofertas. Cada prima se registra como gasto en su fecha de pago, así que no la añadas otra vez.
 
 ## Aplicación web
 URL: https://ai-budget.pl/help/es/web-app/
@@ -8085,6 +8153,15 @@ Toca cualquier producto para ver:
 - Un gráfico del historial de precios a lo largo del tiempo
 - Una tabla con el último precio en cada tienda donde has comprado ese producto, ordenada del más barato al más caro
 - Una opción para renombrar el producto (ver más abajo)
+
+## Precio por kg o litro
+
+Cuando la línea del ticket indica el tamaño del envase (por ejemplo 500g o 1L), la app muestra junto al precio pagado el precio por kg o litro. La revisión de precios del ticket hace lo mismo.
+
+- Toca **Por kg** o **Por litro** sobre el gráfico para comparar por precio unitario (disponible cuando todas las compras tienen tamaño conocido).
+- **Otros tamaños** muestra el mismo producto en otros formatos, del más barato por kg o litro al más caro, para ver si el envase grande realmente compensaba.
+
+El tamaño se lee del texto del ticket. Si no está claro, no se muestra el precio unitario, y siempre conviene mirar el ticket.
 
 ## Buscar el historial de precios de un producto
 
@@ -8897,6 +8974,10 @@ Cuando una app tiene varias cuentas, nos indica en cada petición a cuál se ref
 - **Ver y añadir tus ingresos** — la app puede leer los ingresos de la cuenta conectada y, con el permiso de escritura, añadir, modificar y eliminar ingresos. Los ingresos que añade muestran **Añadido a través de** y el nombre de la app. Los ingresos creados por una transferencia entre tus cuentas son de solo lectura.
 - **Ver y gestionar tus presupuestos** — la app puede leer tus presupuestos con el avance del periodo actual y, con el permiso de escritura, crearlos, modificarlos y eliminarlos.
 - **Ver los totales de tus ingresos y gastos** — la app puede leer resúmenes: totales por categoría y por mes. Recibe esos totales, no los movimientos individuales, y las cifras se convierten a tu moneda de visualización.
+- **Ver quién debe a quién: nombres, importes y devoluciones** — la app puede leer las deudas que registraste: quién prestó a quién, los importes, las devoluciones y los plazos.
+- **Ver tus listas de la compra** — la app puede leer tus listas de la compra y sus artículos.
+- **Ver tus metas de ahorro y su progreso** — la app puede leer tus metas con el objetivo, lo ahorrado y la fecha límite.
+- **Añadir, marcar, cambiar y quitar artículos de las listas de la compra**: solo se ofrece a un asistente de IA, bajo el interruptor **Permitir cambios**.
 
 Toda app conectada ve además el nombre, el tipo y la moneda de las cuentas que marcaste, y tu nombre. Nunca recibe tu dirección de correo y no puede ver ninguna cuenta que no hayas marcado.
 
@@ -8937,7 +9018,11 @@ Puedes permitir que un asistente de IA como Claude o ChatGPT lea tus datos de AI
 2. El asistente abre una página de AI Budget en la que inicias sesión como siempre. Muestra el nombre del asistente y la nota **registrado automáticamente por un asistente de IA**: no hemos verificado a ese asistente, así que conecta solo uno que hayas iniciado tú. Marca las cuentas que puede usar y toca **Permitir**.
 3. Haz tu pregunta en el asistente.
 
-El asistente tiene acceso **de solo lectura**: lee gastos, ingresos, categorías, presupuestos y totales de gasto, pero no puede añadir, cambiar ni borrar nada ni descargar fotos de recibos. Las cuentas con cifrado completo no se pueden conectar, y las cuentas con cifrado de texto ocultan sus textos cifrados, igual que con cualquier app conectada.
+Por defecto, un asistente tiene acceso **de solo lectura**: puede leer los gastos con las líneas de tus tickets y los precios de los productos en distintas tiendas, los ingresos, las categorías, las etiquetas, los proyectos, los presupuestos, los totales de gasto, las deudas, las listas de la compra y las metas de ahorro, así que puedes preguntar «¿cuánto hemos gastado en pañales este año?», «¿dónde estaba más barata la mantequilla?» o «¿quién me debe todavía dinero?». No puede añadir, cambiar ni borrar nada, ni descargar fotos de tickets. Las cuentas con cifrado completo no se pueden conectar, y las cuentas con cifrado de texto ocultan su texto cifrado, igual que para cualquier app conectada; las líneas de los tickets y los precios de productos no están disponibles para ellas.
+
+Si conectaste un asistente antes de diciembre de 2026, todavía no ve las deudas, las listas de la compra ni las metas. Vuelve a conectarlo en el asistente (en Claude: quita el conector y añádelo de nuevo) y permite los nuevos permisos.
+
+**Permitir cambios.** En la página de conexión hay un interruptor **Permitir cambios**, desactivado por defecto. Si lo activas, el asistente también puede añadir, cambiar y borrar gastos e ingresos, y añadir, marcar y quitar artículos de las listas de la compra; por ejemplo, «añade 23,50 en Lidl a comida» o «pon leche y pan en la lista». Te pregunta antes de cada cambio, y lo que añade muestra **Añadido mediante** con su nombre. No puede cambiar presupuestos, y las cuentas con cifrado de texto siguen siendo de solo lectura. Para retirar el permiso, vuelve a conectar el asistente con el interruptor desactivado.
 
 Para desconectar un asistente, abre **Ajustes → Apps conectadas** y toca **Desconectar** junto a él. Pierde el acceso al instante.
 

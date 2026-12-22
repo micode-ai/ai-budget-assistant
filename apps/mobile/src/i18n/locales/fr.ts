@@ -645,6 +645,11 @@ export default {
     pinConversation: 'Épingler',
     unpinConversation: 'Désépingler',
   },
+  expenseDraft: {
+    resume: 'Reprendre le brouillon',
+    discard: 'Supprimer le brouillon',
+    discardTitle: 'Supprimer cette dépense inachevée ?',
+  },
   expenseNew: {
     amountPlaceholder: '0,00',
     description: 'Description',

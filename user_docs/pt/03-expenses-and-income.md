@@ -159,6 +159,10 @@ Uma despesa que já faz parte de uma série mostra, no ecrã de detalhes, a faix
 
 As despesas recorrentes têm um ícone de repetição na lista de movimentos. Para ver só essas, ative **Só recorrentes** por cima da lista (no computador, também no painel de filtros).
 
+### Despesas por terminar
+
+Se sair do formulário de uma nova despesa sem guardar, o que escreveu fica guardado como rascunho. Aparece a linha **Retomar rascunho** por cima da lista de transações: toque nela para continuar, ou na cruz para o descartar. Também pode manter premido o botão de adicionar. É guardado um rascunho por conta, apenas neste dispositivo, durante 7 dias. É removido ao terminar sessão, ao mudar de conta e ao guardar a despesa.
+
 ### Formas mais rápidas de adicionar despesas
 
 Escrever cada despesa à mão é a forma mais lenta. Depois de adicionar cerca de dez despesas à mão, a aplicação mostra uma única vez uma sugestão com opções mais rápidas — cada uma abre o seu próprio ecrã:

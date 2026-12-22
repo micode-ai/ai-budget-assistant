@@ -21,10 +21,11 @@ export interface DebtExpenseFieldsState {
 export function useDebtExpenseFields(initial: {
   isDebt?: boolean;
   debtContactName?: string;
+  debtDueDate?: Date | null;
 }): DebtExpenseFieldsState {
   const [isDebt, setIsDebt] = useState(initial.isDebt ?? false);
   const [debtContactName, setDebtContactName] = useState(initial.debtContactName ?? '');
-  const [debtDueDate, setDebtDueDate] = useState<Date | null>(null);
+  const [debtDueDate, setDebtDueDate] = useState<Date | null>(initial.debtDueDate ?? null);
   const [showDebtDatePicker, setShowDebtDatePicker] = useState(false);
 
   return {

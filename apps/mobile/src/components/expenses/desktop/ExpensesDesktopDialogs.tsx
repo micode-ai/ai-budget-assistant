@@ -12,6 +12,7 @@ import { BulkPetPickerSheet } from '@/components/pets/BulkPetPickerSheet';
 import type { LedgerRow } from '@/features/expenses/desktopTable';
 import { ExpenseDialog } from './ExpenseDialog';
 import { CreateDialog } from './CreateDialog';
+import type { ExpenseCreatePrefill } from '@/components/expenses/create/ExpenseCreateForm';
 import { CategorizeDialog } from './CategorizeDialog';
 import { MoveAccountDialog } from './MoveAccountDialog';
 import { categoryLabel } from '@/utils/entityLabel';
@@ -42,6 +43,8 @@ interface Props {
    *  and still what the mobile FAB uses to navigate to `/expense/new`. */
   createKind: 'expense' | 'income' | null;
   onCloseCreateDialog: () => void;
+  /** Set when the expense dialog reopens the unfinished draft. */
+  createInitial?: ExpenseCreatePrefill;
 
   /** The categorize review, opened from one of the two uncategorized banners
    *  above `SummaryStrip` — `null` renders nothing, `'expense'`/`'income'`
@@ -123,6 +126,7 @@ export function ExpensesDesktopDialogs({
   moveExpenseId,
   onCloseMove,
   createKind,
+  createInitial,
   onCloseCreateDialog,
   showCategorize,
   onCloseCategorize,
@@ -168,7 +172,7 @@ export function ExpensesDesktopDialogs({
 
       {moveExpenseId && <MoveAccountDialog expenseId={moveExpenseId} onClose={onCloseMove} />}
 
-      {createKind && <CreateDialog kind={createKind} onClose={onCloseCreateDialog} />}
+      {createKind && <CreateDialog kind={createKind} initial={createInitial} onClose={onCloseCreateDialog} />}
 
       {showCategorize && <CategorizeDialog entityType={showCategorize} onClose={onCloseCategorize} />}
 

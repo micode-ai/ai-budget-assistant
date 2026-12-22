@@ -377,7 +377,7 @@ export function useReceiptSave({
   const handleEditExpense = () => {
     if (!scannedReceipt) return;
 
-    const params = buildReceiptPrefill({
+    const prefill = buildReceiptPrefill({
       receipt: scannedReceipt,
       merchant,
       paymentMethod,
@@ -385,6 +385,8 @@ export function useReceiptSave({
       resolveCategoryByName: (name) =>
         useCategoryStore.getState().getCategoryByName(name, 'expense')?.id,
     });
+    // The scan is already paid for, so the form keeps it as a draft even if left untouched.
+    const params = { ...prefill, fromScan: '1' };
 
     // Reset scan state so returning to this screen won't allow duplicate creation
     onReset();

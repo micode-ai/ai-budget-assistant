@@ -3812,7 +3812,7 @@ Tik op het rondje bij een uitgave om die af te vinken als afgestemd met je bank.
 6. Tik op de **Datum** — deze is vooraf ingevuld met vandaag; tik erop om de uitgave op een eerdere dag te boeken
 7. Selecteer een **Categorie** uit de chips:
    - Eten & Uit eten, Boodschappen, Vervoer, Winkelen, Entertainment, Gezondheid & Fitness, Rekeningen & Nutsvoorzieningen, Onderwijs, Reizen, Koffie & Drankjes, Abonnementen, Kleding, Persoonlijke verzorging
-   - Tik op **Alle…** voor de volledige lijst met zoeken en **Nieuwe categorie**
+   - Tik op **Alle…** (vooraan in de rij) voor de volledige lijst met zoeken en **Nieuwe categorie**
 8. Zoek en selecteer **Tags** (bijv. #thee, #bier, #supermarkt) — optioneel
 9. Selecteer **Aan project toevoegen** (bijv. "Vakantie") — optioneel
 10. Tik op **Uitgave splitsen** om de uitgave over meerdere categorieën te verdelen — optioneel
@@ -3910,6 +3910,10 @@ Als je betaald hebt, tik je op de herinnering of op **Vastleggen** naast de reke
 Een uitgave die al deel uitmaakt van een reeks toont op het detailscherm een banner **Onderdeel van een terugkerende reeks** in plaats van de schakelaar, met de periode (bijv. "Herhaalt Maandelijks"). Tik op **Herhaling stoppen** om de reeks te beëindigen — al vastgelegde betalingen blijven staan, alleen de herinneringen stoppen.
 
 Terugkerende uitgaven hebben in de transactielijst een herhaalicoon. Zet **Alleen terugkerend** boven de lijst aan om alleen die te zien (op de computer ook in het filterpaneel).
+
+### Onafgemaakte uitgaven
+
+Verlaat je het formulier voor een nieuwe uitgave zonder op te slaan, dan blijft je invoer als concept bewaard. Boven de transactielijst verschijnt de regel **Concept hervatten**: tik erop om verder te gaan, of tik op het kruisje om het te verwijderen. Je kunt ook de toevoegknop ingedrukt houden. Per account wordt één concept bewaard, alleen op dit apparaat, 7 dagen lang. Het wordt verwijderd bij uitloggen, bij wisselen van account en na het opslaan van de uitgave.
 
 ### Snellere manieren om uitgaven toe te voegen
 
@@ -4020,6 +4024,8 @@ Kies onder het bedrag in de rij **Betaald met** **Contant**, **Kaart**, **Overbo
 **Wordt voor je ingevuld.** Een gescande bon vult **Betaald met** in met wat erop staat (contant, kaart, BLIK) en, als het pinbonnetje een gemaskeerd kaartnummer toont, ook de kaart (bijvoorbeeld •1234); controleer het vóór het opslaan. Een afschriftimport en automatisch vastgelegde bankmeldingen markeren kaartbetalingen als **Kaart** en overboekingen, incasso's en BLIK als **Overboeking**. Geldopnames en alles wat onduidelijk is blijven leeg, en een methode die je zelf koos wordt nooit vervangen.
 
 Staat een transactie in een andere valuta dan uw hoofdvaluta, dan toont een kleine grijze regel onder het bedrag ongeveer wat het in uw hoofdvaluta is (bijv. `≈ 54,10 PLN`), tegen de koers van vandaag. Bij een onbekende koers wordt de regel verborgen; in privacymodus is hij gemaskeerd.
+
+**Een transactie delen.** Tik bij een uitgave op het deel-icoon om een korte tekst te sturen met winkel, datum, bedrag en bonartikelen. Categorie en notitie blijven verborgen tenzij je ze aanzet; rekeningnaam en saldo's worden nooit meegestuurd. Niet beschikbaar voor end-to-end versleutelde uitgaven.
 
 ## Spraakinvoer & Bonnen scannen
 URL: https://ai-budget.pl/help/nl/voice-and-receipt/
@@ -5202,6 +5208,16 @@ Alleen de Eigenaar ziet deze rij — Bewerkers en Kijkers zien hem helemaal niet
 - Bekijk uitnodigingen die nog niet zijn geaccepteerd
 - **Uitnodiging annuleren** — een openstaande uitnodiging intrekken
 
+## Privé-uitgaven (cadeaus en verrassingen)
+
+In een gedeeld account kun je voor anderen verbergen waar een uitgave voor was. Zet **Verbergen voor anderen** aan bij het toevoegen of later in de uitgave zelf.
+
+Anderen zien nog wel de datum, de categorie, wie hem toevoegde en een regel "Privé-uitgave". Ze zien geen omschrijving, winkel, notitie, bon, locatie, artikelen, tags of reacties. Het bedrag telt mee in totalen en budgetten en is daaruit dus af te leiden.
+
+Je kunt een **onthuldatum** instellen: op die dag wordt de uitgave voor iedereen zichtbaar.
+
+Ook de eigenaar van het account kan niet meekijken. Alleen jij kunt je privé-uitgave bewerken, verwijderen of onthullen. Niet beschikbaar in persoonlijke, reis- en versleutelde accounts, en niet voor schulden en terugkerende uitgaven. De AI-chat en de bots verbergen de details ook voor jou.
+
 ## Rollen en machtigingen
 
 | Machtiging | Eigenaar | Bewerker | Kijker |
@@ -5677,6 +5693,8 @@ Schakelaars voor meldingsvoorkeuren:
 
 **Stille uren:** schakel in om niet-urgente meldingen 's nachts vast te houden (standaard 22:00–08:00, in jouw tijdzone). Ze komen binnen na afloop van het venster; beveiligingsmeldingen komen altijd direct.
 
+**Afwezigheidsmodus:** op vakantie of ziek? Kies 7, 14 of 30 dagen om herinneringen om uitgaven te noteren, waarschuwingen voor gaten, het maandoverzicht en de maandafsluitchecklist tot die datum te pauzeren. Beveiligings-, rekening- en gedeelde-accountmeldingen blijven komen. Tik op **Nu hervatten** om eerder te stoppen.
+
 ### Telegram-bot
 
 Koppel je Telegram-account om meldingen te ontvangen en uitgaven te beheren via de Telegram-bot. Zie [Telegram-bot](./22-telegram-bot.md) voor details.
@@ -5686,6 +5704,8 @@ Koppel je Telegram-account om meldingen te ontvangen en uitgaven te beheren via 
 Stel end-to-end-versleuteling (E2EE) in om je financiële gegevens te beschermen. Zie [Versleuteling](./15-encryption.md) voor details.
 
 **Gebruiksstatistieken delen.** Onder de versleuteling bepaalt deze schakelaar of de app bijhoudt welke schermen je opent en of acties zoals een uitgave toevoegen lukken. Bedragen, namen of wat je typt worden nooit vastgelegd. De statistieken zijn gekoppeld aan je account, laten ons zien welke functies worden gebruikt en worden 90 dagen bewaard. De schakelaar staat standaard aan en geldt alleen voor dit apparaat; uitzetten wist ook wat nog niet verzonden is.
+
+**Tweestapsverificatie.** Optioneel. Tik in Instellingen → Beveiliging op **Inschakelen**, voer je wachtwoord in, scan de QR-code met een authenticator-app (op een telefoon kun je die direct openen of de sleutel kopiëren) en typ de 6-cijferige code. Je krijgt 10 herstelcodes die maar één keer worden getoond: bewaar ze. Elke code vervangt één keer de code uit de app. Daarna vraagt inloggen met e-mail en wachtwoord ook om een code. Inloggen met Google niet (Google heeft een eigen tweede stap), en de app openen met je vingerafdruk of een bewaarde sessie ook niet. Telegram-, WhatsApp- en Slack-bots en gekoppelde apps veranderen niet. Om uit te schakelen heb je een code of herstelcode nodig; daarna worden je andere apparaten uitgelogd, net als na gebruik van een herstelcode. Ben je telefoon en herstelcodes kwijt, neem dan contact op met support. Accounts die alleen met Google inloggen hebben geen wachtwoord om te beschermen, dus de optie wordt niet aangeboden. Een oudere versie van de app kan niet om de code vragen: werk die eerst bij. Bij het inschakelen worden je andere apparaten ook uitgelogd.
 
 ## Categorieën
 
@@ -6399,8 +6419,20 @@ Beschikbaar in **alle abonnementen**:
   - **Waar het bestand wordt opgeslagen:** Op Android wordt een mapkiezer geopend en wordt de back-up naar de gekozen map geschreven — de app toont je vervolgens het exacte pad. Als je de kiezer overslaat (of op iOS), wordt in plaats daarvan het systeemdeelvenster geopend zodat je "Opslaan in Bestanden", Downloads of een clouddrive kunt kiezen. Het succesbericht verschijnt pas wanneer het bestand daadwerkelijk is opgeslagen of gedeeld.
 - **Back-up herstellen** — importeer een eerder geëxporteerde back-up
 - Als versleuteling is ingeschakeld, worden versleutelde velden ongewijzigd opgenomen in de back-up
+- **Laatste back-up** — de regel boven de knop toont hoe oud je nieuwste back-up van dit account is en waarschuwt als er geen is of als die ouder is dan 3 maanden. Accounts met meer dan 100 transacties (volledig versleutelde: meer dan 20) krijgen ook een herinneringskaart op het startscherm; na sluiten blijft die 60 dagen verborgen. Er worden geen e-mails of pushmeldingen verstuurd.
 
 Open back-up via **Instellingen** > **Rapporten & E-mail**.
+
+## Al mijn gegevens exporteren
+
+Neem alles mee, uit **alle rekeningen** tegelijk: **Instellingen** > **Gegevens & rapporten** > **Al mijn gegevens exporteren**. Beschikbaar in alle abonnementen.
+
+Je krijgt één ZIP-bestand met je profiel en instellingen, een CSV-tabel van alle uitgaven en inkomsten, je overige gegevens (chats, doelen, boodschappenlijsten, beleggingen en meer) en per rekening een back-up die **Back-up herstellen** kan lezen.
+
+- Uit rekeningen van iemand anders komen alleen je eigen invoeren mee.
+- Bonfoto’s en bijlagen gaan alleen mee als je ze inschakelt, tot 100 MB.
+- Rekeningen met end-to-end-versleuteling worden versleuteld geëxporteerd en zijn alleen in de app met je sleutel te lezen. Bewaar leesbare rapporten voordat je vertrekt.
+- Het bestand wordt op de server gemaakt, synchroniseer dus eerst. Maximaal 5 exports per uur.
 
 ## E-mailrapporten
 
@@ -6580,6 +6612,18 @@ Een aankoop die je in delen betaalt — Klarna, PayPo, 0%-financiering — kun j
 Bij het aanmaken wordt niets vastgelegd. Elke regel toont hoeveel termijnen betaald zijn, bedrag en datum van de volgende en wat er nog openstaat; bovenaan de kaart staat wat de komende 30 dagen vervalt.
 
 Open een plan om het hele schema te zien. **Volgende termijn betalen** markeert de volgende termijn als betaald en legt hem vast als uitgave met de datum van vandaag, in de categorie van het plan. **Plan stopzetten** slaat de onbetaalde termijnen over; al vastgelegde uitgaven blijven staan. Kijkers van een gedeeld account zien plannen maar kunnen ze niet wijzigen. Termijnen krijgen dezelfde herinneringen als schulden — 3 dagen vooraf en de dag na de vervaldatum — en een tik erop opent het plan. Op een computer openen het plan en het formulier in een venster boven het schuldenscherm.
+
+## Bankleningen en hypotheken
+
+Een hypotheek, autolening of persoonlijke lening heeft een eigen scherm **Leningen en hypotheken**: via de knop op het scherm met schulden en leningen of via **Alle functies**.
+
+1. Tik op **Lening toevoegen**
+2. Vul naam, geleend bedrag, valuta, jaarrente, looptijd in maanden, uitbetalingsdatum en betaaldag in
+3. Optioneel de **betalingstekst bij de bank**: uitgaven waarvan de winkel of omschrijving die bevat, markeren termijnen als betaald
+
+Je ziet wat er openstaat, welk deel is afgelost, de betaalde rente, de volgende termijn, de einddatum en het hele schema. Vul **extra aflossen per maand** in om te zien hoeveel eerder de lening eindigt en hoeveel rente je bespaart.
+
+Het schema is een schatting voor gelijke (annuïtaire) termijnen die op tijd worden betaald. Gebruik na extra aflossen of een rentewijziging **Gelijktrekken met de bank**: vul het saldo van de bank in en de rest wordt herberekend. Leningen vereisen internet. Een lening toevoegen boekt geen uitgave.
 
 ## Pushherinneringen
 
@@ -7465,6 +7509,12 @@ Er worden in de loop van de tijd meer banken toegevoegd. Als die van jou er nog 
 
 De app slaat rijen over die al in je account bestaan door te matchen op datum, bedrag en valuta — hetzelfde bestand twee keer importeren maakt geen duplicaten aan. Gematchte rijen zijn standaard uitgevinkt; vink er één opnieuw aan als het werkelijk een aparte transactie is.
 
+## Invoer die het afschrift bevestigt
+
+Als je uitgaven met de hand invoert, toont het voorbeeld hoeveel daarvan dit afschrift bevestigt. Staat **Deze en de geïmporteerde regels als gecontroleerd markeren** aan (standaard), dan vinkt de import die invoer en de nieuwe regels af, ook als er niets nieuws is. Contante uitgaven worden nooit afgevinkt. Zet de optie uit om niets af te vinken.
+
+Na het importeren opent **Niet-gecontroleerde tonen** je transacties binnen de data van het afschrift, alleen niet-afgevinkte uitgaven die niet contant zijn: wat de bank niet toont, dubbele invoer of verkeerde bedragen. Een import ongedaan maken verwijdert de geïmporteerde regels, maar de vinkjes op je eigen invoer blijven.
+
 ## Waar je de export van je bank vindt
 
 - **mBank**: Web banking → Historia operacji → Eksport → CSV
@@ -7600,6 +7650,12 @@ Om twee categorieën samen te voegen, open je een categorie, tik je op **Samenvo
 
 Als het verwijderen van een categorie geblokkeerd is omdat ze nog in gebruik is, biedt de melding **Samenvoegen met andere categorie** als uitweg. Alleen eigenaren en bewerkers kunnen samenvoegen, en alleen categorieën van hetzelfde type (uitgave met uitgave, inkomen met inkomen). Standaardcategorieën kunnen niet in een andere opgaan, maar andere categorieën kunnen er wel mee worden samengevoegd.
 
+### Categorieën archiveren
+
+Gebruik je een categorie niet meer, maar wil je de geschiedenis bewaren? Open ze en tik op **Archiveren**. Ze verdwijnt uit de keuzelijsten bij nieuwe transacties en budgetten, en automatische categorisatie kiest ze niet meer. Subcategorieën worden mee gearchiveerd. Eerdere boekingen, analyses, budgetten en terugkerende betalingen blijven zoals ze zijn.
+
+Gearchiveerde categorieën staan onderaan het scherm; tik op **Herstellen** om er een terug te halen. Een categorie met dezelfde naam aanmaken herstelt ze ook. Een verkopersregel naar een gearchiveerde categorie is gepauzeerd tot je de categorie herstelt of de regel verwijdert. Archiveren vereist internet.
+
 ## Verkopers
 
 Verkopers worden automatisch aangemaakt wanneer je uitgaven toevoegt — via handmatige invoer, bonscannen of spraakinvoer. Gebruik het scherm Verkopers om duplicaten op te ruimen of typefouten te corrigeren.
@@ -7725,6 +7781,18 @@ Open een abonnement en tik op **Opzeggen of beheren**. Voor populaire diensten o
 ## Overlappende abonnementen
 
 Als twee of meer actieve abonnementen op hetzelfde soort dienst lijken (bijvoorbeeld twee videodiensten), toont een kaart boven de lijst het aantal en de totale kosten, met een **Opzeggen**-link per dienst. Sommige abonnementen bundelen meerdere diensten, dus je kunt de kaart sluiten met ✕; hij komt alleen terug als je nog een soortgelijke dienst toevoegt.
+
+## Hint voor het jaarplan
+
+Open een maandelijks abonnement en vul de prijs van het jaarplan in. De app toont wat twaalf maandbetalingen kosten, de jaarprijs, hoeveel je bespaart en na hoeveel maanden het jaarplan zich terugverdient. **Overstappen op jaarlijks** zet de cyclus op jaarlijks tegen die prijs; de eerste jaarlijkse afschrijving valt op de volgende verlenging. De prijs blijft op dit apparaat. Is de besparing de moeite waard, dan toont de lijst een samenvattende regel.
+
+Opgezegde abonnementen verhuizen naar het gedeelte **Opgezegd**, en een kaart toont wat je per maand bespaart plus een geschat totaal tot nu toe. Weer inschakelen haalt het uit de berekening.
+
+## Verzekeringspolissen
+
+Tik boven de abonnementenlijst op **Verzekeringspolissen** (of zoek **Verzekeringen** bij alle functies) om polissen voor woning, zorg, leven, reis, huisdier en auto op één plek te bewaren. Vul verzekeraar, soort, premie, betaalfrequentie, volgende betaaldatum en eventueel polisnummer en uitgavencategorie in. Betaal je vaker dan jaarlijks, vul dan ook de verlengdatum in.
+
+Het scherm toont wat je actieve polissen per jaar kosten en welk deel van je inkomen van de afgelopen 12 maanden dat is. Je krijgt 30 en 7 dagen voor de verlenging een herinnering, wanneer je nog kunt vergelijken. Elke premie wordt op de betaaldag als uitgave geboekt, voeg die dus niet nog eens toe.
 
 ## Web-app
 URL: https://ai-budget.pl/help/nl/web-app/
@@ -8167,6 +8235,15 @@ Tik op een product om te zien:
 - Een prijshistoriegrafiek in de tijd
 - Een tabel met de laatste prijs in elke winkel waar je dat product hebt gekocht, gesorteerd van goedkoopst naar duurste
 - Een optie om het product te hernoemen (zie hieronder)
+
+## Prijs per kg of liter
+
+Als de bonregel een verpakkingsgrootte vermeldt (bijvoorbeeld 500g of 1L), toont de app naast de betaalde prijs ook de prijs per kg of liter. De prijscontrole van de bon doet hetzelfde.
+
+- Tik boven de grafiek op **Per kg** of **Per liter** om op eenheidsprijs te vergelijken (beschikbaar als bij elke aankoop de grootte bekend is).
+- **Andere verpakkingsgroottes** toont hetzelfde product in andere maten, goedkoopste per kg of liter eerst, zodat je ziet of de grote verpakking echt voordeliger was.
+
+De grootte wordt uit de tekst van de bon gelezen. Is die onduidelijk, dan wordt geen eenheidsprijs getoond; kijk altijd even op de bon.
 
 ## Prijsgeschiedenis van een product opzoeken
 
@@ -8979,6 +9056,10 @@ Heeft een app meerdere rekeningen, dan geeft hij bij elk verzoek zelf aan om wel
 - **Je inkomsten zien en toevoegen** — de app kan de inkomsten van de gekoppelde rekening lezen en met de schrijfmachtiging inkomsten toevoegen, wijzigen en verwijderen. Inkomsten die hij toevoegt tonen **Toegevoegd via** en de naam van de app. Inkomsten die uit een overboeking tussen je rekeningen zijn ontstaan, zijn alleen-lezen.
 - **Je budgetten zien en beheren** — de app kan je budgetten lezen met de voortgang van de huidige periode en ze met de schrijfmachtiging aanmaken, wijzigen en verwijderen.
 - **De totalen van je inkomsten en uitgaven zien** — de app kan overzichten lezen: totalen per categorie en per maand. Hij krijgt die totalen, geen losse boekingen, en de bedragen worden omgerekend naar je weergavevaluta.
+- **Zien wie wie wat schuldig is: namen, bedragen en terugbetalingen** — de app kan de schulden lezen die je hebt vastgelegd: wie aan wie leende, de bedragen, terugbetalingen en vervaldatums.
+- **Je boodschappenlijsten zien** — de app kan je boodschappenlijsten en de artikelen erop lezen.
+- **Je spaardoelen en de voortgang zien** — de app kan je doelen lezen met het doelbedrag, het gespaarde bedrag en de deadline.
+- **Artikelen op boodschappenlijsten toevoegen, afvinken, wijzigen en verwijderen** — alleen aangeboden aan een AI-assistent, onder de schakelaar **Wijzigingen toestaan**.
 
 Elke gekoppelde app ziet ook de naam, het type en de valuta van de rekeningen die je hebt aangevinkt, en jouw naam. Je e-mailadres krijgt hij nooit, en een rekening die je niet hebt aangevinkt ziet hij niet.
 
@@ -9019,7 +9100,11 @@ Je kunt een AI-assistent zoals Claude of ChatGPT toestaan je AI Budget-gegevens 
 2. De assistent opent een AI Budget-pagina waar je zoals gewoonlijk inlogt. Daarop staan de naam van de assistent en de opmerking **automatisch geregistreerd door een AI-assistent** — zo'n assistent hebben we niet gecontroleerd, koppel dus alleen een assistent die je zelf hebt gestart. Vink de rekeningen aan die hij mag gebruiken en tik op **Toestaan**.
 3. Stel je vraag in de assistent.
 
-De assistent heeft **alleen leestoegang**: hij leest uitgaven, inkomsten, categorieën, budgetten en uitgavetotalen, maar kan niets toevoegen, wijzigen of verwijderen en downloadt geen bonfoto's. Rekeningen met volledige versleuteling kunnen niet worden gekoppeld, en bij rekeningen met tekstversleuteling blijven versleutelde teksten verborgen, net als bij elke gekoppelde app.
+Standaard heeft een assistent **alleen leestoegang**: hij kan uitgaven lezen met de regels van je bonnetjes en de prijzen van producten in verschillende winkels, en verder inkomsten, categorieën, tags, projecten, budgetten, uitgaventotalen, schulden, boodschappenlijsten en spaardoelen — je kunt dus vragen "hoeveel hebben we dit jaar aan luiers uitgegeven?", "waar was boter het goedkoopst?" of "wie is mij nog geld schuldig?". Hij kan niets toevoegen, wijzigen of verwijderen en geen foto's van bonnetjes downloaden. Accounts met volledige versleuteling kunnen niet worden gekoppeld, en accounts met tekstversleuteling verbergen hun versleutelde tekst, net als voor elke gekoppelde app; bonregels en productprijzen zijn voor hen helemaal niet beschikbaar.
+
+Heb je een assistent vóór december 2026 gekoppeld, dan ziet hij schulden, boodschappenlijsten en spaardoelen nog niet. Koppel hem opnieuw in de assistent (in Claude: verwijder de connector en voeg hem opnieuw toe) en sta de nieuwe rechten toe.
+
+**Wijzigingen toestaan.** Op de koppelpagina staat de schakelaar **Wijzigingen toestaan**, standaard uit. Staat hij aan, dan kan de assistent ook uitgaven en inkomsten toevoegen, wijzigen en verwijderen, en artikelen op boodschappenlijsten toevoegen, afvinken en verwijderen — bijvoorbeeld "voeg 23,50 bij Lidl toe voor boodschappen" of "zet melk en brood op de lijst". Hij vraagt het je vóór elke wijziging, en wat hij toevoegt toont **Toegevoegd via** met zijn naam. Budgetten kan hij niet wijzigen, en accounts met tekstversleuteling blijven alleen-lezen. Om de toestemming in te trekken, koppel je de assistent opnieuw met de schakelaar uit.
 
 Om een assistent los te koppelen open je **Instellingen → Gekoppelde apps** en tik je ernaast op **Ontkoppelen**. Hij verliest direct de toegang.
 

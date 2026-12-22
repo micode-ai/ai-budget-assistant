@@ -49,6 +49,8 @@ import { useDebtExpenseFields } from '@/hooks/useDebtExpenseFields';
 import { useRecurringExpenseFields } from '@/hooks/useRecurringExpenseFields';
 import { useCategorySplitEditor } from '@/hooks/useCategorySplitEditor';
 import { useExpenseChildSelection } from '@/hooks/useExpenseChildSelection';
+import { useExpenseDraft, readResumedDraft } from '@/hooks/useExpenseDraft';
+import { expenseDraftScopeKey } from '@/stores/expenseDraftStore';
 import { ChildAttributionField } from '@/components/children/ChildAttributionField';
 import { attributeNewExpense } from '@/features/children/attributeNewExpense';
 import { insertSplit } from '@/db/splitRepository';
@@ -107,6 +109,10 @@ export type ExpenseCreatePrefill = {
   /** Prefilled "Paid by" (a scanned receipt or a captured bank push); any other value is ignored. */
   paymentMethod?: string;
   paymentCard?: string;
+  /** `1` = reopen the stored unfinished draft. */
+  resumeDraft?: string;
+  /** `1` = a receipt-scan hand-off, kept as a draft even before the user edits it. */
+  fromScan?: string;
 };
 
 interface ExpenseCreateFormProps {
@@ -115,14 +121,19 @@ interface ExpenseCreateFormProps {
 }
 
 export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreateFormProps) {
+  // A resumed draft brings its own hand-off context and the typed values.
+  const [resumed] = useState(() => readResumedDraft(rawInitial));
   // A prefill naming a series is completed from that series' latest expense once.
-  const [initial] = useState(() =>
-    resolveRecurringPrefill(
-      rawInitial,
-      useExpenseStore.getState().expenses,
-      useCategoryStore.getState().categories,
-    ),
+  const [initial] = useState(
+    () =>
+      resumed?.prefill ??
+      resolveRecurringPrefill(
+        rawInitial,
+        useExpenseStore.getState().expenses,
+        useCategoryStore.getState().categories,
+      ),
   );
+  const [draftValues] = useState(() => resumed?.values);
   useEffect(() => {
     trackAction('expense_manual', 'started');
   }, []);
@@ -140,13 +151,16 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
   const { loadTags } = useTagStore();
   const { loadProjects } = useProjectStore();
 
-  const gpsLocationRef = useRef<CapturedLocation | null>(null);
+  const gpsLocationRef = useRef<CapturedLocation | null>(resumed?.values.location ?? null);
   const [gpsFix, setGpsFix] = useState<CapturedLocation | null>(null);
   useEffect(() => {
     captureCurrentLocation({ askPermission: true }).then((loc) => {
-      gpsLocationRef.current = loc;
+      // A resumed draft keeps the place it was entered at; the fix still feeds the currency nudge.
+      gpsLocationRef.current = resumed ? (resumed.values.location ?? null) : loc;
       setGpsFix(loc);
     });
+    // `resumed` is fixed at mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Trip Expense Splitting (Group Trip Wallet): only relevant for `trip`
@@ -159,29 +173,30 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
         name: m.user?.name || m.user?.email || m.userId,
       }))
     : [];
-  const [splitType, setSplitType] = useState<ShareType>('equal');
-  const [shares, setShares] = useState<TripExpenseShareValue[]>([]);
+  const [splitType, setSplitType] = useState<ShareType>(draftValues?.splitType ?? 'equal');
+  const [shares, setShares] = useState<TripExpenseShareValue[]>(draftValues?.shares ?? []);
 
-  const [amount, setAmount] = useState(initial?.amount || '');
-  const [tipText, setTipText] = useState('');
-  const [payMethod, setPayMethod] = useState<PaymentMethod | null>(() =>
-    (PAYMENT_METHOD_OPTIONS as readonly string[]).includes(initial?.paymentMethod ?? '')
+  const [amount, setAmount] = useState(draftValues?.amount ?? (initial?.amount || ''));
+  const [tipText, setTipText] = useState(draftValues?.tipText ?? '');
+  const [payMethod, setPayMethod] = useState<PaymentMethod | null>(() => {
+    if (draftValues) return draftValues.payMethod;
+    return (PAYMENT_METHOD_OPTIONS as readonly string[]).includes(initial?.paymentMethod ?? '')
       ? (initial!.paymentMethod as PaymentMethod)
-      : null,
-  );
-  const [payCard, setPayCard] = useState(() => initial?.paymentCard ?? '');
-  const [description, setDescription] = useState(initial?.description || '');
-  const [merchant, setMerchant] = useState(initial?.merchant || '');
-  const [selectedCategory, setSelectedCategory] = useState(initial?.categoryId || '');
-  const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
-  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+      : null;
+  });
+  const [payCard, setPayCard] = useState(() => draftValues?.payCard ?? initial?.paymentCard ?? '');
+  const [description, setDescription] = useState(draftValues?.description ?? (initial?.description || ''));
+  const [merchant, setMerchant] = useState(draftValues?.merchant ?? (initial?.merchant || ''));
+  const [selectedCategory, setSelectedCategory] = useState(draftValues?.categoryId ?? (initial?.categoryId || ''));
+  const [selectedTagIds, setSelectedTagIds] = useState<string[]>(draftValues?.tagIds ?? []);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(draftValues?.projectId ?? null);
   // A remembered travel currency preselects only while the "Using X" chip below says so,
   // so the user can always see and undo it (e.g. after flying home).
   const [rememberedCurrency] = useState<Currency | null>(() =>
-    initial?.currencyCode ? null : (rememberedTravelCurrency(currentAccount?.id) as Currency | null),
+    initial?.currencyCode || draftValues ? null : (rememberedTravelCurrency(currentAccount?.id) as Currency | null),
   );
   const [currencyCode, setCurrencyCode] = useState<Currency>(
-    (initial?.currencyCode as Currency) || rememberedCurrency || user?.currencyCode || 'USD',
+    draftValues?.currencyCode || (initial?.currencyCode as Currency) || rememberedCurrency || user?.currencyCode || 'USD',
   );
   const baseCurrencyCode = (user?.currencyCode || 'USD') as Currency;
   const showRememberedChip =
@@ -199,7 +214,8 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
   // date on the detail screen. Not clamped to the past — the edit-mode picker in
   // `ExpenseDetailsCard` accepts any date and the two must agree.
   const [date, setDate] = useState(() => {
-    const d = initial?.date ? new Date(initial.date) : null;
+    const iso = draftValues?.date ?? initial?.date;
+    const d = iso ? new Date(iso) : null;
     return d && !isNaN(d.getTime()) ? d : new Date();
   });
   const [showDatePicker, setShowDatePicker] = useState(false);
@@ -210,28 +226,66 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
   // expense-new-screen-god-file) — each owns its own hook + presentational
   // component; handleSubmit below still reads their values directly.
   const recurring = useRecurringExpenseFields(
-    initial?.recurringId
+    draftValues
+      ? { isRecurring: draftValues.isRecurring, recurringPeriod: draftValues.recurringPeriod }
+      : initial?.recurringId
       ? { isRecurring: true, recurringPeriod: parseRecurringPeriod(initial.recurringPeriod) ?? 'monthly' }
       : undefined,
   );
 
   const isDebtRepayment = initial?.isDebtRepayment === 'true';
   const debt = useDebtExpenseFields({
-    isDebt: initial?.isDebt === 'true',
-    debtContactName: initial?.debtContactName,
+    isDebt: draftValues?.isDebt ?? initial?.isDebt === 'true',
+    debtContactName: draftValues?.debtContactName ?? initial?.debtContactName,
+    debtDueDate: draftValues?.debtDueDate ? new Date(draftValues.debtDueDate) : null,
   });
 
-  const categorySplit = useCategorySplitEditor();
+  const categorySplit = useCategorySplitEditor(draftValues?.splits);
 
-  const [isPrivate, setIsPrivate] = useState(false);
-  const [privateUntil, setPrivateUntil] = useState<string | null>(null);
+  const [isPrivate, setIsPrivate] = useState(draftValues?.isPrivate ?? false);
+  const [privateUntil, setPrivateUntil] = useState<string | null>(draftValues?.privateUntil ?? null);
   const offersPrivate = useCanMarkPrivate();
   // Debts and recurring series show themselves to other people by design (the server refuses).
   const showPrivate = offersPrivate && !debt.isDebt && !isDebtRepayment && !recurring.isRecurring;
 
   // Child costs: the "For" row. A new expense has no receipt lines, so there is
   // nothing to replace — the children are attributed right after the save.
-  const childSelection = useExpenseChildSelection();
+  const childSelection = useExpenseChildSelection(undefined, draftValues?.childIds);
+
+  const draft = useExpenseDraft({
+    scopeKey: expenseDraftScopeKey(user?.id, currentAccount?.id),
+    resumed: !!resumed,
+    keepUntouched: initial?.fromScan === '1',
+    prefill: initial ?? {},
+    values: {
+      amount,
+      tipText,
+      payMethod,
+      payCard,
+      description,
+      merchant,
+      categoryId: selectedCategory,
+      tagIds: selectedTagIds,
+      projectId: selectedProjectId,
+      currencyCode,
+      date: date.toISOString(),
+      isPrivate,
+      privateUntil,
+      isRecurring: recurring.isRecurring,
+      recurringPeriod: recurring.recurringPeriod,
+      isDebt: debt.isDebt,
+      debtContactName: debt.debtContactName,
+      debtDueDate: debt.debtDueDate ? debt.debtDueDate.toISOString() : null,
+      splits: categorySplit.pendingSplits,
+      splitType,
+      shares,
+      excludedMemberIds: shares.length
+        ? tripMembers.filter((m) => !shares.some((s) => s.userId === m.userId)).map((m) => m.userId)
+        : (draftValues?.excludedMemberIds ?? []),
+      location: resumed ? (resumed.values.location ?? null) : gpsFix,
+      childIds: childSelection.selected,
+    },
+  });
 
   useEffect(() => {
     if (!categoriesInitialized) loadCategories();
@@ -356,6 +410,8 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
         ...(isTripAccount ? { splitType, shares } : {}),
         location: gpsLocationRef.current ?? undefined,
       });
+      // The expense exists from here on: a later failure must not leave a draft that re-creates it.
+      draft.release();
       hapticsAfterSave(overBudgetBefore);
       // Context hints H3/H5: decided now from what the device holds; never awaited, never throws.
       queuePostSaveHints({ kind: 'expense', accountId: newExpense.accountId, id: newExpense.id, merchant: newExpense.merchant, categoryId: newExpense.categoryId }, hintsBefore);
@@ -437,7 +493,7 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
               placeholder={t('expenseNew.amountPlaceholder')}
               placeholderTextColor={theme.colors.textDisabled}
               keyboardType="decimal-pad"
-              autoFocus={!initial?.amount}
+              autoFocus={!amount}
             />
           </View>
           <AmountExpressionHelper value={amount} onChange={setAmount} />
@@ -524,6 +580,8 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
             <TripExpenseSplitPicker
               members={tripMembers}
               totalAmount={parseAmountExpression(amount) || 0}
+              initialSplitType={draftValues?.splitType}
+              initialShares={draftValues?.shares}
               onChange={(nextSplitType, nextShares) => {
                 setSplitType(nextSplitType);
                 setShares(nextShares);

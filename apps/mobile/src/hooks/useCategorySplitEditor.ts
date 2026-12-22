@@ -22,9 +22,9 @@ export interface CategorySplitEditorState {
  * screen still turns `pendingSplits` into the create-expense payload and the
  * local `ExpenseCategorySplit` rows.
  */
-export function useCategorySplitEditor(): CategorySplitEditorState {
+export function useCategorySplitEditor(initialSplits: PendingCategorySplit[] = []): CategorySplitEditorState {
   const [showSplitEditor, setShowSplitEditor] = useState(false);
-  const [pendingSplits, setPendingSplits] = useState<PendingCategorySplit[]>([]);
+  const [pendingSplits, setPendingSplits] = useState<PendingCategorySplit[]>(initialSplits);
 
   return { showSplitEditor, setShowSplitEditor, pendingSplits, setPendingSplits };
 }

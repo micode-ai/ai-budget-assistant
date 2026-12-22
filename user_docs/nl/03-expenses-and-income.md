@@ -159,6 +159,10 @@ Een uitgave die al deel uitmaakt van een reeks toont op het detailscherm een ban
 
 Terugkerende uitgaven hebben in de transactielijst een herhaalicoon. Zet **Alleen terugkerend** boven de lijst aan om alleen die te zien (op de computer ook in het filterpaneel).
 
+### Onafgemaakte uitgaven
+
+Verlaat je het formulier voor een nieuwe uitgave zonder op te slaan, dan blijft je invoer als concept bewaard. Boven de transactielijst verschijnt de regel **Concept hervatten**: tik erop om verder te gaan, of tik op het kruisje om het te verwijderen. Je kunt ook de toevoegknop ingedrukt houden. Per account wordt één concept bewaard, alleen op dit apparaat, 7 dagen lang. Het wordt verwijderd bij uitloggen, bij wisselen van account en na het opslaan van de uitgave.
+
 ### Snellere manieren om uitgaven toe te voegen
 
 Elke uitgave met de hand intypen is de langzaamste weg. Als je ongeveer tien uitgaven met de hand hebt toegevoegd, toont de app eenmalig snellere opties — elke optie opent een eigen scherm:

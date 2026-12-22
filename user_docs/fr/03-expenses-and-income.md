@@ -159,6 +159,10 @@ Une dépense qui fait déjà partie d'une série affiche, sur son écran de dét
 
 Les dépenses récurrentes portent une icône de répétition dans la liste des opérations. Pour n'afficher qu'elles, activez **Récurrentes seulement** au-dessus de la liste (sur ordinateur, aussi dans le panneau de filtres).
 
+### Dépenses inachevées
+
+Si vous quittez le formulaire d'une nouvelle dépense sans enregistrer, votre saisie est conservée comme brouillon. Une ligne **Reprendre le brouillon** apparaît au-dessus de la liste des transactions : touchez-la pour continuer, ou touchez la croix pour le supprimer. Vous pouvez aussi maintenir le bouton d'ajout enfoncé. Un seul brouillon par compte est conservé, sur cet appareil uniquement, pendant 7 jours. Il est supprimé à la déconnexion, au changement de compte et à l'enregistrement de la dépense.
+
 ### Des façons plus rapides d’ajouter des dépenses
 
 Saisir chaque dépense à la main est la voie la plus lente. Après une dizaine de dépenses saisies à la main, l’application vous propose une seule fois des options plus rapides — chacune ouvre son propre écran :

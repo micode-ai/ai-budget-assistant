@@ -5020,7 +5020,7 @@ Dotknij kółka przy wydatku, aby oznaczyć go jako zgodny z bankiem. Pasek nad 
 6. Dotknij **Daty** — jest wypełniona dzisiejszą datą; dotknij jej, aby zapisać wydatek z wcześniejszego dnia
 7. Wybierz **Kategorie** z dostepnych elementow:
    - Jedzenie i restauracje, Artykuly spozywcze, Transport, Zakupy, Rozrywka, Zdrowie i fitness, Rachunki i media, Edukacja, Podroze, Kawa i napoje, Subskrypcje, Odziez, Higiena osobista
-   - Dotknij **Wszystkie…**, aby otworzyć pełną listę z wyszukiwarką i przyciskiem **Nowa kategoria**
+   - Dotknij **Wszystkie…** (na początku rzędu), aby otworzyć pełną listę z wyszukiwarką i przyciskiem **Nowa kategoria**
 8. Wyszukaj i wybierz **Tagi** (np. #herbata, #piwo, #supermarket) — opcjonalnie
 9. Wybierz **Dodaj do projektu** (np. "Wakacje") — opcjonalnie
 10. Dotknij **Podziel wydatek**, aby rozdzielic wydatek miedzy wiele kategorii — opcjonalnie
@@ -5118,6 +5118,10 @@ Gdy zapłacisz, dotknij przypomnienia lub **Zapisz** przy rachunku: otworzy się
 Wydatek, który jest już częścią serii, pokazuje na ekranie szczegółów baner **Część serii cyklicznej** zamiast przełącznika, wraz z okresem (np. „Powtarza się Co miesiąc"). Dotknij **Zatrzymaj powtarzanie**, aby zakończyć serię — zapisane płatności zostają, kończą się tylko przypomnienia.
 
 Wydatki cykliczne mają na liście transakcji ikonę powtarzania. Aby widzieć tylko je, włącz **Tylko cykliczne** nad listą (na komputerze także w panelu filtrów).
+
+### Niedokończone wydatki
+
+Jeśli zamkniesz formularz nowego wydatku bez zapisywania, wpisane dane zostaną zachowane jako szkic. Nad listą transakcji pojawi się wiersz **Wróć do szkicu**: dotknij go, aby dokończyć, albo dotknij krzyżyka, aby odrzucić szkic. Możesz też przytrzymać przycisk dodawania. Dla każdego konta przechowywany jest jeden szkic, tylko na tym urządzeniu, przez 7 dni. Usuwa go wylogowanie, zmiana konta i zapisanie wydatku.
 
 ### Szybsze sposoby dodawania wydatków
 
@@ -5228,6 +5232,8 @@ Pod kwotą wybierz **Gotówka**, **Karta**, **Przelew** lub **Inne** w wierszu *
 **Uzupełnia się samo.** Zeskanowany paragon wypełnia **Zapłacono** tym, co na nim wydrukowano (gotówka, karta, BLIK), a gdy wydruk z terminala pokazuje zamaskowany numer karty — także kartę (np. •1234); sprawdź przed zapisaniem. Import wyciągu i automatycznie przechwycone powiadomienia banku oznaczają płatności kartą jako **Karta**, a przelewy i BLIK jako **Przelew**. Wypłaty z bankomatu i wszystko niejasne zostają puste, a sposobu wybranego przez Ciebie nic nie nadpisuje.
 
 Jeśli transakcja jest w innej walucie niż Twoja główna, mała szara linia pod kwotą pokazuje w przybliżeniu jej wartość w walucie głównej (np. `≈ 54,10 PLN`) po dzisiejszym kursie. Gdy kurs jest nieznany, linia jest ukryta, a w trybie prywatności zamaskowana.
+
+**Udostępnianie transakcji.** Na wydatku dotknij ikony udostępniania, aby wysłać krótki tekst z miejscem, datą, kwotą i pozycjami paragonu. Kategoria i notatka są ukryte, dopóki ich nie włączysz; nazwa konta i salda nigdy nie są dołączane. Niedostępne dla wydatków szyfrowanych end-to-end.
 
 ## Wprowadzanie glosowe i skanowanie paragonow
 URL: https://ai-budget.pl/help/pl/voice-and-receipt/
@@ -6410,6 +6416,16 @@ Ten wiersz widzi tylko Wlasciciel — Edytorzy i Obserwatorzy w ogole go nie wid
 - Przegladaj zaproszenia, ktore nie zostaly jeszcze zaakceptowane
 - **Anuluj zaproszenie** — cofnij oczekujace zaproszenie
 
+## Prywatne wydatki (prezenty i niespodzianki)
+
+Na wspólnym koncie możesz ukryć przed innymi, czego dotyczył wydatek. Włącz **Ukryj przed innymi** podczas dodawania wydatku albo później w samym wydatku.
+
+Inni nadal widzą datę, kategorię, kto go dodał, i wiersz „Prywatny wydatek”. Nie widzą opisu, sklepu, notatki, paragonu, miejsca, pozycji, tagów ani komentarzy. Kwota wlicza się do sum i budżetów, więc da się ją z nich wyliczyć.
+
+Możesz ustawić **datę ujawnienia**: tego dnia wydatek stanie się widoczny dla wszystkich.
+
+Właściciel konta też nie widzi szczegółów. Tylko Ty możesz edytować, usunąć lub odkryć swój prywatny wydatek. Niedostępne na kontach osobistych, wyjazdowych i szyfrowanych oraz dla długów i wydatków cyklicznych. Czat AI i boty ukrywają szczegóły także przed Tobą.
+
 ## Role i uprawnienia
 
 | Uprawnienie | Wlasciciel | Edytor | Obserwator |
@@ -6876,6 +6892,8 @@ Przelaczniki dla preferencji powiadomien:
 
 **Godziny ciszy:** włącz, aby wstrzymać niepilne powiadomienia na noc (domyślnie 22:00–08:00, w Twojej strefie czasowej). Dotrą po zakończeniu okna; alerty bezpieczeństwa zawsze przychodzą od razu.
 
+**Tryb nieobecności:** urlop albo choroba? Wybierz 7, 14 lub 30 dni, aby do tej daty wstrzymać przypomnienia o wydatkach, ostrzeżenia o przerwie, podsumowanie miesiąca i listę zamknięcia miesiąca. Alerty bezpieczeństwa, rachunków i kont wspólnych nadal przychodzą. Dotknij **Wznów teraz**, aby zakończyć wcześniej.
+
 ### Bot Telegram
 
 Polacz swoje konto Telegram, aby otrzymywac powiadomienia i zarzadzac wydatkami za pomoca bota Telegram. Zobacz [Bot Telegram](./22-telegram-bot.md), aby uzyskac szczegoly.
@@ -6885,6 +6903,8 @@ Polacz swoje konto Telegram, aby otrzymywac powiadomienia i zarzadzac wydatkami 
 Skonfiguruj szyfrowanie end-to-end (E2EE), aby chronic swoje dane finansowe. Zobacz [Szyfrowanie](./15-encryption.md), aby uzyskac szczegoly.
 
 **Udostępniaj statystyki użytkowania.** Pod szyfrowaniem ten przełącznik decyduje, czy aplikacja zapisuje, które ekrany otwierasz i czy działania takie jak dodanie wydatku się udają. Nigdy nie zapisuje kwot, nazw ani tego, co wpisujesz. Statystyki są powiązane z Twoim kontem, pokazują nam, z których funkcji się korzysta, i są przechowywane przez 90 dni. Przełącznik jest domyślnie włączony i dotyczy tylko tego urządzenia; wyłączenie usuwa też to, co nie zostało jeszcze wysłane.
+
+**Weryfikacja dwuetapowa.** Opcjonalna. W Ustawieniach → Bezpieczeństwo dotknij **Włącz**, wpisz hasło, zeskanuj kod QR aplikacją uwierzytelniającą (na telefonie możesz otworzyć ją od razu albo skopiować klucz), a potem wpisz 6-cyfrowy kod. Dostaniesz 10 kodów odzyskiwania pokazanych tylko raz – zapisz je. Każdy działa raz zamiast kodu z aplikacji. Od tej pory logowanie e-mailem i hasłem wymaga też kodu. Logowanie przez Google go nie wymaga (Google ma własny drugi krok), podobnie jak otwarcie aplikacji odciskiem palca lub z zapisaną sesją. Boty Telegram, WhatsApp i Slack oraz połączone aplikacje działają bez zmian. Do wyłączenia potrzebny jest kod lub kod odzyskiwania; pozostałe urządzenia zostaną wtedy wylogowane, tak samo jak po użyciu kodu odzyskiwania. Jeśli stracisz telefon i kody, napisz do pomocy. Konta logujące się tylko przez Google nie mają hasła do zabezpieczenia, więc ta opcja nie jest dostępna. Starsza wersja aplikacji nie zapyta o kod – najpierw ją zaktualizuj. Włączenie również wylogowuje pozostałe urządzenia.
 
 ## Kategorie
 
@@ -7601,8 +7621,20 @@ Dostepne na **wszystkich planach**:
   - **Gdzie zapisywany jest plik:** W systemie Android otwiera sie wybor folderu, a kopia zapasowa jest zapisywana w wybranym folderze — aplikacja pokazuje nastepnie dokladna sciezke. Jesli pominiesz wybor folderu (lub w systemie iOS), otworzy sie systemowe menu udostepniania, dzieki czemu mozesz "Zapisac w Plikach", Pobranych lub na dysku w chmurze. Komunikat o powodzeniu pojawia sie dopiero po faktycznym zapisaniu lub udostepnieniu pliku.
 - **Przywroc kopie zapasowa** — importuj wczesniej wyeksportowana kopie zapasowa
 - Jesli szyfrowanie jest wlaczone, zaszyfrowane pola sa uwzgledniane w kopii zapasowej w stanie niezmienionym
+- **Ostatnia kopia** — wiersz nad przyciskiem pokazuje, jak stara jest najnowsza kopia tego konta, i ostrzega, gdy jej brak lub ma ponad 3 miesiące. Konta z ponad 100 transakcjami (w pełni szyfrowane: ponad 20) dostają też kartę z przypomnieniem na ekranie głównym; po zamknięciu znika na 60 dni. Nie wysyłamy e-maili ani powiadomień push.
 
 Uzyskaj dostep do kopii zapasowej z **Ustawienia** > **Raporty i e-mail**.
+
+## Eksportuj wszystkie moje dane
+
+Zabierz wszystko ze **wszystkich kont** naraz: **Ustawienia** > **Dane i raporty** > **Eksportuj wszystkie moje dane**. Dostępne we wszystkich planach.
+
+Otrzymasz jeden plik ZIP z profilem i ustawieniami, tabelą CSV wszystkich wydatków i przychodów, pozostałymi danymi (czaty, cele, listy zakupów, inwestycje i inne) oraz kopią zapasową każdego konta, którą można wczytać przez **Przywroc kopie zapasowa**.
+
+- Z kont należących do innej osoby trafiają tylko Twoje własne wpisy.
+- Zdjęcia paragonów i załączniki są dołączane tylko po włączeniu tej opcji, do 100 MB.
+- Konta szyfrowane end-to-end są eksportowane w postaci zaszyfrowanej i odczyta je tylko aplikacja z Twoim kluczem. Przed odejściem zapisz czytelne raporty.
+- Plik powstaje na serwerze, więc najpierw zsynchronizuj. Do 5 eksportów na godzinę.
 
 ## Raporty e-mail
 
@@ -7782,6 +7814,18 @@ Zakup płacony w częściach — Klarna, PayPo, raty 0% w sklepie — możesz ś
 Przy tworzeniu nic nie jest zapisywane. Każdy wiersz pokazuje, ile rat spłacono, kwotę i termin następnej oraz ile zostało; nagłówek karty pokazuje, co przypada do zapłaty w ciągu 30 dni.
 
 Otwórz plan, aby zobaczyć cały harmonogram. **Zapłać kolejną ratę** oznacza następną ratę jako zapłaconą i zapisuje ją jako wydatek z dzisiejszą datą, w kategorii planu. **Anuluj plan** pomija niezapłacone raty; zapisane już wydatki zostają. Osoby z rolą „przeglądający” na wspólnym koncie widzą plany, ale nie mogą ich zmieniać. Raty dostają te same przypomnienia co długi — 3 dni przed terminem i dzień po nim — a dotknięcie przypomnienia otwiera plan. Na komputerze plan i formularz otwierają się w oknie nad ekranem długów.
+
+## Kredyty bankowe i hipoteki
+
+Hipoteka, kredyt samochodowy lub gotówkowy mają własny ekran **Kredyty i hipoteki**: przycisk na ekranie Długi i Pożyczki lub **Wszystkie funkcje**.
+
+1. Naciśnij **Dodaj kredyt**
+2. Wpisz nazwę, kwotę, walutę, oprocentowanie roczne, okres w miesiącach, datę uruchomienia i dzień spłaty
+3. Opcjonalnie wpisz **tytuł płatności w banku**: wydatki, których sprzedawca lub opis go zawiera, oznaczą raty jako zapłacone
+
+Zobaczysz, ile zostało do spłaty, jaką część kapitału spłacono, zapłacone odsetki, następną ratę, datę spłaty i cały harmonogram. Wpisz **nadpłatę co miesiąc**, aby sprawdzić, o ile wcześniej skończy się kredyt i ile odsetek zaoszczędzisz.
+
+Harmonogram to szacunek dla rat równych płaconych na czas. Po nadpłacie lub zmianie oprocentowania użyj **Uzgodnij saldo z bankiem**: wpisz saldo z banku, a reszta harmonogramu zostanie przeliczona. Kredyty wymagają internetu. Dodanie kredytu nie tworzy wydatku.
 
 ## Powiadomienia push
 
@@ -8630,6 +8674,12 @@ URL: https://ai-budget.pl/help/pl/bank-import/
 
 Aplikacja pomija wiersze, które już istnieją w koncie, dopasowując po dacie, kwocie i walucie.
 
+## Wpisy potwierdzone przez wyciąg
+
+Jeśli dodajesz wydatki ręcznie, podgląd pokazuje, ile z nich potwierdza ten wyciąg. Przy włączonej opcji **Oznacz je i zaimportowane pozycje jako sprawdzone** (domyślnie) import odznacza te wpisy oraz nowe, także wtedy, gdy nie ma nic nowego do dodania. Wpisy gotówkowe nigdy nie są odznaczane. Wyłącz opcję, aby nic nie odznaczać.
+
+Po imporcie **Pokaż niesprawdzone** otwiera transakcje z okresu wyciągu, tylko nieodznaczone i niegotówkowe wydatki: to, czego bank nie pokazuje, podwójne wpisy lub błędne kwoty. Cofnięcie importu usuwa zaimportowane pozycje, ale nie zdejmuje oznaczeń z twoich wpisów.
+
 ## Gdzie znaleźć eksport w swoim banku
 
 - **mBank**: Bankowość internetowa → Historia operacji → Eksport → CSV
@@ -8762,6 +8812,12 @@ Aby połączyć dwie kategorie, otwórz kategorię, stuknij **Scal z inną kateg
 
 Gdy usunięcie kategorii jest zablokowane, bo jest ona nadal używana, komunikat proponuje **Scal z inną kategorią** jako wyjście. Scalać mogą tylko właściciele i edytorzy, i tylko kategorie tego samego typu (wydatek z wydatkiem, przychód z przychodem). Kategorii domyślnych nie można scalić z inną, ale inne kategorie można scalić z nimi.
 
+### Archiwizowanie kategorii
+
+Nie używasz już kategorii, ale chcesz zachować jej historię? Otwórz ją i dotknij **Archiwizuj**. Zniknie z list wyboru przy dodawaniu transakcji i budżetów, a automatyczna kategoryzacja przestanie ją wybierać. Podkategorie są archiwizowane razem z nią. Dawne wpisy, analityka, budżety i płatności cykliczne pozostają bez zmian.
+
+Zarchiwizowane kategorie są na dole ekranu; dotknij **Przywróć**, aby którąś odzyskać. Utworzenie kategorii o tej samej nazwie również ją przywraca. Reguła sklepu wskazująca zarchiwizowaną kategorię jest wstrzymana, dopóki nie przywrócisz kategorii lub nie usuniesz reguły. Archiwizacja wymaga połączenia z internetem.
+
 ## Sklepy
 
 Sklepy są tworzone automatycznie podczas dodawania wydatków. Ekran Sklepy służy do usuwania duplikatów i poprawiania błędów.
@@ -8882,6 +8938,18 @@ Otwórz subskrypcję i dotknij **Anuluj lub zarządzaj**. Dla popularnych usług
 ## Nakładające się subskrypcje
 
 Jeśli co najmniej dwie aktywne subskrypcje wyglądają na ten sam rodzaj usługi (np. dwa serwisy wideo), karta nad listą pokazuje ich liczbę i łączny koszt oraz link **Anuluj** przy każdej. Niektóre plany łączą kilka usług, więc kartę można odrzucić przez ✕; wróci tylko po dodaniu kolejnej podobnej usługi.
+
+## Podpowiedź o planie rocznym
+
+Otwórz subskrypcję miesięczną i wpisz cenę planu rocznego. Aplikacja pokaże koszt dwunastu płatności miesięcznych, cenę roczną, ile zaoszczędzisz i po ilu miesiącach plan roczny się zwraca. **Przejdź na roczny** zmienia cykl na roczny w tej cenie; pierwsza roczna opłata przypada na najbliższe odnowienie. Cena zostaje na tym urządzeniu. Gdy oszczędność jest warta uwagi, lista pokazuje linię podsumowania.
+
+Anulowane subskrypcje trafiają do sekcji **Anulowane**, a karta pokazuje, ile oszczędzasz miesięcznie, oraz szacunkową sumę dotychczasowych oszczędności. Ponowne włączenie usuwa pozycję z zestawienia.
+
+## Polisy ubezpieczeniowe
+
+Dotknij **Polisy ubezpieczeniowe** nad listą subskrypcji (albo znajdź **Ubezpieczenia** we wszystkich funkcjach), aby trzymać polisy na dom, zdrowie, życie, podróże, zwierzę i samochód w jednym miejscu. Podaj ubezpieczyciela, rodzaj, składkę, częstotliwość, datę następnej płatności i opcjonalnie numer polisy oraz kategorię wydatku. Jeśli płacisz częściej niż raz w roku, podaj też datę odnowienia polisy.
+
+Ekran pokazuje, ile aktywne polisy kosztują rocznie i jaka to część przychodów z ostatnich 12 miesięcy. Przypomnienie dostaniesz 30 i 7 dni przed odnowieniem, gdy jest jeszcze czas porównać oferty. Każda składka jest zapisywana jako wydatek w dniu płatności, więc nie dodawaj jej drugi raz.
 
 ## Aplikacja webowa
 URL: https://ai-budget.pl/help/pl/web-app/
@@ -9324,6 +9392,15 @@ Stuknij w dowolny produkt, aby zobaczyć:
 - Wykres historii cen w czasie
 - Tabelę z najnowszą ceną w każdym sklepie, w którym kupowałeś ten produkt, posortowaną od najtańszej
 - Opcję zmiany nazwy produktu (patrz niżej)
+
+## Cena za kg lub litr
+
+Gdy pozycja na paragonie podaje wielkość opakowania (np. 500g lub 1L), aplikacja obok zapłaconej ceny pokazuje też cenę za kg lub litr. Tak samo działa sprawdzanie cen na paragonie.
+
+- Dotknij **Za kg** lub **Za litr** nad wykresem, aby porównać ceny jednostkowe (dostępne, gdy każdy zakup ma znaną wielkość).
+- **Inne wielkości opakowań** pokazują ten sam produkt w innych rozmiarach, od najtańszego za kg lub litr, więc widać, czy większe opakowanie naprawdę się opłacało.
+
+Wielkość jest odczytywana z tekstu paragonu. Gdy nie jest jasna, cena jednostkowa się nie pojawia, a paragon zawsze warto sprawdzić.
 
 ## Wyszukiwanie historii cen produktu
 
@@ -10136,6 +10213,10 @@ Gdy aplikacja ma kilka kont, przy każdym zapytaniu sama wskazuje, którego kont
 - **Widzieć i dodawać Twoje przychody** — aplikacja może czytać przychody połączonego konta, a z uprawnieniem do zapisu dodawać, zmieniać i usuwać przychody. Przychody dodane przez nią mają na ekranie przychodu napis **Dodano przez** i nazwę aplikacji. Przychody powstałe z przelewu między Twoimi kontami są tylko do odczytu.
 - **Widzieć i zarządzać Twoimi budżetami** — aplikacja może czytać budżety wraz z postępem bieżącego okresu, a z uprawnieniem do zapisu tworzyć je, zmieniać i usuwać.
 - **Widzieć sumy Twoich przychodów i wydatków** — aplikacja może czytać zestawienia: sumy według kategorii i według miesięcy. Dostaje te sumy, a nie pojedyncze wpisy, a kwoty są przeliczone na Twoją walutę wyświetlania.
+- **Widzieć, kto komu jest winien: imiona, kwoty i spłaty** — aplikacja może odczytać zapisane długi: kto pożyczył komu, kwoty, spłaty i terminy.
+- **Widzieć Twoje listy zakupów** — aplikacja może odczytać Twoje listy zakupów i ich pozycje.
+- **Widzieć Twoje cele oszczędnościowe i postęp** — aplikacja może odczytać Twoje cele: kwotę docelową, odłożoną sumę i termin.
+- **Dodawać, odhaczać, zmieniać i usuwać pozycje list zakupów** — proponowane tylko asystentowi AI, pod przełącznikiem **Zezwól na zmiany**.
 
 Każda połączona aplikacja widzi też nazwę, typ i walutę kont, które zaznaczasz, oraz Twoje imię. Nigdy nie dostaje Twojego adresu e-mail i nie widzi żadnego konta, którego nie zaznaczyłeś.
 
@@ -10176,7 +10257,11 @@ Możesz pozwolić asystentowi AI, takiemu jak Claude czy ChatGPT, czytać Twoje 
 2. Asystent otworzy stronę AI Budżet, na której zalogujesz się jak zwykle. Zobaczysz na niej nazwę asystenta i dopisek **zarejestrowany automatycznie przez asystenta AI** — takiego asystenta nie sprawdzaliśmy, więc łącz tylko tego, którego sam uruchomiłeś. Zaznacz konta, z których może korzystać, i dotknij **Zezwól**.
 3. Zadaj pytanie w asystencie.
 
-Asystent ma dostęp **tylko do odczytu**: czyta wydatki, przychody, kategorie, budżety i podsumowania wydatków, ale nie może niczego dodawać, zmieniać ani usuwać i nie pobiera zdjęć paragonów. Konta z pełnym szyfrowaniem nie da się połączyć, a konta z szyfrowaniem tekstów ukrywają zaszyfrowane teksty — tak samo jak w każdej połączonej aplikacji.
+Domyślnie asystent ma dostęp **tylko do odczytu**: może czytać wydatki razem z pozycjami paragonów i cenami produktów w różnych sklepach, przychody, kategorie, tagi, projekty, budżety, sumy wydatków, długi, listy zakupów i cele oszczędnościowe — możesz więc zapytać „ile wydaliśmy w tym roku na pieluchy?”, „gdzie masło było najtańsze?” albo „kto jest mi jeszcze winien pieniądze?”. Nie może niczego dodać, zmienić ani usunąć i nie może pobrać zdjęć paragonów. Kont z pełnym szyfrowaniem nie da się połączyć, a konta z szyfrowaniem tekstu ukrywają zaszyfrowany tekst, tak jak dla każdej połączonej aplikacji; pozycje paragonów i ceny produktów nie są dla nich w ogóle dostępne.
+
+Jeśli asystent został połączony przed grudniem 2026, nie widzi jeszcze długów, list zakupów ani celów. Połącz go ponownie w asystencie (w Claude: usuń konektor i dodaj go jeszcze raz) i zezwól na nowe uprawnienia.
+
+**Zezwolenie na zmiany.** Na stronie połączenia jest przełącznik **Zezwól na zmiany**, domyślnie wyłączony. Gdy go włączysz, asystent może też dodawać, zmieniać i usuwać wydatki i przychody oraz dodawać, odhaczać i usuwać pozycje list zakupów — np. „dodaj 23,50 w Lidlu na zakupy spożywcze” albo „dopisz mleko i chleb do listy”. Przed każdą zmianą pyta Cię o zgodę, a to, co doda, ma oznaczenie **Dodano przez** z jego nazwą. Nie może zmieniać budżetów, a konta z szyfrowaniem tekstu pozostają tylko do odczytu. Aby cofnąć to uprawnienie, połącz asystenta ponownie z wyłączonym przełącznikiem.
 
 Aby odciąć asystenta, otwórz **Ustawienia → Połączone aplikacje** i dotknij **Rozłącz** przy nim. Traci dostęp natychmiast.
 

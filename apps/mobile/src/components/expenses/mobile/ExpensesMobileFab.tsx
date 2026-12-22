@@ -16,6 +16,8 @@ interface Props {
   handleScanReceipt: () => void;
   handleVoiceInput: () => void;
   handleAddExpense: () => void;
+  /** Long-press on the add button; absent when there is no unfinished draft. */
+  onResumeDraft?: () => void;
 }
 
 const OPTION_OFFSETS = [-180, -120, -60];
@@ -79,7 +81,12 @@ export function ExpensesMobileFab(p: Props) {
             </Animated.View>
           ))}
 
-          <TouchableOpacity style={styles.fab} onPress={p.toggleFab} activeOpacity={0.9}>
+          <TouchableOpacity
+            style={styles.fab}
+            onPress={p.toggleFab}
+            onLongPress={p.onResumeDraft}
+            activeOpacity={0.9}
+          >
             <Animated.View
               style={{
                 transform: [

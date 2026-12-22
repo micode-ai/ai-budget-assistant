@@ -159,6 +159,10 @@ Un gasto que ya forma parte de una serie muestra en su pantalla de detalles un a
 
 Los gastos recurrentes llevan un icono de repetición en la lista de movimientos. Para ver solo esos, activa **Solo recurrentes** encima de la lista (en el ordenador, también en el panel de filtros).
 
+### Gastos sin terminar
+
+Si sales del formulario de un gasto nuevo sin guardarlo, lo que escribiste se conserva como borrador. Encima de la lista de transacciones aparece la fila **Retomar borrador**: tócala para continuar o toca la cruz para descartarlo. También puedes mantener pulsado el botón de añadir. Se guarda un borrador por cuenta, solo en este dispositivo, durante 7 días. Se elimina al cerrar sesión, al cambiar de cuenta y al guardar el gasto.
+
 ### Formas más rápidas de añadir gastos
 
 Escribir cada gasto a mano es la forma más lenta. Cuando hayas añadido unos diez gastos a mano, la app te mostrará una sola vez opciones más rápidas — cada una abre su propia pantalla:

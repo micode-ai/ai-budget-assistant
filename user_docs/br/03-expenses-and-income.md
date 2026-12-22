@@ -159,6 +159,10 @@ Uma despesa que já faz parte de uma série mostra, na tela de detalhes, o banne
 
 As despesas recorrentes têm um ícone de repetição na lista de transações. Para ver só elas, ative **Só recorrentes** acima da lista (no computador, também no painel de filtros).
 
+### Despesas não concluídas
+
+Se você sair do formulário de uma nova despesa sem salvar, o que foi digitado fica guardado como rascunho. A linha **Retomar rascunho** aparece acima da lista de transações: toque nela para continuar, ou no X para descartar. Você também pode manter pressionado o botão de adicionar. Fica um rascunho por conta, somente neste aparelho, por 7 dias. Ele é removido ao sair, ao trocar de conta e ao salvar a despesa.
+
 ### Formas mais rápidas de adicionar despesas
 
 Digitar cada despesa à mão é o jeito mais lento. Depois que você adiciona umas dez despesas à mão, o app mostra uma única vez uma sugestão com opções mais rápidas — cada uma abre a sua própria tela:
