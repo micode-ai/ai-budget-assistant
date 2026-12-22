@@ -29,7 +29,7 @@ aliases have merged several sizes into one product, since each point takes its s
 **Read the raw line before the product name.** The name drops a multipack multiplier (`4×130G`
 becomes `130g`) while the price is for the whole pack, so the name alone overstates the unit price.
 
-**Ambiguity yields nothing.** A lone pack count that differs from the quantity, two different sizes,
+**Ambiguity yields nothing.** A lone pack count that differs from the quantity, two different sizes, a range (`9-15KG` nappies),
 or a fractional quantity next to a size give no unit price. A wrong figure costs more than a missing one.
 
 **Shelf price only, never converted.** As in the rest of price history, a discount does not move it.

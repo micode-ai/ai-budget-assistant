@@ -28,6 +28,9 @@ describe('resolvePackMeasure', () => {
     'Telefon 128GB',
     'Jaja L 10szt',
     'Mleko 3,2%',
+    'Pampers 4 9-15KG 46szt',
+    'Fotelik 7-18 kg',
+    'Pieluchy 9 – 15 kg',
   ])('yields nothing for %s', (text) => {
     expect(measure(text)).toBeNull();
   });

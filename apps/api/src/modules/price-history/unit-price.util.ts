@@ -44,6 +44,8 @@ const COUNT_RE = new RegExp(
   `(?<![\\p{L}\\d.,])(?:(\\d{1,3})\\s*(?:szt|pak|pack)(?![\\p{L}])|${TIMES}\\s*(\\d{1,3})(?![\\p{L}\\d.,%])|(\\d{1,3})\\s*${TIMES}(?![\\p{L}\\d]))`,
   'giu',
 );
+/** "9-15KG" on nappies or "7-18 kg" on a car seat is who it is for, not what it weighs. */
+const RANGE_RE = /\d\s*[-–—]\s*\d+(?:[.,]\d+)?\s*(?:kg|dag|dkg|g|ml|cl|litr|ltr|l)(?![\p{L}\d])/iu;
 const BARE_KG_RE = /(?<![\p{L}\d])(?<!\d\s)kg(?![\p{L}\d])/iu;
 
 interface ParsedSize {
@@ -55,6 +57,7 @@ interface ParsedSize {
 
 /** null = no size in the text; 'ambiguous' = sizes that cannot be reconciled. */
 function parseSize(text: string): ParsedSize | 'ambiguous' | null {
+  if (RANGE_RE.test(text)) return 'ambiguous';
   let found: ParsedSize | null = null;
   for (const m of text.matchAll(SIZE_RE)) {
     const value = Number(m[2].replace(',', '.'));
