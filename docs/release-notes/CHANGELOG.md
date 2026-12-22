@@ -8,6 +8,61 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.58.0 - 2026-12-22
+
+**Loans, insurance and subscriptions**
+
+- **Bank loans and mortgages**: enter the terms and see the payment schedule, remaining balance,
+  interest paid and payoff date, correct the balance to match your bank, and check what paying
+  extra each month would save (ABA-1006).
+- **Insurance policies**: premiums, yearly cost and its share of your income, with reminders 30 and
+  7 days before a policy renews (ABA-1005).
+- **Annual plan comparison**: enter a subscription's annual price and see what you would save and
+  when it breaks even (ABA-995).
+- **Savings from cancelled subscriptions** are shown in the subscription list (ABA-996).
+
+**Privacy and security**
+
+- **Private expenses** in shared accounts: the other members see only the date, the category and who
+  added it, while the amount still counts in totals; you can set a date when it opens up (ABA-1003).
+- **Two-factor sign-in** with an authenticator app and recovery codes, where the server has it
+  switched on (ABA-1004).
+- After you end sessions or change your password or email, another device can no longer sign itself
+  back in from a saved restore key (ABA-1009).
+
+**Everyday use**
+
+- **Unfinished expenses** are kept as a draft you can resume later (ABA-1007).
+- **Price per kg or litre** in price history and on the receipt price check (ABA-998).
+- **Bank statement check**: entries the statement confirms are ticked as checked, and you can see
+  the ones it did not confirm (ABA-999).
+- **Share a transaction** as text, with switches for what to leave out (ABA-997).
+- **Archive a category** to hide it from pickers without losing its history (ABA-1002).
+- **Away mode** pauses logging reminders during a holiday or illness (ABA-988).
+- **Export all my data** from every account as one ZIP (ABA-1001), and a reminder when you have no
+  recent backup (ABA-1000).
+
+**AI assistants and API**
+
+- The MCP connector and the public API can read receipt items, prices, debts, shopping lists, goals,
+  tags and projects; assistants can change expenses, incomes and shopping lists only if you allow
+  it when connecting (ABA-989, ABA-990, ABA-991).
+- Assistants find items on Polish receipts when asked in another language (ABA-992).
+
+**Fixes**
+
+- The Telegram bot reconnects by itself after a network failure (ABA-1008).
+- The count of changes waiting to sync includes child costs, and syncing by hand sends them
+  (ABA-994).
+- Re-activating a cancelled subscription no longer books the payments of the cancelled period
+  (ABA-1010).
+
+**Internal**
+
+- Documentation audit of the sync and savings goal pages (ABA-993).
+
+---
+
 ## 1.57.1 - 2026-12-19
 
 **Fixes**
