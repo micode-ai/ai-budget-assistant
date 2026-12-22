@@ -10,6 +10,7 @@ import { showAlert } from '@/utils/alert';
 import { KeyboardAvoidingScreen as KeyboardAvoidingView } from '@/components/KeyboardAvoidingScreen';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { pickableCategories } from '@/features/categories/categoryArchive';
 import { useTranslation } from 'react-i18next';
 import { useBudgetStore } from '@/stores/budgetStore';
 import { useCategoryStore } from '@/stores/categoryStore';
@@ -35,7 +36,7 @@ export function BudgetEditForm({ budget, onSaved, onCancel }: BudgetEditFormProp
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const { updateBudget } = useBudgetStore();
-  const { getExpenseCategories, loadCategories, isInitialized: categoriesInitialized } = useCategoryStore();
+  const { categories: allCategories, loadCategories, isInitialized: categoriesInitialized } = useCategoryStore();
 
   const [editName, setEditName] = useState('');
   const [editAmount, setEditAmount] = useState('');
@@ -48,6 +49,11 @@ export function BudgetEditForm({ budget, onSaved, onCancel }: BudgetEditFormProp
   const [showCurrencyPicker, setShowCurrencyPicker] = useState(false);
   const [showCreateCategory, setShowCreateCategory] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+
+  // The budget's own category stays offered even after it was archived.
+  const expenseOptions = pickableCategories(allCategories, [editSelectedCategory]).filter(
+    (c) => c.type === 'expense',
+  );
 
   useEffect(() => {
     if (!categoriesInitialized) loadCategories();
@@ -242,7 +248,7 @@ export function BudgetEditForm({ budget, onSaved, onCancel }: BudgetEditFormProp
                 <Text style={styles.fieldLabel}>{t('budgetNew.categoryOptional')}</Text>
                 <Text style={styles.fieldHint}>{t('budgetNew.categoryHint')}</Text>
                 <View style={styles.categoryGrid}>
-                  {getExpenseCategories().map((cat) => (
+                  {expenseOptions.map((cat) => (
                     <TouchableOpacity
                       key={cat.id}
                       style={[

@@ -88,6 +88,7 @@ export class CategorizationService {
         accountId,
         isDeleted: false,
         categoryId: { not: null },
+        category: { isArchived: false },
         description: { not: null },
       },
       select: { categoryId: true, description: true, category: { select: { name: true } } },
@@ -162,6 +163,7 @@ export class CategorizationService {
         OR: [{ isSystem: true }, { accountId }],
         type: 'expense',
         isDeleted: false,
+        isArchived: false,
       },
     });
 
@@ -233,6 +235,7 @@ If no currency is stated or shown by a symbol, return null for currency.`;
         OR: [{ isSystem: true }, { accountId }],
         type: 'income',
         isDeleted: false,
+        isArchived: false,
       },
     });
 
@@ -319,6 +322,7 @@ If no currency is stated or shown by a symbol, return null for currency.`;
         OR: [{ isSystem: true }, { accountId }],
         type: 'expense',
         isDeleted: false,
+        isArchived: false,
       },
     });
 

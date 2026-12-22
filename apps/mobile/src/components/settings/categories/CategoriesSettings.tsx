@@ -32,6 +32,8 @@ import {
 import { fontFamilies } from '@/theme/typography';
 import { Button } from '@/components/shared/Button';
 import { CategoryMergeSheet } from './CategoryMergeSheet';
+import { ArchivedCategories } from './ArchivedCategories';
+import { useCategoryArchive } from './useCategoryArchive';
 import { ContextHint } from '@/components/shared/ContextHint';
 import { useSimilarCategoriesHint } from '@/features/contextHints/useSimilarCategoriesHint';
 import { useUnusedCategoryHint } from '@/features/contextHints/useUnusedCategoryHint';
@@ -132,6 +134,8 @@ export function CategoriesSettings() {
     'categoryRow';
   const unusedHint = useUnusedCategoryHint(rowOrder, unusedHintSuppressed);
 
+  const { confirmArchive, restore } = useCategoryArchive();
+
   const openMerge = (category: Category) => {
     if (!canEdit) return;
     setMergeSource(category);
@@ -139,7 +143,9 @@ export function CategoriesSettings() {
 
   // A category with children cannot itself get a parent, so the row is hidden
   // for it entirely. Parents are always of the edited category's own type.
-  const sameTypeCategories = modalType === 'expense' ? expenseCategories : incomeCategories;
+  // Archived rows included: an archived subcategory still counts as a child.
+  const allCategories = useCategoryStore((s) => s.categories);
+  const sameTypeCategories = allCategories.filter((c) => c.type === modalType);
   const parentOptions = eligibleParents(sameTypeCategories, editingCategory, modalType);
   const showParentRow =
     !(editingCategory && hasLiveChildren(sameTypeCategories, editingCategory.id)) &&
@@ -273,6 +279,7 @@ export function CategoriesSettings() {
                   })}\n\n${t('categories.merge.deleteHint')}`,
                   [
                     { text: t('common.cancel'), style: 'cancel' },
+                    { text: t('categories.archive.action'), onPress: () => confirmArchive(category) },
                     { text: t('categories.merge.action'), onPress: () => openMerge(category) },
                   ],
                 );
@@ -387,6 +394,7 @@ export function CategoriesSettings() {
           )}
           {renderSection(t('categories.expenseCategories'), expenseTree, 'expense')}
           {renderSection(t('categories.incomeCategories'), incomeTree, 'income')}
+          <ArchivedCategories canEdit={canEdit} onRestore={restore} />
         </SettingsScreenScroll>
       </CategoryDragScope>
 
@@ -544,6 +552,20 @@ export function CategoriesSettings() {
             }}
             style={styles.mergeButton}
             testID="category-merge-open"
+          />
+        )}
+        {editingCategory && canEdit && (
+          <Button
+            label={t('categories.archive.action')}
+            variant="ghost"
+            icon="archive-outline"
+            onPress={() => {
+              const target = editingCategory;
+              closeModal();
+              // iOS cannot present an alert while a Modal is still animating out.
+              setTimeout(() => confirmArchive(target), Platform.OS === 'ios' ? 450 : 0);
+            }}
+            testID="category-archive"
           />
         )}
       </SheetDialog>

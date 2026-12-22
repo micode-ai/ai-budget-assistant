@@ -4378,6 +4378,12 @@ To combine two categories, open a category, tap **Merge into another category** 
 
 When deleting a category is blocked because it is still in use, the message offers **Merge into another category** as the way out. Only owners and editors can merge, and only categories of the same type (expense into expense, income into income). Built-in categories cannot be merged away, but other categories can be merged into them.
 
+### Archiving categories
+
+No longer use a category but want to keep its history? Open it and tap **Archive**. It disappears from the pickers when you add transactions and budgets, and automatic categorization stops choosing it. Its subcategories are archived with it. Past records, analytics, budgets and recurring payments stay as they are.
+
+Archived categories are listed at the bottom of the screen; tap **Restore** to bring one back. Creating a category with the same name restores it too. A merchant rule pointing at an archived category is paused until you restore the category or delete the rule. Archiving needs an internet connection.
+
 ## Merchants
 
 Merchants are created automatically when you add expenses — from manual entry, receipt scanning, or voice input. Use the Merchants screen to clean up duplicates or fix typos.

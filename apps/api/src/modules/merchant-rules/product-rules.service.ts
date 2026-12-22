@@ -47,7 +47,7 @@ export class ProductRulesService {
   async getRulesMap(accountId: string): Promise<Map<string, string>> {
     const rules: Array<{ canonicalNameNormalized: string; categoryId: string }> =
       await (this.prisma as any).productCategoryRule.findMany({
-        where: { accountId },
+        where: { accountId, category: { isArchived: false } },
         select: { canonicalNameNormalized: true, categoryId: true },
       });
     return new Map(rules.map((r) => [r.canonicalNameNormalized, r.categoryId]));

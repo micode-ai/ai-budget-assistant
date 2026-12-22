@@ -11,7 +11,7 @@ import { CATEGORY_CATALOG, catalogKeyForName, catalogName } from '../../../commo
 import { sortCategoriesAsTree } from '../../../common/utils/category-tree';
 import { findEquivalentCategory } from '../../../common/utils/category-equivalence';
 
-type TreeCategory = { id: string; name: string; parentId?: string | null; systemKey?: string | null };
+type TreeCategory = { id: string; name: string; parentId?: string | null; systemKey?: string | null; isArchived?: boolean };
 
 export interface ClassifyLine {
   index: number;
@@ -174,7 +174,9 @@ export class ReceiptCategorySplitService {
     const depositCategoryIds = new Set(
       categories.filter((c) => c.systemKey === 'deposit' || isDepositCategoryName(c.name)).map((c) => c.id),
     );
-    const assignable = categories.filter((c) => !depositCategoryIds.has(c.id));
+    const assignable = categories.filter((c) => !depositCategoryIds.has(c.id) && !c.isArchived);
+    // Never offered to the model, but still known: a proposal restating one is dropped.
+    const archived = categories.filter((c) => c.isArchived);
     const validCategoryIds = new Set(assignable.map((c) => c.id));
 
     const unresolved: ClassifyLine[] = [];
@@ -201,7 +203,7 @@ export class ReceiptCategorySplitService {
     }
 
     try {
-      const learned = await this.classifyWithModel(unresolved, assignable, language);
+      const learned = await this.classifyWithModel(unresolved, assignable, language, archived);
       // Only a call that actually returned counts against the daily ceiling — a
       // thrown/failed call must not silently eat a user's quota for nothing.
       await this.recordInferenceUse(accountId);
@@ -221,6 +223,7 @@ export class ReceiptCategorySplitService {
     lines: ClassifyLine[],
     categories: TreeCategory[],
     language?: string,
+    archived: TreeCategory[] = [],
   ): Promise<ClassifyResult> {
     const numbered = lines.map((line, i) => `${i + 1}. ${sanitizeForPrompt(line.label)}`).join('\n');
     // A child is DISPLAYED as "Parent > Child"; the model still answers with a
@@ -240,7 +243,7 @@ export class ReceiptCategorySplitService {
     // Held by KEY, not name: a keyed row counts under whatever name it carries,
     // a keyless row counts when its name maps to the key in any language.
     const heldKeys = new Set<string>();
-    for (const c of categories) {
+    for (const c of [...categories, ...archived]) {
       const key = c.systemKey ?? catalogKeyForName(c.name, 'expense');
       if (key) heldKeys.add(key);
     }
@@ -283,7 +286,7 @@ Do not return any amounts, prices, totals or percentages.`;
       categories,
       new Set(assignments.keys()),
       assignments,
-    );
+    ).filter((p) => !findEquivalentCategory(p.name, archived));
     return { assignments, proposals };
   }
 

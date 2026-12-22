@@ -14,6 +14,7 @@ interface CategoryRow {
   parent_id: string | null;
   system_key?: string | null;
   name_customized?: number | null;
+  is_archived?: number | null;
   created_at: number;
   updated_at: number;
   is_deleted: number;
@@ -34,6 +35,7 @@ function rowToCategory(row: CategoryRow): Category {
     parentId: row.parent_id ?? undefined,
     systemKey: row.system_key ?? null,
     nameCustomized: row.name_customized === 1,
+    isArchived: row.is_archived === 1,
     createdAt: new Date(row.created_at),
     updatedAt: new Date(row.updated_at),
     isDeleted: row.is_deleted === 1,
@@ -59,6 +61,7 @@ function categoryToParams(category: Category): (string | number | null)[] {
     category.updatedAt.getTime(),
     category.isDeleted ? 1 : 0,
     category.syncVersion,
+    category.isArchived ? 1 : 0,
   ];
 }
 
@@ -66,8 +69,8 @@ export async function insertCategory(category: Category): Promise<void> {
   await executeSql(
     `INSERT INTO categories (
       id, client_id, user_id, account_id, name, icon, color, type, is_system, parent_id,
-      system_key, name_customized, created_at, updated_at, is_deleted, sync_version
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      system_key, name_customized, created_at, updated_at, is_deleted, sync_version, is_archived
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     categoryToParams(category),
   );
 }
@@ -87,8 +90,8 @@ export async function upsertCategory(category: Category): Promise<void> {
   await executeSql(
     `INSERT INTO categories (
       id, client_id, user_id, account_id, name, icon, color, type, is_system, parent_id,
-      system_key, name_customized, created_at, updated_at, is_deleted, sync_version
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      system_key, name_customized, created_at, updated_at, is_deleted, sync_version, is_archived
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(id) DO UPDATE SET
       client_id = excluded.client_id,
       user_id = excluded.user_id,
@@ -104,6 +107,11 @@ export async function upsertCategory(category: Category): Promise<void> {
       system_key = excluded.system_key,
       name_customized = excluded.name_customized,`
           : ''
+      }${
+        category.isArchived !== undefined
+          ? `
+      is_archived = excluded.is_archived,`
+          : ''
       }
       created_at = excluded.created_at,
       updated_at = excluded.updated_at,
@@ -111,6 +119,17 @@ export async function upsertCategory(category: Category): Promise<void> {
       sync_version = excluded.sync_version`,
     categoryToParams(category),
   );
+}
+
+/** Local mirror of an archive/restore; an absent row is a no-op. */
+export async function setCategoriesArchived(ids: string[], archived: boolean): Promise<void> {
+  for (const id of ids) {
+    await executeSql('UPDATE categories SET is_archived = ?, updated_at = ? WHERE id = ?', [
+      archived ? 1 : 0,
+      Date.now(),
+      id,
+    ]);
+  }
 }
 
 export async function getAllCategories(accountId: string): Promise<Category[]> {

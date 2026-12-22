@@ -63,7 +63,7 @@ describe('CategoriesService.create', () => {
     });
     expect(prisma.category.update).toHaveBeenCalledWith({
       where: { id: 'cat-old' },
-      data: { isDeleted: false, icon: 'cart', color: '#fff', parentId: null, userId: 'user-1' },
+      data: { isDeleted: false, isArchived: false, icon: 'cart', color: '#fff', parentId: null, userId: 'user-1' },
     });
     expect(prisma.category.create).not.toHaveBeenCalled();
     expect(embeddingService.embedAndStore).toHaveBeenCalledWith('category', 'cat-old', 'Groceries');

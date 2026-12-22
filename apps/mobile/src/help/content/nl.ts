@@ -4359,6 +4359,12 @@ Om twee categorieën samen te voegen, open je een categorie, tik je op **Samenvo
 
 Als het verwijderen van een categorie geblokkeerd is omdat ze nog in gebruik is, biedt de melding **Samenvoegen met andere categorie** als uitweg. Alleen eigenaren en bewerkers kunnen samenvoegen, en alleen categorieën van hetzelfde type (uitgave met uitgave, inkomen met inkomen). Standaardcategorieën kunnen niet in een andere opgaan, maar andere categorieën kunnen er wel mee worden samengevoegd.
 
+### Categorieën archiveren
+
+Gebruik je een categorie niet meer, maar wil je de geschiedenis bewaren? Open ze en tik op **Archiveren**. Ze verdwijnt uit de keuzelijsten bij nieuwe transacties en budgetten, en automatische categorisatie kiest ze niet meer. Subcategorieën worden mee gearchiveerd. Eerdere boekingen, analyses, budgetten en terugkerende betalingen blijven zoals ze zijn.
+
+Gearchiveerde categorieën staan onderaan het scherm; tik op **Herstellen** om er een terug te halen. Een categorie met dezelfde naam aanmaken herstelt ze ook. Een verkopersregel naar een gearchiveerde categorie is gepauzeerd tot je de categorie herstelt of de regel verwijdert. Archiveren vereist internet.
+
 ## Verkopers
 
 Verkopers worden automatisch aangemaakt wanneer je uitgaven toevoegt — via handmatige invoer, bonscannen of spraakinvoer. Gebruik het scherm Verkopers om duplicaten op te ruimen of typefouten te corrigeren.

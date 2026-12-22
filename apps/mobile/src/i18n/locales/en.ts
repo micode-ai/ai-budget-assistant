@@ -3616,6 +3616,18 @@ export default {
     deleteConfirmTitle: 'Delete Category',
     deleteConfirmMessage: 'Are you sure you want to delete "{{name}}"?',
     deleteErrorHasRecords: 'Cannot delete this category. It is used by {{expenses}} expenses, {{incomes}} incomes, {{budgets}} budgets, and {{other}} other records.',
+    archive: {
+      action: 'Archive',
+      restore: 'Restore',
+      section: 'Archived',
+      sectionHint: 'Hidden from category pickers. Past records and reports keep them.',
+      confirmTitle: 'Archive “{{name}}”?',
+      confirmMessage: '“{{name}}” and its subcategories will no longer be offered when you add transactions or budgets. Past records, reports, budgets and recurring payments that use it keep working. You can restore it at any time.',
+      offline: 'You need a connection to archive or restore a category.',
+      system: 'A built-in category cannot be archived.',
+      failed: 'Could not change the category. Try again.',
+      rulePaused: 'Category is archived — this rule is paused.',
+    },
     merge: {
       action: "Merge into another category",
       deleteHint: "Merge it into another category to move these records there and delete it in one step.",

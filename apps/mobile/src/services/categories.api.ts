@@ -46,6 +46,14 @@ export const categoriesApi = {
     return httpClient.request<void>(`/categories/${id}`, { method: 'DELETE' });
   },
 
+  /** Online only, never queued. `id` is the server id (a clientId also resolves). */
+  setCategoryArchived(id: string, archived: boolean) {
+    return httpClient.request<{ categories: Array<Record<string, unknown>> }>(
+      `/categories/${id}/${archived ? 'archive' : 'restore'}`,
+      { method: 'POST' },
+    );
+  },
+
   /**
    * Move everything behind `id` to `targetId` and soft-delete `id` (ABA-915).
    * Online only: one server transaction, never queued — a destructive bulk

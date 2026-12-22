@@ -11,7 +11,7 @@ export function mergeTargets(
   source: Pick<Category, 'id' | 'type'> | null | undefined,
 ): Category[] {
   if (!source) return [];
-  return categories.filter((c) => !c.isDeleted && c.type === source.type && c.id !== source.id);
+  return categories.filter((c) => !c.isDeleted && !c.isArchived && c.type === source.type && c.id !== source.id);
 }
 
 /** The fields of a `GET /categories` row the resolution below reads. */

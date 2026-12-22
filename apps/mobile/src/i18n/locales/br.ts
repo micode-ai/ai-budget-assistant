@@ -3605,6 +3605,18 @@ export default {
     deleteConfirmTitle: 'Excluir categoria',
     deleteConfirmMessage: 'Tem certeza de que deseja excluir “{{name}}”?',
     deleteErrorHasRecords: 'Não é possível excluir esta categoria. Ela é usada por {{expenses}} despesas, {{incomes}} receitas, {{budgets}} orçamentos e {{other}} outros registros.',
+    archive: {
+      action: 'Arquivar',
+      restore: 'Restaurar',
+      section: 'Arquivadas',
+      sectionHint: 'Ocultas na escolha de categorias. Lançamentos e relatórios anteriores as mantêm.',
+      confirmTitle: 'Arquivar “{{name}}”?',
+      confirmMessage: '“{{name}}” e suas subcategorias não serão mais sugeridas ao adicionar transações ou orçamentos. Lançamentos anteriores, relatórios, orçamentos e pagamentos recorrentes que a usam continuam funcionando. Você pode restaurá-la quando quiser.',
+      offline: 'É preciso estar conectado para arquivar ou restaurar uma categoria.',
+      system: 'Uma categoria nativa não pode ser arquivada.',
+      failed: 'Não foi possível alterar a categoria. Tente novamente.',
+      rulePaused: 'A categoria está arquivada — esta regra está pausada.',
+    },
     merge: {
       action: "Mesclar com outra categoria",
       deleteHint: "Mescle-a com outra categoria para mover esses registros para lá e excluí-la em uma só etapa.",

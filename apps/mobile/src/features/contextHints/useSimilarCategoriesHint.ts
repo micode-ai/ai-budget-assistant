@@ -1,3 +1,4 @@
+import { pickableCategories } from '../categories/categoryArchive';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Category } from '@budget/shared-types';
@@ -61,7 +62,8 @@ export function useSimilarCategoriesHint({ slot, rowIds, anomalyVisible }: Simil
   const { t } = useTranslation();
   const { data } = useContextHints();
   const accountId = useAccountStore((s) => s.currentAccountId);
-  const categories = useCategoryStore((s) => s.categories);
+  const allCategories = useCategoryStore((s) => s.categories);
+  const categories = useMemo(() => pickableCategories(allCategories), [allCategories]);
   const dismissed = useContextHintStore((s) => s.dismissed);
   const silence = useHintSilence({ anomalyVisible });
 

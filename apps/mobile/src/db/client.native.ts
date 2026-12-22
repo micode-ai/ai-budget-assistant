@@ -596,6 +596,11 @@ async function runInitializeDatabase(): Promise<void> {
     } catch {
       // Column already exists, ignore
     }
+    try {
+      expoDb.execSync(`ALTER TABLE categories ADD COLUMN is_archived INTEGER DEFAULT 0`);
+    } catch {
+      // Column already exists, ignore
+    }
 
     // Add discount_amount column to expenses
     try {

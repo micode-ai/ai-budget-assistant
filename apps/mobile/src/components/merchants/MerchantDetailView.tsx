@@ -11,6 +11,7 @@ import { isDesktopWeb } from '@/components/webLayout.constants';
 import { useMerchantDetail } from '@/features/merchants/useMerchantDetail';
 import { capBar } from '@/features/merchants/merchantCapDisplay';
 import { useMerchantRulesStore } from '@/stores/merchantRulesStore';
+import { useCategoryStore } from '@/stores/categoryStore';
 
 const noop = () => {};
 
@@ -26,6 +27,8 @@ export function MerchantDetailView({ merchant }: { merchant: string }) {
   const { width } = useWindowDimensions();
   const desktop = isDesktopWeb(width);
   const { detail, rule, cap, displayCurrency } = useMerchantDetail(merchant);
+  const ruleCategory = useCategoryStore((s) => s.categories.find((c) => c.id === rule?.categoryId));
+  const rulePaused = !!rule && (ruleCategory ? !!ruleCategory.isArchived : !!rule.categoryArchived);
   const isRulesLoaded = useMerchantRulesStore((s) => s.isLoaded);
   const loadRules = useMerchantRulesStore((s) => s.loadRules);
   useEffect(() => {
@@ -81,6 +84,7 @@ export function MerchantDetailView({ merchant }: { merchant: string }) {
         <Text style={styles.body}>
           {rule ? t('merchantDetail.ruleCategory', { category: rule.categoryName }) : t('merchantDetail.noRule')}
         </Text>
+        {rulePaused ? <Text style={styles.body}>{t('categories.archive.rulePaused')}</Text> : null}
         {cap ? (
           <View style={styles.capBlock}>
             <Text style={styles.body}>

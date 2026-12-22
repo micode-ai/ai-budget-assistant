@@ -82,7 +82,7 @@ export function PetsSettings() {
   const allCategories = useCategoryStore((st) => st.categories);
   const expenseCategories = allCategories
     .filter((c) => c.type === 'expense' && !(c as { isDeleted?: boolean }).isDeleted)
-    .map((c) => ({ id: c.id, label: getCategoryDisplayName(c, t) }))
+    .map((c) => ({ id: c.id, label: getCategoryDisplayName(c, t), archived: !!c.isArchived }))
     .sort((a, b) => a.label.localeCompare(b.label));
   const [rulesState, setRulesState] = useState<'loading' | 'ready' | 'failed'>('ready');
   const [initialRules, setInitialRules] = useState<PetRuleMap>({});
@@ -306,7 +306,7 @@ export function PetsSettings() {
                   ))}
                 </View>
                 <ScrollView style={styles.rulesScroll} contentContainerStyle={styles.chipsTight} nestedScrollEnabled>
-                  {expenseCategories.map((c) => {
+                  {expenseCategories.filter((c) => !c.archived || !!rules[c.id] || !!initialRules[c.id]).map((c) => {
                     const k = rules[c.id];
                     return (
                       <TouchableOpacity

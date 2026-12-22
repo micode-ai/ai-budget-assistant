@@ -1,5 +1,6 @@
 import { Modal, View, Text, Pressable, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { pickableCategories } from '@/features/categories/categoryArchive';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { Category, Child, Tag } from '@budget/shared-types';
@@ -199,8 +200,7 @@ export function ExpensesDesktopDialogs({
                 </Pressable>
               </View>
               <ScrollView style={styles.pickerList}>
-                {categories
-                  .filter((c) => !c.isDeleted)
+                {pickableCategories(categories)
                   .map((cat) => (
                     <Pressable
                       key={cat.id}
@@ -216,7 +216,7 @@ export function ExpensesDesktopDialogs({
                       <Text style={styles.pickerRowText}>{categoryLabel(cat)}</Text>
                     </Pressable>
                   ))}
-                {categories.filter((c) => !c.isDeleted).length === 0 && (
+                {pickableCategories(categories).length === 0 && (
                   <Text style={styles.pickerEmpty}>{t('expenses.categoryAll')}</Text>
                 )}
               </ScrollView>

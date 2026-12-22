@@ -349,7 +349,7 @@ describe('finalizeReceipt category splits', () => {
     prisma.category.findMany.mockResolvedValue(cats);
     await runFixture();
     expect(prisma.category.findMany).toHaveBeenCalledWith(
-      expect.objectContaining({ select: { id: true, name: true, parentId: true, systemKey: true, nameCustomized: true } }),
+      expect.objectContaining({ select: { id: true, name: true, parentId: true, systemKey: true, nameCustomized: true, isArchived: true } }),
     );
     expect(categorySplitterMock.classify).toHaveBeenCalledWith(expect.objectContaining({ categories: cats }));
   });

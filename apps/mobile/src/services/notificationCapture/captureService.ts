@@ -136,7 +136,8 @@ async function handleBankNotification(payload: BankNotificationPayload): Promise
           try { await merchantRulesStore.loadRules(); } catch { /* ignore */ }
         }
         const ruleCategoryId = merchant ? merchantRulesStore.getRuleForMerchant(merchant) : null;
-        if (ruleCategoryId) {
+        // A rule pointing at an archived category is paused.
+        if (ruleCategoryId && !useCategoryStore.getState().getCategoryById(ruleCategoryId)?.isArchived) {
           categoryId = ruleCategoryId;
         } else if (suggestedCategory) {
           // Resolve category name to local id

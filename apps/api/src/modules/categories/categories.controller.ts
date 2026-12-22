@@ -46,6 +46,20 @@ export class CategoriesController {
     return this.categoriesService.merge(req.accountId, id, dto.targetId);
   }
 
+  @Post(':id/archive')
+  @UseGuards(AccountRoleGuard)
+  @RequireRole('editor')
+  async archive(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    return this.categoriesService.archive(req.accountId, id);
+  }
+
+  @Post(':id/restore')
+  @UseGuards(AccountRoleGuard)
+  @RequireRole('editor')
+  async restore(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    return this.categoriesService.restore(req.accountId, id);
+  }
+
   @Delete(':id')
   @UseGuards(AccountRoleGuard)
   @RequireRole('editor')

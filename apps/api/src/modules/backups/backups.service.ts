@@ -401,7 +401,7 @@ export class BackupsService {
           const created = await tx.category.create({
             // No `id` — let the DB generate one. Reusing the backup's global id
             // collides whenever that category still exists in another account.
-            data: { accountId, userId, name: cat.name, icon: cat.icon, color: cat.color, type: cat.type, isSystem: false, encryptedPayload: cat.encryptedPayload, encryptionKeyVersion: cat.encryptionKeyVersion },
+            data: { accountId, userId, name: cat.name, icon: cat.icon, color: cat.color, type: cat.type, isSystem: false, isArchived: cat.isArchived === true, encryptedPayload: cat.encryptedPayload, encryptionKeyVersion: cat.encryptionKeyVersion },
           });
           idMap.set(cat.id, created.id);
           createdIds.add(cat.id);

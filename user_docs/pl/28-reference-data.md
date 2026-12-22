@@ -29,6 +29,12 @@ Aby połączyć dwie kategorie, otwórz kategorię, stuknij **Scal z inną kateg
 
 Gdy usunięcie kategorii jest zablokowane, bo jest ona nadal używana, komunikat proponuje **Scal z inną kategorią** jako wyjście. Scalać mogą tylko właściciele i edytorzy, i tylko kategorie tego samego typu (wydatek z wydatkiem, przychód z przychodem). Kategorii domyślnych nie można scalić z inną, ale inne kategorie można scalić z nimi.
 
+### Archiwizowanie kategorii
+
+Nie używasz już kategorii, ale chcesz zachować jej historię? Otwórz ją i dotknij **Archiwizuj**. Zniknie z list wyboru przy dodawaniu transakcji i budżetów, a automatyczna kategoryzacja przestanie ją wybierać. Podkategorie są archiwizowane razem z nią. Dawne wpisy, analityka, budżety i płatności cykliczne pozostają bez zmian.
+
+Zarchiwizowane kategorie są na dole ekranu; dotknij **Przywróć**, aby którąś odzyskać. Utworzenie kategorii o tej samej nazwie również ją przywraca. Reguła sklepu wskazująca zarchiwizowaną kategorię jest wstrzymana, dopóki nie przywrócisz kategorii lub nie usuniesz reguły. Archiwizacja wymaga połączenia z internetem.
+
 ## Sklepy
 
 Sklepy są tworzone automatycznie podczas dodawania wydatków. Ekran Sklepy służy do usuwania duplikatów i poprawiania błędów.

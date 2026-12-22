@@ -70,7 +70,7 @@ export function ChildrenSettings() {
   const allCategories = useCategoryStore((s) => s.categories);
   const expenseCategories = allCategories
     .filter((c) => c.type === 'expense' && !(c as { isDeleted?: boolean }).isDeleted)
-    .map((c) => ({ id: c.id, label: getCategoryDisplayName(c, t) }))
+    .map((c) => ({ id: c.id, label: getCategoryDisplayName(c, t), archived: !!c.isArchived }))
     .sort((a, b) => a.label.localeCompare(b.label));
   const [catState, setCatState] = useState<'idle' | 'loading' | 'ready' | 'failed'>('idle');
   const [initialCats, setInitialCats] = useState<string[]>([]);
@@ -355,7 +355,7 @@ export function ChildrenSettings() {
             {catState === 'failed' && <Text style={styles.catHint}>{t('children.categoriesFailed')}</Text>}
             {catState === 'ready' && (
               <ScrollView style={styles.catScroll} contentContainerStyle={styles.catChips} nestedScrollEnabled>
-                {expenseCategories.map((c) => {
+                {expenseCategories.filter((c) => !c.archived || selectedCats.includes(c.id) || initialCats.includes(c.id)).map((c) => {
                   const on = selectedCats.includes(c.id);
                   return (
                     <TouchableOpacity

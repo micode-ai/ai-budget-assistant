@@ -3609,6 +3609,18 @@ export default {
     deleteConfirmTitle: 'Supprimer la catégorie',
     deleteConfirmMessage: 'Êtes-vous sûr de vouloir supprimer "{{name}}" ?',
     deleteErrorHasRecords: 'Impossible de supprimer la catégorie. Elle est utilisée dans {{expenses}} dépenses, {{incomes}} revenus, {{budgets}} budgets et {{other}} autres enregistrements.',
+    archive: {
+      action: 'Archiver',
+      restore: 'Restaurer',
+      section: 'Archivées',
+      sectionHint: 'Masquées dans les listes de choix. Les anciennes opérations et les rapports les conservent.',
+      confirmTitle: 'Archiver « {{name}} » ?',
+      confirmMessage: '« {{name}} » et ses sous-catégories ne seront plus proposées lors de l’ajout d’opérations ou de budgets. Les anciennes opérations, rapports, budgets et paiements récurrents qui l’utilisent continuent de fonctionner. Vous pouvez la restaurer à tout moment.',
+      offline: 'Une connexion est nécessaire pour archiver ou restaurer une catégorie.',
+      system: 'Une catégorie intégrée ne peut pas être archivée.',
+      failed: 'Impossible de modifier la catégorie. Réessayez.',
+      rulePaused: 'Catégorie archivée : cette règle est en pause.',
+    },
     merge: {
       action: "Fusionner avec une autre catégorie",
       deleteHint: "Fusionnez-la avec une autre catégorie pour y déplacer ces éléments et la supprimer en une seule étape.",

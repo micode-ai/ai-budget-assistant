@@ -330,7 +330,7 @@ export class ReceiptFinalizerService {
 
       const categories = await this.prisma.category.findMany({
         where: { OR: [{ isSystem: true }, { accountId }], type: 'expense', isDeleted: false },
-        select: { id: true, name: true, parentId: true, systemKey: true, nameCustomized: true },
+        select: { id: true, name: true, parentId: true, systemKey: true, nameCustomized: true, isArchived: true },
       });
       if (categories.length === 0) {
         this.logger.log(`[CategorySplit] ${accountId}: skipped no_categories`);

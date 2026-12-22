@@ -1,6 +1,7 @@
 import { View, Text, TouchableOpacity, ScrollView, Modal } from 'react-native';
 import React from 'react';
 import { Ionicons } from '@expo/vector-icons';
+import { pickableCategories } from '@/features/categories/categoryArchive';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { Child, Category, Tag } from '@budget/shared-types';
@@ -35,7 +36,7 @@ export function ExpensesMobileBulkSheets({ multiSelect: m, categories, allTags, 
   // Bottom-anchored in an edge-to-edge app: the last row must clear the system nav bar (ABA-483).
   const sheetPaddingBottom = theme.spacing[10] + insets.bottom;
   const sheetStyle = [styles.modalSheet, { backgroundColor: theme.colors.surface, paddingBottom: sheetPaddingBottom }];
-  const liveCategories = categories.filter((c) => !c.isDeleted);
+  const liveCategories = pickableCategories(categories);
 
   const sheet = (visible: boolean, close: () => void, body: React.ReactNode, tappableSheet: boolean) => (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={close}>

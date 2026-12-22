@@ -64,7 +64,7 @@ export class EmbeddingService {
   ): Promise<CategoryMatch | null> {
     const queryVec = await this.embed(text);
     const categories = await this.prisma.category.findMany({
-      where: { OR: [{ isSystem: true }, { accountId }], type: 'expense', isDeleted: false },
+      where: { OR: [{ isSystem: true }, { accountId }], type: 'expense', isDeleted: false, isArchived: false },
       select: { id: true, name: true, embedding: true },
     });
 

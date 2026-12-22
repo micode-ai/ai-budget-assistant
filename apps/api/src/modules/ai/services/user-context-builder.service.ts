@@ -188,7 +188,7 @@ export class UserContextBuilder {
             orderBy: { usageCount: 'desc' },
             take: 20,
           })
-        : Promise.resolve([] as { name: string }[]),
+        : Promise.resolve([] as { name: string; isArchived?: boolean }[]),
       resolvedAccountId
         ? this.prisma.project.findMany({
             where: { accountId: resolvedAccountId, isDeleted: false, isArchived: false },
@@ -200,7 +200,7 @@ export class UserContextBuilder {
             },
           })
         : Promise.resolve([]),
-      resolvedAccountId ? this.categoriesService.findAll(resolvedAccountId) : Promise.resolve([] as { name: string }[]),
+      resolvedAccountId ? this.categoriesService.findAll(resolvedAccountId) : Promise.resolve([] as { name: string; isArchived?: boolean }[]),
       accountId ? this.debtsService.getDebtSummary(accountId) : Promise.resolve(null),
     ]);
 
@@ -211,7 +211,9 @@ export class UserContextBuilder {
         spent: p.projectExpenses.reduce((sum: number, pe: { expense: { amount: unknown } }) => sum + Number(pe.expense.amount), 0),
       }),
     );
-    const categoryNames: string[] = allCategories.map((c: { name: string }) => c.name);
+    const categoryNames: string[] = allCategories
+      .filter((c: { isArchived?: boolean }) => !c.isArchived)
+      .map((c: { name: string }) => c.name);
 
     const savingsGoals = goals.map((g: any) => ({
       id: g.id,

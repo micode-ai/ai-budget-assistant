@@ -72,7 +72,8 @@ export async function openSharedText(text: string): Promise<void> {
   }
   if (merchant && !categoryId) {
     const rule = useMerchantRulesStore.getState().getRuleForMerchant(merchant);
-    if (rule) categoryId = rule;
+    // A rule pointing at an archived category is paused.
+    if (rule && !useCategoryStore.getState().getCategoryById(rule)?.isArchived) categoryId = rule;
     else if (suggestedCategory) categoryId = useCategoryStore.getState().getCategoryByName(suggestedCategory, 'expense')?.id;
   }
   let externalRef: string | undefined;

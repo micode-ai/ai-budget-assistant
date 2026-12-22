@@ -28,7 +28,7 @@ const OWNED_RULE_SELECT = {
   accountId: true,
   merchantNormalized: true,
   categoryId: true,
-  category: { select: { name: true } },
+  category: { select: { name: true, isArchived: true } },
 };
 
 describe('MerchantRulesService', () => {
@@ -68,7 +68,7 @@ describe('MerchantRulesService', () => {
       const map = await service.getRulesMap('acc1');
 
       expect(prisma.merchantCategoryRule.findMany).toHaveBeenCalledWith({
-        where: { accountId: 'acc1' },
+        where: { accountId: 'acc1', category: { isArchived: false } },
         select: { merchantNormalized: true, categoryId: true },
       });
       expect(map).toBeInstanceOf(Map);
@@ -109,7 +109,7 @@ describe('MerchantRulesService', () => {
 
       expect(prisma.merchantCategoryRule.findMany).toHaveBeenCalledWith({
         where: { accountId: 'acc1' },
-        include: { category: { select: { name: true, icon: true } } },
+        include: { category: { select: { name: true, icon: true, isArchived: true } } },
         orderBy: { merchantNormalized: 'asc' },
       });
       expect(result).toEqual([

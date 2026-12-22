@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { pickableCategories } from '@/features/categories/categoryArchive';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
@@ -57,8 +58,8 @@ export function CategoryPickerField({
   const [showCreate, setShowCreate] = useState(false);
 
   const ofType = useMemo(
-    () => categories.filter((c) => c.type === type && !c.isDeleted),
-    [categories, type],
+    () => pickableCategories(categories, [value]).filter((c) => c.type === type),
+    [categories, type, value],
   );
 
   // The row's order is decided ONCE per mounted form, as soon as categories

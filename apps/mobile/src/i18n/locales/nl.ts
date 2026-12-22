@@ -3609,6 +3609,18 @@ export default {
     deleteConfirmTitle: 'Categorie verwijderen',
     deleteConfirmMessage: 'Weet je zeker dat je "{{name}}" wilt verwijderen?',
     deleteErrorHasRecords: 'Kan deze categorie niet verwijderen. Hij wordt gebruikt in {{expenses}} uitgaven, {{incomes}} inkomsten, {{budgets}} budgetten en {{other}} andere records.',
+    archive: {
+      action: 'Archiveren',
+      restore: 'Herstellen',
+      section: 'Gearchiveerd',
+      sectionHint: 'Verborgen in de categoriekeuze. Eerdere boekingen en rapporten behouden ze.',
+      confirmTitle: '“{{name}}” archiveren?',
+      confirmMessage: '“{{name}}” en de subcategorieën worden niet meer aangeboden bij nieuwe transacties of budgetten. Eerdere boekingen, rapporten, budgetten en terugkerende betalingen blijven werken. Je kunt de categorie altijd herstellen.',
+      offline: 'Voor archiveren of herstellen is verbinding nodig.',
+      system: 'Een ingebouwde categorie kan niet worden gearchiveerd.',
+      failed: 'De categorie kon niet worden gewijzigd. Probeer het opnieuw.',
+      rulePaused: 'Categorie is gearchiveerd — deze regel is gepauzeerd.',
+    },
     merge: {
       action: "Samenvoegen met andere categorie",
       deleteHint: "Voeg haar samen met een andere categorie om deze gegevens daarheen te verplaatsen en haar in één stap te verwijderen.",

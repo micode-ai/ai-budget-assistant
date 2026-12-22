@@ -27,6 +27,7 @@ import {
   toModelOutcome,
   validateCategorization,
   type CategorizeModelOutcome as ModelOutcome,
+  withoutArchivedProposals,
 } from '../utils/categorize-suggestions.util';
 
 /**
@@ -154,9 +155,12 @@ export class CategorizeSuggestionsService {
 
     const allCategories = await this.prisma.category.findMany({
       where: { accountId, type: 'expense', isDeleted: false },
-      select: { id: true, name: true },
+      select: { id: true, name: true, isArchived: true },
     });
-    const categories = allCategories.filter((c: { name: string }) => !isDepositCategoryName(c.name));
+    const archived = allCategories.filter((c: { isArchived?: boolean }) => c.isArchived);
+    const categories = allCategories.filter(
+      (c: { name: string; isArchived?: boolean }) => !c.isArchived && !isDepositCategoryName(c.name),
+    );
     const validIds = new Set(categories.map((c: { id: string }) => c.id));
 
     // 1. Merchant rules — free.
@@ -184,7 +188,7 @@ export class CategorizeSuggestionsService {
       const groups = new Map<string, CategorizeSuggestionGroup>();
       for (const [categoryId, ids] of byCategory) groups.set(`c:${categoryId}`, { categoryId, proposedName: null, expenseIds: [...ids] });
       const claimed = new Set(rows.filter((r) => !remaining.includes(r)).map((r) => r.id));
-      mergeOutcomeIntoGroups(groups, claimed, outcome, validIds);
+      mergeOutcomeIntoGroups(groups, claimed, withoutArchivedProposals(outcome, archived), validIds);
 
       const merchantOf = new Map(rows.map((r) => [r.id, r.merchant as string | null]));
       const leftover = remaining.filter((r) => !claimed.has(r.id));
@@ -219,7 +223,7 @@ export class CategorizeSuggestionsService {
     // 2. One model call for the rest.
     let raw: unknown;
     try {
-      raw = await this.askModel(accountId, remaining, categories);
+      raw = await this.askModel(accountId, remaining, categories, archived);
     } catch (err) {
       const reason = err instanceof Error ? err.message : String(err);
       this.logger.warn(`[Categorize] ai_error: ${reason}`);
@@ -242,6 +246,7 @@ export class CategorizeSuggestionsService {
     accountId: string,
     remaining: Array<{ merchant: string | null; description: string | null; amount: any; currencyCode: string; items: Array<{ description: string | null }> }>,
     categories: Array<{ name: string }>,
+    archived: Array<{ name: string }> = [],
   ): Promise<unknown> {
     const [account, owner] = await Promise.all([
       this.prisma.account.findUnique({ where: { id: accountId }, select: { name: true } }),
@@ -262,7 +267,7 @@ export class CategorizeSuggestionsService {
     // "Salary"/"Freelance" sit in the same array as "Groceries"), so both kinds
     // are offered here — a known imprecision, harmless in practice since a
     // standard name is still just a candidate the user reviews before Apply.
-    const existingLower = new Set(categories.map((c) => c.name.trim().toLowerCase()));
+    const existingLower = new Set([...categories, ...archived].map((c) => c.name.trim().toLowerCase()));
     const standardNames =
       getDefaultCategories(languageCode)
         .filter((c) => c.type !== 'income')

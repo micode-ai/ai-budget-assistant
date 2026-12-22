@@ -4379,6 +4379,12 @@ Para juntar duas categorias, abra uma categoria, toque em **Fundir noutra catego
 
 Quando não é possível eliminar uma categoria porque ainda está em uso, a mensagem oferece **Fundir noutra categoria** como solução. Só os proprietários e editores podem fundir, e apenas categorias do mesmo tipo (despesa com despesa, receita com receita). As categorias predefinidas não podem ser fundidas noutra, mas outras categorias podem ser fundidas nelas.
 
+### Arquivar categorias
+
+Já não usa uma categoria, mas quer manter o histórico? Abra-a e toque em **Arquivar**. Deixa de aparecer na escolha ao adicionar movimentos e orçamentos, e a categorização automática deixa de a escolher. As subcategorias são arquivadas com ela. Os registos anteriores, a análise, os orçamentos e os pagamentos recorrentes mantêm-se.
+
+As categorias arquivadas aparecem no fim do ecrã; toque em **Restaurar** para recuperar uma. Criar uma categoria com o mesmo nome também a restaura. Uma regra de comerciante que aponte para uma categoria arquivada fica em pausa até restaurar a categoria ou eliminar a regra. Arquivar requer ligação à internet.
+
 ## Comerciantes
 
 Os comerciantes são criados automaticamente quando adiciona despesas — por introdução manual, digitalização de talões ou voz. Use o ecrã Comerciantes para limpar duplicados ou corrigir erros de escrita.

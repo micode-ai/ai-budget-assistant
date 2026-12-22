@@ -9,6 +9,7 @@ import { useExpenseStore } from '@/stores/expenseStore';
 import { useAccountStore } from '@/stores/accountStore';
 import { useMerchantSuggestionStore } from '@/stores/merchantSuggestionStore';
 import { useMerchantRulesStore } from '@/stores/merchantRulesStore';
+import { useCategoryStore } from '@/stores/categoryStore';
 import { getMerchantCounts, suggestMerchantGroups } from '@/utils/merchant';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { BulkActionBar } from '@/components/BulkActionBar';
@@ -99,6 +100,7 @@ export function MerchantsSettings() {
 
   // Merchant category rules
   const rules = useMerchantRulesStore((s) => s.rules);
+  const categories = useCategoryStore((s) => s.categories);
   const isRulesLoaded = useMerchantRulesStore((s) => s.isLoaded);
   const loadRules = useMerchantRulesStore((s) => s.loadRules);
   const deleteRule = useMerchantRulesStore((s) => s.deleteRule);
@@ -315,7 +317,11 @@ export function MerchantsSettings() {
           {rules.length === 0 ? (
             <Text style={styles.empty}>{t('merchants.noRules')}</Text>
           ) : (
-            rules.map((rule, i) => (
+            rules.map((rule, i) => {
+              // The local row is fresher than the fetched rule after an archive/restore.
+              const local = categories.find((c) => c.id === rule.categoryId);
+              const paused = local ? !!local.isArchived : !!rule.categoryArchived;
+              return (
               <React.Fragment key={rule.id}>
                 <View style={styles.row}>
                   <View style={styles.iconWrap}>
@@ -328,8 +334,9 @@ export function MerchantsSettings() {
                   <View style={styles.nameContainer}>
                     <Text style={styles.name} numberOfLines={1}>{rule.merchantNormalized}</Text>
                     <Text style={styles.sub}>{storedCategoryLabel(rule.categoryId, rule.categoryName)}</Text>
+                    {paused && <Text style={styles.pausedRule}>{t('categories.archive.rulePaused')}</Text>}
                   </View>
-                  {canEdit && (
+                  {canEdit && !paused && (
                     <TouchableOpacity
                       onPress={() => reapply.handleReapply(rule)}
                       hitSlop={8}
@@ -350,7 +357,8 @@ export function MerchantsSettings() {
                 </View>
                 {i < rules.length - 1 && <View style={styles.divider} />}
               </React.Fragment>
-            ))
+              );
+            })
           )}
         </View>
       </SettingsScreenScroll>
@@ -436,6 +444,7 @@ const createStyles = (theme: Theme) => ({
   ruleActionSpacing: { marginRight: theme.spacing[3] },
   name: { ...theme.textStyles.body, color: theme.colors.textPrimary },
   sub: { ...theme.textStyles.bodySm, color: theme.colors.textTertiary, marginTop: 2 },
+  pausedRule: { ...theme.textStyles.bodySm, color: theme.colors.textSecondary, marginTop: 2 },
   divider: {
     height: 1, backgroundColor: theme.colors.divider, marginVertical: theme.spacing[2],
   },

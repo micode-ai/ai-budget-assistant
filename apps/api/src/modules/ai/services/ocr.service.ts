@@ -690,6 +690,7 @@ User note about this receipt: "${safeNote}"`;
         OR: [{ isSystem: true }, { accountId }],
         type: 'expense',
         isDeleted: false,
+        isArchived: false,
       },
     });
   }

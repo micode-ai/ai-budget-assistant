@@ -31,6 +31,12 @@ Para juntar duas categorias, abra uma categoria, toque em **Mesclar com outra ca
 
 Quando não dá para excluir uma categoria porque ela ainda está em uso, a mensagem oferece **Mesclar com outra categoria** como saída. Só proprietários e editores podem mesclar, e apenas categorias do mesmo tipo (despesa com despesa, receita com receita). Categorias padrão não podem ser mescladas em outra, mas outras categorias podem ser mescladas nelas.
 
+### Arquivar categorias
+
+Não usa mais uma categoria, mas quer manter o histórico? Abra-a e toque em **Arquivar**. Ela deixa de aparecer na escolha ao adicionar transações e orçamentos, e a categorização automática para de escolhê-la. As subcategorias são arquivadas junto. Lançamentos anteriores, análises, orçamentos e pagamentos recorrentes continuam como estão.
+
+As categorias arquivadas ficam no final da tela; toque em **Restaurar** para recuperar uma. Criar uma categoria com o mesmo nome também a restaura. Uma regra de estabelecimento que aponte para uma categoria arquivada fica pausada até você restaurar a categoria ou excluir a regra. Arquivar exige conexão com a internet.
+
 ## Estabelecimentos
 
 Os estabelecimentos são criados automaticamente quando você adiciona despesas — por digitação manual, leitura de recibos ou voz. Use a tela Estabelecimentos para limpar duplicatas ou corrigir erros de digitação.

@@ -43,6 +43,7 @@ export class CategoriesService {
     if (!parent) throw invalid();
     if (categoryId && parent.id === categoryId) throw invalid();
     if (parent.parentId != null) throw invalid();
+    if (parent.isArchived) throw invalid();
     if (parent.type !== type) throw invalid();
     if (isDepositCategoryName(parent.name)) throw invalid();
     if (categoryId) {
@@ -75,7 +76,7 @@ export class CategoriesService {
    * already customised. Soft-deleted one: revive it with the incoming values.
    */
   private async reuseExisting(existing: Category, accountId: string, userId: string, dto: any) {
-    if (!existing.isDeleted) return existing;
+    if (!existing.isDeleted) return this.unarchiveOnCreate(accountId, existing);
 
     const parentId =
       typeof dto.parentId === 'string' && dto.parentId
@@ -87,6 +88,7 @@ export class CategoriesService {
         where: { id: existing.id },
         data: {
           isDeleted: false,
+          isArchived: false,
           icon: dto.icon,
           color: dto.color,
           parentId,
@@ -102,7 +104,7 @@ export class CategoriesService {
       });
       const winner = matchKeyedCategory(existing.name, existing.type as 'expense' | 'income', live);
       if (!winner) throw e;
-      return winner;
+      return this.unarchiveOnCreate(accountId, winner);
     }
     // Fire-and-forget: refresh embedding so semantic match picks it up.
     void this.embeddingService.embedAndStore('category', revived.id, revived.name);
@@ -135,7 +137,7 @@ export class CategoriesService {
       where: { accountId, type, isDeleted: false },
     });
     const liveMatch = matchKeyedCategory(dto.name, type, liveRows ?? []);
-    if (liveMatch) return liveMatch;
+    if (liveMatch) return this.unarchiveOnCreate(accountId, liveMatch);
 
     // @@unique([accountId, name, type]) does not exclude soft-deleted rows, so
     // ANY existing row with this name+type blocks the insert — look for it
@@ -157,7 +159,7 @@ export class CategoriesService {
       // The key rule lives in createOrReuseKeyed: a catalog name (in any
       // language) returns the account's live keyed row, otherwise the new row
       // gets the key. Key fields on `dto` are never read.
-      const created = await createOrReuseKeyed(this.prisma, {
+      let created = await createOrReuseKeyed(this.prisma, {
         accountId,
         userId,
         name: dto.name,
@@ -167,6 +169,7 @@ export class CategoriesService {
         parentId,
         clientId: dto.clientId ?? undefined,
       });
+      created = await this.unarchiveOnCreate(accountId, created);
       void this.embeddingService.embedAndStore('category', created.id, created.name);
       this.invalidateChatCache(accountId);
       return created;
@@ -248,6 +251,8 @@ export class CategoriesService {
       clientId: _ignoredClientId,
       systemKey: _ignoredSystemKey,
       nameCustomized: _ignoredNameCustomized,
+      // Archive state changes only through archive/restore (they cascade).
+      isArchived: _ignoredIsArchived,
       ...rest
     } = dto ?? {};
     // A division picked here is the user's own answer (ABA-617): marked 'user'
@@ -325,6 +330,56 @@ export class CategoriesService {
     return updated;
   }
 
+  /** Creating a category that exists only in the archive brings it back instead of duplicating it. */
+  private async unarchiveOnCreate(accountId: string, category: Category): Promise<Category> {
+    if (!category.isArchived) return category;
+    const { categories } = await this.restore(accountId, category.id);
+    return categories.find((c) => c.id === category.id) ?? category;
+  }
+
+  async archive(accountId: string, id: string) {
+    return this.setArchived(accountId, id, true);
+  }
+
+  async restore(accountId: string, id: string) {
+    return this.setArchived(accountId, id, false);
+  }
+
+  /**
+   * Archive hides the category and its subcategories from every place that
+   * chooses one; nothing that already points at it moves. Restore brings back
+   * the same set, plus the parent of a restored subcategory (a live child under
+   * an archived parent would be unreachable in a grouped picker). Answers every
+   * row whose state changed.
+   */
+  private async setArchived(accountId: string, id: string, isArchived: boolean) {
+    const category = await this.resolveCategory(accountId, id);
+    if (!category || category.isDeleted) throw new NotFoundException('Category not found');
+    // A global system row would disappear from every account's pickers.
+    if (category.accountId !== accountId) {
+      throw new BadRequestException('A system category cannot be archived');
+    }
+
+    const related: Array<{ id: string } | { parentId: string }> = [{ id: category.id }, { parentId: category.id }];
+    if (!isArchived && category.parentId) related.push({ id: category.parentId });
+
+    const rows = await this.prisma.category.findMany({
+      where: { accountId, isDeleted: false, isArchived: !isArchived, OR: related },
+      select: { id: true },
+    });
+    const ids = rows.map((r) => r.id);
+    if (ids.length === 0) return { categories: [] as Category[] };
+
+    // `updatedAt` explicitly: `/sync/pull` selects by it (see `merge`).
+    await this.prisma.category.updateMany({
+      where: { id: { in: ids }, accountId },
+      data: { isArchived, updatedAt: new Date() },
+    });
+    const categories = await this.prisma.category.findMany({ where: { id: { in: ids }, accountId } });
+    this.invalidateChatCache(accountId);
+    return { categories };
+  }
+
   async remove(accountId: string, id: string) {
     // System categories have accountId: null on server, but are seeded locally with accountId.
     // On the API side, system categories are global. Soft-deleting a system category
@@ -396,6 +451,7 @@ export class CategoriesService {
     if (!target || target.isDeleted) throw new NotFoundException('Target category not found');
     if (target.id === source.id) throw new BadRequestException('Cannot merge a category into itself');
     if (target.type !== source.type) throw new BadRequestException('Target category must have the same type');
+    if (target.isArchived) throw new BadRequestException('Target category is archived');
     if (source.encryptedPayload != null || target.encryptedPayload != null) {
       throw new BadRequestException('Encrypted categories cannot be merged');
     }

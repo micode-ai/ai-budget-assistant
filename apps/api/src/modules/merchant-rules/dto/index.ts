@@ -6,6 +6,7 @@ export interface MerchantCategoryRuleResponse {
   categoryId: string;
   categoryName: string;
   categoryIcon: string | null;
+  categoryArchived: boolean;
   createdAt: string;
   updatedAt: string;
 }

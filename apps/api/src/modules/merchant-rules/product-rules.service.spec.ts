@@ -28,7 +28,7 @@ describe('ProductRulesService', () => {
 
     expect(map.get('piwozywiec500ml')).toBe('c-alc');
     expect(prisma.productCategoryRule.findMany).toHaveBeenCalledWith({
-      where: { accountId: 'acc-1' },
+      where: { accountId: 'acc-1', category: { isArchived: false } },
       select: { canonicalNameNormalized: true, categoryId: true },
     });
   });

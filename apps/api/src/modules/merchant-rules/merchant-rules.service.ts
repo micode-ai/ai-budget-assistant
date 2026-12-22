@@ -10,7 +10,7 @@ interface OwnedMerchantRule {
   accountId: string;
   merchantNormalized: string;
   categoryId: string;
-  category: { name: string };
+  category: { name: string; isArchived?: boolean };
 }
 
 @Injectable()
@@ -31,7 +31,8 @@ export class MerchantRulesService {
   async getRulesMap(accountId: string): Promise<Map<string, string>> {
     const rules: Array<{ merchantNormalized: string; categoryId: string }> =
       await (this.prisma as any).merchantCategoryRule.findMany({
-        where: { accountId },
+        // A rule pointing at an archived category is paused, not deleted.
+        where: { accountId, category: { isArchived: false } },
         select: { merchantNormalized: true, categoryId: true },
       });
     return new Map(rules.map((r) => [r.merchantNormalized, r.categoryId]));
@@ -44,10 +45,10 @@ export class MerchantRulesService {
       categoryId: string;
       createdAt: Date;
       updatedAt: Date;
-      category: { name: string; icon: string | null };
+      category: { name: string; icon: string | null; isArchived: boolean };
     }> = await (this.prisma as any).merchantCategoryRule.findMany({
       where: { accountId },
-      include: { category: { select: { name: true, icon: true } } },
+      include: { category: { select: { name: true, icon: true, isArchived: true } } },
       orderBy: { merchantNormalized: 'asc' },
     });
     return rules.map((r) => ({
@@ -56,6 +57,7 @@ export class MerchantRulesService {
       categoryId: r.categoryId,
       categoryName: r.category.name,
       categoryIcon: r.category.icon ?? null,
+      categoryArchived: r.category.isArchived,
       createdAt: r.createdAt.toISOString(),
       updatedAt: r.updatedAt.toISOString(),
     }));
@@ -75,7 +77,7 @@ export class MerchantRulesService {
         accountId: true,
         merchantNormalized: true,
         categoryId: true,
-        category: { select: { name: true } },
+        category: { select: { name: true, isArchived: true } },
       },
     });
     if (!rule || rule.accountId !== accountId) throw new NotFoundException('Rule not found');
@@ -85,7 +87,7 @@ export class MerchantRulesService {
   async previewReapply(accountId: string, ruleId: string): Promise<MerchantRuleReapplyPreview> {
     const rule = await this.getOwnedRule(accountId, ruleId);
 
-    const expenses = await this.prisma.expense.findMany({
+    const expenses = rule.category.isArchived ? [] : await this.prisma.expense.findMany({
       where: {
         accountId,
         isDeleted: false,
@@ -133,7 +135,8 @@ export class MerchantRulesService {
     // even if a stale/buggy client sends it.
     const allowed = new Set(categoryIds);
     allowed.delete(rule.categoryId);
-    if (allowed.size === 0) return { updated: 0 };
+    // Nothing is moved INTO an archived category.
+    if (allowed.size === 0 || rule.category.isArchived) return { updated: 0 };
 
     const rows = await this.prisma.expense.findMany({
       where: {

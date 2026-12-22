@@ -124,6 +124,7 @@ export const categories = sqliteTable('categories', {
   parentId: text('parent_id'),
   systemKey: text('system_key'),
   nameCustomized: integer('name_customized', { mode: 'boolean' }).default(false),
+  isArchived: integer('is_archived', { mode: 'boolean' }).default(false),
   createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
   updatedAt: integer('updated_at', { mode: 'timestamp' }).notNull(),
   isDeleted: integer('is_deleted', { mode: 'boolean' }).default(false),

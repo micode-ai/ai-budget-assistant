@@ -28,6 +28,12 @@ Para unir dos categorías, abre una categoría, toca **Fusionar con otra categor
 
 Cuando no se puede eliminar una categoría porque todavía está en uso, el mensaje ofrece **Fusionar con otra categoría** como salida. Solo los propietarios y editores pueden fusionar, y solo categorías del mismo tipo (gasto con gasto, ingreso con ingreso). Las categorías predeterminadas no se pueden fusionar con otra, pero otras categorías sí pueden fusionarse con ellas.
 
+### Archivar categorías
+
+¿Ya no usas una categoría pero quieres conservar su historial? Ábrela y pulsa **Archivar**. Desaparece de los selectores al añadir movimientos y presupuestos, y la categorización automática deja de elegirla. Sus subcategorías se archivan con ella. Los registros anteriores, el análisis, los presupuestos y los pagos recurrentes no cambian.
+
+Las categorías archivadas aparecen al final de la pantalla; pulsa **Restaurar** para recuperarlas. Crear una categoría con el mismo nombre también la restaura. Una regla de comercio que apunta a una categoría archivada queda en pausa hasta que restaures la categoría o borres la regla. Archivar requiere conexión a internet.
+
 ## Comercios
 
 Los comercios se crean automáticamente al añadir gastos. Usa la pantalla de Comercios para limpiar duplicados.

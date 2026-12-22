@@ -3,13 +3,14 @@ import i18next from 'i18next';
 import { Platform } from 'react-native';
 import type { Category } from '@budget/shared-types';
 import { generateUUID, catalogKeyForName } from '@budget/shared-utils';
-import { getAllCategories, upsertCategory, deleteCategory as deleteCategoryFromDb, categoryExistsById, getCategoryByClientId, getCategoryById, remapCategoryId, getCategoryByNameExcludingId, getKeyConvergenceCandidates, mergeCategoryInto, countCategoryReferences, reparentMergedChildren } from '@/db/categoryRepository';
+import { getAllCategories, upsertCategory, deleteCategory as deleteCategoryFromDb, categoryExistsById, getCategoryByClientId, getCategoryById, remapCategoryId, getCategoryByNameExcludingId, getKeyConvergenceCandidates, mergeCategoryInto, countCategoryReferences, reparentMergedChildren, setCategoriesArchived } from '@/db/categoryRepository';
 import {
   CategoryMergeError,
   isGlobalCategory,
   resolveServerCategory,
   type ServerCategoryRow,
 } from '@/features/categories/categoryMerge';
+import { archiveCascadeIds, pickableCategories } from '@/features/categories/categoryArchive';
 import { useConnectivityStore } from '@/services/connectivity';
 import { CATEGORY_SEEDS, seedForKey, seedForName } from '@/features/categories/categorySeeds';
 import { setLastSyncTime } from '@/db/syncMetadataRepository';
@@ -92,6 +93,11 @@ interface CategoryState {
    * the caller refreshes transactions and budgets (`refreshAfterCategoryMerge`).
    */
   mergeCategory: (sourceId: string, targetId: string) => Promise<void>;
+  /**
+   * Archive or restore (online only; throws `CategoryMergeError`). Records,
+   * budgets and analytics are untouched — only pickers stop offering it.
+   */
+  setCategoryArchived: (id: string, archived: boolean) => Promise<void>;
   updateCategory:(id: string, data: { name?: string; color?: string; icon?: string; parentId?: string | null }) => Promise<void>;
 }
 
@@ -317,15 +323,15 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
   },
 
   getCategoryByName: (name: string, type: 'expense' | 'income') => {
-    return get().categories.find(c => c.name === name && c.type === type && !c.isDeleted);
+    return pickableCategories(get().categories).find(c => c.name === name && c.type === type);
   },
 
   getExpenseCategories: () => {
-    return get().categories.filter(c => c.type === 'expense' && !c.isDeleted);
+    return pickableCategories(get().categories).filter(c => c.type === 'expense');
   },
 
   getIncomeCategories: () => {
-    return get().categories.filter(c => c.type === 'income' && !c.isDeleted);
+    return pickableCategories(get().categories).filter(c => c.type === 'income');
   },
 
   createCategory: async (name: string, type: 'expense' | 'income', icon?: string, color?: string, parentId?: string) => {
@@ -343,8 +349,18 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
     const key = catalogKeyForName(name, type);
     const existing =
       get().getCategoryByName(name, type) ??
-      (key ? get().categories.find((c) => c.systemKey === key && c.type === type && !c.isDeleted) : undefined);
+      (key ? pickableCategories(get().categories).find((c) => c.systemKey === key && c.type === type) : undefined);
     if (existing) return existing;
+
+    // Creating what only exists in the archive brings it back (the server does
+    // the same); a second row would collide with the archived one.
+    const archived = get().categories.find(
+      (c) => c.type === type && !c.isDeleted && c.isArchived && (c.name === name || (!!key && c.systemKey === key)),
+    );
+    if (archived) {
+      await get().setCategoryArchived(archived.id, false);
+      return { ...archived, isArchived: false };
+    }
 
     const now = new Date();
     // Same value in both roles: the local row id IS the clientId, so the server
@@ -477,6 +493,8 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
         systemKey: cat.systemKey !== undefined ? cat.systemKey : existingCategory?.systemKey ?? null,
         nameCustomized:
           cat.nameCustomized !== undefined ? !!cat.nameCustomized : existingCategory?.nameCustomized ?? false,
+        isArchived:
+          cat.isArchived !== undefined ? !!cat.isArchived : existingCategory?.isArchived ?? false,
         createdAt: new Date(cat.createdAt),
         updatedAt: new Date(cat.updatedAt),
         isDeleted: cat.isDeleted ?? false,
@@ -678,6 +696,40 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
         // Next pull converges.
       }
     }
+  },
+
+  setCategoryArchived: async (id: string, archived: boolean) => {
+    const category = get().categories.find((c) => c.id === id);
+    if (!category) throw new CategoryMergeError('refused');
+    if (useConnectivityStore.getState().status === 'offline') throw new CategoryMergeError('offline');
+
+    let serverCategories: ServerCategoryRow[];
+    try {
+      serverCategories = ((await api.getCategories()) ?? []) as unknown as ServerCategoryRow[];
+    } catch (error: any) {
+      throw new CategoryMergeError(error?.status ? 'failed' : 'offline', error?.status);
+    }
+    const server = resolveServerCategory(category, serverCategories);
+    let changed: any[] = [];
+    if (server) {
+      if (isGlobalCategory(server)) throw new CategoryMergeError('system', 400);
+      try {
+        changed = (await api.setCategoryArchived(server.id, archived)).categories;
+      } catch (error: any) {
+        const status = error?.status as number | undefined;
+        if (!status) throw new CategoryMergeError('offline');
+        throw new CategoryMergeError(status === 400 || status === 404 ? 'refused' : 'failed', status);
+      }
+    }
+
+    // This device's rows may carry other ids than the server's, and a row the
+    // server never saw exists only here: flag both.
+    const ids = archiveCascadeIds(get().categories, id, archived);
+    await setCategoriesArchived(ids, archived);
+    set((state) => ({
+      categories: state.categories.map((c) => (ids.includes(c.id) ? { ...c, isArchived: archived } : c)),
+    }));
+    if (changed.length > 0) await get().syncFromServer(changed, { partial: true });
   },
 
   updateCategory: async (id: string, data: { name?: string; color?: string; icon?: string; parentId?: string | null }) => {

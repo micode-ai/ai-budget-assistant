@@ -9,6 +9,7 @@
  */
 
 import { createHash } from 'crypto';
+import { findEquivalentCategory } from '../../../common/utils/category-equivalence';
 import type { CategorizeSuggestionGroup } from '@budget/shared-types';
 
 /**
@@ -67,6 +68,18 @@ export function toModelOutcome(
     assignments: [...validated.assignments].map(([index, categoryId]) => [rows[index].id, categoryId]),
     proposals: validated.proposals.map((p) => ({ name: p.name, ids: p.indexes.map((i) => rows[i].id) })),
   };
+}
+
+/**
+ * Drops proposals that only restate an archived category: creating one would
+ * restore it, which would be the AI picking a category the user put away.
+ */
+export function withoutArchivedProposals(
+  outcome: CategorizeModelOutcome | null,
+  archived: Array<{ id: string; name: string }>,
+): CategorizeModelOutcome | null {
+  if (!outcome || archived.length === 0) return outcome;
+  return { ...outcome, proposals: outcome.proposals.filter((p) => !findEquivalentCategory(p.name, archived)) };
 }
 
 /** Merges a model outcome into `groups`, marking covered ids in `claimed`. */

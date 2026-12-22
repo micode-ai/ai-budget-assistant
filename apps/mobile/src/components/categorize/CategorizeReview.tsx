@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { View, Text, ScrollView, Pressable, TextInput, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { pickableCategories } from '@/features/categories/categoryArchive';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency, formatDate } from '@budget/shared-utils';
 import { getIntlLocale } from '@/i18n';
@@ -63,8 +64,8 @@ export function CategorizeReview({ onDone, entityType = 'expense' }: Props) {
   const categoryById = useMemo(() => new Map(categories.map((c) => [c.id, c])), [categories]);
   const expenseCategoryOptions = useMemo(
     () =>
-      categories
-        .filter((c) => c.type === entityType && !c.isDeleted)
+      pickableCategories(categories)
+        .filter((c) => c.type === entityType)
         .map((c) => ({ id: c.id, name: getCategoryDisplayName(c, t), icon: c.icon, color: c.color })),
     [categories, t, entityType],
   );

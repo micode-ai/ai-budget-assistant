@@ -1,3 +1,4 @@
+import { pickableCategories } from '../categories/categoryArchive';
 import { useCallback, useMemo } from 'react';
 import { Platform } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -47,7 +48,8 @@ export function useUnusedCategoryHint(
   const { t } = useTranslation();
   const { data } = useContextHints();
   const accountId = useAccountStore((s) => s.currentAccountId);
-  const categories = useCategoryStore((s) => s.categories);
+  const allCategories = useCategoryStore((s) => s.categories);
+  const categories = useMemo(() => pickableCategories(allCategories), [allCategories]);
   const expenses = useExpenseStore((s) => s.expenses);
   const incomes = useIncomeStore((s) => s.incomes);
   const expensePullAccountId = useExpenseStore((s) => s.lastPullAccountId);

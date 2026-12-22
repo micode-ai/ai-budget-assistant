@@ -3609,6 +3609,18 @@ export default {
     deleteConfirmTitle: 'Eliminar categoría',
     deleteConfirmMessage: '¿Estás seguro de que quieres eliminar "{{name}}"?',
     deleteErrorHasRecords: 'No se puede eliminar la categoría. Se usa en {{expenses}} gastos, {{incomes}} ingresos, {{budgets}} presupuestos y {{other}} otros registros.',
+    archive: {
+      action: 'Archivar',
+      restore: 'Restaurar',
+      section: 'Archivadas',
+      sectionHint: 'Ocultas en los selectores de categoría. Los registros e informes anteriores las conservan.',
+      confirmTitle: '¿Archivar «{{name}}»?',
+      confirmMessage: '«{{name}}» y sus subcategorías dejarán de ofrecerse al añadir movimientos o presupuestos. Los registros anteriores, informes, presupuestos y pagos recurrentes que la usan siguen funcionando. Puedes restaurarla cuando quieras.',
+      offline: 'Necesitas conexión para archivar o restaurar una categoría.',
+      system: 'Una categoría integrada no se puede archivar.',
+      failed: 'No se pudo cambiar la categoría. Inténtalo de nuevo.',
+      rulePaused: 'La categoría está archivada: esta regla está en pausa.',
+    },
     merge: {
       action: "Fusionar con otra categoría",
       deleteHint: "Fusiónala con otra categoría para mover allí estos registros y eliminarla en un solo paso.",

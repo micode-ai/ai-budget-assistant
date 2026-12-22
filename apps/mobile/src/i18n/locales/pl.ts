@@ -3629,6 +3629,18 @@ export default {
     deleteConfirmTitle: 'Usuń kategorię',
     deleteConfirmMessage: 'Czy na pewno chcesz usunąć "{{name}}"?',
     deleteErrorHasRecords: 'Nie można usunąć kategorii. Jest używana w {{expenses}} wydatkach, {{incomes}} dochodach, {{budgets}} budżetach i {{other}} innych wpisach.',
+    archive: {
+      action: 'Archiwizuj',
+      restore: 'Przywróć',
+      section: 'Zarchiwizowane',
+      sectionHint: 'Ukryte na listach wyboru kategorii. Dawne wpisy i raporty je zachowują.',
+      confirmTitle: 'Zarchiwizować „{{name}}”?',
+      confirmMessage: '„{{name}}” i jej podkategorie nie będą już proponowane przy dodawaniu transakcji i budżetów. Dawne wpisy, raporty, budżety i płatności cykliczne, które jej używają, działają dalej. Możesz ją przywrócić w każdej chwili.',
+      offline: 'Do archiwizacji i przywracania kategorii potrzebne jest połączenie.',
+      system: 'Wbudowanej kategorii nie można zarchiwizować.',
+      failed: 'Nie udało się zmienić kategorii. Spróbuj ponownie.',
+      rulePaused: 'Kategoria jest zarchiwizowana — reguła wstrzymana.',
+    },
     merge: {
       action: "Scal z inną kategorią",
       deleteHint: "Scal ją z inną kategorią, aby przenieść tam te pozycje i usunąć ją w jednym kroku.",

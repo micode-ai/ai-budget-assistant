@@ -29,6 +29,12 @@ Um zwei Kategorien zusammenzufassen, öffne eine Kategorie, tippe auf **In ander
 
 Wenn das Löschen einer Kategorie blockiert ist, weil sie noch verwendet wird, bietet die Meldung **In andere Kategorie zusammenführen** als Ausweg an. Zusammenführen können nur Eigentümer und Bearbeiter, und nur Kategorien desselben Typs (Ausgabe in Ausgabe, Einnahme in Einnahme). Standardkategorien können nicht aufgelöst werden, andere Kategorien lassen sich aber mit ihnen zusammenführen.
 
+### Kategorien archivieren
+
+Du nutzt eine Kategorie nicht mehr, willst aber den Verlauf behalten? Öffne sie und tippe auf **Archivieren**. Sie verschwindet aus der Auswahl beim Erfassen von Buchungen und Budgets, und die automatische Kategorisierung wählt sie nicht mehr. Ihre Unterkategorien werden mitarchiviert. Frühere Buchungen, Analysen, Budgets und Daueraufträge bleiben unverändert.
+
+Archivierte Kategorien stehen unten auf dem Bildschirm; tippe auf **Wiederherstellen**, um eine zurückzuholen. Auch das Anlegen einer Kategorie mit demselben Namen stellt sie wieder her. Eine Händlerregel auf eine archivierte Kategorie pausiert, bis du die Kategorie wiederherstellst oder die Regel löschst. Zum Archivieren ist eine Internetverbindung nötig.
+
 ## Händler
 
 Händler werden automatisch erstellt wenn du Ausgaben hinzufügst. Der Händler-Bildschirm hilft beim Bereinigen von Duplikaten.

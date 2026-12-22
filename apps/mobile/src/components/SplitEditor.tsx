@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { showAlert } from '@/utils/alert';
 import { Ionicons } from '@expo/vector-icons';
+import { pickableCategories } from '@/features/categories/categoryArchive';
 import { useTranslation } from 'react-i18next';
 import { useCategoryStore } from '../stores/categoryStore';
 import { getCategoryDisplayName } from '../utils/categoryDisplayName';
@@ -54,10 +55,12 @@ export const SplitEditor: React.FC<SplitEditorProps> = ({
   const { t } = useTranslation();
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
-  const { getExpenseCategories } = useCategoryStore();
-  const categories = getExpenseCategories();
+  const allCategories = useCategoryStore((s) => s.categories);
   const [splits, setSplits] = useState<Split[]>(
     initialSplits || [],
+  );
+  const categories = pickableCategories(allCategories, splits.map((s) => s.categoryId)).filter(
+    (c) => c.type === 'expense',
   );
   const [pickerIndex, setPickerIndex] = useState<number | null>(null);
 

@@ -19,6 +19,8 @@ export interface Category {
   parentId?: string;
   /** Own needs-vs-wants label; null/absent = follow the seeded default or the parent. */
   spendingNature?: SpendingNature | null;
+  /** Hidden from pickers and AI categorization; records keep it. */
+  isArchived?: boolean;
   createdAt: Date;
   updatedAt: Date;
   isDeleted: boolean;

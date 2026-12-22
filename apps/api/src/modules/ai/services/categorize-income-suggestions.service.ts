@@ -24,6 +24,7 @@ import {
   toModelOutcome,
   validateCategorization,
   type CategorizeModelOutcome as ModelOutcome,
+  withoutArchivedProposals,
 } from '../utils/categorize-suggestions.util';
 
 const MAX_CANDIDATES = 100;
@@ -108,9 +109,11 @@ export class CategorizeIncomeSuggestionsService {
 
     const categories = await this.prisma.category.findMany({
       where: { accountId, type: 'income', isDeleted: false },
-      select: { id: true, name: true },
+      select: { id: true, name: true, isArchived: true },
     });
-    const validIds = new Set(categories.map((c: { id: string }) => c.id));
+    const archived = categories.filter((c: { isArchived?: boolean }) => c.isArchived);
+    const active = categories.filter((c: { isArchived?: boolean }) => !c.isArchived);
+    const validIds = new Set<string>(active.map((c: { id: string }) => c.id));
 
     const finish = (
       outcome: ModelOutcome | null,
@@ -119,7 +122,7 @@ export class CategorizeIncomeSuggestionsService {
     ): CategorizeIncomeSuggestionsResponse => {
       const groups = new Map<string, CategorizeSuggestionGroup>();
       const claimed = new Set<string>();
-      mergeOutcomeIntoGroups(groups, claimed, outcome, validIds);
+      mergeOutcomeIntoGroups(groups, claimed, withoutArchivedProposals(outcome, archived), validIds);
 
       this.logger.log(`[CategorizeIncome] ${log}`);
       return {
@@ -130,7 +133,7 @@ export class CategorizeIncomeSuggestionsService {
       };
     };
 
-    const resultKey = categorizeResultKey('aicatinc', accountId, rows.map((r) => r.id), categories);
+    const resultKey = categorizeResultKey('aicatinc', accountId, rows.map((r) => r.id), active);
     const cached = await this.cache.get<ModelOutcome>(resultKey);
     if (cached) {
       return finish(cached, {}, `cached candidates=${rows.length}`);
@@ -141,7 +144,7 @@ export class CategorizeIncomeSuggestionsService {
 
     let raw: unknown;
     try {
-      raw = await this.askModel(accountId, rows, categories);
+      raw = await this.askModel(accountId, rows, active);
     } catch (err) {
       const reason = err instanceof Error ? err.message : String(err);
       this.logger.warn(`[CategorizeIncome] ai_error: ${reason}`);
@@ -149,7 +152,7 @@ export class CategorizeIncomeSuggestionsService {
     }
     await this.cache.set(categorizeQuotaKey(accountId), used + 1, DAY_SECONDS);
 
-    const validated = validateCategorization(raw, rows.length, categories);
+    const validated = validateCategorization(raw, rows.length, active);
     const outcome = toModelOutcome(validated, rows);
     await this.cache.set(resultKey, outcome, RESULT_TTL_SECONDS);
 

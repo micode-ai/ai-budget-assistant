@@ -23,6 +23,7 @@ export function eligibleParents(
   return categories.filter(
     (c) =>
       !c.isDeleted &&
+      !c.isArchived &&
       c.type === type &&
       !c.parentId &&
       c.id !== editing?.id &&

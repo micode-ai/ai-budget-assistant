@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ScrollView, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { pickableCategories } from '@/features/categories/categoryArchive';
 import { useTranslation } from 'react-i18next';
 import type { InstallmentIntervalUnit, InstallmentPlan } from '@budget/shared-types';
 import { SUPPORTED_CURRENCIES, formatCurrency } from '@budget/shared-utils';
@@ -62,8 +63,8 @@ export function InstallmentPlanForm({ onDone }: Props) {
   }, [categoriesReady, loadCategories]);
 
   const expenseCategories = useMemo(
-    () => categories.filter((c) => c.type === 'expense' || !c.type),
-    [categories],
+    () => pickableCategories(categories, [categoryId]).filter((c) => c.type === 'expense' || !c.type),
+    [categories, categoryId],
   );
 
   const totalNumber = parseAmount(total);

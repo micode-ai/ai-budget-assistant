@@ -167,7 +167,9 @@ export function CategoryDragList({ type, tree, canEdit, onRowPress, renderRow, r
         return layout ? [{ ...layout, depth }] : [];
       })
       .sort((a, b) => a.top - b.top);
-  const sectionCategories = () => treeRef.current.map((i) => i.category);
+  // The full list, not the visible tree: an archived subcategory still makes its
+  // parent impossible to nest (the server counts it).
+  const sectionCategories = () => useCategoryStore.getState().categories.filter((c) => c.type === type);
   const findCategory = (id: string | null) =>
     treeRef.current.find((i) => i.category.id === id)?.category;
 

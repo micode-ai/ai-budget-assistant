@@ -3609,6 +3609,18 @@ export default {
     deleteConfirmTitle: 'Kategorie löschen',
     deleteConfirmMessage: 'Möchten Sie "{{name}}" wirklich löschen?',
     deleteErrorHasRecords: 'Kategorie kann nicht gelöscht werden. Sie wird in {{expenses}} Ausgaben, {{incomes}} Einnahmen, {{budgets}} Budgets und {{other}} weiteren Einträgen verwendet.',
+    archive: {
+      action: 'Archivieren',
+      restore: 'Wiederherstellen',
+      section: 'Archiviert',
+      sectionHint: 'In der Kategorieauswahl ausgeblendet. Frühere Buchungen und Berichte behalten sie.',
+      confirmTitle: '„{{name}}“ archivieren?',
+      confirmMessage: '„{{name}}“ und ihre Unterkategorien werden beim Erfassen von Buchungen und Budgets nicht mehr angeboten. Frühere Buchungen, Berichte, Budgets und Daueraufträge damit funktionieren weiter. Du kannst sie jederzeit wiederherstellen.',
+      offline: 'Zum Archivieren oder Wiederherstellen ist eine Verbindung nötig.',
+      system: 'Eine eingebaute Kategorie kann nicht archiviert werden.',
+      failed: 'Die Kategorie konnte nicht geändert werden. Versuche es erneut.',
+      rulePaused: 'Kategorie ist archiviert – diese Regel ist pausiert.',
+    },
     merge: {
       action: "In andere Kategorie zusammenführen",
       deleteHint: "Führe sie mit einer anderen Kategorie zusammen, um diese Einträge dorthin zu verschieben und sie in einem Schritt zu löschen.",

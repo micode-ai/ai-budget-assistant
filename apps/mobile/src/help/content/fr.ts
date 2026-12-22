@@ -4277,6 +4277,12 @@ Pour regrouper deux catégories, ouvrez une catégorie, touchez **Fusionner avec
 
 Quand la suppression d’une catégorie est bloquée parce qu’elle est encore utilisée, le message propose **Fusionner avec une autre catégorie** comme solution. Seuls les propriétaires et éditeurs peuvent fusionner, et uniquement des catégories du même type (dépense avec dépense, revenu avec revenu). Les catégories par défaut ne peuvent pas être fusionnées dans une autre, mais d’autres catégories peuvent être fusionnées avec elles.
 
+### Archiver des catégories
+
+Vous n’utilisez plus une catégorie mais voulez garder son historique ? Ouvrez-la et touchez **Archiver**. Elle disparaît des listes de choix lors de l’ajout d’opérations et de budgets, et la catégorisation automatique ne la choisit plus. Ses sous-catégories sont archivées avec elle. Les anciennes opérations, les analyses, les budgets et les paiements récurrents ne changent pas.
+
+Les catégories archivées sont listées en bas de l’écran ; touchez **Restaurer** pour en récupérer une. Créer une catégorie du même nom la restaure aussi. Une règle de commerçant qui vise une catégorie archivée est en pause tant que vous n’avez pas restauré la catégorie ou supprimé la règle. L’archivage nécessite une connexion internet.
+
 ## Commerçants
 
 Les commerçants sont créés automatiquement lors de l'ajout de dépenses. Utilisez l'écran Commerçants pour nettoyer les doublons.

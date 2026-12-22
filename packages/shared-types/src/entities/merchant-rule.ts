@@ -4,6 +4,8 @@ export interface MerchantCategoryRule {
   categoryId: string;
   categoryName: string;
   categoryIcon: string | null;
+  /** The category is archived: the rule is kept but not applied. */
+  categoryArchived?: boolean;
   createdAt: string;
   updatedAt: string;
 }

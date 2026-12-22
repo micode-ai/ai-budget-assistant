@@ -1,3 +1,4 @@
+import { pickableCategories } from '../categories/categoryArchive';
 import { Platform } from 'react-native';
 import type { ContextHintsResponse } from '@budget/shared-types';
 import { useAccountStore } from '../../stores/accountStore';
@@ -105,7 +106,7 @@ export function queuePostSaveHints(saved: SavedTx, before: ContextHintsResponse 
 
     // H5 — a write hint; the landing screen hides it for viewers. A pair the user already ✕-ed as
     // H4 is not offered again at save time.
-    const h5 = mergeAtSaveHint(saved, answer, useCategoryStore.getState().categories, expenses);
+    const h5 = mergeAtSaveHint(saved, answer, pickableCategories(useCategoryStore.getState().categories), expenses);
     if (h5 && !postSaveDismissed(h5, hints.dismissed)) {
       hints.queuePostSave(h5);
     }

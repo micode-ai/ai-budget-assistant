@@ -88,7 +88,7 @@ export function GroupBudgetMirrorCard({ groupId, canTurnOn }: { groupId: string;
     api
       .getAccountCategoriesFor(accountId)
       .then((list) => {
-        if (alive) setCategories(list.filter((c) => c.type === 'expense' && !c.isDeleted));
+        if (alive) setCategories(list.filter((c) => c.type === 'expense' && !c.isDeleted && (!c.isArchived || c.id === mirror?.categoryId)));
       })
       .catch((e) => {
         console.warn('[groupBudget] categories failed', e);

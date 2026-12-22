@@ -583,6 +583,8 @@ model Category {
   parentId             String?  @map("parent_id")
   embedding            Json?    @map("embedding")
   isDeleted            Boolean  @default(false) @map("is_deleted")
+  /// Hidden from pickers and automatic categorization; records keep it. Changed only by archive/restore.
+  isArchived           Boolean  @default(false) @map("is_archived")
   syncVersion          Int      @default(0) @map("sync_version")
   clientId             String?  @map("client_id")
   encryptedPayload     String?  @map("encrypted_payload")
