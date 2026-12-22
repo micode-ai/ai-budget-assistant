@@ -8,7 +8,7 @@ import {
   EXTRACTION_FORMAT,
 } from './statement-ai.prompt';
 import { logCacheUsage } from '../../ai/utils/log-cache-usage';
-import { CHEAP_MODEL } from '../../ai/services/model-resolver';
+import { NO_REASONING, CHEAP_MODEL } from '../../ai/services/model-resolver';
 import {
   validateMappingResponse,
   validateExtractedRows,
@@ -92,6 +92,7 @@ export class StatementAiService {
       const response = await this.openai.chat.completions.create(
         {
           model: MODEL,
+          ...NO_REASONING,
           messages: [{ role: 'user', content: prompt }],
           temperature: 0,
           response_format: responseFormat,

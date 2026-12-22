@@ -1336,9 +1336,9 @@ Users can choose their preferred AI model in Settings → **AI Model**. The pref
 
 | Preference | Model | Max Tokens | Cost Multiplier |
 |------------|-------|-----------|-----------------|
-| `fast` | `gpt-4o-mini` | 1500 | ×0.75 |
-| `balanced` (default) | `gpt-4o` | 2000 | ×1.0 |
-| `quality` | `gpt-4.1` | 3000 | ×1.5 |
+| `fast` | `gpt-6-luna` | 1500 | ×0.75 |
+| `balanced` (default) | `gpt-6-luna` | 2000 | ×1.0 |
+| `quality` | `gpt-6-sol` | 3000 | ×1.5 |
 
 The cost multiplier scales the AI quota consumed per request. For example, with the Free plan (50 AI requests/month), a "quality" request costs 1.5 units and a "fast" request costs 0.75 units.
 

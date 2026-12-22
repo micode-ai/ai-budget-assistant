@@ -5,7 +5,7 @@ import { PrismaService } from '../../../database/prisma.service';
 import { NotificationsService } from '../../notifications/notifications.service';
 import * as ni18n from '../../notifications/notification-i18n';
 import { AiResponseMode } from './response-mode.helper';
-import { resolveAiModel, resolveCheapModel } from './model-resolver';
+import { NO_REASONING, resolveAiModel, resolveCheapModel } from './model-resolver';
 import { UserContextBuilder } from './user-context-builder.service';
 import { AiToolsService } from './ai-tools.service';
 import { PromptBuilder } from './prompt-builder.service';
@@ -175,6 +175,7 @@ export class ChatService {
 
     const response = await this.openai.chat.completions.create({
       model: aiModel,
+      ...NO_REASONING,
       messages: [
         { role: 'system', content: systemPrompt },
         ...history,
@@ -187,7 +188,7 @@ export class ChatService {
       // ("add expense 20 and income 50") would be dropped silently.
       parallel_tool_calls: false,
       // Per-tier output budget (AI_MAX_TOKENS_MAP) — the stronger models are allowed longer answers.
-      max_tokens: maxTokens,
+      max_completion_tokens: maxTokens,
     });
 
     logCacheUsage(this.logger, 'chat', response.usage);
@@ -454,6 +455,7 @@ export class ChatService {
     const followUpResponse = await this.openai.chat.completions.create({
       // Read-action follow-up just narrates structured data into prose — use the cheap model.
       model: resolveCheapModel(),
+      ...NO_REASONING,
       messages: [
         { role: 'system', content: systemPrompt },
         ...history,
@@ -474,7 +476,7 @@ export class ChatService {
       tools: this.aiToolsService.getToolDefinitions(),
       tool_choice: 'none',
       temperature: 0,
-      max_tokens: 1000,
+      max_completion_tokens: 1000,
     });
 
     logCacheUsage(this.logger, 'chat-readaction', followUpResponse.usage);

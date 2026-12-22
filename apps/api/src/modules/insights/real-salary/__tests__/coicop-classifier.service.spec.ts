@@ -38,7 +38,7 @@ describe('CoicopClassifierService', () => {
     expect(prompt).toContain('0: Czynsz');
     expect(prompt).toContain('1: Kot');
     expect(prompt).not.toMatch(/\d+[.,]\d{2}/); // no amounts
-    expect(create.mock.calls[0][0].model).toBe('gpt-4o-mini');
+    expect(create.mock.calls[0][0].model).toBe('gpt-6-luna');
     expect(update).toHaveBeenCalledWith({ where: { id: 'c1' }, data: { coicopDivision: 'CP04', coicopSource: 'model' } });
     expect(update).toHaveBeenCalledWith({ where: { id: 'c2' }, data: { coicopDivision: 'CP13', coicopSource: 'model' } });
   });
@@ -53,14 +53,14 @@ describe('CoicopClassifierService', () => {
     await svc.ensureClassified('acc');
     // A pretty-printed pair `  "49": "CP09",` tokenizes to ~8 tokens (indent,
     // quote, index, `":`, ` "`, `CP`, digits, `",` + newline); budget 10 each.
-    expect(create.mock.calls[0][0].max_tokens).toBeGreaterThanOrEqual(CLASSIFY_BATCH * 10);
+    expect(create.mock.calls[0][0].max_completion_tokens).toBeGreaterThanOrEqual(CLASSIFY_BATCH * 10);
     expect(update).toHaveBeenCalledTimes(CLASSIFY_BATCH);
   });
 
   it('keeps a small completion budget for a small batch', async () => {
     const { svc, create } = make([{ id: 'c1', name: 'Kot', icon: null }], { '0': 'CP13' });
     await svc.ensureClassified('acc');
-    expect(create.mock.calls[0][0].max_tokens).toBeLessThanOrEqual(100);
+    expect(create.mock.calls[0][0].max_completion_tokens).toBeLessThanOrEqual(100);
   });
 
   it('tells the model TOTAL is only for people, pets or mixed categories, and maps generic names', async () => {

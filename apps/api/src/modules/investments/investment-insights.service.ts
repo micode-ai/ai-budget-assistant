@@ -4,7 +4,7 @@ import OpenAI from 'openai';
 import { PrismaService } from '../../database/prisma.service';
 import { InvestmentsService } from './investments.service';
 import { UsageTrackingService } from '../subscriptions/usage-tracking.service';
-import { getAiCostMultiplier, resolveAiModel } from '../ai/services/model-resolver';
+import { NO_REASONING, getAiCostMultiplier, resolveAiModel } from '../ai/services/model-resolver';
 import { logCacheUsage } from '../ai/utils/log-cache-usage';
 import { buildInsightsResponseSchema } from '../insights/insight-schema.util';
 import { stripNulls } from '../insights/story-blocks.util';
@@ -209,9 +209,10 @@ Provide the insights in the "insights" array.`;
     try {
       const completion = await this.openai.chat.completions.create({
         model: resolveAiModel(aiModelPref).model,
+        ...NO_REASONING,
         messages: [{ role: 'user', content: prompt }],
         temperature: 0.7,
-        max_tokens: 2500,
+        max_completion_tokens: 2500,
         response_format: {
           type: 'json_schema',
           json_schema: {

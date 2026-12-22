@@ -19,7 +19,7 @@ import type {
 } from '@budget/shared-types';
 import { perUnitPrice, type ReceiptCheckHistory } from './receipt-check.util';
 import { baseProductName, itemPerUnit } from './unit-price.util';
-import { resolveCheapModel } from '../ai/services/model-resolver';
+import { NO_REASONING, resolveCheapModel } from '../ai/services/model-resolver';
 
 type Period = PriceHistoryPeriod;
 
@@ -830,13 +830,14 @@ export class PriceHistoryService {
 
     const response = await this.openai.chat.completions.create({
       model: resolveCheapModel(),
+      ...NO_REASONING,
       temperature: 0,
       // JSON keys, braces and quotes cost tokens the old line format did not, and
       // Polish names with diacritics tokenize far above the previous 20/name
       // budget ("Kiełbasa Filet z Kurczaka" alone is well into double digits).
       // A truncated reply is indistinguishable from a model that skipped entries,
-      // so budget generously — this is gpt-4o-mini, the headroom is nearly free.
-      max_tokens: descriptions.length * 45 + 250,
+      // so budget generously — this is the cheap model, the headroom is nearly free.
+      max_completion_tokens: descriptions.length * 45 + 250,
       response_format: buildCanonicalNamesFormat(descriptions.length),
       messages: [
         {

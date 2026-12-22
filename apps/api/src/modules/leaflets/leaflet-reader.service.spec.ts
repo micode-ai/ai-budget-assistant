@@ -32,7 +32,7 @@ describe('LeafletReaderService', () => {
     await reader.readPage('aGVsbG8=', 'image/png', basket, 'PLN');
 
     const args = mockCreate.mock.calls[0][0];
-    expect(args.model).toBe('gpt-4.1');
+    expect(args.model).toBe('gpt-6-luna');
     expect(args.temperature).toBe(0);
     expect(args.response_format).toBe(LEAFLET_PAGE_FORMAT);
     const text: string = args.messages[0].content[0].text;

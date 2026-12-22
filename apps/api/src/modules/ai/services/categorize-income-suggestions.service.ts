@@ -8,7 +8,7 @@ import type {
 } from '@budget/shared-types';
 import { PrismaService } from '../../../database/prisma.service';
 import { CacheService } from '../../../common/cache/cache.service';
-import { resolveCheapModel } from './model-resolver';
+import { NO_REASONING, resolveCheapModel } from './model-resolver';
 import { sanitizeForPrompt } from '../utils/sanitize';
 import { logCacheUsage } from '../utils/log-cache-usage';
 import { buildCategorizeSuggestionsFormat } from './categorize-suggestions.service';
@@ -206,6 +206,7 @@ Rules:
 
     const response = await this.openai.chat.completions.create({
       model: resolveCheapModel(),
+      ...NO_REASONING,
       messages: [{ role: 'user', content: prompt }],
       response_format: buildCategorizeSuggestionsFormat(existingNames),
       // Same input, same suggestion: a review the user reopens must not reshuffle.

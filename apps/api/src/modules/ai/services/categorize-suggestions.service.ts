@@ -11,7 +11,7 @@ import { CacheService } from '../../../common/cache/cache.service';
 import { MerchantRulesService } from '../../merchant-rules/merchant-rules.service';
 import { isDepositCategoryName } from '../../../common/utils/deposit-category';
 import { getDefaultCategories } from '../../accounts/default-categories';
-import { resolveCheapModel } from './model-resolver';
+import { NO_REASONING, resolveCheapModel } from './model-resolver';
 import { sanitizeForPrompt } from '../utils/sanitize';
 import { logCacheUsage } from '../utils/log-cache-usage';
 import {
@@ -305,6 +305,7 @@ Rules:
 
     const response = await this.openai.chat.completions.create({
       model: resolveCheapModel(),
+      ...NO_REASONING,
       messages: [{ role: 'user', content: prompt }],
       response_format: buildCategorizeSuggestionsFormat(existingNames),
       // Same input, same suggestion: a review the user reopens must not reshuffle.

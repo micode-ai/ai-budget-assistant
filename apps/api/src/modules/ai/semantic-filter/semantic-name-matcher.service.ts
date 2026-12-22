@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
-import { resolveCheapModel } from '../services/model-resolver';
+import { NO_REASONING, resolveCheapModel } from '../services/model-resolver';
 import { parseMatchedIndices } from '../utils/semantic-filter';
 import { logCacheUsage } from '../utils/log-cache-usage';
 import { sanitizeForPrompt } from '../utils/sanitize';
@@ -47,9 +47,10 @@ ${lines}`;
     try {
       const response = await this.openai.chat.completions.create({
         model: resolveCheapModel(),
+        ...NO_REASONING,
         messages: [{ role: 'user', content: prompt }],
         temperature: 0,
-        max_tokens: 512,
+        max_completion_tokens: 512,
         response_format: { type: 'json_object' },
       });
       logCacheUsage(this.logger, 'chart-subject-semantic', response.usage);

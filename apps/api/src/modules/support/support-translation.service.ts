@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
-import { CHEAP_MODEL } from '../ai/services/model-resolver';
+import { NO_REASONING, CHEAP_MODEL } from '../ai/services/model-resolver';
 import { UsageTrackingService } from '../subscriptions/usage-tracking.service';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
 import { supportTargetLanguage } from './support-languages';
@@ -42,8 +42,9 @@ export class SupportTranslationService {
     try {
       const response = await this.openai.chat.completions.create({
         model: CHEAP_MODEL,
+        ...NO_REASONING,
         temperature: 0,
-        max_tokens: 2000,
+        max_completion_tokens: 2000,
         messages: [
           {
             role: 'system',

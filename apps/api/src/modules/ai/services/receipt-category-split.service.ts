@@ -3,7 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 import { CacheService } from '../../../common/cache/cache.service';
 import { ProductRulesService, normalizeProductName } from '../../merchant-rules/product-rules.service';
-import { resolveCheapModel } from './model-resolver';
+import { NO_REASONING, resolveCheapModel } from './model-resolver';
 import { logCacheUsage } from '../utils/log-cache-usage';
 import { sanitizeForPrompt } from '../utils/sanitize';
 import { depositCategoryName, isDepositCategoryName } from '../../../common/utils/deposit-category';
@@ -272,9 +272,10 @@ Do not return any amounts, prices, totals or percentages.`;
 
     const response = await this.openai.chat.completions.create({
       model: resolveCheapModel(),
+      ...NO_REASONING,
       messages: [{ role: 'user', content: prompt }],
       response_format: buildSplitFormat(categories.map((c) => c.name)),
-      max_tokens: 800,
+      max_completion_tokens: 800,
     });
 
     logCacheUsage(this.logger, 'receipt-category-split', response.usage);

@@ -70,7 +70,7 @@ describe('OcrService.parseReceiptParts', () => {
 
     expect(mockChatCreate).toHaveBeenCalledTimes(1);
     const req = mockChatCreate.mock.calls[0][0];
-    expect(req.model).toBe('gpt-4.1');
+    expect(req.model).toBe('gpt-6-luna');
     expect(req.messages[0]).toEqual(
       expect.objectContaining({ role: 'system', content: expect.stringContaining('Return a JSON object') }),
     );
@@ -82,7 +82,7 @@ describe('OcrService.parseReceiptParts', () => {
       'data:image/jpeg;base64,CCC',
     ]);
     expect(content.slice(1).every((c: any) => c.image_url.detail === 'high')).toBe(true);
-    expect(req.max_tokens).toBe(6144);
+    expect(req.max_completion_tokens).toBe(6144);
   });
 
   it('normalizes image/jpg to image/jpeg in the data URL', async () => {
@@ -93,7 +93,7 @@ describe('OcrService.parseReceiptParts', () => {
 
   it('keeps the single-scan token budget for two parts', async () => {
     await service.parseReceiptParts([part('AAA'), part('BBB')], 'user-1', 'acc-1');
-    expect(mockChatCreate.mock.calls[0][0].max_tokens).toBe(4096);
+    expect(mockChatCreate.mock.calls[0][0].max_completion_tokens).toBe(4096);
   });
 
   it('prompt contains the overlap and repeated-item instructions', async () => {

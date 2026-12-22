@@ -172,7 +172,7 @@ describe('ChatService', () => {
       deps.prisma.user.findUnique.mockResolvedValue({ aiResponseMode: 'balanced', aiModel: 'quality', name: 'Alice', currencyCode: 'USD' });
       mockChatCreate.mockResolvedValue({ choices: [{ message: { content: 'Sure!' } }], usage: { total_tokens: 5 } });
       await service.chat('owner-1', 'hello', 'conv-1', 'acc-1', 'Family', 'owner', 'Alice', []);
-      expect(mockChatCreate).toHaveBeenCalledWith(expect.objectContaining({ model: 'gpt-4.1', max_tokens: AI_MAX_TOKENS_MAP.quality }));
+      expect(mockChatCreate).toHaveBeenCalledWith(expect.objectContaining({ model: 'gpt-6-sol', max_completion_tokens: AI_MAX_TOKENS_MAP.quality }));
     });
 
     // Regression (ABA-136): a read action (e.g. get_expenses) must return the

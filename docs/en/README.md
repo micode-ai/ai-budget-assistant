@@ -37,7 +37,7 @@ AI Budget Assistant is a cross-platform mobile application that helps users trac
 - **Investment Transactions** - Record buy/sell transactions with price per unit, fees, and notes
 - **Export & Reports** - PDF/Excel/CSV report generation, monthly digests, encrypted backups, email reports (weekly/monthly)
 - **Gamification** - Achievements, daily streaks, XP/levels, and virtual badges to encourage consistent tracking habits
-- **AI Model Selection** - Choose between Fast (gpt-4o-mini, ×0.75 cost), Balanced (gpt-4o, ×1 cost), and Quality (gpt-4.1, ×1.5 cost) models globally across all AI features
+- **AI Model Selection** - Choose between Fast (gpt-6-luna, ×0.75 cost), Balanced (gpt-6-luna, ×1 cost), and Quality (gpt-6-sol, ×1.5 cost) models globally across all AI features
 - **Subscription Tiers** - Free, Pro, and Business tiers with configurable AI usage limits; model choice scales quota consumption
 - **Admin Dashboard** - System stats, subscription breakdown, per-user AI usage monitoring, and communications center with notification history (delivery stats, recipient details, type filters)
 - **Telegram Bot** - Interact with your budget via Telegram: text, voice (Whisper), photo receipts (OCR), AI chat, and quick expense/income/category commands
@@ -58,7 +58,7 @@ AI Budget Assistant is a cross-platform mobile application that helps users trac
 | Database | PostgreSQL + Prisma |
 | Cache | Redis |
 | Authentication | JWT + Passport |
-| AI/ML | OpenAI (gpt-4o-mini / gpt-4o / gpt-4.1, Whisper) |
+| AI/ML | OpenAI (gpt-6-luna / gpt-6-sol, Whisper) |
 | Market Data | Twelve Data API |
 | Charts | react-native-gifted-charts |
 | Widgets | react-native-android-widget |

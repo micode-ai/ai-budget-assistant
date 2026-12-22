@@ -372,9 +372,9 @@ Content-Type: application/json
 
 | Value | OpenAI Model | Max Tokens | Cost Multiplier |
 |-------|-------------|-----------|-----------------|
-| `fast` | `gpt-4o-mini` | 1500 | ×0.75 |
-| `balanced` | `gpt-4o` | 2000 | ×1.0 |
-| `quality` | `gpt-4.1` | 3000 | ×1.5 |
+| `fast` | `gpt-6-luna` | 1500 | ×0.75 |
+| `balanced` | `gpt-6-luna` | 2000 | ×1.0 |
+| `quality` | `gpt-6-sol` | 3000 | ×1.5 |
 
 **Response** `200 OK`
 ```json

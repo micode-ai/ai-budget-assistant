@@ -431,8 +431,8 @@ describe('GoalPlannerService', () => {
 
       const result = await service.generatePlan('acc-1', 'goal-1', 'user-1');
 
-      // Model resolved from the user's aiModel preference ('quality' -> gpt-4.1)
-      expect(mockChatCreate.mock.calls[0][0].model).toBe('gpt-4.1');
+      // Model resolved from the user's aiModel preference ('quality' -> gpt-6-sol)
+      expect(mockChatCreate.mock.calls[0][0].model).toBe('gpt-6-sol');
 
       const promptArg = mockChatCreate.mock.calls[0][0].messages[0].content as string;
       // monthsOfData = ceil(106 days / 30) = 4 -> avgMonthlyExpenses = 600/4 = 150, avgMonthlyIncome = 1000/4 = 250

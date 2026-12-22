@@ -2,7 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 import { PrismaService } from '../../../database/prisma.service';
-import { resolveCheapModel } from './model-resolver';
+import { NO_REASONING, resolveCheapModel } from './model-resolver';
 import { sanitizeForPrompt } from '../utils/sanitize';
 import { EmbeddingService } from './embedding.service';
 import { logCacheUsage } from '../utils/log-cache-usage';
@@ -142,9 +142,10 @@ Only suggest if confidence >= 0.6.`;
 
       const response = await this.openai.chat.completions.create({
         model: aiModel,
+        ...NO_REASONING,
         messages: [{ role: 'user', content: prompt }],
         response_format: PROJECT_MATCH_FORMAT,
-        max_tokens: 100,
+        max_completion_tokens: 100,
       });
       logCacheUsage(this.logger, 'project-suggestion', response.usage);
 

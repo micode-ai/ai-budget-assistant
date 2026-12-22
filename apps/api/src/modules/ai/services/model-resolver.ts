@@ -1,7 +1,16 @@
+/**
+ * Spread into EVERY chat.completions.create call (ABA-1011). The GPT-6 models reason by default, and with
+ * reasoning on they answer 400 to `temperature` and to function calling in Chat Completions; reasoning
+ * tokens would also eat the output budget. They reject `max_tokens` too: use `max_completion_tokens`.
+ * `openai-call-params.spec.ts` checks every call site.
+ * The cast: 'none' is newer than the installed SDK's type.
+ */
+export const NO_REASONING = { reasoning_effort: 'none' as unknown as 'low' };
+
 export const AI_MODEL_MAP: Record<string, string> = {
-  fast: 'gpt-4o-mini',
-  balanced: 'gpt-4o',
-  quality: 'gpt-4.1',
+  fast: 'gpt-6-luna',
+  balanced: 'gpt-6-luna',
+  quality: 'gpt-6-sol',
 };
 
 export const AI_MAX_TOKENS_MAP: Record<string, number> = {
@@ -34,7 +43,7 @@ export function getAiCostMultiplier(pref?: string): number {
  * tag/project picking, split assignment. Independent of user's aiModel
  * preference — that preference is reserved for the main chat reasoning turn.
  */
-export const CHEAP_MODEL = 'gpt-4o-mini';
+export const CHEAP_MODEL = 'gpt-6-luna';
 
 export function resolveCheapModel(): string {
   return CHEAP_MODEL;

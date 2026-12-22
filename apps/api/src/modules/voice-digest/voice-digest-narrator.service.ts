@@ -1,7 +1,7 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
-import { CHEAP_MODEL } from '../ai/services/model-resolver';
+import { NO_REASONING, CHEAP_MODEL } from '../ai/services/model-resolver';
 import { logCacheUsage } from '../ai/utils/log-cache-usage';
 import { fallbackText, isFaithful } from './digest-text.util';
 import type { DigestFacts } from './digest-facts.util';
@@ -86,8 +86,9 @@ export class VoiceDigestNarratorService {
     try {
       const res = await this.openai.chat.completions.create({
         model: CHEAP_MODEL,
+        ...NO_REASONING,
         temperature: 0.3,
-        max_tokens: 350,
+        max_completion_tokens: 350,
         messages: [
           { role: 'system', content: buildSystemPrompt(lang) },
           { role: 'user', content: JSON.stringify(facts) },

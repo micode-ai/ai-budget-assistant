@@ -41,13 +41,13 @@ describe('LeafletPushMatchService', () => {
     service = new LeafletPushMatchService({ get: () => 'sk-test' } as unknown as ConfigService);
   });
 
-  it('makes one gpt-4.1-mini text call with both numbered lists and no prices paid', async () => {
+  it('makes one gpt-6-luna text call with both numbered lists and no prices paid', async () => {
     mockCreate.mockResolvedValue(reply({ pairs: [] }));
     await service.match(basket, promos);
 
     expect(mockCreate).toHaveBeenCalledTimes(1);
     const args = mockCreate.mock.calls[0][0];
-    expect(args.model).toBe('gpt-4.1-mini');
+    expect(args.model).toBe('gpt-6-luna');
     expect(args.temperature).toBe(0);
     const text: string = args.messages.map((m: { content: string }) => m.content).join('\n');
     expect(text).toContain('0: Masło Łaciate 200g');

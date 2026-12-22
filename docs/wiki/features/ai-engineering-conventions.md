@@ -47,6 +47,10 @@ uses `recordAdditionalUsage`, which feeds AI-COGS but does not count against the
   A model swap is not done when the resolver changes: `grep -rn "gpt-\|whisper-\|tts-" apps/api/src
   --include=*.ts` and check every hit — `voice-digest`, `leaflets`, `import-bank`, `investments` and
   `insights/real-salary` call OpenAI outside `ai/` and are easy to miss.
+- **Every `chat.completions.create` spreads `NO_REASONING` and uses `max_completion_tokens`.** The GPT-6
+  models reason by default; with reasoning on they answer 400 to `temperature`, and Chat Completions
+  takes tools only with `reasoning_effort: 'none'`. `max_tokens` is a 400 always. Mocked specs cannot
+  see this, so `openai-call-params.spec.ts` scans the source for every call site.
 - **Every AI call is metered.** An endpoint uses the decorator + guard; a bot, cron or background
   path calls `trackAiUsage` directly with the same `featureType` string the HTTP path uses. A function
   reachable from both needs both.
@@ -73,9 +77,16 @@ uses `recordAdditionalUsage`, which feeds AI-COGS but does not count against the
 
 ## Known gaps
 
-- `ocr.service.ts` also has a `'gpt-4o'` default in `extractTextFromImage` beside
-  `OCR_RECEIPT_MODEL`; coordinate before changing either.
+- `fast` and `balanced` both run `gpt-6-luna`; they differ only in output budget and cost multiplier.
+- `ESTIMATED_COST_PER_REQUEST` still carries GPT-4-era prices, so admin AI-COGS overstates the spend.
+- OpenAI also retires the TTS model of `voice-digest` (`gpt-4o-mini-tts`, 2027-01-06; the suggested
+  replacement has no `/v1/audio/speech`) and `whisper-1` (2027-02-26). Neither is migrated yet.
 
 ## History
+
+ABA-1011 — moved off GPT-4o / GPT-4.1 before their shutdown on 2027-01-14. Measured on the real prompts:
+24 reads of the synthetic long receipts (clean and photo-like) reconciled 24 on `gpt-6-luna`, 22 on
+`gpt-6-sol`, 13 on `gpt-4.1`; chat tool choice was right in 60/60, 19/20 and (`gpt-4o`) 19/20. Leaflets
+and price tags were not measured.
 
 ABA-971 — page created when the role agents were retired; their AI rules had no wiki home.

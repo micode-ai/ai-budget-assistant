@@ -2,7 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 import { PrismaService } from '../../../database/prisma.service';
-import { resolveCheapModel } from './model-resolver';
+import { NO_REASONING, resolveCheapModel } from './model-resolver';
 import { sanitizeForPrompt } from '../utils/sanitize';
 import { EmbeddingService } from './embedding.service';
 import { logCacheUsage } from '../utils/log-cache-usage';
@@ -195,9 +195,10 @@ Tags should be short (1-3 words), lowercase, descriptive labels like: subscripti
     try {
       const response = await this.openai.chat.completions.create({
         model: aiModel,
+        ...NO_REASONING,
         messages: [{ role: 'user', content: prompt }],
         response_format: TAG_SUGGESTION_FORMAT,
-        max_tokens: 200,
+        max_completion_tokens: 200,
       });
       logCacheUsage(this.logger, 'tag-suggestion', response.usage);
 

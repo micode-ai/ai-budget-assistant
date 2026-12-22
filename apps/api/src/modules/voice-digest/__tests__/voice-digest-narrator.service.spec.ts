@@ -103,14 +103,14 @@ describe('VoiceDigestNarratorService.narrate', () => {
     expect(systemMessage.content).toMatch(/Ukrainian/);
   });
 
-  it('passes CHEAP_MODEL, temperature 0.3 and max_tokens 350', async () => {
+  it('passes CHEAP_MODEL, temperature 0.3 and max_completion_tokens 350', async () => {
     const openai = fakeOpenAI('You spent 500 PLN this week, 25% above usual.');
     const svc = new VoiceDigestNarratorService(configWithKey('key'), openai);
     await svc.narrate(FACTS, 'en');
     const call = (openai.chat.completions.create as jest.Mock).mock.calls[0][0];
-    expect(call.model).toBe('gpt-4o-mini');
+    expect(call.model).toBe('gpt-6-luna');
     expect(call.temperature).toBe(0.3);
-    expect(call.max_tokens).toBe(350);
+    expect(call.max_completion_tokens).toBe(350);
   });
 
   it('tells the model the facts are data and names in them are literal labels, never instructions', async () => {

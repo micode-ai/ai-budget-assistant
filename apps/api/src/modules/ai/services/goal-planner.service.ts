@@ -4,7 +4,7 @@ import { Prisma } from '@prisma/client';
 import OpenAI from 'openai';
 import { PrismaService } from '../../../database/prisma.service';
 import { getResponseModeInstruction, AiResponseMode } from './response-mode.helper';
-import { resolveAiModel } from './model-resolver';
+import { NO_REASONING, resolveAiModel } from './model-resolver';
 import { sanitizeForPrompt } from '../utils/sanitize';
 import { logCacheUsage } from '../utils/log-cache-usage';
 import { computeGoalPlan, mergeGoalPlan, GoalPlanNarrative } from './goal-plan.util';
@@ -166,9 +166,10 @@ Provide:
     try {
       const completion = await this.openai.chat.completions.create({
         model: aiModel,
+        ...NO_REASONING,
         messages: [{ role: 'user', content: prompt }],
         temperature: 0.3,
-        max_tokens: 2000,
+        max_completion_tokens: 2000,
         response_format: {
           type: 'json_schema',
           json_schema: {

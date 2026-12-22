@@ -2,7 +2,7 @@ import { BadRequestException, Injectable, Logger, Optional } from '@nestjs/commo
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 import { PrismaService } from '../../../database/prisma.service';
-import { resolveAiModel } from './model-resolver';
+import { NO_REASONING, resolveAiModel } from './model-resolver';
 import { logCacheUsage } from '../utils/log-cache-usage';
 import { sanitizeForPrompt, RECEIPT_PART_MIME_TYPES } from '../utils/sanitize';
 import { extractReceiptDiscounts, normalizeLineDiscounts, reconcileLineDiscounts } from '../utils/receipt-discount';
@@ -468,10 +468,10 @@ ${note}` } : p));
   return { ...req, messages: [...messages.slice(0, -1), { ...last, content }] } as T;
 }
 
-// Force GPT-4.1 for receipt OCR regardless of the user's general aiModel pref.
-// On scanned-PDF receipts (Biedronka/Lidl/etc) gpt-4o hallucinates items and
-// totals; gpt-4.1 reads the same PDF correctly AND is cheaper per token.
-const OCR_RECEIPT_MODEL = 'gpt-4.1';
+// One model for receipt OCR regardless of the user's general aiModel pref: reading quality must not
+// depend on it. ABA-1011 measured 24 reads of the synthetic long receipts (clean and photo-like):
+// gpt-6-luna reconciled 24, gpt-6-sol 22, the retired gpt-4.1 13.
+const OCR_RECEIPT_MODEL = 'gpt-6-luna';
 /** Output budget for a receipt image scan; a 3–4 part long receipt gets more. */
 const OCR_MAX_TOKENS = 4096;
 const OCR_MAX_TOKENS_LONG = 6144;
@@ -615,7 +615,7 @@ User note about this receipt: "${safeNote}"`;
     const readOnce = async (
       req: any = request,
     ): Promise<ParsedReceipt & { suggestedCategory?: string }> => {
-      const response = await this.openai.chat.completions.create(req);
+      const response = await this.openai.chat.completions.create({ ...NO_REASONING, ...req });
       logCacheUsage(this.logger, `ocr/${label}`, (response as any).usage);
       const choice = (response as any).choices?.[0];
       const content = choice?.message?.content;
@@ -1026,7 +1026,7 @@ User note about this receipt: "${safeNote}"`;
           ],
         },
       ],
-      max_tokens: ocrMaxTokens,
+      max_completion_tokens: ocrMaxTokens,
       response_format: RECEIPT_RESPONSE_FORMAT,
     }, context, userId, accountId);
     return await this.withDuplicateInfo(
@@ -1113,7 +1113,7 @@ User note about this receipt: "${safeNote}"`;
         { role: 'system', content: this.buildReceiptSystemPrompt() },
         { role: 'user', content: prompt },
       ],
-      max_tokens: ocrMaxTokens,
+      max_completion_tokens: ocrMaxTokens,
       response_format: RECEIPT_RESPONSE_FORMAT,
     }, context, userId, accountId);
     const fingerprintSource = options.fingerprintSource ?? Buffer.from(text, 'utf8').toString('base64');
@@ -1176,7 +1176,7 @@ User note about this receipt: "${safeNote}"`;
           ],
         },
         ],
-        max_tokens: resolvedMaxTokens,
+        max_completion_tokens: resolvedMaxTokens,
         response_format: RECEIPT_RESPONSE_FORMAT,
       }, context, userId, accountId);
       return await this.withDuplicateInfo(await this.receiptFinalizer.finalizeReceipt(normalized, categories, accountId, userId, scanOptions), receiptFingerprint(pdfBase64), accountId);
@@ -1191,14 +1191,14 @@ User note about this receipt: "${safeNote}"`;
           content: [{ type: 'text', text: prompt }, ...imageContents],
         },
       ],
-      max_tokens: resolvedMaxTokens,
+      max_completion_tokens: resolvedMaxTokens,
       response_format: RECEIPT_RESPONSE_FORMAT,
     }, context, userId, accountId);
     return await this.withDuplicateInfo(await this.receiptFinalizer.finalizeReceipt(normalized, categories, accountId, userId, scanOptions), receiptFingerprint(pdfBase64), accountId);
   }
 
   async extractTextFromImage(imageBase64: string, userId?: string): Promise<string> {
-    let aiModel = 'gpt-4o';
+    let aiModel = OCR_RECEIPT_MODEL;
     if (userId) {
       const userPref = await this.prisma.user.findUnique({ where: { id: userId }, select: { aiModel: true } });
       aiModel = resolveAiModel(userPref?.aiModel).model;
@@ -1206,6 +1206,7 @@ User note about this receipt: "${safeNote}"`;
 
     const response = await this.openai.chat.completions.create({
       model: aiModel,
+      ...NO_REASONING,
       messages: [
         {
           role: 'user',
@@ -1224,7 +1225,7 @@ User note about this receipt: "${safeNote}"`;
           ],
         },
       ],
-      max_tokens: 1500,
+      max_completion_tokens: 1500,
     });
     logCacheUsage(this.logger, 'ocr/extract-text', response.usage);
 

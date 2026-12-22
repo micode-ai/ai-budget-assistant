@@ -99,7 +99,7 @@ describe('withCorrection', () => {
   it('preserves every other field of the request, so the retry asks the same question of the same model', () => {
     const request = {
       model: 'gpt-4o',
-      max_tokens: 4096,
+      max_completion_tokens: 4096,
       response_format: { type: 'json_object' },
       messages: [{ role: 'user', content: 'Extract this receipt.' }],
     };
@@ -107,7 +107,7 @@ describe('withCorrection', () => {
     const corrected: any = withCorrection(request, NOTE);
 
     expect(corrected.model).toBe('gpt-4o');
-    expect(corrected.max_tokens).toBe(4096);
+    expect(corrected.max_completion_tokens).toBe(4096);
     expect(corrected.response_format).toEqual({ type: 'json_object' });
   });
 });

@@ -4,7 +4,7 @@ import OpenAI from 'openai';
 import { PrismaService } from '../../database/prisma.service';
 import { UsageTrackingService } from '../subscriptions/usage-tracking.service';
 import { getResponseModeInstruction, AiResponseMode } from '../ai/services/response-mode.helper';
-import { getAiCostMultiplier, resolveAiModel } from '../ai/services/model-resolver';
+import { NO_REASONING, getAiCostMultiplier, resolveAiModel } from '../ai/services/model-resolver';
 import { logCacheUsage } from '../ai/utils/log-cache-usage';
 import { FAT_FINDER_FINDING_TYPES, normalizeFatFinderFindings } from './fat-finder.util';
 import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
@@ -329,9 +329,10 @@ Do not compute savings, severity or totals; they are calculated separately.`;
     try {
       const completion = await this.openai.chat.completions.create({
         model: resolveAiModel(aiModelPref).model,
+        ...NO_REASONING,
         messages: [{ role: 'user', content: prompt }],
         temperature: 0.7,
-        max_tokens: 3000,
+        max_completion_tokens: 3000,
         response_format: {
           type: 'json_schema',
           json_schema: {

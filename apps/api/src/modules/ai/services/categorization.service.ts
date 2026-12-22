@@ -2,7 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 import { PrismaService } from '../../../database/prisma.service';
-import { resolveAiModel, resolveCheapModel } from './model-resolver';
+import { NO_REASONING, resolveAiModel, resolveCheapModel } from './model-resolver';
 import { sanitizeForPrompt } from '../utils/sanitize';
 import { EmbeddingService } from './embedding.service';
 import { logCacheUsage } from '../utils/log-cache-usage';
@@ -142,7 +142,7 @@ export class CategorizationService {
     // Free-form natural-language extraction (amount + currency + description
     // + category + merchant from short voice/text input). Empirically the
     // cheap model loses fidelity on short multilingual transcripts — keep
-    // honoring the user's aiModel preference (gpt-4o by default).
+    // honoring the user's aiModel preference.
     const userPref = await this.prisma.user.findUnique({
       where: { id: userId },
       select: { aiModel: true, currencyCode: true },
@@ -191,6 +191,7 @@ If no currency is stated or shown by a symbol, return null for currency.`;
 
     const response = await this.openai.chat.completions.create({
       model: aiModel,
+      ...NO_REASONING,
       messages: [{ role: 'user', content: prompt }],
       response_format: buildParseFormat('expense', categoryNameList),
     });
@@ -262,6 +263,7 @@ If no currency is stated or shown by a symbol, return null for currency.`;
 
     const response = await this.openai.chat.completions.create({
       model: aiModel,
+      ...NO_REASONING,
       messages: [{ role: 'user', content: prompt }],
       response_format: buildParseFormat('income', categoryNameList),
     });
@@ -337,6 +339,7 @@ Return a JSON object with:
 
     const response = await this.openai.chat.completions.create({
       model: aiModel,
+      ...NO_REASONING,
       messages: [{ role: 'user', content: prompt }],
       response_format: buildCategorizeFormat(categoryNameList),
     });

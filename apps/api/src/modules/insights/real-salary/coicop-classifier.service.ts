@@ -2,7 +2,7 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 import { PrismaService } from '../../../database/prisma.service';
-import { CHEAP_MODEL } from '../../ai/services/model-resolver';
+import { NO_REASONING, CHEAP_MODEL } from '../../ai/services/model-resolver';
 import { logCacheUsage } from '../../ai/utils/log-cache-usage';
 import { DIVISIONS, divisionForSeedIcon, isDivision } from './coicop';
 
@@ -114,8 +114,9 @@ export class CoicopClassifierService {
       try {
         const res = await this.openai.chat.completions.create({
           model: CHEAP_MODEL,
+          ...NO_REASONING,
           temperature: 0,
-          max_tokens: completionBudget(rest.length),
+          max_completion_tokens: completionBudget(rest.length),
           response_format: buildCoicopFormat(rest.length),
           messages: [
             { role: 'system', content: SYSTEM },

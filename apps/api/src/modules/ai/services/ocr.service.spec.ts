@@ -280,7 +280,7 @@ describe('OcrService', () => {
 
       expect(mockChatCreate).toHaveBeenCalledWith(
         expect.objectContaining({
-          model: 'gpt-4.1',
+          model: 'gpt-6-luna',
           response_format: expect.objectContaining({ type: 'json_schema' }),
           messages: [
             expect.objectContaining({ role: 'system', content: expect.stringContaining('Return a JSON object') }),
