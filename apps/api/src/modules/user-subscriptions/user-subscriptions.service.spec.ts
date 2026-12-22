@@ -209,3 +209,29 @@ describe('insuranceSummary', () => {
     expect(r).toMatchObject({ yearlyTotal: 0, excludedCount: 1, incomeShare: null, fxApproximate: true });
   });
 });
+
+describe('re-activating a cancelled subscription (ABA-1010)', () => {
+  const patch = async (row: Record<string, unknown>, dto: Record<string, unknown>) => {
+    jest.useFakeTimers().setSystemTime(new Date('2026-12-22T10:00:00Z'));
+    try {
+      const { service, prisma } = makeService({ findFirst: jest.fn().mockResolvedValue(makeSub(row)) });
+      await service.update('acc-1', 'sub-1', dto as any);
+      return prisma.userSubscription.update.mock.calls[0][0].data.nextRenewalDate?.toISOString().slice(0, 10);
+    } finally {
+      jest.useRealTimers();
+    }
+  };
+
+  it('moves a past renewal date to the next one, skipping the cancelled months', async () => {
+    expect(await patch({ isActive: false, nextRenewalDate: new Date('2026-07-05') }, { isActive: true })).toBe('2027-01-05');
+  });
+
+  it('keeps today and future dates', async () => {
+    expect(await patch({ isActive: false, nextRenewalDate: new Date('2026-12-22') }, { isActive: true })).toBe('2026-12-22');
+    expect(await patch({ isActive: false, nextRenewalDate: new Date('2027-03-01') }, { isActive: true })).toBe('2027-03-01');
+  });
+
+  it('leaves an already active subscription alone, so a missed cron run still catches up', async () => {
+    expect(await patch({ isActive: true, nextRenewalDate: new Date('2026-12-20') }, { isActive: true })).toBeUndefined();
+  });
+});

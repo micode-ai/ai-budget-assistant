@@ -74,6 +74,9 @@ cannot charge twice.
 **At most one charge per subscription per run.** A long-overdue subscription catches up one period
 a day rather than bursting.
 
+**Re-activating rolls a past `nextRenewalDate` forward** (ABA-1010): nothing was charged while it was
+cancelled, and the catch-up above would book one missed period a day.
+
 **The booked expense is attributed to the account owner** (`accountMember role: 'owner'`), dated on
 the renewal date, `source: 'manual'`.
 

@@ -5,6 +5,7 @@ import { CreateUserSubscriptionDto, UpdateUserSubscriptionDto } from './dto';
 import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
 import { convertAmount, getRatesSafe } from '../../common/utils/fx';
 import { policyRenewalDate } from './policy-renewal.util';
+import { addCycle, type BillingCycle } from './subscription-renewal.cron';
 
 type UserSubscriptionRow = Prisma.UserSubscriptionGetPayload<object>;
 
@@ -179,6 +180,15 @@ export class UserSubscriptionsService {
       data.cancelledAt = null;
     } else if (dto.cancelledAt !== undefined && !existing.isActive) {
       data.cancelledAt = new Date(dto.cancelledAt);
+    }
+
+    // Nothing was charged while it was cancelled: left in the past, the date would make the renewal
+    // cron book one missed period a day until it caught up (ABA-1010).
+    if (dto.isActive === true && !existing.isActive) {
+      const today = new Date(new Date().toISOString().split('T')[0]);
+      let next = dto.nextRenewalDate !== undefined ? new Date(dto.nextRenewalDate) : existing.nextRenewalDate;
+      while (next < today) next = addCycle(next, (dto.billingCycle ?? existing.billingCycle) as BillingCycle);
+      data.nextRenewalDate = next;
     }
 
     const sub = await this.prisma.userSubscription.update({ where: { id }, data });
