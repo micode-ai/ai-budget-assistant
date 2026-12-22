@@ -7,6 +7,7 @@ import type { TwoFactorStatusResponse, TwoFactorSetupResponse } from '@budget/sh
 import { Button } from '@/components/shared/Button';
 import { api } from '@/services/api';
 import { useAuthStore } from '@/stores/authStore';
+import { registerRestoreCredential } from '@/features/auth/restoreCredential';
 import { showAlert } from '@/utils/alert';
 import { twoFactorErrorKey } from '@/features/auth/twoFactorError';
 import { useTheme, useStyles, type Theme } from '@/theme';
@@ -49,6 +50,13 @@ export function TwoFactorCard() {
     void load();
   }, [load]);
 
+  /** Keeps this device signed in, and re-registers the restore credential dropped with the sessions. */
+  const keepThisDevice = (accessToken: string, refreshToken: string) => {
+    setTokens(accessToken, refreshToken);
+    const userId = useAuthStore.getState().user?.id;
+    if (userId) void registerRestoreCredential(userId);
+  };
+
   const goTo = (next: Step) => {
     setValue('');
     setError(null);
@@ -75,7 +83,7 @@ export function TwoFactorCard() {
     run(async () => {
       const { recoveryCodes, accessToken, refreshToken } = await api.enableTwoFactor(value.trim());
       // Other sessions are ended; keep this device signed in with the new pair.
-      setTokens(accessToken, refreshToken);
+      keepThisDevice(accessToken, refreshToken);
       setStatus((s) => s && { ...s, enabled: true, recoveryCodesLeft: recoveryCodes.length });
       goTo({ name: 'codes', codes: recoveryCodes });
     });
@@ -84,7 +92,7 @@ export function TwoFactorCard() {
     run(async () => {
       // Every earlier token is now rejected; keep this device signed in with the new pair.
       const tokens = await api.disableTwoFactor(value.trim());
-      setTokens(tokens.accessToken, tokens.refreshToken);
+      keepThisDevice(tokens.accessToken, tokens.refreshToken);
       setStatus((s) => s && { ...s, enabled: false, recoveryCodesLeft: 0 });
       goTo({ name: 'idle' });
       showAlert(t('common.success'), t('twoFactor.disabled'));

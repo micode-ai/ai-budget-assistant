@@ -755,10 +755,18 @@ describe('AuthService — two-factor sign-in', () => {
   });
 
   it('ends other sessions when 2FA is turned on', async () => {
-    const { service, jwtService } = enrolled();
+    const { service, jwtService, usersService } = enrolled();
     const result = await service.enableTwoFactor('u1', '123456');
+    // The one method that also drops restore credentials (ABA-1009): they would skip the prompt.
+    expect(usersService.bumpTokenVersion).toHaveBeenCalledWith('u1');
     expect(result.recoveryCodes).toEqual(['x']);
     expect(jwtService.signAsync.mock.calls[0][0].tv).toBe(3);
+  });
+
+  it('ends other sessions the same way when 2FA is turned off', async () => {
+    const { service, usersService } = enrolled();
+    await service.disableTwoFactor('u1', '123456');
+    expect(usersService.bumpTokenVersion).toHaveBeenCalledWith('u1');
   });
 
   it('does not turn 2FA off when the code is wrong', async () => {
