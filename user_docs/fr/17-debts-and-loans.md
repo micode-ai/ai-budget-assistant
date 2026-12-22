@@ -137,6 +137,18 @@ Rien n’est enregistré à la création. Chaque ligne indique combien d’éch�
 
 Ouvrez un plan pour voir tout l’échéancier. **Payer la prochaine échéance** la marque payée et l’enregistre comme dépense à la date du jour, dans la catégorie du plan. **Annuler le plan** ignore les échéances non payées ; les dépenses déjà enregistrées restent. Les lecteurs d’un compte partagé voient les plans sans pouvoir les modifier. Les échéances reçoivent les mêmes rappels que les dettes — 3 jours avant et le lendemain de la date — et toucher le rappel ouvre le plan. Sur ordinateur, le plan et le formulaire s’ouvrent dans une fenêtre au-dessus de l’écran des dettes.
 
+## Prêts bancaires et crédits immobiliers
+
+Un crédit immobilier, auto ou à la consommation a son propre écran **Prêts et crédits immobiliers** : via le bouton de l’écran des dettes et prêts ou via **Toutes les fonctionnalités**.
+
+1. Touchez **Ajouter un prêt**
+2. Saisissez le nom, le montant, la devise, le taux annuel, la durée en mois, la date de déblocage et le jour de paiement
+3. Facultatif, le **libellé du paiement à la banque** : les dépenses dont le commerçant ou la description le contient marquent les échéances comme payées
+
+Vous voyez le reste à rembourser, la part remboursée, les intérêts payés, la prochaine échéance, la date de fin et le tableau complet. Saisissez un **versement en plus chaque mois** pour voir de combien le prêt se terminerait plus tôt et les intérêts économisés.
+
+Le tableau est une estimation pour des mensualités constantes payées à temps. Après un remboursement anticipé ou un changement de taux, utilisez **Ajuster au solde de la banque** : saisissez le capital restant et la suite est recalculée. Les prêts nécessitent une connexion. En ajouter un n’enregistre aucune dépense.
+
 ## Notifications push
 
 Si une dette a une date d'échéance, l'application envoie des notifications push automatiques :

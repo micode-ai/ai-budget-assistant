@@ -3298,6 +3298,18 @@ Beim Erstellen wird nichts gebucht. Jede Zeile zeigt, wie viele Raten bezahlt si
 
 Öffne einen Plan, um den ganzen Zahlungsplan zu sehen. **Nächste Rate bezahlen** markiert die nächste Rate als bezahlt und erfasst sie als Ausgabe mit heutigem Datum in der Kategorie des Plans. **Plan beenden** überspringt die offenen Raten; bereits erfasste Ausgaben bleiben. Betrachter eines geteilten Kontos sehen Pläne, können sie aber nicht ändern. Raten bekommen dieselben Erinnerungen wie Schulden — 3 Tage vorher und am Tag nach der Fälligkeit —, ein Tipp darauf öffnet den Plan. Am Computer öffnen sich Plan und Formular in einem Dialog über dem Schulden-Bildschirm.
 
+## Bankkredite und Hypotheken
+
+Baufinanzierung, Auto- oder Ratenkredit haben einen eigenen Bildschirm **Kredite und Hypotheken**: über die Schaltfläche auf dem Bildschirm für Schulden und Darlehen oder über **Alle Funktionen**.
+
+1. Tippe auf **Kredit hinzufügen**
+2. Gib Name, Kreditsumme, Währung, Jahreszins, Laufzeit in Monaten, Auszahlungsdatum und Zahltag ein
+3. Optional den **Zahlungstext bei der Bank**: Ausgaben, deren Händler oder Beschreibung ihn enthält, markieren Raten als bezahlt
+
+Du siehst die Restschuld, den getilgten Anteil, die gezahlten Zinsen, die nächste Rate, das Enddatum und den ganzen Tilgungsplan. Gib eine **Sondertilgung pro Monat** ein, um zu sehen, wie viel früher der Kredit endet und wie viel Zinsen du sparst.
+
+Der Plan ist eine Schätzung für gleichbleibende (annuitätische), pünktlich gezahlte Raten. Nach einer Sondertilgung oder Zinsänderung nutze **Mit Kontostand der Bank abgleichen**: Gib die Restschuld der Bank ein, der restliche Plan wird neu berechnet. Kredite brauchen eine Internetverbindung. Das Anlegen erfasst keine Ausgabe.
+
 ## Push-Benachrichtigungen
 
 Wenn eine Schuld ein Fälligkeitsdatum hat, sendet die App automatische Push-Benachrichtigungen:

@@ -3327,6 +3327,18 @@ Ao criar o plano nada é registado. Cada linha mostra quantas prestações estã
 
 Abra um plano para ver o calendário completo. **Pagar a próxima prestação** marca-a como paga e regista-a como despesa com a data de hoje, na categoria do plano. **Cancelar plano** ignora as prestações por pagar; as despesas já registadas mantêm-se. Os leitores de uma conta partilhada veem os planos mas não os podem alterar. As prestações recebem os mesmos lembretes que as dívidas — 3 dias antes e no dia a seguir ao vencimento — e tocar no lembrete abre o plano. No computador, o plano e o formulário abrem numa janela sobre o ecrã de dívidas.
 
+## Empréstimos bancários e créditos
+
+Um crédito à habitação, automóvel ou pessoal tem o seu próprio ecrã **Empréstimos e créditos**: pelo botão no ecrã de dívidas e empréstimos ou em **Todas as funcionalidades**.
+
+1. Toque em **Adicionar empréstimo**
+2. Introduza nome, montante, moeda, taxa anual, prazo em meses, data de libertação e dia de pagamento
+3. Opcionalmente, o **texto do pagamento no banco**: as despesas cujo comerciante ou descrição o contenha marcam as prestações como pagas
+
+Vê o que falta pagar, a parte amortizada, os juros pagos, a próxima prestação, a data de fim e o plano completo. Introduza um **pagamento extra por mês** para ver quanto mais cedo terminaria e quantos juros pouparia.
+
+O plano é uma estimativa para prestações constantes pagas a tempo. Após uma amortização antecipada ou mudança de taxa, use **Acertar com o saldo do banco**: introduza o saldo do banco e o resto é recalculado. Os empréstimos precisam de ligação à Internet. Adicionar um não regista qualquer despesa.
+
 ## Lembretes por notificação
 
 Quando uma dívida tem prazo, a aplicação envia notificações automáticas para não perder o controlo:

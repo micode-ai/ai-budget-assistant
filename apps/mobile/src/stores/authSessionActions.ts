@@ -58,6 +58,7 @@ import { profileRegisteredAt, refreshRegisteredAt } from './authRegisteredAt';
 import { useWhatsNewStore } from './whatsNewStore';
 import { useDebtStore } from './debtStore';
 import { useUserSubscriptionStore } from './userSubscriptionStore';
+import { useLoanStore } from './loanStore';
 import { resetPlanLoader } from '../features/plan/planLoader';
 import { useUsageSeedStore } from '../features/catalog/featureUsageSeeding';
 import type { AuthStoreSet, ClientUser } from './authStore.types';
@@ -726,6 +727,7 @@ export async function logoutAction(set: AuthStoreSet): Promise<void> {
     useDebtStore.getState().reset();
     // The Plan tab loads each planning store once per account; stale flags would skip the next user's loads.
     useUserSubscriptionStore.getState().reset();
+    useLoanStore.getState().reset();
     resetPlanLoader();
     useHydrationStore.setState({ hydratedAccountId: null });
     useScenarioStore.getState().reset();

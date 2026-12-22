@@ -472,6 +472,7 @@ model Account {
   chatConversations              ChatConversation[]
   importBatches                  ImportBatch[]
   userSubscriptions              UserSubscription[]
+  loans                          Loan[]
   installmentPlans               InstallmentPlan[]
   transactionComments            TransactionComment[]
   anomalyAlerts                  AnomalyAlert[]
@@ -2450,6 +2451,33 @@ model UserSubscription {
 
   @@index([accountId, isActive])
   @@map("user_subscriptions")
+}
+
+// ---- Bank loans and mortgages ----
+
+// The schedule is not stored: the device computes it from these terms.
+model Loan {
+  id              String    @id @default(uuid())
+  accountId       String    @map("account_id")
+  name            String
+  principal       Decimal   @db.Decimal(14, 2)
+  currencyCode    String    @map("currency_code")
+  annualRate      Decimal   @map("annual_rate") @db.Decimal(6, 3)
+  termMonths      Int       @map("term_months")
+  startDate       DateTime  @map("start_date") @db.Date
+  paymentDay      Int       @map("payment_day")
+  rateType        String    @default("fixed") @map("rate_type")
+  matchText       String?   @map("match_text")
+  // "True up to the bank": the real balance on a day. Both set or both null.
+  balanceOverride Decimal?  @map("balance_override") @db.Decimal(14, 2)
+  balanceAsOf     DateTime? @map("balance_as_of") @db.Date
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId])
+  @@map("loans")
 }
 
 // ---- Anomaly Alerts ----

@@ -3326,6 +3326,18 @@ Nothing is recorded when you create the plan. Each card row shows how many payme
 
 Open a plan to see its full schedule. **Pay next instalment** marks the next payment paid and records it as an expense dated today, in the plan's category. **Cancel plan** skips the unpaid payments; expenses already recorded stay. Viewers of a shared account can see plans but not change them. Instalment payments get the same reminders as debts — 3 days before and the day after a due date — and tapping one opens the plan. On a computer, plans and the create form open in a dialog over the Debts screen.
 
+## Bank Loans and Mortgages
+
+A mortgage, car loan or consumer loan from a bank has its own screen, **Loans and mortgages**, opened from the button on the Debts & Loans screen or from **All features**.
+
+1. Tap **Add loan**
+2. Enter the name, the amount borrowed, currency, yearly interest rate, term in months, the date the loan was paid out and the payment day
+3. Optionally enter the **payment text in the bank**: expenses whose merchant or description contains it mark instalments as paid
+
+The loan shows what is left to repay, the share of principal repaid, interest paid so far, the next payment, the payoff date and the full schedule. Enter an **extra payment each month** to see how much earlier the loan would end and how much interest you would save.
+
+The schedule is an estimate for equal (annuity) instalments paid on time. After an overpayment or a rate change, use **Match the bank balance**: enter what your bank shows today and the rest of the schedule is recalculated. Loans need an internet connection. Adding a loan records no expense.
+
 ## Push Reminders
 
 When a debt has a due date, the app sends automatic push notifications to keep you on track:

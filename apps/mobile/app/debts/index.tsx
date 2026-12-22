@@ -18,6 +18,7 @@ import { AddDebtSheet } from '@/components/debts/AddDebtSheet';
 import { DebtsEmptyState } from '@/components/debts/DebtsEmptyState';
 import { DebtsBottomNav } from '@/components/debts/DebtsBottomNav';
 import { InstallmentPlansSection } from '@/components/installments/InstallmentPlansSection';
+import { LoansLink } from '@/components/loans/LoansLink';
 
 export default function DebtsScreen() {
   const { t } = useTranslation();
@@ -105,6 +106,8 @@ export default function DebtsScreen() {
       />
       {/* Instalment / BNPL plans (ABA-914): money owed on a schedule, beside the debts. */}
       <InstallmentPlansSection />
+      {/* Bank loans and mortgages have their own schedule. */}
+      <LoansLink />
       <DebtSegmentedTabs activeTab={activeTab} onChange={handleChangeTab} />
       <DebtFilterChips activeFilter={activeFilter} onChange={setActiveFilter} />
     </View>

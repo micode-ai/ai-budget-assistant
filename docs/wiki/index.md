@@ -325,6 +325,7 @@ the section you came for — it states what must not break and why. A missing se
 
 ### Recurring charges
 - [subscription-cancel-guides](features/subscription-cancel-guides.md) — "Cancel or manage" link per tracked subscription, static catalog
+- [bank-loans](features/bank-loans.md) — mortgage and loan terms, device-computed schedule, true-up and overpayment what-if
 - [insurance-policies](features/insurance-policies.md) — insurance premiums and renewal dates on top of tracked subscriptions
 - [subscription-manager](features/subscription-manager.md) — tracking the user's own subscriptions,
   renewal reminders, auto-booked renewals (not Stripe)

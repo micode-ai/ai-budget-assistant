@@ -978,6 +978,28 @@ function RootNavigator() {
           }}
         />
         <Stack.Screen
+          name="loans/index"
+          options={{
+            headerShown: true,
+            title: t('loans.title'),
+          }}
+        />
+        <Stack.Screen
+          name="loans/new"
+          options={{
+            presentation: 'modal',
+            headerShown: true,
+            title: t('loans.addTitle'),
+          }}
+        />
+        <Stack.Screen
+          name="loans/[id]"
+          options={{
+            headerShown: true,
+            title: t('loans.title'),
+          }}
+        />
+        <Stack.Screen
           name="insurance/index"
           options={{
             headerShown: true,

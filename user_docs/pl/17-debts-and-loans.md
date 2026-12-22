@@ -137,6 +137,18 @@ Przy tworzeniu nic nie jest zapisywane. Każdy wiersz pokazuje, ile rat spłacon
 
 Otwórz plan, aby zobaczyć cały harmonogram. **Zapłać kolejną ratę** oznacza następną ratę jako zapłaconą i zapisuje ją jako wydatek z dzisiejszą datą, w kategorii planu. **Anuluj plan** pomija niezapłacone raty; zapisane już wydatki zostają. Osoby z rolą „przeglądający” na wspólnym koncie widzą plany, ale nie mogą ich zmieniać. Raty dostają te same przypomnienia co długi — 3 dni przed terminem i dzień po nim — a dotknięcie przypomnienia otwiera plan. Na komputerze plan i formularz otwierają się w oknie nad ekranem długów.
 
+## Kredyty bankowe i hipoteki
+
+Hipoteka, kredyt samochodowy lub gotówkowy mają własny ekran **Kredyty i hipoteki**: przycisk na ekranie Długi i Pożyczki lub **Wszystkie funkcje**.
+
+1. Naciśnij **Dodaj kredyt**
+2. Wpisz nazwę, kwotę, walutę, oprocentowanie roczne, okres w miesiącach, datę uruchomienia i dzień spłaty
+3. Opcjonalnie wpisz **tytuł płatności w banku**: wydatki, których sprzedawca lub opis go zawiera, oznaczą raty jako zapłacone
+
+Zobaczysz, ile zostało do spłaty, jaką część kapitału spłacono, zapłacone odsetki, następną ratę, datę spłaty i cały harmonogram. Wpisz **nadpłatę co miesiąc**, aby sprawdzić, o ile wcześniej skończy się kredyt i ile odsetek zaoszczędzisz.
+
+Harmonogram to szacunek dla rat równych płaconych na czas. Po nadpłacie lub zmianie oprocentowania użyj **Uzgodnij saldo z bankiem**: wpisz saldo z banku, a reszta harmonogramu zostanie przeliczona. Kredyty wymagają internetu. Dodanie kredytu nie tworzy wydatku.
+
 ## Powiadomienia push
 
 Jeśli dług ma ustawioną datę spłaty, aplikacja wysyła automatyczne powiadomienia push:

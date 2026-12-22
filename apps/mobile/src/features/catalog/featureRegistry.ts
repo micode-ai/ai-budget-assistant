@@ -137,6 +137,14 @@ export const FEATURE_REGISTRY: readonly FeatureEntry[] = [
     since: '2026-06-06',
   },
   {
+    id: 'loans',
+    group: 'plan',
+    icon: 'home-outline',
+    route: '/loans',
+    visitRoutes: ['loans/index', 'loans/new', 'loans/[id]'],
+    since: '2026-12-22',
+  },
+  {
     id: 'insurance',
     group: 'plan',
     icon: 'umbrella-outline',

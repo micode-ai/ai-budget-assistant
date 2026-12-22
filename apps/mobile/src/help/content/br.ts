@@ -3327,6 +3327,18 @@ Ao criar, nada é registrado. Cada linha mostra quantas parcelas foram pagas, o 
 
 Abra um parcelamento para ver todas as parcelas. **Pagar a próxima parcela** marca a próxima como paga e a registra como despesa com a data de hoje, na categoria do parcelamento. **Cancelar parcelamento** ignora as parcelas não pagas; as despesas já registradas continuam. Leitores de uma conta compartilhada veem os parcelamentos, mas não podem alterá-los. As parcelas recebem os mesmos lembretes das dívidas — 3 dias antes e no dia seguinte ao vencimento — e tocar no lembrete abre o parcelamento. No computador, o parcelamento e o formulário abrem em uma janela sobre a tela de dívidas.
 
+## Empréstimos bancários e financiamentos
+
+Um financiamento imobiliário, de carro ou empréstimo pessoal tem uma tela própria, **Empréstimos e financiamentos**: pelo botão na tela de dívidas e empréstimos ou em **Todos os recursos**.
+
+1. Toque em **Adicionar empréstimo**
+2. Informe nome, valor, moeda, taxa anual, prazo em meses, data de liberação e dia de pagamento
+3. Opcionalmente, o **texto do pagamento no banco**: despesas cujo estabelecimento ou descrição o contenha marcam as parcelas como pagas
+
+Você vê quanto falta, a parte já paga, os juros pagos, a próxima parcela, a data de quitação e o cronograma completo. Informe um **pagamento extra por mês** para ver quanto antes terminaria e quanto de juros economizaria.
+
+O cronograma é uma estimativa para parcelas fixas pagas em dia. Depois de uma amortização ou mudança de taxa, use **Ajustar ao saldo do banco**: informe o saldo do banco e o restante é recalculado. Empréstimos precisam de internet. Adicionar um não registra nenhuma despesa.
+
 ## Lembretes por notificação
 
 Quando uma dívida tem vencimento, o app envia notificações automáticas para você não perder o controle:

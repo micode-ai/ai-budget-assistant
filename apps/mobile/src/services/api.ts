@@ -15,6 +15,7 @@ import { reportsApi } from './reports.api';
 import { subscriptionsApi } from './subscriptions.api';
 import { importBankApi } from './import-bank.api';
 import { userSubscriptionsApi } from './userSubscriptions.api';
+import { loansApi } from './loans.api';
 import { alertsApi } from './alerts.api';
 import { merchantRulesApi } from './merchantRules.api';
 import { purchaseRequestsApi } from './purchase-requests.api';
@@ -62,6 +63,7 @@ export const api = {
   ...subscriptionsApi,
   ...importBankApi,
   ...userSubscriptionsApi,
+  ...loansApi,
   ...alertsApi,
   ...merchantRulesApi,
   ...purchaseRequestsApi,

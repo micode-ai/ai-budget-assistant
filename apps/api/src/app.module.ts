@@ -55,6 +55,7 @@ import { ImportWiseModule } from './modules/import-wise/import-wise.module';
 import { ImportBankModule } from './modules/import-bank/import-bank.module';
 import { ImportBatchesModule } from './modules/import-batches/import-batches.module';
 import { UserSubscriptionsModule } from './modules/user-subscriptions/user-subscriptions.module';
+import { LoansModule } from './modules/loans/loans.module';
 import { AnomalyModule } from './modules/anomaly/anomaly.module';
 import { CloseOutModule } from './modules/close-out/close-out.module';
 import { MerchantRulesModule } from './modules/merchant-rules/merchant-rules.module';
@@ -169,6 +170,7 @@ import { McpModule } from './modules/mcp/mcp.module';
     ImportBankModule,
     ImportBatchesModule,
     UserSubscriptionsModule,
+    LoansModule,
     PurchaseRequestsModule,
     WishlistModule,
     FamilyFeedModule,

@@ -137,6 +137,18 @@ Bij het aanmaken wordt niets vastgelegd. Elke regel toont hoeveel termijnen beta
 
 Open een plan om het hele schema te zien. **Volgende termijn betalen** markeert de volgende termijn als betaald en legt hem vast als uitgave met de datum van vandaag, in de categorie van het plan. **Plan stopzetten** slaat de onbetaalde termijnen over; al vastgelegde uitgaven blijven staan. Kijkers van een gedeeld account zien plannen maar kunnen ze niet wijzigen. Termijnen krijgen dezelfde herinneringen als schulden — 3 dagen vooraf en de dag na de vervaldatum — en een tik erop opent het plan. Op een computer openen het plan en het formulier in een venster boven het schuldenscherm.
 
+## Bankleningen en hypotheken
+
+Een hypotheek, autolening of persoonlijke lening heeft een eigen scherm **Leningen en hypotheken**: via de knop op het scherm met schulden en leningen of via **Alle functies**.
+
+1. Tik op **Lening toevoegen**
+2. Vul naam, geleend bedrag, valuta, jaarrente, looptijd in maanden, uitbetalingsdatum en betaaldag in
+3. Optioneel de **betalingstekst bij de bank**: uitgaven waarvan de winkel of omschrijving die bevat, markeren termijnen als betaald
+
+Je ziet wat er openstaat, welk deel is afgelost, de betaalde rente, de volgende termijn, de einddatum en het hele schema. Vul **extra aflossen per maand** in om te zien hoeveel eerder de lening eindigt en hoeveel rente je bespaart.
+
+Het schema is een schatting voor gelijke (annuïtaire) termijnen die op tijd worden betaald. Gebruik na extra aflossen of een rentewijziging **Gelijktrekken met de bank**: vul het saldo van de bank in en de rest wordt herberekend. Leningen vereisen internet. Een lening toevoegen boekt geen uitgave.
+
 ## Pushherinneringen
 
 Wanneer een schuld een vervaldatum heeft, stuurt de app automatisch pushmeldingen om je op koers te houden:
