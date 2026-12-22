@@ -55,6 +55,9 @@ export interface PreviewOptions {
   dateFormat?: 'auto' | 'DD.MM.YYYY' | 'DD-MM-YYYY' | 'YYYY-MM-DD';
 }
 
+/** Exports from other budgeting apps: their category names are the user's own. */
+const OWN_CATEGORY_SOURCES = new Set(['monefy', 'wallet', 'moneymanager']);
+
 @Injectable()
 export class ImportBankService {
   private readonly logger = new Logger(ImportBankService.name);
@@ -333,7 +336,9 @@ export class ImportBankService {
     // above: a P2002 inside a Postgres transaction poisons it, and creating a
     // category the account already has under a different case would fire the
     // `(account_id, name, type)` constraint mid-import.
-    await preloadCategories(this.prisma, accountId, rowsToInsert, categoryCache);
+    await preloadCategories(
+      this.prisma, accountId, rowsToInsert, categoryCache, OWN_CATEGORY_SOURCES.has(dto.bankId ?? ''),
+    );
 
     // Counterpart rows for accepted own-account transfer pairs, loaded outside
     // the transaction like everything else here.

@@ -14,7 +14,7 @@ import { preloadCategories } from './import-bank-category.util';
  * inside it would let one colliding name take down a whole import (ABA-313).
  */
 function makePrisma(
-  opts: { existing?: Array<{ id: string; name: string; type: string; systemKey?: string | null }> } = {},
+  opts: { existing?: Array<{ id: string; name: string; type: string; systemKey?: string | null; isArchived?: boolean }> } = {},
 ) {
   const existing = opts.existing ?? [];
 
@@ -35,7 +35,7 @@ function makePrisma(
   const findMany = jest.fn(async ({ where }: any) =>
     existing
       .filter((c) => c.type === where.type)
-      .map((c) => ({ id: c.id, name: c.name, systemKey: c.systemKey ?? null })),
+      .map((c) => ({ id: c.id, name: c.name, systemKey: c.systemKey ?? null, isArchived: c.isArchived ?? false })),
   );
 
   const prisma: any = { category: { findFirst, findMany, create } };
@@ -69,6 +69,19 @@ describe('preloadCategories', () => {
 
     expect(create).not.toHaveBeenCalled();
     expect(cache.get('expense:jedzenie')).toBe('cat-food');
+  });
+
+  it('a guessed name never lands in an archived category, the user\'s own name does (ABA-1002)', async () => {
+    const { prisma, create } = makePrisma({
+      existing: [{ id: 'cat-old', name: 'Transport', type: 'expense', isArchived: true }],
+    });
+    const rows = [{ kind: 'expense', suggestedCategoryName: 'Transport' }];
+
+    expect((await preload(prisma, rows)).get('expense:transport')).toBeNull();
+    const cache = new Map<string, string | null>();
+    await preloadCategories(prisma, 'acc-1', rows, cache, true);
+    expect(cache.get('expense:transport')).toBe('cat-old');
+    expect(create).not.toHaveBeenCalled();
   });
 
   it('a row named like a keyless duplicate goes to that row, not to the keyed one', async () => {

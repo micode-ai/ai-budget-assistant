@@ -43,6 +43,10 @@ export async function resolveCategoryId(
  * if it arrives organised, so a name with no local counterpart becomes a real
  * category rather than being dropped.
  *
+ * `namesFromFile`: the names are the user's own, out of another budgeting app, so one they
+ * archived here still takes its rows. A name the parser guessed from the merchant is an
+ * automatic choice, and those skip archived categories (ABA-1002).
+ *
  * Runs before the transaction and swallows a concurrent-create P2002 by
  * re-reading, the pattern this codebase settled on after a unique-constraint
  * violation inside a transaction took down a whole import (ABA-313).
@@ -52,6 +56,7 @@ export async function preloadCategories(
   accountId: string,
   rows: Array<{ kind: string; suggestedCategoryName?: string }>,
   cache: Map<string, string | null>,
+  namesFromFile = false,
 ): Promise<void> {
   const wanted = new Map<string, { name: string; type: 'expense' | 'income' }>();
   for (const row of rows) {
@@ -68,9 +73,13 @@ export async function preloadCategories(
     // cannot win, and a keyless "Groceries" the account still has beside a
     // keyed "Zakupy spożywcze" keeps receiving rows named "Groceries".
     const liveRows = await prisma.category.findMany({ where: { accountId, type, isDeleted: false } });
-    const liveMatch = matchExistingCategory(name, type, liveRows ?? []);
+    const rows = liveRows ?? [];
+    const liveMatch =
+      (namesFromFile ? null : matchExistingCategory(name, type, rows.filter((c) => !c.isArchived))) ??
+      matchExistingCategory(name, type, rows);
     if (liveMatch) {
-      cache.set(key, liveMatch.id);
+      // Archived and only guessed: leave the row uncategorized rather than create a twin.
+      cache.set(key, liveMatch.isArchived && !namesFromFile ? null : liveMatch.id);
       continue;
     }
     const existing = await prisma.category.findFirst({

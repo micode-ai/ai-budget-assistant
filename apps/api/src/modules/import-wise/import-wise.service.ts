@@ -300,7 +300,7 @@ export class ImportWiseService {
                 categoryId = categoryCache.get(row.suggestedCategoryName)!;
               } else {
                 const cat = await tx.category.findFirst({
-                  where: { accountId, name: row.suggestedCategoryName },
+                  where: { accountId, name: row.suggestedCategoryName, isArchived: false },
                   select: { id: true },
                 });
                 categoryId = cat?.id ?? null;
@@ -336,7 +336,7 @@ export class ImportWiseService {
                 categoryId = categoryCache.get(row.suggestedCategoryName)!;
               } else {
                 const cat = await tx.category.findFirst({
-                  where: { accountId, name: row.suggestedCategoryName },
+                  where: { accountId, name: row.suggestedCategoryName, isArchived: false },
                   select: { id: true },
                 });
                 categoryId = cat?.id ?? null;

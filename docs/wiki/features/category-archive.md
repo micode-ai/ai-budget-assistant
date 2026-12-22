@@ -24,7 +24,8 @@ place that chooses one, while records, budgets and analytics keep it. Settings â
 - Archiving takes the subcategories along; restoring one also restores its parent.
 - Creating a category whose name or key is archived restores it (settings, chat `create_category`, bots, receipt save).
 - **Choosing** skips archived: client pickers, AI parse/categorize, receipt split, categorize suggestions (proposals restating an archived name are dropped), chat context names, merchant and product rules (server maps and the on-device merchant rule).
-- **Showing and resolving** does not: analytics, filters, budget progress, existing records, imports, id/name resolution.
+- **Showing and resolving** does not: analytics, filters, budget progress, existing records, id/name resolution, and imports from another budgeting app (Monefy, Wallet, Money Manager), where the names are the user's own.
+- A category a bank or Wise import **guesses** from the merchant is a choice: if it is archived the row stays uncategorized (`preloadCategories`, `namesFromFile`).
 
 ## Invariants
 
