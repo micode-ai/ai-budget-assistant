@@ -35,6 +35,7 @@ the section you came for — it states what must not break and why. A missing se
 ## Feature pages
 
 ### Access control
+- [two-factor-authentication](features/two-factor-authentication.md) — opt-in TOTP on password sign-in: the challenge step, recovery codes, which paths skip it
 - [api-authorization](features/api-authorization.md) — what the account guards check and how a route slips past them: path account ids, inline bodies, the per-route viewer block
 
 ### Splitting a bill with people who do not have the app

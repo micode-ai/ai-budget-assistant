@@ -2387,6 +2387,8 @@ Set up end-to-end encryption (E2EE) to protect your financial data. See Encrypti
 
 **Share usage statistics.** Below encryption, this switch decides whether the app records which screens you open and whether actions such as adding an expense succeed. It never records amounts, names or anything you type. The statistics are linked to your account, help us see which features are used, and are kept for 90 days. It is on by default and applies to this device only; turning it off also deletes anything not yet sent.
 
+**Two-factor authentication.** Optional. In Settings → Security tap **Turn on**, enter your password, scan the QR code with an authenticator app (on a phone you can open the app directly or copy the key), then type the 6-digit code. You get 10 recovery codes, shown only once: save them. Each works once instead of the app code. From then on, signing in with e-mail and password also asks for a code. Signing in with Google does not (Google has its own second step), and neither does opening the app with a fingerprint or a saved session. Telegram, WhatsApp and Slack bots and connected apps are not affected. To turn it off you need a code or a recovery code; your other devices are then signed out, as they are after using a recovery code. If you lose both the phone and the recovery codes, contact support. Accounts that only use Google sign-in have no password to protect, so the option is not offered. An older version of the app cannot ask for the code: update it first. Turning it on also signs out your other devices.
+
 ## Categories
 
 Access via **Settings → Reference data → Categories**.

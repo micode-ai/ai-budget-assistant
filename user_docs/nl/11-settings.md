@@ -177,6 +177,8 @@ Stel end-to-end-versleuteling (E2EE) in om je financiële gegevens te beschermen
 
 **Gebruiksstatistieken delen.** Onder de versleuteling bepaalt deze schakelaar of de app bijhoudt welke schermen je opent en of acties zoals een uitgave toevoegen lukken. Bedragen, namen of wat je typt worden nooit vastgelegd. De statistieken zijn gekoppeld aan je account, laten ons zien welke functies worden gebruikt en worden 90 dagen bewaard. De schakelaar staat standaard aan en geldt alleen voor dit apparaat; uitzetten wist ook wat nog niet verzonden is.
 
+**Tweestapsverificatie.** Optioneel. Tik in Instellingen → Beveiliging op **Inschakelen**, voer je wachtwoord in, scan de QR-code met een authenticator-app (op een telefoon kun je die direct openen of de sleutel kopiëren) en typ de 6-cijferige code. Je krijgt 10 herstelcodes die maar één keer worden getoond: bewaar ze. Elke code vervangt één keer de code uit de app. Daarna vraagt inloggen met e-mail en wachtwoord ook om een code. Inloggen met Google niet (Google heeft een eigen tweede stap), en de app openen met je vingerafdruk of een bewaarde sessie ook niet. Telegram-, WhatsApp- en Slack-bots en gekoppelde apps veranderen niet. Om uit te schakelen heb je een code of herstelcode nodig; daarna worden je andere apparaten uitgelogd, net als na gebruik van een herstelcode. Ben je telefoon en herstelcodes kwijt, neem dan contact op met support. Accounts die alleen met Google inloggen hebben geen wachtwoord om te beschermen, dus de optie wordt niet aangeboden. Een oudere versie van de app kan niet om de code vragen: werk die eerst bij. Bij het inschakelen worden je andere apparaten ook uitgelogd.
+
 ## Categorieën
 
 Open via **Instellingen → Referentiegegevens → Categorieën**.

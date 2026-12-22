@@ -99,6 +99,32 @@ export class LoginDto {
   password: string;
 }
 
+export class TwoFactorLoginDto {
+  @IsString()
+  @MinLength(1)
+  @MaxLength(2000)
+  challengeToken: string;
+
+  @IsString()
+  @MinLength(6)
+  @MaxLength(40)
+  code: string;
+}
+
+export class TwoFactorSetupDto {
+  @IsString()
+  @MinLength(1)
+  @MaxLength(200)
+  password: string;
+}
+
+export class TwoFactorCodeDto {
+  @IsString()
+  @MinLength(6)
+  @MaxLength(40)
+  code: string;
+}
+
 export class RefreshTokenDto {
   @IsString()
   refreshToken: string;

@@ -13,13 +13,16 @@ import {
   getUser,
   isAuthenticated,
   login as authLogin,
+  loginTwoFactor as authLoginTwoFactor,
   logout as authLogout,
 } from "@/lib/auth";
 
 interface AuthContextValue {
   user: AdminUser | null;
   loading: boolean;
-  login: (email: string, password: string) => Promise<void>;
+  /** Resolves to a challenge token when a two-factor code is needed. */
+  login: (email: string, password: string) => Promise<string | null>;
+  loginTwoFactor: (challengeToken: string, code: string) => Promise<void>;
   logout: () => void;
 }
 
@@ -44,8 +47,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = useCallback(
     async (email: string, password: string) => {
-      const u = await authLogin(email, password);
-      setUser(u);
+      const result = await authLogin(email, password);
+      if ("twoFactorRequired" in result) return result.challengeToken;
+      setUser(result);
+      router.replace("/");
+      return null;
+    },
+    [router]
+  );
+
+  const loginTwoFactor = useCallback(
+    async (challengeToken: string, code: string) => {
+      setUser(await authLoginTwoFactor(challengeToken, code));
       router.replace("/");
     },
     [router]
@@ -57,7 +70,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, loginTwoFactor, logout }}>
       {children}
     </AuthContext.Provider>
   );

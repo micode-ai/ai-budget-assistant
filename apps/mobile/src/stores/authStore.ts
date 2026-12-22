@@ -8,6 +8,7 @@ import type { AuthState } from './authStore.types';
 import {
   initializeAction,
   loginAction,
+  loginTwoFactorAction,
   registerAction,
   googleLoginAction,
   biometricLoginAction,
@@ -44,6 +45,7 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
 
   initialize: () => initializeAction(set),
   login: (email, password) => loginAction(set, email, password),
+  loginTwoFactor: (challengeToken, code) => loginTwoFactorAction(set, challengeToken, code),
   register: (email, password, name, currencyCode, referralCode, language) =>
     registerAction(set, email, password, name, currencyCode, referralCode, language),
   googleLogin: (idToken, language) => googleLoginAction(set, idToken, language),

@@ -2388,6 +2388,8 @@ Configure a encriptação ponto a ponto (E2EE) para proteger os seus dados finan
 
 **Partilhar estatísticas de utilização.** Abaixo da encriptação, este interruptor decide se a app regista que ecrãs abre e se ações como adicionar uma despesa são concluídas. Nunca regista valores, nomes nem o que escreve. As estatísticas estão associadas à sua conta, mostram-nos que funcionalidades são usadas e são guardadas durante 90 dias. Está ativado por predefinição e aplica-se apenas a este dispositivo; desativá-lo também apaga o que ainda não foi enviado.
 
+**Autenticação de dois fatores.** Opcional. Em Definições → Segurança toque em **Ativar**, introduza a palavra-passe, leia o código QR com uma app de autenticação (no telemóvel pode abri-la diretamente ou copiar a chave) e escreva o código de 6 dígitos. Recebe 10 códigos de recuperação mostrados apenas uma vez: guarde-os. Cada um substitui uma vez o código da app. A partir daí, iniciar sessão com e-mail e palavra-passe também pede um código. Entrar com a Google não (a Google tem o seu próprio segundo passo), nem abrir a app com impressão digital ou com uma sessão guardada. Os bots do Telegram, WhatsApp e Slack e as apps ligadas não são afetados. Para desativar precisa de um código ou código de recuperação; depois a sessão é terminada nos outros dispositivos, tal como após usar um código de recuperação. Se perder o telemóvel e os códigos, contacte o suporte. As contas que só usam a Google não têm palavra-passe a proteger, por isso a opção não é apresentada. Uma versão antiga da app não consegue pedir o código: atualize-a primeiro. A ativação também termina a sessão nos outros dispositivos.
+
 ## Categorias
 
 Aceda através de **Definições → Dados de referência → Categorias**.

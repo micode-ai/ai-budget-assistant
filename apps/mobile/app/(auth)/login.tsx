@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/stores/authStore';
 import { useBiometric } from '@/features/auth/useBiometric';
 import { useGoogleAuth } from '@/features/auth/useGoogleAuth';
+import { TwoFactorStep } from '@/features/auth/TwoFactorStep';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
 
@@ -37,6 +38,7 @@ export default function LoginScreen() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [challengeToken, setChallengeToken] = useState<string | null>(null);
   const theme = useTheme();
   const styles = useStyles(createStyles);
 
@@ -81,7 +83,11 @@ export default function LoginScreen() {
     setError(null);
 
     try {
-      await login(email, password);
+      const challenge = await login(email, password);
+      if (challenge) {
+        setChallengeToken(challenge.challengeToken);
+        return;
+      }
       // Check if verified using store state since login() updates it
       const user = useAuthStore.getState().user;
       if (user && !user.isVerified) {
@@ -142,6 +148,17 @@ export default function LoginScreen() {
           <Text style={styles.subtitle}>{t('auth.appTagline')}</Text>
         </View>
 
+        {challengeToken ? (
+          <TwoFactorStep
+            challengeToken={challengeToken}
+            onExpired={() => {
+              setChallengeToken(null);
+              setPassword('');
+              setError(t('twoFactor.expired'));
+            }}
+            onCancel={() => setChallengeToken(null)}
+          />
+        ) : (
         <View style={styles.form}>
           {error && (
             <View style={styles.errorContainer}>
@@ -251,6 +268,7 @@ export default function LoginScreen() {
             </Link>
           </View>
         </View>
+        )}
       </KeyboardAvoidingView>
       {isLoading && (
         <View style={styles.loadingOverlay} pointerEvents="auto">

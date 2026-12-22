@@ -242,82 +242,95 @@ export async function initializeAction(set: AuthStoreSet): Promise<void> {
   }
 }
 
-export async function loginAction(set: AuthStoreSet, email: string, password: string): Promise<void> {
+/** Everything a successful sign-in response sets up, with or without a second factor. */
+async function completeSignIn(response: AuthResponse, set: AuthStoreSet): Promise<void> {
+  const user: User = {
+    id: response.user.id,
+    email: response.user.email,
+    name: response.user.name,
+    currencyCode: (response.user.currencyCode || 'USD') as Currency,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    defaultAccountId: response.user.defaultAccountId,
+    isVerified: !!response.user.isVerified,
+    themeMode: (response.user.themeMode as User['themeMode']) ?? 'system',
+    accentColor: (response.user.accentColor as string | null) ?? null,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  };
+
+  await persistSession(user, response.accessToken, response.refreshToken);
+  // Only enable biometric for verified users — unverified users
+  // must reach the verify-email screen without a fingerprint prompt.
+  if (user.isVerified) {
+    await secureStorage.setItem('biometricEnabled', 'true');
+  }
+  // Fire-and-forget: sign-in must not wait on Credential Manager.
+  // Sits after the biometricEnabled write, same relative position as
+  // googleLoginAction()/verifyEmailAction() — kept consistent across all
+  // three sign-in sites so the "when does this fire" answer doesn't
+  // depend on which one you're reading.
+  void registerRestoreCredential(user.id);
+
+  set({
+    user,
+    accessToken: response.accessToken,
+    refreshToken: response.refreshToken,
+    hasSavedSession: false,
+  });
+
+  // Initialize account store with accounts from auth response
+  if (response.accounts) {
+    await useAccountStore.getState().initialize(
+      response.accounts,
+      response.user.defaultAccountId || '',
+      user.id,
+    );
+  }
+
+  // Fetch profile to get isAdmin flag
+  try {
+    const profile = await api.getProfile();
+    const registeredAt = profileRegisteredAt(profile);
+    if (profile.isAdmin || profile.aiResponseMode || profile.aiModel || profile.themeMode || profile.accentColor !== undefined || registeredAt) {
+      const updatedUser = { ...user, isAdmin: profile.isAdmin, aiResponseMode: profile.aiResponseMode || 'balanced', aiModel: profile.aiModel || 'balanced', themeMode: profile.themeMode ?? user.themeMode, accentColor: profile.accentColor ?? null, registeredAt };
+      set({ user: updatedUser });
+      await secureStorage.setItem('user', JSON.stringify(updatedUser));
+    }
+  } catch { /* non-critical */ }
+
+  // Load exchange rates first so baseCurrency is set before
+  // expense/income totals are computed by subscribers
+  await useExchangeRateStore.getState().loadRates();
+
+  // Load remaining data for the new user's account.
+  await Promise.allSettled([
+    hydrateTransactions(),
+    useCategoryStore.getState().loadCategories(),
+    useWalletStore.getState().loadWallet(),
+    useBudgetStore.getState().loadBudgets(),
+  ]);
+
+  // Mark as authenticated only after all data is ready so the
+  // dashboard mounts with data already in the stores. Keep isLoading
+  // true through the entire flow so the login UI keeps showing the
+  // loader until navigation actually happens.
+  set({ isAuthenticated: user.isVerified, isLoading: false });
+}
+
+/** Resolves to the challenge when the account needs a code; the caller then asks for it. */
+export async function loginAction(
+  set: AuthStoreSet,
+  email: string,
+  password: string,
+): Promise<{ challengeToken: string } | void> {
   set({ isLoading: true, error: null });
   try {
     const response = await api.login(email, password);
-
-    const user: User = {
-      id: response.user.id,
-      email: response.user.email,
-      name: response.user.name,
-      currencyCode: (response.user.currencyCode || 'USD') as Currency,
-      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-      defaultAccountId: response.user.defaultAccountId,
-      isVerified: !!response.user.isVerified,
-      themeMode: (response.user.themeMode as User['themeMode']) ?? 'system',
-      accentColor: (response.user.accentColor as string | null) ?? null,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    };
-
-    await persistSession(user, response.accessToken, response.refreshToken);
-    // Only enable biometric for verified users — unverified users
-    // must reach the verify-email screen without a fingerprint prompt.
-    if (user.isVerified) {
-      await secureStorage.setItem('biometricEnabled', 'true');
+    if (response.twoFactorRequired) {
+      set({ isLoading: false });
+      return { challengeToken: response.challengeToken };
     }
-    // Fire-and-forget: sign-in must not wait on Credential Manager.
-    // Sits after the biometricEnabled write, same relative position as
-    // googleLoginAction()/verifyEmailAction() — kept consistent across all
-    // three sign-in sites so the "when does this fire" answer doesn't
-    // depend on which one you're reading.
-    void registerRestoreCredential(user.id);
-
-    set({
-      user,
-      accessToken: response.accessToken,
-      refreshToken: response.refreshToken,
-      hasSavedSession: false,
-    });
-
-    // Initialize account store with accounts from auth response
-    if (response.accounts) {
-      await useAccountStore.getState().initialize(
-        response.accounts,
-        response.user.defaultAccountId || '',
-        user.id,
-      );
-    }
-
-    // Fetch profile to get isAdmin flag
-    try {
-      const profile = await api.getProfile();
-      const registeredAt = profileRegisteredAt(profile);
-      if (profile.isAdmin || profile.aiResponseMode || profile.aiModel || profile.themeMode || profile.accentColor !== undefined || registeredAt) {
-        const updatedUser = { ...user, isAdmin: profile.isAdmin, aiResponseMode: profile.aiResponseMode || 'balanced', aiModel: profile.aiModel || 'balanced', themeMode: profile.themeMode ?? user.themeMode, accentColor: profile.accentColor ?? null, registeredAt };
-        set({ user: updatedUser });
-        await secureStorage.setItem('user', JSON.stringify(updatedUser));
-      }
-    } catch { /* non-critical */ }
-
-    // Load exchange rates first so baseCurrency is set before
-    // expense/income totals are computed by subscribers
-    await useExchangeRateStore.getState().loadRates();
-
-    // Load remaining data for the new user's account.
-    await Promise.allSettled([
-      hydrateTransactions(),
-      useCategoryStore.getState().loadCategories(),
-      useWalletStore.getState().loadWallet(),
-      useBudgetStore.getState().loadBudgets(),
-    ]);
-
-    // Mark as authenticated only after all data is ready so the
-    // dashboard mounts with data already in the stores. Keep isLoading
-    // true through the entire flow so the login UI keeps showing the
-    // loader until navigation actually happens.
-    set({ isAuthenticated: user.isVerified, isLoading: false });
+    await completeSignIn(response, set);
   } catch (error) {
     // Network error — try offline login with cached session
     const isNetworkError = error instanceof TypeError
@@ -357,6 +370,22 @@ export async function loginAction(set: AuthStoreSet, email: string, password: st
       error: error instanceof Error ? error.message : 'Login failed',
       isLoading: false,
     });
+    throw error;
+  }
+}
+
+export async function loginTwoFactorAction(
+  set: AuthStoreSet,
+  challengeToken: string,
+  code: string,
+): Promise<{ recoveryCodeUsed: boolean; recoveryCodesLeft: number }> {
+  set({ isLoading: true, error: null });
+  try {
+    const response = await api.loginTwoFactor(challengeToken, code);
+    await completeSignIn(response, set);
+    return { recoveryCodeUsed: response.recoveryCodeUsed, recoveryCodesLeft: response.recoveryCodesLeft };
+  } catch (error) {
+    set({ isLoading: false });
     throw error;
   }
 }

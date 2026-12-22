@@ -3,7 +3,8 @@
 *Related: [restore-credentials](features/restore-credentials.md),
 [last-active-tracking](features/last-active-tracking.md),
 [public-api](features/public-api.md) (OAuth for third-party apps),
-[mcp-connector](features/mcp-connector.md) (dynamic client registration for AI assistants)*
+[mcp-connector](features/mcp-connector.md) (dynamic client registration for AI assistants),
+[two-factor-authentication](features/two-factor-authentication.md) (opt-in TOTP on password sign-in)*
 
 ## What this is
 The end-to-end authentication system spanning the NestJS API (`modules/auth/`) and the mobile app (`app/(auth)/`). Handles registration, email verification, login, Google sign-in, JWT lifecycle, password reset, email change, and account context injection.
@@ -24,6 +25,7 @@ The end-to-end authentication system spanning the NestJS API (`modules/auth/`) a
 Migration: `20260621000000_add_google_auth` (`User.googleId String? @unique`, `passwordHash` made nullable).
 
 ## Key concepts
+- **Second factor** — for an enrolled user a password yields a challenge, not tokens: [two-factor-authentication](features/two-factor-authentication.md).
 - **JWT pair** — access token (`JWT_EXPIRES_IN`, 7 days in prod) + refresh token; refresh is transparent to the user via `HttpClient`.
 - **Account context** — after auth, every account-scoped request carries an `X-Account-Id` header; `AccountContextGuard` resolves membership and injects `accountId` + `accountRole`.
 - **6-digit code flows** — password reset (`forgot-password` → `reset-password`), email verification, and email change all send a random 6-digit code by email, store only its bcrypt hash plus an expiry on the user row, and compare with `bcrypt.compare`. `forgotPassword` rate-limits *before* the user lookup and always returns the same message, so neither timing nor response reveals whether an email is registered.
@@ -56,4 +58,4 @@ Migration: `20260621000000_add_google_auth` (`User.googleId String? @unique`, `p
 - Guards: all non-public API routes use `JwtAuthGuard` then `AccountContextGuard`
 
 ## History
-ABA-282 (Google sign-in) · ABA-291 (web nonce) · ABA-389 (last-activity stamping moved into `JwtStrategy`) · ABA-464/465 ([restore credentials](features/restore-credentials.md)) · ABA-979 (sign out of all other devices).
+ABA-282 (Google sign-in) · ABA-291 (web nonce) · ABA-389 (last-activity stamping moved into `JwtStrategy`) · ABA-464/465 ([restore credentials](features/restore-credentials.md)) · ABA-979 (sign out of all other devices) · ABA-1004 ([two-factor sign-in](features/two-factor-authentication.md)).

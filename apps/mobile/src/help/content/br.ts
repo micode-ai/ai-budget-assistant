@@ -2388,6 +2388,8 @@ Configure a criptografia de ponta a ponta (E2EE) para proteger seus dados financ
 
 **Compartilhar estatísticas de uso.** Abaixo da criptografia, esta chave decide se o app registra quais telas você abre e se ações como adicionar uma despesa dão certo. Nunca registra valores, nomes nem o que você digita. As estatísticas ficam vinculadas à sua conta, mostram para nós quais recursos são usados e são guardadas por 90 dias. Ela vem ligada por padrão e vale só para este dispositivo; desligá-la também apaga o que ainda não foi enviado.
 
+**Autenticação em duas etapas.** Opcional. Em Configurações → Segurança toque em **Ativar**, digite sua senha, escaneie o QR code com um app autenticador (no celular você pode abri-lo direto ou copiar a chave) e digite o código de 6 dígitos. Você recebe 10 códigos de recuperação exibidos uma única vez: guarde-os. Cada um substitui uma vez o código do app. A partir daí, entrar com e-mail e senha também pede um código. Entrar com o Google não (o Google tem sua própria segunda etapa), nem abrir o app com a digital ou com uma sessão salva. Os bots do Telegram, WhatsApp e Slack e os apps conectados não mudam. Para desativar é preciso um código ou código de recuperação; depois seus outros dispositivos são desconectados, assim como após usar um código de recuperação. Se perder o celular e os códigos, fale com o suporte. Contas que usam só o Google não têm senha para proteger, então a opção não aparece. Uma versão antiga do app não consegue pedir o código: atualize-o primeiro. Ao ativar, seus outros dispositivos também são desconectados.
+
 ## Categorias
 
 Acesse em **Configurações → Dados de referência → Categorias**.

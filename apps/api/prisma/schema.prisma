@@ -147,6 +147,7 @@ enum FeedEventType {
 // ---- Models ----
 
 model User {
+  twoFactor                  UserTwoFactor?
   chatPinnedQuestions        ChatPinnedQuestion[]
   supportThread              SupportThread?
   scheduledChartDigests      ScheduledChartDigest[]
@@ -3712,4 +3713,21 @@ model TransactionComment {
 
   @@index([accountId, entityType, entityId, createdAt], map: "transaction_comments_thread_idx")
   @@map("transaction_comments")
+}
+
+/// Optional TOTP second factor. A table of its own, so nothing that spreads a User row can leak it.
+model UserTwoFactor {
+  userId             String    @id @map("user_id")
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// AES-256-GCM, key TOTP_ENC_KEY.
+  secretEnc          String    @map("secret_enc")
+  /// Null while enrolment waits for the first code.
+  enabledAt          DateTime? @map("enabled_at")
+  /// SHA-256 hex; a used code is removed.
+  recoveryCodeHashes String[]  @default([]) @map("recovery_code_hashes")
+  /// Last accepted TOTP time step (replay guard).
+  lastUsedStep       Int?      @map("last_used_step")
+  createdAt          DateTime  @default(now()) @map("created_at")
+
+  @@map("user_two_factor")
 }

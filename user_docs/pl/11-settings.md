@@ -164,6 +164,8 @@ Skonfiguruj szyfrowanie end-to-end (E2EE), aby chronic swoje dane finansowe. Zob
 
 **Udostępniaj statystyki użytkowania.** Pod szyfrowaniem ten przełącznik decyduje, czy aplikacja zapisuje, które ekrany otwierasz i czy działania takie jak dodanie wydatku się udają. Nigdy nie zapisuje kwot, nazw ani tego, co wpisujesz. Statystyki są powiązane z Twoim kontem, pokazują nam, z których funkcji się korzysta, i są przechowywane przez 90 dni. Przełącznik jest domyślnie włączony i dotyczy tylko tego urządzenia; wyłączenie usuwa też to, co nie zostało jeszcze wysłane.
 
+**Weryfikacja dwuetapowa.** Opcjonalna. W Ustawieniach → Bezpieczeństwo dotknij **Włącz**, wpisz hasło, zeskanuj kod QR aplikacją uwierzytelniającą (na telefonie możesz otworzyć ją od razu albo skopiować klucz), a potem wpisz 6-cyfrowy kod. Dostaniesz 10 kodów odzyskiwania pokazanych tylko raz – zapisz je. Każdy działa raz zamiast kodu z aplikacji. Od tej pory logowanie e-mailem i hasłem wymaga też kodu. Logowanie przez Google go nie wymaga (Google ma własny drugi krok), podobnie jak otwarcie aplikacji odciskiem palca lub z zapisaną sesją. Boty Telegram, WhatsApp i Slack oraz połączone aplikacje działają bez zmian. Do wyłączenia potrzebny jest kod lub kod odzyskiwania; pozostałe urządzenia zostaną wtedy wylogowane, tak samo jak po użyciu kodu odzyskiwania. Jeśli stracisz telefon i kody, napisz do pomocy. Konta logujące się tylko przez Google nie mają hasła do zabezpieczenia, więc ta opcja nie jest dostępna. Starsza wersja aplikacji nie zapyta o kod – najpierw ją zaktualizuj. Włączenie również wylogowuje pozostałe urządzenia.
+
 ## Kategorie
 
 Dostep przez **Ustawienia → Słowniki → Kategorie**.

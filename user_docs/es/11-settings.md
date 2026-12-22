@@ -164,6 +164,8 @@ Configura el cifrado de extremo a extremo (E2EE) para proteger tus datos financi
 
 **Compartir estadísticas de uso.** Debajo del cifrado, este interruptor decide si la app registra qué pantallas abres y si acciones como añadir un gasto se completan. Nunca registra importes, nombres ni nada de lo que escribes. Las estadísticas están vinculadas a tu cuenta, nos ayudan a ver qué funciones se usan y se conservan 90 días. Está activado por defecto y solo afecta a este dispositivo; al desactivarlo también se borra lo que aún no se haya enviado.
 
+**Autenticación en dos pasos.** Opcional. En Ajustes → Seguridad toca **Activar**, introduce tu contraseña, escanea el código QR con una app de autenticación (en el teléfono puedes abrirla directamente o copiar la clave) y escribe el código de 6 dígitos. Recibirás 10 códigos de recuperación que solo se muestran una vez: guárdalos. Cada uno sustituye una vez al código de la app. Desde entonces, entrar con correo y contraseña también pide un código. Entrar con Google no (Google tiene su propio segundo paso), ni abrir la app con huella o con una sesión guardada. Los bots de Telegram, WhatsApp y Slack y las apps conectadas no cambian. Para desactivarla necesitas un código o un código de recuperación; después se cierra la sesión en tus otros dispositivos, igual que tras usar un código de recuperación. Si pierdes el teléfono y los códigos, contacta con soporte. Las cuentas que solo usan Google no tienen contraseña que proteger, así que no se ofrece la opción. Una versión antigua de la app no puede pedir el código: actualízala antes. Al activarla también se cierra la sesión en tus otros dispositivos.
+
 ## Categorias
 
 Accede desde **Ajustes → Datos de referencia → Categorias**.

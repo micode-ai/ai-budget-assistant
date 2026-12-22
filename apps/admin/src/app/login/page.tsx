@@ -15,7 +15,9 @@ import {
 import { Shield } from "lucide-react";
 
 export default function LoginPage() {
-  const { login } = useAuth();
+  const { login, loginTwoFactor } = useAuth();
+  const [challengeToken, setChallengeToken] = useState<string | null>(null);
+  const [code, setCode] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -27,11 +29,28 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      await login(email, password);
+      if (challengeToken) {
+        await loginTwoFactor(challengeToken, code.trim());
+      } else {
+        setChallengeToken(await login(email, password));
+      }
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Invalid credentials"
-      );
+      const status = (err as { response?: { status?: number } }).response?.status;
+      if (challengeToken && status === 401) {
+        // Either a wrong code or an expired challenge: read which.
+        const body = await (err as { response: Response }).response.json().catch(() => null);
+        if (body?.code === "TWO_FACTOR_CHALLENGE_EXPIRED") {
+          setChallengeToken(null);
+          setCode("");
+          setError("Sign-in expired. Enter your password again.");
+        } else {
+          setError("Wrong code. Try the current one.");
+        }
+      } else if (status === 429) {
+        setError("Too many attempts. Try again later.");
+      } else {
+        setError(err instanceof Error ? err.message : "Invalid credentials");
+      }
     } finally {
       setLoading(false);
     }
@@ -49,6 +68,31 @@ export default function LoginPage() {
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
+            {challengeToken ? (
+              <div className="space-y-2">
+                <Label htmlFor="code">Authenticator or recovery code</Label>
+                <Input
+                  id="code"
+                  autoComplete="one-time-code"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value)}
+                  required
+                  autoFocus
+                />
+                <button
+                  type="button"
+                  className="text-sm underline text-muted-foreground"
+                  onClick={() => {
+                    setChallengeToken(null);
+                    setCode("");
+                    setError("");
+                  }}
+                >
+                  Back to password
+                </button>
+              </div>
+            ) : (
+              <>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -71,6 +115,8 @@ export default function LoginPage() {
                 required
               />
             </div>
+              </>
+            )}
             {error && (
               <p className="text-sm text-destructive">{error}</p>
             )}

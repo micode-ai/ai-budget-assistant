@@ -16,6 +16,7 @@ import { useAccountStore } from '@/stores/accountStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { SheetDialog } from '@/components/SheetDialog';
 import { UsageStatisticsCard } from './UsageStatisticsCard';
+import { TwoFactorCard } from './TwoFactorCard';
 import { fontFamilies } from '@/theme/typography';
 
 /**
@@ -288,6 +289,8 @@ export function SecuritySettings() {
             </>
           )}
         </View>
+
+        <TwoFactorCard />
 
         <UsageStatisticsCard />
       </SettingsScreenKeyboardScroll>

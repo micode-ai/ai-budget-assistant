@@ -15,12 +15,15 @@ import { RegisterDto, LoginDto, ChangeEmailRequestDto, ChangeEmailConfirmDto, Go
 import { GoogleTokenVerifier } from './google-token-verifier';
 import { CacheService } from '../../common/cache/cache.service';
 import { tokenVersionMatches } from './token-version.util';
+import { TwoFactorService } from './two-factor.service';
 
 
 const AUTH_RATE_WINDOW_MS = 15 * 60 * 1000;
 /** Login attempts per e-mail and per client IP in the window (ABA-808). */
 export const LOGIN_ATTEMPTS_PER_EMAIL = 10;
 export const LOGIN_ATTEMPTS_PER_IP = 50;
+/** How long the password step stays good while the user fetches a code. */
+const TWO_FACTOR_CHALLENGE_TTL = '5m';
 @Injectable()
 export class AuthService {
   private readonly logger = new Logger(AuthService.name);
@@ -37,6 +40,7 @@ export class AuthService {
     private readonly referralsService: ReferralsService,
     private readonly googleVerifier: GoogleTokenVerifier,
     private readonly cache: CacheService,
+    private readonly twoFactor: TwoFactorService,
   ) {}
 
   /**
@@ -204,6 +208,16 @@ export class AuthService {
       throw new UnauthorizedException('Account is deactivated');
     }
 
+    // Second factor: the password alone gets a challenge, never a token. Google sign-in,
+    // refresh and restore credentials deliberately do not come through here.
+    if (await this.twoFactor.isEnabled(user.id)) {
+      const challengeToken = await this.jwtService.signAsync(
+        { sub: user.id, tv: user.tokenVersion },
+        { secret: this.challengeSecret(), expiresIn: TWO_FACTOR_CHALLENGE_TTL },
+      );
+      return { twoFactorRequired: true as const, challengeToken };
+    }
+
     // Update last active timestamp
     this.usersService.updateLastSync(user.id).catch(() => null);
 
@@ -230,6 +244,83 @@ export class AuthService {
       },
       accounts,
     };
+  }
+
+  /** The second step of `login` for an enrolled user. */
+  async completeTwoFactorLogin(challengeToken: string, code: string) {
+    let payload: { sub: string; tv?: number };
+    try {
+      payload = this.jwtService.verify(challengeToken, { secret: this.challengeSecret() });
+    } catch {
+      throw this.challengeExpired();
+    }
+
+    let user = await this.usersService.findById(payload.sub);
+    // A password reset since the first step bumped `tokenVersion`: the old password's challenge dies.
+    if (!user || !user.isActive || !tokenVersionMatches(payload, user)) {
+      throw this.challengeExpired();
+    }
+
+    let method: 'totp' | 'recovery';
+    try {
+      method = await this.twoFactor.consumeCode(user.id, code);
+    } catch (err) {
+      const body = err instanceof BadRequestException ? (err.getResponse() as { code?: string }) : null;
+      // Unauthenticated route: a wrong code is a failed sign-in.
+      if (body?.code === 'TWO_FACTOR_INVALID_CODE') throw new UnauthorizedException(body);
+      throw err;
+    }
+
+    // A spent recovery code may mean the phone is gone: end the other sessions.
+    if (method === 'recovery') user = await this.usersService.bumpTokenVersion(user.id);
+
+    this.usersService.updateLastSync(user.id).catch(() => null);
+
+    const { recoveryCodesLeft } = await this.twoFactor.status(user.id);
+    return {
+      ...(await this.buildAuthResponse(user)),
+      recoveryCodeUsed: method === 'recovery',
+      recoveryCodesLeft,
+    };
+  }
+
+  /**
+   * Turns 2FA on. Other sessions end: one opened with a stolen password would otherwise
+   * refresh forever without ever meeting the prompt.
+   */
+  async enableTwoFactor(userId: string, code: string) {
+    const user = await this.usersService.findById(userId);
+    if (!user || !user.isActive) {
+      throw new UnauthorizedException();
+    }
+    const { recoveryCodes } = await this.twoFactor.enable(user.id, code);
+    const updated = await this.usersService.bumpTokenVersion(user.id);
+    const tokens = await this.generateTokens(user.id, user.email, updated.tokenVersion);
+    return { recoveryCodes, ...tokens };
+  }
+
+  /** Turns 2FA off with a current or recovery code, ends every other session, keeps this one. */
+  async disableTwoFactor(userId: string, code: string) {
+    const user = await this.usersService.findById(userId);
+    if (!user || !user.isActive) {
+      throw new UnauthorizedException();
+    }
+    await this.twoFactor.consumeCode(user.id, code);
+    await this.twoFactor.remove(user.id);
+    const updated = await this.usersService.bumpTokenVersion(user.id);
+    return this.generateTokens(user.id, user.email, updated.tokenVersion);
+  }
+
+  /** Not `JWT_SECRET` itself, so a challenge can never pass as an access token. */
+  private challengeSecret(): string {
+    return `${this.configService.get<string>('JWT_SECRET')}:2fa-challenge`;
+  }
+
+  private challengeExpired() {
+    return new UnauthorizedException({
+      message: 'Sign-in expired, please enter your password again',
+      code: 'TWO_FACTOR_CHALLENGE_EXPIRED',
+    });
   }
 
   async googleLogin(dto: GoogleAuthDto) {
@@ -439,6 +530,8 @@ export class AuthService {
       passwordResetCode: null,
       passwordResetExpiresAt: null,
     });
+    // Wrong two-factor codes typed with the old password must not block the new one.
+    await this.twoFactor.clearCodeAttempts(user.id);
 
     return { message: 'Password reset successfully' };
   }

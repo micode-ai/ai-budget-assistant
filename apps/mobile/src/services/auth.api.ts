@@ -1,10 +1,18 @@
-import type { Account } from '@budget/shared-types';
+import type {
+  Account,
+  TwoFactorChallengeResponse,
+  TwoFactorStatusResponse,
+  TwoFactorSetupResponse,
+} from '@budget/shared-types';
 import { httpClient } from './http-client';
 import { getAcquisition } from './attribution';
 
 export const authApi = {
   login(email: string, password: string) {
-    return httpClient.request<{ accessToken: string; refreshToken: string; user: any; accounts: Account[] }>(
+    return httpClient.request<
+      | { twoFactorRequired?: undefined; accessToken: string; refreshToken: string; user: any; accounts: Account[] }
+      | TwoFactorChallengeResponse
+    >(
       '/auth/login',
       {
         method: 'POST',
@@ -12,6 +20,50 @@ export const authApi = {
         skipAuth: true,
       },
     );
+  },
+
+  loginTwoFactor(challengeToken: string, code: string) {
+    return httpClient.request<{
+      accessToken: string;
+      refreshToken: string;
+      user: any;
+      accounts: Account[];
+      recoveryCodeUsed: boolean;
+      recoveryCodesLeft: number;
+    }>('/auth/login/2fa', {
+      method: 'POST',
+      body: JSON.stringify({ challengeToken, code }),
+      skipAuth: true,
+    });
+  },
+
+  // The signed-in routes are per user, so no account header (and they work from sample data).
+  getTwoFactorStatus() {
+    return httpClient.request<TwoFactorStatusResponse>('/auth/2fa', { skipAccountScope: true });
+  },
+
+  setupTwoFactor(password: string) {
+    return httpClient.request<TwoFactorSetupResponse>('/auth/2fa/setup', {
+      method: 'POST',
+      body: JSON.stringify({ password }),
+      skipAccountScope: true,
+    });
+  },
+
+  enableTwoFactor(code: string) {
+    return httpClient.request<{ recoveryCodes: string[]; accessToken: string; refreshToken: string }>('/auth/2fa/enable', {
+      method: 'POST',
+      body: JSON.stringify({ code }),
+      skipAccountScope: true,
+    });
+  },
+
+  disableTwoFactor(code: string) {
+    return httpClient.request<{ accessToken: string; refreshToken: string }>('/auth/2fa/disable', {
+      method: 'POST',
+      body: JSON.stringify({ code }),
+      skipAccountScope: true,
+    });
   },
 
   register(email: string, password: string, name: string, currencyCode?: string, referralCode?: string, language?: string) {

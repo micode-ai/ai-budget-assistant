@@ -29,7 +29,9 @@ export interface AuthState {
   // Actions
   initialize: () => Promise<void>;
   register: (email: string, password: string, name: string, currencyCode?: string, referralCode?: string, language?: string) => Promise<void>;
-  login: (email: string, password: string) => Promise<void>;
+  /** Resolves to a challenge when the account needs a two-factor code. */
+  login: (email: string, password: string) => Promise<{ challengeToken: string } | void>;
+  loginTwoFactor: (challengeToken: string, code: string) => Promise<{ recoveryCodeUsed: boolean; recoveryCodesLeft: number }>;
   googleLogin: (idToken: string, language?: string) => Promise<void>;
   biometricLogin: () => Promise<void>;
   logout: () => Promise<void>;

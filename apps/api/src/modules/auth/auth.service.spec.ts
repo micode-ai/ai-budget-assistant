@@ -65,6 +65,15 @@ function makeService() {
 
   const cache = makeFakeCache();
 
+  const twoFactor: any = {
+    isEnabled: jest.fn().mockResolvedValue(false),
+    consumeCode: jest.fn(),
+    remove: jest.fn(),
+    status: jest.fn().mockResolvedValue({ recoveryCodesLeft: 9 }),
+    enable: jest.fn().mockResolvedValue({ recoveryCodes: ['x'] }),
+    clearCodeAttempts: jest.fn(),
+  };
+
   const service = new AuthService(
     usersService,
     accountsService,
@@ -76,9 +85,10 @@ function makeService() {
     referralsService,
     googleVerifier,
     cache as any,
+    twoFactor,
   );
 
-  return { service, usersService, accountsService, mailService, jwtService, googleVerifier, cache };
+  return { service, usersService, accountsService, mailService, jwtService, googleVerifier, cache, twoFactor };
 }
 
 describe('AuthService — forgotPassword', () => {
@@ -267,7 +277,7 @@ describe('AuthService — login', () => {
 
     expect(result.accessToken).toBe('');
     expect(result.refreshToken).toBe('');
-    expect(result.user.isVerified).toBe(false);
+    expect(result.user!.isVerified).toBe(false);
   });
 
   it('returns valid tokens for an active verified user', async () => {
@@ -457,8 +467,8 @@ describe('AuthService — auth responses carry paymentMethod/paymentHandle', () 
 
     const result = await service.login({ email: 'u@x.com', password: 'pw' });
 
-    expect(result.user.paymentMethod).toBe('revolut');
-    expect(result.user.paymentHandle).toBe('@myhandle');
+    expect(result.user!.paymentMethod).toBe('revolut');
+    expect(result.user!.paymentHandle).toBe('@myhandle');
   });
 
   it('login(): verified-path response includes the fields', async () => {
@@ -473,8 +483,8 @@ describe('AuthService — auth responses carry paymentMethod/paymentHandle', () 
 
     const result = await service.login({ email: 'u@x.com', password: 'pw' });
 
-    expect(result.user.paymentMethod).toBe('paypal');
-    expect(result.user.paymentHandle).toBe('user@paypal.com');
+    expect(result.user!.paymentMethod).toBe('paypal');
+    expect(result.user!.paymentHandle).toBe('user@paypal.com');
   });
 
   it('googleLogin(): response includes the fields', async () => {
@@ -688,5 +698,73 @@ describe('AuthService — logoutAll', () => {
     const closed = await service.logoutAll('u2').catch((e) => e);
     expect((closed as HttpException).getStatus()).toBe(429);
     expect(usersService.bumpTokenVersion).toHaveBeenCalledTimes(5);
+  });
+});
+
+describe('AuthService — two-factor sign-in', () => {
+  const user = {
+    id: 'u1',
+    email: 'a@b.pl',
+    name: 'A',
+    passwordHash: bcrypt.hashSync('Secret123', 4),
+    isVerified: true,
+    isActive: true,
+    tokenVersion: 2,
+  };
+
+  function enrolled() {
+    const ctx = makeService();
+    ctx.usersService.findByEmail.mockResolvedValue(user);
+    ctx.usersService.findById.mockResolvedValue(user);
+    ctx.usersService.bumpTokenVersion.mockResolvedValue({ ...user, tokenVersion: 3 });
+    ctx.twoFactor.isEnabled.mockResolvedValue(true);
+    ctx.jwtService.verify.mockReturnValue({ sub: 'u1', tv: 2 });
+    return ctx;
+  }
+
+  it('gives a challenge instead of tokens after the password', async () => {
+    const { service, jwtService } = enrolled();
+    const result: any = await service.login({ email: user.email, password: 'Secret123' });
+    expect(result).toEqual({ twoFactorRequired: true, challengeToken: 'jwt-token' });
+    expect(jwtService.signAsync).toHaveBeenCalledTimes(1);
+    expect(jwtService.signAsync.mock.calls[0][1].secret).toBe('secret:2fa-challenge');
+  });
+
+  it('issues tokens for a valid code without ending other sessions', async () => {
+    const { service, twoFactor, usersService } = enrolled();
+    twoFactor.consumeCode.mockResolvedValue('totp');
+    const result = await service.completeTwoFactorLogin('challenge', '123456');
+    expect(result.accessToken).toBe('jwt-token');
+    expect(usersService.bumpTokenVersion).not.toHaveBeenCalled();
+  });
+
+  it('bumps tokenVersion when a recovery code is used', async () => {
+    const { service, twoFactor, usersService, jwtService } = enrolled();
+    twoFactor.consumeCode.mockResolvedValue('recovery');
+    const result = await service.completeTwoFactorLogin('challenge', 'AAAA-BBBB-CCCC-DDDD');
+    expect(result.recoveryCodeUsed).toBe(true);
+    expect(usersService.bumpTokenVersion).toHaveBeenCalledWith('u1');
+    expect(jwtService.signAsync.mock.calls[0][0].tv).toBe(3);
+  });
+
+  it('rejects a challenge issued before a password reset', async () => {
+    const { service, jwtService, twoFactor } = enrolled();
+    jwtService.verify.mockReturnValue({ sub: 'u1', tv: 1 });
+    await expect(service.completeTwoFactorLogin('challenge', '123456')).rejects.toBeInstanceOf(UnauthorizedException);
+    expect(twoFactor.consumeCode).not.toHaveBeenCalled();
+  });
+
+  it('ends other sessions when 2FA is turned on', async () => {
+    const { service, jwtService } = enrolled();
+    const result = await service.enableTwoFactor('u1', '123456');
+    expect(result.recoveryCodes).toEqual(['x']);
+    expect(jwtService.signAsync.mock.calls[0][0].tv).toBe(3);
+  });
+
+  it('does not turn 2FA off when the code is wrong', async () => {
+    const { service, twoFactor } = enrolled();
+    twoFactor.consumeCode.mockRejectedValue(new BadRequestException('bad'));
+    await expect(service.disableTwoFactor('u1', '000000')).rejects.toBeInstanceOf(BadRequestException);
+    expect(twoFactor.remove).not.toHaveBeenCalled();
   });
 });
