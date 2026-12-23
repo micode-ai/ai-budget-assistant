@@ -36,7 +36,7 @@ Suma środkowych wartości wychodzi blisko 2000 zł, więc zostaje niewiele miej
 - Pokój we współdzielonym mieszkaniu albo mniejsze miasto. W największych miastach koszt samodzielnego wynajmu bywa tak wysoki, że ten scenariusz się nie zamyka.
 - Brak większych jednorazowych wydatków (dentysta, naprawa, nowy sprzęt) poza małym buforem.
 
-Jeśli którekolwiek z założeń jest u Ciebie inne, przesuwaj kwoty w tabeli. Najwięcej zmienia mieszkanie, bo to największa pozycja i najtrudniej ją obciąć w trakcie miesiąca. Artykuł jest ogólnym omówieniem i nie stanowi spersonalizowanej porady finansowej.
+Jeśli którekolwiek z założeń jest u Ciebie inne, przesuwaj kwoty w tabeli. Najwięcej zmienia mieszkanie, bo to największa pozycja i najtrudniej ją obciąć w trakcie miesiąca. Artykuł jest ogólnym omówieniem i nie stanowi spersonalizowanej porady finansowej. Studiujesz? Osobne przykłady dla akademika, pokoju i mieszkania z rodzicami rozpisaliśmy w artykule [budżet studenta: ile potrzeba na miesiąc](/blog/pl/budzet-studenta-na-miesiac/).
 
 ## Jak zaplanować jedzenie, żeby zmieścić się w 500–700 zł?
 

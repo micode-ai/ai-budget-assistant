@@ -368,7 +368,7 @@ PAIR_TO_HELP = {
     "family": "family-feed", "ai-budget": "ai-chat", "inflation": "personal-inflation-index",
     "expense-map": "expense-map", "split-bill": "receipt-split", "receipts": "voice-and-receipt",
     "auto-capture": "expenses-and-income", "school": "budgets",
-    "tax-refund": "savings-goals",
+    "tax-refund": "savings-goals", "student-budget": "budgets",
     **{f"import-{b}": "bank-import" for b in ("revolut", "mbank", "pko", "ing", "millennium", "pekao", "alior", "erste", "velobank", "bnp-paribas", "n26",
                                                "sparkasse", "volksbank", "dkb", "ing-de", "comdirect", "commerzbank")},
 }
@@ -378,7 +378,7 @@ PAIR_TO_HELP = {
 # A `pair` missing from every list gets no category chip and no pillar down-link, so add
 # new topics here.
 CLUSTERS = {
-    "budget": ["shared-budget", "envelope", "rule-503020", "categories", "family", "ai-budget", "school", "irregular-income"],
+    "budget": ["shared-budget", "envelope", "rule-503020", "categories", "family", "ai-budget", "school", "irregular-income", "student-budget"],
     "expenses": ["bank-import", "best-apps", "expense-map", "auto-capture", "receipts", "split-bill", "app-abandonment", "switch-apps", "excel-budget", "free-app",
                  "vs-monefy", "vs-wallet", "vs-ynab", "vs-moneymanager",
                  "import-revolut", "import-mbank", "import-pko", "import-ing", "import-millennium", "import-pekao", "import-alior", "import-erste", "import-velobank", "import-bnp-paribas", "import-n26",

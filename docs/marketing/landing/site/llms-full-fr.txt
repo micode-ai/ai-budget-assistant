@@ -548,7 +548,7 @@ URL: https://ai-budget.pl/blog/fr/budget-de-noel/
 
 Noël met rarement un budget par terre parce qu'il serait cher. Il le fait parce que tout arrive d'un coup en décembre et que l'argent qui lui était destiné n'a jamais eu de ligne à lui. Ce guide montre comment lui en créer une, sans « moyennes nationales » inventées et sans deviner.
 
-## De quoi se compose un budget de Noël
+## De quoi se compose un budget de Noël ?
 
 Presque toutes les dépenses des fêtes entrent dans six catégories. Le tableau est le squelette ; les chiffres, c'est à vous de les mettre.
 
@@ -615,24 +615,31 @@ Pour une vue d'ensemble sur l'art de mettre de l'argent de côté sans grands sa
 ## FAQ : budget de Noël
 
 **Combien coûte Noël ?**
-Cela dépend du nombre de personnes à qui vous offrez un cadeau, de la distance parcourue et du nombre d'invités, donc il n'y a pas de chiffre unique fiable. La réponse honnête est votre propre somme de six catégories : cadeaux, repas de fête, voyages, décorations, sorties et tenues, dons. Les montants du tableau de cet article ne sont qu'un exemple.
+
+Cela dépend du nombre de personnes à qui vous offrez un cadeau, de la distance parcourue et du nombre d'invités, donc il n'y a pas de chiffre unique fiable. La réponse honnête est votre propre somme de six catégories : cadeaux, repas de fête, voyages, décorations, sorties et tenues, dons. Les montants du tableau ne sont qu'un exemple.
 
 **Quand commencer à épargner pour Noël ?**
+
 Idéalement en octobre, ce qui vous laisse trois mensualités jusqu'en décembre. Plus vous commencez tôt, plus chacune est petite. Si nous sommes déjà en novembre, n'attendez pas un meilleur moment : commencez maintenant et divisez le total par deux mois.
 
 **Comment calculer combien mettre de côté chaque mois ?**
+
 Additionnez le coût prévu de toutes les catégories et divisez par le nombre de mois avant Noël. Pour un total de 1 200 € et trois mois, la mensualité est de 400 €. C'est un calcul illustratif ; utilisez vos propres chiffres.
 
 **Comment réduire le coût des cadeaux sans gêne ?**
+
 Fixez un montant par personne avant d'acheter et raccourcissez la liste, par exemple avec un tirage au sort dans les grandes familles. Une liste de cadeaux partagée évite les doublons, et les dépenses enregistrées montrent ce qu'il reste dans la catégorie.
 
 **L'application prédit-elle les prix de Noël ?**
+
 Non. Le bouclier anti-inflation montre la tendance de prix des produits que vous achetez, d'après vos propres tickets, et l'économie estimée est une estimation prudente. Il lui faut quelques tickets du même produit et il ne couvre que ce qui peut se stocker.
 
 **Puis-je préparer Noël avec mon conjoint ou ma famille ?**
+
 Oui. Sur un compte partagé, tout le monde voit et modifie les mêmes dépenses et la même liste de courses. À quelqu'un qui n'a pas l'application, vous pouvez envoyer un lien public vers la liste pour qu'il coche les achats.
 
 **Que faire si je dépasse mon budget de Noël ?**
+
 Repérez la catégorie qui a dépassé sa limite et décidez si vous déplacez de l'argent d'une autre ou si vous réduisez les dépenses restantes. Notez la cause pour partir l'an prochain d'un chiffre plus réaliste.
 
 ## Budget en deux devises : comment garder le contrôle

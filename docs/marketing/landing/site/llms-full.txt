@@ -2049,7 +2049,7 @@ URL: https://ai-budget.pl/blog/en/import-bank-statement/
 
 The number one reason budgets die is manual entry. Typing in every coffee and every grocery run for weeks is a chore nobody sustains, so the tracking lapses and the budget collapses. Importing a bank statement skips all of that: in a few minutes you can backfill months of real spending and start from a complete, accurate picture instead of a blank page. Here's exactly how to do it.
 
-## Why Importing Beats Manual Entry
+## Why Does Importing Beat Manual Entry?
 
 Manual entry has two fatal flaws. It's tedious, so you stop doing it, and it's incomplete, because the transactions you forget to log are usually the small impulse buys that matter most for spotting leaks. A budget built on patchy manual data is a budget built on guesses.
 
@@ -2103,19 +2103,19 @@ For what to do with all that imported data once it's in, [an expense tracker tha
 
 **Which file format do I need to import a bank statement?**
 
-Most budget apps accept CSV (a structured spreadsheet-style export) and PDF statements. CSV is the smoothest because the data is already organized into columns, so it imports cleanly and maps reliably. PDF works too and is sometimes the only format a bank offers. When your bank gives you a choice, pick CSV. You'll usually find both under an Export, Download, or Statements option in your online banking or app.
+Most budget apps accept CSV (a spreadsheet-style export) and PDF statements. Pick CSV when your bank offers it: the data is already in columns, so it imports cleanly. PDF works too and is sometimes the only option. Look under Export, Download, or Statements in your online banking or app.
 
 **Will importing create duplicate transactions?**
 
-Not with an importer that has duplicate detection. AI Budget Assistant fingerprints each transaction by its date, amount, and description, so if you re-import a file that overlaps a period you've already loaded, it recognizes and skips the rows you already have instead of adding them twice. This lets you re-import freely without carefully tracking which dates you've covered. Importing in clean monthly chunks is still good practice, but an accidental overlap won't double your totals.
+Not with duplicate detection. AI Budget Assistant fingerprints each transaction by date, amount, and description, so re-importing an overlapping file skips the rows you already have. You can re-import without tracking which dates you've covered. Clean monthly chunks are still good practice.
 
 **Can I import statements from any bank?**
 
-It depends on the app's supported formats, but coverage is usually broad. AI Budget Assistant directly supports Polish banks like mBank, PKO, and Revolut, plus Wise and PDF statements such as Erste and Alior, and can map other CSV layouts once you tell it which columns are which. For a less common bank, you map the date, amount, and description columns a single time and the app remembers that layout for future imports.
+It depends on the app's supported formats. AI Budget Assistant directly supports Polish banks like mBank, PKO, and Revolut, plus Wise and PDF statements such as Erste and Alior. For other CSV layouts, you map the date, amount, and description columns once, and the app remembers them.
 
 **Is it safe to import my bank statement?**
 
-Importing a statement file is simply uploading a record of transactions you already downloaded yourself, so it doesn't require your banking login or any connection to your bank. You stay in control of the file. With AI Budget Assistant your financial data is yours, and sensitive fields can be encrypted. The import only reads transaction details (date, amount, description) to build your budget, never your credentials.
+You upload a transaction file you downloaded yourself, so no banking login or bank connection is needed. You stay in control of the file. With AI Budget Assistant your data is yours, and sensitive fields can be encrypted. The import reads only transaction details (date, amount, description), never your credentials.
 
 ---
 
