@@ -215,6 +215,11 @@ help is written as task guides and its questions sit in headings, not in a bold 
 and in the landing's "From the blog" section, so correcting one means re-running
 `build_pillar_links.py` and the landing build.
 
+**A FAQ question needs a blank line under it (ABA-1014).** `to_html` promotes only a bold question
+that is a paragraph of its own to `<h3>`; with the answer on the very next line it stays plain bold
+text, while `extract_faq` still emits FAQPage JSON-LD, so the structured data does not reveal the
+problem. Keep each FAQ answer at 60 words or fewer.
+
 ## Measured results
 
 The ABA-435 check (2026-09-24, 28 days after vs 28 before): site 37→55 clicks, 3.09K→5.79K
@@ -443,7 +448,7 @@ stay inside the pillars; separate glossary pages would compete with them.
 
 ## History
 
-ABA-267 (the blog) · ABA-269 (landing at the apex) · ABA-280 (cross-site language preservation) ·
+[ABA-1014](https://github.com/micode-ai/ai-budget-assistant/issues/1057) (FAQ questions as headings, short answers on three articles) · ABA-267 (the blog) · ABA-269 (landing at the apex) · ABA-280 (cross-site language preservation) ·
 ABA-281 (internal linking, index schema) · ABA-320 (pricing driven from one JSON) · ABA-393/394/395
 (waves, index listing, orthography) · ABA-397 (`SoftwareApplication`) · ABA-435 (in-body links
 pointed at the Polish homepage for every language) · ABA-571/572 (diacritics, meta budgets) ·

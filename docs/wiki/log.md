@@ -582,6 +582,7 @@ Newest last within each section.
 - 2026-12-22 · [ABA-1005](https://github.com/micode-ai/ai-budget-assistant/issues/1048) — insurance policies are subscriptions with a `policyType`; payment date and contract renewal are separate fields. Pages: features/insurance-policies (new), features/subscription-manager, index.
 - 2026-12-22 · [ABA-1006](https://github.com/micode-ai/ai-budget-assistant/issues/1049) — bank loans store terms only, the device computes the schedule; `parseAmount` cuts grouped numbers. Page `features/bank-loans.md`.
 - 2026-12-22 · [ABA-1007](https://github.com/micode-ai/ai-budget-assistant/issues/1050) — the add-expense form keeps one device-only draft; a new form field must be added to the draft too. Page `features/expense-drafts`, `index`.
+- 2026-12-23 · [ABA-1014](https://github.com/micode-ai/ai-budget-assistant/issues/1057) — a blog FAQ question renders as H3 only with a blank line before its answer; FAQPage JSON-LD is emitted either way. Pages: features/marketing-site.
 
 ## Queries
 

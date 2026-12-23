@@ -59,18 +59,23 @@ Je hoeft er geen gewoonte voor te veranderen. De bon belandt sowieso al in je za
 ## FAQ
 
 **Is het veilig om bonnetjes te scannen in een app?**
+
 De foto van de bon wordt verwerkt om de winkel, datum, bedrag en regels te lezen, en het resultaat komt op je eigen account in de app terecht. Je hoeft niets met de hand in te vullen en je hoeft het papieren bonnetje niet langer te bewaren dan je zelf, voor de zekerheid, wilt.
 
 **Waarom kijkt de app naar losse producten in plaats van alleen het totaal?**
+
 Omdat het totaal alleen laat zien hoeveel je uitgaf, niet waaraan. Zonder losse regels kun je geen persoonlijke inflatie berekenen op basis van je echte aankopen, geen prijzen van hetzelfde product tussen winkels vergelijken, en niet checken of één regel op een bon duurder is dan gebruikelijk.
 
 **Wat gebeurt er als de bon onleesbaar of verfrommeld is?**
+
 Het scannen leest dan mogelijk niet alle regels correct, of soms helemaal geen. In dat geval corrigeer je de gegevens zelf op het scanscherm voordat je de uitgave opslaat. Met de hand bijgeschreven regels en sterk vervaagde thermodruk zijn de meest voorkomende gevallen die een correctie nodig hebben.
 
 **Voedt een handmatig ingevoerde uitgave, zonder scan, ook de prijshistorie?**
+
 Nee. Een handmatig ingevoerde uitgave heeft een bedrag, een categorie en een datum, maar geen regels, dus die draagt niets bij aan je persoonlijke inflatie of aan het vergelijken van prijzen tussen winkels. Alleen gescande bonnen met herkende regels voeden die functies.
 
 **Kan ik bonnetjes scannen zonder de app te openen?**
+
 Ja. Een bonfoto die je naar Telegram, WhatsApp of de bot op Slack stuurt, wordt door dezelfde herkenning gelezen en komt op dezelfde rekening terecht als een scan die je in de app zelf maakt.
 
 ---
