@@ -147,7 +147,9 @@ Una hipoteca, un préstamo de coche o personal tiene su propia pantalla, **Prés
 
 Verás lo pendiente, la parte amortizada, los intereses pagados, la próxima cuota, la fecha de fin y el cuadro completo. Introduce un **pago extra cada mes** para ver cuánto antes terminaría y cuántos intereses ahorrarías.
 
-El cuadro es una estimación para cuotas constantes pagadas a tiempo. Tras una amortización anticipada o un cambio de tipo, usa **Ajustar al saldo del banco**: introduce el saldo del banco y el resto se recalcula. Los préstamos necesitan conexión. Añadir uno no registra ningún gasto.
+**Si cambia tu tipo de interés**, abre el préstamo y en **Cambios de tipo** introduce el nuevo tipo y la fecha desde la que se aplica, elige si el banco mantiene el plazo o la cuota y toca **Ha cambiado el tipo**. Las cuotas hasta esa fecha no cambian; la primera posterior usa el nuevo tipo. Verás cómo han cambiado la cuota o la fecha final. El tipo del formulario es el inicial: si ya lo sustituiste por el nuevo, restaura antes el original.
+
+El cuadro es una estimación para cuotas constantes pagadas a tiempo. Tras una amortización anticipada, usa **Ajustar al saldo del banco**: introduce el saldo del banco y el resto se recalcula. Los préstamos necesitan conexión. Añadir uno no registra ningún gasto.
 
 ## Notificaciones push
 

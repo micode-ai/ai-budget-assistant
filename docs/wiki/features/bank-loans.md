@@ -10,7 +10,7 @@ Separate from informal debts (`isDebt` rows) and instalment plans.
 - `apps/api/src/modules/loans/` — CRUD and payment matching
 - `apps/mobile/src/features/loans/amortization.ts` — all the maths
 - `apps/mobile/app/loans/`, `apps/mobile/src/components/loans/`, `apps/mobile/src/stores/loanStore.ts`
-- Contract: `docs/contracts/loan-and-mortgage-schedule.md`
+- Contracts: `docs/contracts/loan-and-mortgage-schedule.md`, `docs/contracts/loan-interest-rate-change-history.md`
 
 ## Key concepts
 **Only the terms are stored.** The device computes the schedule, so there is no API twin of the maths.
@@ -18,11 +18,21 @@ Separate from informal debts (`isDebt` rows) and instalment plans.
 **True-up.** The schedule is an estimate. `balanceOverride` + `balanceAsOf` keep the history and
 re-amortise the bank's balance over the remaining term; past the term it is one instalment after that date.
 
+**Rate changes** are a JSON list on the loan (`rateChanges`), not a table: only the device reads inside
+it. The schedule is walked month by month; a change applies from the first instalment dated after it
+(no daily proration) and keeps either the term or the instalment. Changes before a true-up shape the
+history, later ones apply to the bank's balance.
+
 **Payment matching is server-side** because SQLite is empty on web: expenses in the loan's currency whose
 merchant or description contains `matchText`. A match only ticks a row, it never changes the balance.
 
 ## Invariants
 - `balanceOverride` and `balanceAsOf` are set and cleared together.
+- `annualRate` is the rate the loan STARTED with, not the current one; the current rate is that of the
+  coming schedule row. Anything new that needs a rate reads the row, or past instalments get rewritten.
+- A PATCH replaces the whole `rateChanges` list; omitting it keeps it, so an older app cannot erase it.
+- Keeping the instalment falls back to keeping the term when the instalment would not cover the
+  interest; otherwise the balance grows and the loan never ends.
 - A loan is shown in its own currency and never converted.
 - Loan amounts are read with `parseLoanNumber`, not `parseAmount`: the latter reads "250 000" as 250.
 - Matching filters on `merchant`/`description` through Prisma, so the private-expense middleware keeps
@@ -30,9 +40,12 @@ merchant or description contains `matchText`. A match only ticks a row, it never
 
 ## Known gaps
 - Online only, no SQLite cache.
-- One current rate: after a rate change, rows before the true-up date use the new rate too.
+- A rate overwritten in the edit form before rate changes existed stays as the starting rate until
+  the user restores it.
+- No reminder when a fixed-rate period ends.
 - An overpayment made with the same payment text can tick the neighbouring instalment.
 - Not in reminders, AI or bots, net worth, cash-flow forecast or per-account backup (the full export has it).
 
 ## History
 [ABA-1006](https://github.com/micode-ai/ai-budget-assistant/issues/1049) built it (idea `loan-and-mortgage-schedule`).
+[ABA-1015](https://github.com/micode-ai/ai-budget-assistant/issues/1058) added dated rate changes (idea `loan-interest-rate-change-history`).

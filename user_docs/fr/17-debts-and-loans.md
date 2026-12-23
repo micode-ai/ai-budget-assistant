@@ -147,7 +147,9 @@ Un crédit immobilier, auto ou à la consommation a son propre écran **Prêts e
 
 Vous voyez le reste à rembourser, la part remboursée, les intérêts payés, la prochaine échéance, la date de fin et le tableau complet. Saisissez un **versement en plus chaque mois** pour voir de combien le prêt se terminerait plus tôt et les intérêts économisés.
 
-Le tableau est une estimation pour des mensualités constantes payées à temps. Après un remboursement anticipé ou un changement de taux, utilisez **Ajuster au solde de la banque** : saisissez le capital restant et la suite est recalculée. Les prêts nécessitent une connexion. En ajouter un n’enregistre aucune dépense.
+**Si votre taux change**, ouvrez le prêt et, sous **Changements de taux**, saisissez le nouveau taux et la date à partir de laquelle il s’applique, indiquez si la banque garde la durée ou la mensualité, puis touchez **Le taux a changé**. Les échéances jusqu’à cette date ne changent pas ; la première après elle utilise le nouveau taux. Vous voyez comment la mensualité ou la date de fin ont changé. Le taux du formulaire est celui du début : si vous l’avez déjà remplacé par le nouveau, remettez d’abord l’ancien.
+
+Le tableau est une estimation pour des mensualités constantes payées à temps. Après un remboursement anticipé, utilisez **Ajuster au solde de la banque** : saisissez le capital restant et la suite est recalculée. Les prêts nécessitent une connexion. En ajouter un n’enregistre aucune dépense.
 
 ## Notifications push
 

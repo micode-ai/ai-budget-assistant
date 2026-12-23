@@ -1,8 +1,12 @@
+import { Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
+  IsArray,
   IsDateString,
   IsIn,
   IsInt,
   IsNumber,
+  IsObject,
   IsOptional,
   IsString,
   Matches,
@@ -10,6 +14,7 @@ import {
   MaxLength,
   Min,
   ValidateIf,
+  ValidateNested,
 } from 'class-validator';
 
 const RATE_TYPES = ['fixed', 'variable'] as const;
@@ -18,6 +23,22 @@ type RateType = (typeof RATE_TYPES)[number];
 /** A calendar day: rules out week dates and timestamps that the service would mis-read. */
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_AMOUNT = 999_999_999_999;
+const KEEP = ['term', 'instalment'] as const;
+const MAX_RATE_CHANGES = 100;
+
+export class LoanRateChangeDto {
+  @Matches(DAY)
+  @IsDateString({ strict: true })
+  date: string;
+
+  @IsNumber()
+  @Min(0)
+  @Max(100)
+  annualRate: number;
+
+  @IsIn(KEEP)
+  keep: (typeof KEEP)[number];
+}
 
 export class CreateLoanDto {
   @IsString()
@@ -56,6 +77,14 @@ export class CreateLoanDto {
   @IsOptional()
   @IsIn(RATE_TYPES)
   rateType?: RateType;
+
+  @ValidateIf((_, v) => v !== undefined)
+  @IsArray()
+  @ArrayMaxSize(MAX_RATE_CHANGES)
+  @IsObject({ each: true })
+  @ValidateNested({ each: true })
+  @Type(() => LoanRateChangeDto)
+  rateChanges?: LoanRateChangeDto[];
 
   @IsOptional()
   @IsString()
@@ -119,6 +148,14 @@ export class UpdateLoanDto {
   @ValidateIf((_, v) => v !== undefined)
   @IsIn(RATE_TYPES)
   rateType?: RateType;
+
+  @ValidateIf((_, v) => v !== undefined)
+  @IsArray()
+  @ArrayMaxSize(MAX_RATE_CHANGES)
+  @IsObject({ each: true })
+  @ValidateNested({ each: true })
+  @Type(() => LoanRateChangeDto)
+  rateChanges?: LoanRateChangeDto[];
 
   @IsOptional()
   @IsString()

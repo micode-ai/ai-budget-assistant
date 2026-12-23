@@ -2,12 +2,12 @@
  * Annuity amortisation for bank loans. Pure; the schedule is an estimate that assumes every
  * instalment is paid on time. Contract: docs/contracts/loan-and-mortgage-schedule.md.
  */
-import type { Loan, LoanPayment } from '@budget/shared-types';
+import type { Loan, LoanPayment, LoanRateChange } from '@budget/shared-types';
 
 export type LoanTerms = Pick<
   Loan,
   'principal' | 'annualRate' | 'termMonths' | 'startDate' | 'paymentDay' | 'balanceOverride' | 'balanceAsOf'
->;
+> & { rateChanges?: LoanRateChange[] }; // absent from an API older than rate changes
 
 export interface ScheduleRow {
   index: number; // 1-based
@@ -16,6 +16,7 @@ export interface ScheduleRow {
   interest: number;
   principal: number;
   balance: number; // after this instalment
+  annualRate: number;
 }
 
 export interface LoanStatus {
@@ -37,6 +38,8 @@ export interface OverpaymentEffect {
 const NO_EFFECT: OverpaymentEffect = { payoffDate: null, monthsSaved: 0, interestSaved: 0 };
 const MATCH_WINDOW_DAYS = 15;
 const MATCH_MIN_SHARE = 0.9;
+const MAX_INSTALMENTS = 600;
+const RESIDUE_SHARE = 0.05;
 
 const cents = (value: number) => Math.round(value * 100) / 100;
 
@@ -58,44 +61,103 @@ export function annuityPayment(balance: number, annualRate: number, months: numb
   return cents((balance * r) / (1 - Math.pow(1 + r, -months)));
 }
 
-/** Pays `balance` down with a fixed instalment, at most `months` rows; the last one takes the rest. */
-function amortise(balance: number, annualRate: number, instalment: number, months: number) {
-  const r = annualRate / 1200;
-  const rows: Omit<ScheduleRow, 'index' | 'date'>[] = [];
+type Amounts = Pick<ScheduleRow, 'payment' | 'interest' | 'principal' | 'balance'>;
+
+/** One month: interest, then the instalment's rest off the balance. A `last` row takes everything left. */
+function payOne(left: number, annualRate: number, instalment: number, last: boolean): Amounts {
+  const interest = cents(left * (annualRate / 1200));
+  const principal = last || left + interest <= instalment ? left : cents(instalment - interest);
+  return { payment: cents(principal + interest), interest, principal, balance: cents(left - principal) };
+}
+
+/** How many instalments of this size clear the balance. */
+function instalmentsToClear(balance: number, annualRate: number, instalment: number): number {
   let left = balance;
-  for (let i = 1; i <= months && left > 0; i++) {
-    const interest = cents(left * r);
-    const last = i === months || left + interest <= instalment;
-    const principal = last ? left : cents(instalment - interest);
-    left = cents(left - principal);
-    rows.push({ payment: cents(principal + interest), interest, principal, balance: left });
+  let count = 0;
+  // A few cents of rounding don't earn a month of their own: the last instalment takes them.
+  while (left > instalment * RESIDUE_SHARE && count < MAX_INSTALMENTS) {
+    left = payOne(left, annualRate, instalment, false).balance;
+    count++;
+  }
+  return count;
+}
+
+type ScheduleEvent = { date: string; change?: LoanRateChange; balance?: number };
+
+/**
+ * Month by month. A rate change or a true-up takes effect from the first instalment dated after it.
+ * A change keeps the term (new instalment) or the instalment (new end); a true-up re-amortises the
+ * bank's balance over what is left of the term, past it as one instalment.
+ */
+export function buildSchedule(loan: LoanTerms): ScheduleRow[] {
+  const { principal, termMonths, startDate, paymentDay, balanceOverride, balanceAsOf, rateChanges = [] } = loan;
+
+  const events: ScheduleEvent[] = rateChanges.map((change) => ({ date: change.date, change }));
+  if (balanceOverride != null && balanceAsOf != null) events.push({ date: balanceAsOf, balance: balanceOverride });
+  // A change dated the same day as the true-up goes first.
+  events.sort((a, b) => a.date.localeCompare(b.date) || (a.change ? -1 : 1));
+
+  const rows: ScheduleRow[] = [];
+  let rate = loan.annualRate;
+  let left = principal;
+  let end = termMonths; // the number of the last instalment
+  let instalment = annuityPayment(left, rate, end);
+  let charged = instalment; // the one actually paid last, or set by a true-up
+  let next = 0; // the first event not yet applied
+
+  for (let k = 1; (left > 0 && k <= end) || next < events.length; k++) {
+    const date = instalmentDate(startDate, paymentDay, k);
+    for (; next < events.length && events[next].date < date; next++) {
+      const { change, balance } = events[next];
+      if (change) rate = change.annualRate;
+      else left = balance!;
+      end = Math.max(end, k);
+      // Keeping the instalment only works while it still covers the interest.
+      if (change?.keep === 'instalment' && charged > cents(left * (rate / 1200))) {
+        instalment = charged;
+        end = Math.min(MAX_INSTALMENTS, k - 1 + instalmentsToClear(left, rate, instalment));
+        end = Math.max(end, k);
+      } else {
+        instalment = annuityPayment(left, rate, end - k + 1);
+      }
+      if (!change) charged = instalment;
+    }
+    if (left > 0 && k <= end) {
+      const row = payOne(left, rate, instalment, k === end);
+      left = row.balance;
+      charged = instalment;
+      rows.push({ index: k, date, ...row, annualRate: rate });
+    }
   }
   return rows;
 }
 
-export function buildSchedule(loan: LoanTerms): ScheduleRow[] {
-  const { principal, annualRate, termMonths, startDate, paymentDay, balanceOverride, balanceAsOf } = loan;
-  const dated = (rows: ReturnType<typeof amortise>, from: number): ScheduleRow[] =>
-    rows.map((row, i) => ({
-      ...row,
-      index: from + i + 1,
-      date: instalmentDate(startDate, paymentDay, from + i + 1),
-    }));
+export interface RateChangeEffect {
+  change: LoanRateChange;
+  /** The first instalment at the new rate, without the change and with it; null when none follows. */
+  before: number | null;
+  after: number | null;
+  payoffBefore: string | null;
+  payoffAfter: string | null;
+}
 
-  const original = dated(
-    amortise(principal, annualRate, annuityPayment(principal, annualRate, termMonths), termMonths),
-    0,
-  );
-  if (balanceOverride == null || balanceAsOf == null) return original;
-
-  // Trued up: keep the history, re-amortise the bank's balance over the remaining term.
-  const history = original.filter((row) => row.date <= balanceAsOf);
-  const left = Math.max(1, termMonths - history.length);
-  const rest = amortise(balanceOverride, annualRate, annuityPayment(balanceOverride, annualRate, left), left);
-  // Past the original term the bank's balance is still owed, so the next date follows `balanceAsOf`.
-  let from = history.length;
-  while (instalmentDate(startDate, paymentDay, from + 1) <= balanceAsOf) from++;
-  return [...history, ...dated(rest, from)];
+/** What each change did, given the ones before it. */
+export function rateChangeEffects(loan: LoanTerms): RateChangeEffect[] {
+  const changes = [...(loan.rateChanges ?? [])].sort((a, b) => a.date.localeCompare(b.date));
+  let without = buildSchedule({ ...loan, rateChanges: [] });
+  return changes.map((change, i) => {
+    const withIt = buildSchedule({ ...loan, rateChanges: changes.slice(0, i + 1) });
+    const at = withIt.findIndex((row) => row.date > change.date);
+    const effect = {
+      change,
+      before: without[at]?.payment ?? null,
+      after: withIt[at]?.payment ?? null,
+      payoffBefore: without[without.length - 1]?.date ?? null,
+      payoffAfter: withIt[withIt.length - 1]?.date ?? null,
+    };
+    without = withIt;
+    return effect;
+  });
 }
 
 export function loanStatus(loan: LoanTerms, today: string): LoanStatus {
@@ -120,19 +182,25 @@ export function loanStatus(loan: LoanTerms, today: string): LoanStatus {
   };
 }
 
-/** Paying `extra` on top of every coming instalment: the instalment stays, the term shortens. */
+/** Paying `extra` on top of every coming instalment: the scheduled amounts stay, the term shortens. */
 export function overpaymentEffect(loan: LoanTerms, extra: number, today: string): OverpaymentEffect {
-  const { remaining, next, monthsLeft, payoffDate } = loanStatus(loan, today);
+  const { remaining, next, payoffDate } = loanStatus(loan, today);
   if (!next || !(extra > 0)) return { ...NO_EFFECT, payoffDate };
 
-  const interestOf = (rows: ReturnType<typeof amortise>) => rows.reduce((sum, row) => sum + row.interest, 0);
-  const base = amortise(remaining, loan.annualRate, next.payment, monthsLeft);
-  const faster = amortise(remaining, loan.annualRate, next.payment + extra, monthsLeft);
+  const coming = buildSchedule(loan).filter((row) => row.index >= next.index);
+  const interestOf = (rows: Amounts[]) => rows.reduce((sum, row) => sum + row.interest, 0);
+  const faster: Amounts[] = [];
+  let left = remaining;
+  for (let i = 0; i < coming.length && left > 0; i++) {
+    const row = payOne(left, coming[i].annualRate, coming[i].payment + extra, i === coming.length - 1);
+    left = row.balance;
+    faster.push(row);
+  }
 
   return {
     payoffDate: instalmentDate(loan.startDate, loan.paymentDay, next.index - 1 + faster.length),
-    monthsSaved: base.length - faster.length,
-    interestSaved: cents(interestOf(base) - interestOf(faster)),
+    monthsSaved: coming.length - faster.length,
+    interestSaved: cents(interestOf(coming) - interestOf(faster)),
   };
 }
 

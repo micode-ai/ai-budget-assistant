@@ -3341,7 +3341,9 @@ Um financiamento imobiliário, de carro ou empréstimo pessoal tem uma tela pró
 
 Você vê quanto falta, a parte já paga, os juros pagos, a próxima parcela, a data de quitação e o cronograma completo. Informe um **pagamento extra por mês** para ver quanto antes terminaria e quanto de juros economizaria.
 
-O cronograma é uma estimativa para parcelas fixas pagas em dia. Depois de uma amortização ou mudança de taxa, use **Ajustar ao saldo do banco**: informe o saldo do banco e o restante é recalculado. Empréstimos precisam de internet. Adicionar um não registra nenhuma despesa.
+**Se sua taxa mudar**, abra o empréstimo e, em **Mudanças de taxa**, informe a nova taxa e a data a partir da qual ela vale, escolha se o banco mantém o prazo ou a parcela e toque em **A taxa mudou**. As parcelas até essa data continuam como estavam; a primeira depois dela usa a nova taxa. Você vê como mudou a parcela ou a data final. A taxa no formulário é a inicial: se você já a substituiu pela nova, restaure antes a original.
+
+O cronograma é uma estimativa para parcelas fixas pagas em dia. Depois de uma amortização, use **Ajustar ao saldo do banco**: informe o saldo do banco e o restante é recalculado. Empréstimos precisam de internet. Adicionar um não registra nenhuma despesa.
 
 ## Lembretes por notificação
 

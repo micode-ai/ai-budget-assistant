@@ -1,8 +1,8 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import type { Loan as LoanRow } from '@prisma/client';
-import type { Loan, LoanPayment } from '@budget/shared-types';
+import type { Loan as LoanRow, Prisma } from '@prisma/client';
+import type { Loan, LoanPayment, LoanRateChange } from '@budget/shared-types';
 import { PrismaService } from '../../database/prisma.service';
-import { CreateLoanDto, UpdateLoanDto } from './dto';
+import { CreateLoanDto, LoanRateChangeDto, UpdateLoanDto } from './dto';
 
 const day = (value: Date) => value.toISOString().slice(0, 10);
 const toDate = (value: string) => new Date(value.slice(0, 10));
@@ -23,6 +23,7 @@ export class LoansService {
     const balance = dto.balanceOverride ?? null;
     const asOf = dto.balanceAsOf ?? null;
     this.assertBalancePair(balance, asOf);
+    this.assertChangesAfterStart(dto.rateChanges ?? [], dto.startDate.slice(0, 10));
     const row = await this.prisma.loan.create({
       data: {
         accountId,
@@ -35,6 +36,7 @@ export class LoansService {
         paymentDay: dto.paymentDay,
         rateType: dto.rateType ?? 'fixed',
         matchText: dto.matchText?.trim() || null,
+        rateChanges: this.toRateChanges(dto.rateChanges ?? []),
         balanceOverride: balance,
         balanceAsOf: asOf ? toDate(asOf) : null,
       },
@@ -48,6 +50,10 @@ export class LoansService {
       dto.balanceOverride !== undefined ? dto.balanceOverride : existing.balanceOverride;
     const asOf = dto.balanceAsOf !== undefined ? dto.balanceAsOf : existing.balanceAsOf;
     this.assertBalancePair(balance, asOf);
+    this.assertChangesAfterStart(
+      dto.rateChanges ?? ((existing.rateChanges ?? []) as unknown as LoanRateChange[]),
+      dto.startDate ?? day(existing.startDate),
+    );
 
     const row = await this.prisma.loan.update({
       where: { id },
@@ -60,6 +66,7 @@ export class LoansService {
         startDate: dto.startDate ? toDate(dto.startDate) : undefined,
         paymentDay: dto.paymentDay,
         rateType: dto.rateType,
+        rateChanges: dto.rateChanges && this.toRateChanges(dto.rateChanges),
         matchText: dto.matchText === undefined ? undefined : dto.matchText?.trim() || null,
         balanceOverride: dto.balanceOverride,
         balanceAsOf:
@@ -84,6 +91,22 @@ export class LoansService {
     if ((balance == null) !== (asOf == null)) {
       throw new BadRequestException('balanceOverride and balanceAsOf must be set together');
     }
+  }
+
+  private assertChangesAfterStart(changes: { date: string }[], startDate: string): void {
+    if (changes.some((c) => c.date < startDate)) {
+      throw new BadRequestException('A rate change cannot be dated before the payout date');
+    }
+  }
+
+  /** Plain objects for the JSON column, ascending by date, one per date. */
+  private toRateChanges(changes: LoanRateChangeDto[]): Prisma.InputJsonObject[] {
+    if (new Set(changes.map((c) => c.date)).size !== changes.length) {
+      throw new BadRequestException('Only one rate change per date');
+    }
+    return [...changes]
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map(({ date, annualRate, keep }) => ({ date, annualRate, keep }));
   }
 
   /**
@@ -122,6 +145,8 @@ export class LoansService {
       startDate: day(row.startDate),
       paymentDay: row.paymentDay,
       rateType: row.rateType === 'variable' ? 'variable' : 'fixed',
+      // Written only by `toRateChanges`, from a validated DTO.
+      rateChanges: (row.rateChanges ?? []) as unknown as LoanRateChange[],
       matchText: row.matchText,
       balanceOverride: row.balanceOverride === null ? null : Number(row.balanceOverride),
       balanceAsOf: row.balanceAsOf ? day(row.balanceAsOf) : null,

@@ -10,11 +10,12 @@ import { Button } from '@/components/shared/Button';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { LoadGate } from '@/components/loans/LoadGate';
 import { OverpaymentCard } from '@/components/loans/OverpaymentCard';
+import { RateChangeCard } from '@/components/loans/RateChangeCard';
 import { ScheduleTable } from '@/components/loans/ScheduleTable';
 import { TrueUpCard } from '@/components/loans/TrueUpCard';
 import { createLoanStyles } from '@/components/loans/loanStyles';
 import { buildSchedule, loanStatus, matchedInstalments } from '@/features/loans/amortization';
-import { loanDate, loanDuration, loanMoney } from '@/features/loans/loanText';
+import { loanDate, loanDuration, loanMoney, loanRate } from '@/features/loans/loanText';
 import { useLoans } from '@/features/loans/useLoans';
 import { showAlert } from '@/utils/alert';
 import { toDateInputValue } from '@/utils/dateInput';
@@ -41,6 +42,8 @@ export default function LoanDetailScreen() {
   }
 
   const status = loanStatus(loan, today);
+  // The rate of the coming instalment; a change dated ahead does not count yet.
+  const currentRate = (status.next ?? rows[rows.length - 1])?.annualRate ?? loan.annualRate;
   const money = (amount: number) => loanMoney(amount, loan.currencyCode);
   const line = (label: string, value: string) => (
     <View style={styles.row}>
@@ -73,6 +76,7 @@ export default function LoanDetailScreen() {
             <View style={[styles.fill, { width: `${status.percentRepaid}%` }]} />
           </View>
           <Text style={styles.caption}>{t('loans.repaid', { percent: status.percentRepaid })}</Text>
+          {line(t('loans.currentRate'), `${loanRate(currentRate)}%`)}
           {line(t('loans.interestPaid'), money(status.interestPaid))}
           {status.next && line(t('loans.nextPayment'), `${money(status.next.payment)} · ${loanDate(status.next.date)}`)}
           {status.payoffDate && line(t('loans.payoffDate'), loanDate(status.payoffDate))}
@@ -82,6 +86,7 @@ export default function LoanDetailScreen() {
         </View>
 
         {status.next && <OverpaymentCard loan={loan} instalment={status.next.payment} today={today} />}
+        {(canEdit || !!loan.rateChanges?.length) && <RateChangeCard loan={loan} today={today} canEdit={canEdit} />}
         {canEdit && <TrueUpCard loan={loan} today={today} />}
         <ScheduleTable rows={rows} matched={matched} currencyCode={loan.currencyCode} today={today} />
 

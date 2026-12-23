@@ -3321,7 +3321,9 @@ Een hypotheek, autolening of persoonlijke lening heeft een eigen scherm **Lening
 
 Je ziet wat er openstaat, welk deel is afgelost, de betaalde rente, de volgende termijn, de einddatum en het hele schema. Vul **extra aflossen per maand** in om te zien hoeveel eerder de lening eindigt en hoeveel rente je bespaart.
 
-Het schema is een schatting voor gelijke (annuïtaire) termijnen die op tijd worden betaald. Gebruik na extra aflossen of een rentewijziging **Gelijktrekken met de bank**: vul het saldo van de bank in en de rest wordt herberekend. Leningen vereisen internet. Een lening toevoegen boekt geen uitgave.
+**Als je rente wijzigt**, open je de lening, vul je onder **Rentewijzigingen** de nieuwe rente in en de datum vanaf wanneer die geldt, kies je of de bank de looptijd of het termijnbedrag behoudt en tik je op **Rente gewijzigd**. Termijnen tot die datum blijven zoals ze waren; de eerste daarna gebruikt de nieuwe rente. Je ziet hoe het termijnbedrag of de einddatum is veranderd. De rente in het leningformulier is de beginrente: heb je die al door de nieuwe vervangen, zet dan eerst de oorspronkelijke terug.
+
+Het schema is een schatting voor gelijke (annuïtaire) termijnen die op tijd worden betaald. Gebruik na extra aflossen **Gelijktrekken met de bank**: vul het saldo van de bank in en de rest wordt herberekend. Leningen vereisen internet. Een lening toevoegen boekt geen uitgave.
 
 ## Pushherinneringen
 

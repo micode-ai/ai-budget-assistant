@@ -5,6 +5,8 @@ import { getIntlLocale } from '@/i18n';
 
 export const loanMoney = (amount: number, currencyCode: string) => formatCurrency(amount, currencyCode as any);
 
+export const loanRate = (rate: number) => rate.toLocaleString(getIntlLocale(), { maximumFractionDigits: 3 });
+
 export function loanDate(value: string): string {
   const date = fromDateInputValue(value, new Date(2000, 0, 1, 12));
   return date ? date.toLocaleDateString(getIntlLocale(), { day: 'numeric', month: 'short', year: 'numeric' }) : value;

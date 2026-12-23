@@ -147,7 +147,9 @@ Um crédito à habitação, automóvel ou pessoal tem o seu próprio ecrã **Emp
 
 Vê o que falta pagar, a parte amortizada, os juros pagos, a próxima prestação, a data de fim e o plano completo. Introduza um **pagamento extra por mês** para ver quanto mais cedo terminaria e quantos juros pouparia.
 
-O plano é uma estimativa para prestações constantes pagas a tempo. Após uma amortização antecipada ou mudança de taxa, use **Acertar com o saldo do banco**: introduza o saldo do banco e o resto é recalculado. Os empréstimos precisam de ligação à Internet. Adicionar um não regista qualquer despesa.
+**Se a sua taxa mudar**, abra o empréstimo e, em **Alterações de taxa**, indique a nova taxa e a data a partir da qual se aplica, escolha se o banco mantém o prazo ou a prestação e toque em **A taxa mudou**. As prestações até essa data mantêm-se; a primeira depois dela usa a nova taxa. Vê como mudou a prestação ou a data final. A taxa no formulário é a inicial: se já a substituiu pela nova, reponha primeiro a original.
+
+O plano é uma estimativa para prestações constantes pagas a tempo. Após uma amortização antecipada, use **Acertar com o saldo do banco**: introduza o saldo do banco e o resto é recalculado. Os empréstimos precisam de ligação à Internet. Adicionar um não regista qualquer despesa.
 
 ## Lembretes por notificação
 

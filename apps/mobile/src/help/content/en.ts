@@ -3340,7 +3340,9 @@ A mortgage, car loan or consumer loan from a bank has its own screen, **Loans an
 
 The loan shows what is left to repay, the share of principal repaid, interest paid so far, the next payment, the payoff date and the full schedule. Enter an **extra payment each month** to see how much earlier the loan would end and how much interest you would save.
 
-The schedule is an estimate for equal (annuity) instalments paid on time. After an overpayment or a rate change, use **Match the bank balance**: enter what your bank shows today and the rest of the schedule is recalculated. Loans need an internet connection. Adding a loan records no expense.
+**When your rate changes**, open the loan and, under **Rate changes**, enter the new rate and the date it applies from, choose whether your bank keeps the term or the instalment, and tap **Rate changed**. Instalments up to that date stay as they were; the first one after it uses the new rate. The loan shows how the instalment or the payoff date changed. The rate on the loan form is the one the loan started with: if you already overwrote it with the new one, set the original back first.
+
+The schedule is an estimate for equal (annuity) instalments paid on time. After an overpayment, use **Match the bank balance**: enter what your bank shows today and the rest of the schedule is recalculated. Loans need an internet connection. Adding a loan records no expense.
 
 ## Push Reminders
 

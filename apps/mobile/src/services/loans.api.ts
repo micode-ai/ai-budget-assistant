@@ -5,7 +5,7 @@ export type LoanInput = Pick<
   Loan,
   'name' | 'principal' | 'currencyCode' | 'annualRate' | 'termMonths' | 'startDate' | 'paymentDay' | 'rateType' | 'matchText'
 >;
-export type LoanPatch = Partial<LoanInput & Pick<Loan, 'balanceOverride' | 'balanceAsOf'>>;
+export type LoanPatch = Partial<LoanInput & Pick<Loan, 'balanceOverride' | 'balanceAsOf' | 'rateChanges'>>;
 
 export const loansApi = {
   getLoans() {

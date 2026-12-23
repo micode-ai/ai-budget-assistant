@@ -55,7 +55,9 @@ export function LoanForm({ loan }: { loan?: Loan }) {
             ? 'loans.errorTerm'
             : !(Number.isInteger(day) && day >= 1 && day <= 31)
               ? 'loans.errorDay'
-              : null;
+              : loan?.rateChanges?.some((c) => c.date < startDate)
+                ? 'loans.errorRateDate'
+                : null;
     if (invalid) {
       showAlert(t('common.error'), t(invalid));
       return;
@@ -105,6 +107,7 @@ export function LoanForm({ loan }: { loan?: Loan }) {
         <Text style={styles.label}>{t('loans.fieldCurrency')}</Text>
         <LoanChips options={CURRENCY_CODES} value={currencyCode} label={(c) => c} onChange={setCurrencyCode} />
         {field(t('loans.fieldRate'), rate, setRate, true)}
+        {!!loan?.rateChanges?.length && <Text style={styles.caption}>{t('loans.startRateHint')}</Text>}
         <LoanChips options={RATE_TYPES} value={rateType} label={(r) => t(`loans.rate.${r}`)} onChange={setRateType} />
         {field(t('loans.fieldTerm'), term, setTerm, true)}
 

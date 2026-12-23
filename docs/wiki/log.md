@@ -583,6 +583,7 @@ Newest last within each section.
 - 2026-12-22 · [ABA-1006](https://github.com/micode-ai/ai-budget-assistant/issues/1049) — bank loans store terms only, the device computes the schedule; `parseAmount` cuts grouped numbers. Page `features/bank-loans.md`.
 - 2026-12-22 · [ABA-1007](https://github.com/micode-ai/ai-budget-assistant/issues/1050) — the add-expense form keeps one device-only draft; a new form field must be added to the draft too. Page `features/expense-drafts`, `index`.
 - 2026-12-23 · [ABA-1014](https://github.com/micode-ai/ai-budget-assistant/issues/1057) — a blog FAQ question renders as H3 only with a blank line before its answer; FAQPage JSON-LD is emitted either way. Pages: features/marketing-site.
+- 2026-12-23 · [ABA-1015](https://github.com/micode-ai/ai-budget-assistant/issues/1058) — a loan keeps dated rate changes; `annualRate` is now the starting rate and the schedule is walked in segments. Page `features/bank-loans.md`.
 
 ## Queries
 
