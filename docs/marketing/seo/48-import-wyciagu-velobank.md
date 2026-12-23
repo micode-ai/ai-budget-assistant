@@ -52,6 +52,8 @@ Bez planu Pro PDF z VeloBanku się nie zaimportuje. Wtedy zostaje ręczne dodawa
 
 Nie znaleźliśmy oficjalnej informacji, czy historię sprzed przeniesienia rachunku z Citi da się pobrać w VeloBanku. Jeśli masz zapisane stare wyciągi PDF z Citibank Online z warstwą tekstową, zaimportujesz je tą samą drogą: **Rozpoznaj automatycznie (dowolny bank)** i odczyt przez AI. Jak działa ten odczyt i co dzieje się z danymi, wyjaśniamy w artykule [Co zrobić, gdy twojego banku nie ma na liście](/blog/pl/import-wyciagu-z-dowolnego-banku/).
 
+Masz też konto w BNP Paribas? Zobacz, [jak pobrać wyciąg z BNP Paribas](/blog/pl/import-wyciagu-bnp-paribas/).
+
 Ogólny przewodnik: [Jak zaimportować wyciąg bankowy i nadrobić miesiące w kilka minut](/blog/pl/jak-zaimportowac-wyciag-bankowy/). Aplikację wypróbujesz na [ai-budget.pl](https://ai-budget.pl).
 
 ## FAQ: Historia rachunku z VeloBanku

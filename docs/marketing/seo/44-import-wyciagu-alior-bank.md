@@ -53,6 +53,8 @@ Gdy układ wyciągu zmieni się lub aplikacja go nie rozpozna, może spróbować
 
 Każdy wiersz dostaje identyfikator z daty, kwoty i opisu, więc ponowny import tego samego wyciągu niczego nie dubluje. Aplikacja porównuje też datę, kwotę i walutę z istniejącymi transakcjami i odznacza powtórki. Dwa identyczne zakupy tego samego dnia zostają osobnymi transakcjami. Import cofniesz w historii importów w ciągu 30 dni.
 
+Masz też konto w BNP Paribas? Zobacz, [jak pobrać wyciąg z BNP Paribas](/blog/pl/import-wyciagu-bnp-paribas/).
+
 Ogólny przewodnik: [Jak zaimportować wyciąg bankowy i nadrobić miesiące w kilka minut](/blog/pl/jak-zaimportowac-wyciag-bankowy/). Aplikację wypróbujesz na [ai-budget.pl](https://ai-budget.pl).
 
 ## FAQ: Import wyciągu PDF z Alior Banku

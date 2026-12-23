@@ -180,3 +180,4 @@ Kontrola wydatków odpowiada na pytanie, ile i na co już wydałeś. Budżet to 
 - [Jak pobrać wyciąg z Alior Banku (PDF) i dodać go do budżetu](/blog/pl/import-wyciagu-alior-bank/)
 - [Wyciąg z Erste (ex-Santander): pobierz i dodaj do budżetu](/blog/pl/import-wyciagu-erste-bank/)
 - [Historia rachunku VeloBank (też ex-Citi): pobierz i importuj](/blog/pl/import-wyciagu-velobank/)
+- [Wyciąg z BNP Paribas: pobierz PDF lub XLS do budżetu](/blog/pl/import-wyciagu-bnp-paribas/)

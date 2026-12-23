@@ -52,7 +52,7 @@ Rozwiązaniem jest wykrywanie duplikatów. Solidna aplikacja rozpoznaje transakc
 
 ## Jak działa import w AI Budget Assistant
 
-AI Budget Assistant obsługuje import wyciągów z polskich banków, w tym mBank, PKO i Revolut, a także z Wise oraz wyciągi PDF z banków takich jak Erste czy Alior. Wgrywasz plik, a aplikacja rozpoznaje bank, mapuje kolumny i pokazuje podgląd z automatycznie podpowiedzianymi kategoriami, więc większość pracy jest już zrobiona, zanim cokolwiek zatwierdzisz.
+AI Budget Assistant obsługuje import wyciągów z polskich banków, w tym mBank, PKO i Revolut, a także z Wise oraz wyciągi PDF z banków takich jak Erste czy Alior. Wgrywasz plik, a aplikacja rozpoznaje bank, mapuje kolumny i pokazuje podgląd z automatycznie podpowiedzianymi kategoriami, więc większość pracy jest już zrobiona, zanim cokolwiek zatwierdzisz. Gdy bank nie ma własnego czytnika, plik rozpoznaje AI — przykład opisuje poradnik [Jak pobrać wyciąg z BNP Paribas](/blog/pl/import-wyciagu-bnp-paribas/).
 
 Pod spodem dzieje się więcej. Aplikacja paruje powiązane operacje walutowe, więc przewalutowania nie liczą się podwójnie, i wykrywa duplikaty, dzięki czemu ponowny import nakładającego się wyciągu nigdy nie zdubluje transakcji. Po imporcie reguły sklepów uczą się z twoich poprawek, więc każdy kolejny import wymaga jeszcze mniej porządkowania.
 
