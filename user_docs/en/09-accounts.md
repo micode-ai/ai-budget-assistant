@@ -154,9 +154,13 @@ The account owner has no override. Only you can edit, delete or unhide your priv
 
 1. Open Account Settings
 2. Scroll to the bottom and tap **Delete Account**
-3. Confirm the deletion
+3. Read the confirmation. Tap **Export first** if you want a copy of your data, or **Delete**
 
-> **Warning:** Deleting an account permanently removes all its data (expenses, income, budgets). This action cannot be undone.
+A deleted account disappears for everyone who had access to it, and connected apps lose access to it.
+
+### Getting a deleted account back
+
+The Owner can restore it for 30 days: open **Settings → Accounts**, find it under **Recently deleted** and tap **Restore**. Members get access again. Connected apps have to be added again. After 30 days the account can no longer be restored.
 
 ## Leaving an Account
 

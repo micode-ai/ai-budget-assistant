@@ -144,7 +144,7 @@ export class WishlistService {
     for await (const batch of paginateById<WishlistRow>(
       (cursor) =>
         this.prisma.wishlistItem.findMany({
-          where: { status: 'WAITING', remindAt: { lte: now } },
+          where: { status: 'WAITING', remindAt: { lte: now }, account: { deletedAt: null } },
           orderBy: { id: 'asc' },
           take: BATCH,
           ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),

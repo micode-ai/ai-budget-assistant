@@ -409,6 +409,8 @@ model Account {
   ownerId              String                @map("owner_id")
   icon                 String?
   isActive             Boolean               @default(true) @map("is_active")
+  /// Set when the owner deletes the account; restorable for 30 days (restore-deleted-account).
+  deletedAt            DateTime?             @map("deleted_at")
   encryptionEnabled    Boolean               @default(false) @map("encryption_enabled")
   encryptionTier       Int                   @default(0) @map("encryption_tier")
   keyRotationNeeded    Boolean               @default(false) @map("key_rotation_needed")

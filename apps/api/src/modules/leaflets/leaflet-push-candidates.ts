@@ -33,8 +33,8 @@ export function pushCandidatePages(prisma: PrismaService): AsyncGenerator<PushCa
  * not pushable at all (missing, or item prices encrypted — `encryptionTier >= 2`).
  */
 export async function pushableChains(prisma: PrismaService, accountId: string, now: Date): Promise<Set<string> | null> {
-  const account = await prisma.account.findUnique({ where: { id: accountId }, select: { encryptionTier: true } });
-  if (!account || account.encryptionTier >= 2) return null;
+  const account = await prisma.account.findUnique({ where: { id: accountId }, select: { encryptionTier: true, deletedAt: true } });
+  if (!account || account.deletedAt || account.encryptionTier >= 2) return null;
 
   const since = new Date(now.getTime() - PUSH_MERCHANT_WINDOW_DAYS * DAY_MS);
   const merchants = await prisma.expense.findMany({

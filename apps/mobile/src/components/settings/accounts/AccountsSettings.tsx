@@ -14,6 +14,8 @@ import type { AccountType, AccountRole, Account } from '@budget/shared-types';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
 import { useSettingsPane } from '../SettingsPaneContext';
 import { fontFamilies } from '@/theme/typography';
+import { confirmDeleteAccount } from './confirmDeleteAccount';
+import { RecentlyDeletedAccounts } from './RecentlyDeletedAccounts';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -175,24 +177,7 @@ export function AccountsSettings() {
   );
 
   const handleDelete = (id: string, name: string) => {
-    showAlert(
-      t('accounts.deleteConfirm'),
-      t('accounts.deleteConfirmMessage', { name }),
-      [
-        { text: t('common.cancel'), style: 'cancel' },
-        {
-          text: t('common.delete'),
-          style: 'destructive',
-          onPress: async () => {
-            try {
-              await deleteAccount(id);
-            } catch (e) {
-              showAlert(t('errors.error'), e instanceof Error ? e.message : t('errors.unknown'));
-            }
-          },
-        },
-      ],
-    );
+    confirmDeleteAccount(t, name, () => deleteAccount(id));
   };
 
   return (
@@ -227,6 +212,8 @@ export function AccountsSettings() {
           ))}
         </>
       )}
+
+      <RecentlyDeletedAccounts />
 
       {/* Footer buttons */}
       <View style={styles.footerButtons}>

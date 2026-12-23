@@ -25,7 +25,7 @@ export class PolicyRenewalCron {
     const pages = paginateById(
       (cursor) =>
         this.prisma.userSubscription.findMany({
-          where: { isActive: true, policyType: { not: null } },
+          where: { isActive: true, policyType: { not: null }, account: { deletedAt: null } },
           include: { account: { include: { members: { select: { userId: true } } } } },
           take: BATCH_SIZE,
           orderBy: { id: 'asc' },

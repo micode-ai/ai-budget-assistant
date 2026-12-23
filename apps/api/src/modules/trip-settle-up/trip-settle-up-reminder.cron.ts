@@ -33,7 +33,7 @@ export class TripSettleUpReminderCron {
     today.setUTCHours(0, 0, 0, 0);
 
     const endedTrips = await this.prisma.account.findMany({
-      where: { type: 'trip', tripStatus: 'active', tripEndDate: { lt: today } },
+      where: { type: 'trip', tripStatus: 'active', tripEndDate: { lt: today }, deletedAt: null },
       select: { id: true, name: true },
     });
 

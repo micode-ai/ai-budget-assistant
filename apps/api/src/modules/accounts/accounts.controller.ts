@@ -49,6 +49,18 @@ export class AccountsController {
     return this.accountsService.findAllForUser(req.user.id);
   }
 
+  // Declared before `:id`, which would otherwise capture it.
+  @Get('deleted')
+  async findDeleted(@Req() req: AuthenticatedRequest) {
+    return this.accountsService.findDeletedForUser(req.user.id);
+  }
+
+  @Post(':id/restore')
+  @UseGuards(AccountLimitGuard)
+  async restore(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    return this.accountsService.restore(id, req.user.id);
+  }
+
   @Get(':id')
   async findOne(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.accountsService.findOne(id, req.user.id);

@@ -48,6 +48,7 @@ function fetchRecurringPage(prisma: PrismaService, cursor: string | undefined) {
       isDeleted: false,
       recurringId: { not: null },
       recurringPeriod: { not: null },
+      account: { deletedAt: null },
     },
     select: {
       id: true,

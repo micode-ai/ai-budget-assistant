@@ -152,11 +152,15 @@ Le propriétaire du compte n’y a pas accès non plus. Vous seul pouvez modifie
 
 ## Supprimer un compte
 
-1. Ouvrez les Parametres du compte
-2. Faites defiler vers le bas et appuyez sur **Supprimer le compte**
-3. Confirmez la suppression
+1. Ouvrez les Paramètres du compte
+2. Faites défiler vers le bas et appuyez sur **Supprimer le compte**
+3. Lisez la confirmation. Appuyez sur **Exporter d’abord** pour garder une copie de vos données, ou sur **Supprimer**
 
-> **Attention :** La suppression d'un compte efface definitivement toutes ses donnees (depenses, revenus, budgets). Cette action est irreversible.
+Un compte supprimé disparaît pour toutes les personnes qui y avaient accès, et les applications connectées perdent l’accès à ce compte.
+
+### Récupérer un compte supprimé
+
+Le propriétaire peut le restaurer pendant 30 jours : ouvrez **Réglages → Comptes**, trouvez-le sous **Supprimés récemment** et appuyez sur **Restaurer**. Les membres retrouvent l’accès. Les applications connectées doivent être ajoutées à nouveau. Après 30 jours, le compte ne peut plus être restauré.
 
 ## Quitter un compte
 

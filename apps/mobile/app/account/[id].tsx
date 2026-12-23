@@ -5,6 +5,7 @@ import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useAccountStore } from '@/stores/accountStore';
+import { confirmDeleteAccount } from '@/components/settings/accounts/confirmDeleteAccount';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { AccountRole, AccountMember, AccountInvitation } from '@budget/shared-types';
@@ -111,25 +112,10 @@ export default function AccountDetailScreen() {
   };
 
   const handleDelete = () => {
-    showAlert(
-      t('accounts.deleteConfirm'),
-      t('accounts.deleteConfirmMessage', { name: account.name }),
-      [
-        { text: t('common.cancel'), style: 'cancel' },
-        {
-          text: t('common.delete'),
-          style: 'destructive',
-          onPress: async () => {
-            try {
-              await deleteAccount(id!);
-              router.back();
-            } catch (e) {
-              showAlert(t('errors.error'), e instanceof Error ? e.message : t('errors.unknown'));
-            }
-          },
-        },
-      ],
-    );
+    confirmDeleteAccount(t, account.name, async () => {
+      await deleteAccount(id!);
+      router.back();
+    });
   };
 
   const handleLeave = () => {

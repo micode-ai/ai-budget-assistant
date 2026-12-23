@@ -1,4 +1,10 @@
-import type { Account, AccountMember, AccountInvitation, AccountTransfer } from '@budget/shared-types';
+import type {
+  Account,
+  AccountMember,
+  AccountInvitation,
+  AccountTransfer,
+  DeletedAccountSummary,
+} from '@budget/shared-types';
 import type {
   CreateAccountDto,
   UpdateAccountDto,
@@ -51,6 +57,14 @@ export const accountsApi = {
 
   deleteAccount(id: string) {
     return httpClient.request<void>(`/accounts/${id}`, { method: 'DELETE' });
+  },
+
+  getDeletedAccounts() {
+    return httpClient.request<DeletedAccountSummary[]>('/accounts/deleted');
+  },
+
+  restoreAccount(id: string) {
+    return httpClient.request<Account>(`/accounts/${id}/restore`, { method: 'POST' });
   },
 
   getMembers(accountId: string) {

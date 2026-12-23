@@ -32,7 +32,7 @@ export class ShoppingReminderCron {
   async handleShoppingReminders() {
     const since = new Date(Date.now() - 60 * 86_400_000);
     const accounts = await this.prisma.account.findMany({
-      where: { expenses: { some: { isDeleted: false, date: { gte: since }, items: { some: { canonicalName: { not: null }, isDeleted: false } } } } },
+      where: { deletedAt: null, expenses: { some: { isDeleted: false, date: { gte: since }, items: { some: { canonicalName: { not: null }, isDeleted: false } } } } },
       select: { id: true },
     });
 

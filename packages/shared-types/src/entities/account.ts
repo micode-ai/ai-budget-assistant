@@ -44,3 +44,16 @@ export interface AccountInvitation {
   acceptedBy?: string;
   createdAt: Date;
 }
+
+/** A deleted account its owner can still restore (`GET /accounts/deleted`). */
+export interface DeletedAccountSummary {
+  id: string;
+  name: string;
+  type: AccountType;
+  icon?: string | null;
+  currencyCode: Currency;
+  deletedAt: string;
+  restorableUntil: string;
+  /** Rounded up, at least 1. */
+  daysLeft: number;
+}

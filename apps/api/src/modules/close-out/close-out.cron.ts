@@ -53,17 +53,16 @@ export class CloseOutCron {
 
     for await (const users of pages) {
       const accountIds = [...new Set(users.map((u) => u.defaultAccountId).filter((id): id is string => !!id))];
-      const anchors = new Map(
-        (
-          await this.prisma.account.findMany({
-            where: { id: { in: accountIds } },
-            select: { id: true, monthAnchorDay: true },
-          })
-        ).map((a) => [a.id, a.monthAnchorDay ?? null]),
-      );
+      const accounts = await this.prisma.account.findMany({
+        where: { id: { in: accountIds } },
+        select: { id: true, monthAnchorDay: true, deletedAt: true },
+      });
+      const anchors = new Map(accounts.map((a) => [a.id, a.monthAnchorDay ?? null]));
+      // Another owner may have deleted an account this user still has as default.
+      const deleted = new Set(accounts.filter((a) => a.deletedAt).map((a) => a.id));
       for (const u of users) {
         const accountId = u.defaultAccountId;
-        if (!accountId) continue;
+        if (!accountId || deleted.has(accountId)) continue;
         try {
           const { start, daysLeft } = closeOutPeriod(now, anchors.get(accountId) ?? null);
           if (daysLeft !== CLOSE_OUT_PUSH_DAYS_LEFT) continue;

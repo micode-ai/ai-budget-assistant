@@ -61,6 +61,8 @@ interface AccountState {
   /** Marks or unmarks an expense category as a fixed cost for the current account (ABA-777). */
   setCategoryFixed: (categoryId: string, fixed: boolean) => Promise<void>;
   deleteAccount: (id: string) => Promise<void>;
+  /** Brings a deleted account back and reloads the list from the server. */
+  restoreAccount: (id: string) => Promise<void>;
 
   // Trip accounts
   createTripAccount: (
@@ -566,6 +568,11 @@ export const useAccountStore = create<AccountState>()((set, get) => ({
       });
       throw error;
     }
+  },
+
+  restoreAccount: async (id) => {
+    await api.restoreAccount(id);
+    await get().loadAccountsFromServer();
   },
 
   // Trip accounts

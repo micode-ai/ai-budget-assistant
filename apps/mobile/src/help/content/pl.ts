@@ -1897,11 +1897,15 @@ Właściciel konta też nie widzi szczegółów. Tylko Ty możesz edytować, usu
 
 ## Usuwanie konta
 
-1. Otworz Ustawienia konta
-2. Przewin na dol i dotknij **Usun konto**
-3. Potwierdz usuniecie
+1. Otwórz Ustawienia konta
+2. Przewiń na dół i dotknij **Usuń konto**
+3. Przeczytaj potwierdzenie. Dotknij **Najpierw eksportuj**, jeśli chcesz mieć kopię danych, albo **Usuń**
 
-> **Ostrzezenie:** Usuniecie konta trwale usuwa wszystkie jego dane (wydatki, przychody, budzety). Ta akcja nie moze byc cofnieta.
+Usunięte konto znika dla wszystkich, którzy mieli do niego dostęp, a połączone aplikacje tracą do niego dostęp.
+
+### Przywracanie usuniętego konta
+
+Właściciel może je przywrócić przez 30 dni: otwórz **Ustawienia → Konta**, znajdź je w sekcji **Ostatnio usunięte** i dotknij **Przywróć**. Członkowie odzyskują dostęp. Połączone aplikacje trzeba dodać ponownie. Po 30 dniach konta nie można już przywrócić.
 
 ## Opuszczanie konta
 

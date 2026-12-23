@@ -1897,11 +1897,15 @@ Auch der Kontoinhaber hat keinen Zugriff. Nur du kannst deine private Ausgabe be
 
 ## Konto loschen
 
-1. Offne die Kontoeinstellungen
-2. Scrolle nach unten und tippe auf **Konto loschen**
-3. Bestatige die Loschung
+1. Öffne die Kontoeinstellungen
+2. Scrolle nach unten und tippe auf **Konto löschen**
+3. Lies die Bestätigung. Tippe auf **Erst exportieren**, wenn du eine Kopie deiner Daten möchtest, oder auf **Löschen**
 
-> **Warnung:** Das Loschen eines Kontos entfernt dauerhaft alle seine Daten (Ausgaben, Einkommen, Budgets). Diese Aktion kann nicht ruckgangig gemacht werden.
+Ein gelöschtes Konto verschwindet für alle, die Zugriff hatten, und verbundene Apps verlieren den Zugriff darauf.
+
+### Ein gelöschtes Konto zurückholen
+
+Der Eigentümer kann es 30 Tage lang wiederherstellen: Öffne **Einstellungen → Konten**, suche es unter **Kürzlich gelöscht** und tippe auf **Wiederherstellen**. Die Mitglieder erhalten wieder Zugriff. Verbundene Apps müssen neu hinzugefügt werden. Nach 30 Tagen kann das Konto nicht mehr wiederhergestellt werden.
 
 ## Konto verlassen
 

@@ -28,6 +28,7 @@ export class VehicleRenewalCron {
         this.prisma.vehicle.findMany({
           where: {
             isDeleted: false,
+            account: { deletedAt: null },
             OR: [
               { nextInsuranceDate: { not: null } },
               { nextInspectionDate: { not: null } },

@@ -18,7 +18,7 @@ describe('TripSettleUpReminderCron', () => {
     await cron.handleTripEndings();
 
     expect(prisma.account.findMany).toHaveBeenCalledWith({
-      where: { type: 'trip', tripStatus: 'active', tripEndDate: { lt: expect.any(Date) } },
+      where: { type: 'trip', tripStatus: 'active', tripEndDate: { lt: expect.any(Date) }, deletedAt: null },
       select: { id: true, name: true },
     });
     expect(prisma.account.update).toHaveBeenCalledWith({

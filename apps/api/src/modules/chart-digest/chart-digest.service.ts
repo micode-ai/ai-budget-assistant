@@ -89,6 +89,8 @@ export class ChartDigestService {
           !!link?.isActive && !!link.lastInboundAt && now.getTime() - link.lastInboundAt.getTime() <= WHATSAPP_WINDOW_MS;
         if (!open) return 'window_closed';
       }
+      const account = await this.prisma.account.findUnique({ where: { id: row.accountId }, select: { deletedAt: true } });
+      if (account?.deletedAt) return 'refused';
       const user = await this.prisma.user.findUnique({ where: { id: row.userId }, select: { language: true } });
       const lang = user?.language ?? 'en';
       const outcome = await this.charts.getChart(row.userId, row.accountId, {

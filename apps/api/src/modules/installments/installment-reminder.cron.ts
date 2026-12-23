@@ -34,7 +34,7 @@ export class InstallmentReminderCron {
     const pages = paginateById(
       (cursor) =>
         this.prisma.installmentPayment.findMany({
-          where: { status: 'pending', dueDate, plan: { status: 'active' } },
+          where: { status: 'pending', dueDate, plan: { status: 'active', account: { deletedAt: null } } },
           select: {
             id: true,
             amount: true,

@@ -1914,10 +1914,14 @@ O dono da conta também não consegue ver. Só você pode editar, excluir ou rev
 ## Excluindo uma conta
 
 1. Abra as Configurações da conta
-2. Role até o final e toque em **Excluir conta**
-3. Confirme a exclusão
+2. Role até o fim e toque em **Excluir conta**
+3. Leia a confirmação. Toque em **Exportar antes** se quiser uma cópia dos dados, ou em **Excluir**
 
-> **Atenção:** excluir uma conta remove permanentemente todos os dados dela (despesas, receitas, orçamentos). Essa ação não pode ser desfeita.
+Uma conta excluída desaparece para todas as pessoas que tinham acesso, e os apps conectados perdem o acesso a ela.
+
+### Como recuperar uma conta excluída
+
+O proprietário pode restaurá-la por 30 dias: abra **Configurações → Contas**, encontre-a em **Excluídas recentemente** e toque em **Restaurar**. Os membros voltam a ter acesso. Os apps conectados precisam ser adicionados novamente. Depois de 30 dias, a conta não pode mais ser restaurada.
 
 ## Saindo de uma conta
 

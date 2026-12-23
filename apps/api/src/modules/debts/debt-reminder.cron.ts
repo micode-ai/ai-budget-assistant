@@ -60,6 +60,7 @@ export class DebtReminderCron {
             isDebt: true,
             isDeleted: false,
             debtDueDate: { gte: rangeStart, lte: rangeEnd },
+            account: { deletedAt: null },
           },
           select: {
             id: true,
@@ -140,6 +141,7 @@ export class DebtReminderCron {
             isDebt: true,
             isDeleted: false,
             debtDueDate: { gte: rangeStart, lte: rangeEnd },
+            account: { deletedAt: null },
           },
           select: {
             id: true,

@@ -1899,9 +1899,13 @@ Ook de eigenaar van het account kan niet meekijken. Alleen jij kunt je privé-ui
 
 1. Open de Accountinstellingen
 2. Scrol naar onderen en tik op **Account verwijderen**
-3. Bevestig de verwijdering
+3. Lees de bevestiging. Tik op **Eerst exporteren** als je een kopie van je gegevens wilt, of op **Verwijderen**
 
-> **Waarschuwing:** Bij het verwijderen van een account worden alle bijbehorende gegevens (uitgaven, inkomsten, budgetten) permanent verwijderd. Deze actie kan niet ongedaan worden gemaakt.
+Een verwijderde rekening verdwijnt voor iedereen die er toegang toe had, en gekoppelde apps verliezen de toegang.
+
+### Een verwijderde rekening terughalen
+
+De eigenaar kan de rekening 30 dagen lang herstellen: open **Instellingen → Rekeningen**, zoek haar onder **Onlangs verwijderd** en tik op **Herstellen**. Leden krijgen weer toegang. Gekoppelde apps moeten opnieuw worden toegevoegd. Na 30 dagen kan de rekening niet meer worden hersteld.
 
 ## Een account verlaten
 

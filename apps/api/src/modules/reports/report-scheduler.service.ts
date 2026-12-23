@@ -135,6 +135,7 @@ export class ReportSchedulerService {
   private readonly userInclude = {
     subscription: true,
     accountMembers: {
+      where: { account: { deletedAt: null } },
       include: {
         account: { select: { id: true, name: true, currencyCode: true, encryptionTier: true, monthAnchorDay: true } },
       },

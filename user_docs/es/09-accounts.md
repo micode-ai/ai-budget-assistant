@@ -153,10 +153,14 @@ El propietario de la cuenta tampoco puede verlo. Solo tú puedes editar, elimina
 ## Eliminar una cuenta
 
 1. Abre los Ajustes de la cuenta
-2. Desplazate hasta el final y toca **Eliminar cuenta**
-3. Confirma la eliminacion
+2. Desplázate hasta el final y toca **Eliminar cuenta**
+3. Lee la confirmación. Toca **Exportar antes** si quieres una copia de tus datos, o **Eliminar**
 
-> **Advertencia:** Eliminar una cuenta borra permanentemente todos sus datos (gastos, ingresos, presupuestos). Esta accion no se puede deshacer.
+Una cuenta eliminada desaparece para todas las personas que tenían acceso, y las aplicaciones conectadas pierden el acceso a ella.
+
+### Recuperar una cuenta eliminada
+
+El propietario puede restaurarla durante 30 días: abre **Ajustes → Cuentas**, búscala en **Eliminadas recientemente** y toca **Restaurar**. Los miembros recuperan el acceso. Las aplicaciones conectadas hay que añadirlas de nuevo. Pasados 30 días, la cuenta ya no se puede restaurar.
 
 ## Abandonar una cuenta
 

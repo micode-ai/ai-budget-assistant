@@ -1,4 +1,5 @@
 import { Test } from '@nestjs/testing';
+import { ConflictException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { validate } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
 import { AccountsService } from './accounts.service';
@@ -14,8 +15,10 @@ const mockPrisma: any = {
     findFirst: jest.fn(),
     findUnique: jest.fn(),
     update: jest.fn(),
+    updateMany: jest.fn(),
   },
   accountMember: {
+    findMany: jest.fn(),
     create: jest.fn(),
     updateMany: jest.fn(),
     findUnique: jest.fn(),
@@ -163,7 +166,7 @@ describe('AccountsService', () => {
     it('soft-deletes the account and drops it from OAuth grants in the same transaction', async () => {
       mockPrisma.accountMember.findUnique.mockResolvedValue({ role: 'owner' });
       mockPrisma.user.findUnique.mockResolvedValue({ defaultAccountId: 'other' });
-      mockPrisma.account.update.mockResolvedValue({});
+      mockPrisma.account.updateMany.mockResolvedValue({ count: 1 });
       mockPrisma.oAuthGrantAccount.findMany.mockResolvedValue([{ grantId: 'g1' }]);
       mockPrisma.oAuthGrantAccount.deleteMany.mockResolvedValue({ count: 1 });
       mockPrisma.oAuthGrant.findMany.mockResolvedValue([{ id: 'g1' }]);
@@ -173,11 +176,80 @@ describe('AccountsService', () => {
       await service.remove('account-1', userId);
 
       expect(mockPrisma.$transaction).toHaveBeenCalledTimes(1);
-      expect(mockPrisma.account.update).toHaveBeenCalledWith({ where: { id: 'account-1' }, data: { isActive: false } });
+      expect(mockPrisma.account.updateMany).toHaveBeenCalledWith({
+        where: { id: 'account-1', deletedAt: null },
+        data: { isActive: false, deletedAt: expect.any(Date) },
+      });
       expect(mockPrisma.oAuthGrantAccount.deleteMany).toHaveBeenCalledWith({ where: { accountId: 'account-1' } });
       expect(mockPrisma.oAuthGrant.updateMany).toHaveBeenCalledWith(
         expect.objectContaining({ data: { revokedAt: expect.any(Date), revokedBy: 'user' } }),
       );
+    });
+  });
+
+  describe('recently deleted', () => {
+    const now = new Date('2026-12-23T12:00:00Z');
+    const cutoff = new Date('2026-11-23T12:00:00Z');
+
+    it('lists owned accounts inside the window with the days left', async () => {
+      mockPrisma.accountMember.findMany.mockResolvedValue([
+        {
+          account: {
+            id: 'acc-1', name: 'Home', type: 'shared', icon: null, currencyCode: 'EUR',
+            deletedAt: new Date('2026-12-22T12:00:00Z'),
+          },
+        },
+      ]);
+
+      const result = await service.findDeletedForUser(userId, now);
+
+      expect(mockPrisma.accountMember.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({ where: { userId, role: 'owner', account: { deletedAt: { gte: cutoff } } } }),
+      );
+      expect(result).toEqual([
+        expect.objectContaining({ id: 'acc-1', daysLeft: 29, restorableUntil: '2027-01-21T12:00:00.000Z' }),
+      ]);
+    });
+
+    it('restores an account inside the window', async () => {
+      mockPrisma.accountMember.findUnique.mockResolvedValue({ role: 'owner' });
+      mockPrisma.account.findFirst.mockResolvedValue({ type: 'shared', ownerId: userId });
+      mockPrisma.account.update.mockResolvedValue({ id: 'acc-1' });
+
+      await service.restore('acc-1', userId, now);
+
+      expect(mockPrisma.account.findFirst).toHaveBeenCalledWith(
+        expect.objectContaining({ where: { id: 'acc-1', deletedAt: { gte: cutoff } } }),
+      );
+      expect(mockPrisma.account.update).toHaveBeenCalledWith({
+        where: { id: 'acc-1' },
+        data: { isActive: true, deletedAt: null },
+      });
+    });
+
+    it('refuses an account that is not deleted or whose window is over', async () => {
+      mockPrisma.accountMember.findUnique.mockResolvedValue({ role: 'owner' });
+      mockPrisma.account.findFirst.mockResolvedValue(null);
+
+      await expect(service.restore('acc-1', userId, now)).rejects.toThrow(NotFoundException);
+      expect(mockPrisma.account.update).not.toHaveBeenCalled();
+    });
+
+    it('refuses a second live account of a one-per-owner type', async () => {
+      mockPrisma.accountMember.findUnique.mockResolvedValue({ role: 'owner' });
+      mockPrisma.account.findFirst
+        .mockResolvedValueOnce({ type: 'business', ownerId: userId })
+        .mockResolvedValueOnce({ id: 'other' });
+
+      await expect(service.restore('acc-1', userId, now)).rejects.toThrow(ConflictException);
+      expect(mockPrisma.account.update).not.toHaveBeenCalled();
+    });
+
+    it('is owner-only', async () => {
+      mockPrisma.accountMember.findUnique.mockResolvedValue({ role: 'editor' });
+
+      await expect(service.restore('acc-1', userId, now)).rejects.toThrow(ForbiddenException);
+      expect(mockPrisma.account.update).not.toHaveBeenCalled();
     });
   });
 

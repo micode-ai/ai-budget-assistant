@@ -56,7 +56,7 @@ export class SubscriptionRenewalCron {
     const pages = paginateById(
       (cursor) =>
         this.prisma.userSubscription.findMany({
-          where: { isActive: true, nextRenewalDate: { lte: today } },
+          where: { isActive: true, nextRenewalDate: { lte: today }, account: { deletedAt: null } },
           take: BATCH_SIZE,
           orderBy: { id: 'asc' },
           ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
@@ -164,6 +164,7 @@ export class SubscriptionRenewalCron {
           where: {
             isActive: true,
             nextRenewalDate: { gte: threeDaysFromNow, lte: threeDaysEnd },
+            account: { deletedAt: null },
           },
           include: {
             account: {

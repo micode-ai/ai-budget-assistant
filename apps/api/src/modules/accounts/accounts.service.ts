@@ -16,6 +16,10 @@ import { getDefaultCategories } from './default-categories';
 import { CreateAccountDto, UpdateAccountDto } from './dto';
 import { PrismaClient } from '@prisma/client';
 
+export const RESTORE_WINDOW_DAYS = 30;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const restoreCutoff = (now: Date) => new Date(now.getTime() - RESTORE_WINDOW_DAYS * DAY_MS);
+
 @Injectable()
 export class AccountsService {
   private readonly logger = new Logger(AccountsService.name);
@@ -110,7 +114,7 @@ export class AccountsService {
           OR: [
             { isActive: true },
             // Include archived trips even if isActive was set to false during archiving
-            { type: 'trip', tripStatus: 'archived' },
+            { type: 'trip', tripStatus: 'archived', deletedAt: null },
           ],
         },
       },
@@ -230,11 +234,69 @@ export class AccountsService {
     }
 
     await this.prisma.$transaction(async (tx) => {
-      await tx.account.update({ where: { id: accountId }, data: { isActive: false } });
+      // `deletedAt: null` keeps a repeated delete from restarting the restore window.
+      await tx.account.updateMany({
+        where: { id: accountId, deletedAt: null },
+        data: { isActive: false, deletedAt: new Date() },
+      });
       await dropAccountFromGrants(tx, accountId);
     });
 
     return { success: true };
+  }
+
+  /** Accounts the caller owns that can still be restored, newest deletion first. */
+  async findDeletedForUser(userId: string, now = new Date()) {
+    const memberships = await this.prisma.accountMember.findMany({
+      where: { userId, role: 'owner', account: { deletedAt: { gte: restoreCutoff(now) } } },
+      include: { account: true },
+      orderBy: { account: { deletedAt: 'desc' } },
+    });
+
+    return memberships.map(({ account }: (typeof memberships)[number]) => {
+      const deletedAt = account.deletedAt as Date;
+      const restorableUntil = new Date(deletedAt.getTime() + RESTORE_WINDOW_DAYS * DAY_MS);
+      return {
+        id: account.id,
+        name: account.name,
+        type: account.type,
+        icon: account.icon,
+        currencyCode: account.currencyCode,
+        deletedAt: deletedAt.toISOString(),
+        restorableUntil: restorableUntil.toISOString(),
+        daysLeft: Math.max(1, Math.ceil((restorableUntil.getTime() - now.getTime()) / DAY_MS)),
+      };
+    });
+  }
+
+  /** Undoes `remove`. Memberships were never touched; connected-app grants stay revoked. */
+  async restore(accountId: string, userId: string, now = new Date()) {
+    await this.validateAccess(accountId, userId, 'owner');
+
+    const account = await this.prisma.account.findFirst({
+      where: { id: accountId, deletedAt: { gte: restoreCutoff(now) } },
+      select: { type: true, ownerId: true },
+    });
+    if (!account) {
+      throw new NotFoundException('This account can no longer be restored');
+    }
+
+    // The same one-per-type rule `create` applies, against the account's owner.
+    if (account.type === 'personal' || account.type === 'business' || account.type === 'investment') {
+      const existing = await this.prisma.account.findFirst({
+        where: { ownerId: account.ownerId, type: account.type, isActive: true },
+      });
+      if (existing) {
+        throw new ConflictException(
+          `You already have a ${account.type} account. Only one ${account.type} account is allowed.`,
+        );
+      }
+    }
+
+    return this.prisma.account.update({
+      where: { id: accountId },
+      data: { isActive: true, deletedAt: null },
+    });
   }
 
   async validateAccess(
