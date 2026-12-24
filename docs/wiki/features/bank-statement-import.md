@@ -6,7 +6,7 @@
 ## What this is
 
 Importing transactions from bank exports — CSV and PDF statements from Polish banks, German banks
-Revolut, Ukrainian PrivatBank and Brazilian banks (`import-bank`), Wise CSVs (`import-wise`) — with preview, dedup, saved column mappings,
+Revolut, Ukrainian PrivatBank and monobank, and Brazilian banks (`import-bank`), Wise CSVs (`import-wise`) — with preview, dedup, saved column mappings,
 rollback, and a request-a-bank path for banks not yet supported.
 
 ## Entry points
@@ -48,6 +48,16 @@ currency is appended to the description (`… (19.18 USD)`), deterministically. 
 only from Privat24's own category column — the Polish merchant map is deliberately not used. The app
 lists it for the `ua` and `ru` UI languages (`importEntriesFor`). A legacy binary `.xls` (BIFF) is
 not readable and falls through to the AI path.
+
+**monobank ([ABA-1033](https://github.com/micode-ai/ai-budget-assistant/issues/1076)).** `monobank.parser.ts`,
+contract [monobank-statement-import](../../contracts/monobank-statement-import.md). CSV with Ukrainian or
+English headers; the card currency is part of the amount column's name, and the `i` in `Дата i час
+операції` is often Latin. MCC gives the category hint and the payment method (4829 transfer, ATM and
+counter cash blank). Jar movements arrive unticked (`savings_movement`); they are not turned into
+transfers, since a jar is not an account here. Commission is already inside the card amount and
+cashback accrues separately, so neither is read. Listed for `ua` and `ru`. **No real export has been
+tested** — the layout comes from public open-source projects; the English names and the jar wording
+are the least certain. A monobank XLS or PDF statement has no parser.
 
 **German banks ([ABA-843](https://github.com/micode-ai/ai-budget-assistant/issues/881)).** Sparkasse (CSV-CAMT V2/V8 and CSV-MT940, also BW-Bank), Volksbank /
 Raiffeisenbank (Atruvia; also Sparda West and GLS), DKB (the 2023 format and the legacy one), ING
@@ -113,6 +123,9 @@ descriptor — see [web-data-loading](web-data-loading.md).
 empty card-currency cell means UAH, but a non-empty value that is neither an ISO code nor a known
 symbol/word form drops the row (counted by the preview's not-imported total): a USD card read as UAH
 would be off by ~40×, silently.
+
+**The jar rule lists only forms that can mean a jar (ABA-1033).** `З банку` is "from the bank"; only
+`з банки`, `на банку` and the like untick a row.
 
 **Windows-1251 is chosen only on clear Cyrillic evidence (ABA-932).** After BOM and valid-UTF-8
 checks fail, `decodeCsvBuffer` decodes as 1251 only when the result has at least 3 runs of 5+

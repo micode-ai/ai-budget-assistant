@@ -46,11 +46,14 @@ describe('importEntriesFor', () => {
     expect(ids('en')).not.toContain('dkb');
   });
 
-  it('lists PrivatBank only for a Ukrainian or Russian UI', () => {
+  it('lists PrivatBank and monobank only for a Ukrainian or Russian UI', () => {
     const ids = (lang: string) => importEntriesFor(lang).map((e) => e.id);
     expect(ids('ua')).toContain('privatbank');
     expect(ids('ru')).toContain('privatbank');
+    expect(ids('ua')).toContain('monobank');
+    expect(ids('ru')).toContain('monobank');
     for (const lang of ['en', 'pl', 'de', 'be']) expect(ids(lang)).not.toContain('privatbank');
+    for (const lang of ['en', 'pl', 'de', 'be']) expect(ids(lang)).not.toContain('monobank');
   });
 
   it('lists the Brazilian banks first for br, and only there', () => {

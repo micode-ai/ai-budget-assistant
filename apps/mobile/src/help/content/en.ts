@@ -4249,10 +4249,10 @@ Want to recommend the app without the referral programme? Open **Settings → Sh
   {
     id: '27-bank-import',
     title: `Importing transactions from your bank`,
-    description: `Import transactions from a CSV, XLSX or PDF statement of your bank. Supports mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, Nubank, OFX, German banks (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26), and any other bank via the universal column mapper.`,
+    description: `Import transactions from a CSV, XLSX or PDF statement of your bank. Supports mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, monobank, PrivatBank, Nubank, OFX, German banks (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26), and any other bank via the universal column mapper.`,
     body: `# Importing transactions from your bank
 
-> Import transactions from a CSV, XLSX or PDF statement of your bank. Supports mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, Nubank, OFX, German banks (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26), and any other bank via the universal column mapper.
+> Import transactions from a CSV, XLSX or PDF statement of your bank. Supports mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, monobank, PrivatBank, Nubank, OFX, German banks (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26), and any other bank via the universal column mapper.
 
 ## Supported banks
 
@@ -4264,6 +4264,7 @@ Want to recommend the app without the referral programme? Open **Settings → Sh
 - **Wise** — CSV export (multi-currency, FX conversions detected automatically)
 - **German banks** — CSV export from Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. These rows appear in the list when the app is in German; **Detect automatically** recognises the files in any language. Pending (not yet booked) transactions are skipped, so they are not imported twice once booked
 - **PrivatBank** — the XLSX statement from Privat24. PrivatBank appears in the list when the app is in Ukrainian or Russian; **Detect automatically** recognises the file in any language. Amounts are imported in the card currency; a purchase in another currency keeps its original amount in the description. An old-style .xls file has to be re-saved as XLSX first
+- **monobank** — the CSV statement from the monobank app, with Ukrainian or English headers. It appears in the list when the app is in Ukrainian or Russian; **Detect automatically** recognises the file in any language. Amounts are imported in the card currency; a purchase in another currency keeps its original amount in the description. Categories are suggested from the merchant code (MCC). Money moved into or out of a jar is shown **unticked**. Cashback and commission columns do not create separate transactions
 - **Nubank** — CSV export of the account statement or of the credit card bill (both layouts). Instalments stay visible in the description (“Parcela 2/10”)
 - **OFX** — the OFX file offered by Itaú, Inter, Bradesco, Nubank and many other banks, for accounts and cards. A card bill payment in an account statement, and money moved into or out of savings, are shown **unticked** so the same spending isn't counted twice. Tick the bill payment if you don't import the card bill itself. The Brazilian rows are listed when the app is in Portuguese (Brazil); **Detect automatically** recognises the files in any language
 - **Other** — any bank, via the universal column mapper (CSV)

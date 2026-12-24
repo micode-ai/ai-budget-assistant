@@ -20,6 +20,7 @@ import { ComdirectParser } from './comdirect.parser';
 import { CommerzbankParser } from './commerzbank.parser';
 import { N26Parser } from './n26.parser';
 import { PrivatBankParser } from './privatbank.parser';
+import { MonobankParser } from './monobank.parser';
 import { NubankParser } from './nubank.parser';
 import { OfxParser } from './ofx.parser';
 
@@ -46,6 +47,8 @@ export const PARSERS: BankParser[] = [
   // (`Сума в валюті картки` + `Валюта картки`) that no Polish or German export
   // carries, so it sits after them without changing what they detect.
   new PrivatBankParser(),
+  // monobank (Ukraine): needs an MCC column and a currency in the amount column's name.
+  new MonobankParser(),
   // Brazil. Nubank's two CSV layouts; OFX is chosen by content before header
   // detection (see ImportBankService), which covers Itaú, Inter and others.
   new NubankParser(),

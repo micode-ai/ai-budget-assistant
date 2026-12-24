@@ -599,6 +599,7 @@ Newest last within each section.
 - 2026-12-24 · [ABA-1030](https://github.com/micode-ai/ai-budget-assistant/issues/1073) — Nubank CSV and a bank-agnostic OFX reader; OFX is routed by content, `skipReason` rows are unticked not dropped, and the Polish merchant map and FX pairing must stay off Brazilian/OFX rows. Page: bank-statement-import.
 - 2026-12-25 · [ABA-1031](https://github.com/micode-ai/ai-budget-assistant/issues/1074) — paid-by list filter, Analytics drill-through and chat argument; planned rows are in no method's figure — `features/payment-method.md`, `saved-transaction-views.md`, `chat-spending-questions.md`.
 - 2026-12-25 · [ABA-1032](https://github.com/micode-ai/ai-budget-assistant/issues/1075) — income documents, readable by the income author only; backup restore with overwrite was rewriting `Income.userId`. New page income-documents; data-export, expense-documents updated
+- 2026-12-25 · [ABA-1033](https://github.com/micode-ai/ai-budget-assistant/issues/1076) — monobank CSV parser written from public layouts (no real export seen): the card currency sits in the column name, jar rows arrive unticked. Page: features/bank-statement-import.
 
 ## Queries
 
