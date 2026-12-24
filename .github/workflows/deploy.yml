@@ -19,8 +19,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # A red lint, typecheck or unit test stops the deploy.
+  quality:
+    name: Quality
+    uses: ./.github/workflows/api-quality.yml
+
   deploy:
     name: Deploy to Hetzner VPS
+    needs: quality
     runs-on: ubuntu-latest
     environment: production
 

@@ -39,15 +39,6 @@ export interface UserContext {
   previousMonthEnd?: string;
 }
 
-interface ExpenseWithCategory {
-  amount: unknown;
-  description: string | null;
-  accountId?: string;
-  category?: { name: string } | null;
-  categorySplits?: Array<{ amount: unknown; category?: { name: string } | null }>;
-  items?: Array<{ description: string; totalPrice: unknown; quantity: unknown }>;
-}
-
 interface BudgetRecord {
   period: string;
   categoryAllocations: Array<unknown>;

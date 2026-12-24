@@ -1,7 +1,7 @@
 module.exports = {
   parser: '@typescript-eslint/parser',
   parserOptions: {
-    project: 'tsconfig.json',
+    project: 'tsconfig.eslint.json',
     tsconfigRootDir: __dirname,
     sourceType: 'module',
   },
@@ -39,4 +39,11 @@ module.exports = {
     '@typescript-eslint/explicit-function-return-type': 'off',
     '@typescript-eslint/explicit-module-boundary-types': 'off',
   },
+  overrides: [
+    {
+      // `require()` inside a spec is how jest re-loads a module after mocking it.
+      files: ['**/*.spec.ts', '**/*.e2e-spec.ts', '**/__tests__/**', 'test/**'],
+      rules: { '@typescript-eslint/no-require-imports': 'off' },
+    },
+  ],
 };

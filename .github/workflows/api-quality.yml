@@ -1,0 +1,85 @@
+name: API Quality Checks
+
+# Lint, typecheck and unit tests for apps/api, apps/admin and apps/inbound-mail.
+# deploy.yml calls this workflow and deploys only when it is green. There is no
+# `push: development` trigger here on purpose: that push already runs it through
+# the deploy, and a second trigger would run everything twice.
+# No database or Redis is needed — the e2e suites are not part of this.
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'apps/api/**'
+      - 'apps/admin/**'
+      - 'apps/inbound-mail/**'
+      - 'packages/shared-types/**'
+      - 'packages/shared-utils/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/api-quality.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'apps/api/**'
+      - 'apps/admin/**'
+      - 'apps/inbound-mail/**'
+      - 'packages/shared-types/**'
+      - 'packages/shared-utils/**'
+
+jobs:
+  static:
+    name: Lint & Typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - run: npm ci
+
+      - run: npx prisma generate
+        working-directory: apps/api
+
+      - run: npx turbo typecheck --filter=@budget/api --filter=admin --filter=@budget/inbound-mail
+
+      # Check mode: the API's `lint` script passes --fix, which would rewrite the
+      # checkout and pass.
+      - run: npm run lint:check --workspace=@budget/api
+
+      - run: npx turbo lint --filter=admin --filter=@budget/inbound-mail
+
+  test:
+    name: Unit tests (${{ matrix.shard }}/2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - run: npm ci
+
+      - run: npx prisma generate
+        working-directory: apps/api
+
+      # Suites that require() shared-utils make ts-jest type-check it, which does not
+      # fit Node 20's default 2 GB heap. npm rather than turbo, so the variable reaches jest.
+      - run: npm test --workspace=@budget/api -- --shard=${{ matrix.shard }}/2
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+
+      - if: matrix.shard == 1
+        run: npx turbo test --filter=@budget/inbound-mail

@@ -3,6 +3,9 @@ import { AnomalyDetectorsService } from '../anomaly/anomaly-detectors.service';
 import { AnomalyAlertWriterService } from '../anomaly/anomaly-alert-writer.service';
 import { PriceHistoryService } from './price-history.service';
 
+// The service builds an OpenAI client in its constructor, which throws without a key; CI has no .env.
+process.env.OPENAI_API_KEY ||= 'test-key';
+
 /**
  * The whole receipt price-check architecture rests on one claim: the inline
  * scan-time check (ReceiptFinalizerService.runPriceCheck, called from

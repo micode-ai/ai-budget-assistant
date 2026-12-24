@@ -35,7 +35,9 @@ export function escapeXml(s: string): string {
 }
 
 /** Emoji, skin tones, variation selectors, ZWJ and keycap marks: the bundled font has no glyphs for them (tofu). */
+// The class lists the joiners and marks themselves on purpose: each one is stripped.
 const NON_RENDERABLE =
+  // eslint-disable-next-line no-misleading-character-class
   /[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\u{FE0E}\u{FE0F}\u{200D}\u{20E3}]/gu;
 
 /** The one sanitiser for user strings drawn on a chart: strips emoji, collapses spaces, truncates by code points. */

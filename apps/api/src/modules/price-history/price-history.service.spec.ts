@@ -1,6 +1,9 @@
 import { PriceHistoryService } from './price-history.service';
 import { checkReceiptPrices } from './receipt-check.util';
 
+// The service builds an OpenAI client in its constructor, which throws without a key; CI has no .env.
+process.env.OPENAI_API_KEY ||= 'test-key';
+
 describe('PriceHistoryService', () => {
   describe('resolveMajorityCurrency', () => {
     it('returns the currency with most rows', () => {

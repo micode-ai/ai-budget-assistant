@@ -17,7 +17,7 @@ describe('token-crypto', () => {
 
   it('returns "" on a tampered ciphertext', () => {
     const enc = encryptToken('xoxb-abc', KEY);
-    const [iv, tag, data] = enc.split(':');
+    const [iv, tag] = enc.split(':');
     const tampered = [iv, tag, Buffer.from('zzzz').toString('base64')].join(':');
     expect(decryptToken(tampered, KEY)).toBe('');
   });

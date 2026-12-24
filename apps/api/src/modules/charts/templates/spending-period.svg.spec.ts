@@ -152,7 +152,7 @@ describe('days-left plural forms', () => {
 
   it('every locale has `other` and the categories its language uses', () => {
     const table = daysLeftTable();
-    for (const [lang, forms] of Object.entries(table)) {
+    for (const forms of Object.values(table)) {
       expect(forms.other).toBeTruthy();
       expect(forms.one).toBeTruthy();
     }

@@ -29,6 +29,41 @@ import type { SubscriptionTier } from "@/types";
 
 type SortField = "name" | "email" | "createdAt" | "lastSyncAt";
 
+function SortableHead({
+  field,
+  label,
+  sortBy,
+  order,
+  onSort,
+}: {
+  field: SortField;
+  label: string;
+  sortBy: SortField;
+  order: "asc" | "desc";
+  onSort: (field: SortField) => void;
+}) {
+  return (
+    <TableHead>
+      <button
+        type="button"
+        onClick={() => onSort(field)}
+        className="flex items-center gap-1 hover:text-foreground"
+      >
+        {label}
+        {sortBy === field ? (
+          order === "asc" ? (
+            <ChevronUp className="h-3.5 w-3.5" />
+          ) : (
+            <ChevronDown className="h-3.5 w-3.5" />
+          )
+        ) : (
+          <ChevronsUpDown className="h-3.5 w-3.5 text-muted-foreground/50" />
+        )}
+      </button>
+    </TableHead>
+  );
+}
+
 export default function UsersPage() {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
@@ -60,26 +95,7 @@ export default function UsersPage() {
     setPage(1);
   };
 
-  const SortableHead = ({ field, label }: { field: SortField; label: string }) => (
-    <TableHead>
-      <button
-        type="button"
-        onClick={() => toggleSort(field)}
-        className="flex items-center gap-1 hover:text-foreground"
-      >
-        {label}
-        {sortBy === field ? (
-          order === "asc" ? (
-            <ChevronUp className="h-3.5 w-3.5" />
-          ) : (
-            <ChevronDown className="h-3.5 w-3.5" />
-          )
-        ) : (
-          <ChevronsUpDown className="h-3.5 w-3.5 text-muted-foreground/50" />
-        )}
-      </button>
-    </TableHead>
-  );
+  const sort = { sortBy, order, onSort: toggleSort };
 
   const handleSearch = (value: string) => {
     setSearch(value);
@@ -147,16 +163,16 @@ export default function UsersPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <SortableHead field="name" label="Name" />
-                  <SortableHead field="email" label="Email" />
+                  <SortableHead {...sort} field="name" label="Name" />
+                  <SortableHead {...sort} field="email" label="Email" />
                   <TableHead>Tier</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>AI Requests</TableHead>
                   <TableHead>Expenses</TableHead>
-                  <SortableHead field="createdAt" label="Registered" />
+                  <SortableHead {...sort} field="createdAt" label="Registered" />
                   {/* lastSyncAt is a last-*activity* stamp (any authenticated
                       request), not a login event — label it for what it is. */}
-                  <SortableHead field="lastSyncAt" label="Last Active" />
+                  <SortableHead {...sort} field="lastSyncAt" label="Last Active" />
                   <TableHead>App</TableHead>
                 </TableRow>
               </TableHeader>

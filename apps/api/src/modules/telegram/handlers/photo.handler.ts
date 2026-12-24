@@ -4,7 +4,7 @@ import { randomUUID } from 'crypto';
 import { OcrService } from '../../ai/services/ocr.service';
 import type { ReceiptExpense } from '../../ai/services/ocr.service';
 import { ExpensesService } from '../../expenses/expenses.service';
-import { ReceiptDuplicateService, receiptFingerprint, receiptMergeCandidate } from '../../expenses/receipt-duplicate.service';
+import { ReceiptDuplicateService, receiptFingerprint } from '../../expenses/receipt-duplicate.service';
 import { buildDuplicateLine, describeDuplicate } from '../../../common/bot-i18n/shared-messages';
 import { UsageTrackingService } from '../../subscriptions/usage-tracking.service';
 import { CategoriesService } from '../../categories/categories.service';
@@ -38,7 +38,7 @@ import {
 import { AccountMoveHandler } from './account-move.handler';
 import type { ReceiptFuel } from '../../ai/utils/receipt-fuel';
 import type { ReceiptImagePart } from '@budget/shared-types';
-import { MAX_BOT_PARTS,
+import {
   MAX_BOT_PART_BYTES,
   OCR_COST_PER_PART,
   canBePart,
@@ -53,7 +53,9 @@ import { MAX_BOT_PARTS,
 async function safeAnswerCb(ctx: BotContext, text?: string): Promise<void> {
   try {
     await ctx.answerCbQuery(text);
-  } catch {}
+  } catch {
+    // Expired query: nothing to tell the user.
+  }
 }
 
 // Pending receipt data + the date-edit cursor live in Redis (mirroring the
@@ -701,7 +703,9 @@ export class PhotoHandler {
         this.logger.warn(`editMessageText failed after expense create: ${e}`);
         try {
           await ctx.reply(confirmationText, { parse_mode: 'HTML' });
-        } catch {}
+        } catch {
+          // The expense is saved; only the confirmation is lost.
+        }
       }
 
       // Makes this write undoable via chat's "undo" (ABA-599). Uses data.userId/accountId

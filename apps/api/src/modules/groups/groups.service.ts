@@ -8,7 +8,7 @@ import {
   NotFoundException,
   Optional,
 } from '@nestjs/common';
-import { createHash, randomBytes, randomUUID } from 'crypto';
+import { createHash, randomBytes } from 'crypto';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
 import { CacheService } from '../../common/cache/cache.service';
@@ -18,9 +18,7 @@ import { ExchangeRateService } from '../currency-exchange/exchange-rate.service'
 import * as ni18n from '../notifications/notification-i18n';
 import {
   computeGroupLedger,
-  validateSettlement,
   myShareThisMonth,
-  resolveGroupShares,
   type LedgerExpense,
   type LedgerSettlement,
 } from './group-ledger';
@@ -39,7 +37,6 @@ import {
   CreateGroupDto,
   CreateGroupExpenseDto,
   CreateGroupSettlementDto,
-  GroupExpenseItemInputDto,
   GroupExpenseShareInputDto,
   JoinGroupDto,
   UpdateGroupDto,
@@ -51,12 +48,10 @@ import type {
   GroupActivityPage,
   GroupDetail,
   GroupJoinPreview,
-  GroupExpense,
   GroupFxPreview,
   GroupMember,
   GroupMemberEventKind,
   GroupMemberEventView,
-  GroupSettlement,
   GroupSummary,
 } from '@budget/shared-types';
 

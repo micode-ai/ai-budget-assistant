@@ -21,7 +21,6 @@ const mockAccountsService = { validateAccess: jest.fn().mockResolvedValue({ id: 
 
 describe('AccountMembersService', () => {
   let service: AccountMembersService;
-  const userId = 'user-1';
 
   beforeEach(async () => {
     const module = await Test.createTestingModule({

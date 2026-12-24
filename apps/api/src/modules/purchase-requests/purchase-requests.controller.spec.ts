@@ -100,8 +100,6 @@ describe('PurchaseRequestsController', () => {
   });
 
   it('settings/approval-rule route does not shadow :id route', () => {
-    // Verify the controller declares settings route first — structural test
-    const metadata = Reflect.getMetadataKeys(PurchaseRequestsController.prototype.updateApprovalRule);
     // If the method exists, routing is correct (NestJS handles specificity)
     expect(ctrl.updateApprovalRule).toBeDefined();
   });

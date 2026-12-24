@@ -38,7 +38,7 @@ import { AccountMoveHandler } from './account-move.handler';
 import type { ReceiptFuel } from '../../ai/utils/receipt-fuel';
 import { CacheService } from '../../../common/cache/cache.service';
 import type { ReceiptImagePart } from '@budget/shared-types';
-import { MAX_BOT_PARTS,
+import {
   canBePart,
   continueReceiptWithPart,
   partRefusalMessage,

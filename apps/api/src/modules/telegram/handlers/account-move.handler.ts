@@ -33,7 +33,9 @@ export class AccountMoveHandler {
   async handleCallback(ctx: BotContext, offerId: string): Promise<void> {
     try {
       await ctx.answerCbQuery();
-    } catch {}
+    } catch {
+      // An expired callback query must not stop the move.
+    }
     if (!this.moves || !ctx.userState) return;
     const lang = ctx.userState.language;
     const r = await this.moves.move('telegram', offerId, ctx.userState.userId);

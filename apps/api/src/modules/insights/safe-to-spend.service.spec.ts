@@ -5,11 +5,6 @@ import { SafeToSpendService, safeToSpendCacheKey } from './safe-to-spend.service
 // Lightweight stubs — no NestJS TestingModule needed for a pure-logic service.
 // ---------------------------------------------------------------------------
 
-function buildToday(year: number, month: number, day: number): Date {
-  // month is 1-based for ergonomics in tests
-  return new Date(year, month - 1, day, 12, 0, 0, 0);
-}
-
 function makeService(overrides: {
   walletBalances?: Array<{ currencyCode: string; currentBalance: number }>;
   incomes?: Array<{ amount: number; currencyCode: string; description: string; date: Date }>;

@@ -10,7 +10,7 @@ section. Runbooks live in `docs/ops/`.
 
 ## Entry points
 
-`docker-compose.prod.yml`, `scripts/deploy.sh`, `.github/workflows/deploy.yml`
+`docker-compose.prod.yml`, `scripts/deploy.sh`, `.github/workflows/deploy.yml`, `.github/workflows/api-quality.yml`
 `scripts/check-no-shared-utils-runtime-import.sh`, `scripts/check-api-deps-hoisted.js`
 `.github/workflows/backup-db.yml`, `scripts/backup-db.sh`, `scripts/prune-backups.sh`
 `.github/workflows/docker-gc.yml`, `scripts/docker-gc.sh`, `.github/workflows/infra-diagnostics.yml`
@@ -32,6 +32,8 @@ Deploy: push to `development` triggers `.github/workflows/deploy.yml` → SSH �
 
 **Snap-installed Docker is held and disabled.** (`snap refresh --hold docker`, `snap disable docker`) after the 2026-04-27 incident where snap auto-refresh hijacked `/var/run/docker.sock` from the apt-installed daemon. Do not re-enable snap docker; only the apt-installed `dockerd` (system data root `/var/lib/docker`) owns prod state.
 
+**Quality gate before the deploy (ABA-1021).** `deploy.yml` calls `.github/workflows/api-quality.yml` and its deploy job `needs:` it: API lint (`lint:check`, errors only), typecheck of API/admin/inbound-mail, admin and inbound-mail lint, and the API (two shards) and inbound-mail unit tests. The e2e suites are not included. The same workflow runs on pull requests and pushes to `main`. It adds the length of the longest test shard to every deploy. There is no skip switch: to ship past a red suite, fix or skip the spec in a commit.
+
 Adding env vars: `docker restart` does NOT reload `env_file`. Must `docker compose -f docker-compose.prod.yml --env-file .env.production up -d --force-recreate <service>`.
 
 **CORS (ABA-151).** `main.ts` builds `corsOrigins` from `process.env.CORS_ORIGIN.split(',')` (falls back to `localhost:8081`/`:3001` when unset). It must be an **explicit comma-separated origin list** in prod `.env.production` — e.g. `CORS_ORIGIN=https://admin.ai-budget.pl,https://ai-budget.pl`. Do **NOT** use `CORS_ORIGIN=*`: it becomes the array `["*"]`, which Express/Nest `cors` matches as a literal origin (not a wildcard), so the admin browser gets no `Access-Control-Allow-Origin` and login silently breaks (and `*` is invalid with `credentials:true`). Native mobile is unaffected (no `Origin` header). After changing it, force-recreate the `api` service (see env-var note above).
@@ -48,6 +50,12 @@ backup never locks the live DB. Scripts are idempotent (`set -euo pipefail`, abs
 prompts, safe to run twice), in the style of `scripts/deploy.sh`. Read the VPS state before changing
 it — if `docker-compose.prod.yml` or `.env.production` there differs from the repo, surface it.
 
+## Invariants
+
+- **The API's `lint` script passes `--fix`; CI runs `lint:check`.** A gate that rewrites its checkout passes on code that is wrong in the repository.
+- **A spec never relies on `apps/api/.env`.** CI has none: a service that builds a client in its constructor (OpenAI) needs the spec to set the key itself. Such a spec passes on a developer machine and stops every deploy.
+- **API tests in CI run with `--max-old-space-size=4096`, through `npm`, not `turbo`.** A suite that `require()`s shared-utils makes ts-jest type-check it, and the worker dies on Node 20's default 2 GB heap (reported as `terminated by another process: SIGTERM`). Node 22 locally has a larger default, so it does not reproduce there.
+
 ## History
 
-ABA-151 · ABA-163 · ABA-165 · ABA-317 · ABA-319 · ABA-432 · ABA-644 · ABA-751 · ABA-810.
+ABA-151 · ABA-163 · ABA-165 · ABA-317 · ABA-319 · ABA-432 · ABA-644 · ABA-751 · ABA-810 · ABA-1021.

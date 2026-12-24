@@ -199,6 +199,7 @@ See `.env.example`:
 
 Hetzner VPS, Docker Compose (`docker-compose.prod.yml`): `budget-db-prod`, `budget-redis-prod`, `budget-api-prod`, `budget-admin-prod`, behind the shared nginx. The detail (memory sizing, backups, deploy guards, disk pressure, CORS) is on `docs/wiki/features/production-operations.md`. The rules:
 - **Deploy**: a push to `development` touching `apps/api/**`, `apps/admin/**`, `packages/**`, `docker/**`, `docker-compose.prod.yml` or `scripts/deploy.sh` runs `deploy.yml` → `scripts/deploy.sh` (build, `prisma migrate deploy`, force-recreate `api`/`admin`), then polls `/api/v1/health` for 120 s.
+- **Quality gate (ABA-1021)**: the deploy first runs `api-quality.yml` (lint, typecheck, unit tests for api/admin/inbound-mail); a red one stops it. CI has no `.env`, so a spec sets any key it needs.
 - **Pre-deploy guards fail the deploy**: a runtime import of `@budget/shared-utils` in `apps/api/src` (ABA-317; `import type` is fine), any relative import from `apps/api/src` into `packages/` or `apps/`, specs included (ABA-751), and a runtime package nested under `apps/api/node_modules/` in the lockfile (ABA-810; fix by deleting the entry and re-running `npm install --legacy-peer-deps`).
 - **API memory (ABA-163)**: `NODE_OPTIONS=--max-old-space-size=768` and a 1G container limit — keep them in sync.
 - **Inbound mail container (ABA-644)**: behind the `inbound-mail` profile, started only when `.env.production` has `INBOUND_MAIL_CONTAINER=true`; it publishes port 25. Runbook `docs/ops/inbound-mail.md`.
