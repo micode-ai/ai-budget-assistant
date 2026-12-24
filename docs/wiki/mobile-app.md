@@ -48,7 +48,7 @@ their many importers changed. A new feature in one of those areas extends the re
 the store file. `authStore`'s state type lives in `authStore.types.ts` for the same reason.
 `expenseStore.ts` keeps only state, filters, pull/push, `reset()` and the totals subscription: the
 actions are `expense{Create,Crud,Bulk,Item,Receipt}*.ts`, the read views `expenseSelectors.ts`, the
-pure totals `expenseTotals.ts`. A module takes `set`/`get` and never imports the store, so it can be
+pure totals `expenseTotals.ts` (ABA-1024). A module takes `set`/`get` and never imports the store, so it can be
 tested against a plain object (`stores/__tests__/expenseActionSlices.test.ts`). It regrew once after
 a split that moved only the sync, because new actions went back into the closure. See
 [budgets](features/budgets.md) for the budget split.
