@@ -6,10 +6,10 @@ import { sanitizeForPrompt } from '../ai/utils/sanitize';
 import type { BasketProduct } from './leaflet-basket.util';
 import type { ConfirmedPromo } from './community-promo.service';
 import { NO_REASONING } from '../ai/services/model-resolver';
+import { AI_MODELS } from '../ai/services/ai-models';
 
-// A text-only pairing of two short lists — the cheap model is enough. This call is a server cost of
-// the community push and is never charged to any user's AI or leaflet budget.
-const MATCH_MODEL = 'gpt-6-luna';
+// The match call is a server cost of the community push and is never charged to any user's AI or
+// leaflet budget.
 
 export interface PromoBasketPair {
   promoIndex: number;
@@ -84,7 +84,7 @@ export class LeafletPushMatchService {
     let parsed: unknown;
     try {
       const response = await this.openai.chat.completions.create({
-        model: MATCH_MODEL,
+        model: AI_MODELS.leafletMatch,
         ...NO_REASONING,
         messages: [{ role: 'user', content: buildPushMatchPrompt(basket, promos) }],
         max_completion_tokens: 1000,

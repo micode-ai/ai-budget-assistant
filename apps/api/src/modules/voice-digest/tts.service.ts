@@ -1,6 +1,7 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
+import { AI_MODELS } from '../ai/services/ai-models';
 
 interface SpeechResponse {
   choices: Array<{ finish_reason?: string | null; message: { audio?: { data: string; transcript: string } | null } }>;
@@ -8,7 +9,6 @@ interface SpeechResponse {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type OpenAISpeechLike = { chat: { completions: { create(args: any): Promise<SpeechResponse> } } };
 
-const TTS_MODEL = 'gpt-audio-1.5';
 const MAX_INPUT_CHARS = 1500;
 const MAX_ATTEMPTS = 2;
 
@@ -52,7 +52,7 @@ export class TtsService {
       const input = text.length > MAX_INPUT_CHARS ? text.slice(0, MAX_INPUT_CHARS) : text;
       for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
         const res = await this.openai.chat.completions.create({
-          model: TTS_MODEL,
+          model: AI_MODELS.speech,
           modalities: ['text', 'audio'],
           audio: { voice: 'marin', format: 'opus' },
           max_completion_tokens: 6000,

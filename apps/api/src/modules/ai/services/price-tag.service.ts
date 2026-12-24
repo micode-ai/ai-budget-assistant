@@ -5,10 +5,7 @@ import { PrismaService } from '../../../database/prisma.service';
 import type { ScanPriceTagResponse } from '@budget/shared-types';
 import { logCacheUsage } from '../utils/log-cache-usage';
 import { NO_REASONING } from './model-resolver';
-
-// Same vision model as receipt OCR — a price tag is small, but its digits are
-// just as easy to misread (a comma lost turns 4,99 into 499).
-const PRICE_TAG_MODEL = 'gpt-6-luna';
+import { AI_MODELS } from './ai-models';
 
 const EMPTY: ScanPriceTagResponse = {
   productName: null,
@@ -123,7 +120,7 @@ export class PriceTagService {
     const type = mimeType && /^image\/(png|jpeg|jpg|webp)$/.test(mimeType) ? mimeType : 'image/jpeg';
 
     const response = await this.openai.chat.completions.create({
-      model: PRICE_TAG_MODEL,
+      model: AI_MODELS.priceTag,
       ...NO_REASONING,
       messages: [
         {

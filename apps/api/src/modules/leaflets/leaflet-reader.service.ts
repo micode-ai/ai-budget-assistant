@@ -7,9 +7,7 @@ import { sanitizeForPrompt } from '../ai/utils/sanitize';
 import type { BasketProduct } from './leaflet-basket.util';
 import { LEAFLET_PAGE_FORMAT, normalizeLeafletPage, type NormalizedLeafletPage } from './leaflet-page.util';
 import { NO_REASONING } from '../ai/services/model-resolver';
-
-// Same vision model as receipt OCR and price tags: leaflet digits are just as easy to misread.
-const LEAFLET_MODEL = 'gpt-6-luna';
+import { AI_MODELS } from '../ai/services/ai-models';
 
 /**
  * The prompt sees only the basket's NAMES as a numbered list — never what the user paid,
@@ -63,7 +61,7 @@ export class LeafletReaderService {
   ): Promise<NormalizedLeafletPage> {
     const type = /^image\/(png|jpeg|jpg|webp)$/.test(mimeType) ? mimeType : 'image/jpeg';
     const response = await this.openai.chat.completions.create({
-      model: LEAFLET_MODEL,
+      model: AI_MODELS.leafletRead,
       ...NO_REASONING,
       messages: [
         {

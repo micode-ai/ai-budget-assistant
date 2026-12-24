@@ -1,9 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
-
-/** Replaces whisper-1, which OpenAI switches off on 2027-02-26 (ABA-1013). */
-const TRANSCRIBE_MODEL = 'gpt-transcribe';
+import { AI_MODELS } from './ai-models';
 
 /** Without it the model often spells amounts out in words. */
 const TRANSCRIBE_PROMPT =
@@ -37,7 +35,7 @@ export class WhisperService {
     const isoLanguage = language ? (LOCALE_TO_ISO[language] ?? language) : undefined;
     const response = await this.openai.audio.transcriptions.create({
       file,
-      model: TRANSCRIBE_MODEL,
+      model: AI_MODELS.transcribe,
       prompt: TRANSCRIBE_PROMPT,
       language: isoLanguage,
     });

@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 import { PrismaService } from '../../../database/prisma.service';
 import { NO_REASONING, resolveAiModel } from './model-resolver';
+import { AI_MODELS } from './ai-models';
 import { logCacheUsage } from '../utils/log-cache-usage';
 import { sanitizeForPrompt, RECEIPT_PART_MIME_TYPES } from '../utils/sanitize';
 import { extractReceiptDiscounts, normalizeLineDiscounts, reconcileLineDiscounts } from '../utils/receipt-discount';
@@ -468,10 +469,6 @@ ${note}` } : p));
   return { ...req, messages: [...messages.slice(0, -1), { ...last, content }] } as T;
 }
 
-// One model for receipt OCR regardless of the user's general aiModel pref: reading quality must not
-// depend on it. ABA-1011 measured 24 reads of the synthetic long receipts (clean and photo-like):
-// gpt-6-luna reconciled 24, gpt-6-sol 22, the retired gpt-4.1 13.
-const OCR_RECEIPT_MODEL = 'gpt-6-luna';
 /** Output budget for a receipt image scan; a 3–4 part long receipt gets more. */
 const OCR_MAX_TOKENS = 4096;
 const OCR_MAX_TOKENS_LONG = 6144;
@@ -995,7 +992,7 @@ User note about this receipt: "${safeNote}"`;
     extraInstructions?: string,
   ): Promise<ReceiptExpense> {
     const { context } = await this.getUserOcrPrefs(userId);
-    const aiModel = OCR_RECEIPT_MODEL;
+    const aiModel = AI_MODELS.receiptOcr;
 
     const categories = await this.getExpenseCategories(accountId);
     const categoryNames = categories.map((c: CategoryWithName) => c.name).join(', ');
@@ -1060,7 +1057,7 @@ User note about this receipt: "${safeNote}"`;
     scanOptions: ReceiptFinalizeOptions = {},
   ): Promise<ReceiptExpense> {
     const { context } = await this.getUserOcrPrefs(userId);
-    const aiModel = OCR_RECEIPT_MODEL;
+    const aiModel = AI_MODELS.receiptOcr;
 
     const ocrMaxTokens = 4096;
 
@@ -1097,7 +1094,7 @@ User note about this receipt: "${safeNote}"`;
     options: { fingerprintSource?: string; logTag?: string; scanOptions?: ReceiptFinalizeOptions } = {},
   ): Promise<ReceiptExpense> {
     const { context } = await this.getUserOcrPrefs(userId);
-    const aiModel = OCR_RECEIPT_MODEL;
+    const aiModel = AI_MODELS.receiptOcr;
     const ocrMaxTokens = 4096;
     const safeText = stripUrlsFromText(text);
 
@@ -1141,7 +1138,7 @@ User note about this receipt: "${safeNote}"`;
     maxTokens?: number,
     scanOptions: ReceiptFinalizeOptions = {},
   ): Promise<ReceiptExpense> {
-    const resolvedModel = aiModel || OCR_RECEIPT_MODEL;
+    const resolvedModel = aiModel || AI_MODELS.receiptOcr;
     const resolvedMaxTokens = maxTokens || 4096;
     this.logger.log(`[PDF-File] Using model: ${resolvedModel}, maxTokens: ${resolvedMaxTokens}`);
 
@@ -1198,7 +1195,7 @@ User note about this receipt: "${safeNote}"`;
   }
 
   async extractTextFromImage(imageBase64: string, userId?: string): Promise<string> {
-    let aiModel = OCR_RECEIPT_MODEL;
+    let aiModel = AI_MODELS.receiptOcr;
     if (userId) {
       const userPref = await this.prisma.user.findUnique({ where: { id: userId }, select: { aiModel: true } });
       aiModel = resolveAiModel(userPref?.aiModel).model;

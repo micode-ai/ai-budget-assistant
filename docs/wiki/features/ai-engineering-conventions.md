@@ -11,8 +11,9 @@ Harvested from the retired `aba-ai-engineer` and `aba-stripe-engineer` agent def
 
 ## Entry points
 
-- `apps/api/src/modules/ai/services/model-resolver.ts` — `AI_MODEL_MAP` (fast/balanced/quality),
-  `AI_COST_MULTIPLIER`, `resolveAiModel`, `CHEAP_MODEL`
+- `apps/api/src/modules/ai/services/ai-models.ts` — `AI_MODELS`, every OpenAI model id by purpose
+- `apps/api/src/modules/ai/services/model-resolver.ts` — `resolveAiModel`, `AI_COST_MULTIPLIER`,
+  `CHEAP_MODEL`, `NO_REASONING`
 - `apps/api/src/modules/subscriptions/decorators/track-ai-usage.decorator.ts`, `guards/ai-usage.guard.ts`
 - `apps/api/src/modules/subscriptions/usage-tracking.service.ts` — `trackAiUsage`,
   `recordAdditionalUsage`, `AI_REQUEST_LIMITS`, `TRIAL_REQUEST_LIMITS`
@@ -28,10 +29,10 @@ Harvested from the retired `aba-ai-engineer` and `aba-stripe-engineer` agent def
 assignment, confirmation rendering) run on `CHEAP_MODEL`. The user's preference is reserved for the
 reasoning turn, so its cost multiplier means something.
 
-**Modality constants.** Vision, TTS and speech-recognition models are named constants in the service that owns
-the modality (`OCR_RECEIPT_MODEL` in `ocr.service.ts`, `PRICE_TAG_MODEL`, `LEAFLET_MODEL`,
-`MATCH_MODEL`, `TRANSCRIBE_MODEL` in `whisper.service.ts`, the TTS model in `voice-digest`). These are legitimate, not violations
-to move into the resolver.
+**One home for model ids.** `AI_MODELS` in `ai-models.ts` is keyed by purpose. Chat and
+classification code asks `model-resolver.ts`; a vision, speech, transcription or embedding call reads
+its own `AI_MODELS` entry. Several entries hold the same id today and stay separate, so one purpose
+can move without the others.
 
 **Metering.** An AI endpoint carries `@TrackAiUsage(feature, multiplier?)` and `@UseGuards(AiUsageGuard)`:
 the guard checks the tier limit before the call, the decorator records usage after it. The optional
@@ -43,10 +44,10 @@ uses `recordAdditionalUsage`, which feeds AI-COGS but does not count against the
 
 ## Invariants
 
-- **Chat and classification models come from `model-resolver.ts`; no inline model literals.**
-  A model swap is not done when the resolver changes: `grep -rn "gpt-\|whisper-\|tts-" apps/api/src
-  --include=*.ts` and check every hit — `voice-digest`, `leaflets`, `import-bank`, `investments` and
-  `insights/real-salary` call OpenAI outside `ai/` and are easy to miss.
+- **No model-id literal outside `ai-models.ts`.** A missed literal fails only at runtime, on the
+  retirement date, in one feature. `ai-models.spec.ts` scans every non-spec file under `apps/api/src`;
+  a model family with a new name prefix has to be added to its pattern. Changing `embedding` also
+  means rebuilding the stored vectors, which are compared with new ones.
 - **Every `chat.completions.create` spreads `NO_REASONING` and uses `max_completion_tokens`.** The GPT-6
   models reason by default; with reasoning on they answer 400 to `temperature`, and Chat Completions
   takes tools only with `reasoning_effort: 'none'`. `max_tokens` is a 400 always. Mocked specs cannot
@@ -85,6 +86,9 @@ uses `recordAdditionalUsage`, which feeds AI-COGS but does not count against the
 - `ESTIMATED_COST_PER_REQUEST` still carries GPT-4-era prices, so admin AI-COGS overstates the spend.
 
 ## History
+
+[ABA-1025](https://github.com/micode-ai/ai-budget-assistant/issues/1068) — all model ids moved into `ai-models.ts`; three retirements in a row had
+each meant hunting literals across modules.
 
 ABA-1013 — voice recognition moved from `whisper-1` (shut down 2027-02-26) to `gpt-transcribe`. 19 synthetic
 phrases in 11 languages through the real expense parser: amount and currency right in 17, against 16 before.

@@ -3,8 +3,8 @@ import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 import { PrismaService } from '../../../database/prisma.service';
 import { bestMatch } from '../utils/cosine';
+import { AI_MODELS } from './ai-models';
 
-const EMBED_MODEL = 'text-embedding-3-small';
 const DEFAULT_THRESHOLD = 0.72;
 const MAX_INPUT_LEN = 1000;
 
@@ -42,7 +42,7 @@ export class EmbeddingService {
 
   async embed(text: string): Promise<number[]> {
     const response = await this.openai.embeddings.create({
-      model: EMBED_MODEL,
+      model: AI_MODELS.embedding,
       input: text.trim().slice(0, MAX_INPUT_LEN),
     });
     return response.data[0].embedding;
@@ -51,7 +51,7 @@ export class EmbeddingService {
   async embedBatch(texts: string[]): Promise<number[][]> {
     if (texts.length === 0) return [];
     const response = await this.openai.embeddings.create({
-      model: EMBED_MODEL,
+      model: AI_MODELS.embedding,
       input: texts.map((t) => t.trim().slice(0, MAX_INPUT_LEN)),
     });
     return response.data.map((d) => d.embedding);
