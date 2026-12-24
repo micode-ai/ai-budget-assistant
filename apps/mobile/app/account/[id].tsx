@@ -112,7 +112,7 @@ export default function AccountDetailScreen() {
   };
 
   const handleDelete = () => {
-    confirmDeleteAccount(t, account.name, async () => {
+    void confirmDeleteAccount(t, id!, account.name, async () => {
       await deleteAccount(id!);
       router.back();
     });

@@ -20,10 +20,12 @@ export const incomesApi = {
     return httpClient.request<PaginatedResponse<Income>>(`/incomes?${params.toString()}`);
   },
 
-  createIncome(data: CreateIncomeDto) {
+  /** `options.accountId` pins `X-Account-Id`: a queued row goes to ITS account, whatever is selected. */
+  createIncome(data: CreateIncomeDto, options?: { accountId?: string }) {
     return httpClient.request<Income>('/incomes', {
       method: 'POST',
       body: JSON.stringify(data),
+      ...(options?.accountId ? { headers: { 'X-Account-Id': options.accountId } } : {}),
     });
   },
 

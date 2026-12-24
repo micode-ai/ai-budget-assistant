@@ -55,6 +55,12 @@ export class AccountsController {
     return this.accountsService.findDeletedForUser(req.user.id);
   }
 
+  // Also before `:id`.
+  @Get('removed')
+  async findRemoved(@Req() req: AuthenticatedRequest) {
+    return this.accountsService.findRemovedForMember(req.user.id);
+  }
+
   @Post(':id/restore')
   @UseGuards(AccountLimitGuard)
   async restore(@Req() req: AuthenticatedRequest, @Param('id') id: string) {

@@ -609,6 +609,7 @@ Newest last within each section.
 - 2026-12-17 · query — Google Play Product Requirements (DEX >10 MB needs 25% R8 coverage; P90 memory) checked in Play Console on 1.56.1: DEX 14.2 MB, optimization "High", obfuscation 92% — compliant; memory metrics unavailable at ≤100 installs. Filed on `features/android-releases.md`.
 - 2026-12-17 · query — Play "Location permissions" declaration (deadline 2027-01-28) asks only about ACCESS_FINE_LOCATION; the app uses location in the foreground only. Shopping Mode (foreground-service location, store arrival) is still only on `feature/shopping-mode`, so it stays out of the declaration until re-landed — filed on `features/shopping-mode.md`.
 - 2026-12-24 · [ABA-1018](https://github.com/micode-ai/ai-budget-assistant/issues/1061) — insurance policies keep their own files and a claim log (`policy_documents`, `insurance_claims`); health notes stay out of AI/bots and are refused on encrypted accounts; deleting a policy now destroys data. Pages: insurance-policies, expense-documents.
+- 2026-12-24 · [ABA-1020](https://github.com/micode-ai/ai-budget-assistant/issues/1063) — members are told when a shared account is deleted or restored, and a deleted account is now closed to everyone; anything that lists a user's memberships must skip `deletedAt`, and a queued push must carry its own row's account id. Pages: account-restore.
 
 ## Lint passes
 

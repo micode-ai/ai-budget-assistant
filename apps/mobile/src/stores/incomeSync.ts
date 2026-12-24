@@ -22,7 +22,7 @@ export async function syncPendingIncomeDeletes(): Promise<void> {
   const ids = await loadPendingIncomeDeleteIds(accountId, PENDING_DELETES_PER_SYNC);
   for (const id of ids) {
     try {
-      await api.deleteIncome(id);
+      await api.deleteIncome(id, { accountId });
     } catch (e) {
       if ((e as { status?: unknown } | null)?.status !== 404) {
         console.warn('[incomeSync] income delete still pending:', e instanceof Error ? e.message : String(e));

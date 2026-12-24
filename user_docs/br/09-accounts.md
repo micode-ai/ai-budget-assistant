@@ -162,6 +162,8 @@ Uma conta excluída desaparece para todas as pessoas que tinham acesso, e os app
 
 O proprietário pode restaurá-la por 30 dias: abra **Configurações → Contas**, encontre-a em **Excluídas recentemente** e toque em **Restaurar**. Os membros voltam a ter acesso. Os apps conectados precisam ser adicionados novamente. Depois de 30 dias, a conta não pode mais ser restaurada.
 
+Quando o proprietário exclui ou restaura uma conta compartilhada, os outros membros recebem uma notificação push e um e-mail. O aviso de exclusão diz quem a excluiu e até quando ela pode ser restaurada. Só o proprietário pode restaurá-la: se você é membro e precisa de dados da conta, peça a ele.
+
 ## Saindo de uma conta
 
 Se você é membro (e não Proprietário) de uma conta compartilhada:

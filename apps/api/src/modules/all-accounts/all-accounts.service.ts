@@ -75,7 +75,7 @@ export class AllAccountsService {
 
   private async resolve(userId: string, filter: LedgerFilter): Promise<Resolved> {
     const memberships = await this.prisma.accountMember.findMany({
-      where: { userId },
+      where: { userId, account: { deletedAt: null } },
       select: {
         role: true,
         account: { select: { id: true, name: true, type: true, encryptionTier: true, _count: { select: { members: true } } } },

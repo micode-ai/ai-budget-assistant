@@ -1907,6 +1907,8 @@ Ein gelöschtes Konto verschwindet für alle, die Zugriff hatten, und verbundene
 
 Der Eigentümer kann es 30 Tage lang wiederherstellen: Öffne **Einstellungen → Konten**, suche es unter **Kürzlich gelöscht** und tippe auf **Wiederherstellen**. Die Mitglieder erhalten wieder Zugriff. Verbundene Apps müssen neu hinzugefügt werden. Nach 30 Tagen kann das Konto nicht mehr wiederhergestellt werden.
 
+Wenn der Eigentümer ein gemeinsames Konto löscht oder wiederherstellt, erhalten die anderen Mitglieder eine Push-Nachricht und eine E-Mail. Die Nachricht zur Löschung nennt, wer das Konto gelöscht hat und bis wann es wiederhergestellt werden kann. Wiederherstellen kann nur der Eigentümer: Wenn du als Mitglied Daten aus dem Konto brauchst, frag den Eigentümer.
+
 ## Konto verlassen
 
 Wenn du Mitglied (nicht der Eigentumer) eines gemeinsamen Kontos bist:

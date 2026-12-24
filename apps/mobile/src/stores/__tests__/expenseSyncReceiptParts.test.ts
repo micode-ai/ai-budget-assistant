@@ -137,7 +137,7 @@ describe('syncPendingExpenses — receipt image and parts', () => {
           { imageBase64: 'P2', mimeType: 'image/jpeg' },
           { imageBase64: 'P3', mimeType: 'image/jpeg' },
         ],
-      }),
+      }), expect.anything()
     );
   });
 
@@ -168,7 +168,7 @@ describe('syncPendingExpenses — receipt image and parts', () => {
     expenseRepo.getReceiptImageFromDb.mockResolvedValueOnce({ base64: 'P1', mimeType: 'image/png' });
     await run(makePendingExpense());
     expect(mockApi.createExpense).toHaveBeenCalledWith(
-      expect.objectContaining({ receiptImageBase64: 'P1', receiptMimeType: 'image/png' }),
+      expect.objectContaining({ receiptImageBase64: 'P1', receiptMimeType: 'image/png' }), expect.anything()
     );
   });
 
@@ -190,7 +190,7 @@ describe('syncPendingExpenses — row marks (ABA-944)', () => {
   it('carries the cleared tick and the worth-it rating, so an offline tick is not lost', async () => {
     await run(makePendingExpense({ isCleared: true, worthIt: false }));
     expect(mockApi.createExpense).toHaveBeenCalledWith(
-      expect.objectContaining({ isCleared: true, worthIt: false }),
+      expect.objectContaining({ isCleared: true, worthIt: false }), expect.anything()
     );
   });
 });

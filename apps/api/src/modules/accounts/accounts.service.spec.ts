@@ -187,6 +187,27 @@ describe('AccountsService', () => {
     });
   });
 
+  describe('remove — telling members', () => {
+    const notices = { notify: jest.fn().mockResolvedValue(undefined) };
+    const build = () => new AccountsService(mockPrisma, undefined, notices as never);
+
+    beforeEach(() => {
+      mockPrisma.accountMember.findUnique.mockResolvedValue({ role: 'owner' });
+      mockPrisma.oAuthGrantAccount.findMany.mockResolvedValue([]);
+      mockPrisma.oAuthGrant.findMany.mockResolvedValue([]);
+    });
+
+    it('tells members once, not again on a repeated delete', async () => {
+      mockPrisma.account.updateMany.mockResolvedValueOnce({ count: 1 }).mockResolvedValueOnce({ count: 0 });
+
+      await build().remove('a1', userId);
+      await build().remove('a1', userId);
+
+      expect(notices.notify).toHaveBeenCalledTimes(1);
+      expect(notices.notify).toHaveBeenCalledWith('deleted', 'a1', userId, expect.any(Date));
+    });
+  });
+
   describe('recently deleted', () => {
     const now = new Date('2026-12-23T12:00:00Z');
     const cutoff = new Date('2026-11-23T12:00:00Z');

@@ -15,6 +15,13 @@ import type {
 } from '@budget/shared-types';
 import { httpClient } from './http-client';
 
+export interface RemovedAccount {
+  id: string;
+  name: string;
+  ownerName: string;
+  restorableUntil: string;
+}
+
 export interface MyInvitation {
   id: string;
   accountId: string;
@@ -61,6 +68,11 @@ export const accountsApi = {
 
   getDeletedAccounts() {
     return httpClient.request<DeletedAccountSummary[]>('/accounts/deleted');
+  },
+
+  /** Accounts someone else deleted that I am still a member of. */
+  getRemovedAccounts() {
+    return httpClient.request<RemovedAccount[]>('/accounts/removed', { skipAccountScope: true });
   },
 
   restoreAccount(id: string) {

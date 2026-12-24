@@ -1,3 +1,4 @@
+import { isRetriableSyncError } from '../syncRetry';
 /**
  * ABA-749 — the expense offline retry.
  * - A push marks the row synced only when the server acknowledged it; a transport
@@ -222,8 +223,8 @@ describe('syncPendingExpenseDeletes — offline deletes are resent', () => {
 
     await syncPendingExpenseDeletes();
 
-    expect(mockApi.deleteExpense).toHaveBeenCalledWith('d1');
-    expect(mockApi.deleteExpense).toHaveBeenCalledWith('d2');
+    expect(mockApi.deleteExpense).toHaveBeenCalledWith('d1', expect.anything());
+    expect(mockApi.deleteExpense).toHaveBeenCalledWith('d2', expect.anything());
     expect(repo.markExpenseDeleteSynced).toHaveBeenCalledWith('d1');
     expect(repo.markExpenseDeleteSynced).not.toHaveBeenCalledWith('d2');
   });
@@ -243,6 +244,13 @@ describe('syncPendingExpenseDeletes — offline deletes are resent', () => {
 
     await syncPendingExpenses(jest.fn() as any, get as any);
 
-    expect(mockApi.deleteExpense).toHaveBeenCalledWith('d1');
+    expect(mockApi.deleteExpense).toHaveBeenCalledWith('d1', expect.anything());
+  });
+});
+
+describe('isRetriableSyncError — a deleted account', () => {
+  it('keeps the row queued, so it is sent after the owner restores the account', () => {
+    expect(isRetriableSyncError({ status: 403, code: 'ACCOUNT_DELETED' })).toBe(true);
+    expect(isRetriableSyncError({ status: 403 })).toBe(false);
   });
 });

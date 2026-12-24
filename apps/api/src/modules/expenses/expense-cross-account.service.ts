@@ -211,9 +211,9 @@ export class ExpenseCrossAccountService {
     // The caller must be a non-viewer member of the target account.
     const membership = await this.prisma.accountMember.findUnique({
       where: { accountId_userId: { accountId: targetAccountId, userId } },
-      select: { role: true },
+      select: { role: true, account: { select: { deletedAt: true } } },
     });
-    if (!membership) {
+    if (!membership || membership.account?.deletedAt) {
       throw new ForbiddenException('Not a member of the target account');
     }
     if (membership.role === 'viewer') {

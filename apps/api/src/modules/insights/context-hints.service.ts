@@ -275,7 +275,7 @@ export class ContextHintsService {
     range: { gte: Date; lte: Date },
   ): Promise<boolean> {
     const memberships = await this.prisma.accountMember.findMany({
-      where: { userId },
+      where: { userId, account: { deletedAt: null } },
       select: { account: { select: { id: true, encryptionTier: true } } },
     });
     // Same rule as AllAccountsService: only tier >= 2 is left out of the
@@ -315,7 +315,7 @@ export class ContextHintsService {
 
   private memberships(userId: string) {
     return this.prisma.accountMember.findMany({
-      where: { userId },
+      where: { userId, account: { deletedAt: null } },
       select: {
         role: true,
         account: { select: { id: true, name: true, encryptionTier: true, tripStatus: true } },

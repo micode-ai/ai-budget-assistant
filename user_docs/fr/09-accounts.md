@@ -162,6 +162,8 @@ Un compte supprimé disparaît pour toutes les personnes qui y avaient accès, e
 
 Le propriétaire peut le restaurer pendant 30 jours : ouvrez **Réglages → Comptes**, trouvez-le sous **Supprimés récemment** et appuyez sur **Restaurer**. Les membres retrouvent l’accès. Les applications connectées doivent être ajoutées à nouveau. Après 30 jours, le compte ne peut plus être restauré.
 
+Quand le propriétaire supprime ou restaure un compte partagé, les autres membres reçoivent une notification push et un e-mail. L’avis de suppression indique qui l’a supprimé et jusqu’à quand il peut être restauré. Seul le propriétaire peut le restaurer : si vous êtes membre et avez besoin de données du compte, demandez-les-lui.
+
 ## Quitter un compte
 
 Si vous etes membre (pas le Proprietaire) d'un compte partage :

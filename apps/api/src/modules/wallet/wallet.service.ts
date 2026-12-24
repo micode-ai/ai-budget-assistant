@@ -344,7 +344,7 @@ export class WalletService {
    */
   async getSummariesForAccounts(userId: string) {
     const memberships = await this.prisma.accountMember.findMany({
-      where: { userId },
+      where: { userId, account: { deletedAt: null } },
       select: { accountId: true },
     });
     const accountIds = memberships.map((m: { accountId: string }) => m.accountId);

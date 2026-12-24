@@ -149,7 +149,7 @@ describe('syncPendingIncomes — a push is synced only when acknowledged', () =>
 
     await useIncomeStore.getState().syncPendingIncomes();
 
-    expect(mockApi.deleteIncome).toHaveBeenCalledWith('gone-1');
+    expect(mockApi.deleteIncome).toHaveBeenCalledWith('gone-1', expect.anything());
     expect(mockRepo.markIncomeDeleteSynced).toHaveBeenCalledWith('gone-1');
   });
 });

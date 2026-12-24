@@ -134,7 +134,7 @@ describe('syncPendingExpenses — recurring fields', () => {
         isRecurring: true,
         recurringId: 'r-uuid-1',
         recurringPeriod: 'monthly',
-      }),
+      }), expect.anything()
     );
   });
 
@@ -155,7 +155,7 @@ describe('syncPendingExpenses — recurring fields', () => {
         isRecurring: undefined,
         recurringId: undefined,
         recurringPeriod: undefined,
-      }),
+      }), expect.anything()
     );
   });
 });

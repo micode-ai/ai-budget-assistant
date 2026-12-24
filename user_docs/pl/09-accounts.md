@@ -162,6 +162,8 @@ Usunięte konto znika dla wszystkich, którzy mieli do niego dostęp, a połącz
 
 Właściciel może je przywrócić przez 30 dni: otwórz **Ustawienia → Konta**, znajdź je w sekcji **Ostatnio usunięte** i dotknij **Przywróć**. Członkowie odzyskują dostęp. Połączone aplikacje trzeba dodać ponownie. Po 30 dniach konta nie można już przywrócić.
 
+Gdy Właściciel usuwa lub przywraca wspólne konto, pozostali członkowie dostają powiadomienie push i e-mail. Powiadomienie o usunięciu mówi, kto usunął konto i do kiedy można je przywrócić. Przywrócić może tylko Właściciel: jeśli jesteś członkiem i potrzebujesz danych z konta, poproś właściciela.
+
 ## Opuszczanie konta
 
 Jezeli jestes czlonkiem (nie Wlascicielem) wspolnego konta:

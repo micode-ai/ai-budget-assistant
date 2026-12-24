@@ -1923,6 +1923,8 @@ Uma conta eliminada desaparece para todas as pessoas que tinham acesso, e as apl
 
 O proprietário pode restaurá-la durante 30 dias: abra **Definições → Contas**, encontre-a em **Eliminadas recentemente** e toque em **Restaurar**. Os membros voltam a ter acesso. As aplicações ligadas têm de ser adicionadas novamente. Passados 30 dias, a conta já não pode ser restaurada.
 
+Quando o proprietário elimina ou restaura uma conta partilhada, os outros membros recebem uma notificação push e um e-mail. O aviso de eliminação diz quem a eliminou e até quando pode ser restaurada. Só o proprietário a pode restaurar: se for membro e precisar de dados da conta, peça-lhe.
+
 ## Sair de uma conta
 
 Se for membro (e não Proprietário) de uma conta partilhada:

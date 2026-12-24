@@ -1907,6 +1907,8 @@ Een verwijderde rekening verdwijnt voor iedereen die er toegang toe had, en geko
 
 De eigenaar kan de rekening 30 dagen lang herstellen: open **Instellingen → Rekeningen**, zoek haar onder **Onlangs verwijderd** en tik op **Herstellen**. Leden krijgen weer toegang. Gekoppelde apps moeten opnieuw worden toegevoegd. Na 30 dagen kan de rekening niet meer worden hersteld.
 
+Als de eigenaar een gedeelde rekening verwijdert of herstelt, krijgen de andere leden een pushmelding en een e-mail. De melding over het verwijderen vermeldt wie de rekening verwijderde en tot wanneer ze kan worden hersteld. Alleen de eigenaar kan herstellen: ben je lid en heb je gegevens van de rekening nodig, vraag het dan aan de eigenaar.
+
 ## Een account verlaten
 
 Als je lid (niet de Eigenaar) bent van een gedeeld account:

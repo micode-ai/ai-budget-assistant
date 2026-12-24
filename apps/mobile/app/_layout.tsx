@@ -24,6 +24,7 @@ import { useColdStartGate } from '@/hooks/useColdStartGate';
 import { useTransferQueueAutoFlush } from '@/hooks/useTransferQueueAutoFlush';
 import { useBankNotificationCapture } from '@/hooks/useBankNotificationCapture';
 import { useAuthenticatedBootstrap } from '@/hooks/useAuthenticatedBootstrap';
+import { useDeletedAccountNotice } from '@/hooks/useDeletedAccountNotice';
 import { useNotificationDeepLink } from '@/hooks/useNotificationDeepLink';
 import { useTripInviteDeepLink } from '@/hooks/useTripInviteDeepLink';
 import { useGroupLinkDeepLink } from '@/hooks/useGroupLinkDeepLink';
@@ -64,6 +65,7 @@ function RootNavigator() {
   useBankNotificationCapture();
   // Unconditional, not behind the cold-start gate: a foreground service
   // stranded by a crash must be cleaned up whether or not anyone signs in.
+  useDeletedAccountNotice();
   useNotificationDeepLink(coldStartGateReady);
   useTripInviteDeepLink(coldStartGateReady, t);
   useGroupLinkDeepLink(coldStartGateReady);

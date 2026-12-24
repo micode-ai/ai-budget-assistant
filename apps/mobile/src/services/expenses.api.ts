@@ -20,10 +20,12 @@ export const expensesApi = {
     return httpClient.request<PaginatedResponse<Expense>>(`/expenses?${params.toString()}`);
   },
 
-  createExpense(data: CreateExpenseDto) {
+  /** `options.accountId` pins `X-Account-Id`: a queued row goes to ITS account, whatever is selected. */
+  createExpense(data: CreateExpenseDto, options?: { accountId?: string }) {
     return httpClient.request<Expense>('/expenses', {
       method: 'POST',
       body: JSON.stringify(data),
+      ...(options?.accountId ? { headers: { 'X-Account-Id': options.accountId } } : {}),
     });
   },
 

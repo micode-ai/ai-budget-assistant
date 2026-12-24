@@ -11,6 +11,7 @@ import { PrismaService } from '../../database/prisma.service';
 import { CacheService } from '../../common/cache/cache.service';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
 import { dropAccountFromGrants } from '../oauth/oauth-grant-accounts.util';
+import { AccountNoticeService } from './account-notice.service';
 import { catalogKeyForName } from '../../common/utils/category-catalog';
 import { getDefaultCategories } from './default-categories';
 import { CreateAccountDto, UpdateAccountDto } from './dto';
@@ -19,6 +20,7 @@ import { PrismaClient } from '@prisma/client';
 export const RESTORE_WINDOW_DAYS = 30;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const restoreCutoff = (now: Date) => new Date(now.getTime() - RESTORE_WINDOW_DAYS * DAY_MS);
+const restorableUntil = (deletedAt: Date) => new Date(deletedAt.getTime() + RESTORE_WINDOW_DAYS * DAY_MS);
 
 @Injectable()
 export class AccountsService {
@@ -27,6 +29,7 @@ export class AccountsService {
   constructor(
     private readonly prisma: PrismaService,
     @Optional() private readonly cache?: CacheService,
+    @Optional() private readonly notices?: AccountNoticeService,
   ) {}
 
   async create(userId: string, dto: CreateAccountDto) {
@@ -233,14 +236,23 @@ export class AccountsService {
       throw new BadRequestException('Cannot delete your default account. Set a different default first.');
     }
 
-    await this.prisma.$transaction(async (tx) => {
+    const deletedAt = new Date();
+    const deleted = await this.prisma.$transaction(async (tx) => {
       // `deletedAt: null` keeps a repeated delete from restarting the restore window.
-      await tx.account.updateMany({
+      const { count } = await tx.account.updateMany({
         where: { id: accountId, deletedAt: null },
-        data: { isActive: false, deletedAt: new Date() },
+        data: { isActive: false, deletedAt },
       });
       await dropAccountFromGrants(tx, accountId);
+      return count > 0;
     });
+
+    // Members are told once: a repeated delete changes nothing and sends nothing.
+    if (deleted && this.notices) {
+      void this.notices
+        .notify('deleted', accountId, userId, restorableUntil(deletedAt))
+        .catch(logFireAndForget(this.logger, 'AccountsService.remove#notify'));
+    }
 
     return { success: true };
   }
@@ -255,7 +267,7 @@ export class AccountsService {
 
     return memberships.map(({ account }: (typeof memberships)[number]) => {
       const deletedAt = account.deletedAt as Date;
-      const restorableUntil = new Date(deletedAt.getTime() + RESTORE_WINDOW_DAYS * DAY_MS);
+      const until = restorableUntil(deletedAt);
       return {
         id: account.id,
         name: account.name,
@@ -263,10 +275,32 @@ export class AccountsService {
         icon: account.icon,
         currencyCode: account.currencyCode,
         deletedAt: deletedAt.toISOString(),
-        restorableUntil: restorableUntil.toISOString(),
-        daysLeft: Math.max(1, Math.ceil((restorableUntil.getTime() - now.getTime()) / DAY_MS)),
+        restorableUntil: until.toISOString(),
+        daysLeft: Math.max(1, Math.ceil((until.getTime() - now.getTime()) / DAY_MS)),
       };
     });
+  }
+
+  /**
+   * Accounts deleted by someone else that the caller is still a member of. Lets the app explain
+   * why an account vanished from its list; carries no account data beyond the name.
+   */
+  async findRemovedForMember(userId: string, now = new Date()) {
+    const memberships = await this.prisma.accountMember.findMany({
+      where: { userId, role: { not: 'owner' }, account: { deletedAt: { gte: restoreCutoff(now) } } },
+      select: {
+        account: {
+          select: { id: true, name: true, deletedAt: true, owner: { select: { name: true } } },
+        },
+      },
+    });
+
+    return memberships.map(({ account }: (typeof memberships)[number]) => ({
+      id: account.id,
+      name: account.name,
+      ownerName: account.owner.name,
+      restorableUntil: restorableUntil(account.deletedAt as Date).toISOString(),
+    }));
   }
 
   /** Undoes `remove`. Memberships were never touched; connected-app grants stay revoked. */
@@ -293,10 +327,16 @@ export class AccountsService {
       }
     }
 
-    return this.prisma.account.update({
+    const restored = await this.prisma.account.update({
       where: { id: accountId },
       data: { isActive: true, deletedAt: null },
     });
+    if (this.notices) {
+      void this.notices
+        .notify('restored', accountId, userId)
+        .catch(logFireAndForget(this.logger, 'AccountsService.restore#notify'));
+    }
+    return restored;
   }
 
   async validateAccess(

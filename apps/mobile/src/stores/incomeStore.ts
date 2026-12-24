@@ -621,7 +621,7 @@ export const useIncomeStore = create<IncomeState>()(
             childBenefitChildId: childBenefitChildId ?? undefined,
             encryptedPayload,
             encryptionKeyVersion,
-          } as any);
+          } as any, { accountId: income.accountId });
         } catch (e) {
           // Only an acknowledged push marks the row synced (ABA-754, as ABA-749 did for
           // expenses): marking it on any error meant an income whose create failed was

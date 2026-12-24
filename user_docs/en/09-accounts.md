@@ -162,6 +162,8 @@ A deleted account disappears for everyone who had access to it, and connected ap
 
 The Owner can restore it for 30 days: open **Settings → Accounts**, find it under **Recently deleted** and tap **Restore**. Members get access again. Connected apps have to be added again. After 30 days the account can no longer be restored.
 
+When the Owner deletes or restores a shared account, the other members get a push notification and an e-mail. The deletion notice says who deleted it and until when it can be restored. Only the Owner can restore it: if you are a member and need data from the account, ask them.
+
 ## Leaving an Account
 
 If you're a member (not the Owner) of a shared account:

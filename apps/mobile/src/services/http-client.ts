@@ -19,6 +19,7 @@ export class HttpClient {
   baseUrl: string;
   accountIdGetter: (() => string | null) | null = null;
   logoutHandler: (() => void) | null = null;
+  accountDeletedHandler: (() => void) | null = null;
   isLoggingOut = false;
   // Single-flight refresh: when an access token expires, MANY parallel API
   // calls 401 at once and each used to fire its own POST /auth/refresh —
@@ -36,6 +37,10 @@ export class HttpClient {
 
   setLogoutHandler(handler: () => void) {
     this.logoutHandler = handler;
+  }
+
+  setAccountDeletedHandler(handler: () => void) {
+    this.accountDeletedHandler = handler;
   }
 
   async getAuthToken(): Promise<string | null> {
@@ -166,6 +171,8 @@ export class HttpClient {
       // `{ message, code }` (the OAuth consent routes answer RFC 6749 `{ error, error_description }`)
       // read it from here; nothing else changes for existing callers.
       apiError.body = error;
+      // The owner deleted the account this request named: the app must move off it.
+      if (apiError.code === 'ACCOUNT_DELETED') this.accountDeletedHandler?.();
       throw apiError;
     }
 

@@ -177,7 +177,7 @@ export function AccountsSettings() {
   );
 
   const handleDelete = (id: string, name: string) => {
-    confirmDeleteAccount(t, name, () => deleteAccount(id));
+    void confirmDeleteAccount(t, id, name, () => deleteAccount(id));
   };
 
   return (

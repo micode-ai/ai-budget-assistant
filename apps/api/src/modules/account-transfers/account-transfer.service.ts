@@ -242,12 +242,17 @@ export class AccountTransferService {
     const [fromMembership, toMembership] = await Promise.all([
       this.prisma.accountMember.findUnique({
         where: { accountId_userId: { accountId: fromAccountId, userId } },
+        include: { account: { select: { deletedAt: true } } },
       }),
       this.prisma.accountMember.findUnique({
         where: { accountId_userId: { accountId: toAccountId, userId } },
+        include: { account: { select: { deletedAt: true } } },
       }),
     ]);
 
+    if (fromMembership?.account?.deletedAt || toMembership?.account?.deletedAt) {
+      throw new ForbiddenException({ code: 'ACCOUNT_DELETED', message: 'This account was deleted' });
+    }
     if (!fromMembership || !toMembership) {
       throw new ForbiddenException('You must be a member of both accounts');
     }

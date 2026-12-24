@@ -226,7 +226,7 @@ export async function syncPendingExpenseDeletes(): Promise<void> {
   const ids = await loadPendingExpenseDeleteIds(accountId, PENDING_DELETES_PER_SYNC);
   for (const id of ids) {
     try {
-      await api.deleteExpense(id);
+      await api.deleteExpense(id, { accountId });
     } catch (e) {
       if ((e as { status?: unknown } | null)?.status !== 404) {
         console.warn('[expenseSync] expense delete still pending:', e instanceof Error ? e.message : String(e));
@@ -329,7 +329,7 @@ export async function syncPendingExpenses(
         ...(items ? { items } : {}),
         encryptedPayload,
         encryptionKeyVersion,
-      } as any);
+      } as any, { accountId: expense.accountId });
       // Capture the server PK so alert / push deep-links can resolve this row before
       // the next pull backfills it (same reason as addExpense).
       const serverPk = (created as any)?.id;

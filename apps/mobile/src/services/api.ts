@@ -46,6 +46,7 @@ import { transactionCommentsApi } from './transactionComments.api';
 export const api = {
   setAccountIdGetter: (getter: () => string | null) => httpClient.setAccountIdGetter(getter),
   setLogoutHandler: (handler: () => void) => httpClient.setLogoutHandler(handler),
+  setAccountDeletedHandler: (handler: () => void) => httpClient.setAccountDeletedHandler(handler),
   ...authApi,
   ...usersApi,
   ...expensesApi,

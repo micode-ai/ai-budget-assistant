@@ -453,6 +453,47 @@ export class MailService {
     return this.sendMail(params.to, copy.subject({ appName: params.appName, accounts: '', count: params.accountNames.length, connectedByName: params.connectedByName }), html);
   }
 
+  /** A shared account was deleted or restored. Copy arrives as raw text; it is escaped here. */
+  async sendAccountNoticeEmail(params: {
+    to: string;
+    subject: string;
+    heading: string;
+    body: string;
+  }): Promise<boolean> {
+    const html = `
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"></head>
+<body style="margin:0;padding:0;background:#F8FAFB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F8FAFB;padding:40px 20px;">
+    <tr>
+      <td align="center">
+        <table width="480" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;">
+          <tr>
+            <td style="background:#E37F2B;padding:32px 40px;text-align:center;">
+              <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:600;">${escapeHtml(params.heading)}</h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:32px 40px;">
+              <p style="margin:0;color:#1A1D26;font-size:16px;line-height:1.5;">${escapeHtml(params.body)}</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:20px 40px;border-top:1px solid #eee;text-align:center;">
+              <p style="margin:0;color:#ccc;font-size:12px;">AI Budget Assistant</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+    return this.sendMail(params.to, params.subject, html);
+  }
+
   /**
    * ABA-738: the one "how to start" e-mail to a user who has logged nothing three days after
    * signing up. Carries a signed unsubscribe link in the body and in `List-Unsubscribe`.

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { secureStorage } from '../services/secureStorage';
 import { api } from '../services/api';
+import type { RemovedAccount } from '../services/accounts.api';
 import { tripApi } from '../services/trip.api';
 import type {
   Account,
@@ -48,6 +49,9 @@ interface AccountState {
   members: Record<string, AccountMember[]>;
   isLoading: boolean;
   error: string | null;
+  /** Set when the selected account turned out to be deleted by its owner; shown once, then cleared. */
+  deletedAccountNotice: RemovedAccount | null;
+  clearDeletedAccountNotice: () => void;
 
   // Actions
   initialize: (accounts: Account[], defaultAccountId: string, userId: string) => Promise<void>;
@@ -272,6 +276,8 @@ export const useAccountStore = create<AccountState>()((set, get) => ({
   members: {},
   isLoading: false,
   error: null,
+  deletedAccountNotice: null,
+  clearDeletedAccountNotice: () => set({ deletedAccountNotice: null }),
 
   initialize: async (serverAccounts, defaultAccountId, userId) => {
     try {
@@ -302,7 +308,13 @@ export const useAccountStore = create<AccountState>()((set, get) => ({
       const usableRemembered =
         remembered && localAccounts.some((a) => a.id === remembered) ? remembered : null;
 
-      const currentId = usableRemembered || defaultAccountId || localAccounts[0]?.id || null;
+      // A default that is not in the list (deleted by its owner) is not a selection.
+      const usableDefault =
+        localAccounts.length === 0 || localAccounts.some((a) => a.id === defaultAccountId)
+          ? defaultAccountId
+          : null;
+
+      const currentId = usableRemembered || usableDefault || localAccounts[0]?.id || null;
 
       set({
         accounts: localAccounts,
@@ -423,6 +435,18 @@ export const useAccountStore = create<AccountState>()((set, get) => ({
       // refresh. `deleteAccount` already does this for the same reason.
       if (resolvedId && resolvedId !== desiredId) {
         await secureStorage.setItem('currentAccountId', resolvedId);
+      }
+
+      // The selected account is gone. If its owner deleted it, say so: a silent jump to another
+      // account reads as lost data.
+      if (desiredId && !localAccounts.some((a) => a.id === desiredId)) {
+        try {
+          const removed = await api.getRemovedAccounts();
+          const gone = removed.find((a) => a.id === desiredId);
+          if (gone) set({ deletedAccountNotice: gone });
+        } catch {
+          // The push and e-mail still explain it.
+        }
       }
     } catch (error) {
       // A failed fetch is NOT the same answer as "this user has no accounts
@@ -756,6 +780,7 @@ export const useAccountStore = create<AccountState>()((set, get) => ({
       members: {},
       isLoading: false,
       error: null,
+      deletedAccountNotice: null,
     });
   },
 }));
