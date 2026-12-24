@@ -1,7 +1,7 @@
 ---
 id: link-car-insurance-policy-to-vehicle
 title: 'Link a car insurance policy to its vehicle so it reminds once'
-status: building
+status: shipped
 priority: P3
 created_at: 2026-12-24
 jira_ticket:

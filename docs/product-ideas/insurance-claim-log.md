@@ -1,7 +1,7 @@
 ---
 id: insurance-claim-log
 title: 'Log insurance claims and policy documents on a policy'
-status: building
+status: shipped
 priority: P3
 created_at: 2026-12-24
 jira_ticket:
