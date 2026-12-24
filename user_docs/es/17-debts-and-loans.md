@@ -157,6 +157,9 @@ Si una deuda tiene una fecha de vencimiento, la app envía notificaciones push a
 
 - **3 días antes del vencimiento** — recordatorio: "Deuda en 3 días: Juan"
 - **Al día siguiente del vencimiento** — alerta de vencimiento: "Deuda vencida: Juan"
+- **7 y 30 días después del vencimiento** — un nuevo recordatorio si aún queda dinero pendiente. Después del segundo, la app deja de avisar.
+
+En la pantalla de deudas, **Recordármelo más tarde** en una deuda vencida la silencia 3 días, una semana o un mes; ese día recibirás un recordatorio. **Desactivar recordatorios** silencia una deuda hasta que vuelvas a activarlos. Mientras la pausa por ausencia está activa, se omiten las repeticiones de 7 y 30 días. Ambos ajustes necesitan conexión a internet.
 
 Las notificaciones se envían al propietario de la deuda (quien la registró), no a la contraparte.
 

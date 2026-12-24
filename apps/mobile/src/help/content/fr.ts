@@ -3324,6 +3324,9 @@ Si une dette a une date d'échéance, l'application envoie des notifications pus
 
 - **3 jours avant l'échéance** — rappel : « Dette dans 3 jours : Jean »
 - **Le lendemain de l'échéance** — alerte de retard : « Dette en retard : Jean »
+- **7 et 30 jours après l'échéance** — un nouveau rappel si une somme reste due. Après le second, l'application s'arrête.
+
+Sur l'écran des dettes, **Me le rappeler plus tard** sur une dette en retard la met en sourdine pour 3 jours, une semaine ou un mois ; ce jour-là, vous recevez un rappel. **Désactiver les rappels** les coupe pour une dette jusqu'à ce que vous les réactiviez. Pendant la pause d'absence, les relances à 7 et 30 jours sont ignorées. Ces deux réglages nécessitent une connexion internet.
 
 Les notifications sont envoyées au propriétaire de la dette (celui qui l'a enregistrée), pas à la contrepartie.
 

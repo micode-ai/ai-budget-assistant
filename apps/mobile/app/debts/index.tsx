@@ -35,6 +35,7 @@ export default function DebtsScreen() {
     lentDebts,
     borrowedDebts,
     loadDebts,
+    loadFollowUps,
     getActiveDebts,
     getOverdueDebts,
     isLoading,
@@ -46,22 +47,24 @@ export default function DebtsScreen() {
 
   useEffect(() => {
     loadDebts();
-  }, [currentAccountId, loadDebts]);
+    loadFollowUps();
+  }, [currentAccountId, loadDebts, loadFollowUps]);
 
   useFocusEffect(
     useCallback(() => {
       loadDebts();
-    }, [loadDebts]),
+      loadFollowUps();
+    }, [loadDebts, loadFollowUps]),
   );
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     try {
-      await loadDebts();
+      await Promise.all([loadDebts(), loadFollowUps()]);
     } finally {
       setRefreshing(false);
     }
-  }, [loadDebts]);
+  }, [loadDebts, loadFollowUps]);
 
   const getFilteredDebts = useCallback((): DebtSummary[] => {
     const type = activeTab;

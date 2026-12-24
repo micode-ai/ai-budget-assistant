@@ -7,6 +7,7 @@ import type { DebtSummary } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getStatusColor, getStatusBackgroundColor, formatDueDate } from '@/features/debts/debtDisplay';
 import { fontFamilies } from '@/theme/typography';
+import { DebtReminderControls } from './DebtReminderControls';
 
 interface DebtListItemProps {
   item: DebtSummary;
@@ -31,7 +32,8 @@ export function DebtListItem({ item }: DebtListItemProps) {
   };
 
   return (
-    <TouchableOpacity style={styles.debtCard} onPress={handlePress}>
+    <View style={styles.debtCard}>
+    <TouchableOpacity onPress={handlePress}>
       <View style={styles.debtHeader}>
         <View style={styles.debtInfo}>
           <Text style={styles.contactName} numberOfLines={1}>
@@ -116,6 +118,8 @@ export function DebtListItem({ item }: DebtListItemProps) {
         </View>
       ) : null}
     </TouchableOpacity>
+      <DebtReminderControls item={item} />
+    </View>
   );
 }
 

@@ -3354,6 +3354,9 @@ When a debt has a due date, the app sends automatic push notifications to keep y
 
 - **3 days before the due date** — an upcoming reminder: "Debt due in 3 days: John"
 - **The day after the due date** — an overdue alert: "Debt overdue: John"
+- **7 and 30 days after the due date** — if money is still outstanding, a repeat reminder. After the second one the app stops.
+
+On the Debts screen, **Remind me later** on an overdue debt silences it for 3 days, a week or a month; on that day you get one reminder. **Turn off reminders** silences one debt until you turn them on again. While the away-mode pause is on, the 7 and 30 day repeats are skipped. Both settings need an internet connection.
 
 Notifications are sent to the person who recorded the debt (the debt owner), not the counterparty.
 

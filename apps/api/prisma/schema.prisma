@@ -442,6 +442,7 @@ model Account {
   merchantSpendingCaps           MerchantSpendingCap[]
   walletAdjustments              WalletAdjustment[]
   currencyExchanges              CurrencyExchange[]
+  debtFollowUps                  DebtFollowUp[]
   transfersOut                   AccountTransfer[]               @relation("TransfersOut")
   transfersIn                    AccountTransfer[]               @relation("TransfersIn")
   usageLogs                      UsageLog[]
@@ -3812,4 +3813,21 @@ model UserTwoFactor {
   createdAt          DateTime  @default(now()) @map("created_at")
 
   @@map("user_two_factor")
+}
+
+/// Snooze / mute of one debt's reminders. `debtId` is the lent Expense or borrowed Income id.
+model DebtFollowUp {
+  id           String    @id @default(uuid())
+  debtId       String    @unique @map("debt_id")
+  accountId    String    @map("account_id")
+  snoozedUntil DateTime? @map("snoozed_until") @db.Date
+  muted        Boolean   @default(false)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId])
+  @@index([snoozedUntil])
+  @@map("debt_follow_ups")
 }

@@ -243,6 +243,7 @@ const translations: Record<string, {
   debtUpcomingBody: (p: DebtUpcomingParams) => string;
   debtOverdueTitle: (p: DebtOverdueParams) => string;
   debtOverdueBody: (p: DebtOverdueParams) => string;
+  debtStillOpenBody: (p: DebtOverdueParams) => string;
   recurringExpenseTitle: (p: RecurringExpenseParams) => string;
   recurringExpenseBody: (p: RecurringExpenseParams) => string;
   chatMentionTitle: (p: ChatMentionParams) => string;
@@ -350,6 +351,10 @@ const translations: Record<string, {
       type === 'lent'
         ? `${currencyCode} ${amount} you lent is now overdue`
         : `${currencyCode} ${amount} you borrowed is now overdue`,
+    debtStillOpenBody: ({ amount, currencyCode, type }) =>
+      type === 'lent'
+        ? `${currencyCode} ${amount} you lent is still unpaid`
+        : `You still have not repaid ${currencyCode} ${amount}`,
     recurringExpenseTitle: ({ description }) => `Time to pay: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Usually ${currencyCode} ${amount} (${RECURRING_PERIOD_LABELS.en[period]}). Tap to record the payment.`,
@@ -468,6 +473,10 @@ const translations: Record<string, {
       type === 'lent'
         ? `${amount} ${currencyCode}, которые вы одолжили, просрочены`
         : `${amount} ${currencyCode}, которые вы заняли, просрочены`,
+    debtStillOpenBody: ({ amount, currencyCode, type }) =>
+      type === 'lent'
+        ? `${amount} ${currencyCode}, которые вы одолжили, всё ещё не возвращены`
+        : `Вы всё ещё не вернули ${amount} ${currencyCode}`,
     recurringExpenseTitle: ({ description }) => `Пора оплатить: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Обычно ${amount} ${currencyCode} (${RECURRING_PERIOD_LABELS.ru[period]}). Нажмите, чтобы записать платёж.`,
@@ -586,6 +595,10 @@ const translations: Record<string, {
       type === 'lent'
         ? `${amount} ${currencyCode}, які ви позичили, прострочені`
         : `${amount} ${currencyCode}, які ви взяли, прострочені`,
+    debtStillOpenBody: ({ amount, currencyCode, type }) =>
+      type === 'lent'
+        ? `${amount} ${currencyCode}, які ви позичили, досі не повернуті`
+        : `Ви досі не повернули ${amount} ${currencyCode}`,
     recurringExpenseTitle: ({ description }) => `Час сплатити: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Зазвичай ${amount} ${currencyCode} (${RECURRING_PERIOD_LABELS.ua[period]}). Натисніть, щоб записати платіж.`,
@@ -704,6 +717,10 @@ const translations: Record<string, {
       type === 'lent'
         ? `${amount} ${currencyCode}, które pożyczyłeś, jest przeterminowane`
         : `Minął termin oddania ${amount} ${currencyCode}`,
+    debtStillOpenBody: ({ amount, currencyCode, type }) =>
+      type === 'lent'
+        ? `Pożyczone przez Ciebie ${amount} ${currencyCode} nadal nie wróciło`
+        : `Nadal masz do oddania ${amount} ${currencyCode}`,
     recurringExpenseTitle: ({ description }) => `Czas zapłacić: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Zwykle ${amount} ${currencyCode} (${RECURRING_PERIOD_LABELS.pl[period]}). Dotknij, aby zapisać płatność.`,
@@ -822,6 +839,10 @@ const translations: Record<string, {
       type === 'lent'
         ? `${currencyCode} ${amount} que prestaste está vencido`
         : `${currencyCode} ${amount} que tomaste prestado está vencido`,
+    debtStillOpenBody: ({ amount, currencyCode, type }) =>
+      type === 'lent'
+        ? `Aún no te han devuelto ${amount} ${currencyCode}`
+        : `Aún no has devuelto ${amount} ${currencyCode}`,
     recurringExpenseTitle: ({ description }) => `Toca pagar: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Normalmente ${currencyCode} ${amount} (${RECURRING_PERIOD_LABELS.es[period]}). Toca para registrar el pago.`,
@@ -940,6 +961,10 @@ const translations: Record<string, {
       type === 'lent'
         ? `${amount} ${currencyCode} que vous avez prêté est en retard`
         : `${amount} ${currencyCode} que vous avez emprunté est en retard`,
+    debtStillOpenBody: ({ amount, currencyCode, type }) =>
+      type === 'lent'
+        ? `Les ${amount} ${currencyCode} que vous avez prêtés ne sont toujours pas remboursés`
+        : `Vous n’avez toujours pas remboursé ${amount} ${currencyCode}`,
     recurringExpenseTitle: ({ description }) => `C'est le moment de payer : ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Habituellement ${amount} ${currencyCode} (${RECURRING_PERIOD_LABELS.fr[period]}). Touchez pour enregistrer le paiement.`,
@@ -1058,6 +1083,10 @@ const translations: Record<string, {
       type === 'lent'
         ? `${amount} ${currencyCode}, die du geliehen hast, sind überfällig`
         : `${amount} ${currencyCode}, die du geliehen bekommen hast, sind überfällig`,
+    debtStillOpenBody: ({ amount, currencyCode, type }) =>
+      type === 'lent'
+        ? `Verliehene ${amount} ${currencyCode} sind noch nicht zurückgezahlt`
+        : `Du hast ${amount} ${currencyCode} noch nicht zurückgezahlt`,
     recurringExpenseTitle: ({ description }) => `Zahlung fällig: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Meist ${amount} ${currencyCode} (${RECURRING_PERIOD_LABELS.de[period]}). Tippen, um die Zahlung zu erfassen.`,
@@ -1176,6 +1205,10 @@ const translations: Record<string, {
       type === 'lent'
         ? `${amount} ${currencyCode}, якія вы пазычылі, прасрочаны`
         : `${amount} ${currencyCode}, якія вы ўзялі, прасрочаны`,
+    debtStillOpenBody: ({ amount, currencyCode, type }) =>
+      type === 'lent'
+        ? `${amount} ${currencyCode}, якія вы пазычылі, усё яшчэ не вернуты`
+        : `Вы ўсё яшчэ не вярнулі ${amount} ${currencyCode}`,
     recurringExpenseTitle: ({ description }) => `Час заплаціць: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Звычайна ${amount} ${currencyCode} (${RECURRING_PERIOD_LABELS.be[period]}). Націсніце, каб запісаць плацёж.`,
@@ -1294,6 +1327,10 @@ const translations: Record<string, {
       type === 'lent'
         ? `${currencyCode} ${amount} die je hebt uitgeleend is achterstallig`
         : `${currencyCode} ${amount} die je hebt geleend is achterstallig`,
+    debtStillOpenBody: ({ amount, currencyCode, type }) =>
+      type === 'lent'
+        ? `De ${amount} ${currencyCode} die je hebt uitgeleend, is nog niet terugbetaald`
+        : `Je hebt ${amount} ${currencyCode} nog niet terugbetaald`,
     recurringExpenseTitle: ({ description }) => `Tijd om te betalen: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Meestal ${currencyCode} ${amount} (${RECURRING_PERIOD_LABELS.nl[period]}). Tik om de betaling vast te leggen.`,
@@ -1412,6 +1449,10 @@ const translations: Record<string, {
       type === 'lent'
         ? `Os ${currencyCode} ${amount} que emprestou estão agora em atraso`
         : `Os ${currencyCode} ${amount} que pediu emprestado estão agora em atraso`,
+    debtStillOpenBody: ({ amount, currencyCode, type }) =>
+      type === 'lent'
+        ? `Os ${amount} ${currencyCode} que emprestou ainda não foram devolvidos`
+        : `Ainda não devolveu ${amount} ${currencyCode}`,
     recurringExpenseTitle: ({ description }) => `Está na hora de pagar: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Normalmente ${currencyCode} ${amount} (${RECURRING_PERIOD_LABELS.pt[period]}). Toque para registar o pagamento.`,
@@ -1530,6 +1571,10 @@ const translations: Record<string, {
       type === 'lent'
         ? `Os ${currencyCode} ${amount} que você emprestou estão atrasados`
         : `Os ${currencyCode} ${amount} que você pegou emprestado estão atrasados`,
+    debtStillOpenBody: ({ amount, currencyCode, type }) =>
+      type === 'lent'
+        ? `Os ${amount} ${currencyCode} que você emprestou ainda não foram devolvidos`
+        : `Você ainda não devolveu ${amount} ${currencyCode}`,
     recurringExpenseTitle: ({ description }) => `Hora de pagar: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Normalmente ${currencyCode} ${amount} (${RECURRING_PERIOD_LABELS.br[period]}). Toque para registrar o pagamento.`,
@@ -1707,6 +1752,9 @@ export function debtOverdueTitle(lang: Lang, params: DebtOverdueParams): string 
 }
 export function debtOverdueBody(lang: Lang, params: DebtOverdueParams): string {
   return t(lang).debtOverdueBody(params);
+}
+export function debtStillOpenBody(lang: Lang, params: DebtOverdueParams): string {
+  return t(lang).debtStillOpenBody(params);
 }
 export function recurringExpenseTitle(lang: Lang, params: RecurringExpenseParams): string {
   return t(lang).recurringExpenseTitle(params);

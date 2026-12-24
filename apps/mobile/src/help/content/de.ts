@@ -3326,6 +3326,9 @@ Wenn eine Schuld ein Fälligkeitsdatum hat, sendet die App automatische Push-Ben
 
 - **3 Tage vor Fälligkeit** — Erinnerung: „Schulden in 3 Tagen: Johannes"
 - **Am Tag nach Fälligkeit** — Überfälligkeitshinweis: „Schulden überfällig: Johannes"
+- **7 und 30 Tage nach Fälligkeit** — eine erneute Erinnerung, wenn noch Geld offen ist. Nach der zweiten hört die App auf.
+
+Auf dem Schulden-Bildschirm verschiebt **Später erinnern** bei einer überfälligen Schuld die Erinnerungen um 3 Tage, eine Woche oder einen Monat; an dem Tag bekommst du eine Erinnerung. **Erinnerungen ausschalten** schaltet sie für eine Schuld aus, bis du sie wieder einschaltest. Während die Abwesenheitspause aktiv ist, entfallen die Wiederholungen nach 7 und 30 Tagen. Beide Einstellungen brauchen eine Internetverbindung.
 
 Benachrichtigungen gehen an den Schulden-Eigentümer (wer die Schuld erfasst hat), nicht an die Gegenpartei.
 

@@ -157,6 +157,9 @@ Jeśli dług ma ustawioną datę spłaty, aplikacja wysyła automatyczne powiado
 
 - **3 dni przed terminem** — przypomnienie: „Dług za 3 dni: Jan"
 - **Dzień po terminie** — powiadomienie o przeterminowaniu: „Dług przeterminowany: Jan"
+- **7 i 30 dni po terminie** — ponowne przypomnienie, jeśli dług nadal nie jest spłacony. Po drugim aplikacja przestaje przypominać.
+
+Na ekranie długów przycisk **Przypomnij później** przy zaległym długu odkłada przypomnienia o 3 dni, tydzień lub miesiąc; w wybranym dniu dostaniesz jedno przypomnienie. **Wyłącz przypomnienia** wycisza jeden dług, dopóki ich nie włączysz. Gdy trwa pauza (tryb nieobecności), ponowienia po 7 i 30 dniach są pomijane. Oba ustawienia wymagają internetu.
 
 Powiadomienia są wysyłane do właściciela długu (osoby, która go zapisała), a nie do drugiej strony.
 

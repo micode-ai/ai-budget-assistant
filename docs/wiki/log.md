@@ -586,6 +586,7 @@ Newest last within each section.
 - 2026-12-23 · [ABA-1015](https://github.com/micode-ai/ai-budget-assistant/issues/1058) — a loan keeps dated rate changes; `annualRate` is now the starting rate and the schedule is walked in segments. Page `features/bank-loans.md`.
 - 2026-12-23 · [ABA-1016](https://github.com/micode-ai/ai-budget-assistant/issues/1059) — a deleted account can be restored for 30 days; scheduled jobs had kept running on deleted accounts. Page `features/account-restore.md`, `index`.
 - 2026-12-24 · [ABA-1017](https://github.com/micode-ai/ai-budget-assistant/issues/1060) — a car policy links to its vehicle: the policy date is computed, not copied; premiums count at read time, once. Pages: insurance-policies, vehicle-fuel-log.
+- 2026-12-24 · [ABA-1019](https://github.com/micode-ai/ai-budget-assistant/issues/1062) — overdue debts are followed up at 7 and 30 days, with per-debt snooze and mute (`debt_follow_ups`); away mode skips the repeats only. Pages: debt-reminders, away-mode.
 
 ## Queries
 

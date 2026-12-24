@@ -3355,6 +3355,9 @@ Quando uma dívida tem vencimento, o app envia notificações automáticas para 
 
 - **3 dias antes do vencimento** — um lembrete antecipado: “Dívida vence em 3 dias: João”
 - **No dia seguinte ao vencimento** — um alerta de atraso: “Dívida atrasada: João”
+- **7 e 30 dias após o vencimento** — um novo lembrete se ainda houver dinheiro pendente. Depois do segundo, o app para de avisar.
+
+Na tela de dívidas, **Lembrar mais tarde** em uma dívida atrasada adia os lembretes por 3 dias, uma semana ou um mês; nesse dia você recebe um lembrete. **Desativar lembretes** silencia uma dívida até você ativar de novo. Enquanto a pausa por ausência estiver ativa, as repetições de 7 e 30 dias são puladas. As duas configurações precisam de internet.
 
 As notificações vão para quem registrou a dívida (o titular da dívida), não para a outra pessoa.
 

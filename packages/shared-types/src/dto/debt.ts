@@ -1,5 +1,19 @@
 import type { DebtSummary } from '../entities';
 
+/** Reminder settings of one debt; no stored row means both defaults. */
+export interface DebtFollowUp {
+  debtId: string;
+  clientId: string | null;
+  /** `YYYY-MM-DD`, null = not snoozed. */
+  snoozedUntil: string | null;
+  muted: boolean;
+}
+
+export interface UpdateDebtFollowUpDto {
+  snoozedUntil?: string | null;
+  muted?: boolean;
+}
+
 export interface DebtSummaryResponse {
   lent: DebtSummary[];
   borrowed: DebtSummary[];

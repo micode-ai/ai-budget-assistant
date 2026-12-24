@@ -15,6 +15,7 @@ A per-user pause (7 / 14 / 30 day presets, or resume) that silences the user's o
 
 ## Invariants
 - Only the four logging-nudge types are ever suppressed; security, due-bill, budget, shared-activity and untyped pushes must never be added to the set.
+- One narrower skip lives outside the set: `DebtReminderCron` drops its own 7/30 day overdue repeats for a paused user ([debt-reminders](debt-reminders.md)). Due-date debt reminders still arrive.
 - A paused push is dropped, never held: queuing it for quiet hours would release a burst after the pause.
 - The pause is enforced server-side in the central send path, so every cron and caller honours it without its own check.
 

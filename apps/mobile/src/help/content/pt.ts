@@ -3355,6 +3355,9 @@ Quando uma dívida tem prazo, a aplicação envia notificações automáticas pa
 
 - **3 dias antes do prazo** — um lembrete antecipado: «Dívida vence daqui a 3 dias: João»
 - **No dia seguinte ao prazo** — um alerta de atraso: «Dívida em atraso: João»
+- **7 e 30 dias após o prazo** — um novo lembrete se ainda houver dinheiro em falta. Depois do segundo, a aplicação deixa de avisar.
+
+No ecrã de dívidas, **Lembrar mais tarde** numa dívida em atraso adia os lembretes 3 dias, uma semana ou um mês; nesse dia recebe um lembrete. **Desativar lembretes** silencia uma dívida até os voltar a ativar. Enquanto a pausa por ausência estiver ativa, as repetições aos 7 e 30 dias são ignoradas. Ambas as definições precisam de ligação à internet.
 
 As notificações são enviadas a quem registou a dívida (o titular da dívida), não à outra parte.
 

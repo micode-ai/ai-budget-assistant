@@ -11,6 +11,8 @@ import type {
   CreateWalletAdjustmentResult,
   ExchangeRatesResponse,
   DebtSummaryResponse,
+  DebtFollowUp,
+  UpdateDebtFollowUpDto,
   CreateExchangeRateWatchDto,
 } from '@budget/shared-types';
 import { httpClient } from './http-client';
@@ -91,6 +93,15 @@ export const walletApi = {
 
   getDebtSummary() {
     return httpClient.request<DebtSummaryResponse>('/debts/summary');
+  },
+  getDebtFollowUps() {
+    return httpClient.request<DebtFollowUp[]>('/debts/follow-ups');
+  },
+  setDebtFollowUp(debtId: string, dto: UpdateDebtFollowUpDto) {
+    return httpClient.request<DebtFollowUp>(`/debts/${debtId}/follow-up`, {
+      method: 'PUT',
+      body: JSON.stringify(dto),
+    });
   },
 
   getRateWatches() {

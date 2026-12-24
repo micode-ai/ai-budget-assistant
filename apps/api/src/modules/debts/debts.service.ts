@@ -1,4 +1,6 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import type { DebtFollowUp, UpdateDebtFollowUpDto } from '@budget/shared-types';
+import { parseSnoozeDate } from './debt-follow-up.util';
 import { PrismaService } from '../../database/prisma.service';
 
 /** The lent-debt columns `getDebtSummary` reads — never the receipt blob. */
@@ -44,6 +46,65 @@ function groupRepayments<R extends RepaymentRow>(rows: R[], key: (r: R) => strin
 @Injectable()
 export class DebtsService {
   constructor(private readonly prisma: PrismaService) {}
+
+  async getFollowUps(accountId: string): Promise<DebtFollowUp[]> {
+    const rows = await this.prisma.debtFollowUp.findMany({ where: { accountId } });
+    if (rows.length === 0) return [];
+    const where = { accountId, isDeleted: false, id: { in: rows.map((r) => r.debtId) } };
+    const select = { id: true, clientId: true };
+    const [lent, borrowed] = await Promise.all([
+      this.prisma.expense.findMany({ where, select }),
+      this.prisma.income.findMany({ where, select }),
+    ]);
+    const clientIds = new Map([...lent, ...borrowed].map((d) => [d.id, d.clientId]));
+    return rows
+      .filter((r) => clientIds.has(r.debtId))
+      .map((r) => this.toFollowUp(r, clientIds.get(r.debtId) ?? null));
+  }
+
+  async setFollowUp(accountId: string, debtId: string, dto: UpdateDebtFollowUpDto): Promise<DebtFollowUp> {
+    let snoozedUntil: Date | null | undefined;
+    try {
+      snoozedUntil = dto.snoozedUntil ? parseSnoozeDate(dto.snoozedUntil) : dto.snoozedUntil === null ? null : undefined;
+    } catch (err) {
+      if (err instanceof RangeError) throw new BadRequestException(err.message);
+      throw err;
+    }
+
+    // The mobile may send its local id — store the server PK, which is what the cron looks up.
+    const where = { accountId, isDebt: true, isDeleted: false, OR: [{ id: debtId }, { clientId: debtId }] };
+    const select = { id: true, clientId: true };
+    const debt =
+      (await this.prisma.expense.findFirst({ where, select })) ??
+      (await this.prisma.income.findFirst({ where, select }));
+    if (!debt) throw new NotFoundException('Debt not found');
+
+    const data = { snoozedUntil, muted: dto.muted };
+    const upsert = () =>
+      this.prisma.debtFollowUp.upsert({
+        where: { debtId: debt.id },
+        create: { debtId: debt.id, accountId, ...data },
+        update: { accountId, ...data },
+      });
+    // Two concurrent first writes: the loser retries and takes the update branch.
+    const row = await upsert().catch((err: { code?: string }) => {
+      if (err?.code === 'P2002') return upsert();
+      throw err;
+    });
+    return this.toFollowUp(row, debt.clientId);
+  }
+
+  private toFollowUp(
+    row: { debtId: string; snoozedUntil: Date | null; muted: boolean },
+    clientId: string | null,
+  ): DebtFollowUp {
+    return {
+      debtId: row.debtId,
+      clientId,
+      snoozedUntil: row.snoozedUntil ? row.snoozedUntil.toISOString().slice(0, 10) : null,
+      muted: row.muted,
+    };
+  }
 
   async getDebtSummary(accountId: string) {
     // 1. Find all expenses where isDebt=true (money I lent)

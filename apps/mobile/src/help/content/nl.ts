@@ -3335,6 +3335,9 @@ Wanneer een schuld een vervaldatum heeft, stuurt de app automatisch pushmeldinge
 
 - **3 dagen voor de vervaldatum** — een aankomende herinnering: "Schuld vervalt over 3 dagen: Jan"
 - **De dag na de vervaldatum** — een achterstalligheidswaarschuwing: "Schuld achterstallig: Jan"
+- **7 en 30 dagen na de vervaldatum** — een herhaalde herinnering als er nog geld openstaat. Na de tweede stopt de app.
+
+Op het schuldenscherm stelt **Herinner me later** bij een achterstallige schuld de herinneringen 3 dagen, een week of een maand uit; op die dag krijg je één herinnering. **Herinneringen uitzetten** zet ze uit voor één schuld tot je ze weer aanzet. Tijdens de afwezigheidspauze worden de herhalingen na 7 en 30 dagen overgeslagen. Voor beide instellingen is internet nodig.
 
 Meldingen worden gestuurd naar de persoon die de schuld heeft vastgelegd (de schuldeigenaar), niet naar de tegenpartij.
 

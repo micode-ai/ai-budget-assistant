@@ -1,6 +1,14 @@
 import { create } from 'zustand';
 import { Platform } from 'react-native';
-import type { DebtSummary, DebtStatus, Expense, Income } from '@budget/shared-types';
+import type {
+  DebtFollowUp,
+  DebtSummary,
+  DebtStatus,
+  Expense,
+  Income,
+  UpdateDebtFollowUpDto,
+} from '@budget/shared-types';
+import { api } from '@/services/api';
 import { loadDebtExpenses, loadRepaymentExpensesForIncome } from '@/db/expenseRepository';
 import { loadDebtIncomes, loadRepaymentIncomesForExpense } from '@/db/incomeRepository';
 import { useAccountStore } from './accountStore';
@@ -21,7 +29,13 @@ interface DebtState {
   /** The account the lists were last loaded for (null = not loaded / reset). */
   loadedAccountId: string | null;
 
+  /** Reminder settings keyed by both the server id and the client id; null = not loaded. */
+  followUps: Record<string, DebtFollowUp> | null;
+  followUpsAccountId: string | null;
+
   loadDebts: () => Promise<void>;
+  loadFollowUps: () => Promise<void>;
+  setFollowUp: (debtId: string, dto: UpdateDebtFollowUpDto) => Promise<void>;
   getActiveDebts: (type?: 'lent' | 'borrowed') => DebtSummary[];
   getOverdueDebts: (type?: 'lent' | 'borrowed') => DebtSummary[];
   getTotalLentRemaining: () => number;
@@ -35,6 +49,42 @@ export const useDebtStore = create<DebtState>()((set, get) => ({
   isLoading: false,
   error: null,
   loadedAccountId: null,
+
+  followUps: null,
+  followUpsAccountId: null,
+
+  loadFollowUps: async () => {
+    const accountId = useAccountStore.getState().currentAccountId;
+    if (!accountId) return;
+    if (get().followUpsAccountId !== accountId) set({ followUps: null, followUpsAccountId: null });
+    try {
+      const rows = await api.getDebtFollowUps();
+      if (useAccountStore.getState().currentAccountId !== accountId) return;
+      const followUps: Record<string, DebtFollowUp> = {};
+      for (const row of rows) {
+        followUps[row.debtId] = row;
+        if (row.clientId) followUps[row.clientId] = row;
+      }
+      set({ followUps, followUpsAccountId: accountId });
+    } catch (error) {
+      // Offline: the settings stay unknown (or as last loaded) and are not presented as defaults.
+      console.warn('[debtStore] follow-ups not loaded', error);
+    }
+  },
+
+  setFollowUp: async (debtId, dto) => {
+    const accountId = useAccountStore.getState().currentAccountId;
+    const row = await api.setDebtFollowUp(debtId, dto);
+    if (useAccountStore.getState().currentAccountId !== accountId) return;
+    set((state) => ({
+      followUps: {
+        ...state.followUps,
+        [debtId]: row,
+        [row.debtId]: row,
+        ...(row.clientId ? { [row.clientId]: row } : {}),
+      },
+    }));
+  },
 
   loadDebts: async () => {
     set({ isLoading: true, error: null });
@@ -173,5 +223,13 @@ export const useDebtStore = create<DebtState>()((set, get) => ({
     get().borrowedDebts.reduce((s, d) => s + d.remainingAmount, 0),
 
   reset: () =>
-    set({ lentDebts: [], borrowedDebts: [], isLoading: false, error: null, loadedAccountId: null }),
+    set({
+      lentDebts: [],
+      borrowedDebts: [],
+      isLoading: false,
+      error: null,
+      loadedAccountId: null,
+      followUps: null,
+      followUpsAccountId: null,
+    }),
 }));

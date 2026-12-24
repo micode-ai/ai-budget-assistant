@@ -23,6 +23,18 @@ describe('debt reminder bodies', () => {
   });
 });
 
+describe('debt follow-up copy', () => {
+  const base = { contactName: 'Jan', amount: '50.00', currencyCode: 'PLN' };
+
+  it.each(LANGS)('%s words a borrowed debt differently from a lent one (still unpaid)', (lang) => {
+    const lent = ni18n.debtStillOpenBody(lang, { ...base, type: 'lent' });
+    const borrowed = ni18n.debtStillOpenBody(lang, { ...base, type: 'borrowed' });
+    expect(borrowed).not.toEqual(lent);
+    expect(borrowed).toContain('50.00');
+    expect(lent).toContain('50.00');
+  });
+});
+
 // ABA-653: the group reminder goes to a debtor ("you owe") or a creditor ("you are owed"); the
 // same mistake as ABA-628 would tell a creditor they owe money.
 describe('group reminder copy', () => {
