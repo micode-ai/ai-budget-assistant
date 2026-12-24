@@ -2532,6 +2532,8 @@ model Loan {
   rateType        String    @default("fixed") @map("rate_type")
   // [{date, annualRate, keep}], ascending; `annualRate` above is the starting rate.
   rateChanges     Json      @default("[]") @map("rate_changes")
+  // [{date, amount, keep, expenseId?}], ascending.
+  overpayments    Json      @default("[]")
   matchText       String?   @map("match_text")
   // "True up to the bank": the real balance on a day. Both set or both null.
   balanceOverride Decimal?  @map("balance_override") @db.Decimal(14, 2)

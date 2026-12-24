@@ -151,7 +151,9 @@ Du siehst die Restschuld, den getilgten Anteil, die gezahlten Zinsen, die nächs
 
 **Wenn sich dein Zinssatz ändert**, öffne den Kredit, trage unter **Zinsänderungen** den neuen Zinssatz und das Datum ein, ab dem er gilt, wähle, ob die Bank die Laufzeit oder die Rate beibehält, und tippe auf **Zinssatz geändert**. Raten bis zu diesem Datum bleiben unverändert, die erste danach wird mit dem neuen Zinssatz berechnet. Du siehst, wie sich Rate oder Laufzeitende geändert haben. Der Zinssatz im Kreditformular ist der anfängliche: Hast du ihn schon mit dem neuen überschrieben, trage zuerst wieder den ursprünglichen ein.
 
-Der Plan ist eine Schätzung für gleichbleibende (annuitätische), pünktlich gezahlte Raten. Nach einer Sondertilgung nutze **Mit Kontostand der Bank abgleichen**: Gib die Restschuld der Bank ein, der restliche Plan wird neu berechnet. Kredite brauchen eine Internetverbindung. Das Anlegen erfasst keine Ausgabe.
+**Nach einer Sondertilgung** öffne den Kredit, trage unter **Geleistete Sondertilgungen** Betrag und Datum ein, wähle **Laufzeit verkürzen** oder **Rate senken** und tippe auf **Sondertilgung erfasst**. Der Plan wird ab diesem Datum neu berechnet, und jeder Eintrag zeigt die gesparten Zinsen und Monate. Wird eine Ausgabe mit demselben Betrag gefunden, kannst du sie verknüpfen; sie markiert keine Rate als bezahlt.
+
+Der Plan ist eine Schätzung für gleichbleibende (annuitätische), pünktlich gezahlte Raten. Weicht deine Bank ab, nutze **Mit Kontostand der Bank abgleichen**: Gib die Restschuld der Bank ein, der restliche Plan wird neu berechnet. Kredite brauchen eine Internetverbindung. Das Anlegen erfasst keine Ausgabe.
 
 ## Push-Benachrichtigungen
 

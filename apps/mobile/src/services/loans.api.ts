@@ -1,15 +1,20 @@
 import { httpClient } from './http-client';
-import type { Loan } from '@budget/shared-types';
+import type { Loan, LoanOverpaymentCandidate } from '@budget/shared-types';
 
 export type LoanInput = Pick<
   Loan,
   'name' | 'principal' | 'currencyCode' | 'annualRate' | 'termMonths' | 'startDate' | 'paymentDay' | 'rateType' | 'matchText'
 >;
-export type LoanPatch = Partial<LoanInput & Pick<Loan, 'balanceOverride' | 'balanceAsOf' | 'rateChanges'>>;
+export type LoanPatch = Partial<LoanInput & Pick<Loan, 'balanceOverride' | 'balanceAsOf' | 'rateChanges' | 'overpayments'>>;
 
 export const loansApi = {
   getLoans() {
     return httpClient.request<Loan[]>('/loans');
+  },
+  getLoanOverpaymentCandidates(id: string, date: string, amount: number) {
+    return httpClient.request<LoanOverpaymentCandidate[]>(
+      `/loans/${id}/overpayment-candidates?date=${date}&amount=${amount}`,
+    );
   },
   createLoan(dto: LoanInput) {
     return httpClient.request<Loan>('/loans', { method: 'POST', body: JSON.stringify(dto) });

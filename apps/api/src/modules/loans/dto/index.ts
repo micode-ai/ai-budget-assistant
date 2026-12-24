@@ -25,6 +25,7 @@ const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_AMOUNT = 999_999_999_999;
 const KEEP = ['term', 'instalment'] as const;
 const MAX_RATE_CHANGES = 100;
+const MAX_OVERPAYMENTS = 100;
 
 export class LoanRateChangeDto {
   @Matches(DAY)
@@ -38,6 +39,37 @@ export class LoanRateChangeDto {
 
   @IsIn(KEEP)
   keep: (typeof KEEP)[number];
+}
+
+export class LoanOverpaymentDto {
+  @Matches(DAY)
+  @IsDateString({ strict: true })
+  date: string;
+
+  @IsNumber()
+  @Min(0.01)
+  @Max(MAX_AMOUNT)
+  amount: number;
+
+  @IsIn(KEEP)
+  keep: (typeof KEEP)[number];
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  expenseId?: string | null;
+}
+
+export class OverpaymentCandidatesQueryDto {
+  @Matches(DAY)
+  @IsDateString({ strict: true })
+  date: string;
+
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0.01)
+  @Max(MAX_AMOUNT)
+  amount: number;
 }
 
 export class CreateLoanDto {
@@ -85,6 +117,14 @@ export class CreateLoanDto {
   @ValidateNested({ each: true })
   @Type(() => LoanRateChangeDto)
   rateChanges?: LoanRateChangeDto[];
+
+  @ValidateIf((_, v) => v !== undefined)
+  @IsArray()
+  @ArrayMaxSize(MAX_OVERPAYMENTS)
+  @IsObject({ each: true })
+  @ValidateNested({ each: true })
+  @Type(() => LoanOverpaymentDto)
+  overpayments?: LoanOverpaymentDto[];
 
   @IsOptional()
   @IsString()
@@ -156,6 +196,14 @@ export class UpdateLoanDto {
   @ValidateNested({ each: true })
   @Type(() => LoanRateChangeDto)
   rateChanges?: LoanRateChangeDto[];
+
+  @ValidateIf((_, v) => v !== undefined)
+  @IsArray()
+  @ArrayMaxSize(MAX_OVERPAYMENTS)
+  @IsObject({ each: true })
+  @ValidateNested({ each: true })
+  @Type(() => LoanOverpaymentDto)
+  overpayments?: LoanOverpaymentDto[];
 
   @IsOptional()
   @IsString()

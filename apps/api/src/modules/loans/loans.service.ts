@@ -1,14 +1,57 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import type { Loan as LoanRow, Prisma } from '@prisma/client';
-import type { Loan, LoanPayment, LoanRateChange } from '@budget/shared-types';
+import type {
+  Loan,
+  LoanOverpayment,
+  LoanOverpaymentCandidate,
+  LoanPayment,
+  LoanRateChange,
+} from '@budget/shared-types';
 import { PrismaService } from '../../database/prisma.service';
-import { CreateLoanDto, LoanRateChangeDto, UpdateLoanDto } from './dto';
+import {
+  CreateLoanDto,
+  LoanOverpaymentDto,
+  LoanRateChangeDto,
+  OverpaymentCandidatesQueryDto,
+  UpdateLoanDto,
+} from './dto';
 
 const day = (value: Date) => value.toISOString().slice(0, 10);
 const toDate = (value: string) => new Date(value.slice(0, 10));
 
 /** 600 instalments at most, so a tighter cap than this would cut a real loan's history. */
 const MAX_PAYMENTS = 700;
+
+/** How far from an overpayment's date its expense may be: offered for linking / assumed to be it. */
+const CANDIDATE_WINDOW_DAYS = 7;
+const SAME_PAYMENT_DAYS = 3;
+const MAX_CANDIDATES = 5;
+
+const shiftDays = (value: string, days: number) => new Date(toDate(value).getTime() + days * 86_400_000);
+
+/** Written only by `toOverpayments`, from a validated DTO. */
+const storedOverpayments = (row: LoanRow) => (row.overpayments ?? []) as unknown as LoanOverpayment[];
+
+/** An overpayment must not tick an instalment: drop its expense, or its twin when none is linked. */
+function withoutOverpayments(
+  expenses: { id: string; date: Date; amount: Prisma.Decimal | number }[],
+  overpayments: LoanOverpayment[],
+): LoanPayment[] {
+  const linked = new Set(overpayments.map((o) => o.expenseId).filter(Boolean));
+  const left = expenses
+    .filter((e) => !linked.has(e.id))
+    .map((e) => ({ date: day(e.date), amount: Number(e.amount) }));
+  for (const o of overpayments) {
+    if (o.expenseId) continue;
+    const gap = (p: LoanPayment) => Math.abs(toDate(p.date).getTime() - toDate(o.date).getTime()) / 86_400_000;
+    let twin = -1;
+    left.forEach((p, i) => {
+      if (p.amount === o.amount && gap(p) <= SAME_PAYMENT_DAYS && (twin < 0 || gap(p) < gap(left[twin]))) twin = i;
+    });
+    if (twin >= 0) left.splice(twin, 1);
+  }
+  return left;
+}
 
 @Injectable()
 export class LoansService {
@@ -24,6 +67,7 @@ export class LoansService {
     const asOf = dto.balanceAsOf ?? null;
     this.assertBalancePair(balance, asOf);
     this.assertChangesAfterStart(dto.rateChanges ?? [], dto.startDate.slice(0, 10));
+    this.assertOverpaymentsAfterStart(dto.overpayments ?? [], dto.startDate.slice(0, 10));
     const row = await this.prisma.loan.create({
       data: {
         accountId,
@@ -37,6 +81,7 @@ export class LoansService {
         rateType: dto.rateType ?? 'fixed',
         matchText: dto.matchText?.trim() || null,
         rateChanges: this.toRateChanges(dto.rateChanges ?? []),
+        overpayments: this.toOverpayments(dto.overpayments ?? []),
         balanceOverride: balance,
         balanceAsOf: asOf ? toDate(asOf) : null,
       },
@@ -54,6 +99,10 @@ export class LoansService {
       dto.rateChanges ?? ((existing.rateChanges ?? []) as unknown as LoanRateChange[]),
       dto.startDate ?? day(existing.startDate),
     );
+    this.assertOverpaymentsAfterStart(
+      dto.overpayments ?? storedOverpayments(existing),
+      dto.startDate ?? day(existing.startDate),
+    );
 
     const row = await this.prisma.loan.update({
       where: { id },
@@ -67,6 +116,7 @@ export class LoansService {
         paymentDay: dto.paymentDay,
         rateType: dto.rateType,
         rateChanges: dto.rateChanges && this.toRateChanges(dto.rateChanges),
+        overpayments: dto.overpayments && this.toOverpayments(dto.overpayments),
         matchText: dto.matchText === undefined ? undefined : dto.matchText?.trim() || null,
         balanceOverride: dto.balanceOverride,
         balanceAsOf:
@@ -79,6 +129,42 @@ export class LoansService {
   async remove(accountId: string, id: string): Promise<void> {
     await this.findOwned(accountId, id);
     await this.prisma.loan.delete({ where: { id } });
+  }
+
+  /** Expenses that could be the payment behind an overpayment of this size and day. */
+  async overpaymentCandidates(
+    accountId: string,
+    userId: string,
+    id: string,
+    query: OverpaymentCandidatesQueryDto,
+  ): Promise<LoanOverpaymentCandidate[]> {
+    const loan = await this.findOwned(accountId, id);
+    const linked = storedOverpayments(loan).flatMap((o) => (o.expenseId ? [o.expenseId] : []));
+    const expenses = await this.prisma.expense.findMany({
+      where: {
+        accountId,
+        id: { notIn: linked },
+        isDeleted: false,
+        isPlanned: false,
+        isDebt: false,
+        currencyCode: loan.currencyCode,
+        amount: query.amount,
+        date: {
+          gte: shiftDays(query.date, -CANDIDATE_WINDOW_DAYS),
+          lte: shiftDays(query.date, CANDIDATE_WINDOW_DAYS),
+        },
+        OR: [{ isPrivate: false }, { userId }],
+      },
+      select: { id: true, date: true, amount: true, merchant: true, description: true },
+      orderBy: { date: 'desc' },
+      take: MAX_CANDIDATES,
+    });
+    return expenses.map((e) => ({
+      id: e.id,
+      date: day(e.date),
+      amount: Number(e.amount),
+      title: e.merchant || e.description || '',
+    }));
   }
 
   private async findOwned(accountId: string, id: string): Promise<LoanRow> {
@@ -97,6 +183,18 @@ export class LoansService {
     if (changes.some((c) => c.date < startDate)) {
       throw new BadRequestException('A rate change cannot be dated before the payout date');
     }
+  }
+
+  private assertOverpaymentsAfterStart(overpayments: { date: string }[], startDate: string): void {
+    if (overpayments.some((o) => o.date < startDate)) {
+      throw new BadRequestException('An overpayment cannot be dated before the payout date');
+    }
+  }
+
+  private toOverpayments(overpayments: LoanOverpaymentDto[]): Prisma.InputJsonObject[] {
+    return [...overpayments]
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map(({ date, amount, keep, expenseId }) => ({ date, amount, keep, expenseId: expenseId ?? null }));
   }
 
   /** Plain objects for the JSON column, ascending by date, one per date. */
@@ -126,11 +224,11 @@ export class LoansService {
         date: { gte: row.startDate },
         OR: [{ merchant: contains }, { description: contains }],
       },
-      select: { date: true, amount: true },
+      select: { id: true, date: true, amount: true },
       orderBy: { date: 'desc' },
       take: MAX_PAYMENTS,
     });
-    return expenses.map((e) => ({ date: day(e.date), amount: Number(e.amount) }));
+    return withoutOverpayments(expenses, storedOverpayments(row));
   }
 
   private async toLoan(row: LoanRow): Promise<Loan> {
@@ -147,6 +245,7 @@ export class LoansService {
       rateType: row.rateType === 'variable' ? 'variable' : 'fixed',
       // Written only by `toRateChanges`, from a validated DTO.
       rateChanges: (row.rateChanges ?? []) as unknown as LoanRateChange[],
+      overpayments: storedOverpayments(row),
       matchText: row.matchText,
       balanceOverride: row.balanceOverride === null ? null : Number(row.balanceOverride),
       balanceAsOf: row.balanceAsOf ? day(row.balanceAsOf) : null,

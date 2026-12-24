@@ -3331,7 +3331,9 @@ Zobaczysz, ile zostało do spłaty, jaką część kapitału spłacono, zapłaco
 
 **Gdy bank zmieni oprocentowanie**, otwórz kredyt i w sekcji **Zmiany oprocentowania** wpisz nową stawkę i datę, od której obowiązuje, wybierz, czy bank zachowuje okres czy ratę, i dotknij **Zmieniło się oprocentowanie**. Raty do tego dnia pozostają bez zmian, pierwsza po nim jest liczona według nowej stawki. Widać, jak zmieniła się rata lub data spłaty. Oprocentowanie w formularzu kredytu to stawka początkowa: jeśli zastąpiłeś ją już nową, najpierw przywróć pierwotną.
 
-Harmonogram to szacunek dla rat równych płaconych na czas. Po nadpłacie użyj **Uzgodnij saldo z bankiem**: wpisz saldo z banku, a reszta harmonogramu zostanie przeliczona. Kredyty wymagają internetu. Dodanie kredytu nie tworzy wydatku.
+**Po nadpłacie** otwórz kredyt, w sekcji **Wykonane nadpłaty** wpisz kwotę i datę, wybierz **Skróć okres** lub **Obniż ratę** i dotknij **Nadpłaciłem**. Harmonogram przeliczy się od tej daty, a przy każdej nadpłacie zobaczysz zaoszczędzone odsetki i miesiące. Jeśli znajdzie się wydatek o tej samej kwocie, możesz go powiązać; nie oznaczy on żadnej raty jako zapłaconej.
+
+Harmonogram to szacunek dla rat równych płaconych na czas. Jeśli bank podaje inne liczby, użyj **Uzgodnij saldo z bankiem**: wpisz saldo z banku, a reszta harmonogramu zostanie przeliczona. Kredyty wymagają internetu. Dodanie kredytu nie tworzy wydatku.
 
 ## Powiadomienia push
 

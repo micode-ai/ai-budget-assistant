@@ -2,12 +2,15 @@
  * Annuity amortisation for bank loans. Pure; the schedule is an estimate that assumes every
  * instalment is paid on time. Contract: docs/contracts/loan-and-mortgage-schedule.md.
  */
-import type { Loan, LoanPayment, LoanRateChange } from '@budget/shared-types';
+import type { Loan, LoanOverpayment, LoanPayment, LoanRateChange } from '@budget/shared-types';
 
 export type LoanTerms = Pick<
   Loan,
   'principal' | 'annualRate' | 'termMonths' | 'startDate' | 'paymentDay' | 'balanceOverride' | 'balanceAsOf'
-> & { rateChanges?: LoanRateChange[] }; // absent from an API older than rate changes
+> & {
+  rateChanges?: LoanRateChange[]; // absent from an API older than rate changes
+  overpayments?: LoanOverpayment[]; // likewise
+};
 
 export interface ScheduleRow {
   index: number; // 1-based
@@ -82,20 +85,23 @@ function instalmentsToClear(balance: number, annualRate: number, instalment: num
   return count;
 }
 
-type ScheduleEvent = { date: string; change?: LoanRateChange; balance?: number };
+type ScheduleEvent = { date: string; change?: LoanRateChange; extra?: LoanOverpayment; balance?: number };
+
+// On one day: the rate, then the money paid, then the bank's balance (which already includes it).
+const eventOrder = (event: ScheduleEvent) => (event.change ? 0 : event.extra ? 1 : 2);
 
 /**
- * Month by month. A rate change or a true-up takes effect from the first instalment dated after it.
- * A change keeps the term (new instalment) or the instalment (new end); a true-up re-amortises the
- * bank's balance over what is left of the term, past it as one instalment.
+ * Month by month. A rate change, an overpayment or a true-up takes effect from the first instalment
+ * dated after it. A change or an overpayment keeps the term (new instalment) or the instalment (new
+ * end); a true-up re-amortises the bank's balance over what is left of the term, past it as one instalment.
  */
 export function buildSchedule(loan: LoanTerms): ScheduleRow[] {
   const { principal, termMonths, startDate, paymentDay, balanceOverride, balanceAsOf, rateChanges = [] } = loan;
 
   const events: ScheduleEvent[] = rateChanges.map((change) => ({ date: change.date, change }));
+  for (const extra of loan.overpayments ?? []) events.push({ date: extra.date, extra });
   if (balanceOverride != null && balanceAsOf != null) events.push({ date: balanceAsOf, balance: balanceOverride });
-  // A change dated the same day as the true-up goes first.
-  events.sort((a, b) => a.date.localeCompare(b.date) || (a.change ? -1 : 1));
+  events.sort((a, b) => a.date.localeCompare(b.date) || eventOrder(a) - eventOrder(b));
 
   const rows: ScheduleRow[] = [];
   let rate = loan.annualRate;
@@ -108,13 +114,18 @@ export function buildSchedule(loan: LoanTerms): ScheduleRow[] {
   for (let k = 1; (left > 0 && k <= end) || next < events.length; k++) {
     const date = instalmentDate(startDate, paymentDay, k);
     for (; next < events.length && events[next].date < date; next++) {
-      const { change, balance } = events[next];
+      const { change, extra, balance } = events[next];
       if (change) rate = change.annualRate;
-      else left = balance!;
+      else if (extra) {
+        left = cents(Math.max(0, left - extra.amount));
+        if (left === 0) continue; // repaid: nothing to recompute
+      } else left = balance!;
       end = Math.max(end, k);
-      // Keeping the instalment only works while it still covers the interest.
-      if (change?.keep === 'instalment' && charged > cents(left * (rate / 1200))) {
-        instalment = charged;
+      // Keeping the instalment only works while it still covers the interest. After an overpayment it
+      // is the scheduled one, which already reflects a rate change from the same month.
+      const held = extra ? instalment : charged;
+      if ((change ?? extra)?.keep === 'instalment' && held > cents(left * (rate / 1200))) {
+        instalment = held;
         end = Math.min(MAX_INSTALMENTS, k - 1 + instalmentsToClear(left, rate, instalment));
         end = Math.max(end, k);
       } else {
@@ -160,6 +171,44 @@ export function rateChangeEffects(loan: LoanTerms): RateChangeEffect[] {
   });
 }
 
+export interface OverpaymentRecord {
+  overpayment: LoanOverpayment;
+  interestSaved: number;
+  monthsSaved: number;
+}
+
+export interface OverpaymentHistory {
+  records: OverpaymentRecord[];
+  interestSaved: number;
+  monthsSaved: number;
+}
+
+/**
+ * What each recorded overpayment saved over the life of the loan, given the earlier ones. Computed from
+ * the terms: a bank balance entered after the first of them already contains the payments, and using it
+ * in the "without" schedule would hide the saving.
+ */
+export function overpaymentHistory(loan: LoanTerms): OverpaymentHistory {
+  const paid = [...(loan.overpayments ?? [])].sort((a, b) => a.date.localeCompare(b.date));
+  if (!paid.length) return { records: [], interestSaved: 0, monthsSaved: 0 };
+  const earlierBalance = loan.balanceAsOf != null && loan.balanceAsOf < paid[0].date;
+  const terms = earlierBalance ? loan : { ...loan, balanceOverride: null, balanceAsOf: null };
+  const totals = (count: number) => {
+    const rows = buildSchedule({ ...terms, overpayments: paid.slice(0, count) });
+    return { months: rows.length, interest: rows.reduce((sum, row) => sum + row.interest, 0) };
+  };
+
+  const steps = [totals(0), ...paid.map((_, i) => totals(i + 1))];
+  const saved = (from: number, to: number) => ({
+    interestSaved: cents(steps[from].interest - steps[to].interest),
+    monthsSaved: steps[from].months - steps[to].months,
+  });
+  return {
+    records: paid.map((overpayment, i) => ({ overpayment, ...saved(i, i + 1) })),
+    ...saved(0, paid.length),
+  };
+}
+
 export function loanStatus(loan: LoanTerms, today: string): LoanStatus {
   const rows = buildSchedule(loan);
   const paid = rows.filter((row) => row.date <= today);
@@ -169,7 +218,14 @@ export function loanStatus(loan: LoanTerms, today: string): LoanStatus {
   const last = paid[paid.length - 1];
   const truedUp =
     balanceOverride != null && balanceAsOf != null && balanceAsOf <= today && (!last || last.date <= balanceAsOf);
-  const remaining = truedUp ? balanceOverride : last ? last.balance : principal;
+  // Money paid since the last figure above is off the balance already. A row covers what was paid
+  // before its day; the bank's balance also covers its own day.
+  const since = (loan.overpayments ?? []).filter(
+    (o) => o.date <= today && (truedUp ? o.date > balanceAsOf : !last || o.date >= last.date),
+  );
+  const base = truedUp ? balanceOverride : last ? last.balance : principal;
+  const remaining = cents(Math.max(0, base - since.reduce((sum, o) => sum + o.amount, 0)));
+  const clearedOn = remaining === 0 && since.length ? since.map((o) => o.date).sort()[since.length - 1] : null;
 
   return {
     remaining,
@@ -177,7 +233,7 @@ export function loanStatus(loan: LoanTerms, today: string): LoanStatus {
     percentRepaid: Math.min(100, Math.max(0, Math.round(((principal - remaining) / principal) * 100))),
     paidCount: paid.length,
     next: remaining > 0 ? (upcoming[0] ?? null) : null,
-    payoffDate: rows.length ? rows[rows.length - 1].date : balanceAsOf,
+    payoffDate: clearedOn ?? (rows.length ? rows[rows.length - 1].date : balanceAsOf),
     monthsLeft: remaining > 0 ? upcoming.length : 0,
   };
 }

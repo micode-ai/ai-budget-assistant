@@ -10,7 +10,8 @@ Separate from informal debts (`isDebt` rows) and instalment plans.
 - `apps/api/src/modules/loans/` — CRUD and payment matching
 - `apps/mobile/src/features/loans/amortization.ts` — all the maths
 - `apps/mobile/app/loans/`, `apps/mobile/src/components/loans/`, `apps/mobile/src/stores/loanStore.ts`
-- Contracts: `docs/contracts/loan-and-mortgage-schedule.md`, `docs/contracts/loan-interest-rate-change-history.md`
+- Contracts: `docs/contracts/loan-and-mortgage-schedule.md`, `docs/contracts/loan-interest-rate-change-history.md`,
+  `docs/contracts/record-loan-overpayment.md`
 
 ## Key concepts
 **Only the terms are stored.** The device computes the schedule, so there is no API twin of the maths.
@@ -23,6 +24,10 @@ it. The schedule is walked month by month; a change applies from the first insta
 (no daily proration) and keeps either the term or the instalment. Changes before a true-up shape the
 history, later ones apply to the bank's balance.
 
+**Recorded overpayments** are a second JSON list (`overpayments`), applied like a rate change: the
+balance drops and the next instalment is computed on it, keeping the term or the instalment. No daily
+proration; the bank-balance true-up corrects for how a bank really booked it.
+
 **Payment matching is server-side** because SQLite is empty on web: expenses in the loan's currency whose
 merchant or description contains `matchText`. A match only ticks a row, it never changes the balance.
 
@@ -33,6 +38,13 @@ merchant or description contains `matchText`. A match only ticks a row, it never
 - A PATCH replaces the whole `rateChanges` list; omitting it keeps it, so an older app cannot erase it.
 - Keeping the instalment falls back to keeping the term when the instalment would not cover the
   interest; otherwise the balance grows and the loan never ends.
+- A PATCH replaces the whole `overpayments` list too; omitting it keeps it.
+- On one date the order is rate change, overpayment, true-up: the bank's balance already contains the
+  payment, so it is never taken off twice.
+- The saving ignores a true-up dated on or after the first overpayment. Keeping it would put the paid
+  money into the "without" schedule and show a saving of zero.
+- An overpayment never ticks an instalment: its linked expense is left out of `payments`, or without a
+  link one payment of exactly that amount within 3 days.
 - A loan is shown in its own currency and never converted.
 - Loan amounts are read with `parseLoanNumber`, not `parseAmount`: the latter reads "250 000" as 250.
 - Matching filters on `merchant`/`description` through Prisma, so the private-expense middleware keeps
@@ -43,9 +55,11 @@ merchant or description contains `matchText`. A match only ticks a row, it never
 - A rate overwritten in the edit form before rate changes existed stays as the starting rate until
   the user restores it.
 - No reminder when a fixed-rate period ends.
-- An overpayment made with the same payment text can tick the neighbouring instalment.
+- An early repayment fee is not recorded, so the saving is before fees.
+- One expense that paid the instalment and the extra together cannot be linked (amounts must be equal).
 - Not in reminders, AI or bots, net worth, cash-flow forecast or per-account backup (the full export has it).
 
 ## History
 [ABA-1006](https://github.com/micode-ai/ai-budget-assistant/issues/1049) built it (idea `loan-and-mortgage-schedule`).
 [ABA-1015](https://github.com/micode-ai/ai-budget-assistant/issues/1058) added dated rate changes (idea `loan-interest-rate-change-history`).
+[ABA-1034](https://github.com/micode-ai/ai-budget-assistant/issues/1077) added recorded overpayments (idea `record-loan-overpayment`).

@@ -151,7 +151,9 @@ The loan shows what is left to repay, the share of principal repaid, interest pa
 
 **When your rate changes**, open the loan and, under **Rate changes**, enter the new rate and the date it applies from, choose whether your bank keeps the term or the instalment, and tap **Rate changed**. Instalments up to that date stay as they were; the first one after it uses the new rate. The loan shows how the instalment or the payoff date changed. The rate on the loan form is the one the loan started with: if you already overwrote it with the new one, set the original back first.
 
-The schedule is an estimate for equal (annuity) instalments paid on time. After an overpayment, use **Match the bank balance**: enter what your bank shows today and the rest of the schedule is recalculated. Loans need an internet connection. Adding a loan records no expense.
+**After you overpay**, open the loan and, under **Overpayments made**, enter the amount and date, choose **Shorten the term** or **Lower the instalment**, and tap **I overpaid**. The schedule is recalculated from that date, and each entry shows the interest and months it saved. If an expense with the same amount is found, you can link it; it will not mark an instalment as paid.
+
+The schedule is an estimate for equal (annuity) instalments paid on time. If your bank's figures differ, use **Match the bank balance**: enter what your bank shows today and the rest of the schedule is recalculated. Loans need an internet connection. Adding a loan records no expense.
 
 ## Push Reminders
 

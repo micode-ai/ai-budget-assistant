@@ -3337,7 +3337,9 @@ Je ziet wat er openstaat, welk deel is afgelost, de betaalde rente, de volgende 
 
 **Als je rente wijzigt**, open je de lening, vul je onder **Rentewijzigingen** de nieuwe rente in en de datum vanaf wanneer die geldt, kies je of de bank de looptijd of het termijnbedrag behoudt en tik je op **Rente gewijzigd**. Termijnen tot die datum blijven zoals ze waren; de eerste daarna gebruikt de nieuwe rente. Je ziet hoe het termijnbedrag of de einddatum is veranderd. De rente in het leningformulier is de beginrente: heb je die al door de nieuwe vervangen, zet dan eerst de oorspronkelijke terug.
 
-Het schema is een schatting voor gelijke (annuïtaire) termijnen die op tijd worden betaald. Gebruik na extra aflossen **Gelijktrekken met de bank**: vul het saldo van de bank in en de rest wordt herberekend. Leningen vereisen internet. Een lening toevoegen boekt geen uitgave.
+**Na extra aflossen** open je de lening, vul je onder **Gedane extra aflossingen** het bedrag en de datum in, kies je **Looptijd verkorten** of **Termijn verlagen** en tik je op **Extra afgelost**. Het schema wordt vanaf die datum herberekend en elke regel toont de bespaarde rente en maanden. Wordt er een uitgave met hetzelfde bedrag gevonden, dan kun je die koppelen; die markeert geen termijn als betaald.
+
+Het schema is een schatting voor gelijke (annuïtaire) termijnen die op tijd worden betaald. Wijken de cijfers van de bank af, gebruik dan **Gelijktrekken met de bank**: vul het saldo van de bank in en de rest wordt herberekend. Leningen vereisen internet. Een lening toevoegen boekt geen uitgave.
 
 ## Pushherinneringen
 

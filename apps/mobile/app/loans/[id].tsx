@@ -11,6 +11,7 @@ import { EmptyState } from '@/components/shared/EmptyState';
 import { LoadGate } from '@/components/loans/LoadGate';
 import { OverpaymentCard } from '@/components/loans/OverpaymentCard';
 import { RateChangeCard } from '@/components/loans/RateChangeCard';
+import { RecordedOverpaymentsCard } from '@/components/loans/RecordedOverpaymentsCard';
 import { ScheduleTable } from '@/components/loans/ScheduleTable';
 import { TrueUpCard } from '@/components/loans/TrueUpCard';
 import { createLoanStyles } from '@/components/loans/loanStyles';
@@ -86,6 +87,7 @@ export default function LoanDetailScreen() {
         </View>
 
         {status.next && <OverpaymentCard loan={loan} instalment={status.next.payment} today={today} />}
+        {(canEdit || !!loan.overpayments?.length) && <RecordedOverpaymentsCard loan={loan} today={today} canEdit={canEdit} />}
         {(canEdit || !!loan.rateChanges?.length) && <RateChangeCard loan={loan} today={today} canEdit={canEdit} />}
         {canEdit && <TrueUpCard loan={loan} today={today} />}
         <ScheduleTable rows={rows} matched={matched} currencyCode={loan.currencyCode} today={today} />

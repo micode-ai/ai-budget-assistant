@@ -9,6 +9,22 @@ export interface LoanRateChange {
   keep: LoanRateKeep;
 }
 
+/** Money paid on top of the instalments. `keep`: 'instalment' shortens the term, 'term' lowers it. */
+export interface LoanOverpayment {
+  date: string; // YYYY-MM-DD, the day the bank took the money
+  amount: number; // in the loan's currency
+  keep: LoanRateKeep;
+  expenseId?: string | null; // the expense that paid it
+}
+
+/** An expense that could be the one behind an overpayment. */
+export interface LoanOverpaymentCandidate {
+  id: string;
+  date: string; // YYYY-MM-DD
+  amount: number;
+  title: string;
+}
+
 export interface LoanPayment {
   date: string; // YYYY-MM-DD
   amount: number;
@@ -24,6 +40,8 @@ export interface Loan {
   annualRate: number; // percent per year, the rate the loan started with
   /** Later rates, ascending by date. */
   rateChanges: LoanRateChange[];
+  /** Recorded overpayments, ascending by date. */
+  overpayments: LoanOverpayment[];
   termMonths: number;
   startDate: string; // YYYY-MM-DD, disbursement
   paymentDay: number; // 1..31, clamped to the month

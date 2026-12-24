@@ -8,11 +8,12 @@ import {
   Param,
   Patch,
   Post,
+  Query,
   Req,
   UseGuards,
 } from '@nestjs/common';
 import { LoansService } from './loans.service';
-import { CreateLoanDto, UpdateLoanDto } from './dto';
+import { CreateLoanDto, OverpaymentCandidatesQueryDto, UpdateLoanDto } from './dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 import { ViewerBlockGuard } from '../accounts/guards/account-role.guard';
@@ -26,6 +27,15 @@ export class LoansController {
   @Get()
   findAll(@Req() req: AuthenticatedRequest) {
     return this.service.findAll(req.accountId);
+  }
+
+  @Get(':id/overpayment-candidates')
+  overpaymentCandidates(
+    @Req() req: AuthenticatedRequest,
+    @Param('id') id: string,
+    @Query() query: OverpaymentCandidatesQueryDto,
+  ) {
+    return this.service.overpaymentCandidates(req.accountId, req.user.id, id, query);
   }
 
   @Post()

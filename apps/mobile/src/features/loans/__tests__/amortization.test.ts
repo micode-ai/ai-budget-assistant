@@ -5,6 +5,7 @@ import {
   loanStatus,
   matchedInstalments,
   overpaymentEffect,
+  overpaymentHistory,
   parseLoanNumber,
   rateChangeEffects,
   type LoanTerms,
@@ -176,3 +177,65 @@ describe('loan rate changes', () => {
     expect(effect.interestSaved).toBeGreaterThan(overpaymentEffect(loan, 100, today).interestSaved);
   });
 });
+
+describe('recorded overpayments', () => {
+  // Instalments fall on the 10th from 2025-02-10.
+  const paid = (date: string, amount: number, keep: 'term' | 'instalment' = 'instalment') => ({ date, amount, keep });
+  const original = buildSchedule(loan);
+
+  it('shortens the term when the instalment is kept', () => {
+    const rows = buildSchedule({ ...loan, overpayments: [paid('2026-01-01', 10000)] });
+    expect(rows.slice(0, 11)).toEqual(original.slice(0, 11));
+    expect(rows[11].payment).toBe(599.55);
+    expect(rows.length).toBeLessThan(300);
+    expect(sum(rows.map((r) => r.principal))).toBe(90000);
+  });
+
+  it('lowers the instalment when the term is kept', () => {
+    const rows = buildSchedule({ ...loan, overpayments: [paid('2026-01-01', 10000, 'term')] });
+    expect(rows).toHaveLength(360);
+    expect(rows[11].payment).toBe(annuityPayment(rows[10].balance - 10000, 6, 349));
+    expect(rows[11].payment).toBeLessThan(599.55);
+  });
+
+  it('holds the lowered instalment through a rate change of the same month', () => {
+    const rows = buildSchedule({
+      ...loan,
+      overpayments: [paid('2026-01-01', 10000, 'term')],
+      rateChanges: [{ date: '2026-01-05', annualRate: 6, keep: 'instalment' }],
+    });
+    expect(rows[11].payment).toBeLessThan(599.55);
+    expect(rows).toHaveLength(360);
+  });
+
+  it('takes the money off what is left from its date, before the next instalment', () => {
+    const withIt = { ...loan, overpayments: [paid('2025-03-10', 10000)] };
+    const before = loanStatus(loan, '2025-03-15').remaining;
+    expect(loanStatus(withIt, '2025-03-09').remaining).toBe(99900.45);
+    expect(loanStatus(withIt, '2025-03-15').remaining).toBe(Math.round((before - 10000) * 100) / 100);
+    expect(loanStatus(withIt, '2025-04-10').remaining).toBe(buildSchedule(withIt)[2].balance);
+  });
+
+  it('does not take it twice from a bank balance that includes it', () => {
+    const trued = { ...loan, overpayments: [paid('2025-03-20', 10000)], balanceOverride: 80000, balanceAsOf: '2025-03-20' };
+    expect(loanStatus(trued, '2025-03-25').remaining).toBe(80000);
+    expect(overpaymentHistory(trued).interestSaved).toBeGreaterThan(0);
+  });
+
+  it('closes the loan when it pays everything off', () => {
+    const status = loanStatus({ ...loan, overpayments: [paid('2025-03-20', 500000)] }, '2025-03-20');
+    expect(status).toMatchObject({ remaining: 0, monthsLeft: 0, next: null, payoffDate: '2025-03-20' });
+  });
+
+  it('reports what each one saved, adding up to the total', () => {
+    const history = overpaymentHistory({
+      ...loan,
+      overpayments: [paid('2027-01-01', 5000), paid('2026-01-01', 10000)],
+    });
+    expect(history.records.map((r) => r.overpayment.date)).toEqual(['2026-01-01', '2027-01-01']);
+    expect(history.records.every((r) => r.interestSaved > 0 && r.monthsSaved > 0)).toBe(true);
+    expect(history.interestSaved).toBeCloseTo(sum(history.records.map((r) => r.interestSaved)), 1);
+    expect(history.monthsSaved).toBe(sum(history.records.map((r) => r.monthsSaved)));
+  });
+});
+

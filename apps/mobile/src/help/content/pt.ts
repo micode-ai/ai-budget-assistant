@@ -3357,7 +3357,9 @@ Vê o que falta pagar, a parte amortizada, os juros pagos, a próxima prestaçã
 
 **Se a sua taxa mudar**, abra o empréstimo e, em **Alterações de taxa**, indique a nova taxa e a data a partir da qual se aplica, escolha se o banco mantém o prazo ou a prestação e toque em **A taxa mudou**. As prestações até essa data mantêm-se; a primeira depois dela usa a nova taxa. Vê como mudou a prestação ou a data final. A taxa no formulário é a inicial: se já a substituiu pela nova, reponha primeiro a original.
 
-O plano é uma estimativa para prestações constantes pagas a tempo. Após uma amortização antecipada, use **Acertar com o saldo do banco**: introduza o saldo do banco e o resto é recalculado. Os empréstimos precisam de ligação à Internet. Adicionar um não regista qualquer despesa.
+**Depois de amortizar**, abra o empréstimo e, em **Amortizações antecipadas**, introduza o valor e a data, escolha **Encurtar o prazo** ou **Baixar a prestação** e toque em **Amortizei**. O plano é recalculado a partir dessa data e cada registo mostra os juros e meses poupados. Se existir uma despesa com o mesmo valor, pode ligá-la; ela não marca nenhuma prestação como paga.
+
+O plano é uma estimativa para prestações constantes pagas a tempo. Se os valores do banco forem diferentes, use **Acertar com o saldo do banco**: introduza o saldo do banco e o resto é recalculado. Os empréstimos precisam de ligação à Internet. Adicionar um não regista qualquer despesa.
 
 ## Lembretes por notificação
 

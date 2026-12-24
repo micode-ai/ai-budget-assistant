@@ -151,7 +151,9 @@ Você vê quanto falta, a parte já paga, os juros pagos, a próxima parcela, a 
 
 **Se sua taxa mudar**, abra o empréstimo e, em **Mudanças de taxa**, informe a nova taxa e a data a partir da qual ela vale, escolha se o banco mantém o prazo ou a parcela e toque em **A taxa mudou**. As parcelas até essa data continuam como estavam; a primeira depois dela usa a nova taxa. Você vê como mudou a parcela ou a data final. A taxa no formulário é a inicial: se você já a substituiu pela nova, restaure antes a original.
 
-O cronograma é uma estimativa para parcelas fixas pagas em dia. Depois de uma amortização, use **Ajustar ao saldo do banco**: informe o saldo do banco e o restante é recalculado. Empréstimos precisam de internet. Adicionar um não registra nenhuma despesa.
+**Depois de amortizar**, abra o empréstimo e, em **Amortizações antecipadas**, informe o valor e a data, escolha **Encurtar o prazo** ou **Reduzir a parcela** e toque em **Amortizei**. O cronograma é recalculado a partir dessa data e cada registro mostra os juros e meses economizados. Se houver uma despesa com o mesmo valor, você pode vinculá-la; ela não marca nenhuma parcela como paga.
+
+O cronograma é uma estimativa para parcelas fixas pagas em dia. Se os números do banco forem diferentes, use **Ajustar ao saldo do banco**: informe o saldo do banco e o restante é recalculado. Empréstimos precisam de internet. Adicionar um não registra nenhuma despesa.
 
 ## Lembretes por notificação
 

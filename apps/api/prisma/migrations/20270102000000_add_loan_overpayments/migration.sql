@@ -1,0 +1,1 @@
+ALTER TABLE "loans" ADD COLUMN "overpayments" JSONB NOT NULL DEFAULT '[]';

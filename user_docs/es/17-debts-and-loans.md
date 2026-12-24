@@ -151,7 +151,9 @@ Verás lo pendiente, la parte amortizada, los intereses pagados, la próxima cuo
 
 **Si cambia tu tipo de interés**, abre el préstamo y en **Cambios de tipo** introduce el nuevo tipo y la fecha desde la que se aplica, elige si el banco mantiene el plazo o la cuota y toca **Ha cambiado el tipo**. Las cuotas hasta esa fecha no cambian; la primera posterior usa el nuevo tipo. Verás cómo han cambiado la cuota o la fecha final. El tipo del formulario es el inicial: si ya lo sustituiste por el nuevo, restaura antes el original.
 
-El cuadro es una estimación para cuotas constantes pagadas a tiempo. Tras una amortización anticipada, usa **Ajustar al saldo del banco**: introduce el saldo del banco y el resto se recalcula. Los préstamos necesitan conexión. Añadir uno no registra ningún gasto.
+**Cuando amortices**, abre el préstamo y, en **Amortizaciones anticipadas**, introduce el importe y la fecha, elige **Acortar el plazo** o **Reducir la cuota** y pulsa **He amortizado**. El cuadro se recalcula desde esa fecha y cada entrada muestra los intereses y meses ahorrados. Si hay un gasto con el mismo importe, puedes vincularlo; no marcará ninguna cuota como pagada.
+
+El cuadro es una estimación para cuotas constantes pagadas a tiempo. Si las cifras del banco difieren, usa **Ajustar al saldo del banco**: introduce el saldo del banco y el resto se recalcula. Los préstamos necesitan conexión. Añadir uno no registra ningún gasto.
 
 ## Notificaciones push
 
