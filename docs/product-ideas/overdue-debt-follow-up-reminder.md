@@ -1,7 +1,7 @@
 ---
 id: overdue-debt-follow-up-reminder
 title: 'Follow up on an overdue debt until it is settled or snoozed'
-status: building
+status: shipped
 priority: P3
 created_at: 2026-12-24
 jira_ticket:

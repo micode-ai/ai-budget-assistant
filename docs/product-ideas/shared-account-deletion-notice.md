@@ -1,7 +1,7 @@
 ---
 id: shared-account-deletion-notice
 title: 'Tell members when a shared account is deleted or restored'
-status: building
+status: shipped
 priority: P2
 created_at: 2026-12-24
 jira_ticket:
