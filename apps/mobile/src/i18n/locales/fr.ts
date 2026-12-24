@@ -661,6 +661,13 @@ export default {
     saving: 'Enregistrement...',
     saveExpense: 'Enregistrer la dépense',
   },
+  incomeDocuments: {
+    rowLabel: 'Ce revenu a un document',
+    error: {
+      limit: 'Vous pouvez joindre jusqu’à 3 documents à un revenu.',
+      encrypted: 'Impossible de joindre des documents à un revenu chiffré.',
+    },
+  },
   expenseDocuments: {
     title: 'Documents',
     add: 'Ajouter un document',

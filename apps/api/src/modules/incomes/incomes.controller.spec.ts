@@ -6,6 +6,7 @@ import { IncomesController } from './incomes.controller';
 import { IncomesService } from './incomes.service';
 import { IncomeBulkService } from './income-bulk.service';
 import { IncomeRefundService } from './income-refund.service';
+import { IncomeDocumentsService } from './income-documents.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 
@@ -31,6 +32,8 @@ describe('IncomesController routing', () => {
     bulkUpdate: jest.fn().mockResolvedValue({ updated: 2 }),
   };
 
+  const documentsService = { marks: jest.fn().mockResolvedValue({ incomeIds: ['inc-1'] }) };
+
   beforeAll(async () => {
     const moduleRef: TestingModule = await Test.createTestingModule({
       controllers: [IncomesController],
@@ -38,6 +41,7 @@ describe('IncomesController routing', () => {
         { provide: IncomesService, useValue: incomesService },
         { provide: IncomeBulkService, useValue: incomeBulkService },
         { provide: IncomeRefundService, useValue: {} },
+        { provide: IncomeDocumentsService, useValue: documentsService },
         { provide: TransactionRevisionsService, useValue: { list: jest.fn() } },
       ],
     })
@@ -60,6 +64,13 @@ describe('IncomesController routing', () => {
   });
 
   beforeEach(() => jest.clearAllMocks());
+
+  it('does not let :id capture document-marks', async () => {
+    documentsService.marks.mockResolvedValue({ incomeIds: ['inc-1'] });
+    await request(app.getHttpServer()).get('/incomes/document-marks').expect(200, { incomeIds: ['inc-1'] });
+    expect(incomesService.findOne).not.toHaveBeenCalled();
+    expect(documentsService.marks).toHaveBeenCalledWith('account-1', 'user-1');
+  });
 
   // Same route-ordering trap expenses.controller.spec.ts pins (ABA-166):
   // `@Patch('bulk')` must be declared BEFORE `@Patch(':id')`, or Express

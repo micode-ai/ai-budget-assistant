@@ -701,7 +701,9 @@ export class BackupsService {
 
         let incomeId: string;
         if (existing && overwrite) {
-          await tx.income.update({ where: { id: existing.id }, data });
+          // The author never changes: attached documents are theirs alone.
+          const { userId: _restorer, ...changes } = data;
+          await tx.income.update({ where: { id: existing.id }, data: changes });
           incomeId = existing.id;
           await tx.incomeTag.updateMany({ where: { incomeId, isDeleted: false }, data: { isDeleted: true } });
           await tx.projectIncome.updateMany({ where: { incomeId, isDeleted: false }, data: { isDeleted: true } });

@@ -159,7 +159,8 @@ export class DataExportService {
       await this.appendCsv(csv, account.name, backup.data.expenses, backup.data.incomes);
 
       if (includeReceipts && !incomplete) {
-        const used = await this.addAttachments(zip, folder, account.id, authorOnly, attachmentBytes);
+        let used = await this.addAttachments(zip, folder, account.id, authorOnly, attachmentBytes);
+        if (!used.incomplete) used = await this.addIncomeFiles(zip, folder, account.id, userId, used.bytes);
         attachmentBytes = used.bytes;
         incomplete = used.incomplete;
       }
@@ -259,6 +260,35 @@ export class DataExportService {
     }
     // A policy has no author, so its files go only to the account's owner.
     if (!authorUserId) return this.addPolicyFiles(zip, folder, accountId, bytes);
+    return { bytes, incomplete: false };
+  }
+
+  /** Payslips and invoices are their author's alone, so even the owner gets only their own. */
+  private async addIncomeFiles(
+    zip: ZipStreamWriter,
+    folder: string,
+    accountId: string,
+    userId: string,
+    startBytes: number,
+  ): Promise<{ bytes: number; incomplete: boolean }> {
+    const income = { accountId, userId, isDeleted: false, encryptedPayload: null };
+    const rows = await this.prisma.incomeDocument.findMany({
+      where: { income },
+      select: { id: true, sizeBytes: true, income: { select: { date: true } } },
+      orderBy: { createdAt: 'asc' },
+    });
+    let bytes = startBytes;
+    for (const { id, sizeBytes, income: row } of rows) {
+      if (bytes + sizeBytes > DATA_EXPORT_MAX_ATTACHMENT_BYTES) return { bytes, incomplete: true };
+      const doc = await this.prisma.incomeDocument.findFirst({
+        where: { id, income },
+        select: { name: true, data: true },
+      });
+      if (!doc) continue;
+      bytes += sizeBytes;
+      const stem = `${folder}/income-documents/${row.date.toISOString().slice(0, 10)}_${id.slice(0, 8)}`;
+      await zip.addFile(`${stem}_${safeName(doc.name, 'attachment')}`, doc.data, row.date);
+    }
     return { bytes, incomplete: false };
   }
 

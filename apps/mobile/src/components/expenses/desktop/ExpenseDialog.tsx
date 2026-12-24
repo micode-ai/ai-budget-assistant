@@ -21,6 +21,7 @@ import {
 } from '@/components/income/detail/IncomeDetailsCard';
 import { ExpenseItemsSection } from '@/components/expenses/detail/ExpenseItemsSection';
 import { ReceiptSection } from '@/components/expenses/detail/ReceiptSection';
+import { IncomeDocumentsSection } from '@/components/income/detail/IncomeDocumentsSection';
 import { ExpenseDocumentsSection } from '@/components/expenses/detail/ExpenseDocumentsSection';
 import { LocationSection } from '@/components/expenses/detail/LocationSection';
 import { FuelSection } from '@/components/expenses/detail/FuelSection';
@@ -267,14 +268,18 @@ export function ExpenseDialog({
 
           <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent}>
             {isIncome ? (
-              <IncomeDetailsCard
-                ref={incomeRef}
-                income={row.income}
-                isEditing={isEditing}
-                onSaved={() => setIsEditing(false)}
-                onNavigateAway={onClose}
-                onRemoved={onClose}
-              />
+              <>
+                <IncomeDetailsCard
+                  ref={incomeRef}
+                  income={row.income}
+                  isEditing={isEditing}
+                  onSaved={() => setIsEditing(false)}
+                  onNavigateAway={onClose}
+                  onRemoved={onClose}
+                />
+                {/* Same card as `app/income/[id].tsx`. */}
+                <IncomeDocumentsSection income={row.income} canEdit={canEdit} />
+              </>
             ) : (
               <>
                 {/* The amount is NOT part of `ExpenseDetailsCard` — the card

@@ -261,6 +261,10 @@ Se um valor for pelo menos dez vezes o habitual da categoria, a app pergunta uma
 
 Abra uma despesa e toque em **Adicionar documento** no cartão **Documentos** para anexar uma fatura em PDF ou uma foto da garantia (até 3 ficheiros de 5 MB). Toque num ficheiro para o abrir ou partilhar, ou no caixote para o remover. As fotos são reduzidas antes do envio. As despesas cifradas não aceitam documentos.
 
+### Anexar um recibo de vencimento ou fatura a um rendimento
+
+Abra um rendimento e toque em **Adicionar documento** no cartão **Documentos** para anexar um recibo de vencimento ou a fatura que emitiu (PDF ou foto, até 3 ficheiros de 5 MB), para o ter à mão na altura do IRS. Numa conta partilhada só quem adicionou o rendimento vê os ficheiros, nem o proprietário da conta. Um rendimento com ficheiro mostra um clipe na lista. É necessária ligação; rendimentos cifrados não aceitam documentos. Os ficheiros entram na exportação de todos os dados se os recibos forem incluídos.
+
 ## Registar uma gorjeta
 
 Quando paga num restaurante, introduza a conta como valor e preencha o campo opcional **Gorjeta** ou toque em 5%, 10%, 15% ou 20%. O total guardado é a conta mais a gorjeta, e a gorjeta fica registada à parte: aparece na despesa e como linha **Gorjetas** na análise.

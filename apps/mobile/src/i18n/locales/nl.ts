@@ -661,6 +661,13 @@ export default {
     saving: 'Opslaan...',
     saveExpense: 'Uitgave opslaan',
   },
+  incomeDocuments: {
+    rowLabel: 'Deze inkomst heeft een document',
+    error: {
+      limit: 'Je kunt maximaal 3 documenten aan één inkomst toevoegen.',
+      encrypted: 'Aan een versleutelde inkomst kunnen geen documenten worden toegevoegd.',
+    },
+  },
   expenseDocuments: {
     title: 'Documenten',
     add: 'Document toevoegen',

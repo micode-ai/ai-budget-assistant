@@ -1,4 +1,4 @@
-import type { Income } from '@budget/shared-types';
+import type { ExpenseDocumentMeta, Income } from '@budget/shared-types';
 import type { CreateIncomeDto, UpdateIncomeDto } from '@budget/shared-types';
 import type { PaginatedResponse } from '@budget/shared-types';
 import { httpClient } from './http-client';
@@ -56,6 +56,34 @@ export const incomesApi = {
       method: 'DELETE',
       ...(options?.accountId ? { headers: { 'X-Account-Id': options.accountId } } : {}),
     });
+  },
+
+  /** Payslips / invoices attached to an income (metadata only). The income's author only. */
+  listIncomeDocuments(incomeId: string) {
+    return httpClient.request<ExpenseDocumentMeta[]>(`/incomes/${incomeId}/documents`);
+  },
+
+  addIncomeDocument(incomeId: string, doc: { name: string; mimeType: string; dataBase64: string }) {
+    return httpClient.request<ExpenseDocumentMeta>(`/incomes/${incomeId}/documents`, {
+      method: 'POST',
+      body: JSON.stringify(doc),
+    });
+  },
+
+  getIncomeDocument(incomeId: string, docId: string) {
+    return httpClient.request<ExpenseDocumentMeta & { dataBase64: string }>(
+      `/incomes/${incomeId}/documents/${docId}`,
+    );
+  },
+
+  deleteIncomeDocument(incomeId: string, docId: string) {
+    return httpClient.request<{ success: boolean }>(`/incomes/${incomeId}/documents/${docId}`, {
+      method: 'DELETE',
+    });
+  },
+
+  getIncomeDocumentMarks() {
+    return httpClient.request<{ incomeIds: string[] }>('/incomes/document-marks');
   },
 
   bulkUpdateIncomes(data: { ids: string[]; categoryId?: string | null }) {

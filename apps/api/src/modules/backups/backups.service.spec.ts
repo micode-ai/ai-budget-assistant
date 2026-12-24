@@ -416,6 +416,19 @@ describe('BackupsService — restoreBackup (children and fields)', () => {
     expect(tx.income.create.mock.calls[0][0].data).toMatchObject({ source: 'manual', isSplitReceivable: false });
   });
 
+  it('keeps the author of an income it overwrites, so their documents stay theirs', async () => {
+    const update = jest.fn().mockResolvedValue({ id: 'i-1' });
+    const tx = {
+      income: { findFirst: jest.fn().mockResolvedValue({ id: 'i-1', userId: 'author' }), update },
+      incomeTag: { updateMany: jest.fn() },
+      projectIncome: { updateMany: jest.fn() },
+    };
+    await restoreWith(tx, { incomes: [{ clientId: 'c1', amount: 1, date: '2026-01-02' }] }, true);
+
+    expect(update).toHaveBeenCalledTimes(1);
+    expect(update.mock.calls[0][0].data).not.toHaveProperty('userId');
+  });
+
   it('retires the existing children before re-creating them on overwrite', async () => {
     const tx = makeTxClient();
     tx.expense.findFirst = jest.fn().mockImplementation(({ where }) =>

@@ -661,6 +661,13 @@ export default {
     saving: 'A guardar...',
     saveExpense: 'Guardar despesa',
   },
+  incomeDocuments: {
+    rowLabel: 'Este rendimento tem um documento',
+    error: {
+      limit: 'Pode anexar até 3 documentos a um rendimento.',
+      encrypted: 'Não é possível anexar documentos a um rendimento encriptado.',
+    },
+  },
   expenseDocuments: {
     title: 'Documentos',
     add: 'Adicionar documento',

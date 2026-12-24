@@ -664,6 +664,13 @@ export default {
     saving: 'Saving...',
     saveExpense: 'Save Expense',
   },
+  incomeDocuments: {
+    rowLabel: 'This income has a document',
+    error: {
+      limit: 'You can attach up to 3 documents to one income.',
+      encrypted: 'Documents cannot be attached to an encrypted income.',
+    },
+  },
   expenseDocuments: {
     title: 'Documents',
     add: 'Add document',

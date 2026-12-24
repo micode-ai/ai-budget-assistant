@@ -261,6 +261,10 @@ Si un importe es al menos diez veces lo habitual en esa categoría, la app pregu
 
 Abre un gasto y toca **Añadir documento** en la tarjeta **Documentos** para adjuntar una factura en PDF o una foto de garantía (hasta 3 archivos de 5 MB). Toca un archivo para abrirlo o compartirlo, o la papelera para quitarlo. Las fotos se reducen antes de subirlas. Los gastos cifrados no admiten documentos.
 
+### Adjuntar una nómina o factura a un ingreso
+
+Abre un ingreso y toca **Añadir documento** en la tarjeta **Documentos** para adjuntar una nómina o la factura que emitiste (PDF o foto, hasta 3 archivos de 5 MB) y tenerla a mano al declarar impuestos. En una cuenta compartida solo ve los archivos quien añadió el ingreso, ni siquiera el propietario de la cuenta. Un ingreso con archivo muestra un clip en la lista. Necesitas conexión; los ingresos cifrados no admiten documentos. Los archivos se incluyen en la exportación de todos los datos si incluyes los recibos.
+
 ## Registrar una propina
 
 Cuando pagues en un restaurante, introduce la cuenta como importe y rellena el campo opcional **Propina** o pulsa 5 %, 10 %, 15 % o 20 %. El total guardado es la cuenta más la propina, y esta se conserva por separado: aparece en el gasto y como fila **Propinas** en Análisis.

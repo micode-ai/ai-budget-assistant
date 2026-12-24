@@ -37,6 +37,7 @@ import { useInstallmentStore } from './installmentStore';
 import { useWishlistStore } from './wishlistStore';
 import { useShoppingListTemplateStore } from './shoppingListTemplateStore';
 import { useTransactionCommentStore } from './transactionCommentStore';
+import { useIncomeDocumentMarksStore } from './incomeDocumentMarksStore';
 import { useExpenseDraftStore } from './expenseDraftStore';
 import { useContextHintStore } from './contextHintStore';
 // Circular by design, like the stores above it: nothing here is
@@ -175,6 +176,8 @@ function clearAccountScopedCaches() {
   useWishlistStore.getState().reset();
   // Comment threads (ABA-917): keys carry the accountId, so this only frees memory.
   useTransactionCommentStore.getState().reset();
+  // Paperclip marks on incomes.
+  useIncomeDocumentMarksStore.getState().reset();
   // Unfinished expense drafts do not survive an account switch (also cleared in `logoutAction`).
   useExpenseDraftStore.getState().clearAll();
 }

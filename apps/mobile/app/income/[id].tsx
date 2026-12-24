@@ -14,6 +14,7 @@ import {
   IncomeDetailsCard,
   type IncomeDetailsCardHandle,
 } from '@/components/income/detail/IncomeDetailsCard';
+import { IncomeDocumentsSection } from '@/components/income/detail/IncomeDocumentsSection';
 import { TransactionCommentsRow } from '@/components/transactionComments/TransactionCommentsRow';
 
 export default function IncomeDetailScreen() {
@@ -81,6 +82,9 @@ export default function IncomeDetailScreen() {
           onSaved={() => setIsEditing(false)}
           onRemoved={() => router.back()}
         />
+
+        {/* Payslips / invoices, only for the member who added the income */}
+        <IncomeDocumentsSection income={income} canEdit={canEdit} />
 
         {/* Comment thread (shared/trip accounts that are not encrypted, ABA-917) */}
         <TransactionCommentsRow entityType="income" item={income} autoOpen={openComments === '1'} />

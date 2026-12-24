@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { groupTransactionMark } from '@/features/groups/groupBudgetMirror';
 import { fontFamilies } from '@/theme/typography';
 import { useHomeEquivalent } from '@/hooks/useHomeEquivalent';
+import { useHasIncomeDocument } from '@/hooks/useIncomeDocumentMarks';
 import { CommentCountBadge } from '@/components/transactionComments/CommentCountBadge';
 
 interface Props {
@@ -21,6 +22,7 @@ export function IncomeListItem({ item, onLongPress }: Props) {
   const theme = useTheme();
   const homeEquivalentLine = useHomeEquivalent()(item.amount, item.currencyCode);
   const { t } = useTranslation();
+  const hasDocument = useHasIncomeDocument(item);
   // ABA-661: a settlement I received, linked to its group leg, so it is left out of income totals.
   const linked = groupTransactionMark(item, 'income') === 'linked';
 
@@ -35,9 +37,19 @@ export function IncomeListItem({ item, onLongPress }: Props) {
         <Ionicons name={linked ? 'link-outline' : 'trending-up-outline'} size={24} color={theme.colors.success} />
       </View>
       <View style={styles.details}>
-        <Text style={[styles.description, { color: theme.colors.textPrimary }]} numberOfLines={1}>
-          {item.description || 'Income'}
-        </Text>
+        <View style={styles.descriptionLine}>
+          <Text style={[styles.description, { color: theme.colors.textPrimary }]} numberOfLines={1}>
+            {item.description || 'Income'}
+          </Text>
+          {hasDocument && (
+            <Ionicons
+              name="attach-outline"
+              size={16}
+              color={theme.colors.textTertiary}
+              accessibilityLabel={t('incomeDocuments.rowLabel')}
+            />
+          )}
+        </View>
         <Text style={[styles.date, { color: theme.colors.textTertiary }]}>
           {formatDate(item.date, undefined, getIntlLocale())}
         </Text>
@@ -78,7 +90,13 @@ const styles = StyleSheet.create({
   details: {
     flex: 1,
   },
+  descriptionLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
   description: {
+    flexShrink: 1,
     fontSize: 15,
     fontFamily: fontFamilies.medium,
     marginBottom: 2,

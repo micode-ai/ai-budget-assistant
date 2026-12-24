@@ -8,6 +8,7 @@ import { useTheme, useStyles } from '@/theme';
 import { groupTransactionMark } from '@/features/groups/groupBudgetMirror';
 import { rowId, type LedgerRow } from '@/features/expenses/desktopTable';
 import { useHomeEquivalent } from '@/hooks/useHomeEquivalent';
+import { useHasIncomeDocument } from '@/hooks/useIncomeDocumentMarks';
 import { CommentCountBadge } from '@/components/transactionComments/CommentCountBadge';
 import { RowCheckbox, RowMenuButton } from './tableControls';
 import { createStyles } from './tableStyles';
@@ -59,6 +60,7 @@ export function TransactionRow({
 
   const id = rowId(row);
   const isIncome = row.kind === 'income';
+  const hasDocument = useHasIncomeDocument(row.kind === 'income' ? row.income : null);
   const userId = useAuthStore((s) => s.user?.id);
   const hidden = row.kind === 'expense' && isHiddenExpense(row.expense, userId);
   const description = hidden
@@ -142,6 +144,14 @@ export function TransactionRow({
               size={14}
               color={theme.colors.textTertiary}
               accessibilityLabel={t('recurring.rowLabel')}
+            />
+          ) : null}
+          {hasDocument ? (
+            <Ionicons
+              name="attach-outline"
+              size={14}
+              color={theme.colors.textTertiary}
+              accessibilityLabel={t('incomeDocuments.rowLabel')}
             />
           ) : null}
         </View>

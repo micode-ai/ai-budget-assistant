@@ -661,6 +661,13 @@ export default {
     saving: 'Guardando...',
     saveExpense: 'Guardar gasto',
   },
+  incomeDocuments: {
+    rowLabel: 'Este ingreso tiene un documento',
+    error: {
+      limit: 'Puedes adjuntar hasta 3 documentos a un ingreso.',
+      encrypted: 'No se pueden adjuntar documentos a un ingreso cifrado.',
+    },
+  },
   expenseDocuments: {
     title: 'Documentos',
     add: 'Añadir documento',

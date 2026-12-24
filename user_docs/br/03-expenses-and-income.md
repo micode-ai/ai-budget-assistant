@@ -261,6 +261,10 @@ Se um valor for pelo menos dez vezes o habitual da categoria, o app pergunta uma
 
 Abra uma despesa e toque em **Adicionar documento** no cartão **Documentos** para anexar uma fatura em PDF ou uma foto da garantia (até 3 arquivos de 5 MB). Toque em um arquivo para abri-lo ou compartilhá-lo, ou na lixeira para removê-lo. As fotos são reduzidas antes do envio. Despesas criptografadas não aceitam documentos.
 
+### Anexar um holerite ou nota fiscal a uma receita
+
+Abra uma receita e toque em **Adicionar documento** no cartão **Documentos** para anexar um holerite ou a nota que você emitiu (PDF ou foto, até 3 arquivos de 5 MB), para tê-lo à mão na hora do imposto de renda. Em uma conta compartilhada, só quem adicionou a receita vê os arquivos, nem o dono da conta. Uma receita com arquivo mostra um clipe na lista. É preciso estar conectado; receitas criptografadas não aceitam documentos. Os arquivos entram na exportação de todos os dados quando os recibos são incluídos.
+
 ## Registrar uma gorjeta
 
 Quando pagar em um restaurante, digite a conta como valor e preencha o campo opcional **Gorjeta** ou toque em 5%, 10%, 15% ou 20%. O total salvo é a conta mais a gorjeta, e a gorjeta fica registrada separadamente: aparece na despesa e como linha **Gorjetas** na análise.

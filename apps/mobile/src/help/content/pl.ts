@@ -640,6 +640,10 @@ Jeśli kwota jest co najmniej dziesięciokrotnie wyższa niż zwykle w danej kat
 
 Otwórz wydatek i dotknij **Dodaj dokument** w karcie **Dokumenty**, aby dołączyć fakturę w PDF lub zdjęcie gwarancji (do 3 plików, po 5 MB). Dotknij pliku, aby go otworzyć lub udostępnić, albo kosza, aby go usunąć. Zdjęcia są zmniejszane przed wysłaniem. Zaszyfrowane wydatki nie przyjmują dokumentów.
 
+### Pasek wypłaty lub faktura przy przychodzie
+
+Otwórz przychód i dotknij **Dodaj dokument** w karcie **Dokumenty**, aby dołączyć pasek wypłaty lub wystawioną fakturę (PDF lub zdjęcie, do 3 plików po 5 MB) i mieć je pod ręką przy rozliczeniu podatku. Na koncie współdzielonym pliki widzi tylko osoba, która dodała przychód, nawet właściciel konta ich nie widzi. Przychód z plikiem ma na liście spinacz. Potrzebne jest połączenie; zaszyfrowane przychody nie przyjmują dokumentów. Pliki trafiają do **eksportu wszystkich danych**, jeśli obejmuje on paragony.
+
 ## Zapisywanie napiwku
 
 Płacąc w restauracji, wpisz rachunek jako kwotę, a następnie wypełnij opcjonalne pole **Napiwek** albo dotknij 5%, 10%, 15% lub 20%. Zapisana suma to rachunek plus napiwek, a sam napiwek jest zapisywany osobno: widać go przy wydatku oraz w wierszu **Napiwki** w analityce.

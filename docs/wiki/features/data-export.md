@@ -29,6 +29,7 @@ list in `loadUserRecords`. The archive is streamed with the receipt vault's `Zip
 - **Ownership decides the scope.** `Account.ownerId` = caller → every row. Otherwise only rows the
   caller authored; models with no author column, and children, are owned-only. A member can back up
   a shared account whole, but this file is "my data", so it must not collect other people's.
+- **Income documents are exported to their author only**, owned account or not ([income-documents](income-documents.md)).
 - **In chats, a message is its author's, and so is what quotes it**: another user's conversation
   title is their first message, and an assistant reply in a shared chat quotes whoever asked.
 - **Profile columns are an allow-list** (`loadProfile`). `User` holds codes and tokens; a new column

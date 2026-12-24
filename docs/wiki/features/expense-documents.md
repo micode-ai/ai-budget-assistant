@@ -24,6 +24,8 @@ The list/add/open/delete card is `src/components/shared/DocumentsCard.tsx`, shar
 - Never share a document through `materializeReceipt`: its `receipt-<id>-<n>` name is what the recipient sees on Android (ABA-967).
 - Stable error codes: `document_mime`, `document_empty`, `document_size`, `document_name`, `documents_limit`, `documents_encrypted` (mapped by `documentErrorKey`).
 
+Incomes have the same card and validation with a stricter access rule: [income-documents](income-documents.md).
+
 ## Known gaps
 - Not yet in the receipt vault browse or the ZIP export (`ReceiptVaultExportService`); next step is to add documents as extra entries and an `index.csv` column.
 - No offline queue: add/delete need a connection. No bot upload path. Desktop web shows the same card inside the expense dialog (`components/expenses/desktop/ExpenseDialog.tsx`); there is no dedicated desktop layout.

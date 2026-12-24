@@ -661,6 +661,13 @@ export default {
     saving: 'Salvando...',
     saveExpense: 'Salvar despesa',
   },
+  incomeDocuments: {
+    rowLabel: 'Esta receita tem um documento',
+    error: {
+      limit: 'Você pode anexar até 3 documentos a uma receita.',
+      encrypted: 'Não é possível anexar documentos a uma receita criptografada.',
+    },
+  },
   expenseDocuments: {
     title: 'Documentos',
     add: 'Adicionar documento',

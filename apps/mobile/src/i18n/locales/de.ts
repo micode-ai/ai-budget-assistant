@@ -661,6 +661,13 @@ export default {
     saving: 'Speichern...',
     saveExpense: 'Ausgabe speichern',
   },
+  incomeDocuments: {
+    rowLabel: 'Diese Einnahme hat ein Dokument',
+    error: {
+      limit: 'Du kannst bis zu 3 Dokumente an eine Einnahme anhängen.',
+      encrypted: 'An eine verschlüsselte Einnahme können keine Dokumente angehängt werden.',
+    },
+  },
   expenseDocuments: {
     title: 'Dokumente',
     add: 'Dokument hinzufügen',

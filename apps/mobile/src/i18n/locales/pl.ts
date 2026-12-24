@@ -669,6 +669,13 @@ export default {
     saving: 'Zapisywanie...',
     saveExpense: 'Zapisz wydatek',
   },
+  incomeDocuments: {
+    rowLabel: 'Ten przychód ma dokument',
+    error: {
+      limit: 'Do jednego przychodu można dołączyć najwyżej 3 dokumenty.',
+      encrypted: 'Do zaszyfrowanego przychodu nie można dołączać dokumentów.',
+    },
+  },
   expenseDocuments: {
     title: 'Dokumenty',
     add: 'Dodaj dokument',

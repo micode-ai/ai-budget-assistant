@@ -32,6 +32,7 @@ import { RowContextMenu } from './RowContextMenu';
 import { ExpensesDesktopDialogs } from './ExpensesDesktopDialogs';
 import { useVehicles } from '@/features/vehicles/useVehicles';
 import { usePets } from '@/features/pets/usePets';
+import { useIncomeDocumentMarks } from '@/hooks/useIncomeDocumentMarks';
 import { useCommentCounts } from '@/features/transactionComments/useTransactionComments';
 import { PostSaveHintSlot } from '@/components/shared/PostSaveHintSlot';
 import { useLedgerFacets } from '@/features/expenses/useLedgerFacets';
@@ -105,6 +106,7 @@ export function ExpensesDesktop() {
   // Comment badges in the table (ABA-917): one batched count call per kind.
   useCommentCounts('expense', expenses);
   useCommentCounts('income', incomes);
+  useIncomeDocumentMarks(incomes.length);
 
   // Trip Expense Splitting (Group Trip Wallet): only relevant for `trip`
   // accounts — a complete no-op (no member fetch, no extra props) for every

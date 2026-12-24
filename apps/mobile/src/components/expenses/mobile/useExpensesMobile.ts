@@ -5,6 +5,7 @@ import { usePets } from '@/features/pets/usePets';
 import { useExpensesScreenData } from '@/features/expenses/useExpensesScreenData';
 import { summariseSelection } from '@/features/expenses/selectionTotal';
 import { useExchangeRateStore } from '@/stores/exchangeRateStore';
+import { useIncomeDocumentMarks } from '@/hooks/useIncomeDocumentMarks';
 import { useCommentCounts } from '@/features/transactionComments/useTransactionComments';
 import { pickScreenSlot, TRANSACTIONS_SLOT_ORDER } from '@/features/contextHints/pickScreenSlot';
 import { useSavedFilterHint } from '@/features/contextHints/useSavedFilterHint';
@@ -29,6 +30,7 @@ export function useExpensesMobile() {
   // Comment badges (ABA-917): one batched count call for the list on screen.
   useCommentCounts('expense', activeTab === 'expenses' ? expenses : NO_ROWS);
   useCommentCounts('income', activeTab === 'expenses' ? NO_ROWS : incomes);
+  useIncomeDocumentMarks(activeTab === 'expenses' ? 0 : incomes.length);
 
   // One hint per screen: the post-save top slot ranks above H6 under the merchant filter.
   const [topHintShown, setTopHintShown] = useState(false);

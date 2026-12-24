@@ -261,6 +261,10 @@ Ist ein Betrag mindestens zehnmal so hoch wie üblich in dieser Kategorie, fragt
 
 Öffne eine Ausgabe und tippe in der Karte **Dokumente** auf **Dokument hinzufügen**, um eine Rechnung als PDF oder ein Garantiefoto anzuhängen (bis zu 3 Dateien, je 5 MB). Tippe auf eine Datei, um sie zu öffnen oder zu teilen, oder auf den Papierkorb, um sie zu entfernen. Fotos werden vor dem Hochladen verkleinert. Verschlüsselte Ausgaben können keine Dokumente aufnehmen.
 
+### Gehaltsabrechnung oder Rechnung an eine Einnahme anhängen
+
+Öffne eine Einnahme und tippe in der Karte **Dokumente** auf **Dokument hinzufügen**, um eine Gehaltsabrechnung oder deine Ausgangsrechnung anzuhängen (PDF oder Foto, bis zu 3 Dateien, je 5 MB), damit sie bei der Steuererklärung zur Hand ist. In einem gemeinsamen Konto sieht nur die Person, die die Einnahme erfasst hat, die Dateien, auch der Kontoinhaber nicht. Eine Einnahme mit Datei zeigt in der Liste eine Büroklammer. Du brauchst eine Verbindung; verschlüsselte Einnahmen können keine Dokumente aufnehmen. Die Dateien sind im Export aller Daten enthalten, wenn Belege einbezogen werden.
+
 ## Trinkgeld erfassen
 
 Wenn du im Restaurant zahlst, gib die Rechnung als Betrag ein und fülle dann das optionale Feld **Trinkgeld** aus oder tippe auf 5 %, 10 %, 15 % oder 20 %. Die gespeicherte Summe ist Rechnung plus Trinkgeld, das Trinkgeld wird zusätzlich separat festgehalten: Es erscheint in der Ausgabe und als Zeile **Trinkgeld** in der Analyse.

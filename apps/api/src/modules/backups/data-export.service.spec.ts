@@ -167,6 +167,17 @@ describe('DataExportService', () => {
     expect(await run(service, true)).toContain('accounts/Acc-own_own/receipts/2026-01-02_e1.png');
   });
 
+  it('exports only the caller own income files, in every account', async () => {
+    const { prisma, service } = setup();
+    prisma.incomeDocument.findMany.mockImplementation(({ where }: any) =>
+      Promise.resolve(where.income.accountId === 'own' ? [{ id: 'doc1', sizeBytes: 3, income: { date: new Date('2026-01-03') } }] : []),
+    );
+    prisma.incomeDocument.findFirst.mockResolvedValue({ name: 'payslip.pdf', data: Buffer.from('pdf') });
+
+    expect(await run(service, true)).toContain('accounts/Acc-own_own/income-documents/2026-01-03_doc1_payslip.pdf');
+    for (const [{ where }] of prisma.incomeDocument.findMany.mock.calls) expect(where.income.userId).toBe('me');
+  });
+
   it('rejects past the hourly limit and fails closed without Redis', async () => {
     await expect(setup(DATA_EXPORT_PER_HOUR + 1).service.prepare('me')).rejects.toMatchObject({ status: 429 });
 

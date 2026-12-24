@@ -1231,6 +1231,7 @@ model Income {
   incomeTags           IncomeTag[]
   projectIncomes       ProjectIncome[]
   linkedTransfer       AccountTransfer?      @relation("TransferLinkedIncome")
+  documents            IncomeDocument[]
   groupCashLink        GroupCashLink?
   groupCashSuggestions GroupCashSuggestion[]
 
@@ -1244,6 +1245,21 @@ model Income {
   @@index([childBenefitChildId])
   @@index([refundOfExpenseId])
   @@map("incomes")
+}
+
+model IncomeDocument {
+  id        String   @id @default(uuid())
+  incomeId  String   @map("income_id")
+  name      String
+  mimeType  String   @map("mime_type")
+  sizeBytes Int      @map("size_bytes")
+  data      Bytes
+  createdAt DateTime @default(now()) @map("created_at")
+
+  income Income @relation(fields: [incomeId], references: [id], onDelete: Cascade)
+
+  @@index([incomeId, createdAt])
+  @@map("income_documents")
 }
 
 model Budget {

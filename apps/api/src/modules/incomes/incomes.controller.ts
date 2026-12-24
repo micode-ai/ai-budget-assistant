@@ -15,6 +15,7 @@ import {
 import { IncomesService } from './incomes.service';
 import { IncomeBulkService } from './income-bulk.service';
 import { IncomeRefundService } from './income-refund.service';
+import { IncomeDocumentsService } from './income-documents.service';
 import { LinkRefundDto } from './dto/link-refund.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
@@ -30,6 +31,7 @@ export class IncomesController {
     private readonly incomeBulkService: IncomeBulkService,
     private readonly revisionsService: TransactionRevisionsService,
     private readonly refundService: IncomeRefundService,
+    private readonly documentsService: IncomeDocumentsService,
   ) {}
 
   @Post()
@@ -51,6 +53,45 @@ export class IncomesController {
   @UseGuards(new ViewerBlockGuard())
   async bulkUpdate(@Req() req: AuthenticatedRequest, @Body() dto: BulkUpdateIncomesDto) {
     return this.incomeBulkService.bulkUpdate(req.accountId, dto);
+  }
+
+  // ---- Documents (payslip / invoice). Only the member who added the income reaches them. ----
+
+  // Declared before @Get(':id'), or :id captures it.
+  @Get('document-marks')
+  async documentMarks(@Req() req: AuthenticatedRequest) {
+    return this.documentsService.marks(req.accountId, req.user.id);
+  }
+
+  @Get(':id/documents')
+  async listDocuments(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    return this.documentsService.list(req.accountId, req.user.id, id);
+  }
+
+  @Post(':id/documents')
+  @UseGuards(new ViewerBlockGuard())
+  async addDocument(
+    @Req() req: AuthenticatedRequest,
+    @Param('id') id: string,
+    @Body() body: { name: string; mimeType: string; dataBase64: string },
+  ) {
+    // An inline-typed body skips the whitelist: pick the fields, never spread.
+    return this.documentsService.add(req.accountId, req.user.id, id, {
+      name: body.name,
+      mimeType: body.mimeType,
+      dataBase64: body.dataBase64,
+    });
+  }
+
+  @Get(':id/documents/:docId')
+  async getDocument(@Req() req: AuthenticatedRequest, @Param('id') id: string, @Param('docId') docId: string) {
+    return this.documentsService.get(req.accountId, req.user.id, id, docId);
+  }
+
+  @Delete(':id/documents/:docId')
+  @UseGuards(new ViewerBlockGuard())
+  async deleteDocument(@Req() req: AuthenticatedRequest, @Param('id') id: string, @Param('docId') docId: string) {
+    return this.documentsService.remove(req.accountId, req.user.id, id, docId);
   }
 
   @Get(':id/refund-candidates')
