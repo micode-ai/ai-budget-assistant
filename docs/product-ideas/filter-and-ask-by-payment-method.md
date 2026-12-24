@@ -1,7 +1,7 @@
 ---
 id: filter-and-ask-by-payment-method
 title: 'Filter transactions and ask the chat by cash or card'
-status: building
+status: shipped
 priority: P2
 created_at: 2026-12-24
 jira_ticket:
