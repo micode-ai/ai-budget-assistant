@@ -2096,6 +2096,11 @@ export default {
     startRateHint: 'Ставка, з якої починався кредит. Зміни вносьте на екрані кредиту.',
   },
   insurance: {
+    fieldVehicle: 'Автомобіль',
+    noVehicle: 'Не прив’язано',
+    vehicleHint: 'Дата страхування автомобіля береться з цього поліса, а внески рахуються як його витрати.',
+    vehicleReplacesDate: 'Ця дата замінить дату в автомобіля {{vehicle}} ({{date}}). Нагадування буде одне.',
+    vehicleNeedsDate: 'Вкажіть дату поновлення, щоб нагадування йшло за цим полісом.',
     title: 'Страховки',
     openRow: 'Страхові поліси',
     yearlyTotal: 'Страховки за рік',
@@ -3383,6 +3388,10 @@ export default {
     },
   },
   vehicles: {
+    fromPolicy: 'З поліса «{{name}}». Нагадування за 30 і 7 днів.',
+    policyInactive: 'Скасовано',
+    linkSuggestion: '«{{name}}» поновлюється того ж дня. Це поліс цієї машини?',
+    linkPolicy: 'Прив’язати поліс',
     analyticsTitle: "Автомобілі",
     last12Months: "За 12 місяців",
     manage: "Керування",

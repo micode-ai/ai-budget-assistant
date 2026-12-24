@@ -2079,6 +2079,11 @@ export default {
     startRateHint: 'A taxa com que o empréstimo começou. Registe as alterações posteriores no ecrã do empréstimo.',
   },
   insurance: {
+    fieldVehicle: 'Veículo',
+    noVehicle: 'Sem ligação',
+    vehicleHint: 'O veículo usa a data do seguro desta apólice, e os prémios contam como despesas dele.',
+    vehicleReplacesDate: 'Esta data substitui a de {{vehicle}} ({{date}}). Vai receber um só lembrete.',
+    vehicleNeedsDate: 'Indique a data de renovação para o lembrete seguir esta apólice.',
     title: 'Seguros',
     openRow: 'Apólices de seguro',
     yearlyTotal: 'Seguros por ano',
@@ -3359,6 +3364,10 @@ export default {
     },
   },
   vehicles: {
+    fromPolicy: 'Da apólice “{{name}}”. Os lembretes chegam 30 e 7 dias antes.',
+    policyInactive: 'Cancelada',
+    linkSuggestion: '“{{name}}” renova no mesmo dia. É a apólice deste carro?',
+    linkPolicy: 'Ligar apólice',
     analyticsTitle: "Veículos",
     last12Months: "Últimos 12 meses",
     manage: "Gerir",

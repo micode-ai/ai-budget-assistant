@@ -2081,6 +2081,11 @@ export default {
     startRateHint: 'Der Zinssatz zu Beginn des Kredits. Spätere Änderungen trägst du auf der Kreditseite ein.',
   },
   insurance: {
+    fieldVehicle: 'Fahrzeug',
+    noVehicle: 'Nicht verknüpft',
+    vehicleHint: 'Das Fahrzeug übernimmt sein Versicherungsdatum aus dieser Police, und die Beiträge zählen zu seinen Kosten.',
+    vehicleReplacesDate: 'Dieses Datum ersetzt das beim Fahrzeug {{vehicle}} ({{date}}). Sie erhalten nur eine Erinnerung.',
+    vehicleNeedsDate: 'Geben Sie das Verlängerungsdatum an, damit die Erinnerung dieser Police folgt.',
     title: 'Versicherungen',
     openRow: 'Versicherungspolicen',
     yearlyTotal: 'Versicherungen pro Jahr',
@@ -3363,6 +3368,10 @@ export default {
     },
   },
   vehicles: {
+    fromPolicy: 'Aus der Police „{{name}}“. Erinnerungen kommen 30 und 7 Tage vorher.',
+    policyInactive: 'Gekündigt',
+    linkSuggestion: '„{{name}}“ verlängert sich am selben Tag. Ist das die Police für dieses Auto?',
+    linkPolicy: 'Police verknüpfen',
     analyticsTitle: "Fahrzeuge",
     last12Months: "Letzte 12 Monate",
     manage: "Verwalten",

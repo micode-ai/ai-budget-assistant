@@ -44,6 +44,7 @@ export default function SubscriptionDetailScreen() {
   const [policyNumber, setPolicyNumber] = useState(sub?.policyNumber || '');
   const [policyRenewalDate, setPolicyRenewalDate] = useState(sub?.policyRenewalDate || '');
   const [categoryId, setCategoryId] = useState(sub?.categoryId || '');
+  const [vehicleId, setVehicleId] = useState(sub?.vehicleId || '');
   const [saving, setSaving] = useState(false);
 
   const openCancelGuide = useCancelGuide(sub?.name ?? name, async () => {
@@ -67,6 +68,7 @@ export default function SubscriptionDetailScreen() {
       setPolicyNumber(sub.policyNumber || '');
       setPolicyRenewalDate(sub.policyRenewalDate || '');
       setCategoryId(sub.categoryId || '');
+      setVehicleId(sub.vehicleId || '');
     }
   }, [sub]);
 
@@ -96,6 +98,7 @@ export default function SubscriptionDetailScreen() {
       showAlert(t('common.error'), t('insurance.errorDate'));
       return;
     }
+    const linkedVehicleId = (policyType === 'car' && vehicleId) || null;
     setSaving(true);
     try {
       await updateSubscription(id, {
@@ -111,6 +114,7 @@ export default function SubscriptionDetailScreen() {
           policyRenewalDate: renewal || null,
           // Only when changed, so an archived or not-yet-synced category is left as it is.
           ...(categoryId !== (sub.categoryId || '') && { categoryId: categoryId || null }),
+          ...(linkedVehicleId !== (sub.vehicleId ?? null) && { vehicleId: linkedVehicleId }),
         }),
       });
       router.back();
@@ -206,6 +210,9 @@ export default function SubscriptionDetailScreen() {
             onRenewalDateChange={setPolicyRenewalDate}
             categoryId={categoryId}
             onCategoryChange={setCategoryId}
+            vehicleId={vehicleId}
+            onVehicleChange={setVehicleId}
+            effectiveRenewalDate={billingCycle === 'yearly' ? nextRenewalDate : policyRenewalDate.trim()}
             canEdit={canEdit}
           />
         )}

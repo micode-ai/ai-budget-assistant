@@ -11,6 +11,7 @@ import {
 } from './dto';
 import { applyVehicleCategoryRules, parseCategoryRules, type VehicleCostKind } from './vehicle-cost-rules.util';
 import { computeFuelStats, VehicleStats } from './fuel-stats.util';
+import { linkedPolicies } from './linked-policy.util';
 import { serviceForecast, type ServiceForecast } from './service-interval.util';
 import { computeVehicleHistory, VehicleHistory, windowStart } from './vehicle-history.util';
 import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
@@ -51,11 +52,44 @@ export class VehiclesService {
     private readonly exchangeRateService: ExchangeRateService,
   ) {}
 
-  findAll(accountId: string) {
-    return this.prisma.vehicle.findMany({
+  /** The account's vehicles, each with the car policies linked to it. */
+  async findAll(accountId: string) {
+    const vehicles = await this.prisma.vehicle.findMany({
       where: { accountId, isDeleted: false },
+      include: { policies: { where: { accountId, policyType: 'car' } } },
       orderBy: { createdAt: 'asc' },
     });
+    const today = new Date();
+    return vehicles.map(({ policies, ...vehicle }) => ({
+      ...vehicle,
+      insurancePolicies: linkedPolicies(policies, today),
+    }));
+  }
+
+  /**
+   * Premiums booked by the policies linked to this vehicle, as `insurance` costs. Read, never stored:
+   * an expense with a fill-up or a cost row of its own (a `none` tombstone too) is that row's, so it
+   * counts once.
+   */
+  private async premiumCosts(accountId: string, vehicleId: string, since?: Date) {
+    const policies = await this.prisma.userSubscription.findMany({
+      where: { accountId, vehicleId, policyType: 'car' },
+      select: { id: true },
+    });
+    if (policies.length === 0) return [];
+    const expenses = await this.prisma.expense.findMany({
+      where: {
+        accountId,
+        isDeleted: false,
+        isPlanned: false,
+        userSubscriptionId: { in: policies.map((p) => p.id) },
+        fuelLog: { is: null },
+        vehicleCost: { is: null },
+        ...(since && { date: { gte: since } }),
+      },
+      select: FUEL_LOG_EXPENSE_SELECT,
+    });
+    return expenses.map((expense) => ({ kind: 'insurance', expense }));
   }
 
   create(accountId: string, userId: string, dto: CreateVehicleDto) {
@@ -118,6 +152,8 @@ export class VehiclesService {
       // Logs on deleted expenses would point across accounts after the move.
       await tx.fuelLog.deleteMany({ where: { vehicleId: id } });
       await tx.vehicleCost.deleteMany({ where: { vehicleId: id } });
+      // The policies stay in the source account.
+      await tx.userSubscription.updateMany({ where: { vehicleId: id }, data: { vehicleId: null } });
       // Category ids are per account; the rules do not travel.
       return tx.vehicle.update({ where: { id }, data: { accountId: dto.targetAccountId, categoryRules: [] } });
     });
@@ -125,7 +161,10 @@ export class VehiclesService {
 
   async remove(accountId: string, id: string) {
     await this.findOne(accountId, id);
-    await this.prisma.vehicle.update({ where: { id }, data: { isDeleted: true } });
+    await this.prisma.$transaction([
+      this.prisma.userSubscription.updateMany({ where: { accountId, vehicleId: id }, data: { vehicleId: null } }),
+      this.prisma.vehicle.update({ where: { id }, data: { isDeleted: true } }),
+    ]);
     return { success: true };
   }
 
@@ -417,7 +456,7 @@ export class VehiclesService {
     const vehicle = await this.findOne(accountId, vehicleId);
     // The same 12 calendar months as the vehicle screen's default period (vehicle-history.util).
     const since = windowStart(new Date(), 12);
-    const [logs, costs] = await Promise.all([
+    const [logs, costRows, premiums] = await Promise.all([
       this.prisma.fuelLog.findMany({
         where: { accountId, vehicleId, expense: { accountId, isDeleted: false } },
         include: { expense: { select: { amount: true, currencyCode: true, date: true } } },
@@ -426,7 +465,9 @@ export class VehiclesService {
         where: { accountId, vehicleId, kind: { not: 'none' }, expense: { accountId, isDeleted: false, date: { gte: since } } },
         include: { expense: { select: { amount: true, currencyCode: true } } },
       }),
+      this.premiumCosts(accountId, vehicleId, since),
     ]);
+    const costs = [...costRows, ...premiums];
     const needsFx =
       logs.some((l) => l.expense.currencyCode !== baseCurrency) || costs.some((c) => c.expense.currencyCode !== baseCurrency);
     const rates = needsFx ? await getRatesSafe(this.exchangeRateService, baseCurrency) : null;
@@ -486,7 +527,7 @@ export class VehiclesService {
     baseCurrency = 'USD',
   ): Promise<VehicleHistory & { currencyCode: string; fxApproximate: boolean; latestOdometerKm: number | null; serviceForecast: ServiceForecast | null }> {
     const vehicle = await this.findOne(accountId, vehicleId);
-    const [logs, costs] = await Promise.all([
+    const [logs, costRows, premiums] = await Promise.all([
       this.prisma.fuelLog.findMany({
         where: { accountId, vehicleId, expense: { accountId, isDeleted: false } },
         include: { expense: { select: FUEL_LOG_EXPENSE_SELECT } },
@@ -495,7 +536,9 @@ export class VehiclesService {
         where: { accountId, vehicleId, kind: { not: 'none' }, expense: { accountId, isDeleted: false } },
         include: { expense: { select: FUEL_LOG_EXPENSE_SELECT } },
       }),
+      this.premiumCosts(accountId, vehicleId),
     ]);
+    const costs = [...costRows, ...premiums];
     const needsFx =
       logs.some((l) => l.expense.currencyCode !== baseCurrency) || costs.some((c) => c.expense.currencyCode !== baseCurrency);
     const rates = needsFx ? await getRatesSafe(this.exchangeRateService, baseCurrency) : null;

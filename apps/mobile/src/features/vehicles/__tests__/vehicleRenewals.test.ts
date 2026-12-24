@@ -1,3 +1,4 @@
+import type { LinkedInsurancePolicy, UserSubscription } from '@budget/shared-types';
 import {
   dayKey,
   daysBetween,
@@ -11,6 +12,9 @@ import {
   renewalPatch,
   rollForwardYear,
   todayKey,
+  linkedInsurance,
+  policiesToSuggest,
+  renewalDay,
 } from '../vehicleRenewals';
 
 const none = { nextInsuranceDate: null, nextInspectionDate: null, nextServiceDate: null, nextServiceOdometer: null };
@@ -113,5 +117,52 @@ describe('vehicleRenewals (ABA-829)', () => {
     // Already a year out: it was rolled before.
     expect(proposedRenewal('2027-11-01', '2026-11-19', '2026-11-19')).toBeNull();
     expect(proposedRenewal(null, '2026-11-15', '2026-11-19')).toBe('2027-11-15');
+  });
+});
+
+describe('a linked insurance policy', () => {
+  const policy = (over: Partial<LinkedInsurancePolicy> = {}): LinkedInsurancePolicy => ({
+    id: 'p1',
+    name: 'PZU',
+    amount: 1200,
+    currencyCode: 'PLN',
+    billingCycle: 'yearly',
+    renewalDate: '2026-12-01',
+    isActive: true,
+    ...over,
+  });
+
+  it('wins over the date on the vehicle, soonest active policy first', () => {
+    const v = {
+      ...none,
+      nextInsuranceDate: '2027-03-01',
+      insurancePolicies: [
+        policy({ id: 'ac', renewalDate: '2027-01-10' }),
+        policy({ id: 'old', renewalDate: '2026-11-01', isActive: false }),
+        policy({ id: 'oc' }),
+      ],
+    };
+    expect(linkedInsurance(v)?.id).toBe('oc');
+    expect(renewalDay(v, 'insurance')).toBe('2026-12-01');
+  });
+
+  it('leaves the vehicle date in charge when no linked policy has a renewal date', () => {
+    const v = { ...none, nextInsuranceDate: '2027-03-01', insurancePolicies: [policy({ renewalDate: null })] };
+    expect(renewalDay(v, 'insurance')).toBe('2027-03-01');
+  });
+
+  it('suggests only an unlinked active car policy renewing on the same day', () => {
+    const sub = (over: Partial<UserSubscription>) =>
+      ({ id: 's', isActive: true, policyType: 'car', vehicleId: null, renewalDate: '2027-03-01', ...over }) as UserSubscription;
+    const subs = [
+      sub({ id: 'match' }),
+      sub({ id: 'linked', vehicleId: 'v2' }),
+      sub({ id: 'home', policyType: 'home' }),
+      sub({ id: 'other-day', renewalDate: '2027-03-02' }),
+    ];
+    const v = { nextInsuranceDate: '2027-03-01', insurancePolicies: [] };
+    expect(policiesToSuggest(v, subs).map((s) => s.id)).toEqual(['match']);
+    expect(policiesToSuggest({ ...v, insurancePolicies: [policy()] }, subs)).toEqual([]);
+    expect(policiesToSuggest({ ...v, nextInsuranceDate: null }, subs)).toEqual([]);
   });
 });

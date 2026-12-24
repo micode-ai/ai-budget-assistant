@@ -60,6 +60,12 @@ export class CreateUserSubscriptionDto {
   @IsOptional()
   @IsDateString()
   policyRenewalDate?: string | null;
+
+  /** The vehicle a car policy insures; null unlinks. */
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  vehicleId?: string | null;
 }
 
 export class UpdateUserSubscriptionDto {
@@ -115,4 +121,10 @@ export class UpdateUserSubscriptionDto {
   @IsOptional()
   @IsDateString()
   policyRenewalDate?: string | null;
+
+  /** The vehicle a car policy insures; null unlinks. */
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  vehicleId?: string | null;
 }

@@ -2096,6 +2096,11 @@ export default {
     startRateHint: 'Oprocentowanie z początku kredytu. Późniejsze zmiany wpisuj na ekranie kredytu.',
   },
   insurance: {
+    fieldVehicle: 'Pojazd',
+    noVehicle: 'Bez powiązania',
+    vehicleHint: 'Pojazd bierze datę ubezpieczenia z tej polisy, a składki liczą się do jego kosztów.',
+    vehicleReplacesDate: 'Ta data zastąpi datę przy pojeździe {{vehicle}} ({{date}}). Dostaniesz jedno przypomnienie.',
+    vehicleNeedsDate: 'Podaj datę odnowienia, aby przypomnienie szło z tej polisy.',
     title: 'Ubezpieczenia',
     openRow: 'Polisy ubezpieczeniowe',
     yearlyTotal: 'Ubezpieczenia rocznie',
@@ -3383,6 +3388,10 @@ export default {
     },
   },
   vehicles: {
+    fromPolicy: 'Z polisy „{{name}}”. Przypomnienia 30 i 7 dni wcześniej.',
+    policyInactive: 'Anulowana',
+    linkSuggestion: '„{{name}}” odnawia się tego samego dnia. Czy to polisa tego auta?',
+    linkPolicy: 'Powiąż polisę',
     analyticsTitle: "Pojazdy",
     last12Months: "Ostatnie 12 miesięcy",
     manage: "Zarządzaj",

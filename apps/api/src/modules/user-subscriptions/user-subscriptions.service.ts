@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
 import { CreateUserSubscriptionDto, UpdateUserSubscriptionDto } from './dto';
@@ -58,6 +58,7 @@ export class UserSubscriptionsService {
       policyNumber: sub.policyNumber ?? null,
       policyRenewalDate: sub.policyRenewalDate ? sub.policyRenewalDate.toISOString().split('T')[0] : null,
       renewalDate: policyRenewalDate(sub, new Date())?.toISOString().split('T')[0] ?? null,
+      vehicleId: sub.vehicleId ?? null,
       monthlyEquivalent: Math.round(this.computeMonthlyEquivalent(Number(sub.amount), sub.billingCycle) * 100) / 100,
       daysUntilRenewal: this.computeDaysUntilRenewal(sub.nextRenewalDate),
       createdAt: sub.createdAt instanceof Date ? sub.createdAt.toISOString() : String(sub.createdAt),
@@ -135,6 +136,22 @@ export class UserSubscriptionsService {
     return resolveExpenseCategoryId(this.prisma, categoryId, accountId, 'expense');
   }
 
+  /** A vehicle link is only for a car policy, and only to a live vehicle of THIS account. */
+  private async resolveVehicle(
+    accountId: string,
+    vehicleId: string | null | undefined,
+    policyType: string | null | undefined,
+  ): Promise<string | null> {
+    if (!vehicleId) return null;
+    if (policyType !== 'car') throw new BadRequestException('Only a car policy can be linked to a vehicle');
+    const vehicle = await this.prisma.vehicle.findFirst({
+      where: { id: vehicleId, accountId, isDeleted: false },
+      select: { id: true },
+    });
+    if (!vehicle) throw new BadRequestException('Unknown vehicle');
+    return vehicle.id;
+  }
+
   async create(accountId: string, dto: CreateUserSubscriptionDto) {
     const sub = await this.prisma.userSubscription.create({
       data: {
@@ -150,6 +167,7 @@ export class UserSubscriptionsService {
         policyType: dto.policyType ?? null,
         policyNumber: dto.policyNumber || null,
         policyRenewalDate: dto.policyRenewalDate ? new Date(dto.policyRenewalDate) : null,
+        vehicleId: await this.resolveVehicle(accountId, dto.vehicleId, dto.policyType),
       },
     });
     return this.mapSubscription(sub);
@@ -173,6 +191,9 @@ export class UserSubscriptionsService {
     if (dto.policyRenewalDate !== undefined) {
       data.policyRenewalDate = dto.policyRenewalDate ? new Date(dto.policyRenewalDate) : null;
     }
+    const policyType = dto.policyType !== undefined ? dto.policyType : existing.policyType;
+    if (dto.vehicleId !== undefined) data.vehicleId = await this.resolveVehicle(accountId, dto.vehicleId, policyType);
+    else if (dto.policyType !== undefined && policyType !== 'car') data.vehicleId = null;
     // The end date feeds the savings tally: stamp it when a row goes inactive, clear it on re-activation.
     if (dto.isActive === false && existing.isActive) {
       data.cancelledAt = dto.cancelledAt ? new Date(dto.cancelledAt) : new Date(new Date().toISOString().split('T')[0]);

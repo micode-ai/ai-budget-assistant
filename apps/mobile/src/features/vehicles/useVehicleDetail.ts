@@ -40,6 +40,8 @@ export function useVehicleDetail(vehicleId: string): VehicleDetailState {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  // Linking a policy changes the costs without touching the vehicle row.
+  const policyKey = vehicle?.insurancePolicies?.map((p) => p.id).join() ?? '';
 
   useEffect(() => {
     if (!vehicleId || !accountId) return;
@@ -62,7 +64,7 @@ export function useVehicleDetail(vehicleId: string): VehicleDetailState {
     return () => {
       cancelled = true;
     };
-  }, [vehicleId, accountId, period, attempt, vehicle?.updatedAt]);
+  }, [vehicleId, accountId, period, attempt, vehicle?.updatedAt, policyKey]);
 
   const setPeriod = useCallback((p: VehicleHistoryPeriod) => {
     setPeriodState(p);

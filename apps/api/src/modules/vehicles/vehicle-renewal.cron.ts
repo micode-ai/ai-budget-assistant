@@ -5,6 +5,7 @@ import { NotificationsService } from '../notifications/notifications.service';
 import * as vi18n from '../notifications/vehicle-renewal-i18n';
 import { paginateById } from '../../common/utils/paginate';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
+import { policyRenewalDate } from '../user-subscriptions/policy-renewal.util';
 import { dueRenewals, odometerNudgeDue } from './vehicle-renewal.util';
 import { serviceForecast, serviceTargetKm } from './service-interval.util';
 
@@ -48,6 +49,17 @@ export class VehicleRenewalCron {
             serviceIntervalKm: true,
             lastServiceKm: true,
             serviceOdometerNudgedFor: true,
+            accountId: true,
+            policies: {
+              where: { isActive: true, policyType: 'car' },
+              select: {
+                accountId: true,
+                policyType: true,
+                policyRenewalDate: true,
+                billingCycle: true,
+                nextRenewalDate: true,
+              },
+            },
           },
           take: BATCH_SIZE,
           orderBy: { id: 'asc' },
@@ -75,7 +87,13 @@ export class VehicleRenewalCron {
 
       for (const v of vehicles) {
         const { id, userId, name } = v;
-        for (const { kind, days } of dueRenewals(v, today)) {
+        // A linked policy with a renewal date sends its own reminder (PolicyRenewalCron), so the
+        // vehicle's insurance date stays quiet.
+        const coveredByPolicy = v.policies.some(
+          (p) => p.accountId === v.accountId && policyRenewalDate(p, today) !== null,
+        );
+        const dates = coveredByPolicy ? { ...v, nextInsuranceDate: null } : v;
+        for (const { kind, days } of dueRenewals(dates, today)) {
           sent++;
           this.notifications
             .sendToUser(

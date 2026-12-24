@@ -2085,6 +2085,11 @@ export default {
     startRateHint: 'The rate the loan started with. Record later changes on the loan screen.',
   },
   insurance: {
+    fieldVehicle: 'Vehicle',
+    noVehicle: 'Not linked',
+    vehicleHint: 'The vehicle takes its insurance date from this policy, and the premiums count as its costs.',
+    vehicleReplacesDate: 'This date replaces the one on {{vehicle}} ({{date}}). You will get one reminder.',
+    vehicleNeedsDate: 'Set the renewal date so the reminder follows this policy.',
     title: 'Insurance',
     openRow: 'Insurance policies',
     yearlyTotal: 'Insurance per year',
@@ -3370,6 +3375,10 @@ export default {
     },
   },
   vehicles: {
+    fromPolicy: 'From the policy “{{name}}”. Reminders come 30 and 7 days before.',
+    policyInactive: 'Cancelled',
+    linkSuggestion: '“{{name}}” renews on the same day. Is it the policy for this car?',
+    linkPolicy: 'Link policy',
     analyticsTitle: "Vehicles",
     last12Months: "Last 12 months",
     manage: "Manage",

@@ -4,11 +4,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import type { Vehicle } from '@budget/shared-types';
 import {
-  RENEWAL_FIELD,
   RENEWAL_KINDS,
-  dayKey,
   dueRenewals,
   isOverdue,
+  renewalDay,
   todayKey,
   type RenewalDue,
 } from '@/features/vehicles/vehicleRenewals';
@@ -92,7 +91,7 @@ export function VehicleRenewalsCard({
 
   const rows: { key: string; label: string; value: string; status: RenewalDue | undefined }[] = [];
   for (const kind of RENEWAL_KINDS) {
-    const day = dayKey(vehicle[RENEWAL_FIELD[kind]]);
+    const day = renewalDay(vehicle, kind);
     if (!day) continue;
     rows.push({
       key: kind,

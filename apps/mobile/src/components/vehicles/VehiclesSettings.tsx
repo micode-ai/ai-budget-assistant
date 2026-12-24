@@ -15,7 +15,7 @@ import { MoveToAccountPicker } from '@/components/settings/MoveToAccountPicker';
 import { useAccountStore } from '@/stores/accountStore';
 import { useVehicles, reloadVehicles, forgetVehicles } from '@/features/vehicles/useVehicles';
 import { formatConsumption, formatKm, fuelUnitKey, hasConsumption, parseDay, parseOdometer } from '@/features/vehicles/vehicleDisplay';
-import { renewalFormFrom, renewalPatch, type RenewalForm } from '@/features/vehicles/vehicleRenewals';
+import { linkedInsurance, renewalFormFrom, renewalPatch, type RenewalForm } from '@/features/vehicles/vehicleRenewals';
 import { getIntlLocale } from '@/i18n';
 import { VehicleRenewalFields } from './VehicleRenewalFields';
 import { VehicleRenewalChips } from './VehicleRenewals';
@@ -268,7 +268,12 @@ export function VehiclesSettings() {
             </TouchableOpacity>
           ))}
         </View>
-        <VehicleRenewalFields form={renewal} onChange={setRenewal} odometerInvalid={odometerInvalid} />
+        <VehicleRenewalFields
+          form={renewal}
+          onChange={setRenewal}
+          odometerInvalid={odometerInvalid}
+          policy={editing ? linkedInsurance(editing) : null}
+        />
         {editing && (
           <View style={styles.rulesBlock}>
             <Text style={styles.fieldLabel}>{t('vehicles.rulesTitle')}</Text>

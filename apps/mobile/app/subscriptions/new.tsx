@@ -47,6 +47,7 @@ export default function NewSubscriptionScreen() {
   const [policyNumber, setPolicyNumber] = useState('');
   const [policyRenewalDate, setPolicyRenewalDate] = useState('');
   const [categoryId, setCategoryId] = useState('');
+  const [vehicleId, setVehicleId] = useState('');
   const [nextRenewalDate, setNextRenewalDate] = useState(getDefaultNextRenewal());
   const [notes, setNotes] = useState('');
   const [saving, setSaving] = useState(false);
@@ -89,6 +90,7 @@ export default function NewSubscriptionScreen() {
           policyNumber: policyNumber.trim() || undefined,
           policyRenewalDate: renewal || undefined,
           categoryId: categoryId || undefined,
+          vehicleId: (policyType === 'car' && vehicleId) || undefined,
         }),
       });
       router.back();
@@ -166,6 +168,9 @@ export default function NewSubscriptionScreen() {
             onRenewalDateChange={setPolicyRenewalDate}
             categoryId={categoryId}
             onCategoryChange={setCategoryId}
+            vehicleId={vehicleId}
+            onVehicleChange={setVehicleId}
+            effectiveRenewalDate={billingCycle === 'yearly' ? nextRenewalDate : policyRenewalDate.trim()}
             canEdit
           />
         )}

@@ -21,6 +21,7 @@ import {
   useVehicleTiles,
 } from '../VehicleDetailParts';
 import type { VehicleDetailLayoutProps } from '../VehicleDetailPhone';
+import { VehicleInsuranceCard } from '../VehicleInsuranceCard';
 import { VehicleRenewalChips, VehicleRenewalsCard } from '../VehicleRenewals';
 
 /** The rail's width beside the focus column (the dashboard pattern). */
@@ -58,7 +59,12 @@ export function VehicleDetailDesktop({ detail }: VehicleDetailLayoutProps) {
   const rows = kindRows(history, detail.month);
   const items = filterItems(history.items, detail.month, detail.kind);
   const odometerKm = latestOdometer(history);
-  const renewals = <VehicleRenewalsCard vehicle={vehicle} latestOdometerKm={odometerKm} />;
+  const renewals = (
+    <>
+      <VehicleRenewalsCard vehicle={vehicle} latestOdometerKm={odometerKm} />
+      <VehicleInsuranceCard vehicle={vehicle} />
+    </>
+  );
 
   const breakdown = (
     <View style={styles.card}>

@@ -90,6 +90,9 @@ the expense amount over the litres, as in the app).
 
 ## Invariants
 
+- Premiums of a linked car policy ([insurance-policies](insurance-policies.md)) are added to `insurance` in stats
+  and history **at read time** (`premiumCosts`), only for expenses with no `FuelLog` and no `VehicleCost` row, the
+  `none` tombstone included. Never materialise them as rows: that is what keeps each counted once.
 - Every query filters by `accountId`; the expense id is accepted as PK or `clientId` and the RESOLVED PK is written.
 - Soft-deleted expenses are excluded from stats.
 - A scanned `fuel` block is read, never computed, and dropped whole (not half-filled) when litres x price misses every line; no odometer typed means no fuel-log write.

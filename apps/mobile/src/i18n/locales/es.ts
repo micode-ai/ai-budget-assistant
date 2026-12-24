@@ -2081,6 +2081,11 @@ export default {
     startRateHint: 'El tipo con el que empezó el préstamo. Anota los cambios posteriores en la pantalla del préstamo.',
   },
   insurance: {
+    fieldVehicle: 'Vehículo',
+    noVehicle: 'Sin vincular',
+    vehicleHint: 'El vehículo toma la fecha del seguro de esta póliza, y las primas cuentan como sus gastos.',
+    vehicleReplacesDate: 'Esta fecha sustituye a la de {{vehicle}} ({{date}}). Recibirás un solo recordatorio.',
+    vehicleNeedsDate: 'Indica la fecha de renovación para que el recordatorio siga a esta póliza.',
     title: 'Seguros',
     openRow: 'Pólizas de seguro',
     yearlyTotal: 'Seguros al año',
@@ -3363,6 +3368,10 @@ export default {
     },
   },
   vehicles: {
+    fromPolicy: 'De la póliza «{{name}}». Los avisos llegan 30 y 7 días antes.',
+    policyInactive: 'Cancelada',
+    linkSuggestion: '«{{name}}» se renueva el mismo día. ¿Es la póliza de este coche?',
+    linkPolicy: 'Vincular póliza',
     analyticsTitle: "Vehículos",
     last12Months: "Últimos 12 meses",
     manage: "Gestionar",

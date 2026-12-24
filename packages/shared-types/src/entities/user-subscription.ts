@@ -35,6 +35,8 @@ export interface UserSubscription {
   policyRenewalDate?: string | null;
   /** Computed: the next contract renewal of a policy (YYYY-MM-DD), or null when unknown. */
   renewalDate?: string | null;
+  /** The vehicle a car policy insures. */
+  vehicleId?: string | null;
   monthlyEquivalent: number;
   daysUntilRenewal: number;
   createdAt: string;

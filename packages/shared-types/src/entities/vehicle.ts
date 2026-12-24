@@ -1,3 +1,5 @@
+import type { BillingCycle } from './primitives';
+
 export type FuelType = 'petrol' | 'diesel' | 'lpg' | 'electric' | 'hybrid' | 'other';
 
 export interface Vehicle {
@@ -13,8 +15,22 @@ export interface Vehicle {
   /** Service every N km from `lastServiceKm`; wins over `nextServiceOdometer`. */
   serviceIntervalKm?: number | null;
   lastServiceKm?: number | null;
+  /** Car policies linked to the vehicle; only `GET /vehicles` sends them. */
+  insurancePolicies?: LinkedInsurancePolicy[];
   createdAt: string;
   updatedAt: string;
+}
+
+/** A car policy as its vehicle shows it. */
+export interface LinkedInsurancePolicy {
+  id: string;
+  name: string;
+  amount: number;
+  currencyCode: string;
+  billingCycle: BillingCycle;
+  /** Next contract renewal (YYYY-MM-DD), or null when unknown. */
+  renewalDate: string | null;
+  isActive: boolean;
 }
 
 export interface FuelLog {

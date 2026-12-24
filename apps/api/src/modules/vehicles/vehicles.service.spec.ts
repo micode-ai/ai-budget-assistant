@@ -2,6 +2,8 @@ import { VehiclesService } from './vehicles.service';
 
 function make(logs: unknown[], rates: Record<string, number> | null = { PLN: 1, EUR: 0.25 }, costs: unknown[] = []) {
   const prisma: any = {
+    userSubscription: { findMany: jest.fn().mockResolvedValue([]) },
+    expense: { findMany: jest.fn().mockResolvedValue([]) },
     vehicle: { findFirst: jest.fn().mockResolvedValue({ id: 'v1', accountId: 'a1' }) },
     fuelLog: {
       findMany: jest.fn().mockResolvedValue(logs),
@@ -59,6 +61,7 @@ describe('VehiclesService.move (ABA-801)', () => {
       accountMember: { findUnique: jest.fn().mockResolvedValue(role ? { role } : null) },
       fuelLog: { count: jest.fn().mockResolvedValue(fillUps), deleteMany: jest.fn() },
       vehicleCost: { count: jest.fn().mockResolvedValue(0), deleteMany: jest.fn() },
+      userSubscription: { updateMany: jest.fn() },
     };
     prisma.vehicle.update.mockImplementation(({ data }: any) => Promise.resolve({ id: 'v1', ...data }));
     prisma.$transaction = jest.fn(async (cb: any) => cb(prisma));
@@ -186,5 +189,46 @@ describe('VehiclesService service interval', () => {
     prisma.vehicle.findFirst.mockResolvedValue({ id: 'v1', accountId: 'a1', serviceIntervalKm: 10000, lastServiceKm: 50000, nextServiceOdometer: null });
     const stats = await service.getStats('a1', 'v1', 'PLN');
     expect(stats.serviceForecast).toBeNull(); // no readings yet
+  });
+});
+
+describe('VehiclesService linked insurance premiums', () => {
+  const premium = (amount: number) => ({
+    id: 'e-prem',
+    clientId: null,
+    amount,
+    currencyCode: 'PLN',
+    date: new Date(),
+    merchant: null,
+    description: 'PZU',
+  });
+
+  it('counts the premiums of linked policies as insurance, only for expenses with no row of their own', async () => {
+    const { service, prisma } = make([]);
+    prisma.userSubscription.findMany.mockResolvedValue([{ id: 'pol-1' }]);
+    prisma.expense.findMany.mockResolvedValue([premium(1200)]);
+
+    const stats = await service.getStats('a1', 'v1', 'PLN');
+    expect(stats.ownership.byKind.insurance).toBe(1200);
+    expect(stats.ownership.total).toBe(1200);
+    const history = await service.getHistory('a1', 'v1', 12, 'PLN');
+    expect(history.byKind.insurance).toBe(1200);
+    expect(history.items).toHaveLength(1);
+
+    expect(prisma.userSubscription.findMany.mock.calls[0][0].where).toEqual({ accountId: 'a1', vehicleId: 'v1', policyType: 'car' });
+    expect(prisma.expense.findMany.mock.calls[0][0].where).toMatchObject({
+      accountId: 'a1',
+      isDeleted: false,
+      isPlanned: false,
+      userSubscriptionId: { in: ['pol-1'] },
+      fuelLog: { is: null },
+      vehicleCost: { is: null },
+    });
+  });
+
+  it('reads no expenses for a vehicle without a linked policy', async () => {
+    const { service, prisma } = make([]);
+    await service.getStats('a1', 'v1', 'PLN');
+    expect(prisma.expense.findMany).not.toHaveBeenCalled();
   });
 });

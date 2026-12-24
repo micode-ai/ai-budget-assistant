@@ -235,3 +235,35 @@ describe('re-activating a cancelled subscription (ABA-1010)', () => {
     expect(await patch({ isActive: true, nextRenewalDate: new Date('2026-12-20') }, { isActive: true })).toBeUndefined();
   });
 });
+
+describe('vehicle link on a car policy', () => {
+  const car = makeSub({ policyType: 'car', policyRenewalDate: null, vehicleId: 'v1' });
+  function setup(vehicle: unknown, existing: unknown = car) {
+    const made = makeService({ findFirst: jest.fn().mockResolvedValue(existing) });
+    made.prisma.vehicle = { findFirst: jest.fn().mockResolvedValue(vehicle) };
+    return made;
+  }
+
+  it('links only a live vehicle of this account', async () => {
+    const { service, prisma } = setup({ id: 'v1' });
+    await service.update('acc-1', 'sub-1', { vehicleId: 'v1' });
+    expect(prisma.vehicle.findFirst.mock.calls[0][0].where).toEqual({ id: 'v1', accountId: 'acc-1', isDeleted: false });
+    expect(prisma.userSubscription.update.mock.calls[0][0].data.vehicleId).toBe('v1');
+  });
+
+  it('refuses a vehicle of another account and a row that is not a car policy', async () => {
+    await expect(setup(null).service.update('acc-1', 'sub-1', { vehicleId: 'x' })).rejects.toThrow('Unknown vehicle');
+    await expect(setup({ id: 'v1' }, makeSub()).service.update('acc-1', 'sub-1', { vehicleId: 'v1' })).rejects.toThrow(
+      'Only a car policy',
+    );
+  });
+
+  it('unlinks on null and when the policy stops being a car policy', async () => {
+    const a = setup({ id: 'v1' });
+    await a.service.update('acc-1', 'sub-1', { vehicleId: null });
+    expect(a.prisma.userSubscription.update.mock.calls[0][0].data.vehicleId).toBeNull();
+    const b = setup({ id: 'v1' });
+    await b.service.update('acc-1', 'sub-1', { policyType: 'home' });
+    expect(b.prisma.userSubscription.update.mock.calls[0][0].data.vehicleId).toBeNull();
+  });
+});

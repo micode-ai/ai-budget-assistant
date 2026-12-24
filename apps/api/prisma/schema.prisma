@@ -2445,13 +2445,17 @@ model UserSubscription {
   policyType        String?   @map("policy_type")
   policyNumber      String?   @map("policy_number")
   policyRenewalDate DateTime? @map("policy_renewal_date") @db.Date
+  // The vehicle a car policy insures: the policy then drives its insurance date and its premiums count as car costs.
+  vehicleId         String?   @map("vehicle_id")
   createdAt       DateTime @default(now()) @map("created_at")
   updatedAt       DateTime @updatedAt @map("updated_at")
 
   account  Account   @relation(fields: [accountId], references: [id], onDelete: Cascade)
   category Category? @relation(fields: [categoryId], references: [id])
+  vehicle  Vehicle?  @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
 
   @@index([accountId, isActive])
+  @@index([vehicleId])
   @@map("user_subscriptions")
 }
 
@@ -3345,6 +3349,7 @@ model Vehicle {
   account  Account       @relation(fields: [accountId], references: [id], onDelete: Cascade)
   fuelLogs FuelLog[]
   costs    VehicleCost[]
+  policies UserSubscription[]
 
   @@index([accountId])
   @@map("vehicles")

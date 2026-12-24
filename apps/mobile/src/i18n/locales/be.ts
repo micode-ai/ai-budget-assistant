@@ -2080,6 +2080,11 @@ export default {
     startRateHint: 'Стаўка, з якой пачынаўся крэдыт. Змены ўносьце на экране крэдыту.',
   },
   insurance: {
+    fieldVehicle: 'Аўтамабіль',
+    noVehicle: 'Не прывязаны',
+    vehicleHint: 'Дата страхоўкі аўтамабіля бярэцца з гэтага поліса, а ўзносы лічацца яго выдаткамі.',
+    vehicleReplacesDate: 'Гэтая дата заменіць дату ў аўтамабіля {{vehicle}} ({{date}}). Напамін будзе адзін.',
+    vehicleNeedsDate: 'Укажыце дату падаўжэння, каб напамін ішоў па гэтым полісе.',
     title: 'Страхоўкі',
     openRow: 'Страхавыя полісы',
     yearlyTotal: 'Страхоўкі за год',
@@ -3351,6 +3356,10 @@ export default {
     },
   },
   vehicles: {
+    fromPolicy: 'З поліса «{{name}}». Напаміны за 30 і 7 дзён.',
+    policyInactive: 'Адменены',
+    linkSuggestion: '«{{name}}» падаўжаецца ў той жа дзень. Гэта поліс гэтай машыны?',
+    linkPolicy: 'Прывязаць поліс',
     analyticsTitle: "Аўтамабілі",
     last12Months: "За 12 месяцаў",
     manage: "Кіраванне",

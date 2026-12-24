@@ -7,6 +7,7 @@ import type { VehicleDetailState } from '@/features/vehicles/useVehicleDetail';
 import { filterItems, kindRows } from '@/features/vehicles/vehicleDetailDisplay';
 import { fuelUnitKey } from '@/features/vehicles/vehicleDisplay';
 import { latestOdometer } from '@/features/vehicles/vehicleRenewals';
+import { VehicleInsuranceCard } from './VehicleInsuranceCard';
 import { VehicleRenewalChips, VehicleRenewalsCard } from './VehicleRenewals';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import {
@@ -76,6 +77,8 @@ export function VehicleDetailPhone({ detail }: VehicleDetailLayoutProps) {
         {history.fxApproximate && <VehicleFxNotice />}
 
         <VehicleRenewalsCard vehicle={vehicle} latestOdometerKm={latestOdometer(history)} />
+
+        <VehicleInsuranceCard vehicle={vehicle} />
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>{t('vehicles.byMonth')}</Text>

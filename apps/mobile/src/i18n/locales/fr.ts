@@ -2081,6 +2081,11 @@ export default {
     startRateHint: 'Le taux au début du prêt. Saisissez les changements ultérieurs sur l\'écran du prêt.',
   },
   insurance: {
+    fieldVehicle: 'Véhicule',
+    noVehicle: 'Non lié',
+    vehicleHint: 'Le véhicule reprend la date d’assurance de ce contrat, et les primes comptent dans ses dépenses.',
+    vehicleReplacesDate: 'Cette date remplace celle de {{vehicle}} ({{date}}). Vous recevrez un seul rappel.',
+    vehicleNeedsDate: 'Indiquez la date de renouvellement pour que le rappel suive ce contrat.',
     title: 'Assurances',
     openRow: 'Contrats d’assurance',
     yearlyTotal: 'Assurances par an',
@@ -3363,6 +3368,10 @@ export default {
     },
   },
   vehicles: {
+    fromPolicy: 'D’après le contrat « {{name}} ». Rappels 30 et 7 jours avant.',
+    policyInactive: 'Résilié',
+    linkSuggestion: '« {{name}} » se renouvelle le même jour. Est-ce le contrat de cette voiture ?',
+    linkPolicy: 'Lier le contrat',
     analyticsTitle: "Véhicules",
     last12Months: "12 derniers mois",
     manage: "Gérer",

@@ -13,6 +13,7 @@ interface CreateUserSubscriptionInput {
   policyType?: PolicyType;
   policyNumber?: string;
   policyRenewalDate?: string;
+  vehicleId?: string;
 }
 
 interface UpdateUserSubscriptionInput {
@@ -28,6 +29,7 @@ interface UpdateUserSubscriptionInput {
   policyType?: PolicyType;
   policyNumber?: string | null;
   policyRenewalDate?: string | null;
+  vehicleId?: string | null;
 }
 
 export const userSubscriptionsApi = {

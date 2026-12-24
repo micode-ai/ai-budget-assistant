@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { MMKV } from 'react-native-mmkv';
 import { api } from '@/services/api';
 import { useAccountStore } from '@/stores/accountStore';
+import { vehiclesCache } from '@/features/vehicles/vehiclesCache';
 import type { UserSubscription, BillingCycle, PolicyType } from '@budget/shared-types';
 
 /**
@@ -40,6 +41,7 @@ interface CreateInput {
   policyType?: PolicyType;
   policyNumber?: string;
   policyRenewalDate?: string;
+  vehicleId?: string;
 }
 
 interface UpdateInput {
@@ -55,6 +57,7 @@ interface UpdateInput {
   policyType?: PolicyType;
   policyNumber?: string | null;
   policyRenewalDate?: string | null;
+  vehicleId?: string | null;
 }
 
 interface UserSubscriptionState {
@@ -76,6 +79,20 @@ interface UserSubscriptionState {
 }
 
 let loadSeq = 0;
+
+/** A car policy drives its vehicle's insurance date and costs, so the vehicle list is stale after a write. */
+function refreshVehiclesFor(sub: UserSubscription | undefined): void {
+  if (sub?.policyType !== 'car' && !sub?.vehicleId) return;
+  // The request carries the CURRENT account's header: another account's list is only dropped.
+  if (useAccountStore.getState().currentAccountId !== sub.accountId) {
+    vehiclesCache.delete(sub.accountId);
+    return;
+  }
+  api
+    .getVehicles()
+    .then((list) => vehiclesCache.set(sub.accountId, list))
+    .catch((err) => console.warn('[vehicles] reload failed', err));
+}
 
 export const useUserSubscriptionStore = create<UserSubscriptionState>((set, get) => ({
   subscriptions: [],
@@ -109,18 +126,24 @@ export const useUserSubscriptionStore = create<UserSubscriptionState>((set, get)
   async createSubscription(dto) {
     const sub = await api.create(dto);
     set((s) => ({ subscriptions: [sub, ...s.subscriptions] }));
+    refreshVehiclesFor(sub);
     return sub;
   },
 
   async updateSubscription(id, patch) {
+    const before = get().subscriptions.find((s) => s.id === id);
     const updated = await api.update(id, patch);
+    // Unlinked or retyped rows no longer say so themselves; the previous copy does.
+    refreshVehiclesFor(before?.vehicleId ? before : updated);
     set((s) => ({
       subscriptions: s.subscriptions.map((sub) => (sub.id === id ? updated : sub)),
     }));
   },
 
   async deleteSubscription(id) {
+    const before = get().subscriptions.find((s) => s.id === id);
     await api.remove(id);
+    refreshVehiclesFor(before);
     set((s) => ({ subscriptions: s.subscriptions.filter((sub) => sub.id !== id) }));
   },
 

@@ -1,4 +1,4 @@
-import type { Vehicle, VehicleCostKind } from '@budget/shared-types';
+import type { LinkedInsurancePolicy, UserSubscription, Vehicle, VehicleCostKind } from '@budget/shared-types';
 import { toDateInputValue } from '@/utils/dateInput';
 
 /**
@@ -29,7 +29,7 @@ export type RenewalDue =
   | { kind: RenewalKind; by: 'date'; date: string; days: number }
   | { kind: 'service'; by: 'odometer'; targetKm: number; kmLeft: number };
 
-type RenewalVehicle = Pick<Vehicle, RenewalField | 'nextServiceOdometer'>;
+type RenewalVehicle = Pick<Vehicle, RenewalField | 'nextServiceOdometer' | 'insurancePolicies'>;
 
 /** `YYYY-MM-DD` of a date-only value as the API sends it (a bare day or a midnight-UTC ISO stamp). */
 export function dayKey(value: string | null | undefined): string | null {
@@ -41,6 +41,43 @@ export function dayKey(value: string | null | undefined): string | null {
 function dayNumber(day: string): number {
   const [y, m, d] = day.split('-').map(Number);
   return Math.floor(Date.UTC(y, m - 1, d) / 86_400_000);
+}
+
+/**
+ * The linked policy that drives the vehicle's insurance date: the active one that renews soonest.
+ * Null leaves the date entered on the vehicle in charge (the API's reminder rule is the same).
+ */
+export function linkedInsurance(
+  vehicle: Pick<Vehicle, 'insurancePolicies'>,
+): (LinkedInsurancePolicy & { renewalDate: string }) | null {
+  const dated = (vehicle.insurancePolicies ?? []).filter(
+    (p): p is LinkedInsurancePolicy & { renewalDate: string } => p.isActive && !!p.renewalDate,
+  );
+  return dated.sort((a, b) => a.renewalDate.localeCompare(b.renewalDate))[0] ?? null;
+}
+
+/** The day a renewal falls on: a linked policy wins over the vehicle's own insurance date. */
+export function renewalDay(
+  vehicle: Pick<Vehicle, RenewalField | 'insurancePolicies'>,
+  kind: RenewalKind,
+): string | null {
+  const linked = kind === 'insurance' ? linkedInsurance(vehicle) : null;
+  return dayKey(linked ? linked.renewalDate : vehicle[RENEWAL_FIELD[kind]]);
+}
+
+/**
+ * Policies to offer for linking: the vehicle has none yet, and an active car policy nobody linked
+ * renews on the very day entered on the vehicle.
+ */
+export function policiesToSuggest(
+  vehicle: Pick<Vehicle, 'nextInsuranceDate' | 'insurancePolicies'>,
+  subscriptions: UserSubscription[],
+): UserSubscription[] {
+  const day = dayKey(vehicle.nextInsuranceDate);
+  if (!day || !vehicle.insurancePolicies || vehicle.insurancePolicies.length > 0) return [];
+  return subscriptions.filter(
+    (s) => s.isActive && s.policyType === 'car' && !s.vehicleId && dayKey(s.renewalDate) === day,
+  );
 }
 
 /** Whole calendar days from `from` to `to` (negative when `to` is past). */
@@ -61,7 +98,7 @@ export function todayKey(now: Date = new Date()): string {
 export function dueRenewals(vehicle: RenewalVehicle, today: string, latestOdometerKm: number | null | undefined): RenewalDue[] {
   const out: RenewalDue[] = [];
   for (const kind of RENEWAL_KINDS) {
-    const date = dayKey(vehicle[RENEWAL_FIELD[kind]]);
+    const date = renewalDay(vehicle, kind);
     if (!date) continue;
     const days = daysBetween(today, date);
     if (days <= DUE_SOON_DAYS) out.push({ kind, by: 'date', date, days });

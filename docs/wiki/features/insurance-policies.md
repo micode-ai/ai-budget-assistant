@@ -24,7 +24,18 @@ policy has a renewal, namely its payment date.
 
 **Reminders** go 30 and 7 days before renewal, on top of the 3-day payment reminder.
 
+**Linked to a vehicle** (ABA-1017). A car policy may carry `vehicleId`; a vehicle may have several policies.
+The policy's date wins and is **computed, never copied**: `Vehicle.nextInsuranceDate` stays as entered and takes
+over again on unlink. Rules: `apps/api/src/modules/vehicles/linked-policy.util.ts` (API), `linkedInsurance` /
+`policiesToSuggest` in `apps/mobile/src/features/vehicles/vehicleRenewals.ts` (app). UI: `PolicyVehicleField` on the
+policy form, `VehicleInsuranceCard` on the vehicle screen (phone and desktop).
+Contract: `docs/contracts/link-car-insurance-policy-to-vehicle.md`.
+
 ## Invariants
+- `VehicleRenewalCron` is silent about insurance only when an active linked policy HAS a renewal date; a linked
+  policy without one must not swallow the vehicle's reminder.
+- `vehicleId` is only set on a car policy and a live vehicle of the same account; deleting or moving the vehicle
+  unlinks.
 - Code that means "a service you might cancel" skips rows with `policyType` (overlap card, cancelled-savings
   tally): a replaced policy is not a saving.
 - The income share is null when any income could not be converted, because a partial income overstates it.
@@ -35,7 +46,11 @@ policy has a renewal, namely its payment date.
 - Policy number is stored in plaintext, also for encrypted accounts, like other subscription fields.
 - A premium already imported from a bank statement is booked a second time by the renewal cron, as for any
   subscription.
-- A car policy and a vehicle's insurance date are not linked, so both can remind.
+- A car policy linked (or added) within the last 7 days before its renewal gets no renewal push: both of the
+  policy's reminder days have passed and the vehicle's own is silenced.
+- A linked yearly policy still sends the 3-day *payment* reminder of any subscription.
+- The expense screen's Car section does not say a linked premium already counts; marking it by hand still counts it once.
 
 ## History
+ABA-1017 linked car policies to vehicles (idea `link-car-insurance-policy-to-vehicle`).
 [ABA-1005](https://github.com/micode-ai/ai-budget-assistant/issues/1048) built it (idea `insurance-policy-tracker`).

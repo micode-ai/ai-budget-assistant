@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { PolicyType } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { CategoryPickerField } from '@/components/categories/CategoryPickerField';
+import { PolicyVehicleField } from './PolicyVehicleField';
 import { POLICY_TYPES } from '@/features/subscriptions/insurancePolicies';
 
 interface Props {
@@ -17,6 +18,10 @@ interface Props {
   onRenewalDateChange: (value: string) => void;
   categoryId: string;
   onCategoryChange: (id: string) => void;
+  vehicleId: string;
+  onVehicleChange: (id: string) => void;
+  /** The renewal day the form currently gives the policy (YYYY-MM-DD), '' when it has none. */
+  effectiveRenewalDate: string;
   canEdit: boolean;
 }
 
@@ -63,6 +68,15 @@ export function PolicyFields(props: Props) {
           autoCapitalize="characters"
         />
       </View>
+
+      {props.type === 'car' && (
+        <PolicyVehicleField
+          value={props.vehicleId}
+          onChange={props.onVehicleChange}
+          renewalDate={props.effectiveRenewalDate}
+          canEdit={canEdit}
+        />
+      )}
 
       {props.showRenewalDate && (
         <View style={styles.section}>

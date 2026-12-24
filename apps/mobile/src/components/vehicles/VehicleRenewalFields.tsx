@@ -26,10 +26,13 @@ export function VehicleRenewalFields({
   form,
   onChange,
   odometerInvalid,
+  policy,
 }: {
   form: RenewalForm;
   onChange: (next: RenewalForm) => void;
   odometerInvalid: boolean;
+  /** The linked policy that drives the insurance date; that date is then not edited here. */
+  policy?: { name: string; renewalDate: string } | null;
 }) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -44,6 +47,15 @@ export function VehicleRenewalFields({
       {RENEWAL_KINDS.map((kind) => {
         const field = RENEWAL_FIELD[kind];
         const day = form[field];
+        if (kind === 'insurance' && policy) {
+          return (
+            <View key={field} style={styles.row}>
+              <Text style={styles.label}>{t(LABEL_KEY[field])}</Text>
+              <Text style={styles.value}>{dayFormat.format(parseDay(policy.renewalDate))}</Text>
+              <Text style={styles.hint}>{t('vehicles.fromPolicy', { name: policy.name })}</Text>
+            </View>
+          );
+        }
         return (
           <View key={field} style={styles.row}>
             <Text style={styles.label}>{t(LABEL_KEY[field])}</Text>

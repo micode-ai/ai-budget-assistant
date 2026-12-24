@@ -2081,6 +2081,11 @@ export default {
     startRateHint: 'De rente waarmee de lening begon. Latere wijzigingen vul je in op het scherm van de lening.',
   },
   insurance: {
+    fieldVehicle: 'Voertuig',
+    noVehicle: 'Niet gekoppeld',
+    vehicleHint: 'Het voertuig neemt de verzekeringsdatum uit deze polis over, en de premies tellen als kosten ervan.',
+    vehicleReplacesDate: 'Deze datum vervangt die van {{vehicle}} ({{date}}). Je krijgt één herinnering.',
+    vehicleNeedsDate: 'Vul de verlengdatum in, zodat de herinnering deze polis volgt.',
     title: 'Verzekeringen',
     openRow: 'Verzekeringspolissen',
     yearlyTotal: 'Verzekeringen per jaar',
@@ -3363,6 +3368,10 @@ export default {
     },
   },
   vehicles: {
+    fromPolicy: 'Uit de polis “{{name}}”. Herinneringen 30 en 7 dagen van tevoren.',
+    policyInactive: 'Opgezegd',
+    linkSuggestion: '“{{name}}” wordt op dezelfde dag verlengd. Is dit de polis van deze auto?',
+    linkPolicy: 'Polis koppelen',
     analyticsTitle: "Voertuigen",
     last12Months: "Laatste 12 maanden",
     manage: "Beheren",

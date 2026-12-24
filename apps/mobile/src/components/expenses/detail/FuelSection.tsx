@@ -9,6 +9,7 @@ import { SheetDialog } from '@/components/SheetDialog';
 import { reloadVehicles, useVehicles } from '@/features/vehicles/useVehicles';
 import {
   expenseDayKey,
+  linkedInsurance,
   proposedRenewal,
   renewalFieldForCost,
   todayKey,
@@ -138,6 +139,8 @@ export function FuelSection({ expense, canEdit }: Props) {
     const target = vehicles.find((v) => v.id === forVehicleId);
     const expenseDay = expenseDayKey(expense.date);
     if (!field || !target || !expenseDay) return;
+    // A linked policy owns the insurance date; the vehicle's own one is not shown.
+    if (costKind === 'insurance' && linkedInsurance(target)) return;
     const next = proposedRenewal(target[field], expenseDay, todayKey());
     if (!next) return;
     const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(parseDay(next));
