@@ -8,9 +8,16 @@ import { GamificationService } from '../gamification/gamification.service';
 import { CacheService } from '../../common/cache/cache.service';
 import { AnomalyService } from '../anomaly/anomaly.service';
 import { MerchantRulesService } from '../merchant-rules/merchant-rules.service';
-import { resolveShares } from './trip-share-calculator';
 import { buildCategorySplits, rescaleSplits } from '../../common/utils/receipt-category-split';
 import { buildLocationColumns } from './expense-location.util';
+import { buildExpenseColumns } from './expense-columns.util';
+import {
+  replaceTripShares,
+  writeCreateItems,
+  writeCreateProject,
+  writeCreateSplits,
+  writeCreateTags,
+} from './expense-create-writes.util';
 import { invalidateExpenseChatCache } from './expense-cache.util';
 import {
   resolveExpenseCategoryId,
@@ -268,83 +275,27 @@ export class ExpensesService {
       // ABA-660: `group` rows are written only by the budget mirror; a client cannot mint one.
       const source = dto.source === 'group' ? 'manual' : dto.source;
 
+      const columns = buildExpenseColumns(dto, {
+        userId,
+        categoryId: resolvedCategoryId,
+        source,
+        receiptImage,
+        receiptMimeType,
+      });
       const expenseData = {
         accountId,
         userId,
         clientId: dto.localId,
-        amount: dto.amount,
-        discountAmount: dto.discountAmount,
-        depositAmount: dto.depositAmount,
-        tipAmount: dto.tipAmount,
-        paymentMethod: dto.paymentMethod,
-        paymentCard: dto.paymentCard,
-        worthIt: dto.worthIt,
-        isCleared: dto.isCleared,
-        isPrivate: dto.isPrivate,
+        ...columns,
         privateUntil: privateUntilColumn(dto.isPrivate ? dto.privateUntil : undefined),
-        currencyCode: dto.currencyCode,
-        description: dto.description,
-        notes: dto.notes,
-        merchant: dto.merchant,
-        categoryId: resolvedCategoryId,
-        date: new Date(dto.date),
-        time: dto.time,
-        ...buildLocationColumns(dto.location),
-        source,
-        receiptImage,
-        receiptMimeType,
-        ...(dto.receiptFingerprint && { receiptFingerprint: dto.receiptFingerprint }),
-        isRecurring: dto.isRecurring ?? false,
-        recurringId: dto.recurringId,
-        recurringPeriod: dto.recurringPeriod,
-        isDebt: dto.isDebt ?? false,
-        isDebtRepayment: dto.isDebtRepayment ?? false,
-        debtContactName: dto.debtContactName,
-        debtDueDate: dto.debtDueDate ? new Date(dto.debtDueDate) : undefined,
-        relatedDebtIncomeId: dto.relatedDebtIncomeId,
-        paidByUserId: dto.paidByUserId ?? userId,
-        // E2EE: pass through encrypted payload if provided
-        ...(dto.encryptedPayload !== undefined && { encryptedPayload: dto.encryptedPayload }),
-        ...(dto.encryptionKeyVersion !== undefined && { encryptionKeyVersion: dto.encryptionKeyVersion }),
         ...(dto.externalRef !== undefined && { externalRef: dto.externalRef }),
         ...(options.createdByOAuthClientId && { createdByOAuthClientId: options.createdByOAuthClientId }),
       };
-
       const updateData = {
-          amount: dto.amount,
-          discountAmount: dto.discountAmount,
-          depositAmount: dto.depositAmount,
-        tipAmount: dto.tipAmount,
-        paymentMethod: dto.paymentMethod,
-        paymentCard: dto.paymentCard,
-        worthIt: dto.worthIt,
-        isCleared: dto.isCleared,
-          isPrivate: dto.isPrivate,
-          privateUntil: privateUntilColumn(dto.isPrivate === false ? null : dto.privateUntil),
-          currencyCode: dto.currencyCode,
-          description: dto.description,
-          notes: dto.notes,
-          merchant: dto.merchant,
-          categoryId: resolvedCategoryId,
-          date: new Date(dto.date),
-          ...buildLocationColumns(dto.location),
-          source,
-          receiptImage,
-          receiptMimeType,
-          ...(dto.receiptFingerprint && { receiptFingerprint: dto.receiptFingerprint }),
-          isDeleted: false,
-          isRecurring: dto.isRecurring ?? false,
-          recurringId: dto.recurringId,
-          recurringPeriod: dto.recurringPeriod,
-          isDebt: dto.isDebt ?? false,
-          isDebtRepayment: dto.isDebtRepayment ?? false,
-          debtContactName: dto.debtContactName,
-          debtDueDate: dto.debtDueDate ? new Date(dto.debtDueDate) : undefined,
-          relatedDebtIncomeId: dto.relatedDebtIncomeId,
-          paidByUserId: dto.paidByUserId ?? userId,
-          ...(dto.encryptedPayload !== undefined && { encryptedPayload: dto.encryptedPayload }),
-          ...(dto.encryptionKeyVersion !== undefined && { encryptionKeyVersion: dto.encryptionKeyVersion }),
-        };
+        ...columns,
+        privateUntil: privateUntilColumn(dto.isPrivate === false ? null : dto.privateUntil),
+        isDeleted: false,
+      };
 
       const expense = await tx.expense.upsert({
         where: { accountId_clientId: { accountId, clientId: dto.localId } },
@@ -362,121 +313,11 @@ export class ExpensesService {
         await this.writeReceiptParts(tx, expense.id, extraParts ?? [], !isNew);
       }
 
-      // An offline retry of a receipt resends its lines (ABA-749), and the first push
-      // may have landed with only its response lost. On the update branch, lines are
-      // written only when the row has none yet, so a retry never doubles them.
-      const hasItems = !!dto.items && dto.items.length > 0;
-      const itemsAlreadyStored =
-        hasItems &&
-        !isNew &&
-        (await tx.expenseItem.count({ where: { expenseId: expense.id, isDeleted: false } })) > 0;
-
-      if (dto.items && hasItems && !itemsAlreadyStored) {
-        // Items address a category by the client's own local id — the same
-        // reason dto.categoryId (above) and dto.splits[].categoryId (below) are
-        // resolved before being written. resolveCategoryId always runs against
-        // `this.prisma` (the outer, non-transactional client), never `tx`, so
-        // this works the same whether or not the account has the category yet.
-        //
-        // Resolved once per DISTINCT value, sequentially — never a Promise.all
-        // over the raw list. Receipt lines routinely repeat a category (that is
-        // the whole point of grouping them), and resolveCategoryId AUTO-CREATES
-        // a category when a name-style id matches nothing. Two lines carrying
-        // the same not-yet-existing name would both miss the findFirst, both
-        // create, and one would throw P2002 against
-        // `@@unique([accountId, name, type])`. Inside this $transaction callback
-        // that rejection aborts the whole create, so the user's receipt save
-        // 500s — reachable whenever a local-only category is picked for two or
-        // more lines in ItemCategorySheet. Deduplicating also removes N-1
-        // redundant round-trips per receipt.
-        const distinctItemCategoryIds = Array.from(
-          new Set(dto.items.map((item) => item.categoryId).filter((c): c is string => !!c)),
-        );
-        const resolvedByRawId = new Map<string, string | null>();
-        for (const rawCategoryId of distinctItemCategoryIds) {
-          resolvedByRawId.set(rawCategoryId, await this.resolveCategoryId(rawCategoryId, accountId));
-        }
-        resolvedItemCategoryIds = dto.items.map((item) =>
-          item.categoryId ? resolvedByRawId.get(item.categoryId) ?? null : null,
-        );
-        await tx.expenseItem.createMany({
-          data: dto.items.map((item, index) => ({
-            expenseId: expense.id,
-            description: item.description,
-            canonicalName: item.canonicalName ?? null,
-            categoryId: resolvedItemCategoryIds[index],
-            quantity: item.quantity ?? 1,
-            unitPrice: item.unitPrice ?? 0,
-            totalPrice: item.totalPrice,
-            lineDiscount: item.lineDiscount ?? 0,
-            sortOrder: item.sortOrder ?? index,
-          })),
-          skipDuplicates: true,
-        });
-      }
-
-      // Create tag associations if provided (skip silently if tags don't exist on server yet)
-      if (dto.tagIds && dto.tagIds.length > 0) {
-        // Filter to only tags that exist on the server
-        const existingTags = await tx.tag.findMany({
-          where: { accountId, id: { in: dto.tagIds } }, // never another account's tag (ABA-809)
-          select: { id: true },
-        });
-        const validTagIds = existingTags.map((t: { id: string }) => t.id);
-
-        if (validTagIds.length > 0) {
-          await tx.expenseTag.createMany({
-            data: validTagIds.map((tagId: string) => ({
-              expenseId: expense.id,
-              tagId,
-            })),
-            skipDuplicates: true,
-          });
-          await tx.tag.updateMany({
-            where: { id: { in: validTagIds } },
-            data: { usageCount: { increment: 1 } },
-          });
-        }
-      }
-
-      // Create project association if provided (try by id first, then by clientId)
-      if (dto.projectId) {
-        // By server id OR clientId, inside this account only — a bare findUnique once linked
-        // another account's project to this row (ABA-809).
-        const project = await tx.project.findFirst({
-          where: { accountId, isDeleted: false, OR: [{ id: dto.projectId }, { clientId: dto.projectId }] },
-          select: { id: true },
-        });
-        if (project) {
-          await tx.projectExpense.upsert({
-            where: { projectId_expenseId: { projectId: project.id, expenseId: expense.id } },
-            create: { projectId: project.id, expenseId: expense.id },
-            update: { isDeleted: false },
-          });
-        }
-      }
-
-      // Create category splits if provided (resolve categoryIds like the main expense category)
-      if (dto.splits && dto.splits.length > 0) {
-        const resolvedSplits = await Promise.all(
-          dto.splits.map(async (split) => {
-            const resolvedId = await this.resolveCategoryId(split.categoryId, accountId);
-            return resolvedId ? { ...split, categoryId: resolvedId } : null;
-          }),
-        );
-        const validSplits = resolvedSplits.filter((s): s is NonNullable<typeof s> => s !== null);
-        if (validSplits.length > 0) {
-          await tx.expenseCategorySplit.createMany({
-            data: validSplits.map(split => ({
-              expenseId: expense.id,
-              categoryId: split.categoryId,
-              amount: split.amount,
-              percentage: split.percentage,
-              notes: split.notes,
-            })),
-          });
-        }
-      }
+      const resolveId = (rawCategoryId: string) => this.resolveCategoryId(rawCategoryId, accountId);
+      resolvedItemCategoryIds = await writeCreateItems(tx, expense.id, dto.items, isNew, resolveId);
+      await writeCreateTags(tx, accountId, expense.id, dto.tagIds);
+      await writeCreateProject(tx, accountId, expense.id, dto.projectId);
+      await writeCreateSplits(tx, expense.id, dto.splits, resolveId);
 
       const full = await tx.expense.findUnique({
         where: { id: expense.id },
@@ -492,19 +333,8 @@ export class ExpensesService {
         },
       });
 
-      // Trip expense shares: always fully replace (delete+recreate), never partial-patch.
-      // No-op for every non-trip expense — dto.shares is undefined/empty there.
-      if (dto.shares && dto.shares.length > 0 && full) {
-        const resolved = resolveShares(Number(full.amount), dto.splitType ?? 'equal', dto.shares);
-        await tx.tripExpenseShare.deleteMany({ where: { expenseId: full.id } });
-        await tx.tripExpenseShare.createMany({
-          data: resolved.map((r) => ({
-            expenseId: full.id,
-            userId: r.userId,
-            shareType: dto.splitType ?? 'equal',
-            shareAmount: r.shareAmount,
-          })),
-        });
+      if (full) {
+        await replaceTripShares(tx, full.id, Number(full.amount), dto.splitType, dto.shares);
       }
 
       return { expense: this.toExpenseResponse(full), isNew };
@@ -854,24 +684,13 @@ export class ExpensesService {
         }
       }
 
-      // Trip expense shares: always fully replace (delete+recreate) on edit — never
-      // partially patched. No-op for every non-trip expense — dto.shares is undefined there.
-      if (dto.shares && dto.shares.length > 0) {
-        const resolved = resolveShares(
-          Number(dto.amount ?? expense.amount),
-          dto.splitType ?? 'equal',
-          dto.shares,
-        );
-        await tx.tripExpenseShare.deleteMany({ where: { expenseId: expense.id } });
-        await tx.tripExpenseShare.createMany({
-          data: resolved.map((r) => ({
-            expenseId: expense.id,
-            userId: r.userId,
-            shareType: dto.splitType ?? 'equal',
-            shareAmount: r.shareAmount,
-          })),
-        });
-      }
+      await replaceTripShares(
+        tx,
+        expense.id,
+        Number(dto.amount ?? expense.amount),
+        dto.splitType,
+        dto.shares,
+      );
 
       // The line items and tags are hidden or shown along with the row, but `/sync/pull` finds
       // them by their own `updatedAt`.

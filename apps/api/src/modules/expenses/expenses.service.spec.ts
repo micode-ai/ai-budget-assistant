@@ -1604,3 +1604,61 @@ describe('ExpensesService — createdByApp attribution', () => {
     expect(all.data[0]).not.toHaveProperty('createdByOAuthClientId');
   });
 });
+
+// ---------------------------------------------------------------------------
+// The three Expense write sites: upsert create:, upsert update:, update()
+// (tech-debt expense-upsert-write-sites-drift)
+// ---------------------------------------------------------------------------
+
+describe('Expense write sites stay in step', () => {
+  const fullDto = {
+    localId: 'client-items-1',
+    amount: 10,
+    currencyCode: 'PLN',
+    date: '2026-08-01',
+    time: '09:15',
+    source: 'manual',
+    externalRef: 'ref-1',
+    receiptImageBase64: Buffer.from('img').toString('base64'),
+    receiptFingerprint: 'f'.repeat(64),
+    encryptedPayload: 'cipher',
+    encryptionKeyVersion: 1,
+  };
+
+  async function upsertArgs(dto: any, opts: { existing?: boolean } = {}) {
+    const { service, prisma } = makeCategorizedItemsCreateService(opts);
+    (service as any).writeReceiptParts = jest.fn().mockResolvedValue(undefined);
+    await service.create('a1', 'u1', dto, { createdByOAuthClientId: 'client-db-1' });
+    return prisma.expense.upsert.mock.calls[0][0];
+  }
+
+  const keysOnlyIn = (a: object, b: object) => Object.keys(a).filter((k) => !(k in b)).sort();
+
+  it('a repeat push of the same localId with another time stores the new time', async () => {
+    const first = await upsertArgs({ ...fullDto, time: '09:15' });
+    const second = await upsertArgs({ ...fullDto, time: '18:40' }, { existing: true });
+    expect(first.create.time).toBe('09:15');
+    expect(second.update.time).toBe('18:40');
+  });
+
+  it('upsert create: and update: write the same columns, bar the deliberate differences', async () => {
+    const { create, update } = await upsertArgs(fullDto);
+    expect(keysOnlyIn(create, update)).toEqual(
+      ['accountId', 'clientId', 'createdByOAuthClientId', 'externalRef', 'userId'],
+    );
+    expect(keysOnlyIn(update, create)).toEqual(['isDeleted']);
+  });
+
+  it('update() writes the same columns as the upsert, bar the deliberate differences', async () => {
+    const { update: upsertUpdate } = await upsertArgs(fullDto);
+    const { service, tx } = makeSplitDefenceService({ amount: 50 });
+    await service.update('acc-1', 'e-split-1', { encryptedPayload: 'cipher', encryptionKeyVersion: 1 } as any);
+    const data = tx.expense.update.mock.calls[0][0].data;
+
+    // The receipt has its own endpoints and `source` never changes after creation.
+    expect(keysOnlyIn(upsertUpdate, data)).toEqual(
+      ['isDeleted', 'receiptFingerprint', 'receiptImage', 'receiptMimeType', 'source'],
+    );
+    expect(keysOnlyIn(data, upsertUpdate)).toEqual(['syncVersion']);
+  });
+});

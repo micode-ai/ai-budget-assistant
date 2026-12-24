@@ -14,6 +14,10 @@ mirrors the shape on a smaller scale.
 
 - `apps/api/src/modules/expenses/expenses.service.ts` — `ExpensesService`: create / update / remove,
   `findOne` / `findAll`, items, receipt image, category splits, `toExpenseResponse`
+- `apps/api/src/modules/expenses/expense-columns.util.ts` — `buildExpenseColumns`, the columns of the
+  create upsert
+- `apps/api/src/modules/expenses/expense-create-writes.util.ts` — the child rows `create()` writes in
+  its transaction (items, tags, project, category splits) and `replaceTripShares`, shared with `update()`
 - `apps/api/src/modules/expenses/expense-created-hooks.service.ts` — `ExpenseCreatedHooksService.onExpenseCreated`
 - `apps/api/src/modules/expenses/expense-bulk.service.ts` — `ExpenseBulkService.bulkUpdate`
 - `apps/api/src/modules/expenses/expense-cross-account.service.ts` — `ExpenseCrossAccountService`:
@@ -51,6 +55,15 @@ The incomes side is typed (`incomeInclude` const, `IncomeWithRelations`, `Income
 
 ## Invariants
 
+**`create()` is an upsert, and its `update:` branch is the offline-retry path.** A column goes in
+`buildExpenseColumns`, which both branches spread; a column listed on `create:` only is silently lost
+on a repeat push of the same `localId` (location, trip payer and `time` were each lost this way).
+Only identity (`accountId`, `userId`, `clientId`), attribution (`externalRef`,
+`createdByOAuthClientId`), `privateUntil` and `isDeleted` are spelled out per branch. `update()`
+keeps its own literal because it is a partial update: no defaults, an absent field is left alone.
+The "write sites stay in step" spec compares the key sets of all three, so a new deliberate
+difference has to be named there.
+
 **A new "after create" side effect is a branch in `onExpenseCreated`, not a new constructor
 parameter on `ExpensesService`.** The service regrew to over a thousand lines once already after
 its first split, every feature adding another `@Optional()` sibling and inline fire-and-forget to
@@ -81,4 +94,5 @@ returns a row without `createdByUserName`, and shared-account screens show it as
 ABA-359 (incomes typed, `incomes.service.spec.ts`) · ABA-368 (the split into bulk and cross-account
 services plus the shared utils) · `expenses-service-regrowth-after-split` tech-debt (the hook chain
 extracted into `ExpenseCreatedHooksService`) · ABA-625 (`ocr` no longer runs notification-stub
-reconciliation).
+reconciliation) · [ABA-1022](https://github.com/micode-ai/ai-budget-assistant/issues/1065) (shared upsert
+columns, child writes out of `create()`).
