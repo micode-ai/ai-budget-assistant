@@ -153,6 +153,13 @@ export class ExpenseCrossAccountService {
         data: { ...carriedFields, syncVersion: { increment: 1 }, updatedAt: now },
       });
 
+      // An instalment payment booked as the folded row now lives on the survivor. Left behind it would
+      // read "expense deleted" and offer to reopen a payment whose money is still recorded.
+      await tx.installmentPayment.updateMany({
+        where: { accountId, expenseId: mergeRow.id },
+        data: { expenseId: keepRow.id },
+      });
+
       return { keptId: keepRow.id, mergedId: mergeRow.id };
     });
 

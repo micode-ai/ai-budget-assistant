@@ -3157,6 +3157,24 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   installments: {
+    editPlan: 'Edit plan',
+    undo: 'Undo',
+    undoTitle: 'Undo this payment?',
+    undoBody: 'The payment becomes unpaid again and the expense it booked is removed.',
+    undoChangedBody: 'The expense booked for this payment has changed since: it was edited, checked against your bank or imported. The payment becomes unpaid either way. Keep the expense or remove it?',
+    keepExpense: 'Keep expense',
+    removeExpense: 'Remove expense',
+    reopen: 'Reopen',
+    reopenTitle: 'Reopen the payment?',
+    reopenBody: 'This expense was payment {{seq}} of {{total}} for {{name}}. Mark that payment as unpaid again?',
+    reopenDeletedBody: 'The expense booked for this payment was deleted. The payment becomes unpaid again.',
+    keepPaid: 'Keep as paid',
+    expenseDeleted: 'Its expense was deleted',
+    edit: {
+      unpaid: 'Unpaid payments',
+      amount: 'Amount of payment {{seq}}',
+      newTotal: 'New plan total: {{amount}}',
+    },
     title: 'Instalment plans',
     add: 'Add plan',
     addFromSheet: 'Instalment plan',
@@ -3218,6 +3236,7 @@ export default {
       create: 'Create plan',
     },
     errors: {
+      datesOrder: 'Payment dates must be in order, each on or after the one before.',
       nameRequired: 'Enter a merchant or name.',
       amountInvalid: 'Enter a valid total amount.',
       countInvalid: 'Number of payments must be between 2 and 120.',

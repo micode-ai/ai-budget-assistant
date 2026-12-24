@@ -14,6 +14,7 @@ import {
   updateExpenseInDb,
   setExpenseServerId,
   softDeleteExpenseInDb,
+  softDeleteExpenseByServerId,
   markExpenseDeleteSynced,
   saveReceiptImageLocally,
   getReceiptImageFromDb,
@@ -125,6 +126,8 @@ interface ExpenseState {
   updateExpense: (id: string, updates: Partial<Expense> & { splitType?: ShareType; shares?: ExpenseShareDto[] }) => Promise<boolean>;
   setExpenseProject: (expenseId: string, projectId: string | null) => Promise<void>;
   deleteExpense: (id: string) => void;
+  /** Drops the local copy of an expense the SERVER already deleted; nothing is pushed. */
+  dropServerDeletedExpense: (serverId: string) => Promise<void>;
   bulkUpdateExpenses: (ids: string[], patch: { categoryId?: string | null; tagIds?: string[]; isDeleted?: boolean }, options?: { awaitServer?: boolean }) => Promise<void>;
   mergeExpenses: (keepId: string, mergeId: string, fieldChoices?: MergeExpensesFieldChoices) => Promise<void>;
   moveExpense: (id: string, targetAccountId: string) => Promise<void>;
@@ -636,6 +639,17 @@ export const useExpenseStore = create<ExpenseState>()(
         .deleteExpense(id)
         .then(() => markExpenseDeleteSynced(id))
         .catch((e) => console.warn('Expense delete sync deferred (offline?):', e));
+    },
+
+    dropServerDeletedExpense: async (serverId) => {
+      set((state) => ({
+        expenses: state.expenses.filter(
+          (e) => e.id !== serverId && e.serverId !== serverId && (e as any).clientId !== serverId,
+        ),
+      }));
+      await softDeleteExpenseByServerId(serverId, new Date()).catch((e) =>
+        console.warn('[expenseStore] local soft-delete deferred:', e),
+      );
     },
 
     bulkUpdateExpenses: async (ids, patch, options) => {

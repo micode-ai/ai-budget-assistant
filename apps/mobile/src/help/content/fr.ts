@@ -3306,6 +3306,8 @@ Rien n’est enregistré à la création. Chaque ligne indique combien d’éch�
 
 Ouvrez un plan pour voir tout l’échéancier. **Payer la prochaine échéance** la marque payée et l’enregistre comme dépense à la date du jour, dans la catégorie du plan. **Annuler le plan** ignore les échéances non payées ; les dépenses déjà enregistrées restent. Les lecteurs d’un compte partagé voient les plans sans pouvoir les modifier. Les échéances reçoivent les mêmes rappels que les dettes — 3 jours avant et le lendemain de la date — et toucher le rappel ouvre le plan. Sur ordinateur, le plan et le formulaire s’ouvrent dans une fenêtre au-dessus de l’écran des dettes.
 
+**Corriger une erreur.** **Annuler** sur la dernière échéance payée la remet impayée et supprime la dépense enregistrée ; si vous avez modifié cette dépense depuis, vous choisissez de la conserver ou non. **Modifier le plan** change le nom, la catégorie ainsi que les dates et montants des échéances impayées ; le total du plan suit les montants et les échéances payées restent verrouillées. Quand vous supprimez une dépense issue d’une échéance, l’application propose de la rouvrir ; c’est aussi possible plus tard depuis le plan.
+
 ## Prêts bancaires et crédits immobiliers
 
 Un crédit immobilier, auto ou à la consommation a son propre écran **Prêts et crédits immobiliers** : via le bouton de l’écran des dettes et prêts ou via **Toutes les fonctionnalités**.

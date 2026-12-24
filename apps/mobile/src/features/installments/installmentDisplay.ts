@@ -1,6 +1,6 @@
 import type { InstallmentIntervalUnit, InstallmentPayment, InstallmentPlan } from '@budget/shared-types';
 import { fromDateInputValue, toDateInputValue } from '@/utils/dateInput';
-import type { CreateInstallmentPlanInput } from '@/services/installments.api';
+import type { CreateInstallmentPlanInput, UpdateInstallmentPlanInput } from '@/services/installments.api';
 
 /**
  * Pure display and form logic for instalment plans (ABA-914). Nothing here
@@ -147,4 +147,70 @@ export function buildCreateInput(
       ...(v.categoryId ? { categoryId: v.categoryId } : {}),
     },
   };
+}
+
+/**
+ * What can be done with a paid payment: 'reopen' when its expense is already deleted, 'undo' for the
+ * latest paid one, otherwise nothing. A cancelled plan is closed for both.
+ */
+export function paymentUndoKind(
+  plan: Pick<InstallmentPlan, 'status' | 'payments'>,
+  payment: InstallmentPayment,
+): 'undo' | 'reopen' | null {
+  if (plan.status === 'cancelled' || payment.status !== 'paid') return null;
+  if (payment.expenseState === 'deleted') return 'reopen';
+  const later = plan.payments.some((p) => p.status === 'paid' && p.seq > payment.seq);
+  return later ? null : 'undo';
+}
+
+export interface InstallmentEditValues {
+  name: string;
+  /** `undefined` = the user did not touch the category. */
+  categoryId: string | null | undefined;
+  /** One row per pending payment, in `seq` order. `amount` is already parsed (NaN when it is not a number). */
+  payments: { id: string; amount: number; dueDate: string }[];
+}
+
+export type InstallmentEditError = 'nameRequired' | 'amountInvalid' | 'datesOrder';
+
+/** Validates the edit form and builds the PATCH body, sending only what differs from the plan. */
+export function buildUpdateInput(
+  plan: Pick<InstallmentPlan, 'name' | 'payments'>,
+  v: InstallmentEditValues,
+): { ok: true; input: UpdateInstallmentPlanInput } | { ok: false; error: InstallmentEditError } {
+  const name = v.name.trim();
+  if (!name) return { ok: false, error: 'nameRequired' };
+  if (v.payments.some((p) => !Number.isFinite(p.amount) || Math.round(p.amount * 100) < 1)) {
+    return { ok: false, error: 'amountInvalid' };
+  }
+  // Only a moved date is held to the order (the server does the same).
+  const movesDate = v.payments.some((p) => plan.payments.find((c) => c.id === p.id)?.dueDate !== p.dueDate);
+  if (movesDate && v.payments.some((p, i) => i > 0 && p.dueDate < v.payments[i - 1].dueDate)) {
+    return { ok: false, error: 'datesOrder' };
+  }
+  const changed = v.payments
+    .map((p) => ({ ...p, amount: Math.round(p.amount * 100) / 100 }))
+    .filter((p) => {
+      const current = plan.payments.find((c) => c.id === p.id);
+      return !current || current.amount !== p.amount || current.dueDate !== p.dueDate;
+    });
+  return {
+    ok: true,
+    input: {
+      ...(name !== plan.name ? { name: name.slice(0, INSTALLMENT_NAME_MAX) } : {}),
+      ...(v.categoryId !== undefined ? { categoryId: v.categoryId } : {}),
+      ...(changed.length ? { payments: changed } : {}),
+    },
+  };
+}
+
+/** The plan total the server will store after an edit: paid payments plus the edited pending ones, in cents. */
+export function editedTotal(
+  plan: Pick<InstallmentPlan, 'payments'>,
+  pending: { amount: number }[],
+): number {
+  const paid = plan.payments
+    .filter((p) => p.status === 'paid')
+    .reduce((sum, p) => sum + Math.round(p.amount * 100), 0);
+  return pending.reduce((sum, p) => sum + (Number.isFinite(p.amount) ? Math.round(p.amount * 100) : 0), paid) / 100;
 }

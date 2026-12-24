@@ -40,6 +40,7 @@ function makeMergeService(overrides: {
   const expenseItemUpdateManyMock = jest.fn().mockResolvedValue({});
 
   const tx: any = {
+    installmentPayment: { updateMany: jest.fn() },
     expense: {
       findFirst: jest.fn()
         .mockResolvedValueOnce(keepRow)

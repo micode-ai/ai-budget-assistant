@@ -7,13 +7,19 @@ import {
   HttpCode,
   HttpStatus,
   Param,
+  Patch,
   Post,
   Query,
   Req,
   UseGuards,
 } from '@nestjs/common';
 import { InstallmentsService } from './installments.service';
-import { CreateInstallmentPlanDto, PayInstallmentDto } from './dto';
+import {
+  CreateInstallmentPlanDto,
+  PayInstallmentDto,
+  UndoInstallmentPaymentDto,
+  UpdateInstallmentPlanDto,
+} from './dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 import { ViewerBlockGuard } from '../accounts/guards/account-role.guard';
@@ -46,6 +52,11 @@ export class InstallmentsController {
     return this.service.committedBetween(req.accountId, from, to);
   }
 
+  @Get('by-expense/:expenseId')
+  findByExpense(@Req() req: AuthenticatedRequest, @Param('expenseId') expenseId: string) {
+    return this.service.findByExpense(req.accountId, expenseId);
+  }
+
   @Get(':id')
   findOne(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.service.findOne(req.accountId, id);
@@ -60,6 +71,23 @@ export class InstallmentsController {
     @Body() dto: PayInstallmentDto,
   ) {
     return this.service.markPaid(req.accountId, req.user.id, id, paymentId, dto);
+  }
+
+  @Patch(':id')
+  @UseGuards(new ViewerBlockGuard())
+  update(@Req() req: AuthenticatedRequest, @Param('id') id: string, @Body() dto: UpdateInstallmentPlanDto) {
+    return this.service.update(req.accountId, id, dto);
+  }
+
+  @Post(':id/payments/:paymentId/undo')
+  @UseGuards(new ViewerBlockGuard())
+  undo(
+    @Req() req: AuthenticatedRequest,
+    @Param('id') id: string,
+    @Param('paymentId') paymentId: string,
+    @Body() dto: UndoInstallmentPaymentDto,
+  ) {
+    return this.service.undoPayment(req.accountId, id, paymentId, dto.removeExpense);
   }
 
   @Delete(':id')

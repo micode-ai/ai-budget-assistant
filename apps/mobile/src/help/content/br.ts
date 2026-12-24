@@ -3337,6 +3337,8 @@ Ao criar, nada é registrado. Cada linha mostra quantas parcelas foram pagas, o 
 
 Abra um parcelamento para ver todas as parcelas. **Pagar a próxima parcela** marca a próxima como paga e a registra como despesa com a data de hoje, na categoria do parcelamento. **Cancelar parcelamento** ignora as parcelas não pagas; as despesas já registradas continuam. Leitores de uma conta compartilhada veem os parcelamentos, mas não podem alterá-los. As parcelas recebem os mesmos lembretes das dívidas — 3 dias antes e no dia seguinte ao vencimento — e tocar no lembrete abre o parcelamento. No computador, o parcelamento e o formulário abrem em uma janela sobre a tela de dívidas.
 
+**Corrigir um engano.** **Desfazer** na última parcela paga a deixa em aberto novamente e remove a despesa lançada; se você alterou essa despesa depois, escolhe se quer mantê-la. **Editar plano** muda o nome, a categoria e as datas e valores das parcelas em aberto; o total do plano segue os valores e as parcelas pagas ficam bloqueadas. Ao excluir uma despesa lançada por uma parcela, o app pergunta se deve reabri-la; você também pode fazer isso depois pelo plano.
+
 ## Empréstimos bancários e financiamentos
 
 Um financiamento imobiliário, de carro ou empréstimo pessoal tem uma tela própria, **Empréstimos e financiamentos**: pelo botão na tela de dívidas e empréstimos ou em **Todos os recursos**.

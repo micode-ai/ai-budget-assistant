@@ -8,6 +8,7 @@ import { SUPPORTED_CURRENCIES, formatCurrency } from '@budget/shared-utils';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { Button } from '@/components/shared/Button';
 import { DatePicker } from '@/components/DatePicker';
+import { InstallmentChip } from './InstallmentChip';
 import { KeyboardAvoidingScreen as KeyboardAvoidingView } from '@/components/KeyboardAvoidingScreen';
 import { useAccountStore } from '@/stores/accountStore';
 import { useCategoryStore } from '@/stores/categoryStore';
@@ -131,7 +132,7 @@ export function InstallmentPlanForm({ onDone }: Props) {
         <Text style={styles.label}>{t('installments.form.currency')}</Text>
         <View style={styles.chips}>
           {SUPPORTED_CURRENCIES.map((c) => (
-            <Chip key={c.code} label={c.code} selected={currencyCode === c.code} onPress={() => setCurrencyCode(c.code)} />
+            <InstallmentChip key={c.code} label={c.code} selected={currencyCode === c.code} onPress={() => setCurrencyCode(c.code)} />
           ))}
         </View>
 
@@ -158,8 +159,8 @@ export function InstallmentPlanForm({ onDone }: Props) {
           </View>
         </View>
         <View style={styles.chips}>
-          <Chip label={t('installments.form.unitMonth')} selected={unit === 'month'} onPress={() => setUnit('month')} />
-          <Chip label={t('installments.form.unitWeek')} selected={unit === 'week'} onPress={() => setUnit('week')} />
+          <InstallmentChip label={t('installments.form.unitMonth')} selected={unit === 'month'} onPress={() => setUnit('month')} />
+          <InstallmentChip label={t('installments.form.unitWeek')} selected={unit === 'week'} onPress={() => setUnit('week')} />
         </View>
 
         <Text style={styles.label}>{t('installments.form.firstDue')}</Text>
@@ -174,9 +175,9 @@ export function InstallmentPlanForm({ onDone }: Props) {
 
         <Text style={styles.label}>{t('installments.form.category')}</Text>
         <View style={styles.chips}>
-          <Chip label={t('installments.form.noCategory')} selected={categoryId === null} onPress={() => setCategoryId(null)} />
+          <InstallmentChip label={t('installments.form.noCategory')} selected={categoryId === null} onPress={() => setCategoryId(null)} />
           {expenseCategories.map((c) => (
-            <Chip key={c.id} label={c.name} selected={categoryId === c.id} onPress={() => setCategoryId(c.id)} />
+            <InstallmentChip key={c.id} label={c.name} selected={categoryId === c.id} onPress={() => setCategoryId(c.id)} />
           ))}
         </View>
 
@@ -204,22 +205,6 @@ export function InstallmentPlanForm({ onDone }: Props) {
         />
       </View>
     </KeyboardAvoidingView>
-  );
-}
-
-function Chip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
-  const styles = useStyles(createStyles);
-  return (
-    <TouchableOpacity
-      style={[styles.chip, selected && styles.chipSelected]}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
-    >
-      <Text style={[styles.chipText, selected && styles.chipTextSelected]} numberOfLines={1}>
-        {label}
-      </Text>
-    </TouchableOpacity>
   );
 }
 
@@ -257,26 +242,6 @@ const createStyles = (theme: Theme) => ({
     flexWrap: 'wrap' as const,
     gap: theme.spacing[2],
     marginTop: theme.spacing[1],
-  },
-  chip: {
-    paddingHorizontal: theme.spacing[3],
-    paddingVertical: theme.spacing[2],
-    borderRadius: theme.borderRadius.full,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    backgroundColor: theme.colors.surface,
-    maxWidth: 220,
-  },
-  chipSelected: {
-    backgroundColor: theme.colors.primary,
-    borderColor: theme.colors.primary,
-  },
-  chipText: {
-    ...theme.textStyles.bodySmMedium,
-    color: theme.colors.textPrimary,
-  },
-  chipTextSelected: {
-    color: theme.colors.textInverse,
   },
   dateButton: {
     flexDirection: 'row' as const,

@@ -558,6 +558,14 @@ export async function softDeleteExpenseInDb(
   );
 }
 
+/** The server already deleted this row: mark the local copy deleted AND synced, so nothing is resent. */
+export async function softDeleteExpenseByServerId(serverId: string, updatedAt: Date): Promise<void> {
+  await executeSql(
+    "UPDATE expenses SET is_deleted = 1, updated_at = ?, sync_status = 'synced' WHERE id = ? OR server_id = ?",
+    [updatedAt.getTime(), serverId, serverId],
+  );
+}
+
 /**
  * Ids of this account's deletes the server has not acknowledged yet (ABA-749),
  * newest first. `limit` bounds one resend pass: before ABA-749 no delete was ever

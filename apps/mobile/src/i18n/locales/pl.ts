@@ -3170,6 +3170,24 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   installments: {
+    editPlan: 'Edytuj plan',
+    undo: 'Cofnij',
+    undoTitle: 'Cofnąć tę płatność?',
+    undoBody: 'Rata znów będzie nieopłacona, a zaksięgowany dla niej wydatek zostanie usunięty.',
+    undoChangedBody: 'Wydatek zaksięgowany dla tej raty został od tamtej pory zmieniony: edytowany, sprawdzony z bankiem lub zaimportowany. Rata w obu przypadkach wróci do nieopłaconych. Zachować wydatek czy usunąć?',
+    keepExpense: 'Zachowaj wydatek',
+    removeExpense: 'Usuń wydatek',
+    reopen: 'Otwórz ponownie',
+    reopenTitle: 'Otworzyć ratę ponownie?',
+    reopenBody: 'Ten wydatek to rata {{seq}} z {{total}} w planie {{name}}. Oznaczyć ją znów jako nieopłaconą?',
+    reopenDeletedBody: 'Wydatek zaksięgowany dla tej raty został usunięty. Rata znów będzie nieopłacona.',
+    keepPaid: 'Zostaw opłaconą',
+    expenseDeleted: 'Wydatek został usunięty',
+    edit: {
+      unpaid: 'Nieopłacone raty',
+      amount: 'Kwota raty {{seq}}',
+      newTotal: 'Nowa suma planu: {{amount}}',
+    },
     title: 'Raty',
     add: 'Dodaj raty',
     addFromSheet: 'Zakup na raty',
@@ -3231,6 +3249,7 @@ export default {
       create: 'Utwórz plan',
     },
     errors: {
+      datesOrder: 'Terminy rat muszą być w kolejności: każdy nie wcześniejszy niż poprzedni.',
       nameRequired: 'Podaj sklep lub nazwę.',
       amountInvalid: 'Podaj prawidłową kwotę całkowitą.',
       countInvalid: 'Liczba rat musi wynosić od 2 do 120.',

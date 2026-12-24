@@ -6,18 +6,21 @@
 
 A purchase paid in instalments (Klarna, PayPo, a store 0% plan), recorded once with its schedule so the
 user sees what is still owed and when each payment lands (ABA-914): the API, plus an **Instalment plans**
-card on the Debts screen with a create form and a plan detail, on phone and desktop web. Safe-to-spend
+card on the Debts screen with a create form and a plan detail, on phone and desktop web. A plan can be edited
+and a payment undone or reopened. Safe-to-spend
 subtraction and the chat tool are follow-ups.
 
 ## Entry points
 
-- `apps/api/src/modules/installments/installments.service.ts` — create, list, `markPaid`, `cancel`, `committedBetween`
+- `apps/api/src/modules/installments/installments.service.ts` — create, list, `markPaid`, `update`, `undoPayment`, `findByExpense`, `cancel`, `committedBetween`
 - `apps/api/src/modules/installments/installment-schedule.util.ts` — `buildSchedule`, `nthDueDate`
 - `apps/api/src/modules/installments/installment-reminder.cron.ts` — daily 09:00 push
 - `GET /installments/committed?from&to` — pending amounts per currency, the hook for safe-to-spend and the forecast
 - `apps/mobile/src/stores/installmentStore.ts` — online REST store (no SQLite mirror), `status` + `reset()`
 - `apps/mobile/src/features/installments/installmentDisplay.ts` — pure display and form logic (tested)
 - `apps/mobile/src/components/installments/InstallmentPlansSection.tsx` / `.web.tsx` — the Debts-screen card; the web sibling decides on width
+- `apps/mobile/src/features/installments/offerReopenInstallment.ts` — the question after a booked expense is deleted
+- `apps/mobile/src/components/installments/InstallmentPlanEditForm.tsx` — in-place edit inside the detail, so phone and desktop share it
 - `apps/mobile/src/components/installments/InstallmentPlanDetail.tsx`, `InstallmentPlanForm.tsx` — hosted by `app/installments/[id].tsx` / `new.tsx` on the phone and by `desktop/InstallmentDialogs.tsx` on desktop
 
 ## Key concepts
@@ -28,7 +31,16 @@ of its own: `InstallmentPlan` plus one `InstallmentPayment` per due date.
 **Booked per payment.** Nothing is booked at purchase. Marking a payment paid books one `Expense`
 (`merchant` = plan name, plan category, never `isDebt`) so category totals follow the cash that left.
 
-**No interest or fees in v1.** The total is split in cents and the last payment takes the remainder.
+**No interest or fees as such.** At creation the total is split in cents and the last payment takes the
+remainder. A fee or a discount is entered by editing unpaid amounts: the total then follows the schedule.
+
+**Undo and reopen are one endpoint** (`POST …/payments/:paymentId/undo`, `removeExpense`). Each paid
+payment carries `expenseState` (`linked` / `changed` / `deleted`), computed on read: `changed` makes the
+client ask whether to keep or remove the expense, `deleted` shows "Reopen" on the row.
+
+**Deleted-expense detection is on read, not a delete hook.** An expense is deleted from many places
+(detail, list, bulk, sync push, bots, merge); the flag covers them all. The immediate question is asked
+only after a single delete in the app, and only online.
 
 **The client.** The card sits in the Debts screen's list header, under the summary cards: active plans
 (name, paid x of n, next amount and date, what is left), finished plans behind a toggle, and a
@@ -40,7 +52,14 @@ then forces `hydrateTransactions` so the booked expense shows up locally. A `deb
 
 ## Invariants
 
-- **Payment amounts sum to `totalAmount` exactly**, in cents.
+- **Payment amounts sum to `totalAmount` exactly**, in cents (recomputed on edit).
+- **Paid payments are never edited**, and unpaid due dates stay non-decreasing in `seq`, because "Pay next" and `nextDueDate` follow `seq`.
+- **While its expense exists only the latest paid payment can be undone**; a payment whose expense is deleted can be reopened whichever it is. A cancelled plan refuses both.
+- **Undo removes through `ExpensesService.remove`, before the payment is flipped** (privacy check, caches, alerts, split links). If the flip fails the row reads "expense deleted" and can be reopened; the other order would leave an unpaid payment that books twice.
+- **The pay CAS also matches the amount**, so an edit landing meanwhile is not booked at the old figure.
+- **Merging expenses repoints `InstallmentPayment.expenseId` to the survivor** (`mergeExpenses`), or the plan offers to book the same money again.
+- **Undo restores the bank-notification row that paying folded in** (deleted within a minute of `paidAt`, same amount, currency, payee).
+- **An expense removed by the server is dropped locally with `dropServerDeletedExpense`** (marked synced), or the phone keeps showing it.
 - **Due dates are counted from `firstDueDate`, never from the previous payment**, so a 31st does not drift to the 28th after February.
 - **Pay is a CAS** (`updateMany where status='pending'`) inside the same `$transaction` that creates the expense, so a double tap books once.
 - **Reminders reuse the `debt_reminder` push type and copy** (`type: 'borrowed'`), owner only, and the debt-reminders preference governs them.
@@ -52,7 +71,14 @@ then forces `hydrateTransactions` so the booked expense shows up locally. A `deb
 
 ## Known gaps
 
-- No edit of an existing plan, no paying a payment other than the next one, no undo of a payment (delete the booked expense by hand, the payment stays paid).
+- No adding or removing payments (a full early payoff), no change of currency or interval, no paying a payment other than the next one.
+- Bulk delete does not ask about reopening; the plan shows the payment as "expense deleted".
+- A booked expense moved to another account reads as `deleted` although the money is still recorded there.
 - The Debts screen itself has no dedicated desktop layout; on desktop only the card switches to a grid and dialogs.
 - Safe-to-spend and the cash-flow forecast do not yet subtract committed payments (the util is a duplicated API/shared-utils pair).
 - No `create_installment_plan` chat tool; no currency conversion in `committedBetween` (grouped per currency).
+
+## History
+
+- ABA-914 — plans, schedule, paying and reminders.
+- [ABA-1023](https://github.com/micode-ai/ai-budget-assistant/issues/1066) — edit a plan; undo and reopen payments.

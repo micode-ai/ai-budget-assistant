@@ -3146,6 +3146,24 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   installments: {
+    editPlan: 'Editar plano',
+    undo: 'Desfazer',
+    undoTitle: 'Desfazer este pagamento?',
+    undoBody: 'A parcela volta a ficar em aberto e a despesa lançada é removida.',
+    undoChangedBody: 'A despesa lançada para esta parcela mudou desde então: foi editada, conferida com o banco ou importada. A parcela fica em aberto nos dois casos. Manter a despesa ou removê-la?',
+    keepExpense: 'Manter despesa',
+    removeExpense: 'Remover despesa',
+    reopen: 'Reabrir',
+    reopenTitle: 'Reabrir a parcela?',
+    reopenBody: 'Esta despesa era a parcela {{seq}} de {{total}} de {{name}}. Marcar como em aberto novamente?',
+    reopenDeletedBody: 'A despesa lançada para esta parcela foi excluída. A parcela volta a ficar em aberto.',
+    keepPaid: 'Manter como paga',
+    expenseDeleted: 'A despesa foi excluída',
+    edit: {
+      unpaid: 'Parcelas em aberto',
+      amount: 'Valor da parcela {{seq}}',
+      newTotal: 'Novo total do plano: {{amount}}',
+    },
     title: 'Parcelamentos',
     add: 'Adicionar parcelamento',
     addFromSheet: 'Parcelamento',
@@ -3207,6 +3225,7 @@ export default {
       create: 'Criar parcelamento',
     },
     errors: {
+      datesOrder: 'As datas das parcelas precisam estar em ordem, nenhuma antes da anterior.',
       nameRequired: 'Informe uma loja ou nome.',
       amountInvalid: 'Informe um valor total válido.',
       countInvalid: 'O número de parcelas deve ficar entre 2 e 120.',

@@ -137,6 +137,8 @@ Nothing is recorded when you create the plan. Each card row shows how many payme
 
 Open a plan to see its full schedule. **Pay next instalment** marks the next payment paid and records it as an expense dated today, in the plan's category. **Cancel plan** skips the unpaid payments; expenses already recorded stay. Viewers of a shared account can see plans but not change them. Instalment payments get the same reminders as debts — 3 days before and the day after a due date — and tapping one opens the plan. On a computer, plans and the create form open in a dialog over the Debts screen.
 
+**Fixing a mistake.** **Undo** on the latest paid payment makes it unpaid again and removes the expense it recorded; if you changed that expense since, you choose whether to keep it. **Edit plan** changes the name, the category and the dates and amounts of unpaid payments; the plan total follows the amounts, and paid payments stay locked. When you delete an expense that an instalment recorded, the app asks whether to reopen the payment; you can also reopen it later from the plan.
+
 ## Bank Loans and Mortgages
 
 A mortgage, car loan or consumer loan from a bank has its own screen, **Loans and mortgages**, opened from the button on the Debts & Loans screen or from **All features**.

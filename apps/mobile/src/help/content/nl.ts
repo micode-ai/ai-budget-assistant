@@ -3317,6 +3317,8 @@ Bij het aanmaken wordt niets vastgelegd. Elke regel toont hoeveel termijnen beta
 
 Open een plan om het hele schema te zien. **Volgende termijn betalen** markeert de volgende termijn als betaald en legt hem vast als uitgave met de datum van vandaag, in de categorie van het plan. **Plan stopzetten** slaat de onbetaalde termijnen over; al vastgelegde uitgaven blijven staan. Kijkers van een gedeeld account zien plannen maar kunnen ze niet wijzigen. Termijnen krijgen dezelfde herinneringen als schulden — 3 dagen vooraf en de dag na de vervaldatum — en een tik erop opent het plan. Op een computer openen het plan en het formulier in een venster boven het schuldenscherm.
 
+**Een fout herstellen.** **Ongedaan maken** bij de laatst betaalde termijn zet die weer open en verwijdert de geboekte uitgave; is die uitgave sindsdien gewijzigd, dan kies je of je haar houdt. **Plan bewerken** wijzigt de naam, de categorie en de data en bedragen van openstaande termijnen; het plantotaal volgt de bedragen en betaalde termijnen zijn vergrendeld. Verwijder je een uitgave die door een termijn is geboekt, dan vraagt de app of de termijn weer open moet; dat kan later ook vanuit het plan.
+
 ## Bankleningen en hypotheken
 
 Een hypotheek, autolening of persoonlijke lening heeft een eigen scherm **Leningen en hypotheken**: via de knop op het scherm met schulden en leningen of via **Alle functies**.

@@ -5,6 +5,7 @@ import type { TextInput } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { showAlert } from '@/utils/alert';
 import { useExpenseStore } from '@/stores/expenseStore';
+import { offerReopenInstallment } from '@/features/installments/offerReopenInstallment';
 import { useIncomeStore } from '@/stores/incomeStore';
 import { hydrateTransactions } from '@/stores/hydrateTransactions';
 import { useAccountStore } from '@/stores/accountStore';
@@ -266,6 +267,7 @@ export function useExpensesScreenData() {
         onPress: () => {
           if (selectedTransaction.type === 'expense') {
             deleteExpense(selectedTransaction.id);
+            void offerReopenInstallment(selectedTransaction.id);
           } else {
             deleteIncome(selectedTransaction.id);
           }

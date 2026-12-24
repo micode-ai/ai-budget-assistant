@@ -3308,6 +3308,8 @@ Beim Erstellen wird nichts gebucht. Jede Zeile zeigt, wie viele Raten bezahlt si
 
 Öffne einen Plan, um den ganzen Zahlungsplan zu sehen. **Nächste Rate bezahlen** markiert die nächste Rate als bezahlt und erfasst sie als Ausgabe mit heutigem Datum in der Kategorie des Plans. **Plan beenden** überspringt die offenen Raten; bereits erfasste Ausgaben bleiben. Betrachter eines geteilten Kontos sehen Pläne, können sie aber nicht ändern. Raten bekommen dieselben Erinnerungen wie Schulden — 3 Tage vorher und am Tag nach der Fälligkeit —, ein Tipp darauf öffnet den Plan. Am Computer öffnen sich Plan und Formular in einem Dialog über dem Schulden-Bildschirm.
 
+**Fehler korrigieren.** **Rückgängig** bei der zuletzt bezahlten Rate setzt sie wieder auf offen und entfernt die dafür erfasste Ausgabe; wurde die Ausgabe inzwischen geändert, entscheidest du, ob sie bleibt. **Plan bearbeiten** ändert Name, Kategorie sowie Termine und Beträge offener Raten; die Plansumme folgt den Beträgen, bezahlte Raten sind gesperrt. Löschst du eine von einer Rate erfasste Ausgabe, fragt die App, ob die Rate wieder geöffnet werden soll; das geht auch später im Plan.
+
 ## Bankkredite und Hypotheken
 
 Baufinanzierung, Auto- oder Ratenkredit haben einen eigenen Bildschirm **Kredite und Hypotheken**: über die Schaltfläche auf dem Bildschirm für Schulden und Darlehen oder über **Alle Funktionen**.

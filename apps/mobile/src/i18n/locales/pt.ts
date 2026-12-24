@@ -3146,6 +3146,24 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   installments: {
+    editPlan: 'Editar plano',
+    undo: 'Anular',
+    undoTitle: 'Anular este pagamento?',
+    undoBody: 'A prestação volta a ficar por pagar e a despesa registada é removida.',
+    undoChangedBody: 'A despesa registada para esta prestação mudou entretanto: foi editada, conferida com o banco ou importada. A prestação fica por pagar em ambos os casos. Manter a despesa ou removê-la?',
+    keepExpense: 'Manter despesa',
+    removeExpense: 'Remover despesa',
+    reopen: 'Reabrir',
+    reopenTitle: 'Reabrir a prestação?',
+    reopenBody: 'Esta despesa era a prestação {{seq}} de {{total}} de {{name}}. Marcá-la novamente como por pagar?',
+    reopenDeletedBody: 'A despesa registada para esta prestação foi eliminada. A prestação volta a ficar por pagar.',
+    keepPaid: 'Manter como paga',
+    expenseDeleted: 'A despesa foi eliminada',
+    edit: {
+      unpaid: 'Prestações por pagar',
+      amount: 'Valor da prestação {{seq}}',
+      newTotal: 'Novo total do plano: {{amount}}',
+    },
     title: 'Pagamentos a prestações',
     add: 'Adicionar plano',
     addFromSheet: 'Plano a prestações',
@@ -3207,6 +3225,7 @@ export default {
       create: 'Criar plano',
     },
     errors: {
+      datesOrder: 'As datas das prestações têm de estar por ordem, nenhuma antes da anterior.',
       nameRequired: 'Indique uma loja ou nome.',
       amountInvalid: 'Indique um montante total válido.',
       countInvalid: 'O número de prestações tem de estar entre 2 e 120.',

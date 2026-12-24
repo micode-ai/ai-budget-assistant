@@ -3150,6 +3150,24 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   installments: {
+    editPlan: 'Plan bearbeiten',
+    undo: 'Rückgängig',
+    undoTitle: 'Diese Zahlung rückgängig machen?',
+    undoBody: 'Die Rate gilt wieder als offen und die dafür gebuchte Ausgabe wird entfernt.',
+    undoChangedBody: 'Die für diese Rate gebuchte Ausgabe wurde seitdem geändert: bearbeitet, mit der Bank abgeglichen oder importiert. Die Rate wird in jedem Fall wieder offen. Ausgabe behalten oder entfernen?',
+    keepExpense: 'Ausgabe behalten',
+    removeExpense: 'Ausgabe entfernen',
+    reopen: 'Wieder öffnen',
+    reopenTitle: 'Rate wieder öffnen?',
+    reopenBody: 'Diese Ausgabe war Rate {{seq}} von {{total}} für {{name}}. Die Rate wieder als offen markieren?',
+    reopenDeletedBody: 'Die für diese Rate gebuchte Ausgabe wurde gelöscht. Die Rate gilt wieder als offen.',
+    keepPaid: 'Bezahlt lassen',
+    expenseDeleted: 'Ausgabe wurde gelöscht',
+    edit: {
+      unpaid: 'Offene Raten',
+      amount: 'Betrag der Rate {{seq}}',
+      newTotal: 'Neue Plansumme: {{amount}}',
+    },
     title: 'Ratenpläne',
     add: 'Plan hinzufügen',
     addFromSheet: 'Ratenplan',
@@ -3211,6 +3229,7 @@ export default {
       create: 'Plan erstellen',
     },
     errors: {
+      datesOrder: 'Die Fälligkeiten müssen der Reihe nach liegen, keine vor der vorherigen.',
       nameRequired: 'Gib einen Händler oder Namen ein.',
       amountInvalid: 'Gib einen gültigen Gesamtbetrag ein.',
       countInvalid: 'Die Anzahl der Raten muss zwischen 2 und 120 liegen.',

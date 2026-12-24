@@ -3337,6 +3337,8 @@ Ao criar o plano nada é registado. Cada linha mostra quantas prestações estã
 
 Abra um plano para ver o calendário completo. **Pagar a próxima prestação** marca-a como paga e regista-a como despesa com a data de hoje, na categoria do plano. **Cancelar plano** ignora as prestações por pagar; as despesas já registadas mantêm-se. Os leitores de uma conta partilhada veem os planos mas não os podem alterar. As prestações recebem os mesmos lembretes que as dívidas — 3 dias antes e no dia a seguir ao vencimento — e tocar no lembrete abre o plano. No computador, o plano e o formulário abrem numa janela sobre o ecrã de dívidas.
 
+**Corrigir um engano.** **Anular** na última prestação paga volta a deixá-la por pagar e remove a despesa registada; se entretanto alterou essa despesa, escolhe se a mantém. **Editar plano** muda o nome, a categoria e as datas e valores das prestações por pagar; o total do plano acompanha os valores e as prestações pagas ficam bloqueadas. Ao eliminar uma despesa registada por uma prestação, a aplicação pergunta se a quer reabrir; também o pode fazer mais tarde no plano.
+
 ## Empréstimos bancários e créditos
 
 Um crédito à habitação, automóvel ou pessoal tem o seu próprio ecrã **Empréstimos e créditos**: pelo botão no ecrã de dívidas e empréstimos ou em **Todas as funcionalidades**.

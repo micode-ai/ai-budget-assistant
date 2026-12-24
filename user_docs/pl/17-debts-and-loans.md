@@ -137,6 +137,8 @@ Przy tworzeniu nic nie jest zapisywane. Każdy wiersz pokazuje, ile rat spłacon
 
 Otwórz plan, aby zobaczyć cały harmonogram. **Zapłać kolejną ratę** oznacza następną ratę jako zapłaconą i zapisuje ją jako wydatek z dzisiejszą datą, w kategorii planu. **Anuluj plan** pomija niezapłacone raty; zapisane już wydatki zostają. Osoby z rolą „przeglądający” na wspólnym koncie widzą plany, ale nie mogą ich zmieniać. Raty dostają te same przypomnienia co długi — 3 dni przed terminem i dzień po nim — a dotknięcie przypomnienia otwiera plan. Na komputerze plan i formularz otwierają się w oknie nad ekranem długów.
 
+**Poprawianie pomyłek.** **Cofnij** przy ostatniej opłaconej racie sprawia, że znów jest nieopłacona, i usuwa zapisany dla niej wydatek; jeśli ten wydatek został potem zmieniony, wybierasz, czy go zachować. **Edytuj plan** zmienia nazwę, kategorię oraz terminy i kwoty nieopłaconych rat; suma planu wynika z kwot, a opłacone raty są zablokowane. Gdy usuniesz wydatek zapisany przez ratę, aplikacja zapyta, czy otworzyć ratę ponownie; możesz to też zrobić później w planie.
+
 ## Kredyty bankowe i hipoteki
 
 Hipoteka, kredyt samochodowy lub gotówkowy mają własny ekran **Kredyty i hipoteki**: przycisk na ekranie Długi i Pożyczki lub **Wszystkie funkcje**.

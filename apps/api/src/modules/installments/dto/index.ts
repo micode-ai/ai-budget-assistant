@@ -1,5 +1,11 @@
+import { Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
+  IsArray,
+  IsBoolean,
   IsIn,
+  IsObject,
+  ValidateNested,
   IsInt,
   IsNumber,
   IsOptional,
@@ -54,4 +60,44 @@ export class PayInstallmentDto {
   @IsOptional()
   @Matches(DATE_ONLY)
   date?: string;
+}
+
+export class UpdateInstallmentPaymentDto {
+  @IsString()
+  @MaxLength(64)
+  id: string;
+
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @Min(0.01)
+  @Max(1_000_000_000)
+  amount: number;
+
+  @Matches(DATE_ONLY)
+  dueDate: string;
+}
+
+export class UpdateInstallmentPlanDto {
+  @IsOptional()
+  @IsString()
+  @Length(1, 120)
+  name?: string;
+
+  /** `null` clears the category; absent keeps it. */
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  categoryId?: string | null;
+
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(120)
+  @IsObject({ each: true })
+  @ValidateNested({ each: true })
+  @Type(() => UpdateInstallmentPaymentDto)
+  payments?: UpdateInstallmentPaymentDto[];
+}
+
+export class UndoInstallmentPaymentDto {
+  @IsBoolean()
+  removeExpense: boolean;
 }

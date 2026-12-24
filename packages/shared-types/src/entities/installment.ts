@@ -12,6 +12,11 @@ export interface InstallmentPayment {
   status: InstallmentPaymentStatus;
   paidAt: string | null;
   expenseId: string | null;
+  /**
+   * For a paid payment: whether the booked expense is still there ('linked'), was edited, checked
+   * against the bank or imported ('changed'), or is gone ('deleted'). Null otherwise.
+   */
+  expenseState?: 'linked' | 'changed' | 'deleted' | null;
 }
 
 /** An instalment / buy-now-pay-later plan (GET /installments). */

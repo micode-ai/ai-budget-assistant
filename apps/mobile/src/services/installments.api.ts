@@ -19,6 +19,22 @@ export interface InstallmentCommitted {
   amount: number;
 }
 
+/** Body of `PATCH /installments/:id`. `categoryId: null` clears the category; absent keeps it. */
+export interface UpdateInstallmentPlanInput {
+  name?: string;
+  categoryId?: string | null;
+  payments?: { id: string; amount: number; dueDate: string }[];
+}
+
+/** The paid payment an expense was booked for (`GET /installments/by-expense/:id`). */
+export interface InstallmentExpenseLink {
+  planId: string;
+  paymentId: string;
+  planName: string;
+  seq: number;
+  paymentCount: number;
+}
+
 export const installmentsApi = {
   getInstallmentPlans(status?: string) {
     const query = status ? `?status=${encodeURIComponent(status)}` : '';
@@ -47,6 +63,27 @@ export const installmentsApi = {
     return httpClient.request<InstallmentPlan>(
       `/installments/${encodeURIComponent(planId)}/payments/${encodeURIComponent(paymentId)}/pay`,
       { method: 'POST', body: JSON.stringify(date ? { date } : {}) },
+    );
+  },
+
+  updateInstallmentPlan(id: string, dto: UpdateInstallmentPlanInput) {
+    return httpClient.request<InstallmentPlan>(`/installments/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify(dto),
+    });
+  },
+
+  /** Returns a paid payment to unpaid; `removeExpense` also deletes the expense it booked. */
+  undoInstallmentPayment(planId: string, paymentId: string, removeExpense: boolean) {
+    return httpClient.request<InstallmentPlan>(
+      `/installments/${encodeURIComponent(planId)}/payments/${encodeURIComponent(paymentId)}/undo`,
+      { method: 'POST', body: JSON.stringify({ removeExpense }) },
+    );
+  },
+
+  getInstallmentByExpense(expenseId: string) {
+    return httpClient.request<{ payment: InstallmentExpenseLink | null }>(
+      `/installments/by-expense/${encodeURIComponent(expenseId)}`,
     );
   },
 

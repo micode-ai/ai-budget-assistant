@@ -16,9 +16,11 @@ import {
   isPaymentOverdue,
   paidCount,
   paidRatio,
+  paymentUndoKind,
 } from '@/features/installments/installmentDisplay';
 import { getIntlLocale } from '@/i18n';
 import { toDateInputValue } from '@/utils/dateInput';
+import { InstallmentPlanEditForm } from './InstallmentPlanEditForm';
 
 interface Props {
   planId: string;
@@ -27,10 +29,10 @@ interface Props {
 }
 
 /**
- * One instalment plan: totals, progress, the full schedule, and the two
- * writes — "Pay next instalment" (books one expense on the server) and
- * "Cancel plan". Hosted by the phone route and the desktop dialog. A viewer
- * sees everything and neither button.
+ * One instalment plan: totals, progress, the full schedule, and its writes —
+ * "Pay next instalment" (books one expense on the server), undo / reopen on a
+ * paid payment, "Edit plan" (in place) and "Cancel plan". Hosted by the phone
+ * route and the desktop dialog. A viewer sees everything and no button.
  */
 export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
   const { t } = useTranslation();
@@ -41,6 +43,7 @@ export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
   const plan = useInstallmentStore((s) => s.plans.find((p) => p.id === planId) ?? null);
   const fetchPlan = useInstallmentStore((s) => s.fetchPlan);
   const [loadState, setLoadState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [editing, setEditing] = useState(false);
 
   const load = useCallback(async () => {
     setLoadState('loading');
@@ -57,7 +60,7 @@ export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
     void load();
   }, [load]);
 
-  const { next, busy, confirmPay, confirmCancel } = useInstallmentActions(plan, onCancelled);
+  const { next, busy, confirmPay, confirmCancel, confirmUndo } = useInstallmentActions(plan, onCancelled);
 
   if (!plan) {
     if (loadState === 'error') {
@@ -82,6 +85,10 @@ export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
 
   const today = toDateInputValue(new Date());
   const active = plan.status === 'active';
+
+  if (editing && canEdit && plan.status !== 'cancelled') {
+    return <InstallmentPlanEditForm plan={plan} onDone={() => setEditing(false)} />;
+  }
 
   return (
     <ScrollView style={styles.flex} contentContainerStyle={styles.content}>
@@ -116,7 +123,7 @@ export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
           </Text>
         ) : null}
 
-        {canEdit && active ? (
+        {canEdit && plan.status !== 'cancelled' ? (
           <View style={styles.actions}>
             {next ? (
               <Button
@@ -128,12 +135,21 @@ export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
               />
             ) : null}
             <Button
-              label={t('installments.cancelPlan')}
-              onPress={confirmCancel}
+              label={t('installments.editPlan')}
+              onPress={() => setEditing(true)}
               variant="ghost"
-              loading={busy === 'cancel'}
               disabled={busy !== null}
+              icon="create-outline"
             />
+            {active ? (
+              <Button
+                label={t('installments.cancelPlan')}
+                onPress={confirmCancel}
+                variant="ghost"
+                loading={busy === 'cancel'}
+                disabled={busy !== null}
+              />
+            ) : null}
           </View>
         ) : null}
       </View>
@@ -148,6 +164,9 @@ export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
             locale={locale}
             today={today}
             divided={i > 0}
+            undoKind={canEdit ? paymentUndoKind(plan, p) : null}
+            busy={busy !== null}
+            onUndo={() => confirmUndo(p)}
           />
         ))}
       </View>
@@ -173,12 +192,18 @@ function PaymentRow({
   locale,
   today,
   divided,
+  undoKind,
+  busy,
+  onUndo,
 }: {
   payment: InstallmentPayment;
   currencyCode: string;
   locale: string;
   today: string;
   divided: boolean;
+  undoKind: 'undo' | 'reopen' | null;
+  busy: boolean;
+  onUndo: () => void;
 }) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -198,10 +223,22 @@ function PaymentRow({
         <Text style={[styles.meta, overdue && styles.overdue]}>
           {overdue ? t('installments.overdue') : t(`installments.paymentStatus.${payment.status}`)}
         </Text>
+        {payment.expenseState === 'deleted' ? (
+          <Text style={[styles.meta, styles.overdue]}>{t('installments.expenseDeleted')}</Text>
+        ) : null}
       </View>
       <Text style={[styles.paymentAmount, payment.status === 'skipped' && styles.struck]}>
         {formatCurrency(payment.amount, currencyCode)}
       </Text>
+      {undoKind ? (
+        <Button
+          label={t(undoKind === 'reopen' ? 'installments.reopen' : 'installments.undo')}
+          onPress={onUndo}
+          variant="ghost"
+          size="sm"
+          disabled={busy}
+        />
+      ) : null}
     </View>
   );
 }

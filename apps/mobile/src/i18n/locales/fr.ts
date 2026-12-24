@@ -3150,6 +3150,24 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   installments: {
+    editPlan: 'Modifier le plan',
+    undo: 'Annuler',
+    undoTitle: 'Annuler ce paiement ?',
+    undoBody: 'L’échéance redevient impayée et la dépense enregistrée est supprimée.',
+    undoChangedBody: 'La dépense enregistrée pour cette échéance a changé depuis : modifiée, pointée avec la banque ou importée. L’échéance redevient impayée dans les deux cas. Conserver la dépense ou la supprimer ?',
+    keepExpense: 'Conserver la dépense',
+    removeExpense: 'Supprimer la dépense',
+    reopen: 'Rouvrir',
+    reopenTitle: 'Rouvrir l’échéance ?',
+    reopenBody: 'Cette dépense était l’échéance {{seq}} sur {{total}} de {{name}}. La marquer de nouveau comme impayée ?',
+    reopenDeletedBody: 'La dépense enregistrée pour cette échéance a été supprimée. L’échéance redevient impayée.',
+    keepPaid: 'Laisser payée',
+    expenseDeleted: 'Sa dépense a été supprimée',
+    edit: {
+      unpaid: 'Échéances impayées',
+      amount: 'Montant de l’échéance {{seq}}',
+      newTotal: 'Nouveau total du plan : {{amount}}',
+    },
     title: 'Paiements échelonnés',
     add: 'Ajouter un plan',
     addFromSheet: 'Paiement échelonné',
@@ -3211,6 +3229,7 @@ export default {
       create: 'Créer le plan',
     },
     errors: {
+      datesOrder: 'Les dates doivent se suivre, aucune avant la précédente.',
       nameRequired: 'Saisissez un marchand ou un nom.',
       amountInvalid: 'Saisissez un montant total valide.',
       countInvalid: 'Le nombre d’échéances doit être compris entre 2 et 120.',

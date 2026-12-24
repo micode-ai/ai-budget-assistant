@@ -3150,6 +3150,24 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   installments: {
+    editPlan: 'Editar plan',
+    undo: 'Deshacer',
+    undoTitle: '¿Deshacer este pago?',
+    undoBody: 'La cuota vuelve a quedar pendiente y se elimina el gasto que registró.',
+    undoChangedBody: 'El gasto registrado por esta cuota ha cambiado desde entonces: se editó, se comprobó con el banco o se importó. La cuota quedará pendiente en ambos casos. ¿Conservar el gasto o eliminarlo?',
+    keepExpense: 'Conservar gasto',
+    removeExpense: 'Eliminar gasto',
+    reopen: 'Reabrir',
+    reopenTitle: '¿Reabrir la cuota?',
+    reopenBody: 'Este gasto era la cuota {{seq}} de {{total}} de {{name}}. ¿Marcarla de nuevo como pendiente?',
+    reopenDeletedBody: 'El gasto registrado por esta cuota se eliminó. La cuota vuelve a quedar pendiente.',
+    keepPaid: 'Dejar como pagada',
+    expenseDeleted: 'Su gasto se eliminó',
+    edit: {
+      unpaid: 'Cuotas pendientes',
+      amount: 'Importe de la cuota {{seq}}',
+      newTotal: 'Nuevo total del plan: {{amount}}',
+    },
     title: 'Planes a plazos',
     add: 'Añadir plan',
     addFromSheet: 'Plan a plazos',
@@ -3211,6 +3229,7 @@ export default {
       create: 'Crear plan',
     },
     errors: {
+      datesOrder: 'Las fechas de las cuotas deben ir en orden, ninguna antes que la anterior.',
       nameRequired: 'Introduce un comercio o nombre.',
       amountInvalid: 'Introduce un importe total válido.',
       countInvalid: 'El número de pagos debe estar entre 2 y 120.',

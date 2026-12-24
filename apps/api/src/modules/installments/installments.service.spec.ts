@@ -35,7 +35,7 @@ describe('InstallmentsService', () => {
       payments: data.payments.create.map((p: object, i: number) => ({ id: `x${i}`, planId: 'p1', status: 'pending', paidAt: null, expenseId: null, ...p })),
     }));
     const { cache, hooks } = deps();
-    const svc = new InstallmentsService({ installmentPlan: { create } } as never, cache as never, hooks as never);
+    const svc = new InstallmentsService({ installmentPlan: { create } } as never, cache as never, hooks as never, {} as never);
     const r = await svc.create('a1', 'u1', {
       name: 'Laptop',
       totalAmount: 3000,
@@ -52,7 +52,7 @@ describe('InstallmentsService', () => {
 
   it('rejects a total too small to split', async () => {
     const { cache, hooks } = deps();
-    const svc = new InstallmentsService({} as never, cache as never, hooks as never);
+    const svc = new InstallmentsService({} as never, cache as never, hooks as never, {} as never);
     await expect(
       svc.create('a1', 'u1', { name: 'x', totalAmount: 0.02, currencyCode: 'PLN', paymentCount: 5, intervalUnit: 'month', firstDueDate: '2026-12-15' }),
     ).rejects.toBeInstanceOf(BadRequestException);
@@ -73,7 +73,7 @@ describe('InstallmentsService', () => {
       $transaction: jest.fn(async (fn: (t: unknown) => unknown) => fn(tx)),
     };
     const { cache, hooks } = deps();
-    const svc = new InstallmentsService(prisma as never, cache as never, hooks as never);
+    const svc = new InstallmentsService(prisma as never, cache as never, hooks as never, {} as never);
     jest.spyOn(svc, 'findOne').mockResolvedValue({} as never);
     return { svc, tx, cache, hooks };
   }
@@ -117,10 +117,134 @@ describe('InstallmentsService', () => {
       },
     };
     const { cache, hooks } = deps();
-    const svc = new InstallmentsService(prisma as never, cache as never, hooks as never);
+    const svc = new InstallmentsService(prisma as never, cache as never, hooks as never, {} as never);
     await svc.create('a1', 'u1', {
       name: 'Phone', totalAmount: 600, currencyCode: 'PLN', paymentCount: 3, intervalUnit: 'month', firstDueDate: '2026-12-15', categoryId: localId,
     });
     expect(create.mock.calls[0][0].data.categoryId).toBe('server-cat');
+  });
+});
+
+describe('InstallmentsService edit and undo', () => {
+  const day = parseDateOnly;
+  const basePlan = (status = 'active') => ({
+    id: 'p1', accountId: 'a1', name: 'Laptop', currencyCode: 'PLN', paymentCount: 3, categoryId: 'c1', status, firstDueDate: day('2027-01-10'),
+    payments: [
+      { id: 'pay1', seq: 1, status: 'paid', amount: 100, dueDate: day('2027-01-10'), expenseId: 'e1', paidAt: new Date() },
+      { id: 'pay2', seq: 2, status: 'paid', amount: 100, dueDate: day('2027-02-10'), expenseId: 'e2', paidAt: new Date() },
+      { id: 'pay3', seq: 3, status: 'pending', amount: 100, dueDate: day('2027-03-10'), expenseId: null, paidAt: null },
+    ],
+  });
+
+  function harness(plan = basePlan(), liveExpense: { id: string } | null = { id: 'e2' }) {
+    const tx = {
+      installmentPayment: {
+        updateMany: jest.fn().mockResolvedValue({ count: 1 }),
+        findMany: jest.fn().mockResolvedValue([
+          { seq: 1, amount: 100, dueDate: day('2027-01-10') },
+          { seq: 2, amount: 100, dueDate: day('2027-02-10') },
+          { seq: 3, amount: 130.5, dueDate: day('2027-04-01') },
+        ]),
+      },
+      installmentPlan: { update: jest.fn(), updateMany: jest.fn() },
+    };
+    const prisma = {
+      installmentPlan: { findFirst: jest.fn().mockResolvedValue(plan) },
+      expense: {
+        findFirst: jest.fn().mockResolvedValue(liveExpense && { date: day('2027-02-10'), ...liveExpense }),
+        findMany: jest.fn().mockResolvedValue([{ id: 'n1', merchant: 'laptop', description: null }]),
+        update: jest.fn(),
+      },
+      $transaction: jest.fn(async (fn: (t: unknown) => unknown) => fn(tx)),
+    };
+    const expenses = { remove: jest.fn().mockResolvedValue({ success: true }) };
+    const { cache, hooks } = deps();
+    const svc = new InstallmentsService(prisma as never, cache as never, hooks as never, expenses as never);
+    jest.spyOn(svc, 'findOne').mockResolvedValue({} as never);
+    return { svc, tx, prisma, expenses };
+  }
+
+  it('undoes the latest paid payment and removes its expense', async () => {
+    const { svc, tx, expenses } = harness();
+    await svc.undoPayment('a1', 'p1', 'pay2', true);
+    expect(expenses.remove).toHaveBeenCalledWith('a1', 'e2');
+    expect(tx.installmentPayment.updateMany.mock.calls[0][0].data).toEqual({ status: 'pending', paidAt: null, expenseId: null });
+    expect(tx.installmentPlan.updateMany).toHaveBeenCalledWith({ where: { id: 'p1', status: 'completed' }, data: { status: 'active' } });
+  });
+
+  it('brings back the bank notification the payment had folded in', async () => {
+    const { svc, prisma } = harness();
+    await svc.undoPayment('a1', 'p1', 'pay2', true);
+    expect(prisma.expense.update).toHaveBeenCalledWith({
+      where: { id: 'n1' },
+      select: { id: true },
+      data: { isDeleted: false, syncVersion: { increment: 1 } },
+    });
+  });
+
+  it('keeps the expense when asked to', async () => {
+    const { svc, expenses } = harness();
+    await svc.undoPayment('a1', 'p1', 'pay2', false);
+    expect(expenses.remove).not.toHaveBeenCalled();
+  });
+
+  it('refuses an earlier paid payment while its expense exists', async () => {
+    const { svc, expenses, prisma } = harness(basePlan(), { id: 'e1' });
+    await expect(svc.undoPayment('a1', 'p1', 'pay1', true)).rejects.toBeInstanceOf(BadRequestException);
+    expect(expenses.remove).not.toHaveBeenCalled();
+    expect(prisma.$transaction).not.toHaveBeenCalled();
+  });
+
+  it('reopens an earlier payment whose expense is already deleted', async () => {
+    const { svc, tx, expenses } = harness(basePlan(), null);
+    await svc.undoPayment('a1', 'p1', 'pay1', true);
+    expect(expenses.remove).not.toHaveBeenCalled();
+    expect(tx.installmentPayment.updateMany).toHaveBeenCalled();
+  });
+
+  it('refuses a cancelled plan', async () => {
+    const { svc } = harness(basePlan('cancelled'));
+    await expect(svc.undoPayment('a1', 'p1', 'pay2', true)).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  it('edits an unpaid payment and recomputes the total from the schedule', async () => {
+    const { svc, tx } = harness();
+    await svc.update('a1', 'p1', { name: ' Phone ', categoryId: null, payments: [{ id: 'pay3', amount: 130.5, dueDate: '2027-04-01' }] });
+    expect(tx.installmentPlan.update).toHaveBeenCalledWith({
+      where: { id: 'p1' },
+      data: { name: 'Phone', categoryId: null, totalAmount: 330.5, firstDueDate: day('2027-01-10') },
+    });
+  });
+
+  it('never edits a paid payment', async () => {
+    const { svc, prisma } = harness();
+    await expect(
+      svc.update('a1', 'p1', { payments: [{ id: 'pay1', amount: 1, dueDate: '2027-01-10' }] }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    expect(prisma.$transaction).not.toHaveBeenCalled();
+  });
+
+  it('refuses unpaid dates that run backwards', async () => {
+    const plan = basePlan();
+    plan.payments[1] = { ...plan.payments[1], status: 'pending', expenseId: null as never, paidAt: null as never };
+    const { svc } = harness(plan);
+    await expect(
+      svc.update('a1', 'p1', { payments: [{ id: 'pay3', amount: 100, dueDate: '2027-01-01' }] }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  it('tells a deleted and a changed booked expense apart', async () => {
+    const prisma = {
+      installmentPlan: { findFirst: jest.fn().mockResolvedValue(basePlan()) },
+      expense: {
+        findMany: jest.fn().mockResolvedValue([
+          { id: 'e2', amount: 100, currencyCode: 'PLN', isCleared: true, syncVersion: 0, externalRef: null },
+        ]),
+      },
+    };
+    const { cache, hooks } = deps();
+    const svc = new InstallmentsService(prisma as never, cache as never, hooks as never, {} as never);
+    const r = await svc.findOne('a1', 'p1');
+    expect(r.payments.map((p) => p.expenseState)).toEqual(['deleted', 'changed', null]);
   });
 });

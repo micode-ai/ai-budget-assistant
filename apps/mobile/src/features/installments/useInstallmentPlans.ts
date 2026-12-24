@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import type { InstallmentPlan } from '@budget/shared-types';
+import type { InstallmentPayment, InstallmentPlan } from '@budget/shared-types';
 import { formatCurrency } from '@budget/shared-utils';
 import { useAccountStore } from '@/stores/accountStore';
 import { useInstallmentStore } from '@/stores/installmentStore';
 import { hydrateTransactions } from '@/stores/hydrateTransactions';
+import { useExpenseStore } from '@/stores/expenseStore';
 import { showAlert } from '@/utils/alert';
 import { nextPendingPayment, splitActive } from './installmentDisplay';
 
@@ -38,12 +39,13 @@ export function useInstallmentPlans() {
 
 export type InstallmentPlansData = ReturnType<typeof useInstallmentPlans>;
 
-/** Confirm-then-run for "Pay next instalment" and "Cancel plan". Errors surface as an alert. */
+/** Confirm-then-run for pay, undo/reopen and "Cancel plan". Errors surface as an alert. */
 export function useInstallmentActions(plan: InstallmentPlan | null, onCancelled?: () => void) {
   const { t } = useTranslation();
   const payPayment = useInstallmentStore((s) => s.payPayment);
   const cancelPlan = useInstallmentStore((s) => s.cancelPlan);
-  const [busy, setBusy] = useState<'pay' | 'cancel' | null>(null);
+  const undoPayment = useInstallmentStore((s) => s.undoPayment);
+  const [busy, setBusy] = useState<'pay' | 'cancel' | 'undo' | null>(null);
   const next = plan ? nextPendingPayment(plan) : null;
 
   const confirmPay = useCallback(() => {
@@ -99,5 +101,48 @@ export function useInstallmentActions(plan: InstallmentPlan | null, onCancelled?
     ]);
   }, [plan, cancelPlan, onCancelled, t]);
 
-  return { next, busy, confirmPay, confirmCancel };
+  const confirmUndo = useCallback(
+    (payment: InstallmentPayment) => {
+      if (!plan) return;
+      const run = async (removeExpense: boolean) => {
+        setBusy('undo');
+        try {
+          await undoPayment(plan.id, payment.id, removeExpense);
+          if (removeExpense && payment.expenseId) {
+            // The server deleted it: drop the local copy too, then pull.
+            await useExpenseStore.getState().dropServerDeletedExpense(payment.expenseId);
+            void hydrateTransactions({ force: true }).catch((e: unknown) =>
+              console.warn('[installments] transaction refresh failed', e),
+            );
+          }
+        } catch (e) {
+          console.warn('[installments] undo failed', e);
+          showAlert(t('common.error'), t('installments.errorGeneric'));
+        } finally {
+          setBusy(null);
+        }
+      };
+      const cancel = { text: t('common.cancel'), style: 'cancel' as const };
+      if (payment.expenseState === 'deleted') {
+        showAlert(t('installments.reopenTitle'), t('installments.reopenDeletedBody'), [
+          cancel,
+          { text: t('installments.reopen'), onPress: () => void run(false) },
+        ]);
+        return;
+      }
+      const changed = payment.expenseState === 'changed';
+      showAlert(t('installments.undoTitle'), t(changed ? 'installments.undoChangedBody' : 'installments.undoBody'), [
+        cancel,
+        ...(changed ? [{ text: t('installments.keepExpense'), onPress: () => void run(false) }] : []),
+        {
+          text: t(changed ? 'installments.removeExpense' : 'installments.undo'),
+          style: 'destructive' as const,
+          onPress: () => void run(true),
+        },
+      ]);
+    },
+    [plan, undoPayment, t],
+  );
+
+  return { next, busy, confirmPay, confirmCancel, confirmUndo };
 }

@@ -1,7 +1,11 @@
 import { create } from 'zustand';
 import type { InstallmentPlan } from '@budget/shared-types';
 import { api } from '@/services/api';
-import type { CreateInstallmentPlanInput, InstallmentCommitted } from '@/services/installments.api';
+import type {
+  CreateInstallmentPlanInput,
+  InstallmentCommitted,
+  UpdateInstallmentPlanInput,
+} from '@/services/installments.api';
 import { toDateInputValue } from '@/utils/dateInput';
 import { committedRange } from '@/features/installments/installmentDisplay';
 import { useAccountStore } from './accountStore';
@@ -31,6 +35,9 @@ interface InstallmentState {
   /** Pays the lowest pending payment of the plan, dated today on the device's calendar. */
   payPayment: (planId: string, paymentId: string) => Promise<InstallmentPlan>;
   cancelPlan: (planId: string) => Promise<void>;
+  updatePlan: (planId: string, input: UpdateInstallmentPlanInput) => Promise<InstallmentPlan>;
+  /** Returns a paid payment to unpaid, deleting its booked expense when `removeExpense`. */
+  undoPayment: (planId: string, paymentId: string, removeExpense: boolean) => Promise<InstallmentPlan>;
   /** Cleared by `accountStore` on every account switch and on sign-out. */
   reset: () => void;
 }
@@ -55,6 +62,17 @@ export const useInstallmentStore = create<InstallmentState>((set, get) => {
     } catch (e) {
       console.warn('[installments] committed load failed', e);
     }
+  };
+
+  /** Merges a plan a write returned, unless the account changed while it was in flight. */
+  const applyWrite = async (request: () => Promise<InstallmentPlan>) => {
+    const accountId = currentAccountId();
+    const plan = await request();
+    if (currentAccountId() === accountId && get().loadedAccountId === accountId) {
+      set((s) => ({ plans: upsert(s.plans, plan) }));
+      void loadCommitted(accountId);
+    }
+    return plan;
   };
 
   return {
@@ -135,6 +153,11 @@ export const useInstallmentStore = create<InstallmentState>((set, get) => {
       }
       void loadCommitted(accountId);
     },
+
+    updatePlan: (planId, input) => applyWrite(() => api.updateInstallmentPlan(planId, input)),
+
+    undoPayment: (planId, paymentId, removeExpense) =>
+      applyWrite(() => api.undoInstallmentPayment(planId, paymentId, removeExpense)),
 
     reset: () => set({ plans: [], committed: null, status: 'idle', loadedAccountId: null }),
   };

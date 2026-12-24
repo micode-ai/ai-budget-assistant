@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { useHomeEquivalent } from '@/hooks/useHomeEquivalent';
 import { haptics } from '@/utils/haptics';
 import { useExpenseStore } from '@/stores/expenseStore';
+import { offerReopenInstallment } from '@/features/installments/offerReopenInstallment';
 import { getTagsForExpense } from '@/db/tagRepository';
 import { buildRepeatExpenseData, canRepeatExpense } from '@/features/expenses/repeatExpense';
 import { useAccountStore } from '@/stores/accountStore';
@@ -164,6 +165,7 @@ export default function ExpenseDetailScreen() {
           deleteExpense(expense.id);
           haptics.warning();
           router.back();
+          void offerReopenInstallment(expense.id);
         },
       },
     ]);

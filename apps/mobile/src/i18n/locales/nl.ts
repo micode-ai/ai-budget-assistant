@@ -3150,6 +3150,24 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   installments: {
+    editPlan: 'Plan bewerken',
+    undo: 'Ongedaan maken',
+    undoTitle: 'Deze betaling ongedaan maken?',
+    undoBody: 'De termijn staat weer open en de geboekte uitgave wordt verwijderd.',
+    undoChangedBody: 'De uitgave die voor deze termijn is geboekt, is sindsdien gewijzigd: bewerkt, met de bank afgevinkt of geïmporteerd. De termijn staat hoe dan ook weer open. Uitgave behouden of verwijderen?',
+    keepExpense: 'Uitgave behouden',
+    removeExpense: 'Uitgave verwijderen',
+    reopen: 'Heropenen',
+    reopenTitle: 'Termijn heropenen?',
+    reopenBody: 'Deze uitgave was termijn {{seq}} van {{total}} voor {{name}}. Die weer als onbetaald markeren?',
+    reopenDeletedBody: 'De uitgave die voor deze termijn is geboekt, is verwijderd. De termijn staat weer open.',
+    keepPaid: 'Als betaald laten',
+    expenseDeleted: 'De uitgave is verwijderd',
+    edit: {
+      unpaid: 'Openstaande termijnen',
+      amount: 'Bedrag van termijn {{seq}}',
+      newTotal: 'Nieuw plantotaal: {{amount}}',
+    },
     title: 'Betalingen in termijnen',
     add: 'Plan toevoegen',
     addFromSheet: 'Termijnplan',
@@ -3211,6 +3229,7 @@ export default {
       create: 'Plan aanmaken',
     },
     errors: {
+      datesOrder: 'Termijndatums moeten op volgorde staan, geen enkele vóór de vorige.',
       nameRequired: 'Vul een winkel of naam in.',
       amountInvalid: 'Vul een geldig totaalbedrag in.',
       countInvalid: 'Het aantal termijnen moet tussen 2 en 120 liggen.',

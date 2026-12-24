@@ -137,6 +137,8 @@ Al crear el plan no se registra nada. Cada fila muestra cuántos pagos están he
 
 Abre un plan para ver su calendario completo. **Pagar el siguiente plazo** marca el siguiente pago como pagado y lo registra como gasto con fecha de hoy, en la categoría del plan. **Cancelar plan** omite los pagos pendientes; los gastos ya registrados se mantienen. Los lectores de una cuenta compartida ven los planes pero no pueden cambiarlos. Los plazos reciben los mismos recordatorios que las deudas — 3 días antes y el día después del vencimiento — y al tocar uno se abre el plan. En el ordenador, el plan y el formulario se abren en un diálogo sobre la pantalla de deudas.
 
+**Corregir un error.** **Deshacer** en la última cuota pagada la deja pendiente y elimina el gasto que registró; si cambiaste ese gasto después, eliges si conservarlo. **Editar plan** cambia el nombre, la categoría y las fechas e importes de las cuotas pendientes; el total del plan sigue a los importes y las cuotas pagadas quedan bloqueadas. Al eliminar un gasto registrado por una cuota, la app pregunta si reabrirla; también puedes hacerlo más tarde desde el plan.
+
 ## Préstamos bancarios e hipotecas
 
 Una hipoteca, un préstamo de coche o personal tiene su propia pantalla, **Préstamos e hipotecas**: desde el botón de la pantalla de deudas y préstamos o desde **Todas las funciones**.
