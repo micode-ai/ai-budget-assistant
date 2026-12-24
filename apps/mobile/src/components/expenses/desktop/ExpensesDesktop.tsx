@@ -21,6 +21,7 @@ import { TransactionTable } from './TransactionTable';
 import { SavedViewsBar } from '../SavedViewsBar';
 import { ResumeDraftRow } from '../ResumeDraftRow';
 import { ClearedBar } from '../ClearedBar';
+import { PaymentFilterBar } from '@/components/expenses/PaymentFilterBar';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useExchangeRateStore } from '@/stores/exchangeRateStore';
 import { summariseSelection } from '@/features/expenses/selectionTotal';
@@ -154,6 +155,7 @@ export function ExpensesDesktop() {
     kindNarrowedRows,
     visibleRows,
     visibleExpenses,
+    narrowExpenses,
     kind,
     setKind,
     active,
@@ -350,6 +352,7 @@ export function ExpensesDesktop() {
         onHintNode={onSavedViewsHintNode}
       />
 
+      {activeTab === 'expenses' && <PaymentFilterBar narrow={narrowExpenses} />}
       {activeTab === 'expenses' && <ClearedBar />}
 
       {collapsed && dropdownOpen && <FacetRail layout="row" {...facetRailProps} />}

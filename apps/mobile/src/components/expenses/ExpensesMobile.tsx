@@ -10,6 +10,7 @@ import { IncomeListItem } from '@/components/expenses/IncomeListItem';
 import { SavedViewsBar } from '@/components/expenses/SavedViewsBar';
 import { captureView } from '@/features/expenses/savedViews';
 import { ClearedBar } from '@/components/expenses/ClearedBar';
+import { PaymentFilterBar } from '@/components/expenses/PaymentFilterBar';
 import { ExpenseFilterBar } from '@/components/expenses/ExpenseFilterBar';
 import { UncategorizedBanner } from '@/components/categorize/UncategorizedBanner';
 import { InboundReceiptsBanner } from '@/components/inboundMail/InboundReceiptsBanner';
@@ -110,6 +111,7 @@ export function ExpensesMobile() {
         merchantHintSuppressed={s.merchantHintSuppressed}
       />
 
+      {activeTab === 'expenses' && <PaymentFilterBar />}
       {activeTab === 'expenses' && <ClearedBar />}
 
       {s.savedViewsHintNode && <View style={styles.savedViewsHint}>{s.savedViewsHintNode}</View>}

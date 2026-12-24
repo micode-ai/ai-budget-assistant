@@ -322,6 +322,8 @@ export default {
   },
 
   paymentMethod: {
+    filterAll: 'Усі способи оплати',
+    filterUntagged: 'Без зазначеного способу оплати: {{count}}',
     label: 'Спосіб оплати',
     cash: 'Готівка',
     card: 'Картка',

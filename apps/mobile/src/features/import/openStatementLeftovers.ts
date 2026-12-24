@@ -16,6 +16,7 @@ export function openStatementLeftovers(range: StatementRange): void {
     ...common,
     merchants: [],
     recurringOnly: false,
+    payment: null,
     uncheckedOnly: true,
     statementRange: range,
   });

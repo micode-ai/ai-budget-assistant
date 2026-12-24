@@ -125,6 +125,15 @@ export function useExpensesScreenData() {
     }
   }, [currentAccountId]);
 
+  // Arriving from an Analytics slice: show the expense list, with no leftover search box.
+  useEffect(() => {
+    if (!expenseFilters.dayRange) return;
+    setActiveTab('expenses');
+    setViewMode('list');
+    setSearchQuery('');
+    setSearchVisible(false);
+  }, [expenseFilters.dayRange]);
+
   const handleSearchChange = (text: string) => {
     setSearchQuery(text);
     if (activeTab === 'expenses') {
@@ -166,12 +175,17 @@ export function useExpensesScreenData() {
   // and the inverse. Desktop builds its own pair from its multi-select facets.
   const savedViewState: ScreenFilterState = {
     kind: activeTab === 'income' ? 'income' : 'expenses',
-    dateRange: (activeTab === 'income' ? incomeFilters : expenseFilters).dateRange,
+    // An Analytics day window is a fixed period, which a view never stores.
+    dateRange:
+      activeTab !== 'income' && expenseFilters.dayRange
+        ? 'custom'
+        : (activeTab === 'income' ? incomeFilters : expenseFilters).dateRange,
     searchQuery: (activeTab === 'income' ? incomeFilters : expenseFilters).searchQuery,
     categoryIds: (activeTab === 'income' ? incomeFilters : expenseFilters).categoryId
       ? [(activeTab === 'income' ? incomeFilters : expenseFilters).categoryId as string]
       : [],
     merchants: activeTab === 'income' ? [] : expenseFilters.merchants,
+    payment: activeTab === 'income' ? null : (expenseFilters.payment ?? null),
   };
 
   const applySavedView = (v: SavedView) => {
@@ -180,7 +194,7 @@ export function useExpensesScreenData() {
     setSearchQuery(v.query);
     setSearchVisible(v.query !== '');
     const common = { searchQuery: v.query, categoryId: v.categoryIds[0] ?? null, ...(v.period ? { dateRange: v.period } : {}) };
-    setExpenseFilters({ ...common, merchants: v.merchants });
+    setExpenseFilters({ ...common, merchants: v.merchants, payment: v.payment });
     setIncomeFilters(common);
   };
 

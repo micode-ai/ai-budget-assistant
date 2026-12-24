@@ -37,7 +37,11 @@ export function useSummaryAnalytics(
       (sum, e) => sum + toDisplayCurrency(e.tipAmount || 0, e.currencyCode),
       0,
     );
-    const paymentBreakdown = breakdownByPaymentMethod(filteredExpenses, toDisplayCurrency);
+    // A planned expense has not been paid by anything yet, and the list filter hides it too.
+    const paymentBreakdown = breakdownByPaymentMethod(
+      filteredExpenses.filter((e) => !e.isPlanned),
+      toDisplayCurrency,
+    );
     const transactionCount = filteredExpenses.length;
 
     // Divide by the days that have HAPPENED: on the 5th, five days of spending

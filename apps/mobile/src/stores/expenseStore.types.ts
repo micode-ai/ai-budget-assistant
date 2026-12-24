@@ -4,6 +4,7 @@
 import type { StoreApi } from 'zustand';
 import type { Expense, ExpenseItem, MergeExpensesFieldChoices, ExpenseShareDto, ShareType, ReceiptImagePart } from '@budget/shared-types';
 import type { StatementRange } from '@/features/import/statementCheck';
+import type { PaymentFilterValue } from '@/features/expenses/paymentFilter';
 import type { IndexedReceiptPart } from '@/features/receipt/receiptPartsView';
 
 export interface ExpenseFilters {
@@ -20,6 +21,13 @@ export interface ExpenseFilters {
    * bank cannot confirm. Choosing any period clears it.
    */
   statementRange?: StatementRange;
+  /** "Paid by" filter: a method, "not recorded" or one card. Hides planned rows. */
+  payment?: PaymentFilterValue | null;
+  /**
+   * An exact day window (local `YYYY-MM-DD`, inclusive) carried over from Analytics, whose month
+   * can be a financial month. Overrides the period; choosing any period clears it.
+   */
+  dayRange?: { from: string; to: string };
   customMonth?: number; // 0-11
   customYear?: number;
 }
@@ -98,7 +106,7 @@ export interface ExpenseState {
   syncPendingExpenses: () => Promise<void>;
 
   // Selectors
-  getFilteredExpenses: (opts?: { ignoreUnchecked?: boolean }) => Expense[];
+  getFilteredExpenses: (opts?: { ignoreUnchecked?: boolean; ignorePayment?: boolean }) => Expense[];
   getDistinctMerchants: () => string[];
   getMerchantCounts: () => { merchant: string; count: number }[];
   renameMerchant: (from: string, to: string | null) => Promise<number>;

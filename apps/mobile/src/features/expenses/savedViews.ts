@@ -8,6 +8,8 @@
  * Amount range and tags are NOT serialized: no such filter exists on the
  * screen today, so a view cannot store what the UI cannot express.
  */
+import { parsePaymentFilter, type PaymentFilterValue } from './paymentFilter';
+
 export type SavedViewPeriod = 'week' | 'month' | 'year' | 'all';
 export type SavedViewKind = 'all' | 'expenses' | 'income';
 
@@ -20,6 +22,8 @@ export interface SavedView {
   /** Category ids; may contain the uncategorized sentinel. Phone applies the first only. */
   categoryIds: string[];
   merchants: string[];
+  /** "Paid by" filter; null = any. Expenses only. */
+  payment: PaymentFilterValue | null;
   createdAt: string;
 }
 
@@ -31,6 +35,7 @@ export interface ScreenFilterState {
   searchQuery: string;
   categoryIds: string[];
   merchants: string[];
+  payment: PaymentFilterValue | null;
 }
 
 const RELATIVE_PERIODS: readonly string[] = ['week', 'month', 'year', 'all'];
@@ -42,6 +47,7 @@ export function captureView(state: ScreenFilterState): SavedViewSnapshot {
     query: state.searchQuery.trim(),
     categoryIds: [...state.categoryIds],
     merchants: [...state.merchants],
+    payment: state.payment,
   };
 }
 
@@ -52,7 +58,8 @@ export function isEmptyView(s: SavedViewSnapshot): boolean {
     (s.period === null || s.period === 'all') &&
     s.query === '' &&
     s.categoryIds.length === 0 &&
-    s.merchants.length === 0
+    s.merchants.length === 0 &&
+    !s.payment
   );
 }
 
@@ -68,7 +75,8 @@ export function viewMatches(view: SavedView, state: ScreenFilterState): boolean 
     (view.period === null || view.period === cur.period) &&
     view.query.toLowerCase() === cur.query.toLowerCase() &&
     sameSet(view.categoryIds, cur.categoryIds) &&
-    sameSet(view.merchants, cur.merchants)
+    sameSet(view.merchants, cur.merchants) &&
+    (view.payment ?? null) === (cur.payment ?? null)
   );
 }
 
@@ -96,6 +104,7 @@ export function parseStoredViews(raw: string | undefined): SavedView[] {
         query: typeof v.query === 'string' ? v.query : '',
         categoryIds: Array.isArray(v.categoryIds) ? v.categoryIds.filter((x: unknown) => typeof x === 'string') : [],
         merchants: Array.isArray(v.merchants) ? v.merchants.filter((x: unknown) => typeof x === 'string') : [],
+        payment: parsePaymentFilter(v.payment),
         createdAt: typeof v.createdAt === 'string' ? v.createdAt : new Date(0).toISOString(),
       }))
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt));

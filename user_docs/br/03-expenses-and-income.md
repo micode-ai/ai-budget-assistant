@@ -271,6 +271,8 @@ Abaixo do valor, escolha **Dinheiro**, **Cartão**, **Transferência** ou **Outr
 
 **Preenchido para você.** Um cupom escaneado preenche a forma de pagamento com o que está impresso (dinheiro, cartão, BLIK) e, quando o comprovante da maquininha mostra um número de cartão mascarado, também o cartão (por exemplo •1234); confira antes de salvar. A importação de extratos e as notificações do banco capturadas marcam pagamentos com cartão como **Cartão** e transferências e BLIK como **Transferência**. Saques e o que não estiver claro ficam em branco, e uma forma que você escolheu nunca é substituída.
 
+**Encontrar por forma de pagamento.** Assim que houver algo marcado, a lista de transações tem o filtro **Pago com**: uma forma, um cartão específico (reconhecido pelos últimos quatro dígitos) ou não informado. Ele também mostra quantas despesas do mesmo período não têm forma de pagamento, porque não entram no total. Em Análises, toque em uma linha de **Por forma de pagamento** para abrir essa lista (não enquanto uma única moeda estiver selecionada). Você também pode perguntar ao chat de IA, por exemplo “quanto paguei em dinheiro em novembro?”.
+
 Se uma transação estiver em uma moeda diferente da principal, uma pequena linha cinza sob o valor mostra aproximadamente quanto é na sua moeda principal (por exemplo `≈ 54,10 PLN`) pela cotação de hoje. Fica oculta se a cotação for desconhecida e mascarada no modo privacidade.
 
 **Compartilhar uma transação.** Em uma despesa, toque no ícone de compartilhar para enviar um texto curto com o estabelecimento, a data, o valor e os itens do recibo. A categoria e a nota ficam ocultas, a menos que você as ative; o nome da conta e os saldos nunca são incluídos. Indisponível para despesas com criptografia de ponta a ponta.

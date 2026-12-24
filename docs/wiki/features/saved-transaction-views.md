@@ -12,7 +12,7 @@ Chips above the transaction list that re-apply a saved combination of the screen
 - Host wiring: `useExpensesScreenData` (`savedViewState`, `applySavedView`) for the phone, `ExpensesDesktop.tsx` for desktop
 
 ## Key concepts
-A view stores kind (all/expenses/income), a RELATIVE period, search text, category ids and merchants. `custom` (a fixed month) is not captured: `period: null` means "leave the period alone". The phone has single-select categories, so it applies only the first one; desktop applies all. Free tier holds 5 views, Pro unlimited (same as scenarios).
+A view stores kind (all/expenses/income), a RELATIVE period, search text, category ids, merchants and the [paid-by](payment-method.md) filter. `custom` (a fixed month) is not captured: `period: null` means "leave the period alone". The phone has single-select categories, so it applies only the first one; desktop applies all. Free tier holds 5 views, Pro unlimited (same as scenarios).
 
 ## Invariants
 - Never store fixed dates — "this month" must stay this month next month.

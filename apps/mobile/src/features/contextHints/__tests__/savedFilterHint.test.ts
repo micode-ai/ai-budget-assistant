@@ -6,7 +6,7 @@ const food: ScreenFilterState = {
   dateRange: 'month',
   searchQuery: '',
   categoryIds: ['food'],
-  merchants: [],
+  merchants: [], payment: null,
 };
 
 const view = (over: Partial<SavedView> = {}): SavedView => ({
@@ -31,7 +31,7 @@ describe('savedFilterHint', () => {
   });
 
   it('silent for an empty filter, an existing matching view, or a free user at the limit', () => {
-    const empty: ScreenFilterState = { kind: 'all', dateRange: 'all', searchQuery: '', categoryIds: [], merchants: [] };
+    const empty: ScreenFilterState = { kind: 'all', dateRange: 'all', searchQuery: '', categoryIds: [], merchants: [], payment: null };
     expect(
       savedFilterHint({ current: empty, previousVisit: captureView(empty), changedThisVisit: true, views: [], isPro: true }),
     ).toBeNull();
@@ -57,7 +57,7 @@ describe('savedFilterHint', () => {
   });
 
   it('a tab or period alone is not a filter worth saving (the phone tab is always a kind)', () => {
-    const tabOnly: ScreenFilterState = { kind: 'income', dateRange: 'week', searchQuery: '', categoryIds: [], merchants: [] };
+    const tabOnly: ScreenFilterState = { kind: 'income', dateRange: 'week', searchQuery: '', categoryIds: [], merchants: [], payment: null };
     expect(
       savedFilterHint({ current: tabOnly, previousVisit: captureView(tabOnly), changedThisVisit: true, views: [], isPro: true }),
     ).toBeNull();

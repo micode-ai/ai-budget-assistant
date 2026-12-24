@@ -27,6 +27,8 @@ import { usePets } from '@/features/pets/usePets';
 import { useChildrenMonthTotals } from '@/features/children/useChildCosts';
 import { TopItemsCard } from './TopItemsCard';
 import { InsightsCluster } from './InsightsCluster';
+import { PaymentBreakdownCard } from '../PaymentBreakdownCard';
+import { openPaymentList } from '@/features/analytics/openPaymentList';
 import { DiscoveryRow } from './DiscoveryRow';
 
 /**
@@ -251,6 +253,12 @@ export function AnalyticsDesktop() {
                 childCurrency={childTotals.currency}
             vehicles={vehicles}
                 pets={pets}
+              />
+
+              <PaymentBreakdownCard
+                buckets={summary.paymentBreakdown}
+                currency={currency}
+                onSelect={selectedCurrency ? undefined : (key) => openPaymentList(key, dateRange)}
               />
 
               <HabitCostCard habits={habits} currency={currency} />

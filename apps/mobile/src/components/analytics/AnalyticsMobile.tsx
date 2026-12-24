@@ -13,6 +13,7 @@ import {
 } from '@/components/analytics';
 import { useAnalyticsScreenData } from '@/features/analytics/useAnalyticsScreenData';
 import { useSavingsDetail } from '@/hooks/useSavingsDetail';
+import { openPaymentList } from '@/features/analytics/openPaymentList';
 import { useChildrenMonthTotals } from '@/features/children/useChildCosts';
 import { ChildrenAnalyticsCard } from '@/components/children/ChildrenAnalyticsCard';
 import { VehiclesAnalyticsCard } from '@/components/vehicles/VehiclesAnalyticsCard';
@@ -163,6 +164,8 @@ export function AnalyticsMobile() {
           selectedRange={selectedRange}
           currency={currency}
           onOpenSavings={handleOpenSavings}
+          // The list has no currency filter, so a single-currency view cannot drill through.
+          onSelectPayment={selectedCurrency ? undefined : (key) => openPaymentList(key, dateRange)}
         />
         {itemBreakdown.length > 0 && <TopReceiptItems itemBreakdown={itemBreakdown} currency={currency} />}
 

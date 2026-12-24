@@ -650,6 +650,8 @@ Wähle unter dem Betrag in der Zeile **Bezahlt mit** **Bar**, **Karte**, **Über
 
 **Wird für dich ausgefüllt.** Ein gescannter Kassenbon füllt **Bezahlt mit** aus dem, was er druckt (bar, Karte, BLIK), und wenn der Terminalbeleg eine maskierte Kartennummer zeigt, auch die Karte (z. B. •1234); prüfe es vor dem Speichern. Ein Kontoauszugsimport und automatisch erfasste Bankbenachrichtigungen markieren Kartenzahlungen als **Karte**, Überweisungen, Lastschriften und BLIK als **Überweisung**. Bargeldabhebungen und alles Unklare bleiben leer, und eine selbst gewählte Zahlungsart wird nie ersetzt.
 
+**Nach Zahlungsart suchen.** Sobald etwas markiert ist, hat die Transaktionsliste einen Filter **Bezahlt mit**: eine Zahlungsart, eine einzelne Karte (erkannt an den letzten vier Ziffern) oder ohne Angabe. Er zeigt auch, wie viele Ausgaben desselben Zeitraums keine Zahlungsart haben, denn sie fehlen in der Summe. In der Analyse öffnet ein Tipp auf eine Zeile unter **Nach Zahlungsart** diese Liste (nicht, solange eine einzelne Währung gewählt ist). Du kannst auch den KI-Chat fragen, zum Beispiel „Wie viel habe ich im November bar bezahlt?“.
+
 Ist eine Transaktion nicht in Ihrer Hauptwährung, zeigt eine kleine graue Zeile unter dem Betrag den ungefähren Wert in Ihrer Hauptwährung (z. B. \`≈ 54,10 PLN\`) zum heutigen Kurs. Ist der Kurs unbekannt, wird sie ausgeblendet; im Privatsphäre-Modus ist sie maskiert.
 
 **Transaktion teilen.** Tippe bei einer Ausgabe auf das Teilen-Symbol, um einen kurzen Text mit Händler, Datum, Betrag und Belegpositionen zu senden. Kategorie und Notiz bleiben verborgen, bis du sie einschaltest; Kontoname und Salden werden nie mitgesendet. Nicht für Ende-zu-Ende-verschlüsselte Ausgaben verfügbar.

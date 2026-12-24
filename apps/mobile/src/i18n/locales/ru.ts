@@ -322,6 +322,8 @@ export default {
   },
 
   paymentMethod: {
+    filterAll: 'Все способы оплаты',
+    filterUntagged: 'Без указанного способа оплаты: {{count}}',
     label: 'Способ оплаты',
     cash: 'Наличные',
     card: 'Карта',

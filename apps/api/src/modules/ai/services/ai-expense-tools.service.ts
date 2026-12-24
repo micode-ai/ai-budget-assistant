@@ -8,6 +8,7 @@ import { CategoriesService } from '../../categories/categories.service';
 import { AnalyticsService } from '../../analytics/analytics.service';
 import { ExchangeRateService } from '../../currency-exchange/exchange-rate.service';
 import { attributeToCategories } from '../../../common/utils/category-attribution';
+import { paymentCardKey } from '../../../common/utils/payment-method-text';
 import { buildSearchUnits } from '../utils/semantic-filter';
 import { summariseDeposits } from '../utils/deposit-summary';
 import { summariseDiscounts } from '../utils/discount-summary';
@@ -188,11 +189,14 @@ export class AiExpenseToolsService {
     // names neither defaults to the current month. An explicit date from the
     // model is always respected.
     const hasKeyword = !!data.descriptionKeyword;
+    // "Paid by" filter. Naming a card implies the card method.
+    const cardKey = paymentCardKey(data.paymentCard ? String(data.paymentCard) : null);
+    const paymentMethod = cardKey ? 'card' : data.paymentMethod ? String(data.paymentMethod) : null;
     const todayIso = new Date().toISOString().slice(0, 10);
     const endDate = data.endDate ? String(data.endDate) : todayIso;
     const startDate = data.startDate
       ? String(data.startDate)
-      : hasKeyword || categoryFilterId
+      : hasKeyword || categoryFilterId || paymentMethod
         ? ALL_TIME_START
         : `${todayIso.slice(0, 7)}-01`;
     const filters: ExpenseFiltersDto = {
@@ -208,7 +212,7 @@ export class AiExpenseToolsService {
     const result = await this.expensesService.findAll(accountId, filters);
     const expenses = Array.isArray(result.data) ? [...result.data] : [];
     const pagination = result.pagination;
-    if (categoryFilterId) {
+    if (categoryFilterId || paymentMethod) {
       const totalPages = pagination?.totalPages ?? 1;
       const lastPage = Math.min(totalPages, CATEGORY_SCAN_PAGES);
       for (let page = 2; page <= lastPage; page++) {
@@ -218,7 +222,7 @@ export class AiExpenseToolsService {
       }
       if (totalPages > CATEGORY_SCAN_PAGES) {
         this.logger.warn(
-          `[chat] get_expenses category filter: scan cap ${CATEGORY_SCAN_PAGES * PAGE_SIZE} reached before filtering, older matches may be missing`,
+          `[chat] get_expenses in-memory filter: scan cap ${CATEGORY_SCAN_PAGES * PAGE_SIZE} reached before filtering, older matches may be missing`,
         );
       }
     }
@@ -228,7 +232,7 @@ export class AiExpenseToolsService {
     // One row per expense that answers the question, carrying the categories it
     // counts toward. A category-filtered row reports only its matching share:
     // answering "233.98 spent on deposits" is worse than answering nothing.
-    const rows = expenses
+    let rows = expenses
       .map((e) => {
         const attribution = attributeToCategories(e);
         if (!categoryFilterId) {
@@ -244,6 +248,19 @@ export class AiExpenseToolsService {
         };
       })
       .filter((row): row is NonNullable<typeof row> => row !== null);
+
+    // "Paid in cash" is a statement about money that left: planned rows and split receivables
+    // never did. Untagged rows are counted so the answer can say how much it cannot speak for.
+    let untaggedCount = 0;
+    if (paymentMethod) {
+      const spent = rows.filter(({ e }) => !e.isPlanned && !e.isSplitReceivable);
+      untaggedCount = spent.filter(({ e }) => !e.paymentMethod).length;
+      rows = spent.filter(({ e }) =>
+        paymentMethod === 'unspecified'
+          ? !e.paymentMethod
+          : e.paymentMethod === paymentMethod && (!cardKey || paymentCardKey(e.paymentCard) === cardKey),
+      );
+    }
 
     const rawList = rows.map(({ e, amount, categoryName }) => ({
       id: e.id,
@@ -325,7 +342,7 @@ export class AiExpenseToolsService {
 
     // A category filter is applied in memory, so the query's own total counts
     // the whole period and cannot be reported as the answer's size.
-    const actualCount = categoryFilterId ? rows.length : (pagination?.total ?? rows.length);
+    const actualCount = categoryFilterId || paymentMethod ? rows.length : (pagination?.total ?? rows.length);
 
     return {
       actionType: 'get_expenses',
@@ -345,6 +362,9 @@ export class AiExpenseToolsService {
         categoryTotals,
         totalsByCurrency,
         count: actualCount,
+        ...(paymentMethod
+          ? { paymentMethod, ...(cardKey ? { paymentCard: String(data.paymentCard) } : {}), untaggedCount }
+          : {}),
         startDate,
         endDate,
         ...(fxConverted ? { baseCurrency, fxConverted: true, fxApproximate: true } : {}),

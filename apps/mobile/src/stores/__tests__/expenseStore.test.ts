@@ -586,3 +586,46 @@ describe('expenseStore — getFilteredExpenses "recurringOnly" filter (ABA-946)'
     expect(ids()).toEqual(['a']);
   });
 });
+
+describe('expenseStore — getFilteredExpenses payment filter and Analytics day window', () => {
+  const row = (id: string, day: number, extra: Partial<Expense> = {}): Expense =>
+    ({
+      id,
+      amount: 10,
+      categoryId: null,
+      date: new Date(2026, 8, day, 12),
+      isDeleted: false,
+      merchant: null,
+      description: null,
+      notes: null,
+      ...extra,
+    }) as unknown as Expense;
+  const base = { dateRange: 'all', categoryId: null, merchants: [], searchQuery: '' };
+  const ids = (opts?: { ignorePayment?: boolean }) =>
+    useExpenseStore.getState().getFilteredExpenses(opts).map((e) => e.id).sort();
+
+  beforeEach(() => {
+    useExpenseStore.setState({
+      expenses: [
+        row('cash', 10, { paymentMethod: 'cash' }),
+        row('untagged', 11),
+        row('planned', 12, { paymentMethod: 'cash', isPlanned: true }),
+        row('late', 30, { paymentMethod: 'cash' }),
+      ],
+      filters: base,
+    } as any);
+  });
+
+  it('keeps only paid rows of the method, and can be skipped for the untagged count', () => {
+    useExpenseStore.getState().setFilters({ payment: 'cash' });
+    expect(ids()).toEqual(['cash', 'late']);
+    expect(ids({ ignorePayment: true })).toEqual(['cash', 'late', 'planned', 'untagged']);
+  });
+
+  it('limits to the day window, inclusive, until a period is chosen', () => {
+    useExpenseStore.getState().setFilters({ dateRange: 'all', dayRange: { from: '2026-09-10', to: '2026-09-11' } });
+    expect(ids()).toEqual(['cash', 'untagged']);
+    useExpenseStore.getState().setFilters({ dateRange: 'all' });
+    expect(useExpenseStore.getState().filters.dayRange).toBeUndefined();
+  });
+});

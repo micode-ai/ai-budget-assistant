@@ -650,6 +650,8 @@ Under the amount, pick **Cash**, **Card**, **Transfer** or **Other** in the **Pa
 
 **Filled in for you.** A scanned receipt fills **Paid by** from what it prints (cash, card, BLIK) and, when the terminal slip shows a masked card number, the card (for example •1234); check it before saving. A bank-statement import and an auto-captured bank notification tag card payments as **Card** and transfers and BLIK as **Transfer**. Cash withdrawals and anything unclear stay blank, and a method you picked yourself is never replaced.
 
+**Find what you paid one way.** Once something is tagged, the transaction list has a **Paid by** filter: a method, one card (recognised by its last four digits) or **Not specified**. It also says how many expenses of the same period have no method, because they are not in the total. In Analytics, tap a row of **By payment method** to open that list (not while a single currency is selected). You can also ask the AI chat, for example "how much did I pay in cash in November?".
+
 If a transaction is in a currency other than your main one, a small grey line under the amount shows roughly what it is in your main currency (for example \`≈ 54.10 PLN\`), at today's exchange rate. It is hidden when the rate is unknown, and masked in privacy mode.
 
 **Share a transaction.** On an expense, tap the share icon to send a short text with the merchant, date, amount and receipt items. Category and note stay hidden unless you switch them on; the account name and balances are never included. Not available for end-to-end encrypted expenses.

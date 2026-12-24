@@ -29,6 +29,10 @@ amount. Both category tools read `attributeToCategories`, so they cannot drift a
 the chat answered "nothing" for a category that existed only as a split (deposits, alcohol,
 household) while the Analytics tab showed a number. Budgets use the same rule (ABA-529).
 
+**Paid-by questions** (`paymentMethod`, `paymentCard`) filter in memory over the same paged scan as a
+category, drop planned and split-receivable rows, and report `untaggedCount`
+([payment-method](payment-method.md)).
+
 **Product search works on line items (ABA-343).** The tool flattens each receipt into searchable
 units — one per line item (`amount = totalPrice`), else one per expense — FX-converted and capped at
 `SEARCH_UNIT_LIMIT` (1 500). A cheap model picks matching units, unioned with a deterministic

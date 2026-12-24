@@ -6,6 +6,7 @@ import {
   type SavedViewSnapshot,
   type ScreenFilterState,
 } from '../expenses/savedViews';
+import { parsePaymentFilter } from '../expenses/paymentFilter';
 import { SAVED_VIEW_FREE_LIMIT } from '../../stores/savedViewStore';
 import type { HintCandidate } from './hintTypes';
 
@@ -34,6 +35,8 @@ export function snapshotSubject(s: SavedViewSnapshot): string {
     query: s.query.trim().toLowerCase(),
     categoryIds: [...s.categoryIds].sort(),
     merchants: [...s.merchants].sort(),
+    // Absent when unset, so a filter remembered before this field existed still matches.
+    ...(s.payment ? { payment: s.payment } : {}),
   });
 }
 
@@ -43,7 +46,7 @@ export function snapshotSubject(s: SavedViewSnapshot): string {
  * its tab), so a tab or a period chip never makes a "filter applied again".
  */
 export function isSaveableFilter(s: SavedViewSnapshot): boolean {
-  return !isEmptyView(s) && (s.query !== '' || s.categoryIds.length > 0 || s.merchants.length > 0);
+  return !isEmptyView(s) && (s.query !== '' || s.categoryIds.length > 0 || s.merchants.length > 0 || !!s.payment);
 }
 
 export function savedFilterHint(i: {
@@ -99,6 +102,7 @@ export function parseLastFilter(raw: string | undefined): SavedViewSnapshot | nu
       query: typeof v.query === 'string' ? v.query : '',
       categoryIds: strings(v.categoryIds),
       merchants: strings(v.merchants),
+      payment: parsePaymentFilter(v.payment),
     };
   } catch {
     return null;

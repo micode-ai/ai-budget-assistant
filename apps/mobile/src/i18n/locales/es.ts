@@ -320,6 +320,8 @@ export default {
   },
 
   paymentMethod: {
+    filterAll: 'Todos los métodos de pago',
+    filterUntagged: 'Sin método de pago registrado: {{count}}',
     label: 'Pagado con',
     cash: 'Efectivo',
     card: 'Tarjeta',

@@ -320,6 +320,8 @@ export default {
   },
 
   paymentMethod: {
+    filterAll: 'Tous les moyens de paiement',
+    filterUntagged: 'Sans moyen de paiement renseigné : {{count}}',
     label: 'Payé par',
     cash: 'Espèces',
     card: 'Carte',

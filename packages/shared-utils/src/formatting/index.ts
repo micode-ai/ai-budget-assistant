@@ -396,5 +396,5 @@ export * from './card-cycle';
 export * from './country-currency';
 
 // Payment method from free text (twin of the API's common/utils/payment-method-text.ts)
-export { inferPaymentMethodFromText, normalizePaymentMethod, cardLabelFromText } from './payment-method-text';
+export { inferPaymentMethodFromText, normalizePaymentMethod, cardLabelFromText, paymentCardKey } from './payment-method-text';
 export type { PaymentMethodGuess, InferredPaymentMethod } from './payment-method-text';

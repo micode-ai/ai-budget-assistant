@@ -42,6 +42,7 @@ export const useExpenseStore = create<ExpenseState>()(
       set((state) => {
         const next = { ...state.filters, ...filters };
         if ('dateRange' in filters && !('statementRange' in filters)) delete next.statementRange;
+        if ('dateRange' in filters && !('dayRange' in filters)) delete next.dayRange;
         return { filters: next };
       }),
 

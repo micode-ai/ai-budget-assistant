@@ -650,6 +650,8 @@ Pod kwotą wybierz **Gotówka**, **Karta**, **Przelew** lub **Inne** w wierszu *
 
 **Uzupełnia się samo.** Zeskanowany paragon wypełnia **Zapłacono** tym, co na nim wydrukowano (gotówka, karta, BLIK), a gdy wydruk z terminala pokazuje zamaskowany numer karty — także kartę (np. •1234); sprawdź przed zapisaniem. Import wyciągu i automatycznie przechwycone powiadomienia banku oznaczają płatności kartą jako **Karta**, a przelewy i BLIK jako **Przelew**. Wypłaty z bankomatu i wszystko niejasne zostają puste, a sposobu wybranego przez Ciebie nic nie nadpisuje.
 
+**Wyszukiwanie po sposobie płatności.** Gdy choć jeden wydatek jest oznaczony, lista transakcji ma filtr **Zapłacono**: sposób płatności, konkretna karta (rozpoznawana po czterech ostatnich cyfrach) lub brak informacji. Filtr pokazuje też, ile wydatków z tego samego okresu nie ma sposobu płatności, bo nie wchodzą do sumy. W Analizie dotknij wiersza **Wg sposobu płatności**, aby otworzyć tę listę (nie, gdy wybrana jest jedna waluta). Możesz też zapytać czat AI, na przykład „ile zapłaciłem gotówką w listopadzie?”.
+
 Jeśli transakcja jest w innej walucie niż Twoja główna, mała szara linia pod kwotą pokazuje w przybliżeniu jej wartość w walucie głównej (np. \`≈ 54,10 PLN\`) po dzisiejszym kursie. Gdy kurs jest nieznany, linia jest ukryta, a w trybie prywatności zamaskowana.
 
 **Udostępnianie transakcji.** Na wydatku dotknij ikony udostępniania, aby wysłać krótki tekst z miejscem, datą, kwotą i pozycjami paragonu. Kategoria i notatka są ukryte, dopóki ich nie włączysz; nazwa konta i salda nigdy nie są dołączane. Niedostępne dla wydatków szyfrowanych end-to-end.

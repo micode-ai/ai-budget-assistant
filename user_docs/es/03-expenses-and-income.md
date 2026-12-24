@@ -271,6 +271,8 @@ Bajo el importe, elige **Efectivo**, **Tarjeta**, **Transferencia** u **Otro** e
 
 **Se rellena solo.** Un ticket escaneado rellena el método de pago con lo que imprime (efectivo, tarjeta, BLIK) y, si el comprobante del terminal muestra un número de tarjeta enmascarado, también la tarjeta (por ejemplo •1234); revísalo antes de guardar. La importación de extractos y las notificaciones bancarias capturadas marcan los pagos con tarjeta como **Tarjeta** y las transferencias y BLIK como **Transferencia**. Las retiradas de efectivo y lo que no esté claro quedan en blanco, y nunca se reemplaza un método que elegiste tú.
 
+**Buscar por forma de pago.** En cuanto haya algo etiquetado, la lista de transacciones tiene el filtro **Pagado con**: un método, una tarjeta concreta (se reconoce por sus últimas cuatro cifras) o sin especificar. También indica cuántos gastos del mismo periodo no tienen método, porque no entran en el total. En Análisis, toca una fila de **Por método de pago** para abrir esa lista (no mientras haya una sola moneda seleccionada). También puedes preguntar al chat de IA, por ejemplo «¿cuánto pagué en efectivo en noviembre?».
+
 Si una transacción está en una moneda distinta de la principal, una línea gris bajo el importe muestra aproximadamente su valor en tu moneda principal (por ejemplo `≈ 54,10 PLN`) al tipo de cambio de hoy. Se oculta si no se conoce el tipo y se enmascara en el modo privacidad.
 
 **Compartir una transacción.** En un gasto, toca el icono de compartir para enviar un texto breve con el comercio, la fecha, el importe y los artículos del recibo. La categoría y la nota quedan ocultas salvo que las actives; el nombre de la cuenta y los saldos nunca se incluyen. No disponible para gastos con cifrado de extremo a extremo.

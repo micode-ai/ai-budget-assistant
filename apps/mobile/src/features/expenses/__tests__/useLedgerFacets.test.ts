@@ -98,7 +98,7 @@ describe('useLedgerFacets', () => {
     expect(ids(hook.current)).toEqual(['e1', 'e2', 'e3', 'i1']);
   });
 
-  it.each(['uncheckedOnly', 'recurringOnly', 'statementRange'])('drops incomes while %s is on', (flag) => {
+  it.each(['uncheckedOnly', 'recurringOnly', 'statementRange', 'payment', 'dayRange'])('drops incomes while %s is on', (flag) => {
     mockStoreFilters = { [flag]: true };
     expect(ids(render().current)).toEqual(['e1', 'e2', 'e3']);
   });
@@ -112,7 +112,7 @@ describe('useLedgerFacets', () => {
     expect(hook.current.active.categoryId).toEqual([]);
     expect(inputs.setExpenseFilters).toHaveBeenCalledWith({ dateRange: 'all' });
     expect(inputs.setIncomeFilters).toHaveBeenCalledWith({ dateRange: 'all' });
-    expect(mockSetStoreFilters).toHaveBeenCalledWith({ uncheckedOnly: false, recurringOnly: false });
+    expect(mockSetStoreFilters).toHaveBeenCalledWith({ uncheckedOnly: false, recurringOnly: false, payment: null });
   });
 
   it('writes search and a custom period to both stores', () => {

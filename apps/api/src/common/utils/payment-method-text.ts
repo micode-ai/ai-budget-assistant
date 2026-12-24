@@ -106,3 +106,14 @@ export function normalizePaymentMethod(raw: string | null | undefined): Inferred
   if (v === 'cash' || v === 'card' || v === 'transfer' || v === 'other') return v;
   return inferPaymentMethodFromText(raw).method;
 }
+
+/**
+ * What identifies one card across differently written labels ("Visa 1234", "**** 1234"): the last
+ * four-digit group, else the label itself. Null for an empty label.
+ */
+export function paymentCardKey(label: string | null | undefined): string | null {
+  const t = (label ?? '').trim().toLowerCase();
+  if (!t) return null;
+  const groups = t.match(/\d{4}/g);
+  return groups ? groups[groups.length - 1] : t;
+}

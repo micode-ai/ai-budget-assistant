@@ -5,6 +5,8 @@ import { formatCurrency } from '@budget/shared-utils';
 import type { SavingsKind } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
+import { PaymentBreakdownCard } from './PaymentBreakdownCard';
+import type { PaymentBucketKey } from '@/features/expenses/paymentMethod';
 import type { AnalyticsSummary, SpendingAnomalyItem, BudgetPredictionItem, TimeRange } from '@/features/analytics/useAnalytics';
 
 interface Props {
@@ -23,9 +25,10 @@ interface Props {
    * these two rows).
    */
   onOpenSavings?: (kind: SavingsKind) => void;
+  onSelectPayment?: (key: PaymentBucketKey) => void;
 }
 
-export function QuickInsights({ summary, anomalies, predictions, selectedRange, currency, onOpenSavings }: Props) {
+export function QuickInsights({ summary, anomalies, predictions, selectedRange, currency, onOpenSavings, onSelectPayment }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
@@ -102,22 +105,7 @@ export function QuickInsights({ summary, anomalies, predictions, selectedRange, 
           />
         )}
 
-        {summary.paymentBreakdown.some((b) => b.key !== 'unspecified') && (
-          <SavingsCard
-            icon="card-outline"
-            iconColor={theme.colors.info}
-            title={t('paymentMethod.analyticsTitle')}
-            text={summary.paymentBreakdown
-              .map((b) =>
-                t('paymentMethod.analyticsLine', {
-                  method: t(`paymentMethod.${b.key}`),
-                  amount: formatCurrency(b.total, currency),
-                  count: b.count,
-                }),
-              )
-              .join('\n')}
-          />
-        )}
+        <PaymentBreakdownCard buckets={summary.paymentBreakdown} currency={currency} onSelect={onSelectPayment} />
 
         {summary.totalTipsPaid > 0 && (
           <SavingsCard

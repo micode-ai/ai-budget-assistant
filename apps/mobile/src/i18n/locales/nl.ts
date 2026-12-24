@@ -320,6 +320,8 @@ export default {
   },
 
   paymentMethod: {
+    filterAll: 'Alle betaalmethoden',
+    filterUntagged: 'Zonder betaalmethode: {{count}}',
     label: 'Betaald met',
     cash: 'Contant',
     card: 'Kaart',

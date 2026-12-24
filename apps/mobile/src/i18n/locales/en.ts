@@ -320,6 +320,8 @@ export default {
   },
 
   paymentMethod: {
+    filterAll: 'All payment methods',
+    filterUntagged: 'No payment method recorded: {{count}}',
     label: 'Paid by',
     cash: 'Cash',
     card: 'Card',

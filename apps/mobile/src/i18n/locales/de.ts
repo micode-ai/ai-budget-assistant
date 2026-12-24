@@ -320,6 +320,8 @@ export default {
   },
 
   paymentMethod: {
+    filterAll: 'Alle Zahlungsarten',
+    filterUntagged: 'Ohne Angabe der Zahlungsart: {{count}}',
     label: 'Bezahlt mit',
     cash: 'Bar',
     card: 'Karte',

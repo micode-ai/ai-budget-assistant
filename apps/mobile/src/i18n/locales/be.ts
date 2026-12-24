@@ -320,6 +320,8 @@ export default {
   },
 
   paymentMethod: {
+    filterAll: 'Усе спосабы аплаты',
+    filterUntagged: 'Без пазначанага спосабу аплаты: {{count}}',
     label: 'Спосаб аплаты',
     cash: 'Наяўныя',
     card: 'Картка',

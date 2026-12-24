@@ -4,6 +4,7 @@
 import { getStartOfMonth, getEndOfMonth, getStartOfWeek, getEndOfWeek } from '@budget/shared-utils';
 import { localDayKey } from '@/features/analytics/localDayKey';
 import { isWithinStatement } from '@/features/import/statementCheck';
+import { matchesPaymentFilter } from '@/features/expenses/paymentFilter';
 import { compareTransactionsNewestFirst } from '@/features/expenses/transactionOrder';
 import { getDistinctMerchants as computeDistinctMerchants, getMerchantCounts as computeMerchantCounts } from '@/utils/merchant';
 import { categoryLabel } from '@/utils/entityLabel';
@@ -35,6 +36,12 @@ export function createExpenseSelectors(get: ExpenseGet): Actions {
             range,
           ),
         );
+      } else if (filters.dayRange) {
+        const { from, to } = filters.dayRange;
+        filtered = filtered.filter((e) => {
+          const day = localDayKey(e.date);
+          return day >= from && day <= to;
+        });
       } else if (filters.dateRange === 'custom' && filters.customMonth != null && filters.customYear != null) {
         const startDate = new Date(filters.customYear, filters.customMonth, 1);
         const endDate = new Date(filters.customYear, filters.customMonth + 1, 0, 23, 59, 59, 999);
@@ -93,6 +100,11 @@ export function createExpenseSelectors(get: ExpenseGet): Actions {
 
       if (filters.recurringOnly) {
         filtered = filtered.filter((e) => !!e.isRecurring);
+      }
+
+      if (filters.payment && !opts?.ignorePayment) {
+        const payment = filters.payment;
+        filtered = filtered.filter((e) => matchesPaymentFilter(e, payment));
       }
 
       if (filters.searchQuery) {

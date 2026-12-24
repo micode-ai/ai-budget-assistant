@@ -650,6 +650,8 @@ Por baixo do valor, escolha **Dinheiro**, **Cartão**, **Transferência** ou **O
 
 **Preenchido por si.** Um talão digitalizado preenche o método de pagamento com o que imprime (numerário, cartão, BLIK) e, quando o talão do terminal mostra um número de cartão mascarado, também o cartão (por exemplo •1234); confirme antes de guardar. A importação de extratos e as notificações bancárias capturadas marcam os pagamentos com cartão como **Cartão** e as transferências e BLIK como **Transferência**. Levantamentos e tudo o que não for claro ficam em branco, e um método escolhido por si nunca é substituído.
 
+**Encontrar por forma de pagamento.** Assim que houver algo identificado, a lista de transações tem o filtro **Pago com**: um método, um cartão específico (reconhecido pelos últimos quatro algarismos) ou não especificado. Indica também quantas despesas do mesmo período não têm método, porque não entram no total. Na Análise, toque numa linha de **Por método de pagamento** para abrir essa lista (não enquanto estiver selecionada uma única moeda). Também pode perguntar ao chat de IA, por exemplo «quanto paguei em dinheiro em novembro?».
+
 Se uma transação estiver numa moeda diferente da principal, uma pequena linha cinzenta sob o montante mostra aproximadamente o valor na sua moeda principal (por exemplo \`≈ 54,10 PLN\`) à taxa de hoje. Fica oculta se a taxa for desconhecida e mascarada no modo de privacidade.
 
 **Partilhar uma transação.** Numa despesa, toque no ícone de partilha para enviar um texto curto com o comerciante, a data, o valor e os artigos do talão. A categoria e a nota ficam ocultas a menos que as ative; o nome da conta e os saldos nunca são incluídos. Indisponível para despesas com cifragem ponta a ponta.

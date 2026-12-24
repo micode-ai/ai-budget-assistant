@@ -27,9 +27,19 @@ Four capture paths prefill the method; none of them ever overwrites one the user
 
 The rules are `inferPaymentMethodFromText`, a deliberately duplicated pair — `apps/api/src/common/utils/payment-method-text.ts` canonical, `packages/shared-utils/src/formatting/payment-method-text.ts` mirror for the app — byte-identical below the header, pinned by `paymentMethodTextParity.test.ts`. Change both. Decisions: an ATM / cash withdrawal is never tagged; BLIK, direct debit (Lastschrift, polecenie zapłaty) and transfers are `transfer`; matching uses Unicode-aware word edges because JS `\b` is ASCII-only and misses `kartą`, `gotówka` and every Cyrillic word.
 
+## Filtering and asking ([ABA-1031](https://github.com/micode-ai/ai-budget-assistant/issues/1074))
+
+- **List filter**: `ExpenseFilters.payment` in the expense store, so phone and desktop read one value; `apps/mobile/src/components/expenses/PaymentFilterBar.tsx` draws it on both, and draws nothing until a row is tagged. The pure rules are `apps/mobile/src/features/expenses/paymentFilter.ts`.
+- **Cards** are identified by `paymentCardKey` (last four-digit group of the label, else the label) — in the `payment-method-text` pair, so the chat and the list agree.
+- **Analytics drill-through**: `apps/mobile/src/components/analytics/PaymentBreakdownCard.tsx` (phone and desktop) → `openPaymentList`, which clears every other filter and sets `ExpenseFilters.dayRange` to the exact Analytics window (a month there can be a financial month). Off while a single currency is selected, because the list has no currency filter.
+- **Chat**: `get_expenses` takes `paymentMethod` / `paymentCard`; with either, a dateless call searches the whole history and the result carries `untaggedCount`.
+
 ## Invariants
 
-- NULL means "not recorded", never "cash"; the breakdown keeps untagged rows as an `unspecified` bucket so the parts sum to `totalSpent`.
+- NULL means "not recorded", never "cash"; the breakdown keeps untagged rows as an `unspecified` bucket, so the parts sum to the period's spend without planned rows.
+- A planned row is in no method's figure: the breakdown, the list filter and the chat all drop it.
+- A method-filtered total is shown with the number of untagged expenses (list bar, chat `untaggedCount`) — the tag is optional, and the total alone reads as complete.
+- `dayRange` is cleared by choosing any period (`setFilters`), and incomes are dropped from the desktop merged list while it or `payment` is on.
 - `paymentCard` is kept only with `paymentMethod = 'card'` (`applyPaymentMethod`).
 - Both fields must be written at all three `ExpensesService` write sites and be in `findAll`'s `select` (same trap as `depositAmount`).
 - A plain string column, not a Postgres enum, so a new method is a code change, not a migration. The API keeps its own `@IsIn` list (the API does not import shared-utils at runtime).
@@ -38,9 +48,9 @@ The rules are `inferPaymentMethodFromText`, a deliberately duplicated pair — `
 
 ## Known gaps
 
-Editing the method after creation, default to last used, matching a detected masked card to a label the user already uses for the same last four digits, ING PL / Millennium / Pekao / Monefy imports (no type column to read), a list filter chip, a chat tool ("how much by card in November?"), per-card cycle spend
-and the public API field are not done.
+Editing the method after creation, default to last used, matching a detected masked card to a label the user already uses for the same last four digits, ING PL / Millennium / Pekao / Monefy imports (no type column to read), per-card cycle spend
+and the public API field are not done. The list has no currency filter, so a single-currency Analytics view cannot drill through.
 
 ## History
 
-[ABA-959](https://github.com/micode-ai/ai-budget-assistant/issues/999) added the field (manual only). [ABA-962](https://github.com/micode-ai/ai-budget-assistant/issues/1002) prefills it from receipts, statement imports and bank pushes.
+[ABA-959](https://github.com/micode-ai/ai-budget-assistant/issues/999) added the field (manual only). [ABA-962](https://github.com/micode-ai/ai-budget-assistant/issues/1002) prefills it from receipts, statement imports and bank pushes. [ABA-1031](https://github.com/micode-ai/ai-budget-assistant/issues/1074) made it filterable and askable.

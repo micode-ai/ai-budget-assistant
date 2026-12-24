@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { Expense } from '@budget/shared-types';
 import type { KindFacet, PeriodFacet } from '@/components/expenses/desktop/FacetRail';
 import { replaceMergedMerchants } from '@/features/contextHints/merchantHints';
 import { useExpenseStore } from '@/stores/expenseStore';
@@ -81,8 +82,15 @@ export function useLedgerFacets({
   // otherwise slip through unfiltered.
   const recurringOnlyActive = useExpenseStore((s) => !!s.filters.recurringOnly);
   const expenseOnlyFlag = useExpenseStore(
-    (s) => !!s.filters.uncheckedOnly || !!s.filters.recurringOnly || !!s.filters.statementRange
+    (s) =>
+      !!s.filters.uncheckedOnly ||
+      !!s.filters.recurringOnly ||
+      !!s.filters.statementRange ||
+      !!s.filters.payment ||
+      !!s.filters.dayRange
   );
+  const payment = useExpenseStore((s) => s.filters.payment ?? null);
+  const dayRange = useExpenseStore((s) => s.filters.dayRange);
   const rows: LedgerRow[] = useMemo(
     () => [
       ...expenses.map((expense) => ({ kind: 'expense' as const, expense })),
@@ -104,6 +112,19 @@ export function useLedgerFacets({
           matchesDynamicFacet(r, active.categoryId, 'categoryId') && matchesDynamicFacet(r, active.merchant, 'merchant')
       ),
     [kindNarrowedRows, active]
+  );
+
+  // The rail's category and merchant picks, for a count taken outside the visible rows.
+  const narrowExpenses = useCallback(
+    (list: Expense[]) =>
+      list.filter((expense) => {
+        const row = { kind: 'expense' as const, expense };
+        return (
+          matchesDynamicFacet(row, active.categoryId, 'categoryId') &&
+          matchesDynamicFacet(row, active.merchant, 'merchant')
+        );
+      }),
+    [active]
   );
 
   const visibleExpenses = useMemo(
@@ -156,7 +177,7 @@ export function useLedgerFacets({
     setActive(NO_FACETS);
     setKind('all');
     changePeriod('all');
-    useExpenseStore.getState().setFilters({ uncheckedOnly: false, recurringOnly: false });
+    useExpenseStore.getState().setFilters({ uncheckedOnly: false, recurringOnly: false, payment: null });
   };
 
   const replaceMerged = (sources: string[], target: string) =>
@@ -165,12 +186,25 @@ export function useLedgerFacets({
   // Saved views: the desktop snapshot is its multi-select facets + kind + period.
   const savedViewState: ScreenFilterState = {
     kind,
-    dateRange: period,
+    // An Analytics day window is a fixed period, which a view never stores.
+    dateRange: dayRange ? 'custom' : period,
     searchQuery,
     categoryIds: active.categoryId,
     merchants: active.merchant,
+    payment,
   };
+
+  // Arriving from an Analytics slice: this screen can stay mounted, so its own facets and search
+  // would keep narrowing the list under the slice's total.
+  useEffect(() => {
+    if (!dayRange) return;
+    setActive(NO_FACETS);
+    setKind('all');
+    setSearchQuery('');
+  }, [dayRange, setSearchQuery]);
+
   const applySavedView = (v: SavedView) => {
+    useExpenseStore.getState().setFilters({ payment: v.payment });
     setKind(v.kind);
     setActive({ categoryId: v.categoryIds, accountId: [], merchant: v.merchants });
     if (v.period) changePeriod(v.period);
@@ -185,13 +219,15 @@ export function useLedgerFacets({
     (kind !== 'all' ? 1 : 0) +
     (active.categoryId.length > 0 ? 1 : 0) +
     (active.merchant.length > 0 ? 1 : 0) +
-    (recurringOnlyActive ? 1 : 0);
+    (recurringOnlyActive ? 1 : 0) +
+    (payment ? 1 : 0);
 
   return {
     rows,
     kindNarrowedRows,
     visibleRows,
     visibleExpenses,
+    narrowExpenses,
     kind,
     setKind,
     active,

@@ -322,6 +322,8 @@ export default {
   },
 
   paymentMethod: {
+    filterAll: 'Wszystkie metody płatności',
+    filterUntagged: 'Bez podanej metody płatności: {{count}}',
     label: 'Zapłacono',
     cash: 'Gotówka',
     card: 'Karta',
