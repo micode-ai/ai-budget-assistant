@@ -14,7 +14,7 @@ it, and Analytics → Quick Insights shows spend per method once at least one ex
 - `apps/api/src/modules/expenses/expenses.service.ts` — three write sites + `findAll` select; DTO `@IsIn` list
 - `apps/mobile/src/features/expenses/paymentMethod.ts` — pure helpers; `components/expenses/create/PaymentMethodField.tsx`
 - `apps/mobile/src/components/expenses/detail/ExpenseAmountNotes.tsx` — the "Paid by" line under the amount, ONE component for the phone route and the desktop `ExpenseDialog` (ABA-964: it existed on the phone only, so a method the receipt scan filled was invisible on desktop web)
-- `apps/mobile/src/db/expenseRepository.ts`, `stores/expenseStore.ts`, `stores/expenseSync.ts`
+- `apps/mobile/src/db/expenseRepository.ts`, `stores/expenseCreateAction.ts`, `stores/expenseSync.ts`
 - `apps/mobile/src/features/analytics/useSummaryAnalytics.ts` — `paymentBreakdown`
 
 ## Filled in automatically ([ABA-962](https://github.com/micode-ai/ai-budget-assistant/issues/1002))

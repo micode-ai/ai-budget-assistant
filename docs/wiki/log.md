@@ -590,6 +590,7 @@ Newest last within each section.
 - 2026-12-24 · [ABA-1021](https://github.com/micode-ai/ai-budget-assistant/issues/1064) — the deploy now waits for lint, typecheck and unit tests; a clean Linux checkout failed on two things a developer machine hides (a key read from `.env`, Node 20's smaller heap) — [production-operations](features/production-operations.md).
 - 2026-12-24 · [ABA-1022](https://github.com/micode-ai/ai-budget-assistant/issues/1065) — a repeat push of an expense now updates `time`; the upsert's columns live in `buildExpenseColumns` and a spec compares the three write sites. Page: expenses-service.
 - 2026-12-24 · [ABA-1023](https://github.com/micode-ai/ai-budget-assistant/issues/1066) — instalment plans can be edited and a payment undone; a booked expense that was deleted is detected on read, and merge must repoint the payment. Page: installment-plans.
+- 2026-12-24 · [ABA-1024](https://github.com/micode-ai/ai-budget-assistant/issues/1067) — `expenseStore` actions live in `expense*Actions.ts` modules that take `set`/`get`; a split that moves only the sync lets the closure grow back. Pages: mobile-app, payment-method, tip-tracking.
 
 ## Queries
 

@@ -13,7 +13,7 @@ tip. The expense detail shows it and Analytics → Quick Insights shows a "Tips"
 - `apps/api/prisma/schema.prisma` (`tipAmount`), migration `20261210100000_add_expense_tip_amount`
 - `apps/api/src/modules/expenses/expenses.service.ts` — three write sites + `findAll` select
 - `apps/mobile/src/features/expenses/tip.ts` — pure helpers; `components/expenses/create/TipField.tsx`
-- `apps/mobile/src/db/expenseRepository.ts`, `stores/expenseStore.ts`, `stores/expenseSync.ts`
+- `apps/mobile/src/db/expenseRepository.ts`, `stores/expenseCreateAction.ts`, `stores/expenseSync.ts`
 - `apps/mobile/src/features/analytics/useSummaryAnalytics.ts` — `totalTipsPaid`
 
 ## Invariants
