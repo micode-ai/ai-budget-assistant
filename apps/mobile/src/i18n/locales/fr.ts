@@ -1475,6 +1475,10 @@ export default {
     undoImportConfirm: 'Cela supprimera {{count}} transactions de cet import. Vous pourrez réimporter le même fichier ensuite.',
     undoImportAction: 'Annuler l\'import',
     possibleMerge: 'Possible doublon',
+    skipReason: {
+      cardBillPayment: 'Paiement de carte, exclu',
+      savingsMovement: 'Mouvement d’épargne, exclu',
+    },
     mergeWithExisting: 'Fusionner avec l\'existant',
     importAsNew: 'Importer comme nouveau',
     checked: {

@@ -51,12 +51,17 @@ export class ImportBankDedupService {
   ): Promise<BankImportPreviewResponse> {
     const withRefs: ImportRow[] = parsedRows.map((r) => ({
       ...r,
-      merchant: normalizeMerchantPL(r.merchant),
+      // The Polish brand map matches substrings ("Bernardino" holds "Dino").
+      merchant: r.currencyCode === 'BRL' ? r.merchant : normalizeMerchantPL(r.merchant),
       externalRef: buildExternalRef(parser.id, r),
       alreadyImported: false,
     }));
 
-    const paired = disambiguateRepeatedRefs(pairFxRows(withRefs, parser.id));
+    // An OFX file holds separate accounts: opposite rows in two currencies are
+    // not an exchange, and pairing them would lose both.
+    const paired = disambiguateRepeatedRefs(
+      parser.id === 'ofx' ? withRefs : pairFxRows(withRefs, parser.id),
+    );
 
     const refs = paired.map((r) => r.externalRef);
     const [exExp, exInc, exFx] = await Promise.all([

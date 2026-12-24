@@ -1,8 +1,11 @@
 import type { ImportRow } from '@budget/shared-types';
 
-/** Every non-`alreadyImported` row checked — the initial/re-seeded default. */
+/**
+ * The initial/re-seeded default: every row checked, except those already imported and those the
+ * statement marks as not spend of their own (`skipReason`), which the user may tick by hand.
+ */
 export function seedSelected(rows: ImportRow[]): Set<number> {
-  return new Set(rows.filter((r) => !r.alreadyImported).map((r) => r.idx));
+  return new Set(rows.filter((r) => !r.alreadyImported && !r.skipReason).map((r) => r.idx));
 }
 
 /** Flip one row's checkbox; returns a new Set. */

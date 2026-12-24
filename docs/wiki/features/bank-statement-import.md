@@ -6,7 +6,7 @@
 ## What this is
 
 Importing transactions from bank exports — CSV and PDF statements from Polish banks, German banks
-and Revolut (`import-bank`), Wise CSVs (`import-wise`) — with preview, dedup, saved column mappings,
+Revolut, Ukrainian PrivatBank and Brazilian banks (`import-bank`), Wise CSVs (`import-wise`) — with preview, dedup, saved column mappings,
 rollback, and a request-a-bank path for banks not yet supported.
 
 ## Entry points
@@ -62,6 +62,12 @@ file packs name and purpose into one field with no separator, so it imports with
 The app lists these banks only when its language is German (`importEntriesFor`); auto-detect
 recognises them in any language.
 
+**Brazil ([ABA-1030](https://github.com/micode-ai/ai-budget-assistant/issues/1073)).** `nubank.parser.ts` reads the account CSV
+(`Data,Valor,Identificador,Descrição`, signed) and the card CSV (`date,title,amount`, purchases
+POSITIVE); `ofx.parser.ts` reads OFX 1.x/2.x for any bank, which is why Itaú and Inter have no parser
+of their own. Both were written from layouts described by public open-source importers — **no real
+export has been tested**. Shared Portuguese wording is in `brazil-common.ts`. The app lists both first for the `br` UI only.
+
 **Wise is its own module.** Rows classify as expense (Amount < 0), income (> 0) or `fx` — paired
 conversion rows sharing reference, date and opposite sign, emitted as a `CurrencyExchange`, not an
 `AccountTransfer`, since Wise FX is in-wallet. `Total fees` folds into the amount.
@@ -113,6 +119,23 @@ checks fail, `decodeCsvBuffer` decodes as 1251 only when the result has at least
 Cyrillic letters, else 1250 as before. A 1250 file's diacritics map to Cyrillic letters under 1251,
 but no Polish, Czech or German word has five diacritics in a row (`żółć` is four), so Central
 European files cannot cross the threshold. Do not lower it without re-checking that argument.
+
+**OFX is chosen by content (ABA-1030),** before mappings, the picked `bankId` and AI: the file has no
+header row, so none of them applies. It is left out of the bank picker for the same reason.
+
+**`skipReason` unticks, it never drops (ABA-1030).** A card bill payment or savings movement stays in
+the preview, because someone importing only the account statement has no other record of that spend.
+The server ignores the field at commit; the selection is the decision. Installed apps older than the
+feature tick such rows. Only a card statement's "payment received" line is dropped — it is never income.
+
+**The bill-payment rule must name a card (ABA-1030).** "Fatura" is also a phone or power bill.
+
+**A `date,title,amount` file is claimed as Nubank only when every negative sample line is a bill
+payment or refund (ABA-1030)** — claiming a signed generic file inverts every row. The sign is part of
+the dedup key, so a wrong sign also imports twice after the fix.
+
+**OFX rows are never FX-paired, and BRL rows skip the Polish merchant map (ABA-1030).** One OFX file
+can hold separate accounts in two currencies; the map matches substrings ("Bernardino" holds "Dino").
 
 **Pending rows are never imported from a German bank (ABA-843).** Sparkasse `Umsatz vorgemerkt`,
 DKB `Vorgemerkt` and comdirect `offen` rows are skipped. The booked row that replaces a pending one
@@ -279,6 +302,8 @@ Invariants: the sum uses the RAW parsed rows (before FX pairing and dedup), so d
 ## Known gaps
 
 - ING, Millennium and Pekao are unvalidated against real exports.
+- Nubank CSV and OFX are unvalidated against real exports; no Brazilian category hints. An inverted
+  card OFX with fewer than three rows and no payment line is read backwards.
 - The desktop report's sticky action bar, and `Space` toggling a `role="checkbox"` row on
   react-native-web, are unverified in a browser.
 - `AnomalyService.checkExpenseBatch` runs its detectors over every imported expense one by one; on
@@ -290,6 +315,6 @@ Invariants: the sum uses the RAW parsed rows (before FX pairing and dedup), so d
 
 ## History
 
-Wise import · ABA-126 (Polish banks) · ABA-116 (Revolut) · ABA-130 (batch history) · ABA-254
+[ABA-1030](https://github.com/micode-ai/ai-budget-assistant/issues/1073) (Nubank CSV, OFX) · Wise import · ABA-126 (Polish banks) · ABA-116 (Revolut) · ABA-130 (batch history) · ABA-254
 (merchant normalization) · ABA-313 (commit dedup crash) · the service split · ABA-637 (chunked
 commit, repeated rows in one file) · ABA-643 (the post-import report) · [ABA-843](https://github.com/micode-ai/ai-budget-assistant/issues/881) (German banks) · [ABA-902](https://github.com/micode-ai/ai-budget-assistant/issues/942) (own-account transfer pairing) · [ABA-932](https://github.com/micode-ai/ai-budget-assistant/issues/972) (PrivatBank, Windows-1251 detection) · [ABA-951](https://github.com/micode-ai/ai-budget-assistant/issues/991) (file uploads from the web build, Sentry AI-BUDGET-V).

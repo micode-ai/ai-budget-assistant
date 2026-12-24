@@ -1,6 +1,6 @@
 # Importowanie transakcji z banku
 
-> Importuj transakcje z wyciągu CSV, XLSX lub PDF swojego banku. Obsługiwane: mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, banki niemieckie (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) oraz dowolny bank przez uniwersalny mapper kolumn.
+> Importuj transakcje z wyciągu CSV, XLSX lub PDF swojego banku. Obsługiwane: mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, Nubank, OFX, banki niemieckie (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) oraz dowolny bank przez uniwersalny mapper kolumn.
 
 ## Obsługiwane banki
 
@@ -12,6 +12,8 @@
 - **Wise** — eksport CSV (wielowalutowy, konwersje wykrywane automatycznie)
 - **Banki niemieckie** — eksport CSV z Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Te banki pojawiają się na liście, gdy aplikacja jest po niemiecku; **Rozpoznaj automatycznie** rozpoznaje pliki w każdym języku. Transakcje oczekujące (jeszcze niezaksięgowane) są pomijane, żeby po zaksięgowaniu nie zaimportowały się dwa razy
 - **PrivatBank** — wyciąg XLSX z Privat24. Bank pojawia się na liście, gdy aplikacja jest po ukraińsku lub rosyjsku; **Rozpoznaj automatycznie** rozpoznaje plik w każdym języku. Kwoty są importowane w walucie karty; zakup w innej walucie zachowuje pierwotną kwotę w opisie. Stary plik .xls trzeba najpierw zapisać jako XLSX
+- **Nubank** — eksport CSV wyciągu z konta lub rachunku karty kredytowej (oba formaty). Raty pozostają widoczne w opisie („Parcela 2/10”)
+- **OFX** — plik OFX udostępniany przez Itaú, Inter, Bradesco, Nubank i wiele innych banków, dla kont i kart. Spłata rachunku karty na wyciągu z konta oraz pieniądze przenoszone do oszczędności i z powrotem są pokazane **bez zaznaczenia**, żeby ten sam wydatek nie liczył się dwa razy. Zaznacz spłatę, jeśli nie importujesz samego rachunku karty. Pozycje brazylijskie widać na liście, gdy aplikacja jest po portugalsku (Brazylia); **Rozpoznaj automatycznie** rozpoznaje te pliki w każdym języku
 - **Inny** — dowolny bank, przez uniwersalny mapper kolumn (CSV)
 - **Arkusze** — wyciągi XLSX też działają; aplikacja czyta pierwszy arkusz
 

@@ -15,6 +15,8 @@ export function decodeCsvBuffer(buf: Buffer, hint: EncodingHint = 'auto'): strin
 
   const asUtf8 = buf.toString('utf-8');
   if (!asUtf8.includes(REPLACEMENT_CHAR)) return asUtf8;
+  // Brazilian banks write OFX in Latin-1/1252, where 1250 would turn "ã" into "ă".
+  if (isOfxText(buf.toString('latin1', 0, 2000))) return iconv.decode(buf, 'windows-1252');
   const asCyrillic = iconv.decode(buf, 'windows-1251');
   if (looksCyrillic(asCyrillic)) return asCyrillic;
   return iconv.decode(buf, 'windows-1250');
@@ -34,6 +36,11 @@ export function decodeCsvBuffer(buf: Buffer, hint: EncodingHint = 'auto'): strin
 function looksCyrillic(text: string): boolean {
   const words = text.match(/[Ѐ-ӿ]{5,}/g);
   return (words?.length ?? 0) >= 3;
+}
+
+/** Whether the text is an OFX statement (1.x SGML header or 2.x XML). */
+export function isOfxText(text: string): boolean {
+  return /OFXHEADER|<\?OFX|<OFX>/i.test(text.slice(0, 2000));
 }
 
 function stripBom(s: string): string {

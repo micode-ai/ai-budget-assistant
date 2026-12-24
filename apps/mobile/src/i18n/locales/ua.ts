@@ -1489,6 +1489,10 @@ export default {
     undoImportConfirm: 'Це видалить {{count}} транзакцій з цього імпорту. Після цього можна повторно імпортувати той же файл.',
     undoImportAction: 'Скасувати імпорт',
     possibleMerge: 'Можливий дублікат',
+    skipReason: {
+      cardBillPayment: 'Оплата рахунку картки, не включена',
+      savingsMovement: 'Переказ у заощадження, не включений',
+    },
     mergeWithExisting: 'Об\'єднати з існуючою',
     importAsNew: 'Імпортувати як нову',
     checked: {

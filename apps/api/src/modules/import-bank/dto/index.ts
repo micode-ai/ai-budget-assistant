@@ -2,7 +2,7 @@ import {
   ArrayMaxSize, IsArray, IsBoolean, IsIn, IsNumber, IsObject, IsOptional, IsString, MaxLength, ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-import type { ImportRowKind, ColumnMapping, PaymentMethod } from '@budget/shared-types';
+import type { ImportRowKind, ColumnMapping, PaymentMethod, ImportSkipReason } from '@budget/shared-types';
 import { PARSERS } from '../parsers/registry';
 
 export class ImportRowDto {
@@ -79,6 +79,11 @@ export class ImportRowDto {
   @IsString()
   @MaxLength(40)
   paymentCard?: string | null;
+
+  // Echoed back from the preview; the commit does not act on it.
+  @IsOptional()
+  @IsIn(['card_bill_payment', 'savings_movement'])
+  skipReason?: ImportSkipReason;
 }
 
 export class OwnTransferPairBodyDto {

@@ -29,7 +29,14 @@ export interface WiseImportRow {
   paymentMethod?: PaymentMethod | null;
   /** Short card label ("•8000"), only with paymentMethod 'card'. */
   paymentCard?: string | null;
+  /**
+   * Bank preview only: a row that is not spend or income of its own (a card bill payment, money
+   * moved to savings). Unticked by default; the user may still import it.
+   */
+  skipReason?: ImportSkipReason;
 }
+
+export type ImportSkipReason = 'card_bill_payment' | 'savings_movement';
 
 export interface WiseImportPreviewResponse {
   totalRows: number;
@@ -58,7 +65,7 @@ export type ImportPreviewResponse = WiseImportPreviewResponse;
 export interface BankParserDescriptor {
   id: 'mbank' | 'pko' | 'revolut' | 'ing' | 'millennium' | 'pekao' | 'erste' | 'alior' | 'universal' | 'ai' | 'monefy' | 'wallet' | 'moneymanager'
     | 'sparkasse' | 'volksbank' | 'dkb' | 'ing-de' | 'comdirect' | 'commerzbank' | 'n26'
-    | 'privatbank';
+    | 'privatbank' | 'nubank' | 'ofx';
   displayName: string;
 }
 

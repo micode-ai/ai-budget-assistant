@@ -1475,6 +1475,10 @@ export default {
     undoImportConfirm: 'Dit verwijdert {{count}} transacties uit deze import. Je kunt daarna hetzelfde bestand opnieuw importeren.',
     undoImportAction: 'Import ongedaan maken',
     possibleMerge: 'Mogelijk duplicaat',
+    skipReason: {
+      cardBillPayment: 'Kaartafrekening, weggelaten',
+      savingsMovement: 'Spaarboeking, weggelaten',
+    },
     mergeWithExisting: 'Samenvoegen met bestaande',
     importAsNew: 'Importeren als nieuw',
     checked: {

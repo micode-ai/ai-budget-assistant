@@ -1475,6 +1475,10 @@ export default {
     undoImportConfirm: 'Dadurch werden {{count}} Transaktionen aus diesem Import entfernt. Anschließend kann die gleiche Datei erneut importiert werden.',
     undoImportAction: 'Import rückgängig',
     possibleMerge: 'Existiert möglicherweise in einer anderen Währung',
+    skipReason: {
+      cardBillPayment: 'Kartenabrechnung, ausgelassen',
+      savingsMovement: 'Sparbewegung, ausgelassen',
+    },
     mergeWithExisting: 'Mit vorhandenem Eintrag zusammenführen',
     importAsNew: 'Als neu importieren',
     checked: {

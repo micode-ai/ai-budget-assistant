@@ -4170,10 +4170,10 @@ Du möchtest die App ohne das Empfehlungsprogramm weiterempfehlen? Öffne **Eins
   {
     id: '27-bank-import',
     title: `Transaktionen aus deiner Bank importieren`,
-    description: `Importiere Transaktionen aus einem CSV-, XLSX- oder PDF-Kontoauszug. Unterstützt werden mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, deutsche Banken (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) und jede andere Bank über den universellen Spalten-Mapper.`,
+    description: `Importiere Transaktionen aus einem CSV-, XLSX- oder PDF-Kontoauszug. Unterstützt werden mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, Nubank, OFX, deutsche Banken (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) und jede andere Bank über den universellen Spalten-Mapper.`,
     body: `# Transaktionen aus deiner Bank importieren
 
-> Importiere Transaktionen aus einem CSV-, XLSX- oder PDF-Kontoauszug. Unterstützt werden mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, deutsche Banken (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) und jede andere Bank über den universellen Spalten-Mapper.
+> Importiere Transaktionen aus einem CSV-, XLSX- oder PDF-Kontoauszug. Unterstützt werden mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, Nubank, OFX, deutsche Banken (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) und jede andere Bank über den universellen Spalten-Mapper.
 
 ## Unterstützte Banken
 
@@ -4185,6 +4185,8 @@ Du möchtest die App ohne das Empfehlungsprogramm weiterempfehlen? Öffne **Eins
 - **Wise** — CSV-Export (mehrsprachig, FX-Konversionen werden automatisch erkannt)
 - **Deutsche Banken** — CSV-Export von Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Die Banken stehen in der Liste, wenn die App auf Deutsch eingestellt ist; **Automatisch erkennen** erkennt die Dateien in jeder Sprache. Vorgemerkte (noch nicht gebuchte) Umsätze werden übersprungen, damit sie nach der Buchung nicht doppelt importiert werden
 - **PrivatBank** — der XLSX-Kontoauszug aus Privat24. Die Bank steht in der Liste, wenn die App auf Ukrainisch oder Russisch eingestellt ist; **Automatisch erkennen** erkennt die Datei in jeder Sprache. Beträge werden in der Kartenwährung importiert; bei einem Kauf in einer anderen Währung steht der ursprüngliche Betrag in der Beschreibung. Eine alte .xls-Datei muss zuerst als XLSX gespeichert werden
+- **Nubank** — CSV-Export des Kontoauszugs oder der Kreditkartenabrechnung (beide Formate). Raten bleiben in der Beschreibung sichtbar („Parcela 2/10“)
+- **OFX** — die OFX-Datei von Itaú, Inter, Bradesco, Nubank und vielen anderen Banken, für Konten und Karten. Die Bezahlung der Kartenabrechnung im Kontoauszug sowie Geld, das ins Sparen oder zurück bewegt wird, werden **ohne Häkchen** angezeigt, damit dieselbe Ausgabe nicht doppelt zählt. Setze das Häkchen bei der Abrechnungszahlung, wenn du die Kartenabrechnung selbst nicht importierst. Die brasilianischen Einträge stehen in der Liste, wenn die App auf Portugiesisch (Brasilien) eingestellt ist; **Automatisch erkennen** erkennt die Dateien in jeder Sprache
 - **Andere** — beliebige Bank, über den universellen Spalten-Mapper (CSV)
 - **Tabellen** — XLSX-Kontoauszüge funktionieren ebenfalls; die App liest das erste Blatt
 

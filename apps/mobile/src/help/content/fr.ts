@@ -4158,10 +4158,10 @@ Tu veux recommander l’appli sans le programme de parrainage ? Ouvre **Réglage
   {
     id: '27-bank-import',
     title: `Importer des transactions depuis votre banque`,
-    description: `Importez des transactions depuis un relevé CSV, XLSX ou PDF de votre banque. Compatible avec mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, les banques allemandes (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) et toute autre banque via le mappeur universel de colonnes.`,
+    description: `Importez des transactions depuis un relevé CSV, XLSX ou PDF de votre banque. Compatible avec mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, Nubank, OFX, les banques allemandes (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) et toute autre banque via le mappeur universel de colonnes.`,
     body: `# Importer des transactions depuis votre banque
 
-> Importez des transactions depuis un relevé CSV, XLSX ou PDF de votre banque. Compatible avec mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, les banques allemandes (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) et toute autre banque via le mappeur universel de colonnes.
+> Importez des transactions depuis un relevé CSV, XLSX ou PDF de votre banque. Compatible avec mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, Nubank, OFX, les banques allemandes (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) et toute autre banque via le mappeur universel de colonnes.
 
 ## Banques prises en charge
 
@@ -4173,6 +4173,8 @@ Tu veux recommander l’appli sans le programme de parrainage ? Ouvre **Réglage
 - **Wise** — export CSV (multi-devises, conversions FX détectées automatiquement)
 - **Banques allemandes** — export CSV de Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Elles apparaissent dans la liste quand l’application est en allemand ; **Détection automatique** reconnaît les fichiers dans toutes les langues. Les opérations en attente (pas encore comptabilisées) sont ignorées, pour ne pas être importées deux fois une fois comptabilisées
 - **PrivatBank** — le relevé XLSX de Privat24. Elle apparaît dans la liste quand l’application est en ukrainien ou en russe ; **Détection automatique** reconnaît le fichier dans toutes les langues. Les montants sont importés dans la devise de la carte ; un achat dans une autre devise garde son montant d’origine dans la description. Un ancien fichier .xls doit d’abord être réenregistré en XLSX
+- **Nubank** — export CSV du relevé de compte ou de la facture de carte de crédit (les deux formats). Les mensualités restent visibles dans la description (« Parcela 2/10 »)
+- **OFX** — le fichier OFX proposé par Itaú, Inter, Bradesco, Nubank et de nombreuses autres banques, pour les comptes et les cartes. Le paiement de la facture de carte dans un relevé de compte, ainsi que l’argent placé en épargne ou retiré, sont affichés **non cochés** pour que la même dépense ne soit pas comptée deux fois. Cochez le paiement de la facture si vous n’importez pas la facture elle-même. Les entrées brésiliennes apparaissent quand l’application est en portugais (Brésil) ; **Détection automatique** reconnaît les fichiers dans toutes les langues
 - **Autre** — toute banque, via le mappeur universel de colonnes (CSV)
 - **Tableurs** — les relevés XLSX fonctionnent aussi ; l'app lit la première feuille
 

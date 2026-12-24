@@ -8,7 +8,7 @@ import { TelegramService } from '../telegram/telegram.service';
 import { AnomalyService } from '../anomaly/anomaly.service';
 import { MerchantRulesService } from '../merchant-rules/merchant-rules.service';
 import { normalizeMerchantPL } from './merchants/merchants-pl';
-import { decodeCsvBuffer, type EncodingHint } from './utils/encoding';
+import { decodeCsvBuffer, isOfxText, type EncodingHint } from './utils/encoding';
 import { isPdfBuffer, extractPdfText } from './utils/pdf-text';
 import { isXlsxBuffer, xlsxToCsv } from './utils/xlsx-to-csv';
 import { headerFingerprint } from './utils/header-fingerprint';
@@ -160,6 +160,16 @@ export class ImportBankService {
       }
     }
 
+    // OFX is self-describing: no header row, column mapping or AI inference
+    // applies, whichever bank was picked.
+    if (isOfxText(text)) {
+      const ofx = getParserById('ofx')!;
+      const result = ofx.parse(text);
+      const total = text.match(/<STMTTRN>/gi)?.length ?? 0;
+      const errors = Math.max(0, total - result.rows.length - (result.ignoredRows ?? 0));
+      return this.dedup.buildPreviewResponse(accountId, ofx, result.rows, errors);
+    }
+
     const delimiter = sniffDelimiter(text);
     const headers = peekHeaders(text, delimiter);
     const sampleRows = peekSampleRows(text, 3, delimiter);
@@ -243,14 +253,14 @@ export class ImportBankService {
       if (detected && detected.id !== parser.id) {
         const reparsed = detected.parse(text, { delimiter: opts.delimiter });
         if (reparsed.rows.length > 0) {
-          const errors = countParseFailures(text, reparsed.rows.length);
+          const errors = countParseFailures(text, reparsed.rows.length + (reparsed.ignoredRows ?? 0));
           return this.dedup.buildPreviewResponse(accountId, detected, reparsed.rows, errors, fingerprint);
         }
       }
       return this.aiPreview.tryAiMapping(accountId, userId, text, headers, fingerprint, delimiter);
     }
 
-    const parseErrors = countParseFailures(text, parsed.rows.length);
+    const parseErrors = countParseFailures(text, parsed.rows.length + (parsed.ignoredRows ?? 0));
     return this.dedup.buildPreviewResponse(accountId, parser, parsed.rows, parseErrors, fingerprint, parsed.balances);
   }
 
@@ -412,7 +422,7 @@ export class ImportBankService {
             currencyCode: row.currencyCode,
             description: row.description,
             // Re-normalize defensively (idempotent) in case an old client sent a raw merchant.
-            merchant: normalizeMerchantPL(row.merchant) ?? null,
+            merchant: (row.currencyCode === 'BRL' ? row.merchant : normalizeMerchantPL(row.merchant)) ?? null,
             date: new Date(row.date),
             source: 'import',
             // It came from the bank, so it is checked from the start.

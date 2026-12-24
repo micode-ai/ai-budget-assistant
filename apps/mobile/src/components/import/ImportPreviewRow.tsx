@@ -100,6 +100,16 @@ export default function ImportPreviewRow({ item, checked, isTransfer: transferRo
               </View>
             )}
 
+            {item.skipReason && !isDisabled && !isTransfer && (
+              <View style={styles.possibleMergePill}>
+                <Text style={styles.possibleMergeText}>
+                  {t(item.skipReason === 'card_bill_payment'
+                    ? 'bankImport.skipReason.cardBillPayment'
+                    : 'bankImport.skipReason.savingsMovement')}
+                </Text>
+              </View>
+            )}
+
             {isTransfer && (
               <View style={styles.transferPill}>
                 <Ionicons name="swap-horizontal-outline" size={12} color={theme.colors.primary} />

@@ -64,7 +64,8 @@ export class ImportBankAiPreviewService {
       headers,
       sampleRows: aiSampleRows,
       headerFingerprint: fingerprint,
-      supportedBanks: PARSERS.filter((p) => p.id !== 'ai').map((p) => ({
+      // OFX is chosen by content, so a file that got this far is never one.
+      supportedBanks: PARSERS.filter((p) => p.id !== 'ai' && p.id !== 'ofx').map((p) => ({
         id: p.id,
         displayName: p.displayName,
       })),

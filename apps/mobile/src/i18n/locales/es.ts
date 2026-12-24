@@ -1475,6 +1475,10 @@ export default {
     undoImportConfirm: 'Se eliminarán {{count}} transacciones de esta importación. Podrá volver a importar el mismo archivo después.',
     undoImportAction: 'Deshacer importación',
     possibleMerge: 'Puede existir ya en otra moneda',
+    skipReason: {
+      cardBillPayment: 'Pago de tarjeta, excluido',
+      savingsMovement: 'Movimiento de ahorro, excluido',
+    },
     mergeWithExisting: 'Combinar con existente',
     importAsNew: 'Importar como nuevo',
     checked: {

@@ -1489,6 +1489,10 @@ export default {
     undoImportConfirm: 'Spowoduje to usunięcie {{count}} transakcji z tego importu. Możesz ponownie zaimportować ten sam plik.',
     undoImportAction: 'Cofnij import',
     possibleMerge: 'Możliwy duplikat',
+    skipReason: {
+      cardBillPayment: 'Spłata karty, pominięta',
+      savingsMovement: 'Ruch oszczędności, pominięty',
+    },
     mergeWithExisting: 'Scal z istniejącą',
     importAsNew: 'Importuj jako nową',
     checked: {

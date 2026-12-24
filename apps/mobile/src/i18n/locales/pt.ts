@@ -1473,6 +1473,10 @@ export default {
     undoImportConfirm: 'Esta ação remove {{count}} transações desta importação. Depois, pode voltar a importar o mesmo ficheiro.',
     undoImportAction: 'Anular importação',
     possibleMerge: 'Pode já existir noutra moeda',
+    skipReason: {
+      cardBillPayment: 'Pagamento de fatura, excluído',
+      savingsMovement: 'Movimento de poupança, excluído',
+    },
     mergeWithExisting: 'Juntar à existente',
     importAsNew: 'Importar como nova',
     checked: {

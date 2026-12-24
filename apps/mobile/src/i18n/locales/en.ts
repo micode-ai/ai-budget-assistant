@@ -1479,6 +1479,10 @@ export default {
     undoImportConfirm: 'This will remove {{count}} transactions from this import. You can re-import the same file afterwards.',
     undoImportAction: 'Undo import',
     possibleMerge: 'May already exist in another currency',
+    skipReason: {
+      cardBillPayment: 'Card bill payment, left out',
+      savingsMovement: 'Savings move, left out',
+    },
     mergeWithExisting: 'Merge with existing',
     importAsNew: 'Import as new',
     checked: {

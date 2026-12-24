@@ -16,6 +16,8 @@ export interface ParserOptions {
 export interface ParserResult {
   rows: Omit<ImportRow, 'externalRef' | 'alreadyImported'>[];
   detectedHeaders: string[];
+  /** Rows left out on purpose (a card statement's "payment received"); not parse errors. */
+  ignoredRows?: number;
   /** Per-currency opening/closing balance, when the file carries a running balance. */
   balances?: { currencyCode: string; opening: number; closing: number; fees?: number }[];
 }
@@ -23,7 +25,7 @@ export interface ParserResult {
 export interface BankParser {
   id: 'mbank' | 'pko' | 'revolut' | 'ing' | 'millennium' | 'pekao' | 'erste' | 'alior' | 'universal' | 'ai' | 'monefy' | 'wallet' | 'moneymanager'
     | 'sparkasse' | 'volksbank' | 'dkb' | 'ing-de' | 'comdirect' | 'commerzbank' | 'n26'
-    | 'privatbank';
+    | 'privatbank' | 'nubank' | 'ofx';
   displayName: string;
   /**
    * Input format the parser consumes. 'csv' parsers receive decoded CSV text;

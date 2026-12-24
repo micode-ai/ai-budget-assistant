@@ -53,6 +53,12 @@ describe('importEntriesFor', () => {
     for (const lang of ['en', 'pl', 'de', 'be']) expect(ids(lang)).not.toContain('privatbank');
   });
 
+  it('lists the Brazilian banks first for br, and only there', () => {
+    const ids = (lang: string) => importEntriesFor(lang).map((e) => e.id);
+    expect(ids('br').slice(0, 3)).toEqual([undefined, 'nubank', 'ofx']);
+    for (const lang of ['en', 'pt', 'pl']) expect(ids(lang)).not.toContain('nubank');
+  });
+
   it('keeps the auto-detect row first in every language', () => {
     for (const lang of ['de', 'pl', 'en']) expect(importEntriesFor(lang)[0].id).toBeUndefined();
   });

@@ -35,13 +35,16 @@ export interface ImportEntry {
    * German banks are listed only for a German UI: a Polish user should not
    * scroll past seven banks they cannot have, and auto-detect still
    * recognises a German export whatever the language. PrivatBank is listed for
-   * a Ukrainian or Russian UI on the same reasoning.
+   * a Ukrainian or Russian UI on the same reasoning, and the Brazilian rows for
+   * the `br` UI, where they come right after auto-detect.
    */
   languages?: string[];
 }
 
 export const IMPORT_ENTRIES: ImportEntry[] = [
   { labelKey: 'bankImport.autoDetect', icon: 'sparkles-outline' },
+  { id: 'nubank', label: 'Nubank', icon: 'business-outline', languages: ['br'] },
+  { id: 'ofx', label: 'Itaú, Inter, Bradesco… (OFX)', icon: 'business-outline', languages: ['br'] },
   { id: 'wise', label: 'Wise', icon: 'business-outline' },
   { id: 'mbank', label: 'mBank', icon: 'business-outline' },
   { id: 'pko', label: 'PKO BP', icon: 'business-outline' },
@@ -83,6 +86,8 @@ export const MIGRATION_ENTRIES: ImportEntry[] = [
 /** Display label for a past import's `source`, e.g. `bank:mbank` → `mBank`. */
 export function importSourceLabel(source: string): string {
   if (source === 'wise') return 'Wise';
+  // Not the list label: an OFX file can come from any bank.
+  if (source === 'bank:ofx') return 'OFX';
   if (source.startsWith('bank:')) {
     const bankId = source.slice(5);
     // Both lists, or a past migration import would render its raw parser id.

@@ -45,3 +45,11 @@ describe('previewSelection', () => {
     expect(rowsToCommit(rows, new Set())).toEqual([]);
   });
 });
+
+describe('seedSelected with a skipReason', () => {
+  it('leaves a card bill payment unticked but still committable once ticked', () => {
+    const rows = [row(0), { ...row(1), skipReason: 'card_bill_payment' } as ImportRow];
+    expect([...seedSelected(rows)]).toEqual([0]);
+    expect(rowsToCommit(rows, new Set([0, 1]))).toHaveLength(2);
+  });
+});

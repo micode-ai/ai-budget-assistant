@@ -20,6 +20,8 @@ import { ComdirectParser } from './comdirect.parser';
 import { CommerzbankParser } from './commerzbank.parser';
 import { N26Parser } from './n26.parser';
 import { PrivatBankParser } from './privatbank.parser';
+import { NubankParser } from './nubank.parser';
+import { OfxParser } from './ofx.parser';
 
 export const PARSERS: BankParser[] = [
   new MBankParser(),
@@ -44,6 +46,10 @@ export const PARSERS: BankParser[] = [
   // (`Сума в валюті картки` + `Валюта картки`) that no Polish or German export
   // carries, so it sits after them without changing what they detect.
   new PrivatBankParser(),
+  // Brazil. Nubank's two CSV layouts; OFX is chosen by content before header
+  // detection (see ImportBankService), which covers Itaú, Inter and others.
+  new NubankParser(),
+  new OfxParser(),
   // Competitor app exports — tried before UniversalParser, which never
   // self-detects, so an unclaimed file still falls through to AI inference.
   new MonefyParser(),

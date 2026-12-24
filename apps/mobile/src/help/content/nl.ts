@@ -4224,10 +4224,10 @@ Wil je de app aanraden zonder het verwijzingsprogramma? Open **Instellingen → 
   {
     id: '27-bank-import',
     title: `Transacties importeren vanaf je bank`,
-    description: `Importeer transacties uit een CSV-, XLSX- of PDF-afschrift van je bank. Ondersteunt mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, Duitse banken (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) en elke andere bank via de universele kolomtoewijzer.`,
+    description: `Importeer transacties uit een CSV-, XLSX- of PDF-afschrift van je bank. Ondersteunt mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, Nubank, OFX, Duitse banken (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) en elke andere bank via de universele kolomtoewijzer.`,
     body: `# Transacties importeren vanaf je bank
 
-> Importeer transacties uit een CSV-, XLSX- of PDF-afschrift van je bank. Ondersteunt mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, Duitse banken (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) en elke andere bank via de universele kolomtoewijzer.
+> Importeer transacties uit een CSV-, XLSX- of PDF-afschrift van je bank. Ondersteunt mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, Nubank, OFX, Duitse banken (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) en elke andere bank via de universele kolomtoewijzer.
 
 ## Ondersteunde banken
 
@@ -4239,6 +4239,8 @@ Wil je de app aanraden zonder het verwijzingsprogramma? Open **Instellingen → 
 - **Wise** — CSV-export (meerdere valuta's, FX-conversies automatisch gedetecteerd)
 - **Duitse banken** — CSV-export van Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Ze staan in de lijst als de app in het Duits staat; **Automatisch herkennen** herkent de bestanden in elke taal. Openstaande (nog niet geboekte) transacties worden overgeslagen, zodat ze na de boeking niet dubbel worden geïmporteerd
 - **PrivatBank** — het XLSX-afschrift uit Privat24. De bank staat in de lijst als de app in het Oekraïens of Russisch staat; **Automatisch herkennen** herkent het bestand in elke taal. Bedragen worden geïmporteerd in de valuta van de kaart; bij een aankoop in een andere valuta blijft het oorspronkelijke bedrag in de omschrijving. Een oud .xls-bestand moet eerst als XLSX worden opgeslagen
+- **Nubank** — CSV-export van het rekeningafschrift of van de creditcardafrekening (beide indelingen). Termijnen blijven zichtbaar in de omschrijving (“Parcela 2/10”)
+- **OFX** — het OFX-bestand van Itaú, Inter, Bradesco, Nubank en veel andere banken, voor rekeningen en kaarten. De betaling van de kaartafrekening op een rekeningafschrift, en geld dat naar of van spaargeld gaat, worden **niet aangevinkt** getoond, zodat dezelfde uitgave niet dubbel telt. Vink de betaling aan als je de kaartafrekening zelf niet importeert. De Braziliaanse regels staan in de lijst als de app in het Portugees (Brazilië) staat; **Automatisch herkennen** herkent de bestanden in elke taal
 - **Overig** — elke bank, via de universele kolomtoewijzer (CSV)
 - **Spreadsheets** — XLSX-afschriften werken ook; de app leest het eerste blad
 

@@ -104,6 +104,26 @@ describe('ImportBankService.parsePreview', () => {
     expect(res.rows![0].externalRef).toMatch(/^bank:mbank:2026-01-16:-8745:/);
   });
 
+  it('reads OFX by content, even when another bank was picked', async () => {
+    const trn = (amount: string, memo: string) =>
+      `<STMTTRN><DTPOSTED>20260116<TRNAMT>${amount}<MEMO>${memo}</STMTTRN>`;
+    const ofx = `OFXHEADER:100\n<OFX><STMTRS><CURDEF>BRL<BANKTRANLIST>${trn('-10.00', 'Loja')}${trn('', 'broken')}</BANKTRANLIST></STMTRS></OFX>`;
+    const res = await service.parsePreview('acc-1', 'user-1', Buffer.from(ofx), { bankId: 'mbank' });
+    expect(res.detectedBankId).toBe('ofx');
+    expect(res.rows).toHaveLength(1);
+    expect(res.parseErrors).toBe(1);
+    expect(res.headerFingerprint).toBeUndefined();
+  });
+
+  it('neither pairs two OFX currencies into an exchange nor renames a BRL merchant', async () => {
+    const stmt = (cur: string, amount: string, memo: string) =>
+      `<STMTRS><CURDEF>${cur}<BANKTRANLIST><STMTTRN><DTPOSTED>20260116<TRNAMT>${amount}<MEMO>${memo}</STMTTRN></BANKTRANLIST></STMTRS>`;
+    const ofx = `OFXHEADER:100\n<OFX>${stmt('BRL', '-50.00', 'JOSE BERNARDINO')}${stmt('USD', '10.00', 'Refund')}</OFX>`;
+    const res = await service.parsePreview('acc-1', 'user-1', Buffer.from(ofx), {});
+    expect(res.rows!.map((r) => r.kind)).toEqual(['expense', 'income']);
+    expect(res.rows![0].merchant).toBe('JOSE BERNARDINO');
+  });
+
   describe('a parser the user picked that parses nothing', () => {
     const MONEFY_CSV = [
       'date;account;category;amount;currency;converted amount;currency;description',
