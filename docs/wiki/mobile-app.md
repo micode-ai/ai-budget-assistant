@@ -77,6 +77,13 @@ own file plus a new `case`, not another inline component in the dispatcher.
 `useTripInviteDeepLink`, `useGenericDeepLink`. A new cross-cutting concern gets its own hook, not
 another `useEffect` in `_layout.tsx`.
 
+**Root stack screen options are a table (ABA-1026).** `src/navigation/routes.ts` holds one row per
+screen (title key, modal, header mode); `_layout.tsx` renders `<Stack.Screen>` from it. A new route
+file gets a row there, or, if it redirects or draws its own header, a line in
+`ROUTES_WITHOUT_ENTRY`. `navigation/__tests__/routes.test.ts` compares both against `app/`, because
+an unregistered screen gets no header and nothing else notices. A header that needs a React element
+is a flag on the row (`aiUsageBadge`), so the table stays plain data and keeps the route order.
+
 **MMKV for small persisted preferences** (`react-native-mmkv`, one store id per concern, e.g.
 `ai-cost-confirmation`, `quick-actions`, `review-prompt`), `secureStorage` for tokens and anything
 sensitive. Not AsyncStorage.

@@ -75,8 +75,8 @@ its name, and only the email-verification redirect routes through it. The flag i
 React committing a route change — a param-based hand-off could only narrow the window in which this
 hook's param-less `router.replace` deletes the pricing screen from the registration funnel.
 
-**Do not reintroduce `usePathname()` here.** `RootNavigator` renders 95 `<Stack.Screen>` elements
-with freshly allocated inline `options`, and that subscription re-rendered all of it on every
+**Do not reintroduce `usePathname()` here.** `RootNavigator` renders a `<Stack.Screen>` for every row of
+`src/navigation/routes.ts` with freshly allocated `options`, and that subscription re-rendered all of it on every
 navigation in the app, on the JS thread during transition animations.
 
 **Auto-advance fires on focus, not on the count change.** `finish()` is a global `router.replace`
