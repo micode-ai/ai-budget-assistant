@@ -4563,6 +4563,8 @@ Toque em **Apólices de seguro** acima da lista de subscrições (ou procure **S
 O ecrã mostra quanto custam por ano as apólices ativas e que parte dos rendimentos dos últimos 12 meses representam. Recebe um lembrete 30 e 7 dias antes da renovação, quando ainda há tempo para comparar. Cada prémio é registado como despesa na data de pagamento, por isso não o adicione outra vez.
 
 **Ligar uma apólice automóvel a um veículo.** Numa apólice do tipo **Automóvel**, escolha o **Veículo** que ela segura. O veículo passa a usar a data do seguro da apólice (substitui a data indicada no veículo), recebe uma só série de lembretes, 30 e 7 dias antes, e os prémios registados pela apólice contam nas despesas do carro. O ecrã do veículo mostra a seguradora, o prémio e a data de renovação, e um toque abre a apólice. Se uma apólice renovar no mesmo dia da data já indicada num veículo, o ecrã do veículo propõe ligá-los.
+
+**Documentos e sinistros.** Abra uma apólice para guardar o documento (PDF ou foto, até 5 ficheiros de 5 MB) e registar sinistros: data, valor reclamado, estado (enviado, pago ou recusado) e uma nota curta. Um sinistro pago pode ser associado à receita que recebeu o dinheiro. A apólice mostra então os prémios registados face ao que recuperou. Todas as pessoas com acesso à conta veem os sinistros e as notas, por isso não escreva dados médicos que não queira partilhar. Numa conta encriptada não é possível adicionar ficheiros nem notas. É necessária ligação à internet, e eliminar a apólice elimina também os documentos e sinistros.
 `,
   },
   {

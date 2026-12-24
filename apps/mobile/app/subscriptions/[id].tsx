@@ -21,6 +21,7 @@ import { PolicyFields } from '@/components/subscriptions/PolicyFields';
 import { isValidDateInput } from '@/features/subscriptions/insurancePolicies';
 import { useCancelGuide } from '@/features/subscriptions/useCancelGuide';
 import { AnnualPlanCard } from '@/components/subscriptions/AnnualPlanCard';
+import { PolicyRecordSection } from '@/components/subscriptions/PolicyRecordSection';
 
 const BILLING_CYCLES: BillingCycle[] = ['monthly', 'yearly', 'quarterly', 'weekly'];
 
@@ -128,7 +129,7 @@ export default function SubscriptionDetailScreen() {
   const handleDelete = () => {
     showAlert(
       t('subscriptionManager.deleteTitle'),
-      t('subscriptionManager.deleteMessage', { name: sub.name }),
+      t(sub.policyType ? 'policyRecord.deleteMessage' : 'subscriptionManager.deleteMessage', { name: sub.name }),
       [
         { text: t('common.cancel'), style: 'cancel' },
         {
@@ -241,6 +242,10 @@ export default function SubscriptionDetailScreen() {
             placeholderTextColor={theme.colors.textTertiary}
           />
         </View>
+
+        {sub.policyType && (
+          <PolicyRecordSection subscriptionId={sub.id} currencyCode={sub.currencyCode} canEdit={canEdit} />
+        )}
 
         <AnnualPlanCard sub={sub} canEdit={canEdit} onOpenGuide={openCancelGuide} />
 

@@ -1,5 +1,13 @@
 import { httpClient } from './http-client';
-import type { InsuranceSummary, PolicyType, UserSubscription } from '@budget/shared-types';
+import type {
+  ExpenseDocumentMeta,
+  InsuranceClaim,
+  InsuranceClaimStatus,
+  InsuranceSummary,
+  PolicyRecord,
+  PolicyType,
+  UserSubscription,
+} from '@budget/shared-types';
 
 interface CreateUserSubscriptionInput {
   name: string;
@@ -32,6 +40,15 @@ interface UpdateUserSubscriptionInput {
   vehicleId?: string | null;
 }
 
+export interface InsuranceClaimInput {
+  date: string;
+  amount: number;
+  status: InsuranceClaimStatus;
+  /** Left out when unchanged: an encrypted account refuses a note. */
+  note?: string | null;
+  incomeId?: string | null;
+}
+
 export const userSubscriptionsApi = {
   list() {
     return httpClient.request<UserSubscription[]>('/user-subscriptions');
@@ -57,5 +74,48 @@ export const userSubscriptionsApi = {
 
   remove(id: string) {
     return httpClient.request<void>(`/user-subscriptions/${id}`, { method: 'DELETE' });
+  },
+
+  getPolicyRecord(id: string) {
+    return httpClient.request<PolicyRecord>(`/user-subscriptions/${id}/record`);
+  },
+
+  addPolicyDocument(id: string, doc: { name: string; mimeType: string; dataBase64: string }) {
+    return httpClient.request<ExpenseDocumentMeta>(`/user-subscriptions/${id}/documents`, {
+      method: 'POST',
+      body: JSON.stringify(doc),
+    });
+  },
+
+  getPolicyDocument(id: string, docId: string) {
+    return httpClient.request<ExpenseDocumentMeta & { dataBase64: string }>(
+      `/user-subscriptions/${id}/documents/${docId}`,
+    );
+  },
+
+  deletePolicyDocument(id: string, docId: string) {
+    return httpClient.request<{ success: boolean }>(`/user-subscriptions/${id}/documents/${docId}`, {
+      method: 'DELETE',
+    });
+  },
+
+  addInsuranceClaim(id: string, claim: InsuranceClaimInput) {
+    return httpClient.request<InsuranceClaim>(`/user-subscriptions/${id}/claims`, {
+      method: 'POST',
+      body: JSON.stringify(claim),
+    });
+  },
+
+  updateInsuranceClaim(id: string, claimId: string, claim: InsuranceClaimInput) {
+    return httpClient.request<InsuranceClaim>(`/user-subscriptions/${id}/claims/${claimId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(claim),
+    });
+  },
+
+  deleteInsuranceClaim(id: string, claimId: string) {
+    return httpClient.request<{ success: boolean }>(`/user-subscriptions/${id}/claims/${claimId}`, {
+      method: 'DELETE',
+    });
   },
 };

@@ -112,6 +112,7 @@ export async function loadUserRecords(prisma: PrismaService, userId: string, own
       prisma.portfolioHolding.findMany({ where: { ...mineOrOwned, isDeleted: false }, include: { asset: true } }),
     investmentTransactions: () => prisma.investmentTransaction.findMany({ where: { ...mineOrOwned, isDeleted: false } }),
     recurringSubscriptions: () => prisma.userSubscription.findMany({ where: inOwned }),
+    insuranceClaims: () => prisma.insuranceClaim.findMany({ where: { subscription: inOwned } }),
     loans: () => prisma.loan.findMany({ where: inOwned }),
     installmentPlans: () => prisma.installmentPlan.findMany({ where: mineOrOwned, include: { payments: true } }),
     wishlist: () => prisma.wishlistItem.findMany({ where: mineOrOwned }),

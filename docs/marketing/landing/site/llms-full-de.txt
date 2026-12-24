@@ -5800,11 +5800,15 @@ Auch der Kontoinhaber hat keinen Zugriff. Nur du kannst deine private Ausgabe be
 
 ## Konto loschen
 
-1. Offne die Kontoeinstellungen
-2. Scrolle nach unten und tippe auf **Konto loschen**
-3. Bestatige die Loschung
+1. Öffne die Kontoeinstellungen
+2. Scrolle nach unten und tippe auf **Konto löschen**
+3. Lies die Bestätigung. Tippe auf **Erst exportieren**, wenn du eine Kopie deiner Daten möchtest, oder auf **Löschen**
 
-> **Warnung:** Das Loschen eines Kontos entfernt dauerhaft alle seine Daten (Ausgaben, Einkommen, Budgets). Diese Aktion kann nicht ruckgangig gemacht werden.
+Ein gelöschtes Konto verschwindet für alle, die Zugriff hatten, und verbundene Apps verlieren den Zugriff darauf.
+
+### Ein gelöschtes Konto zurückholen
+
+Der Eigentümer kann es 30 Tage lang wiederherstellen: Öffne **Einstellungen → Konten**, suche es unter **Kürzlich gelöscht** und tippe auf **Wiederherstellen**. Die Mitglieder erhalten wieder Zugriff. Verbundene Apps müssen neu hinzugefügt werden. Nach 30 Tagen kann das Konto nicht mehr wiederhergestellt werden.
 
 ## Konto verlassen
 
@@ -6285,7 +6289,7 @@ Um einen Tankvorgang zu erfassen, öffne eine Kraftstoff-Ausgabe: Hat das Konto 
 
 Auch andere Autokosten zählen. Bei jeder Ausgabe wählst du im Abschnitt **Auto** das Fahrzeug und die Art: Kraftstoff, Werkstatt, Versicherung, Parken, Steuern & Gebühren oder Sonstiges (Liter und Kilometerstand nur bei Kraftstoff). Im Fahrzeugfenster macht **Kategorien dieses Fahrzeugs** das automatisch: Art wählen, Kategorien antippen (etwa „Kfz-Versicherung“ als Versicherung), und ihre Ausgaben zählen für das Auto — frühere beim Speichern, neue beim Eintreffen. Die Karte zeigt dann die letzten 12 Monate: Summe, Monatsdurchschnitt, jede Art und alle Kosten pro km. Fahrzeuge brauchen eine Internetverbindung. Beim Löschen eines Fahrzeugs bleiben die Ausgaben erhalten; nur das Fahrzeug und seine Statistik verschwinden. Viele auf einmal: Suche auf dem Bildschirm Transaktionen (etwa „Benzyna“ oder „Parking“), wähle die Ausgaben aus und tippe auf **Fahrzeug zuordnen**, dann Fahrzeug und Art. Tankvorgänge mit Litern bleiben, wie sie sind.
 
-**Fristen.** Lege im Fahrzeugblatt die nächste Versicherungsverlängerung, die nächste Hauptuntersuchung, den nächsten Service und den Kilometerstand für den nächsten Service fest (alles optional; das Kreuz löscht ein Datum). Du wirst 14 und 2 Tage vor jedem Datum erinnert und einmal, wenn der Kilometerstand einer Tankfüllung weniger als 500 km vor dem Service liegt. Fristen in den nächsten 30 Tagen oder bereits überschrittene erscheinen als Chips auf der Fahrzeugkarte und auf dem Fahrzeugbildschirm, wo die Karte **Fristen** alle Daten auflistet. Wenn du eine Ausgabe als Versicherung oder Service markierst, bietet die App an, diese Frist um ein Jahr zu verschieben; ohne deine Bestätigung ändert sich nichts.
+**Fristen.** Lege im Fahrzeugblatt die nächste Versicherungsverlängerung, die nächste Hauptuntersuchung, den nächsten Service und den Kilometerstand für den nächsten Service fest (alles optional; das Kreuz löscht ein Datum). Du wirst 14 und 2 Tage vor jedem Datum erinnert und einmal, wenn der Kilometerstand einer Tankfüllung weniger als 500 km vor dem Service liegt. Fristen in den nächsten 30 Tagen oder bereits überschrittene erscheinen als Chips auf der Fahrzeugkarte und auf dem Fahrzeugbildschirm, wo die Karte **Fristen** alle Daten auflistet. Wenn du eine Ausgabe als Versicherung oder Service markierst, bietet die App an, diese Frist um ein Jahr zu verschieben; ohne deine Bestätigung ändert sich nichts. Ist eine Kfz-Police mit dem Fahrzeug verknüpft, kommen das Versicherungsdatum und die Erinnerungen (30 und 7 Tage vorher) aus der Police.
 
 ## Nebenkosten
 
@@ -7177,7 +7181,9 @@ Baufinanzierung, Auto- oder Ratenkredit haben einen eigenen Bildschirm **Kredite
 
 Du siehst die Restschuld, den getilgten Anteil, die gezahlten Zinsen, die nächste Rate, das Enddatum und den ganzen Tilgungsplan. Gib eine **Sondertilgung pro Monat** ein, um zu sehen, wie viel früher der Kredit endet und wie viel Zinsen du sparst.
 
-Der Plan ist eine Schätzung für gleichbleibende (annuitätische), pünktlich gezahlte Raten. Nach einer Sondertilgung oder Zinsänderung nutze **Mit Kontostand der Bank abgleichen**: Gib die Restschuld der Bank ein, der restliche Plan wird neu berechnet. Kredite brauchen eine Internetverbindung. Das Anlegen erfasst keine Ausgabe.
+**Wenn sich dein Zinssatz ändert**, öffne den Kredit, trage unter **Zinsänderungen** den neuen Zinssatz und das Datum ein, ab dem er gilt, wähle, ob die Bank die Laufzeit oder die Rate beibehält, und tippe auf **Zinssatz geändert**. Raten bis zu diesem Datum bleiben unverändert, die erste danach wird mit dem neuen Zinssatz berechnet. Du siehst, wie sich Rate oder Laufzeitende geändert haben. Der Zinssatz im Kreditformular ist der anfängliche: Hast du ihn schon mit dem neuen überschrieben, trage zuerst wieder den ursprünglichen ein.
+
+Der Plan ist eine Schätzung für gleichbleibende (annuitätische), pünktlich gezahlte Raten. Nach einer Sondertilgung nutze **Mit Kontostand der Bank abgleichen**: Gib die Restschuld der Bank ein, der restliche Plan wird neu berechnet. Kredite brauchen eine Internetverbindung. Das Anlegen erfasst keine Ausgabe.
 
 ## Push-Benachrichtigungen
 
@@ -8280,6 +8286,10 @@ Gekündigte Abos wandern in den Bereich **Gekündigt**; eine Karte zeigt, wie vi
 Tippe über der Abo-Liste auf **Versicherungspolicen** (oder suche **Versicherungen** unter allen Funktionen), um Policen für Wohnen, Gesundheit, Leben, Reise, Haustier und Auto an einem Ort zu halten. Gib Versicherer, Art, Prämie, Zahlungsrhythmus, nächsten Zahlungstermin und auf Wunsch Policennummer und Ausgabenkategorie an. Zahlst du öfter als jährlich, gib auch das Verlängerungsdatum an.
 
 Der Bildschirm zeigt, was deine aktiven Policen pro Jahr kosten und welcher Anteil deines Einkommens der letzten 12 Monate das ist. Du wirst 30 und 7 Tage vor der Verlängerung erinnert, solange noch Zeit zum Vergleichen ist. Jede Prämie wird am Zahlungstag als Ausgabe erfasst, trage sie also nicht zusätzlich ein.
+
+**Kfz-Police mit einem Fahrzeug verknüpfen.** Wähle bei einer Police vom Typ **Auto** das versicherte **Fahrzeug**. Das Fahrzeug übernimmt dann sein Versicherungsdatum aus der Police (es ersetzt das beim Fahrzeug eingetragene), du erhältst nur eine Erinnerungsreihe, 30 und 7 Tage vorher, und die von der Police erfassten Beiträge zählen zu den Fahrzeugkosten. Der Fahrzeugbildschirm zeigt Versicherer, Beitrag und Verlängerungsdatum; ein Tipp öffnet die Police. Verlängert sich eine Police am selben Tag wie das beim Fahrzeug eingetragene Datum, bietet der Fahrzeugbildschirm die Verknüpfung an.
+
+**Unterlagen und Schadensfälle.** Öffne eine Versicherung, um ihr Dokument aufzubewahren (PDF oder Foto, bis zu 5 Dateien à 5 MB) und Schadensfälle zu erfassen: Datum, geforderter Betrag, Status (gemeldet, bezahlt oder abgelehnt) und eine kurze Notiz. Ein bezahlter Fall lässt sich mit der Einnahme verknüpfen, auf der das Geld einging. Die Versicherung zeigt dann die erfassten Beiträge neben dem, was du zurückbekommen hast. Alle mit Zugriff auf das Konto sehen Fälle und Notizen, trage also keine medizinischen Angaben ein, die du nicht teilen möchtest. In einem verschlüsselten Konto lassen sich weder Dateien noch Notizen hinzufügen. Dafür ist eine Internetverbindung nötig, und beim Löschen der Versicherung werden Unterlagen und Fälle mitgelöscht.
 
 ## Web-App
 URL: https://ai-budget.pl/help/de/web-app/

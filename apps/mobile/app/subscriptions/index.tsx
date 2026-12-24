@@ -113,7 +113,7 @@ export default function SubscriptionsScreen() {
     (sub: UserSubscription) => {
       showAlert(
         t('subscriptionManager.deleteTitle'),
-        t('subscriptionManager.deleteMessage', { name: sub.name }),
+        t(sub.policyType ? 'policyRecord.deleteMessage' : 'subscriptionManager.deleteMessage', { name: sub.name }),
         [
           { text: t('common.cancel'), style: 'cancel' },
           {

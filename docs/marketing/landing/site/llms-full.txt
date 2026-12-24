@@ -5351,9 +5351,13 @@ The account owner has no override. Only you can edit, delete or unhide your priv
 
 1. Open Account Settings
 2. Scroll to the bottom and tap **Delete Account**
-3. Confirm the deletion
+3. Read the confirmation. Tap **Export first** if you want a copy of your data, or **Delete**
 
-> **Warning:** Deleting an account permanently removes all its data (expenses, income, budgets). This action cannot be undone.
+A deleted account disappears for everyone who had access to it, and connected apps lose access to it.
+
+### Getting a deleted account back
+
+The Owner can restore it for 30 days: open **Settings → Accounts**, find it under **Recently deleted** and tap **Restore**. Members get access again. Connected apps have to be added again. After 30 days the account can no longer be restored.
 
 ## Leaving an Account
 
@@ -5846,7 +5850,7 @@ To log a fill-up, open a fuel expense: when the account has a vehicle, the expen
 
 Other car costs count too. On any expense, the **Car** section lets you pick the vehicle and the kind: fuel, service, insurance, parking, taxes & fees or other (litres and odometer are asked only for fuel). In the vehicle's sheet, **Categories of this vehicle** makes it automatic: pick a kind, tap the categories (for example "Car insurance" as insurance), and their expenses count for the car — past ones as soon as you save, new ones as they arrive. The card then shows the last 12 months: the total, the monthly average, each kind, and all costs per km. Vehicles need an internet connection. Deleting a vehicle keeps the expenses; only the vehicle and its statistics go. Many at once: on the Transactions screen, search (for example "Benzyna" or "Parking"), select the expenses and choose **Assign to vehicle**, then the vehicle and the kind. Fill-ups that already have litres stay as they are.
 
-**Renewals.** In the vehicle's sheet, set the next insurance renewal, the next inspection, the next service date and the odometer reading for the next service (all optional; tap the cross to clear one). You get a reminder 14 and 2 days before each date, and once when a fill-up's odometer comes within 500 km of the service target. Dates due within 30 days or already past appear as chips on the vehicle's card and on its screen, which also has a **Renewals** card listing every date. When you mark an expense as insurance or service, the app offers to move that renewal a year forward; nothing changes unless you confirm.
+**Renewals.** In the vehicle's sheet, set the next insurance renewal, the next inspection, the next service date and the odometer reading for the next service (all optional; tap the cross to clear one). You get a reminder 14 and 2 days before each date, and once when a fill-up's odometer comes within 500 km of the service target. Dates due within 30 days or already past appear as chips on the vehicle's card and on its screen, which also has a **Renewals** card listing every date. When you mark an expense as insurance or service, the app offers to move that renewal a year forward; nothing changes unless you confirm. If a car insurance policy is linked to the vehicle, the insurance date and its reminders (30 and 7 days before) come from the policy.
 
 ## Utilities
 
@@ -6739,7 +6743,9 @@ A mortgage, car loan or consumer loan from a bank has its own screen, **Loans an
 
 The loan shows what is left to repay, the share of principal repaid, interest paid so far, the next payment, the payoff date and the full schedule. Enter an **extra payment each month** to see how much earlier the loan would end and how much interest you would save.
 
-The schedule is an estimate for equal (annuity) instalments paid on time. After an overpayment or a rate change, use **Match the bank balance**: enter what your bank shows today and the rest of the schedule is recalculated. Loans need an internet connection. Adding a loan records no expense.
+**When your rate changes**, open the loan and, under **Rate changes**, enter the new rate and the date it applies from, choose whether your bank keeps the term or the instalment, and tap **Rate changed**. Instalments up to that date stay as they were; the first one after it uses the new rate. The loan shows how the instalment or the payoff date changed. The rate on the loan form is the one the loan started with: if you already overwrote it with the new one, set the original back first.
+
+The schedule is an estimate for equal (annuity) instalments paid on time. After an overpayment, use **Match the bank balance**: enter what your bank shows today and the rest of the schedule is recalculated. Loans need an internet connection. Adding a loan records no expense.
 
 ## Push Reminders
 
@@ -7909,6 +7915,10 @@ Cancelled subscriptions move to a **Cancelled** section, and a card shows how mu
 Tap **Insurance policies** above the subscription list (or find **Insurance** in All features) to keep home, health, life, travel, pet and car policies in one place. Add the insurer, type, premium, billing cycle, next payment date and, if you like, the policy number and expense category. For premiums paid more often than yearly, also enter the date the policy renews.
 
 The screen shows what your active policies cost per year and what share of your last 12 months of income that is. You get a reminder 30 and 7 days before a policy renews, while there is still time to compare offers. Each premium is recorded as an expense on its payment date, so do not add it a second time.
+
+**Linking a car policy to a vehicle.** On a policy of type **Car**, pick the **Vehicle** it insures. The vehicle then takes its insurance date from the policy (it replaces the date entered on the vehicle), you get one set of renewal reminders, 30 and 7 days before, and the premiums recorded by the policy count in the car’s costs. The vehicle screen shows the insurer, premium and renewal date, and tapping opens the policy. If a policy renews on the same day as the date already on a vehicle, the vehicle screen offers to link them.
+
+**Documents and claims.** Open a policy to keep its document (PDF or photo, up to 5 files of 5 MB) and to log claims: date, amount claimed, status (sent, paid or rejected) and a short note. A paid claim can be linked to the income that received the money. The policy then shows the premiums it has recorded against what you got back. Everyone with access to the account sees claims and notes, so leave out medical details you would not share. On an encrypted account files and notes cannot be added. This needs an internet connection, and deleting the policy deletes its documents and claims too.
 
 ## Web App
 URL: https://ai-budget.pl/help/en/web-app/

@@ -5244,9 +5244,13 @@ Ook de eigenaar van het account kan niet meekijken. Alleen jij kunt je privé-ui
 
 1. Open de Accountinstellingen
 2. Scrol naar onderen en tik op **Account verwijderen**
-3. Bevestig de verwijdering
+3. Lees de bevestiging. Tik op **Eerst exporteren** als je een kopie van je gegevens wilt, of op **Verwijderen**
 
-> **Waarschuwing:** Bij het verwijderen van een account worden alle bijbehorende gegevens (uitgaven, inkomsten, budgetten) permanent verwijderd. Deze actie kan niet ongedaan worden gemaakt.
+Een verwijderde rekening verdwijnt voor iedereen die er toegang toe had, en gekoppelde apps verliezen de toegang.
+
+### Een verwijderde rekening terughalen
+
+De eigenaar kan de rekening 30 dagen lang herstellen: open **Instellingen → Rekeningen**, zoek haar onder **Onlangs verwijderd** en tik op **Herstellen**. Leden krijgen weer toegang. Gekoppelde apps moeten opnieuw worden toegevoegd. Na 30 dagen kan de rekening niet meer worden hersteld.
 
 ## Een account verlaten
 
@@ -5739,7 +5743,7 @@ Open een brandstofuitgave om een tankbeurt vast te leggen: heeft het account een
 
 Ook andere autokosten tellen mee. Bij elke uitgave kies je in het onderdeel **Auto** het voertuig en de soort: brandstof, onderhoud, verzekering, parkeren, belastingen & heffingen of overig (liters en kilometerstand alleen bij brandstof). In het voertuigvenster maakt **Categorieën van dit voertuig** het automatisch: kies een soort, tik op de categorieën (bijvoorbeeld "Autoverzekering" als verzekering) en hun uitgaven tellen voor de auto — eerdere bij het opslaan, nieuwe zodra ze binnenkomen. De kaart toont dan de afgelopen 12 maanden: het totaal, het maandgemiddelde, elke soort en alle kosten per km. Voertuigen hebben een internetverbinding nodig. Een voertuig verwijderen laat de uitgaven staan; alleen het voertuig en zijn statistieken verdwijnen. Veel tegelijk: zoek op het scherm Transacties (bijvoorbeeld "Benzyna" of "Parking"), selecteer de uitgaven en kies **Aan voertuig toewijzen**, daarna het voertuig en de soort. Tankbeurten die al liters hebben, blijven zoals ze zijn.
 
-**Vervaldata.** Stel in het voertuigblad de volgende verlenging van de verzekering, de volgende APK, de volgende onderhoudsbeurt en de kilometerstand voor het volgende onderhoud in (alles optioneel; het kruisje wist een datum). Je krijgt een herinnering 14 en 2 dagen voor elke datum, en één keer wanneer de kilometerstand van een tankbeurt binnen 500 km van het onderhoud komt. Vervaldata binnen 30 dagen of al verstreken verschijnen als labels op de voertuigkaart en op het voertuigscherm, waar de kaart **Vervaldata** alle data toont. Markeer je een uitgave als verzekering of onderhoud, dan biedt de app aan die vervaldatum een jaar op te schuiven; zonder jouw bevestiging verandert er niets.
+**Vervaldata.** Stel in het voertuigblad de volgende verlenging van de verzekering, de volgende APK, de volgende onderhoudsbeurt en de kilometerstand voor het volgende onderhoud in (alles optioneel; het kruisje wist een datum). Je krijgt een herinnering 14 en 2 dagen voor elke datum, en één keer wanneer de kilometerstand van een tankbeurt binnen 500 km van het onderhoud komt. Vervaldata binnen 30 dagen of al verstreken verschijnen als labels op de voertuigkaart en op het voertuigscherm, waar de kaart **Vervaldata** alle data toont. Markeer je een uitgave als verzekering of onderhoud, dan biedt de app aan die vervaldatum een jaar op te schuiven; zonder jouw bevestiging verandert er niets. Is er een autopolis aan het voertuig gekoppeld, dan komen de verzekeringsdatum en de herinneringen (30 en 7 dagen van tevoren) uit de polis.
 
 ## Energie en water
 
@@ -6628,7 +6632,9 @@ Een hypotheek, autolening of persoonlijke lening heeft een eigen scherm **Lening
 
 Je ziet wat er openstaat, welk deel is afgelost, de betaalde rente, de volgende termijn, de einddatum en het hele schema. Vul **extra aflossen per maand** in om te zien hoeveel eerder de lening eindigt en hoeveel rente je bespaart.
 
-Het schema is een schatting voor gelijke (annuïtaire) termijnen die op tijd worden betaald. Gebruik na extra aflossen of een rentewijziging **Gelijktrekken met de bank**: vul het saldo van de bank in en de rest wordt herberekend. Leningen vereisen internet. Een lening toevoegen boekt geen uitgave.
+**Als je rente wijzigt**, open je de lening, vul je onder **Rentewijzigingen** de nieuwe rente in en de datum vanaf wanneer die geldt, kies je of de bank de looptijd of het termijnbedrag behoudt en tik je op **Rente gewijzigd**. Termijnen tot die datum blijven zoals ze waren; de eerste daarna gebruikt de nieuwe rente. Je ziet hoe het termijnbedrag of de einddatum is veranderd. De rente in het leningformulier is de beginrente: heb je die al door de nieuwe vervangen, zet dan eerst de oorspronkelijke terug.
+
+Het schema is een schatting voor gelijke (annuïtaire) termijnen die op tijd worden betaald. Gebruik na extra aflossen **Gelijktrekken met de bank**: vul het saldo van de bank in en de rest wordt herberekend. Leningen vereisen internet. Een lening toevoegen boekt geen uitgave.
 
 ## Pushherinneringen
 
@@ -7798,6 +7804,10 @@ Opgezegde abonnementen verhuizen naar het gedeelte **Opgezegd**, en een kaart to
 Tik boven de abonnementenlijst op **Verzekeringspolissen** (of zoek **Verzekeringen** bij alle functies) om polissen voor woning, zorg, leven, reis, huisdier en auto op één plek te bewaren. Vul verzekeraar, soort, premie, betaalfrequentie, volgende betaaldatum en eventueel polisnummer en uitgavencategorie in. Betaal je vaker dan jaarlijks, vul dan ook de verlengdatum in.
 
 Het scherm toont wat je actieve polissen per jaar kosten en welk deel van je inkomen van de afgelopen 12 maanden dat is. Je krijgt 30 en 7 dagen voor de verlenging een herinnering, wanneer je nog kunt vergelijken. Elke premie wordt op de betaaldag als uitgave geboekt, voeg die dus niet nog eens toe.
+
+**Een autopolis aan een voertuig koppelen.** Kies bij een polis van het type **Auto** het **Voertuig** dat ermee verzekerd is. Het voertuig neemt dan de verzekeringsdatum uit de polis over (die vervangt de datum bij het voertuig), je krijgt één reeks herinneringen, 30 en 7 dagen van tevoren, en de premies die de polis boekt tellen mee in de autokosten. Het voertuigscherm toont verzekeraar, premie en verlengdatum, en een tik opent de polis. Wordt een polis op dezelfde dag verlengd als de datum die al bij een voertuig staat, dan stelt het voertuigscherm voor ze te koppelen.
+
+**Documenten en claims.** Open een polis om het document te bewaren (PDF of foto, maximaal 5 bestanden van 5 MB) en claims bij te houden: datum, geclaimd bedrag, status (ingediend, uitbetaald of afgewezen) en een korte notitie. Een uitbetaalde claim kun je koppelen aan de inkomst waarop het geld binnenkwam. De polis toont dan de vastgelegde premies naast wat je hebt teruggekregen. Iedereen met toegang tot het account ziet claims en notities, dus zet er geen medische gegevens in die je niet wilt delen. Bij een versleuteld account kun je geen bestanden of notities toevoegen. Hiervoor is internet nodig, en als je de polis verwijdert, verdwijnen ook de documenten en claims.
 
 ## Web-app
 URL: https://ai-budget.pl/help/nl/web-app/

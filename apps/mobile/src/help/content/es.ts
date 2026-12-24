@@ -4455,6 +4455,8 @@ Toca **Pólizas de seguro** encima de la lista de suscripciones (o busca **Segur
 La pantalla muestra cuánto cuestan tus pólizas activas al año y qué parte de tus ingresos de los últimos 12 meses suponen. Recibirás un aviso 30 y 7 días antes de la renovación, cuando aún puedes comparar ofertas. Cada prima se registra como gasto en su fecha de pago, así que no la añadas otra vez.
 
 **Vincular una póliza de coche a un vehículo.** En una póliza de tipo **Coche**, elige el **Vehículo** que asegura. El vehículo toma entonces la fecha del seguro de la póliza (sustituye a la anotada en el vehículo), recibes una sola serie de avisos, 30 y 7 días antes, y las primas registradas por la póliza cuentan en los gastos del coche. La pantalla del vehículo muestra la aseguradora, la prima y la fecha de renovación, y al tocar se abre la póliza. Si una póliza se renueva el mismo día que la fecha ya anotada en un vehículo, la pantalla del vehículo propone vincularlos.
+
+**Documentos y siniestros.** Abre una póliza para guardar su documento (PDF o foto, hasta 5 archivos de 5 MB) y registrar siniestros: fecha, importe reclamado, estado (enviado, pagado o rechazado) y una nota breve. Un siniestro pagado se puede vincular al ingreso que recibió el dinero. La póliza muestra entonces las primas registradas frente a lo recuperado. Todas las personas con acceso a la cuenta ven los siniestros y las notas, así que no escribas datos médicos que no quieras compartir. En una cuenta cifrada no se pueden añadir archivos ni notas. Hace falta conexión a internet, y al eliminar la póliza se eliminan también sus documentos y siniestros.
 `,
   },
   {

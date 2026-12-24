@@ -5229,11 +5229,15 @@ Le propriétaire du compte n’y a pas accès non plus. Vous seul pouvez modifie
 
 ## Supprimer un compte
 
-1. Ouvrez les Parametres du compte
-2. Faites defiler vers le bas et appuyez sur **Supprimer le compte**
-3. Confirmez la suppression
+1. Ouvrez les Paramètres du compte
+2. Faites défiler vers le bas et appuyez sur **Supprimer le compte**
+3. Lisez la confirmation. Appuyez sur **Exporter d’abord** pour garder une copie de vos données, ou sur **Supprimer**
 
-> **Attention :** La suppression d'un compte efface definitivement toutes ses donnees (depenses, revenus, budgets). Cette action est irreversible.
+Un compte supprimé disparaît pour toutes les personnes qui y avaient accès, et les applications connectées perdent l’accès à ce compte.
+
+### Récupérer un compte supprimé
+
+Le propriétaire peut le restaurer pendant 30 jours : ouvrez **Réglages → Comptes**, trouvez-le sous **Supprimés récemment** et appuyez sur **Restaurer**. Les membres retrouvent l’accès. Les applications connectées doivent être ajoutées à nouveau. Après 30 jours, le compte ne peut plus être restauré.
 
 ## Quitter un compte
 
@@ -5713,7 +5717,7 @@ Pour saisir un plein, ouvrez une dépense de carburant : si le compte a un véhi
 
 Les autres frais de voiture comptent aussi. Sur n'importe quelle dépense, la section **Voiture** permet de choisir le véhicule et le type : carburant, entretien, assurance, stationnement, taxes et frais ou autre (litres et compteur ne sont demandés que pour le carburant). Dans la fiche du véhicule, **Catégories de ce véhicule** l'automatise : choisissez un type, touchez les catégories (par exemple « Assurance auto » comme assurance), et leurs dépenses comptent pour la voiture — les anciennes dès l'enregistrement, les nouvelles à leur arrivée. La carte affiche alors les 12 derniers mois : le total, la moyenne mensuelle, chaque type et tous les frais par km. Les véhicules nécessitent une connexion internet. Supprimer un véhicule conserve les dépenses ; seuls le véhicule et ses statistiques disparaissent. Plusieurs à la fois : sur l'écran Transactions, recherchez (par exemple « Benzyna » ou « Parking »), sélectionnez les dépenses et choisissez **Attribuer au véhicule**, puis le véhicule et le type. Les pleins qui ont déjà des litres ne changent pas.
 
-**Échéances.** Dans la fiche du véhicule, indiquez le prochain renouvellement de l'assurance, le prochain contrôle technique, le prochain entretien et le kilométrage du prochain entretien (tout est facultatif ; la croix efface une date). Un rappel arrive 14 et 2 jours avant chaque date, et une fois quand le compteur d'un plein arrive à moins de 500 km de l'entretien. Les échéances dans les 30 jours ou déjà passées s'affichent en pastilles sur la carte du véhicule et sur son écran, dont la carte **Échéances** liste toutes les dates. Quand vous marquez une dépense comme assurance ou entretien, l'application propose de repousser cette échéance d'un an ; rien ne change sans votre confirmation.
+**Échéances.** Dans la fiche du véhicule, indiquez le prochain renouvellement de l'assurance, le prochain contrôle technique, le prochain entretien et le kilométrage du prochain entretien (tout est facultatif ; la croix efface une date). Un rappel arrive 14 et 2 jours avant chaque date, et une fois quand le compteur d'un plein arrive à moins de 500 km de l'entretien. Les échéances dans les 30 jours ou déjà passées s'affichent en pastilles sur la carte du véhicule et sur son écran, dont la carte **Échéances** liste toutes les dates. Quand vous marquez une dépense comme assurance ou entretien, l'application propose de repousser cette échéance d'un an ; rien ne change sans votre confirmation. Si un contrat d’assurance auto est lié au véhicule, la date d’assurance et ses rappels (30 et 7 jours avant) viennent du contrat.
 
 ## Factures d'énergie
 
@@ -6604,7 +6608,9 @@ Un crédit immobilier, auto ou à la consommation a son propre écran **Prêts e
 
 Vous voyez le reste à rembourser, la part remboursée, les intérêts payés, la prochaine échéance, la date de fin et le tableau complet. Saisissez un **versement en plus chaque mois** pour voir de combien le prêt se terminerait plus tôt et les intérêts économisés.
 
-Le tableau est une estimation pour des mensualités constantes payées à temps. Après un remboursement anticipé ou un changement de taux, utilisez **Ajuster au solde de la banque** : saisissez le capital restant et la suite est recalculée. Les prêts nécessitent une connexion. En ajouter un n’enregistre aucune dépense.
+**Si votre taux change**, ouvrez le prêt et, sous **Changements de taux**, saisissez le nouveau taux et la date à partir de laquelle il s’applique, indiquez si la banque garde la durée ou la mensualité, puis touchez **Le taux a changé**. Les échéances jusqu’à cette date ne changent pas ; la première après elle utilise le nouveau taux. Vous voyez comment la mensualité ou la date de fin ont changé. Le taux du formulaire est celui du début : si vous l’avez déjà remplacé par le nouveau, remettez d’abord l’ancien.
+
+Le tableau est une estimation pour des mensualités constantes payées à temps. Après un remboursement anticipé, utilisez **Ajuster au solde de la banque** : saisissez le capital restant et la suite est recalculée. Les prêts nécessitent une connexion. En ajouter un n’enregistre aucune dépense.
 
 ## Notifications push
 
@@ -7696,6 +7702,10 @@ Les abonnements résiliés passent dans la section **Résiliés** et une carte i
 Touchez **Contrats d’assurance** au-dessus de la liste des abonnements (ou cherchez **Assurances** dans toutes les fonctions) pour réunir vos contrats habitation, santé, vie, voyage, animal et auto. Indiquez l’assureur, le type, la cotisation, la fréquence, la date du prochain paiement et, si vous le souhaitez, le numéro de contrat et la catégorie de dépense. Si vous payez plus d’une fois par an, indiquez aussi la date de renouvellement.
 
 L’écran affiche le coût annuel de vos contrats actifs et la part de vos revenus des 12 derniers mois qu’il représente. Un rappel arrive 30 et 7 jours avant le renouvellement, quand il est encore temps de comparer. Chaque cotisation est enregistrée comme dépense à sa date de paiement : ne l’ajoutez pas une seconde fois.
+
+**Lier un contrat auto à un véhicule.** Sur un contrat de type **Voiture**, choisissez le **Véhicule** assuré. Le véhicule reprend alors la date d’assurance du contrat (elle remplace celle saisie sur le véhicule), vous recevez une seule série de rappels, 30 et 7 jours avant, et les primes enregistrées par le contrat comptent dans les dépenses de la voiture. L’écran du véhicule affiche l’assureur, la prime et la date de renouvellement, et un appui ouvre le contrat. Si un contrat se renouvelle le même jour que la date déjà saisie sur un véhicule, l’écran du véhicule propose de les lier.
+
+**Documents et sinistres.** Ouvrez un contrat pour conserver son document (PDF ou photo, jusqu’à 5 fichiers de 5 Mo) et noter les sinistres : date, montant réclamé, statut (envoyé, payé ou refusé) et une courte note. Un sinistre payé peut être lié au revenu qui a reçu l’argent. Le contrat affiche alors les primes enregistrées face à ce que vous avez récupéré. Toute personne ayant accès au compte voit les sinistres et les notes : n’y mettez pas de détails médicaux que vous ne voulez pas partager. Sur un compte chiffré, il est impossible d’ajouter des fichiers ou des notes. Une connexion internet est nécessaire, et supprimer le contrat supprime aussi ses documents et sinistres.
 
 ## Application web
 URL: https://ai-budget.pl/help/fr/web-app/

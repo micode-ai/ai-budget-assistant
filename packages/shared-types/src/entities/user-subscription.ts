@@ -42,3 +42,32 @@ export interface UserSubscription {
   createdAt: string;
   updatedAt: string;
 }
+
+export type InsuranceClaimStatus = 'sent' | 'paid' | 'rejected';
+
+export interface InsuranceClaim {
+  id: string;
+  date: string;
+  amount: number;
+  currencyCode: string;
+  status: InsuranceClaimStatus;
+  note: string | null;
+  /** The income that received the payout; only on a paid claim. */
+  income: { id: string; amount: number; currencyCode: string; date: string; description: string | null } | null;
+}
+
+/** Files and claims kept on one insurance policy. */
+export interface PolicyRecord {
+  documents: import('./expense').ExpenseDocumentMeta[];
+  claims: InsuranceClaim[];
+  totals: {
+    currencyCode: string;
+    /** Null when the account's amounts are end-to-end encrypted. */
+    premiumsPaid: number | null;
+    claimsReceived: number;
+    claimsPending: number;
+    fxApproximate: boolean;
+  };
+  /** Encrypted account: no new files and no claim notes. */
+  encrypted: boolean;
+}

@@ -4491,6 +4491,8 @@ Dotknij **Polisy ubezpieczeniowe** nad listą subskrypcji (albo znajdź **Ubezpi
 Ekran pokazuje, ile aktywne polisy kosztują rocznie i jaka to część przychodów z ostatnich 12 miesięcy. Przypomnienie dostaniesz 30 i 7 dni przed odnowieniem, gdy jest jeszcze czas porównać oferty. Każda składka jest zapisywana jako wydatek w dniu płatności, więc nie dodawaj jej drugi raz.
 
 **Powiązanie polisy samochodowej z pojazdem.** W polisie typu **Samochód** wybierz ubezpieczony **Pojazd**. Pojazd bierze wtedy datę ubezpieczenia z polisy (zastępuje ona datę wpisaną przy pojeździe), dostajesz jeden zestaw przypomnień, 30 i 7 dni wcześniej, a składki zapisane przez polisę liczą się do kosztów auta. Ekran pojazdu pokazuje ubezpieczyciela, składkę i datę odnowienia, a dotknięcie otwiera polisę. Jeśli polisa odnawia się tego samego dnia co data wpisana przy pojeździe, ekran pojazdu proponuje je powiązać.
+
+**Dokumenty i szkody.** Otwórz polisę, aby przechować jej dokument (PDF lub zdjęcie, do 5 plików po 5 MB) i zapisywać zgłoszenia szkód: datę, zgłoszoną kwotę, status (wysłane, wypłacone lub odrzucone) i krótką notatkę. Wypłacone zgłoszenie można połączyć z przychodem, na który wpłynęły pieniądze. Polisa pokazuje wtedy zapisane składki obok tego, co udało się odzyskać. Zgłoszenia i notatki widzą wszyscy z dostępem do konta, więc nie wpisuj danych medycznych, których nie chcesz udostępniać. Na zaszyfrowanym koncie nie można dodawać plików ani notatek. Potrzebne jest połączenie z internetem, a usunięcie polisy usuwa też jej dokumenty i zgłoszenia.
 `,
   },
   {

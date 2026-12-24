@@ -607,6 +607,7 @@ Newest last within each section.
 - 2026-12-16 (no issue, query ritual) — the 12-16 GSC alert (-51% site) is -23% week on week; the base still holds the pre-11-28 peak. Real: the EN blog lost rank on 11-26/27 (position ~8 → 25–45) after the November core update, and a second step on 12-11 (~494 → ~275/day) follows the December spam update and sits on the PL bank pages at unchanged position. Not technical (checked live). Page `features/marketing-site.md`.
 - 2026-12-17 · query — Google Play Product Requirements (DEX >10 MB needs 25% R8 coverage; P90 memory) checked in Play Console on 1.56.1: DEX 14.2 MB, optimization "High", obfuscation 92% — compliant; memory metrics unavailable at ≤100 installs. Filed on `features/android-releases.md`.
 - 2026-12-17 · query — Play "Location permissions" declaration (deadline 2027-01-28) asks only about ACCESS_FINE_LOCATION; the app uses location in the foreground only. Shopping Mode (foreground-service location, store arrival) is still only on `feature/shopping-mode`, so it stays out of the declaration until re-landed — filed on `features/shopping-mode.md`.
+- 2026-12-24 · [ABA-1018](https://github.com/micode-ai/ai-budget-assistant/issues/1061) — insurance policies keep their own files and a claim log (`policy_documents`, `insurance_claims`); health notes stay out of AI/bots and are refused on encrypted accounts; deleting a policy now destroys data. Pages: insurance-policies, expense-documents.
 
 ## Lint passes
 

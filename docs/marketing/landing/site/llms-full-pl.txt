@@ -6640,11 +6640,15 @@ Właściciel konta też nie widzi szczegółów. Tylko Ty możesz edytować, usu
 
 ## Usuwanie konta
 
-1. Otworz Ustawienia konta
-2. Przewin na dol i dotknij **Usun konto**
-3. Potwierdz usuniecie
+1. Otwórz Ustawienia konta
+2. Przewiń na dół i dotknij **Usuń konto**
+3. Przeczytaj potwierdzenie. Dotknij **Najpierw eksportuj**, jeśli chcesz mieć kopię danych, albo **Usuń**
 
-> **Ostrzezenie:** Usuniecie konta trwale usuwa wszystkie jego dane (wydatki, przychody, budzety). Ta akcja nie moze byc cofnieta.
+Usunięte konto znika dla wszystkich, którzy mieli do niego dostęp, a połączone aplikacje tracą do niego dostęp.
+
+### Przywracanie usuniętego konta
+
+Właściciel może je przywrócić przez 30 dni: otwórz **Ustawienia → Konta**, znajdź je w sekcji **Ostatnio usunięte** i dotknij **Przywróć**. Członkowie odzyskują dostęp. Połączone aplikacje trzeba dodać ponownie. Po 30 dniach konta nie można już przywrócić.
 
 ## Opuszczanie konta
 
@@ -7128,7 +7132,7 @@ Aby zapisać tankowanie, otwórz wydatek na paliwo: jeśli konto ma pojazd, wyda
 
 Liczą się też inne koszty auta. Przy dowolnym wydatku sekcja **Samochód** pozwala wybrać pojazd i rodzaj: paliwo, serwis, ubezpieczenie, parkowanie, podatki i opłaty albo inne (litry i przebieg są potrzebne tylko przy paliwie). W oknie pojazdu **Kategorie tego pojazdu** robią to automatycznie: wybierz rodzaj, stuknij kategorie (np. „Ubezpieczenie auta” jako ubezpieczenie), a ich wydatki liczą się dla auta — wcześniejsze po zapisaniu, nowe na bieżąco. Karta pokazuje wtedy ostatnie 12 miesięcy: sumę, średnią miesięczną, każdy rodzaj i wszystkie koszty za kilometr. Pojazdy wymagają połączenia z internetem. Usunięcie pojazdu zachowuje wydatki; znikają tylko pojazd i jego statystyki. Wiele naraz: na ekranie Transakcje wyszukaj (np. „Benzyna” lub „Parking”), zaznacz wydatki i wybierz **Przypisz do pojazdu**, a potem pojazd i rodzaj. Tankowania z litrami pozostają bez zmian.
 
-**Terminy.** W karcie pojazdu ustaw termin odnowienia ubezpieczenia, następnego przeglądu, następnego serwisu oraz przebieg, przy którym wypada serwis (wszystko opcjonalne; krzyżyk czyści termin). Przypomnienie przychodzi 14 i 2 dni przed każdą datą oraz raz, gdy przebieg z tankowania zbliży się na 500 km do serwisu. Terminy przypadające w ciągu 30 dni lub już minione widać jako etykiety na karcie pojazdu i na jego ekranie, gdzie karta **Terminy** pokazuje wszystkie daty. Gdy oznaczysz wydatek jako ubezpieczenie lub serwis, aplikacja zaproponuje przesunięcie tego terminu o rok; nic się nie zmienia bez Twojego potwierdzenia.
+**Terminy.** W karcie pojazdu ustaw termin odnowienia ubezpieczenia, następnego przeglądu, następnego serwisu oraz przebieg, przy którym wypada serwis (wszystko opcjonalne; krzyżyk czyści termin). Przypomnienie przychodzi 14 i 2 dni przed każdą datą oraz raz, gdy przebieg z tankowania zbliży się na 500 km do serwisu. Terminy przypadające w ciągu 30 dni lub już minione widać jako etykiety na karcie pojazdu i na jego ekranie, gdzie karta **Terminy** pokazuje wszystkie daty. Gdy oznaczysz wydatek jako ubezpieczenie lub serwis, aplikacja zaproponuje przesunięcie tego terminu o rok; nic się nie zmienia bez Twojego potwierdzenia. Jeśli z pojazdem powiązana jest polisa samochodowa, data ubezpieczenia i przypomnienia (30 i 7 dni wcześniej) pochodzą z polisy.
 
 ## Media
 
@@ -8020,7 +8024,9 @@ Hipoteka, kredyt samochodowy lub gotówkowy mają własny ekran **Kredyty i hipo
 
 Zobaczysz, ile zostało do spłaty, jaką część kapitału spłacono, zapłacone odsetki, następną ratę, datę spłaty i cały harmonogram. Wpisz **nadpłatę co miesiąc**, aby sprawdzić, o ile wcześniej skończy się kredyt i ile odsetek zaoszczędzisz.
 
-Harmonogram to szacunek dla rat równych płaconych na czas. Po nadpłacie lub zmianie oprocentowania użyj **Uzgodnij saldo z bankiem**: wpisz saldo z banku, a reszta harmonogramu zostanie przeliczona. Kredyty wymagają internetu. Dodanie kredytu nie tworzy wydatku.
+**Gdy bank zmieni oprocentowanie**, otwórz kredyt i w sekcji **Zmiany oprocentowania** wpisz nową stawkę i datę, od której obowiązuje, wybierz, czy bank zachowuje okres czy ratę, i dotknij **Zmieniło się oprocentowanie**. Raty do tego dnia pozostają bez zmian, pierwsza po nim jest liczona według nowej stawki. Widać, jak zmieniła się rata lub data spłaty. Oprocentowanie w formularzu kredytu to stawka początkowa: jeśli zastąpiłeś ją już nową, najpierw przywróć pierwotną.
+
+Harmonogram to szacunek dla rat równych płaconych na czas. Po nadpłacie użyj **Uzgodnij saldo z bankiem**: wpisz saldo z banku, a reszta harmonogramu zostanie przeliczona. Kredyty wymagają internetu. Dodanie kredytu nie tworzy wydatku.
 
 ## Powiadomienia push
 
@@ -9145,6 +9151,10 @@ Anulowane subskrypcje trafiają do sekcji **Anulowane**, a karta pokazuje, ile o
 Dotknij **Polisy ubezpieczeniowe** nad listą subskrypcji (albo znajdź **Ubezpieczenia** we wszystkich funkcjach), aby trzymać polisy na dom, zdrowie, życie, podróże, zwierzę i samochód w jednym miejscu. Podaj ubezpieczyciela, rodzaj, składkę, częstotliwość, datę następnej płatności i opcjonalnie numer polisy oraz kategorię wydatku. Jeśli płacisz częściej niż raz w roku, podaj też datę odnowienia polisy.
 
 Ekran pokazuje, ile aktywne polisy kosztują rocznie i jaka to część przychodów z ostatnich 12 miesięcy. Przypomnienie dostaniesz 30 i 7 dni przed odnowieniem, gdy jest jeszcze czas porównać oferty. Każda składka jest zapisywana jako wydatek w dniu płatności, więc nie dodawaj jej drugi raz.
+
+**Powiązanie polisy samochodowej z pojazdem.** W polisie typu **Samochód** wybierz ubezpieczony **Pojazd**. Pojazd bierze wtedy datę ubezpieczenia z polisy (zastępuje ona datę wpisaną przy pojeździe), dostajesz jeden zestaw przypomnień, 30 i 7 dni wcześniej, a składki zapisane przez polisę liczą się do kosztów auta. Ekran pojazdu pokazuje ubezpieczyciela, składkę i datę odnowienia, a dotknięcie otwiera polisę. Jeśli polisa odnawia się tego samego dnia co data wpisana przy pojeździe, ekran pojazdu proponuje je powiązać.
+
+**Dokumenty i szkody.** Otwórz polisę, aby przechować jej dokument (PDF lub zdjęcie, do 5 plików po 5 MB) i zapisywać zgłoszenia szkód: datę, zgłoszoną kwotę, status (wysłane, wypłacone lub odrzucone) i krótką notatkę. Wypłacone zgłoszenie można połączyć z przychodem, na który wpłynęły pieniądze. Polisa pokazuje wtedy zapisane składki obok tego, co udało się odzyskać. Zgłoszenia i notatki widzą wszyscy z dostępem do konta, więc nie wpisuj danych medycznych, których nie chcesz udostępniać. Na zaszyfrowanym koncie nie można dodawać plików ani notatek. Potrzebne jest połączenie z internetem, a usunięcie polisy usuwa też jej dokumenty i zgłoszenia.
 
 ## Aplikacja webowa
 URL: https://ai-budget.pl/help/pl/web-app/

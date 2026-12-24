@@ -257,6 +257,33 @@ export class DataExportService {
       bytes += size;
       for (const f of files) await zip.addFile(f.name, f.data, date);
     }
+    // A policy has no author, so its files go only to the account's owner.
+    if (!authorUserId) return this.addPolicyFiles(zip, folder, accountId, bytes);
+    return { bytes, incomplete: false };
+  }
+
+  private async addPolicyFiles(
+    zip: ZipStreamWriter,
+    folder: string,
+    accountId: string,
+    startBytes: number,
+  ): Promise<{ bytes: number; incomplete: boolean }> {
+    const rows = await this.prisma.policyDocument.findMany({
+      where: { subscription: { accountId } },
+      select: { id: true, sizeBytes: true },
+      orderBy: { createdAt: 'asc' },
+    });
+    let bytes = startBytes;
+    for (const { id, sizeBytes } of rows) {
+      if (bytes + sizeBytes > DATA_EXPORT_MAX_ATTACHMENT_BYTES) return { bytes, incomplete: true };
+      const doc = await this.prisma.policyDocument.findFirst({
+        where: { id, subscription: { accountId } },
+        select: { name: true, data: true, createdAt: true },
+      });
+      if (!doc) continue;
+      bytes += sizeBytes;
+      await zip.addFile(`${folder}/policies/${id.slice(0, 8)}_${safeName(doc.name, 'attachment')}`, doc.data, doc.createdAt);
+    }
     return { bytes, incomplete: false };
   }
 }

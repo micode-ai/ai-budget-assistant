@@ -6,7 +6,9 @@ import {
   IsIn,
   IsDateString,
   Min,
+  Max,
   MaxLength,
+  ValidateIf,
 } from 'class-validator';
 
 const BILLING_CYCLES = ['monthly', 'yearly', 'quarterly', 'weekly'] as const;
@@ -127,4 +129,58 @@ export class UpdateUserSubscriptionDto {
   @IsString()
   @MaxLength(100)
   vehicleId?: string | null;
+}
+
+export const CLAIM_STATUSES = ['sent', 'paid', 'rejected'] as const;
+type ClaimStatus = (typeof CLAIM_STATUSES)[number];
+
+export class CreateInsuranceClaimDto {
+  @IsDateString()
+  date: string;
+
+  @IsNumber()
+  @Min(0.01)
+  @Max(9999999999)
+  amount: number;
+
+  @IsOptional()
+  @IsIn(CLAIM_STATUSES)
+  status?: ClaimStatus;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  note?: string | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  incomeId?: string | null;
+}
+
+// `ValidateIf`, not `IsOptional`, on the required columns: an explicit null must be refused.
+export class UpdateInsuranceClaimDto {
+  @ValidateIf((_, v) => v !== undefined)
+  @IsDateString()
+  date?: string;
+
+  @ValidateIf((_, v) => v !== undefined)
+  @IsNumber()
+  @Min(0.01)
+  @Max(9999999999)
+  amount?: number;
+
+  @ValidateIf((_, v) => v !== undefined)
+  @IsIn(CLAIM_STATUSES)
+  status?: ClaimStatus;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  note?: string | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  incomeId?: string | null;
 }

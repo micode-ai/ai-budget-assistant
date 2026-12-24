@@ -12,6 +12,7 @@ An expense can carry up to 3 attached files (PDF, JPEG, PNG or WebP, 5 MB each) 
 ## Key concepts
 **A new table, not `expense_receipt_parts`.** Parts are an ordered top-to-bottom receipt that OCR/AI paths read and are image-only by contract (`parts_with_pdf`). Documents are unordered proof, carry a name, and no model ever reads them.
 **Photos are downscaled** on the device with `compressAndEncodeImage` before upload; a PDF is sent as picked. Opening materializes a file via `materializeNamedDocument` (data URL on web, where `a.download` carries the name), shares it, then releases it; base64 is never kept in state. On Android the share target names the attachment after the FILE, so the file is written under the document's own name (`shareFileName` sanitises it and fixes the extension) inside its own `share-<n>` cache folder, which `releaseReceipt` removes with it.
+The list/add/open/delete card is `src/components/shared/DocumentsCard.tsx`, shared with [insurance policy files](insurance-policies.md); change it for both.
 **Free on every tier**; the 3 x 5 MB caps are the quota.
 
 ## Invariants
