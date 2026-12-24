@@ -593,6 +593,7 @@ Newest last within each section.
 - 2026-12-24 · [ABA-1024](https://github.com/micode-ai/ai-budget-assistant/issues/1067) — `expenseStore` actions live in `expense*Actions.ts` modules that take `set`/`get`; a split that moves only the sync lets the closure grow back. Pages: mobile-app, payment-method, tip-tracking.
 - 2026-12-24 · [ABA-1025](https://github.com/micode-ai/ai-budget-assistant/issues/1068) — every OpenAI model id lives in `ai-models.ts`, keyed by purpose, and a spec rejects a literal elsewhere. Page: ai-engineering-conventions.
 - 2026-12-24 · [ABA-1026](https://github.com/micode-ai/ai-budget-assistant/issues/1069) — root stack screen options moved from JSX to `src/navigation/routes.ts`, checked against `app/` by a test; `wallet/[id]` had no header. Pages: mobile-app, first-run-onboarding.
+- 2026-12-24 · [ABA-1027](https://github.com/micode-ai/ai-budget-assistant/issues/1070) — the shopping list route was split again into two hooks and five components; the page now says where new behaviour goes. Page: `features/shopping-list.md`.
 
 ## Queries
 

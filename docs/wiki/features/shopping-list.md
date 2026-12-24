@@ -18,6 +18,9 @@ on the receipt price-history corpus, restock predictions, and deal detection.
 - `apps/mobile/app/shopping-list/{index,compare,map}.tsx` — doors: the Shopping list section of the Plan
   tab (its "+" opens `/shopping-list?add=1`, open to viewers) and the home quick action; the Settings row
   is gone (ABA-931, [plan-tab](plan-tab.md))
+- The list screen's route only composes: `src/hooks/useShoppingListManagement.ts` (lists, templates,
+  budget cap, share link, name sheet), `src/hooks/useShoppingListItems.ts` (add and edit sheets,
+  suggestion chips) and the sections in `src/components/shopping-list/`
 - `apps/api/src/modules/shopping-list/shopping-list-guest.controller.ts` — the public guest
   surface, `apps/api/src/modules/shopping-list/helpers/guest-list-page{,-i18n}.ts`
 
@@ -41,6 +44,9 @@ soft delete. They mirror the in-memory `merchantRulesStore` precedent rather tha
 
 ## Invariants
 
+- **A new shopping feature does not land in the route file.** Its handlers go into one of the two
+  hooks (or a new one), its UI into a component with its own styles. The route grew back after each
+  earlier split because every feature was added inline.
 - **The guest toggle is Post/Redirect/Get.** `POST /sl/:token/items/:itemId/toggle` answers 303 to `/sl/:token`; rendering the page straight from the POST let a refresh re-submit and flip the item back ([ABA-600](https://github.com/micode-ai/ai-budget-assistant/issues/624)). Each row is one submit button with a drawn tick box — a `disabled` checkbox inside the button swallowed clicks on the box.
 - **On web the share button copies the link.** `shareLinkOrCopy` falls back to the clipboard when `Share.share` rejects (a desktop browser); only a failed create is reported as an error.
 
@@ -270,7 +276,7 @@ ABA-330 (M1–M6) · ABA-332 (the shopping hub quick action) · ABA-348 (archive
 AI chat add tool) · ABA-350 (push de-duplication) · ABA-352 and ABA-429 (screen decomposition,
 twice — it grew back once) · ABA-360 (remove and query chat tools) · ABA-455 (the ledger
 generalised) · ABA-531 and ABA-545 (receipt reconciliation, mobile then bots) · ABA-548
-(templates) · ABA-587 (guest share link) · ABA-622 (item prices, totals, receipt price hint) · ABA-623 (price-tag scan) · ABA-624 (in-page web camera).
+(templates) · ABA-587 (guest share link) · ABA-622 (item prices, totals, receipt price hint) · ABA-623 (price-tag scan) · ABA-624 (in-page web camera) · ABA-1027 (screen split a third time).
 
 ## Known gaps
 
