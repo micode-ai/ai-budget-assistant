@@ -595,6 +595,7 @@ Newest last within each section.
 - 2026-12-24 · [ABA-1026](https://github.com/micode-ai/ai-budget-assistant/issues/1069) — root stack screen options moved from JSX to `src/navigation/routes.ts`, checked against `app/` by a test; `wallet/[id]` had no header. Pages: mobile-app, first-run-onboarding.
 - 2026-12-24 · [ABA-1027](https://github.com/micode-ai/ai-budget-assistant/issues/1070) — the shopping list route was split again into two hooks and five components; the page now says where new behaviour goes. Page: `features/shopping-list.md`.
 - 2026-12-24 · [ABA-1028](https://github.com/micode-ai/ai-budget-assistant/issues/1071) — line items and receipt storage moved out of `ExpensesService` into their own services, shared pieces into utils; a source-check spec that reads one file by path had been failing since ABA-1022 moved a lookup out of it. Pages: expenses-service, receipt-vault, long-receipt, receipt-line-discounts, client-id-resolution, receipt-confirm-items
+- 2026-12-24 · [ABA-1029](https://github.com/micode-ai/ai-budget-assistant/issues/1072) — desktop transactions state moved into hooks, so facet and dialog rules are testable without the screen. Page: desktop-transactions-screen.
 
 ## Queries
 

@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { View, Text, TextInput, Pressable, ScrollView, ActivityIndicator, useWindowDimensions } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { View, Text, ScrollView, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useAccountStore } from '@/stores/accountStore';
 import { useExpensesScreenData, type ActiveTab } from '@/features/expenses/useExpensesScreenData';
-import { rowId, facetValue, type ActiveFacets, type LedgerRow } from '@/features/expenses/desktopTable';
+import { rowId, type LedgerRow } from '@/features/expenses/desktopTable';
 import { trimToVisible } from '@/features/expenses/desktopSelection';
 import { getMoveTargets } from '@/features/expenses/moveTargets';
 import { canMoveExpenseRow } from '@/features/groups/groupBudgetMirror';
@@ -16,29 +16,28 @@ import { buildExpenseMapPoints } from '@/components/map/buildMapPoints';
 import { UncategorizedBanner } from '@/components/categorize/UncategorizedBanner';
 import { InboundReceiptsBanner } from '@/components/inboundMail/InboundReceiptsBanner';
 import { FACET_RAIL_MIN_WIDTH } from '@/components/webLayout.constants';
-import { BulkActionBar } from '@/components/BulkActionBar';
 import { SummaryStrip } from './SummaryStrip';
 import { TransactionTable } from './TransactionTable';
 import { SavedViewsBar } from '../SavedViewsBar';
 import { ResumeDraftRow } from '../ResumeDraftRow';
-import { useExpenseDraftStore } from '@/stores/expenseDraftStore';
 import { ClearedBar } from '../ClearedBar';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useExchangeRateStore } from '@/stores/exchangeRateStore';
-import { SelectionTotalChip } from '@/components/expenses/SelectionTotalChip';
 import { summariseSelection } from '@/features/expenses/selectionTotal';
 import type { Expense } from '@budget/shared-types';
-import { captureView, type SavedView, type ScreenFilterState } from '@/features/expenses/savedViews';
-import { FacetRail, FacetRailTrigger, type KindFacet, type PeriodFacet } from './FacetRail';
+import { captureView } from '@/features/expenses/savedViews';
+import { FacetRail } from './FacetRail';
 import { RowContextMenu } from './RowContextMenu';
 import { ExpensesDesktopDialogs } from './ExpensesDesktopDialogs';
 import { useVehicles } from '@/features/vehicles/useVehicles';
 import { usePets } from '@/features/pets/usePets';
 import { useCommentCounts } from '@/features/transactionComments/useTransactionComments';
-import { replaceMergedMerchants } from '@/features/contextHints/merchantHints';
-import { pickScreenSlot, TRANSACTIONS_SLOT_ORDER } from '@/features/contextHints/pickScreenSlot';
-import { useSavedFilterHint } from '@/features/contextHints/useSavedFilterHint';
 import { PostSaveHintSlot } from '@/components/shared/PostSaveHintSlot';
+import { useLedgerFacets } from '@/features/expenses/useLedgerFacets';
+import { useDesktopCreateDialog } from '@/features/expenses/useDesktopCreateDialog';
+import { useTransactionsHintSlots } from '@/features/contextHints/useTransactionsHintSlots';
+import { DesktopTopBar } from './DesktopTopBar';
+import { DesktopBulkBar } from './DesktopBulkBar';
 
 /** The Map toggle only ever applied to the expenses stream (income carries no
  *  location) — mirrors the exact conditional `ExpensesMobile` uses, so a
@@ -46,36 +45,6 @@ import { PostSaveHintSlot } from '@/components/shared/PostSaveHintSlot';
 function isExpensesTab(tab: ActiveTab): boolean {
   return tab === 'expenses';
 }
-
-/**
- * Strict intersection, both directions — no kind is exempt from a group.
- * `Income` has its own `categoryId` (`packages/shared-types/src/entities/income.ts`;
- * `TransactionTable`'s `rowCategoryId` already reads and renders it), so an
- * income row matches a chosen `categoryId` set iff its own categoryId is in
- * it, exactly like an expense row. `merchant` is the one field genuinely
- * absent from `Income`, so an income row never matches a chosen `merchant`
- * set, full stop — reusing `desktopTable.ts`'s `facetValue` (the single place
- * that decides which field a row has for a given key) is what keeps this in
- * lockstep with `facetCounts`/`countsForFacet`, which apply the identical
- * rule when computing the counts shown beside each option.
- *
- * (An earlier version of this function let ANY selection vacuously pass for
- * income, reasoning that `facetCounts` only ever counts expenses anyway. That
- * was built around a trap that doesn't actually exist: `countsForFacet`
- * already narrows every OTHER group's counts by whatever is active, so
- * picking a facet that would produce zero income rows shows 0 right there in
- * the rail before the user clicks — the same mechanism that prevents a
- * confusing empty result for any other combination.)
- */
-function matchesDynamicFacet(row: LedgerRow, chosen: string[], key: 'categoryId' | 'merchant'): boolean {
-  if (chosen.length === 0) return true;
-  if (key === 'merchant' && row.kind !== 'expense') return false;
-  const value = facetValue(row, key);
-  const bucket = typeof value === 'string' && value.length > 0 ? value : '';
-  return chosen.includes(bucket);
-}
-
-const RESUME_DRAFT = { resumeDraft: '1' };
 
 /**
  * Desktop transactions screen (design spec decision 3): a facet rail beside
@@ -87,17 +56,13 @@ const RESUME_DRAFT = { resumeDraft: '1' };
  * `ExpenseDialog` (task 5); the checkbox column, shift-click, and the row
  * context menu (task 6) drive bulk actions on top of that same row set.
  *
- * `FacetRail` (+ `FacetRailTrigger`), `TransactionTable`, `RowContextMenu`,
- * and `ExpensesDesktopDialogs` (the ledger-row view/edit dialog, the create
- * dialog, and the two bulk-action pickers — every overlay this screen can
- * have open except the row context menu, which isn't a dialog) each live in
- * their own file in this directory, mirroring `AnalyticsDesktop.tsx`'s
- * extraction (`docs/tech-debt/analytics-desktop-screen-god-file.md`, closed)
- * — this component is a thin composition root that owns the facet/selection/
- * keyboard-nav STATE those pieces render from, not their JSX. A new desktop-
- * transactions concern should get its own file here (or a new prop on an
- * existing one), not another inline block in this component
- * (`docs/tech-debt/expenses-desktop-screen-god-file.md`).
+ * This component is layout and wiring. What the screen shows comes from
+ * `useLedgerFacets`, the create dialog's state from `useDesktopCreateDialog`,
+ * the one-hint-per-screen rule from `useTransactionsHintSlots`; the top bar,
+ * bulk bar, rail, table, row menu and dialogs each have their own file in this
+ * directory. A new desktop-transactions concern gets its own hook or file, not
+ * another inline block here
+ * (`docs/tech-debt/expenses-desktop-component-regrowth.md`).
  */
 export function ExpensesDesktop() {
   const { t } = useTranslation();
@@ -177,69 +142,49 @@ export function ExpensesDesktop() {
   // Edit action (below); a plain row click always opens read-only, matching
   // the pre-existing behaviour for that path.
   const [dialogInitialEditing, setDialogInitialEditing] = useState(false);
-  // Task 3 (ABA-500): which create dialog is open, if any. `handleAddExpense`
-  // (from `useExpensesScreenData`) stays untouched — it navigates to
-  // `/expense/new` and is still what the mobile FAB uses; desktop's own "+"
-  // buttons open `CreateDialog` in place instead, so they set this directly
-  // rather than calling that handler.
-  const [createKind, setCreateKind] = useState<'expense' | 'income' | null>(null);
-  const [resumingDraft, setResumingDraft] = useState(false);
-  const hasDraft = useExpenseDraftStore((s) => !!s.draft);
-  const resumeExpenseDraft = () => {
-    setResumingDraft(true);
-    setCreateKind('expense');
-  };
+  const { createKind, createInitial, hasDraft, openCreate, resumeDraft, closeCreate } = useDesktopCreateDialog();
   // Task 10: the categorize review, opened from one of the two uncategorized
   // banners above `SummaryStrip`. Tri-state like `createKind` — `null` means
   // closed, `'expense'`/`'income'` says which banner opened it.
   const [showCategorize, setShowCategorize] = useState<'expense' | 'income' | null>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [kind, setKind] = useState<KindFacet>('all');
-  const [active, setActive] = useState<ActiveFacets>({ categoryId: [], accountId: [], merchant: [] });
 
-  // The mobile store's OWN category/merchant filters are single-select
-  // (`categoryId: string | null`) or expense-only (`merchants`) — incompatible
-  // with this rail's multi-select, both-streams design (design spec decision
-  // 8 + task brief's "the semantics the existing merchant filter already
-  // uses"). Neutralising them once on mount stops a lingering mobile-set
-  // filter (e.g. from a live browser resize down to mobile width, picking
-  // something there via `ExpenseFilterBar`, then back up to desktop) from
-  // silently narrowing `expenses`/`incomes` a SECOND time underneath this
-  // rail's own filtering, invisible to anything rendered here. `dateRange`/
-  // `searchQuery` are left alone — this rail reuses those two as-is.
-  useEffect(() => {
-    if (expenseFilters.categoryId !== null || expenseFilters.merchants.length > 0 || incomeFilters.categoryId !== null) {
-      setExpenseFilters({ categoryId: null, merchants: [] });
-      setIncomeFilters({ categoryId: null });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const {
+    rows,
+    kindNarrowedRows,
+    visibleRows,
+    visibleExpenses,
+    kind,
+    setKind,
+    active,
+    activeFacetCount,
+    period,
+    customMonth,
+    customYear,
+    changePeriod,
+    changeCustomMonth,
+    changeSearch,
+    toggleFacetValue,
+    clearFacetGroup,
+    clearAllFacets,
+    replaceMerged,
+    savedViewState,
+    applySavedView,
+  } = useLedgerFacets({
+    expenses,
+    incomes,
+    searchQuery,
+    setSearchQuery,
+    expenseFilters,
+    setExpenseFilters,
+    incomeFilters,
+    setIncomeFilters,
+  });
 
-  // Both streams, always — decision 8. `expenses`/`incomes` are already
-  // period-filtered (the period facet writes straight into the same store
-  // filters `getFilteredExpenses`/`getFilteredIncomes` already read); the
-  // kind/category/merchant facets narrow further, below.
-  // "Unchecked only" (ABA-944) and "Recurring only" (ABA-946) are expense-only flags: an income
-  // can be neither, so with either on the incomes would otherwise slip through unfiltered.
-  const recurringOnlyActive = useExpenseStore((s) => !!s.filters.recurringOnly);
-  const expenseOnlyFlag = useExpenseStore(
-    (s) => !!s.filters.uncheckedOnly || !!s.filters.recurringOnly || !!s.filters.statementRange
-  );
-  const rows: LedgerRow[] = useMemo(
-    () => [
-      ...expenses.map((expense) => ({ kind: 'expense' as const, expense })),
-      ...(expenseOnlyFlag ? [] : incomes.map((income) => ({ kind: 'income' as const, income }))),
-    ],
-    [expenses, incomes, expenseOnlyFlag]
-  );
-
-  // Resolved from the FULL (pre-facet, pre-kind) row set, deliberately — a
-  // row the user opened stays open even if a filter narrowed it out of view
-  // in the meantime (impossible today, since the table beneath a modal is
-  // unreachable, but resolving from the unfiltered set costs nothing and
-  // avoids the dialog going blank under a future change to when facets can
-  // update). `undefined` (row deleted/synced away while open) collapses to
-  // `null`, which un-renders the dialog rather than crashing on a stale ref.
+  // Resolved from the FULL (pre-facet, pre-kind) row set, deliberately — a row
+  // the user opened stays open even if a filter narrowed it out of view.
+  // `undefined` (row deleted/synced away while open) collapses to `null`, which
+  // un-renders the dialog rather than crashing on a stale ref.
   const selectedRow = useMemo(
     () => rows.find((r) => rowId(r) === selectedRowId) ?? null,
     [rows, selectedRowId]
@@ -249,27 +194,6 @@ export function ExpensesDesktop() {
     setDialogInitialEditing(false);
   };
 
-  const kindNarrowedRows = useMemo(() => {
-    if (kind === 'all') return rows;
-    return rows.filter((r) => (kind === 'expenses' ? r.kind === 'expense' : r.kind === 'income'));
-  }, [rows, kind]);
-
-  // Union within a group (`chosen.includes(...)`), intersection across groups
-  // (both checks must pass) — the semantics the mobile merchant filter
-  // already used, now applied to category too.
-  const visibleRows = useMemo(
-    () =>
-      kindNarrowedRows.filter(
-        (r) =>
-          matchesDynamicFacet(r, active.categoryId, 'categoryId') && matchesDynamicFacet(r, active.merchant, 'merchant')
-      ),
-    [kindNarrowedRows, active]
-  );
-
-  const visibleExpenses = useMemo(
-    () => visibleRows.flatMap((r) => (r.kind === 'expense' ? [r.expense] : [])),
-    [visibleRows]
-  );
   const { points: mapPoints, missingCount } = useMemo(() => buildExpenseMapPoints(visibleExpenses), [visibleExpenses]);
 
   // Task 6 — the SET of currently visible, bulk-selectable ids: expense rows
@@ -344,7 +268,7 @@ export function ExpensesDesktop() {
     description: t('shortcuts.searchFocus'),
   });
 
-  // `n` opens the same "Add expense" dialog the button in this bar does.
+  // `n` opens the same "Add expense" dialog the top bar's button does.
   // No-ops while ANY dialog or menu is already open, rather than stacking a
   // second one — pressing `n` twice in a row must not silently reopen a
   // fresh, empty composer over one the user is mid-way through filling in.
@@ -352,88 +276,10 @@ export function ExpensesDesktop() {
     'n',
     () => {
       if (!keyboardNavEnabled) return;
-      setCreateKind('expense');
+      openCreate('expense');
     },
     { enabled: canEdit, description: canEdit ? t('shortcuts.newExpense') : undefined }
   );
-
-  const period = expenseFilters.dateRange;
-  const customMonth = expenseFilters.customMonth ?? new Date().getMonth();
-  const customYear = expenseFilters.customYear ?? new Date().getFullYear();
-
-  const handlePeriodChange = (next: PeriodFacet) => {
-    if (next === 'custom') {
-      const now = new Date();
-      const update = { dateRange: next, customMonth: now.getMonth(), customYear: now.getFullYear() };
-      setExpenseFilters(update);
-      setIncomeFilters(update);
-    } else {
-      setExpenseFilters({ dateRange: next });
-      setIncomeFilters({ dateRange: next });
-    }
-  };
-
-  const handleCustomMonthChange = (month: number, year: number) => {
-    setExpenseFilters({ customMonth: month, customYear: year });
-    setIncomeFilters({ customMonth: month, customYear: year });
-  };
-
-  const toggleFacetValue = (group: 'categoryId' | 'merchant', value: string) => {
-    setActive((prev) => {
-      const list = prev[group];
-      const next = list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
-      return { ...prev, [group]: next };
-    });
-  };
-
-  const clearFacetGroup = (group: 'categoryId' | 'merchant') => {
-    setActive((prev) => ({ ...prev, [group]: [] }));
-  };
-
-  const clearAllFacets = () => {
-    setActive({ categoryId: [], accountId: [], merchant: [] });
-    setKind('all');
-    handlePeriodChange('all');
-    useExpenseStore.getState().setFilters({ uncheckedOnly: false, recurringOnly: false });
-  };
-
-  // Saved views: the desktop snapshot is its multi-select facets + kind + period.
-  const savedViewState: ScreenFilterState = {
-    kind,
-    dateRange: period,
-    searchQuery,
-    categoryIds: active.categoryId,
-    merchants: active.merchant,
-  };
-  const applySavedView = (v: SavedView) => {
-    setKind(v.kind);
-    setActive({ categoryId: v.categoryIds, accountId: [], merchant: v.merchants });
-    if (v.period) handlePeriodChange(v.period);
-    handleSearchChange(v.query);
-  };
-
-  // "How many facet GROUPS currently narrow the view" — not a raw count of
-  // selected values, so picking 3 categories still reads as one active
-  // filter. Counted whenever a group is away from its neutral/"everything"
-  // value; period defaults to 'month' (the store's own default), so a brand
-  // new desktop session already reads as 1 — that filter was always silently
-  // there before this task, just never surfaced.
-  const activeFacetCount =
-    (period !== 'all' ? 1 : 0) +
-    (kind !== 'all' ? 1 : 0) +
-    (active.categoryId.length > 0 ? 1 : 0) +
-    (active.merchant.length > 0 ? 1 : 0) +
-    (recurringOnlyActive ? 1 : 0);
-
-  const handleSearchChange = (text: string) => {
-    // The mobile `handleSearchChange` writes only whichever store matches
-    // `activeTab`; here BOTH streams are always on screen, so both filters
-    // need the same query or one of the two streams would silently stop
-    // responding to the search box.
-    setSearchQuery(text);
-    setExpenseFilters({ searchQuery: text });
-    setIncomeFilters({ searchQuery: text });
-  };
 
   const onSelectRow = (row: LedgerRow) => {
     setSelectedRowId(rowId(row));
@@ -444,22 +290,15 @@ export function ExpensesDesktop() {
 
   const showMap = viewMode === 'map' && isExpensesTab(activeTab);
 
-  // One hint per screen: the post-save top slot ranks above H6 in the facet rail.
-  const [topHintShown, setTopHintShown] = useState(false);
-  const onTopHintShown = useCallback((shown: boolean) => setTopHintShown(shown), []);
-  // H14 under the saved-view chips ranks between them (TRANSACTIONS_SLOT_ORDER).
-  const filterVisit = useSavedFilterHint(savedViewState);
-  const [savedViewsHintShown, setSavedViewsHintShown] = useState(false);
-  const onSavedViewsHintShown = useCallback((shown: boolean) => setSavedViewsHintShown(shown), []);
-  const screenHintSlot = pickScreenSlot(TRANSACTIONS_SLOT_ORDER, {
-    transactionsTop: topHintShown,
-    savedViews: savedViewsHintShown,
-    merchantFilter: true,
-  });
-  const merchantHintSuppressed = screenHintSlot !== 'merchantFilter';
-  const [savedViewsHintNode, setSavedViewsHintNode] = useState<React.ReactNode | null>(null);
-  const onSavedViewsHintNode = useCallback((n: React.ReactNode | null) => setSavedViewsHintNode(n), []);
-  const savedViewsHintSuppressed = screenHintSlot !== 'savedViews';
+  const {
+    onTopHintShown,
+    filterVisit,
+    onSavedViewsHintShown,
+    onSavedViewsHintNode,
+    savedViewsHintNode,
+    savedViewsHintSuppressed,
+    merchantHintSuppressed,
+  } = useTransactionsHintSlots(savedViewState);
 
   const facetRailProps = {
     rows: kindNarrowedRows,
@@ -470,130 +309,34 @@ export function ExpensesDesktop() {
     onClearAll: clearAllFacets,
     activeFacetCount,
     period,
-    onPeriodChange: handlePeriodChange,
+    onPeriodChange: changePeriod,
     customMonth,
     customYear,
-    onCustomMonthChange: handleCustomMonthChange,
+    onCustomMonthChange: changeCustomMonth,
     kind,
     onKindChange: setKind,
-    onMerchantsMerged: (sources: string[], target: string) =>
-      setActive((a) => ({ ...a, merchant: replaceMergedMerchants(a.merchant, sources, target) })),
+    onMerchantsMerged: replaceMerged,
     merchantHintSuppressed,
   };
 
   return (
     <View style={styles.root}>
-      <View style={styles.topBar}>
-        <View style={styles.searchBox}>
-          <Ionicons name="search" size={16} color={theme.colors.textTertiary} />
-          <TextInput
-            ref={searchInputRef}
-            style={styles.searchInput}
-            value={searchQuery}
-            onChangeText={handleSearchChange}
-            placeholder={t('expenses.searchPlaceholder')}
-            placeholderTextColor={theme.colors.textTertiary}
-          />
-          {searchQuery.length > 0 && (
-            <Pressable onPress={() => handleSearchChange('')} accessibilityRole="button">
-              <Ionicons name="close-circle" size={16} color={theme.colors.textTertiary} />
-            </Pressable>
-          )}
-        </View>
-
-        <View style={styles.topBarRight}>
-          {collapsed && (
-            <FacetRailTrigger
-              activeCount={activeFacetCount}
-              open={dropdownOpen}
-              onPress={() => setDropdownOpen((v) => !v)}
-            />
-          )}
-
-          {isExpensesTab(activeTab) && (
-            <View style={styles.viewToggle}>
-              <Pressable
-                onPress={() => setViewMode('list')}
-                accessibilityRole="button"
-                style={[styles.viewToggleButton, viewMode === 'list' && styles.viewToggleButtonActive]}
-              >
-                <Ionicons
-                  name="list-outline"
-                  size={16}
-                  color={viewMode === 'list' ? theme.colors.primary : theme.colors.textSecondary}
-                />
-                <Text
-                  style={[styles.viewToggleText, viewMode === 'list' && styles.viewToggleTextActive]}
-                >
-                  {t('map.listView')}
-                </Text>
-              </Pressable>
-              <Pressable
-                onPress={() => setViewMode('map')}
-                accessibilityRole="button"
-                style={[styles.viewToggleButton, viewMode === 'map' && styles.viewToggleButtonActive]}
-              >
-                <Ionicons
-                  name="map-outline"
-                  size={16}
-                  color={viewMode === 'map' ? theme.colors.primary : theme.colors.textSecondary}
-                />
-                <Text
-                  style={[styles.viewToggleText, viewMode === 'map' && styles.viewToggleTextActive]}
-                >
-                  {t('map.mapView')}
-                </Text>
-              </Pressable>
-            </View>
-          )}
-
-          {/* The receipt vault (ABA-871): browsing saved receipts is a way of
-              finding a transaction, so it lives beside the transactions, not
-              in settings. Not behind canEdit — a viewer may read receipts. */}
-          <View style={styles.viewToggle}>
-            <Pressable
-              onPress={() => router.push('/receipts' as any)}
-              accessibilityRole="button"
-              style={styles.viewToggleButton}
-            >
-              <Ionicons name="receipt-outline" size={16} color={theme.colors.textSecondary} />
-              <Text style={styles.viewToggleText}>{t('receiptVault.title')}</Text>
-            </Pressable>
-          </View>
-
-          {canEdit && (
-            <>
-              {/* Income needs its own entry point here: this table shows both
-                  streams (decision 8), so an "add" affordance that can only
-                  ever produce an expense contradicts what is on screen. Kept
-                  secondary — spending is the far more frequent action, and two
-                  equally loud primary buttons would say otherwise.
-                  Both buttons open `CreateDialog` (task 3) instead of
-                  navigating — `handleAddExpense` stays untouched on the hook
-                  itself, since the mobile FAB still calls it to navigate to
-                  `/expense/new`; only these two desktop buttons no longer
-                  call it. */}
-              <Pressable
-                style={styles.addIncomeButton}
-                onPress={() => setCreateKind('income')}
-                accessibilityRole="button"
-              >
-                <Ionicons name="add" size={18} color={theme.colors.success} />
-                <Text style={styles.addIncomeButtonText}>{t('incomes.addIncome')}</Text>
-              </Pressable>
-              <Pressable
-                style={styles.addButton}
-                onPress={() => setCreateKind('expense')}
-                onLongPress={hasDraft ? resumeExpenseDraft : undefined}
-                accessibilityRole="button"
-              >
-                <Ionicons name="add" size={18} color={theme.colors.textInverse} />
-                <Text style={styles.addButtonText}>{t('expenses.addExpense')}</Text>
-              </Pressable>
-            </>
-          )}
-        </View>
-      </View>
+      <DesktopTopBar
+        searchInputRef={searchInputRef}
+        searchQuery={searchQuery}
+        onSearchChange={changeSearch}
+        collapsed={collapsed}
+        activeFacetCount={activeFacetCount}
+        facetsOpen={dropdownOpen}
+        onToggleFacets={() => setDropdownOpen((v) => !v)}
+        showViewToggle={isExpensesTab(activeTab)}
+        viewMode={viewMode}
+        onViewModeChange={setViewMode}
+        canEdit={canEdit}
+        onAddIncome={() => openCreate('income')}
+        onAddExpense={() => openCreate('expense')}
+        onResumeDraft={hasDraft ? resumeDraft : undefined}
+      />
 
       <PostSaveHintSlot landing="transactions" onShown={onTopHintShown} containerStyle={styles.topHint} />
 
@@ -620,7 +363,7 @@ export function ExpensesDesktop() {
 
         <View style={styles.mainColumn}>
           {savedViewsHintNode && <View style={styles.savedViewsHint}>{savedViewsHintNode}</View>}
-          <ResumeDraftRow onResume={resumeExpenseDraft} />
+          <ResumeDraftRow onResume={resumeDraft} />
           <InboundReceiptsBanner desktop />
           <UncategorizedBanner onPress={() => setShowCategorize('expense')} />
           <UncategorizedBanner entityType="income" onPress={() => setShowCategorize('income')} />
@@ -628,97 +371,14 @@ export function ExpensesDesktop() {
           <SummaryStrip rows={visibleRows} baseCurrency={baseCurrency} />
 
           {canEdit && multiSelect.selectedIds.size > 0 && (
-            <BulkActionBar
-              style={styles.bulkBarPlacement}
-              label={t('expenses.bulkSelected', { count: multiSelect.selectedIds.size })}
-              onClear={multiSelect.exitMultiSelect}
-              clearAccessibilityLabel={t('expensesDesktop.clearSelection')}
-            >
-              <SelectionTotalChip total={selectionTotal} baseCurrency={baseCurrency} />
-              {multiSelect.isBulkProcessing ? (
-                <ActivityIndicator size="small" color={theme.colors.primary} />
-              ) : (
-                <>
-                  <Pressable
-                    style={styles.bulkBarButton}
-                    onPress={() => {
-                      multiSelect.setShowBulkTagPicker(false);
-                      multiSelect.setShowBulkCategoryPicker(true);
-                    }}
-                    accessibilityRole="button"
-                  >
-                    <Ionicons name="pricetag-outline" size={16} color={theme.colors.primary} />
-                    <Text style={styles.bulkBarButtonText}>{t('expenses.bulkSetCategory')}</Text>
-                  </Pressable>
-                  <Pressable
-                    style={styles.bulkBarButton}
-                    onPress={() => {
-                      multiSelect.setShowBulkCategoryPicker(false);
-                      multiSelect.setShowBulkTagPicker(true);
-                    }}
-                    accessibilityRole="button"
-                  >
-                    <Ionicons name="bookmark-outline" size={16} color={theme.colors.accent} />
-                    <Text style={styles.bulkBarButtonText}>{t('expenses.bulkAddTag')}</Text>
-                  </Pressable>
-                  {vehicles.length > 0 && (
-                    <Pressable
-                      style={styles.bulkBarButton}
-                      onPress={() => {
-                        multiSelect.setShowBulkCategoryPicker(false);
-                        multiSelect.setShowBulkTagPicker(false);
-                        multiSelect.setShowBulkChildPicker(false);
-                        multiSelect.setShowBulkVehiclePicker(true);
-                      }}
-                      accessibilityRole="button"
-                    >
-                      <Ionicons name="car-outline" size={16} color={theme.colors.primary} />
-                      <Text style={styles.bulkBarButtonText}>{t('vehicles.bulkAssign')}</Text>
-                    </Pressable>
-                  )}
-                  {pets.length > 0 && (
-                    <Pressable
-                      style={styles.bulkBarButton}
-                      onPress={() => {
-                        multiSelect.setShowBulkCategoryPicker(false);
-                        multiSelect.setShowBulkTagPicker(false);
-                        multiSelect.setShowBulkChildPicker(false);
-                        multiSelect.setShowBulkVehiclePicker(false);
-                        multiSelect.setShowBulkPetPicker(true);
-                      }}
-                      accessibilityRole="button"
-                    >
-                      <Ionicons name="paw-outline" size={16} color={theme.colors.primary} />
-                      <Text style={styles.bulkBarButtonText}>{t('pets.bulkAssign')}</Text>
-                    </Pressable>
-                  )}
-                  {activeChildren.length > 0 && (
-                    <Pressable
-                      style={styles.bulkBarButton}
-                      onPress={() => {
-                        multiSelect.setShowBulkCategoryPicker(false);
-                        multiSelect.setShowBulkTagPicker(false);
-                        multiSelect.setShowBulkChildPicker(true);
-                      }}
-                      accessibilityRole="button"
-                    >
-                      <Ionicons name="people-outline" size={16} color={theme.colors.primary} />
-                      <Text style={styles.bulkBarButtonText}>{t('children.bulkAssign')}</Text>
-                    </Pressable>
-                  )}
-                  <Pressable
-                    style={styles.bulkBarButton}
-                    onPress={multiSelect.handleBulkDelete}
-                    accessibilityRole="button"
-                  >
-                    <Ionicons name="trash-outline" size={16} color={theme.colors.danger} />
-                    <Text style={[styles.bulkBarButtonText, { color: theme.colors.danger }]}>
-                      {t('expenses.bulkDelete')}
-                    </Text>
-                  </Pressable>
-                </>
-              )}
-            </BulkActionBar>
+            <DesktopBulkBar
+              multiSelect={multiSelect}
+              selectionTotal={selectionTotal}
+              baseCurrency={baseCurrency}
+              hasVehicles={vehicles.length > 0}
+              hasPets={pets.length > 0}
+              hasChildren={activeChildren.length > 0}
+            />
           )}
 
           {showMap ? (
@@ -834,11 +494,8 @@ export function ExpensesDesktop() {
         moveExpenseId={moveExpenseId}
         onCloseMove={() => setMoveExpenseId(null)}
         createKind={createKind}
-        createInitial={resumingDraft ? RESUME_DRAFT : undefined}
-        onCloseCreateDialog={() => {
-          setCreateKind(null);
-          setResumingDraft(false);
-        }}
+        createInitial={createInitial}
+        onCloseCreateDialog={closeCreate}
         showCategorize={showCategorize}
         onCloseCategorize={() => setShowCategorize(null)}
         showBulkCategoryPicker={multiSelect.showBulkCategoryPicker}
@@ -877,95 +534,9 @@ const createStyles = (theme: Theme) => ({
     // has always set this; the desktop root simply never did.
     backgroundColor: theme.colors.background,
   },
-  topBar: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    justifyContent: 'space-between' as const,
-    gap: theme.spacing[3],
-    paddingHorizontal: theme.spacing[4],
-    paddingVertical: theme.spacing[3],
-    borderBottomWidth: 1,
-    borderBottomColor: theme.colors.borderLight,
-  },
   topHint: {
     paddingHorizontal: theme.spacing[4],
     paddingTop: theme.spacing[3],
-  },
-  searchBox: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    gap: theme.spacing[2],
-    flex: 1,
-    maxWidth: 360,
-    paddingHorizontal: theme.spacing[3],
-    paddingVertical: theme.spacing[2],
-    backgroundColor: theme.colors.surfaceSecondary,
-    borderRadius: theme.borderRadius.lg,
-    borderWidth: 1,
-    borderColor: theme.colors.borderLight,
-  },
-  searchInput: {
-    flex: 1,
-    ...theme.textStyles.bodyLarge,
-    color: theme.colors.textPrimary,
-    padding: 0,
-  },
-  topBarRight: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    gap: theme.spacing[3],
-  },
-  viewToggle: {
-    flexDirection: 'row' as const,
-    backgroundColor: theme.colors.surfaceSecondary,
-    borderRadius: theme.borderRadius.lg,
-    padding: 3,
-  },
-  viewToggleButton: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    gap: theme.spacing[1],
-    paddingHorizontal: theme.spacing[3],
-    paddingVertical: theme.spacing[1.5],
-    borderRadius: theme.borderRadius.md,
-  },
-  viewToggleButtonActive: {
-    backgroundColor: theme.colors.surface,
-    ...theme.shadows.sm,
-  },
-  viewToggleText: {
-    ...theme.textStyles.bodySmMedium,
-    color: theme.colors.textSecondary,
-  },
-  viewToggleTextActive: {
-    color: theme.colors.textPrimary,
-  },
-  addButton: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    gap: theme.spacing[1.5],
-    backgroundColor: theme.colors.primary,
-    paddingHorizontal: theme.spacing[4],
-    paddingVertical: theme.spacing[2.5],
-    borderRadius: theme.borderRadius.lg,
-  },
-  addButtonText: {
-    ...theme.textStyles.button,
-    color: theme.colors.textInverse,
-  },
-  addIncomeButton: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    gap: theme.spacing[1.5],
-    borderWidth: 1,
-    borderColor: theme.colors.success,
-    paddingHorizontal: theme.spacing[3],
-    paddingVertical: theme.spacing[2.5],
-    borderRadius: theme.borderRadius.lg,
-  },
-  addIncomeButtonText: {
-    ...theme.textStyles.button,
-    color: theme.colors.success,
   },
   pageScroll: {
     flex: 1,
@@ -1001,25 +572,5 @@ const createStyles = (theme: Theme) => ({
   mapBannerText: {
     ...theme.textStyles.bodySm,
     color: theme.colors.textSecondary,
-  },
-  // Placement only. The box itself is `BulkActionBar`'s; the main column has no
-  // horizontal padding of its own, so the bar indents itself to the gutter the
-  // table below it uses.
-  bulkBarPlacement: {
-    marginHorizontal: theme.spacing[4],
-    marginBottom: theme.spacing[2],
-  },
-  bulkBarButton: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    gap: theme.spacing[1.5],
-    paddingHorizontal: theme.spacing[3],
-    paddingVertical: theme.spacing[1.5],
-    borderRadius: theme.borderRadius.md,
-    backgroundColor: theme.colors.surfaceSecondary,
-  },
-  bulkBarButtonText: {
-    ...theme.textStyles.bodySmMedium,
-    color: theme.colors.textPrimary,
   },
 });

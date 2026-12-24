@@ -16,6 +16,10 @@ approved in the product before the rest followed.
 - `apps/mobile/src/features/expenses/desktopTable.ts` — day grouping, subtotals, facet counts,
   `summarise`, `rangeBetween`
 - `apps/mobile/src/features/expenses/desktopSelection.ts`
+- `apps/mobile/src/features/expenses/useLedgerFacets.ts` — the merged row set, what narrows it, saved views
+- `apps/mobile/src/features/expenses/useDesktopCreateDialog.ts` — create dialog and draft resume
+- `apps/mobile/src/features/contextHints/useTransactionsHintSlots.ts` — one hint per screen
+- `apps/mobile/src/components/expenses/desktop/DesktopTopBar.tsx`, `DesktopBulkBar.tsx`
 - `apps/mobile/src/features/expenses/useExpensesScreenData.ts`
 
 ## Key concepts
@@ -32,10 +36,10 @@ five-column table does not fit in that band.
 
 **Expenses and income merge into one table**, with the mobile tab becoming a "kind" facet.
 
-**The screen owns the overlay state; the dialogs file only renders it.** `ExpensesDesktop.tsx`
-keeps every piece of dialog state (`selectedRow`, `createKind`, the categorize kind, the two bulk
-picker flags) because it is inseparable from the row list, selection and context-menu wiring.
-`ExpensesDesktopDialogs.tsx` takes that resolved state plus close callbacks as props and mounts
+**The component is layout and wiring.** Filtering, the create dialog and hint slots live in the hooks
+listed above. `ExpensesDesktop.tsx` still holds the state that ties the table to its overlays
+(`selectedRow`, the categorize kind, move, the context menu) and the trim of the selection to what is
+visible. `ExpensesDesktopDialogs.tsx` takes that resolved state plus close callbacks as props and mounts
 `ExpenseDialog` (view/edit a row), `CreateDialog` (the add-expense/income dialog, hosting
 `ExpenseCreateForm` / `IncomeCreateForm`), `CategorizeDialog`, and the bulk category and tag
 pickers. (`ReceiptDialog` and `VoiceDialog` live in the same folder but are opened from the desktop
@@ -43,8 +47,8 @@ dashboard and the web first-run screen, not from here.) The
 row context menu (`RowContextMenu.tsx`) and the facet rail (`FacetRail.tsx`) are their own files.
 `AnalyticsDesktop.tsx` was split along the same lines into section components (ABA-501).
 
-**Nothing renders a component in CI**, so every decision that can be numerically wrong lives in two
-pure, fully unit-tested modules, while layout, hover, focus traps and contrast across all accents
+**Nothing draws a component in CI** (hooks are tested through a probe that renders nothing), so every
+decision that can be numerically wrong lives in pure modules or hooks with unit tests, while layout, hover, focus traps and contrast across all accents
 and both themes are verified by hand.
 
 ## Invariants
@@ -89,13 +93,13 @@ desktop read the same store getters.
 
 ## Known gaps
 
-- `ExpensesDesktop.tsx` has been split once already (the four overlay dialogs moved to
-  `ExpensesDesktopDialogs.tsx`) and is back near 800 lines. A new overlay belongs in the dialogs
-  file, not inline.
+- The row context menu's actions and the map view are still inline in `ExpensesDesktop.tsx`. A new
+  concern gets its own hook or file; a new overlay belongs in the dialogs file.
 - Keyboard shortcuts on this screen are a fixed set; `Ctrl`/`Cmd`+`K` may lose to the browser's own
   binding, so `/` is the primary, always-reachable one.
 
 ## History
 
 ABA-499 (the screen, and the four component moves out of `app/` that it required) · ABA-533
-(keyboard shortcuts) · ABA-538 (the dialog split).
+(keyboard shortcuts) · ABA-538 (the dialog split) · [ABA-1029](https://github.com/micode-ai/ai-budget-assistant/issues/1072)
+(facet, create-dialog and hint state into hooks; top bar and bulk bar into components).
