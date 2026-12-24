@@ -13,7 +13,7 @@ this family is an id used unresolved.
 
 - Most services: an `OR: [{ id }, { clientId }]` lookup, often behind a private `resolve*Pk` helper
 - `apps/api/src/modules/tags/tags.service.ts` — `resolveExpensePk` / `resolveIncomePk`, the model
-- `apps/api/src/modules/expenses/expenses.service.ts` — `resolveExpensePk`
+- `apps/api/src/modules/expenses/expense-row.util.ts` — `resolveExpenseRow`
 - `apps/api/src/modules/categories/categories.service.ts` — `create`'s duplicate handling
 
 ## Key concepts

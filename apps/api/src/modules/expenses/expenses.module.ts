@@ -3,6 +3,8 @@ import { ReceiptDuplicateService } from './receipt-duplicate.service';
 import { Module } from '@nestjs/common';
 import { ExpensesController } from './expenses.controller';
 import { ExpensesService } from './expenses.service';
+import { ExpenseItemsService } from './expense-items.service';
+import { ExpenseReceiptsService } from './expense-receipts.service';
 import { ExpenseBulkService } from './expense-bulk.service';
 import { ExpenseCrossAccountService } from './expense-cross-account.service';
 import { ExpenseCreatedHooksService } from './expense-created-hooks.service';
@@ -31,7 +33,7 @@ import { TransactionRevisionsModule } from '../transaction-revisions/transaction
 @Module({
   imports: [TransactionRevisionsModule, WalletCurrencyModule, BudgetsModule, GamificationModule, AnomalyModule, MerchantRulesModule, FamilyFeedModule, CommunityPriceModule, InflationShieldTrackingModule, ReceiptSplitModule, GroupBudgetMirrorModule],
   controllers: [ExpensesController],
-  providers: [ReceiptDuplicateService, ExpensesService, ExpenseBulkService, ExpenseCrossAccountService, ExpenseCreatedHooksService, ExpenseWorthItService, ExpenseRecurringCron, PrivateRevealCron, ReceiptVaultExportService, ExpenseDocumentsService],
+  providers: [ReceiptDuplicateService, ExpensesService, ExpenseBulkService, ExpenseCrossAccountService, ExpenseCreatedHooksService, ExpenseWorthItService, ExpenseRecurringCron, PrivateRevealCron, ReceiptVaultExportService, ExpenseDocumentsService, ExpenseItemsService, ExpenseReceiptsService],
   exports: [ExpensesService, ExpenseBulkService, ExpenseCrossAccountService, ReceiptDuplicateService, ExpenseCreatedHooksService],
 })
 export class ExpensesModule {}

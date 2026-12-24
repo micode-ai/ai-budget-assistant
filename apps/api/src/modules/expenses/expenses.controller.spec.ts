@@ -7,6 +7,8 @@ import { INestApplication, ValidationPipe, CanActivate, ExecutionContext } from 
 import * as request from 'supertest';
 import { ExpensesController } from './expenses.controller';
 import { ExpensesService } from './expenses.service';
+import { ExpenseItemsService } from './expense-items.service';
+import { ExpenseReceiptsService } from './expense-receipts.service';
 import { ExpenseBulkService } from './expense-bulk.service';
 import { ExpenseCrossAccountService } from './expense-cross-account.service';
 import { BudgetAlertService } from '../budgets/budget-alert.service';
@@ -35,6 +37,8 @@ describe('ExpensesController routing', () => {
     update: jest.fn().mockResolvedValue({ id: 'exp-123', currencyCode: 'PLN' }),
     findOne: jest.fn(),
     create: jest.fn().mockResolvedValue({ expense: { id: 'exp-new' }, isNew: false }),
+  };
+  const receiptsService = {
     getReceiptParts: jest.fn().mockResolvedValue([]),
     saveReceiptParts: jest.fn().mockResolvedValue({ success: true }),
   };
@@ -57,6 +61,8 @@ describe('ExpensesController routing', () => {
       controllers: [ExpensesController],
       providers: [
         { provide: ExpensesService, useValue: expensesService },
+        { provide: ExpenseItemsService, useValue: {} },
+        { provide: ExpenseReceiptsService, useValue: receiptsService },
         { provide: ExpenseBulkService, useValue: expenseBulkService },
         { provide: ExpenseCrossAccountService, useValue: expenseCrossAccountService },
         { provide: BudgetAlertService, useValue: budgetAlertService },
@@ -157,20 +163,20 @@ describe('ExpensesController routing', () => {
     it('GET /expenses/:id/receipt-parts routes with the account id', async () => {
       const res = await request(app.getHttpServer()).get('/expenses/local-1/receipt-parts');
       expect(res.status).toBe(200);
-      expect(expensesService.getReceiptParts).toHaveBeenCalledWith('account-1', 'local-1', undefined);
+      expect(receiptsService.getReceiptParts).toHaveBeenCalledWith('account-1', 'local-1', undefined);
     });
 
     it('GET /expenses/:id/receipt-parts?from=2 passes the filter through', async () => {
       const res = await request(app.getHttpServer()).get('/expenses/local-1/receipt-parts?from=2');
       expect(res.status).toBe(200);
-      expect(expensesService.getReceiptParts).toHaveBeenLastCalledWith('account-1', 'local-1', 2);
+      expect(receiptsService.getReceiptParts).toHaveBeenLastCalledWith('account-1', 'local-1', 2);
     });
 
     it('PUT /expenses/:id/receipt-parts validates 1-4 parts and routes', async () => {
       const p = { imageBase64: img, mimeType: 'image/png' };
       const ok = await request(app.getHttpServer()).put('/expenses/local-1/receipt-parts').send({ parts: [p, p] });
       expect(ok.status).toBe(200);
-      expect(expensesService.saveReceiptParts).toHaveBeenCalledWith('account-1', 'local-1', [p, p]);
+      expect(receiptsService.saveReceiptParts).toHaveBeenCalledWith('account-1', 'local-1', [p, p]);
       for (const parts of [[], [p, p, p, p, p]]) {
         const bad = await request(app.getHttpServer()).put('/expenses/local-1/receipt-parts').send({ parts });
         expect(bad.status).toBe(400);

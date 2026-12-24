@@ -8,7 +8,7 @@ One screen (`/receipts`) listing every saved receipt image of the current accoun
 ## Entry points
 Reached from, in order of prominence: the receipt icon in the phone Transactions header (`ExpensesMobile.tsx`), the **Receipts** button in the desktop transactions toolbar (`ExpensesDesktop.tsx`), the opt-in `receipts` quick action (`quickActionStore.ts`, default hidden; phone strip and desktop rail via `railQuickLinks.ts`), and the **All receipts** link on the chat `show_receipt` card (`ReceiptResult.tsx`). Deliberately NOT in Settings — receipts are data, and browsing them is a way of finding a transaction.
 
-- `apps/api/src/modules/expenses/expenses.service.ts` — `listReceipts` and `listReceiptMerchants`; routes `GET /expenses/receipts` and `GET /expenses/receipts/merchants` in `expenses.controller.ts`
+- `apps/api/src/modules/expenses/expense-receipts.service.ts` — `listReceipts` and `listReceiptMerchants`; routes `GET /expenses/receipts` and `GET /expenses/receipts/merchants` in `expenses.controller.ts`
 - `apps/mobile/src/features/receipt/receiptVault.ts` — pure query building and page merging
 - `apps/mobile/src/hooks/useReceiptVault.ts` — filters, paging, account reset
 - `apps/mobile/src/components/receipt/vault/` — `ReceiptVaultView(.web)`, `ReceiptVaultMobile`, `ReceiptVaultDesktop`, `ReceiptVaultFilters`, `ReceiptThumb`, `ReceiptPdfPreview(.web)`

@@ -18,6 +18,8 @@ import {
 import type { Response } from 'express';
 import { ReceiptVaultExportService } from './receipt-vault-export.service';
 import { ExpensesService } from './expenses.service';
+import { ExpenseItemsService } from './expense-items.service';
+import { ExpenseReceiptsService } from './expense-receipts.service';
 import { ExpenseBulkService } from './expense-bulk.service';
 import { ExpenseCrossAccountService } from './expense-cross-account.service';
 import { BudgetAlertService } from '../budgets/budget-alert.service';
@@ -46,6 +48,8 @@ export class ExpensesController {
     private readonly worthItService: ExpenseWorthItService,
     private readonly receiptExport: ReceiptVaultExportService,
     private readonly documentsService: ExpenseDocumentsService,
+    private readonly itemsService: ExpenseItemsService,
+    private readonly receiptsService: ExpenseReceiptsService,
   ) {}
 
   @Post()
@@ -76,7 +80,7 @@ export class ExpensesController {
   // Declared BEFORE `@Get(':id')`, or `receipts` is captured as an id.
   @Get('receipts/merchants')
   async listReceiptMerchants(@Req() req: AuthenticatedRequest) {
-    return this.expensesService.listReceiptMerchants(req.accountId);
+    return this.receiptsService.listReceiptMerchants(req.accountId);
   }
 
   // "Worth it?" reads — declared BEFORE `@Get(':id')` for the same reason.
@@ -123,7 +127,7 @@ export class ExpensesController {
 
   @Get('receipts')
   async listReceipts(@Req() req: AuthenticatedRequest, @Query() filters: ReceiptVaultFiltersDto) {
-    return this.expensesService.listReceipts(req.accountId, filters);
+    return this.receiptsService.listReceipts(req.accountId, filters);
   }
 
   @Get(':id/revisions')
@@ -202,7 +206,7 @@ export class ExpensesController {
 
   @Get(':id/items')
   async getItems(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
-    return this.expensesService.getItems(req.accountId, id);
+    return this.itemsService.getItems(req.accountId, id);
   }
 
   @Post(':id/items')
@@ -212,7 +216,7 @@ export class ExpensesController {
     @Param('id') id: string,
     @Body() dto: CreateExpenseItemDto,
   ) {
-    const created = await this.expensesService.createItem(req.accountId, id, dto);
+    const created = await this.itemsService.createItem(req.accountId, id, dto);
     this.recheckBudgetsAfterItemEdit(req.accountId, id, dto.expenseAmount);
     return created;
   }
@@ -225,7 +229,7 @@ export class ExpensesController {
     @Param('itemId') itemId: string,
     @Body() dto: UpdateExpenseItemDto,
   ) {
-    const updated = await this.expensesService.updateItem(req.accountId, id, itemId, dto);
+    const updated = await this.itemsService.updateItem(req.accountId, id, itemId, dto);
     this.recheckBudgetsAfterItemEdit(req.accountId, id, dto.expenseAmount);
     return updated;
   }
@@ -247,7 +251,7 @@ export class ExpensesController {
         throw new BadRequestException('expenseAmount must be a non-negative number');
       }
     }
-    const result = await this.expensesService.removeItem(req.accountId, id, itemId, expenseAmount);
+    const result = await this.itemsService.removeItem(req.accountId, id, itemId, expenseAmount);
     this.recheckBudgetsAfterItemEdit(req.accountId, id, expenseAmount);
     return result;
   }
@@ -265,7 +269,7 @@ export class ExpensesController {
 
   @Get(':id/receipt-image')
   async getReceiptImage(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
-    return this.expensesService.getReceiptImage(req.accountId, id);
+    return this.receiptsService.getReceiptImage(req.accountId, id);
   }
 
   @Put(':id/receipt-image')
@@ -275,13 +279,13 @@ export class ExpensesController {
     @Param('id') id: string,
     @Body() dto: SaveReceiptImageDto,
   ) {
-    return this.expensesService.saveReceiptImage(req.accountId, id, dto.imageBase64, dto.mimeType);
+    return this.receiptsService.saveReceiptImage(req.accountId, id, dto.imageBase64, dto.mimeType);
   }
 
   @Delete(':id/receipt-image')
   @UseGuards(new ViewerBlockGuard())
   async deleteReceiptImage(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
-    return this.expensesService.deleteReceiptImage(req.accountId, id);
+    return this.receiptsService.deleteReceiptImage(req.accountId, id);
   }
 
   // ---- Receipt parts (a long receipt in several photos) ----
@@ -293,7 +297,7 @@ export class ExpensesController {
     @Query('from') from?: string,
   ) {
     // `?from=2` returns only the stored parts 2..N (no part-1 bytes).
-    return this.expensesService.getReceiptParts(req.accountId, id, from === '2' ? 2 : undefined);
+    return this.receiptsService.getReceiptParts(req.accountId, id, from === '2' ? 2 : undefined);
   }
 
   @Put(':id/receipt-parts')
@@ -303,7 +307,7 @@ export class ExpensesController {
     @Param('id') id: string,
     @Body() dto: SaveReceiptPartsDto,
   ) {
-    return this.expensesService.saveReceiptParts(req.accountId, id, dto.parts);
+    return this.receiptsService.saveReceiptParts(req.accountId, id, dto.parts);
   }
 
   // ---- Documents (invoice PDF / warranty photo, ABA expense-document-attachments) ----

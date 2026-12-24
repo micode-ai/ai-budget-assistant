@@ -13,7 +13,13 @@ mirrors the shape on a smaller scale.
 ## Entry points
 
 - `apps/api/src/modules/expenses/expenses.service.ts` — `ExpensesService`: create / update / remove,
-  `findOne` / `findAll`, items, receipt image, category splits, `toExpenseResponse`
+  `findOne` / `findAll`, category splits, `toExpenseResponse`
+- `apps/api/src/modules/expenses/expense-items.service.ts` — `ExpenseItemsService`: line-item CRUD and
+  what a line edit does to the amount, discount and split
+- `apps/api/src/modules/expenses/expense-receipts.service.ts` — `ExpenseReceiptsService`: receipt vault
+  listing, receipt image and parts
+- `apps/api/src/modules/expenses/expense-category-splits.util.ts` (`rebuildCategorySplits`),
+  `expense-row.util.ts` (`resolveExpenseRow`), `receipt-parts.util.ts` (`writeReceiptParts`)
 - `apps/api/src/modules/expenses/expense-columns.util.ts` — `buildExpenseColumns`, the columns of the
   create upsert
 - `apps/api/src/modules/expenses/expense-create-writes.util.ts` — the child rows `create()` writes in
@@ -26,15 +32,17 @@ mirrors the shape on a smaller scale.
 - `apps/api/src/modules/expenses/expense-category-resolver.util.ts` — `resolveExpenseCategoryId`,
   `resolveCategoryIdForUpdate`
 - `apps/api/src/modules/incomes/incomes.service.ts`, `incomes/income-bulk.service.ts`
-- Tests split one spec per service: `expenses.service.spec.ts`, `expense-bulk.service.spec.ts`,
+- Tests split one spec per service: `expenses.service.spec.ts`, `expense-items.service.spec.ts`,
+  `expense-receipts.service.spec.ts`, `expense-bulk.service.spec.ts`,
   `expense-cross-account.service.spec.ts`, `expense-created-hooks.service.spec.ts`
 
 ## Key concepts
 
-**Four services, one controller.** `ExpensesController` injects `ExpensesService`,
-`ExpenseBulkService` and `ExpenseCrossAccountService` directly and routes each endpoint to the one
-that owns it — there is no facade. Logic the classes share (chat-cache busting, category-id
-resolution) lives in standalone utils rather than on any one of them; `ExpensesService`'s private
+**Several services, one controller.** `ExpensesController` injects `ExpensesService`,
+`ExpenseItemsService`, `ExpenseReceiptsService`, `ExpenseBulkService` and
+`ExpenseCrossAccountService` directly and routes each endpoint to the one that owns it — there is no
+facade. Logic the classes share (chat-cache busting, category-id resolution, split re-derivation,
+expense-row lookup, the receipt-parts write `create()` also does) lives in standalone utils rather than on any one of them; `ExpensesService`'s private
 `invalidateChatCache`/`resolveCategoryId` are thin wrappers over those.
 
 **The create hook chain.** Everything that happens *because* an expense was created — notification
@@ -69,8 +77,9 @@ parameter on `ExpensesService`.** The service regrew to over a thousand lines on
 its first split, every feature adding another `@Optional()` sibling and inline fire-and-forget to
 `create()`; the hooks service exists to stop that.
 
-**Do not let `ExpensesService` re-absorb bulk or cross-account logic.** Extend `ExpenseBulkService`
-or `ExpenseCrossAccountService`; mirror the spec split when adding tests.
+**Do not let `ExpensesService` re-absorb item, receipt, bulk or cross-account logic.** Extend the
+service that owns it; mirror the spec split when adding tests. Something both sides need goes in a
+util, not in one service injected into another.
 
 **Always pass the `user` include and map through the response helper.** A query that skips either
 returns a row without `createdByUserName`, and shared-account screens show it as created by nobody.
@@ -95,4 +104,5 @@ ABA-359 (incomes typed, `incomes.service.spec.ts`) · ABA-368 (the split into bu
 services plus the shared utils) · `expenses-service-regrowth-after-split` tech-debt (the hook chain
 extracted into `ExpenseCreatedHooksService`) · ABA-625 (`ocr` no longer runs notification-stub
 reconciliation) · [ABA-1022](https://github.com/micode-ai/ai-budget-assistant/issues/1065) (shared upsert
-columns, child writes out of `create()`).
+columns, child writes out of `create()`) · [ABA-1028](https://github.com/micode-ai/ai-budget-assistant/issues/1071) (item and receipt services
+split out).

@@ -21,8 +21,8 @@ desktop web) and in the Telegram, WhatsApp and Slack bots. Design:
   `image_or_images`; `RECEIPT_PART_MIME_TYPES`.
 - `apps/api/src/modules/ai/services/ocr.service.ts` — `parseReceiptParts`;
   `prompts/receipt-parts.prompt.ts` — the overlap rule.
-- `apps/api/src/modules/expenses/receipt-parts.util.ts`, `expenses.service.ts`,
-  `expenses.controller.ts` — `ExpenseReceiptPart` storage, `GET/PUT /expenses/:id/receipt-parts`
+- `apps/api/src/modules/expenses/receipt-parts.util.ts`, `expense-receipts.service.ts`,
+  `expenses.service.ts` (create), `expenses.controller.ts` — `ExpenseReceiptPart` storage, `GET/PUT /expenses/:id/receipt-parts`
   (`?from=2` returns only stored parts), create with `receiptImageParts`.
 - `apps/api/src/modules/expenses/receipt-duplicate.service.ts` — `receiptFingerprintParts`.
 - `apps/api/src/common/bot-receipt-parts.ts` — the helper all three bots share (`appendPart`,

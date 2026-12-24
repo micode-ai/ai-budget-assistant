@@ -1,4 +1,4 @@
-import { BadRequestException, NotFoundException } from '@nestjs/common';
+import { BadRequestException } from '@nestjs/common';
 import { ExpensesService } from './expenses.service';
 import { RECEIPT_PART_MAX_BASE64_CHARS } from './receipt-parts.util';
 
@@ -121,100 +121,5 @@ describe('ExpensesService — receipt parts', () => {
     const { service, parts } = makeService({ existing: true });
     await service.create('a1', 'u1', { ...baseDto } as any);
     expect(parts.deleteMany).not.toHaveBeenCalled();
-  });
-
-  it('GET receipt-parts returns all in order, part 1 first; resolves by id or clientId within the account', async () => {
-    const { service, prisma } = makeService({
-      found: {
-        id: 'e-1',
-        receiptImage: Buffer.from('p1'),
-        receiptMimeType: null,
-        receiptParts: [
-          { index: 2, image: Buffer.from('p2'), mimeType: 'image/jpeg' },
-          { index: 3, image: Buffer.from('p3'), mimeType: 'image/png' },
-        ],
-      },
-    });
-    const out = await service.getReceiptParts('a1', 'local-1');
-    expect(out).toEqual([
-      { index: 1, imageBase64: b64('p1'), mimeType: 'image/jpeg' },
-      { index: 2, imageBase64: b64('p2'), mimeType: 'image/jpeg' },
-      { index: 3, imageBase64: b64('p3'), mimeType: 'image/png' },
-    ]);
-    const args = prisma.expense.findFirst.mock.calls[0][0];
-    expect(args.where).toEqual({ accountId: 'a1', isDeleted: false, OR: [{ id: 'local-1' }, { clientId: 'local-1' }] });
-    expect(args.select.receiptParts.orderBy).toEqual({ index: 'asc' });
-  });
-
-  it('GET receipt-parts: no receipt → []; foreign account → 404', async () => {
-    const empty = makeService({ found: { id: 'e-1', receiptImage: null, receiptMimeType: null, receiptParts: [] } });
-    await expect(empty.service.getReceiptParts('a1', 'e-1')).resolves.toEqual([]);
-    const foreign = makeService({ found: null });
-    await expect(foreign.service.getReceiptParts('other-account', 'e-1')).rejects.toBeInstanceOf(NotFoundException);
-  });
-
-  it('GET receipt-parts from=2: parts only, never selects receiptImage, scoped to the account; [] for a single photo', async () => {
-    const { service, prisma } = makeService({
-      found: { id: 'e-1', receiptParts: [{ index: 2, image: Buffer.from('p2'), mimeType: 'image/png' }] },
-    });
-    await expect(service.getReceiptParts('a1', 'local-1', 2)).resolves.toEqual([
-      { index: 2, imageBase64: b64('p2'), mimeType: 'image/png' },
-    ]);
-    const args = prisma.expense.findFirst.mock.calls[0][0];
-    expect(args.select.receiptImage).toBeUndefined();
-    expect(args.select.receiptParts.where).toEqual({ index: { gte: 2 } });
-    expect(args.where).toEqual({ accountId: 'a1', isDeleted: false, OR: [{ id: 'local-1' }, { clientId: 'local-1' }] });
-    const single = makeService({ found: { id: 'e-1', receiptParts: [] } });
-    await expect(single.service.getReceiptParts('a1', 'e-1', 2)).resolves.toEqual([]);
-    const foreign = makeService({ found: null });
-    await expect(foreign.service.getReceiptParts('x', 'e-1', 2)).rejects.toBeInstanceOf(NotFoundException);
-  });
-
-  it('PUT replaces parts atomically: part 1 on the row, the rest re-created, all in one $transaction', async () => {
-    const { service, prisma, tx, parts } = makeService({ found: { id: 'server-pk' } });
-    await service.saveReceiptParts('a1', 'local-1', [
-      { imageBase64: b64('n1'), mimeType: 'image/jpeg' },
-      { imageBase64: b64('n2'), mimeType: 'image/webp' },
-    ]);
-    expect(prisma.$transaction).toHaveBeenCalledTimes(1);
-    const upd = tx.expense.update.mock.calls[0][0];
-    expect(upd.where).toEqual({ id: 'server-pk' });
-    expect(Buffer.from(upd.data.receiptImage).toString()).toBe('n1');
-    expect(upd.data.receiptMimeType).toBe('image/jpeg');
-    expect(parts.deleteMany).toHaveBeenCalledWith({ where: { expenseId: 'server-pk' } });
-    expect(parts.createMany.mock.calls[0][0].data).toEqual([
-      expect.objectContaining({ expenseId: 'server-pk', index: 2, mimeType: 'image/webp' }),
-    ]);
-  });
-
-  it('PUT with a single part clears parts 2..N; zero or five parts → 400; foreign → 404', async () => {
-    const one = makeService({ found: { id: 'e-1' } });
-    await one.service.saveReceiptParts('a1', 'e-1', [{ imageBase64: b64('n1'), mimeType: 'image/jpeg' }]);
-    expect(one.parts.deleteMany).toHaveBeenCalled();
-    expect(one.parts.createMany).not.toHaveBeenCalled();
-
-    const p = { imageBase64: b64('x'), mimeType: 'image/jpeg' };
-    await expect(makeService().service.saveReceiptParts('a1', 'e-1', [])).rejects.toBeInstanceOf(BadRequestException);
-    await expect(makeService().service.saveReceiptParts('a1', 'e-1', [p, p, p, p, p])).rejects.toBeInstanceOf(
-      BadRequestException,
-    );
-    await expect(makeService({ found: null }).service.saveReceiptParts('a1', 'e-1', [p])).rejects.toBeInstanceOf(
-      NotFoundException,
-    );
-  });
-
-  it('delete receipt image removes parts, in the same transaction', async () => {
-    const { service, prisma, tx, parts } = makeService({ found: { id: 'server-pk' } });
-    await service.deleteReceiptImage('a1', 'local-1');
-    expect(prisma.$transaction).toHaveBeenCalledTimes(1);
-    expect(tx.expense.update.mock.calls[0][0].data).toEqual(expect.objectContaining({ receiptImage: null }));
-    expect(parts.deleteMany).toHaveBeenCalledWith({ where: { expenseId: 'server-pk' } });
-  });
-
-  it('replacing the receipt image (PUT receipt-image) removes parts too', async () => {
-    const { service, tx, parts } = makeService({ found: { id: 'server-pk' } });
-    await service.saveReceiptImage('a1', 'local-1', b64('new'), 'image/png');
-    expect(tx.expense.update.mock.calls[0][0].where).toEqual({ id: 'server-pk' });
-    expect(parts.deleteMany).toHaveBeenCalledWith({ where: { expenseId: 'server-pk' } });
   });
 });

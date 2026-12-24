@@ -1,3 +1,4 @@
+import type { PrismaClient } from '@prisma/client';
 import { BadRequestException } from '@nestjs/common';
 import type { ReceiptImagePart } from '@budget/shared-types';
 import { RECEIPT_PART_MIME_TYPES } from '../ai/utils/sanitize';
@@ -53,5 +54,21 @@ export function decodeReceiptParts(parts: unknown, min: number, max: number): St
     const image = Buffer.from(p.imageBase64, 'base64');
     if (image.length === 0) throw new BadRequestException('parts_empty');
     return { image, mimeType };
+  });
+}
+
+/** Parts 2..N of `expensePk`, replacing what is stored. Runs inside the caller's transaction. */
+export async function writeReceiptParts(
+  tx: PrismaClient,
+  expensePk: string,
+  extra: StoredReceiptPart[],
+  clearExisting: boolean,
+): Promise<void> {
+  if (clearExisting || extra.length > 0) {
+    await tx.expenseReceiptPart.deleteMany({ where: { expenseId: expensePk } });
+  }
+  if (extra.length === 0) return;
+  await tx.expenseReceiptPart.createMany({
+    data: extra.map((p, i) => ({ expenseId: expensePk, index: i + 2, image: p.image, mimeType: p.mimeType })),
   });
 }

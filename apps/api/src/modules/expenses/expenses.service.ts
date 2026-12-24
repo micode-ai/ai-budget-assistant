@@ -2,13 +2,12 @@ import { TransactionRevisionsService } from '../transaction-revisions/transactio
 import { BadRequestException, Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
-import { buildReceiptVaultWhere } from './receipt-vault-where.util';
-import { CreateExpenseDto, UpdateExpenseDto, ExpenseFiltersDto, ReceiptVaultFiltersDto, CreateExpenseItemDto, UpdateExpenseItemDto } from './dto';
+import { CreateExpenseDto, UpdateExpenseDto, ExpenseFiltersDto } from './dto';
 import { GamificationService } from '../gamification/gamification.service';
 import { CacheService } from '../../common/cache/cache.service';
 import { AnomalyService } from '../anomaly/anomaly.service';
 import { MerchantRulesService } from '../merchant-rules/merchant-rules.service';
-import { buildCategorySplits, rescaleSplits } from '../../common/utils/receipt-category-split';
+import { rebuildCategorySplits } from './expense-category-splits.util';
 import { buildLocationColumns } from './expense-location.util';
 import { buildExpenseColumns } from './expense-columns.util';
 import {
@@ -27,12 +26,11 @@ import { ReceiptSplitService } from '../receipt-split/receipt-split.service';
 import { ExpenseCreatedHooksService, LearnableExpenseItem } from './expense-created-hooks.service';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
 import { touchExpenses } from './expense-touch.util';
-import type { ReceiptImagePart } from '@budget/shared-types';
 import {
   decodeReceiptParts,
   RECEIPT_EXTRA_PARTS_MAX,
-  RECEIPT_PARTS_MAX_TOTAL,
   type StoredReceiptPart,
+  writeReceiptParts,
 } from './receipt-parts.util';
 import { applyChildCategoryRules } from '../children/child-category-rules.util';
 import { applyVehicleCategoryRules } from '../vehicles/vehicle-cost-rules.util';
@@ -41,7 +39,8 @@ import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 import { assertCanBePrivate, assertNotOthersPrivate, privateUntilColumn } from './expense-privacy.util';
 
 /**
- * CRUD orchestrator for expenses. `bulkUpdate` lives in ExpenseBulkService,
+ * CRUD orchestrator for expenses. Line items live in ExpenseItemsService, the
+ * receipt vault and images in ExpenseReceiptsService, `bulkUpdate` in ExpenseBulkService,
  * `mergeExpenses`/`moveToAccount` live in ExpenseCrossAccountService, and the
  * post-create fire-and-forget hook chain (anomaly check, family-feed,
  * community-prices, inflation-shield tracking, product-rule learning) lives in
@@ -110,119 +109,6 @@ export class ExpensesService {
     fallbackName?: string | null,
   ): Promise<string | null> {
     return resolveExpenseCategoryId(this.prisma, categoryId, accountId, 'expense', fallbackName);
-  }
-
-  /**
-   * Re-derives an expense's category splits from its persisted line-item
-   * categories, and removes them when they can no longer be derived.
-   *
-   * The auto-split rests on one invariant: Σ split amounts === expense amount,
-   * exactly, to the cent. `analytics.service.ts` computes the period total from
-   * `expense.amount` (line 194) but groups by splits (line 218), so a set that
-   * does not add up makes the breakdown disagree with the total and corrupts
-   * every percentage the user sees. Creation enforces the invariant; this is
-   * what defends it afterwards, on the two paths that can break it — an amount
-   * edit and an item edit.
-   *
-   * Re-derivation is exactly why `expense_items.category_id` is persisted (see
-   * the design spec's Storage section) — no LLM call is involved. It degrades to
-   * removal on its own: when the items no longer reconcile with the amount,
-   * `buildCategorySplits`'s tolerance gate returns `[]` and the split disappears.
-   * Refusing to show a split beats showing a wrong one — the same philosophy as
-   * the tolerance gate itself.
-   *
-   * All arithmetic comes from `buildCategorySplits`; nothing here computes,
-   * rounds or redistributes an amount.
-   *
-   * Account scoping lives in the caller: `expensePk` is always the output of
-   * `findOne`/`resolveExpenseRow`, both of which filter on `accountId`.
-   * `expense_items` and `expense_category_splits` carry no accountId of their
-   * own and are scoped through that resolved expense PK, exactly like every
-   * other item query in this class.
-   *
-   * @param client the Prisma client, or an open transaction client when the
-   *   caller already has one (`update()` re-derives inside its transaction so a
-   *   failure rolls the amount edit back with it).
-   */
-  private async rebuildCategorySplits(
-    client: Pick<PrismaClient, 'expenseCategorySplit' | 'expenseItem' | 'expense'>,
-    expensePk: string,
-    total: number,
-  ): Promise<void> {
-    const existing = await client.expenseCategorySplit.findMany({
-      where: { expenseId: expensePk, isDeleted: false },
-      select: { id: true, categoryId: true, amount: true },
-    });
-    // An expense that was never split has no invariant to defend — and must not
-    // acquire one as a side effect of an unrelated edit.
-    if (existing.length === 0) return;
-
-    // Read here rather than take it from a caller: `total` is post-discount
-    // while the stored line items are priced pre-discount, so re-deriving
-    // without it would fail the tolerance gate and delete the split of every
-    // receipt that carried a basket coupon — on an edit that had nothing to do
-    // with its categories.
-    const expense = await client.expense.findUnique({
-      where: { id: expensePk },
-      select: { discountAmount: true },
-    });
-
-    const items = await client.expenseItem.findMany({
-      where: { expenseId: expensePk, isDeleted: false },
-      orderBy: { sortOrder: 'asc' },
-      select: {
-        totalPrice: true,
-        lineDiscount: true,
-        categoryId: true,
-        category: { select: { name: true } },
-      },
-    });
-
-    // Two kinds of split live in this table and they need opposite treatment.
-    //
-    // A split DERIVED from a receipt's line items is rebuilt from those items:
-    // they are the ground truth for which money sits in which category, and if
-    // they no longer reconcile with the new total, buildCategorySplits refuses
-    // and the split is removed — better none than a wrong one.
-    //
-    // A split the user made BY HAND has no item categories behind it (a manual
-    // split is created on an expense with no line items at all). There is
-    // nothing to derive from, so rebuilding would delete the user's own work on
-    // any amount edit. It is redistributed proportionally instead.
-    const derivedFromItems = items.some((item) => !!item.categoryId);
-
-    const splits = derivedFromItems
-      ? buildCategorySplits({
-          items: items.map((item, index) => ({
-            index,
-            amount: Number(item.totalPrice),
-            lineDiscount: item.lineDiscount ? Number(item.lineDiscount) : undefined,
-            categoryId: item.categoryId,
-            categoryName: item.category?.name ?? null,
-          })),
-          total,
-          discount: expense?.discountAmount != null ? Number(expense.discountAmount) : null,
-        })
-      : rescaleSplits(
-          existing.map((split) => ({ categoryId: split.categoryId, amount: Number(split.amount) })),
-          total,
-        );
-
-    await client.expenseCategorySplit.updateMany({
-      where: { expenseId: expensePk, isDeleted: false },
-      data: { isDeleted: true },
-    });
-
-    if (splits.length > 0) {
-      await client.expenseCategorySplit.createMany({
-        data: splits.map((split) => ({
-          expenseId: expensePk,
-          categoryId: split.categoryId,
-          amount: split.amount,
-          percentage: split.percentage,
-        })),
-      });
-    }
   }
 
   /**
@@ -310,7 +196,7 @@ export class ExpensesService {
       // receipt spec). A brand-new row has none to clear; a push with no image
       // leaves the stored receipt and its parts alone.
       if (receiptImage) {
-        await this.writeReceiptParts(tx, expense.id, extraParts ?? [], !isNew);
+        await writeReceiptParts(tx, expense.id, extraParts ?? [], !isNew);
       }
 
       const resolveId = (rawCategoryId: string) => this.resolveCategoryId(rawCategoryId, accountId);
@@ -616,7 +502,7 @@ export class ExpensesService {
       // when they no longer reconcile. Runs inside the transaction so a failure
       // rolls the amount edit back rather than committing a drifted pair.
       if (!mirrorOwned && dto.amount !== undefined && Number(dto.amount) !== Number(expense.amount)) {
-        await this.rebuildCategorySplits(tx, expense.id, Number(dto.amount));
+        await rebuildCategorySplits(tx, expense.id, Number(dto.amount));
       }
 
       // Update tag associations if provided
@@ -804,435 +690,6 @@ export class ExpensesService {
     return this.prisma.expense.findUnique({
       where: { accountId_clientId: { accountId, clientId } },
       select: EXPENSE_NO_BLOB,
-    });
-  }
-
-  // ---- Expense Items CRUD ----
-
-  /**
-   * Resolve an expense addressed by either its server PK or its `clientId`
-   * (mobile addresses every row by its LOCAL id) down to the server PK, while
-   * enforcing account ownership. `expense_items.expenseId` is an FK to
-   * `expenses.id`, so item queries MUST use the resolved PK — passing the raw
-   * route param silently returns nothing for every app-created expense.
-   * Mirrors the `OR:[{id},{clientId}]` lookup in `getReceiptImage`.
-   *
-   * Also returns `amount`, which every item write needs afterwards as the total
-   * to re-derive the category split against (see `rebuildCategorySplits`).
-   */
-  private async resolveExpenseRow(
-    accountId: string,
-    id: string,
-  ): Promise<{ id: string; amount: unknown; source: string | null }> {
-    const expense = await this.prisma.expense.findFirst({
-      where: {
-        accountId,
-        isDeleted: false,
-        OR: [{ id }, { clientId: id }],
-      },
-      select: { id: true, amount: true, source: true, isPrivate: true, userId: true },
-    });
-    if (!expense) throw new NotFoundException('Expense not found');
-    assertNotOthersPrivate(expense);
-    return expense;
-  }
-
-  /**
-   * ABA-886: a hand-edited receipt line may carry the expense's new total. Writes it
-   * (skipping a budget-mirror row, whose amount follows its group, as `update()` does)
-   * and returns the total the split must be rebuilt against.
-   */
-  private async applyItemEditAmount(
-    tx: PrismaClient,
-    row: { id: string; amount: unknown; source: string | null },
-    expenseAmount: number | undefined,
-  ): Promise<{ total: number; changed: boolean }> {
-    const current = Number(row.amount);
-    if (expenseAmount === undefined || row.source === 'group' || expenseAmount === current) {
-      return { total: current, changed: false };
-    }
-    await tx.expense.update({
-      where: { id: row.id },
-      select: { id: true },
-      data: { amount: expenseAmount, syncVersion: { increment: 1 } },
-    });
-    return { total: expenseAmount, changed: true };
-  }
-
-  /**
-   * A line's own discount is part of the receipt discount (ABA-986:
-   * Σ lineDiscount ≤ discountAmount). A hand-set line discount first MOVES money
-   * the receipt discount already holds onto the line — the usual case, a scan that
-   * left a "Rabat" on the basket — and only the part above it is new money off,
-   * which raises the receipt discount (the app lowers the total by the same
-   * excess). It is never LOWERED: the receipt discount is read from the receipt's
-   * footer, and a deleted line — a misread, or the delete-then-add of
-   * re-extracting the items — does not change what the footer says. An encrypted
-   * row's discount is not readable here and is left alone.
-   */
-  private async applyItemDiscountChange(tx: PrismaClient, expensePk: string): Promise<boolean> {
-    const expense = await tx.expense.findUnique({
-      where: { id: expensePk },
-      select: { discountAmount: true, encryptedPayload: true },
-    });
-    if (!expense || expense.encryptedPayload) return false;
-    const currentCents = Math.round(Number(expense.discountAmount ?? 0) * 100);
-    const lines: Array<{ lineDiscount: unknown }> = await tx.expenseItem.findMany({
-      where: { expenseId: expensePk, isDeleted: false },
-      select: { lineDiscount: true },
-    });
-    const linesCents = lines.reduce((sum, l) => sum + Math.max(0, Math.round(Number(l.lineDiscount ?? 0) * 100)), 0);
-    if (linesCents <= currentCents) return false;
-    const nextCents = linesCents;
-    await tx.expense.update({
-      where: { id: expensePk },
-      select: { id: true },
-      data: { discountAmount: nextCents > 0 ? nextCents / 100 : null, syncVersion: { increment: 1 } },
-    });
-    return true;
-  }
-
-  /** The amount moved with a line: same follow-ups as an amount edit through `update()`. */
-  private afterItemAmountChange(accountId: string, changed: boolean): void {
-    if (!changed) return;
-    this.invalidateChatCache(accountId).catch(logFireAndForget(this.logger, 'ExpensesService.invalidateChatCache'));
-  }
-
-  async getItems(accountId: string, expenseId: string) {
-    const { id: expensePk } = await this.resolveExpenseRow(accountId, expenseId);
-    return this.prisma.expenseItem.findMany({
-      where: { expenseId: expensePk, isDeleted: false },
-      orderBy: { sortOrder: 'asc' },
-    });
-  }
-
-  async createItem(accountId: string, expenseId: string, dto: CreateExpenseItemDto) {
-    const row = await this.resolveExpenseRow(accountId, expenseId);
-    const expensePk = row.id;
-    const { created, changed } = await this.prisma.$transaction(async (tx: PrismaClient) => {
-      const created = await tx.expenseItem.create({
-        data: {
-          expenseId: expensePk,
-          description: dto.description,
-          quantity: dto.quantity ?? 1,
-          unitPrice: dto.unitPrice ?? 0,
-          totalPrice: dto.totalPrice,
-          lineDiscount: dto.lineDiscount ?? 0,
-          sortOrder: dto.sortOrder ?? 0,
-        },
-      });
-      const { total, changed } = await this.applyItemEditAmount(tx, row, dto.expenseAmount);
-      const discountChanged = dto.lineDiscount ? await this.applyItemDiscountChange(tx, expensePk) : false;
-      // A new line moves Σitems, so it moves both the tolerance gate and the group
-      // sums the split was derived from.
-      await this.rebuildCategorySplits(tx, expensePk, total);
-      return { created, changed: changed || discountChanged };
-    });
-    // Only a child row changed; bump the parent so change feeds re-deliver it (expense-touch.util.ts).
-    await touchExpenses(this.prisma, accountId, { id: expensePk });
-    this.afterItemAmountChange(accountId, changed);
-    return created;
-  }
-
-  async updateItem(accountId: string, expenseId: string, itemId: string, dto: UpdateExpenseItemDto) {
-    const row = await this.resolveExpenseRow(accountId, expenseId);
-    const expensePk = row.id;
-    const item = await this.prisma.expenseItem.findFirst({
-      where: { id: itemId, expenseId: expensePk, isDeleted: false },
-    });
-    if (!item) throw new NotFoundException('Expense item not found');
-
-    const { updated, changed } = await this.prisma.$transaction(async (tx: PrismaClient) => {
-      const updated = await tx.expenseItem.update({
-        where: { id: itemId },
-        data: {
-          description: dto.description,
-          quantity: dto.quantity,
-          unitPrice: dto.unitPrice,
-          totalPrice: dto.totalPrice,
-          lineDiscount: dto.lineDiscount,
-          sortOrder: dto.sortOrder,
-          syncVersion: { increment: 1 },
-        },
-      });
-      const { total, changed } = await this.applyItemEditAmount(tx, row, dto.expenseAmount);
-      const discountChanged =
-        dto.lineDiscount === undefined ? false : await this.applyItemDiscountChange(tx, expensePk);
-      // Editing a line price moves money out from under the split just as an
-      // amount edit does — same rule, same re-derivation.
-      await this.rebuildCategorySplits(tx, expensePk, total);
-      return { updated, changed: changed || discountChanged };
-    });
-    await touchExpenses(this.prisma, accountId, { id: expensePk });
-    this.afterItemAmountChange(accountId, changed);
-    return updated;
-  }
-
-  async removeItem(accountId: string, expenseId: string, itemId: string, expenseAmount?: number) {
-    const row = await this.resolveExpenseRow(accountId, expenseId);
-    const expensePk = row.id;
-    const item = await this.prisma.expenseItem.findFirst({
-      where: { id: itemId, expenseId: expensePk, isDeleted: false },
-    });
-    if (!item) throw new NotFoundException('Expense item not found');
-
-    const changed = await this.prisma.$transaction(async (tx: PrismaClient) => {
-      await tx.expenseItem.update({
-        where: { id: itemId },
-        data: { isDeleted: true, syncVersion: { increment: 1 } },
-      });
-      const { total, changed } = await this.applyItemEditAmount(tx, row, expenseAmount);
-      await this.rebuildCategorySplits(tx, expensePk, total);
-      return changed;
-    });
-    await touchExpenses(this.prisma, accountId, { id: expensePk });
-    this.afterItemAmountChange(accountId, changed);
-    return { success: true };
-  }
-
-  // ---- Receipt vault ----
-
-  /**
-   * Light metadata for every expense that has a stored receipt image. Never selects the
-   * image bytes (the client fetches a thumbnail on demand). E2EE rows carry no readable
-   * merchant/amount, so any text or amount filter excludes them.
-   */
-  async listReceipts(accountId: string, filters: ReceiptVaultFiltersDto) {
-    const page = filters.page ?? 1;
-    const limit = filters.limit ?? 30;
-    const where = buildReceiptVaultWhere(accountId, filters);
-
-    const [rows, total] = await Promise.all([
-      this.prisma.expense.findMany({
-        where,
-        select: {
-          id: true,
-          clientId: true,
-          merchant: true,
-          description: true,
-          amount: true,
-          currencyCode: true,
-          date: true,
-          encryptedPayload: true,
-          receiptMimeType: true,
-        },
-        orderBy: [{ date: 'desc' }, { id: 'desc' }],
-        skip: (page - 1) * limit,
-        take: limit,
-      }),
-      this.prisma.expense.count({ where }),
-    ]);
-
-    return {
-      data: rows.map((r) => ({
-        id: r.id,
-        clientId: r.clientId,
-        merchant: r.merchant,
-        description: r.description,
-        amount: Number(r.amount),
-        currencyCode: r.currencyCode,
-        date: r.date,
-        encrypted: !!r.encryptedPayload,
-        isPdf: r.receiptMimeType === 'application/pdf',
-      })),
-      pagination: {
-        page,
-        limit,
-        total,
-        totalPages: Math.ceil(total / limit),
-        hasNext: page * limit < total,
-        hasPrev: page > 1,
-      },
-    };
-  }
-
-  /**
-   * The merchants the receipt vault can be filtered by: every readable merchant on an expense
-   * with a stored receipt, most receipts first. Spellings that differ only in case are one
-   * entry (the commonest spelling wins), matching the vault's case-insensitive filter.
-   */
-  async listReceiptMerchants(accountId: string): Promise<Array<{ name: string; count: number }>> {
-    const groups = await this.prisma.expense.groupBy({
-      by: ['merchant'],
-      where: { accountId, isDeleted: false, receiptImage: { not: null }, encryptedPayload: null, merchant: { not: null } },
-      _count: { _all: true },
-    });
-    const byKey = new Map<string, { name: string; count: number; best: number }>();
-    for (const g of groups) {
-      const name = (g.merchant ?? '').trim();
-      if (!name) continue;
-      const n = g._count._all;
-      const key = name.toLowerCase();
-      const cur = byKey.get(key);
-      if (!cur) byKey.set(key, { name, count: n, best: n });
-      else {
-        cur.count += n;
-        if (n > cur.best) { cur.name = name; cur.best = n; }
-      }
-    }
-    return [...byKey.values()]
-      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-      .slice(0, 300)
-      .map(({ name, count }) => ({ name, count }));
-  }
-
-  // ---- Receipt Image ----
-
-  async getReceiptImage(accountId: string, expenseId: string) {
-    const expense = await this.prisma.expense.findFirst({
-      where: {
-        accountId,
-        isDeleted: false,
-        OR: [{ id: expenseId }, { clientId: expenseId }],
-      },
-      select: { receiptImage: true, receiptMimeType: true },
-    });
-    if (!expense) throw new NotFoundException('Expense not found');
-    if (!expense.receiptImage) throw new NotFoundException('No receipt image found');
-    return {
-      imageBase64: expense.receiptImage.toString('base64'),
-      mimeType: expense.receiptMimeType || 'image/jpeg',
-    };
-  }
-
-  /**
-   * Replaces part 1 only. A new receipt image starts a new receipt, so the old
-   * parts 2..N are deleted with it (long-receipt spec, decision 1) — a client
-   * saving a multi-part receipt uses `saveReceiptParts`.
-   */
-  async saveReceiptImage(
-    accountId: string,
-    expenseId: string,
-    imageBase64: string,
-    mimeType?: string,
-  ) {
-    const { id: expensePk } = await this.resolveExpenseRow(accountId, expenseId);
-    const imageBuffer = Buffer.from(imageBase64, 'base64');
-
-    await this.prisma.$transaction(async (tx: PrismaClient) => {
-      await tx.expense.update({
-        where: { id: expensePk },
-        select: { id: true },
-        data: {
-          receiptImage: imageBuffer,
-          receiptMimeType: mimeType ?? 'image/jpeg',
-          syncVersion: { increment: 1 },
-        },
-      });
-      await tx.expenseReceiptPart.deleteMany({ where: { expenseId: expensePk } });
-    });
-    return { success: true };
-  }
-
-  /** Deletes the receipt — part 1 and every further part — in one transaction. */
-  async deleteReceiptImage(accountId: string, expenseId: string) {
-    const { id: expensePk } = await this.resolveExpenseRow(accountId, expenseId);
-    await this.prisma.$transaction(async (tx: PrismaClient) => {
-      await tx.expense.update({
-        where: { id: expensePk },
-        select: { id: true },
-        data: {
-          receiptImage: null,
-          receiptMimeType: null,
-          syncVersion: { increment: 1 },
-        },
-      });
-      await tx.expenseReceiptPart.deleteMany({ where: { expenseId: expensePk } });
-    });
-    return { success: true };
-  }
-
-  // ---- Receipt parts (a long receipt photographed in several parts) ----
-
-  /**
-   * Every part of the receipt, top to bottom: index 1 is `Expense.receiptImage`,
-   * 2..N come from `expense_receipt_parts`. `[]` when the expense has no receipt.
-   * Never used by list queries — the bytes are loaded for this one expense only.
-   */
-  async getReceiptParts(
-    accountId: string,
-    expenseId: string,
-    from?: number,
-  ): Promise<Array<{ index: number; imageBase64: string; mimeType: string }>> {
-    if (from !== undefined && from >= 2) {
-      // Parts-only read: never loads `receiptImage`, so a single-photo receipt
-      // costs one tiny query and no bytes. Same account scoping as below.
-      const row = await this.prisma.expense.findFirst({
-        where: { accountId, isDeleted: false, OR: [{ id: expenseId }, { clientId: expenseId }] },
-        select: {
-          id: true,
-          receiptParts: {
-            where: { index: { gte: from } },
-            select: { index: true, image: true, mimeType: true },
-            orderBy: { index: 'asc' },
-          },
-        },
-      });
-      if (!row) throw new NotFoundException('Expense not found');
-      return row.receiptParts.map((p) => ({
-        index: p.index,
-        imageBase64: Buffer.from(p.image).toString('base64'),
-        mimeType: p.mimeType,
-      }));
-    }
-    const expense = await this.prisma.expense.findFirst({
-      where: { accountId, isDeleted: false, OR: [{ id: expenseId }, { clientId: expenseId }] },
-      select: {
-        id: true,
-        receiptImage: true,
-        receiptMimeType: true,
-        receiptParts: { select: { index: true, image: true, mimeType: true }, orderBy: { index: 'asc' } },
-      },
-    });
-    if (!expense) throw new NotFoundException('Expense not found');
-    if (!expense.receiptImage) return [];
-    return [
-      {
-        index: 1,
-        imageBase64: Buffer.from(expense.receiptImage).toString('base64'),
-        mimeType: expense.receiptMimeType || 'image/jpeg',
-      },
-      ...expense.receiptParts.map((p) => ({
-        index: p.index,
-        imageBase64: Buffer.from(p.image).toString('base64'),
-        mimeType: p.mimeType,
-      })),
-    ];
-  }
-
-  /**
-   * Replaces the whole receipt with `parts` (1–4, top to bottom) in one
-   * transaction: part 1 onto `Expense.receiptImage`, 2..N into
-   * `expense_receipt_parts`. A reader never sees a half-written receipt.
-   */
-  async saveReceiptParts(accountId: string, expenseId: string, parts: ReceiptImagePart[]) {
-    const decoded = decodeReceiptParts(parts, 1, RECEIPT_PARTS_MAX_TOTAL);
-    const { id: expensePk } = await this.resolveExpenseRow(accountId, expenseId);
-    const [first, ...rest] = decoded;
-    await this.prisma.$transaction(async (tx: PrismaClient) => {
-      await tx.expense.update({
-        where: { id: expensePk },
-        select: { id: true },
-        data: { receiptImage: first.image, receiptMimeType: first.mimeType, syncVersion: { increment: 1 } },
-      });
-      await this.writeReceiptParts(tx, expensePk, rest, true);
-    });
-    return { success: true };
-  }
-
-  /** Parts 2..N of `expensePk`, replacing what is stored. Runs inside the caller's transaction. */
-  private async writeReceiptParts(
-    tx: PrismaClient,
-    expensePk: string,
-    extra: StoredReceiptPart[],
-    clearExisting: boolean,
-  ): Promise<void> {
-    if (clearExisting || extra.length > 0) {
-      await tx.expenseReceiptPart.deleteMany({ where: { expenseId: expensePk } });
-    }
-    if (extra.length === 0) return;
-    await tx.expenseReceiptPart.createMany({
-      data: extra.map((p, i) => ({ expenseId: expensePk, index: i + 2, image: p.image, mimeType: p.mimeType })),
     });
   }
 

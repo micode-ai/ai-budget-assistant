@@ -21,7 +21,7 @@ deleted, or added by hand. Shared by the phone screen and the desktop `ReceiptDi
 
 ## Invariants
 - A unit price of 0 is shown as "no unit price", never as `N × 0,00`: the API stores an unread unit
-  price as 0 (`expenses.service.ts`, `unitPrice ?? 0`), so a saved row cannot distinguish the two,
+  price as 0 (`expense-create-writes.util.ts`, `unitPrice ?? 0`), so a saved row cannot distinguish the two,
   and old expenses carry that 0. The fix is display-only; no data is rewritten.
 - The quantity line uses the same `qty × unit price` shape as the saved expense's row — the count
   must read the same before and after saving.

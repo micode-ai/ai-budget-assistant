@@ -18,7 +18,7 @@ receipt). Analytics and the inflation index keep reading the shelf price.
 - `apps/api/src/modules/ai/utils/receipt-discount.ts` — `normalizeLineDiscounts`,
   `extractReceiptDiscounts` (positional attachment), `reconcileLineDiscounts`
 - `apps/api/src/modules/ai/utils/receipt-reconcile.ts` — `isDiscountAlreadyInLines`
-- `apps/api/src/modules/expenses/expenses.service.ts` — `applyItemDiscountChange` on the item
+- `apps/api/src/modules/expenses/expense-items.service.ts` — `applyItemDiscountChange` on the item
   endpoints
 - Mobile: `src/features/expenses/itemDiscount.ts` (pure math), `src/components/receipt/ItemPrice.tsx`
   (`ItemPrice`, `ItemDiscountLabel`, `ItemDiscountSummary`), used by `ReceiptItemsEditor` (scan
