@@ -378,6 +378,12 @@ October — useless to a reader arriving in late November. Retitled around the q
 "less than a month to go" section (2026-11-26). The EN, FR, PL and UA Christmas pages had only
 scattered single-digit queries, nothing to act on.
 
+**A title names the file format the bank's app really offers
+([ABA-1044](https://github.com/micode-ai/ai-budget-assistant/issues/1087)).** The PL Revolut article
+said CSV in its title while its own steps said to choose Excel. Title, description and first
+paragraph now say Excel and lead with the download path (changed 2026-12-25, effect not yet
+measured). The landing's "From the blog" link quotes the old title until the next landing build.
+
 **Search Console can also be read from a session through the Chrome extension** (the user's own signed-in
 browser): the performance URL takes `resource_id=sc-domain%3Aai-budget.pl`, `breakdown=query|page|country`
 and an exact-page filter `page=!<encoded url>`. Set rows per page to 500 by clicking the control —
