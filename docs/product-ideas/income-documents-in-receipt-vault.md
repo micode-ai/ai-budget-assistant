@@ -1,7 +1,7 @@
 ---
 id: income-documents-in-receipt-vault
 title: 'Find payslips and sales invoices in the document vault and download them for the tax year'
-status: building
+status: shipped
 priority: P3
 created_at: 2026-12-25
 jira_ticket:
