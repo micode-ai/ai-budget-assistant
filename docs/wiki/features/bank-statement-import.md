@@ -316,11 +316,14 @@ account and a category per row; contract
 
 - Server: `import-account-suggestion.service.ts` (`attach`, run by the controller after every preview
   path) over the pure `import-account-suggestion.util.ts`. The account comes from the user's OWN last
-  five records of the payee (one account needs 60%), the category from that account's merchant rule,
-  else the most frequent of its members' last fifty. A parser's guess stays the fallback.
+  five records of the payee (one account needs 60%). The category is the clear majority (60%, at least
+  five records) of that account's last fifty, then its merchant rule, then the most frequent one. The rule is
+  not first because every single correction rewrites it: one bottle of wine renamed a year of groceries.
+  A parser's guess stays the fallback.
 - `payeeKey` drops mBank's city and date tail and folds accents. A name also matches by its opening words
   ("castorama gdansk" and "castorama"): one shared word is enough only when it is the whole recorded name, so
-  "Centrum Medyczne" does not follow "Centrum Budowlane".
+  "Centrum Medyczne" does not follow "Centrum Budowlane". Similar names count together unless the exact one
+  has three records, or one "Castorama Gdansk III" outvotes ten "Castorama".
 - Client: `src/features/import/accountSplit.ts` (rules) and `commitImport.ts` (one commit per account),
   `ImportAccountsCard`, `ImportRowTargetSheet`; shared by phone and desktop.
 
@@ -373,4 +376,4 @@ Invariants: the sum uses the RAW parsed rows (before FX pairing and dedup), so d
 (merchant normalization) · ABA-313 (commit dedup crash) · the service split · ABA-637 (chunked
 commit, repeated rows in one file) · ABA-643 (the post-import report) · [ABA-843](https://github.com/micode-ai/ai-budget-assistant/issues/881) (German banks) · [ABA-902](https://github.com/micode-ai/ai-budget-assistant/issues/942) (own-account transfer pairing) · [ABA-932](https://github.com/micode-ai/ai-budget-assistant/issues/972) (PrivatBank, Windows-1251 detection) · [ABA-951](https://github.com/micode-ai/ai-budget-assistant/issues/991) (file uploads from the web build, Sentry AI-BUDGET-V).
 
-[ABA-1039](https://github.com/micode-ai/ai-budget-assistant/issues/1082) (rows split between accounts) · [ABA-1040](https://github.com/micode-ai/ai-budget-assistant/issues/1083) (Wise on the shared preview, payee matching)
+[ABA-1039](https://github.com/micode-ai/ai-budget-assistant/issues/1082) (rows split between accounts) · [ABA-1040](https://github.com/micode-ai/ai-budget-assistant/issues/1083), [ABA-1041](https://github.com/micode-ai/ai-budget-assistant/issues/1084) (Wise on the shared preview, payee matching)

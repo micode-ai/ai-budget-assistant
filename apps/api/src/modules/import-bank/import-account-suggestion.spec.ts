@@ -30,6 +30,23 @@ describe('account suggestion rules', () => {
     expect(payeeKey({ merchant: 'Świat Książki' })).toBe('swiat ksiazki');
   });
 
+  it('one old record with a longer name does not outvote the shop itself', () => {
+    const rows = [h('family', 'Castorama'), ...Array(9).fill(0).map(() => h('house', 'Castorama')), h('family', 'Castorama Gdansk III Kowale')];
+    expect(suggestAccount(buildHistoryIndex(rows, 'me'), 'expense', 'castorama gdansk')).toBe('house');
+  });
+
+  it('an exact name with enough records is not diluted by its relatives', () => {
+    const rows = [...Array(5).fill(0).map(() => h('work', 'Testbar')), ...Array(3).fill(0).map(() => h('family', 'Testbar Eats'))];
+    expect(suggestAccount(buildHistoryIndex(rows, 'me'), 'expense', 'testbar eats')).toBe('family');
+  });
+
+  it('a rule learned from one correction yields to a clear majority, and wins without one', () => {
+    const index = (n: number) => buildHistoryIndex(Array(n).fill(0).map(() => h('family', 'Lidl', { categoryId: 'food' })), 'me');
+    expect(suggestCategory(index(5), 'family', 'expense', 'lidl', 'wine')).toBe('food');
+    expect(suggestCategory(index(4), 'family', 'expense', 'lidl', 'wine')).toBe('wine');
+    expect(suggestCategory(index(0), 'family', 'expense', 'lidl', 'wine')).toBe('wine');
+  });
+
   it('a short run of one category does not outvote the usual one', () => {
     const rows = [...Array(7).fill('wine'), ...Array(20).fill('food')].map((categoryId) => h('family', 'Lidl', { categoryId }));
     expect(suggestCategory(buildHistoryIndex(rows, 'me'), 'family', 'expense', 'lidl')).toBe('food');

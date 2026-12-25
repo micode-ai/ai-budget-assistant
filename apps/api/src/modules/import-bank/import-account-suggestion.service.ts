@@ -71,7 +71,7 @@ export class ImportAccountSuggestionService {
       const categories: Record<string, string> = {};
       ids.forEach((id, i) => {
         const rule = kind === 'expense' ? rules[i].get(row.merchant?.trim().toLowerCase() ?? '') : undefined;
-        const categoryId = rule ?? suggestCategory(index, id, kind, key);
+        const categoryId = suggestCategory(index, id, kind, key, rule);
         if (categoryId && pickable.get(id)?.get(categoryId) === kind) categories[id] = categoryId;
       });
       if (Object.keys(categories).length > 0) next.categorySuggestions = categories;

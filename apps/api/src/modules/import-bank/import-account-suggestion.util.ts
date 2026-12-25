@@ -22,6 +22,9 @@ const MIN_SHARE = 0.6;
 const MIN_KEY_LENGTH = 3;
 /** A shorter name must match as a whole, not as the start of a longer one. */
 const MIN_PREFIX_LENGTH = 4;
+const MIN_EXACT_RECORDS = 3;
+/** From this many records a clear majority says more than a rule learned from one correction. */
+const MIN_CATEGORY_RECORDS = 5;
 
 /** One key for a payee however it was captured: statement line, receipt or typed by hand. */
 export function payeeKey(e: { merchant?: string | null; description?: string | null; currencyCode?: string }): string {
@@ -51,7 +54,7 @@ function indexKeys(key: string): string[] {
 }
 
 /**
- * Where to look a payee up, best match first. A statement adds a branch or a city to the name
+ * The names a payee may be recorded under. A statement adds a branch or a city to the name
  * ("castorama gdansk"), a receipt adds a legal form ("centrum budowlane delvar s c"). One shared
  * word is enough only when it is the whole recorded name.
  */
@@ -66,45 +69,56 @@ function lookupKeys(key: string): string[] {
   return keys;
 }
 
-function find(map: Map<string, string[]>, scope: string, key: string): string[] | undefined {
-  if (!key) return undefined;
-  for (const k of lookupKeys(key)) {
-    const list = map.get(`${scope}|${k}`);
-    if (list) return list;
+/** `at`: position in the history, so records found under different names keep their order. */
+interface Entry {
+  at: number;
+  value: string;
+}
+
+/**
+ * The newest records of a payee. Its exact name decides alone once it has a few records; below that
+ * every similar name counts together, or one old "Castorama Gdansk III" would outvote ten "Castorama".
+ */
+function find(map: Map<string, Entry[]>, scope: string, key: string, sample: number): string[] {
+  if (!key) return [];
+  const exact = map.get(`${scope}|${key}`) ?? [];
+  const found = new Map(exact.map((e) => [e.at, e.value]));
+  if (exact.length < MIN_EXACT_RECORDS) {
+    for (const k of lookupKeys(key)) for (const e of map.get(`${scope}|${k}`) ?? []) found.set(e.at, e.value);
   }
-  return undefined;
+  return [...found].sort((a, b) => a[0] - b[0]).slice(0, sample).map(([, value]) => value);
 }
 
 export interface HistoryIndex {
   /** kind|payee → accounts of the user's own records, newest first. */
-  accounts: Map<string, string[]>;
+  accounts: Map<string, Entry[]>;
   /** account|kind|payee → categories of any member's records, newest first. */
-  categories: Map<string, string[]>;
+  categories: Map<string, Entry[]>;
 }
 
 /** `rows` must come newest first. */
 export function buildHistoryIndex(rows: HistoryRow[], userId: string): HistoryIndex {
   const index: HistoryIndex = { accounts: new Map(), categories: new Map() };
-  const push = (map: Map<string, string[]>, key: string, value: string, limit: number) => {
+  const push = (map: Map<string, Entry[]>, key: string, entry: Entry, limit: number) => {
     const list = map.get(key);
-    if (!list) map.set(key, [value]);
-    else if (list.length < limit) list.push(value);
+    if (!list) map.set(key, [entry]);
+    else if (list.length < limit) list.push(entry);
   };
-  for (const r of rows) {
+  for (const [at, r] of rows.entries()) {
     const own = r.userId === userId;
     if (r.isPrivate && !own) continue;
     const key = payeeKey(r);
     if (!key) continue;
     for (const k of indexKeys(key)) {
-      if (own) push(index.accounts, `${r.kind}|${k}`, r.accountId, ACCOUNT_SAMPLE);
-      if (r.categoryId) push(index.categories, `${r.accountId}|${r.kind}|${k}`, r.categoryId, CATEGORY_SAMPLE);
+      if (own) push(index.accounts, `${r.kind}|${k}`, { at, value: r.accountId }, ACCOUNT_SAMPLE);
+      if (r.categoryId) push(index.categories, `${r.accountId}|${r.kind}|${k}`, { at, value: r.categoryId }, CATEGORY_SAMPLE);
     }
   }
   return index;
 }
 
-function mostFrequent(values: string[] | undefined): { value: string; share: number } | null {
-  if (!values?.length) return null;
+function mostFrequent(values: string[]): { value: string; share: number } | null {
+  if (values.length === 0) return null;
   const counts = new Map<string, number>();
   for (const v of values) counts.set(v, (counts.get(v) ?? 0) + 1);
   // The first of equals is the newest one.
@@ -114,10 +128,19 @@ function mostFrequent(values: string[] | undefined): { value: string; share: num
 
 /** The account that clearly dominates, or null: a payee used in several accounts stays where it is. */
 export function suggestAccount(index: HistoryIndex, kind: ImportRow['kind'], key: string): string | null {
-  const top = mostFrequent(find(index.accounts, kind, key));
+  const top = mostFrequent(find(index.accounts, kind, key, ACCOUNT_SAMPLE));
   return top && top.share >= MIN_SHARE ? top.value : null;
 }
 
-export function suggestCategory(index: HistoryIndex, accountId: string, kind: Kind, key: string): string | null {
-  return mostFrequent(find(index.categories, `${accountId}|${kind}`, key))?.value ?? null;
+/**
+ * The usual category of a payee in one account. `rule` is the account's learned merchant rule: it is
+ * rewritten by every single correction, so a clear majority of many records comes first.
+ */
+export function suggestCategory(
+  index: HistoryIndex, accountId: string, kind: Kind, key: string, rule?: string,
+): string | null {
+  const values = find(index.categories, `${accountId}|${kind}`, key, CATEGORY_SAMPLE);
+  const top = mostFrequent(values);
+  if (top && values.length >= MIN_CATEGORY_RECORDS && top.share >= MIN_SHARE) return top.value;
+  return rule ?? top?.value ?? null;
 }
