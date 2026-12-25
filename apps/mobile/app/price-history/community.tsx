@@ -14,7 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useAuthStore } from '@/stores/authStore';
-import { api } from '@/services/api';
+import { setPriceSharing } from '@/features/communityPrices/setPriceSharing';
 import { useCommunityPriceStore } from '@/stores/communityPriceStore';
 import { ExpenseMapView } from '@/components/map/ExpenseMapView';
 import { buildCommunityMapPoints } from '@/components/map/buildCommunityMapPoints';
@@ -54,24 +54,10 @@ export default function CommunityPriceScreen() {
   const [viewMode, setViewMode] = useState<ViewMode>('list');
 
   const contributes = useAuthStore((s) => s.user?.contributeCommunityPrices ?? false);
-  const updateUser = useAuthStore((s) => s.updateUser);
   // Same consent flag as Settings > Data; flipping it here drives supply.
   const handleContribute = useCallback(() => {
-    updateUser({ contributeCommunityPrices: true });
-    api
-      .updateProfile({ contributeCommunityPrices: true })
-      .then((res: { leafletConsentNoticeAt?: string | null } | undefined) => {
-        // The CTA copy names leaflets, so the server stamps the leaflet consent notice on opt-in;
-        // mirroring it keeps the one-time notice from showing on the leaflet screen.
-        if (res?.leafletConsentNoticeAt) {
-          updateUser({ leafletConsentNoticeAt: String(res.leafletConsentNoticeAt) });
-        }
-      })
-      .catch((e) => {
-        console.warn('Failed to update community-price consent', e);
-        updateUser({ contributeCommunityPrices: false });
-      });
-  }, [updateUser]);
+    void setPriceSharing(true);
+  }, []);
 
   const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 

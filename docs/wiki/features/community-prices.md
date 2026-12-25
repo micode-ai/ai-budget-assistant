@@ -25,7 +25,16 @@ Migrations: `20260711000000_add_community_price_observations`,
 
 ## Key concepts
 
-**Consent is opt-in and off by default**, settable from the data-settings screen.
+**Consent is opt-in and off by default.** It is set from Settings > Data, from the banner on the
+community screen, or from the offer after a receipt scan; all three go through `setPriceSharing`
+(`apps/mobile/src/features/communityPrices/setPriceSharing.ts`).
+
+**The offer after a scan (ABA-1042).** `offerPriceSharing` runs when the user taps Done on a saved
+receipt, never on "Scan another". It is due only when the server signed the scan, the account is not
+end-to-end encrypted, sharing is off and `leafletConsentNoticeAt` is empty (the server stamps it on
+opt-in, so a stamp with sharing off means the user turned it off on purpose). The root-mounted
+`PriceSharingOffer` draws the shared `ConsentSheet`. The answer is kept per user on the device
+(`priceSharingOfferStore`). Telemetry flow `price_sharing`: `started` shown, `completed` opted in.
 
 **The observation table holds no identity.** No accountId, no userId, no expenseId, no user
 coordinates — only a POS-derived `region` and a one-way `contributorKey = sha256(salt:accountId)`.
@@ -91,6 +100,9 @@ never candidates.
 
 ## Invariants
 
+**Only the offer's button opts in.** The scrim, back, Esc and "Not now" leave sharing off, and any
+answer ends the offer for that user on that device; only an opt-in that failed to save reopens it.
+
 **Never filter reads without `attested: true`.** Pre-ABA-642 rows are still in the tables.
 
 **The write path is fire-and-forget and fail-silent** — it never throws into its caller, and logs a
@@ -131,6 +143,8 @@ Carried: only an image scan or a scanned PDF may attest (never plain text, a tex
 
 ## Known gaps
 
+- The receipt that triggers the offer does not contribute: contribution happens once, at creation,
+  before the user has consented. Receipts confirmed in the bots do not trigger the offer.
 - **These measures raise the Sybil cost; they do not solve it.** The remaining go-live checklist —
   validate and enable correlation, decide on signup-velocity collection, optionally add DP noise —
   is in `docs/superpowers/community-price-antisybil.md`, and it is what keeps reads off for real
@@ -147,4 +161,4 @@ It shares `computeContributorKey` and the trusted rule with this page but not it
 
 ## History
 
-ABA-335 (M1–M4, and the security audit whose findings became the invariants above) · ABA-642 (server-attested scans, one key per person, consensus store pins, ingest-week persistence, free reads; existing rows kept and excluded by `attested`).
+ABA-335 (M1–M4, and the security audit whose findings became the invariants above) · ABA-642 (server-attested scans, one key per person, consensus store pins, ingest-week persistence, free reads; existing rows kept and excluded by `attested`). · [ABA-1042](https://github.com/micode-ai/ai-budget-assistant/issues/1085) (the offer after a scan).

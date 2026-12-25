@@ -57,6 +57,9 @@ plenty of devices. Web returns early.
 `useCaptureSuggestionStore.isPending` is set — that one-time sheet ([faster-capture-suggestion](faster-capture-suggestion.md), ABA-682) appears over the same
 screen, and two sheets on one save is how a prompt earns a one-star answer.
 
+**Never on the same save as the price-sharing offer.** When `offerPriceSharing` is due on a receipt
+"Done" (ABA-1042, once per user), it takes the rating ask's place ([community-prices](community-prices.md)).
+
 **Keep it off the invite nudge's path.** The [referral invite card](referral-program.md) fires on a
 settled bill split precisely so the two asks never stack on one success.
 

@@ -81,7 +81,7 @@ Solo los tiques escaneados con la cámara (OCR) contribuyen al índice. Los gast
 
 **Dónde es más barato** (Analítica → Índice de inflación personal → banner de la comunidad) es **gratuito para todos**. Compara el precio de un producto entre tiendas con precios anónimos de recibos que otros compradores decidieron compartir.
 
-- Es **opcional**: activa **Ajustes → Datos → Compartir precios anónimos** para contribuir. Puedes consultar los precios de la comunidad en cualquier caso.
+- Es **opcional**: activa **Ajustes → Datos → Compartir precios anónimos** para contribuir. Puedes consultar los precios de la comunidad en cualquier caso. Después de guardar un recibo escaneado, la aplicación puede proponértelo una vez.
 - Un precio aparece solo cuando lo han confirmado **varios compradores distintos**, así que un solo recibo nunca fija el precio de una tienda. La pantalla lo muestra, por ejemplo, como «5+ compradores».
 - Por eso puede que una tienda o un producto aún no aparezca: todavía no lo confirman suficientes personas. Los precios aparecen tras unas semanas de datos.
 - Nada es rastreable hasta ti: solo se guardan el producto, la zona de la tienda y el precio, nunca tu nombre, tu cuenta ni tu ubicación exacta.

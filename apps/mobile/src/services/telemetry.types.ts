@@ -15,7 +15,8 @@ export type TelemetryFlow =
   | 'ios_install'
   | 'import_report'
   | 'capture_suggestion'
-  | 'gazetka';
+  | 'gazetka'
+  | 'price_sharing';
 
 export type TelemetryStatus = 'started' | 'completed' | 'failed' | 'abandoned';
 

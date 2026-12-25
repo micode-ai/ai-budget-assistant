@@ -23,7 +23,7 @@ import { useSubscriptionStore } from '@/stores/subscriptionStore';
 import { useLocationSettingsStore } from '@/stores/locationSettingsStore';
 import { useShoppingListAutoCheckStore } from '@/stores/shoppingListAutoCheckStore';
 import { useAuthStore } from '@/stores/authStore';
-import { api } from '@/services/api';
+import { setPriceSharing } from '@/features/communityPrices/setPriceSharing';
 import { requestLocationPermission } from '@/services/locationCapture';
 import { readTextFile, parseBackupFile } from '@/services/fileImport';
 import { getLastSyncTime } from '@/db/syncMetadataRepository';
@@ -122,7 +122,6 @@ export function DataSettings() {
   const autoCheckEnabled = useShoppingListAutoCheckStore((s) => s.enabled);
   const setAutoCheckEnabled = useShoppingListAutoCheckStore((s) => s.setEnabled);
   const contributeCommunityPrices = useAuthStore((s) => s.user?.contributeCommunityPrices ?? false);
-  const updateUser = useAuthStore((s) => s.updateUser);
 
   const [lastSyncTime, setLastSyncTimeState] = useState<number | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
@@ -173,21 +172,8 @@ export function DataSettings() {
   // Community price contribution is a server-stored consent flag (not a device
   // setting), so it round-trips through the profile API. Optimistic + revert.
   const handleToggleCommunityPrices = useCallback((value: boolean) => {
-    updateUser({ contributeCommunityPrices: value });
-    api
-      .updateProfile({ contributeCommunityPrices: value })
-      .then((res: { leafletConsentNoticeAt?: string | null } | undefined) => {
-        // Opting in here also counts as seeing the leaflet consent notice (this copy names
-        // leaflets); the server stamps it, and mirroring it keeps the notice from showing.
-        if (value && res?.leafletConsentNoticeAt) {
-          updateUser({ leafletConsentNoticeAt: String(res.leafletConsentNoticeAt) });
-        }
-      })
-      .catch((e) => {
-        console.warn('Failed to update community-price consent', e);
-        updateUser({ contributeCommunityPrices: !value });
-      });
-  }, [updateUser]);
+    void setPriceSharing(value);
+  }, []);
 
   const WEEK_DAYS = [
     { value: 0, label: t('reports.sunday') },

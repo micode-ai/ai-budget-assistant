@@ -5016,7 +5016,7 @@ Nur mit der Kamera gescannte Kassenbons (OCR) fließen in den Index ein. Manuell
 
 **Wo ist es am günstigsten** (Analyse → Persönlicher Inflationsindex → Community-Banner) ist **für alle kostenlos**. Es vergleicht den Preis eines Produkts zwischen Geschäften anhand anonymer Preise aus Belegen, die andere Käufer teilen wollten.
 
-- Es ist **freiwillig**: Aktiviere **Einstellungen → Daten → Anonyme Preise teilen**, um beizutragen. Community-Preise kannst du in jedem Fall ansehen.
+- Es ist **freiwillig**: Aktiviere **Einstellungen → Daten → Anonyme Preise teilen**, um beizutragen. Community-Preise kannst du in jedem Fall ansehen. Nach dem Speichern eines gescannten Belegs kann die App es dir einmal anbieten.
 - Ein Preis erscheint erst, wenn ihn **mehrere verschiedene Käufer** bestätigt haben, sodass ein einzelner Beleg nie den Preis eines Geschäfts bestimmt. Der Bildschirm zeigt das z. B. als „5+ Nutzer“.
 - Deshalb kann ein Geschäft oder Produkt noch fehlen — es wurde von zu wenigen bestätigt. Preise erscheinen nach einigen Wochen Datenlage.
 - Nichts ist auf dich zurückführbar: Gespeichert werden nur Produkt, Umgebung des Geschäfts und Preis, nie dein Name, Konto oder genauer Standort.

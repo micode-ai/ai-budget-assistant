@@ -81,7 +81,7 @@ Só os talões digitalizados com a câmara (OCR) contribuem para o índice. As d
 
 **Onde é mais barato** (Análise → Índice de inflação pessoal → o banner da comunidade) é **gratuito para todos**. Compara o preço de um produto entre lojas usando preços anónimos de talões que outros compradores escolheram partilhar.
 
-- É **opcional**: ative **Definições → Dados e relatórios → Partilhar preços anónimos** para contribuir. Pode consultar os preços da comunidade em qualquer caso.
+- É **opcional**: ative **Definições → Dados e relatórios → Partilhar preços anónimos** para contribuir. Pode consultar os preços da comunidade em qualquer caso. Depois de guardar um talão digitalizado, a aplicação pode propor-lho uma vez.
 - Um preço só aparece depois de **vários compradores diferentes** o terem confirmado, por isso um único talão nunca define o preço de uma loja. O ecrã mostra isto como, por exemplo, «5+ compradores».
 - É por isso que uma loja ou um produto podem ainda não aparecer — simplesmente ainda não foram confirmados por pessoas suficientes. Os preços aparecem ao fim de algumas semanas de dados.
 - Nada pode ser associado a si: só são guardados o produto, a zona da loja e o preço — nunca o seu nome, a sua conta nem a sua localização exata.

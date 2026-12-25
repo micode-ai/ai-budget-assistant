@@ -5120,7 +5120,7 @@ Só os recibos escaneados com a câmera (OCR) entram no índice. Despesas digita
 
 **Onde está mais barato** (Análises → Índice de inflação pessoal → o banner da comunidade) é **grátis para todo mundo**. Ele compara o preço de um produto entre lojas usando preços anônimos de recibos que outros compradores escolheram compartilhar.
 
-- É **opcional**: ative **Configurações → Dados e relatórios → Compartilhar preços anônimos** para contribuir. Você pode consultar os preços da comunidade de qualquer forma.
+- É **opcional**: ative **Configurações → Dados e relatórios → Compartilhar preços anônimos** para contribuir. Você pode consultar os preços da comunidade de qualquer forma. Depois de salvar um recibo escaneado, o app pode sugerir isso uma vez.
 - Um preço só aparece depois que **vários compradores diferentes** o confirmam, então um único recibo nunca define o preço de uma loja. A tela mostra isso como, por exemplo, “5+ compradores”.
 - Por isso, uma loja ou um produto pode ainda não aparecer — simplesmente ainda não foi confirmado por gente suficiente. Os preços aparecem depois de algumas semanas de dados.
 - Nada pode ser ligado a você: só ficam guardados o produto, a região da loja e o preço — nunca seu nome, sua conta ou sua localização exata.

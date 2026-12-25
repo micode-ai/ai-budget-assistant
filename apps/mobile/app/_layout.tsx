@@ -13,6 +13,7 @@ import { AiUsageBadge } from '@/components/AiUsageBadge';
 import { UpdatePrompt } from '@/components/UpdatePrompt';
 import { WhatsNewSpotlight } from '@/components/whatsNew/WhatsNewSpotlight';
 import { FasterCaptureSuggestion } from '@/components/captureSuggestion/FasterCaptureSuggestion';
+import { PriceSharingOffer } from '@/components/communityPrices/PriceSharingOffer';
 import { UpgradeGate } from '@/components/UpgradeGate';
 import { AlertDialogHost } from '@/components/AlertDialogHost';
 import { WebShell } from '@/components/WebShell';
@@ -131,6 +132,7 @@ function RootNavigator() {
       <UpdatePrompt />
       <WhatsNewSpotlight gateOpen={coldStartGateReady} />
       <FasterCaptureSuggestion />
+      <PriceSharingOffer />
       <UpgradeGate />
       <AlertDialogHost />
       <StatusBar style={theme.isDark ? 'light' : 'dark'} />

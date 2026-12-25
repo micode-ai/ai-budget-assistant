@@ -5093,7 +5093,7 @@ Alleen bonnetjes die met de camera zijn gescand (OCR) dragen bij aan de index. H
 
 **Waar is het goedkoopst** (Analyse → Persoonlijke inflatie-index → communitybanner) is **gratis voor iedereen**. Het vergelijkt de prijs van een product tussen winkels met anonieme prijzen van bonnetjes die andere kopers wilden delen.
 
-- Het is **optioneel**: zet **Instellingen → Gegevens → Anonieme prijzen delen** aan om bij te dragen. Communityprijzen kun je hoe dan ook bekijken.
+- Het is **optioneel**: zet **Instellingen → Gegevens → Anonieme prijzen delen** aan om bij te dragen. Communityprijzen kun je hoe dan ook bekijken. Nadat je een gescande bon hebt opgeslagen, kan de app dit één keer voorstellen.
 - Een prijs verschijnt pas als **meerdere verschillende kopers** hem hebben bevestigd, dus één bonnetje bepaalt nooit de prijs van een winkel. Het scherm toont dit bijvoorbeeld als "5+ kopers".
 - Daarom kan een winkel of product nog ontbreken — te weinig mensen hebben het bevestigd. Prijzen verschijnen na enkele weken aan gegevens.
 - Niets is naar jou herleidbaar: alleen product, winkelomgeving en prijs worden bewaard, nooit je naam, account of exacte locatie.

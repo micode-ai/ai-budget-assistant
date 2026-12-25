@@ -62,6 +62,9 @@ const STRING_PROPS: Record<string, ReadonlySet<string>> = {
     // Gazetka match: `started` when a leaflet read begins, `completed` when it
     // finishes, `failed` when the read stops on an error.
     'gazetka',
+    // `started` when the price-sharing offer appears after a receipt scan,
+    // `completed` when the user opts in.
+    'price_sharing',
   ]),
   status: new Set(FUNNEL_STATUSES),
   // ABA-683: a coarse device class and the display mode, stamped by the

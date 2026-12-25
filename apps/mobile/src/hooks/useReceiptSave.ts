@@ -20,6 +20,7 @@ import type { ExpenseCreatePrefill } from '@/components/expenses/create/ExpenseC
 import { compressAndEncodeImage } from '@/features/receipt/receiptImage';
 import { captureCurrentLocation, type CapturedLocation } from '@/services/locationCapture';
 import { maybeAskForReview } from '@/features/review/maybeAskForReview';
+import { offerPriceSharing } from '@/features/communityPrices/offerPriceSharing';
 import { attributeNewReceiptLines } from '@/features/children/attributeNewExpense';
 import type { ReceiptItem, ScannedReceipt } from '@/features/receipt/useReceiptScanner';
 import type { ReceiptCategorySplit } from '@budget/shared-utils';
@@ -288,11 +289,15 @@ export function useReceiptSave({
       // alert (fuel log) must not strand them on the confirm card: on Android a
       // second alert replaces the success one, so its OK re-offers the exits.
       let exited = false;
+      // One question per save: the price-sharing offer, when due, takes the rating ask's place.
+      const askOnDone = () => {
+        if (!offerPriceSharing(scannedReceipt.scanAttestation)) void maybeAskForReview();
+      };
       const finish = () => {
         exited = true;
         if (onDone) onDone();
         else router.back();
-        void maybeAskForReview();
+        askOnDone();
       };
 
       // Auto-check off any shopping-list items this receipt's own lines
@@ -311,7 +316,7 @@ export function useReceiptSave({
       const finishQueue = () => {
         exited = true;
         queue?.onNext();
-        if (!queue?.hasNext) void maybeAskForReview();
+        if (!queue?.hasNext) askOnDone();
       };
       const proceed = queue ? finishQueue : finish;
       const undoButton = checkedIds.length > 0

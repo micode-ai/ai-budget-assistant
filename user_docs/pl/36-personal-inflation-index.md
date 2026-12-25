@@ -81,7 +81,7 @@ Do wskaźnika przyczyniają się tylko paragony skanowane aparatem (OCR). Ręczn
 
 **Gdzie najtaniej** (Analityka → Osobisty indeks inflacji → baner społeczności) jest **darmowe dla wszystkich**. Porównuje cenę produktu w sklepach na podstawie anonimowych cen z paragonów, które inni kupujący zdecydowali się udostępnić.
 
-- To rozwiązanie **opcjonalne**: włącz **Ustawienia → Dane → Udostępniaj anonimowe ceny**, aby wnosić swój wkład. Ceny społeczności możesz przeglądać w obu przypadkach.
+- To rozwiązanie **opcjonalne**: włącz **Ustawienia → Dane → Udostępniaj anonimowe ceny**, aby wnosić swój wkład. Ceny społeczności możesz przeglądać w obu przypadkach. Po zapisaniu zeskanowanego paragonu aplikacja może raz to zaproponować.
 - Cena pojawia się dopiero, gdy potwierdzi ją **kilku różnych kupujących**, więc pojedynczy paragon nigdy nie ustali ceny w sklepie. Ekran pokazuje to np. jako „5+ osób”.
 - Dlatego sklep lub produkt może się jeszcze nie pojawić — nie potwierdziło go dość osób. Ceny pojawiają się po kilku tygodniach danych.
 - Nic nie da się powiązać z Tobą: zachowywane są tylko produkt, okolica sklepu i cena — nigdy imię, konto ani dokładna lokalizacja.
