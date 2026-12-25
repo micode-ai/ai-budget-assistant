@@ -610,6 +610,7 @@ Newest last within each section.
 - 2026-12-25 ABA-1041: import suggestions replayed on a real year (account 95%, category 83% right); a learned rule yields to a clear majority - `features/bank-statement-import.md`.
 - 2026-12-25 ABA-784: the chat confirmation card showed an English summary and a raw ISO date; the language is resolved before the summary is built - `features/chat-architecture.md`.
 - 2026-12-25 ABA-1042: community prices had almost no contributors because consent was hidden in Settings; it is offered once after a saved receipt the server signed - `features/community-prices.md`, `features/store-rating-prompt.md`.
+- 2026-12-25 · [ABA-1043](https://github.com/micode-ai/ai-budget-assistant/issues/1086) — the PL Erste statement article now opens with the bank's download path (title, description, first paragraph), the app import last; effect not yet measured. `features/marketing-site.md`
 
 ## Queries
 

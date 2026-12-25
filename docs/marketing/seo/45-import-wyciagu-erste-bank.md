@@ -1,6 +1,6 @@
 ---
-title: "Wyciąg z Erste (ex-Santander): pobierz i dodaj do budżetu"
-meta_description: "Jak pobrać eWyciąg PDF lub historię CSV z Erste Bank Polska (dawniej Santander) i zaimportować je do budżetu: kategorie, wpływy, wydatki, bez duplikatów."
+title: "Jak pobrać wyciąg z konta Erste (dawniej Santander): PDF i CSV"
+meta_description: "Poczta → eWyciągi → PDF → Pobierz: tak pobierzesz wyciąg z Erste w bankowości internetowej. W aplikacji banku: Kontakt → Poczta → eWyciągi."
 target_keyword: "jak pobrać wyciąg z erste"
 slug: "import-wyciagu-erste-bank"
 pair: "import-erste"
@@ -10,7 +10,7 @@ date: "2026-10-07"
 
 # Jak pobrać wyciąg z Erste Banku (dawniej Santander) i dodać go do budżetu
 
-Aby zaimportować wyciąg z Erste Bank Polska, pobierz wyciąg w formacie PDF z bankowości internetowej, a w AI Budget Assistant wybierz Ustawienia → Importuj transakcje → Erste Bank (PDF) i wskaż plik. Aplikacja odczyta tabelę z kolumnami wpływy i wydatki, podpowie kategorie i odznaczy transakcje, które już masz.
+W bankowości internetowej Erste wejdź w **Poczta** → **eWyciągi**, wybierz wyciąg, format **PDF** i kliknij **Pobierz**. W aplikacji mobilnej banku: **Kontakt** → **Poczta** → **eWyciągi** (tylko PDF). Pobrany plik zaimportujesz w AI Budget Assistant przez **Ustawienia → Importuj transakcje → Erste Bank (PDF)**.
 
 Erste Bank Polska to dawny Santander Bank Polska, więc ten poradnik dotyczy też klientów, którzy pamiętają bankowość Santandera. Erste udostępnia wyciągi jako tekstowy PDF, a aplikacja ma dla niego osobny czytnik. Nie wymaga on planu Pro.
 

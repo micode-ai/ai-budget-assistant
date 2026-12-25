@@ -391,6 +391,11 @@ title, read the page's queries in Search Console (Performance → filter by page
 the body actually answers them. Most impressions are anonymized long-tail, so the visible queries
 are a sample, not the whole.
 
+**The opening answers the download question too ([ABA-1043](https://github.com/micode-ai/ai-budget-assistant/issues/1086)).** The Erste
+article kept an opening and a description about importing into the app after ABA-739, and drew no
+clicks in the week of 12-14..12-20. Its title, description and first paragraph now give the bank's
+download path first and mention the app last (changed 2026-12-25, effect not yet measured).
+
 **A bank-import article may only promise a bank the app parses ([ABA-740](https://github.com/micode-ai/ai-budget-assistant/issues/778)).**
 `scripts/check-blog-bank-claims.py`, run by `marketing-checks.yml` whenever blog sources, the bank
 parsers or the import picker change: an article whose slug names an import topic and a bank fails
