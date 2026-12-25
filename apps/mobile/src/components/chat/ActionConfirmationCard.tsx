@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { ChatPendingAction, ConfirmActionOverrides, CreateExpensesItem } from '@budget/shared-types';
 import { fontFamilies } from '@/theme/typography';
+import { formatActionDate } from '@/utils/actionDate';
 
 const ACTION_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
   create_expense: 'receipt-outline',
@@ -32,7 +33,7 @@ export function ActionConfirmationCard({
   isConfirming,
   desktop = false,
 }: ActionConfirmationCardProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
 
@@ -56,6 +57,7 @@ export function ActionConfirmationCard({
 
   const icon = ACTION_ICONS[pendingAction.actionType] || 'create-outline';
   const data = pendingAction.data as Record<string, unknown>;
+  const dateText = formatActionDate(data.date || data.startDate, i18n.language);
 
   return (
     <View style={styles.card}>
@@ -119,10 +121,10 @@ export function ActionConfirmationCard({
           <Text style={[styles.detailValue, desktop && styles.detailValueDesktop]}>{String(data.categoryName)}</Text>
         </View>
       ) : null}
-      {!isBatch && ('date' in data || 'startDate' in data) ? (
+      {!isBatch && dateText ? (
         <View style={styles.detailRow}>
           <Text style={styles.detailLabel}>{t('chat.date')}:</Text>
-          <Text style={[styles.detailValue, desktop && styles.detailValueDesktop]}>{String(data.date || data.startDate || '')}</Text>
+          <Text style={[styles.detailValue, desktop && styles.detailValueDesktop]}>{dateText}</Text>
         </View>
       ) : null}
       {'period' in data && data.period ? (

@@ -341,7 +341,9 @@ export class ChatActionLifecycleService {
         throw new BadRequestException('No valid expenses to add');
       }
     }
-    const displaySummary = this.promptBuilder.buildActionSummary(actionType, args);
+    // The app card and the bots both show this summary, so it is in the user's language too.
+    const lang = this.promptBuilder.detectUserLanguage(userMessage, history, uiLanguage);
+    const displaySummary = this.promptBuilder.buildActionSummary(actionType, args, lang);
     const pendingAction: ChatPendingAction = {
       id: randomUUID(),
       actionType,
@@ -361,8 +363,7 @@ export class ChatActionLifecycleService {
 
     // Deterministic per-language prompt built from the summary — the confirmation card carries
     // the details, so no model call is needed just to phrase "please confirm or cancel".
-    const lang = this.promptBuilder.detectUserLanguage(userMessage, history, uiLanguage);
-    const confirmMessage = this.promptBuilder.getConfirmPromptText(lang, this.promptBuilder.buildActionSummary(actionType, args, lang));
+    const confirmMessage = this.promptBuilder.getConfirmPromptText(lang, displaySummary);
 
     const confirmMsg = await this.prisma.chatMessage.create({
       data: {

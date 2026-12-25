@@ -235,6 +235,10 @@ show how to log the first expense by just writing it. The flag is optional and o
   Telegram, WhatsApp and Slack have no table syntax, so `markdownToTelegramHtml`, `markdownToWhatsApp`
   and `markdownToSlack` all run `common/utils/markdown-tables.ts` first (header line + one
   `• a · b · c` per row). A new bot formatter must do the same (ABA-950).
+- **`displaySummary` is in the user's language** (`detectUserLanguage`, resolved before the summary is
+  built): the app card and all three bots print it as is. The card's date goes through
+  `formatActionDate` (`apps/mobile/src/utils/actionDate.ts`), which keeps the calendar day of a
+  midnight-UTC value; never print `data.date` raw (ABA-784).
 - **A write only ever executes from `confirmAction`**, never on the turn that proposed it. The
   exceptions are named and few — the two shopping-list tools — and each has its own branch BEFORE
   the `isWriteAction` check; a new immediate write must do the same, or it falls through to the
@@ -299,6 +303,8 @@ A READ tool answering "how do I / where is" questions about the app from the hel
   because its only callers are confirm and reject.
 - 2026-10 — Belarusian/Ukrainian detection fixed (`ў` first, `і` alone no longer means Ukrainian);
   confirmations use the UI-locale tier.
+- [ABA-784](https://github.com/micode-ai/ai-budget-assistant/issues/822) — the confirmation card showed
+  an English summary and a raw ISO date.
 
 ## Charts from chat
 The `show_chart` tool is offered only when `chat()` is called with `supportsChartAttachments` (bot handlers); it returns a summary plus an attachment and does not render. See [bot-charts](bot-charts.md). `draw_chart` is the exception: it is offered on every channel and the app draws its card natively — see [adhoc-charts](adhoc-charts.md).

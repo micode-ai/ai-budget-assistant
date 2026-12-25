@@ -57,6 +57,28 @@ describe('ChatActionLifecycleService', () => {
     service = moduleRef.get(ChatActionLifecycleService);
   });
 
+  describe('handleWriteActionRequest', () => {
+    it('returns and stores the card summary in the language of the user (ABA-784)', async () => {
+      const real = new PromptBuilder();
+      const pb = (service as any).promptBuilder;
+      pb.detectUserLanguage = real.detectUserLanguage.bind(real);
+      pb.buildActionSummary = real.buildActionSummary.bind(real);
+      const args = { amount: 18, currencyCode: 'PLN', description: 'kawa' };
+
+      const res = await service.handleWriteActionRequest(
+        { id: 'c1' }, 'create_expense', args, 'SYS', [], 'kawa 18', 'm', 'acc-1', 'u1', 'pl',
+      );
+
+      const polish = real.buildActionSummary('create_expense', args, 'Polish');
+      expect(polish).not.toBe(real.buildActionSummary('create_expense', args));
+      expect(res.pendingAction.displaySummary).toBe(polish);
+      expect(res.message).toBe(`confirm[Polish]: ${polish}`);
+      const stored = deps.prisma.chatMessage.create.mock.calls[0][0].data;
+      expect(stored.role).toBe('pending_action');
+      expect(JSON.parse(stored.content).displaySummary).toBe(polish);
+    });
+  });
+
   describe('confirmAction scoping', () => {
     it('rejects confirming when caller is not the initiator', async () => {
       deps.prisma.chatConversation.findFirst.mockResolvedValue({ id: 'c1', accountId: 'acc-1', isShared: true, userId: 'owner-1' });

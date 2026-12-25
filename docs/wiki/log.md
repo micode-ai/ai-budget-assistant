@@ -608,6 +608,7 @@ Newest last within each section.
 - 2026-12-25 ABA-1039: a bank import suggests the account and category of each row and commits per account; identical refs on two cards must stay movable - `features/bank-statement-import.md`.
 - 2026-12-25 ABA-1040: Wise uses the shared import preview and commit, and a payee matches behind a branch or a city - `features/bank-statement-import.md`.
 - 2026-12-25 ABA-1041: import suggestions replayed on a real year (account 95%, category 83% right); a learned rule yields to a clear majority - `features/bank-statement-import.md`.
+- 2026-12-25 ABA-784: the chat confirmation card showed an English summary and a raw ISO date; the language is resolved before the summary is built - `features/chat-architecture.md`.
 
 ## Queries
 
