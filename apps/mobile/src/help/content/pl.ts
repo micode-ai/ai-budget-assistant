@@ -812,6 +812,10 @@ Każda część liczy się jako jedno skanowanie paragonu w Twoim miesięcznym l
 
 Wysyłaj zdjęcia jedno po drugim. Pierwsze zdjęcie jest odczytywane od razu. Dopóki jego karta potwierdzenia jest otwarta, wyślij następne zdjęcie — bot zapyta, czy to **Dalsza część** czy **Nowy paragon**. Wybierz **Dalsza część**, a karta zostanie zbudowana od nowa ze wszystkich zdjęć (poprawki wpisane na starej karcie nie zostają, więc sprawdź nową). Zdjęcia muszą być w formacie JPEG, PNG lub WebP i nie za duże; bot powie, jeśli któreś odrzuci.
 
+### Gdy skanowanie się nie powiedzie
+
+Jeśli paragonu nie da się odczytać, wybierz **Wpisz ręcznie** w komunikacie o błędzie. Otworzy się formularz nowego wydatku z już załączonym zdjęciem lub PDF: stuknij je, aby powiększyć i odczytać kwotę oraz datę, a potem zapisz. Plik zostaje przy wydatku i pojawia się wśród zapisanych paragonów. Jeśli udostępniono kilka plików, po zapisaniu przechodzisz do następnego.
+
 ### Paragony już zeskanowane
 
 Aplikacja ostrzeże Cię, zanim paragon trafi do wydatków dwa razy:

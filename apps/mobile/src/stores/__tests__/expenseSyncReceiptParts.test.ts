@@ -157,11 +157,12 @@ describe('syncPendingExpenses — receipt image and parts', () => {
     expect(payload).not.toHaveProperty('receiptImageParts');
   });
 
-  it('a stored PDF is not resent through the create image field', async () => {
+  it('resends a stored PDF with its mime type (the manual form creates an expense with one)', async () => {
     expenseRepo.getReceiptImageFromDb.mockResolvedValueOnce({ base64: 'PDF', mimeType: 'application/pdf' });
     await run(makePendingExpense());
-    const payload = mockApi.createExpense.mock.calls[0][0] as any;
-    expect(payload).not.toHaveProperty('receiptImageBase64');
+    expect(mockApi.createExpense).toHaveBeenCalledWith(
+      expect.objectContaining({ receiptImageBase64: 'PDF', receiptMimeType: 'application/pdf' }), expect.anything()
+    );
   });
 
   it('carries the stored mime type of part 1', async () => {

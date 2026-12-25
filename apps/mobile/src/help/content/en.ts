@@ -812,6 +812,10 @@ Each part counts as one receipt scan against your monthly AI limit, so a three-p
 
 Send the photos one after another. The first photo is read at once. While its confirmation card is still open, send the next photo — the bot asks whether it is a **Continuation** or a **New receipt**. Choose **Continuation** and the card is rebuilt from all the photos together (corrections you typed on the old card are not kept, so check the new one). Photos must be JPEG, PNG or WebP and not too large; the bot tells you if one is refused.
 
+### If a Scan Fails
+
+If a receipt can't be read, choose **Enter manually** in the error message. The new-expense form opens with your photo or PDF already attached: tap it to zoom in and read off the amount and date, then save. The file is stored with the expense and appears among your saved receipts. When you shared several files, saving takes you on to the next one.
+
 ### Already-Scanned Receipts
 
 The app warns you before a receipt ends up in your expenses twice:

@@ -158,7 +158,7 @@ async function attachChildLinks(list: Expense[], accountId: string): Promise<voi
  * API reads an image without parts as a one-image receipt and deletes stored
  * parts (`buildReceiptImageFields`). An acknowledged row is an edit retry and
  * carries no images, which leaves the server's receipt and parts untouched.
- * Only images: a stored PDF was attached through its own endpoint.
+ * A PDF is resent too: the manual form can create an expense with one.
  * Any failed read (the image OR the parts) sends no image at all: part 1
  * without its parts would delete the parts on the server if the first push did
  * land. The row itself still syncs.
@@ -167,7 +167,7 @@ async function unackedReceiptFields(expense: Expense) {
   if (expense.serverId) return {};
   try {
     const image = await getReceiptImageFromDb(expense.id);
-    if (!image || !image.mimeType.startsWith('image/')) return {};
+    if (!image || !(image.mimeType.startsWith('image/') || image.mimeType === 'application/pdf')) return {};
     const parts = await readReceiptPartsStrict(expense.id);
     return buildReceiptImageFields(image.base64, parts, image.mimeType);
   } catch (e) {

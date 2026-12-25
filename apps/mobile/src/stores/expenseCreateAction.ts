@@ -35,7 +35,7 @@ type Actions = Pick<
 export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Actions {
   return {
     addExpense: async (expenseData) => {
-      const { items, receiptImageBase64, receiptImageParts, receiptFingerprint, scanAttestation, mergeWithExpenseId, tagIds, projectId, splits, shares, splitType, ...coreData } = expenseData;
+      const { items, receiptImageBase64, receiptImageParts, receiptMimeType, receiptFingerprint, scanAttestation, mergeWithExpenseId, tagIds, projectId, splits, shares, splitType, ...coreData } = expenseData;
       const id = generateUUID();
       const now = new Date();
       const accountId = useAccountStore.getState().currentAccountId || '';
@@ -124,12 +124,12 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
       // Parts BEFORE part 1: a concurrent syncPendingExpenses that sees part 1
       // must also see its parts (part 1 alone would wipe them on the server);
       // parts without part 1 are never sent.
-      const receiptFields = buildReceiptImageFields(receiptImageBase64, receiptImageParts);
+      const receiptFields = buildReceiptImageFields(receiptImageBase64, receiptImageParts, receiptMimeType);
       if (receiptFields.receiptImageParts) {
         await saveReceiptPartsLocally(id, receiptFields.receiptImageParts);
       }
       if (receiptFields.receiptImageBase64) {
-        await saveReceiptImageLocally(id, receiptFields.receiptImageBase64);
+        await saveReceiptImageLocally(id, receiptFields.receiptImageBase64, receiptFields.receiptMimeType);
       }
 
       if (items && items.length > 0) {

@@ -661,6 +661,11 @@ export default {
     discardTitle: 'Odrzucić ten niedokończony wydatek?',
   },
   expenseNew: {
+    attachedFile: 'Załączony paragon',
+    removeAttachment: 'Usuń załączony plik',
+    attachmentUnavailable: 'Plik nie jest już dostępny',
+    attachmentReadFailed: 'Nie udało się odczytać załączonego pliku.',
+    saveWithoutFile: 'Zapisz bez pliku',
     amountPlaceholder: '0,00',
     description: 'Opis',
     descriptionPlaceholder: 'Na co był ten wydatek?',

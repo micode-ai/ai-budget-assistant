@@ -21,6 +21,7 @@ import {
   scanEncodedParts,
   type ScanPart,
 } from './receiptParts';
+import type { ManualAttachment } from './manualAttachment';
 
 export interface ReceiptItem {
   description: string;
@@ -97,6 +98,8 @@ export interface ReceiptScannerState {
   scannedReceipt: ScannedReceipt | null;
   /** HTTP status of the last failed scan (403 = AI limit / tier), else null. */
   errorStatus: number | null;
+  /** The file of the scan that just failed, for the manual form; null otherwise. */
+  failedFile: ManualAttachment | null;
   /**
    * Long receipt: the photos taken so far, top to bottom (max 4), each already
    * downscaled. Empty in the ordinary single-photo flow, which never touches it.
@@ -113,6 +116,7 @@ const emptyState = (): ReceiptScannerState => ({
   isPdf: false,
   scannedReceipt: null,
   errorStatus: null,
+  failedFile: null,
   parts: [],
   isPreparingPart: false,
 });
@@ -275,6 +279,7 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
         imageUri: null,
         isPdf: true,
         scannedReceipt: null,
+        failedFile: null,
       }));
 
       const base64 = await uriToBase64(uri);
@@ -292,6 +297,7 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
         isPdf: false,
         error: error instanceof Error ? error.message : i18n.t('errors.processReceiptFailed'),
         errorStatus: (error as { status?: number }).status ?? null,
+        failedFile: { kind: 'pdf', uris: [uri] },
       }));
       return null;
     }
@@ -310,14 +316,17 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
       imageUri: null,
       isPdf: false,
       scannedReceipt: null,
+      failedFile: null,
     }));
 
+    let attachUri = imageUri;
     try {
       // Shrink before encoding. The raw camera JPEG is several megabytes, base64
       // adds a third on top, and the request body copies it again — a transient
       // peak of tens of MB per scan. The downscaled file is also what the preview
       // <Image> renders, so no full-resolution bitmap is ever decoded.
       const scanUri = await downscaleForOcr(imageUri, sourceWidth);
+      attachUri = scanUri;
       setState((s) => ({ ...s, imageUri: scanUri }));
 
       const base64 = await uriToBase64(scanUri);
@@ -340,6 +349,7 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
         isProcessing: false,
         error: error instanceof Error ? error.message : i18n.t('errors.processReceiptFailed'),
         errorStatus: (error as { status?: number }).status ?? null,
+        failedFile: { kind: 'image', uris: [attachUri] },
       }));
       return null;
     }
@@ -461,6 +471,7 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
       imageUri: parts[0].uri,
       isPdf: false,
       scannedReceipt: null,
+      failedFile: null,
     }));
     try {
       const base64Parts: string[] = [];
@@ -479,6 +490,7 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
         isProcessing: false,
         error: scanErrorMessage(error),
         errorStatus: (error as { status?: number }).status ?? null,
+        failedFile: { kind: 'image', uris: parts.map((p) => p.uri) },
       }));
       return null;
     }
@@ -487,12 +499,12 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
 
   /** "Retake parts": drop every part and the result, back to capturing. */
   const retakeParts = useCallback(() => {
-    setState((s) => ({ ...s, ...retakeState() }));
+    setState((s) => ({ ...s, ...retakeState(), failedFile: null }));
   }, []);
 
   /** Dismiss a failed read without losing the parts. */
   const clearError = useCallback(() => {
-    setState((s) => ({ ...s, error: null, errorStatus: null }));
+    setState((s) => ({ ...s, error: null, errorStatus: null, failedFile: null }));
   }, []);
 
   return {

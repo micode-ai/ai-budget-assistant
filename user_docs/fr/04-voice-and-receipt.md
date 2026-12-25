@@ -141,6 +141,10 @@ Chaque partie compte comme un scan de reçu dans votre limite mensuelle d'IA : u
 
 Envoyez les photos l'une après l'autre. La première photo est lue tout de suite. Tant que sa carte de confirmation est ouverte, envoyez la photo suivante : le bot demande s'il s'agit d'une **Suite** ou d'un **Nouveau reçu**. Choisissez **Suite** et la carte est reconstruite à partir de toutes les photos ensemble (les corrections saisies sur l'ancienne carte ne sont pas conservées, vérifiez donc la nouvelle). Les photos doivent être en JPEG, PNG ou WebP et pas trop lourdes ; le bot vous le dit s'il en refuse une.
 
+### Si la numérisation échoue
+
+Si un reçu ne peut pas être lu, choisissez **Saisir manuellement** dans le message d’erreur. Le formulaire de nouvelle dépense s’ouvre avec votre photo ou PDF déjà joint : touchez-le pour agrandir et lire le montant et la date, puis enregistrez. Le fichier est conservé avec la dépense et apparaît parmi vos reçus enregistrés. Si vous avez partagé plusieurs fichiers, l’enregistrement vous fait passer au suivant.
+
 ### Reçus déjà scannés
 
 L'application vous prévient avant qu'un reçu n'apparaisse deux fois dans vos dépenses :

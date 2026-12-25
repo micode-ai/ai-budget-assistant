@@ -154,7 +154,7 @@ describe('addExpense — receipt parts', () => {
     });
     await flush();
 
-    expect(expenseRepo.saveReceiptImageLocally).toHaveBeenCalledWith(created.id, 'P1');
+    expect(expenseRepo.saveReceiptImageLocally).toHaveBeenCalledWith(created.id, 'P1', undefined);
     expect(partsRepo.saveReceiptPartsLocally).toHaveBeenCalledWith(created.id, parts);
     expect(mockApi.createExpense).toHaveBeenCalledTimes(1);
     expect(mockApi.createExpense).toHaveBeenCalledWith(

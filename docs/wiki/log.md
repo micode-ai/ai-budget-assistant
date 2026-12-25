@@ -613,6 +613,7 @@ Newest last within each section.
 - 2026-12-25 · [ABA-1043](https://github.com/micode-ai/ai-budget-assistant/issues/1086) — the PL Erste statement article now opens with the bank's download path (title, description, first paragraph), the app import last; effect not yet measured. `features/marketing-site.md`
 - 2026-12-25 · [ABA-1044](https://github.com/micode-ai/ai-budget-assistant/issues/1087) — the PL Revolut statement article promised CSV in its title while its steps say Excel; title, description and opening fixed, effect not yet measured. `features/marketing-site.md`
 - 2026-12-25 · [ABA-1045](https://github.com/micode-ai/ai-budget-assistant/issues/1088) — income files are browsable and exportable in the receipt vault; still author-only. Pages: features/receipt-vault, features/income-documents.
+- 2026-12-26 · [ABA-1046](https://github.com/micode-ai/ai-budget-assistant/issues/1089) — a failed scan keeps its file into the manual form; a PDF can now travel with a create and its offline retry; the share cache (24 h) is shorter-lived than an expense draft. Page: [share-to-capture](features/share-to-capture.md).
 
 ## Queries
 

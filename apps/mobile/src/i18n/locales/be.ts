@@ -659,6 +659,11 @@ export default {
     discardTitle: 'Выдаліць гэты незавершаны расход?',
   },
   expenseNew: {
+    attachedFile: 'Далучаны чэк',
+    removeAttachment: 'Прыбраць далучаны файл',
+    attachmentUnavailable: 'Файл больш недаступны',
+    attachmentReadFailed: 'Не ўдалося прачытаць далучаны файл.',
+    saveWithoutFile: 'Захаваць без файла',
     amountPlaceholder: '0.00',
     description: 'Апісанне',
     descriptionPlaceholder: 'На што быў гэты расход?',

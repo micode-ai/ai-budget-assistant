@@ -653,6 +653,11 @@ export default {
     discardTitle: 'Descartar esta despesa não concluída?',
   },
   expenseNew: {
+    attachedFile: 'Recibo anexado',
+    removeAttachment: 'Remover o arquivo anexado',
+    attachmentUnavailable: 'O arquivo não está mais disponível',
+    attachmentReadFailed: 'Não foi possível ler o arquivo anexado.',
+    saveWithoutFile: 'Salvar sem o arquivo',
     amountPlaceholder: '0.00',
     description: 'Descrição',
     descriptionPlaceholder: 'Para que foi esta despesa?',

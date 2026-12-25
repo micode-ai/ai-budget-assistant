@@ -661,6 +661,11 @@ export default {
     discardTitle: 'Видалити цю незавершену витрату?',
   },
   expenseNew: {
+    attachedFile: 'Доданий чек',
+    removeAttachment: 'Прибрати доданий файл',
+    attachmentUnavailable: 'Файл більше недоступний',
+    attachmentReadFailed: 'Не вдалося прочитати доданий файл.',
+    saveWithoutFile: 'Зберегти без файлу',
     amountPlaceholder: '0.00',
     description: 'Опис',
     descriptionPlaceholder: 'На що була ця витрата?',

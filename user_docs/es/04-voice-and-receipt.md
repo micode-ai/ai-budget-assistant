@@ -141,6 +141,10 @@ Cada parte cuenta como un escaneo de recibo en tu límite mensual de IA, así qu
 
 Envía las fotos una tras otra. La primera foto se lee de inmediato. Mientras su tarjeta de confirmación siga abierta, envía la siguiente foto: el bot pregunta si es una **Continuación** o un **Recibo nuevo**. Elige **Continuación** y la tarjeta se reconstruye con todas las fotos juntas (las correcciones escritas en la tarjeta anterior no se conservan, así que revisa la nueva). Las fotos deben ser JPEG, PNG o WebP y no demasiado grandes; el bot te avisa si rechaza alguna.
 
+### Si falla el escaneo
+
+Si un recibo no se puede leer, elige **Introducir a mano** en el mensaje de error. Se abre el formulario de nuevo gasto con tu foto o PDF ya adjunto: tócalo para ampliarlo y leer el importe y la fecha, y guarda. El archivo se guarda con el gasto y aparece entre tus recibos guardados. Si compartiste varios archivos, al guardar pasas al siguiente.
+
 ### Recibos ya escaneados
 
 La app te avisa antes de que un recibo acabe dos veces en tus gastos:

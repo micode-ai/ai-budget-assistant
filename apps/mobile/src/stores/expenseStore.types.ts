@@ -66,7 +66,7 @@ export interface ExpenseState {
   // Actions
   loadExpenses: (opts?: { force?: boolean }) => Promise<void>;
   setExpenses: (expenses: Expense[]) => void;
-  addExpense: (expense: Omit<Expense, 'id' | 'localId' | 'accountId' | 'createdAt' | 'updatedAt' | 'syncStatus' | 'syncVersion' | 'isDeleted' | 'items' | 'splits'> & { items?: { description: string; canonicalName?: string; quantity?: number; unitPrice?: number; totalPrice: number; lineDiscount?: number | null; sortOrder?: number; categoryId?: string }[]; receiptImageBase64?: string; receiptImageParts?: ReceiptImagePart[]; receiptFingerprint?: string; scanAttestation?: string; mergeWithExpenseId?: string; splits?: { categoryId: string; amount: number; percentage: number; notes?: string }[]; splitType?: ShareType; shares?: ExpenseShareDto[] }) => Promise<Expense>;
+  addExpense: (expense: Omit<Expense, 'id' | 'localId' | 'accountId' | 'createdAt' | 'updatedAt' | 'syncStatus' | 'syncVersion' | 'isDeleted' | 'items' | 'splits'> & { items?: { description: string; canonicalName?: string; quantity?: number; unitPrice?: number; totalPrice: number; lineDiscount?: number | null; sortOrder?: number; categoryId?: string }[]; receiptImageBase64?: string; receiptImageParts?: ReceiptImagePart[]; receiptMimeType?: string; receiptFingerprint?: string; scanAttestation?: string; mergeWithExpenseId?: string; splits?: { categoryId: string; amount: number; percentage: number; notes?: string }[]; splitType?: ShareType; shares?: ExpenseShareDto[] }) => Promise<Expense>;
   /**
    * Local first, then the push. The returned promise settles when the push does — `true` when the
    * server accepted it, `false` offline / on failure (it never rejects). Callers may ignore it.

@@ -653,6 +653,11 @@ export default {
     discardTitle: '¿Descartar este gasto sin terminar?',
   },
   expenseNew: {
+    attachedFile: 'Recibo adjunto',
+    removeAttachment: 'Quitar el archivo adjunto',
+    attachmentUnavailable: 'El archivo ya no está disponible',
+    attachmentReadFailed: 'No se pudo leer el archivo adjunto.',
+    saveWithoutFile: 'Guardar sin el archivo',
     amountPlaceholder: '0.00',
     description: 'Descripción',
     descriptionPlaceholder: '¿En qué fue este gasto?',

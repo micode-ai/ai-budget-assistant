@@ -653,6 +653,11 @@ export default {
     discardTitle: 'Supprimer cette dépense inachevée ?',
   },
   expenseNew: {
+    attachedFile: 'Reçu joint',
+    removeAttachment: 'Retirer le fichier joint',
+    attachmentUnavailable: 'Le fichier n’est plus disponible',
+    attachmentReadFailed: 'Impossible de lire le fichier joint.',
+    saveWithoutFile: 'Enregistrer sans le fichier',
     amountPlaceholder: '0,00',
     description: 'Description',
     descriptionPlaceholder: 'À quoi correspond cette dépense ?',

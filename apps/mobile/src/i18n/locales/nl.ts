@@ -653,6 +653,11 @@ export default {
     discardTitle: 'Deze onafgemaakte uitgave verwijderen?',
   },
   expenseNew: {
+    attachedFile: 'Bijgevoegde bon',
+    removeAttachment: 'Bijgevoegd bestand verwijderen',
+    attachmentUnavailable: 'Het bestand is niet meer beschikbaar',
+    attachmentReadFailed: 'Het bijgevoegde bestand kon niet worden gelezen.',
+    saveWithoutFile: 'Opslaan zonder bestand',
     amountPlaceholder: '0,00',
     description: 'Omschrijving',
     descriptionPlaceholder: 'Waar was deze uitgave voor?',

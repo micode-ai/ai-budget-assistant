@@ -661,6 +661,11 @@ export default {
     discardTitle: 'Удалить этот незаконченный расход?',
   },
   expenseNew: {
+    attachedFile: 'Приложенный чек',
+    removeAttachment: 'Убрать приложенный файл',
+    attachmentUnavailable: 'Файл больше недоступен',
+    attachmentReadFailed: 'Не удалось прочитать приложенный файл.',
+    saveWithoutFile: 'Сохранить без файла',
     amountPlaceholder: '0.00',
     description: 'Описание',
     descriptionPlaceholder: 'На что был этот расход?',

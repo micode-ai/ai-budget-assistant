@@ -656,6 +656,11 @@ export default {
     discardTitle: 'Discard this unfinished expense?',
   },
   expenseNew: {
+    attachedFile: 'Attached receipt',
+    removeAttachment: 'Remove the attached file',
+    attachmentUnavailable: 'The file is no longer available',
+    attachmentReadFailed: 'The attached file could not be read.',
+    saveWithoutFile: 'Save without the file',
     amountPlaceholder: '0.00',
     description: 'Description',
     descriptionPlaceholder: 'What was this expense for?',

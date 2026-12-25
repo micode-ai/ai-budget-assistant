@@ -141,6 +141,10 @@ Jeder Teil zählt als ein Beleg-Scan auf Ihr monatliches KI-Limit, ein Beleg aus
 
 Senden Sie die Fotos nacheinander. Das erste Foto wird sofort gelesen. Solange seine Bestätigungskarte noch offen ist, senden Sie das nächste Foto — der Bot fragt, ob es eine **Fortsetzung** oder ein **Neuer Beleg** ist. Wählen Sie **Fortsetzung**, und die Karte wird aus allen Fotos zusammen neu aufgebaut (auf der alten Karte eingetippte Korrekturen bleiben nicht erhalten, prüfen Sie also die neue). Die Fotos müssen JPEG, PNG oder WebP und nicht zu groß sein; der Bot sagt Ihnen, wenn eines abgelehnt wird.
 
+### Wenn das Scannen fehlschlägt
+
+Kann ein Beleg nicht gelesen werden, wählen Sie in der Fehlermeldung **Manuell eingeben**. Das Formular für die neue Ausgabe öffnet sich mit Ihrem Foto oder PDF als Anhang: Tippen Sie darauf, um zu vergrößern und Betrag und Datum abzulesen, und speichern Sie. Die Datei wird mit der Ausgabe gespeichert und erscheint bei Ihren gespeicherten Belegen. Wenn Sie mehrere Dateien geteilt haben, geht es nach dem Speichern mit der nächsten weiter.
+
 ### Bereits gescannte Belege
 
 Die App warnt dich, bevor ein Beleg doppelt in deinen Ausgaben landet:

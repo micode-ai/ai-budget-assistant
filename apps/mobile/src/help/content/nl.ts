@@ -812,6 +812,10 @@ Elk deel telt als één bonscan voor je maandelijkse AI-limiet, dus een bon van 
 
 Stuur de foto's na elkaar. De eerste foto wordt direct gelezen. Zolang de bevestigingskaart nog openstaat, stuur je de volgende foto: de bot vraagt of het een **Vervolg** of een **Nieuwe bon** is. Kies **Vervolg** en de kaart wordt opnieuw opgebouwd uit alle foto's samen (correcties die je op de oude kaart typte blijven niet behouden, controleer dus de nieuwe). Foto's moeten JPEG, PNG of WebP zijn en niet te groot; de bot meldt het als er een wordt geweigerd.
 
+### Als het scannen mislukt
+
+Kan een bon niet worden gelezen, kies dan **Handmatig invoeren** in de foutmelding. Het formulier voor een nieuwe uitgave opent met je foto of PDF al bijgevoegd: tik erop om in te zoomen en het bedrag en de datum af te lezen, en sla op. Het bestand wordt bij de uitgave bewaard en verschijnt bij je opgeslagen bonnen. Heb je meerdere bestanden gedeeld, dan ga je na het opslaan door naar het volgende.
+
 ### Al gescande bonnen
 
 De app waarschuwt je voordat een bon twee keer in je uitgaven belandt:

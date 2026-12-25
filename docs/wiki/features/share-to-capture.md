@@ -48,6 +48,13 @@ an AI failure still opens the form with the text as description. The form saves 
 `notification` and a `notif:` `externalRef`, so the client content-dedup and the server's
 `reconcileNotificationStub` cover it unchanged. Nothing is auto-saved. Only the first queued text opens.
 
+## A failed scan keeps the file (ABA-1046)
+
+`useReceiptScanner().failedFile` holds what could not be read: one image, a PDF, or every part of a long
+receipt. It covers the share queue, in-app camera / gallery / PDF and the desktop dialog. "Enter manually"
+opens the create form with it: `manualAttachment.ts` (one in-memory slot, the route carries only
+`attachmentId`), `keepAttachment.ts`, `encodeAttachment.ts`, `components/expenses/create/AttachedReceiptPreview.tsx`.
+The save goes through the ordinary `addExpense`, so the row shows up in the [receipt vault](receipt-vault.md).
 ## Receipts or promo leaflet
 
 A share of images or a PDF no longer goes straight to the receipt screen: `useShareIntake` first asks
@@ -61,6 +68,13 @@ is unchanged.
 
 ## Invariants
 
+- **The route never carries a file URI** — a deep link could otherwise name a file to upload.
+- **A file from the share cache is copied before the queue advances** (`keepAttachment`): the cache is
+  purged after 24 h, an expense draft lives 7 days. A failed copy keeps the original undeleted.
+- **The form never saves without its file silently** — an unreadable or lost file asks first. A draft
+  that could not keep the file (web) records `uris: []` so the resumed form says so.
+- **A PDF attached at create time is resent by the offline retry** with its mime type
+  (`unackedReceiptFields`), like an image.
 - The leaflet hand-off goes through `takeFiles` only, never by leaving files in the queue — a leftover
   head would re-scan as a receipt on the next share. Every exit of the leaflet flow deletes its cache copies.
 - No `/*` inside a Kotlin comment in `ShareIntakeModule.kt` (or any `.kt`): Kotlin comments NEST, so a KDoc saying `text/*` opened a comment that ran to the end of the file and broke the 1.38.0 release build. Nothing before the release workflow compiles Kotlin — typecheck, lint and jest never see it — so a native change needs `./gradlew :app:compileReleaseKotlin` locally before it ships.
@@ -98,8 +112,10 @@ is unchanged.
   expenses stay). `purgeStale(24h)` on launch removes leftover copies.
 
 ## Known gaps
-- "Enter manually" after a failed scan opens an empty form without the file attached —
-  `handleEditExpense` needs a scanned receipt, and a failed scan has none.
+- A draft resumed on web does not get the file back; it says the file is gone.
+- Income receipt and group expense scans have no "Enter manually" hand-off.
+- The failed-scan hand-off has no device verification yet.
+- A kept copy whose expense is never saved stays in the app cache until the OS clears it.
 - No iOS (not possible without a native share extension) and no web (Web Share Target needs a
   service worker, which the web build deliberately lacks).
 - Background save and multi-photo long receipts are out of scope. Text sharing (ABA-719) has no device verification yet.
@@ -107,5 +123,6 @@ is unchanged.
   `docs/superpowers/plans/2026-09-26-share-to-capture.md`, Task 8).
 
 ## History
+[ABA-1046](https://github.com/micode-ai/ai-budget-assistant/issues/1089) — a failed scan keeps its file into the manual form.
 [ABA-719](https://github.com/micode-ai/ai-budget-assistant/issues/756) — shared text → prefilled create form.
 [ABA-607](https://github.com/micode-ai/ai-budget-assistant/issues/631) — share-to-capture (2026-09-26); spec `docs/superpowers/specs/2026-09-26-share-to-capture-design.md`.

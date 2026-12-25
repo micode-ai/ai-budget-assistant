@@ -72,6 +72,10 @@ import { MIN_TRANSACTIONS_AFTER_MANUAL_SAVE } from '@/features/review/shouldAskF
 import { useCaptureSuggestionStore } from '@/stores/captureSuggestionStore';
 import { hasUsedFasterCapture } from '@/features/captureSuggestion/captureSuggestion';
 import { fontFamilies } from '@/theme/typography';
+import { AttachedReceiptPreview } from './AttachedReceiptPreview';
+import { peekAttachment, persistableAttachment } from '@/features/receipt/manualAttachment';
+import { encodeAttachment } from '@/features/receipt/encodeAttachment';
+import { releaseAttachment } from '@/features/receipt/keepAttachment';
 
 function countryDisplayName(code: string): string {
   try {
@@ -114,6 +118,8 @@ export type ExpenseCreatePrefill = {
   resumeDraft?: string;
   /** `1` = a receipt-scan hand-off, kept as a draft even before the user edits it. */
   fromScan?: string;
+  /** A file the scan could not read, waiting in the `manualAttachment` hand-off. */
+  attachmentId?: string;
 };
 
 interface ExpenseCreateFormProps {
@@ -135,6 +141,9 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
       ),
   );
   const [draftValues] = useState(() => resumed?.values);
+  const [attachment, setAttachment] = useState(() =>
+    resumed ? (resumed.values.attachment ?? null) : peekAttachment(rawInitial?.attachmentId),
+  );
   useEffect(() => {
     trackAction('expense_manual', 'started');
   }, []);
@@ -256,7 +265,8 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
   const draft = useExpenseDraft({
     scopeKey: expenseDraftScopeKey(user?.id, currentAccount?.id),
     resumed: !!resumed,
-    keepUntouched: initial?.fromScan === '1',
+    // A file is worth keeping before anything is typed, like a paid-for scan.
+    keepUntouched: initial?.fromScan === '1' || !!initial?.attachmentId,
     prefill: initial ?? {},
     values: {
       amount,
@@ -285,6 +295,7 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
         : (draftValues?.excludedMemberIds ?? []),
       location: resumed ? (resumed.values.location ?? null) : gpsFix,
       childIds: childSelection.selected,
+      attachment: persistableAttachment(attachment),
     },
   });
 
@@ -302,7 +313,11 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAccount?.id, isTripAccount]);
 
-  const handleSubmit = async (opts?: { amountOverride?: number; skipUnusualCheck?: boolean }) => {
+  const handleSubmit = async (opts?: {
+    amountOverride?: number;
+    skipUnusualCheck?: boolean;
+    skipAttachment?: boolean;
+  }) => {
     const billAmount = opts?.amountOverride ?? parseAmountExpression(amount);
     // The stored amount is the TOTAL paid (bill + tip); the tip is recorded on its own.
     const { amount: numericAmount, tipAmount } = applyTip(
@@ -355,13 +370,13 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
               text: t('unusualAmount.use', { amount: suggested }),
               onPress: () => {
                 setAmount(suggested);
-                void handleSubmit({ amountOverride: unusual.suggestion, skipUnusualCheck: true });
+                void handleSubmit({ ...opts, amountOverride: unusual.suggestion, skipUnusualCheck: true });
               },
             },
             {
               text: t('unusualAmount.keep'),
               style: 'cancel',
-              onPress: () => void handleSubmit({ skipUnusualCheck: true }),
+              onPress: () => void handleSubmit({ ...opts, skipUnusualCheck: true }),
             },
           ],
         );
@@ -380,6 +395,24 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
             notes: s.notes,
           }))
         : undefined;
+
+      let receiptFields: Awaited<ReturnType<typeof encodeAttachment>> = {};
+      if (attachment && !opts?.skipAttachment) {
+        try {
+          receiptFields = await encodeAttachment(attachment);
+        } catch (e) {
+          // Never save without the proof unless the user says so.
+          console.warn('[ExpenseCreateForm] attached file not read:', e instanceof Error ? e.message : String(e));
+          showAlert(t('common.error'), t('expenseNew.attachmentReadFailed'), [
+            { text: t('common.cancel'), style: 'cancel' },
+            {
+              text: t('expenseNew.saveWithoutFile'),
+              onPress: () => void handleSubmit({ ...opts, skipUnusualCheck: true, skipAttachment: true }),
+            },
+          ]);
+          return;
+        }
+      }
 
       // The hints answer as it stands BEFORE this write (H3/H5 must never decide from a later one).
       const hintsBefore = snapshotHintsAnswer();
@@ -410,9 +443,11 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
         ...(showPrivate && isPrivate ? { isPrivate: true, privateUntil } : {}),
         ...(isTripAccount ? { splitType, shares } : {}),
         location: gpsLocationRef.current ?? undefined,
+        ...receiptFields,
       });
       // The expense exists from here on: a later failure must not leave a draft that re-creates it.
       draft.release();
+      if (attachment) releaseAttachment(attachment);
       hapticsAfterSave(overBudgetBefore);
       // Context hints H3/H5: decided now from what the device holds; never awaited, never throws.
       queuePostSaveHints({ kind: 'expense', accountId: newExpense.accountId, id: newExpense.id, merchant: newExpense.merchant, categoryId: newExpense.categoryId }, hintsBefore);
@@ -449,9 +484,12 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
       trackAction('expense_manual', 'completed');
       // ABA-682: counts toward the one-time "faster ways" suggestion, which is
       // mounted at the root and appears over whatever screen onDone returns to.
-      useCaptureSuggestionStore
-        .getState()
-        .recordManualSave(hasUsedFasterCapture(useExpenseStore.getState().expenses));
+      // Not after a failed scan: "try scanning receipts" would be a poor joke then.
+      if (!attachment) {
+        useCaptureSuggestionStore
+          .getState()
+          .recordManualSave(hasUsedFasterCapture(useExpenseStore.getState().expenses));
+      }
       onDone();
       // ABA-733: the everyday success moment, so the rating ask can actually be
       // reached — it used to ride only on a receipt-scan Done, which few users
@@ -476,6 +514,10 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
         style={styles.flex}
       >
         <ScrollView style={styles.flex} contentContainerStyle={styles.scrollContent}>
+          {attachment && (
+            <AttachedReceiptPreview attachment={attachment} onRemove={() => setAttachment(null)} />
+          )}
+
           {/* Amount */}
           <View style={styles.amountContainer}>
             <TouchableOpacity
@@ -494,7 +536,8 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
               placeholder={t('expenseNew.amountPlaceholder')}
               placeholderTextColor={theme.colors.textDisabled}
               keyboardType="decimal-pad"
-              autoFocus={!amount}
+              // With a file to read the figure from, the keyboard would cover it.
+              autoFocus={!amount && !attachment}
             />
           </View>
           <AmountExpressionHelper value={amount} onChange={setAmount} />

@@ -653,6 +653,11 @@ export default {
     discardTitle: 'Diese unfertige Ausgabe verwerfen?',
   },
   expenseNew: {
+    attachedFile: 'Angehängter Beleg',
+    removeAttachment: 'Angehängte Datei entfernen',
+    attachmentUnavailable: 'Die Datei ist nicht mehr verfügbar',
+    attachmentReadFailed: 'Die angehängte Datei konnte nicht gelesen werden.',
+    saveWithoutFile: 'Ohne Datei speichern',
     amountPlaceholder: '0,00',
     description: 'Beschreibung',
     descriptionPlaceholder: 'Wofür war diese Ausgabe?',

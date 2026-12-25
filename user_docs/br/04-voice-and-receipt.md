@@ -141,6 +141,10 @@ Cada parte conta como um escaneamento de recibo no seu limite mensal de IA, ent�
 
 Envie as fotos uma depois da outra. A primeira foto é lida na hora. Enquanto o cartão de confirmação ainda estiver aberto, envie a próxima foto — o bot pergunta se é uma **Continuação** ou um **Recibo novo**. Escolha **Continuação** e o cartão é refeito a partir de todas as fotos juntas (as correções que você digitou no cartão antigo não são mantidas, então confira o novo). As fotos precisam ser JPEG, PNG ou WebP e não muito grandes; o bot avisa se alguma for recusada.
 
+### Se a leitura falhar
+
+Se um recibo não puder ser lido, escolha **Inserir manualmente** na mensagem de erro. O formulário de nova despesa abre com a sua foto ou PDF já anexado: toque para ampliar e ler o valor e a data e depois salve. O arquivo fica guardado com a despesa e aparece entre os recibos salvos. Se você compartilhou vários arquivos, ao salvar você passa para o próximo.
+
 ### Recibos já escaneados
 
 O app avisa antes que um recibo entre duas vezes nas suas despesas:

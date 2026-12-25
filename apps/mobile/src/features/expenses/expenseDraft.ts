@@ -1,6 +1,7 @@
 import type { Currency, PaymentMethod, RecurringPeriod, ShareType } from '@budget/shared-types';
 import type { PendingCategorySplit } from '@/hooks/useCategorySplitEditor';
 import type { ExpenseCreatePrefill } from '@/components/expenses/create/ExpenseCreateForm';
+import type { ManualAttachment } from '@/features/receipt/manualAttachment';
 
 /** A half-filled add-expense form. Device-only: never synced, never sent to the server. */
 export interface ExpenseDraftValues {
@@ -31,6 +32,8 @@ export interface ExpenseDraftValues {
   /** Where the expense was first being entered, not where it is resumed. */
   location: { lat: number; lng: number } | null;
   childIds: string[];
+  /** A receipt file waiting to be saved with the expense; absent in older drafts. */
+  attachment?: ManualAttachment | null;
 }
 
 export interface ExpenseDraft {
@@ -69,7 +72,8 @@ export function hasDraftContent(v: ExpenseDraftValues): boolean {
       v.debtContactName.trim() ||
       v.tagIds.length ||
       v.splits.length ||
-      v.childIds.length,
+      v.childIds.length ||
+      v.attachment?.uris.length,
   );
 }
 

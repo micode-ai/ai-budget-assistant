@@ -812,6 +812,10 @@ Cada parte conta como uma digitalização de talão no seu limite mensal de IA, 
 
 Envie as fotografias uma a seguir à outra. A primeira fotografia é lida de imediato. Enquanto o cartão de confirmação ainda estiver aberto, envie a fotografia seguinte — o bot pergunta se é uma **Continuação** ou um **Talão novo**. Escolha **Continuação** e o cartão é refeito a partir de todas as fotografias em conjunto (as correções que escreveu no cartão antigo não são mantidas, por isso verifique o novo). As fotografias têm de ser JPEG, PNG ou WebP e não demasiado grandes; o bot avisa se alguma for recusada.
 
+### Se a digitalização falhar
+
+Se um talão não puder ser lido, escolha **Introduzir manualmente** na mensagem de erro. O formulário de nova despesa abre com a sua fotografia ou PDF já anexado: toque para ampliar e ler o valor e a data e depois guarde. O ficheiro fica guardado com a despesa e aparece entre os talões guardados. Se partilhou vários ficheiros, ao guardar passa para o seguinte.
+
 ### Talões já digitalizados
 
 A aplicação avisa antes de um talão acabar duas vezes nas suas despesas:

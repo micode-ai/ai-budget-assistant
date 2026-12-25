@@ -30,6 +30,8 @@ import { useShareIntakeStore } from '@/stores/shareIntakeStore';
 import { useUpgradeStore } from '@/stores/upgradeStore';
 import { current, remaining } from '@/features/share-intake/shareIntakeQueue';
 import { deleteSharedFile } from '@/services/shareIntake';
+import { offerAttachment, type ManualAttachment } from '@/features/receipt/manualAttachment';
+import { keepAttachment } from '@/features/receipt/keepAttachment';
 import type { InboundReceiptDetail } from '@budget/shared-types';
 import ReceiptFuelCard from '@/components/receipt/ReceiptFuelCard';
 import { useVehicles } from '@/features/vehicles/useVehicles';
@@ -218,6 +220,7 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
     isProcessing,
     error,
     errorStatus,
+    failedFile,
     imageUri,
     isPdf,
     scannedReceipt,
@@ -257,28 +260,71 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
     // `abandoned` bucket — this flow's abandoned count over-represents true
     // save failures relative to the other flows.
     trackAction('expense_receipt', 'failed');
+    // Captured now: every exit below resets the scanner.
+    const file = failedFile;
+    // Share mode: the copy the manual form will own, taken while the original still exists.
+    const keep = () => (file ? keepAttachment(file) : null);
     if (!shareMode) {
       // A failed read of a long receipt keeps its parts, so it can be read again.
-      showAlert(t('common.error'), error, [{ text: 'OK', onPress: partsMode ? clearError : reset }]);
+      const ok = { text: 'OK', onPress: partsMode ? clearError : reset };
+      showAlert(
+        t('common.error'),
+        error,
+        file
+          ? [
+              ok,
+              {
+                text: t('shareIntake.enterManually'),
+                onPress: () => {
+                  handleReset();
+                  openManualForm(file);
+                },
+              },
+            ]
+          : [ok],
+      );
       return;
     }
     if (errorStatus === 403) {
       // AI limit: every remaining file would fail identically — stop the run.
+      // The file on screen can still be typed in, so its copy waits for the answer.
       const left = useShareIntakeStore.getState().discardAll();
-      left.forEach((f) => void deleteSharedFile(f.uri));
+      left.filter((f) => !file?.uris.includes(f.uri)).forEach((f) => void deleteSharedFile(f.uri));
       useUpgradeStore.getState().show(t('subscription.limitReachedBody'), 'pro');
       showAlert(t('shareIntake.limitStoppedTitle'), t('shareIntake.limitStoppedBody', { count: left.length }), [
-        { text: 'OK', onPress: onDone },
+        {
+          text: 'OK',
+          onPress: () => {
+            file?.uris.forEach((uri) => void deleteSharedFile(uri));
+            onDone();
+          },
+        },
+        ...(file
+          ? [
+              {
+                text: t('shareIntake.enterManually'),
+                onPress: () => {
+                  const kept = keepAttachment(file);
+                  file.uris
+                    .filter((uri) => !kept.uris.includes(uri))
+                    .forEach((uri) => void deleteSharedFile(uri));
+                  onDone();
+                  openManualForm(kept);
+                },
+              },
+            ]
+          : []),
       ]);
       return;
     }
     showAlert(t('common.error'), error, [
-      { text: t('shareIntake.skip'), onPress: advanceQueue },
+      { text: t('shareIntake.skip'), onPress: () => advanceQueue() },
       {
         text: t('shareIntake.enterManually'),
         onPress: () => {
-          advanceQueue();
-          router.push('/expense/new');
+          const kept = keep();
+          advanceQueue(kept);
+          openManualForm(kept);
         },
       },
     ]);
@@ -392,10 +438,20 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
   const shareHead = shareMode ? current(shareQueue) : null;
   const scannedUriRef = useRef<string | null>(null);
 
-  /** Finish the queue head (saved, skipped or declined) and move on. */
-  function advanceQueue() {
+  /** The manual form, carrying the file the scan could not read. */
+  function openManualForm(file: ManualAttachment | null) {
+    const params = file ? { attachmentId: offerAttachment(file) } : {};
+    if (onEdit) onEdit(params);
+    else router.push({ pathname: '/expense/new', params });
+  }
+
+  /**
+   * Finish the queue head (saved, skipped or declined) and move on. `keep` is the
+   * file now carried by the manual form: its cache copy must outlive the queue.
+   */
+  function advanceQueue(keep?: ManualAttachment | null) {
     const finished = useShareIntakeStore.getState().next();
-    if (finished) void deleteSharedFile(finished.uri);
+    if (finished && !keep?.uris.includes(finished.uri)) void deleteSharedFile(finished.uri);
     handleReset();
     if (!current(useShareIntakeStore.getState().queue)) onDone();
   }
@@ -470,13 +526,13 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
     // In share mode the only caller of onReset is "Edit" (there is no "Scan
     // another"): the file becomes the manual form's expense, so it leaves the
     // queue — otherwise the user returns to a stuck, already-handled head.
-    onReset: inbound ? onDone : shareMode ? advanceQueue : handleReset,
+    onReset: inbound ? onDone : shareMode ? () => advanceQueue() : handleReset,
     onDone,
     onEdit,
     queue: inbound
       ? { hasNext: false, onNext: onDone }
       : shareMode
-        ? { hasNext: remaining(shareQueue).length > 1, onNext: advanceQueue }
+        ? { hasNext: remaining(shareQueue).length > 1, onNext: () => advanceQueue() }
         : undefined,
     onExpenseCreated: inbound ? (expense) => inbound.onSaved(expense.id) : undefined,
     onSaved: () => {
