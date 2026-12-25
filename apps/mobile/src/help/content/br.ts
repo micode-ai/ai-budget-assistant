@@ -632,6 +632,10 @@ Abra uma despesa e toque no ícone **Repetir** para criar uma cópia com a data 
 
 Na tela **Recibos**, defina os filtros (período, loja, categoria, valor) e toque em **Exportar ZIP**. Você recebe um arquivo com as imagens e PDFs dos recibos e um \`index.csv\` com data, loja, valor, categoria e nome do arquivo, útil para o contador ou um pedido de reembolso. Até 100 recibos (100 MB) por exportação; restrinja os filtros para o restante. Os recibos com criptografia de ponta a ponta não são incluídos.
 
+### Holerites e notas fiscais
+
+No topo da tela **Recibos**, mude para **Receitas** para ver todos os arquivos anexados às suas receitas, com descrição, data e valor. Toque em uma linha para abrir a receita, ou no botão de download para obter o arquivo. A busca, o período e a faixa de valores também funcionam aqui, e **Ano passado** seleciona todo o ano-calendário anterior para o imposto de renda. A exportação ZIP reúne esses arquivos com um \`income-index.csv\`. Para entregar tudo de uma vez, fique em **Despesas**, marque **Incluir também meus documentos de receitas** e exporte: os arquivos de receitas são escolhidos só pelo período e vão para a pasta \`income\`. Em uma conta compartilhada você só vê os arquivos das receitas que adicionou.
+
 ### Verificação de valores incomuns
 
 Se um valor for pelo menos dez vezes o habitual da categoria, o app pergunta uma vez ao salvar: “Você quis dizer 12.50?”. Use a sugestão ou mantenha o que digitou. Desative em Ajustes → Dados.

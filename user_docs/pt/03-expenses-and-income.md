@@ -253,6 +253,10 @@ Abra uma despesa e toque no ícone **Repetir** para criar uma cópia com a data 
 
 No ecrã **Recibos**, defina os filtros (período, loja, categoria, valor) e toque em **Exportar ZIP**. Obtém um ficheiro com as imagens e PDF dos recibos e um `index.csv` com data, loja, valor, categoria e nome do ficheiro, útil para o contabilista ou um pedido de reembolso. Até 100 recibos (100 MB) por exportação; restrinja os filtros para os restantes. Os recibos com encriptação de ponta a ponta não são incluídos.
 
+### Recibos de vencimento e faturas
+
+No topo do ecrã **Recibos**, mude para **Rendimentos** para ver todos os ficheiros anexados aos seus rendimentos, com descrição, data e valor. Toque numa linha para abrir o rendimento, ou no botão de descarga para obter o ficheiro. A pesquisa, o período e o intervalo de valores também funcionam aqui, e **Ano passado** escolhe todo o ano civil anterior para o IRS. A exportação ZIP junta estes ficheiros com um `income-index.csv`. Para entregar tudo de uma vez, fique em **Despesas**, marque **Juntar também os meus documentos de rendimentos** e exporte: os ficheiros de rendimentos são escolhidos só pelo período e vão para a pasta `income`. Numa conta partilhada só vê os ficheiros dos rendimentos que adicionou.
+
 ### Verificação de valores invulgares
 
 Se um valor for pelo menos dez vezes o habitual da categoria, a app pergunta uma vez ao guardar: «Queria dizer 12.50?». Use a sugestão ou mantenha o que escreveu. Desative em Definições → Dados.

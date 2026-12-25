@@ -7,6 +7,7 @@ import { IncomesService } from './incomes.service';
 import { IncomeBulkService } from './income-bulk.service';
 import { IncomeRefundService } from './income-refund.service';
 import { IncomeDocumentsService } from './income-documents.service';
+import { IncomeVaultService } from './income-vault.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 
@@ -34,6 +35,8 @@ describe('IncomesController routing', () => {
 
   const documentsService = { marks: jest.fn().mockResolvedValue({ incomeIds: ['inc-1'] }) };
 
+  const vaultService = { list: jest.fn().mockResolvedValue({ data: [] }) };
+
   beforeAll(async () => {
     const moduleRef: TestingModule = await Test.createTestingModule({
       controllers: [IncomesController],
@@ -42,6 +45,7 @@ describe('IncomesController routing', () => {
         { provide: IncomeBulkService, useValue: incomeBulkService },
         { provide: IncomeRefundService, useValue: {} },
         { provide: IncomeDocumentsService, useValue: documentsService },
+        { provide: IncomeVaultService, useValue: vaultService },
         { provide: TransactionRevisionsService, useValue: { list: jest.fn() } },
       ],
     })
@@ -98,5 +102,11 @@ describe('IncomesController routing', () => {
     expect(incomesService.update).toHaveBeenCalledTimes(1);
     expect(incomesService.update.mock.calls[0][1]).toBe('inc-123');
     expect(incomeBulkService.bulkUpdate).not.toHaveBeenCalled();
+  });
+
+  it('routes GET /incomes/documents to the vault, scoped to the caller, not to :id', async () => {
+    await request(app.getHttpServer()).get('/incomes/documents').expect(200);
+    expect(vaultService.list).toHaveBeenCalledWith('account-1', 'user-1', expect.anything());
+    expect(incomesService.findOne).not.toHaveBeenCalled();
   });
 });

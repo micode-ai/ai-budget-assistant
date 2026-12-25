@@ -1,14 +1,13 @@
 import { useState } from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator, Platform, type StyleProp, type ViewStyle } from 'react-native';
+import { View, Text, TouchableOpacity, ActivityIndicator, type StyleProp, type ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import * as DocumentPicker from 'expo-document-picker';
-import * as Sharing from 'expo-sharing';
 import type { ExpenseDocumentMeta } from '@budget/shared-types';
 import { showAlert } from '@/utils/alert';
 import { uriToBase64 } from '@/utils/fileBase64';
 import { compressAndEncodeImage } from '@/features/receipt/receiptImage';
-import { materializeNamedDocument, releaseReceipt } from '@/features/receipt/receiptImageCache';
+import { openDocument } from '@/features/receipt/openDocument';
 import {
   EXPENSE_DOCUMENT_MAX_BYTES,
   base64ByteLength,
@@ -101,17 +100,7 @@ export function DocumentsCard({
     setBusy(true);
     try {
       const full = await source.get(doc.id);
-      const { uri, isFile } = await materializeNamedDocument(doc.name, full.dataBase64, full.mimeType);
-      if (Platform.OS === 'web') {
-        const a = document.createElement('a');
-        a.href = uri;
-        a.download = doc.name;
-        a.target = '_blank';
-        a.click();
-      } else if (await Sharing.isAvailableAsync()) {
-        await Sharing.shareAsync(uri, { mimeType: full.mimeType });
-      }
-      if (isFile) void releaseReceipt(uri);
+      await openDocument(doc.name, full.dataBase64, full.mimeType);
     } catch (e) {
       fail(e);
     } finally {

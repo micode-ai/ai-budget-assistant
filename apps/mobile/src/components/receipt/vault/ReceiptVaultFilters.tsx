@@ -17,6 +17,8 @@ import {
   type ReceiptVaultFilters as Filters,
   type ReceiptVaultMerchant,
   type VaultPeriod,
+  type VaultMode,
+  incomeVaultFilters,
 } from '@/features/receipt/receiptVault';
 import { fontFamilies } from '@/theme/typography';
 
@@ -26,6 +28,7 @@ const PERIOD_LABEL: Record<VaultPeriod, string> = {
   lastMonth: 'receiptVault.periodLastMonth',
   last3Months: 'receiptVault.period3Months',
   thisYear: 'receiptVault.periodThisYear',
+  lastYear: 'receiptVault.periodLastYear',
   custom: 'receiptVault.periodCustom',
 };
 
@@ -45,7 +48,9 @@ export function ReceiptVaultFilters({
   filters,
   onChange,
   merchants,
+  mode = 'expenses',
 }: {
+  mode?: VaultMode;
   filters: Filters;
   onChange: (f: Filters) => void;
   merchants: ReceiptVaultMerchant[];
@@ -58,6 +63,9 @@ export function ReceiptVaultFilters({
   const [picking, setPicking] = useState<'start' | 'end' | null>(null);
   const [merchantOpen, setMerchantOpen] = useState(false);
   const [categoryOpen, setCategoryOpen] = useState(false);
+
+  const income = mode === 'income';
+  const searchLabel = income ? 'receiptVault.incomeSearchPlaceholder' : 'receiptVault.searchPlaceholder';
 
   const set = (patch: Partial<Filters>) => onChange({ ...filters, ...patch });
 
@@ -121,11 +129,11 @@ export function ReceiptVaultFilters({
           style={styles.searchInput}
           value={filters.search}
           onChangeText={(v) => set({ search: v })}
-          placeholder={t('receiptVault.searchPlaceholder')}
+          placeholder={t(searchLabel)}
           placeholderTextColor={theme.colors.textTertiary}
           autoCapitalize="none"
           autoCorrect={false}
-          accessibilityLabel={t('receiptVault.searchPlaceholder')}
+          accessibilityLabel={t(searchLabel)}
         />
       </View>
 
@@ -165,6 +173,8 @@ export function ReceiptVaultFilters({
         />
       )}
 
+      {/* Merchant and category describe expenses only. */}
+      {!income && (
       <View style={styles.row}>
         <TouchableOpacity
           style={[chip(!!filters.merchant), styles.pill]}
@@ -196,8 +206,9 @@ export function ReceiptVaultFilters({
           <Ionicons name={categoryOpen ? 'chevron-up' : 'chevron-down'} size={14} color={hasCategory ? theme.colors.primary : theme.colors.textTertiary} />
         </TouchableOpacity>
       </View>
+      )}
 
-      {categoryOpen && (
+      {!income && categoryOpen && (
         <View style={styles.categoryWrap}>
           <TouchableOpacity
             style={chip(!hasCategory)}
@@ -231,7 +242,7 @@ export function ReceiptVaultFilters({
         {amountField('maxAmount', t('receiptVault.amountMax'))}
       </View>
 
-      {hasActiveFilters(filters) && (
+      {hasActiveFilters(income ? incomeVaultFilters(filters) : filters) && (
         <TouchableOpacity onPress={() => onChange(EMPTY_VAULT_FILTERS)} accessibilityRole="button">
           <Text style={styles.clear}>{t('receiptVault.clearFilters')}</Text>
         </TouchableOpacity>

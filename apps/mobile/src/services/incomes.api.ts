@@ -2,6 +2,7 @@ import type { ExpenseDocumentMeta, Income } from '@budget/shared-types';
 import type { CreateIncomeDto, UpdateIncomeDto } from '@budget/shared-types';
 import type { PaginatedResponse } from '@budget/shared-types';
 import { httpClient } from './http-client';
+import { downloadZip } from './zipDownload';
 
 /** Accepts UpdateIncomeDto with date as string or Date (JSON.stringify normalises both). */
 type UpdateIncomeInput = Omit<UpdateIncomeDto, 'date' | 'debtDueDate'> & {
@@ -59,6 +60,17 @@ export const incomesApi = {
   },
 
   /** Payslips / invoices attached to an income (metadata only). The income's author only. */
+  /** Every file on the caller's own incomes, filtered (the vault's income side). */
+  listIncomeVault(query: string) {
+    return httpClient.request<import('@/features/receipt/receiptVault').IncomeVaultPage>(
+      `/incomes/documents${query ? `?${query}` : ''}`,
+    );
+  },
+
+  exportIncomeZip(query: string) {
+    return downloadZip(`/incomes/documents/export${query ? `?${query}` : ''}`, 'income.zip');
+  },
+
   listIncomeDocuments(incomeId: string) {
     return httpClient.request<ExpenseDocumentMeta[]>(`/incomes/${incomeId}/documents`);
   },

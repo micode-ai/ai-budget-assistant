@@ -35,9 +35,9 @@ export interface ReceiptVaultPage {
 }
 
 /** A preset date range, or `custom` for the two picked days. */
-export type VaultPeriod = 'all' | 'thisMonth' | 'lastMonth' | 'last3Months' | 'thisYear' | 'custom';
+export type VaultPeriod = 'all' | 'thisMonth' | 'lastMonth' | 'last3Months' | 'thisYear' | 'lastYear' | 'custom';
 
-export const VAULT_PERIODS: VaultPeriod[] = ['all', 'thisMonth', 'lastMonth', 'last3Months', 'thisYear', 'custom'];
+export const VAULT_PERIODS: VaultPeriod[] = ['all', 'thisMonth', 'lastMonth', 'last3Months', 'thisYear', 'lastYear', 'custom'];
 
 /**
  * Text and amount fields are raw user input; `startDate`/`endDate` are `YYYY-MM-DD` and only
@@ -87,6 +87,9 @@ export function periodRange(filters: ReceiptVaultFilters, now: Date = new Date()
       return { start: day(new Date(y, m - 3, now.getDate())), end: day(now) };
     case 'thisYear':
       return { start: day(new Date(y, 0, 1)), end: day(now) };
+    case 'lastYear':
+      // The whole previous calendar year: what a tax return is filed for.
+      return { start: day(new Date(y - 1, 0, 1)), end: day(new Date(y - 1, 11, 31)) };
     case 'custom':
       return {
         start: DATE_RE.test(filters.startDate) ? filters.startDate : undefined,
@@ -138,4 +141,43 @@ export function mergeVaultPages(prev: ReceiptVaultItem[], next: ReceiptVaultItem
 
 export function receiptTitle(item: ReceiptVaultItem): string {
   return item.merchant?.trim() || item.description?.trim() || '';
+}
+
+/** What the vault shows: receipts on expenses, or the files attached to incomes. */
+export type VaultMode = 'expenses' | 'income';
+
+/** One file attached to an income; only the member who added the income gets it. */
+export interface IncomeVaultItem {
+  documentId: string;
+  incomeId: string;
+  name: string;
+  mimeType: string;
+  sizeBytes: number;
+  date: string;
+  description: string | null;
+  category: string | null;
+  amount: number;
+  currencyCode: string;
+  encrypted: boolean;
+}
+
+export interface IncomeVaultPage {
+  data: IncomeVaultItem[];
+  pagination: ReceiptVaultPage['pagination'];
+}
+
+/** The filters that mean something for income files: merchant and category describe expenses. */
+export function incomeVaultFilters(filters: ReceiptVaultFilters): ReceiptVaultFilters {
+  return { ...filters, merchant: '', categoryId: '', categoryName: '' };
+}
+
+/** The receipts export query; `includeIncome` also packs the caller's income files. */
+export function buildReceiptExportQuery(filters: ReceiptVaultFilters, includeIncome: boolean, now: Date = new Date()): string {
+  const query = buildVaultQuery(filters, 1, now);
+  return includeIncome ? `${query}&includeIncome=true` : query;
+}
+
+export function mergeIncomeVaultPages(prev: IncomeVaultItem[], next: IncomeVaultItem[]): IncomeVaultItem[] {
+  const seen = new Set(prev.map((r) => r.documentId));
+  return [...prev, ...next.filter((r) => !seen.has(r.documentId))];
 }

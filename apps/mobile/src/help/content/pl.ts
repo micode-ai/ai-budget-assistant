@@ -632,6 +632,10 @@ Otwórz wydatek i dotknij ikony **Powtórz**, aby utworzyć kopię z dzisiejszą
 
 Na ekranie **Paragony** ustaw filtry (okres, sklep, kategoria, kwota) i stuknij **Eksportuj ZIP**. Dostaniesz jeden plik ze zdjęciami i PDF-ami paragonów oraz \`index.csv\` z datą, sklepem, kwotą, kategorią i nazwą pliku — przyda się księgowemu lub przy reklamacji. Do 100 paragonów (100 MB) na eksport; zawęź filtry, by pobrać resztę. Paragony szyfrowane end-to-end nie są uwzględniane.
 
+### Paski płacowe i faktury
+
+Na górze ekranu **Paragony** przełącz na **Przychody**, aby zobaczyć wszystkie pliki dołączone do przychodów, z opisem, datą i kwotą. Dotknij wiersza, aby otworzyć przychód, albo przycisku pobierania, aby dostać plik. Wyszukiwanie, okres i zakres kwot działają także tutaj, a **Zeszły rok** wybiera cały poprzedni rok kalendarzowy do zeznania podatkowego. Eksport ZIP pakuje te pliki razem z \`income-index.csv\`. Aby przekazać wszystko naraz, zostań w **Wydatkach**, zaznacz **Dodaj też moje dokumenty przychodów** i wyeksportuj: pliki przychodów są wybierane tylko według okresu i trafiają do folderu \`income\`. Na wspólnym koncie widzisz tylko pliki przy przychodach dodanych przez siebie.
+
 ### Sprawdzanie nietypowych kwot
 
 Jeśli kwota jest co najmniej dziesięciokrotnie wyższa niż zwykle w danej kategorii, aplikacja raz zapyta przy zapisie: „Czy chodziło o 12.50?”. Użyj propozycji lub zostaw wpisaną kwotę. Wyłączysz to w Ustawienia → Dane.

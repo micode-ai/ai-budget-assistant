@@ -6,6 +6,7 @@ import { ZipStreamWriter } from '../../common/utils/zip-stream';
 import { csvCell } from '../../common/utils/csv';
 import { buildReceiptVaultWhere } from './receipt-vault-where.util';
 import type { ReceiptVaultFiltersDto } from './dto';
+import { IncomeVaultService, type IncomeExportPlan } from '../incomes/income-vault.service';
 
 export const RECEIPT_EXPORT_MAX_FILES = 100;
 export const RECEIPT_EXPORT_MAX_BYTES = 100 * 1024 * 1024;
@@ -36,14 +37,31 @@ export interface ReceiptExportPlan {
   ids: Array<{ id: string; date: Date; merchant: string | null; amount: number; currencyCode: string; category: string }>;
   truncated: boolean;
   skippedEncrypted: number;
+  /** The caller's income documents, when `includeIncome` asked for them. */
+  income?: { userId: string; plan: IncomeExportPlan };
 }
 
 @Injectable()
 export class ReceiptVaultExportService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly incomeVault: IncomeVaultService,
+  ) {}
 
   /** Cheap metadata pass (no bytes) so headers and errors are decided before streaming starts. */
-  async plan(accountId: string, filters: ReceiptVaultFiltersDto): Promise<ReceiptExportPlan> {
+  async plan(accountId: string, userId: string, filters: ReceiptVaultFiltersDto): Promise<ReceiptExportPlan> {
+    // Only the date range carries over: the other filters describe expenses.
+    const income =
+      filters.includeIncome === 'true'
+        ? {
+            userId,
+            plan: await this.incomeVault.plan(accountId, userId, {
+              startDate: filters.startDate,
+              endDate: filters.endDate,
+            }),
+          }
+        : undefined;
+    const incomeFiles = income?.plan.files.length ?? 0;
     const base = buildReceiptVaultWhere(accountId, filters);
     // A text/amount filter already excludes E2EE rows, so none were "skipped" by the export.
     const filteredOutAlready = base.encryptedPayload === null;
@@ -65,8 +83,9 @@ export class ReceiptVaultExportService {
         ? Promise.resolve(0)
         : this.prisma.expense.count({ where: { ...base, encryptedPayload: { not: null } } }),
     ]);
-    if (rows.length === 0) {
-      if (skippedEncrypted > 0) {
+    const skipped = skippedEncrypted + (income?.plan.skippedEncrypted ?? 0);
+    if (rows.length === 0 && incomeFiles === 0) {
+      if (skipped > 0) {
         throw new ConflictException({
           code: 'RECEIPT_EXPORT_ENCRYPTED',
           message: 'Encrypted receipts must be exported on the device',
@@ -84,7 +103,8 @@ export class ReceiptVaultExportService {
         category: r.category?.name ?? '',
       })),
       truncated: rows.length > RECEIPT_EXPORT_MAX_FILES,
-      skippedEncrypted,
+      skippedEncrypted: skipped,
+      income,
     };
   }
 
@@ -95,8 +115,13 @@ export class ReceiptVaultExportService {
       if (!out.write(chunk)) await once(out, 'drain');
     });
     const csv: string[] = ['date,merchant,amount,currency,category,file'];
-    let bytes = 0;
-    let incomplete = false;
+    // Income files go first: they are small and the reason a tax-year export exists. They share
+    // the byte budget, because the native client buffers the whole archive.
+    const income = plan.income
+      ? await this.incomeVault.write(zip, accountId, plan.income.userId, plan.income.plan)
+      : { bytes: 0, incomplete: false };
+    let bytes = income.bytes;
+    let incomplete = income.incomplete;
 
     for (const meta of plan.ids) {
       if (out.destroyed) throw new Error('client disconnected');
@@ -132,7 +157,7 @@ export class ReceiptVaultExportService {
     if (incomplete) {
       await zip.addFile(
         'export-incomplete.txt',
-        Buffer.from('The export stopped at the size limit. Narrow the filters and export the rest separately.\n'),
+        Buffer.from('The export stopped at the size limit. Pick a shorter period or narrow the receipt filters, and export the rest separately.\n'),
       );
     }
     await zip.addFile('index.csv', Buffer.from('﻿' + csv.join('\r\n') + '\r\n', 'utf8'));

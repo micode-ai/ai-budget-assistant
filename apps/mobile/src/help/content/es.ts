@@ -632,6 +632,10 @@ Abre un gasto y toca el icono **Repetir** para crear una copia con la fecha de h
 
 En la pantalla **Recibos**, ajusta los filtros (periodo, tienda, categoría, importe) y toca **Exportar ZIP**. Obtienes un archivo con las imágenes y PDF de los recibos y un \`index.csv\` con fecha, tienda, importe, categoría y nombre de archivo, útil para tu gestor o una reclamación. Hasta 100 recibos (100 MB) por exportación; acota los filtros para el resto. Los recibos cifrados de extremo a extremo no se incluyen.
 
+### Nóminas y facturas
+
+Arriba en la pantalla **Recibos**, cambia a **Ingresos** para ver todos los archivos adjuntos a tus ingresos, con descripción, fecha e importe. Toca una fila para abrir el ingreso, o el botón de descarga para obtener el archivo. La búsqueda, el periodo y el importe también funcionan aquí, y **Año pasado** elige todo el año natural anterior para tu declaración. **Exportar ZIP** empaqueta estos archivos con un \`income-index.csv\`. Para entregarlo todo de una vez, quédate en **Gastos**, marca **Añadir también mis documentos de ingresos** y exporta: los archivos de ingresos se eligen solo por periodo y van a la carpeta \`income\`. En una cuenta compartida solo ves los archivos de los ingresos que tú añadiste.
+
 ### Comprobación de importes inusuales
 
 Si un importe es al menos diez veces lo habitual en esa categoría, la app pregunta una vez al guardar: «¿Querías decir 12.50?». Usa la sugerencia o mantén lo escrito. Desactívalo en Ajustes → Datos.

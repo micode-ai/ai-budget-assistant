@@ -1,4 +1,6 @@
 import {
+  buildReceiptExportQuery,
+  incomeVaultFilters,
   buildVaultQuery,
   categoryFilter,
   periodRange,
@@ -72,5 +74,26 @@ describe('receiptVault', () => {
 
   it('merges pages without duplicates', () => {
     expect(mergeVaultPages([item('a'), item('b')], [item('b'), item('c')]).map((r) => r.id)).toEqual(['a', 'b', 'c']);
+  });
+});
+
+describe('receiptVault income side', () => {
+  const now = new Date(2026, 0, 10);
+
+  it('last year is the whole previous calendar year', () => {
+    expect(periodRange({ ...EMPTY_VAULT_FILTERS, period: 'lastYear' }, now)).toEqual({
+      start: '2025-01-01',
+      end: '2025-12-31',
+    });
+  });
+
+  it('drops the expense-only filters for income files', () => {
+    const filters = { ...EMPTY_VAULT_FILTERS, merchant: 'Lidl', categoryName: 'Food' };
+    expect(hasActiveFilters(incomeVaultFilters(filters))).toBe(false);
+  });
+
+  it('asks for income files in the receipts export only when wanted', () => {
+    expect(buildReceiptExportQuery(EMPTY_VAULT_FILTERS, false, now)).not.toContain('includeIncome');
+    expect(buildReceiptExportQuery(EMPTY_VAULT_FILTERS, true, now)).toContain('includeIncome=true');
   });
 });

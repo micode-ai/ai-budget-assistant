@@ -30,7 +30,7 @@ or carried by sync.
 - An income with `encryptedPayload` refuses uploads (409 `documents_encrypted`).
 
 ## Known gaps
-- Not in the receipt vault or its ZIP; account backups do not carry the bytes.
+- Account backups do not carry the bytes. Browsing and ZIP export are in the [receipt vault](receipt-vault.md) (ABA-1045).
 - No offline queue, no bot upload path.
 - A soft-deleted income keeps its files in the database (and in backups of it) until a hard delete.
   Recording an income as a transfer deletes the income, so its files stop being reachable.

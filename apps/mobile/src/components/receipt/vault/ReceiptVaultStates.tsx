@@ -10,7 +10,9 @@ export function ReceiptVaultStates({
   count,
   filtered,
   onRetry,
+  income,
 }: {
+  income?: boolean;
   loaded: boolean;
   loading: boolean;
   error: boolean;
@@ -25,7 +27,7 @@ export function ReceiptVaultStates({
   if (error) {
     return (
       <View style={box}>
-        <Text style={{ color: theme.colors.textSecondary }}>{t('receiptVault.loadError')}</Text>
+        <Text style={{ color: theme.colors.textSecondary }}>{t(income ? 'receiptVault.incomeLoadError' : 'receiptVault.loadError')}</Text>
         <TouchableOpacity onPress={onRetry} accessibilityRole="button">
           <Text style={{ color: theme.colors.primary, fontWeight: '600' }}>{t('receiptVault.retry')}</Text>
         </TouchableOpacity>
@@ -42,7 +44,15 @@ export function ReceiptVaultStates({
   return (
     <View style={box}>
       <Text style={{ color: theme.colors.textSecondary, textAlign: 'center' }}>
-        {filtered ? t('receiptVault.noMatches') : t('receiptVault.empty')}
+        {t(
+          income
+            ? filtered
+              ? 'receiptVault.incomeNoMatches'
+              : 'receiptVault.incomeEmpty'
+            : filtered
+              ? 'receiptVault.noMatches'
+              : 'receiptVault.empty',
+        )}
       </Text>
     </View>
   );

@@ -253,6 +253,10 @@ Open an expense and tap the **Repeat** icon to create a copy dated today (amount
 
 In the **Receipts** screen, set your filters (period, store, category, amount) and tap **Export ZIP**. You get one file with the receipt images and PDFs plus an `index.csv` listing date, store, amount, category and file name — handy for your accountant or a refund claim. Up to 100 receipts (100 MB) per export; narrow the filters for the rest. End-to-end encrypted receipts are not included.
 
+### Payslips and invoices
+
+At the top of the **Receipts** screen, switch to **Income** to see every file attached to your incomes, with its description, date and amount. Tap a row to open the income, or the download button to get the file. Search, the period and the amount range work here too, and **Last year** picks the whole previous calendar year for your tax return. **Export ZIP** packs these files with an `income-index.csv`. To hand over everything at once, stay on **Expenses**, tick **Also add my income documents** and export: income files are picked by period only and go into an `income` folder. In a shared account you only see files on incomes you added.
+
 ### Unusual amount check
 
 If an amount is at least ten times what you usually spend in that category, the app asks "Did you mean 12.50?" once when you save. Use the suggestion or keep what you typed. Turn it off in Settings → Data.

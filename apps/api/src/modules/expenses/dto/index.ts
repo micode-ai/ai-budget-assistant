@@ -663,6 +663,11 @@ export class MarkClearedDto {
 
 /** Query for `GET /expenses/receipts` — the receipt vault (ABA receipt-vault). */
 export class ReceiptVaultFiltersDto {
+  /** Export only: also pack the caller's own income documents (date range applies, nothing else). */
+  @IsOptional()
+  @IsIn(['true', 'false'])
+  includeIncome?: string;
+
   @IsOptional()
   @IsString()
   search?: string;

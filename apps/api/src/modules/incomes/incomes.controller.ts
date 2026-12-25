@@ -11,27 +11,34 @@ import {
   Query,
   UseGuards,
   Req,
+  Res,
+  Logger,
 } from '@nestjs/common';
+import type { Response } from 'express';
 import { IncomesService } from './incomes.service';
 import { IncomeBulkService } from './income-bulk.service';
 import { IncomeRefundService } from './income-refund.service';
 import { IncomeDocumentsService } from './income-documents.service';
+import { IncomeVaultService } from './income-vault.service';
 import { LinkRefundDto } from './dto/link-refund.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 import { ViewerBlockGuard } from '../accounts/guards/account-role.guard';
-import { CreateIncomeDto, UpdateIncomeDto, IncomeFiltersDto, BulkUpdateIncomesDto } from './dto';
+import { CreateIncomeDto, UpdateIncomeDto, IncomeFiltersDto, BulkUpdateIncomesDto, IncomeVaultFiltersDto } from './dto';
 import { AuthenticatedRequest } from '../../common/types';
 
 @Controller('incomes')
 @UseGuards(JwtAuthGuard, AccountContextGuard)
 export class IncomesController {
+  private readonly logger = new Logger(IncomesController.name);
+
   constructor(
     private readonly incomesService: IncomesService,
     private readonly incomeBulkService: IncomeBulkService,
     private readonly revisionsService: TransactionRevisionsService,
     private readonly refundService: IncomeRefundService,
     private readonly documentsService: IncomeDocumentsService,
+    private readonly vaultService: IncomeVaultService,
   ) {}
 
   @Post()
@@ -61,6 +68,39 @@ export class IncomesController {
   @Get('document-marks')
   async documentMarks(@Req() req: AuthenticatedRequest) {
     return this.documentsService.marks(req.accountId, req.user.id);
+  }
+
+  // The vault's income side: both declared before @Get(':id'), or :id captures "documents".
+  @Get('documents')
+  async vaultDocuments(@Req() req: AuthenticatedRequest, @Query() filters: IncomeVaultFiltersDto) {
+    return this.vaultService.list(req.accountId, req.user.id, filters);
+  }
+
+  @Get('documents/export')
+  async exportDocuments(
+    @Req() req: AuthenticatedRequest,
+    @Query() filters: IncomeVaultFiltersDto,
+    @Res() res: Response,
+  ) {
+    const plan = await this.vaultService.plan(req.accountId, req.user.id, filters);
+    this.vaultService.assertNotEmpty(plan);
+    const from = filters.startDate?.slice(0, 10) ?? 'all';
+    const to = filters.endDate?.slice(0, 10) ?? new Date().toISOString().slice(0, 10);
+    res.status(200);
+    res.setHeader('Content-Type', 'application/zip');
+    res.setHeader('Content-Disposition', `attachment; filename="income_${from}_${to}.zip"`);
+    res.setHeader('X-Export-Count', String(plan.files.length));
+    res.setHeader('X-Export-Truncated', String(plan.truncated));
+    res.setHeader('X-Export-Skipped-Encrypted', String(plan.skippedEncrypted));
+    res.setHeader('Access-Control-Expose-Headers', 'Content-Disposition, X-Export-Count, X-Export-Truncated, X-Export-Skipped-Encrypted');
+    try {
+      await this.vaultService.stream(req.accountId, req.user.id, plan, res);
+      res.end();
+    } catch (e) {
+      // Headers are already out: kill the connection, never a truncated archive that looks valid.
+      this.logger.warn(`Income export aborted: ${e instanceof Error ? e.message : String(e)}`);
+      res.destroy();
+    }
   }
 
   @Get(':id/documents')

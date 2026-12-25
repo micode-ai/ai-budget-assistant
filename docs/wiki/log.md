@@ -612,6 +612,7 @@ Newest last within each section.
 - 2026-12-25 ABA-1042: community prices had almost no contributors because consent was hidden in Settings; it is offered once after a saved receipt the server signed - `features/community-prices.md`, `features/store-rating-prompt.md`.
 - 2026-12-25 · [ABA-1043](https://github.com/micode-ai/ai-budget-assistant/issues/1086) — the PL Erste statement article now opens with the bank's download path (title, description, first paragraph), the app import last; effect not yet measured. `features/marketing-site.md`
 - 2026-12-25 · [ABA-1044](https://github.com/micode-ai/ai-budget-assistant/issues/1087) — the PL Revolut statement article promised CSV in its title while its steps say Excel; title, description and opening fixed, effect not yet measured. `features/marketing-site.md`
+- 2026-12-25 · [ABA-1045](https://github.com/micode-ai/ai-budget-assistant/issues/1088) — income files are browsable and exportable in the receipt vault; still author-only. Pages: features/receipt-vault, features/income-documents.
 
 ## Queries
 

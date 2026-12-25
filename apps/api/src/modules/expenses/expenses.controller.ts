@@ -104,16 +104,17 @@ export class ExpensesController {
     @Query() filters: ReceiptVaultFiltersDto,
     @Res() res: Response,
   ) {
-    const plan = await this.receiptExport.plan(req.accountId, filters);
+    const plan = await this.receiptExport.plan(req.accountId, req.user.id, filters);
     const from = filters.startDate?.slice(0, 10) ?? 'all';
     const to = filters.endDate?.slice(0, 10) ?? new Date().toISOString().slice(0, 10);
     res.status(200);
     res.setHeader('Content-Type', 'application/zip');
     res.setHeader('Content-Disposition', `attachment; filename="receipts_${from}_${to}.zip"`);
-    res.setHeader('X-Export-Count', String(plan.ids.length));
+    res.setHeader('X-Export-Count', String(plan.ids.length + (plan.income?.plan.files.length ?? 0)));
     res.setHeader('X-Export-Truncated', String(plan.truncated));
     res.setHeader('X-Export-Skipped-Encrypted', String(plan.skippedEncrypted));
-    res.setHeader('Access-Control-Expose-Headers', 'Content-Disposition, X-Export-Count, X-Export-Truncated, X-Export-Skipped-Encrypted');
+    res.setHeader('X-Export-Income-Truncated', String(!!plan.income?.plan.truncated));
+    res.setHeader('Access-Control-Expose-Headers', 'Content-Disposition, X-Export-Count, X-Export-Truncated, X-Export-Skipped-Encrypted, X-Export-Income-Truncated');
     try {
       await this.receiptExport.stream(req.accountId, plan, res);
       res.end();

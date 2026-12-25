@@ -14,7 +14,15 @@ import { ReceiptVaultStates } from './ReceiptVaultStates';
 import { fontFamilies } from '@/theme/typography';
 
 /** Desktop web (>=1024): dense table on the left, preview pane on the right. */
-export function ReceiptVaultDesktop({ vault }: { vault: ReturnType<typeof useReceiptVault> }) {
+export function ReceiptVaultDesktop({
+  vault,
+  includeIncome,
+  onToggleIncome,
+}: {
+  vault: ReturnType<typeof useReceiptVault>;
+  includeIncome: boolean;
+  onToggleIncome: (value: boolean) => void;
+}) {
   const { t } = useTranslation();
   const styles = useStyles(createStyles);
   const { filters, setFilters, items, total, loading, error, loaded, refresh, loadMore, merchants } = vault;
@@ -25,7 +33,12 @@ export function ReceiptVaultDesktop({ vault }: { vault: ReturnType<typeof useRec
     <View style={styles.root}>
       <View style={styles.main}>
         <ReceiptVaultFilters filters={filters} onChange={setFilters} merchants={merchants} />
-        <ReceiptVaultExportButton filters={filters} disabled={!loaded || items.length === 0} />
+        <ReceiptVaultExportButton
+            filters={filters}
+            disabled={!loaded || (items.length === 0 && !includeIncome)}
+            includeIncome={includeIncome}
+            onToggleIncome={onToggleIncome}
+          />
         <View style={styles.headRow}>
           <Text style={[styles.th, styles.cDate]}>{t('receiptVault.colDate')}</Text>
           <Text style={[styles.th, styles.cName]}>{t('receiptVault.colMerchant')}</Text>

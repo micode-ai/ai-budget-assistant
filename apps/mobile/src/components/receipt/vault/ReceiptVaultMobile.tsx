@@ -11,7 +11,15 @@ import { ReceiptVaultExportButton } from './ReceiptVaultExportButton';
 import { ReceiptVaultStates } from './ReceiptVaultStates';
 import { fontFamilies } from '@/theme/typography';
 
-export function ReceiptVaultMobile({ vault }: { vault: ReturnType<typeof useReceiptVault> }) {
+export function ReceiptVaultMobile({
+  vault,
+  includeIncome,
+  onToggleIncome,
+}: {
+  vault: ReturnType<typeof useReceiptVault>;
+  includeIncome: boolean;
+  onToggleIncome: (value: boolean) => void;
+}) {
   const { t } = useTranslation();
   const styles = useStyles(createStyles);
   const { filters, setFilters, items, total, loading, error, loaded, refresh, loadMore, merchants } = vault;
@@ -28,7 +36,12 @@ export function ReceiptVaultMobile({ vault }: { vault: ReturnType<typeof useRece
       ListHeaderComponent={
         <View>
           <ReceiptVaultFilters filters={filters} onChange={setFilters} merchants={merchants} compact />
-          <ReceiptVaultExportButton filters={filters} disabled={!loaded || items.length === 0} />
+          <ReceiptVaultExportButton
+            filters={filters}
+            disabled={!loaded || (items.length === 0 && !includeIncome)}
+            includeIncome={includeIncome}
+            onToggleIncome={onToggleIncome}
+          />
           {loaded && items.length > 0 && <Text style={styles.count}>{t('receiptVault.count', { count: total })}</Text>}
         </View>
       }

@@ -253,6 +253,10 @@ Wenn du im Ausland eine Ausgabe erfasst und der Standortzugriff bereits erlaubt 
 
 Stelle im Bildschirm **Belege** die Filter ein (Zeitraum, Geschäft, Kategorie, Betrag) und tippe auf **ZIP exportieren**. Du erhältst eine Datei mit den Beleg-Bildern und PDFs sowie einer `index.csv` mit Datum, Geschäft, Betrag, Kategorie und Dateiname – praktisch für den Steuerberater oder eine Erstattung. Bis zu 100 Belege (100 MB) pro Export; für den Rest die Filter enger setzen. Ende-zu-Ende-verschlüsselte Belege sind nicht enthalten.
 
+### Gehaltsabrechnungen und Rechnungen
+
+Wechsle oben im Bildschirm **Belege** zu **Einnahmen**, um alle Dateien zu deinen Einnahmen mit Beschreibung, Datum und Betrag zu sehen. Tippe auf eine Zeile, um die Einnahme zu öffnen, oder auf den Download-Knopf für die Datei. Suche, Zeitraum und Betragsbereich gelten auch hier, und **Letztes Jahr** wählt das ganze vorige Kalenderjahr für die Steuererklärung. **ZIP exportieren** packt diese Dateien mit einer `income-index.csv`. Um alles auf einmal weiterzugeben, bleib bei **Ausgaben**, setze den Haken bei **Auch meine Einnahmebelege hinzufügen** und exportiere: Einnahmedateien werden nur nach Zeitraum ausgewählt und landen im Ordner `income`. In einem gemeinsamen Konto siehst du nur Dateien zu Einnahmen, die du selbst erfasst hast.
+
 ### Prüfung ungewöhnlicher Beträge
 
 Ist ein Betrag mindestens zehnmal so hoch wie üblich in dieser Kategorie, fragt die App beim Speichern einmal: „Meintest du 12.50?“. Nimm den Vorschlag oder behalte deine Eingabe. Abschalten unter Einstellungen → Daten.

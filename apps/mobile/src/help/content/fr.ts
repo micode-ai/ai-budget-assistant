@@ -632,6 +632,10 @@ Ouvrez une dépense et touchez l’icône **Répéter** pour créer une copie da
 
 Dans l'écran **Reçus**, réglez les filtres (période, magasin, catégorie, montant) et touchez **Exporter en ZIP**. Vous obtenez un fichier avec les images et PDF des reçus et un \`index.csv\` (date, magasin, montant, catégorie, nom de fichier), pratique pour votre comptable ou un remboursement. Jusqu'à 100 reçus (100 Mo) par export ; affinez les filtres pour le reste. Les reçus chiffrés de bout en bout ne sont pas inclus.
 
+### Fiches de paie et factures
+
+En haut de l’écran **Reçus**, passez sur **Revenus** pour voir tous les fichiers joints à vos revenus, avec description, date et montant. Touchez une ligne pour ouvrir le revenu, ou le bouton de téléchargement pour obtenir le fichier. La recherche, la période et le montant fonctionnent aussi ici, et **L’an dernier** sélectionne toute l’année civile précédente pour votre déclaration. **Exporter en ZIP** rassemble ces fichiers avec un \`income-index.csv\`. Pour tout transmettre en une fois, restez sur **Dépenses**, cochez **Ajouter aussi mes justificatifs de revenus** et exportez : les fichiers de revenus sont choisis selon la période uniquement et placés dans un dossier \`income\`. Dans un compte partagé, vous ne voyez que les fichiers des revenus que vous avez ajoutés.
+
 ### Vérification des montants inhabituels
 
 Si un montant est au moins dix fois supérieur à l’habitude de la catégorie, l’app demande une fois à l’enregistrement : « Vouliez-vous dire 12.50 ? ». Utilisez la suggestion ou gardez votre saisie. Désactivable dans Réglages → Données.
