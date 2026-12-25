@@ -48,12 +48,19 @@ export function normalizeName(s: string | null | undefined): string {
   return (s ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
+/** A shorter name must be a whole word: "gaz" is inside "magazyn" (ABA-1038). */
+const MIN_PARTIAL_NAME = 5;
+
+function containsName(text: string, name: string): boolean {
+  return name.length < MIN_PARTIAL_NAME ? ` ${text} `.includes(` ${name} `) : text.includes(name);
+}
+
 export function namesMatch(label: string, ...candidates: Array<string | null | undefined>): boolean {
   const l = normalizeName(label);
   if (l.length < 3) return false;
   return candidates.some((c) => {
     const n = normalizeName(c);
-    return n.length >= 3 && (n.includes(l) || l.includes(n));
+    return n.length >= 3 && (containsName(n, l) || containsName(l, n));
   });
 }
 

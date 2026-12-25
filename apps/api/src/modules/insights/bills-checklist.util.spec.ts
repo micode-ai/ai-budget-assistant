@@ -1,4 +1,4 @@
-import { resolveBills, matchBill, type BillInput, type BillExpense } from './bills-checklist.util';
+import { resolveBills, matchBill, type BillInput, type BillExpense, namesMatch } from './bills-checklist.util';
 
 const d = (s: string) => new Date(`${s}T00:00:00`);
 const start = d('2026-12-01');
@@ -50,5 +50,18 @@ describe('bills checklist matching', () => {
     it('keep the early-payment window', () => {
       expect(matchBill(rec({ dueDate: d('2026-12-28') }), [exp({ merchant: 'Electricity', recurringId: 'r1' })], start, end).status).toBe('none');
     });
+  });
+});
+
+describe('namesMatch (ABA-1038)', () => {
+  it('a short name matches a whole word, never the inside of another word', () => {
+    expect(namesMatch('Gaz', 'SUPERTHINGS-MAGAZYN1')).toBe(false);
+    expect(namesMatch('Gaz', null, 'PGNiG gaz grudzień')).toBe(true);
+    expect(namesMatch('Magazyn Extra', 'GAZ')).toBe(false);
+  });
+
+  it('a longer name still matches as part of a word', () => {
+    expect(namesMatch('Spotify', 'SPOTIFYAB')).toBe(true);
+    expect(namesMatch('Netflix', 'NETFLIX.COM')).toBe(true);
   });
 });

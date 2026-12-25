@@ -36,6 +36,7 @@ can be kept. It is stored for the whole account in `insight_notification_log` wi
 
 - **A count never appears without its records**: `duplicateGroups` and `missingRecurring` are what `steps` counts. A bare number sent the user to the whole transactions tab with nothing to look for (ABA-1037).
 - **Whether a recurring bill is paid is decided by `BillsChecklistService` only.** The old rule here matched on `recurringId` alone, so a bill typed by hand or captured from the bank stayed "not logged" (ABA-1037).
+- **The screen does not ask before `currentAccountId` is known** and reloads when it changes. A request without the account header is answered for the default account, which showed another account's clean checklist after a page refresh (ABA-1038).
 - **The key of a kept group is its set of expense ids**, so one more identical record is asked about again. Do not purge `closeout_not_duplicate` rows with old push-dedup rows, or kept groups come back.
 
 - The push never fires for a clean account: an empty checklist is the "no nagging" guarantee.

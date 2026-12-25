@@ -47,6 +47,8 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 - Month-end close-out lists the possible duplicates and the recurring bills not logged yet, instead
   of opening all transactions. Identical purchases can be marked as not duplicates, and a bill
   entered by hand or captured from the bank now counts as logged (ABA-1037).
+- A recurring bill with a short name is no longer ticked as paid by a shop that only contains it,
+  such as "Gaz" in "Magazyn", so its reminder arrives (ABA-1038).
 - Re-sending an offline expense now also updates its time (ABA-1022).
 - Undoing a payment or editing an instalment plan shows at once when the plan was opened from a
   reminder or a link (ABA-1036).

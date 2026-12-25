@@ -604,6 +604,7 @@ Newest last within each section.
 - 2026-12-25 ABA-1035: the API image build ran out of heap because it compiled every spec; `tsconfig.build.json` leaves them out - `features/production-operations.md`.
 - 2026-12-25 ABA-1036: undo and edit on an instalment plan opened directly were applied but not shown; a null `loadedAccountId` means "list not loaded" - `features/installment-plans.md`.
 - 2026-12-25 ABA-1037: the month-end close-out lists the records behind its counts, identical purchases can be kept, and unpaid bills come from the bills checklist - `features/month-end-close-out.md`.
+- 2026-12-25 ABA-1038: a bill named Gaz was ticked by a purchase at a MAGAZYN; short names match whole words, and the close-out waits for the current account - `features/bills-checklist.md`.
 
 ## Queries
 

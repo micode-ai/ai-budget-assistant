@@ -47,6 +47,7 @@ deterministic, no model, no table, no migration.
 
 ## Invariants
 
+- **A name under five characters matches whole words only** (`namesMatch`, shared with the recurring reminder cron). As a substring "Gaz" was found in "MAGAZYN", and a recurring bill ticks at any amount, so the bill and its reminder vanished (ABA-1038).
 - Never auto-tick on category or amount alone: a false tick hides a missed bill, a missed tick only
   costs one glance.
 - Not cached: a fresh booking must tick at once.
@@ -62,3 +63,4 @@ deterministic, no model, no table, no migration.
 
 - ABA-937 — first version: matcher, endpoint, card.
 - [ABA-945](https://github.com/micode-ai/ai-budget-assistant/issues/985) — recurring rows tick on the series or a name match at any amount; Record action.
+- [ABA-1038](https://github.com/micode-ai/ai-budget-assistant/issues/1081) — short names match whole words.

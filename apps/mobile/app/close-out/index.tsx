@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, ScrollView, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -9,6 +9,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { api } from '@/services/api';
 import { ALL_BUDGETS_ROUTE } from '@/features/plan/planRoutes';
 import { DuplicateGroups, MissingRecurring } from '@/components/close-out/CloseOutDetails';
+import { useAccountStore } from '@/stores/accountStore';
 import { useAuthStore } from '@/stores/authStore';
 
 /**
@@ -33,19 +34,31 @@ export default function CloseOutScreen() {
   const [failed, setFailed] = useState(false);
   const currencyCode = useAuthStore((s) => s.user?.currencyCode || 'USD');
 
+  const accountId = useAccountStore((s) => s.currentAccountId);
+
   const load = useCallback(async () => {
+    // Unknown on a cold start (page refresh, link): a request without it is answered for the user's
+    // default account. The callback changes with the account, so it runs again once it is known.
+    if (!accountId) return;
+    const isCurrent = () => useAccountStore.getState().currentAccountId === accountId;
     setLoading(true);
     setFailed(false);
     try {
-      setData(await api.getCloseOutChecklist());
+      const checklist = await api.getCloseOutChecklist();
+      if (isCurrent()) setData(checklist);
     } catch (e) {
       // Expected while offline; never console.error (RN LogBox overlay).
       console.warn('[close-out] load failed', e);
-      setFailed(true);
+      if (isCurrent()) setFailed(true);
     } finally {
-      setLoading(false);
+      if (isCurrent()) setLoading(false);
     }
-  }, []);
+  }, [accountId]);
+
+  // Never leave one account's checklist under another's name.
+  useEffect(() => {
+    setData(null);
+  }, [accountId]);
 
   // Re-count on every focus so a row ticks off as soon as the user comes back from fixing it.
   useFocusEffect(
