@@ -55,7 +55,8 @@ it — if `docker-compose.prod.yml` or `.env.production` there differs from the 
 - **The API's `lint` script passes `--fix`; CI runs `lint:check`.** A gate that rewrites its checkout passes on code that is wrong in the repository.
 - **A spec never relies on `apps/api/.env`.** CI has none: a service that builds a client in its constructor (OpenAI) needs the spec to set the key itself. Such a spec passes on a developer machine and stops every deploy.
 - **API tests in CI run with `--max-old-space-size=4096`, through `npm`, not `turbo`.** A suite that `require()`s shared-utils makes ts-jest type-check it, and the worker dies on Node 20's default 2 GB heap (reported as `terminated by another process: SIGTERM`). Node 22 locally has a larger default, so it does not reproduce there.
+- **The API image builds from `apps/api/tsconfig.build.json`, which leaves out specs.** With them `nest build` needs over 2 GB, and Node 20 on the 4 GB VPS stops at about 1.9 GB, so the deploy dies before migrations. The web deploy is a separate workflow and still goes out, leaving a new web app on the old API.
 
 ## History
 
-ABA-151 · ABA-163 · ABA-165 · ABA-317 · ABA-319 · ABA-432 · ABA-644 · ABA-751 · ABA-810 · ABA-1021.
+ABA-151 · ABA-163 · ABA-165 · ABA-317 · ABA-319 · ABA-432 · ABA-644 · ABA-751 · ABA-810 · ABA-1021 · ABA-1035.

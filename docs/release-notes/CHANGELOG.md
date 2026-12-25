@@ -51,6 +51,7 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 - The production deploy runs API, admin and inbound-mail lint, typecheck and tests first, and stops
   on a failure (ABA-1021).
+- The API production build leaves out test files, so it fits in the server's memory (ABA-1035).
 - Refactors with no change in behaviour: expense store actions (ABA-1024), OpenAI model ids in one
   file (ABA-1025), root stack screen options as a route table (ABA-1026), the shopping list route
   (ABA-1027), receipts and line items out of the expenses service (ABA-1028), the desktop

@@ -601,6 +601,7 @@ Newest last within each section.
 - 2026-12-25 · [ABA-1032](https://github.com/micode-ai/ai-budget-assistant/issues/1075) — income documents, readable by the income author only; backup restore with overwrite was rewriting `Income.userId`. New page income-documents; data-export, expense-documents updated
 - 2026-12-25 · [ABA-1033](https://github.com/micode-ai/ai-budget-assistant/issues/1076) — monobank CSV parser written from public layouts (no real export seen): the card currency sits in the column name, jar rows arrive unticked. Page: features/bank-statement-import.
 - 2026-12-25 · [ABA-1034](https://github.com/micode-ai/ai-budget-assistant/issues/1077) — a real overpayment is recorded on the loan and shows what it saved; the saving must be computed without a later bank-balance correction, or it reads as zero. Page: bank-loans.
+- 2026-12-25 ABA-1035: the API image build ran out of heap because it compiled every spec; `tsconfig.build.json` leaves them out - `features/production-operations.md`.
 
 ## Queries
 
