@@ -8,6 +8,58 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.59.0 - 2026-12-25
+
+**Loans, debts and insurance**
+
+- **Loan interest rate changes**: record a new rate from a given date, and the schedule, balance and
+  payoff date are recalculated from then on (ABA-1015).
+- **Real loan overpayments**: record an extra payment you actually made, link it to its expense, and
+  see how much interest and time it saved (ABA-1034).
+- **Instalment plans** can be edited, and a payment marked paid by mistake can be undone
+  (ABA-1023).
+- **Overdue debt follow-ups**: a reminder keeps coming until the debt is settled, or you snooze it
+  (ABA-1019).
+- **Car insurance linked to its vehicle**: the policy shows on the car and reminds you once, not
+  twice (ABA-1017).
+- **Policy documents and insurance claims** are kept on the policy itself (ABA-1018).
+
+**Accounts**
+
+- **Restore a deleted account** within 30 days (ABA-1016).
+- Members of a shared account are told when it is deleted or restored (ABA-1020).
+
+**Import and transactions**
+
+- **Nubank CSV and OFX statements** for Brazilian banks (ABA-1030).
+- **monobank CSV statements** import without column mapping (ABA-1033).
+- **Filter by cash or card**, and ask the chat what you paid by cash or with a given card
+  (ABA-1031).
+- **Attach payslips and invoices to an income** (ABA-1032).
+
+**AI**
+
+- Chat and receipt reading move to GPT-6, the voice digest to gpt-audio-1.5 and voice input to
+  gpt-transcribe, ahead of OpenAI retiring the older models (ABA-1011, ABA-1012, ABA-1013).
+
+**Fixes**
+
+- Re-sending an offline expense now also updates its time (ABA-1022).
+- The wallet detail screen has a proper title in its header (ABA-1026).
+
+**Internal**
+
+- The production deploy runs API, admin and inbound-mail lint, typecheck and tests first, and stops
+  on a failure (ABA-1021).
+- Refactors with no change in behaviour: expense store actions (ABA-1024), OpenAI model ids in one
+  file (ABA-1025), root stack screen options as a route table (ABA-1026), the shopping list route
+  (ABA-1027), receipts and line items out of the expenses service (ABA-1028), the desktop
+  transactions screen (ABA-1029).
+- Blog: three pages made easier to quote as answers (ABA-1014), a Polish guide to downloading a BNP
+  Paribas statement and a Polish article on a student's monthly budget.
+
+---
+
 ## 1.58.0 - 2026-12-22
 
 **Loans, insurance and subscriptions**
