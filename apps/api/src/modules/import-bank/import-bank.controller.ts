@@ -6,6 +6,7 @@ import { ThrottlerGuard, Throttle } from '@nestjs/throttler';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ImportBankService } from './import-bank.service';
 import { ImportBankAiPreviewService } from './ai-preview.service';
+import { ImportAccountSuggestionService } from './import-account-suggestion.service';
 import { MappingService } from './mapping/mapping.service';
 import { BankImportCommitBodyDto, CreateMappingBodyDto, RequestBankBodyDto } from './dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -21,13 +22,14 @@ export class ImportBankController {
     private readonly service: ImportBankService,
     private readonly mapping: MappingService,
     private readonly aiPreview: ImportBankAiPreviewService,
+    private readonly accountSuggestions: ImportAccountSuggestionService,
   ) {}
 
   @Post('preview')
   @UseGuards(ThrottlerGuard)
   @Throttle({ default: { limit: 20, ttl: 60000 } })
   @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024 } }))
-  preview(
+  async preview(
     @Req() req: AuthenticatedRequest,
     @UploadedFile() file: Express.Multer.File | undefined,
     @Body() body: {
@@ -53,13 +55,14 @@ export class ImportBankController {
     // plain object, which a browser sends as the string "[object Object]")
     // must be a 400, not a TypeError 500 (Sentry AI-BUDGET-V).
     if (!file?.buffer) throw new BadRequestException('No file uploaded');
-    return this.service.parsePreview(req.accountId, req.user.id, file.buffer, {
+    const preview = await this.service.parsePreview(req.accountId, req.user.id, file.buffer, {
       bankId, mappingId, encoding,
       inlineMapping,
       delimiter: body.delimiter,
       amountFormat: body.amountFormat,
       dateFormat: body.dateFormat,
     });
+    return this.accountSuggestions.attach(req.accountId, req.user.id, preview);
   }
 
   /**

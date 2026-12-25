@@ -4199,6 +4199,14 @@ Tu veux recommander l’appli sans le programme de parrainage ? Ouvre **Réglage
 
 L'application ignore les lignes déjà présentes dans le compte, en correspondant par date, montant et devise.
 
+## Dans quel compte va chaque transaction
+
+Si vous tenez plusieurs comptes, l'aperçu suggère celui de chaque ligne : un commerce dont vous avez saisi les derniers achats dans **Maison** est proposé pour **Maison**, avec la catégorie que vous y utilisez. Un commerce utilisé dans plusieurs comptes, ou un nouveau, reste dans le compte actuel.
+
+Touchez le compte et la catégorie d'une ligne pour les changer, pour cette ligne ou pour toutes celles du même bénéficiaire. La carte au-dessus de la liste montre combien de transactions vont dans chaque compte ; **Tout garder dans…** les ramène toutes dans le compte actuel. Les membres d'un compte partagé voient ses transactions : vérifiez la carte avant d'importer.
+
+Seuls les comptes où vous pouvez ajouter des transactions sont proposés, pas les voyages, les comptes d'investissement ni les autres comptes chiffrés. Ce qu'un compte contient déjà n'y est pas importé de nouveau. Annuler l'import retire ses transactions de tous les comptes concernés.
+
 ## Saisies confirmées par le relevé
 
 Si vous saisissez vos dépenses à la main, l'aperçu indique combien d'entre elles ce relevé confirme. Avec **Les marquer comme vérifiées, ainsi que les lignes importées** activé (par défaut), l'import coche ces saisies et les nouvelles, même s'il n'y a rien de nouveau à ajouter. Les dépenses en espèces ne sont jamais cochées. Désactivez l'option pour ne rien cocher.

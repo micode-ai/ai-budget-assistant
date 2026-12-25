@@ -84,6 +84,24 @@ export class ImportRowDto {
   @IsOptional()
   @IsIn(['card_bill_payment', 'savings_movement'])
   skipReason?: ImportSkipReason;
+
+  // The next three are echoed back from the preview (an older client sends its rows whole).
+  @IsOptional()
+  @IsString()
+  suggestedAccountId?: string;
+
+  @IsOptional()
+  @IsObject()
+  categorySuggestions?: Record<string, string>;
+
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  duplicateAccountIds?: string[];
+
+  @IsOptional()
+  @IsString()
+  categoryId?: string;
 }
 
 export class OwnTransferPairBodyDto {
@@ -104,6 +122,11 @@ export class BankImportCommitBodyDto {
   @ValidateNested({ each: true })
   @Type(() => ImportRowDto)
   rows: ImportRowDto[];
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  importGroupId?: string;
 
   // Own-account transfer pairs the user accepted; re-validated server-side.
   @IsOptional()

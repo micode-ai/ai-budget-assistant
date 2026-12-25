@@ -1497,6 +1497,18 @@ export default {
       showUnchecked: 'Ver sin revisar',
       confirmOnly: 'Marcar como revisados ({{count}})',
     },
+    accounts: {
+      splitTitle: 'A dónde irán los registros',
+      splitHint: 'Sugerido según tus registros anteriores. Toca la cuenta de una fila para cambiarla.',
+      keepAllHere: 'Dejar todo en {{account}}',
+      account: 'Cuenta',
+      category: 'Categoría',
+      chooseCategory: 'Elegir categoría',
+      applyToAll: 'Aplicar a todas las filas de este comercio ({{count}})',
+      alreadyIn: 'Ya está en {{account}}',
+      partial: 'Registros guardados: {{count}}. El resto no: {{reason}}. Toca Importar de nuevo para enviar el resto.',
+      undoLinked: 'También se eliminarán los registros de este extracto en {{accounts}}.',
+    },
     transfers: {
       title: 'Parecen transferencias entre tus cuentas',
       hint: 'Estas filas coinciden con un movimiento ya importado en otra de tus cuentas. Acepta para guardar cada par como una sola transferencia en lugar de un gasto y un ingreso.',

@@ -31,6 +31,9 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 **Import and transactions**
 
+- **The account and category of each statement row are suggested** from your earlier records. Change
+  them for one row or for a whole payee, and import one statement into several accounts at once
+  (ABA-1039).
 - **Nubank CSV and OFX statements** for Brazilian banks (ABA-1030).
 - **monobank CSV statements** import without column mapping (ABA-1033).
 - **Filter by cash or card**, and ask the chat what you paid by cash or with a given card

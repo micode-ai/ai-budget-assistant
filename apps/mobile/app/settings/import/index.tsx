@@ -157,7 +157,17 @@ export default function ImportHubScreen() {
   const handleUndo = (batch: ImportBatchDto) => {
     showAlert(
       t('bankImport.undoImportTitle'),
-      t('bankImport.undoImportConfirm', { count: batch.rowCount }),
+      [
+        t('bankImport.undoImportConfirm', { count: batch.rowCount }),
+        ...(batch.linkedAccountNames?.length
+          ? [
+              t('bankImport.accounts.undoLinked', {
+                accounts: batch.linkedAccountNames.join(', '),
+                interpolation: { escapeValue: false },
+              }),
+            ]
+          : []),
+      ].join('\n\n'),
       [
         { text: t('common.cancel'), style: 'cancel' },
         {

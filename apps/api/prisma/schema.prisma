@@ -2429,6 +2429,8 @@ model ImportBatch {
   importedAt DateTime @default(now()) @map("imported_at")
   rowCount   Int      @default(0) @map("row_count")
   status     String   @default("committed")
+  /// Shared by the batches one statement was split into across accounts; undo takes them together (ABA-1039).
+  groupId    String?  @map("group_id")
 
   account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -2439,6 +2441,7 @@ model ImportBatch {
   accountTransfers  AccountTransfer[]
 
   @@index([accountId, importedAt(sort: Desc)])
+  @@index([groupId])
   @@map("import_batches")
 }
 

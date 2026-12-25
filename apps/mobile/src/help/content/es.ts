@@ -4201,6 +4201,14 @@ Los amigos que se registran con tu código de referido reciben:
 
 La app omite filas que ya existen en la cuenta, comparando por fecha, importe y divisa.
 
+## A qué cuenta va cada registro
+
+Si llevas varias cuentas, la vista previa sugiere a cuál pertenece cada fila: un comercio cuyas últimas compras registraste en **Casa** se sugiere para **Casa**, con la categoría que usas allí. Un comercio que usas en varias cuentas, o uno nuevo, se queda en la cuenta actual.
+
+Toca la cuenta y la categoría de una fila para cambiarlas, solo en esa fila o en todas las del mismo comercio. La tarjeta sobre la lista muestra cuántos registros van a cada cuenta; **Dejar todo en…** los devuelve todos a la actual. Los registros de una cuenta compartida los ven sus miembros, así que revisa la tarjeta antes de importar.
+
+Solo se ofrecen cuentas donde puedes añadir registros; no los viajes, las cuentas de inversión ni otras cuentas cifradas. Lo que una cuenta ya tiene no se vuelve a importar en ella. Al deshacer la importación se eliminan sus registros de todas las cuentas.
+
 ## Registros confirmados por el extracto
 
 Si anotas los gastos a mano, la vista previa muestra cuántos de ellos confirma este extracto. Con **Marcarlos como revisados junto con las filas importadas** activado (por defecto), la importación marca esos registros y los nuevos, aunque no haya nada nuevo que añadir. Los gastos en efectivo nunca se marcan. Desactívalo para no marcar nada.

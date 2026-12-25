@@ -15,13 +15,24 @@ interface Props {
   onToggle: (idx: number) => void;
   /** De-select a row before handing it to the merge screen. */
   onDeselect: (idx: number) => void;
+  /** The destination account already holds this line. */
+  recorded: boolean;
+  /** Name of the account that holds it, when it is not the current one. */
+  recordedIn?: string;
+  /** "House · Repairs"; absent when the server offered no accounts. */
+  targetLabel?: string;
+  onEditTarget?: (row: ImportRow) => void;
 }
 
-export default function ImportPreviewRow({ item, checked, isTransfer: transferRow, locale, onToggle, onDeselect }: Props) {
+export default function ImportPreviewRow({
+  item, checked, isTransfer: transferRow, locale, onToggle, onDeselect, recorded, recordedIn, targetLabel, onEditTarget,
+}: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const isDisabled = item.alreadyImported;
+  const isDisabled = recorded;
+  // A line only its suggested account has can still be sent to another one.
+  const canEditTarget = !!onEditTarget && !!targetLabel && !item.alreadyImported;
   const isTransfer = !isDisabled && checked && transferRow;
   // A possibleMerge row has at least one candidate in a different currency.
   // Default action = import as new (row stays selected). The user can open the
@@ -84,7 +95,21 @@ export default function ImportPreviewRow({ item, checked, isTransfer: transferRo
               {formatDate(item.date, undefined, locale)}
             </Text>
 
-            {item.suggestedCategoryName && !isDisabled && !isTransfer && (
+            {canEditTarget && !isTransfer && (
+              <TouchableOpacity
+                style={[styles.categoryChip, styles.targetChip]}
+                onPress={() => onEditTarget?.(item)}
+                hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
+                accessibilityRole="button"
+              >
+                <Text style={[styles.categoryChipText, styles.targetChipText]} numberOfLines={1}>
+                  {targetLabel}
+                </Text>
+                <Ionicons name="chevron-down" size={12} color={theme.colors.primary} />
+              </TouchableOpacity>
+            )}
+
+            {!canEditTarget && item.suggestedCategoryName && !isDisabled && !isTransfer && (
               <View style={styles.categoryChip}>
                 <Text style={styles.categoryChipText} numberOfLines={1}>
                   {item.suggestedCategoryName}
@@ -95,7 +120,9 @@ export default function ImportPreviewRow({ item, checked, isTransfer: transferRo
             {isDisabled && (
               <View style={styles.alreadyImportedPill}>
                 <Text style={styles.alreadyImportedText}>
-                  {t('wiseImport.preview.alreadyImported')}
+                  {recordedIn
+                    ? t('bankImport.accounts.alreadyIn', { account: recordedIn, interpolation: { escapeValue: false } })
+                    : t('wiseImport.preview.alreadyImported')}
                 </Text>
               </View>
             )}
@@ -235,6 +262,13 @@ const createStyles = (theme: Theme) => ({
     paddingHorizontal: theme.spacing[2],
     paddingVertical: 2,
   },
+  targetChip: {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    gap: 4,
+    maxWidth: '100%' as const,
+  },
+  targetChipText: { flexShrink: 1 },
   categoryChipText: {
     ...theme.textStyles.caption,
     color: theme.colors.primary,

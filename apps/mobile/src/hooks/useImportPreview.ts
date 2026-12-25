@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import type { ImportRow } from '@budget/shared-types';
+import type { ImportRow, ImportTargetAccount } from '@budget/shared-types';
+import { generateUUID } from '@budget/shared-utils';
 import { showAlert } from '@/utils/alert';
 import { api } from '@/services/api';
 import { useImportStore } from '@/stores/importStore';
@@ -13,6 +14,19 @@ import { isTierRequiredError } from '@/services/importErrors';
 import { trackAction } from '@/services/telemetry';
 import { applyCurrencyOverride } from '@/features/import/applyCurrencyOverride';
 import { buildCommitMappingContext } from '@/features/import/buildCommitMappingContext';
+import {
+  assign,
+  currentTarget,
+  isRecordedIn,
+  reselect,
+  rowsElsewhere,
+  samePayee,
+  seedTargets,
+  splitByAccount,
+  targetIn,
+  type RowTarget,
+} from '@/features/import/accountSplit';
+import { commitSplitImport } from '@/features/import/commitImport';
 import { MIN_REPORT_EXPENSES } from '@/features/import/importReport';
 import { exitImportFlow } from '@/features/import/importExit';
 import { confirmableIds, statementRange } from '@/features/import/statementCheck';
@@ -57,13 +71,27 @@ export function useImportPreview() {
     [preview],
   );
 
-  const [selected, setSelected] = useState<Set<number>>(() => seedSelected(rows));
+  // Destination account and category of each row (ABA-1039), re-seeded like `selected`.
+  const accounts = useMemo<ImportTargetAccount[]>(
+    () => (preview?.status === 'parsed' ? (preview.accounts ?? []) : []),
+    [preview],
+  );
+  const seededTargets = useMemo(() => seedTargets(rows, accounts), [rows, accounts]);
+  const [targets, setTargets] = useState(seededTargets);
+  // One id for the whole statement, kept across a retry so that undo still takes every part.
+  const groupId = useRef(generateUUID());
+  useEffect(() => {
+    setTargets(seededTargets);
+    groupId.current = generateUUID();
+  }, [seededTargets]);
+
+  const [selected, setSelected] = useState<Set<number>>(() => seedSelected(rows, seededTargets));
   // Re-seed whenever a NEW preview's rows arrive (incl. the in-place
   // needs_picker -> parsed transition). `rows` is keyed only on `preview`, so
   // toggling a checkbox or the currency never clobbers a manual selection.
   useEffect(() => {
-    setSelected(seedSelected(rows));
-  }, [rows]);
+    setSelected(seedSelected(rows, seededTargets));
+  }, [rows, seededTargets]);
 
   // Own-account transfer suggestions (ABA-902), re-seeded like `selected`.
   const suggestions = useMemo(
@@ -104,6 +132,23 @@ export function useImportPreview() {
     [rows, currencyOverride, preview],
   );
 
+  const shares = useMemo(
+    () => splitByAccount(rowsToCommit(effectiveRows, selected), targets, transferRowIdxs, accounts),
+    [effectiveRows, selected, targets, transferRowIdxs, accounts],
+  );
+
+  const moveRows = (moved: ImportRow[], targetFor: (row: ImportRow) => RowTarget) => {
+    const next = assign(targets, moved, targetFor);
+    setTargets(next);
+    setSelected((prev) => reselect(prev, moved, targets, next));
+  };
+  const setRowTarget = (row: ImportRow, target: RowTarget, wholePayee: boolean) =>
+    moveRows(wholePayee ? samePayee(rows, row, targets) : [row], () => target);
+  const keepAllHere = () => {
+    const current = currentTarget(accounts);
+    if (current) moveRows(rowsElsewhere(rows, targets, current), (r) => targetIn(r, current));
+  };
+
   const toggle = (idx: number) => setSelected((prev) => toggleSelected(prev, idx));
   const deselectRow = (idx: number) => setSelected((prev) => deselect(prev, idx));
 
@@ -135,18 +180,32 @@ export function useImportPreview() {
   const handleImport = async () => {
     if (!preview) return;
     setCommitting(true);
+    let committed = 0;
     try {
       const state = useImportStore.getState();
       const transferPairs = buildTransferPairs(suggestions, acceptedTransfers, selected);
-      const result = await api.importBankCommit({
-        rows: rowsToCommit(effectiveRows, selected),
+      const payload = {
         ...(transferPairs ? { transferPairs } : {}),
         ...(markChecked ? { markCleared: true, confirmedExpenseIds: confirmedIds } : {}),
         // The parser that actually read the file (not the picked id: the server
         // may have fallen back). A mapper trip below overrides it.
         ...(preview.detectedBankId ? { bankId: preview.detectedBankId } : {}),
         ...buildCommitMappingContext(preview, state.pendingMapping, state.pickedBankId),
-      });
+      };
+      // No accounts from the server (another app's export): one plain commit, as before.
+      const split = await commitSplitImport(
+        payload,
+        accounts.length > 0
+          ? shares
+          : [{ accountId: '', name: '', rows: rowsToCommit(effectiveRows, selected) }],
+        currentTarget(accounts) ?? '',
+        groupId.current,
+        (done) => {
+          committed += done.length;
+          setSelected((prev) => done.reduce((acc, r) => deselect(acc, r.idx), prev));
+        },
+      );
+      const result = split.current;
 
       trackAction('import_bank', 'completed');
 
@@ -170,10 +229,11 @@ export function useImportPreview() {
 
       const summaryLines = [
         t('bankImport.summary', {
-          expenses: result.createdExpenses,
-          incomes: result.createdIncomes,
-          exchanges: result.createdExchanges,
+          expenses: split.createdExpenses,
+          incomes: split.createdIncomes,
+          exchanges: split.createdExchanges,
         }),
+        ...split.others.map((o) => `${o.name}: ${o.count}`),
       ];
       if ((result.createdTransfers ?? 0) > 0) {
         summaryLines.push(t('bankImport.transfers.created', { count: result.createdTransfers }));
@@ -190,7 +250,15 @@ export function useImportPreview() {
       ]);
     } catch (err) {
       trackAction('import_bank', 'failed');
-      showAlert(t('bankImport.error.parseFailed'), err instanceof Error ? err.message : String(err));
+      const reason = err instanceof Error ? err.message : String(err);
+      if (committed > 0) {
+        showAlert(
+          t('common.error'),
+          t('bankImport.accounts.partial', { count: committed, reason, interpolation: { escapeValue: false } }),
+        );
+      } else {
+        showAlert(t('bankImport.error.parseFailed'), reason);
+      }
     } finally {
       setCommitting(false);
     }
@@ -204,6 +272,13 @@ export function useImportPreview() {
     showCurrencyPicker,
     setShowCurrencyPicker,
     selected,
+    accounts,
+    targets,
+    shares,
+    setRowTarget,
+    keepAllHere,
+    payeeCount: (row: ImportRow) => samePayee(rows, row, targets).length,
+    isRecorded: (row: ImportRow) => isRecordedIn(row, targets.get(row.idx)?.accountId),
     effectiveRows,
     suggestions,
     rowsByIdx,

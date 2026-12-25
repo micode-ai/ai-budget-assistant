@@ -1497,6 +1497,18 @@ export default {
       showUnchecked: 'Niet-gecontroleerde tonen',
       confirmOnly: 'Markeren als gecontroleerd ({{count}})',
     },
+    accounts: {
+      splitTitle: 'Waar de transacties terechtkomen',
+      splitHint: 'Voorstel op basis van je eerdere transacties. Tik op het account in een regel om het te wijzigen.',
+      keepAllHere: 'Alles in {{account}} houden',
+      account: 'Account',
+      category: 'Categorie',
+      chooseCategory: 'Kies een categorie',
+      applyToAll: 'Toepassen op alle regels van deze ontvanger ({{count}})',
+      alreadyIn: 'Staat al in {{account}}',
+      partial: 'Transacties opgeslagen: {{count}}. De rest niet: {{reason}}. Tik opnieuw op Importeren om de rest te versturen.',
+      undoLinked: 'De transacties van dit afschrift in {{accounts}} worden ook verwijderd.',
+    },
     transfers: {
       title: 'Lijkt op overboekingen tussen je rekeningen',
       hint: 'Deze regels komen overeen met een transactie die al in een andere rekening van je is geïmporteerd. Accepteer om elk paar als één overboeking op te slaan in plaats van een uitgave en een inkomst.',

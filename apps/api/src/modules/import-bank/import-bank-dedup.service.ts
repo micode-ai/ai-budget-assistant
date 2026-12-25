@@ -136,6 +136,13 @@ export class ImportBankDedupService {
     };
   }
 
+  /** Which rows this account already holds by content, leaving the rows themselves untouched. */
+  async findContentDuplicates(accountId: string, rows: ImportRow[]): Promise<Set<number>> {
+    const copies = rows.map((r) => ({ ...r, alreadyImported: false, matchedExpenseId: undefined }));
+    await this.flagContentDuplicates(accountId, copies);
+    return new Set(copies.filter((r) => r.alreadyImported).map((r) => r.idx));
+  }
+
   /**
    * Mark import rows that already exist in the account as `alreadyImported`,
    * matching on (date, signed-amount-in-cents, currency) against existing

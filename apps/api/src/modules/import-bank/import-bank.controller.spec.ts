@@ -8,7 +8,8 @@ describe('ImportBankController', () => {
   const aiPreview: any = {
     grantAiConsent: jest.fn().mockResolvedValue({ ok: true }),
   };
-  const controller = new ImportBankController(service, mapping, aiPreview);
+  const suggestions: any = { attach: jest.fn((_account, _user, preview) => Promise.resolve(preview)) };
+  const controller = new ImportBankController(service, mapping, aiPreview, suggestions);
   const req: any = { accountId: 'acc', accountRole: 'owner', user: { id: 'user' } };
   const file: any = { buffer: Buffer.from('x') };
 
@@ -25,8 +26,8 @@ describe('ImportBankController', () => {
 
   // Sentry AI-BUDGET-V: a multipart body with no file part reached
   // `file.buffer` and crashed with a TypeError 500.
-  it('answers 400, not a TypeError, when no file part was uploaded', () => {
-    expect(() => controller.preview(req, undefined, {} as any)).toThrow('No file uploaded');
+  it('answers 400, not a TypeError, when no file part was uploaded', async () => {
+    await expect(controller.preview(req, undefined, {} as any)).rejects.toThrow('No file uploaded');
     expect(service.parsePreview).not.toHaveBeenCalled();
   });
 

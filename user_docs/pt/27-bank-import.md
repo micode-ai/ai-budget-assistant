@@ -30,6 +30,14 @@ Vão sendo adicionados mais bancos ao longo do tempo. Se o seu ainda não estive
 
 A aplicação ignora as linhas que já existem na sua conta, comparando data, valor e moeda — importar o mesmo ficheiro duas vezes não cria duplicados. As linhas coincidentes ficam desmarcadas por predefinição; volte a marcar uma se for mesmo uma transação diferente.
 
+## Para que conta vai cada registo
+
+Se tiver várias contas, a pré-visualização sugere a que pertence cada linha: uma loja cujas últimas compras registou em **Casa** é sugerida para **Casa**, com a categoria que lá usa. Uma loja usada em várias contas, ou uma nova, fica na conta atual.
+
+Toque na conta e na categoria de uma linha para as alterar, só nessa linha ou em todas as do mesmo beneficiário. O cartão acima da lista mostra quantos registos vão para cada conta; **Manter tudo em…** devolve-os todos à atual. Os registos de uma conta partilhada são visíveis para os seus membros, por isso verifique o cartão antes de importar.
+
+Só são sugeridas contas onde pode adicionar registos; não as viagens, as contas de investimento nem outras contas encriptadas. O que uma conta já tem não volta a ser importado para ela. Anular a importação remove os seus registos de todas as contas.
+
 ## Registos confirmados pelo extrato
 
 Se regista as despesas à mão, a pré-visualização mostra quantas delas este extrato confirma. Com **Marcá-los como verificados, tal como as linhas importadas** ativo (predefinição), a importação assinala esses registos e os novos, mesmo que não haja nada novo a acrescentar. As despesas em numerário nunca são assinaladas. Desative para não assinalar nada.

@@ -28,6 +28,14 @@
 
 Die App überspringt Zeilen, die bereits im Konto vorhanden sind, durch Abgleich von Datum, Betrag und Währung.
 
+## In welches Konto eine Buchung kommt
+
+Wenn du mehrere Konten führst, schlägt die Vorschau für jede Zeile das passende vor: Ein Geschäft, dessen letzte Einkäufe du in **Haus** erfasst hast, wird für **Haus** vorgeschlagen, mit der dort üblichen Kategorie. Ein Geschäft, das du in mehreren Konten nutzt, oder ein neues bleibt im aktuellen Konto.
+
+Tippe in einer Zeile auf Konto und Kategorie, um sie zu ändern, für diese Zeile oder für alle Zeilen desselben Empfängers. Die Karte über der Liste zeigt, wie viele Buchungen in welches Konto gehen; **Alles in … lassen** holt alles ins aktuelle Konto zurück. Buchungen in einem gemeinsamen Konto sehen auch die anderen Mitglieder, prüfe die Karte also vor dem Import.
+
+Angeboten werden nur Konten, in denen du Buchungen anlegen darfst; Reisen, Investmentkonten und andere verschlüsselte Konten nicht. Was ein Konto schon enthält, wird dort nicht noch einmal importiert. Machst du den Import rückgängig, verschwinden die Buchungen aus allen betroffenen Konten.
+
 ## Vom Auszug bestätigte Einträge
 
 Wenn du Ausgaben von Hand erfasst, zeigt die Vorschau, wie viele davon dieser Auszug bestätigt. Ist **Diese und die importierten Zeilen als geprüft markieren** aktiv (Standard), hakt der Import diese Einträge und die neuen ab, auch wenn es nichts Neues hinzuzufügen gibt. Bareinträge werden nie abgehakt. Schalte die Option aus, um nichts abzuhaken.

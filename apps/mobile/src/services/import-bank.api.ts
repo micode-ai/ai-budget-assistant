@@ -66,9 +66,11 @@ export const importBankApi = {
     return httpClient.request<ImportReportResponse>(`/import/batches/${batchId}/report`);
   },
 
-  importBankCommit(payload: BankImportCommitDto): Promise<BankImportCommitResponse> {
+  /** `accountId`: commit into another of the user's accounts than the current one. */
+  importBankCommit(payload: BankImportCommitDto, accountId?: string): Promise<BankImportCommitResponse> {
     return httpClient.request<BankImportCommitResponse>('/import/bank/commit', {
       method: 'POST',
+      ...(accountId ? { headers: { 'X-Account-Id': accountId } } : {}),
       body: JSON.stringify(payload),
     });
   },

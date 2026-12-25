@@ -30,6 +30,14 @@ More banks are added over time. If yours isn't listed yet, use **Other** and map
 
 The app skips rows that already exist in your account by matching on date, amount, and currency — importing the same file twice won't create duplicates. Matched rows are unchecked by default; re-check one if it's genuinely a separate transaction.
 
+## Which account each entry goes to
+
+If you keep money in several accounts, the preview suggests where each row belongs: a shop whose last purchases you recorded in **House** is suggested for **House**, with the category you use for it there. A shop you use in several accounts, or a new one, stays in the current account.
+
+Tap the account and category on a row to change them, for that row or for all rows of the same payee. The card above the list shows how many entries go to each account; **Keep everything in…** puts them all back into the current one. Entries in a shared account are visible to its members, so check the card before importing.
+
+Only accounts where you can add records are offered; trips, investment accounts and other encrypted accounts are not. A row an account already has is not imported into it again. Undoing the import removes its entries from every account it went to.
+
 ## Entries the statement confirms
 
 If you log expenses by hand, the preview shows how many of them this statement confirms. With **Mark them and the imported rows as checked** on (the default), importing ticks those entries and the new ones, even when there is nothing new to add. Cash entries are never ticked. Switch it off to leave everything unticked.

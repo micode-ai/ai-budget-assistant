@@ -30,6 +30,14 @@ Novos bancos são adicionados com o tempo. Se o seu ainda não estiver na lista,
 
 O app ignora as linhas que já existem na sua conta, comparando data, valor e moeda — importar o mesmo arquivo duas vezes não cria duplicatas. As linhas coincidentes ficam desmarcadas por padrão; marque de novo se for mesmo uma transação diferente.
 
+## Para qual conta vai cada registro
+
+Se você tem várias contas, a prévia sugere a qual pertence cada linha: uma loja cujas últimas compras você registrou em **Casa** é sugerida para **Casa**, com a categoria que você usa lá. Uma loja usada em várias contas, ou uma nova, fica na conta atual.
+
+Toque na conta e na categoria de uma linha para mudar, só nessa linha ou em todas as do mesmo recebedor. O cartão acima da lista mostra quantos registros vão para cada conta; **Manter tudo em…** devolve todos para a atual. Os registros de uma conta compartilhada ficam visíveis para os membros dela, então confira o cartão antes de importar.
+
+Só aparecem contas em que você pode adicionar registros; viagens, contas de investimento e outras contas criptografadas não. O que uma conta já tem não é importado de novo para ela. Desfazer a importação remove os registros de todas as contas.
+
 ## Lançamentos confirmados pelo extrato
 
 Se você lança as despesas à mão, a prévia mostra quantas delas este extrato confirma. Com **Marcar como conferidos, junto com as linhas importadas** ativado (padrão), a importação marca esses lançamentos e os novos, mesmo que não haja nada novo para adicionar. Despesas em dinheiro nunca são marcadas. Desative para não marcar nada.

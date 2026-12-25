@@ -16,7 +16,7 @@ export class ImportBatchesController {
 
   @Get()
   list(@Req() req: AuthenticatedRequest) {
-    return this.service.list(req.accountId);
+    return this.service.list(req.accountId, req.user.id);
   }
 
   /** The instant report for a just-committed import (ABA-643), in the caller's display currency. */
@@ -30,6 +30,6 @@ export class ImportBatchesController {
   @UseGuards(new ViewerBlockGuard())
   @HttpCode(200)
   rollback(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
-    return this.service.rollback(req.accountId, id);
+    return this.service.rollback(req.accountId, id, req.user.id);
   }
 }

@@ -30,6 +30,14 @@ Er worden in de loop van de tijd meer banken toegevoegd. Als die van jou er nog 
 
 De app slaat rijen over die al in je account bestaan door te matchen op datum, bedrag en valuta — hetzelfde bestand twee keer importeren maakt geen duplicaten aan. Gematchte rijen zijn standaard uitgevinkt; vink er één opnieuw aan als het werkelijk een aparte transactie is.
 
+## Naar welk account een transactie gaat
+
+Heb je meerdere accounts, dan stelt het voorbeeld per regel voor waar die hoort: een winkel waarvan je de laatste aankopen in **Huis** vastlegde, wordt voor **Huis** voorgesteld, met de categorie die je daar gebruikt. Een winkel die je in meerdere accounts gebruikt, of een nieuwe, blijft in het huidige account.
+
+Tik op het account en de categorie in een regel om ze te wijzigen, voor die regel of voor alle regels van dezelfde ontvanger. De kaart boven de lijst toont hoeveel transacties naar elk account gaan; **Alles in … houden** zet alles terug in het huidige. Transacties in een gedeeld account zijn zichtbaar voor de leden, dus controleer de kaart voordat je importeert.
+
+Alleen accounts waarin je transacties mag toevoegen worden aangeboden, geen reizen, beleggingsaccounts of andere versleutelde accounts. Wat een account al heeft, wordt er niet opnieuw in geïmporteerd. Als je de import ongedaan maakt, verdwijnen de transacties uit alle accounts.
+
 ## Invoer die het afschrift bevestigt
 
 Als je uitgaven met de hand invoert, toont het voorbeeld hoeveel daarvan dit afschrift bevestigt. Staat **Deze en de geïmporteerde regels als gecontroleerd markeren** aan (standaard), dan vinkt de import die invoer en de nieuwe regels af, ook als er niets nieuws is. Contante uitgaven worden nooit afgevinkt. Zet de optie uit om niets af te vinken.

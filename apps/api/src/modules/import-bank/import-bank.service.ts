@@ -19,7 +19,7 @@ import { ImportBankAiPreviewService } from './ai-preview.service';
 import { ImportBankAiPdfService } from './ai-pdf.service';
 import { ImportBankDedupService } from './import-bank-dedup.service';
 import { OwnTransferPairingService } from './own-transfer-pairing.service';
-import { resolveCategoryId, preloadCategories } from './import-bank-category.util';
+import { OWN_CATEGORY_SOURCES, loadChosenCategories, resolveCategoryId, preloadCategories } from './import-bank-category.util';
 import { getParserById, detectParser, detectPdfParser } from './parsers/registry';
 import type { BankParser } from './parsers/parser.interface';
 import type {
@@ -54,9 +54,6 @@ export interface PreviewOptions {
   amountFormat?: 'polish' | 'standard';
   dateFormat?: 'auto' | 'DD.MM.YYYY' | 'DD-MM-YYYY' | 'YYYY-MM-DD';
 }
-
-/** Exports from other budgeting apps: their category names are the user's own. */
-const OWN_CATEGORY_SOURCES = new Set(['monefy', 'wallet', 'moneymanager']);
 
 @Injectable()
 export class ImportBankService {
@@ -346,8 +343,12 @@ export class ImportBankService {
     // above: a P2002 inside a Postgres transaction poisons it, and creating a
     // category the account already has under a different case would fire the
     // `(account_id, name, type)` constraint mid-import.
+    const chosenCategories = await loadChosenCategories(this.prisma, accountId, rowsToInsert);
+    const chosenFor = (row: { kind: string; categoryId?: string }) =>
+      row.categoryId && chosenCategories.get(row.categoryId) === row.kind ? row.categoryId : null;
+    // A row with a chosen category must not create the one its parser guessed.
     await preloadCategories(
-      this.prisma, accountId, rowsToInsert, categoryCache, OWN_CATEGORY_SOURCES.has(dto.bankId ?? ''),
+      this.prisma, accountId, rowsToInsert.filter((r) => !chosenFor(r)), categoryCache, OWN_CATEGORY_SOURCES.has(dto.bankId ?? ''),
     );
 
     // Counterpart rows for accepted own-account transfer pairs, loaded outside
@@ -381,7 +382,7 @@ export class ImportBankService {
       }
       // Nothing to insert (every line is already recorded): no empty batch in the history.
       if (rowsToInsert.length === 0) return;
-      const batch = await this.importBatches.createBatch(tx as any, { accountId, userId, source });
+      const batch = await this.importBatches.createBatch(tx as any, { accountId, userId, source, groupId: dto.importGroupId });
       batchId = batch;
 
       const expenses: Record<string, unknown>[] = [];
@@ -403,7 +404,7 @@ export class ImportBankService {
           const normalizedMerchant = row.merchant?.trim().toLowerCase();
           const userRuleCategoryId = normalizedMerchant ? merchantRulesMap.get(normalizedMerchant) ?? null : null;
 
-          const categoryId = userRuleCategoryId ?? await resolveCategoryId(
+          const categoryId = chosenFor(row) ?? userRuleCategoryId ?? await resolveCategoryId(
             tx as any,
             accountId,
             row.suggestedCategoryName,
@@ -436,7 +437,7 @@ export class ImportBankService {
           });
           createdExpenseIds.push(id);
         } else if (row.kind === 'income') {
-          const categoryId = await resolveCategoryId(
+          const categoryId = chosenFor(row) ?? await resolveCategoryId(
             tx as any,
             accountId,
             row.suggestedCategoryName,

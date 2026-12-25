@@ -605,6 +605,7 @@ Newest last within each section.
 - 2026-12-25 ABA-1036: undo and edit on an instalment plan opened directly were applied but not shown; a null `loadedAccountId` means "list not loaded" - `features/installment-plans.md`.
 - 2026-12-25 ABA-1037: the month-end close-out lists the records behind its counts, identical purchases can be kept, and unpaid bills come from the bills checklist - `features/month-end-close-out.md`.
 - 2026-12-25 ABA-1038: a bill named Gaz was ticked by a purchase at a MAGAZYN; short names match whole words, and the close-out waits for the current account - `features/bills-checklist.md`.
+- 2026-12-25 ABA-1039: a bank import suggests the account and category of each row and commits per account; identical refs on two cards must stay movable - `features/bank-statement-import.md`.
 
 ## Queries
 

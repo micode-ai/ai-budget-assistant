@@ -306,6 +306,42 @@ rendered in CI; it is unverified until someone looks at the deployed build.
   `ImportReportView.tsx` with a `desktop` flag (default false); the desktop page uses the same
   `createImportReportStyles`. No keyboard shortcuts are registered: it is a short one-time form.
 
+## Rows split between accounts (ABA-1039)
+
+One statement often holds purchases that belong to different accounts. The preview suggests an
+account and a category per row; contract
+[import-account-suggestion](../../contracts/import-account-suggestion.md).
+
+- Server: `import-account-suggestion.service.ts` (`attach`, run by the controller after every preview
+  path) over the pure `import-account-suggestion.util.ts`. The account comes from the user's OWN last
+  five records of the payee (one account needs 60%), the category from that account's merchant rule,
+  else from what its members mostly used. A parser's guess stays the fallback.
+- Client: `src/features/import/accountSplit.ts` (rules) and `commitImport.ts` (one commit per account),
+  `ImportAccountsCard`, `ImportRowTargetSheet`; shared by phone and desktop.
+
+**Each account is an ordinary commit with its own `X-Account-Id`.** Guards, dedup and merchant rules
+apply per account with no second code path. The commits are not atomic together: a finished one unticks
+its rows, so a retry sends only the rest. Statement-wide fields (`saveMapping`, `transferPairs`,
+`confirmedExpenseIds`, the fingerprint) go with the current account's commit only.
+
+**A line already imported into another account points at that account and starts unticked**, or
+importing the same file again would record it twice. It is never `alreadyImported`: `externalRef` carries no
+card number, so two cards of one bank can hold the same charge, and the user must be able to move the line.
+Moving a whole payee, or "Keep everything in", skips such lines. Another member's identical line, or a
+deleted row, only blocks that one account (`duplicateAccountIds`).
+
+**`categoryId` is checked against the account at commit** (`loadChosenCategories`); a foreign one is
+ignored, not an error. It wins over the merchant rule, because the user saw it.
+
+**Every new `ImportRow` field needs a line in `ImportRowDto`**, although the commit ignores it: the pipe
+rejects unknown fields and installed apps send preview rows back whole.
+
+**Undo takes the whole statement** through `ImportBatch.groupId`, but only for the person who imported
+it and only in accounts they can still write to.
+
+Not offered: trip and investment accounts, other accounts with encryption on (a statement line is saved in
+plain text), and any account for a file from another budgeting app. Wise import has no suggestions yet.
+
 ## Statement balance check (ABA-939)
 
 A parser that can read a running balance returns `ParserResult.balances` (per currency, opening and closing); `ImportBankDedupService.buildPreviewResponse` turns that into `balanceCheck` on the preview via `utils/statement-balance-check.ts`. Only Revolut extracts balances so far; the AI-PDF path keeps its own `extractionWarning`.
@@ -331,3 +367,5 @@ Invariants: the sum uses the RAW parsed rows (before FX pairing and dedup), so d
 [ABA-1030](https://github.com/micode-ai/ai-budget-assistant/issues/1073) (Nubank CSV, OFX) · Wise import · ABA-126 (Polish banks) · ABA-116 (Revolut) · ABA-130 (batch history) · ABA-254
 (merchant normalization) · ABA-313 (commit dedup crash) · the service split · ABA-637 (chunked
 commit, repeated rows in one file) · ABA-643 (the post-import report) · [ABA-843](https://github.com/micode-ai/ai-budget-assistant/issues/881) (German banks) · [ABA-902](https://github.com/micode-ai/ai-budget-assistant/issues/942) (own-account transfer pairing) · [ABA-932](https://github.com/micode-ai/ai-budget-assistant/issues/972) (PrivatBank, Windows-1251 detection) · [ABA-951](https://github.com/micode-ai/ai-budget-assistant/issues/991) (file uploads from the web build, Sentry AI-BUDGET-V).
+
+[ABA-1039](https://github.com/micode-ai/ai-budget-assistant/issues/1082) (rows split between accounts)

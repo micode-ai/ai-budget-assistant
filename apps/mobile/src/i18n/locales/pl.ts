@@ -1511,6 +1511,18 @@ export default {
       showUnchecked: 'Pokaż niesprawdzone',
       confirmOnly: 'Oznacz jako sprawdzone ({{count}})',
     },
+    accounts: {
+      splitTitle: 'Gdzie trafią wpisy',
+      splitHint: 'Podpowiedź na podstawie Twoich wcześniejszych wpisów. Dotknij konta w wierszu, aby je zmienić.',
+      keepAllHere: 'Zostaw wszystko w {{account}}',
+      account: 'Konto',
+      category: 'Kategoria',
+      chooseCategory: 'Wybierz kategorię',
+      applyToAll: 'Zastosuj do wszystkich wierszy tego odbiorcy ({{count}})',
+      alreadyIn: 'Już jest w {{account}}',
+      partial: 'Zapisane wpisy: {{count}}. Reszta nie: {{reason}}. Dotknij Importuj ponownie, aby wysłać resztę.',
+      undoLinked: 'Usunięte zostaną też wpisy z tego wyciągu w {{accounts}}.',
+    },
     transfers: {
       title: 'Wygląda na przelewy między Twoimi kontami',
       hint: 'Te wiersze pasują do transakcji zaimportowanej już na inne Twoje konto. Zaakceptuj, aby zapisać każdą parę jako jeden przelew zamiast wydatku i przychodu.',

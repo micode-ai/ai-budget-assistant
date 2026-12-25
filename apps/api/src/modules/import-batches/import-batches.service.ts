@@ -8,7 +8,7 @@ const ROLLBACK_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 export class ImportBatchesService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async list(accountId: string): Promise<ImportBatchListResponse> {
+  async list(accountId: string, userId?: string): Promise<ImportBatchListResponse> {
     const batches = await this.prisma.importBatch.findMany({
       where: { accountId },
       orderBy: { importedAt: 'desc' },
@@ -16,6 +16,7 @@ export class ImportBatchesService {
     });
 
     const cutoff = new Date(Date.now() - ROLLBACK_WINDOW_MS);
+    const linked = await this.findLinked(batches, userId);
 
     return {
       batches: batches.map((b) => ({
@@ -25,11 +26,40 @@ export class ImportBatchesService {
         rowCount: b.rowCount,
         status: b.status as 'committed' | 'rolled_back',
         canRollback: b.status === 'committed' && b.importedAt >= cutoff,
+        ...(b.groupId && linked.some((l) => l.groupId === b.groupId && l.id !== b.id)
+          ? {
+              linkedAccountNames: linked
+                .filter((l) => l.groupId === b.groupId && l.id !== b.id)
+                .map((l) => l.account.name),
+            }
+          : {}),
       })),
     };
   }
 
-  async rollback(accountId: string, batchId: string): Promise<RollbackImportBatchResponse> {
+  /**
+   * The other batches of the same statements, in accounts the user can still write to. Only for the
+   * person who imported them: another member undoes just the batch of the account they share.
+   */
+  private async findLinked(batches: Array<{ userId: string; groupId: string | null }>, userId?: string) {
+    const groupIds = [
+      ...new Set(batches.flatMap((b) => (b.groupId && b.userId === userId ? [b.groupId] : []))),
+    ];
+    if (!userId || groupIds.length === 0) return [];
+    return this.prisma.importBatch.findMany({
+      where: {
+        groupId: { in: groupIds },
+        userId,
+        status: 'committed',
+        importedAt: { gte: new Date(Date.now() - ROLLBACK_WINDOW_MS) },
+        account: { deletedAt: null, members: { some: { userId, role: { not: 'viewer' } } } },
+      },
+      select: { id: true, accountId: true, groupId: true, account: { select: { name: true } } },
+    });
+  }
+
+  /** Undoes the batch and, for the person who imported it, the rest of the same statement. */
+  async rollback(accountId: string, batchId: string, userId?: string): Promise<RollbackImportBatchResponse> {
     const batch = await this.prisma.importBatch.findFirst({
       where: { id: batchId, accountId },
     });
@@ -42,6 +72,13 @@ export class ImportBatchesService {
       throw new ForbiddenException('Rollback window expired (30 days)');
     }
 
+    const linked = (await this.findLinked([batch], userId)).filter((l) => l.id !== batchId);
+    let rolledBack = await this.rollbackOne(accountId, batchId);
+    for (const l of linked) rolledBack += await this.rollbackOne(l.accountId, l.id);
+    return { rolledBack };
+  }
+
+  private async rollbackOne(accountId: string, batchId: string): Promise<number> {
     // Soft-delete all transactions and NULL out externalRef so re-import works cleanly
     // Own-account transfers paired during this import roll back with it: the
     // transfer is soft-deleted and the rows it superseded are restored.
@@ -88,18 +125,19 @@ export class ImportBatchesService {
       data: { status: 'rolled_back' },
     });
 
-    return { rolledBack: expenses.count + incomes.count + exchanges.count + transferRows.count };
+    return expenses.count + incomes.count + exchanges.count + transferRows.count;
   }
 
   async createBatch(
     tx: Parameters<Parameters<PrismaService['$transaction']>[0]>[0],
-    data: { accountId: string; userId: string; source: string },
+    data: { accountId: string; userId: string; source: string; groupId?: string },
   ): Promise<string> {
     const batch = await tx.importBatch.create({
       data: {
         accountId: data.accountId,
         userId: data.userId,
         source: data.source,
+        groupId: data.groupId ?? null,
         rowCount: 0,
         status: 'committed',
       },

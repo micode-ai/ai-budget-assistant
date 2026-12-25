@@ -1495,6 +1495,18 @@ export default {
       showUnchecked: 'Ver não conferidos',
       confirmOnly: 'Marcar como conferidos ({{count}})',
     },
+    accounts: {
+      splitTitle: 'Para onde vão os registros',
+      splitHint: 'Sugestão com base nos seus registros anteriores. Toque na conta de uma linha para mudar.',
+      keepAllHere: 'Manter tudo em {{account}}',
+      account: 'Conta',
+      category: 'Categoria',
+      chooseCategory: 'Escolher categoria',
+      applyToAll: 'Aplicar a todas as linhas deste recebedor ({{count}})',
+      alreadyIn: 'Já está em {{account}}',
+      partial: 'Registros salvos: {{count}}. Os demais não: {{reason}}. Toque em Importar de novo para enviar o restante.',
+      undoLinked: 'Os registros deste extrato em {{accounts}} também serão excluídos.',
+    },
     transfers: {
       title: 'Parecem transferências entre as suas contas',
       hint: 'Estas linhas batem com uma transação já importada em outra conta sua. Aceite para salvar cada par como uma única transferência em vez de uma despesa e uma receita.',

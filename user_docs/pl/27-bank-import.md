@@ -28,6 +28,14 @@
 
 Aplikacja pomija wiersze, które już istnieją w koncie, dopasowując po dacie, kwocie i walucie.
 
+## Na które konto trafi wpis
+
+Jeśli prowadzisz kilka kont, podgląd podpowiada, gdzie należy każdy wiersz: sklep, którego ostatnie zakupy zapisywałeś(-aś) na koncie **Dom**, zostanie zaproponowany dla **Domu**, z kategorią, której tam używasz. Sklep używany na kilku kontach albo nowy zostaje na bieżącym koncie.
+
+Dotknij konta i kategorii w wierszu, aby je zmienić: tylko w tym wierszu albo we wszystkich wierszach tego odbiorcy. Karta nad listą pokazuje, ile wpisów trafi na każde konto; **Zostaw wszystko w…** przywraca wszystkie na bieżące. Wpisy na wspólnym koncie widzą jego członkowie, więc sprawdź kartę przed importem.
+
+Proponowane są tylko konta, na których możesz dodawać wpisy; bez podróży, kont inwestycyjnych i innych zaszyfrowanych kont. To, co konto już ma, nie zostanie na nie zaimportowane ponownie. Cofnięcie importu usuwa jego wpisy ze wszystkich kont.
+
 ## Wpisy potwierdzone przez wyciąg
 
 Jeśli dodajesz wydatki ręcznie, podgląd pokazuje, ile z nich potwierdza ten wyciąg. Przy włączonej opcji **Oznacz je i zaimportowane pozycje jako sprawdzone** (domyślnie) import odznacza te wpisy oraz nowe, także wtedy, gdy nie ma nic nowego do dodania. Wpisy gotówkowe nigdy nie są odznaczane. Wyłącz opcję, aby nic nie odznaczać.

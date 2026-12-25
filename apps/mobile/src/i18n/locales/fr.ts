@@ -1497,6 +1497,18 @@ export default {
       showUnchecked: 'Voir les non vérifiées',
       confirmOnly: 'Marquer comme vérifiées ({{count}})',
     },
+    accounts: {
+      splitTitle: 'Où iront les transactions',
+      splitHint: "Suggestion d'après vos transactions précédentes. Touchez le compte d'une ligne pour le changer.",
+      keepAllHere: 'Tout garder dans {{account}}',
+      account: 'Compte',
+      category: 'Catégorie',
+      chooseCategory: 'Choisir une catégorie',
+      applyToAll: 'Appliquer à toutes les lignes de ce bénéficiaire ({{count}})',
+      alreadyIn: 'Déjà dans {{account}}',
+      partial: 'Transactions enregistrées : {{count}}. Le reste non : {{reason}}. Touchez à nouveau Importer pour envoyer le reste.',
+      undoLinked: 'Les transactions de ce relevé dans {{accounts}} seront aussi supprimées.',
+    },
     transfers: {
       title: 'On dirait des virements entre vos comptes',
       hint: 'Ces lignes correspondent à une opération déjà importée dans un autre de vos comptes. Acceptez pour enregistrer chaque paire comme un seul virement au lieu d\'une dépense et d\'un revenu.',

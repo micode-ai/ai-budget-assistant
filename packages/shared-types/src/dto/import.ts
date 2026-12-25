@@ -34,6 +34,31 @@ export interface WiseImportRow {
    * moved to savings). Unticked by default; the user may still import it.
    */
   skipReason?: ImportSkipReason;
+  /** The account that already holds this line or usually gets this payee, when not the current one. */
+  suggestedAccountId?: string;
+  /** The category to use in each of `BankImportPreviewResponse.accounts`, by account id. */
+  categorySuggestions?: Record<string, string>;
+  /** Other accounts that already hold this line, so it must not be imported into them. */
+  duplicateAccountIds?: string[];
+  /** Commit only: the category to save the row with, in the account being committed to. */
+  categoryId?: string;
+}
+
+export interface ImportTargetCategory {
+  id: string;
+  name: string;
+  icon: string | null;
+  color: string | null;
+  type: string;
+  systemKey: string | null;
+  nameCustomized: boolean;
+}
+
+/** An account the user may import into, with the categories its rows can take. */
+export interface ImportTargetAccount {
+  id: string;
+  name: string;
+  categories: ImportTargetCategory[];
 }
 
 export type ImportSkipReason = 'card_bill_payment' | 'savings_movement';
@@ -135,6 +160,8 @@ export interface BankImportPreviewResponse {
   skipped?: number;
   parseErrors?: number;
   rows?: ImportRow[];
+  /** Where rows may go, the current account first. Absent for a viewer and for another app's export. */
+  accounts?: ImportTargetAccount[];
   /** Own-account transfer candidates against already-saved rows; absent when there are none. */
   transferSuggestions?: OwnTransferSuggestion[];
   headers?: string[];
@@ -174,6 +201,8 @@ export interface BankImportPreviewResponse {
 
 export interface BankImportCommitDto {
   rows: ImportRow[];
+  /** Same value in every commit of one statement split between accounts; undo then takes them all. */
+  importGroupId?: string;
   /** Pairs the user accepted. Re-validated server-side; an invalid one imports as a normal row. */
   transferPairs?: OwnTransferPairDto[];
   /** Tick the imported expenses and `confirmedExpenseIds` as checked. Absent = leave unticked. */
@@ -240,6 +269,8 @@ export interface ImportBatchDto {
   rowCount: number;
   status: 'committed' | 'rolled_back';
   canRollback: boolean;
+  /** Other accounts the same statement went to; undoing this batch undoes them too. */
+  linkedAccountNames?: string[];
 }
 
 export interface ImportBatchListResponse {

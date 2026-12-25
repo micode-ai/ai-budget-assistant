@@ -1495,6 +1495,18 @@ export default {
       showUnchecked: 'Ver por verificar',
       confirmOnly: 'Marcar como verificados ({{count}})',
     },
+    accounts: {
+      splitTitle: 'Para onde vão os registos',
+      splitHint: 'Sugestão com base nos seus registos anteriores. Toque na conta de uma linha para a alterar.',
+      keepAllHere: 'Manter tudo em {{account}}',
+      account: 'Conta',
+      category: 'Categoria',
+      chooseCategory: 'Escolher categoria',
+      applyToAll: 'Aplicar a todas as linhas deste beneficiário ({{count}})',
+      alreadyIn: 'Já está em {{account}}',
+      partial: 'Registos guardados: {{count}}. Os restantes não: {{reason}}. Toque novamente em Importar para enviar os restantes.',
+      undoLinked: 'Os registos deste extrato em {{accounts}} também serão eliminados.',
+    },
     transfers: {
       title: 'Parecem transferências entre as suas contas',
       hint: 'Estas linhas correspondem a um movimento já importado noutra das suas contas. Aceite para guardar cada par como uma única transferência em vez de uma despesa e uma receita.',

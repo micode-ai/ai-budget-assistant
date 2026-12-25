@@ -1497,6 +1497,18 @@ export default {
       showUnchecked: 'Ungeprüfte anzeigen',
       confirmOnly: 'Als geprüft markieren ({{count}})',
     },
+    accounts: {
+      splitTitle: 'Wohin die Buchungen gehen',
+      splitHint: 'Vorschlag nach deinen bisherigen Buchungen. Tippe in einer Zeile auf das Konto, um es zu ändern.',
+      keepAllHere: 'Alles in {{account}} lassen',
+      account: 'Konto',
+      category: 'Kategorie',
+      chooseCategory: 'Kategorie wählen',
+      applyToAll: 'Auf alle Zeilen dieses Empfängers anwenden ({{count}})',
+      alreadyIn: 'Schon in {{account}}',
+      partial: 'Gespeicherte Buchungen: {{count}}. Der Rest nicht: {{reason}}. Tippe erneut auf Importieren, um den Rest zu senden.',
+      undoLinked: 'Auch die Buchungen dieses Auszugs in {{accounts}} werden entfernt.',
+    },
     transfers: {
       title: 'Sieht nach Überweisungen zwischen deinen Konten aus',
       hint: 'Diese Zeilen passen zu einer Buchung, die bereits in ein anderes deiner Konten importiert wurde. Bestätige, um jedes Paar als eine Überweisung statt als Ausgabe und Einnahme zu speichern.',

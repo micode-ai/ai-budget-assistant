@@ -1501,6 +1501,18 @@ export default {
       showUnchecked: 'Show unchecked',
       confirmOnly: 'Mark as checked ({{count}})',
     },
+    accounts: {
+      splitTitle: 'Where the entries will go',
+      splitHint: 'Suggested from your earlier records. Tap the account on a row to change it.',
+      keepAllHere: 'Keep everything in {{account}}',
+      account: 'Account',
+      category: 'Category',
+      chooseCategory: 'Choose a category',
+      applyToAll: 'Apply to all rows of this payee ({{count}})',
+      alreadyIn: 'Already in {{account}}',
+      partial: 'Entries saved: {{count}}. The rest were not: {{reason}}. Tap Import again to send the rest.',
+      undoLinked: 'The entries from this statement in {{accounts}} will be removed too.',
+    },
     transfers: {
       title: 'Looks like transfers between your accounts',
       hint: 'These rows match a transaction already imported into another of your accounts. Accept to save each pair as one transfer instead of an expense and an income.',

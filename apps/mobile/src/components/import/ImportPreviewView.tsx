@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import type { ImportRow } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import { useImportPreview } from '@/hooks/useImportPreview';
@@ -15,6 +16,9 @@ import ImportPreviewRow from '@/components/import/ImportPreviewRow';
 import ImportPreviewFooter from '@/components/import/ImportPreviewFooter';
 import ImportCheckedCard from '@/components/import/ImportCheckedCard';
 import ImportCurrencyPickerModal from '@/components/import/ImportCurrencyPickerModal';
+import ImportAccountsCard from '@/components/import/ImportAccountsCard';
+import ImportRowTargetSheet from '@/components/import/ImportRowTargetSheet';
+import { displayCategoryName } from '@/utils/categoryDisplayName';
 import { TransferSuggestionsSection } from '@/components/import/TransferSuggestionsSection';
 
 export default function ImportPreviewView() {
@@ -23,7 +27,26 @@ export default function ImportPreviewView() {
   const styles = useStyles(createStyles);
   const locale = getIntlLocale();
   const p = useImportPreview();
-  const { preview } = p;
+  const { preview, accounts, targets } = p;
+  const [editing, setEditing] = useState<ImportRow | null>(null);
+  const editingTarget = editing ? targets.get(editing.idx) : undefined;
+
+  /** "House · Repairs": the account only when there is a choice, then its category. */
+  const targetLabel = (row: ImportRow) => {
+    const target = targets.get(row.idx);
+    const account = accounts.find((a) => a.id === target?.accountId);
+    if (!target || !account) return undefined;
+    const category = account.categories.find((c) => c.id === target.categoryId);
+    const label = category
+      ? displayCategoryName(category)
+      : row.suggestedCategoryName ?? t('bankImport.accounts.chooseCategory');
+    return accounts.length > 1 ? `${account.name} · ${label}` : label;
+  };
+  /** The other account that already holds the line; undefined when it is the current one. */
+  const recordedIn = (row: ImportRow) => {
+    const id = targets.get(row.idx)?.accountId;
+    return row.alreadyImported || id === accounts[0]?.id ? undefined : accounts.find((a) => a.id === id)?.name;
+  };
 
   if (!preview) {
     return (
@@ -96,6 +119,13 @@ export default function ImportPreviewView() {
 
       <ImportCheckedCard confirmedCount={p.confirmedCount} value={p.markChecked} onChange={p.setMarkChecked} />
 
+      <ImportAccountsCard
+        shares={p.shares}
+        currentAccountId={accounts[0]?.id}
+        currentName={accounts[0]?.name ?? ''}
+        onKeepAllHere={p.keepAllHere}
+      />
+
       {p.suggestions.length > 0 && (
         <Text style={styles.selectionSummary} testID="import-selection-summary">
           {t('bankImport.transfers.previewSummary', { ...p.selectionSummary })}
@@ -113,6 +143,10 @@ export default function ImportPreviewView() {
             locale={locale}
             onToggle={p.toggle}
             onDeselect={p.deselectRow}
+            recorded={p.isRecorded(item)}
+            recordedIn={recordedIn(item)}
+            targetLabel={targetLabel(item)}
+            onEditTarget={setEditing}
           />
         )}
         contentContainerStyle={styles.listContent}
@@ -136,6 +170,21 @@ export default function ImportPreviewView() {
         confirmCount={p.markChecked ? p.confirmedCount : 0}
         onImport={p.handleImport}
       />
+
+      {editing && editingTarget && (
+        <ImportRowTargetSheet
+          key={editing.idx}
+          row={editing}
+          target={editingTarget}
+          accounts={accounts}
+          payeeCount={p.payeeCount(editing)}
+          onSave={(target, wholePayee) => {
+            p.setRowTarget(editing, target, wholePayee);
+            setEditing(null);
+          }}
+          onClose={() => setEditing(null)}
+        />
+      )}
 
       <ImportCurrencyPickerModal
         visible={p.showCurrencyPicker}

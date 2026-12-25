@@ -1,6 +1,24 @@
 import { PrismaService } from '../../database/prisma.service';
 import { createOrReuseKeyed, matchExistingCategory } from '../../common/utils/category-key.util';
 
+/** Exports from other budgeting apps: their category names are the user's own. */
+export const OWN_CATEGORY_SOURCES = new Set(['monefy', 'wallet', 'moneymanager']);
+
+/** Category ids the client chose that this account can really use, with their type. */
+export async function loadChosenCategories(
+  prisma: PrismaService,
+  accountId: string,
+  rows: Array<{ categoryId?: string }>,
+): Promise<Map<string, string>> {
+  const ids = [...new Set(rows.flatMap((r) => (r.categoryId ? [r.categoryId] : [])))];
+  if (ids.length === 0) return new Map();
+  const found = await prisma.category.findMany({
+    where: { id: { in: ids }, isDeleted: false, OR: [{ isSystem: true }, { accountId }] },
+    select: { id: true, type: true },
+  });
+  return new Map(found.map((c) => [c.id, c.type]));
+}
+
 /**
  * Cache key for a resolved category. Includes the type: the same name can
  * legitimately exist as both an expense and an income category, and the unique
