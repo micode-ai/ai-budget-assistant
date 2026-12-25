@@ -155,6 +155,8 @@ Al elegir una categoría al crear un presupuesto, puedes escoger **10 / 20 / 30 
 
 Dos días antes de que acabe el mes (o tu mes financiero), la app envía una lista corta: transacciones sin categoría, posibles duplicados y pagos recurrentes aún sin registrar. Toca una fila para corregirla en la pantalla habitual; los pasos hechos se marcan solos. Si todo está en orden, no se envía nada. Se desactiva en Ajustes → Notificaciones → Lista de fin de mes.
 
+Los posibles duplicados y los pagos recurrentes aparecen en la propia lista. Abre un registro para revisarlo o borrar el que sobra, o toca **No son duplicados** si son compras distintas, por ejemplo un billete para cada miembro de la familia: no volverán a aparecer. Junto a un pago recurrente, **Registrar** añade el pago de este mes; un pago que ya introdujiste a mano o que llegó del banco cuenta como registrado si el nombre coincide.
+
 ## Presupuestos desde tu historial
 
 Cuando tengas al menos dos meses completos de gastos, la pantalla vacía de Presupuestos muestra **Sugerir presupuestos según mi historial**. La app propone un límite mensual por categoría: el gasto mensual típico (mediana) de tus últimos 3 meses completos, redondeado, en tu moneda. Se omiten las categorías raras o puntuales y las que ya tienen un presupuesto mensual. Edita cualquier importe, desmarca filas y toca **Crear presupuestos**.

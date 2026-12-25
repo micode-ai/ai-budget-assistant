@@ -7,7 +7,8 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import { fontFamilies } from '@/theme/typography';
 import { useAccountStore } from '@/stores/accountStore';
-import type { BillsChecklistResponse, BillChecklistItem } from '@budget/shared-types';
+import { recordBill } from '@/features/analytics/recordBill';
+import type { BillsChecklistResponse } from '@budget/shared-types';
 
 interface Props {
   checklist: BillsChecklistResponse;
@@ -33,21 +34,6 @@ export function BillsChecklistCard({ checklist }: Props) {
   const dayFormat = new Intl.DateTimeFormat(getIntlLocale(), { day: 'numeric', month: 'short' });
   const total = checklist.items.length;
   const canEdit = useAccountStore((st) => st.canEdit());
-
-  const record = (item: BillChecklistItem) => {
-    const p = item.recordPrefill;
-    if (!p) return;
-    const params: Record<string, string> = {
-      amount: String(p.amount),
-      currencyCode: p.currencyCode,
-      recurringId: p.recurringId,
-      recurringPeriod: p.recurringPeriod,
-    };
-    if (p.description) params.description = p.description;
-    if (p.merchant) params.merchant = p.merchant;
-    if (p.categoryId) params.categoryId = p.categoryId;
-    router.push({ pathname: '/expense/new', params } as never);
-  };
 
   return (
     <View style={styles.section}>
@@ -90,7 +76,7 @@ export function BillsChecklistCard({ checklist }: Props) {
               {showRecord && (
                 <TouchableOpacity
                   style={styles.recordBtn}
-                  onPress={() => record(item)}
+                  onPress={() => item.recordPrefill && recordBill(item.recordPrefill)}
                   accessibilityRole="button"
                   accessibilityLabel={`${t('analytics.billsRecord')} ${item.label}`}
                   hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}

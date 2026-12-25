@@ -1131,6 +1131,8 @@ Kies je bij het maken van een budget één categorie, dan kun je **10 / 20 / 30%
 
 Twee dagen voor het einde van de maand (of je financiële maand) stuurt de app een korte checklist: transacties zonder categorie, mogelijke dubbelen en terugkerende betalingen die nog niet zijn vastgelegd. Tik op een regel om het op het gebruikelijke scherm te corrigeren; afgeronde punten worden vanzelf afgevinkt. Is alles netjes, dan komt er niets. Uitzetten kan via Instellingen → Meldingen → Checklist einde maand.
 
+Mogelijke dubbelen en terugkerende betalingen staan direct in de checklist. Open een item om het te controleren of het overbodige te verwijderen, of tik op **Geen dubbelen** als het aparte aankopen zijn, bijvoorbeeld een kaartje voor elk gezinslid: ze worden dan niet meer getoond. Naast een terugkerende betaling voegt **Vastleggen** de betaling van deze maand toe; een betaling die je zelf invoerde of die van je bank kwam, telt als vastgelegd als de naam overeenkomt.
+
 ## Budgetten uit je geschiedenis
 
 Heb je minstens twee volledige maanden aan uitgaven, dan toont het lege Budgetscherm **Budgetten voorstellen op basis van mijn geschiedenis**. De app stelt per categorie een maandlimiet voor: de typische (mediaan) maandelijkse uitgaven van je laatste 3 volledige maanden, afgerond, in je weergavevaluta. Zeldzame of eenmalige categorieën en categorieën met een bestaand maandbudget worden overgeslagen. Pas bedragen aan, vink rijen uit en tik op **Budgetten maken**.

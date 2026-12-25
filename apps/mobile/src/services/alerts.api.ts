@@ -6,6 +6,14 @@ export const alertsApi = {
     return httpClient.request<CloseOutChecklist>('/close-out');
   },
 
+  /** These identical records are separate purchases: stop asking about them. */
+  keepCloseOutDuplicates(expenseIds: string[]) {
+    return httpClient.request<void>('/close-out/keep-duplicates', {
+      method: 'POST',
+      body: JSON.stringify({ expenseIds }),
+    });
+  },
+
   listAlerts() {
     return httpClient.request<AnomalyAlertListResponse>('/alerts');
   },

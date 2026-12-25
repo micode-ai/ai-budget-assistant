@@ -8,8 +8,13 @@ import type { CloseOutChecklist, CloseOutStepKey } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { api } from '@/services/api';
 import { ALL_BUDGETS_ROUTE } from '@/features/plan/planRoutes';
+import { DuplicateGroups, MissingRecurring } from '@/components/close-out/CloseOutDetails';
+import { useAuthStore } from '@/stores/authStore';
 
-/** Where each step is fixed. Existing screens only; the checklist adds no fixing UI of its own. */
+/**
+ * Where a step opens when it has nothing to list: always for `uncategorized`, which has its own
+ * screen, and for the others only with an API older than ABA-1037.
+ */
 const STEP_ROUTE: Record<CloseOutStepKey, string> = {
   uncategorized: '/expense/categorize',
   duplicates: '/(tabs)/expenses',
@@ -26,6 +31,7 @@ export default function CloseOutScreen() {
   const [data, setData] = useState<CloseOutChecklist | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
+  const currencyCode = useAuthStore((s) => s.user?.currencyCode || 'USD');
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -45,7 +51,7 @@ export default function CloseOutScreen() {
   useFocusEffect(
     useCallback(() => {
       void load();
-    }, [load]),
+    }, [load])
   );
 
   if (loading && !data) {
@@ -69,43 +75,66 @@ export default function CloseOutScreen() {
 
   const steps = data?.steps ?? [];
 
+  /** The records behind a step, listed under its row; null when the step opens a screen instead. */
+  const details = (key: CloseOutStepKey) => {
+    if (key === 'duplicates' && data?.duplicateGroups?.length) {
+      return <DuplicateGroups groups={data.duplicateGroups} onChanged={load} />;
+    }
+    if (key === 'recurring_missing' && data?.missingRecurring?.length) {
+      return <MissingRecurring bills={data.missingRecurring} currencyCode={currencyCode} />;
+    }
+    return null;
+  };
+
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.column}>
-          <Text style={styles.intro}>{data?.hasWork === false ? t('closeOut.allClear') : t('closeOut.intro')}</Text>
-          {data ? <Text style={styles.muted}>{t('closeOut.daysLeft', { count: data.daysLeft })}</Text> : null}
+          <Text style={styles.intro}>
+            {data?.hasWork === false ? t('closeOut.allClear') : t('closeOut.intro')}
+          </Text>
+          {data ? (
+            <Text style={styles.muted}>{t('closeOut.daysLeft', { count: data.daysLeft })}</Text>
+          ) : null}
 
           <View style={styles.card}>
             {steps.map((step, i) => {
               const done = step.count === 0;
+              const list = details(step.key);
               return (
-                <TouchableOpacity
-                  key={step.key}
-                  style={[styles.row, i > 0 && styles.rowBorder]}
-                  disabled={done}
-                  onPress={() => router.push(STEP_ROUTE[step.key] as any)}
-                  accessibilityRole="button"
-                >
-                  <Ionicons
-                    name={done ? 'checkmark-circle' : 'ellipse-outline'}
-                    size={24}
-                    color={done ? theme.colors.success : theme.colors.textTertiary}
-                  />
-                  <Text style={[styles.label, done && styles.labelDone]}>{t(`closeOut.${step.key}`)}</Text>
-                  {done ? (
-                    <Text style={styles.doneText}>{t('closeOut.done')}</Text>
-                  ) : (
-                    <View style={styles.badge}>
-                      <Text style={styles.badgeText}>{step.count}</Text>
-                    </View>
-                  )}
-                </TouchableOpacity>
+                <View key={step.key} style={i > 0 && styles.rowBorder}>
+                  <TouchableOpacity
+                    style={styles.row}
+                    disabled={done || !!list}
+                    onPress={() => router.push(STEP_ROUTE[step.key] as any)}
+                    accessibilityRole="button"
+                  >
+                    <Ionicons
+                      name={done ? 'checkmark-circle' : 'ellipse-outline'}
+                      size={24}
+                      color={done ? theme.colors.success : theme.colors.textTertiary}
+                    />
+                    <Text style={[styles.label, done && styles.labelDone]}>
+                      {t(`closeOut.${step.key}`)}
+                    </Text>
+                    {done ? (
+                      <Text style={styles.doneText}>{t('closeOut.done')}</Text>
+                    ) : (
+                      <View style={styles.badge}>
+                        <Text style={styles.badgeText}>{step.count}</Text>
+                      </View>
+                    )}
+                  </TouchableOpacity>
+                  {list}
+                </View>
               );
             })}
           </View>
 
-          <TouchableOpacity style={styles.button} onPress={() => router.push(RETROSPECTIVE_ROUTE as any)}>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => router.push(RETROSPECTIVE_ROUTE as any)}
+          >
             <Text style={styles.buttonText}>{t('closeOut.finish')}</Text>
           </TouchableOpacity>
         </View>

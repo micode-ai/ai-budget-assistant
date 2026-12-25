@@ -1,4 +1,4 @@
-import { addOneMonth, closeOutPeriod, countMissingRecurring, ymd } from './close-out.util';
+import { closeOutPeriod, duplicateGroupKey, ymd } from './close-out.util';
 
 describe('close-out util', () => {
   it('daysLeft is 2 two days before a calendar month ends', () => {
@@ -12,18 +12,8 @@ describe('close-out util', () => {
     expect(p.daysLeft).toBe(2);
   });
 
-  it('addOneMonth clamps to a shorter month', () => {
-    expect(ymd(addOneMonth(new Date(2026, 0, 31)))).toBe('2026-02-28');
-  });
-
-  it('counts monthly series due this period with no instance yet', () => {
-    const start = new Date(2026, 10, 1);
-    const end = new Date(2026, 10, 30);
-    const rows = [
-      { recurringId: 'a', date: new Date(2026, 9, 20) }, // due 20 Nov, not logged
-      { recurringId: 'b', date: new Date(2026, 10, 3) }, // already logged
-      { recurringId: 'c', date: new Date(2026, 7, 20) }, // lapsed series, next was Sep
-    ];
-    expect(countMissingRecurring(rows, start, end)).toBe(1);
+  it('a duplicate group is the same whatever the order, and new when a record joins it', () => {
+    expect(duplicateGroupKey(['b', 'a'])).toBe(duplicateGroupKey(['a', 'b']));
+    expect(duplicateGroupKey(['a', 'b', 'c'])).not.toBe(duplicateGroupKey(['a', 'b']));
   });
 });

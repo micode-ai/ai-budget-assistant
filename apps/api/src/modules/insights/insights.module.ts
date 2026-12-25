@@ -65,6 +65,7 @@ import { InflationShieldTrackingModule } from './inflation-shield-tracking.modul
     EurostatClient,
   ],
   exports: [
+    BillsChecklistService,
     InsightsService,
     AiInsightsService,
     StoryService,

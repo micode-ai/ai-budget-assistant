@@ -43,7 +43,7 @@ export class CloseOutCron {
             isActive: true,
             defaultAccountId: { not: null },
           },
-          select: { id: true, defaultAccountId: true },
+          select: { id: true, defaultAccountId: true, currencyCode: true },
           take: BATCH_SIZE,
           orderBy: { id: 'asc' },
           ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
@@ -66,7 +66,7 @@ export class CloseOutCron {
         try {
           const { start, daysLeft } = closeOutPeriod(now, anchors.get(accountId) ?? null);
           if (daysLeft !== CLOSE_OUT_PUSH_DAYS_LEFT) continue;
-          const checklist = await this.closeOut.getChecklist(accountId, now);
+          const checklist = await this.closeOut.getChecklist(accountId, u.currencyCode || 'USD', now);
           if (!checklist.hasWork) continue;
           if (!(await this.ledger.tryRecord(accountId, 'month_end_closeout', closeOutDedupKey(u.id, ymd(start))))) continue;
           this.notifications

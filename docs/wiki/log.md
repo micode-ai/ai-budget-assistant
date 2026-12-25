@@ -603,6 +603,7 @@ Newest last within each section.
 - 2026-12-25 · [ABA-1034](https://github.com/micode-ai/ai-budget-assistant/issues/1077) — a real overpayment is recorded on the loan and shows what it saved; the saving must be computed without a later bank-balance correction, or it reads as zero. Page: bank-loans.
 - 2026-12-25 ABA-1035: the API image build ran out of heap because it compiled every spec; `tsconfig.build.json` leaves them out - `features/production-operations.md`.
 - 2026-12-25 ABA-1036: undo and edit on an instalment plan opened directly were applied but not shown; a null `loadedAccountId` means "list not loaded" - `features/installment-plans.md`.
+- 2026-12-25 ABA-1037: the month-end close-out lists the records behind its counts, identical purchases can be kept, and unpaid bills come from the bills checklist - `features/month-end-close-out.md`.
 
 ## Queries
 

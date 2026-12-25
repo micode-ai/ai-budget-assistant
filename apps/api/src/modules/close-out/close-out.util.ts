@@ -1,3 +1,4 @@
+import { createHash } from 'crypto';
 import { financialMonth } from '../../common/utils/financial-month';
 
 export const CLOSE_OUT_PUSH_DAYS_LEFT = 2;
@@ -14,29 +15,7 @@ export function closeOutPeriod(now: Date, anchorDay: number | null): { start: Da
   return { start, end, daysLeft: Math.round((lastDay.getTime() - today.getTime()) / 86_400_000) };
 }
 
-/** Same calendar day one month later, clamped to the end of a shorter month. */
-export function addOneMonth(d: Date): Date {
-  const y = d.getFullYear();
-  const m = d.getMonth() + 1;
-  const last = new Date(y, m + 1, 0).getDate();
-  return new Date(y, m, Math.min(d.getDate(), last));
-}
-
-export interface RecurringRow {
-  recurringId: string;
-  date: Date;
-}
-
-/**
- * Monthly series that should have an instance in [start, end] but have none yet.
- * `latestByRecurringId` is the latest-dated row per series (the template).
- */
-export function countMissingRecurring(latestByRecurringId: RecurringRow[], start: Date, end: Date): number {
-  let n = 0;
-  for (const r of latestByRecurringId) {
-    if (r.date.getTime() >= start.getTime()) continue; // already has an instance this period
-    const next = addOneMonth(r.date);
-    if (next.getTime() >= start.getTime() && next.getTime() <= end.getTime()) n++;
-  }
-  return n;
+/** Identity of a group of identical records. A record added later makes a new group, so it is asked about again. */
+export function duplicateGroupKey(expenseIds: string[]): string {
+  return `closeout-dup:${createHash('sha256').update([...expenseIds].sort().join(',')).digest('hex').slice(0, 32)}`;
 }

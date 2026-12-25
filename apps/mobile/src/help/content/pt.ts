@@ -1132,6 +1132,8 @@ Ao escolher uma categoria ao criar um orçamento, pode escolher **menos 10 / 20 
 
 Dois dias antes do fim do mês (ou do seu mês financeiro), a app envia uma lista curta: transações sem categoria, possíveis duplicados e pagamentos recorrentes ainda não registados. Toque numa linha para corrigir no ecrã habitual; os passos concluídos são marcados sozinhos. Se estiver tudo em ordem, não é enviado nada. Desative em Definições → Notificações → Lista de fim de mês.
 
+Os possíveis duplicados e os pagamentos recorrentes aparecem na própria lista. Abra um registo para o verificar ou eliminar o que está a mais, ou toque em **Não são duplicados** se forem compras distintas, por exemplo um bilhete para cada membro da família: não voltam a aparecer. Junto a um pagamento recorrente, **Registar** adiciona o pagamento deste mês; um pagamento introduzido à mão ou vindo do banco conta como registado se o nome coincidir.
+
 ## Orçamentos a partir do seu histórico
 
 Quando tiver pelo menos dois meses completos de despesas, o ecrã de Orçamentos vazio mostra **Sugerir orçamentos a partir do meu histórico**. A app propõe um limite mensal por categoria: a despesa mensal típica (mediana) dos seus últimos 3 meses completos, arredondada, na sua moeda. Categorias raras ou pontuais e as que já têm um orçamento mensal são omitidas. Edite os valores, desmarque linhas e toque em **Criar orçamentos**.
