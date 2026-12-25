@@ -5,6 +5,9 @@ jest.mock('@/services/api', () => ({
     getInstallmentPlans: jest.fn(),
     getInstallmentsCommitted: jest.fn(),
     payInstallment: jest.fn(),
+    getInstallmentPlan: jest.fn(),
+    undoInstallmentPayment: jest.fn(),
+    updateInstallmentPlan: jest.fn(),
   },
 }));
 jest.mock('../accountStore', () => ({
@@ -67,5 +70,36 @@ describe('installmentStore (ABA-914)', () => {
     const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     expect(payInstallment.mock.calls[0][2]).toBe(today);
     expect(useInstallmentStore.getState().plans).toEqual([{ id: 'p1', status: 'completed' }]);
+  });
+
+  // The detail screen opened directly (page refresh, reminder push): the list was never loaded.
+  describe('without a loaded list (ABA-1036)', () => {
+    const paid = { id: 'p1', payments: [{ id: 'pay-1', status: 'paid' }] };
+    const pending = { id: 'p1', payments: [{ id: 'pay-1', status: 'pending' }] };
+
+    it('shows the fetched plan, then what undo and edit returned', async () => {
+      (api.getInstallmentPlan as jest.Mock).mockResolvedValue(paid);
+      await useInstallmentStore.getState().fetchPlan('p1');
+      expect(useInstallmentStore.getState().plans).toEqual([paid]);
+
+      (api.undoInstallmentPayment as jest.Mock).mockResolvedValue(pending);
+      await useInstallmentStore.getState().undoPayment('p1', 'pay-1', true);
+      expect(useInstallmentStore.getState().plans).toEqual([pending]);
+
+      const renamed = { ...pending, name: 'New name' };
+      (api.updateInstallmentPlan as jest.Mock).mockResolvedValue(renamed);
+      await useInstallmentStore.getState().updatePlan('p1', {});
+      expect(useInstallmentStore.getState().plans).toEqual([renamed]);
+    });
+
+    it('still drops an undo that lands after the account switched', async () => {
+      let resolve!: (v: unknown) => void;
+      (api.undoInstallmentPayment as jest.Mock).mockReturnValue(new Promise((r) => (resolve = r)));
+      const undo = useInstallmentStore.getState().undoPayment('p1', 'pay-1', true);
+      mockAccount.id = 'acc-2';
+      resolve(pending);
+      await undo;
+      expect(useInstallmentStore.getState().plans).toEqual([]);
+    });
   });
 });

@@ -64,11 +64,21 @@ export const useInstallmentStore = create<InstallmentState>((set, get) => {
     }
   };
 
+  /**
+   * May an answer requested for `accountId` go into `plans`? Not after an account switch. A null
+   * `loadedAccountId` means the list was never loaded (the detail screen opened directly), not that
+   * it belongs to someone else: every switch clears `plans` through `reset`.
+   */
+  const canMerge = (accountId: string | null) => {
+    const { loadedAccountId } = get();
+    return currentAccountId() === accountId && (loadedAccountId === null || loadedAccountId === accountId);
+  };
+
   /** Merges a plan a write returned, unless the account changed while it was in flight. */
   const applyWrite = async (request: () => Promise<InstallmentPlan>) => {
     const accountId = currentAccountId();
     const plan = await request();
-    if (currentAccountId() === accountId && get().loadedAccountId === accountId) {
+    if (canMerge(accountId)) {
       set((s) => ({ plans: upsert(s.plans, plan) }));
       void loadCommitted(accountId);
     }
@@ -108,7 +118,7 @@ export const useInstallmentStore = create<InstallmentState>((set, get) => {
     fetchPlan: async (id) => {
       const accountId = currentAccountId();
       const plan = await api.getInstallmentPlan(id);
-      if (currentAccountId() === accountId && get().loadedAccountId === accountId) {
+      if (canMerge(accountId)) {
         set((s) => ({ plans: upsert(s.plans, plan) }));
       }
       return plan;

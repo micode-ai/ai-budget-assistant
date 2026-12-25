@@ -45,6 +45,8 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 **Fixes**
 
 - Re-sending an offline expense now also updates its time (ABA-1022).
+- Undoing a payment or editing an instalment plan shows at once when the plan was opened from a
+  reminder or a link (ABA-1036).
 - The wallet detail screen has a proper title in its header (ABA-1026).
 
 **Internal**

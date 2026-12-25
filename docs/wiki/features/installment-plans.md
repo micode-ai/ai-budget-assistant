@@ -68,6 +68,7 @@ then forces `hydrateTransactions` so the booked expense shows up locally. A `deb
 - **The plan's `categoryId` is resolved with `resolveExpenseCategoryId`**, because the app sends its local category id; a bare `id` lookup refused most phone picks.
 - **A failed load is never an empty list**: the store's `status: 'error'` shows a retry, `ready` + no plans shows the empty state. A failed reload keeps the list already shown for that account; an answer landing after an account switch is dropped. `accountStore.clearAccountScopedCaches` calls `reset()`.
 - **The Debts screen's `ListHeaderComponent` is an element, not an inline component** — an inline function remounted the header (and the section's hook and open dialog) on every render.
+- **A null `loadedAccountId` in `installmentStore` means the list was never loaded, not another account's list.** The detail screen can be opened directly (refresh, reminder push); dropping an answer there left undo and edit invisible although the server had applied them (ABA-1036).
 
 ## Known gaps
 

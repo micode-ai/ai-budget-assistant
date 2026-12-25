@@ -39,6 +39,7 @@ export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const locale = getIntlLocale();
+  const accountId = useAccountStore((s) => s.currentAccountId);
   const canEdit = useAccountStore((s) => s.canEdit());
   const plan = useInstallmentStore((s) => s.plans.find((p) => p.id === planId) ?? null);
   const fetchPlan = useInstallmentStore((s) => s.fetchPlan);
@@ -56,9 +57,10 @@ export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
     }
   }, [fetchPlan, planId]);
 
+  // Again once the account is known: on a cold start the first answer is dropped as another account's.
   useEffect(() => {
     void load();
-  }, [load]);
+  }, [load, accountId]);
 
   const { next, busy, confirmPay, confirmCancel, confirmUndo } = useInstallmentActions(plan, onCancelled);
 
