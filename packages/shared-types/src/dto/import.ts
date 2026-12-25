@@ -90,7 +90,7 @@ export type ImportPreviewResponse = WiseImportPreviewResponse;
 export interface BankParserDescriptor {
   id: 'mbank' | 'pko' | 'revolut' | 'ing' | 'millennium' | 'pekao' | 'erste' | 'alior' | 'universal' | 'ai' | 'monefy' | 'wallet' | 'moneymanager'
     | 'sparkasse' | 'volksbank' | 'dkb' | 'ing-de' | 'comdirect' | 'commerzbank' | 'n26'
-    | 'privatbank' | 'monobank' | 'nubank' | 'ofx';
+    | 'privatbank' | 'monobank' | 'nubank' | 'ofx' | 'wise';
   displayName: string;
 }
 

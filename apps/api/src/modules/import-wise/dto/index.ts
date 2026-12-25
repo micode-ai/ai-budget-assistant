@@ -1,4 +1,4 @@
-import { IsArray, IsBoolean, IsIn, IsNumber, IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
+import { IsArray, IsBoolean, IsIn, IsNumber, IsObject, IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 import type { WiseImportRowKind, PaymentMethod } from '@budget/shared-types';
 
@@ -63,6 +63,20 @@ export class WiseImportRowDto {
   @IsString()
   @MaxLength(40)
   paymentCard?: string | null;
+
+  // Echoed back from the preview by older apps, which send its rows whole.
+  @IsOptional()
+  @IsString()
+  suggestedAccountId?: string;
+
+  @IsOptional()
+  @IsObject()
+  categorySuggestions?: Record<string, string>;
+
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  duplicateAccountIds?: string[];
 }
 
 export class WiseImportCommitDto {

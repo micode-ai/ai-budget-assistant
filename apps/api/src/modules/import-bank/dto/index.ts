@@ -154,7 +154,8 @@ export class BankImportCommitBodyDto {
   // moneymanager when those parsers were added, so a commit naming one would
   // have been rejected with a 400.
   @IsOptional()
-  @IsIn(PARSERS.map((p) => p.id))
+  // Wise has its own preview but commits here (ABA-1040).
+  @IsIn([...PARSERS.map((p) => p.id), 'wise'])
   bankId?: string;
 
   @IsOptional()

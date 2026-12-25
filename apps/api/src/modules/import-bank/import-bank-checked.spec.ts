@@ -100,4 +100,14 @@ describe('commit ticking', () => {
     expect(importBatches.createBatch).not.toHaveBeenCalled();
     expect(res.batchId).toBeUndefined();
   });
+
+  it('saves a Wise statement as Wise, and its guessed category never creates one (ABA-1040)', async () => {
+    const { service, tx, importBatches } = build();
+    const findFirst = jest.fn().mockResolvedValue({ id: 'travel' });
+    Object.assign(tx, { category: { findFirst } });
+    await service.commit('acc', 'u', { bankId: 'wise', rows: [{ ...row, suggestedCategoryName: 'Travel' }] } as never);
+    expect(importBatches.createBatch.mock.calls[0][1]).toMatchObject({ source: 'wise' });
+    expect(findFirst.mock.calls[0][0].where).toMatchObject({ accountId: 'acc', isDeleted: false, isArchived: false });
+    expect(tx.expense.createMany.mock.calls[0][0].data[0].categoryId).toBe('travel');
+  });
 });

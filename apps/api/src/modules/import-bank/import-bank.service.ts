@@ -324,7 +324,8 @@ export class ImportBankService {
     const createdExpenseIds: string[] = [];
 
     const categoryCache = new Map<string, string | null>();
-    const source = `bank:${dto.bankId ?? 'universal'}`;
+    const isWise = dto.bankId === 'wise';
+    const source = isWise ? 'wise' : `bank:${dto.bankId ?? 'universal'}`;
     const merchantRulesMap = await this.merchantRules.getRulesMap(accountId);
 
     // Pre-filter duplicate externalRefs BEFORE opening the transaction (ABA-313).
@@ -347,9 +348,12 @@ export class ImportBankService {
     const chosenFor = (row: { kind: string; categoryId?: string }) =>
       row.categoryId && chosenCategories.get(row.categoryId) === row.kind ? row.categoryId : null;
     // A row with a chosen category must not create the one its parser guessed.
-    await preloadCategories(
-      this.prisma, accountId, rowsToInsert.filter((r) => !chosenFor(r)), categoryCache, OWN_CATEGORY_SOURCES.has(dto.bankId ?? ''),
-    );
+    // A Wise hint is an English guess: it may pick an existing category, never create one.
+    if (!isWise) {
+      await preloadCategories(
+        this.prisma, accountId, rowsToInsert.filter((r) => !chosenFor(r)), categoryCache, OWN_CATEGORY_SOURCES.has(dto.bankId ?? ''),
+      );
+    }
 
     // Counterpart rows for accepted own-account transfer pairs, loaded outside
     // the transaction like everything else here.

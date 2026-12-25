@@ -153,6 +153,14 @@ export default function ImportPreviewRow({
             )}
           </View>
 
+          {item.kind === 'fx' && item.fxFromCurrency && item.fxToCurrency && (
+            <Text style={styles.rowDate}>
+              {formatCurrency(item.fxFromAmount ?? 0, item.fxFromCurrency)}
+              {' → '}
+              {formatCurrency(item.fxToAmount ?? 0, item.fxToCurrency)}
+            </Text>
+          )}
+
           {/* Possible-merge action row: offered only when a cross-currency match exists. */}
           {hasPossibleMerge && (
             <View style={styles.mergeActionRow}>

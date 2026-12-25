@@ -29,5 +29,6 @@ import { StatementAiService } from './ai/statement-ai.service';
     SignatureService,
     StatementAiService,
   ],
+  exports: [ImportAccountSuggestionService],
 })
 export class ImportBankModule {}

@@ -18,6 +18,23 @@ describe('account suggestion rules', () => {
     expect(payeeKey({ description: '-' })).toBe('');
   });
 
+  it('recognises a shop behind a branch, a city, a legal form or a bank tail', () => {
+    const index = buildHistoryIndex([h('house', 'Castorama'), h('house', 'Centrum Budowlane Delvar S.C.'), h('house', 'Leroy')], 'me');
+    const at = (description: string) => suggestAccount(index, 'expense', payeeKey({ description }));
+    expect(at('CASTORAMA /GDAŃSK DATA TRANSAKCJI: 2026-12-24')).toBe('house');
+    expect(at('Castorama Gdansk')).toBe('house');
+    expect(at('Leroy Merlin 12')).toBe('house');
+    expect(at('CENTRUM BUDOWLANE DELVAR GDANSK')).toBe('house');
+    expect(at('Centrum Medyczne')).toBeNull();
+    expect(at('Castor')).toBeNull();
+    expect(payeeKey({ merchant: 'Świat Książki' })).toBe('swiat ksiazki');
+  });
+
+  it('a short run of one category does not outvote the usual one', () => {
+    const rows = [...Array(7).fill('wine'), ...Array(20).fill('food')].map((categoryId) => h('family', 'Lidl', { categoryId }));
+    expect(suggestCategory(buildHistoryIndex(rows, 'me'), 'family', 'expense', 'lidl')).toBe('food');
+  });
+
   it('suggests an account only when it clearly dominates the latest records', () => {
     const index = (accounts: string[]) => buildHistoryIndex(accounts.map((a) => h(a, 'Castorama')), 'me');
     expect(suggestAccount(index(['house', 'house', 'family']), 'expense', 'castorama')).toBe('house');

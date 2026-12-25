@@ -43,7 +43,7 @@ export async function resolveCategoryId(
   // does, but do NOT create here: a P2002 inside this transaction would abort
   // the whole import.
   const cat = await tx.category.findFirst({
-    where: { accountId, type: kind, name: { equals: suggestedName, mode: 'insensitive' } },
+    where: { accountId, type: kind, isDeleted: false, isArchived: false, name: { equals: suggestedName, mode: 'insensitive' } },
     select: { id: true },
   });
   const id = cat?.id ?? null;

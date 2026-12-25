@@ -13,7 +13,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 import { ViewerBlockGuard } from '../accounts/guards/account-role.guard';
 import type { AuthenticatedRequest } from '../../common/types';
-import type { BankParserDescriptor } from '@budget/shared-types';
+import type { BankParser } from './parsers/parser.interface';
 
 @Controller('import/bank')
 @UseGuards(JwtAuthGuard, AccountContextGuard)
@@ -38,7 +38,7 @@ export class ImportBankController {
       amountFormat?: 'polish' | 'standard';
       dateFormat?: 'auto' | 'DD.MM.YYYY' | 'DD-MM-YYYY' | 'YYYY-MM-DD';
     } = {},
-    @Query('bankId') bankId?: BankParserDescriptor['id'],
+    @Query('bankId') bankId?: BankParser['id'],
     @Query('mappingId') mappingId?: string,
     @Query('encoding') encoding?: 'auto' | 'utf-8' | 'windows-1250',
   ) {

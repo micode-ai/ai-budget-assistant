@@ -5,9 +5,7 @@ import type {
   PortalSessionResponse,
   PlansResponse,
   AdminDashboardResponse,
-  WiseImportPreviewResponse,
-  WiseImportCommitDto,
-  WiseImportCommitResponse,
+  BankImportPreviewResponse,
   SyncChange,
   SyncPushResponse,
   SyncPullResponse,
@@ -98,7 +96,7 @@ export const subscriptionsApi = {
 
   async importWisePreview(
     file: { uri: string; name: string; type: string },
-  ): Promise<WiseImportPreviewResponse> {
+  ): Promise<BankImportPreviewResponse> {
     const form = new FormData();
     await appendFormDataFile(form, 'file', file);
 
@@ -129,13 +127,6 @@ export const subscriptionsApi = {
     }
 
     return response.json();
-  },
-
-  importWiseCommit(payload: WiseImportCommitDto): Promise<WiseImportCommitResponse> {
-    return httpClient.request<WiseImportCommitResponse>('/import/wise/commit', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    });
   },
 
   getProjects(includeArchived?: boolean) {

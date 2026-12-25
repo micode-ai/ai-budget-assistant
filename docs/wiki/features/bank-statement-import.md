@@ -78,7 +78,9 @@ POSITIVE); `ofx.parser.ts` reads OFX 1.x/2.x for any bank, which is why Itaú an
 of their own. Both were written from layouts described by public open-source importers — **no real
 export has been tested**. Shared Portuguese wording is in `brazil-common.ts`. The app lists both first for the `br` UI only.
 
-**Wise is its own module.** Rows classify as expense (Amount < 0), income (> 0) or `fx` — paired
+**Wise has its own parser module** but shares the preview screen and the commit with the banks since
+ABA-1040 (`bankId: 'wise'`, batch source `wise`). `POST /import/wise/commit` stays for older apps. A Wise
+category hint may pick an existing category but never creates one. Rows classify as expense (Amount < 0), income (> 0) or `fx` — paired
 conversion rows sharing reference, date and opposite sign, emitted as a `CurrencyExchange`, not an
 `AccountTransfer`, since Wise FX is in-wallet. `Total fees` folds into the amount.
 
@@ -193,7 +195,7 @@ already checked gets `matchedExpenseId`; commit filters the ids again by account
 (`paymentMethod` null must stay eligible, so it is not a bare `not: 'cash'`). Nothing is ticked without
 `markCleared: true`, so an older client imports unchecked. A currency correction on the preview drops
 the matches. A commit that inserts nothing creates no `ImportBatch`, and `batchId` is absent. Rollback
-does not untick entries that existed before the import. Wise (`import-wise`) does not tick.
+does not untick entries that existed before the import. A Wise preview confirms no existing entries.
 
 **Drop duplicates BEFORE opening the transaction (ABA-313).** Postgres aborts the whole
 transaction on the first unique violation (later statements fail with `25P02`), so the old
@@ -315,7 +317,10 @@ account and a category per row; contract
 - Server: `import-account-suggestion.service.ts` (`attach`, run by the controller after every preview
   path) over the pure `import-account-suggestion.util.ts`. The account comes from the user's OWN last
   five records of the payee (one account needs 60%), the category from that account's merchant rule,
-  else from what its members mostly used. A parser's guess stays the fallback.
+  else the most frequent of its members' last fifty. A parser's guess stays the fallback.
+- `payeeKey` drops mBank's city and date tail and folds accents. A name also matches by its opening words
+  ("castorama gdansk" and "castorama"): one shared word is enough only when it is the whole recorded name, so
+  "Centrum Medyczne" does not follow "Centrum Budowlane".
 - Client: `src/features/import/accountSplit.ts` (rules) and `commitImport.ts` (one commit per account),
   `ImportAccountsCard`, `ImportRowTargetSheet`; shared by phone and desktop.
 
@@ -340,7 +345,7 @@ rejects unknown fields and installed apps send preview rows back whole.
 it and only in accounts they can still write to.
 
 Not offered: trip and investment accounts, other accounts with encryption on (a statement line is saved in
-plain text), and any account for a file from another budgeting app. Wise import has no suggestions yet.
+plain text), and any account for a file from another budgeting app.
 
 ## Statement balance check (ABA-939)
 
@@ -368,4 +373,4 @@ Invariants: the sum uses the RAW parsed rows (before FX pairing and dedup), so d
 (merchant normalization) · ABA-313 (commit dedup crash) · the service split · ABA-637 (chunked
 commit, repeated rows in one file) · ABA-643 (the post-import report) · [ABA-843](https://github.com/micode-ai/ai-budget-assistant/issues/881) (German banks) · [ABA-902](https://github.com/micode-ai/ai-budget-assistant/issues/942) (own-account transfer pairing) · [ABA-932](https://github.com/micode-ai/ai-budget-assistant/issues/972) (PrivatBank, Windows-1251 detection) · [ABA-951](https://github.com/micode-ai/ai-budget-assistant/issues/991) (file uploads from the web build, Sentry AI-BUDGET-V).
 
-[ABA-1039](https://github.com/micode-ai/ai-budget-assistant/issues/1082) (rows split between accounts)
+[ABA-1039](https://github.com/micode-ai/ai-budget-assistant/issues/1082) (rows split between accounts) · [ABA-1040](https://github.com/micode-ai/ai-budget-assistant/issues/1083) (Wise on the shared preview, payee matching)
