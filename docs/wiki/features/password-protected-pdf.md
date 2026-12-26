@@ -25,6 +25,9 @@ A scanned (image) PDF is rendered by `pdftoppm`, which gets the password as `-op
 - The password is never stored, logged, put in a URL or sent to the AI provider. That is why the
   raw-file OCR fallback is refused when a password was needed, and why a `pdftoppm` spawn error is
   rethrown with its message only (the original carries the arguments).
+- On web the dialog is a plain text field masked with `-webkit-text-security`, never `type="password"`:
+  Chrome fills a password field with the saved account password whatever `autoComplete` says, and the
+  e-mail into the search box behind the dialog.
 - A password error refunds the scan charge: `AiUsageGuard` charges before the handler runs.
 - Setting a new `fileAsset` clears `filePassword`. pdf.js rejects a password sent for a file whose
   only protection is an owner password, although that file opens without one.

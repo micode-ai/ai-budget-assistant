@@ -1,11 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { Modal, View, Text, TextInput, Pressable, Platform } from 'react-native';
+import { Modal, View, Text, TextInput, Pressable, Platform, type TextStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { Button } from '@/components/shared/Button';
 import { usePdfPasswordStore } from '@/stores/pdfPasswordStore';
+
+/**
+ * Web masks a plain text field instead of using `type="password"`: Chrome ignores `autoComplete="off"`
+ * on a password field, so it filled in the saved account password (and the e-mail into the search
+ * behind the dialog), and would offer to save the PDF password over it.
+ */
+const WEB_MASK = { WebkitTextSecurity: 'disc' } as unknown as TextStyle;
 
 /** The one "this PDF is locked" dialog for every upload path, on phone and desktop web. */
 export function PdfPasswordHost() {
@@ -42,18 +49,19 @@ export function PdfPasswordHost() {
           ) : null}
           <View style={styles.field}>
             <TextInput
-              style={styles.input}
+              style={[styles.input, Platform.OS === 'web' && !visible && WEB_MASK]}
               value={password}
               onChangeText={setPassword}
               onSubmitEditing={submit}
               placeholder={t('pdfPassword.placeholder')}
               placeholderTextColor={theme.colors.textTertiary}
               accessibilityLabel={t('pdfPassword.placeholder')}
-              secureTextEntry={!visible}
+              secureTextEntry={Platform.OS !== 'web' && !visible}
               maxLength={128}
               autoFocus
               autoCapitalize="none"
               autoCorrect={false}
+              spellCheck={false}
               autoComplete="off"
               textContentType="none"
               returnKeyType="done"
