@@ -8,6 +8,46 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.60.0 - 2026-12-26
+
+**Bank statements and files**
+
+- **Share a statement straight from the bank app** (Android): a CSV, XLSX or OFX file opens the
+  import preview at once (ABA-1054).
+- **Password-protected PDFs**: the app asks for the password of a locked statement, receipt or
+  invoice and does not save it (ABA-1053).
+- **Drag and drop on the desktop web app**: drop a statement, receipt or invoice on the Transactions
+  screen, or a document on an open transaction (ABA-1050).
+- **Attach a shared PDF or photo to a transaction you already have**, expense or income (ABA-1048).
+- **Income documents in the receipt vault**: payslips and invoices have their own list and can be
+  downloaded as a ZIP for the tax year (ABA-1045).
+
+**Accounts and security**
+
+- **Archive an account** you no longer use: it becomes read-only and leaves the pickers, its history
+  stays, and it can be brought back at any time (ABA-1049).
+- **Change the password from Settings**; your other devices are signed out (ABA-1047).
+
+**Instalments and notifications**
+
+- **Pay off the rest of an instalment plan** in one go, as one expense or linked to one already
+  recorded (ABA-1051).
+- **Notification history**: the bell keeps the alerts of the last 60 days, on the web too (ABA-1052).
+
+**Improvements and fixes**
+
+- When a receipt cannot be read, the photo or PDF stays attached while you type the expense in
+  (ABA-1046).
+- The chat confirmation card is in your language, with a readable date (ABA-784).
+- After saving a scanned receipt, the app may offer once to share anonymous prices (ABA-1042).
+
+**Internal**
+
+- Blog: the Erste and Revolut statement articles open with how to download the statement (ABA-1043,
+  ABA-1044).
+
+---
+
 ## 1.59.0 - 2026-12-25
 
 **Loans, debts and insurance**
