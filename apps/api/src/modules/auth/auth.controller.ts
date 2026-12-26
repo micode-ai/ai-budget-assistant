@@ -1,6 +1,6 @@
 import { Controller, Get, Post, Body, HttpCode, HttpStatus, UseGuards, Req } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { RegisterDto, LoginDto, RefreshTokenDto, ForgotPasswordDto, ResetPasswordDto, VerifyEmailDto, ChangeEmailRequestDto, ChangeEmailConfirmDto, GoogleAuthDto, TwoFactorLoginDto, TwoFactorSetupDto, TwoFactorCodeDto } from './dto';
+import { RegisterDto, LoginDto, RefreshTokenDto, ForgotPasswordDto, ResetPasswordDto, VerifyEmailDto, ChangeEmailRequestDto, ChangeEmailConfirmDto, GoogleAuthDto, TwoFactorLoginDto, TwoFactorSetupDto, TwoFactorCodeDto, ChangePasswordDto } from './dto';
 import { TwoFactorService } from './two-factor.service';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 
@@ -104,6 +104,13 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   async changeEmailConfirm(@Req() req: any, @Body() dto: ChangeEmailConfirmDto) {
     return this.authService.changeEmailConfirm(req.user.id, dto);
+  }
+
+  @Post('change-password')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(JwtAuthGuard)
+  async changePassword(@Req() req: any, @Body() dto: ChangePasswordDto) {
+    return this.authService.changePassword(req.user.id, dto);
   }
 
   @Post('logout-all')

@@ -1,5 +1,6 @@
 export * from './auth';
 export * from './two-factor';
+export * from './password';
 export * from './expense';
 export * from './income';
 export * from './budget';

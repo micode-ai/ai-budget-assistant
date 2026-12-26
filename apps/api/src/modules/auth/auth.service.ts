@@ -11,11 +11,13 @@ import { AccountsService } from '../accounts/accounts.service';
 import { TelegramService } from '../telegram/telegram.service';
 import { AdminGateway } from '../admin/admin.gateway';
 import { ReferralsService } from '../referrals/referrals.service';
-import { RegisterDto, LoginDto, ChangeEmailRequestDto, ChangeEmailConfirmDto, GoogleAuthDto } from './dto';
+import { RegisterDto, LoginDto, ChangeEmailRequestDto, ChangeEmailConfirmDto, GoogleAuthDto, ChangePasswordDto } from './dto';
 import { GoogleTokenVerifier } from './google-token-verifier';
 import { CacheService } from '../../common/cache/cache.service';
 import { tokenVersionMatches } from './token-version.util';
 import { TwoFactorService } from './two-factor.service';
+import { passwordChangedEmailCopy } from '../mail/password-changed-email-i18n';
+import { logFireAndForget } from '../../common/utils/fire-and-forget';
 
 
 const AUTH_RATE_WINDOW_MS = 15 * 60 * 1000;
@@ -716,6 +718,50 @@ export class AuthService {
       accessToken: tokens.accessToken,
       refreshToken: tokens.refreshToken,
     };
+  }
+
+  /**
+   * A new password from Settings: ends every other session and returns a fresh pair for this device.
+   * Wrong input answers 400, not 401 — the clients read 401 as an expired session.
+   */
+  async changePassword(userId: string, dto: ChangePasswordDto) {
+    // Fails CLOSED: with a stolen session this route is a password oracle.
+    await this.checkRateLimit('change-password', userId, 5);
+
+    const user = await this.usersService.findById(userId);
+    if (!user || !user.isActive) {
+      throw new UnauthorizedException();
+    }
+    if (!user.passwordHash) {
+      throw new BadRequestException({ message: 'This account has no password', code: 'CHANGE_PASSWORD_NO_PASSWORD' });
+    }
+    if (!(await bcrypt.compare(dto.currentPassword, user.passwordHash))) {
+      throw new BadRequestException({ message: 'Current password is incorrect', code: 'CHANGE_PASSWORD_WRONG' });
+    }
+    if (dto.newPassword === dto.currentPassword) {
+      throw new BadRequestException({
+        message: 'New password must be different from the current one',
+        code: 'CHANGE_PASSWORD_SAME',
+      });
+    }
+    // Last, so a mistyped password never spends a recovery code.
+    if (await this.twoFactor.isEnabled(user.id)) {
+      if (!dto.code) {
+        throw new BadRequestException({ message: 'Two-factor code required', code: 'CHANGE_PASSWORD_CODE_REQUIRED' });
+      }
+      await this.twoFactor.consumeCode(user.id, dto.code);
+    }
+
+    const passwordHash = await bcrypt.hash(dto.newPassword, 12);
+    const updated = await this.usersService.setPasswordAndRevoke(user.id, passwordHash);
+    const tokens = await this.generateTokens(user.id, user.email, updated.tokenVersion);
+
+    const copy = passwordChangedEmailCopy(user.language);
+    void this.mailService
+      .sendAccountNoticeEmail({ to: user.email, ...copy })
+      .catch(logFireAndForget(this.logger, 'AuthService.changePassword.mail'));
+
+    return tokens;
   }
 
   /**

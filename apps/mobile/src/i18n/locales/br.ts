@@ -5688,4 +5688,13 @@ export default {
     tooMany: 'Muitas tentativas. Tente mais tarde.',
     failed: 'Algo deu errado. Verifique a conexão e tente novamente.',
   },
+  changePassword: {
+    title: 'Alterar senha',
+    description: 'Defina uma nova senha sem sair da conta aqui. Os outros aparelhos serão desconectados.',
+    current: 'Senha atual',
+    codePrompt: 'Digite um código do app autenticador ou um código de recuperação.',
+    success: 'Senha alterada. Os outros aparelhos foram desconectados.',
+    wrongCurrent: 'A senha atual está incorreta.',
+    same: 'A nova senha precisa ser diferente da atual.',
+  },
 } as const;

@@ -3,6 +3,8 @@ import type {
   TwoFactorChallengeResponse,
   TwoFactorStatusResponse,
   TwoFactorSetupResponse,
+  ChangePasswordRequest,
+  ChangePasswordResponse,
 } from '@budget/shared-types';
 import { httpClient } from './http-client';
 import { getAcquisition } from './attribution';
@@ -62,6 +64,14 @@ export const authApi = {
     return httpClient.request<{ accessToken: string; refreshToken: string }>('/auth/2fa/disable', {
       method: 'POST',
       body: JSON.stringify({ code }),
+      skipAccountScope: true,
+    });
+  },
+
+  changePassword(dto: ChangePasswordRequest) {
+    return httpClient.request<ChangePasswordResponse>('/auth/change-password', {
+      method: 'POST',
+      body: JSON.stringify(dto),
       skipAccountScope: true,
     });
   },

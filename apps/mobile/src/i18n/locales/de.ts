@@ -5693,4 +5693,13 @@ export default {
     tooMany: 'Zu viele Versuche. Versuche es später.',
     failed: 'Etwas ist schiefgelaufen. Prüfe die Verbindung und versuche es erneut.',
   },
+  changePassword: {
+    title: 'Passwort ändern',
+    description: 'Lege ein neues Passwort fest, ohne dich hier abzumelden. Deine anderen Geräte werden abgemeldet.',
+    current: 'Aktuelles Passwort',
+    codePrompt: 'Gib einen Code aus deiner Authenticator-App oder einen Wiederherstellungscode ein.',
+    success: 'Passwort geändert. Deine anderen Geräte wurden abgemeldet.',
+    wrongCurrent: 'Das aktuelle Passwort ist falsch.',
+    same: 'Das neue Passwort muss sich vom aktuellen unterscheiden.',
+  },
 } as const;

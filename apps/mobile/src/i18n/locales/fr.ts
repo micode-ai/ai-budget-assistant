@@ -5694,4 +5694,13 @@ export default {
     tooMany: 'Trop de tentatives. Réessayez plus tard.',
     failed: 'Une erreur est survenue. Vérifiez la connexion et réessayez.',
   },
+  changePassword: {
+    title: 'Changer le mot de passe',
+    description: 'Définissez un nouveau mot de passe sans vous déconnecter ici. Vos autres appareils seront déconnectés.',
+    current: 'Mot de passe actuel',
+    codePrompt: 'Saisissez un code de votre application d’authentification ou un code de récupération.',
+    success: 'Mot de passe modifié. Vos autres appareils ont été déconnectés.',
+    wrongCurrent: 'Le mot de passe actuel est incorrect.',
+    same: 'Le nouveau mot de passe doit être différent de l’actuel.',
+  },
 } as const;

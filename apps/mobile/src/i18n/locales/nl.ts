@@ -5693,4 +5693,13 @@ export default {
     tooMany: 'Te veel pogingen. Probeer het later.',
     failed: 'Er ging iets mis. Controleer de verbinding en probeer opnieuw.',
   },
+  changePassword: {
+    title: 'Wachtwoord wijzigen',
+    description: 'Stel een nieuw wachtwoord in zonder hier uit te loggen. Je andere apparaten worden uitgelogd.',
+    current: 'Huidig wachtwoord',
+    codePrompt: 'Voer een code uit je authenticator-app of een herstelcode in.',
+    success: 'Wachtwoord gewijzigd. Je andere apparaten zijn uitgelogd.',
+    wrongCurrent: 'Het huidige wachtwoord is onjuist.',
+    same: 'Het nieuwe wachtwoord moet anders zijn dan het huidige.',
+  },
 } as const;

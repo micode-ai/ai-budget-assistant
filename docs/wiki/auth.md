@@ -10,7 +10,7 @@
 The end-to-end authentication system spanning the NestJS API (`modules/auth/`) and the mobile app (`app/(auth)/`). Handles registration, email verification, login, Google sign-in, JWT lifecycle, password reset, email change, and account context injection.
 
 ## Entry points
-- `apps/api/src/modules/auth/auth.controller.ts` — public endpoints: `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/forgot-password`, `POST /auth/reset-password`, `POST /auth/verify-email`, `POST /auth/resend-verification`, `POST /auth/google`; JWT-guarded: `POST /auth/change-email/request`, `POST /auth/change-email/confirm`, `POST /auth/logout-all`
+- `apps/api/src/modules/auth/auth.controller.ts` — public endpoints: `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/forgot-password`, `POST /auth/reset-password`, `POST /auth/verify-email`, `POST /auth/resend-verification`, `POST /auth/google`; JWT-guarded: `POST /auth/change-email/request`, `POST /auth/change-email/confirm`, `POST /auth/change-password`, `POST /auth/logout-all`
 - `apps/api/src/modules/auth/auth.service.ts` — token generation, bcrypt hashing, the 6-digit code flows, `googleLogin`, `buildAuthResponse`
 - `apps/api/src/modules/auth/google-token-verifier.ts` — `GoogleTokenVerifier`, the server-side ID-token check
 - `apps/api/src/modules/auth/guards/jwt-auth.guard.ts` — `JwtAuthGuard` (validates Bearer token)
@@ -19,6 +19,7 @@ The end-to-end authentication system spanning the NestJS API (`modules/auth/`) a
 - `apps/mobile/src/features/auth/useGoogleAuth.ts` — the Google sign-in hook (web and native paths)
 - `apps/mobile/app/oauth.tsx` — the native Google relay landing route
 - `apps/mobile/app/settings/change-email.tsx` — the email-change screen
+- `apps/mobile/src/components/settings/security/ChangePasswordCard.tsx` — Settings → Security, phone and desktop
 - `apps/mobile/src/stores/authStore.ts` — persists tokens, exposes `login()`, `googleLogin()`, `logout()`, `refreshToken()`
 - `apps/mobile/src/services/http-client.ts` — base `HttpClient` used by every `*.api.ts` module; auto-injects `Authorization` header, catches 401 → calls `refreshToken()` → retries. Composed into the `api` singleton in `services/api.ts`.
 
@@ -48,7 +49,11 @@ Migration: `20260621000000_add_google_auth` (`User.googleId String? @unique`, `p
 - **Every JWT carries `tv`, the user's `tokenVersion` ([ABA-809](https://github.com/micode-ai/ai-budget-assistant/issues/847)).** `JwtStrategy`, `refreshToken` and the admin socket reject a token whose `tv` differs from the row (`token-version.util.ts`). A password reset and an e-mail change increment the column, so every earlier session ends; e-mail change returns fresh tokens at the new version. A token without `tv` predates ABA-809 and reads as 0 — the column's default — which is why nobody was signed out by the deploy. Never issue a token without passing `user.tokenVersion` to `generateTokens`.
 - **"Sign out of all other devices" ([ABA-979](https://github.com/micode-ai/ai-budget-assistant/issues/1020)) is one `tokenVersion` increment plus a fresh pair for the caller.** `POST /auth/logout-all` returns tokens signed at the NEW version (`UsersService.bumpTokenVersion` returns the row) — signing at the old version would log out the device that asked. The rate limit (`logout-all`, per user) fails CLOSED. The mobile row lives in `ProfileSettings`, which serves both the phone screen and the desktop pane, and stores the pair with `setTokens`. It does NOT touch OAuth connected-app / MCP tokens (own revoke list) or Telegram/WhatsApp/Slack links; the confirm copy says so. Restore credentials mint a session at the user's current `tokenVersion`, so they cannot resurrect a revoked token. A device list would need a device table that does not exist.
 
+- **Changing the password from Settings (ABA-1047) checks the password before the second factor**, so a mistyped password never spends a recovery code. The hash, the `tokenVersion` bump, restore-credential removal and the clearing of pending reset and e-mail-change codes are one write (`setPasswordAndRevoke`). Its limit fails CLOSED (with a stolen session the route is a password oracle), and wrong input answers 400, because the clients read 401 as an expired session.
+- **A Google-only account has no password to change**, so the card is hidden; "Forgot password" is how such a user sets one.
+
 ## Known gaps
+- The password-change limit is per 15 minutes with no daily cap, a session revocation leaves OAuth/MCP tokens alive, and the reset flow sends no "password changed" e-mail.
 - A stranger can exhaust someone's password-reset quota (keyed by e-mail), and register's 409 and login's Google-only message reveal that an address is registered.
 - The code-flow rate limits (`resetRequestAttempts`, `emailChangeVerifyAttempts`, …) are in-memory `Map`s on `AuthService`, reset on every deploy and not shared between instances — tracked as tech-debt `auth-rate-limit-in-memory-maps`. The fix pattern exists: `CacheService.incrementWindow`.
 - `EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID` is read nowhere — native sign-in uses the web OAuth client through the relay.
@@ -58,4 +63,4 @@ Migration: `20260621000000_add_google_auth` (`User.googleId String? @unique`, `p
 - Guards: all non-public API routes use `JwtAuthGuard` then `AccountContextGuard`
 
 ## History
-ABA-282 (Google sign-in) · ABA-291 (web nonce) · ABA-389 (last-activity stamping moved into `JwtStrategy`) · ABA-464/465 ([restore credentials](features/restore-credentials.md)) · ABA-979 (sign out of all other devices) · ABA-1004 ([two-factor sign-in](features/two-factor-authentication.md)).
+ABA-282 (Google sign-in) · ABA-291 (web nonce) · ABA-389 (last-activity stamping moved into `JwtStrategy`) · ABA-464/465 ([restore credentials](features/restore-credentials.md)) · ABA-979 (sign out of all other devices) · ABA-1004 ([two-factor sign-in](features/two-factor-authentication.md)) · [ABA-1047](https://github.com/micode-ai/ai-budget-assistant/issues/1090) (change the password while signed in).

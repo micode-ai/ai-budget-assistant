@@ -5694,4 +5694,13 @@ export default {
     tooMany: 'Demasiados intentos. Inténtalo más tarde.',
     failed: 'Algo salió mal. Comprueba la conexión e inténtalo de nuevo.',
   },
+  changePassword: {
+    title: 'Cambiar contraseña',
+    description: 'Establece una contraseña nueva sin cerrar la sesión aquí. Se cerrará la sesión en tus otros dispositivos.',
+    current: 'Contraseña actual',
+    codePrompt: 'Introduce un código de tu app de autenticación o un código de recuperación.',
+    success: 'Contraseña cambiada. Se cerró la sesión en tus otros dispositivos.',
+    wrongCurrent: 'La contraseña actual es incorrecta.',
+    same: 'La contraseña nueva debe ser distinta de la actual.',
+  },
 } as const;

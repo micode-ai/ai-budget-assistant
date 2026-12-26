@@ -5688,4 +5688,13 @@ export default {
     tooMany: 'Demasiadas tentativas. Tente mais tarde.',
     failed: 'Algo correu mal. Verifique a ligação e tente novamente.',
   },
+  changePassword: {
+    title: 'Alterar palavra-passe',
+    description: 'Defina uma nova palavra-passe sem terminar a sessão aqui. A sessão será terminada nos outros dispositivos.',
+    current: 'Palavra-passe atual',
+    codePrompt: 'Introduza um código da sua app de autenticação ou um código de recuperação.',
+    success: 'Palavra-passe alterada. A sessão foi terminada nos outros dispositivos.',
+    wrongCurrent: 'A palavra-passe atual está incorreta.',
+    same: 'A nova palavra-passe tem de ser diferente da atual.',
+  },
 } as const;

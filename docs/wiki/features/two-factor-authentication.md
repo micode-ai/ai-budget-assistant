@@ -22,6 +22,7 @@ For an enrolled user `POST /auth/login` returns `twoFactorRequired` and a 5-minu
 - **The challenge is signed with a secret derived from `JWT_SECRET`, not with it**, or it would pass as an access token. It carries `tv`, so a password reset kills it.
 - **Enrolment asks for the password.** A stolen session alone must not be able to lock the owner out.
 - **Enable, disable and recovery-code sign-in bump `tokenVersion`.** Without it on enable, a session opened with a stolen password refreshes forever and never meets the prompt. It must go through `bumpTokenVersion`, which also drops the restore credentials (ABA-1009): one registered before enrolment would sign in without a code.
+- **Changing the password while signed in asks for a code too** (`AuthService.changePassword`, see [auth](../auth.md)).
 - **Code limits fail closed and are cleared by success and by password reset.** The reset clearing stops someone with the old password keeping the owner out for a day.
 - **Authenticated 2FA routes answer 400 for a wrong code, not 401** — the clients treat 401 as an expired session.
 - **The secret is read before an attempt is counted**, so a lost key cannot use up the attempts a recovery code needs.

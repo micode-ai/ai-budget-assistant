@@ -5727,4 +5727,13 @@ export default {
     tooMany: 'Zbyt wiele prób. Spróbuj później.',
     failed: 'Coś poszło nie tak. Sprawdź połączenie i spróbuj ponownie.',
   },
+  changePassword: {
+    title: 'Zmień hasło',
+    description: 'Ustaw nowe hasło bez wylogowywania się tutaj. Pozostałe urządzenia zostaną wylogowane.',
+    current: 'Obecne hasło',
+    codePrompt: 'Podaj kod z aplikacji uwierzytelniającej lub kod odzyskiwania.',
+    success: 'Hasło zmienione. Pozostałe urządzenia wylogowano.',
+    wrongCurrent: 'Obecne hasło jest nieprawidłowe.',
+    same: 'Nowe hasło musi się różnić od obecnego.',
+  },
 } as const;

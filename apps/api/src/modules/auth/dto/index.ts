@@ -151,6 +151,26 @@ export class ResetPasswordDto {
   newPassword: string;
 }
 
+export class ChangePasswordDto {
+  @IsString()
+  @MinLength(1)
+  currentPassword: string;
+
+  // The same strength rules as RegisterDto.
+  @IsString()
+  @MinLength(8)
+  @Matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/, {
+    message: 'Password must contain at least one uppercase letter, one lowercase letter, and one number',
+  })
+  newPassword: string;
+
+  @IsOptional()
+  @IsString()
+  @MinLength(6)
+  @MaxLength(40)
+  code?: string;
+}
+
 export class VerifyEmailDto {
   @IsEmail()
   email: string;

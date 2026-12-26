@@ -127,6 +127,25 @@ export class UsersService {
     });
   }
 
+  /**
+   * A password changed from Settings. One statement with the revocation, and pending reset and
+   * e-mail-change codes go too: they were requested under the old password.
+   */
+  async setPasswordAndRevoke(id: string, passwordHash: string) {
+    return this.prisma.user.update({
+      where: { id },
+      data: {
+        passwordHash,
+        passwordResetCode: null,
+        passwordResetExpiresAt: null,
+        emailChangePending: null,
+        emailChangeCode: null,
+        emailChangeExpiresAt: null,
+        ...REVOKE_SESSIONS,
+      },
+    });
+  }
+
   async updatePasswordReset(id: string, data: {
     passwordResetCode: string | null;
     passwordResetExpiresAt: Date | null;

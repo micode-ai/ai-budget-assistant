@@ -30,6 +30,7 @@ function makeService() {
     updateEmailChange: jest.fn().mockResolvedValue(undefined),
     updateLastSync: jest.fn().mockResolvedValue(undefined),
     bumpTokenVersion: jest.fn(),
+    setPasswordAndRevoke: jest.fn().mockResolvedValue({ tokenVersion: 4 }),
     update: jest.fn(),
     claimUnverifiedForGoogle: jest.fn(),
     create: jest.fn(),
@@ -44,6 +45,7 @@ function makeService() {
   const mailService: any = {
     sendMail: jest.fn().mockResolvedValue(undefined),
     sendVerificationEmail: jest.fn().mockResolvedValue(undefined),
+    sendAccountNoticeEmail: jest.fn().mockResolvedValue(true),
   };
   const jwtService: any = {
     signAsync: jest.fn().mockResolvedValue('jwt-token'),
@@ -774,5 +776,90 @@ describe('AuthService — two-factor sign-in', () => {
     twoFactor.consumeCode.mockRejectedValue(new BadRequestException('bad'));
     await expect(service.disableTwoFactor('u1', '000000')).rejects.toBeInstanceOf(BadRequestException);
     expect(twoFactor.remove).not.toHaveBeenCalled();
+  });
+});
+
+describe('AuthService — changePassword', () => {
+  const user = {
+    id: 'u1',
+    email: 'a@b.pl',
+    language: 'pl',
+    passwordHash: bcrypt.hashSync('Secret123', 4),
+    isActive: true,
+    tokenVersion: 3,
+  };
+  const dto = { currentPassword: 'Secret123', newPassword: 'Another456' };
+
+  function setup(overrides: Record<string, unknown> = {}) {
+    const ctx = makeService();
+    ctx.usersService.findById.mockResolvedValue({ ...user, ...overrides });
+    return ctx;
+  }
+  const codeOf = (promise: Promise<unknown>) => promise.then(() => 'ok', (e) => e.getResponse().code);
+
+  it('stores the new hash, signs at the NEW version and mails in the user language', async () => {
+    const { service, usersService, jwtService, mailService } = setup();
+
+    const res = await service.changePassword('u1', dto);
+
+    const [id, hash] = usersService.setPasswordAndRevoke.mock.calls[0];
+    expect(id).toBe('u1');
+    expect(await bcrypt.compare('Another456', hash)).toBe(true);
+    expect(jwtService.signAsync).toHaveBeenCalledWith({ sub: 'u1', email: 'a@b.pl', tv: 4 }, expect.anything());
+    expect(res).toEqual({ accessToken: 'jwt-token', refreshToken: 'jwt-token' });
+    expect(mailService.sendAccountNoticeEmail).toHaveBeenCalledWith(
+      expect.objectContaining({ to: 'a@b.pl', heading: 'Hasło zostało zmienione' }),
+    );
+  });
+
+  it('still succeeds when the e-mail cannot be sent', async () => {
+    const { service, mailService } = setup();
+    mailService.sendAccountNoticeEmail.mockRejectedValue(new Error('smtp'));
+    await expect(service.changePassword('u1', dto)).resolves.toHaveProperty('accessToken');
+  });
+
+  it('refuses a wrong password, an unchanged one and a passwordless account', async () => {
+    const wrong = setup();
+    expect(await codeOf(wrong.service.changePassword('u1', { ...dto, currentPassword: 'nope' }))).toBe('CHANGE_PASSWORD_WRONG');
+    expect(wrong.usersService.setPasswordAndRevoke).not.toHaveBeenCalled();
+
+    const same = setup();
+    expect(await codeOf(same.service.changePassword('u1', { ...dto, newPassword: 'Secret123' }))).toBe('CHANGE_PASSWORD_SAME');
+
+    const google = setup({ passwordHash: null });
+    expect(await codeOf(google.service.changePassword('u1', dto))).toBe('CHANGE_PASSWORD_NO_PASSWORD');
+  });
+
+  it('asks an enrolled user for a code and spends it only after the password matched', async () => {
+    const { service, twoFactor, usersService } = setup();
+    twoFactor.isEnabled.mockResolvedValue(true);
+
+    expect(await codeOf(service.changePassword('u1', dto))).toBe('CHANGE_PASSWORD_CODE_REQUIRED');
+    await codeOf(service.changePassword('u1', { ...dto, currentPassword: 'nope', code: '123456' }));
+    expect(twoFactor.consumeCode).not.toHaveBeenCalled();
+
+    await service.changePassword('u1', { ...dto, code: '123456' });
+    expect(twoFactor.consumeCode).toHaveBeenCalledWith('u1', '123456');
+    expect(usersService.setPasswordAndRevoke).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not change anything on a wrong code', async () => {
+    const { service, twoFactor, usersService } = setup();
+    twoFactor.isEnabled.mockResolvedValue(true);
+    twoFactor.consumeCode.mockRejectedValue(new BadRequestException({ code: 'TWO_FACTOR_INVALID_CODE' }));
+    expect(await codeOf(service.changePassword('u1', { ...dto, code: '000000' }))).toBe('TWO_FACTOR_INVALID_CODE');
+    expect(usersService.setPasswordAndRevoke).not.toHaveBeenCalled();
+  });
+
+  it('is rate limited and fails CLOSED when Redis is down', async () => {
+    const { service, usersService, cache } = setup();
+    for (let i = 0; i < 5; i++) await service.changePassword('u1', { ...dto, currentPassword: 'nope' }).catch(() => undefined);
+    const limited = await service.changePassword('u1', dto).catch((e) => e);
+    expect((limited as HttpException).getStatus()).toBe(429);
+
+    cache.incrementWindow.mockRejectedValue(new Error('redis down'));
+    const closed = await service.changePassword('u2', dto).catch((e) => e);
+    expect((closed as HttpException).getStatus()).toBe(429);
+    expect(usersService.setPasswordAndRevoke).not.toHaveBeenCalled();
   });
 });

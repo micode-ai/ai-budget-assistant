@@ -17,6 +17,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { SheetDialog } from '@/components/SheetDialog';
 import { UsageStatisticsCard } from './UsageStatisticsCard';
 import { TwoFactorCard } from './TwoFactorCard';
+import { ChangePasswordCard } from './ChangePasswordCard';
 import { fontFamilies } from '@/theme/typography';
 
 /**
@@ -289,6 +290,8 @@ export function SecuritySettings() {
             </>
           )}
         </View>
+
+        <ChangePasswordCard />
 
         <TwoFactorCard />
 

@@ -5700,4 +5700,13 @@ export default {
     tooMany: 'Too many attempts. Try again later.',
     failed: 'Something went wrong. Check your connection and try again.',
   },
+  changePassword: {
+    title: 'Change password',
+    description: 'Set a new password without signing out here. Your other devices will be signed out.',
+    current: 'Current password',
+    codePrompt: 'Enter a code from your authenticator app or a recovery code.',
+    success: 'Password changed. Your other devices were signed out.',
+    wrongCurrent: 'The current password is wrong.',
+    same: 'The new password must differ from the current one.',
+  },
 } as const;
