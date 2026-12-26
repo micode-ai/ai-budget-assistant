@@ -1,7 +1,7 @@
 ---
 id: notification-history-inbox
 title: 'A notification history, so a swiped-away or web-only alert is not lost'
-status: building
+status: shipped
 priority: P2
 created_at: 2026-12-26
 jira_ticket:
