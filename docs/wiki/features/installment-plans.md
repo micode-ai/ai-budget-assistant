@@ -7,12 +7,13 @@
 A purchase paid in instalments (Klarna, PayPo, a store 0% plan), recorded once with its schedule so the
 user sees what is still owed and when each payment lands (ABA-914): the API, plus an **Instalment plans**
 card on the Debts screen with a create form and a plan detail, on phone and desktop web. A plan can be edited
-and a payment undone or reopened. Safe-to-spend
+a payment undone or reopened, and the rest of a plan paid off in one go (ABA-1051). Safe-to-spend
 subtraction and the chat tool are follow-ups.
 
 ## Entry points
 
 - `apps/api/src/modules/installments/installments.service.ts` — create, list, `markPaid`, `update`, `undoPayment`, `findByExpense`, `cancel`, `committedBetween`
+- `POST /installments/:id/payoff`, `GET /installments/:id/payoff-candidates` — early payoff (`payOff`, `payoffCandidates`); UI `InstallmentPayoffForm.tsx`, in place inside the detail
 - `apps/api/src/modules/installments/installment-schedule.util.ts` — `buildSchedule`, `nthDueDate`
 - `apps/api/src/modules/installments/installment-reminder.cron.ts` — daily 09:00 push
 - `GET /installments/committed?from&to` — pending amounts per currency, the hook for safe-to-spend and the forecast
@@ -38,6 +39,11 @@ remainder. A fee or a discount is entered by editing unpaid amounts: the total t
 payment carries `expenseState` (`linked` / `changed` / `deleted`), computed on read: `changed` makes the
 client ask whether to keep or remove the expense, `deleted` shows "Reopen" on the row.
 
+**Early payoff is one expense that many payments point at.** `expenseId` is not unique; spend is summed
+from `Expense` rows, so it counts once. The covered payments share a `payoffId`; `payoffAmount` is the
+money paid, while each `amount` keeps the scheduled figure, so undo has nothing to recompute. The
+expense is booked, or an existing one is linked (`payoffLinked`). Only the whole remainder can be paid off.
+
 **Deleted-expense detection is on read, not a delete hook.** An expense is deleted from many places
 (detail, list, bulk, sync push, bots, merge); the flag covers them all. The immediate question is asked
 only after a single delete in the app, and only online.
@@ -52,6 +58,11 @@ then forces `hydrateTransactions` so the booked expense shows up locally. A `deb
 
 ## Invariants
 
+- **A payoff is undone as a whole**, from any of its payments; reopening some would leave them unpaid while their money is recorded.
+- **A linked expense is never removed** by the payoff's undo, whatever `removeExpense` says: the user recorded it, not the plan.
+- **A payoff booking is compared with `payoffAmount`**, not `amount`, both for `expenseState` and when restoring a folded bank-notification row.
+- **Linking locks the expense row and re-checks inside the transaction**, or two plans could close against one transfer.
+- **The payoff form cannot be confirmed while the candidate lookup is pending**, or an already recorded transfer is booked twice.
 - **Payment amounts sum to `totalAmount` exactly**, in cents (recomputed on edit).
 - **Paid payments are never edited**, and unpaid due dates stay non-decreasing in `seq`, because "Pay next" and `nextDueDate` follow `seq`.
 - **While its expense exists only the latest paid payment can be undone**; a payment whose expense is deleted can be reopened whichever it is. A cancelled plan refuses both.
@@ -72,7 +83,9 @@ then forces `hydrateTransactions` so the booked expense shows up locally. A `deb
 
 ## Known gaps
 
-- No adding or removing payments (a full early payoff), no change of currency or interval, no paying a payment other than the next one.
+- No adding or removing payments, no change of currency or interval, no paying a payment other than the next one.
+- No paying off only some of the remaining payments, and no payoff button on the plans card (it is on the plan detail).
+- Linking offers only an expense of the exact amount, in the plan's currency, within a week of the chosen date.
 - Bulk delete does not ask about reopening; the plan shows the payment as "expense deleted".
 - A booked expense moved to another account reads as `deleted` although the money is still recorded there.
 - The Debts screen itself has no dedicated desktop layout; on desktop only the card switches to a grid and dialogs.
@@ -81,5 +94,6 @@ then forces `hydrateTransactions` so the booked expense shows up locally. A `deb
 
 ## History
 
+- [ABA-1051](https://github.com/micode-ai/ai-budget-assistant/issues/1094) — pay off the rest of a plan with one expense.
 - ABA-914 — plans, schedule, paying and reminders.
 - [ABA-1023](https://github.com/micode-ai/ai-budget-assistant/issues/1066) — edit a plan; undo and reopen payments.

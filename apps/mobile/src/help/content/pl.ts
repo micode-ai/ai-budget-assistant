@@ -3344,6 +3344,8 @@ Otwórz plan, aby zobaczyć cały harmonogram. **Zapłać kolejną ratę** oznac
 
 **Poprawianie pomyłek.** **Cofnij** przy ostatniej opłaconej racie sprawia, że znów jest nieopłacona, i usuwa zapisany dla niej wydatek; jeśli ten wydatek został potem zmieniony, wybierasz, czy go zachować. **Edytuj plan** zmienia nazwę, kategorię oraz terminy i kwoty nieopłaconych rat; suma planu wynika z kwot, a opłacone raty są zablokowane. Gdy usuniesz wydatek zapisany przez ratę, aplikacja zapyta, czy otworzyć ratę ponownie; możesz to też zrobić później w planie.
 
+**Wcześniejsza spłata.** Jeśli pozostałe raty zapłacono jednym przelewem, otwórz plan i wybierz **Spłać resztę**. Kwota jest wstępnie równa temu, co zostało; zmień ją przy rabacie lub opłacie, sprawdź datę i wybierz **Zapisz spłatę**. Powstaje jeden wydatek, wszystkie niezapłacone raty stają się zapłacone, a plan się zamyka, więc przypomnienia ustają. Jeśli wydatek na tę kwotę jest już zapisany (na przykład zaimportowany przelew), zaznacz go i wybierz **Powiąż i zamknij plan**, wtedy nic nie zostanie zapisane podwójnie. **Cofnij** przy ostatniej racie spłaty przywraca wszystkie jako niezapłacone; powiązany wydatek zostaje. Spłacić można tylko całą resztę naraz.
+
 ## Kredyty bankowe i hipoteki
 
 Hipoteka, kredyt samochodowy lub gotówkowy mają własny ekran **Kredyty i hipoteki**: przycisk na ekranie Długi i Pożyczki lub **Wszystkie funkcje**.

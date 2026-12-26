@@ -3795,6 +3795,12 @@ model InstallmentPayment {
   paidAt    DateTime? @map("paid_at")
   /// The booked expense; a plain id, no FK, so deleting the expense never touches the schedule.
   expenseId String?   @map("expense_id")
+  /// Early payoff: the payments one payoff covered share this id and one expense.
+  payoffId     String?  @map("payoff_id")
+  /// Money paid for the whole payoff group; `amount` keeps the scheduled figure.
+  payoffAmount Decimal? @map("payoff_amount") @db.Decimal(12, 2)
+  /// The expense existed before the payoff, so undo never removes it.
+  payoffLinked Boolean  @default(false) @map("payoff_linked")
 
   plan InstallmentPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
 

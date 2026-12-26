@@ -17,6 +17,20 @@ export interface InstallmentPayment {
    * against the bank or imported ('changed'), or is gone ('deleted'). Null otherwise.
    */
   expenseState?: 'linked' | 'changed' | 'deleted' | null;
+  /** Early payoff: payments with the same id were paid together by one expense. */
+  payoffId?: string | null;
+  /** Money paid for the whole payoff group; `amount` keeps the scheduled figure. */
+  payoffAmount?: number | null;
+  /** The payoff linked an expense that already existed; undo leaves it in place. */
+  payoffLinked?: boolean;
+}
+
+/** An expense that could be the payoff of a plan (GET /installments/:id/payoff-candidates). */
+export interface InstallmentPayoffCandidate {
+  id: string;
+  date: string;
+  amount: number;
+  title: string;
 }
 
 /** An instalment / buy-now-pay-later plan (GET /installments). */

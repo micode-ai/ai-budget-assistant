@@ -4,6 +4,7 @@ import { api } from '@/services/api';
 import type {
   CreateInstallmentPlanInput,
   InstallmentCommitted,
+  PayOffInstallmentInput,
   UpdateInstallmentPlanInput,
 } from '@/services/installments.api';
 import { toDateInputValue } from '@/utils/dateInput';
@@ -35,6 +36,8 @@ interface InstallmentState {
   /** Pays the lowest pending payment of the plan, dated today on the device's calendar. */
   payPayment: (planId: string, paymentId: string) => Promise<InstallmentPlan>;
   cancelPlan: (planId: string) => Promise<void>;
+  /** Pays every pending payment with one expense. */
+  payOff: (planId: string, input: PayOffInstallmentInput) => Promise<InstallmentPlan>;
   updatePlan: (planId: string, input: UpdateInstallmentPlanInput) => Promise<InstallmentPlan>;
   /** Returns a paid payment to unpaid, deleting its booked expense when `removeExpense`. */
   undoPayment: (planId: string, paymentId: string, removeExpense: boolean) => Promise<InstallmentPlan>;
@@ -163,6 +166,8 @@ export const useInstallmentStore = create<InstallmentState>((set, get) => {
       }
       void loadCommitted(accountId);
     },
+
+    payOff: (planId, input) => applyWrite(() => api.payOffInstallmentPlan(planId, input)),
 
     updatePlan: (planId, input) => applyWrite(() => api.updateInstallmentPlan(planId, input)),
 

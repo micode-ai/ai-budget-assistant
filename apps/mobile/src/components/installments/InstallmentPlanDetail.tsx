@@ -14,6 +14,7 @@ import { useInstallmentActions } from '@/features/installments/useInstallmentPla
 import {
   formatPlanDate,
   isPaymentOverdue,
+  isPayoffAnchor,
   paidCount,
   paidRatio,
   paymentUndoKind,
@@ -21,6 +22,7 @@ import {
 import { getIntlLocale } from '@/i18n';
 import { toDateInputValue } from '@/utils/dateInput';
 import { InstallmentPlanEditForm } from './InstallmentPlanEditForm';
+import { InstallmentPayoffForm } from './InstallmentPayoffForm';
 
 interface Props {
   planId: string;
@@ -30,8 +32,8 @@ interface Props {
 
 /**
  * One instalment plan: totals, progress, the full schedule, and its writes —
- * "Pay next instalment" (books one expense on the server), undo / reopen on a
- * paid payment, "Edit plan" (in place) and "Cancel plan". Hosted by the phone
+ * "Pay next instalment" (books one expense on the server), "Pay off the rest"
+ * (in place), undo / reopen on a paid payment, "Edit plan" (in place) and "Cancel plan". Hosted by the phone
  * route and the desktop dialog. A viewer sees everything and no button.
  */
 export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
@@ -45,6 +47,7 @@ export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
   const fetchPlan = useInstallmentStore((s) => s.fetchPlan);
   const [loadState, setLoadState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [editing, setEditing] = useState(false);
+  const [payingOff, setPayingOff] = useState(false);
 
   const load = useCallback(async () => {
     setLoadState('loading');
@@ -92,6 +95,10 @@ export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
     return <InstallmentPlanEditForm plan={plan} onDone={() => setEditing(false)} />;
   }
 
+  if (payingOff && canEdit && active && next) {
+    return <InstallmentPayoffForm plan={plan} onDone={() => setPayingOff(false)} />;
+  }
+
   return (
     <ScrollView style={styles.flex} contentContainerStyle={styles.content}>
       <View style={styles.card}>
@@ -136,6 +143,15 @@ export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
                 icon="checkmark-circle-outline"
               />
             ) : null}
+            {active && next ? (
+              <Button
+                label={t('installments.payoff.button')}
+                onPress={() => setPayingOff(true)}
+                variant="ghost"
+                disabled={busy !== null}
+                icon="checkmark-done-outline"
+              />
+            ) : null}
             <Button
               label={t('installments.editPlan')}
               onPress={() => setEditing(true)}
@@ -167,6 +183,7 @@ export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
             today={today}
             divided={i > 0}
             undoKind={canEdit ? paymentUndoKind(plan, p) : null}
+            payoffAmount={isPayoffAnchor(plan, p) ? (p.payoffAmount ?? null) : null}
             busy={busy !== null}
             onUndo={() => confirmUndo(p)}
           />
@@ -195,6 +212,7 @@ function PaymentRow({
   today,
   divided,
   undoKind,
+  payoffAmount,
   busy,
   onUndo,
 }: {
@@ -204,6 +222,8 @@ function PaymentRow({
   today: string;
   divided: boolean;
   undoKind: 'undo' | 'reopen' | null;
+  /** Set on the one row that stands for an early payoff. */
+  payoffAmount: number | null;
   busy: boolean;
   onUndo: () => void;
 }) {
@@ -225,6 +245,11 @@ function PaymentRow({
         <Text style={[styles.meta, overdue && styles.overdue]}>
           {overdue ? t('installments.overdue') : t(`installments.paymentStatus.${payment.status}`)}
         </Text>
+        {payoffAmount !== null ? (
+          <Text style={styles.meta}>
+            {t('installments.payoff.rowNote', { amount: formatCurrency(payoffAmount, currencyCode) })}
+          </Text>
+        ) : null}
         {payment.expenseState === 'deleted' ? (
           <Text style={[styles.meta, styles.overdue]}>{t('installments.expenseDeleted')}</Text>
         ) : null}

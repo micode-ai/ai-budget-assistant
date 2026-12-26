@@ -62,6 +62,34 @@ export class PayInstallmentDto {
   date?: string;
 }
 
+export class PayOffInstallmentDto {
+  /** Money that left the account; ignored when `expenseId` links an existing expense. */
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @Min(0.01)
+  @Max(1_000_000_000)
+  amount: number;
+
+  @IsOptional()
+  @Matches(DATE_ONLY)
+  date?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  expenseId?: string;
+}
+
+export class PayoffCandidatesQueryDto {
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @Min(0.01)
+  @Max(1_000_000_000)
+  amount: number;
+
+  @Matches(DATE_ONLY)
+  date: string;
+}
+
 export class UpdateInstallmentPaymentDto {
   @IsString()
   @MaxLength(64)

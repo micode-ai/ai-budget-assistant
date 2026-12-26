@@ -248,3 +248,104 @@ describe('InstallmentsService edit and undo', () => {
     expect(r.payments.map((p) => p.expenseState)).toEqual(['deleted', 'changed', null]);
   });
 });
+
+describe('InstallmentsService early payoff', () => {
+  const pending = (seq: number) => ({ id: `pay${seq}`, seq, status: 'pending', amount: 100, dueDate: new Date() });
+  const basePlan = {
+    id: 'p1', accountId: 'a1', name: 'Laptop', currencyCode: 'PLN', paymentCount: 3, categoryId: 'c1', status: 'active',
+    payments: [{ ...pending(1), status: 'paid', expenseId: 'old' }, pending(2), pending(3)],
+  };
+
+  function harness(opts: { plan?: object; flipCount?: number; expense?: object | null; used?: object | null } = {}) {
+    const tx = {
+      installmentPayment: {
+        updateMany: jest.fn().mockResolvedValue({ count: opts.flipCount ?? 2 }),
+        findFirst: jest.fn().mockResolvedValue(null),
+      },
+      $queryRaw: jest.fn(),
+      expense: { create: jest.fn() },
+      installmentPlan: { update: jest.fn(), updateMany: jest.fn() },
+    };
+    const prisma = {
+      installmentPlan: { findFirst: jest.fn().mockResolvedValue(opts.plan ?? basePlan) },
+      installmentPayment: { findFirst: jest.fn().mockResolvedValue(opts.used ?? null) },
+      expense: { findFirst: jest.fn().mockResolvedValue(opts.expense ?? null), findMany: jest.fn().mockResolvedValue([]) },
+      $transaction: jest.fn(async (fn: (t: unknown) => unknown) => fn(tx)),
+    };
+    const { cache, hooks } = deps();
+    const expenses = { remove: jest.fn() };
+    const svc = new InstallmentsService(prisma as never, cache as never, hooks as never, expenses as never);
+    jest.spyOn(svc, 'findOne').mockResolvedValue({} as never);
+    return { svc, tx, hooks, expenses, prisma };
+  }
+
+  it('books ONE expense for every pending payment and completes the plan', async () => {
+    const { svc, tx, hooks } = harness();
+    await svc.payOff('a1', 'u1', 'p1', { amount: 195, date: '2026-12-20' });
+    expect(tx.expense.create).toHaveBeenCalledTimes(1);
+    const expense = tx.expense.create.mock.calls[0][0].data;
+    expect(expense).toMatchObject({ amount: 195, merchant: 'Laptop', description: 'Laptop (2-3/3)' });
+    const flip = tx.installmentPayment.updateMany.mock.calls[0][0];
+    expect(flip.where).toMatchObject({ status: 'pending', id: { in: ['pay2', 'pay3'] } });
+    expect(flip.data).toMatchObject({ expenseId: expense.id, payoffAmount: 195, payoffLinked: false });
+    expect(tx.installmentPlan.update).toHaveBeenCalledWith({ where: { id: 'p1' }, data: { status: 'completed' } });
+    expect(hooks.onExpenseCreated).toHaveBeenCalledTimes(1);
+  });
+
+  it('links an existing expense without booking another, at the expense amount', async () => {
+    const { svc, tx, hooks } = harness({ expense: { id: 'srv9', amount: 190, currencyCode: 'PLN' } });
+    await svc.payOff('a1', 'u1', 'p1', { amount: 200, expenseId: 'local9' });
+    expect(tx.expense.create).not.toHaveBeenCalled();
+    expect(hooks.onExpenseCreated).not.toHaveBeenCalled();
+    expect(tx.installmentPayment.updateMany.mock.calls[0][0].data).toMatchObject({
+      expenseId: 'srv9', payoffAmount: 190, payoffLinked: true,
+    });
+  });
+
+  it('refuses a linked expense in another currency or already paying an instalment', async () => {
+    const other = harness({ expense: { id: 'e', amount: 190, currencyCode: 'EUR' } });
+    await expect(other.svc.payOff('a1', 'u1', 'p1', { amount: 1, expenseId: 'e' })).rejects.toBeInstanceOf(BadRequestException);
+    const taken = harness({ expense: { id: 'e', amount: 190, currencyCode: 'PLN' }, used: { id: 'pay1' } });
+    await expect(taken.svc.payOff('a1', 'u1', 'p1', { amount: 1, expenseId: 'e' })).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  it('aborts when another payoff took the expense meanwhile', async () => {
+    const { svc, tx } = harness({ expense: { id: 'e', amount: 190, currencyCode: 'PLN' } });
+    tx.installmentPayment.findFirst.mockResolvedValue({ id: 'other' });
+    await expect(svc.payOff('a1', 'u1', 'p1', { amount: 1, expenseId: 'e' })).rejects.toBeInstanceOf(BadRequestException);
+    expect(tx.$queryRaw).toHaveBeenCalled();
+    expect(tx.installmentPlan.update).not.toHaveBeenCalled();
+  });
+
+  it('aborts when a payment was paid meanwhile', async () => {
+    const { svc, tx } = harness({ flipCount: 1 });
+    await expect(svc.payOff('a1', 'u1', 'p1', { amount: 200 })).rejects.toBeInstanceOf(BadRequestException);
+    expect(tx.expense.create).not.toHaveBeenCalled();
+  });
+
+  const paidOff = (linked: boolean) => ({
+    ...basePlan,
+    status: 'completed',
+    payments: [
+      basePlan.payments[0],
+      ...[2, 3].map((seq) => ({
+        ...pending(seq), status: 'paid', expenseId: 'e1', paidAt: null, payoffId: 'g1', payoffAmount: 195, payoffLinked: linked,
+      })),
+    ],
+  });
+
+  it('undo from any payment of the payoff reopens all of them and removes the booked expense', async () => {
+    const { svc, tx, expenses } = harness({ plan: paidOff(false), expense: { id: 'e1' } });
+    await svc.undoPayment('a1', 'p1', 'pay2', true);
+    expect(expenses.remove).toHaveBeenCalledWith('a1', 'e1');
+    const flip = tx.installmentPayment.updateMany.mock.calls[0][0];
+    expect(flip.where.id).toEqual({ in: ['pay2', 'pay3'] });
+    expect(flip.data).toMatchObject({ status: 'pending', payoffId: null, payoffAmount: null, payoffLinked: false });
+  });
+
+  it('never removes a linked expense', async () => {
+    const { svc, expenses } = harness({ plan: paidOff(true), expense: { id: 'e1' } });
+    await svc.undoPayment('a1', 'p1', 'pay3', true);
+    expect(expenses.remove).not.toHaveBeenCalled();
+  });
+});

@@ -14,11 +14,13 @@ export async function offerReopenInstallment(expenseId: string): Promise<void> {
     if (!payment) return;
     showAlert(
       i18n.t('installments.reopenTitle'),
-      i18n.t('installments.reopenBody', {
-        name: payment.planName,
-        seq: payment.seq,
-        total: payment.paymentCount,
-      }),
+      (payment.payoffCount ?? 1) > 1
+        ? i18n.t('installments.payoff.reopenBody', { name: payment.planName, count: payment.payoffCount })
+        : i18n.t('installments.reopenBody', {
+            name: payment.planName,
+            seq: payment.seq,
+            total: payment.paymentCount,
+          }),
       [
         { text: i18n.t('installments.keepPaid'), style: 'cancel' },
         {

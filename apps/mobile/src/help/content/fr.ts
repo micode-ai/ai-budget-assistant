@@ -3339,6 +3339,8 @@ Ouvrez un plan pour voir tout l’échéancier. **Payer la prochaine échéance*
 
 **Corriger une erreur.** **Annuler** sur la dernière échéance payée la remet impayée et supprime la dépense enregistrée ; si vous avez modifié cette dépense depuis, vous choisissez de la conserver ou non. **Modifier le plan** change le nom, la catégorie ainsi que les dates et montants des échéances impayées ; le total du plan suit les montants et les échéances payées restent verrouillées. Quand vous supprimez une dépense issue d’une échéance, l’application propose de la rouvrir ; c’est aussi possible plus tard depuis le plan.
 
+**Solde anticipé.** Si vous avez payé les échéances restantes en un seul virement, ouvrez le plan et touchez **Solder le reste**. Le montant reprend ce qui reste dû ; modifiez-le en cas de remise ou de frais, vérifiez la date et touchez **Enregistrer le solde**. Une seule dépense est enregistrée, toutes les échéances impayées passent à payées et le plan est clôturé, les rappels s’arrêtent. Si une dépense de ce montant est déjà enregistrée (un virement importé, par exemple), sélectionnez-la et touchez **Lier et clôturer le plan** : rien n’est compté deux fois. **Annuler** sur la dernière échéance du solde les rouvre toutes ; une dépense liée est conservée. Seul le reste complet peut être soldé en une fois.
+
 ## Prêts bancaires et crédits immobiliers
 
 Un crédit immobilier, auto ou à la consommation a son propre écran **Prêts et crédits immobiliers** : via le bouton de l’écran des dettes et prêts ou via **Toutes les fonctionnalités**.

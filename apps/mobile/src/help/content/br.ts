@@ -3370,6 +3370,8 @@ Abra um parcelamento para ver todas as parcelas. **Pagar a próxima parcela** ma
 
 **Corrigir um engano.** **Desfazer** na última parcela paga a deixa em aberto novamente e remove a despesa lançada; se você alterou essa despesa depois, escolhe se quer mantê-la. **Editar plano** muda o nome, a categoria e as datas e valores das parcelas em aberto; o total do plano segue os valores e as parcelas pagas ficam bloqueadas. Ao excluir uma despesa lançada por uma parcela, o app pergunta se deve reabri-la; você também pode fazer isso depois pelo plano.
 
+**Quitação antecipada.** Se você pagou as parcelas restantes em uma única transferência, abra o plano e toque em **Quitar o restante**. O valor começa com o que falta; altere-o se houve desconto ou taxa, confira a data e toque em **Registrar quitação**. Uma única despesa é registrada, todas as parcelas em aberto passam a pagas e o plano é encerrado, então os lembretes param. Se já existe uma despesa desse valor (uma transferência importada, por exemplo), selecione-a e toque em **Vincular e encerrar o plano**, e nada é registrado duas vezes. **Desfazer** na última parcela da quitação reabre todas; a despesa vinculada permanece. Só é possível quitar todo o restante de uma vez.
+
 ## Empréstimos bancários e financiamentos
 
 Um financiamento imobiliário, de carro ou empréstimo pessoal tem uma tela própria, **Empréstimos e financiamentos**: pelo botão na tela de dívidas e empréstimos ou em **Todos os recursos**.

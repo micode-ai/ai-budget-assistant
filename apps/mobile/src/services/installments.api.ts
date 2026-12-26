@@ -1,4 +1,8 @@
-import type { InstallmentPlan, InstallmentIntervalUnit } from '@budget/shared-types';
+import type {
+  InstallmentPlan,
+  InstallmentIntervalUnit,
+  InstallmentPayoffCandidate,
+} from '@budget/shared-types';
 import { httpClient } from './http-client';
 
 /** Body of `POST /installments` (the API's `CreateInstallmentPlanDto`). Dates are `YYYY-MM-DD`. */
@@ -33,6 +37,15 @@ export interface InstallmentExpenseLink {
   planName: string;
   seq: number;
   paymentCount: number;
+  /** How many payments the expense covers: more than 1 for an early payoff. */
+  payoffCount?: number;
+}
+
+/** Body of `POST /installments/:id/payoff`. With `expenseId` the existing expense is linked. */
+export interface PayOffInstallmentInput {
+  amount: number;
+  date?: string;
+  expenseId?: string;
 }
 
 export const installmentsApi = {
@@ -63,6 +76,20 @@ export const installmentsApi = {
     return httpClient.request<InstallmentPlan>(
       `/installments/${encodeURIComponent(planId)}/payments/${encodeURIComponent(paymentId)}/pay`,
       { method: 'POST', body: JSON.stringify(date ? { date } : {}) },
+    );
+  },
+
+  /** Closes the plan with one expense (a new one, or the linked `expenseId`). */
+  payOffInstallmentPlan(planId: string, dto: PayOffInstallmentInput) {
+    return httpClient.request<InstallmentPlan>(`/installments/${encodeURIComponent(planId)}/payoff`, {
+      method: 'POST',
+      body: JSON.stringify(dto),
+    });
+  },
+
+  getInstallmentPayoffCandidates(planId: string, date: string, amount: number) {
+    return httpClient.request<InstallmentPayoffCandidate[]>(
+      `/installments/${encodeURIComponent(planId)}/payoff-candidates?date=${encodeURIComponent(date)}&amount=${amount}`,
     );
   },
 

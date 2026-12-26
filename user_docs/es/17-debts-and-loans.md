@@ -139,6 +139,8 @@ Abre un plan para ver su calendario completo. **Pagar el siguiente plazo** marca
 
 **Corregir un error.** **Deshacer** en la última cuota pagada la deja pendiente y elimina el gasto que registró; si cambiaste ese gasto después, eliges si conservarlo. **Editar plan** cambia el nombre, la categoría y las fechas e importes de las cuotas pendientes; el total del plan sigue a los importes y las cuotas pagadas quedan bloqueadas. Al eliminar un gasto registrado por una cuota, la app pregunta si reabrirla; también puedes hacerlo más tarde desde el plan.
 
+**Liquidación anticipada.** Si pagaste las cuotas restantes en una sola transferencia, abre el plan y toca **Liquidar el resto**. El importe empieza con lo que queda; cámbialo si hubo descuento o comisión, revisa la fecha y toca **Registrar liquidación**. Se registra un solo gasto, todas las cuotas pendientes pasan a pagadas y el plan se cierra, así que los recordatorios terminan. Si ya hay un gasto registrado por ese importe (por ejemplo, una transferencia importada), selecciónalo y toca **Vincular y cerrar el plan**, y nada se registra dos veces. **Deshacer** en la última cuota de la liquidación las reabre todas; un gasto vinculado se conserva. Solo se puede liquidar todo el resto a la vez.
+
 ## Préstamos bancarios e hipotecas
 
 Una hipoteca, un préstamo de coche o personal tiene su propia pantalla, **Préstamos e hipotecas**: desde el botón de la pantalla de deudas y préstamos o desde **Todas las funciones**.

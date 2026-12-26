@@ -3370,6 +3370,8 @@ Abra um plano para ver o calendário completo. **Pagar a próxima prestação** 
 
 **Corrigir um engano.** **Anular** na última prestação paga volta a deixá-la por pagar e remove a despesa registada; se entretanto alterou essa despesa, escolhe se a mantém. **Editar plano** muda o nome, a categoria e as datas e valores das prestações por pagar; o total do plano acompanha os valores e as prestações pagas ficam bloqueadas. Ao eliminar uma despesa registada por uma prestação, a aplicação pergunta se a quer reabrir; também o pode fazer mais tarde no plano.
 
+**Liquidação antecipada.** Se pagou as prestações em falta numa só transferência, abra o plano e toque em **Liquidar o restante**. O valor começa no que falta; altere-o se houve desconto ou comissão, confirme a data e toque em **Registar liquidação**. É registada uma só despesa, todas as prestações por pagar passam a pagas e o plano fecha, pelo que os lembretes terminam. Se já houver uma despesa desse valor (por exemplo, uma transferência importada), selecione-a e toque em **Associar e fechar o plano**, e nada é registado duas vezes. **Anular** na última prestação da liquidação reabre todas; uma despesa associada mantém-se. Só é possível liquidar todo o restante de uma vez.
+
 ## Empréstimos bancários e créditos
 
 Um crédito à habitação, automóvel ou pessoal tem o seu próprio ecrã **Empréstimos e créditos**: pelo botão no ecrã de dívidas e empréstimos ou em **Todas as funcionalidades**.

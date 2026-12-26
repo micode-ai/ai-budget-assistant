@@ -149,15 +149,26 @@ export function buildCreateInput(
   };
 }
 
+/** Whether this row is where a payoff group is shown and undone from: its highest-numbered payment. */
+export function isPayoffAnchor(
+  plan: Pick<InstallmentPlan, 'payments'>,
+  payment: InstallmentPayment,
+): boolean {
+  if (!payment.payoffId) return false;
+  return !plan.payments.some((p) => p.payoffId === payment.payoffId && p.seq > payment.seq);
+}
+
 /**
  * What can be done with a paid payment: 'reopen' when its expense is already deleted, 'undo' for the
- * latest paid one, otherwise nothing. A cancelled plan is closed for both.
+ * latest paid one, otherwise nothing. A cancelled plan is closed for both. A payoff is offered once,
+ * on its last row, and acts on the whole group.
  */
 export function paymentUndoKind(
   plan: Pick<InstallmentPlan, 'status' | 'payments'>,
   payment: InstallmentPayment,
 ): 'undo' | 'reopen' | null {
   if (plan.status === 'cancelled' || payment.status !== 'paid') return null;
+  if (payment.payoffId && !isPayoffAnchor(plan, payment)) return null;
   if (payment.expenseState === 'deleted') return 'reopen';
   const later = plan.payments.some((p) => p.status === 'paid' && p.seq > payment.seq);
   return later ? null : 'undo';

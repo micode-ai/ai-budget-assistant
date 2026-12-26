@@ -3350,6 +3350,8 @@ Open een plan om het hele schema te zien. **Volgende termijn betalen** markeert 
 
 **Een fout herstellen.** **Ongedaan maken** bij de laatst betaalde termijn zet die weer open en verwijdert de geboekte uitgave; is die uitgave sindsdien gewijzigd, dan kies je of je haar houdt. **Plan bewerken** wijzigt de naam, de categorie en de data en bedragen van openstaande termijnen; het plantotaal volgt de bedragen en betaalde termijnen zijn vergrendeld. Verwijder je een uitgave die door een termijn is geboekt, dan vraagt de app of de termijn weer open moet; dat kan later ook vanuit het plan.
 
+**Vervroegd aflossen.** Heb je de resterende termijnen met één overboeking betaald, open dan het plan en tik op **Rest in één keer aflossen**. Het bedrag begint bij wat nog openstaat; pas het aan bij korting of kosten, controleer de datum en tik op **Aflossing vastleggen**. Er wordt één uitgave vastgelegd, alle openstaande termijnen worden betaald en het plan sluit, dus de herinneringen stoppen. Staat er al een uitgave met dat bedrag (bijvoorbeeld een geïmporteerde overboeking), selecteer die en tik op **Koppelen en plan sluiten**, dan wordt niets dubbel geteld. **Ongedaan maken** bij de laatste termijn van de aflossing zet ze allemaal weer open; een gekoppelde uitgave blijft. Alleen de hele rest kan in één keer worden afgelost.
+
 ## Bankleningen en hypotheken
 
 Een hypotheek, autolening of persoonlijke lening heeft een eigen scherm **Leningen en hypotheken**: via de knop op het scherm met schulden en leningen of via **Alle functies**.

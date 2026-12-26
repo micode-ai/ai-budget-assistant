@@ -2,7 +2,13 @@ import { BadRequestException, Injectable, Logger, NotFoundException } from '@nes
 import { randomUUID } from 'crypto';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
-import { CreateInstallmentPlanDto, PayInstallmentDto, UpdateInstallmentPlanDto } from './dto';
+import {
+  CreateInstallmentPlanDto,
+  PayInstallmentDto,
+  PayOffInstallmentDto,
+  PayoffCandidatesQueryDto,
+  UpdateInstallmentPlanDto,
+} from './dto';
 import { ExpensesService } from '../expenses/expenses.service';
 import { expensePayee, DUP_DAY_MS } from '../anomaly/anomaly-helpers.util';
 import { CacheService } from '../../common/cache/cache.service';
@@ -13,6 +19,10 @@ import { ExpenseCreatedHooksService } from '../expenses/expense-created-hooks.se
 import { buildSchedule, formatDateOnly, parseDateOnly } from './installment-schedule.util';
 
 type PlanWithPayments = Prisma.InstallmentPlanGetPayload<{ include: { payments: true } }>;
+
+/** How far from the payoff day an existing expense is still offered for linking. */
+const CANDIDATE_WINDOW_DAYS = 7;
+const MAX_CANDIDATES = 5;
 
 /** What became of the expense a paid payment booked. */
 export type InstallmentExpenseState = 'linked' | 'changed' | 'deleted';
@@ -56,6 +66,9 @@ export class InstallmentsService {
         paidAt: p.paidAt ? p.paidAt.toISOString() : null,
         expenseId: p.expenseId,
         expenseState: p.status === 'paid' && p.expenseId ? (states?.get(p.id) ?? null) : null,
+        payoffId: p.payoffId ?? null,
+        payoffAmount: p.payoffAmount == null ? null : Number(p.payoffAmount),
+        payoffLinked: !!p.payoffLinked,
       })),
     };
   }
@@ -80,9 +93,12 @@ export class InstallmentsService {
     const byId = new Map(rows.map((r) => [r.id, r]));
     for (const { payment, currencyCode } of paid) {
       const e = byId.get(payment.expenseId as string);
+      // A linked expense was never ours, so it cannot have "changed". A payoff booked one expense for
+      // the whole group, so it is compared with the group's money.
       const changed =
         !!e &&
-        (Number(e.amount) !== Number(payment.amount) ||
+        !payment.payoffLinked &&
+        (Number(e.amount) !== Number(payment.payoffAmount ?? payment.amount) ||
           e.currencyCode !== currencyCode ||
           e.isCleared ||
           e.syncVersion > 0 ||
@@ -225,21 +241,181 @@ export class InstallmentsService {
         await tx.installmentPlan.update({ where: { id: planId }, data: { status: 'completed' } });
       }
     });
-    // The booked expense is a new expense like any other: the same post-create path as
-    // ExpensesService.create — chat/user-context caches busted, then the created hooks
-    // (anomaly check, family feed, ...). Both fire-and-forget, after the commit.
+    this.afterExpenseBooked(accountId, userId, {
+      id: expenseId,
+      amount: payment.amount,
+      currencyCode: plan.currencyCode,
+      source: 'manual',
+    });
+    return this.findOne(accountId, planId);
+  }
+
+  /**
+   * A booked expense is a new expense like any other: the same post-create path as
+   * ExpensesService.create — chat/user-context caches busted, then the created hooks (anomaly check,
+   * family feed, ...). Both fire-and-forget, after the commit.
+   */
+  private afterExpenseBooked(
+    accountId: string,
+    userId: string,
+    expense: Parameters<ExpenseCreatedHooksService['onExpenseCreated']>[2],
+  ) {
     invalidateExpenseChatCache(this.cacheService, accountId).catch(
       logFireAndForget(this.logger, 'InstallmentsService.invalidateExpenseChatCache'),
     );
     void this.createdHooks
-      .onExpenseCreated(
-        accountId,
-        userId,
-        { id: expenseId, amount: payment.amount, currencyCode: plan.currencyCode, source: 'manual' },
-        [],
-      )
+      .onExpenseCreated(accountId, userId, expense, [])
       .catch(logFireAndForget(this.logger, 'InstallmentsService.onExpenseCreated'));
+  }
+
+  /** Recorded expenses that could be the single transfer behind a payoff of this size and day. */
+  async payoffCandidates(accountId: string, userId: string, planId: string, query: PayoffCandidatesQueryDto) {
+    const plan = await this.prisma.installmentPlan.findFirst({
+      where: { id: planId, accountId },
+      select: { currencyCode: true },
+    });
+    if (!plan) throw new NotFoundException('Installment plan not found');
+    const taken = await this.prisma.installmentPayment.findMany({
+      where: { accountId, status: 'paid', expenseId: { not: null } },
+      select: { expenseId: true },
+    });
+    const day = parseDateOnly(query.date).getTime();
+    const expenses = await this.prisma.expense.findMany({
+      where: {
+        accountId,
+        id: { notIn: taken.map((t) => t.expenseId as string) },
+        isDeleted: false,
+        isPlanned: false,
+        isDebt: false,
+        isDebtRepayment: false,
+        isSplitReceivable: false,
+        currencyCode: plan.currencyCode,
+        amount: query.amount,
+        date: {
+          gte: new Date(day - CANDIDATE_WINDOW_DAYS * DUP_DAY_MS),
+          lte: new Date(day + CANDIDATE_WINDOW_DAYS * DUP_DAY_MS),
+        },
+        OR: [{ isPrivate: false }, { userId }],
+      },
+      select: { id: true, date: true, amount: true, merchant: true, description: true },
+      orderBy: { date: 'desc' },
+      take: MAX_CANDIDATES,
+    });
+    return expenses.map((e) => ({
+      id: e.id,
+      date: formatDateOnly(e.date),
+      amount: Number(e.amount),
+      title: e.merchant || e.description || '',
+    }));
+  }
+
+  /**
+   * Closes a plan with one payment: every pending payment becomes paid and points at ONE expense,
+   * either booked here or an existing one. Spend is summed from expense rows, so it counts once.
+   */
+  async payOff(accountId: string, userId: string, planId: string, dto: PayOffInstallmentDto) {
+    const plan = await this.prisma.installmentPlan.findFirst({
+      where: { id: planId, accountId },
+      include: { payments: true },
+    });
+    if (!plan) throw new NotFoundException('Installment plan not found');
+    const pending = plan.payments.filter((p) => p.status === 'pending').sort((a, b) => a.seq - b.seq);
+    if (plan.status !== 'active' || pending.length === 0) {
+      throw new BadRequestException('Nothing left to pay off');
+    }
+    const existing = dto.expenseId ? await this.linkableExpense(accountId, userId, dto.expenseId, plan) : null;
+    const expenseId = existing?.id ?? randomUUID();
+    const amount = existing ? existing.amount : dto.amount;
+    const date = dto.date ? parseDateOnly(dto.date) : parseDateOnly(formatDateOnly(new Date()));
+
+    await this.prisma.$transaction(async (tx) => {
+      // CAS: a payment paid or a plan paid off meanwhile aborts the whole payoff.
+      const flipped = await tx.installmentPayment.updateMany({
+        where: { planId, status: 'pending', id: { in: pending.map((p) => p.id) } },
+        data: {
+          status: 'paid',
+          paidAt: new Date(),
+          expenseId,
+          payoffId: randomUUID(),
+          payoffAmount: amount,
+          payoffLinked: !!existing,
+        },
+      });
+      if (flipped.count !== pending.length) throw new BadRequestException('Payment is not pending');
+      if (existing) {
+        // Two payoffs naming the same expense: the row lock queues them, so the second one sees the
+        // first one's payments and aborts.
+        await tx.$queryRaw`SELECT id FROM expenses WHERE id = ${existing.id} AND account_id = ${accountId} FOR UPDATE`;
+        const used = await tx.installmentPayment.findFirst({
+          where: { accountId, expenseId: existing.id, status: 'paid', planId: { not: planId } },
+          select: { id: true },
+        });
+        if (used) throw new BadRequestException('This expense already pays an instalment');
+      } else {
+        // Reopened payments can leave gaps, so a range is written only when there is none.
+        const seqs = pending.map((p) => p.seq);
+        const covered =
+          seqs.length > 1 && seqs[seqs.length - 1] - seqs[0] === seqs.length - 1
+            ? `${seqs[0]}-${seqs[seqs.length - 1]}`
+            : seqs.join(', ');
+        await tx.expense.create({
+          data: {
+            id: expenseId,
+            clientId: randomUUID(),
+            accountId,
+            userId,
+            amount,
+            currencyCode: plan.currencyCode,
+            description: `${plan.name} (${covered}/${plan.paymentCount})`,
+            merchant: plan.name,
+            categoryId: plan.categoryId,
+            date,
+            source: 'manual',
+          },
+        });
+      }
+      await tx.installmentPlan.update({ where: { id: planId }, data: { status: 'completed' } });
+    });
+    if (!existing) {
+      this.afterExpenseBooked(accountId, userId, {
+        id: expenseId,
+        amount,
+        currencyCode: plan.currencyCode,
+        source: 'manual',
+      });
+    }
     return this.findOne(accountId, planId);
+  }
+
+  /** The existing expense a payoff may point at; `rawId` is a server id or the device's `clientId`. */
+  private async linkableExpense(
+    accountId: string,
+    userId: string,
+    rawId: string,
+    plan: PlanWithPayments,
+  ) {
+    const row = await this.prisma.expense.findFirst({
+      where: {
+        accountId,
+        isDeleted: false,
+        isPlanned: false,
+        isDebt: false,
+        isDebtRepayment: false,
+        isSplitReceivable: false,
+        AND: [{ OR: [{ id: rawId }, { clientId: rawId }] }, { OR: [{ isPrivate: false }, { userId }] }],
+      },
+      select: { id: true, amount: true, currencyCode: true },
+    });
+    if (!row) throw new BadRequestException('Expense not found');
+    if (row.currencyCode !== plan.currencyCode) {
+      throw new BadRequestException('The expense is in another currency than the plan');
+    }
+    const used = await this.prisma.installmentPayment.findFirst({
+      where: { accountId, expenseId: row.id, status: 'paid' },
+      select: { id: true },
+    });
+    if (used) throw new BadRequestException('This expense already pays an instalment');
+    return { id: row.id, amount: Number(row.amount) };
   }
 
   /**
@@ -318,7 +494,8 @@ export class InstallmentsService {
   /**
    * Returns a paid payment to unpaid. While its expense exists only the LATEST paid payment can be
    * undone, and `removeExpense` says whether the expense goes too; a payment whose expense is already
-   * deleted can be reopened whichever it is.
+   * deleted can be reopened whichever it is. A payoff is undone as a whole: every payment it covered
+   * reopens, and an expense it only linked is never removed.
    */
   async undoPayment(accountId: string, planId: string, paymentId: string, removeExpense: boolean) {
     const plan = await this.prisma.installmentPlan.findFirst({
@@ -331,6 +508,10 @@ export class InstallmentsService {
     if (plan.status === 'cancelled' || payment.status !== 'paid') {
       throw new BadRequestException('Payment cannot be undone');
     }
+    const group = payment.payoffId
+      ? plan.payments.filter((p) => p.status === 'paid' && p.payoffId === payment.payoffId)
+      : [payment];
+    const lastSeq = Math.max(...group.map((p) => p.seq));
     const expense = payment.expenseId
       ? await this.prisma.expense.findFirst({
           where: { id: payment.expenseId, accountId, isDeleted: false },
@@ -338,13 +519,13 @@ export class InstallmentsService {
         })
       : null;
     if (expense) {
-      if (plan.payments.some((p) => p.status === 'paid' && p.seq > payment.seq)) {
+      if (plan.payments.some((p) => p.status === 'paid' && p.seq > lastSeq && !group.includes(p))) {
         throw new BadRequestException('Only the latest paid payment can be undone');
       }
       // Removal goes through the ordinary delete (privacy check, caches, alerts, split links) and
       // runs BEFORE the flip: if the flip then fails, the payment reads "expense deleted" and can be
       // reopened, whereas the other order would leave an unpaid payment that books twice.
-      if (removeExpense) {
+      if (removeExpense && !payment.payoffLinked) {
         await this.expensesService.remove(accountId, expense.id);
         await this.restoreFoldedNotification(accountId, plan, payment);
       }
@@ -352,14 +533,20 @@ export class InstallmentsService {
     await this.prisma.$transaction(async (tx) => {
       const flipped = await tx.installmentPayment.updateMany({
         where: {
-          id: paymentId,
+          planId,
+          id: { in: group.map((p) => p.id) },
           status: 'paid',
           expenseId: payment.expenseId,
           plan: { status: { not: 'cancelled' } },
         },
-        data: { status: 'pending', paidAt: null, expenseId: null },
+        data: {
+          status: 'pending',
+          paidAt: null,
+          expenseId: null,
+          ...(payment.payoffId ? { payoffId: null, payoffAmount: null, payoffLinked: false } : {}),
+        },
       });
-      if (flipped.count === 0) throw new BadRequestException('Payment cannot be undone');
+      if (flipped.count !== group.length) throw new BadRequestException('Payment cannot be undone');
       await tx.installmentPlan.updateMany({
         where: { id: planId, status: 'completed' },
         data: { status: 'active' },
@@ -389,7 +576,7 @@ export class InstallmentsService {
         accountId,
         isDeleted: true,
         source: 'notification',
-        amount: payment.amount,
+        amount: payment.payoffAmount ?? payment.amount,
         currencyCode: plan.currencyCode,
         date: {
           gte: new Date(booked.date.getTime() - DUP_DAY_MS),
@@ -419,8 +606,19 @@ export class InstallmentsService {
     if (!expense) return { payment: null };
     const row = await this.prisma.installmentPayment.findFirst({
       where: { accountId, expenseId: expense.id, status: 'paid', plan: { status: { not: 'cancelled' } } },
-      select: { id: true, seq: true, plan: { select: { id: true, name: true, paymentCount: true } } },
+      select: {
+        id: true,
+        seq: true,
+        payoffId: true,
+        plan: { select: { id: true, name: true, paymentCount: true } },
+      },
+      orderBy: { seq: 'asc' },
     });
+    const payoffCount = row?.payoffId
+      ? await this.prisma.installmentPayment.count({
+          where: { accountId, payoffId: row.payoffId, status: 'paid' },
+        })
+      : 1;
     return {
       payment: row
         ? {
@@ -429,6 +627,7 @@ export class InstallmentsService {
             planName: row.plan.name,
             seq: row.seq,
             paymentCount: row.plan.paymentCount,
+            payoffCount,
           }
         : null,
     };

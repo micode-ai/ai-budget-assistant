@@ -75,3 +75,24 @@ describe('buildUpdateInput', () => {
     ).toEqual({ ok: false, error: 'datesOrder' });
   });
 });
+
+describe('payoff group undo', () => {
+  const paidOff = () => ({
+    status: 'completed' as const,
+    payments: [
+      payment(1, { status: 'paid', expenseState: 'linked' }),
+      ...[2, 3, 4].map((seq) => payment(seq, { status: 'paid', expenseState: 'linked', payoffId: 'g' })),
+    ],
+  });
+
+  it('is offered once, on the last row of the group, and blocks undoing earlier payments', () => {
+    const p = paidOff();
+    expect(p.payments.map((x) => paymentUndoKind(p, x))).toEqual([null, null, null, 'undo']);
+  });
+
+  it('offers reopen once when the payoff expense is deleted', () => {
+    const p = paidOff();
+    const gone = { ...p, payments: p.payments.map((x) => (x.payoffId ? { ...x, expenseState: 'deleted' as const } : x)) };
+    expect(gone.payments.map((x) => paymentUndoKind(gone, x))).toEqual([null, null, null, 'reopen']);
+  });
+});

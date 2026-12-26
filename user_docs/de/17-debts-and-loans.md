@@ -139,6 +139,8 @@ Beim Erstellen wird nichts gebucht. Jede Zeile zeigt, wie viele Raten bezahlt si
 
 **Fehler korrigieren.** **Rückgängig** bei der zuletzt bezahlten Rate setzt sie wieder auf offen und entfernt die dafür erfasste Ausgabe; wurde die Ausgabe inzwischen geändert, entscheidest du, ob sie bleibt. **Plan bearbeiten** ändert Name, Kategorie sowie Termine und Beträge offener Raten; die Plansumme folgt den Beträgen, bezahlte Raten sind gesperrt. Löschst du eine von einer Rate erfasste Ausgabe, fragt die App, ob die Rate wieder geöffnet werden soll; das geht auch später im Plan.
 
+**Vorzeitig ablösen.** Hast du die restlichen Raten mit einer Überweisung bezahlt, öffne den Plan und tippe auf **Rest auf einmal zahlen**. Der Betrag ist mit dem offenen Rest vorausgefüllt; ändere ihn bei Rabatt oder Gebühr, prüfe das Datum und tippe auf **Ablösung erfassen**. Es wird eine Ausgabe erfasst, alle offenen Raten gelten als bezahlt und der Plan wird geschlossen, die Erinnerungen enden. Ist eine Ausgabe mit diesem Betrag schon erfasst (zum Beispiel eine importierte Überweisung), wähle sie aus und tippe auf **Verknüpfen und Plan schließen**, dann wird nichts doppelt erfasst. **Rückgängig** an der letzten Rate der Ablösung öffnet alle wieder; eine verknüpfte Ausgabe bleibt. Ablösen lässt sich nur der gesamte Rest.
+
 ## Bankkredite und Hypotheken
 
 Baufinanzierung, Auto- oder Ratenkredit haben einen eigenen Bildschirm **Kredite und Hypotheken**: über die Schaltfläche auf dem Bildschirm für Schulden und Darlehen oder über **Alle Funktionen**.

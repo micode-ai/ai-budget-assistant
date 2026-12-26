@@ -17,6 +17,8 @@ import { InstallmentsService } from './installments.service';
 import {
   CreateInstallmentPlanDto,
   PayInstallmentDto,
+  PayOffInstallmentDto,
+  PayoffCandidatesQueryDto,
   UndoInstallmentPaymentDto,
   UpdateInstallmentPlanDto,
 } from './dto';
@@ -71,6 +73,21 @@ export class InstallmentsController {
     @Body() dto: PayInstallmentDto,
   ) {
     return this.service.markPaid(req.accountId, req.user.id, id, paymentId, dto);
+  }
+
+  @Get(':id/payoff-candidates')
+  payoffCandidates(
+    @Req() req: AuthenticatedRequest,
+    @Param('id') id: string,
+    @Query() query: PayoffCandidatesQueryDto,
+  ) {
+    return this.service.payoffCandidates(req.accountId, req.user.id, id, query);
+  }
+
+  @Post(':id/payoff')
+  @UseGuards(new ViewerBlockGuard())
+  payOff(@Req() req: AuthenticatedRequest, @Param('id') id: string, @Body() dto: PayOffInstallmentDto) {
+    return this.service.payOff(req.accountId, req.user.id, id, dto);
   }
 
   @Patch(':id')

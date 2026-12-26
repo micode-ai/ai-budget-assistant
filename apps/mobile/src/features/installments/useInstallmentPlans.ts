@@ -108,7 +108,7 @@ export function useInstallmentActions(plan: InstallmentPlan | null, onCancelled?
         setBusy('undo');
         try {
           await undoPayment(plan.id, payment.id, removeExpense);
-          if (removeExpense && payment.expenseId) {
+          if (removeExpense && !payment.payoffLinked && payment.expenseId) {
             // The server deleted it: drop the local copy too, then pull.
             await useExpenseStore.getState().dropServerDeletedExpense(payment.expenseId);
             void hydrateTransactions({ force: true }).catch((e: unknown) =>
@@ -123,15 +123,33 @@ export function useInstallmentActions(plan: InstallmentPlan | null, onCancelled?
         }
       };
       const cancel = { text: t('common.cancel'), style: 'cancel' as const };
+      // A payoff is one expense for several payments: the wording says all of them reopen.
+      const count = payment.payoffId
+        ? plan.payments.filter((p) => p.payoffId === payment.payoffId).length
+        : 0;
       if (payment.expenseState === 'deleted') {
-        showAlert(t('installments.reopenTitle'), t('installments.reopenDeletedBody'), [
+        const body = count
+          ? t('installments.payoff.deletedBody', { count })
+          : t('installments.reopenDeletedBody');
+        showAlert(t('installments.reopenTitle'), body, [
           cancel,
           { text: t('installments.reopen'), onPress: () => void run(false) },
         ]);
         return;
       }
+      if (count && payment.payoffLinked) {
+        showAlert(t('installments.payoff.undoTitle'), t('installments.payoff.undoLinkedBody', { count }), [
+          cancel,
+          { text: t('installments.undo'), style: 'destructive', onPress: () => void run(false) },
+        ]);
+        return;
+      }
       const changed = payment.expenseState === 'changed';
-      showAlert(t('installments.undoTitle'), t(changed ? 'installments.undoChangedBody' : 'installments.undoBody'), [
+      const title = t(count ? 'installments.payoff.undoTitle' : 'installments.undoTitle');
+      const body = count
+        ? t(changed ? 'installments.payoff.undoChangedBody' : 'installments.payoff.undoBody', { count })
+        : t(changed ? 'installments.undoChangedBody' : 'installments.undoBody');
+      showAlert(title, body, [
         cancel,
         ...(changed ? [{ text: t('installments.keepExpense'), onPress: () => void run(false) }] : []),
         {

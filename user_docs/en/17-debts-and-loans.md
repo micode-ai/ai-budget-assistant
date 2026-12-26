@@ -139,6 +139,8 @@ Open a plan to see its full schedule. **Pay next instalment** marks the next pay
 
 **Fixing a mistake.** **Undo** on the latest paid payment makes it unpaid again and removes the expense it recorded; if you changed that expense since, you choose whether to keep it. **Edit plan** changes the name, the category and the dates and amounts of unpaid payments; the plan total follows the amounts, and paid payments stay locked. When you delete an expense that an instalment recorded, the app asks whether to reopen the payment; you can also reopen it later from the plan.
 
+**Paying off early.** If you paid the remaining instalments in one transfer, open the plan and tap **Pay off the rest**. The amount starts at what is left; change it for a discount or a fee, check the date and tap **Record payoff**. One expense is recorded, all unpaid payments become paid and the plan closes, so its reminders stop. If an expense with that amount is already recorded (an imported transfer, for example), select it and tap **Link and close plan**, and nothing is recorded twice. **Undo** on the last payment of the payoff reopens all of them; a linked expense stays. Only the whole remainder can be paid off at once.
+
 ## Bank Loans and Mortgages
 
 A mortgage, car loan or consumer loan from a bank has its own screen, **Loans and mortgages**, opened from the button on the Debts & Loans screen or from **All features**.
