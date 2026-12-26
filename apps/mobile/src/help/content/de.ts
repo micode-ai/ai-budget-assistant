@@ -837,6 +837,8 @@ Du hast einen Beleg als Screenshot, eine Bestätigung aus der Banking-App oder e
 
 Du kannst **Bilder und PDFs** teilen, bis zu **10 Dateien auf einmal** (PDF bis 10 MB). Mehrere Dateien werden nacheinander zu einzelnen Ausgaben — der Titel zeigt den Fortschritt („Beleg 2 von 5“), **Weiter** führt zur nächsten Datei. Kann eine Datei nicht gelesen werden, wähle **Überspringen** oder **Manuell eingeben**. Beim Schließen fragt die App, bevor wartende Dateien verworfen werden. Jede Datei zählt als ein Belegscan gegen dein KI-Limit; ist es aufgebraucht, bleiben die übrigen Dateien für später.
 
+**An eine vorhandene Buchung anhängen:** Eine Rechnung oder Gehaltsabrechnung, die nach der erfassten Zahlung eintrifft, braucht keinen zweiten Eintrag. Nach dem Teilen fragt die App, was du geteilt hast: Wähle **An eine Buchung anhängen** statt **Kassenbons**, dann die Ausgabe oder Einnahme (Suche nach Geschäft, Beschreibung oder Betrag) und bestätige. Alle geteilten Dateien gehen an diese eine Buchung, die höchstens 3 Dateien zu je 5 MB fasst. Du brauchst eine Verbindung; schlägt das Hochladen fehl, bleiben die Dateien auf dem Bildschirm für einen neuen Versuch. An Einnahmen kannst du nur anhängen, wenn du sie selbst erfasst hast.
+
 **Zahlungstexte:** Markiere eine Bank-SMS, eine E-Mail oder eine Chatnachricht, tippe auf **Teilen** und wähle AI Budget. Die App liest Betrag und Händler und öffnet das Formular für neue Ausgaben vorausgefüllt – prüfen und speichern. Ein Text, der nicht nach Zahlung aussieht (Werbung, abgelehnte Transaktion), wird nie zur Ausgabe. Nur Android.
 
 Teilen funktioniert nur unter Android. Auf dem iPhone und in der Web-App nutze **Beleg scannen**.

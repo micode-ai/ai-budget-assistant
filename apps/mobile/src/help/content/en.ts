@@ -837,6 +837,8 @@ Got a receipt as a screenshot, a banking-app confirmation or an e-receipt PDF? Y
 
 You can share **images and PDFs**, up to **10 files at a time** (a PDF up to 10 MB). Several files become separate expenses, one after another — the title shows your progress ("Receipt 2 of 5") and **Next** takes you to the following file. If a file can't be read, choose **Skip** or **Enter manually**. Closing the screen asks before discarding the files still waiting. Each file counts as one receipt scan against your AI limit; if the limit runs out, the remaining files are left for later.
 
+**Attaching to a transaction you already have:** an invoice or payslip that arrives after the payment is recorded does not need a second entry. After sharing, the app asks what you shared: choose **Attach to a transaction** instead of **Receipts**, then pick the expense or income (search by shop, description or amount) and confirm. All the shared files go to that one transaction, which holds up to 3 files of 5 MB each. You need a connection; if the upload fails, the files stay on the screen so you can try again. You can only attach to incomes you added yourself.
+
 **Payment texts:** select a bank SMS, an e-mail or a chat message, tap **Share** and choose AI Budget. The app reads the amount and merchant and opens the new-expense form pre-filled — check it and save. A text that doesn't look like a payment (an ad, a declined transaction) is never turned into an expense. Android only.
 
 Sharing works on Android only. On iPhone and in the web app, use **Scan Receipt** instead.

@@ -55,18 +55,36 @@ receipt. It covers the share queue, in-app camera / gallery / PDF and the deskto
 opens the create form with it: `manualAttachment.ts` (one in-memory slot, the route carries only
 `attachmentId`), `keepAttachment.ts`, `encodeAttachment.ts`, `components/expenses/create/AttachedReceiptPreview.tsx`.
 The save goes through the ordinary `addExpense`, so the row shows up in the [receipt vault](receipt-vault.md).
-## Receipts or promo leaflet
+## Receipts, attach or promo leaflet
 
 A share of images or a PDF no longer goes straight to the receipt screen: `useShareIntake` first asks
-**Receipts / Promo leaflet** (`shareIntake.chooseLeaflet`). A viewer cannot create expenses, so a viewer
-reaches the chooser with only **Promo leaflet** (reading a leaflet is allowed for viewers). Choosing
+**Receipts / Attach to a transaction / Promo leaflet**. A viewer cannot create or change anything, so a
+viewer reaches the chooser with only **Promo leaflet** (reading a leaflet is allowed for viewers). Choosing
 Receipts continues exactly as above. Choosing Promo leaflet hands the files to `/leaflets` through
 `shareIntakeStore.takeFiles`, which empties the store; the leaflet flow then owns the cache copies and
 deletes them once read or on cancel/failure (the images are never kept — see
 [gazetka-match](gazetka-match.md)). Cancelling the chooser also deletes the copies. The text-share path
 is unchanged.
 
+## Attach to a transaction
+
+For a file that belongs to a payment already recorded. `shareIntakeStore.handOffToAttach` →
+`app/attach/index.tsx` → `components/attach/AttachSharedFileScreen`, state in `hooks/useAttachSharedFile.ts`,
+pure list and search in `features/share-intake/attachTargets.ts`. It lists the account's expenses and the
+viewer's own incomes, and uploads through the [expense](expense-documents.md) /
+[income](income-documents.md) document endpoints, so their type, size and count caps apply. No model
+reads the file, so the user finds the row by search. All files of one share go to one transaction.
+
 ## Invariants
+
+- **The chooser is `showInAppDialog`, not an alert** — an Android alert keeps three buttons and silently
+  drops the fourth. It closes only by a button, since a stray tap would discard the files.
+- **The attach screen deletes a cache copy only after its upload succeeded, or on leaving.** Documents
+  have no offline queue, so a failed upload must leave the files there for a retry. A viewer account on
+  that screen keeps the account switcher for the same reason.
+- **A file over the document cap (5 MB; share intake takes PDFs up to 10) is skipped, not a stop** — it
+  would otherwise block the files behind it for every transaction.
+- **It loads through `hydrateTransactions`**, never both stores in parallel (one SQLite connection).
 
 - **The route never carries a file URI** — a deep link could otherwise name a file to upload.
 - **A file from the share cache is copied before the queue advances** (`keepAttachment`): the cache is
@@ -112,6 +130,7 @@ is unchanged.
   expenses stay). `purgeStale(24h)` on launch removes leftover copies.
 
 ## Known gaps
+- Attach: no Telegram path, no ranking by the invoice's amount or date, no offline queue, no device check yet.
 - A draft resumed on web does not get the file back; it says the file is gone.
 - Income receipt and group expense scans have no "Enter manually" hand-off.
 - The failed-scan hand-off has no device verification yet.
@@ -123,6 +142,7 @@ is unchanged.
   `docs/superpowers/plans/2026-09-26-share-to-capture.md`, Task 8).
 
 ## History
+[ABA-1048](https://github.com/micode-ai/ai-budget-assistant/issues/1091) — attach a shared file to an existing expense or income (idea `attach-shared-file-to-existing-transaction`).
 [ABA-1046](https://github.com/micode-ai/ai-budget-assistant/issues/1089) — a failed scan keeps its file into the manual form.
 [ABA-719](https://github.com/micode-ai/ai-budget-assistant/issues/756) — shared text → prefilled create form.
 [ABA-607](https://github.com/micode-ai/ai-budget-assistant/issues/631) — share-to-capture (2026-09-26); spec `docs/superpowers/specs/2026-09-26-share-to-capture-design.md`.

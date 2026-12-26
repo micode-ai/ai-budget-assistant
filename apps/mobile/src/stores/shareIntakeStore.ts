@@ -19,6 +19,8 @@ interface ShareIntakeState {
    * take them on mount. Expo Router params cannot carry file objects, so they ride here.
    */
   leafletFiles: SharedFile[];
+  /** The same hand-off for the "attach to a transaction" screen. */
+  attachFiles: SharedFile[];
   add: (files: SharedFile[], nativeDropped: number) => void;
   addTexts: (texts: string[]) => void;
   /** Returns and clears the waiting texts. */
@@ -34,6 +36,10 @@ interface ShareIntakeState {
   handOffToLeaflets: () => number;
   /** Returns and clears `leafletFiles` — the leaflet screen now owns those cache copies. */
   takeFiles: () => SharedFile[];
+  /** `handOffToLeaflets` for the attach screen. */
+  handOffToAttach: () => number;
+  /** Returns and clears `attachFiles` — the attach screen now owns those cache copies. */
+  takeAttachFiles: () => SharedFile[];
   consumeNavigation: () => void;
   clearDropped: () => void;
   setScreenOpen: (open: boolean) => void;
@@ -52,6 +58,7 @@ export const useShareIntakeStore = create<ShareIntakeState>((set, get) => ({
   pendingNavigation: false,
   screenOpen: false,
   leafletFiles: [],
+  attachFiles: [],
   addTexts: (texts) => { if (texts.length) set((s) => ({ texts: [...s.texts, ...texts] })); },
   takeTexts: () => {
     const t = get().texts;
@@ -88,13 +95,23 @@ export const useShareIntakeStore = create<ShareIntakeState>((set, get) => ({
     set({ leafletFiles: [] });
     return files;
   },
+  handOffToAttach: () => {
+    const left = remaining(get().queue);
+    set((s) => ({ queue: EMPTY_QUEUE, attachFiles: [...s.attachFiles, ...left] }));
+    return left.length;
+  },
+  takeAttachFiles: () => {
+    const files = get().attachFiles;
+    set({ attachFiles: [] });
+    return files;
+  },
   consumeNavigation: () => set({ pendingNavigation: false }),
   clearDropped: () => set({ lastDropped: 0 }),
   setScreenOpen: (screenOpen) => set({ screenOpen }),
   reset: () => {
     // A hand-off the leaflet screen never took (signed out first) would otherwise sit in the
     // cache until the 24 h purge — leaflet images are never kept past processing.
-    get().leafletFiles.forEach((f) => void deleteSharedFile(f.uri));
-    set({ queue: EMPTY_QUEUE, lastDropped: 0, texts: [], pendingNavigation: false, screenOpen: false, leafletFiles: [] });
+    [...get().leafletFiles, ...get().attachFiles].forEach((f) => void deleteSharedFile(f.uri));
+    set({ queue: EMPTY_QUEUE, lastDropped: 0, texts: [], pendingNavigation: false, screenOpen: false, leafletFiles: [], attachFiles: [] });
   },
 }));

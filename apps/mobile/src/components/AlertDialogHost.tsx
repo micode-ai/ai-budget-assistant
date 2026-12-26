@@ -14,9 +14,9 @@ import { useAlertDialogStore } from '@/stores/alertDialogStore';
  * browser's own chrome, so it ignores the app's theme and its 13 accents
  * entirely.
  *
- * Mounted once, next to `UpgradeGate` in `app/_layout.tsx`. Native renders
- * nothing: `Alert.alert` is the right dialog there, and `showAlert` still
- * delegates to it.
+ * Mounted once, next to `UpgradeGate` in `app/_layout.tsx`. On native it renders
+ * only a `showInAppDialog` request: `Alert.alert` is the right dialog there, and
+ * `showAlert` still delegates to it.
  */
 export function AlertDialogHost() {
   const theme = useTheme();
@@ -25,13 +25,17 @@ export function AlertDialogHost() {
   const pending = useAlertDialogStore((s) => s.pending);
   const dismiss = useAlertDialogStore((s) => s.dismiss);
 
-  if (Platform.OS !== 'web' || !pending) return null;
+  if (!pending || (Platform.OS !== 'web' && !pending.inApp)) return null;
 
-  const { title, message, buttons } = pending;
+  const { title, message, buttons, inApp } = pending;
   // A native alert with no buttons still gets an implicit OK, so mirror that
   // rather than rendering a dialog the user cannot close.
   const resolved = buttons.length > 0 ? buttons : [{ text: 'OK' }];
   const cancelButton = resolved.find((b) => b.style === 'cancel');
+  // An in-app choice is answered by a button only: a stray tap would discard shared files.
+  const ordered = inApp
+    ? [...resolved.filter((b) => b.style !== 'cancel'), ...resolved.filter((b) => b.style === 'cancel')]
+    : resolved;
 
   const run = (onPress?: () => void) => {
     // Dismiss FIRST: a handler that opens another alert (a delete confirmation
@@ -48,12 +52,16 @@ export function AlertDialogHost() {
       // Esc on web, and the hardware back button on Android if this ever runs
       // there — both mean "cancel", so they take the cancel button's action
       // when there is one.
-      onRequestClose={() => run(cancelButton?.onPress)}
+      onRequestClose={() => {
+        if (!inApp) run(cancelButton?.onPress);
+      }}
     >
       <View style={styles.backdrop}>
         <Pressable
           style={styles.backdropFill}
-          onPress={() => run(cancelButton?.onPress)}
+          onPress={() => {
+            if (!inApp) run(cancelButton?.onPress);
+          }}
           accessibilityElementsHidden
           importantForAccessibility="no"
         />
@@ -65,8 +73,8 @@ export function AlertDialogHost() {
           <Text style={styles.title}>{title}</Text>
           {message ? <Text style={styles.message}>{message}</Text> : null}
 
-          <View style={styles.actions}>
-            {resolved.map((b, i) => {
+          <View style={[styles.actions, inApp && styles.actionsStacked]}>
+            {ordered.map((b, i) => {
               const destructive = b.style === 'destructive';
               const cancel = b.style === 'cancel';
               return (
@@ -137,6 +145,10 @@ const createStyles = (theme: Theme) => ({
     flexWrap: 'wrap' as const,
     gap: theme.spacing[2],
     marginTop: theme.spacing[3],
+  },
+  actionsStacked: {
+    flexDirection: 'column' as const,
+    flexWrap: 'nowrap' as const,
   },
   button: {
     paddingHorizontal: theme.spacing[4],

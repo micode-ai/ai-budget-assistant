@@ -9,12 +9,12 @@ jest.mock('@/services/shareIntake', () => ({
 // exchangeRateStore's deferred dynamic import) cannot outlive the test run.
 jest.mock('@/stores/accountStore', () => ({ useAccountStore: jest.fn() }));
 jest.mock('@/stores/firstRunStore', () => ({ useFirstRunStore: jest.fn() }));
-jest.mock('@/utils/alert', () => ({ showAlert: jest.fn() }));
+jest.mock('@/utils/alert', () => ({ showAlert: jest.fn(), showInAppDialog: jest.fn() }));
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 
 import { getInitialShare } from '@/services/shareIntake';
 import { ingestInitialShare, showShareChooser } from '@/hooks/useShareIntake';
-import { showAlert } from '@/utils/alert';
+import { showInAppDialog } from '@/utils/alert';
 import { useShareIntakeStore } from '@/stores/shareIntakeStore';
 
 beforeEach(() => useShareIntakeStore.getState().reset());
@@ -40,14 +40,13 @@ describe('ingestInitialShare', () => {
 });
 
 describe('showShareChooser', () => {
-  // Android maps the third button to the positive slot and the first to the negative one, so
-  // Cancel must come first or it renders as the affirmative choice.
+  // A viewer may only read a leaflet; an Android alert could not hold the editor's four choices.
   it.each([true, false])('puts Cancel first (canEdit=%s)', (canEdit) => {
-    (showAlert as jest.Mock).mockClear();
+    (showInAppDialog as jest.Mock).mockClear();
     showShareChooser(canEdit, () => {});
-    const buttons = (showAlert as jest.Mock).mock.calls[0][2] as { style?: string }[];
+    const buttons = (showInAppDialog as jest.Mock).mock.calls[0][1] as { style?: string }[];
     expect(buttons[0].style).toBe('cancel');
     expect(buttons.filter((b) => b.style === 'cancel')).toHaveLength(1);
-    expect(buttons).toHaveLength(canEdit ? 3 : 2);
+    expect(buttons).toHaveLength(canEdit ? 4 : 2);
   });
 });

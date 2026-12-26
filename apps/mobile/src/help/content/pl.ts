@@ -837,6 +837,8 @@ Masz paragon jako zrzut ekranu, potwierdzenie z aplikacji banku albo e-paragon w
 
 Możesz udostępniać **zdjęcia i pliki PDF**, maksymalnie **10 plików naraz** (PDF do 10 MB). Kilka plików to osobne wydatki, jeden po drugim — tytuł pokazuje postęp („Paragon 2 z 5”), a **Dalej** przechodzi do kolejnego pliku. Jeśli pliku nie da się odczytać, wybierz **Pomiń** albo **Wpisz ręcznie**. Zamknięcie ekranu wymaga potwierdzenia, zanim oczekujące pliki zostaną odrzucone. Każdy plik to jedno skanowanie paragonu w limicie AI; gdy limit się wyczerpie, pozostałe pliki zostają na później.
 
+**Dołączanie do transakcji, którą już masz:** faktura albo pasek płacowy, który przychodzi po zapisaniu płatności, nie wymaga drugiego wpisu. Po udostępnieniu aplikacja pyta, co udostępniasz: wybierz **Dołącz do transakcji** zamiast **Paragony**, potem wydatek lub przychód (szukaj po sklepie, opisie lub kwocie) i potwierdź. Wszystkie udostępnione pliki trafiają do tej jednej transakcji, która mieści do 3 plików po 5 MB. Potrzebne jest połączenie; jeśli wysyłanie się nie uda, pliki zostają na ekranie i można spróbować ponownie. Do przychodu dołączysz plik tylko wtedy, gdy to Ty go dodałeś.
+
 **Teksty o płatnościach:** zaznacz SMS z banku, e-mail lub wiadomość z komunikatora, wybierz **Udostępnij** i AI Budżet. Aplikacja odczyta kwotę i sprzedawcę i otworzy wstępnie wypełniony formularz nowego wydatku — sprawdź i zapisz. Tekst, który nie wygląda na płatność (reklama, odrzucona transakcja), nigdy nie stanie się wydatkiem. Tylko Android.
 
 Udostępnianie działa tylko na Androidzie. Na iPhonie i w aplikacji webowej użyj **Skanuj paragon**.

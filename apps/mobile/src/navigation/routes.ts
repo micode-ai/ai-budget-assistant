@@ -121,6 +121,7 @@ export const APP_ROUTES: readonly AppRoute[] = [
   { name: 'tags/manage', titleKey: 'tags.title', header: 'settings' },
   { name: 'shopping-list/index', titleKey: 'shoppingList.title' },
   { name: 'leaflets/index', titleKey: 'leaflets.title' },
+  { name: 'attach/index', titleKey: 'attachShared.title' },
   { name: 'shopping-list/compare', titleKey: 'shoppingList.compareTitle' },
   { name: 'shopping-list/map', titleKey: 'shoppingList.mapTitle' },
   { name: 'investment/index', titleKey: 'nav.investmentDashboard' },

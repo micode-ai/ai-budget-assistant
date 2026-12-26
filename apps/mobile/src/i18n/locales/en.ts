@@ -829,6 +829,23 @@ export default {
     chooseTitle: "What did you share?",
     chooseReceipts: "Receipts",
     chooseLeaflet: "Promo leaflet",
+    chooseAttach: "Attach to a transaction",
+  },
+  attachShared: {
+    title: "Attach to a transaction",
+    search: "Shop, description or amount",
+    nothingShared: "No files to attach. Share a PDF or photo to the app.",
+    untitledExpense: "Expense",
+    untitledIncome: "Income",
+    confirmTitle: "Attach to \"{{name}}\"?",
+    attach: "Attach",
+    empty: "No transactions yet",
+    noMatch: "Nothing matches your search",
+    loadFailed: "Couldn't load your transactions",
+    full: "This transaction already has {{max}} files.",
+    skipped: "Files not attached: {{count}}. A transaction holds up to {{max}}.",
+    notSynced: "This transaction isn't on the server yet. Check your connection and try again.",
+    failed: "Could not attach. Check your connection; the files stay here until you leave this screen.",
   },
   receipt: {
     // ABA-603: the receipt was already scanned

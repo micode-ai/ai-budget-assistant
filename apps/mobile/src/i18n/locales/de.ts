@@ -826,6 +826,23 @@ export default {
     chooseTitle: "Was hast du geteilt?",
     chooseReceipts: "Kassenbons",
     chooseLeaflet: "Prospekt",
+    chooseAttach: "An eine Buchung anhängen",
+  },
+  attachShared: {
+    title: "An eine Buchung anhängen",
+    search: "Geschäft, Beschreibung oder Betrag",
+    nothingShared: "Keine Dateien zum Anhängen. Teile ein PDF oder Foto mit der App.",
+    untitledExpense: "Ausgabe",
+    untitledIncome: "Einnahme",
+    confirmTitle: "An „{{name}}“ anhängen?",
+    attach: "Anhängen",
+    empty: "Noch keine Buchungen",
+    noMatch: "Keine Treffer",
+    loadFailed: "Deine Buchungen konnten nicht geladen werden",
+    full: "Diese Buchung hat schon {{max}} Dateien.",
+    skipped: "Nicht angehängte Dateien: {{count}}. Eine Buchung fasst höchstens {{max}}.",
+    notSynced: "Diese Buchung ist noch nicht auf dem Server. Prüfe die Verbindung und versuche es erneut.",
+    failed: "Anhängen fehlgeschlagen. Prüfe die Verbindung; die Dateien bleiben hier, bis du den Bildschirm verlässt.",
   },
   receipt: {
     // ABA-603: the receipt was already scanned

@@ -40,3 +40,12 @@ export function showAlert(
     buttons: buttons && buttons.length > 0 ? buttons : [{ text: 'OK' }],
   });
 }
+
+/**
+ * A themed in-app dialog on every platform, for a choice with more buttons than an Android alert
+ * holds (three — a fourth is silently dropped). Buttons stack vertically with Cancel last, and on
+ * native neither a tap outside nor the back button closes it.
+ */
+export function showInAppDialog(title: string, buttons: AlertButton[]): void {
+  useAlertDialogStore.getState().show({ title, buttons, inApp: true });
+}

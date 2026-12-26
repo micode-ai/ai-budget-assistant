@@ -5,6 +5,8 @@ export interface PendingAlert {
   title: string;
   message?: string;
   buttons: AlertButton[];
+  /** Render in-app on native too (`showInAppDialog`). */
+  inApp?: boolean;
 }
 
 interface AlertDialogState {

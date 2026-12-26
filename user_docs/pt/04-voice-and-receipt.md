@@ -166,6 +166,8 @@ Recebeu um talão como captura de ecrã, uma confirmação da aplicação do ban
 
 Pode partilhar **imagens e PDFs**, até **10 ficheiros de cada vez** (um PDF até 10 MB). Vários ficheiros dão origem a despesas separadas, uma após outra — o título mostra o progresso («Talão 2 de 5») e **Seguinte** passa ao ficheiro seguinte. Se um ficheiro não puder ser lido, escolha **Saltar** ou **Introduzir manualmente**. Ao fechar o ecrã, é-lhe perguntado antes de descartar os ficheiros ainda em espera. Cada ficheiro conta como uma digitalização de talão no seu limite de IA; se o limite se esgotar, os restantes ficheiros ficam para mais tarde.
 
+**Anexar a uma transação que já tem:** uma fatura ou recibo de vencimento que chega depois de o pagamento estar registado não precisa de um segundo lançamento. Depois de partilhar, a aplicação pergunta o que partilhou: escolha **Anexar a uma transação** em vez de **Talões**, depois a despesa ou o rendimento (pesquise por loja, descrição ou valor) e confirme. Todos os ficheiros partilhados vão para essa transação, que aceita até 3 ficheiros de 5 MB cada. É necessária ligação; se o envio falhar, os ficheiros ficam no ecrã para tentar novamente. Só pode anexar a rendimentos que tenha sido você a registar.
+
 **Textos de pagamento:** selecione um SMS do banco, um e-mail ou uma mensagem de chat, toque em **Partilhar** e escolha AI Budget. A aplicação lê o montante e o comerciante e abre o formulário de nova despesa já preenchido — verifique e guarde. Um texto que não pareça um pagamento (um anúncio, uma transação recusada) nunca é transformado numa despesa. Apenas Android.
 
 A partilha funciona apenas no Android. No iPhone e na aplicação web, use **Digitalizar talão**.

@@ -834,6 +834,23 @@ export default {
     chooseTitle: "Co udostępniasz?",
     chooseReceipts: "Paragony",
     chooseLeaflet: "Gazetka promocyjna",
+    chooseAttach: "Dołącz do transakcji",
+  },
+  attachShared: {
+    title: "Dołącz do transakcji",
+    search: "Sklep, opis lub kwota",
+    nothingShared: "Brak plików do dołączenia. Udostępnij aplikacji PDF lub zdjęcie.",
+    untitledExpense: "Wydatek",
+    untitledIncome: "Przychód",
+    confirmTitle: "Dołączyć do „{{name}}”?",
+    attach: "Dołącz",
+    empty: "Nie ma jeszcze transakcji",
+    noMatch: "Nic nie pasuje do wyszukiwania",
+    loadFailed: "Nie udało się wczytać transakcji",
+    full: "Ta transakcja ma już tyle plików: {{max}}.",
+    skipped: "Niedołączone pliki: {{count}}. Limit na transakcję: {{max}}.",
+    notSynced: "Tej transakcji nie ma jeszcze na serwerze. Sprawdź połączenie i spróbuj ponownie.",
+    failed: "Nie udało się dołączyć. Sprawdź połączenie; pliki zostaną tu, dopóki nie zamkniesz ekranu.",
   },
   receipt: {
     // ABA-603: the receipt was already scanned

@@ -5,12 +5,10 @@ import { useTranslation } from 'react-i18next';
 import * as DocumentPicker from 'expo-document-picker';
 import type { ExpenseDocumentMeta } from '@budget/shared-types';
 import { showAlert } from '@/utils/alert';
-import { uriToBase64 } from '@/utils/fileBase64';
-import { compressAndEncodeImage } from '@/features/receipt/receiptImage';
+import { encodeDocument } from '@/features/receipt/encodeDocument';
 import { openDocument } from '@/features/receipt/openDocument';
 import {
   EXPENSE_DOCUMENT_MAX_BYTES,
-  base64ByteLength,
   documentErrorKey,
   formatDocumentSize,
 } from '@/features/receipt/expenseDocuments';
@@ -73,20 +71,13 @@ export function DocumentsCard({
     const asset = result.assets[0];
     setBusy(true);
     try {
-      const isImage = (asset.mimeType ?? '').startsWith('image/');
-      if (!isImage && asset.size && asset.size > EXPENSE_DOCUMENT_MAX_BYTES) {
-        fail(new Error('document_size'));
-        return;
-      }
-      // Photos are downscaled like receipts; a PDF is sent as picked.
-      const dataBase64 = isImage ? await compressAndEncodeImage(asset.uri) : await uriToBase64(asset.uri);
-      if (base64ByteLength(dataBase64) > EXPENSE_DOCUMENT_MAX_BYTES) {
-        fail(new Error('document_size'));
-        return;
-      }
-      const name = isImage && !/\.(jpe?g|png|webp)$/i.test(asset.name) ? `${asset.name}.jpg` : asset.name;
-      const mimeType = isImage ? 'image/jpeg' : 'application/pdf';
-      const meta = await source.add({ name, mimeType, dataBase64 });
+      const doc = await encodeDocument({
+        uri: asset.uri,
+        mimeType: asset.mimeType ?? '',
+        name: asset.name,
+        size: asset.size,
+      });
+      const meta = await source.add(doc);
       onChange((d) => [...d, meta]);
     } catch (e) {
       fail(e);

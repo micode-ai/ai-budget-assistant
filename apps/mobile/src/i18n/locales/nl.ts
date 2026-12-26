@@ -826,6 +826,23 @@ export default {
     chooseTitle: "Wat heb je gedeeld?",
     chooseReceipts: "Bonnetjes",
     chooseLeaflet: "Folder",
+    chooseAttach: "Aan een transactie koppelen",
+  },
+  attachShared: {
+    title: "Aan een transactie koppelen",
+    search: "Winkel, omschrijving of bedrag",
+    nothingShared: "Geen bestanden om te koppelen. Deel een PDF of foto met de app.",
+    untitledExpense: "Uitgave",
+    untitledIncome: "Inkomst",
+    confirmTitle: "Koppelen aan ‘{{name}}’?",
+    attach: "Koppelen",
+    empty: "Nog geen transacties",
+    noMatch: "Niets gevonden",
+    loadFailed: "Je transacties konden niet worden geladen",
+    full: "Deze transactie heeft al {{max}} bestanden.",
+    skipped: "Niet gekoppelde bestanden: {{count}}. Een transactie kan er maximaal {{max}} hebben.",
+    notSynced: "Deze transactie staat nog niet op de server. Controleer je verbinding en probeer het opnieuw.",
+    failed: "Koppelen mislukt. Controleer je verbinding; de bestanden blijven hier tot je dit scherm verlaat.",
   },
   receipt: {
     // ABA-603: the receipt was already scanned

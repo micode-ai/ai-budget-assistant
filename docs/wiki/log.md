@@ -615,6 +615,7 @@ Newest last within each section.
 - 2026-12-25 · [ABA-1045](https://github.com/micode-ai/ai-budget-assistant/issues/1088) — income files are browsable and exportable in the receipt vault; still author-only. Pages: features/receipt-vault, features/income-documents.
 - 2026-12-26 · [ABA-1046](https://github.com/micode-ai/ai-budget-assistant/issues/1089) — a failed scan keeps its file into the manual form; a PDF can now travel with a create and its offline retry; the share cache (24 h) is shorter-lived than an expense draft. Page: [share-to-capture](features/share-to-capture.md).
 - 2026-12-26 · [ABA-1047](https://github.com/micode-ai/ai-budget-assistant/issues/1090) — a signed-in user can change the password (`POST /auth/change-password`): second factor after the password, one write that ends other sessions. Pages: `auth.md`, `features/two-factor-authentication.md`.
+- 2026-12-26 · [ABA-1048](https://github.com/micode-ai/ai-budget-assistant/issues/1091) — a shared PDF or photo can be attached to an existing expense or income; an Android alert keeps only three buttons, so the share chooser is now an in-app dialog. Page: `features/share-to-capture.md`.
 
 ## Queries
 

@@ -166,6 +166,8 @@ Recebeu um recibo como captura de tela, uma confirmação do app do banco ou um 
 
 Você pode compartilhar **imagens e PDFs**, até **10 arquivos por vez** (um PDF de até 10 MB). Vários arquivos viram despesas separadas, uma após a outra — o título mostra seu progresso (“Recibo 2 de 5”) e **Próximo** leva você ao arquivo seguinte. Se um arquivo não puder ser lido, escolha **Pular** ou **Inserir manualmente**. Ao fechar a tela, o app pergunta antes de descartar os arquivos que ainda estão na fila. Cada arquivo conta como um escaneamento de recibo no seu limite de IA; se o limite acabar, os arquivos restantes ficam para depois.
 
+**Anexar a uma transação que você já tem:** uma nota fiscal ou holerite que chega depois que o pagamento foi registrado não precisa de um segundo lançamento. Depois de compartilhar, o app pergunta o que você compartilhou: escolha **Anexar a uma transação** em vez de **Recibos**, depois a despesa ou a receita (busque por loja, descrição ou valor) e confirme. Todos os arquivos compartilhados vão para essa transação, que aceita até 3 arquivos de 5 MB cada. É preciso conexão; se o envio falhar, os arquivos continuam na tela para você tentar de novo. Só é possível anexar a receitas que você mesmo adicionou.
+
 **Textos de pagamento:** selecione um SMS do banco, um e-mail ou uma mensagem de chat, toque em **Compartilhar** e escolha AI Budget. O app lê o valor e o estabelecimento e abre o formulário de nova despesa já preenchido — confira e salve. Um texto que não pareça um pagamento (um anúncio, uma transação recusada) nunca vira uma despesa. Somente Android.
 
 O compartilhamento funciona somente no Android. No iPhone e no app web, use **Escanear recibo**.

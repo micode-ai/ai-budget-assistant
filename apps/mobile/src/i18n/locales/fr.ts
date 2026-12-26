@@ -826,6 +826,23 @@ export default {
     chooseTitle: "Qu'avez-vous partagé ?",
     chooseReceipts: "Tickets de caisse",
     chooseLeaflet: "Prospectus promo",
+    chooseAttach: "Joindre à une transaction",
+  },
+  attachShared: {
+    title: "Joindre à une transaction",
+    search: "Magasin, description ou montant",
+    nothingShared: "Aucun fichier à joindre. Partagez un PDF ou une photo vers l’application.",
+    untitledExpense: "Dépense",
+    untitledIncome: "Revenu",
+    confirmTitle: "Joindre à « {{name}} » ?",
+    attach: "Joindre",
+    empty: "Aucune transaction pour l’instant",
+    noMatch: "Aucun résultat",
+    loadFailed: "Impossible de charger vos transactions",
+    full: "Cette transaction a déjà {{max}} fichiers.",
+    skipped: "Fichiers non joints : {{count}}. Une transaction en accepte {{max}} au maximum.",
+    notSynced: "Cette transaction n’est pas encore sur le serveur. Vérifiez la connexion et réessayez.",
+    failed: "Impossible de joindre. Vérifiez la connexion ; les fichiers restent ici tant que vous ne quittez pas cet écran.",
   },
   receipt: {
     // ABA-603: the receipt was already scanned

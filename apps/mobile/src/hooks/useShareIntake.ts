@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import { AppState, type AlertButton } from 'react-native';
 import { router } from 'expo-router';
 import i18n from '@/i18n';
-import { showAlert } from '@/utils/alert';
+import { showAlert, showInAppDialog } from '@/utils/alert';
 import {
   getInitialShare, subscribeToShares, type SharePayload, purgeStaleSharedFiles, deleteSharedFile,
 } from '@/services/shareIntake';
@@ -92,9 +92,10 @@ export async function openSharedText(text: string): Promise<void> {
 }
 
 /**
- * Shared files: Receipts (editors only — the existing receipt queue) or Promo leaflet (anyone, the
- * Gazetka match screen). Not cancelable by a tap outside, so every exit is one of the three
- * buttons and each one settles the queued cache copies:
+ * Shared files: Receipts (editors only — the existing receipt queue), Attach to a transaction
+ * (editors only) or Promo leaflet (anyone, the Gazetka match screen). Not cancelable by a tap
+ * outside, so every exit is a button and each one settles the queued cache copies:
+ * - Attach: the files move to the store's attach hand-off, taken by `/attach` like the leaflet one.
  * - Receipts: the receipt screen consumes the queue, which deletes each copy as it advances.
  * - Promo leaflet: the files move to the store's leaflet hand-off; the leaflet screen takes them
  *   on mount and deletes them once read or when it closes.
@@ -105,8 +106,7 @@ export async function openSharedText(text: string): Promise<void> {
  */
 export function showShareChooser(canEdit: boolean, done: () => void): void {
   const store = () => useShareIntakeStore.getState();
-  // Cancel first: Android puts the first button in the negative slot and the last in the
-  // positive one, so a trailing Cancel would render as the affirmative choice.
+  // In-app, not a native alert: four choices, and an Android alert keeps only three.
   const buttons: AlertButton[] = [];
   buttons.push({
     text: i18n.t('common.cancel'),
@@ -128,6 +128,15 @@ export function showShareChooser(canEdit: boolean, done: () => void): void {
         router.push({ pathname: '/expense/receipt', params: { source: 'share' } });
       },
     });
+    buttons.push({
+      text: i18n.t('shareIntake.chooseAttach'),
+      onPress: () => {
+        done();
+        const handed = store().handOffToAttach();
+        store().consumeNavigation();
+        if (handed > 0) router.push('/attach');
+      },
+    });
   }
   buttons.push({
     text: i18n.t('shareIntake.chooseLeaflet'),
@@ -138,7 +147,7 @@ export function showShareChooser(canEdit: boolean, done: () => void): void {
       if (handed > 0) router.push({ pathname: '/leaflets', params: { source: 'share' } });
     },
   });
-  showAlert(i18n.t('shareIntake.chooseTitle'), undefined, buttons, { cancelable: false });
+  showInAppDialog(i18n.t('shareIntake.chooseTitle'), buttons);
 }
 
 /**

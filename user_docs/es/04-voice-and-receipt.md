@@ -166,6 +166,8 @@ Los bots de Telegram, WhatsApp y Slack avisan igual y ofrecen un botón **Escane
 
 Puedes compartir **imágenes y PDF**, hasta **10 archivos a la vez** (PDF de hasta 10 MB). Varios archivos se convierten en gastos separados, uno tras otro: el título muestra el progreso («Recibo 2 de 5») y **Siguiente** pasa al archivo siguiente. Si un archivo no se puede leer, elige **Omitir** o **Introducir a mano**. Al cerrar la pantalla, la app pregunta antes de descartar los archivos pendientes. Cada archivo cuenta como un escaneo de recibo en tu límite de IA; si se agota, los archivos restantes quedan para más tarde.
 
+**Adjuntar a un movimiento que ya tienes:** una factura o nómina que llega después de registrar el pago no necesita un segundo apunte. Al compartir, la app pregunta qué has compartido: elige **Adjuntar a un movimiento** en lugar de **Recibos**, después el gasto o ingreso (busca por comercio, descripción o importe) y confirma. Todos los archivos compartidos van a ese movimiento, que admite hasta 3 archivos de 5 MB cada uno. Hace falta conexión; si la subida falla, los archivos siguen en la pantalla para reintentarlo. Solo puedes adjuntar a los ingresos que añadiste tú.
+
 **Textos de pago:** selecciona un SMS del banco, un correo o un mensaje de chat, pulsa **Compartir** y elige AI Budget. La app lee el importe y el comercio y abre el formulario de nuevo gasto ya rellenado: revísalo y guarda. Un texto que no parece un pago (publicidad, operación rechazada) nunca se convierte en gasto. Solo Android.
 
 Compartir solo funciona en Android. En iPhone y en la app web usa **Escanear recibo**.

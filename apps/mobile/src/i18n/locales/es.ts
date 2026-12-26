@@ -826,6 +826,23 @@ export default {
     chooseTitle: "¿Qué has compartido?",
     chooseReceipts: "Recibos",
     chooseLeaflet: "Folleto de ofertas",
+    chooseAttach: "Adjuntar a un movimiento",
+  },
+  attachShared: {
+    title: "Adjuntar a un movimiento",
+    search: "Comercio, descripción o importe",
+    nothingShared: "No hay archivos que adjuntar. Comparte un PDF o una foto con la app.",
+    untitledExpense: "Gasto",
+    untitledIncome: "Ingreso",
+    confirmTitle: "¿Adjuntar a «{{name}}»?",
+    attach: "Adjuntar",
+    empty: "Aún no hay movimientos",
+    noMatch: "Nada coincide con la búsqueda",
+    loadFailed: "No se pudieron cargar tus movimientos",
+    full: "Este movimiento ya tiene {{max}} archivos.",
+    skipped: "Archivos sin adjuntar: {{count}}. Un movimiento admite hasta {{max}}.",
+    notSynced: "Este movimiento aún no está en el servidor. Revisa la conexión e inténtalo de nuevo.",
+    failed: "No se pudo adjuntar. Revisa la conexión; los archivos siguen aquí hasta que salgas de esta pantalla.",
   },
   receipt: {
     // ABA-603: the receipt was already scanned
