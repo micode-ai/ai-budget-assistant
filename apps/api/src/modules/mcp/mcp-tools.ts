@@ -557,7 +557,10 @@ export async function runMcpTool(t: McpToolSpec, deps: McpToolDeps, args: Record
       accountId: t.connectionLevel ? null : typeof args.account_id === 'string' ? args.account_id : null,
       resource: deps.resource,
     });
-    if (t.effect !== 'read') await consumeWriteBudget(deps, auth.oauth.grantId, t.effect === 'delete');
+    if (t.effect !== 'read') {
+      await refuseArchived(deps, auth.accountId!);
+      await consumeWriteBudget(deps, auth.oauth.grantId, t.effect === 'delete');
+    }
     const { json, summary } = await t.run(deps, auth, args);
     return { content: [{ type: 'text', text: summary }], structuredContent: json };
   } catch (err) {
@@ -570,6 +573,18 @@ export async function runMcpTool(t: McpToolSpec, deps: McpToolDeps, args: Record
     return toolError('internal_error: Something went wrong on our side. Retry in a moment.');
   } finally {
     logger.log(`tool=${t.name} outcome=${outcome} ms=${Date.now() - started}${errName ? ` err=${errName}` : ''}`);
+  }
+}
+
+/** The connector's counterpart of `TripArchivedGuard`: an archived account or trip can be read, never changed. */
+async function refuseArchived(deps: McpToolDeps, accountId: string): Promise<void> {
+  const account = await deps.prisma.account.findUnique({
+    where: { id: accountId },
+    select: { archivedAt: true, tripStatus: true },
+  });
+  if (account?.archivedAt) throw new PublicApiError(403, 'forbidden', 'This account is archived and is read-only.');
+  if (account?.tripStatus === 'archived') {
+    throw new PublicApiError(403, 'trip_archived', 'This trip is archived and can no longer be modified.');
   }
 }
 

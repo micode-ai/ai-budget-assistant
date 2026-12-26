@@ -62,7 +62,7 @@ describe('MCP tools', () => {
   let authorize: jest.Mock;
   let analytics: { summary: jest.Mock; byCategory: jest.Mock; monthly: jest.Mock };
   let budgets: { findAll: jest.Mock; getAccountAnchorDay: jest.Mock; getProgress: jest.Mock };
-  let prisma: { category: { findMany: jest.Mock } };
+  let prisma: { category: { findMany: jest.Mock }; account: { findUnique: jest.Mock } };
   let priceHistory: { listProducts: jest.Mock; getProductDetail: jest.Mock };
   let debts: { getDebtSummary: jest.Mock };
   let expenseWriter: { create: jest.Mock; update: jest.Mock; remove: jest.Mock };
@@ -84,7 +84,10 @@ describe('MCP tools', () => {
       monthly: jest.fn(async () => ({ currency: 'PLN', data: [] })),
     };
     budgets = { findAll: jest.fn(async () => []), getAccountAnchorDay: jest.fn(async () => 1), getProgress: jest.fn() };
-    prisma = { category: { findMany: jest.fn(async () => []) } };
+    prisma = {
+      category: { findMany: jest.fn(async () => []) },
+      account: { findUnique: jest.fn(async () => ({ archivedAt: null, tripStatus: null })) },
+    };
     priceHistory = { listProducts: jest.fn(async () => []), getProductDetail: jest.fn() };
     debts = { getDebtSummary: jest.fn(async () => ({ lent: [], borrowed: [], totals: {} })) };
     expenseWriter = { create: jest.fn(async () => ({ id: EXP_ID, isNew: true })), update: jest.fn(async () => ({ id: EXP_ID })), remove: jest.fn(async () => undefined) };
@@ -261,6 +264,25 @@ describe('MCP tools', () => {
     expect(expenseWriter.create).not.toHaveBeenCalled();
     expect(incomeWriter.remove).not.toHaveBeenCalled();
     expect(shopping.addItem).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['an archived account', { archivedAt: new Date(), tripStatus: null }, /^forbidden: This account is archived/],
+    ['an archived trip', { archivedAt: null, tripStatus: 'archived' }, /^trip_archived: /],
+  ])('every write tool refuses %s, before writing; reads still work', async (_what, account, expected) => {
+    prisma.account.findUnique.mockResolvedValue(account);
+    for (const [name, args] of [
+      ['create_expense', { amount: '1.00', date: '2026-12-01' }],
+      ['delete_income', { id: EXP_ID }],
+      ['add_shopping_items', { items: [{ label: 'Mleko' }] }],
+    ] as const) {
+      expect(text(await call(name, args))).toMatch(expected);
+    }
+    expect(expenseWriter.create).not.toHaveBeenCalled();
+    expect(incomeWriter.remove).not.toHaveBeenCalled();
+    expect(shopping.addItem).not.toHaveBeenCalled();
+    (listPublicExpenses as jest.Mock).mockResolvedValue({ rows: [], nextCursor: null, hasMore: false });
+    expect((await call('list_expenses', {})).isError).toBeFalsy();
   });
 
   it('add_shopping_items without list_id adds to the default list as the grantor, one fresh clientId per item', async () => {

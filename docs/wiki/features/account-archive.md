@@ -28,7 +28,7 @@ one does not. Unarchive re-checks both.
 ## Invariants
 - Writes are refused with `403 ACCOUNT_ARCHIVED`. A new path that resolves an account without
   `AccountContextGuard` (a body or path account id, a bot button, a guest page, a delivery channel) checks
-  `archivedAt` itself.
+  `archivedAt` itself. MCP write tools never pass the HTTP guards: `runMcpTool` refuses them (`refuseArchived`).
 - A cron that creates rows or notifies about an account filters with `LIVE_ACCOUNT`.
 - `ACCOUNT_ARCHIVED` is retriable in `syncRetry.ts`. Treating it as final marks rows recorded offline as
   synced and loses them.
