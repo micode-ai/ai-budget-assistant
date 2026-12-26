@@ -1400,6 +1400,9 @@ export default {
     logFailed: 'Wydatek zapisano, ale nie udało się dodać wpisu do dziennika paliwa. Dodaj go z ekranu wydatku.',
   },
   alerts: {
+    tabNotifications: 'Powiadomienia',
+    notificationsEmpty: 'Brak powiadomień z ostatnich 60 dni',
+    notificationsLoadFailed: 'Nie udało się wczytać powiadomień',
     title: 'Alerty',
     empty: 'Brak alertów. Powiadomimy Cię, gdy zauważymy coś nietypowego w Twoich finansach.',
     markAllRead: 'Oznacz jako przeczytane',

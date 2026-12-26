@@ -165,7 +165,7 @@ export class MerchantCapsService {
           cap.userId,
           (lang: string) => ni18n.merchantCapTitle(lang, params),
           (lang: string) => ni18n.merchantCapBody(lang, params),
-          { capId: cap.id, thresholdPercentage: threshold, merchant: cap.merchantLabel },
+          { capId: cap.id, thresholdPercentage: threshold, merchant: cap.merchantLabel, period, cap: params.cap },
           'budget_alert',
         );
         if (!ok) {

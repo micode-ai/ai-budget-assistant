@@ -4682,6 +4682,10 @@ Beide bleiben synchron — nutze einfach das, was gerade passt.
 - Jeder Hinweis wird auch im Hinweis-Feed gespeichert — tippe auf das Glockensymbol auf dem Startbildschirm. Web-Nutzer sehen denselben Feed.
 - Tippe auf einen Hinweis, um die zugehörige Ausgabe zu öffnen, Hinweise als gelesen zu markieren oder sie mit der ✕-Schaltfläche zu verwerfen.
 
+## Deine Mitteilungen der letzten 60 Tage
+
+Öffne die Glocke und wähle den Tab **Mitteilungen**: Dort findest du die Benachrichtigungen, die die App dir geschickt hat – Budgetwarnungen, Erinnerungen an Schulden und Rechnungen, gemeinsame Ausgaben und mehr. Das funktioniert auch im Web, wo keine Push-Nachrichten ankommen. Tippe auf einen Eintrag, um den zugehörigen Bildschirm zu öffnen. Hinweise zu ungewöhnlichen Aktivitäten und Einladungen bleiben in ihren eigenen Tabs, Erinnerungen ans Erfassen von Ausgaben werden nicht aufgeführt. Einträge werden 60 Tage aufbewahrt.
+
 ## Einstellungen
 
 Du kannst Anomalie-Push-Benachrichtigungen in **Einstellungen → Benachrichtigungen → Anomalie-Hinweise** ein- oder ausschalten. Der Hinweis-Feed funktioniert auch ohne Push weiter.

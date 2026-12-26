@@ -117,7 +117,7 @@ export class ExchangeRateAlertCron {
       watch.userId,
       (lang) => ni18n.rateWatchHitTitle(lang, { fromCurrency: watch.fromCurrency, toCurrency: watch.toCurrency }),
       (lang) => ni18n.rateWatchHitBody(lang, { fromCurrency: watch.fromCurrency, toCurrency: watch.toCurrency, rate: rateDisplay }),
-      { fromCurrency: watch.fromCurrency, toCurrency: watch.toCurrency },
+      { fromCurrency: watch.fromCurrency, toCurrency: watch.toCurrency, watchId: watch.id, targetRate: target },
       'rate_watch_hit',
     );
 

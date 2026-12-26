@@ -3,6 +3,7 @@ import { PrismaService } from '../../database/prisma.service';
 import type { NotificationType } from '@budget/shared-types';
 import { isInQuietHours, quietHoursReleaseAt } from './quiet-hours.util';
 import { shouldSuppressNudge } from './nudge-pause.util';
+import { NotificationHistoryService } from './notification-history.service';
 
 /** Untyped (security/system) pushes are never held either; see holdIfQuiet. */
 const QUIET_HOURS_EXEMPT: ReadonlySet<string> = new Set(['voice_digest_disabled']);
@@ -33,6 +34,34 @@ const NOTIFY_FLAGS: Record<string, string> = {
   leaflet_promo: 'notifyLeafletPromos',
 };
 
+/** What deciding about one recipient needs: the token, the language and every switch. */
+const RECIPIENT_SELECT = {
+  pushToken: true,
+  language: true,
+  notifyBudgetAlerts: true,
+  notifySharedActivity: true,
+  notifyDebtReminders: true,
+  notifyRecurringExpenses: true,
+  notifySubscriptionRenewals: true,
+  notifyAnomalyAlerts: true,
+  notifyTrackingGap: true,
+  notifyPurchaseRequests: true,
+  notifyTripSettleUp: true,
+  notifyShoppingReminders: true,
+  notifyShoppingDeals: true,
+  notifyInflationShield: true,
+  notifyMonthlyWrapped: true,
+  notifyMonthEndCloseout: true,
+  notifyGroupActivity: true,
+  notifyGroupReminders: true,
+  notifyLeafletPromos: true,
+  timezone: true,
+  quietHoursEnabled: true,
+  quietHoursStart: true,
+  quietHoursEnd: true,
+  nudgesPausedUntil: true,
+} as const;
+
 interface ExpoPushMessage {
   to: string;
   title: string;
@@ -54,7 +83,10 @@ export class NotificationsService {
   private readonly EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
   private readonly BATCH_SIZE = 100;
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly history: NotificationHistoryService,
+  ) {}
 
   async sendToUser(
     userId: string,
@@ -65,71 +97,28 @@ export class NotificationsService {
   ): Promise<boolean> {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
-      select: {
-        pushToken: true,
-        language: true,
-        notifyBudgetAlerts: true,
-        notifySharedActivity: true,
-        notifyDebtReminders: true,
-        notifyRecurringExpenses: true,
-        notifySubscriptionRenewals: true,
-        notifyAnomalyAlerts: true,
-        notifyTrackingGap: true,
-        notifyPurchaseRequests: true,
-        notifyTripSettleUp: true,
-        notifyShoppingReminders: true,
-        notifyShoppingDeals: true,
-        notifyInflationShield: true,
-        notifyMonthlyWrapped: true,
-        notifyMonthEndCloseout: true,
-        notifyGroupActivity: true,
-        notifyGroupReminders: true,
-        notifyLeafletPromos: true,
-        timezone: true,
-        quietHoursEnabled: true,
-        quietHoursStart: true,
-        quietHoursEnd: true,
-        nudgesPausedUntil: true,
-      },
+      select: RECIPIENT_SELECT,
     });
 
-    if (!user?.pushToken) return false;
+    if (!user) return false;
     // Away mode: dropped, not held — a held nudge would land as a burst when the pause ends.
     if (shouldSuppressNudge(user, notificationType)) return false;
+    if (this.isTypeDisabled(user, notificationType)) return false;
 
-    if (notificationType === 'budget_alert' && !user.notifyBudgetAlerts) return false;
-    if (notificationType === 'spending_anomaly' && !user.notifyAnomalyAlerts) return false;
-    if (notificationType === 'shared_expense' && !user.notifySharedActivity) return false;
-    if (notificationType === 'debt_reminder' && !user.notifyDebtReminders) return false;
-    if (notificationType === 'recurring_expense' && !user.notifyRecurringExpenses) return false;
-    if (notificationType === 'chat_mention' && !user.notifySharedActivity) return false;
-    if (notificationType === 'subscription_renewal' && !user.notifySubscriptionRenewals) return false;
-    if (notificationType === 'tracking_gap_reminder' && !user.notifyTrackingGap) return false;
-    // ABA-737: the first-transaction nudge is a tracking reminder too, under the same switch.
-    if (notificationType === 'activation_nudge' && !user.notifyTrackingGap) return false;
-    if (notificationType === 'purchase_request_created' && !user.notifyPurchaseRequests) return false;
-    if (notificationType === 'purchase_request_voted' && !user.notifyPurchaseRequests) return false;
-    if (notificationType === 'purchase_request_approved' && !user.notifyPurchaseRequests) return false;
-    if (notificationType === 'purchase_request_rejected' && !user.notifyPurchaseRequests) return false;
-    if (notificationType === 'trip_settle_up' && !user.notifyTripSettleUp) return false;
-    if (notificationType === 'shopping_reminder' && !user.notifyShoppingReminders) return false;
-    if (notificationType === 'shopping_deal' && !user.notifyShoppingDeals) return false;
-    if (notificationType === 'inflation_shield' && !user.notifyInflationShield) return false;
-    if (notificationType === 'monthly_wrapped' && !user.notifyMonthlyWrapped) return false;
-    if (notificationType === 'month_end_closeout' && !user.notifyMonthEndCloseout) return false;
-    if (notificationType === 'group_activity' && !user.notifyGroupActivity) return false;
-    if (notificationType === 'group_reminder' && !user.notifyGroupReminders) return false;
-    if (notificationType === 'leaflet_promo' && !user.notifyLeafletPromos) return false;
+    const lang = user.language || 'en';
+    const resolvedTitle = typeof title === 'function' ? title(lang) : title;
+    const resolvedBody = typeof body === 'function' ? body(lang) : body;
+    // An untyped sender may name its tap route in `data.type` (wishlist_ready); keep it.
+    const type = notificationType ?? (data?.type as string | undefined);
+    // Before the token check: a user with no device (web only) still gets the history entry.
+    await this.history.record(userId, { type: type ?? null, title: resolvedTitle, body: resolvedBody, data });
 
+    if (!user.pushToken) return false;
     if (!this.isValidExpoPushToken(user.pushToken)) {
       this.logger.warn(`Invalid push token for user ${userId}, clearing`);
       await this.clearPushToken(userId);
       return false;
     }
-
-    const lang = user.language || 'en';
-    const resolvedTitle = typeof title === 'function' ? title(lang) : title;
-    const resolvedBody = typeof body === 'function' ? body(lang) : body;
 
     if (await this.holdIfQuiet(user, userId, resolvedTitle, resolvedBody, data, notificationType)) return true;
 
@@ -137,7 +126,7 @@ export class NotificationsService {
       to: user.pushToken,
       title: resolvedTitle,
       body: resolvedBody,
-      data: { ...data, type: notificationType },
+      data: { ...data, type },
       sound: 'default',
     }]);
 
@@ -157,50 +146,25 @@ export class NotificationsService {
 
     const users = await this.prisma.user.findMany({
       where: { id: { in: userIds } },
-      select: {
-        id: true,
-        pushToken: true,
-        language: true,
-        notifyBudgetAlerts: true,
-        notifySharedActivity: true,
-        notifyDebtReminders: true,
-        notifyRecurringExpenses: true,
-        notifyAnomalyAlerts: true,
-        notifyPurchaseRequests: true,
-        notifyInflationShield: true,
-        notifyMonthlyWrapped: true,
-        notifyGroupActivity: true,
-        notifyGroupReminders: true,
-        notifyLeafletPromos: true,
-        timezone: true,
-        quietHoursEnabled: true,
-        quietHoursStart: true,
-        quietHoursEnd: true,
-        nudgesPausedUntil: true,
-      },
+      select: { id: true, ...RECIPIENT_SELECT },
     });
 
     type UserWithToken = typeof users[number];
-    let eligible = users.filter((u: UserWithToken) => {
-      if (!u.pushToken || !this.isValidExpoPushToken(u.pushToken)) return false;
-      if (shouldSuppressNudge(u, notificationType)) return false;
-      if (notificationType === 'budget_alert' && !u.notifyBudgetAlerts) return false;
-      if (notificationType === 'spending_anomaly' && !u.notifyAnomalyAlerts) return false;
-      if (notificationType === 'shared_expense' && !u.notifySharedActivity) return false;
-      if (notificationType === 'debt_reminder' && !u.notifyDebtReminders) return false;
-      if (notificationType === 'recurring_expense' && !u.notifyRecurringExpenses) return false;
-      if (notificationType === 'chat_mention' && !u.notifySharedActivity) return false;
-      if (notificationType === 'purchase_request_created' && !u.notifyPurchaseRequests) return false;
-      if (notificationType === 'purchase_request_voted' && !u.notifyPurchaseRequests) return false;
-      if (notificationType === 'purchase_request_approved' && !u.notifyPurchaseRequests) return false;
-      if (notificationType === 'purchase_request_rejected' && !u.notifyPurchaseRequests) return false;
-      if (notificationType === 'inflation_shield' && !u.notifyInflationShield) return false;
-      if (notificationType === 'monthly_wrapped' && !u.notifyMonthlyWrapped) return false;
-      if (notificationType === 'group_activity' && !u.notifyGroupActivity) return false;
-      if (notificationType === 'group_reminder' && !u.notifyGroupReminders) return false;
-      if (notificationType === 'leaflet_promo' && !u.notifyLeafletPromos) return false;
-      return true;
-    });
+    const recipients = users.filter(
+      (u: UserWithToken) => !shouldSuppressNudge(u, notificationType) && !this.isTypeDisabled(u, notificationType),
+    );
+    for (const u of recipients) {
+      const lang = u.language || 'en';
+      await this.history.record(u.id, {
+        type: notificationType ?? null,
+        title: typeof title === 'function' ? title(lang) : title,
+        body: typeof body === 'function' ? body(lang) : body,
+        data,
+      });
+    }
+    let eligible = recipients.filter(
+      (u: UserWithToken) => !!u.pushToken && this.isValidExpoPushToken(u.pushToken),
+    );
 
     if (eligible.length === 0) return;
 

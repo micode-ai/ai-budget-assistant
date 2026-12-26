@@ -9,6 +9,7 @@ import { useDesktopShortcut } from '@/hooks/useDesktopShortcuts';
 import { privacyToggleView, PRIVACY_SHORTCUT_COMBO } from '@/features/privacy/privacyToggle';
 import { useAlertStore } from '@/stores/alertStore';
 import { useInvitationStore } from '@/stores/invitationStore';
+import { useNotificationHistoryStore } from '@/stores/notificationHistoryStore';
 import { AlertsPanel } from '@/components/alerts/desktop/AlertsPanel';
 import { alertsBadgeCount } from '@/features/alerts/alertsPanelItems';
 import { isSettingsRootPath } from '@/features/settings/settingsRegistry';
@@ -111,6 +112,7 @@ export function WebTopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const unreadAlertCount = alertsBadgeCount({
     unreadCount: useAlertStore((s) => s.unreadCount),
     invitationCount: useInvitationStore((s) => s.invitations.length),
+    notificationCount: useNotificationHistoryStore((s) => s.unreadCount),
   });
   // The bell opens an inbox where its badge is, rather than navigating to a
   // page that at 1920 is two half-viewport tabs over 350px of empty scroll.

@@ -15,6 +15,10 @@
 - Elke melding wordt ook opgeslagen in de meldingenfeed — tik op het belpictogram op het startscherm. Webgebruikers zien dezelfde feed.
 - Tik op een melding om de bijbehorende uitgave te openen, meldingen als gelezen te markeren of ze te sluiten met de ✕-knop.
 
+## Je meldingen van de afgelopen 60 dagen
+
+Open de bel en kies het tabblad **Meldingen** om de berichten terug te vinden die de app je heeft gestuurd: budgetwaarschuwingen, herinneringen aan schulden en rekeningen, gedeelde uitgaven en meer. Het werkt ook op het web, waar pushmeldingen niet aankomen. Tik op een regel om het bijbehorende scherm te openen. Meldingen over ongebruikelijke activiteit en uitnodigingen blijven op hun eigen tabbladen, en herinneringen om uitgaven te noteren staan er niet bij. Regels worden 60 dagen bewaard.
+
 ## Instellingen
 
 Je kunt anomalie-pushmeldingen in- of uitschakelen via **Instellingen → Meldingen → Anomaliemeldingen**. De meldingenfeed blijft werken ook als push is uitgeschakeld.

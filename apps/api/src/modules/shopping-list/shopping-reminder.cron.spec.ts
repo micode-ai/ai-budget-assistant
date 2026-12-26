@@ -91,7 +91,8 @@ describe('ShoppingReminderCron', () => {
     await cron.handleShoppingReminders();
     const call = (parts.prisma.accountMember.findMany as jest.Mock).mock.calls[0][0];
     expect(call.where.user).not.toHaveProperty('notifyShoppingReminders');
-    expect(call.where.user).toEqual(expect.objectContaining({ pushToken: { not: null }, isActive: true }));
+    // Web-only members too: the alert goes to their notification history.
+    expect(call.where.user).toEqual({ isActive: true });
   });
 
   it('cleanupOldLogs delegates to the ledger with a 90-day window', async () => {

@@ -135,7 +135,6 @@ export class GroupReminderCron {
           id: { in: chunk.map((c) => c.userId) },
           isActive: true,
           notifyGroupReminders: true,
-          pushToken: { not: null },
         },
         select: { id: true },
       });

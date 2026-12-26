@@ -40,3 +40,4 @@ export * from './leaflet';
 export * from './child';
 export * from './utility';
 export * from './support';
+export * from './notification';

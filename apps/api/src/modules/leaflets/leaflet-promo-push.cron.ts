@@ -136,7 +136,7 @@ export class LeafletPromoPushCron {
       user.id,
       (lang) => ni18n.leafletPromoTitle(lang),
       (lang) => ni18n.leafletPromoBody(lang, items),
-      { type: PUSH_TYPE, pushKey },
+      { type: PUSH_TYPE, pushKey, accountId: user.defaultAccountId },
       PUSH_TYPE,
     );
   }

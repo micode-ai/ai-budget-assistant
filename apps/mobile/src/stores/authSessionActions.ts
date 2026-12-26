@@ -9,6 +9,7 @@ import { PENDING_CONSENT_KEY } from '@/features/oauth-consent/consentParams';
 import { secureStorage } from '../services/secureStorage';
 import { api } from '../services/api';
 import type { User, Currency, AuthResponse } from '@budget/shared-types';
+import { useNotificationHistoryStore } from './notificationHistoryStore';
 import { useAccountStore } from './accountStore';
 import { useBudgetStore } from './budgetStore';
 import { useExpenseStore } from './expenseStore';
@@ -714,6 +715,7 @@ export async function logoutAction(set: AuthStoreSet): Promise<void> {
 
     // Reset stores
     useAccountStore.getState().reset();
+    useNotificationHistoryStore.getState().reset();
     useFeatureVisitStore.getState().reset();
     useForYouStore.getState().reset();
     useContextHintStore.getState().reset();

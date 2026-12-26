@@ -39,7 +39,6 @@ export class CloseOutCron {
         this.prisma.user.findMany({
           where: {
             notifyMonthEndCloseout: true,
-            pushToken: { not: null },
             isActive: true,
             defaultAccountId: { not: null },
           },

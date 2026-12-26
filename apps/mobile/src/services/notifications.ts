@@ -94,7 +94,11 @@ export async function unregisterPushNotifications(): Promise<void> {
 export function handleNotificationResponse(
   response: Notifications.NotificationResponse,
 ): void {
-  const data = response.notification.request.content.data;
+  openNotificationData(response.notification.request.content.data);
+}
+
+/** Where a notification leads, from its push data: shared by a push tap and the history list. */
+export function openNotificationData(data: Record<string, any> | null | undefined): void {
   if (!data?.type) return;
 
   switch (data.type) {

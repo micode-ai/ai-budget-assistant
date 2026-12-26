@@ -58,7 +58,7 @@ export class ShoppingReminderCron {
         if (!due.length && !deals.length) continue;
 
         const members = await this.prisma.accountMember.findMany({
-          where: { accountId: account.id, user: { pushToken: { not: null }, isActive: true } },
+          where: { accountId: account.id, user: { isActive: true } },
           select: { userId: true },
         });
         if (!members.length) continue;
@@ -77,7 +77,7 @@ export class ShoppingReminderCron {
                   m.userId,
                   (lang) => ni18n.shoppingReminderTitle(lang),
                   (lang) => ni18n.shoppingReminderBody(lang, top.canonicalName, extra),
-                  { type: 'shopping_reminder' },
+                  { type: 'shopping_reminder', accountId: account.id },
                   'shopping_reminder',
                 )
                 .catch(logFireAndForget(this.logger, 'ShoppingReminderCron.sendToUser#restock'));
@@ -96,7 +96,7 @@ export class ShoppingReminderCron {
                   m.userId,
                   (lang) => ni18n.shoppingDealTitle(lang),
                   (lang) => ni18n.shoppingDealBody(lang, top.canonicalName, top.merchant, top.dropPct),
-                  { type: 'shopping_deal' },
+                  { type: 'shopping_deal', accountId: account.id },
                   'shopping_deal',
                 )
                 .catch(logFireAndForget(this.logger, 'ShoppingReminderCron.sendToUser#deal'));

@@ -4784,6 +4784,10 @@ Os dois ficam sincronizados, então use o que for mais prático no momento.
 - Todo alerta também fica salvo no feed de alertas — toque no ícone de sino na tela inicial. Na versão web, você vê o mesmo feed.
 - Toque em um alerta para abrir a despesa relacionada, marque alertas como lidos ou dispense-os com o botão ✕.
 
+## Suas notificações dos últimos 60 dias
+
+Abra o sino e escolha a aba **Notificações** para encontrar os avisos que o app enviou: alertas de orçamento, lembretes de dívidas e contas, despesas compartilhadas e outros. Também funciona na versão web, onde as notificações push não chegam. Toque em um item para abrir a tela correspondente. Os alertas de atividade incomum e os convites ficam nas próprias abas, e os lembretes para anotar gastos não aparecem. Os itens são guardados por 60 dias.
+
 ## Configurações
 
 Você pode ativar ou desativar as notificações push de anomalias em **Configurações → Notificações → Alertas de anomalias**. O feed de alertas continua funcionando mesmo com as notificações push desligadas.

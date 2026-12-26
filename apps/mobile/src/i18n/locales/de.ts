@@ -1388,6 +1388,9 @@ export default {
     logFailed: 'Die Ausgabe ist gespeichert, aber der Tankbuch-Eintrag konnte nicht hinzugefügt werden. Füge ihn im Ausgabenbildschirm hinzu.',
   },
   alerts: {
+    tabNotifications: 'Mitteilungen',
+    notificationsEmpty: 'Keine Mitteilungen in den letzten 60 Tagen',
+    notificationsLoadFailed: 'Mitteilungen konnten nicht geladen werden',
     title: 'Hinweise',
     empty: 'Noch keine Hinweise. Wir melden uns, wenn uns etwas Ungewöhnliches auffällt.',
     markAllRead: 'Alle als gelesen markieren',

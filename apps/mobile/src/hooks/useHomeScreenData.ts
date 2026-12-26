@@ -13,6 +13,8 @@ import { useInvestmentStore } from '@/stores/investmentStore';
 import { useDebtStore } from '@/stores/debtStore';
 import { useWidgetVisibilityStore } from '@/stores/widgetVisibilityStore';
 import { useQuickActionStore } from '@/stores/quickActionStore';
+import { alertsBadgeCount } from '@/features/alerts/alertsPanelItems';
+import { useNotificationHistoryStore } from '@/stores/notificationHistoryStore';
 import { useAlertStore } from '@/stores/alertStore';
 import { useInvitationStore } from '@/stores/invitationStore';
 import { useSafeToSpend } from '@/features/insights/useSafeToSpend';
@@ -60,7 +62,11 @@ export function useHomeScreenData() {
   const widgetOrder = useWidgetVisibilityStore((s) => s.order);
   const quickActionVisibility = useQuickActionStore((s) => s.visibility);
   const quickActionOrder = useQuickActionStore((s) => s.order);
-  const unreadAlertCount = useAlertStore((s) => s.unreadCount) + useInvitationStore((s) => s.invitations.length);
+  const unreadAlertCount = alertsBadgeCount({
+    unreadCount: useAlertStore((s) => s.unreadCount),
+    invitationCount: useInvitationStore((s) => s.invitations.length),
+    notificationCount: useNotificationHistoryStore((s) => s.unreadCount),
+  });
   const loadAlerts = useAlertStore((s) => s.loadAlerts);
   const { data: safeToSpendData, hasEnoughData: hasSafeToSpend } = useSafeToSpend();
 
@@ -115,6 +121,7 @@ export function useHomeScreenData() {
       if (!currentAccountId) return;
       loadAlerts();
       useInvitationStore.getState().loadInvitations();
+      void useNotificationHistoryStore.getState().load();
 
       // Retry the two loads that have no other second chance, and ONLY when
       // the server has never answered for them this session (`lastPullAt ===
@@ -171,6 +178,7 @@ export function useHomeScreenData() {
         loadProfile(),
         loadAlerts(),
         useInvitationStore.getState().loadInvitations(),
+        useNotificationHistoryStore.getState().load(),
       ];
       if (currentAccountType === 'investment') {
         promises.push(loadInvestmentSummary());

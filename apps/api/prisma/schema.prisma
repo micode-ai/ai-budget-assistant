@@ -186,6 +186,7 @@ model User {
   // Away mode: logging nudges (tracking gap, activation, wrapped, close-out) are silenced until the end of this UTC day.
   nudgesPausedUntil          DateTime?             @map("nudges_paused_until")
   heldPushes                 HeldPush[]
+  userNotifications          UserNotification[]
   voiceDigestEnabled         Boolean               @default(false) @map("voice_digest_enabled")
   voiceDigestDay             Int                   @default(1) @map("voice_digest_day")
   voiceDigestHour            Int                   @default(8) @map("voice_digest_hour")
@@ -3599,6 +3600,30 @@ model HeldPush {
   @@index([releaseAt])
   @@index([userId])
   @@map("held_pushes")
+}
+
+/// Notification history (docs/contracts/notification-history-inbox.md): the text of a push as sent.
+/// `accountId`/`groupId`/`expenseId` scope who may still read it; kept 60 days.
+model UserNotification {
+  id        String    @id @default(uuid())
+  userId    String    @map("user_id")
+  type      String?
+  title     String
+  body      String
+  data      Json?
+  accountId String?   @map("account_id")
+  groupId   String?   @map("group_id")
+  expenseId String?   @map("expense_id")
+  dedupKey  String?   @map("dedup_key")
+  readAt    DateTime? @map("read_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, dedupKey])
+  @@index([userId, createdAt])
+  @@index([createdAt])
+  @@map("user_notifications")
 }
 
 /// Consumption on a utility bill (docs/contracts/utility-bill-readings.md): one expense, one reading.

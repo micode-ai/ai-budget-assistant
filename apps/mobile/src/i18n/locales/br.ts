@@ -1386,6 +1386,9 @@ export default {
     logFailed: 'A despesa foi salva, mas não foi possível adicionar a entrada do registro de combustível. Adicione-a na tela da despesa.',
   },
   alerts: {
+    tabNotifications: 'Notificações',
+    notificationsEmpty: 'Nenhuma notificação nos últimos 60 dias',
+    notificationsLoadFailed: 'Não foi possível carregar as notificações',
     title: 'Alertas',
     empty: "Nenhum alerta ainda. Vamos avisar você quando algo incomum acontecer com seu dinheiro.",
     markAllRead: 'Marcar tudo como lido',

@@ -139,7 +139,7 @@ describe('LeafletPromoPushCron', () => {
     const [userId, title, body, data, type] = notifications.sendToUser.mock.calls[0];
     expect(userId).toBe('user-1');
     expect(type).toBe('leaflet_promo');
-    expect(data).toEqual({ type: 'leaflet_promo', pushKey: log.rows[0].id });
+    expect(data).toEqual({ type: 'leaflet_promo', pushKey: log.rows[0].id, accountId: 'acc-1' });
     expect(log.rows).toHaveLength(1);
     expect(log.rows[0]).toMatchObject({ accountId: 'acc-1', type: 'leaflet_promo', dedupKey: 'key-Masło Łaciate 200g' });
     expect(title('en')).toBe(ni18n.leafletPromoTitle('en'));

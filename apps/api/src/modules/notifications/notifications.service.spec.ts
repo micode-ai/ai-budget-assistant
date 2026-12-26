@@ -1,10 +1,12 @@
 import { Test } from '@nestjs/testing';
 import { NotificationsService } from './notifications.service';
 import { PrismaService } from '../../database/prisma.service';
+import { NotificationHistoryService } from './notification-history.service';
 
 describe('NotificationsService.sendToUser — trip_settle_up preference gate', () => {
   let service: NotificationsService;
   let prisma: any;
+  const history = { record: jest.fn() };
   let fetchMock: jest.Mock;
 
   beforeEach(async () => {
@@ -22,7 +24,11 @@ describe('NotificationsService.sendToUser — trip_settle_up preference gate', (
     (global as any).fetch = fetchMock;
 
     const module = await Test.createTestingModule({
-      providers: [NotificationsService, { provide: PrismaService, useValue: prisma }],
+      providers: [
+        NotificationsService,
+        { provide: PrismaService, useValue: prisma },
+        { provide: NotificationHistoryService, useValue: history },
+      ],
     }).compile();
     service = module.get(NotificationsService);
   });
@@ -73,6 +79,7 @@ describe('NotificationsService.sendToUser — trip_settle_up preference gate', (
 describe('NotificationsService — group_reminder preference gate (ABA-653)', () => {
   let service: NotificationsService;
   let prisma: any;
+  const history = { record: jest.fn() };
   let fetchMock: jest.Mock;
 
   beforeEach(async () => {
@@ -83,7 +90,11 @@ describe('NotificationsService — group_reminder preference gate (ABA-653)', ()
     });
     (global as any).fetch = fetchMock;
     const module = await Test.createTestingModule({
-      providers: [NotificationsService, { provide: PrismaService, useValue: prisma }],
+      providers: [
+        NotificationsService,
+        { provide: PrismaService, useValue: prisma },
+        { provide: NotificationHistoryService, useValue: history },
+      ],
     }).compile();
     service = module.get(NotificationsService);
   });
@@ -132,6 +143,7 @@ describe('NotificationsService — group_reminder preference gate (ABA-653)', ()
 describe('NotificationsService.sendToUser — leaflet_promo preference gate (Gazetka match)', () => {
   let service: NotificationsService;
   let prisma: any;
+  const history = { record: jest.fn() };
   let fetchMock: jest.Mock;
 
   beforeEach(async () => {
@@ -142,7 +154,11 @@ describe('NotificationsService.sendToUser — leaflet_promo preference gate (Gaz
     });
     (global as any).fetch = fetchMock;
     const module = await Test.createTestingModule({
-      providers: [NotificationsService, { provide: PrismaService, useValue: prisma }],
+      providers: [
+        NotificationsService,
+        { provide: PrismaService, useValue: prisma },
+        { provide: NotificationHistoryService, useValue: history },
+      ],
     }).compile();
     service = module.get(NotificationsService);
   });
@@ -172,6 +188,7 @@ describe('NotificationsService.sendToUser — leaflet_promo preference gate (Gaz
 describe('NotificationsService — quiet hours', () => {
   let service: NotificationsService;
   let prisma: any;
+  const history = { record: jest.fn() };
   let fetchMock: jest.Mock;
 
   const user = (over: Record<string, unknown> = {}) => ({
@@ -196,7 +213,11 @@ describe('NotificationsService — quiet hours', () => {
     });
     (global as any).fetch = fetchMock;
     const module = await Test.createTestingModule({
-      providers: [NotificationsService, { provide: PrismaService, useValue: prisma }],
+      providers: [
+        NotificationsService,
+        { provide: PrismaService, useValue: prisma },
+        { provide: NotificationHistoryService, useValue: history },
+      ],
     }).compile();
     service = module.get(NotificationsService);
     jest.useFakeTimers().setSystemTime(new Date('2026-11-26T23:30:00Z'));
@@ -276,5 +297,32 @@ describe('NotificationsService — quiet hours', () => {
     prisma.heldPush.findMany.mockResolvedValue([held(), held({ id: 'h2' })]);
     prisma.heldPush.deleteMany.mockRejectedValueOnce(new Error('db')).mockResolvedValue({ count: 1 });
     expect(await service.releaseHeldPushes()).toBe(1);
+  });
+});
+
+describe('NotificationsService — notification history', () => {
+  const user = { pushToken: null, language: 'en', notifyDebtReminders: true, notifyBudgetAlerts: false };
+  let history: { record: jest.Mock };
+  let service: NotificationsService;
+
+  beforeEach(() => {
+    history = { record: jest.fn() };
+    const prisma = { user: { findUnique: jest.fn().mockResolvedValue(user) } };
+    service = new NotificationsService(prisma as any, history as any);
+  });
+
+  it('records for a user with no push token and still reports the push as not sent', async () => {
+    await expect(service.sendToUser('u1', 't', 'b', { debtId: 'd1' }, 'debt_reminder')).resolves.toBe(false);
+    expect(history.record).toHaveBeenCalledWith('u1', { type: 'debt_reminder', title: 't', body: 'b', data: { debtId: 'd1' } });
+  });
+
+  it('does not record a type the user switched off', async () => {
+    await service.sendToUser('u1', 't', 'b', {}, 'budget_alert');
+    expect(history.record).not.toHaveBeenCalled();
+  });
+
+  it('keeps the route type an untyped sender put in data', async () => {
+    await service.sendToUser('u1', 't', 'b', { type: 'wishlist_ready' });
+    expect(history.record.mock.calls[0][1].type).toBe('wishlist_ready');
   });
 });

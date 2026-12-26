@@ -127,6 +127,10 @@ describe('selectUnreadAlerts', () => {
 });
 
 describe('alertsBadgeCount', () => {
+  it('counts unread history entries', () => {
+    expect(alertsBadgeCount({ unreadCount: 1, invitationCount: 0, notificationCount: 2 })).toBe(3);
+  });
+
   it('lights the badge for a pending invitation with no unread alerts', () => {
     expect(alertsBadgeCount({ unreadCount: 0, invitationCount: 1 })).toBe(1);
   });

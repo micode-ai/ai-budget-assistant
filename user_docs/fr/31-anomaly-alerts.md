@@ -15,6 +15,10 @@
 - Chaque alerte est également enregistrée dans le fil d'alertes — appuyez sur l'icône de cloche sur l'écran d'accueil. Les utilisateurs web voient le même fil.
 - Appuyez sur une alerte pour ouvrir la dépense associée, marquer les alertes comme lues ou les ignorer avec le bouton ✕.
 
+## Vos notifications des 60 derniers jours
+
+Ouvrez la cloche et choisissez l’onglet **Notifications** pour retrouver les alertes envoyées par l’application : avertissements de budget, rappels de dettes et de factures, dépenses partagées, etc. Cela fonctionne aussi sur le web, où les notifications push n’arrivent pas. Touchez une entrée pour ouvrir l’écran concerné. Les alertes d’activité inhabituelle et les invitations restent dans leurs propres onglets, et les rappels de saisie des dépenses n’y figurent pas. Les entrées sont conservées 60 jours.
+
 ## Paramètres
 
 Vous pouvez activer ou désactiver les notifications push d'anomalies dans **Paramètres → Notifications → Alertes d'anomalies**. Le fil d'alertes continue de fonctionner même si les notifications push sont désactivées.

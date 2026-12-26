@@ -1392,6 +1392,9 @@ export default {
     logFailed: 'The expense is saved, but the fuel log entry could not be added. Add it from the expense screen.',
   },
   alerts: {
+    tabNotifications: 'Notifications',
+    notificationsEmpty: 'No notifications in the last 60 days',
+    notificationsLoadFailed: 'Could not load notifications',
     title: 'Alerts',
     empty: "No alerts yet. We'll notify you when something unusual happens with your money.",
     markAllRead: 'Mark all read',

@@ -4707,6 +4707,10 @@ Obie wersje są zsynchronizowane — używaj tej, która pasuje w danej chwili.
 - Każdy alert jest też zapisywany w kanale alertów — kliknij ikonę dzwonka na ekranie głównym. Użytkownicy webowi widzą ten sam kanał.
 - Kliknij alert, aby otworzyć powiązany wydatek, oznaczyć alerty jako przeczytane lub odrzucić je przyciskiem ✕.
 
+## Twoje powiadomienia z ostatnich 60 dni
+
+Otwórz dzwonek i wybierz kartę **Powiadomienia**, aby znaleźć alerty wysłane przez aplikację: ostrzeżenia o budżecie, przypomnienia o długach i rachunkach, wspólne wydatki i pozostałe. Działa to także w wersji webowej, do której powiadomienia push nie docierają. Stuknij wpis, aby otworzyć ekran, którego dotyczy. Alerty o nietypowej aktywności i zaproszenia mają własne karty, a przypomnień o zapisywaniu wydatków tu nie ma. Wpisy są przechowywane przez 60 dni.
+
 ## Ustawienia
 
 Możesz włączyć lub wyłączyć powiadomienia push o anomaliach w **Ustawienia → Powiadomienia → Alerty anomalii**. Kanał alertów działa nawet po wyłączeniu powiadomień push.

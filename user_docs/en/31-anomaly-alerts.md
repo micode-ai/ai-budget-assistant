@@ -15,6 +15,10 @@
 - Every alert is also saved in the alerts feed — tap the bell icon on the home screen. Web users see the same feed.
 - Tap an alert to open the related expense, mark alerts as read, or dismiss them with the ✕ button.
 
+## Your notifications for the last 60 days
+
+Open the bell and choose the **Notifications** tab to find the alerts the app has sent you: budget warnings, debt and bill reminders, shared expenses and the rest. It works on the web too, where push notifications don’t arrive. Tap an entry to open the screen it is about. Unusual-activity alerts and invitations stay on their own tabs, and reminders to log your spending aren’t listed. Entries are kept for 60 days.
+
 ## Settings
 
 You can turn anomaly push notifications on or off in **Settings → Notifications → Anomaly alerts**. The alerts feed keeps working even when push is off.

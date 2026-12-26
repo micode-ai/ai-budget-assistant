@@ -18,6 +18,9 @@ import { useAccountStore } from '@/stores/accountStore';
 import { showAlert } from '@/utils/alert';
 import { useInvitationStore } from '@/stores/invitationStore';
 import { InvitationCard } from '@/components/alerts/InvitationCard';
+import { NotificationRow } from '@/components/alerts/NotificationRow';
+import { openNotification } from '@/features/notifications/openNotification';
+import { useNotificationHistoryStore } from '@/stores/notificationHistoryStore';
 import { renderAlertBody, TYPE_ICON } from '@/features/alerts/alertPresentation';
 import { openAlertTargets as openAlertTargetsImpl } from '@/features/alerts/resolveAlertExpense';
 import { buildMarkRecurringUpdate, isMergeableDuplicate } from '@/features/dashboard/attentionActions';
@@ -41,9 +44,19 @@ export default function AlertsScreen() {
   const { alerts, isLoading, unreadCount, loadAlerts, markRead, markAllRead, dismiss, markNormal } =
     useAlertStore();
   const params = useLocalSearchParams<{ tab?: string }>();
-  const [activeTab, setActiveTab] = React.useState<'alerts' | 'invitations'>(
-    params.tab === 'invitations' ? 'invitations' : 'alerts',
-  );
+  const notifications = useNotificationHistoryStore((s) => s.items);
+  const unreadNotifications = useNotificationHistoryStore((s) => s.unreadCount);
+  const notificationsLoading = useNotificationHistoryStore((s) => s.isLoading);
+  const notificationsFailed = useNotificationHistoryStore((s) => s.loadFailed);
+  const loadNotifications = useNotificationHistoryStore((s) => s.load);
+  const markAllNotificationsRead = useNotificationHistoryStore((s) => s.markAllRead);
+  const [activeTab, setActiveTab] = React.useState<'alerts' | 'invitations' | 'notifications'>(() => {
+    if (params.tab === 'invitations' || params.tab === 'notifications') return params.tab;
+    // A badge lit only by the history opens on the history.
+    return useAlertStore.getState().unreadCount === 0 && useNotificationHistoryStore.getState().unreadCount > 0
+      ? 'notifications'
+      : 'alerts';
+  });
   const { invitations, isLoading: invitationsLoading, loadInvitations, respond } = useInvitationStore();
   const canEdit = useAccountStore((s) => s.canEdit());
 
@@ -54,6 +67,10 @@ export default function AlertsScreen() {
   useEffect(() => {
     loadInvitations();
   }, [loadInvitations]);
+
+  useEffect(() => {
+    loadNotifications();
+  }, [loadNotifications]);
 
   const handleAccept = async (id: string) => {
     try {
@@ -216,10 +233,18 @@ export default function AlertsScreen() {
     );
   };
 
-  const headerRight =
-    canEdit && unreadCount > 0
+  // The history is the reader's own, so a viewer may mark it read; alerts are account data.
+  const markAllAction =
+    activeTab === 'notifications'
+      ? unreadNotifications > 0
+        ? markAllNotificationsRead
+        : undefined
+      : canEdit && unreadCount > 0
+        ? markAllRead
+        : undefined;
+  const headerRight = markAllAction
       ? () => (
-          <TouchableOpacity onPress={() => markAllRead()} hitSlop={8}>
+          <TouchableOpacity onPress={() => markAllAction()} hitSlop={8}>
             <Text style={styles.markAllRead}>{t('alerts.markAllRead')}</Text>
           </TouchableOpacity>
         )
@@ -250,8 +275,50 @@ export default function AlertsScreen() {
             {invitations.length > 0 ? ` (${invitations.length})` : ''}
           </Text>
         </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.tabButton, activeTab === 'notifications' && styles.tabButtonActive]}
+          onPress={() => setActiveTab('notifications')}
+        >
+          <Text style={[styles.tabText, activeTab === 'notifications' && styles.tabTextActive]} numberOfLines={1}>
+            {t('alerts.tabNotifications')}
+          </Text>
+        </TouchableOpacity>
       </View>
-      {activeTab === 'invitations' ? (
+      {activeTab === 'notifications' ? (
+        notifications.length === 0 ? (
+          <View style={styles.center}>
+            {notificationsLoading ? (
+              <ActivityIndicator size="large" color={theme.colors.primary} />
+            ) : notificationsFailed ? (
+              <>
+                <Ionicons name="cloud-offline-outline" size={56} color={theme.colors.textTertiary} />
+                <Text style={styles.emptyText}>{t('alerts.notificationsLoadFailed')}</Text>
+                <TouchableOpacity onPress={() => loadNotifications()} hitSlop={8}>
+                  <Text style={styles.retryText}>{t('common.retry')}</Text>
+                </TouchableOpacity>
+              </>
+            ) : (
+              <>
+                <Ionicons name="notifications-off-outline" size={56} color={theme.colors.textTertiary} />
+                <Text style={styles.emptyText}>{t('alerts.notificationsEmpty')}</Text>
+              </>
+            )}
+          </View>
+        ) : (
+          <FlatList
+            data={notifications}
+            keyExtractor={(item) => item.id}
+            renderItem={({ item }) => (
+              <View style={styles.historyItem}>
+                <NotificationRow notification={item} onPress={() => void openNotification(item)} />
+              </View>
+            )}
+            contentContainerStyle={styles.listContent}
+            refreshControl={<RefreshControl refreshing={notificationsLoading} onRefresh={loadNotifications} />}
+            showsVerticalScrollIndicator={false}
+          />
+        )
+      ) : activeTab === 'invitations' ? (
         invitationsLoading && invitations.length === 0 ? (
           <View style={styles.center}>
             <ActivityIndicator size="large" color={theme.colors.primary} />
@@ -407,6 +474,13 @@ const createStyles = (theme: Theme) => ({
   },
   markRecurringText: {
     ...theme.textStyles.bodySmMedium,
+    color: theme.colors.primary,
+  },
+  historyItem: {
+    marginBottom: theme.spacing[3],
+  },
+  retryText: {
+    ...theme.textStyles.bodyMedium,
     color: theme.colors.primary,
   },
   markAllRead: {

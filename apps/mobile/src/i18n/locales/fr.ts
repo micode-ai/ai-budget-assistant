@@ -1388,6 +1388,9 @@ export default {
     logFailed: "La dépense est enregistrée, mais l'entrée du carnet de carburant n'a pas pu être ajoutée. Ajoutez-la depuis l'écran de la dépense.",
   },
   alerts: {
+    tabNotifications: 'Notifications',
+    notificationsEmpty: 'Aucune notification ces 60 derniers jours',
+    notificationsLoadFailed: 'Impossible de charger les notifications',
     title: 'Alertes',
     empty: "Pas encore d'alertes. Nous vous préviendrons en cas d'activité inhabituelle.",
     markAllRead: 'Tout marquer comme lu',

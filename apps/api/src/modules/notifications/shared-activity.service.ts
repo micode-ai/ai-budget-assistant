@@ -69,7 +69,7 @@ export class SharedActivityService {
         members.map((m: { userId: string }) => m.userId),
         (lang) => ni18n.sharedExpenseTitle(lang, params),
         (lang) => ni18n.sharedExpenseBody(lang, params),
-        { type: 'shared_expense', accountId, creatorUserId },
+        { type: 'shared_expense', accountId, creatorUserId, expenseId },
         'shared_expense',
       );
     } catch (error) {

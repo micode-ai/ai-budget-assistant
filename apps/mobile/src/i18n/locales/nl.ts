@@ -1388,6 +1388,9 @@ export default {
     logFailed: 'De uitgave is opgeslagen, maar het tanklogboek-item kon niet worden toegevoegd. Voeg het toe via het uitgavescherm.',
   },
   alerts: {
+    tabNotifications: 'Meldingen',
+    notificationsEmpty: 'Geen meldingen in de afgelopen 60 dagen',
+    notificationsLoadFailed: 'Meldingen konden niet worden geladen',
     title: 'Meldingen',
     empty: 'Nog geen meldingen. We laten het weten als er iets ongewoons gebeurt met je geld.',
     markAllRead: 'Alles als gelezen markeren',

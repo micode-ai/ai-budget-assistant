@@ -4671,6 +4671,10 @@ Ambas se mantienen sincronizadas, así que usa la que mejor te venga en cada mom
 - Cada alerta también se guarda en el feed de alertas — toca el icono de campana en la pantalla de inicio. Los usuarios web ven el mismo feed.
 - Toca una alerta para abrir el gasto relacionado, marcar alertas como leídas o descartarlas con el botón ✕.
 
+## Tus notificaciones de los últimos 60 días
+
+Abre la campana y elige la pestaña **Notificaciones** para ver los avisos que la app te ha enviado: alertas de presupuesto, recordatorios de deudas y facturas, gastos compartidos y demás. También funciona en la web, donde las notificaciones push no llegan. Toca una entrada para abrir la pantalla correspondiente. Las alertas de actividad inusual y las invitaciones siguen en sus propias pestañas, y los recordatorios para anotar gastos no aparecen. Las entradas se conservan 60 días.
+
 ## Ajustes
 
 Puedes activar o desactivar las notificaciones push de anomalías en **Ajustes → Notificaciones → Alertas de anomalías**. El feed de alertas sigue funcionando aunque el push esté desactivado.

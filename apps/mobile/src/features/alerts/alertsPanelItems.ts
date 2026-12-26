@@ -74,9 +74,12 @@ export function buildAlertsPanelItems({
 export function alertsBadgeCount({
   unreadCount,
   invitationCount,
+  notificationCount = 0,
 }: {
   unreadCount: number;
   invitationCount: number;
+  /** Unread entries of the notification history. */
+  notificationCount?: number;
 }): number {
-  return unreadCount + invitationCount;
+  return unreadCount + invitationCount + notificationCount;
 }

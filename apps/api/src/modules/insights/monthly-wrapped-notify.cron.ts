@@ -63,7 +63,6 @@ export class MonthlyWrappedNotifyCron {
         this.prisma.user.findMany({
           where: {
             notifyMonthlyWrapped: true,
-            pushToken: { not: null },
             isActive: true,
             defaultAccountId: { not: null },
           },
@@ -103,7 +102,7 @@ export class MonthlyWrappedNotifyCron {
               u.id,
               (lang) => ni18n.monthlyWrappedTitle(lang),
               (lang) => ni18n.monthlyWrappedBody(lang),
-              { type: 'monthly_wrapped', year, month },
+              { type: 'monthly_wrapped', year, month, accountId },
               'monthly_wrapped',
             )
             .catch(logFireAndForget(this.logger, 'MonthlyWrappedNotifyCron.sendToUser'));

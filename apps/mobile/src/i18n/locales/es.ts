@@ -1388,6 +1388,9 @@ export default {
     logFailed: 'El gasto se guardó, pero no se pudo añadir la entrada del registro de combustible. Añádela desde la pantalla del gasto.',
   },
   alerts: {
+    tabNotifications: 'Notificaciones',
+    notificationsEmpty: 'No hay notificaciones en los últimos 60 días',
+    notificationsLoadFailed: 'No se pudieron cargar las notificaciones',
     title: 'Alertas',
     empty: 'Aún no hay alertas. Te avisaremos cuando notemos algo inusual en tus finanzas.',
     markAllRead: 'Marcar todo como leído',

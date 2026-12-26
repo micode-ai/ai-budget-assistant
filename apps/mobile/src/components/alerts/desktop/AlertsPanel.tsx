@@ -10,6 +10,9 @@ import { useAlertStore } from '@/stores/alertStore';
 import { useInvitationStore } from '@/stores/invitationStore';
 import { useAccountStore } from '@/stores/accountStore';
 import { InvitationCard } from '@/components/alerts/InvitationCard';
+import { NotificationRow } from '@/components/alerts/NotificationRow';
+import { openNotification } from '@/features/notifications/openNotification';
+import { useNotificationHistoryStore } from '@/stores/notificationHistoryStore';
 import { renderAlertBody, TYPE_ICON } from '@/features/alerts/alertPresentation';
 import { buildAlertsPanelItems } from '@/features/alerts/alertsPanelItems';
 import { alertAction } from '@/features/dashboard/attentionActions';
@@ -32,6 +35,9 @@ const TITLE_ID = 'alerts-panel-title';
  * expense one: it reflects a real content asymmetry, not sloppiness.
  */
 const PANEL_WIDTH = 400;
+
+/** The panel shows the newest few; "See all" has the rest. */
+const PANEL_HISTORY_ROWS = 10;
 
 interface Props {
   onClose: () => void;
@@ -105,12 +111,20 @@ export function AlertsPanel({ onClose }: Props) {
   const loadInvitations = useInvitationStore((s) => s.loadInvitations);
   const respond = useInvitationStore((s) => s.respond);
 
+  const notifications = useNotificationHistoryStore((s) => s.items);
+  const unreadNotifications = useNotificationHistoryStore((s) => s.unreadCount);
+  const notificationsFailed = useNotificationHistoryStore((s) => s.loadFailed);
+  const isLoadingNotifications = useNotificationHistoryStore((s) => s.isLoading);
+  const loadNotifications = useNotificationHistoryStore((s) => s.load);
+  const markAllNotificationsRead = useNotificationHistoryStore((s) => s.markAllRead);
+
   const canEdit = useAccountStore((s) => s.canEdit());
   const alertTap = useAlertTapThrough({ canEdit });
 
   useEffect(() => {
     void loadAlerts();
     void loadInvitations();
+    void loadNotifications();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -141,7 +155,8 @@ export function AlertsPanel({ onClose }: Props) {
 
   const handleSeeAll = () => {
     onClose();
-    router.push('/alerts' as never);
+    // Only history to see: open the page on it rather than on an empty Alerts tab.
+    router.push((items.length === 0 && notifications.length > 0 ? '/alerts?tab=notifications' : '/alerts') as never);
   };
 
   return (
@@ -186,9 +201,12 @@ export function AlertsPanel({ onClose }: Props) {
             <Text nativeID={TITLE_ID} style={styles.title} numberOfLines={1}>
               {t('alerts.title')}
             </Text>
-            {unreadCount > 0 && (
+            {(unreadCount > 0 || unreadNotifications > 0) && (
               <Pressable
-                onPress={() => void markAllRead()}
+                onPress={() => {
+                  if (unreadCount > 0) void markAllRead();
+                  if (unreadNotifications > 0) markAllNotificationsRead();
+                }}
                 accessibilityRole="button"
                 style={styles.markAll}
               >
@@ -206,8 +224,8 @@ export function AlertsPanel({ onClose }: Props) {
           </View>
 
           <ScrollView style={styles.list} contentContainerStyle={styles.listContent}>
-            {items.length === 0 ? (
-              isLoadingAlerts ? (
+            {items.length === 0 && notifications.length === 0 ? (
+              isLoadingAlerts || isLoadingNotifications ? (
                 <ActivityIndicator
                   size="small"
                   color={theme.colors.primary}
@@ -225,7 +243,9 @@ export function AlertsPanel({ onClose }: Props) {
                     size={28}
                     color={theme.colors.textTertiary}
                   />
-                  <Text style={styles.emptyText}>{t('alerts.empty')}</Text>
+                  <Text style={styles.emptyText}>
+                    {t(notificationsFailed ? 'alerts.notificationsLoadFailed' : 'alerts.empty')}
+                  </Text>
                   <Text style={styles.emptySubText}>{t('alerts.invitationsEmpty')}</Text>
                 </View>
               )
@@ -259,6 +279,21 @@ export function AlertsPanel({ onClose }: Props) {
                   />
                 ),
               )
+            )}
+            {notifications.length > 0 && (
+              <>
+                <Text style={styles.sectionTitle}>{t('alerts.tabNotifications')}</Text>
+                {notifications.slice(0, PANEL_HISTORY_ROWS).map((n) => (
+                  <NotificationRow
+                    key={n.id}
+                    notification={n}
+                    onPress={() => {
+                      onClose();
+                      void openNotification(n);
+                    }}
+                  />
+                ))}
+              </>
             )}
           </ScrollView>
 
@@ -413,6 +448,11 @@ const createStyles = (theme: Theme) => ({
   listContent: {
     padding: theme.spacing[3],
     gap: theme.spacing[2],
+  },
+  sectionTitle: {
+    ...theme.textStyles.caption,
+    color: theme.colors.textSecondary,
+    marginTop: theme.spacing[2],
   },
   spinner: {
     paddingVertical: theme.spacing[8],

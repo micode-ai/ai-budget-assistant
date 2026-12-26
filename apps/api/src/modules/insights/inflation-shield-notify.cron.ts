@@ -73,7 +73,7 @@ export class InflationShieldNotifyCron {
         if (!(await this.ledger.tryRecord(account.id, 'inflation_shield', key))) continue;
 
         const members = await this.prisma.accountMember.findMany({
-          where: { accountId: account.id, user: { pushToken: { not: null }, isActive: true } },
+          where: { accountId: account.id, user: { isActive: true } },
           select: { userId: true },
         });
         if (!members.length) continue;
@@ -85,7 +85,7 @@ export class InflationShieldNotifyCron {
               m.userId,
               (lang) => ni18n.inflationShieldTitle(lang),
               (lang) => ni18n.inflationShieldBody(lang, top.canonicalName, monthlyChangePct),
-              { type: 'inflation_shield' },
+              { type: 'inflation_shield', accountId: account.id },
               'inflation_shield',
             )
             .catch(logFireAndForget(this.logger, 'InflationShieldNotifyCron.sendToUser'));
