@@ -98,12 +98,23 @@ Na tela Transações no modo largo, você pode trabalhar sem pegar no mouse:
 
 Esses atalhos só funcionam quando o cursor não está dentro de uma caixa de texto, e só em uma tela larga — o layout de celular não os usa.
 
+## Arrastar e soltar arquivos
+
+Em uma tela larga você pode arrastar um arquivo do computador direto para o app.
+
+- **Um extrato bancário** (CSV, XLSX, OFX) solto na tela Transações abre a prévia da importação, onde você confere as linhas antes de salvar.
+- **Uma foto de recibo** solta na tela Transações é escaneada e você confirma a despesa.
+- **Um PDF** pode ser um ou outro, então o app pergunta: **Recibo** ou **Extrato bancário**.
+- **Sobre uma transação aberta:** PDFs e imagens são anexados aos **Documentos** dela (até 3 arquivos).
+
+A tela Transações aceita um arquivo por vez. Observadores não podem soltar arquivos.
+
 ## Limitações
 
 A versão web é uma companheira do app no celular, não uma substituta completa. Alguns recursos funcionam de forma diferente no navegador:
 
 - **Sem modo offline.** O app no celular guarda uma cópia local dos seus dados para funcionar sem conexão. O app web **não** — ele mostra só o que o servidor retorna e precisa de conexão com a internet. Nada fica em cache no seu computador.
-- **A leitura de recibos e a entrada por voz são limitadas.** A captura pela câmera, o OCR de fotos e a gravação de voz funcionam de forma limitada ou não estão disponíveis no navegador. Use o app no celular para recibos e voz.
+- **Câmera e voz são limitadas.** Tirar fotos e gravar voz pode não funcionar no navegador. Arquivos de recibos podem ser escaneados.
 - **Sem login biométrico.** O login com Face ID / impressão digital só existe no celular. Na web, você entra com seu e-mail e sua senha toda vez.
 
 ## Dicas

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useExpenseDraftStore } from '@/stores/expenseDraftStore';
+import type { ExpenseCreatePrefill } from '@/components/expenses/create/ExpenseCreateForm';
 
 const RESUME_DRAFT = { resumeDraft: '1' };
 
@@ -12,13 +13,19 @@ const RESUME_DRAFT = { resumeDraft: '1' };
 export function useDesktopCreateDialog() {
   const [createKind, setCreateKind] = useState<'expense' | 'income' | null>(null);
   const [resumingDraft, setResumingDraft] = useState(false);
+  const [prefill, setPrefill] = useState<ExpenseCreatePrefill>();
   const hasDraft = useExpenseDraftStore((s) => !!s.draft);
 
   return {
     createKind,
-    createInitial: resumingDraft ? RESUME_DRAFT : undefined,
+    createInitial: resumingDraft ? RESUME_DRAFT : prefill,
     hasDraft,
     openCreate: (kind: 'expense' | 'income') => setCreateKind(kind),
+    /** The receipt card's "Edit": the expense form with what the scan read. */
+    openPrefilled: (initial: ExpenseCreatePrefill) => {
+      setPrefill(initial);
+      setCreateKind('expense');
+    },
     resumeDraft: () => {
       setResumingDraft(true);
       setCreateKind('expense');
@@ -26,6 +33,7 @@ export function useDesktopCreateDialog() {
     closeCreate: () => {
       setCreateKind(null);
       setResumingDraft(false);
+      setPrefill(undefined);
     },
   };
 }

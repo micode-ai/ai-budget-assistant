@@ -4645,12 +4645,23 @@ Na szerokim ekranie Transakcji możesz pracować bez sięgania po myszkę:
 
 Działają tylko wtedy, gdy kursor nie znajduje się w polu tekstowym, i tylko na dużym ekranie — układ telefonu ich nie używa.
 
+## Przeciąganie plików
+
+Na szerokim ekranie możesz przeciągnąć plik z komputera prosto do aplikacji.
+
+- **Wyciąg bankowy** (CSV, XLSX, OFX) upuszczony na ekran Transakcje otwiera podgląd importu, w którym sprawdzasz wiersze przed zapisaniem.
+- **Zdjęcie paragonu** upuszczone na ekran Transakcje zostaje zeskanowane, a Ty potwierdzasz wydatek.
+- **PDF** może być jednym lub drugim, więc aplikacja pyta: **Paragon** czy **Wyciąg bankowy**.
+- **Na otwartą transakcję:** pliki PDF i obrazy trafiają do jej **Dokumentów** (do 3 plików).
+
+Ekran Transakcje przyjmuje po jednym pliku. Obserwatorzy nie mogą upuszczać plików.
+
 ## Ograniczenia
 
 Wersja webowa jest uzupełnieniem aplikacji mobilnej, a nie pełnym zamiennikiem. Kilka funkcji w przeglądarce działa inaczej:
 
 - **Brak trybu offline.** Aplikacja mobilna przechowuje lokalną kopię danych, więc działa bez połączenia. Wersja webowa — **nie**: pokazuje tylko to, co zwróci serwer, i wymaga połączenia z internetem. Nic nie jest buforowane na komputerze.
-- **Skanowanie paragonów i wprowadzanie głosowe są ograniczone.** Zdjęcia z aparatu, rozpoznawanie zdjęć (OCR) i nagrywanie głosu w przeglądarce są ograniczone lub niedostępne. Do paragonów i głosu używaj aplikacji mobilnej.
+- **Aparat i głos działają w ograniczonym zakresie.** Robienie zdjęć i nagrywanie głosu może nie działać w przeglądarce. Pliki paragonów nadal można zeskanować.
 - **Brak logowania biometrycznego.** Logowanie przez Face ID / odcisk palca jest tylko w aplikacji mobilnej. W wersji webowej za każdym razem logujesz się e-mailem i hasłem.
 
 ## Wskazówki

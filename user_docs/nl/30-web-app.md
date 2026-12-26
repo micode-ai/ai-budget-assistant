@@ -93,12 +93,23 @@ Op het brede scherm Transacties kun je werken zonder de muis te gebruiken:
 
 Ze werken alleen als de cursor niet in een tekstveld staat, en alleen op een groot scherm — de telefoonindeling gebruikt ze niet.
 
+## Bestanden slepen en neerzetten
+
+Op een breed scherm kunt u een bestand vanaf uw computer zo in de app slepen.
+
+- **Een bankafschrift** (CSV, XLSX, OFX) op het scherm Transacties opent het importvoorbeeld, waar u de regels controleert voordat er iets wordt opgeslagen.
+- **Een foto van een bon** op het scherm Transacties wordt gescand, en u bevestigt de uitgave.
+- **Een PDF** kan beide zijn, dus de app vraagt: **Bon** of **Bankafschrift**.
+- **Op een geopende transactie:** PDF’s en afbeeldingen worden aan de **Documenten** toegevoegd (maximaal 3 bestanden).
+
+Het scherm Transacties neemt één bestand tegelijk aan. Kijkers kunnen geen bestanden neerzetten.
+
 ## Beperkingen
 
 De webversie is een aanvulling op de mobiele app, geen volledige vervanging. Een paar functies werken anders in de browser:
 
 - **Geen offline-modus.** De mobiele app bewaart een lokale kopie van je gegevens en werkt zonder verbinding. De web-app **niet** — die toont alleen wat de server teruggeeft en heeft een internetverbinding nodig. Er wordt niets op je computer opgeslagen.
-- **Bonnen scannen en spraakinvoer zijn beperkt.** Camera-opname, foto-OCR en spraakopname zijn beperkt of niet beschikbaar in de browser. Gebruik de mobiele app voor bonnen en spraak.
+- **Camera en spraak zijn beperkt.** Foto’s maken en spraak opnemen werkt in de browser mogelijk niet. Bonbestanden kunnen wel worden gescand.
 - **Geen biometrisch inloggen.** Inloggen met Face ID / vingerafdruk is alleen voor mobiel. Op het web log je elke keer in met je e-mailadres en wachtwoord.
 
 ## Tips

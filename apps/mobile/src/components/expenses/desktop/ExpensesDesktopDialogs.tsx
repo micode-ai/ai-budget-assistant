@@ -12,6 +12,8 @@ import { BulkPetPickerSheet } from '@/components/pets/BulkPetPickerSheet';
 import type { LedgerRow } from '@/features/expenses/desktopTable';
 import { ExpenseDialog } from './ExpenseDialog';
 import { CreateDialog } from './CreateDialog';
+import { ReceiptDialog } from './ReceiptDialog';
+import type { DroppedReceipt } from '@/features/fileDrop/useTransactionsFileDrop';
 import type { ExpenseCreatePrefill } from '@/components/expenses/create/ExpenseCreateForm';
 import { CategorizeDialog } from './CategorizeDialog';
 import { MoveAccountDialog } from './MoveAccountDialog';
@@ -45,6 +47,11 @@ interface Props {
   onCloseCreateDialog: () => void;
   /** Set when the expense dialog reopens the unfinished draft. */
   createInitial?: ExpenseCreatePrefill;
+
+  /** A receipt dropped on the screen, or `null`. */
+  droppedReceipt: DroppedReceipt | null;
+  onCloseReceipt: () => void;
+  onEditReceipt: (prefill: ExpenseCreatePrefill) => void;
 
   /** The categorize review, opened from one of the two uncategorized banners
    *  above `SummaryStrip` — `null` renders nothing, `'expense'`/`'income'`
@@ -128,6 +135,9 @@ export function ExpensesDesktopDialogs({
   createKind,
   createInitial,
   onCloseCreateDialog,
+  droppedReceipt,
+  onCloseReceipt,
+  onEditReceipt,
   showCategorize,
   onCloseCategorize,
   showBulkCategoryPicker,
@@ -173,6 +183,15 @@ export function ExpensesDesktopDialogs({
       {moveExpenseId && <MoveAccountDialog expenseId={moveExpenseId} onClose={onCloseMove} />}
 
       {createKind && <CreateDialog kind={createKind} initial={createInitial} onClose={onCloseCreateDialog} />}
+
+      {droppedReceipt && (
+        <ReceiptDialog
+          key={droppedReceipt.uri}
+          initialFile={droppedReceipt}
+          onClose={onCloseReceipt}
+          onEdit={onEditReceipt}
+        />
+      )}
 
       {showCategorize && <CategorizeDialog entityType={showCategorize} onClose={onCloseCategorize} />}
 

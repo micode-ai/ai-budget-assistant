@@ -98,12 +98,23 @@ No ecrã Transações em modo largo, pode trabalhar sem pegar no rato:
 
 Estes atalhos só funcionam quando o cursor não está dentro de uma caixa de texto, e só num ecrã largo — a disposição do telemóvel não os usa.
 
+## Arrastar e largar ficheiros
+
+Num ecrã largo pode arrastar um ficheiro do computador diretamente para a aplicação.
+
+- **Um extrato bancário** (CSV, XLSX, OFX) largado no ecrã Transações abre a pré-visualização da importação, onde verifica as linhas antes de guardar.
+- **Uma foto de um recibo** largada no ecrã Transações é digitalizada e confirma a despesa.
+- **Um PDF** pode ser qualquer um dos dois, por isso a aplicação pergunta: **Recibo** ou **Extrato bancário**.
+- **Sobre uma transação aberta:** PDF e imagens são anexados aos seus **Documentos** (até 3 ficheiros).
+
+O ecrã Transações aceita um ficheiro de cada vez. Os observadores não podem largar ficheiros.
+
 ## Limitações
 
 A versão web é uma companheira da aplicação móvel, não uma substituta completa. Algumas funcionalidades comportam-se de forma diferente no navegador:
 
 - **Sem modo offline.** A aplicação móvel guarda uma cópia local dos seus dados para funcionar sem ligação. A aplicação web **não** — mostra apenas o que o servidor devolve e precisa de ligação à internet. Nada fica guardado em cache no seu computador.
-- **A digitalização de talões e a introdução por voz são limitadas.** A captura pela câmara, o OCR de fotografias e a gravação de voz funcionam de forma limitada ou não estão disponíveis no navegador. Use a aplicação móvel para talões e voz.
+- **A câmara e a voz são limitadas.** Tirar fotos e gravar voz pode não funcionar no navegador. Os ficheiros de recibos podem ser digitalizados.
 - **Sem início de sessão biométrico.** O início de sessão com Face ID / impressão digital só existe no telemóvel. Na web, inicia sessão com o seu e-mail e a sua palavra-passe de cada vez.
 
 ## Dicas

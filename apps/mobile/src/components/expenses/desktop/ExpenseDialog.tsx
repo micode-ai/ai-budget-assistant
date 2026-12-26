@@ -23,6 +23,9 @@ import { ExpenseItemsSection } from '@/components/expenses/detail/ExpenseItemsSe
 import { ReceiptSection } from '@/components/expenses/detail/ReceiptSection';
 import { IncomeDocumentsSection } from '@/components/income/detail/IncomeDocumentsSection';
 import { ExpenseDocumentsSection } from '@/components/expenses/detail/ExpenseDocumentsSection';
+import type { DocumentsHandle } from '@/components/shared/DocumentsCard';
+import { FileDropOverlay } from '@/components/shared/FileDropOverlay';
+import { useFileDrop } from '@/hooks/useFileDrop';
 import { LocationSection } from '@/components/expenses/detail/LocationSection';
 import { FuelSection } from '@/components/expenses/detail/FuelSection';
 import { UtilityReadingSection } from '@/components/utilities/UtilityReadingSection';
@@ -152,6 +155,18 @@ export function ExpenseDialog({
   const description = isIncome ? row.income.description : row.expense.description;
   const title = hidden ? t('privateExpense.title') : description || t(isIncome ? 'nav.income' : 'dashboard.expense');
 
+  // A file dropped anywhere on the open dialog goes to the documents card. The ref is null
+  // until that card is on screen (documents still loading, or unreachable offline).
+  const documentsRef = useRef<DocumentsHandle>(null);
+  const fileDrop = useFileDrop({
+    onFiles: (files) => {
+      if (documentsRef.current) void documentsRef.current.addFiles(files);
+      else showAlert(t('common.error'), t('fileDrop.notReady'));
+    },
+    // Only the member who added an income may attach to it.
+    blocked: !canEdit || (row.kind === 'income' && row.income.userId !== viewerId),
+  });
+
   /**
    * `ExpenseDetailsCardHandle`/`IncomeDetailsCardHandle` expose only
    * `triggerSave()` — neither card reports whether any field was actually
@@ -199,6 +214,7 @@ export function ExpenseDialog({
       {/* Deliberately a raw <div>, not a themed RN View/Pressable — see the
           file-level comment for why it must carry no tabindex at all. */}
       <div
+        ref={fileDrop.dropRef}
         role="presentation"
         onClick={(e) => {
           if (e.target === e.currentTarget) requestClose();
@@ -220,6 +236,7 @@ export function ExpenseDialog({
           <ShareTransactionSheet visible={showShare} expense={row.expense} onClose={() => setShowShare(false)} />
         )}
         <View style={styles.panel}>
+          {fileDrop.dragOver && <FileDropOverlay title={t('fileDrop.dialogTitle')} />}
           <View style={styles.header}>
             <Text nativeID={TITLE_ID} style={styles.title} numberOfLines={1}>
               {title}
@@ -278,7 +295,7 @@ export function ExpenseDialog({
                   onRemoved={onClose}
                 />
                 {/* Same card as `app/income/[id].tsx`. */}
-                <IncomeDocumentsSection income={row.income} canEdit={canEdit} />
+                <IncomeDocumentsSection ref={documentsRef} income={row.income} canEdit={canEdit} />
               </>
             ) : (
               <>
@@ -332,6 +349,7 @@ export function ExpenseDialog({
                 />
                 {/* Invoice PDFs / warranty photos (ABA-942) — same order as `[id].tsx`. */}
                 <ExpenseDocumentsSection
+                  ref={documentsRef}
                   expenseId={row.expense.id}
                   canEdit={canEdit}
                   encrypted={!!row.expense.encryptedPayload}

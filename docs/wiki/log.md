@@ -617,6 +617,7 @@ Newest last within each section.
 - 2026-12-26 · [ABA-1047](https://github.com/micode-ai/ai-budget-assistant/issues/1090) — a signed-in user can change the password (`POST /auth/change-password`): second factor after the password, one write that ends other sessions. Pages: `auth.md`, `features/two-factor-authentication.md`.
 - 2026-12-26 · [ABA-1048](https://github.com/micode-ai/ai-budget-assistant/issues/1091) — a shared PDF or photo can be attached to an existing expense or income; an Android alert keeps only three buttons, so the share chooser is now an in-app dialog. Page: `features/share-to-capture.md`.
 - 2026-12-26 · [ABA-1049](https://github.com/micode-ai/ai-budget-assistant/issues/1092) — a finished account can be archived; `isActive` belongs to deletion, so archive has its own column and every unguarded write path checks it. Pages: new `features/account-archive.md`.
+- 2026-12-26 · [ABA-1050](https://github.com/micode-ai/ai-budget-assistant/issues/1093) — desktop file drop: a portalled dialog is its own drop target, and a refusing target must still cancel the browser default. Pages: desktop-file-drop.
 
 ## Queries
 

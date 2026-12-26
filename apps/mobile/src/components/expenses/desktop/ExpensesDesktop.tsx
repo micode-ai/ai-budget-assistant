@@ -40,6 +40,8 @@ import { useDesktopCreateDialog } from '@/features/expenses/useDesktopCreateDial
 import { useTransactionsHintSlots } from '@/features/contextHints/useTransactionsHintSlots';
 import { DesktopTopBar } from './DesktopTopBar';
 import { DesktopBulkBar } from './DesktopBulkBar';
+import { FileDropOverlay } from '@/components/shared/FileDropOverlay';
+import { useTransactionsFileDrop } from '@/features/fileDrop/useTransactionsFileDrop';
 
 /** The Map toggle only ever applied to the expenses stream (income carries no
  *  location) — mirrors the exact conditional `ExpensesMobile` uses, so a
@@ -145,12 +147,13 @@ export function ExpensesDesktop() {
   // Edit action (below); a plain row click always opens read-only, matching
   // the pre-existing behaviour for that path.
   const [dialogInitialEditing, setDialogInitialEditing] = useState(false);
-  const { createKind, createInitial, hasDraft, openCreate, resumeDraft, closeCreate } = useDesktopCreateDialog();
+  const { createKind, createInitial, hasDraft, openCreate, openPrefilled, resumeDraft, closeCreate } = useDesktopCreateDialog();
   // Task 10: the categorize review, opened from one of the two uncategorized
   // banners above `SummaryStrip`. Tri-state like `createKind` — `null` means
   // closed, `'expense'`/`'income'` says which banner opened it.
   const [showCategorize, setShowCategorize] = useState<'expense' | 'income' | null>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const fileDrop = useTransactionsFileDrop(canEdit);
 
   const {
     rows,
@@ -261,7 +264,7 @@ export function ExpensesDesktop() {
   // background row silently move or get toggled underneath it.
   // `showCategorize` too: typing a new category name while focus had left the
   // field (`n`) opened "New Expense" underneath the review and closed it.
-  const keyboardNavEnabled = !selectedRow && !createKind && !menuState && !showCategorize && !moveExpenseId;
+  const keyboardNavEnabled = !selectedRow && !createKind && !menuState && !showCategorize && !moveExpenseId && !fileDrop.receipt && !fileDrop.reading;
 
   // `/` focuses this screen's search box. `Ctrl`/`Cmd`+`K` used to as well;
   // it is now the shell's command palette on every desktop screen
@@ -324,7 +327,14 @@ export function ExpensesDesktop() {
   };
 
   return (
-    <View style={styles.root}>
+    <View ref={fileDrop.dropRef} style={styles.root}>
+      {(fileDrop.dragOver || fileDrop.reading) && (
+        <FileDropOverlay
+          busy={fileDrop.reading}
+          title={fileDrop.reading ? t('bankImport.analysing') : t('fileDrop.screenTitle')}
+          hint={fileDrop.reading ? undefined : t('fileDrop.screenHint')}
+        />
+      )}
       <DesktopTopBar
         searchInputRef={searchInputRef}
         searchQuery={searchQuery}
@@ -501,6 +511,12 @@ export function ExpensesDesktop() {
         createKind={createKind}
         createInitial={createInitial}
         onCloseCreateDialog={closeCreate}
+        droppedReceipt={fileDrop.receipt}
+        onCloseReceipt={fileDrop.closeReceipt}
+        onEditReceipt={(prefill) => {
+          fileDrop.closeReceipt();
+          openPrefilled(prefill);
+        }}
         showCategorize={showCategorize}
         onCloseCategorize={() => setShowCategorize(null)}
         showBulkCategoryPicker={multiSelect.showBulkCategoryPicker}

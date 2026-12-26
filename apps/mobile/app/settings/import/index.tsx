@@ -12,8 +12,7 @@ import { api } from '@/services/api';
 import { useImportStore } from '@/stores/importStore';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useIncomeStore } from '@/stores/incomeStore';
-import { isTierRequiredError } from '@/services/importErrors';
-import { useUpgradeStore } from '@/stores/upgradeStore';
+import { previewStatement } from '@/features/import/previewStatement';
 import { MIGRATION_ENTRIES, importEntriesFor, importSourceLabel } from '@/features/import/importEntries';
 
 // Only banks whose parser has been validated against a real export are shown.
@@ -37,9 +36,6 @@ export default function ImportHubScreen() {
   // reasonable reading was that the tap had done nothing.
   const [previewing, setPreviewing] = useState(false);
   const reset = useImportStore((s) => s.reset);
-  const setFileAsset = useImportStore((s) => s.setFileAsset);
-  const setPickedBankId = useImportStore((s) => s.setPickedBankId);
-  const setPickedMappingId = useImportStore((s) => s.setPickedMappingId);
 
   const loadMappings = useCallback(async () => {
     try {
@@ -113,24 +109,9 @@ export default function ImportHubScreen() {
       type: isPdf ? 'application/pdf' : 'text/csv',
     };
 
-    setFileAsset(file);
-    setPickedBankId(bankId ?? null);
-    setPickedMappingId(mappingId ?? null);
-
     setPreviewing(true);
     try {
-      const preview = await api.importBankPreview(file, { bankId, mappingId });
-      useImportStore.getState().setPreview(preview);
-      router.push('/settings/import/preview');
-    } catch (err) {
-      if (isTierRequiredError(err)) {
-        useUpgradeStore.getState().show(t('bankImport.aiPdfPaywall'), err.requiredTier ?? 'pro');
-        return;
-      }
-      showAlert(
-        t('bankImport.error.parseFailed'),
-        err instanceof Error ? err.message : String(err),
-      );
+      await previewStatement(file, { bankId, mappingId });
     } finally {
       setPreviewing(false);
     }

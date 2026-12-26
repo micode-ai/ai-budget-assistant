@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ExpenseDocumentMeta } from '@budget/shared-types';
 import { api } from '@/services/api';
-import { DocumentsCard } from '@/components/shared/DocumentsCard';
+import { DocumentsCard, type DocumentsHandle } from '@/components/shared/DocumentsCard';
 import { EXPENSE_DOCUMENTS_MAX } from '@/features/receipt/expenseDocuments';
 
 interface Props {
+  ref?: Ref<DocumentsHandle>;
   expenseId: string;
   canEdit?: boolean;
   /** E2EE expenses cannot hold documents (the server refuses). */
@@ -13,7 +14,7 @@ interface Props {
 }
 
 /** Invoice PDFs / warranty photos attached to one expense. */
-export function ExpenseDocumentsSection({ expenseId, canEdit = false, encrypted = false }: Props) {
+export function ExpenseDocumentsSection({ ref, expenseId, canEdit = false, encrypted = false }: Props) {
   const { t } = useTranslation();
   const [docs, setDocs] = useState<ExpenseDocumentMeta[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -45,6 +46,7 @@ export function ExpenseDocumentsSection({ expenseId, canEdit = false, encrypted 
 
   return (
     <DocumentsCard
+      ref={ref}
       title={t('expenseDocuments.title')}
       docs={docs}
       onChange={setDocs}

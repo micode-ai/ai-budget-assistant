@@ -4607,12 +4607,23 @@ Sur l'écran large des Transactions, vous pouvez travailler sans la souris :
 
 Ils ne fonctionnent que si le curseur n'est pas dans un champ de texte, et seulement sur un grand écran — la mise en page du téléphone ne les utilise pas.
 
+## Glisser-déposer des fichiers
+
+Sur un grand écran, vous pouvez faire glisser un fichier depuis votre ordinateur directement dans l’application.
+
+- **Un relevé bancaire** (CSV, XLSX, OFX) déposé sur l’écran Transactions ouvre l’aperçu d’import, où vous vérifiez les lignes avant tout enregistrement.
+- **Une photo de reçu** déposée sur l’écran Transactions est analysée, puis vous confirmez la dépense.
+- **Un PDF** peut être l’un ou l’autre : l’application demande **Reçu** ou **Relevé bancaire**.
+- **Sur une transaction ouverte :** les PDF et les images sont joints à ses **Documents** (jusqu’à 3 fichiers).
+
+L’écran Transactions prend un fichier à la fois. Les observateurs ne peuvent pas déposer de fichiers.
+
 ## Limitations
 
 La version web complète l’application mobile sans la remplacer entièrement. Quelques fonctions se comportent différemment dans le navigateur :
 
 - **Pas de mode hors ligne.** L’application mobile conserve une copie locale de vos données pour fonctionner sans connexion. La version web **non** — elle n’affiche que ce que renvoie le serveur et nécessite une connexion internet. Rien n’est mis en cache sur votre ordinateur.
-- **Le scan de reçus et la saisie vocale sont limités.** La capture par caméra, l’OCR de photos et l’enregistrement vocal sont dégradés ou indisponibles dans le navigateur. Utilisez l’application mobile pour les reçus et la voix.
+- **L’appareil photo et la voix sont limités.** La prise de photo et l’enregistrement vocal peuvent ne pas fonctionner dans le navigateur. Les fichiers de reçus peuvent tout de même être analysés.
 - **Pas de connexion biométrique.** La connexion par Face ID / empreinte est réservée au mobile. Sur le web, vous vous connectez à chaque fois avec votre e-mail et votre mot de passe.
 
 ## Astuces

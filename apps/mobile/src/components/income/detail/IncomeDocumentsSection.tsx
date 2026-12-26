@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ExpenseDocumentMeta, Income } from '@budget/shared-types';
 import { api } from '@/services/api';
@@ -7,10 +7,11 @@ import { useAccountStore } from '@/stores/accountStore';
 import { useEncryptionStore } from '@/stores/encryptionStore';
 import { useIncomeDocumentMarksStore } from '@/stores/incomeDocumentMarksStore';
 import { incomeRefs } from '@/hooks/useIncomeDocumentMarks';
-import { DocumentsCard } from '@/components/shared/DocumentsCard';
+import { DocumentsCard, type DocumentsHandle } from '@/components/shared/DocumentsCard';
 import { EXPENSE_DOCUMENTS_MAX } from '@/features/receipt/expenseDocuments';
 
 interface Props {
+  ref?: Ref<DocumentsHandle>;
   income: Income;
   canEdit?: boolean;
 }
@@ -19,7 +20,7 @@ interface Props {
  * Payslips and invoices attached to one income. Only the member who added the income sees them
  * (the server refuses anyone else), so for another member's row nothing is drawn.
  */
-export function IncomeDocumentsSection({ income, canEdit = false }: Props) {
+export function IncomeDocumentsSection({ ref, income, canEdit = false }: Props) {
   const { t } = useTranslation();
   const viewerId = useAuthStore((s) => s.user?.id);
   const own = income.userId === viewerId;
@@ -67,6 +68,7 @@ export function IncomeDocumentsSection({ income, canEdit = false }: Props) {
 
   return (
     <DocumentsCard
+      ref={ref}
       title={t('expenseDocuments.title')}
       docs={docs}
       onChange={(update) => setState((s) => (s?.incomeId === incomeId ? { incomeId, docs: update(s.docs) } : s))}

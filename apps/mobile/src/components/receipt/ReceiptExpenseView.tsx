@@ -79,6 +79,8 @@ interface ReceiptExpenseViewProps {
    * save / skip. Omitted by every other host — the view is then unchanged.
    */
   shareMode?: boolean;
+  /** A file dropped onto the desktop app: scanned once on mount, then the ordinary flow. */
+  initialFile?: { uri: string; name: string; mimeType: string; size: number };
   /**
    * Share mode only: the route is not focused (the user went to the manual
    * form, or opened an expense on top). The next queued file waits instead of
@@ -117,7 +119,7 @@ interface ReceiptExpenseViewProps {
  * `_layout.tsx` alone will find a `title` that is never rendered and no badge
  * at all. The route keeps drawing its own, unchanged.
  */
-export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpense, shareMode, paused, inbound }: ReceiptExpenseViewProps) {
+export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpense, shareMode, paused, inbound, initialFile }: ReceiptExpenseViewProps) {
   useEffect(() => {
     trackAction('expense_receipt', 'started');
   }, []);
@@ -489,6 +491,14 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
     scanShareHead(shareHead);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shareHead?.uri, paused]);
+
+  const initialScanRef = useRef(false);
+  useEffect(() => {
+    if (!initialFile || initialScanRef.current) return;
+    initialScanRef.current = true;
+    void processSharedFile(initialFile.uri, initialFile.mimeType, initialFile.name, initialFile.size);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   /** "Scan again" on the confirm card: the head's URI has not changed, so the
    *  effect above would never re-run — re-scan it explicitly. */

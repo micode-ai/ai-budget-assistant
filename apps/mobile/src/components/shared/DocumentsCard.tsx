@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useImperativeHandle, useState, type Ref } from 'react';
 import { View, Text, TouchableOpacity, ActivityIndicator, type StyleProp, type ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +7,7 @@ import type { ExpenseDocumentMeta } from '@budget/shared-types';
 import { showAlert } from '@/utils/alert';
 import { encodeDocument } from '@/features/receipt/encodeDocument';
 import { openDocument } from '@/features/receipt/openDocument';
+import { droppedKind } from '@/features/fileDrop/fileDropRouting';
 import {
   EXPENSE_DOCUMENT_MAX_BYTES,
   documentErrorKey,
@@ -21,7 +22,13 @@ export interface DocumentsSource {
   remove: (docId: string) => Promise<unknown>;
 }
 
+export interface DocumentsHandle {
+  /** Files dropped on the surface that hosts the card: attaches what fits, reports the rest. */
+  addFiles: (files: File[]) => Promise<void>;
+}
+
 interface Props {
+  ref?: Ref<DocumentsHandle>;
   title: string;
   docs: ExpenseDocumentMeta[];
   onChange: (update: (docs: ExpenseDocumentMeta[]) => ExpenseDocumentMeta[]) => void;
@@ -37,6 +44,7 @@ interface Props {
 
 /** A card of attached files: list, add, open/share, delete. Used by expenses and insurance policies. */
 export function DocumentsCard({
+  ref,
   title,
   docs,
   onChange,
@@ -53,13 +61,12 @@ export function DocumentsCard({
   const styles = useStyles(createStyles);
   const [busy, setBusy] = useState(false);
 
-  const fail = (err: unknown) => {
+  const errorText = (err: unknown) => {
     const key = documentErrorKey(err);
-    showAlert(
-      t('common.error'),
-      key === 'limit' ? limitMessage : key === 'encrypted' ? encryptedMessage : t(`expenseDocuments.error.${key}`),
-    );
+    return key === 'limit' ? limitMessage : key === 'encrypted' ? encryptedMessage : t(`expenseDocuments.error.${key}`);
   };
+
+  const fail = (err: unknown) => showAlert(t('common.error'), errorText(err));
 
   const handleAdd = async () => {
     if (busy) return;
@@ -71,20 +78,58 @@ export function DocumentsCard({
     const asset = result.assets[0];
     setBusy(true);
     try {
-      const doc = await encodeDocument({
-        uri: asset.uri,
-        mimeType: asset.mimeType ?? '',
-        name: asset.name,
-        size: asset.size,
-      });
-      const meta = await source.add(doc);
-      onChange((d) => [...d, meta]);
+      await upload({ uri: asset.uri, mimeType: asset.mimeType ?? '', name: asset.name, size: asset.size });
     } catch (e) {
       fail(e);
     } finally {
       setBusy(false);
     }
   };
+
+  const upload = async (file: Parameters<typeof encodeDocument>[0]) => {
+    const meta = await source.add(await encodeDocument(file));
+    onChange((d) => [...d, meta]);
+  };
+
+  useImperativeHandle(ref, () => ({
+    addFiles: async (files) => {
+      if (!canEdit) return;
+      if (busy) return showAlert(t('common.error'), t('fileDrop.busy'));
+      if (!canAdd) return showAlert(t('common.error'), encryptedMessage);
+      const usable = files.filter((f) => {
+        const kind = droppedKind(f);
+        return kind === 'pdf' || kind === 'image';
+      });
+      if (usable.length === 0) return showAlert(t('common.error'), t('expenseDocuments.error.type'));
+      const fits = usable.slice(0, Math.max(0, max - docs.length));
+      if (fits.length === 0) return showAlert(t('common.error'), limitMessage);
+      setBusy(true);
+      let failure: unknown = null;
+      // One by one; a file over the size cap must not block the ones behind it.
+      for (const file of fits) {
+        const uri = URL.createObjectURL(file);
+        const mimeType = droppedKind(file) === 'pdf' ? 'application/pdf' : file.type || 'image/jpeg';
+        try {
+          await upload({ uri, mimeType, name: file.name, size: file.size });
+        } catch (e) {
+          failure = e;
+        } finally {
+          URL.revokeObjectURL(uri);
+        }
+      }
+      setBusy(false);
+      // One message: the web dialog holds a single alert, so a second one would replace the first.
+      const notes: string[] = [];
+      if (failure) notes.push(errorText(failure));
+      if (usable.length > fits.length) {
+        notes.push(t('attachShared.skipped', { count: usable.length - fits.length, max }));
+      }
+      if (files.length > usable.length) notes.push(t('expenseDocuments.error.type'));
+      if (notes.length > 0) {
+        showAlert(t(failure ? 'common.error' : 'shareIntake.droppedTitle'), notes.join('\n\n'));
+      }
+    },
+  }));
 
   const handleOpen = async (doc: ExpenseDocumentMeta) => {
     if (busy) return;

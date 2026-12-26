@@ -164,6 +164,8 @@ the section you came for — it states what must not break and why. A missing se
 - [desktop-dashboard](features/desktop-dashboard.md) — the home tab's rail layout, its readiness
   rules, and the chart traps behind them
 - [desktop-chat-screen](features/desktop-chat-screen.md) — the conversation rail and reading column
+- [desktop-file-drop](features/desktop-file-drop.md) — dropping a statement, receipt or proof file onto
+  the desktop web app
 - [desktop-keyboard-shortcuts](features/desktop-keyboard-shortcuts.md) — the fixed key bindings, the
   registry behind them, and the cheat sheet
 - [feature-catalog](features/feature-catalog.md) — the "All features" catalog, its search over

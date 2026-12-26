@@ -4609,12 +4609,23 @@ En la pantalla ancha de Transacciones puedes trabajar sin usar el ratón:
 
 Solo funcionan cuando el cursor no está dentro de un campo de texto, y solo en una pantalla grande — el diseño del teléfono no los usa.
 
+## Arrastrar y soltar archivos
+
+En una pantalla ancha puedes arrastrar un archivo desde tu ordenador directamente a la app.
+
+- **Un extracto bancario** (CSV, XLSX, OFX) soltado en la pantalla Transacciones abre la vista previa de importación, donde revisas las filas antes de guardar.
+- **Una foto de un recibo** soltada en la pantalla Transacciones se escanea y tú confirmas el gasto.
+- **Un PDF** puede ser cualquiera de los dos, así que la app pregunta: **Recibo** o **Extracto bancario**.
+- **Sobre una transacción abierta:** los PDF y las imágenes se adjuntan a sus **Documentos** (hasta 3 archivos).
+
+La pantalla Transacciones admite un archivo cada vez. Los observadores no pueden soltar archivos.
+
 ## Limitaciones
 
 La versión web es un complemento de la app móvil, no un reemplazo completo. Algunas funciones se comportan de forma distinta en el navegador:
 
 - **Sin modo sin conexión.** La app móvil guarda una copia local de tus datos para funcionar sin conexión. La web **no** — solo muestra lo que devuelve el servidor y necesita conexión a internet. No se almacena nada en tu ordenador.
-- **El escaneo de recibos y la entrada por voz están limitados.** La captura con cámara, el OCR de fotos y la grabación de voz están degradados o no disponibles en el navegador. Usa la app móvil para recibos y voz.
+- **La cámara y la voz son limitadas.** Hacer fotos y grabar voz puede no funcionar en el navegador. Los archivos de recibos sí se pueden escanear.
 - **Sin inicio de sesión biométrico.** El acceso con Face ID / huella es solo para móvil. En la web inicias sesión con tu correo y contraseña cada vez.
 
 ## Consejos

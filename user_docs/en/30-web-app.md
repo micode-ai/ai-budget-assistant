@@ -98,12 +98,23 @@ On the wide Transactions screen you can work without reaching for the mouse:
 
 These only work when your cursor isn't inside a text box, and only on a wide screen — the phone layout doesn't use them.
 
+## Drag and Drop Files
+
+On a wide screen you can drag a file from your computer straight into the app.
+
+- **A bank statement** (CSV, XLSX, OFX) dropped on the Transactions screen opens the import preview, where you check the rows before anything is saved.
+- **A receipt photo** dropped on the Transactions screen is scanned, and you confirm the expense.
+- **A PDF** can be either, so the app asks: **Receipt** or **Bank statement**.
+- **Onto an open transaction:** PDFs and images are attached to its **Documents** (up to 3 files).
+
+The Transactions screen takes one file at a time. Viewers cannot drop files.
+
 ## Limitations
 
 The web version is a companion to the mobile app, not a full replacement. A few features behave differently in the browser:
 
 - **No offline mode.** The mobile app keeps a local copy of your data so it works without a connection. The web app does **not** — it shows only what the server returns and needs an internet connection. Nothing is cached on your computer.
-- **Receipt scanning and voice input are limited.** Camera capture, photo OCR, and voice recording are degraded or unavailable in the browser. Use the mobile app for receipts and voice.
+- **Camera and voice are limited.** Taking photos and recording voice may not work in the browser. Receipt files can still be scanned.
 - **No biometric login.** Face ID / fingerprint sign-in is mobile-only. On the web you log in with your email and password each time.
 
 ## Tips

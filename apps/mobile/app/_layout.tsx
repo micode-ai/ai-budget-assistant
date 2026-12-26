@@ -36,6 +36,7 @@ import { useFirstRunOnboarding } from '@/hooks/useFirstRunOnboarding';
 import { useTelemetryScreenViews } from '@/hooks/useTelemetryScreenViews';
 import { useFeatureVisitLedger } from '@/hooks/useFeatureVisitLedger';
 import { useClientErrorReporting } from '@/hooks/useClientErrorReporting';
+import { useStrayFileDropGuard } from '@/hooks/useStrayFileDropGuard';
 
 // Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync();
@@ -77,6 +78,7 @@ function RootNavigator() {
   useTelemetryScreenViews(coldStartGateReady);
   useFeatureVisitLedger(coldStartGateReady);
   useClientErrorReporting();
+  useStrayFileDropGuard();
 
   // Only changes on a window resize, never on navigation — safe to read here
   // even though this component renders every screen in the app.

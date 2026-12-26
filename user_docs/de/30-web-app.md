@@ -93,12 +93,23 @@ Auf dem breiten Transaktionsbildschirm kommst du ohne Maus aus:
 
 Sie funktionieren nur, wenn sich der Cursor nicht in einem Textfeld befindet, und nur auf einem großen Bildschirm — das Telefon-Layout nutzt sie nicht.
 
+## Dateien per Drag-and-drop
+
+Auf einem breiten Bildschirm können Sie eine Datei vom Computer direkt in die App ziehen.
+
+- **Ein Kontoauszug** (CSV, XLSX, OFX), auf den Bildschirm „Transaktionen“ gezogen, öffnet die Importvorschau, in der Sie die Zeilen vor dem Speichern prüfen.
+- **Ein Belegfoto**, auf den Bildschirm „Transaktionen“ gezogen, wird gescannt, und Sie bestätigen die Ausgabe.
+- **Ein PDF** kann beides sein, daher fragt die App: **Beleg** oder **Kontoauszug**.
+- **Auf eine geöffnete Buchung:** PDFs und Bilder werden an ihre **Dokumente** angehängt (bis zu 3 Dateien).
+
+Der Bildschirm „Transaktionen“ nimmt jeweils eine Datei an. Betrachter können keine Dateien ablegen.
+
 ## Einschränkungen
 
 Die Web-Version ergänzt die mobile App, ersetzt sie aber nicht vollständig. Einige Funktionen verhalten sich im Browser anders:
 
 - **Kein Offline-Modus.** Die mobile App behält eine lokale Kopie deiner Daten und funktioniert ohne Verbindung. Die Web-App **nicht** — sie zeigt nur das an, was der Server zurückgibt, und benötigt eine Internetverbindung. Auf deinem Computer wird nichts zwischengespeichert.
-- **Belegscan und Spracheingabe sind eingeschränkt.** Kameraaufnahme, Foto-OCR und Sprachaufnahme sind im Browser eingeschränkt oder nicht verfügbar. Verwende für Belege und Sprache die mobile App.
+- **Kamera und Sprache sind eingeschränkt.** Fotografieren und Sprachaufnahme funktionieren im Browser möglicherweise nicht. Belegdateien lassen sich trotzdem scannen.
 - **Keine biometrische Anmeldung.** Anmeldung per Face ID / Fingerabdruck gibt es nur in der mobilen App. Im Web meldest du dich jedes Mal mit E-Mail und Passwort an.
 
 ## Tipps

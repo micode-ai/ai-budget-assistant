@@ -1,9 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { View, Text, Pressable, ScrollView, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import type { LeafletSource } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
+import { useFileDrop } from '@/hooks/useFileDrop';
 import i18n from '@/i18n';
 import { useUpgradeStore } from '@/stores/upgradeStore';
 import { CONTENT_MAX_WIDTH, FACET_RAIL_MIN_WIDTH } from '@/components/webLayout.constants';
@@ -17,8 +18,8 @@ import { LeafletActiveList, LeafletBackToList } from '../LeafletActiveList';
 const RAIL_WIDTH = 300;
 
 /** Files from a browser drop, as object URLs the reader can fetch. `useLeafletSession` revokes them. */
-function droppedFiles(list: FileList): LeafletInputFile[] {
-  return Array.from(list).map((f) => ({
+function droppedFiles(list: File[]): LeafletInputFile[] {
+  return list.map((f) => ({
     uri: URL.createObjectURL(f),
     mimeType: f.type || (f.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : ''),
     size: f.size,
@@ -44,10 +45,8 @@ export function LeafletDesktop({ session }: { session: LeafletSession }) {
   const { reader, budget, addedIds, addToList, pickFiles, readFiles, retry, active, openLeaflet, closeLeaflet } = session;
   const { result, reading, error, progress } = reader;
 
-  const [dragOver, setDragOver] = useState(false);
   const [hovered, setHovered] = useState(false);
   const hover = { onHoverIn: () => setHovered(true), onHoverOut: () => setHovered(false) };
-  const rootRef = useRef<View>(null);
 
   const budgetLeft = budget ? Math.max(0, budget.limit - budget.used) : null;
   const exhausted = budgetLeft === 0;
@@ -70,8 +69,8 @@ export function LeafletDesktop({ session }: { session: LeafletSession }) {
   };
 
   const onDropFiles = useCallback(
-    (list: FileList) => {
-      if (reading || list.length === 0) return;
+    (list: File[]) => {
+      if (reading) return;
       if (exhausted) {
         openPaywall();
         return;
@@ -85,39 +84,13 @@ export function LeafletDesktop({ session }: { session: LeafletSession }) {
     [reading, exhausted, readFiles],
   );
 
-  // React Native Web's View does not forward drag events, so listen on the DOM node itself.
-  useEffect(() => {
-    const node = rootRef.current as unknown as HTMLElement | null;
-    if (!node || typeof node.addEventListener !== 'function') return undefined;
-    const over = (e: DragEvent) => {
-      if (!e.dataTransfer?.types?.includes('Files')) return;
-      e.preventDefault();
-      setDragOver(true);
-    };
-    const leave = (e: DragEvent) => {
-      if (e.target === node || !node.contains(e.relatedTarget as Node | null)) setDragOver(false);
-    };
-    const drop = (e: DragEvent) => {
-      e.preventDefault();
-      setDragOver(false);
-      if (e.dataTransfer?.files) onDropFiles(e.dataTransfer.files);
-    };
-    node.addEventListener('dragover', over);
-    node.addEventListener('dragleave', leave);
-    node.addEventListener('drop', drop);
-    return () => {
-      node.removeEventListener('dragover', over);
-      node.removeEventListener('dragleave', leave);
-      node.removeEventListener('drop', drop);
-    };
-  }, [onDropFiles]);
-
+  const { dropRef, dragOver } = useFileDrop({ onFiles: onDropFiles });
 
   const zoneLabel = dragOver ? t('leaflets.dropActive') : exhausted ? t('leaflets.budgetExhausted') : t('leaflets.dropTitle');
 
   // One root for every state, so the drop listeners stay on the same DOM node.
   const page = (content: React.ReactNode, idle = false) => (
-    <View ref={rootRef} style={styles.root}>
+    <View ref={dropRef} style={styles.root}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.page}>
         <View style={[styles.inner, idle && styles.idleInner]}>{content}</View>
       </ScrollView>
