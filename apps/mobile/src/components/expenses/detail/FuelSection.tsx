@@ -15,7 +15,7 @@ import {
   todayKey,
 } from '@/features/vehicles/vehicleRenewals';
 import { parseDay } from '@/features/vehicles/vehicleDisplay';
-import { formatKm, fuelUnitKey, parseLiters, parseOdometer } from '@/features/vehicles/vehicleDisplay';
+import { formatKm, fuelUnitKey, readFuelForm } from '@/features/vehicles/vehicleDisplay';
 import { getIntlLocale } from '@/i18n';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
@@ -83,19 +83,15 @@ export function FuelSection({ expense, canEdit }: Props) {
   const linkedVehicleId = fuelLog?.vehicleId ?? cost?.vehicleId;
   const vehicle = linkedVehicleId ? vehicles.find((v) => v.id === linkedVehicleId) : undefined;
   const unit = t(fuelUnitKey(vehicle?.fuelType ?? 'petrol'));
-  const parsedLiters = parseLiters(liters);
-  const parsedOdometer = parseOdometer(odometer);
-  // Fuel with litres AND odometer is a fill-up (consumption); with neither it is just a fuel cost
-  // (ABA-804) — half-filled is neither, so it cannot be saved.
-  const fuelBlank = !liters.trim() && !odometer.trim();
-  const fuelComplete = parsedLiters !== null && parsedOdometer !== null;
-  const canSave = !!vehicleId && !isSaving && (kind !== 'fuel' || fuelBlank || fuelComplete);
+  const fuelForm = readFuelForm(liters, odometer);
+  const fuelInvalid = fuelForm.state === 'needsAmount' || fuelForm.state === 'badOdometer';
+  const canSave = !!vehicleId && !isSaving && (kind !== 'fuel' || !fuelInvalid);
 
   const open = () => {
     setKind(cost ? cost.kind : 'fuel');
     setVehicleId(linkedVehicleId ?? vehicles[0]?.id ?? null);
     setLiters(fuelLog ? String(Number(fuelLog.liters)) : '');
-    setOdometer(fuelLog ? String(fuelLog.odometerKm) : '');
+    setOdometer(fuelLog?.odometerKm != null ? String(fuelLog.odometerKm) : '');
     setFullTank(fuelLog?.isFullTank ?? true);
     setSheetVisible(true);
   };
@@ -104,10 +100,10 @@ export function FuelSection({ expense, canEdit }: Props) {
     if (!canSave || !vehicleId) return;
     setIsSaving(true);
     try {
-      if (kind === 'fuel' && fuelComplete) {
+      if (kind === 'fuel' && fuelForm.state === 'fillUp') {
         const saved = await api.upsertFuelLog(vehicleId, expenseId, {
-          liters: parsedLiters!,
-          odometerKm: parsedOdometer!,
+          liters: fuelForm.liters,
+          odometerKm: fuelForm.odometerKm,
           isFullTank: fullTank,
         });
         setFuelLog(saved);
@@ -180,7 +176,7 @@ export function FuelSection({ expense, canEdit }: Props) {
     ? [
         vehicle?.name,
         `${Number(fuelLog.liters).toLocaleString(locale)} ${unit}`,
-        `${formatKm(fuelLog.odometerKm, locale)} km`,
+        fuelLog.odometerKm != null ? `${formatKm(fuelLog.odometerKm, locale)} km` : null,
         fuelLog.isFullTank ? t('vehicles.fullTank') : t('vehicles.partial'),
       ]
         .filter(Boolean)
@@ -267,6 +263,11 @@ export function FuelSection({ expense, canEdit }: Props) {
           placeholder="123456"
           placeholderTextColor={theme.colors.textTertiary}
         />
+        {fuelInvalid && (
+          <Text style={styles.fieldError} accessibilityLiveRegion="polite">
+            {t(fuelForm.state === 'badOdometer' ? 'vehicles.odometerInvalid' : 'vehicles.fuelNeedsAmount')}
+          </Text>
+        )}
         <View style={styles.switchRow}>
           <View style={styles.switchText}>
             <Text style={styles.switchLabel}>{t('vehicles.fullTank')}</Text>
@@ -349,6 +350,7 @@ const createStyles = (theme: Theme) => ({
   chipText: { ...theme.textStyles.bodySm, color: theme.colors.textPrimary },
   chipTextSelected: { color: theme.colors.textInverse },
   optionalHint: { ...theme.textStyles.caption, color: theme.colors.textTertiary, marginTop: -theme.spacing[2], marginBottom: theme.spacing[3] },
+  fieldError: { ...theme.textStyles.caption, color: theme.colors.danger, marginTop: -theme.spacing[2], marginBottom: theme.spacing[3] },
   switchRow: {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,

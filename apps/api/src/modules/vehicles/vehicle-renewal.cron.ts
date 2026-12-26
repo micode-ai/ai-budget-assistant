@@ -8,7 +8,7 @@ import { paginateById } from '../../common/utils/paginate';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
 import { policyRenewalDate } from '../user-subscriptions/policy-renewal.util';
 import { dueRenewals, odometerNudgeDue } from './vehicle-renewal.util';
-import { serviceForecast, serviceTargetKm } from './service-interval.util';
+import { serviceForecast, serviceTargetKm, withReading } from './service-interval.util';
 
 const BATCH_SIZE = 500;
 
@@ -118,7 +118,7 @@ export class VehicleRenewalCron {
             intervalKm: v.serviceIntervalKm,
             lastServiceKm: v.lastServiceKm,
             legacyTargetKm: v.nextServiceOdometer,
-            readings: logs.filter((l) => l.vehicleId === id).map((l) => ({ date: l.expense.date, odometerKm: l.odometerKm })),
+            readings: withReading(logs.filter((l) => l.vehicleId === id)).map((l) => ({ date: l.expense.date, odometerKm: l.odometerKm })),
             today,
           });
           km = f ? f.estimatedKm : km;

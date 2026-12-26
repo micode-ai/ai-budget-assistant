@@ -232,3 +232,26 @@ describe('VehiclesService linked insurance premiums', () => {
     expect(prisma.expense.findMany).not.toHaveBeenCalled();
   });
 });
+
+describe('VehiclesService fill-up without an odometer (ABA-1055)', () => {
+  it('stores null, clearing an earlier reading on edit', async () => {
+    const { service, prisma } = make([]);
+    prisma.expense.findFirst = jest.fn().mockResolvedValue({ id: 'e1' });
+    prisma.vehicleCost.deleteMany = jest.fn().mockResolvedValue({});
+    prisma.fuelLog.upsert = jest.fn().mockResolvedValue({});
+    await service.upsertFuelLog('a1', 'v1', 'e1', { liters: 30 });
+    const args = prisma.fuelLog.upsert.mock.calls[0][0];
+    expect(args.create.odometerKm).toBeNull();
+    expect(args.update.odometerKm).toBeNull();
+  });
+
+  it('never reads a missing reading as 0 km', async () => {
+    const now = new Date();
+    const at = (km: number | null) => ({ ...log(0, 30, 150), odometerKm: km, expense: { amount: 150, currencyCode: 'PLN', date: now } });
+    const stats = await make([at(null), at(10000), at(10500)]).service.getStats('a1', 'v1', 'PLN');
+    expect(stats.latestOdometerKm).toBe(10500);
+    expect(stats.ownership.kmLast12Months).toBe(500);
+    expect(stats.ownership.byKind.fuel).toBe(450);
+    expect((await make([at(null)]).service.getStats('a1', 'v1', 'PLN')).latestOdometerKm).toBeNull();
+  });
+});

@@ -18,6 +18,25 @@ export function parseOdometer(text: string): number | null {
   return Number.isSafeInteger(v) ? v : null;
 }
 
+export type FuelForm =
+  | { state: 'cost' }
+  | { state: 'fillUp'; liters: number; odometerKm: number | null }
+  | { state: 'needsAmount' | 'badOdometer' };
+
+/**
+ * What the fuel form would save: both fields empty is a plain fuel cost (ABA-804), an amount is
+ * a fill-up with or without the odometer (ABA-1055). Anything else names what to fix, so the
+ * save button is never disabled without a reason on screen.
+ */
+export function readFuelForm(litersText: string, odometerText: string): FuelForm {
+  const noOdometer = !odometerText.trim();
+  if (!litersText.trim() && noOdometer) return { state: 'cost' };
+  const odometerKm = parseOdometer(odometerText);
+  if (!noOdometer && odometerKm === null) return { state: 'badOdometer' };
+  const liters = parseLiters(litersText);
+  return liters === null ? { state: 'needsAmount' } : { state: 'fillUp', liters, odometerKm };
+}
+
 /** "6.4" in the user's locale, or null when the stat is not known yet. */
 export function formatConsumption(lPer100Km: number | null, locale: string): string | null {
   if (lPer100Km === null) return null;

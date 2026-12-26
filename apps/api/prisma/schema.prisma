@@ -3426,7 +3426,8 @@ model FuelLog {
   vehicleId  String   @map("vehicle_id")
   expenseId  String   @unique @map("expense_id")
   liters     Decimal  @db.Decimal(8, 3)
-  odometerKm Int      @map("odometer_km")
+  /// Null = not known (ABA-1055): the litres count into the next full tank with a reading.
+  odometerKm Int?     @map("odometer_km")
   isFullTank Boolean  @default(true) @map("is_full_tank")
   createdAt  DateTime @default(now()) @map("created_at")
 

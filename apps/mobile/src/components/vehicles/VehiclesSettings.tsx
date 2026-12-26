@@ -490,7 +490,7 @@ function VehicleCard({ vehicle, canEdit, onEdit }: { vehicle: Vehicle; canEdit: 
         logs.map((l) => {
           const parts = [
             `${Number(l.liters).toLocaleString(locale)} ${unit}`,
-            `${formatKm(l.odometerKm, locale)} km`,
+            ...(l.odometerKm != null ? [`${formatKm(l.odometerKm, locale)} km`] : []),
             ...(l.isFullTank ? [] : [t('vehicles.partial')]),
           ];
           return (

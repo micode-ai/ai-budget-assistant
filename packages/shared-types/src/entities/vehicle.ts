@@ -38,7 +38,8 @@ export interface FuelLog {
   vehicleId: string;
   expenseId: string;
   liters: number;
-  odometerKm: number;
+  /** Null = the reading was not known (ABA-1055). */
+  odometerKm: number | null;
   isFullTank: boolean;
 }
 
@@ -102,7 +103,7 @@ export interface FuelLogWithExpense extends FuelLog {
 
 export interface UpsertFuelLogRequest {
   liters: number;
-  odometerKm: number;
+  odometerKm?: number | null;
   isFullTank?: boolean;
 }
 

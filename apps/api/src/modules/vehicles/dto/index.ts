@@ -64,9 +64,11 @@ export class UpsertFuelLogDto {
   @Min(0.001)
   liters: number;
 
+  /** Absent or null = the reading is not known (ABA-1055). */
+  @IsOptional()
   @IsInt()
   @Min(0)
-  odometerKm: number;
+  odometerKm?: number | null;
 
   @IsOptional()
   @IsBoolean()

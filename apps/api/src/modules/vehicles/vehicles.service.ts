@@ -12,7 +12,7 @@ import {
 import { applyVehicleCategoryRules, parseCategoryRules, type VehicleCostKind } from './vehicle-cost-rules.util';
 import { computeFuelStats, VehicleStats } from './fuel-stats.util';
 import { linkedPolicies } from './linked-policy.util';
-import { serviceForecast, type ServiceForecast } from './service-interval.util';
+import { serviceForecast, withReading, type ServiceForecast } from './service-interval.util';
 import { computeVehicleHistory, VehicleHistory, windowStart } from './vehicle-history.util';
 import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
 import { convertAmount, getRatesSafe } from '../../common/utils/fx';
@@ -43,6 +43,12 @@ export interface Ownership {
 /** `YYYY-MM-DD` (or a full ISO string) to a UTC calendar day; null clears. */
 function toDateOnly(v: string | null): Date | null {
   return v === null ? null : new Date(`${v.slice(0, 10)}T00:00:00Z`);
+}
+
+/** Highest reading over the given fill-ups; null when none carries one. */
+function latestReading(logs: { odometerKm: number | null }[]): number | null {
+  const km = withReading(logs).map((l) => l.odometerKm);
+  return km.length > 0 ? Math.max(...km) : null;
 }
 
 @Injectable()
@@ -181,7 +187,7 @@ export class VehiclesService {
     return this.prisma.fuelLog.findMany({
       where: { accountId, vehicleId, expense: { accountId, isDeleted: false } },
       include: { expense: { select: FUEL_LOG_EXPENSE_SELECT } },
-      orderBy: { odometerKm: 'desc' },
+      orderBy: [{ expense: { date: 'desc' } }, { odometerKm: { sort: 'desc', nulls: 'last' } }],
     });
   }
 
@@ -278,7 +284,7 @@ export class VehiclesService {
     });
     if (!svc) return null;
     const log = await this.prisma.fuelLog.findFirst({
-      where: { accountId, vehicleId, expense: { accountId, isDeleted: false, date: { lte: svc.expense.date } } },
+      where: { accountId, vehicleId, odometerKm: { not: null }, expense: { accountId, isDeleted: false, date: { lte: svc.expense.date } } },
       orderBy: { odometerKm: 'desc' },
       select: { odometerKm: true },
     });
@@ -287,13 +293,13 @@ export class VehiclesService {
 
   private forecastFor(
     v: { serviceIntervalKm: number | null; lastServiceKm: number | null; nextServiceOdometer: number | null },
-    logs: { odometerKm: number; expense: { date: Date | string } }[],
+    logs: { odometerKm: number | null; expense: { date: Date | string } }[],
   ): ServiceForecast | null {
     return serviceForecast({
       intervalKm: v.serviceIntervalKm,
       lastServiceKm: v.lastServiceKm,
       legacyTargetKm: v.nextServiceOdometer,
-      readings: logs.map((l) => ({ date: new Date(l.expense.date), odometerKm: l.odometerKm })),
+      readings: withReading(logs).map((l) => ({ date: new Date(l.expense.date), odometerKm: l.odometerKm })),
       today: new Date(),
     });
   }
@@ -420,7 +426,7 @@ export class VehiclesService {
     const data = {
       vehicleId,
       liters: dto.liters,
-      odometerKm: dto.odometerKm,
+      odometerKm: dto.odometerKm ?? null,
       isFullTank: dto.isFullTank ?? true,
     };
     // One expense is either a fill-up or another car cost (ABA-803).
@@ -499,7 +505,7 @@ export class VehiclesService {
     for (const l of recentLogs) byKind.fuel += toBase(l.expense.amount, l.expense.currencyCode);
     for (const c of costs) byKind[c.kind] = (byKind[c.kind] ?? 0) + toBase(c.expense.amount, c.expense.currencyCode);
     const total = Object.values(byKind).reduce((a, b) => a + b, 0);
-    const odo = recentLogs.map((l) => l.odometerKm);
+    const odo = withReading(recentLogs).map((l) => l.odometerKm);
     const km = odo.length >= 2 ? Math.max(...odo) - Math.min(...odo) : 0;
     const r2 = (n: number) => Math.round(n * 100) / 100;
     const ownership: Ownership = {
@@ -512,7 +518,7 @@ export class VehiclesService {
     };
 
     // The renewal chip's odometer (ABA-829): the same max reading the reminder cron reads.
-    const latestOdometerKm = logs.length > 0 ? Math.max(...logs.map((l) => l.odometerKm)) : null;
+    const latestOdometerKm = latestReading(logs);
     return { ...stats, currencyCode: baseCurrency, fxApproximate, ownership, latestOdometerKm, serviceForecast: this.forecastFor(vehicle, logs) };
   }
 
@@ -578,7 +584,7 @@ export class VehiclesService {
       months,
     );
     // Over every fill-up, not the period: the service-by-odometer chip (ABA-829).
-    const latestOdometerKm = logs.length > 0 ? Math.max(...logs.map((l) => l.odometerKm)) : null;
+    const latestOdometerKm = latestReading(logs);
     return { ...history, currencyCode: baseCurrency, fxApproximate, latestOdometerKm, serviceForecast: this.forecastFor(vehicle, logs) };
   }
 }

@@ -8,6 +8,11 @@ export interface OdometerReading {
   odometerKm: number;
 }
 
+/** Only the fill-ups with an odometer reading; one may be logged without it (ABA-1055). */
+export function withReading<T extends { odometerKm: number | null }>(rows: T[]): (T & { odometerKm: number })[] {
+  return rows.filter((r): r is T & { odometerKm: number } => r.odometerKm != null);
+}
+
 export interface ServiceForecast {
   targetKm: number;
   latestKm: number;

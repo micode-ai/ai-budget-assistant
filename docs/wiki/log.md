@@ -622,6 +622,7 @@ Newest last within each section.
 - 2026-12-26 · [ABA-1052](https://github.com/micode-ai/ai-budget-assistant/issues/1095) — every push is now also a history entry; a sender that retries on a false `sendToUser` needs a dedup key, and a cron filtering on `pushToken` hides its alert from web users. Pages: features/notification-history (new).
 - 2026-12-26 · [ABA-1053](https://github.com/micode-ai/ai-budget-assistant/issues/1096) — locked PDFs ask for a password on import and receipt scan; pdf.js cannot load its worker under Jest, so real-file checks run in a child process. Page: password-protected-pdf. Release check: on web Chrome filled the dialog with the account password, so the field is masked text there.
 - 2026-12-26 · [ABA-1054](https://github.com/micode-ai/ai-budget-assistant/issues/1097) — a shared statement file opens the import preview; it bypasses the receipt queue, and banks may send it as `application/octet-stream` — `features/share-to-capture.md`.
+- 2026-12-26 · [ABA-1055](https://github.com/micode-ai/ai-budget-assistant/issues/1098) — a fill-up may lack an odometer: its litres go to the next full tank with a reading, and readings are aggregated only through `withReading` — `features/vehicle-fuel-log.md`.
 
 ## Queries
 

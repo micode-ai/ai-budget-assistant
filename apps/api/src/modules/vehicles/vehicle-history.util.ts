@@ -1,4 +1,5 @@
 import { computeFuelStats } from './fuel-stats.util';
+import { withReading } from './service-interval.util';
 
 /** The periods the vehicle screen offers, in months; 0 = everything ever recorded. */
 export const HISTORY_PERIODS = [3, 6, 12, 24, 0] as const;
@@ -17,7 +18,7 @@ export interface HistoryFuelInput {
   merchant: string | null;
   description: string | null;
   liters: number;
-  odometerKm: number;
+  odometerKm: number | null;
   isFullTank: boolean;
 }
 
@@ -145,7 +146,7 @@ export function computeVehicleHistory(
       merchant: f.merchant,
       description: f.description,
       liters: f.liters,
-      odometerKm: f.odometerKm,
+      odometerKm: f.odometerKm ?? undefined,
       isFullTank: f.isFullTank,
     });
   }
@@ -181,7 +182,7 @@ export function computeVehicleHistory(
   const segKm = segments.reduce((s, p) => s + (p.km ?? 0), 0);
   const segLiters = segments.reduce((s, p) => s + (p.liters ?? 0), 0);
 
-  const odo = windowFuel.map((f) => f.odometerKm);
+  const odo = withReading(windowFuel).map((f) => f.odometerKm);
   const km = odo.length >= 2 ? Math.max(...odo) - Math.min(...odo) : 0;
 
   return {

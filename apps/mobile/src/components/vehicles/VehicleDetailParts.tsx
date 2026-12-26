@@ -254,7 +254,7 @@ export function VehicleItemList({ items, unit }: { items: VehicleHistoryItem[]; 
           item.liters !== undefined
             ? [
                 `${Number(item.liters).toLocaleString(locale)} ${unit}`,
-                `${formatKm(item.odometerKm ?? 0, locale)} km`,
+                ...(item.odometerKm != null ? [`${formatKm(item.odometerKm, locale)} km`] : []),
                 ...(item.isFullTank ? [] : [t('vehicles.partial')]),
               ]
             : [];

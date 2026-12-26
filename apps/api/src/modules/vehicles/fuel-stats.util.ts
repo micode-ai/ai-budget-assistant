@@ -1,6 +1,9 @@
+import { withReading } from './service-interval.util';
+
 export interface FuelEntry {
   date: Date;
-  odometerKm: number;
+  /** Null = the reading is not known (ABA-1055). */
+  odometerKm: number | null;
   liters: number;
   amount: number;
   isFullTank: boolean;
@@ -27,11 +30,26 @@ export interface VehicleStats {
 
 const round = (n: number, d: number) => Math.round(n * 10 ** d) / 10 ** d;
 
+/**
+ * Fill-ups with a reading in odometer order, each one without a reading placed by
+ * date: right before the first reading taken after it.
+ */
+function inOrder(entries: FuelEntry[]): FuelEntry[] {
+  const byDate = (a: FuelEntry, b: FuelEntry) => a.date.getTime() - b.date.getTime();
+  const read = withReading(entries).sort((a, b) => a.odometerKm - b.odometerKm || byDate(a, b));
+  const unread = entries.filter((e) => e.odometerKm == null).sort(byDate);
+  const out: FuelEntry[] = [];
+  let next = 0;
+  for (const e of read) {
+    while (next < unread.length && unread[next].date.getTime() < e.date.getTime()) out.push(unread[next++]);
+    out.push(e);
+  }
+  return [...out, ...unread.slice(next)];
+}
+
 /** Full-tank method; see docs/contracts/vehicle-fuel-log.md. */
 export function computeFuelStats(entries: FuelEntry[]): VehicleStats {
-  const sorted = [...entries].sort(
-    (a, b) => a.odometerKm - b.odometerKm || a.date.getTime() - b.date.getTime(),
-  );
+  const sorted = inOrder(entries);
   const last = sorted[sorted.length - 1];
   const lastPricePerLiter =
     last && last.liters > 0 ? round(last.amount / last.liters, 3) : null;
@@ -46,12 +64,13 @@ export function computeFuelStats(entries: FuelEntry[]): VehicleStats {
 
   for (const e of sorted) {
     if (baseline === null) {
-      if (e.isFullTank) baseline = e.odometerKm;
+      if (e.isFullTank && e.odometerKm != null) baseline = e.odometerKm;
       continue;
     }
     accLiters += e.liters;
     accCost += e.amount;
-    if (!e.isFullTank) continue;
+    // Without a reading a full tank cannot close an interval: its litres go into the next one that can.
+    if (!e.isFullTank || e.odometerKm == null) continue;
     const km = e.odometerKm - baseline;
     if (km > 0) {
       series.push({

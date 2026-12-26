@@ -90,6 +90,12 @@ the expense amount over the litres, as in the app).
 
 ## Invariants
 
+- `FuelLog.odometerKm` is nullable ([ABA-1055](https://github.com/micode-ai/ai-budget-assistant/issues/1098)): a fill-up may carry litres and no reading. It is ordered by date and
+  never anchors or closes a full-tank interval; its litres go to the next full tank WITH a reading, which keeps the consumption
+  right. Every max/min/span over readings goes through `withReading` (`service-interval.util.ts`): `Math.max(null)` is 0, and
+  Postgres sorts nulls FIRST on `desc`.
+- The fuel form never disables Save without saying why: `readFuelForm` (`vehicleDisplay.ts`) names the field to fix.
+
 - Premiums of a linked car policy ([insurance-policies](insurance-policies.md)) are added to `insurance` in stats
   and history **at read time** (`premiumCosts`), only for expenses with no `FuelLog` and no `VehicleCost` row, the
   `none` tombstone included. Never materialise them as rows: that is what keeps each counted once.
@@ -165,4 +171,6 @@ The API (Vehicle + FuelLog, the full-tank method) came first; [ABA-796](https://
 ABA-827 added the renewal dates and the reminder cron; ABA-829 the app's fields, due-soon chips, Renewals card and the roll-forward offer.
 ABA-826 read litres and price per litre off a fuel receipt; ABA-830 gave the three bots the "Add to fuel log" button.
 ABA-933 fixed the receipt-save fuel log racing the expense create (and the duplicate expense its failure alert led to).
+ABA-1055 made the odometer optional: litres typed without it left Save disabled with no explanation. The receipt card and the bots still
+write a log only when a reading is given.
 ABA-838 added the km-based service interval, the mileage estimate and the reset on a service cost (API only).

@@ -36,6 +36,24 @@ describe('computeVehicleHistory (ABA-811)', () => {
     expect(windowStart(NOW, 3).toISOString().slice(0, 10)).toBe('2026-09-01');
   });
 
+  it('lists a fill-up without a reading and keeps it out of the distance (ABA-1055)', () => {
+    const h = computeVehicleHistory(
+      [
+        fill('2026-10-05', 10000, 40, 200),
+        fill('2026-10-20', 0, 30, 150, { odometerKm: null }),
+        fill('2026-11-02', 11000, 30, 150),
+      ],
+      [],
+      3,
+      NOW,
+    );
+    expect(h.km).toBe(1000);
+    expect(h.consumptionLPer100Km).toBe(6);
+    expect(h.total).toBe(500);
+    expect(h.items[1].odometerKm).toBeUndefined();
+    expect(h.items[1].liters).toBe(30);
+  });
+
   it('buckets every cost by calendar month and kind, empty months included', () => {
     const h = computeVehicleHistory(
       [fill('2026-09-05', 10000, 40, 200), fill('2026-11-02', 10600, 36, 180)],
