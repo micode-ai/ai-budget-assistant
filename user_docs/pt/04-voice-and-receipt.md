@@ -48,7 +48,7 @@ Depois de guardar, pode tocar em **Adicionar outra** para gravar uma nova despes
 2. Aparecem três opções:
    - **Tirar fotografia** — abre a câmara para fotografar o talão
    - **Escolher da galeria** — selecione uma fotografia existente
-   - **Carregar PDF** — escolha um ficheiro PDF (faturas digitais, talões digitalizados até 10 MB)
+   - **Carregar PDF** — escolha um ficheiro PDF (faturas digitais, talões digitalizados até 10 MB). Se o PDF estiver bloqueado, a aplicação pede a palavra-passe e não a guarda.
 3. Opcionalmente, escreva **Instruções adicionais para a IA** (por exemplo, «Dividir em partes iguais entre duas pessoas», «Ignorar a gorjeta»)
 4. A aplicação analisa o talão e extrai os dados
 

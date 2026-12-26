@@ -1224,6 +1224,10 @@ Abra uma despesa e toque no ícone **Repetir** para criar uma cópia com a data 
 
 Na tela **Recibos**, defina os filtros (período, loja, categoria, valor) e toque em **Exportar ZIP**. Você recebe um arquivo com as imagens e PDFs dos recibos e um `index.csv` com data, loja, valor, categoria e nome do arquivo, útil para o contador ou um pedido de reembolso. Até 100 recibos (100 MB) por exportação; restrinja os filtros para o restante. Os recibos com criptografia de ponta a ponta não são incluídos.
 
+### Holerites e notas fiscais
+
+No topo da tela **Recibos**, mude para **Receitas** para ver todos os arquivos anexados às suas receitas, com descrição, data e valor. Toque em uma linha para abrir a receita, ou no botão de download para obter o arquivo. A busca, o período e a faixa de valores também funcionam aqui, e **Ano passado** seleciona todo o ano-calendário anterior para o imposto de renda. A exportação ZIP reúne esses arquivos com um `income-index.csv`. Para entregar tudo de uma vez, fique em **Despesas**, marque **Incluir também meus documentos de receitas** e exporte: os arquivos de receitas são escolhidos só pelo período e vão para a pasta `income`. Em uma conta compartilhada você só vê os arquivos das receitas que adicionou.
+
 ### Verificação de valores incomuns
 
 Se um valor for pelo menos dez vezes o habitual da categoria, o app pergunta uma vez ao salvar: “Você quis dizer 12.50?”. Use a sugestão ou mantenha o que digitou. Desative em Ajustes → Dados.
@@ -1231,6 +1235,10 @@ Se um valor for pelo menos dez vezes o habitual da categoria, o app pergunta uma
 ### Anexar documentos a uma despesa
 
 Abra uma despesa e toque em **Adicionar documento** no cartão **Documentos** para anexar uma fatura em PDF ou uma foto da garantia (até 3 arquivos de 5 MB). Toque em um arquivo para abri-lo ou compartilhá-lo, ou na lixeira para removê-lo. As fotos são reduzidas antes do envio. Despesas criptografadas não aceitam documentos.
+
+### Anexar um holerite ou nota fiscal a uma receita
+
+Abra uma receita e toque em **Adicionar documento** no cartão **Documentos** para anexar um holerite ou a nota que você emitiu (PDF ou foto, até 3 arquivos de 5 MB), para tê-lo à mão na hora do imposto de renda. Em uma conta compartilhada, só quem adicionou a receita vê os arquivos, nem o dono da conta. Uma receita com arquivo mostra um clipe na lista. É preciso estar conectado; receitas criptografadas não aceitam documentos. Os arquivos entram na exportação de todos os dados quando os recibos são incluídos.
 
 ## Registrar uma gorjeta
 
@@ -1241,6 +1249,8 @@ Quando pagar em um restaurante, digite a conta como valor e preencha o campo opc
 Abaixo do valor, escolha **Dinheiro**, **Cartão**, **Transferência** ou **Outro** na linha **Pago com**; para um cartão você pode digitar o nome (ex.: Visa 1234). Toque de novo na opção para limpar. A forma aparece na despesa e a Análise mostra **Por forma de pagamento** assim que houver uma despesa marcada.
 
 **Preenchido para você.** Um cupom escaneado preenche a forma de pagamento com o que está impresso (dinheiro, cartão, BLIK) e, quando o comprovante da maquininha mostra um número de cartão mascarado, também o cartão (por exemplo •1234); confira antes de salvar. A importação de extratos e as notificações do banco capturadas marcam pagamentos com cartão como **Cartão** e transferências e BLIK como **Transferência**. Saques e o que não estiver claro ficam em branco, e uma forma que você escolheu nunca é substituída.
+
+**Encontrar por forma de pagamento.** Assim que houver algo marcado, a lista de transações tem o filtro **Pago com**: uma forma, um cartão específico (reconhecido pelos últimos quatro dígitos) ou não informado. Ele também mostra quantas despesas do mesmo período não têm forma de pagamento, porque não entram no total. Em Análises, toque em uma linha de **Por forma de pagamento** para abrir essa lista (não enquanto uma única moeda estiver selecionada). Você também pode perguntar ao chat de IA, por exemplo “quanto paguei em dinheiro em novembro?”.
 
 Se uma transação estiver em uma moeda diferente da principal, uma pequena linha cinza sob o valor mostra aproximadamente quanto é na sua moeda principal (por exemplo `≈ 54,10 PLN`) pela cotação de hoje. Fica oculta se a cotação for desconhecida e mascarada no modo privacidade.
 
@@ -1295,7 +1305,7 @@ Depois de salvar, você pode tocar em **Adicionar outra** para gravar uma nova d
 2. Você verá três opções:
    - **Tirar foto** — abre a câmera para fotografar o recibo
    - **Escolher da galeria** — selecione uma foto existente
-   - **Enviar PDF** — escolha um arquivo PDF (faturas digitais, recibos escaneados de até 10 MB)
+   - **Enviar PDF** — escolha um arquivo PDF (faturas digitais, recibos escaneados de até 10 MB). Se o PDF estiver bloqueado, o app pede a senha e não a salva.
 3. Se quiser, escreva **Instruções adicionais para a IA** (por exemplo, “Dividir em partes iguais entre duas pessoas”, “Ignorar a gorjeta”)
 4. O app analisa o recibo e extrai os dados
 
@@ -1388,6 +1398,10 @@ Cada parte conta como um escaneamento de recibo no seu limite mensal de IA, ent�
 
 Envie as fotos uma depois da outra. A primeira foto é lida na hora. Enquanto o cartão de confirmação ainda estiver aberto, envie a próxima foto — o bot pergunta se é uma **Continuação** ou um **Recibo novo**. Escolha **Continuação** e o cartão é refeito a partir de todas as fotos juntas (as correções que você digitou no cartão antigo não são mantidas, então confira o novo). As fotos precisam ser JPEG, PNG ou WebP e não muito grandes; o bot avisa se alguma for recusada.
 
+### Se a leitura falhar
+
+Se um recibo não puder ser lido, escolha **Inserir manualmente** na mensagem de erro. O formulário de nova despesa abre com a sua foto ou PDF já anexado: toque para ampliar e ler o valor e a data e depois salve. O arquivo fica guardado com a despesa e aparece entre os recibos salvos. Se você compartilhou vários arquivos, ao salvar você passa para o próximo.
+
 ### Recibos já escaneados
 
 O app avisa antes que um recibo entre duas vezes nas suas despesas:
@@ -1408,6 +1422,8 @@ Recebeu um recibo como captura de tela, uma confirmação do app do banco ou um 
 3. O app abre direto na tela de confirmação já preenchida — confira e toque em **Salvar**
 
 Você pode compartilhar **imagens e PDFs**, até **10 arquivos por vez** (um PDF de até 10 MB). Vários arquivos viram despesas separadas, uma após a outra — o título mostra seu progresso (“Recibo 2 de 5”) e **Próximo** leva você ao arquivo seguinte. Se um arquivo não puder ser lido, escolha **Pular** ou **Inserir manualmente**. Ao fechar a tela, o app pergunta antes de descartar os arquivos que ainda estão na fila. Cada arquivo conta como um escaneamento de recibo no seu limite de IA; se o limite acabar, os arquivos restantes ficam para depois.
+
+**Anexar a uma transação que você já tem:** uma nota fiscal ou holerite que chega depois que o pagamento foi registrado não precisa de um segundo lançamento. Depois de compartilhar, o app pergunta o que você compartilhou: escolha **Anexar a uma transação** em vez de **Recibos**, depois a despesa ou a receita (busque por loja, descrição ou valor) e confirme. Todos os arquivos compartilhados vão para essa transação, que aceita até 3 arquivos de 5 MB cada. É preciso conexão; se o envio falhar, os arquivos continuam na tela para você tentar de novo. Só é possível anexar a receitas que você mesmo adicionou.
 
 **Textos de pagamento:** selecione um SMS do banco, um e-mail ou uma mensagem de chat, toque em **Compartilhar** e escolha AI Budget. O app lê o valor e o estabelecimento e abre o formulário de nova despesa já preenchido — confira e salve. Um texto que não pareça um pagamento (um anúncio, uma transação recusada) nunca vira uma despesa. Somente Android.
 
@@ -1706,6 +1722,8 @@ Ao escolher uma categoria ao criar um orçamento, você pode escolher **10 / 20 
 ## Fechamento do mês
 
 Dois dias antes do fim do mês (ou do seu mês financeiro), o app envia uma lista curta: transações sem categoria, possíveis duplicatas e pagamentos recorrentes ainda não registrados. Toque em uma linha para corrigir na tela de sempre; os passos concluídos são marcados sozinhos. Se estiver tudo em ordem, nada é enviado. Desative em Configurações → Notificações → Lista de fim de mês.
+
+As possíveis duplicatas e os pagamentos recorrentes aparecem na própria lista. Abra um registro para conferir ou excluir o que está sobrando, ou toque em **Não são duplicatas** se forem compras separadas, por exemplo uma passagem para cada pessoa da família: elas não aparecem de novo. Ao lado de um pagamento recorrente, **Registrar** adiciona o pagamento deste mês; um pagamento digitado à mão ou vindo do banco conta como registrado se o nome bater.
 
 ## Orçamentos a partir do seu histórico
 
@@ -2470,6 +2488,17 @@ O dono da conta também não consegue ver. Só você pode editar, excluir ou rev
 - **Editor** — pode adicionar e editar despesas, receitas e orçamentos
 - **Visualizador** — só pode ver os dados (acesso somente leitura)
 
+## Arquivando uma conta
+
+Para uma conta que você não usa mais, mas quer guardar: um negócio que fechou ou uma casa que você deixou de dividir. Só o Proprietário pode fazer isso, e dá para desfazer a qualquer momento. Viagens têm seu próprio arquivamento, e a conta padrão não pode ser arquivada.
+
+1. Abra **Configurações → Contas** e toque na conta
+2. Toque em **Arquivar conta** e confirme
+
+Uma conta arquivada sai do seletor de contas, dos bots e das importações e fica somente leitura. Os lembretes e as cobranças de assinaturas param. O histórico e o saldo que sobrar na carteira continuam contando em **Todas as contas** e no **Patrimônio líquido**, marcada como arquivada. Ela não conta no limite de contas do seu plano. Os outros membros recebem uma notificação push e um e-mail.
+
+Para consultar, encontre em **Contas arquivadas** e toque em **Abrir**. **Desarquivar** traz a conta de volta; as renovações de assinaturas desse período não são cobradas.
+
 ## Excluindo uma conta
 
 1. Abra as Configurações da conta
@@ -2481,6 +2510,8 @@ Uma conta excluída desaparece para todas as pessoas que tinham acesso, e os app
 ### Como recuperar uma conta excluída
 
 O proprietário pode restaurá-la por 30 dias: abra **Configurações → Contas**, encontre-a em **Excluídas recentemente** e toque em **Restaurar**. Os membros voltam a ter acesso. Os apps conectados precisam ser adicionados novamente. Depois de 30 dias, a conta não pode mais ser restaurada.
+
+Quando o proprietário exclui ou restaura uma conta compartilhada, os outros membros recebem uma notificação push e um e-mail. O aviso de exclusão diz quem a excluiu e até quando ela pode ser restaurada. Só o proprietário pode restaurá-la: se você é membro e precisa de dados da conta, peça a ele.
 
 ## Saindo de uma conta
 
@@ -2941,6 +2972,8 @@ Vincule sua conta do Telegram para receber notificações e gerenciar despesas p
 ## Segurança e criptografia
 
 Configure a criptografia de ponta a ponta (E2EE) para proteger seus dados financeiros. Veja [Criptografia](./15-encryption.md) para mais detalhes.
+
+**Alterar a senha.** Em Configurações → Segurança toque em **Alterar senha** e informe a senha atual e duas vezes a nova (pelo menos 8 caracteres com uma letra maiúscula, uma minúscula e um número). Com a autenticação em duas etapas ativada, também é pedido um código. Este aparelho continua conectado, os outros são desconectados e você recebe um e-mail confirmando a alteração. Esqueceu a senha atual? Use **Esqueceu a senha?** na tela de login. Contas que entram apenas com o Google não têm senha, por isso a opção não aparece.
 
 **Compartilhar estatísticas de uso.** Abaixo da criptografia, esta chave decide se o app registra quais telas você abre e se ações como adicionar uma despesa dão certo. Nunca registra valores, nomes nem o que você digita. As estatísticas ficam vinculadas à sua conta, mostram para nós quais recursos são usados e são guardadas por 90 dias. Ela vem ligada por padrão e vale só para este dispositivo; desligá-la também apaga o que ainda não foi enviado.
 
@@ -3856,6 +3889,10 @@ Ao criar, nada é registrado. Cada linha mostra quantas parcelas foram pagas, o 
 
 Abra um parcelamento para ver todas as parcelas. **Pagar a próxima parcela** marca a próxima como paga e a registra como despesa com a data de hoje, na categoria do parcelamento. **Cancelar parcelamento** ignora as parcelas não pagas; as despesas já registradas continuam. Leitores de uma conta compartilhada veem os parcelamentos, mas não podem alterá-los. As parcelas recebem os mesmos lembretes das dívidas — 3 dias antes e no dia seguinte ao vencimento — e tocar no lembrete abre o parcelamento. No computador, o parcelamento e o formulário abrem em uma janela sobre a tela de dívidas.
 
+**Corrigir um engano.** **Desfazer** na última parcela paga a deixa em aberto novamente e remove a despesa lançada; se você alterou essa despesa depois, escolhe se quer mantê-la. **Editar plano** muda o nome, a categoria e as datas e valores das parcelas em aberto; o total do plano segue os valores e as parcelas pagas ficam bloqueadas. Ao excluir uma despesa lançada por uma parcela, o app pergunta se deve reabri-la; você também pode fazer isso depois pelo plano.
+
+**Quitação antecipada.** Se você pagou as parcelas restantes em uma única transferência, abra o plano e toque em **Quitar o restante**. O valor começa com o que falta; altere-o se houve desconto ou taxa, confira a data e toque em **Registrar quitação**. Uma única despesa é registrada, todas as parcelas em aberto passam a pagas e o plano é encerrado, então os lembretes param. Se já existe uma despesa desse valor (uma transferência importada, por exemplo), selecione-a e toque em **Vincular e encerrar o plano**, e nada é registrado duas vezes. **Desfazer** na última parcela da quitação reabre todas; a despesa vinculada permanece. Só é possível quitar todo o restante de uma vez.
+
 ## Empréstimos bancários e financiamentos
 
 Um financiamento imobiliário, de carro ou empréstimo pessoal tem uma tela própria, **Empréstimos e financiamentos**: pelo botão na tela de dívidas e empréstimos ou em **Todos os recursos**.
@@ -3868,7 +3905,9 @@ Você vê quanto falta, a parte já paga, os juros pagos, a próxima parcela, a 
 
 **Se sua taxa mudar**, abra o empréstimo e, em **Mudanças de taxa**, informe a nova taxa e a data a partir da qual ela vale, escolha se o banco mantém o prazo ou a parcela e toque em **A taxa mudou**. As parcelas até essa data continuam como estavam; a primeira depois dela usa a nova taxa. Você vê como mudou a parcela ou a data final. A taxa no formulário é a inicial: se você já a substituiu pela nova, restaure antes a original.
 
-O cronograma é uma estimativa para parcelas fixas pagas em dia. Depois de uma amortização, use **Ajustar ao saldo do banco**: informe o saldo do banco e o restante é recalculado. Empréstimos precisam de internet. Adicionar um não registra nenhuma despesa.
+**Depois de amortizar**, abra o empréstimo e, em **Amortizações antecipadas**, informe o valor e a data, escolha **Encurtar o prazo** ou **Reduzir a parcela** e toque em **Amortizei**. O cronograma é recalculado a partir dessa data e cada registro mostra os juros e meses economizados. Se houver uma despesa com o mesmo valor, você pode vinculá-la; ela não marca nenhuma parcela como paga.
+
+O cronograma é uma estimativa para parcelas fixas pagas em dia. Se os números do banco forem diferentes, use **Ajustar ao saldo do banco**: informe o saldo do banco e o restante é recalculado. Empréstimos precisam de internet. Adicionar um não registra nenhuma despesa.
 
 ## Lembretes por notificação
 
@@ -3876,6 +3915,9 @@ Quando uma dívida tem vencimento, o app envia notificações automáticas para 
 
 - **3 dias antes do vencimento** — um lembrete antecipado: “Dívida vence em 3 dias: João”
 - **No dia seguinte ao vencimento** — um alerta de atraso: “Dívida atrasada: João”
+- **7 e 30 dias após o vencimento** — um novo lembrete se ainda houver dinheiro pendente. Depois do segundo, o app para de avisar.
+
+Na tela de dívidas, **Lembrar mais tarde** em uma dívida atrasada adia os lembretes por 3 dias, uma semana ou um mês; nesse dia você recebe um lembrete. **Desativar lembretes** silencia uma dívida até você ativar de novo. Enquanto a pausa por ausência estiver ativa, as repetições de 7 e 30 dias são puladas. As duas configurações precisam de internet.
 
 As notificações vão para quem registrou a dívida (o titular da dívida), não para a outra pessoa.
 
@@ -4727,7 +4769,7 @@ Quer recomendar o app sem passar pelo programa de indicação? Abra **Configura�
 ## Importar transações do seu banco
 URL: https://ai-budget.pl/help/br/bank-import/
 
-> Importe transações de um extrato do seu banco em CSV, XLSX ou PDF. Suporta mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, bancos alemães (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) e qualquer outro banco pelo mapeador universal de colunas.
+> Importe transações de um extrato do seu banco em CSV, XLSX ou PDF. Suporta mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, monobank, PrivatBank, Nubank, OFX, bancos alemães (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) e qualquer outro banco pelo mapeador universal de colunas.
 
 ## Bancos suportados
 
@@ -4739,6 +4781,9 @@ URL: https://ai-budget.pl/help/br/bank-import/
 - **Wise** — exportação CSV (várias moedas; as conversões de moeda são detectadas automaticamente)
 - **Bancos alemães** — exportação CSV de Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Eles aparecem na lista quando o app está em alemão; **Detectar automaticamente** reconhece os arquivos em qualquer idioma. Lançamentos pendentes (ainda não compensados) são ignorados, para não serem importados duas vezes depois de compensados
 - **PrivatBank** — o extrato XLSX do Privat24. Aparece na lista quando o app está em ucraniano ou russo; **Detectar automaticamente** reconhece o arquivo em qualquer idioma. Os valores são importados na moeda do cartão; uma compra em outra moeda mantém o valor original na descrição. Um arquivo .xls antigo precisa ser salvo antes como XLSX
+- **monobank** — o extrato CSV do app monobank, com cabeçalhos em ucraniano ou inglês. Aparece na lista quando o app está em ucraniano ou russo; **Detectar automaticamente** reconhece o arquivo em qualquer idioma. Os valores são importados na moeda do cartão; uma compra em outra moeda mantém o valor original na descrição. As categorias são sugeridas pelo código do estabelecimento (MCC). O dinheiro que entra ou sai de uma caixinha (“jar”) aparece **desmarcado**. As colunas de cashback e tarifa não criam transações separadas
+- **Nubank** — exportação CSV do extrato da conta ou da fatura do cartão de crédito (os dois formatos). As parcelas continuam visíveis na descrição (“Parcela 2/10”)
+- **OFX** — o arquivo OFX oferecido por Itaú, Inter, Bradesco, Nubank e muitos outros bancos, para contas e cartões. O pagamento de fatura no extrato da conta, e o dinheiro guardado ou resgatado, aparecem **desmarcados** para que o mesmo gasto não conte duas vezes. Marque o pagamento de fatura se você não importar a própria fatura. As opções brasileiras aparecem na lista quando o app está em português (Brasil); **Detectar automaticamente** reconhece os arquivos em qualquer idioma
 - **Outro** — qualquer banco, pelo mapeador universal de colunas (CSV)
 - **Planilhas** — extratos em XLSX também funcionam; o app lê a primeira aba
 
@@ -4753,6 +4798,14 @@ Novos bancos são adicionados com o tempo. Se o seu ainda não estiver na lista,
 5. Desmarque as linhas que você não quiser e toque em **Importar**
 
 O app ignora as linhas que já existem na sua conta, comparando data, valor e moeda — importar o mesmo arquivo duas vezes não cria duplicatas. As linhas coincidentes ficam desmarcadas por padrão; marque de novo se for mesmo uma transação diferente.
+
+## Para qual conta vai cada registro
+
+Se você tem várias contas, a prévia sugere a qual pertence cada linha: uma loja cujas últimas compras você registrou em **Casa** é sugerida para **Casa**, com a categoria que você usa lá. Uma loja usada em várias contas, ou uma nova, fica na conta atual.
+
+Toque na conta e na categoria de uma linha para mudar, só nessa linha ou em todas as do mesmo recebedor. O cartão acima da lista mostra quantos registros vão para cada conta; **Manter tudo em…** devolve todos para a atual. Os registros de uma conta compartilhada ficam visíveis para os membros dela, então confira o cartão antes de importar.
+
+Só aparecem contas em que você pode adicionar registros; viagens, contas de investimento e outras contas criptografadas não. O que uma conta já tem não é importado de novo para ela. Desfazer a importação remove os registros de todas as contas.
 
 ## Lançamentos confirmados pelo extrato
 
@@ -4805,6 +4858,10 @@ Se nenhum dos bancos acima servir e o arquivo não tiver um layout de colunas si
 **Extratos em PDF exigem o plano Pro.** Ler um PDF com IA exige mais processamento do que um CSV, então é um recurso Pro — uma conta gratuita vê uma tela de upgrade nesse ponto, em vez de uma mensagem de erro.
 
 Os bancos já listados acima (mBank, PKO BP, Erste, Alior, Revolut, Wise) não são afetados por nada disso — eles são importados exatamente como descrito antes nesta página.
+
+## PDFs protegidos por senha
+
+Se o seu banco ou fornecedor bloqueia os arquivos PDF, o app pede a senha ao abrir o arquivo. Funciona aqui com os extratos, na digitalização de recibos e faturas e com arquivos compartilhados de outro app. A senha é enviada ao nosso servidor apenas para abrir esse arquivo: ela não é salva nem compartilhada com o serviço de IA. O recibo guardado junto a uma despesa continua sendo o arquivo original bloqueado, então fora do app a senha será pedida de novo. Os bots de chat e o encaminhamento por e-mail não conseguem pedir a senha — remova a proteção antes ou envie o arquivo pelo app.
 
 ## Transferências entre as suas próprias contas
 
@@ -5144,12 +5201,23 @@ Na tela Transações no modo largo, você pode trabalhar sem pegar no mouse:
 
 Esses atalhos só funcionam quando o cursor não está dentro de uma caixa de texto, e só em uma tela larga — o layout de celular não os usa.
 
+## Arrastar e soltar arquivos
+
+Em uma tela larga você pode arrastar um arquivo do computador direto para o app.
+
+- **Um extrato bancário** (CSV, XLSX, OFX) solto na tela Transações abre a prévia da importação, onde você confere as linhas antes de salvar.
+- **Uma foto de recibo** solta na tela Transações é escaneada e você confirma a despesa.
+- **Um PDF** pode ser um ou outro, então o app pergunta: **Recibo** ou **Extrato bancário**.
+- **Sobre uma transação aberta:** PDFs e imagens são anexados aos **Documentos** dela (até 3 arquivos).
+
+A tela Transações aceita um arquivo por vez. Observadores não podem soltar arquivos.
+
 ## Limitações
 
 A versão web é uma companheira do app no celular, não uma substituta completa. Alguns recursos funcionam de forma diferente no navegador:
 
 - **Sem modo offline.** O app no celular guarda uma cópia local dos seus dados para funcionar sem conexão. O app web **não** — ele mostra só o que o servidor retorna e precisa de conexão com a internet. Nada fica em cache no seu computador.
-- **A leitura de recibos e a entrada por voz são limitadas.** A captura pela câmera, o OCR de fotos e a gravação de voz funcionam de forma limitada ou não estão disponíveis no navegador. Use o app no celular para recibos e voz.
+- **Câmera e voz são limitadas.** Tirar fotos e gravar voz pode não funcionar no navegador. Arquivos de recibos podem ser escaneados.
 - **Sem login biométrico.** O login com Face ID / impressão digital só existe no celular. Na web, você entra com seu e-mail e sua senha toda vez.
 
 ## Dicas
@@ -5188,6 +5256,10 @@ URL: https://ai-budget.pl/help/br/anomaly-alerts/
 - Você recebe uma notificação push quando uma anomalia é encontrada (no máximo 3 por dia, para o seu celular nunca ficar lotado).
 - Todo alerta também fica salvo no feed de alertas — toque no ícone de sino na tela inicial. Na versão web, você vê o mesmo feed.
 - Toque em um alerta para abrir a despesa relacionada, marque alertas como lidos ou dispense-os com o botão ✕.
+
+## Suas notificações dos últimos 60 dias
+
+Abra o sino e escolha a aba **Notificações** para encontrar os avisos que o app enviou: alertas de orçamento, lembretes de dívidas e contas, despesas compartilhadas e outros. Também funciona na versão web, onde as notificações push não chegam. Toque em um item para abrir a tela correspondente. Os alertas de atividade incomum e os convites ficam nas próprias abas, e os lembretes para anotar gastos não aparecem. Os itens são guardados por 60 dias.
 
 ## Configurações
 
@@ -5541,7 +5613,7 @@ Só os recibos escaneados com a câmera (OCR) entram no índice. Despesas digita
 
 **Onde está mais barato** (Análises → Índice de inflação pessoal → o banner da comunidade) é **grátis para todo mundo**. Ele compara o preço de um produto entre lojas usando preços anônimos de recibos que outros compradores escolheram compartilhar.
 
-- É **opcional**: ative **Configurações → Dados e relatórios → Compartilhar preços anônimos** para contribuir. Você pode consultar os preços da comunidade de qualquer forma.
+- É **opcional**: ative **Configurações → Dados e relatórios → Compartilhar preços anônimos** para contribuir. Você pode consultar os preços da comunidade de qualquer forma. Depois de salvar um recibo escaneado, o app pode sugerir isso uma vez.
 - Um preço só aparece depois que **vários compradores diferentes** o confirmam, então um único recibo nunca define o preço de uma loja. A tela mostra isso como, por exemplo, “5+ compradores”.
 - Por isso, uma loja ou um produto pode ainda não aparecer — simplesmente ainda não foi confirmado por gente suficiente. Os preços aparecem depois de algumas semanas de dados.
 - Nada pode ser ligado a você: só ficam guardados o produto, a região da loja e o preço — nunca seu nome, sua conta ou sua localização exata.

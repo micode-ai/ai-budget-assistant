@@ -5,6 +5,7 @@ import { PICKER_TYPES, isPdfAsset } from './pickerTypes';
 import { uriToBase64 } from '@/utils/fileBase64';
 import { downscaleForOcr } from './receiptImage';
 import { api } from '@/services/api';
+import { withPdfPassword } from '@/features/pdfPassword/withPdfPassword';
 import i18n from '@/i18n';
 import type { InboundReceiptDetail, ReceiptCheckFinding, ReceiptDuplicateMatch } from '@budget/shared-types';
 import { computeReceiptFingerprint } from './receiptFingerprint';
@@ -245,7 +246,7 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
         return processImage(asset.uri, userPrompt);
       }
 
-      return processPdf(asset.uri, asset.size, userPrompt);
+      return processPdf(asset.uri, asset.size, userPrompt, asset.name);
     } catch (error) {
       console.error('[ReceiptScanner] Failed to pick PDF:', error);
       setState((s) => ({
@@ -265,6 +266,7 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
     uri: string,
     size: number | undefined,
     userPrompt?: string,
+    fileName?: string,
   ): Promise<ScannedReceipt | null> => {
     if (size && size > MAX_PDF_SIZE) {
       setState((s) => ({ ...s, error: i18n.t('errors.pdfTooLarge'), errorStatus: null }));
@@ -285,12 +287,16 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
       const base64 = await uriToBase64(uri);
       if (!(await passesDuplicateCheck(base64))) return null;
 
-      const scannedReceipt = await api.scanReceipt(base64, userPrompt || undefined, 'application/pdf');
+      const { value: scannedReceipt } = await withPdfPassword(
+        (password) => api.scanReceipt(base64, userPrompt || undefined, 'application/pdf', password),
+        { fileName },
+      );
 
       setState((s) => ({ ...s, isProcessing: false, scannedReceipt }));
       return scannedReceipt;
     } catch (error) {
-      console.error('[ReceiptScanner] Failed to process PDF:', error);
+      // The message only: the error must never carry the request, which may hold a password.
+      console.warn('[ReceiptScanner] Failed to process PDF:', error instanceof Error ? error.message : String(error));
       setState((s) => ({
         ...s,
         isProcessing: false,
@@ -365,7 +371,7 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
   /** Share-to-capture entry: a file:// copy made by ShareIntakeModule. */
   const processSharedFile = useCallback(
     async (uri: string, mimeType: string, name: string, size: number): Promise<ScannedReceipt | null> =>
-      sharedFileKind(mimeType, name) === 'pdf' ? processPdf(uri, size) : processImage(uri),
+      sharedFileKind(mimeType, name) === 'pdf' ? processPdf(uri, size, undefined, name) : processImage(uri),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );

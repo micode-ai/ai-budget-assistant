@@ -5,6 +5,7 @@ import type { ImportRow, ImportTargetAccount } from '@budget/shared-types';
 import { generateUUID } from '@budget/shared-utils';
 import { showAlert } from '@/utils/alert';
 import { api } from '@/services/api';
+import { PdfPasswordCancelledError, withPdfPassword } from '@/features/pdfPassword/withPdfPassword';
 import { useImportStore } from '@/stores/importStore';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useIncomeStore } from '@/stores/incomeStore';
@@ -167,8 +168,13 @@ export function useImportPreview() {
       return;
     }
     try {
-      setPreview(await api.importBankPreview(file, { bankId }));
+      const { value } = await withPdfPassword(
+        (password) => api.importBankPreview(file, { bankId, password }),
+        { password: useImportStore.getState().filePassword, fileName: file.name },
+      );
+      setPreview(value);
     } catch (err) {
+      if (err instanceof PdfPasswordCancelledError) return;
       if (isTierRequiredError(err)) {
         useUpgradeStore.getState().show(t('bankImport.aiPdfPaywall'), err.requiredTier ?? 'pro');
         return;

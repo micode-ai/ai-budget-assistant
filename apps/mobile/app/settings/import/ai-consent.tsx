@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { showAlert } from '@/utils/alert';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { api } from '@/services/api';
+import { PdfPasswordCancelledError, withPdfPassword } from '@/features/pdfPassword/withPdfPassword';
 import { useImportStore } from '@/stores/importStore';
 import { useAccountStore } from '@/stores/accountStore';
 import { isAiConsentLoop } from '@/utils/importConsent';
@@ -66,10 +67,17 @@ export default function AiConsentScreen() {
     try {
       await api.grantAiImportConsent();
       if (accountId) setConsent(accountId);
-      const res = await api.importBankPreview(file);
+      const { value: res } = await withPdfPassword(
+        (password) => api.importBankPreview(file, { password }),
+        { password: useImportStore.getState().filePassword, fileName: file.name },
+      );
       setPreview(res);
       router.replace('/settings/import/preview');
     } catch (err) {
+      if (err instanceof PdfPasswordCancelledError) {
+        setBusy(false);
+        return;
+      }
       if (isTierRequiredError(err)) {
         useUpgradeStore.getState().show(t('bankImport.aiPdfPaywall'), err.requiredTier ?? 'pro');
         setBusy(false);

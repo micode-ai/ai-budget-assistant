@@ -719,7 +719,7 @@ Despues de guardar, puedes tocar **Agregar otro** para grabar un nuevo gasto por
 2. Veras tres opciones:
    - **Tomar foto** — abre tu camara para fotografiar el recibo
    - **Elegir de la galeria** — selecciona una foto existente
-   - **Subir PDF** — elige un archivo PDF (facturas digitales, recibos escaneados, hasta 10 MB)
+   - **Subir PDF** — elige un archivo PDF (facturas digitales, recibos escaneados, hasta 10 MB). Si el PDF está bloqueado, la app pide su contraseña y no la guarda.
 3. Opcionalmente, introduce **Instrucciones adicionales para la IA** (por ejemplo, "Dividir a partes iguales entre dos personas", "Ignorar la propina")
 4. La aplicacion analiza el recibo y extrae los datos
 
@@ -4281,6 +4281,10 @@ Si ninguno de los bancos anteriores encaja y el archivo no tiene un diseño de c
 **Los extractos en PDF requieren un plan Pro.** Leer un PDF con IA exige más procesamiento que un CSV, así que es una función Pro: una cuenta gratuita ve ahí una pantalla de mejora de plan en lugar de un mensaje de error.
 
 Los bancos ya listados arriba (mBank, PKO BP, Erste, Alior, Revolut, Wise) no se ven afectados por nada de esto — se importan exactamente como se describe antes en esta página.
+
+## PDF protegidos con contraseña
+
+Si tu banco o proveedor bloquea sus archivos PDF, la app pide la contraseña al abrir el archivo. Funciona aquí con los extractos, al escanear recibos y facturas y con los archivos compartidos desde otra app. La contraseña se envía a nuestro servidor solo para abrir ese archivo: no se guarda ni se comparte con el servicio de IA. El recibo que guardas con un gasto sigue siendo el archivo original bloqueado, así que al verlo fuera de la app se pedirá la contraseña otra vez. Los bots de chat y el reenvío por correo no pueden pedir la contraseña: quita primero la protección o sube el archivo en la app.
 
 ## Transferencias entre tus propias cuentas
 

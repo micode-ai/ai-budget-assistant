@@ -90,6 +90,10 @@ Se nenhum dos bancos acima servir e o arquivo não tiver um layout de colunas si
 
 Os bancos já listados acima (mBank, PKO BP, Erste, Alior, Revolut, Wise) não são afetados por nada disso — eles são importados exatamente como descrito antes nesta página.
 
+## PDFs protegidos por senha
+
+Se o seu banco ou fornecedor bloqueia os arquivos PDF, o app pede a senha ao abrir o arquivo. Funciona aqui com os extratos, na digitalização de recibos e faturas e com arquivos compartilhados de outro app. A senha é enviada ao nosso servidor apenas para abrir esse arquivo: ela não é salva nem compartilhada com o serviço de IA. O recibo guardado junto a uma despesa continua sendo o arquivo original bloqueado, então fora do app a senha será pedida de novo. Os bots de chat e o encaminhamento por e-mail não conseguem pedir a senha — remova a proteção antes ou envie o arquivo pelo app.
+
 ## Transferências entre as suas próprias contas
 
 Quando você transfere dinheiro de uma conta sua para outra (por exemplo, da conta corrente para a poupança) e importa os dois extratos, o mesmo dinheiro apareceria duas vezes — como despesa em uma conta e como receita na outra.

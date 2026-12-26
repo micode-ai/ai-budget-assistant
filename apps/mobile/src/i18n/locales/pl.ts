@@ -1489,6 +1489,16 @@ export default {
       parseFailed: 'Nie udało się przetworzyć pliku CSV. Upewnij się, że pobrałeś wyciąg z Wise w formacie CSV.',
     },
   },
+  pdfPassword: {
+    title: 'Ten plik PDF jest zabezpieczony hasłem',
+    placeholder: 'Hasło do PDF',
+    incorrect: 'Nieprawidłowe hasło. Spróbuj ponownie.',
+    privacy: 'Hasło trafia na nasz serwer tylko po to, by otworzyć ten plik. Nie zapisujemy go i nie przekazujemy usłudze AI.',
+    unlock: 'Odblokuj',
+    show: 'Pokaż hasło',
+    hide: 'Ukryj hasło',
+    locked: 'Ten plik PDF jest zabezpieczony hasłem. Nie został otwarty.',
+  },
   bankImport: {
     title: 'Importuj transakcje',
     subtitle: 'Importuj plik CSV ze swojego banku',

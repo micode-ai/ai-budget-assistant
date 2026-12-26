@@ -1055,6 +1055,7 @@ User note about this receipt: "${safeNote}"`;
     accountId: string,
     userPrompt?: string,
     scanOptions: ReceiptFinalizeOptions = {},
+    password?: string,
   ): Promise<ReceiptExpense> {
     const { context } = await this.getUserOcrPrefs(userId);
     const aiModel = AI_MODELS.receiptOcr;
@@ -1062,7 +1063,7 @@ User note about this receipt: "${safeNote}"`;
     const ocrMaxTokens = 4096;
 
     const buffer = Buffer.from(pdfBase64, 'base64');
-    const { text: trimmedText, meaningfulTextLength, hasMeaningfulText } = await this.receiptPdf.extractText(buffer);
+    const { text: trimmedText, meaningfulTextLength, hasMeaningfulText } = await this.receiptPdf.extractText(buffer, password);
 
     if (hasMeaningfulText) {
       // Text-based PDF — use cheaper text-only GPT call. NEVER attested (ABA-642 audit
@@ -1073,7 +1074,7 @@ User note about this receipt: "${safeNote}"`;
 
     // Scanned PDF — send the full PDF as a file
     this.logger.log(`[PDF] Insufficient meaningful text (${meaningfulTextLength} chars), sending full PDF as file with model: ${aiModel}`);
-    return this.parseReceiptFile(pdfBase64, userId, accountId, context, userPrompt, aiModel, ocrMaxTokens, scanOptions);
+    return this.parseReceiptFile(pdfBase64, userId, accountId, context, userPrompt, aiModel, ocrMaxTokens, scanOptions, password);
   }
 
   /**
@@ -1137,6 +1138,7 @@ User note about this receipt: "${safeNote}"`;
     aiModel?: string,
     maxTokens?: number,
     scanOptions: ReceiptFinalizeOptions = {},
+    password?: string,
   ): Promise<ReceiptExpense> {
     const resolvedModel = aiModel || AI_MODELS.receiptOcr;
     const resolvedMaxTokens = maxTokens || 4096;
@@ -1150,7 +1152,7 @@ User note about this receipt: "${safeNote}"`;
 
     let imageContents: Array<{ type: 'image_url'; image_url: { url: string; detail: 'high' } }>;
     try {
-      const pngs = await this.receiptPdf.renderToPngs(pdfBuffer);
+      const pngs = await this.receiptPdf.renderToPngs(pdfBuffer, undefined, undefined, password);
       this.logger.log(`[PDF-File] Rendered ${pngs.length} page(s) to PNG; total size: ${(pngs.reduce((s, b) => s + b.length, 0) / 1024).toFixed(1)}KB`);
       imageContents = pngs.map((png) => ({
         type: 'image_url' as const,
@@ -1161,6 +1163,15 @@ User note about this receipt: "${safeNote}"`;
       }));
     } catch (err) {
       this.logger.error(`[PDF-File] pdftoppm rendering failed, falling back to raw PDF file upload: ${err instanceof Error ? err.message : err}`);
+      // The provider cannot open a locked file, and it never gets the password. pdftoppm cuts
+      // passwords at 32 bytes, so a long one can open the text layer and still fail here; the
+      // PDF_PASSWORD_ prefix makes the controller refund the scan.
+      if (password) {
+        throw new BadRequestException({
+          code: 'PDF_PASSWORD_UNSUPPORTED',
+          message: 'This locked scan could not be read. Remove the password and upload it again.',
+        });
+      }
       const normalized = await this.readReceipt('PDF-File-fallback', {
         model: resolvedModel,
         messages: [

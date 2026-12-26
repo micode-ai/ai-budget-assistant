@@ -88,6 +88,10 @@ Jeśli żaden z powyższych banków nie pasuje, a plik nie ma prostego układu k
 
 Banki wymienione wyżej (mBank, PKO BP, Erste, Alior, Revolut, Wise) nie są tym objęte — importują się dokładnie tak, jak opisano wcześniej na tej stronie.
 
+## Pliki PDF zabezpieczone hasłem
+
+Jeśli Twój bank lub usługodawca blokuje pliki PDF, aplikacja przy otwieraniu poprosi o hasło. Działa to tutaj dla wyciągów, przy skanowaniu paragonów i faktur oraz dla plików udostępnionych z innej aplikacji. Hasło trafia na nasz serwer tylko po to, by otworzyć ten plik: nie zapisujemy go i nie przekazujemy usłudze AI. Paragon zachowany przy wydatku pozostaje oryginalnym, zablokowanym plikiem, więc przy otwarciu poza aplikacją hasło będzie znów potrzebne. Boty na czatach i przekazywanie e-maili nie mogą zapytać o hasło — najpierw zdejmij zabezpieczenie albo prześlij plik w aplikacji.
+
 ## Przelewy między Twoimi kontami
 
 Gdy przelewasz pieniądze z jednego swojego konta na drugie (np. z konta osobistego na oszczędnościowe) i importujesz oba wyciągi, te same pieniądze pojawiłyby się dwa razy — jako wydatek na jednym koncie i przychód na drugim.

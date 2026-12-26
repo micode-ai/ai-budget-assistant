@@ -48,7 +48,7 @@ Nach dem Speichern kannst du auf **Weitere hinzufugen** tippen, um eine neue Spr
 2. Du siehst drei Optionen:
    - **Foto aufnehmen** — offnet deine Kamera zum Fotografieren des Belegs
    - **Aus Galerie wahlen** — wahle ein vorhandenes Foto
-   - **PDF hochladen** — wahle eine PDF-Datei (digitale Rechnungen, gescannte Belege, bis 10 MB)
+   - **PDF hochladen** — wahle eine PDF-Datei (digitale Rechnungen, gescannte Belege, bis 10 MB). Ist die PDF gesperrt, fragt die App nach dem Passwort und speichert es nicht.
 3. Optional kannst du **Zusatzliche Anweisungen fur KI** eingeben (z.B. "Gleichmassig auf zwei Personen aufteilen", "Trinkgeld ignorieren")
 4. Die App analysiert den Beleg und extrahiert die Daten
 

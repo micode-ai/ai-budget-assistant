@@ -1223,6 +1223,10 @@ Abra uma despesa e toque no ícone **Repetir** para criar uma cópia com a data 
 
 No ecrã **Recibos**, defina os filtros (período, loja, categoria, valor) e toque em **Exportar ZIP**. Obtém um ficheiro com as imagens e PDF dos recibos e um `index.csv` com data, loja, valor, categoria e nome do ficheiro, útil para o contabilista ou um pedido de reembolso. Até 100 recibos (100 MB) por exportação; restrinja os filtros para os restantes. Os recibos com encriptação de ponta a ponta não são incluídos.
 
+### Recibos de vencimento e faturas
+
+No topo do ecrã **Recibos**, mude para **Rendimentos** para ver todos os ficheiros anexados aos seus rendimentos, com descrição, data e valor. Toque numa linha para abrir o rendimento, ou no botão de descarga para obter o ficheiro. A pesquisa, o período e o intervalo de valores também funcionam aqui, e **Ano passado** escolhe todo o ano civil anterior para o IRS. A exportação ZIP junta estes ficheiros com um `income-index.csv`. Para entregar tudo de uma vez, fique em **Despesas**, marque **Juntar também os meus documentos de rendimentos** e exporte: os ficheiros de rendimentos são escolhidos só pelo período e vão para a pasta `income`. Numa conta partilhada só vê os ficheiros dos rendimentos que adicionou.
+
 ### Verificação de valores invulgares
 
 Se um valor for pelo menos dez vezes o habitual da categoria, a app pergunta uma vez ao guardar: «Queria dizer 12.50?». Use a sugestão ou mantenha o que escreveu. Desative em Definições → Dados.
@@ -1230,6 +1234,10 @@ Se um valor for pelo menos dez vezes o habitual da categoria, a app pergunta uma
 ### Anexar documentos a uma despesa
 
 Abra uma despesa e toque em **Adicionar documento** no cartão **Documentos** para anexar uma fatura em PDF ou uma foto da garantia (até 3 ficheiros de 5 MB). Toque num ficheiro para o abrir ou partilhar, ou no caixote para o remover. As fotos são reduzidas antes do envio. As despesas cifradas não aceitam documentos.
+
+### Anexar um recibo de vencimento ou fatura a um rendimento
+
+Abra um rendimento e toque em **Adicionar documento** no cartão **Documentos** para anexar um recibo de vencimento ou a fatura que emitiu (PDF ou foto, até 3 ficheiros de 5 MB), para o ter à mão na altura do IRS. Numa conta partilhada só quem adicionou o rendimento vê os ficheiros, nem o proprietário da conta. Um rendimento com ficheiro mostra um clipe na lista. É necessária ligação; rendimentos cifrados não aceitam documentos. Os ficheiros entram na exportação de todos os dados se os recibos forem incluídos.
 
 ## Registar uma gorjeta
 
@@ -1240,6 +1248,8 @@ Quando paga num restaurante, introduza a conta como valor e preencha o campo opc
 Por baixo do valor, escolha **Dinheiro**, **Cartão**, **Transferência** ou **Outro** na linha **Pago com**; para um cartão pode escrever o nome (p. ex. Visa 1234). Toque outra vez na opção para a limpar. O método aparece na despesa e a Análise mostra **Por método de pagamento** assim que houver uma despesa marcada.
 
 **Preenchido por si.** Um talão digitalizado preenche o método de pagamento com o que imprime (numerário, cartão, BLIK) e, quando o talão do terminal mostra um número de cartão mascarado, também o cartão (por exemplo •1234); confirme antes de guardar. A importação de extratos e as notificações bancárias capturadas marcam os pagamentos com cartão como **Cartão** e as transferências e BLIK como **Transferência**. Levantamentos e tudo o que não for claro ficam em branco, e um método escolhido por si nunca é substituído.
+
+**Encontrar por forma de pagamento.** Assim que houver algo identificado, a lista de transações tem o filtro **Pago com**: um método, um cartão específico (reconhecido pelos últimos quatro algarismos) ou não especificado. Indica também quantas despesas do mesmo período não têm método, porque não entram no total. Na Análise, toque numa linha de **Por método de pagamento** para abrir essa lista (não enquanto estiver selecionada uma única moeda). Também pode perguntar ao chat de IA, por exemplo «quanto paguei em dinheiro em novembro?».
 
 Se uma transação estiver numa moeda diferente da principal, uma pequena linha cinzenta sob o montante mostra aproximadamente o valor na sua moeda principal (por exemplo `≈ 54,10 PLN`) à taxa de hoje. Fica oculta se a taxa for desconhecida e mascarada no modo de privacidade.
 
@@ -1294,7 +1304,7 @@ Depois de guardar, pode tocar em **Adicionar outra** para gravar uma nova despes
 2. Aparecem três opções:
    - **Tirar fotografia** — abre a câmara para fotografar o talão
    - **Escolher da galeria** — selecione uma fotografia existente
-   - **Carregar PDF** — escolha um ficheiro PDF (faturas digitais, talões digitalizados até 10 MB)
+   - **Carregar PDF** — escolha um ficheiro PDF (faturas digitais, talões digitalizados até 10 MB). Se o PDF estiver bloqueado, a aplicação pede a palavra-passe e não a guarda.
 3. Opcionalmente, escreva **Instruções adicionais para a IA** (por exemplo, «Dividir em partes iguais entre duas pessoas», «Ignorar a gorjeta»)
 4. A aplicação analisa o talão e extrai os dados
 
@@ -1387,6 +1397,10 @@ Cada parte conta como uma digitalização de talão no seu limite mensal de IA, 
 
 Envie as fotografias uma a seguir à outra. A primeira fotografia é lida de imediato. Enquanto o cartão de confirmação ainda estiver aberto, envie a fotografia seguinte — o bot pergunta se é uma **Continuação** ou um **Talão novo**. Escolha **Continuação** e o cartão é refeito a partir de todas as fotografias em conjunto (as correções que escreveu no cartão antigo não são mantidas, por isso verifique o novo). As fotografias têm de ser JPEG, PNG ou WebP e não demasiado grandes; o bot avisa se alguma for recusada.
 
+### Se a digitalização falhar
+
+Se um talão não puder ser lido, escolha **Introduzir manualmente** na mensagem de erro. O formulário de nova despesa abre com a sua fotografia ou PDF já anexado: toque para ampliar e ler o valor e a data e depois guarde. O ficheiro fica guardado com a despesa e aparece entre os talões guardados. Se partilhou vários ficheiros, ao guardar passa para o seguinte.
+
 ### Talões já digitalizados
 
 A aplicação avisa antes de um talão acabar duas vezes nas suas despesas:
@@ -1407,6 +1421,8 @@ Recebeu um talão como captura de ecrã, uma confirmação da aplicação do ban
 3. A aplicação abre diretamente no ecrã de confirmação já preenchido — verifique e toque em **Guardar**
 
 Pode partilhar **imagens e PDFs**, até **10 ficheiros de cada vez** (um PDF até 10 MB). Vários ficheiros dão origem a despesas separadas, uma após outra — o título mostra o progresso («Talão 2 de 5») e **Seguinte** passa ao ficheiro seguinte. Se um ficheiro não puder ser lido, escolha **Saltar** ou **Introduzir manualmente**. Ao fechar o ecrã, é-lhe perguntado antes de descartar os ficheiros ainda em espera. Cada ficheiro conta como uma digitalização de talão no seu limite de IA; se o limite se esgotar, os restantes ficheiros ficam para mais tarde.
+
+**Anexar a uma transação que já tem:** uma fatura ou recibo de vencimento que chega depois de o pagamento estar registado não precisa de um segundo lançamento. Depois de partilhar, a aplicação pergunta o que partilhou: escolha **Anexar a uma transação** em vez de **Talões**, depois a despesa ou o rendimento (pesquise por loja, descrição ou valor) e confirme. Todos os ficheiros partilhados vão para essa transação, que aceita até 3 ficheiros de 5 MB cada. É necessária ligação; se o envio falhar, os ficheiros ficam no ecrã para tentar novamente. Só pode anexar a rendimentos que tenha sido você a registar.
 
 **Textos de pagamento:** selecione um SMS do banco, um e-mail ou uma mensagem de chat, toque em **Partilhar** e escolha AI Budget. A aplicação lê o montante e o comerciante e abre o formulário de nova despesa já preenchido — verifique e guarde. Um texto que não pareça um pagamento (um anúncio, uma transação recusada) nunca é transformado numa despesa. Apenas Android.
 
@@ -1705,6 +1721,8 @@ Ao escolher uma categoria ao criar um orçamento, pode escolher **menos 10 / 20 
 ## Fecho do mês
 
 Dois dias antes do fim do mês (ou do seu mês financeiro), a app envia uma lista curta: transações sem categoria, possíveis duplicados e pagamentos recorrentes ainda não registados. Toque numa linha para corrigir no ecrã habitual; os passos concluídos são marcados sozinhos. Se estiver tudo em ordem, não é enviado nada. Desative em Definições → Notificações → Lista de fim de mês.
+
+Os possíveis duplicados e os pagamentos recorrentes aparecem na própria lista. Abra um registo para o verificar ou eliminar o que está a mais, ou toque em **Não são duplicados** se forem compras distintas, por exemplo um bilhete para cada membro da família: não voltam a aparecer. Junto a um pagamento recorrente, **Registar** adiciona o pagamento deste mês; um pagamento introduzido à mão ou vindo do banco conta como registado se o nome coincidir.
 
 ## Orçamentos a partir do seu histórico
 
@@ -2469,6 +2487,17 @@ O proprietário da conta também não consegue ver. Só você pode editar, elimi
 - **Editor** — pode adicionar e editar despesas, receitas e orçamentos
 - **Leitor** — só pode ver os dados (acesso só de leitura)
 
+## Arquivar uma conta
+
+Para uma conta que já não usa mas quer guardar: uma atividade que fechou ou um agregado que deixou de partilhar. Só o Proprietário o pode fazer e pode ser anulado em qualquer altura. As viagens têm o seu próprio arquivo e a conta predefinida não pode ser arquivada.
+
+1. Abra **Definições → Contas** e toque na conta
+2. Toque em **Arquivar conta** e confirme
+
+Uma conta arquivada sai do seletor de contas, dos bots e das importações e fica só de leitura. Os lembretes e os débitos de subscrições param. O histórico e o saldo que reste na carteira continuam a contar em **Todas as contas** e no **Património líquido**, assinalada como arquivada. Não conta para o limite de contas do seu plano. Os outros membros recebem uma notificação push e um e-mail.
+
+Para consultar, encontre-a em **Contas arquivadas** e toque em **Abrir**. **Desarquivar** recupera-a; as renovações de subscrições desse período não são cobradas.
+
 ## Eliminar uma conta
 
 1. Abra as Definições da conta
@@ -2480,6 +2509,8 @@ Uma conta eliminada desaparece para todas as pessoas que tinham acesso, e as apl
 ### Recuperar uma conta eliminada
 
 O proprietário pode restaurá-la durante 30 dias: abra **Definições → Contas**, encontre-a em **Eliminadas recentemente** e toque em **Restaurar**. Os membros voltam a ter acesso. As aplicações ligadas têm de ser adicionadas novamente. Passados 30 dias, a conta já não pode ser restaurada.
+
+Quando o proprietário elimina ou restaura uma conta partilhada, os outros membros recebem uma notificação push e um e-mail. O aviso de eliminação diz quem a eliminou e até quando pode ser restaurada. Só o proprietário a pode restaurar: se for membro e precisar de dados da conta, peça-lhe.
 
 ## Sair de uma conta
 
@@ -2940,6 +2971,8 @@ Associe a sua conta do Telegram para receber notificações e gerir despesas atr
 ## Segurança e encriptação
 
 Configure a encriptação ponto a ponto (E2EE) para proteger os seus dados financeiros. Consulte [Encriptação](./15-encryption.md) para mais detalhes.
+
+**Alterar a palavra-passe.** Em Definições → Segurança toque em **Alterar palavra-passe** e introduza a palavra-passe atual e duas vezes a nova (pelo menos 8 caracteres com uma maiúscula, uma minúscula e um número). Com a autenticação de dois fatores ativada é também pedido um código. Este dispositivo mantém a sessão iniciada, nos outros a sessão é terminada e recebe um e-mail a confirmar a alteração. Não se lembra da atual? Use **Esqueceu-se da palavra-passe?** no ecrã de início de sessão. As contas que só usam o Google não têm palavra-passe, por isso a opção não aparece.
 
 **Partilhar estatísticas de utilização.** Abaixo da encriptação, este interruptor decide se a app regista que ecrãs abre e se ações como adicionar uma despesa são concluídas. Nunca regista valores, nomes nem o que escreve. As estatísticas estão associadas à sua conta, mostram-nos que funcionalidades são usadas e são guardadas durante 90 dias. Está ativado por predefinição e aplica-se apenas a este dispositivo; desativá-lo também apaga o que ainda não foi enviado.
 
@@ -3855,6 +3888,10 @@ Ao criar o plano nada é registado. Cada linha mostra quantas prestações estã
 
 Abra um plano para ver o calendário completo. **Pagar a próxima prestação** marca-a como paga e regista-a como despesa com a data de hoje, na categoria do plano. **Cancelar plano** ignora as prestações por pagar; as despesas já registadas mantêm-se. Os leitores de uma conta partilhada veem os planos mas não os podem alterar. As prestações recebem os mesmos lembretes que as dívidas — 3 dias antes e no dia a seguir ao vencimento — e tocar no lembrete abre o plano. No computador, o plano e o formulário abrem numa janela sobre o ecrã de dívidas.
 
+**Corrigir um engano.** **Anular** na última prestação paga volta a deixá-la por pagar e remove a despesa registada; se entretanto alterou essa despesa, escolhe se a mantém. **Editar plano** muda o nome, a categoria e as datas e valores das prestações por pagar; o total do plano acompanha os valores e as prestações pagas ficam bloqueadas. Ao eliminar uma despesa registada por uma prestação, a aplicação pergunta se a quer reabrir; também o pode fazer mais tarde no plano.
+
+**Liquidação antecipada.** Se pagou as prestações em falta numa só transferência, abra o plano e toque em **Liquidar o restante**. O valor começa no que falta; altere-o se houve desconto ou comissão, confirme a data e toque em **Registar liquidação**. É registada uma só despesa, todas as prestações por pagar passam a pagas e o plano fecha, pelo que os lembretes terminam. Se já houver uma despesa desse valor (por exemplo, uma transferência importada), selecione-a e toque em **Associar e fechar o plano**, e nada é registado duas vezes. **Anular** na última prestação da liquidação reabre todas; uma despesa associada mantém-se. Só é possível liquidar todo o restante de uma vez.
+
 ## Empréstimos bancários e créditos
 
 Um crédito à habitação, automóvel ou pessoal tem o seu próprio ecrã **Empréstimos e créditos**: pelo botão no ecrã de dívidas e empréstimos ou em **Todas as funcionalidades**.
@@ -3867,7 +3904,9 @@ Vê o que falta pagar, a parte amortizada, os juros pagos, a próxima prestaçã
 
 **Se a sua taxa mudar**, abra o empréstimo e, em **Alterações de taxa**, indique a nova taxa e a data a partir da qual se aplica, escolha se o banco mantém o prazo ou a prestação e toque em **A taxa mudou**. As prestações até essa data mantêm-se; a primeira depois dela usa a nova taxa. Vê como mudou a prestação ou a data final. A taxa no formulário é a inicial: se já a substituiu pela nova, reponha primeiro a original.
 
-O plano é uma estimativa para prestações constantes pagas a tempo. Após uma amortização antecipada, use **Acertar com o saldo do banco**: introduza o saldo do banco e o resto é recalculado. Os empréstimos precisam de ligação à Internet. Adicionar um não regista qualquer despesa.
+**Depois de amortizar**, abra o empréstimo e, em **Amortizações antecipadas**, introduza o valor e a data, escolha **Encurtar o prazo** ou **Baixar a prestação** e toque em **Amortizei**. O plano é recalculado a partir dessa data e cada registo mostra os juros e meses poupados. Se existir uma despesa com o mesmo valor, pode ligá-la; ela não marca nenhuma prestação como paga.
+
+O plano é uma estimativa para prestações constantes pagas a tempo. Se os valores do banco forem diferentes, use **Acertar com o saldo do banco**: introduza o saldo do banco e o resto é recalculado. Os empréstimos precisam de ligação à Internet. Adicionar um não regista qualquer despesa.
 
 ## Lembretes por notificação
 
@@ -3875,6 +3914,9 @@ Quando uma dívida tem prazo, a aplicação envia notificações automáticas pa
 
 - **3 dias antes do prazo** — um lembrete antecipado: «Dívida vence daqui a 3 dias: João»
 - **No dia seguinte ao prazo** — um alerta de atraso: «Dívida em atraso: João»
+- **7 e 30 dias após o prazo** — um novo lembrete se ainda houver dinheiro em falta. Depois do segundo, a aplicação deixa de avisar.
+
+No ecrã de dívidas, **Lembrar mais tarde** numa dívida em atraso adia os lembretes 3 dias, uma semana ou um mês; nesse dia recebe um lembrete. **Desativar lembretes** silencia uma dívida até os voltar a ativar. Enquanto a pausa por ausência estiver ativa, as repetições aos 7 e 30 dias são ignoradas. Ambas as definições precisam de ligação à internet.
 
 As notificações são enviadas a quem registou a dívida (o titular da dívida), não à outra parte.
 
@@ -4726,7 +4768,7 @@ Quer recomendar a aplicação sem passar pelo programa de recomendação? Abra *
 ## Importar transações do seu banco
 URL: https://ai-budget.pl/help/pt/bank-import/
 
-> Importe transações a partir de um extrato do seu banco em CSV, XLSX ou PDF. Suporta mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, bancos alemães (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) e qualquer outro banco através do mapeador universal de colunas.
+> Importe transações a partir de um extrato do seu banco em CSV, XLSX ou PDF. Suporta mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, monobank, PrivatBank, Nubank, OFX, bancos alemães (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) e qualquer outro banco através do mapeador universal de colunas.
 
 ## Bancos suportados
 
@@ -4738,6 +4780,9 @@ URL: https://ai-budget.pl/help/pt/bank-import/
 - **Wise** — exportação CSV (várias moedas; as conversões de moeda são detetadas automaticamente)
 - **Bancos alemães** — exportação CSV de Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Aparecem na lista quando a aplicação está em alemão; **Detetar automaticamente** reconhece os ficheiros em qualquer idioma. Os movimentos pendentes (ainda não contabilizados) são ignorados, para não serem importados duas vezes depois de contabilizados
 - **PrivatBank** — o extrato XLSX do Privat24. Aparece na lista quando a aplicação está em ucraniano ou russo; **Detetar automaticamente** reconhece o ficheiro em qualquer idioma. Os montantes são importados na moeda do cartão; uma compra noutra moeda mantém o montante original na descrição. Um ficheiro .xls antigo tem de ser guardado primeiro como XLSX
+- **monobank** — o extrato CSV da aplicação monobank, com cabeçalhos em ucraniano ou inglês. Aparece na lista quando a aplicação está em ucraniano ou russo; **Detetar automaticamente** reconhece o ficheiro em qualquer idioma. Os montantes são importados na moeda do cartão; uma compra noutra moeda mantém o montante original na descrição. As categorias são sugeridas pelo código do comerciante (MCC). O dinheiro que entra ou sai de um mealheiro («jar») aparece **sem seleção**. As colunas de cashback e comissão não criam transações à parte
+- **Nubank** — exportação CSV do extrato da conta ou da fatura do cartão de crédito (ambos os formatos). As prestações continuam visíveis na descrição («Parcela 2/10»)
+- **OFX** — o ficheiro OFX disponibilizado por Itaú, Inter, Bradesco, Nubank e muitos outros bancos, para contas e cartões. O pagamento da fatura no extrato da conta, e o dinheiro movido para ou da poupança, aparecem **desmarcados** para que a mesma despesa não conte duas vezes. Marque o pagamento da fatura se não importar a própria fatura. As opções brasileiras aparecem na lista quando a aplicação está em português (Brasil); **Detetar automaticamente** reconhece os ficheiros em qualquer idioma
 - **Outro** — qualquer banco, através do mapeador universal de colunas (CSV)
 - **Folhas de cálculo** — os extratos em XLSX também funcionam; a aplicação lê a primeira folha
 
@@ -4752,6 +4797,14 @@ Vão sendo adicionados mais bancos ao longo do tempo. Se o seu ainda não estive
 5. Desmarque as linhas que não quiser e toque em **Importar**
 
 A aplicação ignora as linhas que já existem na sua conta, comparando data, valor e moeda — importar o mesmo ficheiro duas vezes não cria duplicados. As linhas coincidentes ficam desmarcadas por predefinição; volte a marcar uma se for mesmo uma transação diferente.
+
+## Para que conta vai cada registo
+
+Se tiver várias contas, a pré-visualização sugere a que pertence cada linha: uma loja cujas últimas compras registou em **Casa** é sugerida para **Casa**, com a categoria que lá usa. Uma loja usada em várias contas, ou uma nova, fica na conta atual.
+
+Toque na conta e na categoria de uma linha para as alterar, só nessa linha ou em todas as do mesmo beneficiário. O cartão acima da lista mostra quantos registos vão para cada conta; **Manter tudo em…** devolve-os todos à atual. Os registos de uma conta partilhada são visíveis para os seus membros, por isso verifique o cartão antes de importar.
+
+Só são sugeridas contas onde pode adicionar registos; não as viagens, as contas de investimento nem outras contas encriptadas. O que uma conta já tem não volta a ser importado para ela. Anular a importação remove os seus registos de todas as contas.
 
 ## Registos confirmados pelo extrato
 
@@ -4804,6 +4857,10 @@ Se nenhum dos bancos acima servir e o ficheiro não tiver uma disposição de co
 **Os extratos em PDF exigem o plano Pro.** Ler um PDF com IA exige mais processamento do que um CSV, por isso é uma funcionalidade Pro — numa conta gratuita aparece um ecrã de upgrade nesse ponto, em vez de uma mensagem de erro.
 
 Os bancos já indicados acima (mBank, PKO BP, Erste, Alior, Revolut, Wise) não são afetados por nada disto — são importados exatamente como descrito mais acima nesta página.
+
+## PDF protegidos por palavra-passe
+
+Se o seu banco ou fornecedor bloqueia os ficheiros PDF, a aplicação pede a palavra-passe ao abrir o ficheiro. Funciona aqui com os extratos, na digitalização de recibos e faturas e com ficheiros partilhados a partir de outra aplicação. A palavra-passe é enviada para o nosso servidor apenas para abrir esse ficheiro: não é guardada nem partilhada com o serviço de IA. O recibo que guarda com uma despesa continua a ser o ficheiro original bloqueado, pelo que fora da aplicação a palavra-passe volta a ser pedida. Os bots de chat e o reencaminhamento por e-mail não podem pedir a palavra-passe — remova primeiro a proteção ou carregue o ficheiro na aplicação.
 
 ## Transferências entre as suas próprias contas
 
@@ -5143,12 +5200,23 @@ No ecrã Transações em modo largo, pode trabalhar sem pegar no rato:
 
 Estes atalhos só funcionam quando o cursor não está dentro de uma caixa de texto, e só num ecrã largo — a disposição do telemóvel não os usa.
 
+## Arrastar e largar ficheiros
+
+Num ecrã largo pode arrastar um ficheiro do computador diretamente para a aplicação.
+
+- **Um extrato bancário** (CSV, XLSX, OFX) largado no ecrã Transações abre a pré-visualização da importação, onde verifica as linhas antes de guardar.
+- **Uma foto de um recibo** largada no ecrã Transações é digitalizada e confirma a despesa.
+- **Um PDF** pode ser qualquer um dos dois, por isso a aplicação pergunta: **Recibo** ou **Extrato bancário**.
+- **Sobre uma transação aberta:** PDF e imagens são anexados aos seus **Documentos** (até 3 ficheiros).
+
+O ecrã Transações aceita um ficheiro de cada vez. Os observadores não podem largar ficheiros.
+
 ## Limitações
 
 A versão web é uma companheira da aplicação móvel, não uma substituta completa. Algumas funcionalidades comportam-se de forma diferente no navegador:
 
 - **Sem modo offline.** A aplicação móvel guarda uma cópia local dos seus dados para funcionar sem ligação. A aplicação web **não** — mostra apenas o que o servidor devolve e precisa de ligação à internet. Nada fica guardado em cache no seu computador.
-- **A digitalização de talões e a introdução por voz são limitadas.** A captura pela câmara, o OCR de fotografias e a gravação de voz funcionam de forma limitada ou não estão disponíveis no navegador. Use a aplicação móvel para talões e voz.
+- **A câmara e a voz são limitadas.** Tirar fotos e gravar voz pode não funcionar no navegador. Os ficheiros de recibos podem ser digitalizados.
 - **Sem início de sessão biométrico.** O início de sessão com Face ID / impressão digital só existe no telemóvel. Na web, inicia sessão com o seu e-mail e a sua palavra-passe de cada vez.
 
 ## Dicas
@@ -5187,6 +5255,10 @@ URL: https://ai-budget.pl/help/pt/anomaly-alerts/
 - Recebe uma notificação push quando é detetada uma anomalia (no máximo 3 por dia, para que o telemóvel nunca fique inundado).
 - Cada alerta fica também guardado no feed de alertas — toque no ícone do sino no ecrã inicial. Na versão web, vê o mesmo feed.
 - Toque num alerta para abrir a despesa correspondente, marque alertas como lidos ou descarte-os com o botão ✕.
+
+## As suas notificações dos últimos 60 dias
+
+Abra o sino e escolha o separador **Notificações** para encontrar os avisos que a aplicação lhe enviou: alertas de orçamento, lembretes de dívidas e contas, despesas partilhadas e outros. Também funciona na versão web, onde as notificações push não chegam. Toque numa entrada para abrir o ecrã correspondente. Os alertas de atividade invulgar e os convites ficam nos seus próprios separadores, e os lembretes para registar despesas não aparecem. As entradas são guardadas durante 60 dias.
 
 ## Definições
 
@@ -5540,7 +5612,7 @@ Só os talões digitalizados com a câmara (OCR) contribuem para o índice. As d
 
 **Onde é mais barato** (Análise → Índice de inflação pessoal → o banner da comunidade) é **gratuito para todos**. Compara o preço de um produto entre lojas usando preços anónimos de talões que outros compradores escolheram partilhar.
 
-- É **opcional**: ative **Definições → Dados e relatórios → Partilhar preços anónimos** para contribuir. Pode consultar os preços da comunidade em qualquer caso.
+- É **opcional**: ative **Definições → Dados e relatórios → Partilhar preços anónimos** para contribuir. Pode consultar os preços da comunidade em qualquer caso. Depois de guardar um talão digitalizado, a aplicação pode propor-lho uma vez.
 - Um preço só aparece depois de **vários compradores diferentes** o terem confirmado, por isso um único talão nunca define o preço de uma loja. O ecrã mostra isto como, por exemplo, «5+ compradores».
 - É por isso que uma loja ou um produto podem ainda não aparecer — simplesmente ainda não foram confirmados por pessoas suficientes. Os preços aparecem ao fim de algumas semanas de dados.
 - Nada pode ser associado a si: só são guardados o produto, a zona da loja e o preço — nunca o seu nome, a sua conta nem a sua localização exata.

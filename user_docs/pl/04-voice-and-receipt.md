@@ -48,7 +48,7 @@ Po zapisaniu mozesz dotknac **Dodaj kolejny**, aby nagrac nowy wydatek glosowy.
 2. Zobaczysz trzy opcje:
    - **Zrob zdjecie** — otwiera aparat, aby sfotografowac paragon
    - **Wybierz z galerii** — wybierz istniejace zdjecie
-   - **Wgraj PDF** — wybierz plik PDF (faktury elektroniczne, skanowane paragony, do 10 MB)
+   - **Wgraj PDF** — wybierz plik PDF (faktury elektroniczne, skanowane paragony, do 10 MB). Jeśli PDF jest zablokowany, aplikacja poprosi o hasło i go nie zapisze.
 3. Opcjonalnie wprowadz **Dodatkowe instrukcje dla AI** (np. "Podziel rowno miedzy dwie osoby", "Pomin napiwek")
 4. Aplikacja przeanalizuje paragon i wyodrebni dane
 

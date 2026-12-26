@@ -116,4 +116,24 @@ describe('AiController.scanReceipt multi-part', () => {
     expect(ApiSchema.safeParse(body).success).toBe(ok);
     expect(SharedSchema.safeParse(body).success).toBe(ok);
   });
+
+  const pdfBody = { imageBase64: 'P', mimeType: 'application/pdf' };
+
+  it('passes the PDF password to the scan', async () => {
+    await controller.scanReceipt(req, { ...pdfBody, password: 'secret' });
+    expect(ocr.parseReceiptPdf).toHaveBeenCalledWith('P', 'u1', 'a1', undefined, { communityBaseline: false }, 'secret');
+  });
+
+  it('a locked PDF gives the charge back', async () => {
+    prisma.user.findUnique.mockResolvedValue({ aiModel: 'balanced' });
+    ocr.parseReceiptPdf.mockRejectedValueOnce(new BadRequestException({ code: 'PDF_PASSWORD_REQUIRED' }));
+    await expect(controller.scanReceipt(req, pdfBody)).rejects.toBeInstanceOf(BadRequestException);
+    expect(subs.refundAiUsage).toHaveBeenCalledWith('u1', 'ocr', 2.0, 'a1');
+  });
+
+  it('any other PDF failure is not refunded here', async () => {
+    ocr.parseReceiptPdf.mockRejectedValueOnce(new Error('model'));
+    await expect(controller.scanReceipt(req, pdfBody)).rejects.toThrow('model');
+    expect(subs.refundAiUsage).not.toHaveBeenCalled();
+  });
 });

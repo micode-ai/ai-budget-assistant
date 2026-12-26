@@ -90,6 +90,10 @@ Als geen van de bovenstaande banken past en het bestand geen eenvoudige kolomind
 
 Banken die hierboven al vermeld staan (mBank, PKO BP, Erste, Alior, Revolut, Wise) worden hier niet door beïnvloed — die worden precies zo geïmporteerd als eerder op deze pagina beschreven.
 
+## Pdf's met een wachtwoord
+
+Als je bank of aanbieder zijn pdf-bestanden vergrendelt, vraagt de app om het wachtwoord wanneer je het bestand opent. Dit werkt hier voor afschriften, bij het scannen van bonnen en facturen en voor bestanden die je vanuit een andere app deelt. Het wachtwoord wordt alleen naar onze server gestuurd om dat bestand te openen: het wordt niet opgeslagen en niet gedeeld met de AI-dienst. Een bon die je bij een uitgave bewaart, blijft het originele vergrendelde bestand, dus buiten de app wordt het wachtwoord opnieuw gevraagd. De chatbots en het doorsturen per e-mail kunnen niet om een wachtwoord vragen — verwijder eerst de beveiliging of upload het bestand in de app.
+
 ## Overboekingen tussen je eigen rekeningen
 
 Als je geld van de ene eigen rekening naar de andere overmaakt (bijvoorbeeld van je betaalrekening naar je spaarrekening) en beide afschriften importeert, zou hetzelfde geld anders twee keer verschijnen: als uitgave op de ene rekening en als inkomst op de andere.

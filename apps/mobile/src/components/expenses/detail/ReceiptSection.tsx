@@ -23,6 +23,7 @@ import { ReceiptImageViewer } from '@/components/receipt/ReceiptImageViewer';
 import { usePdfPages } from '@/components/receipt/pdf/usePdfPages';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { api } from '@/services/api';
+import { PdfPasswordCancelledError, withPdfPassword } from '@/features/pdfPassword/withPdfPassword';
 import { applyCarriedAttribution, resolveLineIdBySortOrder } from '@/features/children/useChildAttribution';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { lineDiscountOf, matchScannedLineDiscounts } from '@/features/expenses/itemDiscount';
@@ -230,7 +231,11 @@ export function ReceiptSection({
           scanReceipt: (b64, prompt) => api.scanReceipt(b64, prompt),
           scanReceiptParts: (parts, prompt) => api.scanReceiptParts(parts, prompt),
         })
-      : api.scanReceipt(base64, undefined, isPdf ? 'application/pdf' : undefined);
+      : isPdf
+        ? withPdfPassword((password) => api.scanReceipt(base64, undefined, 'application/pdf', password)).then(
+            (r) => r.value,
+          )
+        : api.scanReceipt(base64);
 
   // ABA-986: a receipt saved before line discounts existed shows one price per
   // line. Re-read the stored receipt and write ONLY the discounts onto the
@@ -257,6 +262,7 @@ export function ReceiptSection({
           : t('expenseDetail.readDiscountsNone'),
       );
     } catch (e) {
+      if (e instanceof PdfPasswordCancelledError) return;
       console.warn('[ReceiptSection] Read item discounts failed:', e);
       showAlert(t('common.error'), t('expenseDetail.extractItemsFailed'));
     } finally {
@@ -334,6 +340,7 @@ ${t('children.carryLost', { count: lost })}` : done);
         await apply();
       }
     } catch (e) {
+      if (e instanceof PdfPasswordCancelledError) return;
       console.warn('[ReceiptSection] Extract items failed:', e);
       showAlert(t('common.error'), t('expenseDetail.extractItemsFailed'));
     } finally {

@@ -90,6 +90,10 @@ If none of the banks above fit and the file isn't a simple column layout the app
 
 Banks already listed above (mBank, PKO BP, Erste, Alior, Revolut, Wise) are unaffected by any of this — they import exactly as described earlier on this page.
 
+## Password-protected PDFs
+
+If your bank or provider locks its PDF files, the app asks for the password when you open the file. This works for statements here, for receipt and invoice scans, and for files shared from another app. The password is sent to our server only to open that file: it is not saved and not shared with the AI service. A receipt you keep with an expense stays the original, locked file, so viewing it outside the app asks for the password again. The chat bots and e-mail forwarding cannot ask for a password — remove the protection first, or upload the file in the app.
+
 ## Transfers between your own accounts
 
 When you move money from one of your accounts to another (say, from your current account to savings) and import both statements, the same money would otherwise show up twice — as an expense in one account and an income in the other.

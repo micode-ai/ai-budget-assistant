@@ -19,6 +19,9 @@ export interface PendingMapping {
 interface ImportState {
   previewData: BankImportPreviewResponse | null;
   fileAsset: ImportFileAsset | null;
+  /** Opens `fileAsset` when it is a locked PDF, so a re-preview does not ask again. Memory only. */
+  filePassword: string | undefined;
+  setFilePassword: (password: string | undefined) => void;
   pickedBankId: string | null;
   pickedMappingId: string | null;
   pendingMapping: PendingMapping | null;
@@ -53,6 +56,8 @@ interface ImportState {
 export const useImportStore = create<ImportState>((set) => ({
   previewData: null,
   fileAsset: null,
+  filePassword: undefined,
+  setFilePassword: (filePassword) => set({ filePassword }),
   pickedBankId: null,
   pickedMappingId: null,
   pendingMapping: null,
@@ -62,7 +67,7 @@ export const useImportStore = create<ImportState>((set) => ({
   setStatementCheck: (statementCheck) => set({ statementCheck }),
   setOrigin: (origin) => set({ origin }),
   setPreview: (previewData) => set({ previewData }),
-  setFileAsset: (fileAsset) => set({ fileAsset }),
+  setFileAsset: (fileAsset) => set({ fileAsset, filePassword: undefined }),
   setPickedBankId: (pickedBankId) => set({ pickedBankId }),
   setPickedMappingId: (pickedMappingId) => set({ pickedMappingId }),
   setPendingMapping: (pendingMapping) => set({ pendingMapping }),
@@ -70,6 +75,7 @@ export const useImportStore = create<ImportState>((set) => ({
   reset: () => set({
     previewData: null,
     fileAsset: null,
+    filePassword: undefined,
     pickedBankId: null,
     pickedMappingId: null,
     pendingMapping: null,

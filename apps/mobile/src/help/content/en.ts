@@ -719,7 +719,7 @@ After saving, you can tap **Add Another** to record a new voice expense.
 2. You'll see three options:
    - **Take Photo** — opens your camera to photograph the receipt
    - **Choose from Gallery** — select an existing photo
-   - **Upload PDF** — pick a PDF file (digital invoices, scanned receipts up to 10 MB)
+   - **Upload PDF** — pick a PDF file (digital invoices, scanned receipts up to 10 MB). If the PDF is locked, the app asks for its password and does not save it.
 3. Optionally, enter **Additional instructions for AI** (e.g., "Split equally between two people", "Ignore the tip")
 4. The app analyzes the receipt and extracts data
 
@@ -4370,6 +4370,10 @@ If none of the banks above fit and the file isn't a simple column layout the app
 **PDF statements need a Pro plan.** Reading a PDF with AI takes more processing than a CSV, so it's a Pro feature — a free account sees an upgrade screen there instead of a failure message.
 
 Banks already listed above (mBank, PKO BP, Erste, Alior, Revolut, Wise) are unaffected by any of this — they import exactly as described earlier on this page.
+
+## Password-protected PDFs
+
+If your bank or provider locks its PDF files, the app asks for the password when you open the file. This works for statements here, for receipt and invoice scans, and for files shared from another app. The password is sent to our server only to open that file: it is not saved and not shared with the AI service. A receipt you keep with an expense stays the original, locked file, so viewing it outside the app asks for the password again. The chat bots and e-mail forwarding cannot ask for a password — remove the protection first, or upload the file in the app.
 
 ## Transfers between your own accounts
 

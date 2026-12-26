@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import type { ColumnMapping } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { api } from '@/services/api';
+import { PdfPasswordCancelledError, withPdfPassword } from '@/features/pdfPassword/withPdfPassword';
 import { useImportStore } from '@/stores/importStore';
 import { isTierRequiredError } from '@/services/importErrors';
 import { useUpgradeStore } from '@/stores/upgradeStore';
@@ -64,13 +65,18 @@ export default function ColumnMapperScreen() {
     if (!file || !isValid) return;
     setPendingMapping({ mapping, delimiter, encoding, amountFormat, dateFormat });
     try {
-      const res = await api.importBankPreview(file, {
-        bankId: 'universal',
-        mapping: JSON.stringify(mapping),
-        delimiter,
-        amountFormat,
-        dateFormat,
-      });
+      const { value: res } = await withPdfPassword(
+        (password) =>
+          api.importBankPreview(file, {
+            bankId: 'universal',
+            mapping: JSON.stringify(mapping),
+            delimiter,
+            amountFormat,
+            dateFormat,
+            password,
+          }),
+        { password: useImportStore.getState().filePassword, fileName: file.name },
+      );
       setPreview(res);
       router.replace('/settings/import/preview');
     } catch (err) {
@@ -78,6 +84,7 @@ export default function ColumnMapperScreen() {
       // in the store — if it was a PDF, the server re-detects it by magic
       // bytes regardless of the `bankId: 'universal'` sent below, and can
       // still 403 with TIER_REQUIRED (see ImportBankService.parsePreview).
+      if (err instanceof PdfPasswordCancelledError) return;
       if (isTierRequiredError(err)) {
         useUpgradeStore.getState().show(t('bankImport.aiPdfPaywall'), err.requiredTier ?? 'pro');
         return;

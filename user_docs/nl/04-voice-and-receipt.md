@@ -48,7 +48,7 @@ Na het opslaan kun je op **Nog een toevoegen** tikken om een nieuwe spraakuitgav
 2. Je ziet drie opties:
    - **Foto maken** — opent je camera om de bon te fotograferen
    - **Kies uit galerij** — selecteer een bestaande foto
-   - **Pdf uploaden** — kies een pdf-bestand (digitale facturen, gescande bonnen tot 10 MB)
+   - **Pdf uploaden** — kies een pdf-bestand (digitale facturen, gescande bonnen tot 10 MB). Is de pdf vergrendeld, dan vraagt de app om het wachtwoord en slaat het niet op.
 3. Optioneel kun je **Aanvullende instructies voor de AI** invoeren (bijv. "Gelijk verdelen tussen twee personen", "Negeer de fooi")
 4. De app analyseert de bon en haalt de gegevens eruit
 

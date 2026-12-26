@@ -60,6 +60,7 @@ export class ImportBankAiPdfService {
     text: string,
     lines: string[],
     fileBuffer: Buffer,
+    password?: string,
   ): Promise<BankImportPreviewResponse> {
     const picker = (): BankImportPreviewResponse => ({
       status: 'needs_picker',
@@ -118,7 +119,7 @@ export class ImportBankAiPdfService {
     // failure, instead of crashing the request.
     let paginated: string;
     try {
-      paginated = await extractPdfText(fileBuffer, ImportBankAiPdfService.PAGE_JOINER);
+      paginated = await extractPdfText(fileBuffer, ImportBankAiPdfService.PAGE_JOINER, password);
     } catch (e: any) {
       this.logger.warn(`PDF re-extraction for pagination failed: ${e?.message ?? e}`);
       return picker();

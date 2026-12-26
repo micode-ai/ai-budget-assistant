@@ -16,9 +16,11 @@ export function isPdfBuffer(buf: Buffer): boolean {
  * parameter existed). Passing an explicit joiner (e.g. `'\f'`) appends it
  * after every page's text so callers who need real page boundaries can split
  * on it.
+ *
+ * A locked file rejects with pdf-parse's `PasswordException` (see `common/pdf/pdf-password.ts`).
  */
-export async function extractPdfText(buf: Buffer, pageJoiner?: string): Promise<string> {
-  const parser = new PDFParse({ data: buf });
+export async function extractPdfText(buf: Buffer, pageJoiner?: string, password?: string): Promise<string> {
+  const parser = new PDFParse({ data: buf, ...(password ? { password } : {}) });
   try {
     const result = await parser.getText(pageJoiner ? { pageJoiner } : {});
     return result.text;

@@ -48,7 +48,7 @@ Despues de guardar, puedes tocar **Agregar otro** para grabar un nuevo gasto por
 2. Veras tres opciones:
    - **Tomar foto** — abre tu camara para fotografiar el recibo
    - **Elegir de la galeria** — selecciona una foto existente
-   - **Subir PDF** — elige un archivo PDF (facturas digitales, recibos escaneados, hasta 10 MB)
+   - **Subir PDF** — elige un archivo PDF (facturas digitales, recibos escaneados, hasta 10 MB). Si el PDF está bloqueado, la app pide su contraseña y no la guarda.
 3. Opcionalmente, introduce **Instrucciones adicionales para la IA** (por ejemplo, "Dividir a partes iguales entre dos personas", "Ignorar la propina")
 4. La aplicacion analiza el recibo y extrae los datos
 

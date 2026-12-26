@@ -4010,6 +4010,10 @@ Open een uitgave en tik op het pictogram **Herhalen** om een kopie met de datum 
 
 Stel in het scherm **Bonnetjes** je filters in (periode, winkel, categorie, bedrag) en tik op **ZIP exporteren**. Je krijgt één bestand met de afbeeldingen en pdf's van de bonnetjes plus een `index.csv` met datum, winkel, bedrag, categorie en bestandsnaam, handig voor je boekhouder of een terugbetaling. Maximaal 100 bonnetjes (100 MB) per export; verfijn de filters voor de rest. End-to-end versleutelde bonnetjes worden niet meegenomen.
 
+### Loonstroken en facturen
+
+Schakel bovenaan het scherm **Bonnetjes** over naar **Inkomsten** om alle bestanden bij je inkomsten te zien, met omschrijving, datum en bedrag. Tik op een regel om de inkomst te openen, of op de downloadknop voor het bestand. Zoeken, periode en bedrag werken hier ook, en **Vorig jaar** kiest het hele vorige kalenderjaar voor je belastingaangifte. De ZIP-export bundelt deze bestanden met een `income-index.csv`. Wil je alles in één keer overdragen, blijf dan op **Uitgaven**, vink **Ook mijn inkomstendocumenten toevoegen** aan en exporteer: inkomstenbestanden worden alleen op periode gekozen en komen in een map `income`. In een gedeelde rekening zie je alleen bestanden bij inkomsten die je zelf hebt toegevoegd.
+
 ### Controle op ongebruikelijke bedragen
 
 Is een bedrag minstens tien keer zo hoog als gebruikelijk in die categorie, dan vraagt de app één keer bij opslaan: “Bedoelde je 12.50?”. Gebruik de suggestie of behoud je invoer. Uitzetten kan in Instellingen → Gegevens.
@@ -4017,6 +4021,10 @@ Is een bedrag minstens tien keer zo hoog als gebruikelijk in die categorie, dan 
 ### Documenten aan een uitgave koppelen
 
 Open een uitgave en tik op **Document toevoegen** in de kaart **Documenten** om een factuur als pdf of een garantiefoto toe te voegen (maximaal 3 bestanden van 5 MB). Tik op een bestand om het te openen of te delen, of op de prullenbak om het te verwijderen. Foto’s worden vóór het uploaden verkleind. Versleutelde uitgaven kunnen geen documenten bevatten.
+
+### Een loonstrook of factuur aan een inkomst koppelen
+
+Open een inkomst en tik op **Document toevoegen** in de kaart **Documenten** om een loonstrook of je verzonden factuur toe te voegen (pdf of foto, maximaal 3 bestanden van 5 MB), zodat je die bij de belastingaangifte bij de hand hebt. In een gedeelde rekening ziet alleen het lid dat de inkomst heeft toegevoegd de bestanden, zelfs de eigenaar niet. Een inkomst met een bestand toont een paperclip in de lijst. Je hebt verbinding nodig; versleutelde inkomsten kunnen geen documenten bevatten. De bestanden zitten in de export van al je gegevens als bonnen zijn meegenomen.
 
 ## Een fooi vastleggen
 
@@ -4027,6 +4035,8 @@ Als je in een restaurant betaalt, voer de rekening in als bedrag en vul dan het 
 Kies onder het bedrag in de rij **Betaald met** **Contant**, **Kaart**, **Overboeking** of **Overig**; bij een kaart kun je de naam typen (bijv. Visa 1234). Tik nogmaals op de keuze om die te wissen. De methode staat bij de uitgave en Analyse toont **Per betaalmethode** zodra minstens één uitgave is gemarkeerd.
 
 **Wordt voor je ingevuld.** Een gescande bon vult **Betaald met** in met wat erop staat (contant, kaart, BLIK) en, als het pinbonnetje een gemaskeerd kaartnummer toont, ook de kaart (bijvoorbeeld •1234); controleer het vóór het opslaan. Een afschriftimport en automatisch vastgelegde bankmeldingen markeren kaartbetalingen als **Kaart** en overboekingen, incasso's en BLIK als **Overboeking**. Geldopnames en alles wat onduidelijk is blijven leeg, en een methode die je zelf koos wordt nooit vervangen.
+
+**Zoeken op betaalmethode.** Zodra iets gemarkeerd is, heeft de transactielijst het filter **Betaald met**: een methode, één kaart (herkend aan de laatste vier cijfers) of niet opgegeven. Het toont ook hoeveel uitgaven uit dezelfde periode geen methode hebben, want die zitten niet in het totaal. Tik in Analyse op een regel van **Per betaalmethode** om die lijst te openen (niet wanneer één valuta is gekozen). Je kunt het ook aan de AI-chat vragen, bijvoorbeeld ‘hoeveel heb ik in november contant betaald?’.
 
 Staat een transactie in een andere valuta dan uw hoofdvaluta, dan toont een kleine grijze regel onder het bedrag ongeveer wat het in uw hoofdvaluta is (bijv. `≈ 54,10 PLN`), tegen de koers van vandaag. Bij een onbekende koers wordt de regel verborgen; in privacymodus is hij gemaskeerd.
 
@@ -4081,7 +4091,7 @@ Na het opslaan kun je op **Nog een toevoegen** tikken om een nieuwe spraakuitgav
 2. Je ziet drie opties:
    - **Foto maken** — opent je camera om de bon te fotograferen
    - **Kies uit galerij** — selecteer een bestaande foto
-   - **Pdf uploaden** — kies een pdf-bestand (digitale facturen, gescande bonnen tot 10 MB)
+   - **Pdf uploaden** — kies een pdf-bestand (digitale facturen, gescande bonnen tot 10 MB). Is de pdf vergrendeld, dan vraagt de app om het wachtwoord en slaat het niet op.
 3. Optioneel kun je **Aanvullende instructies voor de AI** invoeren (bijv. "Gelijk verdelen tussen twee personen", "Negeer de fooi")
 4. De app analyseert de bon en haalt de gegevens eruit
 
@@ -4174,6 +4184,10 @@ Elk deel telt als één bonscan voor je maandelijkse AI-limiet, dus een bon van 
 
 Stuur de foto's na elkaar. De eerste foto wordt direct gelezen. Zolang de bevestigingskaart nog openstaat, stuur je de volgende foto: de bot vraagt of het een **Vervolg** of een **Nieuwe bon** is. Kies **Vervolg** en de kaart wordt opnieuw opgebouwd uit alle foto's samen (correcties die je op de oude kaart typte blijven niet behouden, controleer dus de nieuwe). Foto's moeten JPEG, PNG of WebP zijn en niet te groot; de bot meldt het als er een wordt geweigerd.
 
+### Als het scannen mislukt
+
+Kan een bon niet worden gelezen, kies dan **Handmatig invoeren** in de foutmelding. Het formulier voor een nieuwe uitgave opent met je foto of PDF al bijgevoegd: tik erop om in te zoomen en het bedrag en de datum af te lezen, en sla op. Het bestand wordt bij de uitgave bewaard en verschijnt bij je opgeslagen bonnen. Heb je meerdere bestanden gedeeld, dan ga je na het opslaan door naar het volgende.
+
 ### Al gescande bonnen
 
 De app waarschuwt je voordat een bon twee keer in je uitgaven belandt:
@@ -4194,6 +4208,8 @@ Heb je een bon als screenshot, een bevestiging uit je bank-app of een e-bon als 
 3. De app opent meteen het ingevulde bevestigingsscherm — controleer het en tik op **Opslaan**
 
 Je kunt **afbeeldingen en pdf's** delen, tot **10 bestanden tegelijk** (pdf tot 10 MB). Meerdere bestanden worden na elkaar losse uitgaven — de titel toont de voortgang ('Bon 2 van 5') en **Volgende** gaat naar het volgende bestand. Kan een bestand niet worden gelezen, kies dan **Overslaan** of **Handmatig invoeren**. Bij sluiten vraagt de app eerst voordat wachtende bestanden worden weggegooid. Elk bestand telt als één bonscan binnen je AI-limiet; is die op, dan blijven de overige bestanden voor later.
+
+**Koppelen aan een transactie die je al hebt:** een factuur of loonstrook die binnenkomt nadat de betaling is vastgelegd, heeft geen tweede boeking nodig. Na het delen vraagt de app wat je deelde: kies **Aan een transactie koppelen** in plaats van **Bonnetjes**, daarna de uitgave of inkomst (zoek op winkel, omschrijving of bedrag) en bevestig. Alle gedeelde bestanden gaan naar die ene transactie, die maximaal 3 bestanden van elk 5 MB kan hebben. Je hebt verbinding nodig; mislukt het uploaden, dan blijven de bestanden op het scherm staan om het opnieuw te proberen. Aan een inkomst kun je alleen koppelen als je die zelf hebt toegevoegd.
 
 **Betaalteksten:** selecteer een bank-sms, e-mail of chatbericht, tik op **Delen** en kies AI Budget. De app leest bedrag en winkel en opent het formulier voor een nieuwe uitgave vooraf ingevuld — controleer en sla op. Een tekst die niet op een betaling lijkt (reclame, geweigerde transactie) wordt nooit een uitgave.
 
@@ -4491,6 +4507,8 @@ Kies je bij het maken van een budget één categorie, dan kun je **10 / 20 / 30%
 ## Maandafsluiting
 
 Twee dagen voor het einde van de maand (of je financiële maand) stuurt de app een korte checklist: transacties zonder categorie, mogelijke dubbelen en terugkerende betalingen die nog niet zijn vastgelegd. Tik op een regel om het op het gebruikelijke scherm te corrigeren; afgeronde punten worden vanzelf afgevinkt. Is alles netjes, dan komt er niets. Uitzetten kan via Instellingen → Meldingen → Checklist einde maand.
+
+Mogelijke dubbelen en terugkerende betalingen staan direct in de checklist. Open een item om het te controleren of het overbodige te verwijderen, of tik op **Geen dubbelen** als het aparte aankopen zijn, bijvoorbeeld een kaartje voor elk gezinslid: ze worden dan niet meer getoond. Naast een terugkerende betaling voegt **Vastleggen** de betaling van deze maand toe; een betaling die je zelf invoerde of die van je bank kwam, telt als vastgelegd als de naam overeenkomt.
 
 ## Budgetten uit je geschiedenis
 
@@ -5240,6 +5258,17 @@ Ook de eigenaar van het account kan niet meekijken. Alleen jij kunt je privé-ui
 - **Bewerker** — kan uitgaven, inkomsten en budgetten toevoegen en bewerken
 - **Kijker** — kan alleen gegevens bekijken (alleen-lezentoegang)
 
+## Een account archiveren
+
+Voor een account dat je niet meer gebruikt maar wilt bewaren: een gestopt bedrijfje of een huishouden dat je niet meer deelt. Alleen de Eigenaar kan dit en het kan altijd ongedaan worden gemaakt. Reizen hebben een eigen archivering en je standaardaccount kan niet worden gearchiveerd.
+
+1. Open **Instellingen → Accounts** en tik op het account
+2. Tik op **Rekening archiveren** en bevestig
+
+Een gearchiveerd account verdwijnt uit de rekeningkiezer, de chatbots en imports en wordt alleen-lezen. Herinneringen en abonnementsboekingen stoppen. De geschiedenis en het resterende saldo blijven meetellen bij **Alle rekeningen** en in het **Nettovermogen**, gemarkeerd als gearchiveerd. Het telt niet mee voor de accountlimiet van je abonnement. Andere leden krijgen een pushmelding en een e-mail.
+
+Om erin te kijken, zoek je het onder **Gearchiveerde rekeningen** en tik je op **Openen**. **Uit archief halen** zet het terug; verlengingen van abonnementen uit die periode worden niet geboekt.
+
 ## Een account verwijderen
 
 1. Open de Accountinstellingen
@@ -5251,6 +5280,8 @@ Een verwijderde rekening verdwijnt voor iedereen die er toegang toe had, en geko
 ### Een verwijderde rekening terughalen
 
 De eigenaar kan de rekening 30 dagen lang herstellen: open **Instellingen → Rekeningen**, zoek haar onder **Onlangs verwijderd** en tik op **Herstellen**. Leden krijgen weer toegang. Gekoppelde apps moeten opnieuw worden toegevoegd. Na 30 dagen kan de rekening niet meer worden hersteld.
+
+Als de eigenaar een gedeelde rekening verwijdert of herstelt, krijgen de andere leden een pushmelding en een e-mail. De melding over het verwijderen vermeldt wie de rekening verwijderde en tot wanneer ze kan worden hersteld. Alleen de eigenaar kan herstellen: ben je lid en heb je gegevens van de rekening nodig, vraag het dan aan de eigenaar.
 
 ## Een account verlaten
 
@@ -5711,6 +5742,8 @@ Koppel je Telegram-account om meldingen te ontvangen en uitgaven te beheren via 
 ## Beveiliging & Versleuteling
 
 Stel end-to-end-versleuteling (E2EE) in om je financiële gegevens te beschermen. Zie [Versleuteling](./15-encryption.md) voor details.
+
+**Wachtwoord wijzigen.** Tik bij Instellingen → Beveiliging op **Wachtwoord wijzigen** en voer je huidige wachtwoord en twee keer het nieuwe in (minimaal 8 tekens met een hoofdletter, een kleine letter en een cijfer). Met tweestapsverificatie aan wordt ook om een code gevraagd. Dit apparaat blijft ingelogd, je andere apparaten worden uitgelogd en je krijgt een e-mail ter bevestiging. Huidig wachtwoord vergeten? Gebruik **Wachtwoord vergeten?** op het inlogscherm. Accounts die alleen met Google inloggen hebben geen wachtwoord, dus de optie wordt niet getoond.
 
 **Gebruiksstatistieken delen.** Onder de versleuteling bepaalt deze schakelaar of de app bijhoudt welke schermen je opent en of acties zoals een uitgave toevoegen lukken. Bedragen, namen of wat je typt worden nooit vastgelegd. De statistieken zijn gekoppeld aan je account, laten ons zien welke functies worden gebruikt en worden 90 dagen bewaard. De schakelaar staat standaard aan en geldt alleen voor dit apparaat; uitzetten wist ook wat nog niet verzonden is.
 
@@ -6622,6 +6655,10 @@ Bij het aanmaken wordt niets vastgelegd. Elke regel toont hoeveel termijnen beta
 
 Open een plan om het hele schema te zien. **Volgende termijn betalen** markeert de volgende termijn als betaald en legt hem vast als uitgave met de datum van vandaag, in de categorie van het plan. **Plan stopzetten** slaat de onbetaalde termijnen over; al vastgelegde uitgaven blijven staan. Kijkers van een gedeeld account zien plannen maar kunnen ze niet wijzigen. Termijnen krijgen dezelfde herinneringen als schulden — 3 dagen vooraf en de dag na de vervaldatum — en een tik erop opent het plan. Op een computer openen het plan en het formulier in een venster boven het schuldenscherm.
 
+**Een fout herstellen.** **Ongedaan maken** bij de laatst betaalde termijn zet die weer open en verwijdert de geboekte uitgave; is die uitgave sindsdien gewijzigd, dan kies je of je haar houdt. **Plan bewerken** wijzigt de naam, de categorie en de data en bedragen van openstaande termijnen; het plantotaal volgt de bedragen en betaalde termijnen zijn vergrendeld. Verwijder je een uitgave die door een termijn is geboekt, dan vraagt de app of de termijn weer open moet; dat kan later ook vanuit het plan.
+
+**Vervroegd aflossen.** Heb je de resterende termijnen met één overboeking betaald, open dan het plan en tik op **Rest in één keer aflossen**. Het bedrag begint bij wat nog openstaat; pas het aan bij korting of kosten, controleer de datum en tik op **Aflossing vastleggen**. Er wordt één uitgave vastgelegd, alle openstaande termijnen worden betaald en het plan sluit, dus de herinneringen stoppen. Staat er al een uitgave met dat bedrag (bijvoorbeeld een geïmporteerde overboeking), selecteer die en tik op **Koppelen en plan sluiten**, dan wordt niets dubbel geteld. **Ongedaan maken** bij de laatste termijn van de aflossing zet ze allemaal weer open; een gekoppelde uitgave blijft. Alleen de hele rest kan in één keer worden afgelost.
+
 ## Bankleningen en hypotheken
 
 Een hypotheek, autolening of persoonlijke lening heeft een eigen scherm **Leningen en hypotheken**: via de knop op het scherm met schulden en leningen of via **Alle functies**.
@@ -6634,7 +6671,9 @@ Je ziet wat er openstaat, welk deel is afgelost, de betaalde rente, de volgende 
 
 **Als je rente wijzigt**, open je de lening, vul je onder **Rentewijzigingen** de nieuwe rente in en de datum vanaf wanneer die geldt, kies je of de bank de looptijd of het termijnbedrag behoudt en tik je op **Rente gewijzigd**. Termijnen tot die datum blijven zoals ze waren; de eerste daarna gebruikt de nieuwe rente. Je ziet hoe het termijnbedrag of de einddatum is veranderd. De rente in het leningformulier is de beginrente: heb je die al door de nieuwe vervangen, zet dan eerst de oorspronkelijke terug.
 
-Het schema is een schatting voor gelijke (annuïtaire) termijnen die op tijd worden betaald. Gebruik na extra aflossen **Gelijktrekken met de bank**: vul het saldo van de bank in en de rest wordt herberekend. Leningen vereisen internet. Een lening toevoegen boekt geen uitgave.
+**Na extra aflossen** open je de lening, vul je onder **Gedane extra aflossingen** het bedrag en de datum in, kies je **Looptijd verkorten** of **Termijn verlagen** en tik je op **Extra afgelost**. Het schema wordt vanaf die datum herberekend en elke regel toont de bespaarde rente en maanden. Wordt er een uitgave met hetzelfde bedrag gevonden, dan kun je die koppelen; die markeert geen termijn als betaald.
+
+Het schema is een schatting voor gelijke (annuïtaire) termijnen die op tijd worden betaald. Wijken de cijfers van de bank af, gebruik dan **Gelijktrekken met de bank**: vul het saldo van de bank in en de rest wordt herberekend. Leningen vereisen internet. Een lening toevoegen boekt geen uitgave.
 
 ## Pushherinneringen
 
@@ -6642,6 +6681,9 @@ Wanneer een schuld een vervaldatum heeft, stuurt de app automatisch pushmeldinge
 
 - **3 dagen voor de vervaldatum** — een aankomende herinnering: "Schuld vervalt over 3 dagen: Jan"
 - **De dag na de vervaldatum** — een achterstalligheidswaarschuwing: "Schuld achterstallig: Jan"
+- **7 en 30 dagen na de vervaldatum** — een herhaalde herinnering als er nog geld openstaat. Na de tweede stopt de app.
+
+Op het schuldenscherm stelt **Herinner me later** bij een achterstallige schuld de herinneringen 3 dagen, een week of een maand uit; op die dag krijg je één herinnering. **Herinneringen uitzetten** zet ze uit voor één schuld tot je ze weer aanzet. Tijdens de afwezigheidspauze worden de herhalingen na 7 en 30 dagen overgeslagen. Voor beide instellingen is internet nodig.
 
 Meldingen worden gestuurd naar de persoon die de schuld heeft vastgelegd (de schuldeigenaar), niet naar de tegenpartij.
 
@@ -7493,7 +7535,7 @@ Wil je de app aanraden zonder het verwijzingsprogramma? Open **Instellingen → 
 ## Transacties importeren vanaf je bank
 URL: https://ai-budget.pl/help/nl/bank-import/
 
-> Importeer transacties uit een CSV-, XLSX- of PDF-afschrift van je bank. Ondersteunt mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, Duitse banken (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) en elke andere bank via de universele kolomtoewijzer.
+> Importeer transacties uit een CSV-, XLSX- of PDF-afschrift van je bank. Ondersteunt mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, monobank, PrivatBank, Nubank, OFX, Duitse banken (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) en elke andere bank via de universele kolomtoewijzer.
 
 ## Ondersteunde banken
 
@@ -7505,6 +7547,9 @@ URL: https://ai-budget.pl/help/nl/bank-import/
 - **Wise** — CSV-export (meerdere valuta's, FX-conversies automatisch gedetecteerd)
 - **Duitse banken** — CSV-export van Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Ze staan in de lijst als de app in het Duits staat; **Automatisch herkennen** herkent de bestanden in elke taal. Openstaande (nog niet geboekte) transacties worden overgeslagen, zodat ze na de boeking niet dubbel worden geïmporteerd
 - **PrivatBank** — het XLSX-afschrift uit Privat24. De bank staat in de lijst als de app in het Oekraïens of Russisch staat; **Automatisch herkennen** herkent het bestand in elke taal. Bedragen worden geïmporteerd in de valuta van de kaart; bij een aankoop in een andere valuta blijft het oorspronkelijke bedrag in de omschrijving. Een oud .xls-bestand moet eerst als XLSX worden opgeslagen
+- **monobank** — het CSV-afschrift uit de monobank-app, met Oekraïense of Engelse kolomnamen. De bank staat in de lijst als de app in het Oekraïens of Russisch staat; **Automatisch herkennen** herkent het bestand in elke taal. Bedragen worden geïmporteerd in de valuta van de kaart; bij een aankoop in een andere valuta blijft het oorspronkelijke bedrag in de omschrijving. Categorieën worden voorgesteld op basis van de winkelcode (MCC). Geld dat in of uit een spaarpot (‘jar’) gaat, wordt **niet aangevinkt** getoond. De kolommen voor cashback en commissie maken geen aparte transacties
+- **Nubank** — CSV-export van het rekeningafschrift of van de creditcardafrekening (beide indelingen). Termijnen blijven zichtbaar in de omschrijving (“Parcela 2/10”)
+- **OFX** — het OFX-bestand van Itaú, Inter, Bradesco, Nubank en veel andere banken, voor rekeningen en kaarten. De betaling van de kaartafrekening op een rekeningafschrift, en geld dat naar of van spaargeld gaat, worden **niet aangevinkt** getoond, zodat dezelfde uitgave niet dubbel telt. Vink de betaling aan als je de kaartafrekening zelf niet importeert. De Braziliaanse regels staan in de lijst als de app in het Portugees (Brazilië) staat; **Automatisch herkennen** herkent de bestanden in elke taal
 - **Overig** — elke bank, via de universele kolomtoewijzer (CSV)
 - **Spreadsheets** — XLSX-afschriften werken ook; de app leest het eerste blad
 
@@ -7519,6 +7564,14 @@ Er worden in de loop van de tijd meer banken toegevoegd. Als die van jou er nog 
 5. Vink de rijen uit die je niet wilt, en tik vervolgens op **Importeren**
 
 De app slaat rijen over die al in je account bestaan door te matchen op datum, bedrag en valuta — hetzelfde bestand twee keer importeren maakt geen duplicaten aan. Gematchte rijen zijn standaard uitgevinkt; vink er één opnieuw aan als het werkelijk een aparte transactie is.
+
+## Naar welk account een transactie gaat
+
+Heb je meerdere accounts, dan stelt het voorbeeld per regel voor waar die hoort: een winkel waarvan je de laatste aankopen in **Huis** vastlegde, wordt voor **Huis** voorgesteld, met de categorie die je daar gebruikt. Een winkel die je in meerdere accounts gebruikt, of een nieuwe, blijft in het huidige account.
+
+Tik op het account en de categorie in een regel om ze te wijzigen, voor die regel of voor alle regels van dezelfde ontvanger. De kaart boven de lijst toont hoeveel transacties naar elk account gaan; **Alles in … houden** zet alles terug in het huidige. Transacties in een gedeeld account zijn zichtbaar voor de leden, dus controleer de kaart voordat je importeert.
+
+Alleen accounts waarin je transacties mag toevoegen worden aangeboden, geen reizen, beleggingsaccounts of andere versleutelde accounts. Wat een account al heeft, wordt er niet opnieuw in geïmporteerd. Als je de import ongedaan maakt, verdwijnen de transacties uit alle accounts.
 
 ## Invoer die het afschrift bevestigt
 
@@ -7571,6 +7624,10 @@ Als geen van de bovenstaande banken past en het bestand geen eenvoudige kolomind
 **PDF-afschriften vereisen een Pro-abonnement.** Een PDF met AI lezen kost meer verwerking dan een CSV, dus het is een Pro-functie — een gratis account ziet daar een upgradescherm in plaats van een foutmelding.
 
 Banken die hierboven al vermeld staan (mBank, PKO BP, Erste, Alior, Revolut, Wise) worden hier niet door beïnvloed — die worden precies zo geïmporteerd als eerder op deze pagina beschreven.
+
+## Pdf's met een wachtwoord
+
+Als je bank of aanbieder zijn pdf-bestanden vergrendelt, vraagt de app om het wachtwoord wanneer je het bestand opent. Dit werkt hier voor afschriften, bij het scannen van bonnen en facturen en voor bestanden die je vanuit een andere app deelt. Het wachtwoord wordt alleen naar onze server gestuurd om dat bestand te openen: het wordt niet opgeslagen en niet gedeeld met de AI-dienst. Een bon die je bij een uitgave bewaart, blijft het originele vergrendelde bestand, dus buiten de app wordt het wachtwoord opnieuw gevraagd. De chatbots en het doorsturen per e-mail kunnen niet om een wachtwoord vragen — verwijder eerst de beveiliging of upload het bestand in de app.
 
 ## Overboekingen tussen je eigen rekeningen
 
@@ -7905,12 +7962,23 @@ Op het brede scherm Transacties kun je werken zonder de muis te gebruiken:
 
 Ze werken alleen als de cursor niet in een tekstveld staat, en alleen op een groot scherm — de telefoonindeling gebruikt ze niet.
 
+## Bestanden slepen en neerzetten
+
+Op een breed scherm kunt u een bestand vanaf uw computer zo in de app slepen.
+
+- **Een bankafschrift** (CSV, XLSX, OFX) op het scherm Transacties opent het importvoorbeeld, waar u de regels controleert voordat er iets wordt opgeslagen.
+- **Een foto van een bon** op het scherm Transacties wordt gescand, en u bevestigt de uitgave.
+- **Een PDF** kan beide zijn, dus de app vraagt: **Bon** of **Bankafschrift**.
+- **Op een geopende transactie:** PDF’s en afbeeldingen worden aan de **Documenten** toegevoegd (maximaal 3 bestanden).
+
+Het scherm Transacties neemt één bestand tegelijk aan. Kijkers kunnen geen bestanden neerzetten.
+
 ## Beperkingen
 
 De webversie is een aanvulling op de mobiele app, geen volledige vervanging. Een paar functies werken anders in de browser:
 
 - **Geen offline-modus.** De mobiele app bewaart een lokale kopie van je gegevens en werkt zonder verbinding. De web-app **niet** — die toont alleen wat de server teruggeeft en heeft een internetverbinding nodig. Er wordt niets op je computer opgeslagen.
-- **Bonnen scannen en spraakinvoer zijn beperkt.** Camera-opname, foto-OCR en spraakopname zijn beperkt of niet beschikbaar in de browser. Gebruik de mobiele app voor bonnen en spraak.
+- **Camera en spraak zijn beperkt.** Foto’s maken en spraak opnemen werkt in de browser mogelijk niet. Bonbestanden kunnen wel worden gescand.
 - **Geen biometrisch inloggen.** Inloggen met Face ID / vingerafdruk is alleen voor mobiel. Op het web log je elke keer in met je e-mailadres en wachtwoord.
 
 ## Tips
@@ -7949,6 +8017,10 @@ URL: https://ai-budget.pl/help/nl/anomaly-alerts/
 - Er komt een pushmelding wanneer een anomalie wordt gevonden (maximaal 3 per dag, zodat je telefoon niet overspoeld wordt).
 - Elke melding wordt ook opgeslagen in de meldingenfeed — tik op het belpictogram op het startscherm. Webgebruikers zien dezelfde feed.
 - Tik op een melding om de bijbehorende uitgave te openen, meldingen als gelezen te markeren of ze te sluiten met de ✕-knop.
+
+## Je meldingen van de afgelopen 60 dagen
+
+Open de bel en kies het tabblad **Meldingen** om de berichten terug te vinden die de app je heeft gestuurd: budgetwaarschuwingen, herinneringen aan schulden en rekeningen, gedeelde uitgaven en meer. Het werkt ook op het web, waar pushmeldingen niet aankomen. Tik op een regel om het bijbehorende scherm te openen. Meldingen over ongebruikelijke activiteit en uitnodigingen blijven op hun eigen tabbladen, en herinneringen om uitgaven te noteren staan er niet bij. Regels worden 60 dagen bewaard.
 
 ## Instellingen
 
@@ -8300,7 +8372,7 @@ Alleen bonnetjes die met de camera zijn gescand (OCR) dragen bij aan de index. H
 
 **Waar is het goedkoopst** (Analyse → Persoonlijke inflatie-index → communitybanner) is **gratis voor iedereen**. Het vergelijkt de prijs van een product tussen winkels met anonieme prijzen van bonnetjes die andere kopers wilden delen.
 
-- Het is **optioneel**: zet **Instellingen → Gegevens → Anonieme prijzen delen** aan om bij te dragen. Communityprijzen kun je hoe dan ook bekijken.
+- Het is **optioneel**: zet **Instellingen → Gegevens → Anonieme prijzen delen** aan om bij te dragen. Communityprijzen kun je hoe dan ook bekijken. Nadat je een gescande bon hebt opgeslagen, kan de app dit één keer voorstellen.
 - Een prijs verschijnt pas als **meerdere verschillende kopers** hem hebben bevestigd, dus één bonnetje bepaalt nooit de prijs van een winkel. Het scherm toont dit bijvoorbeeld als "5+ kopers".
 - Daarom kan een winkel of product nog ontbreken — te weinig mensen hebben het bevestigd. Prijzen verschijnen na enkele weken aan gegevens.
 - Niets is naar jou herleidbaar: alleen product, winkelomgeving en prijs worden bewaard, nooit je naam, account of exacte locatie.

@@ -48,7 +48,7 @@ Apres la sauvegarde, vous pouvez appuyer sur **Ajouter une autre** pour enregist
 2. Vous verrez trois options :
    - **Prendre une photo** — ouvre votre appareil photo pour photographier le recu
    - **Choisir depuis la galerie** — selectionnez une photo existante
-   - **Importer un PDF** — choisissez un fichier PDF (factures numeriques, recus scannes, jusqu'a 10 Mo)
+   - **Importer un PDF** — choisissez un fichier PDF (factures numeriques, recus scannes, jusqu'a 10 Mo). Si le PDF est verrouillé, l’application demande son mot de passe et ne l’enregistre pas.
 3. Optionnellement, entrez des **Instructions supplementaires pour l'IA** (par ex. "Diviser en parts egales entre deux personnes", "Ignorer le pourboire")
 4. L'application analyse le recu et en extrait les donnees
 

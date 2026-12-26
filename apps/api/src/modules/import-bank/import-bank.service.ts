@@ -10,6 +10,7 @@ import { MerchantRulesService } from '../merchant-rules/merchant-rules.service';
 import { normalizeMerchantPL } from './merchants/merchants-pl';
 import { decodeCsvBuffer, isOfxText, type EncodingHint } from './utils/encoding';
 import { isPdfBuffer, extractPdfText } from './utils/pdf-text';
+import { toPdfPasswordError } from '../../common/pdf/pdf-password';
 import { isXlsxBuffer, xlsxToCsv } from './utils/xlsx-to-csv';
 import { headerFingerprint } from './utils/header-fingerprint';
 import { sniffDelimiter } from './utils/delimiter';
@@ -53,6 +54,8 @@ export interface PreviewOptions {
   delimiter?: string;
   amountFormat?: 'polish' | 'standard';
   dateFormat?: 'auto' | 'DD.MM.YYYY' | 'DD-MM-YYYY' | 'YYYY-MM-DD';
+  /** Opens a locked PDF, for this request only: never stored or logged. */
+  password?: string;
 }
 
 @Injectable()
@@ -270,8 +273,10 @@ export class ImportBankService {
   ): Promise<BankImportPreviewResponse> {
     let text: string;
     try {
-      text = await extractPdfText(fileBuffer);
+      text = await extractPdfText(fileBuffer, undefined, opts.password);
     } catch (e: any) {
+      const locked = toPdfPasswordError(e, opts.password);
+      if (locked) throw locked;
       throw new BadRequestException({ code: 'PARSE_FAILED', message: e.message });
     }
 
@@ -292,7 +297,7 @@ export class ImportBankService {
     }
 
     if (!parser) {
-      return this.aiPdf.tryAiExtraction(accountId, userId, text, lines, fileBuffer);
+      return this.aiPdf.tryAiExtraction(accountId, userId, text, lines, fileBuffer, opts.password);
     }
 
     let parsed: ReturnType<BankParser['parse']>;

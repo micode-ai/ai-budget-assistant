@@ -16,6 +16,7 @@ import { FasterCaptureSuggestion } from '@/components/captureSuggestion/FasterCa
 import { PriceSharingOffer } from '@/components/communityPrices/PriceSharingOffer';
 import { UpgradeGate } from '@/components/UpgradeGate';
 import { AlertDialogHost } from '@/components/AlertDialogHost';
+import { PdfPasswordHost } from '@/components/PdfPasswordHost';
 import { WebShell } from '@/components/WebShell';
 import { useIsDesktopWeb } from '@/components/webLayout.constants';
 import { APP_ROUTES, getRouteOptions } from '@/navigation/routes';
@@ -137,6 +138,7 @@ function RootNavigator() {
       <PriceSharingOffer />
       <UpgradeGate />
       <AlertDialogHost />
+      <PdfPasswordHost />
       <StatusBar style={theme.isDark ? 'light' : 'dark'} />
     </>
   );

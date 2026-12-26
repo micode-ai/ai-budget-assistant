@@ -12,6 +12,7 @@ import { BankImportCommitBodyDto, CreateMappingBodyDto, RequestBankBodyDto } fro
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 import { ViewerBlockGuard } from '../accounts/guards/account-role.guard';
+import { PDF_PASSWORD_MAX_LENGTH } from '../../common/pdf/pdf-password';
 import type { AuthenticatedRequest } from '../../common/types';
 import type { BankParser } from './parsers/parser.interface';
 
@@ -37,6 +38,7 @@ export class ImportBankController {
       delimiter?: string;
       amountFormat?: 'polish' | 'standard';
       dateFormat?: 'auto' | 'DD.MM.YYYY' | 'DD-MM-YYYY' | 'YYYY-MM-DD';
+      password?: string;
     } = {},
     @Query('bankId') bankId?: BankParser['id'],
     @Query('mappingId') mappingId?: string,
@@ -55,12 +57,18 @@ export class ImportBankController {
     // plain object, which a browser sends as the string "[object Object]")
     // must be a 400, not a TypeError 500 (Sentry AI-BUDGET-V).
     if (!file?.buffer) throw new BadRequestException('No file uploaded');
+    // Inline-typed body: no ValidationPipe, so check the shape here.
+    const password =
+      typeof body.password === 'string' && body.password.length <= PDF_PASSWORD_MAX_LENGTH
+        ? body.password || undefined
+        : undefined;
     const preview = await this.service.parsePreview(req.accountId, req.user.id, file.buffer, {
       bankId, mappingId, encoding,
       inlineMapping,
       delimiter: body.delimiter,
       amountFormat: body.amountFormat,
       dateFormat: body.dateFormat,
+      password,
     });
     return this.accountSuggestions.attach(req.accountId, req.user.id, preview);
   }

@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import i18n from '@/i18n';
+import { PdfPasswordCancelledError, withPdfPassword } from '@/features/pdfPassword/withPdfPassword';
 import { api } from '@/services/api';
 import { isTierRequiredError } from '@/services/importErrors';
 import { useImportStore, type ImportFileAsset } from '@/stores/importStore';
@@ -21,12 +22,16 @@ export async function previewStatement(
   store.setPickedMappingId(mappingId ?? null);
 
   try {
-    const preview = await api.importBankPreview(file, { bankId, mappingId });
+    const { value: preview, password } = await withPdfPassword(
+      (password) => api.importBankPreview(file, { bankId, mappingId, password }),
+      { fileName: file.name },
+    );
     if (isStale?.()) return;
+    useImportStore.getState().setFilePassword(password);
     useImportStore.getState().setPreview(preview);
     router.push('/settings/import/preview');
   } catch (err) {
-    if (isStale?.()) return;
+    if (isStale?.() || err instanceof PdfPasswordCancelledError) return;
     if (isTierRequiredError(err)) {
       useUpgradeStore.getState().show(i18n.t('bankImport.aiPdfPaywall'), err.requiredTier ?? 'pro');
       return;

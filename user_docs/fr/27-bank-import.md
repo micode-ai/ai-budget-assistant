@@ -84,6 +84,10 @@ Si aucune des banques ci-dessus ne correspond et que le fichier n'a pas une disp
 
 Les banques déjà listées ci-dessus (mBank, PKO BP, Erste, Alior, Revolut, Wise) ne sont pas concernées par tout ceci — elles s'importent exactement comme décrit plus haut sur cette page.
 
+## PDF protégés par mot de passe
+
+Si votre banque ou votre fournisseur verrouille ses fichiers PDF, l’application demande le mot de passe à l’ouverture. Cela fonctionne ici pour les relevés, pour la numérisation de reçus et de factures et pour les fichiers partagés depuis une autre application. Le mot de passe est envoyé à notre serveur uniquement pour ouvrir ce fichier : il n’est ni enregistré ni transmis au service d’IA. Un reçu conservé avec une dépense reste le fichier d’origine verrouillé : le consulter hors de l’application redemande le mot de passe. Les bots de messagerie et le transfert par e-mail ne peuvent pas demander de mot de passe : retirez d’abord la protection ou importez le fichier dans l’application.
+
 ## Virements entre vos propres comptes
 
 Quand vous transférez de l'argent d'un de vos comptes vers un autre (par exemple du compte courant vers l'épargne) et importez les deux relevés, le même argent apparaîtrait sinon deux fois : comme dépense sur un compte et comme revenu sur l'autre.

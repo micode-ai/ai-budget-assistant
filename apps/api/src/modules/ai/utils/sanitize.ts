@@ -51,6 +51,9 @@ export const ScanReceiptRequestSchema = z
     images: z.array(ReceiptPartSchema).min(2, 'parts_count').max(4, 'parts_count').optional(),
     userPrompt: z.string().max(300).optional(),
     mimeType: z.string().optional(),
+    /** Opens a locked PDF, for this request only: never stored, logged or sent to the model. */
+    // No NUL: `spawn` rejects such an argument with an error that quotes it.
+    password: z.string().max(128).regex(/^[^\0]*$/).optional(),
     /** ABA-642: new app builds ask for the same-store community baseline in priceFindings. */
     communityBaseline: z.boolean().optional(),
   })

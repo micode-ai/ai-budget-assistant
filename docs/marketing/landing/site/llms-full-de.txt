@@ -4568,6 +4568,10 @@ Wenn du im Ausland eine Ausgabe erfasst und der Standortzugriff bereits erlaubt 
 
 Stelle im Bildschirm **Belege** die Filter ein (Zeitraum, Geschäft, Kategorie, Betrag) und tippe auf **ZIP exportieren**. Du erhältst eine Datei mit den Beleg-Bildern und PDFs sowie einer `index.csv` mit Datum, Geschäft, Betrag, Kategorie und Dateiname – praktisch für den Steuerberater oder eine Erstattung. Bis zu 100 Belege (100 MB) pro Export; für den Rest die Filter enger setzen. Ende-zu-Ende-verschlüsselte Belege sind nicht enthalten.
 
+### Gehaltsabrechnungen und Rechnungen
+
+Wechsle oben im Bildschirm **Belege** zu **Einnahmen**, um alle Dateien zu deinen Einnahmen mit Beschreibung, Datum und Betrag zu sehen. Tippe auf eine Zeile, um die Einnahme zu öffnen, oder auf den Download-Knopf für die Datei. Suche, Zeitraum und Betragsbereich gelten auch hier, und **Letztes Jahr** wählt das ganze vorige Kalenderjahr für die Steuererklärung. **ZIP exportieren** packt diese Dateien mit einer `income-index.csv`. Um alles auf einmal weiterzugeben, bleib bei **Ausgaben**, setze den Haken bei **Auch meine Einnahmebelege hinzufügen** und exportiere: Einnahmedateien werden nur nach Zeitraum ausgewählt und landen im Ordner `income`. In einem gemeinsamen Konto siehst du nur Dateien zu Einnahmen, die du selbst erfasst hast.
+
 ### Prüfung ungewöhnlicher Beträge
 
 Ist ein Betrag mindestens zehnmal so hoch wie üblich in dieser Kategorie, fragt die App beim Speichern einmal: „Meintest du 12.50?“. Nimm den Vorschlag oder behalte deine Eingabe. Abschalten unter Einstellungen → Daten.
@@ -4575,6 +4579,10 @@ Ist ein Betrag mindestens zehnmal so hoch wie üblich in dieser Kategorie, fragt
 ### Dokumente an eine Ausgabe anhängen
 
 Öffne eine Ausgabe und tippe in der Karte **Dokumente** auf **Dokument hinzufügen**, um eine Rechnung als PDF oder ein Garantiefoto anzuhängen (bis zu 3 Dateien, je 5 MB). Tippe auf eine Datei, um sie zu öffnen oder zu teilen, oder auf den Papierkorb, um sie zu entfernen. Fotos werden vor dem Hochladen verkleinert. Verschlüsselte Ausgaben können keine Dokumente aufnehmen.
+
+### Gehaltsabrechnung oder Rechnung an eine Einnahme anhängen
+
+Öffne eine Einnahme und tippe in der Karte **Dokumente** auf **Dokument hinzufügen**, um eine Gehaltsabrechnung oder deine Ausgangsrechnung anzuhängen (PDF oder Foto, bis zu 3 Dateien, je 5 MB), damit sie bei der Steuererklärung zur Hand ist. In einem gemeinsamen Konto sieht nur die Person, die die Einnahme erfasst hat, die Dateien, auch der Kontoinhaber nicht. Eine Einnahme mit Datei zeigt in der Liste eine Büroklammer. Du brauchst eine Verbindung; verschlüsselte Einnahmen können keine Dokumente aufnehmen. Die Dateien sind im Export aller Daten enthalten, wenn Belege einbezogen werden.
 
 ## Trinkgeld erfassen
 
@@ -4585,6 +4593,8 @@ Wenn du im Restaurant zahlst, gib die Rechnung als Betrag ein und fülle dann da
 Wähle unter dem Betrag in der Zeile **Bezahlt mit** **Bar**, **Karte**, **Überweisung** oder **Sonstiges**; bei einer Karte kannst du ihren Namen eingeben (z. B. Visa 1234). Erneutes Tippen hebt die Auswahl auf. Die Zahlungsart erscheint im Ausgabeneintrag, und die Analyse zeigt **Nach Zahlungsart**, sobald mindestens eine Ausgabe markiert ist.
 
 **Wird für dich ausgefüllt.** Ein gescannter Kassenbon füllt **Bezahlt mit** aus dem, was er druckt (bar, Karte, BLIK), und wenn der Terminalbeleg eine maskierte Kartennummer zeigt, auch die Karte (z. B. •1234); prüfe es vor dem Speichern. Ein Kontoauszugsimport und automatisch erfasste Bankbenachrichtigungen markieren Kartenzahlungen als **Karte**, Überweisungen, Lastschriften und BLIK als **Überweisung**. Bargeldabhebungen und alles Unklare bleiben leer, und eine selbst gewählte Zahlungsart wird nie ersetzt.
+
+**Nach Zahlungsart suchen.** Sobald etwas markiert ist, hat die Transaktionsliste einen Filter **Bezahlt mit**: eine Zahlungsart, eine einzelne Karte (erkannt an den letzten vier Ziffern) oder ohne Angabe. Er zeigt auch, wie viele Ausgaben desselben Zeitraums keine Zahlungsart haben, denn sie fehlen in der Summe. In der Analyse öffnet ein Tipp auf eine Zeile unter **Nach Zahlungsart** diese Liste (nicht, solange eine einzelne Währung gewählt ist). Du kannst auch den KI-Chat fragen, zum Beispiel „Wie viel habe ich im November bar bezahlt?“.
 
 Ist eine Transaktion nicht in Ihrer Hauptwährung, zeigt eine kleine graue Zeile unter dem Betrag den ungefähren Wert in Ihrer Hauptwährung (z. B. `≈ 54,10 PLN`) zum heutigen Kurs. Ist der Kurs unbekannt, wird sie ausgeblendet; im Privatsphäre-Modus ist sie maskiert.
 
@@ -4639,7 +4649,7 @@ Nach dem Speichern kannst du auf **Weitere hinzufugen** tippen, um eine neue Spr
 2. Du siehst drei Optionen:
    - **Foto aufnehmen** — offnet deine Kamera zum Fotografieren des Belegs
    - **Aus Galerie wahlen** — wahle ein vorhandenes Foto
-   - **PDF hochladen** — wahle eine PDF-Datei (digitale Rechnungen, gescannte Belege, bis 10 MB)
+   - **PDF hochladen** — wahle eine PDF-Datei (digitale Rechnungen, gescannte Belege, bis 10 MB). Ist die PDF gesperrt, fragt die App nach dem Passwort und speichert es nicht.
 3. Optional kannst du **Zusatzliche Anweisungen fur KI** eingeben (z.B. "Gleichmassig auf zwei Personen aufteilen", "Trinkgeld ignorieren")
 4. Die App analysiert den Beleg und extrahiert die Daten
 
@@ -4732,6 +4742,10 @@ Jeder Teil zählt als ein Beleg-Scan auf Ihr monatliches KI-Limit, ein Beleg aus
 
 Senden Sie die Fotos nacheinander. Das erste Foto wird sofort gelesen. Solange seine Bestätigungskarte noch offen ist, senden Sie das nächste Foto — der Bot fragt, ob es eine **Fortsetzung** oder ein **Neuer Beleg** ist. Wählen Sie **Fortsetzung**, und die Karte wird aus allen Fotos zusammen neu aufgebaut (auf der alten Karte eingetippte Korrekturen bleiben nicht erhalten, prüfen Sie also die neue). Die Fotos müssen JPEG, PNG oder WebP und nicht zu groß sein; der Bot sagt Ihnen, wenn eines abgelehnt wird.
 
+### Wenn das Scannen fehlschlägt
+
+Kann ein Beleg nicht gelesen werden, wählen Sie in der Fehlermeldung **Manuell eingeben**. Das Formular für die neue Ausgabe öffnet sich mit Ihrem Foto oder PDF als Anhang: Tippen Sie darauf, um zu vergrößern und Betrag und Datum abzulesen, und speichern Sie. Die Datei wird mit der Ausgabe gespeichert und erscheint bei Ihren gespeicherten Belegen. Wenn Sie mehrere Dateien geteilt haben, geht es nach dem Speichern mit der nächsten weiter.
+
 ### Bereits gescannte Belege
 
 Die App warnt dich, bevor ein Beleg doppelt in deinen Ausgaben landet:
@@ -4752,6 +4766,8 @@ Du hast einen Beleg als Screenshot, eine Bestätigung aus der Banking-App oder e
 3. Die App öffnet direkt den ausgefüllten Bestätigungsbildschirm — prüfen und **Speichern** tippen
 
 Du kannst **Bilder und PDFs** teilen, bis zu **10 Dateien auf einmal** (PDF bis 10 MB). Mehrere Dateien werden nacheinander zu einzelnen Ausgaben — der Titel zeigt den Fortschritt („Beleg 2 von 5“), **Weiter** führt zur nächsten Datei. Kann eine Datei nicht gelesen werden, wähle **Überspringen** oder **Manuell eingeben**. Beim Schließen fragt die App, bevor wartende Dateien verworfen werden. Jede Datei zählt als ein Belegscan gegen dein KI-Limit; ist es aufgebraucht, bleiben die übrigen Dateien für später.
+
+**An eine vorhandene Buchung anhängen:** Eine Rechnung oder Gehaltsabrechnung, die nach der erfassten Zahlung eintrifft, braucht keinen zweiten Eintrag. Nach dem Teilen fragt die App, was du geteilt hast: Wähle **An eine Buchung anhängen** statt **Kassenbons**, dann die Ausgabe oder Einnahme (Suche nach Geschäft, Beschreibung oder Betrag) und bestätige. Alle geteilten Dateien gehen an diese eine Buchung, die höchstens 3 Dateien zu je 5 MB fasst. Du brauchst eine Verbindung; schlägt das Hochladen fehl, bleiben die Dateien auf dem Bildschirm für einen neuen Versuch. An Einnahmen kannst du nur anhängen, wenn du sie selbst erfasst hast.
 
 **Zahlungstexte:** Markiere eine Bank-SMS, eine E-Mail oder eine Chatnachricht, tippe auf **Teilen** und wähle AI Budget. Die App liest Betrag und Händler und öffnet das Formular für neue Ausgaben vorausgefüllt – prüfen und speichern. Ein Text, der nicht nach Zahlung aussieht (Werbung, abgelehnte Transaktion), wird nie zur Ausgabe. Nur Android.
 
@@ -5049,6 +5065,8 @@ Wählst du beim Erstellen eines Budgets eine Kategorie, kannst du **10 / 20 / 30
 ## Monatsabschluss
 
 Zwei Tage vor dem Ende des Monats (oder deines Finanzmonats) schickt die App eine kurze Checkliste: Buchungen ohne Kategorie, mögliche Duplikate und wiederkehrende Zahlungen, die noch nicht erfasst sind. Tippe auf eine Zeile, um es auf dem gewohnten Bildschirm zu korrigieren; erledigte Punkte werden automatisch abgehakt. Ist alles sauber, kommt nichts. Abschalten unter Einstellungen → Benachrichtigungen → Checkliste zum Monatsende.
+
+Mögliche Duplikate und wiederkehrende Zahlungen stehen direkt in der Checkliste. Öffne einen Eintrag, um ihn zu prüfen oder den überzähligen zu löschen, oder tippe auf **Keine Duplikate**, wenn es getrennte Käufe sind, zum Beispiel ein Ticket für jedes Familienmitglied: Sie werden dann nicht mehr angezeigt. Neben einer wiederkehrenden Zahlung trägt **Erfassen** die Zahlung dieses Monats ein; eine Zahlung, die du von Hand eingegeben hast oder die von der Bank kam, zählt als erfasst, wenn der Name passt.
 
 ## Budgets aus deinem Verlauf
 
@@ -5798,6 +5816,17 @@ Auch der Kontoinhaber hat keinen Zugriff. Nur du kannst deine private Ausgabe be
 - **Bearbeiter** — kann Ausgaben, Einkommen und Budgets hinzufugen und bearbeiten
 - **Betrachter** — kann nur Daten anzeigen (Nur-Lese-Zugriff)
 
+## Konto archivieren
+
+Für ein Konto, das du nicht mehr nutzt, aber behalten möchtest: ein aufgegebenes Nebengewerbe oder ein Haushalt, den ihr nicht mehr teilt. Das kann nur der Eigentümer, und es lässt sich jederzeit rückgängig machen. Reisen haben eine eigene Archivierung, und dein Standardkonto lässt sich nicht archivieren.
+
+1. Öffne **Einstellungen → Konten** und tippe auf das Konto
+2. Tippe auf **Konto archivieren** und bestätige
+
+Ein archiviertes Konto verschwindet aus dem Kontowechsler, den Chat-Bots und Importen und ist nur noch lesbar. Erinnerungen und Abo-Buchungen enden. Verlauf und Restguthaben zählen weiter unter **Alle Konten** und im **Nettovermögen**, als archiviert gekennzeichnet. Es zählt nicht zum Kontenlimit deines Tarifs. Andere Mitglieder erhalten eine Push-Nachricht und eine E-Mail.
+
+Zum Ansehen findest du es unter **Archivierte Konten**; tippe auf **Öffnen**. **Dearchivieren** holt es zurück; in der Zwischenzeit fällige Abo-Verlängerungen werden nicht nachgebucht.
+
 ## Konto loschen
 
 1. Öffne die Kontoeinstellungen
@@ -5809,6 +5838,8 @@ Ein gelöschtes Konto verschwindet für alle, die Zugriff hatten, und verbundene
 ### Ein gelöschtes Konto zurückholen
 
 Der Eigentümer kann es 30 Tage lang wiederherstellen: Öffne **Einstellungen → Konten**, suche es unter **Kürzlich gelöscht** und tippe auf **Wiederherstellen**. Die Mitglieder erhalten wieder Zugriff. Verbundene Apps müssen neu hinzugefügt werden. Nach 30 Tagen kann das Konto nicht mehr wiederhergestellt werden.
+
+Wenn der Eigentümer ein gemeinsames Konto löscht oder wiederherstellt, erhalten die anderen Mitglieder eine Push-Nachricht und eine E-Mail. Die Nachricht zur Löschung nennt, wer das Konto gelöscht hat und bis wann es wiederhergestellt werden kann. Wiederherstellen kann nur der Eigentümer: Wenn du als Mitglied Daten aus dem Konto brauchst, frag den Eigentümer.
 
 ## Konto verlassen
 
@@ -6257,6 +6288,8 @@ Verknupfe dein Telegram-Konto, um Benachrichtigungen zu erhalten und Ausgaben ub
 ## Sicherheit & Verschlusselung
 
 Richte Ende-zu-Ende-Verschlusselung (E2EE) ein, um deine Finanzdaten zu schutzen. Siehe [Verschlusselung](./15-encryption.md) fur Details.
+
+**Passwort ändern.** Tippe unter Einstellungen → Sicherheit auf **Passwort ändern** und gib dein aktuelles Passwort und zweimal das neue ein (mindestens 8 Zeichen mit Groß- und Kleinbuchstaben und einer Zahl). Bei aktivierter Zwei-Faktor-Authentifizierung wird zusätzlich ein Code abgefragt. Dieses Gerät bleibt angemeldet, deine anderen Geräte werden abgemeldet, und du bekommst eine E-Mail zur Bestätigung. Aktuelles Passwort vergessen? Nutze **Passwort vergessen?** auf dem Anmeldebildschirm. Konten, die sich nur über Google anmelden, haben kein Passwort, daher wird die Option nicht angezeigt.
 
 **Nutzungsstatistiken teilen.** Unter der Verschlüsselung legt dieser Schalter fest, ob die App erfasst, welche Bildschirme du öffnest und ob Aktionen wie das Hinzufügen einer Ausgabe gelingen. Beträge, Namen oder deine Eingaben werden nie erfasst. Die Statistiken sind mit deinem Konto verknüpft, zeigen uns, welche Funktionen genutzt werden, und werden 90 Tage aufbewahrt. Der Schalter ist standardmäßig an und gilt nur für dieses Gerät; beim Ausschalten wird auch alles noch nicht Gesendete gelöscht.
 
@@ -7171,6 +7204,10 @@ Beim Erstellen wird nichts gebucht. Jede Zeile zeigt, wie viele Raten bezahlt si
 
 Öffne einen Plan, um den ganzen Zahlungsplan zu sehen. **Nächste Rate bezahlen** markiert die nächste Rate als bezahlt und erfasst sie als Ausgabe mit heutigem Datum in der Kategorie des Plans. **Plan beenden** überspringt die offenen Raten; bereits erfasste Ausgaben bleiben. Betrachter eines geteilten Kontos sehen Pläne, können sie aber nicht ändern. Raten bekommen dieselben Erinnerungen wie Schulden — 3 Tage vorher und am Tag nach der Fälligkeit —, ein Tipp darauf öffnet den Plan. Am Computer öffnen sich Plan und Formular in einem Dialog über dem Schulden-Bildschirm.
 
+**Fehler korrigieren.** **Rückgängig** bei der zuletzt bezahlten Rate setzt sie wieder auf offen und entfernt die dafür erfasste Ausgabe; wurde die Ausgabe inzwischen geändert, entscheidest du, ob sie bleibt. **Plan bearbeiten** ändert Name, Kategorie sowie Termine und Beträge offener Raten; die Plansumme folgt den Beträgen, bezahlte Raten sind gesperrt. Löschst du eine von einer Rate erfasste Ausgabe, fragt die App, ob die Rate wieder geöffnet werden soll; das geht auch später im Plan.
+
+**Vorzeitig ablösen.** Hast du die restlichen Raten mit einer Überweisung bezahlt, öffne den Plan und tippe auf **Rest auf einmal zahlen**. Der Betrag ist mit dem offenen Rest vorausgefüllt; ändere ihn bei Rabatt oder Gebühr, prüfe das Datum und tippe auf **Ablösung erfassen**. Es wird eine Ausgabe erfasst, alle offenen Raten gelten als bezahlt und der Plan wird geschlossen, die Erinnerungen enden. Ist eine Ausgabe mit diesem Betrag schon erfasst (zum Beispiel eine importierte Überweisung), wähle sie aus und tippe auf **Verknüpfen und Plan schließen**, dann wird nichts doppelt erfasst. **Rückgängig** an der letzten Rate der Ablösung öffnet alle wieder; eine verknüpfte Ausgabe bleibt. Ablösen lässt sich nur der gesamte Rest.
+
 ## Bankkredite und Hypotheken
 
 Baufinanzierung, Auto- oder Ratenkredit haben einen eigenen Bildschirm **Kredite und Hypotheken**: über die Schaltfläche auf dem Bildschirm für Schulden und Darlehen oder über **Alle Funktionen**.
@@ -7183,7 +7220,9 @@ Du siehst die Restschuld, den getilgten Anteil, die gezahlten Zinsen, die nächs
 
 **Wenn sich dein Zinssatz ändert**, öffne den Kredit, trage unter **Zinsänderungen** den neuen Zinssatz und das Datum ein, ab dem er gilt, wähle, ob die Bank die Laufzeit oder die Rate beibehält, und tippe auf **Zinssatz geändert**. Raten bis zu diesem Datum bleiben unverändert, die erste danach wird mit dem neuen Zinssatz berechnet. Du siehst, wie sich Rate oder Laufzeitende geändert haben. Der Zinssatz im Kreditformular ist der anfängliche: Hast du ihn schon mit dem neuen überschrieben, trage zuerst wieder den ursprünglichen ein.
 
-Der Plan ist eine Schätzung für gleichbleibende (annuitätische), pünktlich gezahlte Raten. Nach einer Sondertilgung nutze **Mit Kontostand der Bank abgleichen**: Gib die Restschuld der Bank ein, der restliche Plan wird neu berechnet. Kredite brauchen eine Internetverbindung. Das Anlegen erfasst keine Ausgabe.
+**Nach einer Sondertilgung** öffne den Kredit, trage unter **Geleistete Sondertilgungen** Betrag und Datum ein, wähle **Laufzeit verkürzen** oder **Rate senken** und tippe auf **Sondertilgung erfasst**. Der Plan wird ab diesem Datum neu berechnet, und jeder Eintrag zeigt die gesparten Zinsen und Monate. Wird eine Ausgabe mit demselben Betrag gefunden, kannst du sie verknüpfen; sie markiert keine Rate als bezahlt.
+
+Der Plan ist eine Schätzung für gleichbleibende (annuitätische), pünktlich gezahlte Raten. Weicht deine Bank ab, nutze **Mit Kontostand der Bank abgleichen**: Gib die Restschuld der Bank ein, der restliche Plan wird neu berechnet. Kredite brauchen eine Internetverbindung. Das Anlegen erfasst keine Ausgabe.
 
 ## Push-Benachrichtigungen
 
@@ -7191,6 +7230,9 @@ Wenn eine Schuld ein Fälligkeitsdatum hat, sendet die App automatische Push-Ben
 
 - **3 Tage vor Fälligkeit** — Erinnerung: „Schulden in 3 Tagen: Johannes"
 - **Am Tag nach Fälligkeit** — Überfälligkeitshinweis: „Schulden überfällig: Johannes"
+- **7 und 30 Tage nach Fälligkeit** — eine erneute Erinnerung, wenn noch Geld offen ist. Nach der zweiten hört die App auf.
+
+Auf dem Schulden-Bildschirm verschiebt **Später erinnern** bei einer überfälligen Schuld die Erinnerungen um 3 Tage, eine Woche oder einen Monat; an dem Tag bekommst du eine Erinnerung. **Erinnerungen ausschalten** schaltet sie für eine Schuld aus, bis du sie wieder einschaltest. Während die Abwesenheitspause aktiv ist, entfallen die Wiederholungen nach 7 und 30 Tagen. Beide Einstellungen brauchen eine Internetverbindung.
 
 Benachrichtigungen gehen an den Schulden-Eigentümer (wer die Schuld erfasst hat), nicht an die Gegenpartei.
 
@@ -7998,7 +8040,7 @@ Du möchtest die App ohne das Empfehlungsprogramm weiterempfehlen? Öffne **Eins
 ## Transaktionen aus deiner Bank importieren
 URL: https://ai-budget.pl/help/de/bank-import/
 
-> Importiere Transaktionen aus einem CSV-, XLSX- oder PDF-Kontoauszug. Unterstützt werden mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, deutsche Banken (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) und jede andere Bank über den universellen Spalten-Mapper.
+> Importiere Transaktionen aus einem CSV-, XLSX- oder PDF-Kontoauszug. Unterstützt werden mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, monobank, PrivatBank, Nubank, OFX, deutsche Banken (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) und jede andere Bank über den universellen Spalten-Mapper.
 
 ## Unterstützte Banken
 
@@ -8010,6 +8052,9 @@ URL: https://ai-budget.pl/help/de/bank-import/
 - **Wise** — CSV-Export (mehrsprachig, FX-Konversionen werden automatisch erkannt)
 - **Deutsche Banken** — CSV-Export von Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Die Banken stehen in der Liste, wenn die App auf Deutsch eingestellt ist; **Automatisch erkennen** erkennt die Dateien in jeder Sprache. Vorgemerkte (noch nicht gebuchte) Umsätze werden übersprungen, damit sie nach der Buchung nicht doppelt importiert werden
 - **PrivatBank** — der XLSX-Kontoauszug aus Privat24. Die Bank steht in der Liste, wenn die App auf Ukrainisch oder Russisch eingestellt ist; **Automatisch erkennen** erkennt die Datei in jeder Sprache. Beträge werden in der Kartenwährung importiert; bei einem Kauf in einer anderen Währung steht der ursprüngliche Betrag in der Beschreibung. Eine alte .xls-Datei muss zuerst als XLSX gespeichert werden
+- **monobank** — der CSV-Kontoauszug aus der monobank-App, mit ukrainischen oder englischen Spaltennamen. Die Bank steht in der Liste, wenn die App auf Ukrainisch oder Russisch eingestellt ist; **Automatisch erkennen** erkennt die Datei in jeder Sprache. Beträge werden in der Kartenwährung importiert; bei einem Kauf in einer anderen Währung steht der ursprüngliche Betrag in der Beschreibung. Kategorien werden anhand des Händlercodes (MCC) vorgeschlagen. Geld, das in ein Sparglas („Jar“) oder daraus bewegt wurde, wird **ohne Häkchen** angezeigt. Die Spalten für Cashback und Gebühren erzeugen keine eigenen Transaktionen
+- **Nubank** — CSV-Export des Kontoauszugs oder der Kreditkartenabrechnung (beide Formate). Raten bleiben in der Beschreibung sichtbar („Parcela 2/10“)
+- **OFX** — die OFX-Datei von Itaú, Inter, Bradesco, Nubank und vielen anderen Banken, für Konten und Karten. Die Bezahlung der Kartenabrechnung im Kontoauszug sowie Geld, das ins Sparen oder zurück bewegt wird, werden **ohne Häkchen** angezeigt, damit dieselbe Ausgabe nicht doppelt zählt. Setze das Häkchen bei der Abrechnungszahlung, wenn du die Kartenabrechnung selbst nicht importierst. Die brasilianischen Einträge stehen in der Liste, wenn die App auf Portugiesisch (Brasilien) eingestellt ist; **Automatisch erkennen** erkennt die Dateien in jeder Sprache
 - **Andere** — beliebige Bank, über den universellen Spalten-Mapper (CSV)
 - **Tabellen** — XLSX-Kontoauszüge funktionieren ebenfalls; die App liest das erste Blatt
 
@@ -8022,6 +8067,14 @@ URL: https://ai-budget.pl/help/de/bank-import/
 5. Deaktiviere unerwünschte Zeilen und tippe **Importieren**
 
 Die App überspringt Zeilen, die bereits im Konto vorhanden sind, durch Abgleich von Datum, Betrag und Währung.
+
+## In welches Konto eine Buchung kommt
+
+Wenn du mehrere Konten führst, schlägt die Vorschau für jede Zeile das passende vor: Ein Geschäft, dessen letzte Einkäufe du in **Haus** erfasst hast, wird für **Haus** vorgeschlagen, mit der dort üblichen Kategorie. Ein Geschäft, das du in mehreren Konten nutzt, oder ein neues bleibt im aktuellen Konto.
+
+Tippe in einer Zeile auf Konto und Kategorie, um sie zu ändern, für diese Zeile oder für alle Zeilen desselben Empfängers. Die Karte über der Liste zeigt, wie viele Buchungen in welches Konto gehen; **Alles in … lassen** holt alles ins aktuelle Konto zurück. Buchungen in einem gemeinsamen Konto sehen auch die anderen Mitglieder, prüfe die Karte also vor dem Import.
+
+Angeboten werden nur Konten, in denen du Buchungen anlegen darfst; Reisen, Investmentkonten und andere verschlüsselte Konten nicht. Was ein Konto schon enthält, wird dort nicht noch einmal importiert. Machst du den Import rückgängig, verschwinden die Buchungen aus allen betroffenen Konten.
 
 ## Vom Auszug bestätigte Einträge
 
@@ -8070,6 +8123,10 @@ Wenn keine der oben genannten Banken passt und die Datei kein einfaches Spaltenl
 **PDF-Kontoauszüge benötigen ein Pro-Abo.** Ein PDF mit KI zu lesen braucht mehr Rechenleistung als eine CSV, daher ist es eine Pro-Funktion — ein kostenloses Konto sieht dort einen Upgrade-Bildschirm statt einer Fehlermeldung.
 
 Bereits oben aufgeführte Banken (mBank, PKO BP, Erste, Alior, Revolut, Wise) sind davon nicht betroffen — sie werden genau so importiert wie weiter oben auf dieser Seite beschrieben.
+
+## Passwortgeschützte PDFs
+
+Wenn deine Bank oder dein Anbieter PDF-Dateien sperrt, fragt die App beim Öffnen nach dem Passwort. Das funktioniert hier bei Kontoauszügen, beim Scannen von Belegen und Rechnungen und bei Dateien, die aus einer anderen App geteilt werden. Das Passwort wird nur zum Öffnen dieser Datei an unseren Server gesendet: Es wird nicht gespeichert und nicht an den KI-Dienst weitergegeben. Ein bei der Ausgabe gespeicherter Beleg bleibt die gesperrte Originaldatei, beim Ansehen außerhalb der App wird das Passwort also erneut verlangt. Die Chatbots und die E-Mail-Weiterleitung können nicht nach einem Passwort fragen — entferne zuerst den Schutz oder lade die Datei in der App hoch.
 
 ## Überweisungen zwischen deinen eigenen Konten
 
@@ -8387,12 +8444,23 @@ Auf dem breiten Transaktionsbildschirm kommst du ohne Maus aus:
 
 Sie funktionieren nur, wenn sich der Cursor nicht in einem Textfeld befindet, und nur auf einem großen Bildschirm — das Telefon-Layout nutzt sie nicht.
 
+## Dateien per Drag-and-drop
+
+Auf einem breiten Bildschirm können Sie eine Datei vom Computer direkt in die App ziehen.
+
+- **Ein Kontoauszug** (CSV, XLSX, OFX), auf den Bildschirm „Transaktionen“ gezogen, öffnet die Importvorschau, in der Sie die Zeilen vor dem Speichern prüfen.
+- **Ein Belegfoto**, auf den Bildschirm „Transaktionen“ gezogen, wird gescannt, und Sie bestätigen die Ausgabe.
+- **Ein PDF** kann beides sein, daher fragt die App: **Beleg** oder **Kontoauszug**.
+- **Auf eine geöffnete Buchung:** PDFs und Bilder werden an ihre **Dokumente** angehängt (bis zu 3 Dateien).
+
+Der Bildschirm „Transaktionen“ nimmt jeweils eine Datei an. Betrachter können keine Dateien ablegen.
+
 ## Einschränkungen
 
 Die Web-Version ergänzt die mobile App, ersetzt sie aber nicht vollständig. Einige Funktionen verhalten sich im Browser anders:
 
 - **Kein Offline-Modus.** Die mobile App behält eine lokale Kopie deiner Daten und funktioniert ohne Verbindung. Die Web-App **nicht** — sie zeigt nur das an, was der Server zurückgibt, und benötigt eine Internetverbindung. Auf deinem Computer wird nichts zwischengespeichert.
-- **Belegscan und Spracheingabe sind eingeschränkt.** Kameraaufnahme, Foto-OCR und Sprachaufnahme sind im Browser eingeschränkt oder nicht verfügbar. Verwende für Belege und Sprache die mobile App.
+- **Kamera und Sprache sind eingeschränkt.** Fotografieren und Sprachaufnahme funktionieren im Browser möglicherweise nicht. Belegdateien lassen sich trotzdem scannen.
 - **Keine biometrische Anmeldung.** Anmeldung per Face ID / Fingerabdruck gibt es nur in der mobilen App. Im Web meldest du dich jedes Mal mit E-Mail und Passwort an.
 
 ## Tipps
@@ -8431,6 +8499,10 @@ URL: https://ai-budget.pl/help/de/anomaly-alerts/
 - Eine Push-Benachrichtigung erscheint, wenn eine Anomalie gefunden wird (höchstens 3 pro Tag, damit dein Telefon nicht überflutet wird).
 - Jeder Hinweis wird auch im Hinweis-Feed gespeichert — tippe auf das Glockensymbol auf dem Startbildschirm. Web-Nutzer sehen denselben Feed.
 - Tippe auf einen Hinweis, um die zugehörige Ausgabe zu öffnen, Hinweise als gelesen zu markieren oder sie mit der ✕-Schaltfläche zu verwerfen.
+
+## Deine Mitteilungen der letzten 60 Tage
+
+Öffne die Glocke und wähle den Tab **Mitteilungen**: Dort findest du die Benachrichtigungen, die die App dir geschickt hat – Budgetwarnungen, Erinnerungen an Schulden und Rechnungen, gemeinsame Ausgaben und mehr. Das funktioniert auch im Web, wo keine Push-Nachrichten ankommen. Tippe auf einen Eintrag, um den zugehörigen Bildschirm zu öffnen. Hinweise zu ungewöhnlichen Aktivitäten und Einladungen bleiben in ihren eigenen Tabs, Erinnerungen ans Erfassen von Ausgaben werden nicht aufgeführt. Einträge werden 60 Tage aufbewahrt.
 
 ## Einstellungen
 
@@ -8782,7 +8854,7 @@ Nur mit der Kamera gescannte Kassenbons (OCR) fließen in den Index ein. Manuell
 
 **Wo ist es am günstigsten** (Analyse → Persönlicher Inflationsindex → Community-Banner) ist **für alle kostenlos**. Es vergleicht den Preis eines Produkts zwischen Geschäften anhand anonymer Preise aus Belegen, die andere Käufer teilen wollten.
 
-- Es ist **freiwillig**: Aktiviere **Einstellungen → Daten → Anonyme Preise teilen**, um beizutragen. Community-Preise kannst du in jedem Fall ansehen.
+- Es ist **freiwillig**: Aktiviere **Einstellungen → Daten → Anonyme Preise teilen**, um beizutragen. Community-Preise kannst du in jedem Fall ansehen. Nach dem Speichern eines gescannten Belegs kann die App es dir einmal anbieten.
 - Ein Preis erscheint erst, wenn ihn **mehrere verschiedene Käufer** bestätigt haben, sodass ein einzelner Beleg nie den Preis eines Geschäfts bestimmt. Der Bildschirm zeigt das z. B. als „5+ Nutzer“.
 - Deshalb kann ein Geschäft oder Produkt noch fehlen — es wurde von zu wenigen bestätigt. Preise erscheinen nach einigen Wochen Datenlage.
 - Nichts ist auf dich zurückführbar: Gespeichert werden nur Produkt, Umgebung des Geschäfts und Preis, nie dein Name, Konto oder genauer Standort.

@@ -35,6 +35,7 @@ import { GoalPlannerService } from './services/goal-planner.service';
 import { GeocodingService } from './services/geocoding.service';
 import { CategorizeSuggestionsService } from './services/categorize-suggestions.service';
 import { CategorizeIncomeSuggestionsService } from './services/categorize-income-suggestions.service';
+import { isPdfPasswordError } from '../../common/pdf/pdf-password';
 import { ScanPriceTagRequestSchema, ScanReceiptRequestSchema } from './utils/sanitize';
 import { PriceTagService } from './services/price-tag.service';
 import { UsageTrackingService } from '../subscriptions/usage-tracking.service';
@@ -307,7 +308,7 @@ export class AiController {
       }
       throw new BadRequestException(parsed.error.issues.map((i) => `${i.path.join('.') || 'body'}: ${i.message}`));
     }
-    const { imageBase64, images, userPrompt, mimeType, communityBaseline } = parsed.data;
+    const { imageBase64, images, userPrompt, mimeType, password, communityBaseline } = parsed.data;
     // ABA-642: only new app builds send `communityBaseline`; bots and old builds never do.
     const scanOptions = { communityBaseline: communityBaseline === true };
     if (images) {
@@ -331,13 +332,23 @@ export class AiController {
     }
     if (!imageBase64) throw new BadRequestException('image_or_images');
     if (mimeType === 'application/pdf') {
-      return this.ocrService.parseReceiptPdf(
-        imageBase64,
-        req.user.id,
-        req.accountId,
-        userPrompt,
-        scanOptions,
-      );
+      // Read before the scan: a refund must match what the guard charged, not a model
+      // switched while the request was running.
+      const aiModel = await this.userAiModel(req.user.id);
+      try {
+        return await this.ocrService.parseReceiptPdf(
+          imageBase64,
+          req.user.id,
+          req.accountId,
+          userPrompt,
+          scanOptions,
+          password || undefined,
+        );
+      } catch (err) {
+        // A locked file was never read, so it costs nothing.
+        if (isPdfPasswordError(err)) await this.refundScanCharge(req, aiModel);
+        throw err;
+      }
     }
 
     return this.ocrService.parseReceipt(imageBase64, req.user.id, req.accountId, userPrompt, undefined, scanOptions);

@@ -4,6 +4,7 @@ import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PDFParse } from 'pdf-parse';
+import { toPdfPasswordError } from '../../../common/pdf/pdf-password';
 
 export interface PdfTextExtraction {
   text: string;
@@ -38,8 +39,9 @@ export function pageChunks(last: number, size: number = PDF_RENDER_CHUNK_PAGES):
 export class ReceiptPdfService {
   private readonly logger = new Logger(ReceiptPdfService.name);
 
-  async extractText(pdfBuffer: Buffer): Promise<PdfTextExtraction> {
-    const parser = new PDFParse({ data: new Uint8Array(pdfBuffer) });
+  /** Rejects with a `PDF_PASSWORD_*` 400 for a locked file the password does not open. */
+  async extractText(pdfBuffer: Buffer, password?: string): Promise<PdfTextExtraction> {
+    const parser = new PDFParse({ data: new Uint8Array(pdfBuffer), ...(password ? { password } : {}) });
     let timer: NodeJS.Timeout | undefined;
     try {
       const textResult = await Promise.race([
@@ -61,6 +63,8 @@ export class ReceiptPdfService {
         meaningfulTextLength: meaningfulText.length,
         hasMeaningfulText: meaningfulText.length >= 50,
       };
+    } catch (err) {
+      throw toPdfPasswordError(err, password) ?? err;
     } finally {
       if (timer) clearTimeout(timer);
       // A hung parse must not hang the destroy too.
@@ -99,13 +103,16 @@ export class ReceiptPdfService {
   }
 
   /** `dpi` is kept for callers but ignored: output size is bounded by `-scale-to` instead. */
-  async renderToPngs(pdfBuffer: Buffer, _dpi = 300, maxPages = 4): Promise<Buffer[]> {
+  async renderToPngs(pdfBuffer: Buffer, _dpi = 300, maxPages = 4, password?: string): Promise<Buffer[]> {
     const dir = await mkdtemp(join(tmpdir(), 'ocr-pdf-'));
     const inPath = join(dir, 'in.pdf');
     const outPrefix = join(dir, 'page');
     await writeFile(inPath, pdfBuffer);
     try {
-      await runPdftoppm(['-png', '-scale-to', String(PDFTOPPM_SCALE_TO), '-f', '1', '-l', String(maxPages), inPath, outPrefix]);
+      // `-upw` puts the password in the container's process list for the seconds the render
+      // takes; pdftoppm has no other way to receive it.
+      const unlock = password ? ['-opw', password, '-upw', password] : [];
+      await runPdftoppm([...unlock, '-png', '-scale-to', String(PDFTOPPM_SCALE_TO), '-f', '1', '-l', String(maxPages), inPath, outPrefix]);
       return await readPngs(dir, 'page');
     } finally {
       await rm(dir, { recursive: true, force: true }).catch(() => undefined);
@@ -182,7 +189,8 @@ function runPdftoppm(args: string[]): Promise<void> {
       clearTimeout(timer);
       if (!settled) {
         settled = true;
-        reject(err);
+        // A spawn error carries `spawnargs`, which may hold the password: keep the message only.
+        reject(new Error(err.message));
       }
     });
     p.on('close', (code) => {

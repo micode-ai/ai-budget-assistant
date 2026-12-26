@@ -23,6 +23,7 @@ export const importBankApi = {
       delimiter?: string;
       amountFormat?: string;
       dateFormat?: string;
+      password?: string;
     } = {},
   ): Promise<BankImportPreviewResponse> {
     const form = new FormData();
@@ -31,6 +32,7 @@ export const importBankApi = {
     if (opts.delimiter) form.append('delimiter', opts.delimiter);
     if (opts.amountFormat) form.append('amountFormat', opts.amountFormat);
     if (opts.dateFormat) form.append('dateFormat', opts.dateFormat);
+    if (opts.password) form.append('password', opts.password);
 
     const token = await httpClient.getAuthToken();
     const accountId = httpClient.accountIdGetter?.();

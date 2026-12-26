@@ -1394,10 +1394,10 @@ Pliki CSV i XLSX zaimportujesz bez planu Pro. Odczyt PDF przez AI wymaga planu P
 
 Nie. Plik pobierasz sam z GOonline i wgrywasz go do aplikacji, bez łączenia jej z kontem bankowym.
 
-## Wyciąg z Erste (ex-Santander): pobierz i dodaj do budżetu
+## Jak pobrać wyciąg z konta Erste (dawniej Santander): PDF i CSV
 URL: https://ai-budget.pl/blog/pl/import-wyciagu-erste-bank/
 
-Aby zaimportować wyciąg z Erste Bank Polska, pobierz wyciąg w formacie PDF z bankowości internetowej, a w AI Budget Assistant wybierz Ustawienia → Importuj transakcje → Erste Bank (PDF) i wskaż plik. Aplikacja odczyta tabelę z kolumnami wpływy i wydatki, podpowie kategorie i odznaczy transakcje, które już masz.
+W bankowości internetowej Erste wejdź w **Poczta** → **eWyciągi**, wybierz wyciąg, format **PDF** i kliknij **Pobierz**. W aplikacji mobilnej banku: **Kontakt** → **Poczta** → **eWyciągi** (tylko PDF). Pobrany plik zaimportujesz w AI Budget Assistant przez **Ustawienia → Importuj transakcje → Erste Bank (PDF)**.
 
 Erste Bank Polska to dawny Santander Bank Polska, więc ten poradnik dotyczy też klientów, którzy pamiętają bankowość Santandera. Erste udostępnia wyciągi jako tekstowy PDF, a aplikacja ma dla niego osobny czytnik. Nie wymaga on planu Pro.
 
@@ -1825,10 +1825,10 @@ Nie powinien. Aplikacja porównuje datę, kwotę i walutę z istniejącymi wydat
 
 Tak, w historii importów na dole ekranu importu, przez 30 dni od importu. Po cofnięciu możesz wgrać ten sam plik jeszcze raz.
 
-## Jak pobrać wyciąg z Revolut (CSV) i dodać go do budżetu
+## Jak pobrać wyciąg z Revolut (Excel) i dodać go do budżetu
 URL: https://ai-budget.pl/blog/pl/import-wyciagu-revolut/
 
-Aby zaimportować wyciąg z Revolut, wygeneruj w aplikacji Revolut wyciąg konta jako arkusz (typ dokumentu **Excel**, nie PDF), a w AI Budget Assistant wybierz Ustawienia → Importuj transakcje → Revolut i wskaż plik. Zobaczysz podgląd z kategoriami, odznaczone duplikaty i przewalutowania połączone w jedną wymianę. Całość trwa kilka minut.
+W aplikacji Revolut: **Start** → **Konta** → wybierz walutę → **Więcej (...)** → **Wyciąg** → **Excel** → **Wygeneruj**. Pobrany plik zaimportujesz w AI Budget Assistant przez **Ustawienia → Importuj transakcje → Revolut**.
 
 Revolut jest o tyle wdzięczny w imporcie, że jego CSV ma stały układ kolumn i zawiera walutę każdej operacji. Poniżej znajdziesz, co dokładnie aplikacja z tego pliku czyta i na co uważać.
 
@@ -3138,14 +3138,14 @@ Kontrola wydatków odpowiada na pytanie, ile i na co już wydałeś. Budżet to 
 - [Wallet by BudgetBakers czy AI Budget Assistant](/blog/pl/wallet-budgetbakers-porownanie-ai-budget-assistant/)
 - [Alternatywa dla YNAB: YNAB kontra AI Budget Assistant](/blog/pl/ynab-alternatywa-porownanie/)
 - [Money Manager czy AI Budget Assistant: porównanie](/blog/pl/money-manager-porownanie-ai-budget-assistant/)
-- [Jak pobrać wyciąg z Revolut (CSV) i dodać go do budżetu](/blog/pl/import-wyciagu-revolut/)
+- [Jak pobrać wyciąg z Revolut (Excel) i dodać go do budżetu](/blog/pl/import-wyciagu-revolut/)
 - [Jak pobrać wyciąg z mBanku (CSV) i dodać go do budżetu](/blog/pl/import-wyciagu-mbank/)
 - [Jak pobrać wyciąg z iPKO (CSV) i dodać go do budżetu](/blog/pl/import-wyciagu-pko-bp/)
 - [Jak pobrać wyciąg z ING (CSV) i dodać go do budżetu](/blog/pl/import-wyciagu-ing/)
 - [Jak pobrać wyciąg z Millennium (CSV) i dodać go do budżetu](/blog/pl/import-wyciagu-millennium/)
 - [Jak pobrać wyciąg z Pekao (CSV) i dodać go do budżetu](/blog/pl/import-wyciagu-pekao/)
 - [Jak pobrać wyciąg z Alior Banku (PDF) i dodać go do budżetu](/blog/pl/import-wyciagu-alior-bank/)
-- [Wyciąg z Erste (ex-Santander): pobierz i dodaj do budżetu](/blog/pl/import-wyciagu-erste-bank/)
+- [Jak pobrać wyciąg z konta Erste (dawniej Santander): PDF i CSV](/blog/pl/import-wyciagu-erste-bank/)
 - [Historia rachunku VeloBank (też ex-Citi): pobierz i importuj](/blog/pl/import-wyciagu-velobank/)
 - [Wyciąg z BNP Paribas: pobierz PDF lub XLS do budżetu](/blog/pl/import-wyciagu-bnp-paribas/)
 
@@ -5408,6 +5408,10 @@ Otwórz wydatek i dotknij ikony **Powtórz**, aby utworzyć kopię z dzisiejszą
 
 Na ekranie **Paragony** ustaw filtry (okres, sklep, kategoria, kwota) i stuknij **Eksportuj ZIP**. Dostaniesz jeden plik ze zdjęciami i PDF-ami paragonów oraz `index.csv` z datą, sklepem, kwotą, kategorią i nazwą pliku — przyda się księgowemu lub przy reklamacji. Do 100 paragonów (100 MB) na eksport; zawęź filtry, by pobrać resztę. Paragony szyfrowane end-to-end nie są uwzględniane.
 
+### Paski płacowe i faktury
+
+Na górze ekranu **Paragony** przełącz na **Przychody**, aby zobaczyć wszystkie pliki dołączone do przychodów, z opisem, datą i kwotą. Dotknij wiersza, aby otworzyć przychód, albo przycisku pobierania, aby dostać plik. Wyszukiwanie, okres i zakres kwot działają także tutaj, a **Zeszły rok** wybiera cały poprzedni rok kalendarzowy do zeznania podatkowego. Eksport ZIP pakuje te pliki razem z `income-index.csv`. Aby przekazać wszystko naraz, zostań w **Wydatkach**, zaznacz **Dodaj też moje dokumenty przychodów** i wyeksportuj: pliki przychodów są wybierane tylko według okresu i trafiają do folderu `income`. Na wspólnym koncie widzisz tylko pliki przy przychodach dodanych przez siebie.
+
 ### Sprawdzanie nietypowych kwot
 
 Jeśli kwota jest co najmniej dziesięciokrotnie wyższa niż zwykle w danej kategorii, aplikacja raz zapyta przy zapisie: „Czy chodziło o 12.50?”. Użyj propozycji lub zostaw wpisaną kwotę. Wyłączysz to w Ustawienia → Dane.
@@ -5415,6 +5419,10 @@ Jeśli kwota jest co najmniej dziesięciokrotnie wyższa niż zwykle w danej kat
 ### Dołączanie dokumentów do wydatku
 
 Otwórz wydatek i dotknij **Dodaj dokument** w karcie **Dokumenty**, aby dołączyć fakturę w PDF lub zdjęcie gwarancji (do 3 plików, po 5 MB). Dotknij pliku, aby go otworzyć lub udostępnić, albo kosza, aby go usunąć. Zdjęcia są zmniejszane przed wysłaniem. Zaszyfrowane wydatki nie przyjmują dokumentów.
+
+### Pasek wypłaty lub faktura przy przychodzie
+
+Otwórz przychód i dotknij **Dodaj dokument** w karcie **Dokumenty**, aby dołączyć pasek wypłaty lub wystawioną fakturę (PDF lub zdjęcie, do 3 plików po 5 MB) i mieć je pod ręką przy rozliczeniu podatku. Na koncie współdzielonym pliki widzi tylko osoba, która dodała przychód, nawet właściciel konta ich nie widzi. Przychód z plikiem ma na liście spinacz. Potrzebne jest połączenie; zaszyfrowane przychody nie przyjmują dokumentów. Pliki trafiają do **eksportu wszystkich danych**, jeśli obejmuje on paragony.
 
 ## Zapisywanie napiwku
 
@@ -5425,6 +5433,8 @@ Płacąc w restauracji, wpisz rachunek jako kwotę, a następnie wypełnij opcjo
 Pod kwotą wybierz **Gotówka**, **Karta**, **Przelew** lub **Inne** w wierszu **Zapłacono**; dla karty możesz wpisać jej nazwę (np. Visa 1234). Ponowne dotknięcie czipa czyści wybór. Sposób widać przy wydatku, a w Analityce pojawia się wiersz **Wg sposobu płatności**, gdy oznaczono choć jeden wydatek.
 
 **Uzupełnia się samo.** Zeskanowany paragon wypełnia **Zapłacono** tym, co na nim wydrukowano (gotówka, karta, BLIK), a gdy wydruk z terminala pokazuje zamaskowany numer karty — także kartę (np. •1234); sprawdź przed zapisaniem. Import wyciągu i automatycznie przechwycone powiadomienia banku oznaczają płatności kartą jako **Karta**, a przelewy i BLIK jako **Przelew**. Wypłaty z bankomatu i wszystko niejasne zostają puste, a sposobu wybranego przez Ciebie nic nie nadpisuje.
+
+**Wyszukiwanie po sposobie płatności.** Gdy choć jeden wydatek jest oznaczony, lista transakcji ma filtr **Zapłacono**: sposób płatności, konkretna karta (rozpoznawana po czterech ostatnich cyfrach) lub brak informacji. Filtr pokazuje też, ile wydatków z tego samego okresu nie ma sposobu płatności, bo nie wchodzą do sumy. W Analizie dotknij wiersza **Wg sposobu płatności**, aby otworzyć tę listę (nie, gdy wybrana jest jedna waluta). Możesz też zapytać czat AI, na przykład „ile zapłaciłem gotówką w listopadzie?”.
 
 Jeśli transakcja jest w innej walucie niż Twoja główna, mała szara linia pod kwotą pokazuje w przybliżeniu jej wartość w walucie głównej (np. `≈ 54,10 PLN`) po dzisiejszym kursie. Gdy kurs jest nieznany, linia jest ukryta, a w trybie prywatności zamaskowana.
 
@@ -5479,7 +5489,7 @@ Po zapisaniu mozesz dotknac **Dodaj kolejny**, aby nagrac nowy wydatek glosowy.
 2. Zobaczysz trzy opcje:
    - **Zrob zdjecie** — otwiera aparat, aby sfotografowac paragon
    - **Wybierz z galerii** — wybierz istniejace zdjecie
-   - **Wgraj PDF** — wybierz plik PDF (faktury elektroniczne, skanowane paragony, do 10 MB)
+   - **Wgraj PDF** — wybierz plik PDF (faktury elektroniczne, skanowane paragony, do 10 MB). Jeśli PDF jest zablokowany, aplikacja poprosi o hasło i go nie zapisze.
 3. Opcjonalnie wprowadz **Dodatkowe instrukcje dla AI** (np. "Podziel rowno miedzy dwie osoby", "Pomin napiwek")
 4. Aplikacja przeanalizuje paragon i wyodrebni dane
 
@@ -5572,6 +5582,10 @@ Każda część liczy się jako jedno skanowanie paragonu w Twoim miesięcznym l
 
 Wysyłaj zdjęcia jedno po drugim. Pierwsze zdjęcie jest odczytywane od razu. Dopóki jego karta potwierdzenia jest otwarta, wyślij następne zdjęcie — bot zapyta, czy to **Dalsza część** czy **Nowy paragon**. Wybierz **Dalsza część**, a karta zostanie zbudowana od nowa ze wszystkich zdjęć (poprawki wpisane na starej karcie nie zostają, więc sprawdź nową). Zdjęcia muszą być w formacie JPEG, PNG lub WebP i nie za duże; bot powie, jeśli któreś odrzuci.
 
+### Gdy skanowanie się nie powiedzie
+
+Jeśli paragonu nie da się odczytać, wybierz **Wpisz ręcznie** w komunikacie o błędzie. Otworzy się formularz nowego wydatku z już załączonym zdjęciem lub PDF: stuknij je, aby powiększyć i odczytać kwotę oraz datę, a potem zapisz. Plik zostaje przy wydatku i pojawia się wśród zapisanych paragonów. Jeśli udostępniono kilka plików, po zapisaniu przechodzisz do następnego.
+
 ### Paragony już zeskanowane
 
 Aplikacja ostrzeże Cię, zanim paragon trafi do wydatków dwa razy:
@@ -5592,6 +5606,8 @@ Masz paragon jako zrzut ekranu, potwierdzenie z aplikacji banku albo e-paragon w
 3. Aplikacja otworzy od razu wypełniony ekran potwierdzenia — sprawdź go i stuknij **Zapisz**
 
 Możesz udostępniać **zdjęcia i pliki PDF**, maksymalnie **10 plików naraz** (PDF do 10 MB). Kilka plików to osobne wydatki, jeden po drugim — tytuł pokazuje postęp („Paragon 2 z 5”), a **Dalej** przechodzi do kolejnego pliku. Jeśli pliku nie da się odczytać, wybierz **Pomiń** albo **Wpisz ręcznie**. Zamknięcie ekranu wymaga potwierdzenia, zanim oczekujące pliki zostaną odrzucone. Każdy plik to jedno skanowanie paragonu w limicie AI; gdy limit się wyczerpie, pozostałe pliki zostają na później.
+
+**Dołączanie do transakcji, którą już masz:** faktura albo pasek płacowy, który przychodzi po zapisaniu płatności, nie wymaga drugiego wpisu. Po udostępnieniu aplikacja pyta, co udostępniasz: wybierz **Dołącz do transakcji** zamiast **Paragony**, potem wydatek lub przychód (szukaj po sklepie, opisie lub kwocie) i potwierdź. Wszystkie udostępnione pliki trafiają do tej jednej transakcji, która mieści do 3 plików po 5 MB. Potrzebne jest połączenie; jeśli wysyłanie się nie uda, pliki zostają na ekranie i można spróbować ponownie. Do przychodu dołączysz plik tylko wtedy, gdy to Ty go dodałeś.
 
 **Teksty o płatnościach:** zaznacz SMS z banku, e-mail lub wiadomość z komunikatora, wybierz **Udostępnij** i AI Budżet. Aplikacja odczyta kwotę i sprzedawcę i otworzy wstępnie wypełniony formularz nowego wydatku — sprawdź i zapisz. Tekst, który nie wygląda na płatność (reklama, odrzucona transakcja), nigdy nie stanie się wydatkiem. Tylko Android.
 
@@ -5889,6 +5905,8 @@ Gdy przy tworzeniu budżetu wybierzesz jedną kategorię, możesz wybrać **o 10
 ## Zamknięcie miesiąca
 
 Dwa dni przed końcem miesiąca (lub miesiąca finansowego) aplikacja wysyła krótką listę: transakcje bez kategorii, możliwe duplikaty i płatności cykliczne jeszcze niewprowadzone. Dotknij wiersza, aby poprawić go na zwykłym ekranie; zrobione pozycje odhaczają się same. Gdy wszystko jest w porządku, nic nie przychodzi. Wyłączysz to w Ustawienia → Powiadomienia → Lista na koniec miesiąca.
+
+Możliwe duplikaty i płatności cykliczne widać od razu na liście. Otwórz wpis, aby go sprawdzić lub usunąć zbędny, albo dotknij **To nie duplikaty**, jeśli to osobne zakupy, na przykład bilet dla każdego członka rodziny: nie pojawią się ponownie. Przy płatności cyklicznej **Zapisz** dodaje płatność za ten miesiąc; płatność wpisana ręcznie lub pobrana z banku liczy się jako wprowadzona, gdy pasuje nazwa.
 
 ## Budżety z Twojej historii
 
@@ -6638,6 +6656,17 @@ Właściciel konta też nie widzi szczegółów. Tylko Ty możesz edytować, usu
 - **Edytor** — moze dodawac i edytowac wydatki, przychody i budzety
 - **Obserwator** — moze tylko przegladac dane (dostep tylko do odczytu)
 
+## Archiwizowanie konta
+
+Dla konta, którego już nie używasz, ale chcesz je zachować: zamknięta działalność, wspólny budżet, z którego się wycofaliście. Może to zrobić tylko Właściciel i zawsze można to cofnąć. Podróże mają osobne archiwizowanie, a konta domyślnego nie można zarchiwizować.
+
+1. Otwórz **Ustawienia → Konta** i dotknij konta
+2. Dotknij **Zarchiwizuj konto** i potwierdź
+
+Zarchiwizowane konto znika z przełącznika kont, botów i importów i jest tylko do odczytu. Przypomnienia i opłaty z subskrypcji ustają. Historia i pozostałe saldo portfela nadal liczą się w widoku **Wszystkie konta** i w **Majątku netto**, z oznaczeniem, że konto jest zarchiwizowane. Nie wlicza się do limitu kont w Twoim planie. Pozostali członkowie dostają powiadomienie push i e-mail.
+
+Aby zajrzeć do środka, znajdź je w sekcji **Zarchiwizowane konta** i dotknij **Otwórz**. **Przywróć z archiwum** przywraca konto; odnowień subskrypcji z czasu archiwizacji nie naliczamy.
+
 ## Usuwanie konta
 
 1. Otwórz Ustawienia konta
@@ -6649,6 +6678,8 @@ Usunięte konto znika dla wszystkich, którzy mieli do niego dostęp, a połącz
 ### Przywracanie usuniętego konta
 
 Właściciel może je przywrócić przez 30 dni: otwórz **Ustawienia → Konta**, znajdź je w sekcji **Ostatnio usunięte** i dotknij **Przywróć**. Członkowie odzyskują dostęp. Połączone aplikacje trzeba dodać ponownie. Po 30 dniach konta nie można już przywrócić.
+
+Gdy Właściciel usuwa lub przywraca wspólne konto, pozostali członkowie dostają powiadomienie push i e-mail. Powiadomienie o usunięciu mówi, kto usunął konto i do kiedy można je przywrócić. Przywrócić może tylko Właściciel: jeśli jesteś członkiem i potrzebujesz danych z konta, poproś właściciela.
 
 ## Opuszczanie konta
 
@@ -7100,6 +7131,8 @@ Polacz swoje konto Telegram, aby otrzymywac powiadomienia i zarzadzac wydatkami 
 ## Bezpieczenstwo i szyfrowanie
 
 Skonfiguruj szyfrowanie end-to-end (E2EE), aby chronic swoje dane finansowe. Zobacz [Szyfrowanie](./15-encryption.md), aby uzyskac szczegoly.
+
+**Zmiana hasła.** W Ustawienia → Bezpieczeństwo stuknij **Zmień hasło**, podaj obecne hasło i dwukrotnie nowe (co najmniej 8 znaków: wielka i mała litera łacińska oraz cyfra). Przy włączonym uwierzytelnianiu dwuskładnikowym potrzebny jest też kod. To urządzenie pozostaje zalogowane, pozostałe zostają wylogowane, a na e-mail przychodzi potwierdzenie zmiany. Nie pamiętasz obecnego hasła? Użyj **Zapomniałeś hasła?** na ekranie logowania. Konta logujące się wyłącznie przez Google nie mają hasła, więc ta opcja się nie pojawia.
 
 **Udostępniaj statystyki użytkowania.** Pod szyfrowaniem ten przełącznik decyduje, czy aplikacja zapisuje, które ekrany otwierasz i czy działania takie jak dodanie wydatku się udają. Nigdy nie zapisuje kwot, nazw ani tego, co wpisujesz. Statystyki są powiązane z Twoim kontem, pokazują nam, z których funkcji się korzysta, i są przechowywane przez 90 dni. Przełącznik jest domyślnie włączony i dotyczy tylko tego urządzenia; wyłączenie usuwa też to, co nie zostało jeszcze wysłane.
 
@@ -8014,6 +8047,10 @@ Przy tworzeniu nic nie jest zapisywane. Każdy wiersz pokazuje, ile rat spłacon
 
 Otwórz plan, aby zobaczyć cały harmonogram. **Zapłać kolejną ratę** oznacza następną ratę jako zapłaconą i zapisuje ją jako wydatek z dzisiejszą datą, w kategorii planu. **Anuluj plan** pomija niezapłacone raty; zapisane już wydatki zostają. Osoby z rolą „przeglądający” na wspólnym koncie widzą plany, ale nie mogą ich zmieniać. Raty dostają te same przypomnienia co długi — 3 dni przed terminem i dzień po nim — a dotknięcie przypomnienia otwiera plan. Na komputerze plan i formularz otwierają się w oknie nad ekranem długów.
 
+**Poprawianie pomyłek.** **Cofnij** przy ostatniej opłaconej racie sprawia, że znów jest nieopłacona, i usuwa zapisany dla niej wydatek; jeśli ten wydatek został potem zmieniony, wybierasz, czy go zachować. **Edytuj plan** zmienia nazwę, kategorię oraz terminy i kwoty nieopłaconych rat; suma planu wynika z kwot, a opłacone raty są zablokowane. Gdy usuniesz wydatek zapisany przez ratę, aplikacja zapyta, czy otworzyć ratę ponownie; możesz to też zrobić później w planie.
+
+**Wcześniejsza spłata.** Jeśli pozostałe raty zapłacono jednym przelewem, otwórz plan i wybierz **Spłać resztę**. Kwota jest wstępnie równa temu, co zostało; zmień ją przy rabacie lub opłacie, sprawdź datę i wybierz **Zapisz spłatę**. Powstaje jeden wydatek, wszystkie niezapłacone raty stają się zapłacone, a plan się zamyka, więc przypomnienia ustają. Jeśli wydatek na tę kwotę jest już zapisany (na przykład zaimportowany przelew), zaznacz go i wybierz **Powiąż i zamknij plan**, wtedy nic nie zostanie zapisane podwójnie. **Cofnij** przy ostatniej racie spłaty przywraca wszystkie jako niezapłacone; powiązany wydatek zostaje. Spłacić można tylko całą resztę naraz.
+
 ## Kredyty bankowe i hipoteki
 
 Hipoteka, kredyt samochodowy lub gotówkowy mają własny ekran **Kredyty i hipoteki**: przycisk na ekranie Długi i Pożyczki lub **Wszystkie funkcje**.
@@ -8026,7 +8063,9 @@ Zobaczysz, ile zostało do spłaty, jaką część kapitału spłacono, zapłaco
 
 **Gdy bank zmieni oprocentowanie**, otwórz kredyt i w sekcji **Zmiany oprocentowania** wpisz nową stawkę i datę, od której obowiązuje, wybierz, czy bank zachowuje okres czy ratę, i dotknij **Zmieniło się oprocentowanie**. Raty do tego dnia pozostają bez zmian, pierwsza po nim jest liczona według nowej stawki. Widać, jak zmieniła się rata lub data spłaty. Oprocentowanie w formularzu kredytu to stawka początkowa: jeśli zastąpiłeś ją już nową, najpierw przywróć pierwotną.
 
-Harmonogram to szacunek dla rat równych płaconych na czas. Po nadpłacie użyj **Uzgodnij saldo z bankiem**: wpisz saldo z banku, a reszta harmonogramu zostanie przeliczona. Kredyty wymagają internetu. Dodanie kredytu nie tworzy wydatku.
+**Po nadpłacie** otwórz kredyt, w sekcji **Wykonane nadpłaty** wpisz kwotę i datę, wybierz **Skróć okres** lub **Obniż ratę** i dotknij **Nadpłaciłem**. Harmonogram przeliczy się od tej daty, a przy każdej nadpłacie zobaczysz zaoszczędzone odsetki i miesiące. Jeśli znajdzie się wydatek o tej samej kwocie, możesz go powiązać; nie oznaczy on żadnej raty jako zapłaconej.
+
+Harmonogram to szacunek dla rat równych płaconych na czas. Jeśli bank podaje inne liczby, użyj **Uzgodnij saldo z bankiem**: wpisz saldo z banku, a reszta harmonogramu zostanie przeliczona. Kredyty wymagają internetu. Dodanie kredytu nie tworzy wydatku.
 
 ## Powiadomienia push
 
@@ -8034,6 +8073,9 @@ Jeśli dług ma ustawioną datę spłaty, aplikacja wysyła automatyczne powiado
 
 - **3 dni przed terminem** — przypomnienie: „Dług za 3 dni: Jan"
 - **Dzień po terminie** — powiadomienie o przeterminowaniu: „Dług przeterminowany: Jan"
+- **7 i 30 dni po terminie** — ponowne przypomnienie, jeśli dług nadal nie jest spłacony. Po drugim aplikacja przestaje przypominać.
+
+Na ekranie długów przycisk **Przypomnij później** przy zaległym długu odkłada przypomnienia o 3 dni, tydzień lub miesiąc; w wybranym dniu dostaniesz jedno przypomnienie. **Wyłącz przypomnienia** wycisza jeden dług, dopóki ich nie włączysz. Gdy trwa pauza (tryb nieobecności), ponowienia po 7 i 30 dniach są pomijane. Oba ustawienia wymagają internetu.
 
 Powiadomienia są wysyłane do właściciela długu (osoby, która go zapisała), a nie do drugiej strony.
 
@@ -8850,7 +8892,7 @@ Chcesz polecić aplikację bez programu poleceń? Otwórz **Ustawienia → Udost
 ## Importowanie transakcji z banku
 URL: https://ai-budget.pl/help/pl/bank-import/
 
-> Importuj transakcje z wyciągu CSV, XLSX lub PDF swojego banku. Obsługiwane: mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, banki niemieckie (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) oraz dowolny bank przez uniwersalny mapper kolumn.
+> Importuj transakcje z wyciągu CSV, XLSX lub PDF swojego banku. Obsługiwane: mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, monobank, PrivatBank, Nubank, OFX, banki niemieckie (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) oraz dowolny bank przez uniwersalny mapper kolumn.
 
 ## Obsługiwane banki
 
@@ -8862,6 +8904,9 @@ URL: https://ai-budget.pl/help/pl/bank-import/
 - **Wise** — eksport CSV (wielowalutowy, konwersje wykrywane automatycznie)
 - **Banki niemieckie** — eksport CSV z Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Te banki pojawiają się na liście, gdy aplikacja jest po niemiecku; **Rozpoznaj automatycznie** rozpoznaje pliki w każdym języku. Transakcje oczekujące (jeszcze niezaksięgowane) są pomijane, żeby po zaksięgowaniu nie zaimportowały się dwa razy
 - **PrivatBank** — wyciąg XLSX z Privat24. Bank pojawia się na liście, gdy aplikacja jest po ukraińsku lub rosyjsku; **Rozpoznaj automatycznie** rozpoznaje plik w każdym języku. Kwoty są importowane w walucie karty; zakup w innej walucie zachowuje pierwotną kwotę w opisie. Stary plik .xls trzeba najpierw zapisać jako XLSX
+- **monobank** — wyciąg CSV z aplikacji monobank, z nagłówkami po ukraińsku lub angielsku. Bank pojawia się na liście, gdy aplikacja jest po ukraińsku lub rosyjsku; **Rozpoznaj automatycznie** rozpoznaje plik w każdym języku. Kwoty są importowane w walucie karty; zakup w innej walucie zachowuje pierwotną kwotę w opisie. Kategorie są podpowiadane na podstawie kodu sprzedawcy (MCC). Pieniądze wpłacone do słoika („jar”) lub z niego wypłacone są pokazane **bez zaznaczenia**. Kolumny cashbacku i prowizji nie tworzą osobnych transakcji
+- **Nubank** — eksport CSV wyciągu z konta lub rachunku karty kredytowej (oba formaty). Raty pozostają widoczne w opisie („Parcela 2/10”)
+- **OFX** — plik OFX udostępniany przez Itaú, Inter, Bradesco, Nubank i wiele innych banków, dla kont i kart. Spłata rachunku karty na wyciągu z konta oraz pieniądze przenoszone do oszczędności i z powrotem są pokazane **bez zaznaczenia**, żeby ten sam wydatek nie liczył się dwa razy. Zaznacz spłatę, jeśli nie importujesz samego rachunku karty. Pozycje brazylijskie widać na liście, gdy aplikacja jest po portugalsku (Brazylia); **Rozpoznaj automatycznie** rozpoznaje te pliki w każdym języku
 - **Inny** — dowolny bank, przez uniwersalny mapper kolumn (CSV)
 - **Arkusze** — wyciągi XLSX też działają; aplikacja czyta pierwszy arkusz
 
@@ -8874,6 +8919,14 @@ URL: https://ai-budget.pl/help/pl/bank-import/
 5. Odznacz niepotrzebne wiersze i kliknij **Importuj**
 
 Aplikacja pomija wiersze, które już istnieją w koncie, dopasowując po dacie, kwocie i walucie.
+
+## Na które konto trafi wpis
+
+Jeśli prowadzisz kilka kont, podgląd podpowiada, gdzie należy każdy wiersz: sklep, którego ostatnie zakupy zapisywałeś(-aś) na koncie **Dom**, zostanie zaproponowany dla **Domu**, z kategorią, której tam używasz. Sklep używany na kilku kontach albo nowy zostaje na bieżącym koncie.
+
+Dotknij konta i kategorii w wierszu, aby je zmienić: tylko w tym wierszu albo we wszystkich wierszach tego odbiorcy. Karta nad listą pokazuje, ile wpisów trafi na każde konto; **Zostaw wszystko w…** przywraca wszystkie na bieżące. Wpisy na wspólnym koncie widzą jego członkowie, więc sprawdź kartę przed importem.
+
+Proponowane są tylko konta, na których możesz dodawać wpisy; bez podróży, kont inwestycyjnych i innych zaszyfrowanych kont. To, co konto już ma, nie zostanie na nie zaimportowane ponownie. Cofnięcie importu usuwa jego wpisy ze wszystkich kont.
 
 ## Wpisy potwierdzone przez wyciąg
 
@@ -8926,6 +8979,10 @@ Jeśli żaden z powyższych banków nie pasuje, a plik nie ma prostego układu k
 **Wyciągi PDF wymagają planu Pro.** Odczyt PDF przez AI wymaga więcej obliczeń niż CSV, więc jest to funkcja Pro — konto darmowe zobaczy tam ekran podniesienia planu zamiast komunikatu o błędzie.
 
 Banki wymienione wyżej (mBank, PKO BP, Erste, Alior, Revolut, Wise) nie są tym objęte — importują się dokładnie tak, jak opisano wcześniej na tej stronie.
+
+## Pliki PDF zabezpieczone hasłem
+
+Jeśli Twój bank lub usługodawca blokuje pliki PDF, aplikacja przy otwieraniu poprosi o hasło. Działa to tutaj dla wyciągów, przy skanowaniu paragonów i faktur oraz dla plików udostępnionych z innej aplikacji. Hasło trafia na nasz serwer tylko po to, by otworzyć ten plik: nie zapisujemy go i nie przekazujemy usłudze AI. Paragon zachowany przy wydatku pozostaje oryginalnym, zablokowanym plikiem, więc przy otwarciu poza aplikacją hasło będzie znów potrzebne. Boty na czatach i przekazywanie e-maili nie mogą zapytać o hasło — najpierw zdejmij zabezpieczenie albo prześlij plik w aplikacji.
 
 ## Przelewy między Twoimi kontami
 
@@ -9252,12 +9309,23 @@ Na szerokim ekranie Transakcji możesz pracować bez sięgania po myszkę:
 
 Działają tylko wtedy, gdy kursor nie znajduje się w polu tekstowym, i tylko na dużym ekranie — układ telefonu ich nie używa.
 
+## Przeciąganie plików
+
+Na szerokim ekranie możesz przeciągnąć plik z komputera prosto do aplikacji.
+
+- **Wyciąg bankowy** (CSV, XLSX, OFX) upuszczony na ekran Transakcje otwiera podgląd importu, w którym sprawdzasz wiersze przed zapisaniem.
+- **Zdjęcie paragonu** upuszczone na ekran Transakcje zostaje zeskanowane, a Ty potwierdzasz wydatek.
+- **PDF** może być jednym lub drugim, więc aplikacja pyta: **Paragon** czy **Wyciąg bankowy**.
+- **Na otwartą transakcję:** pliki PDF i obrazy trafiają do jej **Dokumentów** (do 3 plików).
+
+Ekran Transakcje przyjmuje po jednym pliku. Obserwatorzy nie mogą upuszczać plików.
+
 ## Ograniczenia
 
 Wersja webowa jest uzupełnieniem aplikacji mobilnej, a nie pełnym zamiennikiem. Kilka funkcji w przeglądarce działa inaczej:
 
 - **Brak trybu offline.** Aplikacja mobilna przechowuje lokalną kopię danych, więc działa bez połączenia. Wersja webowa — **nie**: pokazuje tylko to, co zwróci serwer, i wymaga połączenia z internetem. Nic nie jest buforowane na komputerze.
-- **Skanowanie paragonów i wprowadzanie głosowe są ograniczone.** Zdjęcia z aparatu, rozpoznawanie zdjęć (OCR) i nagrywanie głosu w przeglądarce są ograniczone lub niedostępne. Do paragonów i głosu używaj aplikacji mobilnej.
+- **Aparat i głos działają w ograniczonym zakresie.** Robienie zdjęć i nagrywanie głosu może nie działać w przeglądarce. Pliki paragonów nadal można zeskanować.
 - **Brak logowania biometrycznego.** Logowanie przez Face ID / odcisk palca jest tylko w aplikacji mobilnej. W wersji webowej za każdym razem logujesz się e-mailem i hasłem.
 
 ## Wskazówki
@@ -9296,6 +9364,10 @@ URL: https://ai-budget.pl/help/pl/anomaly-alerts/
 - Powiadomienie push pojawia się po wykryciu anomalii (najwyżej 3 dziennie, aby telefon nie był zasypany).
 - Każdy alert jest też zapisywany w kanale alertów — kliknij ikonę dzwonka na ekranie głównym. Użytkownicy webowi widzą ten sam kanał.
 - Kliknij alert, aby otworzyć powiązany wydatek, oznaczyć alerty jako przeczytane lub odrzucić je przyciskiem ✕.
+
+## Twoje powiadomienia z ostatnich 60 dni
+
+Otwórz dzwonek i wybierz kartę **Powiadomienia**, aby znaleźć alerty wysłane przez aplikację: ostrzeżenia o budżecie, przypomnienia o długach i rachunkach, wspólne wydatki i pozostałe. Działa to także w wersji webowej, do której powiadomienia push nie docierają. Stuknij wpis, aby otworzyć ekran, którego dotyczy. Alerty o nietypowej aktywności i zaproszenia mają własne karty, a przypomnień o zapisywaniu wydatków tu nie ma. Wpisy są przechowywane przez 60 dni.
 
 ## Ustawienia
 
@@ -9647,7 +9719,7 @@ Do wskaźnika przyczyniają się tylko paragony skanowane aparatem (OCR). Ręczn
 
 **Gdzie najtaniej** (Analityka → Osobisty indeks inflacji → baner społeczności) jest **darmowe dla wszystkich**. Porównuje cenę produktu w sklepach na podstawie anonimowych cen z paragonów, które inni kupujący zdecydowali się udostępnić.
 
-- To rozwiązanie **opcjonalne**: włącz **Ustawienia → Dane → Udostępniaj anonimowe ceny**, aby wnosić swój wkład. Ceny społeczności możesz przeglądać w obu przypadkach.
+- To rozwiązanie **opcjonalne**: włącz **Ustawienia → Dane → Udostępniaj anonimowe ceny**, aby wnosić swój wkład. Ceny społeczności możesz przeglądać w obu przypadkach. Po zapisaniu zeskanowanego paragonu aplikacja może raz to zaproponować.
 - Cena pojawia się dopiero, gdy potwierdzi ją **kilku różnych kupujących**, więc pojedynczy paragon nigdy nie ustali ceny w sklepie. Ekran pokazuje to np. jako „5+ osób”.
 - Dlatego sklep lub produkt może się jeszcze nie pojawić — nie potwierdziło go dość osób. Ceny pojawiają się po kilku tygodniach danych.
 - Nic nie da się powiązać z Tobą: zachowywane są tylko produkt, okolica sklepu i cena — nigdy imię, konto ani dokładna lokalizacja.

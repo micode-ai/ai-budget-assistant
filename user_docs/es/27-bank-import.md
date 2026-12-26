@@ -84,6 +84,10 @@ Si ninguno de los bancos anteriores encaja y el archivo no tiene un diseño de c
 
 Los bancos ya listados arriba (mBank, PKO BP, Erste, Alior, Revolut, Wise) no se ven afectados por nada de esto — se importan exactamente como se describe antes en esta página.
 
+## PDF protegidos con contraseña
+
+Si tu banco o proveedor bloquea sus archivos PDF, la app pide la contraseña al abrir el archivo. Funciona aquí con los extractos, al escanear recibos y facturas y con los archivos compartidos desde otra app. La contraseña se envía a nuestro servidor solo para abrir ese archivo: no se guarda ni se comparte con el servicio de IA. El recibo que guardas con un gasto sigue siendo el archivo original bloqueado, así que al verlo fuera de la app se pedirá la contraseña otra vez. Los bots de chat y el reenvío por correo no pueden pedir la contraseña: quita primero la protección o sube el archivo en la app.
+
 ## Transferencias entre tus propias cuentas
 
 Cuando mueves dinero de una de tus cuentas a otra (por ejemplo, de la cuenta corriente a la de ahorro) e importas ambos extractos, el mismo dinero aparecería dos veces: como gasto en una cuenta y como ingreso en la otra.

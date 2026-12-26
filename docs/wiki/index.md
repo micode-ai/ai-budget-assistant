@@ -261,6 +261,7 @@ the section you came for — it states what must not break and why. A missing se
 ### Importing
 - [bank-statement-import](features/bank-statement-import.md) — Polish banks, Revolut and Wise: the
   parser registry, dedup, the commit transaction, batch rollback
+- [password-protected-pdf](features/password-protected-pdf.md) — locked statement and receipt PDFs: ask, retry, never store the password
 - [ai-statement-import](features/ai-statement-import.md) — inferring a column mapping when no bank
   parser recognises the file, and extracting PDF rows
 - [competitor-app-migration](features/competitor-app-migration.md) — Monefy, Wallet and Money

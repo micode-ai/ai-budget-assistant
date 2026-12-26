@@ -1477,6 +1477,16 @@ export default {
       parseFailed: 'CSV kon niet worden verwerkt. Zorg dat je een Wise-afschrift in CSV-formaat hebt gedownload.',
     },
   },
+  pdfPassword: {
+    title: 'Deze pdf is beveiligd met een wachtwoord',
+    placeholder: 'Wachtwoord van de pdf',
+    incorrect: 'Onjuist wachtwoord. Probeer het opnieuw.',
+    privacy: 'Het wachtwoord wordt alleen naar onze server gestuurd om dit bestand te openen. Het wordt niet opgeslagen en niet gedeeld met de AI-dienst.',
+    unlock: 'Ontgrendelen',
+    show: 'Wachtwoord tonen',
+    hide: 'Wachtwoord verbergen',
+    locked: 'Deze pdf is beveiligd met een wachtwoord en is niet geopend.',
+  },
   bankImport: {
     title: 'Transacties importeren',
     subtitle: 'Importeer een CSV van je bank',

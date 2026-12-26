@@ -719,7 +719,7 @@ Nach dem Speichern kannst du auf **Weitere hinzufugen** tippen, um eine neue Spr
 2. Du siehst drei Optionen:
    - **Foto aufnehmen** — offnet deine Kamera zum Fotografieren des Belegs
    - **Aus Galerie wahlen** — wahle ein vorhandenes Foto
-   - **PDF hochladen** — wahle eine PDF-Datei (digitale Rechnungen, gescannte Belege, bis 10 MB)
+   - **PDF hochladen** — wahle eine PDF-Datei (digitale Rechnungen, gescannte Belege, bis 10 MB). Ist die PDF gesperrt, fragt die App nach dem Passwort und speichert es nicht.
 3. Optional kannst du **Zusatzliche Anweisungen fur KI** eingeben (z.B. "Gleichmassig auf zwei Personen aufteilen", "Trinkgeld ignorieren")
 4. Die App analysiert den Beleg und extrahiert die Daten
 
@@ -4291,6 +4291,10 @@ Wenn keine der oben genannten Banken passt und die Datei kein einfaches Spaltenl
 **PDF-Kontoauszüge benötigen ein Pro-Abo.** Ein PDF mit KI zu lesen braucht mehr Rechenleistung als eine CSV, daher ist es eine Pro-Funktion — ein kostenloses Konto sieht dort einen Upgrade-Bildschirm statt einer Fehlermeldung.
 
 Bereits oben aufgeführte Banken (mBank, PKO BP, Erste, Alior, Revolut, Wise) sind davon nicht betroffen — sie werden genau so importiert wie weiter oben auf dieser Seite beschrieben.
+
+## Passwortgeschützte PDFs
+
+Wenn deine Bank oder dein Anbieter PDF-Dateien sperrt, fragt die App beim Öffnen nach dem Passwort. Das funktioniert hier bei Kontoauszügen, beim Scannen von Belegen und Rechnungen und bei Dateien, die aus einer anderen App geteilt werden. Das Passwort wird nur zum Öffnen dieser Datei an unseren Server gesendet: Es wird nicht gespeichert und nicht an den KI-Dienst weitergegeben. Ein bei der Ausgabe gespeicherter Beleg bleibt die gesperrte Originaldatei, beim Ansehen außerhalb der App wird das Passwort also erneut verlangt. Die Chatbots und die E-Mail-Weiterleitung können nicht nach einem Passwort fragen — entferne zuerst den Schutz oder lade die Datei in der App hoch.
 
 ## Überweisungen zwischen deinen eigenen Konten
 

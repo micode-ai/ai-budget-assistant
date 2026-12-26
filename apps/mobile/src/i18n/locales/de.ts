@@ -1477,6 +1477,16 @@ export default {
       parseFailed: 'CSV konnte nicht verarbeitet werden. Stellen Sie sicher, dass Sie einen Wise-Kontoauszug im CSV-Format heruntergeladen haben.',
     },
   },
+  pdfPassword: {
+    title: 'Diese PDF ist passwortgeschützt',
+    placeholder: 'PDF-Passwort',
+    incorrect: 'Falsches Passwort. Bitte erneut versuchen.',
+    privacy: 'Das Passwort wird nur zum Öffnen dieser Datei an unseren Server gesendet. Es wird nicht gespeichert und nicht an den KI-Dienst weitergegeben.',
+    unlock: 'Entsperren',
+    show: 'Passwort anzeigen',
+    hide: 'Passwort verbergen',
+    locked: 'Diese PDF ist passwortgeschützt und wurde nicht geöffnet.',
+  },
   bankImport: {
     title: 'Transaktionen importieren',
     subtitle: 'CSV-Datei Ihrer Bank importieren',

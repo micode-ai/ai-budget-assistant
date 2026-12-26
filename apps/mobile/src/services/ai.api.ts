@@ -257,13 +257,14 @@ export const aiApi = {
     );
   },
 
-  scanReceipt(imageBase64: string, userPrompt?: string, mimeType?: string) {
+  scanReceipt(imageBase64: string, userPrompt?: string, mimeType?: string, password?: string) {
     return httpClient.request<ScanReceiptResponse>('/ai/scan-receipt', {
       method: 'POST',
       body: JSON.stringify({
         imageBase64,
         ...(userPrompt ? { userPrompt } : {}),
         ...(mimeType ? { mimeType } : {}),
+        ...(password ? { password } : {}),
         communityBaseline: true,
       }),
     });

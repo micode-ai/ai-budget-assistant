@@ -3997,6 +3997,10 @@ Ouvrez une dépense et touchez l’icône **Répéter** pour créer une copie da
 
 Dans l'écran **Reçus**, réglez les filtres (période, magasin, catégorie, montant) et touchez **Exporter en ZIP**. Vous obtenez un fichier avec les images et PDF des reçus et un `index.csv` (date, magasin, montant, catégorie, nom de fichier), pratique pour votre comptable ou un remboursement. Jusqu'à 100 reçus (100 Mo) par export ; affinez les filtres pour le reste. Les reçus chiffrés de bout en bout ne sont pas inclus.
 
+### Fiches de paie et factures
+
+En haut de l’écran **Reçus**, passez sur **Revenus** pour voir tous les fichiers joints à vos revenus, avec description, date et montant. Touchez une ligne pour ouvrir le revenu, ou le bouton de téléchargement pour obtenir le fichier. La recherche, la période et le montant fonctionnent aussi ici, et **L’an dernier** sélectionne toute l’année civile précédente pour votre déclaration. **Exporter en ZIP** rassemble ces fichiers avec un `income-index.csv`. Pour tout transmettre en une fois, restez sur **Dépenses**, cochez **Ajouter aussi mes justificatifs de revenus** et exportez : les fichiers de revenus sont choisis selon la période uniquement et placés dans un dossier `income`. Dans un compte partagé, vous ne voyez que les fichiers des revenus que vous avez ajoutés.
+
 ### Vérification des montants inhabituels
 
 Si un montant est au moins dix fois supérieur à l’habitude de la catégorie, l’app demande une fois à l’enregistrement : « Vouliez-vous dire 12.50 ? ». Utilisez la suggestion ou gardez votre saisie. Désactivable dans Réglages → Données.
@@ -4004,6 +4008,10 @@ Si un montant est au moins dix fois supérieur à l’habitude de la catégorie,
 ### Joindre des documents à une dépense
 
 Ouvrez une dépense et touchez **Ajouter un document** dans la carte **Documents** pour joindre une facture PDF ou une photo de garantie (jusqu’à 3 fichiers de 5 Mo). Touchez un fichier pour l’ouvrir ou le partager, ou la corbeille pour le retirer. Les photos sont réduites avant l’envoi. Les dépenses chiffrées n’acceptent pas de documents.
+
+### Joindre une fiche de paie ou une facture à un revenu
+
+Ouvrez un revenu et touchez **Ajouter un document** dans la carte **Documents** pour joindre une fiche de paie ou la facture que vous avez émise (PDF ou photo, jusqu’à 3 fichiers de 5 Mo) et la retrouver au moment des impôts. Sur un compte partagé, seul le membre qui a ajouté le revenu voit ses fichiers, pas même le propriétaire du compte. Un revenu avec fichier affiche un trombone dans la liste. Une connexion est nécessaire ; les revenus chiffrés n’acceptent pas de documents. Les fichiers figurent dans l’export de toutes les données si les reçus sont inclus.
 
 ## Enregistrer un pourboire
 
@@ -4014,6 +4022,8 @@ Quand vous payez au restaurant, saisissez l'addition comme montant, puis remplis
 Sous le montant, choisissez **Espèces**, **Carte**, **Virement** ou **Autre** dans la ligne **Payé par** ; pour une carte, saisissez son nom (par ex. Visa 1234). Touchez de nouveau le choix pour l'effacer. Le mode apparaît sur la dépense et Analyses affiche **Par mode de paiement** dès qu'une dépense est renseignée.
 
 **Rempli pour vous.** Un ticket scanné remplit le mode de paiement d'après ce qu'il imprime (espèces, carte, BLIK) et, si le ticket du terminal affiche un numéro de carte masqué, la carte aussi (par exemple •1234) ; vérifiez avant d'enregistrer. L'import de relevé et les notifications bancaires capturées marquent les paiements par carte comme **Carte**, les virements, prélèvements et BLIK comme **Virement**. Les retraits d'espèces et tout ce qui n'est pas clair restent vides, et un mode que vous avez choisi n'est jamais remplacé.
+
+**Retrouver un mode de paiement.** Dès qu’une dépense est renseignée, la liste des transactions propose le filtre **Payé par** : un mode, une carte précise (reconnue à ses quatre derniers chiffres) ou non précisé. Il indique aussi combien de dépenses de la même période n’ont aucun mode, car elles ne sont pas dans le total. Dans Analyses, touchez une ligne de **Par mode de paiement** pour ouvrir cette liste (pas quand une seule devise est sélectionnée). Vous pouvez aussi demander au chat IA, par exemple « combien ai-je payé en espèces en novembre ? ».
 
 Si une transaction est dans une autre devise que votre devise principale, une petite ligne grise sous le montant indique sa valeur approximative dans votre devise principale (par exemple `≈ 54,10 PLN`) au taux du jour. Elle est masquée si le taux est inconnu, et cachée en mode confidentialité.
 
@@ -4068,7 +4078,7 @@ Apres la sauvegarde, vous pouvez appuyer sur **Ajouter une autre** pour enregist
 2. Vous verrez trois options :
    - **Prendre une photo** — ouvre votre appareil photo pour photographier le recu
    - **Choisir depuis la galerie** — selectionnez une photo existante
-   - **Importer un PDF** — choisissez un fichier PDF (factures numeriques, recus scannes, jusqu'a 10 Mo)
+   - **Importer un PDF** — choisissez un fichier PDF (factures numeriques, recus scannes, jusqu'a 10 Mo). Si le PDF est verrouillé, l’application demande son mot de passe et ne l’enregistre pas.
 3. Optionnellement, entrez des **Instructions supplementaires pour l'IA** (par ex. "Diviser en parts egales entre deux personnes", "Ignorer le pourboire")
 4. L'application analyse le recu et en extrait les donnees
 
@@ -4161,6 +4171,10 @@ Chaque partie compte comme un scan de reçu dans votre limite mensuelle d'IA : u
 
 Envoyez les photos l'une après l'autre. La première photo est lue tout de suite. Tant que sa carte de confirmation est ouverte, envoyez la photo suivante : le bot demande s'il s'agit d'une **Suite** ou d'un **Nouveau reçu**. Choisissez **Suite** et la carte est reconstruite à partir de toutes les photos ensemble (les corrections saisies sur l'ancienne carte ne sont pas conservées, vérifiez donc la nouvelle). Les photos doivent être en JPEG, PNG ou WebP et pas trop lourdes ; le bot vous le dit s'il en refuse une.
 
+### Si la numérisation échoue
+
+Si un reçu ne peut pas être lu, choisissez **Saisir manuellement** dans le message d’erreur. Le formulaire de nouvelle dépense s’ouvre avec votre photo ou PDF déjà joint : touchez-le pour agrandir et lire le montant et la date, puis enregistrez. Le fichier est conservé avec la dépense et apparaît parmi vos reçus enregistrés. Si vous avez partagé plusieurs fichiers, l’enregistrement vous fait passer au suivant.
+
 ### Reçus déjà scannés
 
 L'application vous prévient avant qu'un reçu n'apparaisse deux fois dans vos dépenses :
@@ -4181,6 +4195,8 @@ Vous avez un ticket en capture d'écran, une confirmation de l'app bancaire ou u
 3. L'app s'ouvre directement sur l'écran de confirmation pré-rempli — vérifiez et touchez **Enregistrer**
 
 Vous pouvez partager des **images et des PDF**, jusqu'à **10 fichiers à la fois** (PDF jusqu'à 10 Mo). Plusieurs fichiers deviennent des dépenses séparées, l'une après l'autre : le titre indique la progression (« Ticket 2 sur 5 ») et **Suivant** passe au fichier suivant. Si un fichier ne peut pas être lu, choisissez **Passer** ou **Saisir à la main**. À la fermeture, l'app demande confirmation avant d'abandonner les fichiers en attente. Chaque fichier compte comme un scan de ticket dans votre limite d'IA ; si elle est atteinte, les fichiers restants attendent.
+
+**Joindre à une transaction existante :** une facture ou une fiche de paie reçue après l’enregistrement du paiement ne demande pas de seconde saisie. Après le partage, l’application demande ce que vous avez partagé : choisissez **Joindre à une transaction** au lieu de **Tickets de caisse**, puis la dépense ou le revenu (recherche par magasin, description ou montant) et confirmez. Tous les fichiers partagés vont à cette transaction, qui accepte 3 fichiers de 5 Mo chacun. Une connexion est nécessaire ; si l’envoi échoue, les fichiers restent à l’écran pour réessayer. Vous ne pouvez joindre un fichier qu’aux revenus que vous avez ajoutés.
 
 **Textes de paiement :** sélectionnez un SMS bancaire, un e-mail ou un message de messagerie, touchez **Partager** et choisissez AI Budget. L’app lit le montant et le commerçant et ouvre le formulaire de nouvelle dépense prérempli : vérifiez et enregistrez. Un texte qui ne ressemble pas à un paiement (publicité, opération refusée) n’est jamais transformé en dépense. Android uniquement.
 
@@ -4478,6 +4494,8 @@ Quand vous choisissez une catégorie en créant un budget, choisissez **10 / 20 
 ## Clôture du mois
 
 Deux jours avant la fin du mois (ou de votre mois financier), l'app envoie une courte liste : transactions sans catégorie, doublons possibles et paiements récurrents pas encore saisis. Touchez une ligne pour corriger sur l'écran habituel ; les points faits se cochent seuls. Rien n'est envoyé si tout est en ordre. Désactivez-le dans Réglages → Notifications → Liste de fin de mois.
+
+Les doublons possibles et les paiements récurrents sont affichés directement dans la liste. Ouvrez une entrée pour la vérifier ou supprimer celle en trop, ou touchez **Pas des doublons** s'il s'agit d'achats distincts, par exemple un billet pour chaque membre de la famille : ils ne seront plus proposés. À côté d'un paiement récurrent, **Enregistrer** ajoute le paiement du mois ; un paiement saisi à la main ou venu de la banque compte comme saisi si son nom correspond.
 
 ## Budgets d'après votre historique
 
@@ -5227,6 +5245,17 @@ Le propriétaire du compte n’y a pas accès non plus. Vous seul pouvez modifie
 - **Editeur** — peut ajouter et modifier les depenses, revenus et budgets
 - **Observateur** — peut uniquement consulter les donnees (acces en lecture seule)
 
+## Archiver un compte
+
+Pour un compte que vous n’utilisez plus mais voulez conserver : une activité arrêtée ou un foyer que vous ne partagez plus. Seul le Propriétaire peut le faire, et c’est réversible à tout moment. Les voyages ont leur propre archivage, et le compte par défaut ne peut pas être archivé.
+
+1. Ouvrez **Paramètres → Comptes** et touchez le compte
+2. Touchez **Archiver le compte** et confirmez
+
+Un compte archivé disparaît du sélecteur de comptes, des bots et des imports, et passe en lecture seule. Les rappels et les débits d’abonnements s’arrêtent. Son historique et le solde restant dans le portefeuille comptent toujours dans **Tous les comptes** et dans le **Patrimoine net**, avec la mention archivé. Il ne compte pas dans la limite de comptes de votre forfait. Les autres membres reçoivent une notification push et un e-mail.
+
+Pour le consulter, trouvez-le sous **Comptes archivés** et touchez **Ouvrir**. **Désarchiver** le réactive ; les renouvellements d’abonnements manqués entre-temps ne sont pas débités.
+
 ## Supprimer un compte
 
 1. Ouvrez les Paramètres du compte
@@ -5238,6 +5267,8 @@ Un compte supprimé disparaît pour toutes les personnes qui y avaient accès, e
 ### Récupérer un compte supprimé
 
 Le propriétaire peut le restaurer pendant 30 jours : ouvrez **Réglages → Comptes**, trouvez-le sous **Supprimés récemment** et appuyez sur **Restaurer**. Les membres retrouvent l’accès. Les applications connectées doivent être ajoutées à nouveau. Après 30 jours, le compte ne peut plus être restauré.
+
+Quand le propriétaire supprime ou restaure un compte partagé, les autres membres reçoivent une notification push et un e-mail. L’avis de suppression indique qui l’a supprimé et jusqu’à quand il peut être restauré. Seul le propriétaire peut le restaurer : si vous êtes membre et avez besoin de données du compte, demandez-les-lui.
 
 ## Quitter un compte
 
@@ -5685,6 +5716,8 @@ Liez votre compte Telegram pour recevoir des notifications et gerer vos depenses
 ## Securite et chiffrement
 
 Configurez le chiffrement de bout en bout (E2EE) pour proteger vos donnees financieres. Voir [Chiffrement](./15-encryption.md) pour plus de details.
+
+**Changer le mot de passe.** Dans Paramètres → Sécurité, touchez **Changer le mot de passe**, puis saisissez le mot de passe actuel et deux fois le nouveau (au moins 8 caractères avec une majuscule, une minuscule et un chiffre). Avec l’authentification à deux facteurs, un code est aussi demandé. Cet appareil reste connecté, les autres sont déconnectés et un e-mail confirme le changement. Mot de passe actuel oublié ? Utilisez **Mot de passe oublié ?** sur l’écran de connexion. Les comptes qui se connectent uniquement avec Google n’ont pas de mot de passe : l’option n’apparaît pas.
 
 **Partager les statistiques d'utilisation.** Sous le chiffrement, cet interrupteur détermine si l'application enregistre les écrans que vous ouvrez et si des actions comme l'ajout d'une dépense aboutissent. Elle n'enregistre jamais de montants, de noms ni ce que vous saisissez. Les statistiques sont liées à votre compte, nous montrent quelles fonctions sont utilisées et sont conservées 90 jours. Il est activé par défaut et ne concerne que cet appareil ; le désactiver supprime aussi ce qui n'a pas encore été envoyé.
 
@@ -6598,6 +6631,10 @@ Rien n’est enregistré à la création. Chaque ligne indique combien d’éch�
 
 Ouvrez un plan pour voir tout l’échéancier. **Payer la prochaine échéance** la marque payée et l’enregistre comme dépense à la date du jour, dans la catégorie du plan. **Annuler le plan** ignore les échéances non payées ; les dépenses déjà enregistrées restent. Les lecteurs d’un compte partagé voient les plans sans pouvoir les modifier. Les échéances reçoivent les mêmes rappels que les dettes — 3 jours avant et le lendemain de la date — et toucher le rappel ouvre le plan. Sur ordinateur, le plan et le formulaire s’ouvrent dans une fenêtre au-dessus de l’écran des dettes.
 
+**Corriger une erreur.** **Annuler** sur la dernière échéance payée la remet impayée et supprime la dépense enregistrée ; si vous avez modifié cette dépense depuis, vous choisissez de la conserver ou non. **Modifier le plan** change le nom, la catégorie ainsi que les dates et montants des échéances impayées ; le total du plan suit les montants et les échéances payées restent verrouillées. Quand vous supprimez une dépense issue d’une échéance, l’application propose de la rouvrir ; c’est aussi possible plus tard depuis le plan.
+
+**Solde anticipé.** Si vous avez payé les échéances restantes en un seul virement, ouvrez le plan et touchez **Solder le reste**. Le montant reprend ce qui reste dû ; modifiez-le en cas de remise ou de frais, vérifiez la date et touchez **Enregistrer le solde**. Une seule dépense est enregistrée, toutes les échéances impayées passent à payées et le plan est clôturé, les rappels s’arrêtent. Si une dépense de ce montant est déjà enregistrée (un virement importé, par exemple), sélectionnez-la et touchez **Lier et clôturer le plan** : rien n’est compté deux fois. **Annuler** sur la dernière échéance du solde les rouvre toutes ; une dépense liée est conservée. Seul le reste complet peut être soldé en une fois.
+
 ## Prêts bancaires et crédits immobiliers
 
 Un crédit immobilier, auto ou à la consommation a son propre écran **Prêts et crédits immobiliers** : via le bouton de l’écran des dettes et prêts ou via **Toutes les fonctionnalités**.
@@ -6610,7 +6647,9 @@ Vous voyez le reste à rembourser, la part remboursée, les intérêts payés, l
 
 **Si votre taux change**, ouvrez le prêt et, sous **Changements de taux**, saisissez le nouveau taux et la date à partir de laquelle il s’applique, indiquez si la banque garde la durée ou la mensualité, puis touchez **Le taux a changé**. Les échéances jusqu’à cette date ne changent pas ; la première après elle utilise le nouveau taux. Vous voyez comment la mensualité ou la date de fin ont changé. Le taux du formulaire est celui du début : si vous l’avez déjà remplacé par le nouveau, remettez d’abord l’ancien.
 
-Le tableau est une estimation pour des mensualités constantes payées à temps. Après un remboursement anticipé, utilisez **Ajuster au solde de la banque** : saisissez le capital restant et la suite est recalculée. Les prêts nécessitent une connexion. En ajouter un n’enregistre aucune dépense.
+**Après un remboursement anticipé**, ouvrez le prêt et, sous **Remboursements anticipés effectués**, saisissez le montant et la date, choisissez **Raccourcir la durée** ou **Baisser la mensualité**, puis touchez **J'ai remboursé**. L'échéancier est recalculé à partir de cette date et chaque ligne indique les intérêts et les mois gagnés. Si une dépense du même montant est trouvée, vous pouvez la lier ; elle ne marquera aucune mensualité comme payée.
+
+Le tableau est une estimation pour des mensualités constantes payées à temps. Si les chiffres de la banque diffèrent, utilisez **Ajuster au solde de la banque** : saisissez le capital restant et la suite est recalculée. Les prêts nécessitent une connexion. En ajouter un n’enregistre aucune dépense.
 
 ## Notifications push
 
@@ -6618,6 +6657,9 @@ Si une dette a une date d'échéance, l'application envoie des notifications pus
 
 - **3 jours avant l'échéance** — rappel : « Dette dans 3 jours : Jean »
 - **Le lendemain de l'échéance** — alerte de retard : « Dette en retard : Jean »
+- **7 et 30 jours après l'échéance** — un nouveau rappel si une somme reste due. Après le second, l'application s'arrête.
+
+Sur l'écran des dettes, **Me le rappeler plus tard** sur une dette en retard la met en sourdine pour 3 jours, une semaine ou un mois ; ce jour-là, vous recevez un rappel. **Désactiver les rappels** les coupe pour une dette jusqu'à ce que vous les réactiviez. Pendant la pause d'absence, les relances à 7 et 30 jours sont ignorées. Ces deux réglages nécessitent une connexion internet.
 
 Les notifications sont envoyées au propriétaire de la dette (celui qui l'a enregistrée), pas à la contrepartie.
 
@@ -7415,7 +7457,7 @@ Tu veux recommander l’appli sans le programme de parrainage ? Ouvre **Réglage
 ## Importer des transactions depuis votre banque
 URL: https://ai-budget.pl/help/fr/bank-import/
 
-> Importez des transactions depuis un relevé CSV, XLSX ou PDF de votre banque. Compatible avec mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, les banques allemandes (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) et toute autre banque via le mappeur universel de colonnes.
+> Importez des transactions depuis un relevé CSV, XLSX ou PDF de votre banque. Compatible avec mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, monobank, PrivatBank, Nubank, OFX, les banques allemandes (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26) et toute autre banque via le mappeur universel de colonnes.
 
 ## Banques prises en charge
 
@@ -7427,6 +7469,9 @@ URL: https://ai-budget.pl/help/fr/bank-import/
 - **Wise** — export CSV (multi-devises, conversions FX détectées automatiquement)
 - **Banques allemandes** — export CSV de Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. Elles apparaissent dans la liste quand l’application est en allemand ; **Détection automatique** reconnaît les fichiers dans toutes les langues. Les opérations en attente (pas encore comptabilisées) sont ignorées, pour ne pas être importées deux fois une fois comptabilisées
 - **PrivatBank** — le relevé XLSX de Privat24. Elle apparaît dans la liste quand l’application est en ukrainien ou en russe ; **Détection automatique** reconnaît le fichier dans toutes les langues. Les montants sont importés dans la devise de la carte ; un achat dans une autre devise garde son montant d’origine dans la description. Un ancien fichier .xls doit d’abord être réenregistré en XLSX
+- **monobank** — le relevé CSV de l’application monobank, avec des en-têtes en ukrainien ou en anglais. Elle apparaît dans la liste quand l’application est en ukrainien ou en russe ; **Détection automatique** reconnaît le fichier dans toutes les langues. Les montants sont importés dans la devise de la carte ; un achat dans une autre devise garde son montant d’origine dans la description. Les catégories sont proposées d’après le code marchand (MCC). L’argent versé dans une cagnotte (« jar ») ou retiré de celle-ci apparaît **non coché**. Les colonnes de cashback et de commission ne créent pas de transactions séparées
+- **Nubank** — export CSV du relevé de compte ou de la facture de carte de crédit (les deux formats). Les mensualités restent visibles dans la description (« Parcela 2/10 »)
+- **OFX** — le fichier OFX proposé par Itaú, Inter, Bradesco, Nubank et de nombreuses autres banques, pour les comptes et les cartes. Le paiement de la facture de carte dans un relevé de compte, ainsi que l’argent placé en épargne ou retiré, sont affichés **non cochés** pour que la même dépense ne soit pas comptée deux fois. Cochez le paiement de la facture si vous n’importez pas la facture elle-même. Les entrées brésiliennes apparaissent quand l’application est en portugais (Brésil) ; **Détection automatique** reconnaît les fichiers dans toutes les langues
 - **Autre** — toute banque, via le mappeur universel de colonnes (CSV)
 - **Tableurs** — les relevés XLSX fonctionnent aussi ; l'app lit la première feuille
 
@@ -7439,6 +7484,14 @@ URL: https://ai-budget.pl/help/fr/bank-import/
 5. Décochez les lignes indésirables et touchez **Importer**
 
 L'application ignore les lignes déjà présentes dans le compte, en correspondant par date, montant et devise.
+
+## Dans quel compte va chaque transaction
+
+Si vous tenez plusieurs comptes, l'aperçu suggère celui de chaque ligne : un commerce dont vous avez saisi les derniers achats dans **Maison** est proposé pour **Maison**, avec la catégorie que vous y utilisez. Un commerce utilisé dans plusieurs comptes, ou un nouveau, reste dans le compte actuel.
+
+Touchez le compte et la catégorie d'une ligne pour les changer, pour cette ligne ou pour toutes celles du même bénéficiaire. La carte au-dessus de la liste montre combien de transactions vont dans chaque compte ; **Tout garder dans…** les ramène toutes dans le compte actuel. Les membres d'un compte partagé voient ses transactions : vérifiez la carte avant d'importer.
+
+Seuls les comptes où vous pouvez ajouter des transactions sont proposés, pas les voyages, les comptes d'investissement ni les autres comptes chiffrés. Ce qu'un compte contient déjà n'y est pas importé de nouveau. Annuler l'import retire ses transactions de tous les comptes concernés.
 
 ## Saisies confirmées par le relevé
 
@@ -7487,6 +7540,10 @@ Si aucune des banques ci-dessus ne correspond et que le fichier n'a pas une disp
 **Les relevés PDF nécessitent un forfait Pro.** Lire un PDF avec l'IA demande plus de traitement qu'un CSV, c'est donc une fonctionnalité Pro — un compte gratuit y voit un écran de mise à niveau plutôt qu'un message d'échec.
 
 Les banques déjà listées ci-dessus (mBank, PKO BP, Erste, Alior, Revolut, Wise) ne sont pas concernées par tout ceci — elles s'importent exactement comme décrit plus haut sur cette page.
+
+## PDF protégés par mot de passe
+
+Si votre banque ou votre fournisseur verrouille ses fichiers PDF, l’application demande le mot de passe à l’ouverture. Cela fonctionne ici pour les relevés, pour la numérisation de reçus et de factures et pour les fichiers partagés depuis une autre application. Le mot de passe est envoyé à notre serveur uniquement pour ouvrir ce fichier : il n’est ni enregistré ni transmis au service d’IA. Un reçu conservé avec une dépense reste le fichier d’origine verrouillé : le consulter hors de l’application redemande le mot de passe. Les bots de messagerie et le transfert par e-mail ne peuvent pas demander de mot de passe : retirez d’abord la protection ou importez le fichier dans l’application.
 
 ## Virements entre vos propres comptes
 
@@ -7803,12 +7860,23 @@ Sur l'écran large des Transactions, vous pouvez travailler sans la souris :
 
 Ils ne fonctionnent que si le curseur n'est pas dans un champ de texte, et seulement sur un grand écran — la mise en page du téléphone ne les utilise pas.
 
+## Glisser-déposer des fichiers
+
+Sur un grand écran, vous pouvez faire glisser un fichier depuis votre ordinateur directement dans l’application.
+
+- **Un relevé bancaire** (CSV, XLSX, OFX) déposé sur l’écran Transactions ouvre l’aperçu d’import, où vous vérifiez les lignes avant tout enregistrement.
+- **Une photo de reçu** déposée sur l’écran Transactions est analysée, puis vous confirmez la dépense.
+- **Un PDF** peut être l’un ou l’autre : l’application demande **Reçu** ou **Relevé bancaire**.
+- **Sur une transaction ouverte :** les PDF et les images sont joints à ses **Documents** (jusqu’à 3 fichiers).
+
+L’écran Transactions prend un fichier à la fois. Les observateurs ne peuvent pas déposer de fichiers.
+
 ## Limitations
 
 La version web complète l’application mobile sans la remplacer entièrement. Quelques fonctions se comportent différemment dans le navigateur :
 
 - **Pas de mode hors ligne.** L’application mobile conserve une copie locale de vos données pour fonctionner sans connexion. La version web **non** — elle n’affiche que ce que renvoie le serveur et nécessite une connexion internet. Rien n’est mis en cache sur votre ordinateur.
-- **Le scan de reçus et la saisie vocale sont limités.** La capture par caméra, l’OCR de photos et l’enregistrement vocal sont dégradés ou indisponibles dans le navigateur. Utilisez l’application mobile pour les reçus et la voix.
+- **L’appareil photo et la voix sont limités.** La prise de photo et l’enregistrement vocal peuvent ne pas fonctionner dans le navigateur. Les fichiers de reçus peuvent tout de même être analysés.
 - **Pas de connexion biométrique.** La connexion par Face ID / empreinte est réservée au mobile. Sur le web, vous vous connectez à chaque fois avec votre e-mail et votre mot de passe.
 
 ## Astuces
@@ -7847,6 +7915,10 @@ URL: https://ai-budget.pl/help/fr/anomaly-alerts/
 - Une notification push arrive lorsqu'une anomalie est détectée (au maximum 3 par jour, pour ne pas saturer votre téléphone).
 - Chaque alerte est également enregistrée dans le fil d'alertes — appuyez sur l'icône de cloche sur l'écran d'accueil. Les utilisateurs web voient le même fil.
 - Appuyez sur une alerte pour ouvrir la dépense associée, marquer les alertes comme lues ou les ignorer avec le bouton ✕.
+
+## Vos notifications des 60 derniers jours
+
+Ouvrez la cloche et choisissez l’onglet **Notifications** pour retrouver les alertes envoyées par l’application : avertissements de budget, rappels de dettes et de factures, dépenses partagées, etc. Cela fonctionne aussi sur le web, où les notifications push n’arrivent pas. Touchez une entrée pour ouvrir l’écran concerné. Les alertes d’activité inhabituelle et les invitations restent dans leurs propres onglets, et les rappels de saisie des dépenses n’y figurent pas. Les entrées sont conservées 60 jours.
 
 ## Paramètres
 
@@ -8198,7 +8270,7 @@ Seuls les tickets scannés avec l'appareil photo (OCR) contribuent à l'indice. 
 
 **Où est-ce moins cher** (Analyses → Indice d'inflation personnel → bannière de la communauté) est **gratuit pour tout le monde**. Il compare le prix d'un produit entre magasins à partir de prix anonymes issus de reçus que d'autres acheteurs ont choisi de partager.
 
-- C'est **facultatif** : activez **Réglages → Données → Partager des prix anonymes** pour contribuer. Vous pouvez consulter les prix de la communauté dans tous les cas.
+- C'est **facultatif** : activez **Réglages → Données → Partager des prix anonymes** pour contribuer. Vous pouvez consulter les prix de la communauté dans tous les cas. Après l'enregistrement d'un reçu scanné, l'application peut vous le proposer une fois.
 - Un prix n'apparaît que lorsque **plusieurs acheteurs différents** l'ont confirmé : un seul reçu ne fixe donc jamais le prix d'un magasin. L'écran l'affiche par exemple sous la forme « 5+ acheteurs ».
 - C'est pourquoi un magasin ou un produit peut ne pas encore apparaître : trop peu de personnes l'ont confirmé. Les prix apparaissent après quelques semaines de données.
 - Rien ne remonte jusqu'à vous : seuls le produit, la zone du magasin et le prix sont conservés, jamais votre nom, votre compte ni votre position exacte.

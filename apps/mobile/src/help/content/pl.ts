@@ -719,7 +719,7 @@ Po zapisaniu mozesz dotknac **Dodaj kolejny**, aby nagrac nowy wydatek glosowy.
 2. Zobaczysz trzy opcje:
    - **Zrob zdjecie** — otwiera aparat, aby sfotografowac paragon
    - **Wybierz z galerii** — wybierz istniejace zdjecie
-   - **Wgraj PDF** — wybierz plik PDF (faktury elektroniczne, skanowane paragony, do 10 MB)
+   - **Wgraj PDF** — wybierz plik PDF (faktury elektroniczne, skanowane paragony, do 10 MB). Jeśli PDF jest zablokowany, aplikacja poprosi o hasło i go nie zapisze.
 3. Opcjonalnie wprowadz **Dodatkowe instrukcje dla AI** (np. "Podziel rowno miedzy dwie osoby", "Pomin napiwek")
 4. Aplikacja przeanalizuje paragon i wyodrebni dane
 
@@ -4307,6 +4307,10 @@ Jeśli żaden z powyższych banków nie pasuje, a plik nie ma prostego układu k
 **Wyciągi PDF wymagają planu Pro.** Odczyt PDF przez AI wymaga więcej obliczeń niż CSV, więc jest to funkcja Pro — konto darmowe zobaczy tam ekran podniesienia planu zamiast komunikatu o błędzie.
 
 Banki wymienione wyżej (mBank, PKO BP, Erste, Alior, Revolut, Wise) nie są tym objęte — importują się dokładnie tak, jak opisano wcześniej na tej stronie.
+
+## Pliki PDF zabezpieczone hasłem
+
+Jeśli Twój bank lub usługodawca blokuje pliki PDF, aplikacja przy otwieraniu poprosi o hasło. Działa to tutaj dla wyciągów, przy skanowaniu paragonów i faktur oraz dla plików udostępnionych z innej aplikacji. Hasło trafia na nasz serwer tylko po to, by otworzyć ten plik: nie zapisujemy go i nie przekazujemy usłudze AI. Paragon zachowany przy wydatku pozostaje oryginalnym, zablokowanym plikiem, więc przy otwarciu poza aplikacją hasło będzie znów potrzebne. Boty na czatach i przekazywanie e-maili nie mogą zapytać o hasło — najpierw zdejmij zabezpieczenie albo prześlij plik w aplikacji.
 
 ## Przelewy między Twoimi kontami
 

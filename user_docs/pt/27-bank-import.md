@@ -90,6 +90,10 @@ Se nenhum dos bancos acima servir e o ficheiro não tiver uma disposição de co
 
 Os bancos já indicados acima (mBank, PKO BP, Erste, Alior, Revolut, Wise) não são afetados por nada disto — são importados exatamente como descrito mais acima nesta página.
 
+## PDF protegidos por palavra-passe
+
+Se o seu banco ou fornecedor bloqueia os ficheiros PDF, a aplicação pede a palavra-passe ao abrir o ficheiro. Funciona aqui com os extratos, na digitalização de recibos e faturas e com ficheiros partilhados a partir de outra aplicação. A palavra-passe é enviada para o nosso servidor apenas para abrir esse ficheiro: não é guardada nem partilhada com o serviço de IA. O recibo que guarda com uma despesa continua a ser o ficheiro original bloqueado, pelo que fora da aplicação a palavra-passe volta a ser pedida. Os bots de chat e o reencaminhamento por e-mail não podem pedir a palavra-passe — remova primeiro a proteção ou carregue o ficheiro na aplicação.
+
 ## Transferências entre as suas próprias contas
 
 Quando transfere dinheiro de uma das suas contas para outra (por exemplo, da conta à ordem para a poupança) e importa os dois extratos, o mesmo dinheiro apareceria duas vezes — como despesa numa conta e como receita na outra.

@@ -48,7 +48,7 @@ After saving, you can tap **Add Another** to record a new voice expense.
 2. You'll see three options:
    - **Take Photo** — opens your camera to photograph the receipt
    - **Choose from Gallery** — select an existing photo
-   - **Upload PDF** — pick a PDF file (digital invoices, scanned receipts up to 10 MB)
+   - **Upload PDF** — pick a PDF file (digital invoices, scanned receipts up to 10 MB). If the PDF is locked, the app asks for its password and does not save it.
 3. Optionally, enter **Additional instructions for AI** (e.g., "Split equally between two people", "Ignore the tip")
 4. The app analyzes the receipt and extracts data
 

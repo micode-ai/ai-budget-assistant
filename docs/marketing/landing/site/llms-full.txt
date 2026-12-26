@@ -4102,6 +4102,10 @@ Open an expense and tap the **Repeat** icon to create a copy dated today (amount
 
 In the **Receipts** screen, set your filters (period, store, category, amount) and tap **Export ZIP**. You get one file with the receipt images and PDFs plus an `index.csv` listing date, store, amount, category and file name — handy for your accountant or a refund claim. Up to 100 receipts (100 MB) per export; narrow the filters for the rest. End-to-end encrypted receipts are not included.
 
+### Payslips and invoices
+
+At the top of the **Receipts** screen, switch to **Income** to see every file attached to your incomes, with its description, date and amount. Tap a row to open the income, or the download button to get the file. Search, the period and the amount range work here too, and **Last year** picks the whole previous calendar year for your tax return. **Export ZIP** packs these files with an `income-index.csv`. To hand over everything at once, stay on **Expenses**, tick **Also add my income documents** and export: income files are picked by period only and go into an `income` folder. In a shared account you only see files on incomes you added.
+
 ### Unusual amount check
 
 If an amount is at least ten times what you usually spend in that category, the app asks "Did you mean 12.50?" once when you save. Use the suggestion or keep what you typed. Turn it off in Settings → Data.
@@ -4109,6 +4113,10 @@ If an amount is at least ten times what you usually spend in that category, the 
 ### Attaching documents to an expense
 
 Open an expense and tap **Add document** in the **Documents** card to attach an invoice PDF or a warranty photo (up to 3 files, 5 MB each). Tap a file to open or share it, or the bin to remove it. Photos are shrunk before upload. Editors and owners can add files; encrypted expenses cannot hold documents.
+
+### Attaching a payslip or invoice to an income
+
+Open an income and tap **Add document** in the **Documents** card to attach a payslip or the invoice you issued (PDF or photo, up to 3 files, 5 MB each), so it is there at tax time. In a shared account only the member who added the income can see its files, not even the account owner. An income with a file shows a paperclip in the list. You need a connection; encrypted incomes cannot hold documents. The files are part of **Export all my data** when receipts are included.
 
 ## Recording a tip
 
@@ -4119,6 +4127,8 @@ When you pay at a restaurant, enter the bill as the amount, then fill the option
 Under the amount, pick **Cash**, **Card**, **Transfer** or **Other** in the **Paid by** row; for a card you can type its name (for example Visa 1234). Tap the chosen chip again to clear it. The method shows on the expense, and Analytics gets a **By payment method** row once at least one expense is tagged.
 
 **Filled in for you.** A scanned receipt fills **Paid by** from what it prints (cash, card, BLIK) and, when the terminal slip shows a masked card number, the card (for example •1234); check it before saving. A bank-statement import and an auto-captured bank notification tag card payments as **Card** and transfers and BLIK as **Transfer**. Cash withdrawals and anything unclear stay blank, and a method you picked yourself is never replaced.
+
+**Find what you paid one way.** Once something is tagged, the transaction list has a **Paid by** filter: a method, one card (recognised by its last four digits) or **Not specified**. It also says how many expenses of the same period have no method, because they are not in the total. In Analytics, tap a row of **By payment method** to open that list (not while a single currency is selected). You can also ask the AI chat, for example "how much did I pay in cash in November?".
 
 If a transaction is in a currency other than your main one, a small grey line under the amount shows roughly what it is in your main currency (for example `≈ 54.10 PLN`), at today's exchange rate. It is hidden when the rate is unknown, and masked in privacy mode.
 
@@ -4173,7 +4183,7 @@ After saving, you can tap **Add Another** to record a new voice expense.
 2. You'll see three options:
    - **Take Photo** — opens your camera to photograph the receipt
    - **Choose from Gallery** — select an existing photo
-   - **Upload PDF** — pick a PDF file (digital invoices, scanned receipts up to 10 MB)
+   - **Upload PDF** — pick a PDF file (digital invoices, scanned receipts up to 10 MB). If the PDF is locked, the app asks for its password and does not save it.
 3. Optionally, enter **Additional instructions for AI** (e.g., "Split equally between two people", "Ignore the tip")
 4. The app analyzes the receipt and extracts data
 
@@ -4266,6 +4276,10 @@ Each part counts as one receipt scan against your monthly AI limit, so a three-p
 
 Send the photos one after another. The first photo is read at once. While its confirmation card is still open, send the next photo — the bot asks whether it is a **Continuation** or a **New receipt**. Choose **Continuation** and the card is rebuilt from all the photos together (corrections you typed on the old card are not kept, so check the new one). Photos must be JPEG, PNG or WebP and not too large; the bot tells you if one is refused.
 
+### If a Scan Fails
+
+If a receipt can't be read, choose **Enter manually** in the error message. The new-expense form opens with your photo or PDF already attached: tap it to zoom in and read off the amount and date, then save. The file is stored with the expense and appears among your saved receipts. When you shared several files, saving takes you on to the next one.
+
 ### Already-Scanned Receipts
 
 The app warns you before a receipt ends up in your expenses twice:
@@ -4286,6 +4300,8 @@ Got a receipt as a screenshot, a banking-app confirmation or an e-receipt PDF? Y
 3. The app opens straight on the filled-in confirmation screen — check it and tap **Save**
 
 You can share **images and PDFs**, up to **10 files at a time** (a PDF up to 10 MB). Several files become separate expenses, one after another — the title shows your progress ("Receipt 2 of 5") and **Next** takes you to the following file. If a file can't be read, choose **Skip** or **Enter manually**. Closing the screen asks before discarding the files still waiting. Each file counts as one receipt scan against your AI limit; if the limit runs out, the remaining files are left for later.
+
+**Attaching to a transaction you already have:** an invoice or payslip that arrives after the payment is recorded does not need a second entry. After sharing, the app asks what you shared: choose **Attach to a transaction** instead of **Receipts**, then pick the expense or income (search by shop, description or amount) and confirm. All the shared files go to that one transaction, which holds up to 3 files of 5 MB each. You need a connection; if the upload fails, the files stay on the screen so you can try again. You can only attach to incomes you added yourself.
 
 **Payment texts:** select a bank SMS, an e-mail or a chat message, tap **Share** and choose AI Budget. The app reads the amount and merchant and opens the new-expense form pre-filled — check it and save. A text that doesn't look like a payment (an ad, a declined transaction) is never turned into an expense. Android only.
 
@@ -4584,6 +4600,8 @@ When you pick one category while creating a budget, choose **10 / 20 / 30% less*
 ## Month-end close-out
 
 Two days before the month (or your financial month) ends, the app sends a short checklist: uncategorized transactions, possible duplicates and recurring bills not logged yet. Tap a row to fix it on the usual screen; rows tick off as you go. Nothing is sent when everything is tidy. Turn it off in Settings → Notifications → Month-end checklist.
+
+Possible duplicates and recurring bills are listed right in the checklist. Open a record to check it or delete the extra one, or tap **Not duplicates** if they are separate purchases, for example one ticket for each family member: they are not shown again. Next to a recurring bill, **Record** adds this month's payment; a bill you already entered by hand or that came from your bank counts as logged when its name matches.
 
 ## Budgets from your history
 
@@ -5347,6 +5365,17 @@ The account owner has no override. Only you can edit, delete or unhide your priv
 - **Editor** — can add and edit expenses, income, and budgets
 - **Viewer** — can only view data (read-only access)
 
+## Archiving an Account
+
+For an account you no longer use but want to keep: a closed side business, a household you stopped sharing. Only the Owner can do it, and it can be undone at any time. Trips have their own **Archive trip**, and your default account cannot be archived.
+
+1. Open **Settings → Accounts** and tap the account
+2. Tap **Archive account** and confirm
+
+An archived account leaves the account switcher, the chat bots and imports, and becomes read-only. Reminders and subscription charges stop. Its history and any remaining wallet balance still count in **All accounts** and **Net worth**, marked as archived. It does not count towards your plan's account limit. Other members get a push notification and an e-mail.
+
+To look inside, find it under **Archived accounts** and tap **Open**. **Unarchive** brings it back; subscription renewals missed in the meantime are not charged.
+
 ## Deleting an Account
 
 1. Open Account Settings
@@ -5358,6 +5387,8 @@ A deleted account disappears for everyone who had access to it, and connected ap
 ### Getting a deleted account back
 
 The Owner can restore it for 30 days: open **Settings → Accounts**, find it under **Recently deleted** and tap **Restore**. Members get access again. Connected apps have to be added again. After 30 days the account can no longer be restored.
+
+When the Owner deletes or restores a shared account, the other members get a push notification and an e-mail. The deletion notice says who deleted it and until when it can be restored. Only the Owner can restore it: if you are a member and need data from the account, ask them.
 
 ## Leaving an Account
 
@@ -5818,6 +5849,8 @@ Link your Telegram account to receive notifications and manage expenses via the 
 ## Security & Encryption
 
 Set up end-to-end encryption (E2EE) to protect your financial data. See [Encryption](./15-encryption.md) for details.
+
+**Change your password.** In Settings → Security tap **Change password**, enter your current password and the new one twice (at least 8 characters with an upper-case letter, a lower-case letter and a digit). With two-factor authentication on you are also asked for a code. This device stays signed in, your other devices are signed out, and you get an e-mail confirming the change. Forgot the current one? Use **Forgot password?** on the sign-in screen. Accounts that only use Google sign-in have no password, so the option is not shown.
 
 **Share usage statistics.** Below encryption, this switch decides whether the app records which screens you open and whether actions such as adding an expense succeed. It never records amounts, names or anything you type. The statistics are linked to your account, help us see which features are used, and are kept for 90 days. It is on by default and applies to this device only; turning it off also deletes anything not yet sent.
 
@@ -6733,6 +6766,10 @@ Nothing is recorded when you create the plan. Each card row shows how many payme
 
 Open a plan to see its full schedule. **Pay next instalment** marks the next payment paid and records it as an expense dated today, in the plan's category. **Cancel plan** skips the unpaid payments; expenses already recorded stay. Viewers of a shared account can see plans but not change them. Instalment payments get the same reminders as debts — 3 days before and the day after a due date — and tapping one opens the plan. On a computer, plans and the create form open in a dialog over the Debts screen.
 
+**Fixing a mistake.** **Undo** on the latest paid payment makes it unpaid again and removes the expense it recorded; if you changed that expense since, you choose whether to keep it. **Edit plan** changes the name, the category and the dates and amounts of unpaid payments; the plan total follows the amounts, and paid payments stay locked. When you delete an expense that an instalment recorded, the app asks whether to reopen the payment; you can also reopen it later from the plan.
+
+**Paying off early.** If you paid the remaining instalments in one transfer, open the plan and tap **Pay off the rest**. The amount starts at what is left; change it for a discount or a fee, check the date and tap **Record payoff**. One expense is recorded, all unpaid payments become paid and the plan closes, so its reminders stop. If an expense with that amount is already recorded (an imported transfer, for example), select it and tap **Link and close plan**, and nothing is recorded twice. **Undo** on the last payment of the payoff reopens all of them; a linked expense stays. Only the whole remainder can be paid off at once.
+
 ## Bank Loans and Mortgages
 
 A mortgage, car loan or consumer loan from a bank has its own screen, **Loans and mortgages**, opened from the button on the Debts & Loans screen or from **All features**.
@@ -6745,7 +6782,9 @@ The loan shows what is left to repay, the share of principal repaid, interest pa
 
 **When your rate changes**, open the loan and, under **Rate changes**, enter the new rate and the date it applies from, choose whether your bank keeps the term or the instalment, and tap **Rate changed**. Instalments up to that date stay as they were; the first one after it uses the new rate. The loan shows how the instalment or the payoff date changed. The rate on the loan form is the one the loan started with: if you already overwrote it with the new one, set the original back first.
 
-The schedule is an estimate for equal (annuity) instalments paid on time. After an overpayment, use **Match the bank balance**: enter what your bank shows today and the rest of the schedule is recalculated. Loans need an internet connection. Adding a loan records no expense.
+**After you overpay**, open the loan and, under **Overpayments made**, enter the amount and date, choose **Shorten the term** or **Lower the instalment**, and tap **I overpaid**. The schedule is recalculated from that date, and each entry shows the interest and months it saved. If an expense with the same amount is found, you can link it; it will not mark an instalment as paid.
+
+The schedule is an estimate for equal (annuity) instalments paid on time. If your bank's figures differ, use **Match the bank balance**: enter what your bank shows today and the rest of the schedule is recalculated. Loans need an internet connection. Adding a loan records no expense.
 
 ## Push Reminders
 
@@ -6753,6 +6792,9 @@ When a debt has a due date, the app sends automatic push notifications to keep y
 
 - **3 days before the due date** — an upcoming reminder: "Debt due in 3 days: John"
 - **The day after the due date** — an overdue alert: "Debt overdue: John"
+- **7 and 30 days after the due date** — if money is still outstanding, a repeat reminder. After the second one the app stops.
+
+On the Debts screen, **Remind me later** on an overdue debt silences it for 3 days, a week or a month; on that day you get one reminder. **Turn off reminders** silences one debt until you turn them on again. While the away-mode pause is on, the 7 and 30 day repeats are skipped. Both settings need an internet connection.
 
 Notifications are sent to the person who recorded the debt (the debt owner), not the counterparty.
 
@@ -7604,7 +7646,7 @@ Want to recommend the app without the referral programme? Open **Settings → Sh
 ## Importing transactions from your bank
 URL: https://ai-budget.pl/help/en/bank-import/
 
-> Import transactions from a CSV, XLSX or PDF statement of your bank. Supports mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, PrivatBank, German banks (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26), and any other bank via the universal column mapper.
+> Import transactions from a CSV, XLSX or PDF statement of your bank. Supports mBank, PKO BP, Erste Bank, Alior Bank, Revolut, Wise, monobank, PrivatBank, Nubank, OFX, German banks (Sparkasse, Volksbank, DKB, ING, comdirect, Commerzbank, N26), and any other bank via the universal column mapper.
 
 ## Supported banks
 
@@ -7616,6 +7658,9 @@ URL: https://ai-budget.pl/help/en/bank-import/
 - **Wise** — CSV export (multi-currency, FX conversions detected automatically)
 - **German banks** — CSV export from Sparkasse, Volksbank / Raiffeisenbank, DKB, ING Deutschland, comdirect, Commerzbank, N26. These rows appear in the list when the app is in German; **Detect automatically** recognises the files in any language. Pending (not yet booked) transactions are skipped, so they are not imported twice once booked
 - **PrivatBank** — the XLSX statement from Privat24. PrivatBank appears in the list when the app is in Ukrainian or Russian; **Detect automatically** recognises the file in any language. Amounts are imported in the card currency; a purchase in another currency keeps its original amount in the description. An old-style .xls file has to be re-saved as XLSX first
+- **monobank** — the CSV statement from the monobank app, with Ukrainian or English headers. It appears in the list when the app is in Ukrainian or Russian; **Detect automatically** recognises the file in any language. Amounts are imported in the card currency; a purchase in another currency keeps its original amount in the description. Categories are suggested from the merchant code (MCC). Money moved into or out of a jar is shown **unticked**. Cashback and commission columns do not create separate transactions
+- **Nubank** — CSV export of the account statement or of the credit card bill (both layouts). Instalments stay visible in the description (“Parcela 2/10”)
+- **OFX** — the OFX file offered by Itaú, Inter, Bradesco, Nubank and many other banks, for accounts and cards. A card bill payment in an account statement, and money moved into or out of savings, are shown **unticked** so the same spending isn't counted twice. Tick the bill payment if you don't import the card bill itself. The Brazilian rows are listed when the app is in Portuguese (Brazil); **Detect automatically** recognises the files in any language
 - **Other** — any bank, via the universal column mapper (CSV)
 - **Spreadsheets** — XLSX statements work too; the app reads the first sheet
 
@@ -7630,6 +7675,14 @@ More banks are added over time. If yours isn't listed yet, use **Other** and map
 5. Uncheck any rows you don't want, then tap **Import**
 
 The app skips rows that already exist in your account by matching on date, amount, and currency — importing the same file twice won't create duplicates. Matched rows are unchecked by default; re-check one if it's genuinely a separate transaction.
+
+## Which account each entry goes to
+
+If you keep money in several accounts, the preview suggests where each row belongs: a shop whose last purchases you recorded in **House** is suggested for **House**, with the category you use for it there. A shop you use in several accounts, or a new one, stays in the current account.
+
+Tap the account and category on a row to change them, for that row or for all rows of the same payee. The card above the list shows how many entries go to each account; **Keep everything in…** puts them all back into the current one. Entries in a shared account are visible to its members, so check the card before importing.
+
+Only accounts where you can add records are offered; trips, investment accounts and other encrypted accounts are not. A row an account already has is not imported into it again. Undoing the import removes its entries from every account it went to.
 
 ## Entries the statement confirms
 
@@ -7682,6 +7735,10 @@ If none of the banks above fit and the file isn't a simple column layout the app
 **PDF statements need a Pro plan.** Reading a PDF with AI takes more processing than a CSV, so it's a Pro feature — a free account sees an upgrade screen there instead of a failure message.
 
 Banks already listed above (mBank, PKO BP, Erste, Alior, Revolut, Wise) are unaffected by any of this — they import exactly as described earlier on this page.
+
+## Password-protected PDFs
+
+If your bank or provider locks its PDF files, the app asks for the password when you open the file. This works for statements here, for receipt and invoice scans, and for files shared from another app. The password is sent to our server only to open that file: it is not saved and not shared with the AI service. A receipt you keep with an expense stays the original, locked file, so viewing it outside the app asks for the password again. The chat bots and e-mail forwarding cannot ask for a password — remove the protection first, or upload the file in the app.
 
 ## Transfers between your own accounts
 
@@ -8021,12 +8078,23 @@ On the wide Transactions screen you can work without reaching for the mouse:
 
 These only work when your cursor isn't inside a text box, and only on a wide screen — the phone layout doesn't use them.
 
+## Drag and Drop Files
+
+On a wide screen you can drag a file from your computer straight into the app.
+
+- **A bank statement** (CSV, XLSX, OFX) dropped on the Transactions screen opens the import preview, where you check the rows before anything is saved.
+- **A receipt photo** dropped on the Transactions screen is scanned, and you confirm the expense.
+- **A PDF** can be either, so the app asks: **Receipt** or **Bank statement**.
+- **Onto an open transaction:** PDFs and images are attached to its **Documents** (up to 3 files).
+
+The Transactions screen takes one file at a time. Viewers cannot drop files.
+
 ## Limitations
 
 The web version is a companion to the mobile app, not a full replacement. A few features behave differently in the browser:
 
 - **No offline mode.** The mobile app keeps a local copy of your data so it works without a connection. The web app does **not** — it shows only what the server returns and needs an internet connection. Nothing is cached on your computer.
-- **Receipt scanning and voice input are limited.** Camera capture, photo OCR, and voice recording are degraded or unavailable in the browser. Use the mobile app for receipts and voice.
+- **Camera and voice are limited.** Taking photos and recording voice may not work in the browser. Receipt files can still be scanned.
 - **No biometric login.** Face ID / fingerprint sign-in is mobile-only. On the web you log in with your email and password each time.
 
 ## Tips
@@ -8065,6 +8133,10 @@ URL: https://ai-budget.pl/help/en/anomaly-alerts/
 - A push notification arrives when an anomaly is found (at most 3 per day, so your phone is never flooded).
 - Every alert is also saved in the alerts feed — tap the bell icon on the home screen. Web users see the same feed.
 - Tap an alert to open the related expense, mark alerts as read, or dismiss them with the ✕ button.
+
+## Your notifications for the last 60 days
+
+Open the bell and choose the **Notifications** tab to find the alerts the app has sent you: budget warnings, debt and bill reminders, shared expenses and the rest. It works on the web too, where push notifications don’t arrive. Tap an entry to open the screen it is about. Unusual-activity alerts and invitations stay on their own tabs, and reminders to log your spending aren’t listed. Entries are kept for 60 days.
 
 ## Settings
 
@@ -8418,7 +8490,7 @@ Only receipts scanned with the camera (OCR) contribute to the index. Manually en
 
 **Where's cheapest** (Analytics → Personal Inflation Index → the community banner) is **free for everyone**. It compares the price of a product across stores using anonymous prices from receipts that other shoppers chose to share.
 
-- It is **opt-in**: switch on **Settings → Data → Share anonymous prices** to contribute. You can read community prices either way.
+- It is **opt-in**: switch on **Settings → Data → Share anonymous prices** to contribute. You can read community prices either way. After you save a scanned receipt, the app may offer this once.
 - A price shows up only once **several different shoppers** have confirmed it, so one receipt can never set a store's price. The screen shows this as, for example, "5+ shoppers".
 - That is why a store or product may not appear yet — it simply has not been confirmed by enough people. Prices appear after a few weeks of data.
 - Nothing is traceable to you: only the product, store area and price are kept, never your name, account or exact location.

@@ -1475,6 +1475,16 @@ export default {
       parseFailed: 'Não foi possível ler o CSV. Confirme que transferiu um extrato do Wise em formato CSV.',
     },
   },
+  pdfPassword: {
+    title: 'Este PDF está protegido por palavra-passe',
+    placeholder: 'Palavra-passe do PDF',
+    incorrect: 'Palavra-passe errada. Tente novamente.',
+    privacy: 'A palavra-passe é enviada para o nosso servidor apenas para abrir este ficheiro. Não é guardada nem partilhada com o serviço de IA.',
+    unlock: 'Desbloquear',
+    show: 'Mostrar palavra-passe',
+    hide: 'Ocultar palavra-passe',
+    locked: 'Este PDF está protegido por palavra-passe. Não foi aberto.',
+  },
   bankImport: {
     title: 'Importar transações',
     subtitle: 'Importe um CSV do seu banco',

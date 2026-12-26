@@ -1481,6 +1481,16 @@ export default {
       parseFailed: 'Could not parse the CSV. Make sure you downloaded a Wise statement in CSV format.',
     },
   },
+  pdfPassword: {
+    title: 'This PDF is password-protected',
+    placeholder: 'PDF password',
+    incorrect: 'Wrong password. Try again.',
+    privacy: 'The password is sent to our server only to open this file. It is not saved and not shared with the AI service.',
+    unlock: 'Unlock',
+    show: 'Show password',
+    hide: 'Hide password',
+    locked: 'This PDF is password-protected. It was not opened.',
+  },
   bankImport: {
     title: 'Import transactions',
     subtitle: 'Import a CSV from your bank',

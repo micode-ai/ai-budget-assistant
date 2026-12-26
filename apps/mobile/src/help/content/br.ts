@@ -719,7 +719,7 @@ Depois de salvar, você pode tocar em **Adicionar outra** para gravar uma nova d
 2. Você verá três opções:
    - **Tirar foto** — abre a câmera para fotografar o recibo
    - **Escolher da galeria** — selecione uma foto existente
-   - **Enviar PDF** — escolha um arquivo PDF (faturas digitais, recibos escaneados de até 10 MB)
+   - **Enviar PDF** — escolha um arquivo PDF (faturas digitais, recibos escaneados de até 10 MB). Se o PDF estiver bloqueado, o app pede a senha e não a salva.
 3. Se quiser, escreva **Instruções adicionais para a IA** (por exemplo, “Dividir em partes iguais entre duas pessoas”, “Ignorar a gorjeta”)
 4. O app analisa o recibo e extrai os dados
 
@@ -4371,6 +4371,10 @@ Se nenhum dos bancos acima servir e o arquivo não tiver um layout de colunas si
 **Extratos em PDF exigem o plano Pro.** Ler um PDF com IA exige mais processamento do que um CSV, então é um recurso Pro — uma conta gratuita vê uma tela de upgrade nesse ponto, em vez de uma mensagem de erro.
 
 Os bancos já listados acima (mBank, PKO BP, Erste, Alior, Revolut, Wise) não são afetados por nada disso — eles são importados exatamente como descrito antes nesta página.
+
+## PDFs protegidos por senha
+
+Se o seu banco ou fornecedor bloqueia os arquivos PDF, o app pede a senha ao abrir o arquivo. Funciona aqui com os extratos, na digitalização de recibos e faturas e com arquivos compartilhados de outro app. A senha é enviada ao nosso servidor apenas para abrir esse arquivo: ela não é salva nem compartilhada com o serviço de IA. O recibo guardado junto a uma despesa continua sendo o arquivo original bloqueado, então fora do app a senha será pedida de novo. Os bots de chat e o encaminhamento por e-mail não conseguem pedir a senha — remova a proteção antes ou envie o arquivo pelo app.
 
 ## Transferências entre as suas próprias contas
 

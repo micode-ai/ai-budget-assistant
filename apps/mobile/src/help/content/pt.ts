@@ -719,7 +719,7 @@ Depois de guardar, pode tocar em **Adicionar outra** para gravar uma nova despes
 2. Aparecem três opções:
    - **Tirar fotografia** — abre a câmara para fotografar o talão
    - **Escolher da galeria** — selecione uma fotografia existente
-   - **Carregar PDF** — escolha um ficheiro PDF (faturas digitais, talões digitalizados até 10 MB)
+   - **Carregar PDF** — escolha um ficheiro PDF (faturas digitais, talões digitalizados até 10 MB). Se o PDF estiver bloqueado, a aplicação pede a palavra-passe e não a guarda.
 3. Opcionalmente, escreva **Instruções adicionais para a IA** (por exemplo, «Dividir em partes iguais entre duas pessoas», «Ignorar a gorjeta»)
 4. A aplicação analisa o talão e extrai os dados
 
@@ -4371,6 +4371,10 @@ Se nenhum dos bancos acima servir e o ficheiro não tiver uma disposição de co
 **Os extratos em PDF exigem o plano Pro.** Ler um PDF com IA exige mais processamento do que um CSV, por isso é uma funcionalidade Pro — numa conta gratuita aparece um ecrã de upgrade nesse ponto, em vez de uma mensagem de erro.
 
 Os bancos já indicados acima (mBank, PKO BP, Erste, Alior, Revolut, Wise) não são afetados por nada disto — são importados exatamente como descrito mais acima nesta página.
+
+## PDF protegidos por palavra-passe
+
+Se o seu banco ou fornecedor bloqueia os ficheiros PDF, a aplicação pede a palavra-passe ao abrir o ficheiro. Funciona aqui com os extratos, na digitalização de recibos e faturas e com ficheiros partilhados a partir de outra aplicação. A palavra-passe é enviada para o nosso servidor apenas para abrir esse ficheiro: não é guardada nem partilhada com o serviço de IA. O recibo que guarda com uma despesa continua a ser o ficheiro original bloqueado, pelo que fora da aplicação a palavra-passe volta a ser pedida. Os bots de chat e o reencaminhamento por e-mail não podem pedir a palavra-passe — remova primeiro a proteção ou carregue o ficheiro na aplicação.
 
 ## Transferências entre as suas próprias contas
 

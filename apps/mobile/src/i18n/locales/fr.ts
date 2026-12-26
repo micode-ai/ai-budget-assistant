@@ -1477,6 +1477,16 @@ export default {
       parseFailed: 'Impossible d\'analyser le CSV. Assurez-vous d\'avoir téléchargé un relevé Wise au format CSV.',
     },
   },
+  pdfPassword: {
+    title: 'Ce PDF est protégé par un mot de passe',
+    placeholder: 'Mot de passe du PDF',
+    incorrect: 'Mot de passe incorrect. Réessayez.',
+    privacy: 'Le mot de passe est envoyé à notre serveur uniquement pour ouvrir ce fichier. Il n’est pas enregistré ni transmis au service d’IA.',
+    unlock: 'Déverrouiller',
+    show: 'Afficher le mot de passe',
+    hide: 'Masquer le mot de passe',
+    locked: 'Ce PDF est protégé par un mot de passe. Il n’a pas été ouvert.',
+  },
   bankImport: {
     title: 'Importer des transactions',
     subtitle: 'Importer un CSV depuis votre banque',

@@ -48,7 +48,7 @@ Depois de salvar, você pode tocar em **Adicionar outra** para gravar uma nova d
 2. Você verá três opções:
    - **Tirar foto** — abre a câmera para fotografar o recibo
    - **Escolher da galeria** — selecione uma foto existente
-   - **Enviar PDF** — escolha um arquivo PDF (faturas digitais, recibos escaneados de até 10 MB)
+   - **Enviar PDF** — escolha um arquivo PDF (faturas digitais, recibos escaneados de até 10 MB). Se o PDF estiver bloqueado, o app pede a senha e não a salva.
 3. Se quiser, escreva **Instruções adicionais para a IA** (por exemplo, “Dividir em partes iguais entre duas pessoas”, “Ignorar a gorjeta”)
 4. O app analisa o recibo e extrai os dados
 

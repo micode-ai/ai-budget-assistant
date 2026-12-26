@@ -719,7 +719,7 @@ Apres la sauvegarde, vous pouvez appuyer sur **Ajouter une autre** pour enregist
 2. Vous verrez trois options :
    - **Prendre une photo** — ouvre votre appareil photo pour photographier le recu
    - **Choisir depuis la galerie** — selectionnez une photo existante
-   - **Importer un PDF** — choisissez un fichier PDF (factures numeriques, recus scannes, jusqu'a 10 Mo)
+   - **Importer un PDF** — choisissez un fichier PDF (factures numeriques, recus scannes, jusqu'a 10 Mo). Si le PDF est verrouillé, l’application demande son mot de passe et ne l’enregistre pas.
 3. Optionnellement, entrez des **Instructions supplementaires pour l'IA** (par ex. "Diviser en parts egales entre deux personnes", "Ignorer le pourboire")
 4. L'application analyse le recu et en extrait les donnees
 
@@ -4279,6 +4279,10 @@ Si aucune des banques ci-dessus ne correspond et que le fichier n'a pas une disp
 **Les relevés PDF nécessitent un forfait Pro.** Lire un PDF avec l'IA demande plus de traitement qu'un CSV, c'est donc une fonctionnalité Pro — un compte gratuit y voit un écran de mise à niveau plutôt qu'un message d'échec.
 
 Les banques déjà listées ci-dessus (mBank, PKO BP, Erste, Alior, Revolut, Wise) ne sont pas concernées par tout ceci — elles s'importent exactement comme décrit plus haut sur cette page.
+
+## PDF protégés par mot de passe
+
+Si votre banque ou votre fournisseur verrouille ses fichiers PDF, l’application demande le mot de passe à l’ouverture. Cela fonctionne ici pour les relevés, pour la numérisation de reçus et de factures et pour les fichiers partagés depuis une autre application. Le mot de passe est envoyé à notre serveur uniquement pour ouvrir ce fichier : il n’est ni enregistré ni transmis au service d’IA. Un reçu conservé avec une dépense reste le fichier d’origine verrouillé : le consulter hors de l’application redemande le mot de passe. Les bots de messagerie et le transfert par e-mail ne peuvent pas demander de mot de passe : retirez d’abord la protection ou importez le fichier dans l’application.
 
 ## Virements entre vos propres comptes
 

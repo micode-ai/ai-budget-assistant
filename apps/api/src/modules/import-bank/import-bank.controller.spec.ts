@@ -35,4 +35,14 @@ describe('ImportBankController', () => {
     await expect(controller.aiConsent(req)).resolves.toEqual({ ok: true });
     expect(aiPreview.grantAiConsent).toHaveBeenCalledWith('acc');
   });
+
+  it.each([
+    ['secret', 'secret'],
+    ['', undefined],
+    ['x'.repeat(129), undefined],
+    [['a'], undefined],
+  ])('forwards the PDF password %p as %p', async (sent, forwarded) => {
+    await controller.preview(req, file, { password: sent } as any);
+    expect(service.parsePreview.mock.calls[0][3].password).toBe(forwarded);
+  });
 });
