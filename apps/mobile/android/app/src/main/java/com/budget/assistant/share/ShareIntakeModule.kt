@@ -16,7 +16,7 @@ import java.io.File
 import java.util.concurrent.Executors
 
 /**
- * Receives ACTION_SEND / ACTION_SEND_MULTIPLE (images + PDF) for share-to-capture.
+ * Receives ACTION_SEND / ACTION_SEND_MULTIPLE (images, PDF, statement tables) for share-to-capture.
  *
  * Legacy Old-Arch NativeModule on purpose — no TurboModule spec, no codegen
  * (Windows MAX_PATH constraint, same as InstallReferrerModule).
@@ -103,6 +103,8 @@ class ShareIntakeModule(private val reactContext: ReactApplicationContext) :
         const val MAX_TEXT_CHARS = 4000
         const val MAX_PDF_BYTES = 10L * 1024 * 1024
         const val MAX_IMAGE_BYTES = 25L * 1024 * 1024
+        /** What POST /import/bank/preview accepts. */
+        const val MAX_STATEMENT_BYTES = 5L * 1024 * 1024
 
         private val lock = Any()
         /** Held until JS reads it; several shares before that are merged, never overwritten. */
@@ -204,6 +206,23 @@ class ShareIntakeModule(private val reactContext: ReactApplicationContext) :
             return if (sub.matches(Regex("[a-z0-9]{2,5}"))) sub else "jpg"
         }
 
+        /**
+         * The statement format of a stream, or null. The file name decides first: banks share
+         * statements as application/octet-stream. The MIME type only fills in for a name without
+         * one. application/vnd.ms-excel is not mapped — alone it may be a binary .xls.
+         */
+        private fun statementExtension(name: String, mime: String): String? {
+            val fromName = name.substringAfterLast('.', "").lowercase()
+            if (fromName == "csv" || fromName == "xlsx" || fromName == "ofx" || fromName == "qfx") return fromName
+            return when (mime) {
+                "text/csv", "text/comma-separated-values", "text/x-csv", "application/csv", "application/x-csv" -> "csv"
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" -> "xlsx"
+                "application/ofx", "application/x-ofx" -> "ofx"
+                "application/vnd.intu.qfx" -> "qfx"
+                else -> null
+            }
+        }
+
         private fun copyAll(ctx: Context, uris: List<Uri>, intentType: String?): Held {
             val files = mutableListOf<Map<String, Any>>()
             var dropped = 0
@@ -215,9 +234,14 @@ class ShareIntakeModule(private val reactContext: ReactApplicationContext) :
                     val mime = resolver.getType(uri) ?: intentType ?: ""
                     val name = queryName(ctx, uri) ?: "shared-$i"
                     val isPdf = mime == "application/pdf" || name.endsWith(".pdf", ignoreCase = true)
-                    if (!isPdf && !mime.startsWith("image/")) { dropped++; return@forEachIndexed }
-                    val limit = if (isPdf) MAX_PDF_BYTES else MAX_IMAGE_BYTES
-                    val ext = if (isPdf) "pdf" else imageExtension(mime)
+                    val statement = if (isPdf) null else statementExtension(name, mime)
+                    if (!isPdf && statement == null && !mime.startsWith("image/")) { dropped++; return@forEachIndexed }
+                    val limit = when {
+                        isPdf -> MAX_PDF_BYTES
+                        statement != null -> MAX_STATEMENT_BYTES
+                        else -> MAX_IMAGE_BYTES
+                    }
+                    val ext = if (isPdf) "pdf" else statement ?: imageExtension(mime)
                     val out = File(intakeDir(ctx), "${System.currentTimeMillis()}-$i.$ext")
                     var size = 0L
                     var tooBig = false
@@ -239,7 +263,8 @@ class ShareIntakeModule(private val reactContext: ReactApplicationContext) :
                     files.add(mapOf(
                         "uri" to Uri.fromFile(out).toString(),
                         "mimeType" to (if (isPdf) "application/pdf" else mime),
-                        "name" to name,
+                        // JS tells a statement by its extension, so make sure the name has one.
+                        "name" to if (statement != null && !name.endsWith(".$statement", ignoreCase = true)) "$name.$statement" else name,
                         "size" to size.toDouble(),
                     ))
                 } catch (_: Throwable) {

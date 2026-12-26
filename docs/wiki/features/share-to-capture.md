@@ -4,13 +4,13 @@
 "Share → AI Budget" from any Android app (gallery, Gmail, a bank or store app) turns each shared
 image or PDF into an expense: the app opens straight on the existing receipt confirm card,
 pre-filled by OCR, and the user taps Save. Several files are a queue — one card after another,
-"Receipt 2 of 5". Android only. Spec: `docs/superpowers/specs/2026-09-26-share-to-capture-design.md`.
+"Receipt 2 of 5". Android only. A bank statement shared the same way opens the import preview instead (see below). Spec: `docs/superpowers/specs/2026-09-26-share-to-capture-design.md`.
 
 ## Entry points
 - Native: `apps/mobile/android/app/src/main/java/com/budget/assistant/share/ShareIntakeModule.kt`
   (+ `ShareIntakePackage.kt`, registered by hand in `MainApplication.kt`); `MainActivity` hands
   `onCreate`/`onNewIntent` intents to `ShareIntakeModule.handleIntent`; two `intent-filter`s
-  (`SEND`, `SEND_MULTIPLE` × `image/*`, `application/pdf`) in `AndroidManifest.xml`.
+  (`SEND`, `SEND_MULTIPLE` × `image/*`, `application/pdf` and the statement types) in `AndroidManifest.xml`.
 - JS bridge: `apps/mobile/src/services/shareIntake/` — real on Android, no-op on iOS/web.
 - Queue: pure `src/features/share-intake/shareIntakeQueue.ts`; in-memory
   `src/stores/shareIntakeStore.ts`; navigation rule `shareIntakeGate.ts`; `sharedFileKind.ts`.
@@ -55,10 +55,28 @@ receipt. It covers the share queue, in-app camera / gallery / PDF and the deskto
 opens the create form with it: `manualAttachment.ts` (one in-memory slot, the route carries only
 `attachmentId`), `keepAttachment.ts`, `encodeAttachment.ts`, `components/expenses/create/AttachedReceiptPreview.tsx`.
 The save goes through the ordinary `addExpense`, so the row shows up in the [receipt vault](receipt-vault.md).
+## Bank statements
+
+CSV, XLSX, OFX and QFX are accepted natively (5 MB, `MAX_STATEMENT_BYTES`), including when sent as
+`application/octet-stream`; the extension decides, and the native module appends one from the MIME
+type when the name has none. Such a file never enters the receipt queue: it goes to
+`shareIntakeStore.statement`, `useShareIntake` opens `/settings/import?source=share`, and the hub takes
+the file once and calls `previewStatement`, the same path as the picker and the
+[desktop drop](desktop-file-drop.md). Parsing, suggestions and dedup are the ordinary
+[import](bank-statement-import.md). A single shared PDF gets a **Bank statement** button in the chooser;
+the device does not try to detect one.
+
+- One statement per share. Extra statements, and a statement shared together with images or PDFs, are
+  deleted and counted as skipped, so two screens never compete to open.
+- A viewer is blocked. Nothing is saved before the preview is confirmed.
+- The route carries only `source=share`, never the file URI.
+- The cache copy is not deleted after the hand-off: a mapper, consent or password step sends the file
+  again. The 24 h purge removes it.
+
 ## Receipts, attach or promo leaflet
 
 A share of images or a PDF no longer goes straight to the receipt screen: `useShareIntake` first asks
-**Receipts / Attach to a transaction / Promo leaflet**. A viewer cannot create or change anything, so a
+**Receipts / Attach to a transaction / Promo leaflet** (plus **Bank statement** for a single PDF). A viewer cannot create or change anything, so a
 viewer reaches the chooser with only **Promo leaflet** (reading a leaflet is allowed for viewers). Choosing
 Receipts continues exactly as above. Choosing Promo leaflet hands the files to `/leaflets` through
 `shareIntakeStore.takeFiles`, which empties the store; the leaflet flow then owns the cache copies and
@@ -130,6 +148,9 @@ reads the file, so the user finds the row by search. All files of one share go t
   expenses stay). `purgeStale(24h)` on launch removes leftover copies.
 
 ## Known gaps
+- Statement sharing has no device verification: which MIME types the bank apps really send is unknown.
+- The `application/octet-stream` filter lists the app in the share sheet for unrelated binary files,
+  which are then reported as skipped. Removing that line loses the banks that send statements so.
 - Attach: no Telegram path, no ranking by the invoice's amount or date, no offline queue, no device check yet.
 - A draft resumed on web does not get the file back; it says the file is gone.
 - Income receipt and group expense scans have no "Enter manually" hand-off.
@@ -142,6 +163,7 @@ reads the file, so the user finds the row by search. All files of one share go t
   `docs/superpowers/plans/2026-09-26-share-to-capture.md`, Task 8).
 
 ## History
+[ABA-1054](https://github.com/micode-ai/ai-budget-assistant/issues/1097) — share a statement file into import.
 [ABA-1048](https://github.com/micode-ai/ai-budget-assistant/issues/1091) — attach a shared file to an existing expense or income (idea `attach-shared-file-to-existing-transaction`).
 [ABA-1046](https://github.com/micode-ai/ai-budget-assistant/issues/1089) — a failed scan keeps its file into the manual form.
 [ABA-719](https://github.com/micode-ai/ai-budget-assistant/issues/756) — shared text → prefilled create form.

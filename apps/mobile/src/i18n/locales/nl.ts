@@ -815,7 +815,7 @@ export default {
     discardTitle: "Hier stoppen?",
     discardBody: "Nog niet toegevoegde bestanden: {{count}}. Weggooien?",
     droppedTitle: "Sommige bestanden zijn overgeslagen",
-    droppedBody: "Niet toegevoegde bestanden: {{count}}. Alleen afbeeldingen en pdf’s, maximaal 10 tegelijk (pdf tot 10 MB).",
+    droppedBody: "Niet toegevoegde bestanden: {{count}}. Alleen afbeeldingen, pdf’s en afschriften (CSV, XLSX, OFX), maximaal 10 tegelijk en één afschrift per keer (pdf tot 10 MB, afschrift tot 5 MB).",
     textNotSpendTitle: "Dit lijkt geen betaling",
     textNotSpendBody: "De gedeelde tekst bevat geen betaalgegevens en is daarom geen uitgave geworden. Je kunt hem nog steeds handmatig invoeren.",
     limitStoppedTitle: "AI-limiet bereikt",
@@ -825,6 +825,7 @@ export default {
     // Gazetka match: chooser shown when images/PDFs are shared into the app
     chooseTitle: "Wat heb je gedeeld?",
     chooseReceipts: "Bonnetjes",
+    chooseStatement: "Bankafschrift",
     chooseLeaflet: "Folder",
     chooseAttach: "Aan een transactie koppelen",
   },

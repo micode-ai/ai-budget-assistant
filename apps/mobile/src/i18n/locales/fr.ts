@@ -815,7 +815,7 @@ export default {
     discardTitle: "Arrêter ici ?",
     discardBody: "Fichiers partagés pas encore ajoutés : {{count}}. Les abandonner ?",
     droppedTitle: "Certains fichiers ont été ignorés",
-    droppedBody: "Fichiers non ajoutés : {{count}}. Images et PDF uniquement, 10 maximum à la fois (PDF jusqu’à 10 Mo).",
+    droppedBody: "Fichiers non ajoutés : {{count}}. Images, PDF et relevés (CSV, XLSX, OFX) uniquement, 10 maximum à la fois et un seul relevé (PDF jusqu’à 10 Mo, relevé jusqu’à 5 Mo).",
     textNotSpendTitle: "Cela ne ressemble pas à un paiement",
     textNotSpendBody: "Le texte partagé ne contient aucun terme de paiement, il n’a donc pas été converti en dépense. Vous pouvez toujours la saisir manuellement.",
     limitStoppedTitle: "Limite d’IA atteinte",
@@ -825,6 +825,7 @@ export default {
     // Gazetka match: chooser shown when images/PDFs are shared into the app
     chooseTitle: "Qu'avez-vous partagé ?",
     chooseReceipts: "Tickets de caisse",
+    chooseStatement: "Relevé bancaire",
     chooseLeaflet: "Prospectus promo",
     chooseAttach: "Joindre à une transaction",
   },

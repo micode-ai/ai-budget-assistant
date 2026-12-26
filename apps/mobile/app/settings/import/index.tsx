@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, Platform } f
 import { showAlert } from '@/utils/alert';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import * as DocumentPicker from 'expo-document-picker';
 import { useTranslation } from 'react-i18next';
 import type { CsvImportMapping, ImportBatchDto } from '@budget/shared-types';
@@ -13,6 +13,10 @@ import { useImportStore } from '@/stores/importStore';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useIncomeStore } from '@/stores/incomeStore';
 import { previewStatement } from '@/features/import/previewStatement';
+import { STATEMENT_MAX_BYTES } from '@/features/fileDrop/fileDropRouting';
+import { sharedFileKind } from '@/features/share-intake/sharedFileKind';
+import { useShareIntakeStore } from '@/stores/shareIntakeStore';
+import { useAccountStore } from '@/stores/accountStore';
 import { MIGRATION_ENTRIES, importEntriesFor, importSourceLabel } from '@/features/import/importEntries';
 
 // Only banks whose parser has been validated against a real export are shown.
@@ -36,6 +40,11 @@ export default function ImportHubScreen() {
   // reasonable reading was that the tap had done nothing.
   const [previewing, setPreviewing] = useState(false);
   const reset = useImportStore((s) => s.reset);
+  const { source } = useLocalSearchParams<{ source?: string }>();
+  // A statement shared from another app. Taken once; the route never carries the file URI.
+  const [shared] = useState(() =>
+    source === 'share' ? useShareIntakeStore.getState().takeStatement() : null,
+  );
 
   const loadMappings = useCallback(async () => {
     try {
@@ -66,6 +75,30 @@ export default function ImportHubScreen() {
     loadMappings();
     loadBatches();
   }, [loadMappings, loadBatches, reset]);
+
+  // Declared after the mount effect above, whose `reset()` would otherwise wipe this file.
+  useEffect(() => {
+    if (!shared) return;
+    if (shared.size > STATEMENT_MAX_BYTES) {
+      showAlert(t('common.error'), t('fileDrop.statementTooLarge'));
+      return;
+    }
+    const accountId = useAccountStore.getState().currentAccountId;
+    const isPdf = sharedFileKind(shared.mimeType, shared.name) === 'pdf';
+    let left = false;
+    // A share is not the first-run import, whatever an abandoned one left behind.
+    useImportStore.getState().setOrigin(null);
+    setPreviewing(true);
+    void previewStatement(
+      { uri: shared.uri, name: shared.name, type: isPdf ? 'application/pdf' : 'text/csv' },
+      { isStale: () => left || useAccountStore.getState().currentAccountId !== accountId },
+    ).finally(() => setPreviewing(false));
+    return () => {
+      left = true;
+    };
+    // Once per shared file: a language change must not send it again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shared]);
 
   const pickAndPreview = async (bankId?: string, mappingId?: string) => {
     if (bankId === 'wise') {

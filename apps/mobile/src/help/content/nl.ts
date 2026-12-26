@@ -4292,6 +4292,8 @@ Er worden in de loop van de tijd meer banken toegevoegd. Als die van jou er nog 
 
 De app slaat rijen over die al in je account bestaan door te matchen op datum, bedrag en valuta — hetzelfde bestand twee keer importeren maakt geen duplicaten aan. Gematchte rijen zijn standaard uitgevinkt; vink er één opnieuw aan als het werkelijk een aparte transactie is.
 
+**Rechtstreeks uit je bankapp (Android):** exporteer het afschrift, tik op **Delen** en kies **AI Budget** — het voorbeeld opent meteen, zonder het bestand eerst op te slaan. CSV-, XLSX- en OFX-bestanden tot 5 MB, één afschrift per keer. Kies na het delen van een pdf **Bankafschrift**. Er wordt niets geïmporteerd voordat je het voorbeeld bevestigt.
+
 ## Naar welk account een transactie gaat
 
 Heb je meerdere accounts, dan stelt het voorbeeld per regel voor waar die hoort: een winkel waarvan je de laatste aankopen in **Huis** vastlegde, wordt voor **Huis** voorgesteld, met de categorie die je daar gebruikt. Een winkel die je in meerdere accounts gebruikt, of een nieuwe, blijft in het huidige account.

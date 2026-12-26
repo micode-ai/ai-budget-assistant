@@ -28,6 +28,8 @@
 
 Aplikacja pomija wiersze, które już istnieją w koncie, dopasowując po dacie, kwocie i walucie.
 
+**Prosto z aplikacji banku (Android):** wyeksportuj wyciąg, kliknij **Udostępnij** i wybierz **AI Budget** — podgląd otworzy się od razu, bez zapisywania pliku. Pliki CSV, XLSX i OFX do 5 MB, jeden wyciąg naraz. Po udostępnieniu PDF wybierz **Wyciąg bankowy**. Nic nie zostanie zaimportowane, dopóki nie zatwierdzisz podglądu.
+
 ## Na które konto trafi wpis
 
 Jeśli prowadzisz kilka kont, podgląd podpowiada, gdzie należy każdy wiersz: sklep, którego ostatnie zakupy zapisywałeś(-aś) na koncie **Dom**, zostanie zaproponowany dla **Domu**, z kategorią, której tam używasz. Sklep używany na kilku kontach albo nowy zostaje na bieżącym koncie.

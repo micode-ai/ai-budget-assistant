@@ -28,6 +28,8 @@
 
 L'application ignore les lignes déjà présentes dans le compte, en correspondant par date, montant et devise.
 
+**Directement depuis l’application de votre banque (Android) :** exportez le relevé, touchez **Partager** et choisissez **AI Budget** — l’aperçu s’ouvre aussitôt, sans enregistrer le fichier au préalable. Fichiers CSV, XLSX et OFX jusqu’à 5 Mo, un relevé à la fois. Après avoir partagé un PDF, choisissez **Relevé bancaire**. Rien n’est importé tant que vous n’avez pas confirmé l’aperçu.
+
 ## Dans quel compte va chaque transaction
 
 Si vous tenez plusieurs comptes, l'aperçu suggère celui de chaque ligne : un commerce dont vous avez saisi les derniers achats dans **Maison** est proposé pour **Maison**, avec la catégorie que vous y utilisez. Un commerce utilisé dans plusieurs comptes, ou un nouveau, reste dans le compte actuel.

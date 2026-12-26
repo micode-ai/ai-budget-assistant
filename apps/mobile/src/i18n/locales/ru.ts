@@ -823,7 +823,7 @@ export default {
     discardTitle: "Остановиться?",
     discardBody: "Ещё не добавлено файлов: {{count}}. Отменить их?",
     droppedTitle: "Часть файлов пропущена",
-    droppedBody: "Не добавлено файлов: {{count}}. Только фото и PDF, не больше 10 за раз (PDF до 10 МБ).",
+    droppedBody: "Не добавлено файлов: {{count}}. Только фото, PDF и выписки (CSV, XLSX, OFX), не больше 10 за раз и одна выписка за раз (PDF до 10 МБ, выписка до 5 МБ).",
     textNotSpendTitle: "Это не похоже на платёж",
     textNotSpendBody: "В общем тексте нет признаков платежа, поэтому расход не создан. Можно ввести его вручную.",
     limitStoppedTitle: "Лимит AI исчерпан",
@@ -833,6 +833,7 @@ export default {
     // Gazetka match: chooser shown when images/PDFs are shared into the app
     chooseTitle: "Что вы отправили?",
     chooseReceipts: "Чеки",
+    chooseStatement: "Выписка из банка",
     chooseLeaflet: "Рекламная газетка",
     chooseAttach: "Прикрепить к операции",
   },

@@ -16,6 +16,8 @@ import { useCategoryStore } from '@/stores/categoryStore';
 import { sha256SimpleHex } from '@/services/notificationCapture/dedup';
 import { classifySharedText, buildSharedTextPrefill, SHARE_TEXT_PACKAGE } from '@/features/share-intake/sharedTextCapture';
 import { decideShareNavigation, shouldAnnounceDropped } from '@/features/share-intake/shareIntakeGate';
+import { sharedFileKind } from '@/features/share-intake/sharedFileKind';
+import { current, remaining } from '@/features/share-intake/shareIntakeQueue';
 
 const STALE_MS = 24 * 60 * 60 * 1000;
 
@@ -92,7 +94,8 @@ export async function openSharedText(text: string): Promise<void> {
 }
 
 /**
- * Shared files: Receipts (editors only — the existing receipt queue), Attach to a transaction
+ * Shared files: Receipts (editors only — the existing receipt queue), Bank statement (editors only,
+ * offered for a single PDF — a table export never reaches this chooser), Attach to a transaction
  * (editors only) or Promo leaflet (anyone, the Gazetka match screen). Not cancelable by a tap
  * outside, so every exit is a button and each one settles the queued cache copies:
  * - Attach: the files move to the store's attach hand-off, taken by `/attach` like the leaflet one.
@@ -128,6 +131,19 @@ export function showShareChooser(canEdit: boolean, done: () => void): void {
         router.push({ pathname: '/expense/receipt', params: { source: 'share' } });
       },
     });
+    const queue = store().queue;
+    const head = current(queue);
+    if (head && remaining(queue).length === 1 && sharedFileKind(head.mimeType, head.name) === 'pdf') {
+      buttons.push({
+        text: i18n.t('shareIntake.chooseStatement'),
+        onPress: () => {
+          done();
+          // The root hook opens the import hub once `statementPending` is set.
+          store().handOffToStatement();
+          store().consumeNavigation();
+        },
+      });
+    }
     buttons.push({
       text: i18n.t('shareIntake.chooseAttach'),
       onPress: () => {
@@ -163,6 +179,7 @@ export function useShareIntake(coldStartGateReady: boolean): void {
   const screenOpen = useShareIntakeStore((s) => s.screenOpen);
   const lastDropped = useShareIntakeStore((s) => s.lastDropped);
   const hasTexts = useShareIntakeStore((s) => s.texts.length > 0);
+  const statementPending = useShareIntakeStore((s) => s.statementPending);
   const firstRunSeen = useFirstRunStore((s) => s.seen);
   const canEdit = useAccountStore((s) => s.canEdit());
 
@@ -210,6 +227,22 @@ export function useShareIntake(coldStartGateReady: boolean): void {
       showAlert(i18n.t('shareIntake.viewerBlockedTitle'), i18n.t('shareIntake.viewerBlockedBody'));
     }
   }, [hasTexts, coldStartGateReady, firstRunSeen, canEdit]);
+
+  // Shared statement: the import hub takes it and runs the preview. Waits for an unanswered file
+  // chooser and for the receipt screen, so it never covers either.
+  useEffect(() => {
+    if (!statementPending || pendingNavigation) return;
+    const decision = decideShareNavigation({
+      kind: 'statement', pendingNavigation: true, screenOpen, coldStartGateReady, firstRunSeen, canEdit,
+    });
+    if (decision === 'navigate') {
+      useShareIntakeStore.getState().consumeStatementNavigation();
+      router.push({ pathname: '/settings/import', params: { source: 'share' } });
+    } else if (decision === 'block_viewer') {
+      useShareIntakeStore.getState().discardStatement();
+      showAlert(i18n.t('shareIntake.viewerBlockedTitle'), i18n.t('shareIntake.viewerBlockedBody'));
+    }
+  }, [statementPending, pendingNavigation, screenOpen, coldStartGateReady, firstRunSeen, canEdit]);
 
   // A share where every file was dropped opens no screen — report it here.
   useEffect(() => {

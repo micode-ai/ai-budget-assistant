@@ -818,7 +818,7 @@ export default {
     discardTitle: "Stop here?",
     discardBody: "Shared files not added yet: {{count}}. Discard them?",
     droppedTitle: "Some files were skipped",
-    droppedBody: "Files not added: {{count}}. Only images and PDFs, up to 10 at a time (PDF up to 10 MB).",
+    droppedBody: "Files not added: {{count}}. Only images, PDFs and statements (CSV, XLSX, OFX), up to 10 at a time, one statement per share (PDF up to 10 MB, statement up to 5 MB).",
     textNotSpendTitle: "This doesn't look like a payment",
     textNotSpendBody: "The shared text has no payment wording, so it wasn't turned into an expense. You can still enter it manually.",
     limitStoppedTitle: "AI limit reached",
@@ -828,6 +828,7 @@ export default {
     // Gazetka match: chooser shown when images/PDFs are shared into the app
     chooseTitle: "What did you share?",
     chooseReceipts: "Receipts",
+    chooseStatement: "Bank statement",
     chooseLeaflet: "Promo leaflet",
     chooseAttach: "Attach to a transaction",
   },

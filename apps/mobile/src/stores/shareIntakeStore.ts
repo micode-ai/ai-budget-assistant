@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 import {
-  EMPTY_QUEUE, enqueue, advance, remaining, type ShareQueue, type SharedFile,
+  EMPTY_QUEUE, enqueue, advance, current, remaining, type ShareQueue, type SharedFile,
 } from '@/features/share-intake/shareIntakeQueue';
+import { isStatementFile, sharedFileKind } from '@/features/share-intake/sharedFileKind';
 import { deleteSharedFile } from '@/services/shareIntake';
 
 interface ShareIntakeState {
@@ -21,6 +22,19 @@ interface ShareIntakeState {
   leafletFiles: SharedFile[];
   /** The same hand-off for the "attach to a transaction" screen. */
   attachFiles: SharedFile[];
+  /**
+   * A bank statement waiting for the import hub to take it. Never part of `queue`: the receipt,
+   * attach and leaflet flows cannot read a table.
+   */
+  statement: SharedFile | null;
+  /** Set when a statement arrives; the root hook consumes it by opening the import hub. */
+  statementPending: boolean;
+  /** Moves a queue holding exactly one PDF to `statement`. */
+  handOffToStatement: () => boolean;
+  consumeStatementNavigation: () => void;
+  /** Returns and clears `statement` — the import flow now owns that cache copy. */
+  takeStatement: () => SharedFile | null;
+  discardStatement: () => void;
   add: (files: SharedFile[], nativeDropped: number) => void;
   addTexts: (texts: string[]) => void;
   /** Returns and clears the waiting texts. */
@@ -59,19 +73,49 @@ export const useShareIntakeStore = create<ShareIntakeState>((set, get) => ({
   screenOpen: false,
   leafletFiles: [],
   attachFiles: [],
+  statement: null,
+  statementPending: false,
+  handOffToStatement: () => {
+    const left = remaining(get().queue);
+    if (left.length !== 1 || sharedFileKind(left[0].mimeType, left[0].name) !== 'pdf') return false;
+    get().discardStatement();
+    set({ queue: EMPTY_QUEUE, statement: left[0], statementPending: true });
+    return true;
+  },
+  consumeStatementNavigation: () => set({ statementPending: false }),
+  takeStatement: () => {
+    const file = get().statement;
+    set({ statement: null, statementPending: false });
+    return file;
+  },
+  discardStatement: () => {
+    const file = get().takeStatement();
+    if (file) void deleteSharedFile(file.uri);
+  },
   addTexts: (texts) => { if (texts.length) set((s) => ({ texts: [...s.texts, ...texts] })); },
   takeTexts: () => {
     const t = get().texts;
     set({ texts: [] });
     return t;
   },
-  add: (files, nativeDropped) => {
+  add: (incoming, nativeDropped) => {
+    // One statement per share, and only on its own: mixed with other files there would be two
+    // screens competing to open.
+    const statements = incoming.filter(isStatementFile);
+    const files = incoming.filter((f) => !isStatementFile(f));
+    const alone = files.length === 0 && !current(get().queue);
+    const [statement, ...skipped] = alone ? statements : [undefined, ...statements];
+    skipped.forEach((f) => f && void deleteSharedFile(f.uri));
+    if (statement) {
+      get().discardStatement();
+      set({ statement, statementPending: true });
+    }
     const before = get().queue;
     const { queue, dropped } = enqueue(before, files);
     const accepted = queue !== before;
     set((s) => ({
       queue,
-      lastDropped: s.lastDropped + nativeDropped + dropped.length,
+      lastDropped: s.lastDropped + nativeDropped + dropped.length + skipped.length,
       pendingNavigation: s.pendingNavigation || accepted,
     }));
   },
@@ -112,6 +156,7 @@ export const useShareIntakeStore = create<ShareIntakeState>((set, get) => ({
     // A hand-off the leaflet screen never took (signed out first) would otherwise sit in the
     // cache until the 24 h purge — leaflet images are never kept past processing.
     [...get().leafletFiles, ...get().attachFiles].forEach((f) => void deleteSharedFile(f.uri));
+    get().discardStatement();
     set({ queue: EMPTY_QUEUE, lastDropped: 0, texts: [], pendingNavigation: false, screenOpen: false, leafletFiles: [], attachFiles: [] });
   },
 }));

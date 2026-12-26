@@ -28,6 +28,8 @@
 
 Die App überspringt Zeilen, die bereits im Konto vorhanden sind, durch Abgleich von Datum, Betrag und Währung.
 
+**Direkt aus deiner Banking-App (Android):** Exportiere den Auszug, tippe auf **Teilen** und wähle **AI Budget** — die Vorschau öffnet sich sofort, ohne die Datei vorher zu speichern. CSV-, XLSX- und OFX-Dateien bis 5 MB, ein Auszug auf einmal. Wähle nach dem Teilen einer PDF **Kontoauszug**. Nichts wird importiert, bevor du die Vorschau bestätigst.
+
 ## In welches Konto eine Buchung kommt
 
 Wenn du mehrere Konten führst, schlägt die Vorschau für jede Zeile das passende vor: Ein Geschäft, dessen letzte Einkäufe du in **Haus** erfasst hast, wird für **Haus** vorgeschlagen, mit der dort üblichen Kategorie. Ein Geschäft, das du in mehreren Konten nutzt, oder ein neues bleibt im aktuellen Konto.

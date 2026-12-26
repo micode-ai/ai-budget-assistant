@@ -50,3 +50,16 @@ describe('showShareChooser', () => {
     expect(buttons).toHaveLength(canEdit ? 4 : 2);
   });
 });
+
+describe('showShareChooser — a single PDF', () => {
+  it('offers Bank statement to an editor and hands the file to the import', () => {
+    (showInAppDialog as jest.Mock).mockClear();
+    useShareIntakeStore.getState().add([{ uri: 'file:///c/s.pdf', mimeType: 'application/pdf', name: 's.pdf', size: 1 }], 0);
+    showShareChooser(true, () => {});
+    const buttons = (showInAppDialog as jest.Mock).mock.calls[0][1] as { onPress: () => void }[];
+    expect(buttons).toHaveLength(5);
+    buttons[2].onPress();
+    expect(useShareIntakeStore.getState().statement?.name).toBe('s.pdf');
+    expect(useShareIntakeStore.getState().pendingNavigation).toBe(false);
+  });
+});

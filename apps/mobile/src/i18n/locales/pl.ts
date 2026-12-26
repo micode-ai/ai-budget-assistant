@@ -823,7 +823,7 @@ export default {
     discardTitle: "Zakończyć?",
     discardBody: "Nie dodano jeszcze udostępnionych plików: {{count}}. Odrzucić je?",
     droppedTitle: "Część plików pominięto",
-    droppedBody: "Nie dodano plików: {{count}}. Tylko zdjęcia i PDF, maks. 10 naraz (PDF do 10 MB).",
+    droppedBody: "Nie dodano plików: {{count}}. Tylko zdjęcia, PDF i wyciągi (CSV, XLSX, OFX), maks. 10 naraz i jeden wyciąg naraz (PDF do 10 MB, wyciąg do 5 MB).",
     textNotSpendTitle: "To nie wygląda na płatność",
     textNotSpendBody: "Udostępniony tekst nie zawiera informacji o płatności, więc nie zamieniono go w wydatek. Możesz nadal wpisać go ręcznie.",
     limitStoppedTitle: "Limit AI wyczerpany",
@@ -833,6 +833,7 @@ export default {
     // Gazetka match: chooser shown when images/PDFs are shared into the app
     chooseTitle: "Co udostępniasz?",
     chooseReceipts: "Paragony",
+    chooseStatement: "Wyciąg bankowy",
     chooseLeaflet: "Gazetka promocyjna",
     chooseAttach: "Dołącz do transakcji",
   },

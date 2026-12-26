@@ -28,6 +28,8 @@
 
 La app omite filas que ya existen en la cuenta, comparando por fecha, importe y divisa.
 
+**Directamente desde la app de tu banco (Android):** exporta el extracto, toca **Compartir** y elige **AI Budget**: la vista previa se abre enseguida, sin guardar antes el archivo. Archivos CSV, XLSX y OFX de hasta 5 MB, un extracto cada vez. Si compartes un PDF, elige **Extracto bancario**. No se importa nada hasta que confirmes la vista previa.
+
 ## A qué cuenta va cada registro
 
 Si llevas varias cuentas, la vista previa sugiere a cuál pertenece cada fila: un comercio cuyas últimas compras registraste en **Casa** se sugiere para **Casa**, con la categoría que usas allí. Un comercio que usas en varias cuentas, o uno nuevo, se queda en la cuenta actual.

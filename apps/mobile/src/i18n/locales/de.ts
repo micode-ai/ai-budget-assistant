@@ -815,7 +815,7 @@ export default {
     discardTitle: "Hier aufhören?",
     discardBody: "Noch nicht hinzugefügte Dateien: {{count}}. Verwerfen?",
     droppedTitle: "Einige Dateien wurden übersprungen",
-    droppedBody: "Nicht hinzugefügte Dateien: {{count}}. Nur Bilder und PDFs, höchstens 10 auf einmal (PDF bis 10 MB).",
+    droppedBody: "Nicht hinzugefügte Dateien: {{count}}. Nur Bilder, PDFs und Kontoauszüge (CSV, XLSX, OFX), höchstens 10 auf einmal und ein Auszug auf einmal (PDF bis 10 MB, Auszug bis 5 MB).",
     textNotSpendTitle: "Das sieht nicht nach einer Zahlung aus",
     textNotSpendBody: "Der geteilte Text enthält keine Zahlungsangaben und wurde nicht zur Ausgabe. Du kannst sie manuell eingeben.",
     limitStoppedTitle: "KI-Limit erreicht",
@@ -825,6 +825,7 @@ export default {
     // Gazetka match: chooser shown when images/PDFs are shared into the app
     chooseTitle: "Was hast du geteilt?",
     chooseReceipts: "Kassenbons",
+    chooseStatement: "Kontoauszug",
     chooseLeaflet: "Prospekt",
     chooseAttach: "An eine Buchung anhängen",
   },

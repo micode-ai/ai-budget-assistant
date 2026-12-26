@@ -815,7 +815,7 @@ export default {
     discardTitle: "¿Parar aquí?",
     discardBody: "Archivos compartidos sin añadir: {{count}}. ¿Descartarlos?",
     droppedTitle: "Se omitieron algunos archivos",
-    droppedBody: "Archivos no añadidos: {{count}}. Solo imágenes y PDF, hasta 10 a la vez (PDF hasta 10 MB).",
+    droppedBody: "Archivos no añadidos: {{count}}. Solo imágenes, PDF y extractos (CSV, XLSX, OFX), hasta 10 a la vez y un extracto por vez (PDF hasta 10 MB, extracto hasta 5 MB).",
     textNotSpendTitle: "Esto no parece un pago",
     textNotSpendBody: "El texto compartido no contiene datos de pago, así que no se convirtió en gasto. Aún puedes introducirlo manualmente.",
     limitStoppedTitle: "Límite de IA alcanzado",
@@ -825,6 +825,7 @@ export default {
     // Gazetka match: chooser shown when images/PDFs are shared into the app
     chooseTitle: "¿Qué has compartido?",
     chooseReceipts: "Recibos",
+    chooseStatement: "Extracto bancario",
     chooseLeaflet: "Folleto de ofertas",
     chooseAttach: "Adjuntar a un movimiento",
   },

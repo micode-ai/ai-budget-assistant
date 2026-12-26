@@ -621,6 +621,7 @@ Newest last within each section.
 - 2026-12-26 · [ABA-1051](https://github.com/micode-ai/ai-budget-assistant/issues/1094) — early payoff of an instalment plan: several payments may share one expense (spend comes from expense rows), undo is per payoff group, a linked expense is never removed. Page: features/installment-plans.
 - 2026-12-26 · [ABA-1052](https://github.com/micode-ai/ai-budget-assistant/issues/1095) — every push is now also a history entry; a sender that retries on a false `sendToUser` needs a dedup key, and a cron filtering on `pushToken` hides its alert from web users. Pages: features/notification-history (new).
 - 2026-12-26 · [ABA-1053](https://github.com/micode-ai/ai-budget-assistant/issues/1096) — locked PDFs ask for a password on import and receipt scan; pdf.js cannot load its worker under Jest, so real-file checks run in a child process. Page: password-protected-pdf.
+- 2026-12-26 · [ABA-1054](https://github.com/micode-ai/ai-budget-assistant/issues/1097) — a shared statement file opens the import preview; it bypasses the receipt queue, and banks may send it as `application/octet-stream` — `features/share-to-capture.md`.
 
 ## Queries
 

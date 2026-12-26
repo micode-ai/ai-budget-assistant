@@ -4312,6 +4312,8 @@ Vão sendo adicionados mais bancos ao longo do tempo. Se o seu ainda não estive
 
 A aplicação ignora as linhas que já existem na sua conta, comparando data, valor e moeda — importar o mesmo ficheiro duas vezes não cria duplicados. As linhas coincidentes ficam desmarcadas por predefinição; volte a marcar uma se for mesmo uma transação diferente.
 
+**Diretamente da aplicação do banco (Android):** exporte o extrato, toque em **Partilhar** e escolha **AI Budget** — a pré-visualização abre de imediato, sem guardar o ficheiro antes. Ficheiros CSV, XLSX e OFX até 5 MB, um extrato de cada vez. Ao partilhar um PDF, escolha **Extrato bancário**. Nada é importado até confirmar a pré-visualização.
+
 ## Para que conta vai cada registo
 
 Se tiver várias contas, a pré-visualização sugere a que pertence cada linha: uma loja cujas últimas compras registou em **Casa** é sugerida para **Casa**, com a categoria que lá usa. Uma loja usada em várias contas, ou uma nova, fica na conta atual.

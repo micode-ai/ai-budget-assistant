@@ -10,12 +10,13 @@ export type ShareGateDecision = 'wait' | 'navigate' | 'choose' | 'block_viewer' 
  *
  * `kind` separates the two share shapes. Shared FILES end in `'choose'` — the
  * Receipts / Promo leaflet chooser — for a viewer too: a viewer may read a
- * leaflet, and the chooser simply hides Receipts for them. Shared TEXT keeps its
+ * leaflet, and the chooser simply hides Receipts for them. Shared TEXT and a shared
+ * STATEMENT keep the
  * old rule, where the viewer check comes last so a viewer is told only once the
  * app is actually ready to show it.
  */
 export function decideShareNavigation(i: {
-  kind: 'files' | 'text';
+  kind: 'files' | 'text' | 'statement';
   pendingNavigation: boolean;
   screenOpen: boolean;
   coldStartGateReady: boolean;
