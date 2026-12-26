@@ -1913,6 +1913,17 @@ El propietario de la cuenta tampoco puede verlo. Solo tú puedes editar, elimina
 - **Editor** — puede agregar y editar gastos, ingresos y presupuestos
 - **Observador** — solo puede ver datos (acceso de solo lectura)
 
+## Archivar una cuenta
+
+Para una cuenta que ya no usas pero quieres conservar: un negocio que cerraste o un hogar que dejaste de compartir. Solo puede hacerlo el Propietario y se puede deshacer en cualquier momento. Los viajes tienen su propio archivado y la cuenta predeterminada no se puede archivar.
+
+1. Abre **Ajustes → Cuentas** y toca la cuenta
+2. Toca **Archivar cuenta** y confirma
+
+Una cuenta archivada desaparece del selector de cuentas, los bots y las importaciones, y queda en solo lectura. Se detienen los recordatorios y los cargos de suscripciones. Su historial y el saldo que quede en la cartera siguen contando en **Todas las cuentas** y en el **Patrimonio neto**, marcada como archivada. No cuenta para el límite de cuentas de tu plan. Los demás miembros reciben una notificación push y un correo.
+
+Para consultarla, búscala en **Cuentas archivadas** y toca **Abrir**. **Desarchivar** la recupera; las renovaciones de suscripciones de ese periodo no se cargan.
+
 ## Eliminar una cuenta
 
 1. Abre los Ajustes de la cuenta

@@ -137,9 +137,9 @@ export class InboundMailAddressService {
   async resolveActive(token: string): Promise<ActiveAddress | null> {
     const row = await this.prisma.inboundMailAddress.findUnique({
       where: { token },
-      include: { targetAccount: { select: { encryptionTier: true } } },
+      include: { targetAccount: { select: { encryptionTier: true, archivedAt: true } } },
     });
-    if (!row || row.disabledAt) return null;
+    if (!row || row.disabledAt || row.targetAccount?.archivedAt) return null;
     const tier = row.targetAccount?.encryptionTier ?? 0;
     if (tier >= 2) return null;
 
@@ -172,12 +172,13 @@ export class InboundMailAddressService {
   private async assertTargetAllowed(accountId: string, userId: string): Promise<void> {
     const membership = await this.prisma.accountMember.findUnique({
       where: { accountId_userId: { accountId, userId } },
-      select: { role: true, account: { select: { encryptionTier: true } } },
+      select: { role: true, account: { select: { encryptionTier: true, archivedAt: true } } },
     });
     if (!membership) throw new NotFoundException('Account not found');
     if (membership.role !== 'owner' && membership.role !== 'editor') {
       throw new ForbiddenException('Viewers cannot receive e-mail receipts into this account');
     }
+    if (membership.account?.archivedAt) throw new ForbiddenException('This account is archived');
     if ((membership.account?.encryptionTier ?? 0) >= 2) throw new BadRequestException(E2EE_UNSUPPORTED);
   }
 

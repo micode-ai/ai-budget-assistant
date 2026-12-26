@@ -9,6 +9,8 @@ export interface Account {
   ownerId: string;
   icon?: string;
   isActive: boolean;
+  /** Set on an archived account: read-only and out of every picker until unarchived. */
+  archivedAt?: string | null;
   tripStartDate?: string;
   tripEndDate?: string;
   tripStatus?: TripStatus;

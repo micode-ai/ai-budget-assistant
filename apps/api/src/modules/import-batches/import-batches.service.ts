@@ -1,3 +1,4 @@
+import { LIVE_ACCOUNT } from '../../common/utils/account-state';
 import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import type { ImportBatchListResponse, RollbackImportBatchResponse } from '@budget/shared-types';
@@ -52,7 +53,7 @@ export class ImportBatchesService {
         userId,
         status: 'committed',
         importedAt: { gte: new Date(Date.now() - ROLLBACK_WINDOW_MS) },
-        account: { deletedAt: null, members: { some: { userId, role: { not: 'viewer' } } } },
+        account: { ...LIVE_ACCOUNT, members: { some: { userId, role: { not: 'viewer' } } } },
       },
       select: { id: true, accountId: true, groupId: true, account: { select: { name: true } } },
     });

@@ -1,3 +1,4 @@
+import { LIVE_ACCOUNT } from '../../common/utils/account-state';
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { PrismaService } from '../../database/prisma.service';
@@ -25,7 +26,7 @@ export class PolicyRenewalCron {
     const pages = paginateById(
       (cursor) =>
         this.prisma.userSubscription.findMany({
-          where: { isActive: true, policyType: { not: null }, account: { deletedAt: null } },
+          where: { isActive: true, policyType: { not: null }, account: LIVE_ACCOUNT },
           include: { account: { include: { members: { select: { userId: true } } } } },
           take: BATCH_SIZE,
           orderBy: { id: 'asc' },

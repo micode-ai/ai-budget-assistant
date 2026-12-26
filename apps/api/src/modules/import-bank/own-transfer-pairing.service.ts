@@ -1,3 +1,4 @@
+import { LIVE_ACCOUNT } from '../../common/utils/account-state';
 import { Injectable } from '@nestjs/common';
 import { randomUUID } from 'crypto';
 import { PrismaService } from '../../database/prisma.service';
@@ -34,7 +35,7 @@ export class OwnTransferPairingService {
   /** Non-viewer memberships in accounts OTHER than `accountId`, with names. */
   private async otherAccounts(accountId: string, userId: string) {
     const memberships = await this.prisma.accountMember.findMany({
-      where: { userId, role: { not: 'viewer' }, accountId: { not: accountId } },
+      where: { userId, role: { not: 'viewer' }, accountId: { not: accountId }, account: LIVE_ACCOUNT },
       select: { accountId: true, account: { select: { name: true } } },
     });
     return new Map(memberships.map((m) => [m.accountId, m.account.name]));

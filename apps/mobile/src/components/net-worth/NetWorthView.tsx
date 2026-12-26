@@ -162,7 +162,7 @@ export function NetWorthView() {
             <View key={a.id} style={styles.accountRow}>
               <View style={styles.accountText}>
                 <Text style={styles.accountName} numberOfLines={1}>
-                  {a.name}
+                  {a.archived ? t('accounts.archivedName', { name: a.name }) : a.name}
                 </Text>
                 <Text style={styles.muted}>
                   {a.encrypted ? t('netWorth.encrypted') : a.net !== null ? money(a.net) : t('netWorth.excluded')}

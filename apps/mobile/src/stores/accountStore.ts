@@ -69,6 +69,12 @@ interface AccountState {
   /** Brings a deleted account back and reloads the list from the server. */
   restoreAccount: (id: string) => Promise<void>;
 
+  /** Archived accounts with the caller's real role. `accounts` holds one only while it is selected. */
+  archivedAccounts: (Account & { myRole: AccountRole })[];
+  loadArchivedAccounts: () => Promise<void>;
+  archiveAccount: (id: string) => Promise<void>;
+  unarchiveAccount: (id: string) => Promise<void>;
+
   // Trip accounts
   createTripAccount: (
     name: string,
@@ -252,7 +258,19 @@ async function readBackAccounts(
   whenEmpty: () => (Account & { myRole: AccountRole })[],
 ): Promise<(Account & { myRole: AccountRole })[]> {
   const local = await loadAllAccounts(userId);
-  return local.length > 0 ? local : whenEmpty();
+  const next = local.length > 0 ? local : whenEmpty();
+  // The archived account being looked at is never in SQLite; keep it, or the selection dangles.
+  const { accounts, currentAccountId } = useAccountStore.getState();
+  const open = accounts.find((a) => a.id === currentAccountId && a.archivedAt);
+  return open && !next.some((a) => a.id === open.id) ? [...next, open] : next;
+}
+
+/**
+ * How an archived account sits in `accounts` while it is being looked at: as a viewer, so every
+ * write affordance and every "accounts I can write to" picker leaves it out without knowing why.
+ */
+function asReadOnly(account: Account & { myRole: AccountRole }): Account & { myRole: AccountRole } {
+  return { ...account, myRole: 'viewer' };
 }
 
 // Pure helper: days remaining until an active trip's end date. Returns null
@@ -281,6 +299,7 @@ export const useAccountStore = create<AccountState>()((set, get) => ({
   error: null,
   deletedAccountNotice: null,
   clearDeletedAccountNotice: () => set({ deletedAccountNotice: null }),
+  archivedAccounts: [],
 
   initialize: async (serverAccounts, defaultAccountId, userId) => {
     try {
@@ -340,14 +359,19 @@ export const useAccountStore = create<AccountState>()((set, get) => ({
   },
 
   switchAccount: async (accountId) => {
-    const { accounts } = get();
-    const account = accounts.find((a) => a.id === accountId);
-    if (!account) return;
+    const { accounts, archivedAccounts } = get();
+    const archived = archivedAccounts.find((a) => a.id === accountId);
+    if (!archived && !accounts.some((a) => a.id === accountId)) return;
 
     // A post-save hint was decided for the account being left — never carry it over (belt and
     // braces: `claimPostSave` already refuses another account's item).
     useContextHintStore.getState().clearPostSave();
-    set({ currentAccountId: accountId });
+    // The archived account being left drops out of the list again; the one being opened joins it.
+    const live = accounts.filter((a) => !a.archivedAt);
+    set({
+      accounts: archived ? [...live, asReadOnly(archived)] : live,
+      currentAccountId: accountId,
+    });
     await secureStorage.setItem('currentAccountId', accountId);
     // Remember it for the next sign-in as well (see `lastAccountKey`). Best
     // effort: with no resolvable user we simply do not remember, which
@@ -422,6 +446,18 @@ export const useAccountStore = create<AccountState>()((set, get) => ({
       // staler stored value must not override.
       const { currentAccountId } = get();
       const desiredId = currentAccountId ?? (await secureStorage.getItem('currentAccountId'));
+
+      // Archived accounts are not in the list. The one being looked at (or archived by its owner
+      // while selected) stays selected, read-only.
+      if (desiredId && !localAccounts.some((a) => a.id === desiredId)) {
+        try {
+          const archived = await api.getArchivedAccounts();
+          const open = archived.find((a) => a.id === desiredId);
+          if (open) localAccounts = [...localAccounts, asReadOnly(toAccountWithRole(open, userId))];
+        } catch {
+          // Falls back to a live account below.
+        }
+      }
       const resolvedId =
         desiredId && localAccounts.some((a) => a.id === desiredId)
           ? desiredId
@@ -599,6 +635,32 @@ export const useAccountStore = create<AccountState>()((set, get) => ({
 
   restoreAccount: async (id) => {
     await api.restoreAccount(id);
+    await get().loadAccountsFromServer();
+  },
+
+  loadArchivedAccounts: async () => {
+    const userId = await getCurrentUserId();
+    const archived = await api.getArchivedAccounts();
+    set({ archivedAccounts: archived.map((a) => toAccountWithRole(a, userId)) });
+  },
+
+  archiveAccount: async (id) => {
+    await api.archiveAccount(id);
+    await deleteAccountFromDb(id);
+    const remaining = get().accounts.filter((a) => a.id !== id);
+    const { currentAccountId } = get();
+    const nextId = currentAccountId === id ? (remaining[0]?.id ?? null) : currentAccountId;
+    set({ accounts: remaining, currentAccountId: nextId });
+    if (currentAccountId === id && nextId) await secureStorage.setItem('currentAccountId', nextId);
+  },
+
+  unarchiveAccount: async (id) => {
+    await api.unarchiveAccount(id);
+    // Drop the read-only copy first, so the reload brings the account back with its real role.
+    set((state) => ({
+      accounts: state.accounts.map((a) => (a.id === id ? { ...a, archivedAt: null } : a)),
+      archivedAccounts: state.archivedAccounts.filter((a) => a.id !== id),
+    }));
     await get().loadAccountsFromServer();
   },
 
@@ -784,6 +846,7 @@ export const useAccountStore = create<AccountState>()((set, get) => ({
       isLoading: false,
       error: null,
       deletedAccountNotice: null,
+      archivedAccounts: [],
     });
   },
 }));

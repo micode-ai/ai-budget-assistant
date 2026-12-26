@@ -4,7 +4,7 @@ describe('AccountsService.update — month anchor busts cached month figures (AB
   function make() {
     const prisma: any = {
       accountMember: { findUnique: jest.fn().mockResolvedValue({ role: 'owner' }) },
-      account: { update: jest.fn().mockResolvedValue({ id: 'acc-1' }) },
+      account: { update: jest.fn().mockResolvedValue({ id: 'acc-1' }), findUnique: jest.fn().mockResolvedValue({ archivedAt: null }) },
     };
     const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined), del: jest.fn().mockResolvedValue(undefined) };
     return { service: new AccountsService(prisma, cache), cache };

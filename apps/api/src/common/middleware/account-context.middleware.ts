@@ -1,6 +1,9 @@
+import { LIVE_ACCOUNT } from '../utils/account-state';
 import { Injectable, CanActivate, ExecutionContext, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { AuthenticatedRequest } from '../types';
+
+const READ_METHODS = ['GET', 'HEAD', 'OPTIONS'];
 
 @Injectable()
 export class AccountContextGuard implements CanActivate {
@@ -25,7 +28,7 @@ export class AccountContextGuard implements CanActivate {
     }
 
     // Validate membership
-    const include = { account: { select: { monthAnchorDay: true, deletedAt: true } } };
+    const include = { account: { select: { monthAnchorDay: true, deletedAt: true, archivedAt: true } } };
     let membership = await this.prisma.accountMember.findUnique({
       where: {
         accountId_userId: { accountId, userId: req.user.id },
@@ -37,22 +40,30 @@ export class AccountContextGuard implements CanActivate {
       throw new ForbiddenException('Not a member of this account');
     }
 
-    // A deleted account is closed to reads and writes until the owner restores it. A member whose
-    // DEFAULT account it was sends no header and must not be locked out of the others.
-    if (membership.account?.deletedAt) {
-      const fallback = req.headers['x-account-id']
+    // A deleted account is closed to reads and writes until the owner restores it; an archived one
+    // is read-only. A member whose DEFAULT account it was sends no header and must not be locked
+    // out of the others, so an implicit account that is either falls back to a live one.
+    const hasHeader = !!req.headers['x-account-id'];
+    const deleted = !!membership.account?.deletedAt;
+    if (deleted || (membership.account?.archivedAt && !hasHeader)) {
+      const fallback = hasHeader
         ? null
         : await this.prisma.accountMember.findFirst({
-            where: { userId: req.user.id, account: { deletedAt: null, isActive: true } },
+            where: { userId: req.user.id, account: { ...LIVE_ACCOUNT, isActive: true } },
             // Own accounts first (enum order is owner, editor, viewer), then the oldest.
             orderBy: [{ role: 'asc' }, { joinedAt: 'asc' }],
             include,
           });
-      if (!fallback) {
+      if (fallback) {
+        membership = fallback;
+        accountId = fallback.accountId;
+      } else if (deleted) {
         throw new ForbiddenException({ code: 'ACCOUNT_DELETED', message: 'This account was deleted' });
       }
-      membership = fallback;
-      accountId = fallback.accountId;
+    }
+
+    if (membership.account?.archivedAt && !READ_METHODS.includes(req.method)) {
+      throw new ForbiddenException({ code: 'ACCOUNT_ARCHIVED', message: 'This account is archived' });
     }
 
     req.accountId = accountId;

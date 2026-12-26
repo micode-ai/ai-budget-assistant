@@ -181,6 +181,8 @@ export function handleNotificationResponse(
       break;
     case 'account_deleted':
     case 'account_restored':
+    case 'account_archived':
+    case 'account_unarchived':
       // Reload first: a deleted account leaves the list (with its explanation), a restored one returns.
       void useAccountStore.getState().loadAccountsFromServer();
       router.push('/settings/accounts' as any);

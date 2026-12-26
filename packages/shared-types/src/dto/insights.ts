@@ -295,6 +295,8 @@ export interface NetWorthAccount {
   name: string;
   type: string;
   included: boolean;
+  /** Archived by its owner; its figures still count. Absent from an older server. */
+  archived?: boolean;
   /** Fully encrypted (tier ≥ 2): no figures can be read. */
   encrypted: boolean;
   /** The account's own net worth today; null when excluded or encrypted. */

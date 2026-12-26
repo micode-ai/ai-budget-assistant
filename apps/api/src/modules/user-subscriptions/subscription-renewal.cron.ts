@@ -1,3 +1,4 @@
+import { LIVE_ACCOUNT } from '../../common/utils/account-state';
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { randomUUID } from 'crypto';
@@ -56,7 +57,7 @@ export class SubscriptionRenewalCron {
     const pages = paginateById(
       (cursor) =>
         this.prisma.userSubscription.findMany({
-          where: { isActive: true, nextRenewalDate: { lte: today }, account: { deletedAt: null } },
+          where: { isActive: true, nextRenewalDate: { lte: today }, account: LIVE_ACCOUNT },
           take: BATCH_SIZE,
           orderBy: { id: 'asc' },
           ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
@@ -164,7 +165,7 @@ export class SubscriptionRenewalCron {
           where: {
             isActive: true,
             nextRenewalDate: { gte: threeDaysFromNow, lte: threeDaysEnd },
-            account: { deletedAt: null },
+            account: LIVE_ACCOUNT,
           },
           include: {
             account: {

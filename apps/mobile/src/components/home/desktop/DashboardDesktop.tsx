@@ -20,6 +20,7 @@ import type { HomeWidgetContext } from '@/components/home/HomeWidgetContext';
 import { FocusColumn } from './FocusColumn';
 import { DashboardRail } from './DashboardRail';
 import { FirstRunPanel } from './FirstRunPanel';
+import { ArchivedBanner } from '@/components/account/ArchivedBanner';
 import { CreateDialog } from '@/components/expenses/desktop/CreateDialog';
 import { ReceiptDialog } from '@/components/expenses/desktop/ReceiptDialog';
 import { VoiceDialog } from '@/components/expenses/desktop/VoiceDialog';
@@ -342,6 +343,7 @@ export function DashboardDesktop() {
   return (
     <View style={styles.container}>
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.content}>
+        <ArchivedBanner />
         {firstRunView === 'wait' || readiness.showInitialLoader ? (
           <View style={styles.loading}>
             <ActivityIndicator size="large" color={theme.colors.primary} />

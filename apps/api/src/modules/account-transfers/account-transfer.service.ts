@@ -242,11 +242,11 @@ export class AccountTransferService {
     const [fromMembership, toMembership] = await Promise.all([
       this.prisma.accountMember.findUnique({
         where: { accountId_userId: { accountId: fromAccountId, userId } },
-        include: { account: { select: { deletedAt: true } } },
+        include: { account: { select: { deletedAt: true, archivedAt: true } } },
       }),
       this.prisma.accountMember.findUnique({
         where: { accountId_userId: { accountId: toAccountId, userId } },
-        include: { account: { select: { deletedAt: true } } },
+        include: { account: { select: { deletedAt: true, archivedAt: true } } },
       }),
     ]);
 
@@ -255,6 +255,9 @@ export class AccountTransferService {
     }
     if (!fromMembership || !toMembership) {
       throw new ForbiddenException('You must be a member of both accounts');
+    }
+    if (fromMembership.account?.archivedAt || toMembership.account?.archivedAt) {
+      throw new ForbiddenException({ code: 'ACCOUNT_ARCHIVED', message: 'This account is archived' });
     }
     if (fromMembership.role === 'viewer') {
       throw new ForbiddenException('Viewers cannot create transfers');

@@ -101,7 +101,7 @@ export class DataExportService {
         select: {
           role: true,
           account: {
-            select: { id: true, name: true, type: true, currencyCode: true, ownerId: true, isActive: true, encryptionTier: true },
+            select: { id: true, name: true, type: true, currencyCode: true, ownerId: true, isActive: true, archivedAt: true, encryptionTier: true },
           },
         },
         orderBy: { createdAt: 'asc' },
@@ -115,7 +115,7 @@ export class DataExportService {
           currencyCode: account.currencyCode,
           role,
           owned: account.ownerId === userId,
-          archived: !account.isActive,
+          archived: !account.isActive || !!account.archivedAt,
           encryptionTier: account.encryptionTier,
         })),
       };

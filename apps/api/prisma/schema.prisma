@@ -411,6 +411,8 @@ model Account {
   isActive             Boolean               @default(true) @map("is_active")
   /// Set when the owner deletes the account; restorable for 30 days (restore-deleted-account).
   deletedAt            DateTime?             @map("deleted_at")
+  /// Set when the owner archives a finished account: read-only, out of every picker, reversible.
+  archivedAt           DateTime?             @map("archived_at")
   encryptionEnabled    Boolean               @default(false) @map("encryption_enabled")
   encryptionTier       Int                   @default(0) @map("encryption_tier")
   keyRotationNeeded    Boolean               @default(false) @map("key_rotation_needed")

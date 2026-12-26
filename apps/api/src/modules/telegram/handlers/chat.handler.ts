@@ -1,3 +1,4 @@
+import { LIVE_ACCOUNT } from '../../../common/utils/account-state';
 import { Injectable, Logger, ForbiddenException, Optional } from '@nestjs/common';
 import { Markup } from 'telegraf';
 import { randomUUID } from 'crypto';
@@ -80,7 +81,7 @@ export class ChatHandler {
     let footerName = ctx.userState!.accountName ?? '';
 
     const memberships = await this.prisma.accountMember.findMany({
-      where: { userId },
+      where: { userId, account: LIVE_ACCOUNT },
       include: { account: { select: { id: true, name: true, currencyCode: true } } },
     });
 

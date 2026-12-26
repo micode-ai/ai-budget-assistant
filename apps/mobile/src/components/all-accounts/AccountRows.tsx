@@ -43,7 +43,7 @@ export function AccountRows({ accounts, currency, loading, canToggle, onToggle, 
               <View style={styles.top}>
                 <View style={[styles.dot, { backgroundColor: color }]} />
                 <Text style={styles.name} numberOfLines={1}>
-                  {a.name}
+                  {a.archived ? t('accounts.archivedName', { name: a.name }) : a.name}
                 </Text>
                 {counted && <Text style={styles.amount}>{formatCurrency(a.spent, currency)}</Text>}
               </View>

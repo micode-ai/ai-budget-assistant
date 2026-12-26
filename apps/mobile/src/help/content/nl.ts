@@ -1913,6 +1913,17 @@ Ook de eigenaar van het account kan niet meekijken. Alleen jij kunt je privé-ui
 - **Bewerker** — kan uitgaven, inkomsten en budgetten toevoegen en bewerken
 - **Kijker** — kan alleen gegevens bekijken (alleen-lezentoegang)
 
+## Een account archiveren
+
+Voor een account dat je niet meer gebruikt maar wilt bewaren: een gestopt bedrijfje of een huishouden dat je niet meer deelt. Alleen de Eigenaar kan dit en het kan altijd ongedaan worden gemaakt. Reizen hebben een eigen archivering en je standaardaccount kan niet worden gearchiveerd.
+
+1. Open **Instellingen → Accounts** en tik op het account
+2. Tik op **Rekening archiveren** en bevestig
+
+Een gearchiveerd account verdwijnt uit de rekeningkiezer, de chatbots en imports en wordt alleen-lezen. Herinneringen en abonnementsboekingen stoppen. De geschiedenis en het resterende saldo blijven meetellen bij **Alle rekeningen** en in het **Nettovermogen**, gemarkeerd als gearchiveerd. Het telt niet mee voor de accountlimiet van je abonnement. Andere leden krijgen een pushmelding en een e-mail.
+
+Om erin te kijken, zoek je het onder **Gearchiveerde rekeningen** en tik je op **Openen**. **Uit archief halen** zet het terug; verlengingen van abonnementen uit die periode worden niet geboekt.
+
 ## Een account verwijderen
 
 1. Open de Accountinstellingen

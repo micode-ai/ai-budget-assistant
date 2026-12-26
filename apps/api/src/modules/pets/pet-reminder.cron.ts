@@ -1,3 +1,4 @@
+import { LIVE_ACCOUNT } from '../../common/utils/account-state';
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { PrismaService } from '../../database/prisma.service';
@@ -36,7 +37,7 @@ export class PetReminderCron {
         this.prisma.pet.findMany({
           where: {
             isDeleted: false,
-            account: { deletedAt: null },
+            account: LIVE_ACCOUNT,
             OR: [{ nextVaccinationDate: { not: null } }, { nextParasiteTreatmentDate: { not: null } }],
           },
           select: { id: true, userId: true, name: true, nextVaccinationDate: true, nextParasiteTreatmentDate: true },

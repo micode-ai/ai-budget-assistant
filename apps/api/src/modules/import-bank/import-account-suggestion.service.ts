@@ -1,3 +1,4 @@
+import { LIVE_ACCOUNT } from '../../common/utils/account-state';
 import { Injectable, Logger } from '@nestjs/common';
 import type { BankImportPreviewResponse, ImportRow, ImportTargetAccount } from '@budget/shared-types';
 import { PrismaService } from '../../database/prisma.service';
@@ -88,7 +89,7 @@ export class ImportAccountSuggestionService {
   /** The current account first, then the others the user can write to; empty for a viewer. */
   private async loadAccounts(accountId: string, userId: string): Promise<ImportTargetAccount[]> {
     const memberships = await this.prisma.accountMember.findMany({
-      where: { userId, role: { not: 'viewer' }, account: { deletedAt: null, isActive: true } },
+      where: { userId, role: { not: 'viewer' }, account: { ...LIVE_ACCOUNT, isActive: true } },
       select: { account: { select: { id: true, name: true, type: true, encryptionTier: true } } },
     });
     const all = memberships.map((m) => m.account);

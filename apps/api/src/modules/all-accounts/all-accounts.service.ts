@@ -18,6 +18,8 @@ export interface AccountMeta {
   encrypted: boolean;
   shared: boolean;
   included: boolean;
+  /** Archived by its owner: the figures stay, the screen labels it. */
+  archived: boolean;
 }
 
 export interface LedgerFilter {
@@ -78,7 +80,7 @@ export class AllAccountsService {
       where: { userId, account: { deletedAt: null } },
       select: {
         role: true,
-        account: { select: { id: true, name: true, type: true, encryptionTier: true, _count: { select: { members: true } } } },
+        account: { select: { id: true, name: true, type: true, encryptionTier: true, archivedAt: true, _count: { select: { members: true } } } },
       },
     });
     const excluded = new Set(filter.exclude);
@@ -94,6 +96,7 @@ export class AllAccountsService {
         name: a.name,
         type: a.type,
         role: m.role,
+        archived: !!a.archivedAt,
         encrypted,
         shared: a.type === 'shared' || a.type === 'trip' || (a._count?.members ?? 0) > 1,
         included: !encrypted && !excluded.has(a.id) && (only === null || only.has(a.id)),

@@ -169,7 +169,7 @@ export class VoiceDigestService {
     linkAccountId: string,
   ): Promise<{ id: string; encryptionTier: number } | null> {
     const linked = await this.prisma.account.findFirst({
-      where: { id: linkAccountId, isActive: true, members: { some: { userId } } },
+      where: { id: linkAccountId, isActive: true, archivedAt: null, members: { some: { userId } } },
       select: { id: true, encryptionTier: true },
     });
     if (linked) return linked;
@@ -178,7 +178,7 @@ export class VoiceDigestService {
     if (!user?.defaultAccountId || user.defaultAccountId === linkAccountId) return null;
 
     return this.prisma.account.findFirst({
-      where: { id: user.defaultAccountId, isActive: true, members: { some: { userId } } },
+      where: { id: user.defaultAccountId, isActive: true, archivedAt: null, members: { some: { userId } } },
       select: { id: true, encryptionTier: true },
     });
   }

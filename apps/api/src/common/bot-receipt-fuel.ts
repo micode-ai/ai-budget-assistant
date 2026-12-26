@@ -267,7 +267,7 @@ export class BotReceiptFuelService {
   /** Re-checked at every step: the role may have changed since the receipt was saved. */
   private async canWrite(accountId: string, userId: string): Promise<boolean> {
     const member = await this.prisma.accountMember.findFirst({
-      where: { accountId, userId },
+      where: { accountId, userId, account: { archivedAt: null } },
       select: { role: true },
     });
     return !!member && member.role !== 'viewer';

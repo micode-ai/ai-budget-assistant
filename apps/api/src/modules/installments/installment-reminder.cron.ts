@@ -1,3 +1,4 @@
+import { LIVE_ACCOUNT } from '../../common/utils/account-state';
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { PrismaService } from '../../database/prisma.service';
@@ -34,7 +35,7 @@ export class InstallmentReminderCron {
     const pages = paginateById(
       (cursor) =>
         this.prisma.installmentPayment.findMany({
-          where: { status: 'pending', dueDate, plan: { status: 'active', account: { deletedAt: null } } },
+          where: { status: 'pending', dueDate, plan: { status: 'active', account: LIVE_ACCOUNT } },
           select: {
             id: true,
             amount: true,

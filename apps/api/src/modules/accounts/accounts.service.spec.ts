@@ -39,6 +39,7 @@ const mockPrisma: any = {
   oAuthGrantAccount: { findMany: jest.fn(), deleteMany: jest.fn() },
   oAuthGrant: { findMany: jest.fn(), updateMany: jest.fn() },
   oAuthToken: { deleteMany: jest.fn() },
+  userSubscription: { findMany: jest.fn(), update: jest.fn() },
   $transaction: jest.fn((fn: (tx: any) => any) => fn(mockPrisma)),
 };
 
@@ -244,7 +245,7 @@ describe('AccountsService', () => {
       );
       expect(mockPrisma.account.update).toHaveBeenCalledWith({
         where: { id: 'acc-1' },
-        data: { isActive: true, deletedAt: null },
+        data: { isActive: true, deletedAt: null, archivedAt: null },
       });
     });
 
@@ -397,5 +398,69 @@ describe('AccountsService.update — monthAnchorDay Prisma payload', () => {
     expect(mockPrisma.account.update).toHaveBeenCalledTimes(1);
     const { data } = mockPrisma.account.update.mock.calls[0][0];
     expect(data.monthAnchorDay).toBeNull();
+  });
+
+  describe('archive', () => {
+    const userId = 'user-1';
+    beforeEach(() => {
+      mockPrisma.accountMember.findUnique.mockResolvedValue({ role: 'owner' });
+      mockPrisma.user.findUnique.mockResolvedValue({ defaultAccountId: 'other' });
+    });
+
+    it('stamps a live account', async () => {
+      mockPrisma.account.findFirst.mockResolvedValue({ type: 'business' });
+      mockPrisma.account.updateMany.mockResolvedValue({ count: 1 });
+
+      await service.archive('account-1', userId);
+
+      expect(mockPrisma.account.updateMany).toHaveBeenCalledWith({
+        where: { id: 'account-1', deletedAt: null, archivedAt: null },
+        data: { archivedAt: expect.any(Date) },
+      });
+    });
+
+    it('refuses a trip and the default account', async () => {
+      mockPrisma.account.findFirst.mockResolvedValue({ type: 'trip' });
+      await expect(service.archive('account-1', userId)).rejects.toThrow('Archive trip');
+
+      mockPrisma.account.findFirst.mockResolvedValue({ type: 'business' });
+      mockPrisma.user.findUnique.mockResolvedValue({ defaultAccountId: 'account-1' });
+      await expect(service.archive('account-1', userId)).rejects.toThrow('default account');
+      expect(mockPrisma.account.updateMany).not.toHaveBeenCalled();
+    });
+
+    it('unarchive refuses a second live account of a one-per-type kind', async () => {
+      mockPrisma.account.findFirst
+        .mockResolvedValueOnce({ type: 'business', ownerId: userId, archivedAt: new Date() })
+        .mockResolvedValueOnce({ id: 'account-2' });
+
+      await expect(service.unarchive('account-1', userId)).rejects.toThrow(ConflictException);
+      expect(mockPrisma.account.update).not.toHaveBeenCalled();
+    });
+
+    it('unarchive moves missed renewals forward instead of charging them', async () => {
+      mockPrisma.account.findFirst.mockResolvedValue({ type: 'shared', ownerId: userId, archivedAt: new Date() });
+      mockPrisma.userSubscription.findMany.mockResolvedValue([
+        { id: 's1', nextRenewalDate: new Date(2026, 0, 15), billingCycle: 'monthly' },
+      ]);
+
+      await service.unarchive('account-1', userId, new Date(2026, 5, 20));
+
+      expect(mockPrisma.userSubscription.update).toHaveBeenCalledWith({
+        where: { id: 's1' },
+        data: { nextRenewalDate: new Date(2026, 6, 15) },
+      });
+      expect(mockPrisma.account.update).toHaveBeenCalledWith({
+        where: { id: 'account-1' },
+        data: { archivedAt: null },
+      });
+    });
+
+    it('is closed to renames while archived', async () => {
+      mockPrisma.account.findUnique.mockResolvedValue({ archivedAt: new Date() });
+      await expect(service.update('account-1', userId, { name: 'x' })).rejects.toMatchObject({
+        response: { code: 'ACCOUNT_ARCHIVED' },
+      });
+    });
   });
 });

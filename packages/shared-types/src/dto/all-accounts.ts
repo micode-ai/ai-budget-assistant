@@ -13,6 +13,8 @@ export interface AllAccountsAccountRow extends AllAccountsMoney {
   role: AccountRole;
   included: boolean;
   encrypted: boolean;
+  /** Archived by its owner; its past figures still count. Absent from an older server. */
+  archived?: boolean;
   /** type shared|trip or more than one member */
   shared: boolean;
   /** null when not included / encrypted */

@@ -1,3 +1,4 @@
+import { LIVE_ACCOUNT } from '../../common/utils/account-state';
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { PrismaService } from '../../database/prisma.service';
@@ -48,7 +49,7 @@ function fetchRecurringPage(prisma: PrismaService, cursor: string | undefined) {
       isDeleted: false,
       recurringId: { not: null },
       recurringPeriod: { not: null },
-      account: { deletedAt: null },
+      account: LIVE_ACCOUNT,
     },
     select: {
       id: true,

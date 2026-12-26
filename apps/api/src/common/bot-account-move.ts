@@ -114,10 +114,10 @@ export class BotAccountMoveService {
 
     const memberships = await this.prisma.accountMember.findMany({
       where: { userId: req.userId },
-      select: { role: true, account: { select: { id: true, name: true, encryptionTier: true, tripStatus: true } } },
+      select: { role: true, account: { select: { id: true, name: true, encryptionTier: true, tripStatus: true, archivedAt: true } } },
     });
     const eligible = memberships.filter(
-      (m) => m.role !== 'viewer' && (m.account.encryptionTier ?? 0) === 0 && m.account.tripStatus !== 'archived',
+      (m) => m.role !== 'viewer' && (m.account.encryptionTier ?? 0) === 0 && m.account.tripStatus !== 'archived' && !m.account.archivedAt,
     );
     if (!eligible.some((m) => m.account.id === req.accountId) || eligible.length < 2) return null;
     const names = new Map(eligible.map((m) => [m.account.id, m.account.name]));
@@ -173,9 +173,9 @@ export class BotAccountMoveService {
     // check it here. The service itself checks the target.
     const source = await this.prisma.accountMember.findUnique({
       where: { accountId_userId: { accountId: offer.sourceAccountId, userId } },
-      select: { role: true, account: { select: { tripStatus: true } } },
+      select: { role: true, account: { select: { tripStatus: true, archivedAt: true } } },
     });
-    if (!source || source.role === 'viewer' || source.account.tripStatus === 'archived') return { status: 'viewer' };
+    if (!source || source.role === 'viewer' || source.account.tripStatus === 'archived' || source.account.archivedAt) return { status: 'viewer' };
 
     try {
       await this.crossAccount.moveToAccount(offer.sourceAccountId, userId, offer.expenseId, {

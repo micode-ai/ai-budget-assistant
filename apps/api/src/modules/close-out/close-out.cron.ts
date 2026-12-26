@@ -55,11 +55,11 @@ export class CloseOutCron {
       const accountIds = [...new Set(users.map((u) => u.defaultAccountId).filter((id): id is string => !!id))];
       const accounts = await this.prisma.account.findMany({
         where: { id: { in: accountIds } },
-        select: { id: true, monthAnchorDay: true, deletedAt: true },
+        select: { id: true, monthAnchorDay: true, deletedAt: true, archivedAt: true },
       });
       const anchors = new Map(accounts.map((a) => [a.id, a.monthAnchorDay ?? null]));
       // Another owner may have deleted an account this user still has as default.
-      const deleted = new Set(accounts.filter((a) => a.deletedAt).map((a) => a.id));
+      const deleted = new Set(accounts.filter((a) => a.deletedAt || a.archivedAt).map((a) => a.id));
       for (const u of users) {
         const accountId = u.defaultAccountId;
         if (!accountId || deleted.has(accountId)) continue;

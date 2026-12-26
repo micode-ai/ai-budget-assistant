@@ -1,3 +1,4 @@
+import { resolveLiveBotAccount } from '../../common/bot-live-account';
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 
@@ -106,15 +107,23 @@ export class SlackLinkService {
     });
     if (!link) return null;
 
+    // An archived account takes no bot writes: move the chat to a live one and remember it.
+    const live = await resolveLiveBotAccount(this.prisma, link.userId, link.defaultAccountId);
+    if (live) {
+      await this.updateDefaultAccount(slackUserId, live.id);
+      Object.assign(link, { defaultAccountId: live.id, account: live, conversationId: null });
+    }
+
     const membership = await this.prisma.accountMember.findUnique({
       where: { accountId_userId: { accountId: link.defaultAccountId, userId: link.userId } },
-      select: { role: true },
+      select: { role: true, account: { select: { archivedAt: true } } },
     });
     // More than one account: every write shows which one it goes to (ABA-812).
     const accountCount = await this.prisma.accountMember.count({ where: { userId: link.userId } });
     return {
       ...link,
-      accountRole: (membership?.role ?? 'owner') as 'owner' | 'editor' | 'viewer',
+      // Still on an archived account means there was nowhere else to go: the bot only reads.
+      accountRole: (membership?.account?.archivedAt ? 'viewer' : (membership?.role ?? 'owner')) as 'owner' | 'editor' | 'viewer',
       multiAccount: accountCount > 1,
     };
   }

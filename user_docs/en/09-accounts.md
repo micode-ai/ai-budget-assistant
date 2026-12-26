@@ -150,6 +150,17 @@ The account owner has no override. Only you can edit, delete or unhide your priv
 - **Editor** — can add and edit expenses, income, and budgets
 - **Viewer** — can only view data (read-only access)
 
+## Archiving an Account
+
+For an account you no longer use but want to keep: a closed side business, a household you stopped sharing. Only the Owner can do it, and it can be undone at any time. Trips have their own **Archive trip**, and your default account cannot be archived.
+
+1. Open **Settings → Accounts** and tap the account
+2. Tap **Archive account** and confirm
+
+An archived account leaves the account switcher, the chat bots and imports, and becomes read-only. Reminders and subscription charges stop. Its history and any remaining wallet balance still count in **All accounts** and **Net worth**, marked as archived. It does not count towards your plan's account limit. Other members get a push notification and an e-mail.
+
+To look inside, find it under **Archived accounts** and tap **Open**. **Unarchive** brings it back; subscription renewals missed in the meantime are not charged.
+
 ## Deleting an Account
 
 1. Open Account Settings

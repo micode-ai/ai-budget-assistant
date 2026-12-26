@@ -1,3 +1,4 @@
+import { LIVE_ACCOUNT } from '../../common/utils/account-state';
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { PrismaService } from '../../database/prisma.service';
@@ -96,7 +97,7 @@ export class DebtReminderCron {
     const pages = paginateById(
       (cursor) =>
         this.prisma.expense.findMany({
-          where: { ...filter, isDebt: true, isDeleted: false, account: { deletedAt: null } },
+          where: { ...filter, isDebt: true, isDeleted: false, account: LIVE_ACCOUNT },
           select: DEBT_SELECT,
           take: BATCH_SIZE,
           orderBy: { id: 'asc' },
@@ -128,7 +129,7 @@ export class DebtReminderCron {
     const pages = paginateById(
       (cursor) =>
         this.prisma.income.findMany({
-          where: { ...filter, isDebt: true, isDeleted: false, account: { deletedAt: null } },
+          where: { ...filter, isDebt: true, isDeleted: false, account: LIVE_ACCOUNT },
           select: DEBT_SELECT,
           take: BATCH_SIZE,
           orderBy: { id: 'asc' },

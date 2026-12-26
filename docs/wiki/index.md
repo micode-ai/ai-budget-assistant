@@ -58,6 +58,7 @@ the section you came for — it states what must not break and why. A missing se
   the previous account's load, and why account-scoped stores clear before loading
 - [data-export](features/data-export.md) — "export all my data": one ZIP across accounts, own-rows scope for shared ones
 - [account-backups](features/account-backups.md) — the user's JSON export/restore: serialized once, fresh ids, atomic restore
+- [account-archive](features/account-archive.md) — archiving a finished account: read-only, out of every picker and cron, history kept
 - [account-restore](features/account-restore.md) — bringing a deleted account back for 30 days, and why crons must skip deleted accounts
 
 ### Receipts

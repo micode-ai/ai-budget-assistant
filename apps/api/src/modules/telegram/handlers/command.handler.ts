@@ -1,3 +1,4 @@
+import { LIVE_ACCOUNT } from '../../../common/utils/account-state';
 import { Injectable, Logger } from '@nestjs/common';
 import { TelegramLinkService } from '../telegram-link.service';
 import { PrismaService } from '../../../database/prisma.service';
@@ -103,7 +104,7 @@ export class CommandHandler {
       }
 
       const memberships = await this.prisma.accountMember.findMany({
-        where: { userId: ctx.userState.userId },
+        where: { userId: ctx.userState.userId, account: LIVE_ACCOUNT },
         include: { account: { select: { id: true, name: true, currencyCode: true } } },
       });
 
@@ -140,7 +141,7 @@ export class CommandHandler {
       if (!ctx.userState) return;
 
       const membership = await this.prisma.accountMember.findFirst({
-        where: { userId: ctx.userState.userId, accountId },
+        where: { userId: ctx.userState.userId, accountId, account: LIVE_ACCOUNT },
         include: { account: { select: { name: true } } },
       });
 

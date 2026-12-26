@@ -31,10 +31,11 @@ export class GroupBudgetMirrorSupport {
         currencyCode: true,
         type: true,
         tripStatus: true,
+        archivedAt: true,
         members: { where: { userId }, select: { role: true } },
       },
     });
-    if (!account || !account.members?.length || account.isActive === false) return { ok: false, reason: 'account_unavailable' };
+    if (!account || !account.members?.length || account.isActive === false || account.archivedAt) return { ok: false, reason: 'account_unavailable' };
     if (account.members[0].role === 'viewer') return { ok: false, reason: 'viewer' };
     // Tier 1 too, not only tier 2: the server writes `description` (a tier-1 encrypted field) in plaintext.
     if ((account.encryptionTier ?? 0) >= 1) return { ok: false, reason: 'encrypted' };

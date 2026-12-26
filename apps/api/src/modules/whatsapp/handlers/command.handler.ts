@@ -1,3 +1,4 @@
+import { LIVE_ACCOUNT } from '../../../common/utils/account-state';
 import { Injectable, Logger } from '@nestjs/common';
 import { WhatsAppLinkService } from '../whatsapp-link.service';
 import { WhatsAppClientService } from '../whatsapp-client.service';
@@ -142,7 +143,7 @@ export class CommandHandler {
   async handleAccount(userState: WhatsAppUserState): Promise<void> {
     try {
       const memberships = await this.prisma.accountMember.findMany({
-        where: { userId: userState.userId },
+        where: { userId: userState.userId, account: LIVE_ACCOUNT },
         include: { account: { select: { id: true, name: true, currencyCode: true } } },
       });
 
@@ -230,14 +231,17 @@ export class CommandHandler {
 
   async handleAccountCallback(accountId: string, userState: WhatsAppUserState): Promise<void> {
     try {
-      await this.linkService.updateDefaultAccount(userState.waPhoneNumber, accountId);
-
       const membership = await this.prisma.accountMember.findFirst({
-        where: { userId: userState.userId, accountId },
+        where: { userId: userState.userId, accountId, account: LIVE_ACCOUNT },
         include: { account: { select: { name: true } } },
       });
+      if (!membership) {
+        await this.client.sendText(userState.waPhoneNumber, t('somethingWrong', userState.language));
+        return;
+      }
+      await this.linkService.updateDefaultAccount(userState.waPhoneNumber, accountId);
 
-      const name = membership?.account?.name ?? accountId;
+      const name = membership.account.name;
       await this.client.sendText(
         userState.waPhoneNumber,
         t('activeAccount', userState.language, { name }),

@@ -27,7 +27,7 @@ export class CardCycleReminderCron {
     const pages = paginateById(
       (cursor) =>
         this.prisma.cardCycleSetting.findMany({
-          include: { account: { select: { name: true, ownerId: true, isActive: true } } },
+          include: { account: { select: { name: true, ownerId: true, isActive: true, archivedAt: true } } },
           take: BATCH_SIZE,
           orderBy: { id: 'asc' },
           ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
@@ -53,11 +53,11 @@ export class CardCycleReminderCron {
       statementDay: number;
       dueDay: number;
       lastRemindedDueDate: Date | null;
-      account: { name: string; ownerId: string; isActive: boolean };
+      account: { name: string; ownerId: string; isActive: boolean; archivedAt?: Date | null };
     },
     today: Date,
   ): Promise<boolean> {
-    if (!s.account.isActive) return false;
+    if (!s.account.isActive || s.account.archivedAt) return false;
     const { due, closed, closedIsPayable } = resolveDue(today, s.statementDay, s.dueDay);
     if (!closedIsPayable || daysUntil(today, due) !== 3) return false;
     if (s.lastRemindedDueDate && ymd(s.lastRemindedDueDate) === ymd(due)) return false;

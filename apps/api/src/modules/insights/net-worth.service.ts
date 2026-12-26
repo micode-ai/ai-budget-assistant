@@ -62,7 +62,7 @@ export class NetWorthService {
   async compute(userId: string, base: string, excluded: string[], now: Date): Promise<NetWorthResponse> {
     const memberships = await this.prisma.accountMember.findMany({
       where: { userId },
-      select: { account: { select: { id: true, name: true, type: true, encryptionTier: true } } },
+      select: { account: { select: { id: true, name: true, type: true, encryptionTier: true, archivedAt: true } } },
     });
     const accounts = memberships.map((m) => m.account);
     const excludedSet = new Set(excluded);
@@ -98,6 +98,7 @@ export class NetWorthService {
           id: a.id,
           name: a.name,
           type: a.type,
+          archived: !!a.archivedAt,
           included: !excludedSet.has(a.id),
           encrypted: (a.encryptionTier ?? 0) >= 2,
           net: null,
@@ -265,6 +266,7 @@ export class NetWorthService {
           id: a.id,
           name: a.name,
           type: a.type,
+          archived: !!a.archivedAt,
           included,
           encrypted,
           net: !encrypted && included ? partsAt(now, null, a.id).parts.net : null,

@@ -5,7 +5,11 @@ import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useAccountStore } from '@/stores/accountStore';
+import { useAuthStore } from '@/stores/authStore';
 import { confirmDeleteAccount } from '@/components/settings/accounts/confirmDeleteAccount';
+import { confirmArchiveAccount } from '@/components/settings/accounts/confirmArchiveAccount';
+import { ArchivedBanner } from '@/components/account/ArchivedBanner';
+import { Button } from '@/components/shared/Button';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { AccountRole, AccountMember, AccountInvitation } from '@budget/shared-types';
@@ -37,6 +41,7 @@ export default function AccountDetailScreen() {
   } = useAccountStore();
 
   const account = accounts.find((a) => a.id === id);
+  const currentUserId = useAuthStore((s) => s.user?.id);
   const accountMembers = id ? members[id] || [] : [];
 
   const [editMode, setEditMode] = useState(false);
@@ -203,6 +208,8 @@ export default function AccountDetailScreen() {
     <SafeAreaView style={styles.container} edges={[]}>
       <KeyboardAwareScreen style={styles.scrollView} contentContainerStyle={styles.content}>
         <PaneChildWidth>
+          <ArchivedBanner />
+
           {/* Account Info */}
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>{t('accounts.details')}</Text>
@@ -287,8 +294,19 @@ export default function AccountDetailScreen() {
             />
           )}
 
-          {/* Danger Zone */}
-          <View style={styles.section}>
+          {/* Archive a finished account (owner-only, reversible). Trips have their own flow below. */}
+          {isOwner && account.type !== 'trip' && (
+            <View style={styles.section}>
+              <Button
+                label={t('accounts.archiveAccount')}
+                variant="secondary"
+                onPress={() => confirmArchiveAccount(t, id!, account.name, () => router.back())}
+              />
+            </View>
+          )}
+
+          {/* Danger Zone. On an archived account only a member's Leave remains: the owner unarchives first. */}
+          {(!account.archivedAt || account.ownerId !== currentUserId) && <View style={styles.section}>
             {account.type === 'trip' && (
               <TripArchiveButton accountId={id!} isOwner={isOwner} tripStatus={account.tripStatus} />
             )}
@@ -303,7 +321,7 @@ export default function AccountDetailScreen() {
                 <Text style={styles.dangerButtonText}>{t('accounts.leaveAccount')}</Text>
               </TouchableOpacity>
             )}
-          </View>
+          </View>}
         </PaneChildWidth>
       </KeyboardAwareScreen>
 

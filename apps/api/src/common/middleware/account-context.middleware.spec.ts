@@ -56,6 +56,38 @@ describe('AccountContextGuard', () => {
     });
   });
 
+  describe('archived account', () => {
+    const archived = { role: 'owner', accountId: 'a1', account: { archivedAt: new Date() } };
+    const headers = { 'x-account-id': 'a1' };
+
+    it('is readable', async () => {
+      const { guard } = makeGuard(archived);
+      const req: any = { user: { id: 'u1' }, method: 'GET', headers };
+
+      await expect(guard.canActivate(ctxFor(req))).resolves.toBe(true);
+      expect(req.accountId).toBe('a1');
+    });
+
+    it.each(['POST', 'PATCH', 'PUT', 'DELETE'])('refuses %s', async (method) => {
+      const { guard } = makeGuard(archived);
+      const req: any = { user: { id: 'u1' }, method, headers };
+
+      await expect(guard.canActivate(ctxFor(req))).rejects.toMatchObject({ response: { code: 'ACCOUNT_ARCHIVED' } });
+    });
+
+    it('sends a write without a header to a live account', async () => {
+      const { guard, prisma } = makeGuard(archived);
+      (prisma.accountMember as any).findFirst = jest
+        .fn()
+        .mockResolvedValue({ role: 'owner', accountId: 'a2', account: {} });
+      const req: any = { user: { id: 'u1', defaultAccountId: 'a1' }, method: 'POST', headers: {} };
+
+      await guard.canActivate(ctxFor(req));
+
+      expect(req.accountId).toBe('a2');
+    });
+  });
+
   it('still rejects non-members', async () => {
     const { guard } = makeGuard(null);
     const req: any = { user: { id: 'u1' }, headers: { 'x-account-id': 'a1' } };

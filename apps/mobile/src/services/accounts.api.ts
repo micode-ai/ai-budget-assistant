@@ -1,6 +1,7 @@
 import type {
   Account,
   AccountMember,
+  AccountRole,
   AccountInvitation,
   AccountTransfer,
   DeletedAccountSummary,
@@ -64,6 +65,20 @@ export const accountsApi = {
 
   deleteAccount(id: string) {
     return httpClient.request<void>(`/accounts/${id}`, { method: 'DELETE' });
+  },
+
+  getArchivedAccounts() {
+    return httpClient.request<(Account & { myRole: AccountRole })[]>('/accounts/archived', {
+      skipAccountScope: true,
+    });
+  },
+
+  archiveAccount(id: string) {
+    return httpClient.request<void>(`/accounts/${id}/archive`, { method: 'POST' });
+  },
+
+  unarchiveAccount(id: string) {
+    return httpClient.request<void>(`/accounts/${id}/unarchive`, { method: 'POST' });
   },
 
   getDeletedAccounts() {

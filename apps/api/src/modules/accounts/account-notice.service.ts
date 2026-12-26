@@ -5,9 +5,9 @@ import { NotificationsService } from '../notifications/notifications.service';
 import { toIntlLocale } from '../../common/utils/app-locale';
 import { accountNoticeCopy } from './account-notice-i18n';
 
-export type AccountNoticeEvent = 'deleted' | 'restored';
+export type AccountNoticeEvent = 'deleted' | 'restored' | 'archived' | 'unarchived';
 
-/** Tells the other members of an account that its owner deleted or restored it. */
+/** Tells the other members of an account that its owner deleted, restored, archived or unarchived it. */
 @Injectable()
 export class AccountNoticeService {
   private readonly logger = new Logger(AccountNoticeService.name);
@@ -44,7 +44,7 @@ export class AccountNoticeService {
           copy.title,
           copy.body,
           { accountId },
-          event === 'deleted' ? 'account_deleted' : 'account_restored',
+          `account_${event}` as const,
         ),
         this.mail.sendAccountNoticeEmail({
           to: user.email,

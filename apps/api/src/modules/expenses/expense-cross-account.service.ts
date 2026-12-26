@@ -218,10 +218,13 @@ export class ExpenseCrossAccountService {
     // The caller must be a non-viewer member of the target account.
     const membership = await this.prisma.accountMember.findUnique({
       where: { accountId_userId: { accountId: targetAccountId, userId } },
-      select: { role: true, account: { select: { deletedAt: true } } },
+      select: { role: true, account: { select: { deletedAt: true, archivedAt: true } } },
     });
     if (!membership || membership.account?.deletedAt) {
       throw new ForbiddenException('Not a member of the target account');
+    }
+    if (membership.account?.archivedAt) {
+      throw new ForbiddenException({ code: 'ACCOUNT_ARCHIVED', message: 'This account is archived' });
     }
     if (membership.role === 'viewer') {
       throw new ForbiddenException('You have view-only access to the target account');

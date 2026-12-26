@@ -16,6 +16,7 @@ import { useSettingsPane } from '../SettingsPaneContext';
 import { fontFamilies } from '@/theme/typography';
 import { confirmDeleteAccount } from './confirmDeleteAccount';
 import { RecentlyDeletedAccounts } from './RecentlyDeletedAccounts';
+import { ArchivedAccounts } from './ArchivedAccounts';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -169,8 +170,9 @@ export function AccountsSettings() {
   const { bottomInset } = useSettingsPane();
   const { accounts, currentAccountId, deleteAccount } = useAccountStore();
 
+  // An archived account being looked at is listed by `ArchivedAccounts`, not here.
   const activeAccounts = accounts.filter(
-    (a) => !(a.type === 'trip' && a.tripStatus === 'archived'),
+    (a) => !a.archivedAt && !(a.type === 'trip' && a.tripStatus === 'archived'),
   );
   const archivedTrips = accounts.filter(
     (a) => a.type === 'trip' && a.tripStatus === 'archived',
@@ -212,6 +214,8 @@ export function AccountsSettings() {
           ))}
         </>
       )}
+
+      <ArchivedAccounts />
 
       <RecentlyDeletedAccounts />
 

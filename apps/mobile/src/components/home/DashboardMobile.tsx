@@ -11,6 +11,7 @@ import { SafeToSpendSheet } from '@/components/home/SafeToSpendSheet';
 import { InvestmentCard, renderHomeWidget, type HomeWidgetContext } from '@/components/home/HomeWidgetSwitch';
 import type { QuickActionKey } from '@/stores/quickActionStore';
 import { DemoBanner } from '@/components/demo/DemoBanner';
+import { ArchivedBanner } from '@/components/account/ArchivedBanner';
 import { IosInstallCard } from '@/components/home/IosInstallCard';
 import { useDashboardReadiness } from '@/hooks/useDashboardReadiness';
 import { useForYouSuggestion } from '@/features/forYou/useForYouSuggestion';
@@ -143,6 +144,7 @@ export function DashboardMobile() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <DemoBanner />
+      <ArchivedBanner />
       {/* Orange Hero Header — the controls row + divider are hidden on desktop
           web, where WebTopBar provides account/currency/alerts/settings. */}
       {!isDesktopWeb && (

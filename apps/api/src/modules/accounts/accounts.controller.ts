@@ -61,6 +61,23 @@ export class AccountsController {
     return this.accountsService.findRemovedForMember(req.user.id);
   }
 
+  // Also before `:id`.
+  @Get('archived')
+  async findArchived(@Req() req: AuthenticatedRequest) {
+    return this.accountsService.findArchivedForUser(req.user.id);
+  }
+
+  @Post(':id/archive')
+  async archive(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    return this.accountsService.archive(id, req.user.id);
+  }
+
+  @Post(':id/unarchive')
+  @UseGuards(AccountLimitGuard)
+  async unarchive(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    return this.accountsService.unarchive(id, req.user.id);
+  }
+
   @Post(':id/restore')
   @UseGuards(AccountLimitGuard)
   async restore(@Req() req: AuthenticatedRequest, @Param('id') id: string) {

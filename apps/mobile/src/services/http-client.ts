@@ -171,8 +171,8 @@ export class HttpClient {
       // `{ message, code }` (the OAuth consent routes answer RFC 6749 `{ error, error_description }`)
       // read it from here; nothing else changes for existing callers.
       apiError.body = error;
-      // The owner deleted the account this request named: the app must move off it.
-      if (apiError.code === 'ACCOUNT_DELETED') this.accountDeletedHandler?.();
+      // The owner deleted or archived the account this request named: the app must reload its list.
+      if (apiError.code === 'ACCOUNT_DELETED' || apiError.code === 'ACCOUNT_ARCHIVED') this.accountDeletedHandler?.();
       throw apiError;
     }
 

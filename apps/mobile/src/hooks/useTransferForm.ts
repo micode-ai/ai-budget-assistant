@@ -182,7 +182,7 @@ export function useTransferForm({ onSaved, prefill }: TransferFormOptions) {
   );
 
   const otherAccounts = useMemo(
-    () => accounts.filter((a) => a.id !== fromAccountId),
+    () => accounts.filter((a) => a.id !== fromAccountId && !a.archivedAt),
     [accounts, fromAccountId],
   );
 

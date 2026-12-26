@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { randomUUID } from 'crypto';
 import { PrismaService } from '../../../database/prisma.service';
 import { AiToolsService } from './ai-tools.service';
@@ -96,6 +96,14 @@ export class ChatActionLifecycleService {
     }
 
     const effectiveAccountId = pendingData.accountId || accountId || '';
+    // A bot's Confirm button reaches this with no guard in front, possibly after an archive.
+    const target = await this.prisma.account.findUnique({
+      where: { id: effectiveAccountId },
+      select: { archivedAt: true },
+    });
+    if (target?.archivedAt) {
+      throw new ForbiddenException({ code: 'ACCOUNT_ARCHIVED', message: 'This account is archived' });
+    }
 
     const execData = pendingData.actionType === 'create_expenses'
       ? applyBatchOverrides(pendingData.data as Record<string, unknown>, overrides)

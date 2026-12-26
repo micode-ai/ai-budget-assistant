@@ -150,6 +150,17 @@ Właściciel konta też nie widzi szczegółów. Tylko Ty możesz edytować, usu
 - **Edytor** — moze dodawac i edytowac wydatki, przychody i budzety
 - **Obserwator** — moze tylko przegladac dane (dostep tylko do odczytu)
 
+## Archiwizowanie konta
+
+Dla konta, którego już nie używasz, ale chcesz je zachować: zamknięta działalność, wspólny budżet, z którego się wycofaliście. Może to zrobić tylko Właściciel i zawsze można to cofnąć. Podróże mają osobne archiwizowanie, a konta domyślnego nie można zarchiwizować.
+
+1. Otwórz **Ustawienia → Konta** i dotknij konta
+2. Dotknij **Zarchiwizuj konto** i potwierdź
+
+Zarchiwizowane konto znika z przełącznika kont, botów i importów i jest tylko do odczytu. Przypomnienia i opłaty z subskrypcji ustają. Historia i pozostałe saldo portfela nadal liczą się w widoku **Wszystkie konta** i w **Majątku netto**, z oznaczeniem, że konto jest zarchiwizowane. Nie wlicza się do limitu kont w Twoim planie. Pozostali członkowie dostają powiadomienie push i e-mail.
+
+Aby zajrzeć do środka, znajdź je w sekcji **Zarchiwizowane konta** i dotknij **Otwórz**. **Przywróć z archiwum** przywraca konto; odnowień subskrypcji z czasu archiwizacji nie naliczamy.
+
 ## Usuwanie konta
 
 1. Otwórz Ustawienia konta

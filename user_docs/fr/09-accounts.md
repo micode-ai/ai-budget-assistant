@@ -150,6 +150,17 @@ Le propriétaire du compte n’y a pas accès non plus. Vous seul pouvez modifie
 - **Editeur** — peut ajouter et modifier les depenses, revenus et budgets
 - **Observateur** — peut uniquement consulter les donnees (acces en lecture seule)
 
+## Archiver un compte
+
+Pour un compte que vous n’utilisez plus mais voulez conserver : une activité arrêtée ou un foyer que vous ne partagez plus. Seul le Propriétaire peut le faire, et c’est réversible à tout moment. Les voyages ont leur propre archivage, et le compte par défaut ne peut pas être archivé.
+
+1. Ouvrez **Paramètres → Comptes** et touchez le compte
+2. Touchez **Archiver le compte** et confirmez
+
+Un compte archivé disparaît du sélecteur de comptes, des bots et des imports, et passe en lecture seule. Les rappels et les débits d’abonnements s’arrêtent. Son historique et le solde restant dans le portefeuille comptent toujours dans **Tous les comptes** et dans le **Patrimoine net**, avec la mention archivé. Il ne compte pas dans la limite de comptes de votre forfait. Les autres membres reçoivent une notification push et un e-mail.
+
+Pour le consulter, trouvez-le sous **Comptes archivés** et touchez **Ouvrir**. **Désarchiver** le réactive ; les renouvellements d’abonnements manqués entre-temps ne sont pas débités.
+
 ## Supprimer un compte
 
 1. Ouvrez les Paramètres du compte

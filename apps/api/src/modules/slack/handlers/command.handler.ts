@@ -1,3 +1,4 @@
+import { LIVE_ACCOUNT } from '../../../common/utils/account-state';
 import { Injectable, Logger } from '@nestjs/common';
 import { SlackLinkService } from '../slack-link.service';
 import { SlackClientService } from '../slack-client.service';
@@ -146,7 +147,7 @@ export class CommandHandler {
   async handleAccount(userState: SlackUserState): Promise<void> {
     try {
       const memberships = await this.prisma.accountMember.findMany({
-        where: { userId: userState.userId },
+        where: { userId: userState.userId, account: LIVE_ACCOUNT },
         include: { account: { select: { id: true, name: true, currencyCode: true } } },
       });
 
@@ -247,14 +248,17 @@ export class CommandHandler {
 
   async handleAccountCallback(accountId: string, userState: SlackUserState): Promise<void> {
     try {
-      await this.linkService.updateDefaultAccount(userState.slackUserId, accountId);
-
       const membership = await this.prisma.accountMember.findFirst({
-        where: { userId: userState.userId, accountId },
+        where: { userId: userState.userId, accountId, account: LIVE_ACCOUNT },
         include: { account: { select: { name: true } } },
       });
+      if (!membership) {
+        await this.slackClient.sendText(userState.slackTeamId, userState.channel, t('somethingWrong', userState.language));
+        return;
+      }
+      await this.linkService.updateDefaultAccount(userState.slackUserId, accountId);
 
-      const name = membership?.account?.name ?? accountId;
+      const name = membership.account.name;
       await this.slackClient.sendText(
         userState.slackTeamId,
         userState.channel,

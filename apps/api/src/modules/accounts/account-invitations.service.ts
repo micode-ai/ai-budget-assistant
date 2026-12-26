@@ -34,6 +34,10 @@ export class AccountInvitationsService {
       where: { id: accountId },
     });
 
+    if (account?.archivedAt) {
+      throw new BadRequestException('This account is archived');
+    }
+
     if (!account || account.type === 'personal') {
       throw new BadRequestException('Invitations can only be created for shared, business, or investment accounts');
     }
@@ -206,6 +210,8 @@ export class AccountInvitationsService {
       throw new BadRequestException('This invitation has expired');
     }
 
+    await this.assertJoinable(invitation.accountId);
+
     // Check if already a member
     const existingMember = await this.prisma.accountMember.findUnique({
       where: { accountId_userId: { accountId: invitation.accountId, userId } },
@@ -279,6 +285,8 @@ export class AccountInvitationsService {
       });
     }
 
+    await this.assertJoinable(invitation.accountId);
+
     // action === 'accept' — same membership-creation logic as acceptInvitation()
     const existingMember = await this.prisma.accountMember.findUnique({
       where: { accountId_userId: { accountId: invitation.accountId, userId } },
@@ -320,5 +328,13 @@ export class AccountInvitationsService {
       where: { id: invitation.id },
       data: { status: 'declined' },
     });
+  }
+
+  /** An archived account takes no new members; the invitation stays usable after an unarchive. */
+  private async assertJoinable(accountId: string) {
+    const account = await this.prisma.account.findUnique({ where: { id: accountId }, select: { archivedAt: true } });
+    if (account?.archivedAt) {
+      throw new BadRequestException('This account is archived');
+    }
   }
 }

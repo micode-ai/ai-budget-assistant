@@ -150,6 +150,17 @@ O proprietário da conta também não consegue ver. Só você pode editar, elimi
 - **Editor** — pode adicionar e editar despesas, receitas e orçamentos
 - **Leitor** — só pode ver os dados (acesso só de leitura)
 
+## Arquivar uma conta
+
+Para uma conta que já não usa mas quer guardar: uma atividade que fechou ou um agregado que deixou de partilhar. Só o Proprietário o pode fazer e pode ser anulado em qualquer altura. As viagens têm o seu próprio arquivo e a conta predefinida não pode ser arquivada.
+
+1. Abra **Definições → Contas** e toque na conta
+2. Toque em **Arquivar conta** e confirme
+
+Uma conta arquivada sai do seletor de contas, dos bots e das importações e fica só de leitura. Os lembretes e os débitos de subscrições param. O histórico e o saldo que reste na carteira continuam a contar em **Todas as contas** e no **Património líquido**, assinalada como arquivada. Não conta para o limite de contas do seu plano. Os outros membros recebem uma notificação push e um e-mail.
+
+Para consultar, encontre-a em **Contas arquivadas** e toque em **Abrir**. **Desarquivar** recupera-a; as renovações de subscrições desse período não são cobradas.
+
 ## Eliminar uma conta
 
 1. Abra as Definições da conta

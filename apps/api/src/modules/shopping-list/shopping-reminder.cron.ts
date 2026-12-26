@@ -1,3 +1,4 @@
+import { LIVE_ACCOUNT } from '../../common/utils/account-state';
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { PrismaService } from '../../database/prisma.service';
@@ -32,7 +33,7 @@ export class ShoppingReminderCron {
   async handleShoppingReminders() {
     const since = new Date(Date.now() - 60 * 86_400_000);
     const accounts = await this.prisma.account.findMany({
-      where: { deletedAt: null, expenses: { some: { isDeleted: false, date: { gte: since }, items: { some: { canonicalName: { not: null }, isDeleted: false } } } } },
+      where: { ...LIVE_ACCOUNT, expenses: { some: { isDeleted: false, date: { gte: since }, items: { some: { canonicalName: { not: null }, isDeleted: false } } } } },
       select: { id: true },
     });
 

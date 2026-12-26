@@ -150,6 +150,17 @@ Auch der Kontoinhaber hat keinen Zugriff. Nur du kannst deine private Ausgabe be
 - **Bearbeiter** — kann Ausgaben, Einkommen und Budgets hinzufugen und bearbeiten
 - **Betrachter** — kann nur Daten anzeigen (Nur-Lese-Zugriff)
 
+## Konto archivieren
+
+Für ein Konto, das du nicht mehr nutzt, aber behalten möchtest: ein aufgegebenes Nebengewerbe oder ein Haushalt, den ihr nicht mehr teilt. Das kann nur der Eigentümer, und es lässt sich jederzeit rückgängig machen. Reisen haben eine eigene Archivierung, und dein Standardkonto lässt sich nicht archivieren.
+
+1. Öffne **Einstellungen → Konten** und tippe auf das Konto
+2. Tippe auf **Konto archivieren** und bestätige
+
+Ein archiviertes Konto verschwindet aus dem Kontowechsler, den Chat-Bots und Importen und ist nur noch lesbar. Erinnerungen und Abo-Buchungen enden. Verlauf und Restguthaben zählen weiter unter **Alle Konten** und im **Nettovermögen**, als archiviert gekennzeichnet. Es zählt nicht zum Kontenlimit deines Tarifs. Andere Mitglieder erhalten eine Push-Nachricht und eine E-Mail.
+
+Zum Ansehen findest du es unter **Archivierte Konten**; tippe auf **Öffnen**. **Dearchivieren** holt es zurück; in der Zwischenzeit fällige Abo-Verlängerungen werden nicht nachgebucht.
+
 ## Konto loschen
 
 1. Öffne die Kontoeinstellungen

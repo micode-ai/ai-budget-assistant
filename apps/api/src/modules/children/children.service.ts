@@ -213,9 +213,9 @@ export class ChildrenService {
     const child = await this.findOne(accountId, id);
     const membership = await this.prisma.accountMember.findUnique({
       where: { accountId_userId: { accountId: dto.targetAccountId, userId } },
-      select: { role: true, account: { select: { encryptionTier: true } } },
+      select: { role: true, account: { select: { encryptionTier: true, archivedAt: true } } },
     });
-    if (!membership || membership.role === 'viewer') {
+    if (!membership || membership.role === 'viewer' || membership.account.archivedAt) {
       throw new ForbiddenException('You cannot edit the target account');
     }
     if ((await this.attributionCount(child.id)) > 0) {

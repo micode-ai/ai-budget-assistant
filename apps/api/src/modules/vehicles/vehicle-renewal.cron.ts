@@ -1,3 +1,4 @@
+import { LIVE_ACCOUNT } from '../../common/utils/account-state';
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { PrismaService } from '../../database/prisma.service';
@@ -29,7 +30,7 @@ export class VehicleRenewalCron {
         this.prisma.vehicle.findMany({
           where: {
             isDeleted: false,
-            account: { deletedAt: null },
+            account: LIVE_ACCOUNT,
             OR: [
               { nextInsuranceDate: { not: null } },
               { nextInspectionDate: { not: null } },

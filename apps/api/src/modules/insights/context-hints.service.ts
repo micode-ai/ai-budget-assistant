@@ -318,7 +318,7 @@ export class ContextHintsService {
       where: { userId, account: { deletedAt: null } },
       select: {
         role: true,
-        account: { select: { id: true, name: true, encryptionTier: true, tripStatus: true } },
+        account: { select: { id: true, name: true, encryptionTier: true, tripStatus: true, archivedAt: true } },
       },
     });
   }
@@ -352,7 +352,7 @@ export class ContextHintsService {
    */
   private async otherAccountMerchants(accountId: string, memberships: MembershipRow[]): Promise<OtherAccountMerchant[]> {
     const eligible = memberships.filter(
-      (m) => m.role !== 'viewer' && (m.account.encryptionTier ?? 0) === 0 && m.account.tripStatus !== 'archived',
+      (m) => m.role !== 'viewer' && (m.account.encryptionTier ?? 0) === 0 && m.account.tripStatus !== 'archived' && !m.account.archivedAt,
     );
     if (!eligible.some((m) => m.account.id === accountId) || eligible.length < 2) return [];
     const names = new Map(eligible.map((m) => [m.account.id, m.account.name]));
@@ -397,6 +397,7 @@ export class ContextHintsService {
         m.role !== 'viewer' &&
         (m.account.encryptionTier ?? 0) === 0 &&
         m.account.tripStatus !== 'archived' &&
+        !m.account.archivedAt &&
         !excluded.has(m.account.id),
     );
     if (!eligible.some((m) => m.account.id === accountId) || eligible.length < 2) return [];

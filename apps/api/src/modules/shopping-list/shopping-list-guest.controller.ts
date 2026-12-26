@@ -38,7 +38,7 @@ export class ShoppingListGuestController {
    */
   private async findUsableList(token: string) {
     return this.prisma.shoppingList.findFirst({
-      where: { guestToken: token, isDeleted: false, isArchived: false },
+      where: { guestToken: token, isDeleted: false, isArchived: false, account: { archivedAt: null } },
       select: {
         id: true,
         name: true,

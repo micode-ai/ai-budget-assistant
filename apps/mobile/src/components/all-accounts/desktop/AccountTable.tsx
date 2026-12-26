@@ -110,7 +110,7 @@ export function AccountTable({ accounts, currency, loading, canToggle, onToggle,
                 />
                 <View style={styles.nameText}>
                   <Text style={styles.name} numberOfLines={1}>
-                    {a.name}
+                    {a.archived ? t('accounts.archivedName', { name: a.name }) : a.name}
                   </Text>
                   {a.shared && (
                     <Text style={styles.sub} numberOfLines={1}>

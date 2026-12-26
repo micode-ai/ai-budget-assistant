@@ -1,3 +1,4 @@
+import { LIVE_ACCOUNT } from '../../common/utils/account-state';
 import { Injectable, Logger, NotFoundException, ConflictException } from '@nestjs/common';
 import type { WishlistItem as WishlistRow } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
@@ -144,7 +145,7 @@ export class WishlistService {
     for await (const batch of paginateById<WishlistRow>(
       (cursor) =>
         this.prisma.wishlistItem.findMany({
-          where: { status: 'WAITING', remindAt: { lte: now }, account: { deletedAt: null } },
+          where: { status: 'WAITING', remindAt: { lte: now }, account: LIVE_ACCOUNT },
           orderBy: { id: 'asc' },
           take: BATCH,
           ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),

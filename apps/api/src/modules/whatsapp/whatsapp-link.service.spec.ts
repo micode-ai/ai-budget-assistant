@@ -38,6 +38,7 @@ function makePrismaMock() {
       update: jest.fn().mockResolvedValue(undefined),
       deleteMany: jest.fn().mockResolvedValue({ count: 0 }),
     },
+    account: { findUnique: jest.fn().mockResolvedValue({ archivedAt: null }) },
     accountMember: {
       findUnique: jest.fn(),
       count: jest.fn().mockResolvedValue(1),
@@ -169,7 +170,7 @@ describe('WhatsAppLinkService', () => {
       // actually reaches the returned object.
       expect(prisma.accountMember.findUnique).toHaveBeenCalledWith({
         where: { accountId_userId: { accountId: 'acct-1', userId: 'user-1' } },
-        select: { role: true },
+        select: { role: true, account: { select: { archivedAt: true } } },
       });
       expect(result?.accountRole).toBe('editor');
       // One account: the bots show no account line (ABA-812).

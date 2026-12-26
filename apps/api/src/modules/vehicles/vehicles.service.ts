@@ -138,9 +138,11 @@ export class VehiclesService {
     await this.findOne(accountId, id);
     const membership = await this.prisma.accountMember.findUnique({
       where: { accountId_userId: { accountId: dto.targetAccountId, userId } },
-      select: { role: true },
+      select: { role: true, account: { select: { archivedAt: true } } },
     });
-    if (!membership || membership.role === 'viewer') throw new ForbiddenException('You cannot edit the target account');
+    if (!membership || membership.role === 'viewer' || membership.account?.archivedAt) {
+      throw new ForbiddenException('You cannot edit the target account');
+    }
     const [fillUps, costs] = await Promise.all([
       this.prisma.fuelLog.count({ where: { vehicleId: id, expense: { isDeleted: false } } }),
       this.prisma.vehicleCost.count({ where: { vehicleId: id, kind: { not: 'none' }, expense: { isDeleted: false } } }),

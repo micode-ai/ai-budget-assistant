@@ -31,7 +31,7 @@ export class AccountLimitGuard implements CanActivate {
       await this.subscriptionsService.getOrCreateSubscription(userId);
 
     const accountCount = await this.prisma.account.count({
-      where: { ownerId: userId, isActive: true },
+      where: { ownerId: userId, isActive: true, archivedAt: null },
     });
 
     const limit = ACCOUNT_LIMITS[subscription.tier] ?? 1;

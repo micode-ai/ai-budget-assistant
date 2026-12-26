@@ -1,3 +1,5 @@
+import { addCycle, type BillingCycle } from '../user-subscriptions/subscription-renewal.cron';
+import { LIVE_ACCOUNT } from '../../common/utils/account-state';
 import {
   Injectable,
   Logger,
@@ -42,7 +44,7 @@ export class AccountsService {
     // Validate account type limits
     if (dto.type === 'personal' || dto.type === 'business' || dto.type === 'investment') {
       const existing = await this.prisma.account.findFirst({
-        where: { ownerId: userId, type: dto.type, isActive: true },
+        where: { ownerId: userId, type: dto.type, isActive: true, archivedAt: null },
       });
       if (existing) {
         throw new ConflictException(
@@ -114,6 +116,8 @@ export class AccountsService {
       where: {
         userId,
         account: {
+          // Archived accounts have their own list (`findArchivedForUser`), so no picker has to skip them.
+          archivedAt: null,
           OR: [
             { isActive: true },
             // Include archived trips even if isActive was set to false during archiving
@@ -160,6 +164,7 @@ export class AccountsService {
 
   async update(accountId: string, userId: string, dto: UpdateAccountDto) {
     await this.validateAccess(accountId, userId, 'owner');
+    await this.assertNotArchived(accountId);
 
     const updated = await this.prisma.account.update({
       where: { id: accountId },
@@ -197,6 +202,7 @@ export class AccountsService {
    */
   async setCategoryFixed(accountId: string, userId: string, categoryId: string, fixed: boolean) {
     await this.validateAccess(accountId, userId, 'editor');
+    await this.assertNotArchived(accountId);
     const category = await this.prisma.category.findFirst({
       where: {
         isDeleted: false,
@@ -318,7 +324,7 @@ export class AccountsService {
     // The same one-per-type rule `create` applies, against the account's owner.
     if (account.type === 'personal' || account.type === 'business' || account.type === 'investment') {
       const existing = await this.prisma.account.findFirst({
-        where: { ownerId: account.ownerId, type: account.type, isActive: true },
+        where: { ownerId: account.ownerId, type: account.type, isActive: true, archivedAt: null },
       });
       if (existing) {
         throw new ConflictException(
@@ -329,7 +335,8 @@ export class AccountsService {
 
     const restored = await this.prisma.account.update({
       where: { id: accountId },
-      data: { isActive: true, deletedAt: null },
+      // A restored account comes back live: the limit and type rules above were checked for that.
+      data: { isActive: true, deletedAt: null, archivedAt: null },
     });
     if (this.notices) {
       void this.notices
@@ -337,6 +344,103 @@ export class AccountsService {
         .catch(logFireAndForget(this.logger, 'AccountsService.restore#notify'));
     }
     return restored;
+  }
+
+  // ---- Archive (a finished account: read-only and out of every picker, reversible) ----
+
+  async archive(accountId: string, userId: string) {
+    await this.validateAccess(accountId, userId, 'owner');
+
+    const account = await this.prisma.account.findFirst({
+      where: { id: accountId, deletedAt: null },
+      select: { type: true },
+    });
+    if (!account) throw new NotFoundException('Account not found');
+    if (account.type === 'trip') {
+      throw new BadRequestException('A trip is closed with "Archive trip"');
+    }
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { defaultAccountId: true },
+    });
+    if (user?.defaultAccountId === accountId) {
+      throw new BadRequestException('Cannot archive your default account. Set a different default first.');
+    }
+
+    // `archivedAt: null` keeps a repeated tap from re-dating the archive and re-sending notices.
+    const { count } = await this.prisma.account.updateMany({
+      where: { id: accountId, ...LIVE_ACCOUNT },
+      data: { archivedAt: new Date() },
+    });
+    if (count > 0) this.sendNotice('archived', accountId, userId);
+    return { success: true };
+  }
+
+  async unarchive(accountId: string, userId: string, now = new Date()) {
+    await this.validateAccess(accountId, userId, 'owner');
+
+    const account = await this.prisma.account.findFirst({
+      where: { id: accountId, deletedAt: null },
+      select: { type: true, ownerId: true, archivedAt: true },
+    });
+    if (!account) throw new NotFoundException('Account not found');
+    if (!account.archivedAt) return { success: true };
+
+    if (account.type === 'personal' || account.type === 'business' || account.type === 'investment') {
+      const existing = await this.prisma.account.findFirst({
+        where: { ownerId: account.ownerId, type: account.type, isActive: true, archivedAt: null },
+      });
+      if (existing) {
+        throw new ConflictException(
+          `You already have a ${account.type} account. Only one ${account.type} account is allowed.`,
+        );
+      }
+    }
+
+    // Renewals that fell due while it was archived are skipped, not charged in one burst.
+    await this.skipMissedRenewals(accountId, now);
+    await this.prisma.account.update({ where: { id: accountId }, data: { archivedAt: null } });
+    this.sendNotice('unarchived', accountId, userId);
+    return { success: true };
+  }
+
+  async findArchivedForUser(userId: string) {
+    const memberships = await this.prisma.accountMember.findMany({
+      where: { userId, account: { archivedAt: { not: null }, deletedAt: null } },
+      include: { account: true },
+      orderBy: { account: { archivedAt: 'desc' } },
+    });
+    return memberships.map((m: (typeof memberships)[number]) => ({ ...m.account, myRole: m.role }));
+  }
+
+  private async skipMissedRenewals(accountId: string, now: Date) {
+    const today = new Date(now);
+    today.setHours(0, 0, 0, 0);
+    const overdue = await this.prisma.userSubscription.findMany({
+      where: { accountId, isActive: true, nextRenewalDate: { lt: today } },
+      select: { id: true, nextRenewalDate: true, billingCycle: true },
+    });
+    for (const sub of overdue) {
+      let next = new Date(sub.nextRenewalDate);
+      while (next < today) next = addCycle(next, sub.billingCycle as BillingCycle);
+      await this.prisma.userSubscription.update({ where: { id: sub.id }, data: { nextRenewalDate: next } });
+    }
+  }
+
+  private async assertNotArchived(accountId: string) {
+    const account = await this.prisma.account.findUnique({
+      where: { id: accountId },
+      select: { archivedAt: true },
+    });
+    if (account?.archivedAt) {
+      throw new ForbiddenException({ code: 'ACCOUNT_ARCHIVED', message: 'This account is archived' });
+    }
+  }
+
+  private sendNotice(event: 'archived' | 'unarchived', accountId: string, actorId: string) {
+    void this.notices
+      ?.notify(event, accountId, actorId)
+      .catch(logFireAndForget(this.logger, `AccountsService.${event}#notify`));
   }
 
   async validateAccess(
