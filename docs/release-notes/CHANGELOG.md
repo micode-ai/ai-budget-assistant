@@ -8,6 +8,23 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.61.0 - 2026-12-27
+
+**A tidier phone screen**
+
+- **More transactions on the screen**: everything you can filter by except the period moved behind one
+  **Filters** button; what is applied shows as chips you can remove with a tap (ABA-1056).
+- **The account menu shows the accounts again** instead of a wall of currencies (ABA-1056).
+- **Two rows of categories** in the expense and income forms (ABA-1056).
+- A compact total in Analytics and evenly sized buttons in the expense details (ABA-1056).
+
+**Improvements and fixes**
+
+- **"Nothing found" with a "Clear filters" button** when filters or a search leave the list empty, on
+  the phone and on desktop (ABA-1056).
+- A fill-up can be saved without the odometer reading (ABA-1055).
+- In the browser, form fields no longer stick out of their card (ABA-1056).
+
 ## 1.60.0 - 2026-12-26
 
 **Bank statements and files**
