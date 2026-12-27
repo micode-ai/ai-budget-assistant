@@ -904,7 +904,7 @@ function makeSplitDefenceService(opts: {
   // (the plain `prisma.expense.update` mock above is never invoked by that
   // code path) — returned so a test can assert on the real write, mirroring
   // how `makeTripShareCreateService` above exposes its own `tx`.
-  return { service, prisma, tx, splitFindMany, splitUpdateMany, splitCreateMany, itemFindMany };
+  return { service, prisma, tx, merchantRulesService, splitFindMany, splitUpdateMany, splitCreateMany, itemFindMany };
 }
 
 /** Every created row's amount, summed in cents so the assertion is exact. */
@@ -912,6 +912,29 @@ function createdSplitTotal(createMany: jest.Mock): number {
   const rows = createMany.mock.calls[0][0].data as Array<{ amount: number }>;
   return rows.reduce((cents, r) => cents + Math.round(r.amount * 100), 0) / 100;
 }
+
+describe('update() — merchant rule learning', () => {
+  const FOOD = '11111111-1111-4111-8111-111111111111';
+  const CAR = '22222222-2222-4222-8222-222222222222';
+
+  async function save(stored: string, sent: string) {
+    const { service, prisma, tx, merchantRulesService } = makeSplitDefenceService();
+    const row = { id: 'e-split-1', accountId: 'acc-1', amount: 240, merchant: 'Corner Shop', categoryId: stored };
+    prisma.expense.findFirst.mockResolvedValue(row);
+    tx.expense.findUnique.mockResolvedValue({ ...row, categoryId: sent });
+    prisma.category.findUnique.mockResolvedValue({ id: sent, accountId: 'acc-1', isSystem: false, isDeleted: false });
+    await service.update('acc-1', 'e-split-1', { categoryId: sent, notes: 'x' } as any);
+    return merchantRulesService.upsertRule;
+  }
+
+  it('learns from a changed category', async () => {
+    expect(await save(FOOD, CAR)).toHaveBeenCalledWith('acc-1', 'corner shop', CAR);
+  });
+
+  it('learns nothing when a save only repeats the stored category', async () => {
+    expect(await save(CAR, CAR)).not.toHaveBeenCalled();
+  });
+});
 
 describe('split invariant is defended after creation', () => {
   describe('update() — amount edit', () => {

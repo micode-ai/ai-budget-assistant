@@ -49,6 +49,7 @@ Händler werden automatisch erstellt wenn du Ausgaben hinzufügst. Der Händler-
 
 Die App lernt aus deinen Korrekturen. Jedes Mal, wenn du die Kategorie einer Ausgabe mit Händlernamen änderst, wird automatisch eine **Kategorieregel** gespeichert. Sobald dieser Händler das nächste Mal auftaucht — beim Import eines Kontoauszugs oder einer Wise-CSV, beim Scannen eines Kassenbons oder bei einer automatisch erfassten Bank-Benachrichtigung (Android) — wendet die App deine Regel an und weist die Kategorie automatisch zu.
 
+- Ein einzelner ungewöhnlicher Einkauf ändert die Regel nicht: Hat ein Händler bereits eine übliche Kategorie, wird eine neue erst gelernt, wenn drei seiner letzten zehn Ausgaben darin liegen
 - Erlernte Regeln erscheinen im Abschnitt **Kategorieregeln** unten auf dem Händler-Bildschirm
 - Tippe auf den Mülleimer, um eine Regel zu löschen
 - Tippe auf das Aktualisieren-Symbol neben einer Regel, um sie **erneut anzuwenden** — dabei werden die Ausgaben dieses Händlers gesucht, die bereits einer anderen Kategorie zugeordnet sind, und es wird angeboten, sie ebenfalls in die Kategorie der Regel zu verschieben, damit ältere Ausgaben mit später gelernten Regeln nachziehen

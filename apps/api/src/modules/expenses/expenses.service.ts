@@ -615,9 +615,13 @@ export class ExpensesService {
           .retractShared(accountId, expense.id)
           .catch(logFireAndForget(this.logger, 'ExpensesService.retractShared'));
       }
-      // A learned rule is an account-wide list of merchant names.
-      if (!willBePrivate && updated?.merchant && dto.categoryId !== undefined && resolvedCategoryId) {
-        const merchantNormalized = updated.merchant.trim().toLowerCase();
+      // A learned rule is an account-wide list of merchant names. The edit form sends categoryId on
+      // every save, so only a real change of the category or the merchant is a correction.
+      const merchantNormalized = updated?.merchant?.trim().toLowerCase();
+      const corrected =
+        resolvedCategoryId !== expense.categoryId ||
+        merchantNormalized !== expense.merchant?.trim().toLowerCase();
+      if (!willBePrivate && merchantNormalized && dto.categoryId !== undefined && resolvedCategoryId && corrected) {
         this.merchantRules
           .upsertRule(accountId, merchantNormalized, resolvedCategoryId)
           .catch(logFireAndForget(this.logger, 'ExpensesService.upsertMerchantRule'));

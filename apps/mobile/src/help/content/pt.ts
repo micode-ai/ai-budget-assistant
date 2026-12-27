@@ -4496,6 +4496,7 @@ Os comerciantes são criados automaticamente quando adiciona despesas — por in
 
 A aplicação aprende com as suas correções. Sempre que altera a categoria de uma despesa que tem nome de comerciante, é guardada automaticamente uma **regra de categoria**. Da próxima vez que esse comerciante aparecer — num extrato bancário importado ou num CSV do Wise, num talão digitalizado ou numa notificação bancária capturada automaticamente (Android) — a aplicação aplica a sua regra e atribui a categoria sem qualquer correção manual.
 
+- Uma compra invulgar não altera a regra: se um comerciante já tem uma categoria habitual, uma nova só é aprendida quando três das suas últimas dez despesas estiverem nela
 - As regras aprendidas aparecem na secção **Regras de categoria**, no fundo do ecrã Comerciantes
 - Cada linha mostra o nome do comerciante e a categoria a que corresponde
 - Toque no ícone do caixote do lixo para eliminar uma regra (a aplicação deixa de atribuir essa categoria automaticamente)

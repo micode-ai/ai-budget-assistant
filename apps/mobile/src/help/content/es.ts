@@ -4396,6 +4396,7 @@ Los comercios se crean automáticamente al añadir gastos. Usa la pantalla de Co
 
 La app aprende de tus correcciones. Cada vez que cambias la categoría de un gasto que tiene nombre de comercio, se guarda automáticamente una **regla de categoría**. La próxima vez que ese comercio aparezca — en un extracto bancario o CSV de Wise importado, en un recibo escaneado o en una notificación bancaria capturada automáticamente (Android) —, la app aplica tu regla y asigna la categoría sin corrección manual.
 
+- Una compra inusual no cambia la regla: si un comercio ya tiene una categoría habitual, la nueva solo se aprende cuando tres de sus últimos diez gastos están en ella
 - Las reglas aprendidas aparecen en la sección **Reglas de categoría** al final de la pantalla Comercios
 - Toca el icono de papelera para eliminar una regla
 - Toca el icono de actualizar junto a una regla para **reaplicarla** — esto busca los gastos de ese comercio ya archivados bajo otra categoría y ofrece moverlos también a la categoría de la regla, para que los gastos antiguos se pongan al día con las reglas que aprendiste más tarde

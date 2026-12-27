@@ -51,6 +51,7 @@ Os estabelecimentos são criados automaticamente quando você adiciona despesas 
 
 O app aprende com as suas correções. Sempre que você muda a categoria de uma despesa que tem nome de estabelecimento, uma **regra de categoria** é salva automaticamente. Na próxima vez que esse estabelecimento aparecer — em um extrato bancário importado ou em um CSV do Wise, em um recibo escaneado ou em uma notificação bancária capturada automaticamente (Android) — o app aplica sua regra e atribui a categoria sem nenhuma correção manual.
 
+- Uma compra fora do comum não muda a regra: se um estabelecimento já tem uma categoria habitual, uma nova só é aprendida quando três das últimas dez despesas dele estiverem nela
 - As regras aprendidas aparecem na seção **Regras de categoria**, no final da tela Estabelecimentos
 - Cada linha mostra o nome do estabelecimento e a categoria correspondente
 - Toque no ícone de lixeira para excluir uma regra (o app deixa de atribuir essa categoria automaticamente)

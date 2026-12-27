@@ -4476,6 +4476,7 @@ Verkopers worden automatisch aangemaakt wanneer je uitgaven toevoegt — via han
 
 De app leert van je correcties. Elke keer dat je de categorie wijzigt van een uitgave met een verkopernaam, wordt automatisch een **categorieregel** opgeslagen. Zodra die verkoper weer opduikt — in een geïmporteerd bankafschrift of Wise-CSV, op een gescande bon, of via een automatisch vastgelegde bankmelding (Android) — past de app je regel toe en wijst de categorie automatisch toe, zonder handmatige correctie.
 
+- Eén ongewone aankoop verandert de regel niet: heeft een verkoper al een vaste categorie, dan wordt een nieuwe pas geleerd als drie van de laatste tien uitgaven erin staan
 - Geleerde regels verschijnen in de sectie **Categorieregels** onderaan het scherm Verkopers
 - Elke rij toont de verkopernaam en de categorie waarnaar deze wordt toegewezen
 - Tik op het prullenbakpictogram om een regel te verwijderen (de app wijst die categorie dan niet meer automatisch toe)

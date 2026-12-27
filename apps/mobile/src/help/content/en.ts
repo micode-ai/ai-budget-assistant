@@ -4495,6 +4495,7 @@ Merchants are created automatically when you add expenses — from manual entry,
 
 The app learns from your corrections. Every time you change the category of an expense that has a merchant name, a **category rule** is saved automatically. The next time that merchant shows up — in an imported bank statement or Wise CSV, a scanned receipt, or an auto-captured bank notification (Android) — the app applies your rule and assigns the category without any manual fix.
 
+- One unusual purchase does not change the rule: if a merchant already has a usual category, a new one is learned only after three of its latest ten expenses are in it
 - Learned rules appear in the **Category rules** section at the bottom of the Merchants screen
 - Each row shows the merchant name and the category it maps to
 - Tap the trash icon to delete a rule (the app will no longer auto-assign that category)

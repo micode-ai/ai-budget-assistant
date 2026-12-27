@@ -10,7 +10,7 @@ function makePrisma() {
       delete: jest.fn(),
     },
     expense: {
-      findMany: jest.fn(),
+      findMany: jest.fn().mockResolvedValue([]),
       updateMany: jest.fn(),
     },
   };
@@ -53,6 +53,33 @@ describe('MerchantRulesService', () => {
       const service = new MerchantRulesService(prisma as any, makeCacheService() as any);
 
       await expect(service.upsertRule('acc1', 'biedronka', 'cat1')).rejects.toThrow('db down');
+    });
+  });
+
+  describe('upsertRule against the merchant habit', () => {
+    const learn = async (recent: string[], target: string) => {
+      const prisma = makePrisma();
+      prisma.expense.findMany.mockResolvedValue(recent.map((categoryId) => ({ categoryId })));
+      const service = new MerchantRulesService(prisma as any, makeCacheService() as any);
+      await service.upsertRule('acc1', 'corner shop', target);
+      expect(prisma.expense.findMany.mock.calls[0][0].where.accountId).toBe('acc1');
+      return prisma.merchantCategoryRule.upsert.mock.calls.length === 1;
+    };
+
+    it('does not learn one odd purchase in a shop with an established category', async () => {
+      expect(await learn(['car', 'food', 'food', 'food', 'food'], 'car')).toBe(false);
+    });
+
+    it('learns once the new category repeats', async () => {
+      expect(await learn(['car', 'car', 'car', 'food', 'food', 'food', 'food'], 'car')).toBe(true);
+    });
+
+    it('learns from the first correction when the shop has no habit yet', async () => {
+      expect(await learn(['car', 'food', 'food'], 'car')).toBe(true);
+    });
+
+    it('lets a correction back to the usual category repair a wrong rule', async () => {
+      expect(await learn(['food', 'car', 'car', 'car', 'car', 'food', 'food'], 'food')).toBe(true);
     });
   });
 

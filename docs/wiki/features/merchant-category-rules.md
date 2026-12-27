@@ -42,6 +42,14 @@ same merchant twice.
 merchant the same way before touching the table; `@@unique([accountId, merchantNormalized])` is
 what makes `upsertRule` idempotent per account.
 
+**One odd purchase is not a rule (ABA-1058).** `upsertRule` first looks at the merchant's latest
+expenses (`HABIT_WINDOW`, spend-eligible rows only). When another category already holds
+`HABIT_MIN` of them and the corrected category does not, nothing is learned. Before this, one
+non-food item bought in a grocery shop and filed by hand rewrote the rule, and every later scan and
+notification from that shop landed in the wrong category. The check runs after the write, so the
+corrected rows count: a repeated correction, or a bulk move of several rows, teaches as before, and
+so does a correction back to the usual category.
+
 **Three writers today, all fire-and-forget.**
 
 1. `ExpensesService.update()` — after a successful manual category change on an expense that has a
@@ -103,6 +111,9 @@ per-group checkbox is the entire mitigation.
 
 - Rules key on `merchant.trim().toLowerCase()` everywhere — never the raw merchant string, never a
   fuzzy match.
+- `upsertRule` is called after the expense is written, never before: the corrected row is evidence.
+- `ExpensesService.update()` learns only when the category or the merchant really changed. The edit form
+  sends `categoryId` on every save, so its presence alone is not a correction.
 - A rule is learned from a single manual edit **and** from bulk recategorization; a new write path
   that changes an expense's category should call `upsertRule` too, mirroring one of these two sites,
   or the win from teaching once quietly stops applying to that path.
@@ -128,3 +139,5 @@ that moves already-(mis)categorized expenses into a learned rule's target catego
 `categorize-uncategorized`'s Known gaps section called out; bank-notification capture turned out to
 already be a reader (shipped with ABA-294/295) and needed no code change, only a documentation
 correction on this page and on [bank-notification-capture](bank-notification-capture.md).
+[ABA-1058](https://github.com/micode-ai/ai-budget-assistant/issues/1101) — one odd purchase no longer rewrites an established merchant's rule, and a save that
+changes neither category nor merchant teaches nothing.

@@ -13,6 +13,11 @@ interface OwnedMerchantRule {
   category: { name: string; isArchived?: boolean };
 }
 
+/** How many of the merchant's latest expenses describe its habit. */
+const HABIT_WINDOW = 10;
+/** Expenses of one category within the window that make it a habit. */
+const HABIT_MIN = 3;
+
 @Injectable()
 export class MerchantRulesService {
   constructor(
@@ -20,12 +25,46 @@ export class MerchantRulesService {
     private readonly cacheService: CacheService,
   ) {}
 
+  /**
+   * Learns merchant -> category from a user's correction. Call it AFTER the expense is written:
+   * the corrected row is part of the evidence. One odd purchase in a shop with an established
+   * category is an exception, not a new rule, so it is not learned until it repeats.
+   */
   async upsertRule(accountId: string, merchantNormalized: string, categoryId: string): Promise<void> {
+    if (await this.contradictsHabit(accountId, merchantNormalized, categoryId)) return;
     await (this.prisma as any).merchantCategoryRule.upsert({
       where: { accountId_merchantNormalized: { accountId, merchantNormalized } },
       create: { accountId, merchantNormalized, categoryId },
       update: { categoryId },
     });
+  }
+
+  private async contradictsHabit(
+    accountId: string,
+    merchantNormalized: string,
+    categoryId: string,
+  ): Promise<boolean> {
+    const recent = await this.prisma.expense.findMany({
+      where: {
+        accountId,
+        isDeleted: false,
+        isPlanned: false,
+        isSplitReceivable: false,
+        isDebt: false,
+        encryptedPayload: null,
+        merchant: { equals: merchantNormalized, mode: 'insensitive' },
+        categoryId: { not: null },
+      },
+      select: { categoryId: true },
+      orderBy: [{ date: 'desc' }, { createdAt: 'desc' }],
+      take: HABIT_WINDOW,
+    });
+    const counts = new Map<string, number>();
+    for (const { categoryId: id } of recent) {
+      if (id) counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
+    if ((counts.get(categoryId) ?? 0) >= HABIT_MIN) return false;
+    return [...counts].some(([id, count]) => id !== categoryId && count >= HABIT_MIN);
   }
 
   async getRulesMap(accountId: string): Promise<Map<string, string>> {
