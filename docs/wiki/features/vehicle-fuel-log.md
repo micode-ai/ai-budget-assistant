@@ -70,7 +70,10 @@ Analytics rows open it; Settings → Vehicles links to it from each card.
 parking, tax, other); fuel stays in `FuelLog`, and one expense is one or the other (each write deletes the
 other row). `Vehicle.categoryRules` claims categories per kind; `applyVehicleCategoryRules` materialises them
 with `source = 'category'` and never touches a person's decision (`source = null`, including the `none`
-tombstone a removal leaves) or a fill-up. Stats carry `ownership`: the last 12 months by kind, monthly
+tombstone a removal leaves) or a fill-up. The engine is shared with pets
+(`common/utils/category-cost-rules.ts`); what a rule may claim is `common/utils/category-rule-eligibility.ts`, so a row
+whose expense was deleted, became planned or became a split receivable is released. Daily catch-up:
+`expenses/category-rules.cron.ts` (ABA-1057). Stats carry `ownership`: the last 12 months by kind, monthly
 average, km from the fill-ups in the window and all costs per km.
 
 **Receipt prefill** (`fuel-receipt-litres-ocr-prefill`): the receipt scan carries an optional `fuel {litres, pricePerLitre, fuelType}` read from the fuel line; `extractReceiptFuel` (`ai/utils/receipt-fuel.ts`) keeps it only when litres x price matches a line within 2%. The confirm card (`ReceiptFuelCard`) asks only for the odometer and, on save, writes the `FuelLog` (full tank). Vehicle: only one, else last used, else unique fuel-type match, else no card.

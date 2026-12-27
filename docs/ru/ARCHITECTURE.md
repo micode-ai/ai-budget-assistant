@@ -2559,12 +2559,12 @@ Expense (шифруется при E2EE, на горячем пути синхр
 | Часть | Расположение |
 |---|---|
 | Автомобили | `apps/api/src/modules/vehicles/` — `vehicles.service.ts`, чистые `fuel-stats.util.ts`, `vehicle-history.util.ts`, `vehicle-cost-rules.util.ts`, `service-interval.util.ts`, `vehicle-renewal.util.ts` |
-| Кроны автомобилей | `vehicle-cost-rules.cron.ts` (04:40), `vehicle-renewal.cron.ts` (08:00 — даты страховки, техосмотра и сервиса, напоминание по пробегу) |
+| Кроны автомобилей | `expenses/category-rules.cron.ts` (04:30, общий догон правил категорий детей, автомобилей и питомцев), `vehicle-renewal.cron.ts` (08:00 — даты страховки, техосмотра и сервиса, напоминание по пробегу) |
 | Журнал заправок из ботов | `apps/api/src/common/bot-receipt-fuel.ts` — кнопка «Добавить в журнал заправок» после отсканированного чека АЗС в Telegram, WhatsApp и Slack |
 | Питомцы | `apps/api/src/modules/pets/` — `pets.service.ts`, `pet-history.util.ts`, `pet-cost-rules.util.ts` |
-| Кроны питомцев | `pet-cost-rules.cron.ts` (04:45), `pet-reminder.cron.ts` (08:15 — даты прививок и обработки от паразитов) |
+| Кроны питомцев | `expenses/category-rules.cron.ts` (04:30, общий догон правил категорий детей, автомобилей и питомцев), `pet-reminder.cron.ts` (08:15 — даты прививок и обработки от паразитов) |
 | Дети | `apps/api/src/modules/children/` — `children.service.ts`, `child-product-rules.service.ts`, `child-statement.service.ts` + `child-statement.pdf.ts`; `ExpenseChildrenController` вешает маршруты отнесения на `/expenses` |
-| Крон и синхронизация детей | `child-category-rules.cron.ts` (04:30); `modules/sync/handlers/child.handler.ts`, `expense-child.handler.ts` |
+| Крон и синхронизация детей | `expenses/category-rules.cron.ts` (04:30, общий догон правил категорий детей, автомобилей и питомцев); `modules/sync/handlers/child.handler.ts`, `expense-child.handler.ts` |
 | Расчёт отнесения на детей | `apps/api/src/common/utils/child-attribution.ts`, зеркало в `packages/shared-utils` |
 | Коммунальные услуги | `apps/api/src/modules/utilities/` — `utilities.service.ts`, чистый `utility-stats.util.ts` |
 | Приложение | `src/components/{vehicles,pets,children}/` (телефон + `desktop/`), `src/features/{vehicles,pets,children}/`, `app/utilities/index.tsx`; списки автомобилей и питомцев используют общий `src/utils/accountListCache.ts` |

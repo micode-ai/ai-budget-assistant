@@ -103,7 +103,11 @@ device sync) reads them unchanged. It never touches an expense a person decided 
 row, live OR soft-deleted, or a line with a child — and every manual write path (`setExpenseChildren`,
 `setItemChild`, the `expense_child` sync handler) must write `source: null`, or the rule would undo a
 person's removal. Applied after expense create/update/bulk and sync pushes, plus a daily cron for imports
-and crons. Split receipts are skipped on purpose.
+and crons (`expenses/category-rules.cron.ts`). Split receipts are skipped on purpose.
+
+The child engine stays its own (shares, soft delete), but what may be claimed is shared with vehicles and pets
+(ABA-1057): `common/utils/category-rule-eligibility.ts`. Vehicles and pets also share the engine,
+`common/utils/category-cost-rules.ts`.
 
 ## Invariants
 

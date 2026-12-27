@@ -15,7 +15,8 @@ pets work like vehicles and children: **categories decide the pet**, a person ca
 
 - API: `apps/api/src/modules/pets/` — `pets.service.ts`, `pets.controller.ts`, pure `pet-history.util.ts`, `dto/index.ts`
 - Category rules (ABA-833): `pets/pet-cost-rules.util.ts` (`applyPetCategoryRules`, `parsePetCategoryRules`,
-  `PET_COST_NONE`), daily catch-up `pets/pet-cost-rules.cron.ts` (04:45); applied fire-and-forget beside the vehicle and
+  `PET_COST_NONE`) over the shared engine `common/utils/category-cost-rules.ts`, daily catch-up
+  `expenses/category-rules.cron.ts` (04:30, shared with vehicles and children); applied fire-and-forget beside the vehicle and
   child rules in `expenses/expenses.service.ts` (create, update), `expenses/expense-bulk.service.ts` and
   `sync/sync.service.ts`
 - Reminder cron: `pets/pet-reminder.cron.ts` (daily 08:15) over pure `pets/pet-reminder.util.ts`; push copy in
@@ -55,7 +56,8 @@ and splits a selection over 500 into consecutive requests (`chunkPetIds`), never
 
 **Category rules** (ABA-833, the vehicles' ABA-803 mechanism). `Pet.categoryRules` is `[{ categoryId, kind }]`;
 `applyPetCategoryRules` materialises it as `PetCost` rows with `source = 'category'`, releases rule rows whose expense
-left the category, was deleted or became planned (or whose pet no longer claims it), and skips split receivables. Two
+left the category or stopped qualifying (`common/utils/category-rule-eligibility.ts`: deleted, planned, split
+receivable), or whose pet no longer claims it. Two
 pets claiming one category: the oldest pet wins. Rules are set through `PATCH /pets/:id` (or `POST /pets`) with
 `categoryRules` — each category resolved as PK or `clientId`, live, `type: 'expense'`, visible to the account
 (own or global), stored as the PK — and applied at once; the response carries `rulesApplied {attributed, released}`.

@@ -65,4 +65,14 @@ describe('vehicle cost rules (ABA-803)', () => {
     await applyVehicleCategoryRules(db, 'acc');
     expect(db.vehicleCost.upsert.mock.calls[0][0].create.vehicleId).toBe('old');
   });
+
+  it('releases a rule row whose expense became a split receivable', async () => {
+    const db = make({
+      vehicles: [{ id: 'car', categoryRules: [{ categoryId: 'svc', kind: 'service' }] }],
+      ruleRows: [
+        { id: 'r-split', vehicleId: 'car', kind: 'service', expense: { categoryId: 'svc', isDeleted: false, isPlanned: false, isSplitReceivable: true } },
+      ],
+    });
+    expect((await applyVehicleCategoryRules(db, 'acc')).released).toBe(1);
+  });
 });

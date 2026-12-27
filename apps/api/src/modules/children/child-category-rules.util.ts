@@ -1,4 +1,5 @@
 import type { Prisma, PrismaClient } from '@prisma/client';
+import { RULE_ELIGIBLE_EXPENSE, RULE_EXPENSE_SELECT, ruleCategoryOf } from '../../common/utils/category-rule-eligibility';
 import { touchExpenses } from '../expenses/expense-touch.util';
 
 type Db = PrismaClient | Prisma.TransactionClient;
@@ -16,8 +17,9 @@ export interface ApplyResult {
  * so totals, statements, coverage and the device's sync all read it unchanged.
  * Idempotent; safe to call after any expense write and from a daily cron:
  *
- * - **Releases** a rule link whose expense left the category, was deleted,
- *   became planned, or whose child no longer claims the category.
+ * - **Releases** a rule link whose expense left the category or stopped
+ *   qualifying (`category-rule-eligibility.ts`), or whose child no longer
+ *   claims the category.
  * - **Attributes** an expense in a claimed category, unless a person already
  *   decided about it: any `source = null` link (live or soft-deleted — a removal
  *   is a decision too) or any receipt line assigned to a child.
@@ -46,12 +48,12 @@ export async function applyChildCategoryRules(db: Db, accountId: string): Promis
       id: true,
       childId: true,
       expenseId: true,
-      expense: { select: { categoryId: true, isDeleted: true, isPlanned: true } },
+      expense: { select: RULE_EXPENSE_SELECT },
     },
   });
   const stale = ruleLinks.filter((l) => {
-    if (l.expense.isDeleted || l.expense.isPlanned || !l.expense.categoryId) return true;
-    return !(childrenByCategory.get(l.expense.categoryId) ?? []).includes(l.childId);
+    const categoryId = ruleCategoryOf(l.expense);
+    return !categoryId || !(childrenByCategory.get(categoryId) ?? []).includes(l.childId);
   });
   if (stale.length > 0) {
     await db.expenseChild.updateMany({
@@ -67,9 +69,7 @@ export async function applyChildCategoryRules(db: Db, accountId: string): Promis
     const expenses = await db.expense.findMany({
       where: {
         accountId,
-        isDeleted: false,
-        isPlanned: false,
-        isSplitReceivable: false,
+        ...RULE_ELIGIBLE_EXPENSE,
         categoryId: { in: [...childrenByCategory.keys()] },
         expenseChildren: { none: { source: null } },
         items: { none: { childId: { not: null }, isDeleted: false } },

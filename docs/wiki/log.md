@@ -624,6 +624,7 @@ Newest last within each section.
 - 2026-12-26 · [ABA-1054](https://github.com/micode-ai/ai-budget-assistant/issues/1097) — a shared statement file opens the import preview; it bypasses the receipt queue, and banks may send it as `application/octet-stream` — `features/share-to-capture.md`.
 - 2026-12-26 · [ABA-1055](https://github.com/micode-ai/ai-budget-assistant/issues/1098) — a fill-up may lack an odometer: its litres go to the next full tank with a reading, and readings are aggregated only through `withReading` — `features/vehicle-fuel-log.md`.
 - 2026-12-27 · [ABA-1056](https://github.com/micode-ai/ai-budget-assistant/issues/1099) — phone layout: filters live in one sheet, the account menu has a single scrolling area, browser inputs get `min-width: 0` — `features/phone-transactions-screen.md`, `account-switch-reload.md`, `web-build-and-hosting.md`
+- 2026-12-27 · [ABA-1057](https://github.com/micode-ai/ai-budget-assistant/issues/1100) — vehicle and pet category rules share one engine, all three share the eligibility filter and one cron; a split receivable now releases the automatic link; pages: pet-costs, vehicle-fuel-log, child-costs.
 
 ## Queries
 

@@ -84,4 +84,14 @@ describe('pet cost rules (ABA-833)', () => {
     expect(await applyPetCategoryRules(db, 'acc')).toEqual({ attributed: 0, released: 0 });
     expect(db.expense.findMany).not.toHaveBeenCalled();
   });
+
+  it('releases a rule row whose expense became a split receivable', async () => {
+    const db = make({
+      pets: [{ id: 'yoka', categoryRules: [{ categoryId: 'vet', kind: 'vet' }] }],
+      ruleRows: [
+        { id: 'r-split', petId: 'yoka', kind: 'vet', expense: { categoryId: 'vet', isDeleted: false, isPlanned: false, isSplitReceivable: true } },
+      ],
+    });
+    expect((await applyPetCategoryRules(db, 'acc')).released).toBe(1);
+  });
 });

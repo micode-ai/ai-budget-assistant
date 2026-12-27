@@ -1,4 +1,6 @@
 import type { Prisma, PrismaClient } from '@prisma/client';
+import { applyCostCategoryRules, parseCostRules } from '../../common/utils/category-cost-rules';
+import { RULE_EXPENSE_SELECT } from '../../common/utils/category-rule-eligibility';
 
 type Db = PrismaClient | Prisma.TransactionClient;
 
@@ -17,13 +19,7 @@ export interface VehicleCategoryRule {
 
 /** Reads `Vehicle.categoryRules` defensively — it is JSON. */
 export function parseCategoryRules(value: unknown): VehicleCategoryRule[] {
-  if (!Array.isArray(value)) return [];
-  return value.filter(
-    (r): r is VehicleCategoryRule =>
-      !!r &&
-      typeof (r as VehicleCategoryRule).categoryId === 'string' &&
-      (VEHICLE_COST_KINDS as readonly string[]).includes((r as VehicleCategoryRule).kind),
-  );
+  return parseCostRules(value, VEHICLE_COST_KINDS);
 }
 
 /**
@@ -31,8 +27,8 @@ export function parseCategoryRules(value: unknown): VehicleCategoryRule[] {
  * the vehicle claims is that vehicle's cost of the claimed kind. Materialised
  * as `VehicleCost` rows with `source = 'category'`; idempotent.
  *
- * - Releases rule rows whose expense left the category, was deleted or became
- *   planned, or whose vehicle no longer claims the category with that kind.
+ * - Releases rule rows whose expense left the category or stopped qualifying
+ *   (`category-rule-eligibility.ts`), or whose vehicle no longer claims the category with that kind.
  * - Attributes an expense in a claimed category unless a person decided about
  *   it: a `source = null` cost row (including a `none` tombstone) or a fill-up.
  * - When two vehicles claim one category, the first (oldest) vehicle wins.
@@ -41,53 +37,42 @@ export async function applyVehicleCategoryRules(
   db: Db,
   accountId: string,
 ): Promise<{ attributed: number; released: number }> {
-  const vehicles = await db.vehicle.findMany({
-    where: { accountId, isDeleted: false },
-    select: { id: true, categoryRules: true },
-    orderBy: { createdAt: 'asc' },
-  });
-  const byCategory = new Map<string, { vehicleId: string; kind: VehicleCostKind }>();
-  for (const v of vehicles) {
-    for (const r of parseCategoryRules(v.categoryRules)) {
-      if (!byCategory.has(r.categoryId)) byCategory.set(r.categoryId, { vehicleId: v.id, kind: r.kind });
-    }
-  }
-
-  const ruleRows = await db.vehicleCost.findMany({
-    where: { accountId, source: 'category' },
-    select: { id: true, vehicleId: true, kind: true, expense: { select: { categoryId: true, isDeleted: true, isPlanned: true } } },
-  });
-  const stale = ruleRows.filter((r) => {
-    if (r.expense.isDeleted || r.expense.isPlanned || !r.expense.categoryId) return true;
-    const want = byCategory.get(r.expense.categoryId);
-    return !want || want.vehicleId !== r.vehicleId || want.kind !== r.kind;
-  });
-  if (stale.length > 0) await db.vehicleCost.deleteMany({ where: { id: { in: stale.map((r) => r.id) } } });
-
-  let attributed = 0;
-  if (byCategory.size > 0) {
-    const expenses = await db.expense.findMany({
-      where: {
-        accountId,
-        isDeleted: false,
-        isPlanned: false,
-        isSplitReceivable: false,
-        categoryId: { in: [...byCategory.keys()] },
-        fuelLog: { is: null },
-        OR: [{ vehicleCost: { is: null } }, { vehicleCost: { is: { source: 'category' } } }],
-      },
-      select: { id: true, categoryId: true, vehicleCost: { select: { vehicleId: true, kind: true } } },
-    });
-    for (const e of expenses) {
-      const want = byCategory.get(e.categoryId!)!;
-      if (e.vehicleCost && e.vehicleCost.vehicleId === want.vehicleId && e.vehicleCost.kind === want.kind) continue;
-      await db.vehicleCost.upsert({
-        where: { expenseId: e.id },
-        create: { accountId, vehicleId: want.vehicleId, expenseId: e.id, kind: want.kind, source: 'category' },
-        update: { vehicleId: want.vehicleId, kind: want.kind, source: 'category' },
+  return applyCostCategoryRules<VehicleCostKind>(accountId, {
+    loadOwners: () =>
+      db.vehicle.findMany({
+        where: { accountId, isDeleted: false },
+        select: { id: true, categoryRules: true },
+        orderBy: { createdAt: 'asc' },
+      }),
+    parseRules: parseCategoryRules,
+    loadRuleRows: async () => {
+      const rows = await db.vehicleCost.findMany({
+        where: { accountId, source: 'category' },
+        select: { id: true, vehicleId: true, kind: true, expense: { select: RULE_EXPENSE_SELECT } },
       });
-      attributed++;
-    }
-  }
-  return { attributed, released: stale.length };
+      return rows.map((r) => ({ id: r.id, ownerId: r.vehicleId, kind: r.kind, expense: r.expense }));
+    },
+    deleteRows: (ids) => db.vehicleCost.deleteMany({ where: { id: { in: ids } } }),
+    loadCandidates: async (where) => {
+      const rows = await db.expense.findMany({
+        where: {
+          ...where,
+          fuelLog: { is: null },
+          OR: [{ vehicleCost: { is: null } }, { vehicleCost: { is: { source: 'category' } } }],
+        },
+        select: { id: true, categoryId: true, vehicleCost: { select: { vehicleId: true, kind: true } } },
+      });
+      return rows.map((e) => ({
+        id: e.id,
+        categoryId: e.categoryId,
+        current: e.vehicleCost ? { ownerId: e.vehicleCost.vehicleId, kind: e.vehicleCost.kind } : null,
+      }));
+    },
+    attribute: (expenseId, { ownerId: vehicleId, kind }) =>
+      db.vehicleCost.upsert({
+        where: { expenseId },
+        create: { accountId, vehicleId, expenseId, kind, source: 'category' },
+        update: { vehicleId, kind, source: 'category' },
+      }),
+  });
 }

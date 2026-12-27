@@ -2533,12 +2533,12 @@ Category rules (vehicles, pets, children):
 | Part | Location |
 |---|---|
 | Vehicles | `apps/api/src/modules/vehicles/` — `vehicles.service.ts`, pure `fuel-stats.util.ts`, `vehicle-history.util.ts`, `vehicle-cost-rules.util.ts`, `service-interval.util.ts`, `vehicle-renewal.util.ts` |
-| Vehicle crons | `vehicle-cost-rules.cron.ts` (04:40), `vehicle-renewal.cron.ts` (08:00 — insurance / inspection / service dates and the km service nudge) |
+| Vehicle crons | `expenses/category-rules.cron.ts` (04:30, one catch-up for child, vehicle and pet category rules), `vehicle-renewal.cron.ts` (08:00 — insurance / inspection / service dates and the km service nudge) |
 | Bot fuel log | `apps/api/src/common/bot-receipt-fuel.ts` — "Add to fuel log" after a scanned fuel receipt in Telegram, WhatsApp and Slack |
 | Pets | `apps/api/src/modules/pets/` — `pets.service.ts`, `pet-history.util.ts`, `pet-cost-rules.util.ts` |
-| Pet crons | `pet-cost-rules.cron.ts` (04:45), `pet-reminder.cron.ts` (08:15 — vaccination and parasite-treatment dates) |
+| Pet crons | `expenses/category-rules.cron.ts` (04:30, one catch-up for child, vehicle and pet category rules), `pet-reminder.cron.ts` (08:15 — vaccination and parasite-treatment dates) |
 | Children | `apps/api/src/modules/children/` — `children.service.ts`, `child-product-rules.service.ts`, `child-statement.service.ts` + `child-statement.pdf.ts`; `ExpenseChildrenController` mounts the attribution routes under `/expenses` |
-| Child crons and sync | `child-category-rules.cron.ts` (04:30); `modules/sync/handlers/child.handler.ts`, `expense-child.handler.ts` |
+| Child crons and sync | `expenses/category-rules.cron.ts` (04:30, one catch-up for child, vehicle and pet category rules); `modules/sync/handlers/child.handler.ts`, `expense-child.handler.ts` |
 | Child attribution maths | `apps/api/src/common/utils/child-attribution.ts`, mirrored in `packages/shared-utils` |
 | Utilities | `apps/api/src/modules/utilities/` — `utilities.service.ts`, pure `utility-stats.util.ts` |
 | App | `src/components/{vehicles,pets,children}/` (phone + `desktop/`), `src/features/{vehicles,pets,children}/`, `app/utilities/index.tsx`; vehicle and pet lists share `src/utils/accountListCache.ts` |

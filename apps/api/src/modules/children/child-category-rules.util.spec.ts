@@ -58,12 +58,13 @@ describe('applyChildCategoryRules (ABA-802)', () => {
         { id: 'l-ok', childId: 'kid', expenseId: 'e1', expense: { categoryId: 'cat-m', isDeleted: false, isPlanned: false } },
         { id: 'l-moved', childId: 'kid', expenseId: 'e2', expense: { categoryId: 'cat-food', isDeleted: false, isPlanned: false } },
         { id: 'l-deleted', childId: 'kid', expenseId: 'e3', expense: { categoryId: 'cat-m', isDeleted: true, isPlanned: false } },
+        { id: 'l-split', childId: 'kid', expenseId: 'e5', expense: { categoryId: 'cat-m', isDeleted: false, isPlanned: false, isSplitReceivable: true } },
         { id: 'l-other', childId: 'old-kid', expenseId: 'e4', expense: { categoryId: 'cat-m', isDeleted: false, isPlanned: false } },
       ],
     });
     const res = await applyChildCategoryRules(db, 'acc');
-    expect(res.released).toBe(3);
-    expect(db.expenseChild.updateMany.mock.calls[0][0].where).toEqual({ id: { in: ['l-moved', 'l-deleted', 'l-other'] } });
+    expect(res.released).toBe(4);
+    expect(db.expenseChild.updateMany.mock.calls[0][0].where).toEqual({ id: { in: ['l-moved', 'l-deleted', 'l-split', 'l-other'] } });
   });
 
   it('splits an expense equally between two children claiming one category, summing to 1', async () => {
