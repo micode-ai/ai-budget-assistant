@@ -13,8 +13,9 @@ receipt). Analytics and the inflation index keep reading the shelf price.
 
 ## Entry points
 
-- `apps/api/src/modules/ai/services/ocr.service.ts` — `lineDiscount` in the strict item schema and
-  the "Per-line discount" prompt rule; `validateAndNormalizeReceipt` runs the steps below
+- `apps/api/src/modules/ai/utils/receipt-prompt.util.ts` — `lineDiscount` in the strict item schema and
+  the "Per-line discount" prompt rule
+- `apps/api/src/modules/ai/utils/receipt-normalize.util.ts` — `validateAndNormalizeReceipt` runs the steps below
 - `apps/api/src/modules/ai/utils/receipt-discount.ts` — `normalizeLineDiscounts`,
   `extractReceiptDiscounts` (positional attachment), `reconcileLineDiscounts`
 - `apps/api/src/modules/ai/utils/receipt-reconcile.ts` — `isDiscountAlreadyInLines`

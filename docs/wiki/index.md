@@ -63,6 +63,7 @@ the section you came for — it states what must not break and why. A missing se
 - [account-restore](features/account-restore.md) — bringing a deleted account back for 30 days, and why crons must skip deleted accounts
 
 ### Receipts
+- [receipt-ocr](features/receipt-ocr.md) — the model reading of a receipt: entry points, prompt, result normalization
 - [receipt-vault](features/receipt-vault.md) — browse and find saved receipts by merchant, date, amount; phone grid and desktop table
 - [expense-documents](features/expense-documents.md) — attach invoice PDFs / warranty photos (3 x 5 MB) to an expense
 - [income-documents](features/income-documents.md) — payslips and issued invoices on an income, readable by its author only

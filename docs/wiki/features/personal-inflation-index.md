@@ -12,8 +12,8 @@ Laspeyres inflation index over the products this user actually buys. Free for ev
 ## Entry points
 
 - `apps/api/src/modules/price-history/` — service, controller, `canonical-name-parse.util.ts`
-- `apps/api/src/modules/ai/services/ocr.service.ts` — the `canonicalName rules` prompt block and
-  `buildCanonicalNameFallback`
+- `apps/api/src/modules/ai/prompts/canonical-name-rules.ts` — the `canonicalName rules` prompt block
+- `apps/api/src/modules/ai/utils/receipt-normalize.util.ts` — `buildCanonicalNameFallback`
 - Mobile: `apps/mobile/src/stores/priceHistoryStore.ts`, `src/services/priceHistory.api.ts`,
   `src/components/analytics/InflationIndexSection.tsx`, `app/settings/products.tsx` →
   `src/components/settings/products/ProductsSettings.tsx`, which delegates its rename and merge

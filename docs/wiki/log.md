@@ -628,6 +628,7 @@ Newest last within each section.
 - 2026-12-27 · [ABA-1058](https://github.com/micode-ai/ai-budget-assistant/issues/1101) — one hand-filed odd purchase rewrote a shop's category rule for the whole account; a rule now needs a repeat when the shop has an established category — `features/merchant-category-rules.md`.
 - 2026-12-27 · [ABA-1059](https://github.com/micode-ai/ai-budget-assistant/issues/1102) — archiving vehicles and pets: an archived owner is frozen, not removed, in the category rule engine; pages vehicle-fuel-log, pet-costs, insurance-policies.
 - 2026-12-27 · [ABA-1060](https://github.com/micode-ai/ai-budget-assistant/issues/1103) — the owner role can now move between members (offer, then accept), so member writes are conditional and set-up-time owner checks need handling on accept. New page `features/account-ownership-transfer.md`.
+- 2026-12-27 · [ABA-1061](https://github.com/micode-ai/ai-budget-assistant/issues/1104) — receipt prompts moved to `receipt-prompt.util.ts` and result normalization to `receipt-normalize.util.ts`, `OcrService` only orchestrates; new page `features/receipt-ocr.md`, moved paths fixed on four pages.
 
 ## Queries
 

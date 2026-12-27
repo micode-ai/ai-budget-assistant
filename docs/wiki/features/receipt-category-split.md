@@ -222,7 +222,7 @@ confidently wrong two times out of three.
 
 ## Known gaps
 
-- **The scan prompt may now return no category at all.** `ocr.service.ts`'s `suggestedCategory`
+- **The scan prompt may now return no category at all.** `receipt-prompt.util.ts`'s `suggestedCategory`
   field can answer `null` when nothing genuinely fits, instead of forcing the nearest wrong pick;
   `receipt-finalizer.service.ts` already mapped a missing suggestion to `categoryId: null`. Cleaning
   up what that leaves uncategorized is a separate, after-the-fact pass — see

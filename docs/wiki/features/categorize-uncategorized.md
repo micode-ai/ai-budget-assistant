@@ -22,7 +22,7 @@ uncategorized expenses, relies on.
 - `apps/api/src/modules/ai/utils/categorize-suggestions.util.ts` — `validateCategorization`, the
   pure validator
 - `apps/api/src/modules/ai/ai.controller.ts` — `POST /ai/categorize-uncategorized`
-- `apps/api/src/modules/ai/services/ocr.service.ts` — the scan-time prompt change (may answer
+- `apps/api/src/modules/ai/utils/receipt-prompt.util.ts` — the scan-time prompt change (may answer
   `null`)
 - `apps/api/src/modules/expenses/expense-bulk.service.ts` — `bulkUpdate`'s merchant-rule learning
 - `apps/mobile/src/features/categorize/` — `categorizeReview.ts` (reducer), `applyCategorization.ts`,
@@ -153,7 +153,7 @@ trusted as the key to write with.
   sets `categoryId`, upserts a rule for every distinct non-empty merchant among the updated rows —
   the same signal `ExpensesService.update()` already teaches from a single manual edit. A second
   categorize pass (or an import) resolves those merchants for free, with no model call.
-- **The receipt scan prompt may return `null` rather than forcing a pick.** `ocr.service.ts`'s
+- **The receipt scan prompt may return `null` rather than forcing a pick.** `receipt-prompt.util.ts`'s
   `suggestedCategory` field is now explicitly "or null if none of them genuinely fits… never pick
   the closest wrong one"; `receipt-finalizer.service.ts` already mapped a missing suggestion to
   `categoryId: null`, so this needed no downstream change.
