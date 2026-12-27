@@ -1,6 +1,7 @@
 import type { Pet } from '@budget/shared-types';
 import { api } from '@/services/api';
 import { useAccountList } from '@/hooks/useAccountList';
+import { splitArchived } from '@/utils/accountListCache';
 import { petsCache } from './petsCache';
 
 /**
@@ -28,8 +29,12 @@ export async function reloadPets(accountId: string): Promise<void> {
  * settings screen); otherwise a cached list is reused while fresh and
  * revalidated when stale or on focus. A failed load is `loadFailed`, never an
  * empty list — offline there is no local copy.
+ *
+ * `pets` is what may be chosen (not archived); resolve an existing record
+ * through `allPets`.
  */
 export function usePets({ refresh = false }: { refresh?: boolean } = {}) {
   const { list, ...rest } = useAccountList(petsCache, api.getPets, { refresh, label: 'Pets' });
-  return { ...rest, pets: list };
+  const { active, archived } = splitArchived(list);
+  return { ...rest, pets: active, archivedPets: archived, allPets: list };
 }

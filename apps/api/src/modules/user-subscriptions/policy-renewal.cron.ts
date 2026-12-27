@@ -26,7 +26,13 @@ export class PolicyRenewalCron {
     const pages = paginateById(
       (cursor) =>
         this.prisma.userSubscription.findMany({
-          where: { isActive: true, policyType: { not: null }, account: LIVE_ACCOUNT },
+          where: {
+            isActive: true,
+            policyType: { not: null },
+            account: LIVE_ACCOUNT,
+            // A sold car's policy stays on record but stops reminding.
+            OR: [{ vehicleId: null }, { vehicle: { archivedAt: null } }],
+          },
           include: { account: { include: { members: { select: { userId: true } } } } },
           take: BATCH_SIZE,
           orderBy: { id: 'asc' },

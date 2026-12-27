@@ -34,7 +34,7 @@ export function VehicleInsuranceCard({ vehicle }: { vehicle: Vehicle }) {
 
   const linked = vehicle.insurancePolicies ?? [];
   // Never offered from another account's list.
-  const suggested = canEdit && loadedAccountId === accountId ? policiesToSuggest(vehicle, subscriptions) : [];
+  const suggested = canEdit && !vehicle.archivedAt && loadedAccountId === accountId ? policiesToSuggest(vehicle, subscriptions) : [];
   if (linked.length === 0 && suggested.length === 0) return null;
 
   const dayFormat = new Intl.DateTimeFormat(getIntlLocale(), { day: 'numeric', month: 'short', year: 'numeric' });

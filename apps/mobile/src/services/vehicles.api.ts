@@ -1,5 +1,6 @@
 import { httpClient } from './http-client';
 import type {
+  ArchiveVehicleRequest,
   FuelLog,
   FuelLogWithExpense,
   FuelType,
@@ -51,6 +52,18 @@ export const vehiclesApi = {
       method: 'POST',
       body: JSON.stringify({ targetAccountId }),
     });
+  },
+
+  /** Puts a sold car away; on an archived one it updates the sale. */
+  archiveVehicle(id: string, data: ArchiveVehicleRequest): Promise<Vehicle> {
+    return httpClient.request<Vehicle>(`/vehicles/${encodeURIComponent(id)}/archive`, {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
+
+  restoreVehicle(id: string): Promise<Vehicle> {
+    return httpClient.request<Vehicle>(`/vehicles/${encodeURIComponent(id)}/restore`, { method: 'POST' });
   },
 
   deleteVehicle(id: string): Promise<{ success: boolean }> {

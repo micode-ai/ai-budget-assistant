@@ -17,6 +17,10 @@ Les animaux appartiennent à un compte : un compte familial partagé a sa propre
 
 Pour modifier ou supprimer un animal plus tard, touchez le crayon sur sa carte. La suppression conserve toutes les dépenses ; seuls l’animal et son historique de coûts disparaissent.
 
+## Un animal qui n’est plus là
+
+Si votre animal est mort ou a trouvé un nouveau foyer, touchez le crayon sur sa fiche et choisissez **Déplacer vers les anciens animaux**. Les rappels de soins s’arrêtent et il n’est plus proposé pour de nouvelles dépenses. Tout ce qui est enregistré est conservé : il passe dans **Anciens animaux**, en bas de la liste, où vous pouvez voir ses dépenses ou le **Faire revenir**.
+
 ## Rappels
 
 Quand un animal a une date de **Prochain vaccin** ou de **Prochain antiparasitaire**, vous recevez une notification **14 jours** et **2 jours** avant. Les rappels suivent l’interrupteur **Renouvellements d’abonnements** des réglages de notifications. Après la visite, ouvrez l’animal et saisissez la date suivante.

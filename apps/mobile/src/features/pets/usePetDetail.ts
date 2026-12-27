@@ -32,9 +32,11 @@ export interface PetDetailState {
  * Online only: a failed load is `error`, never an empty history.
  */
 export function usePetDetail(petId: string): PetDetailState {
-  const { pets, isLoaded, accountId } = usePets();
-  const pet = pets.find((p) => p.id === petId) ?? null;
-  const [period, setPeriodState] = useState<PetHistoryPeriod>(12);
+  const { allPets, isLoaded, accountId } = usePets();
+  const pet = allPets.find((p) => p.id === petId) ?? null;
+  const [picked, setPeriodState] = useState<PetHistoryPeriod | null>(null);
+  // A past pet may have nothing in the last year: it opens on all time.
+  const period: PetHistoryPeriod = picked ?? (pet?.archivedAt ? 0 : 12);
   const [month, setMonth] = useState<string | null>(null);
   const [kind, setKind] = useState<PetCostKind | null>(null);
   const [history, setHistory] = useState<PetHistory | null>(null);

@@ -110,6 +110,13 @@ both dates since ABA-831, so the form saves in one request.
   never `toISOString()`/`new Date(string)`.
 - Viewers see pets and costs with no write affordance (`canEdit`); the API's `ViewerBlockGuard` enforces it regardless.
 
+## Past pets
+
+[ABA-1059](https://github.com/micode-ai/ai-budget-assistant/issues/1102). `Pet.archivedAt`, `POST /pets/:id/archive|restore`. Worded "Move to past pets" / "Bring back", not
+"Archive": a pet may have died or been rehomed. Reminders stop, pickers skip it (`usePets().pets` is the active list,
+`allPets` resolves existing records), its category rules are frozen. The mechanism and its traps are the vehicles',
+in [vehicle-fuel-log](vehicle-fuel-log.md) under "Archiving a sold car".
+
 ## Open
 
 Rolling a care date forward after a vet expense; generalising

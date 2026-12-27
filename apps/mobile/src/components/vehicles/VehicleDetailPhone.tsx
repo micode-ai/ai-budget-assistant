@@ -8,6 +8,7 @@ import { filterItems, kindRows } from '@/features/vehicles/vehicleDetailDisplay'
 import { fuelUnitKey } from '@/features/vehicles/vehicleDisplay';
 import { latestOdometer } from '@/features/vehicles/vehicleRenewals';
 import { VehicleInsuranceCard } from './VehicleInsuranceCard';
+import { VehicleSaleSummary } from './VehicleSaleSummary';
 import { VehicleRenewalChips, VehicleRenewalsCard } from './VehicleRenewals';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import {
@@ -75,6 +76,12 @@ export function VehicleDetailPhone({ detail }: VehicleDetailLayoutProps) {
         </View>
 
         {history.fxApproximate && <VehicleFxNotice />}
+
+        {vehicle.archivedAt && (
+          <View style={styles.card}>
+            <VehicleSaleSummary vehicle={vehicle} lifetime={history.lifetime} currency={history.currencyCode} />
+          </View>
+        )}
 
         <VehicleRenewalsCard vehicle={vehicle} latestOdometerKm={latestOdometer(history)} />
 

@@ -42,6 +42,19 @@ export class PetsController {
     return this.pets.update(req.accountId, id, dto);
   }
 
+  /** A past pet: no reminders, not offered; its costs stay. */
+  @Post(':id/archive')
+  @UseGuards(new ViewerBlockGuard())
+  archive(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    return this.pets.archive(req.accountId, id);
+  }
+
+  @Post(':id/restore')
+  @UseGuards(new ViewerBlockGuard())
+  restore(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    return this.pets.restore(req.accountId, id);
+  }
+
   @Delete(':id')
   @UseGuards(new ViewerBlockGuard())
   remove(@Req() req: AuthenticatedRequest, @Param('id') id: string) {

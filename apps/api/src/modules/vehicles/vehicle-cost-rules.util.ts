@@ -41,7 +41,7 @@ export async function applyVehicleCategoryRules(
     loadOwners: () =>
       db.vehicle.findMany({
         where: { accountId, isDeleted: false },
-        select: { id: true, categoryRules: true },
+        select: { id: true, categoryRules: true, archivedAt: true },
         orderBy: { createdAt: 'asc' },
       }),
     parseRules: parseCategoryRules,

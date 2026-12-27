@@ -1,5 +1,6 @@
-import { IsDateString, ValidateIf, ArrayMaxSize, IsArray, IsBoolean, IsIn, IsInt, IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength, Min, ValidateNested } from 'class-validator';
+import { IsDateString, ValidateIf, ArrayMaxSize, IsArray, IsBoolean, IsIn, IsInt, IsNotEmpty, IsNumber, IsOptional, IsString, Max, MaxLength, Min, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
+import { SUPPORTED_RATE_CURRENCIES } from '../../currency-exchange/exchange-rate.service';
 import { VEHICLE_COST_KINDS } from '../vehicle-cost-rules.util';
 
 export const FUEL_TYPES = ['petrol', 'diesel', 'lpg', 'electric', 'hybrid', 'other'] as const;
@@ -73,6 +74,26 @@ export class UpsertFuelLogDto {
   @IsOptional()
   @IsBoolean()
   isFullTank?: boolean;
+}
+
+/** Put a sold car away; the sale is optional (an omitted field is kept, null clears). */
+export class ArchiveVehicleDto {
+  @IsOptional()
+  @ValidateIf((_o, v) => v !== null)
+  @IsDateString()
+  soldAt?: string | null;
+
+  @IsOptional()
+  @ValidateIf((_o, v) => v !== null)
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @Min(0)
+  @Max(9999999999)
+  salePrice?: number | null;
+
+  @IsOptional()
+  @ValidateIf((_o, v) => v !== null)
+  @IsIn([...SUPPORTED_RATE_CURRENCIES])
+  saleCurrencyCode?: string | null;
 }
 
 /** Move a vehicle to another account the caller can edit (ABA-801). */

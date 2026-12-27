@@ -161,6 +161,28 @@ day when none is set; nothing is written unless the user confirms.
 - `VehicleRenewalCron` nudges interval vehicles on the ESTIMATED mileage (<= 500 km left), same `serviceOdometerNudgedFor` dedup.
 - Not built yet: the vehicle screen row ("Service in ~900 km, about 3 weeks"), the interval field in the vehicle sheet, 11 locales; per-service-type intervals.
 
+## Archiving a sold car
+
+[ABA-1059](https://github.com/micode-ai/ai-budget-assistant/issues/1102). `Vehicle.archivedAt` (plus optional `soldAt`, `salePrice`, `saleCurrencyCode`), set by
+`POST /vehicles/:id/archive` and cleared by `/restore`.
+App: the collapsed section in Settings → Vehicles (`ArchivedVehicleCard`, `VehicleSaleForm`, `VehicleSaleSummary`).
+
+- **An archived owner is frozen, not absent, in the rule engine** (`category-cost-rules.ts`, shared with
+  [pet-costs](pet-costs.md)). Filtering it out of `loadOwners` would release every row it claimed and hand the history
+  to the replacement car. It claims nothing new, keeps a row while the expense stays in one of its own categories
+  (with the kind recorded), and its category rules cannot be edited (400 `ARCHIVED`).
+- Archiving runs the rules first: imports and recurring expenses wait for the daily catch-up.
+- `useVehicles().vehicles` is the ACTIVE list, so a new picker is right by default. Resolve an existing record through
+  `allVehicles`; a sheet editing one offers the archived vehicle it is already linked to.
+- A linked car policy stays linked (its premiums are part of what the car cost, counted up to `soldAt`, else the
+  archive day), takes no new link while archived, and `PolicyRenewalCron` is silent about it. Nothing is closed.
+- `lifetime` on `GET /vehicles/:id/history` is all time whatever `months` is. There is no purchase price, so the net
+  figure is "recorded costs minus sale price", and is labelled so.
+- Analytics lists active vehicles only; hand-made cost writes to an archived one stay allowed (older app builds too).
+- Restore gives the vehicle its rule precedence back for NEW expenses only: the oldest active owner of a category
+  wins those. A row already claimed stays with its owner while that owner keeps a rule for the category, so a
+  restored car does not take the history of its replacement.
+
 ## Known gaps
 
 SQLite mirror; community-price comparison; a bot partial-fill option (the bot always logs a full tank); mileage in the tax export; comparing two vehicles; a yearly forecast; stacked

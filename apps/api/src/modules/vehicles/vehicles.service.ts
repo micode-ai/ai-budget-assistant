@@ -1,6 +1,7 @@
 import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import {
+  ArchiveVehicleDto,
   BulkVehicleCostDto,
   CreateVehicleDto,
   MoveVehicleDto,
@@ -40,6 +41,14 @@ export interface Ownership {
   costPerKm: number | null;
 }
 
+/** What owning the car cost: every recorded cost ever, less what it sold for. */
+export interface Lifetime {
+  total: number;
+  /** The sale price in the display currency; null without one or without a rate. */
+  salePrice: number | null;
+  netCost: number | null;
+}
+
 /** `YYYY-MM-DD` (or a full ISO string) to a UTC calendar day; null clears. */
 function toDateOnly(v: string | null): Date | null {
   return v === null ? null : new Date(`${v.slice(0, 10)}T00:00:00Z`);
@@ -77,7 +86,15 @@ export class VehiclesService {
    * an expense with a fill-up or a cost row of its own (a `none` tombstone too) is that row's, so it
    * counts once.
    */
-  private async premiumCosts(accountId: string, vehicleId: string, since?: Date) {
+  private async premiumCosts(
+    accountId: string,
+    vehicle: { id: string; soldAt?: Date | null; archivedAt?: Date | null },
+    since?: Date,
+  ) {
+    const vehicleId = vehicle.id;
+    // A policy left running after the sale is no longer a cost of this car.
+    const end = vehicle.archivedAt ? new Date(vehicle.soldAt ?? vehicle.archivedAt) : null;
+    end?.setUTCHours(23, 59, 59, 999);
     const policies = await this.prisma.userSubscription.findMany({
       where: { accountId, vehicleId, policyType: 'car' },
       select: { id: true },
@@ -91,7 +108,7 @@ export class VehiclesService {
         userSubscriptionId: { in: policies.map((p) => p.id) },
         fuelLog: { is: null },
         vehicleCost: { is: null },
-        ...(since && { date: { gte: since } }),
+        ...((since || end) && { date: { ...(since && { gte: since }), ...(end && { lte: end }) } }),
       },
       select: FUEL_LOG_EXPENSE_SELECT,
     });
@@ -131,6 +148,31 @@ export class VehiclesService {
         ...(rearm && { serviceOdometerNudgedFor: null }),
       },
     });
+  }
+
+  /** Puts a sold car away: nothing is deleted. A price without a currency is in the caller's. */
+  async archive(accountId: string, id: string, dto: ArchiveVehicleDto, baseCurrency: string) {
+    const existing = await this.findOne(accountId, id);
+    // Imports and recurring expenses wait for the daily catch-up: claim them before freezing.
+    if (!existing.archivedAt) await applyVehicleCategoryRules(this.prisma, accountId);
+    return this.prisma.vehicle.update({
+      where: { id },
+      data: {
+        archivedAt: existing.archivedAt ?? new Date(),
+        ...(dto.soldAt !== undefined && { soldAt: toDateOnly(dto.soldAt) }),
+        ...(dto.salePrice !== undefined && {
+          salePrice: dto.salePrice,
+          saleCurrencyCode: dto.salePrice === null ? null : (dto.saleCurrencyCode ?? baseCurrency),
+        }),
+      },
+    });
+  }
+
+  /** The sale stays stored for a later re-archive; the rules claim again at once. */
+  async restore(accountId: string, id: string) {
+    await this.findOne(accountId, id);
+    const vehicle = await this.prisma.vehicle.update({ where: { id }, data: { archivedAt: null } });
+    return { ...vehicle, rulesApplied: await applyVehicleCategoryRules(this.prisma, accountId) };
   }
 
   /**
@@ -369,7 +411,9 @@ export class VehiclesService {
    * categories the account can see are accepted.
    */
   async setCategoryRules(accountId: string, vehicleId: string, dto: SetVehicleCategoryRulesDto) {
-    await this.findOne(accountId, vehicleId);
+    const vehicle = await this.findOne(accountId, vehicleId);
+    // Editing the rules of a frozen vehicle would release the history they claimed.
+    if (vehicle.archivedAt) throw new BadRequestException({ code: 'ARCHIVED', message: 'This vehicle is archived' });
     const rules: { categoryId: string; kind: VehicleCostKind }[] = [];
     for (const r of dto.rules) {
       const cat = await this.prisma.category.findFirst({
@@ -473,7 +517,7 @@ export class VehiclesService {
         where: { accountId, vehicleId, kind: { not: 'none' }, expense: { accountId, isDeleted: false, date: { gte: since } } },
         include: { expense: { select: { amount: true, currencyCode: true } } },
       }),
-      this.premiumCosts(accountId, vehicleId, since),
+      this.premiumCosts(accountId, vehicle, since),
     ]);
     const costs = [...costRows, ...premiums];
     const needsFx =
@@ -533,7 +577,7 @@ export class VehiclesService {
     vehicleId: string,
     months: number,
     baseCurrency = 'USD',
-  ): Promise<VehicleHistory & { currencyCode: string; fxApproximate: boolean; latestOdometerKm: number | null; serviceForecast: ServiceForecast | null }> {
+  ): Promise<VehicleHistory & { currencyCode: string; fxApproximate: boolean; latestOdometerKm: number | null; serviceForecast: ServiceForecast | null; lifetime: Lifetime }> {
     const vehicle = await this.findOne(accountId, vehicleId);
     const [logs, costRows, premiums] = await Promise.all([
       this.prisma.fuelLog.findMany({
@@ -544,11 +588,14 @@ export class VehiclesService {
         where: { accountId, vehicleId, kind: { not: 'none' }, expense: { accountId, isDeleted: false } },
         include: { expense: { select: FUEL_LOG_EXPENSE_SELECT } },
       }),
-      this.premiumCosts(accountId, vehicleId),
+      this.premiumCosts(accountId, vehicle),
     ]);
     const costs = [...costRows, ...premiums];
+    const saleCurrency = vehicle.salePrice == null ? null : (vehicle.saleCurrencyCode ?? baseCurrency);
     const needsFx =
-      logs.some((l) => l.expense.currencyCode !== baseCurrency) || costs.some((c) => c.expense.currencyCode !== baseCurrency);
+      (saleCurrency !== null && saleCurrency !== baseCurrency) ||
+      logs.some((l) => l.expense.currencyCode !== baseCurrency) ||
+      costs.some((c) => c.expense.currencyCode !== baseCurrency);
     const rates = needsFx ? await getRatesSafe(this.exchangeRateService, baseCurrency) : null;
     let fxApproximate = false;
     const base = (amount: number, currency: string) => {
@@ -585,6 +632,17 @@ export class VehiclesService {
     );
     // Over every fill-up, not the period: the service-by-odometer chip (ABA-829).
     const latestOdometerKm = latestReading(logs);
-    return { ...history, currencyCode: baseCurrency, fxApproximate, latestOdometerKm, serviceForecast: this.forecastFor(vehicle, logs) };
+    // All time whatever the period, so a car sold years ago still has its figure.
+    const r2 = (n: number) => Math.round(n * 100) / 100;
+    const total = r2(
+      [...logs, ...costs].reduce((sum, row) => sum + (base(Number(row.expense.amount), row.expense.currencyCode) ?? 0), 0),
+    );
+    const salePrice = saleCurrency === null ? null : base(Number(vehicle.salePrice), saleCurrency);
+    const lifetime: Lifetime = {
+      total,
+      salePrice: salePrice === null ? null : r2(salePrice),
+      netCost: salePrice === null ? null : r2(total - salePrice),
+    };
+    return { ...history, lifetime, currencyCode: baseCurrency, fxApproximate, latestOdometerKm, serviceForecast: this.forecastFor(vehicle, logs) };
   }
 }

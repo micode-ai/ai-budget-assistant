@@ -17,8 +17,29 @@ export interface Vehicle {
   lastServiceKm?: number | null;
   /** Car policies linked to the vehicle; only `GET /vehicles` sends them. */
   insurancePolicies?: LinkedInsurancePolicy[];
+  /** Sold / put away: not offered and not reminded about; its history stays. */
+  archivedAt?: string | null;
+  /** `YYYY-MM-DD` (the server may send a full ISO stamp of the day). */
+  soldAt?: string | null;
+  /** A Prisma decimal, so it may arrive as a string. */
+  salePrice?: number | string | null;
+  saleCurrencyCode?: string | null;
   createdAt: string;
   updatedAt: string;
+}
+
+/** `POST /vehicles/:id/archive`: an omitted sale field is kept, null clears it. */
+export interface ArchiveVehicleRequest {
+  soldAt?: string | null;
+  salePrice?: number | null;
+  saleCurrencyCode?: string | null;
+}
+
+/** All-time costs against the sale price, in the history's currency. */
+export interface VehicleLifetime {
+  total: number;
+  salePrice: number | null;
+  netCost: number | null;
 }
 
 /** A car policy as its vehicle shows it. */
@@ -142,6 +163,8 @@ export interface VehicleHistory {
   monthly: { month: string; total: number; byKind: Record<string, number> }[];
   consumption: { date: string; lPer100Km: number; costPer100Km: number }[];
   items: VehicleHistoryItem[];
+  /** All time, whatever the period; absent from an older API. */
+  lifetime?: VehicleLifetime;
   /** Highest fill-up odometer over ALL fill-ups, not just the period (ABA-829). */
   latestOdometerKm?: number | null;
 }

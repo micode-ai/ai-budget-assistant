@@ -255,3 +255,59 @@ describe('VehiclesService fill-up without an odometer (ABA-1055)', () => {
     expect((await make([at(null)]).service.getStats('a1', 'v1', 'PLN')).latestOdometerKm).toBeNull();
   });
 });
+
+describe('VehiclesService archive', () => {
+  function setup(vehicle: Record<string, unknown>) {
+    const prisma: any = {
+      vehicle: {
+        findFirst: jest.fn().mockResolvedValue({ id: 'v1', accountId: 'a1', ...vehicle }),
+        update: jest.fn().mockImplementation(({ data }) => Promise.resolve(data)),
+      },
+    };
+    prisma.vehicle.findMany = jest.fn().mockResolvedValue([]);
+    prisma.vehicleCost = { findMany: jest.fn().mockResolvedValue([]) };
+    return { service: new VehiclesService(prisma, {} as any), prisma };
+  }
+
+  it('claims what the rules still owe it before freezing, once', async () => {
+    const first = setup({ archivedAt: null });
+    await first.service.archive('a1', 'v1', {}, 'PLN');
+    expect(first.prisma.vehicle.findMany).toHaveBeenCalled();
+    const again = setup({ archivedAt: new Date() });
+    await again.service.archive('a1', 'v1', {}, 'PLN');
+    expect(again.prisma.vehicle.findMany).not.toHaveBeenCalled();
+  });
+
+  it('stores the sale in the caller currency when none is named', async () => {
+    const { service } = setup({ archivedAt: null });
+    const data: any = await service.archive('a1', 'v1', { soldAt: '2026-12-01', salePrice: 9000 }, 'PLN');
+    expect(data.archivedAt).toBeInstanceOf(Date);
+    expect(data).toMatchObject({ salePrice: 9000, saleCurrencyCode: 'PLN', soldAt: new Date('2026-12-01T00:00:00Z') });
+  });
+
+  it('keeps the archive day and the omitted sale fields on a second call', async () => {
+    const archivedAt = new Date('2026-01-01');
+    const { service } = setup({ archivedAt });
+    await expect(service.archive('a1', 'v1', {}, 'PLN')).resolves.toEqual({ archivedAt });
+  });
+
+  it('refuses to edit the category rules of an archived vehicle', async () => {
+    const { service, prisma } = setup({ archivedAt: new Date() });
+    await expect(service.setCategoryRules('a1', 'v1', { rules: [] })).rejects.toThrow('archived');
+    expect(prisma.vehicle.update).not.toHaveBeenCalled();
+  });
+
+  it('adds up the whole history and takes the sale off it, whatever the period', async () => {
+    const old = (amount: number, currencyCode: string) => ({
+      odometerKm: null,
+      liters: 10,
+      isFullTank: true,
+      expense: { amount, currencyCode, date: new Date(2020, 0, 1) },
+    });
+    const { service, prisma } = make([old(300, 'PLN'), old(25, 'EUR')]);
+    prisma.vehicle.findFirst.mockResolvedValue({ id: 'v1', accountId: 'a1', salePrice: 50, saleCurrencyCode: 'EUR' });
+    const history = await service.getHistory('a1', 'v1', 3, 'PLN');
+    expect(history.total).toBe(0);
+    expect(history.lifetime).toEqual({ total: 400, salePrice: 200, netCost: 200 });
+  });
+});

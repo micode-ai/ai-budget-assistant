@@ -17,6 +17,10 @@ Os animais pertencem a uma conta: uma conta familiar partilhada tem a sua própr
 
 Para alterar ou eliminar um animal mais tarde, toque no lápis do seu cartão. Ao eliminar, todas as despesas ficam; só o animal e o seu histórico de custos desaparecem.
 
+## Um animal que já não está
+
+Se o animal morreu ou tem uma nova casa, toque no lápis no cartão dele e escolha **Mover para animais anteriores**. Os lembretes de cuidados param e deixa de ser sugerido em novas despesas. Tudo o que registou mantém-se: passa para **Animais anteriores**, no fim da lista, onde pode ver as despesas ou **Trazer de volta** o animal.
+
 ## Lembretes
 
 Quando um animal tem data de **Próxima vacina** ou de **Próxima desparasitação**, recebe uma notificação **14 dias** e **2 dias** antes. Os lembretes seguem o interruptor **Renovações de subscrições** das definições de notificações. Depois da consulta, abra o animal e indique a data seguinte.

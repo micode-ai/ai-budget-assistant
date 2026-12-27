@@ -47,6 +47,14 @@ export const petsApi = {
     });
   },
 
+  archivePet(id: string): Promise<Pet> {
+    return httpClient.request<Pet>(`/pets/${encodeURIComponent(id)}/archive`, { method: 'POST' });
+  },
+
+  restorePet(id: string): Promise<Pet> {
+    return httpClient.request<Pet>(`/pets/${encodeURIComponent(id)}/restore`, { method: 'POST' });
+  },
+
   deletePet(id: string): Promise<{ success: boolean }> {
     return httpClient.request(`/pets/${encodeURIComponent(id)}`, { method: 'DELETE' });
   },

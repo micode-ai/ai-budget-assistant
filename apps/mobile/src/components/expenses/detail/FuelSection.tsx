@@ -44,7 +44,7 @@ export function FuelSection({ expense, canEdit }: Props) {
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const locale = getIntlLocale();
-  const { vehicles, accountId } = useVehicles();
+  const { allVehicles, accountId } = useVehicles();
   const expenseId = expense.serverId ?? expense.id;
 
   const [fuelLog, setFuelLog] = useState<FuelLog | null>(null);
@@ -77,10 +77,12 @@ export function FuelSection({ expense, canEdit }: Props) {
     };
   }, [expenseId]);
 
+  const linkedVehicleId = fuelLog?.vehicleId ?? cost?.vehicleId;
+  // An archived vehicle is offered only on the expense that already belongs to it.
+  const vehicles = allVehicles.filter((v) => !v.archivedAt || v.id === linkedVehicleId);
   if (vehicles.length === 0 && !fuelLog && !cost) return null;
   if (!fuelLog && !cost && !canEdit) return null;
 
-  const linkedVehicleId = fuelLog?.vehicleId ?? cost?.vehicleId;
   const vehicle = linkedVehicleId ? vehicles.find((v) => v.id === linkedVehicleId) : undefined;
   const unit = t(fuelUnitKey(vehicle?.fuelType ?? 'petrol'));
   const fuelForm = readFuelForm(liters, odometer);
@@ -134,7 +136,7 @@ export function FuelSection({ expense, canEdit }: Props) {
     const field = renewalFieldForCost(costKind);
     const target = vehicles.find((v) => v.id === forVehicleId);
     const expenseDay = expenseDayKey(expense.date);
-    if (!field || !target || !expenseDay) return;
+    if (!field || !target || target.archivedAt || !expenseDay) return;
     // A linked policy owns the insurance date; the vehicle's own one is not shown.
     if (costKind === 'insurance' && linkedInsurance(target)) return;
     const next = proposedRenewal(target[field], expenseDay, todayKey());

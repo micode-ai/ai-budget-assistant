@@ -17,6 +17,10 @@ Las mascotas pertenecen a una cuenta: una cuenta familiar compartida tiene su pr
 
 Para cambiar o eliminar una mascota, toca el lápiz de su tarjeta. Al eliminarla, todos los gastos se quedan; solo desaparecen la mascota y su historial de gastos.
 
+## Una mascota que ya no está
+
+Si tu mascota ha muerto o tiene un nuevo hogar, pulsa el lápiz de su ficha y elige **Pasar a mascotas anteriores**. Los recordatorios de cuidado se detienen y ya no se ofrece para nuevos gastos. Todo lo registrado se conserva: pasa a **Mascotas anteriores**, al final de la lista, donde puedes ver sus gastos o **Recuperar** la mascota.
+
 ## Recordatorios
 
 Si una mascota tiene fecha de **Próxima vacuna** o de **Próximo antiparasitario**, recibes una notificación **14 días** y **2 días** antes. Los recordatorios siguen el interruptor **Renovaciones de suscripciones** de los ajustes de notificaciones. Después de la visita, abre la mascota y pon la fecha siguiente.

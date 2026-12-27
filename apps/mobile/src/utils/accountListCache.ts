@@ -25,6 +25,11 @@ export interface AccountListCache<T> {
   subscribe(listener: () => void): () => void;
 }
 
+/** Splits a list into what may still be chosen and what was put away. */
+export function splitArchived<T extends { archivedAt?: string | null }>(list: T[]): { active: T[]; archived: T[] } {
+  return { active: list.filter((x) => !x.archivedAt), archived: list.filter((x) => !!x.archivedAt) };
+}
+
 export function createAccountListCache<T>(ttlMs = 30_000): AccountListCache<T> {
   const entries = new Map<string, { list: T[]; at: number }>();
   const listeners = new Set<() => void>();

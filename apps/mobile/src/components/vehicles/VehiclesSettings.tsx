@@ -4,7 +4,7 @@ import { View, Text, TouchableOpacity, TextInput, ActivityIndicator, ScrollView 
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
-import type { FuelLogWithExpense, FuelType, Vehicle, VehicleCostKind, VehicleStats } from '@budget/shared-types';
+import type { ArchiveVehicleRequest, FuelLogWithExpense, FuelType, Vehicle, VehicleCostKind, VehicleStats } from '@budget/shared-types';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { getCategoryDisplayName } from '@/utils/categoryDisplayName';
 import { api } from '@/services/api';
@@ -19,6 +19,9 @@ import { linkedInsurance, renewalFormFrom, renewalPatch, type RenewalForm } from
 import { getIntlLocale } from '@/i18n';
 import { VehicleRenewalFields } from './VehicleRenewalFields';
 import { VehicleRenewalChips } from './VehicleRenewals';
+import { ArchivedVehicleCard } from './ArchivedVehicleCard';
+import { VehicleSaleForm } from './VehicleSaleForm';
+import { CollapsedSection } from '@/components/settings/CollapsedSection';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
 
@@ -47,13 +50,15 @@ export function VehiclesSettings() {
   const canEdit = useAccountStore((s) => s.canEdit());
   // Vehicles belong to an account; say which one (ABA-800).
   const accountName = useAccountStore((s) => s.currentAccount()?.name ?? '');
-  const { accountId, vehicles, isLoaded, isLoading, loadFailed, reload } = useVehicles({ refresh: true });
+  const { accountId, vehicles, archivedVehicles, isLoaded, isLoading, loadFailed, reload } = useVehicles({ refresh: true });
 
   const [sheetVisible, setSheetVisible] = useState(false);
   const [editing, setEditing] = useState<Vehicle | null>(null);
   const [name, setName] = useState('');
   const [fuelType, setFuelType] = useState<FuelType>('petrol');
   const [isSaving, setIsSaving] = useState(false);
+  // The sheet holds either the edit form or the sale form (archiving).
+  const [selling, setSelling] = useState(false);
   // Category rules (ABA-803): category id (the app's spelling) -> kind; loaded when the sheet opens.
   const allCategories = useCategoryStore((st) => st.categories);
   const expenseCategories = allCategories
@@ -81,6 +86,7 @@ export function VehiclesSettings() {
     });
 
   const openCreate = () => {
+    setSelling(false);
     setEditing(null);
     setName('');
     setFuelType('petrol');
@@ -89,6 +95,7 @@ export function VehiclesSettings() {
     setSheetVisible(true);
   };
   const openEdit = (v: Vehicle) => {
+    setSelling(false);
     setEditing(v);
     setName(v.name);
     setFuelType(v.fuelType);
@@ -116,6 +123,36 @@ export function VehiclesSettings() {
   const close = () => {
     setSheetVisible(false);
     setEditing(null);
+  };
+
+  const openSale = (v: Vehicle) => {
+    setEditing(v);
+    setSelling(true);
+    setSheetVisible(true);
+  };
+
+  const archive = async (v: Vehicle, sale: ArchiveVehicleRequest) => {
+    setIsSaving(true);
+    try {
+      await api.archiveVehicle(v.id, sale);
+      if (accountId) await reloadVehicles(accountId);
+      close();
+    } catch (e) {
+      console.warn('[vehicles] archive failed:', e instanceof Error ? e.message : String(e));
+      showAlert(t('common.error'), t('vehicles.saveFailed'));
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const restore = async (v: Vehicle) => {
+    try {
+      await api.restoreVehicle(v.id);
+      if (accountId) await reloadVehicles(accountId);
+    } catch (e) {
+      console.warn('[vehicles] restore failed:', e instanceof Error ? e.message : String(e));
+      showAlert(t('common.error'), t('vehicles.saveFailed'));
+    }
   };
 
   const save = async () => {
@@ -208,7 +245,7 @@ export function VehiclesSettings() {
         <ActivityIndicator color={theme.colors.primary} />
       </View>
     );
-  } else if (vehicles.length === 0) {
+  } else if (vehicles.length === 0 && archivedVehicles.length === 0) {
     body = (
       <View style={styles.card}>
         <Text style={styles.empty}>{t('vehicles.empty')}</Text>
@@ -231,6 +268,19 @@ export function VehiclesSettings() {
         </View>
         {!!accountName && <Text style={styles.accountNote}>{t('vehicles.accountNote', { account: accountName })}</Text>}
         {body}
+        {archivedVehicles.length > 0 && (
+          <CollapsedSection title={`${t('vehicles.archivedSection')} (${archivedVehicles.length})`}>
+            {archivedVehicles.map((v) => (
+              <ArchivedVehicleCard
+                key={v.id}
+                vehicle={v}
+                canEdit={canEdit}
+                onEditSale={() => openSale(v)}
+                onRestore={() => void restore(v)}
+              />
+            ))}
+          </CollapsedSection>
+        )}
         <Text style={styles.hint}>{t('vehicles.hint')}</Text>
       </SettingsScreenScroll>
 
@@ -243,8 +293,24 @@ export function VehiclesSettings() {
         insetFloor={theme.spacing[6]}
       >
         <Text nativeID={SHEET_TITLE_ID} style={styles.modalTitle}>
-          {editing ? t('vehicles.edit') : t('vehicles.add')}
+          {selling && editing
+            ? editing.archivedAt
+              ? `${editing.name} · ${t('vehicles.saleEdit')}`
+              : t('vehicles.archiveTitle', { name: editing.name })
+            : editing
+              ? t('vehicles.edit')
+              : t('vehicles.add')}
         </Text>
+        {selling && editing ? (
+          <VehicleSaleForm
+            key={editing.id}
+            vehicle={editing}
+            isSaving={isSaving}
+            onCancel={close}
+            onSubmit={(sale) => void archive(editing, sale)}
+          />
+        ) : (
+          <>
         <TextInput
           style={styles.input}
           value={name}
@@ -333,10 +399,18 @@ export function VehiclesSettings() {
           <MoveToAccountPicker itemName={editing.name} onMove={(id, name) => move(editing, id, name)} />
         )}
         {editing && (
+          <TouchableOpacity style={styles.deleteRow} onPress={() => setSelling(true)} accessibilityRole="button">
+            <Ionicons name="archive-outline" size={18} color={theme.colors.textSecondary} />
+            <Text style={styles.archiveText}>{t('vehicles.archive')}</Text>
+          </TouchableOpacity>
+        )}
+        {editing && (
           <TouchableOpacity style={styles.deleteRow} onPress={() => remove(editing)} accessibilityRole="button">
             <Ionicons name="trash-outline" size={18} color={theme.colors.danger} />
             <Text style={styles.deleteText}>{t('vehicles.delete')}</Text>
           </TouchableOpacity>
+        )}
+          </>
         )}
       </SheetDialog>
     </>
@@ -642,5 +716,6 @@ const createStyles = (theme: Theme) => ({
     marginTop: theme.spacing[4],
     paddingVertical: theme.spacing[2],
   },
+  archiveText: { ...theme.textStyles.bodyMedium, color: theme.colors.textSecondary },
   deleteText: { ...theme.textStyles.bodyMedium, color: theme.colors.danger },
 });

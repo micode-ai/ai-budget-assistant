@@ -15,8 +15,8 @@ export interface CostClaim<K extends string> {
 }
 
 export interface CostRuleStore<K extends string> {
-  /** Live owners, oldest first. */
-  loadOwners(): Promise<{ id: string; categoryRules: unknown }[]>;
+  /** Owners that are not deleted, archived ones included, oldest first. */
+  loadOwners(): Promise<{ id: string; categoryRules: unknown; archivedAt?: Date | null }[]>;
   parseRules(value: unknown): CostCategoryRule<K>[];
   /** The account's `source = 'category'` cost rows. */
   loadRuleRows(): Promise<{ id: string; ownerId: string; kind: string; expense: RuleExpenseState }[]>;
@@ -42,22 +42,42 @@ export function parseCostRules<K extends string>(value: unknown, kinds: readonly
   );
 }
 
-/** Releases rule rows that no longer hold, then attributes unclaimed expenses. Idempotent. */
+/**
+ * Releases rule rows that no longer hold, then attributes unclaimed expenses. Idempotent.
+ *
+ * An archived owner (a sold car, a past pet) is frozen: it claims nothing new, its rows are
+ * released only when the expense stops qualifying or leaves the owner's own categories, and no
+ * other owner takes them over — otherwise a replacement car would swallow the old one's history.
+ * The same holds between live owners: when two have a rule for one category, the oldest claims
+ * new expenses and rows already claimed stay where they are.
+ */
 export async function applyCostCategoryRules<K extends string>(
   accountId: string,
   store: CostRuleStore<K>,
 ): Promise<{ attributed: number; released: number }> {
   const byCategory = new Map<string, CostClaim<K>>();
+  /** `owner|category` -> kind for every live rule, not only the one that claims new expenses. */
+  const live = new Map<string, K>();
+  /** Archived owner id -> the categories of its own rules. */
+  const frozen = new Map<string, Set<string>>();
   for (const owner of await store.loadOwners()) {
-    for (const r of store.parseRules(owner.categoryRules)) {
+    const rules = store.parseRules(owner.categoryRules);
+    if (owner.archivedAt) {
+      frozen.set(owner.id, new Set(rules.map((r) => r.categoryId)));
+      continue;
+    }
+    for (const r of rules) {
+      live.set(`${owner.id}|${r.categoryId}`, r.kind);
       if (!byCategory.has(r.categoryId)) byCategory.set(r.categoryId, { ownerId: owner.id, kind: r.kind });
     }
   }
 
   const stale = (await store.loadRuleRows()).filter((row) => {
     const categoryId = ruleCategoryOf(row.expense);
-    const want = categoryId ? byCategory.get(categoryId) : undefined;
-    return !want || want.ownerId !== row.ownerId || want.kind !== row.kind;
+    const kept = frozen.get(row.ownerId);
+    // The kind stays as it was recorded: a move between two of its categories keeps the row.
+    if (kept) return !categoryId || !kept.has(categoryId);
+    return !categoryId || live.get(`${row.ownerId}|${categoryId}`) !== row.kind;
   });
   if (stale.length > 0) await store.deleteRows(stale.map((r) => r.id));
 
@@ -69,8 +89,11 @@ export async function applyCostCategoryRules<K extends string>(
       categoryId: { in: [...byCategory.keys()] },
     });
     for (const e of expenses) {
+      if (e.current && frozen.has(e.current.ownerId)) continue;
       const want = byCategory.get(e.categoryId!)!;
-      if (e.current && e.current.ownerId === want.ownerId && e.current.kind === want.kind) continue;
+      // Still claimed under the owner's own rule: a restored car must not swallow the history of
+      // the one that replaced it.
+      if (e.current && live.get(`${e.current.ownerId}|${e.categoryId}`) === e.current.kind) continue;
       await store.attribute(e.id, want);
       attributed++;
     }

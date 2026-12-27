@@ -42,6 +42,9 @@ itself is not changed. "Premiums recorded" sums the expenses booked for the poli
 or imported are not in it.
 
 ## Invariants
+
+- A policy linked to an archived vehicle ([vehicle-fuel-log](vehicle-fuel-log.md)) keeps the link and sends no renewal
+  reminder; it cannot be newly linked to one.
 - Claim notes can hold health data: no AI context, bot, public API or push may read `insurance_claims` or
   `policy_documents`. The form tells members that everyone on the account sees them.
 - At account `encryptionTier >= 1` new files and claim notes are refused (neither is encrypted); at tier 2 the

@@ -22,6 +22,7 @@ import {
 } from '../VehicleDetailParts';
 import type { VehicleDetailLayoutProps } from '../VehicleDetailPhone';
 import { VehicleInsuranceCard } from '../VehicleInsuranceCard';
+import { VehicleSaleSummary } from '../VehicleSaleSummary';
 import { VehicleRenewalChips, VehicleRenewalsCard } from '../VehicleRenewals';
 
 /** The rail's width beside the focus column (the dashboard pattern). */
@@ -98,6 +99,12 @@ export function VehicleDetailDesktop({ detail }: VehicleDetailLayoutProps) {
       </View>
 
       {history.fxApproximate && <VehicleFxNotice />}
+
+      {vehicle.archivedAt && (
+        <View style={styles.card}>
+          <VehicleSaleSummary vehicle={vehicle} lifetime={history.lifetime} currency={history.currencyCode} />
+        </View>
+      )}
 
       <View style={[styles.columns, !sideBySide && styles.columnsStacked]}>
         <View style={styles.focus}>

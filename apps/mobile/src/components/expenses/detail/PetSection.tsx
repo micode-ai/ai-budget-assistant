@@ -35,7 +35,7 @@ export function PetSection({ expense, canEdit }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const { pets } = usePets();
+  const { allPets } = usePets();
   const expenseId = expense.serverId ?? expense.id;
 
   const [cost, setCost] = useState<PetCostLink | null>(null);
@@ -61,6 +61,8 @@ export function PetSection({ expense, canEdit }: Props) {
     };
   }, [expenseId]);
 
+  // A past pet is offered only on the expense that already belongs to it.
+  const pets = allPets.filter((p) => !p.archivedAt || p.id === cost?.petId);
   if (pets.length === 0 && !cost) return null;
   if (!cost && !canEdit) return null;
 

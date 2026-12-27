@@ -1,5 +1,6 @@
 import { api } from '@/services/api';
 import { useAccountList } from '@/hooks/useAccountList';
+import { splitArchived } from '@/utils/accountListCache';
 import { vehiclesCache } from './vehiclesCache';
 
 /**
@@ -21,8 +22,12 @@ export async function reloadVehicles(accountId: string): Promise<void> {
  * settings screen); otherwise a cached list is reused while fresh and
  * revalidated when stale or on focus (ABA-833). A failed load is `loadFailed`,
  * never an empty list — offline there is no local copy.
+ *
+ * `vehicles` is what may be chosen (not archived); resolve an existing record
+ * through `allVehicles`.
  */
 export function useVehicles({ refresh = false }: { refresh?: boolean } = {}) {
   const { list, ...rest } = useAccountList(vehiclesCache, api.getVehicles, { refresh, label: 'Vehicles' });
-  return { ...rest, vehicles: list };
+  const { active, archived } = splitArchived(list);
+  return { ...rest, vehicles: active, archivedVehicles: archived, allVehicles: list };
 }

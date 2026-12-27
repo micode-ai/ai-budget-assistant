@@ -2464,6 +2464,8 @@ Os outros custos do carro também contam. Em qualquer despesa, a secção **Carr
 
 **Prazos.** Na ficha do veículo, defina a próxima renovação do seguro, a próxima inspeção, a próxima revisão e a quilometragem da próxima revisão (tudo opcional; a cruz limpa uma data). Recebe um lembrete 14 e 2 dias antes de cada data, e uma vez quando a quilometragem de um abastecimento ficar a menos de 500 km da revisão. Os prazos nos próximos 30 dias ou já ultrapassados aparecem como etiquetas no cartão do veículo e no seu ecrã, onde o cartão **Prazos** mostra todas as datas. Quando marca uma despesa como seguro ou revisão, a app propõe adiar esse prazo um ano; nada muda sem a sua confirmação. Se houver uma apólice automóvel ligada ao veículo, a data do seguro e os lembretes (30 e 7 dias antes) vêm da apólice.
 
+**Um carro vendido.** Na janela do veículo toque em **Arquivar** e, se quiser, indique a data e o preço de venda. Os lembretes param e o carro deixa de ser sugerido em novas despesas, mas nada é apagado: passa para **Veículos arquivados**, no fim da lista, com todas as despesas registadas, o preço de venda e a diferença. **Restaurar** recupera-o e **Dados da venda** permite corrigir a data ou o preço. A apólice associada não é alterada — se terminou, feche-a em Seguros.
+
 ## Serviços domésticos
 
 Perceba se uma fatura de serviços subiu porque consumiu mais ou porque o preço aumentou. Aceda em **Definições → Dados de referência → Serviços domésticos**.
@@ -6059,6 +6061,10 @@ Os animais pertencem a uma conta: uma conta familiar partilhada tem a sua própr
 4. Toque em **Adicionar animal**.
 
 Para alterar ou eliminar um animal mais tarde, toque no lápis do seu cartão. Ao eliminar, todas as despesas ficam; só o animal e o seu histórico de custos desaparecem.
+
+## Um animal que já não está
+
+Se o animal morreu ou tem uma nova casa, toque no lápis no cartão dele e escolha **Mover para animais anteriores**. Os lembretes de cuidados param e deixa de ser sugerido em novas despesas. Tudo o que registou mantém-se: passa para **Animais anteriores**, no fim da lista, onde pode ver as despesas ou **Trazer de volta** o animal.
 
 ## Lembretes
 

@@ -17,6 +17,10 @@ Haustiere gehören zu einem Konto: Ein gemeinsames Familienkonto hat seine eigen
 
 Um ein Haustier später zu ändern oder zu entfernen, tippe auf den Stift auf seiner Karte. Beim Löschen bleiben alle Ausgaben erhalten; nur das Tier und sein Kostenverlauf werden entfernt.
 
+## Ein Haustier, das nicht mehr da ist
+
+Ist ein Tier gestorben oder hat ein neues Zuhause, tippe auf den Stift auf seiner Karte und wähle **Zu früheren Haustieren**. Pflege-Erinnerungen enden und es wird bei neuen Kosten nicht mehr angeboten. Alles Erfasste bleibt: Es wandert unten in der Liste zu **Frühere Haustiere**, wo du seine Kosten öffnen oder es **Zurückholen** kannst.
+
 ## Erinnerungen
 
 Hat ein Haustier ein Datum für **Nächste Impfung** oder **Nächster Floh- und Zeckenschutz**, bekommst du **14 Tage** und **2 Tage** vorher eine Push-Benachrichtigung. Die Erinnerungen folgen dem Schalter **Abonnement-Verlängerungen** in den Benachrichtigungseinstellungen. Nach dem Termin öffnest du das Tier und trägst das nächste Datum ein.

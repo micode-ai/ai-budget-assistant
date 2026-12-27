@@ -210,6 +210,8 @@ Os outros custos do carro também contam. Em qualquer despesa, a seção **Carro
 
 **Vencimentos.** Na ficha do veículo, defina a próxima renovação do seguro, a próxima vistoria, a próxima revisão e a quilometragem da próxima revisão (tudo opcional; o X limpa uma data). Você recebe um lembrete 14 e 2 dias antes de cada data, e uma vez quando a quilometragem de um abastecimento ficar a menos de 500 km da revisão. Vencimentos nos próximos 30 dias ou já passados aparecem como etiquetas no cartão do veículo e na tela dele, onde o cartão **Vencimentos** mostra todas as datas. Quando você marca uma despesa como seguro ou revisão, o app oferece adiar esse vencimento em um ano; nada muda sem a sua confirmação. Se houver uma apólice de carro vinculada ao veículo, a data do seguro e os lembretes (30 e 7 dias antes) vêm da apólice.
 
+**Um carro vendido.** Na janela do veículo, toque em **Arquivar** e, se quiser, informe a data e o preço da venda. Os lembretes param e o carro deixa de ser sugerido em novas despesas, mas nada é apagado: ele vai para **Veículos arquivados**, no fim da lista, com todas as despesas registradas, o preço de venda e a diferença. **Restaurar** traz o carro de volta e **Dados da venda** permite corrigir a data ou o preço. A apólice vinculada não muda — se terminou, encerre em Seguros.
+
 ## Contas de consumo
 
 Descubra se uma conta de consumo subiu porque você consumiu mais ou porque o preço aumentou. Acesse em **Configurações → Dados de referência → Contas de consumo**.

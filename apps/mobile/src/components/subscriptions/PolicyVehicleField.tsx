@@ -23,7 +23,9 @@ interface Props {
 export function PolicyVehicleField({ value, onChange, renewalDate, canEdit }: Props) {
   const { t } = useTranslation();
   const styles = useStyles(createStyles);
-  const { vehicles } = useVehicles();
+  const { allVehicles } = useVehicles();
+  // An archived vehicle shows only while this policy is still linked to it.
+  const vehicles = allVehicles.filter((v) => !v.archivedAt || v.id === value);
   if (vehicles.length === 0) return null;
 
   const vehicle = vehicles.find((v) => v.id === value);

@@ -66,3 +66,11 @@ export function parseDay(iso: string): Date {
   const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
   return new Date(y, m - 1, d);
 }
+
+/** The sale price field: null when empty, undefined when it is not an amount. */
+export function parseSalePrice(text: string): number | null | undefined {
+  const v = text.replace(/[\s\u00a0]/g, '').replace(',', '.');
+  if (v === '') return null;
+  if (!/^\d{1,10}(\.\d{1,2})?$/.test(v)) return undefined;
+  return Number(v);
+}

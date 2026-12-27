@@ -30,6 +30,7 @@ import {
 import { getIntlLocale } from '@/i18n';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { PetEncryptionNote } from './PetDetailParts';
+import { CollapsedSection } from '@/components/settings/CollapsedSection';
 import { fontFamilies } from '@/theme/typography';
 
 const SHEET_TITLE_ID = 'pet-sheet-title';
@@ -64,7 +65,7 @@ export function PetsSettings() {
   const styles = useStyles(createStyles);
   const canEdit = useAccountStore((s) => s.canEdit());
   const accountName = useAccountStore((s) => s.currentAccount()?.name ?? '');
-  const { accountId, pets, isLoaded, isLoading, loadFailed, reload } = usePets({ refresh: true });
+  const { accountId, pets, archivedPets, isLoaded, isLoading, loadFailed, reload } = usePets({ refresh: true });
   const encryptionNote = usePetEncryptionNote(accountId);
 
   const [sheetVisible, setSheetVisible] = useState(false);
@@ -190,6 +191,35 @@ export function PetsSettings() {
     ]);
   };
 
+  const archive = (p: Pet) => {
+    showAlert(t('pets.archiveTitle', { name: p.name }), t('pets.archiveMessage'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('pets.archive'),
+        onPress: async () => {
+          try {
+            const saved = await api.archivePet(p.id);
+            if (accountId) putPet(accountId, saved);
+            close();
+          } catch (e) {
+            console.warn('[pets] archive failed:', e instanceof Error ? e.message : String(e));
+            showAlert(t('common.error'), t('pets.saveFailed'));
+          }
+        },
+      },
+    ]);
+  };
+
+  const restore = async (p: Pet) => {
+    try {
+      const saved = await api.restorePet(p.id);
+      if (accountId) putPet(accountId, saved);
+    } catch (e) {
+      console.warn('[pets] restore failed:', e instanceof Error ? e.message : String(e));
+      showAlert(t('common.error'), t('pets.saveFailed'));
+    }
+  };
+
   let body: React.ReactNode;
   if (loadFailed) {
     body = (
@@ -206,7 +236,7 @@ export function PetsSettings() {
         <ActivityIndicator color={theme.colors.primary} />
       </View>
     );
-  } else if (pets.length === 0) {
+  } else if (pets.length === 0 && archivedPets.length === 0) {
     body = (
       <View style={styles.card}>
         <Text style={styles.empty}>{t('pets.empty')}</Text>
@@ -234,6 +264,36 @@ export function PetsSettings() {
           </View>
         )}
         {body}
+        {archivedPets.length > 0 && (
+          <CollapsedSection title={`${t('pets.archivedSection')} (${archivedPets.length})`}>
+            {archivedPets.map((p) => (
+              <View key={p.id} style={styles.card}>
+                <View style={styles.cardHeader}>
+                  <Ionicons name="paw-outline" size={20} color={theme.colors.textSecondary} />
+                  <View style={styles.cardTitleBlock}>
+                    <Text style={styles.cardTitle} numberOfLines={1}>
+                      {p.name}
+                    </Text>
+                    <Text style={styles.cardSub}>{t(`pets.species_${p.species}`)}</Text>
+                  </View>
+                </View>
+                <TouchableOpacity
+                  onPress={() => router.push(`/pets/${p.id}` as any)}
+                  style={styles.linkRow}
+                  accessibilityRole="link"
+                >
+                  <Text style={styles.link}>{t('pets.openDetails')}</Text>
+                  <Ionicons name="chevron-forward" size={16} color={theme.colors.primary} />
+                </TouchableOpacity>
+                {canEdit && (
+                  <TouchableOpacity onPress={() => void restore(p)} style={styles.linkRow} accessibilityRole="button">
+                    <Text style={styles.link}>{t('pets.restore')}</Text>
+                  </TouchableOpacity>
+                )}
+              </View>
+            ))}
+          </CollapsedSection>
+        )}
         <Text style={styles.hint}>{t('pets.hint')}</Text>
       </SettingsScreenScroll>
 
@@ -339,6 +399,12 @@ export function PetsSettings() {
             <Text style={styles.saveText}>{editing ? t('common.save') : t('pets.add')}</Text>
           </TouchableOpacity>
         </View>
+        {editing && (
+          <TouchableOpacity style={styles.deleteRow} onPress={() => archive(editing)} accessibilityRole="button">
+            <Ionicons name="archive-outline" size={18} color={theme.colors.textSecondary} />
+            <Text style={styles.archiveText}>{t('pets.archive')}</Text>
+          </TouchableOpacity>
+        )}
         {editing && (
           <TouchableOpacity style={styles.deleteRow} onPress={() => remove(editing)} accessibilityRole="button">
             <Ionicons name="trash-outline" size={18} color={theme.colors.danger} />
@@ -610,5 +676,6 @@ const createStyles = (theme: Theme) => ({
     marginTop: theme.spacing[4],
     paddingVertical: theme.spacing[2],
   },
+  archiveText: { ...theme.textStyles.bodyMedium, color: theme.colors.textSecondary },
   deleteText: { ...theme.textStyles.bodyMedium, color: theme.colors.danger },
 });

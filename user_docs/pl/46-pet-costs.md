@@ -17,6 +17,10 @@ Zwierzęta należą do konta: wspólne konto rodzinne ma własną listę, oddzie
 
 Aby później zmienić lub usunąć zwierzę, stuknij ołówek na jego karcie. Usunięcie zwierzęcia zostawia wszystkie wydatki; znika tylko zwierzę i jego historia kosztów.
 
+## Zwierzę, którego już nie ma
+
+Jeśli zwierzak odszedł albo ma nowy dom, dotknij ołówka na jego karcie i wybierz **Przenieś do byłych zwierząt**. Przypomnienia o opiece ustają, a zwierzak nie pojawia się przy nowych kosztach. Wszystkie zapisy zostają: trafia do **Byłych zwierząt** na dole listy, gdzie możesz otworzyć jego koszty lub go **Przywrócić**.
+
 ## Przypomnienia
 
 Gdy zwierzę ma datę **Następnego szczepienia** lub **Następnego zabezpieczenia przed pchłami i kleszczami**, dostaniesz powiadomienie push **14 dni** i **2 dni** wcześniej. Przypomnienia podlegają przełącznikowi **Odnowienia subskrypcji** w ustawieniach powiadomień. Po wizycie otwórz zwierzę i ustaw kolejną datę.

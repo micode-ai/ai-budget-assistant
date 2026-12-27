@@ -17,6 +17,10 @@ Huisdieren horen bij een rekening: een gedeelde gezinsrekening heeft een eigen l
 
 Om een huisdier later te wijzigen of te verwijderen, tik je op het potlood op zijn kaart. Bij verwijderen blijven alle uitgaven bestaan; alleen het dier en zijn kostenoverzicht verdwijnen.
 
+## Een huisdier dat er niet meer is
+
+Is een huisdier overleden of heeft het een nieuw thuis, tik dan op het potlood op de kaart en kies **Naar vroegere huisdieren**. Zorgherinneringen stoppen en het dier wordt niet meer voorgesteld bij nieuwe kosten. Alles wat je noteerde blijft: het verhuist naar **Vroegere huisdieren** onderaan de lijst, waar je de kosten kunt openen of het dier kunt **Terughalen**.
+
 ## Herinneringen
 
 Heeft een huisdier een datum voor **Volgende vaccinatie** of **Volgende vlooien- en tekenbehandeling**, dan krijg je **14 dagen** en **2 dagen** van tevoren een pushmelding. De herinneringen volgen de schakelaar **Abonnementsverlengingen** in de meldingsinstellingen. Open na het bezoek het dier en vul de volgende datum in.

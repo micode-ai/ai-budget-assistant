@@ -17,6 +17,10 @@ Pets belong to an account: a shared family account has its own list, separate fr
 
 To change or remove a pet later, tap the pencil on its card. Deleting a pet keeps all the expenses; only the pet and its cost history go.
 
+## A pet that is gone
+
+If a pet has died or found a new home, tap the pencil on its card and choose **Move to past pets**. Care reminders stop and the pet is no longer offered for new costs. Everything you recorded stays: the pet moves to **Past pets** at the bottom of the list, where you can open its costs or **Bring back** the pet.
+
 ## Reminders
 
 When a pet has a **Next vaccination** or **Next flea & tick treatment** date, you get a push notification **14 days** and **2 days** before it. The reminders follow the **Subscription Renewals** switch in your notification settings. After the visit, open the pet and set the next date.

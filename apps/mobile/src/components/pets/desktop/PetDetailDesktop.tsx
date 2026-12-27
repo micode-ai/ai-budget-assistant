@@ -67,7 +67,9 @@ export function PetDetailDesktop({ detail, canEdit, encryptionNote }: PetDetailL
           <Text style={styles.name} numberOfLines={1} accessibilityRole="header">
             {pet.name}
           </Text>
-          <Text style={styles.sub}>{t(`pets.species_${pet.species}`)}</Text>
+          <Text style={styles.sub}>
+            {[t(`pets.species_${pet.species}`), pet.archivedAt ? t('pets.archivedBadge') : null].filter(Boolean).join(' · ')}
+          </Text>
         </View>
         <PetPeriodChips period={detail.period} onChange={detail.setPeriod} />
       </View>

@@ -17,6 +17,10 @@ Os pets pertencem a uma conta: uma conta familiar compartilhada tem sua própria
 
 Para alterar ou excluir um pet depois, toque no lápis do card dele. Ao excluir, todas as despesas continuam; só o pet e o histórico de custos dele são removidos.
 
+## Um pet que não está mais aqui
+
+Se o pet morreu ou ganhou um novo lar, toque no lápis no cartão dele e escolha **Mover para pets anteriores**. Os lembretes de cuidados param e ele deixa de ser sugerido em novas despesas. Tudo o que você registrou fica: ele vai para **Pets anteriores**, no fim da lista, onde dá para ver as despesas ou **Trazer de volta** o pet.
+
 ## Lembretes
 
 Quando um pet tem data de **Próxima vacina** ou de **Próximo antipulgas e carrapatos**, você recebe uma notificação **14 dias** e **2 dias** antes. Os lembretes seguem a chave **Renovações de assinaturas** nas configurações de notificações. Depois da consulta, abra o pet e informe a próxima data.

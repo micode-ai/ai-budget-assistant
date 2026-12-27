@@ -210,6 +210,8 @@ Ook andere autokosten tellen mee. Bij elke uitgave kies je in het onderdeel **Au
 
 **Vervaldata.** Stel in het voertuigblad de volgende verlenging van de verzekering, de volgende APK, de volgende onderhoudsbeurt en de kilometerstand voor het volgende onderhoud in (alles optioneel; het kruisje wist een datum). Je krijgt een herinnering 14 en 2 dagen voor elke datum, en één keer wanneer de kilometerstand van een tankbeurt binnen 500 km van het onderhoud komt. Vervaldata binnen 30 dagen of al verstreken verschijnen als labels op de voertuigkaart en op het voertuigscherm, waar de kaart **Vervaldata** alle data toont. Markeer je een uitgave als verzekering of onderhoud, dan biedt de app aan die vervaldatum een jaar op te schuiven; zonder jouw bevestiging verandert er niets. Is er een autopolis aan het voertuig gekoppeld, dan komen de verzekeringsdatum en de herinneringen (30 en 7 dagen van tevoren) uit de polis.
 
+**Een verkochte auto.** Tik in het voertuigvenster op **Archiveren** en vul desgewenst de verkoopdatum en -prijs in. Herinneringen stoppen en de auto wordt niet meer voorgesteld bij nieuwe kosten, maar er wordt niets verwijderd: hij verhuist naar **Gearchiveerde voertuigen** onderaan de lijst, met alle geregistreerde kosten, de verkoopprijs en het verschil. **Herstellen** haalt hem terug, met **Verkoopgegevens** pas je datum of prijs aan. Een gekoppelde polis verandert niet — is die afgelopen, sluit hem dan bij Verzekeringen.
+
 ## Energie en water
 
 Zie of een energierekening hoger werd doordat je meer verbruikte of doordat de prijs steeg. Ga naar **Instellingen → Referentiegegevens → Energie en water**.

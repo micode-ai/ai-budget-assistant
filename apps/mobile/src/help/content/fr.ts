@@ -2435,6 +2435,8 @@ Les autres frais de voiture comptent aussi. Sur n'importe quelle dépense, la se
 
 **Échéances.** Dans la fiche du véhicule, indiquez le prochain renouvellement de l'assurance, le prochain contrôle technique, le prochain entretien et le kilométrage du prochain entretien (tout est facultatif ; la croix efface une date). Un rappel arrive 14 et 2 jours avant chaque date, et une fois quand le compteur d'un plein arrive à moins de 500 km de l'entretien. Les échéances dans les 30 jours ou déjà passées s'affichent en pastilles sur la carte du véhicule et sur son écran, dont la carte **Échéances** liste toutes les dates. Quand vous marquez une dépense comme assurance ou entretien, l'application propose de repousser cette échéance d'un an ; rien ne change sans votre confirmation. Si un contrat d’assurance auto est lié au véhicule, la date d’assurance et ses rappels (30 et 7 jours avant) viennent du contrat.
 
+**Une voiture vendue.** Dans la fiche du véhicule, touchez **Archiver** et indiquez, si vous le souhaitez, la date et le prix de vente. Les rappels s’arrêtent et la voiture n’est plus proposée pour de nouvelles dépenses, mais rien n’est supprimé : elle passe dans **Véhicules archivés**, en bas de la liste, avec toutes les dépenses enregistrées, le prix de vente et la différence. **Restaurer** la fait revenir, **Détails de la vente** permet de corriger la date ou le prix. L’assurance liée n’est pas modifiée : si elle est terminée, clôturez-la dans Assurances.
+
 ## Factures d'énergie
 
 Voyez si une facture d'énergie a augmenté parce que vous avez consommé davantage ou parce que le prix a monté. Accès via **Paramètres → Données de référence → Factures d'énergie**.
@@ -5942,6 +5944,10 @@ Les animaux appartiennent à un compte : un compte familial partagé a sa propre
 4. Touchez **Ajouter un animal**.
 
 Pour modifier ou supprimer un animal plus tard, touchez le crayon sur sa carte. La suppression conserve toutes les dépenses ; seuls l’animal et son historique de coûts disparaissent.
+
+## Un animal qui n’est plus là
+
+Si votre animal est mort ou a trouvé un nouveau foyer, touchez le crayon sur sa fiche et choisissez **Déplacer vers les anciens animaux**. Les rappels de soins s’arrêtent et il n’est plus proposé pour de nouvelles dépenses. Tout ce qui est enregistré est conservé : il passe dans **Anciens animaux**, en bas de la liste, où vous pouvez voir ses dépenses ou le **Faire revenir**.
 
 ## Rappels
 

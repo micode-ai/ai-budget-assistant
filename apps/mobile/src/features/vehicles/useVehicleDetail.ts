@@ -31,9 +31,11 @@ export interface VehicleDetailState {
  * empty history.
  */
 export function useVehicleDetail(vehicleId: string): VehicleDetailState {
-  const { vehicles, isLoaded, accountId } = useVehicles();
-  const vehicle = vehicles.find((v) => v.id === vehicleId) ?? null;
-  const [period, setPeriodState] = useState<VehicleHistoryPeriod>(12);
+  const { allVehicles, isLoaded, accountId } = useVehicles();
+  const vehicle = allVehicles.find((v) => v.id === vehicleId) ?? null;
+  const [picked, setPeriodState] = useState<VehicleHistoryPeriod | null>(null);
+  // A car sold long ago has nothing in the last year: an archived one opens on all time.
+  const period: VehicleHistoryPeriod = picked ?? (vehicle?.archivedAt ? 0 : 12);
   const [month, setMonth] = useState<string | null>(null);
   const [kind, setKind] = useState<VehicleCostKind | null>(null);
   const [history, setHistory] = useState<VehicleHistory | null>(null);

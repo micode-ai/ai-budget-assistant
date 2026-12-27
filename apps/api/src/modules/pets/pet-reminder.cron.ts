@@ -37,6 +37,7 @@ export class PetReminderCron {
         this.prisma.pet.findMany({
           where: {
             isDeleted: false,
+            archivedAt: null,
             account: LIVE_ACCOUNT,
             OR: [{ nextVaccinationDate: { not: null } }, { nextParasiteTreatmentDate: { not: null } }],
           },

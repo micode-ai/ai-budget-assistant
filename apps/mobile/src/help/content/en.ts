@@ -2463,6 +2463,8 @@ Other car costs count too. On any expense, the **Car** section lets you pick the
 
 **Renewals.** In the vehicle's sheet, set the next insurance renewal, the next inspection, the next service date and the odometer reading for the next service (all optional; tap the cross to clear one). You get a reminder 14 and 2 days before each date, and once when a fill-up's odometer comes within 500 km of the service target. Dates due within 30 days or already past appear as chips on the vehicle's card and on its screen, which also has a **Renewals** card listing every date. When you mark an expense as insurance or service, the app offers to move that renewal a year forward; nothing changes unless you confirm. If a car insurance policy is linked to the vehicle, the insurance date and its reminders (30 and 7 days before) come from the policy.
 
+**A car you sold.** In the vehicle's sheet tap **Archive** and, if you like, enter the sale date and price. Reminders stop and the car is no longer offered for new costs, but nothing is deleted: it moves to **Archived vehicles** at the bottom of the list, showing all recorded costs, what it sold for and the difference. **Restore** brings it back; **Sale details** corrects the date or price. A linked insurance policy is not changed — close it in Insurance if it has ended.
+
 ## Utilities
 
 See whether a utility bill went up because you used more or because the price rose. Access via **Settings → Reference data → Utilities**.
@@ -6058,6 +6060,10 @@ Pets belong to an account: a shared family account has its own list, separate fr
 4. Tap **Add pet**.
 
 To change or remove a pet later, tap the pencil on its card. Deleting a pet keeps all the expenses; only the pet and its cost history go.
+
+## A pet that is gone
+
+If a pet has died or found a new home, tap the pencil on its card and choose **Move to past pets**. Care reminders stop and the pet is no longer offered for new costs. Everything you recorded stays: the pet moves to **Past pets** at the bottom of the list, where you can open its costs or **Bring back** the pet.
 
 ## Reminders
 

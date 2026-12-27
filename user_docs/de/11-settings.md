@@ -197,6 +197,8 @@ Auch andere Autokosten zählen. Bei jeder Ausgabe wählst du im Abschnitt **Auto
 
 **Fristen.** Lege im Fahrzeugblatt die nächste Versicherungsverlängerung, die nächste Hauptuntersuchung, den nächsten Service und den Kilometerstand für den nächsten Service fest (alles optional; das Kreuz löscht ein Datum). Du wirst 14 und 2 Tage vor jedem Datum erinnert und einmal, wenn der Kilometerstand einer Tankfüllung weniger als 500 km vor dem Service liegt. Fristen in den nächsten 30 Tagen oder bereits überschrittene erscheinen als Chips auf der Fahrzeugkarte und auf dem Fahrzeugbildschirm, wo die Karte **Fristen** alle Daten auflistet. Wenn du eine Ausgabe als Versicherung oder Service markierst, bietet die App an, diese Frist um ein Jahr zu verschieben; ohne deine Bestätigung ändert sich nichts. Ist eine Kfz-Police mit dem Fahrzeug verknüpft, kommen das Versicherungsdatum und die Erinnerungen (30 und 7 Tage vorher) aus der Police.
 
+**Verkauftes Auto.** Tippe im Fahrzeugfenster auf **Archivieren** und gib auf Wunsch Verkaufsdatum und -preis ein. Erinnerungen enden und das Auto wird bei neuen Kosten nicht mehr angeboten, gelöscht wird aber nichts: Es wandert unten in der Liste zu **Archivierte Fahrzeuge**, mit allen erfassten Kosten, dem Verkaufspreis und der Differenz. **Wiederherstellen** holt es zurück, unter **Verkaufsdaten** korrigierst du Datum oder Preis. Eine verknüpfte Versicherung bleibt unverändert – ist sie beendet, schließe sie unter Versicherungen.
+
 ## Nebenkosten
 
 Erkenne, ob eine Nebenkostenrechnung gestiegen ist, weil du mehr verbraucht hast oder weil der Preis gestiegen ist. Aufruf über **Einstellungen → Stammdaten → Nebenkosten**.

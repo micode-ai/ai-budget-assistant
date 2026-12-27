@@ -14,6 +14,8 @@ export interface Pet {
   nextParasiteTreatmentDate?: string | null;
   /** Server PKs of the claimed expense categories; read `GET /pets/:id/category-rules` for every spelling (ABA-833). */
   categoryRules?: PetCategoryRule[];
+  /** A past pet: not offered and not reminded about; its history stays. */
+  archivedAt?: string | null;
   createdAt: string;
   updatedAt: string;
 }

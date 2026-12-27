@@ -39,7 +39,7 @@ export async function applyPetCategoryRules(
     loadOwners: () =>
       db.pet.findMany({
         where: { accountId, isDeleted: false },
-        select: { id: true, categoryRules: true },
+        select: { id: true, categoryRules: true, archivedAt: true },
         orderBy: { createdAt: 'asc' },
       }),
     parseRules: parsePetCategoryRules,

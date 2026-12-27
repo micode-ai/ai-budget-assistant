@@ -141,14 +141,18 @@ export class UserSubscriptionsService {
     accountId: string,
     vehicleId: string | null | undefined,
     policyType: string | null | undefined,
+    currentVehicleId: string | null = null,
   ): Promise<string | null> {
     if (!vehicleId) return null;
     if (policyType !== 'car') throw new BadRequestException('Only a car policy can be linked to a vehicle');
     const vehicle = await this.prisma.vehicle.findFirst({
       where: { id: vehicleId, accountId, isDeleted: false },
-      select: { id: true },
+      select: { id: true, archivedAt: true },
     });
-    if (!vehicle) throw new BadRequestException('Unknown vehicle');
+    // An archived vehicle keeps the link it has but takes no new one.
+    if (!vehicle || (vehicle.archivedAt && vehicle.id !== currentVehicleId)) {
+      throw new BadRequestException('Unknown vehicle');
+    }
     return vehicle.id;
   }
 
@@ -192,7 +196,7 @@ export class UserSubscriptionsService {
       data.policyRenewalDate = dto.policyRenewalDate ? new Date(dto.policyRenewalDate) : null;
     }
     const policyType = dto.policyType !== undefined ? dto.policyType : existing.policyType;
-    if (dto.vehicleId !== undefined) data.vehicleId = await this.resolveVehicle(accountId, dto.vehicleId, policyType);
+    if (dto.vehicleId !== undefined) data.vehicleId = await this.resolveVehicle(accountId, dto.vehicleId, policyType, existing.vehicleId);
     else if (dto.policyType !== undefined && policyType !== 'car') data.vehicleId = null;
     // The end date feeds the savings tally: stamp it when a row goes inactive, clear it on re-activation.
     if (dto.isActive === false && existing.isActive) {

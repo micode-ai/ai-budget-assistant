@@ -52,7 +52,7 @@ export function VehicleRenewalChips({
   const styles = useStyles(createStyles);
   const { text } = useRenewalText();
   const due = dueRenewals(vehicle, todayKey(), latestOdometerKm);
-  if (due.length === 0) return null;
+  if (vehicle.archivedAt || due.length === 0) return null;
   return (
     <View style={styles.chips}>
       {due.map((r) => {
@@ -108,6 +108,9 @@ export function VehicleRenewalsCard({
       status: due.find((r) => r.by === 'odometer'),
     });
   }
+
+  // A sold car has nothing coming up.
+  if (vehicle.archivedAt) return null;
 
   return (
     <View style={styles.card}>

@@ -63,7 +63,11 @@ export class PetsService {
   }
 
   async update(accountId: string, id: string, dto: UpdatePetDto) {
-    await this.findOne(accountId, id);
+    const existing = await this.findOne(accountId, id);
+    // Editing the rules of a frozen pet would release the history they claimed.
+    if (dto.categoryRules && existing.archivedAt) {
+      throw new BadRequestException({ code: 'ARCHIVED', message: 'This pet is archived' });
+    }
     const categoryRules = dto.categoryRules ? await this.resolveRules(accountId, dto.categoryRules) : undefined;
     const pet = await this.prisma.pet.update({
       where: { id },
@@ -80,6 +84,19 @@ export class PetsService {
     });
     if (categoryRules === undefined) return pet;
     // Applied at once, so the pet screen shows the claimed expenses straight after saving.
+    return { ...pet, rulesApplied: await applyPetCategoryRules(this.prisma, accountId) };
+  }
+
+  async archive(accountId: string, id: string) {
+    const existing = await this.findOne(accountId, id);
+    // Imports and recurring expenses wait for the daily catch-up: claim them before freezing.
+    if (!existing.archivedAt) await applyPetCategoryRules(this.prisma, accountId);
+    return this.prisma.pet.update({ where: { id }, data: { archivedAt: existing.archivedAt ?? new Date() } });
+  }
+
+  async restore(accountId: string, id: string) {
+    await this.findOne(accountId, id);
+    const pet = await this.prisma.pet.update({ where: { id }, data: { archivedAt: null } });
     return { ...pet, rulesApplied: await applyPetCategoryRules(this.prisma, accountId) };
   }
 

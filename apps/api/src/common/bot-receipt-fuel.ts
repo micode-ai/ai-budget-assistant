@@ -173,7 +173,8 @@ export class BotReceiptFuelService {
         this.vehicles.findAll(params.accountId),
         this.vehicles.lastFuelVehicleId(params.accountId),
       ]);
-      const vehicle = pickFuelVehicle(vehicles, lastUsed, fuel);
+      // A sold car is never offered.
+      const vehicle = pickFuelVehicle(vehicles.filter((v) => !v.archivedAt), lastUsed, fuel);
       if (!vehicle) return null;
       const offer: FuelOffer = {
         userId: params.userId,

@@ -52,7 +52,9 @@ export function PetDetailPhone({ detail, canEdit, encryptionNote }: PetDetailLay
             <Text style={styles.name} numberOfLines={1} accessibilityRole="header">
               {pet.name}
             </Text>
-            <Text style={styles.sub}>{t(`pets.species_${pet.species}`)}</Text>
+            <Text style={styles.sub}>
+              {[t(`pets.species_${pet.species}`), pet.archivedAt ? t('pets.archivedBadge') : null].filter(Boolean).join(' · ')}
+            </Text>
           </View>
         </View>
 

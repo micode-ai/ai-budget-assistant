@@ -3407,6 +3407,11 @@ model Vehicle {
   /// Service every N km from `lastServiceKm`; wins over `nextServiceOdometer`.
   serviceIntervalKm        Int?      @map("service_interval_km")
   lastServiceKm            Int?      @map("last_service_km")
+  /// Put away (sold): no reminders, not offered, claims no new expenses. History stays.
+  archivedAt               DateTime? @map("archived_at")
+  soldAt                   DateTime? @map("sold_at") @db.Date
+  salePrice                Decimal?  @map("sale_price") @db.Decimal(12, 2)
+  saleCurrencyCode         String?   @map("sale_currency_code")
   isDeleted                Boolean   @default(false) @map("is_deleted")
   createdAt                DateTime  @default(now()) @map("created_at")
   updatedAt                DateTime  @updatedAt @map("updated_at")
@@ -3528,6 +3533,8 @@ model Pet {
   /// Expense categories whose expenses are this pet's costs, each with a kind:
   /// `[{ categoryId, kind }]` (ABA-833).
   categoryRules             Json      @default("[]") @map("category_rules")
+  /// A past pet: no reminders, not offered, claims no new expenses. History stays.
+  archivedAt                DateTime? @map("archived_at")
   isDeleted                 Boolean   @default(false) @map("is_deleted")
   createdAt                 DateTime  @default(now()) @map("created_at")
   updatedAt                 DateTime  @updatedAt @map("updated_at")

@@ -2437,6 +2437,8 @@ También cuentan otros gastos del coche. En cualquier gasto, la sección **Coche
 
 **Vencimientos.** En la ficha del vehículo indica la próxima renovación del seguro, la próxima ITV, la próxima revisión y el kilometraje de la próxima revisión (todo opcional; la cruz borra una fecha). Recibirás un aviso 14 y 2 días antes de cada fecha, y una vez cuando el kilometraje de un repostaje quede a menos de 500 km de la revisión. Los vencimientos de los próximos 30 días o ya pasados aparecen como etiquetas en la tarjeta del vehículo y en su pantalla, donde la tarjeta **Vencimientos** muestra todas las fechas. Al marcar un gasto como seguro o revisión, la app ofrece mover ese vencimiento un año; nada cambia sin tu confirmación. Si hay una póliza de coche vinculada al vehículo, la fecha del seguro y sus avisos (30 y 7 días antes) vienen de la póliza.
 
+**Un coche vendido.** En la ficha del vehículo pulsa **Archivar** y, si quieres, indica la fecha y el precio de venta. Los recordatorios se detienen y el coche ya no se ofrece para nuevos gastos, pero no se borra nada: pasa a **Vehículos archivados**, al final de la lista, con todos los gastos registrados, el precio de venta y la diferencia. **Restaurar** lo recupera y **Datos de la venta** permite corregir la fecha o el precio. La póliza vinculada no cambia: si ha terminado, ciérrala en Seguros.
+
 ## Suministros
 
 Descubre si una factura de suministros subió porque consumiste más o porque subió el precio. Accede desde **Ajustes → Datos de referencia → Suministros**.
@@ -5944,6 +5946,10 @@ Las mascotas pertenecen a una cuenta: una cuenta familiar compartida tiene su pr
 4. Toca **Añadir mascota**.
 
 Para cambiar o eliminar una mascota, toca el lápiz de su tarjeta. Al eliminarla, todos los gastos se quedan; solo desaparecen la mascota y su historial de gastos.
+
+## Una mascota que ya no está
+
+Si tu mascota ha muerto o tiene un nuevo hogar, pulsa el lápiz de su ficha y elige **Pasar a mascotas anteriores**. Los recordatorios de cuidado se detienen y ya no se ofrece para nuevos gastos. Todo lo registrado se conserva: pasa a **Mascotas anteriores**, al final de la lista, donde puedes ver sus gastos o **Recuperar** la mascota.
 
 ## Recordatorios
 

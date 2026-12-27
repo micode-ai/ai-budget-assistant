@@ -2439,6 +2439,8 @@ Liczą się też inne koszty auta. Przy dowolnym wydatku sekcja **Samochód** po
 
 **Terminy.** W karcie pojazdu ustaw termin odnowienia ubezpieczenia, następnego przeglądu, następnego serwisu oraz przebieg, przy którym wypada serwis (wszystko opcjonalne; krzyżyk czyści termin). Przypomnienie przychodzi 14 i 2 dni przed każdą datą oraz raz, gdy przebieg z tankowania zbliży się na 500 km do serwisu. Terminy przypadające w ciągu 30 dni lub już minione widać jako etykiety na karcie pojazdu i na jego ekranie, gdzie karta **Terminy** pokazuje wszystkie daty. Gdy oznaczysz wydatek jako ubezpieczenie lub serwis, aplikacja zaproponuje przesunięcie tego terminu o rok; nic się nie zmienia bez Twojego potwierdzenia. Jeśli z pojazdem powiązana jest polisa samochodowa, data ubezpieczenia i przypomnienia (30 i 7 dni wcześniej) pochodzą z polisy.
 
+**Sprzedany samochód.** W oknie pojazdu wybierz **Zarchiwizuj** i, jeśli chcesz, podaj datę i cenę sprzedaży. Przypomnienia ustają, a auto nie jest proponowane przy nowych kosztach, ale nic nie znika: trafia do **Zarchiwizowanych pojazdów** na dole listy, z sumą zapisanych kosztów, ceną sprzedaży i różnicą. **Przywróć** cofa archiwizację, **Dane sprzedaży** pozwalają poprawić datę lub cenę. Powiązana polisa się nie zmienia — jeśli wygasła, zamknij ją w Ubezpieczeniach.
+
 ## Media
 
 Sprawdź, czy rachunek za media wzrósł, bo zużyłeś więcej, czy dlatego, że podrożało. Dostęp: **Ustawienia → Słowniki → Media**.
@@ -5980,6 +5982,10 @@ Zwierzęta należą do konta: wspólne konto rodzinne ma własną listę, oddzie
 4. Stuknij **Dodaj zwierzę**.
 
 Aby później zmienić lub usunąć zwierzę, stuknij ołówek na jego karcie. Usunięcie zwierzęcia zostawia wszystkie wydatki; znika tylko zwierzę i jego historia kosztów.
+
+## Zwierzę, którego już nie ma
+
+Jeśli zwierzak odszedł albo ma nowy dom, dotknij ołówka na jego karcie i wybierz **Przenieś do byłych zwierząt**. Przypomnienia o opiece ustają, a zwierzak nie pojawia się przy nowych kosztach. Wszystkie zapisy zostają: trafia do **Byłych zwierząt** na dole listy, gdzie możesz otworzyć jego koszty lub go **Przywrócić**.
 
 ## Przypomnienia
 

@@ -1,6 +1,7 @@
 import { BadRequestException, Body, Controller, Delete, Get, Param, Patch, Post, Put, Query, Req, UseGuards } from '@nestjs/common';
 import { VehiclesService } from './vehicles.service';
 import {
+  ArchiveVehicleDto,
   BulkVehicleCostDto,
   CreateVehicleDto,
   MoveVehicleDto,
@@ -61,6 +62,19 @@ export class VehiclesController {
   @UseGuards(new ViewerBlockGuard())
   move(@Req() req: AuthenticatedRequest, @Param('id') id: string, @Body() dto: MoveVehicleDto) {
     return this.vehicles.move(req.accountId, req.user.id, id, dto);
+  }
+
+  /** Puts a sold car away (history kept); calling it again updates the sale. */
+  @Post(':id/archive')
+  @UseGuards(new ViewerBlockGuard())
+  archive(@Req() req: AuthenticatedRequest, @Param('id') id: string, @Body() dto: ArchiveVehicleDto) {
+    return this.vehicles.archive(req.accountId, id, dto, req.user.currencyCode || 'USD');
+  }
+
+  @Post(':id/restore')
+  @UseGuards(new ViewerBlockGuard())
+  restore(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    return this.vehicles.restore(req.accountId, id);
   }
 
   @Delete(':id')
