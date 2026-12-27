@@ -343,13 +343,13 @@ export default function ExpenseDetailScreen() {
           ) : (
             <View style={styles.editActions}>
               {canEdit && (
-                <TouchableOpacity style={styles.editButton} onPress={() => setIsEditing(true)}>
+                <TouchableOpacity style={styles.iconButton} onPress={() => setIsEditing(true)}>
                   <Ionicons name="pencil" size={22} color={theme.colors.primary} />
                 </TouchableOpacity>
               )}
               {canEdit && canRepeatExpense(expense) && (
                 <TouchableOpacity
-                  style={styles.copyButton}
+                  style={[styles.iconButton, styles.iconButtonSecondary]}
                   onPress={handleRepeat}
                   accessibilityLabel={t('expenseDetail.repeat')}
                 >
@@ -358,19 +358,19 @@ export default function ExpenseDetailScreen() {
               )}
               {!hidden && !expense.encryptedPayload && (
                 <TouchableOpacity
-                  style={styles.copyButton}
+                  style={[styles.iconButton, styles.iconButtonSecondary]}
                   onPress={() => setShowShare(true)}
                   accessibilityLabel={t('shareTx.title')}
                 >
                   <Ionicons name="share-outline" size={22} color={theme.colors.primary} />
                 </TouchableOpacity>
               )}
-              <TouchableOpacity style={styles.copyButton} onPress={handleCopy}>
+              <TouchableOpacity style={[styles.iconButton, styles.iconButtonSecondary]} onPress={handleCopy}>
                 <Ionicons name="copy-outline" size={22} color={theme.colors.secondary} />
               </TouchableOpacity>
               {canEdit && movable && moveTargets.length > 0 && (
                 <TouchableOpacity
-                  style={styles.moveButton}
+                  style={styles.iconButton}
                   onPress={() => setShowMovePicker(true)}
                   disabled={isMoving}
                 >
@@ -385,7 +385,7 @@ export default function ExpenseDetailScreen() {
                   more than a button that silently does not exist. */}
               {canEdit && !expense.isSplitReceivable && !mirrorOwned && (
                 <TouchableOpacity
-                  style={styles.splitButton}
+                  style={styles.iconButton}
                   onPress={() =>
                     router.push({
                       pathname: '/expense/split',
@@ -399,7 +399,7 @@ export default function ExpenseDetailScreen() {
                 </TouchableOpacity>
               )}
               {canEdit && (
-                <TouchableOpacity style={styles.deleteButton} onPress={handleDelete}>
+                <TouchableOpacity style={[styles.iconButton, styles.iconButtonDanger]} onPress={handleDelete}>
                   <Ionicons name="trash" size={22} color={theme.colors.danger} />
                 </TouchableOpacity>
               )}
@@ -515,60 +515,21 @@ const createStyles = (theme: Theme) => ({
     flexDirection: 'row' as const,
     gap: theme.spacing[2],
   },
-  editButton: {
+  // Fixed height: up to seven icon buttons share the row, so padding made them taller than wide.
+  iconButton: {
     flex: 1,
-    flexDirection: 'row' as const,
+    height: 44,
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
-    paddingVertical: theme.spacing[3.5],
     borderRadius: theme.borderRadius.lg,
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderColor: theme.colors.primary,
-    gap: theme.spacing[2],
   },
-  copyButton: {
-    flex: 1,
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-    paddingVertical: theme.spacing[3.5],
-    borderRadius: theme.borderRadius.lg,
-    borderWidth: 2,
+  iconButtonSecondary: {
     borderColor: theme.colors.secondary,
-    gap: theme.spacing[2],
   },
-  moveButton: {
-    flex: 1,
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-    paddingVertical: theme.spacing[3.5],
-    borderRadius: theme.borderRadius.lg,
-    borderWidth: 2,
-    borderColor: theme.colors.primary,
-    gap: theme.spacing[2],
-  },
-  splitButton: {
-    flex: 1,
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-    paddingVertical: theme.spacing[3.5],
-    borderRadius: theme.borderRadius.lg,
-    borderWidth: 2,
-    borderColor: theme.colors.primary,
-    gap: theme.spacing[2],
-  },
-  deleteButton: {
-    flex: 1,
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-    paddingVertical: theme.spacing[3.5],
-    borderRadius: theme.borderRadius.lg,
-    borderWidth: 2,
+  iconButtonDanger: {
     borderColor: theme.colors.danger,
-    gap: theme.spacing[2],
   },
   moveOverlay: {
     flex: 1,

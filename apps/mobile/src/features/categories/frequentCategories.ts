@@ -117,6 +117,21 @@ export function topUpRow(
   return out;
 }
 
+/**
+ * The phone's two rows: the ranking alternates between them, so the most used categories are at the
+ * left of both. A chip's row comes from its place in the frozen ranking, so prepending a selected
+ * category from outside it (to the second row, under "All…") never moves the others (ABA-969).
+ */
+export function splitPickerRows(ids: readonly string[], ranked: readonly string[]): [string[], string[]] {
+  const top: string[] = [];
+  const bottom: string[] = [];
+  for (const id of ids) {
+    const slot = ranked.indexOf(id);
+    (slot >= 0 && slot % 2 === 0 ? top : bottom).push(id);
+  }
+  return [top, bottom];
+}
+
 /** Case- and diacritics-insensitive form used by the picker search. */
 export function normalizeForSearch(s: string): string {
   return s

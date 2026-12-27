@@ -3,6 +3,7 @@ import type { Expense } from '@budget/shared-types';
 import type { KindFacet, PeriodFacet } from '@/components/expenses/desktop/FacetRail';
 import { replaceMergedMerchants } from '@/features/contextHints/merchantHints';
 import { useExpenseStore } from '@/stores/expenseStore';
+import { CLEARED_EXPENSE_FILTERS, hasFixedDates, narrowsExpenses } from './clearFilters';
 import { facetValue, type ActiveFacets, type LedgerRow } from './desktopTable';
 import type { SavedView, ScreenFilterState } from './savedViews';
 import type { useExpensesScreenData } from './useExpensesScreenData';
@@ -180,6 +181,19 @@ export function useLedgerFacets({
     useExpenseStore.getState().setFilters({ uncheckedOnly: false, recurringOnly: false, payment: null });
   };
 
+  // An empty table is the filters' doing only when something besides the period narrows it.
+  const narrowed =
+    kind !== 'all' || active.categoryId.length > 0 || active.merchant.length > 0 || narrowsExpenses(expenseFilters);
+
+  /** The way out of an empty filtered table: unlike the rail's "Clear all" it also empties the search and keeps the period. */
+  const clearNarrowing = () => {
+    if (hasFixedDates(expenseFilters)) changePeriod('month');
+    setActive(NO_FACETS);
+    setKind('all');
+    useExpenseStore.getState().setFilters(CLEARED_EXPENSE_FILTERS);
+    changeSearch('');
+  };
+
   const replaceMerged = (sources: string[], target: string) =>
     setActive((a) => ({ ...a, merchant: replaceMergedMerchants(a.merchant, sources, target) }));
 
@@ -241,6 +255,8 @@ export function useLedgerFacets({
     toggleFacetValue,
     clearFacetGroup,
     clearAllFacets,
+    narrowed,
+    clearNarrowing,
     replaceMerged,
     savedViewState,
     applySavedView,

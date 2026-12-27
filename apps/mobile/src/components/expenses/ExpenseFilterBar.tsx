@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   ScrollView,
-  Modal,
   StyleSheet,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -14,19 +13,17 @@ import { useTheme } from '@/theme';
 import { UNCATEGORIZED_CATEGORY_FILTER } from '@/stores/expenseStore';
 import { categoryLabel } from '@/utils/entityLabel';
 import { fontFamilies } from '@/theme/typography';
+import { getIntlLocale } from '@/i18n';
+import type { ExpenseFilters } from '@/stores/expenseStore.types';
+import { transactionDay } from '@/features/analytics/localDayKey';
+import { useClearedControls } from '@/features/expenses/useClearedControls';
+import { CLEARED_EXPENSE_FILTERS } from '@/features/expenses/clearFilters';
+import { usePaymentFilter } from '@/features/expenses/usePaymentFilter';
+import { ExpenseFilterSheet } from './ExpenseFilterSheet';
 import { MerchantVariantHint } from '@/components/merchants/MerchantVariantHint';
 import { replaceMergedMerchants } from '@/features/contextHints/merchantHints';
 
 type DateRange = 'week' | 'month' | 'year' | 'all' | 'custom';
-
-interface ExpenseFilters {
-  dateRange: DateRange;
-  categoryId: string | null;
-  merchants: string[];
-  searchQuery: string;
-  customMonth?: number;
-  customYear?: number;
-}
 
 interface IncomeFilters {
   dateRange: DateRange;
@@ -78,28 +75,85 @@ export function ExpenseFilterBar({
 }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
-
-  const [showCategoryPicker, setShowCategoryPicker] = useState(false);
-  const [showMerchantPicker, setShowMerchantPicker] = useState(false);
-
-  // Close pickers when the active tab changes
-  useEffect(() => {
-    setShowCategoryPicker(false);
-    setShowMerchantPicker(false);
-  }, [activeTab]);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const payment = usePaymentFilter();
+  const cleared = useClearedControls();
 
   const isExpense = activeTab === 'expenses';
   const currentFilters = isExpense ? expenseFilters : incomeFilters;
   const setCurrentFilters = isExpense
     ? (u: Partial<ExpenseFilters>) => setExpenseFilters(u)
     : (u: Partial<IncomeFilters>) => setIncomeFilters(u);
-  const accent = isExpense ? theme.colors.primary : theme.colors.success;
 
   const selectedCategory = categories.find((c) => c.id === currentFilters.categoryId);
-  // "Без категории" — offered on BOTH tabs and stored as a sentinel id.
-  const isUncategorized = currentFilters.categoryId === UNCATEGORIZED_CATEGORY_FILTER;
-  const hasCat = currentFilters.categoryId !== null;
   const hasMerchants = expenseFilters.merchants.length > 0;
+  // "No category" is offered on both tabs and stored as a sentinel id.
+  const categoryText =
+    currentFilters.categoryId === UNCATEGORIZED_CATEGORY_FILTER
+      ? t('expenses.categoryNone')
+      : selectedCategory
+        ? categoryLabel(selectedCategory)
+        : t('expenses.categoryAll');
+
+  const formatDay = (day: string) =>
+    transactionDay(day).toLocaleDateString(getIntlLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
+
+  // Whatever narrows the list is named above it: the controls themselves are behind the button.
+  const active: { key: string; label: string; clear: () => void }[] = [];
+  if (currentFilters.categoryId !== null) {
+    active.push({ key: 'category', label: categoryText, clear: () => setCurrentFilters({ categoryId: null }) });
+  }
+  if (isExpense) {
+    const { merchants, uncheckedOnly, recurringOnly } = expenseFilters;
+    if (hasMerchants) {
+      active.push({
+        key: 'merchants',
+        label: merchants.length === 1 ? merchants[0] : `${t('expenses.merchant')}: ${merchants.length}`,
+        clear: () => setExpenseFilters({ merchants: [] }),
+      });
+    }
+    if (payment.payment) {
+      active.push({ key: 'payment', label: payment.selectedLabel, clear: () => payment.setPayment(null) });
+    }
+    if (uncheckedOnly) {
+      active.push({
+        key: 'unchecked',
+        label: t('expenses.clearedUncheckedOnly'),
+        clear: () => setExpenseFilters({ uncheckedOnly: false }),
+      });
+    }
+    if (recurringOnly) {
+      active.push({
+        key: 'recurring',
+        label: t('expenses.recurringOnly'),
+        clear: () => setExpenseFilters({ recurringOnly: false }),
+      });
+    }
+  }
+  const activeCount = active.length;
+  // Fixed dates (an Analytics slice, an imported statement) replace the period; they are not set in the sheet.
+  const fixedRange = !isExpense
+    ? null
+    : cleared.range
+      ? { ...cleared.range, clear: cleared.clearRange }
+      : payment.dayRange
+        ? { ...payment.dayRange, clear: payment.clearDayRange }
+        : null;
+  if (fixedRange) {
+    active.unshift({
+      key: 'range',
+      label: `${formatDay(fixedRange.from)} – ${formatDay(fixedRange.to)}`,
+      clear: fixedRange.clear,
+    });
+  }
+
+  const clearAll = () => {
+    if (isExpense) {
+      setExpenseFilters(CLEARED_EXPENSE_FILTERS);
+    } else {
+      setIncomeFilters({ categoryId: null });
+    }
+  };
 
   const customMonth = currentFilters.customMonth ?? new Date().getMonth();
   const customYear = currentFilters.customYear ?? new Date().getFullYear();
@@ -118,7 +172,32 @@ export function ExpenseFilterBar({
 
   return (
     <>
-      {/* Period chips */}
+      {/* Filters button, then the period chips */}
+      <View style={styles.topRow}>
+      <TouchableOpacity
+        style={[
+          styles.filterButton,
+          { backgroundColor: theme.colors.surfaceSecondary, borderColor: theme.colors.borderLight },
+          activeCount > 0 && { backgroundColor: theme.colors.primaryLight, borderColor: theme.colors.primary },
+        ]}
+        onPress={() => setSheetOpen(true)}
+        accessibilityRole="button"
+        accessibilityLabel={activeCount > 0 ? `${t('expenses.filters')}: ${activeCount}` : t('expenses.filters')}
+      >
+        <Ionicons
+          name="options-outline"
+          size={16}
+          color={activeCount > 0 ? theme.colors.primary : theme.colors.textSecondary}
+        />
+        <Text
+          style={[
+            styles.periodChipText,
+            { color: activeCount > 0 ? theme.colors.primary : theme.colors.textSecondary },
+          ]}
+        >
+          {activeCount > 0 ? `${t('expenses.filters')} · ${activeCount}` : t('expenses.filters')}
+        </Text>
+      </TouchableOpacity>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -158,72 +237,53 @@ export function ExpenseFilterBar({
         })}
       </ScrollView>
 
-      {/* Category + merchant pills + filtered total */}
-      <View style={styles.filterRow}>
-        <TouchableOpacity
-          style={[
-            styles.pill,
-            { backgroundColor: theme.colors.surfaceSecondary, borderColor: theme.colors.borderLight },
-            hasCat && isExpense && { backgroundColor: theme.colors.primaryLight, borderColor: theme.colors.primary },
-            hasCat && !isExpense && {
-              backgroundColor: theme.colors.success + '18',
-              borderColor: theme.colors.success,
-            },
-          ]}
-          onPress={() => setShowCategoryPicker((v) => !v)}
-        >
-          <Ionicons
-            name={(selectedCategory?.icon as any) || 'pricetag-outline'}
-            size={14}
-            color={hasCat ? accent : theme.colors.textTertiary}
-          />
-          <Text
-            style={[styles.pillText, { color: hasCat ? accent : theme.colors.textTertiary }]}
-            numberOfLines={1}
-          >
-            {isUncategorized
-              ? t('expenses.categoryNone')
-              : selectedCategory
-                ? categoryLabel(selectedCategory)
-                : t('expenses.categoryAll')}
-          </Text>
-          <Ionicons
-            name={showCategoryPicker ? 'chevron-up' : 'chevron-down'}
-            size={14}
-            color={hasCat ? accent : theme.colors.textTertiary}
-          />
-        </TouchableOpacity>
+      </View>
 
-        {isExpense && (
-          <TouchableOpacity
-            style={[
-              styles.pill,
-              { backgroundColor: theme.colors.surfaceSecondary, borderColor: theme.colors.borderLight },
-              hasMerchants && { backgroundColor: theme.colors.primaryLight, borderColor: theme.colors.primary },
-            ]}
-            onPress={() => setShowMerchantPicker(true)}
-          >
-            <Ionicons
-              name="storefront-outline"
-              size={14}
-              color={hasMerchants ? theme.colors.primary : theme.colors.textTertiary}
-            />
-            <Text
-              style={[styles.pillText, { color: hasMerchants ? theme.colors.primary : theme.colors.textTertiary }]}
-              numberOfLines={1}
+      {/* What is applied now, each with its own way out */}
+      {(active.length > 0 || (isExpense && payment.untagged > 0)) && (
+        <View style={styles.activeRow}>
+          {active.map((f) => (
+            <TouchableOpacity
+              key={f.key}
+              onPress={f.clear}
+              accessibilityRole="button"
+              accessibilityLabel={`${t('expenses.clearFilters')}: ${f.label}`}
+              style={[
+                styles.activeChip,
+                { backgroundColor: theme.colors.primaryLight, borderColor: theme.colors.primary },
+              ]}
             >
-              {hasMerchants
-                ? t('expenses.merchantsSelected', { count: expenseFilters.merchants.length })
-                : t('expenses.merchantAll')}
+              <Text style={[styles.activeChipText, { color: theme.colors.primary }]} numberOfLines={1}>
+                {f.label}
+              </Text>
+              <Ionicons name="close" size={14} color={theme.colors.primary} />
+            </TouchableOpacity>
+          ))}
+          {isExpense && payment.untagged > 0 && (
+            <Text style={[styles.note, { color: theme.colors.textSecondary }]}>
+              {t('paymentMethod.filterUntagged', { count: payment.untagged })}
             </Text>
-            <Ionicons
-              name="chevron-down"
-              size={14}
-              color={hasMerchants ? theme.colors.primary : theme.colors.textTertiary}
-            />
+          )}
+        </View>
+      )}
+
+      {/* One line: checked with the bank, and the total of what is listed */}
+      <View style={styles.summaryRow}>
+        {isExpense && cleared.total > 0 && (
+          <Text style={[styles.summaryText, { color: theme.colors.textSecondary }]} numberOfLines={1}>
+            {t('expenses.clearedProgress', { checked: cleared.checked, total: cleared.total })}
+          </Text>
+        )}
+        {isExpense && cleared.canMarkAll && (
+          <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityLabel={t('expenses.clearedMarkAll')}
+            onPress={cleared.markAll}
+            hitSlop={10}
+          >
+            <Ionicons name="checkmark-done-outline" size={20} color={theme.colors.primary} />
           </TouchableOpacity>
         )}
-
         <Text style={[styles.filterTotal, { color: theme.colors.textPrimary }]} numberOfLines={1}>
           {formatCurrency(filteredTotal, baseCurrency)}
         </Text>
@@ -239,103 +299,6 @@ export function ExpenseFilterBar({
             setExpenseFilters({ merchants: replaceMergedMerchants(expenseFilters.merchants, sources, target) })
           }
         />
-      )}
-
-      {/* Category dropdown (inline) */}
-      {showCategoryPicker && (
-        <View style={styles.categoryDropdownWrapper}>
-          <View
-            style={[
-              styles.categoryDropdown,
-              {
-                backgroundColor: theme.colors.surface,
-                borderColor: theme.colors.border,
-                ...theme.shadows.md as any,
-              },
-            ]}
-          >
-            <ScrollView style={styles.categoryDropdownScroll} nestedScrollEnabled>
-              <TouchableOpacity
-                style={[
-                  styles.categoryRow,
-                  { borderBottomColor: theme.colors.borderLight },
-                  !hasCat && { backgroundColor: theme.colors.surfaceSecondary },
-                ]}
-                onPress={() => {
-                  setCurrentFilters({ categoryId: null });
-                  setShowCategoryPicker(false);
-                }}
-              >
-                <Ionicons
-                  name="list-outline"
-                  size={18}
-                  color={!hasCat ? accent : theme.colors.textSecondary}
-                />
-                <Text style={[styles.categoryRowText, { color: !hasCat ? accent : theme.colors.textPrimary, flex: 1 }]}>
-                  {t('expenses.categoryAll')}
-                </Text>
-                {!hasCat && <Ionicons name="checkmark" size={18} color={accent} />}
-              </TouchableOpacity>
-
-              {/* Offered on both tabs: income entries need sorting just as
-                  much as expenses do (ABA-567). */}
-              <TouchableOpacity
-                style={[
-                  styles.categoryRow,
-                  { borderBottomColor: theme.colors.borderLight },
-                  isUncategorized && { backgroundColor: theme.colors.surfaceSecondary },
-                ]}
-                onPress={() => {
-                  setCurrentFilters({ categoryId: UNCATEGORIZED_CATEGORY_FILTER });
-                  setShowCategoryPicker(false);
-                }}
-              >
-                <Ionicons
-                  name="pricetag-outline"
-                  size={18}
-                  color={isUncategorized ? accent : theme.colors.textSecondary}
-                />
-                <Text style={[styles.categoryRowText, { color: isUncategorized ? accent : theme.colors.textPrimary, flex: 1 }]}>
-                  {t('expenses.categoryNone')}
-                </Text>
-                {isUncategorized && <Ionicons name="checkmark" size={18} color={accent} />}
-              </TouchableOpacity>
-
-              {categories.map((cat) => {
-                const isSelected = currentFilters.categoryId === cat.id;
-                return (
-                  <TouchableOpacity
-                    key={cat.id}
-                    style={[
-                      styles.categoryRow,
-                      { borderBottomColor: theme.colors.borderLight },
-                      isSelected && { backgroundColor: theme.colors.surfaceSecondary },
-                    ]}
-                    onPress={() => {
-                      setCurrentFilters({ categoryId: cat.id });
-                      setShowCategoryPicker(false);
-                    }}
-                  >
-                    <Ionicons
-                      name={(cat.icon as any) || 'pricetag-outline'}
-                      size={18}
-                      color={isSelected ? accent : theme.colors.textSecondary}
-                    />
-                    <Text
-                      style={[
-                        styles.categoryRowText,
-                        { color: isSelected ? accent : theme.colors.textPrimary, flex: 1 },
-                      ]}
-                    >
-                      {categoryLabel(cat)}
-                    </Text>
-                    {isSelected && <Ionicons name="checkmark" size={18} color={accent} />}
-                  </TouchableOpacity>
-                );
-              })}
-            </ScrollView>
-          </View>
-        </View>
       )}
 
       {/* Month/Year Navigator (visible when dateRange === 'custom') */}
@@ -359,84 +322,52 @@ export function ExpenseFilterBar({
         </View>
       )}
 
-      {/* Merchant picker modal */}
-      <Modal
-        visible={showMerchantPicker}
-        transparent
-        animationType="slide"
-        onRequestClose={() => setShowMerchantPicker(false)}
-      >
-        <TouchableOpacity
-          style={styles.modalOverlay}
-          activeOpacity={1}
-          onPress={() => setShowMerchantPicker(false)}
-        >
-          <View style={[styles.modalSheet, { backgroundColor: theme.colors.surface }]}>
-            <View style={styles.modalHeader}>
-              <Text style={[styles.modalTitle, { color: theme.colors.textPrimary }]}>
-                {t('expenses.merchant')}
-              </Text>
-              <TouchableOpacity onPress={() => setShowMerchantPicker(false)}>
-                <Text style={[styles.modalAction, { color: theme.colors.primary }]}>
-                  {t('common.done')}
-                </Text>
-              </TouchableOpacity>
-            </View>
-            <ScrollView style={styles.modalScroll}>
-              <TouchableOpacity
-                style={[styles.modalRow, { borderBottomColor: theme.colors.divider }]}
-                onPress={() => setExpenseFilters({ merchants: [] })}
-              >
-                <Text style={[styles.modalRowText, { color: theme.colors.textPrimary }]}>
-                  {t('expenses.merchantAll')}
-                </Text>
-                {expenseFilters.merchants.length === 0 && (
-                  <Ionicons name="checkmark" size={18} color={theme.colors.primary} />
-                )}
-              </TouchableOpacity>
-              {merchantList.map((m) => {
-                const selected = expenseFilters.merchants.includes(m);
-                return (
-                  <TouchableOpacity
-                    key={m}
-                    style={[styles.modalRow, { borderBottomColor: theme.colors.divider }]}
-                    onPress={() =>
-                      setExpenseFilters({
-                        merchants: selected
-                          ? expenseFilters.merchants.filter((x) => x !== m)
-                          : [...expenseFilters.merchants, m],
-                      })
-                    }
-                  >
-                    <Text style={[styles.modalRowText, { color: theme.colors.textPrimary }]} numberOfLines={1}>
-                      {m}
-                    </Text>
-                    {selected && <Ionicons name="checkmark" size={18} color={theme.colors.primary} />}
-                  </TouchableOpacity>
-                );
-              })}
-              {merchantList.length === 0 && (
-                <Text style={[styles.modalEmpty, { color: theme.colors.textTertiary }]}>
-                  {t('expenses.merchantNone')}
-                </Text>
-              )}
-            </ScrollView>
-          </View>
-        </TouchableOpacity>
-      </Modal>
+      <ExpenseFilterSheet
+        visible={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        isExpense={isExpense}
+        categories={categories}
+        categoryId={currentFilters.categoryId}
+        categoryText={categoryText}
+        onCategory={(categoryId) => setCurrentFilters({ categoryId })}
+        merchantList={merchantList}
+        merchants={expenseFilters.merchants}
+        onMerchants={(merchants) => setExpenseFilters({ merchants })}
+        payment={payment}
+        uncheckedOnly={!!expenseFilters.uncheckedOnly}
+        recurringOnly={!!expenseFilters.recurringOnly}
+        onToggle={setExpenseFilters}
+        activeCount={activeCount}
+        onClearAll={clearAll}
+      />
     </>
   );
 }
 
 const styles = StyleSheet.create({
+  topRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingLeft: 16,
+    paddingVertical: 6,
+    gap: 8,
+  },
+  filterButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 24,
+    borderWidth: 1,
+  },
   periodScroll: {
-    flexGrow: 0,
-    flexShrink: 0,
+    flexGrow: 1,
+    flexShrink: 1,
   },
   periodRow: {
     flexDirection: 'row',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
+    paddingRight: 16,
     gap: 8,
   },
   periodChip: {
@@ -449,28 +380,44 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: fontFamilies.medium,
   },
-  filterRow: {
+  activeRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 16,
+    paddingBottom: 6,
+  },
+  activeChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    maxWidth: '100%',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 14,
+    borderWidth: 1,
+  },
+  activeChipText: {
+    fontSize: 13,
+    fontFamily: fontFamilies.medium,
+    flexShrink: 1,
+  },
+  note: {
+    fontSize: 13,
+    fontFamily: fontFamilies.regular,
+    flexShrink: 1,
+  },
+  summaryRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
     paddingHorizontal: 16,
-    paddingBottom: 8,
-    zIndex: 10,
+    minHeight: 26,
   },
-  pill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    flexShrink: 1,
-    minWidth: 0,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 24,
-    borderWidth: 1,
-  },
-  pillText: {
+  summaryText: {
     fontSize: 13,
-    fontFamily: fontFamilies.medium,
+    fontFamily: fontFamilies.regular,
     flexShrink: 1,
   },
   filterTotal: {
@@ -483,32 +430,6 @@ const styles = StyleSheet.create({
   hintWrapper: {
     paddingHorizontal: 16,
     paddingBottom: 8,
-  },
-  categoryDropdownWrapper: {
-    paddingHorizontal: 16,
-    paddingBottom: 8,
-    zIndex: 10,
-  },
-  categoryDropdown: {
-    marginTop: 4,
-    borderRadius: 12,
-    borderWidth: 1,
-    overflow: 'hidden',
-  },
-  categoryDropdownScroll: {
-    maxHeight: 300,
-  },
-  categoryRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    gap: 12,
-    borderBottomWidth: 1,
-  },
-  categoryRowText: {
-    fontFamily: fontFamilies.regular,
-    fontSize: 16,
   },
   monthNav: {
     flexDirection: 'row',
@@ -527,52 +448,5 @@ const styles = StyleSheet.create({
     fontFamily: fontFamilies.medium,
     minWidth: 120,
     textAlign: 'center',
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
-    justifyContent: 'flex-end',
-  },
-  modalSheet: {
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    padding: 20,
-    paddingBottom: 40,
-  },
-  modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 12,
-  },
-  modalTitle: {
-    fontSize: 16,
-    fontFamily: fontFamilies.semiBold,
-  },
-  modalAction: {
-    fontSize: 16,
-    fontFamily: fontFamilies.semiBold,
-  },
-  modalScroll: {
-    maxHeight: 360,
-  },
-  modalRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-  },
-  modalRowText: {
-    fontFamily: fontFamilies.regular,
-    fontSize: 15,
-    flex: 1,
-    marginRight: 8,
-  },
-  modalEmpty: {
-    fontFamily: fontFamilies.regular,
-    fontSize: 14,
-    textAlign: 'center',
-    paddingVertical: 16,
   },
 });

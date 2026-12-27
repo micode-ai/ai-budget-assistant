@@ -29,7 +29,7 @@ The rules are `inferPaymentMethodFromText`, a deliberately duplicated pair — `
 
 ## Filtering and asking ([ABA-1031](https://github.com/micode-ai/ai-budget-assistant/issues/1074))
 
-- **List filter**: `ExpenseFilters.payment` in the expense store, so phone and desktop read one value; `apps/mobile/src/components/expenses/PaymentFilterBar.tsx` draws it on both, and draws nothing until a row is tagged. The pure rules are `apps/mobile/src/features/expenses/paymentFilter.ts`.
+- **List filter**: `ExpenseFilters.payment` in the expense store, so phone and desktop read one value; `usePaymentFilter.ts` holds its state and options, drawn by `apps/mobile/src/components/expenses/PaymentFilterBar.tsx` on desktop and by `ExpenseFilterSheet.tsx` on the phone; neither draws anything until a row is tagged. The pure rules are `apps/mobile/src/features/expenses/paymentFilter.ts`.
 - **Cards** are identified by `paymentCardKey` (last four-digit group of the label, else the label) — in the `payment-method-text` pair, so the chat and the list agree.
 - **Analytics drill-through**: `apps/mobile/src/components/analytics/PaymentBreakdownCard.tsx` (phone and desktop) → `openPaymentList`, which clears every other filter and sets `ExpenseFilters.dayRange` to the exact Analytics window (a month there can be a financial month). Off while a single currency is selected, because the list has no currency filter.
 - **Chat**: `get_expenses` takes `paymentMethod` / `paymentCard`; with either, a dateless call searches the whole history and the result carries `untaggedCount`.

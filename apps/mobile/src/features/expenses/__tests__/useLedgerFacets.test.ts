@@ -32,7 +32,7 @@ const inputs = {
   incomes: [income('i1', 'food')],
   searchQuery: '',
   setSearchQuery: jest.fn(),
-  expenseFilters: { dateRange: 'month', categoryId: null, merchants: [] as string[] },
+  expenseFilters: { dateRange: 'month', categoryId: null, merchants: [] as string[], searchQuery: '' },
   setExpenseFilters: jest.fn(),
   incomeFilters: { dateRange: 'month', categoryId: null },
   setIncomeFilters: jest.fn(),
@@ -115,6 +115,19 @@ describe('useLedgerFacets', () => {
     expect(mockSetStoreFilters).toHaveBeenCalledWith({ uncheckedOnly: false, recurringOnly: false, payment: null });
   });
 
+  it('leaves an empty filtered table with the period kept', () => {
+    const hook = render();
+    expect(hook.current.narrowed).toBe(false);
+    act(() => hook.current.setKind('income'));
+    act(() => hook.current.toggleFacetValue('merchant', 'Lidl'));
+    expect(hook.current.narrowed).toBe(true);
+    act(() => hook.current.clearNarrowing());
+    expect(hook.current.narrowed).toBe(false);
+    expect(ids(hook.current)).toEqual(['e1', 'e2', 'e3', 'i1']);
+    expect(inputs.setSearchQuery).toHaveBeenCalledWith('');
+    expect(inputs.setExpenseFilters).not.toHaveBeenCalledWith(expect.objectContaining({ dateRange: expect.anything() }));
+  });
+
   it('writes search and a custom period to both stores', () => {
     const hook = render();
     act(() => hook.current.changeSearch('milk'));
@@ -129,7 +142,7 @@ describe('useLedgerFacets', () => {
   it('neutralises lingering phone filters on mount only when there are some', () => {
     render();
     expect(inputs.setExpenseFilters).not.toHaveBeenCalled();
-    render({ expenseFilters: { dateRange: 'month', categoryId: 'food', merchants: [] } });
+    render({ expenseFilters: { dateRange: 'month', categoryId: 'food', merchants: [], searchQuery: '' } });
     expect(inputs.setExpenseFilters).toHaveBeenCalledWith({ categoryId: null, merchants: [] });
     expect(inputs.setIncomeFilters).toHaveBeenCalledWith({ categoryId: null });
   });

@@ -64,6 +64,14 @@ export function isEmptyView(s: SavedViewSnapshot): boolean {
 }
 
 /**
+ * Does the snapshot narrow the list by more than its tab and period? The phone always has a tab and
+ * a period, so `isEmptyView` is never true there and cannot decide whether to offer saving.
+ */
+export function narrowsBeyondPeriod(s: SavedViewSnapshot): boolean {
+  return s.query !== '' || s.categoryIds.length > 0 || s.merchants.length > 0 || !!s.payment;
+}
+
+/**
  * Does the live screen state equal this view? Drives the "active chip" highlight.
  * Categories/merchants compare as sets; a null period matches any period.
  */

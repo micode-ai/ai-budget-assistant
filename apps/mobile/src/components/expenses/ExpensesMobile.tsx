@@ -8,9 +8,8 @@ import { TransactionActionSheet } from '@/components/TransactionActionSheet';
 import { ExpenseListItem } from '@/components/expenses/ExpenseListItem';
 import { IncomeListItem } from '@/components/expenses/IncomeListItem';
 import { SavedViewsBar } from '@/components/expenses/SavedViewsBar';
+import { clearedExpenseFilters, narrowsExpenses } from '@/features/expenses/clearFilters';
 import { captureView } from '@/features/expenses/savedViews';
-import { ClearedBar } from '@/components/expenses/ClearedBar';
-import { PaymentFilterBar } from '@/components/expenses/PaymentFilterBar';
 import { ExpenseFilterBar } from '@/components/expenses/ExpenseFilterBar';
 import { UncategorizedBanner } from '@/components/categorize/UncategorizedBanner';
 import { InboundReceiptsBanner } from '@/components/inboundMail/InboundReceiptsBanner';
@@ -58,6 +57,12 @@ export function ExpensesMobile() {
     [],
   );
 
+  const clearFilters = () => {
+    if (activeTab === 'expenses') s.setExpenseFilters(clearedExpenseFilters(s.expenseFilters));
+    else s.setIncomeFilters({ categoryId: null });
+    if (s.searchVisible) s.toggleSearch(); // also empties the query on both tabs
+  };
+
   const refreshControl = <RefreshControl refreshing={s.refreshing} onRefresh={s.onRefresh} />;
 
   return (
@@ -95,9 +100,10 @@ export function ExpensesMobile() {
         hintSuppressed={s.savedViewsHintSuppressed}
         onHintShown={s.onSavedViewsHintShown}
         onHintNode={s.onSavedViewsHintNode}
+        saveOnlyWhenNarrowed
       />
 
-      {/* Period chips + category/merchant filters + month navigator */}
+      {/* Filters button + period chips, applied filters, checked counter + total, month navigator */}
       <ExpenseFilterBar
         activeTab={activeTab}
         expenseFilters={s.expenseFilters}
@@ -110,9 +116,6 @@ export function ExpensesMobile() {
         baseCurrency={s.baseCurrency}
         merchantHintSuppressed={s.merchantHintSuppressed}
       />
-
-      {activeTab === 'expenses' && <PaymentFilterBar />}
-      {activeTab === 'expenses' && <ClearedBar />}
 
       {s.savedViewsHintNode && <View style={styles.savedViewsHint}>{s.savedViewsHintNode}</View>}
 
@@ -128,7 +131,11 @@ export function ExpensesMobile() {
           contentContainerStyle={styles.listContent}
           refreshControl={refreshControl}
           ListEmptyComponent={
-            <ExpensesMobileEmpty kind="expense" loading={s.expensesLoading && s.expenses.length === 0} />
+            <ExpensesMobileEmpty
+              kind="expense"
+              loading={s.expensesLoading && s.expenses.length === 0}
+              onClearFilters={narrowsExpenses(s.expenseFilters) ? clearFilters : undefined}
+            />
           }
           ItemSeparatorComponent={ItemSeparator}
         />
@@ -141,7 +148,13 @@ export function ExpensesMobile() {
           contentContainerStyle={styles.listContent}
           refreshControl={refreshControl}
           ListEmptyComponent={
-            <ExpensesMobileEmpty kind="income" loading={s.incomesLoading && s.incomes.length === 0} />
+            <ExpensesMobileEmpty
+              kind="income"
+              loading={s.incomesLoading && s.incomes.length === 0}
+              onClearFilters={
+                s.incomeFilters.categoryId !== null || s.incomeFilters.searchQuery.trim() !== '' ? clearFilters : undefined
+              }
+            />
           }
           ItemSeparatorComponent={ItemSeparator}
         />

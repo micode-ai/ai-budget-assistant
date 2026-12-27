@@ -4,7 +4,7 @@ import {
   Text,
   TouchableOpacity,
   Modal,
-  FlatList,
+  ScrollView,
   Pressable,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -102,6 +102,11 @@ export function AccountSwitcher({
 }) {
   const [visible, setVisible] = useState(false);
   const [pastTripsExpanded, setPastTripsExpanded] = useState(false);
+  const [currencyOpen, setCurrencyOpen] = useState(false);
+  const closeMenu = () => {
+    setVisible(false);
+    setCurrencyOpen(false);
+  };
   const { t } = useTranslation();
   const { accounts, currentAccountId, switchAccount, ensureAccountsLoaded } = useAccountStore();
   const { loadCategories } = useCategoryStore();
@@ -131,14 +136,14 @@ export function AccountSwitcher({
     !isSilenced(ALL_ACCOUNTS_ROW, hintSilence);
 
   const openAllAccounts = () => {
-    setVisible(false);
+    closeMenu();
     // Opening it counts as opening the feature, as from the "For you" card (`openForYou`).
     useFeatureVisitStore.getState().markVisited([ALL_ACCOUNTS_FEATURE_ID]);
     router.push(ALL_ACCOUNTS_ROUTE);
   };
 
   const handleSwitch = async (accountId: string) => {
-    setVisible(false);
+    closeMenu();
     if (accountId === currentAccountId) return;
     await switchAccount(accountId);
     // Reload all data for the new account. hydrateTransactions serializes
@@ -193,7 +198,7 @@ export function AccountSwitcher({
           {item.type === 'trip' && item.tripStatus === 'active' && (
             <TouchableOpacity
               onPress={() => {
-                setVisible(false);
+                closeMenu();
                 router.push(`/trip/${item.id}/settle-up`);
               }}
             >
@@ -205,7 +210,7 @@ export function AccountSwitcher({
           {item.type === 'trip' && item.tripStatus === 'settling' && (
             <TouchableOpacity
               onPress={() => {
-                setVisible(false);
+                closeMenu();
                 router.push(`/trip/${item.id}/settle-up`);
               }}
             >
@@ -249,9 +254,9 @@ export function AccountSwitcher({
         visible={visible}
         transparent
         animationType="fade"
-        onRequestClose={() => setVisible(false)}
+        onRequestClose={() => closeMenu()}
       >
-        <MenuScrim desktop={desktop} styles={styles} theme={theme} onDismiss={() => setVisible(false)}>
+        <MenuScrim desktop={desktop} styles={styles} theme={theme} onDismiss={() => closeMenu()}>
           <View style={[styles.dropdown, desktop && styles.dropdownDesktop]}>
             <Text style={styles.dropdownTitle}>{t('accounts.switchAccount')}</Text>
 
@@ -271,41 +276,76 @@ export function AccountSwitcher({
               </TouchableOpacity>
             )}
 
-            <FlatList
-              style={styles.accountList}
-              data={visibleAccounts}
-              keyExtractor={(item) => item.id}
-              renderItem={({ item }) => renderAccountRow(item)}
-            />
+            {/* The one part that scrolls. It holds everything that can grow, so the fixed rows
+                below stay on screen and can never squeeze the accounts out (ABA-1056). */}
+            <ScrollView style={styles.menuScroll}>
+              {currencyOpen ? (
+                <View style={styles.currencyChips}>
+                  {SUPPORTED_CURRENCIES.map((c) => {
+                    const active = c.code === currencyCode;
+                    return (
+                      <TouchableOpacity
+                        key={c.code}
+                        style={[styles.currencyChip, active && styles.currencyChipActive]}
+                        onPress={() => {
+                          closeMenu();
+                          setCurrency(c.code);
+                        }}
+                      >
+                        <Text style={[styles.currencyChipText, active && styles.currencyChipTextActive]}>
+                          {c.code}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+              ) : (
+                <>
+                  {visibleAccounts.map(renderAccountRow)}
 
-            {archivedTripAccounts.length > 0 && (
-              <View style={styles.pastTripsSection}>
-                <TouchableOpacity
-                  style={styles.pastTripsHeader}
-                  onPress={() => setPastTripsExpanded((v) => !v)}
-                >
-                  <Text style={styles.pastTripsTitle}>{t('trip.pastTrips')}</Text>
-                  <Ionicons
-                    name={pastTripsExpanded ? 'chevron-up' : 'chevron-down'}
-                    size={16}
-                    color={theme.colors.textTertiary}
-                  />
-                </TouchableOpacity>
-                {pastTripsExpanded && (
-                  <FlatList
-                    style={styles.pastTripsList}
-                    data={archivedTripAccounts}
-                    keyExtractor={(item) => item.id}
-                    renderItem={({ item }) => renderAccountRow(item)}
-                  />
-                )}
-              </View>
+                  {archivedTripAccounts.length > 0 && (
+                    <View style={styles.pastTripsSection}>
+                      <TouchableOpacity
+                        style={styles.pastTripsHeader}
+                        onPress={() => setPastTripsExpanded((v) => !v)}
+                      >
+                        <Text style={styles.pastTripsTitle}>{t('trip.pastTrips')}</Text>
+                        <Ionicons
+                          name={pastTripsExpanded ? 'chevron-up' : 'chevron-down'}
+                          size={16}
+                          color={theme.colors.textTertiary}
+                        />
+                      </TouchableOpacity>
+                      {pastTripsExpanded && archivedTripAccounts.map(renderAccountRow)}
+                    </View>
+                  )}
+                </>
+              )}
+            </ScrollView>
+
+            {/* Without the inline symbol a CurrencyPill stands next to the trigger, or the screen has
+                no use for the display currency. Open, the chips take the accounts' place. */}
+            {showCurrency && (
+              <TouchableOpacity
+                style={styles.manageButton}
+                onPress={() => setCurrencyOpen((v) => !v)}
+                accessibilityRole="button"
+                aria-expanded={currencyOpen}
+              >
+                <Ionicons name="cash-outline" size={18} color={theme.colors.primary} />
+                <Text style={styles.manageButtonText}>{`${t('accounts.displayCurrency')}: ${currencyCode}`}</Text>
+                <Ionicons
+                  name={currencyOpen ? 'chevron-up' : 'chevron-down'}
+                  size={14}
+                  color={theme.colors.primary}
+                />
+              </TouchableOpacity>
             )}
 
             <TouchableOpacity
               style={styles.walletRow}
               onPress={() => {
-                setVisible(false);
+                closeMenu();
                 router.push(ACCOUNT_MENU_WALLET_ROW.route);
               }}
               accessibilityRole="button"
@@ -314,38 +354,10 @@ export function AccountSwitcher({
               <Text style={styles.manageButtonText}>{t(ACCOUNT_MENU_WALLET_ROW.labelKey)}</Text>
             </TouchableOpacity>
 
-            <View style={styles.currencySection}>
-              <Text style={styles.currencyTitle}>{t('accounts.displayCurrency')}</Text>
-              <View style={styles.currencyChips}>
-                {SUPPORTED_CURRENCIES.map((c) => {
-                  const active = c.code === currencyCode;
-                  return (
-                    <TouchableOpacity
-                      key={c.code}
-                      style={[styles.currencyChip, active && styles.currencyChipActive]}
-                      onPress={() => {
-                        setVisible(false);
-                        setCurrency(c.code);
-                      }}
-                    >
-                      <Text
-                        style={[
-                          styles.currencyChipText,
-                          active && styles.currencyChipTextActive,
-                        ]}
-                      >
-                        {c.code}
-                      </Text>
-                    </TouchableOpacity>
-                  );
-                })}
-              </View>
-            </View>
-
             <TouchableOpacity
               style={styles.manageButton}
               onPress={() => {
-                setVisible(false);
+                closeMenu();
                 router.push('/account/list');
               }}
             >
@@ -547,7 +559,7 @@ const createStyles = (theme: Theme) => ({
     flexWrap: 'wrap' as const,
     gap: theme.spacing[2],
     paddingHorizontal: theme.spacing[5],
-    paddingBottom: theme.spacing[2],
+    paddingBottom: theme.spacing[3],
   },
   overlay: {
     flex: 1,
@@ -570,7 +582,8 @@ const createStyles = (theme: Theme) => ({
     marginHorizontal: theme.spacing[5],
     backgroundColor: theme.colors.surface,
     borderRadius: theme.borderRadius.xl,
-    paddingVertical: theme.spacing[4],
+    paddingTop: theme.spacing[4],
+    paddingBottom: theme.spacing[1],
     maxHeight: '82%' as const,
     ...theme.shadows.lg,
   },
@@ -661,15 +674,11 @@ const createStyles = (theme: Theme) => ({
     color: theme.colors.textTertiary,
     textTransform: 'uppercase' as const,
   },
-  pastTripsList: {
-    maxHeight: 140,
-  },
   manageButton: {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
-    paddingVertical: theme.spacing[3.5],
-    marginTop: theme.spacing[2],
+    paddingVertical: theme.spacing[3],
     borderTopWidth: 1,
     borderTopColor: theme.colors.divider,
     gap: theme.spacing[1.5],
@@ -678,8 +687,7 @@ const createStyles = (theme: Theme) => ({
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
-    paddingVertical: theme.spacing[3.5],
-    marginTop: theme.spacing[2],
+    paddingVertical: theme.spacing[3],
     borderTopWidth: 1,
     borderTopColor: theme.colors.divider,
     gap: theme.spacing[1.5],
@@ -688,30 +696,16 @@ const createStyles = (theme: Theme) => ({
     ...theme.textStyles.bodySmMedium,
     color: theme.colors.primary,
   },
-  accountList: {
-    maxHeight: 340,
-    // Gives way when the 82% panel cap is hit, so Wallet, the currency block and
-    // "Manage accounts" below it stay on screen instead of being cut off.
+  menuScroll: {
+    flexGrow: 0,
     flexShrink: 1,
-  },
-  currencySection: {
-    paddingHorizontal: theme.spacing[5],
-    paddingTop: theme.spacing[3],
-    paddingBottom: theme.spacing[3],
-    marginTop: theme.spacing[2],
-    borderTopWidth: 1,
-    borderTopColor: theme.colors.divider,
-  },
-  currencyTitle: {
-    ...theme.textStyles.caption,
-    color: theme.colors.textTertiary,
-    textTransform: 'uppercase' as const,
-    marginBottom: theme.spacing[2],
   },
   currencyChips: {
     flexDirection: 'row' as const,
     flexWrap: 'wrap' as const,
     gap: theme.spacing[2],
+    paddingHorizontal: theme.spacing[5],
+    paddingVertical: theme.spacing[3],
   },
   currencyChip: {
     paddingHorizontal: theme.spacing[3],

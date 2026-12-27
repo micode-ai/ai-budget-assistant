@@ -30,7 +30,7 @@ still auto-book because their price is fixed.
   phone route `app/expense/[id].tsx` and the desktop `ExpenseDialog.tsx` (view mode) since ABA-946
 - The list mark and filter (ABA-946): a repeat icon on recurring rows in `ExpenseListItem.tsx` and
   `desktop/TransactionTable.tsx`; `filters.recurringOnly` in `expenseStore`, toggled from
-  `ClearedBar.tsx` and the desktop `FacetRail.tsx`
+  `ClearedBar.tsx`, the phone's `ExpenseFilterSheet.tsx` and the desktop `FacetRail.tsx`
 - `apps/mobile/src/components/settings/notifications/NotificationsSettings.tsx` — the preference
   toggle
 

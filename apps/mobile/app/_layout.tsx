@@ -1,3 +1,4 @@
+import '@/utils/webInputReset';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';

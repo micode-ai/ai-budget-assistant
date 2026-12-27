@@ -18,7 +18,7 @@ first figures a user reads, so a wrong one here is worse than a missing one.
 - `useCategoryAnalytics.ts` → per-category `vsAverage` (the chips)
 - `useSpendingAnomalies.ts`: pure `anomaliesFromCategories` builds the list; `GET /insights` is
   called only for budget predictions
-- UI: `components/analytics/SummaryCards.tsx` (phone), `desktop/AnalyticsSummaryStrip.tsx`,
+- UI: `components/analytics/SummaryCards.tsx` (phone, one full-width card: the comparison sentences do not fit half a width), `desktop/AnalyticsSummaryStrip.tsx`,
   `QuickInsights.tsx` (phone anomaly list). Desktop shows the chips and does not render the list.
 - API: `InsightsService.detectSpendingAnomalies` in `apps/api/src/modules/insights/insights.service.ts`
 

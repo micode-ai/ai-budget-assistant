@@ -38,6 +38,10 @@ Pour les depenses, le menu inclut aussi **Selectionner plusieurs**. Touchez-le p
 
 Utilisez le bouton flottant **+** (en bas a droite) pour ajouter une nouvelle transaction.
 
+### Filtres
+
+Sur téléphone, le bouton **Filtres**, à gauche des périodes, ouvre tous les autres filtres : catégorie, commerçant, mode de paiement, **Non pointées seulement** et **Récurrentes seulement**. Les filtres actifs s'affichent en puces au-dessus de la liste ; touchez une puce pour la retirer.
+
 ### Vues enregistrées
 
 Quand des filtres ou une recherche sont actifs, touchez **+ Enregistrer la vue**, nommez-la : elle apparaît en puce au-dessus de la liste. Touchez la puce pour la réappliquer ; appui long pour renommer ou supprimer. Les périodes sont enregistrées en relatif (« ce mois-ci »). Le forfait gratuit garde 5 vues, Pro sans limite. Les vues sont stockées sur cet appareil.

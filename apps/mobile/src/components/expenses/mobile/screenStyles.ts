@@ -14,11 +14,12 @@ export const createStyles = (theme: Theme) => ({
     marginBottom: theme.spacing[2],
   },
   listContent: {
-    padding: theme.spacing[4],
+    paddingHorizontal: theme.spacing[4],
+    paddingTop: theme.spacing[1.5],
     paddingBottom: 100,
     flexGrow: 1 as const,
   },
   separator: {
-    height: theme.spacing[2],
+    height: theme.spacing[1.5],
   },
 });

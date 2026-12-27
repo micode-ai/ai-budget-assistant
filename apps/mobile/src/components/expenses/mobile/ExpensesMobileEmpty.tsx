@@ -4,10 +4,18 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles } from '@/theme';
+import { EmptyState } from '@/components/shared/EmptyState';
 import { createStyles } from './emptyStyles';
 
-/** Empty state of the phone list: spinner while the first load is in flight, else the "add first" card. */
-export function ExpensesMobileEmpty({ kind, loading }: { kind: 'expense' | 'income'; loading: boolean }) {
+interface Props {
+  kind: 'expense' | 'income';
+  loading: boolean;
+  /** Set when a filter or the search is on: the list is empty because of them, not because nothing was added. */
+  onClearFilters?: () => void;
+}
+
+/** Empty state of the phone list: a spinner on the first load, "nothing found" under filters, else "add first". */
+export function ExpensesMobileEmpty({ kind, loading, onClearFilters }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
@@ -17,6 +25,17 @@ export function ExpensesMobileEmpty({ kind, loading }: { kind: 'expense' | 'inco
       <View style={styles.emptyState}>
         <ActivityIndicator size="large" color={theme.colors.primary} />
       </View>
+    );
+  }
+  if (onClearFilters) {
+    return (
+      <EmptyState
+        icon="search-outline"
+        title={t('expenses.nothingFound')}
+        body={t('expenses.nothingFoundHint')}
+        action={{ label: t('expenses.clearFilters'), onPress: onClearFilters }}
+        style={styles.emptyState}
+      />
     );
   }
   if (kind === 'expense') {

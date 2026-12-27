@@ -9,7 +9,7 @@ import { useSubscriptionStore } from '@/stores/subscriptionStore';
 import { savedViewScopeKey, useSavedViewStore } from '@/stores/savedViewStore';
 import { useContextHintStore } from '@/stores/contextHintStore';
 import { showAlert } from '@/utils/alert';
-import { viewMatches, isEmptyView, type SavedView, type SavedViewSnapshot, type ScreenFilterState } from '@/features/expenses/savedViews';
+import { viewMatches, isEmptyView, narrowsBeyondPeriod, type SavedView, type SavedViewSnapshot, type ScreenFilterState } from '@/features/expenses/savedViews';
 import { fontFamilies } from '@/theme/typography';
 import { ContextHint } from '@/components/shared/ContextHint';
 import { savedFilterHint, snapshotSubject } from '@/features/contextHints/savedFilterHint';
@@ -37,6 +37,8 @@ interface Props {
    * (ABA-929). `null` = no hint to draw.
    */
   onHintNode?: (node: ReactNode | null) => void;
+  /** Phone: offer saving only once something beyond the period is filtered, so no row is spent on it. */
+  saveOnlyWhenNarrowed?: boolean;
 }
 
 /**
@@ -45,7 +47,7 @@ interface Props {
  * Tap = apply, long-press = rename / delete. Saving uses an inline name field
  * (Alert.prompt is iOS-only).
  */
-export function SavedViewsBar({ state, snapshot, onApply, filterVisit, hintSuppressed = false, onHintShown, onHintNode }: Props) {
+export function SavedViewsBar({ state, snapshot, onApply, filterVisit, hintSuppressed = false, onHintShown, onHintNode, saveOnlyWhenNarrowed = false }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const userId = useAuthStore((s) => s.user?.id);
@@ -107,8 +109,8 @@ export function SavedViewsBar({ state, snapshot, onApply, filterVisit, hintSuppr
   }, [onHintNode, hintNode]);
   useEffect(() => () => onHintNode?.(null), [onHintNode]);
 
-  const canSaveCurrent = !isEmptyView(snapshot);
-  if (views.length === 0 && !canSaveCurrent) return null;
+  const canSaveCurrent = saveOnlyWhenNarrowed ? narrowsBeyondPeriod(snapshot) : !isEmptyView(snapshot);
+  if (views.length === 0 && !canSaveCurrent && !editing) return null;
 
   const commit = () => {
     if (!editing) return;

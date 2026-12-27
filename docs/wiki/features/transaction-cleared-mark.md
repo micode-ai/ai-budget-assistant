@@ -6,7 +6,7 @@ A tick on an expense meaning "I matched this with my bank". The list shows "N of
 ## Entry points
 - `apps/api/src/modules/expenses/expense-bulk.service.ts` — `markCleared`; route `PATCH /expenses/cleared` in `expenses.controller.ts`.
 - `apps/mobile/src/features/expenses/clearedMark.ts` — pure counter and `uncheckedIds` helpers.
-- `apps/mobile/src/components/expenses/ClearedBar.tsx` (shared by phone and desktop), the tick in `ExpenseListItem.tsx`, the toggle in `desktop/RowContextMenu.tsx`.
+- `apps/mobile/src/features/expenses/useClearedControls.ts` (counter, bulk tick, statement dates), drawn by `apps/mobile/src/components/expenses/ClearedBar.tsx` on desktop and `ExpenseFilterBar.tsx` on the phone, the tick in `ExpenseListItem.tsx`, the toggle in `desktop/RowContextMenu.tsx`.
 - `expenseStore.markCleared` and the `uncheckedOnly` filter; the pull and the create push in `stores/expenseSync.ts`.
 
 ## Key concepts
@@ -28,7 +28,7 @@ entries and the inserted rows when `markCleared` is true. Matching lives in
 `apps/mobile/src/features/import/statementCheck.ts` (pure), `ImportCheckedCard` (preview),
 `StatementCheckCard` (report), `openStatementLeftovers`, and `ExpenseFilters.statementRange`, which
 overrides the period, hides cash and planned rows, is cleared by choosing any period, and shows as a
-removable chip in `ClearedBar`. The bar stays visible while it is set, even with nothing to list.
+removable chip in `ClearedBar` (phone: `ExpenseFilterBar`). The bar stays visible while it is set, even with nothing to list.
 
 ## Known gaps
 Expenses only (no incomes); the bulk tick ticks the shown rows, with no date picker.

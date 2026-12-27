@@ -136,6 +136,10 @@ it did on the support screen. Screens that do their own translation also opt out
 `translate="no"` (`features/contact-developer.md`). Do not answer this crash with a global
 `Node.prototype.removeChild` patch.
 
+- **Browser inputs are allowed to shrink** (`apps/mobile/src/utils/webInputReset.web.ts`, ABA-1056). An `<input>`
+  has an automatic minimum width that react-native-web does not reset, so a `flex: 1` field pushed its
+  neighbours out of the card on a phone. Native layouts never show this; check a new form at 360px on web.
+
 ## Known gaps
 
 - Offline-first flows are inert on web: `db/client.web.ts` returns `[]` for every read, so anything

@@ -42,6 +42,9 @@ different account.
 
 ## Invariants
 
+- **The menu has one scrolling area, and everything that can grow is inside it** (ABA-1056). The account list
+  was once the only part that could shrink, and the currency chips squeezed it to zero height on a phone.
+  The currency row is drawn only where no `CurrencyPill` stands next to the switcher (desktop, share-to-attach).
 - **Never coalesce an account-scoped load across accounts.** Use `createAccountScopedInflight`, not
   a bare module-level promise.
 - **Guard every `set` that follows an `await`**, including the summary computations

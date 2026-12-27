@@ -3,6 +3,7 @@ import { View, Text, ActivityIndicator } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import { getIntlLocale } from '@/i18n';
+import { EmptyState } from '@/components/shared/EmptyState';
 import { useTheme, useStyles } from '@/theme';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { groupByDay, rowId, type LedgerRow } from '@/features/expenses/desktopTable';
@@ -62,6 +63,8 @@ interface Props {
    *  or get its checkbox toggled while a modal has the user's real
    *  attention, since this table stays mounted underneath an open dialog. */
   keyboardNavEnabled: boolean;
+  /** Set when something besides the period narrows the table: an empty one then offers to clear it. */
+  onClearFilters?: () => void;
 }
 
 /**
@@ -85,6 +88,7 @@ export function TransactionTable({
   onClearSelection,
   onOpenRowMenu,
   keyboardNavEnabled,
+  onClearFilters,
 }: Props) {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
@@ -191,6 +195,18 @@ export function TransactionTable({
       <View style={styles.emptyState}>
         <ActivityIndicator size="large" color={theme.colors.primary} />
       </View>
+    );
+  }
+
+  if (rows.length === 0 && onClearFilters) {
+    return (
+      <EmptyState
+        icon="search-outline"
+        title={t('expenses.nothingFound')}
+        body={t('expenses.nothingFoundHint')}
+        action={{ label: t('expenses.clearFilters'), onPress: onClearFilters }}
+        style={styles.emptyState}
+      />
     );
   }
 

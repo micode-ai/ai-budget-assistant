@@ -174,6 +174,8 @@ export function ExpensesDesktop() {
     toggleFacetValue,
     clearFacetGroup,
     clearAllFacets,
+    narrowed,
+    clearNarrowing,
     replaceMerged,
     savedViewState,
     applySavedView,
@@ -438,6 +440,7 @@ export function ExpensesDesktop() {
               onClearSelection={multiSelect.exitMultiSelect}
               onOpenRowMenu={openMenu}
               keyboardNavEnabled={keyboardNavEnabled}
+              onClearFilters={narrowed ? clearNarrowing : undefined}
             />
           )}
           </View>

@@ -38,6 +38,10 @@ Bei Ausgaben enthalt das Menu zusatzlich **Mehrere auswahlen**. Tippe darauf, um
 
 Verwende die schwebende **+**-Schaltflache (unten rechts), um eine neue Transaktion hinzuzufugen.
 
+### Filter
+
+Auf dem Handy öffnet die Schaltfläche **Filter** links neben den Zeiträumen alle weiteren Filter: Kategorie, Händler, Zahlungsart, **Nur nicht abgehakte** und **Nur wiederkehrende**. Aktive Filter erscheinen als Chips über der Liste; tippe auf einen Chip, um ihn zu entfernen.
+
 ### Gespeicherte Ansichten
 
 Bei aktiven Filtern oder aktiver Suche tippe auf **+ Ansicht speichern**, vergib einen Namen, und sie erscheint als Chip über der Liste. Tippe auf den Chip, um sie anzuwenden; lange drücken zum Umbenennen oder Löschen. Zeiträume werden relativ gespeichert („dieser Monat“). Der kostenlose Tarif speichert 5 Ansichten, Pro unbegrenzt. Die Ansichten liegen auf diesem Gerät.

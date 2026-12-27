@@ -38,6 +38,10 @@ Voor uitgaven bevat het lang-indrukkenmenu ook **Meerdere selecteren**. Tik erop
 
 Gebruik de zwevende **+**-knop (rechtsonder) om een nieuwe transactie toe te voegen.
 
+### Filters
+
+Op een telefoon opent de knop **Filters** links van de periodes alle andere filters: categorie, winkel, betaalmethode, **Alleen niet-gecontroleerde** en **Alleen terugkerend**. Actieve filters staan als chips boven de lijst; tik op een chip om hem te verwijderen.
+
 ### Opgeslagen weergaven
 
 Tik bij actieve filters of zoekopdracht op **+ Weergave opslaan**, geef een naam en hij verschijnt als chip boven de lijst. Tik op de chip om hem toe te passen; lang indrukken om te hernoemen of te verwijderen. Periodes worden relatief opgeslagen (“deze maand”). Gratis: 5 weergaven, Pro onbeperkt. Weergaven staan op dit apparaat.

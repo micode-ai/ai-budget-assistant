@@ -38,6 +38,10 @@ En los gastos, el menu tambien incluye **Seleccionar varios**. Tocalo para activ
 
 Usa el boton flotante **+** (esquina inferior derecha) para agregar una nueva transaccion.
 
+### Filtros
+
+En el móvil, el botón **Filtros**, a la izquierda de los periodos, abre los demás filtros: categoría, comercio, método de pago, **Solo sin verificar** y **Solo recurrentes**. Los filtros activos aparecen como chips sobre la lista; toca un chip para quitarlo.
+
 ### Vistas guardadas
 
 Con filtros o búsqueda activos, toca **+ Guardar vista**, ponle nombre y aparecerá como chip sobre la lista. Toca el chip para reaplicarla; mantén pulsado para renombrar o eliminar. Los periodos se guardan de forma relativa («este mes»). El plan gratuito guarda 5 vistas, Pro sin límite. Las vistas se guardan en este dispositivo.

@@ -1,4 +1,4 @@
-import { captureView, isEmptyView, viewMatches, resolveView, parseStoredViews, type SavedView, type ScreenFilterState } from '../savedViews';
+import { captureView, isEmptyView, narrowsBeyondPeriod, viewMatches, resolveView, parseStoredViews, type SavedView, type ScreenFilterState } from '../savedViews';
 
 const base: ScreenFilterState = { kind: 'expenses', dateRange: 'month', searchQuery: ' pizza ', categoryIds: ['c1'], merchants: [], payment: null };
 const mk = (s: Partial<SavedView> = {}): SavedView => ({ id: '1', name: 'n', createdAt: '2026-01-01', ...captureView(base), ...s });
@@ -13,6 +13,14 @@ describe('savedViews', () => {
   it('detects an empty view', () => {
     expect(isEmptyView(captureView({ kind: 'all', dateRange: 'all', searchQuery: '', categoryIds: [], merchants: [], payment: null }))).toBe(true);
     expect(isEmptyView(captureView(base))).toBe(false);
+  });
+  it('offers saving on the phone only for more than a tab and a period', () => {
+    const phone: ScreenFilterState = { kind: 'expenses', dateRange: 'week', searchQuery: ' ', categoryIds: [], merchants: [], payment: null };
+    expect(narrowsBeyondPeriod(captureView(phone))).toBe(false);
+    expect(narrowsBeyondPeriod(captureView({ ...phone, searchQuery: 'pizza' }))).toBe(true);
+    expect(narrowsBeyondPeriod(captureView({ ...phone, categoryIds: ['c1'] }))).toBe(true);
+    expect(narrowsBeyondPeriod(captureView({ ...phone, merchants: ['Lidl'] }))).toBe(true);
+    expect(narrowsBeyondPeriod(captureView({ ...phone, payment: 'cash' }))).toBe(true);
   });
   it('matches live state, ignoring case and order; null period matches any', () => {
     expect(viewMatches(mk(), base)).toBe(true);

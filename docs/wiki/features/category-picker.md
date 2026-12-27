@@ -5,8 +5,8 @@
 
 ## What this is
 
-The category field of every expense and income form: one horizontal row of the account's most-used
-categories plus an **All…** chip that opens a searchable, grouped sheet (with **New category** where
+The category field of every expense and income form: the account's most-used
+categories (two rows scrolling together on a phone, a wrapping block on desktop) plus an **All…** chip that opens a searchable, grouped sheet (with **New category** where
 creating is allowed). It replaced six copied 31%-width chip grids that showed every category at once
 and pushed the rest of the form off the screen (ABA-947). Phone and desktop web share it; no API.
 
@@ -34,6 +34,10 @@ and pushed the rest of the form off the screen (ABA-947). Phone and desktop web 
 - i18n namespace `categoryPicker` (11 locales).
 
 ## Invariants
+
+- **A chip's row on the phone comes from its place in the frozen ranking** (`splitPickerRows`, ABA-1056): the
+  ranking alternates between the two rows, and a selected category from outside it joins the second one.
+  Splitting the visible ids by index instead would move every chip to the other row on that prepend.
 
 - **The row's order is frozen for the life of the mounted field (ABA-969).** It is ranked once, as
   soon as categories exist (an empty history freezes too — a new user's first save would otherwise
@@ -66,6 +70,7 @@ and pushed the rest of the form off the screen (ABA-947). Phone and desktop web 
 
 ## History
 
+- [ABA-1056](https://github.com/micode-ai/ai-budget-assistant/issues/1099) — two rows on the phone: one showed about two categories.
 - [ABA-987](https://github.com/micode-ai/ai-budget-assistant/issues/1028) — All… first after a user missed the off-screen chips; frozen row refilled when its ids die.
 - [ABA-969](https://github.com/micode-ai/ai-budget-assistant/issues/1010) — frozen row order after a native crash on saving into a just-created category.
 - [ABA-947](https://github.com/micode-ai/ai-budget-assistant/issues/987) — first version; replaced the chip grids.

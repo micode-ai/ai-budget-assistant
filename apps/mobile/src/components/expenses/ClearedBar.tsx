@@ -5,16 +5,13 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
 import { useExpenseStore } from '@/stores/expenseStore';
-import { useAccountStore } from '@/stores/accountStore';
-import { clearedProgress, uncheckedIds } from '@/features/expenses/clearedMark';
-import { showAlert } from '@/utils/alert';
-import { useIncomeStore } from '@/stores/incomeStore';
+import { useClearedControls } from '@/features/expenses/useClearedControls';
 import { getIntlLocale } from '@/i18n';
 import { transactionDay } from '@/features/analytics/localDayKey';
 
 /**
  * "12 of 48 checked" counter, "Unchecked only" filter and the bulk tick (ABA-944).
- * Self-contained so the phone and desktop transactions screens share one definition.
+ * Desktop only: the phone shows the same state in `ExpenseFilterBar` and `ExpenseFilterSheet`.
  */
 export function ClearedBar() {
   const theme = useTheme();
@@ -22,33 +19,11 @@ export function ClearedBar() {
   const uncheckedOnly = useExpenseStore((s) => !!s.filters.uncheckedOnly);
   const recurringOnly = useExpenseStore((s) => !!s.filters.recurringOnly);
   const setFilters = useExpenseStore((s) => s.setFilters);
-  const range = useExpenseStore((s) => s.filters.statementRange);
+  const { checked, total, range, clearRange, markAll, canMarkAll } = useClearedControls();
   const formatDay = (day: string) =>
     transactionDay(day).toLocaleDateString(getIntlLocale(), { day: 'numeric', month: 'short' });
-  const markCleared = useExpenseStore((s) => s.markCleared);
-  // Subscribe to the list so the counter follows every tick.
-  useExpenseStore((s) => s.expenses);
-  useExpenseStore((s) => s.filters);
-  const canEdit = useAccountStore((s) => s.canEdit)();
-  const periodRows = useExpenseStore.getState().getFilteredExpenses({ ignoreUnchecked: true });
-  const { checked, total } = clearedProgress(periodRows);
   // With a statement's dates applied the bar stays, or there would be no way to remove them.
   if (total === 0 && !range) return null;
-
-  const clearRange = () => {
-    useIncomeStore.getState().setFilters({ dateRange: 'month' });
-    setFilters({ dateRange: 'month', uncheckedOnly: false });
-  };
-
-  const onMarkAll = () => {
-    const ids = uncheckedIds(periodRows);
-    if (!ids) return;
-    // showAlert, not Alert.alert: RN's Alert is a no-op on web, where the desktop screen uses this bar.
-    showAlert(t('expenses.clearedMarkAllTitle'), t('expenses.clearedMarkAllBody'), [
-      { text: t('common.cancel'), style: 'cancel' },
-      { text: t('common.confirm'), onPress: () => void markCleared(ids) },
-    ]);
-  };
 
   return (
     <View style={styles.row}>
@@ -97,10 +72,10 @@ export function ClearedBar() {
             {t('expenses.recurringOnly')}
           </Text>
         </TouchableOpacity>
-        {canEdit && checked < total && (
+        {canMarkAll && (
           <TouchableOpacity
             accessibilityLabel={t('expenses.clearedMarkAll')}
-            onPress={onMarkAll}
+            onPress={markAll}
             hitSlop={8}
           >
             <Ionicons name="checkmark-done-outline" size={22} color={theme.colors.primary} />

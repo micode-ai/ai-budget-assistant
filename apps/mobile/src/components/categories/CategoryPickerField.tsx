@@ -15,6 +15,7 @@ import { isDesktopWeb } from '@/components/webLayout.constants';
 import { getCategoryDisplayName } from '@/utils/categoryDisplayName';
 import {
   pickFrequentCategoryIds,
+  splitPickerRows,
   topUpRow,
   withSelectedCategory,
 } from '@/features/categories/frequentCategories';
@@ -33,8 +34,8 @@ interface Props {
 }
 
 /**
- * The category field of every expense/income form (ABA-947): one row of the
- * most-used categories plus "All…" (searchable, grouped). Replaces the
+ * The category field of every expense/income form (ABA-947): the
+ * most-used categories (two scrolling rows on a phone) plus "All…" (searchable, grouped). Replaces the
  * copied 31%-chip grids.
  */
 export function CategoryPickerField({
@@ -95,57 +96,59 @@ export function CategoryPickerField({
 
   const pick = (id: string) => onChange(clearable && id === value ? '' : id);
 
-  const row = (
-    <>
-      {/* "All…" comes FIRST: at the end it sat past the right edge of the
-          horizontal row, and when the visible chips happened to end flush with
-          the edge nothing hinted at more — users read two chips as the whole
-          category list and reported categories missing. */}
+  // "All…" comes FIRST: at the end it sat past the right edge of the horizontal row, and when the
+  // visible chips happened to end flush with the edge nothing hinted at more — users read two chips
+  // as the whole category list and reported categories missing.
+  const allChip = (
+    <TouchableOpacity
+      style={[styles.chip, styles.allChip]}
+      onPress={() => setShowAll(true)}
+      accessibilityRole="button"
+    >
+      <Ionicons name="apps-outline" size={16} color={theme.colors.primary} />
+      <Text style={[styles.chipText, { color: theme.colors.primary }]} numberOfLines={1}>
+        {t('categoryPicker.all')}
+      </Text>
+    </TouchableOpacity>
+  );
+  const renderChip = (cat: (typeof chips)[number]) => {
+    const selected = cat.id === value;
+    const color = cat.color || theme.colors.primary;
+    const ink = selected ? readableOn(color) : theme.colors.textPrimary;
+    return (
       <TouchableOpacity
-        style={[styles.chip, styles.allChip]}
-        onPress={() => setShowAll(true)}
+        key={cat.id}
+        style={[
+          styles.chip,
+          selected
+            ? { backgroundColor: color, borderColor: color }
+            : { borderColor: softBorder(color) },
+        ]}
+        onPress={() => pick(cat.id)}
         accessibilityRole="button"
+        accessibilityState={{ selected }}
       >
-        <Ionicons name="apps-outline" size={16} color={theme.colors.primary} />
-        <Text style={[styles.chipText, { color: theme.colors.primary }]} numberOfLines={1}>
-          {t('categoryPicker.all')}
+        <CategoryIcon icon={cat.icon} size={16} color={selected ? ink : color} />
+        <Text
+          style={[styles.chipText, { color: ink }, selected && styles.chipTextSelected]}
+          numberOfLines={1}
+        >
+          {getCategoryDisplayName(cat, t)}
         </Text>
       </TouchableOpacity>
-      {chips.map((cat) => {
-        const selected = cat.id === value;
-        const color = cat.color || theme.colors.primary;
-        const ink = selected ? readableOn(color) : theme.colors.textPrimary;
-        return (
-          <TouchableOpacity
-            key={cat.id}
-            style={[
-              styles.chip,
-              selected
-                ? { backgroundColor: color, borderColor: color }
-                : { borderColor: softBorder(color) },
-            ]}
-            onPress={() => pick(cat.id)}
-            accessibilityRole="button"
-            accessibilityState={{ selected }}
-          >
-            <CategoryIcon icon={cat.icon} size={16} color={selected ? ink : color} />
-            <Text
-              style={[styles.chipText, { color: ink }, selected && styles.chipTextSelected]}
-              numberOfLines={1}
-            >
-              {getCategoryDisplayName(cat, t)}
-            </Text>
-          </TouchableOpacity>
-        );
-      })}
-    </>
-  );
+    );
+  };
+  const [top, bottom] = splitPickerRows(chips.map((c) => c.id), ranked);
+  const inRow = (rowIds: string[]) => chips.filter((c) => rowIds.includes(c.id)).map(renderChip);
 
   return (
     <View>
       {label ? <Text style={styles.label}>{label}</Text> : null}
       {desktop ? (
-        <View style={styles.wrapRow}>{row}</View>
+        <View style={styles.wrapRow}>
+          {allChip}
+          {chips.map(renderChip)}
+        </View>
       ) : (
         <ScrollView
           horizontal
@@ -153,7 +156,11 @@ export function CategoryPickerField({
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.scrollRow}
         >
-          {row}
+          <View style={styles.row}>
+            {allChip}
+            {inRow(top)}
+          </View>
+          {bottom.length > 0 && <View style={styles.row}>{inRow(bottom)}</View>}
         </ScrollView>
       )}
 
@@ -202,7 +209,9 @@ const createStyles = (theme: Theme) => ({
     color: theme.colors.textSecondary,
     marginBottom: theme.spacing[2],
   },
-  scrollRow: { flexDirection: 'row' as const, gap: theme.spacing[2], paddingRight: theme.spacing[2] },
+  // Two rows: one showed about two categories on a phone (ABA-1056).
+  scrollRow: { flexDirection: 'column' as const, gap: theme.spacing[2], paddingRight: theme.spacing[2] },
+  row: { flexDirection: 'row' as const, gap: theme.spacing[2] },
   wrapRow: { flexDirection: 'row' as const, flexWrap: 'wrap' as const, gap: theme.spacing[2] },
   chip: {
     flexDirection: 'row' as const,

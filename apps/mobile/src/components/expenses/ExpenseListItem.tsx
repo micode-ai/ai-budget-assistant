@@ -9,6 +9,7 @@ import { getIntlLocale } from '@/i18n';
 import { useTranslation } from 'react-i18next';
 import type { Expense } from '@budget/shared-types';
 import { useTheme } from '@/theme';
+import { merchantBesideTitle } from '@/features/expenses/merchantBesideTitle';
 import { groupTransactionMark } from '@/features/groups/groupBudgetMirror';
 import { fontFamilies } from '@/theme/typography';
 import { useExpenseStore } from '@/stores/expenseStore';
@@ -33,6 +34,7 @@ export function ExpenseListItem({ item, isMultiSelect, isSelected, onToggleSelec
   const updateExpense = useExpenseStore((s) => s.updateExpense);
   const cleared = !!item.isCleared;
   const hidden = isHiddenExpense(item, useAuthStore((s) => s.user?.id));
+  const merchantLine = merchantBesideTitle(item.description, item.merchant);
   const homeEquivalentLine = useHomeEquivalent()(item.amount, item.currencyCode);
 
   return (
@@ -97,13 +99,10 @@ export function ExpenseListItem({ item, isMultiSelect, isSelected, onToggleSelec
             />
           ) : null}
         </View>
-        {item.merchant ? (
-          <Text style={[styles.merchant, { color: theme.colors.textSecondary }]} numberOfLines={1}>
-            {item.merchant}
-          </Text>
-        ) : null}
-        <Text style={[styles.date, { color: theme.colors.textTertiary }]}>
+        {/* Date first: a long merchant is what gets cut, never the date. */}
+        <Text style={[styles.date, { color: theme.colors.textTertiary }]} numberOfLines={1}>
           {formatDate(item.date, undefined, getIntlLocale())}
+          {merchantLine ? <Text style={{ color: theme.colors.textSecondary }}>{` · ${merchantLine}`}</Text> : null}
         </Text>
         {groupMark && (
           <Text style={[styles.sourceBadge, { color: theme.colors.textTertiary }]}>
@@ -161,7 +160,8 @@ export function ExpenseListItem({ item, isMultiSelect, isSelected, onToggleSelec
 const styles = StyleSheet.create({
   card: {
     borderRadius: 12,
-    padding: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
     flexDirection: 'row',
     alignItems: 'center',
   },
@@ -180,9 +180,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   icon: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
@@ -202,11 +202,6 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontFamily: fontFamilies.medium,
     marginBottom: 2,
-  },
-  merchant: {
-    fontFamily: fontFamilies.regular,
-    fontSize: 12,
-    marginTop: 1,
   },
   date: {
     fontFamily: fontFamilies.regular,

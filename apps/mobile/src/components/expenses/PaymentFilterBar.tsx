@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, Modal, StyleSheet } from 'react-native';
 import type { Expense } from '@budget/shared-types';
 import { Ionicons } from '@expo/vector-icons';
@@ -7,14 +7,12 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
 import { getIntlLocale } from '@/i18n';
-import { useExpenseStore } from '@/stores/expenseStore';
-import { useIncomeStore } from '@/stores/incomeStore';
 import { transactionDay } from '@/features/analytics/localDayKey';
-import { PAYMENT_METHOD_OPTIONS } from '@/features/expenses/paymentMethod';
-import { cardOptions, countUntagged, type PaymentFilterValue } from '@/features/expenses/paymentFilter';
+import { usePaymentFilter } from '@/features/expenses/usePaymentFilter';
 
 /**
- * The "Paid by" list filter, shared by the phone and desktop transactions screens. Draws nothing
+ * The "Paid by" list filter on the desktop transactions screen (the phone has it in
+ * `ExpenseFilterSheet`). Draws nothing
  * until at least one expense carries a method. With a filter on it also says how many expenses of
  * the same period have no method, so the total is not read as complete.
  */
@@ -23,45 +21,14 @@ export function PaymentFilterBar({ narrow }: { narrow?: (list: Expense[]) => Exp
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const [open, setOpen] = useState(false);
-  const expenses = useExpenseStore((s) => s.expenses);
-  const payment = useExpenseStore((s) => s.filters.payment ?? null);
-  const dayRange = useExpenseStore((s) => s.filters.dayRange);
-  // The untagged count follows every other filter.
-  useExpenseStore((s) => s.filters);
-  const setFilters = useExpenseStore((s) => s.setFilters);
+  const { payment, setPayment, options, selectedLabel, available, untagged, dayRange, clearDayRange } =
+    usePaymentFilter(narrow);
 
-  const live = useMemo(() => expenses.filter((e) => !e.isDeleted), [expenses]);
-  const cards = useMemo(() => cardOptions(live), [live]);
-  const anyTagged = useMemo(() => live.some((e) => !!e.paymentMethod), [live]);
+  if (!available && !dayRange) return null;
 
-  if (!anyTagged && !payment && !dayRange) return null;
-
-  const untagged =
-    payment && payment !== 'unspecified'
-      ? countUntagged(
-          (narrow ?? ((list: Expense[]) => list))(
-            useExpenseStore.getState().getFilteredExpenses({ ignorePayment: true }),
-          ),
-        )
-      : 0;
-
-  const options: { value: PaymentFilterValue | null; label: string }[] = [
-    { value: null, label: t('paymentMethod.filterAll') },
-    ...PAYMENT_METHOD_OPTIONS.map((m) => ({ value: m, label: t(`paymentMethod.${m}`) })),
-    ...cards,
-    { value: 'unspecified' as const, label: t('paymentMethod.unspecified') },
-  ];
-  const selectedLabel = payment
-    ? (options.find((o) => o.value === payment)?.label ?? t('paymentMethod.card'))
-    : t('paymentMethod.filterAll');
   const tint = payment ? theme.colors.primary : theme.colors.textSecondary;
-
   const formatDay = (day: string) =>
     transactionDay(day).toLocaleDateString(getIntlLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
-  const clearRange = () => {
-    useIncomeStore.getState().setFilters({ dateRange: 'month' });
-    setFilters({ dateRange: 'month' });
-  };
 
   return (
     <View style={styles.wrapper}>
@@ -86,7 +53,7 @@ export function PaymentFilterBar({ narrow }: { narrow?: (list: Expense[]) => Exp
           <TouchableOpacity
             accessibilityRole="button"
             accessibilityLabel={t('common.close')}
-            onPress={clearRange}
+            onPress={clearDayRange}
             style={[styles.chip, { borderColor: theme.colors.primary, backgroundColor: theme.colors.primaryLight }]}
           >
             <Text style={[styles.chipText, { color: theme.colors.primary }]}>
@@ -114,7 +81,7 @@ export function PaymentFilterBar({ narrow }: { narrow?: (list: Expense[]) => Exp
                   accessibilityState={{ selected: o.value === payment }}
                   style={[styles.option, { borderBottomColor: theme.colors.divider }]}
                   onPress={() => {
-                    setFilters({ payment: o.value });
+                    setPayment(o.value);
                     setOpen(false);
                   }}
                 >
