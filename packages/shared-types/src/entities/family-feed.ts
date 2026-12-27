@@ -33,7 +33,8 @@ export interface FeedGroup {
     | 'purchase_request_created'
     | 'purchase_request_approved'
     | 'purchase_request_purchased'
-    | 'purchase_request_rejected';
+    | 'purchase_request_rejected'
+    | 'ownership_transferred';
   userId: string;
   userName: string;
   date: string; // 'YYYY-MM-DD' UTC
@@ -50,6 +51,8 @@ export interface FeedGroup {
     currency: string;
     status: string;
   };
+  // ownership_transferred only:
+  newOwnerName?: string;
   // all types:
   reactions: { emoji: string; count: number; userIds: string[] }[];
   myReaction: string | null;

@@ -150,6 +150,17 @@ Auch der Kontoinhaber hat keinen Zugriff. Nur du kannst deine private Ausgabe be
 - **Bearbeiter** — kann Ausgaben, Einkommen und Budgets hinzufugen und bearbeiten
 - **Betrachter** — kann nur Daten anzeigen (Nur-Lese-Zugriff)
 
+## Ein Konto übergeben
+
+Wenn du ein gemeinsames, geschäftliches, Anlage- oder Reisekonto nicht mehr verwaltest, mache ein anderes Mitglied zum Inhaber, damit der Verlauf weiter genutzt wird.
+
+1. Öffne das Konto und suche die Person unter **Mitglieder**
+2. Tippe auf das **Schlüssel-Symbol** daneben und dann auf **Anfrage senden**
+
+Bis zur Annahme ändert sich nichts: Die Person wird benachrichtigt, öffnet das Konto und tippt auf **Annehmen** oder **Ablehnen**. Danach ist sie Inhaber und du bist Bearbeiter, sodass du das Konto verlassen kannst. Die Anfrage gilt 14 Tage und kann bis dahin zurückgezogen werden.
+
+Der Tarif des neuen Inhabers muss Platz für ein weiteres Konto haben, und pro Person ist nur ein Geschäfts- und ein Anlagekonto erlaubt. Die Mitgliederlimits richten sich dann nach seinem Tarif. Bei einem Ende-zu-Ende-verschlüsselten Konto braucht die Person zuerst den Schlüssel. Persönliche Konten können nicht übergeben werden.
+
 ## Konto archivieren
 
 Für ein Konto, das du nicht mehr nutzt, aber behalten möchtest: ein aufgegebenes Nebengewerbe oder ein Haushalt, den ihr nicht mehr teilt. Das kann nur der Eigentümer, und es lässt sich jederzeit rückgängig machen. Reisen haben eine eigene Archivierung, und dein Standardkonto lässt sich nicht archivieren.

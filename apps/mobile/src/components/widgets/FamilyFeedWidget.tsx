@@ -19,6 +19,7 @@ const TYPE_META: Record<string, { color: string; icon: React.ComponentProps<type
   purchase_request_approved:   { color: '#10B981', icon: 'checkmark-circle' },
   purchase_request_purchased:  { color: '#6366F1', icon: 'bag-check-outline' },
   purchase_request_rejected:   { color: '#EF4444', icon: 'close-circle' },
+  ownership_transferred:       { color: '#6366F1', icon: 'key-outline' },
 };
 
 function typeMeta(type: string) {
@@ -34,7 +35,10 @@ function StoryBubble({ group }: { group: FeedGroup }) {
   const isPR = group.type.startsWith('purchase_request');
 
   // Line 1: colored amount (PR shows its own amount, expenses/incomes show total with sign)
-  const amountLabel = isPR
+  const isHandover = group.type === 'ownership_transferred';
+  const amountLabel = isHandover
+    ? (group.newOwnerName ?? '').split(' ')[0]
+    : isPR
     ? group.purchaseRequest?.amount != null && group.purchaseRequest?.currency
       ? formatCurrency(group.purchaseRequest.amount, group.purchaseRequest.currency)
       : t('familyFeed.purchaseShort')
@@ -43,7 +47,9 @@ function StoryBubble({ group }: { group: FeedGroup }) {
     : `×${group.count}`;
 
   // Line 2: type label — for PRs reflects current status (approved/rejected/pending)
-  const typeLabel = !isPR
+  const typeLabel = isHandover
+    ? t('familyFeed.ownershipTransferred')
+    : !isPR
     ? t(group.type === 'expenses' ? 'familyFeed.typeExpense' : 'familyFeed.typeIncome')
     : group.type === 'purchase_request_approved'
     ? t('familyFeed.purchaseApproved')

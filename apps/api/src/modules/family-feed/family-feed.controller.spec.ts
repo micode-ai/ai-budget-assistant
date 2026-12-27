@@ -34,7 +34,7 @@ describe('FamilyFeedController', () => {
 
   it('GET /family-feed calls getFeed with accountId and userId', async () => {
     const result = await controller.getFeed(req);
-    expect(svc.getFeed).toHaveBeenCalledWith('acc1', 'u1', 100);
+    expect(svc.getFeed).toHaveBeenCalledWith('acc1', 'u1', 100, false);
     expect(result).toEqual([]);
   });
 

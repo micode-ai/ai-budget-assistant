@@ -1917,6 +1917,17 @@ Le propriétaire du compte n’y a pas accès non plus. Vous seul pouvez modifie
 - **Editeur** — peut ajouter et modifier les depenses, revenus et budgets
 - **Observateur** — peut uniquement consulter les donnees (acces en lecture seule)
 
+## Transférer un compte
+
+Si vous ne gérez plus un compte partagé, professionnel, d’investissement ou de voyage, nommez un autre membre propriétaire pour que l’historique continue de servir.
+
+1. Ouvrez le compte et trouvez la personne dans **Membres**
+2. Touchez l’**icône clé** à côté d’elle, puis **Envoyer la demande**
+
+Rien ne change avant son accord : la personne reçoit une notification, ouvre le compte et touche **Accepter** ou **Refuser**. Elle devient alors propriétaire et vous éditeur : vous pouvez donc quitter le compte. La demande est valable 14 jours et vous pouvez l’annuler d’ici là.
+
+Le forfait du nouveau propriétaire doit permettre un compte de plus, et chaque personne ne peut avoir qu’un compte professionnel et un compte d’investissement. Les limites de membres suivent ensuite son forfait. Pour un compte chiffré de bout en bout, la personne doit d’abord disposer de la clé. Un compte personnel ne peut pas être transféré.
+
 ## Archiver un compte
 
 Pour un compte que vous n’utilisez plus mais voulez conserver : une activité arrêtée ou un foyer que vous ne partagez plus. Seul le Propriétaire peut le faire, et c’est réversible à tout moment. Les voyages ont leur propre archivage, et le compte par défaut ne peut pas être archivé.

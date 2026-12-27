@@ -5,6 +5,7 @@ import type {
   AccountInvitation,
   AccountTransfer,
   DeletedAccountSummary,
+  OwnershipTransferSummary,
 } from '@budget/shared-types';
 import type {
   CreateAccountDto,
@@ -92,6 +93,29 @@ export const accountsApi = {
 
   restoreAccount(id: string) {
     return httpClient.request<Account>(`/accounts/${id}/restore`, { method: 'POST' });
+  },
+
+  /** Open handover offers where I am the owner or the recipient. */
+  getOwnershipTransfers() {
+    return httpClient.request<OwnershipTransferSummary[]>('/accounts/ownership-transfers', {
+      skipAccountScope: true,
+    });
+  },
+
+  offerOwnership(accountId: string, memberId: string) {
+    return httpClient.request<void>(`/accounts/${accountId}/ownership-transfer`, {
+      method: 'POST',
+      body: JSON.stringify({ memberId }),
+    });
+  },
+
+  /** The owner cancels, or the recipient declines. */
+  withdrawOwnershipOffer(accountId: string) {
+    return httpClient.request<void>(`/accounts/${accountId}/ownership-transfer`, { method: 'DELETE' });
+  },
+
+  acceptOwnership(accountId: string) {
+    return httpClient.request<void>(`/accounts/${accountId}/ownership-transfer/accept`, { method: 'POST' });
   },
 
   getMembers(accountId: string) {

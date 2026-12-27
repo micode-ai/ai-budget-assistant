@@ -22,6 +22,8 @@ import { PrismaClient } from '@prisma/client';
 export const RESTORE_WINDOW_DAYS = 30;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const restoreCutoff = (now: Date) => new Date(now.getTime() - RESTORE_WINDOW_DAYS * DAY_MS);
+/** An open ownership offer must not come back to life when the account is restored (ABA-1060). */
+const NO_OWNERSHIP_OFFER = { pendingOwnerId: null, pendingOwnerRequestedAt: null };
 const restorableUntil = (deletedAt: Date) => new Date(deletedAt.getTime() + RESTORE_WINDOW_DAYS * DAY_MS);
 
 @Injectable()
@@ -247,7 +249,7 @@ export class AccountsService {
       // `deletedAt: null` keeps a repeated delete from restarting the restore window.
       const { count } = await tx.account.updateMany({
         where: { id: accountId, deletedAt: null },
-        data: { isActive: false, deletedAt },
+        data: { isActive: false, deletedAt, ...NO_OWNERSHIP_OFFER },
       });
       await dropAccountFromGrants(tx, accountId);
       return count > 0;
@@ -370,7 +372,7 @@ export class AccountsService {
     // `archivedAt: null` keeps a repeated tap from re-dating the archive and re-sending notices.
     const { count } = await this.prisma.account.updateMany({
       where: { id: accountId, ...LIVE_ACCOUNT },
-      data: { archivedAt: new Date() },
+      data: { archivedAt: new Date(), ...NO_OWNERSHIP_OFFER },
     });
     if (count > 0) this.sendNotice('archived', accountId, userId);
     return { success: true };

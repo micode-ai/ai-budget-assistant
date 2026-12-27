@@ -14,6 +14,9 @@ const ACCOUNT_LIMITS: Record<string, number> = {
   business: Infinity,
 };
 
+/** How many accounts a plan may own. */
+export const accountLimitFor = (tier: string): number => ACCOUNT_LIMITS[tier] ?? 1;
+
 @Injectable()
 export class AccountLimitGuard implements CanActivate {
   constructor(
@@ -34,7 +37,7 @@ export class AccountLimitGuard implements CanActivate {
       where: { ownerId: userId, isActive: true, archivedAt: null },
     });
 
-    const limit = ACCOUNT_LIMITS[subscription.tier] ?? 1;
+    const limit = accountLimitFor(subscription.tier);
 
     if (accountCount >= limit) {
       throw new ForbiddenException(

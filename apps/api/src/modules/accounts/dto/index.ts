@@ -13,6 +13,7 @@ import {
   Max,
   ValidateIf,
   IsBoolean,
+  IsNotEmpty,
 } from 'class-validator';
 import type { SettleMethod } from '@budget/shared-types';
 
@@ -95,6 +96,12 @@ export class RespondToInvitationDto {
 export class UpdateMemberRoleDto {
   @IsEnum(['editor', 'viewer'])
   role: 'editor' | 'viewer';
+}
+
+export class OfferOwnershipDto {
+  @IsString()
+  @IsNotEmpty()
+  memberId: string;
 }
 
 export class AccountMemberPaymentInfoDto {

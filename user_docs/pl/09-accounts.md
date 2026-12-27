@@ -150,6 +150,17 @@ Właściciel konta też nie widzi szczegółów. Tylko Ty możesz edytować, usu
 - **Edytor** — moze dodawac i edytowac wydatki, przychody i budzety
 - **Obserwator** — moze tylko przegladac dane (dostep tylko do odczytu)
 
+## Przekazywanie konta
+
+Jeśli przestajesz zarządzać kontem wspólnym, firmowym, inwestycyjnym lub wyjazdowym, przekaż je innemu członkowi, aby jego historia nadal służyła.
+
+1. Otwórz konto i znajdź tę osobę w sekcji **Członkowie**
+2. Dotknij **ikony klucza** obok niej, a potem **Wyślij propozycję**
+
+Nic się nie zmienia, dopóki ta osoba nie zaakceptuje: dostaje powiadomienie, otwiera konto i wybiera **Przyjmij** lub **Odrzuć**. Po akceptacji to ona jest Właścicielem, a Ty Edytorem i możesz opuścić konto. Propozycja jest ważna 14 dni i do tego czasu możesz ją anulować.
+
+Nowy Właściciel musi mieć w swoim planie miejsce na kolejne konto, a na osobę przypada tylko jedno konto firmowe i jedno inwestycyjne. Limity członków zależą potem od planu nowego Właściciela. Przy koncie szyfrowanym end-to-end ta osoba musi najpierw mieć klucz szyfrowania. Konta osobistego nie można przekazać.
+
 ## Archiwizowanie konta
 
 Dla konta, którego już nie używasz, ale chcesz je zachować: zamknięta działalność, wspólny budżet, z którego się wycofaliście. Może to zrobić tylko Właściciel i zawsze można to cofnąć. Podróże mają osobne archiwizowanie, a konta domyślnego nie można zarchiwizować.

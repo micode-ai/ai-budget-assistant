@@ -19,6 +19,7 @@ const TYPE_COLOR: Record<string, string> = {
   purchase_request_approved:   '#10B981',
   purchase_request_purchased:  '#6366F1',
   purchase_request_rejected:   '#EF4444',
+  ownership_transferred:       '#6366F1',
 };
 
 const TYPE_ICON: Record<string, React.ComponentProps<typeof Ionicons>['name']> = {
@@ -28,6 +29,7 @@ const TYPE_ICON: Record<string, React.ComponentProps<typeof Ionicons>['name']> =
   purchase_request_approved:   'checkmark-circle',
   purchase_request_purchased:  'bag-check-outline',
   purchase_request_rejected:   'close-circle',
+  ownership_transferred:       'key-outline',
 };
 
 
@@ -64,7 +66,10 @@ export function FeedGroupCard({ group }: Props) {
     : new Date(group.date + 'T12:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 
   // Type pill label — for PRs, reflect current status directly in the pill
-  const typeLabel = !isPR
+  const isHandover = group.type === 'ownership_transferred';
+  const typeLabel = isHandover
+    ? t('familyFeed.ownershipTransferred')
+    : !isPR
     ? t(group.type === 'expenses' ? 'familyFeed.typeExpense' : 'familyFeed.typeIncome')
     : group.type === 'purchase_request_approved'
     ? t('familyFeed.purchaseApproved')
@@ -117,7 +122,13 @@ export function FeedGroupCard({ group }: Props) {
       </View>
 
       {/* ── Body ───────────────────────────────────────────────────── */}
-      {isPR && group.purchaseRequest ? (
+      {isHandover ? (
+        <View style={styles.body}>
+          <Text style={[styles.singleLabel, { color: theme.colors.textSecondary }]}>
+            {t('familyFeed.ownershipTransferredTo', { name: group.newOwnerName })}
+          </Text>
+        </View>
+      ) : isPR && group.purchaseRequest ? (
         /* Purchase request card */
         <TouchableOpacity
           style={styles.body}

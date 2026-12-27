@@ -26,8 +26,9 @@ export class FamilyFeedController {
   getFeed(
     @Req() req: AuthenticatedRequest,
     @Query('limit') limit?: number,
+    @Query('include') include?: string,
   ) {
-    return this.svc.getFeed(req.accountId, req.user.id, limit ? Number(limit) : 100);
+    return this.svc.getFeed(req.accountId, req.user.id, limit ? Number(limit) : 100, include === 'ownership');
   }
 
   @Post(':eventId/react')

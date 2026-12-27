@@ -13,6 +13,7 @@ import {
 import { AccountsService } from './accounts.service';
 import { AccountInvitationsService } from './account-invitations.service';
 import { AccountMembersService } from './account-members.service';
+import { AccountOwnershipService } from './account-ownership.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountLimitGuard } from '../subscriptions/guards/account-limit.guard';
 import { UsageTrackingService } from '../subscriptions/usage-tracking.service';
@@ -25,6 +26,7 @@ import {
   UpdateMemberRoleDto,
   AccountMemberPaymentInfoDto,
   SetCategoryFixedDto,
+  OfferOwnershipDto,
 } from './dto';
 import { AuthenticatedRequest } from '../../common/types';
 
@@ -36,6 +38,7 @@ export class AccountsController {
     private readonly invitationsService: AccountInvitationsService,
     private readonly membersService: AccountMembersService,
     private readonly subscriptionsService: UsageTrackingService,
+    private readonly ownershipService: AccountOwnershipService,
   ) {}
 
   @Post()
@@ -65,6 +68,31 @@ export class AccountsController {
   @Get('archived')
   async findArchived(@Req() req: AuthenticatedRequest) {
     return this.accountsService.findArchivedForUser(req.user.id);
+  }
+
+  // Also before `:id`.
+  @Get('ownership-transfers')
+  async findOwnershipTransfers(@Req() req: AuthenticatedRequest) {
+    return this.ownershipService.listForUser(req.user.id);
+  }
+
+  @Post(':id/ownership-transfer')
+  async offerOwnership(
+    @Req() req: AuthenticatedRequest,
+    @Param('id') id: string,
+    @Body() dto: OfferOwnershipDto,
+  ) {
+    return this.ownershipService.offer(id, req.user.id, dto.memberId);
+  }
+
+  @Delete(':id/ownership-transfer')
+  async withdrawOwnershipOffer(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    return this.ownershipService.withdraw(id, req.user.id);
+  }
+
+  @Post(':id/ownership-transfer/accept')
+  async acceptOwnership(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    return this.ownershipService.accept(id, req.user.id);
   }
 
   @Post(':id/archive')

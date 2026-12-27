@@ -142,6 +142,7 @@ enum FeedEventType {
   PURCHASE_REQUEST_APPROVED
   PURCHASE_REQUEST_PURCHASED
   PURCHASE_REQUEST_REJECTED
+  OWNERSHIP_TRANSFERRED
 }
 
 // ---- Models ----
@@ -426,6 +427,9 @@ model Account {
   /// so a flag there would leak one account's choice into all of them.
   fixedCategoryIds     String[]              @default([]) @map("fixed_category_ids")
   aiImportConsentAt    DateTime?             @map("ai_import_consent_at")
+  /// Open offer to hand the account over to another member; live for 14 days.
+  pendingOwnerId          String?   @map("pending_owner_id")
+  pendingOwnerRequestedAt DateTime? @map("pending_owner_requested_at")
   tripStartDate        DateTime?             @map("trip_start_date") @db.Date
   tripEndDate          DateTime?             @map("trip_end_date") @db.Date
   tripStatus           TripStatus?           @map("trip_status")

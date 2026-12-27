@@ -17,6 +17,9 @@ import { fontFamilies } from '@/theme/typography';
 import { confirmDeleteAccount } from './confirmDeleteAccount';
 import { RecentlyDeletedAccounts } from './RecentlyDeletedAccounts';
 import { ArchivedAccounts } from './ArchivedAccounts';
+import { OwnershipOffers } from '@/components/account/OwnershipOffers';
+import { useOwnershipTransfers } from '@/components/account/useOwnershipTransfers';
+import { useAuthStore } from '@/stores/authStore';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -169,6 +172,10 @@ export function AccountsSettings() {
   const styles = useStyles(createStyles);
   const { bottomInset } = useSettingsPane();
   const { accounts, currentAccountId, deleteAccount } = useAccountStore();
+  // Only offers waiting for MY answer here; my own are on the account's screen.
+  const userId = useAuthStore((s) => s.user?.id);
+  const { transfers, reload: reloadTransfers } = useOwnershipTransfers();
+  const incomingOffers = transfers.filter((offer) => offer.toUserId === userId);
 
   // An archived account being looked at is listed by `ArchivedAccounts`, not here.
   const activeAccounts = accounts.filter(
@@ -186,6 +193,8 @@ export function AccountsSettings() {
     <SettingsScreenScroll
       contentContainerStyle={[styles.list, { paddingBottom: theme.spacing[4] + bottomInset }]}
     >
+
+      <OwnershipOffers offers={incomingOffers} onChanged={reloadTransfers} />
 
       {/* Active accounts */}
       {activeAccounts.map((item) => (

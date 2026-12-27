@@ -150,6 +150,17 @@ O proprietário da conta também não consegue ver. Só você pode editar, elimi
 - **Editor** — pode adicionar e editar despesas, receitas e orçamentos
 - **Leitor** — só pode ver os dados (acesso só de leitura)
 
+## Transferir uma conta
+
+Se deixar de gerir uma conta partilhada, empresarial, de investimento ou de viagem, torne outro membro proprietário para que o histórico continue a ser útil.
+
+1. Abra a conta e encontre a pessoa em **Membros**
+2. Toque no **ícone de chave** ao lado dela e depois em **Enviar pedido**
+
+Nada muda até a pessoa aceitar: recebe uma notificação, abre a conta e toca em **Aceitar** ou **Recusar**. Depois de aceitar é o Proprietário e passa a ser Editor, podendo sair. O pedido é válido durante 14 dias e pode cancelá-lo até lá.
+
+O plano do novo Proprietário tem de permitir mais uma conta, e cada pessoa só pode ter uma conta empresarial e uma de investimento. Os limites de membros passam a seguir o plano dele. Numa conta com cifragem ponto a ponto, a pessoa precisa primeiro da chave. As contas pessoais não podem ser transferidas.
+
 ## Arquivar uma conta
 
 Para uma conta que já não usa mas quer guardar: uma atividade que fechou ou um agregado que deixou de partilhar. Só o Proprietário o pode fazer e pode ser anulado em qualquer altura. As viagens têm o seu próprio arquivo e a conta predefinida não pode ser arquivada.

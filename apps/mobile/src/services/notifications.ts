@@ -191,6 +191,13 @@ export function openNotificationData(data: Record<string, any> | null | undefine
       void useAccountStore.getState().loadAccountsFromServer();
       router.push('/settings/accounts' as any);
       break;
+    case 'account_ownership_offer':
+    case 'account_ownership_transferred':
+    case 'account_ownership_declined':
+      // Reload first: after a handover my role on the account is different.
+      void useAccountStore.getState().loadAccountsFromServer();
+      router.push((data.accountId ? `/account/${data.accountId}` : '/settings/accounts') as any);
+      break;
     case 'account_invitation':
       router.push({ pathname: '/alerts', params: { tab: 'invitations' } } as any);
       break;

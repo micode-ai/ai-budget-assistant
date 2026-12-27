@@ -23,6 +23,9 @@ const UNSCOPED_TYPES: ReadonlySet<string> = new Set([
   'account_restored',
   'account_archived',
   'account_unarchived',
+  'account_ownership_offer',
+  'account_ownership_transferred',
+  'account_ownership_declined',
 ]);
 
 export interface HistoryEntry {

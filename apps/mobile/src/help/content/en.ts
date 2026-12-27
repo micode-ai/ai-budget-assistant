@@ -1932,6 +1932,17 @@ The account owner has no override. Only you can edit, delete or unhide your priv
 - **Editor** — can add and edit expenses, income, and budgets
 - **Viewer** — can only view data (read-only access)
 
+## Handing an Account Over
+
+If you stop managing a shared, business, investment or trip account, make another member its Owner so that its history stays in use.
+
+1. Open the account and find the person under **Members**
+2. Tap the **key icon** next to them and tap **Send offer**
+
+Nothing changes until they accept: they get a notification, open the account and tap **Accept** or **Decline**. After accepting they are the Owner and you are an Editor, so you can leave. The offer is valid for 14 days and you can cancel it until then.
+
+Accepting needs room for one more account on the new Owner's plan, and only one business and one investment account per person is allowed. Member limits then follow the new Owner's plan. On an end-to-end encrypted account the person needs the encryption key first. Personal accounts cannot be handed over.
+
 ## Archiving an Account
 
 For an account you no longer use but want to keep: a closed side business, a household you stopped sharing. Only the Owner can do it, and it can be undone at any time. Trips have their own **Archive trip**, and your default account cannot be archived.

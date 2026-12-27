@@ -15,6 +15,7 @@ interface MembersSectionProps {
   loadingInvitations: boolean;
   onChangeRole: (member: AccountMember) => void;
   onRemoveMember: (member: AccountMember) => void;
+  onMakeOwner: (member: AccountMember) => void;
   onCancelInvitation: (invitation: AccountInvitation) => void;
 }
 
@@ -27,6 +28,7 @@ export function MembersSection({
   loadingInvitations,
   onChangeRole,
   onRemoveMember,
+  onMakeOwner,
   onCancelInvitation,
 }: MembersSectionProps) {
   const { t } = useTranslation();
@@ -70,6 +72,14 @@ export function MembersSection({
               </View>
               {isOwner && member.role !== 'owner' && (
                 <View style={styles.memberActions}>
+                  <TouchableOpacity
+                    onPress={() => onMakeOwner(member)}
+                    style={{ marginRight: theme.spacing[3] }}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('accounts.handover.confirmTitle')}
+                  >
+                    <Ionicons name="key-outline" size={20} color={theme.colors.primary} />
+                  </TouchableOpacity>
                   <TouchableOpacity
                     onPress={() => onChangeRole(member)}
                     style={{ marginRight: theme.spacing[3] }}

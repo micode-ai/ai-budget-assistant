@@ -18,6 +18,9 @@ import { KeyboardAwareScreen } from '@/components/KeyboardAwareScreen';
 import { PaneChildWidth } from '@/components/PaneChildWidth';
 import { FinancialMonthSheet } from '@/components/account/FinancialMonthSheet';
 import { MembersSection } from '@/components/account/MembersSection';
+import { OwnershipOffers } from '@/components/account/OwnershipOffers';
+import { useOwnershipTransfers } from '@/components/account/useOwnershipTransfers';
+import { showHandoverError } from '@/components/account/handoverError';
 import { TripActionsCard, TripArchiveButton } from '@/components/account/TripSection';
 import { fontFamilies } from '@/theme/typography';
 
@@ -41,6 +44,7 @@ export default function AccountDetailScreen() {
   } = useAccountStore();
 
   const account = accounts.find((a) => a.id === id);
+  const { transfers, reload: reloadTransfers } = useOwnershipTransfers();
   const currentUserId = useAuthStore((s) => s.user?.id);
   const accountMembers = id ? members[id] || [] : [];
 
@@ -166,6 +170,30 @@ export default function AccountDetailScreen() {
     );
   };
 
+  const handleMakeOwner = (member: AccountMember) => {
+    showAlert(
+      t('accounts.handover.confirmTitle'),
+      t('accounts.handover.confirmMessage', {
+        name: member.user?.name || member.user?.email,
+        account: account.name,
+      }),
+      [
+        { text: t('common.cancel'), style: 'cancel' },
+        {
+          text: t('accounts.handover.send'),
+          onPress: async () => {
+            try {
+              await api.offerOwnership(id!, member.id);
+              await reloadTransfers();
+            } catch (e) {
+              showHandoverError(t, e);
+            }
+          },
+        },
+      ],
+    );
+  };
+
   const handleCancelInvitation = (invitation: AccountInvitation) => {
     showAlert(
       t('accounts.cancelInvitation'),
@@ -209,6 +237,14 @@ export default function AccountDetailScreen() {
       <KeyboardAwareScreen style={styles.scrollView} contentContainerStyle={styles.content}>
         <PaneChildWidth>
           <ArchivedBanner />
+
+          <OwnershipOffers
+            offers={transfers.filter((offer) => offer.accountId === id)}
+            onChanged={async () => {
+              // After an accept the roles in the list below have changed.
+              await Promise.all([reloadTransfers(), loadMembers(id!).catch(() => undefined)]);
+            }}
+          />
 
           {/* Account Info */}
           <View style={styles.section}>
@@ -289,6 +325,7 @@ export default function AccountDetailScreen() {
               invitations={invitations}
               loadingInvitations={loadingInvitations}
               onChangeRole={handleChangeRole}
+              onMakeOwner={handleMakeOwner}
               onRemoveMember={handleRemoveMember}
               onCancelInvitation={handleCancelInvitation}
             />

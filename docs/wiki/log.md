@@ -627,6 +627,7 @@ Newest last within each section.
 - 2026-12-27 · [ABA-1057](https://github.com/micode-ai/ai-budget-assistant/issues/1100) — vehicle and pet category rules share one engine, all three share the eligibility filter and one cron; a split receivable now releases the automatic link; pages: pet-costs, vehicle-fuel-log, child-costs.
 - 2026-12-27 · [ABA-1058](https://github.com/micode-ai/ai-budget-assistant/issues/1101) — one hand-filed odd purchase rewrote a shop's category rule for the whole account; a rule now needs a repeat when the shop has an established category — `features/merchant-category-rules.md`.
 - 2026-12-27 · [ABA-1059](https://github.com/micode-ai/ai-budget-assistant/issues/1102) — archiving vehicles and pets: an archived owner is frozen, not removed, in the category rule engine; pages vehicle-fuel-log, pet-costs, insurance-policies.
+- 2026-12-27 · [ABA-1060](https://github.com/micode-ai/ai-budget-assistant/issues/1103) — the owner role can now move between members (offer, then accept), so member writes are conditional and set-up-time owner checks need handling on accept. New page `features/account-ownership-transfer.md`.
 
 ## Queries
 

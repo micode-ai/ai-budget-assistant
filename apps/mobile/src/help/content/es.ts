@@ -1917,6 +1917,17 @@ El propietario de la cuenta tampoco puede verlo. Solo tú puedes editar, elimina
 - **Editor** — puede agregar y editar gastos, ingresos y presupuestos
 - **Observador** — solo puede ver datos (acceso de solo lectura)
 
+## Traspasar una cuenta
+
+Si dejas de gestionar una cuenta compartida, de empresa, de inversión o de viaje, haz propietario a otro miembro para que el historial siga en uso.
+
+1. Abre la cuenta y busca a la persona en **Miembros**
+2. Toca el **icono de llave** junto a su nombre y luego **Enviar propuesta**
+
+Nada cambia hasta que acepte: recibe una notificación, abre la cuenta y toca **Aceptar** o **Rechazar**. Al aceptar pasa a ser Propietario y tú Editor, así que puedes salir. La propuesta vale 14 días y puedes cancelarla mientras tanto.
+
+El plan del nuevo Propietario debe admitir una cuenta más, y cada persona solo puede tener una cuenta de empresa y una de inversión. Los límites de miembros pasan a depender de su plan. En una cuenta con cifrado de extremo a extremo, esa persona necesita antes la clave. Las cuentas personales no se pueden traspasar.
+
 ## Archivar una cuenta
 
 Para una cuenta que ya no usas pero quieres conservar: un negocio que cerraste o un hogar que dejaste de compartir. Solo puede hacerlo el Propietario y se puede deshacer en cualquier momento. Los viajes tienen su propio archivado y la cuenta predeterminada no se puede archivar.

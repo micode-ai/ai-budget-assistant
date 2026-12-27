@@ -179,7 +179,7 @@ describe('AccountsService', () => {
       expect(mockPrisma.$transaction).toHaveBeenCalledTimes(1);
       expect(mockPrisma.account.updateMany).toHaveBeenCalledWith({
         where: { id: 'account-1', deletedAt: null },
-        data: { isActive: false, deletedAt: expect.any(Date) },
+        data: { isActive: false, deletedAt: expect.any(Date), pendingOwnerId: null, pendingOwnerRequestedAt: null },
       });
       expect(mockPrisma.oAuthGrantAccount.deleteMany).toHaveBeenCalledWith({ where: { accountId: 'account-1' } });
       expect(mockPrisma.oAuthGrant.updateMany).toHaveBeenCalledWith(
@@ -415,7 +415,7 @@ describe('AccountsService.update — monthAnchorDay Prisma payload', () => {
 
       expect(mockPrisma.account.updateMany).toHaveBeenCalledWith({
         where: { id: 'account-1', deletedAt: null, archivedAt: null },
-        data: { archivedAt: expect.any(Date) },
+        data: { archivedAt: expect.any(Date), pendingOwnerId: null, pendingOwnerRequestedAt: null },
       });
     });
 

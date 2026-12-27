@@ -3,7 +3,7 @@ import { httpClient } from './http-client';
 
 export const familyFeedApi = {
   getFamilyFeed(limit = 100) {
-    return httpClient.request<FeedGroup[]>(`/family-feed?limit=${limit}`);
+    return httpClient.request<FeedGroup[]>(`/family-feed?limit=${limit}&include=ownership`);
   },
 
   reactToFeedEvent(eventId: string, emoji: string) {

@@ -37,7 +37,18 @@ export class FamilyFeedService {
       const date = event.createdAt.toISOString().slice(0, 10);
       const { reactions, myReaction } = this.buildReactions(event.reactions, callerUserId);
 
-      if (event.type === 'EXPENSE_ADDED' || event.type === 'INCOME_ADDED') {
+      if (event.type === 'OWNERSHIP_TRANSFERRED') {
+        groups.push({
+          id: event.id,
+          type: 'ownership_transferred',
+          userId: event.userId,
+          userName: event.user.name,
+          date,
+          newOwnerName: (event.metadata.title as string) ?? '',
+          reactions,
+          myReaction,
+        });
+      } else if (event.type === 'EXPENSE_ADDED' || event.type === 'INCOME_ADDED') {
         const groupType = event.type === 'EXPENSE_ADDED' ? 'expenses' : 'incomes';
         const key = `${event.userId}:${date}:${groupType}`;
 
@@ -126,10 +137,11 @@ export class FamilyFeedService {
     });
   }
 
-  async getFeed(accountId: string, userId: string, limit = 100): Promise<FeedGroup[]> {
+  /** `withOwnership`: app builds that predate the handover card would label it as income. */
+  async getFeed(accountId: string, userId: string, limit = 100, withOwnership = false): Promise<FeedGroup[]> {
     const safeLimit = Number.isFinite(limit) ? Math.min(Math.max(1, Math.floor(limit)), 100) : 100;
     const events = await this.prisma.familyFeedEvent.findMany({
-      where: { accountId },
+      where: withOwnership ? { accountId } : { accountId, type: { not: 'OWNERSHIP_TRANSFERRED' } },
       orderBy: { createdAt: 'desc' },
       take: safeLimit,
       include: {

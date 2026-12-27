@@ -7,8 +7,14 @@ import { NotificationsService } from '../notifications/notifications.service';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const mockPrisma: any = {
-  account: { findUnique: jest.fn() },
-  accountMember: { create: jest.fn(), updateMany: jest.fn(), findUnique: jest.fn() },
+  account: { findUnique: jest.fn(), updateMany: jest.fn() },
+  accountMember: {
+    create: jest.fn(),
+    updateMany: jest.fn(),
+    findUnique: jest.fn(),
+    findFirst: jest.fn(),
+    deleteMany: jest.fn(),
+  },
   accountInvitation: { create: jest.fn(), findUnique: jest.fn(), findMany: jest.fn(), update: jest.fn() },
   user: { findUnique: jest.fn(), findMany: jest.fn() },
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -49,6 +55,25 @@ describe('AccountMembersService', () => {
       expect(mockPrisma.accountMember.updateMany).toHaveBeenCalledWith({
         where: { accountId: 'acc-1', userId: 'user-1' },
         data: { paymentMethod: 'revolut', paymentHandle: 'jdoe' },
+      });
+    });
+  });
+
+  // An ownership accept can promote the member between the role check and the write.
+  describe('a member promoted to owner mid-request', () => {
+    beforeEach(() => {
+      mockPrisma.accountMember.findFirst.mockResolvedValue({ id: 'm2', userId: 'u2', role: 'editor' });
+      mockPrisma.accountMember.deleteMany.mockResolvedValue({ count: 0 });
+      mockPrisma.accountMember.updateMany.mockResolvedValue({ count: 0 });
+    });
+
+    it('is neither removed nor demoted', async () => {
+      await expect(service.removeMember('a1', 'm2', 'u1')).rejects.toThrow('Cannot remove the account owner');
+      await expect(service.updateMemberRole('a1', 'm2', 'u1', { role: 'viewer' })).rejects.toThrow(
+        'Cannot change the owner role',
+      );
+      expect(mockPrisma.accountMember.deleteMany).toHaveBeenCalledWith({
+        where: { id: 'm2', accountId: 'a1', role: { not: 'owner' } },
       });
     });
   });

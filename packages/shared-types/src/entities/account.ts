@@ -22,6 +22,17 @@ export interface Account {
   updatedAt: Date;
 }
 
+/** A live offer to hand an account over to another member. */
+export interface OwnershipTransferSummary {
+  accountId: string;
+  accountName: string;
+  fromUserId: string;
+  fromUserName: string;
+  toUserId: string;
+  toUserName: string;
+  expiresAt: string;
+}
+
 export interface AccountMember {
   id: string;
   accountId: string;

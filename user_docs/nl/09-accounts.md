@@ -150,6 +150,17 @@ Ook de eigenaar van het account kan niet meekijken. Alleen jij kunt je privé-ui
 - **Bewerker** — kan uitgaven, inkomsten en budgetten toevoegen en bewerken
 - **Kijker** — kan alleen gegevens bekijken (alleen-lezentoegang)
 
+## Een account overdragen
+
+Beheer je een gedeeld, zakelijk, beleggings- of reisaccount niet meer, maak dan een ander lid eigenaar zodat de geschiedenis in gebruik blijft.
+
+1. Open het account en zoek de persoon onder **Leden**
+2. Tik op het **sleutelpictogram** ernaast en daarna op **Voorstel sturen**
+
+Er verandert niets tot de ander accepteert: die krijgt een melding, opent het account en tikt op **Accepteren** of **Weigeren**. Daarna is die persoon Eigenaar en jij Bewerker, zodat je het account kunt verlaten. Het voorstel is 14 dagen geldig en tot dan kun je het annuleren.
+
+Het abonnement van de nieuwe Eigenaar moet ruimte hebben voor nog een account, en per persoon is maar één zakelijk en één beleggingsaccount toegestaan. De ledenlimiet volgt daarna dat abonnement. Bij een end-to-end versleuteld account heeft de persoon eerst de sleutel nodig. Een persoonlijk account kan niet worden overgedragen.
+
 ## Een account archiveren
 
 Voor een account dat je niet meer gebruikt maar wilt bewaren: een gestopt bedrijfje of een huishouden dat je niet meer deelt. Alleen de Eigenaar kan dit en het kan altijd ongedaan worden gemaakt. Reizen hebben een eigen archivering en je standaardaccount kan niet worden gearchiveerd.

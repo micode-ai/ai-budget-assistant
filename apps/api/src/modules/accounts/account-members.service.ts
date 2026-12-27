@@ -44,9 +44,17 @@ export class AccountMembersService {
       throw new BadRequestException('Cannot change the owner role');
     }
 
-    return this.prisma.accountMember.update({
-      where: { id: memberId },
+    // Conditional: an ownership accept may have promoted this member since the read above.
+    const { count } = await this.prisma.accountMember.updateMany({
+      where: { id: memberId, accountId, role: { not: 'owner' } },
       data: { role: dto.role },
+    });
+    if (count === 0) {
+      throw new BadRequestException('Cannot change the owner role');
+    }
+
+    return this.prisma.accountMember.findFirst({
+      where: { id: memberId, accountId },
       include: {
         user: { select: { id: true, name: true, email: true } },
       },
@@ -68,9 +76,13 @@ export class AccountMembersService {
       throw new BadRequestException('Cannot remove the account owner');
     }
 
-    await this.prisma.accountMember.delete({
-      where: { id: memberId },
+    const { count } = await this.prisma.accountMember.deleteMany({
+      where: { id: memberId, accountId, role: { not: 'owner' } },
     });
+    if (count === 0) {
+      throw new BadRequestException('Cannot remove the account owner');
+    }
+    await this.dropOwnershipOffer(accountId, member.userId);
 
     // If E2EE is enabled, delete the member's encryption key and flag for key rotation
     const account = await this.prisma.account.findUnique({
@@ -97,11 +109,23 @@ export class AccountMembersService {
       throw new BadRequestException('Account owner cannot leave. Transfer ownership or delete the account.');
     }
 
-    await this.prisma.accountMember.delete({
-      where: { id: membership.id },
+    const { count } = await this.prisma.accountMember.deleteMany({
+      where: { id: membership.id, role: { not: 'owner' } },
     });
+    if (count === 0) {
+      throw new BadRequestException('Account owner cannot leave. Transfer ownership or delete the account.');
+    }
+    await this.dropOwnershipOffer(accountId, userId);
 
     return { success: true };
+  }
+
+  /** An open offer does not survive its recipient leaving: rejoining must not revive it. */
+  private async dropOwnershipOffer(accountId: string, userId: string) {
+    await this.prisma.account.updateMany({
+      where: { id: accountId, pendingOwnerId: userId },
+      data: { pendingOwnerId: null, pendingOwnerRequestedAt: null },
+    });
   }
 
   async updatePaymentInfo(accountId: string, userId: string, dto: AccountMemberPaymentInfoDto) {
