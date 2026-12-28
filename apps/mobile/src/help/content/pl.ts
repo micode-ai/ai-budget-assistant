@@ -820,6 +820,12 @@ Wysyłaj zdjęcia jedno po drugim. Pierwsze zdjęcie jest odczytywane od razu. D
 
 Jeśli paragonu nie da się odczytać, wybierz **Wpisz ręcznie** w komunikacie o błędzie. Otworzy się formularz nowego wydatku z już załączonym zdjęciem lub PDF: stuknij je, aby powiększyć i odczytać kwotę oraz datę, a potem zapisz. Plik zostaje przy wydatku i pojawia się wśród zapisanych paragonów. Jeśli udostępniono kilka plików, po zapisaniu przechodzisz do następnego.
 
+### Brak zasięgu: odczytaj później
+
+Jeśli przy skanowaniu zdjęcia nie ma połączenia, aplikacja zaproponuje **Zapisz i odczytaj później**. Zdjęcie zostaje na urządzeniu, a nad listą transakcji pojawia się wiersz **Paragony w kolejce**. Gdy połączenie wróci, aplikacja da znać; dotknij paragonu, aby go odczytać i jak zwykle potwierdzić. Nic nie odczytuje się ani nie zapisuje samo, a limit AI jest zużywany dopiero w chwili odczytu. Jeśli na paragonie nie ma daty, używany jest dzień zrobienia zdjęcia.
+
+Oczekujące zdjęcie usuniesz krzyżykiem na miniaturze. Zdjęcia czekają na koncie, na którym je zrobiono, najwyżej 20 naraz, i są usuwane po wylogowaniu. Plików PDF nie można dodać do kolejki. W przeglądarce usunięcie danych witryny usuwa też te zdjęcia.
+
 ### Paragony już zeskanowane
 
 Aplikacja ostrzeże Cię, zanim paragon trafi do wydatków dwa razy:

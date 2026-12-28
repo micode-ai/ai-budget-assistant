@@ -2,6 +2,8 @@ import type { PaymentMethod } from '@budget/shared-types';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { router } from 'expo-router';
 import { showAlert } from '@/utils/alert';
+import { Platform, type AlertButton } from 'react-native';
+import { releaseQueued } from '@/features/receiptQueue/releaseQueued';
 import { getIntlLocale } from '@/i18n';
 import { defaultMergeWithBank, describeDuplicateMatch, mergeableSource } from '@/features/receipt/receiptDuplicate';
 import type { ReceiptDuplicateMatch } from '@budget/shared-types';
@@ -33,6 +35,12 @@ import { deleteSharedFile } from '@/services/shareIntake';
 import { offerAttachment, type ManualAttachment } from '@/features/receipt/manualAttachment';
 import { keepAttachment } from '@/features/receipt/keepAttachment';
 import type { InboundReceiptDetail } from '@budget/shared-types';
+import { useAuthStore } from '@/stores/authStore';
+import { useAccountStore } from '@/stores/accountStore';
+import { useReceiptQueueStore } from '@/stores/receiptQueueStore';
+import { useWaitingReceipts } from '@/features/receiptQueue/useWaitingReceipts';
+import { loadQueueUris } from '@/features/receiptQueue/queueFiles';
+import { MAX_QUEUED_RECEIPTS, queuedFor } from '@/features/receiptQueue/receiptQueue';
 import ReceiptFuelCard from '@/components/receipt/ReceiptFuelCard';
 import { useVehicles } from '@/features/vehicles/useVehicles';
 import { pickFuelVehicle } from '@/features/vehicles/receiptFuel';
@@ -88,6 +96,11 @@ interface ReceiptExpenseViewProps {
    */
   paused?: boolean;
   /**
+   * A receipt waiting in the offline queue: read it instead of offering capture.
+   * After a save, "Next" moves to the following one.
+   */
+  queuedId?: string;
+  /**
    * E-mail inbox (ABA-644): seed the confirm card from an item the server already
    * extracted instead of offering capture. The save path is the ordinary one
    * (`source: 'ocr'`, encryption through `addExpense`); `onSaved` receives the
@@ -119,7 +132,7 @@ interface ReceiptExpenseViewProps {
  * `_layout.tsx` alone will find a `title` that is never rendered and no badge
  * at all. The route keeps drawing its own, unchanged.
  */
-export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpense, shareMode, paused, inbound, initialFile }: ReceiptExpenseViewProps) {
+export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpense, shareMode, paused, inbound, initialFile, queuedId }: ReceiptExpenseViewProps) {
   useEffect(() => {
     trackAction('expense_receipt', 'started');
   }, []);
@@ -203,6 +216,11 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
                 router.replace(`/expense/${match.expenseId}`);
                 return;
               }
+              if (activeQueuedId && !onOpenExpense) {
+                // Nothing to come back to: this screen would show no photo and no buttons.
+                router.replace(`/expense/${match.expenseId}`);
+                return;
+              }
               openExpense(match.expenseId);
             },
           },
@@ -239,6 +257,8 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
     pickParts,
     removePart,
     scanParts,
+    scanStored,
+    unreachable,
     retakeParts,
     clearError,
   } = useReceiptScanner({ onDuplicate: confirmDuplicateScan });
@@ -254,6 +274,77 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
     onDirtyChange?.(showConfirm);
   }, [showConfirm, onDirtyChange]);
 
+  // ── Offline queue ───────────────────────────────────────────────────────
+  const [activeQueuedId, setActiveQueuedId] = useState(queuedId);
+  const waiting = useWaitingReceipts();
+  const queued = activeQueuedId ? waiting.find((i) => i.id === activeQueuedId) : undefined;
+  /** Saved in this visit; on web an item stays listed until the server has the expense. */
+  const savedQueuedRef = useRef(new Set<string>());
+  const nextQueued = waiting.find((i) => i.id !== activeQueuedId && !savedQueuedRef.current.has(i.id));
+  // The "receipts waiting" notice stays quiet while one is open, or it could open it twice.
+  useEffect(() => {
+    if (!activeQueuedId) return;
+    useReceiptQueueStore.getState().setReading(true);
+    return () => useReceiptQueueStore.getState().setReading(false);
+  }, [activeQueuedId]);
+
+  const queuedUrisRef = useRef<string[]>([]);
+  /** "Edit" could not copy a photo (never on web), so the queue still owns it. */
+  const keepQueuedRef = useRef(false);
+  const userId = useAuthStore((s) => s.user?.id);
+  const accountId = useAccountStore((s) => s.currentAccountId);
+
+  async function readQueued(id: string) {
+    // Only this user's receipts of this account: an id from before an account switch is not read.
+    const item = queuedFor(useReceiptQueueStore.getState().items, userId, accountId).find((i) => i.id === id);
+    let uris: string[] | null = null;
+    try {
+      uris = item ? await loadQueueUris(item.files) : null;
+    } catch (e) {
+      // A read error is not a missing photo: the item stays in the queue.
+      console.warn('[receiptQueue] photo not loaded:', e instanceof Error ? e.message : String(e));
+      showAlert(t('common.error'), t('receipt.saveFailed'), [{ text: 'OK', onPress: onDone }]);
+      return;
+    }
+    if (!uris) {
+      if (item) useReceiptQueueStore.getState().remove(item.id);
+      showAlert(t('common.error'), t('receiptQueue.missing'), [{ text: 'OK', onPress: onDone }]);
+      return;
+    }
+    queuedUrisRef.current = uris;
+    keepQueuedRef.current = false;
+    declinedRef.current = false;
+    setSaveImage(true);
+    const result = await scanStored(uris);
+    if (result === null && declinedRef.current) onDone();
+  }
+
+  const queuedScanRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!activeQueuedId || queuedScanRef.current === activeQueuedId) return;
+    queuedScanRef.current = activeQueuedId;
+    void readQueued(activeQueuedId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeQueuedId]);
+
+  /** Keeps the photos of a scan that could not reach the server. */
+  async function saveForLater(file: ManualAttachment, after: () => void, otherChoices: AlertButton[]) {
+    const result =
+      userId && accountId
+        ? await useReceiptQueueStore.getState().add({ userId, accountId, uris: file.uris })
+        : 'failed';
+    if (result !== 'saved') {
+      showAlert(
+        t('common.error'),
+        result === 'full' ? t('receiptQueue.full', { count: MAX_QUEUED_RECEIPTS }) : t('receiptQueue.saveFailed'),
+        // The error will not fire again, so the remaining ways out are offered here.
+        otherChoices,
+      );
+      return;
+    }
+    showAlert(t('receiptQueue.savedTitle'), t('receiptQueue.savedBody'), [{ text: 'OK', onPress: after }]);
+  }
+
   useEffect(() => {
     if (!error) return;
     // `failed` covers only this scan-error branch. A SAVE failure inside
@@ -266,6 +357,31 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
     const file = failedFile;
     // Share mode: the copy the manual form will own, taken while the original still exists.
     const keep = () => (file ? keepAttachment(file) : null);
+    if (activeQueuedId) {
+      // The photo stays in the queue, whatever went wrong.
+      showAlert(t('common.error'), unreachable ? t('receiptQueue.stillOffline') : error, [
+        { text: 'OK', onPress: onDone },
+      ]);
+      return;
+    }
+    const canQueue = unreachable && file?.kind === 'image';
+    if (!shareMode && canQueue && file) {
+      const otherChoices: AlertButton[] = [
+        { text: t('common.cancel'), style: 'cancel', onPress: partsMode ? clearError : reset },
+        {
+          text: t('shareIntake.enterManually'),
+          onPress: () => {
+            handleReset();
+            openManualForm(file);
+          },
+        },
+      ];
+      showAlert(t('receiptQueue.offlineTitle'), t('receiptQueue.offlineBody'), [
+        ...otherChoices,
+        { text: t('receiptQueue.saveForLater'), onPress: () => void saveForLater(file, handleReset, otherChoices) },
+      ]);
+      return;
+    }
     if (!shareMode) {
       // A failed read of a long receipt keeps its parts, so it can be read again.
       const ok = { text: 'OK', onPress: partsMode ? clearError : reset };
@@ -319,7 +435,7 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
       ]);
       return;
     }
-    showAlert(t('common.error'), error, [
+    const shareChoices: AlertButton[] = [
       { text: t('shareIntake.skip'), onPress: () => advanceQueue() },
       {
         text: t('shareIntake.enterManually'),
@@ -329,6 +445,17 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
           openManualForm(kept);
         },
       },
+    ];
+    showAlert(t('common.error'), error, [
+      ...(canQueue && file
+        ? [
+            {
+              text: t('receiptQueue.saveForLater'),
+              onPress: () => void saveForLater(file, () => advanceQueue(), shareChoices),
+            },
+          ]
+        : []),
+      ...shareChoices,
     ]);
     // Keyed on `error` alone: the handlers read the live queue from the store.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -536,15 +663,43 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
     // In share mode the only caller of onReset is "Edit" (there is no "Scan
     // another"): the file becomes the manual form's expense, so it leaves the
     // queue — otherwise the user returns to a stuck, already-handled head.
-    onReset: inbound ? onDone : shareMode ? () => advanceQueue() : handleReset,
+    onReset: activeQueuedId
+      ? () => {
+          if (!keepQueuedRef.current) useReceiptQueueStore.getState().remove(activeQueuedId);
+          handleReset();
+          onDone();
+        }
+      : inbound ? onDone : shareMode ? () => advanceQueue() : handleReset,
+    fallbackDate: queued ? new Date(queued.capturedAt) : undefined,
+    editAttachment: activeQueuedId
+      ? () => {
+          const kept = keepAttachment({ kind: 'image', uris: queuedUrisRef.current });
+          keepQueuedRef.current = Platform.OS === 'web' || kept.uris.some((uri) => uri.includes('/receipt-queue/'));
+          return keepQueuedRef.current ? { ...kept, queuedId: activeQueuedId } : kept;
+        }
+      : undefined,
     onDone,
     onEdit,
-    queue: inbound
+    queue: activeQueuedId
+      ? {
+          hasNext: !!nextQueued,
+          onNext: () => {
+            handleReset();
+            if (nextQueued) setActiveQueuedId(nextQueued.id);
+            else onDone();
+          },
+        }
+      : inbound
       ? { hasNext: false, onNext: onDone }
       : shareMode
         ? { hasNext: remaining(shareQueue).length > 1, onNext: () => advanceQueue() }
         : undefined,
-    onExpenseCreated: inbound ? (expense) => inbound.onSaved(expense.id) : undefined,
+    onExpenseCreated: activeQueuedId
+      ? (expense) => {
+          savedQueuedRef.current.add(activeQueuedId);
+          releaseQueued(activeQueuedId, expense.id);
+        }
+      : inbound ? (expense) => inbound.onSaved(expense.id) : undefined,
     onSaved: () => {
       if (!completedRef.current) {
         completedRef.current = true;
@@ -580,8 +735,8 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
           onGalleryPress={handleGalleryPress}
           onPdfPress={handlePdfPress}
           sessionCount={sessionCount}
-          hideCaptureButtons={shareMode || !!inbound}
-          onStartParts={shareMode || inbound ? undefined : () => setPartsMode(true)}
+          hideCaptureButtons={shareMode || !!inbound || !!activeQueuedId}
+          onStartParts={shareMode || inbound || activeQueuedId ? undefined : () => setPartsMode(true)}
           partsCapture={
             partsMode ? (
               <ReceiptPartsCapture
@@ -632,8 +787,22 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
             mergeWithBank={mergeWithBank}
             onToggleMergeWithBank={() => setMergeWithBank((v) => !v)}
             onEdit={handleEditExpense}
-            onConfirm={handleConfirmExpense}
-            onRetry={inbound ? onDone : shareMode ? retryShareHead : handleReset}
+            onConfirm={() => {
+              // Already saved or deleted elsewhere: confirming again would add a second expense.
+              if (activeQueuedId && !useReceiptQueueStore.getState().items.some((i) => i.id === activeQueuedId)) {
+                onDone();
+                return;
+              }
+              void handleConfirmExpense();
+            }}
+            onRetry={
+              activeQueuedId
+                ? () => {
+                    handleReset();
+                    void readQueued(activeQueuedId);
+                  }
+                : inbound ? onDone : shareMode ? retryShareHead : handleReset
+            }
             onRetakeParts={partsMode && partsTotalsMismatch(parts.length, scannedReceipt) ? handleRetakeParts : undefined}
           />
 

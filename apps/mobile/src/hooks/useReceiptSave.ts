@@ -26,6 +26,7 @@ import type { ReceiptItem, ScannedReceipt } from '@/features/receipt/useReceiptS
 import type { ReceiptCategorySplit } from '@budget/shared-utils';
 import type { Currency, ReceiptImagePart } from '@budget/shared-types';
 import type { ScanPart } from '@/features/receipt/receiptParts';
+import { offerAttachment, type ManualAttachment } from '@/features/receipt/manualAttachment';
 
 interface UseReceiptSaveParams {
   scannedReceipt: ScannedReceipt | null;
@@ -101,6 +102,13 @@ interface UseReceiptSaveParams {
    * by every other host.
    */
   onExpenseCreated?: (expense: { id: string }) => void;
+  /** The expense date when the receipt prints none; today without it. */
+  fallbackDate?: Date;
+  /**
+   * A receipt read from the offline queue: "Edit" carries its photos to the manual
+   * form. Read before `onReset`, which removes them from the queue.
+   */
+  editAttachment?: () => ManualAttachment | null;
 }
 
 /**
@@ -140,6 +148,8 @@ export function useReceiptSave({
   onEdit,
   queue,
   onExpenseCreated,
+  fallbackDate,
+  editAttachment,
 }: UseReceiptSaveParams) {
   const { t } = useTranslation();
   const { addExpense } = useExpenseStore();
@@ -166,7 +176,7 @@ export function useReceiptSave({
     try {
       // Parse date if available
       // Use "T12:00:00" to parse as local time and avoid timezone date shift
-      let expenseDate = new Date();
+      let expenseDate = fallbackDate ?? new Date();
       if (scannedReceipt.date) {
         const parsedDate = new Date(scannedReceipt.date + 'T12:00:00');
         if (!isNaN(parsedDate.getTime())) {
@@ -391,7 +401,16 @@ export function useReceiptSave({
         useCategoryStore.getState().getCategoryByName(name, 'expense')?.id,
     });
     // The scan is already paid for, so the form keeps it as a draft even if left untouched.
-    const params = { ...prefill, fromScan: '1' };
+    const attachment = editAttachment?.() ?? null;
+    const printed = scannedReceipt.date ? new Date(scannedReceipt.date + 'T12:00:00') : null;
+    const params = {
+      ...prefill,
+      fromScan: '1',
+      ...(fallbackDate
+        ? { date: (printed && !isNaN(printed.getTime()) ? printed : fallbackDate).toISOString() }
+        : {}),
+      ...(attachment ? { attachmentId: offerAttachment(attachment) } : {}),
+    };
 
     // Reset scan state so returning to this screen won't allow duplicate creation
     onReset();

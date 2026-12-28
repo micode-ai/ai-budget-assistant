@@ -50,7 +50,7 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
     registerAction(set, email, password, name, currencyCode, referralCode, language),
   googleLogin: (idToken, language) => googleLoginAction(set, idToken, language),
   biometricLogin: () => biometricLoginAction(set),
-  logout: () => logoutAction(set),
+  logout: (options) => logoutAction(set, { ...options, userId: get().user?.id }),
 
   forgotPassword: (email) => forgotPasswordAction(set, email),
   resetPassword: (email, code, newPassword) => resetPasswordAction(set, email, code, newPassword),
@@ -114,4 +114,4 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
 }));
 
 // Wire up logout handler for API client (avoids circular import: authStore → accountStore → api → authStore)
-api.setLogoutHandler(() => useAuthStore.getState().logout());
+api.setLogoutHandler(() => useAuthStore.getState().logout({ sessionExpired: true }));

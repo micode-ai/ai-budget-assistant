@@ -24,6 +24,8 @@ interface Props {
   onEdit: (prefill: ExpenseCreatePrefill) => void;
   /** A dropped file to scan as soon as the dialog opens. */
   initialFile?: { uri: string; name: string; mimeType: string; size: number };
+  /** A receipt waiting in the offline queue: read it instead of offering capture. */
+  queuedId?: string;
 }
 
 /**
@@ -74,7 +76,7 @@ interface Props {
  * `ScrollView` wrapped around it. Rendered directly as the panel's second flex
  * child.
  */
-export function ReceiptDialog({ onClose, onEdit, initialFile }: Props) {
+export function ReceiptDialog({ onClose, onEdit, initialFile, queuedId }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
@@ -157,6 +159,7 @@ export function ReceiptDialog({ onClose, onEdit, initialFile }: Props) {
 
           <ReceiptExpenseView
             initialFile={initialFile}
+            queuedId={queuedId}
             onDone={onClose}
             onEdit={onEdit}
             onDirtyChange={handleDirtyChange}

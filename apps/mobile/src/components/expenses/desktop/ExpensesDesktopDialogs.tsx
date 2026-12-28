@@ -53,6 +53,11 @@ interface Props {
   onCloseReceipt: () => void;
   onEditReceipt: (prefill: ExpenseCreatePrefill) => void;
 
+  /** The waiting receipt (offline queue) being read, or `null`. */
+  queuedReceiptId: string | null;
+  onCloseQueuedReceipt: () => void;
+  onEditQueuedReceipt: (prefill: ExpenseCreatePrefill) => void;
+
   /** The categorize review, opened from one of the two uncategorized banners
    *  above `SummaryStrip` — `null` renders nothing, `'expense'`/`'income'`
    *  says which one (mirrors `createKind`'s tri-state convention). */
@@ -138,6 +143,9 @@ export function ExpensesDesktopDialogs({
   droppedReceipt,
   onCloseReceipt,
   onEditReceipt,
+  queuedReceiptId,
+  onCloseQueuedReceipt,
+  onEditQueuedReceipt,
   showCategorize,
   onCloseCategorize,
   showBulkCategoryPicker,
@@ -190,6 +198,15 @@ export function ExpensesDesktopDialogs({
           initialFile={droppedReceipt}
           onClose={onCloseReceipt}
           onEdit={onEditReceipt}
+        />
+      )}
+
+      {queuedReceiptId && (
+        <ReceiptDialog
+          key={queuedReceiptId}
+          queuedId={queuedReceiptId}
+          onClose={onCloseQueuedReceipt}
+          onEdit={onEditQueuedReceipt}
         />
       )}
 

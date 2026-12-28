@@ -145,6 +145,12 @@ Senden Sie die Fotos nacheinander. Das erste Foto wird sofort gelesen. Solange s
 
 Kann ein Beleg nicht gelesen werden, wählen Sie in der Fehlermeldung **Manuell eingeben**. Das Formular für die neue Ausgabe öffnet sich mit Ihrem Foto oder PDF als Anhang: Tippen Sie darauf, um zu vergrößern und Betrag und Datum abzulesen, und speichern Sie. Die Datei wird mit der Ausgabe gespeichert und erscheint bei Ihren gespeicherten Belegen. Wenn Sie mehrere Dateien geteilt haben, geht es nach dem Speichern mit der nächsten weiter.
 
+### Kein Netz: später auslesen
+
+Besteht beim Scannen eines Fotos keine Verbindung, bietet die App **Speichern und später auslesen** an. Das Foto bleibt auf deinem Gerät, und über deinen Transaktionen erscheint die Zeile **Wartende Belege**. Sobald du wieder online bist, meldet sich die App; tippe auf einen Beleg, um ihn auszulesen und wie gewohnt zu bestätigen. Nichts wird von selbst ausgelesen oder gespeichert, und das KI-Limit wird erst dann belastet. Ohne Datum auf dem Beleg gilt der Tag der Aufnahme.
+
+Ein wartendes Foto löschst du mit dem Kreuz auf der Vorschau. Die Fotos warten im Konto, in dem sie aufgenommen wurden, höchstens 20 gleichzeitig, und werden beim Abmelden gelöscht. PDFs können nicht in die Warteschlange. Im Browser entfernt auch das Löschen der Websitedaten die Fotos.
+
 ### Bereits gescannte Belege
 
 Die App warnt dich, bevor ein Beleg doppelt in deinen Ausgaben landet:

@@ -76,6 +76,7 @@ import { AttachedReceiptPreview } from './AttachedReceiptPreview';
 import { peekAttachment, persistableAttachment } from '@/features/receipt/manualAttachment';
 import { encodeAttachment } from '@/features/receipt/encodeAttachment';
 import { releaseAttachment } from '@/features/receipt/keepAttachment';
+import { releaseQueued } from '@/features/receiptQueue/releaseQueued';
 
 function countryDisplayName(code: string): string {
   try {
@@ -144,6 +145,8 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
   const [attachment, setAttachment] = useState(() =>
     resumed ? (resumed.values.attachment ?? null) : peekAttachment(rawInitial?.attachmentId),
   );
+  // Kept apart from `attachment`: removing the photo from the form does not un-save the receipt.
+  const [queuedReceiptId] = useState(attachment?.queuedId);
   useEffect(() => {
     trackAction('expense_manual', 'started');
   }, []);
@@ -448,6 +451,7 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
       // The expense exists from here on: a later failure must not leave a draft that re-creates it.
       draft.release();
       if (attachment) releaseAttachment(attachment);
+      if (queuedReceiptId) releaseQueued(queuedReceiptId, newExpense.id);
       hapticsAfterSave(overBudgetBefore);
       // Context hints H3/H5: decided now from what the device holds; never awaited, never throws.
       queuePostSaveHints({ kind: 'expense', accountId: newExpense.accountId, id: newExpense.id, merchant: newExpense.merchant, categoryId: newExpense.categoryId }, hintsBefore);

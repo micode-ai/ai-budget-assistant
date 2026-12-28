@@ -145,6 +145,12 @@ Envía las fotos una tras otra. La primera foto se lee de inmediato. Mientras su
 
 Si un recibo no se puede leer, elige **Introducir a mano** en el mensaje de error. Se abre el formulario de nuevo gasto con tu foto o PDF ya adjunto: tócalo para ampliarlo y leer el importe y la fecha, y guarda. El archivo se guarda con el gasto y aparece entre tus recibos guardados. Si compartiste varios archivos, al guardar pasas al siguiente.
 
+### Sin cobertura: léelo más tarde
+
+Si no hay conexión al escanear una foto, la app ofrece **Guardar y leer más tarde**. La foto se queda en tu dispositivo y sobre las transacciones aparece la fila **Recibos en espera**. Cuando vuelva la conexión, la app te avisa; toca un recibo para leerlo y confirmarlo como siempre. Nada se lee ni se guarda por sí solo, y el límite de IA se consume en ese momento. Si el recibo no trae fecha, se usa el día en que lo fotografiaste.
+
+Puedes eliminar una foto en espera con la cruz de su miniatura. Las fotos esperan en la cuenta en la que se hicieron, hasta 20 a la vez, y se borran al cerrar sesión. Los PDF no se pueden poner en la cola. En el navegador, borrar los datos del sitio también las elimina.
+
 ### Recibos ya escaneados
 
 La app te avisa antes de que un recibo acabe dos veces en tus gastos:

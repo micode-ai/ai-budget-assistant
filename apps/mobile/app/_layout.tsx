@@ -32,6 +32,7 @@ import { useNotificationDeepLink } from '@/hooks/useNotificationDeepLink';
 import { useTripInviteDeepLink } from '@/hooks/useTripInviteDeepLink';
 import { useGroupLinkDeepLink } from '@/hooks/useGroupLinkDeepLink';
 import { useShareIntake } from '@/hooks/useShareIntake';
+import { useWaitingReceiptsNotice } from '@/hooks/useWaitingReceiptsNotice';
 import { useGenericDeepLink } from '@/hooks/useGenericDeepLink';
 import { useOAuthConsentResume } from '@/hooks/useOAuthConsentResume';
 import { useFirstRunOnboarding } from '@/hooks/useFirstRunOnboarding';
@@ -75,6 +76,7 @@ function RootNavigator() {
   useGroupLinkDeepLink(coldStartGateReady);
   useOAuthConsentResume(coldStartGateReady);
   useShareIntake(coldStartGateReady);
+  useWaitingReceiptsNotice(coldStartGateReady && isAuthenticated);
   useFirstRunOnboarding(coldStartGateReady);
   useGenericDeepLink(isInitializing, isAuthenticated);
   useTelemetryScreenViews(coldStartGateReady);

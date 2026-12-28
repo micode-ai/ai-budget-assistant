@@ -252,6 +252,7 @@ the section you came for — it states what must not break and why. A missing se
 - [move-expense-between-accounts](features/move-expense-between-accounts.md) — re-homing an expense, what crosses the account boundary and what does not
 - [expense-detail-editing](features/expense-detail-editing.md) — project links, currency relabel, extracting items from a receipt attached later
 - [expense-drafts](features/expense-drafts.md) — the unfinished add-expense form kept on the device and resumed from the list
+- [offline-receipt-queue](features/offline-receipt-queue.md) — a receipt photographed without signal, kept on the device and read on tap
 - [unusual-amount-confirm](features/unusual-amount-confirm.md) — entry-time "did you mean 12.50?" typo prompt
 - [wallet-balance-history](features/wallet-balance-history.md) — monthly per-currency net change as signed bars, the wallet-local currency toggle
 - [base-currency](features/base-currency.md) — changing `user.currencyCode` on the client, optimistically and through one action

@@ -34,7 +34,8 @@ export interface AuthState {
   loginTwoFactor: (challengeToken: string, code: string) => Promise<{ recoveryCodeUsed: boolean; recoveryCodesLeft: number }>;
   googleLogin: (idToken: string, language?: string) => Promise<void>;
   biometricLogin: () => Promise<void>;
-  logout: () => Promise<void>;
+  /** `sessionExpired`: forced by a dead session, not asked for by the user. */
+  logout: (options?: { sessionExpired?: boolean }) => Promise<void>;
   updateUser: (updates: Partial<ClientUser>) => void;
   setCurrency: (currencyCode: Currency) => void;
   setPaymentInfo: (paymentMethod: SettleMethod | null, paymentHandle: string | null) => void;

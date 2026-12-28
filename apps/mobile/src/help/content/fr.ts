@@ -820,6 +820,12 @@ Envoyez les photos l'une après l'autre. La première photo est lue tout de suit
 
 Si un reçu ne peut pas être lu, choisissez **Saisir manuellement** dans le message d’erreur. Le formulaire de nouvelle dépense s’ouvre avec votre photo ou PDF déjà joint : touchez-le pour agrandir et lire le montant et la date, puis enregistrez. Le fichier est conservé avec la dépense et apparaît parmi vos reçus enregistrés. Si vous avez partagé plusieurs fichiers, l’enregistrement vous fait passer au suivant.
 
+### Pas de réseau : lire plus tard
+
+S’il n’y a pas de connexion au moment de scanner une photo, l’application propose **Enregistrer et lire plus tard**. La photo reste sur votre appareil et une ligne **Reçus en attente** apparaît au-dessus des transactions. Au retour de la connexion, l’application vous prévient ; touchez un reçu pour le lire et le confirmer comme d’habitude. Rien n’est lu ni enregistré tout seul, et la limite IA n’est décomptée qu’à ce moment-là. Si le reçu n’indique pas de date, celle de la photo est utilisée.
+
+La croix sur la vignette supprime une photo en attente. Les photos attendent dans le compte où elles ont été prises, 20 au maximum, et sont supprimées à la déconnexion. Les PDF ne peuvent pas être mis en attente. Dans le navigateur, effacer les données du site les supprime aussi.
+
 ### Reçus déjà scannés
 
 L'application vous prévient avant qu'un reçu n'apparaisse deux fois dans vos dépenses :

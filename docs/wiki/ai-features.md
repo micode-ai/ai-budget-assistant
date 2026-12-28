@@ -54,6 +54,7 @@ narration calls use `resolveCheapModel()`. `gpt-transcribe` transcribes voice an
   write from inside the same conversation
 - [long-receipt](features/long-receipt.md) — `POST /ai/scan-receipt` with `images`: one call over
   2–4 overlapping photos of one receipt
+- [offline-receipt-queue](features/offline-receipt-queue.md) — a scan that cannot reach the server is queued on the device.
 - [receipt-category-split](features/receipt-category-split.md) — the OCR funnel's category splitting
 - [ai-statement-import](features/ai-statement-import.md) — inferring a bank statement's column
   mapping when no parser recognises it

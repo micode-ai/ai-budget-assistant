@@ -6,6 +6,8 @@ export interface ManualAttachment {
   kind: 'image' | 'pdf';
   /** Images: the parts of one receipt, top first. PDF: one entry. */
   uris: string[];
+  /** Web: the waiting receipt that still owns the photo; it goes once the expense holds it. */
+  queuedId?: string;
 }
 
 /**

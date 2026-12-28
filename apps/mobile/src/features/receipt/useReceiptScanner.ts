@@ -23,6 +23,7 @@ import {
   type ScanPart,
 } from './receiptParts';
 import type { ManualAttachment } from './manualAttachment';
+import { isUnreachableError } from '@/features/receiptQueue/receiptQueue';
 
 export interface ReceiptItem {
   description: string;
@@ -99,6 +100,8 @@ export interface ReceiptScannerState {
   scannedReceipt: ScannedReceipt | null;
   /** HTTP status of the last failed scan (403 = AI limit / tier), else null. */
   errorStatus: number | null;
+  /** The last scan failed because the server could not be reached. */
+  unreachable: boolean;
   /** The file of the scan that just failed, for the manual form; null otherwise. */
   failedFile: ManualAttachment | null;
   /**
@@ -117,6 +120,7 @@ const emptyState = (): ReceiptScannerState => ({
   isPdf: false,
   scannedReceipt: null,
   errorStatus: null,
+  unreachable: false,
   failedFile: null,
   parts: [],
   isPreparingPart: false,
@@ -278,6 +282,7 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
         isProcessing: true,
         error: null,
         errorStatus: null,
+        unreachable: false,
         imageUri: null,
         isPdf: true,
         scannedReceipt: null,
@@ -319,6 +324,7 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
       isProcessing: true,
       error: null,
       errorStatus: null,
+      unreachable: false,
       imageUri: null,
       isPdf: false,
       scannedReceipt: null,
@@ -355,6 +361,7 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
         isProcessing: false,
         error: error instanceof Error ? error.message : i18n.t('errors.processReceiptFailed'),
         errorStatus: (error as { status?: number }).status ?? null,
+        unreachable: isUnreachableError(error),
         failedFile: { kind: 'image', uris: [attachUri] },
       }));
       return null;
@@ -466,14 +473,14 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
    * card's preview and the save path treat it exactly like a single photo.
    * A failure keeps the parts, so the user can read them again.
    */
-  const scanParts = useCallback(async (userPrompt?: string): Promise<ScannedReceipt | null> => {
-    const parts = partsRef.current;
+  const readParts = useCallback(async (parts: ScanPart[], userPrompt?: string): Promise<ScannedReceipt | null> => {
     if (!canScan(parts)) return null;
     setState((s) => ({
       ...s,
       isProcessing: true,
       error: null,
       errorStatus: null,
+      unreachable: false,
       imageUri: parts[0].uri,
       isPdf: false,
       scannedReceipt: null,
@@ -496,12 +503,28 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
         isProcessing: false,
         error: scanErrorMessage(error),
         errorStatus: (error as { status?: number }).status ?? null,
+        unreachable: isUnreachableError(error),
         failedFile: { kind: 'image', uris: parts.map((p) => p.uri) },
       }));
       return null;
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const scanParts = useCallback(
+    (userPrompt?: string) => readParts(partsRef.current, userPrompt),
+    [readParts],
+  );
+
+  /** Reads photos kept from an earlier attempt: already downscaled, top part first. */
+  const scanStored = useCallback(
+    (uris: string[]) => {
+      const stored = uris.map((uri) => ({ uri }));
+      setState({ ...emptyState(), parts: stored });
+      return readParts(stored);
+    },
+    [readParts],
+  );
 
   /** "Retake parts": drop every part and the result, back to capturing. */
   const retakeParts = useCallback(() => {
@@ -510,7 +533,7 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
 
   /** Dismiss a failed read without losing the parts. */
   const clearError = useCallback(() => {
-    setState((s) => ({ ...s, error: null, errorStatus: null, failedFile: null }));
+    setState((s) => ({ ...s, error: null, errorStatus: null, unreachable: false, failedFile: null }));
   }, []);
 
   return {
@@ -527,6 +550,7 @@ export function useReceiptScanner(options: ReceiptScannerOptions = {}) {
     pickParts,
     removePart,
     scanParts,
+    scanStored,
     retakeParts,
     clearError,
   };

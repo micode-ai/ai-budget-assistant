@@ -145,6 +145,12 @@ Envie as fotografias uma a seguir à outra. A primeira fotografia é lida de ime
 
 Se um talão não puder ser lido, escolha **Introduzir manualmente** na mensagem de erro. O formulário de nova despesa abre com a sua fotografia ou PDF já anexado: toque para ampliar e ler o valor e a data e depois guarde. O ficheiro fica guardado com a despesa e aparece entre os talões guardados. Se partilhou vários ficheiros, ao guardar passa para o seguinte.
 
+### Sem rede: ler mais tarde
+
+Se não houver ligação ao digitalizar uma fotografia, a aplicação propõe **Guardar e ler mais tarde**. A fotografia fica no dispositivo e por cima das transações aparece a linha **Recibos em espera**. Quando voltar a ter ligação, a aplicação avisa; toque num recibo para o ler e confirmar como habitualmente. Nada é lido nem guardado sozinho, e o limite de IA só é gasto nesse momento. Se o talão não tiver data, usa-se o dia da fotografia.
+
+Pode eliminar uma fotografia em espera na cruz da miniatura. As fotografias esperam na conta em que foram tiradas, até 20 de cada vez, e são eliminadas ao terminar sessão. Os PDF não podem ficar em fila. No navegador, limpar os dados do site também as remove.
+
 ### Talões já digitalizados
 
 A aplicação avisa antes de um talão acabar duas vezes nas suas despesas:

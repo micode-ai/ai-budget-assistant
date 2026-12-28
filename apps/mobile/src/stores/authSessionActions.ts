@@ -43,6 +43,7 @@ import { vehiclesCache } from '@/features/vehicles/vehiclesCache';
 import { useScenarioStore } from './scenarioStore';
 import { useSavedViewStore } from './savedViewStore';
 import { useExpenseDraftStore } from './expenseDraftStore';
+import { useReceiptQueueStore } from './receiptQueueStore';
 import * as investmentRepo from '../db/investmentRepository';
 import { clearAllChildData } from '../db/childRepository';
 import { registerRestoreCredential, attemptRestoreSession } from '../features/auth/restoreCredential';
@@ -628,7 +629,7 @@ export async function biometricLoginAction(set: AuthStoreSet): Promise<void> {
   }
 }
 
-export async function logoutAction(set: AuthStoreSet): Promise<void> {
+export async function logoutAction(set: AuthStoreSet, options?: { sessionExpired?: boolean; userId?: string }): Promise<void> {
   if (isLoggingOut) return;
   isLoggingOut = true;
   // Set once the auth state actually says signed out. Until then a throw leaves the
@@ -737,6 +738,9 @@ export async function logoutAction(set: AuthStoreSet): Promise<void> {
     useSavedViewStore.getState().reset();
     // Half-typed amounts and notes must not wait for the next person on this device.
     useExpenseDraftStore.getState().clearAll();
+    // Waiting receipt photos may be the only copy: an expired session keeps them (they are
+    // shown only to their own user), a sign-out the user asked for deletes them.
+    if (!options?.sessionExpired && options?.userId) useReceiptQueueStore.getState().clearUser(options.userId);
     useBudgetStore.getState().reset();
     // Categories are account-scoped and this store had no reset until ABA-520:
     // the previous user's category names survived sign-out in memory.

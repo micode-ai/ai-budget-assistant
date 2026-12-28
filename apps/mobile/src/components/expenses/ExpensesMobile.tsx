@@ -23,8 +23,10 @@ import { ExpensesMobileBulkBar } from './mobile/ExpensesMobileBulkBar';
 import { ExpensesMobileBulkSheets } from './mobile/ExpensesMobileBulkSheets';
 import { createStyles } from './mobile/screenStyles';
 import { ResumeDraftRow } from './ResumeDraftRow';
+import { WaitingReceiptsRow } from '@/components/receiptQueue/WaitingReceiptsRow';
 import { useExpenseDraftStore } from '@/stores/expenseDraftStore';
 
+const openWaitingReceipt = (queued: string) => router.push({ pathname: '/expense/receipt', params: { queued } });
 const resumeExpenseDraft = () => router.push({ pathname: '/expense/new', params: { resumeDraft: '1' } });
 
 const ItemSeparator = () => {
@@ -84,6 +86,7 @@ export function ExpensesMobile() {
       />
 
       {activeTab === 'expenses' && <ResumeDraftRow onResume={resumeExpenseDraft} />}
+      {activeTab === 'expenses' && <WaitingReceiptsRow onOpen={openWaitingReceipt} />}
       {activeTab === 'expenses' && <InboundReceiptsBanner />}
       {activeTab === 'expenses' && <UncategorizedBanner onPress={() => router.push('/expense/categorize')} />}
       {activeTab === 'income' && (

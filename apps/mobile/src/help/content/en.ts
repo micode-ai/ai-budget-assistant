@@ -820,6 +820,12 @@ Send the photos one after another. The first photo is read at once. While its co
 
 If a receipt can't be read, choose **Enter manually** in the error message. The new-expense form opens with your photo or PDF already attached: tap it to zoom in and read off the amount and date, then save. The file is stored with the expense and appears among your saved receipts. When you shared several files, saving takes you on to the next one.
 
+### No Signal: Read It Later
+
+If there is no connection when you scan a photo, the app offers **Save and read later**. The photo stays on your device, and a **Receipts waiting** row appears above your transactions. When you are back online the app tells you; tap a receipt to read it and confirm it as usual. Nothing is read or saved on its own, and reading it counts towards your AI limit at that moment. If the receipt prints no date, the day you photographed it is used.
+
+You can delete a waiting photo with the cross on its thumbnail. Photos wait in the account you took them in, up to 20 at a time, and are deleted when you sign out. PDFs cannot be queued. In the browser, clearing site data also removes them.
+
 ### Already-Scanned Receipts
 
 The app warns you before a receipt ends up in your expenses twice:

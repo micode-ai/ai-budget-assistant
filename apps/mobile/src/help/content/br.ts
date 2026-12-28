@@ -820,6 +820,12 @@ Envie as fotos uma depois da outra. A primeira foto é lida na hora. Enquanto o 
 
 Se um recibo não puder ser lido, escolha **Inserir manualmente** na mensagem de erro. O formulário de nova despesa abre com a sua foto ou PDF já anexado: toque para ampliar e ler o valor e a data e depois salve. O arquivo fica guardado com a despesa e aparece entre os recibos salvos. Se você compartilhou vários arquivos, ao salvar você passa para o próximo.
 
+### Sem sinal: ler depois
+
+Se não houver conexão ao escanear uma foto, o app oferece **Salvar e ler depois**. A foto fica no seu aparelho e acima das transações aparece a linha **Recibos na fila**. Quando a conexão voltar, o app avisa; toque em um recibo para lê-lo e confirmar como de costume. Nada é lido nem salvo sozinho, e o limite de IA só é usado nesse momento. Se o recibo não tiver data, vale o dia da foto.
+
+Você pode excluir uma foto da fila pelo X na miniatura. As fotos esperam na conta em que foram tiradas, até 20 por vez, e são apagadas quando você sai da conta. PDFs não entram na fila. No navegador, limpar os dados do site também as remove.
+
 ### Recibos já escaneados
 
 O app avisa antes que um recibo entre duas vezes nas suas despesas:

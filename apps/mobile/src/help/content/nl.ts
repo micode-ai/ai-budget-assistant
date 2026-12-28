@@ -820,6 +820,12 @@ Stuur de foto's na elkaar. De eerste foto wordt direct gelezen. Zolang de bevest
 
 Kan een bon niet worden gelezen, kies dan **Handmatig invoeren** in de foutmelding. Het formulier voor een nieuwe uitgave opent met je foto of PDF al bijgevoegd: tik erop om in te zoomen en het bedrag en de datum af te lezen, en sla op. Het bestand wordt bij de uitgave bewaard en verschijnt bij je opgeslagen bonnen. Heb je meerdere bestanden gedeeld, dan ga je na het opslaan door naar het volgende.
 
+### Geen bereik: later lezen
+
+Is er geen verbinding als je een foto scant, dan biedt de app **Bewaren en later lezen** aan. De foto blijft op je apparaat en boven je transacties verschijnt de rij **Wachtende bonnen**. Zodra je weer online bent, laat de app het weten; tik op een bon om hem te laten lezen en zoals gewoonlijk te bevestigen. Niets wordt vanzelf gelezen of opgeslagen, en je AI-limiet wordt pas op dat moment aangesproken. Staat er geen datum op de bon, dan geldt de dag van de foto.
+
+Een wachtende foto verwijder je met het kruisje op de miniatuur. Foto’s wachten in de rekening waarin ze zijn gemaakt, maximaal 20 tegelijk, en worden verwijderd als je uitlogt. Pdf’s kunnen niet in de wachtrij. In de browser verdwijnen ze ook als je de sitegegevens wist.
+
 ### Al gescande bonnen
 
 De app waarschuwt je voordat een bon twee keer in je uitgaven belandt:

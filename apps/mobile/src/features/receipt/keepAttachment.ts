@@ -4,6 +4,7 @@ import { deleteSharedFile } from '@/services/shareIntake';
 import type { ManualAttachment } from './manualAttachment';
 
 const SHARED_DIR = '/shared-intake/';
+const QUEUE_DIR = '/receipt-queue/';
 const KEPT_DIR = 'manual-attachments';
 
 /**
@@ -16,7 +17,8 @@ export function keepAttachment(a: ManualAttachment): ManualAttachment {
   return {
     ...a,
     uris: a.uris.map((uri, i) => {
-      if (!uri.includes(SHARED_DIR)) return uri;
+      // A waiting receipt is deleted when it leaves the queue, so it is copied too.
+      if (!uri.includes(SHARED_DIR) && !uri.includes(QUEUE_DIR)) return uri;
       try {
         const dir = new Directory(Paths.cache, KEPT_DIR);
         if (!dir.exists) dir.create();

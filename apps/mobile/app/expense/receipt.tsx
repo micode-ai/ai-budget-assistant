@@ -31,7 +31,7 @@ export default function ReceiptExpenseScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const { source } = useLocalSearchParams<{ source?: string }>();
+  const { source, queued } = useLocalSearchParams<{ source?: string; queued?: string }>();
   const shareMode = source === 'share';
   const sharePosition = useShareIntakeStore((s) => position(s.queue));
 
@@ -98,7 +98,13 @@ export default function ReceiptExpenseScreen() {
         </View>
       )}
 
-      <ReceiptExpenseView onDone={() => router.back()} shareMode={shareMode} paused={shareMode && !isFocused} />
+      <ReceiptExpenseView
+        key={queued}
+        queuedId={queued}
+        onDone={() => router.back()}
+        shareMode={shareMode}
+        paused={shareMode && !isFocused}
+      />
     </SafeAreaView>
   );
 }

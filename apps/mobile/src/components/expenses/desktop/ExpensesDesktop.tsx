@@ -20,6 +20,7 @@ import { SummaryStrip } from './SummaryStrip';
 import { TransactionTable } from './TransactionTable';
 import { SavedViewsBar } from '../SavedViewsBar';
 import { ResumeDraftRow } from '../ResumeDraftRow';
+import { WaitingReceiptsRow } from '@/components/receiptQueue/WaitingReceiptsRow';
 import { ClearedBar } from '../ClearedBar';
 import { PaymentFilterBar } from '@/components/expenses/PaymentFilterBar';
 import { useExpenseStore } from '@/stores/expenseStore';
@@ -154,6 +155,7 @@ export function ExpensesDesktop() {
   const [showCategorize, setShowCategorize] = useState<'expense' | 'income' | null>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const fileDrop = useTransactionsFileDrop(canEdit);
+  const [queuedReceiptId, setQueuedReceiptId] = useState<string | null>(null);
 
   const {
     rows,
@@ -266,7 +268,7 @@ export function ExpensesDesktop() {
   // background row silently move or get toggled underneath it.
   // `showCategorize` too: typing a new category name while focus had left the
   // field (`n`) opened "New Expense" underneath the review and closed it.
-  const keyboardNavEnabled = !selectedRow && !createKind && !menuState && !showCategorize && !moveExpenseId && !fileDrop.receipt && !fileDrop.reading;
+  const keyboardNavEnabled = !selectedRow && !createKind && !menuState && !showCategorize && !moveExpenseId && !fileDrop.receipt && !fileDrop.reading && !queuedReceiptId;
 
   // `/` focuses this screen's search box. `Ctrl`/`Cmd`+`K` used to as well;
   // it is now the shell's command palette on every desktop screen
@@ -381,6 +383,7 @@ export function ExpensesDesktop() {
         <View style={styles.mainColumn}>
           {savedViewsHintNode && <View style={styles.savedViewsHint}>{savedViewsHintNode}</View>}
           <ResumeDraftRow onResume={resumeDraft} />
+          <WaitingReceiptsRow onOpen={setQueuedReceiptId} />
           <InboundReceiptsBanner desktop />
           <UncategorizedBanner onPress={() => setShowCategorize('expense')} />
           <UncategorizedBanner entityType="income" onPress={() => setShowCategorize('income')} />
@@ -518,6 +521,12 @@ export function ExpensesDesktop() {
         onCloseReceipt={fileDrop.closeReceipt}
         onEditReceipt={(prefill) => {
           fileDrop.closeReceipt();
+          openPrefilled(prefill);
+        }}
+        queuedReceiptId={queuedReceiptId}
+        onCloseQueuedReceipt={() => setQueuedReceiptId(null)}
+        onEditQueuedReceipt={(prefill) => {
+          setQueuedReceiptId(null);
           openPrefilled(prefill);
         }}
         showCategorize={showCategorize}
