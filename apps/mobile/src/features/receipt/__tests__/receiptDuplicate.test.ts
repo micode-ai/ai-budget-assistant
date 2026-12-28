@@ -70,6 +70,12 @@ describe('mergeableSource (ABA-743)', () => {
     expect(mergeableSource({ ...likely, source: 'import' })).toBe('import');
   });
 
+  it('offers a scan without line items, unticked by default (ABA-1073)', () => {
+    const bare = { ...likely, source: 'ocr' as const, withoutItems: true };
+    expect(mergeableSource(bare)).toBe('scan');
+    expect(defaultMergeWithBank(bare)).toBe(false);
+  });
+
   it('never offers an exact re-upload, a receipt or an API row', () => {
     expect(mergeableSource({ ...match, source: 'manual' })).toBeNull();
     expect(mergeableSource({ ...likely, source: 'ocr' })).toBeNull();

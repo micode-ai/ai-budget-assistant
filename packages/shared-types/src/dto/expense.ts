@@ -173,6 +173,9 @@ export interface ReceiptDuplicateMatch {
   /** True when the pair matched on amount, currency and date alone (no payee
    *  match) — the app then leaves the merge box unticked. */
   amountOnly?: boolean;
+  /** The saved row is itself a scan, but one that read no line items (an order
+   *  or payment screenshot) — the itemised receipt may be merged into it. */
+  withoutItems?: boolean;
 }
 
 export interface ReceiptDuplicateCheckResponse {

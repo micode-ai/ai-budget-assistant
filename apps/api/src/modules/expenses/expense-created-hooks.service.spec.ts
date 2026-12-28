@@ -373,8 +373,16 @@ describe('onExpenseCreated — merge a receipt into the bank copy', () => {
     });
     await flush();
     const where = prisma.expense.findFirst.mock.calls[0][0].where;
-    expect(where).toMatchObject({ accountId: 'acc-1', isDeleted: false, source: { in: ['notification', 'import', 'manual', 'voice', 'telegram', 'whatsapp', 'slack'] } });
-    expect(where.OR).toEqual([{ id: 'bank-cli' }, { clientId: 'bank-cli' }]);
+    expect(where).toMatchObject({ accountId: 'acc-1', isDeleted: false, id: { not: 'rcpt' } });
+    expect(where.AND).toEqual([
+      { OR: [{ id: 'bank-cli' }, { clientId: 'bank-cli' }] },
+      {
+        OR: [
+          { source: { in: ['notification', 'import', 'manual', 'voice', 'telegram', 'whatsapp', 'slack'] } },
+          { source: 'ocr', items: { none: { isDeleted: false } } },
+        ],
+      },
+    ]);
     expect(crossAccount.mergeExpenses).toHaveBeenCalledWith('acc-1', 'u-1', { keepId: 'rcpt', mergeId: 'bank-srv' });
     expect(crossAccount.mergeExpenses.mock.invocationCallOrder[0]).toBeLessThan(
       anomalyService.checkExpense.mock.invocationCallOrder[0],

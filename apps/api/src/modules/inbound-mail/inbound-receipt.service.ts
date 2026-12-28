@@ -323,6 +323,7 @@ export class InboundReceiptService {
       amount: Number(extraction.amount ?? 0),
       currencyCode: String(extraction.currencyCode ?? ''),
       date: (extraction.date as string | null) ?? null,
+      receiptItems: Array.isArray(extraction.receiptItems) ? extraction.receiptItems : null,
     });
   }
 

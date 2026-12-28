@@ -83,7 +83,8 @@ export class ExpenseCreatedHooksService {
    *
    * SAFETY: only an `ocr` row may ask, and only a bank-captured or
    * user-entered row (`RECEIPT_MERGEABLE_SOURCES`) in the same account can be
-   * folded — never another receipt, an API, group or recurring row.
+   * folded, or a scan with no line items (ABA-1073) — never another itemised
+   * receipt, an API, group or recurring row.
    */
   private async mergeBankCopy(accountId: string, userId: string, receiptId: string, bankId: string): Promise<void> {
     if (!this.crossAccount) return;
@@ -92,8 +93,15 @@ export class ExpenseCreatedHooksService {
         accountId,
         isDeleted: false,
         id: { not: receiptId },
-        source: { in: [...RECEIPT_MERGEABLE_SOURCES] },
-        OR: [{ id: bankId }, { clientId: bankId }],
+        AND: [
+          { OR: [{ id: bankId }, { clientId: bankId }] },
+          {
+            OR: [
+              { source: { in: [...RECEIPT_MERGEABLE_SOURCES] } },
+              { source: 'ocr', items: { none: { isDeleted: false } } },
+            ],
+          },
+        ],
       },
       select: { id: true },
     });

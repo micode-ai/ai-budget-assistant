@@ -71,6 +71,39 @@ describe('pickLikelyDuplicate', () => {
       ]),
     ).toBeNull();
   });
+
+  describe('a saved scan without line items (ABA-1073)', () => {
+    const items = [{ description: 'Vitamins' }];
+    const bare = (over = {}) => row({ merchant: 'Marketplace', source: 'ocr', items: [], ...over }) as any;
+
+    it('is offered to an itemised receipt from another shop, on amount alone', () => {
+      const m = pickLikelyDuplicate({ merchant: 'Seller', receiptItems: items }, [bare()]);
+      expect(m).toMatchObject({ expenseId: 'srv-1', withoutItems: true, amountOnly: true });
+      expect(receiptMergeCandidate(m)).toMatchObject({ id: 'srv-1' });
+    });
+
+    it('matches on the payee without the amount-only caution', () => {
+      const m = pickLikelyDuplicate({ merchant: 'Marketplace 12', receiptItems: items }, [bare()]);
+      expect(m?.withoutItems).toBe(true);
+      expect(m?.amountOnly).toBeUndefined();
+    });
+
+    it('is not offered when it has items, they are unknown, the new receipt has none, or two fit', () => {
+      const receipt = { merchant: 'Seller', receiptItems: items };
+      expect(pickLikelyDuplicate(receipt, [bare({ items: [{ id: 'i' }] })])).toBeNull();
+      expect(pickLikelyDuplicate(receipt, [bare({ items: undefined })])).toBeNull();
+      expect(pickLikelyDuplicate({ merchant: 'Seller', receiptItems: [] }, [bare()])).toBeNull();
+      expect(pickLikelyDuplicate(receipt, [bare({ id: 'a' }), bare({ id: 'b' })])).toBeNull();
+    });
+
+    it('gives way to a single bank row', () => {
+      const m = pickLikelyDuplicate({ merchant: 'Seller', receiptItems: items }, [
+        bare({ id: 'a' }),
+        row({ id: 'b', merchant: 'ORLEN', source: 'import' }) as any,
+      ]);
+      expect(m).toMatchObject({ expenseId: 'b', amountOnly: true });
+    });
+  });
 });
 
 describe('ReceiptDuplicateService', () => {

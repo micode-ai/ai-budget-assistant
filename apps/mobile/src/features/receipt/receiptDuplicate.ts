@@ -31,14 +31,17 @@ const USER_ENTERED_SOURCES = new Set(['manual', 'voice', 'telegram', 'whatsapp',
 /**
  * A row the scan screen may fold into this receipt: the bank's copy, or the
  * same purchase the user entered earlier — typed, spoken or sent to a bot
- * (ABA-743). The server refuses to fold anything else.
+ * (ABA-743), or a scan that read no line items, such as an order screenshot
+ * (ABA-1073). The server refuses to fold anything else.
  */
 export function mergeableSource(
   match: ReceiptDuplicateMatch | null | undefined,
-): 'notification' | 'import' | 'userEntered' | null {
+): 'notification' | 'import' | 'userEntered' | 'scan' | null {
   const bank = bankCopySource(match);
   if (bank) return bank;
-  return match?.kind === 'likely' && USER_ENTERED_SOURCES.has(match.source ?? '') ? 'userEntered' : null;
+  if (match?.kind !== 'likely') return null;
+  if (USER_ENTERED_SOURCES.has(match.source ?? '')) return 'userEntered';
+  return match.withoutItems ? 'scan' : null;
 }
 
 /**

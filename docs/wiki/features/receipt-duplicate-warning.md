@@ -43,8 +43,14 @@ purchase. Folding it keeps the receipt; notes gap-fill, tags union and the proje
 `mergeCandidate`, and **Add expense** asks first — **Merge** / **Keep both** / **Cancel**
 (`receipt_merge`, `receipt_keep`) — then creates with or without `mergeWithExpenseId`. A question
 rather than an extra button on the scan reply because WhatsApp caps a message at three buttons and the
-scan reply already uses all three. An `exact` match or another `ocr` row is never offered: the server
-cannot fold a receipt into a receipt.
+scan reply already uses all three. An `exact` match or another itemised `ocr` row is never offered: the
+server cannot fold a receipt into a receipt.
+
+**A saved scan without line items is merged like a bank row (ABA-1073).** An order or payment
+screenshot is saved with source `ocr` and no items, and usually names the marketplace while the
+itemised receipt names the seller. An itemised receipt therefore matches such a row on a loose payee,
+else a single one on amount alone (after bank rows), flagged `withoutItems`. The box starts unticked;
+an older app that ignores the flag shows the plain warning.
 
 **A bank copy can be merged from the scan screen (ABA-630).** The match carries `source`; when it is a
 bank copy the banner names the origin and shows a "Merge into one expense" box — ticked by default,
@@ -65,14 +71,18 @@ exact re-upload.
   without one never clears a stored fingerprint.
 - A warning, never a block: a match can be a genuine second purchase, or the bank-notification copy
   of this very receipt. The merge happens only on the user's tick.
-- `mergeWithExpenseId` folds only a bank or user-entered row (`RECEIPT_MERGEABLE_SOURCES`)
+- `mergeWithExpenseId` folds only a bank or user-entered row (`RECEIPT_MERGEABLE_SOURCES`) or an
+  `ocr` row with no live items — an itemised receipt is never folded, or its lines would be lost —
   in the same account, and only from an `ocr` create — the server re-checks both, so a client cannot
   use it to fold another receipt, an API, group or recurring row.
-- The amount-only fallback applies to bank rows ONLY; a manual row is never paired with a receipt on
+- The amount-only fallback applies to bank rows and item-less scans ONLY, and the latter only when the
+  new receipt has items; a manual row is never paired with a receipt on
   amount alone, and two manual rows never at all.
 - The merge box starts ticked only for a bank copy matched on the payee; never for a manual row.
 
 ## Known gaps
+- The reverse order is not matched: a screenshot scanned after the itemised receipt, under another
+  shop name, is saved without a warning.
 - Expenses saved before ABA-603 have no fingerprint; only stage 2 catches them.
 - The fingerprint rides only the first create push, like the receipt image; an offline retry through
   `syncPendingExpenses` does not carry it.
@@ -86,4 +96,4 @@ exact re-upload.
 ABA-603 (the feature; bot scan flows unified into one `runScan` per bot) · [ABA-630](https://github.com/micode-ai/ai-budget-assistant/issues/660) (bank-copy
 matching and the merge checkbox) · [ABA-743](https://github.com/micode-ai/ai-budget-assistant/issues/781) (hand-entered rows:
 loose match and an unticked merge box) · [ABA-745](https://github.com/micode-ai/ai-budget-assistant/issues/783) (the bots ask
-to merge).
+to merge) · [ABA-1073](https://github.com/micode-ai/ai-budget-assistant/issues/1116) (scans without items).

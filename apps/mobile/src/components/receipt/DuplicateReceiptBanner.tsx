@@ -80,7 +80,7 @@ export default function DuplicateReceiptBanner({
           <View style={styles.body}>
             <Text style={styles.mergeLabel}>{t('receipt.duplicateMergeLabel')}</Text>
             <Text style={styles.detail}>
-              {t(mergeSource === 'userEntered' ? 'receipt.duplicateMergeManualHint' : 'receipt.duplicateMergeHint')}
+              {t(mergeSource === 'userEntered' || mergeSource === 'scan' ? 'receipt.duplicateMergeManualHint' : 'receipt.duplicateMergeHint')}
             </Text>
             {match.amountOnly && (
               <Text style={styles.caution}>{t('receipt.duplicateAmountOnly')}</Text>

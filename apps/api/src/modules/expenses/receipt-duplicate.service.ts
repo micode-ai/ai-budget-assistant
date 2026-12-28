@@ -35,6 +35,18 @@ interface CandidateRow {
   currencyCode: string;
   date: Date;
   source?: string | null;
+  /** At most one live line item — only its presence matters. */
+  items?: Array<{ id: string }>;
+}
+
+/**
+ * A saved scan that read no line items: a screenshot of an order or a payment
+ * confirmation, not a till receipt. It says no more than a bank row does, so
+ * the itemised receipt of the same purchase may replace it (ABA-1073). A row
+ * whose items were not loaded is NOT treated as one.
+ */
+function isScanWithoutItems(row: CandidateRow): boolean {
+  return row.source === 'ocr' && Array.isArray(row.items) && row.items.length === 0;
 }
 
 const BANK_SOURCES = new Set(['notification', 'import']);
@@ -51,12 +63,13 @@ const MERGEABLE = new Set<string>(RECEIPT_MERGEABLE_SOURCES);
  * What a bot offers to merge a scanned receipt into (ABA-744): the stage-2
  * `likely` match when it is a bank or user-entered row. An `exact` match is the
  * same file already saved, and another `ocr` row is the same receipt scanned
- * twice — neither can be folded, so neither is offered.
+ * twice — neither can be folded, so neither is offered. The exception is a saved
+ * scan with no line items (`withoutItems`, ABA-1073).
  */
 export function receiptMergeCandidate(
   match: ReceiptDuplicateMatch | null | undefined,
 ): { id: string; what: string } | undefined {
-  if (!match || match.kind !== 'likely' || !MERGEABLE.has(match.source ?? '')) return undefined;
+  if (!match || match.kind !== 'likely' || !(MERGEABLE.has(match.source ?? '') || match.withoutItems)) return undefined;
   return { id: match.expenseId, what: describeDuplicate(match) };
 }
 
@@ -72,6 +85,7 @@ function toMatch(kind: ReceiptDuplicateMatch['kind'], row: CandidateRow, amountO
     date: row.date.toISOString(),
     source: (row.source ?? null) as ReceiptDuplicateMatch['source'],
     ...(amountOnly && { amountOnly: true }),
+    ...(kind === 'likely' && isScanWithoutItems(row) && { withoutItems: true }),
   };
 }
 
@@ -88,9 +102,14 @@ function toMatch(kind: ReceiptDuplicateMatch['kind'], row: CandidateRow, amountO
  * uses after the save. It is a suggestion the user confirms, never a merge.
  * A user-entered row (app form, voice, bot text) is matched loosely too, but never on amount
  * alone (ABA-743).
+ *
+ * An itemised receipt is also paired with a saved scan that has no items: loose
+ * payee, else a single such row on amount alone. A marketplace order is the
+ * typical case — the confirmation names the marketplace, the receipt the seller
+ * (ABA-1073). Without items on the new receipt neither side is the richer one.
  */
 export function pickLikelyDuplicate(
-  receipt: { merchant?: string | null; description?: string | null },
+  receipt: { merchant?: string | null; description?: string | null; receiptItems?: readonly unknown[] | null },
   candidates: CandidateRow[],
 ): ReceiptDuplicateMatch | null {
   const label = expensePayee(receipt);
@@ -99,10 +118,15 @@ export function pickLikelyDuplicate(
   const bank = candidates.filter((c) => BANK_SOURCES.has(c.source ?? ''));
   // A hand-entered row names the shop the short way (`Netto` vs the receipt's
   // `Netto nr 541`): loose payee, like a bank copy — but never amount alone (ABA-743).
-  const loosePool = candidates.filter((c) => BANK_SOURCES.has(c.source ?? '') || isUserEnteredSource(c.source));
+  const bareScans = receipt.receiptItems?.length ? candidates.filter(isScanWithoutItems) : [];
+  const loosePool = [
+    ...candidates.filter((c) => BANK_SOURCES.has(c.source ?? '') || isUserEnteredSource(c.source)),
+    ...bareScans,
+  ];
   const loose = label ? loosePool.find((c) => payeesLooselyMatch(label, expensePayee(c))) : undefined;
   if (loose) return toMatch('likely', loose);
-  return bank.length === 1 ? toMatch('likely', bank[0], true) : null;
+  const byAmount = bank.length ? bank : bareScans;
+  return byAmount.length === 1 ? toMatch('likely', byAmount[0], true) : null;
 }
 
 const SELECT = {
@@ -114,6 +138,7 @@ const SELECT = {
   currencyCode: true,
   date: true,
   source: true,
+  items: { where: { isDeleted: false }, select: { id: true }, take: 1 },
 } as const;
 
 /**
@@ -152,6 +177,7 @@ export class ReceiptDuplicateService {
       amount: number;
       currencyCode: string;
       date: string | null | undefined;
+      receiptItems?: readonly unknown[] | null;
     },
   ): Promise<ReceiptDuplicateMatch | null> {
     if (!receipt.date || !(receipt.amount > 0) || !receipt.currencyCode) return null;
