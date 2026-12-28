@@ -7,7 +7,7 @@ Do not offer money, a commission or free Pro access (owner decision, 2026-12-29)
 
 | Site | Contact (published on the site) | What we know | Sent | Reply |
 |---|---|---|---|---|
-| finanzwissen.de | info@finanzwissen.de | Tests 10 apps itself, updated 2026-10-22; only one is described as reading receipts automatically; no guest posts, no submission form | 2026-12-29 | |
+| finanzwissen.de | redaktion@finanzwissen.de (info@ is published too, but rejects mail: 550 5.4.1) | Tests 10 apps itself, updated 2026-10-22; only one is described as reading receipts automatically; no guest posts, no submission form | 2026-12-29 | |
 | financer.de | team@financer.com, form at /kontakt/ | Comparison page, does not mention receipt scanning; may earn referral fees | 2026-12-29 | |
 | finanz-junkie.de | address in /impressum/ | Blog test, updated 2026-06-06, does not mention receipt scanning | 2026-12-29 | |
 
