@@ -1010,6 +1010,12 @@ Nas despesas, o menu de toque longo também inclui **Selecionar vários**. Toque
 
 Use o botão flutuante **+** (canto inferior direito) para adicionar uma nova transação.
 
+### Filtros
+
+No celular, o botão **Filtros**, à esquerda dos períodos, abre os demais filtros: categoria, estabelecimento, forma de pagamento, **Só não conferidas** e **Só recorrentes**. Os filtros ativos aparecem como chips acima da lista; toque em um chip para removê-lo.
+
+**Encontrar as maiores compras.** No celular, abra **Filtros → Ordenação** e escolha **Maiores primeiro** ou **Menores primeiro**; no computador, clique no cabeçalho da coluna **Valor**. Todo o período que você está vendo é reordenado e cada linha mantém sua data. Valores em moedas diferentes são comparados pelo valor na sua moeda principal.
+
 ### Visões salvas
 
 Com filtros ou busca ativos, toque em **+ Salvar visão**, dê um nome e ela aparece como chip acima da lista. Toque no chip para reaplicar; segure para renomear ou excluir. Os períodos são salvos de forma relativa (“este mês”). O plano gratuito guarda 5 visões, o Pro sem limite. As visões ficam neste dispositivo.
@@ -1093,6 +1099,8 @@ Vincule despesas a projetos para acompanhá-las em conjunto:
 - Toque em **+** para criar um novo projeto
 - Veja os totais gastos por projeto na seção Projetos
 - Troque ou remova o projeto depois — abra a despesa, toque em **Editar** e escolha outro projeto ou toque em **Limpar**
+- Adicione várias despesas antigas de uma vez: selecione-as na lista de transações e escolha **Definir projeto**, ou abra o projeto e toque em **Adicionar despesas** para escolher entre as despesas sem projeto
+- Antes de salvar, você vê quanto está sendo adicionado e quantas despesas saem de outro projeto. No mesmo lugar está **Remover do projeto**. Requer conexão com a internet
 
 ### Estabelecimento
 
@@ -1127,6 +1135,8 @@ Quando pagar, toque no lembrete ou em **Registrar** ao lado da conta: o formulá
 > **Dica:** Você não precisa decidir isso quando registra a despesa pela primeira vez. Abra qualquer despesa que ainda não faça parte de uma série, toque em **Editar**, ative **Repetir**, escolha o período e salve — é a mesma chave do formulário de criação.
 
 Uma despesa que já faz parte de uma série mostra, na tela de detalhes, o banner **Faz parte de uma série recorrente** em vez da chave, com o período (por exemplo, “Repete mensalmente”). Toque em **Parar recorrência** para encerrar a série — os pagamentos já registrados continuam, só os lembretes param.
+
+**Uma série com fim.** Para um contrato de 12 meses ou mensalidades que acabam em junho, defina **Termina** abaixo do período: **Nunca**, **Em uma data** ou **Após N** pagamentos. Depois disso não há lembretes nem valores nas previsões. O banner de uma série existente mostra quantos pagamentos faltam e até quando; toque em **Alterar** para mudar o fim (precisa de conexão). Quando a série termina, você recebe uma notificação com o total registrado nela. Está pagando uma compra parcelada? Use um plano de parcelas.
 
 As despesas recorrentes têm um ícone de repetição na lista de transações. Para ver só elas, ative **Só recorrentes** acima da lista (no computador, também no painel de filtros).
 
@@ -1402,6 +1412,12 @@ Envie as fotos uma depois da outra. A primeira foto é lida na hora. Enquanto o 
 
 Se um recibo não puder ser lido, escolha **Inserir manualmente** na mensagem de erro. O formulário de nova despesa abre com a sua foto ou PDF já anexado: toque para ampliar e ler o valor e a data e depois salve. O arquivo fica guardado com a despesa e aparece entre os recibos salvos. Se você compartilhou vários arquivos, ao salvar você passa para o próximo.
 
+### Sem sinal: ler depois
+
+Se não houver conexão ao escanear uma foto, o app oferece **Salvar e ler depois**. A foto fica no seu aparelho e acima das transações aparece a linha **Recibos na fila**. Quando a conexão voltar, o app avisa; toque em um recibo para lê-lo e confirmar como de costume. Nada é lido nem salvo sozinho, e o limite de IA só é usado nesse momento. Se o recibo não tiver data, vale o dia da foto.
+
+Você pode excluir uma foto da fila pelo X na miniatura. As fotos esperam na conta em que foram tiradas, até 20 por vez, e são apagadas quando você sai da conta. PDFs não entram na fila. No navegador, limpar os dados do site também as remove.
+
 ### Recibos já escaneados
 
 O app avisa antes que um recibo entre duas vezes nas suas despesas:
@@ -1409,7 +1425,8 @@ O app avisa antes que um recibo entre duas vezes nas suas despesas:
 - **O mesmo arquivo de novo** — se você escolher uma foto ou um PDF que já foi escaneado e salvo, o app pergunta *antes* de lê-lo, então nenhuma solicitação de IA é gasta. Escolha **Abrir** para ver a despesa salva, **Escanear mesmo assim** para lê-lo de novo, ou **Cancelar**.
 - **O mesmo recibo, foto nova** — depois da leitura, se já existir uma despesa com a mesma loja, o mesmo valor e a mesma data (±1 dia), a tela de confirmação mostra um aviso amarelo com um botão **Abrir**. Você ainda pode salvar: pode ser de fato uma segunda compra.
 - **Já registrado pelo banco** — se a despesa correspondente veio de uma notificação do banco ou de uma importação de extrato bancário, o aviso informa isso e oferece **Juntar em uma só despesa**. Com a opção marcada, ao salvar o recibo é mantido (itens, foto e categoria) e substitui o lançamento do banco, para que a compra seja contada uma só vez. A caixa começa desmarcada quando só o valor e a data coincidem — confira antes de juntar.
-- **Já adicionado manualmente** — se você mesmo registrou esta compra antes — digitada, por voz ou em uma mensagem ao bot (por exemplo, “Netto”, enquanto o recibo imprime “Netto nr 541”) — o aviso informa isso e oferece a mesma opção **Juntar em uma só despesa**. Esta caixa começa desmarcada, porque uma despesa digitada manualmente pode ser uma compra diferente — marque-a se for a mesma. O recibo substitui seu lançamento; suas notas, tags e projeto são transferidos. Se você deixar como está, o par também aparece mais tarde nos alertas, com um botão para juntar.
+- **Já adicionado manualmente** — se você mesmo registrou esta compra antes — digitada, por voz ou em uma mensagem ao bot (por exemplo, “Netto”, enquanto o recibo imprime “Netto nr 541”) — o aviso informa isso e oferece a mesma opção **Juntar em uma só despesa**. Esta caixa começa desmarcada, porque uma despesa digitada manualmente pode ser uma compra diferente — marque-a se for a mesma. O recibo substitui seu lançamento; suas notas, tags e projeto são transferidos. Se você deixar como está, o par também aparece mais tarde nos alertas, com um botão para juntar. Se os nomes das lojas forem diferentes, a correspondência é feita só pelo valor e pela data, mas apenas quando o valor não é redondo — por exemplo, você anotou o marketplace e o recibo traz o vendedor.
+- **Já salvo de uma captura de tela** — se antes você escaneou a captura de um pedido ou pagamento sem lista de produtos e agora adiciona o recibo detalhado com o mesmo valor e data, aparece a mesma opção **Juntar em uma só despesa**, mesmo que o nome da loja seja diferente (o marketplace em um, o vendedor no outro). A caixa começa desmarcada: confira se é a mesma compra.
 
 Os bots do Telegram, WhatsApp e Slack dão os mesmos avisos, com um botão **Escanear mesmo assim**. Quando a correspondência é um lançamento seu ou a cópia do banco, ao tocar em **Adicionar despesa** o bot pergunta se você quer juntar: **Juntar** mantém o recibo e incorpora o outro lançamento a ele, **Manter os dois** salva o recibo separadamente.
 
@@ -1658,6 +1675,12 @@ Toque em qualquer orçamento para ver todos os detalhes:
 ### Ações:
 - **Editar** (ícone de lápis) — alterar nome, valor, categorias, período ou limite de alerta
 - **Excluir** — remover o orçamento (com confirmação)
+
+## Alterar o limite de um só período
+
+Um mês de festas ou uma mudança não precisa parecer um fracasso. Nos detalhes do orçamento, toque em **Alterar neste período** ou **Alterar no próximo período**, informe o limite e, se quiser, uma observação. Vale só para esse período: o progresso, a projeção, os alertas e o histórico usam esse valor, e depois o limite normal volta. No gráfico do histórico, um período alterado aparece com **\*** e mostra os dois limites. **Voltar ao limite normal** remove a alteração.
+
+É preciso conexão. Um orçamento personalizado tem um só período, então edite o valor. Os limites por categoria de um orçamento com várias categorias não mudam. Contas com valores criptografados não têm essa opção e, com criptografia de texto, não há observação.
 
 ## Histórico de gastos
 
@@ -2488,6 +2511,17 @@ O dono da conta também não consegue ver. Só você pode editar, excluir ou rev
 - **Editor** — pode adicionar e editar despesas, receitas e orçamentos
 - **Visualizador** — só pode ver os dados (acesso somente leitura)
 
+## Transferindo uma conta
+
+Se você deixar de gerenciar uma conta compartilhada, empresarial, de investimento ou de viagem, torne outro membro proprietário para que o histórico continue sendo usado.
+
+1. Abra a conta e encontre a pessoa em **Membros**
+2. Toque no **ícone de chave** ao lado dela e depois em **Enviar pedido**
+
+Nada muda até a pessoa aceitar: ela recebe uma notificação, abre a conta e toca em **Aceitar** ou **Recusar**. Depois de aceitar, ela é o Proprietário e você vira Editor, podendo sair. O pedido vale por 14 dias e você pode cancelá-lo até lá.
+
+O plano do novo Proprietário precisa permitir mais uma conta, e cada pessoa só pode ter uma conta empresarial e uma de investimento. Os limites de membros passam a seguir o plano dele. Em uma conta com criptografia de ponta a ponta, a pessoa precisa antes da chave. Contas pessoais não podem ser transferidas.
+
 ## Arquivando uma conta
 
 Para uma conta que você não usa mais, mas quer guardar: um negócio que fechou ou uma casa que você deixou de dividir. Só o Proprietário pode fazer isso, e dá para desfazer a qualquer momento. Viagens têm seu próprio arquivamento, e a conta padrão não pode ser arquivada.
@@ -2743,6 +2777,12 @@ Você pode mover qualquer um dos lados para qualquer outra conta da qual partici
 Registrar, editar e excluir transferências funciona offline: a alteração fica no seu dispositivo e é enviada na próxima vez que a tela Carteira for aberta com conexão. Se o servidor recusar uma alteração — por exemplo, porque você não tem mais acesso a uma das contas escolhidas —, o app avisa e a transferência fica exatamente como estava.
 
 Em uma conta compartilhada, todos os membros veem as transferências que envolvem essa conta, não importa quem as registrou; o saldo da conta sempre as contou de qualquer forma. Qualquer membro que poderia ter feito a transferência — ou seja, que participa das duas contas e não é visualizador do lado que paga — também pode corrigi-la ou excluí-la.
+
+### Transformar um lançamento em transferência
+
+Dinheiro movido entre as suas próprias contas às vezes entra como despesa ou receita (importação do banco, voz, bot). Abra o lançamento, toque em **Foi uma transferência**, escolha a outra conta e confirme. Se lá já houver o lançamento oposto (mesmo valor, até 3 dias de diferença), dá para juntar os dois em uma única transferência. Se as moedas forem diferentes, confira o valor do outro lado. **Desfazer** na confirmação traz os lançamentos de volta.
+
+Recibo, itens, tags e documentos ficam no lançamento original e não aparecem na transferência. Dívidas e lançamentos divididos, de grupo, planejados, recorrentes ou criptografados não podem ser transformados. É preciso conexão e permissão de edição nas duas contas. Importar o mesmo extrato de novo não recria o lançamento.
 
 ## Moedas suportadas
 
@@ -3002,11 +3042,13 @@ Acesse em **Configurações → Dados de referência → Veículos**. Os veícul
 
 Veja quanto o carro custa em combustível. Adicione um veículo com nome e tipo de combustível (gasolina, diesel, GNV/GLP, elétrico, híbrido ou outro). Cada veículo mostra o consumo a cada 100 km, o custo do combustível a cada 100 km e por km na sua moeda de exibição, o número de abastecimentos e a distância percorrida. Toque em **Mostrar abastecimentos** para ver a lista.
 
-Para registrar um abastecimento, abra uma despesa de combustível: se a conta tiver um veículo, a despesa mostra uma seção **Abastecimento**. Toque em **Marcar como abastecimento** e informe a quantidade (litros, ou kWh em um carro elétrico), o hodômetro e se você encheu o tanque. O consumo é medido entre tanques cheios, então os números aparecem depois de dois abastecimentos de tanque cheio; um abastecimento parcial entra no próximo completo. Não tem os litros nem o hodômetro? Deixe ambos vazios: a compra conta como combustível no custo total, só não no consumo.
+Para registrar um abastecimento, abra uma despesa de combustível: se a conta tiver um veículo, a despesa mostra uma seção **Abastecimento**. Toque em **Marcar como abastecimento** e informe a quantidade (litros, ou kWh em um carro elétrico), o hodômetro e se você encheu o tanque. O consumo é medido entre tanques cheios, então os números aparecem depois de dois abastecimentos de tanque cheio; um abastecimento parcial entra no próximo completo. Não sabe o hodômetro? Deixe-o vazio: os litros entram no próximo tanque cheio que o tiver. Não tem nem os litros nem o hodômetro? Deixe ambos vazios: a compra conta como combustível no custo total, só não no consumo.
 
 Os outros custos do carro também contam. Em qualquer despesa, a seção **Carro** permite escolher o veículo e o tipo: combustível, manutenção, seguro, estacionamento, impostos e taxas ou outro (litros e hodômetro só são pedidos para combustível). Na tela do veículo, **Categorias deste veículo** deixa isso automático: escolha um tipo, toque nas categorias (por exemplo "Seguro do carro" como seguro) e as despesas delas contam para o carro — as anteriores assim que você salva, as novas conforme chegam. O cartão então mostra os últimos 12 meses: o total, a média mensal, cada tipo e todos os custos por km. Os veículos precisam de conexão com a internet. Excluir um veículo mantém as despesas; só o veículo e as estatísticas são excluídos. Vários de uma vez: na tela Transações, pesquise (por exemplo "Benzyna" ou "Parking"), selecione as despesas e escolha **Atribuir ao veículo**, depois o veículo e o tipo. Abastecimentos que já têm litros continuam como estão.
 
 **Vencimentos.** Na ficha do veículo, defina a próxima renovação do seguro, a próxima vistoria, a próxima revisão e a quilometragem da próxima revisão (tudo opcional; o X limpa uma data). Você recebe um lembrete 14 e 2 dias antes de cada data, e uma vez quando a quilometragem de um abastecimento ficar a menos de 500 km da revisão. Vencimentos nos próximos 30 dias ou já passados aparecem como etiquetas no cartão do veículo e na tela dele, onde o cartão **Vencimentos** mostra todas as datas. Quando você marca uma despesa como seguro ou revisão, o app oferece adiar esse vencimento em um ano; nada muda sem a sua confirmação. Se houver uma apólice de carro vinculada ao veículo, a data do seguro e os lembretes (30 e 7 dias antes) vêm da apólice.
+
+**Um carro vendido.** Na janela do veículo, toque em **Arquivar** e, se quiser, informe a data e o preço da venda. Os lembretes param e o carro deixa de ser sugerido em novas despesas, mas nada é apagado: ele vai para **Veículos arquivados**, no fim da lista, com todas as despesas registradas, o preço de venda e a diferença. **Restaurar** traz o carro de volta e **Dados da venda** permite corrigir a data ou o preço. A apólice vinculada não muda — se terminou, encerre em Seguros.
 
 ## Contas de consumo
 
@@ -3514,6 +3556,8 @@ Para desbloquear:
 3. Digite sua frase secreta de criptografia
 4. Seus dados voltam a ficar legíveis
 
+No celular, uma tag ou um projeto novo ou renomeado em uma conta criptografada fica no aparelho até a criptografia ser desbloqueada e só então é enviado. Ele nunca é enviado como texto legível.
+
 ## O que é criptografado
 
 A criptografia funciona em dois níveis:
@@ -3532,6 +3576,8 @@ A criptografia funciona em dois níveis:
 | Valores, datas, moedas | Não — ficam em texto simples |
 
 **Os recursos do servidor** (análises, alertas de orçamento, insights de IA) continuam funcionando porque os valores e as datas continuam acessíveis.
+
+Nos nomes obrigatórios (categorias, tags, projetos, orçamentos), o servidor recebe um código no lugar. Tudo o que o próprio servidor escreve, como relatórios ou respostas dos bots, mostra esse código em vez do nome.
 
 ### Nível 2 — Criptografia total (opcional)
 
@@ -4799,6 +4845,8 @@ Novos bancos são adicionados com o tempo. Se o seu ainda não estiver na lista,
 
 O app ignora as linhas que já existem na sua conta, comparando data, valor e moeda — importar o mesmo arquivo duas vezes não cria duplicatas. As linhas coincidentes ficam desmarcadas por padrão; marque de novo se for mesmo uma transação diferente.
 
+**Direto do app do banco (Android):** exporte o extrato, toque em **Compartilhar** e escolha **AI Budget** — a prévia abre na hora, sem precisar salvar o arquivo antes. Arquivos CSV, XLSX e OFX de até 5 MB, um extrato por vez. Ao compartilhar um PDF, escolha **Extrato bancário**. Nada é importado até você confirmar a prévia.
+
 ## Para qual conta vai cada registro
 
 Se você tem várias contas, a prévia sugere a qual pertence cada linha: uma loja cujas últimas compras você registrou em **Casa** é sugerida para **Casa**, com a categoria que você usa lá. Uma loja usada em várias contas, ou uma nova, fica na conta atual.
@@ -4972,6 +5020,7 @@ Os estabelecimentos são criados automaticamente quando você adiciona despesas 
 
 O app aprende com as suas correções. Sempre que você muda a categoria de uma despesa que tem nome de estabelecimento, uma **regra de categoria** é salva automaticamente. Na próxima vez que esse estabelecimento aparecer — em um extrato bancário importado ou em um CSV do Wise, em um recibo escaneado ou em uma notificação bancária capturada automaticamente (Android) — o app aplica sua regra e atribui a categoria sem nenhuma correção manual.
 
+- Uma compra fora do comum não muda a regra: se um estabelecimento já tem uma categoria habitual, uma nova só é aprendida quando três das últimas dez despesas dele estiverem nela
 - As regras aprendidas aparecem na seção **Regras de categoria**, no final da tela Estabelecimentos
 - Cada linha mostra o nome do estabelecimento e a categoria correspondente
 - Toque no ícone de lixeira para excluir uma regra (o app deixa de atribuir essa categoria automaticamente)
@@ -6461,6 +6510,10 @@ Os pets pertencem a uma conta: uma conta familiar compartilhada tem sua própria
 4. Toque em **Adicionar pet**.
 
 Para alterar ou excluir um pet depois, toque no lápis do card dele. Ao excluir, todas as despesas continuam; só o pet e o histórico de custos dele são removidos.
+
+## Um pet que não está mais aqui
+
+Se o pet morreu ou ganhou um novo lar, toque no lápis no cartão dele e escolha **Mover para pets anteriores**. Os lembretes de cuidados param e ele deixa de ser sugerido em novas despesas. Tudo o que você registrou fica: ele vai para **Pets anteriores**, no fim da lista, onde dá para ver as despesas ou **Trazer de volta** o pet.
 
 ## Lembretes
 

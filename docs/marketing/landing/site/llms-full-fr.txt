@@ -3783,6 +3783,12 @@ Pour les depenses, le menu inclut aussi **Selectionner plusieurs**. Touchez-le p
 
 Utilisez le bouton flottant **+** (en bas a droite) pour ajouter une nouvelle transaction.
 
+### Filtres
+
+Sur téléphone, le bouton **Filtres**, à gauche des périodes, ouvre tous les autres filtres : catégorie, commerçant, mode de paiement, **Non pointées seulement** et **Récurrentes seulement**. Les filtres actifs s'affichent en puces au-dessus de la liste ; touchez une puce pour la retirer.
+
+**Trouver les plus gros achats.** Sur téléphone, ouvrez **Filtres → Tri** et choisissez **Montants décroissants** ou **Montants croissants** ; sur ordinateur, cliquez sur l’en-tête de la colonne **Montant**. Toute la période affichée est réordonnée et chaque ligne garde sa date. Les montants en devises différentes sont comparés selon leur valeur dans votre devise principale.
+
 ### Vues enregistrées
 
 Quand des filtres ou une recherche sont actifs, touchez **+ Enregistrer la vue**, nommez-la : elle apparaît en puce au-dessus de la liste. Touchez la puce pour la réappliquer ; appui long pour renommer ou supprimer. Les périodes sont enregistrées en relatif (« ce mois-ci »). Le forfait gratuit garde 5 vues, Pro sans limite. Les vues sont stockées sur cet appareil.
@@ -3866,6 +3872,8 @@ Associez des depenses a des projets pour un suivi groupe :
 - Appuyez sur **+** pour creer un nouveau projet
 - Consultez les totaux de depenses par projet dans la section Projets
 - Modifiez ou retirez le projet plus tard : ouvrez la depense, appuyez sur **Modifier**, puis choisissez un autre projet ou appuyez sur **Effacer**
+- Ajoutez plusieurs dépenses passées d’un coup : sélectionnez-les dans la liste des transactions et choisissez **Choisir un projet**, ou ouvrez le projet et touchez **Ajouter des dépenses** pour choisir parmi les dépenses sans projet
+- Avant l’enregistrement, vous voyez le montant ajouté et le nombre de dépenses déplacées depuis un autre projet. **Retirer du projet** se trouve au même endroit. Une connexion internet est nécessaire
 
 ### Commerçant
 
@@ -3900,6 +3908,8 @@ Quand vous payez, touchez le rappel ou **Enregistrer** à côté de la facture :
 > **Astuce :** Vous n'êtes pas obligé de le décider dès la création de la dépense. Ouvrez une dépense qui ne fait pas encore partie d'une série, appuyez sur **Modifier**, activez **Répéter**, choisissez une période, puis enregistrez — le même interrupteur que sur le formulaire de création.
 
 Une dépense qui fait déjà partie d'une série affiche, sur son écran de détails, une bannière **Fait partie d'une série récurrente** à la place de l'interrupteur, avec la période (par ex. « Se répète Mensuel »). Appuyez sur **Arrêter la répétition** pour mettre fin à la série — les paiements déjà enregistrés restent, seuls les rappels s'arrêtent.
+
+**Une série avec une fin.** Pour un contrat de 12 mois ou des frais qui s'arrêtent en juin, réglez **Fin** sous la période : **Jamais**, **À une date** ou **Après N** paiements. Ensuite, plus de rappels ni de montants dans les prévisions. La bannière d'une série existante indique combien de paiements restent et jusqu'à quand ; appuyez sur **Modifier** pour changer la fin (connexion requise). Quand la série se termine, vous recevez une notification avec le total qui y a été enregistré. Vous payez un achat en plusieurs fois ? Utilisez un plan d'échelonnement.
 
 Les dépenses récurrentes portent une icône de répétition dans la liste des opérations. Pour n'afficher qu'elles, activez **Récurrentes seulement** au-dessus de la liste (sur ordinateur, aussi dans le panneau de filtres).
 
@@ -4175,6 +4185,12 @@ Envoyez les photos l'une après l'autre. La première photo est lue tout de suit
 
 Si un reçu ne peut pas être lu, choisissez **Saisir manuellement** dans le message d’erreur. Le formulaire de nouvelle dépense s’ouvre avec votre photo ou PDF déjà joint : touchez-le pour agrandir et lire le montant et la date, puis enregistrez. Le fichier est conservé avec la dépense et apparaît parmi vos reçus enregistrés. Si vous avez partagé plusieurs fichiers, l’enregistrement vous fait passer au suivant.
 
+### Pas de réseau : lire plus tard
+
+S’il n’y a pas de connexion au moment de scanner une photo, l’application propose **Enregistrer et lire plus tard**. La photo reste sur votre appareil et une ligne **Reçus en attente** apparaît au-dessus des transactions. Au retour de la connexion, l’application vous prévient ; touchez un reçu pour le lire et le confirmer comme d’habitude. Rien n’est lu ni enregistré tout seul, et la limite IA n’est décomptée qu’à ce moment-là. Si le reçu n’indique pas de date, celle de la photo est utilisée.
+
+La croix sur la vignette supprime une photo en attente. Les photos attendent dans le compte où elles ont été prises, 20 au maximum, et sont supprimées à la déconnexion. Les PDF ne peuvent pas être mis en attente. Dans le navigateur, effacer les données du site les supprime aussi.
+
 ### Reçus déjà scannés
 
 L'application vous prévient avant qu'un reçu n'apparaisse deux fois dans vos dépenses :
@@ -4182,7 +4198,8 @@ L'application vous prévient avant qu'un reçu n'apparaisse deux fois dans vos d
 - **Le même fichier à nouveau** — si vous choisissez une photo ou un PDF déjà scanné et enregistré, la question vous est posée *avant* la lecture, donc aucune requête IA n'est consommée. **Ouvrir** affiche la dépense enregistrée, **Scanner quand même** relit le reçu, **Annuler** annule.
 - **Le même reçu, nouvelle photo** — si, après lecture, une dépense avec le même magasin, le même montant et la même date (±1 jour) existe déjà, l'écran de confirmation affiche un avis jaune avec un bouton **Ouvrir**. Vous pouvez tout de même enregistrer : il peut s'agir d'un vrai second achat.
 - **Déjà enregistré par votre banque** — si la dépense correspondante provient d'une notification bancaire ou d'un relevé importé, l'avis l'indique et propose **Fusionner en une seule dépense**. Case cochée, l'enregistrement conserve le reçu (articles, photo et catégorie) et remplace l'entrée bancaire : l'achat n'est compté qu'une fois. Si seuls le montant et la date correspondent, la case est décochée au départ — vérifiez avant de fusionner.
-- **Déjà saisi à la main** — si vous aviez ajouté cet achat vous-même — saisi, à la voix ou par message au bot — (par exemple « Netto », alors que le reçu indique « Netto nr 541 »), l'avis l'indique et propose le même **Fusionner en une seule dépense**. Ici la case est décochée au départ, car une saisie manuelle peut être un autre achat : cochez-la si c'est le même. Le reçu remplace votre saisie ; vos notes, tags et projet sont repris. Sinon, la paire apparaîtra plus tard dans les alertes avec un bouton de fusion.
+- **Déjà saisi à la main** — si vous aviez ajouté cet achat vous-même — saisi, à la voix ou par message au bot — (par exemple « Netto », alors que le reçu indique « Netto nr 541 »), l'avis l'indique et propose le même **Fusionner en une seule dépense**. Ici la case est décochée au départ, car une saisie manuelle peut être un autre achat : cochez-la si c'est le même. Le reçu remplace votre saisie ; vos notes, tags et projet sont repris. Sinon, la paire apparaîtra plus tard dans les alertes avec un bouton de fusion. Si les noms de magasin diffèrent, la correspondance se fait sur le montant et la date seuls, mais uniquement si le montant n'est pas rond — par exemple, vous avez noté la place de marché et le reçu indique le vendeur.
+- **Déjà enregistré depuis une capture d'écran** — si vous aviez scanné la capture d'une commande ou d'un paiement sans liste d'articles et que vous ajoutez maintenant le reçu détaillé du même montant et de la même date, le même **Fusionner en une seule dépense** est proposé, même si le nom du magasin diffère (la place de marché sur l'un, le vendeur sur l'autre). La case est décochée au départ : vérifiez qu'il s'agit du même achat.
 
 Les bots Telegram, WhatsApp et Slack préviennent de la même façon et proposent un bouton **Scanner quand même**. Si la correspondance est votre propre saisie ou la copie de la banque, après **Ajouter dépense** le bot demande s'il faut fusionner : **Fusionner** garde le reçu et y intègre l'autre entrée, **Garder les deux** enregistre le reçu séparément.
 
@@ -4430,6 +4447,12 @@ Appuyez sur un budget pour voir ses détails complets :
 ### Actions :
 - **Modifier** (icône crayon) — modifier le nom, le montant, les catégories, la période ou le seuil d'alerte
 - **Supprimer** — supprimer le budget (avec confirmation)
+
+## Modifier la limite pour une seule période
+
+Un mois de fêtes ou un déménagement ne doit pas ressembler à un échec. Dans les détails du budget, touchez **Modifier pour cette période** ou **Modifier pour la période suivante**, saisissez la limite et, si vous voulez, une note. Elle ne vaut que pour cette période : la progression, la projection, les alertes et l’historique l’utilisent, puis la limite habituelle revient. Sur le graphique de l’historique, une période modifiée est marquée **\*** et montre les deux limites. **Revenir à la limite habituelle** annule le changement.
+
+Une connexion est nécessaire. Un budget personnalisé n’a qu’une période : modifiez son montant. Les limites par catégorie d’un budget à plusieurs catégories ne changent pas. Les comptes aux montants chiffrés n’ont pas cette option, et avec le chiffrement du texte il n’y a pas de note.
 
 ## Historique des dépenses
 
@@ -5245,6 +5268,17 @@ Le propriétaire du compte n’y a pas accès non plus. Vous seul pouvez modifie
 - **Editeur** — peut ajouter et modifier les depenses, revenus et budgets
 - **Observateur** — peut uniquement consulter les donnees (acces en lecture seule)
 
+## Transférer un compte
+
+Si vous ne gérez plus un compte partagé, professionnel, d’investissement ou de voyage, nommez un autre membre propriétaire pour que l’historique continue de servir.
+
+1. Ouvrez le compte et trouvez la personne dans **Membres**
+2. Touchez l’**icône clé** à côté d’elle, puis **Envoyer la demande**
+
+Rien ne change avant son accord : la personne reçoit une notification, ouvre le compte et touche **Accepter** ou **Refuser**. Elle devient alors propriétaire et vous éditeur : vous pouvez donc quitter le compte. La demande est valable 14 jours et vous pouvez l’annuler d’ici là.
+
+Le forfait du nouveau propriétaire doit permettre un compte de plus, et chaque personne ne peut avoir qu’un compte professionnel et un compte d’investissement. Les limites de membres suivent ensuite son forfait. Pour un compte chiffré de bout en bout, la personne doit d’abord disposer de la clé. Un compte personnel ne peut pas être transféré.
+
 ## Archiver un compte
 
 Pour un compte que vous n’utilisez plus mais voulez conserver : une activité arrêtée ou un foyer que vous ne partagez plus. Seul le Propriétaire peut le faire, et c’est réversible à tout moment. Les voyages ont leur propre archivage, et le compte par défaut ne peut pas être archivé.
@@ -5501,6 +5535,12 @@ Enregistrer, modifier et supprimer un transfert fonctionne hors connexion : la m
 
 Dans un compte partagé, tous les membres voient les transferts qui le concernent, quel que soit celui qui les a saisis ; le solde du compte les comptait de toute façon. Tout membre qui aurait pu effectuer le transfert — c’est-à-dire qui appartient aux deux comptes et n’est pas observateur du côté payeur — peut aussi le corriger ou le supprimer.
 
+### Transformer une écriture en virement
+
+L’argent déplacé entre vos propres comptes est parfois enregistré comme dépense ou revenu (import bancaire, saisie vocale, bot). Ouvrez l’écriture, touchez **C’était un virement**, choisissez l’autre compte et confirmez. Si l’écriture opposée s’y trouve déjà (même montant, 3 jours d’écart au plus), vous pouvez fusionner les deux en un seul virement. Si les devises diffèrent, vérifiez le montant de l’autre côté. **Annuler** dans la confirmation rétablit les écritures.
+
+Le ticket, les articles, les étiquettes et les documents restent sur l’écriture d’origine et n’apparaissent pas sur le virement. Les dettes et les écritures partagées, de groupe, prévues, récurrentes ou chiffrées ne peuvent pas être transformées. Il faut une connexion et le droit de modifier les deux comptes. Réimporter le même relevé ne recrée pas l’écriture.
+
 ## Devises prises en charge
 
 | Code | Devise |
@@ -5746,11 +5786,13 @@ Accès via **Paramètres → Données de référence → Véhicules**. Les véhi
 
 Voyez ce que votre voiture coûte en carburant. Ajoutez un véhicule avec son nom et son carburant (essence, diesel, GPL, électrique, hybride ou autre). Chaque véhicule affiche la consommation aux 100 km, le coût du carburant aux 100 km et au km dans votre devise d'affichage, le nombre de pleins et la distance parcourue. Touchez **Afficher les pleins** pour la liste.
 
-Pour saisir un plein, ouvrez une dépense de carburant : si le compte a un véhicule, la dépense affiche une section **Plein**. Touchez **Marquer comme plein** et indiquez la quantité (litres, ou kWh pour une voiture électrique), le compteur et si le réservoir a été rempli à ras bord. La consommation se mesure entre deux pleins complets : les chiffres apparaissent après deux pleins complets ; un plein partiel est compté dans le suivant. Pas de litres ni de compteur sous la main ? Laissez les deux vides : l'achat compte comme carburant dans le coût total, mais pas dans la consommation.
+Pour saisir un plein, ouvrez une dépense de carburant : si le compte a un véhicule, la dépense affiche une section **Plein**. Touchez **Marquer comme plein** et indiquez la quantité (litres, ou kWh pour une voiture électrique), le compteur et si le réservoir a été rempli à ras bord. La consommation se mesure entre deux pleins complets : les chiffres apparaissent après deux pleins complets ; un plein partiel est compté dans le suivant. Vous ne connaissez pas le compteur ? Laissez-le vide : les litres sont ajoutés au prochain plein complet qui l'indique. Ni litres ni compteur sous la main ? Laissez les deux vides : l'achat compte comme carburant dans le coût total, mais pas dans la consommation.
 
 Les autres frais de voiture comptent aussi. Sur n'importe quelle dépense, la section **Voiture** permet de choisir le véhicule et le type : carburant, entretien, assurance, stationnement, taxes et frais ou autre (litres et compteur ne sont demandés que pour le carburant). Dans la fiche du véhicule, **Catégories de ce véhicule** l'automatise : choisissez un type, touchez les catégories (par exemple « Assurance auto » comme assurance), et leurs dépenses comptent pour la voiture — les anciennes dès l'enregistrement, les nouvelles à leur arrivée. La carte affiche alors les 12 derniers mois : le total, la moyenne mensuelle, chaque type et tous les frais par km. Les véhicules nécessitent une connexion internet. Supprimer un véhicule conserve les dépenses ; seuls le véhicule et ses statistiques disparaissent. Plusieurs à la fois : sur l'écran Transactions, recherchez (par exemple « Benzyna » ou « Parking »), sélectionnez les dépenses et choisissez **Attribuer au véhicule**, puis le véhicule et le type. Les pleins qui ont déjà des litres ne changent pas.
 
 **Échéances.** Dans la fiche du véhicule, indiquez le prochain renouvellement de l'assurance, le prochain contrôle technique, le prochain entretien et le kilométrage du prochain entretien (tout est facultatif ; la croix efface une date). Un rappel arrive 14 et 2 jours avant chaque date, et une fois quand le compteur d'un plein arrive à moins de 500 km de l'entretien. Les échéances dans les 30 jours ou déjà passées s'affichent en pastilles sur la carte du véhicule et sur son écran, dont la carte **Échéances** liste toutes les dates. Quand vous marquez une dépense comme assurance ou entretien, l'application propose de repousser cette échéance d'un an ; rien ne change sans votre confirmation. Si un contrat d’assurance auto est lié au véhicule, la date d’assurance et ses rappels (30 et 7 jours avant) viennent du contrat.
+
+**Une voiture vendue.** Dans la fiche du véhicule, touchez **Archiver** et indiquez, si vous le souhaitez, la date et le prix de vente. Les rappels s’arrêtent et la voiture n’est plus proposée pour de nouvelles dépenses, mais rien n’est supprimé : elle passe dans **Véhicules archivés**, en bas de la liste, avec toutes les dépenses enregistrées, le prix de vente et la différence. **Restaurer** la fait revenir, **Détails de la vente** permet de corriger la date ou le prix. L’assurance liée n’est pas modifiée : si elle est terminée, clôturez-la dans Assurances.
 
 ## Factures d'énergie
 
@@ -6256,6 +6298,8 @@ Pour deverrouiller :
 3. Entrez votre phrase de passe de chiffrement
 4. Vos donnees redeviennent lisibles
 
+Sur le téléphone, une étiquette ou un projet créé ou renommé dans un compte chiffré reste sur l'appareil jusqu'au déverrouillage du chiffrement, puis est envoyé. Il n'est jamais téléversé en clair.
+
 ## Ce qui est chiffre
 
 Le chiffrement fonctionne en deux niveaux :
@@ -6274,6 +6318,8 @@ Le chiffrement fonctionne en deux niveaux :
 | Montants, dates, devises | Non — restent en clair |
 
 **Les fonctionnalites serveur** (analyses, alertes de budget, aperçus IA) continuent de fonctionner car les montants et les dates restent accessibles.
+
+Pour les noms obligatoires (catégories, étiquettes, projets, budgets), le serveur reçoit un code à la place. Tout ce que le serveur rédige lui-même, comme les rapports ou les réponses des bots, affiche ce code au lieu du nom.
 
 ### Niveau 2 — Chiffrement complet (optionnel)
 
@@ -7485,6 +7531,8 @@ URL: https://ai-budget.pl/help/fr/bank-import/
 
 L'application ignore les lignes déjà présentes dans le compte, en correspondant par date, montant et devise.
 
+**Directement depuis l’application de votre banque (Android) :** exportez le relevé, touchez **Partager** et choisissez **AI Budget** — l’aperçu s’ouvre aussitôt, sans enregistrer le fichier au préalable. Fichiers CSV, XLSX et OFX jusqu’à 5 Mo, un relevé à la fois. Après avoir partagé un PDF, choisissez **Relevé bancaire**. Rien n’est importé tant que vous n’avez pas confirmé l’aperçu.
+
 ## Dans quel compte va chaque transaction
 
 Si vous tenez plusieurs comptes, l'aperçu suggère celui de chaque ligne : un commerce dont vous avez saisi les derniers achats dans **Maison** est proposé pour **Maison**, avec la catégorie que vous y utilisez. Un commerce utilisé dans plusieurs comptes, ou un nouveau, reste dans le compte actuel.
@@ -7644,6 +7692,7 @@ Les commerçants sont créés automatiquement lors de l'ajout de dépenses. Util
 
 L'app apprend de vos corrections. Chaque fois que vous modifiez la catégorie d'une dépense ayant un nom de commerçant, une **règle de catégorie** est enregistrée automatiquement. La prochaine fois que ce commerçant apparaît — dans un relevé bancaire ou CSV Wise importé, sur un reçu scanné, ou via une notification bancaire capturée automatiquement (Android) —, l'app applique votre règle et attribue la catégorie sans correction manuelle.
 
+- Un achat inhabituel ne change pas la règle : si un commerçant a déjà une catégorie habituelle, une nouvelle n'est apprise que lorsque trois de ses dix dernières dépenses s'y trouvent
 - Les règles apprises apparaissent dans la section **Règles de catégorie** en bas de l'écran Commerçants
 - Appuyez sur la corbeille pour supprimer une règle
 - Appuyez sur l'icône d'actualisation à côté d'une règle pour la **réappliquer** — cela retrouve les dépenses de ce commerçant déjà classées dans une autre catégorie et propose de les déplacer aussi vers la catégorie de la règle, afin que les anciennes dépenses rattrapent les règles apprises plus tard
@@ -9118,6 +9167,10 @@ Les animaux appartiennent à un compte : un compte familial partagé a sa propre
 4. Touchez **Ajouter un animal**.
 
 Pour modifier ou supprimer un animal plus tard, touchez le crayon sur sa carte. La suppression conserve toutes les dépenses ; seuls l’animal et son historique de coûts disparaissent.
+
+## Un animal qui n’est plus là
+
+Si votre animal est mort ou a trouvé un nouveau foyer, touchez le crayon sur sa fiche et choisissez **Déplacer vers les anciens animaux**. Les rappels de soins s’arrêtent et il n’est plus proposé pour de nouvelles dépenses. Tout ce qui est enregistré est conservé : il passe dans **Anciens animaux**, en bas de la liste, où vous pouvez voir ses dépenses ou le **Faire revenir**.
 
 ## Rappels
 

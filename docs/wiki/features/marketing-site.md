@@ -53,6 +53,10 @@ registration at `app.ai-budget.pl/settings/developers` and the mi-code.pl build 
 page carries an "API for developers" footer link (the blog footer, which help imports), and `llms*.txt`
 list the API. Keep it to what the API actually does; new capabilities land here when they ship.
 
+**The MCP connector has its own page, `/mcp/` (pl) and `/en/mcp/` (ABA-1078).** `mcp_page()` renders `mcp_copy.py`,
+whose docstring holds the truth rules; the developers page of every language links it, and so do `llms.txt` and
+article 61. It is the page to give a connector directory.
+
 **The homepage has a feature deck under the hero (ABA-866).** A horizontal scroll-snap `<ol>` of eight
 slides, one distinctive feature each, built by `deck_html()` from `deck_copy.py` (copy for all eleven
 languages, the slide order `SLIDE_KEYS`, a visual per slide in `SLIDE_VISUALS`, a blog "more" link in
@@ -414,6 +418,20 @@ get a page ([ABA-814](https://github.com/micode-ai/ai-budget-assistant/issues/85
 export steps must be verified on the bank's own site, with the month of the check in the text.
 Erste Bank Polska is the former Santander Bank Polska (santander.pl redirects to erste.pl), and
 Citi Handlowy's retail clients moved to VeloBank in 2026, so neither old brand gets its own page.
+
+**Demand check for the bank pages (ABA-1078, 2026-12-28).** Twelve weekly snapshots hold almost no query about opening
+a statement in Excel or CSV on these pages; Search Console names only about 8% of the Erste page's queries, so that
+is a sample. Google's Polish suggestions name what people do ask: a PKO statement on the phone or in IKO, on demand,
+for three months, as CSV; an Erste statement from the app, for a business account, in English. The two articles now
+answer those from the banks' own pages (Erste: statements are Polish only, and in the app for individual clients only;
+PKO: IKO gives a transfer confirmation, the statement is in iPKO). PKO's on-demand fee is not stated because its help
+pages do not give one. Titles were left alone. Baseline, week 12-14: Erste 457 impressions and 0 clicks, PKO 96 and 4;
+re-measure around 2027-02-08.
+
+**Google visits in the server log fell in one day too (2026-11-28).** Requests with a google referrer on the shared
+nginx went from about 40 to about 12 a day, so the drop is not a Search Console reporting artefact. Some of these
+requests are bots and a few belong to another site, so read the step, not the level. The Erste article was close to
+half of the loss.
 
 **Germany and Austria ([ABA-815](https://github.com/micode-ai/ai-budget-assistant/issues/853)).** The German site is positioned on
 "ohne Bankverbindung" (landing title and H1, article `no-bank-link`), because the big German apps

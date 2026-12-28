@@ -22,13 +22,32 @@ Według [strony PKO BP o wyciągach](https://www.pkobp.pl/klient-indywidualny/ap
 2. Wybierz **Szczegóły** → **Korespondencja z banku**.
 3. Kliknij **Pobierz wyciąg** i wybierz dokument.
 
-W aplikacji IKO bank opisuje pod **Ustawienia → Dane i personalizacja → Moje dane → Korespondencja z banku** tylko zmianę formy wyciągu (papierowy lub elektroniczny), nie jego pobranie. [Centrum wsparcia PKO BP](https://www.pkobp.pl/klient-indywidualny/aplikacja-iko-ipko/centrum-wsparcia-bankowosci-elektronicznej/korzystanie) też kieruje po wyciąg do serwisu internetowego, więc pobierz go na komputerze.
+### Jak pobrać wyciąg z PKO na telefonie, w aplikacji IKO?
+
+Według [centrum wsparcia PKO BP](https://www.pkobp.pl/klient-indywidualny/aplikacja-iko-ipko/centrum-wsparcia-bankowosci-elektronicznej/korzystanie) (stan na grudzień 2026) wyciąg z konta pobierzesz w serwisie internetowym iPKO, a w aplikacji mobilnej tylko **potwierdzenie przelewu** w PDF. Jeśli masz pod ręką sam telefon, zaloguj się do iPKO w przeglądarce telefonu.
+
+W IKO pod **Ustawienia → Dane i personalizacja → Moje dane → Korespondencja z banku** zmienisz formę wyciągu z papierowej na elektroniczną, ale nie pobierzesz dokumentu.
+
+### Wyciąg za 3 miesiące albo inny okres
+
+Miesięczny wyciąg obejmuje stały okres. Gdy potrzebujesz trzech miesięcy do własnych rozliczeń, ustaw zakres dat w historii operacji i pobierz ją jako CSV (niżej). Jeśli dokument ma trafić do banku lub urzędu, najpierw zapytaj, czy przyjmą historię operacji, czy wymagają wyciągów. Opłat za wyciąg na żądanie nie podajemy, bo nie znaleźliśmy ich na stronach pomocy PKO BP. Sprawdź aktualną taryfę banku.
 
 ### Historia operacji w CSV, czyli plik do importu
 
 Do budżetu wygodniej wgrać historię operacji niż miesięczny wyciąg: wybierasz dowolny zakres dat, a czytnik PKO BP w aplikacji jest napisany właśnie pod plik CSV z historii. Historię znajdziesz w iPKO w **Moje produkty** → konto → **Operacje na koncie**, a w IKO w **Szczegóły konta → Historia** ([PKO BP o historii konta](https://www.pkobp.pl/aktualnosci/bankowosc-elektroniczna/zmiany-w-historii-konta-aplikacja-serwis)). Ustaw zakres dat i pobierz listę operacji w formacie CSV. Strony banku nie podają nazwy przycisku eksportu dla kont osobistych, więc jeśli zobaczysz kilka formatów, wybierz CSV. Opcja **Pobierz raport JPK_WB** spod trzech kropek to raport dla urzędu skarbowego w XML, nie historia do budżetu.
 
 Pobierz od razu dłuższy okres, na przykład trzy miesiące, bo nakładające się zakresy nie powodują duplikatów.
+
+## Jak otworzyć CSV z PKO BP w Excelu?
+
+Plik CSV z iPKO ma pola rozdzielone **przecinkami**, a kwoty z **kropką** dziesiętną, np. `-64.10`. Polski Excel zwykle oczekuje średnika i przecinka, więc po dwukrotnym kliknięciu wszystko może trafić do jednej kolumny, a kwoty zostaną tekstem. Zamiast tego:
+
+1. Otwórz pusty arkusz i wybierz **Dane → Z pliku tekstowego/CSV**.
+2. Wskaż plik i ustaw ogranicznik **Przecinek**. Jeśli polskie litery są zniekształcone, zmień **Pochodzenie pliku**, np. na UTF-8.
+3. Kliknij **Przekształć dane**. Dla kolumny **Kwota** wybierz zmianę typu **Używając ustawień regionalnych**: liczba dziesiętna, angielski (Stany Zjednoczone).
+4. Załaduj dane do arkusza.
+
+Nazwy sklepów szukaj w kolumnach bez nagłówka na końcu wiersza. PKO wpisuje tam lokalizację płatności kartą. Do importu w aplikacji używaj oryginalnego pliku, nie kopii zapisanej w Excelu, bo Excel może zmienić separator i zapis kwot.
 
 ## Jak zaimportować plik z PKO BP?
 
@@ -62,6 +81,14 @@ Więcej ogólnych wskazówek znajdziesz w poradniku [Jak zaimportować wyciąg b
 **Jak wyeksportować historię z PKO BP do CSV?**
 
 W iPKO wejdź w Moje produkty, wybierz konto i otwórz Operacje na koncie, ustaw zakres dat i pobierz listę operacji jako CSV. Miesięczny wyciąg jest w innym miejscu: Moje produkty → konto → Szczegóły → Korespondencja z banku → Pobierz wyciąg. Do importu lepsza jest historia w CSV.
+
+**Czy wyciąg z PKO pobiorę w aplikacji IKO?**
+
+Nie. Według centrum wsparcia PKO BP wyciąg pobiera się w serwisie internetowym iPKO. W aplikacji pobierzesz potwierdzenie przelewu w PDF.
+
+**Dlaczego CSV z PKO otwiera się w jednej kolumnie?**
+
+Pola w pliku rozdziela przecinek, a polski Excel zwykle oczekuje średnika. Otwórz plik przez Dane → Z pliku tekstowego/CSV i wybierz ogranicznik Przecinek.
 
 **Czy aplikacja czyta kwoty z PKO ze znakiem plus i minus?**
 

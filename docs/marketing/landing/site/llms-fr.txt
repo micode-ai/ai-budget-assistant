@@ -43,7 +43,7 @@
 - Salaire réel : votre salaire suit-il votre inflation personnelle
 - Résumé vocal hebdomadaire de vos dépenses par le bot Telegram, WhatsApp ou Slack (sur demande)
 - Totaux des consignes payées et des remises obtenues, à partir des tickets scannés
-- Connecteur MCP pour assistants IA : accès en lecture seule à vos dépenses, revenus, catégories, budgets et totaux de dépenses, avec votre accord, pour les assistants qui prennent en charge les connecteurs MCP personnalisés (https://api.ai-budget.pl/mcp)
+- Connecteur MCP pour assistants IA : avec votre accord, lit les dépenses avec les lignes des tickets, les revenus, les budgets, les dettes, les listes de courses et les objectifs d’épargne ; en lecture seule par défaut, ne modifie dépenses, revenus et listes de courses que si vous l’autorisez, pour les assistants qui prennent en charge les connecteurs MCP personnalisés (https://api.ai-budget.pl/mcp)
 
 ## Documentation
 

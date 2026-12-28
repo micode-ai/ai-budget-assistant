@@ -3796,6 +3796,12 @@ Voor uitgaven bevat het lang-indrukkenmenu ook **Meerdere selecteren**. Tik erop
 
 Gebruik de zwevende **+**-knop (rechtsonder) om een nieuwe transactie toe te voegen.
 
+### Filters
+
+Op een telefoon opent de knop **Filters** links van de periodes alle andere filters: categorie, winkel, betaalmethode, **Alleen niet-gecontroleerde** en **Alleen terugkerend**. Actieve filters staan als chips boven de lijst; tik op een chip om hem te verwijderen.
+
+**De grootste aankopen vinden.** Open op de telefoon **Filters → Sortering** en kies **Grootste eerst** of **Kleinste eerst**; klik op de computer op de kolomkop **Bedrag**. De hele periode die u bekijkt wordt opnieuw gesorteerd en elke rij houdt zijn datum. Bedragen in verschillende valuta’s worden vergeleken op hun waarde in uw hoofdvaluta.
+
 ### Opgeslagen weergaven
 
 Tik bij actieve filters of zoekopdracht op **+ Weergave opslaan**, geef een naam en hij verschijnt als chip boven de lijst. Tik op de chip om hem toe te passen; lang indrukken om te hernoemen of te verwijderen. Periodes worden relatief opgeslagen (“deze maand”). Gratis: 5 weergaven, Pro onbeperkt. Weergaven staan op dit apparaat.
@@ -3879,6 +3885,8 @@ Koppel uitgaven aan projecten om ze gegroepeerd bij te houden:
 - Tik op **+** om een nieuw project te maken
 - Bekijk projectuitgaventotalen in de sectie Projecten
 - Wijzig of verwijder het project later — open de uitgave, tik op **Bewerken** en kies een ander project of tik op **Wissen**
+- Voeg veel eerdere uitgaven in één keer toe: selecteer ze in de transactielijst en kies **Project instellen**, of open het project en tik op **Uitgaven toevoegen** om te kiezen uit uitgaven zonder project
+- Vóór het opslaan zie je welk bedrag erbij komt en hoeveel uitgaven uit een ander project verhuizen. Daar staat ook **Uit project halen**. Hiervoor is een internetverbinding nodig
 
 ### Verkoper
 
@@ -3913,6 +3921,8 @@ Als je betaald hebt, tik je op de herinnering of op **Vastleggen** naast de reke
 > **Tip:** Je hoeft dit niet meteen te beslissen bij het toevoegen van de uitgave. Open een uitgave die nog geen deel uitmaakt van een reeks, tik op **Bewerken**, zet **Herhalen** aan, kies een periode en sla op — dezelfde schakelaar als in het aanmaakformulier.
 
 Een uitgave die al deel uitmaakt van een reeks toont op het detailscherm een banner **Onderdeel van een terugkerende reeks** in plaats van de schakelaar, met de periode (bijv. "Herhaalt Maandelijks"). Tik op **Herhaling stoppen** om de reeks te beëindigen — al vastgelegde betalingen blijven staan, alleen de herinneringen stoppen.
+
+**Een reeks met een einde.** Voor een contract van 12 maanden of kosten die in juni stoppen stel je onder de periode **Eindigt** in: **Nooit**, **Op datum** of **Na N** betalingen. Daarna volgen geen herinneringen of bedragen in voorspellingen meer. De banner van een bestaande reeks toont hoeveel betalingen er nog zijn en tot wanneer; tik op **Wijzigen** om het einde aan te passen (hiervoor is verbinding nodig). Als de reeks afloopt, krijg je één melding met het totaal dat erin is vastgelegd. Betaal je een aankoop in delen? Gebruik een termijnplan.
 
 Terugkerende uitgaven hebben in de transactielijst een herhaalicoon. Zet **Alleen terugkerend** boven de lijst aan om alleen die te zien (op de computer ook in het filterpaneel).
 
@@ -4188,6 +4198,12 @@ Stuur de foto's na elkaar. De eerste foto wordt direct gelezen. Zolang de bevest
 
 Kan een bon niet worden gelezen, kies dan **Handmatig invoeren** in de foutmelding. Het formulier voor een nieuwe uitgave opent met je foto of PDF al bijgevoegd: tik erop om in te zoomen en het bedrag en de datum af te lezen, en sla op. Het bestand wordt bij de uitgave bewaard en verschijnt bij je opgeslagen bonnen. Heb je meerdere bestanden gedeeld, dan ga je na het opslaan door naar het volgende.
 
+### Geen bereik: later lezen
+
+Is er geen verbinding als je een foto scant, dan biedt de app **Bewaren en later lezen** aan. De foto blijft op je apparaat en boven je transacties verschijnt de rij **Wachtende bonnen**. Zodra je weer online bent, laat de app het weten; tik op een bon om hem te laten lezen en zoals gewoonlijk te bevestigen. Niets wordt vanzelf gelezen of opgeslagen, en je AI-limiet wordt pas op dat moment aangesproken. Staat er geen datum op de bon, dan geldt de dag van de foto.
+
+Een wachtende foto verwijder je met het kruisje op de miniatuur. Foto’s wachten in de rekening waarin ze zijn gemaakt, maximaal 20 tegelijk, en worden verwijderd als je uitlogt. Pdf’s kunnen niet in de wachtrij. In de browser verdwijnen ze ook als je de sitegegevens wist.
+
 ### Al gescande bonnen
 
 De app waarschuwt je voordat een bon twee keer in je uitgaven belandt:
@@ -4195,7 +4211,8 @@ De app waarschuwt je voordat een bon twee keer in je uitgaven belandt:
 - **Hetzelfde bestand opnieuw** — kies je een foto of PDF die al gescand en opgeslagen is, dan krijg je de vraag *vóór* het uitlezen, zodat er geen AI-verzoek wordt verbruikt. **Openen** toont de opgeslagen uitgave, **Toch scannen** leest de bon opnieuw, **Annuleren** annuleert.
 - **Dezelfde bon, nieuwe foto** — bestaat er na het uitlezen al een uitgave met dezelfde winkel, hetzelfde bedrag en dezelfde datum (±1 dag), dan toont het bevestigingsscherm een gele melding met een knop **Openen**. Opslaan kan nog steeds: het kan echt een tweede aankoop zijn.
 - **Al vastgelegd door je bank** — kwam de overeenkomende uitgave uit een bankmelding of een geïmporteerd afschrift, dan zegt de melding dat en biedt **Samenvoegen tot één uitgave** aan. Aangevinkt bewaart opslaan het bonnetje (artikelen, foto en categorie) en vervangt het de bankregel, zodat de aankoop één keer telt. Komen alleen bedrag en datum overeen, dan staat het vakje eerst uit — controleer vóór het samenvoegen.
-- **Al handmatig toegevoegd** — heb je deze aankoop eerder zelf toegevoegd — getypt, met je stem of als bericht aan de bot (bijvoorbeeld „Netto”, terwijl de bon „Netto nr 541” toont), dan zegt de melding dat en biedt hetzelfde **Samenvoegen tot één uitgave** aan. Het vakje staat hier eerst uit, want een handmatige uitgave kan een aparte aankoop zijn — vink het aan als het dezelfde is. De bon vervangt je invoer; notities, tags en project worden overgenomen. Laat je het uit, dan verschijnt het paar later in de meldingen met een knop om samen te voegen.
+- **Al handmatig toegevoegd** — heb je deze aankoop eerder zelf toegevoegd — getypt, met je stem of als bericht aan de bot (bijvoorbeeld „Netto”, terwijl de bon „Netto nr 541” toont), dan zegt de melding dat en biedt hetzelfde **Samenvoegen tot één uitgave** aan. Het vakje staat hier eerst uit, want een handmatige uitgave kan een aparte aankoop zijn — vink het aan als het dezelfde is. De bon vervangt je invoer; notities, tags en project worden overgenomen. Laat je het uit, dan verschijnt het paar later in de meldingen met een knop om samen te voegen. Verschillen de winkelnamen, dan wordt alleen op bedrag en datum vergeleken, maar alleen bij een niet-rond bedrag — bijvoorbeeld als je de marktplaats noteerde en de bon de verkoper noemt.
+- **Al opgeslagen vanaf een schermafbeelding** — heb je eerder een schermafbeelding van een bestelling of betaling zonder productlijst gescand en voeg je nu de gespecificeerde bon met hetzelfde bedrag en dezelfde datum toe, dan wordt hetzelfde **Samenvoegen tot één uitgave** aangeboden, ook als de winkelnaam verschilt (de marktplaats op de ene, de verkoper op de andere). Het vakje staat eerst uit: controleer of het dezelfde aankoop is.
 
 De bots in Telegram, WhatsApp en Slack waarschuwen op dezelfde manier en bieden een knop **Toch scannen**. Is de overeenkomst je eigen invoer of de kopie van de bank, dan vraagt de bot na **Uitgave toevoegen** of je wilt samenvoegen: **Samenvoegen** houdt de bon en voegt de andere invoer erin, **Beide houden** slaat de bon apart op.
 
@@ -4443,6 +4460,12 @@ Tik op een budget om de volledige details te zien:
 ### Acties:
 - **Bewerken** (potloodpictogram) — naam, bedrag, categorieën, periode of waarschuwingsdrempel wijzigen
 - **Verwijderen** — het budget verwijderen (met bevestiging)
+
+## De limiet voor één periode wijzigen
+
+Een feestmaand of verhuizing hoeft niet op een mislukking te lijken. Tik bij de budgetdetails op **Wijzigen voor deze periode** of **Wijzigen voor de volgende periode**, vul de limiet in en eventueel een notitie. Hij geldt alleen voor die periode: voortgang, prognose, waarschuwingen en geschiedenis gebruiken hem, daarna komt de gewone limiet terug. In de geschiedenisgrafiek is een aangepaste periode gemarkeerd met **\*** en zie je beide limieten. **Terug naar de gewone limiet** verwijdert de wijziging.
+
+Hiervoor is verbinding nodig. Een aangepast budget heeft maar één periode, wijzig daar het bedrag. De categorielimieten van een budget met meerdere categorieën blijven gelijk. Accounts met versleutelde bedragen hebben deze optie niet, en bij tekstversleuteling is er geen notitie.
 
 ## Uitgavengeschiedenis
 
@@ -5258,6 +5281,17 @@ Ook de eigenaar van het account kan niet meekijken. Alleen jij kunt je privé-ui
 - **Bewerker** — kan uitgaven, inkomsten en budgetten toevoegen en bewerken
 - **Kijker** — kan alleen gegevens bekijken (alleen-lezentoegang)
 
+## Een account overdragen
+
+Beheer je een gedeeld, zakelijk, beleggings- of reisaccount niet meer, maak dan een ander lid eigenaar zodat de geschiedenis in gebruik blijft.
+
+1. Open het account en zoek de persoon onder **Leden**
+2. Tik op het **sleutelpictogram** ernaast en daarna op **Voorstel sturen**
+
+Er verandert niets tot de ander accepteert: die krijgt een melding, opent het account en tikt op **Accepteren** of **Weigeren**. Daarna is die persoon Eigenaar en jij Bewerker, zodat je het account kunt verlaten. Het voorstel is 14 dagen geldig en tot dan kun je het annuleren.
+
+Het abonnement van de nieuwe Eigenaar moet ruimte hebben voor nog een account, en per persoon is maar één zakelijk en één beleggingsaccount toegestaan. De ledenlimiet volgt daarna dat abonnement. Bij een end-to-end versleuteld account heeft de persoon eerst de sleutel nodig. Een persoonlijk account kan niet worden overgedragen.
+
 ## Een account archiveren
 
 Voor een account dat je niet meer gebruikt maar wilt bewaren: een gestopt bedrijfje of een huishouden dat je niet meer deelt. Alleen de Eigenaar kan dit en het kan altijd ongedaan worden gemaakt. Reizen hebben een eigen archivering en je standaardaccount kan niet worden gearchiveerd.
@@ -5513,6 +5547,12 @@ Je kunt elke kant naar elk ander account verplaatsen waar je lid van bent — oo
 Overboekingen vastleggen, wijzigen en verwijderen werkt offline: de wijziging blijft op je toestel en wordt verstuurd zodra je het Portemonnee-scherm met verbinding opent. Weigert de server een wijziging — bijvoorbeeld omdat je geen toegang meer hebt tot een van de gekozen accounts — dan meldt de app dat en blijft de overboeking ongewijzigd.
 
 In een gedeeld account zien alle leden de overboekingen die het raken, wie ze ook heeft vastgelegd; in het saldo zaten ze toch al. Elk lid dat de overboeking zelf had kunnen doen — dus lid is van beide accounts en geen kijker aan de betalende kant — kan hem ook corrigeren of verwijderen.
+
+### Een boeking omzetten in een overboeking
+
+Geld dat je tussen eigen rekeningen verplaatst, komt soms als uitgave of inkomst binnen (bankimport, spraak, chatbot). Open de boeking, tik op **Dit was een overboeking**, kies de andere rekening en bevestig. Staat daar al de tegenboeking (zelfde bedrag, hoogstens 3 dagen verschil), dan kun je beide samenvoegen tot één overboeking. Controleer bij verschillende valuta het bedrag aan de andere kant. **Ongedaan maken** in de bevestiging zet de boekingen terug.
+
+Bon, bonregels, tags en documenten blijven bij de oorspronkelijke boeking en zijn niet zichtbaar op de overboeking. Schulden en gesplitste, groeps-, geplande, terugkerende en versleutelde boekingen kun je niet omzetten. Je hebt verbinding nodig en bewerkrechten op beide rekeningen. Hetzelfde afschrift opnieuw importeren maakt de boeking niet opnieuw aan.
 
 ## Ondersteunde valuta's
 
@@ -5772,11 +5812,13 @@ Ga naar **Instellingen → Referentiegegevens → Voertuigen**. Voertuigen horen
 
 Zie wat je auto aan brandstof kost. Voeg een voertuig toe met een naam en brandstofsoort (benzine, diesel, LPG, elektrisch, hybride of overig). Elk voertuig toont het verbruik per 100 km, de brandstofkosten per 100 km en per km in je weergavevaluta, het aantal tankbeurten en de afgelegde afstand. Tik op **Tankbeurten tonen** voor de lijst.
 
-Open een brandstofuitgave om een tankbeurt vast te leggen: heeft het account een voertuig, dan toont de uitgave een onderdeel **Tankbeurt**. Tik op **Markeren als tankbeurt** en vul de hoeveelheid in (liters, of kWh bij een elektrische auto), de kilometerstand en of je de tank vol hebt gegooid. Het verbruik wordt gemeten tussen volle tanks, dus de cijfers verschijnen na twee tankbeurten met een volle tank; een gedeeltelijke tankbeurt telt mee bij de volgende volle. Geen liters of kilometerstand bij de hand? Laat beide leeg: de aankoop telt als brandstof in de totale kosten, alleen niet in het verbruik.
+Open een brandstofuitgave om een tankbeurt vast te leggen: heeft het account een voertuig, dan toont de uitgave een onderdeel **Tankbeurt**. Tik op **Markeren als tankbeurt** en vul de hoeveelheid in (liters, of kWh bij een elektrische auto), de kilometerstand en of je de tank vol hebt gegooid. Het verbruik wordt gemeten tussen volle tanks, dus de cijfers verschijnen na twee tankbeurten met een volle tank; een gedeeltelijke tankbeurt telt mee bij de volgende volle. Kilometerstand onbekend? Laat die leeg: de liters tellen mee bij de volgende volle tank mét kilometerstand. Geen van beide bij de hand? Laat beide leeg: de aankoop telt als brandstof in de totale kosten, alleen niet in het verbruik.
 
 Ook andere autokosten tellen mee. Bij elke uitgave kies je in het onderdeel **Auto** het voertuig en de soort: brandstof, onderhoud, verzekering, parkeren, belastingen & heffingen of overig (liters en kilometerstand alleen bij brandstof). In het voertuigvenster maakt **Categorieën van dit voertuig** het automatisch: kies een soort, tik op de categorieën (bijvoorbeeld "Autoverzekering" als verzekering) en hun uitgaven tellen voor de auto — eerdere bij het opslaan, nieuwe zodra ze binnenkomen. De kaart toont dan de afgelopen 12 maanden: het totaal, het maandgemiddelde, elke soort en alle kosten per km. Voertuigen hebben een internetverbinding nodig. Een voertuig verwijderen laat de uitgaven staan; alleen het voertuig en zijn statistieken verdwijnen. Veel tegelijk: zoek op het scherm Transacties (bijvoorbeeld "Benzyna" of "Parking"), selecteer de uitgaven en kies **Aan voertuig toewijzen**, daarna het voertuig en de soort. Tankbeurten die al liters hebben, blijven zoals ze zijn.
 
 **Vervaldata.** Stel in het voertuigblad de volgende verlenging van de verzekering, de volgende APK, de volgende onderhoudsbeurt en de kilometerstand voor het volgende onderhoud in (alles optioneel; het kruisje wist een datum). Je krijgt een herinnering 14 en 2 dagen voor elke datum, en één keer wanneer de kilometerstand van een tankbeurt binnen 500 km van het onderhoud komt. Vervaldata binnen 30 dagen of al verstreken verschijnen als labels op de voertuigkaart en op het voertuigscherm, waar de kaart **Vervaldata** alle data toont. Markeer je een uitgave als verzekering of onderhoud, dan biedt de app aan die vervaldatum een jaar op te schuiven; zonder jouw bevestiging verandert er niets. Is er een autopolis aan het voertuig gekoppeld, dan komen de verzekeringsdatum en de herinneringen (30 en 7 dagen van tevoren) uit de polis.
+
+**Een verkochte auto.** Tik in het voertuigvenster op **Archiveren** en vul desgewenst de verkoopdatum en -prijs in. Herinneringen stoppen en de auto wordt niet meer voorgesteld bij nieuwe kosten, maar er wordt niets verwijderd: hij verhuist naar **Gearchiveerde voertuigen** onderaan de lijst, met alle geregistreerde kosten, de verkoopprijs en het verschil. **Herstellen** haalt hem terug, met **Verkoopgegevens** pas je datum of prijs aan. Een gekoppelde polis verandert niet — is die afgelopen, sluit hem dan bij Verzekeringen.
 
 ## Energie en water
 
@@ -6280,6 +6322,8 @@ Om te ontgrendelen:
 3. Voer je versleutelingswachtwoordzin in
 4. Je gegevens worden weer leesbaar
 
+Op de telefoon blijft een nieuwe of hernoemde tag of een nieuw of hernoemd project van een versleuteld account op het apparaat tot de versleuteling is ontgrendeld, en wordt daarna verzonden. Het wordt nooit als leesbare tekst geüpload.
+
 ## Wat wordt versleuteld
 
 Versleuteling werkt in twee niveaus:
@@ -6298,6 +6342,8 @@ Versleuteling werkt in twee niveaus:
 | Bedragen, datums, valuta's | Nee — blijft platte tekst |
 
 **Serverfuncties** (analyse, budgetwaarschuwingen, AI-inzichten) blijven werken omdat bedragen en datums toegankelijk blijven.
+
+Voor verplichte namen (categorieën, tags, projecten, budgetten) ontvangt de server in plaats daarvan een code. Wat de server zelf opstelt, zoals rapporten of antwoorden van bots, toont die code in plaats van de naam.
 
 ### Niveau 2 — Volledige versleuteling (opt-in)
 
@@ -7565,6 +7611,8 @@ Er worden in de loop van de tijd meer banken toegevoegd. Als die van jou er nog 
 
 De app slaat rijen over die al in je account bestaan door te matchen op datum, bedrag en valuta — hetzelfde bestand twee keer importeren maakt geen duplicaten aan. Gematchte rijen zijn standaard uitgevinkt; vink er één opnieuw aan als het werkelijk een aparte transactie is.
 
+**Rechtstreeks uit je bankapp (Android):** exporteer het afschrift, tik op **Delen** en kies **AI Budget** — het voorbeeld opent meteen, zonder het bestand eerst op te slaan. CSV-, XLSX- en OFX-bestanden tot 5 MB, één afschrift per keer. Kies na het delen van een pdf **Bankafschrift**. Er wordt niets geïmporteerd voordat je het voorbeeld bevestigt.
+
 ## Naar welk account een transactie gaat
 
 Heb je meerdere accounts, dan stelt het voorbeeld per regel voor waar die hoort: een winkel waarvan je de laatste aankopen in **Huis** vastlegde, wordt voor **Huis** voorgesteld, met de categorie die je daar gebruikt. Een winkel die je in meerdere accounts gebruikt, of een nieuwe, blijft in het huidige account.
@@ -7738,6 +7786,7 @@ Verkopers worden automatisch aangemaakt wanneer je uitgaven toevoegt — via han
 
 De app leert van je correcties. Elke keer dat je de categorie wijzigt van een uitgave met een verkopernaam, wordt automatisch een **categorieregel** opgeslagen. Zodra die verkoper weer opduikt — in een geïmporteerd bankafschrift of Wise-CSV, op een gescande bon, of via een automatisch vastgelegde bankmelding (Android) — past de app je regel toe en wijst de categorie automatisch toe, zonder handmatige correctie.
 
+- Eén ongewone aankoop verandert de regel niet: heeft een verkoper al een vaste categorie, dan wordt een nieuwe pas geleerd als drie van de laatste tien uitgaven erin staan
 - Geleerde regels verschijnen in de sectie **Categorieregels** onderaan het scherm Verkopers
 - Elke rij toont de verkopernaam en de categorie waarnaar deze wordt toegewezen
 - Tik op het prullenbakpictogram om een regel te verwijderen (de app wijst die categorie dan niet meer automatisch toe)
@@ -9220,6 +9269,10 @@ Huisdieren horen bij een rekening: een gedeelde gezinsrekening heeft een eigen l
 4. Tik op **Huisdier toevoegen**.
 
 Om een huisdier later te wijzigen of te verwijderen, tik je op het potlood op zijn kaart. Bij verwijderen blijven alle uitgaven bestaan; alleen het dier en zijn kostenoverzicht verdwijnen.
+
+## Een huisdier dat er niet meer is
+
+Is een huisdier overleden of heeft het een nieuw thuis, tik dan op het potlood op de kaart en kies **Naar vroegere huisdieren**. Zorgherinneringen stoppen en het dier wordt niet meer voorgesteld bij nieuwe kosten. Alles wat je noteerde blijft: het verhuist naar **Vroegere huisdieren** onderaan de lijst, waar je de kosten kunt openen of het dier kunt **Terughalen**.
 
 ## Herinneringen
 

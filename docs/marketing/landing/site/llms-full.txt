@@ -670,16 +670,16 @@ Yes. On a shared account everyone sees and edits the same expenses and the same 
 **What if I go over my Christmas budget?**
 Check which category went over the limit and decide whether to move money from another one or trim the remaining spending. Write down the reason so you start next year from a more realistic figure.
 
-## Connect Your Budget to Claude or ChatGPT via MCP (Read-Only)
+## Connect Your Budget to Claude or ChatGPT via MCP
 URL: https://ai-budget.pl/blog/en/connect-budget-to-ai-assistant-mcp/
 
-**You can add AI Budget to your AI assistant as a custom connector, then ask things like "how much did I spend on groceries last month?" and get an answer worked out from your real expenses.** The assistant can only read. It cannot add, change or delete anything, and you decide which accounts it sees. Setup takes about two minutes. (As of December 2026.)
+**You can add AI Budget to your AI assistant as a custom connector, then ask things like "how much did I spend on groceries last month?" and get an answer worked out from your real expenses.** By default the assistant can only read, and you decide which accounts it sees. It can make changes only if you explicitly allow them. Setup takes about two minutes. (As of December 2026.)
 
 ## What is MCP, in two sentences
 
 MCP (Model Context Protocol) is an open standard that lets an AI assistant call tools in another service, instead of guessing from what it was trained on. AI Budget publishes one such connector, so an assistant that supports custom MCP connectors can look up your expenses, income and budgets when you ask.
 
-The connector address is:
+The [MCP connector page](/en/mcp/) sums up the essentials. The connector address is:
 
 ```
 https://api.ai-budget.pl/mcp
@@ -699,7 +699,7 @@ https://api.ai-budget.pl/mcp
 2. Paste `https://api.ai-budget.pl/mcp` as the address and confirm.
 3. Claude opens an AI Budget page in your browser. Sign in as usual.
 4. The page shows the assistant's own name and a note that it was **registered automatically by an AI assistant**. That note is honest: AI Budget has not vetted that assistant, so connect only an assistant you started yourself.
-5. Tick the accounts the assistant may use and tap **Allow**. The button stays disabled until at least one account is ticked.
+5. Tick the accounts the assistant may use and tap **Allow**. The button stays disabled until at least one account is ticked. Leave the **Allow changes** switch off if the assistant should only read.
 6. Go back to the chat and ask a question.
 
 ### In other assistants
@@ -717,18 +717,22 @@ The assistant picks the right tool on its own. Questions that work well:
 - "Am I on track with my monthly budget?"
 - "What was my income minus expenses for each of the last six months?"
 - "Find expenses over 200 zł in a given category."
+- "Where was butter cheapest?"
+- "Who still owes me money?"
 
 Because the assistant reads real rows, it can combine them in ways a fixed report cannot: compare periods, spot repeating charges, or draft a short summary for you to paste into a note. For the broader picture of how AI fits into budgeting, see [how AI helps with budgeting](/blog/en/how-ai-helps-budgeting/).
 
 ## What the assistant can read
 
-The connector exposes nine read-only tools. In plain language, the assistant can:
+In plain language, the assistant can:
 
 - list the accounts you connected;
 - list expenses, with filters for date range, category, text in the description or notes, and amount;
 - open one expense, including its line items;
 - list incomes and open one income;
-- list your categories;
+- search receipt items and compare product prices in the shops you use;
+- list your categories, tags and projects;
+- check debts, shopping lists and savings goals;
 - list your budgets and open one, with progress for the current period;
 - compute spending totals for a period: overall, by category, or by month.
 
@@ -736,13 +740,18 @@ Long lists come in pages of up to 200 rows, and the assistant fetches further pa
 
 ## What the assistant cannot do
 
-- **It cannot change anything.** There is no tool for adding, editing or deleting expenses, income or budgets. The connector is read-only by design.
+- **It cannot change anything without your permission.** While the **Allow changes** switch is off, the assistant has read access only.
+- **It cannot change budgets.** Even with permission it can edit only expenses, income and shopping lists.
 - **It cannot see receipt photos.** Photos and PDFs attached to expenses are not available through it.
 - **It cannot see accounts you did not tick.**
 - **It does not get your password.** You sign in on AI Budget's own page.
 - **It cannot read fully encrypted accounts.** An account with full encryption (amounts encrypted too) cannot be connected at all. An account with text encryption can be connected, but descriptions, notes, merchants, item names and tags stay hidden. See the [help page on connected apps](/help/en/connected-apps/) for how encryption levels work with connected apps.
 
 In a shared account, remember the assistant sees everyone's entries there, not only yours. Every owner and editor of that account sees the connection under **Connected apps**.
+
+## How to let the assistant make changes
+
+The approval page has an **Allow changes** switch, off by default. With it on, the assistant can also add, change and delete expenses and income, and add, tick off and remove shopping-list items, for example "add 23.50 at Lidl for groceries". Entries it adds show **Added via** and its name in the app. Text-encrypted accounts stay read-only. To take the permission back, connect the assistant again with the switch off.
 
 ## Privacy and how to disconnect
 
@@ -752,7 +761,8 @@ You can cut an assistant off at any time: open **Settings → Connected apps** i
 
 ## Limitations
 
-- Read-only means no "add this to my budget" from the chat. To log spending, use the app: by [scanning a receipt](/blog/en/receipt-scanner-app/), by voice, or by typing.
+- Without **Allow changes** you cannot say "add this to my budget" in the chat. In that case, log spending in the app: by [scanning a receipt](/blog/en/receipt-scanner-app/), by voice, or by typing.
+- An assistant connected before December 2026 does not see debts, shopping lists or savings goals. Remove the connector and add it again.
 - The assistant answers from what is in AI Budget. If an expense was never logged, it does not exist for the assistant.
 - Results from very long lists depend on the assistant paging through them. For a precise figure, ask for a total by category or by month, which AI Budget computes itself.
 - Support for custom connectors, and the exact menus, are controlled by each assistant vendor and can change.
@@ -765,7 +775,7 @@ Connecting uses no separate AI Budget fee that we could find, and there is no pa
 ## FAQ: connecting AI Budget to an AI assistant
 
 **Can the assistant change or delete my expenses?**
-No. The connector has no write tools at all: the assistant can read expenses, income, categories, budgets and spending totals, and nothing else. It cannot add, edit or delete anything, and it cannot download receipt photos.
+Not by default: it has read access only. It can do so only if you turn on **Allow changes** on the approval page. It can never change budgets, and it cannot download receipt photos.
 
 **Which assistants work with it?**
 Any assistant that supports custom MCP connectors and lets you enter a server address. Claude is the one with the steps described above. For ChatGPT and others, availability depends on your plan and on the assistant's connector features.
@@ -3888,6 +3898,12 @@ For expenses, the long-press menu also includes **Select multiple**. Tap it to t
 
 Use the floating **+** button (bottom-right) to add a new transaction.
 
+### Filters
+
+On a phone, the **Filters** button to the left of the periods opens everything else you can filter by: category, merchant, payment method, **Unchecked only** and **Recurring only**. What is applied shows as chips above the list; tap a chip to remove it.
+
+**Find the biggest purchases.** On a phone, open **Filters → Sorting** and pick **Largest first** or **Smallest first**; on a computer, click the **Amount** column heading. The whole period you are looking at is reordered, and each row keeps its date. Amounts in different currencies are compared by their value in your main currency.
+
 ### Saved views
 
 When you have filters or a search active, tap **+ Save view**, name it and it appears as a chip above the list. Tap a chip to reapply it; long-press to rename or delete. Periods are saved relative ("this month"). The free plan keeps 5 views, Pro keeps unlimited. Views are stored on this device.
@@ -3971,6 +3987,8 @@ Link expenses to projects for grouped tracking:
 - Tap **+** to create a new project
 - View project spending totals in the Projects section
 - Change or remove the project later — open the expense, tap **Edit**, then pick a different project or tap **Clear**
+- Add many past expenses at once: select them in the transaction list and choose **Set project**, or open the project and tap **Add expenses** to pick from expenses that are in no project
+- Before anything is saved you see how much is being added and how many rows move from another project. The same picker offers **Remove from project**. This needs an internet connection
 
 ### Merchant
 
@@ -4005,6 +4023,8 @@ When you pay, tap the reminder or **Record** next to the bill: the form opens wi
 > **Tip:** You don't have to decide this when you first log the expense. Open any expense that isn't part of a series yet, tap **Edit**, turn on **Repeat**, pick a period, and save — the same toggle as on the create form.
 
 An expense that's already part of a series shows a **Part of a recurring series** banner on its details screen instead of the toggle, with the period (e.g., "Repeats Monthly"). Tap **Stop Recurring** to end the series — past payments stay, only the reminders stop.
+
+**A series with an end.** For a 12-month contract or fees that stop in June, set **Ends** under the period: **Never**, **On date**, or **After N** payments. No reminders or forecasts appear after that. The banner of an existing series shows how many payments are left and until when; tap **Change** to edit the end (this needs a connection). When the series finishes, you get one notification with the total recorded in it. Buying something in parts? Use an instalment plan instead.
 
 Recurring expenses carry a repeat icon in the transactions list. To see only them, turn on **Recurring only** above the list (on a computer, also in the filter panel).
 
@@ -4280,6 +4300,12 @@ Send the photos one after another. The first photo is read at once. While its co
 
 If a receipt can't be read, choose **Enter manually** in the error message. The new-expense form opens with your photo or PDF already attached: tap it to zoom in and read off the amount and date, then save. The file is stored with the expense and appears among your saved receipts. When you shared several files, saving takes you on to the next one.
 
+### No Signal: Read It Later
+
+If there is no connection when you scan a photo, the app offers **Save and read later**. The photo stays on your device, and a **Receipts waiting** row appears above your transactions. When you are back online the app tells you; tap a receipt to read it and confirm it as usual. Nothing is read or saved on its own, and reading it counts towards your AI limit at that moment. If the receipt prints no date, the day you photographed it is used.
+
+You can delete a waiting photo with the cross on its thumbnail. Photos wait in the account you took them in, up to 20 at a time, and are deleted when you sign out. PDFs cannot be queued. In the browser, clearing site data also removes them.
+
 ### Already-Scanned Receipts
 
 The app warns you before a receipt ends up in your expenses twice:
@@ -4287,7 +4313,8 @@ The app warns you before a receipt ends up in your expenses twice:
 - **The same file again** — if you pick a photo or PDF that was already scanned and saved, you are asked *before* it is read, so no AI request is spent. Choose **Open** to see the saved expense, **Scan anyway** to read it again, or **Cancel**.
 - **The same receipt, new photo** — after reading, if an expense with the same store, amount and date (±1 day) already exists, the confirmation screen shows a yellow notice with an **Open** button. You can still save: it may be a genuine second purchase.
 - **Already recorded by your bank** — if the matching expense came from a bank notification or a bank statement import, the notice says so and offers **Merge into one expense**. With it ticked, saving keeps the receipt (its items, photo and category) and replaces the bank entry, so the purchase is counted once. The box starts unticked when only the amount and date matched — check before merging.
-- **Already added by hand** — if you entered this purchase yourself earlier — typed, by voice or as a message to the bot (say, „Netto”, while the receipt prints „Netto nr 541”), the notice says so and offers the same **Merge into one expense**. This box starts unticked, because a hand-entered expense can be a separate purchase — tick it if it is the same one. The receipt replaces your entry; your notes, tags and project carry over. If you leave it, the pair also shows up later in alerts with a merge button.
+- **Already added by hand** — if you entered this purchase yourself earlier — typed, by voice or as a message to the bot (say, „Netto”, while the receipt prints „Netto nr 541”), the notice says so and offers the same **Merge into one expense**. This box starts unticked, because a hand-entered expense can be a separate purchase — tick it if it is the same one. The receipt replaces your entry; your notes, tags and project carry over. If you leave it, the pair also shows up later in alerts with a merge button. If the shop names differ, the match is offered on the amount and date alone, but only when the amount is not a round number — for example, you noted the marketplace and the receipt names the seller.
+- **Already saved from a screenshot** — if you had scanned an order or payment screenshot without a list of products, and now add the itemised receipt for the same amount and date, the same **Merge into one expense** is offered, even when the shop name differs (the marketplace on one, the seller on the other). This box starts unticked: check that it is the same purchase.
 
 The Telegram, WhatsApp and Slack bots give the same warnings, with a **Scan anyway** button. When the match is your own entry or the bank's copy, pressing **Add expense** asks whether to merge: **Merge** keeps the receipt and folds the other entry into it, **Keep both** saves the receipt separately.
 
@@ -4536,6 +4563,12 @@ Tap any budget to see its full details:
 ### Actions:
 - **Edit** (pencil icon) — modify name, amount, categories, period, or alert threshold
 - **Delete** — remove the budget (with confirmation)
+
+## Change the limit for one period
+
+A holiday month or a move does not have to look like a failure. On the budget details, tap **Change for this period** or **Change for next period**, enter the limit and, if you like, a note. It applies to that period only: progress, the forecast, alerts and history use it, and the usual limit comes back afterwards. In the history chart an adjusted period is marked with **\*** and shows both limits. **Back to the usual limit** removes the change.
+
+This needs a connection. Custom budgets have a single period, so edit the amount instead. The category limits of a budget split across several categories stay as they are. Accounts with encrypted amounts do not have this option, and accounts with text encryption have no note.
 
 ## Spending History
 
@@ -5365,6 +5398,17 @@ The account owner has no override. Only you can edit, delete or unhide your priv
 - **Editor** — can add and edit expenses, income, and budgets
 - **Viewer** — can only view data (read-only access)
 
+## Handing an Account Over
+
+If you stop managing a shared, business, investment or trip account, make another member its Owner so that its history stays in use.
+
+1. Open the account and find the person under **Members**
+2. Tap the **key icon** next to them and tap **Send offer**
+
+Nothing changes until they accept: they get a notification, open the account and tap **Accept** or **Decline**. After accepting they are the Owner and you are an Editor, so you can leave. The offer is valid for 14 days and you can cancel it until then.
+
+Accepting needs room for one more account on the new Owner's plan, and only one business and one investment account per person is allowed. Member limits then follow the new Owner's plan. On an end-to-end encrypted account the person needs the encryption key first. Personal accounts cannot be handed over.
+
 ## Archiving an Account
 
 For an account you no longer use but want to keep: a closed side business, a household you stopped sharing. Only the Owner can do it, and it can be undone at any time. Trips have their own **Archive trip**, and your default account cannot be archived.
@@ -5620,6 +5664,12 @@ You can move either side to any other account you belong to — including a chan
 Recording, editing and deleting transfers works offline: the change stays on your device and is pushed the next time the Wallet screen opens with a connection. If the server refuses a change — for example because you no longer have access to one of the accounts you picked — the app tells you and the transfer is left exactly as it was.
 
 In a shared account, every member sees the transfers that touch it, whoever recorded them; the account's balance always counted them anyway. Any member who could have made the transfer — that is, who belongs to both accounts and isn't a viewer on the paying side — can also correct or delete it.
+
+### Turning an entry into a transfer
+
+Money you moved between your own accounts is sometimes recorded as spending or income (a bank import, a voice entry, a chat bot). Open that entry and tap **This was a transfer**, choose the other account and confirm. If the other account already has the matching entry (same amount, up to 3 days apart), you can merge both into one transfer. When the currencies differ, check the amount on the other side. **Undo** in the confirmation brings the entries back.
+
+Receipts, items, tags and documents stay with the original entry and are not shown on the transfer. Debts, split, group, planned, repeating and encrypted entries cannot be converted. You need a connection, and edit rights on both accounts. Importing the same bank statement again does not recreate the entry.
 
 ## Supported Currencies
 
@@ -5879,11 +5929,13 @@ Access via **Settings → Reference data → Vehicles**. Vehicles belong to the 
 
 See what your car costs in fuel. Add a vehicle with its name and fuel type (petrol, diesel, LPG, electric, hybrid or other). Each vehicle shows its consumption per 100 km, the fuel cost per 100 km and per km in your display currency, the number of fill-ups and the distance covered. Tap **Show fill-ups** for the list.
 
-To log a fill-up, open a fuel expense: when the account has a vehicle, the expense shows a **Fill-up** section. Tap **Mark as a fill-up** and enter the amount (litres, or kWh for an electric car), the odometer reading and whether you filled the tank to the top. Consumption is measured between full tanks, so the figures appear after two full-tank fill-ups; a partial fill-up is counted into the next full one. No litres or odometer at hand? Leave both empty: the purchase still counts as fuel in the cost of ownership, just not in consumption.
+To log a fill-up, open a fuel expense: when the account has a vehicle, the expense shows a **Fill-up** section. Tap **Mark as a fill-up** and enter the amount (litres, or kWh for an electric car), the odometer reading and whether you filled the tank to the top. Consumption is measured between full tanks, so the figures appear after two full-tank fill-ups; a partial fill-up is counted into the next full one. Don't know the odometer? Leave it empty: the litres are counted into the next full tank that has a reading. Neither at hand? Leave both empty: the purchase still counts as fuel in the cost of ownership, just not in consumption.
 
 Other car costs count too. On any expense, the **Car** section lets you pick the vehicle and the kind: fuel, service, insurance, parking, taxes & fees or other (litres and odometer are asked only for fuel). In the vehicle's sheet, **Categories of this vehicle** makes it automatic: pick a kind, tap the categories (for example "Car insurance" as insurance), and their expenses count for the car — past ones as soon as you save, new ones as they arrive. The card then shows the last 12 months: the total, the monthly average, each kind, and all costs per km. Vehicles need an internet connection. Deleting a vehicle keeps the expenses; only the vehicle and its statistics go. Many at once: on the Transactions screen, search (for example "Benzyna" or "Parking"), select the expenses and choose **Assign to vehicle**, then the vehicle and the kind. Fill-ups that already have litres stay as they are.
 
 **Renewals.** In the vehicle's sheet, set the next insurance renewal, the next inspection, the next service date and the odometer reading for the next service (all optional; tap the cross to clear one). You get a reminder 14 and 2 days before each date, and once when a fill-up's odometer comes within 500 km of the service target. Dates due within 30 days or already past appear as chips on the vehicle's card and on its screen, which also has a **Renewals** card listing every date. When you mark an expense as insurance or service, the app offers to move that renewal a year forward; nothing changes unless you confirm. If a car insurance policy is linked to the vehicle, the insurance date and its reminders (30 and 7 days before) come from the policy.
+
+**A car you sold.** In the vehicle's sheet tap **Archive** and, if you like, enter the sale date and price. Reminders stop and the car is no longer offered for new costs, but nothing is deleted: it moves to **Archived vehicles** at the bottom of the list, showing all recorded costs, what it sold for and the difference. **Restore** brings it back; **Sale details** corrects the date or price. A linked insurance policy is not changed — close it in Insurance if it has ended.
 
 ## Utilities
 
@@ -6391,6 +6443,8 @@ To unlock:
 3. Enter your encryption passphrase
 4. Your data becomes readable again
 
+On the phone, a new or renamed tag or project made on an encrypted account is kept on the device until encryption is unlocked, and is sent after that. It is never uploaded as readable text.
+
 ## What Gets Encrypted
 
 Encryption works in two tiers:
@@ -6409,6 +6463,8 @@ Encryption works in two tiers:
 | Amounts, dates, currencies | No — stays in plaintext |
 
 **Server features** (analytics, budget alerts, AI insights) continue to work because amounts and dates remain accessible.
+
+For names that are required (categories, tags, projects, budgets) the server receives a code instead. Anything the server writes itself, such as reports or bot replies, shows that code in place of the name.
 
 ### Tier 2 — Full Encryption (opt-in)
 
@@ -7676,6 +7732,8 @@ More banks are added over time. If yours isn't listed yet, use **Other** and map
 
 The app skips rows that already exist in your account by matching on date, amount, and currency — importing the same file twice won't create duplicates. Matched rows are unchecked by default; re-check one if it's genuinely a separate transaction.
 
+**Straight from your bank app (Android):** export the statement, tap **Share** and choose **AI Budget** — the preview opens at once, with no need to save the file first. CSV, XLSX and OFX files up to 5 MB, one statement at a time. After sharing a PDF, choose **Bank statement**. Nothing is imported until you confirm the preview.
+
 ## Which account each entry goes to
 
 If you keep money in several accounts, the preview suggests where each row belongs: a shop whose last purchases you recorded in **House** is suggested for **House**, with the category you use for it there. A shop you use in several accounts, or a new one, stays in the current account.
@@ -7849,6 +7907,7 @@ Merchants are created automatically when you add expenses — from manual entry,
 
 The app learns from your corrections. Every time you change the category of an expense that has a merchant name, a **category rule** is saved automatically. The next time that merchant shows up — in an imported bank statement or Wise CSV, a scanned receipt, or an auto-captured bank notification (Android) — the app applies your rule and assigns the category without any manual fix.
 
+- One unusual purchase does not change the rule: if a merchant already has a usual category, a new one is learned only after three of its latest ten expenses are in it
 - Learned rules appear in the **Category rules** section at the bottom of the Merchants screen
 - Each row shows the merchant name and the category it maps to
 - Tap the trash icon to delete a rule (the app will no longer auto-assign that category)
@@ -9338,6 +9397,10 @@ Pets belong to an account: a shared family account has its own list, separate fr
 4. Tap **Add pet**.
 
 To change or remove a pet later, tap the pencil on its card. Deleting a pet keeps all the expenses; only the pet and its cost history go.
+
+## A pet that is gone
+
+If a pet has died or found a new home, tap the pencil on its card and choose **Move to past pets**. Care reminders stop and the pet is no longer offered for new costs. Everything you recorded stays: the pet moves to **Past pets** at the bottom of the list, where you can open its costs or **Bring back** the pet.
 
 ## Reminders
 

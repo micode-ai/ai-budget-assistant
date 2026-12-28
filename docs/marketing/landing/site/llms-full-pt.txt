@@ -1009,6 +1009,12 @@ Nas despesas, o menu de toque longo inclui também **Selecionar vários**. Toque
 
 Use o botão flutuante **+** (canto inferior direito) para adicionar uma nova transação.
 
+### Filtros
+
+No telemóvel, o botão **Filtros**, à esquerda dos períodos, abre os restantes filtros: categoria, comerciante, método de pagamento, **Só por conferir** e **Só recorrentes**. Os filtros ativos aparecem como chips por cima da lista; toque num chip para o remover.
+
+**Encontrar as maiores compras.** No telemóvel, abra **Filtros → Ordenação** e escolha **Maiores primeiro** ou **Menores primeiro**; no computador, clique no cabeçalho da coluna **Valor**. Todo o período que está a ver é reordenado e cada linha mantém a sua data. Os valores em moedas diferentes são comparados pelo seu valor na sua moeda principal.
+
 ### Vistas guardadas
 
 Com filtros ou pesquisa ativos, toque em **+ Guardar vista**, dê-lhe um nome e aparece como chip por cima da lista. Toque no chip para a reaplicar; prima longamente para mudar o nome ou eliminar. Os períodos são guardados de forma relativa («este mês»). O plano gratuito guarda 5 vistas, o Pro sem limite. As vistas ficam neste dispositivo.
@@ -1092,6 +1098,8 @@ Associe despesas a projetos para as acompanhar em conjunto:
 - Toque em **+** para criar um novo projeto
 - Veja os totais gastos por projeto na secção Projetos
 - Mude ou remova o projeto mais tarde — abra a despesa, toque em **Editar** e escolha outro projeto ou toque em **Limpar**
+- Adicione várias despesas antigas de uma vez: selecione-as na lista de transações e escolha **Definir projeto**, ou abra o projeto e toque em **Adicionar despesas** para escolher entre as despesas sem projeto
+- Antes de guardar, vê quanto é adicionado e quantas despesas saem de outro projeto. No mesmo sítio está **Remover do projeto**. Requer ligação à internet
 
 ### Comerciante
 
@@ -1126,6 +1134,8 @@ Quando pagar, toque no lembrete ou em **Registar** junto à conta: abre-se o for
 > **Dica:** Não tem de decidir isto quando regista a despesa pela primeira vez. Abra qualquer despesa que ainda não faça parte de uma série, toque em **Editar**, ative **Repetir**, escolha o período e guarde — é o mesmo interruptor do formulário de criação.
 
 Uma despesa que já faz parte de uma série mostra, no ecrã de detalhes, a faixa **Faz parte de uma série recorrente** em vez do interruptor, com o período (por exemplo, «Repete-se mensalmente»). Toque em **Parar recorrência** para terminar a série — os pagamentos já registados mantêm-se, só os lembretes param.
+
+**Uma série com fim.** Para um contrato de 12 meses ou mensalidades que acabam em junho, defina **Termina** por baixo do período: **Nunca**, **Numa data** ou **Após N** pagamentos. Depois disso não há lembretes nem valores nas previsões. A faixa de uma série existente mostra quantos pagamentos faltam e até quando; toque em **Alterar** para mudar o fim (requer ligação). Quando a série termina, recebe uma notificação com o total registado nela. Está a pagar uma compra em prestações? Use um plano de prestações.
 
 As despesas recorrentes têm um ícone de repetição na lista de movimentos. Para ver só essas, ative **Só recorrentes** por cima da lista (no computador, também no painel de filtros).
 
@@ -1401,6 +1411,12 @@ Envie as fotografias uma a seguir à outra. A primeira fotografia é lida de ime
 
 Se um talão não puder ser lido, escolha **Introduzir manualmente** na mensagem de erro. O formulário de nova despesa abre com a sua fotografia ou PDF já anexado: toque para ampliar e ler o valor e a data e depois guarde. O ficheiro fica guardado com a despesa e aparece entre os talões guardados. Se partilhou vários ficheiros, ao guardar passa para o seguinte.
 
+### Sem rede: ler mais tarde
+
+Se não houver ligação ao digitalizar uma fotografia, a aplicação propõe **Guardar e ler mais tarde**. A fotografia fica no dispositivo e por cima das transações aparece a linha **Recibos em espera**. Quando voltar a ter ligação, a aplicação avisa; toque num recibo para o ler e confirmar como habitualmente. Nada é lido nem guardado sozinho, e o limite de IA só é gasto nesse momento. Se o talão não tiver data, usa-se o dia da fotografia.
+
+Pode eliminar uma fotografia em espera na cruz da miniatura. As fotografias esperam na conta em que foram tiradas, até 20 de cada vez, e são eliminadas ao terminar sessão. Os PDF não podem ficar em fila. No navegador, limpar os dados do site também as remove.
+
 ### Talões já digitalizados
 
 A aplicação avisa antes de um talão acabar duas vezes nas suas despesas:
@@ -1408,7 +1424,8 @@ A aplicação avisa antes de um talão acabar duas vezes nas suas despesas:
 - **O mesmo ficheiro outra vez** — se escolher uma fotografia ou um PDF que já foi digitalizado e guardado, é-lhe perguntado *antes* de ser lido, por isso não se gasta nenhum pedido de IA. Escolha **Abrir** para ver a despesa guardada, **Digitalizar mesmo assim** para o ler de novo, ou **Cancelar**.
 - **O mesmo talão, fotografia nova** — depois da leitura, se já existir uma despesa com a mesma loja, o mesmo montante e a mesma data (±1 dia), o ecrã de confirmação mostra um aviso amarelo com um botão **Abrir**. Pode guardar na mesma: pode ser mesmo uma segunda compra.
 - **Já registado pelo banco** — se a despesa correspondente veio de uma notificação bancária ou de uma importação de extrato bancário, o aviso indica-o e oferece **Juntar numa só despesa**. Com a opção marcada, ao guardar mantém-se o talão (os artigos, a fotografia e a categoria) e substitui-se a entrada do banco, para que a compra seja contada uma só vez. A caixa começa desmarcada quando só o montante e a data coincidem — verifique antes de juntar.
-- **Já adicionado à mão** — se registou esta compra antes — escrita, por voz ou numa mensagem ao bot (por exemplo, «Netto», enquanto o talão imprime «Netto nr 541») — o aviso indica-o e oferece a mesma opção **Juntar numa só despesa**. Esta caixa começa desmarcada, porque uma despesa introduzida à mão pode ser uma compra diferente — marque-a se for a mesma. O talão substitui a sua entrada; as notas, as etiquetas e o projeto são transferidos. Se a deixar, o par aparece mais tarde também nos alertas, com um botão para juntar.
+- **Já adicionado à mão** — se registou esta compra antes — escrita, por voz ou numa mensagem ao bot (por exemplo, «Netto», enquanto o talão imprime «Netto nr 541») — o aviso indica-o e oferece a mesma opção **Juntar numa só despesa**. Esta caixa começa desmarcada, porque uma despesa introduzida à mão pode ser uma compra diferente — marque-a se for a mesma. O talão substitui a sua entrada; as notas, as etiquetas e o projeto são transferidos. Se a deixar, o par aparece mais tarde também nos alertas, com um botão para juntar. Se os nomes das lojas forem diferentes, a correspondência é feita só pelo valor e pela data, mas apenas quando o valor não é redondo — por exemplo, anotou a plataforma e o talão indica o vendedor.
+- **Já guardado a partir de uma captura de ecrã** — se antes digitalizou a captura de uma encomenda ou de um pagamento sem lista de produtos e agora adiciona o talão detalhado com o mesmo valor e data, é oferecida a mesma opção **Juntar numa só despesa**, mesmo que o nome da loja seja diferente (a plataforma num, o vendedor no outro). A caixa começa desmarcada: confirme que é a mesma compra.
 
 Os bots de Telegram, WhatsApp e Slack dão os mesmos avisos, com um botão **Ler mesmo assim**. Quando a correspondência é uma entrada sua ou a cópia do banco, ao premir **Adicionar despesa** é perguntado se pretende juntar: **Juntar** mantém o talão e integra nele a outra entrada, **Manter ambos** guarda o talão separadamente.
 
@@ -1657,6 +1674,12 @@ Toque em qualquer orçamento para ver todos os detalhes:
 ### Ações:
 - **Editar** (ícone do lápis) — alterar o nome, o montante, as categorias, o período ou o limiar de alerta
 - **Eliminar** — remover o orçamento (com confirmação)
+
+## Alterar o limite de um só período
+
+Um mês de festas ou uma mudança de casa não tem de parecer um fracasso. Nos detalhes do orçamento, toque em **Alterar para este período** ou **Alterar para o próximo período**, introduza o limite e, se quiser, uma nota. Vale apenas para esse período: o progresso, a previsão, os alertas e o histórico usam-no, e depois volta o limite habitual. No gráfico do histórico, um período alterado tem **\*** e mostra os dois limites. **Voltar ao limite habitual** remove a alteração.
+
+É preciso ligação. Um orçamento personalizado tem um só período, por isso edite o valor. Os limites por categoria de um orçamento com várias categorias não mudam. As contas com valores cifrados não têm esta opção e, com cifragem de texto, não há nota.
 
 ## Histórico de gastos
 
@@ -2487,6 +2510,17 @@ O proprietário da conta também não consegue ver. Só você pode editar, elimi
 - **Editor** — pode adicionar e editar despesas, receitas e orçamentos
 - **Leitor** — só pode ver os dados (acesso só de leitura)
 
+## Transferir uma conta
+
+Se deixar de gerir uma conta partilhada, empresarial, de investimento ou de viagem, torne outro membro proprietário para que o histórico continue a ser útil.
+
+1. Abra a conta e encontre a pessoa em **Membros**
+2. Toque no **ícone de chave** ao lado dela e depois em **Enviar pedido**
+
+Nada muda até a pessoa aceitar: recebe uma notificação, abre a conta e toca em **Aceitar** ou **Recusar**. Depois de aceitar é o Proprietário e passa a ser Editor, podendo sair. O pedido é válido durante 14 dias e pode cancelá-lo até lá.
+
+O plano do novo Proprietário tem de permitir mais uma conta, e cada pessoa só pode ter uma conta empresarial e uma de investimento. Os limites de membros passam a seguir o plano dele. Numa conta com cifragem ponto a ponto, a pessoa precisa primeiro da chave. As contas pessoais não podem ser transferidas.
+
 ## Arquivar uma conta
 
 Para uma conta que já não usa mas quer guardar: uma atividade que fechou ou um agregado que deixou de partilhar. Só o Proprietário o pode fazer e pode ser anulado em qualquer altura. As viagens têm o seu próprio arquivo e a conta predefinida não pode ser arquivada.
@@ -2742,6 +2776,12 @@ Pode mover qualquer um dos lados para qualquer outra conta de que faça parte �
 Registar, editar e eliminar transferências funciona offline: a alteração fica no seu dispositivo e é enviada na próxima vez que o ecrã Carteira for aberto com ligação. Se o servidor recusar uma alteração — por exemplo, porque já não tem acesso a uma das contas escolhidas —, a aplicação avisa e a transferência fica exatamente como estava.
 
 Numa conta partilhada, todos os membros veem as transferências que envolvem essa conta, independentemente de quem as registou; o saldo da conta sempre as contou de qualquer forma. Qualquer membro que pudesse ter feito a transferência — ou seja, que pertença às duas contas e não seja leitor do lado que paga — também a pode corrigir ou eliminar.
+
+### Converter um registo em transferência
+
+O dinheiro movido entre as suas contas fica por vezes registado como despesa ou rendimento (importação bancária, voz, bot). Abra o registo, toque em **Foi uma transferência**, escolha a outra conta e confirme. Se lá já existir o registo oposto (mesmo montante, até 3 dias de diferença), pode juntar ambos numa só transferência. Se as moedas forem diferentes, confirme o montante do outro lado. **Anular** na confirmação repõe os registos.
+
+O talão, os artigos, as etiquetas e os documentos ficam no registo original e não aparecem na transferência. Dívidas e registos divididos, de grupo, planeados, recorrentes ou encriptados não podem ser convertidos. Precisa de ligação e de permissão de edição nas duas contas. Importar novamente o mesmo extrato não recria o registo.
 
 ## Moedas suportadas
 
@@ -3001,11 +3041,13 @@ Aceda em **Definições → Dados de referência → Veículos**. Os veículos p
 
 Veja quanto o carro lhe custa em combustível. Adicione um veículo com nome e tipo de combustível (gasolina, gasóleo, GPL, elétrico, híbrido ou outro). Cada veículo mostra o consumo aos 100 km, o custo do combustível aos 100 km e por km na sua moeda de apresentação, o número de abastecimentos e a distância percorrida. Toque em **Mostrar abastecimentos** para ver a lista.
 
-Para registar um abastecimento, abra uma despesa de combustível: se a conta tiver um veículo, a despesa mostra uma secção **Abastecimento**. Toque em **Marcar como abastecimento** e indique a quantidade (litros, ou kWh num carro elétrico), o conta-quilómetros e se encheu o depósito. O consumo é medido entre depósitos cheios, por isso os valores aparecem após dois abastecimentos de depósito cheio; um abastecimento parcial conta para o seguinte completo. Não tem os litros nem o conta-quilómetros? Deixe ambos vazios: a compra conta como combustível no custo total, só não no consumo.
+Para registar um abastecimento, abra uma despesa de combustível: se a conta tiver um veículo, a despesa mostra uma secção **Abastecimento**. Toque em **Marcar como abastecimento** e indique a quantidade (litros, ou kWh num carro elétrico), o conta-quilómetros e se encheu o depósito. O consumo é medido entre depósitos cheios, por isso os valores aparecem após dois abastecimentos de depósito cheio; um abastecimento parcial conta para o seguinte completo. Não sabe o conta-quilómetros? Deixe-o vazio: os litros somam-se ao próximo depósito cheio que o tenha. Não tem nem os litros nem o conta-quilómetros? Deixe ambos vazios: a compra conta como combustível no custo total, só não no consumo.
 
 Os outros custos do carro também contam. Em qualquer despesa, a secção **Carro** permite escolher o veículo e o tipo: combustível, manutenção, seguro, estacionamento, impostos e taxas ou outro (litros e conta-quilómetros só são pedidos para o combustível). Na ficha do veículo, **Categorias deste veículo** torna isto automático: escolha um tipo, toque nas categorias (por exemplo «Seguro automóvel» como seguro) e as despesas delas contam para o carro — as anteriores assim que guarda, as novas à medida que chegam. O cartão mostra então os últimos 12 meses: o total, a média mensal, cada tipo e todos os custos por km. Os veículos precisam de ligação à internet. Eliminar um veículo mantém as despesas; só desaparecem o veículo e as estatísticas. Vários de uma vez: no ecrã Transações, pesquise (por exemplo «Benzyna» ou «Parking»), selecione as despesas e escolha **Atribuir ao veículo**, depois o veículo e o tipo. Os abastecimentos que já têm litros ficam como estão.
 
 **Prazos.** Na ficha do veículo, defina a próxima renovação do seguro, a próxima inspeção, a próxima revisão e a quilometragem da próxima revisão (tudo opcional; a cruz limpa uma data). Recebe um lembrete 14 e 2 dias antes de cada data, e uma vez quando a quilometragem de um abastecimento ficar a menos de 500 km da revisão. Os prazos nos próximos 30 dias ou já ultrapassados aparecem como etiquetas no cartão do veículo e no seu ecrã, onde o cartão **Prazos** mostra todas as datas. Quando marca uma despesa como seguro ou revisão, a app propõe adiar esse prazo um ano; nada muda sem a sua confirmação. Se houver uma apólice automóvel ligada ao veículo, a data do seguro e os lembretes (30 e 7 dias antes) vêm da apólice.
+
+**Um carro vendido.** Na janela do veículo toque em **Arquivar** e, se quiser, indique a data e o preço de venda. Os lembretes param e o carro deixa de ser sugerido em novas despesas, mas nada é apagado: passa para **Veículos arquivados**, no fim da lista, com todas as despesas registadas, o preço de venda e a diferença. **Restaurar** recupera-o e **Dados da venda** permite corrigir a data ou o preço. A apólice associada não é alterada — se terminou, feche-a em Seguros.
 
 ## Serviços domésticos
 
@@ -3513,6 +3555,8 @@ Para desbloquear:
 3. Introduza a frase-passe de encriptação
 4. Os dados voltam a ficar legíveis
 
+No telemóvel, uma etiqueta ou um projeto novo ou com o nome alterado numa conta encriptada fica no dispositivo até a encriptação ser desbloqueada e só depois é enviado. Nunca é carregado como texto legível.
+
 ## O que é encriptado
 
 A encriptação funciona em dois níveis:
@@ -3531,6 +3575,8 @@ A encriptação funciona em dois níveis:
 | Montantes, datas, moedas | Não — ficam em texto simples |
 
 **As funcionalidades do servidor** (análise, alertas de orçamento, análises de IA) continuam a funcionar porque os montantes e as datas continuam acessíveis.
+
+Nos nomes obrigatórios (categorias, etiquetas, projetos, orçamentos), o servidor recebe um código em vez do nome. O que o próprio servidor escreve, como relatórios ou respostas dos bots, mostra esse código no lugar do nome.
 
 ### Nível 2 — Encriptação total (opcional)
 
@@ -4798,6 +4844,8 @@ Vão sendo adicionados mais bancos ao longo do tempo. Se o seu ainda não estive
 
 A aplicação ignora as linhas que já existem na sua conta, comparando data, valor e moeda — importar o mesmo ficheiro duas vezes não cria duplicados. As linhas coincidentes ficam desmarcadas por predefinição; volte a marcar uma se for mesmo uma transação diferente.
 
+**Diretamente da aplicação do banco (Android):** exporte o extrato, toque em **Partilhar** e escolha **AI Budget** — a pré-visualização abre de imediato, sem guardar o ficheiro antes. Ficheiros CSV, XLSX e OFX até 5 MB, um extrato de cada vez. Ao partilhar um PDF, escolha **Extrato bancário**. Nada é importado até confirmar a pré-visualização.
+
 ## Para que conta vai cada registo
 
 Se tiver várias contas, a pré-visualização sugere a que pertence cada linha: uma loja cujas últimas compras registou em **Casa** é sugerida para **Casa**, com a categoria que lá usa. Uma loja usada em várias contas, ou uma nova, fica na conta atual.
@@ -4971,6 +5019,7 @@ Os comerciantes são criados automaticamente quando adiciona despesas — por in
 
 A aplicação aprende com as suas correções. Sempre que altera a categoria de uma despesa que tem nome de comerciante, é guardada automaticamente uma **regra de categoria**. Da próxima vez que esse comerciante aparecer — num extrato bancário importado ou num CSV do Wise, num talão digitalizado ou numa notificação bancária capturada automaticamente (Android) — a aplicação aplica a sua regra e atribui a categoria sem qualquer correção manual.
 
+- Uma compra invulgar não altera a regra: se um comerciante já tem uma categoria habitual, uma nova só é aprendida quando três das suas últimas dez despesas estiverem nela
 - As regras aprendidas aparecem na secção **Regras de categoria**, no fundo do ecrã Comerciantes
 - Cada linha mostra o nome do comerciante e a categoria a que corresponde
 - Toque no ícone do caixote do lixo para eliminar uma regra (a aplicação deixa de atribuir essa categoria automaticamente)
@@ -6460,6 +6509,10 @@ Os animais pertencem a uma conta: uma conta familiar partilhada tem a sua própr
 4. Toque em **Adicionar animal**.
 
 Para alterar ou eliminar um animal mais tarde, toque no lápis do seu cartão. Ao eliminar, todas as despesas ficam; só o animal e o seu histórico de custos desaparecem.
+
+## Um animal que já não está
+
+Se o animal morreu ou tem uma nova casa, toque no lápis no cartão dele e escolha **Mover para animais anteriores**. Os lembretes de cuidados param e deixa de ser sugerido em novas despesas. Tudo o que registou mantém-se: passa para **Animais anteriores**, no fim da lista, onde pode ver as despesas ou **Trazer de volta** o animal.
 
 ## Lembretes
 

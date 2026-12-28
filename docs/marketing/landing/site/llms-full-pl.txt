@@ -1410,6 +1410,17 @@ Według [pomocy banku](https://www.erste.pl/klient-indywidualny/bankowosc-intern
 
 W bankowości internetowej eWyciąg jest też w formatach HTML, CSV i XML, ale do importu wybierz PDF, bo dla niego aplikacja ma czytnik.
 
+### Nie widzisz eWyciągu w aplikacji Erste?
+
+Najczęściej są dwa powody:
+
+- **eWyciągi są wyłączone.** W aplikacji wejdź w **Ustawienia** → **Ustawienia bezpieczeństwa** → **e-Wyciągi** i włącz je suwakiem przy swoim koncie. Według [strony banku](https://www.erste.pl/klient-indywidualny/bankowosc-internetowa/erste-internet/ewyciag) usługa jest bezpłatna.
+- **To konto firmowe.** W aplikacji mobilnej eWyciągi mają tylko klienci indywidualni. Wyciąg z konta firmowego wygenerujesz w bankowości internetowej ([Erste o aplikacji](https://www.erste.pl/klient-indywidualny/bankowosc-internetowa/erste-mobile), stan na grudzień 2026).
+
+### Wyciąg z Erste po angielsku
+
+Erste wystawia wyciągi tylko po polsku, nawet gdy aplikacja jest ustawiona na angielski. Do języka aplikacji dopasowują się za to potwierdzenia przelewów ([pytania i odpowiedzi Erste](https://www.erste.pl/klient-indywidualny/bankowosc-internetowa/erste-mobile), stan na grudzień 2026). Jeśli urząd lub ambasada wymaga dokumentu po angielsku, zapytaj, czy wystarczą potwierdzenia, czy potrzebne jest tłumaczenie wyciągu.
+
 ### Historia rachunku w CSV
 
 Zamiast miesięcznego wyciągu możesz pobrać historię z dowolnego okresu: **Twoje produkty** → **Historia**, ustaw filtry (daty, wpływy lub wydatki) i zapisz ją w formacie CSV. Taki plik wgrasz przez **Rozpoznaj automatycznie (dowolny bank)**. Za pierwszym razem aplikacja zapyta o zgodę na rozpoznanie kolumn przez AI (wysyła tylko nagłówek i do dziesięciu przykładowych wierszy), a ty sprawdzisz w podglądzie, która kolumna jest datą, kwotą i opisem. Import CSV nie wymaga planu Pro.
@@ -1455,6 +1466,14 @@ Nie. Erste ma dedykowany czytnik PDF dostępny bez planu Pro. Płatny jest dopie
 **Czy Erste Bank udostępnia CSV?**
 
 Tak. Historię rachunku (**Twoje produkty** → **Historia**) zapiszesz w CSV, a eWyciąg w bankowości internetowej jest też w CSV, HTML i XML. Plik CSV wgraj przez „Rozpoznaj automatycznie (dowolny bank)”. Dla wyciągu PDF aplikacja ma osobny czytnik.
+
+**Jak pobrać wyciąg z konta firmowego Erste?**
+
+W bankowości internetowej, nie w aplikacji. Według Erste eWyciągi w aplikacji mobilnej są dostępne tylko dla klientów indywidualnych.
+
+**Czy wyciąg z Erste można pobrać po angielsku?**
+
+Nie. Wyciągi są tylko po polsku, także przy angielskiej wersji aplikacji. W języku aplikacji są natomiast potwierdzenia przelewów.
 
 **Czy to ten sam bank co Santander?**
 
@@ -1768,13 +1787,32 @@ Według [strony PKO BP o wyciągach](https://www.pkobp.pl/klient-indywidualny/ap
 2. Wybierz **Szczegóły** → **Korespondencja z banku**.
 3. Kliknij **Pobierz wyciąg** i wybierz dokument.
 
-W aplikacji IKO bank opisuje pod **Ustawienia → Dane i personalizacja → Moje dane → Korespondencja z banku** tylko zmianę formy wyciągu (papierowy lub elektroniczny), nie jego pobranie. [Centrum wsparcia PKO BP](https://www.pkobp.pl/klient-indywidualny/aplikacja-iko-ipko/centrum-wsparcia-bankowosci-elektronicznej/korzystanie) też kieruje po wyciąg do serwisu internetowego, więc pobierz go na komputerze.
+### Jak pobrać wyciąg z PKO na telefonie, w aplikacji IKO?
+
+Według [centrum wsparcia PKO BP](https://www.pkobp.pl/klient-indywidualny/aplikacja-iko-ipko/centrum-wsparcia-bankowosci-elektronicznej/korzystanie) (stan na grudzień 2026) wyciąg z konta pobierzesz w serwisie internetowym iPKO, a w aplikacji mobilnej tylko **potwierdzenie przelewu** w PDF. Jeśli masz pod ręką sam telefon, zaloguj się do iPKO w przeglądarce telefonu.
+
+W IKO pod **Ustawienia → Dane i personalizacja → Moje dane → Korespondencja z banku** zmienisz formę wyciągu z papierowej na elektroniczną, ale nie pobierzesz dokumentu.
+
+### Wyciąg za 3 miesiące albo inny okres
+
+Miesięczny wyciąg obejmuje stały okres. Gdy potrzebujesz trzech miesięcy do własnych rozliczeń, ustaw zakres dat w historii operacji i pobierz ją jako CSV (niżej). Jeśli dokument ma trafić do banku lub urzędu, najpierw zapytaj, czy przyjmą historię operacji, czy wymagają wyciągów. Opłat za wyciąg na żądanie nie podajemy, bo nie znaleźliśmy ich na stronach pomocy PKO BP. Sprawdź aktualną taryfę banku.
 
 ### Historia operacji w CSV, czyli plik do importu
 
 Do budżetu wygodniej wgrać historię operacji niż miesięczny wyciąg: wybierasz dowolny zakres dat, a czytnik PKO BP w aplikacji jest napisany właśnie pod plik CSV z historii. Historię znajdziesz w iPKO w **Moje produkty** → konto → **Operacje na koncie**, a w IKO w **Szczegóły konta → Historia** ([PKO BP o historii konta](https://www.pkobp.pl/aktualnosci/bankowosc-elektroniczna/zmiany-w-historii-konta-aplikacja-serwis)). Ustaw zakres dat i pobierz listę operacji w formacie CSV. Strony banku nie podają nazwy przycisku eksportu dla kont osobistych, więc jeśli zobaczysz kilka formatów, wybierz CSV. Opcja **Pobierz raport JPK_WB** spod trzech kropek to raport dla urzędu skarbowego w XML, nie historia do budżetu.
 
 Pobierz od razu dłuższy okres, na przykład trzy miesiące, bo nakładające się zakresy nie powodują duplikatów.
+
+## Jak otworzyć CSV z PKO BP w Excelu?
+
+Plik CSV z iPKO ma pola rozdzielone **przecinkami**, a kwoty z **kropką** dziesiętną, np. `-64.10`. Polski Excel zwykle oczekuje średnika i przecinka, więc po dwukrotnym kliknięciu wszystko może trafić do jednej kolumny, a kwoty zostaną tekstem. Zamiast tego:
+
+1. Otwórz pusty arkusz i wybierz **Dane → Z pliku tekstowego/CSV**.
+2. Wskaż plik i ustaw ogranicznik **Przecinek**. Jeśli polskie litery są zniekształcone, zmień **Pochodzenie pliku**, np. na UTF-8.
+3. Kliknij **Przekształć dane**. Dla kolumny **Kwota** wybierz zmianę typu **Używając ustawień regionalnych**: liczba dziesiętna, angielski (Stany Zjednoczone).
+4. Załaduj dane do arkusza.
+
+Nazwy sklepów szukaj w kolumnach bez nagłówka na końcu wiersza. PKO wpisuje tam lokalizację płatności kartą. Do importu w aplikacji używaj oryginalnego pliku, nie kopii zapisanej w Excelu, bo Excel może zmienić separator i zapis kwot.
 
 ## Jak zaimportować plik z PKO BP?
 
@@ -1808,6 +1846,14 @@ Więcej ogólnych wskazówek znajdziesz w poradniku [Jak zaimportować wyciąg b
 **Jak wyeksportować historię z PKO BP do CSV?**
 
 W iPKO wejdź w Moje produkty, wybierz konto i otwórz Operacje na koncie, ustaw zakres dat i pobierz listę operacji jako CSV. Miesięczny wyciąg jest w innym miejscu: Moje produkty → konto → Szczegóły → Korespondencja z banku → Pobierz wyciąg. Do importu lepsza jest historia w CSV.
+
+**Czy wyciąg z PKO pobiorę w aplikacji IKO?**
+
+Nie. Według centrum wsparcia PKO BP wyciąg pobiera się w serwisie internetowym iPKO. W aplikacji pobierzesz potwierdzenie przelewu w PDF.
+
+**Dlaczego CSV z PKO otwiera się w jednej kolumnie?**
+
+Pola w pliku rozdziela przecinek, a polski Excel zwykle oczekuje średnika. Otwórz plik przez Dane → Z pliku tekstowego/CSV i wybierz ogranicznik Przecinek.
 
 **Czy aplikacja czyta kwoty z PKO ze znakiem plus i minus?**
 
@@ -3877,16 +3923,16 @@ To zależy od celu i miesięcznej wpłaty. Przy odkładaniu 1 000 zł miesięczn
 
 *Powiązane artykuły: [Jak oszczędzać pieniądze](/blog/pl/jak-oszczedzac-pieniadze/) | [Jak prowadzić budżet domowy krok po kroku](/blog/pl/jak-prowadzic-budzet-domowy/)*
 
-## Jak połączyć budżet z Claude lub ChatGPT przez MCP (tylko odczyt)
+## Jak połączyć budżet z Claude lub ChatGPT przez MCP
 URL: https://ai-budget.pl/blog/pl/polacz-budzet-z-asystentem-ai-mcp/
 
-**Możesz dodać AI Budżet do swojego asystenta AI jako własny konektor i pytać go na przykład „ile wydałem na zakupy spożywcze w zeszłym miesiącu?” — odpowiedź policzy się z Twoich prawdziwych wydatków.** Asystent może tylko czytać: niczego nie doda, nie zmieni ani nie usunie, a to Ty wybierasz, które konta widzi. Konfiguracja zajmuje około dwóch minut. (Stan na grudzień 2026.)
+**Możesz dodać AI Budżet do swojego asystenta AI jako własny konektor i pytać go na przykład „ile wydałem na zakupy spożywcze w zeszłym miesiącu?” — odpowiedź policzy się z Twoich prawdziwych wydatków.** Domyślnie asystent może tylko czytać, a to Ty wybierasz, które konta widzi. Zmiany wprowadzi dopiero wtedy, gdy wyraźnie na to zezwolisz. Konfiguracja zajmuje około dwóch minut. (Stan na grudzień 2026.)
 
 ## Czym jest MCP, w dwóch zdaniach
 
 MCP (Model Context Protocol) to otwarty standard, dzięki któremu asystent AI może korzystać z narzędzi innej usługi, zamiast zgadywać na podstawie tego, czego się nauczył. AI Budżet udostępnia taki konektor, więc asystent obsługujący własne konektory MCP może sprawdzić Twoje wydatki, przychody i budżety, gdy o to zapytasz.
 
-Adres konektora:
+Najważniejsze informacje w skrócie są na [stronie konektora MCP](/mcp/). Adres konektora:
 
 ```
 https://api.ai-budget.pl/mcp
@@ -3906,7 +3952,7 @@ https://api.ai-budget.pl/mcp
 2. Wklej adres `https://api.ai-budget.pl/mcp` i potwierdź.
 3. Claude otworzy w przeglądarce stronę AI Budżet. Zaloguj się jak zwykle.
 4. Na stronie zobaczysz nazwę asystenta i dopisek, że został **zarejestrowany automatycznie przez asystenta AI**. To uczciwa informacja: AI Budżet nie sprawdzał tego asystenta, więc łącz tylko takiego, którego sam uruchomiłeś.
-5. Zaznacz konta, z których asystent może korzystać, i dotknij **Zezwól**. Przycisk jest nieaktywny, dopóki nie zaznaczysz co najmniej jednego konta.
+5. Zaznacz konta, z których asystent może korzystać, i dotknij **Zezwól**. Przycisk jest nieaktywny, dopóki nie zaznaczysz co najmniej jednego konta. Przełącznik **Zezwól na zmiany** zostaw wyłączony, jeśli asystent ma tylko czytać.
 6. Wróć do rozmowy i zadaj pytanie.
 
 ### W innych asystentach
@@ -3924,18 +3970,22 @@ Asystent sam wybiera odpowiednie narzędzie. Pytania, które działają dobrze:
 - „Czy mieszczę się w miesięcznym budżecie?”
 - „Ile wyszło przychodów minus wydatków w każdym z ostatnich sześciu miesięcy?”
 - „Znajdź wydatki powyżej 200 zł w wybranej kategorii.”
+- „Gdzie masło było najtańsze?”
+- „Kto jest mi jeszcze winien pieniądze?”
 
 Skoro asystent czyta prawdziwe wpisy, może je łączyć w sposób, na który nie pozwala sztywny raport: porównać okresy, wypatrzyć powtarzające się opłaty albo przygotować krótkie podsumowanie do notatki. Szerzej o tym, jak AI pomaga w finansach, piszemy w artykule [AI w zarządzaniu finansami](/blog/pl/ai-w-zarzadzaniu-finansami/).
 
 ## Co asystent może czytać
 
-Konektor udostępnia dziewięć narzędzi tylko do odczytu. Prostym językiem, asystent może:
+Prostym językiem, asystent może:
 
 - wyświetlić połączone konta;
 - wyświetlić wydatki, z filtrami po zakresie dat, kategorii, tekście w opisie lub notatkach i kwocie;
 - otworzyć pojedynczy wydatek razem z pozycjami;
 - wyświetlić przychody i otworzyć pojedynczy przychód;
-- wyświetlić Twoje kategorie;
+- wyszukać pozycje z paragonów i porównać ceny produktów w sklepach, w których kupujesz;
+- wyświetlić Twoje kategorie, tagi i projekty;
+- sprawdzić długi, listy zakupów i cele oszczędnościowe;
 - wyświetlić budżety i otworzyć jeden z nich, z postępem bieżącego okresu;
 - policzyć sumy wydatków za okres: ogółem, według kategorii albo według miesięcy.
 
@@ -3943,13 +3993,18 @@ Długie listy przychodzą w porcjach do 200 wierszy, a asystent pobiera kolejne,
 
 ## Czego asystent nie może
 
-- **Nie może niczego zmienić.** Nie ma narzędzia do dodawania, edycji ani usuwania wydatków, przychodów czy budżetów. Konektor jest z założenia tylko do odczytu.
+- **Nie zmieni niczego bez Twojej zgody.** Dopóki przełącznik **Zezwól na zmiany** jest wyłączony, asystent ma tylko odczyt.
+- **Nie zmieni budżetów.** Nawet po zezwoleniu może edytować tylko wydatki, przychody i listy zakupów.
 - **Nie widzi zdjęć paragonów.** Zdjęcia i pliki PDF dołączone do wydatków nie są przez niego dostępne.
 - **Nie widzi kont, których nie zaznaczyłeś.**
 - **Nie dostaje Twojego hasła.** Logujesz się na stronie AI Budżet.
 - **Nie czyta kont w pełni zaszyfrowanych.** Konta z pełnym szyfrowaniem (zaszyfrowane są też kwoty) w ogóle nie da się połączyć. Konto z szyfrowaniem tekstów połączyć można, ale opisy, notatki, sprzedawcy, nazwy pozycji i tagi pozostają ukryte. Jak poziomy szyfrowania działają w połączonych aplikacjach, opisuje [pomoc: połączone aplikacje](/help/pl/connected-apps/).
 
 Na koncie wspólnym asystent widzi wpisy wszystkich osób, nie tylko Twoje. Każdy właściciel i edytor takiego konta widzi to połączenie w sekcji **Połączone aplikacje**.
+
+## Jak pozwolić asystentowi na zmiany
+
+Na stronie zatwierdzenia jest przełącznik **Zezwól na zmiany**, domyślnie wyłączony. Gdy go włączysz, asystent może też dodawać, zmieniać i usuwać wydatki i przychody oraz dodawać, odhaczać i usuwać pozycje list zakupów, na przykład „dodaj 23,50 w Lidlu na zakupy spożywcze”. Takie wpisy mają w aplikacji oznaczenie **Dodano przez** z nazwą asystenta. Konta z szyfrowaniem tekstu pozostają tylko do odczytu. Aby cofnąć zgodę, połącz asystenta ponownie z wyłączonym przełącznikiem.
 
 ## Prywatność i jak rozłączyć
 
@@ -3959,7 +4014,8 @@ Asystenta możesz odciąć w każdej chwili: w AI Budżet otwórz **Ustawienia �
 
 ## Ograniczenia
 
-- Tylko odczyt oznacza, że nie powiesz w rozmowie „dodaj to do budżetu”. Wydatki zapisuj w aplikacji: [zdjęciem paragonu](/blog/pl/skanowanie-paragonow/), głosem lub ręcznie.
+- Bez włączonego **Zezwól na zmiany** nie powiesz w rozmowie „dodaj to do budżetu”. Wydatki zapiszesz wtedy w aplikacji: [zdjęciem paragonu](/blog/pl/skanowanie-paragonow/), głosem lub ręcznie.
+- Asystent połączony przed grudniem 2026 nie widzi długów, list zakupów ani celów. Usuń konektor i dodaj go jeszcze raz.
 - Asystent odpowiada na podstawie tego, co jest w AI Budżet. Wydatek, którego nie zapisano, dla niego nie istnieje.
 - Wyniki z bardzo długich list zależą od tego, jak asystent je przegląda. Gdy potrzebujesz dokładnej liczby, poproś o sumę według kategorii lub miesięcy, którą AI Budżet liczy sam.
 - Obsługa własnych konektorów i dokładne menu zależą od producenta asystenta i mogą się zmieniać.
@@ -3972,7 +4028,7 @@ Nie znaleźliśmy osobnej opłaty AI Budżet za połączenie i konektor nie ma w
 ## FAQ: połączenie AI Budżet z asystentem AI
 
 **Czy asystent może zmienić lub usunąć moje wydatki?**
-Nie. Konektor w ogóle nie ma narzędzi do zapisu: asystent czyta wydatki, przychody, kategorie, budżety i sumy wydatków, i nic więcej. Niczego nie doda, nie zmieni ani nie usunie i nie pobierze zdjęć paragonów.
+Domyślnie nie, ma tylko odczyt. Może to zrobić dopiero wtedy, gdy na stronie zatwierdzenia włączysz **Zezwól na zmiany**. Budżetów nie zmieni nigdy i nie pobierze zdjęć paragonów.
 
 **Z którymi asystentami to działa?**
 Z każdym, który obsługuje własne konektory MCP i pozwala wpisać adres serwera. Kroki powyżej dotyczą Claude. W przypadku ChatGPT i innych dostępność zależy od Twojego planu i od funkcji konektorów danego asystenta.
@@ -5194,6 +5250,12 @@ W przypadku wydatkow menu zawiera dodatkowo **Zaznacz wiele**. Dotknij, aby wlac
 
 Uzyj plywajacego przycisku **+** (prawy dolny rog), aby dodac nowa transakcje.
 
+### Filtry
+
+W telefonie przycisk **Filtry** po lewej stronie okresów otwiera pozostałe filtry: kategorię, sprzedawcę, metodę płatności, **Tylko niesprawdzone** i **Tylko cykliczne**. Aktywne filtry widać jako chipy nad listą; dotknij chipa, aby go usunąć.
+
+**Znajdź największe zakupy.** Na telefonie otwórz **Filtry → Sortowanie** i wybierz **Od największych** lub **Od najmniejszych**; na komputerze kliknij nagłówek kolumny **Kwota**. Przestawiany jest cały oglądany okres, a każdy wiersz zachowuje swoją datę. Kwoty w różnych walutach są porównywane według wartości w Twojej głównej walucie.
+
 ### Zapisane widoki
 
 Gdy aktywne są filtry lub wyszukiwanie, dotknij **+ Zapisz widok**, nadaj nazwę, a pojawi się jako chip nad listą. Dotknij chipa, by zastosować widok; przytrzymaj, by zmienić nazwę lub usunąć. Okresy są zapisywane względnie („ten miesiąc”). Plan darmowy zapisuje 5 widoków, Pro bez limitu. Widoki są przechowywane na tym urządzeniu.
@@ -5277,6 +5339,8 @@ Lacz wydatki z projektami w celu grupowego sledzenia:
 - Dotknij **+**, aby utworzyc nowy projekt
 - Przegladaj sumy wydatkow projektu w sekcji Projekty
 - Zmien lub usun projekt pozniej — otworz wydatek, dotknij **Edytuj**, a nastepnie wybierz inny projekt lub dotknij **Wyczysc**
+- Dodawaj wiele wcześniejszych wydatków naraz: zaznacz je na liście transakcji i wybierz **Ustaw projekt** albo otwórz projekt i dotknij **Dodaj wydatki**, aby wybrać spośród wydatków bez projektu
+- Przed zapisaniem widzisz, jaka kwota zostanie dodana i ile wydatków przejdzie z innego projektu. W tym samym oknie jest **Usuń z projektu**. Wymaga połączenia z internetem
 
 ### Sprzedawca
 
@@ -5311,6 +5375,8 @@ Gdy zapłacisz, dotknij przypomnienia lub **Zapisz** przy rachunku: otworzy się
 > **Wskazówka:** Nie musisz decydować o tym od razu przy dodawaniu wydatku. Otwórz dowolny wydatek, który nie jest jeszcze częścią serii, dotknij **Edytuj**, włącz **Powtarzaj**, wybierz okres i zapisz — ten sam przełącznik, co w formularzu tworzenia.
 
 Wydatek, który jest już częścią serii, pokazuje na ekranie szczegółów baner **Część serii cyklicznej** zamiast przełącznika, wraz z okresem (np. „Powtarza się Co miesiąc"). Dotknij **Zatrzymaj powtarzanie**, aby zakończyć serię — zapisane płatności zostają, kończą się tylko przypomnienia.
+
+**Seria z końcem.** Przy umowie na 12 miesięcy albo opłatach, które kończą się w czerwcu, ustaw **Koniec** pod okresem: **Nigdy**, **W dniu** lub **Po N** płatnościach. Potem nie pojawią się przypomnienia ani kwoty w prognozach. Baner istniejącej serii pokazuje, ile płatności zostało i do kiedy; dotknij **Zmień**, aby poprawić koniec (wymaga połączenia). Po zakończeniu serii dostaniesz jedno powiadomienie z sumą zapisaną w tej serii. Płacisz za zakup w częściach? Użyj planu ratalnego.
 
 Wydatki cykliczne mają na liście transakcji ikonę powtarzania. Aby widzieć tylko je, włącz **Tylko cykliczne** nad listą (na komputerze także w panelu filtrów).
 
@@ -5586,6 +5652,12 @@ Wysyłaj zdjęcia jedno po drugim. Pierwsze zdjęcie jest odczytywane od razu. D
 
 Jeśli paragonu nie da się odczytać, wybierz **Wpisz ręcznie** w komunikacie o błędzie. Otworzy się formularz nowego wydatku z już załączonym zdjęciem lub PDF: stuknij je, aby powiększyć i odczytać kwotę oraz datę, a potem zapisz. Plik zostaje przy wydatku i pojawia się wśród zapisanych paragonów. Jeśli udostępniono kilka plików, po zapisaniu przechodzisz do następnego.
 
+### Brak zasięgu: odczytaj później
+
+Jeśli przy skanowaniu zdjęcia nie ma połączenia, aplikacja zaproponuje **Zapisz i odczytaj później**. Zdjęcie zostaje na urządzeniu, a nad listą transakcji pojawia się wiersz **Paragony w kolejce**. Gdy połączenie wróci, aplikacja da znać; dotknij paragonu, aby go odczytać i jak zwykle potwierdzić. Nic nie odczytuje się ani nie zapisuje samo, a limit AI jest zużywany dopiero w chwili odczytu. Jeśli na paragonie nie ma daty, używany jest dzień zrobienia zdjęcia.
+
+Oczekujące zdjęcie usuniesz krzyżykiem na miniaturze. Zdjęcia czekają na koncie, na którym je zrobiono, najwyżej 20 naraz, i są usuwane po wylogowaniu. Plików PDF nie można dodać do kolejki. W przeglądarce usunięcie danych witryny usuwa też te zdjęcia.
+
 ### Paragony już zeskanowane
 
 Aplikacja ostrzeże Cię, zanim paragon trafi do wydatków dwa razy:
@@ -5593,7 +5665,8 @@ Aplikacja ostrzeże Cię, zanim paragon trafi do wydatków dwa razy:
 - **Ten sam plik ponownie** — jeśli wybierzesz zdjęcie lub PDF, który został już zeskanowany i zapisany, zobaczysz pytanie *przed* odczytem, więc żadne zapytanie AI nie zostanie zużyte. **Otwórz** pokaże zapisany wydatek, **Skanuj mimo to** odczyta paragon ponownie, **Anuluj** — anuluje.
 - **Ten sam paragon, nowe zdjęcie** — jeśli po odczycie istnieje już wydatek z tym samym sklepem, kwotą i datą (±1 dzień), na ekranie potwierdzenia pojawi się żółty komunikat z przyciskiem **Otwórz**. Nadal możesz zapisać: to może być naprawdę drugi zakup.
 - **Już zapisane przez bank** — jeśli pasujący wydatek pochodzi z powiadomienia banku albo z importu wyciągu, komunikat to pokazuje i proponuje **Połącz w jeden wydatek**. Gdy pole jest zaznaczone, zapis zachowa paragon (pozycje, zdjęcie i kategorię) i zastąpi wpis z banku, więc zakup zostanie policzony raz. Jeśli zgadzają się tylko kwota i data, pole jest na początku odznaczone — sprawdź przed połączeniem.
-- **Już dodane ręcznie** — jeśli wcześniej dodałeś ten zakup sam — wpisując, głosem albo wiadomością do bota (np. „Netto”, a na paragonie jest „Netto nr 541”), komunikat to pokazuje i proponuje to samo **Połącz w jeden wydatek**. To pole jest na początku odznaczone, bo ręczny wpis może być osobnym zakupem — zaznacz je, jeśli to ten sam. Paragon zastąpi Twój wpis; notatki, tagi i projekt zostaną przeniesione. Jeśli go nie zaznaczysz, para pojawi się też później w alertach z przyciskiem połączenia.
+- **Już dodane ręcznie** — jeśli wcześniej dodałeś ten zakup sam — wpisując, głosem albo wiadomością do bota (np. „Netto”, a na paragonie jest „Netto nr 541”), komunikat to pokazuje i proponuje to samo **Połącz w jeden wydatek**. To pole jest na początku odznaczone, bo ręczny wpis może być osobnym zakupem — zaznacz je, jeśli to ten sam. Paragon zastąpi Twój wpis; notatki, tagi i projekt zostaną przeniesione. Jeśli go nie zaznaczysz, para pojawi się też później w alertach z przyciskiem połączenia. Gdy nazwy sklepów się różnią, dopasowanie opiera się tylko na kwocie i dacie, ale wyłącznie przy nieokrągłej kwocie — na przykład zapisałeś platformę, a na paragonie jest sprzedawca.
+- **Już zapisane ze zrzutu ekranu** — jeśli wcześniej zeskanowałeś zrzut ekranu zamówienia lub płatności bez listy produktów, a teraz dodajesz szczegółowy paragon na tę samą kwotę i datę, aplikacja zaproponuje to samo **Połącz w jeden wydatek**, nawet gdy nazwy sklepów się różnią (na jednym platforma, na drugim sprzedawca). To pole jest na początku odznaczone: sprawdź, czy to ten sam zakup.
 
 Boty w Telegramie, WhatsAppie i Slacku ostrzegają tak samo i oferują przycisk **Skanuj mimo to**. Gdy pasujący wpis to Twój własny lub kopia z banku, po **Dodaj wydatek** bot zapyta o połączenie: **Połącz** zachowa paragon i dołączy do niego drugi wpis, **Zostaw oba** zapisze paragon osobno.
 
@@ -5841,6 +5914,12 @@ Dotknij dowolny budżet, aby zobaczyć pełne szczegóły:
 ### Akcje:
 - **Edytuj** (ikona ołówka) — zmodyfikuj nazwę, kwotę, kategorie, okres lub próg powiadomienia
 - **Usuń** — usuń budżet (z potwierdzeniem)
+
+## Zmień limit na jeden okres
+
+Świąteczny miesiąc albo przeprowadzka nie muszą wyglądać jak porażka. W szczegółach budżetu dotknij **Zmień na ten okres** lub **Zmień na następny okres**, wpisz limit i opcjonalnie notatkę. Obowiązuje tylko w tym okresie: postęp, prognoza, powiadomienia i historia liczą według niego, a potem wraca zwykły limit. Na wykresie historii zmieniony okres ma znak **\*** i pokazuje oba limity. **Wróć do zwykłego limitu** usuwa zmianę.
+
+Potrzebne jest połączenie. Budżet z własnym zakresem dat ma jeden okres, więc zmień samą kwotę. Limity kategorii w budżecie z kilku kategorii pozostają bez zmian. Konta z szyfrowaniem kwot nie mają tej opcji, a przy szyfrowaniu tekstu nie ma notatki.
 
 ## Historia wydatków
 
@@ -6656,6 +6735,17 @@ Właściciel konta też nie widzi szczegółów. Tylko Ty możesz edytować, usu
 - **Edytor** — moze dodawac i edytowac wydatki, przychody i budzety
 - **Obserwator** — moze tylko przegladac dane (dostep tylko do odczytu)
 
+## Przekazywanie konta
+
+Jeśli przestajesz zarządzać kontem wspólnym, firmowym, inwestycyjnym lub wyjazdowym, przekaż je innemu członkowi, aby jego historia nadal służyła.
+
+1. Otwórz konto i znajdź tę osobę w sekcji **Członkowie**
+2. Dotknij **ikony klucza** obok niej, a potem **Wyślij propozycję**
+
+Nic się nie zmienia, dopóki ta osoba nie zaakceptuje: dostaje powiadomienie, otwiera konto i wybiera **Przyjmij** lub **Odrzuć**. Po akceptacji to ona jest Właścicielem, a Ty Edytorem i możesz opuścić konto. Propozycja jest ważna 14 dni i do tego czasu możesz ją anulować.
+
+Nowy Właściciel musi mieć w swoim planie miejsce na kolejne konto, a na osobę przypada tylko jedno konto firmowe i jedno inwestycyjne. Limity członków zależą potem od planu nowego Właściciela. Przy koncie szyfrowanym end-to-end ta osoba musi najpierw mieć klucz szyfrowania. Konta osobistego nie można przekazać.
+
 ## Archiwizowanie konta
 
 Dla konta, którego już nie używasz, ale chcesz je zachować: zamknięta działalność, wspólny budżet, z którego się wycofaliście. Może to zrobić tylko Właściciel i zawsze można to cofnąć. Podróże mają osobne archiwizowanie, a konta domyślnego nie można zarchiwizować.
@@ -6916,6 +7006,12 @@ Dodawanie, edytowanie i usuwanie przelewów działa offline: zmiana zostaje na u
 
 Na koncie współdzielonym każdy członek widzi przelewy, które go dotyczą, niezależnie od tego, kto je zapisał; saldo konta i tak je zawsze uwzględniało. Każdy, kto mógłby taki przelew wykonać — czyli należy do obu kont i nie jest obserwatorem po stronie płacącej — może go też poprawić lub usunąć.
 
+### Zamiana wpisu na przelew
+
+Pieniądze przełożone między własnymi kontami czasem trafiają do wydatków lub przychodów (import z banku, głos, bot na czacie). Otwórz taki wpis, dotknij **To był przelew**, wybierz drugie konto i potwierdź. Jeśli na nim jest już pasujący wpis (ta sama kwota, do 3 dni różnicy), możesz połączyć oba w jeden przelew. Przy różnych walutach sprawdź kwotę po drugiej stronie. **Cofnij** w potwierdzeniu przywraca wpisy.
+
+Paragon, pozycje, tagi i dokumenty zostają przy pierwotnym wpisie i nie są widoczne w przelewie. Długów oraz wpisów dzielonych, grupowych, planowanych, cyklicznych i zaszyfrowanych nie można zamienić. Potrzebne są połączenie i prawo edycji obu kont. Ponowny import tego samego wyciągu nie utworzy wpisu na nowo.
+
 ## Obslugiwane waluty
 
 | Kod | Waluta |
@@ -7161,11 +7257,13 @@ Dostęp: **Ustawienia → Słowniki → Pojazdy**. Pojazdy należą do konta, w 
 
 Zobacz, ile kosztuje Cię paliwo do auta. Dodaj pojazd z nazwą i rodzajem paliwa (benzyna, diesel, LPG, elektryczny, hybryda lub inne). Każdy pojazd pokazuje spalanie na 100 km, koszt paliwa na 100 km i za kilometr w Twojej walucie wyświetlania, liczbę tankowań i przejechany dystans. Stuknij **Pokaż tankowania**, aby zobaczyć listę.
 
-Aby zapisać tankowanie, otwórz wydatek na paliwo: jeśli konto ma pojazd, wydatek ma sekcję **Tankowanie**. Stuknij **Oznacz jako tankowanie** i podaj ilość (litry, a w aucie elektrycznym kWh), stan licznika i czy zatankowano do pełna. Spalanie liczone jest między pełnymi bakami, więc wyniki pojawią się po dwóch tankowaniach do pełna; niepełne tankowanie wlicza się do następnego pełnego. Nie masz litrów ani przebiegu? Zostaw oba pola puste: zakup liczy się jako paliwo w kosztach utrzymania, tylko bez spalania.
+Aby zapisać tankowanie, otwórz wydatek na paliwo: jeśli konto ma pojazd, wydatek ma sekcję **Tankowanie**. Stuknij **Oznacz jako tankowanie** i podaj ilość (litry, a w aucie elektrycznym kWh), stan licznika i czy zatankowano do pełna. Spalanie liczone jest między pełnymi bakami, więc wyniki pojawią się po dwóch tankowaniach do pełna; niepełne tankowanie wlicza się do następnego pełnego. Nie znasz przebiegu? Zostaw go pustym: litry wliczą się do następnego tankowania do pełna z podanym przebiegiem. Nie masz ani litrów, ani przebiegu? Zostaw oba pola puste: zakup liczy się jako paliwo w kosztach utrzymania, tylko bez spalania.
 
 Liczą się też inne koszty auta. Przy dowolnym wydatku sekcja **Samochód** pozwala wybrać pojazd i rodzaj: paliwo, serwis, ubezpieczenie, parkowanie, podatki i opłaty albo inne (litry i przebieg są potrzebne tylko przy paliwie). W oknie pojazdu **Kategorie tego pojazdu** robią to automatycznie: wybierz rodzaj, stuknij kategorie (np. „Ubezpieczenie auta” jako ubezpieczenie), a ich wydatki liczą się dla auta — wcześniejsze po zapisaniu, nowe na bieżąco. Karta pokazuje wtedy ostatnie 12 miesięcy: sumę, średnią miesięczną, każdy rodzaj i wszystkie koszty za kilometr. Pojazdy wymagają połączenia z internetem. Usunięcie pojazdu zachowuje wydatki; znikają tylko pojazd i jego statystyki. Wiele naraz: na ekranie Transakcje wyszukaj (np. „Benzyna” lub „Parking”), zaznacz wydatki i wybierz **Przypisz do pojazdu**, a potem pojazd i rodzaj. Tankowania z litrami pozostają bez zmian.
 
 **Terminy.** W karcie pojazdu ustaw termin odnowienia ubezpieczenia, następnego przeglądu, następnego serwisu oraz przebieg, przy którym wypada serwis (wszystko opcjonalne; krzyżyk czyści termin). Przypomnienie przychodzi 14 i 2 dni przed każdą datą oraz raz, gdy przebieg z tankowania zbliży się na 500 km do serwisu. Terminy przypadające w ciągu 30 dni lub już minione widać jako etykiety na karcie pojazdu i na jego ekranie, gdzie karta **Terminy** pokazuje wszystkie daty. Gdy oznaczysz wydatek jako ubezpieczenie lub serwis, aplikacja zaproponuje przesunięcie tego terminu o rok; nic się nie zmienia bez Twojego potwierdzenia. Jeśli z pojazdem powiązana jest polisa samochodowa, data ubezpieczenia i przypomnienia (30 i 7 dni wcześniej) pochodzą z polisy.
+
+**Sprzedany samochód.** W oknie pojazdu wybierz **Zarchiwizuj** i, jeśli chcesz, podaj datę i cenę sprzedaży. Przypomnienia ustają, a auto nie jest proponowane przy nowych kosztach, ale nic nie znika: trafia do **Zarchiwizowanych pojazdów** na dole listy, z sumą zapisanych kosztów, ceną sprzedaży i różnicą. **Przywróć** cofa archiwizację, **Dane sprzedaży** pozwalają poprawić datę lub cenę. Powiązana polisa się nie zmienia — jeśli wygasła, zamknij ją w Ubezpieczeniach.
 
 ## Media
 
@@ -7671,6 +7769,8 @@ Aby odblokowac:
 3. Wprowadz swoje haslo szyfrowania
 4. Twoje dane staja sie ponownie czytelne
 
+Na telefonie nowy lub przemianowany tag albo projekt z zaszyfrowanego konta pozostaje na urządzeniu do czasu odblokowania szyfrowania i dopiero wtedy jest wysyłany. Nigdy nie trafia na serwer jako czytelny tekst.
+
 ## Co jest szyfrowane
 
 Szyfrowanie dziala w dwoch poziomach:
@@ -7689,6 +7789,8 @@ Szyfrowanie dziala w dwoch poziomach:
 | Kwoty, daty, waluty | Nie — pozostaja jako tekst jawny |
 
 **Funkcje serwera** (analityka, alerty budzetowe, wnioski AI) nadal dzialaja, poniewaz kwoty i daty pozostaja dostepne.
+
+W przypadku nazw wymaganych (kategorie, tagi, projekty, budżety) serwer otrzymuje zamiast nich kod. To, co serwer tworzy sam, na przykład raporty czy odpowiedzi botów, pokazuje ten kod zamiast nazwy.
 
 ### Poziom 2 — Pelne szyfrowanie (opcjonalne)
 
@@ -8920,6 +9022,8 @@ URL: https://ai-budget.pl/help/pl/bank-import/
 
 Aplikacja pomija wiersze, które już istnieją w koncie, dopasowując po dacie, kwocie i walucie.
 
+**Prosto z aplikacji banku (Android):** wyeksportuj wyciąg, kliknij **Udostępnij** i wybierz **AI Budget** — podgląd otworzy się od razu, bez zapisywania pliku. Pliki CSV, XLSX i OFX do 5 MB, jeden wyciąg naraz. Po udostępnieniu PDF wybierz **Wyciąg bankowy**. Nic nie zostanie zaimportowane, dopóki nie zatwierdzisz podglądu.
+
 ## Na które konto trafi wpis
 
 Jeśli prowadzisz kilka kont, podgląd podpowiada, gdzie należy każdy wiersz: sklep, którego ostatnie zakupy zapisywałeś(-aś) na koncie **Dom**, zostanie zaproponowany dla **Domu**, z kategorią, której tam używasz. Sklep używany na kilku kontach albo nowy zostaje na bieżącym koncie.
@@ -9090,6 +9194,7 @@ Sklepy są tworzone automatycznie podczas dodawania wydatków. Ekran Sklepy słu
 
 Aplikacja uczy się na podstawie Twoich poprawek. Za każdym razem, gdy zmienisz kategorię wydatku z nazwą sklepu, automatycznie zapisywana jest **reguła kategorii**. Gdy ten sklep pojawi się ponownie — w zaimportowanym wyciągu bankowym lub CSV Wise, na zeskanowanym paragonie albo w automatycznie przechwyconym powiadomieniu bankowym (Android) — aplikacja zastosuje Twoją regułę i przypisze kategorię bez ręcznej korekty.
 
+- Jeden nietypowy zakup nie zmienia reguły: jeśli sklep ma już swoją stałą kategorię, nowa zostanie zapamiętana dopiero wtedy, gdy trafią do niej trzy z jego ostatnich dziesięciu wydatków
 - Nauczone reguły wyświetlają się w sekcji **Reguły kategorii** na dole ekranu Sklepy
 - Dotknij ikony kosza, aby usunąć regułę
 - Dotknij ikony odświeżania obok reguły, aby ją **ponownie zastosować** — znajdzie to wydatki tego sklepu już przypisane do innej kategorii i zaproponuje przeniesienie ich także do kategorii reguły, dzięki czemu starsze wydatki nadrobią reguły nauczone później
@@ -10567,6 +10672,10 @@ Zwierzęta należą do konta: wspólne konto rodzinne ma własną listę, oddzie
 4. Stuknij **Dodaj zwierzę**.
 
 Aby później zmienić lub usunąć zwierzę, stuknij ołówek na jego karcie. Usunięcie zwierzęcia zostawia wszystkie wydatki; znika tylko zwierzę i jego historia kosztów.
+
+## Zwierzę, którego już nie ma
+
+Jeśli zwierzak odszedł albo ma nowy dom, dotknij ołówka na jego karcie i wybierz **Przenieś do byłych zwierząt**. Przypomnienia o opiece ustają, a zwierzak nie pojawia się przy nowych kosztach. Wszystkie zapisy zostają: trafia do **Byłych zwierząt** na dole listy, gdzie możesz otworzyć jego koszty lub go **Przywrócić**.
 
 ## Przypomnienia
 

@@ -43,7 +43,7 @@
 - Echt salaris: of je loon je persoonlijke inflatie bijhoudt
 - Wekelijkse gesproken samenvatting van je uitgaven via de Telegram-, WhatsApp- of Slack-bot (optioneel)
 - Totalen van betaald statiegeld en ontvangen kortingen uit gescande bonnen
-- MCP-connector voor AI-assistenten: alleen-lezen toegang tot je uitgaven, inkomsten, categorieën, budgetten en uitgavetotalen na jouw toestemming, voor assistenten die eigen MCP-connectors ondersteunen (https://api.ai-budget.pl/mcp)
+- MCP-connector voor AI-assistenten: leest na jouw toestemming uitgaven met bonregels, inkomsten, budgetten, schulden, boodschappenlijsten en spaardoelen; standaard alleen-lezen, uitgaven, inkomsten en boodschappenlijsten wijzigen kan alleen als je dat toestaat, voor assistenten die eigen MCP-connectors ondersteunen (https://api.ai-budget.pl/mcp)
 
 ## Documentation
 

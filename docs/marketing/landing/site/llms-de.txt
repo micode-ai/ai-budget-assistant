@@ -43,7 +43,7 @@
 - Realgehalt: ob dein Gehalt mit deiner persönlichen Inflation Schritt hält
 - Wöchentliche Sprachzusammenfassung deiner Ausgaben über den Telegram-, WhatsApp- oder Slack-Bot (optional)
 - Summen gezahlter Flaschenpfänder und erhaltener Rabatte aus gescannten Kassenbons
-- MCP-Connector für KI-Assistenten: nur lesender Zugriff auf deine Ausgaben, Einnahmen, Kategorien, Budgets und Ausgabensummen nach deiner Zustimmung, für Assistenten mit Unterstützung für eigene MCP-Connectors (https://api.ai-budget.pl/mcp)
+- MCP-Connector für KI-Assistenten: liest nach deiner Zustimmung Ausgaben mit Bonpositionen, Einnahmen, Budgets, Schulden, Einkaufslisten und Sparziele; standardmäßig nur Lesezugriff, Änderungen an Ausgaben, Einnahmen und Einkaufslisten nur, wenn du sie erlaubst, für Assistenten mit Unterstützung für eigene MCP-Connectors (https://api.ai-budget.pl/mcp)
 
 ## Documentation
 

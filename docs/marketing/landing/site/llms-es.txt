@@ -43,7 +43,7 @@
 - Salario real: si tu sueldo sigue el ritmo de tu inflación personal
 - Resumen semanal de tus gastos por voz desde el bot de Telegram, WhatsApp o Slack (opcional)
 - Totales de depósitos de envases pagados y descuentos obtenidos, a partir de tickets escaneados
-- Conector MCP para asistentes de IA: acceso de solo lectura a tus gastos, ingresos, categorías, presupuestos y totales de gasto tras tu consentimiento, para asistentes que admiten conectores MCP personalizados (https://api.ai-budget.pl/mcp)
+- Conector MCP para asistentes de IA: tras tu consentimiento lee gastos con las líneas de los tickets, ingresos, presupuestos, deudas, listas de la compra y metas de ahorro; por defecto solo lectura, cambia gastos, ingresos y listas de la compra solo si lo permites, para asistentes que admiten conectores MCP personalizados (https://api.ai-budget.pl/mcp)
 
 ## Documentation
 

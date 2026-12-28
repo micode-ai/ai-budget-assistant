@@ -43,7 +43,7 @@
 - Salário real: se o seu salário acompanha a sua inflação pessoal
 - Resumo semanal por voz dos seus gastos pelo bot do Telegram, WhatsApp ou Slack (opcional)
 - Totais de vasilhame pago e de descontos recebidos, a partir dos recibos escaneados
-- Conector MCP para assistentes de IA: acesso somente leitura às suas despesas, receitas, categorias, orçamentos e totais de gastos, após o seu consentimento, para assistentes que aceitem conectores MCP personalizados (https://api.ai-budget.pl/mcp)
+- Conector MCP para assistentes de IA: após o seu consentimento, lê despesas com os itens dos recibos, receitas, orçamentos, dívidas, listas de compras e metas de economia; por padrão somente leitura, altera despesas, receitas e listas de compras apenas se você permitir, para assistentes que aceitem conectores MCP personalizados (https://api.ai-budget.pl/mcp)
 
 ## Documentation
 

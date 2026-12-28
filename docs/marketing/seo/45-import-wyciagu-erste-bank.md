@@ -23,6 +23,17 @@ Według [pomocy banku](https://www.erste.pl/klient-indywidualny/bankowosc-intern
 
 W bankowości internetowej eWyciąg jest też w formatach HTML, CSV i XML, ale do importu wybierz PDF, bo dla niego aplikacja ma czytnik.
 
+### Nie widzisz eWyciągu w aplikacji Erste?
+
+Najczęściej są dwa powody:
+
+- **eWyciągi są wyłączone.** W aplikacji wejdź w **Ustawienia** → **Ustawienia bezpieczeństwa** → **e-Wyciągi** i włącz je suwakiem przy swoim koncie. Według [strony banku](https://www.erste.pl/klient-indywidualny/bankowosc-internetowa/erste-internet/ewyciag) usługa jest bezpłatna.
+- **To konto firmowe.** W aplikacji mobilnej eWyciągi mają tylko klienci indywidualni. Wyciąg z konta firmowego wygenerujesz w bankowości internetowej ([Erste o aplikacji](https://www.erste.pl/klient-indywidualny/bankowosc-internetowa/erste-mobile), stan na grudzień 2026).
+
+### Wyciąg z Erste po angielsku
+
+Erste wystawia wyciągi tylko po polsku, nawet gdy aplikacja jest ustawiona na angielski. Do języka aplikacji dopasowują się za to potwierdzenia przelewów ([pytania i odpowiedzi Erste](https://www.erste.pl/klient-indywidualny/bankowosc-internetowa/erste-mobile), stan na grudzień 2026). Jeśli urząd lub ambasada wymaga dokumentu po angielsku, zapytaj, czy wystarczą potwierdzenia, czy potrzebne jest tłumaczenie wyciągu.
+
 ### Historia rachunku w CSV
 
 Zamiast miesięcznego wyciągu możesz pobrać historię z dowolnego okresu: **Twoje produkty** → **Historia**, ustaw filtry (daty, wpływy lub wydatki) i zapisz ją w formacie CSV. Taki plik wgrasz przez **Rozpoznaj automatycznie (dowolny bank)**. Za pierwszym razem aplikacja zapyta o zgodę na rozpoznanie kolumn przez AI (wysyła tylko nagłówek i do dziesięciu przykładowych wierszy), a ty sprawdzisz w podglądzie, która kolumna jest datą, kwotą i opisem. Import CSV nie wymaga planu Pro.
@@ -68,6 +79,14 @@ Nie. Erste ma dedykowany czytnik PDF dostępny bez planu Pro. Płatny jest dopie
 **Czy Erste Bank udostępnia CSV?**
 
 Tak. Historię rachunku (**Twoje produkty** → **Historia**) zapiszesz w CSV, a eWyciąg w bankowości internetowej jest też w CSV, HTML i XML. Plik CSV wgraj przez „Rozpoznaj automatycznie (dowolny bank)”. Dla wyciągu PDF aplikacja ma osobny czytnik.
+
+**Jak pobrać wyciąg z konta firmowego Erste?**
+
+W bankowości internetowej, nie w aplikacji. Według Erste eWyciągi w aplikacji mobilnej są dostępne tylko dla klientów indywidualnych.
+
+**Czy wyciąg z Erste można pobrać po angielsku?**
+
+Nie. Wyciągi są tylko po polsku, także przy angielskiej wersji aplikacji. W języku aplikacji są natomiast potwierdzenia przelewów.
 
 **Czy to ten sam bank co Santander?**
 

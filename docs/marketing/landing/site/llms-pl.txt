@@ -43,7 +43,7 @@
 - Realna pensja: czy twoja pensja nadąża za twoją osobistą inflacją
 - Cotygodniowe podsumowanie głosowe wydatków od bota w Telegramie, WhatsAppie lub Slacku (opcjonalne)
 - Sumy zapłaconych kaucji za butelki i otrzymanych rabatów z zeskanowanych paragonów
-- Konektor MCP dla asystentów AI: dostęp tylko do odczytu do Twoich wydatków, przychodów, kategorii, budżetów i sum wydatków po Twojej zgodzie, dla asystentów obsługujących własne konektory MCP (https://api.ai-budget.pl/mcp)
+- Konektor MCP dla asystentów AI: po Twojej zgodzie czyta wydatki z pozycjami paragonów, przychody, budżety, długi, listy zakupów i cele oszczędnościowe; domyślnie tylko do odczytu, wydatki, przychody i listy zakupów zmienia tylko wtedy, gdy na to zezwolisz, dla asystentów obsługujących własne konektory MCP (https://api.ai-budget.pl/mcp)
 
 ## Documentation
 

@@ -3796,6 +3796,12 @@ En los gastos, el menu tambien incluye **Seleccionar varios**. Tocalo para activ
 
 Usa el boton flotante **+** (esquina inferior derecha) para agregar una nueva transaccion.
 
+### Filtros
+
+En el móvil, el botón **Filtros**, a la izquierda de los periodos, abre los demás filtros: categoría, comercio, método de pago, **Solo sin verificar** y **Solo recurrentes**. Los filtros activos aparecen como chips sobre la lista; toca un chip para quitarlo.
+
+**Encontrar las compras más grandes.** En el teléfono, abre **Filtros → Orden** y elige **Mayores primero** o **Menores primero**; en el ordenador, haz clic en el encabezado de la columna **Importe**. Se reordena todo el periodo que estás viendo y cada fila conserva su fecha. Los importes en distintas monedas se comparan por su valor en tu moneda principal.
+
 ### Vistas guardadas
 
 Con filtros o búsqueda activos, toca **+ Guardar vista**, ponle nombre y aparecerá como chip sobre la lista. Toca el chip para reaplicarla; mantén pulsado para renombrar o eliminar. Los periodos se guardan de forma relativa («este mes»). El plan gratuito guarda 5 vistas, Pro sin límite. Las vistas se guardan en este dispositivo.
@@ -3879,6 +3885,8 @@ Vincula gastos a proyectos para un seguimiento agrupado:
 - Toca **+** para crear un nuevo proyecto
 - Consulta los totales de gasto del proyecto en la seccion de Proyectos
 - Cambia o quita el proyecto mas tarde: abre el gasto, toca **Editar** y elige otro proyecto o toca **Borrar**
+- Añade muchos gastos anteriores a la vez: selecciónalos en la lista de transacciones y elige **Asignar proyecto**, o abre el proyecto y toca **Añadir gastos** para elegir entre los gastos sin proyecto
+- Antes de guardar ves cuánto se añade y cuántos gastos se mueven desde otro proyecto. Ahí mismo está **Quitar del proyecto**. Requiere conexión a internet
 
 ### Comercio
 
@@ -3913,6 +3921,8 @@ Cuando pagues, toca el recordatorio o **Registrar** junto a la factura: se abre 
 > **Consejo:** No hace falta decidirlo al registrar el gasto. Abre cualquier gasto que aún no forme parte de una serie, toca **Editar**, activa **Repetir**, elige un período y guarda — el mismo interruptor que en el formulario de creación.
 
 Un gasto que ya forma parte de una serie muestra en su pantalla de detalles un aviso **Parte de una serie recurrente** en lugar del interruptor, con el período (por ejemplo, «Se repite Mensual»). Toca **Detener repetición** para terminar la serie — los pagos ya registrados se mantienen, solo se detienen los recordatorios.
+
+**Una serie con final.** Para un contrato de 12 meses o una cuota que termina en junio, ajusta **Termina** debajo del período: **Nunca**, **En fecha** o **Tras N** pagos. Después no habrá recordatorios ni importes en las previsiones. El aviso de una serie existente muestra cuántos pagos faltan y hasta cuándo; toca **Cambiar** para editar el final (requiere conexión). Cuando la serie termina, recibes una notificación con el total registrado en ella. ¿Pagas una compra a plazos? Usa un plan de cuotas.
 
 Los gastos recurrentes llevan un icono de repetición en la lista de movimientos. Para ver solo esos, activa **Solo recurrentes** encima de la lista (en el ordenador, también en el panel de filtros).
 
@@ -4188,6 +4198,12 @@ Envía las fotos una tras otra. La primera foto se lee de inmediato. Mientras su
 
 Si un recibo no se puede leer, elige **Introducir a mano** en el mensaje de error. Se abre el formulario de nuevo gasto con tu foto o PDF ya adjunto: tócalo para ampliarlo y leer el importe y la fecha, y guarda. El archivo se guarda con el gasto y aparece entre tus recibos guardados. Si compartiste varios archivos, al guardar pasas al siguiente.
 
+### Sin cobertura: léelo más tarde
+
+Si no hay conexión al escanear una foto, la app ofrece **Guardar y leer más tarde**. La foto se queda en tu dispositivo y sobre las transacciones aparece la fila **Recibos en espera**. Cuando vuelva la conexión, la app te avisa; toca un recibo para leerlo y confirmarlo como siempre. Nada se lee ni se guarda por sí solo, y el límite de IA se consume en ese momento. Si el recibo no trae fecha, se usa el día en que lo fotografiaste.
+
+Puedes eliminar una foto en espera con la cruz de su miniatura. Las fotos esperan en la cuenta en la que se hicieron, hasta 20 a la vez, y se borran al cerrar sesión. Los PDF no se pueden poner en la cola. En el navegador, borrar los datos del sitio también las elimina.
+
 ### Recibos ya escaneados
 
 La app te avisa antes de que un recibo acabe dos veces en tus gastos:
@@ -4195,7 +4211,8 @@ La app te avisa antes de que un recibo acabe dos veces en tus gastos:
 - **El mismo archivo otra vez** — si eliges una foto o un PDF que ya se escaneó y guardó, se te pregunta *antes* de leerlo, así que no se gasta ninguna solicitud de IA. **Abrir** muestra el gasto guardado, **Escanear igualmente** lo vuelve a leer y **Cancelar** lo cancela.
 - **El mismo recibo, foto nueva** — si tras leerlo ya existe un gasto con la misma tienda, importe y fecha (±1 día), la pantalla de confirmación muestra un aviso amarillo con un botón **Abrir**. Aun así puedes guardarlo: puede ser una segunda compra real.
 - **Ya registrado por tu banco** — si el gasto coincidente vino de una notificación del banco o de un extracto importado, el aviso lo indica y ofrece **Unir en un solo gasto**. Con la casilla marcada, al guardar se conserva el recibo (artículos, foto y categoría) y se sustituye la entrada del banco, así la compra cuenta una sola vez. Si solo coinciden el importe y la fecha, la casilla empieza desmarcada: compruébalo antes de unir.
-- **Ya añadido a mano** — si antes registraste tú esta compra —a mano, por voz o con un mensaje al bot— (por ejemplo, «Netto», mientras el recibo dice «Netto nr 541»), el aviso lo indica y ofrece el mismo **Unir en un solo gasto**. Aquí la casilla empieza desmarcada, porque un gasto manual puede ser otra compra: márcala si es la misma. El recibo sustituye tu entrada; tus notas, etiquetas y proyecto se conservan. Si no la marcas, la pareja aparecerá después en las alertas con un botón para unir.
+- **Ya añadido a mano** — si antes registraste tú esta compra —a mano, por voz o con un mensaje al bot— (por ejemplo, «Netto», mientras el recibo dice «Netto nr 541»), el aviso lo indica y ofrece el mismo **Unir en un solo gasto**. Aquí la casilla empieza desmarcada, porque un gasto manual puede ser otra compra: márcala si es la misma. El recibo sustituye tu entrada; tus notas, etiquetas y proyecto se conservan. Si no la marcas, la pareja aparecerá después en las alertas con un botón para unir. Si los nombres de la tienda no coinciden, se propone solo por importe y fecha, pero únicamente cuando el importe no es redondo; por ejemplo, anotaste la plataforma y el recibo indica el vendedor.
+- **Ya guardado desde una captura** — si antes escaneaste una captura de un pedido o de un pago sin lista de productos y ahora añades el recibo detallado con el mismo importe y fecha, se ofrece el mismo **Unir en un solo gasto**, aunque el nombre de la tienda sea distinto (en uno la plataforma, en otro el vendedor). La casilla empieza desmarcada: comprueba que es la misma compra.
 
 Los bots de Telegram, WhatsApp y Slack avisan igual y ofrecen un botón **Escanear igualmente**. Si la coincidencia es una entrada tuya o la copia del banco, al pulsar **Agregar gasto** el bot pregunta si unirlas: **Unir** conserva el recibo e integra la otra entrada, **Mantener ambos** guarda el recibo por separado.
 
@@ -4443,6 +4460,12 @@ Toca cualquier presupuesto para ver sus detalles completos:
 ### Acciones:
 - **Editar** (icono de lápiz) — modificar el nombre, importe, categorías, período o umbral de alerta
 - **Eliminar** — eliminar el presupuesto (con confirmación)
+
+## Cambiar el límite de un solo periodo
+
+Un mes de fiestas o una mudanza no tiene por qué parecer un fracaso. En los detalles del presupuesto, toca **Cambiar para este periodo** o **Cambiar para el próximo periodo**, escribe el límite y, si quieres, una nota. Solo vale para ese periodo: el progreso, la previsión, las alertas y el historial lo usan, y después vuelve el límite habitual. En el gráfico del historial el periodo cambiado lleva **\*** y muestra ambos límites. **Volver al límite habitual** quita el cambio.
+
+Se necesita conexión. Un presupuesto personalizado tiene un solo periodo, así que edita el importe. Los límites por categoría de un presupuesto con varias categorías no cambian. Las cuentas con importes cifrados no tienen esta opción, y con cifrado de texto no hay nota.
 
 ## Historial de gastos
 
@@ -5258,6 +5281,17 @@ El propietario de la cuenta tampoco puede verlo. Solo tú puedes editar, elimina
 - **Editor** — puede agregar y editar gastos, ingresos y presupuestos
 - **Observador** — solo puede ver datos (acceso de solo lectura)
 
+## Traspasar una cuenta
+
+Si dejas de gestionar una cuenta compartida, de empresa, de inversión o de viaje, haz propietario a otro miembro para que el historial siga en uso.
+
+1. Abre la cuenta y busca a la persona en **Miembros**
+2. Toca el **icono de llave** junto a su nombre y luego **Enviar propuesta**
+
+Nada cambia hasta que acepte: recibe una notificación, abre la cuenta y toca **Aceptar** o **Rechazar**. Al aceptar pasa a ser Propietario y tú Editor, así que puedes salir. La propuesta vale 14 días y puedes cancelarla mientras tanto.
+
+El plan del nuevo Propietario debe admitir una cuenta más, y cada persona solo puede tener una cuenta de empresa y una de inversión. Los límites de miembros pasan a depender de su plan. En una cuenta con cifrado de extremo a extremo, esa persona necesita antes la clave. Las cuentas personales no se pueden traspasar.
+
 ## Archivar una cuenta
 
 Para una cuenta que ya no usas pero quieres conservar: un negocio que cerraste o un hogar que dejaste de compartir. Solo puede hacerlo el Propietario y se puede deshacer en cualquier momento. Los viajes tienen su propio archivado y la cuenta predeterminada no se puede archivar.
@@ -5516,6 +5550,12 @@ Toca cualquier cambio en el historial para abrir su pantalla de detalles. Desde 
 
 Los saldos de la billetera se recalculan automaticamente tras editar o eliminar.
 
+### Convertir un registro en transferencia
+
+El dinero movido entre tus propias cuentas a veces queda como gasto o ingreso (importación bancaria, voz, bot de chat). Abre el registro, toca **Fue una transferencia**, elige la otra cuenta y confirma. Si allí ya está el registro opuesto (mismo importe, hasta 3 días de diferencia), puedes unir ambos en una sola transferencia. Si las monedas difieren, revisa el importe del otro lado. **Deshacer** en la confirmación recupera los registros.
+
+El recibo, los artículos, las etiquetas y los documentos se quedan en el registro original y no se ven en la transferencia. Las deudas y los registros divididos, de grupo, planificados, periódicos o cifrados no se pueden convertir. Necesitas conexión y permiso de edición en ambas cuentas. Volver a importar el mismo extracto no recrea el registro.
+
 ## Monedas compatibles
 
 | Codigo | Moneda |
@@ -5761,11 +5801,13 @@ Accede desde **Ajustes → Datos de referencia → Vehículos**. Los vehículos 
 
 Mira lo que te cuesta el coche en combustible. Añade un vehículo con su nombre y tipo de combustible (gasolina, diésel, GLP, eléctrico, híbrido u otro). Cada vehículo muestra el consumo por 100 km, el coste de combustible por 100 km y por km en tu moneda de visualización, el número de repostajes y la distancia recorrida. Toca **Mostrar repostajes** para ver la lista.
 
-Para registrar un repostaje, abre un gasto de combustible: si la cuenta tiene un vehículo, el gasto muestra una sección **Repostaje**. Toca **Marcar como repostaje** e indica la cantidad (litros, o kWh en un coche eléctrico), la lectura del cuentakilómetros y si llenaste el depósito. El consumo se mide entre depósitos llenos, así que las cifras aparecen tras dos repostajes con el depósito lleno; un repostaje parcial se suma al siguiente lleno. ¿No tienes los litros ni el cuentakilómetros? Deja ambos vacíos: la compra cuenta como combustible en el coste total, solo que no en el consumo.
+Para registrar un repostaje, abre un gasto de combustible: si la cuenta tiene un vehículo, el gasto muestra una sección **Repostaje**. Toca **Marcar como repostaje** e indica la cantidad (litros, o kWh en un coche eléctrico), la lectura del cuentakilómetros y si llenaste el depósito. El consumo se mide entre depósitos llenos, así que las cifras aparecen tras dos repostajes con el depósito lleno; un repostaje parcial se suma al siguiente lleno. ¿No sabes el cuentakilómetros? Déjalo vacío: los litros se suman al siguiente depósito lleno que lo tenga. ¿No tienes ni los litros ni el cuentakilómetros? Deja ambos vacíos: la compra cuenta como combustible en el coste total, solo que no en el consumo.
 
 También cuentan otros gastos del coche. En cualquier gasto, la sección **Coche** permite elegir el vehículo y el tipo: combustible, taller, seguro, aparcamiento, impuestos y tasas u otro (los litros y el cuentakilómetros solo se piden para el combustible). En la ficha del vehículo, **Categorías de este vehículo** lo hace automático: elige un tipo, toca las categorías (por ejemplo «Seguro del coche» como seguro) y sus gastos cuentan para el coche: los anteriores al guardar y los nuevos según llegan. La tarjeta muestra entonces los últimos 12 meses: el total, la media mensual, cada tipo y todos los gastos por km. Los vehículos necesitan conexión a internet. Al eliminar un vehículo se conservan los gastos; solo desaparecen el vehículo y sus estadísticas. Varios a la vez: en Transacciones, busca (por ejemplo «Benzyna» o «Parking»), selecciona los gastos y elige **Asignar a vehículo**, luego el vehículo y el tipo. Los repostajes que ya tienen litros no cambian.
 
 **Vencimientos.** En la ficha del vehículo indica la próxima renovación del seguro, la próxima ITV, la próxima revisión y el kilometraje de la próxima revisión (todo opcional; la cruz borra una fecha). Recibirás un aviso 14 y 2 días antes de cada fecha, y una vez cuando el kilometraje de un repostaje quede a menos de 500 km de la revisión. Los vencimientos de los próximos 30 días o ya pasados aparecen como etiquetas en la tarjeta del vehículo y en su pantalla, donde la tarjeta **Vencimientos** muestra todas las fechas. Al marcar un gasto como seguro o revisión, la app ofrece mover ese vencimiento un año; nada cambia sin tu confirmación. Si hay una póliza de coche vinculada al vehículo, la fecha del seguro y sus avisos (30 y 7 días antes) vienen de la póliza.
+
+**Un coche vendido.** En la ficha del vehículo pulsa **Archivar** y, si quieres, indica la fecha y el precio de venta. Los recordatorios se detienen y el coche ya no se ofrece para nuevos gastos, pero no se borra nada: pasa a **Vehículos archivados**, al final de la lista, con todos los gastos registrados, el precio de venta y la diferencia. **Restaurar** lo recupera y **Datos de la venta** permite corregir la fecha o el precio. La póliza vinculada no cambia: si ha terminado, ciérrala en Seguros.
 
 ## Suministros
 
@@ -6271,6 +6313,8 @@ Para desbloquear:
 3. Introduce tu frase de cifrado
 4. Tus datos vuelven a ser legibles
 
+En el teléfono, una etiqueta o un proyecto nuevo o renombrado de una cuenta cifrada se queda en el dispositivo hasta que se desbloquea el cifrado, y se envía después. Nunca se sube como texto legible.
+
 ## Que se cifra
 
 El cifrado funciona en dos niveles:
@@ -6289,6 +6333,8 @@ El cifrado funciona en dos niveles:
 | Importes, fechas, monedas | No — permanecen en texto plano |
 
 **Las funciones del servidor** (analisis, alertas de presupuesto, informacion de IA) siguen funcionando porque los importes y las fechas permanecen accesibles.
+
+En los nombres obligatorios (categorías, etiquetas, proyectos, presupuestos) el servidor recibe un código en su lugar. Lo que el propio servidor genera, como informes o respuestas de los bots, muestra ese código en vez del nombre.
 
 ### Nivel 2 — Cifrado completo (opcional)
 
@@ -7500,6 +7546,8 @@ URL: https://ai-budget.pl/help/es/bank-import/
 
 La app omite filas que ya existen en la cuenta, comparando por fecha, importe y divisa.
 
+**Directamente desde la app de tu banco (Android):** exporta el extracto, toca **Compartir** y elige **AI Budget**: la vista previa se abre enseguida, sin guardar antes el archivo. Archivos CSV, XLSX y OFX de hasta 5 MB, un extracto cada vez. Si compartes un PDF, elige **Extracto bancario**. No se importa nada hasta que confirmes la vista previa.
+
 ## A qué cuenta va cada registro
 
 Si llevas varias cuentas, la vista previa sugiere a cuál pertenece cada fila: un comercio cuyas últimas compras registraste en **Casa** se sugiere para **Casa**, con la categoría que usas allí. Un comercio que usas en varias cuentas, o uno nuevo, se queda en la cuenta actual.
@@ -7659,6 +7707,7 @@ Los comercios se crean automáticamente al añadir gastos. Usa la pantalla de Co
 
 La app aprende de tus correcciones. Cada vez que cambias la categoría de un gasto que tiene nombre de comercio, se guarda automáticamente una **regla de categoría**. La próxima vez que ese comercio aparezca — en un extracto bancario o CSV de Wise importado, en un recibo escaneado o en una notificación bancaria capturada automáticamente (Android) —, la app aplica tu regla y asigna la categoría sin corrección manual.
 
+- Una compra inusual no cambia la regla: si un comercio ya tiene una categoría habitual, la nueva solo se aprende cuando tres de sus últimos diez gastos están en ella
 - Las reglas aprendidas aparecen en la sección **Reglas de categoría** al final de la pantalla Comercios
 - Toca el icono de papelera para eliminar una regla
 - Toca el icono de actualizar junto a una regla para **reaplicarla** — esto busca los gastos de ese comercio ya archivados bajo otra categoría y ofrece moverlos también a la categoría de la regla, para que los gastos antiguos se pongan al día con las reglas que aprendiste más tarde
@@ -9133,6 +9182,10 @@ Las mascotas pertenecen a una cuenta: una cuenta familiar compartida tiene su pr
 4. Toca **Añadir mascota**.
 
 Para cambiar o eliminar una mascota, toca el lápiz de su tarjeta. Al eliminarla, todos los gastos se quedan; solo desaparecen la mascota y su historial de gastos.
+
+## Una mascota que ya no está
+
+Si tu mascota ha muerto o tiene un nuevo hogar, pulsa el lápiz de su ficha y elige **Pasar a mascotas anteriores**. Los recordatorios de cuidado se detienen y ya no se ofrece para nuevos gastos. Todo lo registrado se conserva: pasa a **Mascotas anteriores**, al final de la lista, donde puedes ver sus gastos o **Recuperar** la mascota.
 
 ## Recordatorios
 

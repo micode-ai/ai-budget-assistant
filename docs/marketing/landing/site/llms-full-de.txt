@@ -4354,6 +4354,12 @@ Bei Ausgaben enthalt das Menu zusatzlich **Mehrere auswahlen**. Tippe darauf, um
 
 Verwende die schwebende **+**-Schaltflache (unten rechts), um eine neue Transaktion hinzuzufugen.
 
+### Filter
+
+Auf dem Handy öffnet die Schaltfläche **Filter** links neben den Zeiträumen alle weiteren Filter: Kategorie, Händler, Zahlungsart, **Nur nicht abgehakte** und **Nur wiederkehrende**. Aktive Filter erscheinen als Chips über der Liste; tippe auf einen Chip, um ihn zu entfernen.
+
+**Die größten Ausgaben finden.** Am Telefon öffnen Sie **Filter → Sortierung** und wählen **Größte zuerst** oder **Kleinste zuerst**; am Computer klicken Sie auf die Spaltenüberschrift **Betrag**. Der gesamte angezeigte Zeitraum wird neu sortiert, und jede Zeile behält ihr Datum. Beträge in verschiedenen Währungen werden nach ihrem Wert in Ihrer Hauptwährung verglichen.
+
 ### Gespeicherte Ansichten
 
 Bei aktiven Filtern oder aktiver Suche tippe auf **+ Ansicht speichern**, vergib einen Namen, und sie erscheint als Chip über der Liste. Tippe auf den Chip, um sie anzuwenden; lange drücken zum Umbenennen oder Löschen. Zeiträume werden relativ gespeichert („dieser Monat“). Der kostenlose Tarif speichert 5 Ansichten, Pro unbegrenzt. Die Ansichten liegen auf diesem Gerät.
@@ -4437,6 +4443,8 @@ Verknupfe Ausgaben mit Projekten fur gruppierte Verfolgung:
 - Tippe auf **+**, um ein neues Projekt zu erstellen
 - Sieh die Gesamtausgaben pro Projekt im Projektebereich
 - Andere oder entferne das Projekt spater — offne die Ausgabe, tippe auf **Bearbeiten** und wahle ein anderes Projekt oder tippe auf **Loschen**
+- Viele frühere Ausgaben auf einmal zuordnen: markiere sie in der Transaktionsliste und wähle **Projekt festlegen**, oder öffne das Projekt und tippe auf **Ausgaben hinzufügen**, um aus Ausgaben ohne Projekt zu wählen
+- Vor dem Speichern siehst du, welcher Betrag hinzukommt und wie viele Ausgaben aus einem anderen Projekt verschoben werden. Dort gibt es auch **Aus Projekt entfernen**. Dafür ist eine Internetverbindung nötig
 
 ### Händler
 
@@ -4471,6 +4479,8 @@ Wenn du bezahlt hast, tippe auf die Erinnerung oder auf **Erfassen** neben der R
 > **Tipp:** Du musst dich nicht sofort beim Anlegen der Ausgabe entscheiden. Öffne eine beliebige Ausgabe, die noch nicht Teil einer Serie ist, tippe auf **Bearbeiten**, aktiviere **Wiederholen**, wähle einen Zeitraum und speichere — derselbe Schalter wie im Erstellungsformular.
 
 Eine Ausgabe, die bereits Teil einer Serie ist, zeigt auf ihrer Detailseite statt des Schalters ein Banner **Teil einer wiederkehrenden Serie** mit dem Zeitraum (z. B. „Wiederholt sich Monatlich"). Tippe auf **Wiederholung stoppen**, um die Serie zu beenden — bereits erfasste Zahlungen bleiben, nur die Erinnerungen enden.
+
+**Serie mit Ende.** Bei einem 12-Monats-Vertrag oder Gebühren, die im Juni auslaufen, stelle unter dem Zeitraum **Endet** ein: **Nie**, **Am Datum** oder **Nach N** Zahlungen. Danach gibt es weder Erinnerungen noch Beträge in Prognosen. Das Banner einer bestehenden Serie zeigt, wie viele Zahlungen offen sind und bis wann; tippe auf **Ändern**, um das Ende anzupassen (dafür ist eine Verbindung nötig). Wenn die Serie endet, bekommst du eine Benachrichtigung mit der darin erfassten Summe. Zahlst du einen Kauf in Raten? Nutze einen Ratenplan.
 
 Wiederkehrende Ausgaben tragen in der Umsatzliste ein Wiederholungssymbol. Um nur sie zu sehen, aktiviere **Nur wiederkehrende** über der Liste (am Computer auch im Filterbereich).
 
@@ -4746,6 +4756,12 @@ Senden Sie die Fotos nacheinander. Das erste Foto wird sofort gelesen. Solange s
 
 Kann ein Beleg nicht gelesen werden, wählen Sie in der Fehlermeldung **Manuell eingeben**. Das Formular für die neue Ausgabe öffnet sich mit Ihrem Foto oder PDF als Anhang: Tippen Sie darauf, um zu vergrößern und Betrag und Datum abzulesen, und speichern Sie. Die Datei wird mit der Ausgabe gespeichert und erscheint bei Ihren gespeicherten Belegen. Wenn Sie mehrere Dateien geteilt haben, geht es nach dem Speichern mit der nächsten weiter.
 
+### Kein Netz: später auslesen
+
+Besteht beim Scannen eines Fotos keine Verbindung, bietet die App **Speichern und später auslesen** an. Das Foto bleibt auf deinem Gerät, und über deinen Transaktionen erscheint die Zeile **Wartende Belege**. Sobald du wieder online bist, meldet sich die App; tippe auf einen Beleg, um ihn auszulesen und wie gewohnt zu bestätigen. Nichts wird von selbst ausgelesen oder gespeichert, und das KI-Limit wird erst dann belastet. Ohne Datum auf dem Beleg gilt der Tag der Aufnahme.
+
+Ein wartendes Foto löschst du mit dem Kreuz auf der Vorschau. Die Fotos warten im Konto, in dem sie aufgenommen wurden, höchstens 20 gleichzeitig, und werden beim Abmelden gelöscht. PDFs können nicht in die Warteschlange. Im Browser entfernt auch das Löschen der Websitedaten die Fotos.
+
 ### Bereits gescannte Belege
 
 Die App warnt dich, bevor ein Beleg doppelt in deinen Ausgaben landet:
@@ -4753,7 +4769,8 @@ Die App warnt dich, bevor ein Beleg doppelt in deinen Ausgaben landet:
 - **Dieselbe Datei erneut** — wählst du ein Foto oder PDF, das schon gescannt und gespeichert wurde, wirst du *vor* dem Auslesen gefragt, sodass keine KI-Anfrage verbraucht wird. **Öffnen** zeigt die gespeicherte Ausgabe, **Trotzdem scannen** liest den Beleg erneut, **Abbrechen** bricht ab.
 - **Derselbe Beleg, neues Foto** — gibt es nach dem Auslesen schon eine Ausgabe mit demselben Geschäft, Betrag und Datum (±1 Tag), zeigt der Bestätigungsbildschirm einen gelben Hinweis mit einer **Öffnen**-Schaltfläche. Speichern bleibt möglich: Es kann ein echter zweiter Einkauf sein.
 - **Bereits von der Bank erfasst** — stammt die passende Ausgabe aus einer Bankbenachrichtigung oder einem Kontoauszug-Import, sagt der Hinweis das und bietet **Zu einer Ausgabe zusammenführen** an. Ist es angehakt, behält das Speichern den Beleg (Positionen, Foto und Kategorie) und ersetzt den Bankeintrag, sodass der Einkauf nur einmal zählt. Stimmen nur Betrag und Datum überein, ist das Kästchen anfangs nicht angehakt — vor dem Zusammenführen prüfen.
-- **Bereits manuell erfasst** — hast du diesen Kauf vorher selbst erfasst — getippt, per Sprache oder als Nachricht an den Bot (z. B. „Netto“, während der Beleg „Netto nr 541“ zeigt), sagt der Hinweis das und bietet dasselbe **Zu einer Ausgabe zusammenführen** an. Das Kästchen ist hier zunächst leer, denn ein manueller Eintrag kann ein eigener Kauf sein — hake es an, wenn es derselbe ist. Der Beleg ersetzt deinen Eintrag; Notizen, Tags und Projekt werden übernommen. Lässt du es leer, erscheint das Paar später in den Hinweisen mit einer Schaltfläche zum Zusammenführen.
+- **Bereits manuell erfasst** — hast du diesen Kauf vorher selbst erfasst — getippt, per Sprache oder als Nachricht an den Bot (z. B. „Netto“, während der Beleg „Netto nr 541“ zeigt), sagt der Hinweis das und bietet dasselbe **Zu einer Ausgabe zusammenführen** an. Das Kästchen ist hier zunächst leer, denn ein manueller Eintrag kann ein eigener Kauf sein — hake es an, wenn es derselbe ist. Der Beleg ersetzt deinen Eintrag; Notizen, Tags und Projekt werden übernommen. Lässt du es leer, erscheint das Paar später in den Hinweisen mit einer Schaltfläche zum Zusammenführen. Unterscheiden sich die Händlernamen, wird allein nach Betrag und Datum abgeglichen, aber nur bei einem nicht runden Betrag — zum Beispiel hast du den Marktplatz notiert und der Beleg nennt den Verkäufer.
+- **Bereits aus einem Screenshot gespeichert** — hast du vorher einen Bestell- oder Zahlungs-Screenshot ohne Produktliste gescannt und fügst jetzt den ausführlichen Beleg mit gleichem Betrag und Datum hinzu, wird dasselbe **Zu einer Ausgabe zusammenführen** angeboten, auch wenn die Händlernamen abweichen (einmal der Marktplatz, einmal der Verkäufer). Das Kästchen ist zunächst leer: Prüfe, ob es derselbe Kauf ist.
 
 Die Bots in Telegram, WhatsApp und Slack warnen genauso und bieten eine Schaltfläche **Trotzdem scannen** an. Ist der Treffer dein eigener Eintrag oder die Kopie der Bank, fragt der Bot nach **Ausgabe hinzufügen**, ob zusammengeführt werden soll: **Zusammenführen** behält den Beleg und übernimmt den anderen Eintrag, **Beide behalten** speichert den Beleg separat.
 
@@ -5001,6 +5018,12 @@ Tippe auf ein beliebiges Budget, um die vollständigen Details zu sehen:
 ### Aktionen:
 - **Bearbeiten** (Bleistift-Symbol) — Budgetname, Betrag, Kategorien, Zeitraum oder Warnschwelle ändern
 - **Löschen** — das Budget entfernen (mit Bestätigung)
+
+## Limit für einen Zeitraum ändern
+
+Ein Feiertagsmonat oder ein Umzug muss nicht wie ein Misserfolg aussehen. Tippe in den Budgetdetails auf **Für diesen Zeitraum ändern** oder **Für den nächsten Zeitraum ändern** und gib das Limit und optional eine Notiz ein. Es gilt nur für diesen Zeitraum: Fortschritt, Prognose, Warnungen und Verlauf rechnen damit, danach gilt wieder das übliche Limit. Im Verlaufsdiagramm ist ein geänderter Zeitraum mit **\*** markiert und zeigt beide Limits. **Zurück zum üblichen Limit** entfernt die Änderung.
+
+Dafür ist eine Verbindung nötig. Budgets mit eigenem Zeitraum haben nur einen, ändere dort den Betrag. Die Kategorie-Limits eines Budgets mit mehreren Kategorien bleiben unverändert. Konten mit verschlüsselten Beträgen haben diese Option nicht, bei Textverschlüsselung gibt es keine Notiz.
 
 ## Ausgabenverlauf
 
@@ -5816,6 +5839,17 @@ Auch der Kontoinhaber hat keinen Zugriff. Nur du kannst deine private Ausgabe be
 - **Bearbeiter** — kann Ausgaben, Einkommen und Budgets hinzufugen und bearbeiten
 - **Betrachter** — kann nur Daten anzeigen (Nur-Lese-Zugriff)
 
+## Ein Konto übergeben
+
+Wenn du ein gemeinsames, geschäftliches, Anlage- oder Reisekonto nicht mehr verwaltest, mache ein anderes Mitglied zum Inhaber, damit der Verlauf weiter genutzt wird.
+
+1. Öffne das Konto und suche die Person unter **Mitglieder**
+2. Tippe auf das **Schlüssel-Symbol** daneben und dann auf **Anfrage senden**
+
+Bis zur Annahme ändert sich nichts: Die Person wird benachrichtigt, öffnet das Konto und tippt auf **Annehmen** oder **Ablehnen**. Danach ist sie Inhaber und du bist Bearbeiter, sodass du das Konto verlassen kannst. Die Anfrage gilt 14 Tage und kann bis dahin zurückgezogen werden.
+
+Der Tarif des neuen Inhabers muss Platz für ein weiteres Konto haben, und pro Person ist nur ein Geschäfts- und ein Anlagekonto erlaubt. Die Mitgliederlimits richten sich dann nach seinem Tarif. Bei einem Ende-zu-Ende-verschlüsselten Konto braucht die Person zuerst den Schlüssel. Persönliche Konten können nicht übergeben werden.
+
 ## Konto archivieren
 
 Für ein Konto, das du nicht mehr nutzt, aber behalten möchtest: ein aufgegebenes Nebengewerbe oder ein Haushalt, den ihr nicht mehr teilt. Das kann nur der Eigentümer, und es lässt sich jederzeit rückgängig machen. Reisen haben eine eigene Archivierung, und dein Standardkonto lässt sich nicht archivieren.
@@ -6073,6 +6107,12 @@ Du kannst jede der beiden Seiten auf ein beliebiges anderes Konto verschieben, z
 
 In einem gemeinsamen Konto sehen alle Mitglieder die Überweisungen, die es berühren, unabhängig davon, wer sie erfasst hat; im Kontostand waren sie ohnehin immer enthalten. Wer die Überweisung selbst hätte anlegen können — also beiden Konten angehört und auf der zahlenden Seite kein Betrachter ist —, kann sie auch korrigieren oder löschen.
 
+### Einen Eintrag in eine Umbuchung umwandeln
+
+Geld, das zwischen eigenen Konten verschoben wurde, landet manchmal als Ausgabe oder Einnahme (Bankimport, Spracheingabe, Chat-Bot). Öffne den Eintrag, tippe auf **Das war eine Umbuchung**, wähle das andere Konto und bestätige. Gibt es dort schon das Gegenstück (gleicher Betrag, höchstens 3 Tage Abstand), kannst du beide zu einer Umbuchung zusammenführen. Prüfe bei verschiedenen Währungen den Betrag der Gegenseite. **Rückgängig** in der Bestätigung holt die Einträge zurück.
+
+Beleg, Positionen, Tags und Dokumente bleiben beim ursprünglichen Eintrag und erscheinen nicht in der Umbuchung. Schulden sowie geteilte, Gruppen-, geplante, wiederkehrende und verschlüsselte Einträge lassen sich nicht umwandeln. Du brauchst eine Verbindung und Bearbeitungsrechte für beide Konten. Ein erneuter Import desselben Auszugs legt den Eintrag nicht wieder an.
+
 ## Unterstutzte Wahrungen
 
 | Code | Wahrung |
@@ -6318,11 +6358,13 @@ Aufruf über **Einstellungen → Stammdaten → Fahrzeuge**. Fahrzeuge gehören 
 
 Sieh, was dein Auto an Kraftstoff kostet. Lege ein Fahrzeug mit Namen und Kraftstoffart an (Benzin, Diesel, Autogas, Elektro, Hybrid oder Sonstiges). Jedes Fahrzeug zeigt den Verbrauch pro 100 km, die Kraftstoffkosten pro 100 km und pro km in deiner Anzeigewährung, die Zahl der Tankvorgänge und die gefahrene Strecke. Tippe auf **Tankvorgänge zeigen** für die Liste.
 
-Um einen Tankvorgang zu erfassen, öffne eine Kraftstoff-Ausgabe: Hat das Konto ein Fahrzeug, zeigt die Ausgabe einen Abschnitt **Tanken**. Tippe auf **Als Tankvorgang markieren** und gib die Menge (Liter, bei einem Elektroauto kWh), den Kilometerstand und an, ob du voll getankt hast. Der Verbrauch wird zwischen vollen Tanks gemessen, die Werte erscheinen also nach zwei Volltankungen; ein Teiltanken zählt zum nächsten vollen. Keine Liter oder kein Kilometerstand zur Hand? Lass beides leer: Der Kauf zählt dann als Kraftstoff in den Gesamtkosten, nur nicht beim Verbrauch.
+Um einen Tankvorgang zu erfassen, öffne eine Kraftstoff-Ausgabe: Hat das Konto ein Fahrzeug, zeigt die Ausgabe einen Abschnitt **Tanken**. Tippe auf **Als Tankvorgang markieren** und gib die Menge (Liter, bei einem Elektroauto kWh), den Kilometerstand und an, ob du voll getankt hast. Der Verbrauch wird zwischen vollen Tanks gemessen, die Werte erscheinen also nach zwei Volltankungen; ein Teiltanken zählt zum nächsten vollen. Kilometerstand unbekannt? Lass ihn leer: Die Liter zählen zur nächsten Volltankung mit Kilometerstand. Weder Liter noch Kilometerstand zur Hand? Lass beides leer: Der Kauf zählt dann als Kraftstoff in den Gesamtkosten, nur nicht beim Verbrauch.
 
 Auch andere Autokosten zählen. Bei jeder Ausgabe wählst du im Abschnitt **Auto** das Fahrzeug und die Art: Kraftstoff, Werkstatt, Versicherung, Parken, Steuern & Gebühren oder Sonstiges (Liter und Kilometerstand nur bei Kraftstoff). Im Fahrzeugfenster macht **Kategorien dieses Fahrzeugs** das automatisch: Art wählen, Kategorien antippen (etwa „Kfz-Versicherung“ als Versicherung), und ihre Ausgaben zählen für das Auto — frühere beim Speichern, neue beim Eintreffen. Die Karte zeigt dann die letzten 12 Monate: Summe, Monatsdurchschnitt, jede Art und alle Kosten pro km. Fahrzeuge brauchen eine Internetverbindung. Beim Löschen eines Fahrzeugs bleiben die Ausgaben erhalten; nur das Fahrzeug und seine Statistik verschwinden. Viele auf einmal: Suche auf dem Bildschirm Transaktionen (etwa „Benzyna“ oder „Parking“), wähle die Ausgaben aus und tippe auf **Fahrzeug zuordnen**, dann Fahrzeug und Art. Tankvorgänge mit Litern bleiben, wie sie sind.
 
 **Fristen.** Lege im Fahrzeugblatt die nächste Versicherungsverlängerung, die nächste Hauptuntersuchung, den nächsten Service und den Kilometerstand für den nächsten Service fest (alles optional; das Kreuz löscht ein Datum). Du wirst 14 und 2 Tage vor jedem Datum erinnert und einmal, wenn der Kilometerstand einer Tankfüllung weniger als 500 km vor dem Service liegt. Fristen in den nächsten 30 Tagen oder bereits überschrittene erscheinen als Chips auf der Fahrzeugkarte und auf dem Fahrzeugbildschirm, wo die Karte **Fristen** alle Daten auflistet. Wenn du eine Ausgabe als Versicherung oder Service markierst, bietet die App an, diese Frist um ein Jahr zu verschieben; ohne deine Bestätigung ändert sich nichts. Ist eine Kfz-Police mit dem Fahrzeug verknüpft, kommen das Versicherungsdatum und die Erinnerungen (30 und 7 Tage vorher) aus der Police.
+
+**Verkauftes Auto.** Tippe im Fahrzeugfenster auf **Archivieren** und gib auf Wunsch Verkaufsdatum und -preis ein. Erinnerungen enden und das Auto wird bei neuen Kosten nicht mehr angeboten, gelöscht wird aber nichts: Es wandert unten in der Liste zu **Archivierte Fahrzeuge**, mit allen erfassten Kosten, dem Verkaufspreis und der Differenz. **Wiederherstellen** holt es zurück, unter **Verkaufsdaten** korrigierst du Datum oder Preis. Eine verknüpfte Versicherung bleibt unverändert – ist sie beendet, schließe sie unter Versicherungen.
 
 ## Nebenkosten
 
@@ -6828,6 +6870,8 @@ Zum Entsperren:
 3. Gib deine Verschlusselungs-Passphrase ein
 4. Deine Daten werden wieder lesbar
 
+Auf dem Smartphone bleibt ein neuer oder umbenannter Tag bzw. ein neues oder umbenanntes Projekt eines verschlüsselten Kontos auf dem Gerät, bis die Verschlüsselung entsperrt ist, und wird erst danach gesendet. Es wird nie als lesbarer Text hochgeladen.
+
 ## Was wird verschlusselt
 
 Die Verschlusselung funktioniert in zwei Stufen:
@@ -6846,6 +6890,8 @@ Die Verschlusselung funktioniert in zwei Stufen:
 | Betrage, Daten, Wahrungen | Nein — bleiben im Klartext |
 
 **Server-Funktionen** (Analysen, Budget-Warnungen, KI-Insights) funktionieren weiterhin, da Betrage und Daten zuganglich bleiben.
+
+Für Pflichtnamen (Kategorien, Tags, Projekte, Budgets) erhält der Server stattdessen einen Code. Alles, was der Server selbst erstellt, etwa Berichte oder Bot-Antworten, zeigt diesen Code anstelle des Namens.
 
 ### Stufe 2 — Vollstandige Verschlusselung (optional aktivierbar)
 
@@ -8068,6 +8114,8 @@ URL: https://ai-budget.pl/help/de/bank-import/
 
 Die App überspringt Zeilen, die bereits im Konto vorhanden sind, durch Abgleich von Datum, Betrag und Währung.
 
+**Direkt aus deiner Banking-App (Android):** Exportiere den Auszug, tippe auf **Teilen** und wähle **AI Budget** — die Vorschau öffnet sich sofort, ohne die Datei vorher zu speichern. CSV-, XLSX- und OFX-Dateien bis 5 MB, ein Auszug auf einmal. Wähle nach dem Teilen einer PDF **Kontoauszug**. Nichts wird importiert, bevor du die Vorschau bestätigst.
+
 ## In welches Konto eine Buchung kommt
 
 Wenn du mehrere Konten führst, schlägt die Vorschau für jede Zeile das passende vor: Ein Geschäft, dessen letzte Einkäufe du in **Haus** erfasst hast, wird für **Haus** vorgeschlagen, mit der dort üblichen Kategorie. Ein Geschäft, das du in mehreren Konten nutzt, oder ein neues bleibt im aktuellen Konto.
@@ -8228,6 +8276,7 @@ Händler werden automatisch erstellt wenn du Ausgaben hinzufügst. Der Händler-
 
 Die App lernt aus deinen Korrekturen. Jedes Mal, wenn du die Kategorie einer Ausgabe mit Händlernamen änderst, wird automatisch eine **Kategorieregel** gespeichert. Sobald dieser Händler das nächste Mal auftaucht — beim Import eines Kontoauszugs oder einer Wise-CSV, beim Scannen eines Kassenbons oder bei einer automatisch erfassten Bank-Benachrichtigung (Android) — wendet die App deine Regel an und weist die Kategorie automatisch zu.
 
+- Ein einzelner ungewöhnlicher Einkauf ändert die Regel nicht: Hat ein Händler bereits eine übliche Kategorie, wird eine neue erst gelernt, wenn drei seiner letzten zehn Ausgaben darin liegen
 - Erlernte Regeln erscheinen im Abschnitt **Kategorieregeln** unten auf dem Händler-Bildschirm
 - Tippe auf den Mülleimer, um eine Regel zu löschen
 - Tippe auf das Aktualisieren-Symbol neben einer Regel, um sie **erneut anzuwenden** — dabei werden die Ausgaben dieses Händlers gesucht, die bereits einer anderen Kategorie zugeordnet sind, und es wird angeboten, sie ebenfalls in die Kategorie der Regel zu verschieben, damit ältere Ausgaben mit später gelernten Regeln nachziehen
@@ -9702,6 +9751,10 @@ Haustiere gehören zu einem Konto: Ein gemeinsames Familienkonto hat seine eigen
 4. Tippe auf **Haustier hinzufügen**.
 
 Um ein Haustier später zu ändern oder zu entfernen, tippe auf den Stift auf seiner Karte. Beim Löschen bleiben alle Ausgaben erhalten; nur das Tier und sein Kostenverlauf werden entfernt.
+
+## Ein Haustier, das nicht mehr da ist
+
+Ist ein Tier gestorben oder hat ein neues Zuhause, tippe auf den Stift auf seiner Karte und wähle **Zu früheren Haustieren**. Pflege-Erinnerungen enden und es wird bei neuen Kosten nicht mehr angeboten. Alles Erfasste bleibt: Es wandert unten in der Liste zu **Frühere Haustiere**, wo du seine Kosten öffnen oder es **Zurückholen** kannst.
 
 ## Erinnerungen
 

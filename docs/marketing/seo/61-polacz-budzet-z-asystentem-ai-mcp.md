@@ -1,5 +1,5 @@
 ---
-title: "Jak połączyć budżet z Claude lub ChatGPT przez MCP (tylko odczyt)"
+title: "Jak połączyć budżet z Claude lub ChatGPT przez MCP"
 meta_description: "Dodaj AI Budżet jako własny konektor MCP i pytaj asystenta AI o prawdziwe wydatki. Kroki, przykładowe pytania, co widzi asystent i jak go rozłączyć."
 target_keyword: "asystent AI budżet domowy MCP"
 slug: "polacz-budzet-z-asystentem-ai-mcp"
@@ -8,15 +8,15 @@ lang: "pl"
 date: "2026-12-02"
 ---
 
-# Jak połączyć budżet z Claude lub ChatGPT przez MCP (tylko odczyt)
+# Jak połączyć budżet z Claude lub ChatGPT przez MCP
 
-**Możesz dodać AI Budżet do swojego asystenta AI jako własny konektor i pytać go na przykład „ile wydałem na zakupy spożywcze w zeszłym miesiącu?” — odpowiedź policzy się z Twoich prawdziwych wydatków.** Asystent może tylko czytać: niczego nie doda, nie zmieni ani nie usunie, a to Ty wybierasz, które konta widzi. Konfiguracja zajmuje około dwóch minut. (Stan na grudzień 2026.)
+**Możesz dodać AI Budżet do swojego asystenta AI jako własny konektor i pytać go na przykład „ile wydałem na zakupy spożywcze w zeszłym miesiącu?” — odpowiedź policzy się z Twoich prawdziwych wydatków.** Domyślnie asystent może tylko czytać, a to Ty wybierasz, które konta widzi. Zmiany wprowadzi dopiero wtedy, gdy wyraźnie na to zezwolisz. Konfiguracja zajmuje około dwóch minut. (Stan na grudzień 2026.)
 
 ## Czym jest MCP, w dwóch zdaniach
 
 MCP (Model Context Protocol) to otwarty standard, dzięki któremu asystent AI może korzystać z narzędzi innej usługi, zamiast zgadywać na podstawie tego, czego się nauczył. AI Budżet udostępnia taki konektor, więc asystent obsługujący własne konektory MCP może sprawdzić Twoje wydatki, przychody i budżety, gdy o to zapytasz.
 
-Adres konektora:
+Najważniejsze informacje w skrócie są na [stronie konektora MCP](/mcp/). Adres konektora:
 
 ```
 https://api.ai-budget.pl/mcp
@@ -36,7 +36,7 @@ https://api.ai-budget.pl/mcp
 2. Wklej adres `https://api.ai-budget.pl/mcp` i potwierdź.
 3. Claude otworzy w przeglądarce stronę AI Budżet. Zaloguj się jak zwykle.
 4. Na stronie zobaczysz nazwę asystenta i dopisek, że został **zarejestrowany automatycznie przez asystenta AI**. To uczciwa informacja: AI Budżet nie sprawdzał tego asystenta, więc łącz tylko takiego, którego sam uruchomiłeś.
-5. Zaznacz konta, z których asystent może korzystać, i dotknij **Zezwól**. Przycisk jest nieaktywny, dopóki nie zaznaczysz co najmniej jednego konta.
+5. Zaznacz konta, z których asystent może korzystać, i dotknij **Zezwól**. Przycisk jest nieaktywny, dopóki nie zaznaczysz co najmniej jednego konta. Przełącznik **Zezwól na zmiany** zostaw wyłączony, jeśli asystent ma tylko czytać.
 6. Wróć do rozmowy i zadaj pytanie.
 
 ### W innych asystentach
@@ -54,18 +54,22 @@ Asystent sam wybiera odpowiednie narzędzie. Pytania, które działają dobrze:
 - „Czy mieszczę się w miesięcznym budżecie?”
 - „Ile wyszło przychodów minus wydatków w każdym z ostatnich sześciu miesięcy?”
 - „Znajdź wydatki powyżej 200 zł w wybranej kategorii.”
+- „Gdzie masło było najtańsze?”
+- „Kto jest mi jeszcze winien pieniądze?”
 
 Skoro asystent czyta prawdziwe wpisy, może je łączyć w sposób, na który nie pozwala sztywny raport: porównać okresy, wypatrzyć powtarzające się opłaty albo przygotować krótkie podsumowanie do notatki. Szerzej o tym, jak AI pomaga w finansach, piszemy w artykule [AI w zarządzaniu finansami](/blog/pl/ai-w-zarzadzaniu-finansami/).
 
 ## Co asystent może czytać
 
-Konektor udostępnia dziewięć narzędzi tylko do odczytu. Prostym językiem, asystent może:
+Prostym językiem, asystent może:
 
 - wyświetlić połączone konta;
 - wyświetlić wydatki, z filtrami po zakresie dat, kategorii, tekście w opisie lub notatkach i kwocie;
 - otworzyć pojedynczy wydatek razem z pozycjami;
 - wyświetlić przychody i otworzyć pojedynczy przychód;
-- wyświetlić Twoje kategorie;
+- wyszukać pozycje z paragonów i porównać ceny produktów w sklepach, w których kupujesz;
+- wyświetlić Twoje kategorie, tagi i projekty;
+- sprawdzić długi, listy zakupów i cele oszczędnościowe;
 - wyświetlić budżety i otworzyć jeden z nich, z postępem bieżącego okresu;
 - policzyć sumy wydatków za okres: ogółem, według kategorii albo według miesięcy.
 
@@ -73,13 +77,18 @@ Długie listy przychodzą w porcjach do 200 wierszy, a asystent pobiera kolejne,
 
 ## Czego asystent nie może
 
-- **Nie może niczego zmienić.** Nie ma narzędzia do dodawania, edycji ani usuwania wydatków, przychodów czy budżetów. Konektor jest z założenia tylko do odczytu.
+- **Nie zmieni niczego bez Twojej zgody.** Dopóki przełącznik **Zezwól na zmiany** jest wyłączony, asystent ma tylko odczyt.
+- **Nie zmieni budżetów.** Nawet po zezwoleniu może edytować tylko wydatki, przychody i listy zakupów.
 - **Nie widzi zdjęć paragonów.** Zdjęcia i pliki PDF dołączone do wydatków nie są przez niego dostępne.
 - **Nie widzi kont, których nie zaznaczyłeś.**
 - **Nie dostaje Twojego hasła.** Logujesz się na stronie AI Budżet.
 - **Nie czyta kont w pełni zaszyfrowanych.** Konta z pełnym szyfrowaniem (zaszyfrowane są też kwoty) w ogóle nie da się połączyć. Konto z szyfrowaniem tekstów połączyć można, ale opisy, notatki, sprzedawcy, nazwy pozycji i tagi pozostają ukryte. Jak poziomy szyfrowania działają w połączonych aplikacjach, opisuje [pomoc: połączone aplikacje](/help/pl/connected-apps/).
 
 Na koncie wspólnym asystent widzi wpisy wszystkich osób, nie tylko Twoje. Każdy właściciel i edytor takiego konta widzi to połączenie w sekcji **Połączone aplikacje**.
+
+## Jak pozwolić asystentowi na zmiany
+
+Na stronie zatwierdzenia jest przełącznik **Zezwól na zmiany**, domyślnie wyłączony. Gdy go włączysz, asystent może też dodawać, zmieniać i usuwać wydatki i przychody oraz dodawać, odhaczać i usuwać pozycje list zakupów, na przykład „dodaj 23,50 w Lidlu na zakupy spożywcze”. Takie wpisy mają w aplikacji oznaczenie **Dodano przez** z nazwą asystenta. Konta z szyfrowaniem tekstu pozostają tylko do odczytu. Aby cofnąć zgodę, połącz asystenta ponownie z wyłączonym przełącznikiem.
 
 ## Prywatność i jak rozłączyć
 
@@ -89,7 +98,8 @@ Asystenta możesz odciąć w każdej chwili: w AI Budżet otwórz **Ustawienia �
 
 ## Ograniczenia
 
-- Tylko odczyt oznacza, że nie powiesz w rozmowie „dodaj to do budżetu”. Wydatki zapisuj w aplikacji: [zdjęciem paragonu](/blog/pl/skanowanie-paragonow/), głosem lub ręcznie.
+- Bez włączonego **Zezwól na zmiany** nie powiesz w rozmowie „dodaj to do budżetu”. Wydatki zapiszesz wtedy w aplikacji: [zdjęciem paragonu](/blog/pl/skanowanie-paragonow/), głosem lub ręcznie.
+- Asystent połączony przed grudniem 2026 nie widzi długów, list zakupów ani celów. Usuń konektor i dodaj go jeszcze raz.
 - Asystent odpowiada na podstawie tego, co jest w AI Budżet. Wydatek, którego nie zapisano, dla niego nie istnieje.
 - Wyniki z bardzo długich list zależą od tego, jak asystent je przegląda. Gdy potrzebujesz dokładnej liczby, poproś o sumę według kategorii lub miesięcy, którą AI Budżet liczy sam.
 - Obsługa własnych konektorów i dokładne menu zależą od producenta asystenta i mogą się zmieniać.
@@ -102,7 +112,7 @@ Nie znaleźliśmy osobnej opłaty AI Budżet za połączenie i konektor nie ma w
 ## FAQ: połączenie AI Budżet z asystentem AI
 
 **Czy asystent może zmienić lub usunąć moje wydatki?**
-Nie. Konektor w ogóle nie ma narzędzi do zapisu: asystent czyta wydatki, przychody, kategorie, budżety i sumy wydatków, i nic więcej. Niczego nie doda, nie zmieni ani nie usunie i nie pobierze zdjęć paragonów.
+Domyślnie nie, ma tylko odczyt. Może to zrobić dopiero wtedy, gdy na stronie zatwierdzenia włączysz **Zezwól na zmiany**. Budżetów nie zmieni nigdy i nie pobierze zdjęć paragonów.
 
 **Z którymi asystentami to działa?**
 Z każdym, który obsługuje własne konektory MCP i pozwala wpisać adres serwera. Kroki powyżej dotyczą Claude. W przypadku ChatGPT i innych dostępność zależy od Twojego planu i od funkcji konektorów danego asystenta.

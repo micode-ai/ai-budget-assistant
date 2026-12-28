@@ -5,7 +5,7 @@ the data rules this reuses), [chat-architecture](chat-architecture.md) (our own 
 
 ## What this is
 
-A read-only [Model Context Protocol](https://modelcontextprotocol.io) endpoint, `POST /mcp`, so a user can
+A [Model Context Protocol](https://modelcontextprotocol.io) endpoint, read-only unless the user allows changes, `POST /mcp`, so a user can
 add `https://api.ai-budget.pl/mcp` as a custom connector in Claude, ChatGPT and other assistants and ask
 about their own spending. It is a second front door onto the same data as `/public/v1` and more (receipt line search, product prices, tags, projects, debts,
 shopping lists, savings goals — ABA-989), behind the same OAuth server: the assistant registers itself
@@ -118,6 +118,12 @@ never a tappable link. An admin blocks the client under "API apps" (paged, 50 pe
 assistant-registered clients with a "Self-registered (MCP)" marker).
 
 ## Invariants
+
+**Public copy says "read-only by default", never "cannot change anything" (ABA-1078).** After ABA-990 added
+the write tools, the developers page (11 languages), `llms*.txt` and the MCP article (pl, en) kept promising
+that an assistant can never write. It is a statement about access to financial data, so a change to the scopes
+or tools updates, in the same task: `mcp_copy.py` (the `/mcp/` and `/en/mcp/` pages), `MCP_SECTION` and the MCP
+line of `FEATURES_EN` with its translations in `build_landing.py`, article 61, and `user_docs/<lang>/45-connected-apps.md`.
 
 **DCR accepts every auth method the metadata advertises (ABA-891).** `/.well-known/oauth-authorization-server`
 lists `none`, `client_secret_basic`, `client_secret_post`; `parseAuthMethod` in `dto/register.dto.ts` must accept
