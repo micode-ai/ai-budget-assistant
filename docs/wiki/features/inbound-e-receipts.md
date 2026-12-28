@@ -340,8 +340,11 @@ The settings pane (`emailReceipts`) already came through `settingsRegistry` and 
 - **Pricing:** free on every tier within the AI quota. The spec left "Pro-only?" open, and the code
   ships it free.
 
-- **`joi` override in `apps/inbound-mail/package.json` (ABA-711).** mailauth 8.0.4 pins joi 18.3.0 exactly, which
-  the weekly audit flags (high); `overrides` lifts it to 18.3.1. Drop the override once mailauth pins a fixed joi.
+- **`domutils` override in `apps/inbound-mail/package.json` ([ABA-1076](https://github.com/micode-ai/ai-budget-assistant/issues/1119)).** The latest html-to-text still
+  resolves domutils 3, which the weekly audit flags (high); `overrides` lifts it to 4.1.2 for html-to-text only.
+  Drop it once html-to-text moves to a fixed version. npm ignores a workspace's overrides at the repo root, so
+  CI tests run with domutils 3 and only the container gets 4. To test the shipped tree, run the specs in a
+  standalone copy with domutils, domhandler, domelementtype, dom-serializer and entities transformed (ESM-only).
   `apps/inbound-mail` has TWO lockfiles and both must move together: its own `package-lock.json` (what the
   container and the audit install from — regenerate it in a standalone copy, since `npm install` inside the
   workspace attaches to the root and leaves it stale) AND the root `package-lock.json`, which records the

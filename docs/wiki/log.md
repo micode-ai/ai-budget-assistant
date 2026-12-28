@@ -643,6 +643,7 @@ Newest last within each section.
 - 2026-12-28 · [ABA-1073](https://github.com/micode-ai/ai-budget-assistant/issues/1116) — a saved scan with no line items is an order screenshot, not a receipt, and can be merged like a bank row · features/receipt-duplicate-warning.md
 - 2026-12-28 · [ABA-1074](https://github.com/micode-ai/ai-budget-assistant/issues/1117) — a hand-entered marketplace purchase never matches the seller on its receipt, so an amount with cents is enough to ask about a merge · features/receipt-duplicate-warning.md
 - 2026-12-28 · [ABA-1075](https://github.com/micode-ai/ai-budget-assistant/issues/1118) — a chat app can label a PDF as an image; the bots now read the type from the file's bytes · features/bot-receipt-editing.md
+- 2026-12-28 · [ABA-1076](https://github.com/micode-ai/ai-budget-assistant/issues/1119) — inbound-mail audit cleared (mailauth, mailparser, domutils override); a workspace's npm overrides do not apply at the root, so CI tests a slightly different tree than the container · features/inbound-e-receipts.md
 
 ## Queries
 
