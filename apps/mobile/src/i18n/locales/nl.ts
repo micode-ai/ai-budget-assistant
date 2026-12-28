@@ -1050,6 +1050,18 @@ export default {
     byCategoryHint: 'Stel uitgavenlimieten in per categorie',
   },
   budgetDetail: {
+    periodLimit: {
+      title: 'Limiet voor één periode',
+      changeThis: 'Wijzigen voor deze periode',
+      changeNext: 'Wijzigen voor de volgende periode',
+      thisPeriod: 'Deze periode',
+      nextPeriod: 'Volgende periode',
+      adjusted: '{{limit}} in plaats van {{base}}',
+      amount: 'Limiet',
+      note: 'Notitie (optioneel): vakantie, verhuizing',
+      remove: 'Terug naar de gewone limiet',
+      failed: 'De limiet is niet opgeslagen. Controleer je verbinding en probeer het opnieuw.',
+    },
     notFound: 'Budget niet gevonden',
     onTrack: 'Op schema',
     overBudget: 'Budget overschreden',

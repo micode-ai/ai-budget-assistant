@@ -54,7 +54,7 @@ export function BudgetsMobile() {
             {formatCurrency(progress?.spent || 0, item.currencyCode)} {t('budgets.spent')}
           </Text>
           <Text style={styles.budgetText}>
-            {t('common.of')} {formatCurrency(item.amount, item.currencyCode)}
+            {t('common.of')} {formatCurrency(progress?.limit ?? item.amount, item.currencyCode)}
           </Text>
         </View>
 
@@ -93,7 +93,7 @@ export function BudgetsMobile() {
           </View>
         )}
 
-        {progress && progress.projectedTotal > item.amount && !isOverBudget && (
+        {progress && progress.projectedTotal > (progress.limit ?? item.amount) && !isOverBudget && (
           <Text style={styles.projectedText}>
             {t('insights.projectedTotal', {
               amount: formatCurrency(progress.projectedTotal, item.currencyCode),

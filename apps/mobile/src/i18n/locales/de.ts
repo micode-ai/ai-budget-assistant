@@ -1050,6 +1050,18 @@ export default {
     byCategoryHint: 'Ausgabenlimits für jede Kategorie festlegen',
   },
   budgetDetail: {
+    periodLimit: {
+      title: 'Limit für einen Zeitraum',
+      changeThis: 'Für diesen Zeitraum ändern',
+      changeNext: 'Für den nächsten Zeitraum ändern',
+      thisPeriod: 'Dieser Zeitraum',
+      nextPeriod: 'Nächster Zeitraum',
+      adjusted: '{{limit}} statt {{base}}',
+      amount: 'Limit',
+      note: 'Notiz (optional): Urlaub, Umzug',
+      remove: 'Zurück zum üblichen Limit',
+      failed: 'Das Limit wurde nicht gespeichert. Prüfe die Verbindung und versuche es erneut.',
+    },
     notFound: 'Budget nicht gefunden',
     onTrack: 'Im Plan',
     overBudget: 'Budget überschritten',

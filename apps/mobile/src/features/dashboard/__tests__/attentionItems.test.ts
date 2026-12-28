@@ -75,6 +75,7 @@ function budget(over: Partial<Budget> = {}): Budget {
 function overrunning(b: Budget, percentageUsed = 80): BudgetProgress {
   return {
     budget: b,
+    limit: b.amount,
     spent: (b.amount * percentageUsed) / 100,
     remaining: Math.max(0, b.amount - (b.amount * percentageUsed) / 100),
     percentageUsed,
@@ -89,6 +90,7 @@ function overrunning(b: Budget, percentageUsed = 80): BudgetProgress {
 function onTrack(b: Budget): BudgetProgress {
   return {
     budget: b,
+    limit: b.amount,
     spent: 100,
     remaining: b.amount - 100,
     percentageUsed: 20,

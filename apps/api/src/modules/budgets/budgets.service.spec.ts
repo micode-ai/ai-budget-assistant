@@ -177,6 +177,7 @@ describe('BudgetsService.update — Sentry 2026-09-16 regressions', () => {
     id: 'b-1',
     accountId: 'acc-1',
     isDeleted: false,
+    currencyCode: 'PLN',
     categoryAllocations: [],
   };
 
@@ -192,6 +193,17 @@ describe('BudgetsService.update — Sentry 2026-09-16 regressions', () => {
       $transaction: jest.fn(async (cb: any) => cb(tx)),
     };
   }
+
+  it('drops the period limits when the currency changes, since they are numbers in the old one', async () => {
+    const tx = {
+      budget: { update: jest.fn(), findUnique: jest.fn().mockResolvedValue({ id: 'b-1' }) },
+      budgetPeriodOverride: { deleteMany: jest.fn() },
+    };
+
+    await makeService(makePrisma(existingBudget, tx)).update('acc-1', 'b-1', { currencyCode: 'EUR' });
+
+    expect(tx.budgetPeriodOverride.deleteMany).toHaveBeenCalledWith({ where: { budgetId: 'b-1' } });
+  });
 
   it('converts the ISO-string startDate into a Date before prisma.budget.update', async () => {
     // The mobile PATCHes the full budget object; `startDate` arrives as an ISO

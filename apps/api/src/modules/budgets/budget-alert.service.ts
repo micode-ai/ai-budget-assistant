@@ -4,6 +4,7 @@ import { PrismaService } from '../../database/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import * as ni18n from '../notifications/notification-i18n';
 import { computeBudgetPeriod } from './budget-period.util';
+import { resolveAllocationLimit, resolvePeriodLimit } from '../../common/utils/budget-period-limit';
 import { EXCLUDE_SPLIT_RECEIVABLE, categoryOrSplitFilter } from '../../common/utils/expense-filters';
 import { attributeToCategories } from '../../common/utils/category-attribution';
 import { expandAllocatedCategoryIds, rollUpAllocationSpend } from '../../common/utils/category-tree';
@@ -35,6 +36,7 @@ export class BudgetAlertService {
         include: {
           categoryAllocations: { where: { isDeleted: false }, include: { category: true } },
           account: { select: { monthAnchorDay: true } },
+          periodOverrides: true,
         },
       });
 
@@ -114,7 +116,7 @@ export class BudgetAlertService {
       for (const amount of categorySpentMap.values()) spent += amount;
     }
 
-    const budgetAmount = Number(budget.amount);
+    const budgetAmount = resolvePeriodLimit(budget, periodStart, periodEnd);
     if (budgetAmount <= 0) return;
 
     const percentUsed = (spent / budgetAmount) * 100;
@@ -280,7 +282,12 @@ export class BudgetAlertService {
     for (const allocation of allocations) {
       const categoryId: string = allocation.categoryId;
       const categoryName: string = allocation.category?.name ?? categoryId;
-      const allocated = Number(allocation.amount);
+      const allocated = resolveAllocationLimit(
+        allocation.amount,
+        allocations.length,
+        budget.amount,
+        resolvePeriodLimit(budget, periodStart, periodEnd),
+      );
       if (allocated <= 0) continue;
 
       const spent = rollUp.get(categoryId)?.spent ?? 0;

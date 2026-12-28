@@ -1334,6 +1334,19 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
+### Limit for one period
+
+```http
+PUT /budgets/:id/period-limits/:periodStart
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{ "amount": 1500, "note": "holidays" }
+```
+
+Replaces the limit of the current or the next period only; `amount` of the budget is unchanged. `note` is optional (up to 200 characters). Returns the budget with `periodOverrides`. `400` for a `custom` budget, a `periodStart` that is not the first day of the current or next period, encryption tier 2+, or a note on tier 1. Viewers get `403`. `DELETE` on the same path removes it. Progress returns the resolved `limit`; history entries carry `limit`, `baseLimit`, `isAdjusted`, `note`.
+
 ### Get Budget History
 
 ```http
@@ -6351,7 +6364,7 @@ Bearer token (`Authorization: Bearer aba_at_...`), never a JWT. A connection can
 | `GET` | `/public/v1/incomes/changes` | `incomes:read` | Incremental feed, same shape as the expense feed (`income` instead of `expense`) |
 | `GET` | `/public/v1/incomes/:id` | `incomes:read` | One income |
 | `POST` / `PATCH` / `DELETE` | `/public/v1/incomes[/:id]` | `incomes:write` | Create (`Idempotency-Key`), update, soft delete. A transfer-linked income (`is_transfer`) is read-only (`422`) |
-| `GET` | `/public/v1/budgets` | `budgets:read` | Budgets with allocations and current-period `progress` (`period_start`, `period_end`, `spent`, `remaining`, `percent_used`, `projected_total`) |
+| `GET` | `/public/v1/budgets` | `budgets:read` | Budgets with allocations and current-period `progress` (`period_start`, `period_end`, `limit`, `spent`, `remaining`, `percent_used`, `projected_total`) |
 | `GET` | `/public/v1/budgets/:id` | `budgets:read` | One budget |
 | `POST` / `PATCH` / `DELETE` | `/public/v1/budgets[/:id]` | `budgets:write` | Create (`Idempotency-Key`), update, delete. `period` ∈ `daily`/`weekly`/`monthly`/`yearly`/`custom`; `allocations` (≤ 100) replace the old set; a repeated category is `422` |
 | `GET` | `/public/v1/analytics/summary` | `analytics:read` | `from`, `to` (≤ 366 days), `currency` → `total_income`, `total_expenses`, `net`, `transaction_count` |

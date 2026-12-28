@@ -1087,6 +1087,12 @@ Tik op een budget om de volledige details te zien:
 - **Bewerken** (potloodpictogram) — naam, bedrag, categorieën, periode of waarschuwingsdrempel wijzigen
 - **Verwijderen** — het budget verwijderen (met bevestiging)
 
+## De limiet voor één periode wijzigen
+
+Een feestmaand of verhuizing hoeft niet op een mislukking te lijken. Tik bij de budgetdetails op **Wijzigen voor deze periode** of **Wijzigen voor de volgende periode**, vul de limiet in en eventueel een notitie. Hij geldt alleen voor die periode: voortgang, prognose, waarschuwingen en geschiedenis gebruiken hem, daarna komt de gewone limiet terug. In de geschiedenisgrafiek is een aangepaste periode gemarkeerd met **\\*** en zie je beide limieten. **Terug naar de gewone limiet** verwijdert de wijziging.
+
+Hiervoor is verbinding nodig. Een aangepast budget heeft maar één periode, wijzig daar het bedrag. De categorielimieten van een budget met meerdere categorieën blijven gelijk. Accounts met versleutelde bedragen hebben deze optie niet, en bij tekstversleuteling is er geen notitie.
+
 ## Uitgavengeschiedenis
 
 De kaart **Geschiedenis** toont hoe je het de afgelopen 6 perioden hebt gedaan ten opzichte van dit budget. Deze is beschikbaar voor alle periodetypen behalve Aangepast.

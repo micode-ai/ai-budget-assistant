@@ -40,6 +40,7 @@ function makeBudget(overrides: Partial<Budget> = {}): Budget {
 function makeProgress(budget: Budget, overrides: Partial<BudgetProgress> = {}): BudgetProgress {
   return {
     budget,
+    limit: budget.amount,
     spent: 0,
     remaining: budget.amount,
     percentageUsed: 0,

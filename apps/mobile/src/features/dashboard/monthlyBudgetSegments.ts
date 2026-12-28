@@ -67,7 +67,7 @@ export function resolveMonthlyBudgetSegments(
 
   return {
     categories: progress.categoryBreakdown,
-    totalAmount: budget.amount,
+    totalAmount: progress.limit ?? budget.amount,
     percentageUsed: progress.percentageUsed,
     currencyCode: budget.currencyCode,
   };

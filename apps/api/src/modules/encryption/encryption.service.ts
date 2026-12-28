@@ -156,6 +156,18 @@ export class EncryptionService {
         },
       });
 
+      // A budget's period limit has no ciphertext: a note may not stay readable from tier 1, the
+      // limit itself from tier 2. The bump makes devices drop their cached copies.
+      const budgetsWithLimits = { accountId, periodOverrides: { some: {} } };
+      if (dto.tier >= 1) {
+        await tx.budget.updateMany({ where: budgetsWithLimits, data: { syncVersion: { increment: 1 } } });
+        if (dto.tier >= 2) {
+          await tx.budgetPeriodOverride.deleteMany({ where: { budget: { accountId } } });
+        } else {
+          await tx.budgetPeriodOverride.updateMany({ where: { budget: { accountId } }, data: { note: null } });
+        }
+      }
+
       if (dto.tier >= 2) {
         // Inbound e-receipts (ABA-644) cannot serve a tier-2 account: the server must not hold a
         // readable pending expense for it. Disable the addresses that target it and purge

@@ -307,7 +307,7 @@ describe('ChartDataService', () => {
     const progress: any = {};
     budgets.forEach((b, i) => {
       progress[b.id] = {
-        spent: i * 10,
+        limit: b.amount, spent: i * 10,
         projectedTotal: i * 20,
         periodStart: new Date('2026-11-01T00:00:00Z'),
         periodEnd: new Date('2026-11-30T23:59:59Z'),

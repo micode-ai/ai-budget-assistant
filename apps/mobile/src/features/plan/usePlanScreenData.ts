@@ -254,7 +254,7 @@ export function usePlanScreenData(): PlanScreenData {
         budget,
         id: budget.id,
         spent: progress?.spent ?? 0,
-        limit: budget.amount,
+        limit: progress?.limit ?? budget.amount,
         percent: progress?.percentageUsed ?? 0,
       };
     }),

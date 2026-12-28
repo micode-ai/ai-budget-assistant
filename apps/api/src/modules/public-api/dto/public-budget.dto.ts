@@ -214,6 +214,9 @@ export class PublicBudgetProgress {
   /** Percent of the amount spent, one decimal place; may exceed 100. */
   @ApiProperty({ type: Number, example: 27.5 })
   percent_used!: number;
+  /** The limit of this period: `amount`, unless it was changed for this period only. */
+  @ApiProperty({ ...DECIMAL, example: '1500.00' })
+  limit!: string;
   /** End-of-period estimate; equals `spent` when too little of the period has elapsed to project. */
   @ApiProperty({ ...DECIMAL, example: '1200.00' })
   projected_total!: string;

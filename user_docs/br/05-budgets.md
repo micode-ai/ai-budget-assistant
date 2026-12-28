@@ -91,6 +91,12 @@ Toque em qualquer orçamento para ver todos os detalhes:
 - **Editar** (ícone de lápis) — alterar nome, valor, categorias, período ou limite de alerta
 - **Excluir** — remover o orçamento (com confirmação)
 
+## Alterar o limite de um só período
+
+Um mês de festas ou uma mudança não precisa parecer um fracasso. Nos detalhes do orçamento, toque em **Alterar neste período** ou **Alterar no próximo período**, informe o limite e, se quiser, uma observação. Vale só para esse período: o progresso, a projeção, os alertas e o histórico usam esse valor, e depois o limite normal volta. No gráfico do histórico, um período alterado aparece com **\*** e mostra os dois limites. **Voltar ao limite normal** remove a alteração.
+
+É preciso conexão. Um orçamento personalizado tem um só período, então edite o valor. Os limites por categoria de um orçamento com várias categorias não mudam. Contas com valores criptografados não têm essa opção e, com criptografia de texto, não há observação.
+
 ## Histórico de gastos
 
 O cartão **Histórico** mostra como você se saiu em relação a este orçamento nos últimos 6 períodos. Ele está disponível para todos os tipos de período, exceto Personalizado.

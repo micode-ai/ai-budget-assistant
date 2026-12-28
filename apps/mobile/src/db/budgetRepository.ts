@@ -20,6 +20,7 @@ interface BudgetRow {
   is_deleted: number;
   sync_status: string;
   sync_version: number;
+  period_overrides?: string | null;
 }
 
 function rowToBudget(row: BudgetRow): Budget {
@@ -42,7 +43,17 @@ function rowToBudget(row: BudgetRow): Budget {
     isDeleted: row.is_deleted === 1,
     syncStatus: row.sync_status as SyncStatus,
     syncVersion: row.sync_version,
+    periodOverrides: parseOverrides(row.period_overrides),
   };
+}
+
+function parseOverrides(value: string | null | undefined): Budget['periodOverrides'] {
+  if (!value) return undefined;
+  try {
+    return JSON.parse(value);
+  } catch {
+    return undefined;
+  }
 }
 
 function budgetToParams(budget: Budget): (string | number | null)[] {
@@ -169,6 +180,17 @@ export async function updateBudgetInDb(
     `UPDATE budgets SET ${setClauses.join(', ')} WHERE id = ?`,
     params,
   );
+}
+
+/** Kept apart from the upsert: only a server answer may replace these rows. */
+export async function setBudgetPeriodOverridesInDb(
+  id: string,
+  overrides: Budget['periodOverrides'],
+): Promise<void> {
+  await executeSql('UPDATE budgets SET period_overrides = ? WHERE id = ?', [
+    overrides?.length ? JSON.stringify(overrides) : null,
+    id,
+  ]);
 }
 
 export async function softDeleteBudgetInDb(

@@ -27,6 +27,19 @@ export const budgetsApi = {
     });
   },
 
+  setBudgetPeriodLimit(id: string, periodStart: string, data: { amount: number; note?: string }) {
+    return httpClient.request<Budget>(`/budgets/${id}/period-limits/${periodStart}`, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    });
+  },
+
+  removeBudgetPeriodLimit(id: string, periodStart: string) {
+    return httpClient.request<Budget>(`/budgets/${id}/period-limits/${periodStart}`, {
+      method: 'DELETE',
+    });
+  },
+
   deleteBudget(id: string) {
     return httpClient.request<void>(`/budgets/${id}`, { method: 'DELETE' });
   },

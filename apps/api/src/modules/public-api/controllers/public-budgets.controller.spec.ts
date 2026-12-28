@@ -97,6 +97,7 @@ describe('public budget routes (HTTP)', () => {
       periodEnd: new Date(2026, 11, 9, 23, 59, 59, 999),
       spent: 123.456,
       remaining: 376.544,
+      limit: 1000,
       percentageUsed: 24.6912,
       projectedTotal: 400,
     })),

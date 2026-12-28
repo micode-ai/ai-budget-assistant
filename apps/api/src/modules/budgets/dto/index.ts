@@ -9,6 +9,7 @@ import {
   IsIn,
   Min,
   Max,
+  MaxLength,
   ValidateNested,
 } from 'class-validator';
 import { Type, Transform } from 'class-transformer';
@@ -103,6 +104,18 @@ export class UpdateBudgetDto extends EncryptedFieldsDto {
   @ValidateNested({ each: true })
   @Type(() => BudgetCategoryAllocationDto)
   categories?: BudgetCategoryAllocationDto[];
+}
+
+export class SetPeriodLimitDto {
+  @IsNumber()
+  @Min(0.01)
+  @Max(9999999999)
+  amount: number;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  note?: string;
 }
 
 export class BudgetFiltersDto {

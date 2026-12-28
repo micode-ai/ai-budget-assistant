@@ -1297,11 +1297,29 @@ model Budget {
   createdByOAuthClient OAuthClient?     @relation(fields: [createdByOAuthClientId], references: [id], onDelete: SetNull)
   alerts               BudgetAlert[]
   categoryAllocations  BudgetCategory[]
+  periodOverrides      BudgetPeriodOverride[]
 
   @@unique([accountId, clientId])
   @@index([accountId, isActive])
   @@index([createdByOAuthClientId])
   @@map("budgets")
+}
+
+/// A limit that replaces `Budget.amount` for one period window only.
+model BudgetPeriodOverride {
+  id          String   @id @default(uuid())
+  budgetId    String   @map("budget_id")
+  periodStart DateTime @map("period_start") @db.Date
+  period      String
+  amount      Decimal  @db.Decimal(12, 2)
+  note        String?  @db.VarChar(200)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  budget Budget @relation(fields: [budgetId], references: [id], onDelete: Cascade)
+
+  @@unique([budgetId, periodStart])
+  @@map("budget_period_overrides")
 }
 
 model BudgetCategory {

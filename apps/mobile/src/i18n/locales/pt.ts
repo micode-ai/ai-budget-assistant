@@ -1047,6 +1047,18 @@ export default {
     byCategoryHint: 'Defina limites de gastos para cada categoria',
   },
   budgetDetail: {
+    periodLimit: {
+      title: 'Limite para um só período',
+      changeThis: 'Alterar para este período',
+      changeNext: 'Alterar para o próximo período',
+      thisPeriod: 'Este período',
+      nextPeriod: 'Próximo período',
+      adjusted: '{{limit}} em vez de {{base}}',
+      amount: 'Limite',
+      note: 'Nota (opcional): férias, mudança de casa',
+      remove: 'Voltar ao limite habitual',
+      failed: 'Não foi possível guardar o limite. Verifique a ligação e tente novamente.',
+    },
     notFound: 'Orçamento não encontrado',
     onTrack: 'Dentro do previsto',
     overBudget: 'Acima do orçamento',

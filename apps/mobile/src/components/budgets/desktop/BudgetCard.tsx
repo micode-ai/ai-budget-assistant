@@ -100,13 +100,13 @@ export function BudgetCard({ classified, now, anchorDay, onPress }: Props) {
       <View style={styles.amountRow}>
         <Text style={styles.spentText}>{formatCurrency(progress?.spent ?? 0, budget.currencyCode)}</Text>
         <Text style={styles.ofText}>
-          {t('common.of')} {formatCurrency(budget.amount, budget.currencyCode)}
+          {t('common.of')} {formatCurrency(progress?.limit ?? budget.amount, budget.currencyCode)}
         </Text>
       </View>
 
       <SegmentedProgressBar
         categories={progress?.categoryBreakdown}
-        totalAmount={budget.amount}
+        totalAmount={progress?.limit ?? budget.amount}
         percentageUsed={percentageUsed}
         barColor={barColor}
         currencyCode={budget.currencyCode}
@@ -141,10 +141,10 @@ export function BudgetCard({ classified, now, anchorDay, onPress }: Props) {
       {isOverBudget ? (
         <Text style={styles.exceedsText}>
           {t('budgetsDesktop.exceedsBy', {
-            amount: formatCurrency((progress?.spent ?? 0) - budget.amount, budget.currencyCode),
+            amount: formatCurrency((progress?.spent ?? 0) - (progress?.limit ?? budget.amount), budget.currencyCode),
           })}
         </Text>
-      ) : progress && progress.projectedTotal > budget.amount ? (
+      ) : progress && progress.projectedTotal > (progress.limit ?? budget.amount) ? (
         <Text style={styles.projectedText}>
           {progress.estimatedExhaustionDate
             ? t('budgetsDesktop.projectedExceedBy', {
@@ -158,7 +158,7 @@ export function BudgetCard({ classified, now, anchorDay, onPress }: Props) {
                 // change, deliberately: the two screens quote the same budget,
                 // and fixing one alone would make them disagree.
                 amount: formatCurrency(
-                  progress.projectedTotal - budget.amount,
+                  progress.projectedTotal - (progress.limit ?? budget.amount),
                   budget.currencyCode,
                 ),
                 date: formatShortDate(progress.estimatedExhaustionDate),

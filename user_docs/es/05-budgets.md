@@ -91,6 +91,12 @@ Toca cualquier presupuesto para ver sus detalles completos:
 - **Editar** (icono de lápiz) — modificar el nombre, importe, categorías, período o umbral de alerta
 - **Eliminar** — eliminar el presupuesto (con confirmación)
 
+## Cambiar el límite de un solo periodo
+
+Un mes de fiestas o una mudanza no tiene por qué parecer un fracaso. En los detalles del presupuesto, toca **Cambiar para este periodo** o **Cambiar para el próximo periodo**, escribe el límite y, si quieres, una nota. Solo vale para ese periodo: el progreso, la previsión, las alertas y el historial lo usan, y después vuelve el límite habitual. En el gráfico del historial el periodo cambiado lleva **\*** y muestra ambos límites. **Volver al límite habitual** quita el cambio.
+
+Se necesita conexión. Un presupuesto personalizado tiene un solo periodo, así que edita el importe. Los límites por categoría de un presupuesto con varias categorías no cambian. Las cuentas con importes cifrados no tienen esta opción, y con cifrado de texto no hay nota.
+
 ## Historial de gastos
 
 La tarjeta **Historial** muestra cómo has cumplido tu presupuesto durante los últimos 6 períodos. Disponible para todos los tipos de período excepto Personalizado.

@@ -20,7 +20,7 @@ export function useBudgetComparison(
       return {
         budgetId: budget.id,
         name: budget.name,
-        budgetAmount: budget.amount,
+        budgetAmount: progress?.limit ?? budget.amount,
         spent: progress?.spent ?? 0,
         percentageUsed: progress?.percentageUsed ?? 0,
         isOverBudget: progress?.isOverBudget ?? false,

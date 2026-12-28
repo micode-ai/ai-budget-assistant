@@ -55,7 +55,7 @@ export const budgetsLoader: ChartLoader = {
       rows.push({
         name: b.name,
         spent: conv(p.spent),
-        limit: conv(b.amount),
+        limit: conv(p.limit),
         projected: conv(p.projectedTotal ?? p.spent),
         elapsedFraction: Math.min(1, Math.max(0, frac)),
       });

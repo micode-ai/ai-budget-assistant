@@ -38,6 +38,7 @@ function progress(over: Partial<BudgetProgress> = {}): BudgetProgress {
   const b = over.budget ?? budget();
   return {
     budget: b,
+    limit: b.amount,
     spent: 340,
     remaining: 160,
     percentageUsed: 68,

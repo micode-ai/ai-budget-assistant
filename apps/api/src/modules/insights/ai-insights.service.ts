@@ -1,3 +1,5 @@
+import { computeBudgetPeriod } from '../budgets/budget-period.util';
+import { resolvePeriodLimit } from '../../common/utils/budget-period-limit';
 import { runRedacted } from '../../common/privacy/privacy-context';
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -105,6 +107,8 @@ export class AiInsightsService {
     // Gather financial data
     const threeMonthsAgo = new Date(periodStart.getFullYear(), periodStart.getMonth() - 3, 1);
 
+    // Today's window of each budget, on the account's financial month.
+    const account = await this.prisma.account.findUnique({ where: { id: accountId }, select: { monthAnchorDay: true } });
     const [currentExpenses, previousExpenses, budgets] = await Promise.all([
       this.prisma.expense.findMany({
         where: { accountId, isDeleted: false, date: { gte: periodStart, lte: periodEnd } },
@@ -116,6 +120,7 @@ export class AiInsightsService {
       }),
       this.prisma.budget.findMany({
         where: { accountId, isActive: true, isDeleted: false },
+        include: { periodOverrides: true },
       }),
     ]);
 
@@ -167,12 +172,15 @@ export class AiInsightsService {
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([date, amount]) => ({ date, amount: Math.round(amount * 100) / 100 }));
 
-    const budgetData = budgets.map((b: typeof budgets[number]) => ({
+    const budgetData = budgets.map((b: typeof budgets[number]) => {
+      const window = computeBudgetPeriod(b, new Date(), account?.monthAnchorDay ?? null);
+      return {
       name: b.name,
-      amount: Number(b.amount),
+      amount: resolvePeriodLimit(b, window.periodStart, window.periodEnd),
       period: b.period,
       currencyCode: b.currencyCode,
-    }));
+      };
+    });
 
     // Call GPT-4
     const languageName = AiInsightsService.LANGUAGE_NAMES[language || 'en'] || 'English';

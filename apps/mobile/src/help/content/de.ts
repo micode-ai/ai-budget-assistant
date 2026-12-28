@@ -1087,6 +1087,12 @@ Tippe auf ein beliebiges Budget, um die vollständigen Details zu sehen:
 - **Bearbeiten** (Bleistift-Symbol) — Budgetname, Betrag, Kategorien, Zeitraum oder Warnschwelle ändern
 - **Löschen** — das Budget entfernen (mit Bestätigung)
 
+## Limit für einen Zeitraum ändern
+
+Ein Feiertagsmonat oder ein Umzug muss nicht wie ein Misserfolg aussehen. Tippe in den Budgetdetails auf **Für diesen Zeitraum ändern** oder **Für den nächsten Zeitraum ändern** und gib das Limit und optional eine Notiz ein. Es gilt nur für diesen Zeitraum: Fortschritt, Prognose, Warnungen und Verlauf rechnen damit, danach gilt wieder das übliche Limit. Im Verlaufsdiagramm ist ein geänderter Zeitraum mit **\\*** markiert und zeigt beide Limits. **Zurück zum üblichen Limit** entfernt die Änderung.
+
+Dafür ist eine Verbindung nötig. Budgets mit eigenem Zeitraum haben nur einen, ändere dort den Betrag. Die Kategorie-Limits eines Budgets mit mehreren Kategorien bleiben unverändert. Konten mit verschlüsselten Beträgen haben diese Option nicht, bei Textverschlüsselung gibt es keine Notiz.
+
 ## Ausgabenverlauf
 
 Die **Verlauf**-Karte zeigt, wie du dein Budget in den letzten 6 Zeiträumen eingehalten hast. Verfügbar für alle Zeitraumtypen außer Benutzerdefiniert.

@@ -21,6 +21,7 @@ import {
   syncBudgetsFromServer,
   loadBudgetHistoryAction,
 } from './budgetSync';
+import { setPeriodLimitAction, removePeriodLimitAction } from './budgetPeriodLimitActions';
 import {
   computeBudgetProgress,
   computeMonthlyBudgetSummary,
@@ -69,6 +70,9 @@ interface BudgetState {
   addBudget: (budget: Omit<Budget, 'id' | 'localId' | 'accountId' | 'createdAt' | 'updatedAt' | 'syncStatus' | 'syncVersion' | 'isDeleted'>) => Budget;
   updateBudget: (id: string, updates: Partial<Budget>) => void;
   deleteBudget: (id: string) => void;
+  /** Online-only: throws when the server did not take it. `periodStart` is `YYYY-MM-DD`. */
+  setPeriodLimit: (id: string, periodStart: string, amount: number, note?: string) => Promise<void>;
+  removePeriodLimit: (id: string, periodStart: string) => Promise<void>;
   loadBudgetHistory: (budgetId: string, periods?: number) => Promise<void>;
 
   // Selectors
@@ -167,6 +171,9 @@ export const useBudgetStore = create<BudgetState>()(
     addBudget: (budgetData) => addBudgetAction(set, get, budgetData),
     updateBudget: (id, updates) => updateBudgetAction(set, get, id, updates),
     deleteBudget: (id) => deleteBudgetAction(set, get, id),
+    setPeriodLimit: (id, periodStart, amount, note) =>
+      setPeriodLimitAction(set, get, id, periodStart, amount, note),
+    removePeriodLimit: (id, periodStart) => removePeriodLimitAction(set, get, id, periodStart),
 
     loadBudgetHistory: (budgetId, periods = 6) => loadBudgetHistoryAction(set, budgetId, periods),
 

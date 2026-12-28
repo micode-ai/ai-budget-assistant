@@ -1062,6 +1062,18 @@ export default {
     byCategoryHint: 'Przypisz limity wydatków do każdej kategorii',
   },
   budgetDetail: {
+    periodLimit: {
+      title: 'Limit na jeden okres',
+      changeThis: 'Zmień na ten okres',
+      changeNext: 'Zmień na następny okres',
+      thisPeriod: 'Ten okres',
+      nextPeriod: 'Następny okres',
+      adjusted: '{{limit}} zamiast {{base}}',
+      amount: 'Limit',
+      note: 'Notatka (opcjonalnie): urlop, przeprowadzka',
+      remove: 'Wróć do zwykłego limitu',
+      failed: 'Nie udało się zapisać limitu. Sprawdź połączenie i spróbuj ponownie.',
+    },
     notFound: 'Nie znaleziono budżetu',
     onTrack: 'W normie',
     overBudget: 'Przekroczono budżet',

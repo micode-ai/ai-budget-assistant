@@ -260,6 +260,7 @@ export const TEXTS_PL: DocTexts = {
   'schema.PublicBudgetProgress.period_end': 'Ostatni dzień bieżącego okresu, `YYYY-MM-DD` (włącznie).',
   'schema.PublicBudgetProgress.spent': 'Dotychczasowe wydatki w okresie, ciąg dziesiętny. Wydatki planowane i należności z podziału rachunków nie są liczone.',
   'schema.PublicBudgetProgress.remaining': 'Pozostała część kwoty, ciąg dziesiętny; `"0.00"` po przekroczeniu.',
+  'schema.PublicBudgetProgress.limit': 'Limit bieżącego okresu: `amount`, chyba że zmieniono go tylko na ten okres.',
   'schema.PublicBudgetProgress.percent_used': 'Procent wykorzystanej kwoty, jedno miejsce po przecinku; może przekraczać 100.',
   'schema.PublicBudgetProgress.projected_total': 'Szacowane wydatki na koniec okresu, ciąg dziesiętny; równe `spent`, dopóki upłynęło za mało okresu na prognozę.',
   'schema.PublicBudget': 'Budżet.',

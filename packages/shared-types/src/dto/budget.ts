@@ -31,7 +31,12 @@ export interface UpdateBudgetDto {
 export interface BudgetHistoryEntry {
   periodStart: string;
   periodEnd: string;
+  /** The limit that window is measured against. */
   limit: number;
+  /** `Budget.amount`; differs from `limit` for an adjusted window. */
+  baseLimit?: number;
+  isAdjusted?: boolean;
+  note?: string | null;
   actual: number;
   isOverBudget: boolean;
 }

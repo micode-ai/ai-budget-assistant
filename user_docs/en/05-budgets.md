@@ -91,6 +91,12 @@ Tap any budget to see its full details:
 - **Edit** (pencil icon) — modify name, amount, categories, period, or alert threshold
 - **Delete** — remove the budget (with confirmation)
 
+## Change the limit for one period
+
+A holiday month or a move does not have to look like a failure. On the budget details, tap **Change for this period** or **Change for next period**, enter the limit and, if you like, a note. It applies to that period only: progress, the forecast, alerts and history use it, and the usual limit comes back afterwards. In the history chart an adjusted period is marked with **\*** and shows both limits. **Back to the usual limit** removes the change.
+
+This needs a connection. Custom budgets have a single period, so edit the amount instead. The category limits of a budget split across several categories stay as they are. Accounts with encrypted amounts do not have this option, and accounts with text encryption have no note.
+
 ## Spending History
 
 The **History** card shows how you've performed against this budget over the last 6 periods. It's available for all period types except Custom.

@@ -1050,6 +1050,18 @@ export default {
     byCategoryHint: 'Attribuez des limites de dépenses à chaque catégorie',
   },
   budgetDetail: {
+    periodLimit: {
+      title: 'Limite pour une seule période',
+      changeThis: 'Modifier pour cette période',
+      changeNext: 'Modifier pour la période suivante',
+      thisPeriod: 'Cette période',
+      nextPeriod: 'Période suivante',
+      adjusted: '{{limit}} au lieu de {{base}}',
+      amount: 'Limite',
+      note: 'Note (facultative) : vacances, déménagement',
+      remove: 'Revenir à la limite habituelle',
+      failed: 'Impossible d’enregistrer la limite. Vérifiez la connexion et réessayez.',
+    },
     notFound: 'Budget introuvable',
     onTrack: 'En bonne voie',
     overBudget: 'Budget dépassé',

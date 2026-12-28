@@ -21,6 +21,7 @@ function row(over: Partial<PublicBudgetRow> = {}): PublicBudgetRow {
     progress: {
       periodStart: new Date(2026, 10, 1),
       periodEnd: new Date(2026, 10, 30, 23, 59, 59, 999),
+    limit: 1000,
       spent: 123.456,
       remaining: 376.544,
       percentageUsed: 24.6912,
@@ -46,6 +47,7 @@ describe('toPublicBudget', () => {
       progress: {
         period_start: '2026-11-01',
         period_end: '2026-11-30',
+        limit: '1000.00',
         spent: '123.46',
         remaining: '376.54',
         percent_used: 24.7,

@@ -1,9 +1,15 @@
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { bumpChatCacheVersion } from '../../common/cache/chat-cache-key';
 import { PrismaService } from '../../database/prisma.service';
 import { GamificationService } from '../gamification/gamification.service';
 import { CacheService } from '../../common/cache/cache.service';
 import { computeBudgetPeriod } from './budget-period.util';
+import {
+  findPeriodOverride,
+  periodDateKey,
+  resolveAllocationLimit,
+  resolvePeriodLimit,
+} from '../../common/utils/budget-period-limit';
 import { changedFields, cipherColumns } from '../../common/utils/encrypted-payload';
 import { projectBudgetSpend } from '../../common/utils/budget-projection';
 import { financialMonth, shiftFinancialMonth } from '../../common/utils/financial-month';
@@ -22,6 +28,7 @@ const CATEGORY_ALLOCATIONS_INCLUDE = {
     where: { isDeleted: false },
     include: { category: true },
   },
+  periodOverrides: { orderBy: { periodStart: 'asc' as const } },
 };
 
 @Injectable()
@@ -234,6 +241,11 @@ export class BudgetsService {
         },
       });
 
+      // A period limit is a number in the budget's currency.
+      if (dto.currencyCode && dto.currencyCode !== budget.currencyCode) {
+        await tx.budgetPeriodOverride.deleteMany({ where: { budgetId: budget.id } });
+      }
+
       // Replace category allocations if provided
       if (categories !== undefined) {
         // Hard-delete existing allocations (unique constraint requires actual removal)
@@ -279,6 +291,121 @@ export class BudgetsService {
     this.invalidateChatCache(accountId);
 
     return { success: true };
+  }
+
+  /** Creates or replaces the limit of the current or next window. */
+  async setPeriodLimit(
+    accountId: string,
+    id: string,
+    periodStart: string,
+    dto: { amount: number; note?: string },
+    anchorDay: number | null = null,
+    now: Date = new Date(),
+  ) {
+    const budget = await this.findOne(accountId, id);
+    if (budget.period === 'custom') {
+      throw new BadRequestException('A custom budget has one period: change its amount instead');
+    }
+    if (!editablePeriodStarts(budget, anchorDay, now).has(periodStart)) {
+      throw new BadRequestException('periodStart must be the first day of the current or the next period');
+    }
+
+    const account = await this.prisma.account.findUnique({
+      where: { id: accountId },
+      select: { encryptionTier: true },
+    });
+    const tier = account?.encryptionTier ?? 0;
+    // A readable amount or note must not sit beside an encrypted one (ABA-1064).
+    if (tier >= 2) {
+      throw new BadRequestException('Not available for an account with encrypted amounts');
+    }
+    const note = dto.note?.trim() || null;
+    if (note && tier >= 1) {
+      throw new BadRequestException('A note is not available for an encrypted account');
+    }
+
+    const day = new Date(`${periodStart}T00:00:00.000Z`);
+    const data = { period: budget.period, amount: dto.amount, note };
+    const write = () =>
+      this.prisma.budgetPeriodOverride.upsert({
+        where: { budgetId_periodStart: { budgetId: budget.id, periodStart: day } },
+        create: { budgetId: budget.id, periodStart: day, ...data },
+        update: data,
+      });
+    try {
+      await write();
+    } catch (e: any) {
+      // Two writers created the same window's row at once (ABA-314).
+      if (e?.code !== 'P2002') throw e;
+      await write();
+    }
+
+    await this.rearmAlerts(budget, day, dto.amount);
+    return this.touch(accountId, budget.id);
+  }
+
+  async removePeriodLimit(
+    accountId: string,
+    id: string,
+    periodStart: string,
+    anchorDay: number | null = null,
+  ) {
+    const budget = await this.findOne(accountId, id);
+    const day = new Date(`${periodStart}T00:00:00.000Z`);
+    if (Number.isNaN(day.getTime())) throw new BadRequestException('Invalid periodStart');
+
+    await this.prisma.budgetPeriodOverride.deleteMany({
+      where: { budgetId: budget.id, periodStart: day },
+    });
+    // Alerts are recorded under the window's first day, which the row's day is not once the
+    // financial month has moved.
+    const [year, month, date] = periodStart.split('-').map(Number);
+    const window = computeBudgetPeriod(budget, new Date(year, month - 1, date, 12), anchorDay);
+    const left = (budget.periodOverrides ?? []).filter(
+      (o: any) => o.periodStart.toISOString().slice(0, 10) !== periodStart,
+    );
+    await this.rearmAlerts(
+      budget,
+      new Date(`${periodDateKey(window.periodStart)}T00:00:00.000Z`),
+      resolvePeriodLimit({ ...budget, periodOverrides: left }, window.periodStart, window.periodEnd),
+    );
+    return this.touch(accountId, budget.id);
+  }
+
+  /**
+   * A threshold already recorded for this window that the recorded spend no longer reaches
+   * under the new limit may fire again. The ones still reached stay, so nothing repeats.
+   */
+  private async rearmAlerts(budget: any, periodStart: Date, limit: number): Promise<void> {
+    const allocations = budget.categoryAllocations ?? [];
+    const alerts = await this.prisma.budgetAlert.findMany({
+      where: { budgetId: budget.id, periodStart },
+    });
+    const stale = alerts.filter((alert) => {
+      const against = alert.categoryId
+        ? resolveAllocationLimit(
+            allocations.find((a: any) => a.categoryId === alert.categoryId)?.amount,
+            allocations.length,
+            budget.amount,
+            limit,
+          )
+        : limit;
+      return Number(alert.currentSpent) * 100 < against * alert.thresholdPercentage;
+    });
+    if (stale.length > 0) {
+      await this.prisma.budgetAlert.deleteMany({ where: { id: { in: stale.map((a) => a.id) } } });
+    }
+  }
+
+  /** Marks the budget changed so clients pull its overrides again, and returns it. */
+  private async touch(accountId: string, budgetId: string) {
+    const updated = await this.prisma.budget.update({
+      where: { id: budgetId },
+      data: { syncVersion: { increment: 1 } },
+      include: { ...CATEGORY_ALLOCATIONS_INCLUDE },
+    });
+    this.invalidateChatCache(accountId);
+    return updated;
   }
 
   /**
@@ -380,6 +507,9 @@ export class BudgetsService {
       periodStart: string;
       periodEnd: string;
       limit: number;
+      baseLimit: number;
+      isAdjusted: boolean;
+      note: string | null;
       actual: number;
       isOverBudget: boolean;
     }[] = [];
@@ -472,12 +602,16 @@ export class BudgetsService {
         sumRefunds(refunds, categoryIds ? expandAllocatedCategoryIds(categoryIds, tree) : undefined),
       );
 
-      const limit = Number(budget.amount);
+      const override = findPeriodOverride(budget as any, periodStart, periodEnd);
+      const limit = resolvePeriodLimit(budget as any, periodStart, periodEnd);
 
       results.push({
         periodStart: periodStart.toISOString(),
         periodEnd: periodEnd.toISOString(),
         limit,
+        baseLimit: Number(budget.amount),
+        isAdjusted: !!override,
+        note: (override as { note?: string | null } | undefined)?.note ?? null,
         actual,
         isOverBudget: actual > limit,
       });
@@ -631,7 +765,8 @@ export class BudgetsService {
       }
     }
 
-    const budgetAmount = Number(budget.amount);
+    const periodOverride = findPeriodOverride(budget as any, periodStart, periodEnd);
+    const budgetAmount = resolvePeriodLimit(budget as any, periodStart, periodEnd);
     const remaining = Math.max(0, budgetAmount - spentAmount);
     // Precomputed so AI consumers don't have to do (spent − amount) themselves
     // — LLMs hallucinate arithmetic on similar-looking PLN/UAH amounts.
@@ -687,7 +822,12 @@ export class BudgetsService {
       categoryBreakdown = allocations.map((alloc: any) => {
         const line = rollUp.get(alloc.categoryId);
         const catSpent = line?.spent ?? 0;
-        const catAllocated = Number(alloc.amount);
+        const catAllocated = resolveAllocationLimit(
+          alloc.amount,
+          allocations.length,
+          budget.amount,
+          budgetAmount,
+        );
         return {
           categoryId: alloc.categoryId,
           categoryName: alloc.category?.name || 'Unknown',
@@ -714,6 +854,8 @@ export class BudgetsService {
       // public API reports it as `progress.period_start/period_end`.
       periodStart,
       periodEnd,
+      limit: budgetAmount,
+      periodOverride,
       spent: spentAmount,
       remaining,
       overBy,
@@ -726,4 +868,29 @@ export class BudgetsService {
       categoryBreakdown,
     };
   }
+}
+
+/**
+ * Window starts a limit may be set for: the current and the next one. A day either side of
+ * `now`, because the caller's calendar can be a day ahead of or behind the server's.
+ */
+function editablePeriodStarts(
+  budget: { period: string; startDate: Date; endDate: Date | null },
+  anchorDay: number | null,
+  now: Date,
+): Set<string> {
+  const starts = new Set<string>();
+  for (const shift of [-1, 0, 1]) {
+    const ref = new Date(now.getFullYear(), now.getMonth(), now.getDate() + shift, 12);
+    const current = computeBudgetPeriod(budget, ref, anchorDay);
+    const end = current.periodEnd;
+    const next = computeBudgetPeriod(
+      budget,
+      new Date(end.getFullYear(), end.getMonth(), end.getDate() + 1, 12),
+      anchorDay,
+    );
+    starts.add(periodDateKey(current.periodStart));
+    starts.add(periodDateKey(next.periodStart));
+  }
+  return starts;
 }

@@ -28,6 +28,7 @@ export interface PublicBudgetRow {
   progress: {
     periodStart: Date;
     periodEnd: Date;
+    limit: number;
     spent: number;
     remaining: number;
     percentageUsed: number;
@@ -81,6 +82,7 @@ export function toPublicBudget(row: PublicBudgetRow, opts: ToPublicBudgetOptions
     progress: {
       period_start: periodDay(p.periodStart, row.period),
       period_end: periodDay(p.periodEnd, row.period),
+      limit: money(p.limit),
       spent: money(p.spent),
       remaining: money(p.remaining),
       percent_used: Math.round(p.percentageUsed * 10) / 10,

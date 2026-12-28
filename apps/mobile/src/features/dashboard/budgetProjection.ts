@@ -129,16 +129,19 @@ export function resolveBudgetProjection(
 ): BudgetProjection | null {
   if (!progress) return null;
 
+  // The period's limit, which an override may have changed.
+  const limit = progress.limit ?? budget.amount;
+
   if (progress.isOverBudget) {
     return {
       status: 'exceeded',
       i18nKey: 'budgetsDesktop.exceedsBy',
-      amount: progress.spent - budget.amount,
+      amount: progress.spent - limit,
       date: null,
     };
   }
 
-  if (progress.projectedTotal <= budget.amount) return null;
+  if (progress.projectedTotal <= limit) return null;
 
   const date = normalizeExhaustionDate(progress.estimatedExhaustionDate);
   // The amount follows the KEY, not the status — the two branches genuinely
@@ -148,7 +151,7 @@ export function resolveBudgetProjection(
   return {
     status: 'projected',
     i18nKey: date ? 'budgetsDesktop.projectedExceedBy' : 'insights.projectedTotal',
-    amount: date ? progress.projectedTotal - budget.amount : progress.projectedTotal,
+    amount: date ? progress.projectedTotal - limit : progress.projectedTotal,
     date,
   };
 }

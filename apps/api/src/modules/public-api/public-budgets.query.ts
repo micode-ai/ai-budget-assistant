@@ -32,6 +32,7 @@ function toRow(budget: Omit<PublicBudgetRow, 'progress'>, p: Progress): PublicBu
     progress: {
       periodStart: p.periodStart,
       periodEnd: p.periodEnd,
+      limit: p.limit,
       spent: p.spent,
       remaining: p.remaining,
       percentageUsed: p.percentageUsed,

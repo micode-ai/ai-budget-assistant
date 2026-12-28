@@ -18,6 +18,9 @@ import {
   computeBudgetPeriod,
   expandAllocatedCategoryIds,
   rollUpAllocationSpend,
+  findPeriodOverride,
+  resolvePeriodLimit,
+  resolveAllocationLimit,
 } from '@budget/shared-utils';
 import { useExpenseStore } from './expenseStore';
 import { useCategoryStore } from './categoryStore';
@@ -70,9 +73,11 @@ export function computeBudgetProgress(
 
   const attribution = attributeBudgetSpend(periodExpenses, categorySet);
   const spent = attribution.spent;
-  const remaining = Math.max(0, budget.amount - spent);
-  const percentageUsed = budget.amount > 0 ? (spent / budget.amount) * 100 : 0;
-  const isOverBudget = spent > budget.amount;
+  const periodOverride = findPeriodOverride(budget, periodStart, periodEnd);
+  const limit = resolvePeriodLimit(budget, periodStart, periodEnd);
+  const remaining = Math.max(0, limit - spent);
+  const percentageUsed = limit > 0 ? (spent / limit) * 100 : 0;
+  const isOverBudget = spent > limit;
 
   // Calculate days remaining
   const msPerDay = 24 * 60 * 60 * 1000;
@@ -116,6 +121,7 @@ export function computeBudgetProgress(
       const roll = rolled.get(alloc.categoryId);
       const catSpent = roll?.spent ?? 0;
       const cat = catById.get(alloc.categoryId);
+      const allocated = resolveAllocationLimit(alloc.amount, allocations.length, budget.amount, limit);
       const subcategories = (roll?.children ?? []).map((ch) => {
         const child = catById.get(ch.categoryId);
         return {
@@ -129,11 +135,11 @@ export function computeBudgetProgress(
         categoryId: alloc.categoryId,
         categoryName: categoryLabel(cat),
         categoryColor: cat?.color,
-        allocated: alloc.amount,
+        allocated,
         spent: catSpent,
-        remaining: Math.max(0, alloc.amount - catSpent),
-        percentageUsed: alloc.amount > 0 ? (catSpent / alloc.amount) * 100 : 0,
-        isOverBudget: catSpent > alloc.amount,
+        remaining: Math.max(0, allocated - catSpent),
+        percentageUsed: allocated > 0 ? (catSpent / allocated) * 100 : 0,
+        isOverBudget: catSpent > allocated,
         ownSpent: roll?.ownSpent ?? catSpent,
         subcategories,
       };
@@ -142,6 +148,8 @@ export function computeBudgetProgress(
 
   return {
     budget,
+    limit,
+    periodOverride,
     spent,
     remaining,
     percentageUsed,
@@ -193,7 +201,7 @@ export function computeMonthlyBudgetSummary(budgets: Budget[]): MonthlyBudgetSum
     const progress = computeBudgetProgress(budgets, overall.id);
     const spent = progress ? progress.spent : 0;
     return {
-      totalAmount: convertToBase(overall.amount, overall.currencyCode),
+      totalAmount: convertToBase(progress?.limit ?? overall.amount, overall.currencyCode),
       totalSpent: convertToBase(spent, overall.currencyCode),
       budgetCount: activeMonthly.length,
       isOverall: true,
@@ -203,8 +211,8 @@ export function computeMonthlyBudgetSummary(budgets: Budget[]): MonthlyBudgetSum
   let totalAmount = 0;
   let totalSpent = 0;
   for (const b of activeMonthly) {
-    totalAmount += convertToBase(b.amount, b.currencyCode);
     const progress = computeBudgetProgress(budgets, b.id);
+    totalAmount += convertToBase(progress?.limit ?? b.amount, b.currencyCode);
     if (progress) {
       totalSpent += convertToBase(progress.spent, b.currencyCode);
     }

@@ -299,7 +299,7 @@ export async function refreshWidgetData(): Promise<void> {
         return {
           name: b.name,
           spent: progress?.spent ?? 0,
-          limit: b.amount,
+          limit: progress?.limit ?? b.amount,
         };
       });
 

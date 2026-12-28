@@ -264,6 +264,7 @@ export const TEXTS_EN: DocTexts = {
   'schema.PublicBudgetProgress.period_end': 'Last day of the current period, `YYYY-MM-DD` (inclusive).',
   'schema.PublicBudgetProgress.spent': 'Spent so far in the period, decimal string. Planned expenses and receivables from split bills are not counted.',
   'schema.PublicBudgetProgress.remaining': 'What is left of the amount, decimal string; `"0.00"` when overspent.',
+  'schema.PublicBudgetProgress.limit': 'The limit of the current period: `amount`, unless it was changed for this period only.',
   'schema.PublicBudgetProgress.percent_used': 'Percent of the amount spent, one decimal place; may exceed 100.',
   'schema.PublicBudgetProgress.projected_total': 'Estimated spending at the end of the period, decimal string; equals `spent` while too little of the period has elapsed to project.',
   'schema.PublicBudget': 'A budget.',

@@ -91,6 +91,12 @@ Dotknij dowolny budżet, aby zobaczyć pełne szczegóły:
 - **Edytuj** (ikona ołówka) — zmodyfikuj nazwę, kwotę, kategorie, okres lub próg powiadomienia
 - **Usuń** — usuń budżet (z potwierdzeniem)
 
+## Zmień limit na jeden okres
+
+Świąteczny miesiąc albo przeprowadzka nie muszą wyglądać jak porażka. W szczegółach budżetu dotknij **Zmień na ten okres** lub **Zmień na następny okres**, wpisz limit i opcjonalnie notatkę. Obowiązuje tylko w tym okresie: postęp, prognoza, powiadomienia i historia liczą według niego, a potem wraca zwykły limit. Na wykresie historii zmieniony okres ma znak **\*** i pokazuje oba limity. **Wróć do zwykłego limitu** usuwa zmianę.
+
+Potrzebne jest połączenie. Budżet z własnym zakresem dat ma jeden okres, więc zmień samą kwotę. Limity kategorii w budżecie z kilku kategorii pozostają bez zmian. Konta z szyfrowaniem kwot nie mają tej opcji, a przy szyfrowaniu tekstu nie ma notatki.
+
 ## Historia wydatków
 
 Karta **Historia** pokazuje, jak przestrzegałeś budżetu przez ostatnie 6 okresów. Dostępna dla wszystkich typów okresów z wyjątkiem Niestandardowego.

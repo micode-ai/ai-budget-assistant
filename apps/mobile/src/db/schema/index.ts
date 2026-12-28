@@ -154,6 +154,8 @@ export const budgets = sqliteTable('budgets', {
   isDeleted: integer('is_deleted', { mode: 'boolean' }).default(false),
   syncStatus: text('sync_status').notNull().default('pending'),
   syncVersion: integer('sync_version').default(0),
+  // JSON array of BudgetPeriodOverride; server-authoritative
+  periodOverrides: text('period_overrides'),
 });
 
 // Budget category allocations table

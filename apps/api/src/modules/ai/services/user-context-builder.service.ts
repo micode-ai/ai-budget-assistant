@@ -1,3 +1,5 @@
+import { computeBudgetPeriod } from '../../budgets/budget-period.util';
+import { resolvePeriodLimit } from '../../../common/utils/budget-period-limit';
 import { runRedacted } from '../../../common/privacy/privacy-context';
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../database/prisma.service';
@@ -112,7 +114,7 @@ export class UserContextBuilder {
         where: accountId
           ? { accountId, isActive: true, isDeleted: false }
           : { userId, isActive: true, isDeleted: false },
-        include: { categoryAllocations: { where: { isDeleted: false }, select: { id: true } } },
+        include: { categoryAllocations: { where: { isDeleted: false }, select: { id: true } }, periodOverrides: true },
       }),
       this.prisma.savingsGoal.findMany({
         where: accountId ? { accountId, status: 'active' } : { userId, status: 'active' },
@@ -127,7 +129,10 @@ export class UserContextBuilder {
     // the model then wrongly told them they had no budget.
     const monthlyBudget = budgets
       .filter((b: BudgetRecord) => b.period === 'monthly')
-      .reduce((sum: number, b: BudgetRecord) => sum + Number(b.amount), 0);
+      .reduce((sum: number, b: BudgetRecord) => {
+        const { periodStart, periodEnd } = computeBudgetPeriod(b as unknown as Parameters<typeof computeBudgetPeriod>[0], now, anchorDay);
+        return sum + resolvePeriodLimit(b, periodStart, periodEnd);
+      }, 0);
 
     // Same split rule as get_category_breakdown: live splits decide, else the expense's own category.
     const categoryTotals = new Map<string, number>();

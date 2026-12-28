@@ -63,7 +63,8 @@ export function BudgetHistorySection({ budget }: BudgetHistorySectionProps) {
   };
 
   const chartData = historyData.map((h) => ({
-    label: shortLabel(h.periodStart),
+    // The mark ties an adjusted period to its line under the chart.
+    label: h.isAdjusted ? `${shortLabel(h.periodStart)}*` : shortLabel(h.periodStart),
     values: [
       { value: h.actual, color: h.isOverBudget ? theme.colors.danger : theme.colors.primary },
       { value: h.limit, color: theme.colors.textDisabled },
@@ -96,6 +97,18 @@ export function BudgetHistorySection({ budget }: BudgetHistorySectionProps) {
           { label: t('budgetDetail.history.limit'), color: theme.colors.textDisabled },
         ]}
       />
+      {historyData
+        .filter((h) => h.isAdjusted)
+        .map((h) => (
+          <Text key={h.periodStart} style={styles.adjusted}>
+            {`* ${shortLabel(h.periodStart)}: `}
+            {t('budgetDetail.periodLimit.adjusted', {
+              limit: formatCurrency(h.limit, budget.currencyCode),
+              base: formatCurrency(h.baseLimit ?? budget.amount, budget.currencyCode),
+            })}
+            {h.note ? ` · ${h.note}` : ''}
+          </Text>
+        ))}
     </View>
   );
 }
@@ -119,6 +132,12 @@ const createStyles = (theme: Theme) => ({
     fontSize: 13,
     color: theme.colors.textSecondary,
     marginBottom: theme.spacing[1],
+  },
+  adjusted: {
+    fontFamily: fontFamilies.regular,
+    fontSize: 13,
+    color: theme.colors.textSecondary,
+    marginTop: theme.spacing[2],
   },
   subSummary: {
     fontFamily: fontFamilies.regular,

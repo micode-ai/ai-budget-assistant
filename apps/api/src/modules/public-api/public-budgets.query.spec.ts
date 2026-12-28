@@ -26,6 +26,7 @@ const progress = (id: string) => ({
   periodEnd: new Date(2026, 10, 30),
   spent: 1,
   remaining: 9,
+  limit: 100,
   percentageUsed: 10,
   projectedTotal: 5,
 });
@@ -48,6 +49,7 @@ describe('public budgets query', () => {
     expect(rows[0].progress).toEqual({
       periodStart: expect.any(Date),
       periodEnd: expect.any(Date),
+      limit: 100,
       spent: 1,
       remaining: 9,
       percentageUsed: 10,

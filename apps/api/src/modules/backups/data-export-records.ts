@@ -141,6 +141,8 @@ export async function loadUserRecords(prisma: PrismaService, userId: string, own
       }),
     budgetCategoryLimits: () =>
       prisma.budgetCategory.findMany({ where: { isDeleted: false, budget: { ...mineOrOwned, isDeleted: false } } }),
+    budgetPeriodLimits: () =>
+      prisma.budgetPeriodOverride.findMany({ where: { budget: { ...mineOrOwned, isDeleted: false } } }),
     tripExpenseShares: () =>
       prisma.tripExpenseShare.findMany({
         where: { expense: { isDeleted: false }, OR: [{ userId }, { expense: inOwned }] },

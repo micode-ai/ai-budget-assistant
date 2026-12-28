@@ -91,6 +91,12 @@ Appuyez sur un budget pour voir ses détails complets :
 - **Modifier** (icône crayon) — modifier le nom, le montant, les catégories, la période ou le seuil d'alerte
 - **Supprimer** — supprimer le budget (avec confirmation)
 
+## Modifier la limite pour une seule période
+
+Un mois de fêtes ou un déménagement ne doit pas ressembler à un échec. Dans les détails du budget, touchez **Modifier pour cette période** ou **Modifier pour la période suivante**, saisissez la limite et, si vous voulez, une note. Elle ne vaut que pour cette période : la progression, la projection, les alertes et l’historique l’utilisent, puis la limite habituelle revient. Sur le graphique de l’historique, une période modifiée est marquée **\*** et montre les deux limites. **Revenir à la limite habituelle** annule le changement.
+
+Une connexion est nécessaire. Un budget personnalisé n’a qu’une période : modifiez son montant. Les limites par catégorie d’un budget à plusieurs catégories ne changent pas. Les comptes aux montants chiffrés n’ont pas cette option, et avec le chiffrement du texte il n’y a pas de note.
+
 ## Historique des dépenses
 
 La carte **Historique** affiche votre respect du budget sur les 6 dernières périodes. Disponible pour tous les types de période sauf Personnalisé.

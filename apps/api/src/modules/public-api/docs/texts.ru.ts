@@ -260,6 +260,7 @@ export const TEXTS_RU: DocTexts = {
   'schema.PublicBudgetProgress.period_end': 'Последний день текущего периода, `YYYY-MM-DD` (включительно).',
   'schema.PublicBudgetProgress.spent': 'Потрачено за период, десятичная строка. Плановые расходы и долги по разделённым счетам не учитываются.',
   'schema.PublicBudgetProgress.remaining': 'Остаток суммы, десятичная строка; `"0.00"` при перерасходе.',
+  'schema.PublicBudgetProgress.limit': 'Лимит текущего периода: `amount`, если он не изменён только на этот период.',
   'schema.PublicBudgetProgress.percent_used': 'Процент потраченной суммы, один знак после запятой; может превышать 100.',
   'schema.PublicBudgetProgress.projected_total': 'Оценка расходов к концу периода, десятичная строка; равна `spent`, пока прошло слишком мало периода для прогноза.',
   'schema.PublicBudget': 'Бюджет.',

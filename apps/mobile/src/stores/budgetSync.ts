@@ -17,6 +17,7 @@ import {
   upsertBudget,
   softDeleteBudgetInDb,
   updateBudgetInDb,
+  setBudgetPeriodOverridesInDb,
 } from '@/db/budgetRepository';
 import {
   getAllocationsForBudget,
@@ -42,6 +43,18 @@ type StoreSet = (
     | ((state: BudgetSyncState) => Partial<BudgetSyncState>),
 ) => void;
 type StoreGet = () => BudgetSyncState;
+
+/** The API's rows (decimal strings, ISO dates) in the shape the device keeps. */
+export function toPeriodOverrides(rows: any[] | undefined): Budget['periodOverrides'] {
+  if (!rows?.length) return undefined;
+  return rows.map((r) => ({
+    id: r.id,
+    periodStart: String(r.periodStart).slice(0, 10),
+    period: r.period as BudgetPeriod,
+    amount: Number(r.amount),
+    note: r.note ?? null,
+  }));
+}
 
 /**
  * Pushes every locally-pending budget to the server. Never throws — a failed
@@ -133,8 +146,11 @@ export async function syncBudgetsFromServer(
           isDeleted: sb.isDeleted || false,
           syncStatus: 'synced' as SyncStatus,
           syncVersion: sb.syncVersion || 0,
+          periodOverrides: toPeriodOverrides(sb.periodOverrides),
         };
         await upsertBudget(budget);
+        // An older API sends no field at all: keep what the device has.
+        if (sb.periodOverrides) await setBudgetPeriodOverridesInDb(budget.id, budget.periodOverrides);
 
         // Sync category allocations from server
         if (sb.categoryAllocations && Array.isArray(sb.categoryAllocations)) {

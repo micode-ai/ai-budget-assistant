@@ -344,7 +344,7 @@ export class StoryService {
         const progress = await this.budgetsService.getProgress(accountId, b.id, anchorDay);
         // getProgress reports in the BUDGET's currency (it filters expenses by it),
         // so both figures need converting; percentUsed is a ratio and needs none.
-        const limit = toBase(Number(b.amount), b.currencyCode);
+        const limit = toBase(progress.limit, b.currencyCode);
         const spent = toBase(progress.spent, b.currencyCode);
         if (limit === null || spent === null) continue;
         budgetData.push({

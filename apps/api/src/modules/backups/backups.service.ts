@@ -98,7 +98,7 @@ export class BackupsService {
           projectIncomes: { where: { isDeleted: false } },
         },
       }),
-      this.prisma.budget.findMany({ where: { accountId, isDeleted: false, ...mine } }),
+      this.prisma.budget.findMany({ where: { accountId, isDeleted: false, ...mine }, include: { periodOverrides: true } }),
       this.prisma.category.findMany({ where: { accountId, isDeleted: false } }),
       this.prisma.tag.findMany({ where: { accountId, isDeleted: false } }),
       this.prisma.project.findMany({ where: { accountId, isDeleted: false } }),
@@ -515,13 +515,27 @@ export class BackupsService {
         if (existing && !overwrite) { skipped++; continue; }
         if (existing && overwrite) {
           await tx.budget.update({ where: { id: existing.id }, data: { name: b.name, amount: b.amount, currencyCode: b.currencyCode, period: b.period, startDate: b.startDate, endDate: b.endDate, alertThreshold: b.alertThreshold, isActive: b.isActive, encryptedPayload: b.encryptedPayload, encryptionKeyVersion: b.encryptionKeyVersion } });
+          await this.restorePeriodOverrides(tx, existing.id, b.periodOverrides);
         } else {
-          await tx.budget.create({ data: { accountId, userId, clientId: b.clientId, name: b.name, amount: b.amount, currencyCode: b.currencyCode || 'USD', period: b.period || 'monthly', startDate: b.startDate, alertThreshold: b.alertThreshold ?? 80, isActive: b.isActive ?? true, encryptedPayload: b.encryptedPayload, encryptionKeyVersion: b.encryptionKeyVersion } });
+          const created = await tx.budget.create({ data: { accountId, userId, clientId: b.clientId, name: b.name, amount: b.amount, currencyCode: b.currencyCode || 'USD', period: b.period || 'monthly', startDate: b.startDate, alertThreshold: b.alertThreshold ?? 80, isActive: b.isActive ?? true, encryptedPayload: b.encryptedPayload, encryptionKeyVersion: b.encryptionKeyVersion } });
+          await this.restorePeriodOverrides(tx, created.id, b.periodOverrides);
         }
         restored++;
       } catch (e) { errs.push(`budget ${b.name}: ${e instanceof Error ? e.message : String(e)}`); }
     }
     return { restored, skipped, errs };
+  }
+
+  private async restorePeriodOverrides(tx: Prisma.TransactionClient, budgetId: string, overrides: any[] | undefined) {
+    for (const o of overrides ?? []) {
+      const periodStart = new Date(o.periodStart);
+      const data = { period: o.period, amount: o.amount, note: o.note ?? null };
+      await tx.budgetPeriodOverride.upsert({
+        where: { budgetId_periodStart: { budgetId, periodStart } },
+        create: { budgetId, periodStart, ...data },
+        update: data,
+      });
+    }
   }
 
   private async restoreWalletBalances(tx: Prisma.TransactionClient, accountId: string, userId: string, wallets: any[], overwrite: boolean) {

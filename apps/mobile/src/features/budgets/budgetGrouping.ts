@@ -51,7 +51,7 @@ export function classifyBudget(budget: Budget, progress: BudgetProgress | null):
   }
 
   const threshold = budget.alertThreshold ?? DEFAULT_ALERT_THRESHOLD;
-  const projectedOver = !!progress && progress.projectedTotal > budget.amount;
+  const projectedOver = !!progress && progress.projectedTotal > (progress.limit ?? budget.amount);
   if (percentageUsed >= threshold || projectedOver) {
     return { budget, progress, percentageUsed, state: 'nearing', needsAttention: true };
   }

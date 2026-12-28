@@ -565,6 +565,9 @@ async function runInitializeDatabase(): Promise<void> {
       // Column already exists, ignore
     }
 
+    // Per-period budget limits, cached from the server as JSON
+    try { expoDb.execSync(`ALTER TABLE budgets ADD COLUMN period_overrides TEXT`); } catch {}
+
     // Add account_id column to categories
     try {
       expoDb.execSync(`ALTER TABLE categories ADD COLUMN account_id TEXT`);

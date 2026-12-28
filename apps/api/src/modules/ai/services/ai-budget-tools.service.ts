@@ -162,10 +162,16 @@ export class AiBudgetToolsService {
         const cur = b.currencyCode;
         try {
           const progress = await this.budgetsService.getProgress(accountId, b.id, anchorDay);
+          const limit = conv(progress.limit, cur);
           return {
             name: b.name,
-            amount: conv(Number(b.amount), cur).value,
-            currencyCode: conv(Number(b.amount), cur).currency,
+            // The limit of the current period, which an override may have changed.
+            amount: limit.value,
+            ...(progress.periodOverride && {
+              usualAmount: conv(Number(b.amount), cur).value,
+              periodNote: progress.periodOverride.note ?? undefined,
+            }),
+            currencyCode: limit.currency,
             period: b.period,
             categories: allocationNames(b),
             spent: conv(progress.spent, cur).value,

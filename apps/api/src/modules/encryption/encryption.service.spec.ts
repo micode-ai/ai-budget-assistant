@@ -100,6 +100,11 @@ describe('EncryptionService.enableAccountEncryption — inbound e-receipt hook',
       accountEncryptionKey: { upsert: jest.fn().mockResolvedValue({}) },
       inboundMailAddress: { updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
       inboundReceipt: { deleteMany: jest.fn().mockResolvedValue({ count: 2 }) },
+      budget: { updateMany: jest.fn().mockResolvedValue({ count: 0 }) },
+      budgetPeriodOverride: {
+        deleteMany: jest.fn().mockResolvedValue({ count: 0 }),
+        updateMany: jest.fn().mockResolvedValue({ count: 0 }),
+      },
     };
     const prisma: any = {
       account: { findUnique: jest.fn().mockResolvedValue({ id: 'acc-1' }) },
@@ -118,6 +123,18 @@ describe('EncryptionService.enableAccountEncryption — inbound e-receipt hook',
     expect(tx.inboundReceipt.deleteMany).toHaveBeenCalledWith({
       where: { accountId: 'acc-1', status: { notIn: ['confirmed', 'dismissed'] } },
     });
+  });
+
+  it('drops readable period limits at tier 2 and only their notes at tier 1', async () => {
+    await service.enableAccountEncryption('acc-1', 'u1', dto(1));
+    expect(tx.budgetPeriodOverride.updateMany).toHaveBeenCalledWith({
+      where: { budget: { accountId: 'acc-1' } },
+      data: { note: null },
+    });
+    expect(tx.budgetPeriodOverride.deleteMany).not.toHaveBeenCalled();
+
+    await service.enableAccountEncryption('acc-1', 'u1', dto(2));
+    expect(tx.budgetPeriodOverride.deleteMany).toHaveBeenCalledWith({ where: { budget: { accountId: 'acc-1' } } });
   });
 
   it('leaves e-receipts alone at tier 1', async () => {

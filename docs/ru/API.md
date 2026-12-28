@@ -1334,6 +1334,19 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
+### Лимит на один период
+
+```http
+PUT /budgets/:id/period-limits/:periodStart
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{ "amount": 1500, "note": "holidays" }
+```
+
+Меняет лимит только текущего или следующего периода; `amount` бюджета не меняется. `note` необязательна (до 200 символов). Возвращает бюджет с `periodOverrides`. `400` — для бюджета `custom`, если `periodStart` не первый день текущего или следующего периода, при шифровании уровня 2+, а также для заметки на уровне 1. Наблюдатель получает `403`. `DELETE` по тому же пути отменяет изменение. Прогресс возвращает действующий `limit`; записи истории содержат `limit`, `baseLimit`, `isAdjusted`, `note`.
+
 ### История бюджета
 
 ```http
@@ -6286,7 +6299,7 @@ Bearer-токен (`Authorization: Bearer aba_at_...`), никогда не JWT.
 | `GET` | `/public/v1/incomes/changes` | `incomes:read` | Инкрементальная лента той же формы, что у расходов (`income` вместо `expense`) |
 | `GET` | `/public/v1/incomes/:id` | `incomes:read` | Один доход |
 | `POST` / `PATCH` / `DELETE` | `/public/v1/incomes[/:id]` | `incomes:write` | Создание (`Idempotency-Key`), обновление, мягкое удаление. Доход, связанный с переводом (`is_transfer`), только для чтения (`422`) |
-| `GET` | `/public/v1/budgets` | `budgets:read` | Бюджеты с распределением по категориям и `progress` текущего периода (`period_start`, `period_end`, `spent`, `remaining`, `percent_used`, `projected_total`) |
+| `GET` | `/public/v1/budgets` | `budgets:read` | Бюджеты с распределением по категориям и `progress` текущего периода (`period_start`, `period_end`, `limit`, `spent`, `remaining`, `percent_used`, `projected_total`) |
 | `GET` | `/public/v1/budgets/:id` | `budgets:read` | Один бюджет |
 | `POST` / `PATCH` / `DELETE` | `/public/v1/budgets[/:id]` | `budgets:write` | Создание (`Idempotency-Key`), обновление, удаление. `period` ∈ `daily`/`weekly`/`monthly`/`yearly`/`custom`; `allocations` (≤ 100) заменяют прежний набор; повтор категории — `422` |
 | `GET` | `/public/v1/analytics/summary` | `analytics:read` | `from`, `to` (≤ 366 дней), `currency` → `total_income`, `total_expenses`, `net`, `transaction_count` |

@@ -10,6 +10,7 @@ import { formatCurrency, getStartOfWeek, financialMonth, formatFinancialMonth } 
 import { getIntlLocale } from '@/i18n';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { BudgetHistorySection } from '@/components/budget/BudgetHistorySection';
+import { PeriodLimitCard } from '@/components/budgets/PeriodLimitCard';
 import { useFinancialMonth } from '@/hooks/useFinancialMonth';
 import { isCurrentBudgetPeriod, stepBudgetPeriod } from '@/features/budgets/periodNav';
 import type { Budget } from '@budget/shared-types';
@@ -201,7 +202,7 @@ export function BudgetDetailView({
               {formatCurrency(progress?.spent || 0, budget.currencyCode)}
             </Text>
             <Text style={styles.totalAmount}>
-              {t('common.of')} {formatCurrency(budget.amount, budget.currencyCode)}
+              {t('common.of')} {formatCurrency(progress?.limit ?? budget.amount, budget.currencyCode)}
             </Text>
           </View>
 
@@ -223,6 +224,8 @@ export function BudgetDetailView({
             </Text>
           )}
         </View>
+
+        <PeriodLimitCard budget={budget} referenceDate={referenceDate} />
 
         {/* Category Breakdown Card */}
         {progress?.categoryBreakdown && progress.categoryBreakdown.length > 0 && (() => {
@@ -307,7 +310,7 @@ export function BudgetDetailView({
                   <Text
                     style={[
                       styles.detailValue,
-                      progress.projectedTotal > budget.amount && { color: theme.colors.danger },
+                      progress.projectedTotal > (progress.limit ?? budget.amount) && { color: theme.colors.danger },
                     ]}
                   >
                     {formatCurrency(progress.projectedTotal, budget.currencyCode)}

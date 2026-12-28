@@ -9,6 +9,7 @@ import {
   insertBudget,
   updateBudgetInDb,
   softDeleteBudgetInDb,
+  setBudgetPeriodOverridesInDb,
 } from '@/db/budgetRepository';
 import {
   insertBudgetCategory,
@@ -141,6 +142,7 @@ export function updateBudgetAction(
   id: string,
   updates: Partial<Budget>,
 ): void {
+  const previousCurrency = get().budgets.find((b) => b.id === id)?.currencyCode;
   set((state) => ({
     budgets: state.budgets.map((b) =>
       b.id === id
@@ -156,6 +158,15 @@ export function updateBudgetAction(
 
   // Persist to local SQLite
   const budget = get().budgets.find((b) => b.id === id);
+  // Period limits are numbers in the old currency; the server drops them too.
+  if (updates.currencyCode && budget?.periodOverrides?.length && updates.currencyCode !== previousCurrency) {
+    set((state) => ({
+      budgets: state.budgets.map((b) => (b.id === id ? { ...b, periodOverrides: undefined } : b)),
+    }));
+    setBudgetPeriodOverridesInDb(id, undefined).catch((e) =>
+      console.warn('Failed to clear period limits:', e),
+    );
+  }
   if (budget) {
     updateBudgetInDb(id, updates, budget.updatedAt, budget.syncStatus).catch((e) =>
       console.error('Failed to update budget in SQLite:', e),

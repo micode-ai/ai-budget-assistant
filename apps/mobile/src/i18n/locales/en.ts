@@ -1053,6 +1053,18 @@ export default {
     byCategoryHint: 'Assign spending limits to each category',
   },
   budgetDetail: {
+    periodLimit: {
+      title: 'Limit for one period',
+      changeThis: 'Change for this period',
+      changeNext: 'Change for next period',
+      thisPeriod: 'This period',
+      nextPeriod: 'Next period',
+      adjusted: '{{limit}} instead of {{base}}',
+      amount: 'Limit',
+      note: 'Note (optional): holidays, moving',
+      remove: 'Back to the usual limit',
+      failed: 'Could not save the limit. Check your connection and try again.',
+    },
     notFound: 'Budget not found',
     onTrack: 'On Track',
     overBudget: 'Over Budget',

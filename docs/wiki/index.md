@@ -308,6 +308,7 @@ the section you came for — it states what must not break and why. A missing se
 ### Budgets
 - [plan-tab](features/plan-tab.md) — the third tab: short sections for budgets, goals, debts,
   subscriptions, wishlist and close-out, built from the feature registry; All budgets behind it
+- [budget-period-limit](features/budget-period-limit.md) — a different limit for the current or next period only; `progress.limit`, never `budget.amount`
 - [budgets](features/budgets.md) — periods, the financial month, split-aware progress, the
   projection, threshold pushes
 - [category-merge](features/category-merge.md) — merge a category into another and delete it (API core)

@@ -33,6 +33,18 @@ export interface BudgetCategoryProgress {
   subcategories?: BudgetSubcategorySpend[];
 }
 
+/** A limit that replaces `Budget.amount` for one period window only. */
+export interface BudgetPeriodOverride {
+  id: string;
+  /** First day of the window it was set for, `YYYY-MM-DD` (an ISO datetime from the API). */
+  periodStart: string;
+  /** The budget's period type when it was set; ignored after the type changes. */
+  period: BudgetPeriod;
+  /** Number on the device; the API sends a decimal string. */
+  amount: number;
+  note?: string | null;
+}
+
 export interface Budget {
   id: string;
   localId: string;
@@ -48,6 +60,7 @@ export interface Budget {
   startDate: Date;
   endDate?: Date;
   categoryAllocations?: BudgetCategoryAllocation[];
+  periodOverrides?: BudgetPeriodOverride[];
   alertThreshold: number | null;
   isActive: boolean;
   createdAt: Date;
@@ -59,6 +72,9 @@ export interface Budget {
 
 export interface BudgetProgress {
   budget: Budget;
+  /** The limit of the measured window: its override, else `budget.amount`. */
+  limit: number;
+  periodOverride?: BudgetPeriodOverride;
   spent: number;
   remaining: number;
   percentageUsed: number;

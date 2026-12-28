@@ -338,7 +338,7 @@ describe('StoryService', () => {
       deps.prisma.budget.findMany.mockResolvedValueOnce([
         { id: 'b1', name: 'Transport', amount: '100' as any, currencyCode: 'EUR' },
       ]);
-      deps.budgetsService.getProgress.mockResolvedValueOnce({ spent: 23, percentageUsed: 23 });
+      deps.budgetsService.getProgress.mockResolvedValueOnce({ limit: 100, spent: 23, percentageUsed: 23 });
       deps.exchangeRateService.getRates.mockResolvedValueOnce({ base: 'PLN', rates: { PLN: 1, EUR: 0.23 }, updatedAt: '' });
       mockGeneration('s-budget');
 

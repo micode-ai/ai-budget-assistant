@@ -3,6 +3,8 @@ import {
   Get,
   Post,
   Patch,
+  Put,
+  BadRequestException,
   Delete,
   Body,
   Param,
@@ -15,7 +17,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 import { ViewerBlockGuard } from '../accounts/guards/account-role.guard';
 import { AuthenticatedRequest } from '../../common/types';
-import { CreateBudgetDto, UpdateBudgetDto, BudgetFiltersDto } from './dto';
+import { CreateBudgetDto, UpdateBudgetDto, BudgetFiltersDto, SetPeriodLimitDto } from './dto';
 
 @Controller('budgets')
 @UseGuards(JwtAuthGuard, AccountContextGuard)
@@ -69,9 +71,48 @@ export class BudgetsController {
     return this.budgetsService.update(req.accountId, id, dto);
   }
 
+  @Put(':id/period-limits/:periodStart')
+  @UseGuards(new ViewerBlockGuard())
+  async setPeriodLimit(
+    @Req() req: AuthenticatedRequest,
+    @Param('id') id: string,
+    @Param('periodStart') periodStart: string,
+    @Body() dto: SetPeriodLimitDto,
+  ) {
+    return this.budgetsService.setPeriodLimit(
+      req.accountId,
+      id,
+      assertDateKey(periodStart),
+      dto,
+      req.monthAnchorDay,
+    );
+  }
+
+  @Delete(':id/period-limits/:periodStart')
+  @UseGuards(new ViewerBlockGuard())
+  async removePeriodLimit(
+    @Req() req: AuthenticatedRequest,
+    @Param('id') id: string,
+    @Param('periodStart') periodStart: string,
+  ) {
+    return this.budgetsService.removePeriodLimit(
+      req.accountId,
+      id,
+      assertDateKey(periodStart),
+      req.monthAnchorDay,
+    );
+  }
+
   @Delete(':id')
   @UseGuards(new ViewerBlockGuard())
   async remove(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.budgetsService.remove(req.accountId, id);
   }
+}
+
+function assertDateKey(value: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    throw new BadRequestException('periodStart must be YYYY-MM-DD');
+  }
+  return value;
 }
