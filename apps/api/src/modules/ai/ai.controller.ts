@@ -41,7 +41,23 @@ import { PriceTagService } from './services/price-tag.service';
 import { UsageTrackingService } from '../subscriptions/usage-tracking.service';
 import { PrismaService } from '../../database/prisma.service';
 import { getAiCostMultiplier } from './services/model-resolver';
-import { UpdateConversationTitleDto, PinChatQuestionDto, ChatFeedbackDto } from './dto';
+import {
+  UpdateConversationTitleDto,
+  PinChatQuestionDto,
+  ChatFeedbackDto,
+  TranscribeDto,
+  ParseTextDto,
+  CategorizeDto,
+  ChatMessageDto,
+  ConfirmChatActionDto,
+  RejectChatActionDto,
+  SetConversationSharedDto,
+  SetConversationPinnedDto,
+  ExtractTextDto,
+  SuggestProjectDto,
+  CreateGoalDto,
+  UpdateGoalDto,
+} from './dto';
 
 @Controller('ai')
 @UseGuards(JwtAuthGuard, AccountContextGuard)
@@ -86,7 +102,7 @@ export class AiController {
   @UseGuards(AiUsageGuard)
   @TrackAiUsage('voice', 1.0)
   async transcribe(
-    @Body() body: { audio: string; language?: string },
+    @Body() body: TranscribeDto,
   ) {
     const buffer = Buffer.from(body.audio, 'base64');
     return this.whisperService.transcribe(buffer, body.language);
@@ -97,7 +113,7 @@ export class AiController {
   @TrackAiUsage('parse', 1.0)
   async parseExpense(
     @Req() req: AuthenticatedRequest,
-    @Body() body: { text: string },
+    @Body() body: ParseTextDto,
   ) {
     return this.categorizationService.parseExpenseFromText(body.text, req.user.id, req.accountId);
   }
@@ -107,7 +123,7 @@ export class AiController {
   @TrackAiUsage('parse', 1.0)
   async parseIncome(
     @Req() req: AuthenticatedRequest,
-    @Body() body: { text: string },
+    @Body() body: ParseTextDto,
   ) {
     return this.categorizationService.parseIncomeFromText(body.text, req.user.id, req.accountId);
   }
@@ -117,7 +133,7 @@ export class AiController {
   @TrackAiUsage('categorization', 0.5)
   async categorize(
     @Req() req: AuthenticatedRequest,
-    @Body() body: { description: string },
+    @Body() body: CategorizeDto,
   ) {
     return this.categorizationService.categorize(body.description, req.user.id, req.accountId);
   }
@@ -127,7 +143,7 @@ export class AiController {
   @TrackAiUsage('chat', 1.0)
   async chat(
     @Req() req: AuthenticatedRequest,
-    @Body() body: { message: string; conversationId?: string; mentions?: { userId: string }[]; isShared?: boolean },
+    @Body() body: ChatMessageDto,
   ) {
     return this.chatService.chat(
       req.user.id,
@@ -148,20 +164,16 @@ export class AiController {
   @TrackAiUsage('chat', 0.5)
   async confirmAction(
     @Req() req: AuthenticatedRequest,
-    @Body() body: { conversationId: string; actionId: string; skipIndexes?: number[]; amountOverrides?: Record<string, number> },
+    @Body() body: ConfirmChatActionDto,
   ) {
-    // Inline-typed body skips the ValidationPipe whitelist: only these two known keys are read.
-    const overrides = {
-      skipIndexes: Array.isArray(body.skipIndexes) ? body.skipIndexes.slice(0, 10).map(Number) : undefined,
-      amountOverrides: body.amountOverrides && typeof body.amountOverrides === 'object' ? body.amountOverrides : undefined,
-    };
+    const overrides = { skipIndexes: body.skipIndexes, amountOverrides: body.amountOverrides };
     return this.chatService.confirmAction(req.user.id, body.conversationId, body.actionId, req.accountId, overrides);
   }
 
   @Post('chat/reject')
   async rejectAction(
     @Req() req: AuthenticatedRequest,
-    @Body() body: { conversationId: string; actionId: string; reason?: string },
+    @Body() body: RejectChatActionDto,
   ) {
     return this.chatService.rejectAction(req.user.id, body.conversationId, body.actionId, body.reason, req.accountId);
   }
@@ -197,7 +209,7 @@ export class AiController {
   async setConversationShared(
     @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
-    @Body() body: { isShared: boolean },
+    @Body() body: SetConversationSharedDto,
   ) {
     return this.chatService.setConversationShared(req.user.id, id, req.accountId, req.accountRole, body.isShared);
   }
@@ -260,7 +272,7 @@ export class AiController {
   async setConversationPinned(
     @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
-    @Body() body: { pinned: boolean },
+    @Body() body: SetConversationPinnedDto,
   ) {
     return this.chatService.setConversationPinned(req.user.id, id, req.accountId, body.pinned);
   }
@@ -370,7 +382,7 @@ export class AiController {
   @Post('extract-text')
   @UseGuards(AiUsageGuard)
   @TrackAiUsage('ocr', 2.0)
-  async extractText(@Req() req: AuthenticatedRequest, @Body() body: { imageBase64: string }) {
+  async extractText(@Req() req: AuthenticatedRequest, @Body() body: ExtractTextDto) {
     return { text: await this.ocrService.extractTextFromImage(body.imageBase64, req.user.id) };
   }
 
@@ -452,7 +464,7 @@ export class AiController {
   @TrackAiUsage('project_suggestion', 0.5)
   async suggestProject(
     @Req() req: AuthenticatedRequest,
-    @Body() body: { description: string; date: string; locationName?: string },
+    @Body() body: SuggestProjectDto,
   ) {
     return this.projectSuggestionService.suggestProject(req.accountId, body, req.user.id);
   }
@@ -464,7 +476,7 @@ export class AiController {
   @TrackAiUsage('goal_plan', 2.0)
   async createGoal(
     @Req() req: AuthenticatedRequest,
-    @Body() body: { name: string; targetAmount: number; currencyCode: string; deadline: string },
+    @Body() body: CreateGoalDto,
   ) {
     return this.goalPlannerService.createGoal(req.accountId, req.user.id, body);
   }
@@ -489,7 +501,7 @@ export class AiController {
   async updateGoal(
     @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
-    @Body() body: { name?: string; targetAmount?: number; deadline?: string; currentAmount?: number; status?: string },
+    @Body() body: UpdateGoalDto,
   ) {
     return this.goalPlannerService.updateGoal(req.accountId, id, body, { userId: req.user.id });
   }

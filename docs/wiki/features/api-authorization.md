@@ -28,6 +28,10 @@ those guards, each found in a real defect.
   The encryption routes do this through `EncryptionService.assertAccountAccess`. Do not "fix" such a route by
   requiring the header to equal the path: the app calls the encryption routes for accounts other than the current
   one without pinning the header.
+- Every `@Body()` on the AI controller is a DTO class (or, for the two scan routes, a zod schema), and free text and
+  base64 fields carry a length cap because they reach paid models. A new field a client sends must be added to the
+  DTO first, or the request is a 400 (`forbidNonWhitelisted`). `ai.controller.validation.spec.ts` holds the payloads
+  the clients send ([ABA-1062](https://github.com/micode-ai/ai-budget-assistant/issues/1105)).
 - Never spread an inline-typed body into a Prisma `data`. Pick the allowed fields explicitly, or use a DTO class.
   The `PATCH /users/me` spread once let any user set `isVerified`, `email`, `isActive` and `defaultAccountId` on
   themselves (ABA-807).
@@ -46,6 +50,9 @@ those guards, each found in a real defect.
   exists.
 
 ## Known gaps
+- Guards run before pipes, so on a metered AI route a body refused by validation has already been counted against
+  the quota. Only the scan routes refund a client mistake ([ABA-1062](https://github.com/micode-ai/ai-budget-assistant/issues/1105)).
+
 Open findings from the 2026-11-16 security review:
 - Dependency majors still open after [ABA-810](https://github.com/micode-ai/ai-budget-assistant/issues/848): NestJS 11/12 (with multer, body-parser, swagger), bcrypt 6, the next Expo SDK (expo-router, React Navigation), drizzle-orm, zod. Run audits with `--legacy-peer-deps`, as the Dockerfiles install; `apps/inbound-mail` has its own lock (`npm ci` in its image), audited by `inbound-mail-audit.yml`.
 - Container hardening (non-root, pinned images).
