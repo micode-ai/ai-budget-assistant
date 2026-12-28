@@ -635,6 +635,7 @@ Newest last within each section.
 - 2026-12-28 · [ABA-1065](https://github.com/micode-ai/ai-budget-assistant/issues/1108) — offline receipt queue: photos only, read on tap, kept through a forced sign-out; on web removed only once the server has the expense. New page features/offline-receipt-queue.
 - 2026-12-28 · [ABA-1066](https://github.com/micode-ai/ai-budget-assistant/issues/1109) — a budget limit can be changed for one period only; every spend-vs-limit reader uses the resolved value, not `Budget.amount` — `features/budget-period-limit.md`, `budgets.md`.
 - 2026-12-28 · [ABA-1067](https://github.com/micode-ai/ai-budget-assistant/issues/1110) — bulk set/remove project; server-first because a create-upsert retry cannot express removal; a user action must revive the soft-deleted local link, a pull must not. Page: expense-bulk-operations.
+- 2026-12-28 · [ABA-1068](https://github.com/micode-ai/ai-budget-assistant/issues/1111) — a recurring series can end; every reader that steps it must apply `recurringEndsOn`. Page: features/recurring-expenses.
 
 ## Queries
 

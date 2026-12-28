@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import type { RecurringPeriod } from '@budget/shared-types';
+import type { SeriesEndChoice, SeriesEndMode } from '@/features/expenses/recurringEnd';
 
-export interface RecurringExpenseFieldsState {
+export interface RecurringExpenseFieldsState extends SeriesEndChoice {
+  setEndsMode: (value: SeriesEndMode) => void;
+  setEndsDate: (value: Date) => void;
+  setEndsCount: (value: string) => void;
   isRecurring: boolean;
   setIsRecurring: (value: boolean) => void;
   recurringPeriod: RecurringPeriod;
@@ -11,6 +15,9 @@ export interface RecurringExpenseFieldsState {
 export interface RecurringExpenseFieldsInitial {
   isRecurring?: boolean;
   recurringPeriod?: RecurringPeriod;
+  endsMode?: SeriesEndMode;
+  endsDate?: Date;
+  endsCount?: string;
 }
 
 /**
@@ -34,5 +41,20 @@ export function useRecurringExpenseFields(
     initial?.recurringPeriod ?? 'monthly',
   );
 
-  return { isRecurring, setIsRecurring, recurringPeriod, setRecurringPeriod };
+  const [endsMode, setEndsMode] = useState<SeriesEndMode>(initial?.endsMode ?? 'never');
+  const [endsDate, setEndsDate] = useState<Date>(initial?.endsDate ?? new Date());
+  const [endsCount, setEndsCount] = useState(initial?.endsCount ?? '');
+
+  return {
+    isRecurring,
+    setIsRecurring,
+    recurringPeriod,
+    setRecurringPeriod,
+    endsMode,
+    setEndsMode,
+    endsDate,
+    setEndsDate,
+    endsCount,
+    setEndsCount,
+  };
 }

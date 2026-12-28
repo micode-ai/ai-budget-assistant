@@ -251,6 +251,9 @@ export function openNotificationData(data: Record<string, any> | null | undefine
             recurringPeriod: String(data.recurringPeriod ?? 'monthly'),
           },
         } as never);
+      } else if (data.kind === 'recurring_finished' && data.expenseId) {
+        // The closing notice of a series (ABA-1068): its latest row carries the series banner.
+        router.push(`/expense/${String(data.expenseId)}` as never);
       } else {
         router.push('/(tabs)/expenses');
       }

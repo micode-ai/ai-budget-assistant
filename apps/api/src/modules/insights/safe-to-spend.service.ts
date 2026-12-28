@@ -212,7 +212,7 @@ export class SafeToSpendService {
       }
 
       // Occurrences in (today, horizon] — date rule shared with the forecast.
-      total += convertedAmount! * recurringOccurrences(new Date(template.date), period, today, horizon).length;
+      total += convertedAmount! * recurringOccurrences(new Date(template.date), period, today, horizon, template.recurringEndsOn).length;
     }
 
     return { total: Math.round(total * 100) / 100, fxApproximate };

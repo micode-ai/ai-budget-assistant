@@ -5,6 +5,7 @@ import type { RecurringPeriod } from '@budget/shared-types';
 import { useStyles, useTheme, type Theme } from '@/theme';
 import type { RecurringExpenseFieldsState } from '@/hooks/useRecurringExpenseFields';
 import { fontFamilies } from '@/theme/typography';
+import { RecurringEndFields } from './RecurringEndFields';
 
 const PERIODS: RecurringPeriod[] = ['weekly', 'monthly', 'yearly'];
 
@@ -16,11 +17,13 @@ const PERIODS: RecurringPeriod[] = ['weekly', 'monthly', 'yearly'];
  * time); this component is purely presentational.
  */
 export function RecurringExpenseFields({
-  isRecurring,
-  setIsRecurring,
-  recurringPeriod,
-  setRecurringPeriod,
-}: RecurringExpenseFieldsState) {
+  firstDate,
+  ...fields
+}: RecurringExpenseFieldsState & {
+  /** Date of payment 1; leave out when the form records a payment of an existing series. */
+  firstDate?: Date;
+}) {
+  const { isRecurring, setIsRecurring, recurringPeriod, setRecurringPeriod } = fields;
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
@@ -51,6 +54,7 @@ export function RecurringExpenseFields({
           ))}
         </View>
       )}
+      {isRecurring && firstDate && <RecurringEndFields {...fields} minimumDate={firstDate} countLabel={t('recurring.endsCountTotal')} />}
     </View>
   );
 }

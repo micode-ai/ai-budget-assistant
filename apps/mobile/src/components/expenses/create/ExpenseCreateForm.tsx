@@ -28,6 +28,7 @@ import {
   parseRecurringPeriod,
   pickRecurringId,
 } from '@/features/expenses/recurringPrefill';
+import { resolveSeriesEnd } from '@/features/expenses/recurringEnd';
 import { queuePostSaveHints, snapshotHintsAnswer } from '@/features/contextHints/queuePostSaveHints';
 import { useAuthStore } from '@/stores/authStore';
 import { detectUnusualAmount } from '@/features/expenses/unusualAmount';
@@ -112,6 +113,7 @@ export type ExpenseCreatePrefill = {
   /** Attach to an existing recurring series (reuse its id, never re-roll it). */
   recurringId?: string;
   recurringPeriod?: string;
+  recurringEndsOn?: string;
   /** Prefilled "Paid by" (a scanned receipt or a captured bank push); any other value is ignored. */
   paymentMethod?: string;
   paymentCard?: string;
@@ -240,7 +242,13 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
   // component; handleSubmit below still reads their values directly.
   const recurring = useRecurringExpenseFields(
     draftValues
-      ? { isRecurring: draftValues.isRecurring, recurringPeriod: draftValues.recurringPeriod }
+      ? {
+          isRecurring: draftValues.isRecurring,
+          recurringPeriod: draftValues.recurringPeriod,
+          endsMode: draftValues.endsMode,
+          endsDate: draftValues.endsDate ? new Date(draftValues.endsDate) : undefined,
+          endsCount: draftValues.endsCount,
+        }
       : initial?.recurringId
       ? { isRecurring: true, recurringPeriod: parseRecurringPeriod(initial.recurringPeriod) ?? 'monthly' }
       : undefined,
@@ -287,6 +295,9 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
       privateUntil,
       isRecurring: recurring.isRecurring,
       recurringPeriod: recurring.recurringPeriod,
+      endsMode: recurring.endsMode,
+      endsDate: recurring.endsDate.toISOString(),
+      endsCount: recurring.endsCount,
       isDebt: debt.isDebt,
       debtContactName: debt.debtContactName,
       debtDueDate: debt.debtDueDate ? debt.debtDueDate.toISOString() : null,
@@ -336,6 +347,18 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
     if (!description.trim()) {
       trackAction('expense_manual', 'failed');
       showAlert(t('common.error'), t('validation.noDescription'));
+      return;
+    }
+
+    // A form opened for an existing series carries that series' end; a new one resolves the choice.
+    const recurringEndsOn = !recurring.isRecurring
+      ? undefined
+      : initial?.recurringId
+        ? initial.recurringEndsOn
+        : resolveSeriesEnd(recurring, date, recurring.recurringPeriod, -1);
+    if (recurring.isRecurring && !initial?.recurringId && recurringEndsOn === undefined) {
+      trackAction('expense_manual', 'failed');
+      showAlert(t('common.error'), t('recurring.endsCountInvalid'));
       return;
     }
 
@@ -437,6 +460,7 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
         isRecurring: recurring.isRecurring,
         recurringId: pickRecurringId(initial?.recurringId, recurring.isRecurring, generateUUID),
         recurringPeriod: recurring.isRecurring ? recurring.recurringPeriod : undefined,
+        recurringEndsOn,
         isDebt: debt.isDebt && !isDebtRepayment,
         isDebtRepayment,
         debtContactName: (debt.isDebt || isDebtRepayment) ? debt.debtContactName.trim() || undefined : undefined,
@@ -705,7 +729,7 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
 
           {/* Recurring Toggle */}
           {!isDebtRepayment && !debt.isDebt && (
-            <RecurringExpenseFields {...recurring} />
+            <RecurringExpenseFields {...recurring} firstDate={initial?.recurringId ? undefined : date} />
           )}
 
           {showPrivate && (

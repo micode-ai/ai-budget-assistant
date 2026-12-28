@@ -81,6 +81,8 @@ export interface ExpenseState {
   assignExpensesToProject: (ids: string[], projectId: string | null) => Promise<void>;
   mergeExpenses: (keepId: string, mergeId: string, fieldChoices?: MergeExpensesFieldChoices) => Promise<void>;
   moveExpense: (id: string, targetAccountId: string) => Promise<void>;
+  /** Online-only, like stopRecurringExpense; `null` removes the end. */
+  setRecurringEnd: (id: string, endsOn: string | null) => Promise<void>;
   stopRecurringExpense: (id: string) => Promise<void>;
   setFilters: (filters: Partial<ExpenseFilters>) => void;
   /** Ticks every listed expense as checked (offline-first: SQLite, then one server call). */

@@ -22,7 +22,7 @@ import type { ExpenseState, ExpenseSet, ExpenseGet } from './expenseStore.types'
 
 /** What the create sends on top of `CreateExpenseDto`, which does not declare these. */
 type CreateBody = CreateExpenseDto &
-  Partial<Pick<Expense, 'merchant' | 'isRecurring' | 'recurringId' | 'recurringPeriod'>> & {
+  Partial<Pick<Expense, 'merchant' | 'isRecurring' | 'recurringId' | 'recurringPeriod' | 'recurringEndsOn'>> & {
     splits?: { categoryId: string; amount: number; percentage: number; notes?: string }[];
     encryptedPayload?: string;
     encryptionKeyVersion?: number;
@@ -261,6 +261,7 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
           isRecurring: newExpense.isRecurring || undefined,
           recurringId: newExpense.recurringId,
           recurringPeriod: newExpense.recurringPeriod,
+          recurringEndsOn: newExpense.recurringEndsOn ?? undefined,
           splitType,
           shares,
           paidByUserId: newExpense.paidByUserId as string | undefined,

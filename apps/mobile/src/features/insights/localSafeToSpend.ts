@@ -42,6 +42,7 @@ export interface LocalStsExpense {
   isRecurring?: boolean;
   recurringId?: string | null;
   recurringPeriod?: string | null;
+  recurringEndsOn?: string | null;
 }
 
 export interface LocalStsSubscription {
@@ -126,7 +127,7 @@ export function localSafeToSpendInputs(params: {
   }
   let upcomingRecurring = 0;
   for (const tpl of templates.values()) {
-    const count = recurringOccurrences(tpl.date, tpl.recurringPeriod as string, today, horizon).length;
+    const count = recurringOccurrences(tpl.date, tpl.recurringPeriod as string, today, horizon, tpl.recurringEndsOn).length;
     upcomingRecurring += count * convert(tpl.amount, tpl.currencyCode);
   }
 

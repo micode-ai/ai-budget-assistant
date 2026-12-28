@@ -1,4 +1,5 @@
 import {
+  ValidateIf,
   IsString,
   IsNumber,
   IsOptional,
@@ -344,6 +345,11 @@ export class CreateExpenseDto {
   @IsString()
   recurringPeriod?: string;
 
+  /** Last day of the series (`YYYY-MM-DD`, inclusive); `null` = never ends. */
+  @IsOptional()
+  @IsDateString()
+  recurringEndsOn?: string | null;
+
   @IsOptional()
   @IsBoolean()
   isDebt?: boolean;
@@ -495,6 +501,11 @@ export class UpdateExpenseDto {
   @IsOptional()
   @IsString()
   recurringPeriod?: string;
+
+  /** Last day of the series (`YYYY-MM-DD`, inclusive); `null` = never ends. */
+  @IsOptional()
+  @IsDateString()
+  recurringEndsOn?: string | null;
 
   @IsOptional()
   @IsBoolean()
@@ -749,4 +760,11 @@ export class WorthItCheckInQueryDto {
   @Min(1)
   @Max(10)
   limit?: number;
+}
+
+export class SetRecurringEndDto {
+  /** `YYYY-MM-DD`, inclusive; `null` removes the end. */
+  @ValidateIf((o) => o.endsOn !== null)
+  @IsDateString()
+  endsOn!: string | null;
 }

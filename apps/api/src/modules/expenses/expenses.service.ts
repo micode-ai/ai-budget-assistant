@@ -161,7 +161,19 @@ export class ExpensesService {
       // ABA-660: `group` rows are written only by the budget mirror; a client cannot mint one.
       const source = dto.source === 'group' ? 'manual' : dto.source;
 
-      const columns = buildExpenseColumns(dto, {
+      // A new row of a running series (the app's "Record") becomes its template, so it must carry
+      // the series' end even when the client did not send one.
+      let recurringEndsOn = dto.recurringEndsOn;
+      if (recurringEndsOn === undefined && dto.recurringId && !existing) {
+        const sibling = await tx.expense.findFirst({
+          where: { accountId, recurringId: dto.recurringId, isDeleted: false },
+          orderBy: { date: 'desc' },
+          select: { recurringEndsOn: true },
+        });
+        recurringEndsOn = sibling?.recurringEndsOn?.toISOString().slice(0, 10);
+      }
+
+      const columns = buildExpenseColumns({ ...dto, recurringEndsOn }, {
         userId,
         categoryId: resolvedCategoryId,
         source,
@@ -335,6 +347,7 @@ export class ExpensesService {
           isRecurring: true,
           recurringId: true,
           recurringPeriod: true,
+          recurringEndsOn: true,
           source: true,
           externalRef: true,
           isDebt: true,
@@ -478,6 +491,7 @@ export class ExpensesService {
           isRecurring: dto.isRecurring,
           recurringId: dto.recurringId,
           recurringPeriod: dto.recurringPeriod,
+          recurringEndsOn: dto.recurringEndsOn ? new Date(dto.recurringEndsOn) : dto.recurringEndsOn,
           isDebt: dto.isDebt,
           isDebtRepayment: dto.isDebtRepayment,
           debtContactName: dto.debtContactName,
@@ -691,6 +705,20 @@ export class ExpensesService {
     }
     this.invalidateChatCache(accountId).catch(logFireAndForget(this.logger, 'ExpensesService.invalidateChatCache'));
     return { id: expense.id, isRecurring: false };
+  }
+
+  /** The end belongs to the series, so it is written to every live row of it (as stopRecurring). */
+  async setRecurringEnd(accountId: string, id: string, endsOn: string | null) {
+    const expense = await this.findOne(accountId, id);
+    const recurringId = (expense as { recurringId?: string | null }).recurringId;
+    if (!recurringId) throw new BadRequestException('not_recurring');
+    const recurringEndsOn = endsOn ? new Date(endsOn.slice(0, 10)) : null;
+    await this.prisma.expense.updateMany({
+      where: { accountId, recurringId, isDeleted: false },
+      data: { recurringEndsOn, syncVersion: { increment: 1 } },
+    });
+    this.invalidateChatCache(accountId).catch(logFireAndForget(this.logger, 'ExpensesService.invalidateChatCache'));
+    return { id: expense.id, recurringEndsOn };
   }
 
   async getByClientId(accountId: string, clientId: string) {

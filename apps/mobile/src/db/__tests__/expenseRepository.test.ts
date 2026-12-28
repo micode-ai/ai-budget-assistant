@@ -151,13 +151,14 @@ describe('createdByApp — "Added via <app>" (public API)', () => {
     const placeholders = (sql.match(/VALUES \(([^)]*)\)/)![1].match(/\?/g) || []).length;
     expect(placeholders).toBe(params.length);
     // App columns, then the renewal link (ABA-776), the worth-it rating, the cleared mark
-    // (ABA-944, 0 when unset) the payment method + card label (ABA-959), then is_private + private_until, as the last columns.
-    expect(params.slice(-9, -7)).toEqual(['aba_ci_x', 'AI Accounting']);
+    // (ABA-944, 0 when unset) the payment method + card label (ABA-959), then is_private + private_until,
+    // then recurring_ends_on (ABA-1068), as the last columns.
+    expect(params.slice(-10, -8)).toEqual(['aba_ci_x', 'AI Accounting']);
+    expect(params[params.length - 8]).toBeNull();
     expect(params[params.length - 7]).toBeNull();
-    expect(params[params.length - 6]).toBeNull();
-    expect(params[params.length - 5]).toBe(0);
+    expect(params[params.length - 6]).toBe(0);
+    expect(params[params.length - 5]).toBeNull();
     expect(params[params.length - 4]).toBeNull();
-    expect(params[params.length - 3]).toBeNull();
     expect(sql).toContain('user_subscription_id = COALESCE(excluded.user_subscription_id, user_subscription_id)');
     expect(sql).toContain('created_by_app_id = COALESCE(excluded.created_by_app_id, created_by_app_id)');
     expect(sql).toContain('created_by_app_name = COALESCE(excluded.created_by_app_name, created_by_app_name)');

@@ -4,7 +4,7 @@ import { ExchangeRateService } from '../currency-exchange/exchange-rate.service'
 import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
 import { convertAmount, getRatesSafe } from '../../common/utils/fx';
 import { financialMonth } from '../../common/utils/financial-month';
-import { addCycle, addPeriod, isoDay, startOfDay, type BillingCycle } from '../../common/utils/cash-flow-dates';
+import { addCycle, addPeriod, isoDay, isWithinSeriesEnd, startOfDay, type BillingCycle } from '../../common/utils/cash-flow-dates';
 import type { BillChecklistItem, BillRecordPrefill, BillsChecklistResponse } from '@budget/shared-types';
 import { resolveBills, type BillInput, type BillExpense } from './bills-checklist.util';
 
@@ -63,7 +63,7 @@ export class BillsChecklistService {
           accountId, isRecurring: true, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE,
           recurringId: { not: null }, recurringPeriod: { in: ['monthly', 'yearly'] },
         },
-        select: { id: true, recurringId: true, recurringPeriod: true, date: true, amount: true, currencyCode: true, description: true, merchant: true, categoryId: true, encryptedPayload: true },
+        select: { id: true, recurringId: true, recurringPeriod: true, recurringEndsOn: true, date: true, amount: true, currencyCode: true, description: true, merchant: true, categoryId: true, encryptedPayload: true },
         orderBy: { date: 'desc' },
       }),
       this.prisma.installmentPayment.findMany({
@@ -127,8 +127,9 @@ export class BillsChecklistService {
         ...(plain && t.merchant ? { merchant: t.merchant } : {}),
         ...(t.categoryId ? { categoryId: t.categoryId } : {}),
       };
-      let cur = startOfDay(new Date(t.date));
-      for (; cur <= periodEnd; cur = addPeriod(cur, period)) {
+      const recorded = startOfDay(new Date(t.date));
+      // The recorded payment itself is listed even when it was entered after the series' end.
+      for (let cur = recorded; cur <= periodEnd && (cur === recorded || isWithinSeriesEnd(cur, t.recurringEndsOn)); cur = addPeriod(cur, period)) {
         if (cur >= periodStart) {
           add(`rec:${t.recurringId}:${isoDay(cur)}`, 'recurring', `/expense/${t.id}`, label, cur, Number(t.amount), t.currencyCode, t.categoryId,
             { recurringId: t.recurringId, recordPrefill });

@@ -78,6 +78,7 @@ export const expenses = sqliteTable('expenses', {
   // Nullable on purpose: NULL = this row never learned the flag, so a re-push must not send `false`.
   isPrivate: integer('is_private', { mode: 'boolean' }),
   privateUntil: text('private_until'),
+  recurringEndsOn: text('recurring_ends_on'),
   paidByUserId: text('paid_by_user_id'),
 });
 

@@ -7,6 +7,7 @@ import { fontFamilies } from '@/theme/typography';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { showAlert } from '@/utils/alert';
 import type { Expense } from '@budget/shared-types';
+import { RecurringSeriesEnd } from './RecurringSeriesEnd';
 
 interface Props {
   expense: Expense;
@@ -57,6 +58,7 @@ export function RecurringSeriesBanner({ expense, canEdit }: Props) {
           )}
         </View>
       </View>
+      <RecurringSeriesEnd expense={expense} canEdit={canEdit} />
       {canEdit && (
         <TouchableOpacity onPress={handleStopRecurring} style={styles.recurringStopButton} activeOpacity={0.7}>
           <Text style={styles.recurringStopText} numberOfLines={1}>

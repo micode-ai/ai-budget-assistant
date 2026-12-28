@@ -7,11 +7,15 @@ import { CacheService } from '../../common/cache/cache.service';
 import * as ni18n from '../notifications/notification-i18n';
 import { paginateById } from '../../common/utils/paginate';
 import { namesMatch, EARLY_PAY_DAYS } from '../insights/bills-checklist.util';
+import { isWithinSeriesEnd } from '../../common/utils/cash-flow-dates';
+import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
 
 const BATCH_SIZE = 500;
 const DAY_MS = 86_400_000;
 /** A missed cron day still reminds; an occurrence older than this is left alone. */
 export const REMIND_GRACE_DAYS = 3;
+/** How long after a series' end the closing notice may still be sent (covers missed cron days). */
+export const FINISH_NOTICE_DAYS = 7;
 /** Dedup key lifetime: longer than any gap between two occurrences we remind about. */
 const DEDUP_TTL_SEC = 40 * 24 * 3600;
 
@@ -55,6 +59,7 @@ function fetchRecurringPage(prisma: PrismaService, cursor: string | undefined) {
       id: true,
       recurringId: true,
       recurringPeriod: true,
+      recurringEndsOn: true,
       date: true,
       userId: true,
       accountId: true,
@@ -118,7 +123,10 @@ export class ExpenseRecurringCron {
         const period = template.recurringPeriod as RecurringPeriod;
         const lastDate = new Date(template.date);
         lastDate.setHours(0, 0, 0, 0);
+        await this.noticeIfFinished(recurringId, template, today);
+
         const due = currentOccurrence(lastDate, period, today);
+        if (due && !isWithinSeriesEnd(due, template.recurringEndsOn)) continue;
         if (!due || today.getTime() - due.getTime() > REMIND_GRACE_DAYS * DAY_MS) continue;
 
         if (await this.isSettled(template, due)) continue;
@@ -149,6 +157,53 @@ export class ExpenseRecurringCron {
     }
 
     this.logger.log(`Recurring expense reminders complete — sent ${reminded}`);
+  }
+
+  /**
+   * One closing push for a series whose end has just passed, with what was recorded in it. Rows
+   * that paid it without joining the series (bank push, import) are not counted, and the text
+   * says "recorded" for that reason.
+   */
+  private async noticeIfFinished(recurringId: string, template: RecurringRow, today: Date): Promise<void> {
+    const endsOn = template.recurringEndsOn;
+    if (!endsOn) return;
+    const end = new Date(endsOn);
+    end.setHours(0, 0, 0, 0);
+    const daysSince = Math.round((today.getTime() - end.getTime()) / DAY_MS);
+    if (daysSince < 1 || daysSince > FINISH_NOTICE_DAYS) return;
+
+    const totals = await this.prisma.expense.groupBy({
+      by: ['currencyCode'],
+      where: {
+        accountId: template.accountId,
+        recurringId,
+        isDeleted: false,
+        isPlanned: false,
+        ...EXCLUDE_SPLIT_RECEIVABLE,
+      },
+      _sum: { amount: true },
+      _count: { _all: true },
+    });
+    if (totals.length === 0) return;
+    if (!(await this.cache.setIfAbsent(`recurring-finished:${recurringId}:${isoDay(end)}`, DEDUP_TTL_SEC))) return;
+
+    // An encrypted amount is stored as 0: say only how many payments there were.
+    const hidden = await this.prisma.expense.count({
+      where: { accountId: template.accountId, recurringId, isDeleted: false, amount: 0, encryptedPayload: { not: null } },
+    });
+    const count = totals.reduce((sum, t) => sum + t._count._all, 0);
+    const total = totals.map((t) => `${Number(t._sum.amount ?? 0).toFixed(2)} ${t.currencyCode}`).join(' + ');
+    const params = {
+      description: template.encryptedPayload ? '' : template.description || template.merchant || '',
+      recorded: hidden > 0 ? String(count) : `${total} (${count})`,
+    };
+    await this.notificationsService.sendToUser(
+      template.userId,
+      (lang) => ni18n.recurringFinishedTitle(lang, params),
+      (lang) => ni18n.recurringFinishedBody(lang, params),
+      { kind: 'recurring_finished', expenseId: template.id },
+      'recurring_expense',
+    );
   }
 
   /**

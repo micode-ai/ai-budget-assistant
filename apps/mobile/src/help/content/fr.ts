@@ -542,6 +542,8 @@ Quand vous payez, touchez le rappel ou **Enregistrer** à côté de la facture :
 
 Une dépense qui fait déjà partie d'une série affiche, sur son écran de détails, une bannière **Fait partie d'une série récurrente** à la place de l'interrupteur, avec la période (par ex. « Se répète Mensuel »). Appuyez sur **Arrêter la répétition** pour mettre fin à la série — les paiements déjà enregistrés restent, seuls les rappels s'arrêtent.
 
+**Une série avec une fin.** Pour un contrat de 12 mois ou des frais qui s'arrêtent en juin, réglez **Fin** sous la période : **Jamais**, **À une date** ou **Après N** paiements. Ensuite, plus de rappels ni de montants dans les prévisions. La bannière d'une série existante indique combien de paiements restent et jusqu'à quand ; appuyez sur **Modifier** pour changer la fin (connexion requise). Quand la série se termine, vous recevez une notification avec le total qui y a été enregistré. Vous payez un achat en plusieurs fois ? Utilisez un plan d'échelonnement.
+
 Les dépenses récurrentes portent une icône de répétition dans la liste des opérations. Pour n'afficher qu'elles, activez **Récurrentes seulement** au-dessus de la liste (sur ordinateur, aussi dans le panneau de filtres).
 
 ### Dépenses inachevées

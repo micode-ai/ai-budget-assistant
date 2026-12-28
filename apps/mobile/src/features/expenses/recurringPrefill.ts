@@ -9,6 +9,7 @@ export interface RecurringPrefillInput {
   currencyCode?: string;
   recurringId?: string;
   recurringPeriod?: string;
+  recurringEndsOn?: string;
 }
 
 const PERIODS: RecurringPeriod[] = ['weekly', 'monthly', 'yearly'];
@@ -36,7 +37,7 @@ export function resolveRecurringPrefill<T extends RecurringPrefillInput>(
   initial: T | undefined,
   expenses: Pick<
     Expense,
-    'recurringId' | 'date' | 'isDeleted' | 'amount' | 'currencyCode' | 'description' | 'merchant' | 'categoryId'
+    'recurringId' | 'recurringEndsOn' | 'date' | 'isDeleted' | 'amount' | 'currencyCode' | 'description' | 'merchant' | 'categoryId'
   >[],
   categories: Pick<Category, 'id' | 'clientId'>[],
 ): T | undefined {
@@ -54,6 +55,7 @@ export function resolveRecurringPrefill<T extends RecurringPrefillInput>(
     description: initial.description || latest?.description || undefined,
     merchant: initial.merchant || latest?.merchant || undefined,
     categoryId: resolveLocalCategoryId(categoryId, categories),
+    recurringEndsOn: latest?.recurringEndsOn ?? undefined,
   };
 }
 

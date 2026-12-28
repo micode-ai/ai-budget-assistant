@@ -163,6 +163,8 @@ When you pay, tap the reminder or **Record** next to the bill: the form opens wi
 
 An expense that's already part of a series shows a **Part of a recurring series** banner on its details screen instead of the toggle, with the period (e.g., "Repeats Monthly"). Tap **Stop Recurring** to end the series — past payments stay, only the reminders stop.
 
+**A series with an end.** For a 12-month contract or fees that stop in June, set **Ends** under the period: **Never**, **On date**, or **After N** payments. No reminders or forecasts appear after that. The banner of an existing series shows how many payments are left and until when; tap **Change** to edit the end (this needs a connection). When the series finishes, you get one notification with the total recorded in it. Buying something in parts? Use an instalment plan instead.
+
 Recurring expenses carry a repeat icon in the transactions list. To see only them, turn on **Recurring only** above the list (on a computer, also in the filter panel).
 
 ### Unfinished expenses

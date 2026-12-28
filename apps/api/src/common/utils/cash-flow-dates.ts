@@ -65,16 +65,44 @@ export function subscriptionOccurrences(nextRenewalDate: Date, cycle: BillingCyc
 }
 
 /**
+ * A series' end (`recurringEndsOn`) is inclusive and compared by calendar day; no end = never ends.
+ */
+export function isWithinSeriesEnd(due: Date, endsOn?: Date | string | null): boolean {
+  if (!endsOn) return true;
+  // A string is already a calendar day; parsing it would shift it back a day west of UTC.
+  return isoDay(due) <= (typeof endsOn === 'string' ? endsOn.slice(0, 10) : isoDay(endsOn));
+}
+
+/**
+ * The end of a series whose last payment is `steps` periods after `first`. A late "Record" shifts
+ * the series by some days, so monthly and yearly series run to the end of that month and weekly
+ * ones get three days of slack; without it the last payment would fall off.
+ */
+export function seriesEndFromCount(first: Date, period: string, steps: number): Date {
+  if (period === 'weekly') return new Date(first.getFullYear(), first.getMonth(), first.getDate() + 7 * steps + 3);
+  // Stepped the way the reminders step: 31 January + 1 month is 3 March, so the end is in March.
+  let last = startOfDay(first);
+  for (let i = 0; i < steps; i++) last = addPeriod(last, period);
+  return new Date(last.getFullYear(), last.getMonth() + 1, 0);
+}
+
+/**
  * Due dates of a recurring-expense series in (today, until], from its latest
  * instance. Today's and any already-due occurrence are left out: since ABA-945
  * the cron only reminds, so an unpaid one is the bills checklist's "due" row,
  * and once paid it is an expense already counted as spent.
  */
-export function recurringOccurrences(latestDate: Date, period: string, today: Date, until: Date): Date[] {
+export function recurringOccurrences(
+  latestDate: Date,
+  period: string,
+  today: Date,
+  until: Date,
+  endsOn?: Date | string | null,
+): Date[] {
   let current = addPeriod(new Date(latestDate), period);
   while (current <= today) current = addPeriod(current, period);
   const out: Date[] = [];
-  while (current <= until) {
+  while (current <= until && isWithinSeriesEnd(current, endsOn)) {
     out.push(current);
     current = addPeriod(current, period);
   }

@@ -6,7 +6,7 @@
 ## What this is
 
 An expense the user marks "Repeat" (weekly, monthly or yearly) starts a series of EXPECTED
-payments. Since ABA-945 nothing is booked automatically: on the due date a daily cron sends a
+payments, optionally ending on a date or after a number of payments (ABA-1068). Since ABA-945 nothing is booked automatically: on the due date a daily cron sends a
 "time to pay" push, the [bills checklist](bills-checklist.md) shows the occurrence as due with a
 **Record** action, and the occurrence counts as paid as soon as a real payment arrives — recorded
 from the push or the checklist, captured from a bank notification, imported, or typed by hand —
@@ -64,6 +64,16 @@ next due date is counted from the day it was recorded.
 **Stopping.** `stopRecurring` resolves the expense by `id` or `clientId`, sets `isRecurring: false`
 and bumps `syncVersion`. History is preserved; nothing is deleted.
 
+**End of a series (ABA-1068).** `Expense.recurringEndsOn` (date, inclusive, null = never) is the
+only stored fact. "After N payments" is turned into a date in the app
+(`features/expenses/recurringEnd.ts`, `seriesEndFromCount`): the end of that month for monthly and
+yearly series, three days of slack for weekly ones. N counts due dates, not recorded rows, because
+a bank push or import settles an occurrence without joining the series. The series banner
+(`detail/RecurringSeriesEnd.tsx`, phone and desktop) shows the due dates left and edits the end via
+`PATCH /expenses/:id/recurring-end`, online only. A new row of a series inherits the end on the
+server when the client sends none. 1 to 7 days after the end the cron sends one
+`recurring_finished` push with the total recorded in the series.
+
 **Preference.** `User.notifyRecurringExpenses` (default `true`) is checked inside `sendToUser`; it
 suppresses the reminder. Exposed as `recurringExpenses` on
 `GET/PATCH /users/me/notification-preferences`.
@@ -81,6 +91,18 @@ comparing `date` across all rows of the series — "first seen wins" (correct un
 **Never re-roll an existing series' `recurringId`.** The edit card offers the Repeat toggle only
 on an expense that is not already recurring, and the alert action tags only the triggering expense,
 never its earlier occurrences — the cron clones forward from the latest row regardless of history.
+
+**Every reader that steps a series forward applies its end** — reminder cron, bills checklist,
+cash-flow forecast, safe-to-spend (server and offline), upcoming-charges chart. Use
+`isWithinSeriesEnd` / the `endsOn` argument of `recurringOccurrences` (`cash-flow-dates`, twin
+API ↔ shared-utils); a reader that forgets it keeps charging the user for a finished contract.
+
+**`seriesEndFromCount` steps with `addPeriod`, like the readers do.** 31 January + 1 month is 3 March
+there, so an end counted in calendar months (28 February) dropped the last payment. The start date goes
+through `transactionDay`: a pulled date is UTC midnight, the previous day west of UTC.
+
+**The end is written to every live row of a series**, like stopping, because readers take it from
+whichever row is the latest.
 
 **Never book an expense from the cron.** A clone with last period's amount ticked the bills
 checklist before anything was paid, logged variable bills with the wrong amount, and doubled the
@@ -108,6 +130,8 @@ let `notification-i18n.ts` label it; a pre-label alias once sent the English wor
 
 ## Known gaps
 
+- The closing total leaves out payments that settled the series by name only (bank push, import).
+- A late **Record** that crosses into the next month can push the last payment past a count-based end.
 - No stable anchor day: a late **Record** moves the next due date to the day it was recorded.
 - A bank-push or imported payment that settles an occurrence is not linked into the series; only the
   name match ties them.
@@ -121,4 +145,5 @@ ABA-457 (paginated, latest-date-wins dedup) ·
 ABA-477 (the create-screen sub-form split) · ABA-532 (mark-as-recurring from the alert) ·
 ABA-615 (start a series from the edit card) · ABA-861 (localised period in the push) ·
 [ABA-945](https://github.com/micode-ai/ai-budget-assistant/issues/985) (remind instead of auto-logging; tick on the real payment at any amount) ·
-[ABA-946](https://github.com/micode-ai/ai-budget-assistant/issues/986) (list icon, "Recurring only" filter, series banner on desktop).
+[ABA-946](https://github.com/micode-ai/ai-budget-assistant/issues/986) (list icon, "Recurring only" filter, series banner on desktop) ·
+[ABA-1068](https://github.com/micode-ai/ai-budget-assistant/issues/1111) (end date / number of payments).

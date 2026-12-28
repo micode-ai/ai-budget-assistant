@@ -542,6 +542,8 @@ Gdy zapłacisz, dotknij przypomnienia lub **Zapisz** przy rachunku: otworzy się
 
 Wydatek, który jest już częścią serii, pokazuje na ekranie szczegółów baner **Część serii cyklicznej** zamiast przełącznika, wraz z okresem (np. „Powtarza się Co miesiąc"). Dotknij **Zatrzymaj powtarzanie**, aby zakończyć serię — zapisane płatności zostają, kończą się tylko przypomnienia.
 
+**Seria z końcem.** Przy umowie na 12 miesięcy albo opłatach, które kończą się w czerwcu, ustaw **Koniec** pod okresem: **Nigdy**, **W dniu** lub **Po N** płatnościach. Potem nie pojawią się przypomnienia ani kwoty w prognozach. Baner istniejącej serii pokazuje, ile płatności zostało i do kiedy; dotknij **Zmień**, aby poprawić koniec (wymaga połączenia). Po zakończeniu serii dostaniesz jedno powiadomienie z sumą zapisaną w tej serii. Płacisz za zakup w częściach? Użyj planu ratalnego.
+
 Wydatki cykliczne mają na liście transakcji ikonę powtarzania. Aby widzieć tylko je, włącz **Tylko cykliczne** nad listą (na komputerze także w panelu filtrów).
 
 ### Niedokończone wydatki

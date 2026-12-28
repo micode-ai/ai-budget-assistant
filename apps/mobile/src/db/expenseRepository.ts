@@ -25,6 +25,7 @@ interface ExpenseRow {
   is_recurring: number;
   recurring_id: string | null;
   recurring_period: string | null;
+  recurring_ends_on: string | null;
   source: string;
   external_ref: string | null;
   is_debt: number;
@@ -82,6 +83,7 @@ function rowToExpense(row: ExpenseRow): Expense {
     isRecurring: row.is_recurring === 1,
     recurringId: row.recurring_id ?? undefined,
     recurringPeriod: (row.recurring_period as RecurringPeriod) ?? undefined,
+    recurringEndsOn: row.recurring_ends_on ?? null,
     source: row.source as ExpenseSource,
     externalRef: row.external_ref ?? undefined,
     isDebt: row.is_debt === 1,
@@ -162,6 +164,7 @@ function expenseToParams(expense: Expense): (string | number | null)[] {
     expense.paymentCard ?? null,
     expense.isPrivate == null ? null : expense.isPrivate ? 1 : 0,
     expense.privateUntil ?? null,
+    expense.recurringEndsOn ?? null,
   ];
 }
 
@@ -217,8 +220,8 @@ export async function insertExpense(expense: Expense): Promise<void> {
       created_by_user_name,
       created_at, updated_at,
       is_deleted, sync_status, sync_version, is_planned, paid_by_user_id, is_split_receivable,
-      created_by_app_id, created_by_app_name, user_subscription_id, worth_it, is_cleared, payment_method, payment_card, is_private, private_until
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      created_by_app_id, created_by_app_name, user_subscription_id, worth_it, is_cleared, payment_method, payment_card, is_private, private_until, recurring_ends_on
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     expenseToParams(expense),
   );
 }
@@ -303,6 +306,10 @@ export async function updateExpenseInDb(
   if (updates.recurringPeriod !== undefined) {
     setClauses.push('recurring_period = ?');
     params.push(updates.recurringPeriod ?? null);
+  }
+  if (updates.recurringEndsOn !== undefined) {
+    setClauses.push('recurring_ends_on = ?');
+    params.push(updates.recurringEndsOn);
   }
   if (updates.receiptUrl !== undefined) {
     setClauses.push('receipt_url = ?');
@@ -488,8 +495,8 @@ export async function upsertExpense(expense: Expense): Promise<void> {
       created_by_user_name,
       created_at, updated_at,
       is_deleted, sync_status, sync_version, is_planned, paid_by_user_id, is_split_receivable,
-      created_by_app_id, created_by_app_name, user_subscription_id, worth_it, is_cleared, payment_method, payment_card, is_private, private_until
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      created_by_app_id, created_by_app_name, user_subscription_id, worth_it, is_cleared, payment_method, payment_card, is_private, private_until, recurring_ends_on
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(id) DO UPDATE SET
       local_id = excluded.local_id,
       server_id = excluded.server_id,
@@ -513,6 +520,7 @@ export async function upsertExpense(expense: Expense): Promise<void> {
       is_recurring = excluded.is_recurring,
       recurring_id = excluded.recurring_id,
       recurring_period = excluded.recurring_period,
+      recurring_ends_on = excluded.recurring_ends_on,
       source = excluded.source,
       external_ref = COALESCE(excluded.external_ref, external_ref),
       is_debt = excluded.is_debt,

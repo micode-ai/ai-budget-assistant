@@ -163,6 +163,8 @@ Cuando pagues, toca el recordatorio o **Registrar** junto a la factura: se abre 
 
 Un gasto que ya forma parte de una serie muestra en su pantalla de detalles un aviso **Parte de una serie recurrente** en lugar del interruptor, con el período (por ejemplo, «Se repite Mensual»). Toca **Detener repetición** para terminar la serie — los pagos ya registrados se mantienen, solo se detienen los recordatorios.
 
+**Una serie con final.** Para un contrato de 12 meses o una cuota que termina en junio, ajusta **Termina** debajo del período: **Nunca**, **En fecha** o **Tras N** pagos. Después no habrá recordatorios ni importes en las previsiones. El aviso de una serie existente muestra cuántos pagos faltan y hasta cuándo; toca **Cambiar** para editar el final (requiere conexión). Cuando la serie termina, recibes una notificación con el total registrado en ella. ¿Pagas una compra a plazos? Usa un plan de cuotas.
+
 Los gastos recurrentes llevan un icono de repetición en la lista de movimientos. Para ver solo esos, activa **Solo recurrentes** encima de la lista (en el ordenador, también en el panel de filtros).
 
 ### Gastos sin terminar

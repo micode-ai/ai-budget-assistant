@@ -1,6 +1,7 @@
 import type { Currency, PaymentMethod, RecurringPeriod, ShareType } from '@budget/shared-types';
 import type { PendingCategorySplit } from '@/hooks/useCategorySplitEditor';
 import type { ExpenseCreatePrefill } from '@/components/expenses/create/ExpenseCreateForm';
+import type { SeriesEndMode } from './recurringEnd';
 import type { ManualAttachment } from '@/features/receipt/manualAttachment';
 
 /** A half-filled add-expense form. Device-only: never synced, never sent to the server. */
@@ -21,6 +22,11 @@ export interface ExpenseDraftValues {
   privateUntil: string | null;
   isRecurring: boolean;
   recurringPeriod: RecurringPeriod;
+  /** The series end choice; absent in older drafts. */
+  endsMode?: SeriesEndMode;
+  /** Full ISO timestamp. */
+  endsDate?: string;
+  endsCount?: string;
   isDebt: boolean;
   debtContactName: string;
   debtDueDate: string | null;

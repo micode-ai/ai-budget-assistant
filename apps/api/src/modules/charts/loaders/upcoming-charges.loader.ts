@@ -93,7 +93,7 @@ export const upcomingChargesLoader: ChartLoader = {
         e.description,
         e.amount,
         e.currencyCode,
-        recurringOccurrences(new Date(e.date), e.recurringPeriod as string, today, horizon)
+        recurringOccurrences(new Date(e.date), e.recurringPeriod as string, today, horizon, e.recurringEndsOn)
       );
     }
     if (all.length === 0) return { refusal: 'no_data' };

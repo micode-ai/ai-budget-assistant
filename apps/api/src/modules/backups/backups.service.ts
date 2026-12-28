@@ -578,6 +578,7 @@ export class BackupsService {
           locationLat: exp.locationLat, locationLng: exp.locationLng, locationName: exp.locationName,
           receiptUrl: exp.receiptUrl, receiptFingerprint: exp.receiptFingerprint,
           isRecurring: exp.isRecurring || false, recurringId: exp.recurringId, recurringPeriod: exp.recurringPeriod,
+          recurringEndsOn: exp.recurringEndsOn ? new Date(exp.recurringEndsOn) : null,
           // ABA-660 review M2: 'group' is reserved for the budget mirror's own rows and a restored flag has no
           // link behind it, so neither survives a restore (a forged backup could hide spend otherwise).
           source: !exp.source || exp.source === 'group' ? 'manual' : exp.source,

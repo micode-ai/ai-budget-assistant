@@ -163,6 +163,8 @@ Quando pagar, toque no lembrete ou em **Registar** junto à conta: abre-se o for
 
 Uma despesa que já faz parte de uma série mostra, no ecrã de detalhes, a faixa **Faz parte de uma série recorrente** em vez do interruptor, com o período (por exemplo, «Repete-se mensalmente»). Toque em **Parar recorrência** para terminar a série — os pagamentos já registados mantêm-se, só os lembretes param.
 
+**Uma série com fim.** Para um contrato de 12 meses ou mensalidades que acabam em junho, defina **Termina** por baixo do período: **Nunca**, **Numa data** ou **Após N** pagamentos. Depois disso não há lembretes nem valores nas previsões. A faixa de uma série existente mostra quantos pagamentos faltam e até quando; toque em **Alterar** para mudar o fim (requer ligação). Quando a série termina, recebe uma notificação com o total registado nela. Está a pagar uma compra em prestações? Use um plano de prestações.
+
 As despesas recorrentes têm um ícone de repetição na lista de movimentos. Para ver só essas, ative **Só recorrentes** por cima da lista (no computador, também no painel de filtros).
 
 ### Despesas por terminar

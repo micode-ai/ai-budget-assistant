@@ -102,6 +102,8 @@ export interface Expense {
   isRecurring: boolean;
   recurringId?: string;
   recurringPeriod?: RecurringPeriod;
+  /** Last day a due date of the series may fall on (`YYYY-MM-DD`); null = never ends. */
+  recurringEndsOn?: string | null;
   source: ExpenseSource;
   externalRef?: string;
   items?: ExpenseItem[];

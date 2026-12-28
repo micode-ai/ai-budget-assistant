@@ -656,6 +656,8 @@ model Expense {
   isRecurring         Boolean   @default(false) @map("is_recurring")
   recurringId         String?   @map("recurring_id")
   recurringPeriod     String?   @map("recurring_period")
+  /// Last day a due date of the series may fall on; null = never ends.
+  recurringEndsOn     DateTime? @map("recurring_ends_on") @db.Date
   source              String    @default("manual")
   externalRef         String?   @map("external_ref")
   importBatchId       String?   @map("import_batch_id")

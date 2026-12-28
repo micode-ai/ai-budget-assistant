@@ -77,3 +77,40 @@ describe('ExpenseRecurringCron (ABA-945: remind, never auto-log)', () => {
     expect(sendToUser.mock.calls[0][1]('en')).not.toContain('CIPHERTEXT');
   });
 });
+
+describe('ExpenseRecurringCron with an end date (ABA-1068)', () => {
+  const withTotals = (template: any, dedup = true, hidden = 0) => {
+    const ctx = setup({ template, dedup });
+    ctx.prisma.expense.groupBy = jest.fn().mockResolvedValue([{ currencyCode: 'PLN', _sum: { amount: 1680 }, _count: { _all: 12 } }]);
+    ctx.prisma.expense.count = jest.fn().mockResolvedValue(hidden);
+    return ctx;
+  };
+
+  it('leaves the total out when amounts are encrypted', async () => {
+    const { cron, sendToUser } = withTotals({ recurringEndsOn: day(-1), encryptedPayload: 'x', amount: 0 }, true, 12);
+    await cron.handleRecurringExpenses();
+    expect(sendToUser.mock.calls[0][2]('en')).toBe('Recorded in this series: 12.');
+  });
+
+  it('reminds for a due date on the last day of the series', async () => {
+    const { cron, sendToUser } = withTotals({ recurringEndsOn: day(0) });
+    await cron.handleRecurringExpenses();
+    expect(sendToUser).toHaveBeenCalledTimes(1);
+    expect(sendToUser.mock.calls[0][3]).toMatchObject({ kind: 'recurring_due' });
+  });
+
+  it('sends the closing total, not a reminder, once the end has passed', async () => {
+    const { cron, sendToUser, setIfAbsent } = withTotals({ recurringEndsOn: day(-1) });
+    await cron.handleRecurringExpenses();
+    expect(sendToUser).toHaveBeenCalledTimes(1);
+    expect(sendToUser.mock.calls[0][3]).toEqual({ kind: 'recurring_finished', expenseId: 't1' });
+    expect(sendToUser.mock.calls[0][2]('en')).toBe('Recorded in this series: 1680.00 PLN (12).');
+    expect(setIfAbsent.mock.calls[0][0]).toMatch(/^recurring-finished:r1:/);
+  });
+
+  it('says nothing about a series that ended long ago', async () => {
+    const { cron, sendToUser } = withTotals({ recurringEndsOn: day(-20), date: monthsAgo(2) });
+    await cron.handleRecurringExpenses();
+    expect(sendToUser).not.toHaveBeenCalled();
+  });
+});

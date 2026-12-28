@@ -11,6 +11,7 @@ export interface UpcomingSubscriptionRow {
 export interface UpcomingRecurringRow {
   recurringId: string | null;
   recurringPeriod: string | null;
+  recurringEndsOn?: Date | null;
   date: Date;
   amount: unknown;
   currencyCode: string;
@@ -54,6 +55,7 @@ export async function loadUpcomingObligations(
       select: {
         recurringId: true,
         recurringPeriod: true,
+        recurringEndsOn: true,
         date: true,
         amount: true,
         currencyCode: true,

@@ -28,7 +28,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 import { ViewerBlockGuard } from '../accounts/guards/account-role.guard';
 import { TripArchivedGuard } from '../accounts/guards/trip-archived.guard';
-import { CreateExpenseDto, UpdateExpenseDto, ExpenseFiltersDto, ReceiptVaultFiltersDto, CreateExpenseItemDto, UpdateExpenseItemDto, SaveReceiptImageDto, SaveReceiptPartsDto, BulkUpdateExpensesDto, MarkClearedDto, MergeExpensesDto, MoveExpenseDto, WorthItSummaryQueryDto, WorthItCheckInQueryDto } from './dto';
+import { CreateExpenseDto, UpdateExpenseDto, ExpenseFiltersDto, ReceiptVaultFiltersDto, CreateExpenseItemDto, UpdateExpenseItemDto, SaveReceiptImageDto, SaveReceiptPartsDto, BulkUpdateExpensesDto, MarkClearedDto, MergeExpensesDto, MoveExpenseDto, WorthItSummaryQueryDto, WorthItCheckInQueryDto, SetRecurringEndDto } from './dto';
 import { ExpenseWorthItService } from './expense-worth-it.service';
 import { ExpenseDocumentsService } from './expense-documents.service';
 import { AuthenticatedRequest } from '../../common/types';
@@ -189,6 +189,12 @@ export class ExpensesController {
   @UseGuards(new ViewerBlockGuard())
   async stopRecurring(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.expensesService.stopRecurring(req.accountId, id);
+  }
+
+  @Patch(':id/recurring-end')
+  @UseGuards(new ViewerBlockGuard())
+  async setRecurringEnd(@Req() req: AuthenticatedRequest, @Param('id') id: string, @Body() dto: SetRecurringEndDto) {
+    return this.expensesService.setRecurringEnd(req.accountId, id, dto.endsOn);
   }
 
   // Move an expense to another account the caller can edit. Source-side viewer/trip

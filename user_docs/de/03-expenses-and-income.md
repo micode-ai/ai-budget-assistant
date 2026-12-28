@@ -163,6 +163,8 @@ Wenn du bezahlt hast, tippe auf die Erinnerung oder auf **Erfassen** neben der R
 
 Eine Ausgabe, die bereits Teil einer Serie ist, zeigt auf ihrer Detailseite statt des Schalters ein Banner **Teil einer wiederkehrenden Serie** mit dem Zeitraum (z. B. „Wiederholt sich Monatlich"). Tippe auf **Wiederholung stoppen**, um die Serie zu beenden — bereits erfasste Zahlungen bleiben, nur die Erinnerungen enden.
 
+**Serie mit Ende.** Bei einem 12-Monats-Vertrag oder Gebühren, die im Juni auslaufen, stelle unter dem Zeitraum **Endet** ein: **Nie**, **Am Datum** oder **Nach N** Zahlungen. Danach gibt es weder Erinnerungen noch Beträge in Prognosen. Das Banner einer bestehenden Serie zeigt, wie viele Zahlungen offen sind und bis wann; tippe auf **Ändern**, um das Ende anzupassen (dafür ist eine Verbindung nötig). Wenn die Serie endet, bekommst du eine Benachrichtigung mit der darin erfassten Summe. Zahlst du einen Kauf in Raten? Nutze einen Ratenplan.
+
 Wiederkehrende Ausgaben tragen in der Umsatzliste ein Wiederholungssymbol. Um nur sie zu sehen, aktiviere **Nur wiederkehrende** über der Liste (am Computer auch im Filterbereich).
 
 ### Unfertige Ausgaben

@@ -24,6 +24,7 @@ type Actions = Pick<
   | 'dropServerDeletedExpense'
   | 'moveExpense'
   | 'stopRecurringExpense'
+  | 'setRecurringEnd'
 >;
 
 export function createExpenseCrudActions(set: ExpenseSet, get: ExpenseGet): Actions {
@@ -183,6 +184,22 @@ export function createExpenseCrudActions(set: ExpenseSet, get: ExpenseGet): Acti
       }));
       await updateExpenseInDb(id, { isRecurring: false }, new Date(), 'synced');
       await api.stopRecurringExpense(id);
+    },
+
+    // Server first: nothing queues this, so a failure must leave the local rows as they were.
+    setRecurringEnd: async (id, endsOn) => {
+      await api.setRecurringEnd(id, endsOn);
+      const target = get().expenses.find((e) => e.id === id);
+      if (!target?.recurringId) return;
+      const series = get().expenses.filter((e) => e.recurringId === target.recurringId);
+      set((state) => ({
+        expenses: state.expenses.map((e) =>
+          e.recurringId === target.recurringId ? { ...e, recurringEndsOn: endsOn } : e,
+        ),
+      }));
+      for (const e of series) {
+        await updateExpenseInDb(e.id, { recurringEndsOn: endsOn }, e.updatedAt, e.syncStatus);
+      }
     },
   };
 }

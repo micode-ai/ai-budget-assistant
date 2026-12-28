@@ -100,7 +100,7 @@ export class CashFlowForecastService {
           recurringId: { not: null },
           recurringPeriod: { not: null },
         },
-        select: { recurringId: true, recurringPeriod: true, date: true, amount: true, currencyCode: true, description: true },
+        select: { recurringId: true, recurringPeriod: true, recurringEndsOn: true, date: true, amount: true, currencyCode: true, description: true },
         orderBy: { date: 'desc' },
       }),
       this.prisma.expense.findMany({
@@ -211,7 +211,7 @@ export class CashFlowForecastService {
       seenSeries.add(tpl.recurringId); // newest first: the first row is the template
       const amount = toBase(Number(tpl.amount), tpl.currencyCode);
       if (amount === null) continue;
-      for (const date of recurringOccurrences(new Date(tpl.date), tpl.recurringPeriod as string, today, until)) {
+      for (const date of recurringOccurrences(new Date(tpl.date), tpl.recurringPeriod as string, today, until, tpl.recurringEndsOn)) {
         events.push({ date, kind: 'recurring', label: tpl.description ?? '', amount: -amount });
       }
     }

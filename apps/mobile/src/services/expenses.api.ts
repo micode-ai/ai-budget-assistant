@@ -72,6 +72,13 @@ export const expensesApi = {
     });
   },
 
+  setRecurringEnd(id: string, endsOn: string | null) {
+    return httpClient.request<{ id: string; recurringEndsOn: string | null }>(`/expenses/${id}/recurring-end`, {
+      method: 'PATCH',
+      body: JSON.stringify({ endsOn }),
+    });
+  },
+
   getExpenseItems(expenseId: string) {
     return httpClient.request<ExpenseItem[]>(`/expenses/${expenseId}/items`);
   },

@@ -26,6 +26,7 @@ import {
   TripExpenseSplitPicker,
   validateTripSplit,
 } from '@/components/expenses/TripExpenseSplitPicker';
+import { resolveSeriesEnd } from '@/features/expenses/recurringEnd';
 import { RecurringExpenseFields } from '@/components/expenses/RecurringExpenseFields';
 import { useRecurringExpenseFields } from '@/hooks/useRecurringExpenseFields';
 import { useExpenseChildSelection } from '@/hooks/useExpenseChildSelection';
@@ -176,6 +177,8 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
         setShowDatePicker(false);
         recurring.setIsRecurring(false);
         recurring.setRecurringPeriod('monthly');
+        recurring.setEndsMode('never');
+        recurring.setEndsCount('');
         childSelection.reset();
       }
     }, [isEditing]);
@@ -237,6 +240,14 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
         // never re-roll an existing series' recurringId. Same UUID
         // generator the create form uses for the same field.
         const startingRecurring = !expense.isRecurring && recurring.isRecurring;
+        // This expense is payment 1 of N.
+        const recurringEndsOn = startingRecurring
+          ? resolveSeriesEnd(recurring, editDate, recurring.recurringPeriod, -1)
+          : null;
+        if (recurringEndsOn === undefined) {
+          showAlert(t('common.error'), t('recurring.endsCountInvalid'));
+          return;
+        }
 
         const pushed = updateExpense(expense.id, stripMirrorOwnedFields({
           amount: numericAmount,
@@ -250,6 +261,7 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
                 isRecurring: true,
                 recurringId: generateUUID(),
                 recurringPeriod: recurring.recurringPeriod,
+                recurringEndsOn,
               }
             : {}),
           ...(isTripAccount ? { splitType: trip.splitType, shares: trip.shares } : {}),
@@ -583,7 +595,7 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
             form applies. */}
         {isEditing && !mirrorOwned && !expense.isRecurring && !expense.isDebt && !expense.isDebtRepayment && (
           <View style={styles.detailRow}>
-            <RecurringExpenseFields {...recurring} />
+            <RecurringExpenseFields {...recurring} firstDate={editDate} />
           </View>
         )}
 

@@ -163,6 +163,8 @@ Als je betaald hebt, tik je op de herinnering of op **Vastleggen** naast de reke
 
 Een uitgave die al deel uitmaakt van een reeks toont op het detailscherm een banner **Onderdeel van een terugkerende reeks** in plaats van de schakelaar, met de periode (bijv. "Herhaalt Maandelijks"). Tik op **Herhaling stoppen** om de reeks te beëindigen — al vastgelegde betalingen blijven staan, alleen de herinneringen stoppen.
 
+**Een reeks met een einde.** Voor een contract van 12 maanden of kosten die in juni stoppen stel je onder de periode **Eindigt** in: **Nooit**, **Op datum** of **Na N** betalingen. Daarna volgen geen herinneringen of bedragen in voorspellingen meer. De banner van een bestaande reeks toont hoeveel betalingen er nog zijn en tot wanneer; tik op **Wijzigen** om het einde aan te passen (hiervoor is verbinding nodig). Als de reeks afloopt, krijg je één melding met het totaal dat erin is vastgelegd. Betaal je een aankoop in delen? Gebruik een termijnplan.
+
 Terugkerende uitgaven hebben in de transactielijst een herhaalicoon. Zet **Alleen terugkerend** boven de lijst aan om alleen die te zien (op de computer ook in het filterpaneel).
 
 ### Onafgemaakte uitgaven

@@ -542,6 +542,8 @@ Quando pagar, toque no lembrete ou em **Registrar** ao lado da conta: o formulá
 
 Uma despesa que já faz parte de uma série mostra, na tela de detalhes, o banner **Faz parte de uma série recorrente** em vez da chave, com o período (por exemplo, “Repete mensalmente”). Toque em **Parar recorrência** para encerrar a série — os pagamentos já registrados continuam, só os lembretes param.
 
+**Uma série com fim.** Para um contrato de 12 meses ou mensalidades que acabam em junho, defina **Termina** abaixo do período: **Nunca**, **Em uma data** ou **Após N** pagamentos. Depois disso não há lembretes nem valores nas previsões. O banner de uma série existente mostra quantos pagamentos faltam e até quando; toque em **Alterar** para mudar o fim (precisa de conexão). Quando a série termina, você recebe uma notificação com o total registrado nela. Está pagando uma compra parcelada? Use um plano de parcelas.
+
 As despesas recorrentes têm um ícone de repetição na lista de transações. Para ver só elas, ative **Só recorrentes** acima da lista (no computador, também no painel de filtros).
 
 ### Despesas não concluídas

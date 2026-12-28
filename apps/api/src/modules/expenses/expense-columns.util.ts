@@ -42,6 +42,8 @@ export function buildExpenseColumns(dto: CreateExpenseDto, resolved: ResolvedExp
     isRecurring: dto.isRecurring ?? false,
     recurringId: dto.recurringId,
     recurringPeriod: dto.recurringPeriod,
+    // `undefined` leaves a stored end alone on the update: branch; `null` removes it.
+    recurringEndsOn: dto.recurringEndsOn ? new Date(dto.recurringEndsOn) : dto.recurringEndsOn,
     isDebt: dto.isDebt ?? false,
     isDebtRepayment: dto.isDebtRepayment ?? false,
     debtContactName: dto.debtContactName,
