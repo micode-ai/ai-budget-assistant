@@ -44,6 +44,15 @@ export function runExternalRefLookup<T>(fn: () => Promise<T>): Promise<T> {
   return privacyStorage.run({ ...privacyStorage.getStore(), refLookup: true }, async () => await fn());
 }
 
+/**
+ * Runs `fn` without the author-only write guard. Only for giving back rows the SERVER itself hid
+ * (a converted entry whose transfer is removed): the guard would skip another member's private
+ * expense and leave it deleted for good. Never pass ids taken from a request.
+ */
+export function runWithoutActor<T>(fn: () => Promise<T>): Promise<T> {
+  return privacyStorage.run({ viewerId: currentViewerId() }, async () => await fn());
+}
+
 /** For a `where` on an expense RELATION, which the middleware does not narrow. */
 export function viewerExpenseWhere() {
   const viewer = currentViewerId();

@@ -1,3 +1,4 @@
+import type { ConvertRowKind, ConvertToTransferDto, ConvertToTransferPreview } from '@budget/shared-types';
 import type {
   Account,
   AccountMember,
@@ -196,6 +197,24 @@ export const accountsApi = {
     return httpClient.request<AccountTransferResponse>(`/account-transfers/${id}`, {
       method: 'PATCH',
       body: JSON.stringify(data),
+    });
+  },
+
+  getConvertPreview(kind: ConvertRowKind, rowId: string, otherAccountId: string) {
+    const query = new URLSearchParams({ kind, rowId, otherAccountId }).toString();
+    return httpClient.request<ConvertToTransferPreview>(`/account-transfers/convert/preview?${query}`);
+  },
+
+  convertToTransfer(data: ConvertToTransferDto) {
+    return httpClient.request<AccountTransferResponse>('/account-transfers/convert', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
+
+  undoTransferConversion(id: string) {
+    return httpClient.request<{ success: boolean }>(`/account-transfers/${id}/undo-conversion`, {
+      method: 'POST',
     });
   },
 

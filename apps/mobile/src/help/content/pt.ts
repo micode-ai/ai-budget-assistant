@@ -2223,6 +2223,12 @@ Registar, editar e eliminar transferências funciona offline: a alteração fica
 
 Numa conta partilhada, todos os membros veem as transferências que envolvem essa conta, independentemente de quem as registou; o saldo da conta sempre as contou de qualquer forma. Qualquer membro que pudesse ter feito a transferência — ou seja, que pertença às duas contas e não seja leitor do lado que paga — também a pode corrigir ou eliminar.
 
+### Converter um registo em transferência
+
+O dinheiro movido entre as suas contas fica por vezes registado como despesa ou rendimento (importação bancária, voz, bot). Abra o registo, toque em **Foi uma transferência**, escolha a outra conta e confirme. Se lá já existir o registo oposto (mesmo montante, até 3 dias de diferença), pode juntar ambos numa só transferência. Se as moedas forem diferentes, confirme o montante do outro lado. **Anular** na confirmação repõe os registos.
+
+O talão, os artigos, as etiquetas e os documentos ficam no registo original e não aparecem na transferência. Dívidas e registos divididos, de grupo, planeados, recorrentes ou encriptados não podem ser convertidos. Precisa de ligação e de permissão de edição nas duas contas. Importar novamente o mesmo extrato não recria o registo.
+
 ## Moedas suportadas
 
 | Código | Moeda |

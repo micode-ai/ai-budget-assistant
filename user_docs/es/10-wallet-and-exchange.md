@@ -195,6 +195,12 @@ Toca cualquier cambio en el historial para abrir su pantalla de detalles. Desde 
 
 Los saldos de la billetera se recalculan automaticamente tras editar o eliminar.
 
+### Convertir un registro en transferencia
+
+El dinero movido entre tus propias cuentas a veces queda como gasto o ingreso (importación bancaria, voz, bot de chat). Abre el registro, toca **Fue una transferencia**, elige la otra cuenta y confirma. Si allí ya está el registro opuesto (mismo importe, hasta 3 días de diferencia), puedes unir ambos en una sola transferencia. Si las monedas difieren, revisa el importe del otro lado. **Deshacer** en la confirmación recupera los registros.
+
+El recibo, los artículos, las etiquetas y los documentos se quedan en el registro original y no se ven en la transferencia. Las deudas y los registros divididos, de grupo, planificados, periódicos o cifrados no se pueden convertir. Necesitas conexión y permiso de edición en ambas cuentas. Volver a importar el mismo extracto no recrea el registro.
+
 ## Monedas compatibles
 
 | Codigo | Moneda |

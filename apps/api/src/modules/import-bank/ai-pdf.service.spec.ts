@@ -34,6 +34,7 @@ function buildService(
     expense: { findMany: jest.fn().mockResolvedValue([]) },
     income: { findMany: jest.fn().mockResolvedValue([]) },
     currencyExchange: { findMany: jest.fn().mockResolvedValue([]) },
+    accountTransfer: { findMany: jest.fn().mockResolvedValue([]) },
   };
   const cache: any = { get: jest.fn().mockResolvedValue(0), set: jest.fn() };
   const ai: any = {

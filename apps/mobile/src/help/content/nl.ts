@@ -2207,6 +2207,12 @@ Overboekingen vastleggen, wijzigen en verwijderen werkt offline: de wijziging bl
 
 In een gedeeld account zien alle leden de overboekingen die het raken, wie ze ook heeft vastgelegd; in het saldo zaten ze toch al. Elk lid dat de overboeking zelf had kunnen doen — dus lid is van beide accounts en geen kijker aan de betalende kant — kan hem ook corrigeren of verwijderen.
 
+### Een boeking omzetten in een overboeking
+
+Geld dat je tussen eigen rekeningen verplaatst, komt soms als uitgave of inkomst binnen (bankimport, spraak, chatbot). Open de boeking, tik op **Dit was een overboeking**, kies de andere rekening en bevestig. Staat daar al de tegenboeking (zelfde bedrag, hoogstens 3 dagen verschil), dan kun je beide samenvoegen tot één overboeking. Controleer bij verschillende valuta het bedrag aan de andere kant. **Ongedaan maken** in de bevestiging zet de boekingen terug.
+
+Bon, bonregels, tags en documenten blijven bij de oorspronkelijke boeking en zijn niet zichtbaar op de overboeking. Schulden en gesplitste, groeps-, geplande, terugkerende en versleutelde boekingen kun je niet omzetten. Je hebt verbinding nodig en bewerkrechten op beide rekeningen. Hetzelfde afschrift opnieuw importeren maakt de boeking niet opnieuw aan.
+
 ## Ondersteunde valuta's
 
 | Code | Valuta |

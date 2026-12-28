@@ -97,6 +97,7 @@ function setup(o: { members?: unknown[]; history?: unknown[]; refs?: unknown[]; 
     },
     income: { findMany: jest.fn().mockResolvedValue([]) },
     currencyExchange: { findMany: jest.fn().mockResolvedValue([]) },
+    accountTransfer: { findMany: jest.fn().mockResolvedValue([]) },
   };
   const rules = { getRulesMap: jest.fn((id: string) => Promise.resolve(o.rules?.[id] ?? new Map())) };
   const service = new ImportAccountSuggestionService(prisma as never, new ImportBankDedupService(prisma as never), rules as never);

@@ -6,7 +6,10 @@ import { ExpenseAmountNotes } from '@/components/expenses/detail/ExpenseAmountNo
 import { View, Text, TouchableOpacity, Modal, Pressable, ScrollView } from 'react-native';
 import { showAlert } from '@/utils/alert';
 import { RecurringSeriesBanner } from '@/components/expenses/detail/RecurringSeriesBanner';
+import { Button } from '@/components/shared/Button';
 import { KeyboardAwareScreen } from '@/components/KeyboardAwareScreen';
+import { ConvertToTransferDialog } from '@/components/shared/ConvertToTransferDialog';
+import { canConvertToTransfer, convertTargets } from '@/features/convertTransfer/convertToTransfer';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -77,6 +80,7 @@ export default function ExpenseDetailScreen() {
   const [showShare, setShowShare] = useState(false);
   const [showMovePicker, setShowMovePicker] = useState(false);
   const [isMoving, setIsMoving] = useState(false);
+  const [showConvert, setShowConvert] = useState(false);
   const [hasReceipt, setHasReceipt] = useState(false);
   const detailsCardRef = useRef<ExpenseDetailsCardHandle>(null);
 
@@ -322,6 +326,18 @@ export default function ExpenseDetailScreen() {
         {/* Pet (only with a pet on the account, ABA-833) */}
         <PetSection expense={expense} canEdit={canEdit} />
 
+        {/* "This was a transfer" */}
+        {!isEditing && canEdit && convertTargets(accounts, currentAccountId).length > 0 &&
+          canConvertToTransfer({ kind: 'expense', row: expense }, viewerId) && (
+            <Button
+              label={t('convertTransfer.action')}
+              variant="secondary"
+              icon="git-compare-outline"
+              onPress={() => setShowConvert(true)}
+              style={styles.convertButton}
+            />
+          )}
+
         {/* Actions */}
         <View style={styles.actionsContainer}>
           {isEditing ? (
@@ -409,6 +425,14 @@ export default function ExpenseDetailScreen() {
       </KeyboardAwareScreen>
 
       <ShareTransactionSheet visible={showShare} expense={expense} onClose={() => setShowShare(false)} />
+
+      {showConvert && (
+        <ConvertToTransferDialog
+          target={{ kind: 'expense', row: expense }}
+          onClose={() => setShowConvert(false)}
+          onConverted={() => router.back()}
+        />
+      )}
 
       {/* Move-to-account picker */}
       <Modal
@@ -507,6 +531,9 @@ const createStyles = (theme: Theme) => ({
     fontFamily: fontFamilies.regular,
     fontSize: 13,
     color: theme.colors.textSecondary,
+  },
+  convertButton: {
+    marginBottom: theme.spacing[3],
   },
   actionsContainer: {
     marginTop: theme.spacing[2],

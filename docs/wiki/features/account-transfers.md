@@ -37,6 +37,12 @@ linked `Income` to the new account and currency when `countAsIncome` is on.
 
 ## Invariants
 
+**Giving a converted entry back ignores who asks and which accounts the transfer names now**
+(`restoreConvertedRows`, and the import rollback). It runs in `runWithoutActor`: with an actor the
+private-expense guard skips another member's entry, which then stays deleted with no transfer left to
+restore it from. It also has no account filter, because a transfer's accounts can be edited after the
+conversion. The ids come from `supersededRows`, which only the server writes.
+
 **`assertCanTransferBetween` runs on EVERY update and on remove**, not only when the accounts
 change. An amount edit moves the other account's balance too, so the rule is: you may edit or delete
 a transfer only if you could have created it. The old "skip the two membership lookups when the
@@ -96,6 +102,30 @@ from the exact, offline-capable local summary first; others from the server map.
 **The over-balance warning never blocks submit.** A tracker records transfers after the fact, and an
 account whose initial balance was never set looks emptier than it is.
 
+## Turning a recorded entry into a transfer
+
+"This was a transfer" on an expense or income (phone screens and the desktop `ExpenseDialog`, one
+`components/shared/ConvertToTransferDialog.tsx`). Server: `account-transfer-conversion.service.ts`;
+client: `features/convertTransfer/`.
+
+- **The original is only soft-deleted.** It keeps `externalRef`, which import dedup reads from deleted
+  rows too, so a repeat import does not recreate it. Never null it or hard-delete the row.
+- **`supersededRows` with `converted: true` is what makes undo legal.** An import-paired transfer
+  also has superseded rows, but its other side was never saved, so undoing it would lose money.
+- **The transfer carries the row's `importBatchId`**, so a batch rollback removes it; the rollback
+  must not restore rows of the batch being rolled back.
+- Rows other records depend on (debt, split, group, repeating, encrypted, linked) are refused:
+  soft-deleting them would leave the other record pointing at nothing.
+- Online only; a row with unpushed local changes is refused, the server builds from its own copy.
+
+- **Deleting a converted transfer restores its entries** (`converted-rows.util.ts`), which is the
+  undo that lasts after the confirmation is closed.
+- **A converted entry still counts for import content dedup**, and a rollback keeps the `externalRef`
+  of an entry whose transfer survives it. Without either, the money is counted twice.
+
+Gaps: the other account's side of a movement that was never recorded can still be imported later;
+a create still unsent on a second device can revive the entry, as after any delete.
+
 ## Known gaps
 
 - No creator attribution on the list now that members see each other's rows; expenses cache
@@ -110,4 +140,4 @@ account whose initial balance was never set looks emptier than it is.
 
 ABA-388 (the feature and `GET /wallet/summaries`) · ABA-469 (create-form decomposition) · ABA-472
 (the party rail removed) · ABA-473 (idempotent create, account-scoped reads, the write queue wired
-up at last) · ABA-479 (detail-screen decomposition) · auto-flush trigger on reconnect/resume.
+up at last) · ABA-479 (detail-screen decomposition) · auto-flush trigger on reconnect/resume · ABA-1070 (turning a recorded entry into a transfer).

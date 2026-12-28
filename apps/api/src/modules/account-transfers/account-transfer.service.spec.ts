@@ -67,7 +67,7 @@ function makeService(
     $transaction: jest.fn((cb: (t: typeof tx) => unknown) => cb(tx)),
   };
 
-  return { service: new AccountTransferService(prisma as never), prisma, tx };
+  return { service: new AccountTransferService(prisma as never, {} as never), prisma, tx };
 }
 
 describe('AccountTransferService.update — changing accounts', () => {

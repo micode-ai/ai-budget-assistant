@@ -197,6 +197,12 @@ Dodawanie, edytowanie i usuwanie przelewów działa offline: zmiana zostaje na u
 
 Na koncie współdzielonym każdy członek widzi przelewy, które go dotyczą, niezależnie od tego, kto je zapisał; saldo konta i tak je zawsze uwzględniało. Każdy, kto mógłby taki przelew wykonać — czyli należy do obu kont i nie jest obserwatorem po stronie płacącej — może go też poprawić lub usunąć.
 
+### Zamiana wpisu na przelew
+
+Pieniądze przełożone między własnymi kontami czasem trafiają do wydatków lub przychodów (import z banku, głos, bot na czacie). Otwórz taki wpis, dotknij **To był przelew**, wybierz drugie konto i potwierdź. Jeśli na nim jest już pasujący wpis (ta sama kwota, do 3 dni różnicy), możesz połączyć oba w jeden przelew. Przy różnych walutach sprawdź kwotę po drugiej stronie. **Cofnij** w potwierdzeniu przywraca wpisy.
+
+Paragon, pozycje, tagi i dokumenty zostają przy pierwotnym wpisie i nie są widoczne w przelewie. Długów oraz wpisów dzielonych, grupowych, planowanych, cyklicznych i zaszyfrowanych nie można zamienić. Potrzebne są połączenie i prawo edycji obu kont. Ponowny import tego samego wyciągu nie utworzy wpisu na nowo.
+
 ## Obslugiwane waluty
 
 | Kod | Waluta |

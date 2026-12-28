@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { computeBalanceChecks, type StatementBalance } from './utils/statement-balance-check';
 import { PrismaService } from '../../database/prisma.service';
 import { currentViewerId, runExternalRefLookup } from '../../common/privacy/privacy-context';
+import { convertedRows } from '../account-transfers/converted-rows.util';
 import { expensePayee, DUP_DAY_MS } from '../anomaly/anomaly-helpers.util';
 import { normalizeMerchantPL } from './merchants/merchants-pl';
 import { pairFxRows } from './utils/fx-pairing';
@@ -169,16 +170,27 @@ export class ImportBankDedupService {
     // externalRef]) covers soft-deleted rows too, so they have to keep seeing
     // them or the insert violates the constraint and poisons the transaction
     // (ABA-313). Same for flagPossibleMerges, which already filters this.
+    // An entry converted into a transfer is still recorded (by the transfer), so it keeps
+    // absorbing its statement line.
+    const transfers = await this.prisma.accountTransfer.findMany({
+      where: { isDeleted: false, OR: [{ fromAccountId: accountId }, { toAccountId: accountId }] },
+      select: { supersededRows: true },
+    });
+    const converted = transfers.flatMap((t) => convertedRows(t).map((r) => r.id));
+    const recorded = converted.length
+      ? { OR: [{ isDeleted: false }, { id: { in: converted } }] }
+      : { isDeleted: false };
+
     const [exps, incs] = await Promise.all([
       this.prisma.expense.findMany({
-        where: { accountId, isDeleted: false, date: dateFilter },
+        where: { accountId, ...recorded, date: dateFilter },
         select: {
           id: true, date: true, amount: true, currencyCode: true, isPlanned: true,
-          isCleared: true, paymentMethod: true, isPrivate: true, userId: true,
+          isCleared: true, paymentMethod: true, isPrivate: true, userId: true, isDeleted: true,
         },
       }),
       this.prisma.income.findMany({
-        where: { accountId, isDeleted: false, date: dateFilter },
+        where: { accountId, ...recorded, date: dateFilter },
         select: { date: true, amount: true, currencyCode: true },
       }),
     ]);
@@ -201,7 +213,8 @@ export class ImportBankDedupService {
     for (const e of exps) {
       add(keyOf(toIso(e.date), cents(e.amount as unknown as number, -1), e.currencyCode), {
         id: e.id,
-        rank: e.isCleared ? 0 : isConfirmable(e) && !isOthersPrivate(e) ? 1 : 2,
+        // A converted (hidden) entry is never offered for ticking.
+        rank: e.isCleared || e.isDeleted ? 0 : isConfirmable(e) && !isOthersPrivate(e) ? 1 : 2,
       });
     }
     for (const i of incs) {

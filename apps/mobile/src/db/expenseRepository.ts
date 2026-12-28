@@ -655,3 +655,14 @@ export async function scrubHiddenExpense(id: string): Promise<void> {
   await executeSql('DELETE FROM expense_items WHERE expense_id = ?', [id]);
   await executeSql('DELETE FROM expense_tags WHERE expense_id = ?', [id]);
 }
+
+/**
+ * Mirrors a conversion to a transfer (or its undo), which the server has already applied: marked
+ * `synced`, so nothing is pushed. `id` may be the local or the server id.
+ */
+export async function setConvertedExpenseDeleted(id: string, isDeleted: boolean): Promise<void> {
+  await executeSql(
+    "UPDATE expenses SET is_deleted = ?, updated_at = ?, sync_status = 'synced' WHERE (id = ? OR server_id = ?) AND sync_status = 'synced'",
+    [isDeleted ? 1 : 0, Date.now(), id, id],
+  );
+}

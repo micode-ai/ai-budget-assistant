@@ -193,6 +193,12 @@ Enregistrer, modifier et supprimer un transfert fonctionne hors connexion : la m
 
 Dans un compte partagé, tous les membres voient les transferts qui le concernent, quel que soit celui qui les a saisis ; le solde du compte les comptait de toute façon. Tout membre qui aurait pu effectuer le transfert — c’est-à-dire qui appartient aux deux comptes et n’est pas observateur du côté payeur — peut aussi le corriger ou le supprimer.
 
+### Transformer une écriture en virement
+
+L’argent déplacé entre vos propres comptes est parfois enregistré comme dépense ou revenu (import bancaire, saisie vocale, bot). Ouvrez l’écriture, touchez **C’était un virement**, choisissez l’autre compte et confirmez. Si l’écriture opposée s’y trouve déjà (même montant, 3 jours d’écart au plus), vous pouvez fusionner les deux en un seul virement. Si les devises diffèrent, vérifiez le montant de l’autre côté. **Annuler** dans la confirmation rétablit les écritures.
+
+Le ticket, les articles, les étiquettes et les documents restent sur l’écriture d’origine et n’apparaissent pas sur le virement. Les dettes et les écritures partagées, de groupe, prévues, récurrentes ou chiffrées ne peuvent pas être transformées. Il faut une connexion et le droit de modifier les deux comptes. Réimporter le même relevé ne recrée pas l’écriture.
+
 ## Devises prises en charge
 
 | Code | Devise |

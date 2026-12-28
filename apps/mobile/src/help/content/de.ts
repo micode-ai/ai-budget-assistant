@@ -2208,6 +2208,12 @@ Du kannst jede der beiden Seiten auf ein beliebiges anderes Konto verschieben, z
 
 In einem gemeinsamen Konto sehen alle Mitglieder die Überweisungen, die es berühren, unabhängig davon, wer sie erfasst hat; im Kontostand waren sie ohnehin immer enthalten. Wer die Überweisung selbst hätte anlegen können — also beiden Konten angehört und auf der zahlenden Seite kein Betrachter ist —, kann sie auch korrigieren oder löschen.
 
+### Einen Eintrag in eine Umbuchung umwandeln
+
+Geld, das zwischen eigenen Konten verschoben wurde, landet manchmal als Ausgabe oder Einnahme (Bankimport, Spracheingabe, Chat-Bot). Öffne den Eintrag, tippe auf **Das war eine Umbuchung**, wähle das andere Konto und bestätige. Gibt es dort schon das Gegenstück (gleicher Betrag, höchstens 3 Tage Abstand), kannst du beide zu einer Umbuchung zusammenführen. Prüfe bei verschiedenen Währungen den Betrag der Gegenseite. **Rückgängig** in der Bestätigung holt die Einträge zurück.
+
+Beleg, Positionen, Tags und Dokumente bleiben beim ursprünglichen Eintrag und erscheinen nicht in der Umbuchung. Schulden sowie geteilte, Gruppen-, geplante, wiederkehrende und verschlüsselte Einträge lassen sich nicht umwandeln. Du brauchst eine Verbindung und Bearbeitungsrechte für beide Konten. Ein erneuter Import desselben Auszugs legt den Eintrag nicht wieder an.
+
 ## Unterstutzte Wahrungen
 
 | Code | Wahrung |

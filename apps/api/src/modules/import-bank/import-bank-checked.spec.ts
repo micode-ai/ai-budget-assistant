@@ -21,6 +21,7 @@ async function preview(existing: ReturnType<typeof exp>[], lines: number) {
     },
     income: { findMany: jest.fn().mockResolvedValue([]) },
     currencyExchange: { findMany: jest.fn().mockResolvedValue([]) },
+    accountTransfer: { findMany: jest.fn().mockResolvedValue([]) },
   };
   const service = new ImportBankDedupService(prisma as never);
   const rows = Array.from({ length: lines }, (_, i) => line(i));

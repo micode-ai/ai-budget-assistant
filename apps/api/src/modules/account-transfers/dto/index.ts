@@ -7,6 +7,7 @@ import {
   IsBoolean,
   Min,
   MaxLength,
+  IsIn,
 } from 'class-validator';
 
 export class CreateAccountTransferDto {
@@ -97,4 +98,37 @@ export class UpdateAccountTransferDto {
   @IsOptional()
   @IsBoolean()
   countAsIncome?: boolean;
+}
+
+export class ConvertPreviewQueryDto {
+  @IsIn(['expense', 'income'])
+  kind: 'expense' | 'income';
+
+  /** Server id or clientId. */
+  @IsString()
+  @MaxLength(64)
+  rowId: string;
+
+  @IsUUID()
+  otherAccountId: string;
+}
+
+export class ConvertToTransferDto extends ConvertPreviewQueryDto {
+  @IsUUID()
+  localId: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(3)
+  otherCurrency?: string;
+
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  otherAmount?: number;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  counterpartId?: string;
 }

@@ -325,3 +325,14 @@ export async function loadRepaymentIncomesForExpense(expenseId: string): Promise
 export async function setIncomeChildBenefit(incomeId: string, childId: string | null): Promise<void> {
   await executeSql('UPDATE incomes SET child_benefit_child_id = ? WHERE id = ?', [childId, incomeId]);
 }
+
+/**
+ * Mirrors a conversion to a transfer (or its undo), which the server has already applied: marked
+ * `synced`, so nothing is pushed. `id` may be the local or the server id.
+ */
+export async function setConvertedIncomeDeleted(id: string, isDeleted: boolean): Promise<void> {
+  await executeSql(
+    "UPDATE incomes SET is_deleted = ?, updated_at = ?, sync_status = 'synced' WHERE (id = ? OR server_id = ?) AND sync_status = 'synced'",
+    [isDeleted ? 1 : 0, Date.now(), id, id],
+  );
+}

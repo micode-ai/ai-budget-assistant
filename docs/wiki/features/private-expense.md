@@ -24,6 +24,8 @@ are summed there; the app masks it. There is no account-owner override.
   author's own included. Do not "fix" that by defaulting to the account owner.
 - **A result shared between members is built in `runRedacted`** (account-keyed cache, stored alert or
   insight, AI prompt). Without it the author's request fills the cache and others read it.
+- **A restore of rows the server hid itself runs in `runWithoutActor`**, or another member's private row is
+  skipped and stays deleted. Never with ids from a request.
 - **`$queryRaw` bypasses the middleware** — never select expense or line text in raw SQL.
 - **A model that returns expense detail on its own** (not nested under `Expense`) needs handling:
   category split notes in `/sync/pull`, comments and edit history each check explicitly.

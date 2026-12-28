@@ -175,7 +175,10 @@ describe('ImportBatchesService.rollback with paired transfers', () => {
     });
     const restore = prisma.income.updateMany.mock.calls.find((c: any) => c[0].where.id)![0];
     expect(restore).toMatchObject({
-      where: { id: { in: ['i1'] }, importBatch: { status: 'committed' } },
+      where: {
+        id: { in: ['i1'] },
+        OR: [{ importBatchId: null }, { importBatchId: { not: expect.any(String) }, importBatch: { status: 'committed' } }],
+      },
       data: { isDeleted: false },
     });
     expect(res.rolledBack).toBe(4);

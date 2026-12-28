@@ -1,15 +1,25 @@
 import {
   Injectable,
+  Logger,
   BadRequestException,
   ForbiddenException,
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
+import { CacheService } from '../../common/cache/cache.service';
+import { logFireAndForget } from '../../common/utils/fire-and-forget';
+import { invalidateExpenseChatCache } from '../expenses/expense-cache.util';
+import { restoreConvertedRows } from './converted-rows.util';
 import { CreateAccountTransferDto, UpdateAccountTransferDto } from './dto';
 
 @Injectable()
 export class AccountTransferService {
-  constructor(private readonly prisma: PrismaService) {}
+  private readonly logger = new Logger(AccountTransferService.name);
+
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly cache: CacheService,
+  ) {}
 
   async create(accountId: string, userId: string, dto: CreateAccountTransferDto) {
     // The current account must be one of the two sides of the transfer
@@ -286,7 +296,7 @@ export class AccountTransferService {
     // creating the transfer would (ABA-473) — the row is no longer creator-locked.
     await this.assertCanTransferBetween(userId, transfer.fromAccountId, transfer.toAccountId);
 
-    await this.prisma.$transaction(async (tx) => {
+    const restoredIn = await this.prisma.$transaction(async (tx) => {
       if (transfer.countAsIncome && transfer.linkedIncomeId) {
         await tx.income.update({
           where: { id: transfer.linkedIncomeId },
@@ -298,7 +308,14 @@ export class AccountTransferService {
         where: { id: transfer.id },
         data: { isDeleted: true, syncVersion: { increment: 1 } },
       });
+      // Deleting a transfer made from recorded entries gives the entries back.
+      return restoreConvertedRows(tx, transfer);
     });
+    for (const id of restoredIn) {
+      invalidateExpenseChatCache(this.cache, id).catch(
+        logFireAndForget(this.logger, 'AccountTransferService.invalidateCache'),
+      );
+    }
 
     return { success: true };
   }

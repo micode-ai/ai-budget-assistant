@@ -47,3 +47,40 @@ export * from './all-accounts';
 export * from './support';
 export * from './close-out';
 export * from './hints';
+
+// ---- Turn a recorded expense/income into a transfer ----
+export type ConvertRowKind = 'expense' | 'income';
+export type ConvertBlocker =
+  | 'planned' | 'debt' | 'split' | 'group' | 'recurring'
+  | 'encrypted' | 'private' | 'linked' | 'amount';
+export type ConvertLoss = 'receipt' | 'documents' | 'items' | 'tags' | 'project';
+
+export interface ConvertCandidate {
+  id: string;
+  kind: ConvertRowKind;
+  date: string;
+  amount: number;
+  currencyCode: string;
+  description: string | null;
+  losses: ConvertLoss[];
+}
+
+export interface ConvertToTransferPreview {
+  blocker: ConvertBlocker | null;
+  losses: ConvertLoss[];
+  direction: 'out' | 'in';
+  amount: number;
+  currencyCode: string;
+  date: string;
+  candidates: ConvertCandidate[];
+}
+
+export interface ConvertToTransferDto {
+  localId: string;
+  kind: ConvertRowKind;
+  rowId: string;
+  otherAccountId: string;
+  otherCurrency?: string;
+  otherAmount?: number;
+  counterpartId?: string;
+}

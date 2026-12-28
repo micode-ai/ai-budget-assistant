@@ -28,6 +28,7 @@ describe('ImportBankService.parsePreview', () => {
     expense: { findMany: jest.fn().mockResolvedValue([]) },
     income: { findMany: jest.fn().mockResolvedValue([]) },
     currencyExchange: { findMany: jest.fn().mockResolvedValue([]) },
+    accountTransfer: { findMany: jest.fn().mockResolvedValue([]) },
     csvImportMapping: { findFirst: jest.fn().mockResolvedValue(null) },
   };
   const mapping = {

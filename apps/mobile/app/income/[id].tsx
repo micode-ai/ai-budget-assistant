@@ -2,6 +2,10 @@ import { useState, useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { showAlert } from '@/utils/alert';
 import { KeyboardAwareScreen } from '@/components/KeyboardAwareScreen';
+import { Button } from '@/components/shared/Button';
+import { useAuthStore } from '@/stores/authStore';
+import { ConvertToTransferDialog } from '@/components/shared/ConvertToTransferDialog';
+import { canConvertToTransfer, convertTargets } from '@/features/convertTransfer/convertToTransfer';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -22,6 +26,10 @@ export default function IncomeDetailScreen() {
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const canEdit = useAccountStore((s) => s.canEdit());
+  const accounts = useAccountStore((s) => s.accounts);
+  const currentAccountId = useAccountStore((s) => s.currentAccountId);
+  const viewerId = useAuthStore((s) => s.user?.id);
+  const [showConvert, setShowConvert] = useState(false);
   const { id, edit, openComments } = useLocalSearchParams<{ id: string; edit?: string; openComments?: string }>();
   const { incomes, deleteIncome } = useIncomeStore();
   const { loadCategories, isInitialized: categoriesInitialized } = useCategoryStore();
@@ -89,6 +97,17 @@ export default function IncomeDetailScreen() {
         {/* Comment thread (shared/trip accounts that are not encrypted, ABA-917) */}
         <TransactionCommentsRow entityType="income" item={income} autoOpen={openComments === '1'} />
 
+        {!isEditing && canEdit && convertTargets(accounts, currentAccountId).length > 0 &&
+          canConvertToTransfer({ kind: 'income', row: income }, viewerId) && (
+            <Button
+              label={t('convertTransfer.action')}
+              variant="secondary"
+              icon="git-compare-outline"
+              onPress={() => setShowConvert(true)}
+              style={styles.convertButton}
+            />
+          )}
+
         {/* Action Buttons */}
         <View style={styles.actionsRow}>
           {isEditing ? (
@@ -119,6 +138,13 @@ export default function IncomeDetailScreen() {
           ) : null}
         </View>
       </KeyboardAwareScreen>
+      {showConvert && (
+        <ConvertToTransferDialog
+          target={{ kind: 'income', row: income }}
+          onClose={() => setShowConvert(false)}
+          onConverted={() => router.back()}
+        />
+      )}
     </SafeAreaView>
   );
 }
@@ -139,6 +165,9 @@ const createStyles = (theme: Theme) => ({
   },
   content: {
     padding: theme.spacing[4],
+  },
+  convertButton: {
+    marginBottom: theme.spacing[3],
   },
   actionsRow: {
     flexDirection: 'row' as const,

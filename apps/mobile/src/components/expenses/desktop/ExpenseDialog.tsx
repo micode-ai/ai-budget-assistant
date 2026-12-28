@@ -10,6 +10,10 @@ import { formatCurrency } from '@budget/shared-utils';
 import { showAlert } from '@/utils/alert';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { canMoveExpenseRow } from '@/features/groups/groupBudgetMirror';
+import { ConvertToTransferDialog } from '@/components/shared/ConvertToTransferDialog';
+import { canConvertToTransfer, convertTargets } from '@/features/convertTransfer/convertToTransfer';
+import { useAccountStore } from '@/stores/accountStore';
+import { Button } from '@/components/shared/Button';
 import { RecurringSeriesBanner } from '@/components/expenses/detail/RecurringSeriesBanner';
 import {
   ExpenseDetailsCard,
@@ -144,6 +148,9 @@ export function ExpenseDialog({
   const [isEditing, setIsEditing] = useState(initialEditing);
   const [hasReceipt, setHasReceipt] = useState(false);
   const [showShare, setShowShare] = useState(false);
+  const [showConvert, setShowConvert] = useState(false);
+  const accounts = useAccountStore((s) => s.accounts);
+  const currentAccountId = useAccountStore((s) => s.currentAccountId);
   const expenseRef = useRef<ExpenseDetailsCardHandle>(null);
   const incomeRef = useRef<IncomeDetailsCardHandle>(null);
 
@@ -208,6 +215,13 @@ export function ExpenseDialog({
     if (isIncome) incomeRef.current?.triggerSave();
     else expenseRef.current?.triggerSave();
   };
+
+  const convertTarget = row.kind === 'income'
+    ? ({ kind: 'income', row: row.income } as const)
+    : ({ kind: 'expense', row: row.expense } as const);
+  const canConvert =
+    canEdit && !isEditing && convertTargets(accounts, currentAccountId).length > 0 &&
+    canConvertToTransfer(convertTarget, viewerId);
 
   return (
     <Modal visible transparent animationType="fade" onRequestClose={requestClose} aria-labelledby={TITLE_ID}>
@@ -359,6 +373,21 @@ export function ExpenseDialog({
                 <UtilityReadingSection expense={row.expense} canEdit={canEdit} />
                 <PetSection expense={row.expense} canEdit={canEdit} />
               </>
+            )}
+            {canConvert && (
+              <Button
+                label={t('convertTransfer.action')}
+                variant="secondary"
+                icon="git-compare-outline"
+                onPress={() => setShowConvert(true)}
+              />
+            )}
+            {showConvert && (
+              <ConvertToTransferDialog
+                target={convertTarget}
+                onClose={() => setShowConvert(false)}
+                onConverted={onClose}
+              />
             )}
             {/* Comment thread (ABA-917): the same list and composer as the phone
                 screen, inline. Renders nothing on a personal/encrypted account. */}

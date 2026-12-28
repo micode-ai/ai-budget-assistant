@@ -33,6 +33,7 @@ function buildService(overrides: {
     expense: { findMany: jest.fn().mockResolvedValue([]) },
     income: { findMany: jest.fn().mockResolvedValue([]) },
     currencyExchange: { findMany: jest.fn().mockResolvedValue([]) },
+    accountTransfer: { findMany: jest.fn().mockResolvedValue([]) },
   };
   const cache: any = {
     get: jest.fn().mockResolvedValue(overrides.quotaUsedToday ?? 0),

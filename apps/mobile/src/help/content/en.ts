@@ -2222,6 +2222,12 @@ Recording, editing and deleting transfers works offline: the change stays on you
 
 In a shared account, every member sees the transfers that touch it, whoever recorded them; the account's balance always counted them anyway. Any member who could have made the transfer — that is, who belongs to both accounts and isn't a viewer on the paying side — can also correct or delete it.
 
+### Turning an entry into a transfer
+
+Money you moved between your own accounts is sometimes recorded as spending or income (a bank import, a voice entry, a chat bot). Open that entry and tap **This was a transfer**, choose the other account and confirm. If the other account already has the matching entry (same amount, up to 3 days apart), you can merge both into one transfer. When the currencies differ, check the amount on the other side. **Undo** in the confirmation brings the entries back.
+
+Receipts, items, tags and documents stay with the original entry and are not shown on the transfer. Debts, split, group, planned, repeating and encrypted entries cannot be converted. You need a connection, and edit rights on both accounts. Importing the same bank statement again does not recreate the entry.
+
 ## Supported Currencies
 
 | Code | Currency |

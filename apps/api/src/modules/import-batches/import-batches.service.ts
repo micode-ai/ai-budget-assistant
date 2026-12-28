@@ -1,6 +1,8 @@
 import { LIVE_ACCOUNT } from '../../common/utils/account-state';
 import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
+import { currentActorId, runWithoutActor, visibleExpenseWhere } from '../../common/privacy/privacy-context';
+import { convertedRows } from '../account-transfers/converted-rows.util';
 import type { ImportBatchListResponse, RollbackImportBatchResponse } from '@budget/shared-types';
 
 const ROLLBACK_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
@@ -94,13 +96,31 @@ export class ImportBatchesService {
       }
     }
 
-    const [expenses, incomes, exchanges, transferRows] = await this.prisma.$transaction([
+    // An entry of this batch that was converted into a transfer which SURVIVES the rollback (it
+    // carries another batch) keeps its bank reference, or a re-import would count the money twice.
+    const surviving = await this.prisma.accountTransfer.findMany({
+      where: {
+        isDeleted: false,
+        AND: [
+          { OR: [{ fromAccountId: accountId }, { toAccountId: accountId }] },
+          { OR: [{ importBatchId: null }, { importBatchId: { not: batchId } }] },
+        ],
+      },
+      select: { supersededRows: true },
+    });
+    const kept = surviving.flatMap((t) => convertedRows(t).map((r) => r.id));
+    const notKept = kept.length ? { id: { notIn: kept } } : {};
+
+    // The restore must reach another member's private expense too, so the author-only write guard is
+    // off here and the one write it is meant for, deleting this batch's expenses, names it itself.
+    const own = currentActorId() ? visibleExpenseWhere() : {};
+    const [expenses, incomes, exchanges, transferRows] = await runWithoutActor(() => this.prisma.$transaction([
       this.prisma.expense.updateMany({
-        where: { importBatchId: batchId, accountId },
+        where: { importBatchId: batchId, accountId, ...notKept, ...own },
         data: { isDeleted: true, externalRef: null },
       }),
       this.prisma.income.updateMany({
-        where: { importBatchId: batchId, accountId },
+        where: { importBatchId: batchId, accountId, ...notKept },
         data: { isDeleted: true, externalRef: null },
       }),
       this.prisma.currencyExchange.updateMany({
@@ -112,14 +132,31 @@ export class ImportBatchesService {
         data: { isDeleted: true, syncVersion: { increment: 1 } },
       }),
       this.prisma.expense.updateMany({
-        where: { id: { in: restore.expense }, importBatch: { status: 'committed' } },
+        where: {
+          id: { in: restore.expense },
+          // A converted entry of THIS batch stays deleted; a hand-entered one comes back.
+          OR: [{ importBatchId: null }, { importBatchId: { not: batchId }, importBatch: { status: 'committed' } }],
+        },
         data: { isDeleted: false, syncVersion: { increment: 1 } },
       }),
       this.prisma.income.updateMany({
-        where: { id: { in: restore.income }, importBatch: { status: 'committed' } },
+        where: {
+          id: { in: restore.income },
+          // A converted entry of THIS batch stays deleted; a hand-entered one comes back.
+          OR: [{ importBatchId: null }, { importBatchId: { not: batchId }, importBatch: { status: 'committed' } }],
+        },
         data: { isDeleted: false, syncVersion: { increment: 1 } },
       }),
-    ]);
+      // An entry whose own import was rolled back earlier stays deleted, but frees its bank line.
+      this.prisma.expense.updateMany({
+        where: { id: { in: restore.expense }, importBatch: { status: 'rolled_back' } },
+        data: { externalRef: null },
+      }),
+      this.prisma.income.updateMany({
+        where: { id: { in: restore.income }, importBatch: { status: 'rolled_back' } },
+        data: { externalRef: null },
+      }),
+    ]));
 
     await this.prisma.importBatch.update({
       where: { id: batchId },

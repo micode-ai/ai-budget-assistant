@@ -193,6 +193,12 @@ Registrar, editar e excluir transferências funciona offline: a alteração fica
 
 Em uma conta compartilhada, todos os membros veem as transferências que envolvem essa conta, não importa quem as registrou; o saldo da conta sempre as contou de qualquer forma. Qualquer membro que poderia ter feito a transferência — ou seja, que participa das duas contas e não é visualizador do lado que paga — também pode corrigi-la ou excluí-la.
 
+### Transformar um lançamento em transferência
+
+Dinheiro movido entre as suas próprias contas às vezes entra como despesa ou receita (importação do banco, voz, bot). Abra o lançamento, toque em **Foi uma transferência**, escolha a outra conta e confirme. Se lá já houver o lançamento oposto (mesmo valor, até 3 dias de diferença), dá para juntar os dois em uma única transferência. Se as moedas forem diferentes, confira o valor do outro lado. **Desfazer** na confirmação traz os lançamentos de volta.
+
+Recibo, itens, tags e documentos ficam no lançamento original e não aparecem na transferência. Dívidas e lançamentos divididos, de grupo, planejados, recorrentes ou criptografados não podem ser transformados. É preciso conexão e permissão de edição nas duas contas. Importar o mesmo extrato de novo não recria o lançamento.
+
 ## Moedas suportadas
 
 | Código | Moeda |
