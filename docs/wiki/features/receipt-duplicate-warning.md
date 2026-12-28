@@ -34,7 +34,9 @@ currency within ±1 day, as `detectDuplicateCharge`. Against a **bank-captured**
 (`payeesLooselyMatch`), else a SINGLE bank row on amount alone, flagged `amountOnly` (ABA-630).
 
 **A user-entered row (app form, voice, bot text) is matched loosely as well (ABA-743)** — `Netto` typed by hand against the
-receipt's `Netto nr 541` — but never on amount alone. The banner says "You already added this purchase
+receipt's `Netto nr 541`. On amount alone it is offered only to an itemised receipt, when the amount has
+cents and no other row fits (ABA-1074): a purchase noted under the marketplace never matches the seller
+printed on the receipt. The banner says "You already added this purchase
 by hand" and offers the same merge box, **unticked** by default: a manual row can be a genuine second
 purchase. Folding it keeps the receipt; notes gap-fill, tags union and the project carries over.
 
@@ -75,9 +77,10 @@ exact re-upload.
   `ocr` row with no live items — an itemised receipt is never folded, or its lines would be lost —
   in the same account, and only from an `ocr` create — the server re-checks both, so a client cannot
   use it to fold another receipt, an API, group or recurring row.
-- The amount-only fallback applies to bank rows and item-less scans ONLY, and the latter only when the
-  new receipt has items; a manual row is never paired with a receipt on
-  amount alone, and two manual rows never at all.
+- The amount-only fallback takes bank rows first, then item-less scans and hand-entered rows together,
+  and needs exactly one candidate. The last two require a new receipt with items, and a hand-entered row
+  also an amount that is not a whole number, because round sums repeat by chance. Two manual rows are
+  never paired.
 - The merge box starts ticked only for a bank copy matched on the payee; never for a manual row.
 
 ## Known gaps
@@ -96,4 +99,5 @@ exact re-upload.
 ABA-603 (the feature; bot scan flows unified into one `runScan` per bot) · [ABA-630](https://github.com/micode-ai/ai-budget-assistant/issues/660) (bank-copy
 matching and the merge checkbox) · [ABA-743](https://github.com/micode-ai/ai-budget-assistant/issues/781) (hand-entered rows:
 loose match and an unticked merge box) · [ABA-745](https://github.com/micode-ai/ai-budget-assistant/issues/783) (the bots ask
-to merge) · [ABA-1073](https://github.com/micode-ai/ai-budget-assistant/issues/1116) (scans without items).
+to merge) · [ABA-1073](https://github.com/micode-ai/ai-budget-assistant/issues/1116) (scans without items) · [ABA-1074](https://github.com/micode-ai/ai-budget-assistant/issues/1117)
+(hand-entered rows on amount alone).

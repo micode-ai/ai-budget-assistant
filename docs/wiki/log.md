@@ -641,6 +641,7 @@ Newest last within each section.
 - 2026-12-28 · [ABA-1071](https://github.com/micode-ai/ai-budget-assistant/issues/1114) — tag and project changes are queued; a pull must skip queued rows and rows changed while it was in flight, and a replay must read the tier before sending a name. Pages: features/offline-first-sync.md, features/tags.md
 - 2026-12-28 · [ABA-1072](https://github.com/micode-ai/ai-budget-assistant/issues/1115) — budget progress reads other stores through `getState()`, so its screens must subscribe to expenses and categories; a zustand `subscribe` runs only on its own store's changes · features/budgets.md
 - 2026-12-28 · [ABA-1073](https://github.com/micode-ai/ai-budget-assistant/issues/1116) — a saved scan with no line items is an order screenshot, not a receipt, and can be merged like a bank row · features/receipt-duplicate-warning.md
+- 2026-12-28 · [ABA-1074](https://github.com/micode-ai/ai-budget-assistant/issues/1117) — a hand-entered marketplace purchase never matches the seller on its receipt, so an amount with cents is enough to ask about a merge · features/receipt-duplicate-warning.md
 
 ## Queries
 

@@ -62,7 +62,7 @@ describe('pickLikelyDuplicate', () => {
     expect(m?.amountOnly).toBeUndefined();
   });
 
-  it('never pairs on amount alone with a manual row, or with two bank rows', () => {
+  it('never pairs a receipt without items with a manual row on amount alone, nor with two bank rows', () => {
     expect(pickLikelyDuplicate({ merchant: 'Lidl' }, [row({ source: 'manual' }) as any])).toBeNull();
     expect(
       pickLikelyDuplicate({ merchant: 'Lidl' }, [
@@ -70,6 +70,29 @@ describe('pickLikelyDuplicate', () => {
         row({ id: 'b', merchant: 'SHELL', source: 'notification' }) as any,
       ]),
     ).toBeNull();
+  });
+
+  describe('a hand-entered row from another shop (ABA-1074)', () => {
+    const receipt = { merchant: 'Seller', receiptItems: [{ description: 'Sink' }] };
+    const typed = (over = {}) => row({ merchant: 'Marketplace', source: 'manual', ...over }) as any;
+
+    it('is offered to an itemised receipt when the amount has cents', () => {
+      const m = pickLikelyDuplicate(receipt, [typed()]);
+      expect(m).toMatchObject({ expenseId: 'srv-1', source: 'manual', amountOnly: true });
+      expect(receiptMergeCandidate(m)).toMatchObject({ id: 'srv-1' });
+    });
+
+    it('is not offered for a round amount, or when two rows fit', () => {
+      expect(pickLikelyDuplicate(receipt, [typed({ amount: '50.00' })])).toBeNull();
+      expect(pickLikelyDuplicate(receipt, [typed({ id: 'a' }), typed({ id: 'b' })])).toBeNull();
+      expect(pickLikelyDuplicate(receipt, [typed({ id: 'a' }), row({ id: 'b', merchant: 'X', source: 'ocr', items: [] }) as any])).toBeNull();
+    });
+
+    it('gives way to a single bank row, and an API row is never offered', () => {
+      const bank = row({ id: 'b', merchant: 'ORLEN', source: 'import' }) as any;
+      expect(pickLikelyDuplicate(receipt, [typed(), bank])).toMatchObject({ expenseId: 'b' });
+      expect(pickLikelyDuplicate(receipt, [typed({ source: 'api' })])).toBeNull();
+    });
   });
 
   describe('a saved scan without line items (ABA-1073)', () => {

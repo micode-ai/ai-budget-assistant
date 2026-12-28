@@ -100,8 +100,9 @@ function toMatch(kind: ReceiptDuplicateMatch['kind'], row: CandidateRow, amountO
  * payee is matched loosely, and failing that a SINGLE bank row is accepted on
  * amount alone (`amountOnly`) — the same pairing `pickPushReceiptCounterpart`
  * uses after the save. It is a suggestion the user confirms, never a merge.
- * A user-entered row (app form, voice, bot text) is matched loosely too, but never on amount
- * alone (ABA-743).
+ * A user-entered row (app form, voice, bot text) is matched loosely too (ABA-743). On amount
+ * alone it is offered only to an itemised receipt and only for an amount with cents: a round
+ * sum repeats by chance, 123.45 within a day hardly does (ABA-1074).
  *
  * An itemised receipt is also paired with a saved scan that has no items: loose
  * payee, else a single such row on amount alone. A marketplace order is the
@@ -125,7 +126,11 @@ export function pickLikelyDuplicate(
   ];
   const loose = label ? loosePool.find((c) => payeesLooselyMatch(label, expensePayee(c))) : undefined;
   if (loose) return toMatch('likely', loose);
-  const byAmount = bank.length ? bank : bareScans;
+  const typed =
+    receipt.receiptItems?.length
+      ? candidates.filter((c) => isUserEnteredSource(c.source) && !Number.isInteger(Number(c.amount)))
+      : [];
+  const byAmount = bank.length ? bank : [...bareScans, ...typed];
   return byAmount.length === 1 ? toMatch('likely', byAmount[0], true) : null;
 }
 
