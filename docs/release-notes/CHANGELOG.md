@@ -8,6 +8,43 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.62.0 - 2026-12-28
+
+**Receipts**
+
+- **Save a receipt without a connection and read it later**: the photo waits in "Receipts waiting" and
+  is read when you tap it (ABA-1065).
+- **Fewer double entries**: a scanned receipt can be merged with a purchase you typed in or saved from an
+  order screenshot, even when the shop names differ. It works in the app, on the web and in the Telegram,
+  WhatsApp and Slack bots (ABA-1073, ABA-1074).
+
+**Budgets, transactions and projects**
+
+- **Change a budget limit for one period only**, for example for a holiday month; the usual limit stays
+  (ABA-1066).
+- **Sort transactions by amount** to see the biggest purchases first (ABA-1069).
+- **Repeating expenses can end** on a date or after a number of payments (ABA-1068).
+- **Add many past expenses to a project at once** (ABA-1067).
+
+**Accounts**
+
+- **"This was a transfer"**: turn a recorded expense or income into a transfer between your accounts, with
+  undo (ABA-1070).
+- **Hand a shared account over to another member**, who has to accept it (ABA-1060).
+- **Archive a sold car or a past pet**: reminders stop, the costs stay (ABA-1059).
+
+**Improvements and fixes**
+
+- Tag and project changes made offline are no longer lost (ABA-1071).
+- One odd purchase no longer changes the usual category of a shop (ABA-1058).
+- On the web, a budget page opened directly shows the real spending instead of zeros (ABA-1072).
+- A PDF receipt that the chat app labels as an image is read by the bots (ABA-1075).
+- End-to-end encrypted accounts: budgets, categories, tags, projects and wallets save again, and
+  encrypted text fields are no longer also sent in readable form (ABA-1063, ABA-1064).
+- Under the hood: one engine for vehicle and pet category rules, stricter checks of AI requests, a
+  simpler receipt reader, updated e-mail receipt libraries and a clearer weekly report for the team
+  (ABA-1057, ABA-1061, ABA-1062, ABA-1076, ABA-1077).
+
 ## 1.61.0 - 2026-12-27
 
 **A tidier phone screen**
