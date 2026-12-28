@@ -16,6 +16,7 @@ import { BudgetCard } from './BudgetCard';
 import { BudgetDialog } from './BudgetDialog';
 import { BudgetCreateDialog } from './BudgetCreateDialog';
 import { BudgetSuggestionsEntry } from '../BudgetSuggestions';
+import { BudgetProgressGate } from '../BudgetProgressGate';
 
 /**
  * Desktop Budgets screen (`docs/design/2026-09-05-budgets-web.md`). Follows
@@ -43,7 +44,7 @@ export function BudgetsDesktop() {
   const theme = useTheme();
   const styles = useStyles(createStyles);
 
-  const { visibleBudgets, getBudgetProgress, budgetsLoading, canEdit } = useBudgetsScreenData();
+  const { visibleBudgets, getBudgetProgress, budgetsLoading, canEdit, progressStatus, retryProgress } = useBudgetsScreenData();
   const { anchorDay } = useFinancialMonth();
 
   const [selectedBudgetId, setSelectedBudgetId] = useState<string | null>(null);
@@ -113,6 +114,8 @@ export function BudgetsDesktop() {
                 {canEdit && <BudgetSuggestionsEntry />}
               </View>
             </View>
+          ) : progressStatus !== 'ready' ? (
+            <BudgetProgressGate failed={progressStatus === 'failed'} onRetry={retryProgress} />
           ) : (
             <>
               <BudgetsSummaryStrip

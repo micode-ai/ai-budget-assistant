@@ -4,6 +4,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { hydrateTransactions } from '@/stores/hydrateTransactions';
 import { useBudgetStore } from '@/stores/budgetStore';
 import { useCategoryStore } from '@/stores/categoryStore';
+import { useBudgetProgressInputs } from '@/features/budgets/useBudgetProgress';
 import { useAuthStore } from '@/stores/authStore';
 import { useAccountStore } from '@/stores/accountStore';
 import { useWalletStore, walletLoadedFor } from '@/stores/walletStore';
@@ -37,6 +38,7 @@ export function useHomeScreenData() {
   // getMonthlyBudgetSummary() is called in render and reads its state.
   const user = useAuthStore((s) => s.user);
   const { getMonthlyBudgetSummary } = useBudgetStore();
+  useBudgetProgressInputs();
   const canEdit = useAccountStore((s) => s.canEdit());
   const { walletSummary, loadWallet } = useWalletStore(
     useShallow((s) => ({ walletSummary: s.walletSummary, loadWallet: s.loadWallet })),

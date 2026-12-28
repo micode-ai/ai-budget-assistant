@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 import type { Budget, DebtSummary, InstallmentPlan, SavingsGoal, UserSubscription, WishlistItem } from '@budget/shared-types';
 import { useAccountStore } from '@/stores/accountStore';
 import { useAuthStore } from '@/stores/authStore';
+import { useBudgetProgressInputs } from '@/features/budgets/useBudgetProgress';
 import { useBudgetStore } from '@/stores/budgetStore';
 import { useDebtStore } from '@/stores/debtStore';
 import { useExchangeRateStore, convertAmount } from '@/stores/exchangeRateStore';
@@ -170,8 +171,7 @@ export function usePlanScreenData(): PlanScreenData {
   const budgetsFailed = useBudgetStore((s) => s.errorAccountId === currentAccountId && currentAccountId !== null);
   const budgetsLoaded = useBudgetStore((s) => budgetsLoadedAccount(isWeb, accountId, s) === accountId && accountId !== '');
   const getBudgetProgress = useBudgetStore((s) => s.getBudgetProgress);
-  // Re-render when expenses change, as the budgets screen does.
-  useBudgetStore((s) => s.getBudgetVersion());
+  useBudgetProgressInputs();
 
   // Goals
   const goalList = useGoalStore((s) => s.goals);

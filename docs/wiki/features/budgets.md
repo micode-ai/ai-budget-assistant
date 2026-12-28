@@ -78,6 +78,14 @@ resolved value. See [budget-period-limit](budget-period-limit.md).
 
 ## Invariants
 
+**A component that renders `getBudgetProgress` calls `useBudgetProgressInputs()`** (or subscribes to
+expenses and categories itself). The selector reads both stores through `getState()`, so nothing else
+re-renders it. A version counter in `budgetStore` was meant to do this, but its subscription ran only
+on budget changes, so expenses that arrived later never reached the screen (ABA-1072).
+
+**A budget screen that can be opened directly draws no figure before `useBudgetProgressStatus()` is
+`ready`.** On web the expenses are not loaded yet after a refresh, and "0 spent" is not a fact.
+
 **Change a duplicated pair on both sides.** `financial-month.ts`, `budget-projection.ts` and
 `category-attribution.ts` each exist twice — canonical in `apps/api/src/common/utils/`, mirror in
 `packages/shared-utils` — because the API has no build step and must not import `@budget/shared-utils`
@@ -151,3 +159,4 @@ ABA-523 (projection) · ABA-529 (split-aware progress) · ABA-537 (store split) 
 hierarchy roll-up [ABA-696](https://github.com/micode-ai/ai-budget-assistant/issues/729) · optional name [ABA-732](https://github.com/micode-ai/ai-budget-assistant/issues/770).
 - [ABA-850](https://github.com/micode-ai/ai-budget-assistant/issues/888) — reduction-target shortcut in budget creation.
 - [ABA-941](https://github.com/micode-ai/ai-budget-assistant/issues/982) — budgets from spending history.
+- [ABA-1072](https://github.com/micode-ai/ai-budget-assistant/issues/1115) — progress re-renders when expenses arrive; directly opened budget pages wait for them.

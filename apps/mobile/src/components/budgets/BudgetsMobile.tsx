@@ -10,6 +10,7 @@ import type { Budget } from '@budget/shared-types';
 import { useBudgetsScreenData } from '@/features/budgets/useBudgetsScreenData';
 import { fontFamilies } from '@/theme/typography';
 import { BudgetSuggestionsEntry } from './BudgetSuggestions';
+import { BudgetProgressGate } from './BudgetProgressGate';
 
 export function BudgetsMobile() {
   const { t } = useTranslation();
@@ -25,7 +26,11 @@ export function BudgetsMobile() {
     getBudgetProgress,
     budgetsLoading,
     canEdit,
+    progressStatus,
+    retryProgress,
   } = useBudgetsScreenData();
+
+  const gated = progressStatus !== 'ready' && visibleBudgets.length > 0;
 
   const renderBudgetItem = ({ item }: { item: Budget }) => {
     const progress = getBudgetProgress(item.id);
@@ -133,14 +138,20 @@ export function BudgetsMobile() {
   return (
     <SafeAreaView style={styles.container} edges={[]}>
       <FlatList
-        data={visibleBudgets}
+        data={gated ? [] : visibleBudgets}
         renderItem={renderBudgetItem}
         keyExtractor={(item) => item.id}
         contentContainerStyle={[styles.listContent, { paddingBottom: 100 + insets.bottom }]}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }
-        ListEmptyComponent={ListEmptyComponent}
+        ListEmptyComponent={
+          gated ? (
+            <BudgetProgressGate failed={progressStatus === 'failed'} onRetry={retryProgress} />
+          ) : (
+            ListEmptyComponent
+          )
+        }
         ItemSeparatorComponent={() => <View style={styles.separator} />}
       />
 

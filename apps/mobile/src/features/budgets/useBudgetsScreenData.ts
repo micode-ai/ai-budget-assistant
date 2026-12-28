@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useBudgetStore } from '@/stores/budgetStore';
 import { useAccountStore } from '@/stores/accountStore';
+import { useBudgetProgressInputs, useBudgetProgressStatus } from './useBudgetProgress';
 
 /**
  * Owns the All budgets screen's store subscriptions, effects and handlers
@@ -16,8 +17,8 @@ export function useBudgetsScreenData() {
   const canEdit = useAccountStore((s) => s.canEdit());
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
 
-  // Subscribe to budgetVersion to trigger re-renders when expenses change
-  useBudgetStore((s) => s.getBudgetVersion());
+  useBudgetProgressInputs();
+  const { status: progressStatus, retry: retryProgress } = useBudgetProgressStatus();
 
   useEffect(() => {
     if (currentAccountId) loadBudgets();
@@ -40,6 +41,8 @@ export function useBudgetsScreenData() {
     visibleBudgets,
     getBudgetProgress,
     budgetsLoading,
+    progressStatus,
+    retryProgress,
     canEdit,
   };
 }

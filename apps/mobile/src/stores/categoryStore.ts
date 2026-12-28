@@ -840,23 +840,11 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
  * `categories` array. A language switch changes no row, so nothing would
  * recompute and the old language would linger until the data next changed.
  * Hand out a new array reference on `languageChanged` - same rows - so every
- * memo keyed on it recomputes, and bump the budget version.
+ * memo keyed on it recomputes, budget progress included (`useBudgetProgressInputs`).
  */
 export function refreshCategoryLabels(): void {
   const { categories } = useCategoryStore.getState();
   if (categories.length === 0) return;
   useCategoryStore.setState({ categories: [...categories] });
-  // Budget progress carries category labels too (budgetProgress.ts), and the
-  // budget screens re-render on `budgetVersion`. Required lazily: budgetStore
-  // sits on an import cycle with this module (via authStore), so a top-level
-  // import or a module-scope subscription there would run before this store
-  // exists.
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { useBudgetStore } = require('./budgetStore');
-    useBudgetStore.setState({ budgetVersion: (useBudgetStore.getState().budgetVersion || 0) + 1 });
-  } catch {
-    // Budgets not loadable here (tests that mock the store graph) - nothing to refresh.
-  }
 }
 i18next.on('languageChanged', refreshCategoryLabels);

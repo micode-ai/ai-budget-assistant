@@ -8,6 +8,8 @@ import { useBudgetStore } from '@/stores/budgetStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { BudgetEditForm } from '@/components/budget/BudgetEditForm';
 import { BudgetDetailView } from '@/components/budgets/BudgetDetailView';
+import { BudgetProgressGate } from '@/components/budgets/BudgetProgressGate';
+import { useBudgetProgressStatus } from '@/features/budgets/useBudgetProgress';
 import { fontFamilies } from '@/theme/typography';
 
 export default function BudgetDetailScreen() {
@@ -25,6 +27,7 @@ export default function BudgetDetailScreen() {
     (b) => b.id === id || b.serverId === id || b.clientId === id || b.localId === id,
   );
 
+  const { status: progressStatus, retry: retryProgress } = useBudgetProgressStatus();
   const [isEditing, setIsEditing] = useState(false);
   const [referenceDate, setReferenceDate] = useState<Date>(new Date());
   const [triedReload, setTriedReload] = useState(false);
@@ -61,6 +64,14 @@ export default function BudgetDetailScreen() {
             <Text style={styles.backButtonText}>{t('common.back')}</Text>
           </TouchableOpacity>
         </View>
+      </SafeAreaView>
+    );
+  }
+
+  if (progressStatus !== 'ready') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <BudgetProgressGate failed={progressStatus === 'failed'} onRetry={retryProgress} />
       </SafeAreaView>
     );
   }

@@ -639,6 +639,7 @@ Newest last within each section.
 - 2026-12-28 · [ABA-1069](https://github.com/micode-ai/ai-budget-assistant/issues/1112) — sort by amount on the phone and across days on desktop; the phone list is not paged and has no day headers · phone-transactions-screen, desktop-transactions-screen
 - 2026-12-28 · [ABA-1070](https://github.com/micode-ai/ai-budget-assistant/issues/1113) — a recorded expense or income can become a transfer; the soft-deleted original keeps `externalRef`, so no new column is needed; import dedup and batch rollback had to learn about it — `features/account-transfers.md`.
 - 2026-12-28 · [ABA-1071](https://github.com/micode-ai/ai-budget-assistant/issues/1114) — tag and project changes are queued; a pull must skip queued rows and rows changed while it was in flight, and a replay must read the tier before sending a name. Pages: features/offline-first-sync.md, features/tags.md
+- 2026-12-28 · [ABA-1072](https://github.com/micode-ai/ai-budget-assistant/issues/1115) — budget progress reads other stores through `getState()`, so its screens must subscribe to expenses and categories; a zustand `subscribe` runs only on its own store's changes · features/budgets.md
 
 ## Queries
 

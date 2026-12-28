@@ -12,6 +12,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { BudgetHistorySection } from '@/components/budget/BudgetHistorySection';
 import { PeriodLimitCard } from '@/components/budgets/PeriodLimitCard';
 import { useFinancialMonth } from '@/hooks/useFinancialMonth';
+import { useBudgetProgressInputs } from '@/features/budgets/useBudgetProgress';
 import { isCurrentBudgetPeriod, stepBudgetPeriod } from '@/features/budgets/periodNav';
 import type { Budget } from '@budget/shared-types';
 import { fontFamilies } from '@/theme/typography';
@@ -82,8 +83,7 @@ export function BudgetDetailView({
   const { deleteBudget, getBudgetProgress } = useBudgetStore();
   const canEdit = useAccountStore((s) => s.canEdit());
   const { anchorDay } = useFinancialMonth();
-  // Subscribe to budgetVersion to trigger re-renders when expenses change
-  useBudgetStore((s) => s.getBudgetVersion());
+  useBudgetProgressInputs();
   const progress = getBudgetProgress(budget.id, referenceDate);
 
   // --- Period navigation helpers ---
