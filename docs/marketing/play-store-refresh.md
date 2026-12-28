@@ -86,7 +86,7 @@ Things learned doing it, for the next refresh:
   presses Publish. DE_Listing covers Germany, Austria and Liechtenstein, not Switzerland: on 2026-12-29
   hl=de&gl=CH showed the English name, so a German reader there does not get the German text. Same for Luxembourg and Belgium.
   Those three belong to FR_Listing (Belgium, France, Luxembourg, Monaco, Switzerland), so German was added there
-  on 2026-12-29 with the same text, screenshots and video, and sent for review. Change German in all three places.
+  on 2026-12-29 with the same text, screenshots and video (live the same day in all three). Change German in all three places.
 - The review step asks for an *AI asset declaration*; answered "Don't label assets" (real app
   screenshots composed by scripts, no generated imagery).
 - **Custom store listings override the main listing by COUNTRY, whatever the device language.**
