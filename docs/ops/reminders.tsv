@@ -16,3 +16,4 @@
 2027-01-20	Google Play Product Requirements (deadline 2027-02-15): Play Console > Android vitals > Overview — check Memory P90 (RSS+swap, bitmap) and the latest bundle in App bundle explorer (DEX optimization must stay >= 25%). Baseline 1.56.1: DEX 14.2 MB, "High", obfuscation 92%; memory had no data. See docs/wiki/features/android-releases.md
 2027-02-01	German Google Play listing (ABA-1079): re-check the seven searches with hl=de&gl=DE and German store visitors. Baseline: absent for six, 16th for 'AI Budget', 1 visitor in 28 days. See docs/wiki/features/marketing-site.md
 2027-01-12	German review outreach (ABA-1079): check replies from finanzwissen.de, financer.de, finanz-junkie.de (sent 2026-12-29); at most one follow-up each. docs/marketing/outreach-2026-12-germany.md
+2027-01-05	android-hilfe.de app thread (ABA-1079): was it approved, are there questions? Unanswered questions for 14 days can get the thread removed. Link in docs/marketing/community/post-log.md

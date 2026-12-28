@@ -15,3 +15,4 @@ than 5 posts in a group is "too few to tell".
 | Posted | Platform | Where | Post | Lang | Verdict | Link | Removed | Score | Comments | Views | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-11-11 | Wykop | Mikroblog (#reklama #finanse #oszczedzanie #pieniadze #android) | Maker intro: receipt split, voice, mBank/PKO/Revolut import, feedback ask | pl | Go (Primary sitewide, norm Secondary) | https://wykop.pl/wpis/88230969/pol-roku-temu-zaczalem-robic-sam-aplikacje-do-budz |  |  |  |  | 2026-11-11 |
+| 2026-12-29 | Forum | android-hilfe.de, App-Vorstellungen | Maker intro: receipt items with prices, no bank connection, feedback ask on German receipts; submitted, awaiting moderator approval | de | Go | https://www.android-hilfe.de/forum/app-vorstellungen.1351/ai-budget-haushaltsbuch-das-kassenbons-artikel-fuer-artikel-liest-vom-entwickler.1336116.html |  |  |  |  | 2026-12-29 |
