@@ -9,7 +9,7 @@ import {
   markExpenseDeleteSynced,
   moveExpenseAccountInDb,
 } from '@/db/expenseRepository';
-import { addExpenseToProject, removeExpenseFromProject } from '@/db/projectRepository';
+import { linkExpenseToProject, removeExpenseFromProject } from '@/db/projectRepository';
 import * as tripExpenseShareRepository from '@/db/tripExpenseShareRepository';
 import { api } from '@/services/api';
 import { sendUpdate } from '@/services/encryptedWrite';
@@ -109,18 +109,7 @@ export function createExpenseCrudActions(set: ExpenseSet, get: ExpenseGet): Acti
 
       try {
         if (oldProjectId) await removeExpenseFromProject(oldProjectId, expenseId);
-        if (projectId) {
-          const now = new Date();
-          await addExpenseToProject({
-            id: generateUUID(),
-            projectId,
-            expenseId,
-            createdAt: now,
-            updatedAt: now,
-            isDeleted: false,
-            syncVersion: 0,
-          });
-        }
+        if (projectId) await linkExpenseToProject(projectId, expenseId, generateUUID);
       } catch (e) {
         console.error('Failed to update project association in SQLite:', e);
       }

@@ -9,6 +9,7 @@ import { BulkChildPickerSheet } from '@/components/children/BulkChildPickerSheet
 import { BulkVehiclePickerSheet } from '@/components/vehicles/BulkVehiclePickerSheet';
 import type { Pet, PetCostKind, Vehicle, VehicleCostKind } from '@budget/shared-types';
 import { BulkPetPickerSheet } from '@/components/pets/BulkPetPickerSheet';
+import { BulkProjectPickerSheet } from '@/components/projects/BulkProjectPickerSheet';
 import type { LedgerRow } from '@/features/expenses/desktopTable';
 import { ExpenseDialog } from './ExpenseDialog';
 import { CreateDialog } from './CreateDialog';
@@ -92,6 +93,11 @@ interface Props {
   vehicles: Vehicle[];
   selectedCount: number;
   onBulkAssignVehicle: (vehicleId: string, kind: VehicleCostKind) => void;
+  /** Bulk "Set project" — the same `BulkProjectPickerSheet` the phone does. */
+  showBulkProjectPicker: boolean;
+  onCloseBulkProjectPicker: () => void;
+  selectedIds: Set<string>;
+  onBulkSetProject: (projectId: string | null) => void;
   /** Bulk "Assign to pet" (ABA-831) — hosts the same `BulkPetPickerSheet` the phone does. */
   showBulkPetPicker: boolean;
   onCloseBulkPetPicker: () => void;
@@ -163,6 +169,10 @@ export function ExpensesDesktopDialogs({
   vehicles,
   selectedCount,
   onBulkAssignVehicle,
+  showBulkProjectPicker,
+  onCloseBulkProjectPicker,
+  selectedIds,
+  onBulkSetProject,
   showBulkPetPicker,
   onCloseBulkPetPicker,
   pets,
@@ -350,6 +360,33 @@ export function ExpensesDesktopDialogs({
                 onConfirm={onBulkAssignVehicle}
                 onClose={onCloseBulkVehiclePicker}
               />
+            </View>
+          </div>
+        </Modal>
+      )}
+
+      {showBulkProjectPicker && (
+        <Modal visible transparent animationType="fade" onRequestClose={onCloseBulkProjectPicker}>
+          <div
+            role="presentation"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) onCloseBulkProjectPicker();
+            }}
+            style={{
+              position: 'fixed',
+              top: 0,
+              right: 0,
+              bottom: 0,
+              left: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: theme.colors.overlay,
+              padding: 24,
+            }}
+          >
+            <View style={styles.pickerPanel}>
+              <BulkProjectPickerSheet selectedIds={selectedIds} onConfirm={onBulkSetProject} onClose={onCloseBulkProjectPicker} />
             </View>
           </div>
         </Modal>

@@ -126,6 +126,8 @@ Lacz wydatki z projektami w celu grupowego sledzenia:
 - Dotknij **+**, aby utworzyc nowy projekt
 - Przegladaj sumy wydatkow projektu w sekcji Projekty
 - Zmien lub usun projekt pozniej — otworz wydatek, dotknij **Edytuj**, a nastepnie wybierz inny projekt lub dotknij **Wyczysc**
+- Dodawaj wiele wcześniejszych wydatków naraz: zaznacz je na liście transakcji i wybierz **Ustaw projekt** albo otwórz projekt i dotknij **Dodaj wydatki**, aby wybrać spośród wydatków bez projektu
+- Przed zapisaniem widzisz, jaka kwota zostanie dodana i ile wydatków przejdzie z innego projektu. W tym samym oknie jest **Usuń z projektu**. Wymaga połączenia z internetem
 
 ### Sprzedawca
 

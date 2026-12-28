@@ -10,6 +10,8 @@ import { useExpenseStore } from '@/stores/expenseStore';
 import { loadAttributionModes } from '@/features/children/attributionModes';
 import { planBulkAssign } from '@/features/children/bulkAssign';
 import { chunkPetIds } from '@/features/pets/petDisplay';
+import { useAuthStore } from '@/stores/authStore';
+import { planProjectAssign } from '@/features/projects/bulkAssignProject';
 
 type BulkPatch = { categoryId?: string; tagIds?: string[]; isDeleted?: boolean };
 
@@ -25,6 +27,7 @@ export function useExpenseMultiSelect(
   const [showBulkChildPicker, setShowBulkChildPicker] = useState(false);
   const [showBulkVehiclePicker, setShowBulkVehiclePicker] = useState(false);
   const [showBulkPetPicker, setShowBulkPetPicker] = useState(false);
+  const [showBulkProjectPicker, setShowBulkProjectPicker] = useState(false);
   const [isBulkProcessing, setIsBulkProcessing] = useState(false);
 
   const enterMultiSelect = (firstId: string) => {
@@ -35,6 +38,7 @@ export function useExpenseMultiSelect(
     setShowBulkChildPicker(false);
     setShowBulkVehiclePicker(false);
     setShowBulkPetPicker(false);
+    setShowBulkProjectPicker(false);
   };
 
   const exitMultiSelect = () => {
@@ -45,6 +49,7 @@ export function useExpenseMultiSelect(
     setShowBulkChildPicker(false);
     setShowBulkVehiclePicker(false);
     setShowBulkPetPicker(false);
+    setShowBulkProjectPicker(false);
   };
 
   const toggleSelection = (id: string) => {
@@ -205,6 +210,25 @@ ${t('children.bulkAssignFailed', { count: failed })}` : summary);
     }
   };
 
+  /** The picker has already shown the count, the total and how many move. */
+  const handleBulkSetProject = async (projectId: string | null) => {
+    setShowBulkProjectPicker(false);
+    const { expenses: all, assignExpensesToProject } = useExpenseStore.getState();
+    const plan = planProjectAssign(all, selectedIds, projectId, useAuthStore.getState().user?.id);
+    if (plan.ids.length === 0) return;
+    setIsBulkProcessing(true);
+    try {
+      await assignExpensesToProject(plan.ids, projectId);
+      showAlert('', t(projectId ? 'projects.assigned' : 'projects.removed', { count: plan.ids.length }));
+      exitMultiSelect();
+    } catch (e) {
+      console.warn('[projects] bulk assign failed:', e instanceof Error ? e.message : String(e));
+      showAlert(t('common.error'), t('projects.assignFailed'));
+    } finally {
+      setIsBulkProcessing(false);
+    }
+  };
+
   const handleBulkDelete = () => {
     if (selectedIds.size === 0) return;
     showAlert(
@@ -243,6 +267,8 @@ ${t('children.bulkAssignFailed', { count: failed })}` : summary);
     setShowBulkVehiclePicker,
     showBulkPetPicker,
     setShowBulkPetPicker,
+    showBulkProjectPicker,
+    setShowBulkProjectPicker,
     isBulkProcessing,
     enterMultiSelect,
     exitMultiSelect,
@@ -254,6 +280,7 @@ ${t('children.bulkAssignFailed', { count: failed })}` : summary);
     handleBulkAssignChildren,
     handleBulkAssignVehicle,
     handleBulkAssignPet,
+    handleBulkSetProject,
     handleBulkDelete,
   };
 }

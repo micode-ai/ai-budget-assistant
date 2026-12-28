@@ -23,6 +23,9 @@ import type { Project } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { readableOn } from '@/theme/deriveAccent';
 import { categoryLabel } from '@/utils/entityLabel';
+import { Button } from '@/components/shared/Button';
+import { AddExpensesToProjectModal } from '@/components/projects/AddExpensesToProjectModal';
+import { countsInProjectTotal } from '@/features/projects/bulkAssignProject';
 import { fontFamilies } from '@/theme/typography';
 
 const PROJECT_COLORS = [
@@ -50,6 +53,7 @@ export default function ProjectDetailScreen() {
   const [selectedColor, setSelectedColor] = useState(PROJECT_COLORS[0]);
   const [budget, setBudget] = useState('');
   const [isSaving, setIsSaving] = useState(false);
+  const [addVisible, setAddVisible] = useState(false);
 
   const openEdit = (p: Project) => {
     setName(p.name);
@@ -93,7 +97,7 @@ export default function ProjectDetailScreen() {
   };
 
   const projectExpenses = useMemo(
-    () => expenses.filter((e) => e.projectId === id && !e.isDeleted && !e.isDebt),
+    () => expenses.filter((e) => e.projectId === id && countsInProjectTotal(e)),
     [expenses, id],
   );
 
@@ -164,6 +168,15 @@ export default function ProjectDetailScreen() {
           {/* Expenses list */}
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>{t('nav.expenses')}</Text>
+            {canEdit && (
+              <Button
+                label={t('projects.addExpenses')}
+                icon="add"
+                variant="secondary"
+                size="sm"
+                onPress={() => setAddVisible(true)}
+              />
+            )}
           </View>
           <View style={styles.card}>
             {projectExpenses.length === 0 ? (
@@ -202,6 +215,8 @@ export default function ProjectDetailScreen() {
           </View>
         </PaneChildWidth>
       </ScrollView>
+
+      {addVisible && <AddExpensesToProjectModal project={project} onClose={() => setAddVisible(false)} />}
 
       {/* Edit modal */}
       <Modal visible={editVisible} transparent animationType="slide" onRequestClose={closeEdit}>

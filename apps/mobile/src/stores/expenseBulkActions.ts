@@ -5,15 +5,17 @@ import type { Expense, SyncStatus, MergeExpensesFieldChoices } from '@budget/sha
 import { generateUUID } from '@budget/shared-utils';
 import { updateExpenseInDb, softDeleteExpenseInDb, bulkRenameMerchant, bulkMergeMerchants } from '@/db/expenseRepository';
 import { insertExpenseTag } from '@/db/tagRepository';
-import { addExpenseToProject } from '@/db/projectRepository';
+import { addExpenseToProject, setProjectForExpenses } from '@/db/projectRepository';
 import { api } from '@/services/api';
 import { useAccountStore } from './accountStore';
+import { chunkAssignIds } from '@/features/projects/bulkAssignProject';
 import type { ExpenseState, ExpenseSet, ExpenseGet } from './expenseStore.types';
 
 type Actions = Pick<
   ExpenseState,
   | 'markCleared'
   | 'bulkUpdateExpenses'
+  | 'assignExpensesToProject'
   | 'mergeExpenses'
   | 'renameMerchant'
   | 'mergeMerchants'
@@ -111,6 +113,31 @@ export function createExpenseBulkActions(set: ExpenseSet, get: ExpenseGet): Acti
         api.bulkUpdateExpenses({ ids, ...patch }).catch((e: unknown) =>
           console.warn('[expenseStore] bulkUpdate server error:', (e as { message?: string } | null)?.message || e)
         );
+      }
+    },
+
+    // Server first, unlike the other bulk edits: a queued retry of the row cannot
+    // say "no longer in a project", so a failed request must change nothing here.
+    assignExpensesToProject: async (ids, projectId) => {
+      for (const chunk of chunkAssignIds(ids)) {
+        const chosen = new Set(chunk);
+        const serverIds = get()
+          .expenses.filter((e) => chosen.has(e.id))
+          .map((e) => e.serverId ?? e.id);
+        if (serverIds.length === 0) continue;
+        await api.bulkUpdateExpenses({ ids: serverIds, projectId });
+
+        const now = new Date();
+        set((state) => ({
+          expenses: state.expenses.map((e) =>
+            chosen.has(e.id) ? { ...e, projectId: projectId ?? undefined, updatedAt: now } : e,
+          ),
+        }));
+        try {
+          await setProjectForExpenses(chunk, projectId, generateUUID);
+        } catch (e) {
+          console.warn('[expenseStore] project links not saved locally:', e);
+        }
       }
     },
 

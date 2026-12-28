@@ -29,6 +29,7 @@ export function ExpensesMobileBulkBar({ multiSelect: m, canEdit, hasVehicles, ha
     m.setShowBulkChildPicker(false);
     m.setShowBulkVehiclePicker(false);
     m.setShowBulkPetPicker(false);
+    m.setShowBulkProjectPicker(false);
   };
 
   const actions: { key: string; show: boolean; icon: any; color: string; label: string; onPress: () => void }[] = [
@@ -39,6 +40,10 @@ export function ExpensesMobileBulkBar({ multiSelect: m, canEdit, hasVehicles, ha
     {
       key: 'tag', show: true, icon: 'bookmark-outline', color: theme.colors.accent, label: t('expenses.bulkAddTag'),
       onPress: () => { closeAll(); m.setShowBulkTagPicker(true); },
+    },
+    {
+      key: 'project', show: canEdit, icon: 'folder-outline', color: theme.colors.primary, label: t('projects.bulkShort'),
+      onPress: () => { closeAll(); m.setShowBulkProjectPicker(true); },
     },
     {
       key: 'vehicle', show: canEdit && hasVehicles, icon: 'car-outline', color: theme.colors.primary, label: t('vehicles.bulkAssignShort'),

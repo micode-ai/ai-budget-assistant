@@ -548,6 +548,10 @@ export function ExpensesDesktop() {
         vehicles={vehicles}
         selectedCount={multiSelect.selectedIds.size}
         onBulkAssignVehicle={(vehicleId, kind) => void multiSelect.handleBulkAssignVehicle(vehicleId, kind)}
+        showBulkProjectPicker={multiSelect.showBulkProjectPicker}
+        onCloseBulkProjectPicker={() => multiSelect.setShowBulkProjectPicker(false)}
+        selectedIds={multiSelect.selectedIds}
+        onBulkSetProject={(projectId) => void multiSelect.handleBulkSetProject(projectId)}
         showBulkPetPicker={multiSelect.showBulkPetPicker}
         onCloseBulkPetPicker={() => multiSelect.setShowBulkPetPicker(false)}
         pets={pets}

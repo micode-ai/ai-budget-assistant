@@ -1,5 +1,5 @@
 import { visibleExpenseWhere } from '../../common/privacy/privacy-context';
-import { Injectable, Logger, Optional } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { CacheService } from '../../common/cache/cache.service';
 import { BulkUpdateExpensesDto } from './dto';
@@ -12,7 +12,7 @@ import { applyVehicleCategoryRules } from '../vehicles/vehicle-cost-rules.util';
 import { applyPetCategoryRules } from '../pets/pet-cost-rules.util';
 
 /**
- * Bulk expense mutations (multi-select category/tag/delete from the mobile
+ * Bulk expense mutations (multi-select category/tag/project/delete from the mobile
  * expenses tab). Extracted out of ExpensesService (see
  * docs/tech-debt/expenses-service-god-file.md) — bulkUpdate never needed any
  * of the create/update fire-and-forget hooks (anomaly, family-feed, etc.),
@@ -52,7 +52,7 @@ export class ExpenseBulkService {
   }
 
   async bulkUpdate(accountId: string, dto: BulkUpdateExpensesDto): Promise<{ updated: number }> {
-    const { ids, categoryId, tagIds, isDeleted } = dto;
+    const { ids, categoryId, tagIds, projectId, isDeleted } = dto;
 
     // IDs from the mobile client may be server PKs OR local clientIds (offline-first).
     // Resolve against both — mirrors findOne()'s `OR: [{ id }, { clientId: id }]`.
@@ -68,6 +68,22 @@ export class ExpenseBulkService {
     });
     const ownedIds = owned.map((e) => e.id);
     if (ownedIds.length === 0) return { updated: 0 };
+
+    // Resolved before any write, so an unknown project applies nothing at all.
+    // `undefined` = leave the links alone, `null` = remove from the project.
+    let targetProjectId: string | null | undefined;
+    if (!isDeleted && projectId !== undefined) {
+      if (projectId === null) {
+        targetProjectId = null;
+      } else {
+        const project = await this.prisma.project.findFirst({
+          where: { accountId, isDeleted: false, OR: [{ id: projectId }, { clientId: projectId }] },
+          select: { id: true },
+        });
+        if (!project) throw new NotFoundException('Project not found');
+        targetProjectId = project.id;
+      }
+    }
 
     const now = new Date();
     const updateData: Record<string, any> = { updatedAt: now };
@@ -93,6 +109,30 @@ export class ExpenseBulkService {
         where: { id: { in: ownedIds }, accountId },
         data: updateData,
       });
+
+      // An expense is in one project: the other links go, as in ExpensesService.update.
+      if (targetProjectId !== undefined) {
+        await tx.projectExpense.updateMany({
+          where: {
+            expenseId: { in: ownedIds },
+            isDeleted: false,
+            ...(targetProjectId ? { projectId: { not: targetProjectId } } : {}),
+          },
+          data: { isDeleted: true },
+        });
+        if (targetProjectId) {
+          const project = targetProjectId;
+          await tx.projectExpense.createMany({
+            data: ownedIds.map((expenseId) => ({ projectId: project, expenseId })),
+            skipDuplicates: true,
+          });
+          // skipDuplicates leaves a soft-deleted link of the same pair dead; revive it.
+          await tx.projectExpense.updateMany({
+            where: { projectId: project, expenseId: { in: ownedIds }, isDeleted: true },
+            data: { isDeleted: false },
+          });
+        }
+      }
 
       if (!isDeleted && tagIds !== undefined && tagIds.length > 0) {
         // tagIds may be server PKs or mobile clientIds — resolve both.

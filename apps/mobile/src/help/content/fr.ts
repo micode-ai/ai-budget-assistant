@@ -505,6 +505,8 @@ Associez des depenses a des projets pour un suivi groupe :
 - Appuyez sur **+** pour creer un nouveau projet
 - Consultez les totaux de depenses par projet dans la section Projets
 - Modifiez ou retirez le projet plus tard : ouvrez la depense, appuyez sur **Modifier**, puis choisissez un autre projet ou appuyez sur **Effacer**
+- Ajoutez plusieurs dépenses passées d’un coup : sélectionnez-les dans la liste des transactions et choisissez **Choisir un projet**, ou ouvrez le projet et touchez **Ajouter des dépenses** pour choisir parmi les dépenses sans projet
+- Avant l’enregistrement, vous voyez le montant ajouté et le nombre de dépenses déplacées depuis un autre projet. **Retirer du projet** se trouve au même endroit. Une connexion internet est nécessaire
 
 ### Commerçant
 

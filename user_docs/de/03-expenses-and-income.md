@@ -126,6 +126,8 @@ Verknupfe Ausgaben mit Projekten fur gruppierte Verfolgung:
 - Tippe auf **+**, um ein neues Projekt zu erstellen
 - Sieh die Gesamtausgaben pro Projekt im Projektebereich
 - Andere oder entferne das Projekt spater — offne die Ausgabe, tippe auf **Bearbeiten** und wahle ein anderes Projekt oder tippe auf **Loschen**
+- Viele frühere Ausgaben auf einmal zuordnen: markiere sie in der Transaktionsliste und wähle **Projekt festlegen**, oder öffne das Projekt und tippe auf **Ausgaben hinzufügen**, um aus Ausgaben ohne Projekt zu wählen
+- Vor dem Speichern siehst du, welcher Betrag hinzukommt und wie viele Ausgaben aus einem anderen Projekt verschoben werden. Dort gibt es auch **Aus Projekt entfernen**. Dafür ist eine Internetverbindung nötig
 
 ### Händler
 

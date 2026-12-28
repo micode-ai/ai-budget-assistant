@@ -63,6 +63,21 @@ export function DesktopBulkBar({
             <Ionicons name="bookmark-outline" size={16} color={theme.colors.accent} />
             <Text style={styles.bulkBarButtonText}>{t('expenses.bulkAddTag')}</Text>
           </Pressable>
+          <Pressable
+            style={styles.bulkBarButton}
+            onPress={() => {
+              multiSelect.setShowBulkCategoryPicker(false);
+              multiSelect.setShowBulkTagPicker(false);
+              multiSelect.setShowBulkChildPicker(false);
+              multiSelect.setShowBulkVehiclePicker(false);
+              multiSelect.setShowBulkPetPicker(false);
+              multiSelect.setShowBulkProjectPicker(true);
+            }}
+            accessibilityRole="button"
+          >
+            <Ionicons name="folder-outline" size={16} color={theme.colors.primary} />
+            <Text style={styles.bulkBarButtonText}>{t('projects.setProject')}</Text>
+          </Pressable>
           {hasVehicles && (
             <Pressable
               style={styles.bulkBarButton}

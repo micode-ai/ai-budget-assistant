@@ -126,6 +126,8 @@ Vincule despesas a projetos para acompanhá-las em conjunto:
 - Toque em **+** para criar um novo projeto
 - Veja os totais gastos por projeto na seção Projetos
 - Troque ou remova o projeto depois — abra a despesa, toque em **Editar** e escolha outro projeto ou toque em **Limpar**
+- Adicione várias despesas antigas de uma vez: selecione-as na lista de transações e escolha **Definir projeto**, ou abra o projeto e toque em **Adicionar despesas** para escolher entre as despesas sem projeto
+- Antes de salvar, você vê quanto está sendo adicionado e quantas despesas saem de outro projeto. No mesmo lugar está **Remover do projeto**. Requer conexão com a internet
 
 ### Estabelecimento
 

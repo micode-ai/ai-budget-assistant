@@ -505,6 +505,8 @@ Link expenses to projects for grouped tracking:
 - Tap **+** to create a new project
 - View project spending totals in the Projects section
 - Change or remove the project later — open the expense, tap **Edit**, then pick a different project or tap **Clear**
+- Add many past expenses at once: select them in the transaction list and choose **Set project**, or open the project and tap **Add expenses** to pick from expenses that are in no project
+- Before anything is saved you see how much is being added and how many rows move from another project. The same picker offers **Remove from project**. This needs an internet connection
 
 ### Merchant
 

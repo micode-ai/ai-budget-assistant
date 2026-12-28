@@ -640,6 +640,11 @@ export class BulkUpdateExpensesDto {
   @IsString({ each: true })
   tagIds?: string[];
 
+  /** Server PK or clientId of a project; `null` removes the rows from their project. */
+  @IsOptional()
+  @IsString()
+  projectId?: string | null;
+
   @IsOptional()
   @IsBoolean()
   isDeleted?: boolean;

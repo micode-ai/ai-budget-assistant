@@ -191,3 +191,74 @@ describe('ExpenseBulkService.markCleared (ABA-944)', () => {
     expect(updateMany).not.toHaveBeenCalled();
   });
 });
+
+describe('ExpenseBulkService.bulkUpdate project', () => {
+  function makeService(project: { id: string } | null) {
+    const tx = {
+      expense: { updateMany: jest.fn().mockResolvedValue({ count: 2 }) },
+      projectExpense: {
+        updateMany: jest.fn().mockResolvedValue({ count: 0 }),
+        createMany: jest.fn().mockResolvedValue({ count: 2 }),
+      },
+    };
+    const prisma: any = {
+      expense: { findMany: jest.fn().mockResolvedValue([{ id: 'e1' }, { id: 'e2' }]) },
+      project: { findFirst: jest.fn().mockResolvedValue(project) },
+      $transaction: jest.fn(async (cb: any) => cb(tx)),
+    };
+    const cacheService: any = {
+      incr: jest.fn().mockResolvedValue(1),
+      delByPrefix: jest.fn().mockResolvedValue(undefined),
+      del: jest.fn().mockResolvedValue(undefined),
+    };
+    return { service: new ExpenseBulkService(prisma, cacheService), prisma, tx };
+  }
+
+  it('moves the rows to a project resolved by clientId inside the account', async () => {
+    const { service, prisma, tx } = makeService({ id: 'p-server' });
+
+    await service.bulkUpdate('acc-1', { ids: ['c1', 'c2'], projectId: 'p-client' });
+
+    expect(prisma.project.findFirst.mock.calls[0][0].where).toEqual({
+      accountId: 'acc-1',
+      isDeleted: false,
+      OR: [{ id: 'p-client' }, { clientId: 'p-client' }],
+    });
+    expect(tx.projectExpense.updateMany.mock.calls[0][0].where).toEqual({
+      expenseId: { in: ['e1', 'e2'] },
+      isDeleted: false,
+      projectId: { not: 'p-server' },
+    });
+    expect(tx.projectExpense.createMany.mock.calls[0][0]).toEqual({
+      data: [
+        { projectId: 'p-server', expenseId: 'e1' },
+        { projectId: 'p-server', expenseId: 'e2' },
+      ],
+      skipDuplicates: true,
+    });
+    expect(tx.projectExpense.updateMany.mock.calls[1][0].data).toEqual({ isDeleted: false });
+  });
+
+  it('removes every link when projectId is null', async () => {
+    const { service, prisma, tx } = makeService(null);
+
+    await service.bulkUpdate('acc-1', { ids: ['c1', 'c2'], projectId: null });
+
+    expect(prisma.project.findFirst).not.toHaveBeenCalled();
+    expect(tx.projectExpense.updateMany).toHaveBeenCalledTimes(1);
+    expect(tx.projectExpense.updateMany.mock.calls[0][0].where).toEqual({
+      expenseId: { in: ['e1', 'e2'] },
+      isDeleted: false,
+    });
+    expect(tx.projectExpense.createMany).not.toHaveBeenCalled();
+  });
+
+  it('applies nothing for a project of another account', async () => {
+    const { service, prisma } = makeService(null);
+
+    await expect(
+      service.bulkUpdate('acc-1', { ids: ['c1'], categoryId: null, projectId: 'foreign' }),
+    ).rejects.toThrow('Project not found');
+    expect(prisma.$transaction).not.toHaveBeenCalled();
+  });
+});

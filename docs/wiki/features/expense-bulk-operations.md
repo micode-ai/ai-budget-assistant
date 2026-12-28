@@ -5,7 +5,7 @@
 
 ## What this is
 
-Changing many transactions at once: set a category, append tags, or delete. On the phone it is the
+Changing many transactions at once: set a category, append tags, set or remove the project, or delete. On the phone it is the
 Expenses tab's multi-select mode; the same endpoints feed the categorize-uncategorized review's
 Apply step.
 
@@ -13,7 +13,7 @@ Apply step.
 
 - `PATCH /expenses/bulk` → `ExpenseBulkService.bulkUpdate`
   (`apps/api/src/modules/expenses/expense-bulk.service.ts`), DTO `BulkUpdateExpensesDto`
-  (`ids` 1–500, optional `categoryId` / `tagIds` / `isDeleted`)
+  (`ids` 1–500, optional `categoryId` / `tagIds` / `projectId` / `isDeleted`)
 - `PATCH /incomes/bulk` → `IncomeBulkService.bulkUpdate`
   (`apps/api/src/modules/incomes/income-bulk.service.ts`), DTO `BulkUpdateIncomesDto` — category only
 - Mobile: `expenseStore.bulkUpdateExpenses(ids, patch, { awaitServer? })`,
@@ -31,6 +31,14 @@ not deleted; then one `updateMany`. The expense side runs it in a `$transaction`
 per-expense `expenseTag.upsert` loop — tags are **appended**, never replaced, and each tag's
 `usageCount` grows by the links the loop added — and then busts the chat cache. A bulk recategorization also teaches merchant → category rules, the same signal as a
 single edit (see [merchant-category-rules](merchant-category-rules.md)).
+
+**Project.** `projectId` is a project's server id or clientId in the account, or `null` to remove;
+other links of the rows are soft-deleted, so an expense stays in one project
+(`docs/contracts/bulk-assign-project.md`). Both bulk bars open `BulkProjectPickerSheet` (choose, then
+count, per-currency total and how many move), and the project screen's "Add expenses" opens
+`AddExpensesToProjectModal`, which offers only spend in no project. Both call
+`expenseStore.assignExpensesToProject`; the pure rules are in
+`apps/mobile/src/features/projects/bulkAssignProject.ts`.
 
 **Phone.** Long-press on an expense row opens `TransactionActionSheet` (Edit / Duplicate / Delete /
 **Select multiple**); multi-select shows checkboxes, a count + Cancel + Select All header, hides the
@@ -55,6 +63,17 @@ and for the tag ids written into the junction.
 statement patches up to 500 rows; writing `null` would blank the existing category of every
 selected row (ABA-566).
 
+**The project action writes the server first.** The offline retry of an expense is a create-upsert,
+which can add a project link but cannot say one was removed, so a failed request changes nothing
+on the device. Do not turn it into an optimistic write without a queue that can express removal.
+
+**An unknown project applies nothing (404)**, unlike an unknown category: skipping it silently would
+report "added" for rows that were not.
+
+**Only a user action revives a local project link** (`linkExpenseToProject`). The pair (project,
+expense) is unique and removal is soft. The pull uses the plain-insert `addExpenseToProject`, whose
+failure on a removed pair is what stops a stale response from bringing the link back.
+
 **The bulk tag append counts only the links it actually adds.** A live link is skipped, a
 soft-deleted one is re-activated, and `Tag.usageCount` grows by the number created or re-activated
 — the same rule as the single `TagsService.addToExpense`. Counting every pair would inflate the
@@ -62,6 +81,12 @@ count each time a selection that already carries the tag is tagged again (ABA-62
 
 ## Known gaps
 
+- The project screen's total adds amounts of different currencies together; the bulk confirm shows
+  them per currency.
+- A pull adds a project link only to a row that has none locally, so a move or removal made on
+  another device does not replace the phone's link.
+- The app has no inputs for project start and end dates; the date switch appears only for a project
+  that got them another way.
 - The income endpoint is category-only (no tags, no delete, no merchant learning — incomes have no
   merchant field).
 
@@ -70,4 +95,5 @@ count each time a selection that already carries the tag is tagged again (ABA-62
 ABA-173 (bulk ops) · ABA-166 (route ordering) · ABA-167 (clientId resolution, local tag links) ·
 ABA-168 (long-press opens the action sheet instead of jumping straight into multi-select) · ABA-368
 (moved to `ExpenseBulkService`) · ABA-566 (unresolvable category left out) · ABA-595
-(`IncomeBulkService` for the categorize review).
+(`IncomeBulkService` for the categorize review) · ABA-1067
+(set or remove a project).

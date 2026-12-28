@@ -77,6 +77,8 @@ export interface ExpenseState {
   /** Drops the local copy of an expense the SERVER already deleted; nothing is pushed. */
   dropServerDeletedExpense: (serverId: string) => Promise<void>;
   bulkUpdateExpenses: (ids: string[], patch: { categoryId?: string | null; tagIds?: string[]; isDeleted?: boolean }, options?: { awaitServer?: boolean }) => Promise<void>;
+  /** Puts the rows in a project, or out of any (`null`). Rejects when the server does. */
+  assignExpensesToProject: (ids: string[], projectId: string | null) => Promise<void>;
   mergeExpenses: (keepId: string, mergeId: string, fieldChoices?: MergeExpensesFieldChoices) => Promise<void>;
   moveExpense: (id: string, targetAccountId: string) => Promise<void>;
   stopRecurringExpense: (id: string) => Promise<void>;

@@ -126,6 +126,8 @@ Vincula gastos a proyectos para un seguimiento agrupado:
 - Toca **+** para crear un nuevo proyecto
 - Consulta los totales de gasto del proyecto en la seccion de Proyectos
 - Cambia o quita el proyecto mas tarde: abre el gasto, toca **Editar** y elige otro proyecto o toca **Borrar**
+- Añade muchos gastos anteriores a la vez: selecciónalos en la lista de transacciones y elige **Asignar proyecto**, o abre el proyecto y toca **Añadir gastos** para elegir entre los gastos sin proyecto
+- Antes de guardar ves cuánto se añade y cuántos gastos se mueven desde otro proyecto. Ahí mismo está **Quitar del proyecto**. Requiere conexión a internet
 
 ### Comercio
 

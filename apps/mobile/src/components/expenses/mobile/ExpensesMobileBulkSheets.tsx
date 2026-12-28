@@ -10,6 +10,7 @@ import { BulkTagPickerSheet } from '@/components/BulkTagPickerSheet';
 import { BulkChildPickerSheet } from '@/components/children/BulkChildPickerSheet';
 import { BulkVehiclePickerSheet } from '@/components/vehicles/BulkVehiclePickerSheet';
 import { BulkPetPickerSheet } from '@/components/pets/BulkPetPickerSheet';
+import { BulkProjectPickerSheet } from '@/components/projects/BulkProjectPickerSheet';
 import { categoryLabel } from '@/utils/entityLabel';
 import type { useExpensesScreenData } from '@/features/expenses/useExpensesScreenData';
 import type { useVehicles } from '@/features/vehicles/useVehicles';
@@ -27,7 +28,7 @@ interface Props {
   pets: ReturnType<typeof usePets>['pets'];
 }
 
-/** The five bottom-anchored bulk pickers (category, tag, child, vehicle, pet). */
+/** The bottom-anchored bulk pickers (category, tag, project, child, vehicle, pet). */
 export function ExpensesMobileBulkSheets({ multiSelect: m, categories, allTags, activeChildren, vehicles, pets }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -57,6 +58,7 @@ export function ExpensesMobileBulkSheets({ multiSelect: m, categories, allTags, 
   const closeChild = () => m.setShowBulkChildPicker(false);
   const closeVehicle = () => m.setShowBulkVehiclePicker(false);
   const closePet = () => m.setShowBulkPetPicker(false);
+  const closeProject = () => m.setShowBulkProjectPicker(false);
 
   return (
     <>
@@ -98,6 +100,19 @@ export function ExpensesMobileBulkSheets({ multiSelect: m, categories, allTags, 
         closeTag,
         <BulkTagPickerSheet tags={allTags} onConfirm={m.handleBulkAddTags} onClose={closeTag} />,
         false,
+      )}
+      {sheet(
+        m.showBulkProjectPicker,
+        closeProject,
+        // Mounted only while open, so it always starts at the first step.
+        m.showBulkProjectPicker ? (
+          <BulkProjectPickerSheet
+            selectedIds={m.selectedIds}
+            onConfirm={(projectId) => void m.handleBulkSetProject(projectId)}
+            onClose={closeProject}
+          />
+        ) : null,
+        true,
       )}
       {sheet(
         m.showBulkChildPicker,

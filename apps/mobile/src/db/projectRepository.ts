@@ -163,6 +163,46 @@ export async function addExpenseToProject(projectExpense: {
   );
 }
 
+/**
+ * The user's own "add to project". The pair is unique and removal is soft, so
+ * adding it again revives the old row. A pull must NOT use this: it may hold a
+ * link the user has just removed, and `addExpenseToProject` refusing it is right.
+ */
+export async function linkExpenseToProject(
+  projectId: string,
+  expenseId: string,
+  newId: () => string,
+): Promise<void> {
+  const now = new Date();
+  const existing = await executeSql(
+    'SELECT id FROM project_expenses WHERE project_id = ? AND expense_id = ?',
+    [projectId, expenseId],
+  );
+  if (existing.length === 0) {
+    await addExpenseToProject({ id: newId(), projectId, expenseId, createdAt: now, updatedAt: now });
+    return;
+  }
+  await executeSql(
+    'UPDATE project_expenses SET is_deleted = 0, updated_at = ? WHERE project_id = ? AND expense_id = ?',
+    [now.getTime(), projectId, expenseId],
+  );
+}
+
+/** Leaves each expense with exactly `projectId` (none when null). */
+export async function setProjectForExpenses(
+  expenseIds: string[],
+  projectId: string | null,
+  newId: () => string,
+): Promise<void> {
+  for (const expenseId of expenseIds) {
+    await executeSql(
+      'UPDATE project_expenses SET is_deleted = 1, updated_at = ? WHERE expense_id = ? AND is_deleted = 0',
+      [Date.now(), expenseId],
+    );
+    if (projectId) await linkExpenseToProject(projectId, expenseId, newId);
+  }
+}
+
 export async function getProjectIdForExpense(expenseId: string): Promise<string | null> {
   const rows = await executeSql<{ project_id: string }>(
     'SELECT project_id FROM project_expenses WHERE expense_id = ? AND is_deleted = 0 LIMIT 1',

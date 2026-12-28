@@ -505,6 +505,8 @@ Koppel uitgaven aan projecten om ze gegroepeerd bij te houden:
 - Tik op **+** om een nieuw project te maken
 - Bekijk projectuitgaventotalen in de sectie Projecten
 - Wijzig of verwijder het project later — open de uitgave, tik op **Bewerken** en kies een ander project of tik op **Wissen**
+- Voeg veel eerdere uitgaven in één keer toe: selecteer ze in de transactielijst en kies **Project instellen**, of open het project en tik op **Uitgaven toevoegen** om te kiezen uit uitgaven zonder project
+- Vóór het opslaan zie je welk bedrag erbij komt en hoeveel uitgaven uit een ander project verhuizen. Daar staat ook **Uit project halen**. Hiervoor is een internetverbinding nodig
 
 ### Verkoper
 
