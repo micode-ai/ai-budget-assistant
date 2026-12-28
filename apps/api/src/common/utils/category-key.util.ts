@@ -78,6 +78,8 @@ export async function createOrReuseKeyed(
     color?: string;
     parentId?: string | null;
     clientId?: string;
+    encryptedPayload?: string;
+    encryptionKeyVersion?: number;
   },
 ): Promise<Category> {
   const readLive = async () => {
@@ -101,6 +103,8 @@ export async function createOrReuseKeyed(
         type: data.type,
         parentId: data.parentId,
         clientId: data.clientId ?? undefined,
+        encryptedPayload: data.encryptedPayload,
+        encryptionKeyVersion: data.encryptionKeyVersion,
         systemKey: catalogKeyForName(data.name, data.type),
       },
     });

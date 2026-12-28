@@ -1,6 +1,7 @@
 import { IsString, IsOptional, IsUUID, IsNumber, MaxLength, Matches, IsDateString, IsBoolean } from 'class-validator';
+import { EncryptedFieldsDto } from '../../../common/dto/encrypted-fields.dto';
 
-export class CreateProjectDto {
+export class CreateProjectDto extends EncryptedFieldsDto {
   @IsUUID()
   localId: string;
 
@@ -40,7 +41,7 @@ export class CreateProjectDto {
   currencyCode?: string;
 }
 
-export class UpdateProjectDto {
+export class UpdateProjectDto extends EncryptedFieldsDto {
   @IsOptional()
   @IsString()
   @MaxLength(100)

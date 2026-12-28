@@ -1,6 +1,7 @@
 import { IsString, IsOptional, IsIn, Allow } from 'class-validator';
+import { EncryptedFieldsDto } from '../../../common/dto/encrypted-fields.dto';
 
-export class CreateCategoryDto {
+export class CreateCategoryDto extends EncryptedFieldsDto {
   @IsString()
   name: string;
 
@@ -35,7 +36,7 @@ export class CreateCategoryDto {
   nameCustomized?: boolean;
 }
 
-export class UpdateCategoryDto {
+export class UpdateCategoryDto extends EncryptedFieldsDto {
   @IsOptional()
   @IsString()
   name?: string;

@@ -8,6 +8,7 @@ import { CreateTagDto, UpdateTagDto } from './dto';
 import { EmbeddingService } from '../ai/services/embedding.service';
 import { touchExpenses } from '../expenses/expense-touch.util';
 import { touchIncomes } from '../incomes/income-touch.util';
+import { changedFields, cipherColumns } from '../../common/utils/encrypted-payload';
 
 @Injectable()
 export class TagsService {
@@ -78,6 +79,8 @@ export class TagsService {
         icon: dto.icon,
         clientId: dto.clientId,
         usageCount: 0,
+        encryptedPayload: dto.encryptedPayload,
+        encryptionKeyVersion: dto.encryptionKeyVersion,
       },
       // Never overwrite an existing clientId: a second device creating the same
       // name would otherwise orphan the first device's references.
@@ -102,6 +105,7 @@ export class TagsService {
         name: dto.name,
         color: dto.color,
         icon: dto.icon,
+        ...cipherColumns(existing, dto, changedFields(existing, dto, ['name'])),
       },
     });
     if (dto.name && dto.name !== existing.name) {

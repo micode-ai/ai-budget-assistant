@@ -1,6 +1,7 @@
 import { IsString, IsOptional, MaxLength, Matches } from 'class-validator';
+import { EncryptedFieldsDto } from '../../../common/dto/encrypted-fields.dto';
 
-export class CreateTagDto {
+export class CreateTagDto extends EncryptedFieldsDto {
   @IsString()
   @MaxLength(30)
   name: string;
@@ -22,7 +23,7 @@ export class CreateTagDto {
   clientId?: string;
 }
 
-export class UpdateTagDto {
+export class UpdateTagDto extends EncryptedFieldsDto {
   @IsOptional()
   @IsString()
   @MaxLength(30)

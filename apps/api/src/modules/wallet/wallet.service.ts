@@ -48,11 +48,17 @@ export class WalletService {
         initialAmount: dto.initialAmount,
         isDeleted: false,
         syncVersion: { increment: 1 },
+        // An explicit write of the only encrypted field: without a new ciphertext the old one goes.
+        // No comparison: an encrypted row stores 0, so a new 0 would look unchanged.
+        encryptedPayload: dto.encryptedPayload ?? null,
+        encryptionKeyVersion: dto.encryptedPayload ? (dto.encryptionKeyVersion ?? null) : null,
       },
       create: {
         accountId,
         userId,
         clientId: dto.localId ?? randomUUID(),
+        encryptedPayload: dto.encryptedPayload,
+        encryptionKeyVersion: dto.encryptionKeyVersion,
         currencyCode: dto.currencyCode,
         initialAmount: dto.initialAmount,
       },

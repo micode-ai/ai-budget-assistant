@@ -12,6 +12,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { Type, Transform } from 'class-transformer';
+import { EncryptedFieldsDto } from '../../../common/dto/encrypted-fields.dto';
 
 class BudgetCategoryAllocationDto {
   @IsString()
@@ -22,7 +23,7 @@ class BudgetCategoryAllocationDto {
   amount: number;
 }
 
-export class CreateBudgetDto {
+export class CreateBudgetDto extends EncryptedFieldsDto {
   @IsUUID()
   localId: string;
 
@@ -60,7 +61,7 @@ export class CreateBudgetDto {
   categories?: BudgetCategoryAllocationDto[];
 }
 
-export class UpdateBudgetDto {
+export class UpdateBudgetDto extends EncryptedFieldsDto {
   @IsOptional()
   @IsString()
   name?: string;

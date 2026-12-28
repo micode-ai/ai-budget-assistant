@@ -9,6 +9,10 @@ import { EmbeddingService } from '../ai/services/embedding.service';
 import { touchExpenses } from '../expenses/expense-touch.util';
 import { touchIncomes } from '../incomes/income-touch.util';
 import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
+import { changedFields, cipherColumns } from '../../common/utils/encrypted-payload';
+
+/** Mirrors `ENCRYPTION_FIELDS.project` in shared-utils (no runtime import from the API). */
+const PROJECT_ENCRYPTED = ['name', 'description', 'budget'] as const;
 
 @Injectable()
 export class ProjectsService {
@@ -119,6 +123,11 @@ export class ProjectsService {
       currencyCode: dto.currencyCode,
     };
 
+    // A resend of the same `localId` lands in the update branch, over a row that may hold ciphertext.
+    const existing = await this.prisma.project.findUnique({
+      where: { accountId_clientId: { accountId, clientId: dto.localId } },
+    });
+
     const project = await this.prisma.project.upsert({
       where: {
         accountId_clientId: {
@@ -129,8 +138,13 @@ export class ProjectsService {
       create: {
         ...data,
         clientId: dto.localId,
+        encryptedPayload: dto.encryptedPayload,
+        encryptionKeyVersion: dto.encryptionKeyVersion,
       },
-      update: data,
+      update: {
+        ...data,
+        ...cipherColumns(existing ?? {}, dto, changedFields(existing ?? {}, dto, PROJECT_ENCRYPTED)),
+      },
     });
     void this.embeddingService.embedAndStore('project', project.id, project.name);
     return project;
@@ -163,6 +177,8 @@ export class ProjectsService {
     if (dto.budget !== undefined) data.budget = dto.budget;
     if (dto.currencyCode !== undefined) data.currencyCode = dto.currencyCode;
     if (dto.isArchived !== undefined) data.isArchived = dto.isArchived;
+
+    Object.assign(data, cipherColumns(project, dto, changedFields(project, dto, PROJECT_ENCRYPTED)));
 
     const updated = await this.prisma.project.update({
       where: { id: project.id },

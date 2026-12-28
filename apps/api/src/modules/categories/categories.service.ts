@@ -7,6 +7,7 @@ import { EmbeddingService } from '../ai/services/embedding.service';
 import { CacheService } from '../../common/cache/cache.service';
 import { isDepositCategoryName } from '../../common/utils/deposit-category';
 import { createOrReuseKeyed, matchKeyedCategory } from '../../common/utils/category-key.util';
+import { changedFields, cipherColumns } from '../../common/utils/encrypted-payload';
 
 @Injectable()
 export class CategoriesService {
@@ -93,6 +94,7 @@ export class CategoriesService {
           color: dto.color,
           parentId,
           userId,
+          ...cipherColumns(existing, dto, []),
         },
       });
     } catch (e: any) {
@@ -168,6 +170,8 @@ export class CategoriesService {
         type,
         parentId,
         clientId: dto.clientId ?? undefined,
+        encryptedPayload: dto.encryptedPayload,
+        encryptionKeyVersion: dto.encryptionKeyVersion,
       });
       created = await this.unarchiveOnCreate(accountId, created);
       void this.embeddingService.embedAndStore('category', created.id, created.name);
@@ -253,6 +257,8 @@ export class CategoriesService {
       nameCustomized: _ignoredNameCustomized,
       // Archive state changes only through archive/restore (they cascade).
       isArchived: _ignoredIsArchived,
+      encryptedPayload: _payload,
+      encryptionKeyVersion: _keyVersion,
       ...rest
     } = dto ?? {};
     // A division picked here is the user's own answer (ABA-617): marked 'user'
@@ -293,7 +299,11 @@ export class CategoriesService {
 
     // Any rename of a keyed row is the user's own wording: stop the display
     // name following the UI language, whichever client sent the rename.
-    const data: Record<string, unknown> = { ...rest };
+    const data: Record<string, unknown> = {
+      ...rest,
+      // Never onto a system row (accountId null): every account reads it, and the key is one account's.
+      ...(category.accountId != null && cipherColumns(category, dto ?? {}, changedFields(category, rest, ['name']))),
+    };
     if (category.systemKey && rest.name !== undefined && rest.name !== category.name) {
       data.nameCustomized = true;
     }

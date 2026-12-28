@@ -4,6 +4,7 @@ import { PrismaService } from '../../database/prisma.service';
 import { GamificationService } from '../gamification/gamification.service';
 import { CacheService } from '../../common/cache/cache.service';
 import { computeBudgetPeriod } from './budget-period.util';
+import { changedFields, cipherColumns } from '../../common/utils/encrypted-payload';
 import { projectBudgetSpend } from '../../common/utils/budget-projection';
 import { financialMonth, shiftFinancialMonth } from '../../common/utils/financial-month';
 import { buildBudgetSuggestions, SUGGESTION_MONTHS, MIN_MONTHS_WITH_SPEND } from '../../common/utils/budget-suggestions';
@@ -133,6 +134,8 @@ export class BudgetsService {
             startDate: new Date(dto.startDate),
             endDate: dto.endDate ? new Date(dto.endDate) : null,
             alertThreshold: dto.alertThreshold || 80,
+            encryptedPayload: dto.encryptedPayload,
+            encryptionKeyVersion: dto.encryptionKeyVersion,
             ...(opts.createdByOAuthClientId && { createdByOAuthClientId: opts.createdByOAuthClientId }),
           },
         });
@@ -207,12 +210,19 @@ export class BudgetsService {
     const budget = await this.findOne(accountId, id);
 
     return this.prisma.$transaction(async (tx) => {
-      const { categories, categoryId: _ignoredLegacy, ...budgetFields } = dto;
+      const {
+        categories,
+        categoryId: _ignoredLegacy,
+        encryptedPayload: _payload,
+        encryptionKeyVersion: _keyVersion,
+        ...budgetFields
+      } = dto;
 
       await tx.budget.update({
         where: { id: budget.id },
         data: {
           ...budgetFields,
+          ...cipherColumns(budget, dto, changedFields(budget, dto, ['name', 'amount'])),
           // Both date fields arrive as ISO strings from the UpdateBudgetDto —
           // Prisma rejects a raw string for a DateTime column
           // (PrismaClientValidationError, Sentry 2026-09-16). endDate used to

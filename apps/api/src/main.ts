@@ -4,6 +4,7 @@ import { Logger, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { json, urlencoded } from 'express';
 import * as Sentry from '@sentry/node';
+import { VALIDATION_PIPE_OPTIONS } from './common/validation-pipe-options';
 import { AppModule } from './app.module';
 import { GLOBAL_PREFIX_EXCLUDED_ROUTES } from './global-prefix-exclusions';
 import { buildCorsDelegate } from './cors-options';
@@ -71,14 +72,7 @@ async function bootstrap() {
 
   // Global validation pipe
   app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      forbidNonWhitelisted: true,
-      transform: true,
-      transformOptions: {
-        enableImplicitConversion: true,
-      },
-    }),
+    new ValidationPipe(VALIDATION_PIPE_OPTIONS),
   );
 
   // Public API reference (Swagger UI + OpenAPI JSON at /public/docs/{en,pl,ru}). Swagger's routes

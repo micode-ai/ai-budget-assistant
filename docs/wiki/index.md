@@ -122,6 +122,7 @@ the section you came for — it states what must not break and why. A missing se
   line-item product search
 - [chat-undo-last-action](features/chat-undo-last-action.md) — revert the most recent confirmed
 - [private-expense](features/private-expense.md) — hide an expense's details in a shared account; central server redaction
+- [e2ee-write-contract](features/e2ee-write-contract.md) — how write routes accept an encrypted client's ciphertext and keep it from going stale
 - [recently-deleted](features/recently-deleted.md) — list and restore soft-deleted transactions for 30 days
   chat or bot write
 - [worth-it-rating](features/worth-it-rating.md) — one-tap "worth it?" rating on a purchase and

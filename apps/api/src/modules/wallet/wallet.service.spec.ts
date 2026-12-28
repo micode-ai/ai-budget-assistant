@@ -358,7 +358,13 @@ describe('WalletService.setBalance', () => {
 
     expect(upsert).toHaveBeenCalledWith({
       where: { accountId_currencyCode: { accountId: 'a1', currencyCode: 'PLN' } },
-      update: { initialAmount: 250, isDeleted: false, syncVersion: { increment: 1 } },
+      update: {
+        initialAmount: 250,
+        isDeleted: false,
+        syncVersion: { increment: 1 },
+        encryptedPayload: null,
+        encryptionKeyVersion: null,
+      },
       create: {
         accountId: 'a1',
         userId: 'u1',

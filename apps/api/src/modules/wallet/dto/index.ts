@@ -1,4 +1,5 @@
 import { IsString, IsNumber, IsOptional, IsUUID, Min } from 'class-validator';
+import { EncryptedFieldsDto } from '../../../common/dto/encrypted-fields.dto';
 
 export class CreateWalletAdjustmentDto {
   @IsString()
@@ -10,7 +11,7 @@ export class CreateWalletAdjustmentDto {
   actualBalance: number;
 }
 
-export class SetWalletBalanceDto {
+export class SetWalletBalanceDto extends EncryptedFieldsDto {
   @IsOptional()
   @IsUUID()
   localId?: string;
