@@ -42,6 +42,8 @@ Use the floating **+** button (bottom-right) to add a new transaction.
 
 On a phone, the **Filters** button to the left of the periods opens everything else you can filter by: category, merchant, payment method, **Unchecked only** and **Recurring only**. What is applied shows as chips above the list; tap a chip to remove it.
 
+**Find the biggest purchases.** On a phone, open **Filters → Sorting** and pick **Largest first** or **Smallest first**; on a computer, click the **Amount** column heading. The whole period you are looking at is reordered, and each row keeps its date. Amounts in different currencies are compared by their value in your main currency.
+
 ### Saved views
 
 When you have filters or a search active, tap **+ Save view**, name it and it appears as a chip above the list. Tap a chip to reapply it; long-press to rename or delete. Periods are saved relative ("this month"). The free plan keeps 5 views, Pro keeps unlimited. Views are stored on this device.

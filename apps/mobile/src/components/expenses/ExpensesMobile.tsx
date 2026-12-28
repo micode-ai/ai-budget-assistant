@@ -118,6 +118,8 @@ export function ExpensesMobile() {
         filteredTotal={s.filteredTotal}
         baseCurrency={s.baseCurrency}
         merchantHintSuppressed={s.merchantHintSuppressed}
+        sort={s.sort}
+        onSort={s.setSort}
       />
 
       {s.savedViewsHintNode && <View style={styles.savedViewsHint}>{s.savedViewsHintNode}</View>}
@@ -127,7 +129,9 @@ export function ExpensesMobile() {
         <ExpensesMobileMap points={s.mapPoints} missingCount={s.missingCount} />
       ) : activeTab === 'expenses' ? (
         <FlatList
-          data={s.expenses}
+          // A new order starts at its top, not at the old scroll offset.
+          key={`expenses:${s.sort}`}
+          data={s.listedExpenses}
           renderItem={renderExpenseItem}
           keyExtractor={(item) => item.id}
           keyboardShouldPersistTaps="handled"
@@ -144,7 +148,8 @@ export function ExpensesMobile() {
         />
       ) : (
         <FlatList
-          data={s.incomes}
+          key={`income:${s.sort}`}
+          data={s.listedIncomes}
           renderItem={renderIncomeItem}
           keyExtractor={(item) => item.id}
           keyboardShouldPersistTaps="handled"

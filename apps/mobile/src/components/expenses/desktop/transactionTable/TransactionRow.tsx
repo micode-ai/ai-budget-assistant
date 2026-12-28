@@ -16,6 +16,8 @@ import { rowDescription, rowCategoryId, rowAttribution, stopEventPropagation } f
 
 interface Props {
   row: LedgerRow;
+  /** Set when the table has no day headers (sorted by amount). */
+  dateLabel?: string;
   categoryById: Map<string, { name: string; color?: string }>;
   canEdit: boolean;
   hovered: boolean;
@@ -37,6 +39,7 @@ interface Props {
 /** One ledger row: checkbox, description, category + badges, attribution, amount, "⋯". */
 export function TransactionRow({
   row,
+  dateLabel,
   categoryById,
   canEdit,
   hovered,
@@ -130,9 +133,10 @@ export function TransactionRow({
           )}
         </View>
       )}
-      {/* Deliberately empty: the day-group header already carries this row's
-          date (same column); this cell is indentation under it. */}
-      <View style={styles.cellDate} />
+      {/* Empty under a day header, which already carries the date (same column). */}
+      <View style={styles.cellDate}>
+        {dateLabel ? <Text style={styles.cellTextMuted}>{dateLabel}</Text> : null}
+      </View>
       <View style={styles.cellDescription}>
         <View style={styles.descriptionLine}>
           <Text style={[styles.descriptionText, styles.descriptionTextShrink]} numberOfLines={1}>

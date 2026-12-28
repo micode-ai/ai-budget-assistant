@@ -6,7 +6,10 @@ import { getIntlLocale } from '@/i18n';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { useTheme, useStyles } from '@/theme';
 import { useCategoryStore } from '@/stores/categoryStore';
-import { groupByDay, rowId, type LedgerRow } from '@/features/expenses/desktopTable';
+import { rowId, type LedgerRow } from '@/features/expenses/desktopTable';
+import { ledgerGroups } from '@/features/expenses/amountSort';
+import { useAuthStore } from '@/stores/authStore';
+import { useExchangeRateStore } from '@/stores/exchangeRateStore';
 import { resolveNextFocusedRow } from '@/features/expenses/rowKeyboardNav';
 import { useDesktopShortcut } from '@/hooks/useDesktopShortcuts';
 import { categoryLabel } from '@/utils/entityLabel';
@@ -14,7 +17,7 @@ import { TransactionRow } from './transactionTable/TransactionRow';
 import { TransactionTableHeader } from './transactionTable/TransactionTableHeader';
 import { useTransactionSelection } from './transactionTable/useTransactionSelection';
 import { createStyles } from './transactionTable/tableStyles';
-import { dominantCurrency, formatDayHeading, signedAmount } from './transactionTable/rowHelpers';
+import { dominantCurrency, formatDayHeading, formatRowDate } from './transactionTable/rowHelpers';
 import type { SortKey, SortDir } from './transactionTable/tableTypes';
 
 interface Props {
@@ -70,8 +73,8 @@ interface Props {
 /**
  * Day-grouped ledger: expense + income rows sharing one table (design
  * decision 8), grouped by calendar day with an expenses-only subtotal per
- * day. Sortable by date (which day leads) and by amount (order within a
- * day) — the two dimensions that make sense without breaking the grouping;
+ * day. Sortable by date (which day leads) and by amount (one flat list over
+ * the whole period, each row carrying its date);
  * Description/Category/Added-by stay plain, non-interactive headers.
  * Header, row, selection and column styles live in `./transactionTable/`.
  */
@@ -114,17 +117,12 @@ export function TransactionTable({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the label follows the UI language
   }, [categories, i18n.language]);
 
-  const dayGroups = useMemo(() => {
-    const groups = groupByDay(rows);
-    const dateOrdered = sortKey === 'date' && sortDir === 'asc' ? [...groups].reverse() : groups;
-    if (sortKey !== 'amount') return dateOrdered;
-    return dateOrdered.map((g) => ({
-      ...g,
-      rows: [...g.rows].sort((a, b) =>
-        sortDir === 'asc' ? signedAmount(a) - signedAmount(b) : signedAmount(b) - signedAmount(a)
-      ),
-    }));
-  }, [rows, sortKey, sortDir]);
+  const rates = useExchangeRateStore((s) => s.rates);
+  const userId = useAuthStore((s) => s.user?.id);
+  const { flat, groups: dayGroups } = useMemo(
+    () => ledgerGroups(rows, sortKey, sortDir, baseCurrency, rates, userId),
+    [rows, sortKey, sortDir, baseCurrency, rates, userId],
+  );
 
   const { hasSelection, headerState, handleHeaderToggle, handleCheckboxPress } = useTransactionSelection({
     dayGroups,
@@ -240,12 +238,14 @@ export function TransactionTable({
             const currency = dominantCurrency(group, baseCurrency);
             return (
               <View key={group.day}>
-                <View style={styles.dayHeader}>
-                  <Text style={styles.dayLabel}>{formatDayHeading(group.day, locale)}</Text>
-                  <Text style={[styles.daySubtotal, { fontVariant: ['tabular-nums'] }]}>
-                    {group.expenseSubtotal > 0 ? `-${formatCurrency(group.expenseSubtotal, currency)}` : '—'}
-                  </Text>
-                </View>
+                {!flat && (
+                  <View style={styles.dayHeader}>
+                    <Text style={styles.dayLabel}>{formatDayHeading(group.day, locale)}</Text>
+                    <Text style={[styles.daySubtotal, { fontVariant: ['tabular-nums'] }]}>
+                      {group.expenseSubtotal > 0 ? `-${formatCurrency(group.expenseSubtotal, currency)}` : '—'}
+                    </Text>
+                  </View>
+                )}
                 {group.rows.map((row) => {
                   const id = rowId(row);
                   const hovered = hoveredId === id;
@@ -253,6 +253,7 @@ export function TransactionTable({
                     <TransactionRow
                       key={id}
                       row={row}
+                      dateLabel={flat ? formatRowDate(row, locale) : undefined}
                       categoryById={categoryById}
                       canEdit={canEdit}
                       hovered={hovered}

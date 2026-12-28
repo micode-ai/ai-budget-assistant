@@ -8,10 +8,11 @@ import { Button } from '@/components/shared/Button';
 import { UNCATEGORIZED_CATEGORY_FILTER } from '@/stores/expenseStore';
 import { categoryLabel } from '@/utils/entityLabel';
 import type { usePaymentFilter } from '@/features/expenses/usePaymentFilter';
+import { SORT_LABEL_KEYS, TRANSACTION_SORTS, type TransactionSort } from '@/features/expenses/amountSort';
 import type { Category } from './ExpenseFilterBar';
 
 type IconName = keyof typeof Ionicons.glyphMap;
-type Section = 'category' | 'merchant' | 'payment';
+type Section = 'sort' | 'category' | 'merchant' | 'payment';
 
 interface Props {
   visible: boolean;
@@ -30,6 +31,8 @@ interface Props {
   onToggle: (update: { uncheckedOnly?: boolean; recurringOnly?: boolean }) => void;
   activeCount: number;
   onClearAll: () => void;
+  sort: TransactionSort;
+  onSort: (sort: TransactionSort) => void;
 }
 
 /**
@@ -113,6 +116,18 @@ export function ExpenseFilterSheet(p: Props) {
       </View>
 
       <ScrollView style={{ maxHeight: height * 0.6, flexGrow: 0 }} keyboardShouldPersistTaps="handled">
+        {section('sort', 'swap-vertical-outline', t('expenses.sort'), t(SORT_LABEL_KEYS[p.sort]), p.sort !== 'newest')}
+        {open === 'sort' && (
+          <View style={styles.options}>
+            {TRANSACTION_SORTS.map((value) =>
+              option(value, t(SORT_LABEL_KEYS[value]), p.sort === value, () => {
+                p.onSort(value);
+                setOpen(null);
+              }),
+            )}
+          </View>
+        )}
+
         {section('category', 'pricetag-outline', t('expenseDetail.category'), p.categoryText, p.categoryId !== null)}
         {open === 'category' && (
           <View style={styles.options}>

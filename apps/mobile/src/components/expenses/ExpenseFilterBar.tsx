@@ -20,6 +20,7 @@ import { useClearedControls } from '@/features/expenses/useClearedControls';
 import { CLEARED_EXPENSE_FILTERS } from '@/features/expenses/clearFilters';
 import { usePaymentFilter } from '@/features/expenses/usePaymentFilter';
 import { ExpenseFilterSheet } from './ExpenseFilterSheet';
+import { SORT_LABEL_KEYS, type TransactionSort } from '@/features/expenses/amountSort';
 import { MerchantVariantHint } from '@/components/merchants/MerchantVariantHint';
 import { replaceMergedMerchants } from '@/features/contextHints/merchantHints';
 
@@ -59,6 +60,8 @@ interface Props {
   baseCurrency: string;
   /** A slot ranked above H6 draws its hint (one hint per screen, `pickScreenSlot`). */
   merchantHintSuppressed?: boolean;
+  sort: TransactionSort;
+  onSort: (sort: TransactionSort) => void;
 }
 
 export function ExpenseFilterBar({
@@ -72,6 +75,8 @@ export function ExpenseFilterBar({
   filteredTotal,
   baseCurrency,
   merchantHintSuppressed = false,
+  sort,
+  onSort,
 }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -146,6 +151,12 @@ export function ExpenseFilterBar({
       clear: fixedRange.clear,
     });
   }
+
+  // The sort gets a chip too, but it narrows nothing: not counted on the button, not "cleared".
+  const chips =
+    sort === 'newest'
+      ? active
+      : [...active, { key: 'sort', label: t(SORT_LABEL_KEYS[sort]), clear: () => onSort('newest') }];
 
   const clearAll = () => {
     if (isExpense) {
@@ -240,14 +251,14 @@ export function ExpenseFilterBar({
       </View>
 
       {/* What is applied now, each with its own way out */}
-      {(active.length > 0 || (isExpense && payment.untagged > 0)) && (
+      {(chips.length > 0 || (isExpense && payment.untagged > 0)) && (
         <View style={styles.activeRow}>
-          {active.map((f) => (
+          {chips.map((f) => (
             <TouchableOpacity
               key={f.key}
               onPress={f.clear}
               accessibilityRole="button"
-              accessibilityLabel={`${t('expenses.clearFilters')}: ${f.label}`}
+              accessibilityLabel={`${t(f.key === 'sort' ? 'expenses.sortReset' : 'expenses.clearFilters')}: ${f.label}`}
               style={[
                 styles.activeChip,
                 { backgroundColor: theme.colors.primaryLight, borderColor: theme.colors.primary },
@@ -339,6 +350,8 @@ export function ExpenseFilterBar({
         onToggle={setExpenseFilters}
         activeCount={activeCount}
         onClearAll={clearAll}
+        sort={sort}
+        onSort={onSort}
       />
     </>
   );

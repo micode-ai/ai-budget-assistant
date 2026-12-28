@@ -636,6 +636,7 @@ Newest last within each section.
 - 2026-12-28 · [ABA-1066](https://github.com/micode-ai/ai-budget-assistant/issues/1109) — a budget limit can be changed for one period only; every spend-vs-limit reader uses the resolved value, not `Budget.amount` — `features/budget-period-limit.md`, `budgets.md`.
 - 2026-12-28 · [ABA-1067](https://github.com/micode-ai/ai-budget-assistant/issues/1110) — bulk set/remove project; server-first because a create-upsert retry cannot express removal; a user action must revive the soft-deleted local link, a pull must not. Page: expense-bulk-operations.
 - 2026-12-28 · [ABA-1068](https://github.com/micode-ai/ai-budget-assistant/issues/1111) — a recurring series can end; every reader that steps it must apply `recurringEndsOn`. Page: features/recurring-expenses.
+- 2026-12-28 · [ABA-1069](https://github.com/micode-ai/ai-budget-assistant/issues/1112) — sort by amount on the phone and across days on desktop; the phone list is not paged and has no day headers · phone-transactions-screen, desktop-transactions-screen
 
 ## Queries
 

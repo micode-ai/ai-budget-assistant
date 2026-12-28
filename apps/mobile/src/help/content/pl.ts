@@ -421,6 +421,8 @@ Uzyj plywajacego przycisku **+** (prawy dolny rog), aby dodac nowa transakcje.
 
 W telefonie przycisk **Filtry** po lewej stronie okresów otwiera pozostałe filtry: kategorię, sprzedawcę, metodę płatności, **Tylko niesprawdzone** i **Tylko cykliczne**. Aktywne filtry widać jako chipy nad listą; dotknij chipa, aby go usunąć.
 
+**Znajdź największe zakupy.** Na telefonie otwórz **Filtry → Sortowanie** i wybierz **Od największych** lub **Od najmniejszych**; na komputerze kliknij nagłówek kolumny **Kwota**. Przestawiany jest cały oglądany okres, a każdy wiersz zachowuje swoją datę. Kwoty w różnych walutach są porównywane według wartości w Twojej głównej walucie.
+
 ### Zapisane widoki
 
 Gdy aktywne są filtry lub wyszukiwanie, dotknij **+ Zapisz widok**, nadaj nazwę, a pojawi się jako chip nad listą. Dotknij chipa, by zastosować widok; przytrzymaj, by zmienić nazwę lub usunąć. Okresy są zapisywane względnie („ten miesiąc”). Plan darmowy zapisuje 5 widoków, Pro bez limitu. Widoki są przechowywane na tym urządzeniu.

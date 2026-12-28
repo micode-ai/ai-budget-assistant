@@ -421,6 +421,8 @@ Usa el boton flotante **+** (esquina inferior derecha) para agregar una nueva tr
 
 En el móvil, el botón **Filtros**, a la izquierda de los periodos, abre los demás filtros: categoría, comercio, método de pago, **Solo sin verificar** y **Solo recurrentes**. Los filtros activos aparecen como chips sobre la lista; toca un chip para quitarlo.
 
+**Encontrar las compras más grandes.** En el teléfono, abre **Filtros → Orden** y elige **Mayores primero** o **Menores primero**; en el ordenador, haz clic en el encabezado de la columna **Importe**. Se reordena todo el periodo que estás viendo y cada fila conserva su fecha. Los importes en distintas monedas se comparan por su valor en tu moneda principal.
+
 ### Vistas guardadas
 
 Con filtros o búsqueda activos, toca **+ Guardar vista**, ponle nombre y aparecerá como chip sobre la lista. Toca el chip para reaplicarla; mantén pulsado para renombrar o eliminar. Los periodos se guardan de forma relativa («este mes»). El plan gratuito guarda 5 vistas, Pro sin límite. Las vistas se guardan en este dispositivo.

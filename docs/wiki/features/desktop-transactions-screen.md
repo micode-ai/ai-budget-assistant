@@ -66,8 +66,13 @@ was caught.
 **never `selectAll`**, which reads the hook's own store-derived list, a superset of whatever the
 facet rail currently leaves visible, and would hand hidden rows to a bulk delete.
 
-**The id list for shift-click is the table's own rendered order** (day-grouped, then sorted), never
-the unfiltered store order.
+**The id list for shift-click is the table's own rendered order** (the groups `ledgerGroups` returns),
+never the unfiltered store order.
+
+**Sorting by amount drops the day groups (ABA-1069).** One flat list, date on each row: inside a day the
+sort could not say what was biggest in the period. Order is by size in the base currency (no rate = the raw
+number), and another member's private expense is last, so its place does not reveal the masked amount.
+The phone uses the same comparator (`features/expenses/amountSort.ts`).
 
 **Narrowing a facet under an active selection TRIMS it** to what is still visible. Leaving it
 untouched would let a bulk action act on a row the user can no longer see; clearing it outright
@@ -102,4 +107,5 @@ desktop read the same store getters.
 
 ABA-499 (the screen, and the four component moves out of `app/` that it required) · ABA-533
 (keyboard shortcuts) · ABA-538 (the dialog split) · [ABA-1029](https://github.com/micode-ai/ai-budget-assistant/issues/1072)
-(facet, create-dialog and hint state into hooks; top bar and bulk bar into components).
+(facet, create-dialog and hint state into hooks; top bar and bulk bar into components) ·
+[ABA-1069](https://github.com/micode-ai/ai-budget-assistant/issues/1112) (amount sort across the period).

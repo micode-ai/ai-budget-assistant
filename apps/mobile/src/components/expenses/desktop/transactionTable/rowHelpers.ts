@@ -29,10 +29,10 @@ export function rowAttribution(r: LedgerRow): string | null {
   const name = r.kind === 'expense' ? r.expense.createdByUserName : r.income.createdByUserName;
   return name || null;
 }
-/** Income positive, expense negative — matches the explicit-sign convention
- *  this table renders, so "sort by amount" agrees with what's on screen. */
-export function signedAmount(r: LedgerRow): number {
-  return r.kind === 'income' ? r.income.amount : -r.expense.amount;
+/** Short enough for the date column, with the year: a period can span several. */
+export function formatRowDate(r: LedgerRow, locale: string): string {
+  const date = r.kind === 'expense' ? r.expense.date : r.income.date;
+  return formatDate(date, { day: '2-digit', month: '2-digit', year: '2-digit' }, locale);
 }
 
 /**

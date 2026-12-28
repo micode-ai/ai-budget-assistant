@@ -9,6 +9,9 @@ import { useIncomeDocumentMarks } from '@/hooks/useIncomeDocumentMarks';
 import { useCommentCounts } from '@/features/transactionComments/useTransactionComments';
 import { pickScreenSlot, TRANSACTIONS_SLOT_ORDER } from '@/features/contextHints/pickScreenSlot';
 import { useSavedFilterHint } from '@/features/contextHints/useSavedFilterHint';
+import { sortByAmount, type TransactionSort } from '@/features/expenses/amountSort';
+import { isHiddenExpense } from '@/features/expenses/privateExpense';
+import { useAuthStore } from '@/stores/authStore';
 
 const NO_ROWS: { id: string }[] = [];
 
@@ -26,6 +29,18 @@ export function useExpensesMobile() {
     () => summariseSelection(expenses, multiSelect.selectedIds, baseCurrency, rates),
     [expenses, multiSelect.selectedIds, baseCurrency, rates],
   );
+
+  // The order of the list only: totals, the map and the selection read the unsorted rows.
+  const [sort, setSort] = useState<TransactionSort>('newest');
+  const userId = useAuthStore((s) => s.user?.id);
+  const listedExpenses = sortByAmount(
+    expenses,
+    sort,
+    (e) => ({ ...e, hidden: isHiddenExpense(e, userId) }),
+    baseCurrency,
+    rates,
+  );
+  const listedIncomes = sortByAmount(incomes, sort, (i) => i, baseCurrency, rates);
 
   // Comment badges (ABA-917): one batched count call for the list on screen.
   useCommentCounts('expense', activeTab === 'expenses' ? expenses : NO_ROWS);
@@ -49,6 +64,10 @@ export function useExpensesMobile() {
 
   return {
     ...data,
+    sort,
+    setSort,
+    listedExpenses,
+    listedIncomes,
     vehicles,
     pets,
     selectionTotal,
