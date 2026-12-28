@@ -5,6 +5,7 @@ target_keyword: "jak spłacić długi"
 slug: "jak-splacic-dlugi"
 pair: "debt"
 lang: "pl"
+term: "Metoda kuli śnieżnej | Metoda lawiny"
 date: "2026-06-27"
 ---
 
@@ -20,17 +21,17 @@ Nie da się spłacić czegoś, czego nie widzi się w całości. Zrób pełną l
 
 Ten krok bywa nieprzyjemny, bo suma zwykle jest większa, niż chciałoby się przyznać. Ale to właśnie ta jedna lista zamienia mgliste poczucie „mam długi” w konkretny, policzalny problem, który da się rozwiązać. Bez niej każda metoda jest tylko zgadywaniem.
 
-## Metoda kuli śnieżnej
+## Czym jest metoda kuli śnieżnej?
 
-Kula śnieżna porządkuje długi od najmniejszej kwoty do największej, niezależnie od oprocentowania. Płacisz minimalne raty wszystkich zobowiązań, a każdą dodatkową złotówkę rzucasz na ten o najmniejszym saldzie. Gdy go spłacisz, jego ratę dorzucasz do nadpłaty kolejnego najmniejszego. I tak dalej, kula rośnie.
+Metoda kuli śnieżnej to sposób spłaty kilku długów, w którym zaczynasz od najmniejszego, bez względu na oprocentowanie. Na pozostałe wpłacasz tylko minimalne raty, a każdą dodatkową złotówkę kierujesz na ten jeden. Po jego spłacie całą zwolnioną ratę dorzucasz do kolejnego najmniejszego długu, więc nadpłata z każdym krokiem rośnie.
 
 Siłą tej metody jest psychologia. Najmniejszy dług znika najszybciej, czasem w kilka tygodni, i dostajesz prawdziwą wygraną na samym początku. To poczucie sukcesu napędza do dalszej walki. Dla wielu osób kluczowe jest właśnie utrzymanie się przy planie, a nic nie napędza tak jak skreślony z listy dług. Jeśli wcześniej zaczynałeś spłatę i odpuszczałeś, kula śnieżna jest często właściwym wyborem.
 
-## Metoda lawiny
+## Czym jest metoda lawiny?
 
-Lawina porządkuje długi od najwyższego oprocentowania do najniższego. Znów płacisz minimalne raty wszystkiego, ale każdą dodatkową złotówkę kierujesz na dług o najwyższym oprocentowaniu, zwykle kartę kredytową. Gdy go zamkniesz, przechodzisz do kolejnego najdroższego.
+Metoda lawiny to sposób spłaty kilku długów, w którym zaczynasz od najwyżej oprocentowanego, zwykle karty kredytowej, bez względu na jego kwotę. Na pozostałe wpłacasz minimalne raty, a wszystkie dodatkowe pieniądze kierujesz na ten najdroższy. Gdy go zamkniesz, przechodzisz do następnego według oprocentowania, dzięki czemu w sumie płacisz najmniej odsetek.
 
-To metoda optymalna matematycznie. Najpierw atakuje najdroższy dług, więc w sumie zapłacisz najmniej odsetek i wyjdziesz na prostą najszybciej w sensie pieniędzy. Wadą jest to, że dług o najwyższym oprocentowaniu bywa też największy, więc pierwsza wygrana może przyjść dopiero po wielu miesiącach. Jeśli motywacja nie jest twoim problemem i zależy ci na każdej zaoszczędzonej złotówce odsetek, lawina jest matematycznie najlepsza.
+To metoda optymalna matematycznie. Wadą jest to, że dług o najwyższym oprocentowaniu bywa też największy, więc pierwsza wygrana może przyjść dopiero po wielu miesiącach. Jeśli motywacja nie jest twoim problemem i zależy ci na każdej zaoszczędzonej złotówce odsetek, lawina jest matematycznie najlepsza.
 
 ## Którą wybrać i przykład na liczbach
 

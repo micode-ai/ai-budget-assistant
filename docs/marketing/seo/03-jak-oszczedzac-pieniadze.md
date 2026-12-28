@@ -5,6 +5,7 @@ target_keyword: "jak oszczędzać pieniądze"
 slug: "jak-oszczedzac-pieniadze"
 pair: "saving"
 lang: "pl"
+term: "Stopa oszczędności"
 date: "2026-06-19"
 ---
 
@@ -30,17 +31,21 @@ Kilka powodów, które obserwuję najczęściej:
 
 Zasada polega na tym, by w dniu wypłaty przelać stałą kwotę na konto oszczędnościowe, zanim zapłacisz cokolwiek innego. Nawet 200-300 zł miesięcznie robi różnicę, jeśli odkładasz je automatycznie. Jeśli czujesz, że cię na to nie stać, to sygnał, że wydatki są za duże.
 
+To najważniejsza zmiana myślenia przy nauce oszczędzania. Zamiast odkładać resztki, zaplanuj przelew na konto oszczędnościowe w dniu wypłaty - zanim zaczniesz płacić cokolwiek innego. Nawet 200-300 zł miesięcznie. Tak funkcjonuje automatyczny przelew stały.
+
+Jeśli czujesz, że "nie możesz sobie pozwolić" na odkładanie 300 zł, to sygnał, że wydatki są za duże, nie że jesteś za biedny na oszczędzanie. Różnica jest istotna.
+
+## Co to jest stopa oszczędności i jak ją obliczyć?
+
+Stopa oszczędności to procent dochodu, którego nie wydajesz, tylko odkładasz. Obliczysz ją w trzech krokach: weź kwotę odłożoną w miesiącu, podziel ją przez dochód na rękę i pomnóż przez 100. Przykład: gdy zarabiasz 6 000 zł netto i odkładasz 600 zł, wynosi ona 10%. Najlepiej liczyć ją co miesiąc tak samo, żeby widzieć zmianę.
+
 Ile daje stały przelew w dniu wypłaty? Przykład dla dochodu netto 6 000 zł miesięcznie (obliczenia ilustracyjne, bez odsetek):
 
-| Stopa oszczędzania | Odkładasz miesięcznie | Odkładasz w ciągu roku |
+| Stopa oszczędności | Odkładasz miesięcznie | Odkładasz w ciągu roku |
 |---|---|---|
 | 5% | 300 zł | 3 600 zł |
 | 10% | 600 zł | 7 200 zł |
 | 20% | 1 200 zł | 14 400 zł |
-
-To najważniejsza zmiana myślenia przy nauce oszczędzania. Zamiast odkładać resztki, zaplanuj przelew na konto oszczędnościowe w dniu wypłaty - zanim zaczniesz płacić cokolwiek innego. Nawet 200-300 zł miesięcznie. Tak funkcjonuje automatyczny przelew stały.
-
-Jeśli czujesz, że "nie możesz sobie pozwolić" na odkładanie 300 zł, to sygnał, że wydatki są za duże, nie że jesteś za biedny na oszczędzanie. Różnica jest istotna.
 
 ## Jak znaleźć pieniądze, które już teraz bezużytecznie wypływają z budżetu?
 

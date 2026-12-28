@@ -1112,10 +1112,12 @@ def build():
         if len(faq) >= 2:
             ld["@graph"].append({"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]})
-        term = extract_definition(a["body"], m.get("term"), a["path"])
-        if term:
-            ld["@graph"].append({"@type": "DefinedTerm", "name": m["term"], "description": term,
-                                 "inLanguage": m["lang"], "url": url})
+        # `term:` may name several terms ("A | B"); each needs its own definition paragraph.
+        for name in [n.strip() for n in m.get("term", "").split("|") if n.strip()]:
+            definition = extract_definition(a["body"], name, a["path"])
+            if definition:
+                ld["@graph"].append({"@type": "DefinedTerm", "name": name, "description": definition,
+                                     "inLanguage": m["lang"], "url": url})
         # A "best apps" roundup names its apps in frontmatter `itemlist:` ("A | B | C", article
         # order), emitted as an ItemList so search and answer engines read the list as a list.
         # Names only: a ListItem url would claim each entry has its own page on this site.

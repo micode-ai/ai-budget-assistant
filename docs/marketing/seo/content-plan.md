@@ -241,7 +241,7 @@ Wave 14 life-situation notes (2026-12-02, topics 57-60): life-situation pages ar
 Wave 14 rules:
 - **New topics go out in PL (and EN when the topic travels), not in nine languages at once.** Translate further only when Search Console shows demand in that market: `blog/be` and `blog/ua` drew 1 and 16 impressions a week, "Discovered – not indexed" doubled while waves landed, and the EN/FR drops coincided with spam updates.
 - **A bank page needs export steps verified on the bank's own site**, with the month of the check in the text. No verified steps, no page: Credit Agricole, BNP Paribas and Nest Bank were researched on 2026-11-18 and skipped, because the retail menu paths could not be confirmed (BNP Paribas was confirmed on 2026-12-23 from the bank's GOonline guide, row 62). A bank without a parser is written as "download, then auto-detect", never as a row in the import picker (`scripts/check-blog-bank-claims.py` enforces it).
-- **Definitions for answer engines** live inside the pillars, not on glossary pages: a question H2 ("Czym jest …?"), then a 40–55-word paragraph that opens with the term, and a `term:` frontmatter key that makes `build_blog.py` emit `DefinedTerm` JSON-LD (05, 06, 08, 16).
+- **Definitions for answer engines** live inside the pillars, not on glossary pages: a question H2 ("Czym jest …?"), then a 40–55-word paragraph that opens with the term, and a `term:` frontmatter key that makes `build_blog.py` emit `DefinedTerm` JSON-LD (03, 05, 06, 08, 11, 12, 16). Two terms in one article: `term: "A | B"`. No glossary page: decided in ABA-814, confirmed in ABA-1080.
 
 ## Wave 15 — Germany and Austria (ABA-815, 2026-11-18)
 

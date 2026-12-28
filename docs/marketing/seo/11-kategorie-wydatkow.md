@@ -5,6 +5,7 @@ target_keyword: "kategorie wydatków"
 slug: "kategorie-wydatkow"
 pair: "categories"
 lang: "pl"
+term: "Koszty stałe | Koszty zmienne"
 date: "2026-06-27"
 ---
 
@@ -20,13 +21,13 @@ Kategorie zamieniają chaotyczną listę transakcji w obraz, który da się zroz
 
 Tu kryje się napięcie. Zbyt ogólne kategorie nie powiedzą ci nic użytecznego. Jeśli wszystko, co nie jest czynszem, wpada do worka „wydatki życiowe”, to wiesz tyle, ile na początku. Ale zbyt szczegółowe kategorie tworzą tyle pracy, że budżet umiera. Nikt nie utrzyma na dłuższą metę dwudziestu pięciu osobnych koszyków. Celem jest najmniejsza liczba kategorii, która wciąż mówi ci coś, na podstawie czego możesz działać.
 
-## Podział na koszty stałe, zmienne i okresowe
+## Czym są koszty stałe i zmienne, a czym okresowe?
 
 Zanim wypiszesz konkretne kategorie, warto poukładać je w trzy grupy, bo każda zachowuje się inaczej.
 
-**Koszty stałe** są w przybliżeniu takie same co miesiąc: czynsz lub rata kredytu, abonament telefonu, ubezpieczenia, raty. Łatwo je zaplanować, bo się nie zmieniają. To podstawa budżetu.
+**Koszty stałe** to wydatki, które wracają co miesiąc w podobnej kwocie, niezależnie od tego, ile kupujesz: czynsz lub rata kredytu, abonament telefonu, internet, ubezpieczenia rozłożone na raty. Łatwo je zaplanować, ale trudno szybko obniżyć, bo zwykle wynikają z umowy. Dlatego wpisuje się je do budżetu jako pierwsze, zaraz po dochodach.
 
-**Koszty zmienne** wahają się z miesiąca na miesiąc i to tu masz realny wpływ: jedzenie, jedzenie na mieście, zakupy, rozrywka, paliwo. To one decydują, czy miesiąc wyjdzie na plus, czy na minus, więc to im warto poświęcić najwięcej uwagi.
+**Koszty zmienne** to wydatki, których wysokość zmienia się z miesiąca na miesiąc i zależy od twoich decyzji: zakupy spożywcze, jedzenie na mieście, paliwo, ubrania, rozrywka. To one najczęściej decydują, czy miesiąc skończy się na plusie, a zarazem najłatwiej je ograniczyć. Właśnie na nie warto patrzeć co tydzień, a nie dopiero po wypłacie.
 
 **Koszty okresowe** pojawiają się rzadko, ale uderzają mocno: przegląd auta, kwartalna składka ubezpieczenia, prezenty świąteczne, wakacje. Ludzie najczęściej zapominają właśnie o nich, bo nie ma ich w żadnym pojedynczym miesiącu, a potem „niespodziewanie” wywracają budżet. Nadanie im własnych kategorii i odkładanie po trochu co miesiąc to najlepszy sposób, by przestały zaskakiwać.
 
@@ -34,7 +35,7 @@ Zanim wypiszesz konkretne kategorie, warto poukładać je w trzy grupy, bo każd
 
 Oto rozsądny zestaw na początek. Większości domów wystarczy. Dodawaj kolejne tylko wtedy, gdy realnie czegoś nie widzisz.
 
-- **Mieszkanie** — czynsz lub rata, ewentualnie czesze, fundusz remontowy. Zwykle największa pozycja.
+- **Mieszkanie** — czynsz lub rata, ewentualnie opłaty administracyjne i fundusz remontowy. Zwykle największa pozycja.
 - **Jedzenie** — zakupy spożywcze do domu, oddzielnie od jedzenia na mieście.
 - **Transport** — paliwo, bilety, przejazdy, serwis auta.
 - **Jedzenie na mieście** — restauracje, dowóz, kawa na wynos. Trzymaj osobno od zakupów, bo to inny nawyk.

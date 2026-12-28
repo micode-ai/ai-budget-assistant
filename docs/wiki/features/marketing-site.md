@@ -452,7 +452,7 @@ rank and get clicks ("ki haushaltsbuch", position 6).
 **Definitions for answer engines ([ABA-814](https://github.com/micode-ai/ai-budget-assistant/issues/852)).** A pillar can carry a
 `term:` frontmatter key. `build_blog.py` (`extract_definition`) then takes the first paragraph that
 opens with the term, which sits right under a "Czym jest …?" H2 and runs 40–55 words, and emits
-it as `DefinedTerm` JSON-LD; a missing paragraph or one outside 30–70 words only warns. Definitions
+it as `DefinedTerm` JSON-LD; `term: "A | B"` names several terms, each with its own paragraph. A missing paragraph or one outside 30–70 words only warns. Definitions
 stay inside the pillars; separate glossary pages would compete with them.
 
 ## Known gaps
