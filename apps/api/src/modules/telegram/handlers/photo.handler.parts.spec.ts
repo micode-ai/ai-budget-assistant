@@ -435,6 +435,15 @@ describe('Telegram PhotoHandler — long receipt in several photos', () => {
     expect(viewer.reply).toHaveBeenCalledWith(t('viewerRestricted', 'en'));
   });
 
+  it('reads a PDF sent under an image type as a PDF (ABA-1075)', async () => {
+    const h = setup();
+    (downloadFile as jest.Mock).mockResolvedValueOnce(Buffer.from('%PDF-1.7'));
+    const ctx = { ...photoCtx(), message: { document: { mime_type: 'image/jpeg', file_id: 'F1' } } };
+    await h.handler.handleDocument(ctx as never);
+    expect(h.ocr.parseReceiptPdf).toHaveBeenCalledTimes(1);
+    expect(h.ocr.parseReceipt).not.toHaveBeenCalled();
+  });
+
   it('a PDF scan never becomes part 1 of a multi-photo receipt', async () => {
     const h = setup();
     const pdf = { ...photoCtx(), message: { document: { mime_type: 'application/pdf', file_id: 'F1' } } };

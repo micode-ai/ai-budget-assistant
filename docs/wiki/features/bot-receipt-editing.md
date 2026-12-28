@@ -74,6 +74,10 @@ cancel; the new callbacks are `receipt_part`/`receipt_new` (`--`-separated on Wh
 keys `{prefix}:receipt-latest:*` and `{prefix}:scan:*`. A continuation replaces the card, so
 corrections typed on the old card are lost.
 
+**A file's type comes from its bytes, not from the chat app's label.** `sniffReceiptMime`
+(`common/bot-receipt-parts.ts`) decides between the image and the PDF reader in all three bots; the
+declared type is only the fallback. A PDF labelled `image/jpeg` is refused by the image model.
+
 ## Known gaps
 
 - Not editable from a bot: quantity, the receipt's discount/deposit, and a line's category (the
@@ -82,7 +86,7 @@ corrections typed on the old card are lost.
 
 ## History
 
-ABA-482.
+ABA-482 · [ABA-1075](https://github.com/micode-ai/ai-budget-assistant/issues/1118) (file type from its bytes).
 
 ## Shared save core (ABA-977)
 The platform-neutral half of confirming a scanned receipt lives in `apps/api/src/common/bot-receipt-save.ts`; the Telegram, WhatsApp and Slack photo handlers only read the pending receipt, ask the merge question, clear their own cache keys and render the confirmation. A change to what a bot-saved receipt writes is made there once, not in three handlers.

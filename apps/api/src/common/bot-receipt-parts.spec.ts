@@ -7,8 +7,24 @@ import {
   continueReceiptWithPart,
   partRefusalMessage,
   pendingPointerKey,
+  sniffReceiptMime,
   withReceiptLock,
 } from './bot-receipt-parts';
+
+describe('sniffReceiptMime (ABA-1075)', () => {
+  it('reads the type from the bytes', () => {
+    expect(sniffReceiptMime(Buffer.from([0xff, 0xd8, 0xff, 0xe0]))).toBe('image/jpeg');
+    expect(sniffReceiptMime(Buffer.from([0x89, 0x50, 0x4e, 0x47]))).toBe('image/png');
+    expect(sniffReceiptMime(Buffer.from('RIFF0000WEBP'))).toBe('image/webp');
+    expect(sniffReceiptMime(Buffer.from('%PDF-1.7'))).toBe('application/pdf');
+    expect(sniffReceiptMime(Buffer.from('\r\n%PDF-1.4'))).toBe('application/pdf');
+  });
+
+  it('is null for anything else, so the declared type stands', () => {
+    expect(sniffReceiptMime(Buffer.from('gif'))).toBeNull();
+    expect(sniffReceiptMime(Buffer.alloc(0))).toBeNull();
+  });
+});
 
 function makeCache() {
   const store = new Map<string, unknown>();

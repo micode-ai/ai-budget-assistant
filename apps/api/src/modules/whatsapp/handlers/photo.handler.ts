@@ -40,6 +40,7 @@ import { CacheService } from '../../../common/cache/cache.service';
 import type { ReceiptImagePart } from '@budget/shared-types';
 import {
   canBePart,
+  sniffReceiptMime,
   continueReceiptWithPart,
   partRefusalMessage,
   pendingPointerKey,
@@ -226,7 +227,7 @@ export class PhotoHandler {
         multiAccount: userState.multiAccount,
         language,
         base64,
-        mimeType,
+        mimeType: sniffReceiptMime(buffer) ?? mimeType,
       });
     } catch (error) {
       this.logger.error(`PhotoHandler.handleDocument error for ${userState.waPhoneNumber}: ${error}`);

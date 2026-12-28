@@ -40,6 +40,7 @@ import { CacheService } from '../../../common/cache/cache.service';
 import type { ReceiptImagePart } from '@budget/shared-types';
 import {
   canBePart,
+  sniffReceiptMime,
   continueReceiptWithPart,
   partRefusalMessage,
   pendingPointerKey,
@@ -57,16 +58,6 @@ const questionScanKey = (tmpId: string) => `slack:scan:${tmpId}`;
 const receiptBusyKey = (shortId: string) => `slack:receipt-busy:${shortId}`;
 // The third typed-input mode: the odometer for "Add to fuel log" (ABA-830).
 const awaitingFuelKey = (slackUserId: string) => awaitingFuelOdometerKey('slack', slackUserId);
-
-/** The image type from its first bytes (Slack's download carries no reliable type for a thumbnail). */
-function sniffImageMime(buffer: Buffer): string | null {
-  if (buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return 'image/jpeg';
-  if (buffer.length >= 4 && buffer.readUInt32BE(0) === 0x89504e47) return 'image/png';
-  if (buffer.length >= 12 && buffer.toString('ascii', 0, 4) === 'RIFF' && buffer.toString('ascii', 8, 12) === 'WEBP') {
-    return 'image/webp';
-  }
-  return null;
-}
 
 /**
  * A scan held back by the same-file duplicate warning (ABA-603), kept so
@@ -212,8 +203,13 @@ export class PhotoHandler {
         channel,
         language,
         base64,
-        mimeType: mimeType || 'image/jpeg',
+        mimeType: sniffReceiptMime(buffer) ?? (mimeType || 'image/jpeg'),
       };
+      // A PDF uploaded under an image type is never a part of a photographed receipt.
+      if (scan.mimeType === 'application/pdf') {
+        await this.scanOrWarn(scan);
+        return;
+      }
       // Slack keeps the original upload (a phone photo is often 2-4 MB): when it
       // cannot be a part, its thumbnail can. The scan itself still reads the original.
       const fitsAsPart = canBePart(scan.base64, scan.mimeType);
@@ -285,7 +281,7 @@ export class PhotoHandler {
         channel,
         language,
         base64,
-        mimeType,
+        mimeType: sniffReceiptMime(buffer) ?? mimeType,
       });
     } catch (error) {
       this.logger.error(`PhotoHandler.handleDocument error for ${userState.channel}: ${error}`);
@@ -637,7 +633,7 @@ export class PhotoHandler {
       if (!url) continue;
       try {
         const { buffer } = await this.client.downloadFile(teamId, url, file.mimetype);
-        const mimeType = sniffImageMime(buffer) ?? file.mimetype;
+        const mimeType = sniffReceiptMime(buffer) ?? file.mimetype;
         const imageBase64 = buffer.toString('base64');
         if (canBePart(imageBase64, mimeType)) return { imageBase64, mimeType };
       } catch (e) {

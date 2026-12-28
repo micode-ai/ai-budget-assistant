@@ -358,6 +358,14 @@ describe('WhatsApp PhotoHandler — long receipt in several photos', () => {
     expect(h.client.sendText).toHaveBeenLastCalledWith(PHONE, t('viewerRestricted', 'en'));
   });
 
+  it('reads a PDF sent under an image type as a PDF (ABA-1075)', async () => {
+    const h = setup();
+    h.client.downloadMedia.mockResolvedValueOnce({ buffer: Buffer.from('%PDF-1.7'), mimeType: 'image/jpeg' });
+    await h.handler.handleDocument(doc('image/jpeg'), state());
+    expect(h.ocr.parseReceiptPdf).toHaveBeenCalledTimes(1);
+    expect(h.ocr.parseReceipt).not.toHaveBeenCalled();
+  });
+
   it('a PDF scan never becomes part 1 of a multi-photo receipt', async () => {
     const h = setup();
     h.client.downloadMedia.mockResolvedValueOnce({ buffer: Buffer.from('pdf'), mimeType: 'application/pdf' });

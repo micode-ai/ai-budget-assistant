@@ -42,6 +42,7 @@ import {
   MAX_BOT_PART_BYTES,
   OCR_COST_PER_PART,
   canBePart,
+  sniffReceiptMime,
   continueReceiptWithPart,
   partRefusalMessage,
   pendingPointerKey,
@@ -268,9 +269,10 @@ export class PhotoHandler {
       this.logger.log(`[Document] Downloaded ${(buffer.length / 1024).toFixed(1)}KB`);
 
       const base64 = buffer.toString('base64');
+      const mimeType = sniffReceiptMime(buffer) ?? mime_type;
 
       const caption = ('caption' in ctx.message) ? ctx.message.caption : undefined;
-      await this.scanOrWarn(ctx, this.scanFromState(ctx, base64, mime_type || 'application/pdf', caption || undefined));
+      await this.scanOrWarn(ctx, this.scanFromState(ctx, base64, mimeType, caption || undefined));
     } catch (error) {
       this.logger.error(`Error processing document: ${error}`, error instanceof Error ? error.stack : undefined);
       await ctx.reply('❌ Could not scan the document. Please try again.');

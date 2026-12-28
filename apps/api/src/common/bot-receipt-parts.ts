@@ -58,6 +58,21 @@ export async function appendPart(
   return 'ok';
 }
 
+/**
+ * The file type from its first bytes, or null when it is none we recognise. The type a chat client
+ * declares is only a label: a PDF sent as `image/jpeg` is refused by the image model (ABA-1075).
+ */
+export function sniffReceiptMime(buffer: Buffer): string | null {
+  if (buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return 'image/jpeg';
+  if (buffer.length >= 4 && buffer.readUInt32BE(0) === 0x89504e47) return 'image/png';
+  if (buffer.length >= 12 && buffer.toString('latin1', 0, 4) === 'RIFF' && buffer.toString('latin1', 8, 12) === 'WEBP') {
+    return 'image/webp';
+  }
+  // Some generators put a few bytes before the header; readers accept it within the first 1024.
+  if (buffer.subarray(0, 1024).includes('%PDF-')) return 'application/pdf';
+  return null;
+}
+
 /** Whether a scanned file can be a receipt part: an image type the parts reader accepts, within the cap. */
 export function canBePart(base64: string, mimeType: string): boolean {
   return RECEIPT_PART_MIME_TYPES.includes(mimeType.toLowerCase()) && base64ByteLength(base64) <= MAX_BOT_PART_BYTES;

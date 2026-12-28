@@ -410,6 +410,15 @@ describe('Slack PhotoHandler — long receipt in several photos', () => {
     expect(h.client.sendText).toHaveBeenLastCalledWith(TEAM, CHANNEL, t('viewerRestricted', 'en'));
   });
 
+  it('reads a PDF sent under an image type as a PDF, even beside a pending receipt (ABA-1075)', async () => {
+    const h = setup();
+    await sendPhoto(h, 'part-one');
+    h.client.downloadFile.mockResolvedValueOnce({ buffer: Buffer.from('%PDF-1.7'), mimeType: 'image/jpeg' });
+    await h.handler.handleImage(file('image/jpeg'), state());
+    expect(h.ocr.parseReceiptPdf).toHaveBeenCalledTimes(1);
+    expect(h.ocr.parseReceipt).toHaveBeenCalledTimes(1);
+  });
+
   it('a PDF scan never becomes part 1 of a multi-photo receipt', async () => {
     const h = setup();
     h.client.downloadFile.mockResolvedValueOnce({ buffer: Buffer.from('pdf'), mimeType: 'application/pdf' });
