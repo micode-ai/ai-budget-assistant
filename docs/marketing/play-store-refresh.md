@@ -83,7 +83,8 @@ Things learned doing it, for the next refresh:
 - Each translation also has a *Spatial XR video* field with the same placeholder as *Video*;
   a URL in the XR field fails validation ("Video must be 360°, 180° or 3D").
 - **Managed publishing is on:** after Google approves a change it waits in *Publishing overview* until someone
-  presses Publish. DE_Listing covers Germany, Austria and Liechtenstein, not Switzerland, which gets the default listing.
+  presses Publish. DE_Listing covers Germany, Austria and Liechtenstein, not Switzerland: on 2026-12-29
+  hl=de&gl=CH showed the English name, so a German reader there does not get the German text. Same for Luxembourg and Belgium.
 - The review step asks for an *AI asset declaration*; answered "Don't label assets" (real app
   screenshots composed by scripts, no generated imagery).
 - **Custom store listings override the main listing by COUNTRY, whatever the device language.**

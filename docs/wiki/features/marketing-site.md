@@ -458,7 +458,7 @@ stay inside the pillars; separate glossary pages would compete with them.
 ## Known gaps
 
 - The three generators keep parallel notions of the language list and of which topics exist;
-**German Play listing rewritten ([ABA-1079](https://github.com/micode-ai/ai-budget-assistant/issues/1122), sent for review 2026-12-28).** The name now
+**German Play listing rewritten ([ABA-1079](https://github.com/micode-ai/ai-budget-assistant/issues/1122), live 2026-12-29).** The name now
 opens with the head keyword ("Haushaltsbuch & Bon: AI Budget") and the text says "ohne Kontoanbindung", which
 Google's suggestions show far more than "ohne Bankverbindung". Baseline before the change: absent from the 28-30 Play
 results in Germany for "Haushaltsbuch", "Haushaltsbuch ohne Bankverbindung", "Kassenbon Scanner", "Kassenbon
