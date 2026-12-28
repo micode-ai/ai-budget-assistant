@@ -38,6 +38,11 @@ export async function getAccountEncryptionTier(accountId: string): Promise<Encry
   return tier;
 }
 
+/** Record a tier just read from the server, so the next encryption does not ask again. */
+export function setTierCache(accountId: string, tier: EncryptionTier) {
+  tierCache.set(accountId, { tier, ts: Date.now() });
+}
+
 export function clearTierCache(accountId?: string) {
   if (accountId) {
     tierCache.delete(accountId);

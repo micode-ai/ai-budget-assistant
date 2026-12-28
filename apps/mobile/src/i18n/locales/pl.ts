@@ -1325,6 +1325,7 @@ export default {
       budgets: 'Budżety',
       investment_transactions: 'Inwestycje',
       child_costs: 'Koszty dzieci',
+      tags_projects: 'Tagi i projekty',
     },
   },
   settings: {

@@ -6,6 +6,7 @@ import { useWalletStore } from '@/stores/walletStore';
 import { Platform } from 'react-native';
 import { useBudgetStore } from '@/stores/budgetStore';
 import { drainChildQueue } from '@/stores/childSync';
+import { drainEntityQueue } from '@/stores/entityQueue';
 
 /** The forced push + pull behind Settings → Data "Sync now" and the pending-sync chip. */
 export async function runManualSync(): Promise<void> {
@@ -18,7 +19,10 @@ export async function runManualSync(): Promise<void> {
     useCategoryStore.getState().loadCategories(),
     useWalletStore.getState().loadWallet(),
     useBudgetStore.getState().loadBudgets(),
-    // Child costs push through the device queue, not a store load (ABA-994); web has no queue.
+    // Child costs (ABA-994), tags and projects push through the device queue; web has no queue.
+    ...(Platform.OS !== 'web' && useAccountStore.getState().currentAccountId
+      ? [drainEntityQueue(useAccountStore.getState().currentAccountId as string)]
+      : []),
     ...(Platform.OS !== 'web' && useAccountStore.getState().currentAccountId
       ? [drainChildQueue(useAccountStore.getState().currentAccountId as string)]
       : []),

@@ -34,6 +34,8 @@ Aby odblokowac:
 3. Wprowadz swoje haslo szyfrowania
 4. Twoje dane staja sie ponownie czytelne
 
+Na telefonie nowy lub przemianowany tag albo projekt z zaszyfrowanego konta pozostaje na urządzeniu do czasu odblokowania szyfrowania i dopiero wtedy jest wysyłany. Nigdy nie trafia na serwer jako czytelny tekst.
+
 ## Co jest szyfrowane
 
 Szyfrowanie dziala w dwoch poziomach:

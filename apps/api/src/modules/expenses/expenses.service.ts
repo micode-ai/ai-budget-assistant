@@ -533,7 +533,7 @@ export class ExpensesService {
         // Create new expense tags (skip tags that don't exist on server yet)
         if (dto.tagIds.length > 0) {
           const existingTags = await tx.tag.findMany({
-            where: { accountId, id: { in: dto.tagIds } }, // never another account's tag (ABA-809)
+            where: { accountId, OR: [{ id: { in: dto.tagIds } }, { clientId: { in: dto.tagIds } }] }, // never another account's tag (ABA-809)
             select: { id: true },
           });
           const validTagIds = existingTags.map((t: { id: string }) => t.id);

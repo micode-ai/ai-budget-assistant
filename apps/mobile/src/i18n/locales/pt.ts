@@ -1311,6 +1311,7 @@ export default {
       budgets: 'Orçamentos',
       investment_transactions: 'Investimentos',
       child_costs: 'Custos dos filhos',
+      tags_projects: 'Etiquetas e projetos',
     },
   },
   settings: {

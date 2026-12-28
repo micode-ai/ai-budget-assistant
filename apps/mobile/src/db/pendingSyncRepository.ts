@@ -1,5 +1,6 @@
 import { executeSql } from './client';
 import { CHILD_QUEUE_MAX_ATTEMPTS, CHILD_QUEUE_TYPES_SQL } from './childQueue.constants';
+import { ENTITY_QUEUE_MAX_ATTEMPTS, ENTITY_QUEUE_TYPES_SQL } from './entityQueue.constants';
 import type { PendingEntity, PendingRow } from '@/features/syncStatus/pendingSyncSummary';
 
 /** Tables whose `sync_status` is a trustworthy pending marker (all have updated_at). */
@@ -38,27 +39,32 @@ export async function loadPendingRows(): Promise<PendingRow[]> {
       });
     }
   }
-  out.push(...(await loadPendingChildQueueRows()));
+  out.push(...(await loadPendingQueueRows('child_costs', CHILD_QUEUE_TYPES_SQL, CHILD_QUEUE_MAX_ATTEMPTS)));
+  out.push(...(await loadPendingQueueRows('tags_projects', ENTITY_QUEUE_TYPES_SQL, ENTITY_QUEUE_MAX_ATTEMPTS)));
   return out;
 }
 
 /**
- * Child costs (ABA-747) are the one entity that syncs through the device `sync_queue`, not a
- * `sync_status` column, so the tables above never saw them (ABA-994). A change still in good
+ * Child costs (ABA-747), tags and projects sync through the device `sync_queue`, not a
+ * `sync_status` column, so the tables above never see them (ABA-994). A change still in good
  * standing counts: one the drain will drop (attempts at the cap) does not, since no sync uploads
  * it. A change the server has rejected at least once is `error`; one never tried, or waiting for
  * its expense to reach the server, is `pending`. Counted per queued change, across accounts, like
  * the tables.
  */
-async function loadPendingChildQueueRows(): Promise<PendingRow[]> {
+async function loadPendingQueueRows(
+  entity: PendingEntity,
+  typesSql: string,
+  maxAttempts: number,
+): Promise<PendingRow[]> {
   const rows = await executeSql<{ status: string; n: number; oldest: number | null }>(
     `SELECT CASE WHEN attempts > 0 THEN 'error' ELSE 'pending' END AS status, COUNT(*) AS n, MIN(created_at) AS oldest
-     FROM sync_queue WHERE entity_type IN ${CHILD_QUEUE_TYPES_SQL} AND COALESCE(attempts, 0) < ?
+     FROM sync_queue WHERE entity_type IN ${typesSql} AND COALESCE(attempts, 0) < ?
      GROUP BY 1`,
-    [CHILD_QUEUE_MAX_ATTEMPTS],
+    [maxAttempts],
   );
   return rows.map((r) => ({
-    entity: 'child_costs' as const,
+    entity,
     status: r.status === 'error' ? ('error' as const) : ('pending' as const),
     count: Number(r.n),
     oldestUpdatedAt: Number(r.oldest ?? 0),

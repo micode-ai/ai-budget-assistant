@@ -34,6 +34,8 @@ Para desbloquear:
 3. Digite sua frase secreta de criptografia
 4. Seus dados voltam a ficar legíveis
 
+No celular, uma tag ou um projeto novo ou renomeado em uma conta criptografada fica no aparelho até a criptografia ser desbloqueada e só então é enviado. Ele nunca é enviado como texto legível.
+
 ## O que é criptografado
 
 A criptografia funciona em dois níveis:

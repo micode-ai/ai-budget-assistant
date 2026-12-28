@@ -91,6 +91,17 @@ describe('TagsService', () => {
   // create — idempotent upsert on (accountId, name)
   // -------------------------------------------------------------------------
   describe('create', () => {
+    it('brings back a deleted tag of the same name for the new device id', async () => {
+      const { service, prisma } = makeService();
+      prisma.tag.upsert.mockResolvedValue({ id: 'tag-1', name: 'Food', clientId: 'old-id', isDeleted: true });
+      prisma.tag.update.mockResolvedValue({ id: 'tag-1', name: 'Food', clientId: 'new-id', isDeleted: false });
+
+      const result = await service.create('acc-1', 'user-1', { name: 'Food', clientId: 'new-id' });
+
+      expect(prisma.tag.update.mock.calls[0][0].data).toMatchObject({ isDeleted: false, clientId: 'new-id' });
+      expect(result.clientId).toBe('new-id');
+    });
+
     it('creates a brand-new tag with usageCount 0 and stores the mobile clientId', async () => {
       const { service, prisma, embeddingService } = makeService();
       const created = { id: 'tag-1', name: 'Groceries', clientId: 'local-1', usageCount: 0 };

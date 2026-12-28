@@ -37,12 +37,19 @@ bulk tag picker was empty.
 
 ## Invariants
 
+**Creating a tag with the name of a deleted one restores that row and gives it the new `clientId`**
+(`tags.service.create`). Returning it still deleted made the device's new tag invisible everywhere
+else (ABA-1071).
+
+**Expense and income create and update resolve `tagIds` by server id or `clientId`**, like projects, so a tag
+made offline links once it has been sent.
+
 **After resolving a tag by id-or-clientId, use `existing.id` in the write, never the raw param.**
 `update()` and `remove()` once called `findOne(accountId, id)` and then put the raw — possibly
 clientId — `id` into the Prisma `where`, so editing or deleting a tag before its first round-trip
 hit the wrong key (ABA-419). The same rule holds for every `resolve*Pk` helper in the codebase.
 
-**The idempotent create never overwrites an existing `clientId`.** The upsert's `update` branch is
+**The idempotent create never overwrites the `clientId` of a live tag.** The upsert's `update` branch is
 empty; `create` writes the incoming `clientId` only onto a row that has none. Overwriting it let a
 second device creating the same name take over the tag: the first device's id stopped resolving and
 its references were orphaned until it pulled. The second device's own `pending` duplicate is dropped
@@ -52,5 +59,5 @@ by `tagStore.syncFromServer` on its next pull, since a synced tag of that name n
 
 ## History
 
-ABA-167 (clientId reconciliation, idempotent create, local tag links on bulk) · ABA-419
+ABA-1071 (offline queue, see [offline-first-sync](offline-first-sync.md)) · ABA-167 (clientId reconciliation, idempotent create, local tag links on bulk) · ABA-419
 (`tags.service.spec.ts`, and the `update`/`remove` raw-param fix it caught).

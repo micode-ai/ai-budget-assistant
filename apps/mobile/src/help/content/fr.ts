@@ -2993,6 +2993,8 @@ Pour deverrouiller :
 3. Entrez votre phrase de passe de chiffrement
 4. Vos donnees redeviennent lisibles
 
+Sur le téléphone, une étiquette ou un projet créé ou renommé dans un compte chiffré reste sur l'appareil jusqu'au déverrouillage du chiffrement, puis est envoyé. Il n'est jamais téléversé en clair.
+
 ## Ce qui est chiffre
 
 Le chiffrement fonctionne en deux niveaux :

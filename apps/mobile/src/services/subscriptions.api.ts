@@ -138,22 +138,27 @@ export const subscriptionsApi = {
     return httpClient.request<any>(`/projects/${id}`);
   },
 
-  createProject(data: any) {
+  createProject(data: any, options?: { accountId?: string }) {
     return httpClient.request<any>('/projects', {
       method: 'POST',
       body: JSON.stringify(data),
+      ...(options?.accountId ? { headers: { 'X-Account-Id': options.accountId } } : {}),
     });
   },
 
-  updateProject(id: string, data: any) {
+  updateProject(id: string, data: any, options?: { accountId?: string }) {
     return httpClient.request<any>(`/projects/${id}`, {
       method: 'PATCH',
       body: JSON.stringify(data),
+      ...(options?.accountId ? { headers: { 'X-Account-Id': options.accountId } } : {}),
     });
   },
 
-  deleteProject(id: string) {
-    return httpClient.request<void>(`/projects/${id}`, { method: 'DELETE' });
+  deleteProject(id: string, options?: { accountId?: string }) {
+    return httpClient.request<void>(`/projects/${id}`, {
+      method: 'DELETE',
+      ...(options?.accountId ? { headers: { 'X-Account-Id': options.accountId } } : {}),
+    });
   },
 
   addExpenseToProject(projectId: string, expenseId: string) {

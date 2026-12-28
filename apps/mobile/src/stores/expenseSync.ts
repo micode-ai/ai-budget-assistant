@@ -31,6 +31,7 @@ import {
   getProjectIdForExpense,
   getAllProjectExpenseMappings,
   upsertProject,
+  getProjectById,
 } from '@/db/projectRepository';
 import { mapServerSplits } from '@/features/receipt/serverSplits';
 import { buildReceiptImageFields } from '@/features/receipt/receiptParts';
@@ -40,6 +41,8 @@ import { upsertCategory } from '@/db/categoryRepository';
 import { api } from '@/services/api';
 import { maybeEncrypt, maybeDecrypt } from '@/services/encryptionHelper';
 import { noteReadable } from '@/services/readableRows';
+import { getPendingEntityIds } from '@/db/entityQueueRepository';
+import { drainEntityQueue } from './entityQueue';
 import { encryptionSource, withSealedValues } from '@/services/encryptedWrite';
 import { parseServerLocation } from '@/utils/location';
 import { useAccountStore } from './accountStore';
@@ -243,6 +246,10 @@ export async function syncPendingExpenses(
   _set: StoreSet,
   get: StoreGet,
 ): Promise<void> {
+  // Tags and projects first: a pending expense may name one the server does not have yet.
+  const currentAccountId = useAccountStore.getState().currentAccountId;
+  if (currentAccountId) await drainEntityQueue(currentAccountId);
+
   const pending = get().expenses.filter(
     (e) => e.syncStatus === 'pending' && !e.isDeleted,
   );
@@ -659,12 +666,18 @@ async function _doPullAndMerge(
       const serverIdSet = new Set<string>(
         serverExpenses.map((se: any) => se.clientId || se.id),
       );
+      const pendingProjects = await getPendingEntityIds('project');
       await withTransaction(async () => {
         for (const c of categoryUpserts.values()) {
           try { await upsertCategory(c); } catch { /* skip */ }
         }
         for (const p of projectUpserts.values()) {
-          try { await upsertProject(p); } catch { /* skip */ }
+          if (pendingProjects.has(p.id) || pendingProjects.has(p.localId)) continue;
+          try {
+            // Deleted here while this pull was in flight: the server's copy is older.
+            if ((await getProjectById(p.id))?.isDeleted) continue;
+            await upsertProject(p);
+          } catch { /* skip */ }
         }
         for (const e of builtExpenses) {
           await upsertExpense(e);

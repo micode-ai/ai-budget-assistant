@@ -31,6 +31,7 @@
  * cleared with it, so a future teardown path cannot forget.
  */
 
+jest.mock('../../db/entityQueueRepository');
 jest.mock('@/db/expenseRepository', () => ({
   loadAllExpenses: jest.fn().mockResolvedValue([]),
   insertExpense: jest.fn().mockResolvedValue(undefined),

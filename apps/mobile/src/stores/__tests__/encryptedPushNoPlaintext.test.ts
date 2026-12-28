@@ -20,6 +20,7 @@ if (!globalThis.crypto) {
   globalThis.crypto = webcrypto;
 }
 
+jest.mock('../../db/entityQueueRepository');
 jest.mock('../../services/crypto', () => jest.requireActual('../../services/crypto.web'));
 
 const mockKey = { key: new Uint8Array(32).fill(7), keyVersion: 1 };
@@ -58,6 +59,7 @@ jest.mock('../../services/api', () => {
       get: (target, method: string) =>
         (target[method] ??= (...args: unknown[]) => {
           mockCalls?.push({ method, args });
+          if (method === 'getAccountEncryptionStatus') return Promise.resolve({ encryptionTier: 1 });
           if (method === 'getExpense' || method === 'getIncome') {
             if (mockStored === 'offline') return Promise.reject(new TypeError('Network request failed'));
             return mockStored ? Promise.resolve(mockStored) : Promise.reject(Object.assign(new Error('gone'), { status: 404 }));

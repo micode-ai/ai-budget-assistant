@@ -4,8 +4,9 @@ import type { Tag } from '@budget/shared-types';
 import * as tagRepo from '@/db/tagRepository';
 import { useAccountStore } from './accountStore';
 import { api } from '@/services/api';
-import { maybeEncrypt, maybeDecrypt } from '@/services/encryptionHelper';
-import { encryptedName, sendUpdate } from '@/services/encryptedWrite';
+import { maybeDecrypt } from '@/services/encryptionHelper';
+import { getPendingEntityIds } from '@/db/entityQueueRepository';
+import { drainEntityQueue, queueEntityChange, queueUnsentRows, trackEntityChanges } from './entityQueue';
 
 interface TagState {
   tags: Tag[];
@@ -20,7 +21,7 @@ interface TagState {
   addTagToExpense: (tagId: string, expenseId: string) => Promise<void>;
   removeTagFromExpense: (tagId: string, expenseId: string) => Promise<void>;
   getTagsForExpense: (expenseId: string) => Promise<Tag[]>;
-  syncFromServer: (serverTags: any[]) => Promise<void>;
+  syncFromServer: (serverTags: any[], changedSinceRequest?: Set<string>) => Promise<void>;
   reset: () => void;
 }
 
@@ -35,10 +36,20 @@ export const useTagStore = create<TagState>((set, get) => ({
     try {
       const tags = await tagRepo.getAllTags(accountId);
       set({ tags });
-      // Fire-and-forget: fetch from server
-      api.getTags().then(serverTags => {
-        if (serverTags) get().syncFromServer(serverTags);
-      }).catch(() => {});
+      // Fire-and-forget: send what is queued, then fetch from server
+      void (async () => {
+        await drainEntityQueue(accountId);
+        if (useAccountStore.getState().currentAccountId !== accountId) return;
+        const changed = trackEntityChanges();
+        try {
+          const serverTags = await api.getTags();
+          if (!serverTags) return;
+          await get().syncFromServer(serverTags, changed.ids);
+        } finally {
+          changed.stop();
+        }
+        await queueUnsentRows('tag', accountId, await tagRepo.getAllTags(accountId));
+      })().catch((e) => console.warn('[tagStore] tag sync deferred (offline?):', e?.message ?? e));
     } finally {
       set({ isLoading: false });
     }
@@ -64,11 +75,8 @@ export const useTagStore = create<TagState>((set, get) => ({
     };
     await tagRepo.insertTag(tag);
     set({ tags: [...get().tags, tag] });
-    // Fire-and-forget: sync to server with encryption. Send the local id as
-    // clientId so the server can resolve client-supplied tag ids back to its PK.
-    maybeEncrypt('tag', { name }, accountId).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
-      api.createTag({ name: encPayload.name ?? encryptedName(id), color, icon, clientId: id, encryptedPayload, encryptionKeyVersion } as any);
-    }).catch(() => {});
+    // The local id goes as clientId so the server can resolve it back to its PK.
+    await queueEntityChange({ entityType: 'tag', entityId: id, operation: 'create', accountId, row: tag });
     return tag;
   },
 
@@ -78,13 +86,22 @@ export const useTagStore = create<TagState>((set, get) => ({
     const updated = { ...tag, ...updates, updatedAt: new Date() };
     await tagRepo.upsertTag(updated);
     set({ tags: get().tags.map(t => t.id === id ? updated : t) });
-    sendUpdate('tag', updates, updated, updated.accountId, (body) => api.updateTag(id, body)).catch(() => {});
+    await queueEntityChange({
+      entityType: 'tag',
+      entityId: id,
+      operation: 'update',
+      accountId: updated.accountId,
+      row: updated,
+      updates,
+    });
   },
 
   deleteTag: async (id: string) => {
+    const accountId =
+      get().tags.find(t => t.id === id)?.accountId ?? useAccountStore.getState().currentAccountId;
     await tagRepo.deleteTag(id);
     set({ tags: get().tags.filter(t => t.id !== id) });
-    api.deleteTag(id).catch(() => {});
+    if (accountId) await queueEntityChange({ entityType: 'tag', entityId: id, operation: 'delete', accountId });
   },
 
   searchTags: (query: string) => {
@@ -118,11 +135,15 @@ export const useTagStore = create<TagState>((set, get) => ({
     return await tagRepo.getTagsForExpense(expenseId);
   },
 
-  syncFromServer: async (serverTags: any[]) => {
+  syncFromServer: async (serverTags: any[], changedSinceRequest = new Set<string>()) => {
     // Collect built rows so web (no real SQLite) can fall back to them when the
     // post-upsert read-back is empty.
     const built: Tag[] = [];
+    // A row with a change still queued is newer than the server's copy of it.
+    const pending = await getPendingEntityIds('tag');
     for (const tag of serverTags) {
+      const ids = [tag.id, tag.clientId];
+      if (ids.some((i) => pending.has(i) || changedSinceRequest.has(i))) continue;
       // Decrypt encrypted fields if present
       const known = get().tags.find((t) => t.id === (tag.clientId ?? tag.id));
       const decrypted = await maybeDecrypt('tag', tag, tag.accountId, known);
@@ -158,6 +179,7 @@ export const useTagStore = create<TagState>((set, get) => ({
     for (const t of all) {
       if (
         t.syncStatus === 'pending' &&
+        !pending.has(t.id) &&
         syncedIdByName.has(t.name) &&
         syncedIdByName.get(t.name) !== t.id
       ) {
@@ -166,7 +188,11 @@ export const useTagStore = create<TagState>((set, get) => ({
     }
     const tags = await tagRepo.getAllTags(accountId);
     // Web (no real SQLite): read-back is empty — fall back to built server rows.
-    set({ tags: tags.length > 0 ? tags : built });
+    // A row changed here while the list was on its way is newer than the list: keep it.
+    const own = get().tags.filter(
+      (x) => (pending.has(x.id) || changedSinceRequest.has(x.id)) && !built.some((b) => b.id === x.id),
+    );
+    set({ tags: tags.length > 0 ? tags : [...built, ...own] });
   },
 
   // Torn down on every account switch by `accountStore`'s

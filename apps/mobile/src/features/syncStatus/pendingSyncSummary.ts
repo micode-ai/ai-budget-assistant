@@ -10,7 +10,9 @@ export type PendingEntity =
   | 'budgets'
   | 'investment_transactions'
   /** Child-cost changes waiting in the device `sync_queue` (ABA-994): children, links, line attributions. */
-  | 'child_costs';
+  | 'child_costs'
+  /** Tag and project changes waiting in the device `sync_queue`. */
+  | 'tags_projects';
 
 export interface PendingRow {
   entity: PendingEntity;

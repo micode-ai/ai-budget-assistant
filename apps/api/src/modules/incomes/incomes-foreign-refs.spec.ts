@@ -18,7 +18,8 @@ describe('expense and income writes never accept another account\'s tag or proje
   it.each(files)('%s: every tag lookup by the client\'s ids is scoped by accountId', (_name, paths) => {
     const src = readAll(paths);
     expect(src).not.toMatch(/where: \{ id: \{ in: (dto\.)?tagIds \} \}/);
-    expect(src.match(/where: \{ accountId, id: \{ in: (dto\.)?tagIds \} \}/g)?.length).toBe(2);
+    const scoped = /where: \{ accountId, OR: \[\{ id: \{ in: (dto\.)?tagIds \} \}, \{ clientId: \{ in: (dto\.)?tagIds \} \}\] \}/g;
+    expect(src.match(scoped)?.length).toBe(2);
   });
 
   it.each(files)('%s: no project is found by a bare id', (_name, paths) => {

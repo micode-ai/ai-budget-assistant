@@ -1313,6 +1313,7 @@ export default {
       budgets: 'Budgets',
       investment_transactions: 'Investissements',
       child_costs: 'Dépenses des enfants',
+      tags_projects: 'Étiquettes et projets',
     },
   },
   settings: {

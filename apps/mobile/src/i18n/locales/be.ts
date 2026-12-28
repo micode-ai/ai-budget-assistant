@@ -1323,6 +1323,7 @@ export default {
       budgets: 'Бюджэты',
       investment_transactions: 'Інвестыцыі',
       child_costs: 'Выдаткі на дзяцей',
+      tags_projects: 'Тэгі і праекты',
     },
   },
   settings: {

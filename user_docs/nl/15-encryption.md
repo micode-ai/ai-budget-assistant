@@ -34,6 +34,8 @@ Om te ontgrendelen:
 3. Voer je versleutelingswachtwoordzin in
 4. Je gegevens worden weer leesbaar
 
+Op de telefoon blijft een nieuwe of hernoemde tag of een nieuw of hernoemd project van een versleuteld account op het apparaat tot de versleuteling is ontgrendeld, en wordt daarna verzonden. Het wordt nooit als leesbare tekst geüpload.
+
 ## Wat wordt versleuteld
 
 Versleuteling werkt in twee niveaus:

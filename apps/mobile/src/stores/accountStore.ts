@@ -25,6 +25,7 @@ import {
 } from '@/db/accountRepository';
 import { clearAllExpenses } from '@/db/expenseRepository';
 import { clearAllChildData } from '@/db/childRepository';
+import { clearEntityQueue } from '@/db/entityQueueRepository';
 import { clearAllWalletBalances } from '@/db/walletRepository';
 import { clearAllExchanges } from '@/db/currencyExchangeRepository';
 import { usePriceHistoryStore } from './priceHistoryStore';
@@ -308,6 +309,7 @@ export const useAccountStore = create<AccountState>()((set, get) => ({
       await clearAllExpenses();
       // Child costs: children (minors' names), links and queued changes go with the expenses.
       await clearAllChildData();
+      await clearEntityQueue();
       await clearAllWalletBalances();
       await clearAllExchanges();
       // Save accounts to local DB

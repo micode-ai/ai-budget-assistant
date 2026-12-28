@@ -2994,6 +2994,8 @@ Zum Entsperren:
 3. Gib deine Verschlusselungs-Passphrase ein
 4. Deine Daten werden wieder lesbar
 
+Auf dem Smartphone bleibt ein neuer oder umbenannter Tag bzw. ein neues oder umbenanntes Projekt eines verschlüsselten Kontos auf dem Gerät, bis die Verschlüsselung entsperrt ist, und wird erst danach gesendet. Es wird nie als lesbarer Text hochgeladen.
+
 ## Was wird verschlusselt
 
 Die Verschlusselung funktioniert in zwei Stufen:

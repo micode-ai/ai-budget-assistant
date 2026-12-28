@@ -34,6 +34,8 @@ Para desbloquear:
 3. Introduce tu frase de cifrado
 4. Tus datos vuelven a ser legibles
 
+En el teléfono, una etiqueta o un proyecto nuevo o renombrado de una cuenta cifrada se queda en el dispositivo hasta que se desbloquea el cifrado, y se envía después. Nunca se sube como texto legible.
+
 ## Que se cifra
 
 El cifrado funciona en dos niveles:

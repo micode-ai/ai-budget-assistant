@@ -78,7 +78,7 @@ export async function writeCreateTags(
   if (!tagIds || tagIds.length === 0) return;
 
   const existingTags = await tx.tag.findMany({
-    where: { accountId, id: { in: tagIds } }, // never another account's tag (ABA-809)
+    where: { accountId, OR: [{ id: { in: tagIds } }, { clientId: { in: tagIds } }] }, // never another account's tag (ABA-809)
     select: { id: true },
   });
   const validTagIds = existingTags.map((t) => t.id);

@@ -87,7 +87,13 @@ export class TagsService {
       update: {},
     });
     let result = created;
-    if (dto.clientId && created.clientId == null) {
+    // Deleted and made again under the same name: bring the row back for the new device id.
+    if (created.isDeleted) {
+      result = await this.prisma.tag.update({
+        where: { id: created.id },
+        data: { isDeleted: false, color: dto.color, icon: dto.icon, clientId: dto.clientId },
+      });
+    } else if (dto.clientId && created.clientId == null) {
       result = await this.prisma.tag.update({ where: { id: created.id }, data: { clientId: dto.clientId } });
     }
     void this.embeddingService.embedAndStore('tag', result.id, result.name);

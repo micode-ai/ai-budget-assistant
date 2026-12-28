@@ -3024,6 +3024,8 @@ Para desbloquear:
 3. Introduza a frase-passe de encriptação
 4. Os dados voltam a ficar legíveis
 
+No telemóvel, uma etiqueta ou um projeto novo ou com o nome alterado numa conta encriptada fica no dispositivo até a encriptação ser desbloqueada e só depois é enviado. Nunca é carregado como texto legível.
+
 ## O que é encriptado
 
 A encriptação funciona em dois níveis:

@@ -108,6 +108,24 @@ arrives meanwhile. Handing back the in-flight promise dropped the force, so pull
 
 **`initializeDatabase` runs once per process** (memoised in `client.native.ts`, cleared on failure); both `useAppBootstrap` and `DatabaseProvider` call it on a cold start. Expenses carry `idx_expenses_account_date` for the list read (ABA-909).
 
+## Tags and projects (ABA-1071)
+
+`stores/entityQueue.ts` stores each tag or project create, update and delete in `sync_queue`
+(`db/entityQueueRepository.ts`) and replays it through the REST routes, not `/sync/push`: the routes
+resolve `clientId`, keep ciphertext in step, and the project push handler has no `isArchived`.
+`drainEntityQueue` runs after each change, from `loadTags` / `loadProjects`, before
+`syncPendingExpenses` and from "Sync now". Web has no database, so it sends at once.
+
+- **A pull skips a row with a queued change, and a row changed while its request was in flight**
+  (`trackEntityChanges`). Without the second rule a list requested before a delete brings the row
+  back for good, because later lists never mention a deleted row.
+- **A queued change with an encrypted field reads the account tier before sending, however it was
+  made**, and waits when the account is encrypted and the key is not loaded. It then encrypts with
+  that answer (`setTierCache`): `getAccountTier` reads a failed request as tier 0.
+- A transport failure, 401, 408, 429 or 502–504 stops the drain. Any other refusal counts an attempt
+  and holds back only that row; after ten the change is dropped and the next pull restores the
+  server's copy. A delete answered 404 is done, and drops the row's earlier queued changes.
+
 ## Pending-sync status chip (ABA-722)
 
 `PendingSyncChip` (settings hub and Settings → Data, phone and desktop pane) shows "Waiting to sync: N"
@@ -115,7 +133,7 @@ from `db/pendingSyncRepository.ts`, which counts rows with `sync_status IN ('pen
 table (expenses, incomes, account transfers, currency exchanges, budgets, investment transactions).
 The pure rule is `features/syncStatus/pendingSyncSummary.ts`. Tap offers "Sync now" via `runManualSync`.
 
-- **The chip counts `sync_status` rows of `PENDING_SYNC_TABLES` plus the child-cost rows of `sync_queue`**
+- **The chip counts `sync_status` rows of `PENDING_SYNC_TABLES` plus the child-cost, tag and project rows of `sync_queue`**
   ([ABA-994](https://github.com/micode-ai/ai-budget-assistant/issues/1037)) — child costs are the queue's only user, and before that a queued child write was
   invisible. A queue row counts while `attempts < CHILD_QUEUE_MAX_ATTEMPTS` (the drain drops it after; the queue
   constants live in the pure `db/childQueue.constants.ts`, since store tests mock `childRepository` whole);
@@ -131,6 +149,10 @@ The pure rule is `features/syncStatus/pendingSyncSummary.ts`. Tap offers "Sync n
   clearing a category on another device never propagates — the fallback keeps the local value.
 - The queue is pumped by specific screens rather than a connectivity listener, so a queued write can
   wait for the next visit to the right screen (documented for account transfers in particular).
+
+- On web a failed tag or project write is logged and not retried.
+- A queued tag or project change that fails with 500 is dropped after ten drains (a rename onto a taken name is the usual cause).
+- Moving a single expense to another project (`setExpenseProject`) still sends once and is not retried.
 
 **First consumer of `sync_queue`:** child writes drain through the device queue, pinned to the account by an explicit `X-Account-Id` — see [child-costs](child-costs.md).
 

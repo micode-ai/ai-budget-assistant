@@ -76,21 +76,26 @@ export const categoriesApi = {
     return httpClient.request<Tag[]>('/tags');
   },
 
-  createTag(data: { name: string; color?: string; icon?: string; clientId?: string }) {
+  createTag(data: { name: string; color?: string; icon?: string; clientId?: string }, options?: { accountId?: string }) {
     return httpClient.request<Tag>('/tags', {
       method: 'POST',
       body: JSON.stringify(data),
+      ...(options?.accountId ? { headers: { 'X-Account-Id': options.accountId } } : {}),
     });
   },
 
-  updateTag(id: string, data: { name?: string; color?: string; icon?: string }) {
+  updateTag(id: string, data: { name?: string; color?: string; icon?: string }, options?: { accountId?: string }) {
     return httpClient.request<Tag>(`/tags/${id}`, {
       method: 'PATCH',
       body: JSON.stringify(data),
+      ...(options?.accountId ? { headers: { 'X-Account-Id': options.accountId } } : {}),
     });
   },
 
-  deleteTag(id: string) {
-    return httpClient.request<void>(`/tags/${id}`, { method: 'DELETE' });
+  deleteTag(id: string, options?: { accountId?: string }) {
+    return httpClient.request<void>(`/tags/${id}`, {
+      method: 'DELETE',
+      ...(options?.accountId ? { headers: { 'X-Account-Id': options.accountId } } : {}),
+    });
   },
 };

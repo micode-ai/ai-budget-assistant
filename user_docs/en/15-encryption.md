@@ -34,6 +34,8 @@ To unlock:
 3. Enter your encryption passphrase
 4. Your data becomes readable again
 
+On the phone, a new or renamed tag or project made on an encrypted account is kept on the device until encryption is unlocked, and is sent after that. It is never uploaded as readable text.
+
 ## What Gets Encrypted
 
 Encryption works in two tiers:

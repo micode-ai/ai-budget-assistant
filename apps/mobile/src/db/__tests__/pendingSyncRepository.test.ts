@@ -9,8 +9,8 @@ describe('loadPendingRows', () => {
   it('never counts soft-deleted rows (sync never uploads or re-marks them)', async () => {
     mockExecuteSql.mockResolvedValue([]);
     await loadPendingRows();
-    // One query per table, then one over the child-cost queue.
-    expect(mockExecuteSql).toHaveBeenCalledTimes(PENDING_SYNC_TABLES.length + 1);
+    // One query per table, then one per queue: child costs, tags and projects.
+    expect(mockExecuteSql).toHaveBeenCalledTimes(PENDING_SYNC_TABLES.length + 2);
     for (const [sql] of mockExecuteSql.mock.calls.slice(0, PENDING_SYNC_TABLES.length)) {
       expect(sql).toMatch(/is_deleted = 0/);
       expect(sql).toMatch(/sync_status IN \('pending', 'error'\)/);
@@ -26,7 +26,7 @@ describe('loadPendingRows', () => {
 
   it('ABA-994: counts queued child-cost changes still in good standing, rejected ones as error', async () => {
     mockExecuteSql.mockImplementation(async (sql: string) =>
-      sql.includes('FROM sync_queue')
+      sql.includes("'expense_child'")
         ? [
             { status: 'pending', n: 3, oldest: 100 },
             { status: 'error', n: 1, oldest: 50 },
