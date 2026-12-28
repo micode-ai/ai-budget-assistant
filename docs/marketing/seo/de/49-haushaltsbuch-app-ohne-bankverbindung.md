@@ -1,6 +1,6 @@
 ---
-title: "Haushaltsbuch-App ohne Bankverbindung: Optionen im Vergleich"
-meta_description: "Haushaltsbuch ohne Bankzugang führen: was ohne Kontoverknüpfung geht, was nicht, und wie Finanzguru, Outbank, MoneyMoney und AI Budget sich unterscheiden."
+title: "Haushaltsbuch-App ohne Kontoanbindung: 4 Apps im Vergleich"
+meta_description: "Haushaltsbuch ohne Kontoanbindung führen: was ohne Bankverbindung geht, was nicht, und wie sich Finanzguru, Outbank, MoneyMoney und AI Budget unterscheiden."
 target_keyword: "haushaltsbuch app ohne bankverbindung"
 slug: "haushaltsbuch-app-ohne-bankverbindung"
 pair: "no-bank-link"
@@ -8,9 +8,9 @@ lang: "de"
 date: "2026-11-18"
 ---
 
-# Haushaltsbuch-App ohne Bankverbindung: was geht und welche App passt
+# Haushaltsbuch-App ohne Kontoanbindung: was geht und welche App passt
 
-Eine Haushaltsbuch-App ohne Bankverbindung bekommt nie Zugang zu deinem Online-Banking. Deine Umsätze kommen stattdessen über andere Wege in die App: per Hand, per Foto vom Kassenbon, per Sprache, aus einer exportierten CSV-Datei oder aus der Push-Benachrichtigung deiner Banking-App. Du gibst keine Zugangsdaten heraus und musst keinem Kontoinformationsdienst eine Freigabe erteilen. Dafür aktualisiert sich nichts von selbst im Hintergrund.
+Eine Haushaltsbuch-App ohne Kontoanbindung (auch: ohne Bankverbindung) bekommt nie Zugang zu deinem Online-Banking. Deine Umsätze kommen stattdessen über andere Wege in die App: per Hand, per Foto vom Kassenbon, per Sprache, aus einer exportierten CSV-Datei oder aus der Push-Benachrichtigung deiner Banking-App. Du gibst keine Zugangsdaten heraus und musst keinem Kontoinformationsdienst eine Freigabe erteilen. Dafür aktualisiert sich nichts von selbst im Hintergrund.
 
 ## Warum wollen viele ihr Haushaltsbuch ohne Bankzugang führen?
 
@@ -44,7 +44,7 @@ Stand: 18. November 2026, laut Website bzw. App-Store-Eintrag der Hersteller. "N
 | Plattformen | iPhone, Android | Mac, dazu iPhone und iPad | nur Mac | Android und Web (iPhone über den Browser) |
 | Preis | Basis kostenlos; Plus ab etwa 0,99 € pro Woche (variiert) | Individual 3,99 € pro Monat oder 39,99 € pro Jahr (Mac App Store) | 79,99 € einmalig, Umstellung auf Abo angekündigt | Kern kostenlos; Pro 4,49 € pro Monat oder 26,99 € pro Jahr |
 | Kassenbon-Scan mit Einzelposten | nicht auf der Website genannt | nicht genannt | nicht genannt | Ja |
-| Gemeinsames Haushaltsbuch | nicht auf der Website genannt | nicht genannt | nicht genannt | Ja, gemeinsame Konten mit Rollen |
+| Gemeinsames Haushaltsbuch | nicht auf der Website genannt | nicht genannt | nicht genannt | Ja, gemeinsame Konten mit Rollen (ab Pro) |
 
 Für wen passt was?
 
@@ -87,9 +87,9 @@ Die Benachrichtigungen dieser Banking-Apps stehen auf der geprüften Liste. Für
 
 Eine native iPhone-App gibt es nicht. Auf dem iPhone nutzt du die Web-Version im Browser und legst sie auf den Home-Bildschirm. Die Erfassung über Bank-Benachrichtigungen gibt es nur auf Android.
 
-**Was kostet es?**
+**Gibt es eine kostenlose Haushaltsbuch-App ohne Kontoanbindung?**
 
-Die Kernfunktionen sind kostenlos, ohne Karte. Pro kostet 4,49 € pro Monat oder 26,99 € pro Jahr.
+Ja. Die Kernfunktionen von AI Budget Assistant sind kostenlos, ohne Karte und mit 50 KI-Anfragen im Monat. Pro kostet 4,49 € pro Monat oder 26,99 € pro Jahr.
 
 **Ist Finanzguru ohne Bankverbindung nutzbar?**
 

@@ -466,6 +466,13 @@ Haushaltsbuch", "Ausgaben Tracker KI" and "gemeinsames Haushaltsbuch"; 16th for 
 the 28 days to 2026-12-27. A competitor with 500+ installs (Kobu) did rank, so installs alone do not explain it. A
 shared account needs Pro (Free has one member), so copy that courts couples must say so; groups are free.
 
+**German articles aligned with the same words (ABA-1079, 2026-12-29).** The pages on couples, no bank link and receipt
+scanning now carry the searched phrases in their titles ("für Paare", "ohne Kontoanbindung", "Kassenbon scannen per
+App"); slugs did not change. The couples article answers "shared account or only splitting costs", because the first
+needs Pro and the second is free. In ten languages the same article used to suggest both partners could try the shared
+view free; all now name the paid plans, as `br` already did. A receipt photo costs **two** AI requests on the default
+model (`@TrackAiUsage('ocr', 2.0)`), so never write "50 scans a month". Re-measure with the listing, 2027-02-01.
+
   nothing cross-checks them.
 - `sameAs` still lacks a LinkedIn company page and Crunchbase — neither exists yet (ABA-716 searched;
   mi-code.pl links only the founder's personal LinkedIn, which is on the author node). The

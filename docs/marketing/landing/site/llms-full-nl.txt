@@ -2477,7 +2477,7 @@ Daar zijn de gedeelde gezinsaccounts in AI Budget Assistant precies voor gebouwd
 
 Omdat invoeren snel gaat, gebeurt het ook echt. Je voegt een uitgave toe door hem uit te spreken, een foto van het bonnetje te maken, of gewoon in gewone taal aan de assistent te typen. Er is ook een gedeelde AI-chat waar je je partner kunt @noemen om een transactie te markeren of een vraag te stellen, en je kunt de assistent dingen vragen als "hoeveel hebben we deze maand samen uitgegeven?" of "hoe dicht zijn we bij het vakantiedoel?" en een antwoord krijgen dat over de transacties van jullie allebei loopt. Geen handmatig optellen, geen export naar een spreadsheet.
 
-AI Budget Assistant is gratis te starten, werkt direct in de browser op [ai-budget.pl](https://ai-budget.pl) zonder creditcard, en staat ook op [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) voor Android. Wil je het gedeelde overzicht testen, dan kunnen jullie er allebei binnen een paar minuten op.
+AI Budget Assistant is gratis te starten, werkt direct in de browser op [ai-budget.pl](https://ai-budget.pl) zonder creditcard, en staat ook op [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) voor Android. Je partner uitnodigen voor een gedeeld account hoort bij de betaalde abonnementen: met Pro kunnen er maximaal vijf mensen op een account, Business heeft geen limiet.
 
 ## Houd een rustig maandelijks geldgesprek
 
@@ -2505,7 +2505,7 @@ De meeste geldruzies komen uit een gebrek aan openheid en een gevoel van oneerli
 
 **Wat is de beste app voor stellen om samen te budgetteren?**
 
-Zoek er een met echte gedeelde accounts, waarbij beiden vanaf de eigen telefoon invoeren en dezelfde live cijfers zien, plus rolinstellingen zodat je het juiste toegangsniveau kunt kiezen. AI Budget Assistant doet dit en voegt er een gedeelde AI-chat aan toe waaraan je kunt vragen "hoeveel hebben we deze maand samen uitgegeven?" Het is gratis te starten in de browser of op Android, zonder creditcard.
+Zoek er een met echte gedeelde accounts, waarbij beiden vanaf de eigen telefoon invoeren en dezelfde live cijfers zien, plus rolinstellingen zodat je het juiste toegangsniveau kunt kiezen. AI Budget Assistant doet dit en voegt er een gedeelde AI-chat aan toe waaraan je kunt vragen "hoeveel hebben we deze maand samen uitgegeven?" Het is gratis te starten in de browser of op Android, zonder creditcard. Om een tweede persoon voor een gedeeld account uit te nodigen heb je Pro of Business nodig.
 
 **Hoe verdelen we de kosten als een van ons meer verdient?**
 

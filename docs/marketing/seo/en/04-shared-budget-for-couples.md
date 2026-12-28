@@ -69,7 +69,7 @@ This is exactly what shared family accounts in AI Budget Assistant are built for
 
 Because the logging is fast, it actually gets done. You can add an expense by speaking it, snapping a photo of the receipt, or just typing it in plain language to the assistant. There's also a shared AI chat where you can @mention your partner to flag a transaction or ask a question, and you can ask the assistant things like "how much have we spent together this month?" or "how close are we to the vacation goal?" and get an answer that spans both people's transactions. No manual adding-up, no exporting to a spreadsheet.
 
-AI Budget Assistant is free to start, works right in the browser at [ai-budget.pl](https://ai-budget.pl) with no card required, and is also on [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) for Android. If you want to test the shared view, both of you can be on it in a couple of minutes.
+AI Budget Assistant is free to start, works right in the browser at [ai-budget.pl](https://ai-budget.pl) with no card required, and is also on [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) for Android. Inviting your partner to a shared account is part of the paid plans: Pro allows up to five people per account, Business has no limit.
 
 ## Run a Calm Monthly Money Conversation
 
@@ -97,7 +97,7 @@ Most money fights come from a lack of transparency and a sense of unfairness, no
 
 **What's the best app for couples to share a budget?**
 
-Look for one with genuine shared accounts, where both people log from their own phones and see the same live numbers, plus role controls so you can set the right access level. AI Budget Assistant does this and adds a shared AI chat you can ask "how much have we spent together this month?" It's free to start in the browser or on Android, with no card required.
+Look for one with genuine shared accounts, where both people log from their own phones and see the same live numbers, plus role controls so you can set the right access level. AI Budget Assistant does this and adds a shared AI chat you can ask "how much have we spent together this month?" It's free to start in the browser or on Android, with no card required. Inviting a second person to a shared account needs Pro or Business.
 
 **How should we split expenses if one of us earns more?**
 

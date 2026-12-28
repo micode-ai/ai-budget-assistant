@@ -585,7 +585,7 @@ Tracking beantwortet, wie viel du bereits wofür ausgegeben hast. Ein Haushaltsb
 - [Beste Haushaltsbuch App: YNAB, Wallet, Finanzguru im Vergleich](/blog/de/beste-haushaltsbuch-app/)
 - [Ausgaben-Karte: Sieh, wohin dein Geld wirklich geht](/blog/de/ausgaben-karte/)
 - [Ausgaben automatisch erfassen statt alles selbst eintippen](/blog/de/ausgaben-automatisch-erfassen/)
-- [Kassenbons scannen: warum die Posten zählen, nicht die Summe](/blog/de/kassenbons-scannen/)
+- [Kassenbon scannen per App: Haushaltsbuch mit Einzelposten](/blog/de/kassenbons-scannen/)
 - [Rechnung teilen mit Freunden und wirklich zurückbekommen](/blog/de/rechnung-teilen-mit-freunden/)
 - [Warum Haushaltsbuch-Apps schon nach einer Woche fliegen](/blog/de/warum-haushaltsbuch-apps-schnell-fliegen/)
 - [Monefy-Alternative: Daten samt Kategorien übernehmen](/blog/de/wechsel-von-monefy-wallet-moneymanager/)
@@ -603,7 +603,7 @@ Tracking beantwortet, wie viel du bereits wofür ausgegeben hast. Ein Haushaltsb
 - [ING Kontoauszug als CSV herunterladen und importieren](/blog/de/ing-kontoauszug-csv/)
 - [comdirect Umsätze als CSV exportieren und importieren](/blog/de/comdirect-umsaetze-csv/)
 - [Commerzbank Umsätze als CSV exportieren und importieren](/blog/de/commerzbank-umsaetze-csv/)
-- [Haushaltsbuch-App ohne Bankverbindung: Optionen im Vergleich](/blog/de/haushaltsbuch-app-ohne-bankverbindung/)
+- [Haushaltsbuch-App ohne Kontoanbindung: 4 Apps im Vergleich](/blog/de/haushaltsbuch-app-ohne-bankverbindung/)
 
 ## Ausgabenkategorien, die im Budget wirklich funktionieren
 URL: https://ai-budget.pl/blog/de/ausgabenkategorien/
@@ -1638,7 +1638,7 @@ Tilge zuerst Schulden mit hohen Zinsen, denn das bringt eine garantierte Rendite
 - [Black Friday: Fake-Rabatte erkennen und nicht zu viel zahlen](/blog/de/black-friday-fake-rabatte-erkennen/)
 - [Steuererstattung sinnvoll nutzen: der 4-Schritte-Plan](/blog/de/steuererstattung-sinnvoll-nutzen/)
 
-## Gemeinsames Haushaltsbuch für Paare ohne Streit
+## Gemeinsames Haushaltsbuch für Paare: Modelle und App
 URL: https://ai-budget.pl/blog/de/gemeinsames-haushaltsbuch/
 
 Geld gehört zu den häufigsten Streitthemen in Beziehungen, und die wenigsten dieser Konflikte drehen sich wirklich ums Geld. Es geht um Transparenz, um Fairness und um den leisen Groll, der entsteht, wenn eine Person das Gefühl hat, alles im Blick zu behalten, während die andere keine Ahnung hat, wie es gerade steht. Ein gemeinsames Haushaltsbuch dient nicht dazu, die Ausgaben des Partners zu kontrollieren. Es geht darum, sich einig zu werden, wohin ihr zusammen wollt, damit der Alltag aufhört, eine Reibungsquelle zu sein.
@@ -1697,7 +1697,20 @@ Genau dafür sind die geteilten Familienkonten in AI Budget Assistant gebaut. Je
 
 Weil das Erfassen schnell geht, passiert es auch wirklich. Du kannst eine Ausgabe einsprechen, ein Foto des Belegs machen oder sie einfach in normaler Sprache an den Assistenten tippen. Es gibt außerdem einen gemeinsamen KI-Chat, in dem du deinen Partner mit @ erwähnen kannst, um eine Buchung zu markieren oder eine Frage zu stellen, und du kannst den Assistenten Dinge fragen wie "Wie viel haben wir diesen Monat zusammen ausgegeben?" oder "Wie nah sind wir am Urlaubsziel?" und bekommst eine Antwort, die die Buchungen beider Personen umspannt. Kein manuelles Zusammenrechnen, kein Export in eine Tabelle.
 
-AI Budget Assistant ist kostenlos zu starten, läuft direkt im Browser unter [ai-budget.pl](https://ai-budget.pl) ohne Kartenpflicht und ist auch bei [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) für Android erhältlich. Wenn ihr die geteilte Ansicht testen wollt, könnt ihr beide in wenigen Minuten dabei sein.
+AI Budget Assistant ist kostenlos zu starten, läuft direkt im Browser unter [ai-budget.pl](https://ai-budget.pl) ohne Kartenpflicht und ist auch bei [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) für Android erhältlich. Den Partner in ein gemeinsames Konto einzuladen gehört zu den bezahlten Tarifen: Pro erlaubt bis zu fünf Personen pro Konto, Business beliebig viele.
+
+## Haushaltsbuch-App für Paare: gemeinsames Konto oder nur Ausgaben teilen?
+
+Paare suchen meist eines von zwei Dingen. Die Antwort entscheidet, welche App passt und was sie kostet.
+
+| | Gemeinsames Konto | Gruppe zum Aufteilen |
+|---|---|---|
+| Wofür | Ein Haushaltsbuch mit gemeinsamen Budgets und Zielen | Klären, wer wem was schuldet |
+| Passt zu | Voll gemeinsam oder „deins, meins und unseres“ | Getrennten Finanzen mit einzelnen gemeinsamen Kosten |
+| In AI Budget Assistant | Ab Pro, bis zu fünf Personen | In jedem Tarif kostenlos |
+| Braucht der Partner die App? | Ja, Android oder Browser | Nein, ein Link im Browser genügt |
+
+Beides kommt ohne Kontoanbindung aus: Ihr müsst eure Bankkonten weder untereinander noch mit der App verknüpfen. Ausgaben tragt ihr per Kassenbon-Foto, Sprache oder von Hand ein. Mehr dazu in [Haushaltsbuch-App ohne Bankverbindung](/blog/de/haushaltsbuch-app-ohne-bankverbindung/).
 
 ## Führt einmal im Monat ein ruhiges Geldgespräch
 
@@ -1725,7 +1738,11 @@ Die meisten Geldstreits entstehen aus fehlender Transparenz und einem Gefühl vo
 
 **Welche App eignet sich am besten für ein gemeinsames Budget?**
 
-Achtet auf eine mit echten geteilten Konten, bei der beide vom eigenen Handy aus eintragen und dieselben Echtzeit-Zahlen sehen, plus Rollensteuerung, um das richtige Zugriffslevel zu setzen. AI Budget Assistant kann das und ergänzt einen gemeinsamen KI-Chat, dem du "Wie viel haben wir diesen Monat zusammen ausgegeben?" stellen kannst. Kostenlos zu starten im Browser oder auf Android, ohne Kartenpflicht.
+Achtet auf eine mit echten geteilten Konten, bei der beide vom eigenen Handy aus eintragen und dieselben Echtzeit-Zahlen sehen, plus Rollensteuerung, um das richtige Zugriffslevel zu setzen. AI Budget Assistant kann das und ergänzt einen gemeinsamen KI-Chat, dem du "Wie viel haben wir diesen Monat zusammen ausgegeben?" stellen kannst. Kostenlos zu starten im Browser oder auf Android, ohne Kartenpflicht. Um eine zweite Person in ein gemeinsames Konto einzuladen, braucht ihr Pro oder Business.
+
+**Gibt es eine kostenlose Haushaltsbuch-App für Paare?**
+
+Zum reinen Aufteilen ja: Gruppen sind in AI Budget Assistant in jedem Tarif kostenlos, und der Partner braucht nur einen Link. Ein gemeinsames Konto mit gemeinsamen Budgets gibt es ab Pro.
 
 **Wie teilen wir Ausgaben, wenn einer von uns mehr verdient?**
 
@@ -1735,10 +1752,10 @@ Nutzt das anteilige Modell. Teilt die gemeinsamen Kosten entsprechend dem Anteil
 
 *Verwandte Artikel: [Haushaltsbuch führen - die Methode, die wirklich hält](/blog/de/haushaltsbuch-fuehren/) | [Geld sparen mit einem konkreten Plan](/blog/de/geld-sparen/)*
 
-## Haushaltsbuch-App ohne Bankverbindung: Optionen im Vergleich
+## Haushaltsbuch-App ohne Kontoanbindung: 4 Apps im Vergleich
 URL: https://ai-budget.pl/blog/de/haushaltsbuch-app-ohne-bankverbindung/
 
-Eine Haushaltsbuch-App ohne Bankverbindung bekommt nie Zugang zu deinem Online-Banking. Deine Umsätze kommen stattdessen über andere Wege in die App: per Hand, per Foto vom Kassenbon, per Sprache, aus einer exportierten CSV-Datei oder aus der Push-Benachrichtigung deiner Banking-App. Du gibst keine Zugangsdaten heraus und musst keinem Kontoinformationsdienst eine Freigabe erteilen. Dafür aktualisiert sich nichts von selbst im Hintergrund.
+Eine Haushaltsbuch-App ohne Kontoanbindung (auch: ohne Bankverbindung) bekommt nie Zugang zu deinem Online-Banking. Deine Umsätze kommen stattdessen über andere Wege in die App: per Hand, per Foto vom Kassenbon, per Sprache, aus einer exportierten CSV-Datei oder aus der Push-Benachrichtigung deiner Banking-App. Du gibst keine Zugangsdaten heraus und musst keinem Kontoinformationsdienst eine Freigabe erteilen. Dafür aktualisiert sich nichts von selbst im Hintergrund.
 
 ## Warum wollen viele ihr Haushaltsbuch ohne Bankzugang führen?
 
@@ -1772,7 +1789,7 @@ Stand: 18. November 2026, laut Website bzw. App-Store-Eintrag der Hersteller. "N
 | Plattformen | iPhone, Android | Mac, dazu iPhone und iPad | nur Mac | Android und Web (iPhone über den Browser) |
 | Preis | Basis kostenlos; Plus ab etwa 0,99 € pro Woche (variiert) | Individual 3,99 € pro Monat oder 39,99 € pro Jahr (Mac App Store) | 79,99 € einmalig, Umstellung auf Abo angekündigt | Kern kostenlos; Pro 4,49 € pro Monat oder 26,99 € pro Jahr |
 | Kassenbon-Scan mit Einzelposten | nicht auf der Website genannt | nicht genannt | nicht genannt | Ja |
-| Gemeinsames Haushaltsbuch | nicht auf der Website genannt | nicht genannt | nicht genannt | Ja, gemeinsame Konten mit Rollen |
+| Gemeinsames Haushaltsbuch | nicht auf der Website genannt | nicht genannt | nicht genannt | Ja, gemeinsame Konten mit Rollen (ab Pro) |
 
 Für wen passt was?
 
@@ -1815,9 +1832,9 @@ Die Benachrichtigungen dieser Banking-Apps stehen auf der geprüften Liste. Für
 
 Eine native iPhone-App gibt es nicht. Auf dem iPhone nutzt du die Web-Version im Browser und legst sie auf den Home-Bildschirm. Die Erfassung über Bank-Benachrichtigungen gibt es nur auf Android.
 
-**Was kostet es?**
+**Gibt es eine kostenlose Haushaltsbuch-App ohne Kontoanbindung?**
 
-Die Kernfunktionen sind kostenlos, ohne Karte. Pro kostet 4,49 € pro Monat oder 26,99 € pro Jahr.
+Ja. Die Kernfunktionen von AI Budget Assistant sind kostenlos, ohne Karte und mit 50 KI-Anfragen im Monat. Pro kostet 4,49 € pro Monat oder 26,99 € pro Jahr.
 
 **Ist Finanzguru ohne Bankverbindung nutzbar?**
 
@@ -1966,7 +1983,7 @@ Ziel sind drei bis sechs Monatsausgaben für das Notwendige. Wenn das zu weit en
 
 ## Verwandte Ratgeber
 
-- [Gemeinsames Haushaltsbuch für Paare ohne Streit](/blog/de/gemeinsames-haushaltsbuch/)
+- [Gemeinsames Haushaltsbuch für Paare: Modelle und App](/blog/de/gemeinsames-haushaltsbuch/)
 - [Umschlagmethode: Das System gegen Mehrausgaben](/blog/de/umschlagmethode/)
 - [Die 50-30-20-Regel: Ein praktischer Leitfaden](/blog/de/50-30-20-regel/)
 - [Ausgabenkategorien, die im Budget wirklich funktionieren](/blog/de/ausgabenkategorien/)
@@ -2114,12 +2131,20 @@ Nein. Ein eigener Parser liest die Datei, ohne Zustimmungsabfrage.
 
 Ja, im Importverlauf, 30 Tage lang.
 
-## Kassenbons scannen: warum die Posten zählen, nicht die Summe
+## Kassenbon scannen per App: Haushaltsbuch mit Einzelposten
 URL: https://ai-budget.pl/blog/de/kassenbons-scannen/
 
 Du hast den Kassenbon fotografiert, die App hat Betrag und Datum gespeichert, und das war's. Du weißt, dass du am Dienstag 47,80 Euro bei Rewe ausgegeben hast. Du weißt nicht, wie viel davon Milch war, wie viel Fleisch, und wie viel ein einmaliger Kauf, den du nie wieder machst. Die meisten Apps zum Kassenbons scannen hören genau hier auf: ein Foto plus eine Summe, als wäre das Thema damit erledigt.
 
 Das ist ein Fehler, und kein kleiner. Die Summe ist eine Zahl pro Monat. Die Posten auf dem Bon, Produkt für Produkt, mit Preis und Menge, sind Dutzende Datenpunkte, die zusammen etwas zeigen, was eine Summe nie kann: was tatsächlich teurer wird, wo du es am günstigsten bekommst, und ob der Preis auf dem heutigen Bon normal ist oder einen zweiten Blick wert.
+
+## Kassenbon scannen und im Haushaltsbuch speichern: so geht es
+
+1. Bon glatt hinlegen und fotografieren, oder ein Foto aus der Galerie bzw. ein PDF wählen.
+2. Händler, Datum, Posten und Summe prüfen und bei Bedarf korrigieren.
+3. Speichern. Die Ausgabe steht im Haushaltsbuch, das Bankkonto muss dafür nicht verbunden sein.
+
+Einen langen Bon kannst du in bis zu vier Teilen fotografieren, er wird als ein Einkauf gespeichert.
 
 ## Ein Foto und eine Summe reichen nicht
 
@@ -2172,18 +2197,27 @@ Du musst dafür keine Gewohnheit ändern. Der Bon landet ohnehin in der Tasche o
 ## FAQ
 
 **Ist es sicher, Kassenbons in einer App zu scannen?**
+
 Das Bon-Foto wird verarbeitet, um Händler, Datum, Betrag und Posten zu lesen, und das Ergebnis landet auf deinem eigenen Konto in der App. Du musst nichts von Hand eintippen und musst den Papierbon nicht länger aufheben, als du für alle Fälle möchtest.
 
 **Warum interessiert sich die App für einzelne Produkte statt nur für die Summe?**
+
 Weil die Summe nur zeigt, wie viel du ausgegeben hast, nicht wofür. Ohne einzelne Posten lässt sich keine persönliche Inflation aus deinen echten Käufen berechnen, keine Preise desselben Produkts zwischen Läden vergleichen und nicht prüfen, ob ein Posten auf einem Bon teurer ist als sonst.
 
 **Was passiert, wenn der Bon unleserlich oder zerknüllt ist?**
+
 Der Scan liest dann möglicherweise nicht alle Posten korrekt, manchmal auch gar keinen. In dem Fall korrigierst du die Daten von Hand auf dem Scan-Bildschirm, bevor du die Ausgabe speicherst. Handschriftliche Nachträge und stark verblasster Thermodruck sind die häufigsten Fälle, die eine Korrektur brauchen.
 
 **Baut eine manuell eingetippte Ausgabe ohne Scan auch eine Preishistorie auf?**
+
 Nein. Eine manuell eingetippte Ausgabe hat Betrag, Kategorie und Datum, aber keine Posten, und trägt deshalb nichts zu deiner persönlichen Inflation oder zum Preisvergleich zwischen Läden bei. Nur gescannte Bons mit erkannten Posten füttern diese Funktionen.
 
+**Was kostet das Scannen von Kassenbons?**
+
+Im kostenlosen Tarif von AI Budget Assistant sind 50 KI-Anfragen im Monat enthalten. Ein Bon-Foto verbraucht mit dem Standardmodell zwei davon, das reicht für etwa 25 Fotos. Pro enthält 300 Anfragen im Monat.
+
 **Kann ich Bons scannen, ohne die App zu öffnen?**
+
 Ja. Ein Bon-Foto, das an Telegram, WhatsApp oder den Bot auf Slack geschickt wird, wird von derselben Erkennung gelesen und landet auf demselben Konto wie ein Scan direkt in der App.
 
 ---

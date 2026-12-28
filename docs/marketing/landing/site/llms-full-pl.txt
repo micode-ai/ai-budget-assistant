@@ -4435,7 +4435,7 @@ Dokładnie do tego są stworzone wspólne konta rodzinne w AI Budget Assistant. 
 
 Ponieważ dodawanie jest szybkie, naprawdę się dzieje. Wydatek możesz dodać głosem, robiąc zdjęcie paragonu albo po prostu pisząc do asystenta zwykłym językiem. Jest też wspólny czat z AI, w którym możesz oznaczyć partnera przez @, żeby zwrócić uwagę na transakcję albo o coś zapytać, a samego asystenta możesz pytać "ile wydaliśmy razem w tym miesiącu?" albo "jak blisko jesteśmy celu wakacyjnego?" i dostać odpowiedź obejmującą transakcje obu osób. Bez ręcznego sumowania, bez eksportowania do arkusza.
 
-AI Budget Assistant jest darmowy na start, działa bezpośrednio w przeglądarce na [ai-budget.pl](https://ai-budget.pl) bez podawania karty, a także jest na [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) na Androida. Jeśli chcecie przetestować wspólny widok, oboje możecie być na nim w kilka minut.
+AI Budget Assistant jest darmowy na start, działa bezpośrednio w przeglądarce na [ai-budget.pl](https://ai-budget.pl) bez podawania karty, a także jest na [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) na Androida. Zaproszenie partnera na wspólne konto jest częścią płatnych planów: Pro pozwala na maksymalnie pięć osób na koncie, Business nie ma limitu.
 
 ## Spokojna comiesięczna rozmowa o pieniądzach
 
@@ -4463,7 +4463,7 @@ Większość kłótni o pieniądze bierze się z braku przejrzystości i poczuci
 
 **Jaka aplikacja jest najlepsza dla par do wspólnego budżetu?**
 
-Szukajcie takiej z prawdziwymi wspólnymi kontami, gdzie obie osoby zapisują wydatki z własnych telefonów i widzą te same żywe liczby, plus z rolami, żeby ustawić właściwy poziom dostępu. AI Budget Assistant to potrafi i dodaje wspólny czat z AI, którego możecie zapytać "ile wydaliśmy razem w tym miesiącu?". Jest darmowy na start w przeglądarce lub na Androidzie, bez podawania karty.
+Szukajcie takiej z prawdziwymi wspólnymi kontami, gdzie obie osoby zapisują wydatki z własnych telefonów i widzą te same żywe liczby, plus z rolami, żeby ustawić właściwy poziom dostępu. AI Budget Assistant to potrafi i dodaje wspólny czat z AI, którego możecie zapytać "ile wydaliśmy razem w tym miesiącu?". Jest darmowy na start w przeglądarce lub na Androidzie, bez podawania karty. Zaproszenie drugiej osoby na wspólne konto wymaga planu Pro lub Business.
 
 **Jak dzielić wydatki, jeśli jedno z nas zarabia więcej?**
 

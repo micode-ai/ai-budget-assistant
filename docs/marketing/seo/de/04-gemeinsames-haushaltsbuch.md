@@ -1,5 +1,5 @@
 ---
-title: "Gemeinsames Haushaltsbuch für Paare ohne Streit"
+title: "Gemeinsames Haushaltsbuch für Paare: Modelle und App"
 meta_description: "Ein gemeinsames Haushaltsbuch für Paare, das den Alltag übersteht: Modelle, die funktionieren, persönliche Puffer und eine geteilte Ansicht in Echtzeit."
 target_keyword: "gemeinsames Haushaltsbuch"
 slug: "gemeinsames-haushaltsbuch"
@@ -66,7 +66,20 @@ Genau dafür sind die geteilten Familienkonten in AI Budget Assistant gebaut. Je
 
 Weil das Erfassen schnell geht, passiert es auch wirklich. Du kannst eine Ausgabe einsprechen, ein Foto des Belegs machen oder sie einfach in normaler Sprache an den Assistenten tippen. Es gibt außerdem einen gemeinsamen KI-Chat, in dem du deinen Partner mit @ erwähnen kannst, um eine Buchung zu markieren oder eine Frage zu stellen, und du kannst den Assistenten Dinge fragen wie "Wie viel haben wir diesen Monat zusammen ausgegeben?" oder "Wie nah sind wir am Urlaubsziel?" und bekommst eine Antwort, die die Buchungen beider Personen umspannt. Kein manuelles Zusammenrechnen, kein Export in eine Tabelle.
 
-AI Budget Assistant ist kostenlos zu starten, läuft direkt im Browser unter [ai-budget.pl](https://ai-budget.pl) ohne Kartenpflicht und ist auch bei [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) für Android erhältlich. Wenn ihr die geteilte Ansicht testen wollt, könnt ihr beide in wenigen Minuten dabei sein.
+AI Budget Assistant ist kostenlos zu starten, läuft direkt im Browser unter [ai-budget.pl](https://ai-budget.pl) ohne Kartenpflicht und ist auch bei [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) für Android erhältlich. Den Partner in ein gemeinsames Konto einzuladen gehört zu den bezahlten Tarifen: Pro erlaubt bis zu fünf Personen pro Konto, Business beliebig viele.
+
+## Haushaltsbuch-App für Paare: gemeinsames Konto oder nur Ausgaben teilen?
+
+Paare suchen meist eines von zwei Dingen. Die Antwort entscheidet, welche App passt und was sie kostet.
+
+| | Gemeinsames Konto | Gruppe zum Aufteilen |
+|---|---|---|
+| Wofür | Ein Haushaltsbuch mit gemeinsamen Budgets und Zielen | Klären, wer wem was schuldet |
+| Passt zu | Voll gemeinsam oder „deins, meins und unseres“ | Getrennten Finanzen mit einzelnen gemeinsamen Kosten |
+| In AI Budget Assistant | Ab Pro, bis zu fünf Personen | In jedem Tarif kostenlos |
+| Braucht der Partner die App? | Ja, Android oder Browser | Nein, ein Link im Browser genügt |
+
+Beides kommt ohne Kontoanbindung aus: Ihr müsst eure Bankkonten weder untereinander noch mit der App verknüpfen. Ausgaben tragt ihr per Kassenbon-Foto, Sprache oder von Hand ein. Mehr dazu in [Haushaltsbuch-App ohne Bankverbindung](/blog/de/haushaltsbuch-app-ohne-bankverbindung/).
 
 ## Führt einmal im Monat ein ruhiges Geldgespräch
 
@@ -94,7 +107,11 @@ Die meisten Geldstreits entstehen aus fehlender Transparenz und einem Gefühl vo
 
 **Welche App eignet sich am besten für ein gemeinsames Budget?**
 
-Achtet auf eine mit echten geteilten Konten, bei der beide vom eigenen Handy aus eintragen und dieselben Echtzeit-Zahlen sehen, plus Rollensteuerung, um das richtige Zugriffslevel zu setzen. AI Budget Assistant kann das und ergänzt einen gemeinsamen KI-Chat, dem du "Wie viel haben wir diesen Monat zusammen ausgegeben?" stellen kannst. Kostenlos zu starten im Browser oder auf Android, ohne Kartenpflicht.
+Achtet auf eine mit echten geteilten Konten, bei der beide vom eigenen Handy aus eintragen und dieselben Echtzeit-Zahlen sehen, plus Rollensteuerung, um das richtige Zugriffslevel zu setzen. AI Budget Assistant kann das und ergänzt einen gemeinsamen KI-Chat, dem du "Wie viel haben wir diesen Monat zusammen ausgegeben?" stellen kannst. Kostenlos zu starten im Browser oder auf Android, ohne Kartenpflicht. Um eine zweite Person in ein gemeinsames Konto einzuladen, braucht ihr Pro oder Business.
+
+**Gibt es eine kostenlose Haushaltsbuch-App für Paare?**
+
+Zum reinen Aufteilen ja: Gruppen sind in AI Budget Assistant in jedem Tarif kostenlos, und der Partner braucht nur einen Link. Ein gemeinsames Konto mit gemeinsamen Budgets gibt es ab Pro.
 
 **Wie teilen wir Ausgaben, wenn einer von uns mehr verdient?**
 

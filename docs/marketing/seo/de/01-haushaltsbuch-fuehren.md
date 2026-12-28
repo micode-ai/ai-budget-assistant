@@ -150,7 +150,7 @@ Ziel sind drei bis sechs Monatsausgaben für das Notwendige. Wenn das zu weit en
 
 ## Verwandte Ratgeber
 
-- [Gemeinsames Haushaltsbuch für Paare ohne Streit](/blog/de/gemeinsames-haushaltsbuch/)
+- [Gemeinsames Haushaltsbuch für Paare: Modelle und App](/blog/de/gemeinsames-haushaltsbuch/)
 - [Umschlagmethode: Das System gegen Mehrausgaben](/blog/de/umschlagmethode/)
 - [Die 50-30-20-Regel: Ein praktischer Leitfaden](/blog/de/50-30-20-regel/)
 - [Ausgabenkategorien, die im Budget wirklich funktionieren](/blog/de/ausgabenkategorien/)

@@ -716,3 +716,4 @@ Newest last within each section.
 - 2026-12-22 ABA-1011: chat and vision calls moved to GPT-6 (Luna; Sol for `quality`); every call needs `NO_REASONING` and `max_completion_tokens` — `features/ai-engineering-conventions.md`.
 - 2026-12-22 ABA-1012: the voice digest is spoken by `gpt-audio-1.5`, and a recording whose transcript differs from the text is dropped — `features/voice-digest.md`.
 - 2026-12-23 ABA-1013: voice recognition moved to `gpt-transcribe`; Telegram voice failed for the `ua` and `br` locales because OpenAI wants ISO codes — `features/ai-engineering-conventions.md`.
+- 2026-12-29 ABA-1079: German articles use the searched words, and the couples article in ten languages stopped implying a shared account is free — `features/marketing-site.md`.

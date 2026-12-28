@@ -1,5 +1,5 @@
 ---
-title: "Kassenbons scannen: warum die Posten zählen, nicht die Summe"
+title: "Kassenbon scannen per App: Haushaltsbuch mit Einzelposten"
 meta_description: "Die meisten Apps zum Kassenbons scannen speichern nur ein Foto und eine Summe. So machen dich die einzelnen Posten auf dem Bon wirklich schlauer."
 target_keyword: "Kassenbons scannen"
 slug: "kassenbons-scannen"
@@ -13,6 +13,14 @@ date: "2026-08-11"
 Du hast den Kassenbon fotografiert, die App hat Betrag und Datum gespeichert, und das war's. Du weißt, dass du am Dienstag 47,80 Euro bei Rewe ausgegeben hast. Du weißt nicht, wie viel davon Milch war, wie viel Fleisch, und wie viel ein einmaliger Kauf, den du nie wieder machst. Die meisten Apps zum Kassenbons scannen hören genau hier auf: ein Foto plus eine Summe, als wäre das Thema damit erledigt.
 
 Das ist ein Fehler, und kein kleiner. Die Summe ist eine Zahl pro Monat. Die Posten auf dem Bon, Produkt für Produkt, mit Preis und Menge, sind Dutzende Datenpunkte, die zusammen etwas zeigen, was eine Summe nie kann: was tatsächlich teurer wird, wo du es am günstigsten bekommst, und ob der Preis auf dem heutigen Bon normal ist oder einen zweiten Blick wert.
+
+## Kassenbon scannen und im Haushaltsbuch speichern: so geht es
+
+1. Bon glatt hinlegen und fotografieren, oder ein Foto aus der Galerie bzw. ein PDF wählen.
+2. Händler, Datum, Posten und Summe prüfen und bei Bedarf korrigieren.
+3. Speichern. Die Ausgabe steht im Haushaltsbuch, das Bankkonto muss dafür nicht verbunden sein.
+
+Einen langen Bon kannst du in bis zu vier Teilen fotografieren, er wird als ein Einkauf gespeichert.
 
 ## Ein Foto und eine Summe reichen nicht
 
@@ -65,18 +73,27 @@ Du musst dafür keine Gewohnheit ändern. Der Bon landet ohnehin in der Tasche o
 ## FAQ
 
 **Ist es sicher, Kassenbons in einer App zu scannen?**
+
 Das Bon-Foto wird verarbeitet, um Händler, Datum, Betrag und Posten zu lesen, und das Ergebnis landet auf deinem eigenen Konto in der App. Du musst nichts von Hand eintippen und musst den Papierbon nicht länger aufheben, als du für alle Fälle möchtest.
 
 **Warum interessiert sich die App für einzelne Produkte statt nur für die Summe?**
+
 Weil die Summe nur zeigt, wie viel du ausgegeben hast, nicht wofür. Ohne einzelne Posten lässt sich keine persönliche Inflation aus deinen echten Käufen berechnen, keine Preise desselben Produkts zwischen Läden vergleichen und nicht prüfen, ob ein Posten auf einem Bon teurer ist als sonst.
 
 **Was passiert, wenn der Bon unleserlich oder zerknüllt ist?**
+
 Der Scan liest dann möglicherweise nicht alle Posten korrekt, manchmal auch gar keinen. In dem Fall korrigierst du die Daten von Hand auf dem Scan-Bildschirm, bevor du die Ausgabe speicherst. Handschriftliche Nachträge und stark verblasster Thermodruck sind die häufigsten Fälle, die eine Korrektur brauchen.
 
 **Baut eine manuell eingetippte Ausgabe ohne Scan auch eine Preishistorie auf?**
+
 Nein. Eine manuell eingetippte Ausgabe hat Betrag, Kategorie und Datum, aber keine Posten, und trägt deshalb nichts zu deiner persönlichen Inflation oder zum Preisvergleich zwischen Läden bei. Nur gescannte Bons mit erkannten Posten füttern diese Funktionen.
 
+**Was kostet das Scannen von Kassenbons?**
+
+Im kostenlosen Tarif von AI Budget Assistant sind 50 KI-Anfragen im Monat enthalten. Ein Bon-Foto verbraucht mit dem Standardmodell zwei davon, das reicht für etwa 25 Fotos. Pro enthält 300 Anfragen im Monat.
+
 **Kann ich Bons scannen, ohne die App zu öffnen?**
+
 Ja. Ein Bon-Foto, das an Telegram, WhatsApp oder den Bot auf Slack geschickt wird, wird von derselben Erkennung gelesen und landet auf demselben Konto wie ein Scan direkt in der App.
 
 ---
