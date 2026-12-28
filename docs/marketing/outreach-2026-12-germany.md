@@ -1,14 +1,15 @@
 # German review outreach (ABA-1079)
 
-Send from the owner's own mailbox, one site at a time, **after the new German Play listing is live**.
+Send one site at a time; the new German Play listing is live since 2026-12-29.
+Gmail inserts an old personal signature (phone, Skype): clear the body before typing.
 State the limits openly (no iOS app, no rating yet, shared account needs Pro): the editors test the app themselves.
-Do not offer money or a commission. The Pro access line is a promise: keep it only if you will grant it.
+Do not offer money, a commission or free Pro access (owner decision, 2026-12-29). Paid ads: declined for now.
 
 | Site | Contact (published on the site) | What we know | Sent | Reply |
 |---|---|---|---|---|
-| finanzwissen.de | info@finanzwissen.de | Tests 10 apps itself, updated 2026-10-22; only one is described as reading receipts automatically; no guest posts, no submission form | | |
-| financer.de | team@financer.com, form at /kontakt/ | Comparison page, does not mention receipt scanning; may earn referral fees | | |
-| finanz-junkie.de | address in /impressum/ | Blog test, updated 2026-06-06, does not mention receipt scanning | | |
+| finanzwissen.de | info@finanzwissen.de | Tests 10 apps itself, updated 2026-10-22; only one is described as reading receipts automatically; no guest posts, no submission form | 2026-12-29 | |
+| financer.de | team@financer.com, form at /kontakt/ | Comparison page, does not mention receipt scanning; may earn referral fees | 2026-12-29 | |
+| finanz-junkie.de | address in /impressum/ | Blog test, updated 2026-06-06, does not mention receipt scanning | 2026-12-29 | |
 
 Not contacted: geldverstehen.de (compares 19 apps, but publishes its own), couples lists by GoodShare, Boney, heyFinance
 (competitors).
@@ -29,13 +30,13 @@ Kurz die Fakten für einen möglichen Test:
 - zur Erkennung wird das Bonfoto an einen KI-Dienst übertragen
 - die App ist noch jung und hat bei Google Play noch keine sichtbare Bewertung
 
-Würden Sie sich die App für die nächste Aktualisierung ansehen? Für den Test schalte ich Ihnen gern Pro frei. Eine Provision oder Bezahlung biete ich nicht an, es geht mir um eine ehrliche Einschätzung, auch wenn sie kritisch ausfällt.
+Würden Sie sich die App für die nächste Aktualisierung ansehen? Eine Provision oder Bezahlung biete ich nicht an, es geht mir um eine ehrliche Einschätzung, auch wenn sie kritisch ausfällt.
 
 https://ai-budget.pl/de/
 https://play.google.com/store/apps/details?id=com.budget.assistant&hl=de
 
 Viele Grüße
-[Name], Entwickler von AI Budget (MiCode)
+Mikhail Peraviortkin, Entwickler von AI Budget (MiCode)
 
 ## financer.de
 
@@ -43,16 +44,16 @@ Viele Grüße
 
 Guten Tag,
 
-ich habe Ihren Vergleich der Haushaltsbuch-Apps gelesen. Das Erfassen per Kassenbon kommt darin bisher nicht vor, deshalb möchte ich Ihnen meine App AI Budget vorschlagen. Man fotografiert den Bon, und die App trägt Händler, Artikel und Beträge ein. Das hilft vor allem Leuten, die ihr Bankkonto nicht verknüpfen wollen.
+ich habe Ihren Vergleich der Haushaltsbuch-Apps auf financer.de gelesen. Das Erfassen per Kassenbon kommt darin bisher nicht vor, deshalb möchte ich Ihnen meine App AI Budget vorschlagen. Man fotografiert den Bon, und die App trägt Händler, Artikel und Beträge ein. Das hilft vor allem Leuten, die ihr Bankkonto nicht verknüpfen wollen.
 
-AI Budget läuft auf Android und im Browser, auf Deutsch, bisher nicht als iOS-App. Die kostenlose Version enthält 50 KI-Anfragen im Monat, Pro kostet 4,99 US-Dollar. Zur Erkennung wird das Bonfoto an einen KI-Dienst übertragen. Ein Partnerprogramm habe ich nicht.
+AI Budget läuft auf Android und im Browser, auf Deutsch, bisher nicht als iOS-App. Die kostenlose Version enthält 50 KI-Anfragen im Monat, Pro kostet 4,99 US-Dollar im Monat. Zur Erkennung wird das Bonfoto an einen KI-Dienst übertragen. Ein Partnerprogramm habe ich nicht.
 
-Wäre das etwas für Ihre nächste Aktualisierung? Pro schalte ich Ihnen zum Testen gern frei.
+Wäre das etwas für Ihre nächste Aktualisierung?
 
 https://ai-budget.pl/de/
 
 Viele Grüße
-[Name], Entwickler von AI Budget (MiCode)
+Mikhail Peraviortkin, Entwickler von AI Budget (MiCode)
 
 ## finanz-junkie.de
 
@@ -60,13 +61,13 @@ Viele Grüße
 
 Guten Tag,
 
-in Ihrem Test der Budget-Apps habe ich nichts zum Scannen von Kassenbons gefunden. Genau das ist der Schwerpunkt meiner App AI Budget: Bon fotografieren, und Händler, Artikel und Beträge stehen im Haushaltsbuch, ohne Kontoanbindung.
+in Ihrem Test der Budget-Apps auf finanz-junkie.de habe ich nichts zum Scannen von Kassenbons gefunden. Genau das ist der Schwerpunkt meiner App AI Budget: Bon fotografieren, und Händler, Artikel und Beträge stehen im Haushaltsbuch, ohne Kontoanbindung.
 
-Es gibt sie für Android und im Browser, auf Deutsch, bisher nicht für iOS. Kostenlos sind 50 KI-Anfragen im Monat enthalten, Pro kostet 4,99 US-Dollar. Das Bonfoto geht zur Erkennung an einen KI-Dienst.
+Es gibt sie für Android und im Browser, auf Deutsch, bisher nicht für iOS. Kostenlos sind 50 KI-Anfragen im Monat enthalten, Pro kostet 4,99 US-Dollar im Monat. Das Bonfoto geht zur Erkennung an einen KI-Dienst.
 
-Hätten Sie Lust, sie auszuprobieren? Ich schalte Ihnen Pro dafür frei und freue mich auch über Kritik.
+Hätten Sie Lust, sie auszuprobieren? Ich freue mich auch über Kritik.
 
 https://ai-budget.pl/de/
 
 Viele Grüße
-[Name], Entwickler von AI Budget (MiCode)
+Mikhail Peraviortkin, Entwickler von AI Budget (MiCode)
