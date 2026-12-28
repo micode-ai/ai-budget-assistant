@@ -82,6 +82,8 @@ Things learned doing it, for the next refresh:
   so never pick screenshots from the library by name — upload them from the language's folder.
 - Each translation also has a *Spatial XR video* field with the same placeholder as *Video*;
   a URL in the XR field fails validation ("Video must be 360°, 180° or 3D").
+- **Managed publishing is on:** after Google approves a change it waits in *Publishing overview* until someone
+  presses Publish. DE_Listing covers Germany, Austria and Liechtenstein, not Switzerland, which gets the default listing.
 - The review step asks for an *AI asset declaration*; answered "Don't label assets" (real app
   screenshots composed by scripts, no generated imagery).
 - **Custom store listings override the main listing by COUNTRY, whatever the device language.**

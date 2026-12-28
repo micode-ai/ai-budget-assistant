@@ -646,6 +646,7 @@ Newest last within each section.
 - 2026-12-28 · [ABA-1076](https://github.com/micode-ai/ai-budget-assistant/issues/1119) — inbound-mail audit cleared (mailauth, mailparser, domutils override); a workspace's npm overrides do not apply at the root, so CI tests a slightly different tree than the container · features/inbound-e-receipts.md
 - 2026-12-28 · [ABA-1077](https://github.com/micode-ai/ai-budget-assistant/issues/1120) — `last_sync_at` keeps only the latest activity, so "previous 7 days" counts users who went quiet, not last week's active users · features/growth-digest.md
 - 2026-12-28 · [ABA-1078](https://github.com/micode-ai/ai-budget-assistant/issues/1121) — public copy promised the AI connector can never write, which stopped being true with ABA-990; it now has its own `/mcp/` page; people search for a statement on the phone, not for Excel · features/marketing-site.md, features/mcp-connector.md
+- 2026-12-28 · [ABA-1079](https://github.com/micode-ai/ai-budget-assistant/issues/1122) — the app was absent from German Play searches; the listing now uses the words people type, and the default listing had kept an older German text than the custom one · features/marketing-site.md
 
 ## Queries
 

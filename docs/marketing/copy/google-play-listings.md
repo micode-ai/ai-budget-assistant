@@ -373,59 +373,53 @@ Reprenez le contrôle de votre argent, seul ou à plusieurs. Téléchargez AI Bu
 
 **App name (≤30):**
 ```
-AI Budget: KI-Haushaltsbuch
+Haushaltsbuch & Bon: AI Budget
 ```
 
 **Short (≤80):**
 ```
-KI-Haushaltsbuch ohne Bankverbindung: Kassenbon scannen, Kontoauszug laden.
+Haushaltsbuch ohne Kontoanbindung: Kassenbon scannen, Ausgaben im Blick.
 ```
 
 **Full (≤4000):**
 ```
-Ein Haushaltsbuch mit KI, das nie dein Bankkonto anzapft. AI Budget Assistant vereint Ausgaben, Budgets, Ziele, Schulden, Abos und den Import deiner Kontoauszüge in einer App, ohne Bank-Login, ohne PSD2-Zugriff. Die KI nimmt dir die Fleißarbeit ab. Allein oder mit der Familie in Echtzeit.
+Haushaltsbuch ohne Kontoanbindung: Kassenbon fotografieren, fertig. Die KI liest Händler, Artikel und Betrag aus dem Bon, und deine Ausgaben landen in der passenden Kategorie. Allein, für Paare oder für die ganze Familie, ohne Bank-Login.
 
-Sprich mit deinem Geld:
-„Wie viel habe ich für Lebensmittel ausgegeben?" — Antwort in Sekunden.
+Frag dein Haushaltsbuch einfach:
+„Wie viel habe ich für Lebensmittel ausgegeben?“ Die Antwort kommt in Sekunden.
 
-EINE APP FÜR ALLES
-• Ausgaben und Einnahmen mit Kategorien, Tags und Projekten
-• Flexible Budgets mit vollständiger Historie
-• Sparziele, Schulden und Investment-Tracker
-• Abo-Manager mit Abbuchungskalender
+KASSENBON SCANNEN
+• Kassenbon fotografieren: Die KI liest Artikel, Preise und Händler
+• Ausgaben auch per Sprache, Text oder von Hand eintragen
+• Preise einzelner Artikel über mehrere Einkäufe vergleichen
+
+HAUSHALTSBUCH OHNE KONTOANBINDUNG
+• Kein Bank-Login, keine Bankverbindung, kein Zugriff auf dein Konto
+• Auf Wunsch lädst du selbst den Kontoauszug deiner Bank hoch
+• Sparkasse, Volksbank / Raiffeisenbank, DKB, ING, comdirect, Commerzbank, N26, Revolut und Wise werden direkt erkannt
+• Andere Banken: CSV mit Spaltenzuordnung oder PDF-Kontoauszug
+• Jeder Import lässt sich rückgängig machen
+
+GEMEINSAMES HAUSHALTSBUCH FÜR PAARE UND FAMILIEN
+• Ein geteiltes Konto: Alle sehen dieselben Ausgaben und Budgets
+• Rollen: Eigentümer, Bearbeiter, Betrachter
+• Gemeinsame Einkaufsliste
+• Gemeinsames Konto mit mehreren Mitgliedern ab Pro
+• Gruppen zum Aufteilen von Ausgaben mit Partner, WG oder Freunden: in jedem Tarif kostenlos
+
+BUDGET UND ÜBERBLICK
+• Budgets pro Kategorie mit Verlauf
+• Sparziele, Schulden und Abos im Blick
+• Auswertung nach Kategorie und Händler
 • Mehrere Währungen mit aktuellen Wechselkursen
 
-DEIN KI-FINANZASSISTENT
-• Ausgaben per Sprache oder Text erfassen — ohne Formulare
-• Beleg scannen: Die KI liest Artikel, Betrag und Händler
-• Frag in normaler Sprache, sofortige Antwort
-• Smarte Warnungen erkennen Doppelbuchungen und Preisanstiege
-• Ein Finanz-Gesundheitswert zeigt deinen Stand auf einen Blick
+AUF ALLEN GERÄTEN
+• Android-App und Web-Version für Tablet und PC
+• Ausgaben auch offline eintragen, abgeglichen wird, sobald du online bist
 
-GEMEINSAM BUDGETIEREN
-• Geteiltes Konto: alle sehen dasselbe Geld in Echtzeit
-• Jeden KI-Chat zum Gruppenchat machen, mit @ erwähnen
-• Rollen: Eigentümer, Bearbeiter, Betrachter
+Du kannst das Haushaltsbuch kostenlos nutzen, mit 50 KI-Anfragen im Monat. Pro und Business bieten höhere KI-Limits, gemeinsame Konten und weitere Funktionen.
 
-OHNE BANKVERBINDUNG
-• Kein Bank-Login und kein Kontozugriff: du lädst nur den CSV-Export deiner Bank hoch
-• Sparkasse, Volksbank / Raiffeisenbank, DKB, ING, comdirect, Commerzbank, N26, Revolut und Wise werden direkt erkannt
-• Andere Banken: Spalten automatisch zuordnen, auch PDF-Kontoauszüge
-• Intelligente Dublettenerkennung
-• Jeden Import mit einem Tipp rückgängig machen
-
-DAS GANZE BILD
-• Ausgabentrends, Aufschlüsselung nach Kategorie und Händler
-• KI-Insights, die das Wichtige erkennen
-• Auf Smartphone, Tablet und im Web
-
-PRIVAT UND OFFLINE-FIRST
-• Überall erfassen — synchronisiert, sobald du online bist
-• In 11 Sprachen verfügbar
-
-Kostenlos starten. Pro und Business: höhere KI-Limits, mehr Mitglieder und erweiterte Tools.
-
-Übernimm die Kontrolle über dein Geld — allein oder gemeinsam. Lade AI Budget Assistant.
+Scanne deinen ersten Kassenbon und sieh, wohin dein Geld geht.
 ```
 
 ---

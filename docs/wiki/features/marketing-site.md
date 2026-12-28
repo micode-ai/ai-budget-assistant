@@ -458,6 +458,14 @@ stay inside the pillars; separate glossary pages would compete with them.
 ## Known gaps
 
 - The three generators keep parallel notions of the language list and of which topics exist;
+**German Play listing rewritten ([ABA-1079](https://github.com/micode-ai/ai-budget-assistant/issues/1122), sent for review 2026-12-28).** The name now
+opens with the head keyword ("Haushaltsbuch & Bon: AI Budget") and the text says "ohne Kontoanbindung", which
+Google's suggestions show far more than "ohne Bankverbindung". Baseline before the change: absent from the 28-30 Play
+results in Germany for "Haushaltsbuch", "Haushaltsbuch ohne Bankverbindung", "Kassenbon Scanner", "Kassenbon
+Haushaltsbuch", "Ausgaben Tracker KI" and "gemeinsames Haushaltsbuch"; 16th for "AI Budget"; 1 German store visitor in
+the 28 days to 2026-12-27. A competitor with 500+ installs (Kobu) did rank, so installs alone do not explain it. A
+shared account needs Pro (Free has one member), so copy that courts couples must say so; groups are free.
+
   nothing cross-checks them.
 - `sameAs` still lacks a LinkedIn company page and Crunchbase — neither exists yet (ABA-716 searched;
   mi-code.pl links only the founder's personal LinkedIn, which is on the author node). The
