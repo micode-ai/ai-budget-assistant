@@ -5,6 +5,7 @@ import * as tagRepo from '@/db/tagRepository';
 import { useAccountStore } from './accountStore';
 import { api } from '@/services/api';
 import { maybeEncrypt, maybeDecrypt } from '@/services/encryptionHelper';
+import { encryptedName, sendUpdate } from '@/services/encryptedWrite';
 
 interface TagState {
   tags: Tag[];
@@ -66,7 +67,7 @@ export const useTagStore = create<TagState>((set, get) => ({
     // Fire-and-forget: sync to server with encryption. Send the local id as
     // clientId so the server can resolve client-supplied tag ids back to its PK.
     maybeEncrypt('tag', { name }, accountId).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
-      api.createTag({ name: encPayload.name ?? name, color, icon, clientId: id, encryptedPayload, encryptionKeyVersion } as any);
+      api.createTag({ name: encPayload.name ?? encryptedName(id), color, icon, clientId: id, encryptedPayload, encryptionKeyVersion } as any);
     }).catch(() => {});
     return tag;
   },
@@ -77,7 +78,7 @@ export const useTagStore = create<TagState>((set, get) => ({
     const updated = { ...tag, ...updates, updatedAt: new Date() };
     await tagRepo.upsertTag(updated);
     set({ tags: get().tags.map(t => t.id === id ? updated : t) });
-    api.updateTag(id, updates).catch(() => {});
+    sendUpdate('tag', updates, updated, updated.accountId, (body) => api.updateTag(id, body)).catch(() => {});
   },
 
   deleteTag: async (id: string) => {
@@ -123,7 +124,8 @@ export const useTagStore = create<TagState>((set, get) => ({
     const built: Tag[] = [];
     for (const tag of serverTags) {
       // Decrypt encrypted fields if present
-      const decrypted = await maybeDecrypt('tag', tag, tag.accountId);
+      const known = get().tags.find((t) => t.id === (tag.clientId ?? tag.id));
+      const decrypted = await maybeDecrypt('tag', tag, tag.accountId, known);
 
       const entity: Tag = {
         // Converge to the server's clientId when it has one, so a tag created on

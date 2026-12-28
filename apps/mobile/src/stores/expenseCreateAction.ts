@@ -12,8 +12,9 @@ import { addExpenseToProject } from '@/db/projectRepository';
 import * as tripExpenseShareRepository from '@/db/tripExpenseShareRepository';
 import { api } from '@/services/api';
 import { maybeEncrypt } from '@/services/encryptionHelper';
+import { markReadable } from '@/services/readableRows';
 import { lineDiscountOf } from '@/features/expenses/itemDiscount';
-import { categoryPushRef } from '@/features/categories/categoryPushRef';
+import { categoryPushRef, isPrivateName } from '@/features/categories/categoryPushRef';
 import { useAccountStore } from './accountStore';
 import { useCategoryStore } from './categoryStore';
 import { useGamificationStore } from './gamificationStore';
@@ -167,7 +168,7 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
       const resolveCatId = (catId: string | undefined) => {
         if (!catId) return undefined;
         const cat = catStore.getCategoryById(catId);
-        return cat?.name || catId;
+        return (!isPrivateName(cat) && cat?.name) || catId;
       };
       // Item-level categoryId (receipt category splits, ABA) addresses a
       // category by the client's own local id — resolved to its name the same
@@ -192,6 +193,7 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
       }));
       updateExpenseInDb(id, {}, new Date(), 'synced').catch(() => {});
 
+      markReadable('expense', id);
       maybeEncrypt('expense', {
         description: newExpense.description,
         notes: newExpense.notes,
@@ -205,8 +207,8 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
       }, accountId).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
         const body: CreateBody = {
           localId: id,
-          amount: encPayload.amount ?? newExpense.amount,
-          discountAmount: encPayload.discountAmount ?? newExpense.discountAmount,
+          amount: encPayload.amount,
+          discountAmount: encPayload.discountAmount,
           // Deliberately NOT through encPayload: depositAmount is in neither
           // ENCRYPTION_FIELDS tier and is not fed to maybeEncrypt, so a tier-2
           // account stores its deposit in clear. Known gap — see CLAUDE.md.
@@ -217,9 +219,9 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
           isPrivate: newExpense.isPrivate,
           privateUntil: newExpense.privateUntil,
           currencyCode: newExpense.currencyCode,
-          description: encPayload.description ?? newExpense.description,
-          notes: encPayload.notes ?? newExpense.notes,
-          merchant: encPayload.merchant ?? newExpense.merchant,
+          description: encPayload.description,
+          notes: encPayload.notes,
+          merchant: encPayload.merchant,
           // For E2EE accounts the encrypted plaintext comes back zeroed (numbers) /
           // nulled (strings) — use encPayload values directly, never fall back to the
           // plaintext name (that would leak an encrypted field).
@@ -253,7 +255,7 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
           splits: splits?.length ? splits.map(s => ({ ...s, categoryId: resolveCatId(s.categoryId) || s.categoryId })) : undefined,
           isDebt: newExpense.isDebt || undefined,
           isDebtRepayment: newExpense.isDebtRepayment || undefined,
-          debtContactName: encPayload.debtContactName ?? newExpense.debtContactName,
+          debtContactName: encPayload.debtContactName,
           debtDueDate: newExpense.debtDueDate instanceof Date ? newExpense.debtDueDate.toISOString() : newExpense.debtDueDate,
           relatedDebtIncomeId: newExpense.relatedDebtIncomeId,
           isRecurring: newExpense.isRecurring || undefined,

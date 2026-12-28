@@ -53,6 +53,8 @@ A criptografia funciona em dois níveis:
 
 **Os recursos do servidor** (análises, alertas de orçamento, insights de IA) continuam funcionando porque os valores e as datas continuam acessíveis.
 
+Nos nomes obrigatórios (categorias, tags, projetos, orçamentos), o servidor recebe um código no lugar. Tudo o que o próprio servidor escreve, como relatórios ou respostas dos bots, mostra esse código em vez do nome.
+
 ### Nível 2 — Criptografia total (opcional)
 
 Tudo o que está no Nível 1, mais:

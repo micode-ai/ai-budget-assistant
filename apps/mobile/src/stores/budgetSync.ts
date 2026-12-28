@@ -26,6 +26,7 @@ import {
 import { setLastSyncTime } from '@/db/syncMetadataRepository';
 import { api } from '@/services/api';
 import { maybeDecrypt, maybeEncrypt } from '@/services/encryptionHelper';
+import { encryptedName } from '@/services/encryptedWrite';
 import { useAccountStore } from './accountStore';
 import { resolveCategoryName } from './budgetCrudActions';
 
@@ -61,8 +62,8 @@ export async function syncPendingBudgetsAction(set: StoreSet, get: StoreGet): Pr
 
       await api.createBudget({
         localId: budget.localId || budget.id,
-        name: encPayload.name ?? budget.name,
-        amount: encPayload.amount ?? budget.amount,
+        name: encPayload.name ?? encryptedName(budget.localId || budget.id),
+        amount: encPayload.amount,
         currencyCode: budget.currencyCode,
         period: budget.period,
         startDate: budget.startDate instanceof Date ? budget.startDate.toISOString() : budget.startDate,
@@ -110,7 +111,8 @@ export async function syncBudgetsFromServer(
     if (Array.isArray(serverBudgets)) {
       for (const sb of serverBudgets) {
         // Decrypt encrypted fields if present
-        const decrypted = await maybeDecrypt('budget', sb, sb.accountId);
+        const local = localBudgets.find((b) => b.id === (sb.clientId || sb.id));
+        const decrypted = await maybeDecrypt('budget', sb, sb.accountId, local);
 
         const budget: Budget = {
           id: sb.clientId || sb.id,

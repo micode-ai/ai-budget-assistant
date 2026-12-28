@@ -60,7 +60,8 @@ export async function syncWalletFromServer(
     if (Array.isArray(serverBalances)) {
       for (const sb of serverBalances) {
         // Decrypt encrypted fields if present
-        const decryptedBal = await maybeDecrypt('walletBalance', sb, sb.accountId);
+        const known = get().walletBalances.find((b) => b.id === (sb.clientId || sb.id));
+        const decryptedBal = await maybeDecrypt('walletBalance', sb, sb.accountId, known);
 
         const balance: WalletBalance = {
           id: sb.clientId || sb.id,
@@ -87,7 +88,8 @@ export async function syncWalletFromServer(
     if (Array.isArray(serverExchanges)) {
       for (const se of serverExchanges) {
         // Decrypt encrypted fields if present
-        const decryptedExch = await maybeDecrypt('currencyExchange', se, se.accountId);
+        const known = get().exchanges.find((e) => e.id === (se.clientId || se.id));
+        const decryptedExch = await maybeDecrypt('currencyExchange', se, se.accountId, known);
 
         const exchange: CurrencyExchange = {
           id: se.clientId || se.id,

@@ -2988,6 +2988,8 @@ Le chiffrement fonctionne en deux niveaux :
 
 **Les fonctionnalites serveur** (analyses, alertes de budget, aperçus IA) continuent de fonctionner car les montants et les dates restent accessibles.
 
+Pour les noms obligatoires (catégories, étiquettes, projets, budgets), le serveur reçoit un code à la place. Tout ce que le serveur rédige lui-même, comme les rapports ou les réponses des bots, affiche ce code au lieu du nom.
+
 ### Niveau 2 — Chiffrement complet (optionnel)
 
 Tout ce qui est dans le Niveau 1, plus :

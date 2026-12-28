@@ -17,7 +17,8 @@ import { setLastSyncTime } from '@/db/syncMetadataRepository';
 import { useAccountStore } from './accountStore';
 import { useAuthStore } from './authStore';
 import { api } from '@/services/api';
-import { maybeEncrypt, maybeDecrypt } from '@/services/encryptionHelper';
+import { canEncryptFor, maybeEncrypt, maybeDecrypt } from '@/services/encryptionHelper';
+import { encryptedName, sendUpdate } from '@/services/encryptedWrite';
 
 // Accounts whose default categories have been seeded and color-patched in this
 // session. Avoids re-running 18 sequential `categoryExistsById` SELECTs + a
@@ -129,6 +130,7 @@ async function findServerCategoryTwin(
         // this point has no references, and its key twin is the account's real
         // standard category, which deleting the seed must not take with it.
         (c.name === category.name ||
+          c.clientId === category.id ||
           (!!category.systemKey && !category.id.startsWith('default-') && c.systemKey === category.systemKey)),
     );
     return twin ? { id: twin.id } : null;
@@ -407,7 +409,7 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
       const { payload: encPayload, encryptedPayload, encryptionKeyVersion } =
         await maybeEncrypt('category', { name }, accountId);
       const created = await api.createCategory({
-        name: encPayload.name ?? name,
+        name: encPayload.name ?? encryptedName(id),
         icon,
         color,
         type,
@@ -453,7 +455,13 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
     const superseded = new Set<string>();
     for (const cat of serverCategories) {
       // Decrypt encrypted fields if present
-      const decrypted = await maybeDecrypt('category', cat, cat.accountId);
+      // SQLite too: the first pull of a session runs before the store is filled.
+      const known =
+        get().categories.find((c) => c.id === cat.id || c.id === cat.clientId) ??
+        (cat.encryptedPayload
+          ? ((await getCategoryById(cat.id)) ?? (cat.clientId ? await getCategoryById(cat.clientId) : null))
+          : null);
+      const decrypted = await maybeDecrypt('category', cat, cat.accountId, known);
       const accountIdForRow = cat.accountId || useAccountStore.getState().currentAccountId || '';
 
       // A row this device created offline is stored under its clientId as the
@@ -770,8 +778,19 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
     // Server best-effort. 404 = the row exists only on this device (delete
     // already tolerates this); patch the server twin by name+type instead so
     // the edit survives the next server pull. Other failures propagate.
+    const encryptFor = current && !current.isSystem ? (current.accountId ?? '') : '';
+    // An unchanged name is not re-sent encrypted: the placeholder would read as a rename.
+    const { name: sameName, ...withoutName } = data;
+    const changes =
+      sameName !== undefined && sameName === current?.name && encryptFor && canEncryptFor(encryptFor)
+        ? withoutName
+        : data;
+    let sent: any = changes;
     try {
-      await api.updateCategory(id, data);
+      await sendUpdate('category', changes, merged as typeof changes & { id: string }, encryptFor, (body) => {
+        sent = body;
+        return api.updateCategory(id, body);
+      });
     } catch (error: any) {
       // 409 = the server refused the name because another category of this
       // account and type already holds it. Unlike a transport failure this is
@@ -802,10 +821,10 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
           (c: any) =>
             !c.isDeleted &&
             c.type === merged.type &&
-            (names.has(c.name) || (!!current?.systemKey && c.systemKey === current.systemKey)),
+            (c.clientId === id || names.has(c.name) || (!!current?.systemKey && c.systemKey === current.systemKey)),
         );
         if (twin) {
-          await api.updateCategory(twin.id, data);
+          await api.updateCategory(twin.id, sent);
           await get().syncFromServer(serverCategories);
         }
       } catch {

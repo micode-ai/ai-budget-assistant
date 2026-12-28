@@ -53,6 +53,8 @@ A encriptação funciona em dois níveis:
 
 **As funcionalidades do servidor** (análise, alertas de orçamento, análises de IA) continuam a funcionar porque os montantes e as datas continuam acessíveis.
 
+Nos nomes obrigatórios (categorias, etiquetas, projetos, orçamentos), o servidor recebe um código em vez do nome. O que o próprio servidor escreve, como relatórios ou respostas dos bots, mostra esse código no lugar do nome.
+
 ### Nível 2 — Encriptação total (opcional)
 
 Tudo o que está no Nível 1 e ainda:

@@ -16,8 +16,10 @@ import {
 } from '@/db/budgetCategoryRepository';
 import { api } from '@/services/api';
 import { maybeEncrypt } from '@/services/encryptionHelper';
+import { encryptedName, sendUpdate } from '@/services/encryptedWrite';
 import { useAccountStore } from './accountStore';
 import { useCategoryStore } from './categoryStore';
+import { isPrivateName } from '@/features/categories/categoryPushRef';
 
 // Minimal store-state shape these actions need from useBudgetStore
 interface BudgetActionState {
@@ -41,7 +43,7 @@ type StoreGet = () => BudgetActionState;
 export function resolveCategoryName(categoryId: string | undefined): string | undefined {
   if (!categoryId) return undefined;
   const cat = useCategoryStore.getState().getCategoryById(categoryId);
-  return cat?.name || categoryId;
+  return (!isPrivateName(cat) && cat?.name) || categoryId;
 }
 
 export function addBudgetAction(
@@ -105,8 +107,8 @@ export function addBudgetAction(
   }, accountId).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
     return api.createBudget({
       localId: id,
-      name: encPayload.name ?? budgetData.name,
-      amount: encPayload.amount ?? budgetData.amount,
+      name: encPayload.name ?? encryptedName(id),
+      amount: encPayload.amount,
       currencyCode: budgetData.currencyCode,
       period: budgetData.period,
       startDate: budgetData.startDate instanceof Date ? budgetData.startDate.toISOString() : budgetData.startDate,
@@ -193,7 +195,10 @@ export function updateBudgetAction(
       }));
       delete apiUpdates.categoryAllocations;
     }
-    api.updateBudget(budget.serverId, apiUpdates).catch((e) =>
+    const serverId = budget.serverId;
+    sendUpdate('budget', apiUpdates, { ...budget, ...updates }, budget.accountId, (body) =>
+      api.updateBudget(serverId, body),
+    ).catch((e) =>
       console.error('Failed to sync budget update to server:', e),
     );
   }

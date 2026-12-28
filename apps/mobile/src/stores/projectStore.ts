@@ -5,6 +5,7 @@ import * as projectRepo from '@/db/projectRepository';
 import { useAccountStore } from './accountStore';
 import { api } from '@/services/api';
 import { maybeEncrypt, maybeDecrypt } from '@/services/encryptionHelper';
+import { encryptedName, sendUpdate } from '@/services/encryptedWrite';
 
 interface ProjectState {
   projects: Project[];
@@ -62,13 +63,13 @@ export const useProjectStore = create<ProjectState>((set, get) => ({
           }, p.accountId).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
             return api.createProject({
               localId: p.id,
-              name: encPayload.name ?? p.name,
-              description: encPayload.description ?? p.description,
+              name: encPayload.name ?? encryptedName(p.id),
+              description: encPayload.description,
               color: p.color,
               icon: p.icon,
               startDate: p.startDate?.toISOString(),
               endDate: p.endDate?.toISOString(),
-              budget: encPayload.budget ?? p.budget,
+              budget: encPayload.budget,
               currencyCode: p.currencyCode,
               encryptedPayload,
               encryptionKeyVersion,
@@ -123,9 +124,9 @@ export const useProjectStore = create<ProjectState>((set, get) => ({
       api.createProject({
         ...data,
         localId: id,
-        name: encPayload.name ?? data.name,
-        description: encPayload.description ?? data.description,
-        budget: encPayload.budget ?? data.budget,
+        name: encPayload.name ?? encryptedName(id),
+        description: encPayload.description,
+        budget: encPayload.budget,
         encryptedPayload,
         encryptionKeyVersion,
       } as any);
@@ -139,7 +140,9 @@ export const useProjectStore = create<ProjectState>((set, get) => ({
     const updated = { ...project, ...updates, updatedAt: new Date() };
     await projectRepo.upsertProject(updated);
     set({ projects: get().projects.map(p => p.id === id ? updated : p) });
-    api.updateProject(id, updates).catch(() => {});
+    sendUpdate('project', updates, updated, updated.accountId, (body) => api.updateProject(id, body)).catch(
+      () => {},
+    );
   },
 
   deleteProject: async (id: string) => {
@@ -194,7 +197,8 @@ export const useProjectStore = create<ProjectState>((set, get) => ({
       }
 
       // Decrypt encrypted fields if present
-      const decrypted = await maybeDecrypt('project', proj, proj.accountId);
+      const known = get().projects.find((p) => p.id === proj.id || p.id === localId);
+      const decrypted = await maybeDecrypt('project', proj, proj.accountId, known);
 
       const entity: Project = {
         id: proj.id,

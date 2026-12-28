@@ -8,6 +8,7 @@ import { generateUUID } from '@budget/shared-utils';
 import { upsertWalletBalance, softDeleteWalletBalance } from '@/db/walletRepository';
 import { api } from '@/services/api';
 import { maybeEncrypt } from '@/services/encryptionHelper';
+import { sendUpdate } from '@/services/encryptedWrite';
 import { useAccountStore } from './accountStore';
 import { useAuthStore } from './authStore';
 
@@ -78,7 +79,7 @@ export function setInitialBalanceAction(
     return api.setWalletBalance({
       localId: balanceToSave.localId,
       currencyCode,
-      initialAmount: encPayload.initialAmount ?? amount,
+      initialAmount: encPayload.initialAmount,
       encryptedPayload,
       encryptionKeyVersion,
     } as any);
@@ -112,11 +113,8 @@ export function updateInitialBalanceAction(
     upsertWalletBalance(balance).catch((e) =>
       console.error('Failed to update wallet balance in SQLite:', e),
     );
-    api.setWalletBalance({
-      localId: balance.localId,
-      currencyCode: balance.currencyCode,
-      initialAmount: amount,
-    }).catch((e) =>
+    const update = { localId: balance.localId, currencyCode: balance.currencyCode, initialAmount: amount };
+    sendUpdate('walletBalance', update, balance, balance.accountId, (body) => api.setWalletBalance(body)).catch((e) =>
       console.error('Failed to sync wallet balance update to server:', e),
     );
   }

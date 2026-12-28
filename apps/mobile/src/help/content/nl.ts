@@ -2999,6 +2999,8 @@ Versleuteling werkt in twee niveaus:
 
 **Serverfuncties** (analyse, budgetwaarschuwingen, AI-inzichten) blijven werken omdat bedragen en datums toegankelijk blijven.
 
+Voor verplichte namen (categorieën, tags, projecten, budgetten) ontvangt de server in plaats daarvan een code. Wat de server zelf opstelt, zoals rapporten of antwoorden van bots, toont die code in plaats van de naam.
+
 ### Niveau 2 — Volledige versleuteling (opt-in)
 
 Alles uit Niveau 1, plus:

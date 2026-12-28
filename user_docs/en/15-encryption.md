@@ -53,6 +53,8 @@ Encryption works in two tiers:
 
 **Server features** (analytics, budget alerts, AI insights) continue to work because amounts and dates remain accessible.
 
+For names that are required (categories, tags, projects, budgets) the server receives a code instead. Anything the server writes itself, such as reports or bot replies, shows that code in place of the name.
+
 ### Tier 2 — Full Encryption (opt-in)
 
 Everything in Tier 1, plus:

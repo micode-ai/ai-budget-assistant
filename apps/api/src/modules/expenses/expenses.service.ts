@@ -501,7 +501,10 @@ export class ExpensesService {
       // persisted item categories against the new amount; the split is removed
       // when they no longer reconcile. Runs inside the transaction so a failure
       // rolls the amount edit back rather than committing a drifted pair.
-      if (!mirrorOwned && dto.amount !== undefined && Number(dto.amount) !== Number(expense.amount)) {
+      // A 0 beside a ciphertext is the mask of an encrypted amount, not a new amount: rebuilding
+      // against it would wipe the split.
+      const amountMasked = !!dto.encryptedPayload && Number(dto.amount) === 0;
+      if (!mirrorOwned && !amountMasked && dto.amount !== undefined && Number(dto.amount) !== Number(expense.amount)) {
         await rebuildCategorySplits(tx, expense.id, Number(dto.amount));
       }
 

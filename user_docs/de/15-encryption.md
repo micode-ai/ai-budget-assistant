@@ -53,6 +53,8 @@ Die Verschlusselung funktioniert in zwei Stufen:
 
 **Server-Funktionen** (Analysen, Budget-Warnungen, KI-Insights) funktionieren weiterhin, da Betrage und Daten zuganglich bleiben.
 
+Für Pflichtnamen (Kategorien, Tags, Projekte, Budgets) erhält der Server stattdessen einen Code. Alles, was der Server selbst erstellt, etwa Berichte oder Bot-Antworten, zeigt diesen Code anstelle des Namens.
+
 ### Stufe 2 — Vollstandige Verschlusselung (optional aktivierbar)
 
 Alles aus Stufe 1, plus:

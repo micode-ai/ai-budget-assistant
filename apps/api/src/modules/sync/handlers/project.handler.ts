@@ -1,5 +1,6 @@
 import type { SyncChange } from '@budget/shared-types';
 import { SyncHandlerContext, SyncResult } from '../sync-types';
+import { changedFields, cipherColumns } from '../../../common/utils/encrypted-payload';
 
 export async function processProjectChange(
   ctx: SyncHandlerContext,
@@ -55,7 +56,7 @@ export async function processProjectChange(
         endDate: payload.endDate ? new Date(payload.endDate) : undefined,
         budget: payload.budget,
         currencyCode: payload.currencyCode,
-        ...encData,
+        ...cipherColumns(project, encData, changedFields(project, payload, ['name', 'description', 'budget'])),
         syncVersion: { increment: 1 },
       },
     });

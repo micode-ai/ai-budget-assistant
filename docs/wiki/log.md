@@ -631,6 +631,7 @@ Newest last within each section.
 - 2026-12-27 · [ABA-1061](https://github.com/micode-ai/ai-budget-assistant/issues/1104) — receipt prompts moved to `receipt-prompt.util.ts` and result normalization to `receipt-normalize.util.ts`, `OcrService` only orchestrates; new page `features/receipt-ocr.md`, moved paths fixed on four pages.
 - 2026-12-28 · [ABA-1062](https://github.com/micode-ai/ai-budget-assistant/issues/1105) — AI controller bodies are DTO classes with length caps; a body refused by validation on a metered route still costs quota. Page: features/api-authorization.
 - 2026-12-28 · [ABA-1063](https://github.com/micode-ai/ai-budget-assistant/issues/1106) — the global pipe 400s any ciphertext a DTO does not declare; an update that changes an encrypted column must also drop its ciphertext entry. New page `features/e2ee-write-contract.md`.
+- 2026-12-28 · [ABA-1064](https://github.com/micode-ai/ai-budget-assistant/issues/1107) — a `??` fallback on a masked value undoes the masking; a server that holds placeholders makes every pull path, embedded copies included, a way to lose local names. Page: `features/e2ee-write-contract.md`.
 
 ## Queries
 

@@ -25,6 +25,8 @@ import { withTransaction } from '@/db/client';
 import { api } from '@/services/api';
 import { useAccountStore } from './accountStore';
 import { maybeEncrypt, maybeDecrypt } from '@/services/encryptionHelper';
+import { markReadable, noteReadable } from '@/services/readableRows';
+import { sendUpdate, withSealedValues } from '@/services/encryptedWrite';
 import { useCategoryStore } from './categoryStore';
 import { useGamificationStore } from './gamificationStore';
 import { UNCATEGORIZED_CATEGORY_FILTER, countsAsUncategorized } from './categoryFilter';
@@ -216,7 +218,8 @@ export const useIncomeStore = create<IncomeState>()(
 
           const categoryUpserts = new Map<string, Parameters<typeof upsertCategory>[0]>();
           for (const si of serverIncomes) {
-            if (si.category && si.category.id && !categoryUpserts.has(si.category.id)) {
+            // An encrypted category is written by the category pull, which decrypts it.
+            if (si.category && si.category.id && !(si.category as { encryptedPayload?: string | null }).encryptedPayload && !categoryUpserts.has(si.category.id)) {
               const c = si.category;
               const cn = new Date();
               categoryUpserts.set(c.id, {
@@ -241,7 +244,7 @@ export const useIncomeStore = create<IncomeState>()(
           }
 
           // -------- PHASE B: decrypt every server record in parallel --------
-          const decryptedAll = await Promise.all(serverIncomes.map((si) => maybeDecrypt('income', si, si.accountId)));
+          const decryptedAll = await Promise.all(serverIncomes.map((si) => maybeDecrypt('income', si, si.accountId, localById.get(si.clientId || si.id))));
 
           // Child costs: the 800+ mark arrives as a server child PK; map it to
           // the local child id. Best effort — never fails the income pull.
@@ -370,6 +373,7 @@ export const useIncomeStore = create<IncomeState>()(
           // freshly-built server rows instead of dropping everything.
           const finalIncomes = merged.length > 0 ? merged : builtIncomes.filter((i) => !i.isDeleted);
           set({ incomes: finalIncomes, lastPullAt: Date.now(), lastPullAccountId: accountId });
+          builtIncomes.forEach((inc, i) => noteReadable('income', inc.id, decryptedAll[i]));
           setLastSyncTime(Date.now());
           _lastIncomesSyncAt = Date.now();
           _lastIncomesSyncedAccountId = accountId;
@@ -431,6 +435,7 @@ export const useIncomeStore = create<IncomeState>()(
         newIncome.categoryId ? await getCategoryFromDb(newIncome.categoryId) : null,
       );
 
+      markReadable('income', id);
       // Fire-and-forget server sync with encryption
       maybeEncrypt('income', {
         description: newIncome.description,
@@ -440,10 +445,10 @@ export const useIncomeStore = create<IncomeState>()(
       }, accountId).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
         return api.createIncome({
           localId: id,
-          amount: encPayload.amount ?? newIncome.amount,
+          amount: encPayload.amount,
           currencyCode: newIncome.currencyCode,
-          description: encPayload.description ?? newIncome.description,
-          notes: encPayload.notes ?? newIncome.notes,
+          description: encPayload.description,
+          notes: encPayload.notes,
           ...categoryRef,
           date: newIncome.date instanceof Date ? newIncome.date.toISOString() : newIncome.date,
           source: newIncome.source,
@@ -451,7 +456,7 @@ export const useIncomeStore = create<IncomeState>()(
           projectId: projectId || undefined,
           isDebt: newIncome.isDebt || undefined,
           isDebtRepayment: newIncome.isDebtRepayment || undefined,
-          debtContactName: encPayload.debtContactName ?? newIncome.debtContactName,
+          debtContactName: encPayload.debtContactName,
           debtDueDate: newIncome.debtDueDate instanceof Date ? newIncome.debtDueDate.toISOString() : newIncome.debtDueDate,
           relatedDebtExpenseId: newIncome.relatedDebtExpenseId,
           encryptedPayload,
@@ -508,7 +513,11 @@ export const useIncomeStore = create<IncomeState>()(
               )
             : Promise.resolve(updates);
         toServer
-          .then((payload) => api.updateIncome(id, payload))
+          .then((payload) =>
+            sendUpdate('income', payload, updatedIncome, updatedIncome.accountId, (body) =>
+              api.updateIncome(id, body),
+            ),
+          )
           .catch((e) =>
             // Expected offline; local SQLite already updated + marked pending.
             console.warn('Income update sync deferred (offline?):', e),
@@ -593,25 +602,26 @@ export const useIncomeStore = create<IncomeState>()(
             income.categoryId,
             income.categoryId ? await getCategoryFromDb(income.categoryId) : null,
           );
-          const { payload: encPayload, encryptedPayload, encryptionKeyVersion } = await maybeEncrypt('income', {
+          const { payload: encPayload, encryptedPayload, encryptionKeyVersion } = await maybeEncrypt('income', await withSealedValues('income', {
             description: income.description,
             notes: income.notes,
             amount: income.amount,
-          }, income.accountId);
+            debtContactName: income.debtContactName,
+          }, income.id, income.accountId), income.accountId);
 
           const childBenefitChildId = await serverChildRef(income.accountId, income.childBenefitChildId ?? null);
           await api.createIncome({
             localId: income.localId || income.id,
-            amount: encPayload.amount ?? income.amount,
+            amount: encPayload.amount,
             currencyCode: income.currencyCode,
-            description: encPayload.description ?? income.description,
-            notes: encPayload.notes ?? income.notes,
+            description: encPayload.description,
+            notes: encPayload.notes,
             ...categoryRef,
             date: income.date instanceof Date ? income.date.toISOString() : String(income.date),
             tagIds: tagIds.length ? tagIds : undefined,
             isDebt: income.isDebt || undefined,
             isDebtRepayment: income.isDebtRepayment || undefined,
-            debtContactName: income.debtContactName || undefined,
+            debtContactName: encPayload.debtContactName || undefined,
             debtDueDate: income.debtDueDate ? (income.debtDueDate instanceof Date ? income.debtDueDate.toISOString() : String(income.debtDueDate)) : undefined,
             relatedDebtExpenseId: income.relatedDebtExpenseId || undefined,
             // Child costs (800+): a mark is re-sent; a missing one is NOT sent as a

@@ -1,5 +1,6 @@
 import type { SyncChange } from '@budget/shared-types';
 import { SyncHandlerContext, SyncResult } from '../sync-types';
+import { changedFields, cipherColumns } from '../../../common/utils/encrypted-payload';
 
 export async function processTagChange(
   ctx: SyncHandlerContext,
@@ -23,7 +24,7 @@ export async function processTagChange(
     if (!tag) return { entityId: change.entityId, status: 'error', error: 'Tag not found' };
     const updated = await ctx.prisma.tag.update({
       where: { id: change.entityId },
-      data: { name: payload.name, color: payload.color, icon: payload.icon, ...encData, syncVersion: { increment: 1 } },
+      data: { name: payload.name, color: payload.color, icon: payload.icon, ...cipherColumns(tag, encData, changedFields(tag, payload, ['name'])), syncVersion: { increment: 1 } },
     });
     return { entityId: change.entityId, status: 'success', serverVersion: updated.syncVersion };
   }

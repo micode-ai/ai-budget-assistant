@@ -53,6 +53,8 @@ Szyfrowanie dziala w dwoch poziomach:
 
 **Funkcje serwera** (analityka, alerty budzetowe, wnioski AI) nadal dzialaja, poniewaz kwoty i daty pozostaja dostepne.
 
+W przypadku nazw wymaganych (kategorie, tagi, projekty, budżety) serwer otrzymuje zamiast nich kod. To, co serwer tworzy sam, na przykład raporty czy odpowiedzi botów, pokazuje ten kod zamiast nazwy.
+
 ### Poziom 2 — Pelne szyfrowanie (opcjonalne)
 
 Wszystko z Poziomu 1, plus:

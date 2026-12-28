@@ -39,6 +39,8 @@ import { getSplitsForExpenses, replaceSplitsForExpense } from '@/db/splitReposit
 import { upsertCategory } from '@/db/categoryRepository';
 import { api } from '@/services/api';
 import { maybeEncrypt, maybeDecrypt } from '@/services/encryptionHelper';
+import { noteReadable } from '@/services/readableRows';
+import { encryptionSource, withSealedValues } from '@/services/encryptedWrite';
 import { parseServerLocation } from '@/utils/location';
 import { useAccountStore } from './accountStore';
 import { isRetriableSyncError as isRetriable } from './syncRetry';
@@ -255,33 +257,38 @@ export async function syncPendingExpenses(
       const { payload: encPayload, encryptedPayload, encryptionKeyVersion } =
         await maybeEncrypt(
           'expense',
-          {
-            description: expense.description,
-            notes: expense.notes,
-            merchant: expense.merchant,
-            debtContactName: expense.debtContactName,
-            amount: expense.amount,
-            discountAmount: expense.discountAmount,
-            locationName: expense.location?.name,
-            locationLat: expense.location?.lat,
-            locationLng: expense.location?.lng,
-          },
+          await withSealedValues(
+            'expense',
+            {
+              description: expense.description,
+              notes: expense.notes,
+              merchant: expense.merchant,
+              debtContactName: expense.debtContactName,
+              amount: expense.amount,
+              discountAmount: expense.discountAmount,
+              locationName: expense.location?.name,
+              locationLat: expense.location?.lat,
+              locationLng: expense.location?.lng,
+            },
+            expense.id,
+            expense.accountId,
+          ),
           expense.accountId,
         );
 
       const created = await api.createExpense({
         localId: expense.localId || expense.id,
-        amount: encPayload.amount ?? expense.amount,
-        discountAmount: encPayload.discountAmount ?? expense.discountAmount,
+        amount: encPayload.amount,
+        discountAmount: encPayload.discountAmount,
         // Deliberately NOT through encPayload: depositAmount is in neither
         // ENCRYPTION_FIELDS tier and is not fed to maybeEncrypt, so a tier-2
         // account stores its deposit in clear. Known gap — see CLAUDE.md.
         depositAmount: expense.depositAmount,
         tipAmount: expense.tipAmount,
         currencyCode: expense.currencyCode,
-        description: encPayload.description ?? expense.description,
-        notes: encPayload.notes ?? expense.notes,
-        merchant: encPayload.merchant ?? expense.merchant,
+        description: encPayload.description,
+        notes: encPayload.notes,
+        merchant: encPayload.merchant,
         // For E2EE accounts the encrypted plaintext comes back zeroed (numbers) /
         // nulled (strings) — use encPayload values directly, never fall back to the
         // plaintext name (that would leak an encrypted field).
@@ -308,7 +315,7 @@ export async function syncPendingExpenses(
         privateUntil: expense.privateUntil,
         isDebt: expense.isDebt || undefined,
         isDebtRepayment: expense.isDebtRepayment || undefined,
-        debtContactName: encPayload.debtContactName ?? expense.debtContactName,
+        debtContactName: encPayload.debtContactName,
         debtDueDate: expense.debtDueDate
           ? expense.debtDueDate instanceof Date
             ? expense.debtDueDate.toISOString()
@@ -473,7 +480,8 @@ async function _doPullAndMerge(
       const projectUpserts = new Map<string, Parameters<typeof upsertProject>[0]>();
 
       for (const se of serverExpenses) {
-        if (se.category && se.category.id && !categoryUpserts.has(se.category.id)) {
+        // An encrypted category or project is written by its own pull, which decrypts it.
+        if (se.category && se.category.id && !(se.category as { encryptedPayload?: string | null }).encryptedPayload && !categoryUpserts.has(se.category.id)) {
           const c = se.category;
           const cn = new Date();
           categoryUpserts.set(c.id, {
@@ -497,7 +505,7 @@ async function _doPullAndMerge(
         }
         if (Array.isArray(se.categorySplits)) {
           for (const ss of se.categorySplits) {
-            if (ss.category && ss.category.id && !categoryUpserts.has(ss.category.id)) {
+            if (ss.category && ss.category.id && !(ss.category as { encryptedPayload?: string | null }).encryptedPayload && !categoryUpserts.has(ss.category.id)) {
               const c = ss.category;
               const cn = new Date();
               categoryUpserts.set(c.id, {
@@ -523,7 +531,7 @@ async function _doPullAndMerge(
         }
         if (Array.isArray(se.projectExpenses)) {
           for (const pe of se.projectExpenses) {
-            if (pe.project && pe.project.id && !projectUpserts.has(pe.project.id)) {
+            if (pe.project && pe.project.id && !(pe.project as { encryptedPayload?: string | null }).encryptedPayload && !projectUpserts.has(pe.project.id)) {
               const proj = pe.project;
               const pn = new Date();
               projectUpserts.set(proj.id, {
@@ -552,16 +560,17 @@ async function _doPullAndMerge(
 
       // ── PHASE B: decrypt every server record in parallel ──
       const decryptedAll = await Promise.all(
-        serverExpenses.map((se) => maybeDecrypt('expense', se, se.accountId)),
+        serverExpenses.map((se) => {
+          const local = localById.get(se.clientId || se.id);
+          return maybeDecrypt('expense', se, se.accountId, local && encryptionSource(local));
+        }),
       );
 
       // ── PHASE C: build Expense objects (pure JS, no DB) ──
       const builtExpenses: Expense[] = serverExpenses.map((se, i) => {
         const expenseId = se.clientId || se.id;
         const serverCategoryId = se.categoryId ?? se.category?.id ?? undefined;
-        const serverDiscount =
-          se.discountAmount != null ? Number(se.discountAmount) : undefined;
-        const serverDeposit =
+                const serverDeposit =
           se.depositAmount != null ? Number(se.depositAmount) : undefined;
         const serverTip = se.tipAmount != null ? Number(se.tipAmount) : undefined;
         const localExpense = localById.get(expenseId);
@@ -572,6 +581,9 @@ async function _doPullAndMerge(
             ? se.projectExpenses[0].projectId ?? se.projectExpenses[0].project?.id
             : undefined;
         const decrypted = decryptedAll[i];
+        // From the decrypted row: the column of an encrypted discount holds 0.
+        const serverDiscount =
+          decrypted.discountAmount != null ? Number(decrypted.discountAmount) : undefined;
         // Somebody else's private row arrives stripped: no falling back to what was stored before.
         const hidden = !!se.isPrivate && isHiddenExpense(se, currentUserId());
         const kept = hidden ? undefined : localExpense;
@@ -843,6 +855,7 @@ async function _doPullAndMerge(
         merged.length > 0 ? merged : builtExpenses.filter((e) => !e.isDeleted);
 
       set({ expenses: finalExpenses, lastPullAt: Date.now(), lastPullAccountId: accountId });
+      builtExpenses.forEach((e, i) => noteReadable('expense', e.id, decryptedAll[i]));
       setLastSyncTime(Date.now());
       _lastExpensesSyncAt = Date.now();
       _lastExpensesSyncedAccountId = accountId;

@@ -53,6 +53,8 @@ El cifrado funciona en dos niveles:
 
 **Las funciones del servidor** (analisis, alertas de presupuesto, informacion de IA) siguen funcionando porque los importes y las fechas permanecen accesibles.
 
+En los nombres obligatorios (categorías, etiquetas, proyectos, presupuestos) el servidor recibe un código en su lugar. Lo que el propio servidor genera, como informes o respuestas de los bots, muestra ese código en vez del nombre.
+
 ### Nivel 2 — Cifrado completo (opcional)
 
 Todo lo del Nivel 1, mas:

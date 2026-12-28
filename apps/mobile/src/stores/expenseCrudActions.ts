@@ -12,6 +12,7 @@ import {
 import { addExpenseToProject, removeExpenseFromProject } from '@/db/projectRepository';
 import * as tripExpenseShareRepository from '@/db/tripExpenseShareRepository';
 import { api } from '@/services/api';
+import { sendUpdate } from '@/services/encryptedWrite';
 import { useAccountStore } from './accountStore';
 import type { ExpenseState, ExpenseSet, ExpenseGet } from './expenseStore.types';
 
@@ -76,7 +77,9 @@ export function createExpenseCrudActions(set: ExpenseSet, get: ExpenseGet): Acti
             );
         }
 
-        return api.updateExpense(id, updates).then(
+        return sendUpdate('expense', updates, updatedExpense, updatedExpense.accountId, (body) =>
+          api.updateExpense(id, body),
+        ).then(
           () => true,
           (e) => {
             console.warn('Expense update sync deferred (offline?):', e);

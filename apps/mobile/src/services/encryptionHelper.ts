@@ -3,6 +3,7 @@
  * for use in data stores. These helpers check whether E2EE is enabled
  * for the current account and encrypt/decrypt accordingly.
  */
+import { markUnopened } from './readableRows';
 import type { EncryptionTier } from '@budget/shared-types';
 import { encryptForSync, decryptFromSync } from './encryptionMiddleware';
 
@@ -89,11 +90,15 @@ export async function maybeEncrypt(
 /**
  * Decrypt entity data received from the server.
  * Returns the data unchanged if there is no encrypted payload.
+ *
+ * A device that cannot decrypt (locked, no key) sees only nulls and placeholders
+ * in the encrypted columns, so it keeps `local`'s value for each of them.
  */
 export async function maybeDecrypt(
   entityType: string,
   data: Record<string, any>,
   accountId: string,
+  local?: object | null,
 ): Promise<Record<string, any>> {
   const encryptedPayloadStr = data.encryptedPayload;
   if (!encryptedPayloadStr) {
@@ -104,8 +109,7 @@ export async function maybeDecrypt(
   const state = store.getState();
 
   if (!state.isUnlocked) {
-    // Cannot decrypt — return data as-is (fields will be null/missing)
-    return data;
+    return keepLocal(data, encryptedPayloadStr, local);
   }
 
   let keyData = state.getAccountKey(accountId);
@@ -116,9 +120,30 @@ export async function maybeDecrypt(
   }
 
   if (!keyData) {
-    // Still no key — return data as-is
-    return data;
+    return keepLocal(data, encryptedPayloadStr, local);
   }
 
   return decryptFromSync(entityType, data, encryptedPayloadStr, keyData.key);
+}
+
+function keepLocal(
+  data: Record<string, any>,
+  encryptedPayloadStr: string,
+  local: object | null | undefined,
+): Record<string, any> {
+  markUnopened(data);
+  if (!local) return data;
+  let fields: object;
+  try {
+    fields = JSON.parse(encryptedPayloadStr).fields ?? {};
+  } catch {
+    return data;
+  }
+  const result = { ...data };
+  markUnopened(result);
+  for (const field of Object.keys(fields)) {
+    const value = (local as Record<string, unknown>)[field];
+    if (value !== undefined) result[field] = value;
+  }
+  return result;
 }

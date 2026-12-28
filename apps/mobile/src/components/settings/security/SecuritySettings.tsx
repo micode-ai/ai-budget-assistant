@@ -12,6 +12,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
 import { useTranslation } from 'react-i18next';
 import { useEncryptionStore } from '@/stores/encryptionStore';
+import { reloadDecrypted } from '@/stores/reloadDecrypted';
 import { useAccountStore } from '@/stores/accountStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { SheetDialog } from '@/components/SheetDialog';
@@ -125,6 +126,8 @@ export function SecuritySettings() {
           // Key may not exist yet
         }
       }
+      // Rows pulled while locked hold blanks: read them again now that they can be opened.
+      reloadDecrypted();
       setE2eePassphrase('');
       setShowE2EEUnlock(false);
       showAlert(t('common.success'), t('encryption.unlocked'));
