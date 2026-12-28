@@ -34,7 +34,7 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
         run: |
           set +e
-          OUT=$(ssh -o StrictHostKeyChecking=accept-new -o BatchMode=yes -i ~/.ssh/id_digest \
+          OUT=$(ssh -o LogLevel=ERROR -o StrictHostKeyChecking=accept-new -o BatchMode=yes -i ~/.ssh/id_digest \
             "$SSH_USER@$SSH_HOST" 'bash -s' < scripts/growth-digest.sh 2>&1)
           CODE=$?
           echo "$OUT"

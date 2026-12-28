@@ -54,10 +54,12 @@ SELECT 'signups ' || count(*)
 FROM real_users u LEFT JOIN first_tx f ON f.user_id = u.id
 WHERE u.created_at >= now() - interval '14 days' AND u.created_at < now() - interval '7 days';
 
-SELECT '== Active users (last activity in 7 days | previous 7) ==';
+-- last_sync_at keeps only the LATEST activity, so the second figure is not last week's active users:
+-- it is the users seen then and not since. Labelled as such, or it reads as growth (ABA-1077).
+SELECT '== Users by last activity ==';
 WITH real_users AS (SELECT * FROM users WHERE NOT (lower(email) = ANY (string_to_array(:'internal', ','))))
-SELECT count(*) FILTER (WHERE last_sync_at >= now() - interval '7 days') || ' | ' ||
-       count(*) FILTER (WHERE last_sync_at >= now() - interval '14 days' AND last_sync_at < now() - interval '7 days')
+SELECT 'active in the last 7 days ' || count(*) FILTER (WHERE last_sync_at >= now() - interval '7 days') ||
+       E'\ngone quiet (last seen 8-14 days ago) ' || count(*) FILTER (WHERE last_sync_at >= now() - interval '14 days' AND last_sync_at < now() - interval '7 days')
 FROM real_users;
 
 -- Imported rows are counted apart from the rest: one bank-statement or competitor-app import

@@ -8,7 +8,7 @@ This is a plain-text weekly report sent to the ops Telegram channel. It covers s
 - `.github/workflows/growth-digest.yml` runs every Monday at 07:00 UTC, plus `workflow_dispatch`. It pipes the script over SSH (`'bash -s' <`) and posts stdout to the ops channel.
 
 ## Key concepts
-- Every figure compares the last 7 days with the 7 before.
+- Signups and transactions compare the last 7 days with the 7 before. The activity lines do not: `users.last_sync_at` keeps only the latest activity, so they show users active in the last 7 days and users gone quiet (last seen 8-14 days ago).
 - Internal accounts are left out of every figure. They are the `ADMIN_EMAILS` list, read from `.env.production` on the box. This matches the admin Activation and Telemetry pages.
 - Transactions are counted from `created_at` on `expenses` and `incomes`, excluding soft-deleted rows. They are split into three lines: **logged (not imported)**, **imported**, and **users who imported**. A row counts as imported when `source = 'import'`, or it has an `import_batch_id`, or it has an `external_ref`.
 
@@ -18,8 +18,10 @@ This is a plain-text weekly report sent to the ops Telegram channel. It covers s
 
 ## Known gaps
 - A backup restore may keep its rows' original `source`, so it could count as hand-logged. This has not been checked.
-- "Active users" is `users.last_sync_at`. That is the last-activity stamp ([last-active-tracking](last-active-tracking.md)), not the number of users who logged something.
+- There is no week-over-week count of active users: that needs activity stored per week.
+- Activity is `users.last_sync_at`. That is the last-activity stamp ([last-active-tracking](last-active-tracking.md)), not the number of users who logged something.
 
 ## History
 - ABA-740 added the digest.
 - [ABA-840](https://github.com/micode-ai/ai-budget-assistant/issues/878) split imported rows from the transactions total.
+- [ABA-1077](https://github.com/micode-ai/ai-budget-assistant/issues/1120) labelled the two activity figures, which had read as growth.

@@ -644,6 +644,7 @@ Newest last within each section.
 - 2026-12-28 · [ABA-1074](https://github.com/micode-ai/ai-budget-assistant/issues/1117) — a hand-entered marketplace purchase never matches the seller on its receipt, so an amount with cents is enough to ask about a merge · features/receipt-duplicate-warning.md
 - 2026-12-28 · [ABA-1075](https://github.com/micode-ai/ai-budget-assistant/issues/1118) — a chat app can label a PDF as an image; the bots now read the type from the file's bytes · features/bot-receipt-editing.md
 - 2026-12-28 · [ABA-1076](https://github.com/micode-ai/ai-budget-assistant/issues/1119) — inbound-mail audit cleared (mailauth, mailparser, domutils override); a workspace's npm overrides do not apply at the root, so CI tests a slightly different tree than the container · features/inbound-e-receipts.md
+- 2026-12-28 · [ABA-1077](https://github.com/micode-ai/ai-budget-assistant/issues/1120) — `last_sync_at` keeps only the latest activity, so "previous 7 days" counts users who went quiet, not last week's active users · features/growth-digest.md
 
 ## Queries
 
