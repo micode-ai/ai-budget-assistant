@@ -424,6 +424,8 @@ export default {
     billsOverdue: 'Überfällig',
     billsPaid: 'Bezahlt',
     billsSuggested: 'Sieht bezahlt aus? Zahlung prüfen',
+    billsLink: "Verknüpfen",
+    billsFound: "In deinen Ausgaben: {{date}}, {{amount}}, {{title}}",
     billsRecord: 'Erfassen',
     billsAllPaid: 'Alle Rechnungen dieses Monats sind bezahlt',
     billsFx: 'Beträge umgerechnet, ungefähr',
@@ -3390,6 +3392,13 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   servicePlans: {
+    repeat: {
+      title: "Wiederholung beenden?",
+      body: "Diese Ausgabe wiederholt sich auch von selbst. Der Plan rechnet schon mit den nächsten Zahlungen, die Rechnung zählt in der Prognose also doppelt. Bisherige Ausgaben bleiben.",
+      stop: "Wiederholung beenden",
+      keep: "Behalten",
+      failed: "Die Ausgabe ist verknüpft, die Wiederholung wurde aber nicht beendet. Beende sie in der Ausgabe selbst.",
+    },
     matches: {
       title: "Bereits erfasste Ausgaben",
       hint: "Das sieht nach Zahlungen aus diesem Plan aus. Verknüpfe sie, damit nichts doppelt zählt.",

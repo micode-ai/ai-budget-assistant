@@ -64,8 +64,11 @@ export interface InstallmentMatch {
   paymentId: string;
   seq: number;
   dueDate: string;
+  /** Of the expense: it may differ from the schedule by a rounding. */
   amount: number;
   expense: { id: string; date: string; title: string };
+  /** The expense repeats: the plan already expects its next payments. */
+  repeats: boolean;
   /** The name or the category fits too, not only the amount and the date. */
   likely: boolean;
 }

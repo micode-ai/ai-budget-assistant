@@ -332,6 +332,8 @@ export interface BillChecklistItem {
   paidExpenseId?: string;
   /** A probable payment that was NOT ticked (category-only or amount outside the band). */
   suggestedExpenseId?: string;
+  /** A plan payment with no expense tied to it, and the recorded expense that looks like it. */
+  link?: { planId: string; paymentId: string; expenseId: string; title: string; date: string; amount: number; currencyCode: string; repeats: boolean };
   /** App route of the owning screen. */
   route: string;
   /**

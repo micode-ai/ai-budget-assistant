@@ -424,6 +424,8 @@ export default {
     billsOverdue: 'En retard',
     billsPaid: 'Payée',
     billsSuggested: 'Semble payée ? Vérifiez le paiement',
+    billsLink: "Associer",
+    billsFound: "Dans vos dépenses : {{date}}, {{amount}}, {{title}}",
     billsRecord: 'Enregistrer',
     billsAllPaid: 'Toutes les factures du mois sont payées',
     billsFx: 'Montants convertis, approximatifs',
@@ -3390,6 +3392,13 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   servicePlans: {
+    repeat: {
+      title: "Arrêter la répétition ?",
+      body: "Cette dépense se répète aussi d'elle-même. L'échéancier prévoit déjà les prochains paiements : la facture compte donc deux fois dans la prévision. Les dépenses passées restent.",
+      stop: "Arrêter la répétition",
+      keep: "Garder",
+      failed: "La dépense est associée, mais la répétition n'a pas été arrêtée. Arrêtez-la dans la dépense.",
+    },
     matches: {
       title: "Dépenses déjà enregistrées",
       hint: "Elles ressemblent aux paiements de cet échéancier. Associez-les pour que rien ne compte deux fois.",

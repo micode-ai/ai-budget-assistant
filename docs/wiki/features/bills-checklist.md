@@ -50,6 +50,9 @@ deterministic, no model, no table, no migration.
 - **A name under five characters matches whole words only** (`namesMatch`, shared with the recurring reminder cron). As a substring "Gaz" was found in "MAGAZYN", and a recurring bill ticks at any amount, so the bill and its reminder vanished (ABA-1038).
 - Never auto-tick on category or amount alone: a false tick hides a missed bill, a missed tick only
   costs one glance.
+- **An expense of a series settles that series first**, before any match by name: "Gaz" due on the 20th took the payment of "G.EN. GAZ ENERGIA" due on the 29th, which stayed unticked (ABA-1090).
+- **One payment is one row**: a repeating expense paid by the expense of a plan payment is dropped, and so is a series with a payment tied to an active service plan. The plan's row stays.
+- **`link` never ticks**: it offers to tie a recorded expense to a plan payment that has none; private expenses are left out.
 - Not cached: a fresh booking must tick at once.
 - Debt repayments, planned purchases and split receivables never settle a bill.
 
@@ -61,6 +64,7 @@ deterministic, no model, no table, no migration.
 
 ## History
 
+- [ABA-1090](https://github.com/micode-ai/ai-budget-assistant/issues/1133) — one row per payment, own series first, tie an expense to a plan payment from the card.
 - ABA-937 — first version: matcher, endpoint, card.
 - [ABA-945](https://github.com/micode-ai/ai-budget-assistant/issues/985) — recurring rows tick on the series or a name match at any amount; Record action.
 - [ABA-1038](https://github.com/micode-ai/ai-budget-assistant/issues/1081) — short names match whole words.

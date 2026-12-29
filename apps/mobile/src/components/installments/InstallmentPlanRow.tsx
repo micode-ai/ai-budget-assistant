@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import type { InstallmentPlan } from '@budget/shared-types';
 import { formatCurrency } from '@budget/shared-utils';
+import { planTitle } from '@/features/installments/servicePlan';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import { toDateInputValue } from '@/utils/dateInput';
@@ -37,11 +38,11 @@ export function InstallmentPlanRow({ plan, onPress, style }: Props) {
       activeOpacity={0.7}
       onPress={() => onPress(plan)}
       accessibilityRole="button"
-      accessibilityLabel={plan.name}
+      accessibilityLabel={planTitle(plan.name, plan.service, t)}
     >
       <View style={styles.topLine}>
         <Text style={styles.name} numberOfLines={1}>
-          {plan.name}
+          {planTitle(plan.name, plan.service, t)}
         </Text>
         <Text style={styles.remaining} numberOfLines={1}>
           {active

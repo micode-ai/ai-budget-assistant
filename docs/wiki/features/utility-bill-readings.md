@@ -73,7 +73,7 @@ and can filter by one.
 
 ## Invariants
 
-- **The cost statistics count a payment once.** A plan payment without an expense is dropped when an expense with its amount is recorded within 15 days, and that expense goes under the plan's service. A reading's own kind wins over the plan's.
+- **The cost statistics count a payment once.** A plan payment without an expense is dropped when a recorded expense matches it (the plan's match window), and that expense goes under the plan's service. A reading's own kind wins over the plan's.
 - **With a property chosen, plain bills are left out**: they name no property.
 - **Nothing read from a document is saved without the user**, and the file leaves for the model only on a tap.
 - **A failed second read never costs the user the receipt**: at the AI limit, in an encrypted account or on an error the bot says the consumption was not read and still offers the expense.

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { DesktopDialogFrame } from '@/components/DesktopDialogFrame';
 import { useInstallmentStore } from '@/stores/installmentStore';
 import type { PlanScope } from '@/features/installments/useInstallmentPlans';
+import { planTitle } from '@/features/installments/servicePlan';
 import { ServicePlanForm } from '../ServicePlanForm';
 import { InstallmentPlanDetail } from '../InstallmentPlanDetail';
 import { InstallmentPlanForm } from '../InstallmentPlanForm';
@@ -23,8 +24,8 @@ export function InstallmentDialogs({
   onChange: (next: InstallmentDialogState) => void;
 }) {
   const { t } = useTranslation();
-  const planName = useInstallmentStore((s) =>
-    state?.kind === 'plan' ? s.plans.find((p) => p.id === state.planId)?.name : undefined,
+  const plan = useInstallmentStore((s) =>
+    state?.kind === 'plan' ? s.plans.find((p) => p.id === state.planId) : undefined,
   );
   if (!state) return null;
 
@@ -44,7 +45,7 @@ export function InstallmentDialogs({
 
   return (
     <DesktopDialogFrame
-      title={planName ?? t('installments.detailTitle')}
+      title={plan ? planTitle(plan.name, plan.service, t) : t('installments.detailTitle')}
       titleId="installment-plan-dialog-title"
       onRequestClose={() => onChange(null)}
       width={560}

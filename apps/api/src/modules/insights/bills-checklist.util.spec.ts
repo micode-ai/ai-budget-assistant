@@ -47,6 +47,13 @@ describe('bills checklist matching', () => {
       const r = matchBill(rec({ categoryId: 'c' }), [exp({ merchant: 'Other', amount: 140, categoryId: 'c' })], start, end);
       expect(r.status).toBe('suggested');
     });
+    it('a series keeps its own expense when an earlier bill matches it by name', () => {
+      const gaz = rec({ key: 'gaz', label: 'Gaz', dueDate: d('2026-12-20'), amount: 475, recurringId: 'r1' });
+      const gen = rec({ key: 'gen', label: 'G.EN. GAZ ENERGIA', dueDate: d('2026-12-29'), amount: 691, recurringId: 'r2' });
+      const paid = exp({ merchant: 'G.EN. GAZ ENERGIA', amount: 691, date: d('2026-12-29'), recurringId: 'r2' });
+      const r = resolveBills([gaz, gen], [paid], d('2026-12-29'), start, end);
+      expect(r.map((x) => [x.key, x.status])).toEqual([['gaz', 'overdue'], ['gen', 'paid']]);
+    });
     it('keep the early-payment window', () => {
       expect(matchBill(rec({ dueDate: d('2026-12-28') }), [exp({ merchant: 'Electricity', recurringId: 'r1' })], start, end).status).toBe('none');
     });

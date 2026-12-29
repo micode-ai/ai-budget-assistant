@@ -4,8 +4,12 @@
  */
 
 const DAY_MS = 86_400_000;
-/** A bill is paid before or after its date; a monthly schedule leaves half a month on either side. */
-export const PAYMENT_MATCH_DAYS = 15;
+/** How far from its date a payment is looked for: people pay a bill weeks late more often than early. */
+export const MATCH_EARLY_DAYS = 15;
+export const MATCH_LATE_DAYS = 31;
+
+/** A supplier's table and the transfer often differ by a rounding: 1 unit, or 1% of a large amount. */
+export const matchTolerance = (amount: number) => Math.max(1, amount * 0.01);
 
 export interface MatchPayment {
   id: string;
@@ -24,8 +28,8 @@ export interface MatchExpense {
 const cents = (n: number) => Math.round(n * 100);
 
 /**
- * Same amount and currency within `PAYMENT_MATCH_DAYS`; each expense and payment is used once. Pairs that
- * `prefers` accepts go first, then the closest dates.
+ * Same currency, amount within `matchTolerance`, date in the window above; each expense and payment is used once.
+ * Pairs that `prefers` accepts go first, then equal amounts, then the closest dates.
  */
 export function matchPayments<P extends MatchPayment, E extends MatchExpense>(
   payments: P[],
@@ -36,18 +40,20 @@ export function matchPayments<P extends MatchPayment, E extends MatchExpense>(
     expenses
       .filter(
         (e) =>
-          cents(e.amount) === cents(payment.amount) &&
+          Math.abs(cents(e.amount) - cents(payment.amount)) <= cents(matchTolerance(payment.amount)) &&
           e.currencyCode === payment.currencyCode &&
-          Math.abs(e.date.getTime() - payment.dueDate.getTime()) <= (PAYMENT_MATCH_DAYS + 1) * DAY_MS,
+          e.date.getTime() >= payment.dueDate.getTime() - MATCH_EARLY_DAYS * DAY_MS &&
+          e.date.getTime() < payment.dueDate.getTime() + (MATCH_LATE_DAYS + 1) * DAY_MS,
       )
       .map((expense) => ({
         payment,
         expense,
         preferred: prefers(payment, expense),
+        exact: cents(expense.amount) === cents(payment.amount),
         gap: Math.abs(expense.date.getTime() - payment.dueDate.getTime()),
       })),
   );
-  pairs.sort((a, b) => Number(b.preferred) - Number(a.preferred) || a.gap - b.gap);
+  pairs.sort((a, b) => Number(b.preferred) - Number(a.preferred) || Number(b.exact) - Number(a.exact) || a.gap - b.gap);
   const used = new Set<string>();
   const out: { payment: P; expense: E }[] = [];
   for (const { payment, expense } of pairs) {
@@ -80,8 +86,8 @@ const monthOf = (d: Date) => d.toISOString().slice(0, 7);
 
 /**
  * What each service cost per month of payment. An expense counts once: under its reading's kind, else under the
- * plan it pays, else as `other`. A paid payment with no expense counts with its own amount, unless a bill with
- * that amount around that date is recorded: then that expense is it. `convert` returns null for an unknown rate.
+ * plan it pays, else as `other`. A paid payment with no expense counts with its own amount, unless a bill that
+ * matches it (`matchPayments`) is recorded: then that expense is it. `convert` returns null for an unknown rate.
  */
 export function serviceCosts(
   payments: CostPayment[],

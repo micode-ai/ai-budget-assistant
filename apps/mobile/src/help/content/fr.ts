@@ -1394,6 +1394,8 @@ L'onglet Analyses liste vos abonnements, dépenses récurrentes, échéances de 
 
 Une dépense récurrente fonctionne autrement : sa facture se coche dès qu'un paiement du même nom arrive, quel que soit le montant, car l'eau, l'électricité ou le gaz changent chaque mois. Tant qu'elle n'est pas payée, **Enregistrer** à côté ouvre le formulaire de dépense avec le montant précédent.
 
+Si un paiement d'un échéancier figure déjà dans vos dépenses, la ligne affiche cette dépense et le bouton **Associer**. Touchez-le pour les relier. Si la dépense se répète aussi chaque mois, l'app propose d'arrêter la répétition pour que la facture ne compte pas deux fois.
+
 ## Essentiel et flexible
 
 L'onglet Analyses montre la part des dépenses du mois qui est essentielle et celle qui est flexible, avec une tendance sur six mois. Les courses et les charges démarrent comme essentielles, les loisirs ou les achats comme flexibles. Touchez « Afficher les catégories » et choisissez une étiquette pour chaque catégorie ; une sous-catégorie suit sa catégorie parente. Les catégories sans étiquette sont comptées à part. C'est une aide à la planification, pas un jugement.

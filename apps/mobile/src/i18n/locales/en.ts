@@ -424,6 +424,8 @@ export default {
     billsOverdue: 'Overdue',
     billsPaid: 'Paid',
     billsSuggested: 'Looks paid? Check the payment',
+    billsLink: "Link",
+    billsFound: "In your expenses: {{date}}, {{amount}}, {{title}}",
     billsRecord: 'Record',
     billsAllPaid: 'All bills for this month are paid',
     billsFx: 'Amounts converted, approximate',
@@ -3397,6 +3399,13 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   servicePlans: {
+    repeat: {
+      title: "Stop the repeat?",
+      body: "This expense also repeats on its own. The plan already expects the next payments, so the bill is counted twice in the forecast. Past expenses stay.",
+      stop: "Stop repeating",
+      keep: "Keep",
+      failed: "The expense is linked, but the repeat wasn't stopped. Stop it in the expense itself.",
+    },
     matches: {
       title: "Already recorded expenses",
       hint: "These look like payments of this plan. Link them, so nothing is counted twice.",

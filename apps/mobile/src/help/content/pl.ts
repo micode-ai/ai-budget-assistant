@@ -1394,6 +1394,8 @@ Karta Analityka wyświetla subskrypcje, wydatki cykliczne, raty i pożyczone dł
 
 Wydatek cykliczny działa inaczej: jego rachunek odhacza się, gdy tylko pojawi się płatność o tej samej nazwie, na dowolną kwotę — woda, prąd czy gaz co miesiąc kosztują inaczej. Dopóki nie jest opłacony, przycisk **Zapisz** obok otwiera formularz wydatku z poprzednią kwotą.
 
+Jeśli płatność z planu jest już w wydatkach, wiersz pokazuje ten wydatek i przycisk **Powiąż**. Stuknij go, żeby je połączyć. Gdy wydatek dodatkowo powtarza się co miesiąc, aplikacja zaproponuje zatrzymanie powtarzania, żeby rachunek nie policzył się podwójnie.
+
 ## Niezbędne i elastyczne
 
 Karta Analizy pokazuje, jaka część wydatków z tego miesiąca jest niezbędna, a jaka elastyczna, wraz z trendem z sześciu miesięcy. Zakupy spożywcze i opłaty startują jako niezbędne, rozrywka czy zakupy jako elastyczne. Dotknij „Pokaż kategorie” i wybierz oznaczenie dla dowolnej kategorii; podkategoria dziedziczy po nadrzędnej. Kategorie bez oznaczenia są liczone osobno. To pomoc w planowaniu, nie ocena.

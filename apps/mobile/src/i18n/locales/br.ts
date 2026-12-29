@@ -424,6 +424,8 @@ export default {
     billsOverdue: 'Atrasada',
     billsPaid: 'Paga',
     billsSuggested: 'Parece paga? Confira o pagamento',
+    billsLink: "Vincular",
+    billsFound: "Nas suas despesas: {{date}}, {{amount}}, {{title}}",
     billsRecord: 'Registrar',
     billsAllPaid: 'Todas as contas deste mês estão pagas',
     billsFx: 'Valores convertidos, aproximados',
@@ -3386,6 +3388,13 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   servicePlans: {
+    repeat: {
+      title: "Parar a repetição?",
+      body: "Esta despesa também se repete sozinha. O plano já considera os próximos pagamentos, então a conta entra duas vezes na previsão. As despesas anteriores continuam.",
+      stop: "Parar repetição",
+      keep: "Manter",
+      failed: "A despesa foi vinculada, mas não foi possível parar a repetição. Pare na própria despesa.",
+    },
     matches: {
       title: "Despesas já registradas",
       hint: "Parecem pagamentos deste plano. Vincule-as para que nada conte duas vezes.",

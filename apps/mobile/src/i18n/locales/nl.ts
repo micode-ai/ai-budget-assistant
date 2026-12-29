@@ -424,6 +424,8 @@ export default {
     billsOverdue: 'Te laat',
     billsPaid: 'Betaald',
     billsSuggested: 'Lijkt betaald? Controleer de betaling',
+    billsLink: "Koppelen",
+    billsFound: "In je uitgaven: {{date}}, {{amount}}, {{title}}",
     billsRecord: 'Vastleggen',
     billsAllPaid: 'Alle rekeningen van deze maand zijn betaald',
     billsFx: 'Bedragen omgerekend, bij benadering',
@@ -3390,6 +3392,13 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   servicePlans: {
+    repeat: {
+      title: "Herhaling stoppen?",
+      body: "Deze uitgave herhaalt zich ook vanzelf. Het schema rekent al op de volgende betalingen, dus in de prognose telt de rekening dubbel. Eerdere uitgaven blijven staan.",
+      stop: "Herhaling stoppen",
+      keep: "Behouden",
+      failed: "De uitgave is gekoppeld, maar de herhaling is niet gestopt. Stop die in de uitgave zelf.",
+    },
     matches: {
       title: "Al vastgelegde uitgaven",
       hint: "Dit lijken betalingen uit dit schema. Koppel ze, zodat niets dubbel telt.",

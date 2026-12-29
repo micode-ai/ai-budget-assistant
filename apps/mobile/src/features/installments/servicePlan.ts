@@ -15,6 +15,18 @@ const UTILITY_KINDS: readonly string[] = ['electricity', 'gas', 'water', 'heatin
 export const serviceLabelKey = (kind: ServiceKind) =>
   UTILITY_KINDS.includes(kind) ? `utilities.kinds.${kind}` : `servicePlans.kinds.${kind}`;
 
+/** Names the Telegram bot gives a plan whose document names no supplier, in its 11 languages (`planDefaultName`). */
+const UNNAMED = new Set([
+  'Payment plan', 'План оплат', 'Zahlungsplan', 'Plan de pago', 'Échéancier', 'Plan płatności', 'План аплат',
+  'Betaalschema', 'Plano de pagamento',
+]);
+
+/** The plan's name; an unnamed one is called after its service, in the app's language and not the bot's. */
+export function planTitle(name: string, service: ServiceKind | null | undefined, t: (key: string) => string): string {
+  if (!UNNAMED.has(name)) return name;
+  return service && service !== 'other' ? t(serviceLabelKey(service)) : t('servicePlans.detailTitle');
+}
+
 export interface PlanRow {
   key: string;
   dueDate: string;

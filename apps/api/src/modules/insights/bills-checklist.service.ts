@@ -5,6 +5,7 @@ import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
 import { convertAmount, getRatesSafe } from '../../common/utils/fx';
 import { financialMonth } from '../../common/utils/financial-month';
 import { addCycle, addPeriod, isoDay, isWithinSeriesEnd, startOfDay, type BillingCycle } from '../../common/utils/cash-flow-dates';
+import { matchPayments } from '../../common/utils/service-payments';
 import type { BillChecklistItem, BillRecordPrefill, BillsChecklistResponse } from '@budget/shared-types';
 import { resolveBills, type BillInput, type BillExpense } from './bills-checklist.util';
 
@@ -79,7 +80,7 @@ export class BillsChecklistService {
           accountId, isDeleted: false, isPlanned: false, isDebtRepayment: false, ...EXCLUDE_SPLIT_RECEIVABLE,
           date: { gte: periodStart, lte: new Date(periodEnd.getTime() + 86_399_999) },
         },
-        select: { id: true, amount: true, currencyCode: true, date: true, description: true, merchant: true, categoryId: true, recurringId: true },
+        select: { id: true, amount: true, currencyCode: true, date: true, description: true, merchant: true, categoryId: true, recurringId: true, isRecurring: true, isDebt: true, isPrivate: true },
         orderBy: { date: 'asc' },
         take: MAX_EXPENSES,
       }),
@@ -110,7 +111,21 @@ export class BillsChecklistService {
         if (cur >= periodStart) add(`sub:${s.id}:${isoDay(cur)}`, 'subscription', '/subscriptions', s.name, cur, Number(s.amount), s.currencyCode, s.categoryId);
       }
     }
-    const seen = new Set<string>();
+    // A series with a payment tied to an active service plan is that plan: its next dates are the plan's.
+    const ties = payments.length || recurring.length
+      ? await this.prisma.installmentPayment.findMany({
+          where: { accountId, status: 'paid', expenseId: { not: null } },
+          select: { expenseId: true, plan: { select: { service: true, status: true } } },
+        })
+      : [];
+    const planExpenses = ties.flatMap((x) => (x.plan.service && x.plan.status === 'active' && x.expenseId ? [x.expenseId] : []));
+    const covered = planExpenses.length && recurring.length
+      ? await this.prisma.expense.findMany({
+          where: { accountId, id: { in: planExpenses }, recurringId: { not: null } },
+          select: { recurringId: true },
+        })
+      : [];
+    const seen = new Set(covered.map((x) => x.recurringId as string));
     for (const t of recurring) {
       if (!t.recurringId || seen.has(t.recurringId)) continue;
       seen.add(t.recurringId);
@@ -146,7 +161,7 @@ export class BillsChecklistService {
       today, periodStart, periodEnd,
     );
 
-    const items: BillChecklistItem[] = resolved.map((r) => ({
+    let items: BillChecklistItem[] = resolved.map((r) => ({
       key: r.key, source: meta.get(r.key)!.source, route: meta.get(r.key)!.route, label: r.label,
       dueDate: isoDay(r.dueDate), amount: round(r.amount), status: r.status,
       ...(r.paidExpenseId ? { paidExpenseId: r.paidExpenseId } : {}),
@@ -154,18 +169,43 @@ export class BillsChecklistService {
       ...(meta.get(r.key)!.recordPrefill && r.status !== 'paid' ? { recordPrefill: meta.get(r.key)!.recordPrefill } : {}),
     }));
 
+    // A payment with no expense tied to it: the recorded expense that looks like it, for the user to tie. Never a tick.
+    const loose = payments.filter((p) => !p.expenseId);
+    const tied = new Set(ties.map((x) => x.expenseId));
+    const links = new Map(
+      matchPayments(
+        loose.map((p) => ({ id: p.id, dueDate: p.dueDate, amount: Number(p.amount), currencyCode: p.plan.currencyCode })),
+        expenses
+          .filter((e) => !tied.has(e.id) && !e.isDebt && !e.isPrivate)
+          .map((e) => ({ id: e.id, date: e.date, amount: Number(e.amount), currencyCode: e.currencyCode, repeats: e.isRecurring, title: e.merchant || e.description || '' })),
+      ).map((m) => [m.payment.id, m.expense]),
+    );
+
     // Instalment payments carry their own paid state (the booked expense id).
     for (const p of payments) {
       const v = toBase(Number(p.amount), p.plan.currencyCode);
       if (v === null) continue;
       const due = startOfDay(new Date(p.dueDate));
+      const found = links.get(p.id);
       items.push({
         key: `inst:${p.id}`, source: 'installment', route: `/installments/${p.planId}`, label: p.plan.name,
         dueDate: isoDay(due), amount: round(v),
         status: p.status === 'paid' ? 'paid' : due < today ? 'overdue' : 'due',
         ...(p.status === 'paid' && p.expenseId ? { paidExpenseId: p.expenseId } : {}),
+        ...(found
+          ? {
+              link: {
+                planId: p.planId, paymentId: p.id, expenseId: found.id, title: found.title,
+                date: isoDay(startOfDay(found.date)), amount: found.amount, currencyCode: found.currencyCode, repeats: found.repeats,
+              },
+            }
+          : {}),
       });
     }
+
+    // The same money under a plan and as a repeating expense is one bill: the plan's row stays.
+    const inPlan = new Set(payments.flatMap((p) => p.expenseId ?? links.get(p.id)?.id ?? []));
+    items = items.filter((i) => !(i.source === 'recurring' && i.paidExpenseId && inPlan.has(i.paidExpenseId)));
 
     // Borrowed debts: remaining balance, overdue ones from earlier periods stay visible.
     if (borrowed.length > 0) {

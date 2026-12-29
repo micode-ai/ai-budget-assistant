@@ -7,6 +7,7 @@ import { formatCurrency } from '@budget/shared-utils';
 import { api } from '@/services/api';
 import { useInstallmentStore } from '@/stores/installmentStore';
 import { formatPlanDate } from '@/features/installments/installmentDisplay';
+import { offerStopRepeating } from '@/features/installments/offerStopRepeating';
 import { getIntlLocale } from '@/i18n';
 import { Button } from '@/components/shared/Button';
 import { showAlert } from '@/utils/alert';
@@ -48,12 +49,14 @@ export function PlanMatchesCard({ plan }: { plan: InstallmentPlan }) {
   const link = async () => {
     setSaving(true);
     try {
+      const chosen = matches.filter((m) => picked.includes(m.paymentId));
       await linkExpenses(
         plan.id,
-        matches.filter((m) => picked.includes(m.paymentId)).map((m) => ({ paymentId: m.paymentId, expenseId: m.expense.id })),
+        chosen.map((m) => ({ paymentId: m.paymentId, expenseId: m.expense.id })),
       );
       // Gone at once: the fresh list is still on its way.
       setMatches([]);
+      offerStopRepeating(chosen.filter((m) => m.repeats).map((m) => m.expense.id));
     } catch (e) {
       console.warn('[installments] link failed', e);
       showAlert(t('common.error'), t('installments.errorGeneric'));

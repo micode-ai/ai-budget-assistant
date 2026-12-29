@@ -1394,6 +1394,8 @@ The Analytics tab lists your subscriptions, recurring expenses, instalment payme
 
 A recurring expense is different: its bill ticks off as soon as a payment with the same name arrives, whatever the amount, because water, electricity or gas change every month. While it is unpaid, **Record** next to it opens the expense form with last time's amount.
 
+If a payment of a payment plan is already in your expenses, the row shows that expense and a **Link** button. Tap it to tie them together. When the expense also repeats every month, the app offers to stop the repeat, so the bill is not counted twice.
+
 ## Essential vs flexible
 
 The Analytics tab shows how much of this month's spending is essential and how much is flexible, with a six-month trend. Common categories such as groceries and utilities start as essential, and entertainment or shopping as flexible. Tap "Show categories" and choose a label for any category; a subcategory follows its parent. Categories without a label are counted separately. It is a planning aid, not a judgement.

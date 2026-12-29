@@ -6759,7 +6759,7 @@ Purchases in instalments and advance payments for household services. See `docs/
 | `POST` | `/installments` | An even split (`totalAmount`, `paymentCount`, `intervalUnit`, `firstDueDate`) or a table: `{ "name": "Gas", "currencyCode": "PLN", "service": "gas", "payments": [{ "dueDate": "2027-01-01", "amount": 691 }] }`. A row with `"paid": true` books no expense |
 | `POST` | `/installments/:id/payments/:paymentId/pay` | `{ "date": "2027-01-01" }` books an expense; `{ "expenseId": "…" }` links a recorded one |
 | `POST` | `/installments/:id/payments/:paymentId/undo` | `{ "removeExpense": false }` makes the payment unpaid again |
-| `GET` | `/installments/:id/matches` | Recorded expenses that look like payments of the plan: same amount and currency within 15 days. `likely` = the name or category fits too |
+| `GET` | `/installments/:id/matches` | Recorded expenses that look like payments of the plan: same currency, amount within 1 unit or 1%, from 15 days before to 31 days after the due date. `repeats` = a repeating expense. `likely` = the name or category fits too |
 | `POST` | `/installments/:id/link` | `{ "links": [{ "paymentId": "…", "expenseId": "…" }] }` ties them; a pending payment becomes paid, no expense is created |
 | `PATCH` / `DELETE` | `/installments/:id` | Edit unpaid payments / cancel the plan |
 

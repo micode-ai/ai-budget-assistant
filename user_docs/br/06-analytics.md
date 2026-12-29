@@ -214,6 +214,8 @@ A aba Análise lista suas assinaturas, despesas recorrentes, parcelas e dívidas
 
 Uma despesa recorrente funciona diferente: a conta é marcada assim que chega um pagamento com o mesmo nome, qualquer que seja o valor, porque água, luz ou gás mudam todo mês. Enquanto não estiver paga, **Registrar** ao lado abre o formulário da despesa com o valor anterior.
 
+Se um pagamento de um plano já está nas suas despesas, a linha mostra essa despesa e o botão **Vincular**. Toque nele para ligar os dois. Se a despesa também se repete todo mês, o app oferece parar a repetição, para que a conta não entre duas vezes.
+
 ## Essencial e flexível
 
 A aba Análise mostra quanto do gasto deste mês é essencial e quanto é flexível, com uma tendência de seis meses. Mercado e contas começam como essenciais; lazer ou compras, como flexíveis. Toque em “Mostrar categorias” e escolha uma etiqueta para cada categoria; uma subcategoria segue a principal. As categorias sem etiqueta são contadas à parte. É uma ajuda de planejamento, não um julgamento.

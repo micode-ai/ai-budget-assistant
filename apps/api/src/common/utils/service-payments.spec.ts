@@ -20,7 +20,13 @@ describe('matchPayments', () => {
 
   it('refuses another amount, currency or a date too far away', () => {
     const p = [pay('p1', '2026-10-15', 691)];
-    expect(matchPayments(p, [exp('a', '2026-10-15', 690.99), exp('b', '2026-10-15', 691, { currencyCode: 'EUR' }), exp('c', '2026-11-15', 691)])).toEqual([]);
+    expect(matchPayments(p, [exp('a', '2026-10-15', 680), exp('b', '2026-10-15', 691, { currencyCode: 'EUR' }), exp('c', '2026-11-20', 691), exp('d', '2026-09-20', 691)])).toEqual([]);
+  });
+
+  it('takes a rounded amount paid weeks late, an exact one first', () => {
+    const p = [pay('p1', '2026-12-01', 690)];
+    expect(ids(matchPayments(p, [exp('late', '2026-12-29', 691)]))).toEqual(['p1-late']);
+    expect(ids(matchPayments(p, [exp('near', '2026-12-02', 691), exp('exact', '2026-12-10', 690)]))).toEqual(['p1-exact']);
   });
 
   it('takes the preferred expense over a closer one', () => {

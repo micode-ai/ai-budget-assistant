@@ -1394,6 +1394,8 @@ Die Registerkarte Analyse listet deine Abos, wiederkehrenden Ausgaben, Ratenzahl
 
 Eine wiederkehrende Ausgabe funktioniert anders: Ihre Rechnung hakt sich ab, sobald eine Zahlung mit demselben Namen eingeht, egal mit welchem Betrag, denn Wasser, Strom oder Gas kosten jeden Monat anders. Solange sie offen ist, öffnet **Erfassen** daneben das Ausgabenformular mit dem letzten Betrag.
 
+Ist eine Zahlung aus einem Zahlungsplan schon in deinen Ausgaben, zeigt die Zeile diese Ausgabe und die Schaltfläche **Verknüpfen**. Tippe darauf, um beide zu verbinden. Wiederholt sich die Ausgabe zusätzlich jeden Monat, bietet die App an, die Wiederholung zu beenden, damit die Rechnung nicht doppelt zählt.
+
 ## Notwendig und flexibel
 
 Der Analyse-Tab zeigt, wie viel der Ausgaben dieses Monats notwendig und wie viel flexibel ist, mit einem Sechs-Monats-Trend. Lebensmittel und Nebenkosten starten als notwendig, Unterhaltung oder Shopping als flexibel. Tippe auf „Kategorien anzeigen“ und wähle für jede Kategorie ein Label; eine Unterkategorie folgt ihrer Hauptkategorie. Kategorien ohne Label werden separat gezählt. Es ist eine Planungshilfe, keine Bewertung.

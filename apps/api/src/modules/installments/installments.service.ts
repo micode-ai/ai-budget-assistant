@@ -12,7 +12,7 @@ import {
 } from './dto';
 import { ExpensesService } from '../expenses/expenses.service';
 import type { InstallmentMatch } from '@budget/shared-types';
-import { matchPayments, PAYMENT_MATCH_DAYS } from '../../common/utils/service-payments';
+import { matchPayments, matchTolerance, MATCH_EARLY_DAYS, MATCH_LATE_DAYS } from '../../common/utils/service-payments';
 import { expensePayee, payeesLooselyMatch, DUP_DAY_MS } from '../anomaly/anomaly-helpers.util';
 import { CacheService } from '../../common/cache/cache.service';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
@@ -319,9 +319,8 @@ export class InstallmentsService {
     const plan = await this.prisma.installmentPlan.findFirst({ where: { id: planId, accountId }, include: { payments: true } });
     if (!plan) throw new NotFoundException('Installment plan not found');
     if (plan.status === 'cancelled') return [];
-    const reach = PAYMENT_MATCH_DAYS * DUP_DAY_MS;
     const open = plan.payments.filter(
-      (p) => !p.expenseId && (p.status === 'paid' || (p.status === 'pending' && p.dueDate.getTime() <= now.getTime() + reach)),
+      (p) => !p.expenseId && (p.status === 'paid' || (p.status === 'pending' && p.dueDate.getTime() <= now.getTime() + MATCH_EARLY_DAYS * DUP_DAY_MS)),
     );
     if (open.length === 0) return [];
     const days = open.map((p) => p.dueDate.getTime());
@@ -339,12 +338,21 @@ export class InstallmentsService {
         isDebtRepayment: false,
         isSplitReceivable: false,
         currencyCode: plan.currencyCode,
-        amount: { in: [...new Set(open.map((p) => Number(p.amount)))] },
-        date: { gte: new Date(Math.min(...days) - reach), lte: new Date(Math.max(...days) + reach + DUP_DAY_MS) },
-        OR: [{ isPrivate: false }, { userId }],
+        date: {
+          gte: new Date(Math.min(...days) - MATCH_EARLY_DAYS * DUP_DAY_MS),
+          lte: new Date(Math.max(...days) + (MATCH_LATE_DAYS + 1) * DUP_DAY_MS),
+        },
+        AND: [
+          { OR: [{ isPrivate: false }, { userId }] },
+          {
+            OR: [...new Set(open.map((p) => Number(p.amount)))].map((a) => ({
+              amount: { gte: a - matchTolerance(a), lte: a + matchTolerance(a) },
+            })),
+          },
+        ],
       },
       select: {
-        id: true, date: true, amount: true, currencyCode: true, merchant: true, description: true, categoryId: true,
+        id: true, date: true, amount: true, currencyCode: true, merchant: true, description: true, categoryId: true, isRecurring: true,
         category: { select: { systemKey: true } },
       },
       orderBy: { date: 'desc' },
@@ -363,12 +371,13 @@ export class InstallmentsService {
         paymentId: payment.id,
         seq: payment.seq,
         dueDate: formatDateOnly(payment.dueDate),
-        amount: payment.amount,
+        amount: expense.amount,
         expense: {
           id: expense.id,
           date: formatDateOnly(expense.date),
           title: expense.row.merchant || expense.row.description || '',
         },
+        repeats: expense.row.isRecurring,
         likely: fits(expense.row),
       }))
       .sort((a, b) => a.seq - b.seq);
@@ -565,6 +574,8 @@ export class InstallmentsService {
       if (!name) throw new BadRequestException('Name is required');
       data.name = name;
     }
+    // A purchase plan never turns into a service plan: they count differently in budgets and reminders.
+    if (dto.service && plan.service) data.service = dto.service;
     if (dto.categoryId === null) data.categoryId = null;
     else if (dto.categoryId !== undefined) {
       const categoryId = await resolveExpenseCategoryId(this.prisma, dto.categoryId, accountId, 'expense');

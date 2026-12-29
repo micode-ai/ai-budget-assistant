@@ -1394,6 +1394,8 @@ La pestaña Análisis enumera tus suscripciones, gastos recurrentes, cuotas y de
 
 Un gasto recurrente funciona distinto: su factura se marca en cuanto llega un pago con el mismo nombre, sea cual sea el importe, porque el agua, la luz o el gas cambian cada mes. Mientras no esté pagada, **Registrar** a su lado abre el formulario del gasto con el importe anterior.
 
+Si un pago de un plan ya está en tus gastos, la fila muestra ese gasto y el botón **Vincular**. Tócalo para unirlos. Si además el gasto se repite cada mes, la app te propone detener la repetición para que la factura no cuente dos veces.
+
 ## Esencial y flexible
 
 La pestaña Análisis muestra cuánto del gasto de este mes es esencial y cuánto flexible, con una tendencia de seis meses. Supermercado y suministros empiezan como esenciales; ocio o compras, como flexibles. Toca «Mostrar categorías» y elige una etiqueta para cada categoría; una subcategoría sigue a su principal. Las categorías sin etiqueta se cuentan aparte. Es una ayuda de planificación, no un juicio.

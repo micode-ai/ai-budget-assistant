@@ -94,14 +94,26 @@ export interface ResolvedBill extends BillInput {
   suggestedExpenseId?: string;
 }
 
-/** Resolve every bill, in due-date order, each expense settling at most one bill. */
+/**
+ * Resolve every bill, in due-date order, each expense settling at most one bill. An expense of a series settles
+ * its own series first: by name "Gaz" would take the payment of "G.EN. GAZ ENERGIA" due later.
+ */
 export function resolveBills(bills: BillInput[], expenses: BillExpense[], today: Date, periodStart: Date, periodEnd: Date): ResolvedBill[] {
   const free = [...expenses].sort((a, b) => a.date.getTime() - b.date.getTime());
   const sorted = [...bills].sort((a, b) => a.dueDate.getTime() - b.dueDate.getTime() || a.label.localeCompare(b.label));
+  const take = (id?: string) => free.splice(free.findIndex((e) => e.id === id), 1);
+  const own = new Map<BillInput, BillMatch>();
+  for (const bill of sorted) {
+    if (!bill.recurringId) continue;
+    const m = matchBill(bill, free.filter((e) => e.recurringId === bill.recurringId), periodStart, periodEnd);
+    if (m.status !== 'paid') continue;
+    own.set(bill, m);
+    take(m.expenseId);
+  }
   return sorted.map((bill) => {
-    const m = matchBill(bill, free, periodStart, periodEnd);
+    const m = own.get(bill) ?? matchBill(bill, free, periodStart, periodEnd);
     if (m.status === 'paid') {
-      free.splice(free.findIndex((e) => e.id === m.expenseId), 1);
+      if (!own.has(bill)) take(m.expenseId);
       return { ...bill, status: 'paid', paidExpenseId: m.expenseId };
     }
     return {

@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ScrollView, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import type { InstallmentPlan } from '@budget/shared-types';
+import type { InstallmentPlan, ServiceKind } from '@budget/shared-types';
 import { formatCurrency } from '@budget/shared-utils';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { Button } from '@/components/shared/Button';
@@ -21,6 +21,7 @@ import {
   editedTotal,
   formatPlanDate,
 } from '@/features/installments/installmentDisplay';
+import { SERVICE_KINDS, planTitle, serviceLabelKey } from '@/features/installments/servicePlan';
 import { InstallmentChip } from './InstallmentChip';
 
 interface Props {
@@ -44,7 +45,8 @@ export function InstallmentPlanEditForm({ plan, onDone }: Props) {
   const categoriesReady = useCategoryStore((s) => s.isInitialized);
   const loadCategories = useCategoryStore((s) => s.loadCategories);
 
-  const [name, setName] = useState(plan.name);
+  const [name, setName] = useState(planTitle(plan.name, plan.service, t));
+  const [service, setService] = useState<ServiceKind | null>(plan.service ?? null);
   // `undefined` until the user picks, so an unmatched local/server id is never written back.
   const [categoryId, setCategoryId] = useState<string | null | undefined>(undefined);
   const [rows, setRows] = useState(() =>
@@ -76,6 +78,7 @@ export function InstallmentPlanEditForm({ plan, onDone }: Props) {
       showAlert(t('common.error'), t(`installments.errors.${result.error}`));
       return;
     }
+    if (service && service !== plan.service) result.input.service = service;
     if (Object.keys(result.input).length === 0) {
       onDone();
       return;
@@ -94,6 +97,16 @@ export function InstallmentPlanEditForm({ plan, onDone }: Props) {
   return (
     <KeyboardAvoidingView behavior="padding" style={styles.flex}>
       <ScrollView style={styles.flex} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        {service ? (
+          <>
+            <Text style={styles.label}>{t('servicePlans.service')}</Text>
+            <View style={styles.chips}>
+              {SERVICE_KINDS.map((k) => (
+                <InstallmentChip key={k} label={t(serviceLabelKey(k))} selected={service === k} onPress={() => setService(k)} />
+              ))}
+            </View>
+          </>
+        ) : null}
         <Text style={styles.label}>{t('installments.form.name')}</Text>
         <TextInput style={styles.input} value={name} onChangeText={setName} maxLength={INSTALLMENT_NAME_MAX} />
 

@@ -38,6 +38,8 @@ export interface InstallmentCommitted {
 export interface UpdateInstallmentPlanInput {
   name?: string;
   categoryId?: string | null;
+  /** Service plans only. */
+  service?: ServiceKind;
   payments?: { id: string; amount: number; dueDate: string }[];
 }
 

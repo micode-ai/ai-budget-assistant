@@ -426,6 +426,8 @@ export default {
     billsOverdue: 'Po terminie',
     billsPaid: 'Zapłacone',
     billsSuggested: 'Wygląda na zapłacone? Sprawdź płatność',
+    billsLink: "Powiąż",
+    billsFound: "Jest w wydatkach: {{date}}, {{amount}}, {{title}}",
     billsRecord: 'Zapisz',
     billsAllPaid: 'Wszystkie rachunki z tego miesiąca są zapłacone',
     billsFx: 'Kwoty przeliczone, orientacyjne',
@@ -3410,6 +3412,13 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   servicePlans: {
+    repeat: {
+      title: "Zatrzymać powtarzanie?",
+      body: "Ten wydatek dodatkowo sam się powtarza. Plan uwzględnia już kolejne płatności, więc w prognozie rachunek policzy się podwójnie. Wcześniejsze wydatki zostaną.",
+      stop: "Zatrzymaj powtarzanie",
+      keep: "Zostaw",
+      failed: "Wydatek powiązano, ale nie udało się zatrzymać powtarzania. Zatrzymaj je w samym wydatku.",
+    },
     matches: {
       title: "Już zapisane wydatki",
       hint: "Wyglądają na płatności z tego planu. Powiąż je, żeby nic nie policzyło się podwójnie.",

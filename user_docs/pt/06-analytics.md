@@ -214,6 +214,8 @@ O separador Análise lista as suas subscrições, despesas recorrentes, prestaç
 
 Uma despesa recorrente funciona de outra forma: a conta fica assinalada assim que chega um pagamento com o mesmo nome, seja qual for o valor, porque a água, a eletricidade ou o gás mudam todos os meses. Enquanto não estiver paga, **Registar** ao lado abre o formulário da despesa com o valor anterior.
 
+Se um pagamento de um plano já está nas suas despesas, a linha mostra essa despesa e o botão **Associar**. Toque nele para as ligar. Se a despesa também se repete todos os meses, a aplicação propõe parar a repetição, para que a fatura não conte duas vezes.
+
 ## Essencial e flexível
 
 O separador Análise mostra quanto da despesa deste mês é essencial e quanto é flexível, com uma tendência de seis meses. Supermercado e contas começam como essenciais; lazer ou compras, como flexíveis. Toque em «Mostrar categorias» e escolha uma etiqueta para cada categoria; uma subcategoria segue a principal. As categorias sem etiqueta são contadas à parte. É uma ajuda de planeamento, não um juízo.

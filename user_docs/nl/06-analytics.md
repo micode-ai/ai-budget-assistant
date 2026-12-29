@@ -214,6 +214,8 @@ Het tabblad Analyse toont je abonnementen, terugkerende uitgaven, termijnbetalin
 
 Een terugkerende uitgave werkt anders: de rekening wordt afgevinkt zodra er een betaling met dezelfde naam binnenkomt, ongeacht het bedrag, want water, stroom of gas kosten elke maand iets anders. Zolang die openstaat, opent **Vastleggen** ernaast het uitgavenformulier met het vorige bedrag.
 
+Staat een betaling uit een betaalschema al bij je uitgaven, dan toont de regel die uitgave en de knop **Koppelen**. Tik erop om ze te verbinden. Herhaalt de uitgave zich ook elke maand, dan stelt de app voor de herhaling te stoppen, zodat de rekening niet dubbel telt.
+
 ## Noodzakelijk en flexibel
 
 Het tabblad Analyse toont hoeveel van de uitgaven van deze maand noodzakelijk en hoeveel flexibel is, met een trend over zes maanden. Boodschappen en vaste lasten beginnen als noodzakelijk, entertainment of shoppen als flexibel. Tik op 'Categorieën tonen' en kies een label voor een categorie; een subcategorie volgt de hoofdcategorie. Categorieën zonder label worden apart geteld. Het is een planningshulp, geen oordeel.

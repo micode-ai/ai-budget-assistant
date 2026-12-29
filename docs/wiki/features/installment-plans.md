@@ -86,7 +86,10 @@ then forces `hydrateTransactions` so the booked expense shows up locally. A `deb
 
 - **Unpaid payments are an obligation in every forward figure**: Safe-to-Spend, the 30-day forecast and the budget projection. A new forward figure has to add them too. Plan-paid expenses stay out of the forecast's typical day.
 - **`planChanged` clears the chat, `sts:` and `cff:` caches** on every write, or the figures keep a paid payment for minutes.
-- **Matching only suggests; nothing is linked without a tap.** Same amount and currency within 15 days, each expense once. Only a match whose name or category fits starts ticked: an equal amount alone can be a coincidence.
+- **Matching only suggests; nothing is linked without a tap.** Same currency, amount within 1 unit or 1%, from 15 days before to 31 days after the due date (a supplier's table and the transfer differ by a rounding, and bills are paid late), each expense once. Only a match whose name or category fits starts ticked: an equal amount alone can be a coincidence.
+- **After a repeating expense is tied, the app asks to stop the repeat** (`offerStopRepeating`): the plan already expects the next payments, so forecasts would count both.
+- **A plan the bot could not name keeps the bot-language default in the row**; `planTitle` shows it in the app's language. Its list mirrors `planDefaultName` in the bot's i18n: change both.
+- **`service` can be changed only on a service plan**; a purchase plan never becomes one.
 - **`linkExpenses` never moves an existing link**: it takes a pending payment or a paid one with no expense, locks the expense row like the payoff, and is all or nothing.
 - **Undoing a linked payment, or one paid before the plan, never offers to remove an expense.**
 - **The form offers to stop a repeating expense in the plan's category or with a word of its name** (`overlappingSeries`), because the two would count one bill twice. It is offered, never done silently.
@@ -128,6 +131,7 @@ then forces `hydrateTransactions` so the booked expense shows up locally. A `deb
 
 ## History
 
+- [ABA-1090](https://github.com/micode-ai/ai-budget-assistant/issues/1133) — looser match, the service can be changed, unnamed plans in the app's language, offer to stop the repeat.
 - [ABA-1089](https://github.com/micode-ai/ai-budget-assistant/issues/1132) — tie already recorded expenses to a plan's payments.
 - [ABA-1088](https://github.com/micode-ai/ai-budget-assistant/issues/1131) — a payment can hold the bill it is for.
 - [ABA-1085](https://github.com/micode-ai/ai-budget-assistant/issues/1128) — advance-payment plans; unpaid payments in budgets, Safe-to-Spend and the forecast.

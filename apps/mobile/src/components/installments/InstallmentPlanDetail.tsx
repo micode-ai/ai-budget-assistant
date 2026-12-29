@@ -21,7 +21,7 @@ import {
 } from '@/features/installments/installmentDisplay';
 import { getIntlLocale } from '@/i18n';
 import { toDateInputValue } from '@/utils/dateInput';
-import { serviceLabelKey } from '@/features/installments/servicePlan';
+import { planTitle, serviceLabelKey } from '@/features/installments/servicePlan';
 import { InstallmentPlanEditForm } from './InstallmentPlanEditForm';
 import { PlanMatchesCard } from './PlanMatchesCard';
 import { InstallmentPayoffForm } from './InstallmentPayoffForm';
@@ -105,7 +105,7 @@ export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
     <ScrollView style={styles.flex} contentContainerStyle={styles.content}>
       <View style={styles.card}>
         <View style={styles.titleRow}>
-          <Text style={styles.name}>{plan.name}</Text>
+          <Text style={styles.name}>{planTitle(plan.name, plan.service, t)}</Text>
           <View style={[styles.badge, !active && styles.badgeMuted]}>
             <Text style={[styles.badgeText, !active && styles.badgeTextMuted]}>
               {t(`installments.status.${plan.status}`)}

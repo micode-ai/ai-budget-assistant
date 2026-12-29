@@ -6694,7 +6694,7 @@ JWT + контекст аккаунта; изменения закрыты дл�
 | `POST` | `/installments` | Равные части (`totalAmount`, `paymentCount`, `intervalUnit`, `firstDueDate`) или таблица: `{ "name": "Gas", "currencyCode": "PLN", "service": "gas", "payments": [{ "dueDate": "2027-01-01", "amount": 691 }] }`. Строка с `"paid": true` не создаёт расход |
 | `POST` | `/installments/:id/payments/:paymentId/pay` | `{ "date": "2027-01-01" }` создаёт расход; `{ "expenseId": "…" }` привязывает уже записанный |
 | `POST` | `/installments/:id/payments/:paymentId/undo` | `{ "removeExpense": false }` снова делает платёж неоплаченным |
-| `GET` | `/installments/:id/matches` | Записанные расходы, похожие на платежи плана: та же сумма и валюта в пределах 15 дней. `likely` — подходит и название или категория |
+| `GET` | `/installments/:id/matches` | Записанные расходы, похожие на платежи плана: та же валюта, сумма в пределах 1 единицы или 1%, от 15 дней до срока и до 31 дня после. `repeats` — повторяющийся расход. `likely` — подходит и название или категория |
 | `POST` | `/installments/:id/link` | `{ "links": [{ "paymentId": "…", "expenseId": "…" }] }` привязывает их; неоплаченный платёж становится оплаченным, расход не создаётся |
 | `PATCH` / `DELETE` | `/installments/:id` | Изменить неоплаченные платежи / отменить план |
 

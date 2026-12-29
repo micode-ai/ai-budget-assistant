@@ -176,6 +176,10 @@ export class UpdateInstallmentPaymentDto {
 
 export class UpdateInstallmentPlanDto {
   @IsOptional()
+  @IsIn(SERVICE_KINDS)
+  service?: (typeof SERVICE_KINDS)[number];
+
+  @IsOptional()
   @IsString()
   @Length(1, 120)
   name?: string;

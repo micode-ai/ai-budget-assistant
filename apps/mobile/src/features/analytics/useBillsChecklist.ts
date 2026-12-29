@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 import { api } from '@/services/api';
 import { useAccountStore } from '@/stores/accountStore';
+import { useInstallmentStore } from '@/stores/installmentStore';
 import { useExpenseStore } from '@/stores/expenseStore';
 import type { BillsChecklistResponse } from '@budget/shared-types';
 
@@ -19,6 +20,7 @@ const REFRESH_DEBOUNCE_MS = 1500;
 export function useBillsChecklist(enabled: boolean): BillsChecklistResponse | null {
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
   const expenses = useExpenseStore((s) => s.expenses);
+  const plans = useInstallmentStore((s) => s.plans);
   const [state, setState] = useState<{ accountId: string; data: BillsChecklistResponse } | null>(null);
   const [tick, setTick] = useState(0);
   const firstFocus = useRef(true);
@@ -34,7 +36,7 @@ export function useBillsChecklist(enabled: boolean): BillsChecklistResponse | nu
     }, []),
   );
 
-  // Refetch (debounced) when the expense list changes.
+  // Refetch (debounced) when the expense list or a payment plan changes.
   const firstList = useRef(true);
   useEffect(() => {
     if (firstList.current) {
@@ -43,7 +45,7 @@ export function useBillsChecklist(enabled: boolean): BillsChecklistResponse | nu
     }
     const id = setTimeout(() => setTick((n) => n + 1), REFRESH_DEBOUNCE_MS);
     return () => clearTimeout(id);
-  }, [expenses]);
+  }, [expenses, plans]);
 
   useEffect(() => {
     if (!enabled || !currentAccountId) return;

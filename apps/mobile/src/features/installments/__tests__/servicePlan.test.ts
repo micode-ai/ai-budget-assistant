@@ -1,6 +1,6 @@
 import type { InstallmentPlan } from '@budget/shared-types';
 import { committedOf } from '../installmentDisplay';
-import { addRow, buildServicePlanInput, evenRows, overlappingSeries, rowsFromPayments } from '../servicePlan';
+import { addRow, buildServicePlanInput, evenRows, overlappingSeries, rowsFromPayments, planTitle } from '../servicePlan';
 
 const TODAY = '2026-12-29';
 const values = {
@@ -85,4 +85,13 @@ it('committedOf sums unpaid payments of the next 30 days per currency, overdue o
     { currencyCode: 'PLN', amount: 30.3 },
     { currencyCode: 'EUR', amount: 30.3 },
   ]);
+});
+
+describe('planTitle', () => {
+  const t = (k: string) => k;
+  it('keeps a real name and names an unnamed plan in the app language', () => {
+    expect(planTitle('PGNiG', 'gas', t)).toBe('PGNiG');
+    expect(planTitle('План оплат', 'gas', t)).toBe('utilities.kinds.gas');
+    expect(planTitle('План оплат', 'other', t)).toBe('servicePlans.detailTitle');
+  });
 });

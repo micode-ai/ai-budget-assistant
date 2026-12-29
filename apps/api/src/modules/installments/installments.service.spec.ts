@@ -485,10 +485,11 @@ describe('InstallmentsService recorded expenses', () => {
     expect(r.map((m) => [m.paymentId, m.expense.id, m.likely])).toEqual([['paid', 'oct', true], ['due', 'dec', false]]);
     const { where } = prisma.expense.findMany.mock.calls[0][0];
     expect(where).toMatchObject({
-      accountId: 'a1', isPlanned: false, isSplitReceivable: false, id: { notIn: ['e0'] }, OR: [{ isPrivate: false }, { userId: 'u1' }],
+      accountId: 'a1', isPlanned: false, isSplitReceivable: false, id: { notIn: ['e0'] },
     });
+    expect(where.AND[0]).toEqual({ OR: [{ isPrivate: false }, { userId: 'u1' }] });
     // The March payment is far ahead, so it does not widen the search.
-    expect(where.date.lte < day('2027-01-05')).toBe(true);
+    expect(where.date.lte < day('2027-01-20')).toBe(true);
   });
 
   it('links the resolved expense, books nothing and moves the kept bill', async () => {
