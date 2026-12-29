@@ -89,6 +89,10 @@ export function resolveWindow(
       from = mondayOf(today);
       to = addDays(from, 6);
       break;
+    case 'last_week':
+      from = addDays(mondayOf(today), -7);
+      to = addDays(from, 6);
+      break;
     case 'last_month': {
       ({ from, to } = monthWindow(today, -1, anchorDay));
       prev = monthWindow(today, -2, anchorDay);

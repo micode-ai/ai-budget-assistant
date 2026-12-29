@@ -287,101 +287,100 @@ export class ImportWiseService {
     await this.prisma.$transaction(async (tx) => {
       batchId = await this.importBatches.createBatch(tx, { accountId, userId, source: 'wise' });
 
+      // `skipDuplicates`, not a caught P2002: a unique violation aborts the whole Postgres
+      // transaction (25P02), so nothing after it could be written.
       for (const row of rowsToImport) {
-        try {
-          if (row.kind === 'expense') {
-            // Apply user's learned rule first (higher priority than static hints)
-            const normalizedMerchant = row.merchant?.trim().toLowerCase();
-            const userRuleCategoryId = normalizedMerchant ? merchantRulesMap.get(normalizedMerchant) ?? null : null;
+        if (row.kind === 'expense') {
+          // Apply user's learned rule first (higher priority than static hints)
+          const normalizedMerchant = row.merchant?.trim().toLowerCase();
+          const userRuleCategoryId = normalizedMerchant ? merchantRulesMap.get(normalizedMerchant) ?? null : null;
 
-            let categoryId: string | null = userRuleCategoryId;
-            if (!categoryId && row.suggestedCategoryName) {
-              if (categoryCache.has(row.suggestedCategoryName)) {
-                categoryId = categoryCache.get(row.suggestedCategoryName)!;
-              } else {
-                const cat = await tx.category.findFirst({
-                  where: { accountId, name: row.suggestedCategoryName, isArchived: false },
-                  select: { id: true },
-                });
-                categoryId = cat?.id ?? null;
-                categoryCache.set(row.suggestedCategoryName, categoryId);
-              }
+          let categoryId: string | null = userRuleCategoryId;
+          if (!categoryId && row.suggestedCategoryName) {
+            if (categoryCache.has(row.suggestedCategoryName)) {
+              categoryId = categoryCache.get(row.suggestedCategoryName)!;
+            } else {
+              const cat = await tx.category.findFirst({
+                where: { accountId, name: row.suggestedCategoryName, isArchived: false },
+                select: { id: true },
+              });
+              categoryId = cat?.id ?? null;
+              categoryCache.set(row.suggestedCategoryName, categoryId);
             }
+          }
 
-            const created = await tx.expense.create({
-              data: {
-                accountId,
-                userId,
-                clientId: randomUUID(),
-                amount: row.amount,
-                currencyCode: row.currencyCode,
-                description: row.description,
-                merchant: row.merchant ?? null,
-                date: new Date(row.date),
-                source: 'import',
-                externalRef: row.externalRef,
-                importBatchId: batchId,
-                paymentMethod: row.paymentMethod ?? null,
-                paymentCard: row.paymentMethod === 'card' ? row.paymentCard ?? null : null,
-                ...(categoryId ? { categoryId } : {}),
-              },
-              select: { id: true },
-            });
-            createdExpenseIds.push(created.id);
-            createdExpenses++;
-          } else if (row.kind === 'income') {
-            let categoryId: string | null = null;
-            if (row.suggestedCategoryName) {
-              if (categoryCache.has(row.suggestedCategoryName)) {
-                categoryId = categoryCache.get(row.suggestedCategoryName)!;
-              } else {
-                const cat = await tx.category.findFirst({
-                  where: { accountId, name: row.suggestedCategoryName, isArchived: false },
-                  select: { id: true },
-                });
-                categoryId = cat?.id ?? null;
-                categoryCache.set(row.suggestedCategoryName, categoryId);
-              }
+          const id = randomUUID();
+          const { count } = await tx.expense.createMany({
+            skipDuplicates: true,
+            data: {
+              id,
+              accountId,
+              userId,
+              clientId: randomUUID(),
+              amount: row.amount,
+              currencyCode: row.currencyCode,
+              description: row.description,
+              merchant: row.merchant ?? null,
+              date: new Date(row.date),
+              source: 'import',
+              externalRef: row.externalRef,
+              importBatchId: batchId,
+              paymentMethod: row.paymentMethod ?? null,
+              paymentCard: row.paymentMethod === 'card' ? row.paymentCard ?? null : null,
+              ...(categoryId ? { categoryId } : {}),
+            },
+          });
+          if (count > 0) createdExpenseIds.push(id);
+          createdExpenses += count;
+        } else if (row.kind === 'income') {
+          let categoryId: string | null = null;
+          if (row.suggestedCategoryName) {
+            if (categoryCache.has(row.suggestedCategoryName)) {
+              categoryId = categoryCache.get(row.suggestedCategoryName)!;
+            } else {
+              const cat = await tx.category.findFirst({
+                where: { accountId, name: row.suggestedCategoryName, isArchived: false },
+                select: { id: true },
+              });
+              categoryId = cat?.id ?? null;
+              categoryCache.set(row.suggestedCategoryName, categoryId);
             }
+          }
 
-            await tx.income.create({
-              data: {
-                accountId,
-                userId,
-                clientId: randomUUID(),
-                amount: row.amount,
-                currencyCode: row.currencyCode,
-                description: row.description,
-                date: new Date(row.date),
-                externalRef: row.externalRef,
-                importBatchId: batchId,
-                ...(categoryId ? { categoryId } : {}),
-              },
-            });
-            createdIncomes++;
-          } else if (row.kind === 'fx') {
-            await tx.currencyExchange.create({
-              data: {
-                accountId,
-                userId,
-                clientId: randomUUID(),
-                fromCurrency: row.fxFromCurrency!,
-                toCurrency: row.fxToCurrency!,
-                fromAmount: row.fxFromAmount!,
-                toAmount: row.fxToAmount!,
-                exchangeRate: row.fxRate!,
-                date: new Date(row.date),
-                externalRef: row.externalRef,
-                importBatchId: batchId,
-              },
-            });
-            createdExchanges++;
-          }
-        } catch (err: any) {
-          if (err?.code === 'P2002') {
-            continue;
-          }
-          throw err;
+          const { count } = await tx.income.createMany({
+            skipDuplicates: true,
+            data: {
+              accountId,
+              userId,
+              clientId: randomUUID(),
+              amount: row.amount,
+              currencyCode: row.currencyCode,
+              description: row.description,
+              date: new Date(row.date),
+              externalRef: row.externalRef,
+              importBatchId: batchId,
+              ...(categoryId ? { categoryId } : {}),
+            },
+          });
+          createdIncomes += count;
+        } else if (row.kind === 'fx') {
+          const { count } = await tx.currencyExchange.createMany({
+            skipDuplicates: true,
+            data: {
+              accountId,
+              userId,
+              clientId: randomUUID(),
+              fromCurrency: row.fxFromCurrency!,
+              toCurrency: row.fxToCurrency!,
+              fromAmount: row.fxFromAmount!,
+              toAmount: row.fxToAmount!,
+              exchangeRate: row.fxRate!,
+              date: new Date(row.date),
+              externalRef: row.externalRef,
+              importBatchId: batchId,
+            },
+          });
+          createdExchanges += count;
         }
       }
 

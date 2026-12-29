@@ -12,6 +12,9 @@ import { logCacheUsage } from '../ai/utils/log-cache-usage';
 import { buildInsightsResponseSchema } from './insight-schema.util';
 import { stripNulls } from './story-blocks.util';
 import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
+import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
+import { convertAmount, getRatesSafe } from '../../common/utils/fx';
+import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
 
 @Injectable()
 export class AiInsightsService {
@@ -22,6 +25,7 @@ export class AiInsightsService {
     private readonly configService: ConfigService,
     private readonly prisma: PrismaService,
     private readonly subscriptionsService: UsageTrackingService,
+    private readonly exchangeRateService: ExchangeRateService,
   ) {
     this.openai = new OpenAI({
       apiKey: this.configService.get<string>('OPENAI_API_KEY'),
@@ -47,11 +51,13 @@ export class AiInsightsService {
     es: 'Spanish',
     fr: 'French',
     pl: 'Polish',
+    be: 'Belarusian',
+    nl: 'Dutch',
     pt: 'European Portuguese',
     br: 'Brazilian Portuguese',
   };
 
-  async getAIInsights(accountId: string, language?: string, userId?: string) {
+  async getAIInsights(accountId: string, language?: string, userId?: string, baseCurrency = 'USD') {
     const encryptionTier = await this.getEncryptionTier(accountId);
 
     // Tier 2 (full encryption): amounts are encrypted, AI insights cannot be generated
@@ -70,7 +76,10 @@ export class AiInsightsService {
     const currentMonthStart = new Date(now.getFullYear(), now.getMonth(), 1);
     const currentMonthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0);
 
-    const cached = await this.prisma.generatedInsight.findMany({
+    // The table has no language or currency column, so both travel inside chartConfig;
+    // rows without the marker are regenerated.
+    const cacheKey = `${language || 'en'}:${baseCurrency}`;
+    const rows = await this.prisma.generatedInsight.findMany({
       where: {
         accountId,
         isExpired: false,
@@ -80,6 +89,9 @@ export class AiInsightsService {
       },
       orderBy: { createdAt: 'desc' },
     });
+    const cached = rows.filter(
+      (row) => (row.chartConfig as { cacheKey?: string } | null)?.cacheKey === cacheKey,
+    );
 
     if (cached.length > 0) {
       return {
@@ -100,22 +112,23 @@ export class AiInsightsService {
     }
 
     // Generate new insights — tracking happens inside after successful OpenAI call
-    return runRedacted(() => this.generateInsights(accountId, currentMonthStart, currentMonthEnd, language, encryptionTier, responseMode, userId, aiModelPref));
+    return runRedacted(() => this.generateInsights(accountId, currentMonthStart, currentMonthEnd, baseCurrency, cacheKey, language, encryptionTier, responseMode, userId, aiModelPref));
   }
 
-  private async generateInsights(accountId: string, periodStart: Date, periodEnd: Date, language?: string, encryptionTier = 0, responseMode: AiResponseMode = 'balanced', userId?: string, aiModelPref?: string) {
+  private async generateInsights(accountId: string, periodStart: Date, periodEnd: Date, baseCurrency: string, cacheKey: string, language?: string, encryptionTier = 0, responseMode: AiResponseMode = 'balanced', userId?: string, aiModelPref?: string) {
     // Gather financial data
     const threeMonthsAgo = new Date(periodStart.getFullYear(), periodStart.getMonth() - 3, 1);
 
     // Today's window of each budget, on the account's financial month.
     const account = await this.prisma.account.findUnique({ where: { id: accountId }, select: { monthAnchorDay: true } });
-    const [currentExpenses, previousExpenses, budgets] = await Promise.all([
+    const spendWhere = { accountId, isDeleted: false, isPlanned: false, ...EXCLUDE_SPLIT_RECEIVABLE };
+    const [currentRows, previousRows, budgets] = await Promise.all([
       this.prisma.expense.findMany({
-        where: { accountId, isDeleted: false, date: { gte: periodStart, lte: periodEnd } },
+        where: { ...spendWhere, date: { gte: periodStart, lte: periodEnd } },
         select: { ...EXPENSE_NO_BLOB, category: true },
       }),
       this.prisma.expense.findMany({
-        where: { accountId, isDeleted: false, date: { gte: threeMonthsAgo, lt: periodStart } },
+        where: { ...spendWhere, date: { gte: threeMonthsAgo, lt: periodStart } },
         select: { ...EXPENSE_NO_BLOB, category: true },
       }),
       this.prisma.budget.findMany({
@@ -123,6 +136,22 @@ export class AiInsightsService {
         include: { periodOverrides: true },
       }),
     ]);
+
+    // Every row in the caller's currency before anything is summed; one with no known rate is left out.
+    const needsFx = [...currentRows, ...previousRows].some((e) => e.currencyCode !== baseCurrency);
+    const rates = needsFx ? await getRatesSafe(this.exchangeRateService, baseCurrency) : null;
+    let fxApproximate = false;
+    const toBase = (rows: typeof currentRows) =>
+      rows.flatMap((row) => {
+        const amount = convertAmount(Number(row.amount), row.currencyCode, baseCurrency, rates);
+        if (amount === null) {
+          fxApproximate = true;
+          return [];
+        }
+        return [{ ...row, amount }];
+      });
+    const currentExpenses = toBase(currentRows);
+    const previousExpenses = toBase(previousRows);
 
     // Aggregate data for the prompt
     const currentByCategory = new Map<string, { amount: number; name: string; count: number }>();
@@ -133,13 +162,13 @@ export class AiInsightsService {
       const catName = expense.category?.name || 'Uncategorized';
       const current = currentByCategory.get(catId) || { amount: 0, name: catName, count: 0 };
       currentByCategory.set(catId, {
-        amount: current.amount + Number(expense.amount),
+        amount: current.amount + expense.amount,
         name: catName,
         count: current.count + 1,
       });
 
       const dateKey = expense.date.toISOString().split('T')[0];
-      dailyTotals.set(dateKey, (dailyTotals.get(dateKey) || 0) + Number(expense.amount));
+      dailyTotals.set(dateKey, (dailyTotals.get(dateKey) || 0) + expense.amount);
     }
 
     const prevByCategory = new Map<string, { total: number; months: Set<string> }>();
@@ -147,12 +176,12 @@ export class AiInsightsService {
       const catId = expense.categoryId || 'uncategorized';
       const monthKey = `${expense.date.getFullYear()}-${expense.date.getMonth()}`;
       const current = prevByCategory.get(catId) || { total: 0, months: new Set<string>() };
-      current.total += Number(expense.amount);
+      current.total += expense.amount;
       current.months.add(monthKey);
       prevByCategory.set(catId, current);
     }
 
-    const totalCurrentSpending = currentExpenses.reduce((sum: number, e: typeof currentExpenses[number]) => sum + Number(e.amount), 0);
+    const totalCurrentSpending = currentExpenses.reduce((sum, e) => sum + e.amount, 0);
     const categoryBreakdown = Array.from(currentByCategory.entries())
       .map(([id, data]) => {
         const prev = prevByCategory.get(id);
@@ -196,6 +225,10 @@ ${encryptionNotice}
 ${responseModeInstruction}
 
 IMPORTANT: Write ALL content in ${languageName}. This includes titles, descriptions, action suggestions, and chart labels. Everything the user will see must be in ${languageName}.
+
+All spending amounts below are in ${baseCurrency}: write them in ${baseCurrency} and never relabel them as another currency. Each budget amount is in its own currencyCode.${
+      fxApproximate ? '\nSome amounts were left out because no exchange rate was available for their currency; say that the picture may be incomplete.' : ''
+    }
 
 Current month spending data:
 - Total: ${totalCurrentSpending.toFixed(2)}
@@ -264,7 +297,10 @@ Provide the insights in the "insights" array.`;
               title: insight.title || 'Insight',
               description: insight.description || '',
               severity: insight.severity || 'info',
-              chartConfig: insight.chartConfig ? stripNulls(insight.chartConfig) : { chartType: 'bar', title: '', data: [] },
+              chartConfig: {
+                ...(insight.chartConfig ? stripNulls(insight.chartConfig) : { chartType: 'bar', title: '', data: [] }),
+                cacheKey,
+              },
               actionSuggestion: insight.actionSuggestion,
               periodStart: periodStart,
               periodEnd: periodEnd,
@@ -295,13 +331,14 @@ Provide the insights in the "insights" array.`;
   }
 
   private mapInsightToResponse(insight: any) {
+    const { cacheKey: _cacheKey, ...chartConfig } = insight.chartConfig ?? {};
     return {
       id: insight.id,
       insightType: insight.insightType,
       title: insight.title,
       description: insight.description,
       severity: insight.severity,
-      chartConfig: insight.chartConfig,
+      chartConfig,
       actionSuggestion: insight.actionSuggestion,
       generatedAt: insight.createdAt?.toISOString?.() || new Date().toISOString(),
     };

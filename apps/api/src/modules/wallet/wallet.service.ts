@@ -534,7 +534,7 @@ export class WalletService {
     startDate.setHours(0, 0, 0, 0);
 
     // Run all queries in parallel
-    const [currentSummary, incomes, expenses, exchanges, transfersOut, transfersIn] =
+    const [currentSummary, incomes, expenses, exchanges, transfersOut, transfersIn, adjustments] =
       await Promise.all([
         this.getSummary(accountId),
         this.prisma.income.findMany({
@@ -557,6 +557,10 @@ export class WalletService {
         this.prisma.accountTransfer.findMany({
           where: { toAccountId: accountId, isDeleted: false, countAsIncome: false, date: { gte: startDate, lte: today } },
           select: { date: true, toAmount: true, toCurrency: true },
+        }),
+        this.prisma.walletAdjustment.findMany({
+          where: { accountId, isDeleted: false, createdAt: { gte: startDate, lte: today } },
+          select: { createdAt: true, delta: true, currencyCode: true },
         }),
       ]);
 
@@ -590,6 +594,7 @@ export class WalletService {
     }
     for (const r of transfersOut) addDelta(r.date, r.fromCurrency, -Number(r.fromAmount));
     for (const r of transfersIn) addDelta(r.date, r.toCurrency, Number(r.toAmount));
+    for (const r of adjustments) addDelta(r.createdAt, r.currencyCode, Number(r.delta));
 
     // Total delta in the range per currency
     const rangeDelta: Record<string, number> = {};

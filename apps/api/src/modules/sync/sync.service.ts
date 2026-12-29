@@ -9,6 +9,7 @@ import { logFireAndForget } from '../../common/utils/fire-and-forget';
 import type { SyncChange } from '@budget/shared-types';
 import { SyncHandlerContext, SyncResult, ExpenseRecord, BudgetRecord, CategoryRecord } from './sync-types';
 import { SYNC_ENTITY_HANDLERS } from './handlers';
+import { readSyncChange } from './sync-change.util';
 import { touchExpenses } from '../expenses/expense-touch.util';
 import { touchIncomes } from '../incomes/income-touch.util';
 import { applyChildCategoryRules } from '../children/child-category-rules.util';
@@ -54,23 +55,27 @@ export class SyncService {
     };
   }
 
-  async pushChanges(accountId: string, userId: string, changes: SyncChange[]): Promise<SyncResult[]> {
+  async pushChanges(accountId: string, userId: string, rawChanges: SyncChange[]): Promise<SyncResult[]> {
+    const items = rawChanges.map(readSyncChange);
+    const changes = items.flatMap((item) => ('change' in item ? [item.change] : []));
     // Each expense change runs in its own interactive $transaction that holds a pooled connection
     // (prod `connection_limit=10`). A batch of 10 under Promise.all let ONE device flushing an offline
     // queue take the whole pool and starve every other request, so keep it well below the limit.
     const BATCH_SIZE = SYNC_PUSH_CONCURRENCY;
     const results: SyncResult[] = [];
 
-    for (let i = 0; i < changes.length; i += BATCH_SIZE) {
-      const batch = changes.slice(i, i + BATCH_SIZE);
+    for (let i = 0; i < items.length; i += BATCH_SIZE) {
+      const batch = items.slice(i, i + BATCH_SIZE);
       const batchResults = await Promise.all(
-        batch.map((change) =>
-          this.processChange(accountId, userId, change).catch((error) => ({
+        batch.map((item): Promise<SyncResult> => {
+          if (!('change' in item)) return Promise.resolve({ ...item, status: 'error' });
+          const { change } = item;
+          return this.processChange(accountId, userId, change).catch((error) => ({
             entityId: change.entityId,
             status: 'error' as const,
             error: error instanceof Error ? error.message : 'Unknown error',
-          })),
-        ),
+          }));
+        }),
       );
       results.push(...batchResults);
     }
@@ -80,7 +85,9 @@ export class SyncService {
     // and a spike in a split-only category went unnoticed (ABA-400 §3). Re-run
     // just the spike check for the expenses that gained splits in this push.
     const splitExpenseIds = new Set<string>();
-    changes.forEach((change, i) => {
+    items.forEach((item, i) => {
+      if (!('change' in item)) return;
+      const { change } = item;
       if (change.entityType === 'expense_category_split' && change.operation !== 'delete' && results[i]?.status === 'success') {
         splitExpenseIds.add(change.payload.expenseId);
       }
@@ -122,7 +129,9 @@ export class SyncService {
       case 'expense_category_split':
         return this.processRelationChange(accountId, change);
       default: {
-        const handler = SYNC_ENTITY_HANDLERS[change.entityType];
+        const handler = Object.prototype.hasOwnProperty.call(SYNC_ENTITY_HANDLERS, change.entityType)
+          ? SYNC_ENTITY_HANDLERS[change.entityType]
+          : undefined;
         if (!handler) {
           return {
             entityId: change.entityId,
@@ -200,16 +209,25 @@ export class SyncService {
           await touchExpenses(this.prisma, accountId, { categorySplits: { some: { id: change.entityId } } });
         } else {
           if (!(await this.ownsAll(accountId, { expenseId: payload.expenseId, categoryId: payload.categoryId }))) return notFound(change.entityId);
-          await this.prisma.expenseCategorySplit.create({
-            data: {
-              expenseId: payload.expenseId,
-              categoryId: payload.categoryId,
-              amount: payload.amount,
-              percentage: payload.percentage,
-              notes: payload.notes,
-              encryptedPayload: change.encryptedPayload,
-              encryptionKeyVersion: change.encryptionKeyVersion,
-            },
+          // The device's id is the row's id, so a replayed change finds the row it already wrote.
+          const existing = await this.prisma.expenseCategorySplit.findUnique({
+            where: { id: change.entityId },
+            select: { expenseId: true },
+          });
+          if (existing && existing.expenseId !== payload.expenseId) return notFound(change.entityId);
+          if (existing && change.operation === 'create') return { entityId: change.entityId, status: 'success' };
+          const data = {
+            categoryId: payload.categoryId,
+            amount: payload.amount,
+            percentage: payload.percentage,
+            notes: payload.notes,
+            encryptedPayload: change.encryptedPayload,
+            encryptionKeyVersion: change.encryptionKeyVersion,
+          };
+          await this.prisma.expenseCategorySplit.upsert({
+            where: { id: change.entityId },
+            create: { id: change.entityId, expenseId: payload.expenseId, ...data },
+            update: data,
           });
           await touchExpenses(this.prisma, accountId, { id: payload.expenseId });
         }

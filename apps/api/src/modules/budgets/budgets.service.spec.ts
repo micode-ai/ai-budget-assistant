@@ -144,6 +144,32 @@ describe('BudgetsService.create — offline-first idempotency (ABA-316)', () => 
     expect(tx.budget.create).toHaveBeenCalledTimes(1);
   });
 
+  it.each([
+    [0, 0],
+    [undefined, 80],
+  ])('stores alertThreshold %s as %s', async (sent, stored) => {
+    const tx = { budget: { create: jest.fn().mockResolvedValue({ id: 'b' }), findUnique: jest.fn().mockResolvedValue({ id: 'b' }) } };
+    const prisma: any = {
+      budget: { findUnique: jest.fn().mockResolvedValue(null) },
+      $transaction: jest.fn(async (cb: any) => cb(tx)),
+    };
+    await makeService(prisma).create('acc-1', 'u1', { ...dto, alertThreshold: sent });
+    expect(tx.budget.create.mock.calls[0][0].data.alertThreshold).toBe(stored);
+  });
+
+  it('logs a budget allocation whose category it cannot resolve', async () => {
+    const tx = { budget: { create: jest.fn().mockResolvedValue({ id: 'b' }), findUnique: jest.fn().mockResolvedValue({ id: 'b' }) } };
+    const prisma: any = {
+      budget: { findUnique: jest.fn().mockResolvedValue(null) },
+      category: { findFirst: jest.fn().mockResolvedValue(null) },
+      $transaction: jest.fn(async (cb: any) => cb(tx)),
+    };
+    const service = makeService(prisma);
+    const warn = jest.spyOn((service as any).logger, 'warn').mockImplementation();
+    await service.create('acc-1', 'u1', { ...dto, categories: [{ categoryId: 'Gone', amount: 5 }] });
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('Skipped 1 of 1'));
+  });
+
   it('stamps createdByOAuthClientId on the created budget only when given', async () => {
     const mk = () => {
       const tx = {

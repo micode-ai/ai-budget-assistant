@@ -311,3 +311,14 @@ describe('VehiclesService archive', () => {
     expect(history.lifetime).toEqual({ total: 400, salePrice: 200, netCost: 200 });
   });
 });
+
+describe('VehiclesService planned expenses', () => {
+  it('never reads a planned expense into stats or history', async () => {
+    const { service, prisma } = make([]);
+    await service.getStats('a1', 'v1', 'PLN');
+    await service.getHistory('a1', 'v1', 12, 'PLN');
+    const calls = [...prisma.fuelLog.findMany.mock.calls, ...prisma.vehicleCost.findMany.mock.calls];
+    expect(calls).toHaveLength(4);
+    for (const [args] of calls) expect(args.where.expense.isPlanned).toBe(false);
+  });
+});

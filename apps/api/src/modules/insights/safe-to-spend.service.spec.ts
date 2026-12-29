@@ -299,6 +299,54 @@ describe('SafeToSpendService.checkAffordability', () => {
     expect(verdict.reasonCode).toBe('over_available');
   });
 
+  const sts = (over: { projected: number; income?: number; goals?: number; safe?: number }) => ({
+    baseCurrency: 'USD',
+    safeToSpendToday: over.safe ?? 10,
+    projectedAvailable: over.projected,
+    daysRemaining: 10,
+    horizonDate: '2026-07-10',
+    incomeInferred: !!over.income,
+    fxApproximate: false,
+    breakdown: { expectedIncome: over.income ?? 0, goalContributions: over.goals ?? 0 },
+  });
+  const goal = {
+    id: 'g1',
+    name: 'Vacation',
+    status: 'active',
+    targetAmount: 1000,
+    currentAmount: 0,
+    currencyCode: 'USD',
+    deadline: new Date(Date.now() + 100 * 86_400_000), // 10 USD a day
+  };
+
+  it('counts the expected income once', async () => {
+    const service = makeService({});
+    // 100 now, 1000 on payday.
+    jest.spyOn(service, 'compute').mockResolvedValue(sts({ projected: 1100, income: 1000 }) as any);
+    const verdict = (amount: number) => service.checkAffordability('acc-1', 'user-1', 'USD', amount, 'USD');
+    await expect(verdict(90)).resolves.toMatchObject({ affordable: true, reasonCode: 'within_available_tight' });
+    await expect(verdict(500)).resolves.toMatchObject({
+      affordable: false,
+      reasonCode: 'wait_until_income',
+      suggestedDate: '2026-07-10',
+    });
+    await expect(verdict(1500)).resolves.toMatchObject({ affordable: false, reasonCode: 'over_available' });
+  });
+
+  it('names a goal only when the purchase takes money set aside for goals', async () => {
+    const service = makeService({ goals: [goal] });
+    jest.spyOn(service, 'compute').mockResolvedValue(sts({ projected: 200, goals: 100 }) as any);
+    const verdict = (amount: number) => service.checkAffordability('acc-1', 'user-1', 'USD', amount, 'USD');
+    await expect(verdict(5)).resolves.toMatchObject({ reasonCode: 'within_safe', goalImpact: undefined });
+    await expect(verdict(150)).resolves.toMatchObject({ reasonCode: 'within_available_tight', goalImpact: undefined });
+    await expect(verdict(245)).resolves.toMatchObject({
+      affordable: true,
+      reasonCode: 'delays_goal',
+      goalImpact: { goalName: 'Vacation', slipDays: 5 },
+    });
+    await expect(verdict(301)).resolves.toMatchObject({ affordable: false, reasonCode: 'over_available' });
+  });
+
   it('does not issue a yes/no verdict on a foreign amount with no exchange rate', async () => {
     const service = makeService({
       walletBalances: [{ currencyCode: 'USD', currentBalance: 2000 }],

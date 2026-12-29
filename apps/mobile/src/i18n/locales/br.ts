@@ -3266,6 +3266,14 @@ export default {
     resetConfirm: 'Isso vai excluir seu perfil de criptografia e você vai precisar configurar a criptografia de novo. Os dados criptografados que ainda não foram sincronizados serão perdidos. Continuar?',
     resetButton: 'Redefinir criptografia',
     resetSuccess: 'A criptografia foi redefinida. Você pode configurá-la de novo.',
+    unlockToSaveTitle: 'Desbloqueie a criptografia para salvar',
+    unlockToSaveDesc: 'Esta conta é criptografada. Digite sua frase secreta para proteger e enviar a alteração. Até lá, ela fica só neste dispositivo e não é enviada ao servidor.',
+    unlockToSaveDescWeb: 'Esta conta é criptografada. Digite sua frase secreta para proteger e enviar a alteração. Se você fechar esta página antes de desbloquear, a alteração será perdida.',
+    notNow: 'Agora não',
+    forgotPassphrase: 'Esqueceu a frase secreta?',
+    newRecoveryKey: 'Criar uma nova chave de recuperação',
+    recoveryKeyInvalid: 'Esta chave de recuperação não está correta',
+    recoveryKeyOutdated: 'Esta chave de recuperação foi criada por uma versão antiga do app e não consegue restaurar o acesso. Com a criptografia desbloqueada, crie uma nova.',
   },
   backupReminder: {
     never: 'Ainda não há backup',
@@ -3935,7 +3943,7 @@ export default {
     rollForwardTitle: "Próxima data",
     rollForward_insurance: "Seguro pago. Definir a próxima renovação de {{vehicle}} para {{date}}?",
     rollForward_service: "Revisão paga. Definir a próxima revisão de {{vehicle}} para {{date}}?",
-    rollForwardSkip: "Agora não",
+    rollForwardSkip: 'Agora não',
     rollForwardConfirm: "Definir data",
   },
   pets: {
@@ -5559,7 +5567,7 @@ export default {
   forYou: {
     title: "Para você",
     tryIt: "Experimentar",
-    notNow: "Agora não",
+    notNow: 'Agora não',
     widgetLabel: "Para você: sugestões de recursos",
     rules: {
       "price-check": { body: "Você escaneia recibos — compare cada item com o que pagou antes." },

@@ -2,6 +2,8 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import type { DebtFollowUp, UpdateDebtFollowUpDto } from '@budget/shared-types';
 import { parseSnoozeDate } from './debt-follow-up.util';
 import { PrismaService } from '../../database/prisma.service';
+import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
+import { convertAmount, getRatesSafe } from '../../common/utils/fx';
 
 /** The lent-debt columns `getDebtSummary` reads — never the receipt blob. */
 const DEBT_ROW_SELECT = {
@@ -45,7 +47,10 @@ function groupRepayments<R extends RepaymentRow>(rows: R[], key: (r: R) => strin
 
 @Injectable()
 export class DebtsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly exchangeRateService: ExchangeRateService,
+  ) {}
 
   async getFollowUps(accountId: string): Promise<DebtFollowUp[]> {
     const rows = await this.prisma.debtFollowUp.findMany({ where: { accountId } });
@@ -106,7 +111,11 @@ export class DebtsService {
     };
   }
 
-  async getDebtSummary(accountId: string) {
+  /**
+   * `totals` are in `baseCurrency`. A caller that has none gets the debts' own currency when they
+   * share one, else the account's.
+   */
+  async getDebtSummary(accountId: string, baseCurrency?: string) {
     // 1. Find all expenses where isDebt=true (money I lent)
     const lentDebts = await this.prisma.expense.findMany({
       where: { accountId, isDebt: true, isDeleted: false },
@@ -142,17 +151,39 @@ export class DebtsService {
     const borrowedSummaries = this.summarize('borrowed', borrowedDebts, groupRepayments(borrowedRepayments, (r) => r.relatedDebtIncomeId));
 
     // 5. Compute totals
-    const defaultCurrency = lentSummaries[0]?.currencyCode || borrowedSummaries[0]?.currencyCode || 'USD';
+    const all = [...lentSummaries, ...borrowedSummaries];
+    const currencies = new Set(all.map((d) => d.currencyCode));
+    const currencyCode =
+      baseCurrency ||
+      (currencies.size === 1
+        ? all[0].currencyCode
+        : currencies.size > 1
+          ? (await this.prisma.account.findUnique({ where: { id: accountId }, select: { currencyCode: true } }))?.currencyCode
+          : undefined) ||
+      'USD';
+    const rates = all.some((d) => d.currencyCode !== currencyCode)
+      ? await getRatesSafe(this.exchangeRateService, currencyCode)
+      : null;
+    let fxApproximate = false;
+    const total = (debts: typeof all, field: 'originalAmount' | 'remainingAmount') => {
+      const sum = debts.reduce((s, d) => {
+        const converted = convertAmount(d[field], d.currencyCode, currencyCode, rates);
+        if (converted === null) fxApproximate = true;
+        return s + (converted ?? 0);
+      }, 0);
+      return Math.round(sum * 100) / 100;
+    };
+    const totals = {
+      totalLent: total(lentSummaries, 'originalAmount'),
+      totalBorrowed: total(borrowedSummaries, 'originalAmount'),
+      totalLentRemaining: total(lentSummaries, 'remainingAmount'),
+      totalBorrowedRemaining: total(borrowedSummaries, 'remainingAmount'),
+      currencyCode,
+    };
     return {
       lent: lentSummaries,
       borrowed: borrowedSummaries,
-      totals: {
-        totalLent: lentSummaries.reduce((s, d) => s + d.originalAmount, 0),
-        totalBorrowed: borrowedSummaries.reduce((s, d) => s + d.originalAmount, 0),
-        totalLentRemaining: lentSummaries.reduce((s, d) => s + d.remainingAmount, 0),
-        totalBorrowedRemaining: borrowedSummaries.reduce((s, d) => s + d.remainingAmount, 0),
-        currencyCode: defaultCurrency,
-      },
+      totals: { ...totals, fxApproximate },
     };
   }
 

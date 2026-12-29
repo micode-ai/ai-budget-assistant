@@ -68,3 +68,30 @@ export function unitRate(from: string, base: string, rates: Record<string, numbe
 export function applyUnitRate(amount: number, rate: number): number {
   return Math.round(amount * rate * 100) / 100;
 }
+
+export interface FxConverter {
+  /** The amount in the base currency, or null (and `approximate` set) when its rate is unknown. */
+  toBase(amount: unknown, from: string | null | undefined): number | null;
+  readonly approximate: boolean;
+}
+
+/** A converter into `base` for rows of the given currencies; rates are fetched only when they differ from it. */
+export async function createFxConverter(
+  provider: FxRateProvider | undefined,
+  base: string,
+  currencies: Iterable<string | null | undefined>,
+): Promise<FxConverter> {
+  const needsFx = [...currencies].some((c) => c && c !== base);
+  const rates = needsFx && provider ? await getRatesSafe(provider, base) : null;
+  let approximate = false;
+  return {
+    toBase(amount, from) {
+      const converted = convertAmount(Number(amount) || 0, from || base, base, rates);
+      if (converted === null) approximate = true;
+      return converted;
+    },
+    get approximate() {
+      return approximate;
+    },
+  };
+}

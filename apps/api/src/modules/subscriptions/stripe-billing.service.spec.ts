@@ -254,14 +254,14 @@ describe('StripeBillingService — createCheckoutSession allow-list', () => {
   ]);
 
   function checkoutService() {
-    const { service, configService } = makeService();
+    const { service, configService, prisma } = makeService();
     const sessionsCreate = jest.fn().mockResolvedValue({ id: 'cs_1', url: 'https://checkout' });
     (service as any).stripe = { checkout: { sessions: { create: sessionsCreate } } };
     const env: Record<string, string> = { JWT_SECRET: 'secret', STRIPE_SECRET_KEY: 'sk_test' };
     for (const k of ALL) env[k] = `price_${k}`;
     configService.get.mockImplementation((key: string) => env[key]);
     jest.spyOn(service, 'getOrCreateStripeCustomer').mockResolvedValue('cus_1');
-    return { service, sessionsCreate };
+    return { service, sessionsCreate, prisma };
   }
 
   it('accepts the key offered for the user currency', async () => {
@@ -272,6 +272,17 @@ describe('StripeBillingService — createCheckoutSession allow-list', () => {
     expect(sessionsCreate.mock.calls[0][0].line_items).toEqual([
       { price: 'price_STRIPE_PRO_MONTHLY_PRICE_ID_BRL', quantity: 1 },
     ]);
+  });
+
+  it.each([
+    ['a referred user', { id: 'r1' }, 14],
+    ['anyone else', null, 7],
+  ])('gives %s the right trial length', async (_who, referral, days) => {
+    const { service, sessionsCreate, prisma } = checkoutService();
+    prisma.referral.findUnique.mockResolvedValue(referral);
+    await service.createCheckoutSession('u1', 'STRIPE_PRO_MONTHLY_PRICE_ID_USD', 's', 'c', 'USD');
+    expect(prisma.referral.findUnique.mock.calls[0][0].where).toEqual({ referredUserId: 'u1' });
+    expect(sessionsCreate.mock.calls[0][0].subscription_data.trial_period_days).toBe(days);
   });
 
   it('accepts the USD keys for any user', async () => {

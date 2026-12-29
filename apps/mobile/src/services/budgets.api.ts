@@ -20,9 +20,10 @@ export const budgetsApi = {
     });
   },
 
-  updateBudget(id: string, data: UpdateBudgetDto) {
+  updateBudget(id: string, data: UpdateBudgetDto, accountId?: string) {
     return httpClient.request<Budget>(`/budgets/${id}`, {
       method: 'PATCH',
+      ...(accountId ? { headers: { 'X-Account-Id': accountId } } : {}),
       body: JSON.stringify(data),
     });
   },

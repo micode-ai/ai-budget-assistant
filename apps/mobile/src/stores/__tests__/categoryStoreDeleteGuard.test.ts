@@ -67,6 +67,7 @@ jest.mock('@/stores/accountStore', () => ({
 }));
 jest.mock('@/stores/authStore', () => ({ useAuthStore: { getState: jest.fn(() => ({ user: { id: 'u1' } })) } }));
 jest.mock('@/services/encryptionHelper', () => ({
+  keyForWrite: jest.fn(async () => null),
   maybeEncrypt: jest.fn().mockImplementation(async (_t: string, data: any) => ({ payload: data })),
   maybeDecrypt: jest.fn().mockImplementation(async (_t: string, cat: any) => ({ ...cat })),
 }));

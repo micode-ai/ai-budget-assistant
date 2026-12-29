@@ -75,9 +75,9 @@ converted. The story's top-five list is re-sorted by the **converted** amount.
 
 ## Known gaps
 
-- `reports/report-scheduler.service.ts` still carries a private `convertAmount` that, on an unknown
-  rate, **returns the raw amount** and adds it to the target-currency total — the mislabelling the
-  shared helper exists to prevent. Found 2026-09-24.
+- Portfolio totals use `ExchangeRateService.getAllRates` (every provider currency, plus pence-style units): assets are
+  listed in currencies the app does not offer.
+- A report e-mail leaves out an amount with no known rate and only logs it: the e-mail does not say so.
 - The always-present `UserContext` numbers in the chat system prompt (`totalSpentThisMonth`,
   `topCategories`) are still summed natively; the prompt tells the model to use tools for accurate
   amounts.

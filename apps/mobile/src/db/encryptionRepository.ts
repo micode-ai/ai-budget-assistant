@@ -27,6 +27,10 @@ export async function setAccountKey(
   );
 }
 
+export async function deleteAllAccountKeys(): Promise<void> {
+  await executeSql('DELETE FROM encryption_keys', []);
+}
+
 export async function deleteAccountKey(accountId: string): Promise<void> {
   await executeSql('DELETE FROM encryption_keys WHERE account_id = ?', [accountId]);
 }

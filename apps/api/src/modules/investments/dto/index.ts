@@ -6,7 +6,7 @@ import {
   IsUUID,
   Min,
   IsPositive,
-  Max,
+  MaxLength,
 } from 'class-validator';
 
 export class CreatePortfolioHoldingDto {
@@ -66,7 +66,7 @@ export class CreateInvestmentTransactionDto {
 
   @IsOptional()
   @IsString()
-  @Max(500)
+  @MaxLength(5000)
   notes?: string;
 }
 

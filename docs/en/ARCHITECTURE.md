@@ -1828,7 +1828,7 @@ The mail module sends transactional email over SMTP; without `SMTP_HOST` and `SM
 
 ### Slack Integration
 
-A DM bot with the same feature set as Telegram and WhatsApp, webhook-only (`POST /slack/events`, `POST /slack/interactivity`, both outside `/api/v1`), verified with Slack's `v0=` HMAC over the raw body (`SLACK_SIGNING_SECRET`). Multi-workspace install goes through `GET /slack/install` → `GET /slack/oauth/callback`; each workspace's bot token is stored AES-256-GCM-encrypted (`SLACK_TOKEN_ENC_KEY`) in `SlackInstallation`. Two traps: the inbound guard must let `subtype === 'file_share'` through (every uploaded file carries it — receipts, voice, PDFs), and a placeholder's `chat.update` must pass no `blocks`. The `files:write` scope is needed to upload the voice-digest audio (without it the digest falls back to text); the install flow does not request it yet. Details: `docs/wiki/slack-bot.md`.
+A DM bot with the same feature set as Telegram and WhatsApp, webhook-only (`POST /slack/events`, `POST /slack/interactivity`, both outside `/api/v1`), verified with Slack's `v0=` HMAC over the raw body (`SLACK_SIGNING_SECRET`). Multi-workspace install goes through `GET /slack/install` → `GET /slack/oauth/callback`; each workspace's bot token is stored AES-256-GCM-encrypted (`SLACK_TOKEN_ENC_KEY`) in `SlackInstallation`. Two traps: the inbound guard must let `subtype === 'file_share'` through (every uploaded file carries it — receipts, voice, PDFs), and a placeholder's `chat.update` must pass no `blocks`. The `files:write` scope is needed to upload the voice-digest audio (without it the digest falls back to text). The install flow requests it; a workspace installed earlier has to reinstall. Details: `docs/wiki/slack-bot.md`.
 
 ### Shared Bot i18n
 
@@ -1842,9 +1842,9 @@ Delivery goes through the **channel registry**: `DigestChannelRegistry` maps a `
 
 ### Scheduled Charts (`chart-digest` module)
 
-A user can ask for a chart to arrive on a schedule. The Telegram command `/chartdigest <chart> <weekly|monthly>` creates a `ScheduledChartDigest` row (table `scheduled_chart_digests`, one per user and chart type, at most 5 per user); `/chartdigest` alone lists them and `/chartdigest remove <n>` deletes one. A weekly chart comes on Monday at 08:00 and covers the current week, a monthly one comes on the 1st at 08:00 and covers the previous month, both in the user's timezone.
+A user can ask for a chart to arrive on a schedule. The Telegram command `/chartdigest <chart> <weekly|monthly>` creates a `ScheduledChartDigest` row (table `scheduled_chart_digests`, one per user and chart type, at most 5 per user); `/chartdigest` alone lists them and `/chartdigest remove <n>` deletes one. A weekly chart comes on Monday at 08:00 and covers the week that just ended, a monthly one comes on the 1st at 08:00 and covers the previous month, both in the user's timezone.
 
-`ChartDigestCron` runs hourly and takes a Redis lock per schedule and period, then `ChartDigestService` renders the chart through `ChartsService` and sends it through `ChartSenderRegistry`. A deleted or archived account is skipped, and a WhatsApp schedule would be sent only within 23 hours of the user's last message. `GET /users/me/chart-digests` and `DELETE /users/me/chart-digests/:id` manage schedules over the API; they belong to the user, so only `JwtAuthGuard` applies. The app has no screen for them. Details: `docs/wiki/features/scheduled-chart-digest.md`.
+`ChartDigestCron` runs hourly and takes a Redis lock per schedule and period, then `ChartDigestService` renders the chart through `ChartsService` and sends it through `ChartSenderRegistry`. A failed send is retried for up to 3 hours. A deleted or archived account, or one the user has left, is skipped, and a WhatsApp schedule would be sent only within 23 hours of the user's last message. `GET /users/me/chart-digests` and `DELETE /users/me/chart-digests/:id` manage schedules over the API; they belong to the user, so only `JwtAuthGuard` applies. The app has no screen for them. Details: `docs/wiki/features/scheduled-chart-digest.md`.
 
 ## Subscription System
 

@@ -301,6 +301,14 @@ describe('AccountTransferService.create', () => {
     await expect(service.create('vacation', 'u1', dto as never)).rejects.toThrow(ForbiddenException);
   });
 
+  it('rejects a transfer from an account to itself', async () => {
+    const { service, prisma } = makeService();
+    await expect(
+      service.create('personal', 'u1', { ...dto, fromAccountId: 'personal', toAccountId: 'personal' }),
+    ).rejects.toThrow(BadRequestException);
+    expect(prisma.$transaction).not.toHaveBeenCalled();
+  });
+
   it('rejects a viewer on the paying side', async () => {
     const { service } = makeService({ roles: { personal: 'viewer', savings: 'owner' } });
 

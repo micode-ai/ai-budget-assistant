@@ -1,4 +1,5 @@
 import {
+  IsOptional,
   IsString,
   IsNotEmpty,
   IsUUID,
@@ -79,11 +80,37 @@ export class SetupRecoveryDto {
 }
 
 export class RecoverEncryptionDto {
+  /** Accepted and ignored: the profile is always the signed-in user's own. */
+  @IsOptional()
   @IsString()
-  @IsNotEmpty()
-  email: string;
+  email?: string;
 
   @IsString()
   @IsNotEmpty()
   recoveryKey: string;
+}
+
+class RewrappedAccountKey {
+  @IsUUID()
+  accountId: string;
+
+  @IsString()
+  @IsNotEmpty()
+  wrappedAccountKey: string;
+}
+
+/** A new passphrase after a recovery: every key the old one protected, wrapped again. */
+export class CompleteRecoveryDto extends SetupEncryptionDto {
+  @IsString()
+  @IsNotEmpty()
+  recoveryKeyPlaintext: string;
+
+  @IsString()
+  @IsNotEmpty()
+  wrappedMasterKeyByRecovery: string;
+
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => RewrappedAccountKey)
+  accountKeys: RewrappedAccountKey[];
 }

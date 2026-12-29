@@ -11,6 +11,7 @@ import { ExchangeRateService } from '../currency-exchange/exchange-rate.service'
 import { getRatesSafe, convertAmount } from '../../common/utils/fx';
 import { financialMonth, shiftFinancialMonth } from '../../common/utils/financial-month';
 import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
+import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
 
 /** Mirrors FatFinderResponse in @budget/shared-types (which the API cannot import at runtime). */
 export interface FatFinderReportResult {
@@ -43,6 +44,8 @@ export class FatFinderService {
     es: 'Spanish',
     fr: 'French',
     pl: 'Polish',
+    be: 'Belarusian',
+    nl: 'Dutch',
     pt: 'European Portuguese',
     br: 'Brazilian Portuguese',
   };
@@ -150,7 +153,7 @@ export class FatFinderService {
     const threeMonthsAgo = financialMonth(shiftFinancialMonth(currentMonthStart, -3, anchorDay), anchorDay).start;
 
     const expenses = await this.prisma.expense.findMany({
-      where: { accountId, isDeleted: false, date: { gte: threeMonthsAgo, lte: currentMonthEnd } },
+      where: { accountId, isDeleted: false, isPlanned: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: threeMonthsAgo, lte: currentMonthEnd } },
       select: { ...EXPENSE_NO_BLOB, category: true, expenseTags: { include: { tag: true } } },
       orderBy: { date: 'desc' },
     });

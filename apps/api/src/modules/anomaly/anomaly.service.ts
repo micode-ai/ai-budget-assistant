@@ -93,10 +93,14 @@ export class AnomalyService {
    * changes, so `checkExpense` ran before they existed (ABA-400 §3). Never throws.
    */
   async checkCategorySpikes(accountId: string, userId: string, expenseIds: string[]): Promise<void> {
+    return runRedacted(() => this.runSpikeCheck(accountId, userId, expenseIds));
+  }
+
+  private async runSpikeCheck(accountId: string, userId: string, expenseIds: string[]): Promise<void> {
     try {
       if (expenseIds.length === 0) return;
       const expenses = await this.prisma.expense.findMany({
-        where: { id: { in: expenseIds }, accountId, isDeleted: false },
+        where: { id: { in: expenseIds }, accountId, isDeleted: false, isPrivate: false },
         select: SPLITS_SELECT,
       });
       await this.runCategorySpikes(accountId, userId, expenses);

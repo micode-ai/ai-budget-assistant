@@ -41,6 +41,7 @@ export interface AccountEncryptionKey {
 
 export interface PendingKeyGrant {
   userId: string;
-  userName: string;
-  publicKeyX25519: string;
+  name: string | null;
+  /** Null while the member has not set up encryption: there is nothing to grant to yet. */
+  publicKeyX25519: string | null;
 }

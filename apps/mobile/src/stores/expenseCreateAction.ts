@@ -175,7 +175,7 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
       // way the top-level category and each split's categoryId already are,
       // since a just-created-locally category has no server row yet and would
       // fail a raw-id lookup server-side.
-      const sanitizedItems = items?.map((item) => ({
+      const sanitizedItems = () => items?.map((item) => ({
         description: item.description,
         canonicalName: item.canonicalName,
         quantity: Math.max(0, item.quantity ?? 1),
@@ -191,7 +191,6 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
           e.id === id ? { ...e, syncStatus: 'synced' as SyncStatus } : e
         ),
       }));
-      updateExpenseInDb(id, {}, new Date(), 'synced').catch(() => {});
 
       markReadable('expense', id);
       maybeEncrypt('expense', {
@@ -204,7 +203,9 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
         locationName: newExpense.location?.name,
         locationLat: newExpense.location?.lat,
         locationLng: newExpense.location?.lng,
-      }, accountId).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
+      }, accountId, { patient: true }).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
+        // Not before: the unlock question may stay open, and a row stored as synced is never resent.
+        updateExpenseInDb(id, {}, new Date(), 'synced').catch(() => {});
         const body: CreateBody = {
           localId: id,
           amount: encPayload.amount,
@@ -240,7 +241,7 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
           date: newExpense.date instanceof Date ? newExpense.date.toISOString() : newExpense.date,
           source: newExpense.source,
           externalRef: newExpense.externalRef,
-          items: sanitizedItems,
+          items: sanitizedItems(),
           // Part 1 and parts 2..N in ONE create: a create carrying the image
           // without parts deletes the stored parts on the server.
           ...receiptFields,
@@ -268,7 +269,7 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
           encryptedPayload,
           encryptionKeyVersion,
         };
-        return api.createExpense(body);
+        return api.createExpense(body, { accountId });
       }).then((created) => {
         // Persist the server PK so anomaly-alert / push deep-links (which address the
         // expense by its SERVER id) can resolve this locally-created row immediately,

@@ -172,3 +172,11 @@ describe('AdminService account removal runs inside the group-ownership transacti
     expect(order).toEqual(['groups', 'update']);
   });
 });
+
+describe('AdminService.updateUser', () => {
+  it('never spreads the unvalidated body into the update', async () => {
+    const prisma = { user: { findUnique: jest.fn().mockResolvedValue({ id: 'u1' }), update: jest.fn().mockResolvedValue({}) } } as any;
+    await new AdminService(prisma, cache, ownership).updateUser('u1', { language: 'pl', passwordHash: 'x' } as any);
+    expect(prisma.user.update.mock.calls[0][0].data).toEqual({ isActive: undefined, language: 'pl' });
+  });
+});

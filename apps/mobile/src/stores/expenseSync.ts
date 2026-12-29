@@ -279,8 +279,11 @@ export async function syncPendingExpenses(
             },
             expense.id,
             expense.accountId,
+            false,
+            { background: true },
           ),
           expense.accountId,
+          { background: true },
         );
 
       const created = await api.createExpense({

@@ -84,6 +84,34 @@ describe('AccountInvitationsService', () => {
     });
   });
 
+  describe('a deleted account', () => {
+    beforeEach(() => {
+      mockPrisma.account.findUnique = jest
+        .fn()
+        .mockResolvedValue({ id: 'account-1', name: 'Home', type: 'shared', archivedAt: null, deletedAt: new Date() });
+      mockPrisma.accountMember.findUnique = jest.fn().mockResolvedValue(null);
+      mockPrisma.accountMember.create = jest.fn();
+      mockPrisma.accountInvitation.create = jest.fn();
+    });
+
+    it('sends no invitations', async () => {
+      await expect(service.createInvitation('account-1', userId, { invitedUserId: 'user-2' })).rejects.toThrow('deleted');
+      expect(mockPrisma.accountInvitation.create).not.toHaveBeenCalled();
+    });
+
+    it('takes no new members, by code or by answer', async () => {
+      mockPrisma.accountInvitation.findUnique = jest.fn().mockResolvedValue({
+        id: 'invitation-1', accountId: 'account-1', status: 'pending', invitedUserId: userId,
+        role: 'editor', expiresAt: new Date(Date.now() + 86_400_000),
+      });
+      mockPrisma.user.findUnique = jest.fn().mockResolvedValue({ id: userId, email: 'me@example.com' });
+
+      await expect(service.acceptInvitation(userId, 'code')).rejects.toThrow('deleted');
+      await expect(service.respondToInvitation('invitation-1', userId, 'accept')).rejects.toThrow('deleted');
+      expect(mockPrisma.accountMember.create).not.toHaveBeenCalled();
+    });
+  });
+
   describe('getMyInvitations', () => {
     it('returns pending invitations matched by invitedUserId or invitedEmail, with account and inviter names', async () => {
       mockPrisma.user.findUnique = jest.fn().mockResolvedValue({ id: userId, email: 'me@example.com' });
@@ -104,6 +132,8 @@ describe('AccountInvitationsService', () => {
       expect(mockPrisma.accountInvitation.findMany).toHaveBeenCalledWith({
         where: {
           status: 'pending',
+          expiresAt: { gt: expect.any(Date) },
+          account: { deletedAt: null },
           OR: [{ invitedUserId: userId }, { invitedEmail: 'me@example.com' }],
         },
         include: { account: { select: { name: true, type: true } } },

@@ -83,7 +83,7 @@ export class TransactionRevisionsService {
     }
     const cats = catIds.size
       ? await this.prisma.category.findMany({
-          where: { id: { in: [...catIds] }, accountId },
+          where: { id: { in: [...catIds] }, OR: [{ accountId }, { accountId: null }] },
           select: { id: true, name: true },
         })
       : [];

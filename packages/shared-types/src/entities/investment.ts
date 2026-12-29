@@ -94,6 +94,8 @@ export interface PortfolioSummary {
   totalPnLPercent: number;
   dayChange: number;
   dayChangePercent: number;
+  /** A holding whose currency has no known rate is left out of the totals. */
+  fxApproximate?: boolean;
   holdings: PortfolioHoldingSummary[];
 }
 

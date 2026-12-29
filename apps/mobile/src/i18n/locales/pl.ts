@@ -3285,6 +3285,14 @@ export default {
     resetConfirm: 'Spowoduje to usunięcie Twojego profilu szyfrowania. Będziesz musiał ponownie skonfigurować szyfrowanie. Wcześniej zaszyfrowane dane, które nie zostały zsynchronizowane, zostaną utracone. Kontynuować?',
     resetButton: 'Resetuj szyfrowanie',
     resetSuccess: 'Szyfrowanie zostało zresetowane. Możesz skonfigurować je ponownie.',
+    unlockToSaveTitle: 'Odblokuj szyfrowanie, aby zapisać',
+    unlockToSaveDesc: 'To konto jest szyfrowane. Wpisz hasło szyfrujące, aby zmiana została zabezpieczona i wysłana. Do tego czasu pozostaje tylko na tym urządzeniu i nie trafia na serwer.',
+    unlockToSaveDescWeb: 'To konto jest szyfrowane. Wpisz hasło szyfrujące, aby zmiana została zabezpieczona i wysłana. Jeśli zamkniesz tę stronę przed odblokowaniem, zmiana przepadnie.',
+    notNow: 'Nie teraz',
+    forgotPassphrase: 'Nie pamiętasz hasła szyfrującego?',
+    newRecoveryKey: 'Utwórz nowy klucz odzyskiwania',
+    recoveryKeyInvalid: 'Ten klucz odzyskiwania jest nieprawidłowy',
+    recoveryKeyOutdated: 'Ten klucz odzyskiwania pochodzi ze starszej wersji aplikacji i nie przywróci dostępu. Gdy szyfrowanie jest odblokowane, utwórz nowy.',
   },
   backupReminder: {
     never: 'Brak kopii zapasowej',
@@ -3959,7 +3967,7 @@ export default {
     rollForwardTitle: "Następny termin",
     rollForward_insurance: "Ubezpieczenie opłacone. Ustawić następne odnowienie dla {{vehicle}} na {{date}}?",
     rollForward_service: "Serwis opłacony. Ustawić następny serwis dla {{vehicle}} na {{date}}?",
-    rollForwardSkip: "Nie teraz",
+    rollForwardSkip: 'Nie teraz',
     rollForwardConfirm: "Ustaw datę",
   },
   pets: {
@@ -5598,7 +5606,7 @@ export default {
   forYou: {
     title: "Dla Ciebie",
     tryIt: "Wypróbuj",
-    notNow: "Nie teraz",
+    notNow: 'Nie teraz',
     widgetLabel: "Dla Ciebie: podpowiedzi funkcji",
     rules: {
       "price-check": { body: "Skanujesz paragony — porównaj każdą pozycję z tym, ile płaciłeś(-aś) wcześniej." },

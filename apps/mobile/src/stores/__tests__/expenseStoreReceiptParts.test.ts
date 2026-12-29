@@ -72,6 +72,7 @@ jest.mock('../../services/api', () => ({
 }));
 
 jest.mock('../../services/encryptionHelper', () => ({
+  keyForWrite: jest.fn(async () => null),
   maybeEncrypt: jest.fn((_t: string, data: Record<string, unknown>) => Promise.resolve({ payload: data })),
 }));
 
@@ -159,6 +160,7 @@ describe('addExpense — receipt parts', () => {
     expect(mockApi.createExpense).toHaveBeenCalledTimes(1);
     expect(mockApi.createExpense).toHaveBeenCalledWith(
       expect.objectContaining({ receiptImageBase64: 'P1', receiptImageParts: parts }),
+      { accountId: 'acc-1' },
     );
   });
 

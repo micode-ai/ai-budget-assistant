@@ -28,7 +28,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 import { ViewerBlockGuard } from '../accounts/guards/account-role.guard';
 import { TripArchivedGuard } from '../accounts/guards/trip-archived.guard';
-import { CreateExpenseDto, UpdateExpenseDto, ExpenseFiltersDto, ReceiptVaultFiltersDto, CreateExpenseItemDto, UpdateExpenseItemDto, SaveReceiptImageDto, SaveReceiptPartsDto, BulkUpdateExpensesDto, MarkClearedDto, MergeExpensesDto, MoveExpenseDto, WorthItSummaryQueryDto, WorthItCheckInQueryDto, SetRecurringEndDto } from './dto';
+import { CreateExpenseDto, UpdateExpenseDto, ExpenseFiltersDto, ReceiptVaultFiltersDto, CreateExpenseItemDto, UpdateExpenseItemDto, SaveReceiptImageDto, SaveReceiptPartsDto, BulkUpdateExpensesDto, MarkClearedDto, MergeExpensesDto, MoveExpenseDto, WorthItSummaryQueryDto, WorthItCheckInQueryDto, SetRecurringEndDto, SetExpenseSplitsDto } from './dto';
 import { ExpenseWorthItService } from './expense-worth-it.service';
 import { ExpenseDocumentsService } from './expense-documents.service';
 import { AuthenticatedRequest } from '../../common/types';
@@ -160,7 +160,7 @@ export class ExpensesController {
   }
 
   @Post('merge')
-  @UseGuards(new ViewerBlockGuard())
+  @UseGuards(new ViewerBlockGuard(), TripArchivedGuard)
   async mergeExpenses(@Req() req: AuthenticatedRequest, @Body() dto: MergeExpensesDto) {
     return this.expenseCrossAccountService.mergeExpenses(req.accountId, req.user.id, dto);
   }
@@ -186,13 +186,13 @@ export class ExpensesController {
   }
 
   @Patch(':id/stop-recurring')
-  @UseGuards(new ViewerBlockGuard())
+  @UseGuards(new ViewerBlockGuard(), TripArchivedGuard)
   async stopRecurring(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.expensesService.stopRecurring(req.accountId, id);
   }
 
   @Patch(':id/recurring-end')
-  @UseGuards(new ViewerBlockGuard())
+  @UseGuards(new ViewerBlockGuard(), TripArchivedGuard)
   async setRecurringEnd(@Req() req: AuthenticatedRequest, @Param('id') id: string, @Body() dto: SetRecurringEndDto) {
     return this.expensesService.setRecurringEnd(req.accountId, id, dto.endsOn);
   }
@@ -217,7 +217,7 @@ export class ExpensesController {
   }
 
   @Post(':id/items')
-  @UseGuards(new ViewerBlockGuard())
+  @UseGuards(new ViewerBlockGuard(), TripArchivedGuard)
   async createItem(
     @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
@@ -229,7 +229,7 @@ export class ExpensesController {
   }
 
   @Patch(':id/items/:itemId')
-  @UseGuards(new ViewerBlockGuard())
+  @UseGuards(new ViewerBlockGuard(), TripArchivedGuard)
   async updateItem(
     @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
@@ -242,7 +242,7 @@ export class ExpensesController {
   }
 
   @Delete(':id/items/:itemId')
-  @UseGuards(new ViewerBlockGuard())
+  @UseGuards(new ViewerBlockGuard(), TripArchivedGuard)
   async removeItem(
     @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
@@ -280,7 +280,7 @@ export class ExpensesController {
   }
 
   @Put(':id/receipt-image')
-  @UseGuards(new ViewerBlockGuard())
+  @UseGuards(new ViewerBlockGuard(), TripArchivedGuard)
   async saveReceiptImage(
     @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
@@ -290,7 +290,7 @@ export class ExpensesController {
   }
 
   @Delete(':id/receipt-image')
-  @UseGuards(new ViewerBlockGuard())
+  @UseGuards(new ViewerBlockGuard(), TripArchivedGuard)
   async deleteReceiptImage(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.receiptsService.deleteReceiptImage(req.accountId, id);
   }
@@ -308,7 +308,7 @@ export class ExpensesController {
   }
 
   @Put(':id/receipt-parts')
-  @UseGuards(new ViewerBlockGuard())
+  @UseGuards(new ViewerBlockGuard(), TripArchivedGuard)
   async saveReceiptParts(
     @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
@@ -353,17 +353,17 @@ export class ExpensesController {
   // ---- Category Splits ----
 
   @Post(':id/splits')
-  @UseGuards(new ViewerBlockGuard())
+  @UseGuards(new ViewerBlockGuard(), TripArchivedGuard)
   async setSplits(
     @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
-    @Body() body: { splits: Array<{ categoryId: string; amount: number; percentage: number; notes?: string }> },
+    @Body() body: SetExpenseSplitsDto,
   ) {
     return this.expensesService.setSplits(req.accountId, id, body.splits);
   }
 
   @Delete(':id/splits')
-  @UseGuards(new ViewerBlockGuard())
+  @UseGuards(new ViewerBlockGuard(), TripArchivedGuard)
   async removeSplits(
     @Req() req: AuthenticatedRequest,
     @Param('id') id: string,

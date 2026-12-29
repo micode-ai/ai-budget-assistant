@@ -15,6 +15,7 @@ import {
   BadRequestException,
   ForbiddenException,
 } from '@nestjs/common';
+import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 import { AccountRoleGuard, RequireRole, ViewerBlockGuard } from '../accounts/guards/account-role.guard';
@@ -42,6 +43,7 @@ import { UsageTrackingService } from '../subscriptions/usage-tracking.service';
 import { PrismaService } from '../../database/prisma.service';
 import { getAiCostMultiplier } from './services/model-resolver';
 import {
+  AI_DESCRIPTION_MAX_CHARS,
   UpdateConversationTitleDto,
   PinChatQuestionDto,
   ChatFeedbackDto,
@@ -375,7 +377,11 @@ export class AiController {
   @UseGuards(AiUsageGuard)
   @TrackAiUsage('ocr', 1.0)
   async scanPriceTag(@Req() req: AuthenticatedRequest, @Body() body: unknown) {
-    const { imageBase64, mimeType } = ScanPriceTagRequestSchema.parse(body);
+    const parsed = ScanPriceTagRequestSchema.safeParse(body);
+    if (!parsed.success) {
+      throw new BadRequestException(parsed.error.issues.map((i) => `${i.path.join('.') || 'body'}: ${i.message}`));
+    }
+    const { imageBase64, mimeType } = parsed.data;
     return this.priceTagService.scan(imageBase64, req.accountId, mimeType);
   }
 
@@ -410,10 +416,16 @@ export class AiController {
   }
 
   @Get('suggest-category')
+  @UseGuards(ThrottlerGuard)
+  @Throttle({ default: { limit: 30, ttl: 60000 } })
   async suggestCategory(
     @Req() req: AuthenticatedRequest,
     @Query('description') description: string,
   ) {
+    // A repeated query key arrives as an array, so the declared type is not enough.
+    if (typeof description !== 'string' || !description.trim() || description.length > AI_DESCRIPTION_MAX_CHARS) {
+      throw new BadRequestException('description must be a non-empty string');
+    }
     const historySuggestion = await this.categorizationService.suggestFromHistory(
       req.accountId,
       description,
@@ -428,7 +440,14 @@ export class AiController {
       };
     }
 
-    // Fallback to AI
+    // Fallback to AI. Charged here, not by AiUsageGuard: an answer from history is free.
+    const aiModel = await this.userAiModel(req.user.id);
+    await this.subscriptionsService.trackAiUsage(
+      req.user.id,
+      'categorization',
+      0.5 * getAiCostMultiplier(aiModel),
+      req.accountId,
+    );
     const aiResult = await this.categorizationService.categorize(
       description,
       req.user.id,

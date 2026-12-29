@@ -52,14 +52,15 @@ describe('ReportSchedulerService', () => {
       expect(mail.sendWeeklyReport).not.toHaveBeenCalled();
     });
 
-    it('falls back to raw amounts and warns when FX fails', async () => {
+    it('leaves other currencies out and warns when FX fails', async () => {
       const { prisma, mail, fx, svc } = build();
       fx.getRates.mockRejectedValue(new Error('down'));
       const warn = jest.spyOn((svc as any).logger, 'warn').mockImplementation(() => undefined);
       prisma.user.findMany.mockResolvedValue([user('u1')]);
       await svc.processWeeklyEmails();
-      expect(warn).toHaveBeenCalledWith(expect.stringContaining('down'));
-      expect(mail.sendWeeklyReport.mock.calls[0][0].totalExpenses).toBe(100);
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('No exchange rates for EUR'));
+      expect(mail.sendWeeklyReport.mock.calls[0][0].totalExpenses).toBe(0);
+      expect(mail.sendWeeklyReport.mock.calls[0][0]).toMatchObject({ totalIncome: 400, topCategories: [] });
     });
 
     it('converts using rates when available', async () => {
@@ -67,6 +68,8 @@ describe('ReportSchedulerService', () => {
       prisma.user.findMany.mockResolvedValue([user('u1')]);
       await svc.processWeeklyEmails();
       expect(mail.sendWeeklyReport.mock.calls[0][0]).toMatchObject({ totalExpenses: 50, totalIncome: 400 });
+      for (const [args] of prisma.expense.groupBy.mock.calls) expect(args.where.isPlanned).toBe(false);
+      for (const [args] of prisma.income.groupBy.mock.calls) expect(args.where).not.toHaveProperty('isPlanned');
     });
 
     it('keeps going when one account throws', async () => {

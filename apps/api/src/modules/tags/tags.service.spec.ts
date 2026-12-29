@@ -1,4 +1,4 @@
-import { NotFoundException } from '@nestjs/common';
+import { ConflictException, NotFoundException } from '@nestjs/common';
 import { TagsService } from './tags.service';
 
 function makeService(overrides: { tag?: Record<string, any> } = {}) {
@@ -416,4 +416,44 @@ describe('TagsService', () => {
       expect(prisma.tag.update).not.toHaveBeenCalled();
     });
   });
+});
+
+describe('TagsService usage count', () => {
+  it('findAll counts live links, sorts by them and leaves out the embedding', async () => {
+    const { service, prisma } = makeService();
+    prisma.tag.findMany.mockResolvedValue([
+      { id: 'a', usageCount: 9, embedding: [0.1], _count: { expenseTags: 1, incomeTags: 0 } },
+      { id: 'b', usageCount: 0, embedding: null, _count: { expenseTags: 2, incomeTags: 1 } },
+    ]);
+    expect(await service.findAll('acc-1')).toEqual([{ id: 'b', usageCount: 3 }, { id: 'a', usageCount: 1 }]);
+    const { select } = prisma.tag.findMany.mock.calls[0][0].include._count;
+    expect(select.expenseTags.where).toEqual({ isDeleted: false, expense: { isDeleted: false } });
+  });
+
+  it.each([
+    ['Expense', 'expense', 'expenseTag'],
+    ['Income', 'income', 'incomeTag'],
+  ])('a repeated add or remove on an %s does not move the counter', async (suffix, parent, link) => {
+    const { service, prisma } = makeService();
+    prisma.tag.findFirst.mockResolvedValue({ id: 'tag-1' });
+    prisma[parent].findFirst.mockResolvedValue({ id: 'row' });
+
+    prisma[link].findUnique.mockResolvedValue({ isDeleted: false });
+    await (service as any)[`addTo${suffix}`]('acc-1', 'tag-1', 'row');
+    prisma[link].findUnique.mockResolvedValue({ isDeleted: true });
+    await (service as any)[`removeFrom${suffix}`]('acc-1', 'tag-1', 'row');
+    expect(prisma.tag.update).not.toHaveBeenCalled();
+
+    await (service as any)[`addTo${suffix}`]('acc-1', 'tag-1', 'row');
+    expect(prisma.tag.update).toHaveBeenCalledTimes(1);
+  });
+});
+
+it('TagsService.update answers 409 when the name is taken', async () => {
+  const { service, prisma } = makeService();
+  prisma.tag.findFirst.mockResolvedValueOnce({ id: 't', name: 'Old' }).mockResolvedValueOnce({ id: 'x', isDeleted: false });
+  prisma.tag.update.mockRejectedValue({ code: 'P2002' });
+  const error: any = await service.update('acc-1', 't', { name: 'Food' }).catch((e) => e);
+  expect(error).toBeInstanceOf(ConflictException);
+  expect(error.getResponse().details).toEqual({ name: 'Food', conflictIsDeleted: false });
 });

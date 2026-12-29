@@ -47,6 +47,11 @@ function makeTwelveData(overrides: any = {}) {
   };
 }
 
+/** 1 USD = `rates[X]` X. */
+function makeRates(rates: Record<string, number> = {}) {
+  return { getAllRates: jest.fn().mockResolvedValue({ rates }) };
+}
+
 describe('InvestmentsService.createTransaction — delta-based holding recalculation', () => {
   const holdingId = 'h-1';
   const baseHolding = {
@@ -65,7 +70,7 @@ describe('InvestmentsService.createTransaction — delta-based holding recalcula
         create: jest.fn().mockImplementation(({ data }: any) => Promise.resolve({ id: 'tx-1', ...data })),
       },
     });
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     const tx = await service.createTransaction('acc-1', 'u1', {
       localId: 'local-1',
@@ -104,7 +109,7 @@ describe('InvestmentsService.createTransaction — delta-based holding recalcula
         create: jest.fn().mockImplementation(({ data }: any) => Promise.resolve({ id: 'tx-2', ...data })),
       },
     });
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     const tx = await service.createTransaction('acc-1', 'u1', {
       localId: 'local-2',
@@ -134,7 +139,7 @@ describe('InvestmentsService.createTransaction — delta-based holding recalcula
         findFirst: jest.fn().mockResolvedValue({ ...baseHolding, quantity: 3 }),
       },
     });
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     await expect(
       service.createTransaction('acc-1', 'u1', {
@@ -150,7 +155,7 @@ describe('InvestmentsService.createTransaction — delta-based holding recalcula
 
   it('throws NotFoundException when the holding does not exist', async () => {
     const prisma = makePrisma();
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     await expect(
       service.createTransaction('acc-1', 'u1', {
@@ -175,7 +180,7 @@ describe('InvestmentsService.createTransaction — delta-based holding recalcula
         create,
       },
     });
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     const result = await service.createTransaction('acc-1', 'u1', {
       localId: 'already-synced',
@@ -218,7 +223,7 @@ describe('InvestmentsService — recalculateHolding via updateTransaction/remove
         update: jest.fn().mockResolvedValue({ id: 'tx-1' }),
       },
     });
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     await service.updateTransaction('acc-1', 'tx-1', { quantity: 1 } as any);
 
@@ -241,7 +246,7 @@ describe('InvestmentsService — recalculateHolding via updateTransaction/remove
         findMany: jest.fn().mockResolvedValue([]), // the removed tx is excluded (isDeleted filter)
       },
     });
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     await service.removeTransaction('acc-1', 'tx-1');
 
@@ -272,7 +277,7 @@ describe('InvestmentsService.createHolding / removeHolding', () => {
       },
     });
     const twelveData = makeTwelveData({ getCurrentPrice: jest.fn().mockResolvedValue(123.45) });
-    const service = new InvestmentsService(prisma as any, twelveData as any);
+    const service = new InvestmentsService(prisma as any, twelveData as any, makeRates() as any);
 
     const result = await service.createHolding('acc-1', 'u1', {
       localId: 'local-1',
@@ -294,7 +299,7 @@ describe('InvestmentsService.createHolding / removeHolding', () => {
         findUnique: jest.fn().mockResolvedValue({ id: 'holding-1', isDeleted: false }),
       },
     });
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     await expect(
       service.createHolding('acc-1', 'u1', {
@@ -315,7 +320,7 @@ describe('InvestmentsService.createHolding / removeHolding', () => {
         update: jest.fn().mockResolvedValue(reactivated),
       },
     });
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     const result = await service.createHolding('acc-1', 'u1', {
       localId: 'local-1',
@@ -328,6 +333,12 @@ describe('InvestmentsService.createHolding / removeHolding', () => {
     expect(prisma.portfolioHolding.update).toHaveBeenCalledWith(
       expect.objectContaining({ where: { id: 'holding-1' }, data: expect.objectContaining({ isDeleted: false }) }),
     );
+    expect(prisma.portfolioHolding.update.mock.calls[0][0].data).toMatchObject({
+      clientId: 'local-1',
+      quantity: 0,
+      averageCostBasis: 0,
+      totalInvested: 0,
+    });
   });
 
   it('removeHolding soft-deletes the holding and all its transactions, zeroing aggregates', async () => {
@@ -336,7 +347,7 @@ describe('InvestmentsService.createHolding / removeHolding', () => {
         findFirst: jest.fn().mockResolvedValue({ id: 'holding-1', accountId: 'acc-1', isDeleted: false }),
       },
     });
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     const result = await service.removeHolding('acc-1', 'holding-1');
 
@@ -349,7 +360,7 @@ describe('InvestmentsService.createHolding / removeHolding', () => {
 
   it('throws NotFoundException when removing a holding that does not exist', async () => {
     const prisma = makePrisma();
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     await expect(service.removeHolding('acc-1', 'missing')).rejects.toThrow(NotFoundException);
   });
@@ -359,7 +370,7 @@ describe('InvestmentsService.refreshPrices', () => {
   it('does nothing when the account has no holdings', async () => {
     const prisma = makePrisma();
     const twelveData = makeTwelveData();
-    const service = new InvestmentsService(prisma as any, twelveData as any);
+    const service = new InvestmentsService(prisma as any, twelveData as any, makeRates() as any);
 
     const result = await service.refreshPrices('acc-1');
 
@@ -383,7 +394,7 @@ describe('InvestmentsService.refreshPrices', () => {
         ]),
       ),
     });
-    const service = new InvestmentsService(prisma as any, twelveData as any);
+    const service = new InvestmentsService(prisma as any, twelveData as any, makeRates() as any);
 
     const result = await service.refreshPrices('acc-1');
 
@@ -403,7 +414,7 @@ describe('InvestmentsService.refreshPrices', () => {
       portfolioHolding: { findMany: jest.fn().mockResolvedValue(holdings) },
     });
     const twelveData = makeTwelveData({ getBatchPrices: jest.fn().mockResolvedValue(new Map()) });
-    const service = new InvestmentsService(prisma as any, twelveData as any);
+    const service = new InvestmentsService(prisma as any, twelveData as any, makeRates() as any);
 
     await service.refreshPrices('acc-1');
 
@@ -423,7 +434,7 @@ describe('InvestmentsService.refreshPrices', () => {
       ]),
       getBatchPrices: jest.fn().mockResolvedValue(new Map()),
     });
-    const service = new InvestmentsService(prisma as any, twelveData as any);
+    const service = new InvestmentsService(prisma as any, twelveData as any, makeRates() as any);
 
     await service.refreshPrices('acc-1');
 
@@ -437,7 +448,7 @@ describe('InvestmentsService.refreshPrices', () => {
 describe('InvestmentsService.getPortfolioAnalytics', () => {
   it('returns empty performance series and allocation when there are no holdings', async () => {
     const prisma = makePrisma();
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     const result = await service.getPortfolioAnalytics('acc-1', { period: 'month' } as any);
 
@@ -466,7 +477,7 @@ describe('InvestmentsService.getPortfolioAnalytics', () => {
         { date: '2026-01-02', open: 100, high: 155, low: 95, close: 150, volume: 1200 },
       ]),
     });
-    const service = new InvestmentsService(prisma as any, twelveData as any);
+    const service = new InvestmentsService(prisma as any, twelveData as any, makeRates() as any);
 
     const result = await service.getPortfolioAnalytics('acc-1', { period: 'month' } as any);
 
@@ -502,7 +513,7 @@ describe('InvestmentsService.getPortfolioAnalytics', () => {
       assetPriceHistory: { findMany: jest.fn().mockResolvedValue([cachedRow]) },
     });
     const twelveData = makeTwelveData({ getTimeSeries: jest.fn().mockResolvedValue([]) });
-    const service = new InvestmentsService(prisma as any, twelveData as any);
+    const service = new InvestmentsService(prisma as any, twelveData as any, makeRates() as any);
 
     const result = await service.getPortfolioAnalytics('acc-1', { period: 'month' } as any);
 
@@ -534,7 +545,7 @@ describe('InvestmentsService.getPortfolioAnalytics', () => {
         return Promise.resolve([]);
       }),
     });
-    const service = new InvestmentsService(prisma as any, twelveData as any);
+    const service = new InvestmentsService(prisma as any, twelveData as any, makeRates() as any);
 
     const result = await service.getPortfolioAnalytics('acc-1', {
       period: 'month',
@@ -559,7 +570,7 @@ describe('InvestmentsService — clientId resolution (ABA-374 bug class)', () =>
         findFirst: jest.fn().mockResolvedValue({ id: 'server-holding-1' }),
       },
     });
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     await service.removeHolding('acc-1', 'local-holding-1');
 
@@ -589,7 +600,7 @@ describe('InvestmentsService — clientId resolution (ABA-374 bug class)', () =>
         create: jest.fn().mockImplementation(({ data }: any) => Promise.resolve({ id: 'tx-new', ...data })),
       },
     });
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     const tx = await service.createTransaction('acc-1', 'u1', {
       localId: 'local-tx-1',
@@ -621,7 +632,7 @@ describe('InvestmentsService — clientId resolution (ABA-374 bug class)', () =>
         update: jest.fn().mockResolvedValue({ id: 'server-tx-1' }),
       },
     });
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     await service.updateTransaction('acc-1', 'local-tx-2', { quantity: 2 } as any);
 
@@ -640,7 +651,7 @@ describe('InvestmentsService — clientId resolution (ABA-374 bug class)', () =>
         update: jest.fn().mockResolvedValue({ id: 'server-tx-2' }),
       },
     });
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     await service.removeTransaction('acc-1', 'local-tx-3');
 
@@ -660,7 +671,7 @@ describe('InvestmentsService — clientId resolution (ABA-374 bug class)', () =>
       },
       assetPriceHistory: { findMany: jest.fn().mockResolvedValue([]) },
     });
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     await service.getAssetPriceHistory('acc-1', 'local-holding-5', 30);
 
@@ -674,12 +685,56 @@ describe('InvestmentsService — clientId resolution (ABA-374 bug class)', () =>
         findFirst: jest.fn().mockResolvedValue({ id: 'server-holding-6' }),
       },
     });
-    const service = new InvestmentsService(prisma as any, makeTwelveData() as any);
+    const service = new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates() as any);
 
     await service.getTransactions('acc-1', 'local-holding-6');
 
     expect(prisma.investmentTransaction.findMany).toHaveBeenCalledWith(
       expect.objectContaining({ where: expect.objectContaining({ holdingId: 'server-holding-6' }) }),
     );
+  });
+});
+
+describe('InvestmentsService portfolio totals across currencies', () => {
+  const holding = (id: string, type: string, priceCurrency: string) => ({
+    id,
+    quantity: 10,
+    averageCostBasis: 8,
+    totalInvested: 80,
+    asset: { id: `a-${id}`, symbol: id, name: id, type, exchange: null, priceCurrency, currentPrice: 10 },
+  });
+
+  function build(rates: Record<string, number>) {
+    const prisma = makePrisma({
+      portfolioHolding: {
+        findMany: jest.fn().mockResolvedValue([holding('US', 'stock', 'USD'), holding('PL', 'etf', 'PLN')]),
+      },
+    });
+    return new InvestmentsService(prisma as any, makeTwelveData() as any, makeRates(rates) as any);
+  }
+
+  it('adds everything up in USD and leaves the rows in their own currency', async () => {
+    const service = build({ PLN: 4 });
+    const { summary } = await service.getPortfolioSummary('acc-1');
+    expect(summary).toMatchObject({ totalValue: 125, totalInvested: 100, totalPnL: 25, fxApproximate: false });
+    expect(summary.holdings.map((h) => [h.marketValue, h.allocationPercent])).toEqual([[100, 80], [100, 20]]);
+
+    const analytics = await service.getPortfolioAnalytics('acc-1', { period: 'month' } as any);
+    expect(analytics.allocation).toEqual([
+      { assetType: 'stock', value: 100, percentage: 80 },
+      { assetType: 'etf', value: 25, percentage: 20 },
+    ]);
+    expect(analytics.performance.values).toEqual([100, 125]);
+  });
+
+  it('leaves out a holding whose currency has no rate and flags the totals', async () => {
+    const service = build({});
+    const { summary } = await service.getPortfolioSummary('acc-1');
+    expect(summary).toMatchObject({ totalValue: 100, totalInvested: 80, fxApproximate: true });
+    expect(summary.holdings).toHaveLength(2);
+
+    const analytics = await service.getPortfolioAnalytics('acc-1', { period: 'month' } as any);
+    expect(analytics.allocation).toEqual([{ assetType: 'stock', value: 100, percentage: 100 }]);
+    expect(analytics.fxApproximate).toBe(true);
   });
 });

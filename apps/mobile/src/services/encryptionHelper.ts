@@ -7,6 +7,10 @@ import { markUnopened } from './readableRows';
 import type { EncryptionTier } from '@budget/shared-types';
 import { encryptForSync, decryptFromSync } from './encryptionMiddleware';
 
+import { api } from './api';
+import { isDemoAccountId } from '@/features/demo/demoAccount';
+import { useEncryptionPromptStore } from '@/stores/encryptionPromptStore';
+
 // Lazy imports to avoid circular dependency with stores
 function getEncryptionStore() {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -27,20 +31,37 @@ export function canEncryptFor(accountId: string): boolean {
   return !!state.isUnlocked && !!state.getAccountKey(accountId);
 }
 
-export async function getAccountEncryptionTier(accountId: string): Promise<EncryptionTier> {
-  const cached = tierCache.get(accountId);
-  if (cached && Date.now() - cached.ts < TIER_CACHE_TTL) {
-    return cached.tier;
+/** The account is encrypted and this device holds no open key for it: nothing readable may be sent. */
+export class EncryptionLockedError extends Error {
+  readonly code = 'ENCRYPTION_LOCKED';
+  constructor() {
+    super('Encryption is locked');
+    this.name = 'EncryptionLockedError';
   }
-  const store = getEncryptionStore();
-  const tier = await store.getState().getAccountTier(accountId);
-  tierCache.set(accountId, { tier, ts: Date.now() });
-  return tier;
 }
 
-/** Record a tier just read from the server, so the next encryption does not ask again. */
-export function setTierCache(accountId: string, tier: EncryptionTier) {
+/**
+ * Throws when the tier was never read and cannot be read now: that must not pass for "not encrypted".
+ * A failed request falls back to the last answer, so that a status outage does not stop writes on
+ * an account known to be plain. `fresh` accepts neither the cache nor the fallback.
+ */
+export async function getAccountEncryptionTier(
+  accountId: string,
+  { fresh = false }: { fresh?: boolean } = {},
+): Promise<EncryptionTier> {
+  const cached = tierCache.get(accountId);
+  if (!fresh && cached && Date.now() - cached.ts < TIER_CACHE_TTL) return cached.tier;
+  let tier: EncryptionTier | undefined;
+  try {
+    const status = await api.getAccountEncryptionStatus(accountId);
+    tier = (status as { encryptionTier?: EncryptionTier } | null | undefined)?.encryptionTier;
+  } catch (e) {
+    if (!fresh && cached) return cached.tier;
+    throw e;
+  }
+  if (typeof tier !== 'number') throw new Error('Encryption tier missing from response');
   tierCache.set(accountId, { tier, ts: Date.now() });
+  return tier;
 }
 
 export function clearTierCache(accountId?: string) {
@@ -51,31 +72,82 @@ export function clearTierCache(accountId?: string) {
   }
 }
 
+export interface SealOptions {
+  /** A retry nobody is waiting on: a locked account fails at once instead of asking to unlock. */
+  background?: boolean;
+  /**
+   * Nothing resends this write and no screen waits for it, so after "Not now" it goes on waiting for
+   * the next unlock. The request must name its account: another one may be open by then.
+   */
+  patient?: boolean;
+}
+
+/** Whether the server holds a copy of the account key for this user. Needs no passphrase. */
+async function holdsAccountKey(accountId: string): Promise<boolean> {
+  try {
+    await api.getAccountEncryptionKey(accountId);
+    return true;
+  } catch (e) {
+    if ((e as { status?: unknown } | null)?.status === 404) return false;
+    throw e;
+  }
+}
+
+/**
+ * The key a write must be sealed with, or null when it goes out as it is: the account is not
+ * encrypted, or this member was never given a key (nothing on this device could seal it).
+ * A locked account asks for the passphrase; put off, the write throws `EncryptionLockedError`
+ * and stays on the device.
+ */
+export async function keyForWrite(
+  accountId: string,
+  { background, patient }: SealOptions = {},
+): Promise<{ key: Uint8Array; keyVersion: number } | null> {
+  if (!accountId || isDemoAccountId(accountId)) return null;
+  if ((await getAccountEncryptionTier(accountId)) === 0) return null;
+
+  const state = () => getEncryptionStore().getState();
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { useAccountStore } = require('../stores/accountStore') as typeof import('../stores/accountStore');
+  const opened = useAccountStore.getState().currentAccountId;
+  const loadKey = async () => {
+    const loaded = state().getAccountKey(accountId);
+    if (loaded) return loaded;
+    const outcome = await state().fetchAccountKey(accountId);
+    const fetched = state().getAccountKey(accountId);
+    if (fetched) return fetched;
+    if (outcome === 'none') return null;
+    throw new EncryptionLockedError();
+  };
+
+  if (state().isUnlocked) return loadKey();
+  if (!(await holdsAccountKey(accountId))) return null;
+  if (background) {
+    useEncryptionPromptStore.getState().suggestUnlock();
+    throw new EncryptionLockedError();
+  }
+  if (!(await useEncryptionPromptStore.getState().requestUnlock({ patient }))) throw new EncryptionLockedError();
+  // An unpinned request would go to whichever account is open now.
+  if (!patient && useAccountStore.getState().currentAccountId !== opened) throw new EncryptionLockedError();
+  return loadKey();
+}
+
 /**
  * Encrypt entity data before sending to the server.
- * Returns the original data unchanged if E2EE is not enabled for the account.
+ * Returns the original data unchanged if E2EE is not enabled for the account. On an encrypted
+ * account it never does: see `keyForWrite`.
  */
 export async function maybeEncrypt(
   entityType: string,
   data: Record<string, any>,
   accountId: string,
+  options: SealOptions = {},
 ): Promise<{ payload: Record<string, any>; encryptedPayload?: string; encryptionKeyVersion?: number }> {
-  const store = getEncryptionStore();
-  const state = store.getState();
-
-  if (!state.isUnlocked) {
-    return { payload: data };
-  }
-
-  const keyData = state.getAccountKey(accountId);
+  const keyData = await keyForWrite(accountId, options);
   if (!keyData) {
     return { payload: data };
   }
-
   const tier = await getAccountEncryptionTier(accountId);
-  if (tier === 0) {
-    return { payload: data };
-  }
 
   const { plainPayload, encryptedPayload } = await encryptForSync(
     entityType,
@@ -128,7 +200,12 @@ export async function maybeDecrypt(
     return keepLocal(data, encryptedPayloadStr, local);
   }
 
-  return decryptFromSync(entityType, data, encryptedPayloadStr, keyData.key);
+  try {
+    return await decryptFromSync(entityType, data, encryptedPayloadStr, keyData.key);
+  } catch {
+    // Sealed by a key lost to a reset. One such row must not stop the pull of the whole account.
+    return keepLocal(data, encryptedPayloadStr, local);
+  }
 }
 
 function keepLocal(

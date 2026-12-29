@@ -138,15 +138,12 @@ describe('ReferralsService', () => {
       expect(prisma.referral.create).not.toHaveBeenCalled();
     });
 
-    it('creates the referral, extends the trial by 7 days, and notifies the referrer', async () => {
+    it('creates the referral and notifies the referrer', async () => {
       const { service, prisma, notificationsService, telegramService } = makeService();
       prisma.user.findUnique
         .mockResolvedValueOnce({ id: 'referrer-1', name: 'Referrer' }) // lookup by code
         .mockResolvedValueOnce({ name: 'Referred' }); // lookup of referred user's name
       prisma.referral.create.mockResolvedValue({});
-      const trialEnd = new Date('2026-01-01T00:00:00.000Z');
-      prisma.subscription.findUnique.mockResolvedValue({ trialEnd });
-      prisma.subscription.update.mockResolvedValue({});
 
       await service.applyReferralCode('referred-1', 'GOODCODE');
 
@@ -158,25 +155,9 @@ describe('ReferralsService', () => {
           status: 'pending',
         },
       });
-      const updateArgs = prisma.subscription.update.mock.calls[0][0];
-      expect(updateArgs.where).toEqual({ userId: 'referred-1' });
-      expect(updateArgs.data.trialEnd.toISOString()).toBe('2026-01-08T00:00:00.000Z');
       expect(notificationsService.sendToUser).toHaveBeenCalledTimes(1);
       expect(notificationsService.sendToUser.mock.calls[0][0]).toBe('referrer-1');
       expect(telegramService.sendMessage).toHaveBeenCalledTimes(1);
-    });
-
-    it('does not touch the trial when the referred user has no active trial', async () => {
-      const { service, prisma } = makeService();
-      prisma.user.findUnique
-        .mockResolvedValueOnce({ id: 'referrer-1', name: 'Referrer' })
-        .mockResolvedValueOnce({ name: 'Referred' });
-      prisma.referral.create.mockResolvedValue({});
-      prisma.subscription.findUnique.mockResolvedValue({ trialEnd: null });
-
-      await service.applyReferralCode('referred-1', 'GOODCODE');
-
-      expect(prisma.subscription.update).not.toHaveBeenCalled();
     });
 
     it('swallows a P2002 (user already referred) without throwing', async () => {

@@ -112,7 +112,10 @@ export class ImportBankController {
   // Lets users ask us to support a new bank by sending the bank name + an
   // example statement. The request is delivered to the ops Telegram chat
   // (the app owner), never to the requesting user.
+  // Open to viewers on purpose: it writes nothing to the account.
   @Post('request-bank')
+  @UseGuards(ThrottlerGuard)
+  @Throttle({ default: { limit: 5, ttl: 600000 } })
   @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024 } }))
   requestBank(
     @Req() req: AuthenticatedRequest,

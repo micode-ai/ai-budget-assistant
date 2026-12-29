@@ -172,9 +172,10 @@ const salary = [plain({ id: 's1', clientId: 's1', amount: 3000 }), plain({ id: '
 describe('income totals exclude split-receivable incomes and are otherwise unchanged (task H1)', () => {
   it('AnalyticsService.getSummary — totalIncome', async () => {
     const { a, b, wheres } = await twice(salary, [flagged()], (p) =>
-      new AnalyticsService(p, cache() as any).getSummary('a1', day('2026-10-01'), day('2026-10-31')),
+      new AnalyticsService(p, cache() as any, rates as any).getSummary('a1', day('2026-10-01'), day('2026-10-31'), 'PLN'),
     );
-    expect((a.ok as any).totalIncome).toBe(3200);
+    // 3000 PLN + 200 EUR at 4 PLN
+    expect((a.ok as any).totalIncome).toBe(3800);
     expect(b).toEqual(a);
     expectEveryIncomeQueryExcludes(wheres);
   });
@@ -183,8 +184,8 @@ describe('income totals exclude split-receivable incomes and are otherwise uncha
     const p = fakePrisma([]);
     await new AnalyticsService(p, cache() as any).getProjectBreakdown('a1');
     const include = p.project.findMany.mock.calls[0][0].include;
-    expect(include.projectIncomes.where.income).toEqual({ isSplitReceivable: false });
-    expect(include.projectExpenses.where.expense).toEqual({ isSplitReceivable: false });
+    expect(include.projectIncomes.where.income).toEqual({ isDeleted: false, isSplitReceivable: false });
+    expect(include.projectExpenses.where.expense).toEqual({ isDeleted: false, isPlanned: false, isSplitReceivable: false });
   });
 
   it('WalletService.getSummary — balance and totalIncomes per currency', async () => {

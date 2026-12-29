@@ -88,11 +88,19 @@ export class BudgetsService {
     // violates @@unique([budgetId, categoryId]). Last entry wins, matching the
     // client's own final-write semantics.
     const byId = new Map<string, number>();
+    let unresolved = 0;
     for (const cat of categories) {
       const resolvedId = await this.resolveCategoryId(cat.categoryId, accountId);
       if (resolvedId) {
         byId.set(resolvedId, cat.amount);
+      } else {
+        unresolved++;
       }
+    }
+    if (unresolved > 0) {
+      this.logger.warn(
+        `Skipped ${unresolved} of ${categories.length} budget allocations with an unknown category (account ${accountId})`,
+      );
     }
     return [...byId].map(([categoryId, amount]) => ({ categoryId, amount }));
   }
@@ -141,7 +149,7 @@ export class BudgetsService {
             period: dto.period,
             startDate: new Date(dto.startDate),
             endDate: dto.endDate ? new Date(dto.endDate) : null,
-            alertThreshold: dto.alertThreshold || 80,
+            alertThreshold: dto.alertThreshold ?? 80,
             encryptedPayload: dto.encryptedPayload,
             encryptionKeyVersion: dto.encryptionKeyVersion,
             ...(opts.createdByOAuthClientId && { createdByOAuthClientId: opts.createdByOAuthClientId }),

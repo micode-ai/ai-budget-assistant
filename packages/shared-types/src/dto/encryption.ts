@@ -16,6 +16,8 @@ export interface EncryptionProfileResponse {
   wrappedPrivateKeyEd25519: string;
   keyVersion: number;
   recoveryConfigured: boolean;
+  /** False for a key issued before the whole of it was shown: it cannot restore access. */
+  recoveryKeyUsable?: boolean;
 }
 
 export interface EnableAccountEncryptionDto {
@@ -36,12 +38,10 @@ export interface GrantKeyDto {
   wrappingMethod: KeyWrappingMethod;
 }
 
-export interface PendingKeyGrantsResponse {
-  pending: PendingKeyGrant[];
-}
+export type PendingKeyGrantsResponse = PendingKeyGrant[];
 
 export interface RotateAccountKeyDto {
-  newWrappedKeys: Array<{
+  wrappedKeys: Array<{
     userId: string;
     wrappedAccountKey: string;
   }>;
@@ -63,14 +63,18 @@ export interface RecoverEncryptionResponse {
   publicKeyEd25519: string;
   wrappedPrivateKeyX25519: string;
   wrappedPrivateKeyEd25519: string;
+  /** The user's account keys sealed by the old master key. */
+  accountKeys: Array<{ accountId: string; wrappedAccountKey: string }>;
 }
 
-export interface MemberPublicKeyResponse {
-  members: Array<{
-    userId: string;
-    publicKeyX25519: string;
-  }>;
+export interface CompleteRecoveryDto extends SetupEncryptionDto, SetupRecoveryDto {
+  accountKeys: Array<{ accountId: string; wrappedAccountKey: string }>;
 }
+
+export type MemberPublicKeyResponse = Array<{
+  userId: string;
+  publicKeyX25519: string;
+}>;
 
 export interface AccountEncryptionStatusResponse {
   encryptionEnabled: boolean;

@@ -109,6 +109,7 @@ services:
       dockerfile: docker/Dockerfile.admin
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api.ai-budget.pl/api/v1}
+        NEXT_PUBLIC_SOCKET_URL: ${NEXT_PUBLIC_SOCKET_URL:-}
         NEXT_PUBLIC_BASE_PATH: ""
     container_name: budget-admin-prod
     restart: unless-stopped

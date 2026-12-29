@@ -255,7 +255,7 @@ export class PetsService {
     await this.findOne(accountId, petId);
     const rows = await this.prisma.petCost.findMany({
       // A `none` tombstone is a person's "not a pet cost", never a cost.
-      where: { accountId, petId, kind: { not: PET_COST_NONE }, expense: { accountId, isDeleted: false } },
+      where: { accountId, petId, kind: { not: PET_COST_NONE }, expense: { accountId, isDeleted: false, isPlanned: false } },
       include: { expense: { select: EXPENSE_SELECT } },
     });
     const rates = rows.some((r) => r.expense.currencyCode !== baseCurrency)

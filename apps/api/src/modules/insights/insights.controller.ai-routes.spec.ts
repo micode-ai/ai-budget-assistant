@@ -57,7 +57,7 @@ describe('InsightsController — AI route dispatch', () => {
       aiInsightsService: { getAIInsights: jest.fn().mockResolvedValue({ insights: [] }) },
     });
     const res = await ctrl.getAICharts(req, 'pl');
-    expect(aiInsightsService.getAIInsights).toHaveBeenCalledWith('acc-1', 'pl', 'user-1');
+    expect(aiInsightsService.getAIInsights).toHaveBeenCalledWith('acc-1', 'pl', 'user-1', 'USD');
     expect(res).toEqual({ insights: [] });
   });
 

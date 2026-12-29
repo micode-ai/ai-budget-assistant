@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { AiInsightsService } from './ai-insights.service';
 import { PrismaService } from '../../database/prisma.service';
 import { UsageTrackingService } from '../subscriptions/usage-tracking.service';
+import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
 
 const mockChatCreate = jest.fn();
 jest.mock('openai', () => ({
@@ -37,6 +38,10 @@ describe('AiInsightsService', () => {
         { provide: ConfigService, useValue: { get: () => 'sk-test' } },
         { provide: PrismaService, useValue: deps.prisma },
         { provide: UsageTrackingService, useValue: deps.subscriptionsService },
+        {
+          provide: ExchangeRateService,
+          useValue: { getRates: jest.fn().mockResolvedValue({ rates: { PLN: 1, EUR: 0.25 } }) },
+        },
       ],
     }).compile();
     service = moduleRef.get(AiInsightsService);
@@ -63,7 +68,7 @@ describe('AiInsightsService', () => {
           title: 'Cached title',
           description: 'Cached desc',
           severity: 'info',
-          chartConfig: { chartType: 'bar', title: 'x', data: [] },
+          chartConfig: { chartType: 'bar', title: 'x', data: [], cacheKey: 'en:USD' },
           actionSuggestion: 'Do X',
           createdAt,
         },
@@ -72,7 +77,23 @@ describe('AiInsightsService', () => {
       const res = await service.getAIInsights('acc-1', 'en', 'user-1');
       expect(res.insights).toHaveLength(1);
       expect(res.insights[0]).toMatchObject({ id: 'i1', title: 'Cached title' });
+      // The marker is internal
+      expect((res.insights[0] as any).chartConfig).toEqual({ chartType: 'bar', title: 'x', data: [] });
       expect(mockChatCreate).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['another language', 'pl', 'USD'],
+      ['another currency', 'en', 'PLN'],
+    ])('regenerates insights cached in %s', async (_name, language, currency) => {
+      deps.prisma.generatedInsight.findMany.mockResolvedValueOnce([
+        { id: 'i1', chartConfig: { cacheKey: 'en:USD' }, createdAt: new Date() },
+      ]);
+      const insight = { title: 'T', chartConfig: { chartType: 'bar', title: 'x', data: [] } };
+      mockChatCreate.mockResolvedValueOnce({ choices: [{ message: { content: JSON.stringify([insight]) } }] });
+      await service.getAIInsights('acc-1', language, 'user-1', currency);
+      expect(mockChatCreate).toHaveBeenCalledTimes(1);
+      expect(deps.prisma.generatedInsight.create.mock.calls[0][0].data.chartConfig.cacheKey).toBe(`${language}:${currency}`);
     });
   });
 
@@ -120,6 +141,27 @@ describe('AiInsightsService', () => {
       // aiModel null => balanced multiplier (1.0) => cost stays 2.0
       expect(deps.subscriptionsService.trackAiUsage).toHaveBeenCalledWith('user-1', 'insights', 2.0, 'acc-1');
     });
+  });
+
+  it('sends the model real spend only, in the display currency', async () => {
+    const row = (amount: number, currencyCode: string) => ({
+      amount, currencyCode, date: new Date(), categoryId: 'c', category: { name: 'Food' },
+    });
+    deps.prisma.expense.findMany
+      .mockResolvedValueOnce([row(100, 'PLN'), row(50, 'EUR'), row(999, 'USD')])
+      .mockResolvedValueOnce([]);
+    mockChatCreate.mockResolvedValueOnce({ choices: [{ message: { content: '[]' } }] });
+
+    await service.getAIInsights('acc-1', 'nl', 'user-1', 'PLN');
+
+    for (const [args] of deps.prisma.expense.findMany.mock.calls) {
+      expect(args.where).toMatchObject({ isPlanned: false, isSplitReceivable: false });
+    }
+    const prompt = mockChatCreate.mock.calls[0][0].messages[0].content;
+    expect(prompt).toContain('- Total: 300.00');
+    expect(prompt).toContain('are in PLN');
+    expect(prompt).toContain('no exchange rate was available');
+    expect(prompt).toContain('Write ALL content in Dutch');
   });
 
   describe('malformed OpenAI response', () => {

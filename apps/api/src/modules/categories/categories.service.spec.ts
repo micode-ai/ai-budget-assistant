@@ -46,6 +46,12 @@ describe('CategoriesService.findAll', () => {
       orderBy: [{ isSystem: 'desc' }, { name: 'asc' }],
     });
   });
+
+  it('leaves out the embedding vector', async () => {
+    const { service, prisma } = makeService();
+    prisma.category.findMany.mockResolvedValue([{ id: 'c', name: 'Food', embedding: [0.1] }]);
+    expect(await service.findAll('acc-1')).toEqual([{ id: 'c', name: 'Food' }]);
+  });
 });
 
 describe('CategoriesService.create', () => {

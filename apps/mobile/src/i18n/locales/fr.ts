@@ -3270,6 +3270,14 @@ export default {
     resetConfirm: 'Ceci supprimera votre profil de chiffrement. Vous devrez reconfigurer le chiffrement. Les données précédemment chiffrées non synchronisées seront perdues. Continuer ?',
     resetButton: 'Réinitialiser le chiffrement',
     resetSuccess: 'Le chiffrement a été réinitialisé. Vous pouvez le reconfigurer.',
+    unlockToSaveTitle: 'Déverrouillez le chiffrement pour enregistrer',
+    unlockToSaveDesc: "Ce compte est chiffré. Saisissez votre phrase secrète pour protéger et envoyer la modification. D'ici là, elle reste uniquement sur cet appareil et n'est pas envoyée au serveur.",
+    unlockToSaveDescWeb: 'Ce compte est chiffré. Saisissez votre phrase secrète pour protéger et envoyer la modification. Si vous fermez cette page avant le déverrouillage, la modification sera perdue.',
+    notNow: 'Pas maintenant',
+    forgotPassphrase: 'Phrase secrète oubliée ?',
+    newRecoveryKey: 'Créer une nouvelle clé de récupération',
+    recoveryKeyInvalid: 'Cette clé de récupération est incorrecte',
+    recoveryKeyOutdated: "Cette clé de récupération vient d'une ancienne version de l'application et ne peut pas rétablir l'accès. Créez-en une nouvelle tant que le chiffrement est déverrouillé.",
   },
   backupReminder: {
     never: 'Aucune sauvegarde',
@@ -3939,7 +3947,7 @@ export default {
     rollForwardTitle: "Prochaine date",
     rollForward_insurance: "Assurance payée. Fixer le prochain renouvellement de {{vehicle}} au {{date}} ?",
     rollForward_service: "Entretien payé. Fixer le prochain entretien de {{vehicle}} au {{date}} ?",
-    rollForwardSkip: "Pas maintenant",
+    rollForwardSkip: 'Pas maintenant',
     rollForwardConfirm: "Fixer la date",
   },
   pets: {

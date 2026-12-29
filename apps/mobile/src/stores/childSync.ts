@@ -57,7 +57,7 @@ import type { StoredQueuedChildChange } from '@/db/childRepository';
 import { getAttributedItems, setExpenseItemChild } from '@/db/expenseItemRepository';
 import { withTransaction } from '@/db/client';
 import { api } from '@/services/api';
-import { maybeEncrypt } from '@/services/encryptionHelper';
+import { EncryptionLockedError, maybeEncrypt } from '@/services/encryptionHelper';
 
 export type QueuedChildChange = StoredQueuedChildChange;
 
@@ -108,8 +108,11 @@ export async function buildChildSyncChange(
   let sendName: string | null = name;
   let enc: { encryptedPayload?: string; encryptionKeyVersion?: number } = {};
   if (tier >= 1) {
-    const result = await maybeEncrypt('child', { name }, accountId);
-    if (!result.encryptedPayload || result.payload.name != null) return null;
+    const result = await maybeEncrypt('child', { name }, accountId, { background: true }).catch((e) => {
+      if (e instanceof EncryptionLockedError) return null;
+      throw e;
+    });
+    if (!result?.encryptedPayload || result.payload.name != null) return null;
     sendName = null;
     enc = { encryptedPayload: result.encryptedPayload, encryptionKeyVersion: result.encryptionKeyVersion };
   }

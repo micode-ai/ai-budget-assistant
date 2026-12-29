@@ -178,6 +178,34 @@ class CreateExpenseSplitDto {
   notes?: string;
 }
 
+/** Percentages are recomputed from the amounts, so the bound only keeps the column from overflowing. */
+class SetExpenseSplitDto {
+  @IsString()
+  categoryId: string;
+
+  @IsNumber()
+  @Min(0)
+  amount: number;
+
+  @IsNumber()
+  @Min(0)
+  @Max(999.99)
+  percentage: number;
+
+  @IsOptional()
+  @IsString()
+  notes?: string;
+}
+
+/** Body for `POST /expenses/:id/splits`. An empty list removes the split. */
+export class SetExpenseSplitsDto {
+  @IsArray()
+  @ArrayMaxSize(100)
+  @ValidateNested({ each: true })
+  @Type(() => SetExpenseSplitDto)
+  splits: SetExpenseSplitDto[];
+}
+
 export class CreateExpenseDto {
   @IsUUID()
   localId: string;

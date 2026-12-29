@@ -320,13 +320,13 @@ export class VehiclesService {
   /** The latest odometer reading at or before the newest service expense's day; null without either. */
   private async odometerAtLastService(accountId: string, vehicleId: string): Promise<number | null> {
     const svc = await this.prisma.vehicleCost.findFirst({
-      where: { accountId, vehicleId, kind: 'service', expense: { accountId, isDeleted: false } },
+      where: { accountId, vehicleId, kind: 'service', expense: { accountId, isDeleted: false, isPlanned: false } },
       orderBy: { expense: { date: 'desc' } },
       select: { expense: { select: { date: true } } },
     });
     if (!svc) return null;
     const log = await this.prisma.fuelLog.findFirst({
-      where: { accountId, vehicleId, odometerKm: { not: null }, expense: { accountId, isDeleted: false, date: { lte: svc.expense.date } } },
+      where: { accountId, vehicleId, odometerKm: { not: null }, expense: { accountId, isDeleted: false, isPlanned: false, date: { lte: svc.expense.date } } },
       orderBy: { odometerKm: 'desc' },
       select: { odometerKm: true },
     });
@@ -510,11 +510,11 @@ export class VehiclesService {
     const since = windowStart(new Date(), 12);
     const [logs, costRows, premiums] = await Promise.all([
       this.prisma.fuelLog.findMany({
-        where: { accountId, vehicleId, expense: { accountId, isDeleted: false } },
+        where: { accountId, vehicleId, expense: { accountId, isDeleted: false, isPlanned: false } },
         include: { expense: { select: { amount: true, currencyCode: true, date: true } } },
       }),
       this.prisma.vehicleCost.findMany({
-        where: { accountId, vehicleId, kind: { not: 'none' }, expense: { accountId, isDeleted: false, date: { gte: since } } },
+        where: { accountId, vehicleId, kind: { not: 'none' }, expense: { accountId, isDeleted: false, isPlanned: false, date: { gte: since } } },
         include: { expense: { select: { amount: true, currencyCode: true } } },
       }),
       this.premiumCosts(accountId, vehicle, since),
@@ -581,11 +581,11 @@ export class VehiclesService {
     const vehicle = await this.findOne(accountId, vehicleId);
     const [logs, costRows, premiums] = await Promise.all([
       this.prisma.fuelLog.findMany({
-        where: { accountId, vehicleId, expense: { accountId, isDeleted: false } },
+        where: { accountId, vehicleId, expense: { accountId, isDeleted: false, isPlanned: false } },
         include: { expense: { select: FUEL_LOG_EXPENSE_SELECT } },
       }),
       this.prisma.vehicleCost.findMany({
-        where: { accountId, vehicleId, kind: { not: 'none' }, expense: { accountId, isDeleted: false } },
+        where: { accountId, vehicleId, kind: { not: 'none' }, expense: { accountId, isDeleted: false, isPlanned: false } },
         include: { expense: { select: FUEL_LOG_EXPENSE_SELECT } },
       }),
       this.premiumCosts(accountId, vehicle),

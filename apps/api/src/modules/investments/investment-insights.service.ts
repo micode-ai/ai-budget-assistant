@@ -2,9 +2,12 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 import { PrismaService } from '../../database/prisma.service';
-import { InvestmentsService } from './investments.service';
+import { createFxConverter } from '../../common/utils/fx';
+import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
+import { InvestmentsService, PORTFOLIO_CURRENCY } from './investments.service';
 import { UsageTrackingService } from '../subscriptions/usage-tracking.service';
 import { NO_REASONING, getAiCostMultiplier, resolveAiModel } from '../ai/services/model-resolver';
+import { logFireAndForget } from '../../common/utils/fire-and-forget';
 import { logCacheUsage } from '../ai/utils/log-cache-usage';
 import { buildInsightsResponseSchema } from '../insights/insight-schema.util';
 import { stripNulls } from '../insights/story-blocks.util';
@@ -25,6 +28,7 @@ export class InvestmentInsightsService {
     pt: 'European Portuguese',
     br: 'Brazilian Portuguese',
     be: 'Belarusian',
+    nl: 'Dutch',
   };
 
   private static readonly INSIGHT_TYPES = [
@@ -43,6 +47,7 @@ export class InvestmentInsightsService {
     private readonly prisma: PrismaService,
     private readonly investmentsService: InvestmentsService,
     private readonly subscriptionsService: UsageTrackingService,
+    private readonly exchangeRates: ExchangeRateService,
   ) {
     this.openai = new OpenAI({
       apiKey: this.configService.get<string>('OPENAI_API_KEY'),
@@ -53,7 +58,9 @@ export class InvestmentInsightsService {
     const now = new Date();
 
     // Check cache first (24h expiry)
-    const cached = await this.prisma.generatedInsight.findMany({
+    // The table has no language column, so the language travels inside chartConfig (as in AiInsightsService).
+    const cacheKey = `investment:${language || 'en'}`;
+    const rows = await this.prisma.generatedInsight.findMany({
       where: {
         accountId,
         isExpired: false,
@@ -63,6 +70,10 @@ export class InvestmentInsightsService {
       orderBy: { createdAt: 'desc' },
     });
 
+    const cached = rows.filter(
+      (row) => (row.chartConfig as { cacheKey?: string } | null)?.cacheKey === cacheKey,
+    );
+
     if (cached.length > 0) {
       return {
         insights: cached.map(this.mapInsightToResponse),
@@ -71,11 +82,10 @@ export class InvestmentInsightsService {
       };
     }
 
-    // Generate new insights — tracking happens inside after successful OpenAI call
-    return this.generateInsights(accountId, language, userId);
+    return this.generateInsights(accountId, cacheKey, language, userId);
   }
 
-  private async generateInsights(accountId: string, language?: string, userId?: string) {
+  private async generateInsights(accountId: string, cacheKey: string, language?: string, userId?: string) {
     // Gather portfolio data
     const [summaryResult, analyticsResult, transactions] = await Promise.all([
       this.investmentsService.getPortfolioSummary(accountId),
@@ -108,8 +118,10 @@ export class InvestmentInsightsService {
     const assetTypeCount = allocation.length;
 
     // Calculate total fees from transactions
+    const currencyOf = new Map(summary.holdings.map((h) => [h.holdingId, h.currency] as const));
+    const fx = await createFxConverter({ getRates: (base) => this.exchangeRates.getAllRates(base) }, PORTFOLIO_CURRENCY, currencyOf.values());
     const totalFees = transactions.reduce(
-      (sum: number, tx: typeof transactions[number]) => sum + Number(tx.fee || 0),
+      (sum: number, tx: typeof transactions[number]) => sum + (fx.toBase(tx.fee, currencyOf.get(tx.holdingId)) ?? 0),
       0,
     );
     const feePercentage =
@@ -139,6 +151,7 @@ export class InvestmentInsightsService {
       symbol: h.symbol,
       name: h.name,
       type: h.assetType,
+      currency: h.currency,
       quantity: h.quantity,
       avgCost: h.averageCostBasis,
       currentPrice: h.currentPrice,
@@ -159,10 +172,10 @@ Portfolio Summary:
 - Overall P&L: ${summary.totalPnL.toFixed(2)} (${summary.totalPnLPercent.toFixed(2)}%)
 - Holdings Count: ${summary.holdings.length}
 
-Holdings Data:
+Holdings Data (each row's amounts are in that row's currency):
 ${JSON.stringify(holdingsData, null, 2)}
 
-Allocation by Asset Type:
+Allocation by Asset Type (USD):
 ${JSON.stringify(allocation, null, 2)}
 
 Portfolio Metrics:
@@ -206,6 +219,11 @@ Provide the insights in the "insights" array.`;
       aiModelPref = u?.aiModel ?? undefined;
     }
 
+    // Charged before the call, so an exhausted quota reaches the user instead of a free answer.
+    const cost = 2.5 * getAiCostMultiplier(aiModelPref);
+    if (userId) await this.subscriptionsService.trackAiUsage(userId, 'investment_insights', cost, accountId);
+
+    let answered = false;
     try {
       const completion = await this.openai.chat.completions.create({
         model: resolveAiModel(aiModelPref).model,
@@ -227,11 +245,7 @@ Provide the insights in the "insights" array.`;
       });
       logCacheUsage(this.logger, 'investment-insights', completion.usage);
 
-      // Track AI usage only after successful OpenAI call
-      if (userId) {
-        const adjustedCost = 2.5 * getAiCostMultiplier(aiModelPref);
-        await this.subscriptionsService.trackAiUsage(userId, 'investment_insights', adjustedCost, accountId);
-      }
+      answered = true;
 
       const responseText =
         completion.choices[0]?.message?.content || '{"insights":[]}';
@@ -268,10 +282,13 @@ Provide the insights in the "insights" array.`;
               title: insight.title || 'Investment Insight',
               description: insight.description || '',
               severity: insight.severity || 'info',
-              chartConfig: (insight.chartConfig ? stripNulls(insight.chartConfig) : null) || {
-                chartType: 'bar',
-                title: '',
-                data: [],
+              chartConfig: {
+                ...((insight.chartConfig ? stripNulls(insight.chartConfig) : null) || {
+                  chartType: 'bar',
+                  title: '',
+                  data: [],
+                }),
+                cacheKey,
               },
               actionSuggestion: insight.actionSuggestion,
               periodStart: now,
@@ -292,6 +309,11 @@ Provide the insights in the "insights" array.`;
       };
     } catch (error) {
       this.logger.error(`Failed to generate investment AI insights: ${error}`);
+      if (userId && !answered) {
+        await this.subscriptionsService
+          .refundAiUsage(userId, 'investment_insights', cost, accountId)
+          .catch(logFireAndForget(this.logger, 'InvestmentInsightsService.refundAiUsage'));
+      }
       return {
         insights: [],
         generatedAt: new Date().toISOString(),
@@ -301,13 +323,14 @@ Provide the insights in the "insights" array.`;
   }
 
   private mapInsightToResponse(insight: any) {
+    const { cacheKey: _cacheKey, ...chartConfig } = insight.chartConfig ?? {};
     return {
       id: insight.id,
       insightType: insight.insightType,
       title: insight.title,
       description: insight.description,
       severity: insight.severity,
-      chartConfig: insight.chartConfig,
+      chartConfig,
       actionSuggestion: insight.actionSuggestion,
       generatedAt:
         insight.createdAt?.toISOString?.() || new Date().toISOString(),

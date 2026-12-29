@@ -265,6 +265,8 @@ export interface LineShare {
 export interface ParticipantAssignmentSnapshot {
   participantId: string;
   itemIds: string[];
+  /** Hand-set shares (basis points by item id); see `ItemAssignment.itemShareBp`. */
+  itemShareBp?: Record<string, number>;
 }
 
 /**
@@ -282,6 +284,9 @@ export interface ParticipantAssignmentSnapshot {
  * `newClaimantIds` REPLACES `itemId`'s claimant list outright (not a
  * toggle/merge) — the caller (the service layer) is responsible for deciding
  * what the new full list should be; this function only applies it.
+ *
+ * Hand-set shares of the OTHER lines are kept; `itemId`'s own are dropped, as
+ * they were set for different claimants, so it divides equally.
  */
 export function reassignSplitItem(
   items: SplitItem[],
@@ -295,7 +300,12 @@ export function reassignSplitItem(
   const assignments: ItemAssignment[] = current.map((p) => {
     const withoutTarget = p.itemIds.filter((id) => id !== itemId);
     const itemIds = claimantSet.has(p.participantId) ? [...withoutTarget, itemId] : withoutTarget;
-    return { participantId: p.participantId, itemIds };
+    const { [itemId]: _replaced, ...keptShares } = p.itemShareBp ?? {};
+    return {
+      participantId: p.participantId,
+      itemIds,
+      ...(Object.keys(keptShares).length > 0 && { itemShareBp: keptShares }),
+    };
   });
 
   return { assignments, result: resolveItemSplit(items, assignments, billTotal, discountAmount) };

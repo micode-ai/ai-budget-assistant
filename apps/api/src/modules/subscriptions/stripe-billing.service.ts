@@ -14,6 +14,9 @@ type SubscriptionTier = 'free' | 'pro' | 'business';
 
 const PRICING: Record<string, unknown> = pricingData.currencies;
 
+const TRIAL_DAYS = 7;
+const REFERRED_TRIAL_DAYS = 14;
+
 /**
  * Stripe billing lifecycle: customer, checkout, portal and webhook handling.
  * Mutates status/tier/stripeSubscriptionId. Usage metering lives in
@@ -89,6 +92,12 @@ export class StripeBillingService {
       );
     }
 
+    // The trial starts here, not at signup, so this is where a referred user gets the longer one.
+    const referral = await this.prisma.referral.findUnique({
+      where: { referredUserId: userId },
+      select: { id: true },
+    });
+
     const session = await this.stripe.checkout.sessions.create({
       customer: customerId,
       mode: 'subscription',
@@ -99,7 +108,7 @@ export class StripeBillingService {
       metadata: { userId },
       subscription_data: {
         metadata: { userId },
-        trial_period_days: 7,
+        trial_period_days: referral ? REFERRED_TRIAL_DAYS : TRIAL_DAYS,
       },
       // Adaptive Pricing — auto-converts to customer's local currency
       // based on purchasing power parity (PPP)

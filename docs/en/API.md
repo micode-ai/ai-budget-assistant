@@ -207,7 +207,7 @@ Content-Type: application/json
 { "email": "user@example.com" }
 ```
 
-**Response** `200 OK` — always `{ "message": "If this email is unverified, a new code has been sent" }`, whether or not the address is registered. An unverified user gets at most 3 codes per 15 minutes, then `429`.
+**Response** `200 OK` — always `{ "message": "If this email is unverified, a new code has been sent" }`, whether or not the address is registered. At most 3 requests per address per 15 minutes, then `429`, also for an address that is not registered.
 
 ### Google Sign-In
 
@@ -900,7 +900,7 @@ GET /accounts/invitations/mine
 Authorization: Bearer <token>
 ```
 
-Pending invitations addressed to the caller, by user id or by e-mail, newest first: `[{ "id", "accountId", "accountName", "accountType", "inviterName", "role", "createdAt" }]`. An invitation past its expiry date can still be listed; answering it is `400`.
+Pending invitations addressed to the caller, by user id or by e-mail, newest first: `[{ "id", "accountId", "accountName", "accountType", "inviterName", "role", "createdAt" }]`. Expired invitations and those to a deleted account are left out; answering one is `400`.
 
 ### Respond to Invitation
 
@@ -2359,7 +2359,7 @@ X-Account-Id: <account-uuid>
 }
 ```
 
-Amounts are summed as recorded, without currency conversion. `budgetRemaining` is `null` for a project with no budget; expenses with no category are grouped under `categoryId: "uncategorized"`.
+Totals are in `currencyCode`: the project's own currency, or the caller's when it has none. Planned expenses do not count. An amount with no known rate is left out and `fxApproximate` is `true`. `budgetRemaining` is `null` for a project with no budget; expenses with no category are grouped under `categoryId: "uncategorized"`.
 
 ---
 
@@ -2393,7 +2393,7 @@ Content-Type: application/json
 }
 ```
 
-Viewer-blocked. The list replaces the previous splits. `:id` must be the server id. `categoryId` is a server id, a `clientId` or a category name; `400` when it matches no category of the account. The route does not check the number of splits or that they add up to the expense amount, so the client has to. Splitting another member's private expense is refused.
+Viewer-blocked. The list replaces the previous splits. `:id` is the server id or the `clientId`. `categoryId` is a server id, a `clientId` or a category name; `400` when it matches no category of the account. Amounts that do not add up to the expense amount are scaled to it; all-zero amounts are `400`. An empty list removes the split. Splitting another member's private expense is refused.
 
 **Response** `201 Created` — the full expense; its splits are in `categorySplits`:
 ```json
@@ -3581,7 +3581,7 @@ X-Account-Id: <account-uuid>
 **Query Parameters**
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `language` | string | Response language code (en, ru, de, es, fr, pl, ua, pt, br); anything else is answered in English |
+| `language` | string | Response language code (en, ru, de, es, fr, pl, ua, be, nl, pt, br); anything else is answered in English |
 
 **Response** `200 OK`
 ```json
@@ -3611,7 +3611,7 @@ X-Account-Id: <account-uuid>
 }
 ```
 
-**Note:** Covers the current calendar month, up to 5 insights. `insightType` is `anomaly_spike`, `category_comparison`, `trend_change`, `budget_burndown` or `savings_opportunity`; `severity` is `info`, `warning` or `critical`. Results are cached for 24 hours per account, whatever the `language`. A tier-2 encrypted account gets an empty list and `encryptionRestricted: true`; the list is also empty when generation fails.
+**Note:** Covers the current calendar month, up to 5 insights. `insightType` is `anomaly_spike`, `category_comparison`, `trend_change`, `budget_burndown` or `savings_opportunity`; `severity` is `info`, `warning` or `critical`. Results are cached for 24 hours per account, language and currency. A tier-2 encrypted account gets an empty list and `encryptionRestricted: true`; the list is also empty when generation fails.
 
 ---
 
@@ -4492,7 +4492,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Tries the account's own history first, then falls back to the model. **Response** `200 OK` — `{ "categoryId", "categoryName", "confidence", "source": "history" | "ai" }`.
+Tries the account's own history first, then falls back to the model. **Response** `200 OK` — `{ "categoryId", "categoryName", "confidence", "source": "history" | "ai" }`. An answer from history is free; the model fallback costs half an AI credit. At most 30 requests a minute; an empty `description` is `400`.
 
 ### Receipt Duplicate Check
 
@@ -4641,7 +4641,7 @@ X-Account-Id: <account-uuid>
 }
 ```
 
-`topExpenses` holds up to 10 rows. `trends` are percentages: against the preceding period and against the average of the three previous calendar months. Refunds reduce the spend. Amounts are summed as recorded, without currency conversion; `expensesByCurrency` gives the split. On a tier-2 account the same shape comes back zeroed, with `"encryptionRestricted": true`.
+`topExpenses` holds up to 10 rows. `trends` are percentages: against the preceding period and against the average of the three previous calendar months. Refunds reduce the spend. Planned expenses do not count. Totals are in the caller's currency (`currencyCode`); an amount with no known rate is left out and `fxApproximate` is `true`. `expensesByCurrency` gives the unconverted split. On a tier-2 account the same shape comes back zeroed, with `"encryptionRestricted": true`.
 
 ### Get Spending Trends
 
@@ -4869,7 +4869,7 @@ Authorization: Bearer <token>
 ]
 ```
 
-A weekly chart is sent on Monday and covers `this_week`; a monthly one is sent on the 1st and covers `last_month`; both at 08:00 in the user's time zone. `lastSentAt` is `null` until the first successful send. `DELETE` returns `{ "success": true }`, or `404` when the schedule is not the caller's.
+A weekly chart is sent on Monday and covers the week that just ended; a monthly one is sent on the 1st and covers `last_month`; both at 08:00 in the user's time zone, retried for up to 3 hours after a failure. Nothing is sent once the user has left the account. `lastSentAt` is `null` until the first successful send. `DELETE` returns `{ "success": true }`, or `404` when the schedule is not the caller's.
 
 ---
 
@@ -5139,7 +5139,7 @@ bankName=Example Bank
 notes=CSV export from the mobile app
 ```
 
-Max file size: 5 MB.
+Max file size: 5 MB. At most 5 requests per 10 minutes.
 
 **Response** `201 Created`
 ```json
@@ -5856,7 +5856,7 @@ X-Account-Id: <account-uuid>
 }
 ```
 
-**Limits:** the day change fields are always `0` (the previous close is not fetched). Totals add market values as they are, with no currency conversion, so a portfolio priced in several currencies gives a mixed sum.
+**Limits:** the day change fields are always `0` (the previous close is not fetched). Totals are in USD; each row stays in its own `currency`. A holding whose currency has no known rate is left out of the totals and `fxApproximate` is `true`.
 
 ### Get Portfolio Analytics
 
@@ -5997,7 +5997,7 @@ X-Account-Id: <account-uuid>
 The model picks the type and the `severity` (`info`, `warning`, `critical`). Its guidelines: critical — one asset above 40%, a position down more than 30%, one asset type above 70%; warning — 25–40%, 15–30% and 50–70% respectively; everything else is info.
 
 **Notes:**
-- Up to 5 insights, cached per account for 24 hours; the language of the cached text does not change with `language`
+- Up to 5 insights, cached per account and language for 24 hours
 - Costs 2.5 AI credits per generation, multiplied by the factor of the user's AI model; a cached answer and an empty portfolio cost nothing
 - `insights` is an empty array for an empty portfolio and when generation fails
 - Available on all subscription tiers
@@ -6417,7 +6417,7 @@ Content-Type: application/json
 { "priceId": "STRIPE_PRO_MONTHLY_PRICE_ID_PLN", "successUrl": "https://api.ai-budget.pl/api/v1/subscriptions/redirect?target=budget://subscription/success", "cancelUrl": "https://api.ai-budget.pl/api/v1/subscriptions/redirect?target=budget://subscription/cancel" }
 ```
 
-`priceId` is a `priceEnvKey` from [List Plans](#list-plans), not a Stripe price id; only the keys offered for the caller's currency and the USD ones are accepted. The checkout starts with a 7-day trial.
+`priceId` is a `priceEnvKey` from [List Plans](#list-plans), not a Stripe price id; only the keys offered for the caller's currency and the USD ones are accepted. The checkout starts with a 7-day trial, 14 days for a referred user.
 
 **Response** `201 Created` — `{ "sessionId", "url" }`. `400` for a key that is not offered, a price that is not configured, or when a subscription is already active (use the portal).
 
@@ -7577,7 +7577,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Response** `200 OK` — `DebtSummaryResponse` (`packages/shared-types/src/dto/debt.ts`): `{ "lent": DebtSummary[], "borrowed": DebtSummary[], "totals": { "totalLent", "totalBorrowed", "totalLentRemaining", "totalBorrowedRemaining", "currencyCode" } }`. The totals add the amounts as they are, without conversion, and `currencyCode` is the currency of the first debt (`USD` when there are none), so with debts in several currencies use the lists.
+**Response** `200 OK` — `DebtSummaryResponse` (`packages/shared-types/src/dto/debt.ts`): `{ "lent": DebtSummary[], "borrowed": DebtSummary[], "totals": { "totalLent", "totalBorrowed", "totalLentRemaining", "totalBorrowedRemaining", "currencyCode" } }`. The totals are in the caller's display currency, named by `currencyCode`. A debt with no known rate is left out and `totals.fxApproximate` is `true`; the lists keep each debt's own currency.
 
 ### Debt Follow-Ups
 
@@ -7642,7 +7642,7 @@ GET /purchase-requests/pending-count
 GET /purchase-requests/:id
 ```
 
-`status`: `PENDING`, `APPROVED`, `REJECTED`, `PURCHASED`, `EXPIRED` (nothing sets `EXPIRED` today). `pending-count` answers a bare number.
+`status`: `PENDING`, `APPROVED`, `REJECTED`, `PURCHASED`, `EXPIRED` (set on the next read or vote after `expiresAt`). `pending-count` answers a bare number.
 
 ```http
 POST /purchase-requests
@@ -7693,22 +7693,23 @@ Content-Type: application/json
 
 ## Encryption
 
-End-to-end encryption key management. All routes are JWT-guarded and do not use `X-Account-Id`: the service checks that the caller is a member of the account in the path, and `enable`, `grant-key`, `pending-grants` and `rotate-key` require its `owner` (`403` otherwise). Full protocol and request bodies: [ENCRYPTION.md](ENCRYPTION.md).
+End-to-end encryption key management. All routes are JWT-guarded and do not use `X-Account-Id`: the service checks that the caller is a member of the account in the path, and `enable` and `rotate-key` require its `owner`; `grant-key` needs a member who holds the key, and a non-owner can grant only to an owner (`403` otherwise). Full protocol and request bodies: [ENCRYPTION.md](ENCRYPTION.md).
 
 | Method | Path | Purpose |
 |--------|------|---------|
-| `POST` | `/encryption/setup` | Create/update the caller's encryption profile |
+| `POST` | `/encryption/setup` | Create the caller's encryption profile; `409` when it is already set up |
 | `GET` | `/encryption/profile` | Fetch the profile (new-device login) |
-| `DELETE` | `/encryption/profile` | Reset the profile |
-| `POST` | `/encryption/account/:accountId/enable` | Enable E2EE for an account (owner) |
+| `DELETE` | `/encryption/profile` | Reset the profile and drop the caller's account keys |
+| `POST` | `/encryption/account/:accountId/enable` | Enable E2EE for an account (owner); `409` when it already has a live key |
 | `GET` | `/encryption/account/:accountId/key` | Caller's wrapped account key |
 | `GET` | `/encryption/account/:accountId/status` | Tier, key version, rotation needed |
-| `POST` | `/encryption/account/:accountId/grant-key` | Grant the key to a new member (owner) |
-| `GET` | `/encryption/account/:accountId/pending-grants` | Members awaiting a key grant (owner) |
+| `POST` | `/encryption/account/:accountId/grant-key` | Grant the key to a member who has none (key holders) |
+| `GET` | `/encryption/account/:accountId/pending-grants` | Members awaiting a key grant; a non-owner sees only owners |
 | `POST` | `/encryption/account/:accountId/rotate-key` | Rotate the account key (owner) |
 | `GET` | `/encryption/members/:accountId/public-keys` | Members' public X25519 keys |
 | `POST` | `/encryption/recovery/setup` | Store the recovery-key hash and wrapped master key |
-| `POST` | `/encryption/recovery/recover` | Recover with the recovery key (rate-limited in Redis, 5 per 15 min per e-mail) |
+| `POST` | `/encryption/recovery/recover` | Recover with the recovery key (rate-limited in Redis, 5 per 15 min per user) |
+| `POST` | `/encryption/recovery/complete` | Store the new passphrase's profile, recovery key and re-wrapped account keys together |
 
 ---
 

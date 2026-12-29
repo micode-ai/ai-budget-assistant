@@ -1,6 +1,6 @@
 # Ende-zu-Ende-Verschlusselung
 
-> Schutze deine Finanzdaten mit Ende-zu-Ende-Verschlusselung (E2EE). Alle sensiblen Informationen werden auf deinem Gerat verschlusselt, bevor sie an den Server gesendet werden — niemand ausser dir (und deinen gemeinsamen Kontomitgliedern) kann sie lesen.
+> Schutze deine Finanzdaten mit Ende-zu-Ende-Verschlusselung (E2EE). Die unten aufgeführten Felder werden auf deinem Gerät verschlüsselt, bevor sie an den Server gesendet werden — niemand außer dir (und den Mitgliedern deines gemeinsamen Kontos) kann sie lesen.
 
 ## Uberblick
 
@@ -34,7 +34,7 @@ Zum Entsperren:
 3. Gib deine Verschlusselungs-Passphrase ein
 4. Deine Daten werden wieder lesbar
 
-Auf dem Smartphone bleibt ein neuer oder umbenannter Tag bzw. ein neues oder umbenanntes Projekt eines verschlüsselten Kontos auf dem Gerät, bis die Verschlüsselung entsperrt ist, und wird erst danach gesendet. Es wird nie als lesbarer Text hochgeladen.
+Solange die Verschlüsselung gesperrt ist, wird aus einem verschlüsselten Konto nichts Lesbares gesendet. Beim Speichern einer Änderung fragt die App nach deiner Passphrase. Wählst du **Nicht jetzt**, bleibt die Änderung nur auf diesem Gerät. Schließe im Browser die Seite nicht, bevor du entsperrt hast.
 
 ## Was wird verschlusselt
 
@@ -46,7 +46,7 @@ Die Verschlusselung funktioniert in zwei Stufen:
 |---|---|
 | Ausgabenbeschreibungen und Notizen | Ja |
 | Standortnamen | Ja |
-| Belegdaten | Ja |
+| Belegpositionen und Belegfotos | Nein |
 | Kategorienamen | Ja |
 | Tag-Namen | Ja |
 | Projektnamen und -beschreibungen | Ja |
@@ -58,6 +58,8 @@ Die Verschlusselung funktioniert in zwei Stufen:
 Für Pflichtnamen (Kategorien, Tags, Projekte, Budgets) erhält der Server stattdessen einen Code. Alles, was der Server selbst erstellt, etwa Berichte oder Bot-Antworten, zeigt diesen Code anstelle des Namens.
 
 ### Stufe 2 — Vollstandige Verschlusselung (optional aktivierbar)
+
+Stufe 2 lässt sich in der App noch nicht einschalten.
 
 Alles aus Stufe 1, plus:
 
@@ -74,10 +76,12 @@ Alles aus Stufe 1, plus:
 Wenn du deine Passphrase vergessen hast, aber deinen Wiederherstellungsschlussel besitzt:
 
 1. Offne **Einstellungen** > **Sicherheit**
-2. Tippe auf **Wiederherstellen**
+2. Tippe auf **Passphrase vergessen?**
 3. Gib deinen Wiederherstellungsschlussel ein
 4. Lege eine neue Passphrase fest
 5. Ein neuer Wiederherstellungsschlussel wird generiert — speichere ihn erneut
+
+Ein Wiederherstellungsschlüssel aus einer App-Version vor 1.64 funktioniert nicht. Entsperre die Verschlüsselung, öffne **Einstellungen** > **Sicherheit** und tippe auf **Neuen Wiederherstellungsschlüssel erstellen**.
 
 ## Verschlusselung zurucksetzen
 
@@ -95,8 +99,8 @@ Wenn die Verschlusselung fur ein gemeinsames Konto aktiviert ist:
 
 - Der **Kontoeigentumer** muss jedem Mitglied Verschlusselungsschlussel gewahren
 - Neue Mitglieder konnen Metadaten (Betrage, Daten, Kategorien) sehen, aber **verschlusselte Textfelder nicht lesen**, bis der Eigentumer den Zugriff gewahrt
-- Die Schlusselgewahrung erfolgt, wenn der Eigentumer die App offnet und ausstehende Mitglieder genehmigt
-- Wenn ein Mitglied aus einem gemeinsamen Konto **entfernt** wird, werden die Schlussel aus Sicherheitsgrunden rotiert — das entfernte Mitglied kann neue Daten nicht mehr entschlusseln
+- Jedes Mitglied richtet zuerst die Verschlüsselung in seiner App ein. Der Schlüssel wird dann automatisch weitergegeben, sobald der Eigentümer die Verschlüsselung entsperrt
+- Ein **entferntes** Mitglied verliert den Zugang zum Konto. Der Schlüssel selbst wird nicht geändert
 
 ## Auswirkungen auf App-Funktionen
 

@@ -379,9 +379,9 @@ describe('ImportWiseService', () => {
     function txStub() {
       return {
         category: { findFirst: jest.fn().mockResolvedValue(null) },
-        expense: { create: jest.fn().mockResolvedValue({ id: 'e-1' }) },
-        income: { create: jest.fn().mockResolvedValue({ id: 'i-1' }) },
-        currencyExchange: { create: jest.fn().mockResolvedValue({ id: 'fx-1' }) },
+        expense: { createMany: jest.fn().mockResolvedValue({ count: 1 }) },
+        income: { createMany: jest.fn().mockResolvedValue({ count: 1 }) },
+        currencyExchange: { createMany: jest.fn().mockResolvedValue({ count: 1 }) },
       };
     }
 
@@ -408,8 +408,8 @@ describe('ImportWiseService', () => {
 
       const res = await service.commit('acc-1', 'user-1', dto as any);
 
-      expect(tx.expense.create).toHaveBeenCalledTimes(1);
-      const createArgs = tx.expense.create.mock.calls[0][0];
+      expect(tx.expense.createMany).toHaveBeenCalledTimes(1);
+      const createArgs = tx.expense.createMany.mock.calls[0][0];
       expect(createArgs.data).toMatchObject({
         accountId: 'acc-1',
         userId: 'user-1',
@@ -436,7 +436,7 @@ describe('ImportWiseService', () => {
           { ...base, idx: 2, externalRef: 'wise:c' },
         ],
       } as any);
-      const data = tx.expense.create.mock.calls.map((c: any) => [c[0].data.paymentMethod, c[0].data.paymentCard]);
+      const data = tx.expense.createMany.mock.calls.map((c: any) => [c[0].data.paymentMethod, c[0].data.paymentCard]);
       expect(data).toEqual([['card', '•1234'], ['transfer', null], [null, null]]);
     });
 
@@ -460,8 +460,8 @@ describe('ImportWiseService', () => {
       };
 
       const res = await service.commit('acc-1', 'user-1', dto as any);
-      expect(tx.income.create).toHaveBeenCalledTimes(1);
-      expect(tx.income.create.mock.calls[0][0].data).toMatchObject({
+      expect(tx.income.createMany).toHaveBeenCalledTimes(1);
+      expect(tx.income.createMany.mock.calls[0][0].data).toMatchObject({
         accountId: 'acc-1',
         userId: 'user-1',
         amount: 100,
@@ -497,8 +497,8 @@ describe('ImportWiseService', () => {
       };
 
       const res = await service.commit('acc-1', 'user-1', dto as any);
-      expect(tx.currencyExchange.create).toHaveBeenCalledTimes(1);
-      expect(tx.currencyExchange.create.mock.calls[0][0].data).toMatchObject({
+      expect(tx.currencyExchange.createMany).toHaveBeenCalledTimes(1);
+      expect(tx.currencyExchange.createMany.mock.calls[0][0].data).toMatchObject({
         fromCurrency: 'EUR',
         toCurrency: 'USD',
         fromAmount: 100,
@@ -529,7 +529,7 @@ describe('ImportWiseService', () => {
       };
 
       const res = await service.commit('acc-1', 'user-1', dto as any);
-      expect(tx.expense.create).not.toHaveBeenCalled();
+      expect(tx.expense.createMany).not.toHaveBeenCalled();
       expect(res.createdExpenses).toBe(0);
     });
 
@@ -557,14 +557,12 @@ describe('ImportWiseService', () => {
 
       await service.commit('acc-1', 'user-1', dto as any);
       expect(tx.category.findFirst).not.toHaveBeenCalled();
-      expect(tx.expense.create.mock.calls[0][0].data.categoryId).toBe('cat-learned');
+      expect(tx.expense.createMany.mock.calls[0][0].data.categoryId).toBe('cat-learned');
     });
 
-    it('dedups a P2002 error on a duplicate externalRef inside the transaction and continues', async () => {
+    it('lets the database skip a duplicate externalRef, so the transaction is never aborted', async () => {
       const tx = txStub();
-      tx.expense.create
-        .mockRejectedValueOnce(Object.assign(new Error('dup'), { code: 'P2002' }))
-        .mockResolvedValueOnce({ id: 'e-2' });
+      tx.expense.createMany.mockResolvedValueOnce({ count: 0 }).mockResolvedValueOnce({ count: 1 });
       prisma.$transaction.mockImplementation(async (cb: any) => cb(tx));
 
       const dto = {
@@ -593,13 +591,17 @@ describe('ImportWiseService', () => {
       };
 
       const res = await service.commit('acc-1', 'user-1', dto as any);
-      expect(tx.expense.create).toHaveBeenCalledTimes(2);
+      expect(tx.expense.createMany).toHaveBeenCalledTimes(2);
       expect(res.createdExpenses).toBe(1);
+      expect(tx.expense.createMany.mock.calls.every((c: any) => c[0].skipDuplicates === true)).toBe(true);
+      expect(anomaly.checkExpenseBatch).toHaveBeenCalledWith('acc-1', 'user-1', [
+        tx.expense.createMany.mock.calls[1][0].data.id,
+      ]);
     });
 
-    it('rethrows a non-P2002 error from the transaction', async () => {
+    it('rethrows an error from the transaction', async () => {
       const tx = txStub();
-      tx.expense.create.mockRejectedValueOnce(new Error('boom'));
+      tx.expense.createMany.mockRejectedValueOnce(new Error('boom'));
       prisma.$transaction.mockImplementation(async (cb: any) => cb(tx));
 
       const dto = {
@@ -640,7 +642,9 @@ describe('ImportWiseService', () => {
       };
 
       await service.commit('acc-1', 'user-1', dto as any);
-      expect(anomaly.checkExpenseBatch).toHaveBeenCalledWith('acc-1', 'user-1', ['e-1']);
+      expect(anomaly.checkExpenseBatch).toHaveBeenCalledWith('acc-1', 'user-1', [
+        tx.expense.createMany.mock.calls[0][0].data.id,
+      ]);
     });
   });
 });

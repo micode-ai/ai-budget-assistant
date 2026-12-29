@@ -17,6 +17,7 @@ import {
   RotateAccountKeyDto,
   SetupRecoveryDto,
   RecoverEncryptionDto,
+  CompleteRecoveryDto,
 } from './dto';
 import { PrismaClient } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
@@ -24,7 +25,13 @@ import * as bcrypt from 'bcrypt';
 const RECOVERY_RATE_LIMIT_MAX_ATTEMPTS = 5;
 const RECOVERY_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 
-export const recoveryRateLimitKey = (email: string) => `enc:recovery:${email}`;
+export const recoveryRateLimitKey = (userId: string) => `enc:recovery:${userId}`;
+
+/**
+ * Marks a master key wrapped by a key derived from the whole displayed recovery key. Without it
+ * the wrapping key had 32 bytes and the user was shown 16 of them, so nobody can unwrap it.
+ */
+const USABLE_RECOVERY_PREFIX = 'v2:';
 
 @Injectable()
 export class EncryptionService {
@@ -43,7 +50,7 @@ export class EncryptionService {
    * account by putting its id in the path. A non-member and a missing account
    * read the same (403), so the check does not confirm an account exists.
    */
-  async assertAccountAccess(accountId: string, userId: string, requiredRole?: 'owner'): Promise<void> {
+  async assertAccountAccess(accountId: string, userId: string, requiredRole?: 'owner'): Promise<string> {
     const member = await this.prisma.accountMember.findUnique({
       where: { accountId_userId: { accountId, userId } },
       select: { role: true },
@@ -52,21 +59,22 @@ export class EncryptionService {
     if (requiredRole === 'owner' && member.role !== 'owner') {
       throw new ForbiddenException('Only the account owner can do this');
     }
+    return member.role;
   }
 
-  private async checkRecoveryRateLimit(email: string): Promise<void> {
+  private async checkRecoveryRateLimit(userId: string): Promise<void> {
     const tooManyAttempts = () =>
       new HttpException('Too many recovery attempts. Please try again later.', HttpStatus.TOO_MANY_REQUESTS);
 
     let totalHits: number;
     try {
-      totalHits = await this.cache.incrementWindow(recoveryRateLimitKey(email), RECOVERY_RATE_LIMIT_WINDOW_MS);
+      totalHits = await this.cache.incrementWindow(recoveryRateLimitKey(userId), RECOVERY_RATE_LIMIT_WINDOW_MS);
     } catch (err) {
       // Redis is unreachable — fail closed. This is a brute-force guard on
       // recovering a user's E2EE keys, not a best-effort cache: letting the
       // attempt through on a Redis outage is exactly the failure mode this
       // fix exists to close.
-      this.logger.error(`recovery rate limit check failed for ${email}: ${(err as Error).message}`);
+      this.logger.error(`recovery rate limit check failed for user ${userId}: ${(err as Error).message}`);
       throw tooManyAttempts();
     }
 
@@ -75,7 +83,30 @@ export class EncryptionService {
     }
   }
 
+  /**
+   * The account's keys that can still be opened. A reset deletes the profile, so a key older than
+   * its holder's profile was sealed for one that is gone (resets before ABA-1094 left such rows).
+   */
+  private async liveKeys(accountId: string) {
+    const keys = await this.prisma.accountEncryptionKey.findMany({
+      where: { accountId },
+      include: { user: { select: { encryptionProfile: { select: { createdAt: true } } } } },
+    });
+    return keys
+      .filter((k) => k.user.encryptionProfile && k.updatedAt >= k.user.encryptionProfile.createdAt)
+      .map(({ user: _user, ...key }) => key);
+  }
+
   async setupEncryption(userId: string, dto: SetupEncryptionDto) {
+    // Overwriting a finished profile would destroy the master key that seals the account keys.
+    const existing = await this.prisma.userEncryptionProfile.findUnique({
+      where: { userId },
+      select: { recoveryKeyHash: true },
+    });
+    if (existing?.recoveryKeyHash) {
+      throw new ConflictException('Encryption is already set up. Unlock it with your passphrase.');
+    }
+
     return this.prisma.userEncryptionProfile.upsert({
       where: { userId },
       create: {
@@ -115,6 +146,7 @@ export class EncryptionService {
       wrappedPrivateKeyEd25519: profile.wrappedPrivateKeyEd25519,
       keyVersion: profile.keyVersion,
       recoveryConfigured: !!profile.recoveryKeyHash,
+      recoveryKeyUsable: !!profile.wrappedMasterKeyByRecovery?.startsWith(USABLE_RECOVERY_PREFIX),
     };
   }
 
@@ -129,6 +161,11 @@ export class EncryptionService {
 
     if (!account) {
       throw new NotFoundException('Account not found');
+    }
+
+    // Replacing one's own key would leave every sealed row unreadable.
+    if (account.encryptionEnabled && (await this.liveKeys(accountId)).length > 0) {
+      throw new ConflictException('This account is already encrypted');
     }
 
     return this.prisma.$transaction(async (tx: PrismaClient) => {
@@ -186,9 +223,7 @@ export class EncryptionService {
   }
 
   async getAccountKey(accountId: string, userId: string) {
-    const key = await this.prisma.accountEncryptionKey.findUnique({
-      where: { accountId_userId: { accountId, userId } },
-    });
+    const key = (await this.liveKeys(accountId)).find((k) => k.userId === userId);
 
     if (!key) {
       throw new NotFoundException('Account encryption key not found for this user');
@@ -231,7 +266,7 @@ export class EncryptionService {
     };
   }
 
-  async grantKey(accountId: string, userId: string, dto: GrantKeyDto) {
+  async grantKey(accountId: string, userId: string, callerRole: string, dto: GrantKeyDto) {
     const account = await this.prisma.account.findUnique({
       where: { id: accountId },
     });
@@ -253,13 +288,25 @@ export class EncryptionService {
       throw new BadRequestException('Target user is not a member of this account');
     }
 
-    // Check if key already exists
-    const existingKey = await this.prisma.accountEncryptionKey.findUnique({
-      where: { accountId_userId: { accountId, userId: dto.targetUserId } },
-    });
+    const keys = await this.liveKeys(accountId);
+    // An owner who reset encryption can get the key back only from a member who still holds it.
+    if (!keys.some((k) => k.userId === userId)) {
+      throw new ForbiddenException('Only a member who holds the account key can pass it on');
+    }
+    if (callerRole !== 'owner' && membership.role !== 'owner') {
+      throw new ForbiddenException('Only the account owner can grant a key to this member');
+    }
 
-    if (existingKey) {
+    if (keys.some((k) => k.userId === dto.targetUserId)) {
       throw new ConflictException('Encryption key already exists for this user');
+    }
+
+    const granter = await this.prisma.userEncryptionProfile.findUnique({
+      where: { userId },
+      select: { publicKeyX25519: true },
+    });
+    if (!granter) {
+      throw new BadRequestException('Set up encryption before granting a key');
     }
 
     // Get current key version
@@ -269,19 +316,23 @@ export class EncryptionService {
       select: { keyVersion: true },
     });
 
-    return this.prisma.accountEncryptionKey.create({
-      data: {
-        accountId,
-        userId: dto.targetUserId,
-        wrappedAccountKey: dto.wrappedAccountKey,
-        wrappedBy: userId,
-        wrappingMethod: dto.wrappingMethod,
-        keyVersion: latestKey?.keyVersion ?? 1,
-      },
+    const data = {
+      wrappedAccountKey: dto.wrappedAccountKey,
+      // The member needs the granter's public key to open this, also after the granter resets.
+      wrappedBy: dto.wrappingMethod === 'ecdh' ? granter.publicKeyX25519 : userId,
+      wrappingMethod: dto.wrappingMethod,
+      keyVersion: latestKey?.keyVersion ?? 1,
+    };
+    // An upsert: a dead key of the member may still occupy the row.
+    return this.prisma.accountEncryptionKey.upsert({
+      where: { accountId_userId: { accountId, userId: dto.targetUserId } },
+      create: { accountId, userId: dto.targetUserId, ...data },
+      update: data,
     });
   }
 
-  async getPendingGrants(accountId: string) {
+  /** An owner sees every member without a key, anyone else only an owner without one. */
+  async getPendingGrants(accountId: string, callerRole: string) {
     const account = await this.prisma.account.findUnique({
       where: { id: accountId },
     });
@@ -313,15 +364,12 @@ export class EncryptionService {
       },
     });
 
-    const existingKeys = await this.prisma.accountEncryptionKey.findMany({
-      where: { accountId },
-      select: { userId: true },
-    });
+    const existingKeys = await this.liveKeys(accountId);
 
     const usersWithKeys = new Set(existingKeys.map((k) => k.userId));
 
     return members
-      .filter((m) => !usersWithKeys.has(m.userId))
+      .filter((m) => !usersWithKeys.has(m.userId) && (callerRole === 'owner' || m.role === 'owner'))
       .map((m) => ({
         userId: m.user.id,
         name: m.user.name,
@@ -455,27 +503,26 @@ export class EncryptionService {
       return { deleted: false };
     }
 
-    await this.prisma.userEncryptionProfile.delete({
-      where: { userId },
+    // The account keys were sealed by this profile, so nobody can open them any more. An account
+    // left without a single holder cannot be encrypted: it goes back to tier 0.
+    await this.prisma.$transaction(async (tx: PrismaClient) => {
+      const held = await tx.accountEncryptionKey.findMany({ where: { userId }, select: { accountId: true } });
+      await tx.accountEncryptionKey.deleteMany({ where: { userId } });
+      await tx.account.updateMany({
+        where: { id: { in: held.map((k) => k.accountId) }, encryptionKeys: { none: {} } },
+        data: { encryptionEnabled: false, encryptionTier: 0, keyRotationNeeded: false },
+      });
+      await tx.userEncryptionProfile.delete({ where: { userId } });
     });
 
     return { deleted: true };
   }
 
-  async recover(dto: RecoverEncryptionDto) {
-    await this.checkRecoveryRateLimit(dto.email);
-
-    const user = await this.prisma.user.findUnique({
-      where: { email: dto.email },
-      select: { id: true },
-    });
-
-    if (!user) {
-      throw new NotFoundException('User not found');
-    }
+  async recover(userId: string, dto: RecoverEncryptionDto) {
+    await this.checkRecoveryRateLimit(userId);
 
     const profile = await this.prisma.userEncryptionProfile.findUnique({
-      where: { userId: user.id },
+      where: { userId },
     });
 
     if (!profile) {
@@ -486,11 +533,24 @@ export class EncryptionService {
       throw new BadRequestException('Recovery has not been set up for this account');
     }
 
+    // Before the check: such a key was sent as shown, a current one is sent as a verifier.
+    if (!profile.wrappedMasterKeyByRecovery.startsWith(USABLE_RECOVERY_PREFIX)) {
+      throw new BadRequestException({
+        code: 'RECOVERY_KEY_OUTDATED',
+        message: 'This recovery key was issued by an older version and cannot restore access',
+      });
+    }
+
     const isValid = await bcrypt.compare(dto.recoveryKey, profile.recoveryKeyHash);
 
     if (!isValid) {
-      throw new BadRequestException('Invalid recovery key');
+      throw new BadRequestException({ code: 'INVALID_RECOVERY_KEY', message: 'Invalid recovery key' });
     }
+
+    const accountKeys = await this.prisma.accountEncryptionKey.findMany({
+      where: { userId, wrappingMethod: 'master_key' },
+      select: { accountId: true, wrappedAccountKey: true },
+    });
 
     return {
       pbkdf2Salt: profile.pbkdf2Salt,
@@ -500,6 +560,41 @@ export class EncryptionService {
       wrappedPrivateKeyEd25519: profile.wrappedPrivateKeyEd25519,
       wrappedMasterKeyByRecovery: profile.wrappedMasterKeyByRecovery,
       keyVersion: profile.keyVersion,
+      accountKeys,
     };
+  }
+
+  /**
+   * Stores the profile, the new recovery key and the re-wrapped account keys together: a profile
+   * saved without its account keys would leave them sealed by a key that no longer exists.
+   */
+  async completeRecovery(userId: string, dto: CompleteRecoveryDto) {
+    const recoveryKeyHash = await bcrypt.hash(dto.recoveryKeyPlaintext, 12);
+
+    await this.prisma.$transaction(async (tx: PrismaClient) => {
+      const { count } = await tx.userEncryptionProfile.updateMany({
+        where: { userId },
+        data: {
+          pbkdf2Salt: dto.pbkdf2Salt,
+          publicKeyX25519: dto.publicKeyX25519,
+          publicKeyEd25519: dto.publicKeyEd25519,
+          wrappedPrivateKeyX25519: dto.wrappedPrivateKeyX25519,
+          wrappedPrivateKeyEd25519: dto.wrappedPrivateKeyEd25519,
+          recoveryKeyHash,
+          wrappedMasterKeyByRecovery: dto.wrappedMasterKeyByRecovery,
+          keyVersion: { increment: 1 },
+        },
+      });
+      if (count === 0) throw new NotFoundException('Encryption profile not found');
+
+      for (const key of dto.accountKeys) {
+        await tx.accountEncryptionKey.updateMany({
+          where: { accountId: key.accountId, userId, wrappingMethod: 'master_key' },
+          data: { wrappedAccountKey: key.wrappedAccountKey },
+        });
+      }
+    });
+
+    return { success: true };
   }
 }

@@ -430,10 +430,7 @@ export const useIncomeStore = create<IncomeState>()(
       }
 
       // Id first, name only as the server's fallback (ABA-668) — see categoryPushRef.
-      const categoryRef = categoryPushRef(
-        newIncome.categoryId,
-        newIncome.categoryId ? await getCategoryFromDb(newIncome.categoryId) : null,
-      );
+      const category = newIncome.categoryId ? await getCategoryFromDb(newIncome.categoryId) : null;
 
       markReadable('income', id);
       // Fire-and-forget server sync with encryption
@@ -442,14 +439,15 @@ export const useIncomeStore = create<IncomeState>()(
         notes: newIncome.notes,
         amount: newIncome.amount,
         debtContactName: newIncome.debtContactName,
-      }, accountId).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
+      }, accountId, { patient: true }).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
         return api.createIncome({
           localId: id,
           amount: encPayload.amount,
           currencyCode: newIncome.currencyCode,
           description: encPayload.description,
           notes: encPayload.notes,
-          ...categoryRef,
+          // Once the key is settled: only then is it known whether the name may be sent.
+          ...categoryPushRef(newIncome.categoryId, category),
           date: newIncome.date instanceof Date ? newIncome.date.toISOString() : newIncome.date,
           source: newIncome.source,
           tagIds: tagIds?.length ? tagIds : undefined,
@@ -461,7 +459,7 @@ export const useIncomeStore = create<IncomeState>()(
           relatedDebtExpenseId: newIncome.relatedDebtExpenseId,
           encryptedPayload,
           encryptionKeyVersion,
-        } as any);
+        } as any, { accountId });
       }).then(() => {
         set((state) => ({
           incomes: state.incomes.map((i) =>
@@ -598,16 +596,16 @@ export const useIncomeStore = create<IncomeState>()(
         try {
           const tags = await getTagsForIncome(income.id);
           const tagIds = tags.map(t => t.id);
-          const categoryRef = categoryPushRef(
-            income.categoryId,
-            income.categoryId ? await getCategoryFromDb(income.categoryId) : null,
-          );
           const { payload: encPayload, encryptedPayload, encryptionKeyVersion } = await maybeEncrypt('income', await withSealedValues('income', {
             description: income.description,
             notes: income.notes,
             amount: income.amount,
             debtContactName: income.debtContactName,
-          }, income.id, income.accountId), income.accountId);
+          }, income.id, income.accountId, false, { background: true }), income.accountId, { background: true });
+          const categoryRef = categoryPushRef(
+            income.categoryId,
+            income.categoryId ? await getCategoryFromDb(income.categoryId) : null,
+          );
 
           const childBenefitChildId = await serverChildRef(income.accountId, income.childBenefitChildId ?? null);
           await api.createIncome({

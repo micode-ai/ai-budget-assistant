@@ -3270,6 +3270,14 @@ export default {
     resetConfirm: 'Esto eliminará su perfil de cifrado. Necesitará configurar el cifrado nuevamente. Los datos cifrados anteriormente que no se hayan sincronizado se perderán. ¿Continuar?',
     resetButton: 'Restablecer cifrado',
     resetSuccess: 'El cifrado se ha restablecido. Puede configurarlo de nuevo.',
+    unlockToSaveTitle: 'Desbloquea el cifrado para guardar',
+    unlockToSaveDesc: 'Esta cuenta está cifrada. Introduce tu frase de contraseña para proteger y enviar el cambio. Hasta entonces se queda solo en este dispositivo y no se envía al servidor.',
+    unlockToSaveDescWeb: 'Esta cuenta está cifrada. Introduce tu frase de contraseña para proteger y enviar el cambio. Si cierras esta página antes de desbloquear, el cambio se perderá.',
+    notNow: 'Ahora no',
+    forgotPassphrase: '¿Olvidaste la frase de contraseña?',
+    newRecoveryKey: 'Crear una nueva clave de recuperación',
+    recoveryKeyInvalid: 'Esta clave de recuperación no es correcta',
+    recoveryKeyOutdated: 'Esta clave de recuperación se creó con una versión anterior de la app y no puede restaurar el acceso. Con el cifrado desbloqueado, crea una nueva.',
   },
   backupReminder: {
     never: 'Aún no hay copia de seguridad',
@@ -3939,7 +3947,7 @@ export default {
     rollForwardTitle: "Próxima fecha",
     rollForward_insurance: "Seguro pagado. ¿Fijar la próxima renovación de {{vehicle}} el {{date}}?",
     rollForward_service: "Revisión pagada. ¿Fijar la próxima revisión de {{vehicle}} el {{date}}?",
-    rollForwardSkip: "Ahora no",
+    rollForwardSkip: 'Ahora no',
     rollForwardConfirm: "Fijar fecha",
   },
   pets: {
@@ -5565,7 +5573,7 @@ export default {
   forYou: {
     title: "Para ti",
     tryIt: "Probar",
-    notNow: "Ahora no",
+    notNow: 'Ahora no',
     widgetLabel: "Para ti: sugerencias de funciones",
     rules: {
       "price-check": { body: "Escaneas tickets — compara cada línea con lo que pagaste antes." },

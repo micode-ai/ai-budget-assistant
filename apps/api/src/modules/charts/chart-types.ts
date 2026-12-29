@@ -11,7 +11,7 @@ export type ChartType =
   | 'upcoming_charges'
   | 'member_split'
   | 'goals_debts';
-export type ChartPeriod = 'this_week' | 'this_month' | 'last_month' | 'last_3_months' | 'custom';
+export type ChartPeriod = 'this_week' | 'last_week' | 'this_month' | 'last_month' | 'last_3_months' | 'custom';
 export interface ChartRequest {
   type: ChartType;
   period: ChartPeriod;

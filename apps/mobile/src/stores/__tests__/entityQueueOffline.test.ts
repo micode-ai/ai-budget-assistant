@@ -38,6 +38,7 @@ jest.mock('../../services/api', () => {
         (target[method] ??= async (...args: unknown[]) => {
           if (mockOffline) throw new TypeError('Network request failed');
           if (method === 'getAccountEncryptionStatus') return { encryptionTier: mockTier };
+          if (method === 'getAccountEncryptionKey') return {};
           if (mockError) throw mockError;
           mockCalls?.push([method, ...args]);
           return {};

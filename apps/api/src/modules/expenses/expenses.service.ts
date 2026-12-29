@@ -35,6 +35,7 @@ import {
 import { applyChildCategoryRules } from '../children/child-category-rules.util';
 import { applyVehicleCategoryRules } from '../vehicles/vehicle-cost-rules.util';
 import { applyPetCategoryRules } from '../pets/pet-cost-rules.util';
+import { rescaleSplits } from '../../common/utils/receipt-category-split';
 import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 import { assertCanBePrivate, assertNotOthersPrivate, privateUntilColumn } from './expense-privacy.util';
 
@@ -307,6 +308,9 @@ export class ExpensesService {
         { description: { contains: search, mode: 'insensitive' } },
         { notes: { contains: search, mode: 'insensitive' } },
       ];
+    }
+    if (filters.source) {
+      where.source = filters.source;
     }
     if (filters.isDebt !== undefined) {
       where.isDebt = filters.isDebt;
@@ -736,8 +740,8 @@ export class ExpensesService {
     splits: Array<{ categoryId: string; amount: number; percentage: number; notes?: string }>,
   ) {
     const expense = await this.prisma.expense.findFirst({
-      where: { id: expenseId, accountId, isDeleted: false },
-      select: { id: true, isPrivate: true, userId: true },
+      where: { accountId, isDeleted: false, OR: [{ id: expenseId }, { clientId: expenseId }] },
+      select: { id: true, isPrivate: true, userId: true, amount: true, encryptedPayload: true },
     });
     if (!expense) throw new NotFoundException('Expense not found');
     assertNotOthersPrivate(expense);
@@ -752,29 +756,33 @@ export class ExpensesService {
       resolvedCategoryIds.push(resolved);
     }
 
+    const shares = this.fitSplitsToAmount(splits, expense);
+
     return this.prisma.$transaction(async (tx: PrismaClient) => {
       // Soft-delete existing splits
       await tx.expenseCategorySplit.updateMany({
-        where: { expenseId, isDeleted: false },
+        where: { expenseId: expense.id, isDeleted: false },
         data: { isDeleted: true },
       });
 
       // Create new splits
-      await tx.expenseCategorySplit.createMany({
-        data: splits.map((split, i) => ({
-          expenseId,
-          categoryId: resolvedCategoryIds[i],
-          amount: split.amount,
-          percentage: split.percentage,
-          notes: split.notes,
-        })),
-      });
+      if (splits.length > 0) {
+        await tx.expenseCategorySplit.createMany({
+          data: splits.map((split, i) => ({
+            expenseId: expense.id,
+            categoryId: resolvedCategoryIds[i],
+            amount: shares ? shares[i].amount : split.amount,
+            percentage: shares ? shares[i].percentage : split.percentage,
+            notes: split.notes,
+          })),
+        });
+      }
 
       // Only child rows changed; bump the parent so change feeds re-deliver it (expense-touch.util.ts).
       await touchExpenses(tx, accountId, { id: expense.id });
 
       const result = await tx.expense.findUnique({
-        where: { id: expenseId },
+        where: { id: expense.id },
         select: {
           ...EXPENSE_NO_BLOB,
           category: true,
@@ -790,9 +798,29 @@ export class ExpensesService {
     });
   }
 
+  /**
+   * Analytics needs the split to sum to the expense amount exactly. The app may send one measured
+   * against an amount edit that has not reached the server yet, so a different sum is scaled, not
+   * refused. `null` = keep the figures as sent: there is no readable amount to fit them to.
+   */
+  private fitSplitsToAmount(
+    splits: Array<{ amount: number }>,
+    expense: { amount: unknown; encryptedPayload?: string | null },
+  ): Array<{ amount: number; percentage: number }> | null {
+    const total = Number(expense.amount);
+    const amountMasked = !!expense.encryptedPayload && total === 0;
+    if (splits.length === 0 || amountMasked || total <= 0) return null;
+
+    // Keyed by position, not category: the result comes back reordered.
+    const scaled = rescaleSplits(splits.map((s, i) => ({ categoryId: String(i), amount: s.amount })), total);
+    if (scaled.length !== splits.length) throw new BadRequestException('Split amounts do not fit the expense amount');
+    const byIndex = new Map(scaled.map((s) => [s.categoryId, s]));
+    return splits.map((_, i) => byIndex.get(String(i))!);
+  }
+
   async removeSplits(accountId: string, expenseId: string) {
     const expense = await this.prisma.expense.findFirst({
-      where: { id: expenseId, accountId, isDeleted: false },
+      where: { accountId, isDeleted: false, OR: [{ id: expenseId }, { clientId: expenseId }] },
       select: { id: true, isPrivate: true, userId: true },
     });
     if (!expense) throw new NotFoundException('Expense not found');
@@ -800,7 +828,7 @@ export class ExpensesService {
 
     await this.prisma.$transaction(async (tx: PrismaClient) => {
       await tx.expenseCategorySplit.updateMany({
-        where: { expenseId, isDeleted: false },
+        where: { expenseId: expense.id, isDeleted: false },
         data: { isDeleted: true },
       });
       await touchExpenses(tx, accountId, { id: expense.id });

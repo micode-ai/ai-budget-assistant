@@ -509,6 +509,25 @@ describe('allocateItemShares — explicit shares and the discount (ABA-549/550)'
 });
 
 describe('reassignSplitItem', () => {
+  it('keeps the hand-set shares of other lines and resets the reassigned one', () => {
+    const { assignments, result } = reassignSplitItem(
+      [item('wine', 100), item('bread', 10)],
+      [
+        { participantId: 'p1', itemIds: ['wine', 'bread'], itemShareBp: { wine: 6000, bread: 2000 } },
+        { participantId: 'p2', itemIds: ['wine'], itemShareBp: { wine: 1000 } },
+      ],
+      'bread',
+      ['p1', 'p2'],
+      110,
+    );
+    expect(result.shares).toEqual([
+      { participantId: 'p1', amount: 65 },
+      { participantId: 'p2', amount: 15 },
+    ]);
+    expect(result.ownShare).toBe(30);
+    expect(assignments[0].itemShareBp).toEqual({ wine: 6000 });
+  });
+
   it('replaces one item’s claimants and leaves every other item untouched', () => {
     const items = [item('bread', 10), item('wine', 60)];
     const current = [

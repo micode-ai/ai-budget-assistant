@@ -23,5 +23,7 @@ export interface DebtSummaryResponse {
     totalLentRemaining: number;
     totalBorrowedRemaining: number;
     currencyCode: string;
+    /** True when a debt with no known exchange rate was left out of the totals. */
+    fxApproximate?: boolean;
   };
 }

@@ -13,6 +13,7 @@ import { useIncomeStore } from '../incomeStore';
 import { useProjectStore } from '../projectStore';
 import { useTagStore } from '../tagStore';
 import { useWalletStore } from '../walletStore';
+import { useEncryptionPromptStore } from '../encryptionPromptStore';
 import { clearTierCache, maybeDecrypt, maybeEncrypt } from '../../services/encryptionHelper';
 
 if (!globalThis.crypto) {
@@ -48,6 +49,7 @@ jest.mock('../exchangeRateStore', () => ({
 }));
 
 let mockTier = 1;
+let mockHoldsKey = true;
 /** What the server holds for `getExpense` / `getIncome`; null = 404, 'offline' = no answer. */
 let mockStored: unknown = null;
 const mockCalls: { method: string; args: unknown[] }[] = [];
@@ -59,7 +61,8 @@ jest.mock('../../services/api', () => {
       get: (target, method: string) =>
         (target[method] ??= (...args: unknown[]) => {
           mockCalls?.push({ method, args });
-          if (method === 'getAccountEncryptionStatus') return Promise.resolve({ encryptionTier: 1 });
+          if (method === 'getAccountEncryptionStatus') return mockTier < 0 ? Promise.reject(new TypeError('Network request failed')) : Promise.resolve({ encryptionTier: mockTier });
+          if (method === 'getAccountEncryptionKey') return mockHoldsKey ? Promise.resolve({}) : Promise.reject(Object.assign(new Error('none'), { status: 404 }));
           if (method === 'getExpense' || method === 'getIncome') {
             if (mockStored === 'offline') return Promise.reject(new TypeError('Network request failed'));
             return mockStored ? Promise.resolve(mockStored) : Promise.reject(Object.assign(new Error('gone'), { status: 404 }));
@@ -100,6 +103,8 @@ beforeEach(() => {
   mockCalls.length = 0;
   mockUnlocked = true;
   mockTier = 1;
+  mockHoldsKey = true;
+  useEncryptionPromptStore.getState().setHostMounted(false);
   mockStored = null;
   clearTierCache();
   jest.spyOn(console, 'warn').mockImplementation(() => {});
@@ -229,6 +234,63 @@ test('wallet balance edit', async () => {
 });
 
 describe('a locked device', () => {
+  const addSecret = () =>
+    useExpenseStore.getState().addExpense({ ...base(), amount: 5, location, ...EXPENSE_TEXT } as never);
+  const writes = () => mockCalls.filter((c) => !c.method.startsWith('get') && c.method !== 'checkAchievements');
+
+  test.each([
+    ['create', () => addSecret()],
+    ['retry', () => {
+      useExpenseStore.setState({ expenses: [{ ...base(), amount: 5, ...EXPENSE_TEXT }] } as never);
+      return useExpenseStore.getState().syncPendingExpenses();
+    }],
+    ['edit', () => {
+      useExpenseStore.setState({ expenses: [{ ...base(), amount: 5, ...EXPENSE_TEXT }] } as never);
+      return useExpenseStore.getState().updateExpense('row-1', { notes: 'SECRET-edited' });
+    }],
+    ['budget', () => useBudgetStore.getState().addBudget({ name: 'SECRET', amount: 1, currencyCode: 'PLN', period: 'monthly', startDate: new Date() } as never)],
+  ])('sends nothing on %s', async (_name, write) => {
+    mockUnlocked = false;
+    await write();
+    await flush();
+    expect(writes()).toEqual([]);
+  });
+
+  test('a held expense stays pending', async () => {
+    mockUnlocked = false;
+    useExpenseStore.setState({ expenses: [] } as never);
+    await addSecret();
+    await flush();
+    expect(useExpenseStore.getState().expenses[0].syncStatus).toBe('pending');
+  });
+
+  test('asks for the passphrase and sends the change sealed after the unlock', async () => {
+    mockUnlocked = false;
+    useEncryptionPromptStore.getState().setHostMounted(true);
+    await addSecret();
+    await flush();
+    expect(useEncryptionPromptStore.getState().visible).toBe(true);
+    expect(writes()).toEqual([]);
+    mockUnlocked = true;
+    useEncryptionPromptStore.getState().unlocked();
+    await expectSealed('createExpense');
+  });
+
+  test('an unknown tier sends nothing', async () => {
+    mockTier = -1;
+    await addSecret();
+    await flush();
+    expect(writes()).toEqual([]);
+  });
+
+  test('a member who was never given a key still saves', async () => {
+    mockUnlocked = false;
+    mockHoldsKey = false;
+    await addSecret();
+    await flush();
+    expect(writes().map((c) => c.method)).toContain('createExpense');
+  });
+
   test('keeps its readable values when it pulls an encrypted row', async () => {
     const { payload, encryptedPayload } = await maybeEncrypt('expense', { description: 'SECRET-d' }, ACC);
     mockUnlocked = false;

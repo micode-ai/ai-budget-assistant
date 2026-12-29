@@ -19,4 +19,6 @@ export {
   wrapKey,
   unwrapKey,
   generateRecoveryKey,
+  recoveryKeyFromDisplay,
+  recoveryVerifier,
 } from './crypto.web';

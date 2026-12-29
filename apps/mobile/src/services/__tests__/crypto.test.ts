@@ -30,7 +30,6 @@ jest.mock('@budget/shared-utils', () => ({
     aesKeyLengthBits: 256,
     ivLengthBytes: 12,
     saltLengthBytes: 32,
-    recoveryKeyLengthBytes: 32,
     encryptionFormatVersion: 1,
   },
 }));
@@ -47,6 +46,7 @@ import {
   wrapKey,
   unwrapKey,
   generateRecoveryKey,
+  recoveryKeyFromDisplay,
   getRandomBytes,
   toBase64,
   sha256,
@@ -207,21 +207,29 @@ describe('X25519 key exchange', () => {
 });
 
 describe('Recovery key', () => {
-  test('generates key in correct format', () => {
-    const { key, display } = generateRecoveryKey();
+  test('generates key in correct format', async () => {
+    const { key, display } = await generateRecoveryKey();
     expect(key.length).toBe(32);
     expect(display).toMatch(/^[0-9A-F]{4}(-[0-9A-F]{4}){7}$/);
   });
 
   test('recovery key can wrap/unwrap master key', async () => {
     const masterKey = getRandomBytes(32);
-    const { key: recoveryKey } = generateRecoveryKey();
+    const { key: recoveryKey } = await generateRecoveryKey();
 
     const wrapped = await wrapKey(masterKey, recoveryKey);
     const unwrapped = await unwrapKey(wrapped, recoveryKey);
 
     expect(toBase64(unwrapped)).toBe(toBase64(masterKey));
   });
+});
+
+test('what the user wrote down is enough to restore the master key', async () => {
+  const masterKey = getRandomBytes(32);
+  const { key, display } = await generateRecoveryKey();
+  const wrapped = await wrapKey(masterKey, key);
+  const typed = ` ${display.toLowerCase().replace(/-/g, ' ')} `;
+  expect(toBase64(await unwrapKey(wrapped, await recoveryKeyFromDisplay(typed)))).toBe(toBase64(masterKey));
 });
 
 describe('Full E2EE flow simulation', () => {

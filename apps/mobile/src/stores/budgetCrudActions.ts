@@ -105,7 +105,7 @@ export function addBudgetAction(
   maybeEncrypt('budget', {
     name: budgetData.name,
     amount: budgetData.amount,
-  }, accountId).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
+  }, accountId, { patient: true }).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
     return api.createBudget({
       localId: id,
       name: encPayload.name ?? encryptedName(id),
@@ -121,7 +121,7 @@ export function addBudgetAction(
       alertThreshold: budgetData.alertThreshold,
       encryptedPayload,
       encryptionKeyVersion,
-    } as any);
+    } as any, accountId);
   }).then(() => {
     set((state) => ({
       budgets: state.budgets.map((b) =>
@@ -200,16 +200,17 @@ export function updateBudgetAction(
   if (budget?.serverId) {
     const apiUpdates: any = { ...updates };
     if (updates.categoryAllocations) {
-      apiUpdates.categories = updates.categoryAllocations.map((a) => ({
-        categoryId: resolveCategoryName(a.categoryId) || a.categoryId,
-        amount: a.amount,
-      }));
       delete apiUpdates.categoryAllocations;
     }
     const serverId = budget.serverId;
-    sendUpdate('budget', apiUpdates, { ...budget, ...updates }, budget.accountId, (body) =>
-      api.updateBudget(serverId, body),
-    ).catch((e) =>
+    sendUpdate('budget', apiUpdates, { ...budget, ...updates }, budget.accountId, (body) => {
+      // Once the key is settled: only then is it known whether a category name may be sent.
+      const categories = updates.categoryAllocations?.map((a) => ({
+        categoryId: resolveCategoryName(a.categoryId) || a.categoryId,
+        amount: a.amount,
+      }));
+      return api.updateBudget(serverId, categories ? { ...body, categories } : body, budget.accountId);
+    }, { patient: true }).catch((e) =>
       console.error('Failed to sync budget update to server:', e),
     );
   }

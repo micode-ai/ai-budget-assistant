@@ -109,7 +109,7 @@ the base. `SafeToSpendService.checkAffordability` converts the amount and decide
 | `reasonCode` | `affordable` | When |
 |---|---|---|
 | `within_safe` | yes | within today's safe-to-spend |
-| `within_available_tight` | yes | over today's figure but within `projectedAvailable` |
+| `within_available_tight` | yes | over today's figure but covered before the expected income |
 | `delays_goal` | yes | affordable, but spending it pushes an active goal off its pace (`goalImpact` names it) |
 | `wait_until_income` | no | over what is available, but covered once the inferred income arrives (`suggestedDate` = horizon) |
 | `over_available` | no | otherwise |

@@ -71,7 +71,7 @@ export async function syncPendingBudgetsAction(set: StoreSet, get: StoreGet): Pr
       const { payload: encPayload, encryptedPayload, encryptionKeyVersion } = await maybeEncrypt('budget', {
         name: budget.name,
         amount: budget.amount,
-      }, budget.accountId);
+      }, budget.accountId, { background: true });
 
       await api.createBudget({
         localId: budget.localId || budget.id,

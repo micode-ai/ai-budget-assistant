@@ -1,3 +1,4 @@
+import { NotFoundException } from '@nestjs/common';
 import { PriceHistoryService } from './price-history.service';
 import { checkReceiptPrices } from './receipt-check.util';
 
@@ -85,7 +86,13 @@ describe('PriceHistoryService', () => {
 
     it('throws when the account has no rows for the product', async () => {
       const svc = makeSvc([{ resolvedName: 'Other', date: new Date('2026-01-01'), unitPrice: 1, merchant: 'M', currency: 'PLN', rawName: 'Other', id: 'i1' }]);
-      await expect(svc.getProductDetail('acc-1', 'Olive Oil')).rejects.toThrow('Not found');
+      await expect(svc.getProductDetail('acc-1', 'Olive Oil')).rejects.toThrow(NotFoundException);
+    });
+
+    it('answers 404 when the price point to delete is not in the account', async () => {
+      const prisma = { expenseItem: { findFirst: jest.fn().mockResolvedValue(null) } };
+      const svc = new PriceHistoryService(prisma as any, null as any);
+      await expect(svc.deletePricePoint('acc-1', 'i1')).rejects.toThrow(NotFoundException);
     });
 
     it('includes a product bought only once — no base/current gate, unlike getPriceHistory', async () => {

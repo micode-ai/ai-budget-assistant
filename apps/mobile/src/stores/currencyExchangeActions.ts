@@ -74,7 +74,7 @@ export function addExchangeAction(
     fromAmount: data.fromAmount,
     toAmount: data.toAmount,
     exchangeRate: data.exchangeRate,
-  }, accountId).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
+  }, accountId, { patient: true }).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
     return api.createCurrencyExchange({
       localId: id,
       fromCurrency: data.fromCurrency,
@@ -86,7 +86,7 @@ export function addExchangeAction(
       notes: encPayload.notes,
       encryptedPayload,
       encryptionKeyVersion,
-    } as any);
+    } as any, accountId);
   }).catch((e) =>
     console.error('Failed to sync exchange to server:', e),
   );
@@ -131,7 +131,7 @@ export function updateExchangeAction(
     fromAmount: updated.fromAmount,
     toAmount: updated.toAmount,
     exchangeRate: updated.exchangeRate,
-  }, accountId).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
+  }, accountId, { patient: true }).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
     return api.updateCurrencyExchange(serverIdForUpdate, {
       fromCurrency: updated.fromCurrency,
       toCurrency: updated.toCurrency,
@@ -142,7 +142,7 @@ export function updateExchangeAction(
       notes: encPayload.notes,
       encryptedPayload,
       encryptionKeyVersion,
-    });
+    }, accountId);
   }).catch((err) =>
     console.error('Failed to sync exchange update to server:', err),
   );

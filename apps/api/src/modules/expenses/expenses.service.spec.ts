@@ -1315,6 +1315,16 @@ describe('ExpensesService — createdByApp attribution', () => {
     expect(result.data[0]).not.toHaveProperty('createdByOAuthClient');
   });
 
+  it('findAll filters by source, in the rows and in the count', async () => {
+    const { service, prisma } = makeService(appRow);
+    await service.findAll('acc-1', { source: 'ocr' } as any);
+    expect(prisma.expense.findMany.mock.calls[0][0].where).toMatchObject({ accountId: 'acc-1', source: 'ocr' });
+    expect(prisma.expense.count.mock.calls[0][0].where).toMatchObject({ source: 'ocr' });
+
+    await service.findAll('acc-1', {} as any);
+    expect(prisma.expense.findMany.mock.calls[1][0].where).not.toHaveProperty('source');
+  });
+
   it('findOne includes the creating app and maps it', async () => {
     const { service, prisma } = makeService(appRow);
     const result: any = await service.findOne('acc-1', 'e-1');
@@ -1399,5 +1409,65 @@ describe('Expense write sites stay in step', () => {
       ['isDeleted', 'receiptFingerprint', 'receiptImage', 'receiptMimeType', 'source'],
     );
     expect(keysOnlyIn(data, upsertUpdate)).toEqual(['syncVersion']);
+  });
+});
+
+describe('setSplits / removeSplits addressed by the device id', () => {
+  function setup(row: Record<string, unknown> = {}) {
+    const { service, prisma } = makeSplitsService({ id: 'server-pk-1', clientId: 'local-uuid-1' });
+    prisma.expense.findFirst.mockResolvedValue({ id: 'server-pk-1', amount: 100, encryptedPayload: null, ...row });
+    prisma.expense.findUnique = jest.fn().mockResolvedValue(null);
+    prisma.expenseCategorySplit.createMany = jest.fn().mockResolvedValue({});
+    prisma.$transaction = jest.fn(async (cb: any) => cb(prisma));
+    jest.spyOn(service as any, 'resolveCategoryId').mockImplementation(async (id: any) => `pk-${id}`);
+    const rows = () => prisma.expenseCategorySplit.createMany.mock.calls[0][0].data;
+    return { service, prisma, rows };
+  }
+  const split = (categoryId: string, amount: number, percentage: number, notes?: string) => ({ categoryId, amount, percentage, notes });
+
+  it('writes the resolved server PK, never the raw param', async () => {
+    const { service, prisma, rows } = setup();
+    await service.setSplits('acc-1', 'local-uuid-1', [split('a', 60, 60, 'n'), split('b', 40, 40)]);
+    expect(prisma.expense.findFirst.mock.calls[0][0].where).toEqual({
+      accountId: 'acc-1', isDeleted: false, OR: [{ id: 'local-uuid-1' }, { clientId: 'local-uuid-1' }],
+    });
+    expect(rows()).toEqual([
+      { expenseId: 'server-pk-1', categoryId: 'pk-a', amount: 60, percentage: 60, notes: 'n' },
+      { expenseId: 'server-pk-1', categoryId: 'pk-b', amount: 40, percentage: 40, notes: undefined },
+    ]);
+    expect(prisma.expenseCategorySplit.updateMany.mock.calls[0][0].where.expenseId).toBe('server-pk-1');
+
+    await service.removeSplits('acc-1', 'local-uuid-1');
+    expect(prisma.expenseCategorySplit.updateMany.mock.calls[1][0].where.expenseId).toBe('server-pk-1');
+  });
+
+  it('scales a split measured against another amount, keeping order and notes', async () => {
+    const { service, rows } = setup({ amount: 200 });
+    await service.setSplits('acc-1', 'x', [split('small', 60, 25, 'first'), split('big', 180, 75)]);
+    expect(rows()).toMatchObject([
+      { categoryId: 'pk-small', amount: 50, percentage: 25, notes: 'first' },
+      { categoryId: 'pk-big', amount: 150, percentage: 75 },
+    ]);
+  });
+
+  it('closes the one-cent gap the app lets through', async () => {
+    const { service, rows } = setup({ amount: 10 });
+    await service.setSplits('acc-1', 'x', [split('a', 3.33, 33.3), split('b', 3.33, 33.3), split('c', 3.33, 33.3)]);
+    expect(rows().reduce((sum: number, r: any) => sum + Math.round(r.amount * 100), 0)).toBe(1000);
+  });
+
+  it('keeps the figures as sent when the amount is masked by encryption', async () => {
+    const { service, rows } = setup({ amount: 0, encryptedPayload: 'sealed' });
+    await service.setSplits('acc-1', 'x', [split('a', 6, 60), split('b', 4, 40)]);
+    expect(rows()).toMatchObject([{ amount: 6 }, { amount: 4 }]);
+  });
+
+  it('an empty list removes the split; amounts that are all zero are refused', async () => {
+    const { service, prisma } = setup();
+    await expect(service.setSplits('acc-1', 'x', [split('a', 0, 0), split('b', 0, 0)])).rejects.toThrow('do not fit');
+    expect(prisma.$transaction).not.toHaveBeenCalled();
+    await service.setSplits('acc-1', 'x', []);
+    expect(prisma.expenseCategorySplit.updateMany).toHaveBeenCalledTimes(1);
+    expect(prisma.expenseCategorySplit.createMany).not.toHaveBeenCalled();
   });
 });

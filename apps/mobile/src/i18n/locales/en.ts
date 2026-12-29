@@ -3277,6 +3277,14 @@ export default {
     resetConfirm: 'This will delete your encryption profile. You will need to set up encryption again. Any previously encrypted data that has not been synced will be lost. Continue?',
     resetButton: 'Reset Encryption',
     resetSuccess: 'Encryption has been reset. You can set it up again.',
+    unlockToSaveTitle: 'Unlock encryption to save',
+    unlockToSaveDesc: 'This account is encrypted. Enter your encryption passphrase so the change can be protected and sent. Until then it stays only on this device and is not sent to the server.',
+    unlockToSaveDescWeb: 'This account is encrypted. Enter your encryption passphrase so the change can be protected and sent. If you close this page before unlocking, the change is lost.',
+    notNow: 'Not now',
+    forgotPassphrase: 'Forgot your passphrase?',
+    newRecoveryKey: 'Create a new recovery key',
+    recoveryKeyInvalid: 'This recovery key is not correct',
+    recoveryKeyOutdated: 'This recovery key was issued by an older version of the app and cannot restore access. While encryption is unlocked, create a new one.',
   },
   backupReminder: {
     never: 'No backup yet',
@@ -3946,7 +3954,7 @@ export default {
     rollForwardTitle: "Next date",
     rollForward_insurance: "Insurance paid. Set the next renewal of {{vehicle}} to {{date}}?",
     rollForward_service: "Service paid. Set the next service of {{vehicle}} to {{date}}?",
-    rollForwardSkip: "Not now",
+    rollForwardSkip: 'Not now',
     rollForwardConfirm: "Set date",
   },
   pets: {
@@ -5571,7 +5579,7 @@ export default {
   forYou: {
     title: "For you",
     tryIt: "Try it",
-    notNow: "Not now",
+    notNow: 'Not now',
     widgetLabel: "For you: feature suggestions",
     rules: {
       "price-check": { body: "You scan receipts — compare each line with what you paid before." },

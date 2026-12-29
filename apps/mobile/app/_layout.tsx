@@ -18,6 +18,7 @@ import { PriceSharingOffer } from '@/components/communityPrices/PriceSharingOffe
 import { UpgradeGate } from '@/components/UpgradeGate';
 import { AlertDialogHost } from '@/components/AlertDialogHost';
 import { PdfPasswordHost } from '@/components/PdfPasswordHost';
+import { EncryptionUnlockHost } from '@/components/EncryptionUnlockHost';
 import { WebShell } from '@/components/WebShell';
 import { useIsDesktopWeb } from '@/components/webLayout.constants';
 import { APP_ROUTES, getRouteOptions } from '@/navigation/routes';
@@ -142,6 +143,7 @@ function RootNavigator() {
       <UpgradeGate />
       <AlertDialogHost />
       <PdfPasswordHost />
+      <EncryptionUnlockHost />
       <StatusBar style={theme.isDark ? 'light' : 'dark'} />
     </>
   );

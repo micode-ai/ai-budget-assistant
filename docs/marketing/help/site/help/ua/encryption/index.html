@@ -93,7 +93,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <nav class="nav"><details class="langmenu"><summary><span class="lang-full">Українська</span><span class="lang-short">UA</span> &#9662;</summary><div class="langlist"><a class="" href="https://ai-budget.pl/help/en/encryption/">English</a><a class="" href="https://ai-budget.pl/help/pl/encryption/">Polski</a><a class="" href="https://ai-budget.pl/help/de/encryption/">Deutsch</a><a class="" href="https://ai-budget.pl/help/es/encryption/">Español</a><a class="" href="https://ai-budget.pl/help/fr/encryption/">Français</a><a class="" href="https://ai-budget.pl/help/ru/encryption/">Русский</a><a class="active" href="https://ai-budget.pl/help/ua/encryption/">Українська</a><a class="" href="https://ai-budget.pl/help/be/encryption/">Беларуская</a><a class="" href="https://ai-budget.pl/help/nl/encryption/">Nederlands</a><a class="" href="https://ai-budget.pl/help/pt/encryption/">Português (Portugal)</a><a class="" href="https://ai-budget.pl/help/br/encryption/">Português (Brasil)</a></div></details><a href="/blog/ua/">Блог</a><a class="btn-login" href="https://app.ai-budget.pl?src=help&amp;loc=nav&amp;lang=uk">Увійти</a></nav></div></header>
 <main class="wrap"><nav class="crumb"><a href="/ua/">Головна</a> / <a href="/help/ua/">Довідка</a> / <span>Наскрізне шифрування</span></nav><article><h1>Наскрізне шифрування</h1>
 <blockquote>
-<p>Захистіть свої фінансові дані за допомогою наскрізного шифрування (E2EE). Уся конфіденційна інформація шифрується на вашому пристрої перед відправкою на сервер — ніхто, крім вас (та учасників вашого спільного рахунку), не може її прочитати.</p>
+<p>Захистіть свої фінансові дані за допомогою наскрізного шифрування (E2EE). Поля, перелічені нижче, шифруються на вашому пристрої перед відправкою на сервер — ніхто, крім вас (та учасників вашого спільного рахунку), не може їх прочитати.</p>
 </blockquote>
 <h2>Огляд</h2>
 <p>Наскрізне шифрування гарантує, що ваші описи, нотатки, назви категорій та інші текстові дані шифруються на вашому пристрої перед синхронізацією. Сервер зберігає лише зашифровані дані та не може їх прочитати, навіть якщо базу даних буде скомпрометовано.</p>
@@ -122,7 +122,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <li>Введіть вашу парольну фразу шифрування</li>
 <li>Ваші дані знову стануть читабельними</li>
 </ol>
-<p>На телефоні новий або перейменований тег чи проєкт зашифрованого облікового запису залишається на пристрої, доки шифрування не розблоковано, і надсилається після цього. Відкритим текстом він не надсилається ніколи.</p>
+<p>Поки шифрування заблоковано, із зашифрованого рахунку нічого не надсилається відкритим текстом. Під час збереження зміни застосунок просить парольну фразу. Якщо вибрати <strong>Не зараз</strong>, зміна залишиться лише на цьому пристрої. У браузері не закривайте сторінку, доки не розблокуєте шифрування.</p>
 <h2>Що шифрується</h2>
 <p>Шифрування працює на двох рівнях:</p>
 <h3>Рівень 1 — Текстові поля (за замовчуванням)</h3>
@@ -143,8 +143,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <td>Так</td>
 </tr>
 <tr>
-<td>Дані чеків</td>
-<td>Так</td>
+<td>Позиції та фото чеків</td>
+<td>Ні</td>
 </tr>
 <tr>
 <td>Назви категорій</td>
@@ -171,6 +171,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p><strong>Серверні функції</strong> (аналітика, сповіщення про бюджет, ШІ-інсайти) продовжують працювати, оскільки суми та дати залишаються доступними.</p>
 <p>Замість обовʼязкових назв (категорії, теги, проєкти, бюджети) сервер отримує код. Усе, що сервер складає сам (звіти, відповіді ботів), показує цей код замість назви.</p>
 <h3>Рівень 2 — Повне шифрування (за вибором)</h3>
+<p>Увімкнути рівень 2 у застосунку поки не можна.</p>
 <p>Усе з Рівня 1, плюс:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -201,11 +202,12 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p>Якщо ви забули парольну фразу, але маєте Ключ відновлення:</p>
 <ol>
 <li>Відкрийте <strong>Налаштування</strong> &gt; <strong>Безпека</strong></li>
-<li>Натисніть <strong>Відновити</strong></li>
+<li>Натисніть <strong>Забули парольну фразу?</strong></li>
 <li>Введіть ваш Ключ відновлення</li>
 <li>Встановіть нову парольну фразу</li>
 <li>Буде згенеровано новий Ключ відновлення — збережіть його знову</li>
 </ol>
+<p>Ключ відновлення, виданий версією застосунку до 1.64, не працює. Розблокуйте шифрування, відкрийте <strong>Налаштування</strong> &gt; <strong>Безпека</strong> і натисніть <strong>Створити новий ключ відновлення</strong>.</p>
 <h2>Скидання шифрування</h2>
 <p>Якщо ви втратили і парольну фразу, і Ключ відновлення:</p>
 <ol>
@@ -221,8 +223,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <ul>
 <li><strong>Власник рахунку</strong> повинен надати ключі шифрування кожному учаснику</li>
 <li>Нові учасники можуть бачити метадані (суми, дати, категорії), але <strong>не можуть читати зашифровані текстові поля</strong>, доки власник не надасть доступ</li>
-<li>Надання ключів відбувається, коли власник відкриває додаток та схвалює очікуючих учасників</li>
-<li>Коли учасника <strong>видалено</strong> зі спільного рахунку, ключі ротуються з міркувань безпеки — видалений учасник більше не може розшифровувати нові дані</li>
+<li>Спочатку кожен учасник налаштовує шифрування у своєму застосунку. Потім ключ передається автоматично, коли власник розблокує шифрування</li>
+<li><strong>Видалений</strong> учасник втрачає доступ до рахунку. Сам ключ при цьому не змінюється</li>
 </ul>
 <h2>Вплив на функції додатку</h2>
 <div class="tablewrap"><table>

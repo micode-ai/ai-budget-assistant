@@ -23,7 +23,6 @@ jest.mock('@budget/shared-utils', () => ({
     aesKeyLengthBits: 256,
     ivLengthBytes: 12,
     saltLengthBytes: 32,
-    recoveryKeyLengthBytes: 32,
     encryptionFormatVersion: 1,
   },
   ENCRYPTION_FIELDS: {

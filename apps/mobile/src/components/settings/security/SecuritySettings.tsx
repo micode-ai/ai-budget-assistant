@@ -12,12 +12,13 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
 import { useTranslation } from 'react-i18next';
 import { useEncryptionStore } from '@/stores/encryptionStore';
-import { reloadDecrypted } from '@/stores/reloadDecrypted';
+import { finishUnlock } from '@/features/encryption/finishUnlock';
 import { useAccountStore } from '@/stores/accountStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { SheetDialog } from '@/components/SheetDialog';
 import { UsageStatisticsCard } from './UsageStatisticsCard';
 import { TwoFactorCard } from './TwoFactorCard';
+import { RecoverAccessForm } from './RecoverAccessForm';
 import { ChangePasswordCard } from './ChangePasswordCard';
 import { fontFamilies } from '@/theme/typography';
 
@@ -74,6 +75,8 @@ export function SecuritySettings() {
     lock: lockE2EE,
     enableAccountEncryption,
     resetE2EE,
+    recoveryKeyUsable,
+    setupRecovery,
     initialize: initializeE2EE,
   } = useEncryptionStore();
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
@@ -87,6 +90,7 @@ export function SecuritySettings() {
   const [showRecoveryKey, setShowRecoveryKey] = useState<string | null>(null);
   const [showE2EESetup, setShowE2EESetup] = useState(false);
   const [showE2EEUnlock, setShowE2EEUnlock] = useState(false);
+  const [showRecover, setShowRecover] = useState(false);
 
   const handleSetupE2EE = async () => {
     if (e2eePassphrase.length < 8) {
@@ -119,15 +123,7 @@ export function SecuritySettings() {
     if (!e2eePassphrase) return;
     try {
       await unlockE2EE(e2eePassphrase);
-      if (currentAccountId) {
-        try {
-          await useEncryptionStore.getState().fetchAccountKey(currentAccountId);
-        } catch {
-          // Key may not exist yet
-        }
-      }
-      // Rows pulled while locked hold blanks: read them again now that they can be opened.
-      reloadDecrypted();
+      await finishUnlock();
       setE2eePassphrase('');
       setShowE2EEUnlock(false);
       showAlert(t('common.success'), t('encryption.unlocked'));
@@ -137,6 +133,14 @@ export function SecuritySettings() {
         t('common.error'),
         t('encryption.unlockFailed') + (msg ? `\n\n${msg}` : ''),
       );
+    }
+  };
+
+  const handleNewRecoveryKey = async () => {
+    try {
+      setShowRecoveryKey((await setupRecovery()).recoveryKey);
+    } catch (e) {
+      showAlert(t('common.error'), e instanceof Error ? e.message : t('errors.unknown'));
     }
   };
 
@@ -232,6 +236,19 @@ export function SecuritySettings() {
                 <Text style={[styles.fieldValue, { color: theme.colors.success }]}>{t('encryption.unlocked')}</Text>
               </View>
               <View style={styles.divider} />
+              {!recoveryKeyUsable && (
+                <Text style={[styles.fieldDesc, { color: theme.colors.warning }]}>
+                  {t('encryption.recoveryKeyOutdated')}
+                </Text>
+              )}
+              <TouchableOpacity style={styles.fieldRow} onPress={handleNewRecoveryKey} disabled={e2eeLoading}>
+                <View style={styles.fieldValueRow}>
+                  <Ionicons name="key-outline" size={18} color={theme.colors.primary} />
+                  <Text style={[styles.fieldLabel, { color: theme.colors.primary }]}>{t('encryption.newRecoveryKey')}</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
+              </TouchableOpacity>
+              <View style={styles.divider} />
               <TouchableOpacity style={styles.fieldRow} onPress={lockE2EE}>
                 <View style={styles.fieldValueRow}>
                   <Ionicons name="lock-open-outline" size={18} color={theme.colors.textSecondary} />
@@ -278,6 +295,23 @@ export function SecuritySettings() {
                   <View style={styles.fieldValueRow}>
                     <Ionicons name="key-outline" size={18} color={theme.colors.primary} />
                     <Text style={[styles.fieldLabel, { color: theme.colors.primary }]}>{t('encryption.unlock')}</Text>
+                  </View>
+                  <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
+                </TouchableOpacity>
+              )}
+              <View style={styles.divider} />
+              {showRecover ? (
+                <RecoverAccessForm
+                  onRecovered={(key) => {
+                    setShowRecover(false);
+                    setShowRecoveryKey(key);
+                  }}
+                />
+              ) : (
+                <TouchableOpacity style={styles.fieldRow} onPress={() => setShowRecover(true)}>
+                  <View style={styles.fieldValueRow}>
+                    <Ionicons name="help-circle-outline" size={18} color={theme.colors.primary} />
+                    <Text style={[styles.fieldLabel, { color: theme.colors.primary }]}>{t('encryption.forgotPassphrase')}</Text>
                   </View>
                   <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
                 </TouchableOpacity>

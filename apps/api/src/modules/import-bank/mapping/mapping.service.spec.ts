@@ -8,7 +8,7 @@ describe('MappingService', () => {
     csvImportMapping: {
       findMany: jest.fn(),
       findFirst: jest.fn(),
-      create: jest.fn(),
+      upsert: jest.fn(),
       delete: jest.fn(),
       update: jest.fn(),
     },
@@ -34,25 +34,26 @@ describe('MappingService', () => {
     });
   });
 
-  it('create persists with defaults', async () => {
-    prisma.csvImportMapping.create.mockResolvedValue({ id: 'm1' });
+  it('create persists with defaults and replaces the mapping already saved for the same header', async () => {
+    prisma.csvImportMapping.upsert.mockResolvedValue({ id: 'm1' });
     await service.create('acc-1', {
       name: 'My bank',
       headerFingerprint: 'abc',
       mapping: { date: 'Data', amount: 'Kwota', description: 'Opis' },
     });
-    expect(prisma.csvImportMapping.create).toHaveBeenCalledWith({
-      data: {
-        accountId: 'acc-1',
-        name: 'My bank',
-        headerFingerprint: 'abc',
-        bankId: 'universal',
-        mapping: { date: 'Data', amount: 'Kwota', description: 'Opis' },
-        delimiter: ';',
-        encoding: 'utf-8',
-        amountFormat: 'polish',
-        dateFormat: 'auto',
-      },
+    const data = {
+      name: 'My bank',
+      bankId: 'universal',
+      mapping: { date: 'Data', amount: 'Kwota', description: 'Opis' },
+      delimiter: ';',
+      encoding: 'utf-8',
+      amountFormat: 'polish',
+      dateFormat: 'auto',
+    };
+    expect(prisma.csvImportMapping.upsert).toHaveBeenCalledWith({
+      where: { accountId_headerFingerprint: { accountId: 'acc-1', headerFingerprint: 'abc' } },
+      create: { accountId: 'acc-1', headerFingerprint: 'abc', ...data },
+      update: data,
     });
   });
 

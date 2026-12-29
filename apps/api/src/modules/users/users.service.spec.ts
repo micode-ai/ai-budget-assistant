@@ -457,3 +457,22 @@ describe('UsersService session revocation', () => {
     expect(written()).not.toHaveProperty('restoreCredentials');
   });
 });
+
+describe('UsersService.updateAiResponseMode', () => {
+  const make = () => {
+    const prisma: any = { user: { update: jest.fn().mockResolvedValue({}) } };
+    return { prisma, service: new UsersService(prisma, {} as any) };
+  };
+
+  it.each(['simple', 'balanced', 'expert'])('stores %s', async (mode) => {
+    const { service, prisma } = make();
+    await service.updateAiResponseMode('u1', mode);
+    expect(prisma.user.update).toHaveBeenCalledWith({ where: { id: 'u1' }, data: { aiResponseMode: mode } });
+  });
+
+  it.each(['loud', undefined])('refuses %s', async (mode) => {
+    const { service, prisma } = make();
+    await expect(service.updateAiResponseMode('u1', mode as any)).rejects.toThrow('Invalid AI response mode');
+    expect(prisma.user.update).not.toHaveBeenCalled();
+  });
+});

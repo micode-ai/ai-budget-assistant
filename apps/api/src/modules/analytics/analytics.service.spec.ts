@@ -1,4 +1,6 @@
+import { BadRequestException } from '@nestjs/common';
 import { computeVsAverageFromTotals, AnalyticsService } from './analytics.service';
+import { AnalyticsController } from './analytics.controller';
 
 describe('computeVsAverageFromTotals', () => {
   it('returns 0 when all historical months are zero (new account)', () => {
@@ -49,14 +51,17 @@ describe('computeVsAverageFromTotals', () => {
 // ---------------------------------------------------------------------------
 // AnalyticsService.getSummary — split receivable filter
 // ---------------------------------------------------------------------------
+/** 1 EUR = 4 PLN, no rate for anything else. */
+const FX = { getRates: jest.fn().mockResolvedValue({ rates: { PLN: 1, EUR: 0.25 } }) };
+
 describe('AnalyticsService.getSummary', () => {
   it('excludes split receivables from spend but still counts a standalone debt', async () => {
     const prisma: any = {
       account: { findUnique: jest.fn().mockResolvedValue({ encryptionTier: 0 }) },
-      income: { aggregate: jest.fn().mockResolvedValue({ _sum: { amount: 0 } }), findMany: jest.fn().mockResolvedValue([]) },
+      income: { groupBy: jest.fn().mockResolvedValue([]), findMany: jest.fn().mockResolvedValue([]) },
       expense: {
         findMany: jest.fn().mockResolvedValue([]),
-        aggregate: jest.fn().mockResolvedValue({ _sum: { amount: 0 } }),
+        groupBy: jest.fn().mockResolvedValue([]),
       },
     };
     const cache: any = {
@@ -70,6 +75,11 @@ describe('AnalyticsService.getSummary', () => {
     const where = (prisma.expense.findMany as jest.Mock).mock.calls[0][0].where;
     // The marker the split feature sets — must be filtered out.
     expect(where.isSplitReceivable).toBe(false);
+    expect(where.isPlanned).toBe(false);
+    // The comparison periods too.
+    for (const [args] of prisma.expense.groupBy.mock.calls) {
+      expect(args.where).toMatchObject({ isPlanned: false, isSplitReceivable: false });
+    }
     // But NOT isDebt: for a standalone cash loan the debt row IS the outflow, so
     // filtering on it would rewrite the numbers of every user tracking debts.
     expect(where.isDebt).toBeUndefined();
@@ -86,18 +96,18 @@ describe('AnalyticsService.getSummary refund netting', () => {
     const prisma: any = {
       account: { findUnique: jest.fn().mockResolvedValue({ encryptionTier: 0 }) },
       income: {
-        aggregate: jest.fn().mockResolvedValue({ _sum: { amount: 0 } }),
+        groupBy: jest.fn().mockResolvedValue([]),
         // refund 100 PLN against a 40 PLN category: clamped, only 40 applies
         findMany: jest.fn().mockResolvedValue([{ amount: 100, currencyCode: 'PLN', refundOfExpense: orig }]),
       },
       expense: {
         findMany: jest.fn().mockResolvedValue([exp('e1', 40, 'PLN', 'food'), exp('e2', 50, 'EUR', 'misc')]),
-        aggregate: jest.fn().mockResolvedValue({ _sum: { amount: 0 } }),
+        groupBy: jest.fn().mockResolvedValue([]),
       },
     };
     const cache: any = { get: jest.fn().mockResolvedValue(null), set: jest.fn().mockResolvedValue(undefined) };
-    const res: any = await new AnalyticsService(prisma, cache).getSummary('a', new Date('2026-07-01'), new Date('2026-07-31'));
-    expect(res.totalExpenses).toBe(50);
+    const res: any = await new AnalyticsService(prisma, cache, FX as any).getSummary('a', new Date('2026-07-01'), new Date('2026-07-31'), 'PLN');
+    expect(res.totalExpenses).toBe(200);
     expect(res.expensesByCategory.reduce((s: number, c: any) => s + c.amount, 0)).toBe(res.totalExpenses);
     const pln = res.expensesByCurrency.find((c: any) => c.currencyCode === 'PLN');
     const eur = res.expensesByCurrency.find((c: any) => c.currencyCode === 'EUR');
@@ -312,5 +322,103 @@ describe('AnalyticsService.getDrillDown month breadcrumb', () => {
       'acc-1', 'month', new Date('2026-12-01T00:00:00Z'), new Date('2026-12-31T00:00:00Z'), '2026-12', 'PLN', 'pl', 'UTC',
     );
     expect(res.breadcrumb[1].id).toBe('2026-12');
+  });
+});
+
+describe('AnalyticsService totals in one currency', () => {
+  const cache = () => ({ get: jest.fn().mockResolvedValue(null), set: jest.fn() }) as any;
+  const row = (id: string, amount: number, currencyCode: string) => ({
+    id, amount, currencyCode, date: new Date('2026-07-05'), description: id, discountAmount: 1,
+    categoryId: 'c', category: { name: 'C' }, categorySplits: [],
+  });
+  const make = (over: any = {}) => {
+    const prisma: any = {
+      account: { findUnique: jest.fn().mockResolvedValue({ encryptionTier: 0 }) },
+      income: {
+        groupBy: jest.fn().mockResolvedValue([
+          { currencyCode: 'PLN', _sum: { amount: 1000 } },
+          { currencyCode: 'EUR', _sum: { amount: 100 } },
+        ]),
+        findMany: jest.fn().mockResolvedValue([]),
+      },
+      expense: {
+        findMany: jest.fn().mockResolvedValue([row('pln', 100, 'PLN'), row('eur', 50, 'EUR'), row('usd', 999, 'USD')]),
+        groupBy: jest.fn().mockResolvedValue([{ currencyCode: 'EUR', _sum: { amount: 75 } }]),
+      },
+      ...over,
+    };
+    return { prisma, service: new AnalyticsService(prisma, cache(), FX as any) };
+  };
+  const from = new Date('2026-07-01');
+  const to = new Date('2026-07-31');
+
+  it('getSummary converts every figure and leaves out an amount with no rate', async () => {
+    const res: any = await make().service.getSummary('a', from, to, 'PLN');
+    expect(res).toMatchObject({ totalIncome: 1400, totalExpenses: 300, totalDiscountSavings: 5, currencyCode: 'PLN', fxApproximate: true });
+    expect(res.topExpenses.map((e: any) => [e.id, e.amount])).toEqual([['eur', 200], ['pln', 100]]);
+    // 75 EUR = 300 PLN in every comparison period
+    expect(res.trends).toEqual({ vsLastPeriod: 0, vsAverage: 0 });
+    // As recorded, unconverted
+    expect(res.expensesByCurrency).toContainEqual({ currencyCode: 'EUR', totalExpenses: 50, transactionCount: 1 });
+  });
+
+  it('getTrends skips planned expenses and converts', async () => {
+    const { prisma, service } = make();
+    expect(await service.getTrends('a', from, to, 'PLN')).toEqual([{ date: '2026-07-05', amount: 300 }]);
+    expect(prisma.expense.findMany.mock.calls[0][0].where).toMatchObject({ isPlanned: false, isSplitReceivable: false });
+  });
+
+  it('getItemBreakdown and getTagBreakdown skip planned expenses and convert', async () => {
+    const item = { description: 'Milk', totalPrice: 5, quantity: 1 };
+    const tag = { id: 't', name: 'T', color: null };
+    const { prisma, service } = make({
+      expense: { findMany: jest.fn().mockResolvedValue([{ currencyCode: 'PLN', items: [item] }, { currencyCode: 'EUR', items: [item] }]) },
+      expenseTag: {
+        findMany: jest.fn().mockResolvedValue([
+          { tag, expense: { amount: 10, currencyCode: 'PLN' } },
+          { tag, expense: { amount: 10, currencyCode: 'EUR' } },
+        ]),
+      },
+    });
+    expect(await service.getItemBreakdown('a', from, to, 'PLN')).toEqual([{ description: 'milk', totalSpent: 25, count: 2, avgPrice: 12.5 }]);
+    expect(await service.getTagBreakdown('a', from, to, 'PLN')).toMatchObject([{ amount: 50, count: 2 }]);
+    expect(prisma.expense.findMany.mock.calls[0][0].where.isPlanned).toBe(false);
+    expect(prisma.expenseTag.findMany.mock.calls[0][0].where.expense.isPlanned).toBe(false);
+  });
+
+  it.each(['year', 'month', 'week', 'day'] as const)('getDrillDown %s leaves out planned expenses', async (level) => {
+    const { prisma, service } = make();
+    await service.getDrillDown('a', level, from, to, undefined, 'PLN');
+    expect(prisma.expense.findMany.mock.calls[0][0].where.isPlanned).toBe(false);
+  });
+
+  it('getProjectBreakdown uses the project currency and only live, spent rows', async () => {
+    const { prisma, service } = make({
+      project: {
+        findMany: jest.fn().mockResolvedValue([
+          {
+            id: 'p', name: 'P', color: null, budget: 1000, currencyCode: 'PLN', isArchived: false,
+            projectExpenses: [{ expense: { amount: 10, currencyCode: 'PLN' } }, { expense: { amount: 10, currencyCode: 'EUR' } }],
+            projectIncomes: [{ income: { amount: 5, currencyCode: 'EUR' } }],
+          },
+        ]),
+      },
+    });
+    expect(await service.getProjectBreakdown('a', 'EUR')).toMatchObject([
+      { totalExpenses: 50, totalIncome: 20, currencyCode: 'PLN', fxApproximate: false },
+    ]);
+    const { include } = prisma.project.findMany.mock.calls[0][0];
+    expect(include.projectExpenses.where.expense).toEqual({ isDeleted: false, isPlanned: false, isSplitReceivable: false });
+  });
+});
+
+describe('AnalyticsController dates', () => {
+  it.each([undefined, 'nonsense'])('answers 400 for startDate=%s', async (startDate) => {
+    const service: any = { getSummary: jest.fn(), getTrends: jest.fn() };
+    const controller = new AnalyticsController(service);
+    const req: any = { accountId: 'a', user: { currencyCode: 'PLN' } };
+    await expect(controller.getSummary(req, startDate as any, '2026-07-31')).rejects.toThrow(BadRequestException);
+    await expect(controller.getTrends(req, '2026-07-01', startDate as any)).rejects.toThrow(BadRequestException);
+    expect(service.getSummary).not.toHaveBeenCalled();
   });
 });

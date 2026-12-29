@@ -1,5 +1,6 @@
 import { visibleExpenseWhere } from '../../common/privacy/privacy-context';
 import {
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -8,6 +9,7 @@ import { CreateTagDto, UpdateTagDto } from './dto';
 import { EmbeddingService } from '../ai/services/embedding.service';
 import { touchExpenses } from '../expenses/expense-touch.util';
 import { touchIncomes } from '../incomes/income-touch.util';
+import { withoutEmbedding } from '../../common/utils/strip-embedding';
 import { changedFields, cipherColumns } from '../../common/utils/encrypted-payload';
 
 @Injectable()
@@ -18,15 +20,27 @@ export class TagsService {
   ) {}
 
   async findAll(accountId: string) {
-    return this.prisma.tag.findMany({
+    const tags = await this.prisma.tag.findMany({
       where: {
         accountId,
         isDeleted: false,
       },
-      orderBy: {
-        usageCount: 'desc',
+      include: {
+        _count: {
+          select: {
+            expenseTags: { where: { isDeleted: false, expense: { isDeleted: false } } },
+            incomeTags: { where: { isDeleted: false, income: { isDeleted: false } } },
+          },
+        },
       },
     });
+    // Counted from the links: the stored counter misses deleted transactions and replaced tag sets.
+    return tags
+      .map(({ _count, ...tag }) => ({
+        ...withoutEmbedding(tag),
+        usageCount: _count.expenseTags + _count.incomeTags,
+      }))
+      .sort((a, b) => b.usageCount - a.usageCount);
   }
 
   async findOne(accountId: string, id: string) {
@@ -105,15 +119,26 @@ export class TagsService {
     // before using it in a Prisma unique `where`.
     const existing = await this.findOne(accountId, id);
 
-    const updated = await this.prisma.tag.update({
-      where: { id: existing.id },
-      data: {
-        name: dto.name,
-        color: dto.color,
-        icon: dto.icon,
-        ...cipherColumns(existing, dto, changedFields(existing, dto, ['name'])),
-      },
-    });
+    const updated = await this.prisma.tag
+      .update({
+        where: { id: existing.id },
+        data: {
+          name: dto.name,
+          color: dto.color,
+          icon: dto.icon,
+          ...cipherColumns(existing, dto, changedFields(existing, dto, ['name'])),
+        },
+      })
+      .catch(async (e) => {
+        if (e?.code !== 'P2002') throw e;
+        // The unique covers soft-deleted rows too, so say which kind holds the name (as categories do).
+        const holder = await this.prisma.tag.findFirst({ where: { accountId, name: dto.name } });
+        throw new ConflictException({
+          statusCode: 409,
+          message: 'A tag with this name already exists',
+          details: { name: dto.name, conflictIsDeleted: holder?.isDeleted ?? false },
+        });
+      });
     if (dto.name && dto.name !== existing.name) {
       void this.embeddingService.embedAndStore('tag', updated.id, updated.name);
     }
@@ -141,11 +166,12 @@ export class TagsService {
       throw new NotFoundException('Expense not found');
     }
 
+    const linkKey = { expenseId_tagId: { expenseId: expensePk, tagId: tag.id } };
+    const previous = await this.prisma.expenseTag.findUnique({ where: linkKey });
+
     // Create ExpenseTag record (upsert to handle duplicates)
     await this.prisma.expenseTag.upsert({
-      where: {
-        expenseId_tagId: { expenseId: expensePk, tagId: tag.id },
-      },
+      where: linkKey,
       update: {
         isDeleted: false,
       },
@@ -157,15 +183,17 @@ export class TagsService {
     // Only the link row changed; bump the parent so change feeds re-deliver it (expense-touch.util.ts).
     await touchExpenses(this.prisma, accountId, { id: expensePk });
 
-    // Increment usage count
-    await this.prisma.tag.update({
-      where: { id: tag.id },
-      data: {
-        usageCount: {
-          increment: 1,
+    // A repeated add changes nothing, so it must not count twice
+    if (!previous || previous.isDeleted) {
+      await this.prisma.tag.update({
+        where: { id: tag.id },
+        data: {
+          usageCount: {
+            increment: 1,
+          },
         },
-      },
-    });
+      });
+    }
 
     return { success: true };
   }
@@ -182,7 +210,7 @@ export class TagsService {
       where: { expenseId_tagId: { expenseId: expensePk, tagId: tag.id } },
     });
 
-    if (expenseTag) {
+    if (expenseTag && !expenseTag.isDeleted) {
       await this.prisma.expenseTag.update({
         where: { expenseId_tagId: { expenseId: expensePk, tagId: tag.id } },
         data: {
@@ -213,11 +241,12 @@ export class TagsService {
       throw new NotFoundException('Income not found');
     }
 
+    const linkKey = { incomeId_tagId: { incomeId: incomePk, tagId: tag.id } };
+    const previous = await this.prisma.incomeTag.findUnique({ where: linkKey });
+
     // Create IncomeTag record (upsert to handle duplicates)
     await this.prisma.incomeTag.upsert({
-      where: {
-        incomeId_tagId: { incomeId: incomePk, tagId: tag.id },
-      },
+      where: linkKey,
       update: {
         isDeleted: false,
       },
@@ -229,15 +258,17 @@ export class TagsService {
 
     await touchIncomes(this.prisma, accountId, { id: incomePk });
 
-    // Increment usage count
-    await this.prisma.tag.update({
-      where: { id: tag.id },
-      data: {
-        usageCount: {
-          increment: 1,
+    // A repeated add changes nothing, so it must not count twice
+    if (!previous || previous.isDeleted) {
+      await this.prisma.tag.update({
+        where: { id: tag.id },
+        data: {
+          usageCount: {
+            increment: 1,
+          },
         },
-      },
-    });
+      });
+    }
 
     return { success: true };
   }
@@ -255,7 +286,7 @@ export class TagsService {
       where: { incomeId_tagId: { incomeId: incomePk, tagId: tag.id } },
     });
 
-    if (incomeTag) {
+    if (incomeTag && !incomeTag.isDeleted) {
       await this.prisma.incomeTag.update({
         where: { incomeId_tagId: { incomeId: incomePk, tagId: tag.id } },
         data: {

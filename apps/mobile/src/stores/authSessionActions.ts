@@ -16,6 +16,7 @@ import { useExpenseStore } from './expenseStore';
 import { useIncomeStore } from './incomeStore';
 import { hydrateTransactions, useHydrationStore } from './hydrateTransactions';
 import { useCategoryStore } from './categoryStore';
+import { useEncryptionStore } from './encryptionStore';
 import { useWalletStore } from './walletStore';
 import { useExchangeRateStore } from './exchangeRateStore';
 import { useExchangeRateWatchStore } from './exchangeRateWatchStore';
@@ -747,6 +748,8 @@ export async function logoutAction(set: AuthStoreSet, options?: { sessionExpired
     useCategoryStore.getState().reset();
     useExpenseStore.getState().reset();
     useIncomeStore.getState().reset();
+    // The next user on this device must not inherit the keys.
+    useEncryptionStore.getState().reset();
     useWalletStore.getState().reset();
     useExchangeRateStore.getState().reset();
     // Rate watches are personal; H10 reads `loadedForUserId`, which must not survive into the next user.

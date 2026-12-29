@@ -162,7 +162,6 @@ export const ENCRYPTION_CONFIG = {
   ivLengthBytes: 12,
   saltLengthBytes: 32,
   encryptionFormatVersion: 1,
-  recoveryKeyLengthBytes: 32,
   migrationBatchSize: 50,
 } as const;
 

@@ -1,3 +1,4 @@
+import * as categoryResolver from './expense-category-resolver.util';
 import * as categorySplitsUtil from './expense-category-splits.util';
 import { ExpenseItemsService } from './expense-items.service';
 
@@ -389,5 +390,29 @@ describe('item edits defend the split invariant', () => {
 
     expect(splitUpdateMany).not.toHaveBeenCalled();
     expect(splitCreateMany).not.toHaveBeenCalled();
+  });
+});
+
+describe('createItem keeps the category and canonical name', () => {
+  const run = async (dto: any, resolved: string | null) => {
+    const { service, prisma } = makeItemsService({ id: 'server-pk-1', clientId: 'local-uuid-1' });
+    const resolve = jest.spyOn(categoryResolver, 'resolveExpenseCategoryId').mockResolvedValue(resolved);
+    await service.createItem('acc-1', 'local-uuid-1', dto);
+    return { data: prisma.expenseItem.create.mock.calls[0][0].data, resolve };
+  };
+  afterEach(() => jest.restoreAllMocks());
+
+  it('writes the category resolved inside the account, never the raw id', async () => {
+    const { data, resolve } = await run(
+      { description: 'MLEKO 2%', totalPrice: 4, categoryId: 'local-cat', canonicalName: 'Milk' },
+      'cat-pk',
+    );
+    expect(resolve.mock.calls[0].slice(1)).toEqual(['local-cat', 'acc-1']);
+    expect(data).toMatchObject({ categoryId: 'cat-pk', canonicalName: 'Milk' });
+  });
+
+  it('stores nulls when they are not sent', async () => {
+    const { data } = await run({ description: 'x', totalPrice: 4 }, null);
+    expect(data).toMatchObject({ categoryId: null, canonicalName: null });
   });
 });

@@ -4,7 +4,6 @@
  * and keep ciphertext in step. Web has no local database, so it sends at once.
  */
 import { Platform } from 'react-native';
-import type { EncryptionTier } from '@budget/shared-types';
 import { ENCRYPTION_FIELDS } from '@budget/shared-utils';
 import * as queueRepo from '@/db/entityQueueRepository';
 import type {
@@ -15,7 +14,7 @@ import type {
 import { ENTITY_QUEUE_MAX_ATTEMPTS } from '@/db/entityQueue.constants';
 import { isDemoAccountId } from '@/features/demo/demoAccount';
 import { api } from '@/services/api';
-import { canEncryptFor, maybeEncrypt, setTierCache } from '@/services/encryptionHelper';
+import { EncryptionLockedError, getAccountEncryptionTier, keyForWrite, maybeEncrypt } from '@/services/encryptionHelper';
 import { encryptedName, sendUpdate } from '@/services/encryptedWrite';
 
 type EntityChange = Omit<NewQueuedEntityChange, 'payload'> & {
@@ -157,6 +156,8 @@ const isoDate = (value: unknown) => (value ? new Date(value as string | Date).to
 async function send(entry: QueuedEntityChange): Promise<Sent> {
   const { entityType, entityId, operation, accountId, payload } = entry;
   const options = { accountId };
+  // Web keeps nothing to send later, so only a queued change can fail and wait for the key.
+  const seal = { background: Platform.OS !== 'web', patient: Platform.OS === 'web' };
 
   if (operation === 'delete') {
     if (entityType === 'tag') await api.deleteTag(entityId, options);
@@ -165,7 +166,6 @@ async function send(entry: QueuedEntityChange): Promise<Sent> {
   }
 
   const row = payload.row as Record<string, any> & { id: string };
-  // Web keeps nothing to send later, so only a queued change can wait for the key.
   if (Platform.OS !== 'web' && (await mustHold(entityType, payload.keys, accountId))) return 'held';
 
   if (operation === 'update') {
@@ -174,6 +174,7 @@ async function send(entry: QueuedEntityChange): Promise<Sent> {
       entityType === 'tag'
         ? api.updateTag(entityId, body, options)
         : api.updateProject(entityId, body, options),
+      seal,
     );
   }
 
@@ -182,6 +183,7 @@ async function send(entry: QueuedEntityChange): Promise<Sent> {
       'tag',
       { name: row.name },
       accountId,
+      seal,
     );
     return api.createTag(
       {
@@ -200,6 +202,7 @@ async function send(entry: QueuedEntityChange): Promise<Sent> {
     'project',
     { name: row.name, description: row.description, budget: row.budget },
     accountId,
+    seal,
   );
   return api.createProject(
     {
@@ -232,12 +235,15 @@ async function mustHold(
   const config = ENCRYPTION_FIELDS[entityType];
   const fields = [...config.tier1, ...config.tier2];
   if (keys && !keys.some((k) => fields.includes(k))) return false;
-  const status = await api.getAccountEncryptionStatus(accountId);
-  const tier = (status as { encryptionTier?: EncryptionTier } | null | undefined)?.encryptionTier;
-  if (typeof tier !== 'number') throw new Error('Encryption tier missing from response');
-  // `maybeEncrypt` must use this answer: its own request reads a failure as tier 0.
-  setTierCache(accountId, tier);
-  return tier >= 1 && !canEncryptFor(accountId);
+  try {
+    // A queued change can be old: encryption may have been turned on elsewhere since the last answer.
+    await getAccountEncryptionTier(accountId, { fresh: true });
+    await keyForWrite(accountId, { background: true });
+    return false;
+  } catch (e) {
+    if (e instanceof EncryptionLockedError) return true;
+    throw e;
+  }
 }
 
 /**

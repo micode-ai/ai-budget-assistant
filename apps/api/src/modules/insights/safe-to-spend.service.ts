@@ -486,59 +486,29 @@ export class SafeToSpendService {
 
     const { safeToSpendToday, projectedAvailable } = sts;
 
-    // Determine primary verdict
-    let affordable: boolean;
+    // `projectedAvailable` already counts the expected income and already sets goal contributions aside.
+    const beforeIncome = projectedAvailable - sts.breakdown.expectedIncome;
+
+    let affordable = true;
     let reasonCode: AffordabilityVerdict['reasonCode'];
     let goalImpact: AffordabilityVerdict['goalImpact'] | undefined;
     let suggestedDate: string | undefined;
 
     if (amountInBase <= safeToSpendToday) {
-      // Comfortably within today's safe allowance
-      affordable = true;
       reasonCode = 'within_safe';
-    } else if (amountInBase <= projectedAvailable && projectedAvailable > 0) {
-      // Affordable from total available, but eats into buffer/obligations
-      affordable = true;
+    } else if (amountInBase <= beforeIncome) {
       reasonCode = 'within_available_tight';
-    } else if (projectedAvailable <= 0 || amountInBase > projectedAvailable) {
-      // Exceeds what's projected to be available
-      if (sts.incomeInferred && sts.breakdown.expectedIncome > 0) {
-        // Check if affordable AFTER income arrives
-        const availableAfterIncome = projectedAvailable + sts.breakdown.expectedIncome;
-        if (amountInBase <= availableAfterIncome) {
-          affordable = false;
-          reasonCode = 'wait_until_income';
-          suggestedDate = sts.horizonDate;
-        } else {
-          affordable = false;
-          reasonCode = 'over_available';
-        }
-      } else {
-        affordable = false;
-        reasonCode = 'over_available';
-      }
-    } else {
+    } else if (sts.incomeInferred && amountInBase <= projectedAvailable) {
       affordable = false;
-      reasonCode = 'over_available';
-    }
-
-    // If affordable via within_safe, check for goal impact using goal details
-    // We need the goal details — re-run goal computation to get them for slip calculation
-    if (affordable && (reasonCode === 'within_safe' || reasonCode === 'within_available_tight')) {
-      const now = new Date();
-      const goalDetailResult = await this.getGoalDetailsForAffordability(
-        accountId,
-        baseCurrency,
-        rates,
-        amountInBase,
-        sts.daysRemaining,
-        now,
-      );
-      if (goalDetailResult) {
-        affordable = true;
-        reasonCode = 'delays_goal';
-        goalImpact = goalDetailResult;
+      reasonCode = 'wait_until_income';
+      suggestedDate = sts.horizonDate;
+    } else {
+      // Only the money set aside for goals is left to cover it.
+      if (amountInBase <= beforeIncome + sts.breakdown.goalContributions) {
+        goalImpact = await this.goalSlip(accountId, baseCurrency, rates, amountInBase - projectedAvailable, sts.daysRemaining);
       }
+      affordable = goalImpact !== undefined;
+      reasonCode = goalImpact ? 'delays_goal' : 'over_available';
     }
 
     return {
@@ -555,63 +525,20 @@ export class SafeToSpendService {
   }
 
   /**
-   * Check whether making a purchase of `amountInBase` pushes any goal off-track.
-   * Returns the worst-affected goal's name and slip in days, or null if no impact.
-   * "Off-track" = the goal's daily pace after subtracting `amountInBase` is insufficient
-   * to reach target by deadline.
+   * What taking `shortfall` out of the goal contributions costs: the days the goals need at their joint
+   * pace to earn it back, reported on the goal with the largest pace.
    */
-  private async getGoalDetailsForAffordability(
+  private async goalSlip(
     accountId: string,
     base: string,
     rates: Record<string, number> | null,
-    amountInBase: number,
+    shortfall: number,
     daysRemaining: number,
-    now: Date,
-  ): Promise<{ goalName: string; slipDays: number } | null> {
-    const goalResult = await this.sumGoalContributions(accountId, daysRemaining, base, rates, now);
-    if (goalResult.goals.length === 0) return null;
-
-    // The purchase reduces available balance by amountInBase.
-    // Check if any goal's daily pace becomes negative after subtracting the purchase cost.
-    let worstSlipDays = 0;
-    let worstGoalName = '';
-
-    for (const goal of goalResult.goals) {
-      if (goal.convertedDailyPace <= 0 || goal.monthsLeft <= 0) continue;
-
-      // Without the purchase, the remaining available per day is safeToSpendToday.
-      // With the purchase, we lose amountInBase spread over daysRemaining.
-      const purchaseDailyDrain = amountInBase / Math.max(1, daysRemaining);
-      const newDailyPace = goal.convertedDailyPace - purchaseDailyDrain;
-
-      if (newDailyPace >= goal.convertedDailyPace) continue; // purchase doesn't affect pace
-
-      const daysLeft = goal.monthsLeft * 30;
-      // Original days needed = remaining / dailyPace
-      const originalDaysNeeded = daysLeft; // on-track by definition
-      // New days needed = remaining / newDailyPace
-      const newDailyPaceNative = goal.dailyPace - (purchaseDailyDrain * (goal.remaining / Math.max(1, goal.convertedDailyPace * daysRemaining)));
-      if (newDailyPaceNative <= 0) {
-        // Goal becomes completely infeasible — large slip
-        const slipDays = Math.ceil(daysLeft);
-        if (slipDays > worstSlipDays) {
-          worstSlipDays = slipDays;
-          worstGoalName = goal.name;
-        }
-        continue;
-      }
-
-      const newDaysNeeded = goal.remaining / newDailyPaceNative;
-      const slipDays = Math.max(0, Math.ceil(newDaysNeeded - originalDaysNeeded));
-      if (slipDays > 0 && slipDays > worstSlipDays) {
-        worstSlipDays = slipDays;
-        worstGoalName = goal.name;
-      }
-    }
-
-    if (worstSlipDays > 0 && worstGoalName) {
-      return { goalName: worstGoalName, slipDays: worstSlipDays };
-    }
-    return null;
+  ): Promise<AffordabilityVerdict['goalImpact'] | undefined> {
+    const { goals } = await this.sumGoalContributions(accountId, daysRemaining, base, rates, new Date());
+    const pace = goals.reduce((sum, g) => sum + g.convertedDailyPace, 0);
+    if (pace <= 0) return undefined;
+    const largest = goals.reduce((a, b) => (b.convertedDailyPace > a.convertedDailyPace ? b : a));
+    return { goalName: largest.name, slipDays: Math.max(1, Math.ceil(shortfall / pace)) };
   }
 }

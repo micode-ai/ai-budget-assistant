@@ -9,6 +9,7 @@ import { MergeExpensesDto, MoveExpenseDto } from './dto';
 import { invalidateExpenseChatCache } from './expense-cache.util';
 import { ProductRulesService } from '../merchant-rules/product-rules.service';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
+import { assertNotOthersPrivate } from './expense-privacy.util';
 
 /**
  * Self-contained, already-tested behaviors that don't participate in the
@@ -119,6 +120,15 @@ export class ExpenseCrossAccountService {
       // (only if the survivor doesn't already have a project association, or fieldChoices forces).
       const keepHasProject = keepRow.projectExpenses.length > 0;
       if ((fieldChoices?.projectId === true || !keepHasProject) && mergeRow.projectExpenses.length > 0) {
+        // An expense is in one project: the replaced link goes, as in ExpensesService.update.
+        await tx.projectExpense.updateMany({
+          where: {
+            expenseId: keepRow.id,
+            isDeleted: false,
+            projectId: { notIn: mergeRow.projectExpenses.map((pe: any) => pe.projectId) },
+          },
+          data: { isDeleted: true },
+        });
         for (const pe of mergeRow.projectExpenses) {
           await tx.projectExpense.upsert({
             where: { projectId_expenseId: { projectId: pe.projectId, expenseId: keepRow.id } },
@@ -138,6 +148,13 @@ export class ExpenseCrossAccountService {
           data: { expenseId: keepRow.id, syncVersion: { increment: 1 } },
         });
       }
+
+      // Attached files follow the survivor, even past the per-expense limit: left on the deleted row
+      // nobody could open them again.
+      await tx.expenseDocument.updateMany({
+        where: { expenseId: mergeRow.id },
+        data: { expenseId: keepRow.id },
+      });
 
       // Soft-delete the secondary row and bump its syncVersion.
       await tx.expense.update({
@@ -201,9 +218,10 @@ export class ExpenseCrossAccountService {
     // Resolve the expense within the source account (by server PK or clientId).
     const expense = await this.prisma.expense.findFirst({
       where: { accountId: sourceAccountId, isDeleted: false, OR: [{ id }, { clientId: id }] },
-      select: { id: true, clientId: true, externalRef: true, categoryId: true, encryptedPayload: true, source: true, groupCashLink: { select: { id: true } } },
+      select: { id: true, clientId: true, externalRef: true, categoryId: true, encryptedPayload: true, source: true, isPrivate: true, userId: true, groupCashLink: { select: { id: true } } },
     });
     if (!expense) throw new NotFoundException('Expense not found');
+    assertNotOthersPrivate(expense);
 
     // ABA-660: a budget-mirror share row lives in the account the mirror writes to, and a linked
     // group cash leg is excluded there because of that link; moving either would break both books.

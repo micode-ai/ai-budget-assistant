@@ -4,7 +4,7 @@
 
 End-to-end encryption is an optional setting. When it is on and unlocked, the app encrypts selected fields (descriptions, notes, names and some others) on the user's device before sending a record to the server. The server stores the ciphertext and cannot read those fields. A copy of the server database does not reveal them either, as long as the passphrase is strong.
 
-It does not cover everything. Amounts, dates and currencies stay readable, receipt line items and receipt images are not encrypted, and a record saved while encryption is locked goes to the server as plain text. Read [What Stays Readable](#what-stays-readable) and [Current Limitations](#current-limitations) before relying on it.
+It does not cover everything. Amounts, dates and currencies stay readable, and receipt line items and receipt images are not encrypted. Read [What Stays Readable](#what-stays-readable) and [Current Limitations](#current-limitations) before relying on it.
 
 ## User Guide
 
@@ -16,9 +16,9 @@ It does not cover everything. Amounts, dates and currencies stay readable, recei
    - This is separate from your login password
    - The server never sees this passphrase
 4. Confirm the passphrase and tap **Enable Encryption**
-5. The app shows a **Recovery Key** once. Save it, but do not count on it: the app has no screen for using it yet (see [Current Limitations](#current-limitations))
+5. The app shows a **Recovery Key** once. Save it: it is the only way back in if you forget the passphrase
 
-**Keep the passphrase in a password manager.** If it is lost, the encrypted data cannot be read again.
+**Keep both in a password manager.** If both are lost, the encrypted data cannot be read again.
 
 Setup turns on Tier 1 for the account that is open at that moment. Other accounts stay unencrypted.
 
@@ -57,11 +57,17 @@ Some input is processed on the server, and by OpenAI, before it can be encrypted
 
 ### Recovery
 
-There is no way to recover the data without the passphrase at the moment. The recovery key is created and shown, but it cannot be used: see [Current Limitations](#current-limitations).
+With the recovery key, while encryption is locked:
+
+1. Open **Settings** > **Security & Encryption** and tap **Forgot your passphrase?**
+2. Enter the recovery key and a new passphrase
+3. Save the new recovery key; the old one stops working
+
+A recovery key issued by an app version before 1.64 cannot restore access: only half of it was ever shown. While encryption is unlocked, tap **Create a new recovery key**.
 
 ### Resetting Encryption
 
-If you forgot the passphrase:
+If you lost both the passphrase and the recovery key:
 
 1. Open **Settings** > **Security & Encryption** while encryption is locked
 2. Tap **Reset Encryption**
@@ -71,13 +77,13 @@ If you forgot the passphrase:
 
 ### Shared Accounts
 
-End-to-end encryption is not suitable for a shared account yet. The other members do not receive the account key, so they see empty text instead of encrypted fields, and what they write themselves is saved unencrypted. See [Current Limitations](#current-limitations).
+Each member sets up encryption in their own app. The next time the owner unlocks encryption, the app passes the account key to every member who has a profile and no key. Until then such a member sees empty text instead of encrypted fields, and what they write is saved unencrypted.
 
 ### Current Limitations
 
-- **Locked means plain text.** While encryption is locked, or the account key is not loaded, or the account's tier could not be read from the server, the app sends records unencrypted. Two exceptions: a child's name is refused, and on the phone a new or renamed tag or project waits on the device until encryption is unlocked.
-- **The recovery key does not work.** The app has no recovery screen. The displayed key is also only half of the key that wraps the Master Key, and the client and server disagree on the request format.
-- **Account keys cannot be passed to other members.** The endpoints exist, but the app has no screen for it, and the client and server disagree on the response format.
+- **A member without a key writes plain text.** A device that holds a key never does: it asks for the passphrase, and the change waits.
+- **A change put off with "Not now"** waits for the next unlock while the app runs. After a restart the phone still sends expenses, incomes, new budgets, tags and projects, but an expense goes without its category or member split; anything else has to be saved again. On web nothing is kept after the page is closed. A new or edited category does not wait at all.
+- **An owner who resets encryption in a shared account** gets the key back when a member who holds it next unlocks.
 - **Key rotation is not available in the app**, and existing data would not be re-encrypted.
 - **Tier 2 has no switch in the app.**
 - **Existing records are not encrypted in the background.**
@@ -189,7 +195,7 @@ The configuration also lists fields that the app does **not** encrypt in practic
 | `src/services/encryptedWrite.ts` | Name placeholder and `sendUpdate()` for edits |
 | `src/services/encryption.api.ts` | Client of the `/encryption` endpoints |
 | `src/services/secureStorage.native.ts`, `secureStorage.web.ts` | Storage of the `e2ee_setup` flag |
-| `src/stores/encryptionStore.ts` | Zustand store: setup, unlock, lock, enable, grant, rotate, recover, reset |
+| `src/stores/encryptionStore.ts` | Zustand store: setup, unlock, lock, enable, grant, recover, reset |
 | `src/components/settings/security/SecuritySettings.tsx` | The settings screen |
 | `src/db/encryptionRepository.ts` | SQLite access to the cached account keys |
 
@@ -223,8 +229,8 @@ model UserEncryptionProfile {
   publicKeyEd25519           String   // Base64-encoded public key
   wrappedPrivateKeyX25519    String   // Private key encrypted with MK
   wrappedPrivateKeyEd25519   String   // Private key encrypted with MK
-  recoveryKeyHash            String?  // bcrypt hash of the displayed recovery key
-  wrappedMasterKeyByRecovery String?  // MK encrypted with the full recovery key
+  recoveryKeyHash            String?  // bcrypt hash of the recovery key verifier
+  wrappedMasterKeyByRecovery String?  // 'v2:' + MK encrypted with a key derived from the recovery key
   keyVersion                 Int      @default(1)
   createdAt                  DateTime @default(now())
   updatedAt                  DateTime @updatedAt
@@ -235,7 +241,7 @@ model AccountEncryptionKey {
   accountId         String
   userId            String
   wrappedAccountKey String   // AK encrypted with MK or an ECDH shared secret
-  wrappedBy         String   // userId of the person who wrapped
+  wrappedBy         String   // userId, or for 'ecdh' the granter's public X25519 key
   wrappingMethod    String   // 'master_key' | 'ecdh' | 'public_key'
   keyVersion        Int      @default(1)
   @@unique([accountId, userId])
@@ -268,18 +274,19 @@ All endpoints require `Authorization: Bearer <jwt>` header.
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/encryption/setup` | POST | Create/update encryption profile (salt, public keys, wrapped private keys) |
+| `/encryption/setup` | POST | Create the encryption profile (salt, public keys, wrapped private keys); `409` when it is already set up |
 | `/encryption/profile` | GET | Fetch encryption profile |
-| `/encryption/profile` | DELETE | Delete the encryption profile. Wrapped account keys and the account's tier stay as they are |
-| `/encryption/account/:accountId/enable` | POST | Enable E2EE for the account (tier `1` or `2` + wrapped AK). Requires `owner` role |
+| `/encryption/profile` | DELETE | Delete the profile and the user's account keys. An account left without any key goes back to tier `0` |
+| `/encryption/account/:accountId/enable` | POST | Enable E2EE for the account (tier `1` or `2` + wrapped AK). Requires `owner` role; `409` if the account already has a key that can be opened |
 | `/encryption/account/:accountId/key` | GET | Fetch wrapped AK for current user |
 | `/encryption/account/:accountId/status` | GET | Account encryption status |
-| `/encryption/account/:accountId/grant-key` | POST | Store the AK wrapped for a member; `409` if the member already has one. Requires `owner` role |
-| `/encryption/account/:accountId/pending-grants` | GET | List members without a key. Requires `owner` role |
+| `/encryption/account/:accountId/grant-key` | POST | Store the AK wrapped for a member; `409` if the member already has one. The caller must hold the key; a non-owner can grant only to an owner |
+| `/encryption/account/:accountId/pending-grants` | GET | List members without a key; a non-owner sees only owners |
 | `/encryption/account/:accountId/rotate-key` | POST | Replace the wrapped keys of the listed members. Requires `owner` role |
 | `/encryption/members/:accountId/public-keys` | GET | Members' public X25519 keys |
-| `/encryption/recovery/setup` | POST | Store the bcrypt hash of the recovery key and the wrapped MK |
-| `/encryption/recovery/recover` | POST | Check the recovery key (e-mail + key) and return the wrapped MK; 5 attempts per 15 minutes per e-mail, then `429` |
+| `/encryption/recovery/setup` | POST | Store the bcrypt hash of the recovery key verifier and the wrapped MK |
+| `/encryption/recovery/recover` | POST | Check the recovery key verifier and return the wrapped MK, private keys and account keys. `400` with `INVALID_RECOVERY_KEY` or `RECOVERY_KEY_OUTDATED`; 5 attempts per 15 minutes per user, then `429` |
+| `/encryption/recovery/complete` | POST | Store the profile, the new recovery key and the re-wrapped account keys in one transaction |
 
 Enabling encryption also changes data on the server: notes of budget period limits are cleared on Tier 1; on Tier 2 the limits are deleted, addresses for e-receipts that lead to the account are disabled, and their unfinished receipts are deleted.
 
@@ -297,7 +304,7 @@ Client                                    Server
   |  5. Wrap MK with recovery key           |
   |                                         |
   |  POST /encryption/setup  ------------->  |  Store profile (upsert)
-  |  POST /encryption/recovery/setup ---->  |  Hash the displayed key (bcrypt),
+  |  POST /encryption/recovery/setup ---->  |  Hash the verifier (bcrypt),
   |                                         |  store the hash + wrapped MK
   |                                         |
   |  6. Generate Account Key (AK)           |
@@ -315,9 +322,10 @@ Client                                    Server
 ```
 addExpense() --> maybeEncrypt('expense', data, accountId)
   |
-  |--> isUnlocked?                       --> no --> return plain data
-  |--> getAccountKey(accountId)?         --> null --> return plain data
-  |--> getAccountEncryptionTier(...)?    --> 0 --> return plain data
+  |--> tier could not be read?            --> throw, nothing is sent
+  |--> tier 0, or this user has no key?   --> return plain data
+  |--> locked?                            --> ask for the passphrase (a background retry throws)
+  |--> still locked?                      --> throw, the change stays on the device
   |
   |--> encryptForSync('expense', data, accountKey, tier, keyVersion)
   |      |--> For each field in ENCRYPTION_FIELDS.expense (tier1, and tier2 on Tier 2):
@@ -330,13 +338,13 @@ addExpense() --> maybeEncrypt('expense', data, accountId)
 
 #### Key Distribution for Shared Accounts
 
-The intended design. The server endpoints exist, but the flow does not work from the app yet (see [Current Limitations](#current-limitations)).
+`finishUnlock()` runs this after each unlock.
 
 ```
 Owner                           Server                      New Member
   |                               |                            |
   |  1. Get member's public key   |                            |
-  |  GET /public-keys ----------> |                            |
+  |  GET /pending-grants -------> |                            |
   |  <--- publicKeyX25519 ------  |                            |
   |                               |                            |
   |  2. ECDH shared secret        |                            |
@@ -380,7 +388,7 @@ Owner                           Server                      New Member
 
 ### Key Rotation
 
-When a member is removed from an encrypted account, the server deletes that member's key and sets `keyRotationNeeded`. The rest is a design that does not work from the app yet:
+When a member is removed from an encrypted account, the server deletes that member's key and sets `keyRotationNeeded`. The rest is a server endpoint that the app does not call:
 
 1. Owner generates new AK
 2. Wraps new AK for each remaining member via ECDH
@@ -391,30 +399,25 @@ Existing data is not re-encrypted, so rotation would protect only new records.
 
 ### Recovery Mechanism
 
-1. During setup the client generates a random 256-bit recovery key and wraps the Master Key with it
-2. The screen shows the first 128 bits as `XXXX-XXXX-...`
-3. The displayed string is sent to the server over TLS. The server keeps only its bcrypt hash, together with the wrapped Master Key
-4. In the intended flow the user enters the key, the server checks the hash and returns the wrapped Master Key, and the client unwraps it and sets a new passphrase
-
-Step 4 cannot succeed now: the displayed half cannot unwrap the Master Key, and account keys are not wrapped again with the new one.
+1. The client generates 128 random bits and shows all of them as `XXXX-XXXX-...`
+2. The Master Key is wrapped with `SHA-256(key)`. The server gets the result with the prefix `v2:`, which marks a key that can restore access
+3. The server never sees the key itself. It gets a verifier, `SHA-256("verify:" + key)`, and keeps its bcrypt hash
+4. On recovery the client sends the verifier, unwraps the Master Key and the account keys, wraps them again with a key from the new passphrase, and stores everything in one request
 
 ### Security Properties
 
 **What the server never receives:**
-- Encryption passphrase
+- Encryption passphrase and recovery key
 - Master Key (MK) in plaintext
 - Account Keys (AK) and private keys in plaintext
 - The original values of the fields listed in [Encrypted Fields by Entity](#encrypted-fields-by-entity), for a record saved while encryption was unlocked. Text that went through a scan, voice input or chat first was seen by the server at that moment
-
-**What the server receives but does not store:**
-- The displayed recovery key, during setup
 
 **What the server stores:**
 - PBKDF2 salt
 - Public keys (X25519, Ed25519)
 - Wrapped (encrypted) private keys and account keys
 - Encrypted payload blobs
-- bcrypt hash of the displayed recovery key + MK wrapped with the full recovery key
+- bcrypt hash of the recovery key verifier + MK wrapped with the recovery key
 - Everything listed in [What Stays Readable](#what-stays-readable)
 
 Database backups contain exactly what the server stores.
@@ -430,7 +433,6 @@ export const ENCRYPTION_CONFIG = {
   ivLengthBytes: 12,             // Not used (NaCl uses 24-byte nonce internally)
   saltLengthBytes: 32,           // PBKDF2 salt
   encryptionFormatVersion: 1,    // For future format migrations
-  recoveryKeyLengthBytes: 32,    // 256-bit recovery key
   migrationBatchSize: 50,        // Not used
 } as const;
 ```
@@ -450,3 +452,4 @@ In `apps/mobile/src/`:
 - `services/__tests__/crypto.test.ts` -- SHA-256 against known vectors, PBKDF2 against `crypto.subtle.deriveBits`, secretbox and key wrapping round-trips. It covers the web implementation
 - `services/__tests__/encryptionMiddleware.test.ts` -- field-level encrypt/decrypt
 - `stores/__tests__/encryptedPushNoPlaintext.test.ts` -- real stores with real encryption: nothing readable leaves the device in the encrypted fields
+- `stores/__tests__/encryptionRecovery.test.ts` -- recovery and sharing a key, with real cryptography

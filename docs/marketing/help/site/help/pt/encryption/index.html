@@ -93,7 +93,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <nav class="nav"><details class="langmenu"><summary><span class="lang-full">Português (Portugal)</span><span class="lang-short">PT</span> &#9662;</summary><div class="langlist"><a class="" href="https://ai-budget.pl/help/en/encryption/">English</a><a class="" href="https://ai-budget.pl/help/pl/encryption/">Polski</a><a class="" href="https://ai-budget.pl/help/de/encryption/">Deutsch</a><a class="" href="https://ai-budget.pl/help/es/encryption/">Español</a><a class="" href="https://ai-budget.pl/help/fr/encryption/">Français</a><a class="" href="https://ai-budget.pl/help/ru/encryption/">Русский</a><a class="" href="https://ai-budget.pl/help/ua/encryption/">Українська</a><a class="" href="https://ai-budget.pl/help/be/encryption/">Беларуская</a><a class="" href="https://ai-budget.pl/help/nl/encryption/">Nederlands</a><a class="active" href="https://ai-budget.pl/help/pt/encryption/">Português (Portugal)</a><a class="" href="https://ai-budget.pl/help/br/encryption/">Português (Brasil)</a></div></details><a href="/blog/pt/">Blog</a><a class="btn-login" href="https://app.ai-budget.pl?src=help&amp;loc=nav&amp;lang=pt-PT">Iniciar sessão</a></nav></div></header>
 <main class="wrap"><nav class="crumb"><a href="/pt/">Início</a> / <a href="/help/pt/">Ajuda</a> / <span>Encriptação ponto a ponto</span></nav><article><h1>Encriptação ponto a ponto</h1>
 <blockquote>
-<p>Proteja os seus dados financeiros com encriptação ponto a ponto (E2EE). Toda a informação sensível é encriptada no dispositivo antes de ser enviada para o servidor — ninguém além de si (e dos membros das suas contas partilhadas) a consegue ler.</p>
+<p>Proteja os seus dados financeiros com encriptação ponto a ponto (E2EE). Os campos indicados abaixo são encriptados no dispositivo antes de serem enviados para o servidor — ninguém além de si (e dos membros da sua conta partilhada) os consegue ler.</p>
 </blockquote>
 <h2>Visão geral</h2>
 <p>A encriptação ponto a ponto garante que as descrições, notas, nomes de categorias e outros dados de texto são encriptados no dispositivo antes da sincronização. O servidor guarda apenas dados encriptados e não os consegue ler, mesmo que a base de dados seja comprometida.</p>
@@ -122,7 +122,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <li>Introduza a frase-passe de encriptação</li>
 <li>Os dados voltam a ficar legíveis</li>
 </ol>
-<p>No telemóvel, uma etiqueta ou um projeto novo ou com o nome alterado numa conta encriptada fica no dispositivo até a encriptação ser desbloqueada e só depois é enviado. Nunca é carregado como texto legível.</p>
+<p>Enquanto a encriptação está bloqueada, uma conta encriptada não envia nada legível. Ao guardar uma alteração, a aplicação pede a frase-passe. Se escolher <strong>Agora não</strong>, a alteração fica apenas neste dispositivo. Na web, não feche a página antes de desbloquear.</p>
 <h2>O que é encriptado</h2>
 <p>A encriptação funciona em dois níveis:</p>
 <h3>Nível 1 — Campos de texto (predefinido)</h3>
@@ -143,8 +143,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <td>Sim</td>
 </tr>
 <tr>
-<td>Dados dos talões</td>
-<td>Sim</td>
+<td>Artigos e fotografias dos talões</td>
+<td>Não</td>
 </tr>
 <tr>
 <td>Nomes de categorias</td>
@@ -171,6 +171,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p><strong>As funcionalidades do servidor</strong> (análise, alertas de orçamento, análises de IA) continuam a funcionar porque os montantes e as datas continuam acessíveis.</p>
 <p>Nos nomes obrigatórios (categorias, etiquetas, projetos, orçamentos), o servidor recebe um código em vez do nome. O que o próprio servidor escreve, como relatórios ou respostas dos bots, mostra esse código no lugar do nome.</p>
 <h3>Nível 2 — Encriptação total (opcional)</h3>
+<p>O nível 2 ainda não pode ser ativado na aplicação.</p>
 <p>Tudo o que está no Nível 1 e ainda:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -201,11 +202,12 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p>Se se esquecer da frase-passe mas tiver a Chave de recuperação:</p>
 <ol>
 <li>Abra <strong>Definições</strong> &gt; <strong>Segurança</strong></li>
-<li>Toque em <strong>Recuperar acesso</strong></li>
+<li>Toque em <strong>Esqueceu-se da frase-passe?</strong></li>
 <li>Introduza a Chave de recuperação</li>
 <li>Defina uma nova frase-passe</li>
 <li>É gerada uma nova Chave de recuperação — guarde-a novamente</li>
 </ol>
+<p>Uma chave de recuperação criada por uma versão anterior à 1.64 não funciona. Desbloqueie a encriptação, abra <strong>Definições</strong> &gt; <strong>Segurança</strong> e toque em <strong>Criar uma nova chave de recuperação</strong>.</p>
 <h2>Repor a encriptação</h2>
 <p>Se tiver perdido tanto a frase-passe como a Chave de recuperação:</p>
 <ol>
@@ -221,8 +223,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <ul>
 <li>O <strong>proprietário da conta</strong> tem de conceder as chaves de encriptação a cada membro</li>
 <li>Os novos membros veem os metadados (montantes, datas, categorias), mas <strong>não conseguem ler os campos de texto encriptados</strong> até o proprietário lhes conceder acesso</li>
-<li>A concessão das chaves acontece quando o proprietário abre a aplicação e aprova os membros pendentes</li>
-<li>Quando um membro é <strong>removido</strong> de uma conta partilhada, as chaves são substituídas por segurança — o membro removido deixa de conseguir desencriptar os dados novos</li>
+<li>Cada membro configura primeiro a encriptação na sua aplicação. Depois, a chave é entregue automaticamente quando o proprietário desbloqueia a encriptação</li>
+<li>Um membro <strong>removido</strong> perde o acesso à conta. A chave em si não muda</li>
 </ul>
 <h2>Impacto nas funcionalidades da aplicação</h2>
 <div class="tablewrap"><table>

@@ -90,6 +90,7 @@ describe('FatFinderService', () => {
       deps.prisma.expense.findMany.mockResolvedValueOnce([]);
       const res = await service.generateReport('acc-1', 'en', true, undefined, 7, 2026);
       const where = deps.prisma.expense.findMany.mock.calls[0][0].where;
+      expect(where).toMatchObject({ isPlanned: false, isSplitReceivable: false });
       expect(where.date).toEqual({ gte: new Date(2026, 3, 1), lte: new Date(2026, 6, 31) });
       expect(res.report.periodStart).toBe(new Date(2026, 6, 1).toISOString());
     });

@@ -3001,10 +3001,10 @@ Anterior: Conquistas e gamificação | Voltar ao índice
   {
     id: '15-encryption',
     title: `Criptografia de ponta a ponta`,
-    description: `Proteja seus dados financeiros com criptografia de ponta a ponta (E2EE). Todas as informações sensíveis são criptografadas no seu aparelho antes de serem enviadas ao servidor — ninguém além de você (e dos membros das suas contas compartilhadas) consegue lê-las.`,
+    description: `Proteja seus dados financeiros com criptografia de ponta a ponta (E2EE). Os campos listados abaixo são criptografados no seu aparelho antes de serem enviados ao servidor — ninguém além de você (e dos membros da sua conta compartilhada) consegue lê-los.`,
     body: `# Criptografia de ponta a ponta
 
-> Proteja seus dados financeiros com criptografia de ponta a ponta (E2EE). Todas as informações sensíveis são criptografadas no seu aparelho antes de serem enviadas ao servidor — ninguém além de você (e dos membros das suas contas compartilhadas) consegue lê-las.
+> Proteja seus dados financeiros com criptografia de ponta a ponta (E2EE). Os campos listados abaixo são criptografados no seu aparelho antes de serem enviados ao servidor — ninguém além de você (e dos membros da sua conta compartilhada) consegue lê-los.
 
 ## Visão geral
 
@@ -3038,7 +3038,7 @@ Para desbloquear:
 3. Digite sua frase secreta de criptografia
 4. Seus dados voltam a ficar legíveis
 
-No celular, uma tag ou um projeto novo ou renomeado em uma conta criptografada fica no aparelho até a criptografia ser desbloqueada e só então é enviado. Ele nunca é enviado como texto legível.
+Enquanto a criptografia está bloqueada, uma conta criptografada não envia nada legível. Ao salvar uma alteração, o app pede sua frase secreta. Se você escolher **Agora não**, a alteração fica só neste aparelho. Na web, não feche a página antes de desbloquear.
 
 ## O que é criptografado
 
@@ -3050,7 +3050,7 @@ A criptografia funciona em dois níveis:
 |---|---|
 | Descrições e notas das despesas | Sim |
 | Nomes de locais | Sim |
-| Dados dos recibos | Sim |
+| Itens e fotos dos recibos | Não |
 | Nomes de categorias | Sim |
 | Nomes de tags | Sim |
 | Nomes e descrições de projetos | Sim |
@@ -3062,6 +3062,8 @@ A criptografia funciona em dois níveis:
 Nos nomes obrigatórios (categorias, tags, projetos, orçamentos), o servidor recebe um código no lugar. Tudo o que o próprio servidor escreve, como relatórios ou respostas dos bots, mostra esse código em vez do nome.
 
 ### Nível 2 — Criptografia total (opcional)
+
+O nível 2 ainda não pode ser ativado no app.
 
 Tudo o que está no Nível 1, mais:
 
@@ -3078,10 +3080,12 @@ Tudo o que está no Nível 1, mais:
 Se você esqueceu a frase secreta, mas tem a Chave de recuperação:
 
 1. Abra **Configurações** > **Segurança**
-2. Toque em **Recuperar acesso**
+2. Toque em **Esqueceu a frase secreta?**
 3. Digite sua Chave de recuperação
 4. Defina uma nova frase secreta
 5. Uma nova Chave de recuperação é gerada — guarde-a de novo
+
+Uma chave de recuperação criada por uma versão anterior à 1.64 não funciona. Desbloqueie a criptografia, abra **Configurações** > **Segurança** e toque em **Criar uma nova chave de recuperação**.
 
 ## Redefinindo a criptografia
 
@@ -3099,8 +3103,8 @@ Quando a criptografia está ativada em uma conta compartilhada:
 
 - O **proprietário da conta** precisa conceder as chaves de criptografia a cada membro
 - Novos membros veem os metadados (valores, datas, categorias), mas **não conseguem ler os campos de texto criptografados** até o proprietário liberar o acesso
-- A concessão das chaves acontece quando o proprietário abre o app e aprova os membros pendentes
-- Quando um membro é **removido** de uma conta compartilhada, as chaves são trocadas por segurança — o membro removido não consegue mais descriptografar os dados novos
+- Cada membro configura primeiro a criptografia no próprio app. Depois, a chave é entregue automaticamente quando o proprietário desbloqueia a criptografia
+- Um membro **removido** perde o acesso à conta. A chave em si não muda
 
 ## Impacto nos recursos do app
 

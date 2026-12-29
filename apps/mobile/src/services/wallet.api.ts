@@ -42,9 +42,10 @@ export const walletApi = {
     return httpClient.request<AllWalletSummariesResponse>('/wallet/summaries');
   },
 
-  setWalletBalance(data: CreateWalletBalanceDto) {
+  setWalletBalance(data: CreateWalletBalanceDto, accountId?: string) {
     return httpClient.request<WalletBalance>('/wallet', {
       method: 'POST',
+      ...(accountId ? { headers: { 'X-Account-Id': accountId } } : {}),
       body: JSON.stringify(data),
     });
   },
@@ -61,16 +62,18 @@ export const walletApi = {
     return httpClient.request<CurrencyExchange[]>(`/currency-exchanges${query ? `?${query}` : ''}`);
   },
 
-  createCurrencyExchange(data: CreateCurrencyExchangeDto) {
+  createCurrencyExchange(data: CreateCurrencyExchangeDto, accountId?: string) {
     return httpClient.request<CurrencyExchange>('/currency-exchanges', {
       method: 'POST',
+      ...(accountId ? { headers: { 'X-Account-Id': accountId } } : {}),
       body: JSON.stringify(data),
     });
   },
 
-  updateCurrencyExchange(id: string, data: UpdateCurrencyExchangeDto) {
+  updateCurrencyExchange(id: string, data: UpdateCurrencyExchangeDto, accountId?: string) {
     return httpClient.request<CurrencyExchange>(`/currency-exchanges/${id}`, {
       method: 'PATCH',
+      ...(accountId ? { headers: { 'X-Account-Id': accountId } } : {}),
       body: JSON.stringify(data),
     });
   },

@@ -311,7 +311,8 @@ export class AdminService {
     if (!user) throw new NotFoundException('User not found');
     return this.prisma.user.update({
       where: { id: userId },
-      data,
+      // The body is not whitelisted by the ValidationPipe, so name the columns.
+      data: { isActive: data.isActive, language: data.language },
       select: { id: true, name: true, email: true, isActive: true, language: true },
     });
   }

@@ -6,6 +6,7 @@ import {
   ForbiddenException,
   Optional,
 } from '@nestjs/common';
+import { PurchaseRequestStatus } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { FamilyFeedService } from '../family-feed/family-feed.service';
@@ -66,6 +67,14 @@ export class PurchaseRequestsService {
     return null;
   }
 
+  /** There is no expiry cron: a lapsed request is closed the next time the account's requests are touched. */
+  private async expireOverdue(accountId: string): Promise<void> {
+    await this.prisma.purchaseRequest.updateMany({
+      where: { accountId, status: 'PENDING', expiresAt: { lte: new Date() } },
+      data: { status: 'EXPIRED' },
+    });
+  }
+
   // ─── CRUD ────────────────────────────────────────────────────────────
 
   async update(
@@ -75,6 +84,7 @@ export class PurchaseRequestsService {
     userRole: string,
     dto: UpdatePurchaseRequestDto,
   ): Promise<PurchaseRequest> {
+    await this.expireOverdue(accountId);
     const pr = await this.prisma.purchaseRequest.findFirst({ where: { id, accountId } });
     if (!pr) throw new NotFoundException('Purchase request not found');
     if (pr.status !== 'PENDING') throw new BadRequestException('Only pending requests can be edited');
@@ -111,6 +121,25 @@ export class PurchaseRequestsService {
     });
     if (!account) throw new NotFoundException('Account not found');
 
+    const expiresAt = dto.expiresAt ? new Date(dto.expiresAt) : undefined;
+    if (expiresAt && Number.isNaN(expiresAt.getTime())) {
+      throw new BadRequestException('expiresAt must be a date');
+    }
+
+    let categoryId: string | undefined;
+    if (dto.categoryId) {
+      const category = await this.prisma.category.findFirst({
+        where: {
+          OR: [{ id: dto.categoryId }, { clientId: dto.categoryId }],
+          AND: [{ OR: [{ accountId }, { accountId: null }] }],
+          isDeleted: false,
+        },
+        select: { id: true },
+      });
+      if (!category) throw new BadRequestException('Unknown category');
+      categoryId = category.id;
+    }
+
     const pr = await this.prisma.purchaseRequest.create({
       data: {
         accountId,
@@ -119,10 +148,10 @@ export class PurchaseRequestsService {
         description: dto.description,
         amount: dto.amount,
         currency: dto.currency,
-        categoryId: dto.categoryId,
+        categoryId,
         merchant: dto.merchant,
         imageUrl: dto.imageUrl,
-        expiresAt: dto.expiresAt ? new Date(dto.expiresAt) : undefined,
+        expiresAt,
         approvalRule: account.purchaseApprovalRule,
       },
       include: {
@@ -147,6 +176,10 @@ export class PurchaseRequestsService {
   }
 
   async findAll(accountId: string, status?: string): Promise<PurchaseRequest[]> {
+    if (status && !Object.keys(PurchaseRequestStatus).includes(status)) {
+      throw new BadRequestException(`status must be one of: ${Object.keys(PurchaseRequestStatus).join(', ')}`);
+    }
+    await this.expireOverdue(accountId);
     const where: Record<string, unknown> = { accountId };
     if (status) where.status = status;
     const rows = await this.prisma.purchaseRequest.findMany({
@@ -161,6 +194,7 @@ export class PurchaseRequestsService {
   }
 
   async findOne(id: string, accountId: string): Promise<PurchaseRequest> {
+    await this.expireOverdue(accountId);
     const pr = await this.prisma.purchaseRequest.findFirst({
       where: { id, accountId },
       include: {
@@ -178,6 +212,7 @@ export class PurchaseRequestsService {
     userId: string,
     dto: VotePurchaseRequestDto,
   ): Promise<PurchaseRequest> {
+    await this.expireOverdue(accountId);
     const pr = await this.prisma.purchaseRequest.findFirst({
       where: { id, accountId },
     });
@@ -384,6 +419,7 @@ export class PurchaseRequestsService {
   }
 
   async getPendingCount(accountId: string): Promise<number> {
+    await this.expireOverdue(accountId);
     return this.prisma.purchaseRequest.count({
       where: { accountId, status: 'PENDING' as any },
     });

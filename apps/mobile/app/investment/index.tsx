@@ -188,6 +188,7 @@ export default function InvestmentDashboardScreen() {
             ({isPositive ? '+' : ''}{formatCurrency(convert(Math.abs(totalPnl)), displayCurrency)})
           </Text>
         </View>
+        {summary?.fxApproximate && <Text style={styles.heroLabel}>{t('analytics.billsFx')}</Text>}
       </View>
 
       {/* Performance Chart */}

@@ -590,15 +590,15 @@ export class AuthService {
   }
 
   async resendVerificationEmail(email: string) {
+    // Before the lookup, as in forgotPassword: a 429 only for known addresses would reveal them.
+    await this.checkRateLimit('resend-verification', email, 3);
+
     const user = await this.usersService.findByEmail(email);
 
     // If already verified or user not found, don't reveal info
     if (!user || user.isVerified) {
       return { message: 'If this email is unverified, a new code has been sent' };
     }
-
-    // Rate limit
-    await this.checkRateLimit('resend-verification', email, 3);
 
     // Generate new code
     const code = randomInt(100000, 999999).toString();

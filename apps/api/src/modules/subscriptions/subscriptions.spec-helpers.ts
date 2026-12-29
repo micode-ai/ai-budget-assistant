@@ -32,6 +32,9 @@ export function makeServices(prismaOverrides: Record<string, any> = {}, adminGat
     accountMember: {
       count: jest.fn().mockResolvedValue(0),
     },
+    referral: {
+      findUnique: jest.fn().mockResolvedValue(null),
+    },
     usageLog: {
       create: jest.fn().mockResolvedValue({}),
       findMany: jest.fn().mockResolvedValue([]),

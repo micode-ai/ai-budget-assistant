@@ -72,6 +72,7 @@ jest.mock('@/stores/authStore', () => ({
 }));
 
 jest.mock('@/services/encryptionHelper', () => ({
+  keyForWrite: jest.fn(async () => null),
   canEncryptFor: jest.fn(() => false),
   maybeEncrypt: jest.fn().mockResolvedValue({ payload: {}, encryptedPayload: undefined, encryptionKeyVersion: undefined }),
   maybeDecrypt: jest.fn().mockImplementation(async (_: unknown, cat: any) => ({ ...cat })),

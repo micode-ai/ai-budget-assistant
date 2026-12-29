@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import { Injectable, NotFoundException, BadRequestException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { AccountsService } from './accounts.service';
 import { UpdateMemberRoleDto } from './dto';
@@ -129,10 +129,11 @@ export class AccountMembersService {
   }
 
   async updatePaymentInfo(accountId: string, userId: string, dto: AccountMemberPaymentInfoDto) {
-    await this.prisma.accountMember.updateMany({
+    const { count } = await this.prisma.accountMember.updateMany({
       where: { accountId, userId },
       data: { paymentMethod: dto.paymentMethod, paymentHandle: dto.paymentHandle },
     });
+    if (count === 0) throw new ForbiddenException('You do not have access to this account');
     return { paymentMethod: dto.paymentMethod, paymentHandle: dto.paymentHandle };
   }
 }

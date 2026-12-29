@@ -3266,6 +3266,14 @@ export default {
     resetConfirm: 'Isto vai eliminar o seu perfil de encriptação e terá de configurar a encriptação novamente. Os dados encriptados que ainda não tenham sido sincronizados serão perdidos. Continuar?',
     resetButton: 'Repor encriptação',
     resetSuccess: 'A encriptação foi reposta. Pode configurá-la novamente.',
+    unlockToSaveTitle: 'Desbloqueie a encriptação para guardar',
+    unlockToSaveDesc: 'Esta conta está encriptada. Introduza a sua frase-passe para proteger e enviar a alteração. Até lá, fica apenas neste dispositivo e não é enviada para o servidor.',
+    unlockToSaveDescWeb: 'Esta conta está encriptada. Introduza a sua frase-passe para proteger e enviar a alteração. Se fechar esta página antes de desbloquear, a alteração perde-se.',
+    notNow: 'Agora não',
+    forgotPassphrase: 'Esqueceu-se da frase-passe?',
+    newRecoveryKey: 'Criar uma nova chave de recuperação',
+    recoveryKeyInvalid: 'Esta chave de recuperação não está correta',
+    recoveryKeyOutdated: 'Esta chave de recuperação foi criada por uma versão anterior da aplicação e não consegue restaurar o acesso. Com a encriptação desbloqueada, crie uma nova.',
   },
   backupReminder: {
     never: 'Ainda não há cópia de segurança',
@@ -3935,7 +3943,7 @@ export default {
     rollForwardTitle: "Próxima data",
     rollForward_insurance: "Seguro pago. Definir a próxima renovação de {{vehicle}} para {{date}}?",
     rollForward_service: "Revisão paga. Definir a próxima revisão de {{vehicle}} para {{date}}?",
-    rollForwardSkip: "Agora não",
+    rollForwardSkip: 'Agora não',
     rollForwardConfirm: "Definir data",
   },
   pets: {
@@ -5559,7 +5567,7 @@ export default {
   forYou: {
     title: "Para si",
     tryIt: "Experimentar",
-    notNow: "Agora não",
+    notNow: 'Agora não',
     widgetLabel: "Para si: sugestões de funcionalidades",
     rules: {
       "price-check": { body: "Digitaliza talões — compare cada artigo com o que pagou antes." },

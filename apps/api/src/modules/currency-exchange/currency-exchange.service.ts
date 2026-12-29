@@ -10,19 +10,38 @@ export class CurrencyExchangeService {
       throw new BadRequestException('Source and target currencies must be different');
     }
 
-    return this.prisma.currencyExchange.create({
-      data: {
-        accountId,
-        userId,
-        clientId: dto.localId,
-        fromCurrency: dto.fromCurrency,
-        toCurrency: dto.toCurrency,
-        fromAmount: dto.fromAmount,
-        toAmount: dto.toAmount,
-        exchangeRate: dto.exchangeRate,
-        date: new Date(dto.date),
-        notes: dto.notes,
-      },
+    // A client resends the same `localId` when it never saw the response: answer with the stored row.
+    const existing = await this.findByClientId(accountId, dto.localId);
+    if (existing) return existing;
+
+    try {
+      return await this.prisma.currencyExchange.create({
+        data: {
+          accountId,
+          userId,
+          clientId: dto.localId,
+          fromCurrency: dto.fromCurrency,
+          toCurrency: dto.toCurrency,
+          fromAmount: dto.fromAmount,
+          toAmount: dto.toAmount,
+          exchangeRate: dto.exchangeRate,
+          date: new Date(dto.date),
+          notes: dto.notes,
+          encryptedPayload: dto.encryptedPayload,
+          encryptionKeyVersion: dto.encryptionKeyVersion,
+        },
+      });
+    } catch (e: any) {
+      if (e?.code !== 'P2002') throw e;
+      const raced = await this.findByClientId(accountId, dto.localId);
+      if (!raced) throw e;
+      return raced;
+    }
+  }
+
+  private findByClientId(accountId: string, clientId: string) {
+    return this.prisma.currencyExchange.findUnique({
+      where: { accountId_clientId: { accountId, clientId } },
     });
   }
 

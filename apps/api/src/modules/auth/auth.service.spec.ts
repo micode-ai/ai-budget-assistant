@@ -863,3 +863,18 @@ describe('AuthService — changePassword', () => {
     expect(usersService.setPasswordAndRevoke).not.toHaveBeenCalled();
   });
 });
+
+describe('AuthService — resendVerificationEmail', () => {
+  it.each([
+    ['unknown', null],
+    ['verified', { id: 'u1', email: 'a@example.com', isVerified: true }],
+    ['unverified', { id: 'u1', email: 'a@example.com', isVerified: false }],
+  ])('rate-limits an %s address the same way, so a 429 reveals nothing', async (_name, user) => {
+    const { service, usersService } = makeService();
+    usersService.findByEmail.mockResolvedValue(user);
+
+    for (let i = 0; i < 3; i++) await service.resendVerificationEmail('a@example.com');
+
+    await expect(service.resendVerificationEmail('a@example.com')).rejects.toThrow(HttpException);
+  });
+});

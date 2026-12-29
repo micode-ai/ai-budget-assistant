@@ -2,12 +2,12 @@ import type {
   SetupEncryptionDto,
   EnableAccountEncryptionDto,
   GrantKeyDto,
-  RotateAccountKeyDto,
   SetupRecoveryDto,
   EncryptionProfileResponse,
   AccountEncryptionKeyResponse,
   PendingKeyGrantsResponse,
   RecoverEncryptionResponse,
+  CompleteRecoveryDto,
   AccountEncryptionStatusResponse,
   MemberPublicKeyResponse,
 } from '@budget/shared-types';
@@ -61,13 +61,6 @@ export const encryptionApi = {
     );
   },
 
-  rotateAccountKey(accountId: string, dto: RotateAccountKeyDto) {
-    return httpClient.request<{ success: boolean }>(`/encryption/account/${accountId}/rotate-key`, {
-      method: 'POST',
-      body: JSON.stringify(dto),
-    });
-  },
-
   getMemberPublicKeys(accountId: string) {
     return httpClient.request<MemberPublicKeyResponse>(
       `/encryption/members/${accountId}/public-keys`,
@@ -85,6 +78,12 @@ export const encryptionApi = {
     return httpClient.request<RecoverEncryptionResponse>('/encryption/recovery/recover', {
       method: 'POST',
       body: JSON.stringify({ recoveryKey }),
+    });
+  },
+  completeRecovery(dto: CompleteRecoveryDto) {
+    return httpClient.request<{ success: boolean }>('/encryption/recovery/complete', {
+      method: 'POST',
+      body: JSON.stringify(dto),
     });
   },
 };

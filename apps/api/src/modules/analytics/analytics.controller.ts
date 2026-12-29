@@ -11,6 +11,13 @@ import type { DrillDownLevel, SavingsKind } from '@budget/shared-types';
 // period picker of its own on this specific drill-down.
 const ALL_TIME_START = '2000-01-01';
 
+/** `new Date(undefined)` is an Invalid Date, which Prisma answers with a 500. */
+function parseDate(name: string, value: string | undefined): Date {
+  const date = new Date(value ?? NaN);
+  if (Number.isNaN(date.getTime())) throw new BadRequestException(`${name} must be a valid ISO 8601 date`);
+  return date;
+}
+
 @Controller('analytics')
 @UseGuards(JwtAuthGuard, AccountContextGuard)
 export class AnalyticsController {
@@ -24,8 +31,9 @@ export class AnalyticsController {
   ) {
     return this.analyticsService.getSummary(
       req.accountId,
-      new Date(startDate),
-      new Date(endDate),
+      parseDate('startDate', startDate),
+      parseDate('endDate', endDate),
+      req.user.currencyCode || 'USD',
     );
   }
 
@@ -37,8 +45,9 @@ export class AnalyticsController {
   ) {
     return this.analyticsService.getItemBreakdown(
       req.accountId,
-      new Date(startDate),
-      new Date(endDate),
+      parseDate('startDate', startDate),
+      parseDate('endDate', endDate),
+      req.user.currencyCode || 'USD',
     );
   }
 
@@ -50,8 +59,9 @@ export class AnalyticsController {
   ) {
     return this.analyticsService.getTrends(
       req.accountId,
-      new Date(startDate),
-      new Date(endDate),
+      parseDate('startDate', startDate),
+      parseDate('endDate', endDate),
+      req.user.currencyCode || 'USD',
     );
   }
 
@@ -70,8 +80,8 @@ export class AnalyticsController {
     return this.analyticsService.getDrillDown(
       req.accountId,
       body.level,
-      new Date(body.startDate),
-      new Date(body.endDate),
+      parseDate('startDate', body.startDate),
+      parseDate('endDate', body.endDate),
       body.parentId,
       body.currencyCode,
       body.locale,
@@ -87,14 +97,15 @@ export class AnalyticsController {
   ) {
     return this.analyticsService.getTagBreakdown(
       req.accountId,
-      new Date(startDate),
-      new Date(endDate),
+      parseDate('startDate', startDate),
+      parseDate('endDate', endDate),
+      req.user.currencyCode || 'USD',
     );
   }
 
   @Get('by-project')
   async getByProject(@Req() req: AuthenticatedRequest) {
-    return this.analyticsService.getProjectBreakdown(req.accountId);
+    return this.analyticsService.getProjectBreakdown(req.accountId, req.user.currencyCode || 'USD');
   }
 
   /**
@@ -116,8 +127,8 @@ export class AnalyticsController {
       throw new BadRequestException('kind must be "discount" or "deposit"');
     }
     const savingsKind: SavingsKind = kind;
-    const start = new Date(startDate || ALL_TIME_START);
-    const end = new Date(endDate || new Date().toISOString().slice(0, 10));
+    const start = parseDate('startDate', startDate || ALL_TIME_START);
+    const end = parseDate('endDate', endDate || new Date().toISOString().slice(0, 10));
     const baseCurrency = req.user.currencyCode || 'USD';
 
     return savingsKind === 'deposit'

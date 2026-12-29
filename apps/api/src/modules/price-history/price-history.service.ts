@@ -1,5 +1,5 @@
 import { runRedacted } from '../../common/privacy/privacy-context';
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import OpenAI from 'openai';
 import { PrismaService } from '../../database/prisma.service';
 import { CacheService } from '../../common/cache/cache.service';
@@ -342,7 +342,7 @@ export class PriceHistoryService {
   async getProductDetail(accountId: string, canonicalName: string): Promise<PriceHistoryProduct> {
     const allRows = await this.fetchRows(accountId);
     const matched = allRows.filter((r) => r.resolvedName === canonicalName);
-    if (matched.length === 0) throw new Error('Not found');
+    if (matched.length === 0) throw new NotFoundException('Not found');
 
     // Never mix currencies in one product's chart/store list — same rule as
     // `getPriceHistory`, but scoped to this product's own rows rather than
@@ -431,7 +431,7 @@ export class PriceHistoryService {
       where: { id: itemId, expense: { accountId, isDeleted: false }, isDeleted: false },
       select: { id: true },
     });
-    if (!item) throw new Error('Not found');
+    if (!item) throw new NotFoundException('Not found');
     // Clear canonicalName so the point is excluded from all price-history queries
     await (this.prisma as any).expenseItem.update({
       where: { id: itemId },

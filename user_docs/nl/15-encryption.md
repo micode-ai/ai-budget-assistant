@@ -1,6 +1,6 @@
 # End-to-end-versleuteling
 
-> Bescherm je financiële gegevens met end-to-end-versleuteling (E2EE). Alle gevoelige informatie wordt op je apparaat versleuteld voordat deze naar de server wordt gestuurd — niemand behalve jij (en de leden van je gedeelde accounts) kan deze lezen.
+> Bescherm je financiële gegevens met end-to-end-versleuteling (E2EE). De hieronder genoemde velden worden op je apparaat versleuteld voordat ze naar de server gaan — niemand behalve jij (en de leden van je gedeelde rekening) kan ze lezen.
 
 ## Overzicht
 
@@ -34,7 +34,7 @@ Om te ontgrendelen:
 3. Voer je versleutelingswachtwoordzin in
 4. Je gegevens worden weer leesbaar
 
-Op de telefoon blijft een nieuwe of hernoemde tag of een nieuw of hernoemd project van een versleuteld account op het apparaat tot de versleuteling is ontgrendeld, en wordt daarna verzonden. Het wordt nooit als leesbare tekst geüpload.
+Zolang de versleuteling vergrendeld is, stuurt een versleutelde rekening niets leesbaars. Bij het opslaan van een wijziging vraagt de app om je wachtwoordzin. Kies je **Niet nu**, dan blijft de wijziging alleen op dit apparaat. Sluit in de browser de pagina niet voordat je hebt ontgrendeld.
 
 ## Wat wordt versleuteld
 
@@ -46,7 +46,7 @@ Versleuteling werkt in twee niveaus:
 |---|---|
 | Uitgavenbeschrijvingen en notities | Ja |
 | Locatienamen | Ja |
-| Bongegevens | Ja |
+| Bonregels en bonfoto's | Nee |
 | Categorienamen | Ja |
 | Tagnamen | Ja |
 | Projectnamen en -beschrijvingen | Ja |
@@ -58,6 +58,8 @@ Versleuteling werkt in twee niveaus:
 Voor verplichte namen (categorieën, tags, projecten, budgetten) ontvangt de server in plaats daarvan een code. Wat de server zelf opstelt, zoals rapporten of antwoorden van bots, toont die code in plaats van de naam.
 
 ### Niveau 2 — Volledige versleuteling (opt-in)
+
+Niveau 2 kan nog niet in de app worden ingeschakeld.
 
 Alles uit Niveau 1, plus:
 
@@ -74,10 +76,12 @@ Alles uit Niveau 1, plus:
 Als je je wachtwoordzin vergeet maar je Herstelsleutel hebt:
 
 1. Open **Instellingen** > **Beveiliging**
-2. Tik op **Herstellen**
+2. Tik op **Wachtwoordzin vergeten?**
 3. Voer je Herstelsleutel in
 4. Stel een nieuwe wachtwoordzin in
 5. Er wordt een nieuwe Herstelsleutel gegenereerd — bewaar deze opnieuw
+
+Een herstelsleutel uit een app-versie vóór 1.64 werkt niet. Ontgrendel de versleuteling, open **Instellingen** > **Beveiliging** en tik op **Nieuwe herstelsleutel maken**.
 
 ## Versleuteling opnieuw instellen
 
@@ -95,8 +99,8 @@ Wanneer versleuteling is ingeschakeld voor een gedeeld account:
 
 - De **accounteigenaar** moet versleutelingssleutels aan elk lid verlenen
 - Nieuwe leden kunnen metadata zien (bedragen, datums, categorieën) maar **kunnen versleutelde tekstvelden niet lezen** totdat de eigenaar toegang verleent
-- Het verlenen van sleutels gebeurt wanneer de eigenaar de app opent en openstaande leden goedkeurt
-- Wanneer een lid uit een gedeeld account wordt **verwijderd**, worden de sleutels om veiligheidsredenen geroteerd — het verwijderde lid kan nieuwe gegevens niet meer ontsleutelen
+- Elk lid stelt eerst de versleuteling in de eigen app in. Daarna wordt de sleutel automatisch doorgegeven zodra de eigenaar de versleuteling ontgrendelt
+- Een **verwijderd** lid verliest de toegang tot de rekening. De sleutel zelf verandert niet
 
 ## Impact op app-functies
 

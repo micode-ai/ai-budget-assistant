@@ -1,6 +1,6 @@
 import { randomUUID } from 'crypto';
 import { z } from 'zod';
-import { PublicExpenseCreateDto, PublicExpenseUpdateDto } from '../public-api/dto/public-expense.dto';
+import { PUBLIC_MERCHANT_MAX, PublicExpenseCreateDto, PublicExpenseUpdateDto } from '../public-api/dto/public-expense.dto';
 import { PublicIncomeCreateDto, PublicIncomeUpdateDto } from '../public-api/dto/public-income.dto';
 import type { AuthorizedContext } from '../public-api/public-api-authorizer.service';
 import { PublicApiError } from '../public-api/public-api-error';
@@ -95,7 +95,7 @@ export const MCP_WRITE_TOOLS: readonly McpToolSpec[] = [
       time: z.string().optional().describe('HH:mm, 24-hour.'),
       category_id: z.string().uuid().optional().describe('An expense category id from list_categories.'),
       description: z.string().max(500).optional().describe('What was bought.'),
-      merchant: z.string().max(200).optional().describe('Shop or payee.'),
+      merchant: z.string().max(PUBLIC_MERCHANT_MAX).optional().describe('Shop or payee.'),
       notes: z.string().max(2000).optional(),
       tag_ids: tagIdsInput.optional(),
       project_id: z.string().uuid().optional().describe('A project id from list_projects.'),
@@ -145,7 +145,7 @@ export const MCP_WRITE_TOOLS: readonly McpToolSpec[] = [
       time: nullable(z.string(), 'HH:mm.'),
       category_id: nullable(z.string().uuid(), 'Expense category id.'),
       description: nullable(z.string().max(500), 'What was bought.'),
-      merchant: nullable(z.string().max(200), 'Shop or payee.'),
+      merchant: nullable(z.string().max(PUBLIC_MERCHANT_MAX), 'Shop or payee.'),
       notes: nullable(z.string().max(2000), 'Notes.'),
       tag_ids: tagIdsInput.optional(),
       project_id: nullable(z.string().uuid(), 'Project id.'),

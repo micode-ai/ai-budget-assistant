@@ -5,6 +5,7 @@ import { PrismaService } from '../../database/prisma.service';
 import { MailService } from '../mail/mail.service';
 import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
 import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
+import { convertAmount, getRatesSafe } from '../../common/utils/fx';
 import { digestPeriodsEndingYesterday } from './monthly-digest-period.util';
 import { DEFAULT_PAGINATE_BATCH_SIZE, paginateById } from '../../common/utils/paginate';
 
@@ -19,63 +20,36 @@ export class ReportSchedulerService {
   ) {}
 
   /**
-   * Convert an amount from one currency to a target currency using rates.
-   * If currencies match, returns original amount. If no rate found, returns original (best effort).
+   * Sum grouped amounts (by currency) converting each to the target currency; a currency without a rate is left out.
    */
-  private convertAmount(
-    amount: number,
-    fromCurrency: string,
-    targetCurrency: string,
-    rates: Record<string, number>,
-  ): number {
-    if (fromCurrency === targetCurrency || amount === 0) return amount;
-    // rates are based on targetCurrency as base, so rate = how many units of fromCurrency per 1 targetCurrency
-    // To convert fromCurrency → targetCurrency: amount / rates[fromCurrency]
-    const rate = rates[fromCurrency];
-    if (!rate || rate === 0) {
-      this.logger.warn(`No exchange rate for ${fromCurrency} → ${targetCurrency}, using raw amount`);
-      return amount;
-    }
-    return amount / rate;
-  }
-
-  /**
-   * Sum grouped amounts (by currency) converting each to the target currency.
-   */
-  private async sumWithConversion(
+  private sumWithConversion(
     groups: Array<{ currencyCode: string; _sum: { amount: any } }>,
     targetCurrency: string,
-    rates: Record<string, number>,
-  ): Promise<number> {
+    rates: Record<string, number> | null,
+  ): number {
     let total = 0;
     for (const group of groups) {
       const raw = Number(group._sum.amount || 0);
-      total += this.convertAmount(raw, group.currencyCode, targetCurrency, rates);
+      total += convertAmount(raw, group.currencyCode, targetCurrency, rates) ?? 0;
     }
     return total;
   }
 
-
-  /** Rates for the account currency; an FX outage degrades to raw amounts, with a warning. */
-  private async loadRates(currencyCode: string): Promise<Record<string, number>> {
-    try {
-      const rateData = await this.exchangeRateService.getRates(currencyCode);
-      return rateData.rates;
-    } catch (error) {
-      this.logger.warn(
-        `Could not fetch exchange rates for ${currencyCode}, sums may be inaccurate: ${error instanceof Error ? error.message : error}`,
-      );
-      return {};
-    }
+  private async loadRates(currencyCode: string): Promise<Record<string, number> | null> {
+    const rates = await getRatesSafe(this.exchangeRateService, currencyCode);
+    if (!rates) this.logger.warn(`No exchange rates for ${currencyCode}: other currencies are left out of the report`);
+    return rates;
   }
 
-  private async sumFor(model: 'expense' | 'income', accountId: string, currencyCode: string, rates: Record<string, number>, from: Date, to: Date): Promise<number> {
+  private async sumFor(model: 'expense' | 'income', accountId: string, currencyCode: string, rates: Record<string, number> | null, from: Date, to: Date): Promise<number> {
     const args = {
       by: ['currencyCode' as const],
       where: { accountId, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: from, lte: to } },
       _sum: { amount: true as const },
     };
-    const groups = model === 'expense' ? await this.prisma.expense.groupBy(args) : await this.prisma.income.groupBy(args);
+    const groups = model === 'expense'
+      ? await this.prisma.expense.groupBy({ ...args, where: { ...args.where, isPlanned: false } })
+      : await this.prisma.income.groupBy(args);
     return this.sumWithConversion(groups, currencyCode, rates);
   }
 
@@ -108,13 +82,14 @@ export class ReportSchedulerService {
     // Top categories — group by category AND currency, then convert and re-aggregate
     const categoryBreakdownRaw = await this.prisma.expense.groupBy({
       by: ['categoryId', 'currencyCode'],
-      where: { accountId: account.id, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: period.start, lte: period.end } },
+      where: { accountId: account.id, isDeleted: false, isPlanned: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: period.start, lte: period.end } },
       _sum: { amount: true },
     });
     const categoryTotals = new Map<string, number>();
     for (const row of categoryBreakdownRaw) {
       const catId = row.categoryId || '';
-      const converted = this.convertAmount(Number(row._sum.amount || 0), row.currencyCode, cur, rates);
+      const converted = convertAmount(Number(row._sum.amount || 0), row.currencyCode, cur, rates);
+      if (converted === null) continue;
       categoryTotals.set(catId, (categoryTotals.get(catId) || 0) + converted);
     }
     const sortedCategories = [...categoryTotals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);

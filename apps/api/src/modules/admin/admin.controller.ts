@@ -122,8 +122,12 @@ export class AdminController {
     @Body() body: { isActive?: boolean; language?: string },
     @Req() req: AdminRequest,
   ) {
-    const result = await this.adminService.updateUser(id, body);
-    await this.adminService.logAction(req.user.id, 'user.update', 'user', id, body, this.getIp(req));
+    const data = {
+      ...(body.isActive !== undefined && { isActive: body.isActive }),
+      ...(body.language !== undefined && { language: body.language }),
+    };
+    const result = await this.adminService.updateUser(id, data);
+    await this.adminService.logAction(req.user.id, 'user.update', 'user', id, data, this.getIp(req));
     return result;
   }
 
@@ -316,8 +320,9 @@ export class AdminController {
   }
 
   @Patch('config')
-  async setConfig(@Body() body: { key: string; value: string }) {
+  async setConfig(@Body() body: { key: string; value: string }, @Req() req: AdminRequest) {
     await this.adminService.setConfig(body.key, body.value);
+    await this.adminService.logAction(req.user.id, 'config.update', 'config', body.key, { value: body.value }, this.getIp(req));
     return { ok: true };
   }
 

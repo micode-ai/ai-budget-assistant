@@ -5,6 +5,7 @@ import { CacheService } from '../../common/cache/cache.service';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
 import { CreateExpenseItemDto, UpdateExpenseItemDto } from './dto';
 import { invalidateExpenseChatCache } from './expense-cache.util';
+import { resolveExpenseCategoryId } from './expense-category-resolver.util';
 import { rebuildCategorySplits } from './expense-category-splits.util';
 import { resolveExpenseRow } from './expense-row.util';
 import { touchExpenses } from './expense-touch.util';
@@ -91,11 +92,14 @@ export class ExpenseItemsService {
   async createItem(accountId: string, expenseId: string, dto: CreateExpenseItemDto) {
     const row = await resolveExpenseRow(this.prisma, accountId, expenseId);
     const expensePk = row.id;
+    const categoryId = await resolveExpenseCategoryId(this.prisma, dto.categoryId, accountId);
     const { created, changed } = await this.prisma.$transaction(async (tx: PrismaClient) => {
       const created = await tx.expenseItem.create({
         data: {
           expenseId: expensePk,
           description: dto.description,
+          canonicalName: dto.canonicalName ?? null,
+          categoryId,
           quantity: dto.quantity ?? 1,
           unitPrice: dto.unitPrice ?? 0,
           totalPrice: dto.totalPrice,

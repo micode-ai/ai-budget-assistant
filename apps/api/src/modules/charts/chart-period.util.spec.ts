@@ -16,6 +16,16 @@ describe('resolveWindow', () => {
     expect(w.bucket).toBe('day');
   });
 
+  it('last_week on a Monday morning is the finished Monday to Sunday', () => {
+    const w = resolveWindow(
+      { type: 'spending_period', period: 'last_week' },
+      new Date('2026-12-07T07:10:00Z'),
+      'Europe/Warsaw',
+      null,
+    );
+    expect(w).toMatchObject({ from: '2026-11-30', to: '2026-12-06', prevFrom: '2026-11-23', prevTo: '2026-11-29' });
+  });
+
   it('this_week just after local midnight moves to the next week', () => {
     const w = resolveWindow(
       { type: 'spending_period', period: 'this_week' },

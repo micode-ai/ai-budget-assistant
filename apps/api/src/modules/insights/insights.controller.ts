@@ -155,7 +155,7 @@ export class InsightsController {
     @Req() req: AuthenticatedRequest,
     @Query('language') language?: string,
   ) {
-    return this.aiInsightsService.getAIInsights(req.accountId, language, req.user.id);
+    return this.aiInsightsService.getAIInsights(req.accountId, language, req.user.id, req.user.currencyCode || 'USD');
   }
 
   @Post('story')

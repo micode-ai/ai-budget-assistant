@@ -3270,6 +3270,14 @@ export default {
     resetConfirm: 'Dit verwijdert je versleutelingsprofiel. Je moet versleuteling opnieuw instellen. Eerder versleutelde gegevens die niet zijn gesynchroniseerd gaan verloren. Doorgaan?',
     resetButton: 'Versleuteling opnieuw instellen',
     resetSuccess: 'Versleuteling is opnieuw ingesteld. Je kunt het opnieuw instellen.',
+    unlockToSaveTitle: 'Ontgrendel de versleuteling om op te slaan',
+    unlockToSaveDesc: 'Deze rekening is versleuteld. Voer je wachtwoordzin in om de wijziging te beveiligen en te versturen. Tot dan blijft die alleen op dit apparaat en gaat er niets naar de server.',
+    unlockToSaveDescWeb: 'Deze rekening is versleuteld. Voer je wachtwoordzin in om de wijziging te beveiligen en te versturen. Sluit je deze pagina voordat je ontgrendelt, dan gaat de wijziging verloren.',
+    notNow: 'Niet nu',
+    forgotPassphrase: 'Wachtwoordzin vergeten?',
+    newRecoveryKey: 'Nieuwe herstelsleutel maken',
+    recoveryKeyInvalid: 'Deze herstelsleutel klopt niet',
+    recoveryKeyOutdated: 'Deze herstelsleutel komt uit een oudere versie van de app en kan de toegang niet herstellen. Maak een nieuwe zolang de versleuteling ontgrendeld is.',
   },
   backupReminder: {
     never: 'Nog geen back-up',
@@ -3939,7 +3947,7 @@ export default {
     rollForwardTitle: "Volgende datum",
     rollForward_insurance: "Verzekering betaald. De volgende verlenging van {{vehicle}} op {{date}} zetten?",
     rollForward_service: "Onderhoud betaald. De volgende onderhoudsbeurt van {{vehicle}} op {{date}} zetten?",
-    rollForwardSkip: "Niet nu",
+    rollForwardSkip: 'Niet nu',
     rollForwardConfirm: "Datum instellen",
   },
   pets: {
@@ -5564,7 +5572,7 @@ export default {
   forYou: {
     title: "Voor jou",
     tryIt: "Probeer het",
-    notNow: "Niet nu",
+    notNow: 'Niet nu',
     widgetLabel: "Voor jou: functiesuggesties",
     rules: {
       "price-check": { body: "Je scant bonnetjes — vergelijk elke regel met wat je eerder betaalde." },

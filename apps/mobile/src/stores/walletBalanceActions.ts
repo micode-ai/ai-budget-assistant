@@ -75,14 +75,14 @@ export function setInitialBalanceAction(
   // Encrypt sensitive fields and sync to server
   maybeEncrypt('walletBalance', {
     initialAmount: amount,
-  }, accountId).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
+  }, accountId, { patient: true }).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
     return api.setWalletBalance({
       localId: balanceToSave.localId,
       currencyCode,
       initialAmount: encPayload.initialAmount,
       encryptedPayload,
       encryptionKeyVersion,
-    } as any);
+    } as any, accountId);
   }).catch((e) =>
     console.error('Failed to sync wallet balance to server:', e),
   );
@@ -114,7 +114,7 @@ export function updateInitialBalanceAction(
       console.error('Failed to update wallet balance in SQLite:', e),
     );
     const update = { localId: balance.localId, currencyCode: balance.currencyCode, initialAmount: amount };
-    sendUpdate('walletBalance', update, balance, balance.accountId, (body) => api.setWalletBalance(body)).catch((e) =>
+    sendUpdate('walletBalance', update, balance, balance.accountId, (body) => api.setWalletBalance(body, balance.accountId), { patient: true }).catch((e) =>
       console.error('Failed to sync wallet balance update to server:', e),
     );
   }

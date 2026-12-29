@@ -2970,10 +2970,10 @@ Precedent : Succes et Gamification | Retour a la table des matieres
   {
     id: '15-encryption',
     title: `Chiffrement de bout en bout`,
-    description: `Protegez vos donnees financieres avec le chiffrement de bout en bout (E2EE). Toutes les informations sensibles sont chiffrees sur votre appareil avant d'etre envoyees au serveur — personne a part vous (et les membres de vos comptes partages) ne peut les lire.`,
+    description: `Protegez vos donnees financieres avec le chiffrement de bout en bout (E2EE). Les champs indiqués ci-dessous sont chiffrés sur votre appareil avant d'être envoyés au serveur — personne à part vous (et les membres de votre compte partagé) ne peut les lire.`,
     body: `# Chiffrement de bout en bout
 
-> Protegez vos donnees financieres avec le chiffrement de bout en bout (E2EE). Toutes les informations sensibles sont chiffrees sur votre appareil avant d'etre envoyees au serveur — personne a part vous (et les membres de vos comptes partages) ne peut les lire.
+> Protegez vos donnees financieres avec le chiffrement de bout en bout (E2EE). Les champs indiqués ci-dessous sont chiffrés sur votre appareil avant d'être envoyés au serveur — personne à part vous (et les membres de votre compte partagé) ne peut les lire.
 
 ## Apercu
 
@@ -3007,7 +3007,7 @@ Pour deverrouiller :
 3. Entrez votre phrase de passe de chiffrement
 4. Vos donnees redeviennent lisibles
 
-Sur le téléphone, une étiquette ou un projet créé ou renommé dans un compte chiffré reste sur l'appareil jusqu'au déverrouillage du chiffrement, puis est envoyé. Il n'est jamais téléversé en clair.
+Tant que le chiffrement est verrouillé, un compte chiffré n'envoie rien de lisible. Lorsque vous enregistrez une modification, l'application demande votre phrase secrète. Si vous choisissez **Pas maintenant**, la modification reste uniquement sur cet appareil. Sur le web, ne fermez pas la page avant d'avoir déverrouillé.
 
 ## Ce qui est chiffre
 
@@ -3019,7 +3019,7 @@ Le chiffrement fonctionne en deux niveaux :
 |---|---|
 | Descriptions et notes des depenses | Oui |
 | Noms de lieux | Oui |
-| Donnees de recus | Oui |
+| Articles et photos des reçus | Non |
 | Noms de categories | Oui |
 | Noms d'etiquettes | Oui |
 | Noms et descriptions de projets | Oui |
@@ -3031,6 +3031,8 @@ Le chiffrement fonctionne en deux niveaux :
 Pour les noms obligatoires (catégories, étiquettes, projets, budgets), le serveur reçoit un code à la place. Tout ce que le serveur rédige lui-même, comme les rapports ou les réponses des bots, affiche ce code au lieu du nom.
 
 ### Niveau 2 — Chiffrement complet (optionnel)
+
+Le niveau 2 ne peut pas encore être activé dans l'application.
 
 Tout ce qui est dans le Niveau 1, plus :
 
@@ -3047,10 +3049,12 @@ Tout ce qui est dans le Niveau 1, plus :
 Si vous oubliez votre phrase de passe mais que vous avez votre Cle de recuperation :
 
 1. Ouvrez **Parametres** > **Securite**
-2. Appuyez sur **Recuperer**
+2. Appuyez sur **Phrase secrète oubliée ?**
 3. Entrez votre Cle de recuperation
 4. Definissez une nouvelle phrase de passe
 5. Une nouvelle Cle de recuperation est generee — sauvegardez-la a nouveau
+
+Une clé de récupération créée par une version antérieure à la 1.64 ne fonctionne pas. Déverrouillez le chiffrement, ouvrez **Paramètres** > **Sécurité** et appuyez sur **Créer une nouvelle clé de récupération**.
 
 ## Reinitialiser le chiffrement
 
@@ -3068,8 +3072,8 @@ Lorsque le chiffrement est active pour un compte partage :
 
 - Le **proprietaire du compte** doit accorder les cles de chiffrement a chaque membre
 - Les nouveaux membres peuvent voir les metadonnees (montants, dates, categories) mais **ne peuvent pas lire les champs textuels chiffres** tant que le proprietaire n'a pas accorde l'acces
-- L'attribution des cles se fait lorsque le proprietaire ouvre l'application et approuve les membres en attente
-- Lorsqu'un membre est **retire** d'un compte partage, les cles sont renouvelees pour des raisons de securite — le membre retire ne peut plus dechiffrer les nouvelles donnees
+- Chaque membre configure d'abord le chiffrement dans sa propre application. La clé est ensuite transmise automatiquement quand le propriétaire déverrouille le chiffrement
+- Un membre **retiré** perd l'accès au compte. La clé elle-même ne change pas
 
 ## Impact sur les fonctionnalites de l'application
 

@@ -26,18 +26,22 @@ export class MappingService {
     accountId: string,
     dto: CreateCsvImportMappingDto,
   ): Promise<CsvImportMapping> {
-    return this.prisma.csvImportMapping.create({
-      data: {
-        accountId,
-        name: dto.name,
-        headerFingerprint: dto.headerFingerprint,
-        bankId: dto.bankId ?? 'universal',
-        mapping: dto.mapping as unknown as object,
-        delimiter: dto.delimiter ?? ';',
-        encoding: dto.encoding ?? 'utf-8',
-        amountFormat: dto.amountFormat ?? 'polish',
-        dateFormat: dto.dateFormat ?? 'auto',
+    const data = {
+      name: dto.name,
+      bankId: dto.bankId ?? 'universal',
+      mapping: dto.mapping as unknown as object,
+      delimiter: dto.delimiter ?? ';',
+      encoding: dto.encoding ?? 'utf-8',
+      amountFormat: dto.amountFormat ?? 'polish',
+      dateFormat: dto.dateFormat ?? 'auto',
+    };
+    // One mapping per account and header row: saving again replaces it.
+    return this.prisma.csvImportMapping.upsert({
+      where: {
+        accountId_headerFingerprint: { accountId, headerFingerprint: dto.headerFingerprint },
       },
+      create: { accountId, headerFingerprint: dto.headerFingerprint, ...data },
+      update: data,
     }) as unknown as Promise<CsvImportMapping>;
   }
 

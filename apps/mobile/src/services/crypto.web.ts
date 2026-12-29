@@ -318,15 +318,26 @@ export async function unwrapKey(wrapped: string, wrappingKey: Uint8Array): Promi
 
 // --- Generate recovery key as human-readable string ---
 
-export function generateRecoveryKey(): { key: Uint8Array; display: string } {
-  const key = getRandomBytes(ENCRYPTION_CONFIG.recoveryKeyLengthBytes);
-  const hex = Array.from(key)
+/** The wrapping key for a recovery key as the user types it: case, spaces and dashes do not matter. */
+export async function recoveryKeyFromDisplay(display: string): Promise<Uint8Array> {
+  return sha256(fromUtf8(recoveryDigits(display)));
+}
+
+/** What the server checks instead of the recovery key, which would open the master key it stores. */
+export async function recoveryVerifier(display: string): Promise<string> {
+  return toBase64(await sha256(fromUtf8(`verify:${recoveryDigits(display)}`)));
+}
+
+const recoveryDigits = (display: string) => display.replace(/[^0-9a-fA-F]/g, '').toUpperCase();
+
+/** 128 random bits, all of them in `display`: the wrapping key is derived from what the user sees. */
+export async function generateRecoveryKey(): Promise<{ key: Uint8Array; display: string }> {
+  const hex = Array.from(getRandomBytes(16))
     .map((b) => b.toString(16).padStart(2, '0'))
     .join('');
   const display = hex
     .toUpperCase()
     .match(/.{1,4}/g)!
-    .slice(0, 8)
     .join('-');
-  return { key, display };
+  return { key: await recoveryKeyFromDisplay(display), display };
 }

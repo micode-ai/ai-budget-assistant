@@ -1,5 +1,6 @@
 import { visibleExpenseWhere } from '../../common/privacy/privacy-context';
 import {
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -10,6 +11,10 @@ import { touchExpenses } from '../expenses/expense-touch.util';
 import { touchIncomes } from '../incomes/income-touch.util';
 import { EXPENSE_NO_BLOB } from '../../common/utils/expense-select';
 import { changedFields, cipherColumns } from '../../common/utils/encrypted-payload';
+import { withoutEmbedding } from '../../common/utils/strip-embedding';
+import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
+import { createFxConverter } from '../../common/utils/fx';
+import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
 
 /** Mirrors `ENCRYPTION_FIELDS.project` in shared-utils (no runtime import from the API). */
 const PROJECT_ENCRYPTED = ['name', 'description', 'budget'] as const;
@@ -19,6 +24,7 @@ export class ProjectsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly embeddingService: EmbeddingService,
+    private readonly exchangeRateService?: ExchangeRateService,
   ) {}
 
   async findAll(accountId: string, includeArchived?: boolean) {
@@ -31,7 +37,7 @@ export class ProjectsService {
       whereClause.isArchived = false;
     }
 
-    return this.prisma.project.findMany({
+    const projects = await this.prisma.project.findMany({
       where: whereClause,
       include: {
         _count: {
@@ -44,6 +50,17 @@ export class ProjectsService {
       orderBy: {
         createdAt: 'desc',
       },
+    });
+    return projects.map(withoutEmbedding);
+  }
+
+  /** `@@unique([accountId, name])` covers soft-deleted projects too, hence `conflictIsDeleted` (as for categories). */
+  private async nameConflict(accountId: string, name: string | undefined) {
+    const holder = await this.prisma.project.findFirst({ where: { accountId, name } });
+    return new ConflictException({
+      statusCode: 409,
+      message: 'A project with this name already exists',
+      details: { name, conflictIsDeleted: holder?.isDeleted ?? false },
     });
   }
 
@@ -124,17 +141,11 @@ export class ProjectsService {
     };
 
     // A resend of the same `localId` lands in the update branch, over a row that may hold ciphertext.
-    const existing = await this.prisma.project.findUnique({
-      where: { accountId_clientId: { accountId, clientId: dto.localId } },
-    });
+    const byLocalId = { accountId_clientId: { accountId, clientId: dto.localId } };
+    const existing = await this.prisma.project.findUnique({ where: byLocalId });
 
     const project = await this.prisma.project.upsert({
-      where: {
-        accountId_clientId: {
-          accountId,
-          clientId: dto.localId,
-        },
-      },
+      where: byLocalId,
       create: {
         ...data,
         clientId: dto.localId,
@@ -145,6 +156,12 @@ export class ProjectsService {
         ...data,
         ...cipherColumns(existing ?? {}, dto, changedFields(existing ?? {}, dto, PROJECT_ENCRYPTED)),
       },
+    }).catch(async (e) => {
+      if (e?.code !== 'P2002') throw e;
+      // Two concurrent creates of one `localId`: the other one won, and its row is the answer.
+      const raced = existing ? null : await this.prisma.project.findUnique({ where: byLocalId });
+      if (raced) return raced;
+      throw await this.nameConflict(accountId, dto.name);
     });
     void this.embeddingService.embedAndStore('project', project.id, project.name);
     return project;
@@ -183,6 +200,9 @@ export class ProjectsService {
     const updated = await this.prisma.project.update({
       where: { id: project.id },
       data,
+    }).catch(async (e) => {
+      if (e?.code !== 'P2002') throw e;
+      throw await this.nameConflict(accountId, dto.name);
     });
     if (dto.name && dto.name !== project.name) {
       void this.embeddingService.embedAndStore('project', updated.id, updated.name);
@@ -354,7 +374,11 @@ export class ProjectsService {
     return removed;
   }
 
-  async getAnalytics(accountId: string, projectId: string) {
+  /**
+   * Totals are in the project's own currency, the one its budget is set in, or in the caller's
+   * display currency when the project has none.
+   */
+  async getAnalytics(accountId: string, projectId: string, displayCurrency = 'USD') {
     // `projectId` may be the mobile's local clientId.
     const project = await this.prisma.project.findFirst({
       where: {
@@ -366,6 +390,7 @@ export class ProjectsService {
         projectExpenses: {
           where: {
             isDeleted: false,
+            expense: { isDeleted: false, isPlanned: false, ...EXCLUDE_SPLIT_RECEIVABLE },
           },
           include: {
             expense: {
@@ -379,6 +404,7 @@ export class ProjectsService {
         projectIncomes: {
           where: {
             isDeleted: false,
+            income: { isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE },
           },
           include: {
             income: true,
@@ -391,19 +417,22 @@ export class ProjectsService {
       throw new NotFoundException('Project not found');
     }
 
-    // Calculate totals
-    type ProjectExpenseItem = typeof project.projectExpenses[number];
-    type ProjectIncomeItem = typeof project.projectIncomes[number];
+    const currencyCode = project.currencyCode || displayCurrency;
+    const fx = await createFxConverter(this.exchangeRateService, currencyCode, [
+      ...project.projectExpenses.map((pe) => pe.expense.currencyCode),
+      ...project.projectIncomes.map((pi) => pi.income.currencyCode),
+    ]);
+    const expenses = project.projectExpenses.flatMap(({ expense }) => {
+      const amount = fx.toBase(expense.amount, expense.currencyCode);
+      return amount === null ? [] : [{ ...expense, amount }];
+    });
+    const incomes = project.projectIncomes.flatMap(({ income }) => {
+      const amount = fx.toBase(income.amount, income.currencyCode);
+      return amount === null ? [] : [{ date: income.date, amount }];
+    });
 
-    const totalExpenses = project.projectExpenses.reduce(
-      (sum: number, pe: ProjectExpenseItem) => sum + Number(pe.expense.amount),
-      0,
-    );
-
-    const totalIncome = project.projectIncomes.reduce(
-      (sum: number, pi: ProjectIncomeItem) => sum + Number(pi.income.amount),
-      0,
-    );
+    const totalExpenses = expenses.reduce((sum, e) => sum + e.amount, 0);
+    const totalIncome = incomes.reduce((sum, i) => sum + i.amount, 0);
 
     const netAmount = totalIncome - totalExpenses;
     const expenseCount = project.projectExpenses.length;
@@ -421,9 +450,9 @@ export class ProjectsService {
       { categoryName: string; amount: number; count: number }
     > = {};
 
-    project.projectExpenses.forEach((pe: ProjectExpenseItem) => {
-      const categoryId = pe.expense.categoryId || 'uncategorized';
-      const categoryName = pe.expense.category?.name || 'Uncategorized';
+    expenses.forEach((expense) => {
+      const categoryId = expense.categoryId || 'uncategorized';
+      const categoryName = expense.category?.name || 'Uncategorized';
 
       if (!expensesByCategory[categoryId]) {
         expensesByCategory[categoryId] = {
@@ -433,7 +462,7 @@ export class ProjectsService {
         };
       }
 
-      expensesByCategory[categoryId].amount += Number(pe.expense.amount);
+      expensesByCategory[categoryId].amount += expense.amount;
       expensesByCategory[categoryId].count += 1;
     });
 
@@ -443,20 +472,20 @@ export class ProjectsService {
       { date: string; expenses: number; income: number }
     > = {};
 
-    project.projectExpenses.forEach((pe: ProjectExpenseItem) => {
-      const dateKey = pe.expense.date.toISOString().split('T')[0];
+    expenses.forEach((expense) => {
+      const dateKey = expense.date.toISOString().split('T')[0];
       if (!timelineMap[dateKey]) {
         timelineMap[dateKey] = { date: dateKey, expenses: 0, income: 0 };
       }
-      timelineMap[dateKey].expenses += Number(pe.expense.amount);
+      timelineMap[dateKey].expenses += expense.amount;
     });
 
-    project.projectIncomes.forEach((pi: ProjectIncomeItem) => {
-      const dateKey = pi.income.date.toISOString().split('T')[0];
+    incomes.forEach((income) => {
+      const dateKey = income.date.toISOString().split('T')[0];
       if (!timelineMap[dateKey]) {
         timelineMap[dateKey] = { date: dateKey, expenses: 0, income: 0 };
       }
-      timelineMap[dateKey].income += Number(pi.income.amount);
+      timelineMap[dateKey].income += income.amount;
     });
 
     const timeline = Object.values(timelineMap).sort((a, b) =>
@@ -464,6 +493,8 @@ export class ProjectsService {
     );
 
     return {
+      currencyCode,
+      fxApproximate: fx.approximate,
       totalExpenses,
       totalIncome,
       netAmount,

@@ -2972,10 +2972,10 @@ Anterior: Logros y Gamificacion | Volver al indice
   {
     id: '15-encryption',
     title: `Cifrado de extremo a extremo`,
-    description: `Protege tus datos financieros con cifrado de extremo a extremo (E2EE). Toda la informacion sensible se cifra en tu dispositivo antes de enviarse al servidor — nadie excepto tu (y los miembros de tu cuenta compartida) puede leerla.`,
+    description: `Protege tus datos financieros con cifrado de extremo a extremo (E2EE). Los campos indicados abajo se cifran en tu dispositivo antes de enviarse al servidor — nadie excepto tú (y los miembros de tu cuenta compartida) puede leerlos.`,
     body: `# Cifrado de extremo a extremo
 
-> Protege tus datos financieros con cifrado de extremo a extremo (E2EE). Toda la informacion sensible se cifra en tu dispositivo antes de enviarse al servidor — nadie excepto tu (y los miembros de tu cuenta compartida) puede leerla.
+> Protege tus datos financieros con cifrado de extremo a extremo (E2EE). Los campos indicados abajo se cifran en tu dispositivo antes de enviarse al servidor — nadie excepto tú (y los miembros de tu cuenta compartida) puede leerlos.
 
 ## Vista general
 
@@ -3009,7 +3009,7 @@ Para desbloquear:
 3. Introduce tu frase de cifrado
 4. Tus datos vuelven a ser legibles
 
-En el teléfono, una etiqueta o un proyecto nuevo o renombrado de una cuenta cifrada se queda en el dispositivo hasta que se desbloquea el cifrado, y se envía después. Nunca se sube como texto legible.
+Mientras el cifrado está bloqueado, una cuenta cifrada no envía nada legible. Al guardar un cambio, la app pide tu frase de contraseña. Si eliges **Ahora no**, el cambio se queda solo en este dispositivo. En la web, no cierres la página antes de desbloquear.
 
 ## Que se cifra
 
@@ -3021,7 +3021,7 @@ El cifrado funciona en dos niveles:
 |---|---|
 | Descripciones y notas de gastos | Si |
 | Nombres de ubicaciones | Si |
-| Datos de recibos | Si |
+| Artículos y fotos de recibos | No |
 | Nombres de categorias | Si |
 | Nombres de etiquetas | Si |
 | Nombres y descripciones de proyectos | Si |
@@ -3033,6 +3033,8 @@ El cifrado funciona en dos niveles:
 En los nombres obligatorios (categorías, etiquetas, proyectos, presupuestos) el servidor recibe un código en su lugar. Lo que el propio servidor genera, como informes o respuestas de los bots, muestra ese código en vez del nombre.
 
 ### Nivel 2 — Cifrado completo (opcional)
+
+El nivel 2 todavía no se puede activar en la app.
 
 Todo lo del Nivel 1, mas:
 
@@ -3049,10 +3051,12 @@ Todo lo del Nivel 1, mas:
 Si olvidas tu frase de cifrado pero tienes tu Clave de recuperacion:
 
 1. Abre **Ajustes** > **Seguridad**
-2. Toca **Recuperar**
+2. Toca **¿Olvidaste la frase de contraseña?**
 3. Introduce tu Clave de recuperacion
 4. Establece una nueva frase de cifrado
 5. Se genera una nueva Clave de recuperacion — guardala de nuevo
+
+Una clave de recuperación creada con una versión anterior a la 1.64 no funciona. Desbloquea el cifrado, abre **Ajustes** > **Seguridad** y toca **Crear una nueva clave de recuperación**.
 
 ## Restablecer el cifrado
 
@@ -3070,8 +3074,8 @@ Cuando el cifrado esta activado para una cuenta compartida:
 
 - El **propietario de la cuenta** debe otorgar claves de cifrado a cada miembro
 - Los nuevos miembros pueden ver metadatos (importes, fechas, categorias) pero **no pueden leer los campos de texto cifrados** hasta que el propietario les conceda acceso
-- La concesion de claves ocurre cuando el propietario abre la aplicacion y aprueba a los miembros pendientes
-- Cuando un miembro es **eliminado** de una cuenta compartida, las claves se rotan por seguridad — el miembro eliminado ya no puede descifrar datos nuevos
+- Cada miembro configura primero el cifrado en su propia app. Después, la clave se entrega automáticamente cuando el propietario desbloquea el cifrado
+- Un miembro **eliminado** pierde el acceso a la cuenta. La clave en sí no cambia
 
 ## Impacto en las funciones de la aplicacion
 

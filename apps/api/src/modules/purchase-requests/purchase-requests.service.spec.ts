@@ -11,8 +11,10 @@ const mockPrisma: any = {
     findMany: jest.fn(),
     findFirst: jest.fn(),
     update: jest.fn(),
+    updateMany: jest.fn(),
     count: jest.fn(),
   },
+  category: { findFirst: jest.fn() },
   purchaseRequestVote: {
     upsert: jest.fn(),
     findMany: jest.fn(),
@@ -26,6 +28,7 @@ const mockPrisma: any = {
     update: jest.fn(),
   },
   account: {
+    findUnique: jest.fn(),
     update: jest.fn(),
   },
   $transaction: jest.fn((fn: (tx: any) => any) => fn(mockPrisma)),
@@ -163,6 +166,58 @@ describe('PurchaseRequestsService', () => {
         amount: 100, currency: 'PLN', title: 'Test',
       });
       await expect(service.convert('pr1', 'acc1', 'user1')).rejects.toThrow(BadRequestException);
+    });
+  });
+
+  describe('expiry, category and status checks', () => {
+    const saved = {
+      id: 'pr1', accountId: 'acc1', createdByUserId: 'user1', title: 'T', amount: 1, currency: 'PLN',
+      status: 'PENDING', approvalRule: 'MAJORITY', createdAt: new Date(), updatedAt: new Date(),
+    };
+    const dto = { title: 'T', amount: 1, currency: 'PLN' } as any;
+
+    beforeEach(() => {
+      mockPrisma.account.findUnique.mockResolvedValue({ purchaseApprovalRule: 'MAJORITY' });
+      mockPrisma.accountMember.findMany.mockResolvedValue([]);
+      mockPrisma.purchaseRequest.create.mockResolvedValue(saved);
+      mockPrisma.purchaseRequest.findMany.mockResolvedValue([]);
+      mockPrisma.purchaseRequest.count.mockResolvedValue(0);
+    });
+
+    it('closes lapsed pending requests as EXPIRED before reading, counting or voting', async () => {
+      mockPrisma.purchaseRequest.findFirst.mockResolvedValue({ ...saved, status: 'EXPIRED' });
+      await service.findAll('acc1');
+      await service.getPendingCount('acc1');
+      await expect(service.vote('pr1', 'acc1', 'user1', { vote: 'APPROVE' })).rejects.toThrow('Voting is closed');
+      expect(mockPrisma.purchaseRequest.updateMany).toHaveBeenCalledTimes(3);
+      expect(mockPrisma.purchaseRequest.updateMany).toHaveBeenCalledWith({
+        where: { accountId: 'acc1', status: 'PENDING', expiresAt: { lte: expect.any(Date) } },
+        data: { status: 'EXPIRED' },
+      });
+    });
+
+    it('rejects an unknown status with 400', async () => {
+      await expect(service.findAll('acc1', 'toString')).rejects.toThrow(BadRequestException);
+      expect(mockPrisma.purchaseRequest.findMany).not.toHaveBeenCalled();
+      await expect(service.findAll('acc1', 'PENDING')).resolves.toEqual([]);
+    });
+
+    it('stores the resolved category PK and refuses a category the account cannot see', async () => {
+      mockPrisma.category.findFirst.mockResolvedValueOnce({ id: 'cat-pk' });
+      await service.create('acc1', 'user1', { ...dto, categoryId: 'local-cat' });
+      expect(mockPrisma.purchaseRequest.create.mock.calls[0][0].data.categoryId).toBe('cat-pk');
+      expect(mockPrisma.category.findFirst.mock.calls[0][0].where).toMatchObject({
+        OR: [{ id: 'local-cat' }, { clientId: 'local-cat' }],
+        AND: [{ OR: [{ accountId: 'acc1' }, { accountId: null }] }],
+      });
+
+      mockPrisma.category.findFirst.mockResolvedValueOnce(null);
+      await expect(service.create('acc1', 'user1', { ...dto, categoryId: 'foreign' })).rejects.toThrow(BadRequestException);
+      expect(mockPrisma.purchaseRequest.create).toHaveBeenCalledTimes(1);
+    });
+
+    it('rejects an unreadable expiresAt with 400', async () => {
+      await expect(service.create('acc1', 'user1', { ...dto, expiresAt: 'soon' })).rejects.toThrow(BadRequestException);
     });
   });
 

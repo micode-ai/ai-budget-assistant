@@ -93,7 +93,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <nav class="nav"><details class="langmenu"><summary><span class="lang-full">Nederlands</span><span class="lang-short">NL</span> &#9662;</summary><div class="langlist"><a class="" href="https://ai-budget.pl/help/en/encryption/">English</a><a class="" href="https://ai-budget.pl/help/pl/encryption/">Polski</a><a class="" href="https://ai-budget.pl/help/de/encryption/">Deutsch</a><a class="" href="https://ai-budget.pl/help/es/encryption/">Español</a><a class="" href="https://ai-budget.pl/help/fr/encryption/">Français</a><a class="" href="https://ai-budget.pl/help/ru/encryption/">Русский</a><a class="" href="https://ai-budget.pl/help/ua/encryption/">Українська</a><a class="" href="https://ai-budget.pl/help/be/encryption/">Беларуская</a><a class="active" href="https://ai-budget.pl/help/nl/encryption/">Nederlands</a><a class="" href="https://ai-budget.pl/help/pt/encryption/">Português (Portugal)</a><a class="" href="https://ai-budget.pl/help/br/encryption/">Português (Brasil)</a></div></details><a href="/blog/nl/">Blog</a><a class="btn-login" href="https://app.ai-budget.pl?src=help&amp;loc=nav&amp;lang=nl">Inloggen</a></nav></div></header>
 <main class="wrap"><nav class="crumb"><a href="/nl/">Home</a> / <a href="/help/nl/">Help</a> / <span>End-to-end-versleuteling</span></nav><article><h1>End-to-end-versleuteling</h1>
 <blockquote>
-<p>Bescherm je financiële gegevens met end-to-end-versleuteling (E2EE). Alle gevoelige informatie wordt op je apparaat versleuteld voordat deze naar de server wordt gestuurd — niemand behalve jij (en de leden van je gedeelde accounts) kan deze lezen.</p>
+<p>Bescherm je financiële gegevens met end-to-end-versleuteling (E2EE). De hieronder genoemde velden worden op je apparaat versleuteld voordat ze naar de server gaan — niemand behalve jij (en de leden van je gedeelde rekening) kan ze lezen.</p>
 </blockquote>
 <h2>Overzicht</h2>
 <p>End-to-end-versleuteling zorgt ervoor dat je beschrijvingen, notities, categorienamen en andere tekstgegevens op je apparaat worden versleuteld voordat ze worden gesynchroniseerd. De server slaat alleen versleutelde gegevens op en kan deze niet lezen, zelfs niet als de database wordt gecompromitteerd.</p>
@@ -122,7 +122,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <li>Voer je versleutelingswachtwoordzin in</li>
 <li>Je gegevens worden weer leesbaar</li>
 </ol>
-<p>Op de telefoon blijft een nieuwe of hernoemde tag of een nieuw of hernoemd project van een versleuteld account op het apparaat tot de versleuteling is ontgrendeld, en wordt daarna verzonden. Het wordt nooit als leesbare tekst geüpload.</p>
+<p>Zolang de versleuteling vergrendeld is, stuurt een versleutelde rekening niets leesbaars. Bij het opslaan van een wijziging vraagt de app om je wachtwoordzin. Kies je <strong>Niet nu</strong>, dan blijft de wijziging alleen op dit apparaat. Sluit in de browser de pagina niet voordat je hebt ontgrendeld.</p>
 <h2>Wat wordt versleuteld</h2>
 <p>Versleuteling werkt in twee niveaus:</p>
 <h3>Niveau 1 — Tekstvelden (standaard)</h3>
@@ -143,8 +143,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <td>Ja</td>
 </tr>
 <tr>
-<td>Bongegevens</td>
-<td>Ja</td>
+<td>Bonregels en bonfoto&rsquo;s</td>
+<td>Nee</td>
 </tr>
 <tr>
 <td>Categorienamen</td>
@@ -171,6 +171,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p><strong>Serverfuncties</strong> (analyse, budgetwaarschuwingen, AI-inzichten) blijven werken omdat bedragen en datums toegankelijk blijven.</p>
 <p>Voor verplichte namen (categorieën, tags, projecten, budgetten) ontvangt de server in plaats daarvan een code. Wat de server zelf opstelt, zoals rapporten of antwoorden van bots, toont die code in plaats van de naam.</p>
 <h3>Niveau 2 — Volledige versleuteling (opt-in)</h3>
+<p>Niveau 2 kan nog niet in de app worden ingeschakeld.</p>
 <p>Alles uit Niveau 1, plus:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -201,11 +202,12 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p>Als je je wachtwoordzin vergeet maar je Herstelsleutel hebt:</p>
 <ol>
 <li>Open <strong>Instellingen</strong> &gt; <strong>Beveiliging</strong></li>
-<li>Tik op <strong>Herstellen</strong></li>
+<li>Tik op <strong>Wachtwoordzin vergeten?</strong></li>
 <li>Voer je Herstelsleutel in</li>
 <li>Stel een nieuwe wachtwoordzin in</li>
 <li>Er wordt een nieuwe Herstelsleutel gegenereerd — bewaar deze opnieuw</li>
 </ol>
+<p>Een herstelsleutel uit een app-versie vóór 1.64 werkt niet. Ontgrendel de versleuteling, open <strong>Instellingen</strong> &gt; <strong>Beveiliging</strong> en tik op <strong>Nieuwe herstelsleutel maken</strong>.</p>
 <h2>Versleuteling opnieuw instellen</h2>
 <p>Als je zowel je wachtwoordzin als je Herstelsleutel verliest:</p>
 <ol>
@@ -221,8 +223,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <ul>
 <li>De <strong>accounteigenaar</strong> moet versleutelingssleutels aan elk lid verlenen</li>
 <li>Nieuwe leden kunnen metadata zien (bedragen, datums, categorieën) maar <strong>kunnen versleutelde tekstvelden niet lezen</strong> totdat de eigenaar toegang verleent</li>
-<li>Het verlenen van sleutels gebeurt wanneer de eigenaar de app opent en openstaande leden goedkeurt</li>
-<li>Wanneer een lid uit een gedeeld account wordt <strong>verwijderd</strong>, worden de sleutels om veiligheidsredenen geroteerd — het verwijderde lid kan nieuwe gegevens niet meer ontsleutelen</li>
+<li>Elk lid stelt eerst de versleuteling in de eigen app in. Daarna wordt de sleutel automatisch doorgegeven zodra de eigenaar de versleuteling ontgrendelt</li>
+<li>Een <strong>verwijderd</strong> lid verliest de toegang tot de rekening. De sleutel zelf verandert niet</li>
 </ul>
 <h2>Impact op app-functies</h2>
 <div class="tablewrap"><table>

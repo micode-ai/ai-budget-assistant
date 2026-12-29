@@ -93,7 +93,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <nav class="nav"><details class="langmenu"><summary><span class="lang-full">Português (Brasil)</span><span class="lang-short">BR</span> &#9662;</summary><div class="langlist"><a class="" href="https://ai-budget.pl/help/en/encryption/">English</a><a class="" href="https://ai-budget.pl/help/pl/encryption/">Polski</a><a class="" href="https://ai-budget.pl/help/de/encryption/">Deutsch</a><a class="" href="https://ai-budget.pl/help/es/encryption/">Español</a><a class="" href="https://ai-budget.pl/help/fr/encryption/">Français</a><a class="" href="https://ai-budget.pl/help/ru/encryption/">Русский</a><a class="" href="https://ai-budget.pl/help/ua/encryption/">Українська</a><a class="" href="https://ai-budget.pl/help/be/encryption/">Беларуская</a><a class="" href="https://ai-budget.pl/help/nl/encryption/">Nederlands</a><a class="" href="https://ai-budget.pl/help/pt/encryption/">Português (Portugal)</a><a class="active" href="https://ai-budget.pl/help/br/encryption/">Português (Brasil)</a></div></details><a href="/blog/br/">Blog</a><a class="btn-login" href="https://app.ai-budget.pl?src=help&amp;loc=nav&amp;lang=pt-BR">Entrar</a></nav></div></header>
 <main class="wrap"><nav class="crumb"><a href="/br/">Início</a> / <a href="/help/br/">Ajuda</a> / <span>Criptografia de ponta a ponta</span></nav><article><h1>Criptografia de ponta a ponta</h1>
 <blockquote>
-<p>Proteja seus dados financeiros com criptografia de ponta a ponta (E2EE). Todas as informações sensíveis são criptografadas no seu aparelho antes de serem enviadas ao servidor — ninguém além de você (e dos membros das suas contas compartilhadas) consegue lê-las.</p>
+<p>Proteja seus dados financeiros com criptografia de ponta a ponta (E2EE). Os campos listados abaixo são criptografados no seu aparelho antes de serem enviados ao servidor — ninguém além de você (e dos membros da sua conta compartilhada) consegue lê-los.</p>
 </blockquote>
 <h2>Visão geral</h2>
 <p>A criptografia de ponta a ponta garante que suas descrições, notas, nomes de categorias e outros dados de texto sejam criptografados no seu aparelho antes da sincronização. O servidor armazena apenas dados criptografados e não consegue lê-los, mesmo que o banco de dados seja comprometido.</p>
@@ -122,7 +122,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <li>Digite sua frase secreta de criptografia</li>
 <li>Seus dados voltam a ficar legíveis</li>
 </ol>
-<p>No celular, uma tag ou um projeto novo ou renomeado em uma conta criptografada fica no aparelho até a criptografia ser desbloqueada e só então é enviado. Ele nunca é enviado como texto legível.</p>
+<p>Enquanto a criptografia está bloqueada, uma conta criptografada não envia nada legível. Ao salvar uma alteração, o app pede sua frase secreta. Se você escolher <strong>Agora não</strong>, a alteração fica só neste aparelho. Na web, não feche a página antes de desbloquear.</p>
 <h2>O que é criptografado</h2>
 <p>A criptografia funciona em dois níveis:</p>
 <h3>Nível 1 — Campos de texto (padrão)</h3>
@@ -143,8 +143,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <td>Sim</td>
 </tr>
 <tr>
-<td>Dados dos recibos</td>
-<td>Sim</td>
+<td>Itens e fotos dos recibos</td>
+<td>Não</td>
 </tr>
 <tr>
 <td>Nomes de categorias</td>
@@ -171,6 +171,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p><strong>Os recursos do servidor</strong> (análises, alertas de orçamento, insights de IA) continuam funcionando porque os valores e as datas continuam acessíveis.</p>
 <p>Nos nomes obrigatórios (categorias, tags, projetos, orçamentos), o servidor recebe um código no lugar. Tudo o que o próprio servidor escreve, como relatórios ou respostas dos bots, mostra esse código em vez do nome.</p>
 <h3>Nível 2 — Criptografia total (opcional)</h3>
+<p>O nível 2 ainda não pode ser ativado no app.</p>
 <p>Tudo o que está no Nível 1, mais:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -201,11 +202,12 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p>Se você esqueceu a frase secreta, mas tem a Chave de recuperação:</p>
 <ol>
 <li>Abra <strong>Configurações</strong> &gt; <strong>Segurança</strong></li>
-<li>Toque em <strong>Recuperar acesso</strong></li>
+<li>Toque em <strong>Esqueceu a frase secreta?</strong></li>
 <li>Digite sua Chave de recuperação</li>
 <li>Defina uma nova frase secreta</li>
 <li>Uma nova Chave de recuperação é gerada — guarde-a de novo</li>
 </ol>
+<p>Uma chave de recuperação criada por uma versão anterior à 1.64 não funciona. Desbloqueie a criptografia, abra <strong>Configurações</strong> &gt; <strong>Segurança</strong> e toque em <strong>Criar uma nova chave de recuperação</strong>.</p>
 <h2>Redefinindo a criptografia</h2>
 <p>Se você perdeu tanto a frase secreta quanto a Chave de recuperação:</p>
 <ol>
@@ -221,8 +223,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <ul>
 <li>O <strong>proprietário da conta</strong> precisa conceder as chaves de criptografia a cada membro</li>
 <li>Novos membros veem os metadados (valores, datas, categorias), mas <strong>não conseguem ler os campos de texto criptografados</strong> até o proprietário liberar o acesso</li>
-<li>A concessão das chaves acontece quando o proprietário abre o app e aprova os membros pendentes</li>
-<li>Quando um membro é <strong>removido</strong> de uma conta compartilhada, as chaves são trocadas por segurança — o membro removido não consegue mais descriptografar os dados novos</li>
+<li>Cada membro configura primeiro a criptografia no próprio app. Depois, a chave é entregue automaticamente quando o proprietário desbloqueia a criptografia</li>
+<li>Um membro <strong>removido</strong> perde o acesso à conta. A chave em si não muda</li>
 </ul>
 <h2>Impacto nos recursos do app</h2>
 <div class="tablewrap"><table>

@@ -93,7 +93,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <nav class="nav"><details class="langmenu"><summary><span class="lang-full">Polski</span><span class="lang-short">PL</span> &#9662;</summary><div class="langlist"><a class="" href="https://ai-budget.pl/help/en/encryption/">English</a><a class="active" href="https://ai-budget.pl/help/pl/encryption/">Polski</a><a class="" href="https://ai-budget.pl/help/de/encryption/">Deutsch</a><a class="" href="https://ai-budget.pl/help/es/encryption/">Español</a><a class="" href="https://ai-budget.pl/help/fr/encryption/">Français</a><a class="" href="https://ai-budget.pl/help/ru/encryption/">Русский</a><a class="" href="https://ai-budget.pl/help/ua/encryption/">Українська</a><a class="" href="https://ai-budget.pl/help/be/encryption/">Беларуская</a><a class="" href="https://ai-budget.pl/help/nl/encryption/">Nederlands</a><a class="" href="https://ai-budget.pl/help/pt/encryption/">Português (Portugal)</a><a class="" href="https://ai-budget.pl/help/br/encryption/">Português (Brasil)</a></div></details><a href="/blog/pl/">Blog</a><a class="btn-login" href="https://app.ai-budget.pl?src=help&amp;loc=nav&amp;lang=pl">Zaloguj się</a></nav></div></header>
 <main class="wrap"><nav class="crumb"><a href="/">Strona główna</a> / <a href="/help/pl/">Pomoc</a> / <span>Szyfrowanie end-to-end</span></nav><article><h1>Szyfrowanie end-to-end</h1>
 <blockquote>
-<p>Chron swoje dane finansowe dzieki szyfrowaniu end-to-end (E2EE). Wszystkie wrazliwe informacje sa szyfrowane na Twoim urzadzeniu przed wyslaniem na serwer — nikt poza Toba (i czlonkami Twojego wspolnego konta) nie moze ich odczytac.</p>
+<p>Chron swoje dane finansowe dzieki szyfrowaniu end-to-end (E2EE). Pola wymienione niżej są szyfrowane na Twoim urządzeniu przed wysłaniem na serwer — nikt poza Tobą (i członkami Twojego wspólnego konta) nie może ich odczytać.</p>
 </blockquote>
 <h2>Przeglad</h2>
 <p>Szyfrowanie end-to-end zapewnia, ze Twoje opisy, notatki, nazwy kategorii i inne dane tekstowe sa szyfrowane na Twoim urzadzeniu przed synchronizacja. Serwer przechowuje jedynie zaszyfrowane dane i nie moze ich odczytac, nawet jesli baza danych zostanie naruszona.</p>
@@ -122,7 +122,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <li>Wprowadz swoje haslo szyfrowania</li>
 <li>Twoje dane staja sie ponownie czytelne</li>
 </ol>
-<p>Na telefonie nowy lub przemianowany tag albo projekt z zaszyfrowanego konta pozostaje na urządzeniu do czasu odblokowania szyfrowania i dopiero wtedy jest wysyłany. Nigdy nie trafia na serwer jako czytelny tekst.</p>
+<p>Gdy szyfrowanie jest zablokowane, z zaszyfrowanego konta nie jest wysyłane nic czytelnego. Przy zapisywaniu zmiany aplikacja prosi o hasło szyfrujące. Jeśli wybierzesz <strong>Nie teraz</strong>, zmiana zostaje tylko na tym urządzeniu. W przeglądarce nie zamykaj strony przed odblokowaniem.</p>
 <h2>Co jest szyfrowane</h2>
 <p>Szyfrowanie dziala w dwoch poziomach:</p>
 <h3>Poziom 1 — Pola tekstowe (domyslnie)</h3>
@@ -143,8 +143,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <td>Tak</td>
 </tr>
 <tr>
-<td>Dane paragonow</td>
-<td>Tak</td>
+<td>Pozycje i zdjęcia paragonów</td>
+<td>Nie</td>
 </tr>
 <tr>
 <td>Nazwy kategorii</td>
@@ -171,6 +171,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p><strong>Funkcje serwera</strong> (analityka, alerty budzetowe, wnioski AI) nadal dzialaja, poniewaz kwoty i daty pozostaja dostepne.</p>
 <p>W przypadku nazw wymaganych (kategorie, tagi, projekty, budżety) serwer otrzymuje zamiast nich kod. To, co serwer tworzy sam, na przykład raporty czy odpowiedzi botów, pokazuje ten kod zamiast nazwy.</p>
 <h3>Poziom 2 — Pelne szyfrowanie (opcjonalne)</h3>
+<p>Poziomu 2 nie można jeszcze włączyć w aplikacji.</p>
 <p>Wszystko z Poziomu 1, plus:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -201,11 +202,12 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p>Jesli zapomnisz hasla szyfrowania, ale masz Klucz odzyskiwania:</p>
 <ol>
 <li>Otworz <strong>Ustawienia</strong> &gt; <strong>Bezpieczenstwo</strong></li>
-<li>Dotknij <strong>Odzyskaj</strong></li>
+<li>Dotknij <strong>Nie pamiętasz hasła szyfrującego?</strong></li>
 <li>Wprowadz swoj Klucz odzyskiwania</li>
 <li>Ustaw nowe haslo szyfrowania</li>
 <li>Zostanie wygenerowany nowy Klucz odzyskiwania — zapisz go ponownie</li>
 </ol>
+<p>Klucz odzyskiwania wydany przez aplikację w wersji starszej niż 1.64 nie działa. Odblokuj szyfrowanie, otwórz <strong>Ustawienia</strong> &gt; <strong>Bezpieczeństwo</strong> i dotknij <strong>Utwórz nowy klucz odzyskiwania</strong>.</p>
 <h2>Resetowanie szyfrowania</h2>
 <p>Jesli utracisz zarowno haslo szyfrowania, jak i Klucz odzyskiwania:</p>
 <ol>
@@ -221,8 +223,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <ul>
 <li><strong>Wlasciciel konta</strong> musi przyznac klucze szyfrowania kazdemu czlonkowi</li>
 <li>Nowi czlonkowie moga widziec metadane (kwoty, daty, kategorie), ale <strong>nie moga odczytac zaszyfrowanych pol tekstowych</strong>, dopoki wlasciciel nie przyzna dostepu</li>
-<li>Przyznawanie kluczy odbywa sie, gdy wlasciciel otworzy aplikacje i zatwierdzi oczekujacych czlonkow</li>
-<li>Gdy czlonek jest <strong>usuniety</strong> z wspolnego konta, klucze sa rotowane ze wzgledow bezpieczenstwa — usuniety czlonek nie moze juz odszyfrowac nowych danych</li>
+<li>Każdy członek najpierw konfiguruje szyfrowanie w swojej aplikacji. Klucz jest potem przekazywany automatycznie, gdy właściciel odblokuje szyfrowanie</li>
+<li><strong>Usunięty</strong> członek traci dostęp do konta. Sam klucz się nie zmienia</li>
 </ul>
 <h2>Wplyw na funkcje aplikacji</h2>
 <div class="tablewrap"><table>

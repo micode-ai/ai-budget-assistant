@@ -17,7 +17,9 @@ The row stores the ChartSender `target` captured from the bot context, so sendin
 ## Invariants
 - One schedule per (user, chart type); at most 5 per user.
 - The cron pages by id over a predicate it never mutates (same hazard as the voice digest) and locks per local week/month in Redis; a Redis outage skips the run.
-- `lastSentAt` is stamped only on a successful chart send.
+- `lastSentAt` is stamped only on a successful chart send. A failed one releases the lock and is retried for up to 3 hours after the slot.
+- Before each send the user must still be a member of a live account: the row outlives the membership.
+- A weekly schedule covers `last_week`, also for rows stored with `this_week`: it fires on Monday morning.
 - WhatsApp is never sent outside the 23h customer-service window.
 - Removal is scoped by `userId`.
 

@@ -8,6 +8,10 @@ export function markUnopened(row: object): void {
   unopened.add(row);
 }
 
+export function isUnopened(row: object): boolean {
+  return unopened.has(row);
+}
+
 /** Call once a pulled row is in the store: `pulled` is what `maybeDecrypt` returned for it. */
 export function noteReadable(entityType: string, id: string, pulled: object): void {
   const key = `${entityType}:${id}`;

@@ -1,3 +1,5 @@
+import { GUARDS_METADATA } from '@nestjs/common/constants';
+import { ThrottlerGuard } from '@nestjs/throttler';
 import { ImportBankController } from './import-bank.controller';
 
 describe('ImportBankController', () => {
@@ -44,5 +46,13 @@ describe('ImportBankController', () => {
   ])('forwards the PDF password %p as %p', async (sent, forwarded) => {
     await controller.preview(req, file, { password: sent } as any);
     expect(service.parsePreview.mock.calls[0][3].password).toBe(forwarded);
+  });
+});
+
+describe('ImportBankController.requestBank', () => {
+  it('is throttled, and stays open to viewers', () => {
+    const guards = Reflect.getMetadata(GUARDS_METADATA, ImportBankController.prototype.requestBank) as unknown[];
+    expect(guards).toEqual([ThrottlerGuard]);
+    expect(Reflect.getMetadata('THROTTLER:LIMITdefault', ImportBankController.prototype.requestBank)).toBe(5);
   });
 });

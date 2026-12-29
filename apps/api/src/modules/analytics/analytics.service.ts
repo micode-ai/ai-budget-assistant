@@ -8,7 +8,7 @@ import type { DrillDownLevel, ChartConfig, ChartDataPoint, SavingsSummaryRespons
 import { formatInTimezone, yearMonthIdInTimezone, calendarPartsInTimezone } from '../../common/utils/timezone';
 import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
 import { toIntlLocale } from '../../common/utils/app-locale';
-import { getRatesSafe, convertAmount } from '../../common/utils/fx';
+import { getRatesSafe, convertAmount, createFxConverter } from '../../common/utils/fx';
 import { summariseDeposits, type DepositConverter } from '../ai/utils/deposit-summary';
 import { summariseDiscounts, type DiscountConverter } from '../ai/utils/discount-summary';
 
@@ -23,6 +23,9 @@ const DEPOSIT_ROW_LIMIT = 5000;
 
 /** Same reasoning as `DEPOSIT_ROW_LIMIT`, one row per receipt that carried a discount. */
 const DISCOUNT_ROW_LIMIT = 5000;
+
+/** What counts as spend: a planned expense is not money out yet, a split receivable is counted elsewhere. */
+const SPEND = { isPlanned: false, ...EXCLUDE_SPLIT_RECEIVABLE } as const;
 
 const formatIsoDate = (date: Date): string => date.toISOString().slice(0, 10);
 
@@ -56,24 +59,8 @@ function emptySavingsResponse(
   };
 }
 
-interface ExpenseWithCategory {
-  id: string;
-  amount: unknown;
-  currencyCode: string;
-  description: string | null;
-  date: Date;
-  categoryId: string | null;
-  category?: { name: string } | null;
-  discountAmount: unknown;
-  categorySplits: Array<{
-    categoryId: string;
-    amount: unknown;
-    category?: { name: string } | null;
-  }>;
-}
-
 /**
- * Pure calculation used by computeVsAverage / computeVsAverageMulti.
+ * Signed percentage difference between the period and the rolling average; 0 with no history.
  * Exported for unit testing without mocking the DB/cache stack.
  */
 export function computeVsAverageFromTotals(currentTotal: number, monthlyTotals: number[]): number {
@@ -108,49 +95,40 @@ export class AnalyticsService {
   ) {}
 
   /**
-   * Fetch total expenses for a single calendar month, using Redis cache.
-   * Cache key: analytics:trailing-avg:{accountId}:{YYYY-MM}
+   * One calendar month's spend per currency, using Redis cache. Stored unconverted, so members of
+   * one account with different display currencies share the entry.
    */
-  private async getMonthlyTotal(accountId: string, year: number, month: number): Promise<number> {
+  private async getMonthlyTotals(accountId: string, year: number, month: number): Promise<Record<string, number>> {
     const monthKey = `${year}-${String(month).padStart(2, '0')}`;
-    const cacheKey = `analytics:trailing-avg:${accountId}:${monthKey}`;
+    const cacheKey = `analytics:monthly-spend:${accountId}:${monthKey}`;
 
-    const cached = await this.cache.get<number>(cacheKey);
+    const cached = await this.cache.get<Record<string, number>>(cacheKey);
     if (cached !== null) return cached;
 
     const start = new Date(year, month - 1, 1);
     const end = new Date(year, month, 1); // exclusive upper bound
-    const agg = await this.prisma.expense.aggregate({
-      where: { accountId, date: { gte: start, lt: end }, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE },
-      _sum: { amount: true },
-    });
-    const total = Number(agg._sum?.amount || 0);
-    await this.cache.set(cacheKey, total, 3600);
-    return total;
+    const totals = await this.spendByCurrency(accountId, { gte: start, lt: end });
+    await this.cache.set(cacheKey, totals, 3600);
+    return totals;
   }
 
-  /**
-   * Compute the signed percentage difference between currentTotal and the
-   * rolling average of the trailing N full calendar months before startDate.
-   *
-   * Returns 0 when there is no historical data (new account).
-   */
-  private async computeVsAverage(
-    accountId: string,
-    startDate: Date,
-    currentTotal: number,
-    months = 3,
-  ): Promise<number> {
-    const monthlyTotals: number[] = [];
+  private async spendByCurrency(accountId: string, date: { gte: Date; lt: Date }): Promise<Record<string, number>> {
+    const groups = await this.prisma.expense.groupBy({
+      by: ['currencyCode'],
+      where: { accountId, date, isDeleted: false, ...SPEND },
+      _sum: { amount: true },
+    });
+    return Object.fromEntries(groups.map((g) => [g.currencyCode, Number(g._sum?.amount || 0)]));
+  }
 
+  /** Spend per currency of the `months` full calendar months before startDate, nearest first. */
+  private async getTrailingMonths(accountId: string, startDate: Date, months = 3): Promise<Record<string, number>[]> {
+    const totals: Record<string, number>[] = [];
     for (let i = 1; i <= months; i++) {
-      // Walk backwards: month i before startDate
       const d = new Date(startDate.getFullYear(), startDate.getMonth() - i, 1);
-      const total = await this.getMonthlyTotal(accountId, d.getFullYear(), d.getMonth() + 1);
-      monthlyTotals.push(total);
+      totals.push(await this.getMonthlyTotals(accountId, d.getFullYear(), d.getMonth() + 1));
     }
-
-    return computeVsAverageFromTotals(currentTotal, monthlyTotals);
+    return totals;
   }
 
   /**
@@ -183,13 +161,15 @@ export class AnalyticsService {
     };
   }
 
-  async getSummary(accountId: string, startDate: Date, endDate: Date) {
+  /** Every amount is in `baseCurrency`; only `expensesByCurrency` keeps the amounts as recorded. */
+  async getSummary(accountId: string, startDate: Date, endDate: Date, baseCurrency = 'USD') {
     if (await this.isFullEncryption(accountId)) {
       return this.encryptionRestrictedSummary(startDate, endDate);
     }
 
     // Get incomes in date range
-    const incomeAgg = await this.prisma.income.aggregate({
+    const incomeGroups = await this.prisma.income.groupBy({
+      by: ['currencyCode'],
       where: {
         accountId,
         date: { gte: startDate, lte: endDate },
@@ -200,7 +180,6 @@ export class AnalyticsService {
       },
       _sum: { amount: true },
     });
-    const totalIncome = Number(incomeAgg._sum?.amount || 0);
 
     // Get expenses in date range
     const expenses = await this.prisma.expense.findMany({
@@ -208,7 +187,7 @@ export class AnalyticsService {
         accountId,
         date: { gte: startDate, lte: endDate },
         isDeleted: false,
-        ...EXCLUDE_SPLIT_RECEIVABLE,
+        ...SPEND,
       },
       select: {
         ...EXPENSE_NO_BLOB,
@@ -220,8 +199,41 @@ export class AnalyticsService {
 
     // Refunds dated in this period reduce spend (the refund's month, not the original's).
     const refunds = await loadRefundsInRange(this.prisma as any, accountId, { gte: startDate, lte: endDate });
-    const grossExpenses = expenses.reduce((sum: number, e: ExpenseWithCategory) => sum + Number(e.amount), 0);
-    const totalDiscountSavings = expenses.reduce((sum: number, e: ExpenseWithCategory) => sum + Number(e.discountAmount || 0), 0);
+
+    const periodLength = endDate.getTime() - startDate.getTime();
+    const previousTotals = await this.spendByCurrency(accountId, {
+      gte: new Date(startDate.getTime() - periodLength),
+      lt: startDate,
+    });
+    const trailingMonths = await this.getTrailingMonths(accountId, startDate);
+
+    const fx = await createFxConverter(this.exchangeRateService, baseCurrency, [
+      ...incomeGroups.map((g) => g.currencyCode),
+      ...expenses.map((e) => e.currencyCode),
+      ...refunds.map((r) => r.currencyCode),
+      ...[previousTotals, ...trailingMonths].flatMap((totals) => Object.keys(totals)),
+    ]);
+    const sumInBase = (totals: Record<string, number>) =>
+      Object.entries(totals).reduce((sum, [currency, amount]) => sum + (fx.toBase(amount, currency) ?? 0), 0);
+
+    const totalIncome = incomeGroups.reduce((sum, g) => sum + (fx.toBase(g._sum?.amount, g.currencyCode) ?? 0), 0);
+    // An expense with no known rate is left out whole, its splits and discount with it.
+    const spend = expenses
+      .flatMap((expense) => {
+        const amount = fx.toBase(expense.amount, expense.currencyCode);
+        return amount === null ? [] : [{ expense, amount }];
+      })
+      .sort((a, b) => b.amount - a.amount);
+    const refundsInBase = refunds.flatMap((r) => {
+      const amount = fx.toBase(r.amount, r.currencyCode);
+      return amount === null ? [] : [{ ...r, amount }];
+    });
+
+    const grossExpenses = spend.reduce((sum, s) => sum + s.amount, 0);
+    const totalDiscountSavings = spend.reduce(
+      (sum, { expense }) => sum + (fx.toBase(expense.discountAmount, expense.currencyCode) ?? 0),
+      0,
+    );
 
     // Group expenses by currency
     const currencyTotals = new Map<string, { total: number; count: number }>();
@@ -249,7 +261,7 @@ export class AnalyticsService {
 
     // Group by category
     const categoryMap = new Map<string, { amount: number; count: number; name: string }>();
-    for (const expense of expenses) {
+    for (const { expense, amount: expenseAmount } of spend) {
       // If expense has splits, use those instead of single category
       if (expense.categorySplits && expense.categorySplits.length > 0) {
         for (const split of expense.categorySplits) {
@@ -257,7 +269,7 @@ export class AnalyticsService {
           const catName = split.category?.name || 'Uncategorized';
           const current = categoryMap.get(catId) || { amount: 0, count: 0, name: catName };
           categoryMap.set(catId, {
-            amount: current.amount + Number(split.amount),
+            amount: current.amount + (fx.toBase(split.amount, expense.currencyCode) ?? 0),
             count: current.count + 1,
             name: catName,
           });
@@ -267,7 +279,7 @@ export class AnalyticsService {
         const categoryName = expense.category?.name || 'Uncategorized';
         const current = categoryMap.get(categoryId) || { amount: 0, count: 0, name: categoryName };
         categoryMap.set(categoryId, {
-          amount: current.amount + Number(expense.amount),
+          amount: current.amount + expenseAmount,
           count: current.count + 1,
           name: categoryName,
         });
@@ -276,7 +288,7 @@ export class AnalyticsService {
 
     // The total drops by exactly what the category rows dropped (same clamp), so rows sum to it.
     let appliedRefund = 0;
-    for (const refund of refunds) {
+    for (const refund of refundsInBase) {
       for (const part of attributeRefund(refund)) {
         const key = part.categoryId || 'uncategorized';
         const cur = categoryMap.get(key);
@@ -298,33 +310,18 @@ export class AnalyticsService {
       }))
       .sort((a, b) => b.amount - a.amount);
 
-    const topExpenses = expenses.slice(0, 10).map((e: ExpenseWithCategory) => ({
+    const topExpenses = spend.slice(0, 10).map(({ expense: e, amount }) => ({
       id: e.id,
       description: e.description,
-      amount: Number(e.amount),
+      amount,
       date: e.date.toISOString(),
       categoryName: e.category?.name || 'Uncategorized',
     }));
 
-    // Calculate trend vs previous period
-    const periodLength = endDate.getTime() - startDate.getTime();
-    const previousStartDate = new Date(startDate.getTime() - periodLength);
-    const previousEndDate = startDate;
-
-    const previousExpenses = await this.prisma.expense.aggregate({
-      where: {
-        accountId,
-        date: { gte: previousStartDate, lt: previousEndDate },
-        isDeleted: false,
-        ...EXCLUDE_SPLIT_RECEIVABLE,
-      },
-      _sum: { amount: true },
-    });
-
-    const previousTotal = Number(previousExpenses._sum?.amount || 0);
+    const previousTotal = sumInBase(previousTotals);
     const vsLastPeriod = previousTotal > 0 ? ((totalExpenses - previousTotal) / previousTotal) * 100 : 0;
 
-    const vsAverage = await this.computeVsAverage(accountId, startDate, totalExpenses);
+    const vsAverage = computeVsAverageFromTotals(totalExpenses, trailingMonths.map(sumInBase));
 
     return {
       period: {
@@ -342,10 +339,12 @@ export class AnalyticsService {
         vsLastPeriod,
         vsAverage,
       },
+      currencyCode: baseCurrency,
+      fxApproximate: fx.approximate,
     };
   }
 
-  async getItemBreakdown(accountId: string, startDate: Date, endDate: Date) {
+  async getItemBreakdown(accountId: string, startDate: Date, endDate: Date, baseCurrency = 'USD') {
     if (await this.isFullEncryption(accountId)) {
       return { encryptionRestricted: true, data: [] };
     }
@@ -355,23 +354,27 @@ export class AnalyticsService {
         accountId,
         date: { gte: startDate, lte: endDate },
         isDeleted: false,
-        ...EXCLUDE_SPLIT_RECEIVABLE,
+        ...SPEND,
         source: 'ocr',
       },
       select: {
+        currencyCode: true,
         items: { where: { isDeleted: false } },
       },
     });
 
+    const fx = await createFxConverter(this.exchangeRateService, baseCurrency, expenses.map((e) => e.currencyCode));
     const itemMap = new Map<string, { totalSpent: number; count: number }>();
 
     for (const expense of expenses) {
       for (const item of expense.items) {
         if (!item.description) continue;
+        const itemTotal = fx.toBase(item.totalPrice, expense.currencyCode);
+        if (itemTotal === null) continue;
         const key = item.description.toLowerCase().trim();
         const existing = itemMap.get(key) || { totalSpent: 0, count: 0 };
         itemMap.set(key, {
-          totalSpent: existing.totalSpent + Number(item.totalPrice),
+          totalSpent: existing.totalSpent + itemTotal,
           count: existing.count + Number(item.quantity || 1),
         });
       }
@@ -388,7 +391,7 @@ export class AnalyticsService {
       .slice(0, 50);
   }
 
-  async getTrends(accountId: string, startDate: Date, endDate: Date) {
+  async getTrends(accountId: string, startDate: Date, endDate: Date, baseCurrency = 'USD') {
     if (await this.isFullEncryption(accountId)) {
       return { encryptionRestricted: true, data: [] };
     }
@@ -399,17 +402,20 @@ export class AnalyticsService {
         accountId,
         date: { gte: startDate, lte: endDate },
         isDeleted: false,
-        ...EXCLUDE_SPLIT_RECEIVABLE,
+        ...SPEND,
       },
-      select: { date: true, amount: true },
+      select: { date: true, amount: true, currencyCode: true },
       orderBy: { date: 'asc' },
     });
 
     // Group by date
+    const fx = await createFxConverter(this.exchangeRateService, baseCurrency, expenses.map((e) => e.currencyCode));
     const dailyTotals = new Map<string, number>();
     for (const expense of expenses) {
+      const amount = fx.toBase(expense.amount, expense.currencyCode);
+      if (amount === null) continue;
       const dateKey = expense.date.toISOString().split('T')[0];
-      dailyTotals.set(dateKey, (dailyTotals.get(dateKey) || 0) + Number(expense.amount));
+      dailyTotals.set(dateKey, (dailyTotals.get(dateKey) || 0) + amount);
     }
 
     return Array.from(dailyTotals.entries()).map(([date, amount]) => ({
@@ -450,7 +456,7 @@ export class AnalyticsService {
         where: {
           accountId,
           isDeleted: false,
-          ...EXCLUDE_SPLIT_RECEIVABLE,
+          ...SPEND,
           date: { gte: startDate, lte: endDate },
           ...currencyFilter,
         },
@@ -488,7 +494,7 @@ export class AnalyticsService {
         where: {
           accountId,
           isDeleted: false,
-          ...EXCLUDE_SPLIT_RECEIVABLE,
+          ...SPEND,
           date: { gte: startDate, lte: endDate },
           ...currencyFilter,
         },
@@ -536,7 +542,7 @@ export class AnalyticsService {
         where: {
           accountId,
           isDeleted: false,
-          ...EXCLUDE_SPLIT_RECEIVABLE,
+          ...SPEND,
           date: { gte: startDate, lte: endDate },
           ...currencyFilter,
         },
@@ -580,7 +586,7 @@ export class AnalyticsService {
         where: {
           accountId,
           isDeleted: false,
-          ...EXCLUDE_SPLIT_RECEIVABLE,
+          ...SPEND,
           date: { gte: startDate, lte: endDate },
           ...currencyFilter,
         },
@@ -634,7 +640,7 @@ export class AnalyticsService {
     };
   }
 
-  async getTagBreakdown(accountId: string, startDate: Date, endDate: Date) {
+  async getTagBreakdown(accountId: string, startDate: Date, endDate: Date, baseCurrency = 'USD') {
     if (await this.isFullEncryption(accountId)) {
       return { encryptionRestricted: true, data: [] };
     }
@@ -646,7 +652,7 @@ export class AnalyticsService {
           accountId,
           date: { gte: startDate, lte: endDate },
           isDeleted: false,
-          ...EXCLUDE_SPLIT_RECEIVABLE,
+          ...SPEND,
         },
       },
       include: {
@@ -655,9 +661,16 @@ export class AnalyticsService {
       },
     });
 
+    const fx = await createFxConverter(
+      this.exchangeRateService,
+      baseCurrency,
+      expenseTags.map((et) => et.expense.currencyCode),
+    );
     const tagMap = new Map<string, { tagId: string; tagName: string; color: string | null; amount: number; count: number }>();
     for (const et of expenseTags) {
       if (!et.tag) continue;
+      const amount = fx.toBase(et.expense.amount, et.expense.currencyCode);
+      if (amount === null) continue;
       const current = tagMap.get(et.tag.id) || {
         tagId: et.tag.id,
         tagName: et.tag.name,
@@ -665,7 +678,7 @@ export class AnalyticsService {
         amount: 0,
         count: 0,
       };
-      current.amount += Number(et.expense.amount);
+      current.amount += amount;
       current.count++;
       tagMap.set(et.tag.id, current);
     }
@@ -887,7 +900,8 @@ export class AnalyticsService {
     };
   }
 
-  async getProjectBreakdown(accountId: string) {
+  /** Each project's totals are in its own currency (the one its budget is set in), else in `baseCurrency`. */
+  async getProjectBreakdown(accountId: string, baseCurrency = 'USD') {
     if (await this.isFullEncryption(accountId)) {
       return { encryptionRestricted: true, data: [] };
     }
@@ -896,25 +910,41 @@ export class AnalyticsService {
       where: { accountId, isDeleted: false },
       include: {
         projectExpenses: {
-          where: { isDeleted: false, expense: { ...EXCLUDE_SPLIT_RECEIVABLE } },
+          where: { isDeleted: false, expense: { isDeleted: false, ...SPEND } },
           include: { expense: { select: { amount: true, currencyCode: true } } },
         },
         projectIncomes: {
-          where: { isDeleted: false, income: { ...EXCLUDE_SPLIT_RECEIVABLE } },
-          include: { income: { select: { amount: true } } },
+          where: { isDeleted: false, income: { isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE } },
+          include: { income: { select: { amount: true, currencyCode: true } } },
         },
       },
     });
 
-    return projects.map((p: typeof projects[number]) => ({
-      projectId: p.id,
-      projectName: p.name,
-      color: p.color,
-      totalExpenses: p.projectExpenses.reduce((sum: number, pe: { expense: { amount: unknown } }) => sum + Number(pe.expense.amount), 0),
-      totalIncome: p.projectIncomes.reduce((sum: number, pi: { income: { amount: unknown } }) => sum + Number(pi.income.amount), 0),
-      expenseCount: p.projectExpenses.length,
-      budget: p.budget ? Number(p.budget) : null,
-      isArchived: p.isArchived,
-    }));
+    return Promise.all(
+      projects.map(async (p) => {
+        const currencyCode = p.currencyCode || baseCurrency;
+        const expenses = p.projectExpenses.map((pe) => pe.expense);
+        const incomes = p.projectIncomes.map((pi) => pi.income);
+        const fx = await createFxConverter(
+          this.exchangeRateService,
+          currencyCode,
+          [...expenses, ...incomes].map((row) => row.currencyCode),
+        );
+        const total = (rows: typeof incomes) =>
+          rows.reduce((sum, row) => sum + (fx.toBase(row.amount, row.currencyCode) ?? 0), 0);
+        return {
+          projectId: p.id,
+          projectName: p.name,
+          color: p.color,
+          totalExpenses: total(expenses),
+          totalIncome: total(incomes),
+          expenseCount: p.projectExpenses.length,
+          budget: p.budget ? Number(p.budget) : null,
+          isArchived: p.isArchived,
+          currencyCode,
+          fxApproximate: fx.approximate,
+        };
+      }),
+    );
   }
 }

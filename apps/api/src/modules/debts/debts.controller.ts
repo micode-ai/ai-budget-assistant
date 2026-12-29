@@ -21,7 +21,7 @@ export class DebtsController {
 
   @Get('summary')
   async getSummary(@Req() req: AuthenticatedRequest) {
-    return this.debtsService.getDebtSummary(req.accountId);
+    return this.debtsService.getDebtSummary(req.accountId, req.user.currencyCode);
   }
 
   @Get('follow-ups')

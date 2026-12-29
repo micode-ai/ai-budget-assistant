@@ -38,3 +38,27 @@ describe('AdminController activation report (ABA-731)', () => {
     expect(activation.getReport).toHaveBeenLastCalledWith({ weeks: 4, includeInternal: false });
   });
 });
+
+describe('AdminController user and config writes', () => {
+  const req = { user: { id: 'admin-1' }, headers: {} } as any;
+  const make = () => {
+    const admin = { updateUser: jest.fn().mockResolvedValue({}), setConfig: jest.fn(), logAction: jest.fn() } as any;
+    const ctrl = new AdminController(admin, {} as any, {} as any, {} as any, {} as any, {} as any, {} as any, {} as any);
+    return { ctrl, admin };
+  };
+
+  it('passes on and logs only the editable user fields', async () => {
+    const { ctrl, admin } = make();
+    await ctrl.updateUser('u1', { isActive: false, passwordHash: 'x', email: 'evil@x.pl' } as any, req);
+    expect(admin.updateUser).toHaveBeenCalledWith('u1', { isActive: false });
+    expect(admin.logAction).toHaveBeenCalledWith('admin-1', 'user.update', 'user', 'u1', { isActive: false }, null);
+  });
+
+  it('writes a config change to the audit log', async () => {
+    const { ctrl, admin } = make();
+    await ctrl.setConfig({ key: 'familyFeedRetentionDays', value: '7' }, req);
+    expect(admin.logAction).toHaveBeenCalledWith(
+      'admin-1', 'config.update', 'config', 'familyFeedRetentionDays', { value: '7' }, null,
+    );
+  });
+});

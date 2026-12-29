@@ -74,7 +74,7 @@ export class VehicleRenewalCron {
     for await (const vehicles of pages) {
       const latest = await this.prisma.fuelLog.groupBy({
         by: ['vehicleId'],
-        where: { vehicleId: { in: vehicles.map((v) => v.id) }, expense: { isDeleted: false } },
+        where: { vehicleId: { in: vehicles.map((v) => v.id) }, expense: { isDeleted: false, isPlanned: false } },
         _max: { odometerKm: true },
       });
       const kmByVehicle = new Map(latest.map((r) => [r.vehicleId, r._max.odometerKm]));
@@ -82,7 +82,7 @@ export class VehicleRenewalCron {
       const intervalIds = vehicles.filter((v) => v.serviceIntervalKm != null && v.lastServiceKm != null).map((v) => v.id);
       const logs = intervalIds.length
         ? await this.prisma.fuelLog.findMany({
-            where: { vehicleId: { in: intervalIds }, expense: { isDeleted: false } },
+            where: { vehicleId: { in: intervalIds }, expense: { isDeleted: false, isPlanned: false } },
             select: { vehicleId: true, odometerKm: true, expense: { select: { date: true } } },
           })
         : [];

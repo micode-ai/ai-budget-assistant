@@ -40,6 +40,7 @@ jest.mock('@/services/api', () => ({
 }));
 
 jest.mock('@/services/encryptionHelper', () => ({
+  keyForWrite: jest.fn(async () => null),
   maybeEncrypt: jest.fn(async (x: unknown) => x),
   // The real helper is (entityType, record, accountId) and returns the record.
   maybeDecrypt: jest.fn(async (_type: string, x: unknown) => x),

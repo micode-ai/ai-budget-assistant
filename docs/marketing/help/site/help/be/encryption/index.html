@@ -93,7 +93,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <nav class="nav"><details class="langmenu"><summary><span class="lang-full">Беларуская</span><span class="lang-short">BE</span> &#9662;</summary><div class="langlist"><a class="" href="https://ai-budget.pl/help/en/encryption/">English</a><a class="" href="https://ai-budget.pl/help/pl/encryption/">Polski</a><a class="" href="https://ai-budget.pl/help/de/encryption/">Deutsch</a><a class="" href="https://ai-budget.pl/help/es/encryption/">Español</a><a class="" href="https://ai-budget.pl/help/fr/encryption/">Français</a><a class="" href="https://ai-budget.pl/help/ru/encryption/">Русский</a><a class="" href="https://ai-budget.pl/help/ua/encryption/">Українська</a><a class="active" href="https://ai-budget.pl/help/be/encryption/">Беларуская</a><a class="" href="https://ai-budget.pl/help/nl/encryption/">Nederlands</a><a class="" href="https://ai-budget.pl/help/pt/encryption/">Português (Portugal)</a><a class="" href="https://ai-budget.pl/help/br/encryption/">Português (Brasil)</a></div></details><a href="/blog/be/">Блог</a><a class="btn-login" href="https://app.ai-budget.pl?src=help&amp;loc=nav&amp;lang=be">Увайсці</a></nav></div></header>
 <main class="wrap"><nav class="crumb"><a href="/be/">Галоўная</a> / <a href="/help/be/">Дапамога</a> / <span>Скразное шыфраванне</span></nav><article><h1>Скразное шыфраванне</h1>
 <blockquote>
-<p>Абараніце свае фінансавыя даныя з дапамогай скразнога шыфравання (E2EE). Уся канфідэнцыйная інфармацыя шыфруецца на вашай прыладзе перад адпраўкай на сервер — ніхто, акрамя вас (і ўдзельнікаў вашага агульнага рахунку), не можа яе прачытаць.</p>
+<p>Абараніце свае фінансавыя даныя з дапамогай скразнога шыфравання (E2EE). Палі, пералічаныя ніжэй, шыфруюцца на вашай прыладзе перад адпраўкай на сервер — ніхто, акрамя вас (і ўдзельнікаў вашага агульнага рахунку), не можа іх прачытаць.</p>
 </blockquote>
 <h2>Агляд</h2>
 <p>Скразное шыфраванне забяспечвае шыфраванне вашых апісанняў, нататак, назваў катэгорый і іншых тэкставых даных на вашай прыладзе перад сінхранізацыяй. Сервер захоўвае толькі зашыфраваныя даныя і не можа іх прачытаць, нават калі база даных будзе скампраметавана.</p>
@@ -122,7 +122,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <li>Увядзіце вашу парольную фразу шыфравання</li>
 <li>Вашы даныя зноў становяцца чытэльнымі</li>
 </ol>
-<p>На тэлефоне новы або перайменаваны тэг ці праект зашыфраванага рахунку застаецца на прыладзе, пакуль шыфраванне не разблакавана, і адпраўляецца пасля гэтага. Адкрытым тэкстам ён не адпраўляецца ніколі.</p>
+<p>Пакуль шыфраванне заблакіравана, з зашыфраванага рахунку нічога не адпраўляецца адкрытым тэкстам. Пры захаванні змены праграма просіць парольную фразу. Калі выбраць <strong>Не цяпер</strong>, змена застанецца толькі на гэтай прыладзе. У браўзеры не закрывайце старонку, пакуль не разблакіруеце шыфраванне.</p>
 <h2>Што шыфруецца</h2>
 <p>Шыфраванне працуе на двух узроўнях:</p>
 <h3>Узровень 1 — Тэкставыя палі (па змаўчанні)</h3>
@@ -143,8 +143,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <td>Так</td>
 </tr>
 <tr>
-<td>Даныя чэкаў</td>
-<td>Так</td>
+<td>Пазіцыі і фота чэкаў</td>
+<td>Не</td>
 </tr>
 <tr>
 <td>Назвы катэгорый</td>
@@ -171,6 +171,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p><strong>Серверныя функцыі</strong> (аналітыка, абвесткі пра бюджэт, ШІ-інсайты) працягваюць працаваць, бо сумы і даты застаюцца даступнымі.</p>
 <p>Замест абавязковых назваў (катэгорыі, тэгі, праекты, бюджэты) сервер атрымлівае код. Усё, што сервер складае сам (справаздачы, адказы ботаў), паказвае гэты код замест назвы.</p>
 <h3>Узровень 2 — Поўнае шыфраванне (па выбары)</h3>
+<p>Уключыць узровень 2 у праграме пакуль нельга.</p>
 <p>Усё з Узроўню 1, плюс:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -201,11 +202,12 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p>Калі вы забылі парольную фразу, але маеце Ключ аднаўлення:</p>
 <ol>
 <li>Адкрыйце <strong>Налады</strong> &gt; <strong>Бяспека</strong></li>
-<li>Націсніце <strong>Аднавіць</strong></li>
+<li>Націсніце <strong>Забылі парольную фразу?</strong></li>
 <li>Увядзіце ваш Ключ аднаўлення</li>
 <li>Усталюйце новую парольную фразу</li>
 <li>Будзе згенераваны новы Ключ аднаўлення — захавайце яго зноў</li>
 </ol>
+<p>Ключ аднаўлення, выдадзены версіяй праграмы да 1.64, не працуе. Разблакіруйце шыфраванне, адкрыйце <strong>Налады</strong> &gt; <strong>Бяспека</strong> і націсніце <strong>Стварыць новы ключ аднаўлення</strong>.</p>
 <h2>Скід шыфравання</h2>
 <p>Калі вы страцілі і парольную фразу, і Ключ аднаўлення:</p>
 <ol>
@@ -221,8 +223,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <ul>
 <li><strong>Уладальнік рахунку</strong> павінен выдаць ключы шыфравання кожнаму ўдзельніку</li>
 <li>Новыя ўдзельнікі могуць бачыць метаданыя (сумы, даты, катэгорыі), але <strong>не могуць чытаць зашыфраваныя тэкставыя палі</strong>, пакуль уладальнік не выдасць доступ</li>
-<li>Выдача ключоў адбываецца, калі ўладальнік адкрывае праграму і зацвярджае чакаючых удзельнікаў</li>
-<li>Калі ўдзельнік <strong>выдаляецца</strong> з агульнага рахунку, ключы ратуюцца для бяспекі — выдалены ўдзельнік больш не можа расшыфроўваць новыя даныя</li>
+<li>Спачатку кожны ўдзельнік наладжвае шыфраванне ў сваёй праграме. Потым ключ перадаецца аўтаматычна, калі ўладальнік разблакіруе шыфраванне</li>
+<li><strong>Выдалены</strong> ўдзельнік губляе доступ да рахунку. Сам ключ пры гэтым не мяняецца</li>
 </ul>
 <h2>Уплыў на функцыі праграмы</h2>
 <div class="tablewrap"><table>

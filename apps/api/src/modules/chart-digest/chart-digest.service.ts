@@ -4,7 +4,8 @@ import { ChartsService } from '../charts/charts.service';
 import { ChartChannel, ChartSenderRegistry } from '../charts/chart-sender.registry';
 import type { ChartPeriod, ChartType } from '../charts/chart-types';
 import { refusalMessage } from '../../common/bot-i18n/shared-messages';
-import type { ChartDigestCadence } from './chart-digest-schedule.util';
+import { LIVE_ACCOUNT } from '../../common/utils/account-state';
+import { digestChartPeriod, type ChartDigestCadence } from './chart-digest-schedule.util';
 
 export const MAX_CHART_DIGESTS = 5;
 const WHATSAPP_WINDOW_MS = 23 * 60 * 60 * 1000;
@@ -79,6 +80,8 @@ export class ChartDigestService {
     const channel = row.channel as ChartChannel;
     const sender = this.senders.get(channel);
     if (!sender) return 'failed';
+    let sent = false;
+    let sending = false;
     try {
       if (channel === 'whatsapp') {
         const link = await this.prisma.whatsAppLink.findUnique({
@@ -89,24 +92,33 @@ export class ChartDigestService {
           !!link?.isActive && !!link.lastInboundAt && now.getTime() - link.lastInboundAt.getTime() <= WHATSAPP_WINDOW_MS;
         if (!open) return 'window_closed';
       }
-      const account = await this.prisma.account.findUnique({ where: { id: row.accountId }, select: { deletedAt: true, archivedAt: true } });
-      if (account?.deletedAt || account?.archivedAt) return 'refused';
+      // The schedule outlives the membership and the account, and ChartsService leaves access to its callers.
+      const member = await this.prisma.accountMember.findFirst({
+        where: { userId: row.userId, accountId: row.accountId, account: LIVE_ACCOUNT },
+        select: { id: true },
+      });
+      if (!member) return 'refused';
       const user = await this.prisma.user.findUnique({ where: { id: row.userId }, select: { language: true } });
       const lang = user?.language ?? 'en';
       const outcome = await this.charts.getChart(row.userId, row.accountId, {
         type: row.chartType as ChartType,
-        period: row.period as ChartPeriod,
+        period: digestChartPeriod(row.cadence, row.period),
       });
       if (!outcome.ok) {
         await sender.sendText(row.target, refusalMessage(outcome.refusal, lang));
         return 'refused';
       }
+      sending = true;
       await sender.sendChart(row.target, outcome.png, outcome.caption, [], lang);
+      sent = true;
       await this.prisma.scheduledChartDigest.update({ where: { id: row.id }, data: { lastSentAt: now } });
       return 'sent';
     } catch (err) {
+      // A timed-out upload may have arrived: a missed chart is better than up to four of the same.
+      if (sending && /timed? ?out|ECONNRESET|socket hang up|aborted/i.test(String(err))) sent = true;
       this.logger.warn(`ChartDigestService.runOne failed for ${row.id}: ${err instanceof Error ? err.message : err}`);
-      return 'failed';
+      // 'failed' is retried by the cron; a chart already delivered must not be.
+      return sent ? 'sent' : 'failed';
     }
   }
 }

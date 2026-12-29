@@ -229,6 +229,12 @@ describe('MCP tools', () => {
     expect(text(r)).toMatch(/^Added: expense /);
   });
 
+  it('advertises the merchant length the REST DTO accepts', async () => {
+    const { tools } = await client.listTools();
+    const schema = (name: string) => JSON.stringify((tools.find((t) => t.name === name)!.inputSchema.properties as any).merchant);
+    for (const name of ['create_expense', 'update_expense']) expect(schema(name)).toContain('"maxLength":120');
+  });
+
   it('create_expense: an idempotency_key is passed through and a repeat says so', async () => {
     (getPublicExpense as jest.Mock).mockResolvedValue({ id: EXP_ID });
     expenseWriter.create.mockResolvedValueOnce({ id: EXP_ID, isNew: false });

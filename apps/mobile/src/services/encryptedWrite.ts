@@ -3,8 +3,8 @@
  */
 import { ENCRYPTION_FIELDS } from '@budget/shared-utils';
 import { api } from './api';
-import { canEncryptFor, getAccountEncryptionTier, maybeDecrypt, maybeEncrypt } from './encryptionHelper';
-import { isRowReadable, markReadable } from './readableRows';
+import { EncryptionLockedError, keyForWrite, maybeDecrypt, maybeEncrypt, type SealOptions } from './encryptionHelper';
+import { isRowReadable, isUnopened, markReadable } from './readableRows';
 
 /**
  * Stored by the server where a name is required. Unique per row (tags and categories
@@ -42,10 +42,10 @@ export async function withSealedValues(
   id: string,
   accountId: string,
   keepLocation = false,
+  options: SealOptions = {},
 ): Promise<Record<string, any>> {
   if (entityType !== 'expense' && entityType !== 'income') return source;
-  if (isRowReadable(entityType, id) || !canEncryptFor(accountId)) return source;
-  if ((await getAccountEncryptionTier(accountId)) === 0) return source;
+  if (isRowReadable(entityType, id) || !(await keyForWrite(accountId, options))) return source;
 
   let stored: Record<string, any>;
   try {
@@ -66,6 +66,8 @@ export async function withSealedValues(
     return source;
   }
   const opened = await maybeDecrypt(entityType, stored, accountId);
+  // Sealing the blanks would replace values this device cannot see.
+  if (isUnopened(opened)) throw new EncryptionLockedError();
   return { ...source, ...Object.fromEntries(missing.map((f) => [f, opened[f]])) };
 }
 
@@ -80,13 +82,14 @@ export async function sendUpdate<T>(
   row: object & { id: string },
   accountId: string,
   send: (body: any) => Promise<T>,
+  options: SealOptions = {},
 ): Promise<T> {
   const config = ENCRYPTION_FIELDS[entityType];
   const fields = config ? [...config.tier1, ...config.tier2] : [];
   const touched = Object.keys(updates).some(
     (k) => fields.includes(k) || (k === 'location' && fields.includes('locationName')),
   );
-  if (!touched || !accountId || !canEncryptFor(accountId)) return send(updates);
+  if (!touched || !(await keyForWrite(accountId, options))) return send(updates);
 
   const source = await withSealedValues(
     entityType,
@@ -94,12 +97,13 @@ export async function sendUpdate<T>(
     row.id,
     accountId,
     Object.keys(updates).includes('location'),
+    options,
   );
   // A name this device never decrypted: a payload built from this row would seal the
   // placeholder over the real values. The server prunes what the edit changes.
   if (typeof source.name === 'string' && source.name.startsWith('enc:')) return send(updates);
   const data = Object.fromEntries(fields.map((f) => [f, source[f]]));
-  return maybeEncrypt(entityType, data, accountId).then(
+  return maybeEncrypt(entityType, data, accountId, options).then(
     ({ payload, encryptedPayload, encryptionKeyVersion }) => {
       if (!encryptedPayload) return send(updates);
       const body: Record<string, any> = { ...updates, encryptedPayload, encryptionKeyVersion };

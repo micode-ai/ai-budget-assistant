@@ -3000,10 +3000,10 @@ Previous: Achievements & Gamification | Back to Index
   {
     id: '15-encryption',
     title: `End-to-End Encryption`,
-    description: `Protect your financial data with end-to-end encryption (E2EE). All sensitive information is encrypted on your device before being sent to the server — no one except you (and your shared account members) can read it.`,
+    description: `Protect your financial data with end-to-end encryption (E2EE). The fields listed below are encrypted on your device before being sent to the server — no one except you (and your shared account members) can read them.`,
     body: `# End-to-End Encryption
 
-> Protect your financial data with end-to-end encryption (E2EE). All sensitive information is encrypted on your device before being sent to the server — no one except you (and your shared account members) can read it.
+> Protect your financial data with end-to-end encryption (E2EE). The fields listed below are encrypted on your device before being sent to the server — no one except you (and your shared account members) can read them.
 
 ## Overview
 
@@ -3037,7 +3037,7 @@ To unlock:
 3. Enter your encryption passphrase
 4. Your data becomes readable again
 
-On the phone, a new or renamed tag or project made on an encrypted account is kept on the device until encryption is unlocked, and is sent after that. It is never uploaded as readable text.
+While encryption is locked, nothing readable is sent from an encrypted account. When you save a change, the app asks for your encryption passphrase. If you choose **Not now**, the change stays only on this device. On the web, do not close the page before you unlock.
 
 ## What Gets Encrypted
 
@@ -3049,7 +3049,7 @@ Encryption works in two tiers:
 |---|---|
 | Expense descriptions and notes | Yes |
 | Location names | Yes |
-| Receipt data | Yes |
+| Receipt items and photos | No |
 | Category names | Yes |
 | Tag names | Yes |
 | Project names and descriptions | Yes |
@@ -3061,6 +3061,8 @@ Encryption works in two tiers:
 For names that are required (categories, tags, projects, budgets) the server receives a code instead. Anything the server writes itself, such as reports or bot replies, shows that code in place of the name.
 
 ### Tier 2 — Full Encryption (opt-in)
+
+Tier 2 cannot be switched on in the app yet.
 
 Everything in Tier 1, plus:
 
@@ -3077,10 +3079,12 @@ Everything in Tier 1, plus:
 If you forget your passphrase but have your Recovery Key:
 
 1. Open **Settings** > **Security**
-2. Tap **Recover**
+2. Tap **Forgot your passphrase?**
 3. Enter your Recovery Key
 4. Set a new passphrase
 5. A new Recovery Key is generated — save it again
+
+If your Recovery Key was issued by an app version before 1.64, it does not work. Unlock encryption, open **Settings** > **Security** and tap **Create a new recovery key**.
 
 ## Resetting Encryption
 
@@ -3098,8 +3102,8 @@ When encryption is enabled for a shared account:
 
 - The **account owner** must grant encryption keys to each member
 - New members can see metadata (amounts, dates, categories) but **cannot read encrypted text fields** until the owner grants access
-- Key granting happens when the owner opens the app and approves pending members
-- When a member is **removed** from a shared account, keys are rotated for security — the removed member can no longer decrypt new data
+- Each member sets up encryption in their own app first. The key is then passed on automatically the next time the owner unlocks encryption
+- A member who is **removed** loses access to the account. The key itself is not changed
 
 ## Impact on App Features
 

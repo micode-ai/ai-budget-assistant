@@ -67,6 +67,7 @@ jest.mock('@/services/api', () => ({
 }));
 
 jest.mock('@/services/encryptionHelper', () => ({
+  keyForWrite: jest.fn(async () => null),
   maybeEncrypt: jest.fn(async (_e: unknown, x: unknown) => x),
   maybeDecrypt: jest.fn(async (_e: unknown, x: unknown) => x),
 }));

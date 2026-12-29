@@ -265,6 +265,12 @@ describe('checkCategorySpikes', () => {
     expect(detectors.detectPriceIncrease).not.toHaveBeenCalled();
   });
 
+  it('leaves private expenses out, so an alert never names their category', async () => {
+    const { service, prisma } = makeService();
+    await service.checkCategorySpikes('acc-1', 'user-1', ['e-1']);
+    expect(prisma.expense.findMany.mock.calls[0][0].where).toMatchObject({ isPrivate: false });
+  });
+
   it('no-ops on an empty id list and never throws', async () => {
     const { service, prisma, detectors } = makeService();
     await service.checkCategorySpikes('acc-1', 'user-1', []);

@@ -36,11 +36,14 @@ export class ChartDigestCron {
         try {
           const cadence = row.cadence as ChartDigestCadence;
           const tz = row.user.timezone;
-          if (!isChartDigestDue({ now, timeZone: tz, cadence, day: row.day, hour: row.hour, lastSentAt: row.lastSentAt })) continue;
-          const acquired = await this.cache.setIfAbsent(`cd:${row.id}:${chartDigestPeriodKey(now, tz, cadence)}`, LOCK_TTL_SEC);
+          if (!isChartDigestDue({ now, timeZone: tz, cadence, day: row.day, hour: row.hour, lastSentAt: row.lastSentAt, createdAt: row.createdAt })) continue;
+          const lockKey = `cd:${row.id}:${chartDigestPeriodKey(now, tz, cadence)}`;
+          const acquired = await this.cache.setIfAbsent(lockKey, LOCK_TTL_SEC);
           if (!acquired) continue;
           attempted += 1;
-          await this.service.runOne(row, now);
+          const outcome = await this.service.runOne(row, now);
+          // Nothing was delivered: give the slot back for the next sweeps inside RETRY_HOURS.
+          if (outcome === 'failed') await this.cache.del(lockKey);
         } catch (err) {
           this.logger.warn(`ChartDigestCron.run failed for ${row.id}: ${err instanceof Error ? err.message : err}`);
         }

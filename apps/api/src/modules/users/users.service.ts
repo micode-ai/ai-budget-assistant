@@ -330,6 +330,10 @@ export class UsersService {
   }
 
   async updateAiResponseMode(userId: string, mode: string) {
+    const validModes = ['simple', 'balanced', 'expert'];
+    if (!validModes.includes(mode)) {
+      throw new BadRequestException(`Invalid AI response mode: ${mode}. Must be one of: ${validModes.join(', ')}`);
+    }
     return this.prisma.user.update({
       where: { id: userId },
       data: { aiResponseMode: mode },

@@ -1,3 +1,4 @@
+import { ForbiddenException } from '@nestjs/common';
 import { InvestmentInsightsService } from './investment-insights.service';
 
 function makeDeps(overrides: any = {}) {
@@ -23,9 +24,11 @@ function makeDeps(overrides: any = {}) {
     getTransactions: jest.fn().mockResolvedValue([]),
     ...overrides.investmentsService,
   } as any;
-  const subscriptionsService = { trackAiUsage: jest.fn().mockResolvedValue(undefined), ...overrides.subscriptionsService } as any;
+  const subscriptionsService = { trackAiUsage: jest.fn().mockResolvedValue(undefined), refundAiUsage: jest.fn().mockResolvedValue(undefined), ...overrides.subscriptionsService } as any;
 
-  const service = new InvestmentInsightsService(configService, prisma as any, investmentsService, subscriptionsService);
+  const service = new InvestmentInsightsService(configService, prisma as any, investmentsService, subscriptionsService, {
+    getAllRates: jest.fn().mockResolvedValue({ rates: {} }),
+  } as any);
   return { service, prisma, investmentsService, subscriptionsService };
 }
 
@@ -38,7 +41,7 @@ describe('InvestmentInsightsService.getInvestmentInsights', () => {
         title: 'Too concentrated',
         description: 'desc',
         severity: 'warning',
-        chartConfig: {},
+        chartConfig: { chartType: 'donut', cacheKey: 'investment:en' },
         actionSuggestion: 'diversify',
         createdAt: new Date('2026-01-01T00:00:00.000Z'),
       },
@@ -50,7 +53,8 @@ describe('InvestmentInsightsService.getInvestmentInsights', () => {
     const result = await service.getInvestmentInsights('acc-1', 'en', 'u1');
 
     expect(result.insights).toHaveLength(1);
-    expect(result.insights[0]).toMatchObject({ id: 'i-1', insightType: 'concentration_risk' });
+    expect(result.insights[0]).toMatchObject({ id: 'i-1', insightType: 'concentration_risk', chartConfig: { chartType: 'donut' } });
+    expect(result.insights[0].chartConfig).not.toHaveProperty('cacheKey');
     expect(investmentsService.getPortfolioSummary).not.toHaveBeenCalled();
   });
 
@@ -65,7 +69,7 @@ describe('InvestmentInsightsService.getInvestmentInsights', () => {
     expect(openaiCreate).not.toHaveBeenCalled();
   });
 
-  it('generates insights from a non-empty portfolio, validates insightType, and tracks AI usage only after a successful call', async () => {
+  it('generates insights from a non-empty portfolio, validates insightType, and tracks AI usage', async () => {
     const { service, prisma, subscriptionsService } = makeDeps({
       investmentsService: {
         getPortfolioSummary: jest.fn().mockResolvedValue({
@@ -110,7 +114,11 @@ describe('InvestmentInsightsService.getInvestmentInsights', () => {
 
     expect(result.insights).toHaveLength(2);
     expect(prisma.generatedInsight.create).toHaveBeenNthCalledWith(1, expect.objectContaining({
-      data: expect.objectContaining({ insightType: 'concentration_risk', severity: 'critical' }),
+      data: expect.objectContaining({
+        insightType: 'concentration_risk',
+        severity: 'critical',
+        chartConfig: expect.objectContaining({ cacheKey: 'investment:en' }),
+      }),
     }));
     // Unknown insightType from the model falls back to 'concentration_risk' rather than being dropped or crashing
     expect(prisma.generatedInsight.create).toHaveBeenNthCalledWith(2, expect.objectContaining({
@@ -141,7 +149,7 @@ describe('InvestmentInsightsService.getInvestmentInsights', () => {
   });
 
   it('returns an empty insights array (never throws) when the OpenAI call itself rejects', async () => {
-    const { service } = makeDeps({
+    const { service, subscriptionsService } = makeDeps({
       investmentsService: {
         getPortfolioSummary: jest.fn().mockResolvedValue({
           summary: {
@@ -158,6 +166,41 @@ describe('InvestmentInsightsService.getInvestmentInsights', () => {
     await expect(service.getInvestmentInsights('acc-1', 'en', 'u1')).resolves.toEqual(
       expect.objectContaining({ insights: [] }),
     );
+    expect(subscriptionsService.refundAiUsage).toHaveBeenCalledWith('u1', 'investment_insights', expect.any(Number), 'acc-1');
+  });
+
+  const oneHolding = {
+    getPortfolioSummary: jest.fn().mockResolvedValue({
+      summary: {
+        totalValue: 100, totalInvested: 100, totalPnL: 0, totalPnLPercent: 0,
+        holdings: [{ symbol: 'AAPL', name: 'Apple', assetType: 'stock', quantity: 1, averageCostBasis: 100, currentPrice: 100, marketValue: 100, totalInvested: 100, pnl: 0, pnlPercent: 0, allocationPercent: 100 }],
+      },
+    }),
+  };
+
+  it('an exhausted quota is reported to the caller and the model is not called', async () => {
+    const { service } = makeDeps({
+      investmentsService: oneHolding,
+      subscriptionsService: { trackAiUsage: jest.fn().mockRejectedValue(new ForbiddenException('limit')) },
+    });
+    const create = jest.fn();
+    (service as any).openai = { chat: { completions: { create } } };
+
+    await expect(service.getInvestmentInsights('acc-1', 'en', 'u1')).rejects.toThrow(ForbiddenException);
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  it('does not answer from insights cached in another language', async () => {
+    const { service, prisma } = makeDeps({ investmentsService: oneHolding });
+    prisma.generatedInsight.findMany.mockResolvedValue([
+      { id: 'i-1', insightType: 'fee_impact', chartConfig: { cacheKey: 'investment:en' }, createdAt: new Date() },
+    ]);
+    const create = jest.fn().mockResolvedValue({ choices: [{ message: { content: '{"insights":[]}' } }] });
+    (service as any).openai = { chat: { completions: { create } } };
+
+    await service.getInvestmentInsights('acc-1', 'nl', 'u1');
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(create.mock.calls[0][0].messages[0].content).toContain('Write ALL content in Dutch');
   });
 });
 

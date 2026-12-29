@@ -1,3 +1,4 @@
+import { ForbiddenException } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { AccountsService } from './accounts.service';
 import { AccountMembersService } from './account-members.service';
@@ -56,6 +57,13 @@ describe('AccountMembersService', () => {
         where: { accountId: 'acc-1', userId: 'user-1' },
         data: { paymentMethod: 'revolut', paymentHandle: 'jdoe' },
       });
+    });
+
+    it('refuses a caller who is not a member', async () => {
+      mockPrisma.accountMember.updateMany.mockResolvedValue({ count: 0 });
+      await expect(
+        service.updatePaymentInfo('acc-1', 'stranger', { paymentMethod: 'revolut', paymentHandle: 'jdoe' }),
+      ).rejects.toThrow(ForbiddenException);
     });
   });
 

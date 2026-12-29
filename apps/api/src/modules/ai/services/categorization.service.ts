@@ -77,38 +77,49 @@ export class CategorizationService {
   async suggestFromHistory(
     accountId: string,
     description: string,
+    kind: 'expense' | 'income' = 'expense',
   ): Promise<{ categoryId: string; categoryName: string; confidence: number } | null> {
     if (!description || description.trim().length < 2) return null;
 
     const searchTerm = description.trim().toLowerCase();
 
-    // Find recent expenses with similar descriptions
-    const recentExpenses = await this.prisma.expense.findMany({
-      where: {
-        accountId,
-        isDeleted: false,
-        categoryId: { not: null },
-        category: { isArchived: false },
-        description: { not: null },
-      },
-      select: { categoryId: true, description: true, category: { select: { name: true } } },
-      orderBy: { createdAt: 'desc' },
-      take: 200,
-    });
+    // Find recent records of the same kind with similar descriptions
+    const where = {
+      accountId,
+      isDeleted: false,
+      categoryId: { not: null },
+      category: { isArchived: false },
+      description: { not: null },
+    };
+    const orderBy = { createdAt: 'desc' as const };
+    const recentRows =
+      kind === 'income'
+        ? await this.prisma.income.findMany({
+            where,
+            select: { categoryId: true, description: true, category: { select: { name: true } } },
+            orderBy,
+            take: 200,
+          })
+        : await this.prisma.expense.findMany({
+            where,
+            select: { categoryId: true, description: true, category: { select: { name: true } } },
+            orderBy,
+            take: 200,
+          });
 
     // Count category frequency for matching descriptions
     const categoryFrequency = new Map<string, { count: number; name: string }>();
     let totalMatches = 0;
 
-    for (const expense of recentExpenses) {
-      if (!expense.categoryId || !expense.description) continue;
-      const expenseDesc = expense.description.toLowerCase();
+    for (const row of recentRows) {
+      if (!row.categoryId || !row.description) continue;
+      const rowDesc = row.description.toLowerCase();
 
       // Match if descriptions are similar (contains or Levenshtein-like)
-      if (expenseDesc.includes(searchTerm) || searchTerm.includes(expenseDesc)) {
-        const current = categoryFrequency.get(expense.categoryId) || { count: 0, name: expense.category?.name || '' };
+      if (rowDesc.includes(searchTerm) || searchTerm.includes(rowDesc)) {
+        const current = categoryFrequency.get(row.categoryId) || { count: 0, name: row.category?.name || '' };
         current.count += 1;
-        categoryFrequency.set(expense.categoryId, current);
+        categoryFrequency.set(row.categoryId, current);
         totalMatches++;
       }
     }
@@ -226,10 +237,10 @@ If no currency is stated or shown by a symbol, return null for currency.`;
     });
     const { model: aiModel } = resolveAiModel(userPref?.aiModel);
 
-    const historySuggestion = await this.suggestFromHistory(accountId, text);
+    const historySuggestion = await this.suggestFromHistory(accountId, text, 'income');
     const embeddingHint = historySuggestion
       ? null
-      : await this.embeddingService.matchCategory(accountId, text).catch(() => null);
+      : await this.embeddingService.matchCategory(accountId, text, undefined, 'income').catch(() => null);
 
     const categories = await this.prisma.category.findMany({
       where: {

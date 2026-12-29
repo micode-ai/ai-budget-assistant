@@ -207,7 +207,7 @@ Content-Type: application/json
 { "email": "user@example.com" }
 ```
 
-**Ответ** `200 OK` — всегда `{ "message": "If this email is unverified, a new code has been sent" }`, зарегистрирован адрес или нет. Неподтверждённый пользователь получает не более 3 кодов за 15 минут, затем `429`.
+**Ответ** `200 OK` — всегда `{ "message": "If this email is unverified, a new code has been sent" }`, зарегистрирован адрес или нет. Не более 3 запросов на адрес за 15 минут, затем `429` — в том числе для незарегистрированного адреса.
 
 ### Вход через Google
 
@@ -900,7 +900,7 @@ GET /accounts/invitations/mine
 Authorization: Bearer <token>
 ```
 
-Ожидающие приглашения, адресованные пользователю по id или e-mail, сначала новые: `[{ "id", "accountId", "accountName", "accountType", "inviterName", "role", "createdAt" }]`. Приглашение с истёкшим сроком может оставаться в списке; ответ на него — `400`.
+Ожидающие приглашения, адресованные пользователю по id или e-mail, сначала новые: `[{ "id", "accountId", "accountName", "accountType", "inviterName", "role", "createdAt" }]`. Просроченные приглашения и приглашения в удалённый аккаунт в список не попадают; ответ на них — `400`.
 
 ### Ответить на приглашение
 
@@ -2359,7 +2359,7 @@ X-Account-Id: <account-uuid>
 }
 ```
 
-Суммы складываются как записаны, без пересчёта валют. У проекта без бюджета `budgetRemaining` равен `null`; расходы без категории собраны под `categoryId: "uncategorized"`.
+Итоги — в `currencyCode`: в валюте проекта, а если её нет, в валюте пользователя. Запланированные расходы не учитываются. Сумма без известного курса не входит в итог, и тогда `fxApproximate` равен `true`. У проекта без бюджета `budgetRemaining` равен `null`; расходы без категории собраны под `categoryId: "uncategorized"`.
 
 ---
 
@@ -2393,7 +2393,7 @@ Content-Type: application/json
 }
 ```
 
-Закрыто для viewer. Список заменяет прежнее разделение. `:id` — только серверный id. `categoryId` — серверный id, `clientId` или название категории; `400`, если такой категории в аккаунте нет. Число частей и совпадение их суммы с суммой расхода маршрут не проверяет, поэтому это должен делать клиент. Разделить приватный расход другого участника нельзя.
+Закрыто для viewer. Список заменяет прежнее разделение. `:id` — серверный id или `clientId`. `categoryId` — серверный id, `clientId` или название категории; `400`, если такой категории в аккаунте нет. Если части не дают в сумме расход, они пропорционально подгоняются под него; все нули — `400`. Пустой список удаляет разделение. Разделить приватный расход другого участника нельзя.
 
 **Ответ** `201 Created` — расход целиком; разделение лежит в `categorySplits`:
 ```json
@@ -3583,7 +3583,7 @@ X-Account-Id: <account-uuid>
 **Параметры запроса**
 | Параметр | Тип | Описание |
 |----------|-----|----------|
-| `language` | string | Код языка ответа (en, ru, de, es, fr, pl, ua, pt, br); для остальных ответ на английском |
+| `language` | string | Код языка ответа (en, ru, de, es, fr, pl, ua, be, nl, pt, br); для остальных ответ на английском |
 
 **Ответ** `200 OK`
 ```json
@@ -3613,7 +3613,7 @@ X-Account-Id: <account-uuid>
 }
 ```
 
-**Примечание:** Охватывает текущий календарный месяц, до 5 инсайтов. `insightType` — `anomaly_spike`, `category_comparison`, `trend_change`, `budget_burndown` или `savings_opportunity`; `severity` — `info`, `warning` или `critical`. Результаты кешируются на 24 часа для аккаунта независимо от `language`. Аккаунт с шифрованием уровня 2 получает пустой список и `encryptionRestricted: true`; список пуст и при неудачной генерации.
+**Примечание:** Охватывает текущий календарный месяц, до 5 инсайтов. `insightType` — `anomaly_spike`, `category_comparison`, `trend_change`, `budget_burndown` или `savings_opportunity`; `severity` — `info`, `warning` или `critical`. Результаты кешируются на 24 часа для аккаунта, языка и валюты. Аккаунт с шифрованием уровня 2 получает пустой список и `encryptionRestricted: true`; список пуст и при неудачной генерации.
 
 ---
 
@@ -4494,7 +4494,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Сначала ищет в истории аккаунта, затем обращается к модели. **Ответ** `200 OK` — `{ "categoryId", "categoryName", "confidence", "source": "history" | "ai" }`.
+Сначала ищет в истории аккаунта, затем обращается к модели. **Ответ** `200 OK` — `{ "categoryId", "categoryName", "confidence", "source": "history" | "ai" }`. Ответ из истории бесплатный, обращение к модели стоит половину AI-кредита. Не более 30 запросов в минуту; пустой `description` — `400`.
 
 ### Проверка дубликата чека
 
@@ -4643,7 +4643,7 @@ X-Account-Id: <account-uuid>
 }
 ```
 
-В `topExpenses` до 10 строк. `trends` — проценты: к предыдущему периоду и к среднему за три предыдущих календарных месяца. Возвраты уменьшают траты. Суммы складываются как записаны, без пересчёта валют; разбивку по валютам даёт `expensesByCurrency`. В аккаунте tier-2 приходит та же структура с нулями и `"encryptionRestricted": true`.
+В `topExpenses` до 10 строк. `trends` — проценты: к предыдущему периоду и к среднему за три предыдущих календарных месяца. Возвраты уменьшают траты. Запланированные расходы не учитываются. Итоги — в валюте пользователя (`currencyCode`); сумма без известного курса не входит в итог, и тогда `fxApproximate` равен `true`. Разбивку без пересчёта даёт `expensesByCurrency`. В аккаунте tier-2 приходит та же структура с нулями и `"encryptionRestricted": true`.
 
 ### Тренды расходов
 
@@ -4871,7 +4871,7 @@ Authorization: Bearer <token>
 ]
 ```
 
-Еженедельный график приходит в понедельник за период `this_week`, ежемесячный — 1-го числа за `last_month`; оба в 08:00 по часовому поясу пользователя. `lastSentAt` равен `null` до первой успешной отправки. `DELETE` возвращает `{ "success": true }` или `404`, если расписание принадлежит не вызывающему.
+Еженедельный график приходит в понедельник за только что закончившуюся неделю, ежемесячный — 1-го числа за `last_month`; оба в 08:00 по часовому поясу пользователя, при сбое отправка повторяется до 3 часов. После выхода пользователя из аккаунта ничего не отправляется. `lastSentAt` равен `null` до первой успешной отправки. `DELETE` возвращает `{ "success": true }` или `404`, если расписание принадлежит не вызывающему.
 
 ---
 
@@ -5141,7 +5141,7 @@ bankName=Example Bank
 notes=CSV-экспорт из мобильного приложения
 ```
 
-Максимальный размер файла: 5 МБ.
+Максимальный размер файла: 5 МБ. Не более 5 запросов за 10 минут.
 
 **Ответ** `201 Created`
 ```json
@@ -5999,7 +5999,7 @@ X-Account-Id: <account-uuid>
 Тип и `severity` (`info`, `warning`, `critical`) выбирает модель. Её ориентиры: critical — один актив больше 40%, позиция упала более чем на 30%, один тип активов больше 70%; warning — соответственно 25–40%, 15–30% и 50–70%; остальное — info.
 
 **Примечания:**
-- До 5 инсайтов, кэш на аккаунт на 24 часа; язык текста в кэше не меняется от параметра `language`
+- До 5 инсайтов, кэш на аккаунт и язык на 24 часа
 - Генерация стоит 2.5 ИИ-кредита, умноженных на коэффициент выбранной пользователем модели; ответ из кэша и пустой портфель бесплатны
 - `insights` — пустой массив, если портфель пуст или генерация не удалась
 - Доступно на всех тарифах подписки
@@ -6419,7 +6419,7 @@ Content-Type: application/json
 { "priceId": "STRIPE_PRO_MONTHLY_PRICE_ID_PLN", "successUrl": "https://api.ai-budget.pl/api/v1/subscriptions/redirect?target=budget://subscription/success", "cancelUrl": "https://api.ai-budget.pl/api/v1/subscriptions/redirect?target=budget://subscription/cancel" }
 ```
 
-`priceId` — это `priceEnvKey` из [списка тарифов](#список-тарифов), а не id цены в Stripe; принимаются только ключи, предложенные для валюты пользователя, и ключи USD. Подписка начинается с 7-дневного пробного периода.
+`priceId` — это `priceEnvKey` из [списка тарифов](#список-тарифов), а не id цены в Stripe; принимаются только ключи, предложенные для валюты пользователя, и ключи USD. Подписка начинается с 7-дневного пробного периода, для приглашённых пользователей — с 14-дневного.
 
 **Ответ** `201 Created` — `{ "sessionId", "url" }`. `400`, если ключ не предлагался, цена не настроена или подписка уже активна (тогда нужен портал).
 
@@ -7579,7 +7579,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `200 OK` — `DebtSummaryResponse` (`packages/shared-types/src/dto/debt.ts`): `{ "lent": DebtSummary[], "borrowed": DebtSummary[], "totals": { "totalLent", "totalBorrowed", "totalLentRemaining", "totalBorrowedRemaining", "currencyCode" } }`. Итоги складывают суммы как есть, без пересчёта, а `currencyCode` — это валюта первого долга (`USD`, если долгов нет), поэтому при долгах в разных валютах опирайтесь на списки.
+**Ответ** `200 OK` — `DebtSummaryResponse` (`packages/shared-types/src/dto/debt.ts`): `{ "lent": DebtSummary[], "borrowed": DebtSummary[], "totals": { "totalLent", "totalBorrowed", "totalLentRemaining", "totalBorrowedRemaining", "currencyCode" } }`. Итоги — в валюте отображения пользователя, она указана в `currencyCode`. Долг без известного курса не входит в итог, и тогда `totals.fxApproximate` равен `true`; в списках у каждого долга своя валюта.
 
 ### Напоминания о долгах
 
@@ -7644,7 +7644,7 @@ GET /purchase-requests/pending-count
 GET /purchase-requests/:id
 ```
 
-`status`: `PENDING`, `APPROVED`, `REJECTED`, `PURCHASED`, `EXPIRED` (последний сейчас нигде не выставляется). `pending-count` отвечает просто числом.
+`status`: `PENDING`, `APPROVED`, `REJECTED`, `PURCHASED`, `EXPIRED` (выставляется при первом чтении или голосовании после `expiresAt`). `pending-count` отвечает просто числом.
 
 ```http
 POST /purchase-requests
@@ -7695,22 +7695,23 @@ Content-Type: application/json
 
 ## Шифрование
 
-Управление ключами сквозного шифрования. Все маршруты защищены JWT и не используют `X-Account-Id`: сервис проверяет, что вызывающий состоит в аккаунте из пути, а `enable`, `grant-key`, `pending-grants` и `rotate-key` доступны только его владельцу (иначе `403`). Полный протокол и тела запросов: [ENCRYPTION.md](ENCRYPTION.md).
+Управление ключами сквозного шифрования. Все маршруты защищены JWT и не используют `X-Account-Id`: сервис проверяет, что вызывающий состоит в аккаунте из пути, а `enable` и `rotate-key` доступны только его владельцу; для `grant-key` нужен свой ключ, и не владелец может передать его только владельцу (иначе `403`). Полный протокол и тела запросов: [ENCRYPTION.md](ENCRYPTION.md).
 
 | Метод | Путь | Назначение |
 |-------|------|------------|
-| `POST` | `/encryption/setup` | Создать/обновить профиль шифрования |
+| `POST` | `/encryption/setup` | Создать профиль шифрования; `409`, если он уже настроен |
 | `GET` | `/encryption/profile` | Получить профиль (вход с нового устройства) |
-| `DELETE` | `/encryption/profile` | Сбросить профиль |
-| `POST` | `/encryption/account/:accountId/enable` | Включить E2EE для аккаунта (владелец) |
+| `DELETE` | `/encryption/profile` | Сбросить профиль и удалить ключи аккаунтов пользователя |
+| `POST` | `/encryption/account/:accountId/enable` | Включить E2EE для аккаунта (владелец); `409`, если действующий ключ уже есть |
 | `GET` | `/encryption/account/:accountId/key` | Обёрнутый ключ аккаунта для пользователя |
 | `GET` | `/encryption/account/:accountId/status` | Уровень, версия ключа, нужна ли ротация |
-| `POST` | `/encryption/account/:accountId/grant-key` | Выдать ключ новому участнику (владелец) |
-| `GET` | `/encryption/account/:accountId/pending-grants` | Участники, ожидающие ключа (владелец) |
+| `POST` | `/encryption/account/:accountId/grant-key` | Выдать ключ участнику, у которого его нет (у кого ключ есть) |
+| `GET` | `/encryption/account/:accountId/pending-grants` | Участники, ожидающие ключа; не владелец видит только владельцев |
 | `POST` | `/encryption/account/:accountId/rotate-key` | Ротация ключа аккаунта (владелец) |
 | `GET` | `/encryption/members/:accountId/public-keys` | Публичные ключи X25519 участников |
 | `POST` | `/encryption/recovery/setup` | Сохранить хэш ключа восстановления и обёрнутый мастер-ключ |
-| `POST` | `/encryption/recovery/recover` | Восстановить доступ ключом восстановления (лимит в Redis: 5 попыток за 15 мин на e-mail) |
+| `POST` | `/encryption/recovery/recover` | Восстановить доступ ключом восстановления (лимит в Redis: 5 попыток за 15 мин на пользователя) |
+| `POST` | `/encryption/recovery/complete` | Сохранить вместе профиль с новой парольной фразой, ключ восстановления и заново обёрнутые ключи аккаунтов |
 
 ---
 

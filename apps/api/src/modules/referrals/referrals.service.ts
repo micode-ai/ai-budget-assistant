@@ -93,19 +93,6 @@ export class ReferralsService {
         },
       });
 
-      const subscription = await this.prisma.subscription.findUnique({
-        where: { userId: referredUserId },
-      });
-
-      if (subscription?.trialEnd) {
-        const extendedTrialEnd = new Date(subscription.trialEnd);
-        extendedTrialEnd.setDate(extendedTrialEnd.getDate() + 7);
-        await this.prisma.subscription.update({
-          where: { userId: referredUserId },
-          data: { trialEnd: extendedTrialEnd },
-        });
-      }
-
       const referred = await this.prisma.user.findUnique({
         where: { id: referredUserId },
         select: { name: true },

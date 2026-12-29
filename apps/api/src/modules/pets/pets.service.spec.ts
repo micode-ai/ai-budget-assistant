@@ -43,6 +43,12 @@ describe('PetsService', () => {
     expect(h.fxApproximate).toBe(false);
   });
 
+  it('history leaves out planned expenses', async () => {
+    const { service, prisma } = make();
+    await service.getHistory('a1', 'p1', 12, 'PLN');
+    expect(prisma.petCost.findMany.mock.calls[0][0].where.expense).toEqual({ accountId: 'a1', isDeleted: false, isPlanned: false });
+  });
+
   it('a manual cost (single and bulk) is written with source null so a rule never overwrites it', async () => {
     const { service, prisma } = make([], [{ id: 'e1' }]);
     prisma.expense.findFirst.mockResolvedValue({ id: 'e9', categoryId: 'c1' });

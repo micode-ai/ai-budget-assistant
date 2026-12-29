@@ -17,6 +17,7 @@ import {
   RotateAccountKeyDto,
   SetupRecoveryDto,
   RecoverEncryptionDto,
+  CompleteRecoveryDto,
 } from './dto';
 import { AuthenticatedRequest } from '../../common/types';
 
@@ -89,8 +90,8 @@ export class EncryptionController {
     @Param('accountId') accountId: string,
     @Body() dto: GrantKeyDto,
   ) {
-    await this.encryptionService.assertAccountAccess(accountId, req.user.id, 'owner');
-    return this.encryptionService.grantKey(accountId, req.user.id, dto);
+    const role = await this.encryptionService.assertAccountAccess(accountId, req.user.id);
+    return this.encryptionService.grantKey(accountId, req.user.id, role, dto);
   }
 
   @Get('account/:accountId/pending-grants')
@@ -98,8 +99,8 @@ export class EncryptionController {
     @Req() req: AuthenticatedRequest,
     @Param('accountId') accountId: string,
   ) {
-    await this.encryptionService.assertAccountAccess(accountId, req.user.id, 'owner');
-    return this.encryptionService.getPendingGrants(accountId);
+    const role = await this.encryptionService.assertAccountAccess(accountId, req.user.id);
+    return this.encryptionService.getPendingGrants(accountId, role);
   }
 
   @Post('account/:accountId/rotate-key')
@@ -134,7 +135,12 @@ export class EncryptionController {
   }
 
   @Post('recovery/recover')
-  async recover(@Body() dto: RecoverEncryptionDto) {
-    return this.encryptionService.recover(dto);
+  async recover(@Req() req: AuthenticatedRequest, @Body() dto: RecoverEncryptionDto) {
+    return this.encryptionService.recover(req.user.id, dto);
+  }
+
+  @Post('recovery/complete')
+  async completeRecovery(@Req() req: AuthenticatedRequest, @Body() dto: CompleteRecoveryDto) {
+    return this.encryptionService.completeRecovery(req.user.id, dto);
   }
 }

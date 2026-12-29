@@ -3,7 +3,7 @@ import { ReceiptVaultExportService } from './receipt-vault-export.service';
 import { ExpenseWorthItService } from './expense-worth-it.service';
 import { TransactionRevisionsService } from '../transaction-revisions/transaction-revisions.service';
 import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication, ValidationPipe, CanActivate, ExecutionContext } from '@nestjs/common';
+import { INestApplication, ValidationPipe, CanActivate, ExecutionContext, RequestMethod } from '@nestjs/common';
 import * as request from 'supertest';
 import { ExpensesController } from './expenses.controller';
 import { ExpensesService } from './expenses.service';
@@ -17,7 +17,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 import { TripArchivedGuard } from '../accounts/guards/trip-archived.guard';
 import { ViewerBlockGuard } from '../accounts/guards/account-role.guard';
-import { GUARDS_METADATA } from '@nestjs/common/constants';
+import { GUARDS_METADATA, METHOD_METADATA } from '@nestjs/common/constants';
 
 // Authenticate + attach account context so the class guards and the inline
 // ViewerBlockGuard let the request through to the handler.
@@ -36,6 +36,7 @@ describe('ExpensesController routing', () => {
   const expensesService = {
     update: jest.fn().mockResolvedValue({ id: 'exp-123', currencyCode: 'PLN' }),
     findOne: jest.fn(),
+    setSplits: jest.fn().mockResolvedValue({ id: 'exp-123' }),
     create: jest.fn().mockResolvedValue({ expense: { id: 'exp-new' }, isNew: false }),
   };
   const receiptsService = {
@@ -124,6 +125,35 @@ describe('ExpensesController routing', () => {
     expect(expensesService.update).toHaveBeenCalledTimes(1);
     expect(expensesService.update.mock.calls[0][1]).toBe('exp-123');
     expect(expenseBulkService.bulkUpdate).not.toHaveBeenCalled();
+  });
+
+  it('POST /expenses/:id/splits validates the body', async () => {
+    const post = (body: object) => request(app.getHttpServer()).post('/expenses/local-1/splits').send(body);
+    const row = { categoryId: 'c', amount: 5, percentage: 50 };
+
+    // What the app sends: undefined notes are dropped by JSON, null ones are not.
+    expect((await post({ splits: [row, { ...row, notes: null }] })).status).toBe(201);
+    expect((await post({ splits: [] })).status).toBe(201);
+    expect(expensesService.setSplits).toHaveBeenCalledTimes(2);
+
+    for (const body of [{}, { splits: 'x' }, { splits: [{ ...row, amount: -5 }] }, { splits: [{ amount: 5, percentage: 50 }] }]) {
+      expect((await post(body)).status).toBe(400);
+    }
+    expect(expensesService.setSplits).toHaveBeenCalledTimes(2);
+  });
+
+  it('every write route refuses viewers and archived trips', () => {
+    const proto = ExpensesController.prototype as unknown as Record<string, object>;
+    const writes = Object.getOwnPropertyNames(proto).filter((name) => {
+      const method = name === 'constructor' ? undefined : Reflect.getMetadata(METHOD_METADATA, proto[name]);
+      return method !== undefined && method !== RequestMethod.GET;
+    });
+    expect(writes).toEqual(expect.arrayContaining(['mergeExpenses', 'stopRecurring', 'createItem', 'setSplits']));
+    const unguarded = writes.filter((name) => {
+      const guards: unknown[] = Reflect.getMetadata(GUARDS_METADATA, proto[name]) ?? [];
+      return !guards.includes(TripArchivedGuard) || !guards.some((g) => g instanceof ViewerBlockGuard);
+    });
+    expect(unguarded).toEqual([]);
   });
 
   // Long receipt: the global pipe is whitelist + forbidNonWhitelisted, so the

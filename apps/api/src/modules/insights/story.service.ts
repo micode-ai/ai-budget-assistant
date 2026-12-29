@@ -207,6 +207,8 @@ export class StoryService {
     es: 'Spanish',
     fr: 'French',
     pl: 'Polish',
+    be: 'Belarusian',
+    nl: 'Dutch',
     pt: 'European Portuguese',
     br: 'Brazilian Portuguese',
   };
@@ -235,12 +237,12 @@ export class StoryService {
       budgets,
     ] = await Promise.all([
       this.prisma.expense.findMany({
-        where: { accountId, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: periodStart, lte: periodEnd } },
+        where: { accountId, isDeleted: false, isPlanned: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: periodStart, lte: periodEnd } },
         select: { ...EXPENSE_NO_BLOB, category: true },
         orderBy: { amount: 'desc' },
       }),
       this.prisma.expense.findMany({
-        where: { accountId, isDeleted: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: previousPeriodStart, lt: periodStart } },
+        where: { accountId, isDeleted: false, isPlanned: false, ...EXCLUDE_SPLIT_RECEIVABLE, date: { gte: previousPeriodStart, lt: periodStart } },
         select: { ...EXPENSE_NO_BLOB, category: true },
       }),
       this.prisma.income.findMany({

@@ -21,11 +21,11 @@ describe('EncryptionController — path account access (ABA-807)', () => {
 
   const owner: [string, () => Promise<unknown>, string][] = [
     ['enable', () => controller.enableAccountEncryption(req, 'v', {} as any), 'enableAccountEncryption'],
-    ['grant-key', () => controller.grantKey(req, 'v', {} as any), 'grantKey'],
-    ['pending-grants', () => controller.getPendingGrants(req, 'v'), 'getPendingGrants'],
     ['rotate-key', () => controller.rotateAccountKey(req, 'v', {} as any), 'rotateAccountKey'],
   ];
   const member: [string, () => Promise<unknown>, string][] = [
+    ['grant-key', () => controller.grantKey(req, 'v', {} as any), 'grantKey'],
+    ['pending-grants', () => controller.getPendingGrants(req, 'v'), 'getPendingGrants'],
     ['key', () => controller.getAccountKey(req, 'v'), 'getAccountKey'],
     ['status', () => controller.getAccountEncryptionStatus(req, 'v'), 'getAccountEncryptionStatus'],
     ['public-keys', () => controller.getMemberPublicKeys(req, 'v'), 'getMemberPublicKeys'],

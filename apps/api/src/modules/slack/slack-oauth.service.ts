@@ -13,7 +13,7 @@ export interface SlackOAuthResult {
   installedBySlackUserId?: string;
 }
 
-const SCOPES = 'chat:write,im:history,im:read,im:write,files:read';
+const SCOPES = 'chat:write,im:history,im:read,im:write,files:read,files:write';
 
 @Injectable()
 export class SlackOAuthService {

@@ -1,4 +1,4 @@
-import { NotFoundException } from '@nestjs/common';
+import { ConflictException, NotFoundException } from '@nestjs/common';
 import { ProjectsService } from './projects.service';
 
 function makePrisma(overrides: any = {}) {
@@ -194,4 +194,62 @@ describe('ProjectsService — clientId resolution (ABA-374 bug class)', () => {
     const where = prisma.project.findFirst.mock.calls[0][0].where;
     expect(where.OR).toEqual([{ id: 'local-project-9' }, { clientId: 'local-project-9' }]);
   });
+});
+
+describe('ProjectsService.getAnalytics totals', () => {
+  it('counts live spend only, in the project currency', async () => {
+    const date = new Date('2026-07-05');
+    const project = {
+      id: 'p', budget: 1000, currencyCode: 'PLN',
+      projectExpenses: [
+        { expense: { amount: 100, currencyCode: 'PLN', date, categoryId: 'c', category: { name: 'C' } } },
+        { expense: { amount: 50, currencyCode: 'EUR', date, categoryId: 'c', category: { name: 'C' } } },
+        { expense: { amount: 7, currencyCode: 'USD', date, categoryId: 'c', category: { name: 'C' } } },
+      ],
+      projectIncomes: [{ income: { amount: 10, currencyCode: 'EUR', date } }],
+    };
+    const prisma = makePrisma({ project: { findFirst: jest.fn().mockResolvedValue(project) } });
+    const rates = { getRates: jest.fn().mockResolvedValue({ rates: { PLN: 1, EUR: 0.25 } }) };
+    const service = new ProjectsService(prisma as any, makeEmbeddingService() as any, rates as any);
+
+    expect(await service.getAnalytics('acc-1', 'p', 'EUR')).toMatchObject({
+      currencyCode: 'PLN', fxApproximate: true, totalExpenses: 300, totalIncome: 40, netAmount: -260, budgetRemaining: 700,
+      expensesByCategory: [{ categoryId: 'c', amount: 300, count: 2 }],
+      timeline: [{ date: '2026-07-05', expenses: 300, income: 40 }],
+    });
+    const { include } = prisma.project.findFirst.mock.calls[0][0];
+    expect(include.projectExpenses.where.expense).toEqual({ isDeleted: false, isPlanned: false, isSplitReceivable: false });
+    expect(include.projectIncomes.where.income).toEqual({ isDeleted: false, isSplitReceivable: false });
+  });
+});
+
+describe('ProjectsService name conflicts', () => {
+  const taken = () => jest.fn().mockRejectedValue({ code: 'P2002' });
+
+  it('create answers 409 when another project holds the name', async () => {
+    const prisma = makePrisma({
+      project: { findUnique: jest.fn().mockResolvedValue(null), upsert: taken(), findFirst: jest.fn().mockResolvedValue({ isDeleted: true }) },
+    });
+    const error: any = await makeService(prisma).create('a', 'u', { localId: 'l', name: 'Trip' } as any).catch((e) => e);
+    expect(error).toBeInstanceOf(ConflictException);
+    expect(error.getResponse().details).toEqual({ name: 'Trip', conflictIsDeleted: true });
+  });
+
+  it('create returns the row a concurrent request with the same localId made', async () => {
+    const row = { id: 'p', name: 'Trip' };
+    const prisma = makePrisma({
+      project: { findUnique: jest.fn().mockResolvedValueOnce(null).mockResolvedValueOnce(row), upsert: taken() },
+    });
+    expect(await makeService(prisma).create('a', 'u', { localId: 'l', name: 'Trip' } as any)).toBe(row);
+  });
+
+  it('update answers 409 on a taken name', async () => {
+    const prisma = makePrisma({ project: { findFirst: jest.fn().mockResolvedValue({ id: 'p', name: 'Old' }), update: taken() } });
+    await expect(makeService(prisma).update('a', 'p', { name: 'Trip' } as any)).rejects.toThrow(ConflictException);
+  });
+});
+
+it('ProjectsService.findAll leaves out the embedding vector', async () => {
+  const prisma = makePrisma({ project: { findMany: jest.fn().mockResolvedValue([{ id: 'p', embedding: [0.1] }]) } });
+  expect(await makeService(prisma).findAll('a')).toEqual([{ id: 'p' }]);
 });

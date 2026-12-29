@@ -3270,6 +3270,14 @@ export default {
     resetConfirm: 'Dadurch wird Ihr Verschlüsselungsprofil gelöscht. Sie müssen die Verschlüsselung erneut einrichten. Zuvor verschlüsselte Daten, die nicht synchronisiert wurden, gehen verloren. Fortfahren?',
     resetButton: 'Verschlüsselung zurücksetzen',
     resetSuccess: 'Verschlüsselung wurde zurückgesetzt. Sie können sie erneut einrichten.',
+    unlockToSaveTitle: 'Verschlüsselung entsperren, um zu speichern',
+    unlockToSaveDesc: 'Dieses Konto ist verschlüsselt. Geben Sie Ihre Passphrase ein, damit die Änderung geschützt und gesendet werden kann. Bis dahin bleibt sie nur auf diesem Gerät und geht nicht an den Server.',
+    unlockToSaveDescWeb: 'Dieses Konto ist verschlüsselt. Geben Sie Ihre Passphrase ein, damit die Änderung geschützt und gesendet werden kann. Wenn Sie diese Seite vor dem Entsperren schließen, geht die Änderung verloren.',
+    notNow: 'Nicht jetzt',
+    forgotPassphrase: 'Passphrase vergessen?',
+    newRecoveryKey: 'Neuen Wiederherstellungsschlüssel erstellen',
+    recoveryKeyInvalid: 'Dieser Wiederherstellungsschlüssel ist nicht korrekt',
+    recoveryKeyOutdated: 'Dieser Wiederherstellungsschlüssel stammt aus einer älteren App-Version und kann den Zugriff nicht wiederherstellen. Erstellen Sie einen neuen, solange die Verschlüsselung entsperrt ist.',
   },
   backupReminder: {
     never: 'Noch keine Sicherung',
@@ -3939,7 +3947,7 @@ export default {
     rollForwardTitle: "Nächstes Datum",
     rollForward_insurance: "Versicherung bezahlt. Nächste Verlängerung für {{vehicle}} auf den {{date}} setzen?",
     rollForward_service: "Service bezahlt. Nächsten Service für {{vehicle}} auf den {{date}} setzen?",
-    rollForwardSkip: "Nicht jetzt",
+    rollForwardSkip: 'Nicht jetzt',
     rollForwardConfirm: "Datum setzen",
   },
   pets: {
@@ -5564,7 +5572,7 @@ export default {
   forYou: {
     title: "Für dich",
     tryIt: "Ausprobieren",
-    notNow: "Nicht jetzt",
+    notNow: 'Nicht jetzt',
     widgetLabel: "Für dich: Funktionsvorschläge",
     rules: {
       "price-check": { body: "Du scannst Belege — vergleiche jede Position mit dem, was du früher bezahlt hast." },

@@ -93,7 +93,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <nav class="nav"><details class="langmenu"><summary><span class="lang-full">Français</span><span class="lang-short">FR</span> &#9662;</summary><div class="langlist"><a class="" href="https://ai-budget.pl/help/en/encryption/">English</a><a class="" href="https://ai-budget.pl/help/pl/encryption/">Polski</a><a class="" href="https://ai-budget.pl/help/de/encryption/">Deutsch</a><a class="" href="https://ai-budget.pl/help/es/encryption/">Español</a><a class="active" href="https://ai-budget.pl/help/fr/encryption/">Français</a><a class="" href="https://ai-budget.pl/help/ru/encryption/">Русский</a><a class="" href="https://ai-budget.pl/help/ua/encryption/">Українська</a><a class="" href="https://ai-budget.pl/help/be/encryption/">Беларуская</a><a class="" href="https://ai-budget.pl/help/nl/encryption/">Nederlands</a><a class="" href="https://ai-budget.pl/help/pt/encryption/">Português (Portugal)</a><a class="" href="https://ai-budget.pl/help/br/encryption/">Português (Brasil)</a></div></details><a href="/blog/fr/">Blog</a><a class="btn-login" href="https://app.ai-budget.pl?src=help&amp;loc=nav&amp;lang=fr">Se connecter</a></nav></div></header>
 <main class="wrap"><nav class="crumb"><a href="/fr/">Accueil</a> / <a href="/help/fr/">Aide</a> / <span>Chiffrement de bout en bout</span></nav><article><h1>Chiffrement de bout en bout</h1>
 <blockquote>
-<p>Protegez vos donnees financieres avec le chiffrement de bout en bout (E2EE). Toutes les informations sensibles sont chiffrees sur votre appareil avant d&rsquo;etre envoyees au serveur — personne a part vous (et les membres de vos comptes partages) ne peut les lire.</p>
+<p>Protegez vos donnees financieres avec le chiffrement de bout en bout (E2EE). Les champs indiqués ci-dessous sont chiffrés sur votre appareil avant d&rsquo;être envoyés au serveur — personne à part vous (et les membres de votre compte partagé) ne peut les lire.</p>
 </blockquote>
 <h2>Apercu</h2>
 <p>Le chiffrement de bout en bout garantit que vos descriptions, notes, noms de categories et autres donnees textuelles sont chiffrees sur votre appareil avant la synchronisation. Le serveur ne stocke que des donnees chiffrees et ne peut pas les lire, meme si la base de donnees est compromise.</p>
@@ -122,7 +122,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <li>Entrez votre phrase de passe de chiffrement</li>
 <li>Vos donnees redeviennent lisibles</li>
 </ol>
-<p>Sur le téléphone, une étiquette ou un projet créé ou renommé dans un compte chiffré reste sur l&rsquo;appareil jusqu&rsquo;au déverrouillage du chiffrement, puis est envoyé. Il n&rsquo;est jamais téléversé en clair.</p>
+<p>Tant que le chiffrement est verrouillé, un compte chiffré n&rsquo;envoie rien de lisible. Lorsque vous enregistrez une modification, l&rsquo;application demande votre phrase secrète. Si vous choisissez <strong>Pas maintenant</strong>, la modification reste uniquement sur cet appareil. Sur le web, ne fermez pas la page avant d&rsquo;avoir déverrouillé.</p>
 <h2>Ce qui est chiffre</h2>
 <p>Le chiffrement fonctionne en deux niveaux :</p>
 <h3>Niveau 1 — Champs textuels (par defaut)</h3>
@@ -143,8 +143,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <td>Oui</td>
 </tr>
 <tr>
-<td>Donnees de recus</td>
-<td>Oui</td>
+<td>Articles et photos des reçus</td>
+<td>Non</td>
 </tr>
 <tr>
 <td>Noms de categories</td>
@@ -171,6 +171,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p><strong>Les fonctionnalites serveur</strong> (analyses, alertes de budget, aperçus IA) continuent de fonctionner car les montants et les dates restent accessibles.</p>
 <p>Pour les noms obligatoires (catégories, étiquettes, projets, budgets), le serveur reçoit un code à la place. Tout ce que le serveur rédige lui-même, comme les rapports ou les réponses des bots, affiche ce code au lieu du nom.</p>
 <h3>Niveau 2 — Chiffrement complet (optionnel)</h3>
+<p>Le niveau 2 ne peut pas encore être activé dans l&rsquo;application.</p>
 <p>Tout ce qui est dans le Niveau 1, plus :</p>
 <div class="tablewrap"><table>
 <thead>
@@ -201,11 +202,12 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p>Si vous oubliez votre phrase de passe mais que vous avez votre Cle de recuperation :</p>
 <ol>
 <li>Ouvrez <strong>Parametres</strong> &gt; <strong>Securite</strong></li>
-<li>Appuyez sur <strong>Recuperer</strong></li>
+<li>Appuyez sur <strong>Phrase secrète oubliée ?</strong></li>
 <li>Entrez votre Cle de recuperation</li>
 <li>Definissez une nouvelle phrase de passe</li>
 <li>Une nouvelle Cle de recuperation est generee — sauvegardez-la a nouveau</li>
 </ol>
+<p>Une clé de récupération créée par une version antérieure à la 1.64 ne fonctionne pas. Déverrouillez le chiffrement, ouvrez <strong>Paramètres</strong> &gt; <strong>Sécurité</strong> et appuyez sur <strong>Créer une nouvelle clé de récupération</strong>.</p>
 <h2>Reinitialiser le chiffrement</h2>
 <p>Si vous perdez a la fois votre phrase de passe et votre Cle de recuperation :</p>
 <ol>
@@ -221,8 +223,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <ul>
 <li>Le <strong>proprietaire du compte</strong> doit accorder les cles de chiffrement a chaque membre</li>
 <li>Les nouveaux membres peuvent voir les metadonnees (montants, dates, categories) mais <strong>ne peuvent pas lire les champs textuels chiffres</strong> tant que le proprietaire n&rsquo;a pas accorde l&rsquo;acces</li>
-<li>L&rsquo;attribution des cles se fait lorsque le proprietaire ouvre l&rsquo;application et approuve les membres en attente</li>
-<li>Lorsqu&rsquo;un membre est <strong>retire</strong> d&rsquo;un compte partage, les cles sont renouvelees pour des raisons de securite — le membre retire ne peut plus dechiffrer les nouvelles donnees</li>
+<li>Chaque membre configure d&rsquo;abord le chiffrement dans sa propre application. La clé est ensuite transmise automatiquement quand le propriétaire déverrouille le chiffrement</li>
+<li>Un membre <strong>retiré</strong> perd l&rsquo;accès au compte. La clé elle-même ne change pas</li>
 </ul>
 <h2>Impact sur les fonctionnalites de l&rsquo;application</h2>
 <div class="tablewrap"><table>

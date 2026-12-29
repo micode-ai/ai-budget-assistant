@@ -81,6 +81,7 @@ const mockGetWalletSummary = jest.fn();
 jest.mock('@/services/api', () => ({ api: { getWalletSummary: (...a: unknown[]) => mockGetWalletSummary(...a) } }));
 
 jest.mock('@/services/encryptionHelper', () => ({
+  keyForWrite: jest.fn(async () => null),
   maybeEncrypt: jest.fn(),
   maybeDecrypt: jest.fn(),
 }));

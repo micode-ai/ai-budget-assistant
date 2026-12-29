@@ -1,3 +1,4 @@
+import { privacyStorage } from '../../common/privacy/privacy-context';
 import { ExpenseCrossAccountService } from './expense-cross-account.service';
 import { NotFoundException, BadRequestException, ConflictException, ForbiddenException } from '@nestjs/common';
 
@@ -48,7 +49,8 @@ function makeMergeService(overrides: {
       update: expenseUpdateMock,
     },
     expenseTag: { upsert: expenseTagUpsertMock },
-    projectExpense: { upsert: projectExpenseUpsertMock },
+    projectExpense: { upsert: projectExpenseUpsertMock, updateMany: jest.fn().mockResolvedValue({}) },
+    expenseDocument: { updateMany: jest.fn().mockResolvedValue({}) },
     expenseItem: { updateMany: expenseItemUpdateManyMock },
     expenseReceiptPart: {
       deleteMany: jest.fn().mockResolvedValue({}),
@@ -124,6 +126,42 @@ describe('mergeExpenses (Tier 2)', () => {
     expect(projectExpenseUpsertMock).toHaveBeenCalledWith(
       expect.objectContaining({ create: { projectId: 'proj-1', expenseId: 'keep-1' } }),
     );
+  });
+
+  describe('project choice', () => {
+    const keepWithProject = {
+      id: 'keep-1', accountId: 'acc-1', merchant: 'x', notes: 'n', categoryId: 'c',
+      receiptImage: null, receiptMimeType: null, items: [], expenseTags: [],
+      projectExpenses: [{ projectId: 'proj-keep' }],
+    };
+
+    it('a forced project replaces the survivor\'s, so the expense stays in one', async () => {
+      const { service, tx, projectExpenseUpsertMock } = makeMergeService({ keepRow: keepWithProject });
+      await service.mergeExpenses('acc-1', 'user-1', {
+        keepId: 'keep-1', mergeId: 'merge-1', fieldChoices: { projectId: true },
+      });
+      expect(tx.projectExpense.updateMany).toHaveBeenCalledWith({
+        where: { expenseId: 'keep-1', isDeleted: false, projectId: { notIn: ['proj-1'] } },
+        data: { isDeleted: true },
+      });
+      expect(projectExpenseUpsertMock).toHaveBeenCalledTimes(1);
+    });
+
+    it('without the choice the survivor keeps its own project', async () => {
+      const { service, tx, projectExpenseUpsertMock } = makeMergeService({ keepRow: keepWithProject });
+      await service.mergeExpenses('acc-1', 'user-1', { keepId: 'keep-1', mergeId: 'merge-1' });
+      expect(tx.projectExpense.updateMany).not.toHaveBeenCalled();
+      expect(projectExpenseUpsertMock).not.toHaveBeenCalled();
+    });
+  });
+
+  it('moves attached documents to the survivor', async () => {
+    const { service, tx } = makeMergeService();
+    await service.mergeExpenses('acc-1', 'user-1', { keepId: 'keep-1', mergeId: 'merge-1' });
+    expect(tx.expenseDocument.updateMany).toHaveBeenCalledWith({
+      where: { expenseId: 'merge-1' },
+      data: { expenseId: 'keep-1' },
+    });
   });
 
   it('carries over receipt line items from the merged row when the survivor has none', async () => {
@@ -307,6 +345,19 @@ describe('ExpenseCrossAccountService.moveToAccount', () => {
     const service = new ExpenseCrossAccountService(prisma, anomalyService, cacheService, opts.productRules);
     return { service, prisma, tx };
   }
+
+  it('refuses to move another member\'s private expense with a 403', async () => {
+    const { service, prisma } = makeService({
+      expense: { id: 'srv-1', clientId: 'cli-1', categoryId: null, encryptedPayload: null, isPrivate: true, userId: 'author' },
+    });
+    await privacyStorage.run({ viewerId: 'partner', actorId: 'partner' }, async () => {
+      await expect(
+        service.moveToAccount('acc-src', 'partner', 'cli-1', { targetAccountId: 'acc-dst' }),
+      ).rejects.toThrow(ForbiddenException);
+    });
+    expect(prisma.expense.findFirst.mock.calls[0][0].select).toMatchObject({ isPrivate: true, userId: true });
+    expect(prisma.$transaction).not.toHaveBeenCalled();
+  });
 
   it('reassigns accountId, remaps category by name, and drops account-scoped links', async () => {
     const { service, tx } = makeService({});

@@ -93,7 +93,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <nav class="nav"><details class="langmenu"><summary><span class="lang-full">Deutsch</span><span class="lang-short">DE</span> &#9662;</summary><div class="langlist"><a class="" href="https://ai-budget.pl/help/en/encryption/">English</a><a class="" href="https://ai-budget.pl/help/pl/encryption/">Polski</a><a class="active" href="https://ai-budget.pl/help/de/encryption/">Deutsch</a><a class="" href="https://ai-budget.pl/help/es/encryption/">Español</a><a class="" href="https://ai-budget.pl/help/fr/encryption/">Français</a><a class="" href="https://ai-budget.pl/help/ru/encryption/">Русский</a><a class="" href="https://ai-budget.pl/help/ua/encryption/">Українська</a><a class="" href="https://ai-budget.pl/help/be/encryption/">Беларуская</a><a class="" href="https://ai-budget.pl/help/nl/encryption/">Nederlands</a><a class="" href="https://ai-budget.pl/help/pt/encryption/">Português (Portugal)</a><a class="" href="https://ai-budget.pl/help/br/encryption/">Português (Brasil)</a></div></details><a href="/blog/de/">Blog</a><a class="btn-login" href="https://app.ai-budget.pl?src=help&amp;loc=nav&amp;lang=de">Anmelden</a></nav></div></header>
 <main class="wrap"><nav class="crumb"><a href="/de/">Startseite</a> / <a href="/help/de/">Hilfe</a> / <span>Ende-zu-Ende-Verschlusselung</span></nav><article><h1>Ende-zu-Ende-Verschlusselung</h1>
 <blockquote>
-<p>Schutze deine Finanzdaten mit Ende-zu-Ende-Verschlusselung (E2EE). Alle sensiblen Informationen werden auf deinem Gerat verschlusselt, bevor sie an den Server gesendet werden — niemand ausser dir (und deinen gemeinsamen Kontomitgliedern) kann sie lesen.</p>
+<p>Schutze deine Finanzdaten mit Ende-zu-Ende-Verschlusselung (E2EE). Die unten aufgeführten Felder werden auf deinem Gerät verschlüsselt, bevor sie an den Server gesendet werden — niemand außer dir (und den Mitgliedern deines gemeinsamen Kontos) kann sie lesen.</p>
 </blockquote>
 <h2>Uberblick</h2>
 <p>Ende-zu-Ende-Verschlusselung stellt sicher, dass deine Beschreibungen, Notizen, Kategorienamen und andere Textdaten auf deinem Gerat verschlusselt werden, bevor sie synchronisiert werden. Der Server speichert nur verschlusselte Daten und kann sie nicht lesen, selbst wenn die Datenbank kompromittiert wird.</p>
@@ -122,7 +122,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <li>Gib deine Verschlusselungs-Passphrase ein</li>
 <li>Deine Daten werden wieder lesbar</li>
 </ol>
-<p>Auf dem Smartphone bleibt ein neuer oder umbenannter Tag bzw. ein neues oder umbenanntes Projekt eines verschlüsselten Kontos auf dem Gerät, bis die Verschlüsselung entsperrt ist, und wird erst danach gesendet. Es wird nie als lesbarer Text hochgeladen.</p>
+<p>Solange die Verschlüsselung gesperrt ist, wird aus einem verschlüsselten Konto nichts Lesbares gesendet. Beim Speichern einer Änderung fragt die App nach deiner Passphrase. Wählst du <strong>Nicht jetzt</strong>, bleibt die Änderung nur auf diesem Gerät. Schließe im Browser die Seite nicht, bevor du entsperrt hast.</p>
 <h2>Was wird verschlusselt</h2>
 <p>Die Verschlusselung funktioniert in zwei Stufen:</p>
 <h3>Stufe 1 — Textfelder (Standard)</h3>
@@ -143,8 +143,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <td>Ja</td>
 </tr>
 <tr>
-<td>Belegdaten</td>
-<td>Ja</td>
+<td>Belegpositionen und Belegfotos</td>
+<td>Nein</td>
 </tr>
 <tr>
 <td>Kategorienamen</td>
@@ -171,6 +171,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p><strong>Server-Funktionen</strong> (Analysen, Budget-Warnungen, KI-Insights) funktionieren weiterhin, da Betrage und Daten zuganglich bleiben.</p>
 <p>Für Pflichtnamen (Kategorien, Tags, Projekte, Budgets) erhält der Server stattdessen einen Code. Alles, was der Server selbst erstellt, etwa Berichte oder Bot-Antworten, zeigt diesen Code anstelle des Namens.</p>
 <h3>Stufe 2 — Vollstandige Verschlusselung (optional aktivierbar)</h3>
+<p>Stufe 2 lässt sich in der App noch nicht einschalten.</p>
 <p>Alles aus Stufe 1, plus:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -201,11 +202,12 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p>Wenn du deine Passphrase vergessen hast, aber deinen Wiederherstellungsschlussel besitzt:</p>
 <ol>
 <li>Offne <strong>Einstellungen</strong> &gt; <strong>Sicherheit</strong></li>
-<li>Tippe auf <strong>Wiederherstellen</strong></li>
+<li>Tippe auf <strong>Passphrase vergessen?</strong></li>
 <li>Gib deinen Wiederherstellungsschlussel ein</li>
 <li>Lege eine neue Passphrase fest</li>
 <li>Ein neuer Wiederherstellungsschlussel wird generiert — speichere ihn erneut</li>
 </ol>
+<p>Ein Wiederherstellungsschlüssel aus einer App-Version vor 1.64 funktioniert nicht. Entsperre die Verschlüsselung, öffne <strong>Einstellungen</strong> &gt; <strong>Sicherheit</strong> und tippe auf <strong>Neuen Wiederherstellungsschlüssel erstellen</strong>.</p>
 <h2>Verschlusselung zurucksetzen</h2>
 <p>Wenn du sowohl deine Passphrase als auch deinen Wiederherstellungsschlussel verloren hast:</p>
 <ol>
@@ -221,8 +223,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <ul>
 <li>Der <strong>Kontoeigentumer</strong> muss jedem Mitglied Verschlusselungsschlussel gewahren</li>
 <li>Neue Mitglieder konnen Metadaten (Betrage, Daten, Kategorien) sehen, aber <strong>verschlusselte Textfelder nicht lesen</strong>, bis der Eigentumer den Zugriff gewahrt</li>
-<li>Die Schlusselgewahrung erfolgt, wenn der Eigentumer die App offnet und ausstehende Mitglieder genehmigt</li>
-<li>Wenn ein Mitglied aus einem gemeinsamen Konto <strong>entfernt</strong> wird, werden die Schlussel aus Sicherheitsgrunden rotiert — das entfernte Mitglied kann neue Daten nicht mehr entschlusseln</li>
+<li>Jedes Mitglied richtet zuerst die Verschlüsselung in seiner App ein. Der Schlüssel wird dann automatisch weitergegeben, sobald der Eigentümer die Verschlüsselung entsperrt</li>
+<li>Ein <strong>entferntes</strong> Mitglied verliert den Zugang zum Konto. Der Schlüssel selbst wird nicht geändert</li>
 </ul>
 <h2>Auswirkungen auf App-Funktionen</h2>
 <div class="tablewrap"><table>

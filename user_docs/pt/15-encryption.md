@@ -1,6 +1,6 @@
 # Encriptação ponto a ponto
 
-> Proteja os seus dados financeiros com encriptação ponto a ponto (E2EE). Toda a informação sensível é encriptada no dispositivo antes de ser enviada para o servidor — ninguém além de si (e dos membros das suas contas partilhadas) a consegue ler.
+> Proteja os seus dados financeiros com encriptação ponto a ponto (E2EE). Os campos indicados abaixo são encriptados no dispositivo antes de serem enviados para o servidor — ninguém além de si (e dos membros da sua conta partilhada) os consegue ler.
 
 ## Visão geral
 
@@ -34,7 +34,7 @@ Para desbloquear:
 3. Introduza a frase-passe de encriptação
 4. Os dados voltam a ficar legíveis
 
-No telemóvel, uma etiqueta ou um projeto novo ou com o nome alterado numa conta encriptada fica no dispositivo até a encriptação ser desbloqueada e só depois é enviado. Nunca é carregado como texto legível.
+Enquanto a encriptação está bloqueada, uma conta encriptada não envia nada legível. Ao guardar uma alteração, a aplicação pede a frase-passe. Se escolher **Agora não**, a alteração fica apenas neste dispositivo. Na web, não feche a página antes de desbloquear.
 
 ## O que é encriptado
 
@@ -46,7 +46,7 @@ A encriptação funciona em dois níveis:
 |---|---|
 | Descrições e notas das despesas | Sim |
 | Nomes de locais | Sim |
-| Dados dos talões | Sim |
+| Artigos e fotografias dos talões | Não |
 | Nomes de categorias | Sim |
 | Nomes de etiquetas | Sim |
 | Nomes e descrições de projetos | Sim |
@@ -58,6 +58,8 @@ A encriptação funciona em dois níveis:
 Nos nomes obrigatórios (categorias, etiquetas, projetos, orçamentos), o servidor recebe um código em vez do nome. O que o próprio servidor escreve, como relatórios ou respostas dos bots, mostra esse código no lugar do nome.
 
 ### Nível 2 — Encriptação total (opcional)
+
+O nível 2 ainda não pode ser ativado na aplicação.
 
 Tudo o que está no Nível 1 e ainda:
 
@@ -74,10 +76,12 @@ Tudo o que está no Nível 1 e ainda:
 Se se esquecer da frase-passe mas tiver a Chave de recuperação:
 
 1. Abra **Definições** > **Segurança**
-2. Toque em **Recuperar acesso**
+2. Toque em **Esqueceu-se da frase-passe?**
 3. Introduza a Chave de recuperação
 4. Defina uma nova frase-passe
 5. É gerada uma nova Chave de recuperação — guarde-a novamente
+
+Uma chave de recuperação criada por uma versão anterior à 1.64 não funciona. Desbloqueie a encriptação, abra **Definições** > **Segurança** e toque em **Criar uma nova chave de recuperação**.
 
 ## Repor a encriptação
 
@@ -95,8 +99,8 @@ Quando a encriptação está ativa numa conta partilhada:
 
 - O **proprietário da conta** tem de conceder as chaves de encriptação a cada membro
 - Os novos membros veem os metadados (montantes, datas, categorias), mas **não conseguem ler os campos de texto encriptados** até o proprietário lhes conceder acesso
-- A concessão das chaves acontece quando o proprietário abre a aplicação e aprova os membros pendentes
-- Quando um membro é **removido** de uma conta partilhada, as chaves são substituídas por segurança — o membro removido deixa de conseguir desencriptar os dados novos
+- Cada membro configura primeiro a encriptação na sua aplicação. Depois, a chave é entregue automaticamente quando o proprietário desbloqueia a encriptação
+- Um membro **removido** perde o acesso à conta. A chave em si não muda
 
 ## Impacto nas funcionalidades da aplicação
 

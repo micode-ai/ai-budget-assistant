@@ -5,6 +5,8 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
+import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
+import { createFxConverter } from '../../common/utils/fx';
 import { TwelveDataService } from './twelve-data.service';
 import {
   CreatePortfolioHoldingDto,
@@ -13,6 +15,8 @@ import {
   PortfolioAnalyticsRequestDto,
 } from './dto';
 
+export const PORTFOLIO_CURRENCY = 'USD';
+
 @Injectable()
 export class InvestmentsService {
   private readonly logger = new Logger(InvestmentsService.name);
@@ -20,7 +24,13 @@ export class InvestmentsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly twelveData: TwelveDataService,
+    private readonly exchangeRates: ExchangeRateService,
   ) {}
+
+  /** Portfolio totals are in USD (the app converts them from USD); each row stays in its asset's currency. */
+  private totalsConverter(holdings: { asset: { priceCurrency: string } }[]) {
+    return createFxConverter({ getRates: (base) => this.exchangeRates.getAllRates(base) }, PORTFOLIO_CURRENCY, holdings.map((h) => h.asset.priceCurrency));
+  }
 
   // ---- Asset Search ----
 
@@ -83,6 +93,11 @@ export class InvestmentsService {
         where: { id: existing.id },
         data: {
           isDeleted: false,
+          // The device knows the new holding by its new local id, and the old transactions are gone.
+          clientId: dto.localId,
+          quantity: 0,
+          averageCostBasis: 0,
+          totalInvested: 0,
           notes: dto.notes,
           syncVersion: { increment: 1 },
         },
@@ -317,6 +332,7 @@ export class InvestmentsService {
           dayChange: 0,
           dayChangePercent: 0,
           holdings: [],
+          fxApproximate: false,
         },
         lastPriceUpdate: new Date().toISOString(),
       };
@@ -342,8 +358,10 @@ export class InvestmentsService {
       }
     }
 
+    const fx = await this.totalsConverter(holdings);
     let totalValue = 0;
     let totalInvested = 0;
+    const valueInTotals = new Map<string, number>();
 
     const holdingSummaries = holdings.map((h: typeof holdings[number]) => {
       const symbolKey = h.asset.exchange
@@ -357,8 +375,13 @@ export class InvestmentsService {
       const pnl = marketValue - invested;
       const pnlPercent = invested > 0 ? (pnl / invested) * 100 : 0;
 
-      totalValue += marketValue;
-      totalInvested += invested;
+      const convertedValue = fx.toBase(marketValue, h.asset.priceCurrency);
+      const convertedInvested = fx.toBase(invested, h.asset.priceCurrency);
+      if (convertedValue !== null && convertedInvested !== null) {
+        totalValue += convertedValue;
+        totalInvested += convertedInvested;
+        valueInTotals.set(h.id, convertedValue);
+      }
 
       return {
         holdingId: h.id,
@@ -368,6 +391,7 @@ export class InvestmentsService {
         assetType: h.asset.type as 'stock' | 'crypto' | 'etf' | 'bond' | 'commodity',
         quantity: qty,
         averageCostBasis: avgCost,
+        currency: h.asset.priceCurrency,
         currentPrice,
         marketValue,
         totalInvested: invested,
@@ -381,7 +405,7 @@ export class InvestmentsService {
 
     // Calculate allocation percentages
     for (const hs of holdingSummaries) {
-      hs.allocationPercent = totalValue > 0 ? (hs.marketValue / totalValue) * 100 : 0;
+      hs.allocationPercent = totalValue > 0 ? ((valueInTotals.get(hs.holdingId) ?? 0) / totalValue) * 100 : 0;
     }
 
     const totalPnL = totalValue - totalInvested;
@@ -396,6 +420,7 @@ export class InvestmentsService {
         dayChange: 0,
         dayChangePercent: 0,
         holdings: holdingSummaries,
+        fxApproximate: fx.approximate,
       },
       lastPriceUpdate: new Date().toISOString(),
     };
@@ -408,6 +433,10 @@ export class InvestmentsService {
       where: { accountId, isDeleted: false },
       include: { asset: true },
     });
+
+    const fx = await this.totalsConverter(holdings);
+    // A holding whose currency has no rate is in none of the totals.
+    const counted = holdings.filter((h) => fx.toBase(1, h.asset.priceCurrency) !== null);
 
     // Determine date range
     let days: number;
@@ -523,23 +552,23 @@ export class InvestmentsService {
         let dailyInvested = 0;
         let hasAllPrices = true;
 
-        for (const h of holdings) {
+        for (const h of counted) {
           const symbolPrices = priceMap.get(h.asset.symbol);
           const price = symbolPrices?.get(date);
 
           if (price) {
             lastKnownPrice.set(h.asset.symbol, price);
-            dailyValue += Number(h.quantity) * price;
+            dailyValue += fx.toBase(Number(h.quantity) * price, h.asset.priceCurrency) ?? 0;
           } else {
             // Use last known price if available
             const fallbackPrice = lastKnownPrice.get(h.asset.symbol);
             if (fallbackPrice) {
-              dailyValue += Number(h.quantity) * fallbackPrice;
+              dailyValue += fx.toBase(Number(h.quantity) * fallbackPrice, h.asset.priceCurrency) ?? 0;
             } else {
               hasAllPrices = false;
             }
           }
-          dailyInvested += Number(h.totalInvested);
+          dailyInvested += fx.toBase(h.totalInvested, h.asset.priceCurrency) ?? 0;
         }
 
         // Only include dates where we have prices for all holdings
@@ -556,10 +585,10 @@ export class InvestmentsService {
         const today = new Date().toISOString().split('T')[0];
         let currentValue = 0;
         let currentInvested = 0;
-        for (const h of holdings) {
+        for (const h of counted) {
           const price = Number(h.asset.currentPrice ?? 0);
-          currentValue += Number(h.quantity) * price;
-          currentInvested += Number(h.totalInvested);
+          currentValue += fx.toBase(Number(h.quantity) * price, h.asset.priceCurrency) ?? 0;
+          currentInvested += fx.toBase(h.totalInvested, h.asset.priceCurrency) ?? 0;
         }
         if (currentValue > 0) {
           // Create a simple 2-point chart (invested → current)
@@ -595,8 +624,8 @@ export class InvestmentsService {
     // Allocation by asset type
     const typeMap = new Map<string, number>();
     let totalValue = 0;
-    for (const h of holdings) {
-      const value = Number(h.quantity) * Number(h.asset.currentPrice ?? 0);
+    for (const h of counted) {
+      const value = fx.toBase(Number(h.quantity) * Number(h.asset.currentPrice ?? 0), h.asset.priceCurrency) ?? 0;
       totalValue += value;
       typeMap.set(h.asset.type, (typeMap.get(h.asset.type) || 0) + value);
     }
@@ -629,6 +658,7 @@ export class InvestmentsService {
       allocation,
       topGainers: holdingPnl.filter((h: HoldingPnlItem) => h.pnlPercent > 0).slice(0, 5),
       topLosers: holdingPnl.filter((h: HoldingPnlItem) => h.pnlPercent < 0).slice(-5).reverse(),
+      fxApproximate: fx.approximate,
     };
   }
 

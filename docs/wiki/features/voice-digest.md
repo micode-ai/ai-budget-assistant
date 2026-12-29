@@ -201,8 +201,8 @@ the body — verified against the code while planning); plan:
 - The WhatsApp template must be approved in Meta before `WHATSAPP_DIGEST_TEMPLATE` is set — until
   then WhatsApp is never offered as a digest channel (`whatsappAvailable` stays `false` even for a
   linked user) and cannot be enabled.
-- The Slack app's token needs the `files:write` scope to upload the audio note. It is not yet in
-  `SCOPES` (`slack-oauth.service.ts`) or on installed workspaces (see
+- The Slack app's token needs the `files:write` scope to upload the audio note. The install
+  link requests it since ABA-1094; workspaces installed before must re-install (see
   [`slack-bot.md`](../slack-bot.md) and `docs/ops/slack-oauth-setup.md`). Without it,
   `files.uploadV2` fails `missing_scope` and `SlackDigestSender` falls back to a text-only message
   with one warn line — the digest still arrives, just without the voice note.

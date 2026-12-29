@@ -7,6 +7,7 @@ import { EmbeddingService } from '../ai/services/embedding.service';
 import { CacheService } from '../../common/cache/cache.service';
 import { isDepositCategoryName } from '../../common/utils/deposit-category';
 import { createOrReuseKeyed, matchKeyedCategory } from '../../common/utils/category-key.util';
+import { withoutEmbedding } from '../../common/utils/strip-embedding';
 import { changedFields, cipherColumns } from '../../common/utils/encrypted-payload';
 
 @Injectable()
@@ -58,7 +59,7 @@ export class CategoriesService {
 
   async findAll(accountId: string) {
     // Get system categories and account's custom categories
-    return this.prisma.category.findMany({
+    const categories = await this.prisma.category.findMany({
       where: {
         OR: [
           { isSystem: true },
@@ -68,6 +69,7 @@ export class CategoriesService {
       },
       orderBy: [{ isSystem: 'desc' }, { name: 'asc' }],
     });
+    return categories.map(withoutEmbedding);
   }
 
   /**

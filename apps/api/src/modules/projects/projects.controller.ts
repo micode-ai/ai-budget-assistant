@@ -112,6 +112,6 @@ export class ProjectsController {
     @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
   ) {
-    return this.projectsService.getAnalytics(req.accountId, id);
+    return this.projectsService.getAnalytics(req.accountId, id, req.user.currencyCode || 'USD');
   }
 }

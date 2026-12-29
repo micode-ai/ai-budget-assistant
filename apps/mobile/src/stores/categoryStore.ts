@@ -779,10 +779,10 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
     // already tolerates this); patch the server twin by name+type instead so
     // the edit survives the next server pull. Other failures propagate.
     const encryptFor = current && !current.isSystem ? (current.accountId ?? '') : '';
-    // An unchanged name is not re-sent encrypted: the placeholder would read as a rename.
+    // An unchanged name is not sent: on an encrypted account the placeholder would read as a rename.
     const { name: sameName, ...withoutName } = data;
     const changes =
-      sameName !== undefined && sameName === current?.name && encryptFor && canEncryptFor(encryptFor)
+      sameName !== undefined && sameName === current?.name && encryptFor
         ? withoutName
         : data;
     let sent: any = changes;

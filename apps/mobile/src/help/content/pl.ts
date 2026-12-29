@@ -2974,10 +2974,10 @@ Wstecz: Osiagniecia i Grywalizacja | Do spisu tresci
   {
     id: '15-encryption',
     title: `Szyfrowanie end-to-end`,
-    description: `Chron swoje dane finansowe dzieki szyfrowaniu end-to-end (E2EE). Wszystkie wrazliwe informacje sa szyfrowane na Twoim urzadzeniu przed wyslaniem na serwer — nikt poza Toba (i czlonkami Twojego wspolnego konta) nie moze ich odczytac.`,
+    description: `Chron swoje dane finansowe dzieki szyfrowaniu end-to-end (E2EE). Pola wymienione niżej są szyfrowane na Twoim urządzeniu przed wysłaniem na serwer — nikt poza Tobą (i członkami Twojego wspólnego konta) nie może ich odczytać.`,
     body: `# Szyfrowanie end-to-end
 
-> Chron swoje dane finansowe dzieki szyfrowaniu end-to-end (E2EE). Wszystkie wrazliwe informacje sa szyfrowane na Twoim urzadzeniu przed wyslaniem na serwer — nikt poza Toba (i czlonkami Twojego wspolnego konta) nie moze ich odczytac.
+> Chron swoje dane finansowe dzieki szyfrowaniu end-to-end (E2EE). Pola wymienione niżej są szyfrowane na Twoim urządzeniu przed wysłaniem na serwer — nikt poza Tobą (i członkami Twojego wspólnego konta) nie może ich odczytać.
 
 ## Przeglad
 
@@ -3011,7 +3011,7 @@ Aby odblokowac:
 3. Wprowadz swoje haslo szyfrowania
 4. Twoje dane staja sie ponownie czytelne
 
-Na telefonie nowy lub przemianowany tag albo projekt z zaszyfrowanego konta pozostaje na urządzeniu do czasu odblokowania szyfrowania i dopiero wtedy jest wysyłany. Nigdy nie trafia na serwer jako czytelny tekst.
+Gdy szyfrowanie jest zablokowane, z zaszyfrowanego konta nie jest wysyłane nic czytelnego. Przy zapisywaniu zmiany aplikacja prosi o hasło szyfrujące. Jeśli wybierzesz **Nie teraz**, zmiana zostaje tylko na tym urządzeniu. W przeglądarce nie zamykaj strony przed odblokowaniem.
 
 ## Co jest szyfrowane
 
@@ -3023,7 +3023,7 @@ Szyfrowanie dziala w dwoch poziomach:
 |---|---|
 | Opisy i notatki wydatkow | Tak |
 | Nazwy lokalizacji | Tak |
-| Dane paragonow | Tak |
+| Pozycje i zdjęcia paragonów | Nie |
 | Nazwy kategorii | Tak |
 | Nazwy tagow | Tak |
 | Nazwy i opisy projektow | Tak |
@@ -3035,6 +3035,8 @@ Szyfrowanie dziala w dwoch poziomach:
 W przypadku nazw wymaganych (kategorie, tagi, projekty, budżety) serwer otrzymuje zamiast nich kod. To, co serwer tworzy sam, na przykład raporty czy odpowiedzi botów, pokazuje ten kod zamiast nazwy.
 
 ### Poziom 2 — Pelne szyfrowanie (opcjonalne)
+
+Poziomu 2 nie można jeszcze włączyć w aplikacji.
 
 Wszystko z Poziomu 1, plus:
 
@@ -3051,10 +3053,12 @@ Wszystko z Poziomu 1, plus:
 Jesli zapomnisz hasla szyfrowania, ale masz Klucz odzyskiwania:
 
 1. Otworz **Ustawienia** > **Bezpieczenstwo**
-2. Dotknij **Odzyskaj**
+2. Dotknij **Nie pamiętasz hasła szyfrującego?**
 3. Wprowadz swoj Klucz odzyskiwania
 4. Ustaw nowe haslo szyfrowania
 5. Zostanie wygenerowany nowy Klucz odzyskiwania — zapisz go ponownie
+
+Klucz odzyskiwania wydany przez aplikację w wersji starszej niż 1.64 nie działa. Odblokuj szyfrowanie, otwórz **Ustawienia** > **Bezpieczeństwo** i dotknij **Utwórz nowy klucz odzyskiwania**.
 
 ## Resetowanie szyfrowania
 
@@ -3072,8 +3076,8 @@ Gdy szyfrowanie jest wlaczone dla wspolnego konta:
 
 - **Wlasciciel konta** musi przyznac klucze szyfrowania kazdemu czlonkowi
 - Nowi czlonkowie moga widziec metadane (kwoty, daty, kategorie), ale **nie moga odczytac zaszyfrowanych pol tekstowych**, dopoki wlasciciel nie przyzna dostepu
-- Przyznawanie kluczy odbywa sie, gdy wlasciciel otworzy aplikacje i zatwierdzi oczekujacych czlonkow
-- Gdy czlonek jest **usuniety** z wspolnego konta, klucze sa rotowane ze wzgledow bezpieczenstwa — usuniety czlonek nie moze juz odszyfrowac nowych danych
+- Każdy członek najpierw konfiguruje szyfrowanie w swojej aplikacji. Klucz jest potem przekazywany automatycznie, gdy właściciel odblokuje szyfrowanie
+- **Usunięty** członek traci dostęp do konta. Sam klucz się nie zmienia
 
 ## Wplyw na funkcje aplikacji
 

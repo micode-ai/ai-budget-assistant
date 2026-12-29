@@ -36,6 +36,7 @@ jest.mock('@/services/api', () => ({
   api: { getIncomes: jest.fn(), createIncome: jest.fn(), updateIncome: jest.fn() },
 }));
 jest.mock('@/services/encryptionHelper', () => ({
+  keyForWrite: jest.fn(async () => null),
   maybeEncrypt: jest.fn(async (x: unknown) => x),
   maybeDecrypt: jest.fn(async (x: unknown) => x),
 }));

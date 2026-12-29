@@ -123,6 +123,14 @@ describe('StoryService', () => {
     });
   });
 
+  it('leaves planned expenses out of both periods and writes Belarusian for be', async () => {
+    mockChatCreate.mockResolvedValueOnce({ choices: [{ message: { content: '{"blocks":[],"summary":""}' } }] });
+    await service.getSpendingStory('acc-1', 'month', true, 'be', 'user-1', 7, 2026);
+    expect(deps.prisma.expense.findMany).toHaveBeenCalledTimes(2);
+    for (const [args] of deps.prisma.expense.findMany.mock.calls) expect(args.where.isPlanned).toBe(false);
+    expect(promptSent()).toContain('Write ALL content in Belarusian');
+  });
+
   describe('generation — happy path', () => {
     it('parses story blocks JSON, persists via upsert, and tracks AI usage', async () => {
       deps.prisma.expense.findMany

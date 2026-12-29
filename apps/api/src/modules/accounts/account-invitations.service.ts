@@ -34,6 +34,9 @@ export class AccountInvitationsService {
       where: { id: accountId },
     });
 
+    if (account?.deletedAt) {
+      throw new BadRequestException('This account was deleted');
+    }
     if (account?.archivedAt) {
       throw new BadRequestException('This account is archived');
     }
@@ -145,6 +148,8 @@ export class AccountInvitationsService {
     const invitations = await this.prisma.accountInvitation.findMany({
       where: {
         status: 'pending',
+        expiresAt: { gt: new Date() },
+        account: { deletedAt: null },
         OR: [{ invitedUserId: userId }, { invitedEmail: me.email }],
       },
       include: { account: { select: { name: true, type: true } } },
@@ -330,9 +335,15 @@ export class AccountInvitationsService {
     });
   }
 
-  /** An archived account takes no new members; the invitation stays usable after an unarchive. */
+  /** An archived or deleted account takes no new members; the invitation stays usable after an unarchive or restore. */
   private async assertJoinable(accountId: string) {
-    const account = await this.prisma.account.findUnique({ where: { id: accountId }, select: { archivedAt: true } });
+    const account = await this.prisma.account.findUnique({
+      where: { id: accountId },
+      select: { archivedAt: true, deletedAt: true },
+    });
+    if (account?.deletedAt) {
+      throw new BadRequestException('This account was deleted');
+    }
     if (account?.archivedAt) {
       throw new BadRequestException('This account is archived');
     }

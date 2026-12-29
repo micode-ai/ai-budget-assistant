@@ -69,7 +69,8 @@ the `:id` routes, or Express would capture them as ids.
 ## Known gaps
 
 - Members who never vote still count in the denominator, so under `MAJORITY` or `UNANIMOUS`
-  silence can leave a request pending forever — and there is no expiry cron.
+  silence can leave a request without `expiresAt` pending forever. Expiry has no cron: an overdue request
+  becomes `EXPIRED` on its next read or vote, and nobody is notified.
 - No comments thread; bot messages carry no image.
 
 ## History

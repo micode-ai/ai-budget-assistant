@@ -67,6 +67,17 @@ describe('WishlistService', () => {
     await expect(svc.drop('w1', 'a1', 'u1')).rejects.toBeInstanceOf(ConflictException);
   });
 
+  it('processDue pages past a full batch by id, without cursor/skip over rows it already flipped', async () => {
+    const { svc, prisma } = build();
+    const first = Array.from({ length: 100 }, (_, i) => row({ id: `w${String(i).padStart(3, '0')}` }));
+    prisma.wishlistItem.findMany.mockResolvedValueOnce(first).mockResolvedValueOnce([row({ id: 'w100' })]);
+    prisma.wishlistItem.updateMany.mockResolvedValue({ count: 1 });
+    expect(await svc.processDue(new Date())).toBe(101);
+    const second = prisma.wishlistItem.findMany.mock.calls[1][0];
+    expect(second.where.id).toEqual({ gt: 'w099' });
+    expect(second.skip).toBeUndefined();
+  });
+
   it('processDue notifies only items it claimed', async () => {
     const { svc, prisma, notifications } = build();
     prisma.wishlistItem.findMany.mockResolvedValueOnce([row({ id: 'w1' }), row({ id: 'w2' })]);

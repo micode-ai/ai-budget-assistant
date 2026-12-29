@@ -5,6 +5,7 @@ function makeService(overrides: {
   borrowedDebts?: any[];
   lentRepayments?: any[];
   borrowedRepayments?: any[];
+  rates?: Record<string, number>;
 } = {}) {
   const lentDebts = overrides.lentDebts ?? [];
   const borrowedDebts = overrides.borrowedDebts ?? [];
@@ -28,9 +29,11 @@ function makeService(overrides: {
     create: jest.fn().mockImplementation(({ data }: any) => Promise.resolve({ id: 'inc-created', ...data })),
   };
 
-  const prisma: any = { expense, income };
-  const service = new DebtsService(prisma);
-  return { service, prisma, expense, income };
+  const account: any = { findUnique: jest.fn().mockResolvedValue({ currencyCode: 'PLN' }) };
+  const prisma: any = { expense, income, account };
+  const fx: any = { getRates: jest.fn().mockResolvedValue({ rates: overrides.rates ?? {} }) };
+  const service = new DebtsService(prisma, fx);
+  return { service, prisma, expense, income, account, fx };
 }
 
 describe('DebtsService.getDebtSummary', () => {
@@ -142,6 +145,7 @@ describe('DebtsService.getDebtSummary', () => {
       totalLentRemaining: 0,
       totalBorrowedRemaining: 0,
       currencyCode: 'USD',
+      fxApproximate: false,
     });
   });
 });
@@ -355,5 +359,45 @@ describe('DebtsService.getDebtSummary repayment lookup', () => {
     await service.getDebtSummary('acc-1');
     expect(income.findMany.mock.calls.filter(([a]: any) => a.where.isDebtRepayment)).toHaveLength(0);
     expect(expense.findMany.mock.calls.filter(([a]: any) => a.where.isDebtRepayment)).toHaveLength(0);
+  });
+});
+
+describe('DebtsService.getDebtSummary totals across currencies', () => {
+  const debt = (id: string, amount: number, currencyCode: string) => ({
+    id, amount, currencyCode, debtContactName: id, debtDueDate: null, date: new Date('2026-06-01'), description: null,
+  });
+
+  it('converts every debt to the caller currency', async () => {
+    const { service, fx } = makeService({
+      lentDebts: [debt('l-1', 100, 'PLN'), debt('l-2', 10, 'EUR')],
+      lentRepayments: [{ id: 'r', relatedDebtExpenseId: 'l-2', amount: 5, date: new Date('2026-06-02'), description: null }],
+      borrowedDebts: [debt('b-1', 20, 'EUR')],
+      rates: { PLN: 1, EUR: 0.25 },
+    });
+    const { totals, lent } = await service.getDebtSummary('acc-1', 'PLN');
+    expect(fx.getRates).toHaveBeenCalledWith('PLN');
+    expect(totals).toEqual({
+      totalLent: 140, totalLentRemaining: 120, totalBorrowed: 80, totalBorrowedRemaining: 80,
+      currencyCode: 'PLN', fxApproximate: false,
+    });
+    expect(lent[1]).toMatchObject({ originalAmount: 10, currencyCode: 'EUR' });
+  });
+
+  it('leaves out a debt with no known rate and flags it', async () => {
+    const { service } = makeService({ lentDebts: [debt('l-1', 100, 'PLN'), debt('l-2', 10, 'EUR')], rates: { PLN: 1 } });
+    const { totals } = await service.getDebtSummary('acc-1', 'PLN');
+    expect(totals).toMatchObject({ totalLent: 100, fxApproximate: true });
+  });
+
+  it('without a caller currency uses the shared debt currency, or the account one when they differ', async () => {
+    const single = makeService({ lentDebts: [debt('l-1', 10, 'EUR')] });
+    expect((await single.service.getDebtSummary('acc-1')).totals).toMatchObject({ totalLent: 10, currencyCode: 'EUR' });
+    expect(single.fx.getRates).not.toHaveBeenCalled();
+
+    const mixed = makeService({
+      lentDebts: [debt('l-1', 10, 'EUR'), debt('l-2', 5, 'PLN')],
+      rates: { PLN: 1, EUR: 0.25 },
+    });
+    expect((await mixed.service.getDebtSummary('acc-1')).totals).toMatchObject({ totalLent: 45, currencyCode: 'PLN' });
   });
 });

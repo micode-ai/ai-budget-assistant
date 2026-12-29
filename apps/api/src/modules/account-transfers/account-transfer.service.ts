@@ -39,6 +39,10 @@ export class AccountTransferService {
     });
     if (already) return already;
 
+    if (dto.fromAccountId === dto.toAccountId) {
+      throw new BadRequestException('Cannot transfer to the same account');
+    }
+
     const countAsIncome = dto.countAsIncome ?? false;
 
     try {

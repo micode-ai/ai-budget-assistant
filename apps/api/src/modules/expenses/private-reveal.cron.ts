@@ -2,8 +2,11 @@ import { Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { PrismaService } from '../../database/prisma.service';
 import { CacheService } from '../../common/cache/cache.service';
+import { paginateById } from '../../common/utils/paginate';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
 import { invalidateExpenseChatCache } from './expense-cache.util';
+
+const BATCH = 500;
 
 /**
  * Opens private expenses on their `privateUntil` day. It clears the flag instead of making every
@@ -22,13 +25,21 @@ export class PrivateRevealCron {
   @Cron('5 * * * *')
   async reveal(now: Date = new Date()): Promise<void> {
     const today = new Date(now.toISOString().slice(0, 10));
-    const due = await this.prisma.expense.findMany({
-      where: { isPrivate: true, privateUntil: { lte: today } },
-      select: { id: true, accountId: true },
-      take: 500,
-    });
-    if (due.length === 0) return;
+    // `id > cursor`, not cursor + skip: a revealed row no longer matches the filter.
+    const batches = paginateById(
+      (cursor) =>
+        this.prisma.expense.findMany({
+          where: { isPrivate: true, privateUntil: { lte: today }, ...(cursor ? { id: { gt: cursor } } : {}) },
+          select: { id: true, accountId: true },
+          orderBy: { id: 'asc' },
+          take: BATCH,
+        }),
+      BATCH,
+    );
+    for await (const due of batches) await this.revealBatch(due, now);
+  }
 
+  private async revealBatch(due: { id: string; accountId: string }[], now: Date): Promise<void> {
     const ids = due.map((e) => e.id);
     const touched = { where: { expenseId: { in: ids } }, data: { updatedAt: now } };
     await this.prisma.$transaction([

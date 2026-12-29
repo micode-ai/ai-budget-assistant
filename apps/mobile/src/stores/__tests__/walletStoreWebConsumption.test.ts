@@ -63,6 +63,7 @@ jest.mock('@/db/syncMetadataRepository', () => ({
 
 jest.mock('@/services/api', () => ({ api: {} }));
 jest.mock('@/services/encryptionHelper', () => ({
+  keyForWrite: jest.fn(async () => null),
   maybeEncrypt: jest.fn(),
   maybeDecrypt: jest.fn(),
 }));

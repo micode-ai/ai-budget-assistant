@@ -93,7 +93,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <nav class="nav"><details class="langmenu"><summary><span class="lang-full">English</span><span class="lang-short">EN</span> &#9662;</summary><div class="langlist"><a class="active" href="https://ai-budget.pl/help/en/encryption/">English</a><a class="" href="https://ai-budget.pl/help/pl/encryption/">Polski</a><a class="" href="https://ai-budget.pl/help/de/encryption/">Deutsch</a><a class="" href="https://ai-budget.pl/help/es/encryption/">Español</a><a class="" href="https://ai-budget.pl/help/fr/encryption/">Français</a><a class="" href="https://ai-budget.pl/help/ru/encryption/">Русский</a><a class="" href="https://ai-budget.pl/help/ua/encryption/">Українська</a><a class="" href="https://ai-budget.pl/help/be/encryption/">Беларуская</a><a class="" href="https://ai-budget.pl/help/nl/encryption/">Nederlands</a><a class="" href="https://ai-budget.pl/help/pt/encryption/">Português (Portugal)</a><a class="" href="https://ai-budget.pl/help/br/encryption/">Português (Brasil)</a></div></details><a href="/blog/en/">Blog</a><a class="btn-login" href="https://app.ai-budget.pl?src=help&amp;loc=nav&amp;lang=en">Log in</a></nav></div></header>
 <main class="wrap"><nav class="crumb"><a href="/en/">Home</a> / <a href="/help/en/">Help</a> / <span>End-to-End Encryption</span></nav><article><h1>End-to-End Encryption</h1>
 <blockquote>
-<p>Protect your financial data with end-to-end encryption (E2EE). All sensitive information is encrypted on your device before being sent to the server — no one except you (and your shared account members) can read it.</p>
+<p>Protect your financial data with end-to-end encryption (E2EE). The fields listed below are encrypted on your device before being sent to the server — no one except you (and your shared account members) can read them.</p>
 </blockquote>
 <h2>Overview</h2>
 <p>End-to-end encryption ensures that your descriptions, notes, category names, and other text data are encrypted on your device before syncing. The server only stores encrypted data and cannot read it, even if the database is compromised.</p>
@@ -122,7 +122,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <li>Enter your encryption passphrase</li>
 <li>Your data becomes readable again</li>
 </ol>
-<p>On the phone, a new or renamed tag or project made on an encrypted account is kept on the device until encryption is unlocked, and is sent after that. It is never uploaded as readable text.</p>
+<p>While encryption is locked, nothing readable is sent from an encrypted account. When you save a change, the app asks for your encryption passphrase. If you choose <strong>Not now</strong>, the change stays only on this device. On the web, do not close the page before you unlock.</p>
 <h2>What Gets Encrypted</h2>
 <p>Encryption works in two tiers:</p>
 <h3>Tier 1 — Text Fields (default)</h3>
@@ -143,8 +143,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <td>Yes</td>
 </tr>
 <tr>
-<td>Receipt data</td>
-<td>Yes</td>
+<td>Receipt items and photos</td>
+<td>No</td>
 </tr>
 <tr>
 <td>Category names</td>
@@ -171,6 +171,7 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p><strong>Server features</strong> (analytics, budget alerts, AI insights) continue to work because amounts and dates remain accessible.</p>
 <p>For names that are required (categories, tags, projects, budgets) the server receives a code instead. Anything the server writes itself, such as reports or bot replies, shows that code in place of the name.</p>
 <h3>Tier 2 — Full Encryption (opt-in)</h3>
+<p>Tier 2 cannot be switched on in the app yet.</p>
 <p>Everything in Tier 1, plus:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -201,11 +202,12 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <p>If you forget your passphrase but have your Recovery Key:</p>
 <ol>
 <li>Open <strong>Settings</strong> &gt; <strong>Security</strong></li>
-<li>Tap <strong>Recover</strong></li>
+<li>Tap <strong>Forgot your passphrase?</strong></li>
 <li>Enter your Recovery Key</li>
 <li>Set a new passphrase</li>
 <li>A new Recovery Key is generated — save it again</li>
 </ol>
+<p>If your Recovery Key was issued by an app version before 1.64, it does not work. Unlock encryption, open <strong>Settings</strong> &gt; <strong>Security</strong> and tap <strong>Create a new recovery key</strong>.</p>
 <h2>Resetting Encryption</h2>
 <p>If you lose both your passphrase and Recovery Key:</p>
 <ol>
@@ -221,8 +223,8 @@ footer.site .wrap{padding:30px 22px;display:flex;flex-direction:column;align-ite
 <ul>
 <li>The <strong>account owner</strong> must grant encryption keys to each member</li>
 <li>New members can see metadata (amounts, dates, categories) but <strong>cannot read encrypted text fields</strong> until the owner grants access</li>
-<li>Key granting happens when the owner opens the app and approves pending members</li>
-<li>When a member is <strong>removed</strong> from a shared account, keys are rotated for security — the removed member can no longer decrypt new data</li>
+<li>Each member sets up encryption in their own app first. The key is then passed on automatically the next time the owner unlocks encryption</li>
+<li>A member who is <strong>removed</strong> loses access to the account. The key itself is not changed</li>
 </ul>
 <h2>Impact on App Features</h2>
 <div class="tablewrap"><table>

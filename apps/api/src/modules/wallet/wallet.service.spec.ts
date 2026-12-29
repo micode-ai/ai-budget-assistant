@@ -269,10 +269,11 @@ describe('WalletService.getBalanceHistory', () => {
     exchanges?: unknown[];
     transfersOut?: unknown[];
     transfersIn?: unknown[];
+    adjustments?: unknown[];
     summaryBalances: { currencyCode: string; currentBalance: number }[];
   }) {
     const prisma = {
-      walletAdjustment: { findMany: jest.fn().mockResolvedValue([]), groupBy: jest.fn().mockResolvedValue([]), aggregate: jest.fn().mockResolvedValue({ _sum: { delta: null } }), create: jest.fn() },
+      walletAdjustment: { findMany: jest.fn().mockResolvedValue(data.adjustments ?? []), groupBy: jest.fn().mockResolvedValue([]), aggregate: jest.fn().mockResolvedValue({ _sum: { delta: null } }), create: jest.fn() },
       income: { findMany: jest.fn().mockResolvedValue(data.incomes ?? []) },
       expense: { findMany: jest.fn().mockResolvedValue(data.expenses ?? []) },
       currencyExchange: { findMany: jest.fn().mockResolvedValue(data.exchanges ?? []) },
@@ -306,6 +307,15 @@ describe('WalletService.getBalanceHistory', () => {
     expect(res.points[3].balances.PLN).toBe(200); // after the -40 expense
     // last point must reconcile with the current balance from getSummary
     expect(res.points[cappedDays].balances.PLN).toBe(200);
+  });
+
+  it('moves the balance on the day of a correction, not before it', async () => {
+    const service = makeService({
+      adjustments: [{ createdAt: dayInRange(5, 3), delta: -50, currencyCode: 'PLN' }],
+      summaryBalances: [{ currencyCode: 'PLN', currentBalance: 150 }],
+    });
+    const res = await service.getBalanceHistory('a1', 5);
+    expect(res.points.map((p) => p.balances.PLN)).toEqual([200, 200, 200, 150, 150, 150]);
   });
 
   it('walks multiple currencies through exchanges and transfers independently', async () => {

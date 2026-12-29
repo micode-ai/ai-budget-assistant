@@ -1,6 +1,9 @@
 import { ConfigService } from '@nestjs/config';
+import * as nodemailer from 'nodemailer';
 import { MailService } from './mail.service';
 import { APP_CONNECTED_LANGS } from './app-connected-email-i18n';
+
+jest.mock('nodemailer', () => ({ createTransport: jest.fn() }));
 
 function build() {
   const svc = new MailService({ get: () => undefined } as unknown as ConfigService);
@@ -95,5 +98,18 @@ describe('MailService.sendSupportReplyEmail', () => {
     expect(html).toContain('Привет &amp; пока');
     expect(html).toContain('href="https://app.ai-budget.pl/support?a=1&amp;b=2"');
     expect(html.match(/Original/g)?.length).toBe(1);
+  });
+});
+
+describe('MailService transport', () => {
+  it.each([
+    ['465', 465, true],
+    ['587', 587, false],
+    [undefined, 587, false],
+    ['', 587, false],
+  ])('SMTP_PORT %p connects to %p, secure %p', (raw, port, secure) => {
+    const env: Record<string, string | undefined> = { SMTP_HOST: 'smtp.x.pl', SMTP_USER: 'u', SMTP_PORT: raw };
+    new MailService({ get: (k: string) => env[k] } as unknown as ConfigService);
+    expect(nodemailer.createTransport).toHaveBeenLastCalledWith(expect.objectContaining({ port, secure }));
   });
 });

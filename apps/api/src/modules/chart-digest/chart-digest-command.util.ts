@@ -29,7 +29,7 @@ export const CHART_DIGEST_KEYWORDS = Object.keys(CHART_WORDS);
 
 /**
  * `<chart> <weekly|monthly>` → a schedule. Weekly fires Monday 08:00 (local) and shows
- * `this_week`; monthly fires on the 1st at 08:00 and shows `last_month`. Anything else → null.
+ * the finished week; monthly fires on the 1st at 08:00 and shows `last_month`. Anything else → null.
  */
 export function parseChartDigestArgs(args: string): ParsedChartDigest | null {
   const words = args.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -38,6 +38,6 @@ export function parseChartDigestArgs(args: string): ParsedChartDigest | null {
   const cadence = words[1] as ChartDigestCadence;
   if (!chartType || (cadence !== 'weekly' && cadence !== 'monthly')) return null;
   return cadence === 'weekly'
-    ? { chartType, cadence, period: 'this_week', day: 1, hour: 8 }
+    ? { chartType, cadence, period: 'last_week', day: 1, hour: 8 }
     : { chartType, cadence, period: 'last_month', day: 1, hour: 8 };
 }

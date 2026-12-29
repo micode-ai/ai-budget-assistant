@@ -45,7 +45,7 @@ const mockPrisma: any = {
   incomeTag: { upsert: jest.fn(), updateMany: jest.fn() },
   projectExpense: { upsert: jest.fn(), updateMany: jest.fn() },
   projectIncome: { upsert: jest.fn(), updateMany: jest.fn() },
-  expenseCategorySplit: { create: jest.fn(), updateMany: jest.fn() },
+  expenseCategorySplit: { upsert: jest.fn(), findUnique: jest.fn(), updateMany: jest.fn() },
   income: { findFirst: jest.fn(), updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
   project: { findFirst: jest.fn() },
   category: { findFirst: jest.fn() },
@@ -610,7 +610,7 @@ describe('SyncService', () => {
         payload: { expenseId: 'e', categoryId: 'c', amount: 1, percentage: 100 },
         model: 'expenseCategorySplit',
         parent: 'expense',
-        write: 'create',
+        write: 'upsert',
       },
     ] as const;
 
@@ -673,6 +673,32 @@ describe('SyncService', () => {
       });
     });
 
+    it('answers a malformed change with an error and still runs the others', async () => {
+      prisma.user.update.mockResolvedValue({});
+      prisma.expenseTag.updateMany.mockResolvedValue({ count: 1 });
+      prisma.tripExpenseShare.deleteMany.mockClear();
+      const base = { clientVersion: 0, accountId: 'acc-1' };
+
+      const results = await service.pushChanges('acc-1', 'user-1', [
+        null,
+        { ...base, entityType: 'expense_tag', operation: 'delete', payload: {} },
+        { ...base, entityType: 'tripExpenseShare', entityId: 's1', operation: 'delete', payload: {} },
+        { ...base, entityType: 'tripExpenseShare', entityId: 's2', operation: 'delete', payload: { expenseId: { not: '' }, userId: 'u' } },
+        { ...base, entityType: 'constructor', entityId: 's3', operation: 'create', payload: {} },
+        { ...base, entityType: 'expense_tag', entityId: 'ok', operation: 'delete' },
+      ] as any);
+
+      expect(results.map((r) => [r.entityId, r.status])).toEqual([
+        ['', 'error'],
+        ['', 'error'],
+        ['s1', 'error'],
+        ['s2', 'error'],
+        ['s3', 'error'],
+        ['ok', 'success'],
+      ]);
+      expect(prisma.tripExpenseShare.deleteMany).not.toHaveBeenCalled();
+    });
+
     it('converts a handler exception into a status:error result rather than rejecting the batch', async () => {
       mockExpensesService.getByClientId.mockRejectedValue(new Error('db down'));
       prisma.user.update.mockResolvedValue({});
@@ -728,7 +754,8 @@ describe('SyncService.pushChanges — spike check after split writes', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     for (const m of ['expense', 'category']) (mockPrisma as any)[m].findFirst = jest.fn().mockResolvedValue({ id: 'own' });
-    (mockPrisma as any).expenseCategorySplit.create = jest.fn().mockResolvedValue({ id: 'x' });
+    (mockPrisma as any).expenseCategorySplit.upsert = jest.fn().mockResolvedValue({ id: 'x' });
+    (mockPrisma as any).expenseCategorySplit.findUnique = jest.fn().mockResolvedValue(null);
     (mockPrisma as any).expense.updateMany = jest.fn().mockResolvedValue({ count: 1 });
     (mockPrisma as any).user.update = jest.fn().mockResolvedValue({});
   });
@@ -745,6 +772,24 @@ describe('SyncService.pushChanges — spike check after split writes', () => {
     const service = await build();
     await service.pushChanges('acc-1', 'user-1', [split('s1', 'e1')] as any);
     expect(anomaly.checkCategorySpikes).not.toHaveBeenCalled();
+  });
+
+  it('writes a replayed split create once', async () => {
+    const service = await build();
+    await service.pushChanges('acc-1', 'user-1', [split('s1', 'e1')] as any);
+    expect(mockPrisma.expenseCategorySplit.upsert.mock.calls[0][0]).toMatchObject({
+      where: { id: 's1' },
+      create: { id: 's1', expenseId: 'e1' },
+    });
+
+    mockPrisma.expenseCategorySplit.findUnique.mockResolvedValue({ expenseId: 'e1' });
+    const [again] = await service.pushChanges('acc-1', 'user-1', [split('s1', 'e1')] as any);
+    expect(again.status).toBe('success');
+    expect(mockPrisma.expenseCategorySplit.upsert).toHaveBeenCalledTimes(1);
+
+    const [foreign] = await service.pushChanges('acc-1', 'user-1', [split('s1', 'e2')] as any);
+    expect(foreign.status).toBe('error');
+    expect(mockPrisma.expenseCategorySplit.upsert).toHaveBeenCalledTimes(1);
   });
 
   it('works without the anomaly module', async () => {
