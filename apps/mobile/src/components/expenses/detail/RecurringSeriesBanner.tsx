@@ -1,9 +1,9 @@
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
-import { fontFamilies } from '@/theme/typography';
+import { Button } from '@/components/shared/Button';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { showAlert } from '@/utils/alert';
 import type { Expense } from '@budget/shared-types';
@@ -46,68 +46,52 @@ export function RecurringSeriesBanner({ expense, canEdit }: Props) {
   };
 
   return (
-    <View style={styles.recurringBanner}>
-      <View style={styles.recurringBannerHeader}>
-        <Ionicons name="repeat-outline" size={16} color={theme.colors.primary} />
-        <View style={styles.recurringBannerInfo}>
-          <Text style={styles.recurringBannerText}>{t('recurring.seriesBanner')}</Text>
+    <View style={styles.card}>
+      <View style={styles.header}>
+        <View style={styles.iconCircle}>
+          <Ionicons name="repeat-outline" size={20} color={theme.colors.primary} />
+        </View>
+        <View style={styles.info}>
+          <Text style={styles.title}>{t('recurring.seriesBanner')}</Text>
           {expense.recurringPeriod && (
-            <Text style={styles.recurringBannerPeriod}>
-              {t('recurring.seriesPeriod', { period: t(`recurring.${expense.recurringPeriod}`) })}
-            </Text>
+            <Text style={styles.period}>{t(`recurring.${expense.recurringPeriod}`)}</Text>
           )}
         </View>
       </View>
+      <View style={styles.divider} />
       <RecurringSeriesEnd expense={expense} canEdit={canEdit} />
       {canEdit && (
-        <TouchableOpacity onPress={handleStopRecurring} style={styles.recurringStopButton} activeOpacity={0.7}>
-          <Text style={styles.recurringStopText} numberOfLines={1}>
-            {t('recurring.stopRecurring')}
-          </Text>
-        </TouchableOpacity>
+        <Button
+          label={t('recurring.stopRecurring')}
+          icon="stop-circle-outline"
+          variant="secondary"
+          size="sm"
+          onPress={handleStopRecurring}
+        />
       )}
     </View>
   );
 }
 
 const createStyles = (theme: Theme) => ({
-  recurringBanner: {
-    backgroundColor: theme.colors.primaryLight || theme.colors.surfaceSecondary,
-    padding: theme.spacing[3],
-    borderRadius: theme.borderRadius.lg,
-    marginTop: theme.spacing[3],
+  card: {
+    backgroundColor: theme.colors.surface,
+    padding: theme.spacing[4],
+    borderRadius: theme.borderRadius.xl,
+    marginBottom: theme.spacing[4],
     gap: theme.spacing[3],
   },
-  recurringBannerHeader: {
-    flexDirection: 'row' as const,
+  header: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: theme.spacing[3] },
+  iconCircle: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     alignItems: 'center' as const,
-    gap: theme.spacing[2],
+    justifyContent: 'center' as const,
+    backgroundColor: theme.colors.primaryLight,
   },
-  recurringBannerInfo: {
-    flex: 1,
-  },
-  recurringBannerText: {
-    fontSize: 14,
-    fontFamily: fontFamilies.medium,
-    color: theme.colors.primary,
-  },
-  recurringBannerPeriod: {
-    fontFamily: fontFamilies.regular,
-    fontSize: 12,
-    color: theme.colors.textSecondary,
-    marginTop: 2,
-  },
-  recurringStopButton: {
-    alignSelf: 'flex-start' as const,
-    paddingVertical: theme.spacing[2],
-    paddingHorizontal: theme.spacing[3],
-    borderRadius: theme.borderRadius.md,
-    borderWidth: 1,
-    borderColor: theme.colors.danger,
-  },
-  recurringStopText: {
-    fontSize: 13,
-    fontFamily: fontFamilies.semiBold,
-    color: theme.colors.danger,
-  },
+  info: { flex: 1, gap: 2 },
+  title: { ...theme.textStyles.bodyMedium, color: theme.colors.textPrimary },
+  period: { ...theme.textStyles.bodySm, color: theme.colors.textSecondary },
+  divider: { height: 1, backgroundColor: theme.colors.divider },
 });
