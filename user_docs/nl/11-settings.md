@@ -222,6 +222,8 @@ Zie of een energierekening hoger werd doordat je meer verbruikte of doordat de p
 
 **Wat het scherm laat zien.** Per soort: de prijs per eenheid maand na maand, en het verbruik. Ligt de eenheidsprijs van de laatste maand meer dan 10% boven het gemiddelde van de drie maanden ervoor, dan meldt een notitie dat. Zodra een soort een jaar aan metingen heeft, wordt elke maand vergeleken met dezelfde maand vorig jaar — zowel de prijs als het verbruik. Met meerdere woningen kies je er bovenaan één of bekijk je ze allemaal samen. Kosten staan in je weergavevaluta; een rekening in een valuta met een onbekende wisselkoers telt niet mee in de kosten, en het scherm zegt dat. Geplande uitgaven tellen niet mee.
 
+**Betaalschema's.** Heeft een leverancier (gas, stroom, internet, huur, verzekering…) je een tabel met betalingen gegeven, tik dan boven aan dit scherm op **Schema toevoegen**. Vul het in vanuit een foto of pdf (één AI-verzoek) of stel gelijke maandbetalingen in en pas daarna elke datum en elk bedrag aan. Aangevinkte regels zijn al betaald en maken geen uitgave aan. Je betaalt de leverancier zelf; de app herinnert je 3 dagen vooraf, op de dag zelf en 1 en 7 dagen erna als de betaling nog niet gemarkeerd is. Tik op **Volgende is betaald** om de uitgave vast te leggen, of koppel er een die al in je lijst staat. Open betalingen tellen mee in de budgetprognose, in wat je vandaag kunt uitgeven en in de prognose voor 30 dagen. Herhaalt dezelfde rekening zich al als uitgave, dan biedt het formulier aan de herhaling te stoppen.
+
 ## Gegevens & Rapporten
 
 ### Gegevens & Synchronisatie

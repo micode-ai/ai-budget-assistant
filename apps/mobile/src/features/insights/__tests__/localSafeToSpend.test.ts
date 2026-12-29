@@ -46,6 +46,18 @@ describe('localSafeToSpendInputs', () => {
     expect(r.upcomingRecurring).toBe(40);
   });
 
+  it('subtracts unpaid plan payments up to the horizon, an overdue one included', () => {
+    const pay = (dueDate: string, status = 'pending') => ({ dueDate, status, amount: 100 }) as never;
+    const r = localSafeToSpendInputs({
+      ...base,
+      plans: [
+        { status: 'active', currencyCode: 'EUR', payments: [pay('2026-05-01', 'paid'), pay('2026-06-01'), pay('2026-06-30'), pay('2026-07-01')] },
+        { status: 'cancelled', currencyCode: 'PLN', payments: [pay('2026-06-20')] },
+      ],
+    });
+    expect(r.upcomingInstallments).toBe(800);
+  });
+
   it('counts subscription renewals today through the horizon, converted', () => {
     const r = localSafeToSpendInputs({
       ...base,

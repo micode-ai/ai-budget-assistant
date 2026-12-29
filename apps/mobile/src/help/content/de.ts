@@ -2487,6 +2487,8 @@ Erkenne, ob eine Nebenkostenrechnung gestiegen ist, weil du mehr verbraucht hast
 
 **Was der Bildschirm zeigt.** Für jede Art: den Preis pro Einheit Monat für Monat und den Verbrauch. Liegt der Einheitspreis des letzten Monats um mehr als 10 % über dem Durchschnitt der drei Monate davor, weist ein Hinweis darauf hin. Sobald eine Art Angaben über ein ganzes Jahr hat, wird jeder Monat mit demselben Monat des Vorjahres verglichen — Preis und Verbrauch. Bei mehreren Objekten wählst du oben eines aus oder siehst alle zusammen. Die Kosten werden in deiner Anzeigewährung gezeigt; eine Rechnung in einer Währung mit unbekanntem Wechselkurs fließt nicht in die Kosten ein, und der Bildschirm sagt das. Geplante Ausgaben werden nicht mitgezählt.
 
+**Zahlungspläne.** Wenn dir ein Anbieter (Gas, Strom, Internet, Miete, Versicherung…) eine Zahlungstabelle gegeben hat, tippe oben auf diesem Bildschirm auf **Plan hinzufügen**. Fülle ihn aus einem Foto oder PDF aus (eine KI-Anfrage) oder lege gleiche Monatszahlungen fest und ändere danach jedes Datum und jeden Betrag. Abgehakte Zeilen sind schon bezahlt und erzeugen keine Ausgabe. Du bezahlst den Anbieter selbst; die App erinnert dich 3 Tage vorher, am Tag selbst sowie 1 und 7 Tage danach, wenn die Zahlung noch nicht markiert ist. Tippe auf **Nächste Zahlung ist bezahlt**, um die Ausgabe zu erfassen, oder verknüpfe eine schon vorhandene. Offene Zahlungen zählen in der Budgetprognose, im heute verfügbaren Betrag und in der 30-Tage-Prognose. Wiederholt sich dieselbe Rechnung schon als Ausgabe, bietet das Formular an, die Wiederholung zu stoppen.
+
 ## Daten & Berichte
 
 ### Daten & Synchronisierung

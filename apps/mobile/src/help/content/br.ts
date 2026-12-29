@@ -2515,6 +2515,8 @@ Descubra se uma conta de consumo subiu porque você consumiu mais ou porque o pr
 
 **O que a tela mostra.** Para cada tipo: o preço por unidade mês a mês e o consumo. Quando o preço unitário do último mês fica mais de 10% acima da média dos três meses anteriores, um aviso informa isso. Quando um tipo tem um ano de leituras, cada mês é comparado com o mesmo mês do ano anterior — tanto o preço quanto o consumo. Com vários imóveis, escolha um no topo ou veja todos juntos. Os custos aparecem na sua moeda de exibição; uma conta em uma moeda cuja taxa de câmbio é desconhecida fica fora do custo, e a tela avisa. Despesas planejadas não são contadas.
 
+**Planos de pagamento.** Se um fornecedor (gás, luz, internet, aluguel, seguro…) enviou uma tabela de pagamentos, toque em **Adicionar plano** no topo desta tela. Preencha com uma foto ou PDF (uma solicitação de IA) ou defina pagamentos mensais iguais e depois altere qualquer data ou valor. As linhas marcadas já estão pagas e não criam despesa. Você paga ao fornecedor; o app avisa 3 dias antes, no dia e 1 e 7 dias depois se o pagamento continuar sem marcar. Toque em **O próximo já foi pago** para registrar a despesa, ou vincule uma que já esteja na lista. Os pagamentos pendentes contam na previsão do orçamento, no valor que você pode gastar hoje e na previsão de 30 dias. Se essa conta já se repete como despesa, o formulário oferece parar a repetição.
+
 ## Dados e relatórios
 
 ### Dados e sincronização

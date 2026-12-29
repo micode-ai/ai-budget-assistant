@@ -6748,6 +6748,18 @@ JWT + account context; writes are viewer-blocked. Expense ids are PK or `clientI
 | `PUT` | `/utilities/readings/:expenseId` | `{ "kind": "electricity", "consumption": 212.4, "unit": "kwh", "propertyLabel": "Flat" }`. `kind`: `electricity`, `gas`, `water`, `heating`; `unit`: `kwh`, `m3`, `gj`; `propertyLabel` up to 60 chars. Stores `unitPrice` = amount / consumption in the expense's own currency. Optional bill details: `periodStart`, `periodEnd`, `meterFrom`, `meterTo`, `fixedCost` (gross charges that do not depend on consumption) and `bill`; an absent field keeps the stored value, `null` clears it. With `fixedCost`, `unitPrice` = (amount − fixedCost) / consumption |
 | `DELETE` | `/utilities/readings/:expenseId` | Remove the reading. `{ "success": true }` |
 
+### Payment plans
+
+Purchases in instalments and advance payments for household services. See `docs/wiki/features/installment-plans.md`.
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/installments` | Plans with their payments (`?status=active`) |
+| `POST` | `/installments` | An even split (`totalAmount`, `paymentCount`, `intervalUnit`, `firstDueDate`) or a table: `{ "name": "Gas", "currencyCode": "PLN", "service": "gas", "payments": [{ "dueDate": "2027-01-01", "amount": 691 }] }`. A row with `"paid": true` books no expense |
+| `POST` | `/installments/:id/payments/:paymentId/pay` | `{ "date": "2027-01-01" }` books an expense; `{ "expenseId": "…" }` links a recorded one |
+| `POST` | `/installments/:id/payments/:paymentId/undo` | `{ "removeExpense": false }` makes the payment unpaid again |
+| `PATCH` / `DELETE` | `/installments/:id` | Edit unpaid payments / cancel the plan |
+
 ---
 
 ## Card Cycles

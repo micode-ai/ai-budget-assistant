@@ -80,7 +80,10 @@ export interface BudgetProgress {
   percentageUsed: number;
   isOverBudget: boolean;
   daysRemaining: number;
+  /** Includes `scheduledPayments`. */
   projectedTotal: number;
+  /** Unpaid instalment and advance payments that fall into this budget by the end of the period. */
+  scheduledPayments?: number;
   dailyBurnRate: number;
   estimatedExhaustionDate?: Date;
   categoryBreakdown?: BudgetCategoryProgress[];

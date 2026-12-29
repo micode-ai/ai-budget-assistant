@@ -17,6 +17,7 @@ function make(
     accountType?: string;
     members?: any[];
     goals?: any[];
+    installments?: any[];
     debtSummary?: any;
   } = {}
 ) {
@@ -47,6 +48,7 @@ function make(
     },
     category: { findMany: jest.fn(async () => opts.categories ?? []) },
     userSubscription: { findMany: jest.fn(async () => opts.subscriptions ?? []) },
+    installmentPayment: { findMany: jest.fn(async () => opts.installments ?? []) },
     account: { findUnique: jest.fn(async () => ({ type: opts.accountType ?? 'personal' })) },
     accountMember: { findMany: jest.fn(async () => opts.members ?? []) },
     savingsGoal: { findMany: jest.fn(async () => opts.goals ?? []) },

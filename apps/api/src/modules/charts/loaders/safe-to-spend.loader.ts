@@ -21,6 +21,7 @@ export const safeToSpendLoader: ChartLoader = {
         obligations: round2(
           Math.max(0, b.upcomingSubscriptions) +
             Math.max(0, b.upcomingRecurring) +
+            Math.max(0, b.upcomingInstallments ?? 0) +
             Math.max(0, b.goalContributions)
         ),
         expectedIncome: b.expectedIncome,

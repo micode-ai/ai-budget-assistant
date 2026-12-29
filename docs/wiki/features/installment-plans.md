@@ -1,14 +1,16 @@
 # Instalment / BNPL plans
 
-*Hub: [api](../api.md) · related: [debts](debts.md), [debt-reminders](debt-reminders.md), [safe-to-spend](safe-to-spend.md)*
+*Hub: [api](../api.md) · related: [debts](debts.md), [debt-reminders](debt-reminders.md), [safe-to-spend](safe-to-spend.md), [utility-bill-readings](utility-bill-readings.md)*
 
 ## What this is
 
 A purchase paid in instalments (Klarna, PayPo, a store 0% plan), recorded once with its schedule so the
 user sees what is still owed and when each payment lands (ABA-914): the API, plus an **Instalment plans**
 card on the Debts screen with a create form and a plan detail, on phone and desktop web. A plan can be edited
-a payment undone or reopened, and the rest of a plan paid off in one go (ABA-1051). Safe-to-spend
-subtraction and the chat tool are follow-ups.
+a payment undone or reopened, and the rest of a plan paid off in one go (ABA-1051).
+
+The same entity holds an **advance-payment plan** (ABA-1085): a supplier's yearly table for gas, internet,
+rent and so on, with a different amount per date. It has `service` set and lives on the Utilities screen.
 
 ## Entry points
 
@@ -24,7 +26,19 @@ subtraction and the chat tool are follow-ups.
 - `apps/mobile/src/components/installments/InstallmentPlanEditForm.tsx` — in-place edit inside the detail, so phone and desktop share it
 - `apps/mobile/src/components/installments/InstallmentPlanDetail.tsx`, `InstallmentPlanForm.tsx` — hosted by `app/installments/[id].tsx` / `new.tsx` on the phone and by `desktop/InstallmentDialogs.tsx` on desktop
 
+- Advance payments: `ServicePlanForm.tsx` (hosted by `app/utilities/new-plan.tsx` and the desktop dialog), pure logic `features/installments/servicePlan.ts`
+- `loadPendingInstallments` in `apps/api/src/common/utils/upcoming-obligations.ts` — unpaid payments for Safe-to-Spend, the forecast and the charts; the budget has its own query
+
 ## Key concepts
+
+**`service` decides where a plan shows.** Null is a purchase (Debts screen, debt overview, `/committed?scope=purchases`);
+set is a household service (Utilities, own wording and reminders). Everything else is shared.
+
+**A plan from a table.** `payments[]` in the create body replaces the even split. A row with `paid: true` was
+paid before the plan was entered: it is stored paid with no expense, or old months would be booked today.
+
+**Linking on pay.** `expenseId` in the pay body marks the payment paid with an expense the user already has
+(`payoffLinked` without a `payoffId`). The app looks for one around today and around the due date.
 
 **A separate entity, not a debt.** A debt is one `Expense`/`Income` row with `isDebt`; a schedule needs rows
 of its own: `InstallmentPlan` plus one `InstallmentPayment` per due date.
@@ -58,6 +72,11 @@ then forces `hydrateTransactions` so the booked expense shows up locally. A `deb
 
 ## Invariants
 
+- **Unpaid payments are an obligation in every forward figure**: Safe-to-Spend, the 30-day forecast and the budget projection. A new forward figure has to add them too. Plan-paid expenses stay out of the forecast's typical day.
+- **`planChanged` clears the chat, `sts:` and `cff:` caches** on every write, or the figures keep a paid payment for minutes.
+- **Undoing a linked payment, or one paid before the plan, never offers to remove an expense.**
+- **The form offers to stop a repeating expense in the plan's category or with a word of its name** (`overlappingSeries`), because the two would count one bill twice. It is offered, never done silently.
+
 - **A payoff is undone as a whole**, from any of its payments; reopening some would leave them unpaid while their money is recorded.
 - **A linked expense is never removed** by the payoff's undo, whatever `removeExpense` says: the user recorded it, not the plan.
 - **A payoff booking is compared with `payoffAmount`**, not `amount`, both for `expenseState` and when restoring a folded bank-notification row.
@@ -73,7 +92,7 @@ then forces `hydrateTransactions` so the booked expense shows up locally. A `deb
 - **An expense removed by the server is dropped locally with `dropServerDeletedExpense`** (marked synced), or the phone keeps showing it.
 - **Due dates are counted from `firstDueDate`, never from the previous payment**, so a 31st does not drift to the 28th after February.
 - **Pay is a CAS** (`updateMany where status='pending'`) inside the same `$transaction` that creates the expense, so a double tap books once.
-- **Reminders reuse the `debt_reminder` push type and copy** (`type: 'borrowed'`), owner only, and the debt-reminders preference governs them.
+- **Reminders reuse the `debt_reminder` push type** (purchases also its copy; services have their own, sent 3 days before, on the day, 1 and 7 days after), owner only, and the debt-reminders preference governs them.
 - **A paid instalment is a new expense like any other**: after the commit `markPaid` busts the chat/user-context caches (`invalidateExpenseChatCache`) and runs `ExpenseCreatedHooksService.onExpenseCreated` fire-and-forget — the same post-create path as `ExpensesService.create`.
 - **The expense date is the client's calendar day** (`date` in the pay body); the server's UTC day is only the fallback for a client that sends none.
 - **The plan's `categoryId` is resolved with `resolveExpenseCategoryId`**, because the app sends its local category id; a bare `id` lookup refused most phone picks.
@@ -89,11 +108,13 @@ then forces `hydrateTransactions` so the booked expense shows up locally. A `deb
 - Bulk delete does not ask about reopening; the plan shows the payment as "expense deleted".
 - A booked expense moved to another account reads as `deleted` although the money is still recorded there.
 - The Debts screen itself has no dedicated desktop layout; on desktop only the card switches to a grid and dialogs.
-- Safe-to-spend and the cash-flow forecast do not yet subtract committed payments (the util is a duplicated API/shared-utils pair).
+- No yearly settlement of an advance-payment plan and no "will the advances be enough" estimate.
+- Creating a plan is online only.
 - No `create_installment_plan` chat tool; no currency conversion in `committedBetween` (grouped per currency).
 
 ## History
 
+- [ABA-1085](https://github.com/micode-ai/ai-budget-assistant/issues/1128) — advance-payment plans; unpaid payments in budgets, Safe-to-Spend and the forecast.
 - [ABA-1051](https://github.com/micode-ai/ai-budget-assistant/issues/1094) — pay off the rest of a plan with one expense.
 - ABA-914 — plans, schedule, paying and reminders.
 - [ABA-1023](https://github.com/micode-ai/ai-budget-assistant/issues/1066) — edit a plan; undo and reopen payments.

@@ -15,8 +15,10 @@ import { CacheService } from '../../common/cache/cache.service';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
 import { resolveExpenseCategoryId } from '../expenses/expense-category-resolver.util';
 import { invalidateExpenseChatCache } from '../expenses/expense-cache.util';
+import { safeToSpendCacheKey } from '../insights/safe-to-spend.service';
+import { cashFlowForecastCacheKey } from '../insights/cash-flow-forecast.service';
 import { ExpenseCreatedHooksService } from '../expenses/expense-created-hooks.service';
-import { buildSchedule, formatDateOnly, parseDateOnly } from './installment-schedule.util';
+import { buildSchedule, formatDateOnly, parseDateOnly, scheduleFromRows } from './installment-schedule.util';
 
 type PlanWithPayments = Prisma.InstallmentPlanGetPayload<{ include: { payments: true } }>;
 
@@ -54,6 +56,8 @@ export class InstallmentsService {
       firstDueDate: formatDateOnly(plan.firstDueDate),
       categoryId: plan.categoryId,
       status: plan.status,
+      service: plan.service ?? null,
+      propertyLabel: plan.propertyLabel ?? null,
       remainingAmount: cents / 100,
       nextDueDate: pending.length ? formatDateOnly(pending[0].dueDate) : null,
       payments: payments.map((p) => ({
@@ -110,13 +114,12 @@ export class InstallmentsService {
 
   async create(accountId: string, userId: string, dto: CreateInstallmentPlanDto) {
     const intervalCount = dto.intervalCount ?? 1;
-    const schedule = buildSchedule(
-      dto.totalAmount,
-      dto.paymentCount,
-      dto.intervalUnit,
-      intervalCount,
-      parseDateOnly(dto.firstDueDate),
-    );
+    const intervalUnit = dto.intervalUnit ?? 'month';
+    // The DTO requires the even-split fields whenever `payments` is absent.
+    const schedule = dto.payments
+      ? scheduleFromRows(dto.payments)
+      : buildSchedule(dto.totalAmount!, dto.paymentCount!, intervalUnit, intervalCount, parseDateOnly(dto.firstDueDate!));
+    if (!schedule) throw new BadRequestException('Invalid date');
     if (schedule.some((p) => p.amount <= 0)) {
       throw new BadRequestException('Total is too small for this number of payments');
     }
@@ -132,24 +135,29 @@ export class InstallmentsService {
         accountId,
         userId,
         name: dto.name.trim(),
-        totalAmount: dto.totalAmount,
+        totalAmount: schedule.reduce((sum, p) => sum + Math.round(p.amount * 100), 0) / 100,
         currencyCode: dto.currencyCode.toUpperCase(),
-        paymentCount: dto.paymentCount,
-        intervalUnit: dto.intervalUnit,
+        paymentCount: schedule.length,
+        intervalUnit,
         intervalCount,
-        firstDueDate: parseDateOnly(dto.firstDueDate),
+        firstDueDate: schedule[0].dueDate,
         categoryId,
+        service: dto.service ?? null,
+        propertyLabel: dto.propertyLabel?.trim() || null,
+        ...(schedule.every((p) => p.paid) ? { status: 'completed' } : {}),
         payments: {
           create: schedule.map((p) => ({
             accountId,
             seq: p.seq,
             dueDate: p.dueDate,
             amount: p.amount,
+            ...(p.paid ? { status: 'paid', paidAt: p.dueDate } : {}),
           })),
         },
       },
       include: { payments: true },
     });
+    this.planChanged(accountId);
     return this.toResponse(plan);
   }
 
@@ -172,14 +180,14 @@ export class InstallmentsService {
     return this.toResponse(plan, await this.expenseStates(accountId, [plan]));
   }
 
-  /** Pending payments due in [from, to], summed per currency: the hook for safe-to-spend and the forecast. */
-  async committedBetween(accountId: string, from: string, to: string) {
+  /** Pending payments due in [from, to], summed per currency. `purchases` leaves service plans out. */
+  async committedBetween(accountId: string, from: string, to: string, purchases = false) {
     const rows = await this.prisma.installmentPayment.findMany({
       where: {
         accountId,
         status: 'pending',
         dueDate: { gte: parseDateOnly(from), lte: parseDateOnly(to) },
-        plan: { status: 'active' },
+        plan: { status: 'active', ...(purchases ? { service: null } : {}) },
       },
       select: { amount: true, plan: { select: { currencyCode: true } } },
     });
@@ -211,42 +219,49 @@ export class InstallmentsService {
     // The client sends its own calendar day; the UTC day is only a fallback for an older client,
     // since it is the previous or next day for a user far from UTC around midnight.
     const date = dto.date ? parseDateOnly(dto.date) : parseDateOnly(formatDateOnly(new Date()));
-    const expenseId = randomUUID();
+    const existing = dto.expenseId ? await this.linkableExpense(accountId, userId, dto.expenseId, plan) : null;
+    const expenseId = existing?.id ?? randomUUID();
 
     await this.prisma.$transaction(async (tx) => {
       // CAS: a double tap flips the row once and books once.
       const flipped = await tx.installmentPayment.updateMany({
         // The amount is part of the guard: an edit landing meanwhile must not book the old figure.
         where: { id: paymentId, status: 'pending', amount: payment.amount },
-        data: { status: 'paid', paidAt: new Date(), expenseId },
+        data: { status: 'paid', paidAt: new Date(), expenseId, ...(existing ? { payoffLinked: true } : {}) },
       });
       if (flipped.count === 0) throw new BadRequestException('Payment is not pending');
-      await tx.expense.create({
-        data: {
-          id: expenseId,
-          clientId: randomUUID(),
-          accountId,
-          userId,
-          amount: payment.amount,
-          currencyCode: plan.currencyCode,
-          description: `${plan.name} (${payment.seq}/${plan.paymentCount})`,
-          merchant: plan.name,
-          categoryId: plan.categoryId,
-          date,
-          source: 'manual',
-        },
-      });
+      if (existing) await this.lockLinkedExpense(tx, accountId, existing.id, { id: { not: paymentId } });
+      else {
+        await tx.expense.create({
+          data: {
+            id: expenseId,
+            clientId: randomUUID(),
+            accountId,
+            userId,
+            amount: payment.amount,
+            currencyCode: plan.currencyCode,
+            description: `${plan.name} (${payment.seq}/${plan.paymentCount})`,
+            merchant: plan.name,
+            categoryId: plan.categoryId,
+            date,
+            source: 'manual',
+          },
+        });
+      }
       const left = await tx.installmentPayment.count({ where: { planId, status: 'pending' } });
       if (left === 0) {
         await tx.installmentPlan.update({ where: { id: planId }, data: { status: 'completed' } });
       }
     });
-    this.afterExpenseBooked(accountId, userId, {
-      id: expenseId,
-      amount: payment.amount,
-      currencyCode: plan.currencyCode,
-      source: 'manual',
-    });
+    if (existing) this.planChanged(accountId);
+    else {
+      this.afterExpenseBooked(accountId, userId, {
+        id: expenseId,
+        amount: payment.amount,
+        currencyCode: plan.currencyCode,
+        source: 'manual',
+      });
+    }
     return this.findOne(accountId, planId);
   }
 
@@ -260,12 +275,34 @@ export class InstallmentsService {
     userId: string,
     expense: Parameters<ExpenseCreatedHooksService['onExpenseCreated']>[2],
   ) {
-    invalidateExpenseChatCache(this.cacheService, accountId).catch(
-      logFireAndForget(this.logger, 'InstallmentsService.invalidateExpenseChatCache'),
-    );
+    this.planChanged(accountId);
     void this.createdHooks
       .onExpenseCreated(accountId, userId, expense, [])
       .catch(logFireAndForget(this.logger, 'InstallmentsService.onExpenseCreated'));
+  }
+
+  /** What is left to pay feeds the chat answers, safe-to-spend and the 30-day forecast: drop their caches. */
+  private planChanged(accountId: string) {
+    Promise.all([
+      invalidateExpenseChatCache(this.cacheService, accountId),
+      this.cacheService.delByPrefix(safeToSpendCacheKey(accountId, '')),
+      this.cacheService.delByPrefix(cashFlowForecastCacheKey(accountId, '')),
+    ]).catch(logFireAndForget(this.logger, 'InstallmentsService.planChanged'));
+  }
+
+  /** Two payments naming the same expense: the row lock queues them, so the second sees the first and aborts. */
+  private async lockLinkedExpense(
+    tx: Prisma.TransactionClient,
+    accountId: string,
+    expenseId: string,
+    others: Prisma.InstallmentPaymentWhereInput,
+  ) {
+    await tx.$queryRaw`SELECT id FROM expenses WHERE id = ${expenseId} AND account_id = ${accountId} FOR UPDATE`;
+    const used = await tx.installmentPayment.findFirst({
+      where: { accountId, expenseId, status: 'paid', ...others },
+      select: { id: true },
+    });
+    if (used) throw new BadRequestException('This expense already pays an instalment');
   }
 
   /** Recorded expenses that could be the single transfer behind a payoff of this size and day. */
@@ -343,14 +380,7 @@ export class InstallmentsService {
       });
       if (flipped.count !== pending.length) throw new BadRequestException('Payment is not pending');
       if (existing) {
-        // Two payoffs naming the same expense: the row lock queues them, so the second one sees the
-        // first one's payments and aborts.
-        await tx.$queryRaw`SELECT id FROM expenses WHERE id = ${existing.id} AND account_id = ${accountId} FOR UPDATE`;
-        const used = await tx.installmentPayment.findFirst({
-          where: { accountId, expenseId: existing.id, status: 'paid', planId: { not: planId } },
-          select: { id: true },
-        });
-        if (used) throw new BadRequestException('This expense already pays an instalment');
+        await this.lockLinkedExpense(tx, accountId, existing.id, { planId: { not: planId } });
       } else {
         // Reopened payments can leave gaps, so a range is written only when there is none.
         const seqs = pending.map((p) => p.seq);
@@ -376,7 +406,8 @@ export class InstallmentsService {
       }
       await tx.installmentPlan.update({ where: { id: planId }, data: { status: 'completed' } });
     });
-    if (!existing) {
+    if (existing) this.planChanged(accountId);
+    else {
       this.afterExpenseBooked(accountId, userId, {
         id: expenseId,
         amount,
@@ -488,6 +519,7 @@ export class InstallmentsService {
       }
       await tx.installmentPlan.update({ where: { id: planId }, data });
     });
+    this.planChanged(accountId);
     return this.findOne(accountId, planId);
   }
 
@@ -543,7 +575,7 @@ export class InstallmentsService {
           status: 'pending',
           paidAt: null,
           expenseId: null,
-          ...(payment.payoffId ? { payoffId: null, payoffAmount: null, payoffLinked: false } : {}),
+          ...(payment.payoffId || payment.payoffLinked ? { payoffId: null, payoffAmount: null, payoffLinked: false } : {}),
         },
       });
       if (flipped.count !== group.length) throw new BadRequestException('Payment cannot be undone');
@@ -552,6 +584,7 @@ export class InstallmentsService {
         data: { status: 'active' },
       });
     });
+    this.planChanged(accountId);
     return this.findOne(accountId, planId);
   }
 
@@ -646,5 +679,6 @@ export class InstallmentsService {
       }),
       this.prisma.installmentPlan.update({ where: { id }, data: { status: 'cancelled' } }),
     ]);
+    this.planChanged(accountId);
   }
 }

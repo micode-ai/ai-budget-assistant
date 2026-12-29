@@ -22,6 +22,7 @@ const EVENT_ICON = {
   subscription: 'card-outline',
   recurring: 'repeat-outline',
   planned: 'cart-outline',
+  installment: 'calendar-outline',
   debt: 'people-outline',
   owed: 'return-down-back-outline',
 } as const;

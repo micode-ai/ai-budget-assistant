@@ -3,6 +3,8 @@ export interface SafeToSpendBreakdown {
   expectedIncome: number;         // 0 if not inferred
   upcomingSubscriptions: number;
   upcomingRecurring: number;
+  /** Unpaid instalment and advance payments due by the horizon. */
+  upcomingInstallments?: number;
   goalContributions: number;
   buffer: number;
 }
@@ -30,7 +32,7 @@ export interface CashFlowForecastDay {
 
 export interface CashFlowForecastEvent {
   date: string;                   // YYYY-MM-DD
-  kind: 'income' | 'subscription' | 'recurring' | 'planned' | 'debt' | 'owed';
+  kind: 'income' | 'subscription' | 'recurring' | 'planned' | 'installment' | 'debt' | 'owed';
   label: string;                  // subscription name, recurring expense or income description
   amount: number;                 // signed, base currency
 }

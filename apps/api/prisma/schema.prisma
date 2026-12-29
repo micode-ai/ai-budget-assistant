@@ -3840,6 +3840,9 @@ model InstallmentPlan {
   firstDueDate  DateTime @map("first_due_date") @db.Date
   categoryId    String?  @map("category_id")
   status        String   @default("active")
+  /// Advance payments for a household service (gas, internet, ...); null = a purchase paid in instalments.
+  service       String?
+  propertyLabel String?  @map("property_label")
   createdAt     DateTime @default(now()) @map("created_at")
   updatedAt     DateTime @updatedAt @map("updated_at")
 

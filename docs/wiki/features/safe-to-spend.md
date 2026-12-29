@@ -45,6 +45,7 @@ All computed from existing tables — there is no table of its own and no migrat
 | Expected income | income of the last 90 days; a series counts as monthly when its gaps fall in 25–35 days with at least two occurrences (the same cadence rule as anomaly's `recurring_suggestion`) |
 | Upcoming subscriptions | active `UserSubscription` rows, `nextRenewalDate` walked forward by billing cycle through the horizon |
 | Upcoming recurring expenses | the newest expense per `recurringId`, next due date by `recurringPeriod` (same grouping as `expense-recurring.cron.ts`), split receivables excluded |
+| Unpaid plan payments | `loadPendingInstallments`: [instalment and advance payments](installment-plans.md) due through the horizon, overdue ones included. Offline the app counts them only when the plans were loaded |
 | Goal contributions | every active goal with money still to save and a future deadline, at a linear daily pace to its deadline, for the days in the horizon |
 | Buffer | `0` in v1 |
 
@@ -55,7 +56,7 @@ The horizon is the **earlier** of the end of the current month and the next expe
 minimum 1.
 
 ```
-projectedAvailable = walletBalance + expectedIncome − (subscriptions + recurring + goals)
+projectedAvailable = walletBalance + expectedIncome − (subscriptions + recurring + plan payments + goals)
 safeToSpendToday   = max(0, (projectedAvailable − buffer) / daysRemaining)
 ```
 

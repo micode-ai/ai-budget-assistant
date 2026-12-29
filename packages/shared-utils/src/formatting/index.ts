@@ -322,6 +322,8 @@ export interface SafeToSpendInputs {
   upcomingSubscriptions: number;
   /** Σ upcoming recurring expenses due ≤ horizon, converted */
   upcomingRecurring: number;
+  /** Σ unpaid instalment and advance payments due ≤ horizon, converted */
+  upcomingInstallments?: number;
   /** Σ on-track goal contributions due before horizon, converted */
   goalContributions: number;
   /** Safety buffer (default 0 for v1) */
@@ -347,6 +349,7 @@ export function computeSafeToSpend(inputs: SafeToSpendInputs): SafeToSpendResult
     expectedIncome,
     upcomingSubscriptions,
     upcomingRecurring,
+    upcomingInstallments = 0,
     goalContributions,
     buffer,
     daysRemaining,
@@ -355,6 +358,7 @@ export function computeSafeToSpend(inputs: SafeToSpendInputs): SafeToSpendResult
   const projectedObligations =
     Math.max(0, upcomingSubscriptions) +
     Math.max(0, upcomingRecurring) +
+    Math.max(0, upcomingInstallments) +
     Math.max(0, goalContributions);
 
   const projectedAvailable =

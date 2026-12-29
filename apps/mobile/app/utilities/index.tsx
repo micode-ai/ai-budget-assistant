@@ -3,13 +3,14 @@ import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-nati
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import type { UtilityKindStats, UtilitySummary, UtilityUnit } from '@budget/shared-types';
+import { InstallmentPlansSection } from '@/components/installments/InstallmentPlansSection';
 import { api } from '@/services/api';
 import { useTheme, useStyles, type Theme } from '@/theme';
 
 const UNIT_LABEL: Record<UtilityUnit, string> = { kwh: 'kWh', m3: 'm³', gj: 'GJ' };
 
 /**
- * Utilities (docs/contracts/utility-bill-readings.md): per kind, the unit price and consumption by
+ * Utilities (docs/contracts/utility-bill-readings.md): the advance-payment plans, then per kind the unit price and consumption by
  * month, a year-over-year line once 12+ months exist and a nudge when the price jumped. Bars are
  * plain Views, no chart library. The header is registered in `app/_layout.tsx`.
  */
@@ -34,27 +35,18 @@ export default function UtilitiesScreen() {
     void load();
   }, [load]);
 
-  if (failed) {
-    return (
-      <View style={styles.center}>
-        <Text style={styles.muted}>{t('utilities.loadFailed')}</Text>
-      </View>
-    );
-  }
-  if (!summary) {
-    return (
-      <View style={styles.center}>
-        <ActivityIndicator color={theme.colors.primary} />
-      </View>
-    );
-  }
-
-  const money = (n: number) => formatCurrency(n, summary.currencyCode);
+  const money = (n: number) => formatCurrency(n, summary?.currencyCode ?? '');
   const pctText = (n: number | null) => (n === null ? '—' : `${n > 0 ? '+' : ''}${n}%`);
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      {summary.properties.length > 0 && (
+      <InstallmentPlansSection scope="services" />
+      {failed ? (
+        <Text style={styles.muted}>{t('utilities.loadFailed')}</Text>
+      ) : !summary ? (
+        <ActivityIndicator color={theme.colors.primary} />
+      ) : null}
+      {!!summary && summary.properties.length > 0 && (
         <View style={styles.chips}>
           {[undefined, ...summary.properties].map((p) => (
             <Pressable
@@ -69,11 +61,11 @@ export default function UtilitiesScreen() {
           ))}
         </View>
       )}
-      {summary.kinds.length === 0 && <Text style={styles.muted}>{t('utilities.empty')}</Text>}
-      {summary.kinds.map((k) => (
-        <KindCard key={k.kind} stats={k} money={money} pctText={pctText} />
+      {summary?.kinds.length === 0 && <Text style={styles.muted}>{t('utilities.empty')}</Text>}
+      {summary?.kinds.map((k) => (
+        <KindCard key={`${k.kind}-${k.unit}`} stats={k} money={money} pctText={pctText} />
       ))}
-      {summary.fxApproximate && <Text style={styles.muted}>{t('utilities.fxApproximate')}</Text>}
+      {summary?.fxApproximate && <Text style={styles.muted}>{t('utilities.fxApproximate')}</Text>}
     </ScrollView>
   );
 }
@@ -132,7 +124,6 @@ function KindCard({
 
 const createStyles = (theme: Theme) => ({
   content: { padding: theme.spacing[4], gap: theme.spacing[3], maxWidth: 720, width: '100%' as const, alignSelf: 'center' as const },
-  center: { flex: 1, alignItems: 'center' as const, justifyContent: 'center' as const, padding: theme.spacing[4] },
   muted: { ...theme.textStyles.caption, color: theme.colors.textTertiary },
   chips: { flexDirection: 'row' as const, flexWrap: 'wrap' as const, gap: theme.spacing[2] },
   chip: {

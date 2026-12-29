@@ -7,24 +7,26 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { Button } from '@/components/shared/Button';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { Skeleton } from '@/components/shared/Skeleton';
-import type { InstallmentPlansData } from '@/features/installments/useInstallmentPlans';
+import type { InstallmentPlansData, PlanScope } from '@/features/installments/useInstallmentPlans';
 import { InstallmentPlanRow } from './InstallmentPlanRow';
 
 interface Props {
   data: InstallmentPlansData;
   onOpenPlan: (plan: InstallmentPlan) => void;
   onAdd: () => void;
+  scope?: PlanScope;
   /** Desktop web lays the rows out as a two-column grid; the phone stacks them. */
   layout: 'phone' | 'desktop';
 }
 
 /**
- * The "Instalment plans" card on the Debts screen (ABA-914). One definition for
+ * The plans card: "Instalment plans" on the Debts screen (ABA-914), "Payment plans" on Utilities. One definition for
  * both layouts — only the row arrangement differs — so the phone JSX is never
  * copied into a desktop file.
  */
-export function InstallmentPlansCard({ data, onOpenPlan, onAdd, layout }: Props) {
+export function InstallmentPlansCard({ data, onOpenPlan, onAdd, layout, scope = 'purchases' }: Props) {
   const { t } = useTranslation();
+  const copy = scope === 'services' ? 'servicePlans' : 'installments';
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const [showFinished, setShowFinished] = useState(false);
@@ -53,13 +55,13 @@ export function InstallmentPlansCard({ data, onOpenPlan, onAdd, layout }: Props)
     <View style={styles.card}>
       <View style={styles.header}>
         <View style={styles.headerText}>
-          <Text style={styles.title}>{t('installments.title')}</Text>
+          <Text style={styles.title}>{t(`${copy}.title`)}</Text>
           {loaded && committedLine ? (
             <Text style={styles.committed}>{t('installments.committed', { amounts: committedLine })}</Text>
           ) : null}
         </View>
         {canEdit && loaded && active.length + finished.length > 0 ? (
-          <Button label={t('installments.add')} onPress={onAdd} size="sm" variant="secondary" icon="add" />
+          <Button label={t(`${copy}.add`)} onPress={onAdd} size="sm" variant="secondary" icon="add" />
         ) : null}
       </View>
 
@@ -71,21 +73,21 @@ export function InstallmentPlansCard({ data, onOpenPlan, onAdd, layout }: Props)
         </View>
       ) : status === 'error' ? (
         <View style={styles.errorBox}>
-          <Text style={styles.errorText}>{t('installments.loadError')}</Text>
+          <Text style={styles.errorText}>{t(`${copy}.loadError`)}</Text>
           <Button label={t('installments.retry')} onPress={() => void retry()} size="sm" variant="secondary" icon="refresh" />
         </View>
       ) : active.length + finished.length === 0 ? (
         <EmptyState
-          icon="card-outline"
-          title={t('installments.empty')}
-          body={t('installments.emptyHint')}
-          action={canEdit ? { label: t('installments.add'), onPress: onAdd } : undefined}
+          icon={scope === 'services' ? 'calendar-outline' : 'card-outline'}
+          title={t(`${copy}.empty`)}
+          body={t(`${copy}.emptyHint`)}
+          action={canEdit ? { label: t(`${copy}.add`), onPress: onAdd } : undefined}
           style={styles.empty}
         />
       ) : (
         <>
           {active.length > 0 ? renderRows(active) : (
-            <Text style={styles.noneActive}>{t('installments.noneActive')}</Text>
+            <Text style={styles.noneActive}>{t(`${copy}.noneActive`)}</Text>
           )}
           {finished.length > 0 ? (
             <>

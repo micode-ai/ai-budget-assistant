@@ -1,4 +1,4 @@
-import { loadUpcomingObligations } from '../../../common/utils/upcoming-obligations';
+import { loadPendingInstallments, loadUpcomingObligations } from '../../../common/utils/upcoming-obligations';
 import { getRatesSafe, unitRate, applyUnitRate } from '../../../common/utils/fx';
 import {
   recurringOccurrences,
@@ -23,7 +23,8 @@ export const upcomingChargesLoader: ChartLoader = {
   type: 'upcoming_charges',
   namesEncrypted: true,
   /**
-   * Exactly the next 30 days (today .. today + 29) of tracked subscriptions and recurring-expense series, expanded with the same
+   * Exactly the next 30 days (today .. today + 29) of tracked subscriptions, recurring-expense series and unpaid
+   * instalment or advance payments, expanded with the same
    * `subscriptionOccurrences` / `recurringOccurrences` and selected the same way as `SafeToSpendService`
    * (active subscriptions; the latest live instance per `recurringId`). A weekly charge appears once per
    * renewal. Ignores the period.
@@ -34,19 +35,20 @@ export const upcomingChargesLoader: ChartLoader = {
     const today = new Date(Date.UTC(y, m - 1, d));
     const horizon = new Date(Date.UTC(y, m - 1, d + UPCOMING_DAYS - 1));
 
-    const { subscriptions: subs, recurring } = await loadUpcomingObligations(
-      ctx.prisma,
-      i.accountId
-    );
+    const [{ subscriptions: subs, recurring }, installments] = await Promise.all([
+      loadUpcomingObligations(ctx.prisma, i.accountId),
+      loadPendingInstallments(ctx.prisma, i.accountId, horizon, today),
+    ]);
     const foreign =
       (subs as any[]).some((s) => s.currencyCode !== i.currency) ||
-      recurring.some((e) => e.currencyCode !== i.currency);
+      recurring.some((e) => e.currencyCode !== i.currency) ||
+      installments.some((p) => p.plan.currencyCode !== i.currency);
     const rates = foreign ? await getRatesSafe(ctx.exchangeRates, i.currency) : null;
 
     let fxApproximate = false;
     const all: UpcomingChargeRow[] = [];
     const push = (
-      source: 'subscription' | 'recurring',
+      source: UpcomingChargeRow['source'],
       name: string | null,
       amount: unknown,
       currencyCode: string,
@@ -96,6 +98,7 @@ export const upcomingChargesLoader: ChartLoader = {
         recurringOccurrences(new Date(e.date), e.recurringPeriod as string, today, horizon, e.recurringEndsOn)
       );
     }
+    for (const p of installments) push('installment', p.plan.name, p.amount, p.plan.currencyCode, [new Date(p.dueDate)]);
     if (all.length === 0) return { refusal: 'no_data' };
     all.sort((a, b) => a.date.localeCompare(b.date) || b.amount - a.amount);
     return {

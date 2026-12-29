@@ -2486,6 +2486,8 @@ Voyez si une facture d'énergie a augmenté parce que vous avez consommé davant
 
 **Ce que montre l'écran.** Pour chaque type : le prix unitaire mois par mois, et la consommation. Lorsque le prix unitaire du dernier mois dépasse de plus de 10 % la moyenne des trois mois précédents, une note le signale. Dès qu'un type a un an de relevés, chaque mois est comparé au même mois de l'année précédente — le prix comme la consommation. Avec plusieurs logements, choisissez-en un en haut ou affichez-les tous ensemble. Les coûts sont affichés dans votre devise d'affichage ; une facture dans une devise dont le taux de change est inconnu est exclue du coût, et l'écran le signale. Les dépenses prévues ne sont pas comptées.
 
+**Échéanciers.** Si un fournisseur (gaz, électricité, internet, loyer, assurance…) vous a donné un tableau de paiements, touchez **Ajouter** en haut de cet écran. Remplissez-le à partir d'une photo ou d'un PDF (une requête IA) ou indiquez des mensualités égales, puis modifiez n'importe quelle date ou n'importe quel montant. Les lignes cochées sont déjà payées et ne créent pas de dépense. Vous payez le fournisseur vous-même ; l'application vous prévient 3 jours avant, le jour même, puis 1 et 7 jours après si le paiement n'est pas marqué. Touchez **Le prochain est payé** pour enregistrer la dépense, ou associez-en une déjà présente. Les paiements à venir comptent dans la prévision du budget, dans le montant disponible aujourd'hui et dans la prévision à 30 jours. Si cette facture se répète déjà comme dépense, le formulaire propose d'arrêter la répétition.
+
 ## Donnees et rapports
 
 ### Donnees et synchronisation

@@ -1,3 +1,4 @@
+import { useInstallmentStore } from '@/stores/installmentStore';
 import { useEffect, useMemo } from 'react';
 import { useInsightsStore } from '@/stores/insightsStore';
 import { useExpenseStore } from '@/stores/expenseStore';
@@ -69,6 +70,8 @@ export function useSafeToSpend(): UseSafeToSpendResult {
   // Offline fallback: approximate the formula locally when server data is absent
   // Offline horizon ends with the account's financial month, as on the server (ABA-789).
   const { anchorDay } = useFinancialMonth();
+  const plans = useInstallmentStore((s) => s.plans);
+  const plansAccountId = useInstallmentStore((s) => s.loadedAccountId);
   const localFallback = useMemo<SafeToSpendResponse | null>(() => {
     if (safeToSpend) return null; // server data available — skip local computation
 
@@ -98,10 +101,11 @@ export function useSafeToSpend(): UseSafeToSpendResult {
       expenses: expenses.filter((e) => !e.isDeleted),
       subscriptions: accountSubs,
       goals,
+      plans: plansAccountId === currentAccountId ? plans : [],
       convert,
       anchorDay,
     });
-    const { expectedIncome, incomeInferred, horizonDate, daysRemaining, upcomingSubscriptions, upcomingRecurring, goalContributions } =
+    const { expectedIncome, incomeInferred, horizonDate, daysRemaining, upcomingSubscriptions, upcomingRecurring, upcomingInstallments, goalContributions } =
       inputs;
 
     const result = computeSafeToSpend({
@@ -109,6 +113,7 @@ export function useSafeToSpend(): UseSafeToSpendResult {
       expectedIncome,
       upcomingSubscriptions,
       upcomingRecurring,
+      upcomingInstallments,
       goalContributions,
       buffer: 0,
       daysRemaining,
@@ -132,12 +137,13 @@ export function useSafeToSpend(): UseSafeToSpendResult {
         expectedIncome,
         upcomingSubscriptions,
         upcomingRecurring,
+        upcomingInstallments,
         goalContributions,
         buffer: 0,
       },
       computedAt: new Date().toISOString(),
     };
-  }, [safeToSpend, user, walletSummary, expenses, incomes, goals, rates, currentAccountId, subscriptions, anchorDay, walletBalances, adjustmentTotals]);
+  }, [safeToSpend, user, walletSummary, expenses, incomes, goals, rates, currentAccountId, subscriptions, anchorDay, walletBalances, adjustmentTotals, plans, plansAccountId]);
 
   const data = safeToSpend ?? localFallback;
   const hasEnoughData = data !== null;

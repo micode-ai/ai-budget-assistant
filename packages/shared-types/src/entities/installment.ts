@@ -2,6 +2,10 @@ export type InstallmentIntervalUnit = 'week' | 'month';
 export type InstallmentPlanStatus = 'active' | 'completed' | 'cancelled';
 export type InstallmentPaymentStatus = 'pending' | 'paid' | 'skipped';
 
+/** What an advance-payment plan pays for. */
+export type ServiceKind =
+  | 'electricity' | 'gas' | 'water' | 'heating' | 'internet' | 'phone' | 'waste' | 'rent' | 'insurance' | 'other';
+
 /** One scheduled payment of an instalment plan. Dates are `YYYY-MM-DD`. */
 export interface InstallmentPayment {
   id: string;
@@ -21,7 +25,7 @@ export interface InstallmentPayment {
   payoffId?: string | null;
   /** Money paid for the whole payoff group; `amount` keeps the scheduled figure. */
   payoffAmount?: number | null;
-  /** The payoff linked an expense that already existed; undo leaves it in place. */
+  /** The payment (or payoff) linked an expense that already existed; undo leaves it in place. */
   payoffLinked?: boolean;
 }
 
@@ -46,6 +50,9 @@ export interface InstallmentPlan {
   firstDueDate: string;
   categoryId: string | null;
   status: InstallmentPlanStatus;
+  /** Set for advance payments for a household service; null for a purchase paid in instalments. */
+  service?: ServiceKind | null;
+  propertyLabel?: string | null;
   /** Sum of the pending payments. */
   remainingAmount: number;
   nextDueDate: string | null;

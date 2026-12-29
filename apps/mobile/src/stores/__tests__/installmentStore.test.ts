@@ -65,7 +65,7 @@ describe('installmentStore (ABA-914)', () => {
     await useInstallmentStore.getState().loadPlans();
     payInstallment.mockResolvedValue({ id: 'p1', status: 'completed' });
     await useInstallmentStore.getState().payPayment('p1', 'pay-1');
-    expect(payInstallment).toHaveBeenCalledWith('p1', 'pay-1', expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/));
+    expect(payInstallment).toHaveBeenCalledWith('p1', 'pay-1', expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), undefined);
     const now = new Date();
     const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     expect(payInstallment.mock.calls[0][2]).toBe(today);

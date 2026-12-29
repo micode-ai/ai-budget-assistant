@@ -81,7 +81,8 @@ export function debtOverview(
     candidates.push({ kind: 'debt', id: d.id, date, overdue: date < todayStr });
   }
   for (const p of plans) {
-    if (p.status !== 'active' || !p.nextDueDate) continue;
+    // Advance payments for a service are bills, not debts.
+    if (p.status !== 'active' || !p.nextDueDate || p.service) continue;
     candidates.push({ kind: 'installment', id: p.id, date: p.nextDueDate, overdue: p.nextDueDate < todayStr });
   }
   candidates.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));

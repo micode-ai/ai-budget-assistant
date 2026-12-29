@@ -139,7 +139,7 @@ export interface UpcomingChargeRow {
   name: string;
   /** In the user's currency. */
   amount: number;
-  source: 'subscription' | 'recurring';
+  source: 'subscription' | 'recurring' | 'installment';
 }
 export interface UpcomingChargesData {
   kind: 'upcoming_charges';

@@ -47,11 +47,11 @@ export class InstallmentsController {
 
   // Declared before ':id' so 'committed' is not captured as an id.
   @Get('committed')
-  committed(@Req() req: AuthenticatedRequest, @Query('from') from: string, @Query('to') to: string) {
+  committed(@Req() req: AuthenticatedRequest, @Query('from') from: string, @Query('to') to: string, @Query('scope') scope?: string) {
     if (!DATE_ONLY.test(from ?? '') || !DATE_ONLY.test(to ?? '')) {
       throw new BadRequestException('from and to must be YYYY-MM-DD');
     }
-    return this.service.committedBetween(req.accountId, from, to);
+    return this.service.committedBetween(req.accountId, from, to, scope === 'purchases');
   }
 
   @Get('by-expense/:expenseId')

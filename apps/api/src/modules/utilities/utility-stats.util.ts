@@ -28,13 +28,16 @@ const pct = (now: number | null, before: number | null) =>
 
 /** See docs/contracts/utility-bill-readings.md. */
 export function computeUtilityStats(entries: UtilityEntry[]): UtilityKindStats[] {
-  const byKind = new Map<UtilityKind, UtilityEntry[]>();
+  // Kept apart by unit as well: one gas supplier bills in m³ and another in kWh, and the two never add up.
+  const groups = new Map<string, UtilityEntry[]>();
   for (const e of entries) {
     if (!(e.consumption > 0)) continue;
-    byKind.set(e.kind, [...(byKind.get(e.kind) ?? []), e]);
+    const key = `${e.kind}:${e.unit}`;
+    groups.set(key, [...(groups.get(key) ?? []), e]);
   }
   const result: UtilityKindStats[] = [];
-  for (const [kind, list] of byKind) {
+  for (const list of groups.values()) {
+    const { kind, unit } = list[0];
     const buckets = new Map<string, { consumption: number; priced: number; cost: number; fixed: number; fixedKnown: boolean }>();
     for (const e of list) {
       const b = buckets.get(monthKey(e.date)) ?? { consumption: 0, priced: 0, cost: 0, fixed: 0, fixedKnown: true };
@@ -90,7 +93,7 @@ export function computeUtilityStats(entries: UtilityEntry[]): UtilityKindStats[]
         priceNudge = { month: latest.month, unitPrice: latest.unitPrice, baseline: round(baseline, 4), risePct };
       }
     }
-    result.push({ kind, unit: list[list.length - 1].unit, months, yearOverYear, priceNudge });
+    result.push({ kind, unit, months, yearOverYear, priceNudge });
   }
-  return result.sort((a, b) => a.kind.localeCompare(b.kind));
+  return result.sort((a, b) => a.kind.localeCompare(b.kind) || a.unit.localeCompare(b.unit));
 }

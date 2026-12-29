@@ -142,6 +142,7 @@ export const APP_ROUTES: readonly AppRoute[] = [
   { name: 'children/index', titleKey: 'children.title' },
   { name: 'children/[id]', titleKey: 'childCosts.screenTitle' },
   { name: 'utilities/index', titleKey: 'utilities.title' },
+  { name: 'utilities/new-plan', titleKey: 'servicePlans.newTitle' },
   { name: 'vehicles/[id]', titleKey: 'vehicles.detailTitle' },
   { name: 'pets/[id]', titleKey: 'pets.detailTitle' },
   { name: 'real-salary/setup', titleKey: 'realSalary.setup.title' },

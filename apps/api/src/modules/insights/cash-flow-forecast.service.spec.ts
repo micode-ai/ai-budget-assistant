@@ -28,6 +28,8 @@ function makeService(o: {
   repayments?: unknown[];
   lent?: unknown[];
   lentRepayments?: unknown[];
+  installments?: unknown[];
+  paidByPlan?: string[];
 }) {
   // Answer by query shape, not call order — the service runs several in parallel.
   const expenseFindMany = jest.fn(async ({ where }: any) => {
@@ -46,6 +48,9 @@ function makeService(o: {
     },
     userSubscription: { findMany: jest.fn().mockResolvedValue(o.subs ?? []) },
     expense: { findMany: expenseFindMany },
+    installmentPayment: {
+      findMany: jest.fn(async ({ where }: any) => (where.status === 'pending' ? o.installments ?? [] : (o.paidByPlan ?? []).map((expenseId: string) => ({ expenseId })))),
+    },
   };
   const wallet: any = {
     getSummary: jest.fn().mockResolvedValue({ balances: o.balances ?? [] }),
@@ -235,5 +240,24 @@ describe('CashFlowForecastService', () => {
     const { service, cache } = makeService({});
     await service.getForecast('a1', 'PLN');
     expect(cache.set).toHaveBeenCalledWith(cashFlowForecastCacheKey('a1', 'PLN'), expect.any(Object), 300);
+  });
+
+  it('takes plan payments off the balance, puts an overdue one on today and keeps them out of typical spending', async () => {
+    const spend = Array.from({ length: 30 }, (_, i) => ({
+      id: `e${i}`, amount: i === 0 ? '620' : '20', currencyCode: 'PLN', date: new Date(2026, 4, 11 + i), description: 'x', categoryId: null, recurringId: null,
+    }));
+    const plan = { name: 'Gas', currencyCode: 'PLN', categoryId: null };
+    const { service } = makeService({
+      balances: [{ currencyCode: 'PLN', currentBalance: 5000 }],
+      spend,
+      paidByPlan: ['e0'],
+      installments: [{ amount: '100', dueDate: d(6, 1), plan }, { amount: '474', dueDate: d(7, 1), plan }],
+    });
+    const res = await service.compute('a1', 'PLN', NOW);
+    expect(res.events.map((e) => [e.date, e.kind, e.label, e.amount])).toEqual([
+      ['2026-06-10', 'installment', 'Gas', -100],
+      ['2026-07-01', 'installment', 'Gas', -474],
+    ]);
+    expect(res.typicalDailySpend).toBeCloseTo(580 / 30, 2);
   });
 });

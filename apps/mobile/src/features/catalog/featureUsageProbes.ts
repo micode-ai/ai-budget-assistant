@@ -26,7 +26,7 @@ const PROBES: Record<UsageProbe, () => boolean> = {
     const s = useDebtStore.getState();
     return s.lentDebts.length > 0 || s.borrowedDebts.length > 0;
   },
-  installments: () => useInstallmentStore.getState().plans.length > 0,
+  installments: () => useInstallmentStore.getState().plans.some((p) => !p.service),
   trackedSubscriptions: () => useUserSubscriptionStore.getState().subscriptions.length > 0,
   // A list alone says nothing: the server creates an empty default list on first hydrate.
   shoppingItems: () => {

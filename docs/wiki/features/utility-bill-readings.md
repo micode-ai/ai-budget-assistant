@@ -1,6 +1,6 @@
 # Utility bill readings
 
-*Hub: [api](../api.md) · related: [vehicle-fuel-log](vehicle-fuel-log.md), [display-currency-conversion](display-currency-conversion.md)*
+*Hub: [api](../api.md) · related: [installment-plans](installment-plans.md), [vehicle-fuel-log](vehicle-fuel-log.md), [display-currency-conversion](display-currency-conversion.md)*
 
 ## What this is
 
@@ -26,8 +26,8 @@ reading, and the AI chat answers questions from it.
 
 **Reading a bill.** `POST /utilities/read-document` takes an attached document's id or a file, stores nothing and
 costs one AI request (`utility_doc`). A text PDF goes to the model as text, a scan or photo as pictures. The
-schema also returns the rows of a payment schedule (`payment_plan`), the base for advance-payment plans; the
-app does not use them yet and says the file is a schedule.
+schema also returns the rows of a payment schedule (`payment_plan`): the [payment plan](installment-plans.md) form
+fills itself from them, and the reading form points there.
 
 **What is kept.** Period, meter readings and `fixedCost` are columns; the seller, tariff, contract end and every
 charge (`group`, `basis`, net unit price, gross) are the `bill` JSON. The model copies lines, the server adds
@@ -62,6 +62,7 @@ and can filter by one.
 
 - Every query filters by `accountId`; the expense id is accepted as PK or `clientId` and the RESOLVED PK is written.
 - Display currency comes from the controller, never a row; an unknown-rate cost is excluded and flags `fxApproximate`.
+- **Consumption is summed per kind AND unit**: a gas supplier that moves from m³ to kWh gets a second card, never a mixed total.
 - Planned expenses are not spend and are excluded from the summary.
 - Writes sit behind `ViewerBlockGuard`.
 
@@ -71,6 +72,8 @@ A reading typed on the create form is saved once the expense reaches the server 
 no chart library (the screen draws bars from plain views), no bot support.
 
 ## History
+
+[ABA-1085](https://github.com/micode-ai/ai-budget-assistant/issues/1128) — payment plans on the Utilities screen; units kept apart.
 
 [ABA-1083](https://github.com/micode-ai/ai-budget-assistant/issues/1126) — bills read from a document, charges kept, chat answers.
 

@@ -89,6 +89,14 @@ interface RecurringFinishedParams {
   recorded: string;
 }
 
+/** An advance payment for a service; `days` until the due date, negative once it has passed. */
+export interface ServicePaymentParams {
+  name: string;
+  amount: string;
+  currencyCode: string;
+  days: number;
+}
+
 interface RecurringExpenseParams {
   description: string;
   amount: string;
@@ -250,6 +258,8 @@ const translations: Record<string, {
   debtOverdueTitle: (p: DebtOverdueParams) => string;
   debtOverdueBody: (p: DebtOverdueParams) => string;
   debtStillOpenBody: (p: DebtOverdueParams) => string;
+  servicePaymentTitle: (p: ServicePaymentParams) => string;
+  servicePaymentBody: (p: ServicePaymentParams) => string;
   recurringExpenseTitle: (p: RecurringExpenseParams) => string;
   recurringExpenseBody: (p: RecurringExpenseParams) => string;
   recurringFinishedTitle: (p: RecurringFinishedParams) => string;
@@ -363,6 +373,9 @@ const translations: Record<string, {
       type === 'lent'
         ? `${currencyCode} ${amount} you lent is still unpaid`
         : `You still have not repaid ${currencyCode} ${amount}`,
+    servicePaymentTitle: ({ name, days }) =>
+      days > 0 ? `Payment in ${days} days: ${name}` : days === 0 ? `Payment due today: ${name}` : `Payment overdue: ${name}`,
+    servicePaymentBody: ({ amount, currencyCode }) => `${currencyCode} ${amount}. Once it is paid, mark it in the app.`,
     recurringExpenseTitle: ({ description }) => `Time to pay: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Usually ${currencyCode} ${amount} (${RECURRING_PERIOD_LABELS.en[period]}). Tap to record the payment.`,
@@ -487,6 +500,9 @@ const translations: Record<string, {
       type === 'lent'
         ? `${amount} ${currencyCode}, которые вы одолжили, всё ещё не возвращены`
         : `Вы всё ещё не вернули ${amount} ${currencyCode}`,
+    servicePaymentTitle: ({ name, days }) =>
+      days > 0 ? `Платёж через ${days} дня: ${name}` : days === 0 ? `Сегодня срок платежа: ${name}` : `Платёж просрочен: ${name}`,
+    servicePaymentBody: ({ amount, currencyCode }) => `${amount} ${currencyCode}. Когда оплатите, отметьте это в приложении.`,
     recurringExpenseTitle: ({ description }) => `Пора оплатить: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Обычно ${amount} ${currencyCode} (${RECURRING_PERIOD_LABELS.ru[period]}). Нажмите, чтобы записать платёж.`,
@@ -611,6 +627,9 @@ const translations: Record<string, {
       type === 'lent'
         ? `${amount} ${currencyCode}, які ви позичили, досі не повернуті`
         : `Ви досі не повернули ${amount} ${currencyCode}`,
+    servicePaymentTitle: ({ name, days }) =>
+      days > 0 ? `Платіж через ${days} дні: ${name}` : days === 0 ? `Сьогодні термін платежу: ${name}` : `Платіж прострочено: ${name}`,
+    servicePaymentBody: ({ amount, currencyCode }) => `${amount} ${currencyCode}. Коли сплатите, позначте це в застосунку.`,
     recurringExpenseTitle: ({ description }) => `Час сплатити: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Зазвичай ${amount} ${currencyCode} (${RECURRING_PERIOD_LABELS.ua[period]}). Натисніть, щоб записати платіж.`,
@@ -735,6 +754,9 @@ const translations: Record<string, {
       type === 'lent'
         ? `Pożyczone przez Ciebie ${amount} ${currencyCode} nadal nie wróciło`
         : `Nadal masz do oddania ${amount} ${currencyCode}`,
+    servicePaymentTitle: ({ name, days }) =>
+      days > 0 ? `Płatność za ${days} dni: ${name}` : days === 0 ? `Dziś termin płatności: ${name}` : `Płatność po terminie: ${name}`,
+    servicePaymentBody: ({ amount, currencyCode }) => `${amount} ${currencyCode}. Po zapłaceniu oznacz ją w aplikacji.`,
     recurringExpenseTitle: ({ description }) => `Czas zapłacić: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Zwykle ${amount} ${currencyCode} (${RECURRING_PERIOD_LABELS.pl[period]}). Dotknij, aby zapisać płatność.`,
@@ -859,6 +881,9 @@ const translations: Record<string, {
       type === 'lent'
         ? `Aún no te han devuelto ${amount} ${currencyCode}`
         : `Aún no has devuelto ${amount} ${currencyCode}`,
+    servicePaymentTitle: ({ name, days }) =>
+      days > 0 ? `Pago en ${days} días: ${name}` : days === 0 ? `El pago vence hoy: ${name}` : `Pago vencido: ${name}`,
+    servicePaymentBody: ({ amount, currencyCode }) => `${currencyCode} ${amount}. Cuando lo pagues, márcalo en la app.`,
     recurringExpenseTitle: ({ description }) => `Toca pagar: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Normalmente ${currencyCode} ${amount} (${RECURRING_PERIOD_LABELS.es[period]}). Toca para registrar el pago.`,
@@ -983,6 +1008,9 @@ const translations: Record<string, {
       type === 'lent'
         ? `Les ${amount} ${currencyCode} que vous avez prêtés ne sont toujours pas remboursés`
         : `Vous n’avez toujours pas remboursé ${amount} ${currencyCode}`,
+    servicePaymentTitle: ({ name, days }) =>
+      days > 0 ? `Paiement dans ${days} jours : ${name}` : days === 0 ? `Paiement à régler aujourd'hui : ${name}` : `Paiement en retard : ${name}`,
+    servicePaymentBody: ({ amount, currencyCode }) => `${amount} ${currencyCode}. Une fois payé, indiquez-le dans l'application.`,
     recurringExpenseTitle: ({ description }) => `C'est le moment de payer : ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Habituellement ${amount} ${currencyCode} (${RECURRING_PERIOD_LABELS.fr[period]}). Touchez pour enregistrer le paiement.`,
@@ -1107,6 +1135,9 @@ const translations: Record<string, {
       type === 'lent'
         ? `Verliehene ${amount} ${currencyCode} sind noch nicht zurückgezahlt`
         : `Du hast ${amount} ${currencyCode} noch nicht zurückgezahlt`,
+    servicePaymentTitle: ({ name, days }) =>
+      days > 0 ? `Zahlung in ${days} Tagen: ${name}` : days === 0 ? `Zahlung heute fällig: ${name}` : `Zahlung überfällig: ${name}`,
+    servicePaymentBody: ({ amount, currencyCode }) => `${amount} ${currencyCode}. Markiere sie nach dem Bezahlen in der App.`,
     recurringExpenseTitle: ({ description }) => `Zahlung fällig: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Meist ${amount} ${currencyCode} (${RECURRING_PERIOD_LABELS.de[period]}). Tippen, um die Zahlung zu erfassen.`,
@@ -1231,6 +1262,9 @@ const translations: Record<string, {
       type === 'lent'
         ? `${amount} ${currencyCode}, якія вы пазычылі, усё яшчэ не вернуты`
         : `Вы ўсё яшчэ не вярнулі ${amount} ${currencyCode}`,
+    servicePaymentTitle: ({ name, days }) =>
+      days > 0 ? `Плацёж праз ${days} дні: ${name}` : days === 0 ? `Сёння тэрмін плацяжу: ${name}` : `Плацёж пратэрмінаваны: ${name}`,
+    servicePaymentBody: ({ amount, currencyCode }) => `${amount} ${currencyCode}. Калі аплаціце, адзначце гэта ў праграме.`,
     recurringExpenseTitle: ({ description }) => `Час заплаціць: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Звычайна ${amount} ${currencyCode} (${RECURRING_PERIOD_LABELS.be[period]}). Націсніце, каб запісаць плацёж.`,
@@ -1355,6 +1389,9 @@ const translations: Record<string, {
       type === 'lent'
         ? `De ${amount} ${currencyCode} die je hebt uitgeleend, is nog niet terugbetaald`
         : `Je hebt ${amount} ${currencyCode} nog niet terugbetaald`,
+    servicePaymentTitle: ({ name, days }) =>
+      days > 0 ? `Betaling over ${days} dagen: ${name}` : days === 0 ? `Betaling vandaag: ${name}` : `Betaling te laat: ${name}`,
+    servicePaymentBody: ({ amount, currencyCode }) => `${currencyCode} ${amount}. Markeer hem in de app zodra je hebt betaald.`,
     recurringExpenseTitle: ({ description }) => `Tijd om te betalen: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Meestal ${currencyCode} ${amount} (${RECURRING_PERIOD_LABELS.nl[period]}). Tik om de betaling vast te leggen.`,
@@ -1479,6 +1516,9 @@ const translations: Record<string, {
       type === 'lent'
         ? `Os ${amount} ${currencyCode} que emprestou ainda não foram devolvidos`
         : `Ainda não devolveu ${amount} ${currencyCode}`,
+    servicePaymentTitle: ({ name, days }) =>
+      days > 0 ? `Pagamento dentro de ${days} dias: ${name}` : days === 0 ? `Pagamento vence hoje: ${name}` : `Pagamento em atraso: ${name}`,
+    servicePaymentBody: ({ amount, currencyCode }) => `${currencyCode} ${amount}. Depois de pagar, assinale-o na aplicação.`,
     recurringExpenseTitle: ({ description }) => `Está na hora de pagar: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Normalmente ${currencyCode} ${amount} (${RECURRING_PERIOD_LABELS.pt[period]}). Toque para registar o pagamento.`,
@@ -1603,6 +1643,9 @@ const translations: Record<string, {
       type === 'lent'
         ? `Os ${amount} ${currencyCode} que você emprestou ainda não foram devolvidos`
         : `Você ainda não devolveu ${amount} ${currencyCode}`,
+    servicePaymentTitle: ({ name, days }) =>
+      days > 0 ? `Pagamento em ${days} dias: ${name}` : days === 0 ? `Pagamento vence hoje: ${name}` : `Pagamento atrasado: ${name}`,
+    servicePaymentBody: ({ amount, currencyCode }) => `${currencyCode} ${amount}. Depois de pagar, marque no app.`,
     recurringExpenseTitle: ({ description }) => `Hora de pagar: ${description}`,
     recurringExpenseBody: ({ amount, currencyCode, period }) =>
       `Normalmente ${currencyCode} ${amount} (${RECURRING_PERIOD_LABELS.br[period]}). Toque para registrar o pagamento.`,
@@ -1786,6 +1829,13 @@ export function debtOverdueBody(lang: Lang, params: DebtOverdueParams): string {
 export function debtStillOpenBody(lang: Lang, params: DebtOverdueParams): string {
   return t(lang).debtStillOpenBody(params);
 }
+export function servicePaymentTitle(lang: Lang, params: ServicePaymentParams): string {
+  return t(lang).servicePaymentTitle(params);
+}
+export function servicePaymentBody(lang: Lang, params: ServicePaymentParams): string {
+  return t(lang).servicePaymentBody(params);
+}
+
 export function recurringExpenseTitle(lang: Lang, params: RecurringExpenseParams): string {
   return t(lang).recurringExpenseTitle(params);
 }

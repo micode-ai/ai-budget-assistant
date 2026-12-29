@@ -4,6 +4,8 @@ export interface SchedulePayment {
   seq: number;
   dueDate: Date; // UTC midnight
   amount: number;
+  /** Paid before the plan was entered. */
+  paid?: boolean;
 }
 
 const DAY_MS = 86_400_000;
@@ -48,4 +50,11 @@ export function buildSchedule(
     out.push({ seq: i + 1, dueDate: nthDueDate(firstDueDate, unit, every, i), amount: cents / 100 });
   }
   return out;
+}
+
+/** A schedule given row by row (a supplier's table), put in date order. Null when a date does not exist. */
+export function scheduleFromRows(rows: { amount: number; dueDate: string; paid?: boolean }[]): SchedulePayment[] | null {
+  const out = rows.map((r) => ({ dueDate: parseDateOnly(r.dueDate), amount: r.amount, paid: !!r.paid }));
+  if (out.some((r, i) => Number.isNaN(r.dueDate.getTime()) || formatDateOnly(r.dueDate) !== rows[i].dueDate)) return null;
+  return out.sort((a, b) => a.dueDate.getTime() - b.dueDate.getTime()).map((r, i) => ({ seq: i + 1, ...r }));
 }

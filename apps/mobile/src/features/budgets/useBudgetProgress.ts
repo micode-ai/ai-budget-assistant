@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import { useAccountStore } from '@/stores/accountStore';
 import { useCategoryStore } from '@/stores/categoryStore';
+import { useInstallmentStore } from '@/stores/installmentStore';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { hydrateTransactions, useHydrationStore } from '@/stores/hydrateTransactions';
 import { pullStampForAccount } from '@/features/dashboard/dataReadiness';
@@ -14,6 +15,13 @@ import { budgetProgressStatus, type BudgetProgressStatus } from './budgetProgres
 export function useBudgetProgressInputs(): void {
   useExpenseStore((s) => s.expenses);
   useCategoryStore((s) => s.categories);
+  useInstallmentStore((s) => s.plans);
+  // The projection counts unpaid plan payments, so the plans are loaded once per account.
+  const accountId = useAccountStore((s) => s.currentAccountId);
+  useEffect(() => {
+    const plans = useInstallmentStore.getState();
+    if (accountId && plans.loadedAccountId !== accountId) void plans.loadPlans();
+  }, [accountId]);
 }
 
 /** For a screen that can be opened directly: loads what progress is derived from (web only). */

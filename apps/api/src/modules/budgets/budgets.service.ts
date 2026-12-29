@@ -11,6 +11,7 @@ import {
   resolvePeriodLimit,
 } from '../../common/utils/budget-period-limit';
 import { changedFields, cipherColumns } from '../../common/utils/encrypted-payload';
+import { loadPendingInstallments } from '../../common/utils/upcoming-obligations';
 import { projectBudgetSpend } from '../../common/utils/budget-projection';
 import { financialMonth, shiftFinancialMonth } from '../../common/utils/financial-month';
 import { buildBudgetSuggestions, SUGGESTION_MONTHS, MIN_MONTHS_WITH_SPEND } from '../../common/utils/budget-suggestions';
@@ -638,6 +639,30 @@ export class BudgetsService {
     return account?.monthAnchorDay ?? null;
   }
 
+  /**
+   * Unpaid instalment and advance payments that will land in this budget by the end of the period. In
+   * the running period an overdue one counts too: it is still to be paid. Mirrored in the app's
+   * `scheduledForBudget`.
+   */
+  private async scheduledPayments(
+    accountId: string,
+    currencyCode: string,
+    periodStart: Date,
+    periodEnd: Date,
+    categories: ReadonlySet<string> | null,
+  ): Promise<number> {
+    const today = new Date();
+    if (periodEnd < today) return 0;
+    const rows = await loadPendingInstallments(
+      this.prisma, accountId, periodEnd, periodStart > today ? periodStart : undefined,
+    );
+    const cents = rows
+      .filter((r) => r.plan.currencyCode === currencyCode)
+      .filter((r) => !categories || (r.plan.categoryId !== null && categories.has(r.plan.categoryId)))
+      .reduce((sum, r) => sum + Math.round(Number(r.amount) * 100), 0);
+    return cents / 100;
+  }
+
   async getProgress(accountId: string, id: string, anchorDay: number | null = null, now: Date = new Date()) {
     const budget = await this.findOne(accountId, id);
 
@@ -793,13 +818,19 @@ export class BudgetsService {
     // `projectedTotal > budget.amount`, so the money already spent is both the
     // honest floor and the value that makes every one of them fall silent
     // without a type change. See `projectBudgetSpend`.
-    const projectedTotal = estimate.projectedTotal ?? spentAmount;
+    const scheduledPayments = await this.scheduledPayments(
+      accountId, budget.currencyCode, periodStart, periodEnd,
+      categoryIds ? expandAllocatedCategoryIds(categoryIds, tree) : null,
+    );
+    const projectedTotal = (estimate.projectedTotal ?? spentAmount) + scheduledPayments;
     const dailyBurnRate = estimate.dailyRate ?? 0;
 
     // Estimate when budget will run out
     let estimatedExhaustionDate: string | undefined;
-    if (dailyBurnRate > 0 && !isOverBudget) {
-      const daysUntilExhaustion = remaining / dailyBurnRate;
+    // Money already promised to a plan is not left for everyday spending.
+    const free = remaining - scheduledPayments;
+    if (dailyBurnRate > 0 && free > 0) {
+      const daysUntilExhaustion = free / dailyBurnRate;
       const exhaustionDate = new Date(now.getTime() + daysUntilExhaustion * msPerDay);
       if (exhaustionDate <= periodEnd) {
         estimatedExhaustionDate = exhaustionDate.toISOString();
@@ -863,6 +894,7 @@ export class BudgetsService {
       isOverBudget,
       daysRemaining,
       projectedTotal,
+      scheduledPayments,
       dailyBurnRate,
       estimatedExhaustionDate,
       categoryBreakdown,

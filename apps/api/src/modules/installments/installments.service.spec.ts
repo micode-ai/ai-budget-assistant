@@ -1,3 +1,7 @@
+import 'reflect-metadata';
+import { plainToInstance } from 'class-transformer';
+import { validate } from 'class-validator';
+import { CreateInstallmentPlanDto } from './dto';
 import { BadRequestException } from '@nestjs/common';
 import { InstallmentsService } from './installments.service';
 import { buildSchedule, formatDateOnly, nthDueDate, parseDateOnly } from './installment-schedule.util';
@@ -347,5 +351,87 @@ describe('InstallmentsService early payoff', () => {
     const { svc, expenses } = harness({ plan: paidOff(true), expense: { id: 'e1' } });
     await svc.undoPayment('a1', 'p1', 'pay3', true);
     expect(expenses.remove).not.toHaveBeenCalled();
+  });
+});
+
+describe('InstallmentsService advance-payment plans', () => {
+  const make = (prisma: object) => {
+    const { cache, hooks } = deps();
+    return { cache, hooks, svc: new InstallmentsService(prisma as never, cache as never, hooks as never, {} as never) };
+  };
+
+  it('stores a supplier table row by row, in date order, with past rows already paid', async () => {
+    const create = jest.fn().mockImplementation(async ({ data }) => ({
+      id: 'p1', ...data,
+      payments: data.payments.create.map((p: object, i: number) => ({ id: `x${i}`, planId: 'p1', status: 'pending', paidAt: null, expenseId: null, ...p })),
+    }));
+    const { svc, cache } = make({ installmentPlan: { create } });
+    const r = await svc.create('a1', 'u1', {
+      name: 'Gas', currencyCode: 'PLN', service: 'gas', propertyLabel: ' Flat ',
+      payments: [
+        { dueDate: '2027-01-01', amount: 691.1 },
+        { dueDate: '2026-11-01', amount: 474.2, paid: true },
+      ],
+    });
+    expect(create.mock.calls[0][0].data).toMatchObject({ paymentCount: 2, totalAmount: 1165.3, service: 'gas', propertyLabel: 'Flat' });
+    expect(r.payments.map((p) => [p.seq, p.dueDate, p.status, p.expenseId])).toEqual([
+      [1, '2026-11-01', 'paid', null],
+      [2, '2027-01-01', 'pending', null],
+    ]);
+    expect(r.remainingAmount).toBe(691.1);
+    expect(cache.delByPrefix).toHaveBeenCalledWith('sts:a1:');
+    expect(cache.delByPrefix).toHaveBeenCalledWith('cff:a1:');
+  });
+
+  it('refuses a date that does not exist', async () => {
+    const { svc } = make({});
+    await expect(
+      svc.create('a1', 'u1', { name: 'Gas', currencyCode: 'PLN', payments: [{ dueDate: '2027-02-30', amount: 5 }] }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  function linkHarness(usedElsewhere: { id: string } | null) {
+    const plan = {
+      id: 'p1', accountId: 'a1', name: 'Gas', currencyCode: 'PLN', paymentCount: 2, categoryId: null, status: 'active',
+      payments: [{ id: 'pay1', seq: 1, status: 'pending', amount: 150, dueDate: new Date() }],
+    };
+    const tx = {
+      $queryRaw: jest.fn(),
+      installmentPayment: { updateMany: jest.fn().mockResolvedValue({ count: 1 }), count: jest.fn().mockResolvedValue(1), findFirst: jest.fn().mockResolvedValue(usedElsewhere) },
+      expense: { create: jest.fn() },
+    };
+    const made = make({
+      installmentPlan: { findFirst: jest.fn().mockResolvedValue(plan) },
+      installmentPayment: { findFirst: jest.fn().mockResolvedValue(null) },
+      expense: { findFirst: jest.fn().mockResolvedValue({ id: 'e9', amount: 150, currencyCode: 'PLN' }) },
+      $transaction: jest.fn(async (fn: (t: unknown) => unknown) => fn(tx)),
+    });
+    jest.spyOn(made.svc, 'findOne').mockResolvedValue({} as never);
+    return { ...made, tx };
+  }
+
+  it('links a recorded expense to the payment instead of booking a second one', async () => {
+    const { svc, tx, hooks } = linkHarness(null);
+    await svc.markPaid('a1', 'u1', 'p1', 'pay1', { expenseId: 'e9' });
+    expect(tx.expense.create).not.toHaveBeenCalled();
+    expect(hooks.onExpenseCreated).not.toHaveBeenCalled();
+    expect(tx.installmentPayment.updateMany.mock.calls[0][0].data).toMatchObject({ status: 'paid', expenseId: 'e9', payoffLinked: true });
+  });
+
+  it('refuses an expense that another payment took meanwhile', async () => {
+    const { svc } = linkHarness({ id: 'pay7' });
+    await expect(svc.markPaid('a1', 'u1', 'p1', 'pay1', { expenseId: 'e9' })).rejects.toBeInstanceOf(BadRequestException);
+  });
+});
+
+describe('CreateInstallmentPlanDto', () => {
+  const errors = async (body: object) => (await validate(plainToInstance(CreateInstallmentPlanDto, body), { whitelist: true })).map((e) => e.property);
+  const base = { name: 'Gas', currencyCode: 'PLN' };
+
+  it('needs the even split or the rows', async () => {
+    expect(await errors({ ...base, payments: [{ dueDate: '2027-01-01', amount: 5 }] })).toEqual([]);
+    expect((await errors(base)).sort()).toEqual(['firstDueDate', 'intervalUnit', 'paymentCount', 'totalAmount']);
+    expect(await errors({ ...base, payments: [{ dueDate: '1.1.2027', amount: 0 }] })).toEqual(['payments']);
+    expect(await errors({ ...base, service: 'casino', payments: [{ dueDate: '2027-01-01', amount: 5 }] })).toEqual(['service']);
   });
 });

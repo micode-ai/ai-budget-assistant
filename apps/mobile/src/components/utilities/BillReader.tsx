@@ -16,14 +16,16 @@ interface Props {
   /** The expense whose attached documents can be read; null while it is being created. */
   expenseId: string | null;
   currencyCode: string;
+  /** A bill (the default) or a supplier's table of future payments. */
+  want?: 'bill' | 'payment_plan';
   onRead: (doc: UtilityDocumentReading) => void;
 }
 
 /**
- * "Fill in from the bill": reads an attached document, or a file picked just for this, and hands the
+ * "Fill in from the bill" (or from a table of payments): reads an attached document, or a file picked just for this, and hands the
  * numbers to the form. Nothing is sent before the tap and nothing is saved here.
  */
-export function BillReader({ expenseId, currencyCode, onRead }: Props) {
+export function BillReader({ expenseId, currencyCode, want = 'bill', onRead }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
@@ -51,6 +53,12 @@ export function BillReader({ expenseId, currencyCode, onRead }: Props) {
       const body = await request();
       if (!body) return;
       const doc = await api.readUtilityDocument(body);
+      if (want === 'payment_plan') {
+        const count = doc.payments.length;
+        if (count > 0) onRead(doc);
+        setNote({ text: count > 0 ? t('servicePlans.readDone', { count }) : t('servicePlans.readNothing'), isError: count === 0 });
+        return;
+      }
       if (doc.type !== 'bill' || doc.consumption === null) {
         setNote({ text: t(doc.type === 'payment_plan' ? 'utilities.bill.isPlan' : 'utilities.bill.nothing'), isError: true });
         return;
@@ -91,7 +99,7 @@ export function BillReader({ expenseId, currencyCode, onRead }: Props) {
     <View style={styles.block}>
       <View style={styles.chips}>
         {attached === null ? (
-          <FormChip icon="scan-outline" label={t('utilities.bill.read')} disabled={busy} onPress={() => void start()} />
+          <FormChip icon="scan-outline" label={t(want === 'bill' ? 'utilities.bill.read' : 'servicePlans.read')} disabled={busy} onPress={() => void start()} />
         ) : (
           <>
             {attached.map((d) => (
@@ -109,7 +117,7 @@ export function BillReader({ expenseId, currencyCode, onRead }: Props) {
         {busy && <ActivityIndicator size="small" color={theme.colors.primary} />}
       </View>
       <Text style={[styles.note, note?.isError && styles.error]} accessibilityLiveRegion="polite">
-        {note?.text ?? t('utilities.bill.hint')}
+        {note?.text ?? t(want === 'bill' ? 'utilities.bill.hint' : 'servicePlans.readHint')}
       </Text>
     </View>
   );

@@ -2488,6 +2488,8 @@ Descubre si una factura de suministros subió porque consumiste más o porque su
 
 **Qué muestra la pantalla.** Para cada tipo: el precio por unidad mes a mes y el consumo. Cuando el precio unitario del último mes supera en más de un 10 % la media de los tres meses anteriores, un aviso lo indica. Cuando un tipo tiene lecturas de un año, cada mes se compara con el mismo mes del año anterior, tanto el precio como el consumo. Si tienes varias propiedades, elige una arriba o velas todas juntas. Los costes se muestran en tu moneda de visualización; una factura en una moneda cuyo tipo de cambio se desconoce queda fuera del coste, y la pantalla lo indica. Los gastos planificados no se cuentan.
 
+**Planes de pago.** Si un proveedor (gas, luz, internet, alquiler, seguro…) te dio una tabla de pagos, toca **Añadir plan** en la parte superior de esta pantalla. Rellénalo con una foto o un PDF (una consulta de IA) o pon pagos mensuales iguales y luego cambia cualquier fecha o importe. Las filas marcadas ya están pagadas y no crean ningún gasto. Al proveedor le pagas tú; la app te avisa 3 días antes, el mismo día y 1 y 7 días después si el pago sigue sin marcar. Toca **Ya pagué el siguiente** para registrar el gasto, o vincula uno que ya esté en tu lista. Los pagos pendientes cuentan en la previsión del presupuesto, en lo que puedes gastar hoy y en la previsión a 30 días. Si esa factura ya se repite como gasto, el formulario ofrece detener la repetición.
+
 ## Datos e informes
 
 ### Datos y sincronizacion

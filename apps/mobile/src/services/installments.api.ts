@@ -2,20 +2,30 @@ import type {
   InstallmentPlan,
   InstallmentIntervalUnit,
   InstallmentPayoffCandidate,
+  ServiceKind,
 } from '@budget/shared-types';
 import { httpClient } from './http-client';
 
-/** Body of `POST /installments` (the API's `CreateInstallmentPlanDto`). Dates are `YYYY-MM-DD`. */
-export interface CreateInstallmentPlanInput {
+/**
+ * Body of `POST /installments` (the API's `CreateInstallmentPlanDto`). Dates are `YYYY-MM-DD`. The
+ * schedule is an even split of a total, or `payments`, a supplier's table row by row.
+ */
+export type CreateInstallmentPlanInput = {
   name: string;
-  totalAmount: number;
   currencyCode: string;
-  paymentCount: number;
-  intervalUnit: InstallmentIntervalUnit;
-  intervalCount?: number;
-  firstDueDate: string;
   categoryId?: string;
-}
+  service?: ServiceKind;
+  propertyLabel?: string;
+} & (
+  | {
+      totalAmount: number;
+      paymentCount: number;
+      intervalUnit: InstallmentIntervalUnit;
+      intervalCount?: number;
+      firstDueDate: string;
+    }
+  | { payments: { dueDate: string; amount: number; paid?: boolean }[] }
+);
 
 /** One currency's pending payments due in a range (`GET /installments/committed`). */
 export interface InstallmentCommitted {
@@ -60,7 +70,7 @@ export const installmentsApi = {
 
   getInstallmentsCommitted(from: string, to: string) {
     return httpClient.request<InstallmentCommitted[]>(
-      `/installments/committed?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
+      `/installments/committed?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&scope=purchases`,
     );
   },
 
@@ -71,11 +81,11 @@ export const installmentsApi = {
     });
   },
 
-  /** Marks one payment paid and books its expense on the server; returns the updated plan. */
-  payInstallment(planId: string, paymentId: string, date?: string) {
+  /** Marks one payment paid; the server books its expense, or links `expenseId`. Returns the updated plan. */
+  payInstallment(planId: string, paymentId: string, date?: string, expenseId?: string) {
     return httpClient.request<InstallmentPlan>(
       `/installments/${encodeURIComponent(planId)}/payments/${encodeURIComponent(paymentId)}/pay`,
-      { method: 'POST', body: JSON.stringify(date ? { date } : {}) },
+      { method: 'POST', body: JSON.stringify({ date, expenseId }) },
     );
   },
 

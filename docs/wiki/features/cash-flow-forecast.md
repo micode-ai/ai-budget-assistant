@@ -36,6 +36,8 @@ tier.
   forward, and a renewal due today counts.
 - **Recurring expenses**: the newest row per `recurringId`, stepped by `recurringPeriod`,
   strictly after today. Today's instance is assumed already booked by the 08:00 cron.
+- **Plan payments** (kind `installment`): unpaid [instalment and advance payments](installment-plans.md), an
+  overdue one on today. Expenses that paid a plan are left out of the typical day.
 - **Planned purchases** (`isPlanned` expenses, approved purchase requests) on their date, and
   **borrowed debts due** (`Income.isDebt` with `debtDueDate`, minus repayments linked by
   `relatedDebtIncomeId`) — both as outflows; anything already overdue is placed on today (ABA-775).

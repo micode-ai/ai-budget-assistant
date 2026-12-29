@@ -92,6 +92,7 @@ describe('BudgetsService.create — offline-first idempotency (ABA-316)', () => 
   };
 
   function makeService(prisma: any) {
+    prisma.installmentPayment ??= { findMany: jest.fn().mockResolvedValue([]) };
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
     const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     return new BudgetsService(prisma, gamification, cache);
@@ -182,6 +183,7 @@ describe('BudgetsService.update — Sentry 2026-09-16 regressions', () => {
   };
 
   function makeService(prisma: any) {
+    prisma.installmentPayment ??= { findMany: jest.fn().mockResolvedValue([]) };
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
     const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     return new BudgetsService(prisma, gamification, cache);
@@ -389,6 +391,7 @@ describe('getHistory month stepping', () => {
 // funnels through findOne, so this one lookup fixes the whole module.
 describe('BudgetsService.findOne — clientId resolution (ABA-374 bug class)', () => {
   function makeService(prisma: any) {
+    prisma.installmentPayment ??= { findMany: jest.fn().mockResolvedValue([]) };
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
     const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     return new BudgetsService(prisma, gamification, cache);
@@ -427,6 +430,7 @@ describe('BudgetsService.findOne — clientId resolution (ABA-374 bug class)', (
  */
 describe('BudgetsService.getProgress — the projection does not re-spend a lump', () => {
   function makeService(prisma: any) {
+    prisma.installmentPayment ??= { findMany: jest.fn().mockResolvedValue([]) };
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
     const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     return new BudgetsService(prisma, gamification, cache);
@@ -460,6 +464,27 @@ describe('BudgetsService.getProgress — the projection does not re-spend a lump
       },
     } as any;
   }
+
+  it('adds unpaid plan payments of the budget currency to the projection, and never to what is spent', async () => {
+    jest.useFakeTimers({ now: new Date(2026, 8, 10, 12) });
+    try {
+      const prisma = prismaWithSeptember(900, [100, 100, 100, 100, 100, 100, 100, 100, 100]);
+      const plan = (currencyCode: string) => ({ name: 'Gas', currencyCode, categoryId: 'c1' });
+      prisma.installmentPayment = {
+        findMany: jest.fn().mockResolvedValue([
+          { amount: '474', dueDate: new Date('2026-09-20'), plan: plan('PLN') },
+          { amount: '50', dueDate: new Date('2026-09-20'), plan: plan('EUR') },
+        ]),
+      };
+      const withPlan = await makeService(prisma).getProgress('acc-1', 'b1');
+      const without = await makeService(prismaWithSeptember(900, Array(9).fill(100))).getProgress('acc-1', 'b1');
+      expect(withPlan.spent).toBe(900);
+      expect(withPlan.scheduledPayments).toBe(474);
+      expect(withPlan.projectedTotal - without.projectedTotal).toBeCloseTo(474);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
 
   it('excludes the largest day from the rate while still counting its money', async () => {
     const dailyTotals = [119.47, 125.09, 893.87, 222.58, 4350, 96.6, 131.12];
@@ -516,6 +541,7 @@ describe('BudgetsService.getProgress — category budgets count splits', () => {
   const DEPOSIT = 'cat-deposit';
 
   function makeService(prisma: any) {
+    prisma.installmentPayment ??= { findMany: jest.fn().mockResolvedValue([]) };
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
     const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     return new BudgetsService(prisma, gamification, cache);
@@ -671,6 +697,7 @@ describe('BudgetsService.getHistory — periods count splits too', () => {
   const HOUSEHOLD = 'cat-household';
 
   function makeService(prisma: any) {
+    prisma.installmentPayment ??= { findMany: jest.fn().mockResolvedValue([]) };
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
     const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     return new BudgetsService(prisma, gamification, cache);
@@ -760,6 +787,7 @@ describe('BudgetsService — parent allocation rolls up subcategories', () => {
   });
 
   function makeService(prisma: any) {
+    prisma.installmentPayment ??= { findMany: jest.fn().mockResolvedValue([]) };
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
     const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     return new BudgetsService(prisma, gamification, cache);
@@ -874,6 +902,7 @@ describe('BudgetsService — parent allocation rolls up subcategories', () => {
 
 describe('BudgetsService.createWithStatus / getProgress period bounds (public API)', () => {
   function makeService(prisma: any) {
+    prisma.installmentPayment ??= { findMany: jest.fn().mockResolvedValue([]) };
     const gamification: any = { checkAchievements: jest.fn().mockResolvedValue(undefined) };
     const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
     return new BudgetsService(prisma, gamification, cache);

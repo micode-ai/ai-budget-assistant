@@ -38,7 +38,7 @@ export function irregularIncomeRows<T extends IncomeRow>(incomes: T[], series: M
   return incomes.filter((i) => !regular.has(key(i.description, Number(i.amount), i.currencyCode)));
 }
 
-export type ForecastEventKind = 'income' | 'subscription' | 'recurring' | 'planned' | 'debt' | 'owed';
+export type ForecastEventKind = 'income' | 'subscription' | 'recurring' | 'planned' | 'installment' | 'debt' | 'owed';
 
 export interface ForecastEvent {
   date: Date;

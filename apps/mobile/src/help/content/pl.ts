@@ -2490,6 +2490,8 @@ Sprawdź, czy rachunek za media wzrósł, bo zużyłeś więcej, czy dlatego, ż
 
 **Co pokazuje ekran.** Dla każdego rodzaju: cenę za jednostkę miesiąc po miesiącu oraz zużycie. Gdy cena jednostkowa z ostatniego miesiąca jest o ponad 10% wyższa od średniej z trzech poprzednich miesięcy, pojawia się o tym informacja. Gdy rodzaj ma odczyty z całego roku, każdy miesiąc jest porównywany z tym samym miesiącem rok wcześniej — zarówno cena, jak i zużycie. Przy kilku lokalach wybierz jeden u góry albo zobacz wszystkie razem. Koszty są podane w Twojej walucie wyświetlania; rachunek w walucie o nieznanym kursie jest pomijany w kosztach, o czym ekran informuje. Wydatki planowane nie są liczone.
 
+**Plany płatności.** Jeśli dostawca (gaz, prąd, internet, czynsz, ubezpieczenie…) dał Ci tabelę wpłat, stuknij **Dodaj plan** u góry tego ekranu. Wypełnij go ze zdjęcia lub PDF (jedno zapytanie AI) albo ustaw równe wpłaty co miesiąc, a potem zmień dowolną datę i kwotę. Zaznaczone wiersze są już opłacone i nie tworzą wydatku. Dostawcy płacisz samodzielnie; aplikacja przypomni 3 dni wcześniej, w dniu płatności oraz 1 i 7 dni po terminie, jeśli płatność nie jest oznaczona. Stuknij **Następna płatność opłacona**, aby zapisać wydatek, albo powiąż ten, który już masz na liście. Nieopłacone wpłaty liczą się w prognozie budżetu, w kwocie do bezpiecznego wydania i w prognozie na 30 dni. Jeśli ten rachunek już powtarza się jako wydatek, formularz zaproponuje zatrzymanie powtarzania.
+
 ## Dane i raporty
 
 ### Dane i synchronizacja

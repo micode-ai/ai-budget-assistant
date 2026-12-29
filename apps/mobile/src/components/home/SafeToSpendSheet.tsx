@@ -72,6 +72,14 @@ export function SafeToSpendSheet({ visible, onClose, data }: SafeToSpendSheetPro
           </Text>
         </View>
       )}
+      {(data.breakdown.upcomingInstallments ?? 0) > 0 && (
+        <View style={styles.stsRow}>
+          <Text style={styles.stsRowLabel}>{t('safeToSpend.installments')}</Text>
+          <Text style={[styles.stsRowValue, { color: theme.colors.danger }]}>
+            -{formatCurrency(data.breakdown.upcomingInstallments ?? 0, data.baseCurrency)}
+          </Text>
+        </View>
+      )}
       {data.breakdown.goalContributions > 0 && (
         <View style={styles.stsRow}>
           <Text style={styles.stsRowLabel}>{t('safeToSpend.goals')}</Text>

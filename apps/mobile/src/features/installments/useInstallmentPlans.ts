@@ -7,19 +7,25 @@ import { useAccountStore } from '@/stores/accountStore';
 import { useInstallmentStore } from '@/stores/installmentStore';
 import { hydrateTransactions } from '@/stores/hydrateTransactions';
 import { useExpenseStore } from '@/stores/expenseStore';
+import { api } from '@/services/api';
+import { getIntlLocale } from '@/i18n';
 import { showAlert } from '@/utils/alert';
-import { nextPendingPayment, splitActive } from './installmentDisplay';
+import { toDateInputValue } from '@/utils/dateInput';
+import { committedOf, formatPlanDate, nextPendingPayment, splitActive } from './installmentDisplay';
+
+/** `purchases` = bought in instalments (Debts); `services` = advance payments (Utilities). */
+export type PlanScope = 'purchases' | 'services';
 
 /**
- * The Debts screen's instalment data (ABA-914). Called by the section ABOVE
+ * A plans card's data (ABA-914). Called by the section ABOVE
  * its phone/desktop split, so a resize across 1024 never re-runs the load.
  */
-export function useInstallmentPlans() {
+export function useInstallmentPlans(scope: PlanScope = 'purchases') {
   const accountId = useAccountStore((s) => s.currentAccountId);
   const canEdit = useAccountStore((s) => s.canEdit());
   const plans = useInstallmentStore((s) => s.plans);
   const status = useInstallmentStore((s) => s.status);
-  const committed = useInstallmentStore((s) => s.committed);
+  const serverCommitted = useInstallmentStore((s) => s.committed);
   const loadPlans = useInstallmentStore((s) => s.loadPlans);
 
   useEffect(() => {
@@ -33,7 +39,14 @@ export function useInstallmentPlans() {
     }, [loadPlans]),
   );
 
-  const { active, finished } = useMemo(() => splitActive(plans), [plans]);
+  const { active, finished } = useMemo(
+    () => splitActive(plans.filter((p) => (scope === 'services') === !!p.service)),
+    [plans, scope],
+  );
+  const committed = useMemo(
+    () => (scope === 'services' ? committedOf(active, new Date()) : serverCommitted),
+    [scope, active, serverCommitted],
+  );
   return { active, finished, status, committed, canEdit, retry: loadPlans };
 }
 
@@ -48,42 +61,62 @@ export function useInstallmentActions(plan: InstallmentPlan | null, onCancelled?
   const [busy, setBusy] = useState<'pay' | 'cancel' | 'undo' | null>(null);
   const next = plan ? nextPendingPayment(plan) : null;
 
-  const confirmPay = useCallback(() => {
+  const confirmPay = useCallback(async () => {
     if (!plan || !next) return;
-    showAlert(
-      t('installments.payConfirmTitle', { seq: next.seq, total: plan.paymentCount }),
-      t('installments.payConfirmBody', { amount: formatCurrency(next.amount, plan.currencyCode) }),
-      [
-        { text: t('common.cancel'), style: 'cancel' },
-        {
-          text: t('installments.pay'),
-          onPress: async () => {
-            setBusy('pay');
-            try {
-              await payPayment(plan.id, next.id);
-              // The expense was booked on the server: pull it into the local list.
-              void hydrateTransactions({ force: true }).catch((e: unknown) =>
-                console.warn('[installments] transaction refresh failed', e),
-              );
-              showAlert(t('installments.paidTitle'), t('installments.paidBody'));
-            } catch (e) {
-              console.warn('[installments] pay failed', e);
-              showAlert(t('common.error'), t('installments.errorGeneric'));
-            } finally {
-              setBusy(null);
-            }
-          },
-        },
-      ],
+    const copy = plan.service ? 'servicePlans' : 'installments';
+    const pay = async (expenseId?: string) => {
+      setBusy('pay');
+      try {
+        await payPayment(plan.id, next.id, expenseId);
+        // The expense was booked on the server: pull it into the local list.
+        if (!expenseId) {
+          void hydrateTransactions({ force: true }).catch((e: unknown) =>
+            console.warn('[installments] transaction refresh failed', e),
+          );
+        }
+        showAlert(t(`${copy}.paidTitle`), t(expenseId ? 'servicePlans.linkedBody' : 'installments.paidBody'));
+      } catch (e) {
+        console.warn('[installments] pay failed', e);
+        showAlert(t('common.error'), t('installments.errorGeneric'));
+      } finally {
+        setBusy(null);
+      }
+    };
+    // A transfer already in the list (a bank import, a scan) is linked, not booked twice. It is looked
+    // for around today and around the due date: the payment may be marked long after it was made.
+    setBusy('pay');
+    const days = [...new Set([toDateInputValue(new Date()), next.dueDate])];
+    const lookups = await Promise.allSettled(
+      days.map((day) => api.getInstallmentPayoffCandidates(plan.id, day, next.amount)),
     );
+    setBusy(null);
+    const found = lookups.flatMap((r) => (r.status === 'fulfilled' ? r.value : []))[0];
+    const failed = lookups.some((r) => r.status === 'rejected');
+    const amount = formatCurrency(next.amount, plan.currencyCode);
+    const title = t(`${copy}.payConfirmTitle`, { seq: next.seq, total: plan.paymentCount });
+    const cancel = { text: t('common.cancel'), style: 'cancel' as const };
+    if (found) {
+      const date = formatPlanDate(found.date, getIntlLocale());
+      showAlert(title, t('servicePlans.foundBody', { title: found.title || plan.name, date, amount }), [
+        cancel,
+        { text: t('servicePlans.recordNew'), onPress: () => void pay() },
+        { text: t('servicePlans.link'), onPress: () => void pay(found.id) },
+      ]);
+      return;
+    }
+    const body = t('installments.payConfirmBody', { amount });
+    showAlert(title, failed ? `${body} ${t('installments.payoff.lookupFailed')}` : body, [
+      cancel,
+      { text: t(plan.service ? 'servicePlans.confirmPaid' : 'installments.pay'), onPress: () => void pay() },
+    ]);
   }, [plan, next, payPayment, t]);
 
   const confirmCancel = useCallback(() => {
     if (!plan) return;
-    showAlert(t('installments.cancelConfirmTitle'), t('installments.cancelConfirmBody'), [
+    showAlert(t(plan?.service ? 'servicePlans.cancelConfirmTitle' : 'installments.cancelConfirmTitle'), t('installments.cancelConfirmBody'), [
       { text: t('installments.keepPlan'), style: 'cancel' },
       {
-        text: t('installments.cancelPlan'),
+        text: t(plan?.service ? 'servicePlans.cancelPlan' : 'installments.cancelPlan'),
         style: 'destructive',
         onPress: async () => {
           setBusy('cancel');
@@ -142,6 +175,15 @@ export function useInstallmentActions(plan: InstallmentPlan | null, onCancelled?
           cancel,
           { text: t('installments.undo'), style: 'destructive', onPress: () => void run(false) },
         ]);
+        return;
+      }
+      // Paid before the plan was entered, or linked to an expense the user recorded: nothing to remove.
+      if (!payment.expenseId || payment.payoffLinked) {
+        showAlert(
+          t('installments.undoTitle'),
+          t(payment.expenseId ? 'servicePlans.undoLinkedBody' : 'servicePlans.undoPlainBody'),
+          [cancel, { text: t('installments.undo'), style: 'destructive', onPress: () => void run(false) }],
+        );
         return;
       }
       const changed = payment.expenseState === 'changed';

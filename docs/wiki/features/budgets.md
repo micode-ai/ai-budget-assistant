@@ -62,6 +62,11 @@ lives in `attributeToCategories`, which the server and the mobile client (which 
 locally) must both reach the same number through. See
 [receipt-category-split](receipt-category-split.md).
 
+**Unpaid plan payments are added on top ([ABA-1085](https://github.com/micode-ai/ai-budget-assistant/issues/1128)).** `scheduledPayments` is what
+[plans](installment-plans.md) in the budget's currency and categories still owe by the end of the period: in the
+running period an overdue payment counts, in a future one only its own. It goes into `projectedTotal` and the
+run-out date, never into `spent`. The app mirrors it in `features/budgets/scheduledForBudget.ts`; change both.
+
 **The projection is `spent + rate × daysRemaining` (ABA-523).** The rate is the mean of **daily
 totals excluding the single largest day**, with that day's money still counted in `spent`. The
 previous formula, mean daily spend extrapolated, treated every payment as a habit: one rent payment

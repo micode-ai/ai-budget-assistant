@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, useNavigation } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme';
+import { useInstallmentStore } from '@/stores/installmentStore';
 import { InstallmentPlanDetail } from '@/components/installments/InstallmentPlanDetail';
 
 /**
@@ -12,6 +14,12 @@ import { InstallmentPlanDetail } from '@/components/installments/InstallmentPlan
 export default function InstallmentPlanScreen() {
   const theme = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
+  const { t } = useTranslation();
+  const navigation = useNavigation();
+  const isService = useInstallmentStore((s) => !!s.plans.find((p) => p.id === id)?.service);
+  useEffect(() => {
+    if (isService) navigation.setOptions({ title: t('servicePlans.detailTitle') });
+  }, [isService, navigation, t]);
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.background }} edges={['bottom']}>
       <InstallmentPlanDetail planId={String(id ?? '')} />

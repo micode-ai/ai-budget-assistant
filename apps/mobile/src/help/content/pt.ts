@@ -2515,6 +2515,8 @@ Perceba se uma fatura de serviços subiu porque consumiu mais ou porque o preço
 
 **O que o ecrã mostra.** Para cada tipo: o preço por unidade mês a mês e o consumo. Quando o preço unitário do último mês fica mais de 10% acima da média dos três meses anteriores, uma nota assinala-o. Quando um tipo tem leituras de um ano, cada mês é comparado com o mesmo mês do ano anterior — tanto o preço como o consumo. Com vários imóveis, escolha um no topo ou veja-os todos em conjunto. Os custos aparecem na sua moeda de apresentação; uma fatura numa moeda cuja taxa de câmbio é desconhecida fica de fora do custo, e o ecrã indica-o. As despesas planeadas não são contabilizadas.
 
+**Planos de pagamento.** Se um fornecedor (gás, luz, internet, renda, seguro…) lhe deu uma tabela de pagamentos, toque em **Adicionar plano** no topo deste ecrã. Preencha-o a partir de uma fotografia ou PDF (um pedido de IA) ou defina pagamentos mensais iguais e depois altere qualquer data ou valor. As linhas marcadas já estão pagas e não criam despesa. É o utilizador que paga ao fornecedor; a aplicação avisa 3 dias antes, no próprio dia e 1 e 7 dias depois se o pagamento continuar por marcar. Toque em **O próximo está pago** para registar a despesa, ou associe uma que já esteja na lista. Os pagamentos em falta contam na previsão do orçamento, no valor que pode gastar hoje e na previsão a 30 dias. Se essa conta já se repete como despesa, o formulário propõe parar a repetição.
+
 ## Dados e relatórios
 
 ### Dados e sincronização

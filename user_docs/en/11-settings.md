@@ -222,6 +222,8 @@ See whether a utility bill went up because you used more or because the price ro
 
 **What the screen shows.** For each kind: the price per unit month by month, and the consumption. When the latest month's unit price is more than 10% above the average of the three months before it, a note says so. Once a kind has a year of readings, each month is compared with the same month last year — both the price and the consumption. With several properties, pick one at the top or see them all together. Costs are shown in your display currency; a bill in a currency whose exchange rate is unknown is left out of the cost, and the screen says so. Planned expenses are not counted.
 
+**Payment plans.** If a supplier (gas, electricity, internet, rent, insurance…) gave you a table of payments, tap **Add plan** at the top of this screen. Fill it from a photo or PDF (one AI request) or set equal monthly payments, then change any date or amount. Ticked rows are already paid and add no expense. You pay the supplier yourself; the app reminds you 3 days before, on the day, and 1 and 7 days after the date if the payment is still not marked. Tap **I paid the next one** to record the expense, or link one that is already in your list. Unpaid payments count in the budget projection, Safe to spend and the 30-day forecast. If the same bill already repeats as an expense, the form offers to stop the repeat.
+
 ## Data & Reports
 
 ### Data & Sync

@@ -1,3 +1,4 @@
+import type { InstallmentPlan } from '@budget/shared-types';
 /**
  * The offline Safe-to-Spend inputs — pure, store-free.
  *
@@ -68,6 +69,7 @@ export interface LocalStsInputs {
   daysRemaining: number;
   upcomingSubscriptions: number;
   upcomingRecurring: number;
+  upcomingInstallments: number;
   goalContributions: number;
 }
 
@@ -79,6 +81,8 @@ export function localSafeToSpendInputs(params: {
   expenses: LocalStsExpense[];
   subscriptions: LocalStsSubscription[];
   goals: LocalStsGoal[];
+  /** Instalment and advance-payment plans, when they were loaded. */
+  plans?: Pick<InstallmentPlan, 'status' | 'currencyCode' | 'payments'>[];
   convert: Convert;
   /** The account's financial-month anchor; null = calendar month (ABA-789). */
   anchorDay?: number | null;
@@ -131,6 +135,14 @@ export function localSafeToSpendInputs(params: {
     upcomingRecurring += count * convert(tpl.amount, tpl.currencyCode);
   }
 
+  let upcomingInstallments = 0;
+  for (const plan of params.plans ?? []) {
+    if (plan.status !== 'active') continue;
+    for (const p of plan.payments) {
+      if (p.status === 'pending' && p.dueDate <= isoDay(horizon)) upcomingInstallments += convert(p.amount, plan.currencyCode);
+    }
+  }
+
   let goalContributions = 0;
   for (const g of params.goals) {
     if (g.status !== 'active') continue;
@@ -148,6 +160,7 @@ export function localSafeToSpendInputs(params: {
     daysRemaining,
     upcomingSubscriptions: Math.round(upcomingSubscriptions * 100) / 100,
     upcomingRecurring: Math.round(upcomingRecurring * 100) / 100,
+    upcomingInstallments: Math.round(upcomingInstallments * 100) / 100,
     goalContributions: Math.round(goalContributions * 100) / 100,
   };
 }

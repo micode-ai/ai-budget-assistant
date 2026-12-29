@@ -12,6 +12,7 @@ function makeService(overrides: {
   recurringExpenses?: Array<{ recurringId: string; recurringPeriod: string; date: Date; amount: number; currencyCode: string }>;
   goals?: Array<{ id: string; name: string; targetAmount: number; currentAmount: number; currencyCode: string; deadline: Date; status: string }>;
   rates?: Record<string, number> | null;
+  installments?: Array<{ amount: number; dueDate: Date; plan: { name: string; currencyCode: string; categoryId: string | null } }>;
   monthAnchorDay?: number | null;
 }): SafeToSpendService {
   const {
@@ -21,6 +22,7 @@ function makeService(overrides: {
     recurringExpenses = [],
     goals = [],
     rates = null,
+    installments = [],
     monthAnchorDay = null,
   } = overrides;
 
@@ -40,6 +42,7 @@ function makeService(overrides: {
       ),
     },
     savingsGoal: { findMany: jest.fn().mockResolvedValue(goals) },
+    installmentPayment: { findMany: jest.fn().mockResolvedValue(installments) },
   };
 
   const walletService: any = {
@@ -132,6 +135,16 @@ describe('computeSafeToSpend (shared-utils formula)', () => {
 // SafeToSpendService.compute integration-style tests (no I/O, mocked)
 // ---------------------------------------------------------------------------
 describe('SafeToSpendService.compute', () => {
+  it('subtracts unpaid plan payments and shows them in the breakdown', async () => {
+    const service = makeService({
+      walletBalances: [{ currencyCode: 'PLN', currentBalance: 1000 }],
+      installments: [{ amount: 474, dueDate: new Date(), plan: { name: 'Gas', currencyCode: 'PLN', categoryId: null } }],
+    });
+    const r = await service.compute('acc', 'user', 'PLN');
+    expect(r.breakdown.upcomingInstallments).toBe(474);
+    expect(r.projectedAvailable).toBe(526);
+  });
+
   it('returns safeToSpendToday=0 when there is no income and wallet is empty', async () => {
     const service = makeService({ walletBalances: [], rates: null });
     const result = await service.compute('acc-1', 'user-1', 'PLN');
@@ -233,6 +246,7 @@ describe('SafeToSpendService — split receivable filter', () => {
       userSubscription: { findMany: jest.fn().mockResolvedValue([]) },
       expense: { findMany: jest.fn().mockResolvedValue([]) },
       savingsGoal: { findMany: jest.fn().mockResolvedValue([]) },
+      installmentPayment: { findMany: jest.fn().mockResolvedValue([]) },
     };
     const walletService: any = {
       getSummary: jest.fn().mockResolvedValue({ balances: [] }),

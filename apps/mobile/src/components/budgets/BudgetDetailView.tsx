@@ -304,6 +304,12 @@ export function BudgetDetailView({
                   <Text style={styles.detailValue}>{progress.daysRemaining}</Text>
                 </View>
               )}
+              {isCurrentPeriod && !!progress.scheduledPayments && (
+                <View style={styles.detailRow}>
+                  <Text style={styles.detailLabel}>{t('budgetDetail.scheduledPayments')}</Text>
+                  <Text style={styles.detailValue}>{formatCurrency(progress.scheduledPayments, budget.currencyCode)}</Text>
+                </View>
+              )}
               {isCurrentPeriod && (
                 <View style={styles.detailRow}>
                   <Text style={styles.detailLabel}>{t('budgetDetail.projectedTotal')}</Text>

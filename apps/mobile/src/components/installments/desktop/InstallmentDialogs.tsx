@@ -2,10 +2,12 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { DesktopDialogFrame } from '@/components/DesktopDialogFrame';
 import { useInstallmentStore } from '@/stores/installmentStore';
+import type { PlanScope } from '@/features/installments/useInstallmentPlans';
+import { ServicePlanForm } from '../ServicePlanForm';
 import { InstallmentPlanDetail } from '../InstallmentPlanDetail';
 import { InstallmentPlanForm } from '../InstallmentPlanForm';
 
-export type InstallmentDialogState = { kind: 'plan'; planId: string } | { kind: 'create' } | null;
+export type InstallmentDialogState = { kind: 'plan'; planId: string } | { kind: 'create'; scope: PlanScope } | null;
 
 /**
  * Desktop web only (reached from `InstallmentPlansSection.web.tsx`): the plan
@@ -27,14 +29,15 @@ export function InstallmentDialogs({
   if (!state) return null;
 
   if (state.kind === 'create') {
+    const Form = state.scope === 'services' ? ServicePlanForm : InstallmentPlanForm;
     return (
       <DesktopDialogFrame
-        title={t('installments.newTitle')}
+        title={t(state.scope === 'services' ? 'servicePlans.newTitle' : 'installments.newTitle')}
         titleId="installment-create-dialog-title"
         onRequestClose={() => onChange(null)}
         width={560}
       >
-        <InstallmentPlanForm onDone={(plan) => onChange({ kind: 'plan', planId: plan.id })} />
+        <Form onDone={(plan) => onChange({ kind: 'plan', planId: plan.id })} />
       </DesktopDialogFrame>
     );
   }

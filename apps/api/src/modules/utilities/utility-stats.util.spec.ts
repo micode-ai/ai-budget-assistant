@@ -67,4 +67,12 @@ describe('computeUtilityStats', () => {
     expect(billMonthDate(d('2026-11-12'), d('2026-12-12'), d('2027-01-04')).toISOString().slice(0, 7)).toBe('2026-11');
     expect(billMonthDate(null, null, d('2027-01-04'))).toEqual(d('2027-01-04'));
   });
+
+  it('never adds m³ to kWh: a supplier that changed its unit gets its own card', () => {
+    const s = computeUtilityStats([
+      { ...e('2026-10', 100, 60, 'gas'), unit: 'm3' },
+      e('2026-11', 1100, 70, 'gas'),
+    ]);
+    expect(s.map((k) => [k.unit, k.months.map((m) => m.consumption)])).toEqual([['kwh', [1100]], ['m3', [100]]]);
+  });
 });

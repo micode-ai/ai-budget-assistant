@@ -85,6 +85,19 @@ export function committedRange(now: Date, days: number = COMMITTED_WINDOW_DAYS):
   return { from: toDateInputValue(now), to: toDateInputValue(to) };
 }
 
+/** Unpaid payments due in the window, per currency; overdue ones included, they are still owed. */
+export function committedOf(plans: readonly InstallmentPlan[], now: Date): { currencyCode: string; amount: number }[] {
+  const { to } = committedRange(now);
+  const cents = new Map<string, number>();
+  for (const plan of plans) {
+    for (const p of plan.payments) {
+      if (p.status !== 'pending' || p.dueDate > to) continue;
+      cents.set(plan.currencyCode, (cents.get(plan.currencyCode) ?? 0) + Math.round(p.amount * 100));
+    }
+  }
+  return [...cents].map(([currencyCode, c]) => ({ currencyCode, amount: c / 100 }));
+}
+
 /**
  * The per-payment amount the server will schedule: the total split in cents,
  * the last payment taking the remainder — the same rule as the API's

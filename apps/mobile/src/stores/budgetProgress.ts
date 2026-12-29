@@ -24,6 +24,8 @@ import {
 } from '@budget/shared-utils';
 import { useExpenseStore } from './expenseStore';
 import { useCategoryStore } from './categoryStore';
+import { useInstallmentStore } from './installmentStore';
+import { scheduledForBudget } from '@/features/budgets/scheduledForBudget';
 import { useExchangeRateStore } from './exchangeRateStore';
 import { readAnchorDay } from '@/hooks/useFinancialMonth';
 import { filterConsumption } from '@/utils/consumption';
@@ -99,13 +101,25 @@ export function computeBudgetProgress(
   // sentence on `projectedTotal > budget.amount`, so the money already
   // spent is both the honest floor and the value that makes them all fall
   // silent. Mirrors `budgets.service.ts`.
-  const projectedTotal = estimate.projectedTotal ?? spent;
+  // Payments already promised to a plan are known, not estimated, so they are added on top.
+  const { plans, loadedAccountId } = useInstallmentStore.getState();
+  const scheduledPayments =
+    loadedAccountId === budget.accountId
+      ? scheduledForBudget(
+          plans,
+          { currencyCode: budget.currencyCode, categories: categorySet },
+          { start: periodStart, end: periodEnd },
+          new Date(),
+        )
+      : 0;
+  const projectedTotal = (estimate.projectedTotal ?? spent) + scheduledPayments;
   const dailyBurnRate = estimate.dailyRate ?? 0;
 
   // Estimate exhaustion date
   let estimatedExhaustionDate: Date | undefined;
-  if (dailyBurnRate > 0 && !isOverBudget) {
-    const daysUntilExhaustion = remaining / dailyBurnRate;
+  const free = remaining - scheduledPayments;
+  if (dailyBurnRate > 0 && free > 0) {
+    const daysUntilExhaustion = free / dailyBurnRate;
     const exhaustionDate = new Date(now.getTime() + daysUntilExhaustion * msPerDay);
     if (exhaustionDate <= periodEnd) {
       estimatedExhaustionDate = exhaustionDate;
@@ -156,6 +170,7 @@ export function computeBudgetProgress(
     isOverBudget,
     daysRemaining,
     projectedTotal,
+    scheduledPayments,
     dailyBurnRate,
     estimatedExhaustionDate,
     categoryBreakdown,

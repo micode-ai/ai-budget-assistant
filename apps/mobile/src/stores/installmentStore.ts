@@ -34,7 +34,7 @@ interface InstallmentState {
   fetchPlan: (id: string) => Promise<InstallmentPlan>;
   createPlan: (input: CreateInstallmentPlanInput) => Promise<InstallmentPlan>;
   /** Pays the lowest pending payment of the plan, dated today on the device's calendar. */
-  payPayment: (planId: string, paymentId: string) => Promise<InstallmentPlan>;
+  payPayment: (planId: string, paymentId: string, expenseId?: string) => Promise<InstallmentPlan>;
   cancelPlan: (planId: string) => Promise<void>;
   /** Pays every pending payment with one expense. */
   payOff: (planId: string, input: PayOffInstallmentInput) => Promise<InstallmentPlan>;
@@ -141,10 +141,10 @@ export const useInstallmentStore = create<InstallmentState>((set, get) => {
       return plan;
     },
 
-    payPayment: async (planId, paymentId) => {
+    payPayment: async (planId, paymentId, expenseId) => {
       const accountId = currentAccountId();
       // The device's calendar day, not the server's UTC one (a late-evening payment in UTC-5).
-      const plan = await api.payInstallment(planId, paymentId, toDateInputValue(new Date()));
+      const plan = await api.payInstallment(planId, paymentId, toDateInputValue(new Date()), expenseId);
       if (currentAccountId() === accountId) {
         set((s) => ({ plans: upsert(s.plans, plan) }));
         void loadCommitted(accountId);

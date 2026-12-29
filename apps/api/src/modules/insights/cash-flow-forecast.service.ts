@@ -5,6 +5,7 @@ import { WalletService } from '../wallet/wallet.service';
 import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
 import { CacheService } from '../../common/cache/cache.service';
 import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
+import { loadPendingInstallments } from '../../common/utils/upcoming-obligations';
 import { convertAmount, getRatesSafe } from '../../common/utils/fx';
 import type { CashFlowForecastResponse } from '@budget/shared-types';
 import {
@@ -112,6 +113,7 @@ export class CashFlowForecastService {
           date: { gte: since, lt: today },
         },
         select: {
+          id: true,
           amount: true,
           currencyCode: true,
           date: true,
@@ -129,7 +131,12 @@ export class CashFlowForecastService {
     // debts) is never assumed to come back — a forecast should not lean on
     // someone else's punctuality (ABA-775). It is returned apart, as
     // `expectedInflows`, and the client adds it only on the user's opt-in (ABA-786).
-    const [planned, borrowedDue, lentDue] = await Promise.all([
+    const [installments, paidInstallments, planned, borrowedDue, lentDue] = await Promise.all([
+      loadPendingInstallments(this.prisma, accountId, until),
+      this.prisma.installmentPayment.findMany({
+        where: { accountId, status: 'paid', expenseId: { not: null } },
+        select: { expenseId: true },
+      }),
       this.prisma.expense.findMany({
         where: { accountId, isDeleted: false, isPlanned: true, ...EXCLUDE_SPLIT_RECEIVABLE, date: { lte: until } },
         select: { amount: true, currencyCode: true, date: true, description: true, merchant: true },
@@ -228,6 +235,11 @@ export class CashFlowForecastService {
         amount: -amount,
       });
     }
+    for (const p of installments) {
+      const amount = toBase(Number(p.amount), p.plan.currencyCode);
+      if (amount === null) continue;
+      events.push({ date: onOrAfterToday(new Date(p.dueDate)), kind: 'installment', label: p.plan.name, amount: -amount });
+    }
     for (const debt of borrowedDue) {
       const remaining = Number(debt.amount) - (repaid.get(debt.id) ?? 0);
       if (remaining <= 0 || !debt.debtDueDate) continue;
@@ -258,17 +270,18 @@ export class CashFlowForecastService {
     expectedInflows.sort((a, b) => a.date.getTime() - b.date.getTime());
 
     // Typical everyday spending: the average day over the history window,
-    // leaving out what is already scheduled above (recurring series and
-    // subscription charges), or it would be subtracted twice.
+    // leaving out what is already scheduled above (recurring series,
+    // subscription charges and plan payments), or it would be subtracted twice.
     let historyDays = 0;
     let typicalDailySpend = 0;
+    const paidByPlan = new Set(paidInstallments.map((p) => p.expenseId));
     if (recentSpend.length > 0) {
       const first = recentSpend.reduce((m, e) => (e.date < m ? e.date : m), recentSpend[0].date);
       historyDays = Math.round((today.getTime() - startOfDay(first).getTime()) / 86_400_000);
       if (historyDays >= MIN_HISTORY_DAYS) {
         let total = 0;
         for (const e of recentSpend) {
-          if (e.recurringId || e.userSubscriptionId || paysSubscription(e, subs)) continue;
+          if (paidByPlan.has(e.id) || e.recurringId || e.userSubscriptionId || paysSubscription(e, subs)) continue;
           const v = toBase(Number(e.amount), e.currencyCode);
           if (v !== null) total += v;
         }

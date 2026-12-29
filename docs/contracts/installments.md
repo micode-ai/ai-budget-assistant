@@ -35,3 +35,10 @@
 - `expenseStore.dropServerDeletedExpense(serverId)`: local-only removal after the server deleted the row.
 - `offerReopenInstallment(expenseId)`: called after a single expense delete (detail screen, list).
 - `InstallmentPlanDetail` hosts `InstallmentPlanEditForm` in place, so the phone route and desktop dialog share it.
+
+## Advance-payment plans
+- `InstallmentPlan` gains `service?` (`electricity|gas|water|heating|internet|phone|waste|rent|insurance|other`) and `propertyLabel?` (≤ 60).
+- `POST /` accepts `payments: { dueDate, amount, paid? }[]` (1..120) instead of the even-split fields; sorted by date, `paid` rows book nothing.
+- `POST /:id/payments/:paymentId/pay` accepts `expenseId`: links that expense instead of booking one.
+- `GET /committed` accepts `scope=purchases` (plans without `service`).
+- Budget progress gains `scheduledPayments`; Safe-to-Spend's breakdown gains `upcomingInstallments`; the forecast gains the event kind `installment`.

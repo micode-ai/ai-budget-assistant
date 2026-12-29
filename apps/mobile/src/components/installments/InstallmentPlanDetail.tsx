@@ -21,6 +21,7 @@ import {
 } from '@/features/installments/installmentDisplay';
 import { getIntlLocale } from '@/i18n';
 import { toDateInputValue } from '@/utils/dateInput';
+import { serviceLabelKey } from '@/features/installments/servicePlan';
 import { InstallmentPlanEditForm } from './InstallmentPlanEditForm';
 import { InstallmentPayoffForm } from './InstallmentPayoffForm';
 
@@ -110,6 +111,11 @@ export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
             </Text>
           </View>
         </View>
+        {plan.service ? (
+          <Text style={styles.meta}>
+            {[t(serviceLabelKey(plan.service)), plan.propertyLabel].filter(Boolean).join(' · ')}
+          </Text>
+        ) : null}
         <View style={styles.figures}>
           <Figure label={t('installments.total')} value={formatCurrency(plan.totalAmount, plan.currencyCode)} />
           <Figure
@@ -136,14 +142,14 @@ export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
           <View style={styles.actions}>
             {next ? (
               <Button
-                label={t('installments.payNext')}
-                onPress={confirmPay}
+                label={t(plan.service ? 'servicePlans.payNext' : 'installments.payNext')}
+                onPress={() => void confirmPay()}
                 loading={busy === 'pay'}
                 disabled={busy !== null}
                 icon="checkmark-circle-outline"
               />
             ) : null}
-            {active && next ? (
+            {active && next && !plan.service ? (
               <Button
                 label={t('installments.payoff.button')}
                 onPress={() => setPayingOff(true)}
@@ -161,7 +167,7 @@ export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
             />
             {active ? (
               <Button
-                label={t('installments.cancelPlan')}
+                label={t(plan.service ? 'servicePlans.cancelPlan' : 'installments.cancelPlan')}
                 onPress={confirmCancel}
                 variant="ghost"
                 loading={busy === 'cancel'}

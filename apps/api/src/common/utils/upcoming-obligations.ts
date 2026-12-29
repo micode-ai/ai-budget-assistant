@@ -72,3 +72,22 @@ export async function loadUpcomingObligations(
   }
   return { subscriptions: subscriptions as UpcomingSubscriptionRow[], recurring: [...latest.values()] };
 }
+
+export interface PendingInstallmentRow {
+  amount: unknown;
+  dueDate: Date;
+  plan: { name: string; currencyCode: string; categoryId: string | null };
+}
+
+/** Unpaid payments of active instalment and advance-payment plans due by `until`; overdue ones are still owed. */
+export async function loadPendingInstallments(
+  prisma: any,
+  accountId: string,
+  until: Date,
+  from?: Date,
+): Promise<PendingInstallmentRow[]> {
+  return prisma.installmentPayment.findMany({
+    where: { accountId, status: 'pending', dueDate: { ...(from ? { gte: from } : {}), lte: until }, plan: { status: 'active' } },
+    select: { amount: true, dueDate: true, plan: { select: { name: true, currencyCode: true, categoryId: true } } },
+  });
+}

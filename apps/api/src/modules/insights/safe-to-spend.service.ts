@@ -6,7 +6,7 @@ import { ExchangeRateService } from '../currency-exchange/exchange-rate.service'
 import { CacheService } from '../../common/cache/cache.service';
 import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
 import { getRatesSafe, convertAmount } from '../../common/utils/fx';
-import { loadUpcomingObligations } from '../../common/utils/upcoming-obligations';
+import { loadPendingInstallments, loadUpcomingObligations } from '../../common/utils/upcoming-obligations';
 import { computeSafeToSpend } from './safe-to-spend.util';
 import { financialMonth } from '../../common/utils/financial-month';
 import {
@@ -218,6 +218,25 @@ export class SafeToSpendService {
     return { total: Math.round(total * 100) / 100, fxApproximate };
   }
 
+  /** Unpaid instalment and advance payments due by the horizon, overdue ones included: still owed. */
+  private async sumUpcomingInstallments(
+    accountId: string,
+    horizon: Date,
+    base: string,
+    rates: Record<string, number> | null,
+  ): Promise<{ total: number; fxApproximate: boolean }> {
+    let total = 0;
+    let fxApproximate = false;
+    for (const row of await loadPendingInstallments(this.prisma, accountId, horizon)) {
+      const { currencyCode } = row.plan;
+      const amount = Number(row.amount);
+      const converted = currencyCode === base ? amount : rates ? convertAmount(amount, currencyCode, base, rates) : null;
+      if (currencyCode !== base) fxApproximate = true;
+      if (converted !== null) total += converted;
+    }
+    return { total: Math.round(total * 100) / 100, fxApproximate };
+  }
+
   /**
    * Sum goal contributions required between now and horizon.
    * Linear pace: (targetAmount − currentAmount) / monthsLeft, prorated to daysRemaining.
@@ -385,6 +404,10 @@ export class SafeToSpendService {
     const recurResult = await this.sumUpcomingRecurring(accountId, horizonDate, baseCurrency, rates, now);
     if (recurResult.fxApproximate) fxApproximate = true;
 
+    // --- Instalment and advance payments ---
+    const instResult = await this.sumUpcomingInstallments(accountId, horizonDate, baseCurrency, rates);
+    if (instResult.fxApproximate) fxApproximate = true;
+
     // --- Goal contributions ---
     const goalResult = await this.sumGoalContributions(accountId, daysRemaining, baseCurrency, rates, now);
     if (goalResult.fxApproximate) fxApproximate = true;
@@ -395,6 +418,7 @@ export class SafeToSpendService {
       expectedIncome,
       upcomingSubscriptions: subResult.total,
       upcomingRecurring: recurResult.total,
+      upcomingInstallments: instResult.total,
       goalContributions: goalResult.total,
       buffer: 0,
       daysRemaining,
@@ -416,6 +440,7 @@ export class SafeToSpendService {
         expectedIncome,
         upcomingSubscriptions: subResult.total,
         upcomingRecurring: recurResult.total,
+        upcomingInstallments: instResult.total,
         goalContributions: goalResult.total,
         buffer: 0,
       },
