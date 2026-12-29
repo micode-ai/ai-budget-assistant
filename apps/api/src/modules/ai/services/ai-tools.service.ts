@@ -11,14 +11,15 @@ import { AiUndoToolsService } from './ai-undo-tools.service';
 import { AiHelpToolsService } from './ai-help-tools.service';
 import { AiChartToolsService } from './ai-chart-tools.service';
 import { AiReceiptToolsService } from './ai-receipt-tools.service';
+import { AiUtilityToolsService } from './ai-utility-tools.service';
 import { AI_TOOL_DEFINITIONS, AI_WRITE_ACTION_TYPES } from './ai-tool-schemas';
 import type { ChatActionType, ChatActionResult } from '@budget/shared-types';
 
 /**
  * Thin dispatcher over the AI function-calling tools. The schemas live in
- * ai-tool-schemas.ts and the per-tool logic lives in eight domain provider services
+ * ai-tool-schemas.ts and the per-tool logic lives in domain provider services
  * (ai-expense-tools, ai-budget-tools, ai-debt-goal-tools, ai-shopping-tools,
- * ai-undo-tools, ai-help-tools, ai-chart-tools, ai-receipt-tools) — see tech-debt ai-tools-service-god-file for why this was split.
+ * ai-undo-tools, ai-help-tools, ai-chart-tools, ai-receipt-tools, ai-utility-tools) — see tech-debt ai-tools-service-god-file for why this was split.
  * This class's public API (getToolDefinitions/isWriteAction/executeAction/
  * executeWithCache) is unchanged, so chat.service.ts needed no changes.
  */
@@ -36,6 +37,7 @@ export class AiToolsService {
     private readonly aiHelpTools: AiHelpToolsService,
     private readonly aiChartTools: AiChartToolsService,
     private readonly aiReceiptTools: AiReceiptToolsService,
+    private readonly aiUtilityTools: AiUtilityToolsService,
   ) {}
 
   getToolDefinitions(): OpenAI.Chat.Completions.ChatCompletionTool[] {
@@ -123,6 +125,8 @@ export class AiToolsService {
           return await this.aiExpenseTools.executeGetDepositTotal(data, accountId, baseCurrency);
         case 'get_discount_total':
           return await this.aiExpenseTools.executeGetDiscountTotal(data, accountId, baseCurrency);
+        case 'get_utility_bills':
+          return await this.aiUtilityTools.executeGetUtilityBills(data, accountId);
         case 'undo_last_action':
           return await this.aiUndoTools.executeUndoLastAction(data, accountId);
         case 'search_help':

@@ -711,7 +711,16 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
 
           {reading.isOpen && (
             <FormCard title={t('utilities.reading.title')} onRemove={() => reading.setOpen(false)}>
-              <UtilityReadingFields draft={reading} />
+              <UtilityReadingFields
+                draft={reading}
+                currencyCode={currencyCode}
+                onBill={({ bill }) => {
+                  // Only what is still empty: a typed value is the user's own.
+                  const sameCurrency = !bill.currencyCode || bill.currencyCode === currencyCode;
+                  if (bill.totalAmount !== null && sameCurrency) setAmount((v) => v.trim() || String(bill.totalAmount));
+                  if (bill.provider) setMerchant((v) => v.trim() || (bill.provider ?? ''));
+                }}
+              />
             </FormCard>
           )}
 

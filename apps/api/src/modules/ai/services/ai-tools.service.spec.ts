@@ -74,6 +74,7 @@ function buildService(overrides: {
     { executeSearchHelp: jest.fn() } as any,
     aiChartTools as any,
     aiReceiptTools as any,
+    { executeGetUtilityBills: jest.fn() } as any,
   );
   return { svc, aiChartTools, aiReceiptTools, aiExpenseTools, aiBudgetTools, aiDebtGoalTools, aiShoppingTools, aiUndoTools, cacheService };
 }
@@ -102,6 +103,7 @@ describe('AiToolsService.getToolDefinitions', () => {
       'get_shopping_suggestions',
       'get_deposit_total',
       'get_discount_total',
+      'get_utility_bills',
       'undo_last_action',
       'search_help',
       'show_chart',
@@ -142,6 +144,7 @@ describe('AiToolsService.isWriteAction', () => {
       'get_shopping_suggestions',
       'get_deposit_total',
       'get_discount_total',
+      'get_utility_bills',
     ]) {
       expect(svc.isWriteAction(action)).toBe(false);
     }

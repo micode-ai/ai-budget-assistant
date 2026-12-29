@@ -7,6 +7,9 @@
 A typed side-record on an expense, like the fuel log: the consumption on a utility bill (kWh, m³, GJ) for
 electricity, gas, water or heating. It answers "is the bill higher because I used more, or because the price rose".
 
+Since ABA-1083 the numbers can be read from the bill itself (PDF or photo), every charge is kept with the
+reading, and the AI chat answers questions from it.
+
 ## Entry points
 
 - `apps/api/src/modules/utilities/` — `utilities.service.ts`, `utilities.controller.ts`, pure `utility-stats.util.ts`
@@ -15,9 +18,31 @@ electricity, gas, water or heating. It answers "is the bill higher because I use
 - Tests: `utility-stats.util.spec.ts`, `utilities.service.spec.ts`
 - Mobile: `app/utilities/index.tsx` (header registered in `app/_layout.tsx`), `src/services/utilities.api.ts`, `src/components/utilities/UtilityReadingSection.tsx` (the reading form on the expense detail screen `app/expense/[id].tsx` and the desktop `ExpenseDialog`; hidden for viewers when there is no reading); reached from the Settings reference list. User docs: `user_docs/<lang>/11-settings.md`, section *Utilities*
 
+- Document reading: `utility-document.service.ts` (the call), `utility-document.util.ts` (prompt, schema, `normalizeUtilityDocument`, `normalizeBillDetails`)
+- Chat: `get_utility_bills` → `ai/services/ai-utility-tools.service.ts` → `UtilitiesService.getBills`, `utility-bills.util.ts` (`compareUtilityBills`)
+- Mobile: `BillReader.tsx`, `BillPeriodFields.tsx`, `BillBreakdown.tsx` in `src/components/utilities/`; the first two sit inside `UtilityReadingFields`, so create, edit and the reading sheet all have them
+
 ## Key concepts
 
-`PUT /utilities/readings/:expenseId` stores consumption and a derived `unitPrice` (amount / consumption, in the
+**Reading a bill.** `POST /utilities/read-document` takes an attached document's id or a file, stores nothing and
+costs one AI request (`utility_doc`). A text PDF goes to the model as text, a scan or photo as pictures. The
+schema also returns the rows of a payment schedule (`payment_plan`), the base for advance-payment plans; the
+app does not use them yet and says the file is a schedule.
+
+**What is kept.** Period, meter readings and `fixedCost` are columns; the seller, tariff, contract end and every
+charge (`group`, `basis`, net unit price, gross) are the `bill` JSON. The model copies lines, the server adds
+them up: `chargesComplete` says whether they reach the printed total.
+
+**Unit price.** `(amount − fixedCost) / consumption` when the fixed part is known, else the whole bill per unit.
+A small bill divided whole makes electricity look dearer exactly when less was used.
+
+**Month.** A bill counts in the month its period is centred on, else in the expense's month: a November bill is
+often paid in January.
+
+**Why a bill changed.** `compareUtilityBills` splits the difference of the two latest bills into use, price and
+fixed charges that add up. The model words it and never computes.
+
+`PUT /utilities/readings/:expenseId` stores consumption and a derived `unitPrice` (in the
 expense's own currency). `GET /utilities/summary` buckets by calendar month per kind, converts cost to the
 caller's `currencyCode`, and returns the unit price per month, a year-over-year comparison once a kind spans
 12+ months, and a `priceNudge` when the latest month's unit price is more than 10% above the mean of the
@@ -26,6 +51,15 @@ and can filter by one.
 
 ## Invariants
 
+- **Nothing read from a document is saved without the user**, and the file leaves for the model only on a tap.
+- **The customer's name, address and account numbers are never stored or logged**: the schema has no field for them, and `normalizeBillDetails` drops unknown fields from what the client sends back.
+- **A fixed part is summed only when every fixed line has a price**, and is dropped when the document is in another currency than the expense.
+- **Prices with and without fixed charges are never compared** (nudge, year over year, chat): the difference would read as a price rise.
+- **An older app sends no bill details, and absent keeps what is stored**; `null` clears.
+- **`bill` is hidden from other members on a private expense**, and chat results leave private expenses out (they are cached per account).
+- **Documents are refused from `encryptionTier` 1**, where the seller is ciphertext.
+- **Saving or removing a reading bumps the chat cache version.**
+
 - Every query filters by `accountId`; the expense id is accepted as PK or `clientId` and the RESOLVED PK is written.
 - Display currency comes from the controller, never a row; an unknown-rate cost is excluded and flags `fxApproximate`.
 - Planned expenses are not spend and are excluded from the summary.
@@ -33,9 +67,11 @@ and can filter by one.
 
 ## Known gaps
 
-A reading typed on the create form is saved once the expense reaches the server and is not queued offline (ABA-1082). No OCR/PDF prefill, no desktop-web layout of the summary screen,
+A reading typed on the create form is saved once the expense reaches the server and is not queued offline (ABA-1082). A bill longer than a month counts whole in its middle month. On the create form the read file is not attached to the expense. No desktop-web layout of the summary screen,
 no chart library (the screen draws bars from plain views), no bot support.
 
 ## History
+
+[ABA-1083](https://github.com/micode-ai/ai-budget-assistant/issues/1126) — bills read from a document, charges kept, chat answers.
 
 [ABA-849](https://github.com/micode-ai/ai-budget-assistant/issues/887) — first pass.

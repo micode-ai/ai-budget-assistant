@@ -7,6 +7,14 @@ export interface UtilityEntry {
   consumption: number;
   /** In the display currency; null = unknown FX rate (excluded from cost). */
   cost: number | null;
+  /** Fixed charges within `cost`, same currency; null = not known. */
+  fixedCost?: number | null;
+}
+
+/** A bill belongs to the month its period is centred on: it is often paid a month or two later. */
+export function billMonthDate(periodStart: Date | null, periodEnd: Date | null, expenseDate: Date): Date {
+  if (!periodStart || !periodEnd) return expenseDate;
+  return new Date((periodStart.getTime() + periodEnd.getTime()) / 2);
 }
 
 /** A rise above this versus the 3-month average raises the nudge. */
@@ -27,24 +35,30 @@ export function computeUtilityStats(entries: UtilityEntry[]): UtilityKindStats[]
   }
   const result: UtilityKindStats[] = [];
   for (const [kind, list] of byKind) {
-    const buckets = new Map<string, { consumption: number; priced: number; cost: number }>();
+    const buckets = new Map<string, { consumption: number; priced: number; cost: number; fixed: number; fixedKnown: boolean }>();
     for (const e of list) {
-      const b = buckets.get(monthKey(e.date)) ?? { consumption: 0, priced: 0, cost: 0 };
+      const b = buckets.get(monthKey(e.date)) ?? { consumption: 0, priced: 0, cost: 0, fixed: 0, fixedKnown: true };
       b.consumption += e.consumption;
       if (e.cost !== null) {
         b.priced += e.consumption;
         b.cost += e.cost;
+        if (e.fixedCost == null) b.fixedKnown = false;
+        else b.fixed += e.fixedCost;
       }
       buckets.set(monthKey(e.date), b);
     }
     const months = [...buckets.entries()]
       .sort(([a], [b]) => a.localeCompare(b))
-      .map(([month, b]) => ({
-        month,
-        consumption: round(b.consumption, 3),
-        cost: round(b.cost, 2),
-        unitPrice: b.priced > 0 ? round(b.cost / b.priced, 4) : null,
-      }));
+      .map(([month, b]) => {
+        const excludesFixed = b.priced > 0 && b.fixedKnown;
+        return {
+          month,
+          consumption: round(b.consumption, 3),
+          cost: round(b.cost, 2),
+          unitPrice: b.priced > 0 ? round((b.cost - (excludesFixed ? b.fixed : 0)) / b.priced, 4) : null,
+          excludesFixed,
+        };
+      });
 
     const latest = months[months.length - 1];
     let yearOverYear: UtilityKindStats['yearOverYear'] = null;
@@ -54,7 +68,8 @@ export function computeUtilityStats(entries: UtilityEntry[]): UtilityKindStats[]
         yearOverYear = {
           month: latest.month,
           previousMonth: prev.month,
-          unitPriceChangePct: pct(latest.unitPrice, prev.unitPrice),
+          unitPriceChangePct:
+            latest.excludesFixed === prev.excludesFixed ? pct(latest.unitPrice, prev.unitPrice) : null,
           consumptionChangePct: pct(latest.consumption, prev.consumption),
         };
       }
@@ -64,6 +79,8 @@ export function computeUtilityStats(entries: UtilityEntry[]): UtilityKindStats[]
     const before = months
       .slice(0, -1)
       .slice(-3)
+      // A price without the fixed charges is lower than one with them; comparing the two is no rise.
+      .filter((m) => m.excludesFixed === latest.excludesFixed)
       .map((m) => m.unitPrice)
       .filter((p): p is number => p !== null);
     if (latest.unitPrice !== null && before.length >= 2) {

@@ -6,9 +6,11 @@ import { formatCurrency } from '@budget/shared-utils';
 import type { Expense } from '@budget/shared-types';
 import { showAlert } from '@/utils/alert';
 import { SheetDialog } from '@/components/SheetDialog';
+import { BillBreakdown } from '@/components/utilities/BillBreakdown';
 import { UtilityReadingFields } from '@/components/expenses/detail/CostFields';
 import { UTILITY_UNIT_LABEL, useUtilityReadingDraft } from '@/hooks/useUtilityReadingDraft';
 import type { LinkSaveResult } from '@/hooks/useExpenseLink';
+import { formatDay } from '@/features/utilities/billDates';
 import { getIntlLocale } from '@/i18n';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
@@ -60,6 +62,9 @@ export function UtilityReadingSection({ expense, canEdit }: Props) {
         t(`utilities.kinds.${reading.kind}`),
         `${Number(reading.consumption).toLocaleString(getIntlLocale())} ${UTILITY_UNIT_LABEL[reading.unit]}`,
         `${formatCurrency(Number(reading.unitPrice), expense.currencyCode)} / ${UTILITY_UNIT_LABEL[reading.unit]}`,
+        reading.periodStart && reading.periodEnd
+          ? `${formatDay(reading.periodStart.slice(0, 10))} – ${formatDay(reading.periodEnd.slice(0, 10))}`
+          : null,
         reading.propertyLabel,
       ]
         .filter(Boolean)
@@ -81,6 +86,7 @@ export function UtilityReadingSection({ expense, canEdit }: Props) {
           <Text style={styles.link}>{t('utilities.reading.add')}</Text>
         </TouchableOpacity>
       )}
+      {reading?.bill && <BillBreakdown bill={reading.bill} currencyCode={expense.currencyCode} />}
 
       <SheetDialog
         visible={sheetVisible}
@@ -94,7 +100,7 @@ export function UtilityReadingSection({ expense, canEdit }: Props) {
           {t('utilities.reading.title')}
         </Text>
         <View style={styles.fields}>
-          <UtilityReadingFields draft={draft} />
+          <UtilityReadingFields draft={draft} currencyCode={expense.currencyCode} />
         </View>
         <View style={styles.actions}>
           <TouchableOpacity style={styles.cancelButton} onPress={() => setSheetVisible(false)}>

@@ -50,6 +50,7 @@ export type ChatActionType =
   | 'get_shopping_suggestions'
   | 'get_inflation_shield'
   | 'get_deposit_total'
+  | 'get_utility_bills'
   | 'get_discount_total'
   | 'undo_last_action'
   | 'search_help'

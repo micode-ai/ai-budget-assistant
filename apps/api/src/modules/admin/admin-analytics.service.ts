@@ -38,6 +38,8 @@ export const ESTIMATED_COST_PER_REQUEST: Record<string, number> = {
   ocr_reread: 0.012,
   // Gazetka match: one vision call per leaflet page.
   leaflet: 0.012,
+  // One call per utility bill or payment schedule.
+  utility_doc: 0.012,
 };
 export const DEFAULT_COST_PER_REQUEST = 0.01;
 

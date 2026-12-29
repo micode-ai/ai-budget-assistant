@@ -92,6 +92,7 @@ function KindCard({
   const unit = UNIT_LABEL[stats.unit];
   const recent = stats.months.slice(-12);
   const maxPrice = Math.max(...recent.map((m) => m.unitPrice ?? 0), 0.0001);
+  const mixed = recent.some((m) => m.excludesFixed);
   const kindLabel = t(`utilities.kinds.${stats.kind}`);
   return (
     <View style={styles.card}>
@@ -110,13 +111,18 @@ function KindCard({
         </Text>
       )}
       <Text style={styles.sectionLabel}>{`${t('utilities.unitPrice')} / ${unit}`}</Text>
+      {mixed && (
+        <Text style={styles.muted}>
+          {t(recent.every((m) => m.excludesFixed || m.unitPrice === null) ? 'utilities.noFixed' : 'utilities.someFixed')}
+        </Text>
+      )}
       {recent.map((m) => (
         <View key={m.month} style={styles.row}>
           <Text style={styles.month}>{m.month}</Text>
           <View style={styles.barTrack}>
             <View style={[styles.bar, { width: `${Math.round(((m.unitPrice ?? 0) / maxPrice) * 100)}%` }]} />
           </View>
-          <Text style={styles.value}>{m.unitPrice === null ? '—' : money(m.unitPrice)}</Text>
+          <Text style={styles.value}>{m.unitPrice === null ? '—' : `${money(m.unitPrice)}${mixed && !m.excludesFixed ? '*' : ''}`}</Text>
           <Text style={styles.usage}>{`${m.consumption} ${unit}`}</Text>
         </View>
       ))}

@@ -3669,6 +3669,16 @@ model UtilityReading {
   unit          String
   propertyLabel String?  @map("property_label")
   unitPrice     Decimal  @map("unit_price") @db.Decimal(14, 5)
+  /// The bill's settlement period, inclusive. Null = unknown: statistics fall back to the expense date.
+  periodStart   DateTime? @map("period_start") @db.Date
+  periodEnd     DateTime? @map("period_end") @db.Date
+  meterFrom     Decimal?  @map("meter_from") @db.Decimal(14, 3)
+  meterTo       Decimal?  @map("meter_to") @db.Decimal(14, 3)
+  /// Gross charges that do not depend on consumption, in the expense's currency. Null = unknown.
+  fixedCost     Decimal?  @map("fixed_cost") @db.Decimal(12, 2)
+  /// What a document reading found besides the columns above (`UtilityBillDetails`): seller, tariff,
+  /// contract end, every charge. No customer name, address or account numbers.
+  bill          Json?
   createdAt     DateTime @default(now()) @map("created_at")
 
   account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)

@@ -1,6 +1,9 @@
-import { Body, Controller, Delete, Get, Param, Put, Query, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, Post, Put, Query, Req, UseGuards } from '@nestjs/common';
 import { UtilitiesService } from './utilities.service';
-import { UpsertUtilityReadingDto } from './dto';
+import { UtilityDocumentService } from './utility-document.service';
+import { AiUsageGuard } from '../subscriptions/guards/ai-usage.guard';
+import { TrackAiUsage } from '../subscriptions/decorators/track-ai-usage.decorator';
+import { ReadUtilityDocumentDto, UpsertUtilityReadingDto } from './dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 import { ViewerBlockGuard } from '../accounts/guards/account-role.guard';
@@ -9,7 +12,19 @@ import { AuthenticatedRequest } from '../../common/types';
 @Controller('utilities')
 @UseGuards(JwtAuthGuard, AccountContextGuard)
 export class UtilitiesController {
-  constructor(private readonly utilities: UtilitiesService) {}
+  constructor(
+    private readonly utilities: UtilitiesService,
+    private readonly documents: UtilityDocumentService,
+  ) {}
+
+  /** Reads a bill or a payment schedule for the user to check. Stores nothing. */
+  @Post('read-document')
+  @HttpCode(200)
+  @UseGuards(new ViewerBlockGuard(), AiUsageGuard)
+  @TrackAiUsage('utility_doc', 1.0)
+  readDocument(@Req() req: AuthenticatedRequest, @Body() dto: ReadUtilityDocumentDto) {
+    return this.documents.read(req.accountId, dto);
+  }
 
   @Get('summary')
   summary(@Req() req: AuthenticatedRequest, @Query('property') property?: string) {

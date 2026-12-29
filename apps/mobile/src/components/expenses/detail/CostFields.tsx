@@ -1,5 +1,6 @@
 import { View, Text, TextInput, Switch } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import type { UtilityDocumentReading } from '@budget/shared-types';
 import { FormChip } from '@/components/shared/FormChip';
 import { PET_KINDS } from '@/features/pets/petDisplay';
 import { fuelUnitKey } from '@/features/vehicles/vehicleDisplay';
@@ -11,6 +12,8 @@ import {
   type UtilityReadingDraft,
 } from '@/hooks/useUtilityReadingDraft';
 import { CAR_COST_KINDS, type VehicleCostDraft } from '@/hooks/useVehicleCostDraft';
+import { BillPeriodFields } from '@/components/utilities/BillPeriodFields';
+import { BillReader } from '@/components/utilities/BillReader';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
 
@@ -109,12 +112,28 @@ export function VehicleCostFields({ draft }: { draft: VehicleCostDraft }) {
   );
 }
 
-export function UtilityReadingFields({ draft }: { draft: UtilityReadingDraft }) {
+interface UtilityReadingFieldsProps {
+  draft: UtilityReadingDraft;
+  /** The expense's currency: a fixed part read in another one is dropped. */
+  currencyCode: string;
+  /** Lets the host fill what the bill also shows (the amount, the seller). */
+  onBill?: (doc: UtilityDocumentReading) => void;
+}
+
+export function UtilityReadingFields({ draft, currencyCode, onBill }: UtilityReadingFieldsProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
   return (
     <View style={styles.group}>
+      <BillReader
+        expenseId={draft.expenseId}
+        currencyCode={currencyCode}
+        onRead={(doc) => {
+          draft.applyDocument(doc, currencyCode);
+          onBill?.(doc);
+        }}
+      />
       <View style={styles.chips}>
         {UTILITY_KINDS.map((k) => (
           <FormChip
@@ -137,11 +156,6 @@ export function UtilityReadingFields({ draft }: { draft: UtilityReadingDraft }) 
           placeholderTextColor={theme.colors.textTertiary}
           accessibilityLabel={t('utilities.consumption')}
         />
-        {draft.invalidMessage && (
-          <Text style={styles.error} accessibilityLiveRegion="polite">
-            {draft.invalidMessage}
-          </Text>
-        )}
       </View>
       <View style={styles.chips}>
         {UTILITY_UNITS.map((u) => (
@@ -166,6 +180,25 @@ export function UtilityReadingFields({ draft }: { draft: UtilityReadingDraft }) 
           accessibilityLabel={t('utilities.reading.property')}
         />
       </View>
+      <BillPeriodFields draft={draft} />
+      <View>
+        <Text style={styles.fieldLabel}>{t('utilities.reading.fixedCost', { currency: currencyCode })}</Text>
+        <TextInput
+          style={styles.input}
+          value={draft.fixedCost}
+          onChangeText={draft.setFixedCost}
+          keyboardType="decimal-pad"
+          placeholder="0"
+          placeholderTextColor={theme.colors.textTertiary}
+          accessibilityLabel={t('utilities.reading.fixedCost', { currency: currencyCode })}
+        />
+        <Text style={styles.hint}>{t('utilities.reading.fixedCostHint')}</Text>
+      </View>
+      {draft.invalidMessage && (
+        <Text style={styles.error} accessibilityLiveRegion="polite">
+          {draft.invalidMessage}
+        </Text>
+      )}
     </View>
   );
 }

@@ -1,4 +1,4 @@
-import { computeUtilityStats, UtilityEntry } from './utility-stats.util';
+import { billMonthDate, computeUtilityStats, UtilityEntry } from './utility-stats.util';
 
 const e = (month: string, consumption: number, cost: number | null, kind: UtilityEntry['kind'] = 'electricity'): UtilityEntry => ({
   date: new Date(`${month}-10T00:00:00Z`),
@@ -12,8 +12,8 @@ describe('computeUtilityStats', () => {
   it('buckets by month and derives the unit price', () => {
     const [s] = computeUtilityStats([e('2026-01', 100, 50), e('2026-01', 100, 70), e('2026-02', 100, 60)]);
     expect(s.months).toEqual([
-      { month: '2026-01', consumption: 200, cost: 120, unitPrice: 0.6 },
-      { month: '2026-02', consumption: 100, cost: 60, unitPrice: 0.6 },
+      { month: '2026-01', consumption: 200, cost: 120, unitPrice: 0.6, excludesFixed: false },
+      { month: '2026-02', consumption: 100, cost: 60, unitPrice: 0.6, excludesFixed: false },
     ]);
   });
 
@@ -49,5 +49,22 @@ describe('computeUtilityStats', () => {
       unitPriceChangePct: 20,
       consumptionChangePct: -50,
     });
+  });
+
+  it('prices a unit without the fixed charges when they are known', () => {
+    const [s] = computeUtilityStats([{ ...e('2026-11', 85, 133.1), fixedCost: 39.66 }]);
+    expect(s.months[0]).toMatchObject({ cost: 133.1, unitPrice: 1.0993, excludesFixed: true });
+  });
+
+  it('never compares a price with fixed charges to one without them', () => {
+    const lean = (m: string) => ({ ...e(m, 100, 60), fixedCost: 30 });
+    const s = computeUtilityStats([lean('2026-01'), lean('2026-02'), lean('2026-03'), e('2026-04', 100, 60)])[0];
+    expect(s.priceNudge).toBeNull();
+  });
+
+  it('puts a bill in the month its period is centred on', () => {
+    const d = (x: string) => new Date(`${x}T00:00:00Z`);
+    expect(billMonthDate(d('2026-11-12'), d('2026-12-12'), d('2027-01-04')).toISOString().slice(0, 7)).toBe('2026-11');
+    expect(billMonthDate(null, null, d('2027-01-04'))).toEqual(d('2027-01-04'));
   });
 });

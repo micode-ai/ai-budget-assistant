@@ -1,5 +1,11 @@
 import { httpClient } from './http-client';
-import type { UpsertUtilityReadingRequest, UtilityReading, UtilitySummary } from '@budget/shared-types';
+import type {
+  ReadUtilityDocumentRequest,
+  UpsertUtilityReadingRequest,
+  UtilityDocumentReading,
+  UtilityReading,
+  UtilitySummary,
+} from '@budget/shared-types';
 
 /**
  * Utility bill readings (`/utilities`, docs/contracts/utility-bill-readings.md). Online only,
@@ -18,6 +24,14 @@ export const utilitiesApi = {
   upsertUtilityReading(expenseId: string, data: UpsertUtilityReadingRequest): Promise<UtilityReading> {
     return httpClient.request<UtilityReading>(`/utilities/readings/${encodeURIComponent(expenseId)}`, {
       method: 'PUT',
+      body: JSON.stringify(data),
+    });
+  },
+
+  /** Costs one AI request. The file is read and not stored. */
+  readUtilityDocument(data: ReadUtilityDocumentRequest): Promise<UtilityDocumentReading> {
+    return httpClient.request<UtilityDocumentReading>('/utilities/read-document', {
+      method: 'POST',
       body: JSON.stringify(data),
     });
   },

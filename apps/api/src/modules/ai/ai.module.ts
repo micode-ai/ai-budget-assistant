@@ -31,6 +31,8 @@ import { AiHelpToolsService } from './services/ai-help-tools.service';
 import { AiChartToolsService } from './services/ai-chart-tools.service';
 import { AiReceiptToolsService } from './services/ai-receipt-tools.service';
 import { ReceiptAttachmentService } from './services/receipt-attachment.service';
+import { AiUtilityToolsService } from './services/ai-utility-tools.service';
+import { UtilitiesModule } from '../utilities/utilities.module';
 import { AiUndoToolsService } from './services/ai-undo-tools.service';
 import { PromptBuilder } from './services/prompt-builder.service';
 import { SemanticFilterModule } from './semantic-filter/semantic-filter.module';
@@ -54,7 +56,7 @@ import { ReceiptRescanService } from './services/receipt-rescan.service';
 import { ReceiptRescanAdminController } from './receipt-rescan.admin.controller';
 
 @Module({
-  imports: [SemanticFilterModule, EmbeddingModule, SubscriptionsModule, ExpensesModule, IncomesModule, BudgetsModule, CategoriesModule, AnalyticsModule, DebtsModule, AccountsModule, CurrencyExchangeModule, InsightsModule, ShoppingListModule, PriceHistoryModule, MerchantRulesModule, GeocodingModule, CommunityPriceModule, ChartsModule],
+  imports: [SemanticFilterModule, EmbeddingModule, SubscriptionsModule, ExpensesModule, IncomesModule, BudgetsModule, CategoriesModule, AnalyticsModule, DebtsModule, AccountsModule, CurrencyExchangeModule, InsightsModule, ShoppingListModule, PriceHistoryModule, MerchantRulesModule, GeocodingModule, CommunityPriceModule, ChartsModule, UtilitiesModule],
   controllers: [AiController, ReceiptRescanAdminController],
   providers: [
     WhisperService,
@@ -87,6 +89,7 @@ import { ReceiptRescanAdminController } from './receipt-rescan.admin.controller'
     AiReceiptToolsService,
     ReceiptAttachmentService,
     AiUndoToolsService,
+    AiUtilityToolsService,
     PromptBuilder,
     ReceiptRescanService,
     AdminGuard,

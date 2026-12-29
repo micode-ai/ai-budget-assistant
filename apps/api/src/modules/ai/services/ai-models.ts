@@ -25,6 +25,9 @@ export const AI_MODELS = {
   // Same vision model as receipt OCR and price tags: leaflet digits are just as easy to misread.
   leafletRead: 'gpt-6-luna',
 
+  // Bills and payment schedules: the same misread digits as a receipt.
+  utilityDocument: 'gpt-6-luna',
+
   // A text-only pairing of two short lists — the cheap model is enough.
   leafletMatch: 'gpt-6-luna',
 

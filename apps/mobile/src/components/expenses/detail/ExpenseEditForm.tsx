@@ -121,7 +121,7 @@ export function ExpenseEditForm(props: Props) {
 
       {reading.isOpen && (
         <FormCard title={t('utilities.reading.title')} onRemove={() => reading.setOpen(false)}>
-          <UtilityReadingFields draft={reading} />
+          <UtilityReadingFields draft={reading} currencyCode={props.currencyCode} />
         </FormCard>
       )}
 

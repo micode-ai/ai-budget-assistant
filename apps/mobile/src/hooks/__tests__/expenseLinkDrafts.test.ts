@@ -4,7 +4,7 @@
  */
 import { createElement } from 'react';
 import { act, create } from 'react-test-renderer';
-import type { Expense } from '@budget/shared-types';
+import type { Expense, UtilityDocumentReading } from '@budget/shared-types';
 
 const mockApi = {
   getExpensePetCost: jest.fn(),
@@ -148,7 +148,37 @@ describe('useUtilityReadingDraft', () => {
     await act(async () => void (await d.current.save()));
     expect(mockApi.upsertUtilityReading).toHaveBeenCalledWith('e1', {
       kind: 'gas', consumption: 12.5, unit: 'm3', propertyLabel: null,
+      periodStart: null, periodEnd: null, meterFrom: null, meterTo: null, fixedCost: null, bill: null,
     });
+  });
+
+  const doc = {
+    type: 'bill', kind: 'electricity', periodStart: '2026-11-12', periodEnd: '2026-12-12', consumption: 85, unit: 'kwh',
+    meterFrom: 490.181, meterTo: 574.822, fixedCost: 39.66, payments: [],
+    bill: { provider: 'Power Co', currencyCode: 'PLN', totalAmount: 133.1, charges: [] },
+  } as unknown as UtilityDocumentReading;
+
+  it('fills from a read bill, writes nothing until saved, then sends everything', async () => {
+    mockApi.upsertUtilityReading.mockResolvedValue({ kind: 'electricity', unit: 'kwh', consumption: 85, propertyLabel: null });
+    const d = await render(useUtilityReadingDraft);
+    act(() => d.current.setOpen(true));
+    act(() => d.current.applyDocument(doc, 'PLN'));
+    expect(d.current.consumption).toBe('85');
+    expect(mockApi.upsertUtilityReading).not.toHaveBeenCalled();
+    await act(async () => void (await d.current.save()));
+    expect(mockApi.upsertUtilityReading).toHaveBeenCalledWith('e1', expect.objectContaining({
+      periodStart: '2026-11-12', periodEnd: '2026-12-12', meterFrom: 490.181, fixedCost: 39.66, bill: doc.bill,
+    }));
+  });
+
+  it('drops a fixed part in another currency and refuses half a period', async () => {
+    const d = await render(useUtilityReadingDraft);
+    act(() => d.current.setOpen(true));
+    act(() => d.current.applyDocument(doc, 'EUR'));
+    expect(d.current.fixedCost).toBe('');
+    act(() => d.current.setPeriod({ periodEnd: '' }));
+    expect(d.current.canSave).toBe(false);
+    expect(d.current.invalidMessage).toBe('utilities.reading.periodInvalid');
   });
 });
 

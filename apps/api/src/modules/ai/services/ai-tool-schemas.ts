@@ -333,6 +333,25 @@ export const AI_TOOL_DEFINITIONS: OpenAI.Chat.Completions.ChatCompletionTool[] =
   {
     type: 'function',
     function: {
+      name: 'get_utility_bills',
+      description:
+        'Get the user\'s recorded utility bills: electricity, gas, water, heating. Use for ANY question about them in any language: how many kWh/m³/GJ were used, what a kWh or m³ costs, why a bill went up or down, what a bill consists of, fixed charges, the tariff, when the contract or offer ends, meter readings, "rachunek za prąd"/"zużycie" (PL), "Stromrechnung"/"Verbrauch" (DE), "счёт за электричество"/"сколько киловатт" (RU), "рахунок за світло" (UA), "energierekening" (NL), "facture d\'électricité" (FR), "factura de la luz" (ES), "conta de luz" (PT). Use get_expenses instead for what was paid in total in a period. Read-only. Bills come newest first; the latest ones also carry every printed charge (`group`, `basis`, net `unitPrice`, `gross`). Amounts are in each bill\'s own `currencyCode`; never add up different currencies. `unitPrice` excludes the fixed charges when `fixedCost` is not null; `allInUnitPrice` is the whole bill per unit: say which one you give. For "why did it change" use `comparisons` and report `dueToConsumption`, `dueToUnitPrice`, `dueToFixedCharges` and `chargeChanges` verbatim, never compute your own; when `samePeriodLength` is false, say that the periods differ in length and compare `consumptionPerDay`. `dueToFixedCharges` 0 with a null `fixedCost` means unknown, not unchanged. If `estimated` is true, say the reading was estimated and the next bill may correct it. If `chargesComplete` is false, say the list of charges may be incomplete. If `count` is 0, say no utility bills are recorded yet and that the consumption can be added on the expense, also by reading the bill\'s PDF or photo.',
+      parameters: {
+        type: 'object',
+        properties: {
+          kind: {
+            type: 'string',
+            enum: ['electricity', 'gas', 'water', 'heating'],
+            description: 'Omit for all of them.',
+          },
+        },
+        required: [],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
       name: 'undo_last_action',
       description:
         'Revert the single most recent write action in THIS conversation — a just-created expense, income, or debt, a debt repayment, or a savings-goal balance update. Use when the user says "undo", "undo that", "undo it", "cancel that", "delete the last one", "that\'s wrong, remove it", "I made a mistake, take it back" — in ANY language. No parameters: the server automatically finds and resolves the action to revert. Does NOT undo budgets, categories, or anything more than one step back — only the most recent write is ever undoable.',
