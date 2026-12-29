@@ -4,6 +4,7 @@ import {
   Text,
   TouchableOpacity,
   FlatList,
+  ScrollView,
   RefreshControl,
   ActivityIndicator,
 } from 'react-native';
@@ -18,6 +19,7 @@ import { useAccountStore } from '@/stores/accountStore';
 import { showAlert } from '@/utils/alert';
 import { useInvitationStore } from '@/stores/invitationStore';
 import { InvitationCard } from '@/components/alerts/InvitationCard';
+import { FormChip } from '@/components/shared/FormChip';
 import { NotificationRow } from '@/components/alerts/NotificationRow';
 import { openNotification } from '@/features/notifications/openNotification';
 import { useNotificationHistoryStore } from '@/stores/notificationHistoryStore';
@@ -244,46 +246,46 @@ export default function AlertsScreen() {
         : undefined;
   const headerRight = markAllAction
       ? () => (
-          <TouchableOpacity onPress={() => markAllAction()} hitSlop={8}>
-            <Text style={styles.markAllRead}>{t('alerts.markAllRead')}</Text>
+          <TouchableOpacity
+            onPress={() => markAllAction()}
+            hitSlop={12}
+            accessibilityRole="button"
+            accessibilityLabel={t('alerts.markAllRead')}
+          >
+            {/* An icon: the words ran into the title in most languages. */}
+            <Ionicons name="checkmark-done" size={24} color={theme.colors.textInverse} />
           </TouchableOpacity>
         )
       : undefined;
 
+  const tabs = [
+    { key: 'alerts', label: t('alerts.tabAlerts'), count: unreadCount },
+    { key: 'notifications', label: t('alerts.tabNotifications'), count: unreadNotifications },
+    { key: 'invitations', label: t('alerts.tabInvitations'), count: invitations.length },
+  ] as const;
+
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
       <Stack.Screen options={{ headerRight }} />
-      <TouchableOpacity style={styles.mutedLink} onPress={() => router.push('/alerts/muted' as any)}>
-        <Ionicons name="volume-mute-outline" size={16} color={theme.colors.textSecondary} />
-        <Text style={styles.mutedLinkText}>{t('alerts.mutedLink')}</Text>
-      </TouchableOpacity>
-      <View style={styles.tabRow}>
-        <TouchableOpacity
-          style={[styles.tabButton, activeTab === 'alerts' && styles.tabButtonActive]}
-          onPress={() => setActiveTab('alerts')}
-        >
-          <Text style={[styles.tabText, activeTab === 'alerts' && styles.tabTextActive]}>
-            {t('alerts.tabAlerts')}
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.tabButton, activeTab === 'invitations' && styles.tabButtonActive]}
-          onPress={() => setActiveTab('invitations')}
-        >
-          <Text style={[styles.tabText, activeTab === 'invitations' && styles.tabTextActive]}>
-            {t('alerts.tabInvitations')}
-            {invitations.length > 0 ? ` (${invitations.length})` : ''}
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.tabButton, activeTab === 'notifications' && styles.tabButtonActive]}
-          onPress={() => setActiveTab('notifications')}
-        >
-          <Text style={[styles.tabText, activeTab === 'notifications' && styles.tabTextActive]} numberOfLines={1}>
-            {t('alerts.tabNotifications')}
-          </Text>
-        </TouchableOpacity>
+      <View>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabRow}>
+          {tabs.map((tab) => (
+            <FormChip
+              key={tab.key}
+              role="radio"
+              label={tab.count > 0 ? `${tab.label} (${tab.count})` : tab.label}
+              selected={activeTab === tab.key}
+              onPress={() => setActiveTab(tab.key)}
+            />
+          ))}
+        </ScrollView>
       </View>
+      {activeTab === 'alerts' && (
+        <TouchableOpacity style={styles.mutedLink} onPress={() => router.push('/alerts/muted' as any)}>
+          <Ionicons name="volume-mute-outline" size={16} color={theme.colors.textSecondary} />
+          <Text style={styles.mutedLinkText}>{t('alerts.mutedLink')}</Text>
+        </TouchableOpacity>
+      )}
       {activeTab === 'notifications' ? (
         notifications.length === 0 ? (
           <View style={styles.center}>
@@ -389,24 +391,6 @@ const createStyles = (theme: Theme) => ({
     paddingHorizontal: theme.spacing[4],
     paddingTop: theme.spacing[3],
   },
-  tabButton: {
-    flex: 1,
-    paddingVertical: theme.spacing[2.5],
-    borderRadius: theme.borderRadius.lg,
-    alignItems: 'center' as const,
-    backgroundColor: theme.colors.surface,
-  },
-  tabButtonActive: {
-    backgroundColor: theme.colors.primaryLight,
-  },
-  tabText: {
-    ...theme.textStyles.bodyMedium,
-    color: theme.colors.textSecondary,
-  },
-  tabTextActive: {
-    color: theme.colors.primary,
-    fontWeight: '600' as const,
-  },
   center: {
     flex: 1,
     justifyContent: 'center' as const,
@@ -482,10 +466,6 @@ const createStyles = (theme: Theme) => ({
   retryText: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.primary,
-  },
-  markAllRead: {
-    ...theme.textStyles.bodyMedium,
-    color: theme.colors.textInverse,
   },
   emptyText: {
     ...theme.textStyles.body,

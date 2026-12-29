@@ -1537,7 +1537,7 @@ export default {
     mergeBody: '{{amountA}} {{currencyA}} en {{amountB}} {{currencyB}} bij {{merchant}} lijken dezelfde transactie. Samenvoegen?',
     alreadyResolvedTitle: 'Al opgelost',
     alreadyResolvedBody: 'Dit lijkt al afgehandeld — die uitgave staat er niet meer.',
-    tabAlerts: 'Meldingen',
+    tabAlerts: 'Waarschuwingen',
     tabInvitations: 'Uitnodigingen',
     invitationTitle: 'Uitnodiging om lid te worden van {{accountName}}',
     invitationSubtitle: '{{inviterName}} heeft je uitgenodigd als {{role}}',

@@ -1549,7 +1549,7 @@ export default {
     mergeBody: '{{amountA}} {{currencyA}} и {{amountB}} {{currencyB}} у {{merchant}} похожи на одну транзакцию. Объединить?',
     alreadyResolvedTitle: 'Уже решено',
     alreadyResolvedBody: 'Похоже, это уже обработано — этого расхода больше нет.',
-    tabAlerts: 'Уведомления',
+    tabAlerts: 'Оповещения',
     tabInvitations: 'Приглашения',
     invitationTitle: 'Приглашение присоединиться к {{accountName}}',
     invitationSubtitle: '{{inviterName}} пригласил(а) вас как {{role}}',

@@ -31,6 +31,8 @@ expense). The list is per user, not per account.
 - The text is built on the server, so privacy mode masks numbers in the client row.
 
 ## Known gaps
+- The `/alerts` tabs are a scrolling row of `FormChip`s and "Mark all read" is a header icon (ABA-1096): words there break or run into
+  the title in most of the 11 languages. The Alerts and Notifications tabs must not share a name in any of them.
 - Logging nudges, anomaly alerts and invitations are not recorded (the last two have their own tabs).
 - Bot users' digests and e-mails are not listed.
 - A tap on an entry of a type with no push route only marks it read.
