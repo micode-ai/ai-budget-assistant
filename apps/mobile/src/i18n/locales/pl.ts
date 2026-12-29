@@ -1324,7 +1324,7 @@ export default {
     chipWaiting: 'Czeka na synchronizację: {{count}}',
     chipFailed: 'Niezsynchronizowane, wymaga ponowienia: {{count}}',
     title: 'Stan synchronizacji',
-    explainWaiting: 'Te zmiany są zapisane na telefonie i zostaną wysłane, gdy połączenie na to pozwoli.',
+    explainWaiting: 'Te zmiany są zapisane na telefonie i zostaną wysłane przy następnej synchronizacji.',
     explainFailed: 'Część zmian nie została wysłana. Są bezpieczne na telefonie; spróbuj zsynchronizować ponownie.',
     syncNow: 'Synchronizuj teraz',
     entity: {

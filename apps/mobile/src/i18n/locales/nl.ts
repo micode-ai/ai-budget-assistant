@@ -1312,7 +1312,7 @@ export default {
     chipWaiting: 'Wacht op synchronisatie: {{count}}',
     chipFailed: 'Niet gesynchroniseerd, opnieuw proberen: {{count}}',
     title: 'Synchronisatiestatus',
-    explainWaiting: 'Deze wijzigingen zijn opgeslagen op deze telefoon en worden geüpload zodra de verbinding het toelaat.',
+    explainWaiting: 'Deze wijzigingen zijn opgeslagen op deze telefoon en worden bij de volgende synchronisatie verzonden.',
     explainFailed: 'Sommige wijzigingen konden niet worden geüpload. Ze staan veilig op deze telefoon; probeer opnieuw te synchroniseren.',
     syncNow: 'Nu synchroniseren',
     entity: {

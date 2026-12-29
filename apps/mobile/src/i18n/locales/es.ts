@@ -1312,7 +1312,7 @@ export default {
     chipWaiting: 'Pendiente de sincronizar: {{count}}',
     chipFailed: 'Sin sincronizar, requiere reintento: {{count}}',
     title: 'Estado de sincronización',
-    explainWaiting: 'Estos cambios están guardados en este teléfono y se subirán cuando la conexión lo permita.',
+    explainWaiting: 'Estos cambios están guardados en este teléfono y se enviarán en la próxima sincronización.',
     explainFailed: 'Algunos cambios no se pudieron subir. Están seguros en este teléfono; vuelve a sincronizar.',
     syncNow: 'Sincronizar ahora',
     entity: {

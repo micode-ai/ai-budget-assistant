@@ -1316,7 +1316,7 @@ export default {
     chipWaiting: 'Waiting to sync: {{count}}',
     chipFailed: 'Not synced, needs a retry: {{count}}',
     title: 'Sync status',
-    explainWaiting: 'These changes are saved on this phone and will upload when the connection allows.',
+    explainWaiting: 'These changes are saved on this phone and will be sent at the next sync.',
     explainFailed: 'Some changes could not upload. They are safe on this phone; try syncing again.',
     syncNow: 'Sync now',
     entity: {

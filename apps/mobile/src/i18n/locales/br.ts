@@ -1310,7 +1310,7 @@ export default {
     chipWaiting: 'Aguardando sincronização: {{count}}',
     chipFailed: 'Não sincronizado, tente de novo: {{count}}',
     title: 'Status da sincronização',
-    explainWaiting: 'Essas alterações estão salvas neste celular e serão enviadas quando a conexão permitir.',
+    explainWaiting: 'Essas alterações estão salvas neste celular e serão enviadas na próxima sincronização.',
     explainFailed: 'Algumas alterações não foram enviadas. Elas estão seguras neste celular; tente sincronizar de novo.',
     syncNow: 'Sincronizar agora',
     entity: {

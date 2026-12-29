@@ -575,6 +575,19 @@ export async function softDeleteExpenseByServerId(serverId: string, updatedAt: D
 }
 
 /**
+ * Every live expense not sent yet, of any account and planned ones too, that the list in memory does
+ * not hold. `before` leaves out a row whose first push may still be in flight.
+ */
+export async function loadUnsentExpenses(before: number): Promise<Expense[]> {
+  const cols = await getExpenseListColumns();
+  const rows = await executeSql<ExpenseRow>(
+    `SELECT ${cols} FROM expenses WHERE is_deleted = 0 AND sync_status = 'pending' AND updated_at < ? ORDER BY updated_at`,
+    [before],
+  );
+  return rows.map(rowToExpense);
+}
+
+/**
  * Ids of this account's deletes the server has not acknowledged yet (ABA-749),
  * newest first. `limit` bounds one resend pass: before ABA-749 no delete was ever
  * marked synced, so an existing install starts with its whole delete history here.

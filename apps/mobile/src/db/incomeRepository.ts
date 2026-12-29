@@ -278,6 +278,15 @@ export async function softDeleteIncomeInDb(
   );
 }
 
+/** Every live income not sent yet, of any account. `before` leaves out a row whose first push may still be in flight. */
+export async function loadUnsentIncomes(before: number): Promise<Income[]> {
+  const rows = await executeSql<IncomeRow>(
+    "SELECT * FROM incomes WHERE is_deleted = 0 AND sync_status = 'pending' AND updated_at < ? ORDER BY updated_at",
+    [before],
+  );
+  return rows.map(rowToIncome);
+}
+
 /**
  * Ids of this account's income deletes the server has not acknowledged yet
  * (ABA-754), newest first. `limit` bounds one resend pass: before ABA-754 no

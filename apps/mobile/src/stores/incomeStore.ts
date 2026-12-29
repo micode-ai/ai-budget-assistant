@@ -13,10 +13,11 @@ import {
   softDeleteIncomeInDb,
   setIncomeChildBenefit,
   loadPendingIncomeDeleteIds,
+  loadUnsentIncomes,
   markIncomeDeleteSynced,
 } from '@/db/incomeRepository';
 import { syncPendingIncomeDeletes } from './incomeSync';
-import { isRetriableSyncError } from './syncRetry';
+import { isRetriableSyncError, unsentOutsideStore } from './syncRetry';
 import { insertIncomeTag, getTagsForIncome } from '@/db/tagRepository';
 import { getCategoryById as getCategoryFromDb, upsertCategory } from '@/db/categoryRepository';
 import { categoryPushRef } from '@/features/categories/categoryPushRef';
@@ -588,9 +589,11 @@ export const useIncomeStore = create<IncomeState>()(
       })),
 
     syncPendingIncomes: async () => {
-      const pending = get().incomes.filter(
-        (i) => i.syncStatus === 'pending' && !i.isDeleted,
-      );
+      const inStore = get().incomes;
+      const pending = [
+        ...inStore.filter((i) => i.syncStatus === 'pending' && !i.isDeleted),
+        ...(await unsentOutsideStore(inStore, loadUnsentIncomes)),
+      ];
 
       for (const income of pending) {
         try {

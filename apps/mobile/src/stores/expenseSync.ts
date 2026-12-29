@@ -18,6 +18,7 @@ import {
   setExpenseServerId,
   getReceiptImageFromDb,
   loadPendingExpenseDeleteIds,
+  loadUnsentExpenses,
   markExpenseDeleteSynced,
 } from '@/db/expenseRepository';
 import {
@@ -46,7 +47,7 @@ import { drainEntityQueue } from './entityQueue';
 import { encryptionSource, withSealedValues } from '@/services/encryptedWrite';
 import { parseServerLocation } from '@/utils/location';
 import { useAccountStore } from './accountStore';
-import { isRetriableSyncError as isRetriable } from './syncRetry';
+import { isRetriableSyncError as isRetriable, unsentOutsideStore } from './syncRetry';
 import { useCategoryStore } from './categoryStore';
 import { useProjectStore } from './projectStore';
 import { createAccountScopedInflight } from './accountScopedInflight';
@@ -250,9 +251,11 @@ export async function syncPendingExpenses(
   const currentAccountId = useAccountStore.getState().currentAccountId;
   if (currentAccountId) await drainEntityQueue(currentAccountId);
 
-  const pending = get().expenses.filter(
-    (e) => e.syncStatus === 'pending' && !e.isDeleted,
-  );
+  const inStore = get().expenses;
+  const pending = [
+    ...inStore.filter((e) => e.syncStatus === 'pending' && !e.isDeleted),
+    ...(await unsentOutsideStore(inStore, loadUnsentExpenses)),
+  ];
 
   for (const expense of pending) {
     try {

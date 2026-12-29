@@ -28,6 +28,7 @@ jest.mock('../../db/expenseRepository', () => ({
   updateExpenseInDb: jest.fn().mockResolvedValue(undefined),
   setExpenseServerId: jest.fn().mockResolvedValue(undefined),
   getReceiptImageFromDb: jest.fn().mockResolvedValue(null),
+  loadUnsentExpenses: jest.fn().mockResolvedValue([]),
   loadPendingExpenseDeleteIds: jest.fn().mockResolvedValue([]),
   markExpenseDeleteSynced: jest.fn().mockResolvedValue(undefined),
 }));
@@ -182,6 +183,35 @@ describe('syncPendingExpenses — only an acknowledged push is synced', () => {
 
     expect(s.current().syncStatus).toBe('synced');
     expect(repo.updateExpenseInDb).toHaveBeenCalledWith('exp-1', {}, expect.any(Date), 'synced');
+  });
+});
+
+describe('syncPendingExpenses — rows the store does not hold', () => {
+  it('sends a planned expense and one of another account, each to its own account, and none twice', async () => {
+    repo.loadUnsentExpenses.mockResolvedValueOnce([
+      makePendingExpense(),
+      makePendingExpense({ id: 'other', localId: 'other', accountId: 'acc-2' }),
+      makePendingExpense({ id: 'planned', localId: 'planned', isPlanned: true }),
+    ] as any);
+    const s = storeWith(makePendingExpense());
+
+    await syncPendingExpenses(s.set as any, s.get as any);
+
+    expect(mockApi.createExpense.mock.calls.map(([body, opts]) => [body.localId, opts?.accountId])).toEqual([
+      ['exp-1', 'acc-1'],
+      ['other', 'acc-2'],
+      ['planned', 'acc-1'],
+    ]);
+    expect(repo.updateExpenseInDb).toHaveBeenCalledWith('other', {}, expect.any(Date), 'synced');
+  });
+
+  it('still sends the open account when the device rows cannot be read', async () => {
+    repo.loadUnsentExpenses.mockRejectedValueOnce(new Error('db'));
+    const s = storeWith(makePendingExpense());
+
+    await syncPendingExpenses(s.set as any, s.get as any);
+
+    expect(s.current().syncStatus).toBe('synced');
   });
 });
 
