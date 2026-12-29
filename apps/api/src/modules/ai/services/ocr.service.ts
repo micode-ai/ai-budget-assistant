@@ -66,6 +66,9 @@ export interface ReceiptItemCategory {
   categoryName: string;
 }
 
+/** A household document that is not a shop receipt; the Telegram bot reads it further. */
+export type ReceiptDocumentKind = 'utility_bill' | 'payment_plan';
+
 export interface ParsedReceipt {
   merchantName: string | null;
   merchantAddress: string | null;
@@ -92,6 +95,7 @@ export interface ParsedReceipt {
   confidence: number;
   /** Litres / price per litre read off a fuel-station line and validated against its value; null otherwise. */
   fuel?: ReceiptFuel | null;
+  documentKind?: ReceiptDocumentKind | null;
 }
 
 /**
@@ -129,6 +133,7 @@ export interface ReceiptExpense {
   receiptItems: ReceiptItem[];
   /** Fuel-station receipts only (see `extractReceiptFuel`). Null when absent or not trustworthy. */
   fuel?: ReceiptFuel | null;
+  documentKind?: ReceiptDocumentKind | null;
   location: { lat: number; lng: number; name: string } | null;
   /** Lines that cost more than usual for this user in this store. Always present; empty when nothing to report. */
   priceFindings: ReceiptCheckFinding[];

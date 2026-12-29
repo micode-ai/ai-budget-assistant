@@ -3737,6 +3737,7 @@ export default {
     someFixed: "Sin cargos fijos. * marca los meses en que no se conocen y el precio los incluye.",
     bill: {
       read: "Rellenar desde la factura",
+      savedReceipt: "Recibo guardado",
       pickFile: "Elegir PDF o foto",
       hint: "La IA lee un PDF o una foto de la factura. Usa 1 solicitud de IA.",
       limit: "Has agotado el límite de solicitudes de IA de este mes.",

@@ -75,6 +75,8 @@ Les messages vocaux prennent en charge les memes commandes et questions que les 
 
 Vous pouvez aussi envoyer des images de reçus comme documents (PDF ou images). Les reçus PDF sont sauvegardés et consultables dans l'app.
 
+**Factures d'énergie et échéanciers.** Envoyez la facture en PDF ou en photo, sans rien écrire. Pour l'électricité, le gaz, l'eau ou le chauffage, le bot lit aussi la consommation et la période, les affiche sur la carte et les enregistre avec la dépense. Si vous envoyez le tableau des paiements à venir d'un fournisseur, le bot liste les dates et les montants et propose **Créer l'échéancier** au lieu d'une dépense. Les dates passées sont considérées comme déjà payées. La lecture d'un tel document coûte une requête IA de plus. Cela ne fonctionne pas dans les comptes chiffrés.
+
 ## Changer de compte
 
 Si vous avez plusieurs comptes :

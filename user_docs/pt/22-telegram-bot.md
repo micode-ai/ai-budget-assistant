@@ -75,6 +75,8 @@ As mensagens de voz aceitam os mesmos comandos e perguntas que as mensagens de t
 
 Também pode enviar imagens de talões como documentos (PDF ou imagens). Os talões em PDF ficam guardados e podem ser vistos na aplicação — toque na pré-visualização do PDF para o abrir.
 
+**Faturas de serviços e planos de pagamentos.** Envie a fatura em PDF ou foto; não é preciso escrever nada. Para eletricidade, gás, água ou aquecimento, o bot lê também o consumo e o período, mostra-os no cartão e guarda-os com a despesa. Se enviar a tabela de pagamentos futuros de um fornecedor, o bot lista as datas e os valores e propõe **Criar plano de pagamento** em vez de uma despesa. As datas passadas são consideradas já pagas. Ler um documento destes custa mais um pedido de IA. Não funciona em contas com encriptação.
+
 ## Mudar de conta
 
 Se tiver várias contas:

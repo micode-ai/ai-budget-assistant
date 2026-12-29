@@ -3737,6 +3737,7 @@ export default {
     someFixed: "Hors frais fixes. * signale les mois où ils sont inconnus et compris dans le prix.",
     bill: {
       read: "Remplir depuis la facture",
+      savedReceipt: "Reçu enregistré",
       pickFile: "Choisir un PDF ou une photo",
       hint: "L'IA lit un PDF ou une photo de la facture. Utilise 1 requête IA.",
       limit: "La limite de requêtes IA de ce mois est atteinte.",

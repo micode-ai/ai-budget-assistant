@@ -47,10 +47,12 @@ export class UtilityDocumentService {
     });
     // From tier 1 the seller and the description are ciphertext on the server; a bill would undo that.
     if ((account?.encryptionTier ?? 0) >= 1) throw new ConflictException('documents_encrypted');
-    const file = dto.documentId
-      ? await this.attached(accountId, dto.expenseId, dto.documentId)
-      : decodeExpenseDocument(dto);
-    const content = await this.content(file.mimeType, file.data);
+    const files = dto.documentId
+      ? [await this.attached(accountId, dto.expenseId, dto.documentId)]
+      : dto.receipt
+        ? await this.receipt(accountId, dto.expenseId)
+        : [decodeExpenseDocument(dto)];
+    const content = (await Promise.all(files.map((f) => this.content(f.mimeType, f.data)))).flat();
     let answer: string;
     try {
       const response = await this.openai.chat.completions.create(
@@ -93,6 +95,27 @@ export class UtilityDocumentService {
     if (!row) throw new NotFoundException('Document not found');
     assertNotOthersPrivate(row.expense);
     return { mimeType: row.mimeType, data: Buffer.from(row.data) };
+  }
+
+  /** The scanned receipt, every photo of it in order. */
+  private async receipt(accountId: string, expenseId: string | undefined) {
+    if (!expenseId) throw new BadRequestException('expenseId is required');
+    const row = await this.prisma.expense.findFirst({
+      where: { accountId, isDeleted: false, OR: [{ id: expenseId }, { clientId: expenseId }] },
+      select: {
+        isPrivate: true,
+        userId: true,
+        receiptImage: true,
+        receiptMimeType: true,
+        receiptParts: { orderBy: { index: 'asc' }, select: { image: true, mimeType: true } },
+      },
+    });
+    if (!row?.receiptImage) throw new NotFoundException('Receipt not found');
+    assertNotOthersPrivate(row);
+    return [{ image: row.receiptImage, mimeType: row.receiptMimeType || 'image/jpeg' }, ...row.receiptParts].map((p) => ({
+      mimeType: p.mimeType,
+      data: Buffer.from(p.image),
+    }));
   }
 
   /** A text PDF goes as text (cheap, exact digits); a scan or a photo goes as pictures. */

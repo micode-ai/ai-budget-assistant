@@ -3737,6 +3737,7 @@ export default {
     someFixed: "Ohne Fixkosten. * markiert Monate, in denen sie unbekannt und im Preis enthalten sind.",
     bill: {
       read: "Aus der Rechnung ausfüllen",
+      savedReceipt: "Gespeicherter Beleg",
       pickFile: "PDF oder Foto wählen",
       hint: "Die KI liest ein PDF oder Foto der Rechnung. Verbraucht 1 KI-Anfrage.",
       limit: "Das KI-Limit für diesen Monat ist aufgebraucht.",

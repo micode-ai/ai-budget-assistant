@@ -3733,6 +3733,7 @@ export default {
     someFixed: "Sem as taxas fixas. * marca os meses em que elas são desconhecidas e estão incluídas no preço.",
     bill: {
       read: "Preencher com a conta",
+      savedReceipt: "Recibo salvo",
       pickFile: "Escolher PDF ou foto",
       hint: "A IA lê um PDF ou uma foto da conta. Usa 1 solicitação de IA.",
       limit: "O limite de solicitações de IA deste mês acabou.",

@@ -13,10 +13,11 @@ jest.mock('openai', () => ({
 const PDF = { name: 'bill.pdf', mimeType: 'application/pdf', dataBase64: Buffer.from('%PDF').toString('base64') };
 
 describe('UtilityDocumentService', () => {
-  const make = (over: { tier?: number; doc?: unknown; text?: string } = {}) => {
+  const make = (over: { tier?: number; doc?: unknown; receipt?: unknown; text?: string } = {}) => {
     const prisma = {
       account: { findUnique: jest.fn().mockResolvedValue({ encryptionTier: over.tier ?? 0 }) },
       expenseDocument: { findFirst: jest.fn().mockResolvedValue(over.doc ?? null) },
+      expense: { findFirst: jest.fn().mockResolvedValue(over.receipt ?? null) },
     };
     const pdf = {
       extractText: jest.fn().mockResolvedValue({ text: over.text ?? '', hasMeaningfulText: !!over.text }),
@@ -53,6 +54,22 @@ describe('UtilityDocumentService', () => {
     await expect(make({ doc }).svc.read('a1', { expenseId: 'e1', documentId: 'd1' })).rejects.toBeInstanceOf(ForbiddenException);
     await expect(make({ tier: 2 }).svc.read('a1', PDF)).rejects.toBeInstanceOf(ConflictException);
     expect(create).not.toHaveBeenCalled();
+  });
+
+  it('reads every photo of the saved receipt, inside the account and not another member’s private one', async () => {
+    jest.spyOn(privacy, 'currentActorId').mockReturnValue('me');
+    const receipt = {
+      isPrivate: false, userId: 'other', receiptImage: Buffer.from('1'), receiptMimeType: 'image/jpeg',
+      receiptParts: [{ image: Buffer.from('2'), mimeType: 'image/png' }],
+    };
+    const { prisma, svc } = make({ receipt });
+    await svc.read('a1', { expenseId: 'e1', receipt: true });
+    expect(prisma.expense.findFirst.mock.calls[0][0].where).toMatchObject({ accountId: 'a1', isDeleted: false });
+    expect(sent().map((c: { type: string }) => c.type)).toEqual(['image_url', 'image_url']);
+    await expect(make().svc.read('a1', { expenseId: 'e1', receipt: true })).rejects.toBeInstanceOf(NotFoundException);
+    await expect(
+      make({ receipt: { ...receipt, isPrivate: true } }).svc.read('a1', { expenseId: 'e1', receipt: true }),
+    ).rejects.toBeInstanceOf(ForbiddenException);
   });
 
   it('hides a model failure behind a stable code', async () => {

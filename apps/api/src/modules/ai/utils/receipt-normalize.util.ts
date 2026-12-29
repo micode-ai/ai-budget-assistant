@@ -173,6 +173,7 @@ export function validateAndNormalizeReceipt(
     parsed.discount = reconciled.discount;
   }
 
+  if (parsed.documentKind !== 'utility_bill' && parsed.documentKind !== 'payment_plan') parsed.documentKind = null;
   parsed.fuel = extractReceiptFuel((parsed as { fuel?: unknown }).fuel, parsed.items ?? []);
 
   return parsed;

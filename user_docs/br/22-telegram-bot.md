@@ -75,6 +75,8 @@ As mensagens de voz aceitam os mesmos comandos e perguntas das mensagens de text
 
 Você também pode enviar imagens de recibos como documentos (PDF ou imagens). Os recibos em PDF ficam salvos e podem ser vistos no app — toque na pré-visualização do PDF para abri-lo.
 
+**Contas de consumo e cronogramas de pagamento.** Envie a conta em PDF ou foto; não precisa escrever nada. Para eletricidade, gás, água ou aquecimento, o bot lê também o consumo e o período, mostra no cartão e salva com a despesa. Se você enviar a tabela de pagamentos futuros de um fornecedor, o bot lista as datas e os valores e oferece **Criar plano de pagamento** em vez de uma despesa. As datas passadas são consideradas já pagas. Ler um documento assim custa mais uma solicitação de IA. Não funciona em contas com criptografia.
+
 ## Trocar de conta
 
 Se você tem várias contas:

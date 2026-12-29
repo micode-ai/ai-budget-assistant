@@ -11,6 +11,6 @@ import { ReceiptPdfService } from '../ai/services/receipt-pdf.service';
   imports: [CurrencyExchangeModule, SubscriptionsModule],
   controllers: [UtilitiesController],
   providers: [UtilitiesService, UtilityDocumentService, ReceiptPdfService],
-  exports: [UtilitiesService],
+  exports: [UtilitiesService, UtilityDocumentService],
 })
 export class UtilitiesModule {}

@@ -37,6 +37,11 @@ set is a household service (Utilities, own wording and reminders). Everything el
 **A plan from a table.** `payments[]` in the create body replaces the even split. A row with `paid: true` was
 paid before the plan was entered: it is stored paid with no expense, or old months would be booked today.
 
+**From the Telegram bot** ([utility-bill-readings](utility-bill-readings.md)). `BotReceiptUtilityService` keeps the read
+table under `telegram:plan_offer:{id}` for 30 minutes. On the button it re-checks the member's role, takes a
+`setIfAbsent` lock so a double tap makes one plan, and creates it in the bills category. It warns when that category
+also has a repeating expense, which would count the same bill twice.
+
 **Linking on pay.** `expenseId` in the pay body marks the payment paid with an expense the user already has
 (`payoffLinked` without a `payoffId`). The app looks for one around today and around the due date.
 

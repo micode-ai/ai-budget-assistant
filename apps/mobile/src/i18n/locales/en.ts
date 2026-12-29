@@ -3744,6 +3744,7 @@ export default {
     someFixed: "Fixed charges are not included. * marks months where they are unknown, so the price includes them.",
     bill: {
       read: "Fill in from the bill",
+      savedReceipt: "Saved receipt",
       pickFile: "Choose a PDF or photo",
       hint: "AI reads a PDF or photo of the bill. Uses 1 AI request.",
       limit: "The AI request limit for this month is used up.",

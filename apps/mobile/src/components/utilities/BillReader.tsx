@@ -9,11 +9,12 @@ import { FormChip } from '@/components/shared/FormChip';
 import { encodeDocument } from '@/features/receipt/encodeDocument';
 import { documentErrorKey } from '@/features/receipt/expenseDocuments';
 import { formatDay } from '@/features/utilities/billDates';
+import { useExpenseStore } from '@/stores/expenseStore';
 import { errorStatus } from '@/hooks/useExpenseLink';
 import { useTheme, useStyles, type Theme } from '@/theme';
 
 interface Props {
-  /** The expense whose attached documents can be read; null while it is being created. */
+  /** The expense whose attached documents and scanned receipt can be read; null while it is being created. */
   expenseId: string | null;
   currencyCode: string;
   /** A bill (the default) or a supplier's table of future payments. */
@@ -30,6 +31,7 @@ export function BillReader({ expenseId, currencyCode, want = 'bill', onRead }: P
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const [attached, setAttached] = useState<ExpenseDocumentMeta[] | null>(null);
+  const [hasReceipt, setHasReceipt] = useState(false);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ text: string; isError: boolean } | null>(null);
 
@@ -89,8 +91,12 @@ export function BillReader({ expenseId, currencyCode, want = 'bill', onRead }: P
     if (!expenseId) return pickFile();
     setBusy(true);
     // A list that cannot be loaded still leaves the file picker.
-    const docs = await api.listExpenseDocuments(expenseId).catch(() => []);
+    const [docs, receipt] = await Promise.all([
+      api.listExpenseDocuments(expenseId).catch(() => []),
+      useExpenseStore.getState().loadReceiptImage(expenseId),
+    ]);
     setBusy(false);
+    setHasReceipt(!!receipt);
     setAttached(docs);
     // A browser opens a file dialog only from a tap, so without documents the chips ask for one.
   };
@@ -102,6 +108,14 @@ export function BillReader({ expenseId, currencyCode, want = 'bill', onRead }: P
           <FormChip icon="scan-outline" label={t(want === 'bill' ? 'utilities.bill.read' : 'servicePlans.read')} disabled={busy} onPress={() => void start()} />
         ) : (
           <>
+            {hasReceipt && (
+              <FormChip
+                icon="receipt-outline"
+                label={t('utilities.bill.savedReceipt')}
+                disabled={busy}
+                onPress={() => void run(async () => ({ expenseId: expenseId as string, receipt: true }))}
+              />
+            )}
             {attached.map((d) => (
               <FormChip
                 key={d.id}

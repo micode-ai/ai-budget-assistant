@@ -163,6 +163,7 @@ export class ReceiptFinalizerService {
       confidence: parsed.confidence || 0.7,
       receiptItems: parsed.items || [],
       fuel: parsed.fuel ?? null,
+      documentKind: parsed.documentKind ?? null,
       location,
       priceFindings: [],
       categorySplits: [],

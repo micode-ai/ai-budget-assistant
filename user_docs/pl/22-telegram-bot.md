@@ -75,6 +75,8 @@ Wiadomosci glosowe obsluguja te same polecenia i pytania co wiadomosci tekstowe.
 
 Możesz też wysyłać zdjęcia paragonów jako dokumenty (PDF lub obrazy). Paragony PDF są zapisywane i dostępne do przeglądania w aplikacji.
 
+**Rachunki za media i harmonogramy wpłat.** Wyślij rachunek jako PDF lub zdjęcie, nic nie trzeba pisać. Dla prądu, gazu, wody i ogrzewania bot odczyta też zużycie i okres, pokaże je na karcie i zapisze razem z wydatkiem. Jeśli wyślesz tabelę przyszłych wpłat od dostawcy, bot wypisze terminy i kwoty i zaproponuje **Utwórz plan płatności** zamiast wydatku. Minione terminy są traktowane jako już opłacone. Odczyt takiego dokumentu kosztuje jedno dodatkowe zapytanie AI. Nie działa na kontach z szyfrowaniem.
+
 ## Przelaczanie kont
 
 Jesli masz wiele kont:

@@ -180,6 +180,11 @@ Fuel ("fuel"):
 - Copy litres from the quantity printed on the fuel line (Ilość), price per litre from its Cena column, and fuelType from the product name (PB95, PB98, E10, benzyna = petrol; ON, diesel, Verva = diesel; LPG = lpg; anything else = other).
 - READ these, never compute them. If the fuel line does not print both litres and price per litre, return null.
 
+Document kind ("documentKind"):
+- "utility_bill" for an invoice or settlement for electricity, gas, water or heating of a home, with the consumption billed.
+- "payment_plan" for a schedule of several FUTURE advance or fixed payments with their due dates (e.g. "Plan zaliczkowy", "harmonogram wpłat", "Abschlagsplan"). For it "total" is the sum of the schedule.
+- null for everything else: shop, restaurant and fuel receipts, and any other invoice.
+
 Date extraction:
 - Output STRICTLY in YYYY-MM-DD form. If the receipt shows DD.MM.YYYY, convert it. Do not include time in this field.
 - If the date is partially unreadable or the year is missing, return null. Do NOT guess year from "today's date".
@@ -208,7 +213,7 @@ export const RECEIPT_RESPONSE_FORMAT = {
       required: [
         'merchantName', 'merchantAddress', 'merchantStreet', 'merchantCity', 'merchantPostalCode',
         'merchantCountry', 'date', 'time', 'items', 'subtotal', 'discount', 'deposit', 'tax', 'total',
-        'currency', 'paymentMethod', 'paymentCard', 'suggestedCategory', 'confidence', 'fuel',
+        'currency', 'paymentMethod', 'paymentCard', 'suggestedCategory', 'confidence', 'fuel', 'documentKind',
       ],
       properties: {
         merchantName: NULLABLE_STRING,
@@ -260,6 +265,7 @@ export const RECEIPT_RESPONSE_FORMAT = {
             },
           ],
         },
+        documentKind: { type: ['string', 'null'], enum: ['utility_bill', 'payment_plan', null] },
       },
     },
   },

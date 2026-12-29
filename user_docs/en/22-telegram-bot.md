@@ -75,6 +75,8 @@ Voice messages support all the same commands and questions as text messages.
 
 You can also send receipt images as documents (PDF or images). PDF receipts are saved and viewable in the app — tap the PDF preview to open it.
 
+**Utility bills and payment schedules.** Send the bill as a PDF or photo; no text is needed. For electricity, gas, water or heating the bot also reads the consumption and the billing period, shows them on the card and saves them with the expense. If you send a supplier's table of future payments, the bot lists the dates and amounts and offers **Create payment plan** instead of an expense. Dates that have passed are taken as already paid. Reading such a document costs one more AI request. It does not work in accounts with encryption.
+
 ## Switching Accounts
 
 If you have multiple accounts:

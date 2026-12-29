@@ -722,3 +722,4 @@ Newest last within each section.
 - 2026-12-29 ABA-1080: five more Polish definitions inside articles instead of a glossary; `term:` takes several terms — `features/marketing-site.md`.
 - 2026-12-29 ABA-1083: utility bills are read from a document with every charge; the unit price leaves out fixed charges; chat tool `get_utility_bills` — `features/utility-bill-readings.md`.
 - 2026-12-29 ABA-1085: advance-payment plans are instalment plans with `service` set; unpaid plan payments now count in budgets, Safe-to-Spend and the forecast — `features/installment-plans.md`.
+- 2026-12-29 ABA-1086: the Telegram bot recognises a utility bill or a payment schedule from the receipt scan itself and reads only those a second time — `features/utility-bill-readings.md`.

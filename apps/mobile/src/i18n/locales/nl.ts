@@ -3737,6 +3737,7 @@ export default {
     someFixed: "Zonder vaste kosten. * markeert maanden waarin ze onbekend zijn en in de prijs zitten.",
     bill: {
       read: "Invullen vanaf de rekening",
+      savedReceipt: "Opgeslagen bon",
       pickFile: "Kies een pdf of foto",
       hint: "AI leest een pdf of foto van de rekening. Gebruikt 1 AI-verzoek.",
       limit: "De AI-limiet voor deze maand is bereikt.",

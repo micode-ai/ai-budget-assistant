@@ -35,9 +35,11 @@ import {
   buildFuelSavedText,
   fuelOfferParams,
 } from '../../../common/bot-receipt-fuel';
+import { BotReceiptUtilityService, utilityReadingInput, type PlanOffer } from '../../../common/bot-receipt-utility';
+import type { UpsertUtilityReadingDto } from '../../utilities/dto';
 import { AccountMoveHandler } from './account-move.handler';
 import type { ReceiptFuel } from '../../ai/utils/receipt-fuel';
-import type { ReceiptImagePart } from '@budget/shared-types';
+import type { ReceiptImagePart, UtilityDocumentReading } from '@budget/shared-types';
 import {
   MAX_BOT_PART_BYTES,
   OCR_COST_PER_PART,
@@ -70,6 +72,8 @@ const pendingReceiptKey = (receiptId: string) => `telegram:receipt:${receiptId}`
 // A scan held back by the same-file duplicate warning (ABA-603), kept so
 // "Scan anyway" needs no re-upload.
 const PENDING_SCAN_TTL_SEC = 1800;
+/** Rows shown in the schedule message; Telegram cuts a message at 4096 characters. */
+const MAX_PLAN_LINES = 24;
 const pendingScanKey = (scanId: string) => `telegram:dupscan:${scanId}`;
 
 interface PendingScanData {
@@ -163,6 +167,8 @@ interface PendingReceiptData {
   mergeCandidate?: { id: string; what: string };
   /** Litres / price per litre of a fuel receipt (ABA-826); offers "Add to fuel log" after save. */
   fuel?: ReceiptFuel | null;
+  /** Consumption read from a utility bill, saved with the expense. */
+  utility?: UpsertUtilityReadingDto | null;
   language?: string;
 }
 
@@ -182,6 +188,7 @@ export class PhotoHandler {
     @Optional() private readonly receiptDuplicates?: ReceiptDuplicateService,
     @Optional() private readonly fuelLog?: BotReceiptFuelService,
     @Optional() private readonly accountMove?: AccountMoveHandler,
+    @Optional() private readonly utility?: BotReceiptUtilityService,
   ) {}
 
   async handlePhoto(ctx: BotContext): Promise<void> {
@@ -361,6 +368,12 @@ export class PhotoHandler {
         ? await this.ocrService.parseReceiptPdf(scan.base64, scan.userId, scan.accountId, scan.caption)
         : await this.ocrService.parseReceipt(scan.base64, scan.userId, scan.accountId, scan.caption);
 
+    // A utility bill or a payment schedule is read a second time, for what a receipt does not have.
+    const doc = receipt.documentKind && this.utility ? await this.utility.read(scan) : null;
+    if (doc && (await this.offerPlan(ctx, scan, receipt, doc))) return;
+    const utility = doc ? utilityReadingInput(doc, receipt) : null;
+    const documentLine = this.documentLine(receipt, utility, lang);
+
     const receiptId = randomUUID().slice(0, 8);
     const data: PendingReceiptData = {
       userId: scan.userId,
@@ -368,6 +381,7 @@ export class PhotoHandler {
       accountName: scan.accountName,
       multiAccount: scan.multiAccount,
       ...receiptFields(receipt),
+      utility,
       receiptMimeType: scan.mimeType,
       parts: [{ imageBase64: scan.base64, mimeType: scan.mimeType }],
       caption: scan.caption,
@@ -375,7 +389,7 @@ export class PhotoHandler {
     };
     await this.cache.set<PendingReceiptData>(pendingReceiptKey(receiptId), data, PENDING_RECEIPT_TTL_SEC);
 
-    const sent = await ctx.reply(this.buildCardSummary(receipt, lang) + this.accountLine(data), this.cardMarkup(receiptId, lang));
+    const sent = await ctx.reply(this.buildCardSummary(receipt, lang) + documentLine + this.accountLine(data), this.cardMarkup(receiptId, lang));
 
     // Where the card is, so a continuation can replace it, and the pointer that
     // makes this user's next photo in this chat ask "continuation?". Only an
@@ -389,6 +403,86 @@ export class PhotoHandler {
     if (canBePart(scan.base64, scan.mimeType)) {
       await this.cache.set(this.pointerKey(ctx), receiptId, PENDING_RECEIPT_TTL_SEC);
     }
+  }
+
+  /** The card's line about a utility bill or a schedule; empty for an ordinary receipt. */
+  private documentLine(receipt: ReceiptExpense, utility: UpsertUtilityReadingDto | null, lang: string | undefined): string {
+    if (utility) return `\n${t('utilityFound', lang, this.utilityParams(utility, lang))}\n`;
+    if (!receipt.documentKind || !this.utility) return '';
+    return `\n${t(receipt.documentKind === 'payment_plan' ? 'planNotRead' : 'utilityNotRead', lang)}\n`;
+  }
+
+  private utilityParams(utility: UpsertUtilityReadingDto, lang: string | undefined): Record<string, string> {
+    const units: Record<string, string> = { kwh: 'kWh', m3: 'm³', gj: 'GJ' };
+    const period = utility.periodStart && utility.periodEnd ? ` (${utility.periodStart} – ${utility.periodEnd})` : '';
+    return { kind: t(`utilityKind_${utility.kind}`, lang), consumption: `${utility.consumption} ${units[utility.unit]}`, period };
+  }
+
+  /** A supplier's table of payments: offers a payment plan instead of the receipt card. False when it is not one. */
+  private async offerPlan(ctx: BotContext, scan: PendingScanData, receipt: ReceiptExpense, doc: UtilityDocumentReading): Promise<boolean> {
+    const created = await this.utility!.createPlanOffer({ userId: scan.userId, accountId: scan.accountId }, doc, {
+      name: receipt.merchant || t('planDefaultName', scan.language),
+      currencyCode: receipt.currencyCode,
+    });
+    if (!created) return false;
+    const lang = scan.language;
+    await ctx.reply(this.planSummary(created.offer, lang) + this.accountLine(scan), {
+      parse_mode: 'HTML',
+      ...Markup.inlineKeyboard([
+        [Markup.button.callback(t('planCreate', lang), `plan_add:${created.offerId}`)],
+        [Markup.button.callback(t('cancel', lang), `plan_skip:${created.offerId}`)],
+      ]),
+    });
+    return true;
+  }
+
+  private planSummary(offer: PlanOffer, lang: string | undefined): string {
+    const money = (v: number) => formatCurrency(v, offer.currencyCode);
+    const total = offer.payments.reduce((sum, p) => sum + Math.round(p.amount * 100), 0) / 100;
+    const paid = offer.payments.filter((p) => p.paid).length;
+    const shown = offer.payments.slice(0, MAX_PLAN_LINES);
+    const rest = offer.payments.length - shown.length;
+    return [
+      t('planFound', lang, { name: escapeHtml(offer.name) }),
+      '',
+      ...shown.map((p) => `${p.paid ? '✅' : '▫️'} ${p.dueDate} — ${money(p.amount)}`),
+      ...(rest > 0 ? [`… +${rest}`] : []),
+      '',
+      t('planTotal', lang, { count: String(offer.payments.length), total: money(total) }),
+      ...(paid > 0 ? [t('planPastPaid', lang)] : []),
+      '',
+    ].join('\n');
+  }
+
+  async handlePlanAddCallback(ctx: BotContext, offerId: string): Promise<void> {
+    await safeAnswerCb(ctx);
+    if (!this.utility || !ctx.userState) return;
+    const lang = ctx.userState.language;
+    const result = await this.utility.createPlan(offerId, ctx.userState.userId);
+    switch (result.status) {
+      case 'not_owner':
+        return;
+      case 'expired':
+        await ctx.reply(t('scanRequestExpired', lang));
+        return;
+      case 'viewer':
+        await ctx.reply(t('viewerRestricted', lang));
+        return;
+      case 'failed':
+        await ctx.reply(t('planFailed', lang));
+        return;
+      case 'created': {
+        const text = [t('planCreated', lang, { name: escapeHtml(result.offer.name) }), ...(result.repeats ? [t('planRepeats', lang)] : [])].join('\n\n');
+        await ctx.editMessageText(text, { parse_mode: 'HTML' }).catch(() => ctx.reply(text, { parse_mode: 'HTML' }));
+      }
+    }
+  }
+
+  async handlePlanSkipCallback(ctx: BotContext, offerId: string): Promise<void> {
+    await safeAnswerCb(ctx);
+    if (!this.utility || !ctx.userState) return;
+    if (!(await this.utility.dropPlanOffer(offerId, ctx.userState.userId))) return;
+    await ctx.editMessageText(t('receiptCancelled', ctx.userState.language)).catch(() => undefined);
   }
 
   /** Which account the receipt goes to, under the card and the saved message (ABA-812). */
@@ -689,9 +783,14 @@ export class PhotoHandler {
       // expense was already created successfully by this point.
       const checkedLabels = await reconcileReceiptShoppingList(this.shoppingListService, this.logger, data.accountId, data.items);
       const shoppingLine = buildShoppingListReconciliationLine(checkedLabels, data.language);
+      const utilitySaved =
+        expense && data.utility && this.utility ? await this.utility.saveReading(data.accountId, expense.id, data.utility) : null;
       const confirmationText =
         `✅ Expense created: <b>${formatCurrency(data.amount, data.currencyCode)}</b> — ${escapeHtml(data.description)}` +
         (shoppingLine ? `\n${escapeHtml(shoppingLine)}` : '') +
+        (utilitySaved === null
+          ? ''
+          : `\n${t(utilitySaved ? 'utilitySaved' : 'utilityNotSaved', data.language, this.utilityParams(data.utility!, data.language))}`) +
         (mode === 'merge' && data.mergeCandidate
           ? `\n${escapeHtml(t('receiptMergedNote', data.language, { what: data.mergeCandidate.what }))}`
           : '') +

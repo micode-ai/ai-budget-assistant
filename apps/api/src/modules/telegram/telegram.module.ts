@@ -28,6 +28,9 @@ import { ShoppingListModule } from '../shopping-list/shopping-list.module';
 import { GroupsModule } from '../groups/groups.module';
 import { VehiclesModule } from '../vehicles/vehicles.module';
 import { BotReceiptFuelService } from '../../common/bot-receipt-fuel';
+import { BotReceiptUtilityService } from '../../common/bot-receipt-utility';
+import { InstallmentsModule } from '../installments/installments.module';
+import { UtilitiesModule } from '../utilities/utilities.module';
 import { BotAccountMoveService } from '../../common/bot-account-move';
 import { AccountMoveHandler } from './handlers/account-move.handler';
 
@@ -43,6 +46,8 @@ import { AccountMoveHandler } from './handlers/account-move.handler';
     ShoppingListModule,
     GroupsModule, // GroupBotService: the /group command (ABA-658)
     VehiclesModule, // "Add to fuel log" after a fuel receipt (ABA-830)
+    UtilitiesModule, // a bill's consumption, read and saved with the expense
+    InstallmentsModule, // a supplier's schedule becomes a payment plan
     ChartsModule, // /stats chart picker + the ChartSender registry
   ],
   controllers: [TelegramBotController],
@@ -65,6 +70,7 @@ import { AccountMoveHandler } from './handlers/account-move.handler';
     TelegramDigestSender,
     TelegramChartSender,
     BotReceiptFuelService,
+    BotReceiptUtilityService,
     BotAccountMoveService,
     AccountMoveHandler,
   ],

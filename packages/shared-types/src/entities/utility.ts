@@ -93,6 +93,7 @@ export interface UtilityDocumentReading {
 
 export type ReadUtilityDocumentRequest =
   | { expenseId: string; documentId: string }
+  | { expenseId: string; receipt: true }
   | { name: string; mimeType: string; dataBase64: string };
 
 export interface UtilityMonthPoint {

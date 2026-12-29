@@ -3757,6 +3757,7 @@ export default {
     someFixed: "Bez opłat stałych. * oznacza miesiące, w których nie są znane, więc cena je zawiera.",
     bill: {
       read: "Uzupełnij z rachunku",
+      savedReceipt: "Zapisany paragon",
       pickFile: "Wybierz PDF lub zdjęcie",
       hint: "AI odczyta PDF lub zdjęcie rachunku. Zużywa 1 zapytanie AI.",
       limit: "Limit zapytań AI na ten miesiąc został wykorzystany.",

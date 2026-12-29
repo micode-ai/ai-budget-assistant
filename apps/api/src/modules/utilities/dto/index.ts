@@ -1,4 +1,4 @@
-import { IsIn, IsISO8601, IsNumber, IsObject, IsOptional, IsString, Matches, Max, MaxLength, Min } from 'class-validator';
+import { IsBoolean, IsIn, IsISO8601, IsNumber, IsObject, IsOptional, IsString, Matches, Max, MaxLength, Min } from 'class-validator';
 
 export const UTILITY_KINDS = ['electricity', 'gas', 'water', 'heating'] as const;
 export const UTILITY_UNITS = ['kwh', 'm3', 'gj'] as const;
@@ -57,7 +57,7 @@ export class UpsertUtilityReadingDto {
   bill?: Record<string, unknown> | null;
 }
 
-/** Either a document already attached to an expense, or a file sent only to be read (not stored). */
+/** A document or the scanned receipt already stored with an expense, or a file sent only to be read (not stored). */
 export class ReadUtilityDocumentDto {
   @IsOptional()
   @IsString()
@@ -68,6 +68,11 @@ export class ReadUtilityDocumentDto {
   @IsString()
   @MaxLength(64)
   documentId?: string;
+
+  /** With `expenseId`: read the expense's own receipt image. */
+  @IsOptional()
+  @IsBoolean()
+  receipt?: boolean;
 
   @IsOptional()
   @IsString()

@@ -3733,6 +3733,7 @@ export default {
     someFixed: "Sem encargos fixos. * assinala os meses em que são desconhecidos e estão incluídos no preço.",
     bill: {
       read: "Preencher a partir da fatura",
+      savedReceipt: "Recibo guardado",
       pickFile: "Escolher PDF ou foto",
       hint: "A IA lê um PDF ou uma foto da fatura. Usa 1 pedido de IA.",
       limit: "O limite de pedidos de IA deste mês foi atingido.",

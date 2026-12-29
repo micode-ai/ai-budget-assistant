@@ -448,6 +448,16 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
         return;
       }
 
+      // A supplier's payment schedule sent to the bot.
+      if (data.startsWith('plan_add:')) {
+        await this.photoHandler.handlePlanAddCallback(ctx, data.slice('plan_add:'.length));
+        return;
+      }
+      if (data.startsWith('plan_skip:')) {
+        await this.photoHandler.handlePlanSkipCallback(ctx, data.slice('plan_skip:'.length));
+        return;
+      }
+
       if (data.startsWith('receipt_cancel:')) {
         const receiptId = data.slice('receipt_cancel:'.length);
         await this.photoHandler.handleReceiptCancelCallback(ctx, receiptId);
