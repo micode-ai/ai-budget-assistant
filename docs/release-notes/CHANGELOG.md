@@ -8,6 +8,42 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.64.0 - 2026-12-30
+
+**Shopping list**
+
+- **A link and a photo for an item**: add the shop page or a picture; a thumbnail shows in the list and a tap
+  opens it large. Works offline and is visible on the shared list link (ABA-1100).
+
+**AI assistants (MCP) and public API**
+
+- **Create a shopping list** and pass a link and a photo address for its items (ABA-1100).
+- An assistant connected to several accounts can now see which accounts there are and choose one (ABA-1101).
+
+**Sync and encryption**
+
+- **Expenses and incomes waiting to sync are sent for every account**, planned expenses included; the message
+  no longer blames the connection (ABA-1095).
+- The recovery key restores access to an encrypted account, and nothing readable is sent while the device is
+  locked (ABA-1094).
+
+**Money**
+
+- Totals of projects, debts, investments and reports convert currencies instead of adding them together;
+  planned expenses no longer count as spent; split amounts always add up (ABA-1094).
+
+**Appearance**
+
+- **The text size setting works on phones** (ABA-1097).
+- The Alerts screen has readable tabs with unread counts (ABA-1096).
+- Long rows in Settings wrap, and the last card is no longer hidden under the navigation bar (ABA-1098).
+- On a computer the transaction filters take one row (ABA-1099).
+
+**Documentation**
+
+- The technical docs were checked section by section against the code and brought up to date
+  (ABA-1092, ABA-1093).
+
 ## 1.63.0 - 2026-12-29
 
 **Household bills**
