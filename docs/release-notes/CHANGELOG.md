@@ -8,6 +8,35 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.63.0 - 2026-12-29
+
+**Household bills**
+
+- **Read a utility bill from a document**: attach a PDF or a photo and the app finds the consumption, the
+  period and the charges. You can ask the AI chat about your bills (ABA-1083).
+- **Advance-payment plans**: enter the supplier's yearly schedule or read it from a document; reminders come
+  before each payment and the payments count in the budget (ABA-1085).
+- **Send bills to the Telegram bot**: it reads bills and payment schedules, notices a bill that is already
+  recorded, and plans an unpaid bill instead of adding it as an expense (ABA-1086, ABA-1087, ABA-1088).
+- **Bills by service**: what gas, electricity, rent, phone and the rest cost over 12 months, on the Utilities
+  screen and in Analytics. The service is recognised from the supplier or description; open a service to see
+  its bills and correct one with a tap (ABA-1089, ABA-1091).
+- **One payment, one row**: an expense you already recorded can be linked to its plan, and a bill that is both
+  a plan and a repeating expense is no longer shown twice (ABA-1089, ABA-1090).
+
+**Expense form**
+
+- **Adding and editing an expense use the same blocks**: child, pet, car and project are in one place, and
+  everything optional sits in an "Add" row (ABA-1081, ABA-1082).
+- A clearer block for repeating expenses in the expense details (ABA-1084).
+
+**Website and store**
+
+- Corrected description of the connection to AI assistants, with a page of its own, and two extended bank
+  articles (ABA-1078).
+- A rewritten German Google Play listing and German articles (ABA-1079); definitions of terms in three Polish
+  articles (ABA-1080).
+
 ## 1.62.0 - 2026-12-28
 
 **Receipts**
