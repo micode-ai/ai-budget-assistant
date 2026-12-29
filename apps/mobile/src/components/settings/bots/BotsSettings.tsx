@@ -13,7 +13,6 @@ import { useTelegramBot } from '@/hooks/useTelegramBot';
 import { useWhatsAppBot } from '@/hooks/useWhatsAppBot';
 import { useSlackBot } from '@/hooks/useSlackBot';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
-import { useSettingsPane } from '../SettingsPaneContext';
 
 /**
  * The chat-bot link settings body: connect this account to the Telegram,
@@ -55,9 +54,8 @@ import { useSettingsPane } from '../SettingsPaneContext';
  * The one judgement call: this screen's `SafeAreaView` was `edges={['bottom']}`
  * where every screen extracted before it was `edges={[]}`, so the frame's
  * `edges={[]}` would have quietly dropped the system bottom inset from a screen
- * whose last control is a button. It is composed back in from
- * `useSettingsPane().bottomInset` instead - the sanctioned route, per
- * `SettingsScreenScroll` - which keeps the last button the same distance clear
+ * whose last control is a button. `SettingsScreenScroll`
+ * adds it, which keeps the last button the same distance clear
  * of the navigation bar on a phone, and adds nothing in a pane, where the shell
  * has already accounted for it.
  */
@@ -65,7 +63,6 @@ export function BotsSettings() {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const { bottomInset } = useSettingsPane();
 
   const telegram = useTelegramBot();
   const whatsapp = useWhatsAppBot();
@@ -74,7 +71,7 @@ export function BotsSettings() {
   return (
     <SettingsScreenScroll
       style={styles.scrollView}
-      contentContainerStyle={[styles.content, { paddingBottom: theme.spacing[10] + bottomInset }]}
+      contentContainerStyle={styles.content}
     >
 
       {/* ── Telegram section ─────────────────────────────────────────── */}
@@ -510,9 +507,7 @@ const createStyles = (theme: Theme) => ({
     flex: 1,
   },
   content: {
-    // `paddingBottom` is composed at the call site from the system inset, so
-    // it is deliberately not set here - a style array's last entry wins, and
-    // two sources for one padding is how one of them silently stops mattering.
+    paddingBottom: theme.spacing[10],
     padding: theme.spacing[4],
   },
   section: {

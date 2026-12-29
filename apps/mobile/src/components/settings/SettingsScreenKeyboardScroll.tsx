@@ -36,7 +36,7 @@ interface Props {
  * nothing about them can regress here.
  */
 export function SettingsScreenKeyboardScroll({ style, contentContainerStyle, children }: Props) {
-  const { desktop } = useSettingsPane();
+  const { desktop, bottomInset } = useSettingsPane();
 
   if (desktop) {
     return <View style={contentContainerStyle}>{children}</View>;
@@ -45,6 +45,8 @@ export function SettingsScreenKeyboardScroll({ style, contentContainerStyle, chi
   return (
     <KeyboardAwareScreen style={style} contentContainerStyle={contentContainerStyle}>
       {children}
+      {/* Clears the system navigation bar; every screen left to add this itself forgot it. */}
+      <View style={{ height: bottomInset }} />
     </KeyboardAwareScreen>
   );
 }

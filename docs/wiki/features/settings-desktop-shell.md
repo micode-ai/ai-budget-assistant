@@ -52,6 +52,8 @@ the stack header's back arrow, which restores the pane because the selection is 
 
 ## Invariants
 
+- **The system bottom inset is added by `SettingsScreenScroll` and `SettingsScreenKeyboardScroll`, never by a screen** (ABA-1098): left to each screen, twelve forgot it and their last card sat under the navigation bar. `SettingsScreenList` still leaves it to its screen.
+- A row label beside an icon shrinks (`fieldLabelWrap`): a long one wraps instead of pushing the chevron off the card.
 **Check the screen's root before swapping it into a pane.** The reflex from five identical
 extractions is wrong about a third of the time: one root was a `KeyboardAwareScreen`, one a
 `SafeAreaView edges={['bottom']}`, one a bare `ScrollView`, one a `FlatList`.

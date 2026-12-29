@@ -12,7 +12,6 @@ import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { AccountType, AccountRole, Account } from '@budget/shared-types';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
-import { useSettingsPane } from '../SettingsPaneContext';
 import { fontFamilies } from '@/theme/typography';
 import { confirmDeleteAccount } from './confirmDeleteAccount';
 import { RecentlyDeletedAccounts } from './RecentlyDeletedAccounts';
@@ -129,14 +128,7 @@ function AccountCard({ item, isActive, isArchived, onDelete }: AccountCardProps)
  * and `projects/index` — the two extracted immediately before it — were both
  * `edges={[]}`, so `SettingsScreenFrame`'s `edges={[]}` would have quietly
  * dropped the system bottom inset from a screen whose last control is a
- * button. It is composed back in from `useSettingsPane().bottomInset` — the
- * sanctioned route, per `SettingsScreenScroll` — which keeps the Join button
- * the same distance clear of the navigation bar on a phone, and adds nothing
- * in a pane, where the shell has already accounted for it. `styles.list`
- * deliberately carries no `paddingBottom` of its own — it is composed at the
- * call site instead, for the same reason `BotsSettings.tsx` moved it: a style
- * array's last entry wins, and two sources for one padding is how one of them
- * silently stops mattering.
+ * button. `SettingsScreenScroll` adds it.
  *
  * **`<Stack.Screen>` is not moved here because there never was one to move.**
  * Unlike `tags/manage.tsx`/`projects/index.tsx`, which each carried their own
@@ -168,9 +160,7 @@ function AccountCard({ item, isActive, isArchived, onDelete }: AccountCardProps)
  */
 export function AccountsSettings() {
   const { t } = useTranslation();
-  const theme = useTheme();
   const styles = useStyles(createStyles);
-  const { bottomInset } = useSettingsPane();
   const { accounts, currentAccountId, deleteAccount } = useAccountStore();
   // Only offers waiting for MY answer here; my own are on the account's screen.
   const userId = useAuthStore((s) => s.user?.id);
@@ -191,7 +181,7 @@ export function AccountsSettings() {
 
   return (
     <SettingsScreenScroll
-      contentContainerStyle={[styles.list, { paddingBottom: theme.spacing[4] + bottomInset }]}
+      contentContainerStyle={styles.list}
     >
 
       <OwnershipOffers offers={incomingOffers} onChanged={reloadTransfers} />

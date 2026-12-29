@@ -75,7 +75,7 @@ export function AppearanceSettings() {
             <Text style={[styles.chipText, i18n.language === lang.code && styles.chipTextActive]}>
               {lang.flag}
             </Text>
-            <Text style={[styles.chipText, i18n.language === lang.code && styles.chipTextActive]}>
+            <Text style={[styles.chipText, styles.langLabel, i18n.language === lang.code && styles.chipTextActive]}>
               {lang.label}
             </Text>
           </TouchableOpacity>
@@ -269,6 +269,7 @@ const createStyles = (theme: Theme) => ({
     ...theme.textStyles.bodySmMedium,
     color: theme.colors.textTertiary,
   },
+  langLabel: { flexShrink: 1 },
   chipTextActive: {
     color: theme.colors.primary,
     fontWeight: '600' as const,

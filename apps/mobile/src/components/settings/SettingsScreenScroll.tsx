@@ -25,11 +25,9 @@ interface Props {
  * plain `View` and the shell scrolls.
  *
  * `contentContainerStyle` is applied in both branches, unchanged, so a screen's
- * own padding survives the swap — this component never adds padding of its own,
- * because a style array's last entry wins and silently replacing a screen's
- * `paddingBottom` is precisely the regression the extraction must not cause.
- * A screen that needs the system inset composes it itself from
- * `useSettingsPane().bottomInset`, exactly as it composes `insets.bottom` today.
+ * own padding survives the swap. The system inset is added here as a spacer, not
+ * as padding, because a style array's last entry wins and would silently replace
+ * a screen's `paddingBottom`. A screen must not add `bottomInset` a second time.
  */
 export function SettingsScreenScroll({
   style,
@@ -38,7 +36,7 @@ export function SettingsScreenScroll({
   showsVerticalScrollIndicator,
   children,
 }: Props) {
-  const { desktop } = useSettingsPane();
+  const { desktop, bottomInset } = useSettingsPane();
 
   if (desktop) {
     return <View style={contentContainerStyle}>{children}</View>;
@@ -52,6 +50,8 @@ export function SettingsScreenScroll({
       showsVerticalScrollIndicator={showsVerticalScrollIndicator}
     >
       {children}
+      {/* Clears the system navigation bar; every screen left to add this itself forgot it. */}
+      <View style={{ height: bottomInset }} />
     </ScrollView>
   );
 }

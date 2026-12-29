@@ -220,7 +220,7 @@ export function SecuritySettings() {
                 <TouchableOpacity style={styles.fieldRow} onPress={() => setShowE2EESetup(true)}>
                   <View style={styles.fieldValueRow}>
                     <Ionicons name="lock-closed-outline" size={18} color={theme.colors.primary} />
-                    <Text style={[styles.fieldLabel, { color: theme.colors.primary }]}>{t('encryption.setupE2EE')}</Text>
+                    <Text style={[styles.fieldLabel, styles.fieldLabelWrap, { color: theme.colors.primary }]}>{t('encryption.setupE2EE')}</Text>
                   </View>
                   <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
                 </TouchableOpacity>
@@ -231,9 +231,9 @@ export function SecuritySettings() {
               <View style={styles.fieldRow}>
                 <View style={styles.fieldValueRow}>
                   <Ionicons name="shield-checkmark" size={18} color={theme.colors.success} />
-                  <Text style={styles.fieldLabel}>{t('encryption.e2ee')}</Text>
+                  <Text style={[styles.fieldLabel, styles.fieldLabelWrap]}>{t('encryption.e2ee')}</Text>
                 </View>
-                <Text style={[styles.fieldValue, { color: theme.colors.success }]}>{t('encryption.unlocked')}</Text>
+                <Text style={[styles.fieldValue, { flexShrink: 0, color: theme.colors.success }]}>{t('encryption.unlocked')}</Text>
               </View>
               <View style={styles.divider} />
               {!recoveryKeyUsable && (
@@ -244,7 +244,7 @@ export function SecuritySettings() {
               <TouchableOpacity style={styles.fieldRow} onPress={handleNewRecoveryKey} disabled={e2eeLoading}>
                 <View style={styles.fieldValueRow}>
                   <Ionicons name="key-outline" size={18} color={theme.colors.primary} />
-                  <Text style={[styles.fieldLabel, { color: theme.colors.primary }]}>{t('encryption.newRecoveryKey')}</Text>
+                  <Text style={[styles.fieldLabel, styles.fieldLabelWrap, { color: theme.colors.primary }]}>{t('encryption.newRecoveryKey')}</Text>
                 </View>
                 <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
               </TouchableOpacity>
@@ -252,7 +252,7 @@ export function SecuritySettings() {
               <TouchableOpacity style={styles.fieldRow} onPress={lockE2EE}>
                 <View style={styles.fieldValueRow}>
                   <Ionicons name="lock-open-outline" size={18} color={theme.colors.textSecondary} />
-                  <Text style={styles.fieldLabel}>{t('encryption.lock')}</Text>
+                  <Text style={[styles.fieldLabel, styles.fieldLabelWrap]}>{t('encryption.lock')}</Text>
                 </View>
                 <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
               </TouchableOpacity>
@@ -262,9 +262,9 @@ export function SecuritySettings() {
               <View style={styles.fieldRow}>
                 <View style={styles.fieldValueRow}>
                   <Ionicons name="lock-closed" size={18} color={theme.colors.warning} />
-                  <Text style={styles.fieldLabel}>{t('encryption.e2ee')}</Text>
+                  <Text style={[styles.fieldLabel, styles.fieldLabelWrap]}>{t('encryption.e2ee')}</Text>
                 </View>
-                <Text style={[styles.fieldValue, { color: theme.colors.warning }]}>{t('encryption.locked')}</Text>
+                <Text style={[styles.fieldValue, { flexShrink: 0, color: theme.colors.warning }]}>{t('encryption.locked')}</Text>
               </View>
               <View style={styles.divider} />
               {showE2EEUnlock ? (
@@ -294,7 +294,7 @@ export function SecuritySettings() {
                 <TouchableOpacity style={styles.fieldRow} onPress={() => setShowE2EEUnlock(true)}>
                   <View style={styles.fieldValueRow}>
                     <Ionicons name="key-outline" size={18} color={theme.colors.primary} />
-                    <Text style={[styles.fieldLabel, { color: theme.colors.primary }]}>{t('encryption.unlock')}</Text>
+                    <Text style={[styles.fieldLabel, styles.fieldLabelWrap, { color: theme.colors.primary }]}>{t('encryption.unlock')}</Text>
                   </View>
                   <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
                 </TouchableOpacity>
@@ -311,7 +311,7 @@ export function SecuritySettings() {
                 <TouchableOpacity style={styles.fieldRow} onPress={() => setShowRecover(true)}>
                   <View style={styles.fieldValueRow}>
                     <Ionicons name="help-circle-outline" size={18} color={theme.colors.primary} />
-                    <Text style={[styles.fieldLabel, { color: theme.colors.primary }]}>{t('encryption.forgotPassphrase')}</Text>
+                    <Text style={[styles.fieldLabel, styles.fieldLabelWrap, { color: theme.colors.primary }]}>{t('encryption.forgotPassphrase')}</Text>
                   </View>
                   <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
                 </TouchableOpacity>
@@ -320,7 +320,7 @@ export function SecuritySettings() {
               <TouchableOpacity style={styles.fieldRow} onPress={handleResetE2EE}>
                 <View style={styles.fieldValueRow}>
                   <Ionicons name="trash-outline" size={18} color={theme.colors.danger} />
-                  <Text style={[styles.fieldLabel, { color: theme.colors.danger }]}>{t('encryption.resetButton')}</Text>
+                  <Text style={[styles.fieldLabel, styles.fieldLabelWrap, { color: theme.colors.danger }]}>{t('encryption.resetButton')}</Text>
                 </View>
                 <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
               </TouchableOpacity>
@@ -407,14 +407,17 @@ const createStyles = (theme: Theme) => ({
     justifyContent: 'space-between' as const,
     alignItems: 'center' as const,
     minHeight: 32,
+    gap: theme.spacing[3],
   },
   fieldLabel: {
     ...theme.textStyles.body,
     color: theme.colors.textSecondary,
   },
+  fieldLabelWrap: { flexShrink: 1 },
   fieldValue: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textPrimary,
+    flexShrink: 1,
   },
   fieldDesc: {
     ...theme.textStyles.bodySm,
@@ -425,6 +428,7 @@ const createStyles = (theme: Theme) => ({
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
     gap: theme.spacing[2],
+    flexShrink: 1,
   },
   divider: {
     height: 1,

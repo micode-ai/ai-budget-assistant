@@ -307,7 +307,7 @@ export function DataSettings() {
           <View style={styles.fieldRow}>
             <View style={[styles.fieldValueRow, { flex: 1 }]}>
               <Ionicons name="sync-outline" size={18} color={theme.colors.textSecondary} />
-              <Text style={styles.fieldLabel}>{t('settings.lastSynced')}</Text>
+              <Text style={[styles.fieldLabel, styles.fieldLabelWrap]}>{t('settings.lastSynced')}</Text>
             </View>
             <Text style={[styles.fieldValue, { flexShrink: 0 }]}>
               {formatLastSyncTime(lastSyncTime)}
@@ -321,7 +321,7 @@ export function DataSettings() {
           >
             <View style={styles.fieldValueRow}>
               <Ionicons name="refresh-outline" size={18} color={theme.colors.textSecondary} />
-              <Text style={styles.fieldLabel}>
+              <Text style={[styles.fieldLabel, styles.fieldLabelWrap]}>
                 {isSyncing ? t('settings.syncing') : t('settings.syncNow')}
               </Text>
             </View>
@@ -463,7 +463,7 @@ export function DataSettings() {
           >
             <View style={styles.fieldValueRow}>
               <Ionicons name="document-text-outline" size={18} color={theme.colors.textSecondary} />
-              <Text style={styles.fieldLabel}>{t('reports.generateReport')}</Text>
+              <Text style={[styles.fieldLabel, styles.fieldLabelWrap]}>{t('reports.generateReport')}</Text>
             </View>
             <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
           </TouchableOpacity>
@@ -479,7 +479,7 @@ export function DataSettings() {
           >
             <View style={styles.fieldValueRow}>
               <Ionicons name="cloud-download-outline" size={18} color={theme.colors.textSecondary} />
-              <Text style={styles.fieldLabel}>
+              <Text style={[styles.fieldLabel, styles.fieldLabelWrap]}>
                 {isExporting ? t('reports.exporting') : t('reports.exportBackup')}
               </Text>
             </View>
@@ -499,7 +499,7 @@ export function DataSettings() {
           >
             <View style={styles.fieldValueRow}>
               <Ionicons name="cloud-upload-outline" size={18} color={theme.colors.textSecondary} />
-              <Text style={styles.fieldLabel}>
+              <Text style={[styles.fieldLabel, styles.fieldLabelWrap]}>
                 {isRestoring ? t('reports.restoring') : t('reports.restoreBackup')}
               </Text>
             </View>
@@ -543,14 +543,17 @@ const createStyles = (theme: Theme) => ({
     justifyContent: 'space-between' as const,
     alignItems: 'center' as const,
     minHeight: 32,
+    gap: theme.spacing[3],
   },
   fieldLabel: {
     ...theme.textStyles.body,
     color: theme.colors.textSecondary,
   },
+  fieldLabelWrap: { flexShrink: 1 },
   fieldValue: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textPrimary,
+    flexShrink: 1,
   },
   fieldDesc: {
     ...theme.textStyles.bodySm,
@@ -561,6 +564,7 @@ const createStyles = (theme: Theme) => ({
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
     gap: theme.spacing[2],
+    flexShrink: 1,
   },
   divider: {
     height: 1,

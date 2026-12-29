@@ -726,6 +726,7 @@ const createStyles = (theme: Theme) => ({
     justifyContent: 'space-between' as const,
     alignItems: 'center' as const,
     minHeight: 32,
+    gap: theme.spacing[3],
   },
   fieldLabel: {
     ...theme.textStyles.body,

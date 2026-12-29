@@ -15,7 +15,6 @@ import {
   MAX_APPS_PER_DEVELOPER,
 } from '@/features/developers/developerApps';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
-import { useSettingsPane } from '../SettingsPaneContext';
 import { AppFormSheet } from './AppFormSheet';
 import { SecretRevealCard } from './SecretRevealCard';
 import { CopyField } from './CopyField';
@@ -37,7 +36,6 @@ export function DevelopersSettings() {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const { bottomInset } = useSettingsPane();
 
   const availability = useDeveloperAppsStore((s) => s.availability);
   const apps = useDeveloperAppsStore((s) => s.apps);
@@ -221,7 +219,7 @@ export function DevelopersSettings() {
     <>
       <SettingsScreenScroll
         style={styles.scrollView}
-        contentContainerStyle={[styles.content, { paddingBottom: theme.spacing[10] + bottomInset }]}
+        contentContainerStyle={styles.content}
       >
         <Text style={styles.intro}>{t('developerApps.intro')}</Text>
         <TouchableOpacity
@@ -248,7 +246,7 @@ export function DevelopersSettings() {
 
 const createStyles = (theme: Theme) => ({
   scrollView: { flex: 1 },
-  content: { padding: theme.spacing[4], gap: theme.spacing[3] },
+  content: { padding: theme.spacing[4], paddingBottom: theme.spacing[10], gap: theme.spacing[3] },
   centered: { alignItems: 'center' as const, justifyContent: 'center' as const, minHeight: 80 },
   intro: { ...theme.textStyles.body, color: theme.colors.textSecondary },
   muted: { ...theme.textStyles.body, color: theme.colors.textTertiary, textAlign: 'center' as const },

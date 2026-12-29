@@ -10,7 +10,6 @@ import { useAccountStore } from '@/stores/accountStore';
 import { useInboundReceiptStore } from '@/stores/inboundReceiptStore';
 import { addressErrorKey } from '@/features/inboundMail/inboundMail';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
-import { useSettingsPane } from '../SettingsPaneContext';
 import { VerificationCodeCard } from './VerificationCodeCard';
 import { ForwardingGuide } from './ForwardingGuide';
 
@@ -31,7 +30,6 @@ export function EmailReceiptsSettings() {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const { bottomInset } = useSettingsPane();
 
   const availability = useInboundReceiptStore((s) => s.availability);
   const address = useInboundReceiptStore((s) => s.address);
@@ -228,7 +226,7 @@ export function EmailReceiptsSettings() {
   return (
     <SettingsScreenScroll
       style={styles.scrollView}
-      contentContainerStyle={[styles.content, { paddingBottom: theme.spacing[10] + bottomInset }]}
+      contentContainerStyle={styles.content}
     >
       {body()}
     </SettingsScreenScroll>
@@ -237,7 +235,7 @@ export function EmailReceiptsSettings() {
 
 const createStyles = (theme: Theme) => ({
   scrollView: { flex: 1 },
-  content: { padding: theme.spacing[4] },
+  content: { padding: theme.spacing[4], paddingBottom: theme.spacing[10] },
   centered: { alignItems: 'center' as const, justifyContent: 'center' as const, minHeight: 80 },
   intro: { ...theme.textStyles.body, color: theme.colors.textSecondary, marginBottom: theme.spacing[4] },
   section: { marginBottom: theme.spacing[6] },

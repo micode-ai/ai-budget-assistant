@@ -409,7 +409,7 @@ export function ProfileSettings() {
           >
             <View style={styles.fieldValueRow}>
               <Ionicons name="diamond-outline" size={18} color={theme.colors.textSecondary} />
-              <Text style={styles.fieldLabel}>{t('subscription.managePlan')}</Text>
+              <Text style={[styles.fieldLabel, styles.fieldLabelWrap]}>{t('subscription.managePlan')}</Text>
             </View>
             <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
           </TouchableOpacity>
@@ -425,7 +425,7 @@ export function ProfileSettings() {
           >
             <View style={styles.fieldValueRow}>
               <Ionicons name="log-out-outline" size={18} color={theme.colors.textSecondary} />
-              <Text style={styles.fieldLabel}>{t('settings.signOutEverywhere.row')}</Text>
+              <Text style={[styles.fieldLabel, styles.fieldLabelWrap]}>{t('settings.signOutEverywhere.row')}</Text>
             </View>
             <Ionicons name="chevron-forward" size={18} color={theme.colors.textTertiary} />
           </TouchableOpacity>
@@ -536,11 +536,13 @@ const createStyles = (theme: Theme) => ({
     justifyContent: 'space-between' as const,
     alignItems: 'center' as const,
     minHeight: 32,
+    gap: theme.spacing[3],
   },
   fieldLabel: {
     ...theme.textStyles.body,
     color: theme.colors.textSecondary,
   },
+  fieldLabelWrap: { flexShrink: 1 },
   fieldLabelOutside: {
     ...theme.textStyles.body,
     color: theme.colors.textSecondary,
@@ -550,11 +552,13 @@ const createStyles = (theme: Theme) => ({
   fieldValue: {
     ...theme.textStyles.bodyMedium,
     color: theme.colors.textPrimary,
+    flexShrink: 1,
   },
   fieldValueRow: {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
     gap: theme.spacing[2],
+    flexShrink: 1,
   },
   divider: {
     height: 1,

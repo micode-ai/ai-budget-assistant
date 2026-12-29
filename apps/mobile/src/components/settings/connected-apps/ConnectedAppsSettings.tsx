@@ -11,7 +11,6 @@ import { useConnectedAppsStore } from '@/stores/connectedAppsStore';
 import { useDeveloperAppsStore } from '@/stores/developerAppsStore';
 import { connectedAppWebsiteUrl, scopeIcon, scopeLabelKey } from '@/features/oauth-consent/consentDisplay';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
-import { useSettingsPane } from '../SettingsPaneContext';
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString(getIntlLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
@@ -30,7 +29,6 @@ export function ConnectedAppsSettings() {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const { bottomInset } = useSettingsPane();
 
   const availability = useDeveloperAppsStore((s) => s.availability);
   const items = useConnectedAppsStore((s) => s.items);
@@ -234,7 +232,7 @@ export function ConnectedAppsSettings() {
   return (
     <SettingsScreenScroll
       style={styles.scrollView}
-      contentContainerStyle={[styles.content, { paddingBottom: theme.spacing[10] + bottomInset }]}
+      contentContainerStyle={styles.content}
     >
       <Text style={styles.intro}>{t('connectedApps.intro')}</Text>
       {body()}
@@ -244,7 +242,7 @@ export function ConnectedAppsSettings() {
 
 const createStyles = (theme: Theme) => ({
   scrollView: { flex: 1 },
-  content: { padding: theme.spacing[4], gap: theme.spacing[4] },
+  content: { padding: theme.spacing[4], paddingBottom: theme.spacing[10], gap: theme.spacing[4] },
   centered: { alignItems: 'center' as const, justifyContent: 'center' as const, minHeight: 80 },
   intro: { ...theme.textStyles.body, color: theme.colors.textSecondary },
   muted: { ...theme.textStyles.body, color: theme.colors.textTertiary, textAlign: 'center' as const },
