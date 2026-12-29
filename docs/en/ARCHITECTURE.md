@@ -2504,7 +2504,7 @@ None of its own. **History is rebuilt, not stored**: a month-end balance is toda
 
 ## Household Costs (Vehicles, Pets, Children, Utilities)
 
-Four modules answer "what does this thing cost me": a car (`vehicles`), a pet (`pets`), a child (`children`) and the utility bills of a home (`utilities`). None of them creates money of its own — each attaches a typed record to an **existing expense** and reads totals back from it. Feature pages: `docs/wiki/features/vehicle-fuel-log.md`, `docs/wiki/features/pet-costs.md`, `docs/wiki/features/child-costs.md`, `docs/wiki/features/utility-bill-readings.md`.
+Four modules answer "what does this thing cost me": a car (`vehicles`), a pet (`pets`), a child (`children`) and the utility bills of a home (`utilities`). None of them creates money of its own — each attaches a typed record to an **existing expense** and reads totals back from it. Feature pages: `docs/wiki/features/vehicle-fuel-log.md`, `docs/wiki/features/pet-costs.md`, `docs/wiki/features/child-costs.md`, `docs/wiki/features/utility-bill-readings.md`. Utilities have one exception to "no money of its own": marking a payment of an advance-payment plan paid books an expense (see *Utility Bills and Payment Plans* below).
 
 ### The Shared Pattern
 
@@ -2540,7 +2540,9 @@ Category rules (vehicles, pets, children):
 | Children | `apps/api/src/modules/children/` — `children.service.ts`, `child-product-rules.service.ts`, `child-statement.service.ts` + `child-statement.pdf.ts`; `ExpenseChildrenController` mounts the attribution routes under `/expenses` |
 | Child crons and sync | `expenses/category-rules.cron.ts` (04:30, one catch-up for child, vehicle and pet category rules); `modules/sync/handlers/child.handler.ts`, `expense-child.handler.ts` |
 | Child attribution maths | `apps/api/src/common/utils/child-attribution.ts`, mirrored in `packages/shared-utils` |
-| Utilities | `apps/api/src/modules/utilities/` — `utilities.service.ts`, pure `utility-stats.util.ts` |
+| Utilities | `apps/api/src/modules/utilities/` — `utilities.service.ts`, `utility-document.service.ts` (reads a bill), `service-cost.service.ts` (cost by service), pure `utility-stats.util.ts`, `common/utils/service-payments.ts`, `common/utils/detect-service.ts` |
+| Payment plans | `apps/api/src/modules/installments/` — `installments.service.ts`, `payment-bill.service.ts`, `installment-schedule.util.ts`, `installment-reminder.cron.ts` (09:00) |
+| Bills in the Telegram bot | `apps/api/src/common/bot-receipt-utility.ts` |
 | App | `src/components/{vehicles,pets,children}/` (phone + `desktop/`), `src/features/{vehicles,pets,children}/`, `app/utilities/index.tsx`; vehicle and pet lists share `src/utils/accountListCache.ts` |
 
 ### Database Tables
@@ -2554,7 +2556,11 @@ Category rules (vehicles, pets, children):
 - `expense_children` (`ExpenseChild`) — unique `(expenseId, childId)`, `share` (shares on one expense sum to 1), `source`, soft delete
 - `product_child_rules` (`ProductChildRule`) — learned product → child suggestion, unique `(accountId, productKey)`; server-only
 - `expense_items.child_id` — line attribution
-- `utility_readings` (`UtilityReading`) — unique `expenseId`, `kind`, `consumption`, `unit`, `propertyLabel`, `unitPrice`
+- `utility_readings` (`UtilityReading`) — unique `expenseId`, `kind`, `consumption`, `unit`, `propertyLabel`, `unitPrice`, period, meter readings, `fixedCost`, `bill` (JSON: seller, tariff, charges)
+- `installment_plans` (`InstallmentPlan`) — `name`, `totalAmount`, `currencyCode`, `paymentCount`, `categoryId`, `status`, `service` (null = a purchase in instalments), `propertyLabel`
+- `installment_payments` (`InstallmentPayment`) — unique `(planId, seq)`, `dueDate`, `amount`, `status`, `expenseId` (plain id, no FK), `payoffId`, `payoffAmount`, `payoffLinked`
+- `installment_payment_bills` (`InstallmentPaymentBill`) — the file and reading of a bill that is not paid yet, by `paymentId`
+- `bill_service_rules` (`BillServiceRule`) — unique `(accountId, key)`, `service`; the user's answer to "what is this bill for"
 
 ### Key Rules
 
@@ -2568,6 +2574,25 @@ Category rules (vehicles, pets, children):
 - **Move to another account** (vehicles, children): only an entity with nothing attributed on live expenses, only to an account where the caller is owner or editor; category rules and product rules do not travel.
 - **Route order**: `GET`/`DELETE /vehicles/fuel-logs/:expenseId`, `DELETE /vehicles/costs/:expenseId` and `GET`/`DELETE /pets/costs/:expenseId` are declared before `:id`.
 - **Reminders** (vehicles, pets) page with `paginateById`, push under the `subscription_renewal` switch, and the `@Cron` method takes no argument — the cron library calls its tick with its own arguments, so a defaulted `today` parameter would receive one of them. Past dates never fire; dates are not rolled forward by the server.
+
+### Utility Bills and Payment Plans
+
+```
+PDF / photo ── POST /utilities/read-document ── one AI request, nothing is stored
+   ├─ bill, paid        → UtilityReading on the expense
+   ├─ bill, not paid    → InstallmentPlan with one payment + InstallmentPaymentBill
+   └─ payment schedule  → InstallmentPlan with one payment per row
+
+InstallmentPayment ── mark paid ──► books an Expense, or links a recorded one
+                                     └─ the waiting bill moves to that expense
+```
+
+- **One plan entity**: `service` decides whether a plan is a purchase (Debts screen) or a household service (Utilities). Unpaid payments count in the budget, the cash-flow forecast and Safe-to-Spend.
+- **An unpaid bill is not spend**: it is a pending payment, never an expense and never `isPlanned`.
+- **Tying a recorded expense**: `GET /installments/:id/matches` offers expenses in the same currency, within 1 unit or 1% of the amount, from 15 days before to 31 days after the due date. Nothing is tied until the user confirms.
+- **Cost by service** (`GET /utilities/costs`, 12 months by month of payment): an expense counts once, under the first of the user's choice for it, its reading, its plan, the user's choice for the supplier, its name, `other`. Names are read by fixed word lists, not a model. Outside the bills category only a supplier, a clear phrase or the whole name counts.
+- **A choice is not remembered for the supplier** when the expense is private, encrypted, or a bank notification without a merchant.
+- **Bills of the month** (`insights/bills-checklist`): a plan payment and a repeating expense for the same money are one row.
 
 ## Credit Card Statement Cycle
 

@@ -6762,6 +6762,11 @@ Purchases in instalments and advance payments for household services. See `docs/
 | `POST` | `/installments/:id/payments/:paymentId/undo` | `{ "removeExpense": false }` makes the payment unpaid again |
 | `GET` | `/installments/:id/matches` | Recorded expenses that look like payments of the plan: same currency, amount within 1 unit or 1%, from 15 days before to 31 days after the due date. `repeats` = a repeating expense. `likely` = the name or category fits too |
 | `POST` | `/installments/:id/link` | `{ "links": [{ "paymentId": "…", "expenseId": "…" }] }` ties them; a pending payment becomes paid, no expense is created |
+| `GET` | `/installments/:id` | One plan |
+| `GET` | `/installments/by-expense/:expenseId` | The plan an expense pays |
+| `GET` | `/installments/committed?from=2027-01-01&to=2027-01-31` | Unpaid amounts per currency in the range; `&scope=purchases` leaves out household services |
+| `GET` | `/installments/:id/payoff-candidates?amount=500&date=2027-01-10` | Recorded expenses that may be the early payoff |
+| `POST` | `/installments/:id/payoff` | `{ "amount": 500, "date": "2027-01-10" }`, or `expenseId` to link a recorded expense. Pays off the rest of the plan as one expense |
 | `PATCH` / `DELETE` | `/installments/:id` | Edit unpaid payments / cancel the plan |
 
 ---

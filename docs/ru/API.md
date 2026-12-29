@@ -6697,6 +6697,11 @@ JWT + контекст аккаунта; изменения закрыты дл�
 | `POST` | `/installments/:id/payments/:paymentId/undo` | `{ "removeExpense": false }` снова делает платёж неоплаченным |
 | `GET` | `/installments/:id/matches` | Записанные расходы, похожие на платежи плана: та же валюта, сумма в пределах 1 единицы или 1%, от 15 дней до срока и до 31 дня после. `repeats` — повторяющийся расход. `likely` — подходит и название или категория |
 | `POST` | `/installments/:id/link` | `{ "links": [{ "paymentId": "…", "expenseId": "…" }] }` привязывает их; неоплаченный платёж становится оплаченным, расход не создаётся |
+| `GET` | `/installments/:id` | Один план |
+| `GET` | `/installments/by-expense/:expenseId` | План, который оплачивает расход |
+| `GET` | `/installments/committed?from=2027-01-01&to=2027-01-31` | Неоплаченные суммы по валютам за период; `&scope=purchases` исключает домашние услуги |
+| `GET` | `/installments/:id/payoff-candidates?amount=500&date=2027-01-10` | Записанные расходы, похожие на досрочное погашение |
+| `POST` | `/installments/:id/payoff` | `{ "amount": 500, "date": "2027-01-10" }` или `expenseId`, чтобы привязать записанный расход. Погашает остаток плана одним расходом |
 | `PATCH` / `DELETE` | `/installments/:id` | Изменить неоплаченные платежи / отменить план |
 
 ---

@@ -2530,7 +2530,7 @@ POST /oauth/token  → access на 1 ч + refresh на 90 дн (непрозра
 
 ## Расходы домохозяйства (автомобили, питомцы, дети, коммунальные услуги)
 
-Четыре модуля отвечают на вопрос «во сколько мне это обходится»: машина (`vehicles`), питомец (`pets`), ребёнок (`children`) и коммунальные счета жилья (`utilities`). Собственных денег ни один из них не создаёт — каждый прикрепляет типизированную запись к **уже существующему расходу** и считает итоги по нему. Страницы фич: `docs/wiki/features/vehicle-fuel-log.md`, `docs/wiki/features/pet-costs.md`, `docs/wiki/features/child-costs.md`, `docs/wiki/features/utility-bill-readings.md`.
+Четыре модуля отвечают на вопрос «во сколько мне это обходится»: машина (`vehicles`), питомец (`pets`), ребёнок (`children`) и коммунальные счета жилья (`utilities`). Собственных денег ни один из них не создаёт — каждый прикрепляет типизированную запись к **уже существующему расходу** и считает итоги по нему. Страницы фич: `docs/wiki/features/vehicle-fuel-log.md`, `docs/wiki/features/pet-costs.md`, `docs/wiki/features/child-costs.md`, `docs/wiki/features/utility-bill-readings.md`. У коммуналки есть одно исключение из правила «собственных денег не создаёт»: отметка платежа по плану предоплаты как оплаченного создаёт расход (см. ниже «Коммунальные счета и планы оплат»).
 
 ### Общая схема
 
@@ -2566,7 +2566,9 @@ Expense (шифруется при E2EE, на горячем пути синхр
 | Дети | `apps/api/src/modules/children/` — `children.service.ts`, `child-product-rules.service.ts`, `child-statement.service.ts` + `child-statement.pdf.ts`; `ExpenseChildrenController` вешает маршруты отнесения на `/expenses` |
 | Крон и синхронизация детей | `expenses/category-rules.cron.ts` (04:30, общий догон правил категорий детей, автомобилей и питомцев); `modules/sync/handlers/child.handler.ts`, `expense-child.handler.ts` |
 | Расчёт отнесения на детей | `apps/api/src/common/utils/child-attribution.ts`, зеркало в `packages/shared-utils` |
-| Коммунальные услуги | `apps/api/src/modules/utilities/` — `utilities.service.ts`, чистый `utility-stats.util.ts` |
+| Коммунальные услуги | `apps/api/src/modules/utilities/` — `utilities.service.ts`, `utility-document.service.ts` (чтение счёта), `service-cost.service.ts` (стоимость по услугам), чистые `utility-stats.util.ts`, `common/utils/service-payments.ts`, `common/utils/detect-service.ts` |
+| Планы оплат | `apps/api/src/modules/installments/` — `installments.service.ts`, `payment-bill.service.ts`, `installment-schedule.util.ts`, `installment-reminder.cron.ts` (09:00) |
+| Счета в Telegram-боте | `apps/api/src/common/bot-receipt-utility.ts` |
 | Приложение | `src/components/{vehicles,pets,children}/` (телефон + `desktop/`), `src/features/{vehicles,pets,children}/`, `app/utilities/index.tsx`; списки автомобилей и питомцев используют общий `src/utils/accountListCache.ts` |
 
 ### Таблицы базы данных
@@ -2580,7 +2582,11 @@ Expense (шифруется при E2EE, на горячем пути синхр
 - `expense_children` (`ExpenseChild`) — уникальная пара `(expenseId, childId)`, `share` (доли одного расхода в сумме дают 1), `source`, мягкое удаление
 - `product_child_rules` (`ProductChildRule`) — выученная подсказка «товар → ребёнок», уникальная `(accountId, productKey)`; хранится только на сервере
 - `expense_items.child_id` — отнесение строки чека
-- `utility_readings` (`UtilityReading`) — уникальный `expenseId`, `kind`, `consumption`, `unit`, `propertyLabel`, `unitPrice`
+- `utility_readings` (`UtilityReading`) — уникальный `expenseId`, `kind`, `consumption`, `unit`, `propertyLabel`, `unitPrice`, период, показания счётчика, `fixedCost`, `bill` (JSON: поставщик, тариф, начисления)
+- `installment_plans` (`InstallmentPlan`) — `name`, `totalAmount`, `currencyCode`, `paymentCount`, `categoryId`, `status`, `service` (null = покупка в рассрочку), `propertyLabel`
+- `installment_payments` (`InstallmentPayment`) — уникальная пара `(planId, seq)`, `dueDate`, `amount`, `status`, `expenseId` (просто id, без внешнего ключа), `payoffId`, `payoffAmount`, `payoffLinked`
+- `installment_payment_bills` (`InstallmentPaymentBill`) — файл и показания ещё не оплаченного счёта, по `paymentId`
+- `bill_service_rules` (`BillServiceRule`) — уникальная пара `(accountId, key)`, `service`; ответ пользователя, за что этот счёт
 
 ### Ключевые правила
 
@@ -2594,6 +2600,25 @@ Expense (шифруется при E2EE, на горячем пути синхр
 - **Перенос в другой аккаунт** (автомобили, дети): только сущность, на которую ничего не отнесено на живых расходах, и только в аккаунт, где вызывающий владелец или редактор; правила категорий и правила по товарам не переносятся.
 - **Порядок маршрутов**: `GET`/`DELETE /vehicles/fuel-logs/:expenseId`, `DELETE /vehicles/costs/:expenseId` и `GET`/`DELETE /pets/costs/:expenseId` объявлены раньше `:id`.
 - **Напоминания** (автомобили, питомцы) листают таблицу через `paginateById`, отправляют пуши под переключателем `subscription_renewal`, а метод с `@Cron` не принимает аргументов: библиотека кронов вызывает его со своими аргументами, и параметр `today` со значением по умолчанию получил бы один из них. Прошедшие даты не срабатывают; сервер даты вперёд не переносит.
+
+### Коммунальные счета и планы оплат
+
+```
+PDF / фото ── POST /utilities/read-document ── один запрос ИИ, ничего не сохраняется
+   ├─ счёт оплачен      → UtilityReading у расхода
+   ├─ счёт не оплачен   → InstallmentPlan с одним платежом + InstallmentPaymentBill
+   └─ график платежей   → InstallmentPlan, по платежу на строку
+
+InstallmentPayment ── отметка об оплате ──► создаёт Expense или привязывает уже записанный
+                                             └─ ожидавший счёт переходит к этому расходу
+```
+
+- **Одна сущность плана**: `service` определяет, покупка это (экран долгов) или домашняя услуга (коммунальные). Неоплаченные платежи учитываются в бюджете, прогнозе денежного потока и Safe-to-Spend.
+- **Неоплаченный счёт — не трата**: это ожидающий платёж, а не расход и не `isPlanned`.
+- **Привязка записанного расхода**: `GET /installments/:id/matches` предлагает расходы в той же валюте, с суммой в пределах 1 единицы или 1%, от 15 дней до срока и до 31 дня после. Без подтверждения пользователя ничего не привязывается.
+- **Стоимость по услугам** (`GET /utilities/costs`, 12 месяцев по месяцу оплаты): расход считается один раз, по первому известному признаку: выбор пользователя для него, показания, план, выбор для продавца, название, `other`. Названия разбираются по спискам слов, без модели. Вне категории счетов учитываются только поставщик, однозначная фраза или название целиком.
+- **Выбор не запоминается для продавца**, если расход личный, зашифрованный или это уведомление банка без продавца.
+- **Счета месяца** (`insights/bills-checklist`): платёж по плану и повторяющийся расход на те же деньги — одна строка.
 
 ## Расчётный цикл кредитной карты
 
