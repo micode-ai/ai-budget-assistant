@@ -747,6 +747,12 @@ export default {
     },
   },
   expenseDetail: {
+    concerns: "Betrifft",
+    project: "Projekt",
+    addMore: "Hinzufügen",
+    showMore: "{{count}} weitere",
+    linksLoadFailed: "Einige Optionen konnten nicht geladen werden. Prüfe deine Verbindung.",
+    linksNotSaved: "Der Rest der Ausgabe ist gespeichert. Nicht gespeichert:",
     homeEquivalentNote: 'Zum heutigen Kurs',
     repeat: 'Heute wiederholen',
     moveTitle: 'In Konto verschieben',
@@ -3670,6 +3676,7 @@ export default {
     fxApproximate: "Einige Rechnungen fehlen in den Kosten, weil ihr Wechselkurs unbekannt ist.",
     allProperties: "Alle Objekte",
     reading: {
+      consumptionInvalid: "Gib den Verbrauch als Zahl ein.",
       title: "Verbrauchsangabe",
       add: "Verbrauch hinzufügen (kWh, m³, GJ)",
       property: "Objekt (optional)",

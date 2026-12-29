@@ -755,6 +755,12 @@ export default {
     },
   },
   expenseDetail: {
+    concerns: "Относится к",
+    project: "Проект",
+    addMore: "Добавить",
+    showMore: "Ещё {{count}}",
+    linksLoadFailed: "Не удалось загрузить часть вариантов. Проверьте подключение.",
+    linksNotSaved: "Остальное в расходе сохранено. Не сохранилось:",
     homeEquivalentNote: 'По сегодняшнему курсу',
     repeat: 'Повторить сегодня',
     moveTitle: 'Перенести на счёт',
@@ -3690,6 +3696,7 @@ export default {
     fxApproximate: "Часть счетов не учтена в стоимости: неизвестен курс их валюты.",
     allProperties: "Все объекты",
     reading: {
+      consumptionInvalid: "Введите потребление числом.",
       title: "Показание счётчика",
       add: "Добавить потребление (кВт·ч, м³, ГДж)",
       property: "Объект (необязательно)",

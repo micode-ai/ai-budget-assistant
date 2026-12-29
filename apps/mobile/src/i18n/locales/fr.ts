@@ -747,6 +747,12 @@ export default {
     },
   },
   expenseDetail: {
+    concerns: "Concerne",
+    project: "Projet",
+    addMore: "Ajouter",
+    showMore: "{{count}} de plus",
+    linksLoadFailed: "Certaines options n’ont pas pu être chargées. Vérifiez votre connexion.",
+    linksNotSaved: "Le reste de la dépense est enregistré. Non enregistré :",
     homeEquivalentNote: 'Au taux du jour',
     repeat: "Répéter aujourd'hui",
     moveTitle: 'Déplacer vers un compte',
@@ -3670,6 +3676,7 @@ export default {
     fxApproximate: "Certaines factures sont exclues du coût car leur taux de change est inconnu.",
     allProperties: "Tous les logements",
     reading: {
+      consumptionInvalid: "Saisissez la consommation sous forme de nombre.",
       title: "Relevé de consommation",
       add: "Ajouter la consommation (kWh, m³, GJ)",
       property: "Logement (facultatif)",

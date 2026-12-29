@@ -755,6 +755,12 @@ export default {
     },
   },
   expenseDetail: {
+    concerns: "Dotyczy",
+    project: "Projekt",
+    addMore: "Dodaj",
+    showMore: "Jeszcze {{count}}",
+    linksLoadFailed: "Nie udało się wczytać części opcji. Sprawdź połączenie.",
+    linksNotSaved: "Reszta wydatku jest zapisana. Nie zapisano:",
     homeEquivalentNote: 'Po dzisiejszym kursie',
     repeat: 'Powtórz dzisiaj',
     moveTitle: 'Przenieś na konto',
@@ -3690,6 +3696,7 @@ export default {
     fxApproximate: "Część rachunków pominięto w kosztach, bo nie znamy kursu ich waluty.",
     allProperties: "Wszystkie lokale",
     reading: {
+      consumptionInvalid: "Wpisz zużycie jako liczbę.",
       title: "Odczyt zużycia",
       add: "Dodaj zużycie (kWh, m³, GJ)",
       property: "Lokal (opcjonalnie)",

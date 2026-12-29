@@ -598,6 +598,10 @@ Toque em qualquer despesa para ver todos os detalhes:
 - **Excluir** — remove a despesa (com confirmação)
 - **Mover para outra conta** — para um gasto lançado na conta errada. Se essa loja quase sempre é lançada em outra das suas contas, o app sugere essa conta sozinho — logo depois de salvar e na tela do gasto: toque em **Mover**, ou em ✕ se estiver no lugar certo (aí o app para de perguntar sobre essa loja nesta conta)
 
+### Editar uma despesa
+
+Toque em **Editar** para abrir o formulário. **Refere-se a** mostra em um só lugar para quem ou para o que é a despesa: um filho, um pet, um carro ou um projeto. Toque em um nome para escolhê-lo; para um pet ou um carro, o tipo de despesa abre logo abaixo. Em **Adicionar** está o que a despesa ainda não tem: localização, consumo, repetição, documentos. Nada é salvo até você tocar em **Salvar**, e **Cancelar** desfaz as alterações. Os documentos são a exceção: o arquivo é enviado assim que você o escolhe. O pet, o carro e o consumo precisam de internet; se não foi possível salvá-los, o app avisa e o formulário continua aberto.
+
 ## Detalhes da receita
 
 Toque em qualquer receita para ver os detalhes:

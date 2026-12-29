@@ -747,6 +747,12 @@ export default {
     },
   },
   expenseDetail: {
+    concerns: "Diz respeito a",
+    project: "Projeto",
+    addMore: "Adicionar",
+    showMore: "Mais {{count}}",
+    linksLoadFailed: "Não foi possível carregar algumas opções. Verifique a ligação.",
+    linksNotSaved: "O resto da despesa está guardado. Isto não:",
     homeEquivalentNote: 'À taxa de hoje',
     repeat: 'Repetir hoje',
     moveTitle: 'Mover para conta',
@@ -3666,6 +3672,7 @@ export default {
     fxApproximate: "Algumas faturas ficaram fora do custo porque a taxa de câmbio é desconhecida.",
     allProperties: "Todos os imóveis",
     reading: {
+      consumptionInvalid: "Introduza o consumo como número.",
       title: "Leitura de consumo",
       add: "Adicionar consumo (kWh, m³, GJ)",
       property: "Imóvel (opcional)",

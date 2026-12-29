@@ -147,6 +147,13 @@ export function ExpenseDialog({
 
   const [isEditing, setIsEditing] = useState(initialEditing);
   const [hasReceipt, setHasReceipt] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  // While editing, the documents card appears only when asked for (or when a file is dropped).
+  const [showDocuments, setShowDocuments] = useState(false);
+  const stopEditing = () => {
+    setIsEditing(false);
+    setShowDocuments(false);
+  };
   const [showShare, setShowShare] = useState(false);
   const [showConvert, setShowConvert] = useState(false);
   const accounts = useAccountStore((s) => s.accounts);
@@ -167,7 +174,10 @@ export function ExpenseDialog({
   const documentsRef = useRef<DocumentsHandle>(null);
   const fileDrop = useFileDrop({
     onFiles: (files) => {
-      if (documentsRef.current) void documentsRef.current.addFiles(files);
+      if (documentsRef.current) {
+        setShowDocuments(true);
+        void documentsRef.current.addFiles(files);
+      }
       else showAlert(t('common.error'), t('fileDrop.notReady'));
     },
     // Only the member who added an income may attach to it.
@@ -321,19 +331,21 @@ export function ExpenseDialog({
                     `ExpenseAmountNotes`, never a copy. (`IncomeDetailsCard` owns its own
                     amount, which is why only this branch needs it — do not
                     "fix" that asymmetry by moving either one.) */}
-                <View style={styles.amountCard}>
+                {!isEditing && <View style={styles.amountCard}>
                   <Text style={styles.amountText}>
                     {hidden ? HIDDEN_AMOUNT : formatCurrency(row.expense.amount, row.expense.currencyCode)}
                   </Text>
                   <ExpenseAmountNotes expense={row.expense} textStyle={styles.amountNote} />
-                </View>
+                </View>}
                 {!isEditing && <RecurringSeriesBanner expense={row.expense} canEdit={canEdit} />}
                 {!isEditing && <PrivateExpenseSection expense={row.expense} canEdit={canEdit} />}
                 <ExpenseDetailsCard
                   ref={expenseRef}
                   expense={row.expense}
                   isEditing={isEditing}
-                  onSaved={() => setIsEditing(false)}
+                  onSaved={stopEditing}
+                  onSavingChange={setIsSaving}
+                  onAddDocument={showDocuments ? undefined : () => setShowDocuments(true)}
                   isTripAccount={isTripAccount}
                   tripMembers={tripMembers}
                   onNavigateAway={onClose}
@@ -341,7 +353,7 @@ export function ExpenseDialog({
                   hasReceipt={hasReceipt}
                 />
 
-                {/* Mirrors `app/expense/[id].tsx:300-307` exactly — same three
+                {/* Mirrors `app/expense/[id].tsx` exactly — same
                     sections, same conditions, same order. Decision 4 replaced
                     navigating to that screen with this dialog, so anything it
                     shows and this dialog didn't would be unreachable from
@@ -356,22 +368,33 @@ export function ExpenseDialog({
                 {(row.expense.source === 'ocr' || hasReceipt) && (
                   <ExpenseItemsSection expenseId={row.expense.id} currencyCode={row.expense.currencyCode} />
                 )}
-                <ReceiptSection
-                  expenseId={row.expense.id}
-                  canEdit={canEdit}
-                  onReceiptLoaded={setHasReceipt}
-                />
-                {/* Invoice PDFs / warranty photos (ABA-942) — same order as `[id].tsx`. */}
-                <ExpenseDocumentsSection
-                  ref={documentsRef}
-                  expenseId={row.expense.id}
-                  canEdit={canEdit}
-                  encrypted={!!row.expense.encryptedPayload}
-                />
-                <LocationSection expense={row.expense} canEdit={canEdit} />
-                <FuelSection expense={row.expense} canEdit={canEdit} />
-                <UtilityReadingSection expense={row.expense} canEdit={canEdit} />
-                <PetSection expense={row.expense} canEdit={canEdit} />
+                {/* While editing, a receipt stays only as something to check against. */}
+                <View style={isEditing && !hasReceipt ? styles.hidden : undefined}>
+                  <ReceiptSection
+                    expenseId={row.expense.id}
+                    canEdit={canEdit}
+                    onReceiptLoaded={setHasReceipt}
+                  />
+                </View>
+                {/* Invoice PDFs / warranty photos (ABA-942) — same order as `[id].tsx`. Hidden, not
+                    unmounted: a file dropped on the dialog still goes through its ref. */}
+                <View style={isEditing && !showDocuments ? styles.hidden : undefined}>
+                  <ExpenseDocumentsSection
+                    ref={documentsRef}
+                    expenseId={row.expense.id}
+                    canEdit={canEdit}
+                    encrypted={!!row.expense.encryptedPayload}
+                  />
+                </View>
+                {/* The edit form carries these itself; remounting re-reads what it saved. */}
+                {!isEditing && (
+                  <>
+                    <LocationSection expense={row.expense} canEdit={canEdit} />
+                    <FuelSection expense={row.expense} canEdit={canEdit} />
+                    <UtilityReadingSection expense={row.expense} canEdit={canEdit} />
+                    <PetSection expense={row.expense} canEdit={canEdit} />
+                  </>
+                )}
               </>
             )}
             {canConvert && (
@@ -391,22 +414,30 @@ export function ExpenseDialog({
             )}
             {/* Comment thread (ABA-917): the same list and composer as the phone
                 screen, inline. Renders nothing on a personal/encrypted account. */}
-            <TransactionCommentThreadSection
-              entityType={isIncome ? 'income' : 'expense'}
-              item={isIncome ? row.income : row.expense}
-            />
+            {(isIncome || !isEditing) && (
+              <TransactionCommentThreadSection
+                entityType={isIncome ? 'income' : 'expense'}
+                item={isIncome ? row.income : row.expense}
+              />
+            )}
           </ScrollView>
 
           {isEditing && (
             <View style={styles.footer}>
               <Pressable
-                style={styles.cancelButton}
-                onPress={() => setIsEditing(false)}
+                style={[styles.cancelButton, isSaving && styles.buttonDisabled]}
+                onPress={stopEditing}
+                disabled={isSaving}
                 accessibilityRole="button"
               >
                 <Text style={styles.cancelButtonText}>{t('common.cancel')}</Text>
               </Pressable>
-              <Pressable style={styles.saveButton} onPress={handleSave} accessibilityRole="button">
+              <Pressable
+                style={[styles.saveButton, isSaving && styles.buttonDisabled]}
+                onPress={handleSave}
+                disabled={isSaving}
+                accessibilityRole="button"
+              >
                 <Ionicons name="checkmark" size={18} color={theme.colors.textInverse} />
                 <Text style={styles.saveButtonText}>{t('common.save')}</Text>
               </Pressable>
@@ -419,6 +450,8 @@ export function ExpenseDialog({
 }
 
 const createStyles = (theme: Theme) => ({
+  hidden: { display: 'none' as const },
+  buttonDisabled: { opacity: 0.6 },
   amountCard: {
     backgroundColor: theme.colors.surface,
     borderRadius: theme.borderRadius.xl,

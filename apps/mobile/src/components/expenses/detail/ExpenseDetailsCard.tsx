@@ -3,12 +3,9 @@ import {
   View,
   Text,
   TouchableOpacity,
-  TextInput,
-  Platform,
 } from 'react-native';
 import { showAlert } from '@/utils/alert';
 import { parseAmount } from '@/utils/amount';
-import { DatePicker } from '@/components/DatePicker';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { router } from 'expo-router';
@@ -19,23 +16,23 @@ import { getTagsForExpense } from '@/db/tagRepository';
 import { getSplitsForExpense, insertSplit, deleteAllSplitsForExpense } from '@/db/splitRepository';
 import { api } from '@/services/api';
 import { TagChip } from '@/components/TagChip';
-import { MerchantInput } from '@/components/MerchantInput';
-import { ProjectPicker } from '@/components/ProjectPicker';
 import { SplitEditor } from '@/components/SplitEditor';
 import {
   TripExpenseSplitPicker,
   validateTripSplit,
 } from '@/components/expenses/TripExpenseSplitPicker';
 import { resolveSeriesEnd } from '@/features/expenses/recurringEnd';
-import { RecurringExpenseFields } from '@/components/expenses/RecurringExpenseFields';
 import { useRecurringExpenseFields } from '@/hooks/useRecurringExpenseFields';
 import { useExpenseChildSelection } from '@/hooks/useExpenseChildSelection';
+import { usePetCostDraft } from '@/hooks/usePetCostDraft';
+import { useVehicleCostDraft } from '@/hooks/useVehicleCostDraft';
+import { useUtilityReadingDraft } from '@/hooks/useUtilityReadingDraft';
+import { ExpenseEditForm, type EditLocation } from './ExpenseEditForm';
 import { ChildAttributionField } from '@/components/children/ChildAttributionField';
 import { useTripExpenseShareFields } from '@/hooks/useTripExpenseShareFields';
 import { getCategoryDisplayName } from '@/utils/categoryDisplayName';
-import { CategoryPickerField } from '@/components/categories/CategoryPickerField';
 import { categoryLabel } from '@/utils/entityLabel';
-import { formatDate, formatCurrency, generateUUID, SUPPORTED_CURRENCIES } from '@budget/shared-utils';
+import { formatDate, formatCurrency, generateUUID } from '@budget/shared-utils';
 import { getIntlLocale } from '@/i18n';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { GroupTransactionBanner } from '@/components/groups/GroupTransactionBanner';
@@ -48,6 +45,9 @@ import { useExpenseDetailHint } from '@/features/contextHints/useExpenseDetailHi
 import { openMirrorTransferFormFromDetail } from '@/features/contextHints/openMirrorTransferForm';
 import { MirrorTransferSheet } from '@/components/contextHints/MirrorTransferSheet';
 import type { TransferPrefill } from '@/features/wallet/transferPrefill';
+
+/** (0, 0) is how an empty location comes back from some old rows. */
+const hasPlace = (l: Expense['location']): l is NonNullable<Expense['location']> => !!l && !(l.lat === 0 && l.lng === 0);
 
 export interface ExpenseDetailsCardHandle {
   triggerSave: () => Promise<void>;
@@ -71,11 +71,15 @@ interface ExpenseDetailsCardProps {
   onRemoved?: () => void;
   /** The host's `ReceiptSection` loaded an attached receipt image (H13 counts it as a receipt). */
   hasReceipt?: boolean;
+  /** The save is running: the host disables its Save and Cancel. */
+  onSavingChange?: (saving: boolean) => void;
+  /** Reveals the host's documents card while editing. Absent = already shown. */
+  onAddDocument?: () => void;
 }
 
 export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDetailsCardProps>(
   function ExpenseDetailsCard(
-    { expense, isEditing, onSaved, isTripAccount = false, tripMembers = [], onNavigateAway, onRemoved, hasReceipt = false },
+    { expense, isEditing, onSaved, isTripAccount = false, tripMembers = [], onNavigateAway, onRemoved, hasReceipt = false, onSavingChange, onAddDocument },
     ref,
   ) {
     const { t } = useTranslation();
@@ -96,13 +100,16 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
     const [editCurrencyCode, setEditCurrencyCode] = useState<Currency>(
       (expense?.currencyCode as Currency) || 'USD',
     );
-    const [showCurrencyPicker, setShowCurrencyPicker] = useState(false);
     const [editDescription, setEditDescription] = useState(expense?.description || '');
     const [editCategory, setEditCategory] = useState(expense?.categoryId || '');
     const [editProjectId, setEditProjectId] = useState<string | null>(expense?.projectId ?? null);
     const [editMerchant, setEditMerchant] = useState(expense?.merchant || '');
     const [editDate, setEditDate] = useState(expense?.date ? new Date(expense.date) : new Date());
-    const [showDatePicker, setShowDatePicker] = useState(false);
+    // undefined = untouched, null = removed. The picker hands the place back here, not to the store.
+    const [editLocation, setEditLocation] = useState<EditLocation | undefined>(undefined);
+    const savedLocation = hasPlace(expense.location) ? expense.location : null;
+    /** One save at a time: the online part of it waits for the network. */
+    const saving = useRef(false);
 
     // Start a recurring series from edit mode (ABA-615). Only ever rendered
     // for an expense that is NOT already recurring — the hook's defaults
@@ -115,6 +122,10 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
     // Child costs: the "For" row. Editable only in edit mode (which only an
     // editor can enter); view mode and viewers see the chosen children read-only.
     const childSelection = useExpenseChildSelection(expense);
+    // Online-only links, drafted here and written by Save like everything else in the form.
+    const pet = usePetCostDraft(expense);
+    const car = useVehicleCostDraft(expense);
+    const reading = useUtilityReadingDraft(expense);
 
     // Splits and tags
     const [splits, setSplits] = useState<ExpenseCategorySplit[]>([]);
@@ -168,18 +179,20 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
       if (!isEditing) {
         setEditAmount(expense?.amount?.toString() || '');
         setEditCurrencyCode((expense?.currencyCode as Currency) || 'USD');
-        setShowCurrencyPicker(false);
         setEditDescription(expense?.description || '');
         setEditCategory(expense?.categoryId || '');
         setEditProjectId(expense?.projectId ?? null);
         setEditMerchant(expense?.merchant || '');
         setEditDate(expense?.date ? new Date(expense.date) : new Date());
-        setShowDatePicker(false);
+        setEditLocation(undefined);
         recurring.setIsRecurring(false);
         recurring.setRecurringPeriod('monthly');
         recurring.setEndsMode('never');
         recurring.setEndsCount('');
         childSelection.reset();
+        pet.reset();
+        car.reset();
+        reading.reset();
       }
     }, [isEditing]);
 
@@ -216,6 +229,7 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
 
     useImperativeHandle(ref, () => ({
       triggerSave: async () => {
+        if (saving.current) return;
         const numericAmount = parseAmount(editAmount);
         if (!numericAmount || numericAmount <= 0) {
           showAlert(t('common.error'), t('validation.invalidAmount'));
@@ -232,7 +246,12 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
           return;
         }
 
-        const oldAmount = expense.amount;
+        // Said before anything is written, so a typo here never leaves a half-saved form.
+        const invalid = car.invalidMessage ?? reading.invalidMessage;
+        if (invalid) {
+          showAlert(t('common.error'), invalid);
+          return;
+        }
 
         // Start a new recurring series (ABA-615). Only reachable when the
         // toggle is actually rendered (expense not already recurring — see
@@ -249,48 +268,81 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
           return;
         }
 
-        const pushed = updateExpense(expense.id, stripMirrorOwnedFields({
-          amount: numericAmount,
-          currencyCode: editCurrencyCode,
-          description: editDescription.trim(),
-          categoryId: editCategory || undefined,
-          merchant: editMerchant.trim() === '' ? '' : editMerchant.trim(),
-          date: editDate,
-          ...(startingRecurring
-            ? {
-                isRecurring: true,
-                recurringId: generateUUID(),
-                recurringPeriod: recurring.recurringPeriod,
-                recurringEndsOn,
-              }
-            : {}),
-          ...(isTripAccount ? { splitType: trip.splitType, shares: trip.shares } : {}),
-        }, mirrorOwned));
+        saving.current = true;
+        onSavingChange?.(true);
+        try {
+          const pushed = updateExpense(expense.id, stripMirrorOwnedFields({
+            amount: numericAmount,
+            currencyCode: editCurrencyCode,
+            description: editDescription.trim(),
+            categoryId: editCategory || undefined,
+            merchant: editMerchant.trim() === '' ? '' : editMerchant.trim(),
+            date: editDate,
+            ...(editLocation !== undefined ? { location: editLocation } : {}),
+            ...(startingRecurring
+              ? {
+                  isRecurring: true,
+                  recurringId: generateUUID(),
+                  recurringPeriod: recurring.recurringPeriod,
+                  recurringEndsOn,
+                }
+              : {}),
+            ...(isTripAccount ? { splitType: trip.splitType, shares: trip.shares } : {}),
+          }, mirrorOwned));
 
-        detailHint.afterSave({
-          expense: { id: expense.id, serverId: expense.serverId, clientId: expense.clientId },
-          previousCategoryId: expense.categoryId,
-          newCategoryId: editCategory,
-          merchant: editMerchant,
-          pushed,
-        });
+          detailHint.afterSave({
+            expense: { id: expense.id, serverId: expense.serverId, clientId: expense.clientId },
+            previousCategoryId: expense.categoryId,
+            newCategoryId: editCategory,
+            merchant: editMerchant,
+            pushed,
+          });
 
-        if (isTripAccount) {
-          trip.markSaved();
+          if (isTripAccount) {
+            trip.markSaved();
+          }
+
+          await setExpenseProject(expense.id, editProjectId);
+          // Reports its own failure; the rest of the edit is already saved.
+          await childSelection.save();
+
+          // Splits are deliberately NOT adjusted here. The server owns their
+          // integrity: the same PATCH that carries this amount re-derives a
+          // receipt's split from its line-item categories, and proportionally
+          // rescales a hand-made one. Doing it here as well raced that write —
+          // both paths overwrite the same rows, unordered, so whichever landed
+          // last won, and a split the server had correctly decided to remove
+          // could be silently reinstated.
+
+          const links = [
+            { draft: car, name: t('vehicles.carSection') },
+            { draft: pet, name: t('pets.expenseSection') },
+            { draft: reading, name: t('utilities.reading.title') },
+          ].filter(({ draft }) => draft.isDirty());
+          const failed: string[] = [];
+          const offers: (() => void)[] = [];
+          if (links.length > 0) {
+            // The server prices a reading from the STORED amount and re-runs the pets' category rule on a
+            // new category, so the expense itself has to land first.
+            await pushed;
+            for (const { draft, name } of links) {
+              const result = await draft.save();
+              if (!result.ok) failed.push(`${name}: ${result.message}`);
+              else if (result.after) offers.push(result.after);
+            }
+          }
+          if (failed.length > 0) {
+            // The form stays open with the unsaved part still in it: Save retries, Cancel drops it.
+            // One alert, because the web dialog shows only the latest.
+            showAlert(t('common.error'), [t('expenseDetail.linksNotSaved'), ...failed].join('\n\n'));
+            return;
+          }
+          onSaved();
+          offers.forEach((offer) => offer());
+        } finally {
+          saving.current = false;
+          onSavingChange?.(false);
         }
-
-        await setExpenseProject(expense.id, editProjectId);
-        // Reports its own failure; the rest of the edit is already saved.
-        await childSelection.save();
-
-        // Splits are deliberately NOT adjusted here. The server owns their
-        // integrity: the same PATCH that carries this amount re-derives a
-        // receipt's split from its line-item categories, and proportionally
-        // rescales a hand-made one. Doing it here as well raced that write —
-        // both paths overwrite the same rows, unordered, so whichever landed
-        // last won, and a split the server had correctly decided to remove
-        // could be silently reinstated.
-        onSaved();
       },
     }));
 
@@ -344,107 +396,74 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
       ]);
     };
 
+    const form = isEditing && (
+      <>
+        <GroupTransactionBanner row={expense} kind="expense" onNavigate={onNavigateAway} />
+        <ExpenseEditForm
+          expense={expense}
+          mirrorOwned={mirrorOwned}
+          amount={editAmount}
+          onAmountChange={setEditAmount}
+          currencyCode={editCurrencyCode}
+          onCurrencyChange={setEditCurrencyCode}
+          description={editDescription}
+          onDescriptionChange={setEditDescription}
+          merchant={editMerchant}
+          onMerchantChange={setEditMerchant}
+          date={editDate}
+          onDateChange={setEditDate}
+          categoryId={editCategory}
+          onCategoryChange={setEditCategory}
+          projectId={editProjectId}
+          onProjectChange={setEditProjectId}
+          location={editLocation === undefined ? savedLocation : editLocation}
+          onLocationChange={setEditLocation}
+          childSelection={childSelection}
+          pet={pet}
+          car={car}
+          reading={reading}
+          recurring={recurring}
+          // Start a recurring series (ABA-615): only for an expense that is not part of one (an
+          // existing series has its own banner), and never for a debt or repayment row.
+          canRepeat={!mirrorOwned && !expense.isRecurring && !expense.isDebt && !expense.isDebtRepayment}
+          onAddDocument={onAddDocument}
+          tripSplit={
+            isTripAccount && tripMembers.length > 0 ? (
+              <TripExpenseSplitPicker
+                members={tripMembers}
+                totalAmount={parseAmount(editAmount) || 0}
+                initialSplitType={trip.shares.length > 0 ? trip.splitType : undefined}
+                initialShares={trip.shares.length > 0 ? trip.shares : undefined}
+                onChange={trip.onChange}
+              />
+            ) : undefined
+          }
+        />
+      </>
+    );
+
     return (
+      <>
+        {/* Mounted in both modes: a hint accepted right after a save opens through these. */}
+        <MerchantActionsHost
+          ref={merchantActions}
+          onReapplied={detailHint.moveTheRestCompleted}
+        />
+        <MirrorTransferSheet {...detailHint.mirrorSheet} />
+
+        {form || (
       <View style={styles.detailsCard}>
         <GroupTransactionBanner row={expense} kind="expense" onNavigate={onNavigateAway} />
-        {isEditing && mirrorOwned && (
-          <View style={styles.detailRow}>
-            <Text style={styles.detailLabel}>{t('expenseDetail.amount')}</Text>
-            <Text style={styles.detailValue}>
-              {formatCurrency(expense.amount, expense.currencyCode)} · {t('groupBudget.followsGroup')}
-            </Text>
-          </View>
-        )}
-        {/* Amount — only shown as editable field in edit mode; AmountCard handles view-mode display */}
-        {isEditing && !mirrorOwned && (
-          <View style={styles.detailRow}>
-            <Text style={styles.detailLabel}>{t('expenseDetail.amount')}</Text>
-            <View style={styles.amountEditRow}>
-              <TextInput
-                style={[styles.detailEditInput, styles.amountEditInput]}
-                value={editAmount}
-                onChangeText={setEditAmount}
-                keyboardType="decimal-pad"
-                autoFocus
-              />
-              <TouchableOpacity
-                style={styles.currencyChip}
-                onPress={() => setShowCurrencyPicker((v) => !v)}
-                accessibilityLabel={t('expenseDetail.currency')}
-              >
-                <Text style={styles.currencyChipText}>
-                  {SUPPORTED_CURRENCIES.find((c) => c.code === editCurrencyCode)?.symbol || '$'}{' '}
-                  {editCurrencyCode}
-                </Text>
-                <Ionicons
-                  name={showCurrencyPicker ? 'chevron-up' : 'chevron-down'}
-                  size={14}
-                  color={theme.colors.textSecondary}
-                />
-              </TouchableOpacity>
-            </View>
-
-            {showCurrencyPicker && (
-              <View style={styles.pickerContainer}>
-                {SUPPORTED_CURRENCIES.map((currency) => (
-                  <TouchableOpacity
-                    key={currency.code}
-                    style={[
-                      styles.pickerItem,
-                      editCurrencyCode === currency.code && styles.pickerItemSelected,
-                    ]}
-                    onPress={() => {
-                      setEditCurrencyCode(currency.code as Currency);
-                      setShowCurrencyPicker(false);
-                    }}
-                  >
-                    <Text style={styles.pickerSymbol}>{currency.symbol}</Text>
-                    <Text style={styles.pickerLabel}>{currency.name}</Text>
-                    {editCurrencyCode === currency.code && (
-                      <Ionicons name="checkmark" size={20} color={theme.colors.primary} />
-                    )}
-                  </TouchableOpacity>
-                ))}
-              </View>
-            )}
-          </View>
-        )}
-
-        {/* Trip Expense Split (Group Trip Wallet, trip accounts only) */}
-        {isEditing && isTripAccount && tripMembers.length > 0 && (
-          <View style={styles.detailRow}>
-            <TripExpenseSplitPicker
-              members={tripMembers}
-              totalAmount={parseAmount(editAmount) || 0}
-              initialSplitType={trip.shares.length > 0 ? trip.splitType : undefined}
-              initialShares={trip.shares.length > 0 ? trip.shares : undefined}
-              onChange={trip.onChange}
-            />
-          </View>
-        )}
-
         {/* Description */}
         <View style={styles.detailRow}>
           <Text style={styles.detailLabel}>{t('expenseDetail.description')}</Text>
-          {isEditing ? (
-            <TextInput
-              style={styles.detailEditInput}
-              value={editDescription}
-              onChangeText={setEditDescription}
-            />
-          ) : (
-            <Text style={styles.detailValue}>
-              {expense.description || t('expenseDetail.noDescription')}
-            </Text>
-          )}
+          <Text style={styles.detailValue}>
+            {expense.description || t('expenseDetail.noDescription')}
+          </Text>
         </View>
 
         {/* Merchant */}
-        {isEditing ? (
-          <View style={styles.detailRow}>
-            <MerchantInput value={editMerchant} onChangeText={setEditMerchant} />
-          </View>
-        ) : expense.merchant ? (
+        {expense.merchant ? (
           <View style={styles.detailRow}>
             <Text style={styles.detailLabel}>{t('expenses.merchant')}</Text>
             {/* A link to the merchant page: underlined + chevron so it reads as tappable.
@@ -467,56 +486,24 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
         {/* Date */}
         <View style={styles.detailRow}>
           <Text style={styles.detailLabel}>{t('expenseDetail.date')}</Text>
-          {isEditing && !mirrorOwned ? (
-            <>
-              <TouchableOpacity
-                style={styles.datePickerButton}
-                onPress={() => setShowDatePicker(true)}
-              >
-                <Ionicons name="calendar-outline" size={18} color={theme.colors.primary} />
-                <Text style={styles.datePickerText}>
-                  {formatDate(editDate, undefined, getIntlLocale())}
-                </Text>
-              </TouchableOpacity>
-              {showDatePicker && (
-                <DatePicker
-                  value={editDate}
-                  onChange={(selectedDate) => {
-                    setShowDatePicker(Platform.OS === 'ios');
-                    if (selectedDate) setEditDate(selectedDate);
-                  }}
-                />
-              )}
-            </>
-          ) : (
-            <Text style={styles.detailValue}>
-              {formatDate(expense.date, undefined, getIntlLocale())}
-            </Text>
-          )}
+          <Text style={styles.detailValue}>
+            {formatDate(expense.date, undefined, getIntlLocale())}
+          </Text>
         </View>
 
         {/* Category */}
         <View style={styles.detailRow}>
           <Text style={styles.detailLabel}>{t('expenseDetail.category')}</Text>
-          {isEditing ? (
-            <CategoryPickerField
-              type="expense"
-              value={editCategory}
-              onChange={setEditCategory}
-              allowCreate={false}
-            />
-          ) : (
-            <Text style={styles.detailValue}>
-              {(expense.categoryId &&
-                (() => {
-                  const c = getCategoryById(expense.categoryId);
-                  return c ? getCategoryDisplayName(c, t) : null;
-                })()) || t('common.uncategorized')}
-            </Text>
-          )}
+          <Text style={styles.detailValue}>
+            {(expense.categoryId &&
+              (() => {
+                const c = getCategoryById(expense.categoryId);
+                return c ? getCategoryDisplayName(c, t) : null;
+              })()) || t('common.uncategorized')}
+          </Text>
         </View>
 
-        {!isEditing && detailHint.view && (
+        {detailHint.view && (
           <View style={styles.detailRow}>
             <ContextHint
               variant="inline"
@@ -527,12 +514,6 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
             />
           </View>
         )}
-        <MerchantActionsHost
-          ref={merchantActions}
-          onReapplied={detailHint.moveTheRestCompleted}
-        />
-        <MirrorTransferSheet {...detailHint.mirrorSheet} />
-
         {/* Notes (view-only) */}
         {expense.notes && (
           <View style={styles.detailRow}>
@@ -557,16 +538,12 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
         <ChildAttributionField
           style={styles.detailRow}
           selection={childSelection}
-          disabled={!isEditing}
-          displayIds={isEditing ? undefined : (expense.expenseChildren ?? []).map((l) => l.childId)}
+          disabled
+          displayIds={(expense.expenseChildren ?? []).map((l) => l.childId)}
         />
 
         {/* Project */}
-        {isEditing ? (
-          <View style={styles.detailRow}>
-            <ProjectPicker selectedProjectId={editProjectId} onProjectChange={setEditProjectId} />
-          </View>
-        ) : expense.projectId ? (
+        {expense.projectId ? (
           (() => {
             const project = projects.find((p) => p.id === expense.projectId);
             return project ? (
@@ -587,17 +564,6 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
             ) : null;
           })()
         ) : null}
-
-        {/* Start a recurring series (ABA-615). Only offered while editing an
-            expense that isn't already part of one — an existing series shows
-            its own banner + Stop Recurring button instead (app/expense/[id].tsx),
-            and a debt/repayment row can't be recurring, same rule the create
-            form applies. */}
-        {isEditing && !mirrorOwned && !expense.isRecurring && !expense.isDebt && !expense.isDebtRepayment && (
-          <View style={styles.detailRow}>
-            <RecurringExpenseFields {...recurring} firstDate={editDate} />
-          </View>
-        )}
 
         {/* Category splits display */}
         {splits.length > 0 && !showSplitEditor && (
@@ -668,7 +634,7 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
         )}
 
         {/* Split by categories button */}
-        {!isEditing && !showSplitEditor && splits.length === 0 && (
+        {!showSplitEditor && splits.length === 0 && (
           <TouchableOpacity style={styles.splitButton} onPress={() => setShowSplitEditor(true)}>
             <Ionicons name="git-branch-outline" size={18} color={theme.colors.primary} />
             <Text style={styles.splitButtonText}>{t('splits.splitExpense')}</Text>
@@ -732,6 +698,8 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
           </View>
         )}
       </View>
+        )}
+      </>
     );
   }
 );
@@ -769,79 +737,6 @@ const createStyles = (theme: Theme) => ({
   merchantLinkText: {
     color: theme.colors.primary,
     textDecorationLine: 'underline' as const,
-  },
-  detailEditInput: {
-    fontSize: 16,
-    color: theme.colors.textPrimary,
-    fontFamily: fontFamilies.medium,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.colors.primary,
-    paddingVertical: theme.spacing[1],
-  },
-  amountEditRow: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    gap: theme.spacing[3],
-  },
-  amountEditInput: {
-    flex: 1,
-  },
-  currencyChip: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    gap: theme.spacing[1],
-    paddingHorizontal: theme.spacing[3],
-    paddingVertical: theme.spacing[1.5],
-    backgroundColor: theme.colors.surfaceSecondary,
-    borderRadius: theme.borderRadius.md,
-  },
-  currencyChipText: {
-    fontSize: 14,
-    fontFamily: fontFamilies.semiBold,
-    color: theme.colors.textPrimary,
-  },
-  pickerContainer: {
-    backgroundColor: theme.colors.surfaceSecondary,
-    borderRadius: theme.borderRadius.lg,
-    marginTop: theme.spacing[2],
-    overflow: 'hidden' as const,
-  },
-  pickerItem: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    padding: theme.spacing[3.5],
-    borderBottomWidth: 1,
-    borderBottomColor: theme.colors.border,
-  },
-  pickerItemSelected: {
-    backgroundColor: theme.colors.primaryLight,
-  },
-  pickerSymbol: {
-    fontSize: 18,
-    fontFamily: fontFamilies.semiBold,
-    color: theme.colors.textPrimary,
-    width: 30,
-  },
-  pickerLabel: {
-    fontFamily: fontFamilies.regular,
-    fontSize: 16,
-    color: theme.colors.textPrimary,
-    flex: 1,
-  },
-  datePickerButton: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    gap: theme.spacing[2],
-    paddingVertical: theme.spacing[1.5],
-    paddingHorizontal: theme.spacing[3],
-    backgroundColor: theme.colors.divider,
-    borderRadius: theme.borderRadius.md,
-    alignSelf: 'flex-start' as const,
-  },
-  datePickerText: {
-    fontSize: 16,
-    color: theme.colors.textPrimary,
-    fontFamily: fontFamilies.medium,
   },
   splitRow: {
     flexDirection: 'row' as const,

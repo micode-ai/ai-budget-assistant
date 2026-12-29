@@ -747,6 +747,12 @@ export default {
     },
   },
   expenseDetail: {
+    concerns: "Corresponde a",
+    project: "Proyecto",
+    addMore: "Añadir",
+    showMore: "{{count}} más",
+    linksLoadFailed: "No se pudieron cargar algunas opciones. Comprueba tu conexión.",
+    linksNotSaved: "El resto del gasto está guardado. Esto no:",
     homeEquivalentNote: 'Al tipo de cambio de hoy',
     repeat: 'Repetir hoy',
     moveTitle: 'Mover a cuenta',
@@ -3670,6 +3676,7 @@ export default {
     fxApproximate: "Algunas facturas no cuentan en el coste porque su tipo de cambio es desconocido.",
     allProperties: "Todas las propiedades",
     reading: {
+      consumptionInvalid: "Introduce el consumo como número.",
       title: "Lectura de suministro",
       add: "Añadir consumo (kWh, m³, GJ)",
       property: "Propiedad (opcional)",

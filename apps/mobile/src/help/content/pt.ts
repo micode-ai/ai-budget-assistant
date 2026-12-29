@@ -598,6 +598,10 @@ Toque em qualquer despesa para ver todos os detalhes:
 - **Eliminar** — remove a despesa (com confirmação)
 - **Mover para outra conta** — para uma despesa registada na conta errada. Se essa loja quase sempre fica registada noutra das suas contas, a app sugere-a sozinha — logo depois de guardar e no ecrã da despesa: toque em **Mover**, ou em ✕ se estiver no sítio certo (a app deixa então de perguntar por essa loja nesta conta)
 
+### Editar uma despesa
+
+Toque em **Editar** para abrir o formulário. **Diz respeito a** mostra num só lugar para quem ou para que é a despesa: um filho, um animal, um carro ou um projeto. Toque num nome para o escolher; para um animal ou um carro, o tipo de despesa abre por baixo. Em **Adicionar** está o que a despesa ainda não tem: localização, consumo, repetição, documentos. Nada é guardado até tocar em **Guardar**, e **Cancelar** anula as alterações. Os documentos são a exceção: o ficheiro é enviado assim que o escolhe. O animal, o carro e o consumo precisam de ligação à Internet; se não foi possível guardá-los, a aplicação avisa e o formulário continua aberto.
+
 ## Detalhes da receita
 
 Toque em qualquer receita para ver os detalhes:

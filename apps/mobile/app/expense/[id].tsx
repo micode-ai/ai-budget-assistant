@@ -82,6 +82,13 @@ export default function ExpenseDetailScreen() {
   const [isMoving, setIsMoving] = useState(false);
   const [showConvert, setShowConvert] = useState(false);
   const [hasReceipt, setHasReceipt] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  // While editing, the documents card appears only when asked for from the form's "Add" row.
+  const [showDocuments, setShowDocuments] = useState(false);
+  const stopEditing = () => {
+    setIsEditing(false);
+    setShowDocuments(false);
+  };
   const detailsCardRef = useRef<ExpenseDetailsCardHandle>(null);
 
   // Accounts the caller can move this expense into (non-viewer, not the current one).
@@ -215,8 +222,8 @@ export default function ExpenseDetailScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
       <KeyboardAwareScreen contentContainerStyle={styles.scrollContent}>
-        {/* Amount Card */}
-        <View style={styles.amountCard}>
+        {/* Amount Card (the edit form has its own amount row) */}
+        {!isEditing && <View style={styles.amountCard}>
           <Text style={styles.amountText}>
             {hidden ? HIDDEN_AMOUNT : formatCurrency(expense.amount, expense.currencyCode)}
           </Text>
@@ -234,7 +241,7 @@ export default function ExpenseDetailScreen() {
             />
             <Text style={styles.sourceText}>{sourceLabel[expense.source] || expense.source}</Text>
           </View>
-        </View>
+        </View>}
 
         {/* Debt Repayment Banner */}
         {expense.isDebtRepayment && (
@@ -245,8 +252,8 @@ export default function ExpenseDetailScreen() {
         )}
 
         {/* Recurring Series Banner */}
-        <RecurringSeriesBanner expense={expense} canEdit={canEdit} />
-        <PrivateExpenseSection expense={expense} canEdit={canEdit} />
+        {!isEditing && <RecurringSeriesBanner expense={expense} canEdit={canEdit} />}
+        {!isEditing && <PrivateExpenseSection expense={expense} canEdit={canEdit} />}
 
         {/* Planned Purchase Banner */}
         {expense.isPlanned ? (
@@ -292,7 +299,9 @@ export default function ExpenseDetailScreen() {
           ref={detailsCardRef}
           expense={expense}
           isEditing={isEditing}
-          onSaved={() => setIsEditing(false)}
+          onSaved={stopEditing}
+          onSavingChange={setIsSaving}
+          onAddDocument={showDocuments ? undefined : () => setShowDocuments(true)}
           isTripAccount={isTripAccount}
           tripMembers={tripMembers}
           onRemoved={() => router.back()}
@@ -300,7 +309,7 @@ export default function ExpenseDetailScreen() {
         />
 
         {/* Comment thread (shared/trip accounts that are not encrypted, ABA-917) */}
-        {!hidden && <TransactionCommentsRow entityType="expense" item={expense} autoOpen={openComments === '1'} />}
+        {!hidden && !isEditing && <TransactionCommentsRow entityType="expense" item={expense} autoOpen={openComments === '1'} />}
 
         {/* Receipt Items — OCR expenses carry them from the scan; any expense
             can gain them by attaching a receipt and running "Extract items". */}
@@ -308,23 +317,26 @@ export default function ExpenseDetailScreen() {
           <ExpenseItemsSection expenseId={id!} currencyCode={expense.currencyCode} />
         )}
 
-        {/* Receipt Image */}
-        <ReceiptSection expenseId={id!} canEdit={canEdit} onReceiptLoaded={setHasReceipt} />
+        {/* Receipt Image. While editing it stays only as something to check against. */}
+        <View style={isEditing && !hasReceipt ? styles.hidden : undefined}>
+          <ReceiptSection expenseId={id!} canEdit={canEdit} onReceiptLoaded={setHasReceipt} />
+        </View>
 
         {/* Invoice PDFs / warranty photos */}
-        <ExpenseDocumentsSection expenseId={id!} canEdit={canEdit} encrypted={!!expense.encryptedPayload} />
+        <View style={isEditing && !showDocuments ? styles.hidden : undefined}>
+          <ExpenseDocumentsSection expenseId={id!} canEdit={canEdit} encrypted={!!expense.encryptedPayload} />
+        </View>
 
-        {/* Location (map card / add-location affordance) */}
-        <LocationSection expense={expense} canEdit={canEdit} />
-
-        {/* Fill-up (only with a vehicle on the account, ABA-796) */}
-        <FuelSection expense={expense} canEdit={canEdit} />
-
-        {/* Utility consumption (editors, or once a reading exists, ABA-849) */}
-        <UtilityReadingSection expense={expense} canEdit={canEdit} />
-
-        {/* Pet (only with a pet on the account, ABA-833) */}
-        <PetSection expense={expense} canEdit={canEdit} />
+        {/* Location, car, utility reading, pet: the edit form carries these itself. They are
+            unmounted while editing, so they re-read what the form saved when they come back. */}
+        {!isEditing && (
+          <>
+            <LocationSection expense={expense} canEdit={canEdit} />
+            <FuelSection expense={expense} canEdit={canEdit} />
+            <UtilityReadingSection expense={expense} canEdit={canEdit} />
+            <PetSection expense={expense} canEdit={canEdit} />
+          </>
+        )}
 
         {/* "This was a transfer" */}
         {!isEditing && canEdit && convertTargets(accounts, currentAccountId).length > 0 &&
@@ -339,24 +351,7 @@ export default function ExpenseDetailScreen() {
           )}
 
         {/* Actions */}
-        <View style={styles.actionsContainer}>
-          {isEditing ? (
-            <View style={styles.editActions}>
-              <TouchableOpacity
-                style={styles.cancelEditButton}
-                onPress={() => setIsEditing(false)}
-              >
-                <Text style={styles.cancelEditText}>{t('common.cancel')}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={styles.saveEditButton}
-                onPress={() => detailsCardRef.current?.triggerSave()}
-              >
-                <Ionicons name="checkmark" size={20} color={theme.colors.textInverse} />
-                <Text style={styles.saveEditText}>{t('common.save')}</Text>
-              </TouchableOpacity>
-            </View>
-          ) : (
+        {!isEditing && <View style={styles.actionsContainer}>
             <View style={styles.editActions}>
               {canEdit && (
                 <TouchableOpacity style={styles.iconButton} onPress={() => setIsEditing(true)}>
@@ -420,9 +415,30 @@ export default function ExpenseDetailScreen() {
                 </TouchableOpacity>
               )}
             </View>
-          )}
-        </View>
+        </View>}
       </KeyboardAwareScreen>
+
+      {isEditing && (
+        <View style={styles.footer}>
+          <TouchableOpacity
+            style={[styles.cancelEditButton, isSaving && styles.buttonDisabled]}
+            onPress={stopEditing}
+            disabled={isSaving}
+            accessibilityRole="button"
+          >
+            <Text style={styles.cancelEditText}>{t('common.cancel')}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.saveEditButton, isSaving && styles.buttonDisabled]}
+            onPress={() => detailsCardRef.current?.triggerSave()}
+            disabled={isSaving}
+            accessibilityRole="button"
+          >
+            <Ionicons name="checkmark" size={20} color={theme.colors.textInverse} />
+            <Text style={styles.saveEditText}>{t('common.save')}</Text>
+          </TouchableOpacity>
+        </View>
+      )}
 
       <ShareTransactionSheet visible={showShare} expense={expense} onClose={() => setShowShare(false)} />
 
@@ -535,6 +551,17 @@ const createStyles = (theme: Theme) => ({
   convertButton: {
     marginBottom: theme.spacing[3],
   },
+  hidden: { display: 'none' as const },
+  footer: {
+    flexDirection: 'row' as const,
+    gap: theme.spacing[3],
+    paddingHorizontal: theme.spacing[4],
+    paddingVertical: theme.spacing[3],
+    backgroundColor: theme.colors.surface,
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.divider,
+  },
+  buttonDisabled: { opacity: 0.6 },
   actionsContainer: {
     marginTop: theme.spacing[2],
   },

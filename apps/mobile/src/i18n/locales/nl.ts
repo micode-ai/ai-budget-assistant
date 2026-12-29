@@ -747,6 +747,12 @@ export default {
     },
   },
   expenseDetail: {
+    concerns: "Betreft",
+    project: "Project",
+    addMore: "Toevoegen",
+    showMore: "Nog {{count}}",
+    linksLoadFailed: "Sommige opties konden niet worden geladen. Controleer je verbinding.",
+    linksNotSaved: "De rest van de uitgave is opgeslagen. Dit niet:",
     homeEquivalentNote: 'Tegen de koers van vandaag',
     repeat: 'Vandaag herhalen',
     moveTitle: 'Naar account verplaatsen',
@@ -3670,6 +3676,7 @@ export default {
     fxApproximate: "Sommige rekeningen tellen niet mee in de kosten omdat hun wisselkoers onbekend is.",
     allProperties: "Alle woningen",
     reading: {
+      consumptionInvalid: "Voer het verbruik in als getal.",
       title: "Verbruiksmeting",
       add: "Verbruik toevoegen (kWh, m³, GJ)",
       property: "Woning (optioneel)",

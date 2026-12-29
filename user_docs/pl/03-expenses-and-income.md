@@ -219,6 +219,10 @@ Dotknij dowolny wydatek, aby zobaczyc jego pelne szczegoly:
 - **Usun** — usun wydatek (z potwierdzeniem)
 - **Przenieś na inne konto** — gdy wydatek trafił na złe konto. Jeśli ten sklep prawie zawsze jest zapisywany na innym Twoim koncie, aplikacja sama je zaproponuje — zaraz po zapisaniu i na ekranie wydatku: dotknij **Przenieś** albo ✕, jeśli wszystko się zgadza (wtedy aplikacja przestanie pytać o ten sklep na tym koncie)
 
+### Edycja wydatku
+
+Dotknij **Edytuj**, aby otworzyć formularz. Blok **Dotyczy** pokazuje w jednym miejscu, kogo lub czego dotyczy koszt: dziecka, zwierzęcia, samochodu albo projektu. Dotknij nazwy, aby ją wybrać; przy zwierzęciu i samochodzie poniżej otworzy się rodzaj kosztu. W części **Dodaj** znajdziesz to, czego wydatek jeszcze nie ma: lokalizację, zużycie, powtarzanie, dokumenty. Zmiany zapisują się dopiero po dotknięciu **Zapisz**, a **Anuluj** je cofa. Wyjątkiem są dokumenty: plik jest wysyłany od razu po wybraniu. Zwierzę, samochód i zużycie wymagają internetu; jeśli nie uda się ich zapisać, aplikacja o tym powie, a formularz pozostanie otwarty.
+
 ## Szczegoly przychodu
 
 Dotknij dowolny wpis przychodu, aby zobaczyc szczegoly:

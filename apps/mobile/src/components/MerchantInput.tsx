@@ -10,14 +10,20 @@ import { fontFamilies } from '@/theme/typography';
 interface MerchantInputProps {
   value: string;
   onChangeText: (text: string) => void;
+  /**
+   * One line for a form row that draws its own label: no box, right-aligned, and the suggestions
+   * only after the field was focused.
+   */
+  compact?: boolean;
 }
 
-export const MerchantInput: React.FC<MerchantInputProps> = ({ value, onChangeText }) => {
+export const MerchantInput: React.FC<MerchantInputProps> = ({ value, onChangeText, compact = false }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const getDistinctMerchants = useExpenseStore((s) => s.getDistinctMerchants);
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [suggesting, setSuggesting] = useState(!compact);
 
   const allMerchants = useMemo(() => getDistinctMerchants(), [getDistinctMerchants]);
   const suggestions = useMemo(() => {
@@ -29,11 +35,13 @@ export const MerchantInput: React.FC<MerchantInputProps> = ({ value, onChangeTex
   }, [allMerchants, value]);
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.label}>{t('expenses.merchant')}</Text>
+    <View style={compact ? styles.compactContainer : styles.container}>
+      {!compact && <Text style={styles.label}>{t('expenses.merchant')}</Text>}
       <View style={styles.inputRow}>
         <TextInput
-          style={[styles.input, styles.inputFlex]}
+          style={[compact ? styles.compactInput : styles.input, styles.inputFlex]}
+          accessibilityLabel={t('expenses.merchant')}
+          onFocus={() => setSuggesting(true)}
           value={value}
           onChangeText={onChangeText}
           placeholder={t('expenses.merchantPlaceholder')}
@@ -47,7 +55,7 @@ export const MerchantInput: React.FC<MerchantInputProps> = ({ value, onChangeTex
             receipts. Hidden when there is nothing to browse yet. */}
         {allMerchants.length > 0 && (
           <TouchableOpacity
-            style={styles.browseButton}
+            style={compact ? styles.compactBrowse : styles.browseButton}
             onPress={() => setPickerOpen(true)}
             accessibilityRole="button"
             accessibilityLabel={t('merchants.title')}
@@ -63,10 +71,13 @@ export const MerchantInput: React.FC<MerchantInputProps> = ({ value, onChangeTex
         onSelect={onChangeText}
         onClose={() => setPickerOpen(false)}
       />
-      {suggestions.length > 0 && (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+      {suggesting && suggestions.length > 0 && (
+        <ScrollView horizontal keyboardShouldPersistTaps="handled" showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
           {suggestions.map((m) => (
-            <TouchableOpacity key={m} style={styles.chip} onPress={() => onChangeText(m)}>
+            <TouchableOpacity key={m} style={styles.chip} onPress={() => {
+                onChangeText(m);
+                if (compact) setSuggesting(false);
+              }}>
               <Text style={styles.chipText} numberOfLines={1}>{m}</Text>
             </TouchableOpacity>
           ))}
@@ -106,6 +117,21 @@ const createStyles = (theme: Theme) => ({
     fontFamily: fontFamilies.regular,
     fontSize: 16,
     color: theme.colors.textPrimary,
+  },
+  compactContainer: { flex: 1, minWidth: 0 },
+  compactInput: {
+    paddingVertical: theme.spacing[3],
+    fontFamily: fontFamilies.medium,
+    fontSize: 16,
+    color: theme.colors.textPrimary,
+    textAlign: 'right' as const,
+  },
+  compactBrowse: {
+    width: 44,
+    height: 44,
+    marginRight: -theme.spacing[2],
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
   },
   chips: { gap: theme.spacing[2], paddingTop: theme.spacing[2] },
   chip: {

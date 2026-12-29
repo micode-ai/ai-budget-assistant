@@ -35,7 +35,7 @@ the scan confirm card.
 projectId | null)` updates memory, the local join table, and the server through
 `api.updateExpense(id, { projectId })`. Server-side, `update()` soft-deletes the existing link and
 upserts the new one; an explicit `null` clears. `UpdateExpenseDto.projectId` is `string | null`.
-Both the create form and the detail card render the shared `ProjectPicker`.
+The create form renders `ProjectPicker`; the edit form offers projects inside its Concerns block.
 
 **Changing the currency relabels, it never converts.** The edit-mode amount row is
 `[amount input][currency chip]`; the chip opens the `SUPPORTED_CURRENCIES` picker and the value goes
@@ -74,7 +74,33 @@ clamp, zoom around a point, the double-tap toggle, the wheel step — lives in t
 `receiptZoom.ts`, whose functions are `'worklet'`s so the phone runs them on the UI thread inside
 gesture callbacks; there is no component renderer in this repo, so that module carries the tests.
 
+## The edit form ([ABA-1081](https://github.com/micode-ai/ai-budget-assistant/issues/1124))
+
+`ExpenseDetailsCard` owns the drafts and the save; `ExpenseEditForm.tsx` next to it is only the view,
+so the phone screen and the desktop dialog get the same form. Children, pet, car and project are one
+block of chips (`ConcernsBlock.tsx`). Whatever the expense lacks is a chip in the "Add" row. The car,
+pet and utility fields live in `CostFields.tsx` and their state in `useVehicleCostDraft`,
+`usePetCostDraft` and `useUtilityReadingDraft` (all in `apps/mobile/src/hooks/`), shared with the
+view-mode sections, which stay on the screen outside edit mode.
+
 ## Invariants
+
+**Nothing in the edit form writes before Save.** Car, pet, reading and location used to write at once
+beside a visible Cancel. The location picker is a route, so with `draft=1` it returns the place through
+`apps/mobile/src/features/expenses/locationDraft.ts`. Documents are the one exception: a file uploads
+when picked.
+
+**The expense update settles before the online links are saved.** The server computes a reading's
+`unitPrice` from the stored amount, so a reading sent first is priced from the old one.
+
+**An untouched link draft never writes.** A manual pet write is stored as a person's decision, so
+re-saving a category rule's cost would detach it from the rule.
+
+**A link that failed to load is not "none".** Its chips are disabled and a retry line is shown;
+only a 404 (an expense the server has not received) counts as no link.
+
+**A failed link save keeps the form open.** The draft stays for a retry, and one alert names every part
+that was not saved, because the web dialog shows only the latest alert.
 
 **The viewer never lets the receipt leave the screen and always opens at fit.** Scale is clamped
 to 1×–5×, and translation is clamped per axis so the scaled image never shows empty space beside
@@ -176,3 +202,4 @@ by the part above the receipt discount — see [receipt-line-discounts](receipt-
 ABA-379 (expense currency editable; income followed under tech-debt `income-currency-not-editable`)
 · ABA-568 (receipt item regeneration, the merge suggestion, origin badges) · ABA-625 (the
 suggestion's pairing rules rewritten) · receipt zoom viewer ([ABA-700](https://github.com/micode-ai/ai-budget-assistant/issues/733)). · [ABA-885](https://github.com/micode-ai/ai-budget-assistant/issues/925) (edit a saved category split, not only delete it). · [ABA-886](https://github.com/micode-ai/ai-budget-assistant/issues/926) (a hand-edited line moves the total, in one transaction with the line; `totalPrice` finally sent).
+· [ABA-1081](https://github.com/micode-ai/ai-budget-assistant/issues/1124) (one Concerns block; the whole form is a draft until Save).

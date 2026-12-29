@@ -755,6 +755,12 @@ export default {
     },
   },
   expenseDetail: {
+    concerns: "Стосується",
+    project: "Проєкт",
+    addMore: "Додати",
+    showMore: "Ще {{count}}",
+    linksLoadFailed: "Не вдалося завантажити частину варіантів. Перевірте з’єднання.",
+    linksNotSaved: "Решту витрати збережено. Не збережено:",
     homeEquivalentNote: 'За сьогоднішнім курсом',
     repeat: 'Повторити сьогодні',
     moveTitle: 'Перенести на рахунок',
@@ -3690,6 +3696,7 @@ export default {
     fxApproximate: "Частину рахунків не враховано у вартості: невідомий курс їхньої валюти.",
     allProperties: "Усі об'єкти",
     reading: {
+      consumptionInvalid: "Введіть споживання числом.",
       title: "Показник лічильника",
       add: "Додати споживання (кВт·год, м³, ГДж)",
       property: "Об'єкт (необов'язково)",

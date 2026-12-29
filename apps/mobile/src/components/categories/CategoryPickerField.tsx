@@ -9,6 +9,7 @@ import { readableOn } from '@/theme/deriveAccent';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useIncomeStore } from '@/stores/incomeStore';
+import { FormRow } from '@/components/shared/FormRow';
 import { CategoryIcon } from '@/components/CategoryIcon';
 import { CreateCategoryModal } from '@/components/CreateCategoryModal';
 import { isDesktopWeb } from '@/components/webLayout.constants';
@@ -31,6 +32,8 @@ interface Props {
   clearable?: boolean;
   /** Offer "New category" (the edit cards never did). Default true. */
   allowCreate?: boolean;
+  /** One form row (label, chosen category, chevron) that opens the full list, instead of the chips. */
+  asRow?: boolean;
 }
 
 /**
@@ -45,6 +48,7 @@ export function CategoryPickerField({
   label,
   clearable = true,
   allowCreate = true,
+  asRow = false,
 }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -94,6 +98,7 @@ export function CategoryPickerField({
   const byId = useMemo(() => new Map(ofType.map((c) => [c.id, c])), [ofType]);
   const chips = ids.map((id) => byId.get(id)).filter((c): c is NonNullable<typeof c> => !!c);
 
+  const current = byId.get(value);
   const pick = (id: string) => onChange(clearable && id === value ? '' : id);
 
   // "All…" comes FIRST: at the end it sat past the right edge of the horizontal row, and when the
@@ -143,8 +148,17 @@ export function CategoryPickerField({
 
   return (
     <View>
-      {label ? <Text style={styles.label}>{label}</Text> : null}
-      {desktop ? (
+      {label && !asRow ? <Text style={styles.label}>{label}</Text> : null}
+      {asRow ? (
+        <FormRow icon="grid-outline" label={label ?? t('expenseDetail.category')} onPress={() => setShowAll(true)} isLast>
+          <View style={styles.rowValue}>
+            {current && <CategoryIcon icon={current.icon} size={16} color={current.color || theme.colors.primary} />}
+            <Text style={[styles.rowText, !current && styles.rowTextEmpty]} numberOfLines={1}>
+              {current ? getCategoryDisplayName(current, t) : t('common.uncategorized')}
+            </Text>
+          </View>
+        </FormRow>
+      ) : desktop ? (
         <View style={styles.wrapRow}>
           {allChip}
           {chips.map(renderChip)}
@@ -170,7 +184,9 @@ export function CategoryPickerField({
         selectedId={value}
         onSelect={(id) => {
           setShowAll(false);
-          onChange(id);
+          // The row has no chip to tap off, so choosing the current category again clears it.
+          if (asRow) pick(id);
+          else onChange(id);
         }}
         onClose={() => setShowAll(false)}
         onCreateNew={
@@ -209,6 +225,15 @@ const createStyles = (theme: Theme) => ({
     color: theme.colors.textSecondary,
     marginBottom: theme.spacing[2],
   },
+  rowValue: {
+    flex: 1,
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    justifyContent: 'flex-end' as const,
+    gap: theme.spacing[1.5],
+  },
+  rowText: { ...theme.textStyles.bodyMedium, color: theme.colors.textPrimary, flexShrink: 1 },
+  rowTextEmpty: { color: theme.colors.textSecondary },
   // Two rows: one showed about two categories on a phone (ABA-1056).
   scrollRow: { flexDirection: 'column' as const, gap: theme.spacing[2], paddingRight: theme.spacing[2] },
   row: { flexDirection: 'row' as const, gap: theme.spacing[2] },

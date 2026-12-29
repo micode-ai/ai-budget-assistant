@@ -598,6 +598,10 @@ Tik op een uitgave om de volledige details te bekijken:
 - **Verwijderen** — de uitgave verwijderen (met bevestiging)
 - **Naar een andere rekening verplaatsen** — voor een uitgave op de verkeerde rekening. Staat die winkel bijna altijd op een andere rekening van je, dan stelt de app die zelf voor — direct na het opslaan en op het uitgavescherm: tik op **Verplaatsen**, of op ✕ als hij goed staat (dan vraagt de app het niet meer voor die winkel op deze rekening)
 
+### Een uitgave bewerken
+
+Tik op **Bewerken** om het formulier te openen. **Betreft** laat op één plek zien voor wie of wat de uitgave is: een kind, een huisdier, een auto of een project. Tik op een naam om die te kiezen; bij een huisdier of auto opent het soort kosten eronder. Onder **Toevoegen** staat wat de uitgave nog niet heeft: locatie, verbruik, herhaling, documenten. Er wordt pas iets opgeslagen als je op **Opslaan** tikt, en **Annuleren** maakt je wijzigingen ongedaan. Documenten zijn de uitzondering: een bestand wordt meteen na het kiezen geüpload. Voor huisdier, auto en verbruik is internet nodig; als ze niet konden worden opgeslagen, meldt de app dat en blijft het formulier open.
+
 ## Inkomstendetails
 
 Tik op een inkomstenpost om de details te bekijken:

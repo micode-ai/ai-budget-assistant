@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useExpenseStore } from '@/stores/expenseStore';
+import { clearLocationPick, pendingLocationPick } from '@/features/expenses/locationDraft';
 import { useRecentPlacesStore } from '@/stores/recentPlacesStore';
 import { ExpenseMapView } from '@/components/map/ExpenseMapView';
 import { captureCurrentLocation, requestLocationPermission } from '@/services/locationCapture';
@@ -19,7 +20,7 @@ export default function ExpenseLocationScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, draft } = useLocalSearchParams<{ id: string; draft?: string }>();
   const { expenses, updateExpense } = useExpenseStore();
   const recents = useRecentPlacesStore((s) => s.recents);
   const addRecent = useRecentPlacesStore((s) => s.addRecent);
@@ -29,10 +30,15 @@ export default function ExpenseLocationScreen() {
     (e) => e.id === id || e.serverId === id || e.clientId === id || e.localId === id,
   );
 
-  const initial = expense?.location && !(expense.location.lat === 0 && expense.location.lng === 0)
-    ? { lat: expense.location.lat, lng: expense.location.lng }
+  // Opened from the edit form: the place goes back to that form, which saves it (or not).
+  const [pendingPick] = useState(() => (draft === '1' ? pendingLocationPick(expense?.id) : null));
+  useEffect(() => clearLocationPick, []);
+
+  const current = pendingPick ? pendingPick.initial : expense?.location;
+  const initial = current && !(current.lat === 0 && current.lng === 0)
+    ? { lat: current.lat, lng: current.lng }
     : null;
-  const initialName = expense?.location?.name ?? null;
+  const initialName = current?.name ?? null;
 
   const [pin, setPin] = useState<{ lat: number; lng: number } | null>(initial);
   // Set only when the pin came from a search result (a hand-placed pin has no name).
@@ -128,9 +134,9 @@ export default function ExpenseLocationScreen() {
     if (pin && (!coordsUnchanged || nameChanged)) {
       // Search results carry a name; a hand-placed pin does not (server + repo
       // clear locationName for a name-less object).
-      updateExpense(expense.id, {
-        location: { lat: pin.lat, lng: pin.lng, ...(pinName ? { name: pinName } : {}) },
-      });
+      const place = { lat: pin.lat, lng: pin.lng, ...(pinName ? { name: pinName } : {}) };
+      if (pendingPick) pendingPick.onPick(place);
+      else updateExpense(expense.id, { location: place });
     }
     router.back();
   };

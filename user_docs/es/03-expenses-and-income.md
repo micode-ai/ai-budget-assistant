@@ -219,6 +219,10 @@ Toca cualquier gasto para ver sus detalles completos:
 - **Eliminar** — eliminar el gasto (con confirmacion)
 - **Mover a otra cuenta** — para un gasto anotado en la cuenta equivocada. Si esa tienda casi siempre se anota en otra de tus cuentas, la app te la propone sola — justo después de guardar y en la pantalla del gasto: toca **Mover**, o ✕ si está donde debe (entonces la app deja de preguntar por esa tienda en esta cuenta)
 
+### Editar un gasto
+
+Toca **Editar** para abrir el formulario. **Corresponde a** muestra en un solo lugar para quién o para qué es el gasto: un hijo, una mascota, un coche o un proyecto. Toca un nombre para elegirlo; para una mascota o un coche, el tipo de gasto se abre debajo. En **Añadir** está lo que el gasto todavía no tiene: ubicación, consumo, repetición, documentos. Nada se guarda hasta que tocas **Guardar**, y **Cancelar** deshace los cambios. La excepción son los documentos: el archivo se sube en cuanto lo eliges. La mascota, el coche y el consumo necesitan conexión; si no se pudieron guardar, la app te avisa y el formulario sigue abierto.
+
 ## Detalles del ingreso
 
 Toca cualquier entrada de ingreso para ver los detalles:

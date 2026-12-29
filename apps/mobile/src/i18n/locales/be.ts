@@ -753,6 +753,12 @@ export default {
     },
   },
   expenseDetail: {
+    concerns: "Датычыцца",
+    project: "Праект",
+    addMore: "Дадаць",
+    showMore: "Яшчэ {{count}}",
+    linksLoadFailed: "Не ўдалося загрузіць частку варыянтаў. Праверце злучэнне.",
+    linksNotSaved: "Астатняе ў выдатку захавана. Не захавалася:",
     homeEquivalentNote: 'Па сённяшнім курсе',
     repeat: 'Паўтарыць сёння',
     moveTitle: 'Перанесці на рахунак',
@@ -3658,6 +3664,7 @@ export default {
     fxApproximate: "Частку рахункаў не ўлічана ў кошце: невядомы курс іх валюты.",
     allProperties: "Усе аб'екты",
     reading: {
+      consumptionInvalid: "Увядзіце спажыванне лікам.",
       title: "Паказанне лічыльніка",
       add: "Дадаць спажыванне (кВт·г, м³, ГДж)",
       property: "Аб'ект (неабавязкова)",

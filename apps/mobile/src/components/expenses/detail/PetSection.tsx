@@ -1,15 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import type { Expense, PetCostKind, PetCostLink } from '@budget/shared-types';
-import { api } from '@/services/api';
+import type { Expense } from '@budget/shared-types';
 import { showAlert } from '@/utils/alert';
 import { SheetDialog } from '@/components/SheetDialog';
-import { usePets } from '@/features/pets/usePets';
-import { PET_KINDS, petCostSummary } from '@/features/pets/petDisplay';
+import { FormChip } from '@/components/shared/FormChip';
+import { usePetCostDraft } from '@/hooks/usePetCostDraft';
+import type { LinkSaveResult } from '@/hooks/useExpenseLink';
+import { petCostSummary } from '@/features/pets/petDisplay';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
+import { PetKindFields } from './CostFields';
 
 interface Props {
   expense: Expense;
@@ -35,73 +37,29 @@ export function PetSection({ expense, canEdit }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const { allPets } = usePets();
-  const expenseId = expense.serverId ?? expense.id;
-
-  const [cost, setCost] = useState<PetCostLink | null>(null);
+  const draft = usePetCostDraft(expense);
+  const { cost, pets } = draft;
   const [sheetVisible, setSheetVisible] = useState(false);
-  const [petId, setPetId] = useState<string | null>(null);
-  const [kind, setKind] = useState<PetCostKind>('food');
   const [isSaving, setIsSaving] = useState(false);
 
-  useEffect(() => {
-    let cancelled = false;
-    setCost(null);
-    api
-      .getExpensePetCost(expenseId)
-      .then((r) => {
-        if (!cancelled) setCost(r.cost ?? null);
-      })
-      .catch((err) => {
-        // Offline, or an expense the server has not seen yet: no pet cost to show.
-        console.warn('Pet cost unavailable', err);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [expenseId]);
-
-  // A past pet is offered only on the expense that already belongs to it.
-  const pets = allPets.filter((p) => !p.archivedAt || p.id === cost?.petId);
   if (pets.length === 0 && !cost) return null;
   if (!cost && !canEdit) return null;
 
   const pet = cost ? pets.find((p) => p.id === cost.petId) : undefined;
 
   const open = () => {
-    setPetId(cost?.petId ?? pets[0]?.id ?? null);
-    setKind(cost?.kind ?? 'food');
+    draft.reset();
+    if (!cost) draft.pick(pets[0]?.id ?? null);
     setSheetVisible(true);
   };
 
-  const save = async () => {
-    if (!petId || isSaving) return;
+  const run = async (write: () => Promise<LinkSaveResult>) => {
+    if (isSaving) return;
     setIsSaving(true);
-    try {
-      await api.setPetCost(petId, expenseId, kind);
-      setCost({ petId, kind, source: null });
-      setSheetVisible(false);
-    } catch (e) {
-      const status = (e as { status?: number }).status;
-      console.warn('[pets] cost save failed:', e instanceof Error ? e.message : String(e));
-      showAlert(t('common.error'), status === 404 ? t('pets.notSyncedYet') : t('pets.saveFailed'));
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
-  const remove = async () => {
-    setIsSaving(true);
-    try {
-      await api.removePetCost(expenseId);
-      setCost(null);
-      setSheetVisible(false);
-    } catch (e) {
-      console.warn('[pets] cost remove failed:', e instanceof Error ? e.message : String(e));
-      showAlert(t('common.error'), t('pets.saveFailed'));
-    } finally {
-      setIsSaving(false);
-    }
+    const result = await write();
+    setIsSaving(false);
+    if (result.ok) setSheetVisible(false);
+    else showAlert(t('common.error'), result.message);
   };
 
   const summary = cost ? petCostSummary(pet?.name, t(`pets.kind_${cost.kind}`)) : null;
@@ -142,47 +100,34 @@ export function PetSection({ expense, canEdit }: Props) {
             <Text style={styles.fieldLabel}>{t('pets.whichPet')}</Text>
             <View style={styles.chips}>
               {pets.map((p) => (
-                <TouchableOpacity
+                <FormChip
                   key={p.id}
-                  style={[styles.chip, petId === p.id && styles.chipSelected]}
-                  onPress={() => setPetId(p.id)}
-                  accessibilityRole="radio"
-                  accessibilityState={{ selected: petId === p.id }}
-                >
-                  <Text style={[styles.chipText, petId === p.id && styles.chipTextSelected]}>{p.name}</Text>
-                </TouchableOpacity>
+                  role="radio"
+                  label={p.name}
+                  selected={draft.petId === p.id}
+                  onPress={() => draft.pick(p.id)}
+                />
               ))}
             </View>
           </>
         )}
-        <Text style={styles.fieldLabel}>{t('pets.kindLabel')}</Text>
-        <View style={styles.chips}>
-          {PET_KINDS.map((k) => (
-            <TouchableOpacity
-              key={k}
-              style={[styles.chip, kind === k && styles.chipSelected]}
-              onPress={() => setKind(k)}
-              accessibilityRole="radio"
-              accessibilityState={{ selected: kind === k }}
-            >
-              <Text style={[styles.chipText, kind === k && styles.chipTextSelected]}>{t(`pets.kind_${k}`)}</Text>
-            </TouchableOpacity>
-          ))}
+        <View style={styles.fields}>
+          <PetKindFields draft={draft} />
         </View>
         <View style={styles.actions}>
           <TouchableOpacity style={styles.cancelButton} onPress={() => setSheetVisible(false)}>
             <Text style={styles.cancelText}>{t('common.cancel')}</Text>
           </TouchableOpacity>
           <TouchableOpacity
-            style={[styles.saveButton, (!petId || isSaving) && styles.saveButtonDisabled]}
-            onPress={save}
-            disabled={!petId || isSaving}
+            style={[styles.saveButton, (!draft.petId || isSaving) && styles.saveButtonDisabled]}
+            onPress={() => run(draft.save)}
+            disabled={!draft.petId || isSaving}
           >
             <Text style={styles.saveText}>{t('common.save')}</Text>
           </TouchableOpacity>
         </View>
         {cost && (
-          <TouchableOpacity style={styles.deleteRow} onPress={remove} disabled={isSaving} accessibilityRole="button">
+          <TouchableOpacity style={styles.deleteRow} onPress={() => run(draft.remove)} disabled={isSaving} accessibilityRole="button">
             <Ionicons name="close-circle-outline" size={18} color={theme.colors.danger} />
             <Text style={styles.deleteText}>{t('pets.notPetCost')}</Text>
           </TouchableOpacity>
@@ -218,16 +163,7 @@ const createStyles = (theme: Theme) => ({
     gap: theme.spacing[2],
     marginBottom: theme.spacing[4],
   },
-  chip: {
-    paddingVertical: theme.spacing[2],
-    paddingHorizontal: theme.spacing[3],
-    borderRadius: theme.borderRadius.full,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-  },
-  chipSelected: { backgroundColor: theme.colors.primary, borderColor: theme.colors.primary },
-  chipText: { ...theme.textStyles.bodySm, color: theme.colors.textPrimary },
-  chipTextSelected: { color: theme.colors.textInverse },
+  fields: { marginBottom: theme.spacing[4] },
   actions: { flexDirection: 'row' as const, gap: theme.spacing[3] },
   cancelButton: {
     flex: 1,

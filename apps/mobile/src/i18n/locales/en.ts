@@ -750,6 +750,12 @@ export default {
     },
   },
   expenseDetail: {
+    concerns: "Concerns",
+    project: "Project",
+    addMore: "Add",
+    showMore: "{{count}} more",
+    linksLoadFailed: "Some options could not be loaded. Check your connection.",
+    linksNotSaved: "The rest of the expense is saved. This part is not:",
     homeEquivalentNote: "At today's rate",
     repeat: 'Repeat today',
     moveTitle: 'Move to account',
@@ -3677,6 +3683,7 @@ export default {
     fxApproximate: "Some bills were left out of the cost because their currency rate is unknown.",
     allProperties: "All properties",
     reading: {
+      consumptionInvalid: "Enter the consumption as a number.",
       title: "Utility reading",
       add: "Add consumption (kWh, m³, GJ)",
       property: "Property (optional)",

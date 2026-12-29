@@ -598,6 +598,10 @@ Tap any expense to view its full details:
 - **Delete** — remove the expense (with confirmation)
 - **Move to another account** — for an expense recorded on the wrong account. If that shop is almost always recorded on another of your accounts, the app suggests it by itself — right after you save and on the expense screen: tap **Move**, or ✕ if it belongs where it is (the app then stops asking about that shop on this account)
 
+### Editing an expense
+
+Tap **Edit** to open the form. **Concerns** shows in one place whom or what the cost is for: a child, a pet, a car or a project. Tap a name to choose it; for a pet or a car the kind of cost opens below. Under **Add** you will find what this expense does not have yet: location, consumption, repeat, documents. Nothing is stored until you tap **Save**, and **Cancel** undoes your changes. Documents are the exception: a file is uploaded as soon as you pick it. The pet, car and consumption need an internet connection; if they could not be saved, the app tells you and the form stays open.
+
 ## Income Details
 
 Tap any income entry to view details:

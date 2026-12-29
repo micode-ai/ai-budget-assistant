@@ -219,6 +219,10 @@ Appuyez sur une depense pour afficher ses details complets :
 - **Supprimer** — supprimer la depense (avec confirmation)
 - **Déplacer vers un autre compte** — pour une dépense enregistrée sur le mauvais compte. Si ce magasin est presque toujours enregistré sur un autre de vos comptes, l'application le propose d'elle-même — juste après l'enregistrement et sur l'écran de la dépense : touchez **Déplacer**, ou ✕ si elle est au bon endroit (l'application ne pose alors plus la question pour ce magasin sur ce compte)
 
+### Modifier une dépense
+
+Touchez **Modifier** pour ouvrir le formulaire. **Concerne** indique au même endroit pour qui ou pour quoi est la dépense : un enfant, un animal, une voiture ou un projet. Touchez un nom pour le choisir ; pour un animal ou une voiture, le type de dépense s’ouvre en dessous. Sous **Ajouter** se trouve ce que la dépense n’a pas encore : lieu, consommation, répétition, documents. Rien n’est enregistré avant **Enregistrer**, et **Annuler** annule vos modifications. Les documents font exception : un fichier est envoyé dès que vous le choisissez. L’animal, la voiture et la consommation nécessitent une connexion ; s’ils n’ont pas pu être enregistrés, l’application vous le signale et le formulaire reste ouvert.
+
 ## Details d'un revenu
 
 Appuyez sur une entree de revenu pour afficher les details :
