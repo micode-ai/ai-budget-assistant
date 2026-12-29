@@ -18,7 +18,7 @@ reading, and the AI chat answers questions from it.
 - Tests: `utility-stats.util.spec.ts`, `utilities.service.spec.ts`
 - Mobile: `app/utilities/index.tsx` (header registered in `app/_layout.tsx`), `src/services/utilities.api.ts`, `src/components/utilities/UtilityReadingSection.tsx` (the reading form on the expense detail screen `app/expense/[id].tsx` and the desktop `ExpenseDialog`; hidden for viewers when there is no reading); reached from the Settings reference list. User docs: `user_docs/<lang>/11-settings.md`, section *Utilities*
 
-- Cost by service: `service-cost.service.ts` (`GET /utilities/costs`), pure `common/utils/service-payments.ts` (`serviceCosts`, tested); mobile `ServiceCostsCard.tsx` + `useServiceCosts.ts`, on the Utilities screen and in Analytics (phone and desktop)
+- Cost by service: `service-cost.service.ts` (`GET /utilities/costs`), pure `common/utils/service-payments.ts` (`serviceCosts`) and `common/utils/detect-service.ts` (`detectService`), both tested; mobile `ServiceCostsCard.tsx`, `BillServicePicker.tsx` + `useServiceCosts.ts`, on the Utilities screen and in Analytics (phone and desktop)
 - Document reading: `utility-document.service.ts` (the call), `utility-document.util.ts` (prompt, schema, `normalizeUtilityDocument`, `normalizeBillDetails`)
 - Chat: `get_utility_bills` → `ai/services/ai-utility-tools.service.ts` → `UtilitiesService.getBills`, `utility-bills.util.ts` (`compareUtilityBills`)
 - Mobile: `BillReader.tsx`, `BillPeriodFields.tsx`, `BillBreakdown.tsx` in `src/components/utilities/`; the first two sit inside `UtilityReadingFields`, so create, edit and the reading sheet all have them
@@ -51,6 +51,13 @@ uses a pending payment of the same amount within 10 days of the due date. The co
 from them. `getCosts` covers the last 12 months by the month of payment: expenses with a reading, expenses tied to a
 service plan, plan payments marked paid with no expense, and other bills in `billsAndUtilities` as `other`.
 
+**Which service (ABA-1091).** An expense goes under the first that is known: the user's choice for it
+(`BillServiceRule`, key `e:<expense id>`), its reading's kind, the plan it pays, the user's choice for the supplier
+(key `p:<normalized supplier>`), its name (`detectService`), and `other` when it is in `billsAndUtilities`. So a phone
+or rent expense filed in the family's own category is counted. `none` means "not a bill": the expense is listed in
+`ignored`, from where it can be put back. `PUT /utilities/bill-service` writes both keys; the newest answer wins for
+the supplier, and an older answer for a single expense stays.
+
 **What is kept.** Period, meter readings and `fixedCost` are columns; the seller, tariff, contract end and every
 charge (`group`, `basis`, net unit price, gross) are the `bill` JSON. The model copies lines, the server adds
 them up: `chargesComplete` says whether they reach the printed total.
@@ -73,6 +80,8 @@ and can filter by one.
 
 ## Invariants
 
+- **Outside the bills category `detectService` accepts only a supplier, an unambiguous phrase or the whole name.** Common words ("woda", "telefon", "gas") count inside the category only, or groceries and fuel become bills.
+- **A choice is not remembered for the supplier when the expense is private, encrypted, or a bank notification without a merchant**: the key would show the text to other members, or be the same for every notification.
 - **The cost statistics count a payment once.** A plan payment without an expense is dropped when a recorded expense matches it (the plan's match window), and that expense goes under the plan's service. A reading's own kind wins over the plan's.
 - **With a property chosen, plain bills are left out**: they name no property.
 - **Nothing read from a document is saved without the user**, and the file leaves for the model only on a tap.
@@ -101,6 +110,7 @@ In Telegram only the first photo of a bill sent in several photos is read for co
 ## History
 
 [ABA-1089](https://github.com/micode-ai/ai-budget-assistant/issues/1132) — cost by service, with a card in Analytics.
+[ABA-1091](https://github.com/micode-ai/ai-budget-assistant/issues/1134) — the service is read from the name, the bills are listed, and a user can correct them.
 
 [ABA-1088](https://github.com/micode-ai/ai-budget-assistant/issues/1131) — an unpaid bill sent to the bot becomes a scheduled payment.
 

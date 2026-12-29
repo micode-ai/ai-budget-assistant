@@ -727,3 +727,4 @@ Newest last within each section.
 - 2026-12-29 ABA-1088: an unpaid utility bill sent to the Telegram bot becomes a one-payment plan, its consumption and file move to the expense when paid — `features/utility-bill-readings.md`.
 - 2026-12-29 ABA-1089: a plan offers to tie already recorded expenses to its payments, and services have a 12-month cost that needs no consumption (card on Utilities and in Analytics) — `features/utility-bill-readings.md`, `features/installment-plans.md`.
 - 2026-12-29 ABA-1090: a bill kept as a plan and as repeating expenses is one row in the monthly bills card, and an expense settles its own series before a name match — `features/bills-checklist.md`.
+- 2026-12-29 ABA-1091: cost by service reads the service from the supplier or description in any category, lists the bills behind each month, and remembers a user's correction for the supplier — `features/utility-bill-readings.md`.

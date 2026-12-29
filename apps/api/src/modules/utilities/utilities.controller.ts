@@ -4,7 +4,7 @@ import { ServiceCostService } from './service-cost.service';
 import { UtilityDocumentService } from './utility-document.service';
 import { AiUsageGuard } from '../subscriptions/guards/ai-usage.guard';
 import { TrackAiUsage } from '../subscriptions/decorators/track-ai-usage.decorator';
-import { ReadUtilityDocumentDto, UpsertUtilityReadingDto } from './dto';
+import { SetBillServiceDto, ReadUtilityDocumentDto, UpsertUtilityReadingDto } from './dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
 import { ViewerBlockGuard } from '../accounts/guards/account-role.guard';
@@ -36,6 +36,12 @@ export class UtilitiesController {
   @Get('costs')
   costs(@Req() req: AuthenticatedRequest, @Query('property') property?: string) {
     return this.serviceCosts.getCosts(req.accountId, req.user.currencyCode || 'USD', property || undefined);
+  }
+
+  @Put('bill-service')
+  @UseGuards(new ViewerBlockGuard())
+  setBillService(@Req() req: AuthenticatedRequest, @Body() dto: SetBillServiceDto) {
+    return this.serviceCosts.setService(req.accountId, req.user.id, dto.expenseId, dto.service);
   }
 
   @Get('readings/:expenseId')

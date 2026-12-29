@@ -117,6 +117,7 @@ export async function loadUserRecords(prisma: PrismaService, userId: string, own
     installmentPlans: () => prisma.installmentPlan.findMany({ where: mineOrOwned, include: { payments: true } }),
     wishlist: () => prisma.wishlistItem.findMany({ where: mineOrOwned }),
     spendingCaps: () => prisma.merchantSpendingCap.findMany({ where: mineOrOwned }),
+    billServiceRules: () => prisma.billServiceRule.findMany({ where: inOwned }),
     merchantRules: () => prisma.merchantCategoryRule.findMany({ where: inOwned }),
     productRules: () => prisma.productCategoryRule.findMany({ where: inOwned }),
     cardCycles: () => prisma.cardCycleSetting.findMany({ where: inOwned }),

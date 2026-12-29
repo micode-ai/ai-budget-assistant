@@ -506,6 +506,7 @@ model Account {
   inboundMailAddresses           InboundMailAddress[]
   inboundReceipts                InboundReceipt[]
   groupBudgetMirrors             ExpenseGroupMember[]            @relation("GroupBudgetMirrorAccount")
+  billServiceRules BillServiceRule[]
 
   @@map("accounts")
 }
@@ -3894,6 +3895,22 @@ model InstallmentPaymentBill {
   payment InstallmentPayment @relation(fields: [paymentId], references: [id], onDelete: Cascade)
 
   @@map("installment_payment_bills")
+}
+
+/// Which household service a bill is for, chosen by a user (ABA-1091).
+model BillServiceRule {
+  id        String   @id @default(uuid())
+  accountId String   @map("account_id")
+  /// `e:<expense id>` for one bill, `p:<normalized supplier>` for all of a supplier's bills.
+  key       String
+  /// `ServiceKind`, or `none` for "not a bill".
+  service   String
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@unique([accountId, key])
+  @@map("bill_service_rules")
 }
 
 // ---- Transaction comment threads (shared accounts) ----

@@ -1,10 +1,22 @@
-import { IsBoolean, IsIn, IsISO8601, IsNumber, IsObject, IsOptional, IsString, Matches, Max, MaxLength, Min } from 'class-validator';
+import { IsBoolean, IsIn, IsISO8601, IsNumber, IsObject, IsOptional, IsString, Matches, Max, MaxLength, Min, ValidateIf } from 'class-validator';
+import { SERVICE_KINDS } from '../../installments/dto';
 
 export const UTILITY_KINDS = ['electricity', 'gas', 'water', 'heating'] as const;
 export const UTILITY_UNITS = ['kwh', 'm3', 'gj'] as const;
 
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_METER = 10_000_000_000;
+
+export class SetBillServiceDto {
+  @IsString()
+  @MaxLength(64)
+  expenseId: string;
+
+  /** `none` = not a bill; `null` = decide by the name again. */
+  @ValidateIf((o: SetBillServiceDto) => o.service !== null)
+  @IsIn([...SERVICE_KINDS, 'none'])
+  service: string | null;
+}
 
 export class UpsertUtilityReadingDto {
   @IsIn(UTILITY_KINDS)

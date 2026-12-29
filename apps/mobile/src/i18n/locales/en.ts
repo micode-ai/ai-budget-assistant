@@ -3746,6 +3746,11 @@ export default {
   },
   utilities: {
     costs: {
+      pick: "What is this for? Other bills from this supplier will follow.",
+      notBill: "Not a bill",
+      ignored: "Not bills: {{count}}",
+      openExpense: "Open the expense",
+      untitled: "No name",
       title: "Bills by service",
       total: "Last 12 months: {{amount}}",
       open: "Details",

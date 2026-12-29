@@ -3759,6 +3759,11 @@ export default {
   },
   utilities: {
     costs: {
+      pick: "За что этот счёт? Другие счета этого продавца попадут туда же.",
+      notBill: "Это не счёт",
+      ignored: "Не счета: {{count}}",
+      openExpense: "Открыть расход",
+      untitled: "Без названия",
       title: "Счета по услугам",
       total: "За 12 месяцев: {{amount}}",
       open: "Подробнее",

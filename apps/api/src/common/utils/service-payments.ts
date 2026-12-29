@@ -66,64 +66,98 @@ export function matchPayments<P extends MatchPayment, E extends MatchExpense>(
 
 export interface CostPayment extends MatchPayment {
   service: string;
+  name: string;
   /** Null when it was paid before the plan was entered, so no expense is known. */
   expenseId: string | null;
 }
 
 export interface CostExpense extends MatchExpense {
+  title: string;
+  /** Chosen by a user for this one expense; `none` = not a bill. */
+  chosen: string | null;
   /** The kind of its utility reading, if it has one. */
   readingKind: string | null;
+  /** Chosen by a user for the supplier; `none` = not a bill. */
+  supplier: string | null;
+  /** Read from its name (`detectService`). */
+  detected: string | null;
+  /** In the bills category: shown under `other` when nothing says what it is for. */
+  inBills: boolean;
+}
+
+export interface CostBill {
+  expenseId: string | null;
+  title: string;
+  date: string;
+  amount: number;
 }
 
 export interface ServiceCosts {
   service: string;
   /** Oldest first; only months with a payment. */
-  months: { month: string; amount: number }[];
+  months: { month: string; amount: number; bills: CostBill[] }[];
   total: number;
 }
 
-const monthOf = (d: Date) => d.toISOString().slice(0, 7);
+const round = (n: number) => Math.round(n * 100) / 100;
+const dayOf = (d: Date) => d.toISOString().slice(0, 10);
 
 /**
- * What each service cost per month of payment. An expense counts once: under its reading's kind, else under the
- * plan it pays, else as `other`. A paid payment with no expense counts with its own amount, unless a bill that
- * matches it (`matchPayments`) is recorded: then that expense is it. `convert` returns null for an unknown rate.
+ * What each service cost per month of payment. An expense counts once, under the first of: the user's choice for
+ * it, its reading's kind, the plan it pays, the user's choice for the supplier, its name, `other`. A paid payment
+ * with no expense counts with its own amount, unless a bill that matches it (`matchPayments`) is recorded: then
+ * that expense is it. `convert` returns null for an unknown rate.
  */
 export function serviceCosts(
   payments: CostPayment[],
   expenses: CostExpense[],
   convert: (amount: number, currency: string) => number | null,
-  includeOther: boolean,
-): ServiceCosts[] {
-  const sums = new Map<string, Map<string, number>>();
-  const add = (service: string, date: Date, amount: number, currency: string) => {
+): { services: ServiceCosts[]; ignored: CostBill[] } {
+  const sums = new Map<string, Map<string, CostBill[]>>();
+  const bill = (expenseId: string | null, title: string, date: Date, amount: number, currency: string): CostBill | null => {
     const value = convert(amount, currency);
-    if (value === null || value <= 0) return;
-    const months = sums.get(service) ?? new Map<string, number>();
-    months.set(monthOf(date), (months.get(monthOf(date)) ?? 0) + value);
+    return value === null || value <= 0 ? null : { expenseId, title, date: dayOf(date), amount: value };
+  };
+  const add = (service: string, b: CostBill | null) => {
+    if (!b) return;
+    const months = sums.get(service) ?? new Map<string, CostBill[]>();
+    const month = b.date.slice(0, 7);
+    months.set(month, [...(months.get(month) ?? []), b]);
     sums.set(service, months);
   };
 
-  const serviceOf = new Map<string, string>();
-  for (const p of payments) if (p.expenseId) serviceOf.set(p.expenseId, p.service);
+  const planOf = new Map<string, string>();
+  for (const p of payments) if (p.expenseId) planOf.set(p.expenseId, p.service);
+  const own = (e: CostExpense) => e.chosen ?? e.readingKind ?? planOf.get(e.id) ?? e.supplier ?? e.detected ?? (e.inBills ? 'other' : null);
   const loose = payments.filter((p) => !p.expenseId);
-  const free = expenses.filter((e) => !serviceOf.has(e.id));
-  const matches = matchPayments(loose, free, (p, e) => e.readingKind === p.service);
-  for (const { payment, expense } of matches) serviceOf.set(expense.id, payment.service);
+  const free = expenses.filter((e) => !planOf.has(e.id) && own(e) !== null && own(e) !== 'none');
+  const matches = matchPayments(loose, free, (p, e) => own(e) === p.service);
   const matched = new Set(matches.map((m) => m.payment.id));
+  for (const { payment, expense } of matches) planOf.set(expense.id, payment.service);
 
-  for (const p of loose) if (!matched.has(p.id)) add(p.service, p.dueDate, p.amount, p.currencyCode);
+  for (const p of loose) if (!matched.has(p.id)) add(p.service, bill(null, p.name, p.dueDate, p.amount, p.currencyCode));
+  const ignored: CostBill[] = [];
   for (const e of expenses) {
-    const service = e.readingKind ?? serviceOf.get(e.id) ?? (includeOther ? 'other' : null);
-    if (service) add(service, e.date, e.amount, e.currencyCode);
+    const service = own(e);
+    if (service === null) continue;
+    const b = bill(e.id, e.title, e.date, e.amount, e.currencyCode);
+    if (service !== 'none') add(service, b);
+    else if (b) ignored.push(b);
   }
 
-  const round = (n: number) => Math.round(n * 100) / 100;
-  return [...sums.entries()]
-    .map(([service, months]) => ({
-      service,
-      months: [...months.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([month, amount]) => ({ month, amount: round(amount) })),
-      total: round([...months.values()].reduce((a, b) => a + b, 0)),
-    }))
-    .sort((a, b) => b.total - a.total);
+  const total = (bills: CostBill[]) => bills.reduce((sum, b) => sum + b.amount, 0);
+  const newest = (a: CostBill, b: CostBill) => b.date.localeCompare(a.date);
+  const shown = (b: CostBill) => ({ ...b, amount: round(b.amount) });
+  return {
+    services: [...sums.entries()]
+      .map(([service, months]) => ({
+        service,
+        months: [...months.entries()]
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([month, bills]) => ({ month, amount: round(total(bills)), bills: [...bills].sort(newest).map(shown) })),
+        total: round(total([...months.values()].flat())),
+      }))
+      .sort((a, b) => b.total - a.total),
+    ignored: ignored.sort(newest).map(shown),
+  };
 }

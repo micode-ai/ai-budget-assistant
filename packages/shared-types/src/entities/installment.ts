@@ -73,11 +73,22 @@ export interface InstallmentMatch {
   likely: boolean;
 }
 
+/** One payment in the cost of a service. `expenseId` is null for a plan payment with no recorded expense. */
+export interface ServiceBill {
+  expenseId: string | null;
+  title: string;
+  /** `YYYY-MM-DD` */
+  date: string;
+  amount: number;
+}
+
 /** What household services cost over the last 12 months, by the month of payment (`GET /utilities/costs`). */
 export interface ServiceCostSummary {
   currencyCode: string;
   fxApproximate: boolean;
   total: number;
   /** Dearest first. `months` are oldest first and only those with a payment. */
-  services: { service: ServiceKind; total: number; months: { month: string; amount: number }[] }[];
+  services: { service: ServiceKind; total: number; months: { month: string; amount: number; bills: ServiceBill[] }[] }[];
+  /** Expenses the user marked as not a bill, newest first. */
+  ignored: ServiceBill[];
 }

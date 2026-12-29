@@ -2,6 +2,7 @@ import { httpClient } from './http-client';
 import type {
   ReadUtilityDocumentRequest,
   ServiceCostSummary,
+  ServiceKind,
   UpsertUtilityReadingRequest,
   UtilityDocumentReading,
   UtilityReading,
@@ -22,6 +23,14 @@ export const utilitiesApi = {
   getServiceCosts(property?: string): Promise<ServiceCostSummary> {
     const qs = property ? `?property=${encodeURIComponent(property)}` : '';
     return httpClient.request<ServiceCostSummary>(`/utilities/costs${qs}`);
+  },
+
+  /** What a bill is for; `none` = not a bill. Also holds for the supplier's other bills. */
+  setBillService(expenseId: string, service: ServiceKind | 'none'): Promise<{ success: boolean }> {
+    return httpClient.request<{ success: boolean }>('/utilities/bill-service', {
+      method: 'PUT',
+      body: JSON.stringify({ expenseId, service }),
+    });
   },
 
   getUtilityReading(expenseId: string): Promise<UtilityReading | null> {

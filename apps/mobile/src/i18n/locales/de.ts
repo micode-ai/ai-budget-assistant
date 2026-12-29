@@ -3739,6 +3739,11 @@ export default {
   },
   utilities: {
     costs: {
+      pick: "Wofür ist diese Rechnung? Weitere Rechnungen dieses Anbieters folgen.",
+      notBill: "Keine Rechnung",
+      ignored: "Keine Rechnungen: {{count}}",
+      openExpense: "Ausgabe öffnen",
+      untitled: "Ohne Namen",
       title: "Rechnungen nach Leistung",
       total: "Letzte 12 Monate: {{amount}}",
       open: "Details",

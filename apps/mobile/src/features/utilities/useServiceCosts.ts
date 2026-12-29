@@ -13,6 +13,8 @@ export function useServiceCosts(property?: string) {
   const accountId = useAccountStore((s) => s.currentAccountId);
   const plans = useInstallmentStore((s) => s.plans);
   const [state, setState] = useState<{ key: string; costs: ServiceCostSummary } | null>(null);
+  const [version, setVersion] = useState(0);
+  const reload = useCallback(() => setVersion((n) => n + 1), []);
   const key = `${accountId}|${property ?? ''}`;
 
   useFocusEffect(
@@ -28,9 +30,11 @@ export function useServiceCosts(property?: string) {
       return () => {
         stale = true;
       };
-      // eslint-disable-next-line react-hooks/exhaustive-deps -- `plans` is the reload trigger
-    }, [accountId, property, key, plans]),
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- `plans` and `version` are reload triggers
+    }, [accountId, property, key, plans, version]),
   );
   // Another account's or property's figures are never shown while the new ones load.
-  return { costs: state?.key === key ? state.costs : null };
+  const costs = state?.key === key ? state.costs : null;
+  // Bills the user took out keep the card on screen, or they could not be put back.
+  return { costs: costs && (costs.services.length > 0 || costs.ignored.length > 0) ? costs : null, reload };
 }

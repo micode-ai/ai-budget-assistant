@@ -3735,6 +3735,11 @@ export default {
   },
   utilities: {
     costs: {
+      pick: "De que é esta fatura? As outras deste fornecedor vão para o mesmo sítio.",
+      notBill: "Não é uma fatura",
+      ignored: "Não são faturas: {{count}}",
+      openExpense: "Abrir a despesa",
+      untitled: "Sem nome",
       title: "Faturas por serviço",
       total: "Últimos 12 meses: {{amount}}",
       open: "Detalhes",

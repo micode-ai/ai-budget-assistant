@@ -3739,6 +3739,11 @@ export default {
   },
   utilities: {
     costs: {
+      pick: "Waarvoor is deze rekening? Andere rekeningen van deze leverancier volgen.",
+      notBill: "Geen rekening",
+      ignored: "Geen rekeningen: {{count}}",
+      openExpense: "Uitgave openen",
+      untitled: "Zonder naam",
       title: "Rekeningen per dienst",
       total: "Laatste 12 maanden: {{amount}}",
       open: "Details",

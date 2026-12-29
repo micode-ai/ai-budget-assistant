@@ -3759,6 +3759,11 @@ export default {
   },
   utilities: {
     costs: {
+      pick: "Za co jest ten rachunek? Inne rachunki tego sprzedawcy trafią tam samo.",
+      notBill: "To nie rachunek",
+      ignored: "To nie rachunki: {{count}}",
+      openExpense: "Otwórz wydatek",
+      untitled: "Bez nazwy",
       title: "Rachunki według usług",
       total: "Ostatnie 12 miesięcy: {{amount}}",
       open: "Szczegóły",

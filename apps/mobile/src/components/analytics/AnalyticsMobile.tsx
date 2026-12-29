@@ -80,7 +80,7 @@ export function AnalyticsMobile() {
   const childTotals = useChildrenMonthTotals({ activeOnly: true });
   const { vehicles } = useVehicles();
   const { pets } = usePets();
-  const { costs } = useServiceCosts();
+  const { costs, reload: reloadCosts } = useServiceCosts();
   const handleOpenSavings = (kind: 'discount' | 'deposit') =>
     savingsDetail.open(kind, drillDownParams.startDate, drillDownParams.endDate);
 
@@ -126,7 +126,7 @@ export function AnalyticsMobile() {
           <CommitmentsCard commitments={cashFlowAnalytics.commitments} currency={currency} />
         )}
         {billsChecklist && <BillsChecklistCard checklist={billsChecklist} />}
-        {costs && costs.services.length > 0 && <ServiceCostsCard costs={costs} variant="analytics" />}
+        {costs && <ServiceCostsCard costs={costs} variant="analytics" onChanged={reloadCosts} />}
         {needsWants && <NeedsWantsCard data={needsWants.data} reload={needsWants.reload} />}
         {cashFlowForecast && <CashFlowForecastCard forecast={cashFlowForecast} />}
         {monthMovers && <MonthMoversCard data={monthMovers} currency={currency} />}

@@ -2,10 +2,10 @@ import { matchPayments, serviceCosts, type CostExpense, type CostPayment } from 
 
 const d = (s: string) => new Date(`${s}T00:00:00.000Z`);
 const pay = (id: string, day: string, amount: number, over: Partial<CostPayment> = {}): CostPayment => ({
-  id, dueDate: d(day), amount, currencyCode: 'PLN', service: 'gas', expenseId: null, ...over,
+  id, dueDate: d(day), amount, currencyCode: 'PLN', service: 'gas', name: 'Gas plan', expenseId: null, ...over,
 });
 const exp = (id: string, day: string, amount: number, over: Partial<CostExpense> = {}): CostExpense => ({
-  id, date: d(day), amount, currencyCode: 'PLN', readingKind: null, ...over,
+  id, date: d(day), amount, currencyCode: 'PLN', title: id, chosen: null, readingKind: null, supplier: null, detected: null, inBills: true, ...over,
 });
 const same = (n: number) => n;
 
@@ -36,29 +36,46 @@ describe('matchPayments', () => {
 });
 
 describe('serviceCosts', () => {
+  const totals = (payments: CostPayment[], expenses: CostExpense[]) => serviceCosts(payments, expenses, same).services.map((s) => [s.service, s.total]);
+
   it('counts a linked, a matched and an unrecorded payment once each, under the service', () => {
-    const r = serviceCosts(
+    const { services } = serviceCosts(
       [pay('linked', '2026-10-15', 474, { expenseId: 'e1' }), pay('found', '2026-11-15', 691), pay('unknown', '2026-09-15', 300)],
       [exp('e1', '2026-10-14', 474), exp('e2', '2026-11-13', 691)],
-      same, true,
+      same,
     );
-    expect(r).toEqual([{ service: 'gas', total: 1465, months: [
-      { month: '2026-09', amount: 300 }, { month: '2026-10', amount: 474 }, { month: '2026-11', amount: 691 },
+    expect(services).toEqual([{ service: 'gas', total: 1465, months: [
+      { month: '2026-09', amount: 300, bills: [{ expenseId: null, title: 'Gas plan', date: '2026-09-15', amount: 300 }] },
+      { month: '2026-10', amount: 474, bills: [{ expenseId: 'e1', title: 'e1', date: '2026-10-14', amount: 474 }] },
+      { month: '2026-11', amount: 691, bills: [{ expenseId: 'e2', title: 'e2', date: '2026-11-13', amount: 691 }] },
     ] }]);
   });
 
-  it('puts a reading under its kind and the rest of the bills under other', () => {
-    const expenses = [exp('e1', '2026-12-16', 133.1, { readingKind: 'electricity' }), exp('e2', '2026-12-10', 50)];
-    expect(serviceCosts([], expenses, same, true).map((s) => [s.service, s.total])).toEqual([['electricity', 133.1], ['other', 50]]);
-    expect(serviceCosts([], expenses, same, false).map((s) => s.service)).toEqual(['electricity']);
+  it('takes the first of: own choice, reading, plan, supplier choice, name, other', () => {
+    const all = { chosen: 'water', readingKind: 'gas', supplier: 'phone', detected: 'rent' };
+    const plan = [pay('p', '2026-10-15', 10, { expenseId: 'e', service: 'heating' })];
+    const e = (over: Partial<CostExpense>) => [exp('e', '2026-10-15', 10, { ...all, ...over })];
+    expect(totals(plan, e({}))).toEqual([['water', 10]]);
+    expect(totals(plan, e({ chosen: null }))).toEqual([['gas', 10]]);
+    expect(totals(plan, e({ chosen: null, readingKind: null }))).toEqual([['heating', 10]]);
+    expect(totals([], e({ chosen: null, readingKind: null }))).toEqual([['phone', 10]]);
+    expect(totals([], e({ chosen: null, readingKind: null, supplier: null }))).toEqual([['rent', 10]]);
+    expect(totals([], [exp('e', '2026-10-15', 10)])).toEqual([['other', 10]]);
+    expect(totals([], [exp('e', '2026-10-15', 10, { inBills: false })])).toEqual([]);
+  });
+
+  it('keeps what is not a bill apart, so it can be brought back', () => {
+    const r = serviceCosts([], [exp('e', '2026-10-15', 10, { supplier: 'none' }), exp('f', '2026-10-15', 5, { supplier: 'none', chosen: 'gas' })], same);
+    expect(r.ignored.map((b) => b.expenseId)).toEqual(['e']);
+    expect(r.services.map((s) => s.service)).toEqual(['gas']);
   });
 
   it('one expense covering several payments counts once', () => {
-    const r = serviceCosts([pay('a', '2026-10-15', 100, { expenseId: 'e' }), pay('b', '2026-11-15', 100, { expenseId: 'e' })], [exp('e', '2026-10-10', 200)], same, true);
-    expect(r[0].total).toBe(200);
+    const r = [pay('a', '2026-10-15', 100, { expenseId: 'e' }), pay('b', '2026-11-15', 100, { expenseId: 'e' })];
+    expect(totals(r, [exp('e', '2026-10-10', 200)])).toEqual([['gas', 200]]);
   });
 
   it('leaves out an amount with an unknown rate', () => {
-    expect(serviceCosts([], [exp('e', '2026-10-10', 200)], () => null, true)).toEqual([]);
+    expect(serviceCosts([], [exp('e', '2026-10-10', 200)], () => null).services).toEqual([]);
   });
 });
