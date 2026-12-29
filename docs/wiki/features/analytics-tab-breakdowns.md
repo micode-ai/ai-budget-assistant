@@ -66,6 +66,8 @@ from the pure `weekdayPattern.ts`: occurrences are the weekday's calendar days i
 peak day's share of total spending (`analytics.peakDayShareInsight`). Rows come from `useFilteredTransactions` (planned, split-receivable and debt rows already excluded) and dates through `transactionDay`.
 Not done: tapping a bar to open a weekday-filtered transaction list, and category chips. Contract: weekday-spending-pattern (docs/contracts, local only).
 
+**Bills by service** ([ABA-1089](https://github.com/micode-ai/ai-budget-assistant/issues/1132)). `ServiceCostsCard` (phone and desktop) shows 12 months whatever the period picker says, in the display currency; hidden while loading, on a failed load and when there are no bills. See [utility-bill-readings](utility-bill-readings.md).
+
 **Habits** ([ABA-918](https://github.com/micode-ai/ai-budget-assistant/issues/958)). `HabitCostCard` (phone and desktop) lists merchants bought often in small amounts, from the pure
 `habitCost.ts` (`buildHabits`) via `useHabitCosts`. Window: the trailing 90 days, independent of the period picker. A habit has at least 12 purchases on at least 6 distinct weeks and a median ticket no
 more than twice the overall median; it shows visits, average ticket, a monthly figure and a yearly one. Invariant: the yearly figure is a projection, so copy always says "at this pace" and stays neutral.

@@ -2501,6 +2501,10 @@ Zie of een energierekening hoger werd doordat je meer verbruikte of doordat de p
 
 **Betaalschema's.** Heeft een leverancier (gas, stroom, internet, huur, verzekering…) je een tabel met betalingen gegeven, tik dan boven aan dit scherm op **Schema toevoegen**. Vul het in vanuit een foto of pdf (één AI-verzoek) of stel gelijke maandbetalingen in en pas daarna elke datum en elk bedrag aan. Aangevinkte regels zijn al betaald en maken geen uitgave aan. Je betaalt de leverancier zelf; de app herinnert je 3 dagen vooraf, op de dag zelf en 1 en 7 dagen erna als de betaling nog niet gemarkeerd is. Tik op **Volgende is betaald** om de uitgave vast te leggen, of koppel er een die al in je lijst staat. Open betalingen tellen mee in de budgetprognose, in wat je vandaag kunt uitgeven en in de prognose voor 30 dagen. Herhaalt dezelfde rekening zich al als uitgave, dan biedt het formulier aan de herhaling te stoppen.
 
+**Rekeningen per dienst.** De bovenste kaart laat zien wat elke dienst de laatste 12 maanden kostte: gas, stroom, water, internet en de rest. Tik op een dienst om de maanden te zien. Voorschotten en rekeningen zonder verbruik tellen ook mee; rekeningen uit de categorie **Rekeningen & nutsvoorzieningen** zonder bekende dienst staan onder **Overig**. Dezelfde kaart staat in **Analyse**.
+
+**Al vastgelegde uitgaven.** Staat een betaling uit het schema al bij je uitgaven, dan toont het schema die onder **Al vastgelegde uitgaven**. Vink de juiste aan en tik op **Selectie koppelen**: de betaling is dan betaald en er komt geen tweede uitgave bij.
+
 ## Gegevens & Rapporten
 
 ### Gegevens & Synchronisatie

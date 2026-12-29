@@ -211,6 +211,10 @@ Erkenne, ob eine Nebenkostenrechnung gestiegen ist, weil du mehr verbraucht hast
 
 **Zahlungspläne.** Wenn dir ein Anbieter (Gas, Strom, Internet, Miete, Versicherung…) eine Zahlungstabelle gegeben hat, tippe oben auf diesem Bildschirm auf **Plan hinzufügen**. Fülle ihn aus einem Foto oder PDF aus (eine KI-Anfrage) oder lege gleiche Monatszahlungen fest und ändere danach jedes Datum und jeden Betrag. Abgehakte Zeilen sind schon bezahlt und erzeugen keine Ausgabe. Du bezahlst den Anbieter selbst; die App erinnert dich 3 Tage vorher, am Tag selbst sowie 1 und 7 Tage danach, wenn die Zahlung noch nicht markiert ist. Tippe auf **Nächste Zahlung ist bezahlt**, um die Ausgabe zu erfassen, oder verknüpfe eine schon vorhandene. Offene Zahlungen zählen in der Budgetprognose, im heute verfügbaren Betrag und in der 30-Tage-Prognose. Wiederholt sich dieselbe Rechnung schon als Ausgabe, bietet das Formular an, die Wiederholung zu stoppen.
 
+**Rechnungen nach Leistung.** Die obere Karte zeigt, was jede Leistung in den letzten 12 Monaten gekostet hat: Gas, Strom, Wasser, Internet und der Rest. Tippe auf eine Leistung, um die Monate zu sehen. Abschläge und Rechnungen ohne Verbrauch zählen mit; Rechnungen aus der Kategorie **Rechnungen & Versorgungsleistungen** ohne bekannte Leistung stehen unter **Sonstiges**. Dieselbe Karte findest du unter **Analysen**.
+
+**Bereits erfasste Ausgaben.** Ist eine Zahlung des Plans schon in deinen Ausgaben, zeigt der Plan sie unter **Bereits erfasste Ausgaben**. Hake die richtigen an und tippe auf **Auswahl verknüpfen**: Die Zahlung gilt als bezahlt, eine zweite Ausgabe entsteht nicht.
+
 ## Daten & Berichte
 
 ### Daten & Synchronisierung

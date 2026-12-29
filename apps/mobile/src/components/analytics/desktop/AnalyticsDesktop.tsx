@@ -22,6 +22,8 @@ import { MonthMoversCard } from '../MonthMoversCard';
 import { SpendingCalendarCard } from '../SpendingCalendarCard';
 import { MonthCalendarCard } from '../MonthCalendarCard';
 import { BreakdownGrid } from './BreakdownGrid';
+import { ServiceCostsCard } from '@/components/utilities/ServiceCostsCard';
+import { useServiceCosts } from '@/features/utilities/useServiceCosts';
 import { useVehicles } from '@/features/vehicles/useVehicles';
 import { usePets } from '@/features/pets/usePets';
 import { useChildrenMonthTotals } from '@/features/children/useChildCosts';
@@ -135,6 +137,7 @@ export function AnalyticsDesktop() {
   const childTotals = useChildrenMonthTotals({ activeOnly: true });
   const { vehicles } = useVehicles();
   const { pets } = usePets();
+  const { costs } = useServiceCosts();
 
   // Task 7: both dialogs are a single boolean/optional slot, mirroring
   // `ExpensesDesktop`'s `selectedRowId`/`createKind` state — only one of
@@ -214,6 +217,7 @@ export function AnalyticsDesktop() {
               <CashFlowRow analytics={cashFlowAnalytics} currency={currency} />
 
               {billsChecklist && <BillsChecklistCard checklist={billsChecklist} />}
+              {costs && costs.services.length > 0 && <ServiceCostsCard costs={costs} variant="analytics" />}
               {needsWants && <NeedsWantsCard data={needsWants.data} reload={needsWants.reload} />}
               {cashFlowForecast && <CashFlowForecastCard forecast={cashFlowForecast} />}
 

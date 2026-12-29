@@ -16,6 +16,7 @@ rent and so on, with a different amount per date. It has `service` set and lives
 
 - `apps/api/src/modules/installments/installments.service.ts` — create, list, `markPaid`, `update`, `undoPayment`, `findByExpense`, `cancel`, `committedBetween`
 - `POST /installments/:id/payoff`, `GET /installments/:id/payoff-candidates` — early payoff (`payOff`, `payoffCandidates`); UI `InstallmentPayoffForm.tsx`, in place inside the detail
+- `GET /installments/:id/matches`, `POST /installments/:id/link` — recorded expenses that look like the plan's payments (`findMatches`, `linkExpenses`; pure `common/utils/service-payments.ts`); UI `PlanMatchesCard.tsx`, service plans only
 - `apps/api/src/modules/installments/installment-schedule.util.ts` — `buildSchedule`, `nthDueDate`
 - `apps/api/src/modules/installments/installment-reminder.cron.ts` — daily 09:00 push
 - `GET /installments/committed?from&to` — pending amounts per currency, the hook for safe-to-spend and the forecast
@@ -85,6 +86,8 @@ then forces `hydrateTransactions` so the booked expense shows up locally. A `deb
 
 - **Unpaid payments are an obligation in every forward figure**: Safe-to-Spend, the 30-day forecast and the budget projection. A new forward figure has to add them too. Plan-paid expenses stay out of the forecast's typical day.
 - **`planChanged` clears the chat, `sts:` and `cff:` caches** on every write, or the figures keep a paid payment for minutes.
+- **Matching only suggests; nothing is linked without a tap.** Same amount and currency within 15 days, each expense once. Only a match whose name or category fits starts ticked: an equal amount alone can be a coincidence.
+- **`linkExpenses` never moves an existing link**: it takes a pending payment or a paid one with no expense, locks the expense row like the payoff, and is all or nothing.
 - **Undoing a linked payment, or one paid before the plan, never offers to remove an expense.**
 - **The form offers to stop a repeating expense in the plan's category or with a word of its name** (`overlappingSeries`), because the two would count one bill twice. It is offered, never done silently.
 
@@ -125,6 +128,7 @@ then forces `hydrateTransactions` so the booked expense shows up locally. A `deb
 
 ## History
 
+- [ABA-1089](https://github.com/micode-ai/ai-budget-assistant/issues/1132) — tie already recorded expenses to a plan's payments.
 - [ABA-1088](https://github.com/micode-ai/ai-budget-assistant/issues/1131) — a payment can hold the bill it is for.
 - [ABA-1085](https://github.com/micode-ai/ai-budget-assistant/issues/1128) — advance-payment plans; unpaid payments in budgets, Safe-to-Spend and the forecast.
 - [ABA-1051](https://github.com/micode-ai/ai-budget-assistant/issues/1094) — pay off the rest of a plan with one expense.

@@ -17,6 +17,8 @@ import { openPaymentList } from '@/features/analytics/openPaymentList';
 import { useChildrenMonthTotals } from '@/features/children/useChildCosts';
 import { ChildrenAnalyticsCard } from '@/components/children/ChildrenAnalyticsCard';
 import { VehiclesAnalyticsCard } from '@/components/vehicles/VehiclesAnalyticsCard';
+import { ServiceCostsCard } from '@/components/utilities/ServiceCostsCard';
+import { useServiceCosts } from '@/features/utilities/useServiceCosts';
 import { useVehicles } from '@/features/vehicles/useVehicles';
 import { PetsAnalyticsCard } from '@/components/pets/PetsAnalyticsCard';
 import { usePets } from '@/features/pets/usePets';
@@ -78,6 +80,7 @@ export function AnalyticsMobile() {
   const childTotals = useChildrenMonthTotals({ activeOnly: true });
   const { vehicles } = useVehicles();
   const { pets } = usePets();
+  const { costs } = useServiceCosts();
   const handleOpenSavings = (kind: 'discount' | 'deposit') =>
     savingsDetail.open(kind, drillDownParams.startDate, drillDownParams.endDate);
 
@@ -123,6 +126,7 @@ export function AnalyticsMobile() {
           <CommitmentsCard commitments={cashFlowAnalytics.commitments} currency={currency} />
         )}
         {billsChecklist && <BillsChecklistCard checklist={billsChecklist} />}
+        {costs && costs.services.length > 0 && <ServiceCostsCard costs={costs} variant="analytics" />}
         {needsWants && <NeedsWantsCard data={needsWants.data} reload={needsWants.reload} />}
         {cashFlowForecast && <CashFlowForecastCard forecast={cashFlowForecast} />}
         {monthMovers && <MonthMoversCard data={monthMovers} currency={currency} />}

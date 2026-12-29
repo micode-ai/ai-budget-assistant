@@ -3390,6 +3390,12 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   servicePlans: {
+    matches: {
+      title: "Bereits erfasste Ausgaben",
+      hint: "Das sieht nach Zahlungen aus diesem Plan aus. Verknüpfe sie, damit nichts doppelt zählt.",
+      row: "{{date}} → Zahlung {{seq}}, fällig {{due}}",
+      link: "Auswahl verknüpfen: {{count}}",
+    },
     add: "Plan hinzufügen",
     title: "Zahlungspläne",
     newTitle: "Neuer Zahlungsplan",
@@ -3723,6 +3729,11 @@ export default {
     loadFailed: "Vermögen konnte nicht geladen werden.",
   },
   utilities: {
+    costs: {
+      title: "Rechnungen nach Leistung",
+      total: "Letzte 12 Monate: {{amount}}",
+      open: "Details",
+    },
     title: "Nebenkosten",
     settingsDesc: "Verbrauch und Einheitspreis von Strom, Gas, Wasser und Heizung",
     empty: "Noch keine Verbrauchswerte. Öffne eine Nebenkosten-Ausgabe und trage den Verbrauch (kWh, m³) ein, um den Einheitspreis im Zeitverlauf zu sehen.",

@@ -3397,6 +3397,12 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   servicePlans: {
+    matches: {
+      title: "Already recorded expenses",
+      hint: "These look like payments of this plan. Link them, so nothing is counted twice.",
+      row: "{{date}} → payment {{seq}}, due {{due}}",
+      link: "Link selected: {{count}}",
+    },
     add: "Add plan",
     title: "Payment plans",
     newTitle: "New payment plan",
@@ -3730,6 +3736,11 @@ export default {
     loadFailed: "Could not load your net worth.",
   },
   utilities: {
+    costs: {
+      title: "Bills by service",
+      total: "Last 12 months: {{amount}}",
+      open: "Details",
+    },
     title: "Utilities",
     settingsDesc: "Consumption and unit price of electricity, gas, water and heating",
     empty: "No utility readings yet. Open a utility bill expense and add its consumption (kWh, m³) to see the unit price over time.",

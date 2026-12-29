@@ -16,6 +16,7 @@ import {
 import { InstallmentsService } from './installments.service';
 import {
   CreateInstallmentPlanDto,
+  LinkInstallmentPaymentsDto,
   PayInstallmentDto,
   PayOffInstallmentDto,
   PayoffCandidatesQueryDto,
@@ -73,6 +74,17 @@ export class InstallmentsController {
     @Body() dto: PayInstallmentDto,
   ) {
     return this.service.markPaid(req.accountId, req.user.id, id, paymentId, dto);
+  }
+
+  @Get(':id/matches')
+  matches(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    return this.service.findMatches(req.accountId, req.user.id, id);
+  }
+
+  @Post(':id/link')
+  @UseGuards(new ViewerBlockGuard())
+  link(@Req() req: AuthenticatedRequest, @Param('id') id: string, @Body() dto: LinkInstallmentPaymentsDto) {
+    return this.service.linkExpenses(req.accountId, req.user.id, id, dto.links);
   }
 
   @Get(':id/payoff-candidates')

@@ -6743,6 +6743,7 @@ JWT + account context; writes are viewer-blocked. Expense ids are PK or `clientI
 | Method | Path | Purpose |
 |--------|------|---------|
 | `GET` | `/utilities/summary?property=Flat` | Per kind: months with consumption, cost (in the caller's `currencyCode`) and unit price; `yearOverYear` once a kind spans 12+ months; `priceNudge` when the latest month's unit price is more than 10% above the mean of up to three months before it (needs two priced months). Plus `properties` (every label) and `fxApproximate`. `property` filters by label. Planned and deleted expenses are left out |
+| `GET` | `/utilities/costs?property=Flat` | Cost of each household service over the last 12 months by month of payment, in the caller's `currencyCode`; needs no consumption |
 | `GET` | `/utilities/readings/:expenseId` | The expense's reading, or `null` |
 | `POST` | `/utilities/read-document` | `{ "expenseId": "…", "documentId": "…" }` for an attached document, `{ "expenseId": "…", "receipt": true }` for the scanned receipt saved with the expense (every photo of it), or `{ "name", "mimeType", "dataBase64" }` (PDF, JPEG, PNG, WebP, up to 5 MB). Reads a bill or a payment schedule with AI and stores nothing: `type` (`bill`, `payment_plan`, `other`), `kind`, period, `consumption`, `unit`, meter readings, gross `fixedCost`, `bill` (seller, tariff, contract end, every charge) and `payments`. Uses one AI request. `400`/`502` `document_unreadable`, `409` `documents_encrypted` for an encrypted account |
 | `PUT` | `/utilities/readings/:expenseId` | `{ "kind": "electricity", "consumption": 212.4, "unit": "kwh", "propertyLabel": "Flat" }`. `kind`: `electricity`, `gas`, `water`, `heating`; `unit`: `kwh`, `m3`, `gj`; `propertyLabel` up to 60 chars. Stores `unitPrice` = amount / consumption in the expense's own currency. Optional bill details: `periodStart`, `periodEnd`, `meterFrom`, `meterTo`, `fixedCost` (gross charges that do not depend on consumption) and `bill`; an absent field keeps the stored value, `null` clears it. With `fixedCost`, `unitPrice` = (amount − fixedCost) / consumption |
@@ -6758,6 +6759,8 @@ Purchases in instalments and advance payments for household services. See `docs/
 | `POST` | `/installments` | An even split (`totalAmount`, `paymentCount`, `intervalUnit`, `firstDueDate`) or a table: `{ "name": "Gas", "currencyCode": "PLN", "service": "gas", "payments": [{ "dueDate": "2027-01-01", "amount": 691 }] }`. A row with `"paid": true` books no expense |
 | `POST` | `/installments/:id/payments/:paymentId/pay` | `{ "date": "2027-01-01" }` books an expense; `{ "expenseId": "…" }` links a recorded one |
 | `POST` | `/installments/:id/payments/:paymentId/undo` | `{ "removeExpense": false }` makes the payment unpaid again |
+| `GET` | `/installments/:id/matches` | Recorded expenses that look like payments of the plan: same amount and currency within 15 days. `likely` = the name or category fits too |
+| `POST` | `/installments/:id/link` | `{ "links": [{ "paymentId": "…", "expenseId": "…" }] }` ties them; a pending payment becomes paid, no expense is created |
 | `PATCH` / `DELETE` | `/installments/:id` | Edit unpaid payments / cancel the plan |
 
 ---

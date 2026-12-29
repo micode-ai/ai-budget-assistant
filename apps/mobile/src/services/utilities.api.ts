@@ -1,6 +1,7 @@
 import { httpClient } from './http-client';
 import type {
   ReadUtilityDocumentRequest,
+  ServiceCostSummary,
   UpsertUtilityReadingRequest,
   UtilityDocumentReading,
   UtilityReading,
@@ -15,6 +16,12 @@ export const utilitiesApi = {
   getUtilitySummary(property?: string): Promise<UtilitySummary> {
     const qs = property ? `?property=${encodeURIComponent(property)}` : '';
     return httpClient.request<UtilitySummary>(`/utilities/summary${qs}`);
+  },
+
+  /** What each service cost over the last 12 months, consumption or not. */
+  getServiceCosts(property?: string): Promise<ServiceCostSummary> {
+    const qs = property ? `?property=${encodeURIComponent(property)}` : '';
+    return httpClient.request<ServiceCostSummary>(`/utilities/costs${qs}`);
   },
 
   getUtilityReading(expenseId: string): Promise<UtilityReading | null> {

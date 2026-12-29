@@ -23,6 +23,7 @@ import { getIntlLocale } from '@/i18n';
 import { toDateInputValue } from '@/utils/dateInput';
 import { serviceLabelKey } from '@/features/installments/servicePlan';
 import { InstallmentPlanEditForm } from './InstallmentPlanEditForm';
+import { PlanMatchesCard } from './PlanMatchesCard';
 import { InstallmentPayoffForm } from './InstallmentPayoffForm';
 
 interface Props {
@@ -177,6 +178,8 @@ export function InstallmentPlanDetail({ planId, onCancelled }: Props) {
           </View>
         ) : null}
       </View>
+
+      {canEdit && plan.service && plan.status !== 'cancelled' ? <PlanMatchesCard plan={plan} /> : null}
 
       <Text style={styles.sectionTitle}>{t('installments.schedule')}</Text>
       <View style={styles.card}>

@@ -3390,6 +3390,12 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   servicePlans: {
+    matches: {
+      title: "Dépenses déjà enregistrées",
+      hint: "Elles ressemblent aux paiements de cet échéancier. Associez-les pour que rien ne compte deux fois.",
+      row: "{{date}} → paiement {{seq}}, échéance {{due}}",
+      link: "Associer la sélection : {{count}}",
+    },
     add: "Ajouter",
     title: "Échéanciers",
     newTitle: "Nouvel échéancier",
@@ -3723,6 +3729,11 @@ export default {
     loadFailed: "Impossible de charger votre patrimoine.",
   },
   utilities: {
+    costs: {
+      title: "Factures par service",
+      total: "12 derniers mois : {{amount}}",
+      open: "Détails",
+    },
     title: "Factures d'énergie",
     settingsDesc: "Consommation et prix unitaire de l'électricité, du gaz, de l'eau et du chauffage",
     empty: "Aucun relevé pour l'instant. Ouvrez une dépense d'énergie et ajoutez sa consommation (kWh, m³) pour voir le prix unitaire dans le temps.",

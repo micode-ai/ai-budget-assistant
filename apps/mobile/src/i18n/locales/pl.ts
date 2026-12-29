@@ -3410,6 +3410,12 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   servicePlans: {
+    matches: {
+      title: "Już zapisane wydatki",
+      hint: "Wyglądają na płatności z tego planu. Powiąż je, żeby nic nie policzyło się podwójnie.",
+      row: "{{date}} → płatność {{seq}}, termin {{due}}",
+      link: "Powiąż wybrane: {{count}}",
+    },
     add: "Dodaj plan",
     title: "Plany płatności",
     newTitle: "Nowy plan płatności",
@@ -3743,6 +3749,11 @@ export default {
     loadFailed: "Nie udało się wczytać majątku.",
   },
   utilities: {
+    costs: {
+      title: "Rachunki według usług",
+      total: "Ostatnie 12 miesięcy: {{amount}}",
+      open: "Szczegóły",
+    },
     title: "Media",
     settingsDesc: "Zużycie i cena jednostkowa prądu, gazu, wody i ogrzewania",
     empty: "Brak odczytów. Otwórz wydatek za media i dodaj zużycie (kWh, m³), aby zobaczyć cenę jednostkową w czasie.",

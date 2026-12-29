@@ -3386,6 +3386,12 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   servicePlans: {
+    matches: {
+      title: "Despesas já registadas",
+      hint: "Parecem pagamentos deste plano. Associe-as para que nada conte duas vezes.",
+      row: "{{date}} → pagamento {{seq}}, prazo {{due}}",
+      link: "Associar selecionadas: {{count}}",
+    },
     add: "Adicionar plano",
     title: "Planos de pagamento",
     newTitle: "Novo plano de pagamento",
@@ -3719,6 +3725,11 @@ export default {
     loadFailed: "Não foi possível carregar o seu património.",
   },
   utilities: {
+    costs: {
+      title: "Faturas por serviço",
+      total: "Últimos 12 meses: {{amount}}",
+      open: "Detalhes",
+    },
     title: "Serviços domésticos",
     settingsDesc: "Consumo e preço unitário de eletricidade, gás, água e aquecimento",
     empty: "Ainda sem leituras. Abra uma despesa de serviços e adicione o consumo (kWh, m³) para ver o preço unitário ao longo do tempo.",

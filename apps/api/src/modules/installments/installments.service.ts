@@ -4,13 +4,16 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
 import {
   CreateInstallmentPlanDto,
+  LinkInstallmentPaymentDto,
   PayInstallmentDto,
   PayOffInstallmentDto,
   PayoffCandidatesQueryDto,
   UpdateInstallmentPlanDto,
 } from './dto';
 import { ExpensesService } from '../expenses/expenses.service';
-import { expensePayee, DUP_DAY_MS } from '../anomaly/anomaly-helpers.util';
+import type { InstallmentMatch } from '@budget/shared-types';
+import { matchPayments, PAYMENT_MATCH_DAYS } from '../../common/utils/service-payments';
+import { expensePayee, payeesLooselyMatch, DUP_DAY_MS } from '../anomaly/anomaly-helpers.util';
 import { CacheService } from '../../common/cache/cache.service';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
 import { resolveExpenseCategoryId } from '../expenses/expense-category-resolver.util';
@@ -308,6 +311,96 @@ export class InstallmentsService {
     if (used) throw new BadRequestException('This expense already pays an instalment');
   }
 
+  /**
+   * Recorded expenses that look like this plan's payments: those paid before the plan was entered, and those due
+   * by now. Suggestions only: `linkExpenses` runs on the user's choice.
+   */
+  async findMatches(accountId: string, userId: string, planId: string, now = new Date()): Promise<InstallmentMatch[]> {
+    const plan = await this.prisma.installmentPlan.findFirst({ where: { id: planId, accountId }, include: { payments: true } });
+    if (!plan) throw new NotFoundException('Installment plan not found');
+    if (plan.status === 'cancelled') return [];
+    const reach = PAYMENT_MATCH_DAYS * DUP_DAY_MS;
+    const open = plan.payments.filter(
+      (p) => !p.expenseId && (p.status === 'paid' || (p.status === 'pending' && p.dueDate.getTime() <= now.getTime() + reach)),
+    );
+    if (open.length === 0) return [];
+    const days = open.map((p) => p.dueDate.getTime());
+    const taken = await this.prisma.installmentPayment.findMany({
+      where: { accountId, status: 'paid', expenseId: { not: null } },
+      select: { expenseId: true },
+    });
+    const expenses = await this.prisma.expense.findMany({
+      where: {
+        accountId,
+        id: { notIn: taken.map((t) => t.expenseId as string) },
+        isDeleted: false,
+        isPlanned: false,
+        isDebt: false,
+        isDebtRepayment: false,
+        isSplitReceivable: false,
+        currencyCode: plan.currencyCode,
+        amount: { in: [...new Set(open.map((p) => Number(p.amount)))] },
+        date: { gte: new Date(Math.min(...days) - reach), lte: new Date(Math.max(...days) + reach + DUP_DAY_MS) },
+        OR: [{ isPrivate: false }, { userId }],
+      },
+      select: {
+        id: true, date: true, amount: true, currencyCode: true, merchant: true, description: true, categoryId: true,
+        category: { select: { systemKey: true } },
+      },
+      orderBy: { date: 'desc' },
+      take: 500,
+    });
+    const fits = (e: (typeof expenses)[number]) =>
+      payeesLooselyMatch(plan.name, expensePayee(e)) ||
+      (!!plan.categoryId && e.categoryId === plan.categoryId) ||
+      e.category?.systemKey === 'billsAndUtilities';
+    return matchPayments(
+      open.map((p) => ({ id: p.id, seq: p.seq, dueDate: p.dueDate, amount: Number(p.amount), currencyCode: plan.currencyCode })),
+      expenses.map((e) => ({ id: e.id, date: e.date, amount: Number(e.amount), currencyCode: e.currencyCode, row: e })),
+      (_, e) => fits(e.row),
+    )
+      .map(({ payment, expense }) => ({
+        paymentId: payment.id,
+        seq: payment.seq,
+        dueDate: formatDateOnly(payment.dueDate),
+        amount: payment.amount,
+        expense: {
+          id: expense.id,
+          date: formatDateOnly(expense.date),
+          title: expense.row.merchant || expense.row.description || '',
+        },
+        likely: fits(expense.row),
+      }))
+      .sort((a, b) => a.seq - b.seq);
+  }
+
+  /** Ties recorded expenses to payments: a pending one becomes paid, nothing is booked. All or none. */
+  async linkExpenses(accountId: string, userId: string, planId: string, links: LinkInstallmentPaymentDto[]) {
+    const plan = await this.prisma.installmentPlan.findFirst({ where: { id: planId, accountId }, include: { payments: true } });
+    if (!plan) throw new NotFoundException('Installment plan not found');
+    if (plan.status === 'cancelled') throw new BadRequestException('A cancelled plan cannot be edited');
+    const resolved: { paymentId: string; expense: { id: string; date: Date } }[] = [];
+    for (const link of links) {
+      if (!plan.payments.some((p) => p.id === link.paymentId)) throw new NotFoundException('Payment not found');
+      resolved.push({ paymentId: link.paymentId, expense: await this.linkableExpense(accountId, userId, link.expenseId, plan) });
+    }
+    await this.prisma.$transaction(async (tx) => {
+      for (const { paymentId, expense } of resolved) {
+        const linked = await tx.installmentPayment.updateMany({
+          where: { id: paymentId, planId, OR: [{ status: 'pending' }, { status: 'paid', expenseId: null }] },
+          data: { status: 'paid', paidAt: expense.date, expenseId: expense.id, payoffLinked: true },
+        });
+        if (linked.count === 0) throw new BadRequestException('Payment already has an expense');
+        await this.lockLinkedExpense(tx, accountId, expense.id, { id: { not: paymentId } });
+      }
+      const left = await tx.installmentPayment.count({ where: { planId, status: 'pending' } });
+      if (left === 0) await tx.installmentPlan.update({ where: { id: planId }, data: { status: 'completed' } });
+    });
+    for (const { paymentId, expense } of resolved) await this.bills?.moveToExpense(accountId, paymentId, expense.id);
+    this.planChanged(accountId);
+    return this.findOne(accountId, planId);
+  }
+
   /** Recorded expenses that could be the single transfer behind a payoff of this size and day. */
   async payoffCandidates(accountId: string, userId: string, planId: string, query: PayoffCandidatesQueryDto) {
     const plan = await this.prisma.installmentPlan.findFirst({
@@ -440,7 +533,7 @@ export class InstallmentsService {
         isSplitReceivable: false,
         AND: [{ OR: [{ id: rawId }, { clientId: rawId }] }, { OR: [{ isPrivate: false }, { userId }] }],
       },
-      select: { id: true, amount: true, currencyCode: true },
+      select: { id: true, amount: true, currencyCode: true, date: true },
     });
     if (!row) throw new BadRequestException('Expense not found');
     if (row.currencyCode !== plan.currencyCode) {
@@ -451,7 +544,7 @@ export class InstallmentsService {
       select: { id: true },
     });
     if (used) throw new BadRequestException('This expense already pays an instalment');
-    return { id: row.id, amount: Number(row.amount) };
+    return { id: row.id, amount: Number(row.amount), date: row.date };
   }
 
   /**

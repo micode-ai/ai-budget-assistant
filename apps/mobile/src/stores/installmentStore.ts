@@ -38,6 +38,8 @@ interface InstallmentState {
   cancelPlan: (planId: string) => Promise<void>;
   /** Pays every pending payment with one expense. */
   payOff: (planId: string, input: PayOffInstallmentInput) => Promise<InstallmentPlan>;
+  /** Ties already recorded expenses to payments of the plan. */
+  linkExpenses: (planId: string, links: { paymentId: string; expenseId: string }[]) => Promise<InstallmentPlan>;
   updatePlan: (planId: string, input: UpdateInstallmentPlanInput) => Promise<InstallmentPlan>;
   /** Returns a paid payment to unpaid, deleting its booked expense when `removeExpense`. */
   undoPayment: (planId: string, paymentId: string, removeExpense: boolean) => Promise<InstallmentPlan>;
@@ -168,6 +170,8 @@ export const useInstallmentStore = create<InstallmentState>((set, get) => {
     },
 
     payOff: (planId, input) => applyWrite(() => api.payOffInstallmentPlan(planId, input)),
+
+    linkExpenses: (planId, links) => applyWrite(() => api.linkInstallmentExpenses(planId, links)),
 
     updatePlan: (planId, input) => applyWrite(() => api.updateInstallmentPlan(planId, input)),
 

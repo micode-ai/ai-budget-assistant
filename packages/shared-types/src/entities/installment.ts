@@ -58,3 +58,23 @@ export interface InstallmentPlan {
   nextDueDate: string | null;
   payments: InstallmentPayment[];
 }
+
+/** A recorded expense that looks like a payment of the plan (`GET /installments/:id/matches`). */
+export interface InstallmentMatch {
+  paymentId: string;
+  seq: number;
+  dueDate: string;
+  amount: number;
+  expense: { id: string; date: string; title: string };
+  /** The name or the category fits too, not only the amount and the date. */
+  likely: boolean;
+}
+
+/** What household services cost over the last 12 months, by the month of payment (`GET /utilities/costs`). */
+export interface ServiceCostSummary {
+  currencyCode: string;
+  fxApproximate: boolean;
+  total: number;
+  /** Dearest first. `months` are oldest first and only those with a payment. */
+  services: { service: ServiceKind; total: number; months: { month: string; amount: number }[] }[];
+}

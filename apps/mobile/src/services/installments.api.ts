@@ -1,6 +1,7 @@
 import type {
   InstallmentPlan,
   InstallmentIntervalUnit,
+  InstallmentMatch,
   InstallmentPayoffCandidate,
   ServiceKind,
 } from '@budget/shared-types';
@@ -101,6 +102,18 @@ export const installmentsApi = {
     return httpClient.request<InstallmentPayoffCandidate[]>(
       `/installments/${encodeURIComponent(planId)}/payoff-candidates?date=${encodeURIComponent(date)}&amount=${amount}`,
     );
+  },
+
+  /** Recorded expenses that look like payments of this plan. */
+  getInstallmentMatches(planId: string) {
+    return httpClient.request<InstallmentMatch[]>(`/installments/${encodeURIComponent(planId)}/matches`);
+  },
+
+  linkInstallmentExpenses(planId: string, links: { paymentId: string; expenseId: string }[]) {
+    return httpClient.request<InstallmentPlan>(`/installments/${encodeURIComponent(planId)}/link`, {
+      method: 'POST',
+      body: JSON.stringify({ links }),
+    });
   },
 
   updateInstallmentPlan(id: string, dto: UpdateInstallmentPlanInput) {

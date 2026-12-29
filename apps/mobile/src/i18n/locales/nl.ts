@@ -3390,6 +3390,12 @@ export default {
   },
   // Instalment / BNPL plans on the Debts screen (ABA-914).
   servicePlans: {
+    matches: {
+      title: "Al vastgelegde uitgaven",
+      hint: "Dit lijken betalingen uit dit schema. Koppel ze, zodat niets dubbel telt.",
+      row: "{{date}} → betaling {{seq}}, vervalt {{due}}",
+      link: "Selectie koppelen: {{count}}",
+    },
     add: "Schema toevoegen",
     title: "Betaalschema's",
     newTitle: "Nieuw betaalschema",
@@ -3723,6 +3729,11 @@ export default {
     loadFailed: "Je vermogen kon niet worden geladen.",
   },
   utilities: {
+    costs: {
+      title: "Rekeningen per dienst",
+      total: "Laatste 12 maanden: {{amount}}",
+      open: "Details",
+    },
     title: "Energie en water",
     settingsDesc: "Verbruik en eenheidsprijs van elektriciteit, gas, water en verwarming",
     empty: "Nog geen metingen. Open een uitgave voor nutsvoorzieningen en voeg het verbruik (kWh, m³) toe om de eenheidsprijs in de tijd te zien.",

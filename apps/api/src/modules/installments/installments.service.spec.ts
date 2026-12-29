@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { CreateInstallmentPlanDto } from './dto';
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { InstallmentsService } from './installments.service';
 import { buildSchedule, formatDateOnly, nthDueDate, parseDateOnly } from './installment-schedule.util';
 
@@ -433,5 +433,84 @@ describe('CreateInstallmentPlanDto', () => {
     expect((await errors(base)).sort()).toEqual(['firstDueDate', 'intervalUnit', 'paymentCount', 'totalAmount']);
     expect(await errors({ ...base, payments: [{ dueDate: '1.1.2027', amount: 0 }] })).toEqual(['payments']);
     expect(await errors({ ...base, service: 'casino', payments: [{ dueDate: '2027-01-01', amount: 5 }] })).toEqual(['service']);
+  });
+});
+
+describe('InstallmentsService recorded expenses', () => {
+  const day = (s: string) => new Date(`${s}T00:00:00.000Z`);
+  const payment = (id: string, seq: number, status: string, due: string, expenseId: string | null = null) => ({
+    id, seq, status, dueDate: day(due), amount: 691, expenseId, paidAt: null,
+  });
+  const plan = {
+    id: 'p1', accountId: 'a1', name: 'Gas supplier', currencyCode: 'PLN', categoryId: 'c1', status: 'active', service: 'gas', paymentCount: 4,
+    firstDueDate: day('2026-10-15'),
+    payments: [
+      payment('paid', 1, 'paid', '2026-10-15'), payment('linked', 2, 'paid', '2026-11-15', 'e0'),
+      payment('due', 3, 'pending', '2026-12-15'), payment('later', 4, 'pending', '2027-03-15'),
+    ],
+  };
+  const row = (id: string, date: string, over: object = {}) => ({
+    id, date: day(date), amount: 691, currencyCode: 'PLN', merchant: 'Shop', description: null, categoryId: null, category: null, ...over,
+  });
+
+  function harness(rows: object[] = []) {
+    const tx = {
+      $queryRaw: jest.fn().mockResolvedValue([{ id: 'x' }]),
+      installmentPayment: {
+        updateMany: jest.fn().mockResolvedValue({ count: 1 }),
+        findFirst: jest.fn().mockResolvedValue(null),
+        count: jest.fn().mockResolvedValue(1),
+      },
+      installmentPlan: { update: jest.fn() },
+    };
+    const prisma = {
+      installmentPlan: { findFirst: jest.fn().mockResolvedValue(plan) },
+      installmentPayment: { findMany: jest.fn().mockResolvedValue([{ expenseId: 'e0' }]), findFirst: jest.fn().mockResolvedValue(null) },
+      expense: {
+        findMany: jest.fn().mockResolvedValue(rows),
+        findFirst: jest.fn().mockResolvedValue({ id: 'srv', amount: 691, currencyCode: 'PLN', date: day('2026-12-14') }),
+      },
+      $transaction: jest.fn(async (fn: (t: unknown) => unknown) => fn(tx)),
+    };
+    const { cache, hooks } = deps();
+    const bills = { moveToExpense: jest.fn() };
+    const svc = new InstallmentsService(prisma as never, cache as never, hooks as never, {} as never, bills as never);
+    return { svc, prisma, tx, hooks, bills };
+  }
+  const NOW = day('2026-12-29');
+
+  it('offers expenses for payments that have none and are due by now', async () => {
+    const { svc, prisma } = harness([row('oct', '2026-10-14', { categoryId: 'c1' }), row('dec', '2026-12-16')]);
+    const r = await svc.findMatches('a1', 'u1', 'p1', NOW);
+    expect(r.map((m) => [m.paymentId, m.expense.id, m.likely])).toEqual([['paid', 'oct', true], ['due', 'dec', false]]);
+    const { where } = prisma.expense.findMany.mock.calls[0][0];
+    expect(where).toMatchObject({
+      accountId: 'a1', isPlanned: false, isSplitReceivable: false, id: { notIn: ['e0'] }, OR: [{ isPrivate: false }, { userId: 'u1' }],
+    });
+    // The March payment is far ahead, so it does not widen the search.
+    expect(where.date.lte < day('2027-01-05')).toBe(true);
+  });
+
+  it('links the resolved expense, books nothing and moves the kept bill', async () => {
+    const { svc, tx, hooks, bills } = harness();
+    await svc.linkExpenses('a1', 'u1', 'p1', [{ paymentId: 'due', expenseId: 'local' }]);
+    expect(tx.installmentPayment.updateMany.mock.calls[0][0].data).toEqual({
+      status: 'paid', paidAt: day('2026-12-14'), expenseId: 'srv', payoffLinked: true,
+    });
+    expect(tx.$queryRaw).toHaveBeenCalled();
+    expect(hooks.onExpenseCreated).not.toHaveBeenCalled();
+    expect(bills.moveToExpense).toHaveBeenCalledWith('a1', 'due', 'srv');
+    expect(tx.installmentPlan.update).not.toHaveBeenCalled();
+  });
+
+  it('refuses a payment of another plan, one already tied and an expense taken meanwhile', async () => {
+    await expect(harness().svc.linkExpenses('a1', 'u1', 'p1', [{ paymentId: 'zz', expenseId: 'e' }])).rejects.toBeInstanceOf(NotFoundException);
+    const tied = harness();
+    tied.tx.installmentPayment.updateMany.mockResolvedValue({ count: 0 });
+    await expect(tied.svc.linkExpenses('a1', 'u1', 'p1', [{ paymentId: 'due', expenseId: 'e' }])).rejects.toBeInstanceOf(BadRequestException);
+    const taken = harness();
+    taken.tx.installmentPayment.findFirst.mockResolvedValue({ id: 'other' });
+    await expect(taken.svc.linkExpenses('a1', 'u1', 'p1', [{ paymentId: 'due', expenseId: 'e' }])).rejects.toBeInstanceOf(BadRequestException);
+    expect(taken.bills.moveToExpense).not.toHaveBeenCalled();
   });
 });

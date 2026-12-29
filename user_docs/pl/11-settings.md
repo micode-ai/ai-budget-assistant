@@ -211,6 +211,10 @@ Sprawdź, czy rachunek za media wzrósł, bo zużyłeś więcej, czy dlatego, ż
 
 **Plany płatności.** Jeśli dostawca (gaz, prąd, internet, czynsz, ubezpieczenie…) dał Ci tabelę wpłat, stuknij **Dodaj plan** u góry tego ekranu. Wypełnij go ze zdjęcia lub PDF (jedno zapytanie AI) albo ustaw równe wpłaty co miesiąc, a potem zmień dowolną datę i kwotę. Zaznaczone wiersze są już opłacone i nie tworzą wydatku. Dostawcy płacisz samodzielnie; aplikacja przypomni 3 dni wcześniej, w dniu płatności oraz 1 i 7 dni po terminie, jeśli płatność nie jest oznaczona. Stuknij **Następna płatność opłacona**, aby zapisać wydatek, albo powiąż ten, który już masz na liście. Nieopłacone wpłaty liczą się w prognozie budżetu, w kwocie do bezpiecznego wydania i w prognozie na 30 dni. Jeśli ten rachunek już powtarza się jako wydatek, formularz zaproponuje zatrzymanie powtarzania.
 
+**Rachunki według usług.** Górna karta pokazuje, ile kosztowała każda usługa w ostatnich 12 miesiącach: gaz, prąd, woda, internet i reszta. Stuknij usługę, żeby zobaczyć miesiące. Przedpłaty i rachunki bez zużycia też się liczą; rachunki z kategorii **Rachunki i media**, dla których usługa nie jest znana, trafiają do **Inne**. Ta sama karta jest w **Analityce**.
+
+**Już zapisane wydatki.** Jeśli płatność z planu jest już w wydatkach, plan pokaże ją w sekcji **Już zapisane wydatki**. Zaznacz właściwe i stuknij **Powiąż wybrane**: płatność będzie opłacona, a drugi wydatek nie powstanie.
+
 ## Dane i raporty
 
 ### Dane i synchronizacja

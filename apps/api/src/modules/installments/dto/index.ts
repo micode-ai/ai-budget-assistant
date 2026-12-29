@@ -112,6 +112,26 @@ export class PayInstallmentDto {
   expenseId?: string;
 }
 
+export class LinkInstallmentPaymentDto {
+  @IsString()
+  @MaxLength(64)
+  paymentId: string;
+
+  @IsString()
+  @MaxLength(64)
+  expenseId: string;
+}
+
+export class LinkInstallmentPaymentsDto {
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayMaxSize(120)
+  @IsObject({ each: true })
+  @ValidateNested({ each: true })
+  @Type(() => LinkInstallmentPaymentDto)
+  links: LinkInstallmentPaymentDto[];
+}
+
 export class PayOffInstallmentDto {
   /** Money that left the account; ignored when `expenseId` links an existing expense. */
   @IsNumber({ maxDecimalPlaces: 2 })

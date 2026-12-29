@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import type { UtilityKindStats, UtilitySummary, UtilityUnit } from '@budget/shared-types';
 import { InstallmentPlansSection } from '@/components/installments/InstallmentPlansSection';
+import { ServiceCostsCard } from '@/components/utilities/ServiceCostsCard';
+import { useServiceCosts } from '@/features/utilities/useServiceCosts';
 import { api } from '@/services/api';
 import { useTheme, useStyles, type Theme } from '@/theme';
 
@@ -21,6 +23,7 @@ export default function UtilitiesScreen() {
   const [summary, setSummary] = useState<UtilitySummary | null>(null);
   const [property, setProperty] = useState<string | undefined>(undefined);
   const [failed, setFailed] = useState(false);
+  const { costs } = useServiceCosts(property);
 
   const load = useCallback(async () => {
     try {
@@ -61,6 +64,7 @@ export default function UtilitiesScreen() {
           ))}
         </View>
       )}
+      {costs && costs.services.length > 0 && <ServiceCostsCard costs={costs} variant="screen" />}
       {summary?.kinds.length === 0 && <Text style={styles.muted}>{t('utilities.empty')}</Text>}
       {summary?.kinds.map((k) => (
         <KindCard key={`${k.kind}-${k.unit}`} stats={k} money={money} pctText={pctText} />

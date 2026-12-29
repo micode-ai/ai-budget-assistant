@@ -1,5 +1,6 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Post, Put, Query, Req, UseGuards } from '@nestjs/common';
 import { UtilitiesService } from './utilities.service';
+import { ServiceCostService } from './service-cost.service';
 import { UtilityDocumentService } from './utility-document.service';
 import { AiUsageGuard } from '../subscriptions/guards/ai-usage.guard';
 import { TrackAiUsage } from '../subscriptions/decorators/track-ai-usage.decorator';
@@ -15,6 +16,7 @@ export class UtilitiesController {
   constructor(
     private readonly utilities: UtilitiesService,
     private readonly documents: UtilityDocumentService,
+    private readonly serviceCosts: ServiceCostService,
   ) {}
 
   /** Reads a bill or a payment schedule for the user to check. Stores nothing. */
@@ -29,6 +31,11 @@ export class UtilitiesController {
   @Get('summary')
   summary(@Req() req: AuthenticatedRequest, @Query('property') property?: string) {
     return this.utilities.getSummary(req.accountId, req.user.currencyCode || 'USD', property || undefined);
+  }
+
+  @Get('costs')
+  costs(@Req() req: AuthenticatedRequest, @Query('property') property?: string) {
+    return this.serviceCosts.getCosts(req.accountId, req.user.currencyCode || 'USD', property || undefined);
   }
 
   @Get('readings/:expenseId')

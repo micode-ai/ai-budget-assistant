@@ -18,6 +18,7 @@ reading, and the AI chat answers questions from it.
 - Tests: `utility-stats.util.spec.ts`, `utilities.service.spec.ts`
 - Mobile: `app/utilities/index.tsx` (header registered in `app/_layout.tsx`), `src/services/utilities.api.ts`, `src/components/utilities/UtilityReadingSection.tsx` (the reading form on the expense detail screen `app/expense/[id].tsx` and the desktop `ExpenseDialog`; hidden for viewers when there is no reading); reached from the Settings reference list. User docs: `user_docs/<lang>/11-settings.md`, section *Utilities*
 
+- Cost by service: `service-cost.service.ts` (`GET /utilities/costs`), pure `common/utils/service-payments.ts` (`serviceCosts`, tested); mobile `ServiceCostsCard.tsx` + `useServiceCosts.ts`, on the Utilities screen and in Analytics (phone and desktop)
 - Document reading: `utility-document.service.ts` (the call), `utility-document.util.ts` (prompt, schema, `normalizeUtilityDocument`, `normalizeBillDetails`)
 - Chat: `get_utility_bills` → `ai/services/ai-utility-tools.service.ts` → `UtilitiesService.getBills`, `utility-bills.util.ts` (`compareUtilityBills`)
 - Mobile: `BillReader.tsx`, `BillPeriodFields.tsx`, `BillBreakdown.tsx` in `src/components/utilities/`; the first two sit inside `UtilityReadingFields`, so create, edit and the reading sheet all have them
@@ -46,6 +47,10 @@ uses a pending payment of the same amount within 10 days of the due date. The co
 `InstallmentPaymentBill` and move to the expense when the payment is marked paid (`PaymentBillService`).
 `isPlanned` was not used: it belongs to purchase requests, has no reminder and no way to mark it paid on desktop.
 
+**Cost by service (ABA-1089).** The unit-price statistics need a consumption, so an advance payment was missing
+from them. `getCosts` covers the last 12 months by the month of payment: expenses with a reading, expenses tied to a
+service plan, plan payments marked paid with no expense, and other bills in `billsAndUtilities` as `other`.
+
 **What is kept.** Period, meter readings and `fixedCost` are columns; the seller, tariff, contract end and every
 charge (`group`, `basis`, net unit price, gross) are the `bill` JSON. The model copies lines, the server adds
 them up: `chargesComplete` says whether they reach the printed total.
@@ -68,6 +73,8 @@ and can filter by one.
 
 ## Invariants
 
+- **The cost statistics count a payment once.** A plan payment without an expense is dropped when an expense with its amount is recorded within 15 days, and that expense goes under the plan's service. A reading's own kind wins over the plan's.
+- **With a property chosen, plain bills are left out**: they name no property.
 - **Nothing read from a document is saved without the user**, and the file leaves for the model only on a tap.
 - **A failed second read never costs the user the receipt**: at the AI limit, in an encrypted account or on an error the bot says the consumption was not read and still offers the expense.
 - **The customer's name, address and account numbers are never stored or logged**: the schema has no field for them, and `normalizeBillDetails` drops unknown fields from what the client sends back.
@@ -92,6 +99,8 @@ no chart library (the screen draws bars from plain views). WhatsApp and Slack st
 In Telegram only the first photo of a bill sent in several photos is read for consumption.
 
 ## History
+
+[ABA-1089](https://github.com/micode-ai/ai-budget-assistant/issues/1132) — cost by service, with a card in Analytics.
 
 [ABA-1088](https://github.com/micode-ai/ai-budget-assistant/issues/1131) — an unpaid bill sent to the bot becomes a scheduled payment.
 

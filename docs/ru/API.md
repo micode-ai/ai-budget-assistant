@@ -6678,6 +6678,7 @@ JWT + контекст аккаунта; изменения закрыты дл�
 | Метод | Путь | Назначение |
 |-------|------|------------|
 | `GET` | `/utilities/summary?property=Flat` | По каждому виду: месяцы с потреблением, стоимостью (в `currencyCode` пользователя) и ценой за единицу; `yearOverYear`, когда вид охватывает 12+ месяцев; `priceNudge`, когда цена за единицу в последнем месяце больше чем на 10% выше средней за предыдущие (до трёх) месяцы — нужно хотя бы два месяца с ценой. Плюс `properties` (все метки объектов) и `fxApproximate`. `property` фильтрует по метке. Запланированные и удалённые расходы не учитываются |
+| `GET` | `/utilities/costs?property=Flat` | Стоимость каждой услуги за последние 12 месяцев по месяцу оплаты, в `currencyCode` пользователя; потребление не нужно |
 | `GET` | `/utilities/readings/:expenseId` | Показание расхода или `null` |
 | `POST` | `/utilities/read-document` | `{ "expenseId": "…", "documentId": "…" }` для прикреплённого документа, `{ "expenseId": "…", "receipt": true }` для сохранённого с расходом чека (все его фото) или `{ "name", "mimeType", "dataBase64" }` (PDF, JPEG, PNG, WebP, до 5 МБ). Читает счёт или график платежей с помощью ИИ и ничего не сохраняет: `type` (`bill`, `payment_plan`, `other`), `kind`, период, `consumption`, `unit`, показания счётчика, `fixedCost` с налогом, `bill` (поставщик, тариф, конец договора, все начисления) и `payments`. Расходует один запрос ИИ. `400`/`502` `document_unreadable`, `409` `documents_encrypted` для зашифрованного счёта |
 | `PUT` | `/utilities/readings/:expenseId` | `{ "kind": "electricity", "consumption": 212.4, "unit": "kwh", "propertyLabel": "Flat" }`. `kind`: `electricity`, `gas`, `water`, `heating`; `unit`: `kwh`, `m3`, `gj`; `propertyLabel` до 60 символов. Сохраняет `unitPrice` = сумма / потребление в валюте самого расхода. Необязательные данные счёта: `periodStart`, `periodEnd`, `meterFrom`, `meterTo`, `fixedCost` (платежи с налогом, не зависящие от потребления) и `bill`; отсутствующее поле сохраняет прежнее значение, `null` очищает. При заданном `fixedCost` `unitPrice` = (сумма − fixedCost) / потребление |
@@ -6693,6 +6694,8 @@ JWT + контекст аккаунта; изменения закрыты дл�
 | `POST` | `/installments` | Равные части (`totalAmount`, `paymentCount`, `intervalUnit`, `firstDueDate`) или таблица: `{ "name": "Gas", "currencyCode": "PLN", "service": "gas", "payments": [{ "dueDate": "2027-01-01", "amount": 691 }] }`. Строка с `"paid": true` не создаёт расход |
 | `POST` | `/installments/:id/payments/:paymentId/pay` | `{ "date": "2027-01-01" }` создаёт расход; `{ "expenseId": "…" }` привязывает уже записанный |
 | `POST` | `/installments/:id/payments/:paymentId/undo` | `{ "removeExpense": false }` снова делает платёж неоплаченным |
+| `GET` | `/installments/:id/matches` | Записанные расходы, похожие на платежи плана: та же сумма и валюта в пределах 15 дней. `likely` — подходит и название или категория |
+| `POST` | `/installments/:id/link` | `{ "links": [{ "paymentId": "…", "expenseId": "…" }] }` привязывает их; неоплаченный платёж становится оплаченным, расход не создаётся |
 | `PATCH` / `DELETE` | `/installments/:id` | Изменить неоплаченные платежи / отменить план |
 
 ---
