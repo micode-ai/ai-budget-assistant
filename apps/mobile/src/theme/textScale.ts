@@ -14,7 +14,7 @@ export const TEXT_SIZE_MULTIPLIER: Record<TextSizeLevel, number> = {
   xlarge: 1.3,
 };
 
-/** The OS font scale and the in-app multiplier together never exceed this. */
+/** The OS font scale and the in-app multiplier together never exceed this, or the OS scale alone if it is larger. */
 export const MAX_COMBINED_TEXT_SCALE = 1.4;
 
 export function isTextSizeLevel(v: unknown): v is TextSizeLevel {
@@ -24,10 +24,11 @@ export function isTextSizeLevel(v: unknown): v is TextSizeLevel {
 /**
  * `maxFontSizeMultiplier` for native Text: React Native multiplies the style
  * size by the OS font scale, capped by this value. Capping at
- * MAX / userMultiplier keeps (OS scale x in-app multiplier) <= MAX.
+ * MAX / userMultiplier keeps (OS scale x in-app multiplier) <= MAX. An OS scale already above MAX is
+ * kept as it is: choosing a larger text must not make it smaller.
  */
-export function maxOsFontScaleFor(level: TextSizeLevel): number {
-  return Math.max(1, MAX_COMBINED_TEXT_SCALE / TEXT_SIZE_MULTIPLIER[level]);
+export function maxOsFontScaleFor(level: TextSizeLevel, osScale = 1): number {
+  return Math.max(1, Math.max(MAX_COMBINED_TEXT_SCALE, osScale) / TEXT_SIZE_MULTIPLIER[level]);
 }
 
 /** Scale `fontSize` and an explicit `lineHeight` of a flattened style. */

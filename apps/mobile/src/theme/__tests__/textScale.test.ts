@@ -24,12 +24,19 @@ describe('textScale', () => {
     }
   });
 
+  it('a larger choice never shrinks the text of a large OS scale', () => {
+    const os = 1.8;
+    for (const lvl of ['large', 'xlarge'] as const) {
+      expect(Math.min(os, maxOsFontScaleFor(lvl, os)) * TEXT_SIZE_MULTIPLIER[lvl]).toBeGreaterThanOrEqual(os - 1e-9);
+    }
+  });
+
   it('validates stored values', () => {
     expect(isTextSizeLevel('large')).toBe(true);
     expect(isTextSizeLevel('huge')).toBe(false);
   });
 
-  it('the multiplier is applied through the token (Text.render), not per component', () => {
+  it('the multiplier is applied where Text is installed, not per component', () => {
     const src = fs.readFileSync(path.join(__dirname, '..', 'installTextScale.ts'), 'utf8');
     expect(src).toContain('scaleTextStyle');
     const root = path.join(__dirname, '..', '..');

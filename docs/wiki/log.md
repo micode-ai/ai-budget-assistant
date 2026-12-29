@@ -733,3 +733,4 @@ Newest last within each section.
 - 2026-12-29 ABA-1094: about 55 bugs found by the docs audit fixed; the recovery key now restores access and an encrypted account no longer sends readable text while locked — `features/e2ee-write-contract.md`, `features/scheduled-chart-digest.md`, `features/purchase-requests.md`.
 - 2026-12-29 ABA-1095: a sync sends pending expenses and incomes of every account, and planned expenses; the chip counted them but nothing sent them — `features/offline-first-sync.md`.
 - 2026-12-29 ABA-1096: Alerts screen tabs are a scrolling row of chips with unread counts, "Mark all read" is an icon — `features/notification-history.md`.
+- 2026-12-29 ABA-1097: the text size setting did nothing on phones, because native `Text` has no `render` to wrap; it now replaces the export — `features/text-size-setting.md`.
