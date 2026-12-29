@@ -18,6 +18,7 @@ A view stores kind (all/expenses/income), a RELATIVE period, search text, catego
 - Never store fixed dates — "this month" must stay this month next month.
 - Store resets on logout (`authSessionActions`); persisted rows stay under their own scoped key.
 - A new filter on the screen must be added to `ScreenFilterState`/`SavedView` and `parseStoredViews`, or it is silently not saved.
+- Desktop: saved views, the payment filter and the checked counter share ONE wrapping row in `ExpensesDesktop` (ABA-1099). A new filter strip joins that row; the row owns the side padding, so a strip adds none (`SavedViewsBar` takes `inline`).
 
 ## Known gaps
 No amount-range or tag filter (they do not exist on the screen). Not synced across devices. Desktop shows the bar above the list rather than in a left rail.

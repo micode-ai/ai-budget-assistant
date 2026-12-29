@@ -358,18 +358,22 @@ export function ExpensesDesktop() {
 
       <PostSaveHintSlot landing="transactions" onShown={onTopHintShown} containerStyle={styles.topHint} />
 
-      <SavedViewsBar
-        state={savedViewState}
-        snapshot={captureView(savedViewState)}
-        onApply={applySavedView}
-        filterVisit={filterVisit}
-        hintSuppressed={savedViewsHintSuppressed}
-        onHintShown={onSavedViewsHintShown}
-        onHintNode={onSavedViewsHintNode}
-      />
+      {/* One row: three separate strips left most of a wide screen empty (ABA-1099). */}
+      <View style={styles.filterRow}>
+        <SavedViewsBar
+          inline
+          state={savedViewState}
+          snapshot={captureView(savedViewState)}
+          onApply={applySavedView}
+          filterVisit={filterVisit}
+          hintSuppressed={savedViewsHintSuppressed}
+          onHintShown={onSavedViewsHintShown}
+          onHintNode={onSavedViewsHintNode}
+        />
 
-      {activeTab === 'expenses' && <PaymentFilterBar narrow={narrowExpenses} />}
-      {activeTab === 'expenses' && <ClearedBar />}
+        {activeTab === 'expenses' && <PaymentFilterBar narrow={narrowExpenses} />}
+        {activeTab === 'expenses' && <ClearedBar />}
+      </View>
 
       {collapsed && dropdownOpen && <FacetRail layout="row" {...facetRailProps} />}
 
@@ -574,6 +578,13 @@ const createStyles = (theme: Theme) => ({
   topHint: {
     paddingHorizontal: theme.spacing[4],
     paddingTop: theme.spacing[3],
+  },
+  filterRow: {
+    flexDirection: 'row' as const,
+    flexWrap: 'wrap' as const,
+    alignItems: 'center' as const,
+    columnGap: theme.spacing[2],
+    paddingHorizontal: theme.spacing[4],
   },
   pageScroll: {
     flex: 1,

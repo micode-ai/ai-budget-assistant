@@ -39,6 +39,8 @@ interface Props {
   onHintNode?: (node: ReactNode | null) => void;
   /** Phone: offer saving only once something beyond the period is filtered, so no row is spent on it. */
   saveOnlyWhenNarrowed?: boolean;
+  /** Desktop: takes only its own width, to share one row with the other filters (the host pads it). */
+  inline?: boolean;
 }
 
 /**
@@ -47,7 +49,7 @@ interface Props {
  * Tap = apply, long-press = rename / delete. Saving uses an inline name field
  * (Alert.prompt is iOS-only).
  */
-export function SavedViewsBar({ state, snapshot, onApply, filterVisit, hintSuppressed = false, onHintShown, onHintNode, saveOnlyWhenNarrowed = false }: Props) {
+export function SavedViewsBar({ state, snapshot, onApply, filterVisit, hintSuppressed = false, onHintShown, onHintNode, saveOnlyWhenNarrowed = false, inline = false }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const userId = useAuthStore((s) => s.user?.id);
@@ -141,8 +143,13 @@ export function SavedViewsBar({ state, snapshot, onApply, filterVisit, hintSuppr
     ]);
 
   return (
-    <View style={styles.wrap}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
+    <View style={[styles.wrap, inline && styles.wrapInline]}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={inline && styles.scrollInline}
+        contentContainerStyle={[styles.row, inline && styles.rowInline]}
+      >
         {views.map((v) => {
           const active = viewMatches(v, state);
           return (
@@ -187,7 +194,7 @@ export function SavedViewsBar({ state, snapshot, onApply, filterVisit, hintSuppr
         </View>
       )}
       {editing && (
-        <View style={styles.editRow}>
+        <View style={[styles.editRow, inline && styles.editRowInline]}>
           <TextInput
             autoFocus
             value={name}
@@ -212,6 +219,10 @@ export function SavedViewsBar({ state, snapshot, onApply, filterVisit, hintSuppr
 
 const styles = StyleSheet.create({
   wrap: { paddingVertical: 4 },
+  wrapInline: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1, maxWidth: '100%' },
+  scrollInline: { flexGrow: 0, flexShrink: 1 },
+  rowInline: { paddingHorizontal: 0 },
+  editRowInline: { width: 300, paddingHorizontal: 0, paddingTop: 0 },
   row: { paddingHorizontal: 16, gap: 8, alignItems: 'center' },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16, borderWidth: 1, maxWidth: 200 },
   chipText: { fontSize: 13, fontFamily: fontFamilies.medium },

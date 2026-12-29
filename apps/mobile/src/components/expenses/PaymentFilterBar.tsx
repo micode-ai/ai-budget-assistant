@@ -100,7 +100,7 @@ export function PaymentFilterBar({ narrow }: { narrow?: (list: Expense[]) => Exp
 }
 
 const styles = StyleSheet.create({
-  wrapper: { paddingHorizontal: 16, paddingVertical: 4 },
+  wrapper: { paddingVertical: 4, flexShrink: 1 },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
   chip: {
     flexDirection: 'row',

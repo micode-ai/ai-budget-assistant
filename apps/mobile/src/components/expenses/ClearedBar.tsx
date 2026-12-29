@@ -87,7 +87,7 @@ export function ClearedBar() {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 6 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, marginLeft: 'auto', flexShrink: 1, paddingVertical: 4 },
   text: { fontSize: 13, fontFamily: fontFamilies.medium },
   actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', flexShrink: 1, gap: 12 },
   rangeChip: { flexDirection: 'row', alignItems: 'center', gap: 4 },
