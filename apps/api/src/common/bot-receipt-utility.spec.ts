@@ -1,5 +1,5 @@
 import type { UtilityDocumentReading } from '@budget/shared-types';
-import { BotReceiptUtilityService, utilityReadingInput } from './bot-receipt-utility';
+import { BotReceiptUtilityService, pickBillTwin, utilityReadingInput, type TwinRow } from './bot-receipt-utility';
 
 const BILL = {
   type: 'bill', kind: 'electricity', consumption: 85, unit: 'kwh', periodStart: '2026-11-12', periodEnd: '2026-12-12',
@@ -27,12 +27,13 @@ function setup(over: { role?: string | null; repeat?: boolean; createFails?: boo
     user: { findUnique: jest.fn().mockResolvedValue({ timezone: 'Europe/Warsaw' }) },
     accountMember: { findFirst: jest.fn().mockResolvedValue(over.role === null ? null : { role: over.role ?? 'editor' }) },
     category: { findFirst: jest.fn().mockResolvedValue({ id: 'bills' }) },
-    expense: { findFirst: jest.fn().mockResolvedValue(over.repeat ? { id: 'e1' } : null) },
+    expense: { findMany: jest.fn().mockResolvedValue([]), findFirst: jest.fn().mockResolvedValue(over.repeat ? { id: 'e1' } : null) },
   };
+  const docs = { add: jest.fn().mockResolvedValue({}) };
   const svc = new BotReceiptUtilityService(
-    documents as never, utilities as never, installments as never, usage as never, prisma as never, cache as never,
+    documents as never, utilities as never, installments as never, usage as never, prisma as never, cache as never, docs as never,
   );
-  return { svc, documents, utilities, installments, usage, prisma };
+  return { svc, documents, utilities, installments, usage, prisma, docs };
 }
 const FILE = { userId: 'u1', accountId: 'a1', base64: 'eA==', mimeType: 'application/pdf' };
 const OWNER = { userId: 'u1', accountId: 'a1' };
@@ -51,7 +52,56 @@ describe('utilityReadingInput', () => {
   });
 });
 
+describe('pickBillTwin', () => {
+  const bill = { merchant: 'Power Ltd', provider: 'Power Trade', amount: 133.1, currencyCode: 'PLN', date: '2026-12-12', dueDate: '2026-12-29', periodEnd: '2026-12-12' };
+  const row = (over: Partial<TwinRow> & { day?: string } = {}): TwinRow => ({
+    id: 'e', merchant: 'Power', description: null, amount: 133.1, currencyCode: 'PLN', date: new Date(over.day ?? '2026-12-28'), ...over,
+  });
+
+  it('takes the supplier match nearest to the due date', () => {
+    expect(pickBillTwin(bill, [row({ id: 'far', day: '2027-01-29' }), row({ id: 'near' })])?.id).toBe('near');
+  });
+
+  it('skips the same amount already read for another month', () => {
+    expect(pickBillTwin(bill, [row({ utilityReading: { periodEnd: new Date('2026-11-12') } })])).toBeNull();
+    expect(pickBillTwin(bill, [row({ utilityReading: { periodEnd: new Date('2026-12-12') } })])?.id).toBe('e');
+  });
+
+  it('without a name takes a single row only, by cents or by the bills category', () => {
+    const other = row({ merchant: 'Electricity' });
+    expect(pickBillTwin(bill, [other])?.id).toBe('e');
+    expect(pickBillTwin(bill, [other, row({ merchant: 'Shoes' })])).toBeNull();
+    expect(pickBillTwin({ ...bill, amount: 100 }, [other])).toBeNull();
+    expect(pickBillTwin({ ...bill, amount: 100 }, [{ ...other, category: { systemKey: 'billsAndUtilities' } }])?.id).toBe('e');
+  });
+});
+
 describe('BotReceiptUtilityService', () => {
+  it('looks for the twin from the issue date past the due date, never at planned or others\' private rows', async () => {
+    const { svc, prisma } = setup();
+    prisma.expense.findMany.mockResolvedValue([{ id: 'e9', merchant: 'Power', description: null, amount: 133.1, currencyCode: 'PLN', date: new Date('2026-12-29') }]);
+    const bill = { merchant: 'Power Ltd', amount: 133.1, currencyCode: 'PLN', date: '2026-12-12', dueDate: '2026-12-29' };
+    await expect(svc.findTwin(OWNER, bill)).resolves.toEqual({ id: 'e9', what: 'Power, 133.10 PLN, 2026-12-29' });
+    const { where } = prisma.expense.findMany.mock.calls[0][0];
+    expect(where).toMatchObject({ accountId: 'a1', isDeleted: false, isPlanned: false, OR: [{ isPrivate: false }, { userId: 'u1' }] });
+    expect(where.date.gte.toISOString().slice(0, 10)).toBe('2026-12-09');
+    expect(where.date.lte.toISOString().slice(0, 10)).toBe('2027-02-12');
+    prisma.expense.findMany.mockRejectedValue(new Error('x'));
+    await expect(svc.findTwin(OWNER, bill)).resolves.toBeNull();
+  });
+
+  it('attaches the reading and the file; a full attachment list does not undo the reading; a viewer cannot', async () => {
+    const input = utilityReadingInput(BILL, { amount: 133.1, currencyCode: 'PLN' })!;
+    const file = { imageBase64: 'eA==', mimeType: 'application/pdf' };
+    const { svc, utilities, docs } = setup();
+    docs.add.mockRejectedValue(new Error('documents_limit'));
+    await expect(svc.attachToExpense(OWNER, 'e9', input, file)).resolves.toBe('saved');
+    expect(utilities.upsert).toHaveBeenCalledWith('a1', 'e9', input);
+    const viewer = setup({ role: 'viewer' });
+    await expect(viewer.svc.attachToExpense(OWNER, 'e9', input, file)).resolves.toBe('viewer');
+    expect(viewer.utilities.upsert).not.toHaveBeenCalled();
+  });
+
   it('charges one request and gives it back when the read fails', async () => {
     const { svc, documents, usage } = setup();
     await expect(svc.read(FILE)).resolves.toBe(BILL);

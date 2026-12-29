@@ -75,7 +75,7 @@ Sprachnachrichten unterstutzen dieselben Befehle und Fragen wie Textnachrichten.
 
 Sie können Belegbilder auch als Dokumente senden (PDF oder Bilder). PDF-Belege werden gespeichert und sind in der App einsehbar.
 
-**Nebenkostenrechnungen und Zahlungspläne.** Sende die Rechnung als PDF oder Foto, Text ist nicht nötig. Bei Strom, Gas, Wasser und Heizung liest der Bot auch den Verbrauch und den Zeitraum, zeigt sie auf der Karte und speichert sie mit der Ausgabe. Schickst du die Tabelle eines Anbieters mit künftigen Zahlungen, listet der Bot Termine und Beträge auf und bietet **Zahlungsplan anlegen** statt einer Ausgabe an. Vergangene Termine gelten als schon bezahlt. Das Lesen eines solchen Dokuments kostet eine weitere KI-Anfrage. In verschlüsselten Konten funktioniert es nicht.
+**Nebenkostenrechnungen und Zahlungspläne.** Sende die Rechnung als PDF oder Foto, Text ist nicht nötig. Bei Strom, Gas, Wasser und Heizung liest der Bot auch den Verbrauch und den Zeitraum, zeigt sie auf der Karte und speichert sie mit der Ausgabe. Schickst du die Tabelle eines Anbieters mit künftigen Zahlungen, listet der Bot Termine und Beträge auf und bietet **Zahlungsplan anlegen** statt einer Ausgabe an. Vergangene Termine gelten als schon bezahlt. Das Lesen eines solchen Dokuments kostet eine weitere KI-Anfrage. In verschlüsselten Konten funktioniert es nicht. Ist die Rechnung schon als Ausgabe mit demselben Betrag erfasst, bietet der Bot an, Verbrauch und Datei dort zu ergänzen, damit sie nicht doppelt zählt.
 
 ## Konten wechseln
 

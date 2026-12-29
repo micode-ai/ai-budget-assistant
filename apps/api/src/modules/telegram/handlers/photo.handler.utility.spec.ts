@@ -10,7 +10,7 @@ const BILL = {
   meterFrom: null, meterTo: null, fixedCost: null, bill: { currencyCode: 'PLN' }, payments: [],
 };
 
-function setup(documentKind: string | null, over: { doc?: unknown; offer?: unknown; saved?: boolean } = {}) {
+function setup(documentKind: string | null, over: { doc?: unknown; offer?: unknown; twin?: unknown; saved?: boolean } = {}) {
   const store = new Map<string, unknown>();
   const cache = {
     get: jest.fn(async (k: string) => store.get(k) ?? null),
@@ -26,6 +26,8 @@ function setup(documentKind: string | null, over: { doc?: unknown; offer?: unkno
     read: jest.fn().mockResolvedValue(over.doc === undefined ? BILL : over.doc),
     createPlanOffer: jest.fn().mockResolvedValue(over.offer ?? null),
     saveReading: jest.fn().mockResolvedValue(over.saved ?? true),
+    findTwin: jest.fn().mockResolvedValue(over.twin ?? null),
+    attachToExpense: jest.fn().mockResolvedValue('saved'),
     createPlan: jest.fn(),
     dropPlanOffer: jest.fn().mockResolvedValue(true),
   };
@@ -75,6 +77,29 @@ describe('Telegram PhotoHandler — utility documents', () => {
     await handler.handleReceiptAddCallback(ctx as never, button(ctx.reply.mock.calls[0]).split(':')[1]);
     expect(utility.saveReading).toHaveBeenCalledWith('a1', 'exp-1', expect.objectContaining({ kind: 'electricity', consumption: 85, unit: 'kwh' }));
     expect(ctx.editMessageText.mock.calls[0][0]).toContain('Electricity: 85 kWh');
+  });
+
+  it('asks before recording a bill twice and puts the consumption on the existing expense', async () => {
+    const { handler, utility, expenses, ctx } = setup('utility_bill', { twin: { id: 'old', what: 'Power, 133.10 PLN, 2026-12-28' } });
+    await handler.handleDocument(ctx as never);
+    const id = button(ctx.reply.mock.calls[0]).split(':')[1];
+    await handler.handleReceiptAddCallback(ctx as never, id);
+    expect(expenses.create).not.toHaveBeenCalled();
+    expect(button(ctx.reply.mock.calls[1])).toBe(`receipt_bill:${id}`);
+    await handler.handleBillAttachCallback(ctx as never, id);
+    expect(utility.attachToExpense.mock.calls[0].slice(1, 3)).toEqual(['old', expect.objectContaining({ consumption: 85 })]);
+    expect(expenses.create).not.toHaveBeenCalled();
+    expect(ctx.editMessageText.mock.calls[0][0]).toContain('2026-12-28');
+  });
+
+  it('"Keep both" still creates the expense; an unread bill is warned about without the attach button', async () => {
+    const { handler, expenses, ctx } = setup('utility_bill', { doc: null, twin: { id: 'old', what: 'Power' } });
+    await handler.handleDocument(ctx as never);
+    const id = button(ctx.reply.mock.calls[0]).split(':')[1];
+    await handler.handleReceiptAddCallback(ctx as never, id);
+    expect(button(ctx.reply.mock.calls[1])).toBe(`receipt_keep:${id}`);
+    await handler.handleReceiptAddCallback(ctx as never, id, 'keep');
+    expect(expenses.create).toHaveBeenCalledTimes(1);
   });
 
   it('says so when the consumption was not read or not saved', async () => {

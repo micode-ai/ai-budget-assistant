@@ -35,6 +35,11 @@ same model call, so a shop receipt costs nothing more. Only those two kinds are 
 (`common/bot-receipt-utility.ts`, one `utility_doc` request, refunded when the read fails). A bill's consumption is
 shown on the card and written after "Add expense"; a schedule is offered as a [payment plan](installment-plans.md).
 
+**A bill the user already recorded (ABA-1087).** The receipt duplicate rule looks one day around the printed date,
+but a bill is dated when issued and the expense when paid. `findTwin` looks from 3 days before the issue date to 45
+days past the due date for the same amount and currency, whatever the source (repeats and scans included), and the
+bot offers to put the consumption and the file on that expense instead of creating a second one.
+
 **What is kept.** Period, meter readings and `fixedCost` are columns; the seller, tariff, contract end and every
 charge (`group`, `basis`, net unit price, gross) are the `bill` JSON. The model copies lines, the server adds
 them up: `chargesComplete` says whether they reach the printed total.
@@ -75,11 +80,14 @@ and can filter by one.
 
 ## Known gaps
 
+The app's own receipt scanner still uses the one-day rule for bills. An expense entered with another amount is not recognised as the same bill.
 A reading typed on the create form is saved once the expense reaches the server and is not queued offline (ABA-1082). A bill longer than a month counts whole in its middle month. On the create form the read file is not attached to the expense. No desktop-web layout of the summary screen,
 no chart library (the screen draws bars from plain views). WhatsApp and Slack still treat a bill as a plain receipt.
 In Telegram only the first photo of a bill sent in several photos is read for consumption.
 
 ## History
+
+[ABA-1087](https://github.com/micode-ai/ai-budget-assistant/issues/1130) — the bot recognises a bill that is already an expense.
 
 [ABA-1086](https://github.com/micode-ai/ai-budget-assistant/issues/1129) — the Telegram bot reads bills and schedules; the app can read the saved receipt.
 

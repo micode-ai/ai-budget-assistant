@@ -4,6 +4,9 @@ import type { ServiceKind, UtilityDocumentReading } from '@budget/shared-types';
 import { PrismaService } from '../database/prisma.service';
 import { CacheService } from './cache/cache.service';
 import { todayInTimezone } from '../modules/ai/utils/receipt-prompt.util';
+import { DAY_MS, expensePayee, payeesLooselyMatch } from '../modules/anomaly/anomaly-helpers.util';
+import { ExpenseDocumentsService } from '../modules/expenses/expense-documents.service';
+import { describeDuplicate } from './bot-i18n/shared-messages';
 import { InstallmentsService } from '../modules/installments/installments.service';
 import { UsageTrackingService } from '../modules/subscriptions/usage-tracking.service';
 import type { UpsertUtilityReadingDto } from '../modules/utilities/dto';
@@ -20,6 +23,9 @@ const UTILITY_DOC_COST = 1;
 const PLAN_OFFER_TTL_SEC = 1800;
 const PLAN_BUSY_TTL_SEC = 60;
 const NAME_MAX = 120;
+/** A bill is dated when issued, the expense when paid: from a few days before the issue date to well past the due date. */
+const TWIN_DAYS_BEFORE = 3;
+const TWIN_DAYS_AFTER = 45;
 const planOfferKey = (offerId: string) => `telegram:plan_offer:${offerId}`;
 const planBusyKey = (offerId: string) => `telegram:plan_offer_busy:${offerId}`;
 
@@ -31,6 +37,55 @@ export interface PlanOffer {
   service: ServiceKind;
   currencyCode: string;
   payments: { dueDate: string; amount: number; paid?: boolean }[];
+}
+
+/** The expense that already records this bill. */
+export interface BillTwin {
+  id: string;
+  what: string;
+}
+
+export interface BillFacts {
+  merchant?: string | null;
+  provider?: string | null;
+  amount: number;
+  currencyCode: string;
+  date?: string | null;
+  dueDate?: string | null;
+  periodEnd?: string | null;
+}
+
+export interface TwinRow {
+  id: string;
+  merchant: string | null;
+  description: string | null;
+  amount: unknown;
+  currencyCode: string;
+  date: Date;
+  category?: { systemKey: string | null } | null;
+  utilityReading?: { periodEnd: Date | null } | null;
+}
+
+/**
+ * Pure: which of the same-amount expenses is this bill. The supplier's name decides, nearest to the due date
+ * first. Without a name match one single row is taken, if the amount has cents or it is filed under bills:
+ * a round sum elsewhere repeats by chance.
+ */
+export function pickBillTwin(bill: BillFacts, rows: TwinRow[]): TwinRow | null {
+  const day = (d: Date | null | undefined) => d?.toISOString().slice(0, 10);
+  // A reading for another period is another month's bill of the same amount.
+  const open = rows.filter((r) => {
+    const end = day(r.utilityReading?.periodEnd);
+    return !end || !bill.periodEnd || end === bill.periodEnd;
+  });
+  const names = [bill.merchant, bill.provider].filter((n): n is string => !!n?.trim());
+  const target = new Date(bill.dueDate ?? bill.date ?? 0).getTime();
+  const named = open
+    .filter((r) => names.some((n) => payeesLooselyMatch(n, expensePayee(r))))
+    .sort((a, b) => Math.abs(a.date.getTime() - target) - Math.abs(b.date.getTime() - target));
+  if (named.length) return named[0];
+  if (open.length !== 1) return null;
+  return !Number.isInteger(bill.amount) || open[0].category?.systemKey === 'billsAndUtilities' ? open[0] : null;
 }
 
 export type CreatePlanResult =
@@ -70,7 +125,74 @@ export class BotReceiptUtilityService {
     private readonly usage: UsageTrackingService,
     private readonly prisma: PrismaService,
     private readonly cache: CacheService,
+    private readonly expenseDocuments: ExpenseDocumentsService,
   ) {}
+
+  /** The expense that already records this bill, whatever its source, or null. Never throws. */
+  async findTwin(owner: { userId: string; accountId: string }, bill: BillFacts): Promise<BillTwin | null> {
+    const times = [bill.date, bill.dueDate].map((d) => (d ? new Date(d).getTime() : NaN)).filter((n) => !Number.isNaN(n));
+    if (!times.length || !(bill.amount > 0)) return null;
+    try {
+      const rows = await this.prisma.expense.findMany({
+        where: {
+          accountId: owner.accountId,
+          isDeleted: false,
+          isPlanned: false,
+          amount: bill.amount,
+          currencyCode: bill.currencyCode,
+          date: {
+            gte: new Date(Math.min(...times) - TWIN_DAYS_BEFORE * DAY_MS),
+            lte: new Date(Math.max(...times) + TWIN_DAYS_AFTER * DAY_MS),
+          },
+          OR: [{ isPrivate: false }, { userId: owner.userId }],
+        },
+        orderBy: { date: 'desc' },
+        take: 20,
+        select: {
+          id: true, merchant: true, description: true, amount: true, currencyCode: true, date: true,
+          category: { select: { systemKey: true } },
+          utilityReading: { select: { periodEnd: true } },
+        },
+      });
+      const twin = pickBillTwin(bill, rows);
+      return twin
+        ? { id: twin.id, what: describeDuplicate({ ...twin, amount: Number(twin.amount), date: twin.date.toISOString() }) }
+        : null;
+    } catch (e) {
+      this.logger.warn(`bill twin lookup failed: ${e instanceof Error ? e.message : String(e)}`);
+      return null;
+    }
+  }
+
+  /** Puts the consumption, and the file, on an expense the user already has. No new expense. */
+  async attachToExpense(
+    owner: { userId: string; accountId: string },
+    expenseId: string,
+    input: UpsertUtilityReadingDto,
+    file?: { imageBase64: string; mimeType: string },
+  ): Promise<'saved' | 'viewer' | 'failed'> {
+    if (!(await this.canWrite(owner))) return 'viewer';
+    if (!(await this.saveReading(owner.accountId, expenseId, input))) return 'failed';
+    if (file) {
+      // The reading is what was asked for; a full or oversized attachment list does not undo it.
+      await this.expenseDocuments
+        .add(owner.accountId, expenseId, {
+          name: file.mimeType === 'application/pdf' ? 'bill.pdf' : 'bill.jpg',
+          mimeType: file.mimeType,
+          dataBase64: file.imageBase64,
+        })
+        .catch((e) => this.logger.warn(`bill attach failed: ${e instanceof Error ? e.message : String(e)}`));
+    }
+    return 'saved';
+  }
+
+  private async canWrite(owner: { userId: string; accountId: string }): Promise<boolean> {
+    const member = await this.prisma.accountMember.findFirst({
+      where: { accountId: owner.accountId, userId: owner.userId, account: { archivedAt: null } },
+      select: { role: true },
+    });
+    return !!member && member.role !== 'viewer';
+  }
 
   /** Null when the AI limit is reached, the account is encrypted or the read failed: the receipt itself still works. */
   async read(file: { userId: string; accountId: string; base64: string; mimeType: string }): Promise<UtilityDocumentReading | null> {
@@ -126,11 +248,7 @@ export class BotReceiptUtilityService {
     const offer = await this.cache.get<PlanOffer>(planOfferKey(offerId));
     if (!offer) return { status: 'expired' };
     if (offer.userId !== userId) return { status: 'not_owner' };
-    const member = await this.prisma.accountMember.findFirst({
-      where: { accountId: offer.accountId, userId, account: { archivedAt: null } },
-      select: { role: true },
-    });
-    if (!member || member.role === 'viewer') return { status: 'viewer' };
+    if (!(await this.canWrite(offer))) return { status: 'viewer' };
     // A double tap must not create two plans.
     if (!(await this.cache.setIfAbsent(planBusyKey(offerId), PLAN_BUSY_TTL_SEC))) return { status: 'expired' };
     try {

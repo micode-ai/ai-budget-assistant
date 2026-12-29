@@ -35,7 +35,7 @@ import {
   buildFuelSavedText,
   fuelOfferParams,
 } from '../../../common/bot-receipt-fuel';
-import { BotReceiptUtilityService, utilityReadingInput, type PlanOffer } from '../../../common/bot-receipt-utility';
+import { BotReceiptUtilityService, utilityReadingInput, type BillTwin, type PlanOffer } from '../../../common/bot-receipt-utility';
 import type { UpsertUtilityReadingDto } from '../../utilities/dto';
 import { AccountMoveHandler } from './account-move.handler';
 import type { ReceiptFuel } from '../../ai/utils/receipt-fuel';
@@ -169,6 +169,8 @@ interface PendingReceiptData {
   fuel?: ReceiptFuel | null;
   /** Consumption read from a utility bill, saved with the expense. */
   utility?: UpsertUtilityReadingDto | null;
+  /** The expense that already records this bill; asked about before a second one is created. */
+  billTwin?: BillTwin | null;
   language?: string;
 }
 
@@ -372,6 +374,18 @@ export class PhotoHandler {
     const doc = receipt.documentKind && this.utility ? await this.utility.read(scan) : null;
     if (doc && (await this.offerPlan(ctx, scan, receipt, doc))) return;
     const utility = doc ? utilityReadingInput(doc, receipt) : null;
+    const billTwin =
+      receipt.documentKind === 'utility_bill' && this.utility
+        ? await this.utility.findTwin(scan, {
+            merchant: receipt.merchant,
+            provider: doc?.bill?.provider,
+            amount: receipt.amount,
+            currencyCode: receipt.currencyCode,
+            date: receipt.date,
+            dueDate: doc?.bill?.dueDate,
+            periodEnd: doc?.periodEnd,
+          })
+        : null;
     const documentLine = this.documentLine(receipt, utility, lang);
 
     const receiptId = randomUUID().slice(0, 8);
@@ -382,6 +396,7 @@ export class PhotoHandler {
       multiAccount: scan.multiAccount,
       ...receiptFields(receipt),
       utility,
+      billTwin,
       receiptMimeType: scan.mimeType,
       parts: [{ imageBase64: scan.base64, mimeType: scan.mimeType }],
       caption: scan.caption,
@@ -738,10 +753,51 @@ export class PhotoHandler {
     );
   }
 
+  /** "Add the consumption to it": the bill goes on the expense that already records it. */
+  async handleBillAttachCallback(ctx: BotContext, receiptId: string): Promise<void> {
+    await this.withReceiptLock(ctx, receiptId, ctx.userState?.language, async () => {
+      await safeAnswerCb(ctx);
+      const data = await this.cache.get<PendingReceiptData>(pendingReceiptKey(receiptId));
+      if (!data?.billTwin || !data.utility || !this.utility) {
+        await ctx.reply(t('scanRequestExpired', ctx.userState?.language));
+        return;
+      }
+      if (data.userId !== ctx.userState?.userId) return;
+      const lang = data.language;
+      const result = await this.utility.attachToExpense(data, data.billTwin.id, data.utility, data.parts[0]);
+      if (result !== 'saved') {
+        await ctx.reply(t(result === 'viewer' ? 'viewerRestricted' : 'billTwinFailed', lang));
+        return;
+      }
+      await this.cache.del(pendingReceiptKey(receiptId));
+      await this.clearPointer(ctx, receiptId);
+      await this.cache.del(awaitingItemEditKey(String(ctx.from!.id)), awaitingDateKey(String(ctx.from!.id)));
+      const text = escapeHtml(
+        `${t('billTwinSaved', lang, { what: data.billTwin.what })}\n${t('utilitySaved', lang, this.utilityParams(data.utility, lang))}`,
+      );
+      await ctx.editMessageText(text, { parse_mode: 'HTML' }).catch(() => ctx.reply(text, { parse_mode: 'HTML' }));
+    });
+  }
+
   private async saveReceipt(ctx: BotContext, receiptId: string, mode?: 'merge' | 'keep'): Promise<void> {
     const data = await this.cache.get<PendingReceiptData>(pendingReceiptKey(receiptId));
     if (!data) {
       await safeAnswerCb(ctx, 'Receipt data expired. Please resend the photo.');
+      return;
+    }
+
+    // This bill is already an expense. With a consumption to add it goes there and no second expense is
+    // made; without one a mergeable row is still better folded in, by the question below.
+    if (data.billTwin && !mode && (data.utility || !data.mergeCandidate)) {
+      await safeAnswerCb(ctx);
+      await ctx.reply(escapeHtml(t('billTwinQuestion', data.language, { what: data.billTwin.what })), {
+        parse_mode: 'HTML',
+        ...Markup.inlineKeyboard([
+          ...(data.utility ? [[Markup.button.callback(t('billTwinAttach', data.language), `receipt_bill:${receiptId}`)]] : []),
+          [Markup.button.callback(t('receiptKeepBoth', data.language), `receipt_keep:${receiptId}`)],
+          [Markup.button.callback(t('cancel', data.language), `receipt_cancel:${receiptId}`)],
+        ]),
+      });
       return;
     }
 

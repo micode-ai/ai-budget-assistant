@@ -75,7 +75,7 @@ Los mensajes de voz soportan los mismos comandos y preguntas que los mensajes de
 
 También puedes enviar imágenes de recibos como documentos (PDF o imágenes). Los recibos PDF se guardan y se pueden ver en la app.
 
-**Facturas de suministros y calendarios de pago.** Envía la factura en PDF o como foto; no hace falta escribir nada. Para electricidad, gas, agua o calefacción, el bot lee también el consumo y el periodo, los muestra en la tarjeta y los guarda con el gasto. Si envías la tabla de pagos futuros de un proveedor, el bot muestra las fechas y los importes y ofrece **Crear plan de pago** en lugar de un gasto. Las fechas pasadas se consideran ya pagadas. Leer un documento así cuesta una solicitud de IA más. No funciona en cuentas con cifrado.
+**Facturas de suministros y calendarios de pago.** Envía la factura en PDF o como foto; no hace falta escribir nada. Para electricidad, gas, agua o calefacción, el bot lee también el consumo y el periodo, los muestra en la tarjeta y los guarda con el gasto. Si envías la tabla de pagos futuros de un proveedor, el bot muestra las fechas y los importes y ofrece **Crear plan de pago** en lugar de un gasto. Las fechas pasadas se consideran ya pagadas. Leer un documento así cuesta una solicitud de IA más. No funciona en cuentas con cifrado. Si la factura ya está registrada como gasto por el mismo importe, el bot ofrece añadirle el consumo y el archivo, para que no cuente dos veces.
 
 ## Cambiar de cuenta
 

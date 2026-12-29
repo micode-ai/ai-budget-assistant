@@ -36,6 +36,6 @@ import { TransactionRevisionsModule } from '../transaction-revisions/transaction
   imports: [TransactionRevisionsModule, WalletCurrencyModule, BudgetsModule, GamificationModule, AnomalyModule, MerchantRulesModule, FamilyFeedModule, CommunityPriceModule, InflationShieldTrackingModule, ReceiptSplitModule, GroupBudgetMirrorModule],
   controllers: [ExpensesController],
   providers: [ReceiptDuplicateService, ExpensesService, ExpenseBulkService, ExpenseCrossAccountService, ExpenseCreatedHooksService, ExpenseWorthItService, ExpenseRecurringCron, CategoryRulesCron, PrivateRevealCron, ReceiptVaultExportService, IncomeVaultService, ExpenseDocumentsService, ExpenseItemsService, ExpenseReceiptsService],
-  exports: [ExpensesService, ExpenseBulkService, ExpenseCrossAccountService, ReceiptDuplicateService, ExpenseCreatedHooksService],
+  exports: [ExpensesService, ExpenseBulkService, ExpenseCrossAccountService, ReceiptDuplicateService, ExpenseCreatedHooksService, ExpenseDocumentsService],
 })
 export class ExpensesModule {}

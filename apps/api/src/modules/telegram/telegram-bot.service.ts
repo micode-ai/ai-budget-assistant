@@ -392,6 +392,10 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
         await this.photoHandler.handleReceiptAddCallback(ctx, data.slice('receipt_merge:'.length), 'merge');
         return;
       }
+      if (data.startsWith('receipt_bill:')) {
+        await this.photoHandler.handleBillAttachCallback(ctx, data.slice('receipt_bill:'.length));
+        return;
+      }
       if (data.startsWith('receipt_keep:')) {
         await this.photoHandler.handleReceiptAddCallback(ctx, data.slice('receipt_keep:'.length), 'keep');
         return;

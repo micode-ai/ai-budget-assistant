@@ -75,7 +75,7 @@ Spraakberichten ondersteunen dezelfde commando's en vragen als tekstberichten.
 
 Je kunt bonafbeeldingen ook als documenten versturen (pdf of afbeeldingen). Pdf-bonnen worden opgeslagen en zijn te bekijken in de app — tik op het pdf-voorbeeld om het te openen.
 
-**Energierekeningen en betaalschema's.** Stuur de rekening als pdf of foto; tekst is niet nodig. Bij stroom, gas, water of verwarming leest de bot ook het verbruik en de periode, toont ze op de kaart en slaat ze op met de uitgave. Stuur je de tabel met toekomstige betalingen van een leverancier, dan toont de bot de data en bedragen en biedt hij **Betaalschema maken** aan in plaats van een uitgave. Data in het verleden gelden als al betaald. Zo'n document lezen kost één extra AI-verzoek. Het werkt niet in accounts met versleuteling.
+**Energierekeningen en betaalschema's.** Stuur de rekening als pdf of foto; tekst is niet nodig. Bij stroom, gas, water of verwarming leest de bot ook het verbruik en de periode, toont ze op de kaart en slaat ze op met de uitgave. Stuur je de tabel met toekomstige betalingen van een leverancier, dan toont de bot de data en bedragen en biedt hij **Betaalschema maken** aan in plaats van een uitgave. Data in het verleden gelden als al betaald. Zo'n document lezen kost één extra AI-verzoek. Het werkt niet in accounts met versleuteling. Staat de rekening al als uitgave met hetzelfde bedrag, dan biedt de bot aan het verbruik en het bestand daaraan toe te voegen, zodat ze niet dubbel telt.
 
 ## Wisselen van account
 

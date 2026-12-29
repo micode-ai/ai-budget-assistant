@@ -84,6 +84,7 @@ exact re-upload.
 - The merge box starts ticked only for a bank copy matched on the payee; never for a manual row.
 
 ## Known gaps
+- A utility bill is paid weeks after its printed date, outside the ±1 day window. The Telegram bot has its own lookup ([utility-bill-readings](utility-bill-readings.md)); the app and the other bots do not.
 - The reverse order is not matched: a screenshot scanned after the itemised receipt, under another
   shop name, is saved without a warning.
 - Expenses saved before ABA-603 have no fingerprint; only stage 2 catches them.
