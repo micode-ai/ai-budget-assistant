@@ -562,7 +562,9 @@ export async function runMcpTool(t: McpToolSpec, deps: McpToolDeps, args: Record
       await consumeWriteBudget(deps, auth.oauth.grantId, t.effect === 'delete');
     }
     const { json, summary } = await t.run(deps, auth, args);
-    return { content: [{ type: 'text', text: summary }], structuredContent: json };
+    // The data goes into the text too: some clients pass the model only `content`, and a bare
+    // summary leaves it without the ids every other tool needs (ABA-1101).
+    return { content: [{ type: 'text', text: `${summary}\n\n${JSON.stringify(json)}` }], structuredContent: json };
   } catch (err) {
     if (err instanceof PublicApiError) {
       outcome = err.code;

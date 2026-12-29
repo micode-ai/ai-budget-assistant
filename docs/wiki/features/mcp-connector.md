@@ -154,6 +154,10 @@ the REST DTO (`validatePublicBody`) and written through the REST adapter — nev
 There is no in-app confirmation: MCP clients confirm non-read-only tools, so the annotations must be honest —
 `update` and `delete` effects are `destructiveHint`, only `create` is not.
 
+**A tool's text answer carries the full JSON, not only the summary (ABA-1101).** Claude's chat passed the
+model just `content`, so `list_accounts` read as "2 connected accounts, 2 usable" with no ids, and a
+connection to two accounts could call nothing else. `runMcpTool` appends the JSON once for every tool.
+
 **A photo arrives as an address, never as bytes (ABA-1100).** `/mcp` takes at most 128 KB and a model cannot
 copy a picture from the chat, so `add_shopping_items` and `update_shopping_item` take `photo_url` and the
 server downloads it with `fetchPublicFile` (`common/utils/fetch-public-file.ts`). That address is chosen by a
@@ -272,6 +276,8 @@ touched.
 - `grantAccountAccess` shows `read_write` only for `expenses:write`.
 
 ## History
+
+[ABA-1101](https://github.com/micode-ai/ai-budget-assistant/issues/1144): the text answer of every tool includes its data.
 
 [ABA-1100](https://github.com/micode-ai/ai-budget-assistant/issues/1143): `create_shopping_list`; `link` and `photo_url` on shopping items.
 

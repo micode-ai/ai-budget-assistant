@@ -305,7 +305,7 @@ describe('MCP tools', () => {
     expect([acc, user, list]).toEqual(['acc-1', 'user-1', 'list-default']);
     expect(dto).toMatchObject({ rawLabel: 'Mleko', quantity: 2 });
     expect(dto.clientId).not.toBe(shopping.addItem.mock.calls[1][3].clientId);
-    expect(text(r)).toBe('Added 2 items to Dom.');
+    expect(text(r)).toMatch(/^Added 2 items to Dom\.\n/);
   });
 
   it("a shopping item of another account (service NotFound) is not_found, not internal_error", async () => {
@@ -348,6 +348,18 @@ describe('MCP tools', () => {
     expect(ids[1]).toBe(ids[3]);
     expect(ids[0]).not.toBe(ids[1]);
     expect(ids[0]).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-8[0-9a-f]{3}-[0-9a-f]{12}$/);
+  });
+
+  it('the text answer carries the same data as structuredContent, for a client that shows the model only text', async () => {
+    (prisma as any).shoppingList = { findFirst: jest.fn(async () => ({ id: 'list-new', name: 'Dom', isDefault: false, isArchived: false, budgetCap: null })) };
+    (prisma as any).shoppingListItem = { findMany: jest.fn(async () => []) };
+    (listConnectedAccounts as jest.Mock).mockResolvedValue({ data: [{ id: 'acc-1', name: 'Home' }, { id: 'acc-2', name: 'Trip' }] });
+    for (const [name, args] of [['list_accounts', {}], ['create_shopping_list', { name: 'Dom' }]] as const) {
+      const r = await call(name, args);
+      expect(r.isError).toBeFalsy();
+      const body = text(r);
+      expect(JSON.parse(body.slice(body.indexOf('\n\n') + 2))).toEqual(r.structuredContent);
+    }
   });
 
   it('create_shopping_list creates it as the grantor and answers its id; a link that is not http is refused', async () => {
