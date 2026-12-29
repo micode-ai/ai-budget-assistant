@@ -80,7 +80,7 @@ export function PrivateExpenseField({ isPrivate, privateUntil, onChange }: Props
 }
 
 const createStyles = (theme: Theme) => ({
-  container: { marginBottom: theme.spacing[4], gap: theme.spacing[2] },
+  container: { gap: theme.spacing[2] },
   row: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: theme.spacing[2] },
   label: {
     flex: 1,

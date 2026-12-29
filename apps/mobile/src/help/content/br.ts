@@ -446,10 +446,9 @@ Toque no círculo de uma despesa para marcá-la como conferida com o seu banco. 
 7. Selecione uma **Categoria** nos botões:
    - Alimentação e restaurantes, Mercado, Transporte, Compras, Entretenimento, Saúde e academia, Contas e serviços, Educação, Viagens, Café e bebidas, Assinaturas, Roupas, Cuidados pessoais
    - Toque em **Todas…** (no começo da linha) para abrir a lista completa com busca e **Nova categoria**
-8. Pesquise e selecione **Tags** (por exemplo, #chá, #cerveja, #mercado) — opcional
-9. Selecione **Adicionar ao projeto** (por exemplo, “Férias”) — opcional
-10. Toque em **Dividir despesa** para dividir a despesa entre várias categorias — opcional
-11. Toque em **Salvar despesa**
+8. Em **Refere-se a**, escolha para quem ou para o que é a despesa: um filho, um pet, um carro ou um projeto — opcional
+9. Em **Adicionar**, abra o que mais precisar: **Pago com**, **Tags**, **Gorjeta**, **Localização**, **Consumo**, **Repetir**, **Dividir despesa** ou **Emprestar dinheiro** — opcional
+10. Toque em **Salvar despesa**
 
 ### Categorias
 
@@ -668,7 +667,7 @@ Quando pagar em um restaurante, digite a conta como valor e preencha o campo opc
 
 ## Registrar como você pagou
 
-Abaixo do valor, escolha **Dinheiro**, **Cartão**, **Transferência** ou **Outro** na linha **Pago com**; para um cartão você pode digitar o nome (ex.: Visa 1234). Toque de novo na opção para limpar. A forma aparece na despesa e a Análise mostra **Por forma de pagamento** assim que houver uma despesa marcada.
+Em **Adicionar**, toque em **Pago com** e escolha **Dinheiro**, **Cartão**, **Transferência** ou **Outro**; para um cartão você pode digitar o nome (ex.: Visa 1234). Toque de novo na opção para limpar. A forma aparece na despesa e a Análise mostra **Por forma de pagamento** assim que houver uma despesa marcada.
 
 **Preenchido para você.** Um cupom escaneado preenche a forma de pagamento com o que está impresso (dinheiro, cartão, BLIK) e, quando o comprovante da maquininha mostra um número de cartão mascarado, também o cartão (por exemplo •1234); confira antes de salvar. A importação de extratos e as notificações do banco capturadas marcam pagamentos com cartão como **Cartão** e transferências e BLIK como **Transferência**. Saques e o que não estiver claro ficam em branco, e uma forma que você escolheu nunca é substituída.
 

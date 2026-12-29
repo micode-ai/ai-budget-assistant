@@ -44,7 +44,7 @@ export function AddPersonRow({ value, onChangeText, onConfirm, recentNames, onSe
 
       {/* "People you've split with before" — shown empty-box (all available
           recents) and narrowed while typing, same UX as the "Recent" list in
-          app/expense/location.tsx. */}
+          LocationPickerSheet.tsx. */}
       {recentNames.length > 0 && (
         <View style={styles.recentNamesWrap}>
           <Text style={styles.recentNamesLabel}>{t('receiptSplit.recentPeople')}</Text>

@@ -11,7 +11,7 @@ jest.mock('react-native-mmkv', () => {
 });
 
 import { useExpenseDraftStore, expenseDraftScopeKey } from '@/stores/expenseDraftStore';
-import { EXPENSE_DRAFT_TTL_MS, type ExpenseDraftValues } from '../expenseDraft';
+import { changesSignature, EXPENSE_DRAFT_TTL_MS, type ExpenseDraftValues } from '../expenseDraft';
 import { createExpenseDraftSession } from '../expenseDraftSession';
 
 const blank: ExpenseDraftValues = {
@@ -55,6 +55,17 @@ describe('expense draft session', () => {
     s.update(KEY, blank);
     s.update(KEY, { ...blank, currencyCode: 'EUR' });
     expect(read()).toBeNull();
+  });
+
+  it('keeps a pet picked alone, and a place only when it was set by hand', () => {
+    const s = open();
+    s.update(KEY, blank);
+    s.update(KEY, { ...blank, amount: '5', location: null });
+    s.update(KEY, { ...blank, pet: { petId: 'p1', kind: 'vet' } });
+    expect(read()?.values.pet).toEqual({ petId: 'p1', kind: 'vet' });
+    const gps = { lat: 1, lng: 2 };
+    expect(changesSignature({ ...typed, location: gps })).toBe(changesSignature(typed));
+    expect(changesSignature({ ...typed, location: gps, placeTouched: true })).not.toBe(changesSignature(typed));
   });
 
   it('keeps what was typed, and a failed save (no release) leaves it', () => {

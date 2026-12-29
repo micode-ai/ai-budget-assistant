@@ -29,7 +29,7 @@ export function RecurringExpenseFields({
   const styles = useStyles(createStyles);
 
   return (
-    <View style={styles.fieldContainer}>
+    <View>
       <View style={styles.toggleRow}>
         <View style={styles.toggleInfo}>
           <Ionicons name="repeat-outline" size={20} color={theme.colors.textSecondary} />
@@ -60,9 +60,6 @@ export function RecurringExpenseFields({
 }
 
 const createStyles = (theme: Theme) => ({
-  fieldContainer: {
-    marginBottom: theme.spacing[6],
-  },
   toggleRow: {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,

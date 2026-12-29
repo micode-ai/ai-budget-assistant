@@ -16,7 +16,8 @@ order of priority.
 - `apps/mobile/src/services/locationCapture.ts` — `captureCurrentLocation`
 - `apps/mobile/src/components/map/ExpenseMapView.tsx` — WebView + inlined Leaflet
 - `apps/mobile/src/components/map/mapHtml.generated.ts` — **generated**, never edit
-- `apps/mobile/app/expense/location.tsx` — the manual pin picker
+- `apps/mobile/src/components/expenses/form/LocationPickerSheet.tsx` — the manual pin picker, a sheet over
+  the create form, the edit form or the view-mode section
 
 Migration: `20260703161013_add_expense_location_name_and_geocode_cache`.
 
@@ -37,7 +38,8 @@ match, drop the street → a town centroid.
 name.
 
 **Source priority: manual pin > OCR address > silent GPS.** GPS is wired through mount refs so it
-never delays a save; imports never get a location.
+never delays a save; imports never get a location. The create form shows the captured place and lets the
+user change it or take it off (ABA-1082); before that it was attached unseen.
 
 **GPS capture is ON by default (ABA-701).** `locationSettingsStore` reads `captureEnabled` as
 "anything but a stored `'false'`", so only an explicit OFF from settings keeps it off. Because the

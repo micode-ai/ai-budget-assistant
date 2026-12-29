@@ -24,7 +24,7 @@ the scan confirm card.
 - `apps/mobile/src/features/receipt/receiptZoom.ts` — the zoom/pan math, tested in
   `apps/mobile/src/features/receipt/__tests__/receiptZoom.test.ts`
 - `expenseStore.setExpenseProject`, `apps/mobile/src/db/projectRepository.ts`
-  (`addExpenseToProject` / `removeExpenseFromProject`), `apps/mobile/src/components/ProjectPicker.tsx`
+  (`addExpenseToProject` / `removeExpenseFromProject`)
 - API: `ExpensesService.create` / `update` (the `projectId` branches),
   `ExpenseCrossAccountService.mergeExpenses`
 
@@ -35,7 +35,7 @@ the scan confirm card.
 projectId | null)` updates memory, the local join table, and the server through
 `api.updateExpense(id, { projectId })`. Server-side, `update()` soft-deletes the existing link and
 upserts the new one; an explicit `null` clears. `UpdateExpenseDto.projectId` is `string | null`.
-The create form renders `ProjectPicker`; the edit form offers projects inside its Concerns block.
+Both the create and the edit form offer projects inside the Concerns block.
 
 **Changing the currency relabels, it never converts.** The edit-mode amount row is
 `[amount input][currency chip]`; the chip opens the `SUPPORTED_CURRENCIES` picker and the value goes
@@ -83,12 +83,21 @@ pet and utility fields live in `CostFields.tsx` and their state in `useVehicleCo
 `usePetCostDraft` and `useUtilityReadingDraft` (all in `apps/mobile/src/hooks/`), shared with the
 view-mode sections, which stay on the screen outside edit mode.
 
+**The create form is built from the same parts ([ABA-1082](https://github.com/micode-ai/ai-budget-assistant/issues/1125)):**
+`apps/mobile/src/components/expenses/form/FormParts.tsx` (amount, main rows, location row, "Add" row)
+plus `ConcernsBlock`. It keeps the frequent-category chips instead of the row, because a category is
+chosen on nearly every new expense. The place picker is a sheet, `form/LocationPickerSheet.tsx`, not a
+route: a desktop dialog is an RN `Modal` and covers any route pushed under it.
+
 ## Invariants
 
 **Nothing in the edit form writes before Save.** Car, pet, reading and location used to write at once
-beside a visible Cancel. The location picker is a route, so with `draft=1` it returns the place through
-`apps/mobile/src/features/expenses/locationDraft.ts`. Documents are the one exception: a file uploads
-when picked.
+beside a visible Cancel. Documents are the one exception: a file uploads when picked.
+
+**On a new expense the online links wait for the server create.** `attachNewExpenseLinks` runs after
+the form has closed: car, pet and reading 404 until `POST /expenses` lands, so it waits
+(`waitForServerCreate`) and then writes to the server id. They are not queued offline, so whatever was
+not saved is named in one alert; the children are written first, since on a phone they do work offline.
 
 **The expense update settles before the online links are saved.** The server computes a reading's
 `unitPrice` from the stored amount, so a reading sent first is priced from the old one.
@@ -203,3 +212,4 @@ ABA-379 (expense currency editable; income followed under tech-debt `income-curr
 · ABA-568 (receipt item regeneration, the merge suggestion, origin badges) · ABA-625 (the
 suggestion's pairing rules rewritten) · receipt zoom viewer ([ABA-700](https://github.com/micode-ai/ai-budget-assistant/issues/733)). · [ABA-885](https://github.com/micode-ai/ai-budget-assistant/issues/925) (edit a saved category split, not only delete it). · [ABA-886](https://github.com/micode-ai/ai-budget-assistant/issues/926) (a hand-edited line moves the total, in one transaction with the line; `totalPrice` finally sent).
 · [ABA-1081](https://github.com/micode-ai/ai-budget-assistant/issues/1124) (one Concerns block; the whole form is a draft until Save).
+· [ABA-1082](https://github.com/micode-ai/ai-budget-assistant/issues/1125) (the create form on the same parts; the place picker is a sheet).

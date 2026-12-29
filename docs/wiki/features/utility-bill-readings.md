@@ -33,7 +33,7 @@ and can filter by one.
 
 ## Known gaps
 
-No field on the expense CREATE form (a reading is added on the expense detail screen, once the expense has synced), no OCR/PDF prefill, no desktop-web layout of the summary screen,
+A reading typed on the create form is saved once the expense reaches the server and is not queued offline (ABA-1082). No OCR/PDF prefill, no desktop-web layout of the summary screen,
 no chart library (the screen draws bars from plain views), no bot support.
 
 ## History

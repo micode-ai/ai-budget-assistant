@@ -34,7 +34,7 @@ export function CategorySplitSection({
 
   if (showSplitEditor && totalAmount > 0) {
     return (
-      <View style={styles.fieldContainer}>
+      <View>
         <SplitEditor
           totalAmount={totalAmount}
           currencyCode={currencyCode}
@@ -51,7 +51,7 @@ export function CategorySplitSection({
 
   if (pendingSplits.length >= 2) {
     return (
-      <View style={styles.fieldContainer}>
+      <View>
         <View style={styles.splitHeader}>
           <Text style={styles.fieldLabel}>{t('splits.title')}</Text>
           <TouchableOpacity onPress={() => setPendingSplits([])}>
@@ -83,9 +83,6 @@ export function CategorySplitSection({
 }
 
 const createStyles = (theme: Theme) => ({
-  fieldContainer: {
-    marginBottom: theme.spacing[6],
-  },
   fieldLabel: {
     ...theme.textStyles.label,
     color: theme.colors.textSecondary,

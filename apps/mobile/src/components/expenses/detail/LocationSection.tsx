@@ -1,6 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
-import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
@@ -8,6 +7,7 @@ import { useExpenseStore } from '@/stores/expenseStore';
 import { ExpenseMapView } from '@/components/map/ExpenseMapView';
 import type { Expense } from '@budget/shared-types';
 import { fontFamilies } from '@/theme/typography';
+import { LocationPickerSheet } from '@/components/expenses/form/LocationPickerSheet';
 
 interface Props {
   expense: Expense;
@@ -19,14 +19,14 @@ export function LocationSection({ expense, canEdit }: Props) {
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const updateExpense = useExpenseStore((s) => s.updateExpense);
+  const [picking, setPicking] = useState(false);
 
   const loc = expense.location;
   const hasLocation = !!loc && !(loc.lat === 0 && loc.lng === 0);
 
   if (!hasLocation && !canEdit) return null;
 
-  const openPicker = () =>
-    router.push({ pathname: '/expense/location', params: { id: expense.id } });
+  const openPicker = () => setPicking(true);
 
   return (
     <View style={styles.card}>
@@ -65,6 +65,13 @@ export function LocationSection({ expense, canEdit }: Props) {
           <Ionicons name="location-outline" size={16} color={theme.colors.primary} />
           <Text style={styles.actionText}>{t('location.addLocation')}</Text>
         </TouchableOpacity>
+      )}
+      {picking && (
+        <LocationPickerSheet
+          initial={loc ?? null}
+          onPick={(location) => updateExpense(expense.id, { location })}
+          onClose={() => setPicking(false)}
+        />
       )}
     </View>
   );

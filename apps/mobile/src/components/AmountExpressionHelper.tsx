@@ -11,6 +11,8 @@ const LABELS: Record<string, string> = { '*': '×', '/': '÷', '-': '−' };
 interface Props {
   value: string;
   onChange: (next: string) => void;
+  /** Inside a card: no pull-up under a big centred amount. */
+  compact?: boolean;
 }
 
 /**
@@ -18,13 +20,13 @@ interface Props {
  * a live "= result" preview for a real expression, and a hint when it is invalid.
  * Forms store the evaluated number, never this text.
  */
-export function AmountExpressionHelper({ value, onChange }: Props) {
+export function AmountExpressionHelper({ value, onChange, compact = false }: Props) {
   const { t } = useTranslation();
   const styles = useStyles(createStyles);
   const result = evaluateAmountExpression(value);
 
   return (
-    <View style={styles.wrap}>
+    <View style={[styles.wrap, compact && styles.wrapCompact]}>
       <View style={styles.row}>
         {OPERATORS.map((op) => (
           <TouchableOpacity
@@ -56,6 +58,7 @@ const createStyles = (theme: Theme) => ({
     marginBottom: theme.spacing[6],
     gap: theme.spacing[2],
   },
+  wrapCompact: { alignItems: 'flex-end' as const, marginTop: 0, marginBottom: theme.spacing[4] },
   row: { flexDirection: 'row' as const, gap: theme.spacing[2] },
   key: {
     minWidth: 40,

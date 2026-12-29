@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Expense, UtilityKind, UtilityReading, UtilityUnit } from '@budget/shared-types';
 import { api } from '@/services/api';
-import { errorStatus, useExpenseLink, type LinkSaveResult } from './useExpenseLink';
+import { errorStatus, useExpenseLink, type LinkSaveResult, type NewExpenseTarget } from './useExpenseLink';
 
 export const UTILITY_KINDS: UtilityKind[] = ['electricity', 'gas', 'water', 'heating'];
 export const UTILITY_UNITS: UtilityUnit[] = ['kwh', 'm3', 'gj'];
@@ -16,23 +16,31 @@ function parseConsumption(raw: string): number | null {
 
 const fetchReading = (id: string): Promise<UtilityReading | null> => api.getUtilityReading(id).then((r) => r ?? null);
 
+export interface UtilityReadingValues {
+  kind: UtilityKind;
+  unit: UtilityUnit;
+  consumption: string;
+  property: string;
+}
+
 /**
  * A utility bill's consumption as an unsaved draft (ABA-849). Shared by the reading section's sheet
  * and the edit form. `isOpen` is whether the expense carries (or is being given) a reading. The
  * server prices a unit from the STORED expense amount, so a caller that also changes the amount
- * must let that update land before calling `save()`.
+ * must let that update land before calling `save()`. Without an `expense` (the create form) it starts
+ * from `seed` (a resumed draft) and `save()` takes the row that was just created.
  */
-export function useUtilityReadingDraft(expense: Expense) {
+export function useUtilityReadingDraft(expense?: Expense, seed?: UtilityReadingValues | null) {
   const { t } = useTranslation();
-  const expenseId = expense.serverId ?? expense.id;
+  const expenseId = expense ? (expense.serverId ?? expense.id) : null;
   const { link: reading, setLink, status, reload } = useExpenseLink(expenseId, fetchReading, 'Utility reading');
 
-  const [isOpen, setIsOpen] = useState(false);
-  const [kind, setKind] = useState<UtilityKind>('electricity');
-  const [unit, setUnit] = useState<UtilityUnit>('kwh');
-  const [consumption, setConsumption] = useState('');
-  const [property, setProperty] = useState('');
-  const touched = useRef(false);
+  const [isOpen, setIsOpen] = useState(!!seed);
+  const [kind, setKind] = useState<UtilityKind>(seed?.kind ?? 'electricity');
+  const [unit, setUnit] = useState<UtilityUnit>(seed?.unit ?? 'kwh');
+  const [consumption, setConsumption] = useState(seed?.consumption ?? '');
+  const [property, setProperty] = useState(seed?.property ?? '');
+  const touched = useRef(!!seed);
 
   const reset = useCallback(() => {
     const k = reading?.kind ?? 'electricity';
@@ -67,7 +75,7 @@ export function useUtilityReadingDraft(expense: Expense) {
 
   const remove = async (): Promise<LinkSaveResult> => {
     try {
-      if (reading) await api.deleteUtilityReading(expenseId);
+      if (reading && expenseId) await api.deleteUtilityReading(expenseId);
       touched.current = false;
       setLink(null);
       setIsOpen(false);
@@ -77,13 +85,15 @@ export function useUtilityReadingDraft(expense: Expense) {
     }
   };
 
-  const save = async (): Promise<LinkSaveResult> => {
+  const save = async (target?: NewExpenseTarget): Promise<LinkSaveResult> => {
     if (!touched.current) return { ok: true };
     if (!isOpen) return remove();
     if (isBlank) return { ok: true };
     if (parsed === null) return { ok: false, message: t('utilities.reading.consumptionInvalid') };
+    const id = target ? target.serverId : expenseId;
+    if (!id) return { ok: false, message: t('utilities.reading.notSyncedYet') };
     try {
-      const saved = await api.upsertUtilityReading(expenseId, {
+      const saved = await api.upsertUtilityReading(id, {
         kind,
         consumption: parsed,
         unit,
@@ -120,6 +130,8 @@ export function useUtilityReadingDraft(expense: Expense) {
     loadFailed: status === 'failed',
     reload,
     isDirty: () => touched.current,
+    /** What is typed, or null: the create form's stored draft, and whether there is a link to save. */
+    values: isOpen && !isBlank ? { kind, unit, consumption, property } : null,
     save,
     remove,
   };

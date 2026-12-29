@@ -1,12 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  ScrollView,
-  Platform,
-} from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { showAlert } from '@/utils/alert';
 import { parseAmountExpression, isAmountExpressionInvalid } from '@/utils/amount';
 import { AmountExpressionHelper } from '@/components/AmountExpressionHelper';
@@ -38,7 +31,6 @@ import { useCategoryStore } from '@/stores/categoryStore';
 import { useTagStore } from '@/stores/tagStore';
 import { useProjectStore } from '@/stores/projectStore';
 import { TagPicker } from '@/components/TagPicker';
-import { ProjectPicker } from '@/components/ProjectPicker';
 import {
   TripExpenseSplitPicker,
   validateTripSplit,
@@ -51,19 +43,29 @@ import { useDebtExpenseFields } from '@/hooks/useDebtExpenseFields';
 import { useRecurringExpenseFields } from '@/hooks/useRecurringExpenseFields';
 import { useCategorySplitEditor } from '@/hooks/useCategorySplitEditor';
 import { useExpenseChildSelection } from '@/hooks/useExpenseChildSelection';
+import { usePetCostDraft } from '@/hooks/usePetCostDraft';
+import { useVehicleCostDraft } from '@/hooks/useVehicleCostDraft';
+import { useUtilityReadingDraft } from '@/hooks/useUtilityReadingDraft';
+import { ConcernsBlock } from '@/components/expenses/detail/ConcernsBlock';
+import { UtilityReadingFields } from '@/components/expenses/detail/CostFields';
+import {
+  AddMoreCard,
+  AmountCard,
+  FormCard,
+  LocationCard,
+  MainRowsCard,
+  type FormPlace,
+} from '@/components/expenses/form/FormParts';
+import { attachNewExpenseLinks } from '@/features/expenses/attachNewExpenseLinks';
+import { TravelCurrencyChips } from './TravelCurrencyChips';
 import { useExpenseDraft, readResumedDraft } from '@/hooks/useExpenseDraft';
 import { expenseDraftScopeKey } from '@/stores/expenseDraftStore';
-import { ChildAttributionField } from '@/components/children/ChildAttributionField';
-import { attributeNewExpense } from '@/features/children/attributeNewExpense';
 import { insertSplit } from '@/db/splitRepository';
 import { snapshotOverBudget, hapticsAfterSave } from '@/utils/haptics';
-import { SUPPORTED_CURRENCIES, generateUUID, formatDate } from '@budget/shared-utils';
+import { generateUUID } from '@budget/shared-utils';
 import type { Currency, ExpenseCategorySplit, ShareType } from '@budget/shared-types';
-import { getIntlLocale } from '@/i18n';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { CategoryPickerField } from '@/components/categories/CategoryPickerField';
-import { MerchantInput } from '@/components/MerchantInput';
-import { DatePicker } from '@/components/DatePicker';
 import { captureCurrentLocation, type CapturedLocation } from '@/services/locationCapture';
 import { trackAction } from '@/services/telemetry';
 import { useTravelCurrencyStore } from '@/features/travelCurrency/travelCurrencyStore';
@@ -72,20 +74,11 @@ import { maybeAskForReview } from '@/features/review/maybeAskForReview';
 import { MIN_TRANSACTIONS_AFTER_MANUAL_SAVE } from '@/features/review/shouldAskForReview';
 import { useCaptureSuggestionStore } from '@/stores/captureSuggestionStore';
 import { hasUsedFasterCapture } from '@/features/captureSuggestion/captureSuggestion';
-import { fontFamilies } from '@/theme/typography';
 import { AttachedReceiptPreview } from './AttachedReceiptPreview';
 import { peekAttachment, persistableAttachment } from '@/features/receipt/manualAttachment';
 import { encodeAttachment } from '@/features/receipt/encodeAttachment';
 import { releaseAttachment } from '@/features/receipt/keepAttachment';
 import { releaseQueued } from '@/features/receiptQueue/releaseQueued';
-
-function countryDisplayName(code: string): string {
-  try {
-    return new Intl.DisplayNames([getIntlLocale()], { type: 'region' }).of(code) || code;
-  } catch {
-    return code;
-  }
-}
 
 /**
  * Prefill fields the various "hand off to the create form" flows pass today —
@@ -166,17 +159,22 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
   const { loadTags } = useTagStore();
   const { loadProjects } = useProjectStore();
 
-  const gpsLocationRef = useRef<CapturedLocation | null>(resumed?.values.location ?? null);
+  const gpsLocationRef = useRef<CapturedLocation | null>(null);
   const [gpsFix, setGpsFix] = useState<CapturedLocation | null>(null);
   useEffect(() => {
     captureCurrentLocation({ askPermission: true }).then((loc) => {
-      // A resumed draft keeps the place it was entered at; the fix still feeds the currency nudge.
-      gpsLocationRef.current = resumed ? (resumed.values.location ?? null) : loc;
+      gpsLocationRef.current = loc;
       setGpsFix(loc);
     });
-    // `resumed` is fixed at mount.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // `undefined` = follow the GPS fix; a place = picked by hand; null = taken off. A resumed draft
+  // keeps the place it was entered at; the fix then only feeds the currency nudge.
+  const [place, setPlace] = useState<FormPlace | null | undefined>(
+    resumed ? (resumed.values.location ?? null) : undefined,
+  );
+  const [placeTouched, setPlaceTouched] = useState(draftValues?.placeTouched ?? false);
+  const [pickingPlace, setPickingPlace] = useState(false);
+  const shownPlace = place === undefined ? gpsFix : place;
 
   // Trip Expense Splitting (Group Trip Wallet): only relevant for `trip`
   // accounts — a complete no-op (no extra state used, no extra fields sent)
@@ -216,7 +214,6 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
   const baseCurrencyCode = (user?.currencyCode || 'USD') as Currency;
   const showRememberedChip =
     !!rememberedCurrency && rememberedCurrency !== baseCurrencyCode && currencyCode === rememberedCurrency;
-  const [showCurrencyPicker, setShowCurrencyPicker] = useState(false);
   // Local-currency nudge: uses the fix captured above, never asks for location itself.
   const travel = useTravelCurrencySuggestion({
     accountId: currentAccount?.id,
@@ -233,7 +230,6 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
     const d = iso ? new Date(iso) : null;
     return d && !isNaN(d.getTime()) ? d : new Date();
   });
-  const [showDatePicker, setShowDatePicker] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Recurring, debt, and manual-category-split sub-forms are independently
@@ -268,6 +264,16 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
   const offer = usePrivateOffer();
   // Debts and recurring series show themselves to other people by design (the server refuses).
   const showPrivate = keepsPrivateChoice(offer, isPrivate) && !debt.isDebt && !isDebtRepayment && !recurring.isRecurring;
+
+  // Online-only links, written after the expense itself has reached the server.
+  const pet = usePetCostDraft(undefined, draftValues?.pet);
+  const car = useVehicleCostDraft(undefined, draftValues?.car);
+  const reading = useUtilityReadingDraft(undefined, draftValues?.reading);
+
+  // Optional parts opened from the "Add" row; one that already holds something is always drawn.
+  const [opened, setOpened] = useState<readonly ('payment' | 'tip' | 'tags')[]>([]);
+  const open = (part: (typeof opened)[number]) => setOpened((list) => [...list, part]);
+  const close = (part: (typeof opened)[number]) => setOpened((list) => list.filter((x) => x !== part));
 
   // Child costs: the "For" row. A new expense has no receipt lines, so there is
   // nothing to replace — the children are attributed right after the save.
@@ -307,8 +313,12 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
       excludedMemberIds: shares.length
         ? tripMembers.filter((m) => !shares.some((s) => s.userId === m.userId)).map((m) => m.userId)
         : (draftValues?.excludedMemberIds ?? []),
-      location: resumed ? (resumed.values.location ?? null) : gpsFix,
+      location: shownPlace,
+      placeTouched,
       childIds: childSelection.selected,
+      pet: pet.values,
+      car: car.values,
+      reading: reading.values,
       attachment: persistableAttachment(attachment),
     },
   });
@@ -370,6 +380,13 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
           ? t('trip.splitExactMismatch', { amount: numericAmount.toFixed(2) })
           : t('trip.splitPercentageMismatch'),
       );
+      return;
+    }
+
+    const invalidLink = car.invalidMessage ?? reading.invalidMessage;
+    if (invalidLink) {
+      trackAction('expense_manual', 'failed');
+      showAlert(t('common.error'), invalidLink);
       return;
     }
 
@@ -469,7 +486,7 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
         splits: splitsPayload,
         ...(showPrivate && isPrivate ? { isPrivate: true, privateUntil } : {}),
         ...(isTripAccount ? { splitType, shares } : {}),
-        location: gpsLocationRef.current ?? undefined,
+        location: (place === undefined ? gpsLocationRef.current : place) ?? undefined,
         ...receiptFields,
       });
       // The expense exists from here on: a later failure must not leave a draft that re-creates it.
@@ -500,14 +517,27 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
         }
       }
 
-      if (childSelection.selected.length > 0) {
-        const childIds = childSelection.selected;
-        // Not awaited: on web it waits for the expense's own create to land.
-        attributeNewExpense(newExpense.id, childIds).catch((e) => {
-          console.warn('[children] new expense not attributed:', e instanceof Error ? e.message : String(e));
-          showAlert(t('common.error'), t('children.assignFailed'));
-        });
-      }
+      // Not awaited: the links wait for the expense's own create to land on the server.
+      void attachNewExpenseLinks({
+        expenseId: newExpense.id,
+        date,
+        childIds: childSelection.selected,
+        childrenLabel: t('children.forLabel'),
+        childrenFailed: t('children.assignFailed'),
+        drafts: [
+          { name: t('vehicles.carSection'), draft: car },
+          { name: t('pets.expenseSection'), draft: pet },
+          { name: t('utilities.reading.title'), draft: reading },
+        ]
+          .filter(({ draft: link }) => link.values !== null)
+          .map(({ name, draft: link }) => ({ name, save: link.save })),
+      }).then(({ failed, offers }) => {
+        if (failed.length > 0) {
+          showAlert(t('common.error'), [t('expenseDetail.linksNotSaved'), ...failed].join('\n\n'));
+        } else {
+          offers.forEach((offer) => offer());
+        }
+      });
 
       trackAction('expense_manual', 'completed');
       // ABA-682: counts toward the one-time "faster ways" suggestion, which is
@@ -535,6 +565,13 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
     }
   };
 
+  const billAmount = parseAmountExpression(amount) || 0;
+  const showPayment = payMethod !== null || opened.includes('payment');
+  const showTip = tipText.trim() !== '' || opened.includes('tip');
+  const showTags = selectedTagIds.length > 0 || opened.includes('tags');
+  const showSplit = (categorySplit.showSplitEditor && billAmount > 0) || categorySplit.pendingSplits.length >= 2;
+  const canRepeat = !isDebtRepayment && !debt.isDebt;
+
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
       <KeyboardAvoidingView
@@ -546,215 +583,227 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
             <AttachedReceiptPreview attachment={attachment} onRemove={() => setAttachment(null)} />
           )}
 
-          {/* Amount */}
-          <View style={styles.amountContainer}>
-            <TouchableOpacity
-              style={styles.currencyButton}
-              onPress={() => setShowCurrencyPicker(!showCurrencyPicker)}
-            >
-              <Text style={styles.currencyText}>
-                {SUPPORTED_CURRENCIES.find((c) => c.code === currencyCode)?.symbol || '$'}
-              </Text>
-              <Ionicons name="chevron-down" size={16} color={theme.colors.textSecondary} />
-            </TouchableOpacity>
-            <TextInput
-              style={styles.amountInput}
-              value={amount}
-              onChangeText={setAmount}
-              placeholder={t('expenseNew.amountPlaceholder')}
-              placeholderTextColor={theme.colors.textDisabled}
-              keyboardType="decimal-pad"
-              // With a file to read the figure from, the keyboard would cover it.
-              autoFocus={!amount && !attachment}
-            />
-          </View>
-          <AmountExpressionHelper value={amount} onChange={setAmount} />
-          <PaymentMethodField method={payMethod} card={payCard} onMethod={setPayMethod} onCard={setPayCard} />
-          <TipField bill={parseAmountExpression(amount) || 0} value={tipText} onChange={setTipText} />
-
-          {showRememberedChip && (
-            <TouchableOpacity
-              style={styles.travelChip}
-              onPress={() => {
-                setCurrencyCode(baseCurrencyCode);
-                if (currentAccount?.id) useTravelCurrencyStore.getState().forget(currentAccount.id);
-              }}
-              accessibilityRole="button"
-            >
-              <Ionicons name="airplane-outline" size={16} color={theme.colors.primary} />
-              <Text style={styles.travelChipText}>
-                {t('travelCurrency.using', { currency: rememberedCurrency, base: baseCurrencyCode })}
-              </Text>
-            </TouchableOpacity>
+          {/* Debt repayment banner (read-only) */}
+          {isDebtRepayment && (
+            <DebtExpenseFields {...debt} isDebtRepayment repaymentContactName={initial?.debtContactName} />
           )}
 
-          {travel.suggestion && (
-            <View style={styles.travelChip}>
-              <TouchableOpacity
-                style={styles.travelChipMain}
-                onPress={() => {
-                  setCurrencyCode(travel.suggestion!.currency);
-                  travel.accept();
-                }}
-                accessibilityRole="button"
-              >
-                <Ionicons name="airplane-outline" size={16} color={theme.colors.primary} />
-                <Text style={styles.travelChipText}>
-                  {t('travelCurrency.prompt', {
-                    country: countryDisplayName(travel.suggestion.countryCode),
-                    currency: travel.suggestion.currency,
-                  })}
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={travel.dismiss}
-                accessibilityRole="button"
-                accessibilityLabel={t('travelCurrency.dismiss', { country: countryDisplayName(travel.suggestion.countryCode) })}
-                hitSlop={8}
-              >
-                <Ionicons name="close" size={16} color={theme.colors.textSecondary} />
-              </TouchableOpacity>
-            </View>
-          )}
+          <AmountCard
+            amount={amount}
+            onAmountChange={setAmount}
+            currencyCode={currencyCode}
+            onCurrencyChange={setCurrencyCode}
+            placeholder={t('expenseNew.amountPlaceholder')}
+            // With a file to read the figure from, the keyboard would cover it.
+            autoFocus={!amount && !attachment}
+          >
+            <AmountExpressionHelper compact value={amount} onChange={setAmount} />
+          </AmountCard>
 
-          {showCurrencyPicker && (
-            <View style={styles.pickerContainer}>
-              {SUPPORTED_CURRENCIES.map((currency) => (
-                <TouchableOpacity
-                  key={currency.code}
-                  style={[
-                    styles.pickerItem,
-                    currencyCode === currency.code && styles.pickerItemSelected,
-                  ]}
-                  onPress={() => {
-                    setCurrencyCode(currency.code);
-                    setShowCurrencyPicker(false);
-                  }}
-                >
-                  <Text style={styles.pickerSymbol}>{currency.symbol}</Text>
-                  <Text style={styles.pickerLabel}>{currency.name}</Text>
-                  {currencyCode === currency.code && (
-                    <Ionicons name="checkmark" size={20} color={theme.colors.primary} />
-                  )}
-                </TouchableOpacity>
-              ))}
-            </View>
-          )}
-
-          {/* Trip Expense Split (Group Trip Wallet, trip accounts only).
-              Gated on tripMembers.length > 0 (not just isTripAccount) —
-              tripMembers comes from an async loadMembers() call, and
-              TripExpenseSplitPicker seeds its selection from `members` only
-              once at mount, so mounting it before members resolve would
-              silently leave `shares` empty forever. Mirrors the same gate
-              in ExpenseDetailsCard.tsx. */}
-          {isTripAccount && tripMembers.length > 0 && (
-            <TripExpenseSplitPicker
-              members={tripMembers}
-              totalAmount={parseAmountExpression(amount) || 0}
-              initialSplitType={draftValues?.splitType}
-              initialShares={draftValues?.shares}
-              onChange={(nextSplitType, nextShares) => {
-                setSplitType(nextSplitType);
-                setShares(nextShares);
-              }}
-            />
-          )}
-
-          {/* Description */}
-          <View style={styles.fieldContainer}>
-            <Text style={styles.fieldLabel}>{t('expenseNew.description')}</Text>
-            <TextInput
-              style={styles.textInput}
-              value={description}
-              onChangeText={setDescription}
-              placeholder={t('expenseNew.descriptionPlaceholder')}
-              placeholderTextColor={theme.colors.textTertiary}
-            />
-          </View>
-
-          {/* Merchant */}
-          <View style={styles.fieldContainer}>
-            <MerchantInput value={merchant} onChangeText={setMerchant} />
-          </View>
-
-          {/* Date — pre-filled with today; tap to backdate */}
-          <View style={styles.fieldContainer}>
-            <Text style={styles.fieldLabel}>{t('expenseNew.date')}</Text>
-            <TouchableOpacity
-              style={styles.dateButton}
-              onPress={() => setShowDatePicker(true)}
-            >
-              <Ionicons name="calendar-outline" size={18} color={theme.colors.primary} />
-              <Text style={styles.dateButtonText}>
-                {formatDate(date, undefined, getIntlLocale())}
-              </Text>
-            </TouchableOpacity>
-            {showDatePicker && (
-              <DatePicker
-                value={date}
-                onChange={(selectedDate) => {
-                  setShowDatePicker(Platform.OS === 'ios');
-                  if (selectedDate) setDate(selectedDate);
-                }}
-              />
-            )}
-          </View>
-
-          {/* Category */}
-          <View style={styles.fieldContainer}>
-            <CategoryPickerField
-              type="expense"
-              label={t('expenseNew.category')}
-              value={selectedCategory}
-              onChange={setSelectedCategory}
-            />
-          </View>
-
-          {/* Tags */}
-          <TagPicker
-            selectedTagIds={selectedTagIds}
-            onTagsChange={setSelectedTagIds}
-            description={description}
+          <TravelCurrencyChips
+            remembered={showRememberedChip ? rememberedCurrency : null}
+            baseCurrency={baseCurrencyCode}
+            onUndoRemembered={() => {
+              setCurrencyCode(baseCurrencyCode);
+              if (currentAccount?.id) useTravelCurrencyStore.getState().forget(currentAccount.id);
+            }}
+            suggestion={travel.suggestion}
+            onAccept={() => {
+              setCurrencyCode(travel.suggestion!.currency);
+              travel.accept();
+            }}
+            onDismiss={travel.dismiss}
           />
 
-          {/* Project */}
-          <ProjectPicker
-            selectedProjectId={selectedProjectId}
+          {/* Trip split. Gated on tripMembers.length, not just isTripAccount: the members load
+              asynchronously and the picker seeds its selection from them once, at mount, so mounting
+              it earlier would leave `shares` empty forever. Same gate as ExpenseDetailsCard. */}
+          {isTripAccount && tripMembers.length > 0 && (
+            <FormCard>
+              <TripExpenseSplitPicker
+                members={tripMembers}
+                totalAmount={billAmount}
+                initialSplitType={draftValues?.splitType}
+                initialShares={draftValues?.shares}
+                onChange={(nextSplitType, nextShares) => {
+                  setSplitType(nextSplitType);
+                  setShares(nextShares);
+                }}
+              />
+            </FormCard>
+          )}
+
+          <MainRowsCard
+            description={description}
+            onDescriptionChange={setDescription}
+            descriptionPlaceholder={t('expenseNew.descriptionPlaceholder')}
+            merchant={merchant}
+            onMerchantChange={setMerchant}
+            date={date}
+            onDateChange={setDate}
+          >
+            {/* The frequent-category chips, not the edit form's row: here a category is always chosen,
+                and one tap beats two. */}
+            <View style={styles.category}>
+              <CategoryPickerField
+                type="expense"
+                label={t('expenseNew.category')}
+                value={selectedCategory}
+                onChange={setSelectedCategory}
+              />
+            </View>
+          </MainRowsCard>
+
+          <ConcernsBlock
+            childSelection={childSelection}
+            pet={pet}
+            car={car}
+            projectId={selectedProjectId}
             onProjectChange={setSelectedProjectId}
           />
 
-          {/* For (child costs) */}
-          <ChildAttributionField selection={childSelection} style={styles.fieldContainer} />
-
-          {/* Recurring Toggle */}
-          {!isDebtRepayment && !debt.isDebt && (
-            <RecurringExpenseFields {...recurring} firstDate={initial?.recurringId ? undefined : date} />
-          )}
-
-          {showPrivate && (
-            <PrivateExpenseField
-              isPrivate={isPrivate}
-              privateUntil={privateUntil}
-              onChange={(on, until) => {
-                setIsPrivate(on);
-                setPrivateUntil(until);
+          {showPayment && (
+            <FormCard
+              title={t('paymentMethod.label')}
+              onRemove={() => {
+                setPayMethod(null);
+                setPayCard('');
+                close('payment');
               }}
-            />
+            >
+              <PaymentMethodField bare method={payMethod} card={payCard} onMethod={setPayMethod} onCard={setPayCard} />
+            </FormCard>
           )}
 
-          {/* Debt Toggle */}
-          <DebtExpenseFields
-            {...debt}
-            isDebtRepayment={isDebtRepayment}
-            repaymentContactName={initial?.debtContactName}
+          {showTip && (
+            <FormCard
+              title={t('tip.label')}
+              onRemove={() => {
+                setTipText('');
+                close('tip');
+              }}
+            >
+              <TipField bill={billAmount} value={tipText} onChange={setTipText} />
+            </FormCard>
+          )}
+
+          {showTags && (
+            <FormCard
+              title={t('tags.title')}
+              onRemove={() => {
+                setSelectedTagIds([]);
+                close('tags');
+              }}
+            >
+              <TagPicker selectedTagIds={selectedTagIds} onTagsChange={setSelectedTagIds} description={description} />
+            </FormCard>
+          )}
+
+          <LocationCard
+            location={shownPlace}
+            onChange={(next) => {
+              setPlace(next);
+              setPlaceTouched(true);
+            }}
+            pickerOpen={pickingPlace}
+            setPickerOpen={setPickingPlace}
           />
 
-          {/* Category Split */}
-          <CategorySplitSection
-            {...categorySplit}
-            totalAmount={parseAmountExpression(amount) || 0}
-            currencyCode={currencyCode}
+          {reading.isOpen && (
+            <FormCard title={t('utilities.reading.title')} onRemove={() => reading.setOpen(false)}>
+              <UtilityReadingFields draft={reading} />
+            </FormCard>
+          )}
+
+          {canRepeat && recurring.isRecurring && (
+            <FormCard>
+              <RecurringExpenseFields {...recurring} firstDate={initial?.recurringId ? undefined : date} />
+            </FormCard>
+          )}
+
+          {debt.isDebt && !isDebtRepayment && (
+            <FormCard>
+              <DebtExpenseFields {...debt} isDebtRepayment={false} />
+            </FormCard>
+          )}
+
+          {showSplit && (
+            <FormCard>
+              <CategorySplitSection {...categorySplit} totalAmount={billAmount} currencyCode={currencyCode} />
+            </FormCard>
+          )}
+
+          {showPrivate && isPrivate && (
+            <FormCard>
+              <PrivateExpenseField
+                isPrivate={isPrivate}
+                privateUntil={privateUntil}
+                onChange={(on, until) => {
+                  setIsPrivate(on);
+                  setPrivateUntil(until);
+                }}
+              />
+            </FormCard>
+          )}
+
+          <AddMoreCard
+            chips={[
+              !showPayment && {
+                key: 'payment',
+                icon: 'card-outline',
+                label: t('paymentMethod.label'),
+                onPress: () => open('payment'),
+              },
+              !showTags && {
+                key: 'tags',
+                icon: 'pricetags-outline',
+                label: t('tags.title'),
+                onPress: () => open('tags'),
+              },
+              !showTip && { key: 'tip', icon: 'cash-outline', label: t('tip.label'), onPress: () => open('tip') },
+              !shownPlace && {
+                key: 'location',
+                icon: 'location-outline',
+                label: t('location.title'),
+                onPress: () => setPickingPlace(true),
+              },
+              !reading.isOpen && {
+                key: 'reading',
+                icon: 'flash-outline',
+                label: t('utilities.consumption'),
+                onPress: () => reading.setOpen(true),
+              },
+              canRepeat &&
+                !recurring.isRecurring && {
+                  key: 'repeat',
+                  icon: 'repeat-outline',
+                  label: t('recurring.repeat'),
+                  onPress: () => recurring.setIsRecurring(true),
+                },
+              !showSplit && {
+                key: 'split',
+                icon: 'git-branch-outline',
+                label: t('splits.splitExpense'),
+                // There is nothing to divide before the amount is typed.
+                disabled: !(billAmount > 0),
+                onPress: () => categorySplit.setShowSplitEditor(true),
+              },
+              !debt.isDebt &&
+                !isDebtRepayment &&
+                !recurring.isRecurring && {
+                  key: 'debt',
+                  icon: 'people-outline',
+                  label: t('debt.lendMoney'),
+                  onPress: () => debt.setIsDebt(true),
+                },
+              showPrivate &&
+                !isPrivate && {
+                  key: 'private',
+                  icon: 'eye-off-outline',
+                  label: t('privateExpense.toggle'),
+                  onPress: () => setIsPrivate(true),
+                },
+            ]}
           />
         </ScrollView>
 
@@ -779,105 +828,19 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
 const createStyles = (theme: Theme) => ({
   container: {
     flex: 1,
-    backgroundColor: theme.colors.surface,
+    backgroundColor: theme.colors.background,
   },
   flex: {
     flex: 1,
   },
   scrollContent: {
-    padding: theme.spacing[6],
-  },
-  amountContainer: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-    marginBottom: theme.spacing[8],
-    paddingVertical: theme.spacing[4],
-  },
-  travelChip: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    justifyContent: 'space-between' as const,
-    gap: 8,
-    marginHorizontal: 16,
-    marginBottom: 8,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    borderRadius: 12,
-    backgroundColor: theme.colors.surface,
-    borderWidth: 1,
-    borderColor: theme.colors.primary,
-  },
-  travelChipMain: { flex: 1, flexDirection: 'row' as const, alignItems: 'center' as const, gap: 8 },
-  travelChipText: { flex: 1, fontFamily: fontFamilies.regular, fontSize: 14, color: theme.colors.textPrimary },
-  currencyButton: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    backgroundColor: theme.colors.surfaceSecondary,
-    paddingHorizontal: theme.spacing[3],
-    paddingVertical: theme.spacing[2],
-    borderRadius: theme.borderRadius.md,
-    marginRight: theme.spacing[3],
-    gap: theme.spacing[1],
-  },
-  currencyText: {
-    fontSize: 24,
-    fontFamily: fontFamilies.semiBold,
-    color: theme.colors.textPrimary,
-  },
-  amountInput: {
-    fontSize: 48,
-    fontFamily: fontFamilies.bold,
-    color: theme.colors.textPrimary,
-    minWidth: 120,
-    textAlign: 'center' as const,
-  },
-  pickerContainer: {
-    backgroundColor: theme.colors.surfaceSecondary,
-    borderRadius: theme.borderRadius.lg,
-    marginBottom: theme.spacing[6],
-    overflow: 'hidden' as const,
-  },
-  pickerItem: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    padding: theme.spacing[3.5],
-    borderBottomWidth: 1,
-    borderBottomColor: theme.colors.border,
-  },
-  pickerItemSelected: {
-    backgroundColor: theme.colors.primaryLight,
-  },
-  pickerSymbol: {
-    fontSize: 18,
-    fontFamily: fontFamilies.semiBold,
-    color: theme.colors.textPrimary,
-    width: 30,
-  },
-  pickerLabel: {
-    fontFamily: fontFamilies.regular,
-    fontSize: 16,
-    color: theme.colors.textPrimary,
-    flex: 1,
-  },
-  fieldContainer: {
-    marginBottom: theme.spacing[6],
-  },
-  fieldLabel: {
-    ...theme.textStyles.label,
-    color: theme.colors.textSecondary,
-    marginBottom: theme.spacing[2],
-  },
-  textInput: {
-    backgroundColor: theme.colors.surfaceSecondary,
-    borderRadius: theme.borderRadius.lg,
     padding: theme.spacing[4],
-    fontFamily: fontFamilies.regular,
-    fontSize: 16,
-    color: theme.colors.textPrimary,
+    gap: theme.spacing[3.5],
   },
+  category: { paddingVertical: theme.spacing[3] },
   footer: {
     padding: theme.spacing[4],
+    backgroundColor: theme.colors.surface,
     borderTopWidth: 1,
     borderTopColor: theme.colors.divider,
   },
@@ -896,19 +859,5 @@ const createStyles = (theme: Theme) => ({
   submitButtonText: {
     ...theme.textStyles.h3,
     color: theme.colors.textInverse,
-  },
-  dateButton: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    gap: theme.spacing[2],
-    paddingVertical: theme.spacing[4],
-    paddingHorizontal: theme.spacing[4],
-    backgroundColor: theme.colors.surfaceSecondary,
-    borderRadius: theme.borderRadius.lg,
-  },
-  dateButtonText: {
-    fontSize: 16,
-    color: theme.colors.textPrimary,
-    fontFamily: fontFamilies.medium,
   },
 });

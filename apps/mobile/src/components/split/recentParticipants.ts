@@ -11,7 +11,7 @@
  *    the server has no notion of "the split currently being drafted" to
  *    exclude this itself.
  *  - while the payer is typing a name, narrows to substring matches only
- *    (mirrors `app/expense/location.tsx`'s recents-while-typing behavior:
+ *    (mirrors `LocationPickerSheet.tsx`'s recents-while-typing behavior:
  *    recents show when the box is empty, and matches surface while typing).
  *
  * Pure and unit-tested; the screen owns fetching/caching `recentNames` via

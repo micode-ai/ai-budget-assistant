@@ -446,10 +446,9 @@ Toque no círculo de uma despesa para a marcar como conferida com o seu banco. A
 7. Selecione uma **Categoria** nos botões:
    - Alimentação e restaurantes, Supermercado, Transportes, Compras, Entretenimento, Saúde e fitness, Contas e serviços, Educação, Viagens, Café e bebidas, Subscrições, Vestuário, Cuidados pessoais
    - Toque em **Todas…** (no início da fila) para abrir a lista completa com pesquisa e **Nova categoria**
-8. Pesquise e selecione **Etiquetas** (por exemplo, #chá, #cerveja, #supermercado) — opcional
-9. Selecione **Adicionar ao projeto** (por exemplo, «Férias») — opcional
-10. Toque em **Dividir despesa** para repartir a despesa por várias categorias — opcional
-11. Toque em **Guardar despesa**
+8. Em **Diz respeito a**, escolha para quem ou para que é a despesa: um filho, um animal, um carro ou um projeto — opcional
+9. Em **Adicionar**, abra o que mais precisar: **Pago com**, **Etiquetas**, **Gorjeta**, **Localização**, **Consumo**, **Repetir**, **Dividir despesa** ou **Emprestar dinheiro** — opcional
+10. Toque em **Guardar despesa**
 
 ### Categorias
 
@@ -668,7 +667,7 @@ Quando paga num restaurante, introduza a conta como valor e preencha o campo opc
 
 ## Registar como pagou
 
-Por baixo do valor, escolha **Dinheiro**, **Cartão**, **Transferência** ou **Outro** na linha **Pago com**; para um cartão pode escrever o nome (p. ex. Visa 1234). Toque outra vez na opção para a limpar. O método aparece na despesa e a Análise mostra **Por método de pagamento** assim que houver uma despesa marcada.
+Em **Adicionar**, toque em **Pago com** e escolha **Dinheiro**, **Cartão**, **Transferência** ou **Outro**; para um cartão pode escrever o nome (p. ex. Visa 1234). Toque outra vez na opção para a limpar. O método aparece na despesa e a Análise mostra **Por método de pagamento** assim que houver uma despesa marcada.
 
 **Preenchido por si.** Um talão digitalizado preenche o método de pagamento com o que imprime (numerário, cartão, BLIK) e, quando o talão do terminal mostra um número de cartão mascarado, também o cartão (por exemplo •1234); confirme antes de guardar. A importação de extratos e as notificações bancárias capturadas marcam os pagamentos com cartão como **Cartão** e as transferências e BLIK como **Transferência**. Levantamentos e tudo o que não for claro ficam em branco, e um método escolhido por si nunca é substituído.
 

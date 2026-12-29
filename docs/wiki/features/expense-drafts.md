@@ -32,7 +32,8 @@ add button.
   is tracked separately.
 - **A resumed private draft stays private while the encryption tier loads** (`keepsPrivateChoice`):
   "not known yet" is not "not offered", and dropping the flag would show the expense to everyone.
-- A resumed expense keeps the location it was entered at.
+- A resumed expense keeps the location it was entered at. A place set by hand counts as a change
+  (`placeTouched`), a GPS fix does not.
 
 ## Known gaps
 - No receipt photo: the add-expense form never held one (the scan's "Edit" passes text fields).

@@ -151,3 +151,36 @@ describe('useUtilityReadingDraft', () => {
     });
   });
 });
+
+describe('drafts of an expense that does not exist yet (the create form)', () => {
+  const target = { serverId: 's1', date: new Date(2026, 11, 28) };
+
+  it('loads nothing, and saves the seed to the created row', async () => {
+    const d = await render(() => usePetCostDraft(undefined, { petId: 'p1', kind: 'vet' }));
+    expect(mockApi.getExpensePetCost).not.toHaveBeenCalled();
+    expect(d.current.status).toBe('ready');
+    expect(d.current.values).toEqual({ petId: 'p1', kind: 'vet' });
+    await act(async () => void (await d.current.save(target)));
+    expect(mockApi.setPetCost).toHaveBeenCalledWith('p1', 's1', 'vet');
+  });
+
+  it('reports instead of writing when the expense never reached the server', async () => {
+    const d = await render(() => useVehicleCostDraft(undefined, null));
+    act(() => d.current.pick('v1'));
+    act(() => d.current.pickKind('parking'));
+    let result;
+    await act(async () => {
+      result = await d.current.save({ serverId: null, date: target.date });
+    });
+    expect(result).toEqual({ ok: false, message: 'vehicles.notSyncedYet' });
+    expect(mockApi.setVehicleCost).not.toHaveBeenCalled();
+  });
+
+  it('has nothing to save for a reading opened and left blank', async () => {
+    const d = await render(() => useUtilityReadingDraft(undefined, null));
+    act(() => d.current.setOpen(true));
+    expect(d.current.values).toBeNull();
+    act(() => d.current.setConsumption('7'));
+    expect(d.current.values).toMatchObject({ kind: 'electricity', consumption: '7' });
+  });
+});

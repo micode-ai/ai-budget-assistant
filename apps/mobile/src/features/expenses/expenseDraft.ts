@@ -1,6 +1,9 @@
 import type { Currency, PaymentMethod, RecurringPeriod, ShareType } from '@budget/shared-types';
 import type { PendingCategorySplit } from '@/hooks/useCategorySplitEditor';
 import type { ExpenseCreatePrefill } from '@/components/expenses/create/ExpenseCreateForm';
+import type { PetCostValues } from '@/hooks/usePetCostDraft';
+import type { VehicleCostValues } from '@/hooks/useVehicleCostDraft';
+import type { UtilityReadingValues } from '@/hooks/useUtilityReadingDraft';
 import type { SeriesEndMode } from './recurringEnd';
 import type { ManualAttachment } from '@/features/receipt/manualAttachment';
 
@@ -36,8 +39,14 @@ export interface ExpenseDraftValues {
   /** Trip members taken out of the split. */
   excludedMemberIds: string[];
   /** Where the expense was first being entered, not where it is resumed. */
-  location: { lat: number; lng: number } | null;
+  location: { lat: number; lng: number; name?: string } | null;
+  /** The place was picked or taken off by hand; absent in older drafts. */
+  placeTouched?: boolean;
   childIds: string[];
+  /** Online-only links saved after the expense; absent in older drafts. */
+  pet?: PetCostValues | null;
+  car?: VehicleCostValues | null;
+  reading?: UtilityReadingValues | null;
   /** A receipt file waiting to be saved with the expense; absent in older drafts. */
   attachment?: ManualAttachment | null;
 }
@@ -79,15 +88,18 @@ export function hasDraftContent(v: ExpenseDraftValues): boolean {
       v.tagIds.length ||
       v.splits.length ||
       v.childIds.length ||
+      v.pet ||
+      v.car ||
+      v.reading ||
       v.attachment?.uris.length,
   );
 }
 
 /**
- * What counts as a change by the user. The location arrives on its own, and the trip picker emits
+ * What counts as a change by the user. A GPS location arrives on its own, and the trip picker emits
  * equal shares on mount and on every amount change, so neither counts: an equal split is changed
  * only by taking a member out (`excludedMemberIds`).
  */
 export function changesSignature(v: ExpenseDraftValues): string {
-  return JSON.stringify({ ...v, location: null, shares: v.splitType === 'equal' ? [] : v.shares });
+  return JSON.stringify({ ...v, location: v.placeTouched ? v.location : null, shares: v.splitType === 'equal' ? [] : v.shares });
 }

@@ -25,9 +25,8 @@ export function TipField({ bill, value, onChange }: TipFieldProps) {
   const active = activeTipPercent(bill, tip);
 
   return (
-    <View style={styles.container}>
+    <View>
       <View style={styles.row}>
-        <Text style={styles.label}>{t('tip.label')}</Text>
         <TextInput
           style={styles.input}
           value={value}
@@ -61,11 +60,10 @@ export function TipField({ bill, value, onChange }: TipFieldProps) {
 }
 
 const createStyles = (theme: Theme) => ({
-  container: { marginHorizontal: 16, marginBottom: 12 },
   row: { flexDirection: 'row' as const, alignItems: 'center' as const, justifyContent: 'space-between' as const },
-  label: { fontFamily: fontFamilies.regular, fontSize: 16, color: theme.colors.textPrimary },
   input: {
-    minWidth: 110,
+    flex: 1,
+    minWidth: 0,
     textAlign: 'right' as const,
     fontFamily: fontFamilies.medium,
     fontSize: 16,

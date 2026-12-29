@@ -446,10 +446,9 @@ Touchez le cercle d'une dépense pour la pointer comme rapprochée avec votre ba
 7. Selectionnez une **Categorie** parmi les pastilles :
    - Alimentation, Courses, Transport, Shopping, Divertissement, Sante & Fitness, Factures & Services, Education, Voyage, Cafe & Boissons, Abonnements, Vetements, Soins personnels
    - Appuyez sur **Toutes…** (en tête de la rangée) pour ouvrir la liste complète avec recherche et **Nouvelle catégorie**
-8. Recherchez et selectionnez des **Etiquettes** (par ex. #the, #biere, #supermarche) — optionnel
-9. Selectionnez **Ajouter a un projet** (par ex. "Vacances") — optionnel
-10. Appuyez sur **Diviser la depense** pour repartir la depense entre plusieurs categories — optionnel
-11. Appuyez sur **Enregistrer la depense**
+8. Sous **Concerne**, choisissez pour qui ou pour quoi est la dépense : un enfant, un animal, une voiture ou un projet — optionnel
+9. Sous **Ajouter**, ouvrez ce qu’il vous faut encore : **Payé par**, **Tags**, **Pourboire**, **Localisation**, **Consommation**, **Répéter**, **Diviser la dépense** ou **Prêter de l'argent** — optionnel
+10. Appuyez sur **Enregistrer la depense**
 
 ### Categories
 
@@ -668,7 +667,7 @@ Quand vous payez au restaurant, saisissez l'addition comme montant, puis remplis
 
 ## Indiquer le mode de paiement
 
-Sous le montant, choisissez **Espèces**, **Carte**, **Virement** ou **Autre** dans la ligne **Payé par** ; pour une carte, saisissez son nom (par ex. Visa 1234). Touchez de nouveau le choix pour l'effacer. Le mode apparaît sur la dépense et Analyses affiche **Par mode de paiement** dès qu'une dépense est renseignée.
+Sous **Ajouter**, touchez **Payé par** et choisissez **Espèces**, **Carte**, **Virement** ou **Autre** ; pour une carte, saisissez son nom (par ex. Visa 1234). Touchez de nouveau le choix pour l'effacer. Le mode apparaît sur la dépense et Analyses affiche **Par mode de paiement** dès qu'une dépense est renseignée.
 
 **Rempli pour vous.** Un ticket scanné remplit le mode de paiement d'après ce qu'il imprime (espèces, carte, BLIK) et, si le ticket du terminal affiche un numéro de carte masqué, la carte aussi (par exemple •1234) ; vérifiez avant d'enregistrer. L'import de relevé et les notifications bancaires capturées marquent les paiements par carte comme **Carte**, les virements, prélèvements et BLIK comme **Virement**. Les retraits d'espèces et tout ce qui n'est pas clair restent vides, et un mode que vous avez choisi n'est jamais remplacé.
 

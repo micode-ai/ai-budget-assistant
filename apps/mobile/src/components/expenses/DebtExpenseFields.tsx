@@ -50,7 +50,7 @@ export function DebtExpenseFields({
   }
 
   return (
-    <View style={styles.fieldContainer}>
+    <View>
       <View style={styles.debtToggleRow}>
         <View style={styles.debtToggleInfo}>
           <Ionicons name="people-outline" size={20} color={theme.colors.textSecondary} />
@@ -108,9 +108,6 @@ export function DebtExpenseFields({
 }
 
 const createStyles = (theme: Theme) => ({
-  fieldContainer: {
-    marginBottom: theme.spacing[6],
-  },
   textInput: {
     backgroundColor: theme.colors.surfaceSecondary,
     borderRadius: theme.borderRadius.lg,
@@ -126,7 +123,6 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.warningLight || theme.colors.surfaceSecondary,
     padding: theme.spacing[3],
     borderRadius: theme.borderRadius.lg,
-    marginBottom: theme.spacing[6],
   },
   debtBannerText: {
     fontSize: 14,

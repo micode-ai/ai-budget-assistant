@@ -34,15 +34,18 @@ export function PrivateExpenseSection({ expense, canEdit }: { expense: Expense; 
   if (!canEdit || !eligible) return null;
 
   return (
-    <PrivateExpenseField
-      isPrivate={!!expense.isPrivate}
-      privateUntil={expense.privateUntil ?? null}
-      onChange={(isPrivate, privateUntil) => void updateExpense(expense.id, { isPrivate, privateUntil })}
-    />
+    <View style={styles.field}>
+      <PrivateExpenseField
+        isPrivate={!!expense.isPrivate}
+        privateUntil={expense.privateUntil ?? null}
+        onChange={(isPrivate, privateUntil) => void updateExpense(expense.id, { isPrivate, privateUntil })}
+      />
+    </View>
   );
 }
 
 const createStyles = (theme: Theme) => ({
+  field: { marginBottom: theme.spacing[4] },
   notice: {
     padding: theme.spacing[4],
     marginBottom: theme.spacing[4],

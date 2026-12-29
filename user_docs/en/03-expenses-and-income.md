@@ -67,10 +67,9 @@ Tap the circle on an expense to tick it as matched with your bank. The bar above
 7. Select a **Category** from the chips:
    - Food & Dining, Groceries, Transport, Shopping, Entertainment, Health & Fitness, Bills & Utilities, Education, Travel, Coffee & Drinks, Subscriptions, Clothing, Personal Care
    - Tap **All…** (first in the row) for the full list, search, and **New category**
-8. Search and select **Tags** (e.g., #tea, #beer, #supermarket) — optional
-9. Select **Add to Project** (e.g., "Vacation") — optional
-10. Tap **Split Expense** to divide the expense across multiple categories — optional
-11. Tap **Save Expense**
+8. Under **Concerns** choose whom or what the cost is for: a child, a pet, a car or a project — optional
+9. Under **Add** open what else you need: **Paid by**, **Tags**, **Tip**, **Location**, **Consumption**, **Repeat**, **Split Expense** or **Lend money** — optional
+10. Tap **Save Expense**
 
 ### Categories
 
@@ -289,7 +288,7 @@ When you pay at a restaurant, enter the bill as the amount, then fill the option
 
 ## Recording how you paid
 
-Under the amount, pick **Cash**, **Card**, **Transfer** or **Other** in the **Paid by** row; for a card you can type its name (for example Visa 1234). Tap the chosen chip again to clear it. The method shows on the expense, and Analytics gets a **By payment method** row once at least one expense is tagged.
+Under **Add**, tap **Paid by** and pick **Cash**, **Card**, **Transfer** or **Other**; for a card you can type its name (for example Visa 1234). Tap the chosen chip again to clear it. The method shows on the expense, and Analytics gets a **By payment method** row once at least one expense is tagged.
 
 **Filled in for you.** A scanned receipt fills **Paid by** from what it prints (cash, card, BLIK) and, when the terminal slip shows a masked card number, the card (for example •1234); check it before saving. A bank-statement import and an auto-captured bank notification tag card payments as **Card** and transfers and BLIK as **Transfer**. Cash withdrawals and anything unclear stay blank, and a method you picked yourself is never replaced.
 

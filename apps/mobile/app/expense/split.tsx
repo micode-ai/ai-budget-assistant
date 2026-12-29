@@ -69,7 +69,7 @@ export default function ReceiptSplitScreen() {
     reassignItem,
   } = useReceiptSplitStore();
 
-  // Same 4-way resolution as expense/[id].tsx / expense/location.tsx — a deep
+  // Same 4-way resolution as expense/[id].tsx — a deep
   // link may carry the server PK while the local row is keyed by clientId.
   const expense = useMemo(
     () =>

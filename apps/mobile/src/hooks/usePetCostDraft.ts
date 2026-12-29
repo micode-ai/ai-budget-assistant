@@ -3,25 +3,33 @@ import { useTranslation } from 'react-i18next';
 import type { Expense, PetCostKind, PetCostLink } from '@budget/shared-types';
 import { api } from '@/services/api';
 import { usePets } from '@/features/pets/usePets';
-import { errorStatus, useExpenseLink, type LinkSaveResult } from './useExpenseLink';
+import { errorStatus, useExpenseLink, type LinkSaveResult, type NewExpenseTarget } from './useExpenseLink';
 
 const fetchCost = (id: string): Promise<PetCostLink | null> => api.getExpensePetCost(id).then((r) => r.cost ?? null);
+
+export interface PetCostValues {
+  petId: string;
+  kind: PetCostKind;
+}
 
 /**
  * Which pet an expense is for and the kind of cost, as an unsaved draft (ABA-833). Shared by the
  * Pet section's sheet and the edit form's "Concerns" block. Nothing is written until `save()`, and
  * only when the user touched the draft: the server stores a manual write as a person's decision, so
  * an untouched save must not turn a category rule's cost into one.
+ *
+ * Without an `expense` (the create form) it starts from `seed` (a resumed draft) and `save()` takes
+ * the row that was just created.
  */
-export function usePetCostDraft(expense: Expense) {
+export function usePetCostDraft(expense?: Expense, seed?: PetCostValues | null) {
   const { t } = useTranslation();
   const { allPets, loadFailed, reload: reloadPetList } = usePets();
-  const expenseId = expense.serverId ?? expense.id;
+  const expenseId = expense ? (expense.serverId ?? expense.id) : null;
   const { link: cost, setLink, status, reload: reloadLink } = useExpenseLink(expenseId, fetchCost, 'Pet cost');
 
-  const [petId, setPetId] = useState<string | null>(null);
-  const [kind, setKind] = useState<PetCostKind>('food');
-  const touched = useRef(false);
+  const [petId, setPetId] = useState<string | null>(seed?.petId ?? null);
+  const [kind, setKind] = useState<PetCostKind>(seed?.kind ?? 'food');
+  const touched = useRef(!!seed);
 
   const reset = useCallback(() => {
     touched.current = false;
@@ -45,10 +53,11 @@ export function usePetCostDraft(expense: Expense) {
     setKind(k);
   };
 
-  const write = async (next: { petId: string; kind: PetCostKind } | null): Promise<LinkSaveResult> => {
+  const write = async (next: PetCostValues | null, id = expenseId): Promise<LinkSaveResult> => {
+    if (!id) return { ok: false, message: t('pets.notSyncedYet') };
     try {
-      if (next) await api.setPetCost(next.petId, expenseId, next.kind);
-      else if (cost) await api.removePetCost(expenseId);
+      if (next) await api.setPetCost(next.petId, id, next.kind);
+      else if (cost) await api.removePetCost(id);
       touched.current = false;
       setLink(next ? { ...next, source: null } : null);
       return { ok: true };
@@ -73,7 +82,10 @@ export function usePetCostDraft(expense: Expense) {
       if (status === 'failed') reloadLink();
     },
     isDirty: () => touched.current,
-    save: async (): Promise<LinkSaveResult> => (touched.current ? write(petId ? { petId, kind } : null) : { ok: true }),
+    /** What is chosen, or null: the create form's stored draft, and whether there is a link to save. */
+    values: petId ? { petId, kind } : null,
+    save: async (target?: NewExpenseTarget): Promise<LinkSaveResult> =>
+      touched.current ? write(petId ? { petId, kind } : null, target ? target.serverId : expenseId) : { ok: true },
     remove: () => write(null),
   };
 }

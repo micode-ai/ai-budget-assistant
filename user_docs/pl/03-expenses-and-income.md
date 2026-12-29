@@ -67,10 +67,9 @@ Dotknij kółka przy wydatku, aby oznaczyć go jako zgodny z bankiem. Pasek nad 
 7. Wybierz **Kategorie** z dostepnych elementow:
    - Jedzenie i restauracje, Artykuly spozywcze, Transport, Zakupy, Rozrywka, Zdrowie i fitness, Rachunki i media, Edukacja, Podroze, Kawa i napoje, Subskrypcje, Odziez, Higiena osobista
    - Dotknij **Wszystkie…** (na początku rzędu), aby otworzyć pełną listę z wyszukiwarką i przyciskiem **Nowa kategoria**
-8. Wyszukaj i wybierz **Tagi** (np. #herbata, #piwo, #supermarket) — opcjonalnie
-9. Wybierz **Dodaj do projektu** (np. "Wakacje") — opcjonalnie
-10. Dotknij **Podziel wydatek**, aby rozdzielic wydatek miedzy wiele kategorii — opcjonalnie
-11. Dotknij **Zapisz wydatek**
+8. W bloku **Dotyczy** wybierz, kogo lub czego dotyczy koszt: dziecka, zwierzęcia, samochodu albo projektu — opcjonalnie
+9. W części **Dodaj** otwórz to, czego jeszcze potrzebujesz: **Zapłacono**, **Tagi**, **Napiwek**, **Lokalizacja**, **Zużycie**, **Powtarzaj**, **Podziel wydatek** lub **Pożycz komuś** — opcjonalnie
+10. Dotknij **Zapisz wydatek**
 
 ### Kategorie
 
@@ -289,7 +288,7 @@ Płacąc w restauracji, wpisz rachunek jako kwotę, a następnie wypełnij opcjo
 
 ## Sposób płatności
 
-Pod kwotą wybierz **Gotówka**, **Karta**, **Przelew** lub **Inne** w wierszu **Zapłacono**; dla karty możesz wpisać jej nazwę (np. Visa 1234). Ponowne dotknięcie czipa czyści wybór. Sposób widać przy wydatku, a w Analityce pojawia się wiersz **Wg sposobu płatności**, gdy oznaczono choć jeden wydatek.
+W części **Dodaj** dotknij **Zapłacono** i wybierz **Gotówka**, **Karta**, **Przelew** lub **Inne**; dla karty możesz wpisać jej nazwę (np. Visa 1234). Ponowne dotknięcie czipa czyści wybór. Sposób widać przy wydatku, a w Analityce pojawia się wiersz **Wg sposobu płatności**, gdy oznaczono choć jeden wydatek.
 
 **Uzupełnia się samo.** Zeskanowany paragon wypełnia **Zapłacono** tym, co na nim wydrukowano (gotówka, karta, BLIK), a gdy wydruk z terminala pokazuje zamaskowany numer karty — także kartę (np. •1234); sprawdź przed zapisaniem. Import wyciągu i automatycznie przechwycone powiadomienia banku oznaczają płatności kartą jako **Karta**, a przelewy i BLIK jako **Przelew**. Wypłaty z bankomatu i wszystko niejasne zostają puste, a sposobu wybranego przez Ciebie nic nie nadpisuje.
 

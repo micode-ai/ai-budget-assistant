@@ -22,7 +22,7 @@ export function useAddParticipant(
   // "People you've split with before" suggestion chips: server-recent names,
   // narrowed to exclude anyone already added to THIS split and (while
   // typing) to substring matches. Capped to 6 for layout, same convention as
-  // app/expense/location.tsx's recents UX.
+  // LocationPickerSheet.tsx's recents UX.
   const availableRecentNames = useMemo(
     () =>
       filterAvailableRecentNames(recentParticipantNames, newPersonName, currentParticipantNames).slice(

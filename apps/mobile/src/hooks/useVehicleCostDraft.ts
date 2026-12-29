@@ -13,7 +13,7 @@ import {
 } from '@/features/vehicles/vehicleRenewals';
 import { parseDay, readFuelForm } from '@/features/vehicles/vehicleDisplay';
 import { getIntlLocale } from '@/i18n';
-import { errorStatus, useExpenseLink, type LinkSaveResult } from './useExpenseLink';
+import { errorStatus, useExpenseLink, type LinkSaveResult, type NewExpenseTarget } from './useExpenseLink';
 
 /** `fuel` is a fill-up (litres, odometer); the rest are other car costs (ABA-803). */
 export type CarCostKind = 'fuel' | VehicleCostKind;
@@ -29,25 +29,34 @@ const fetchLink = async (id: string): Promise<CarLink | null> => {
   return r.fuelLog || r.cost ? { fuelLog: r.fuelLog, cost: r.cost ?? null } : null;
 };
 
+export interface VehicleCostValues {
+  vehicleId: string;
+  kind: CarCostKind;
+  liters: string;
+  odometer: string;
+  fullTank: boolean;
+}
+
 /**
  * The car an expense is for, as an unsaved draft: a plain cost or a fill-up (ABA-796, ABA-803).
  * Shared by the Car section's sheet and the edit form's "Concerns" block. Nothing is written until
- * `save()`, and only when the user touched the draft.
+ * `save()`, and only when the user touched the draft. Without an `expense` (the create form) it starts
+ * from `seed` (a resumed draft) and `save()` takes the row that was just created.
  */
-export function useVehicleCostDraft(expense: Expense) {
+export function useVehicleCostDraft(expense?: Expense, seed?: VehicleCostValues | null) {
   const { t } = useTranslation();
   const { allVehicles, accountId, loadFailed, reload: reloadVehicleList } = useVehicles();
-  const expenseId = expense.serverId ?? expense.id;
+  const expenseId = expense ? (expense.serverId ?? expense.id) : null;
   const { link, setLink, status, reload: reloadLink } = useExpenseLink(expenseId, fetchLink, 'Fuel log');
   const fuelLog = link?.fuelLog ?? null;
   const cost = link?.cost ?? null;
 
-  const [vehicleId, setVehicleId] = useState<string | null>(null);
-  const [kind, setKind] = useState<CarCostKind>('fuel');
-  const [liters, setLiters] = useState('');
-  const [odometer, setOdometer] = useState('');
-  const [fullTank, setFullTank] = useState(true);
-  const touched = useRef(false);
+  const [vehicleId, setVehicleId] = useState<string | null>(seed?.vehicleId ?? null);
+  const [kind, setKind] = useState<CarCostKind>(seed?.kind ?? 'fuel');
+  const [liters, setLiters] = useState(seed?.liters ?? '');
+  const [odometer, setOdometer] = useState(seed?.odometer ?? '');
+  const [fullTank, setFullTank] = useState(seed?.fullTank ?? true);
+  const touched = useRef(!!seed);
 
   const reset = useCallback(() => {
     const log = link?.fuelLog;
@@ -83,20 +92,24 @@ export function useVehicleCostDraft(expense: Expense) {
    * vehicle's next date a year on. Only an offer — the user confirms, and a
    * date already a year out (rolled before) is left alone.
    */
-  const rollForwardOffer = (forVehicleId: string, costKind: VehicleCostKind): (() => void) | undefined => {
+  const rollForwardOffer = (
+    forVehicleId: string,
+    costKind: VehicleCostKind,
+    date?: Expense['date'],
+  ): (() => void) | undefined => {
     const field = renewalFieldForCost(costKind);
     const target = vehicles.find((v) => v.id === forVehicleId);
-    const expenseDay = expenseDayKey(expense.date);
+    const expenseDay = date && expenseDayKey(date);
     if (!field || !target || target.archivedAt || !expenseDay) return undefined;
     // A linked policy owns the insurance date; the vehicle's own one is not shown.
     if (costKind === 'insurance' && linkedInsurance(target)) return undefined;
     const next = proposedRenewal(target[field], expenseDay, todayKey());
     if (!next) return undefined;
-    const date = new Intl.DateTimeFormat(getIntlLocale(), { day: 'numeric', month: 'long', year: 'numeric' }).format(
+    const nextDate = new Intl.DateTimeFormat(getIntlLocale(), { day: 'numeric', month: 'long', year: 'numeric' }).format(
       parseDay(next),
     );
     return () =>
-      showAlert(t('vehicles.rollForwardTitle'), t(`vehicles.rollForward_${costKind}`, { vehicle: target.name, date }), [
+      showAlert(t('vehicles.rollForwardTitle'), t(`vehicles.rollForward_${costKind}`, { vehicle: target.name, date: nextDate }), [
         { text: t('vehicles.rollForwardSkip'), style: 'cancel' },
         {
           text: t('vehicles.rollForwardConfirm'),
@@ -119,6 +132,7 @@ export function useVehicleCostDraft(expense: Expense) {
   };
 
   const remove = async (): Promise<LinkSaveResult> => {
+    if (!expenseId) return { ok: true };
     try {
       if (fuelLog) await api.removeFuelLog(expenseId);
       else if (cost) await api.removeVehicleCost(expenseId);
@@ -130,13 +144,15 @@ export function useVehicleCostDraft(expense: Expense) {
     }
   };
 
-  const save = async (): Promise<LinkSaveResult> => {
+  const save = async (target?: NewExpenseTarget): Promise<LinkSaveResult> => {
     if (!touched.current) return { ok: true };
     if (!vehicleId) return remove();
+    const id = target ? target.serverId : expenseId;
+    if (!id) return { ok: false, message: t('vehicles.notSyncedYet') };
     if (invalidMessage) return { ok: false, message: invalidMessage };
     try {
       if (kind === 'fuel' && fuelForm.state === 'fillUp') {
-        const saved = await api.upsertFuelLog(vehicleId, expenseId, {
+        const saved = await api.upsertFuelLog(vehicleId, id, {
           liters: fuelForm.liters,
           odometerKm: fuelForm.odometerKm,
           isFullTank: fullTank,
@@ -146,10 +162,10 @@ export function useVehicleCostDraft(expense: Expense) {
         return { ok: true };
       }
       const isNewLink = cost?.vehicleId !== vehicleId || cost?.kind !== kind;
-      await api.setVehicleCost(vehicleId, expenseId, kind);
+      await api.setVehicleCost(vehicleId, id, kind);
       touched.current = false;
       setLink({ fuelLog: null, cost: { vehicleId, kind, source: null } });
-      return { ok: true, after: isNewLink ? rollForwardOffer(vehicleId, kind) : undefined };
+      return { ok: true, after: isNewLink ? rollForwardOffer(vehicleId, kind, target?.date ?? expense?.date) : undefined };
     } catch (e) {
       return failure(e);
     }
@@ -179,6 +195,8 @@ export function useVehicleCostDraft(expense: Expense) {
       if (status === 'failed') reloadLink();
     },
     isDirty: () => touched.current,
+    /** What is chosen, or null: the create form's stored draft, and whether there is a link to save. */
+    values: vehicleId ? { vehicleId, kind, liters, odometer, fullTank } : null,
     save,
     remove,
   };

@@ -8,19 +8,19 @@ import { useCategoryStore } from '@/stores/categoryStore';
 import { useProjectStore } from '@/stores/projectStore';
 import { useTagStore } from '@/stores/tagStore';
 import { useChildStore } from '@/stores/childStore';
+import { petsCache } from '@/features/pets/petsCache';
+import { vehiclesCache } from '@/features/vehicles/vehiclesCache';
 import type { ExpenseCreatePrefill } from '@/components/expenses/create/ExpenseCreateForm';
 
 /**
- * The stored draft a form is asked to reopen. A category, project, tag or child archived or deleted
+ * The stored draft a form is asked to reopen. A category, project, tag, child, pet or car archived or deleted
  * since the draft was written is dropped here, so the resumed form cannot save onto something it
  * no longer shows. A list that is not loaded yet drops nothing.
  */
 export function readResumedDraft(initial?: ExpenseCreatePrefill): ExpenseDraft | null {
   if (initial?.resumeDraft !== '1') return null;
-  const key = expenseDraftScopeKey(
-    useAuthStore.getState().user?.id,
-    useAccountStore.getState().currentAccount()?.id,
-  );
+  const accountId = useAccountStore.getState().currentAccount()?.id;
+  const key = expenseDraftScopeKey(useAuthStore.getState().user?.id, accountId);
   const draft = key ? useExpenseDraftStore.getState().read(key) : null;
   if (!draft) return null;
   const { categories } = useCategoryStore.getState();
@@ -29,13 +29,19 @@ export function readResumedDraft(initial?: ExpenseCreatePrefill): ExpenseDraft |
   const { projects } = useProjectStore.getState();
   const { tags } = useTagStore.getState();
   const { children, isLoaded: childrenLoaded } = useChildStore.getState();
-  const { categoryId, splits, projectId, tagIds, childIds } = draft.values;
+  const { categoryId, splits, projectId, tagIds, childIds, pet, car } = draft.values;
+  const listed = (list: { id: string; archivedAt?: string | null }[] | undefined, id: string) =>
+    !list || list.some((x) => x.id === id && !x.archivedAt);
+  const petList = accountId ? petsCache.get(accountId) : undefined;
+  const carList = accountId ? vehiclesCache.get(accountId) : undefined;
   return {
     ...draft,
     values: {
       ...draft.values,
       categoryId: categoryId && usable(categoryId) ? categoryId : '',
       splits: splits.every((s) => usable(s.categoryId)) ? splits : [],
+      pet: pet && listed(petList, pet.petId) ? pet : null,
+      car: car && listed(carList, car.vehicleId) ? car : null,
       projectId:
         projectId && (projects.length === 0 || projects.some((p) => p.id === projectId && !p.isArchived && !p.isDeleted))
           ? projectId

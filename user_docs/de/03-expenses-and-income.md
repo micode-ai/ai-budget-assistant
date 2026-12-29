@@ -67,10 +67,9 @@ Tippe auf den Kreis bei einer Ausgabe, um sie als mit der Bank abgeglichen abzuh
 7. Wahle eine **Kategorie** aus den Chips:
    - Essen & Restaurants, Lebensmittel, Transport, Einkaufen, Unterhaltung, Gesundheit & Fitness, Rechnungen & Nebenkosten, Bildung, Reisen, Kaffee & Getranke, Abonnements, Kleidung, Korperpflege
    - Tippe auf **Alle…** (ganz vorn in der Reihe) für die vollständige Liste mit Suche und **Neue Kategorie**
-8. Suche und wahle **Tags** (z.B. #tee, #bier, #supermarkt) — optional
-9. Wahle **Zum Projekt hinzufugen** (z.B. "Urlaub") — optional
-10. Tippe auf **Ausgabe aufteilen**, um die Ausgabe auf mehrere Kategorien aufzuteilen — optional
-11. Tippe auf **Ausgabe speichern**
+8. Wähle unter **Betrifft**, für wen oder was die Ausgabe ist: ein Kind, ein Haustier, ein Auto oder ein Projekt — optional
+9. Öffne unter **Hinzufügen**, was du noch brauchst: **Bezahlt mit**, **Tags**, **Trinkgeld**, **Standort**, **Verbrauch**, **Wiederholen**, **Ausgabe aufteilen** oder **Geld verleihen** — optional
+10. Tippe auf **Ausgabe speichern**
 
 ### Kategorien
 
@@ -289,7 +288,7 @@ Wenn du im Restaurant zahlst, gib die Rechnung als Betrag ein und fülle dann da
 
 ## Zahlungsart festhalten
 
-Wähle unter dem Betrag in der Zeile **Bezahlt mit** **Bar**, **Karte**, **Überweisung** oder **Sonstiges**; bei einer Karte kannst du ihren Namen eingeben (z. B. Visa 1234). Erneutes Tippen hebt die Auswahl auf. Die Zahlungsart erscheint im Ausgabeneintrag, und die Analyse zeigt **Nach Zahlungsart**, sobald mindestens eine Ausgabe markiert ist.
+Tippe unter **Hinzufügen** auf **Bezahlt mit** und wähle **Bar**, **Karte**, **Überweisung** oder **Sonstiges**; bei einer Karte kannst du ihren Namen eingeben (z. B. Visa 1234). Erneutes Tippen hebt die Auswahl auf. Die Zahlungsart erscheint im Ausgabeneintrag, und die Analyse zeigt **Nach Zahlungsart**, sobald mindestens eine Ausgabe markiert ist.
 
 **Wird für dich ausgefüllt.** Ein gescannter Kassenbon füllt **Bezahlt mit** aus dem, was er druckt (bar, Karte, BLIK), und wenn der Terminalbeleg eine maskierte Kartennummer zeigt, auch die Karte (z. B. •1234); prüfe es vor dem Speichern. Ein Kontoauszugsimport und automatisch erfasste Bankbenachrichtigungen markieren Kartenzahlungen als **Karte**, Überweisungen, Lastschriften und BLIK als **Überweisung**. Bargeldabhebungen und alles Unklare bleiben leer, und eine selbst gewählte Zahlungsart wird nie ersetzt.
 

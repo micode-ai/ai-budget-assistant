@@ -446,10 +446,9 @@ Tik op het rondje bij een uitgave om die af te vinken als afgestemd met je bank.
 7. Selecteer een **Categorie** uit de chips:
    - Eten & Uit eten, Boodschappen, Vervoer, Winkelen, Entertainment, Gezondheid & Fitness, Rekeningen & Nutsvoorzieningen, Onderwijs, Reizen, Koffie & Drankjes, Abonnementen, Kleding, Persoonlijke verzorging
    - Tik op **Alle…** (vooraan in de rij) voor de volledige lijst met zoeken en **Nieuwe categorie**
-8. Zoek en selecteer **Tags** (bijv. #thee, #bier, #supermarkt) — optioneel
-9. Selecteer **Aan project toevoegen** (bijv. "Vakantie") — optioneel
-10. Tik op **Uitgave splitsen** om de uitgave over meerdere categorieën te verdelen — optioneel
-11. Tik op **Uitgave opslaan**
+8. Kies onder **Betreft** voor wie of wat de uitgave is: een kind, een huisdier, een auto of een project — optioneel
+9. Open onder **Toevoegen** wat je nog meer nodig hebt: **Betaald met**, **Tags**, **Fooi**, **Locatie**, **Verbruik**, **Herhalen**, **Uitgave splitsen** of **Geld uitlenen** — optioneel
+10. Tik op **Uitgave opslaan**
 
 ### Categorieën
 
@@ -668,7 +667,7 @@ Als je in een restaurant betaalt, voer de rekening in als bedrag en vul dan het 
 
 ## Vastleggen hoe je betaalde
 
-Kies onder het bedrag in de rij **Betaald met** **Contant**, **Kaart**, **Overboeking** of **Overig**; bij een kaart kun je de naam typen (bijv. Visa 1234). Tik nogmaals op de keuze om die te wissen. De methode staat bij de uitgave en Analyse toont **Per betaalmethode** zodra minstens één uitgave is gemarkeerd.
+Tik onder **Toevoegen** op **Betaald met** en kies **Contant**, **Kaart**, **Overboeking** of **Overig**; bij een kaart kun je de naam typen (bijv. Visa 1234). Tik nogmaals op de keuze om die te wissen. De methode staat bij de uitgave en Analyse toont **Per betaalmethode** zodra minstens één uitgave is gemarkeerd.
 
 **Wordt voor je ingevuld.** Een gescande bon vult **Betaald met** in met wat erop staat (contant, kaart, BLIK) en, als het pinbonnetje een gemaskeerd kaartnummer toont, ook de kaart (bijvoorbeeld •1234); controleer het vóór het opslaan. Een afschriftimport en automatisch vastgelegde bankmeldingen markeren kaartbetalingen als **Kaart** en overboekingen, incasso's en BLIK als **Overboeking**. Geldopnames en alles wat onduidelijk is blijven leeg, en een methode die je zelf koos wordt nooit vervangen.
 

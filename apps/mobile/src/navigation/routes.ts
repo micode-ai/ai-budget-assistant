@@ -34,7 +34,6 @@ export const APP_ROUTES: readonly AppRoute[] = [
   { name: '(auth)', header: 'hidden' },
   { name: '(tabs)', header: 'hidden' },
   { name: 'expense/new', titleKey: 'nav.newExpense', modal: true },
-  { name: 'expense/location', titleKey: 'location.pickerTitle', modal: true },
   { name: 'expense/voice', titleKey: 'voice.title', modal: true, aiUsageBadge: true },
   { name: 'expense/receipt', titleKey: 'receipt.title', modal: true, header: 'hidden' },
   { name: 'expense/[id]', titleKey: 'nav.expenseDetails' },

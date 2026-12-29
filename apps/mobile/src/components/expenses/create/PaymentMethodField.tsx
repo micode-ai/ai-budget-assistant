@@ -10,21 +10,23 @@ interface PaymentMethodFieldProps {
   card: string;
   onMethod: (m: PaymentMethod | null) => void;
   onCard: (text: string) => void;
+  /** Inside a titled card: no label and no margins of its own. */
+  bare?: boolean;
 }
 
 /**
  * Optional "Paid by" chips (ABA-959). Tapping the active chip clears it; the card
  * name input appears only for `card`. Purely presentational.
  */
-export function PaymentMethodField({ method, card, onMethod, onCard }: PaymentMethodFieldProps) {
+export function PaymentMethodField({ method, card, onMethod, onCard, bare = false }: PaymentMethodFieldProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.label}>{t('paymentMethod.label')}</Text>
-      <View style={styles.chips}>
+    <View style={!bare && styles.container}>
+      {!bare && <Text style={styles.label}>{t('paymentMethod.label')}</Text>}
+      <View style={[styles.chips, bare && styles.chipsBare]}>
         {PAYMENT_METHOD_OPTIONS.map((m) => {
           const active = method === m;
           return (
@@ -61,6 +63,7 @@ const createStyles = (theme: Theme) => ({
   container: { marginHorizontal: 16, marginBottom: 12 },
   label: { fontFamily: fontFamilies.regular, fontSize: 16, color: theme.colors.textPrimary },
   chips: { flexDirection: 'row' as const, gap: 8, marginTop: 8 },
+  chipsBare: { marginTop: 0 },
   chip: {
     flex: 1,
     paddingVertical: 8,
